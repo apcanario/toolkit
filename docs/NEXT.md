@@ -1,9 +1,8 @@
 # Next
 
-Skeleton complete (`v0.1.0`, 2026-12-21, step A4). Gate built (`v0.2.0`, 2026-12-21, step B1): `gate/`.
+Skeleton complete (`v0.1.0`, 2026-12-21, step A4). Gate built with `GATE_TIER` rule (`v0.3.0`, 2026-12-21, step B1): `gate/`. Workflow templates built (2026-12-21, step B2): `workflows/` (`paths-ignore.md`, `full-nightly.yml`, `quarantine.md`).
 
 ## Unblocked toolkit steps (tracked in vault `system/restructure/RUNSHEET.md`)
-- `B2` — Workflow templates in `workflows/` (G-cloud, Neon).
 - `C1` — Shared Playwright + axe-core rule pack in `verify/` (C-cloud, Opus).
 - `E1` — Ledger script and fact gate in `narrative/` (G-cloud, Neon).
 - `F1` — Media kit (stills) in `media/` (C-cloud, Sonnet).

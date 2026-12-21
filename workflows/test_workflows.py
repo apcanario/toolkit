@@ -1,0 +1,123 @@
+"""Tests for toolkit/workflows templates (standard library; uses PyYAML when available)."""
+import importlib.util
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+
+try:
+    import yaml  # type: ignore
+except ModuleNotFoundError:
+    yaml = None
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+GATE_DIR = os.path.abspath(os.path.join(HERE, "..", "gate"))
+
+
+class WorkflowsTemplateTests(unittest.TestCase):
+    def test_three_template_files_exist(self):
+        for name in ("paths-ignore.md", "full-nightly.yml", "quarantine.md"):
+            path = os.path.join(HERE, name)
+            self.assertTrue(os.path.isfile(path), f"missing {name}")
+            with open(path, encoding="utf-8") as fh:
+                self.assertGreater(len(fh.read().strip()), 50, f"{name} looks empty")
+
+    def test_paths_ignore_contents(self):
+        with open(os.path.join(HERE, "paths-ignore.md"), encoding="utf-8") as fh:
+            text = fh.read()
+        for glob in ("docs/**", "portfolio/**", ".agent/**", ".agents/**", ".claude/**", "**/*.md"):
+            self.assertIn(glob, text)
+        for repo in ("wado-ryu", "bielsko26", "learning"):
+            self.assertIn(repo, text)
+
+    def test_quarantine_rule_contents(self):
+        with open(os.path.join(HERE, "quarantine.md"), encoding="utf-8") as fh:
+            text = fh.read().lower()
+        self.assertIn("two failing runs", text)
+        self.assertIn("dated", text)
+        self.assertIn("nightly", text)
+        self.assertIn("row gate", text)
+
+    def test_full_nightly_yaml_structure(self):
+        yml_path = os.path.join(HERE, "full-nightly.yml")
+        with open(yml_path, encoding="utf-8") as fh:
+            raw = fh.read()
+        for needle in (
+            "schedule:",
+            "workflow_dispatch:",
+            "fail-fast: false",
+            "gate.py",
+            "--full",
+            ".gate/ledger.json",
+            "Full run failed",
+            "issues: write",
+        ):
+            self.assertIn(needle, raw)
+
+        if yaml is not None:
+            doc = yaml.safe_load(raw)
+            self.assertIsInstance(doc, dict)
+            # PyYAML 1.1 parses bare `on:` as boolean True
+            triggers = doc.get("on") if "on" in doc else doc.get(True)
+            self.assertIsInstance(triggers, dict)
+            self.assertIn("schedule", triggers)
+            self.assertIn("workflow_dispatch", triggers)
+            self.assertEqual(doc["permissions"]["issues"], "write")
+            jobs = doc["jobs"]
+            self.assertEqual(set(jobs.keys()), {"plan", "unit", "parts", "report"})
+            self.assertIs(jobs["parts"]["strategy"]["fail-fast"], False)
+            self.assertEqual(jobs["report"]["if"], "always()")
+
+    def test_nightly_unit_invocation_against_gate(self):
+        """Verify the unit job pattern runs typecheck + unit at GATE_TIER=full without smoke parts."""
+        spec = importlib.util.spec_from_file_location("gate", os.path.join(GATE_DIR, "gate.py"))
+        gate = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(gate)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run(["git", "init", "-q"], cwd=tmp, check=True)
+            subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=tmp, check=True)
+            subprocess.run(["git", "config", "user.name", "Test"], cwd=tmp, check=True)
+            os.makedirs(os.path.join(tmp, ".agent"), exist_ok=True)
+            cfg_path = os.path.join(tmp, ".agent", "gate.toml")
+            py = sys.executable
+            with open(cfg_path, "w", encoding="utf-8") as fh:
+                fh.write(
+                    f'[gate]\n'
+                    f'docs = ["docs/**"]\n'
+                    f'source = ["src/**"]\n'
+                    f'[unit]\n'
+                    f'typecheck = "{py} -c \\"import os; assert True\\""\n'
+                    f'full = "{py} -c \\"import os; assert os.environ[\'GATE_TIER\'] == \'full\'\\""\n'
+                    f'[smoke]\n'
+                    f'parts = ["p1", "p2"]\n'
+                    f'parts_env = "PARTS"\n'
+                    f'command = "{py} -c \\"raise SystemExit(2)\\""\n'
+                    f'[quarantine]\n'
+                    f'parts = ["p2"]\n'
+                )
+            subprocess.run(["git", "add", "."], cwd=tmp, check=True)
+            subprocess.run(["git", "commit", "-q", "-m", "init"], cwd=tmp, check=True)
+
+            cfg = gate.load_config(cfg_path)
+            plan = gate.make_plan(cfg, [], full=True)
+            # Full plan includes quarantined parts for the matrix
+            self.assertEqual(plan["parts"], ["p1", "p2"])
+            # Unit job clears parts and build so only typecheck + unit run
+            plan["parts"] = []
+            plan["build"] = None
+            report = gate.run(tmp, cfg, plan, fresh=True)
+            self.assertTrue(report["passed"])
+            self.assertEqual([s["name"] for s in report["steps"]], ["typecheck", "unit"])
+            ledger_path = os.path.join(tmp, ".gate", "ledger.json")
+            self.assertTrue(os.path.isfile(ledger_path))
+            with open(ledger_path, encoding="utf-8") as fh:
+                ledger = json.load(fh)
+            self.assertEqual(set(ledger.keys()), {"typecheck", "unit"})
+            self.assertEqual(ledger["unit"]["result"], "pass")
+
+
+if __name__ == "__main__":
+    unittest.main()

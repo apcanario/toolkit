@@ -1,5 +1,7 @@
 # workflows
 
-Reusable GitHub Actions workflow templates for Pedro's repos.
-Includes the docs-only deploy filter (`paths-ignore`), nightly resumable full test runs and flaky-test quarantine.
-Built in step B2.
+Reusable GitHub Actions workflow templates and rules for Pedro's repos. Copy into a repo when adopting the lean gate (`gate/`).
+
+- `paths-ignore.md` — deploy filter block (`paths-ignore`) for Pages, APK and AAB workflows, plus the rule for Markdown-content sites (`wado-ryu`, `bielsko26`, `learning`).
+- `full-nightly.yml` — copy to `.github/workflows/full-nightly.yml`. Scheduled + `workflow_dispatch` full run (`gate.py run --full` with `GATE_TIER=full`) in a `fail-fast: false` matrix of smoke parts, merges and uploads `.gate/ledger.json`, and opens or updates one GitHub issue named `"Full run failed"` when a step fails.
+- `quarantine.md` — rule for flaky checks: requires a dated line and two failing runs; skipped in the row gate, always run in the nightly.
