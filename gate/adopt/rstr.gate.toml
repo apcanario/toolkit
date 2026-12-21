@@ -1,0 +1,93 @@
+# Gate config for rstr: copy to .agent/gate.toml (rstr.patch does it). Paths are relative to the repo root.
+
+[gate]
+# changed files that are only these need nothing
+docs = ["**/*.md", "docs/**", "portfolio/**", ".agent/**", ".agents/**", ".claude/**", "LICENSE"]
+# a change here runs the full unit suite and every smoke part (vitest's forceRerunTriggers, plus the test helpers)
+force = ["package.json", "package-lock.json", "vite.config.*", "vitest.config.*", "tsconfig.json", "tests/raster.ts", "tests/recorder.ts"]
+# changed source files go to `vitest related`
+source = ["src/**", "tests/**/*.test.ts"]
+# hashed into every part's fingerprint: what the build and the smoke read beside src/
+shared = ["index.html", "public/**", "tools/smoke.py", "tools/common.py", "tools/*check.py", "tools/finishcases.py", "tools/keptpixels.py", "tests/fixtures/**"]
+
+[unit]
+typecheck = "npx tsc --noEmit"
+related = "npx vitest related --run"
+full = "npx vitest run"
+
+# tests that read a file by path (vitest related cannot see these); glob -> test files
+[unit.map]
+"src/**" = ["tests/literals.test.ts", "tests/random.test.ts", "tests/fonts.test.ts"]
+"src/engine/**" = ["tests/parts.test.ts"]
+"src/app/App.tsx" = ["tests/advanced.test.ts"]
+"src/app/state.ts" = ["tests/advanced.test.ts"]
+"index.html" = ["tests/literals.test.ts"]
+"public/LICENSES.txt" = ["tests/library.test.ts"]
+"tests/fixtures/v1-kept.json" = ["tests/layers.test.ts"]
+"tests/fixtures/v3-library-r29.json" = ["tests/moods.test.ts"]
+"tests/fixtures/fontsource-*" = ["tests/fonts.test.ts"]
+"tools/fetch_fonts.py" = ["tests/fonts.test.ts"]
+"tools/fontsource.py" = ["tests/fonts.test.ts"]
+"docs/design/pairings.md" = ["tests/fonts.test.ts"]
+
+[smoke]
+build = "npx vite build"
+command = "python3 tools/smoke.py"
+parts_env = "RSTR_SMOKE_PARTS"
+# the order the parts run in (tools/smoke.py, R25 comment)
+parts = ["e1", "e2", "track", "e3", "e4", "e5", "library", "moods", "logo", "tiles", "export", "japanese", "fonts", "bench", "app"]
+# a changed file that matches default_for and no entry of smoke.map runs the part nearest the core rules (spec 9.2)
+default = ["e1"]
+default_for = ["src/**", "index.html", "public/**"]
+timeout_minutes = 35
+
+# changed file glob -> the smoke parts nearest it; an empty list: no part (and no default)
+[smoke.map]
+"public/LICENSES.txt" = []
+"src/app/**" = ["app"]
+"src/engine/finish*.ts" = ["e3"]
+"src/engine/pixels.ts" = ["e3"]
+"src/engine/export.ts" = ["export", "e4"]
+"src/engine/png.ts" = ["export"]
+"src/engine/advanced.ts" = ["e4"]
+"src/engine/photo*.ts" = ["e5"]
+"src/engine/treat.ts" = ["e5"]
+"src/photos.ts" = ["e5"]
+"src/engine/logo*.ts" = ["logo"]
+"src/logos.ts" = ["logo"]
+"src/engine/mood.ts" = ["moods"]
+"src/engine/energy.ts" = ["moods"]
+"src/data/moods.ts" = ["moods"]
+"src/data/palettes/**" = ["library"]
+"src/engine/recolour.ts" = ["library"]
+"src/engine/parts/**/tiles.ts" = ["tiles"]
+"src/engine/japanese.ts" = ["japanese"]
+"src/engine/vertical.ts" = ["japanese"]
+"src/engine/parts/shared/vertical.ts" = ["japanese"]
+"src/engine/parts/shared/track.ts" = ["track"]
+"src/fonts.ts" = ["fonts"]
+"src/fontcss.ts" = ["fonts"]
+"src/data/pairings*" = ["fonts"]
+"src/engine/measure.ts" = ["fonts"]
+"src/engine/marks.ts" = ["e2"]
+"src/engine/markdraw.ts" = ["e2"]
+"src/engine/graphics/**" = ["e2"]
+"src/engine/parts/graphics/**" = ["e2"]
+"tools/smoke.py" = ["e1"]
+"tools/common.py" = ["e1"]
+"tools/appcheck.py" = ["app"]
+"tools/exportcheck.py" = ["export"]
+"tools/fontcheck.py" = ["fonts"]
+"tools/jpcheck.py" = ["japanese"]
+"tools/tilescheck.py" = ["tiles"]
+"tools/finishcases.py" = ["e3"]
+"tools/keptpixels.py" = ["library"]
+
+[seed]
+# the small seed tier of the row gate: tools/smoke.py reads these (the patch adds RSTR_SMOKE_N; RSTR_LOGO_N exists)
+small = { RSTR_SMOKE_N = "20", RSTR_LOGO_N = "20" }
+
+[quarantine]
+# a part or test file goes here only with a dated line and two failing runs (workflows/quarantine.md)
+parts = []
+tests = []
