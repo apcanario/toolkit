@@ -1,2 +1,36 @@
 # toolkit
-Shared build, test and media tools for my projects
+
+Shared public build, test, verify, narrative, media, token and lean-code tools for Pedro's projects.
+
+## Notice
+
+This repository is **public**. No private data, no content from the private vault, and no person's name other than Pedro's may appear here.
+
+## Folders
+
+| Folder | What lives here | Built in |
+|---|---|---|
+| `gate/` | Lean test gate: related unit tests, fingerprinted smoke parts, resume ledger, quarantine | Step B1 |
+| `verify/` | Shared Playwright Test + axe-core rule pack for static sites | Step C1 |
+| `narrative/` | Evidence ledger extractor and fact gate for project narratives | Step E1 |
+| `media/` | Media kit: stills (F1) and deterministic motion capture (F3) | Steps F1, F3 |
+| `tokens/` | Design Tokens 2025.10 schema, CSS extractor and builder | Step G1 |
+| `lean/` | Lean code report tool and budgets for TypeScript and Python | Step H1 |
+| `workflows/` | Reusable GitHub Actions templates (deploy filter, nightly run, quarantine) | Step B2 |
+
+## How to consume (pinned tag)
+
+Always pin a release tag so consuming repos stay reproducible.
+
+- **Node tools** (`devDependencies` in `package.json`):
+  ```json
+  "toolkit": "github:apcanario/toolkit#v0.1.0"
+  ```
+- **Python tools**:
+  ```bash
+  pip install git+https://github.com/apcanario/toolkit@v0.1.0
+  ```
+
+## Licence
+
+MIT — see `LICENSE`.
