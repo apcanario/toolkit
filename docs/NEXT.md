@@ -1,10 +1,9 @@
 # Next
 
-Skeleton complete (`v0.1.0`, 2026-12-21, step A4). Gate built with `GATE_TIER` rule (`v0.3.0`, 2026-12-21, step B1): `gate/`. Workflow templates built (2026-12-21, step B2): `workflows/` (`paths-ignore.md`, `full-nightly.yml`, `quarantine.md`).
+Skeleton complete (`v0.1.0`, 2026-12-21, step A4). Gate built with `GATE_TIER` rule (`v0.3.0`, 2026-12-21, step B1): `gate/`. Workflow templates built (2026-12-21, step B2): `workflows/` (`paths-ignore.md`, `full-nightly.yml`, `quarantine.md`). Narrative ledger and fact gate built (`v0.4.0`, 2026-12-21, step E1): `narrative/` (`ledger.py`, `factgate.py`, `extract.py`).
 
 ## Unblocked toolkit steps (tracked in vault `system/restructure/RUNSHEET.md`)
 - `C1` — Shared Playwright + axe-core rule pack in `verify/` (C-cloud, Opus).
-- `E1` — Ledger script and fact gate in `narrative/` (G-cloud, Neon).
 - `F1` — Media kit (stills) in `media/` (C-cloud, Sonnet).
 - `G1` — Token schema, extractor and builder trial in `tokens/` (G-cloud, Neon).
 - `H1` — Lean report tool and budgets in `lean/` (G-cloud, Neon).
