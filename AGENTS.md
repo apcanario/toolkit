@@ -1,0 +1,32 @@
+# AGENTS.md — apcanario/toolkit
+
+## Privacy rule (hard limit)
+
+This repository is **PUBLIC**.
+- Never add private data, credentials, tokens, or personal details.
+- Never copy any file or excerpt from `apcanario/personal-assistant-vault`.
+- No person's name other than Pedro's may appear in code, docs, tests, fixtures or commit messages.
+
+## Pipeline router
+
+Follow `system/pipeline/router.md` in `apcanario/personal-assistant-vault` when the vault is attached. Work on a branch, run the checks below before pushing, and end every session by updating `docs/NEXT.md`.
+
+## Layout
+
+- `gate/` — lean test gate (step B1)
+- `verify/` — Playwright + axe-core rule pack (step C1)
+- `narrative/` — evidence ledger and fact gate (step E1)
+- `media/` — stills (step F1) and motion capture (step F3)
+- `tokens/` — Design Tokens 2025.10 schema, extractor and builder (step G1)
+- `lean/` — lean code report and budgets (step H1)
+- `workflows/` — reusable GitHub Actions templates (step B2)
+
+## Checks and CI
+
+CI (`.github/workflows/ci.yml`) runs on every push and pull request:
+1. Packaging checks: `npm pack --dry-run` and `pip install --no-deps .`.
+2. Per-folder unit tests across all seven folders (passes when a folder has no tests yet).
+
+## Releases
+
+Consuming repos pin a git tag (`#v0.1.0` for npm, `@v0.1.0` for pip). Bump `package.json`, `pyproject.toml`, `CHANGELOG.md` and the README install example together when cutting a new tag.
