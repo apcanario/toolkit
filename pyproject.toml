@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "apcanario-toolkit"
-version = "0.5.0"
+version = "0.6.0"
 description = "Shared build, test, verify, narrative, media, token and lean-code tools for Pedro's projects."
 readme = "README.md"
 license = { text = "MIT" }
@@ -13,3 +13,6 @@ requires-python = ">=3.11"
 [tool.setuptools]
 py-modules = []
 packages = []
+
+[project.optional-dependencies]
+media = ["playwright==1.66.1"]

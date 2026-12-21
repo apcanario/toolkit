@@ -32,6 +32,9 @@ jobs:
           git diff --exit-code -- verify/dist || { echo "::error::verify/dist is stale: run node verify/build.mjs and commit"; exit 1; }
           cd verify && npx playwright test
 
+      - name: Install media kit dependency (same Playwright version, same Chromium)
+        run: pip install playwright==1.66.1
+
       - name: Run folder unit tests
         run: |
           set -euo pipefail
