@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-21 — v0.6.0 (Step F1, media kit, stills)
+- `media/` (Python 3.11+; Playwright `==1.66.1` is the only dependency, extra `media`): `common.py` (config, token flattening, static server, browser launch, freeze rules), `shots.py` (screens x sizes at device scale 2 into `portfolio/shots/` and `store/`; fixed viewport, fixed `Date` through `page.clock`, reduced motion, animations off, fonts and images awaited), `card.py` (HTML template + tokens to the share card 1200x630 and the Play feature graphic 1024x500, device scale 1 so the pixels are exact), `sheet.py` (contact sheet of a folder, with names and pixel sizes), `icons.py` (wrapper that runs the app's own drawing script, checks the 1,024 px source, then `@capacitor/assets@4.0.0 generate`; does not replace the drawing script), `hashes.py` (`write` and `check` of `media.lock`, SHA-256 per output, exit 1 on changed, missing or new).
+- `media.toml` schema documented in `media/README.md`; a tiny fixture app, template, tokens and icon script in `media/fixtures/`.
+- `media/test_media.py`: 19 tests with a real Chromium (sizes, destinations, clock freeze across wall-clock time, equal hashes on a second run, exact card pixels, sheet, lock changes, icons wrapper).
+- CI installs `playwright==1.66.1` before the folder tests. Tag `v0.6.0`.
+
 ## 2026-12-21 — v0.5.0 (Step C1, verify rule pack)
 - `verify/`: one Playwright Test package (TypeScript; `@playwright/test` 1.66.1 as a peer, `@axe-core/playwright` 4.14.1) with 17 rules in `verify/rules/`, each `check(page, opts)`: overflow, clipped, images, contrast (axe `color-contrast`, incomplete listed as not measured), diagram, motion, measure, small, shots, cover, words, collide, rhythm, targets, hosts, console, print.
 - `verify/config.ts` (site config: base folder, pages, widths, themes, theme switch, thresholds, exemptions from `theme.css` comment lines `@scroll`, `@clamp`, `@min`, `@rhythm`, `@target`); `verify/run.ts` (serves the folder, one load per page and theme, resizes through the widths, reruns the layout rules with every `<details>` open); `verify/reporter.ts` (writes `verify-report.json`, fails a rule that examined nothing).

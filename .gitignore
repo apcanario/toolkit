@@ -7,3 +7,5 @@ build/
 playwright-report/
 test-results/
 verify-report.json
+media/fixtures/out/
+media/**/.card-render.html

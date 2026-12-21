@@ -1,0 +1,55 @@
+# Fixture config: every key the media kit reads.
+[app]
+dir = "app"                 # built folder; or `url = "http://..."`
+
+[tokens]
+file = "tokens.json"
+
+[time]
+fixed = "2026-01-01T12:00:00Z"
+
+[out]
+shots = "out/portfolio/shots"
+store = "out/store"
+cards = "out/store"
+lock = "out/media.lock"
+
+[sizes.phone]
+width = 390
+height = 844
+scale = 2
+to = ["shots", "store"]
+
+[sizes.tablet]
+width = 820
+height = 1180
+scale = 2
+to = ["shots"]
+
+[[screens]]
+name = "home"
+route = "/"
+wait = "#clock"
+
+[[screens]]
+name = "detail"
+route = "/"
+clicks = ["#go"]
+wait = "#detail-text"
+sizes = ["phone"]
+
+[cards.share]
+template = "tmpl/card.html"
+vars = { title = "Fixture", tagline = "Same input, same pixels" }
+
+[cards.feature]
+template = "tmpl/card.html"
+out = "feature-graphic.png"
+vars = { title = "Fixture", tagline = "Play graphic" }
+
+[icons]
+script = "python3 make_icon.py out/assets/icon-only.png"
+source = "out/assets/icon-only.png"
+background = "#0a0a0c"
+platforms = ["android"]
+cwd = "."
