@@ -30,3 +30,8 @@ No rstr commit in the last 50 touches one style file alone; `8dabe87` is the sma
 - Engine: missed, about 56 min (unit 3085 s). The cost is `vitest related`: an engine file is imported by every test.
 - To reach 10 minutes rstr needs a seed count for its unit tests as well as its smoke, and a per-part seed floor where a
   check holds a share (e1 layer ceilings need 200 seeds). Both are changes to rstr's checks: a decision for step B4.
+
+## Decision after the measurement (Pedro, 2026-12-21)
+One universal rule: `GATE_TIER` (see `gate/README.md`, step 3). The gate sets it from v0.3.0. Step B4 converts rstr:
+its unit tests and smoke read `GATE_TIER`, share checks such as `e1`'s layer ceilings run only at `full`, and
+`rstr.patch` (written before the decision, with `RSTR_SMOKE_N`) is replaced. B4 must show the engine commit under 10 minutes.
