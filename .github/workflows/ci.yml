@@ -23,10 +23,19 @@ jobs:
           npm pack --dry-run
           pip install --no-deps .
 
+      - name: Verify rule pack (dist up to date, then the planted-fault tests)
+        run: |
+          set -euo pipefail
+          npm ci
+          npx playwright install --with-deps chromium
+          node verify/build.mjs
+          git diff --exit-code -- verify/dist || { echo "::error::verify/dist is stale: run node verify/build.mjs and commit"; exit 1; }
+          cd verify && npx playwright test
+
       - name: Run folder unit tests
         run: |
           set -euo pipefail
-          for dir in gate verify narrative media tokens lean workflows; do
+          for dir in gate narrative media tokens lean workflows; do
             ran=0
             if find "$dir" -maxdepth 4 -type f -name '*_test.py' | grep -q .; then
               python3 -m unittest discover -s "$dir" -p '*_test.py'
