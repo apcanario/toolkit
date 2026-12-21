@@ -1,9 +1,10 @@
 # Next
 
-Skeleton complete (`v0.1.0`, 2026-12-21, step A4). Gate built with `GATE_TIER` rule (`v0.3.0`, 2026-12-21, step B1): `gate/`. Workflow templates built (2026-12-21, step B2): `workflows/` (`paths-ignore.md`, `full-nightly.yml`, `quarantine.md`). Narrative ledger and fact gate built (`v0.4.0`, 2026-12-21, step E1): `narrative/` (`ledger.py`, `factgate.py`, `extract.py`).
+Skeleton complete (`v0.1.0`, 2026-12-21, step A4). Gate built with `GATE_TIER` rule (`v0.3.0`, 2026-12-21, step B1): `gate/`. Workflow templates built (2026-12-21, step B2): `workflows/` (`paths-ignore.md`, `full-nightly.yml`, `quarantine.md`). Narrative ledger and fact gate built (`v0.4.0`, 2026-12-21, step E1): `narrative/` (`ledger.py`, `factgate.py`, `extract.py`). Verify rule pack built (`v0.5.0`, 2026-12-21, step C1): `verify/`, 17 rules, each proved by a planted fault.
 
 ## Unblocked toolkit steps (tracked in vault `system/restructure/RUNSHEET.md`)
-- `C1` — Shared Playwright + axe-core rule pack in `verify/` (C-cloud, Opus).
+- `C2` — Old and new verify side by side in portfolio; agreement table (C-laptop, Sonnet). Portfolio config: `verify/README.md`, "The portfolio's old thresholds".
+- `C4` — Inventory of learning's 4,459-line verify (G-cloud, Neon).
 - `F1` — Media kit (stills) in `media/` (C-cloud, Sonnet).
 - `G1` — Token schema, extractor and builder trial in `tokens/` (G-cloud, Neon).
 - `H1` — Lean report tool and budgets in `lean/` (G-cloud, Neon).
@@ -11,3 +12,9 @@ Skeleton complete (`v0.1.0`, 2026-12-21, step A4). Gate built with `GATE_TIER` r
 ## Open from B1 (for B3/B4; decided 2026-12-21: the `GATE_TIER` rule, `gate/README.md` step 3)
 - rstr: `vitest related` on one engine file selects every test file (51 min); the row gate cannot meet 10 minutes there without a seed count for the unit tests too. See `gate/adopt/rstr-measure.md`.
 - rstr: the 20-seed tier fails smoke part `e1` on its layer-share ceilings (calibrated at 200 seeds; at 200 it passes). See `gate/adopt/rstr-measure.md`.
+
+## Open from C1 (for C2)
+- contrast: axe `color-contrast` takes 3:1 for large text (24 px, or 18.66 px bold); the old tool took 4.5:1 for all text. A large text between 3:1 and 4.5:1 is an expected "old yes, new no" row.
+- rhythm: the pack's default is 6 px (the brief); the portfolio's old tool used 16 px. C2 must set `thresholds.rhythm: 16`.
+- targets, console, print are new rules: the old tool has no column for them.
+- motion runs once per theme at every width with one screenshot pair at the last width; the old tool took a screenshot pair at every width.

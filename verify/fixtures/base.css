@@ -1,0 +1,13 @@
+:root { --fg: #111; --bg: #fff; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fg: #eee; --bg: #111; color-scheme: dark; } }
+:root[data-theme="dark"] { --fg: #eee; --bg: #111; color-scheme: dark; }
+html, body { background: var(--bg); color: var(--fg); }
+body { margin: 0; padding: 16px; font: 16px/1.5 sans-serif; }
+main { max-width: 40em; }
+p, li, figcaption, summary { max-width: 60ch; }
+a { color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+figure { margin: 24px 0; }
+.frame { overflow-x: auto; }
+button { min-width: 44px; min-height: 44px; font: inherit; color: var(--fg); background: var(--bg); border: 2px solid var(--fg); }
+summary { display: block; min-height: 44px; line-height: 44px; cursor: pointer; }

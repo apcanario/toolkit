@@ -1,0 +1,5 @@
+// A site's config, as tests/report.spec.ts runs it: OUT is where the report goes.
+import { verifyConfig } from '../../dist/index.js';
+
+export default verifyConfig({ testDir: '.', testMatch: 'verify.site.ts', outputDir: `${process.env.OUT}/results` },
+  `${process.env.OUT}/verify-report.json`);

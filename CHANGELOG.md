@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-21 — v0.5.0 (Step C1, verify rule pack)
+- `verify/`: one Playwright Test package (TypeScript; `@playwright/test` 1.66.1 as a peer, `@axe-core/playwright` 4.14.1) with 17 rules in `verify/rules/`, each `check(page, opts)`: overflow, clipped, images, contrast (axe `color-contrast`, incomplete listed as not measured), diagram, motion, measure, small, shots, cover, words, collide, rhythm, targets, hosts, console, print.
+- `verify/config.ts` (site config: base folder, pages, widths, themes, theme switch, thresholds, exemptions from `theme.css` comment lines `@scroll`, `@clamp`, `@min`, `@rhythm`, `@target`); `verify/run.ts` (serves the folder, one load per page and theme, resizes through the widths, reruns the layout rules with every `<details>` open); `verify/reporter.ts` (writes `verify-report.json`, fails a rule that examined nothing).
+- `verify/fixtures/`: a clean page and one fault page per rule; `verify/tests/`: 20 tests (clean page has 0 findings, each fault page only its own rule, a whole run through `dist/`).
+- `verify/dist/`: the sources with types stripped by `verify/build.mjs` (Node's `stripTypeScriptTypes`), because Node does not strip types inside `node_modules`. `package.json` exports `toolkit/verify`.
+- CI: installs Chromium, checks `verify/dist` is current, runs the pack's tests. Tag `v0.5.0` (the brief named `v0.2.0`; `v0.2.0` to `v0.4.0` were taken by steps B1 and E1).
+
 ## 2026-12-21 — v0.4.0 (Step E1, narrative)
 - `narrative/ledger.py` (standard library, Python 3.11+): `build --repo <path> --since <commit|none> --out portfolio/ledger.jsonl` reads `docs/CHANGELOG.md`, `docs/BACKLOG.md`, `portfolio/notes.md`, `docs/decisions/*.md` and `git log` after the mark, writing verbatim claim rows (`id`, `text`, `source`, `locator`, `commit`, `kind`, `label`) with idempotent append; `mark --repo <path>` writes `last_read` in `portfolio/case.toml`.
 - `narrative/factgate.py` (standard library, Python 3.11+): `check --ledger <file> --text <file>...` verifies every number (with unit), date, proper name, quoted string and URL against the ledger or `portfolio/facts-allow.txt`, prints `PASS` or `<file>:<line>` failures (exit 1), and warns (without failing) on ledger-backed numbers dropped from a previous version of the text.

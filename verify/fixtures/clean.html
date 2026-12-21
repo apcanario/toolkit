@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A clean page</title><link rel="stylesheet" href="base.css">
+<style>@media (prefers-reduced-motion: no-preference) { .pulse { animation: pulse 2s infinite; } }
+@keyframes pulse { 50% { opacity: .9; } } .scroller { overflow-x: auto; } .scroller div { width: 900px; height: 10px; }</style></head>
+<body><main>
+<button class="theme-switch" type="button">Theme</button>
+<h1>A clean page</h1>
+<p class="pulse">A short paragraph of reading text with <a href="https://example.com/">a link in the sentence</a> that keeps its measure.</p>
+<figure><img src="img.svg" alt="A grey box" width="300" height="150"><figcaption>An image drawn at its own size.</figcaption></figure>
+<figure class="diagram"><div class="frame"><svg width="200" height="60" viewBox="0 0 200 60"><rect width="200" height="60" fill="#888"/><text x="10" y="36" font-size="14">Label</text></svg></div></figure>
+<div class="scroller"><div></div></div>
+<details><summary>More</summary><p>Text that shows when the fold is open.</p></details>
+<script>document.querySelector(".theme-switch").addEventListener("click", () => { const d = document.documentElement;
+  const now = d.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  d.dataset.theme = now === "dark" ? "light" : "dark"; });</script>
+</main></body></html>
