@@ -21,6 +21,7 @@ shared = ["index.html"]
 typecheck = "TYPECHECK"
 related = "RELATED --run"
 full = "FULL"
+slow = ["tests/big.test.ts"]
 
 [unit.map]
 "docs/data.md" = ["tests/data.test.ts"]
@@ -126,10 +127,10 @@ class PlanTest(unittest.TestCase):
         self.repo.change("src/logo.ts")
         p = self.repo.plan()
         self.assertEqual(p["kind"], "related")
-        self.assertEqual(p["unit"], "RELATED --run src/logo.ts --exclude tests/slow.test.ts")
+        self.assertEqual(p["unit"], "RELATED --run src/logo.ts --exclude tests/big.test.ts --exclude tests/slow.test.ts")
         self.assertEqual(p["typecheck"], "TYPECHECK")
         self.assertEqual(p["parts"], ["logo"])
-        self.assertEqual(p["seed"], {"N": "20"})
+        self.assertEqual(p["seed"], {"GATE_TIER": "small", "N": "20"})
         self.assertEqual(p["build"], "BUILD")
 
     def test_unmapped_source_file_runs_the_default_part(self):
@@ -154,10 +155,10 @@ class PlanTest(unittest.TestCase):
         self.repo.change("package.json")
         p = self.repo.plan()
         self.assertEqual(p["kind"], "force")
-        self.assertEqual(p["unit"], "FULL --exclude tests/slow.test.ts")
+        self.assertEqual(p["unit"], "FULL --exclude tests/big.test.ts --exclude tests/slow.test.ts")
         self.assertEqual(p["parts"], ["core", "logo", "app"])
         self.assertEqual(p["quarantined"], ["flaky"])
-        self.assertEqual(p["seed"], {"N": "20"})
+        self.assertEqual(p["seed"], {"GATE_TIER": "small", "N": "20"})
 
     def test_force_glob_with_star(self):
         self.repo.change("vite.config.ts")
@@ -188,13 +189,13 @@ class PlanTest(unittest.TestCase):
         self.assertEqual(p["changed"], ["src/app/App.tsx", "src/app/New.tsx"])
         self.assertEqual(p["parts"], ["app"])
 
-    def test_full_runs_everything_with_no_seed_tier(self):
+    def test_full_runs_everything_at_the_full_tier(self):
         p = self.repo.plan(full=True)
         self.assertEqual(p["kind"], "full")
         self.assertEqual(p["unit"], "FULL")  # the full run keeps quarantined tests and parts
         self.assertEqual(p["parts"], ["core", "logo", "app", "flaky"])
         self.assertEqual(p["quarantined"], [])
-        self.assertEqual(p["seed"], {})
+        self.assertEqual(p["seed"], {"GATE_TIER": "full"})
 
     def test_full_one_part(self):
         p = self.repo.plan(full=True, only_part="logo")
@@ -238,7 +239,8 @@ class RunTest(unittest.TestCase):
         self.calls = []
         self.result = "pass"
         self._execute = gate.execute
-        gate.execute = lambda repo, cmd, env, timeout: (self.calls.append((cmd, env.get("PARTS"))) or (self.result, 0.1))
+        self.envs = {}
+        gate.execute = lambda repo, cmd, env, timeout: (self.calls.append((cmd, env.get("PARTS"))) or self.envs.setdefault(env.get("PARTS") or cmd, env) or True) and (self.result, 0.1)
 
     def tearDown(self):
         gate.execute = self._execute
@@ -267,6 +269,13 @@ class RunTest(unittest.TestCase):
         self.go()
         self.assertIn(("SMOKE", "logo"), self.calls)
         self.assertEqual(self.calls[0][0], "TYPECHECK")
+
+    def test_every_test_step_runs_at_the_small_tier(self):
+        self.repo.change("src/logo.ts")
+        self.go()
+        self.assertEqual(self.envs["logo"]["GATE_TIER"], "small")
+        unit_cmd = next(c for c, _p in self.calls if c.startswith("RELATED"))
+        self.assertEqual(self.envs[unit_cmd], {"GATE_TIER": "small"})
 
     def test_failed_part_is_not_skipped(self):
         self.repo.change("src/logo.ts")

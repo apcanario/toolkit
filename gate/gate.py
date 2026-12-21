@@ -4,6 +4,10 @@
     gate.py plan --base <ref>          print the plan as JSON (nothing is run)
     gate.py run --base <ref>           run the plan; write .gate/ledger.json; exit 1 if anything failed
     gate.py run --full                 every part, the full unit suite, the full seed tier (the nightly run)
+
+The tier: every step of the row gate runs with GATE_TIER=small, of the full run with GATE_TIER=full. A test or smoke
+check that loops over seeds or cases uses its small count when GATE_TIER is "small", else its full count; a check
+that asserts a share (a percentage over many seeds) runs only at full. A repo with no such loop ignores it.
     gate.py run --full --part <name>   one part of the full run (a CI matrix cell)
 
 Options: --repo <dir> (default: the current folder), --config <file> (default: <repo>/.agent/gate.toml),
@@ -26,6 +30,7 @@ import tomllib
 LEDGER = os.path.join(".gate", "ledger.json")
 UNIT = "unit"
 TYPECHECK = "typecheck"
+TIER = "GATE_TIER"
 
 
 # ---------------------------------------------------------------- globs
@@ -76,6 +81,7 @@ def load_config(path: str) -> dict:
     q = cfg.setdefault("quarantine", {})
     q.setdefault("parts", [])
     q.setdefault("tests", [])
+    cfg["unit"].setdefault("slow", [])
     unknown = [p for globs_parts in smoke["map"].values() for p in globs_parts if p not in smoke["parts"]]
     unknown += [p for p in smoke["default"] + q["parts"] if p not in smoke["parts"]]
     if unknown:
@@ -112,6 +118,7 @@ def make_plan(cfg: dict, changed: list, full: bool = False, only_part: str | Non
         if only_part and only_part not in smoke["parts"]:
             raise SystemExit(f"no part {only_part} in smoke.parts")
         plan["reasons"] = {p: ["--full"] for p in parts}
+        plan["seed"] = {TIER: "full"}
         if not only_part:
             plan["typecheck"] = unit.get("typecheck")
             plan["unit"] = unit.get("full")
@@ -147,13 +154,14 @@ def make_plan(cfg: dict, changed: list, full: bool = False, only_part: str | Non
             plan["typecheck"] = unit.get("typecheck")
         parts = [p for p in smoke["parts"] if p in reasons]
         plan["reasons"] = {p: reasons[p] for p in parts}
-        plan["seed"] = dict(cfg["seed"]["small"])
+        plan["seed"] = {TIER: "small", **cfg["seed"]["small"]}
     # quarantine: left out of the row gate, named in the plan; the full run still runs it
     held = [] if full else q["parts"]
     plan["quarantined"] = [p for p in parts if p in held]
     plan["parts"] = [p for p in parts if p not in held]
-    if plan["unit"] and q["tests"] and not full:
-        plan["unit"] += "".join(" --exclude " + shlex.quote(t) for t in q["tests"])
+    # slow tests not yet on GATE_TIER, and quarantined tests: left out of the row gate, run in the full run
+    if plan["unit"] and not full:
+        plan["unit"] += "".join(" --exclude " + shlex.quote(t) for t in unit["slow"] + q["tests"])
     if plan["parts"]:
         plan["build"] = smoke.get("build")
     if not (plan["parts"] or plan["unit"] or plan["typecheck"]):
@@ -221,10 +229,11 @@ def run(repo: str, cfg: dict, plan: dict, fresh: bool) -> dict:
     smoke = cfg["smoke"]
     every = cfg["gate"]["source"] + cfg["gate"]["shared"] + cfg["gate"]["force"]
     steps = []
+    tier = {TIER: plan["seed"][TIER]}
     if plan["typecheck"]:
         steps.append((TYPECHECK, plan["typecheck"], every, {}, None))
     if plan["unit"]:
-        steps.append((UNIT, plan["unit"], every, {}, None))
+        steps.append((UNIT, plan["unit"], every, tier, None))
     for p in plan["parts"]:
         env = {**plan["seed"], smoke["parts_env"]: p}
         steps.append((p, smoke["command"], part_globs(cfg, p), env, smoke["timeout_minutes"] * 60))
