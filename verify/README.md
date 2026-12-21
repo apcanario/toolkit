@@ -6,7 +6,7 @@ Shared Playwright Test and axe-core rule pack for static sites. It replaces each
 
 1. Add the toolkit and Playwright as dev dependencies (pin the tag):
    ```json
-   "devDependencies": { "toolkit": "github:apcanario/toolkit#v0.4.0", "@playwright/test": "1.66.1" }
+   "devDependencies": { "toolkit": "github:apcanario/toolkit#v0.5.0", "@playwright/test": "1.66.1" }
    ```
 2. `playwright.config.ts`:
    ```ts

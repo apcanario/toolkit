@@ -1,11 +1,10 @@
 # Next
 
-Skeleton complete (`v0.1.0`, 2026-12-21, step A4). Gate built with `GATE_TIER` rule (`v0.3.0`, 2026-12-21, step B1): `gate/`. Workflow templates built (2026-12-21, step B2): `workflows/` (`paths-ignore.md`, `full-nightly.yml`, `quarantine.md`). Verify rule pack built (`v0.4.0`, 2026-12-21, step C1): `verify/`, 17 rules, each proved by a planted fault.
+Skeleton complete (`v0.1.0`, 2026-12-21, step A4). Gate built with `GATE_TIER` rule (`v0.3.0`, 2026-12-21, step B1): `gate/`. Workflow templates built (2026-12-21, step B2): `workflows/` (`paths-ignore.md`, `full-nightly.yml`, `quarantine.md`). Narrative ledger and fact gate built (`v0.4.0`, 2026-12-21, step E1): `narrative/` (`ledger.py`, `factgate.py`, `extract.py`). Verify rule pack built (`v0.5.0`, 2026-12-21, step C1): `verify/`, 17 rules, each proved by a planted fault.
 
 ## Unblocked toolkit steps (tracked in vault `system/restructure/RUNSHEET.md`)
 - `C2` — Old and new verify side by side in portfolio; agreement table (C-laptop, Sonnet). Portfolio config: `verify/README.md`, "The portfolio's old thresholds".
 - `C4` — Inventory of learning's 4,459-line verify (G-cloud, Neon).
-- `E1` — Ledger script and fact gate in `narrative/` (G-cloud, Neon).
 - `F1` — Media kit (stills) in `media/` (C-cloud, Sonnet).
 - `G1` — Token schema, extractor and builder trial in `tokens/` (G-cloud, Neon).
 - `H1` — Lean report tool and budgets in `lean/` (G-cloud, Neon).
