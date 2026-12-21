@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-21 — Step B2 (workflows)
+- `workflows/paths-ignore.md`: deploy filter block for Pages, APK and AAB workflows, plus the rule and deployable-path lists for Markdown-content sites (`wado-ryu`, `bielsko26`, `learning`).
+- `workflows/full-nightly.yml`: scheduled + `workflow_dispatch` workflow that plans from `.agent/gate.toml`, runs full typecheck/unit tests and a `fail-fast: false` matrix of smoke parts (`gate.py run --full --part <name>` at `GATE_TIER=full`), merges and uploads `.gate/ledger.json`, and opens or updates one GitHub issue named `"Full run failed"` on failure.
+- `workflows/quarantine.md`: quarantine rule requiring a dated entry and two failing runs; skipped in the row gate, always run in the nightly.
+- `workflows/README.md` updated and `workflows/test_workflows.py` added (5 tests).
+
 ## 2026-12-21 — v0.3.0 (Step B1, tier rule)
 - `gate.py` runs every step with `GATE_TIER=small` in the row gate and `GATE_TIER=full` in the full run (unit tests too, not only smoke parts). Decision of Pedro, 2026-12-21: one rule for every repo; a loop over seeds or cases uses its small count at `small`; a share check runs only at `full`.
 - New key `unit.slow`: test files not yet on `GATE_TIER`; left out of the row gate, kept in the full run.

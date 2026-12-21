@@ -1,0 +1,363 @@
+name: Full nightly gate
+
+# Copy to .github/workflows/full-nightly.yml in a repo that uses toolkit/gate.
+# Runs the full suite (GATE_TIER=full, including quarantined checks and slow tests)
+# in a matrix of smoke parts, uploads the merged .gate/ledger.json, and opens or
+# updates one GitHub issue named "Full run failed" when any step fails.
+
+on:
+  schedule:
+    # 03:30 UTC daily
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+    inputs:
+      part:
+        description: 'Optional single smoke part to run (blank runs unit + all parts)'
+        required: false
+        default: ''
+      fresh:
+        description: 'Ignore any cached ledger for this run'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: full-nightly-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  TOOLKIT_REF: v0.3.0
+  NODE_VERSION: '22'
+  PYTHON_VERSION: '3.12'
+  GATE_CONFIG: .agent/gate.toml
+
+jobs:
+  plan:
+    name: Plan full run
+    runs-on: ubuntu-latest
+    outputs:
+      parts: ${{ steps.plan.outputs.parts }}
+      has_parts: ${{ steps.plan.outputs.has_parts }}
+      has_unit: ${{ steps.plan.outputs.has_unit }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Checkout toolkit
+        uses: actions/checkout@v4
+        with:
+          repository: apcanario/toolkit
+          ref: ${{ env.TOOLKIT_REF }}
+          path: .toolkit
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Compute full gate plan
+        id: plan
+        env:
+          INPUT_PART: ${{ github.event_name == 'workflow_dispatch' && inputs.part || '' }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+
+          cmd = ["python3", ".toolkit/gate/gate.py", "plan", "--full", "--config", os.environ["GATE_CONFIG"]]
+          part = os.environ.get("INPUT_PART", "").strip()
+          if part:
+              cmd += ["--part", part]
+          out = subprocess.check_output(cmd, text=True)
+          print(out)
+          plan = json.loads(out)
+          parts = plan.get("parts", [])
+          has_unit = bool(plan.get("typecheck") or plan.get("unit")) and not part
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"parts={json.dumps(parts)}\n")
+              fh.write(f"has_parts={'true' if parts else 'false'}\n")
+              fh.write(f"has_unit={'true' if has_unit else 'false'}\n")
+          PY
+
+  unit:
+    name: Full typecheck and unit tests
+    needs: plan
+    if: needs.plan.outputs.has_unit == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Checkout toolkit
+        uses: actions/checkout@v4
+        with:
+          repository: apcanario/toolkit
+          ref: ${{ env.TOOLKIT_REF }}
+          path: .toolkit
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          elif [ -f package.json ]; then
+            npm install
+          fi
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          fi
+
+      - name: Restore gate ledger for this run
+        uses: actions/cache@v4
+        with:
+          path: .gate
+          key: gate-ledger-unit-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            gate-ledger-unit-${{ github.run_id }}-
+
+      - name: Run full typecheck and unit suite (GATE_TIER=full)
+        env:
+          FRESH: ${{ github.event_name == 'workflow_dispatch' && inputs.fresh || false }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          sys.path.insert(0, ".toolkit/gate")
+          import gate
+
+          cfg = gate.load_config(os.environ["GATE_CONFIG"])
+          plan = gate.make_plan(cfg, [], full=True)
+          plan["parts"] = []
+          plan["build"] = None
+          report = gate.run(".", cfg, plan, fresh=os.environ.get("FRESH") == "true")
+          print(json.dumps(report, indent=2))
+          sys.exit(0 if report["passed"] else 1)
+          PY
+
+      - name: Upload unit ledger
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-ledger-unit
+          path: .gate/ledger.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+  parts:
+    name: Full smoke (${{ matrix.part }})
+    needs: plan
+    if: needs.plan.outputs.has_parts == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJson(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Checkout toolkit
+        uses: actions/checkout@v4
+        with:
+          repository: apcanario/toolkit
+          ref: ${{ env.TOOLKIT_REF }}
+          path: .toolkit
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          elif [ -f package.json ]; then
+            npm install
+          fi
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          fi
+          if [ -f package.json ] && node -e "const p=require('./package.json'); const d={...p.dependencies,...p.devDependencies}; process.exit(d.playwright || d['@playwright/test'] ? 0 : 1)"; then
+            npx playwright install --with-deps chromium
+          fi
+          if python3 -c "import playwright" 2>/dev/null; then
+            python3 -m playwright install --with-deps chromium
+          fi
+
+      - name: Restore gate ledger for this run
+        uses: actions/cache@v4
+        with:
+          path: .gate
+          key: gate-ledger-${{ matrix.part }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            gate-ledger-${{ matrix.part }}-${{ github.run_id }}-
+
+      - name: Run gate part (GATE_TIER=full)
+        env:
+          PART: ${{ matrix.part }}
+          FRESH: ${{ github.event_name == 'workflow_dispatch' && inputs.fresh || false }}
+        run: |
+          EXTRA=""
+          if [ "$FRESH" = "true" ]; then
+            EXTRA="--fresh"
+          fi
+          python3 .toolkit/gate/gate.py run --full --part "$PART" --config "$GATE_CONFIG" $EXTRA
+
+      - name: Upload part ledger
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-ledger-${{ matrix.part }}
+          path: .gate/ledger.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+  report:
+    name: Merge ledger and report failures
+    needs: [plan, unit, parts]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download part ledgers
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: gate-ledger-*
+          path: .gate-parts
+
+      - name: Merge ledgers and inspect results
+        id: summarize
+        env:
+          PLAN_RESULT: ${{ needs.plan.result }}
+          UNIT_RESULT: ${{ needs.unit.result }}
+          PARTS_RESULT: ${{ needs.parts.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SHA: ${{ github.sha }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, time
+
+          merged = {}
+          for path in sorted(glob.glob(".gate-parts/**/ledger.json", recursive=True)):
+              try:
+                  with open(path) as fh:
+                      data = json.load(fh)
+                  if isinstance(data, dict):
+                      merged.update(data)
+              except (OSError, ValueError):
+                  pass
+
+          os.makedirs(".gate", exist_ok=True)
+          with open(".gate/ledger.json", "w") as fh:
+              json.dump(merged, fh, indent=2, sort_keys=True)
+
+          failed_steps = sorted(
+              [(name, info) for name, info in merged.items() if info.get("result") != "pass"]
+          )
+          job_results = {
+              "plan": os.environ["PLAN_RESULT"],
+              "unit": os.environ["UNIT_RESULT"],
+              "parts": os.environ["PARTS_RESULT"],
+          }
+          any_job_failed = any(v in ("failure", "cancelled") for v in job_results.values())
+          failed = any_job_failed or bool(failed_steps)
+
+          date = time.strftime("%Y-%m-%d", time.gmtime())
+          lines = [
+              f"## Full nightly gate ({date})",
+              "",
+              f"- **Commit:** `{os.environ['SHA'][:7]}` on `{os.environ['REF_NAME']}`",
+              f"- **Run:** {os.environ['RUN_URL']}",
+              f"- **Jobs:** plan={job_results['plan']}, unit={job_results['unit']}, parts={job_results['parts']}",
+              "",
+          ]
+          if merged:
+              lines += ["| Step | Result | Seconds |", "|---|---|---|"]
+              for name in sorted(merged):
+                  info = merged[name]
+                  lines.append(f"| `{name}` | {info.get('result', '?')} | {info.get('seconds', '?')} |")
+              lines.append("")
+
+          summary_md = "\n".join(lines)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:
+              fh.write(summary_md + "\n")
+
+          failed_names = ", ".join(f"`{name}` ({info.get('result', '?')})" for name, info in failed_steps)
+          if not failed_names and any_job_failed:
+              failed_names = ", ".join(f"{k}={v}" for k, v in job_results.items() if v in ("failure", "cancelled"))
+
+          issue_body = summary_md + (
+              "Quarantine rule (`toolkit/workflows/quarantine.md`): a check goes into `[quarantine]` "
+              "in `.agent/gate.toml` only with a dated line and two failing runs.\n"
+          )
+          comment_body = f"- **{date}** (`{os.environ['SHA'][:7]}`): failed {failed_names} — {os.environ['RUN_URL']}\n"
+
+          with open(".gate/issue-body.md", "w") as fh:
+              fh.write(issue_body)
+          with open(".gate/comment-body.md", "w") as fh:
+              fh.write(comment_body)
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"failed={'true' if failed else 'false'}\n")
+          PY
+
+      - name: Upload merged ledger
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-ledger
+          path: .gate/ledger.json
+          retention-days: 30
+
+      - name: Open or update "Full run failed" issue
+        if: steps.summarize.outputs.failed == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const title = 'Full run failed';
+            const body = fs.readFileSync('.gate/issue-body.md', 'utf8');
+            const comment = fs.readFileSync('.gate/comment-body.md', 'utf8');
+
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 100,
+            });
+            const existing = issues.find((i) => !i.pull_request && i.title === title);
+
+            if (existing) {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body,
+              });
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body: comment,
+              });
+              core.info(`Updated issue #${existing.number}: ${title}`);
+            } else {
+              const created = await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+              });
+              core.info(`Created issue #${created.data.number}: ${title}`);
+            }
