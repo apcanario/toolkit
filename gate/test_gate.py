@@ -1,0 +1,290 @@
+"""Tests for gate.py plan (and the ledger skip of run) on fixture git repos. Run: python3 -m unittest (in gate/)."""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import gate  # noqa: E402
+
+CONFIG = """
+[gate]
+docs = ["**/*.md", "docs/**"]
+force = ["package.json", "vite.config.*", "tests/helpers.ts"]
+source = ["src/**", "tests/**/*.test.ts"]
+shared = ["index.html"]
+
+[unit]
+typecheck = "TYPECHECK"
+related = "RELATED --run"
+full = "FULL"
+
+[unit.map]
+"docs/data.md" = ["tests/data.test.ts"]
+
+[smoke]
+build = "BUILD"
+command = "SMOKE"
+parts_env = "PARTS"
+parts = ["core", "logo", "app", "flaky"]
+default = ["core"]
+default_for = ["src/**", "index.html"]
+
+[smoke.map]
+"src/logo.ts" = ["logo"]
+"src/app/**" = ["app"]
+"src/flaky.ts" = ["flaky"]
+"src/notes.txt" = []
+
+[seed]
+small = { N = "20" }
+
+[quarantine]
+parts = ["flaky"]
+tests = ["tests/slow.test.ts"]
+"""
+
+FILES = {
+    "README.md": "readme\n",
+    "docs/guide.md": "guide\n",
+    "docs/data.md": "data read by a test\n",
+    "package.json": "{}\n",
+    "index.html": "<html></html>\n",
+    "src/engine.ts": "export const a = 1;\n",
+    "src/logo.ts": "export const logo = 1;\n",
+    "src/app/App.tsx": "export const App = 1;\n",
+    "src/flaky.ts": "export const f = 1;\n",
+    "src/notes.txt": "notes\n",
+    "tests/engine.test.ts": "test\n",
+    "tests/helpers.ts": "helper\n",
+}
+
+
+def sh(repo, *args):
+    subprocess.run(["git", "-C", repo, *args], check=True, capture_output=True)
+
+
+class FixtureRepo:
+    def __init__(self, config=CONFIG):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.path = self.tmp.name
+        sh(self.path, "init", "-q")
+        sh(self.path, "config", "user.email", "gate@test")
+        sh(self.path, "config", "user.name", "gate")
+        os.makedirs(os.path.join(self.path, ".agent"))
+        self.write(".agent/gate.toml", config)
+        for f, text in FILES.items():
+            self.write(f, text)
+        self.write(".gitignore", ".gate/\n")
+        sh(self.path, "add", "-A")
+        sh(self.path, "commit", "-q", "-m", "base")
+        sh(self.path, "tag", "base")
+
+    def write(self, rel, text):
+        path = os.path.join(self.path, rel)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as fh:
+            fh.write(text)
+
+    def change(self, *rels, commit=True):
+        for rel in rels:
+            self.write(rel, "changed " + rel + "\n")
+        if commit:
+            sh(self.path, "add", "-A")
+            sh(self.path, "commit", "-q", "-m", "change")
+
+    def plan(self, **kw):
+        cfg = gate.load_config(os.path.join(self.path, ".agent", "gate.toml"))
+        return gate.make_plan(cfg, gate.changed_files(self.path, "base"), **kw)
+
+    def close(self):
+        self.tmp.cleanup()
+
+
+class PlanTest(unittest.TestCase):
+    def setUp(self):
+        self.repo = FixtureRepo()
+
+    def tearDown(self):
+        self.repo.close()
+
+    def test_docs_only_runs_nothing(self):
+        self.repo.change("README.md", "docs/guide.md")
+        p = self.repo.plan()
+        self.assertEqual(p["kind"], "nothing")
+        self.assertEqual(p["changed"], ["README.md", "docs/guide.md"])
+        self.assertIsNone(p["unit"])
+        self.assertEqual(p["parts"], [])
+
+    def test_no_change_runs_nothing(self):
+        self.assertEqual(self.repo.plan()["kind"], "nothing")
+
+    def test_one_source_file_runs_related_tests_and_its_part(self):
+        self.repo.change("src/logo.ts")
+        p = self.repo.plan()
+        self.assertEqual(p["kind"], "related")
+        self.assertEqual(p["unit"], "RELATED --run src/logo.ts --exclude tests/slow.test.ts")
+        self.assertEqual(p["typecheck"], "TYPECHECK")
+        self.assertEqual(p["parts"], ["logo"])
+        self.assertEqual(p["seed"], {"N": "20"})
+        self.assertEqual(p["build"], "BUILD")
+
+    def test_unmapped_source_file_runs_the_default_part(self):
+        self.repo.change("src/engine.ts")
+        p = self.repo.plan()
+        self.assertEqual(p["parts"], ["core"])
+        self.assertEqual(p["reasons"], {"core": ["src/engine.ts"]})
+
+    def test_empty_map_entry_runs_no_part(self):
+        self.repo.change("src/notes.txt")
+        p = self.repo.plan()
+        self.assertEqual(p["parts"], [])
+        self.assertEqual(p["kind"], "related")  # still a source file: typecheck and related tests
+
+    def test_test_file_runs_unit_only(self):
+        self.repo.change("tests/engine.test.ts")
+        p = self.repo.plan()
+        self.assertEqual(p["parts"], [])
+        self.assertIn("tests/engine.test.ts", p["unit"])
+
+    def test_force_file_runs_full_suite_and_every_part(self):
+        self.repo.change("package.json")
+        p = self.repo.plan()
+        self.assertEqual(p["kind"], "force")
+        self.assertEqual(p["unit"], "FULL --exclude tests/slow.test.ts")
+        self.assertEqual(p["parts"], ["core", "logo", "app"])
+        self.assertEqual(p["quarantined"], ["flaky"])
+        self.assertEqual(p["seed"], {"N": "20"})
+
+    def test_force_glob_with_star(self):
+        self.repo.change("vite.config.ts")
+        self.assertEqual(self.repo.plan()["kind"], "force")
+
+    def test_test_helper_forces(self):
+        self.repo.change("tests/helpers.ts")
+        self.assertEqual(self.repo.plan()["kind"], "force")
+
+    def test_quarantined_part_is_left_out(self):
+        self.repo.change("src/flaky.ts")
+        p = self.repo.plan()
+        self.assertEqual(p["parts"], [])
+        self.assertEqual(p["quarantined"], ["flaky"])
+        self.assertIsNone(p["build"])
+
+    def test_doc_read_by_a_test_is_not_docs_only(self):
+        self.repo.change("docs/data.md")
+        p = self.repo.plan()
+        self.assertEqual(p["kind"], "related")
+        self.assertIn("tests/data.test.ts", p["unit"])
+        self.assertEqual(p["parts"], [])
+
+    def test_uncommitted_and_untracked_changes_count(self):
+        self.repo.change("src/app/App.tsx", commit=False)
+        self.repo.write("src/app/New.tsx", "new\n")
+        p = self.repo.plan()
+        self.assertEqual(p["changed"], ["src/app/App.tsx", "src/app/New.tsx"])
+        self.assertEqual(p["parts"], ["app"])
+
+    def test_full_runs_everything_with_no_seed_tier(self):
+        p = self.repo.plan(full=True)
+        self.assertEqual(p["kind"], "full")
+        self.assertEqual(p["unit"], "FULL")  # the full run keeps quarantined tests and parts
+        self.assertEqual(p["parts"], ["core", "logo", "app", "flaky"])
+        self.assertEqual(p["quarantined"], [])
+        self.assertEqual(p["seed"], {})
+
+    def test_full_one_part(self):
+        p = self.repo.plan(full=True, only_part="logo")
+        self.assertEqual(p["parts"], ["logo"])
+        self.assertIsNone(p["unit"])
+
+    def test_plan_command_prints_json(self):
+        self.repo.change("src/logo.ts")
+        out = subprocess.run([sys.executable, os.path.join(HERE, "gate.py"), "plan", "--base", "base", "--repo", self.repo.path],
+                             check=True, capture_output=True, text=True).stdout
+        self.assertEqual(json.loads(out)["parts"], ["logo"])
+
+    def test_unknown_part_in_config_is_refused(self):
+        self.repo.write(".agent/gate.toml", CONFIG.replace('"src/logo.ts" = ["logo"]', '"src/logo.ts" = ["nope"]'))
+        with self.assertRaises(SystemExit):
+            gate.load_config(os.path.join(self.repo.path, ".agent", "gate.toml"))
+
+
+class GlobTest(unittest.TestCase):
+    def test_globs(self):
+        self.assertTrue(gate.matches("README.md", ["**/*.md"]))
+        self.assertTrue(gate.matches("a/b/c.md", ["**/*.md"]))
+        self.assertTrue(gate.matches("docs/x/y.txt", ["docs/**"]))
+        self.assertFalse(gate.matches("src/a.ts", ["*.ts"]))
+        self.assertTrue(gate.matches("src/engine/parts/x/tiles.ts", ["src/engine/parts/**/tiles.ts"]))
+        self.assertTrue(gate.matches("src/engine/parts/tiles.ts", ["src/engine/parts/**/tiles.ts"]))
+        self.assertTrue(gate.matches("vite.config.ts", ["vite.config.*"]))
+        self.assertFalse(gate.matches("src/vite.config.ts", ["vite.config.*"]))
+
+
+PASS = [sys.executable, "-c", "import sys; sys.exit(0)"]
+FAIL = [sys.executable, "-c", "import sys; sys.exit(1)"]
+
+
+class RunTest(unittest.TestCase):
+    """The ledger: a part green on its fingerprint is skipped; a change to its files reruns it; a failure is rerun."""
+
+    def setUp(self):
+        self.repo = FixtureRepo()
+        self.cfg = gate.load_config(os.path.join(self.repo.path, ".agent", "gate.toml"))
+        self.calls = []
+        self.result = "pass"
+        self._execute = gate.execute
+        gate.execute = lambda repo, cmd, env, timeout: (self.calls.append((cmd, env.get("PARTS"))) or (self.result, 0.1))
+
+    def tearDown(self):
+        gate.execute = self._execute
+        self.repo.close()
+
+    def go(self, fresh=False):
+        plan = gate.make_plan(self.cfg, gate.changed_files(self.repo.path, "base"))
+        return gate.run(self.repo.path, self.cfg, plan, fresh)
+
+    def test_green_part_is_skipped_and_rerun_after_a_change(self):
+        self.repo.change("src/logo.ts")
+        r = self.go()
+        self.assertTrue(r["passed"])
+        self.assertEqual([c[1] for c in self.calls if c[1]], ["logo"])
+        with open(os.path.join(self.repo.path, ".gate", "ledger.json")) as fh:
+            ledger = json.load(fh)
+        self.assertEqual(set(ledger), {"typecheck", "unit", "logo"})
+        self.assertEqual(ledger["logo"]["result"], "pass")
+        self.calls.clear()
+        r = self.go()
+        self.assertEqual(self.calls, [])
+        self.assertTrue(all(s["result"].startswith("skipped") for s in r["steps"]))
+        self.repo.change("src/logo.ts", commit=False)
+        self.repo.write("src/logo.ts", "again\n")
+        self.calls.clear()
+        self.go()
+        self.assertIn(("SMOKE", "logo"), self.calls)
+        self.assertEqual(self.calls[0][0], "TYPECHECK")
+
+    def test_failed_part_is_not_skipped(self):
+        self.repo.change("src/logo.ts")
+        self.result = "fail"
+        r = self.go()
+        self.assertFalse(r["passed"])
+        self.result = "pass"
+        self.calls.clear()
+        self.assertTrue(self.go()["passed"])
+        self.assertIn(("SMOKE", "logo"), self.calls)
+
+    def test_fresh_ignores_the_ledger(self):
+        self.repo.change("src/logo.ts")
+        self.go()
+        self.calls.clear()
+        self.go(fresh=True)
+        self.assertIn(("SMOKE", "logo"), self.calls)
+
+
+if __name__ == "__main__":
+    unittest.main()
