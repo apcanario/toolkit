@@ -23,11 +23,13 @@ from extract import NS, _GROUNDS, _TEXTS, alias_target, base_of, canonical, flat
 HERE = Path(__file__).resolve().parent
 # names that are listed first: the surfaces, the text on them and the lines between
 SURFACE = _GROUNDS + _TEXTS + ("card", "surface", "muted", "dim", "mute", "line", "line-2", "grid", "border")
-SHOWN = 12          # colours in the open list, after the surfaces
+SHOWN = 6           # main colours in the open list, after the surfaces; the rest is folded
 FAMILY = 3          # names that share `stem-` from this many on are folded as one family
 _RADIUS = re.compile(r"^(r|radius|rad|rounded)($|-|\d)|-radius$")
 _SPACE = re.compile(r"^(pad|gap|space|spacing|sp|s|group|gutter|margin)($|-|\d)|-(pad|gap|space)$")
 _TYPE_SIZE = re.compile(r"^(fs|font-size|text-size|type)($|-|\d)|-(font-size|text-size)$")
+_SURFACE_NAME = re.compile(r"^(bg|background|ground|paper|card|surface|panel)($|-)|-(bg|background|surface)$")
+_LINE_NAME = re.compile(r"^(line|border|grid|rule|divider)($|-)|-(line|border)$")
 _FONT_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9 _-]*")
 _GENERICS = {"serif": "serif", "sans-serif": "sans-serif", "monospace": "monospace", "system-ui": "system-ui",
              "ui-monospace": "monospace", "cursive": "cursive"}
@@ -159,13 +161,13 @@ def swatch(rgb, alpha: float = 1.0) -> str:
             f'<rect width="10" height="10" fill="{_hex(rgb)}"{opacity}/></svg>')
 
 
-def grade(found: float) -> str:
+def grade(found: float, kind: str | None = None) -> str:
     """What WCAG 2 AA lets a ratio do, rounded down so that a shown number never claims more than it has."""
-    word = "text" if found >= 4.5 else "large text" if found >= 3 else "not for text"
+    word = kind or ("text" if found >= 4.5 else "large text" if found >= 3 else "not for text")
     return f'<span class="sx-ratio">{int(found * 100) / 100:.2f}:1</span> <span class="sx-grade">{word}</span>'
 
 
-def _cell(theme: Theme, name: str) -> str:
+def _cell(theme: Theme, name: str, captioned: bool) -> str:
     token = theme.named.get(name)
     found = theme.colour(name)
     if token is None:
@@ -174,17 +176,19 @@ def _cell(theme: Theme, name: str) -> str:
     if name == theme.ground_name:
         note = '<span class="sx-grade">the ground</span>'
     elif (r := theme.on_ground(name)) is not None:
-        note = grade(r)
+        kind = "line" if _LINE_NAME.search(name) else "surface" if _SURFACE_NAME.search(name) else None
+        note = grade(r, kind)
     else:
         note = '<span class="sx-grade">not measured</span>'
-    return (f'<div class="sx-cell sx-{theme.set}"><span class="sx-sr">{esc(theme.label)}: </span>{shown}'
+    caption = f'<p class="sx-caption">{esc(theme.label)}</p>' if captioned else ""
+    return (f'<div class="sx-cell sx-{theme.set}">{caption}{shown}'
             f'<code>{esc(_spelled(token))}</code><p>{note}</p></div>')
 
 
 def _colour_list(ts: list[Theme], names: list[str]) -> str:
     kind = "sx-colours" if len(ts) > 1 else "sx-colours sx-one"
     return f'<ul class="{kind}">' + "".join(
-        f'<li><p class="sx-name">{esc(n)}</p><div class="sx-pair">' + "".join(_cell(t, n) for t in ts)
+        f'<li><p class="sx-name">{esc(n)}</p><div class="sx-pair">' + "".join(_cell(t, n, len(ts) > 1) for t in ts)
         + "</div></li>" for n in names) + "</ul>"
 
 
@@ -213,10 +217,12 @@ def _colours(ts: list[Theme]) -> str:
     out = ""
     if surfaces:
         out += "<h3>Ground, text and lines</h3>" + _colour_list(ts, surfaces)
+    main = [n for n in rest if (c := base.colour(n)) and c[1] >= 1][:SHOWN]
+    rest = [n for n in rest if n not in main]
+    if main:
+        out += "<h3>Main colours</h3>" + _colour_list(ts, main)
     if rest:
-        out += "<h3>Colours</h3>" + _colour_list(ts, rest[:SHOWN])
-    if rest[SHOWN:]:
-        out += _fold(plural(len(rest) - SHOWN, "more colour"), _colour_list(ts, rest[SHOWN:]))
+        out += _fold(plural(len(rest), "more colour"), _colour_list(ts, rest))
     for stem, members in families.items():
         out += _fold(f"{stem}: {plural(len(members), 'colour')}", _colour_list(ts, members))
     if aliases:
@@ -241,6 +247,31 @@ def _pairs(doc: dict, ts: list[Theme]) -> str:
             rows += (f"<li><code>{esc(pair['fg'])}</code> on <code>{esc(pair['bg'])}</code>, "
                      f"{esc(theme.label.lower())}: {esc(result)}</li>")
     return f'<h3>Declared pairs</h3><ul class="sx-plain">{rows}</ul>'
+
+
+def _button(theme: Theme, accent: str | None) -> tuple[str, str] | None:
+    """(accent name, name of the colour that reads on it at 4.5:1), or None."""
+    acc = theme.colour(accent)
+    if not acc or acc[1] < 1:
+        return None
+    for name in ("on-accent", "ks-on-accent", theme.ground_name, theme.text_name):
+        found = theme.colour(name)
+        if found and found[1] >= 1 and ratio(found[0], acc[0]) >= 4.5:
+            return accent, name
+    return None
+
+
+def _sample(ts: list[Theme], base: Theme, accent: str | None) -> str:
+    """A heading, a text, a button and a chip in the system's own colours and font. Only when the file has a ground,
+    a text, a font, and an accent with a colour that reads on it in every theme."""
+    if not (fonts_of(base) and all(t.ground and t.text and ratio(t.ground, t.text) >= 4.5 and _button(t, accent)
+                                   for t in ts)):
+        return ""
+    used = list(dict.fromkeys((base.ground_name, base.text_name, accent, _button(base, accent)[1])))
+    said = ", ".join(map(esc, used[:-1])) + " and " + esc(used[-1])
+    return ('<div class="sx-sample"><p class="sx-sample-head">A heading</p><p>A line of text on the ground.</p>'
+            '<p class="sx-controls"><span class="sx-button">A button</span><span class="sx-tag">A chip</span></p></div>'
+            f'<p class="sx-note">The sample uses the file\'s own {said}, and its font.</p>')
 
 
 def _type(base: Theme, loaded: set) -> str:
@@ -341,8 +372,14 @@ def style(doc: dict, scope: str, ts: list[Theme], accent: str | None, fonts: dic
             return ""
         acc = theme.colour(accent)
         line = over(theme.text, 0.28, theme.ground)
+        more = ""
+        if button := _button(theme, accent):
+            more = f"--sx-on:{_hex(theme.colour(button[1])[0])};"
+        card = theme.colour("card") or theme.colour("surface")
+        if card and card[1] >= 1 and ratio(card[0], theme.text) >= 4.5:
+            more += f"--sx-card:{_hex(card[0])};"
         return (f"{selector}{{--sx-bg:{_hex(theme.ground)};--sx-fg:{_hex(theme.text)};--sx-line:{_hex(line)};"
-                f"--sx-accent:{_hex(over(acc[0], acc[1], theme.ground)) if acc else _hex(line)};}}")
+                f"--sx-accent:{_hex(over(acc[0], acc[1], theme.ground)) if acc else _hex(line)};{more}}}")
 
     by_label = {t.label: t for t in ts}
     first = by_label.get("Light", ts[0])
@@ -360,6 +397,9 @@ def style(doc: dict, scope: str, ts: list[Theme], accent: str | None, fonts: dic
     mono = next((f for n, f in found if "mono" in n), None)
     if mono:
         out += f".{scope}{{--sx-mono:{_stack(mono)};}}"
+    radius = next((px for n, t in base.named.items() if _RADIUS.search(n) and (px := _px(t, base.all)) is not None), None)
+    if radius is not None:
+        out += f".{scope}{{--sx-r:{max(0, min(radius, 24)):g}px;}}"
     for _, names in found:
         slot = re.sub(r"[^a-z0-9]+", "-", names[0].lower()).strip("-")
         out += f".{scope} .sx-f-{slot}{{font-family:{_stack(names)};}}"
@@ -410,9 +450,9 @@ def render(doc: dict, name: str, *, scope: str = "sx-page", ground: str | None =
             f'<p class="sx-glance">{esc(" · ".join(glance))}</p>'
             + "".join(f'<p class="sx-note">{esc(n)}</p>' for n in notes)
             + (f'<p><a href="{esc(source)}">The token file</a></p>' if source else "") + "</header>"
+            f'<section><h2>Type</h2>{_sample(ts, base, accent)}{_type(base, set(fonts))}</section>'
             f'<section><h2>Colour</h2>{_pairs(doc, ts)}{_colours(ts)}'
             '<p class="sx-note">Ratios follow WCAG 2: text needs 4.5:1, large text 3:1.</p></section>'
-            f'<section><h2>Type</h2>{_type(base, set(fonts))}</section>'
             f'<section><h2>Space</h2>{spacing}</section>'
             f'<section><h2>The rest</h2>{_others(doc, ts, set(dims))}</section></article>')
     return body, style(doc, scope, ts, accent, fonts)

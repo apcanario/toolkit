@@ -6,6 +6,10 @@
 - Four examples in `design/fixtures/directions/` (instrument panel, editorial page, poster, calm app), run in CI.
 - `design/rules.site.mjs` takes `DESIGN_ALLOW_EMPTY` (a mono body leaves the rule `measure` nothing to read); `design/shots.mjs` draws an overview with one column for each direction it got.
 
+## 2026-12-22 — v0.19.1 (Step G3, the showcase for a reader)
+- `tokens/showcase.py`: "Light" and "Dark" over the two columns; Type comes before Colour, with one sample (heading, text, button, chip) in the system's own colours and font when the file has a ground, a text, a font and a readable accent; only the surfaces and six main colours are open, the rest is folded; a colour that its name calls a surface or a line says so and not "not for text".
+
+
 ## 2026-12-22 — v0.19.0 (Step G3, showcase)
 - `tokens/extract.py`: the set names say what the sets hold. A dark-first CSS (`:root` dark, light by a media query or `data-theme`) gave a set `light` with the dark values; now the base set is `dark`, the override `light`, and the file has `"base": "dark"`. Evidence: `color-scheme`, then a `prefers-color-scheme` or `data-theme` block of the page (not what `:not()` names), then the luminance of ground and text. With none, the base set is `base` and the report says why. A light-first file is written byte for byte as before. `build.mjs` and `contrast.py` read `base`.
 - Files committed before: `--check` still passes (exit 0) and prints a `warning:` line on a dark-first one. Extracted again with `--force` they change set names (seen in `learning` and `groovebox`; the built CSS is the same). Read a re-extracted file only with the tools of this version or later.

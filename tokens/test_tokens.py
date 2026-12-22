@@ -225,6 +225,28 @@ class Showcase(unittest.TestCase):
         self.assertIn("passes 4.5", out)
         self.assertIn("prefers-color-scheme:dark", out)
 
+    def test_captions_over_the_two_columns_and_type_before_colour(self):
+        body = showcase.render(self.doc, "Demo")[0]
+        self.assertIn('<p class="sx-caption">Light</p>', body)
+        self.assertIn('<p class="sx-caption">Dark</p>', body)
+        self.assertLess(body.index("<h2>Type</h2>"), body.index("<h2>Colour</h2>"))
+
+    def test_the_sample_needs_font_and_accent(self):
+        self.assertNotIn("sx-sample", showcase.render(self.doc, "Demo")[0])
+        css = ':root{--bg:#fff;--fg:#000;--accent:#900;--card:#eee;--line:#ddd;--faint:#eee;--r:6px;--sans:"A B",serif}'
+        body, own = showcase.render(extract.build_document(css), "Demo")
+        self.assertIn("sx-sample", body)
+        self.assertIn("own bg, fg and accent, and its font", body)
+        self.assertIn("--sx-r:6px", own)
+        self.assertIn(">surface</span>", body)
+        self.assertIn(">line</span>", body)
+        self.assertEqual(body.count(">not for text</span>"), 1)   # --faint alone: its name says nothing
+
+    def test_only_surfaces_and_main_colours_are_open(self):
+        css = ":root{--bg:#fff;--fg:#000;" + "".join(f"--c{i}:#{i}{i}{i};" for i in range(9)) + "}"
+        body = showcase.render(extract.build_document(css), "Demo")[0]
+        self.assertIn("<summary>3 more colours</summary>", body)
+
     def test_a_failing_pair_is_shown_as_failing(self):
         doc = extract.build_document(":root{--bg:#fff;--fg:#000;--faint:#ccc} /* @pairs --faint/--bg */")
         body = showcase.render(doc, "Demo")[0]
