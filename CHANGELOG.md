@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-22 — v0.25.1 (Step P12, gap 12: the nightly run's toolkit checkout)
+- `workflows/full-nightly.yml`: each job moves the toolkit checkout from `.toolkit` to `$RUNNER_TEMP/toolkit` before a check runs. In the workspace, a test runner of the repo collected the toolkit's own tests: groovebox's first nightly run was red at `.toolkit/tokens/build.test.mjs`, while its 93 own files passed. A test runs the step and finds no file of the toolkit in the workspace. On a scratch vitest repo: red before, 1 file and 1 test after.
+- A repo that copied the workflow (groovebox, ram) takes the new copy; a product of the template gets it with `copier update`.
+
 ## 2026-12-22 — v0.25.0 (Step P12, the gaps of the pilot, and `adopt.py`)
 v0.24.0 is step P10 (its pull request was open first).
 The pilot of the shared pipeline (rdr) found eleven gaps. Each has a test that fails on v0.23.0.
