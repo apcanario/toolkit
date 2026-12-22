@@ -1,5 +1,13 @@
 # Next
 
+Switchboard seed built (2026-12-22, step S1): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. Next rows of the plan: S2 (front check) and S3 (five more parts).
+
+## Open from S1
+- `docs/plans/s1-switchboard.html` is a copy of the built page for this row only: delete it when Pedro has seen it. `docs/plans/s1/` has the pictures of the pull request.
+- Not seen: a real phone.
+- The switches are native radios until S3 brings the choice part. The page for the portfolio, with one CSS file per front end and no-JS pages, is S9.
+- esc: the glass of the sheet is a little deeper than in the app, so that white words reach 4.5:1. The app itself has 3:1 to 4.4:1 there.
+
 Release path built (`v0.26.0`, 2026-12-22, step P10): `release/`, in the template and in `drift/`. No repo uses it yet.
 
 ## Open from P10
