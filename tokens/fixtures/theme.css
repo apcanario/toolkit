@@ -1,0 +1,23 @@
+/* Small theme for the token tests.
+   @pairs --ink/--ground --hi/--hi-bg */
+:root {
+  --ground: #EFECE3;
+  --ink: #161614;
+  --hi: #FF5A1F;
+  --hi-bg: transparent;
+  --sans: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --s4: 16px;
+  --gap: var(--s4);
+  --fade: .5;
+  --breath: 8s;
+  --lift: 0 2px 6px 0 rgba(0, 0, 0, .2);
+  --pad: clamp(14px, 2vw, 24px);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --ground: #131311; --ink: #ECE8DE; }
+}
+:root[data-theme="dark"] { --ground: #131311; --ink: #ECE8DE; }
+@media (min-width: 768px) { :root { --s4: 20px; --rail: 9rem; } }
+.topo .g20 { --grow: .02; }
+body { color: var(--ink); background: var(--ground); padding: var(--s4); }

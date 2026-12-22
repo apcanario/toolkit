@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-22 — v0.7.0 (Step G1, tokens)
+- `tokens/extract.py` (standard library): CSS to a first `design/tokens.json` (sets per theme and block, everything `primitive`, pairs copied from `@pairs` comments) and `design/tokens-report.md` (defined values with proposed semantic names; hard-coded values with no token). `--check` validates tiers, themes, types, aliases and stored spellings.
+- `tokens/contrast.py` (standard library): WCAG 2 ratio of each declared pair in light and dark; fails under 4.5.
+- `tokens/build.mjs`: token file to CSS with Style Dictionary 5.8.1, chosen over Terrazzo 2.11.0 (equal output, less config, no workaround). Optional peer dependency. Trial in `tokens/trial/`.
+- `tokens/test_tokens.py` (20 tests) and `tokens/build.test.mjs` (2 tests).
+
 ## 2026-12-21 — v0.6.0 (Step F1, media kit, stills)
 - `media/` (Python 3.11+; Playwright `==1.66.1` is the only dependency, extra `media`): `common.py` (config, token flattening, static server, browser launch, freeze rules), `shots.py` (screens x sizes at device scale 2 into `portfolio/shots/` and `store/`; fixed viewport, fixed `Date` through `page.clock`, reduced motion, animations off, fonts and images awaited), `card.py` (HTML template + tokens to the share card 1200x630 and the Play feature graphic 1024x500, device scale 1 so the pixels are exact), `sheet.py` (contact sheet of a folder, with names and pixel sizes), `icons.py` (wrapper that runs the app's own drawing script, checks the 1,024 px source, then `@capacitor/assets@4.0.0 generate`; does not replace the drawing script), `hashes.py` (`write` and `check` of `media.lock`, SHA-256 per output, exit 1 on changed, missing or new).
 - `media.toml` schema documented in `media/README.md`; a tiny fixture app, template, tokens and icon script in `media/fixtures/`.

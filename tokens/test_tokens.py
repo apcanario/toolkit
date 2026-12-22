@@ -1,0 +1,158 @@
+import copy
+import io
+import json
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE / "trial")]
+
+import compare  # noqa: E402
+import contrast  # noqa: E402
+import extract  # noqa: E402
+
+CSS = (HERE / "fixtures" / "theme.css").read_text(encoding="utf-8")
+
+
+def quiet(fn, argv):
+    out = io.StringIO()
+    with redirect_stdout(out), redirect_stderr(out):
+        code = fn(argv)
+    return code, out.getvalue()
+
+
+def token(doc, set_name, name):
+    return doc["sets"][set_name]["primitive"][name]
+
+
+class Extract(unittest.TestCase):
+    def setUp(self):
+        self.doc = extract.build_document(CSS)
+
+    def test_sets_and_targets(self):
+        self.assertEqual(list(self.doc["sets"]), ["light", "dark", "min-width-768px", "topo-g20"])
+        targets = self.doc["$extensions"][extract.NS]["targets"]
+        self.assertEqual([t["set"] for t in targets].count("dark"), 2)
+        self.assertEqual(set(self.doc["sets"]["dark"]["primitive"]), {"ground", "ink"})
+
+    def test_values_are_in_the_format(self):
+        self.assertEqual(token(self.doc, "light", "ink")["$value"]["colorSpace"], "srgb")
+        self.assertEqual(token(self.doc, "light", "s4")["$value"], {"value": 16, "unit": "px"})
+        self.assertEqual(token(self.doc, "light", "breath")["$value"], {"value": 8, "unit": "s"})
+        self.assertEqual(token(self.doc, "light", "sans")["$value"][1], "Arial Narrow")
+        self.assertEqual(token(self.doc, "light", "lift")["$type"], "shadow")
+        self.assertEqual(token(self.doc, "light", "gap"), {"$type": "dimension", "$value": "{primitive.s4}"})
+        self.assertEqual(token(self.doc, "light", "pad")["$type"], "string")
+
+    def test_only_primitive_and_pairs_as_declared(self):
+        self.assertEqual({tier for t in self.doc["sets"].values() for tier in t}, {"primitive"})
+        self.assertEqual(self.doc["$extensions"][extract.NS]["pairs"],
+                         [{"fg": "ink", "bg": "ground"}, {"fg": "hi", "bg": "hi-bg"}])
+
+    def test_hard_coded_value_with_no_token_is_listed(self):
+        planted = CSS + ".x { color: #123456; margin: 13px; padding: 16px; border-color: #FF5A1F; }\n"
+        found = {r["value"] for r in extract.audit(planted, extract.build_document(planted))}
+        self.assertEqual(found, {"#123456", "13px"})
+
+    def test_report_proposes_a_semantic_name(self):
+        text = extract.report(CSS, self.doc, "theme.css")
+        self.assertIn("color.text.ink", text)
+        self.assertIn("0 distinct values.", text)
+
+    def test_cli_does_not_overwrite(self):
+        with tempfile.TemporaryDirectory() as d:
+            argv = [str(HERE / "fixtures" / "theme.css"), "--out", d]
+            self.assertEqual(quiet(extract.main, argv)[0], 0)
+            self.assertEqual(quiet(extract.main, argv)[0], 2)
+            self.assertEqual(quiet(extract.main, argv + ["--force"])[0], 0)
+            self.assertEqual(quiet(extract.main, ["--check", f"{d}/tokens.json"]), (0, "PASS\n"))
+
+
+class Validate(unittest.TestCase):
+    def setUp(self):
+        self.doc = extract.build_document(CSS)
+
+    def assert_error(self, part):
+        errors = extract.validate(self.doc)
+        self.assertTrue(any(part in e for e in errors), errors)
+
+    def test_clean(self):
+        self.assertEqual(extract.validate(self.doc), [])
+
+    def test_component_points_at_primitive(self):
+        self.doc["sets"]["light"]["component"] = {"card": {"$type": "color", "$value": "{primitive.ink}"}}
+        self.assert_error("never points at a primitive")
+
+    def test_component_points_at_semantic(self):
+        self.doc["sets"]["light"]["semantic"] = {"text": {"$type": "color", "$value": "{primitive.ink}"}}
+        self.doc["sets"]["light"]["component"] = {"card": {"$type": "color", "$value": "{semantic.text}"}}
+        self.assertEqual(extract.validate(self.doc), [])
+
+    def test_edited_value_with_old_spelling(self):
+        token(self.doc, "light", "ink")["$value"] = extract.parse_color("#000000")
+        self.assert_error("does not match $value")
+
+    def test_override_without_spelling(self):
+        del token(self.doc, "dark", "ink")["$extensions"]
+        self.assert_error("must store one too")
+
+    def test_theme_with_a_new_name(self):
+        self.doc["sets"]["dark"]["primitive"]["new"] = {"$type": "string", "$value": "x"}
+        self.assert_error("same names")
+
+    def test_type_outside_the_subset(self):
+        token(self.doc, "light", "pad")["$type"] = "typography"
+        self.assert_error("not in the subset")
+
+
+class Contrast(unittest.TestCase):
+    def setUp(self):
+        self.doc = extract.build_document(CSS)
+        self.pairs = self.doc["$extensions"][extract.NS]["pairs"]
+        self.pairs[:] = [{"fg": "ink", "bg": "ground"}]
+
+    def test_pass_in_both_themes(self):
+        lines, failed = contrast.check(self.doc)
+        self.assertEqual((len(lines), failed), (2, 0), lines)
+
+    def test_planted_pair_under_4_5_fails(self):
+        self.pairs.append({"fg": "hi", "bg": "ground"})
+        lines, failed = contrast.check(self.doc)
+        self.assertEqual(failed, 1, lines)  # orange passes on the dark ground, not on the light one
+        self.assertIn("FAIL light --hi on --ground: 2.64", "\n".join(lines))
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d, "t.json")
+            path.write_text(json.dumps(self.doc))
+            self.assertEqual(quiet(contrast.main, [str(path)])[0], 1)
+
+    def test_known_ratio(self):
+        self.assertAlmostEqual(contrast.ratio([0, 0, 0], [1, 1, 1]), 21.0)
+
+    def test_transparent_ground_must_be_declared(self):
+        self.pairs[:] = [{"fg": "ink", "bg": "hi-bg"}]
+        self.assertEqual(contrast.check(self.doc)[1], 2)
+        self.pairs[0]["under"] = "ground"
+        self.assertEqual(contrast.check(self.doc)[1], 0)
+
+    def test_no_pairs_and_unknown_name_fail(self):
+        self.pairs[:] = []
+        self.assertEqual(contrast.check(self.doc)[1], 1)
+        self.pairs.append({"fg": "nope", "bg": "ground"})
+        self.assertEqual(contrast.check(self.doc)[1], 2)
+
+
+class Compare(unittest.TestCase):
+    def test_order_and_spaces_do_not_count(self):
+        self.assertEqual(compare.compare(":root{--a: f(1px, 2px);--b:1px}",
+                                         ":root {\n --b: 1px;\n --a: f( 1px,2px );\n}"), [])
+
+    def test_a_changed_or_missing_value_counts(self):
+        self.assertEqual(len(compare.compare(":root{--a:.5;--b:1px}", ":root{--a:0.5}")), 2)
+        self.assertEqual(compare.compare(":root{--a:.5}", ":root{--a:0.5}", by_value=True), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
