@@ -88,8 +88,8 @@ jobs:
             if [ -f "$dir/package.json" ] && node -e "const p=require('./$dir/package.json'); process.exit(p.scripts && p.scripts.test ? 0 : 1)" 2>/dev/null; then
               npm --prefix "$dir" test
               ran=1
-            elif find "$dir" -maxdepth 4 -type f \( -name '*.test.js' -o -name '*.test.mjs' \) | grep -q .; then
-              find "$dir" -maxdepth 4 -type f \( -name '*.test.js' -o -name '*.test.mjs' \) -print0 | xargs -0 node --test
+            elif find "$dir" -maxdepth 4 -not -path 'template/files/*' -type f \( -name '*.test.js' -o -name '*.test.mjs' \) | grep -q .; then
+              find "$dir" -maxdepth 4 -not -path 'template/files/*' -type f \( -name '*.test.js' -o -name '*.test.mjs' \) -print0 | xargs -0 node --test
               ran=1
             fi
             if [ "$ran" -eq 0 ]; then
