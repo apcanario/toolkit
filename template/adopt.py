@@ -20,6 +20,7 @@ import argparse
 import datetime
 import importlib.util
 import json
+import os
 import pathlib
 import re
 import shlex
@@ -69,7 +70,8 @@ release = load("adopt_release", TOOLKIT / "release" / "release.py")
 class Run:
     """One adoption: what was done, what was not, and what a person must decide."""
 
-    def __init__(self, repo, source, ref):
+    def __init__(self, repo, source, ref, guarded=True):
+        self.guarded = guarded
         self.repo, self.source, self.ref = repo, source, ref
         self.did, self.hand, self.kept = [], [], []
         self.first = not self.path(".copier-answers.yml").is_file()      # the first run writes the changelog entry
@@ -177,7 +179,7 @@ class Run:
         own = self.path("design/README.md").is_file()
         if own:                                     # the repo's own file: copier would ask, and nobody answers
             argv += ["--skip", "design/README.md"]
-        got = self.sh([*argv, self.source, "."])
+        got = self.sh([*argv, self.source, "."], env={**os.environ, **({} if self.guarded else {"ADOPT_NO_GUARD": "1"})})
         if got.returncode or not self.path(".copier-answers.yml").is_file():
             self.hand.append("copier copy failed; nothing else was done:\n      " + (got.stderr or got.stdout).strip()[-600:])
             raise SystemExit(self.report(1))
@@ -220,6 +222,10 @@ class Run:
     # ---------- 2. the guard ----------
 
     def guard(self, check=False):
+        if not check and not self.guarded:
+            self.kept.append("guard: not touched (--no-guard)")
+            self.hand.append("guard: `guard/install.py <repo>`, or `guard/update-all.sh` for a repo that has one")
+            return 0, ""
         argv = [sys.executable, str(TOOLKIT / "guard" / "install.py"), str(self.repo)] + (["--check"] if check else [])
         got = subprocess.run(argv, capture_output=True, text=True, encoding="utf-8", errors="replace")
         if check:
@@ -236,13 +242,16 @@ class Run:
             return
         base = "fastlane/metadata/android"
         have = [f for f in self.files() if f.startswith(base + "/") and f.endswith(("title.txt", "short_description.txt", "full_description.txt"))]
-        old = [f for f in self.files() if f.startswith("store/") and f.endswith((".md", ".txt"))]
-        pictures = [f for f in self.files() if f.startswith("store/") and f.endswith((".png", ".jpg", ".jpeg", ".webp"))]
+        place = re.compile(r"(^|/)(store|play|play-store|listing)/|(^|/)(store-|play-)?listing[^/]*$", re.I)
+        near = [f for f in self.files() if place.search(f) and "archive/" not in f and not f.startswith("scripts/release/")
+                and (f.split("/")[0] not in DOC_DIRS or f.startswith("store/"))]
+        old = [f for f in near if f.endswith((".md", ".txt"))]
+        pictures = [f for f in near if f.endswith((".png", ".jpg", ".jpeg", ".webp"))]
         if old and len(have) < 3:
             self.hand.append(f"listing: the store text is in {shorten(old, 6)}. `release.py listing` and the gate part `release` "
                              f"read only `{base}/<locale>/`: move it there as `title.txt` (30 characters), "
                              "`short_description.txt` (80), `full_description.txt` (4,000), one file each, the text alone"
-                             + (f"; the pictures ({len(pictures)} in store/) as `images/icon.png` (512x512), "
+                             + (f"; the pictures ({len(pictures)} next to it) as `images/icon.png` (512x512), "
                                 "`images/featureGraphic.png` (1024x500), `images/phoneScreenshots/`" if pictures else "")
                              + ". Then `python3 scripts/release/release.py listing`")
         elif len(have) < 3:
@@ -1018,13 +1027,14 @@ def main(argv=None):
     p.add_argument("--source", default=SOURCE, help="what copier renders: gh:apcanario/toolkit, or a clone of it")
     p.add_argument("--vcs-ref", help="default: the commit of this toolkit (it must be on GitHub for the default source)")
     p.add_argument("--on-main", action="store_true", help="do not stop when the repo is on main")
+    p.add_argument("--no-guard", action="store_true", help="write no guard file: a session with the deny rules cannot")
     p.add_argument("--log", nargs=2, metavar=("TITLE", "TEXT"), help="write only one changelog entry")
     a = p.parse_args(argv)
     repo = pathlib.Path(a.repo).resolve()
     if not (repo / ".git").exists():
         p.error("give the folder of a git repo")
     head = subprocess.run(["git", "-C", str(TOOLKIT), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-    run = Run(repo, a.source, a.vcs_ref or head or "main")
+    run = Run(repo, a.source, a.vcs_ref or head or "main", guarded=not a.no_guard)
     if a.log:
         name = (run.profile().get("paths") or {}).get("changelog") or "docs/CHANGELOG.md"
         if not run.read(name).strip():

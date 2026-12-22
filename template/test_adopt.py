@@ -237,8 +237,11 @@ class Hints(unittest.TestCase):
         self.assertIn("listing: the store text is in store/listing.md, store/notes.txt.", run.hand[0])
         self.assertIn("`fastlane/metadata/android/<locale>/`", run.hand[0])
         for words in ("`title.txt` (30 characters)", "`short_description.txt` (80)", "`full_description.txt` (4,000)",
-                      "the pictures (1 in store/)", "release.py listing"):
+                      "the pictures (1 next to it)", "release.py listing"):
             self.assertIn(words, run.hand[0])
+        kit = self.repo({"android/build.gradle": "x", "kit/play/listing.md": "x", "kit/player.md": "x"})
+        kit.listing()
+        self.assertIn("the store text is in kit/play/listing.md.", kit.hand[0])
         base = "fastlane/metadata/android/en-US/"
         moved = self.repo({**files, **{base + n: "x" for n in ("title.txt", "short_description.txt", "full_description.txt")}})
         moved.listing()
@@ -547,7 +550,7 @@ class OldRepo(unittest.TestCase):
 class NoRelease(unittest.TestCase):
     """A site with no version and a data repo: no release file, and the reason in the profile."""
 
-    def adopted(self, profile, package):
+    def adopted(self, profile, package, *more):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         repo, toolkit = pathlib.Path(tmp.name) / "site", OldRepo.toolkit_copy(pathlib.Path(tmp.name))
@@ -564,8 +567,15 @@ class NoRelease(unittest.TestCase):
         OldRepo.sh(repo, "git", "commit", "-q", "-m", "site")
         out = io.StringIO()
         with contextlib.redirect_stdout(out), mock_env(env):
-            self.assertEqual(adopt.main([str(repo), "--source", str(toolkit), "--vcs-ref", "HEAD", "--on-main"]), 0)
+            self.assertEqual(adopt.main([str(repo), "--source", str(toolkit), "--vcs-ref", "HEAD", "--on-main", *more]), 0)
         return repo, out.getvalue()
+
+    def test_no_guard_writes_no_guard_file(self):
+        repo, out = self.adopted(PROFILE, '{"name": "site"}\n', "--no-guard")
+        self.assertTrue((repo / ".copier-answers.yml").is_file())
+        for name in ("scripts/guard", ".agent/guard.lock", ".claude/settings.json", ".github/workflows/gate.yml"):
+            self.assertFalse((repo / name).exists(), name)
+        self.assertIn("guard: not touched (--no-guard)", out)
 
     def test_no_file_and_an_on_purpose_reason(self):
         for profile, package, why in (

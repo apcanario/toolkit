@@ -586,6 +586,17 @@ class Install(Repo):
         self.assertFalse((self.repo / "tools/tokens.mjs").exists())
         self.assertEqual(self.check()[0], 0)
 
+    def test_a_repo_can_say_that_its_tokens_css_is_written_by_hand(self):
+        self.put("design/tokens.json", "{}\n")
+        self.put("tokens.css", "")
+        self.assertEqual(self.check()[0], 1)
+        with open(self.repo / ".agent/profile.toml", "a", encoding="utf-8") as fh:
+            fh.write('[on_purpose]\ntokens = "a person writes tokens.css"\n')
+        self.assertEqual(self.check()[0], 0)
+        with mock.patch("builtins.print"):
+            install.install(self.repo)
+        self.assertFalse((self.repo / "tools/tokens.mjs").exists())
+
     def test_the_token_check_is_copied_and_locked_only_with_a_built_css(self):
         self.assertFalse((self.repo / "tools/tokens.mjs").exists())
         self.assertNotIn("tools/tokens.mjs", (self.repo / ".agent/guard.lock").read_text())

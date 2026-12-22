@@ -401,9 +401,19 @@ def hook(files):
     return [("hook", "hook", f"SessionStart hook calls a file that is missing: {', '.join(gone)}", "")] if gone else []
 
 
-def nightly(files):
-    """A repo with the guard and no nightly run: every check must then be in the row gate, and the repo says so."""
-    if ".github/workflows/gate.yml" not in files or ".github/workflows/full-nightly.yml" in files:
+def nightly(files, toolkit=TOOLKIT):
+    """A repo with the guard and no nightly run: every check must then be in the row gate, and the repo says so.
+
+    A copy of the workflow is compared with the toolkit's; the commit of the toolkit and the pins of actions do not count."""
+    name = ".github/workflows/full-nightly.yml"
+    if name in files:
+        digest_of = load_guard(toolkit).digest
+        have, want = (digest_of(re.sub(rb"(?m)^(\s*TOOLKIT_REF:).*$", rb"\1", body.replace(b"\r\n", b"\n")))
+                      for body in (files[name], (toolkit / "workflows" / "full-nightly.yml").read_bytes()))
+        return [] if have == want else [("nightly", "nightly", "full-nightly.yml is not the toolkit's: take the new copy "
+                "(`template/tasks.py nightly`, in the repo), or say why it is your own in `.agent/profile.toml`: "
+                "`[on_purpose]` `nightly = \"<reason>\"`", "")]
+    if ".github/workflows/gate.yml" not in files:
         return []
     return [("nightly", "nightly", "no full-nightly.yml: add it (`template/tasks.py nightly`, or `workflows/`), or say "
              "why not in `.agent/profile.toml`: `[on_purpose]` `nightly = \"<reason>\"`", "")]
@@ -499,7 +509,7 @@ def check_repo(entry, cfg, folder=None, api=gh, toolkit=TOOLKIT):
             checks.append(lambda: template(files, toolkit))
         elif not entry.get("only"):
             row["notes"].append(f"template: not yet adopted ({cfg['guard_waits']})")
-    checks += [lambda: deploy(files), lambda: nightly(files)]
+    checks += [lambda: deploy(files), lambda: nightly(files, toolkit)]
 
     def released():
         found, words = release(files, toolkit)

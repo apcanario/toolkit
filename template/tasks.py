@@ -5,6 +5,7 @@ The guard, the gate tool, the release path, the nightly run and the picture work
 the toolkit, and is taken from there here.
 """
 import datetime
+import os
 import pathlib
 import re
 import shutil
@@ -135,7 +136,8 @@ def main(argv):
         run("git", "init", "-q", "-b", "main")
     guard = TOOLKIT / "guard" / "install.py"
     if operation == "copy":
-        run(sys.executable, guard, repo)
+        if not os.environ.get("ADOPT_NO_GUARD"):      # adopt.py --no-guard
+            run(sys.executable, guard, repo)
         release(repo)
         if adopt:
             return 0

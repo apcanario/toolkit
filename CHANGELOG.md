@@ -13,6 +13,8 @@
 
 Not locked:
 - `template/adopt.py`: an app in `<folder>/android/app`; no second changelog entry; an old gate or board is known by its words; `git ls-remote --tags` for pins; `persist-credentials: false`; a warning when the whole folder is uploaded; Markdown is content only where a workflow deploys; folders that no program names are docs in a text repo; a table cell with several lines; scripts that name `BACKLOG.md`; no `ruleset.sh` for a private repo; line ends and last newline stay; an entry goes under `[Unreleased]` where there is one.
+- `adopt.py --no-guard` writes no guard file; store text is found outside `store/` too (`kit/play/listing.md`).
+- `drift/`: a `full-nightly.yml` that is not the toolkit's is named (the commit of the toolkit aside), or `[on_purpose]` `nightly` gives the reason. `[on_purpose]` `tokens`: the CSS is written by hand, so no `tools/tokens.mjs`.
 - `template/tasks.py nightly`: works with no `package.json`, and pins the commit of this toolkit.
 - `release/README.md`: a computed `versionCode` must read `VERSION_CODE`. `design/README.md`: no `style-dictionary`.
 

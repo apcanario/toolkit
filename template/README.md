@@ -34,7 +34,7 @@ On a branch, in a clone of the toolkit next to the repo:
 ```
 python3 <toolkit>/template/adopt.py <repo>
 ```
-One command, each step that a script can do; it writes only in `<repo>`, commits and pushes nothing, keeps the line ends and the last newline of each file, and a second run changes nothing more. For a repo with private data write `paths.data` in its profile first (`guard/README.md`): no name from there is then listed. It needs `copier==9.19.1` (`pip install`, or `uvx`), git and, for the token check, Node.
+One command, each step that a script can do; it writes only in `<repo>`, commits and pushes nothing, keeps the line ends and the last newline of each file, and a second run changes nothing more. For a repo with private data write `paths.data` in its profile first (`guard/README.md`): no name from there is then listed. `--no-guard` leaves the guard files alone, for a session with the deny rules. It needs `copier==9.19.1` (`pip install`, or `uvx`), git and, for the token check, Node.
 
 | Step | What it does |
 |---|---|

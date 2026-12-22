@@ -13,6 +13,7 @@ import json
 import os
 import pathlib
 import sys
+import tomllib
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -36,11 +37,18 @@ sys.dont_write_bytecode = True
 spec.loader.exec_module(guard)
 
 
+def by_hand(repo):
+    """`[on_purpose]` `tokens = "<reason>"` of the profile: the CSS is written by hand, also when it is called tokens.css."""
+    path = repo / ".agent" / "profile.toml"
+    said = tomllib.loads(path.read_text(encoding="utf-8")).get("on_purpose") if path.is_file() else None
+    return isinstance(said, dict) and isinstance(said.get("tokens"), str) and bool(said["tokens"].strip())
+
+
 def builds_css(repo):
     """Is a CSS file built from the token file? A `tokens.css`, or a program of the repo that calls tools/tokens.mjs.
 
     design/tokens.json alone says nothing: it can be extracted from a theme that a person writes."""
-    if not (repo / TOKEN_FILE).is_file():
+    if not (repo / TOKEN_FILE).is_file() or by_hand(repo):
         return False
     for top, folders, names in os.walk(repo):
         at = pathlib.Path(top).relative_to(repo)
@@ -63,7 +71,7 @@ def locked(repo):
 
 def wanted(repo, check=False):
     """`check`: a copy that the lock names is compared also when the program that calls it is not seen (drift/)."""
-    has = builds_css(repo) or (check and (repo / TOKEN_FILE).is_file() and any(n in locked(repo) for n in TOKENS))
+    has = builds_css(repo) or (check and not by_hand(repo) and (repo / TOKEN_FILE).is_file() and any(n in locked(repo) for n in TOKENS))
     return {**FILES, **(TOKENS if has else {})}
 
 
