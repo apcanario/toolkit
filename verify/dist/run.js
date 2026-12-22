@@ -8,6 +8,7 @@ import { RULES,           } from './rules/index.js';
 import { serve } from './serve.js';
 
 
+                                                         // one case: one text at one width, theme and path
 
 
 
@@ -50,7 +51,7 @@ export async function checkPage(browser         , origin        , path        , 
   const opts       = { ...cfg, theme, events };
   const add = (rule      , width               , r                                                            , tail = '') => {
     out.examined[rule] = (out.examined[rule] ?? 0) + r.examined;
-    out.notes.push(...(r.notes ?? []));
+    out.notes.push(...(r.notes ?? []).map(detail => ({ page: path, detail })));
     for (const d of new Set(r.findings)) out.findings.push({ page: path, theme, via, width, rule, detail: d + tail });
   };
   const run = async (when      , width               , tail = '') => {

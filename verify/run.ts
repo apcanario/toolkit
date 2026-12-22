@@ -7,7 +7,8 @@ import { RULES, type When } from './rules/index.ts';
 import { serve } from './serve.ts';
 
 export interface Found { page: string; theme: Theme; via: Via; width: number | null; rule: Rule; detail: string }
-export interface Checked { findings: Found[]; examined: Partial<Record<Rule, number>>; notes: string[] }
+export interface Note { page: string; detail: string }   // one case: one text at one width, theme and path
+export interface Checked { findings: Found[]; examined: Partial<Record<Rule, number>>; notes: Note[] }
 type Resolved = ReturnType<typeof resolveConfig>;
 
 async function watch(ctx: BrowserContext, page: Page, origin: string): Promise<Events> {
@@ -49,7 +50,7 @@ export async function checkPage(browser: Browser, origin: string, path: string, 
   const opts: Opts = { ...cfg, theme, events };
   const add = (rule: Rule, width: number | null, r: { findings: string[]; examined: number; notes?: string[] }, tail = '') => {
     out.examined[rule] = (out.examined[rule] ?? 0) + r.examined;
-    out.notes.push(...(r.notes ?? []));
+    out.notes.push(...(r.notes ?? []).map(detail => ({ page: path, detail })));
     for (const d of new Set(r.findings)) out.findings.push({ page: path, theme, via, width, rule, detail: d + tail });
   };
   const run = async (when: When, width: number | null, tail = '') => {

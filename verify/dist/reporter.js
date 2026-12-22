@@ -27,12 +27,25 @@ export default class VerifyReporter                     {
     const empty = meta.rules.filter(r => !examined[r] && !meta.allowEmpty.includes(r));
     for (const rule of empty) failures.push({ page: '*', rule: rule                 ,
       detail: 'examined nothing in the whole run: the rule cannot pass on nothing; allowEmpty names a rule with nothing to examine' });
-    const notes = [...new Set(parts.flatMap(p => p.notes))].sort();
+    // what was not measured: each element once per page, with its cases (one per width, theme, switch path and fold)
+    const seen = new Map                                  ();
+    for (const n of parts.flatMap(p => p.notes)) {
+      const k = `${n.page} ${n.detail}`;
+      seen.set(k, { ...n, cases: (seen.get(k)?.cases ?? 0) + 1 });
+    }
+    const notes = [...seen.values()].sort((a, b) => a.page.localeCompare(b.page) || a.detail.localeCompare(b.detail));
+    const cases = notes.reduce((s, n) => s + n.cases, 0);
     writeFileSync(this.file, JSON.stringify({ ok: !failures.length, pages: meta.pages, widths: meta.widths, themes: meta.themes,
       failures, not_measured: notes, examined }, null, 2));
     console.log(`verify: examined ${Object.entries(examined).map(([k, v]) => `${k} ${v}`).join(', ')}`);
     console.log(`verify: ${failures.length ? 'FAIL' : 'ok'} ${meta.pages.length} page(s) x ${meta.widths.length} widths x ` +
-      `${meta.themes.length} themes: ${failures.length} finding(s), ${notes.length} not measured; ${this.file}`);
+      `${meta.themes.length} themes: ${failures.length} finding(s), ${cases} case(s) not measured; ${this.file}`);
+    for (const page of new Set(notes.map(n => n.page))) {
+      const why = new Map                (), of = notes.filter(n => n.page === page);
+      for (const n of of) { const w = n.detail.split(' not measured: ').pop() ; why.set(w, (why.get(w) ?? 0) + n.cases); }
+      console.log(`verify: not measured on ${page}: ${of.length} element(s), ${of.reduce((s, n) => s + n.cases, 0)} case(s): ` +
+        [...why].map(([w, c]) => `${w} ${c}`).join('; '));
+    }
     if (empty.length) return { status: 'failed' };
   }
 }

@@ -31,3 +31,14 @@ test('a finding fails the run; a rule that examined nothing fails it too', async
   expect(rules.has('images') && rules.has('diagram')).toBe(true);
   expect(r.report.failures.filter((f: { page: string }) => f.page === '*').every((f: { detail: string }) => /examined nothing/.test(f.detail))).toBe(true);
 });
+
+test('what is not measured names its page, its reason and its cases, and does not fail the run by itself', async () => {
+  const r = run('/clean.html,/contrast-unknown.html');
+  const of = r.report.not_measured.filter((n: { page: string }) => n.page === '/contrast-unknown.html');
+  expect(of).toHaveLength(5);
+  // one width, two themes, no switch on the page: two cases each
+  expect(of).toContainEqual({ page: '/contrast-unknown.html', detail: '.image: contrast not measured: a background image on p.image behind it', cases: 2 });
+  expect(r.report.failures.filter((f: { rule: string }) => f.rule === 'contrast')).toEqual([]);
+  expect(r.log).toContain('verify: not measured on /contrast-unknown.html: 5 element(s), 10 case(s): ');
+  expect(r.log).toContain('SVG text 2');
+});

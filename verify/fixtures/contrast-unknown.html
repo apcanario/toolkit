@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text whose ground cannot be known</title><link rel="stylesheet" href="base.css">
+<style>p { position: relative; width: 260px; padding: 8px; color: #777; } .image { background: url(img.svg); } .gradient { background: linear-gradient(#000, #fff); } .over img { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; } .cover::before { content: ""; position: absolute; inset: 0; background: #777; z-index: -1; } .over, .cover { z-index: 0; }</style></head>
+<body><main>
+<p class="image">Text over a background image</p>
+<p class="gradient">Text over a gradient</p>
+<p class="over"><img src="img.svg" alt="">Text over a picture</p>
+<p class="cover">Text over a pseudo-element</p>
+<svg width="200" height="40" viewBox="0 0 200 40"><rect width="200" height="40" fill="#777"/><text x="10" y="26" font-size="16" fill="#777">SVG label</text></svg>
+</main></body></html>
