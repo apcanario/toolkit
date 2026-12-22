@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Capture fixture</title>
+<style>
+:root { --ground: #101014; --ink: #eeeeee; --mark: #ff6b6b; --dot: #2a9d8f; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: monospace; }
+h1::before { content: "> "; color: var(--mark); }
+button:focus { outline: 2px solid var(--mark); }
+</style>
+</head>
+<body>
+<h1>Lamp</h1>
+<button id="more">Count</button>
+<output id="n">0</output>
+<canvas id="c" width="40" height="40"></canvas>
+<script>
+const out = document.getElementById("n");
+let n = 0;
+const draw = () => {
+  const g = document.getElementById("c").getContext("2d");
+  g.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--dot") || "#000";
+  g.fillRect(0, 0, 10 + n, 10 + Math.floor(Math.random() * 10));
+};
+document.getElementById("more").onclick = () => setTimeout(() => { out.textContent = ++n; draw(); }, 500);
+addEventListener("resize", draw);
+</script>
+</body>
+</html>

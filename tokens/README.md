@@ -10,9 +10,48 @@ One way to manage design values in every repo. The values stay in each repo (`de
 | `python3 tokens/extract.py --check design/tokens.json` | Validates the file (rules below). Exit 1 on an error. Run it before a build. |
 | `python3 tokens/contrast.py design/tokens.json` | WCAG 2 ratio of each declared pair in light and dark. Exit 1 under 4.5. |
 | `python3 tokens/showcase.py design/tokens.json --name Demo --out showcase.html` | One page for people: colours with contrast, fonts, spacing, radius, both themes. No script. |
-| `node node_modules/toolkit/tokens/build.mjs design/tokens.json design/tokens.css` | CSS custom properties, with Style Dictionary 5. Node 22; add `style-dictionary@5.8.1` to the repo's `devDependencies`. |
+| `node node_modules/toolkit/tokens/build.mjs design/tokens.json tokens.css` | CSS custom properties. Node 22, no dependency. |
+| `node tools/tokens.mjs [design/tokens.json] [tokens.css]` | `check.mjs` copied into a repo. Exit 1 when the CSS is not what the token file gives, or when `$value` and its spelling differ. `--write` builds the CSS. |
+| `node capture.mjs <dist> <out> <states.mjs>`, `--diff <a> <b>` | Proof that a change of styles changes nothing on screen (below). |
 
 The Python tools need 3.11+ and nothing else.
+
+## Adopt step 2: commit the built CSS
+
+1. Copy `tokens/check.mjs` from one toolkit commit to `tools/tokens.mjs`; the commit message names that commit id (the pin).
+2. `package.json`: `"tokens": "node tools/tokens.mjs --write"`; end `"test"` with `&& node tools/tokens.mjs`.
+3. `npm run tokens` writes `tokens.css` beside the page, not under `design/` (deploy filters skip `design/**`).
+4. Take the custom properties out of the old CSS and load `tokens.css` before it.
+5. Add `tokens.css` to the service worker list (new cache name), the Android web folder list and every package list.
+6. JS that reads a custom property: on an empty string keep the last value and draw nothing, with no error per frame.
+7. A change of `tokens.json` alone starts no deploy: commit it with `tokens.css`. The check forces this.
+8. Prove it: capture before and after, `--diff` says EQUAL; a `--mut` capture says DIFFERENT.
+
+## The check
+
+`check.mjs` holds the printer that `build.mjs` calls, so the two cannot disagree; a repo that runs its copy with `--write` has one version of both. It reads every set, also one that no target prints. It compares colours at 8 bits, dimensions and durations by number and unit, font lists name by name, and `$value.hex` with `$value.components`. A spelling it cannot read (a colour word, `hsl()`) fails. CRLF line ends in the CSS pass. It does not check tiers, names or contrast: `extract.py --check` and `contrast.py` do.
+
+## The capture
+
+The states file of an app (run `capture.mjs` from a folder with Playwright):
+
+```js
+export const ready = (page) => page.waitForSelector("#app");
+export const states = {
+  start: async () => {},
+  playing: async (page, run) => { await page.click("#play"); await run(3600); },
+  dark: async (page) => { await page.emulateMedia({ colorScheme: "dark" }); },
+};
+```
+
+Each state is taken at 375×812 and 1280×800 (`export const widths` changes that): computed styles with pseudo-elements, canvas pixels, a full-page PNG. Time stands still until `run(ms)`; `Math.random` is seeded. `--mut ':root{--bg:#000001 !important}'` is the control: it must give DIFFERENT. The output folder must be empty. `VERIFY_CHROMIUM` names another browser.
+
+**It does not see:**
+- inside an SVG that is a file (`img`, background, `object`): only the picture has it; text in an inline SVG is compared as styles, not measured;
+- animations that run: a finite one is taken at its end, an endless one is cancelled; CSS time is not moved by `run`;
+- states that the file does not list, hover and focus included;
+- shadow DOM and frames; a WebGL canvas that does not keep its drawing buffer;
+- what the service worker does (it is blocked), print, and audio itself.
 
 ## The subset of Design Tokens 2025.10 that we use
 
@@ -82,4 +121,6 @@ The 37 differences are spelling only: hex case, quotes in font lists, the leadin
 
 Terrazzo also: refuses a name that only an override defines (needs a placeholder in the base); merges an override into the base token, `$extensions` included; drops a token with no type or an unknown type without an error.
 
-**Choice: Style Dictionary 5.** Same equality, less config, no workaround.
+**Choice then: Style Dictionary 5.** Same equality, less config, no workaround.
+
+**Since 0.23.0** `build.mjs` prints with `check.mjs` and has no dependency: the check in a repo must run with Node alone and agree with the build. The output is the same; `check.test.mjs` compares it with the old builder (`fixtures/oracle/`). The one difference: a set with no token now prints nothing (it printed `undefined`).

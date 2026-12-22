@@ -25,7 +25,6 @@ Directions built (`v0.18.0`, 2026-12-22, step P9): `design/`. Three looks to fou
 New design systems built (`v0.20.0`, 2026-12-22, step G7): `design/new-system.py`, a short direction file to a token file, gallery and three screens. No product uses it yet.
 
 ## Open from G7
-- `tokens/build.mjs` writes the text `undefined` when a target's set has no name to print (a dark set equal to the light one). `new-system.py` avoids it; fix it in `tokens/`.
 - Missing in the kit's names: `--k-row-radius`, a pressed and a hover colour, a success state; in `design/contract.json`: a case for title and display.
 - A direction changes the look, not the layout: screens keep the order of the content.
 
@@ -93,3 +92,9 @@ Drift page built (`v0.21.0`, 2026-12-22, step P7): `drift/drift.py`; the job `ga
 ## Open from P7
 - After the merge, each repo with the guard is behind: `guard/install.py`, label `guard-change`. Their `full-nightly.yml` copies need the new template for the budget check.
 - The time limits are not yet seen on GitHub Actions in a repo with the guard.
+
+Token CSS check built (`v0.23.0`, 2026-12-22, step G4): `tokens/check.mjs` (build and check in one file), `tokens/capture.mjs`. Recipe: `tokens/README.md`, "Adopt step 2".
+
+## Open from G4
+- `rdr` has its own `tests/tokens.test.mjs` and proof script; replace them with a copy of `check.mjs` and a states file.
+- `design/README.md` still lists `style-dictionary` in a product's `devDependencies`; nothing needs it. `design/check.py lint` compares `design/tokens.css`; an app that ships the CSS has it outside `design/`.
