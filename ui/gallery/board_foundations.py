@@ -5,6 +5,7 @@
 
 `foundations(front)` is for any page; `drawn(data)` is the plain form that the switchboard has under its grid. Needs tokens/ beside ui/.
 """
+import importlib
 import json
 import re
 import sys
@@ -17,16 +18,27 @@ FLUID = re.compile(r"(?:clamp|min|max)\([\w\s.,()+*/%-]+\)")
 PAINT = re.compile(r"(?!.*(?:url|var)\()[\w\s.,()#%-]+")
 BEZIER = re.compile(r"cubic-bezier\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*,\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\)")
 TYPE = re.compile(r"^(t|fs|text|type)-")
+READERS = {}
 GROUPS = ["colour", "type", "space", "shape", "motion"]
 
 
 def reader(ui: Path):
-    """tokens/showcase.py: it knows an alias, a pair, and which name is a size of type."""
-    folder = str(ui.parent / "tokens")
-    if folder not in sys.path:
+    """tokens/showcase.py: it knows an alias, a pair, and which name is a size of type. A site can have a contrast.py of its own,
+    so the three files are loaded beside what is there, and leave no trace in it."""
+    folder, names = str((ui.parent / "tokens").resolve()), ("contrast", "extract", "showcase")
+    if folder not in READERS:
+        was, keep = {n: sys.modules.pop(n) for n in names if n in sys.modules}, sys.dont_write_bytecode
         sys.path.insert(0, folder)
-    import showcase
-    return showcase
+        sys.dont_write_bytecode = True
+        try:
+            READERS[folder] = importlib.import_module("showcase")
+        finally:
+            sys.path.remove(folder)
+            sys.dont_write_bytecode = keep
+            for n in names:
+                sys.modules.pop(n, None)
+            sys.modules.update(was)
+    return READERS[folder]
 
 
 def foundations(front: Path) -> dict:

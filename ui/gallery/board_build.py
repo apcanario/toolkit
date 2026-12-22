@@ -15,15 +15,18 @@ import base64
 import json
 import re
 import shutil
+import sys
 import tomllib
 from dataclasses import dataclass, field
 from html import escape
 from pathlib import Path
 
-import board_foundations
-import board_still
-
 HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:  # a site loads this file by its path
+    sys.path.insert(0, str(HERE))
+import board_foundations  # noqa: E402
+import board_still  # noqa: E402
+
 UI = HERE.parent
 OUT = HERE / "out"
 MODES = ["light", "dark"]
