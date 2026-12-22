@@ -1,0 +1,76 @@
+# Temporary (step P10): proves release-smoke and the bundle build on a scratch product. Removed before the merge.
+name: p10-proof
+on:
+  push:
+    branches: [restructure/P10]
+    paths: [.github/workflows/p10-proof.yml]
+permissions:
+  contents: read
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: A scratch product from this commit, and its debug APKs (good, and with a planted blank page)
+        run: |
+          pip install -q copier==9.19.1
+          git config --global user.name test && git config --global user.email test@example.invalid
+          git checkout -q -B proof
+          copier copy --trust --defaults --quiet --vcs-ref HEAD -d name=scratch -d 'targets=[web, android]' "$PWD" "$RUNNER_TEMP/p"
+          cd "$RUNNER_TEMP/p"
+          python3 scripts/release/release.py plan | tee plan.txt
+          npm run sync
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          (cd android && VERSION_CODE=1 ./gradlew assembleDebug bundleRelease --no-daemon)
+          cp android/app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/good.apk"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/k" -storepass throwaway -keypass throwaway -alias a -keyalg RSA -dname CN=proof -validity 1
+          cp android/app/build/outputs/bundle/release/app-release.aab app.aab
+          jarsigner -keystore "$RUNNER_TEMP/k" -storepass throwaway -keypass throwaway -sigalg SHA256withRSA -digestalg SHA-256 app.aab a > /dev/null
+          jarsigner -verify app.aab | grep -q "jar verified" && echo "bundle built and signed with a throwaway key"
+          printf '<!doctype html><title>blank</title><body></body>\n' > dist/index.html
+          npx cap sync android
+          (cd android && ./gradlew assembleDebug --no-daemon)
+          cp android/app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/blank.apk"
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Smoke, good APK passes and blank APK fails
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: OUT=good-out sh release/smoke.sh "$RUNNER_TEMP/good.apk" com.apcanario.scratch && ! OUT=blank-out sh release/smoke.sh "$RUNNER_TEMP/blank.apk" com.apcanario.scratch
+      - name: The pictures, small, into the log
+        if: always()
+        run: |
+          pip install -q pillow
+          for d in good-out blank-out; do
+            [ -f "$d/screen.png" ] || continue
+            python3 -c "import base64,io,sys; from PIL import Image; b=io.BytesIO(); Image.open(sys.argv[1]).convert('RGB').resize((216,480)).save(b,'JPEG',quality=60); print('PIC', sys.argv[2], base64.b64encode(b.getvalue()).decode())" "$d/screen.png" "$d"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: p10-proof
+          path: |
+            good-out
+            blank-out
+# run 3
