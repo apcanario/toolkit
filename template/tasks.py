@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""What `copier copy` and `copier update` do after the files. Python 3.11+, standard library. Run by copier.yml.
+
+The guard, the gate tool, the nightly run and the picture workflow are not in template/files: each has one source in
+the toolkit, and is taken from there here.
+"""
+import pathlib
+import shutil
+import subprocess
+import sys
+
+TOOLKIT = pathlib.Path(__file__).resolve().parent.parent
+FLOWS = {"full-nightly.yml": TOOLKIT / "workflows" / "full-nightly.yml",
+         "design-baselines.yml": TOOLKIT / "design" / "design-baselines.yml"}
+
+
+def run(*args):
+    print("template: " + " ".join(map(str, args)), flush=True)
+    exe = shutil.which(str(args[0]))
+    if not exe:
+        sys.exit(f"template: {args[0]} is not installed")
+    subprocess.run([exe, *map(str, args[1:])], check=True)
+
+
+def flows(repo):
+    """The nightly run checks the toolkit out at the tag that package.json pins."""
+    import json
+    pin = json.loads((repo / "package.json").read_text(encoding="utf-8"))["devDependencies"]["toolkit"]
+    ref = pin.rsplit("#", 1)[1] if "#" in pin else "v" + json.loads((TOOLKIT / "package.json").read_text())["version"]
+    for name, src in FLOWS.items():
+        text = src.read_text(encoding="utf-8").replace("TOOLKIT_REF: v0.3.0", f"TOOLKIT_REF: {ref}")
+        (repo / ".github" / "workflows" / name).write_text(text, encoding="utf-8", newline="\n")
+
+
+def main(argv):
+    operation, options = argv[0], dict(a.lstrip("-").split("=", 1) for a in argv[1:])
+    adopt, android = options.get("adopt") == "True", options.get("android") == "True"
+    repo = pathlib.Path.cwd()
+    # `update` renders the old and the new template into temporary folders first: nothing is run there.
+    if operation == "update" and not (repo / ".git").exists():
+        return 0
+    if not (repo / ".git").exists():
+        run("git", "init", "-q", "-b", "main")
+    guard = TOOLKIT / "guard" / "install.py"
+    if operation == "copy":
+        run(sys.executable, guard, repo)
+        if adopt:
+            return 0
+        flows(repo)
+        run(sys.executable, ".agent/board.py", "view")
+        run("npm", "install", "--no-fund", "--no-audit")
+        if android:
+            run("npx", "cap", "add", "android")
+    elif not adopt:
+        flows(repo)
+        run("npm", "install", "--package-lock-only", "--no-fund", "--no-audit")
+    if operation == "update" and subprocess.run([sys.executable, str(guard), str(repo), "--check"]).returncode:
+        print(f"template: the guard is behind. It is not changed by an update (deny rules): with Pedro's yes, run\n"
+              f"    python3 <toolkit>/guard/install.py {repo}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

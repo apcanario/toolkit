@@ -1,0 +1,94 @@
+# The project template of apcanario/toolkit (step P2). Folder: template/. How to use it: template/README.md.
+_min_copier_version: "9.19.1"
+_subdirectory: template/files
+_answers_file: .copier-answers.yml
+
+# Product files. They are written when they are missing and never touched again (copy and update).
+_skip_if_exists:
+  - README.md
+  - backlog/**
+  - docs/**
+  - design/look.toml
+  - marketing/**
+  - portfolio/**
+  - media.toml
+  - capacitor.config.json
+  - fastlane/**
+  - www/**
+  - tests/**
+
+# An old repo (adopt: true) gets only what cannot touch its app; drift/ repairs the rest (template/README.md).
+_exclude:
+  - "copier.yml"
+  - "~*"
+  - "__pycache__"
+  - "*.py[co]"
+  - ".git"
+  - "{% if adopt %}/AGENTS.md{% endif %}"
+  - "{% if adopt %}/CLAUDE.md{% endif %}"
+  - "{% if adopt %}/README.md{% endif %}"
+  - "{% if adopt %}/.agent{% endif %}"
+  - "{% if adopt %}/.github{% endif %}"
+  - "{% if adopt %}/.gitignore{% endif %}"
+  - "{% if adopt %}/backlog{% endif %}"
+  - "{% if adopt %}/docs/idea.md{% endif %}"
+  - "{% if adopt %}/docs/CHANGELOG.md{% endif %}"
+  - "{% if adopt %}/docs/NEXT.md{% endif %}"
+  - "{% if adopt %}/design/look.toml{% endif %}"
+  - "{% if adopt %}/media.toml{% endif %}"
+  - "{% if adopt %}/package.json{% endif %}"
+  - "{% if adopt %}/playwright.config.mjs{% endif %}"
+  - "{% if adopt %}/tools{% endif %}"
+  - "{% if adopt %}/tests{% endif %}"
+  - "{% if adopt %}/www{% endif %}"
+
+name:
+  type: str
+  help: "Repo name: lower case, digits, hyphens"
+  validator: "{% if not (name | regex_search('^[a-z][a-z0-9-]*$')) %}lower case letters, digits and hyphens; start with a letter{% endif %}"
+
+description:
+  type: str
+  help: "One line: what it is"
+  default: ""
+
+kind:
+  type: str
+  help: "app or site"
+  choices: [app, site]
+  default: app
+
+targets:
+  type: str
+  help: "Where it runs (a site is web only)"
+  multiselect: true
+  choices:
+    "Web, installable (PWA)": web
+    Android: android
+  default: [web]
+  when: "{{ kind == 'app' }}"
+
+app_id:
+  type: str
+  help: "App id"
+  default: "com.apcanario.{{ name | replace('-', '') }}"
+  when: "{{ 'android' in targets }}"
+
+adopt:
+  type: bool
+  help: "Is this an old repo that takes the template?"
+  default: false
+
+# Not asked. A new tag of the toolkit moves it, and `copier update` carries it into the product.
+toolkit_dep:
+  type: str
+  default: "github:apcanario/toolkit#v0.22.0"
+  when: false
+
+_tasks:
+  - command:
+      - python3
+      - "{{ _copier_conf.src_path }}/template/tasks.py"
+      - "{{ _copier_operation }}"
+      - "--adopt={{ adopt }}"
+      - "--android={{ 'android' in targets }}"

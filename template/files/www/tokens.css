@@ -1,0 +1,49 @@
+/* The look of the first page: the 14 values of the kit (toolkit ui/tokens/plain.css). The design stage replaces them. */
+@layer kit.reset, kit.tokens, kit.components;
+
+@layer kit.tokens {
+  :root {
+    color-scheme: light dark;
+    --ks-bg: #f4f5f7;
+    --ks-surface: #ffffff;
+    --ks-fg: #16181d;
+    --ks-muted: #565b66;
+    --ks-line: #8a909c;
+    --ks-accent: #1d5bd6;
+    --ks-on-accent: #ffffff;
+    --ks-danger: #b3261e;
+    --ks-font: system-ui, sans-serif;
+    --ks-font-text: system-ui, sans-serif;
+    --ks-radius: 10px;
+    --ks-border: 1px;
+    --ks-shadow: 0 1px 2px rgb(0 0 0 / .12);
+    --ks-ease: .18s ease-out;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ks-bg: #111318;
+      --ks-surface: #1b1e25;
+      --ks-fg: #eceef2;
+      --ks-muted: #a5abb8;
+      --ks-line: #6a7180;
+      --ks-accent: #8ab0ff;
+      --ks-on-accent: #0c1526;
+      --ks-danger: #ff9a90;
+      --ks-shadow: none;
+    }
+  }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ks-bg: #111318;
+    --ks-surface: #1b1e25;
+    --ks-fg: #eceef2;
+    --ks-muted: #a5abb8;
+    --ks-line: #6a7180;
+    --ks-accent: #8ab0ff;
+    --ks-on-accent: #0c1526;
+    --ks-danger: #ff9a90;
+    --ks-shadow: none;
+  }
+}

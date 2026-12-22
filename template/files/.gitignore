@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.gate/
+playwright-report/
+test-results/
+verify-report.json
+__pycache__/
+.media/
+*.log
+*.jks
+*.keystore
+.env

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ name }}</title>
+  <meta name="description" content="{{ description | e }}">
+  <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="kit/kit.css">
+  <link rel="stylesheet" href="kit/base.css">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="kit/kit.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icon.svg" alt="" width="56" height="56">
+      <h1>{{ name }}</h1>
+    </header>
+    <p class="lead">{{ (description or "A new product.") | e }}</p>
+    <div class="k-card">
+      <h2>Day one</h2>
+      <p>This is the first page. The first slice of the plan replaces it.</p>
+    </div>
+    <details class="k-more">
+      <summary>Put it on your phone</summary>
+      <div class="k-more-body">
+        <p>Android: open the browser menu, then <strong>Add to Home screen</strong>.</p>
+        <p>iPhone: press Share, then <strong>Add to Home Screen</strong>.</p>
+      </div>
+    </details>
+  </main>
+</body>
+</html>
