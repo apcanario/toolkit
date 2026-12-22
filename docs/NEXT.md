@@ -8,6 +8,21 @@ Lean report built (`v0.8.0`, 2026-12-22, step H1): `lean/report.py`. First real 
 
 Board built (`v0.9.0`, 2026-12-22, step P5): `board/`. The `ram` pilot is open: convert `docs/BACKLOG.md` into `backlog/` files with no row lost (compare the full text of each row), then `board.py view`, `next`, `check`.
 
+Motion built (`v0.10.0`, 2026-12-22, step F3): `media/motion.py`. First real run: esc, Relax, 6 s, 780x1688, MP4 744,356 bytes, WebM 190,713 bytes; two runs give equal hashes for all 180 frames. The clip is on branch `restructure/F3-clip` (for step F4), not on `main`.
+
+Component kit built (`v0.11.0`, 2026-12-22, step G6): `ui/`. Ten components, 90 token names, token files for rdr, ram, esc and an example, a gallery, a check. No app uses it yet.
+
+## Open from G6
+- Pedro looks at the gallery (`ui/gallery/`, pictures in `ui/gallery/shots/`) and says which look is right.
+- Names that the three looks ask for and the contract does not have: pressed ground (rdr), line between tabs and border of a tab (ram, rdr), text colour of a selected card (ram), text size per component (rdr, ram), border and shadow of the segmented ground (esc). Add a name only when an app adopts the component that needs it.
+- esc: white text on its teal ground is under 4.5:1 in many places. This is the look of the app today, not a fault of the kit.
+- `verify/`: the reporter prints `verify: ok` when a page test runs out of time, because it counts findings only. The exit code is right (1).
+- `ui/gallery/build.py` joins `tokens/showcase.py` when step G3 builds it. The general token lint is step P9.
+
+## Open from F3
+- esc's hook is an open pull request (branch `restructure/F3`): the app ships it, so Pedro merges it. Until then, record esc from that branch.
+- A 6 s clip at 780x1688 takes about 2 minutes on 4 cores.
+
 ## Open from H1 (for adoption in a repo)
 - Run `npm ci` before measuring: without `node_modules`, knip reports command-only devDependencies.
 - The budget in the report is a proposal; a person copies it to `.agent/profile.toml`.
@@ -22,7 +37,6 @@ Board built (`v0.9.0`, 2026-12-22, step P5): `board/`. The `ram` pilot is open: 
 - `C2` — Old and new verify side by side in portfolio; agreement table (C-laptop, Sonnet). Portfolio config: `verify/README.md`, "The portfolio's old thresholds".
 - `C4` — Inventory of learning's 4,459-line verify (G-cloud, Neon).
 - `F2` — Pilot the stills in ram; hash check of the icons (C-cloud, Sonnet; needs D1 too).
-- `F3` — Motion: `seek(t)` contract and frame capture in `media/` (C-cloud, Opus).
 
 ## Open from B1 (for B3/B4; decided 2026-12-21: the `GATE_TIER` rule, `gate/README.md` step 3)
 - rstr: `vitest related` on one engine file selects every test file (51 min); the row gate cannot meet 10 minutes there without a seed count for the unit tests too. See `gate/adopt/rstr-measure.md`.
@@ -36,5 +50,4 @@ Board built (`v0.9.0`, 2026-12-22, step P5): `board/`. The `ram` pilot is open: 
 
 ## Open from F1 (for F2)
 - Chromium: pip's Playwright 1.66.1 wants Chromium revision 1260; this cloud ships 1243. `common.browser()` falls back to `/opt/pw-browsers/chromium`. CI installs the matching build with `npx playwright install`.
-- `icons.py` real run (the `@capacitor/assets` call) was not run through the wrapper: it needs an `android/` project. Checked by hand that `@capacitor/assets@4.0.0` runs on a 1,024 px source in a project with that folder. F2 proves it on ram.
 - Read-only look at the old per-repo scripts (`ram/tools/play-shots.js`, `groovebox/tools/shots.py`, ...) was not done: those repos are not attached. F2 and F6 must check each screen list against them.

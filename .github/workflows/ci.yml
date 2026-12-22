@@ -39,8 +39,10 @@ jobs:
           python3 ui/gallery/build.py --check
           cd ui && npx playwright test && npx playwright test -c gallery.config.ts
 
-      - name: Install media kit dependency (same Playwright version, same Chromium)
-        run: pip install playwright==1.66.1
+      - name: Install media kit dependencies (same Playwright version, same Chromium; ffmpeg for the clips)
+        run: |
+          pip install playwright==1.66.1
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg
 
       - name: Run folder unit tests
         run: |

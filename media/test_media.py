@@ -1,9 +1,10 @@
-"""Tests for the media kit (step F1). Run: python3 -m unittest discover -s media -p 'test_*.py'
+"""Tests for the media kit (steps F1 and F3). Run: python3 -m unittest discover -s media -p 'test_*.py'
 
 They drive the fixture app in media/fixtures with a real Chromium. A missing
-browser is a failure, not a skip.
+browser or ffmpeg is a failure, not a skip.
 """
 import json
+import os
 import shutil
 import struct
 import subprocess
@@ -12,6 +13,7 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -20,6 +22,7 @@ import card  # noqa: E402
 import common  # noqa: E402
 import hashes  # noqa: E402
 import icons  # noqa: E402
+import motion  # noqa: E402
 import sheet  # noqa: E402
 import shots  # noqa: E402
 
@@ -230,6 +233,128 @@ class Icons(unittest.TestCase):
         cfg["icons"]["platforms"] = ["windows"]
         with self.assertRaises(common.MediaError):
             icons.build_commands(cfg)
+
+    def run_with_generator(self, body: str, rewrite: bool = False) -> int:
+        """icons.main on a project with android/, with a stand-in for npx: `body` runs in place of the generator."""
+        tmp, cfgp = copy_fixture()
+        with tmp:
+            root = cfgp.parent
+            (root / "android/res").mkdir(parents=True)
+            if rewrite:
+                (root / "android/res/icon.png").write_bytes(b"icon")
+            fake = Path(tmp.name) / "bin/npx"
+            fake.parent.mkdir()
+            # like the real one: joins --assetPath to the project root, and exits 0 when it finds nothing
+            fake.write_text(f"#!{sys.executable}\nimport os, sys\n"
+                            "path = os.getcwd() + '/' + sys.argv[sys.argv.index('--assetPath') + 1]\n"
+                            "if not os.path.isdir(path): print('Asset directory not found'); sys.exit(0)\n" + body)
+            fake.chmod(0o755)
+            with mock.patch.dict(os.environ, {"PATH": f"{fake.parent}{os.pathsep}{os.environ['PATH']}"}):
+                return icons.main(["--config", str(cfgp)])
+
+    def test_asset_path_is_relative_to_the_project(self):
+        cfg = common.load_config(FIXTURES / "media.toml")
+        _script, gen, _cwd, _source = icons.build_commands(cfg)
+        self.assertEqual(gen[gen.index("--assetPath") + 1], "out/assets")
+        self.assertEqual(self.run_with_generator("open('android/res/icon.png', 'wb').write(b'icon')\n"), 0)
+
+    def test_same_icons_written_again_pass(self):
+        self.assertEqual(self.run_with_generator("open('android/res/icon.png', 'wb').write(b'icon')\n", rewrite=True), 0)
+
+    def test_nothing_generated_fails(self):
+        self.assertEqual(self.run_with_generator("print('No platforms found, exiting')\n", rewrite=True), 2)
+
+    def test_absolute_asset_path_would_fail(self):
+        # The bug of v0.6.0: the generator does not find an absolute path. The exit code must say so.
+        with mock.patch.object(icons.os.path, "relpath", side_effect=lambda p, start=None: str(p)):
+            with mock.patch.object(icons, "snapshot", return_value={p: set() for p in icons.PLATFORMS}):
+                self.assertEqual(self.run_with_generator("open('android/res/icon.png', 'wb').write(b'icon')\n"), 2)
+
+
+class Motion(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.first, cls.files = cls.record()
+
+    @classmethod
+    def record(cls, **clip):
+        """Run the fixture clip with some settings changed; return (results, files left in the clips folder)."""
+        tmp, cfgp = copy_fixture()
+        with tmp:
+            cfg = common.load_config(cfgp)
+            cfg["clips"][0].update(clip)
+            results = motion.run(cfg)
+            return results, {f.name: (f.read_bytes(), cls.probe(f)) for f in results[0]["files"]}
+
+    @staticmethod
+    def probe(f: Path) -> dict:
+        out = subprocess.run(
+            ["ffprobe", "-v", "error", "-count_frames", "-show_streams", "-show_format", "-of", "json", str(f)],
+            capture_output=True, text=True, check=True,
+        ).stdout
+        data = json.loads(out)
+        return {**data["streams"][0], "duration": float(data["format"]["duration"]), "streams": len(data["streams"])}
+
+    def fails(self, text: str, **clip):
+        tmp, cfgp = copy_fixture()
+        with tmp:
+            cfg = common.load_config(cfgp)
+            cfg["sizes"]["small"] = {"width": 80, "height": 60}
+            cfg["sizes"]["odd"] = {"width": 160, "height": 120, "scale": 1.0063}  # 161 px wide
+            cfg["clips"][0].update(clip)
+            with self.assertRaisesRegex(common.MediaError, text):
+                motion.run(cfg)
+            self.assertFalse((cfgp.parent / "out/clips").exists())  # a failed clip leaves no file
+
+    def test_two_runs_are_equal(self):
+        first, files = self.first, self.files
+        second, again = self.record()
+        self.assertEqual(first[0]["hashes"], second[0]["hashes"])
+        self.assertEqual(len(set(first[0]["hashes"])), 15)  # 0.5 s at 30 fps, and every frame moves
+        for name in ("dot.mp4", "dot.webm"):
+            self.assertEqual(files[name][0], again[name][0], name)
+
+    def test_formats(self):
+        for name, codec in (("dot.mp4", "h264"), ("dot.webm", "vp9")):
+            data, info = self.files[name]
+            self.assertEqual((info["codec_name"], info["pix_fmt"], info["width"], info["height"]), (codec, "yuv420p", 320, 240))
+            self.assertEqual((info["r_frame_rate"], info["nb_read_frames"], info["streams"]), ("30/1", "15", 1))
+            self.assertAlmostEqual(info["duration"], 0.5, places=2)
+        mp4 = self.files["dot.mp4"][0]
+        self.assertLess(mp4.index(b"moov"), mp4.index(b"mdat"))  # faststart
+
+    def test_start_moves_the_clip(self):
+        b, _ = self.record(start=0.1)
+        self.assertEqual(self.first[0]["hashes"][3:], b[0]["hashes"][:-3])
+
+    def test_over_budget(self):
+        self.fails("over the budget of 100 bytes: dot.mp4 is", max_bytes=100)
+
+    def test_no_capture(self):
+        self.fails("no window.__capture", route="/index.html")
+
+    def test_seek_that_is_not_a_function_of_t(self):
+        for fault in ("clock", "date", "order", "random"):
+            with self.subTest(fault):
+                self.fails("changed when it was drawn again", route=f"/motion.html?fault={fault}")
+
+    def test_limits(self):
+        self.fails("past the app's duration", start=9.8)
+        self.fails("over the size", size="small")
+        self.fails("needs even numbers", size="odd")
+        self.fails("whole number of frames", seconds=0.51)
+        self.fails("needs `max_bytes`", max_bytes=None)
+
+    def test_command_exit_codes(self):
+        tmp, cfgp = copy_fixture()
+        with tmp:
+            self.assertEqual(motion.main(["--config", str(cfgp)]), 0)
+            self.assertIn("out/clips/dot.mp4", hashes.collect(common.load_config(cfgp)))
+            self.assertEqual(motion.main(["--config", str(cfgp), "--only", "zzz"]), 2)
+
+    def test_flag_is_added_to_the_route(self):
+        self.assertEqual(motion.capture_url("http://h", "/"), "http://h/?capture=1")
+        self.assertEqual(motion.capture_url("http://h", "/a?b=c#/x"), "http://h/a?b=c&capture=1#/x")
 
 
 if __name__ == "__main__":

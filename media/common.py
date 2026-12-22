@@ -48,6 +48,7 @@ def load_config(path: str | os.PathLike) -> dict:
     out.setdefault("shots", "portfolio/shots")
     out.setdefault("store", "store")
     out.setdefault("cards", "store")
+    out.setdefault("clips", "portfolio/clips")
     out.setdefault("lock", "media.lock")
     return cfg
 
@@ -138,6 +139,19 @@ def serve(directory: Path):
     finally:
         httpd.shutdown()
         httpd.server_close()
+
+
+@contextmanager
+def app_base(cfg: dict):
+    """Yield the base URL of the app: `app.url`, or `app.dir` served locally."""
+    app = cfg.get("app", {})
+    if app.get("url"):
+        yield app["url"].rstrip("/")
+    elif app.get("dir"):
+        with serve(root_path(cfg, app["dir"])) as base:
+            yield base
+    else:
+        raise MediaError("[app] needs `dir` (built folder) or `url`")
 
 
 # ---------- browser ----------

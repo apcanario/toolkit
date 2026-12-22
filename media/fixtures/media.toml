@@ -12,6 +12,7 @@ fixed = "2026-01-01T12:00:00Z"
 shots = "out/portfolio/shots"
 store = "out/store"
 cards = "out/store"
+clips = "out/clips"
 lock = "out/media.lock"
 
 [sizes.phone]
@@ -37,6 +38,19 @@ route = "/"
 clicks = ["#go"]
 wait = "#detail-text"
 sizes = ["phone"]
+
+[sizes.clip]
+width = 160
+height = 120
+scale = 2
+to = []
+
+[[clips]]
+name = "dot"
+route = "/motion.html"
+size = "clip"
+seconds = 0.5
+max_bytes = 60000
 
 [cards.share]
 template = "tmpl/card.html"

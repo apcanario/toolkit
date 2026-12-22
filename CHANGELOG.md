@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-22 — v0.11.0 (Step G6, component kit)
+- `ui/kit.css`, `ui/kit.js`: ten components on native HTML with no look of their own: button, card, sheet, choice, tab bar, list row, disclosure, pager, slider, text field. No dependency, no build step. The kit adds roles, keys and state; it makes, moves and removes no node.
+- `ui/contract.json`: 90 `--k-` token names, 14 semantic `--ks-` names, and `--k-accent` for one element. `ui/tokens/base.css` fills the 90 from the 14.
+- Token files `rdr`, `ram` and `esc` from the CSS of the apps, a source line for each value, `@gap` lines for what tokens cannot reach; `plain`, an example with 14 values, light and dark.
+- `ui/check.mjs`: fails on a missing or extra name, on a literal in the kit, and on a copy that differs (`--copy`). `ui/check.test.mjs`: 65 tests.
+- `ui/gallery/` (made by `build.py`): one page for each system and `compare.html`. 43 Playwright tests of keys, roles and states on a fixture page per component; the rule pack runs on every gallery page. CI runs all of them.
+- Finding: the look of esc has text under the WCAG AA contrast; axe does not measure text on a gradient, so the rule pack does not fail on it.
+
+## 2026-12-22 — v0.10.0 (Step F3, motion)
+- `media/motion.py`: records a canvas app that exposes `window.__capture = { duration, seek(t) }` with `?capture=1`. Seeks each frame at 30 fps, takes a screenshot of the canvas, pipes it to ffmpeg, writes an MP4 (H.264, faststart) and a WebM (VP9), both yuv420p and tagged BT.709. `[[clips]]` in `media.toml` sets `seconds`, `size` and `max_bytes`.
+- It fails, and writes no file: over `max_bytes`; no `__capture`; a frame that is not the same when it is drawn again (clock, `Date`, order of the calls, random number); past `duration`; larger than `size`; an odd side.
+- `media/icons.py` fixed: it gave `@capacitor/assets` an absolute `--assetPath`, which the generator joins to the project root; nothing was generated and the exit code was 0. The path is now relative, and a platform with no written file is exit 2. Proved with the real 4.0.0 on a copy of esc's `android/`: old code exit 0 and no icon, new code 12 icons.
+- `hashes.py` covers `[out] clips`. A size with `to = []` is for clips only. `common.app_base` replaces the server code in `shots.py`.
+- 13 new tests (32 in `media/`). CI installs ffmpeg.
+
 ## 2026-12-22 — v0.9.0 (Step P5, board)
 - `board/board.py` (standard library): one file per item in `backlog/`; `next`, `claim`, `done`, `add`, `check`, `view`, `sweep`. Optional `due` field. `needs_pedro` requires full actions.
 - `board/test_board.py` (23 tests, one with two real git clones); CI runs them. `board/README.md`.
