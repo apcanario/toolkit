@@ -1,0 +1,10 @@
+{
+  "name": "toolkit-token-trial",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@terrazzo/cli": "2.11.0",
+    "@terrazzo/plugin-css": "2.11.0"
+  }
+}

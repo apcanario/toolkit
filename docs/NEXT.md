@@ -2,12 +2,18 @@
 
 Skeleton complete (`v0.1.0`, 2026-12-21, step A4). Gate built with `GATE_TIER` rule (`v0.3.0`, 2026-12-21, step B1): `gate/`. Workflow templates built (2026-12-21, step B2): `workflows/` (`paths-ignore.md`, `full-nightly.yml`, `quarantine.md`). Narrative ledger and fact gate built (`v0.4.0`, 2026-12-21, step E1): `narrative/` (`ledger.py`, `factgate.py`, `extract.py`). Verify rule pack built (`v0.5.0`, 2026-12-21, step C1): `verify/`, 17 rules, each proved by a planted fault. Media kit stills built (`v0.6.0`, 2026-12-21, step F1): `media/` (`shots.py`, `card.py`, `sheet.py`, `icons.py`, `hashes.py`), 19 tests, two fixture runs give equal hashes.
 
+Tokens built (`v0.7.0`, 2026-12-22, step G1): `tokens/` (`extract.py`, `contrast.py`, `build.mjs`), Style Dictionary 5 chosen.
+
+## Open from G1 (for adoption in a repo)
+- The portfolio's dark pairs `--hi-fg/--hi-bg` and `--stamp-fg/--stamp-bg` have a transparent ground: add `"under": "ground"` to both after extraction.
+- All tokens are `primitive`: a person accepts or refuses the semantic names in `tokens-report.md`.
+- The builder prints the custom properties only. `color-scheme` and all rules stay in the repo's CSS.
+
 ## Unblocked toolkit steps (tracked in vault `system/restructure/RUNSHEET.md`)
 - `C2` — Old and new verify side by side in portfolio; agreement table (C-laptop, Sonnet). Portfolio config: `verify/README.md`, "The portfolio's old thresholds".
 - `C4` — Inventory of learning's 4,459-line verify (G-cloud, Neon).
 - `F2` — Pilot the stills in ram; hash check of the icons (C-cloud, Sonnet; needs D1 too).
 - `F3` — Motion: `seek(t)` contract and frame capture in `media/` (C-cloud, Opus).
-- `G1` — Token schema, extractor and builder trial in `tokens/` (G-cloud, Neon).
 - `H1` — Lean report tool and budgets in `lean/` (G-cloud, Neon).
 
 ## Open from B1 (for B3/B4; decided 2026-12-21: the `GATE_TIER` rule, `gate/README.md` step 3)

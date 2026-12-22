@@ -14,7 +14,7 @@ This repository is **public**. No private data, no content from the private vaul
 | `verify/` | Shared Playwright Test + axe-core rule pack for static sites | Step C1 |
 | `narrative/` | Evidence ledger extractor and fact gate for project narratives | Step E1 |
 | `media/` | Media kit: stills (F1) and deterministic motion capture (F3) | Steps F1, F3 |
-| `tokens/` | Design Tokens 2025.10 schema, CSS extractor and builder | Step G1 |
+| `tokens/` | Design Tokens 2025.10 subset, CSS extractor, contrast check and builder | Step G1 |
 | `lean/` | Lean code report tool and budgets for TypeScript and Python | Step H1 |
 | `workflows/` | Reusable GitHub Actions templates (deploy filter, nightly run, quarantine) | Step B2 |
 
@@ -24,11 +24,11 @@ Always pin a release tag so consuming repos stay reproducible.
 
 - **Node tools** (`devDependencies` in `package.json`):
   ```json
-  "toolkit": "github:apcanario/toolkit#v0.6.0"
+  "toolkit": "github:apcanario/toolkit#v0.7.0"
   ```
 - **Python tools**:
   ```bash
-  pip install git+https://github.com/apcanario/toolkit@v0.6.0
+  pip install git+https://github.com/apcanario/toolkit@v0.7.0
   ```
 
 ## Licence

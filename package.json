@@ -1,6 +1,6 @@
 {
   "name": "toolkit",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Shared build, test, verify, narrative, media, token and lean-code tools for Pedro's projects.",
   "private": false,
   "type": "module",
@@ -21,9 +21,16 @@
     "@axe-core/playwright": "4.14.1"
   },
   "peerDependencies": {
-    "@playwright/test": "1.66.1"
+    "@playwright/test": "1.66.1",
+    "style-dictionary": "5.8.1"
+  },
+  "peerDependenciesMeta": {
+    "style-dictionary": {
+      "optional": true
+    }
   },
   "devDependencies": {
-    "@playwright/test": "1.66.1"
+    "@playwright/test": "1.66.1",
+    "style-dictionary": "5.8.1"
   }
 }
