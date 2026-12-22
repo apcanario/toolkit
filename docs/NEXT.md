@@ -16,6 +16,8 @@ Contrast repaired (`v0.11.0`, 2026-12-22, step C3 repair): `verify/` computes th
 - esc's hook is an open pull request (branch `restructure/F3`): the app ships it, so Pedro merges it. Until then, record esc from that branch.
 - A 6 s clip at 780x1688 takes about 2 minutes on 4 cores.
 
+Board fixes from the review (`v0.13.0`, step P5): `board/`. `ram` keeps a copy of `board.py` in `.agent/`; copy the new one after the merge.
+
 ## Open from H1 (for adoption in a repo)
 - Run `npm ci` before measuring: without `node_modules`, knip reports command-only devDependencies.
 - The budget in the report is a proposal; a person copies it to `.agent/profile.toml`.
