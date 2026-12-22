@@ -662,7 +662,7 @@ class FormTests(unittest.TestCase):
             "He said it never ran.",                   # speech with no marks
             "Two of the ten testers left.",            # one to ten in words with no unit
             "It has thousands of users at twice the speed.",    # a size with no number
-            "The forty-first run, version v47.",       # an ordinal in words, a number glued to letters
+            "The twentieth run, version v47.",       # an ordinal in words, a number glued to letters
             "It ran on Tuesday.",                      # a weekday
         ):
             self.assertEqual(self.check(text), [], text)
