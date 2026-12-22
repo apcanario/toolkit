@@ -5,7 +5,7 @@
     {"from": 0,   "to": 57,  "kind": "clip", "src": "material/rings.mp4", "clipStart": 0,   "lines": [["name","esc"], ["claim","A handpan that plays itself"], ["small","A free phone app"]]},
     {"from": 57,  "to": 120, "kind": "shot", "src": "material/listen.jpg", "lines": [["caption","Six moods"]]},
     {"from": 120, "to": 183, "kind": "shot", "src": "material/unwind.jpg", "lines": [["caption","Guided breathing"]]},
-    {"from": 183, "to": 246, "kind": "shot", "src": "material/play.jpg",   "lines": [["caption","A pad to play"]]},
+    {"from": 183, "to": 246, "kind": "shot", "src": "material/settings.jpg", "lines": [["caption","Rain, birds and waves"]]},
     {"from": 246, "to": 300, "kind": "clip", "src": "material/rings.mp4", "clipStart": 3.5, "lines": [["name","esc"], ["claim","Scenes to watch"], ["small","Free, no ads."]]}
   ]
 }

@@ -17,7 +17,7 @@ Vertical 1080 x 1920, 30 frames per second (300 frames), no sound. The same list
 | 1 | 0–57 | 0.0–1.9 | captured clip (Rings), from 0.0 s | esc / A handpan that plays itself / A free phone app | `portfolio/case.toml` `line`, `summary` |
 | 2 | 57–120 | 1.9–4.0 | real shot `portfolio/shots/listen.jpg` | Six moods | `portfolio/case.md` |
 | 3 | 120–183 | 4.0–6.1 | real shot `portfolio/shots/unwind.jpg` | Guided breathing | `portfolio/case.toml` `line` |
-| 4 | 183–246 | 6.1–8.2 | real shot `portfolio/shots/play.jpg` | A pad to play | `portfolio/case.toml` `line` |
+| 4 | 183–246 | 6.1–8.2 | real shot `portfolio/shots/settings.jpg` | Rain, birds and waves | `portfolio/case.toml` `line` |
 | 5 | 246–300 | 8.2–10.0 | captured clip (Rings), from 3.5 s | esc / Scenes to watch / Free, no ads. | `portfolio/case.toml` `line`, `store/README.md` |
 
 Words are on screen from frame 0: the first frame is a finished poster.
@@ -26,5 +26,5 @@ Words are on screen from frame 0: the first frame is a finished poster.
 
 `prepare.sh <esc checkout>` copies it into `material/` (not committed):
 
-- shots and fonts from `apcanario/esc` at `92eda08`;
+- shots and fonts (SIL Open Font License) from `apcanario/esc` at `92eda08`;
 - the clip `media/clips/esc-rings.mp4` from branch `restructure/F3-clip` of this repo (step F3: Relax, Rings, 6 s, 780 x 1688).

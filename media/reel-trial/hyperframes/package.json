@@ -1,0 +1,13 @@
+{
+  "name": "reel-hyperframes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs && cp node_modules/gsap/dist/gsap.min.js material/",
+    "render": "npm run build && HYPERFRAMES_NO_TELEMETRY=1 DO_NOT_TRACK=1 HYPERFRAMES_NO_UPDATE_CHECK=1 HYPERFRAMES_SKIP_SKILLS=1 hyperframes render . --fps 30 --crf 18 --workers 2 --no-browser-gpu -o ../out/hyperframes.mp4"
+  },
+  "dependencies": {
+    "gsap": "3.13.0",
+    "hyperframes": "0.10.60"
+  }
+}
