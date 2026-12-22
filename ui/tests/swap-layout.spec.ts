@@ -102,6 +102,7 @@ test('every control shows the focus, and the controls of the page show a hover',
 });
 
 test('axe finds no fault in any look and mode, with the sheet, the toast and an error open too', async ({ page }) => {
+  test.setTimeout(15_000 * LOOKS.length); // four pages for each look
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const look of LOOKS) for (const mode of MODES) for (const open of [false, true]) {

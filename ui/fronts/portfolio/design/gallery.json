@@ -1,0 +1,48 @@
+{
+  "source": {
+    "repo": "https://github.com/apcanario/portfolio",
+    "file": "design/tokens.json",
+    "commit": "0a267442b55cefba9680ff373abb20fb6c43a6ae",
+    "sha256": "172b348d9511578b77eb94204d8d7efb0c0d764b61e307bfb7a35e923238cfc0"
+  },
+  "mode": "light",
+  "pairs": [
+    {
+      "fg": "ink",
+      "bg": "ground"
+    },
+    {
+      "fg": "quiet",
+      "bg": "ground"
+    },
+    {
+      "fg": "ground",
+      "bg": "ink"
+    },
+    {
+      "fg": "on-orange",
+      "bg": "orange"
+    }
+  ],
+  "add": {
+    "press": [
+      "120ms",
+      "The marker of the site's own switches slides in this time; the site writes it as a literal"
+    ],
+    "unroll": [
+      "320ms",
+      "A band that opens. The site has no part that opens over the page"
+    ],
+    "swell": [
+      "900ms",
+      "The swell of the land as an answer to a hand. On the site the land breathes by itself (--topo-breath)"
+    ],
+    "hit": [
+      "44px",
+      "The least size of a control: the site's bar is as high"
+    ]
+  },
+  "other": {
+    "$set": "dark"
+  }
+}

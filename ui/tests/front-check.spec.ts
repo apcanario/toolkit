@@ -111,6 +111,7 @@ const FINE: [string, string, Change[]][] = [
   ['front.js that reads and draws', 'row', [script('// row.hidden = true, and https://a.example, are words here\nfor (const r of root.querySelectorAll("li")) if (r.getAttribute("aria-current") === "true" && r.hidden === false) r.style.setProperty("--w", r.clientWidth);')]],
   ['a current row that changes the rows before it', 'row', [css(null, '.r:has(~ [aria-current="true"]) { color: var(--ground); background: var(--edge); }')]],
   ['words cut out of a background that carries them', 'card', [css('.c { display: grid;', '.c h3 { color: transparent; background: linear-gradient(90deg, var(--ink), var(--mark)); -webkit-background-clip: text; background-clip: text; } .c { display: grid;')]],
+  ['a drawer as high as the screen: its backdrop is at its side', 'sheet', [css('max-height: calc(100% - 24px); margin: auto;', 'height: 100%; max-height: none; margin: 0;')]],
   ['large words at 3:1', 'card', [css('.c { display: grid;', '.c h3 { font-size: 24px; color: #7a7f87; } .c { display: grid;')]],
 ];
 for (const [name, parts, changes] of FINE) test(`no false alarm: ${name}`, async ({ browser }, info) => {

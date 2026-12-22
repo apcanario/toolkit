@@ -10,7 +10,8 @@
 
 Two sources in design/: `app.tokens.json` is the app's own file, byte for byte. `gallery.json` says where it comes from
 (`source`) and holds only what the gallery needs beside it: `mode` (what the app's base set is), `add` (a name that the app writes as a literal, or does not have), `change` (a name with another
-value here), `other` (the mode that the app does not have). `add` and `change` say why.
+value here), `other` (the mode that the app does not have; when the app has both, {"$set": "<its set>"} takes the app's own, and a name beside it is
+the gallery's). `add` and `change` say why.
 Of the app only the set of :root is taken: a set of one of its elements holds sizes of a screen, not of a tile.
 An app with no token file: `source.file` is its CSS, and `app.tokens.json` is what tokens/extract.py makes of it. A value that
 the CSS writes as a literal is in `add`, its reason begins with the file, and --app says when it is no longer there.
@@ -25,6 +26,7 @@ import tempfile
 from pathlib import Path
 
 FRONTS = Path(__file__).resolve().parent.parent / "fronts"
+TOKENS = FRONTS.parent.parent / "tokens"
 NS = "com.apcanario.toolkit"
 
 
@@ -64,12 +66,16 @@ def made(front: Path) -> str:
         base.setdefault("semantic", {})[name] = token(css)
         have[name] = "semantic"
     # @font-face is for the whole page, so a family has the name of the front end
-    for name in ("font", "font-display", "head", "body", "mono"):
-        if name in have:
+    for name in ("font", "font-display", "head", "body", "mono", "sans"):
+        if name in have and base[have[name]][name]["$type"] == "fontFamily":  # a family of `add` has that name already
             families = [f"{front.name}/{base[have[name]][name]['$value'][0]}", *base[have[name]][name]["$value"][1:]]
             base[have[name]][name] = {"$type": "fontFamily", "$value": families, "$extensions": {NS: {"css": ", ".join([f'"{families[0]}"', *families[1:]])}}}
     over = {}
+    if which := own["other"].get("$set"):
+        over = {tier: dict(group) for tier, group in json.loads(json.dumps(app["sets"][which])).items()}
     for name, css in own["other"].items():
+        if name == "$set":
+            continue
         if name not in have:
             raise SystemExit(f"{front.name}: `other` names --{name}, which the base does not have")
         over.setdefault(have[name], {})[name] = token(css)
@@ -88,7 +94,7 @@ def printed(front: Path) -> str:
     """tokens.json as custom properties."""
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "tokens.css"
-        subprocess.run(["node", FRONTS.parent.parent / "tokens" / "build.mjs", front / "design" / "tokens.json", out], check=True, stdout=subprocess.DEVNULL)
+        subprocess.run(["node", TOKENS / "build.mjs", front / "design" / "tokens.json", out], check=True, stdout=subprocess.DEVNULL)
         return out.read_text("utf-8")
 
 
@@ -97,16 +103,12 @@ def write(front: Path) -> None:
     (front / "design" / "tokens.css").write_text(printed(front), "utf-8")
 
 
-def commit_of(clone: Path) -> str:
-    return subprocess.run(["git", "-C", clone, "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
-
-
 def of_app(clone: Path, file: str) -> bytes:
     """The app's token file, or the one that extract.py makes of its CSS."""
     if not file.endswith(".css"):
         return (clone / file).read_bytes()
     with tempfile.TemporaryDirectory() as tmp:
-        subprocess.run([sys.executable, FRONTS.parent.parent / "tokens" / "extract.py", clone / file, "--out", tmp], check=True, stdout=subprocess.DEVNULL)
+        subprocess.run([sys.executable, TOKENS / "extract.py", clone / file, "--out", tmp], check=True, stdout=subprocess.DEVNULL)
         return (Path(tmp) / "tokens.json").read_bytes()
 
 
@@ -115,6 +117,10 @@ def gone(own: dict, clone: Path) -> list[str]:
     # a family has the name of the front end here, and not in the app
     said = ((name, m[1] if (m := re.match(r'"[^"/]+/([^"]+)"', css)) else css, why.split(": ")[0]) for name, (css, why) in own.get("add", {}).items())
     return [f"--{name}: {css} is not in {file} now" for name, css, file in said if (clone / file).is_file() and css.lower() not in (clone / file).read_text("utf-8").lower()]
+
+
+def commit_of(clone: Path) -> str:
+    return subprocess.run(["git", "-C", clone, "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
 
 
 def stale(front: Path) -> str:
