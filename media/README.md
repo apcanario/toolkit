@@ -2,7 +2,7 @@
 
 Shared media kit driven by design tokens and a per-repo `media.toml`.
 Stills (screenshots, share cards, contact sheets, icons) are built in step F1 (`v0.6.0`).
-Motion capture of a running canvas app (`window.__capture.seek(t)`, ffmpeg) is built in step F3 (`v0.9.0`).
+Motion capture of a running canvas app (`window.__capture.seek(t)`, ffmpeg) is built in step F3 (`v0.10.0`).
 
 Rule of the kit: same input, same pixels. Fixed viewport, fixed `Date`, animations off, fonts loaded before capture, seeded randomness only.
 
@@ -111,6 +111,7 @@ The frame is a screenshot of the canvas as the page shows it, with what lies beh
 
 ## Limits
 
+- A clip is slow to record: 6 seconds at 780x1688 took about 2 minutes on 4 cores.
 - Equal hashes hold on one machine and one Chromium build. A different Chromium or font set can move pixels; regenerate the lock there.
 - Web fonts: put them in the built app and the kit waits for `document.fonts.ready`. System fonts differ per machine.
 - `full_page` shots of pages with viewport-height layouts depend on the viewport; keep the size list fixed.
