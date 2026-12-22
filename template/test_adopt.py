@@ -207,10 +207,13 @@ class Hints(unittest.TestCase):
                      "java-version: 21\n", "- run: ./gradlew assembleRelease\n"):
             self.assertIn(same, text)
         self.assertIn("workflows: 2 actions pinned by commit", run.did[0])
+        self.assertRegex(text, r"uses: actions/checkout@[^\n]+\n        with:\n          persist-credentials: false\n      - uses: actions/setup-java")
+        self.assertIn("`persist-credentials: false` added to each checkout of .github/workflows/apk.yml (1)", run.did[1])
+        self.assertIn("`git ls-remote --tags https://github.com/<owner>/<name>`", run.hand[0])
         hand = run.hand[0]
         self.assertIn("apk.yml changed (the deploy filter), so the check `gate` now reads each whole file", hand)
-        self.assertIn(".github/workflows/apk.yml:13: `- uses: someone/sign-android@v1`", hand)
-        self.assertIn(".github/workflows/apk.yml:14: `- uses: actions/upload-artifact@v3`", hand)    # no pin of major 3 is known
+        self.assertIn(".github/workflows/apk.yml:15: `- uses: someone/sign-android@v1`", hand)
+        self.assertIn(".github/workflows/apk.yml:16: `- uses: actions/upload-artifact@v3`", hand)    # no pin of major 3 is known
         self.assertNotIn("actions/checkout", hand)
         self.assertIn("no `permissions:` at the top", hand)
         self.assertTrue(hand.rstrip().endswith(".github/workflows/apk.yml"))
@@ -243,6 +246,125 @@ class Hints(unittest.TestCase):
         web = self.repo({"store/listing.md": "x"})                    # no Android: no Play listing
         web.listing()
         self.assertEqual(web.hand, [])
+
+
+class Gaps(Hints):
+    """What the workers of thirteen repos reported (v0.27.0)."""
+    test_a_changed_workflow_gets_the_known_pins_and_the_rest_is_named_by_line = None
+    test_every_known_pin_is_a_full_commit_of_the_same_major = None
+    test_a_listing_in_store_must_move_to_fastlane = None
+
+    def test_a_checkout_that_a_later_push_needs_is_only_listed(self):
+        text = "    steps:\n      - name: Get it\n        uses: actions/checkout@v4\n        with:\n          fetch-depth: 0\n      - run: make\n"
+        new, added, asks = adopt.no_token(text)
+        self.assertEqual((added, asks), (1, []))
+        self.assertIn("        with:\n          persist-credentials: false\n          fetch-depth: 0\n", new)
+        self.assertEqual(adopt.no_token(new), (new, 0, []))
+        push = text.replace("make", "git push origin HEAD:main")
+        self.assertEqual(adopt.no_token(push), (push, 0, [3]))
+
+    def test_an_app_in_an_inner_android_folder_is_found(self):
+        run = self.repo({"phone/android/app/build.gradle": "x", "package.json": "{}"})
+        self.assertEqual({k: run.facts()[k] for k in ("android", "folder", "why")},
+                         {"android": True, "folder": "phone/android", "why": ["phone/android/"]})
+        self.assertEqual(self.repo({"android/app/build.gradle": "x"}).facts()["folder"], "")
+
+    def test_a_later_run_writes_no_second_entry(self):
+        log = "# Changelog\n\n## 2026-12-22 · the pipeline, in my own words\n"
+        run = self.repo({"docs/CHANGELOG.md": log, ".copier-answers.yml": "_commit: x\n"})
+        run.changelog()
+        self.assertEqual(run.read("docs/CHANGELOG.md"), log)
+        first = self.repo({"docs/CHANGELOG.md": log})
+        first.changelog()
+        self.assertIn(adopt.ENTRY, first.read("docs/CHANGELOG.md"))
+
+    def test_an_old_gate_is_known_by_its_words(self):
+        old = (ROOT / "gate/gate.py").read_text(encoding="utf-8")
+        for body, said in ((old, True), ('"""Leave out each content folder that fails."""\n', False)):
+            run = self.repo({"tools/gate.py": body, "package.json": '{"scripts": {}}\n'})
+            run.scripts()
+            self.assertEqual(any("tools/gate.py: an older copy" in h for h in run.hand), said)
+
+    def test_markdown_is_content_only_where_something_deploys(self):
+        self.assertEqual(self.repo({"notes/a.md": "x"}).content_md(), [])
+        self.assertEqual(self.repo({"notes/a.md": "x", ".github/workflows/release.yml": "gh release create"}).content_md(), [])
+        self.assertEqual(self.repo({"notes/a.md": "x", ".github/workflows/pages.yml": PAGES}).content_md(), ["notes"])
+
+    def test_the_whole_folder_as_the_upload_is_named(self):
+        flow = PAGES.replace("      - uses: actions/deploy-pages", "      - uses: actions/upload-pages-artifact@v3\n        with:\n"
+                             "          path: %s\n      - uses: actions/deploy-pages")
+        for path, said in ((".", True), ("'./'", True), ("dist", False)):
+            run = self.repo({".github/workflows/pages.yml": flow % path, "index.html": "x"})
+            run.deploy()
+            self.assertEqual(any("pages.yml uploads the whole folder" in h for h in run.hand), said, path)
+
+    def test_a_text_repo_puts_the_folders_that_no_program_names_in_docs(self):
+        files = {".agent/profile.toml": 'type = "text"\n[commands]\ncheck = "python3 tools/check.py"\n', "essays/a.txt": "x",
+                 "poems/a.txt": "x", "tools/check.py": "open('essays/a.txt')\n"}
+        run = self.repo(files)
+        run.gate_toml()
+        cfg = tomllib.loads(run.read(".agent/gate.toml"))["gate"]
+        self.assertIn("poems/**", cfg["docs"])
+        self.assertIn("essays/**", cfg["force"])
+        walks = self.repo({**files, "tools/check.py": "subprocess.run(['git', 'ls-files'])\n"})
+        walks.gate_toml()
+        self.assertIn("poems/**", tomllib.loads(walks.read(".agent/gate.toml"))["gate"]["force"])
+        code = self.repo({**files, ".agent/profile.toml": files[".agent/profile.toml"].replace("text", "code")})
+        code.gate_toml()
+        self.assertIn("poems/**", tomllib.loads(code.read(".agent/gate.toml"))["gate"]["force"])
+
+    def test_a_table_cell_with_several_lines_is_one_row(self):
+        old = "# Backlog\n\n| Row | What | Why |\n|---|---|---|\n| A | first line\n- a point\nlast line | because |\n| B | short | |\n\nAfter.\n"
+        items, intro, _ = adopt.convert(old)
+        self.assertEqual([i["title"] for i in items], ["A. first line - a point last line", "B. short"])
+        self.assertIn("What: first line\n- a point\nlast line\n\nWhy: because", items[0]["body"])
+        self.assertEqual(intro.strip(), "After.")
+        self.assertEqual(adopt.lost_lines(old, "# Backlog\n" + "\n".join(i["body"] for i in items) + intro), [])
+        broken = "| A | B |\n|---|---|\n| never closed\n\n- a row\n"                    # not eaten: the next row is still a row
+        self.assertEqual([i["title"] for i in adopt.convert(broken)[0]], ["a row"])
+
+    def test_scripts_that_read_the_old_backlog_are_listed(self):
+        run = self.repo({"docs/BACKLOG.md": "# Backlog\n\n- a row\n", "tools/count.py": "open('docs/BACKLOG.md')\n", "tools/x.py": "1\n"})
+        run.board()
+        self.assertTrue(any("these scripts name BACKLOG.md" in h and "tools/count.py" in h and "x.py" not in h for h in run.hand))
+
+    def test_a_private_repo_is_not_told_to_run_the_ruleset(self):
+        run = self.repo({"a.txt": "x"})
+        for private, words, not_ in ((True, "`ruleset.sh` does not work there", "--apply"), (False, "--apply", "private"), (None, "for a public repo only", "is private")):
+            run.is_private = lambda p=private: p
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                run.report()
+            self.assertIn(words, out.getvalue())
+            self.assertNotIn(not_, out.getvalue())
+
+    def test_a_file_keeps_its_line_ends_and_its_last_newline(self):
+        run = self.repo({})
+        profile = '[commands]\r\ncheck = "x"\r\n'.encode()
+        for name, old in (("crlf.toml", profile), ("lf.toml", profile.replace(b"\r", b"")), ("open.toml", profile[:-2])):
+            (run.repo / name).write_bytes(old)
+            run.write(name, adopt.set_field(run.read(name), "paths", "next", "n"))
+            new = (run.repo / name).read_bytes()
+            self.assertEqual((new.count(b"\r\n") == new.count(b"\n"), new.endswith(b"\n")), (b"\r" in old, old.endswith(b"\n")), name)
+            self.assertIn(b'next = "n"', new)
+        flow = PAGES.replace("\n", "\r\n").encode()
+        (run.repo / ".github/workflows").mkdir(parents=True)
+        (run.repo / ".github/workflows/pages.yml").write_bytes(flow)
+        adopt.drift.fix_deploy(run.repo)
+        new = (run.repo / ".github/workflows/pages.yml").read_bytes()
+        self.assertNotEqual(new, flow)
+        self.assertEqual(new.count(b"\r\n"), new.count(b"\n"))
+
+    def test_no_file_of_a_data_folder_is_listed(self):
+        run = self.repo({".agent/profile.toml": 'type = "data"\n[commands]\ncheck = "true"\n[paths]\ndata = ["chats/"]\n',
+                         "chats/invented person.txt": "x", "chats/invent\u00e9d.md": "x", "other/a.txt": "x"})
+        run.gate_toml()
+        self.assertEqual([f for f in run.files() + run.tracked() if "chats" in f], [])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            run.report()
+        self.assertNotRegex(out.getvalue() + run.read(".agent/gate.toml"), "invent|chats")
+        self.assertIn("other/**", run.read(".agent/gate.toml"))
 
 
 @unittest.skipUnless(importlib.util.find_spec("copier") and shutil.which("node"), "copier or node is not installed")

@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-22 — v0.27.0 (Step P12, the gaps that thirteen repos reported)
+**Files that the guard locks: each repo with the guard is behind after this.** One command for all: `sh guard/update-all.sh <repo> ...` (`guard/README.md`).
+- `guard/update-all.sh` (new): a branch, `install.py`, `verify.sh`, a pull request and the label `guard-change` in each repo; `--rules` after the merges; `--dry-run`. It makes the tag of the toolkit's version when it is missing.
+- `gate.yml`: `npm ci` also in the folders of `paths.npm`; Chromium also for a Playwright in `requirements.txt`.
+- `verify.sh`: the last line names what did not run here. Tests that fail while packages are missing: "packages missing: run ...", and it lets go; on GitHub it stays a failure. The session start says it too.
+- zizmor asks GitHub only in Actions, else `--offline`. `tools.sh` needs no Docker and has a default folder, `.git/guard/bin`.
+- `gate.py`: `unit.map` without `unit.related` is refused; `unit.slow` and `quarantine.tests` work with `python3 -m unittest`, and are refused for `node --test` and pytest; `smoke.full_only`. A file name with a letter outside ASCII is matched (git gave it in quotes).
+- `paths.data` in the profile: folders with private data. They are docs, and no tool names a file in them.
+- The files of the guard, `.gitleaks.toml` and `.gitleaksignore` are not source for the docs check.
+- `install.py`: `tools/tokens.mjs` only where the CSS is built from `design/tokens.json`.
+
+Not locked:
+- `template/adopt.py`: an app in `<folder>/android/app`; no second changelog entry; an old gate or board is known by its words; `git ls-remote --tags` for pins; `persist-credentials: false`; a warning when the whole folder is uploaded; Markdown is content only where a workflow deploys; folders that no program names are docs in a text repo; a table cell with several lines; scripts that name `BACKLOG.md`; no `ruleset.sh` for a private repo; line ends and last newline stay; an entry goes under `[Unreleased]` where there is one.
+- `template/tasks.py nightly`: works with no `package.json`, and pins the commit of this toolkit.
+- `release/README.md`: a computed `versionCode` must read `VERSION_CODE`. `design/README.md`: no `style-dictionary`.
+
 ## 2026-12-22 — v0.26.1 (Step P12, five gaps that rdr found on v0.26.0)
 - `template/adopt.py`: a deploy workflow that it changed is then read whole by actionlint and zizmor. It now pins each action for which the toolkit's own workflows have a pin of the same major version, and names the rest with file and line, and each file with no `permissions:` at the top. `drift.py --fix` changes the same files: `template/README.md` says what follows.
 - `release/release.yml`, `release.py open`: "no signed bundle: secrets missing:" with the names that are not there (names only). The four `ANDROID_*` names stay the only ones: a name from the profile would let a pull request choose which secret the signing job opens.

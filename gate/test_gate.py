@@ -244,6 +244,96 @@ class PlanTest(unittest.TestCase):
             gate.load_config(os.path.join(self.repo.path, ".agent", "gate.toml"))
 
 
+class RefusedOrRun(unittest.TestCase):
+    """A config that would run nothing, or something else than it says (v0.27.0)."""
+
+    def load(self, *swaps):
+        text = CONFIG
+        for old, new in swaps:
+            self.assertIn(old, text)
+            text = text.replace(old, new)
+        self.repo = FixtureRepo(text)
+        self.addCleanup(self.repo.close)
+        return gate.load_config(os.path.join(self.repo.path, ".agent", "gate.toml"))
+
+    def test_a_unit_map_without_unit_related_is_refused(self):
+        with self.assertRaises(SystemExit) as stop:
+            self.load(('related = "RELATED --run"\n', ""))
+        self.assertIn("unit.map has no effect without unit.related", str(stop.exception))
+        self.load(('related = "RELATED --run"\n', ""), ('"docs/data.md" = ["tests/data.test.ts"]\n', ""))      # an empty map is fine
+
+    def test_a_runner_that_cannot_leave_a_test_out_is_refused(self):
+        for cmd, name in (("node --test tests/", "node --test"), ("python3 -m pytest -q", "pytest")):
+            with self.assertRaises(SystemExit) as stop:
+                self.load(('full = "FULL"', f'full = "{cmd}"'))
+            self.assertIn(f"`{name}` has no `--exclude`", str(stop.exception))
+            self.load(('full = "FULL"', f'full = "{cmd}"'), ('slow = ["tests/big.test.ts"]', "slow = []"),
+                      ('tests = ["tests/slow.test.ts"]', "tests = []"))
+
+    def test_unittest_leaves_out_a_quarantined_file(self):
+        py = sys.executable.replace("\\", "/")
+        bad = "import unittest\nraise SystemExit('imported')\n"
+        good = "import unittest\nclass T(unittest.TestCase):\n    def test_a(self):\n        print('good ran')\n"
+        for args in ("discover -s tests", "tests/test_good.py tests/test_bad.py"):
+            with self.subTest(args):
+                cfg = self.load(('full = "FULL"', f'full = "{py} -m unittest {args}"'), ('slow = ["tests/big.test.ts"]', "slow = []"),
+                                ('tests = ["tests/slow.test.ts"]', 'tests = ["tests/test_bad.py"]'))
+                body = bad if "discover" in args else "import unittest\nclass B(unittest.TestCase):\n    def test_b(self):\n        self.fail('ran')\n"
+                self.repo.write("tests/test_bad.py", body)
+                self.repo.write("tests/test_good.py", good)
+                plan = gate.make_plan(cfg, ["package.json"])
+                got = subprocess.run(gate.argv_of(plan["unit"]), cwd=self.repo.path, capture_output=True, text=True)
+                self.assertEqual(got.returncode, 0, got.stdout + got.stderr)
+                self.assertIn("good ran", got.stdout)
+                self.assertIn("left out: tests/test_bad.py", got.stderr)
+                full = gate.make_plan(cfg, [], full=True)["unit"]                  # the full run still has it
+                self.assertNotEqual(subprocess.run(gate.argv_of(full), cwd=self.repo.path, capture_output=True).returncode, 0)
+
+    def test_a_part_of_the_full_run_only(self):
+        cfg = self.load(('default = ["core"]', 'default = ["core"]\nfull_only = ["app"]'))
+        plan = gate.make_plan(cfg, ["package.json"])
+        self.assertEqual((plan["parts"], plan["full_only"]), (["core", "logo"], ["app"]))
+        self.assertIn("app", gate.make_plan(cfg, [], full=True)["parts"])
+        with self.assertRaises(SystemExit):
+            self.load(('default = ["core"]', 'full_only = ["nope"]'))
+
+
+class DataFolders(unittest.TestCase):
+    """`paths.data` of the profile: such files are docs, and no output names one."""
+
+    def test_no_name_is_printed_and_a_mapped_folder_still_runs_its_part(self):
+        repo = FixtureRepo(CONFIG.replace('"src/notes.txt" = []', '"src/notes.txt" = []\n"chats/**" = ["logo"]'))
+        self.addCleanup(repo.close)
+        repo.write(".agent/profile.toml", '[paths]\ndata = ["chats/", "search"]\n')
+        sh(repo.path, "add", "-A")
+        sh(repo.path, "commit", "-q", "-m", "profile")
+        sh(repo.path, "tag", "-f", "base")
+        repo.change("chats/invented name.txt", "chats/invent\u00e9d \"two\".txt", "search/invented.json", "docs/guide.md")
+
+        def call(*args):
+            got = subprocess.run([sys.executable, os.path.join(HERE, "gate.py"), *args, "--base", "base", "--repo", repo.path],
+                                 capture_output=True, text=True)
+            self.assertNotIn("invent", got.stdout + got.stderr)
+            return got
+        plan = json.loads(call("plan").stdout)
+        self.assertIn("(3 in the data folders)", plan["changed"])
+        self.assertEqual((plan["parts"], plan["reasons"]), (["logo"], {"logo": ["a file in a data folder"]}))
+        repo.write(".agent/gate.toml", CONFIG)                          # not mapped: docs, so nothing runs for them
+        sh(repo.path, "add", "-A")
+        sh(repo.path, "commit", "-q", "-m", "config")
+        sh(repo.path, "tag", "-f", "base")
+        repo.change("chats/invented name.txt.2", "search/invented3")
+        self.assertEqual(json.loads(call("plan").stdout)["kind"], "nothing")
+
+    def test_a_folder_that_cannot_be_read_as_one_is_refused(self):
+        repo = FixtureRepo()
+        self.addCleanup(repo.close)
+        for bad in (".", "chats/*"):
+            repo.write(".agent/profile.toml", f'[paths]\ndata = ["{bad}"]\n')
+            with self.assertRaises(SystemExit):
+                gate.data_folders(repo.path)
+
+
 class GlobTest(unittest.TestCase):
     def test_globs(self):
         self.assertTrue(gate.matches("README.md", ["**/*.md"]))

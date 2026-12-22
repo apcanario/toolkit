@@ -1,5 +1,9 @@
 # Next
 
+**Now (`v0.27.0`, 2026-12-22, step P12):** after the merge Pedro runs, on the laptop, `sh guard/update-all.sh <each repo>`, merges the pull requests, then `sh guard/update-all.sh --rules <each repo>`. Not seen yet: that script against GitHub and on Windows; `gate.yml` with `paths.npm` or a Python Playwright on a runner.
+- After it: `learning` can set `paths.npm = ["kit/"]` and use `smoke.full_only` for its part `build`; a repo with private data sets `paths.data`; the vault's profile format gets both keys.
+- Left: `drift.py` does not compare the tag; a push to `main` that a workflow hides in a script is not seen by `--rules`.
+
 Release path built (`v0.26.0`, 2026-12-22, step P10): `release/`, in the template and in `drift/`. No repo uses it yet.
 
 ## Open from P10

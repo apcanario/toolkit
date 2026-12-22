@@ -352,6 +352,8 @@ class GuardAndTemplateUpdates(Case):
         with contextlib.redirect_stdout(io.StringIO()):
             install.install(self.repo)
         self.put("design/tokens.json", "{}\n")
+        self.assertEqual(self.found(), [])                    # no CSS is built from it: a theme written by hand
+        self.put("www/tokens.css", ":root {}\n")
         self.assertEqual(self.found(), ["guard files missing: tokens.mjs"])
         with contextlib.redirect_stdout(io.StringIO()):
             install.install(self.repo)

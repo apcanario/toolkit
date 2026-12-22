@@ -42,6 +42,23 @@ class Files(unittest.TestCase):
             tasks.flows(repo, add=tasks.LATER)
             self.assertIn("TOOLKIT_REF: v9.9.9", (repo / ".github/workflows/full-nightly.yml").read_text(encoding="utf-8"))
 
+    def test_an_old_repo_without_a_package_file_gets_the_commit_of_this_toolkit(self):
+        tasks = load("tasks", ROOT / "template" / "tasks.py")
+        head = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+        for package in (None, '{"name": "x"}'):
+            with tempfile.TemporaryDirectory() as tmp:
+                repo = pathlib.Path(tmp)
+                if package:
+                    (repo / "package.json").write_text(package)
+                old = os.getcwd()
+                os.chdir(repo)
+                try:
+                    self.assertEqual(tasks.main(["nightly"]), 0)
+                finally:
+                    os.chdir(old)
+                self.assertEqual([p.name for p in (repo / ".github/workflows").iterdir()], ["full-nightly.yml"])
+                self.assertIn(f"TOOLKIT_REF: {head}\n", (repo / ".github/workflows/full-nightly.yml").read_text(encoding="utf-8"))
+
     def test_the_changelog_line_has_no_quotes_when_the_commit_is_digits_only(self):
         tasks = load("tasks", ROOT / "template" / "tasks.py")
         with tempfile.TemporaryDirectory() as tmp:
