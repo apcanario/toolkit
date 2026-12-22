@@ -1,0 +1,56 @@
+:host {
+  --cream: #F1E9DA;
+  --ink: #0b0b0b;
+  --work: #B6DB3F; /** The seven hues, named by the category that starts with each. The app draws a tile with --c, set from the data (js/rules.js). */
+  --personal: #FF8F80;
+  --family: #A98BF0;
+  --sports: #5AA7F2;
+  --shomen: #F2503F;
+  --coaching: #FFC233;
+  --apps: #3FD0AC;
+  --line-width: 2px;
+  --line-width-strong: 3px; /** A line that must show on a hue or inside a frame: a taken category, the chosen swatch. */
+  --radius: 0px; /** Square corners everywhere (SPEC 11). */
+  --head: "ram/Anton", Impact, sans-serif;
+  --body: "ram/Newsreader", Georgia, serif;
+  --text-fine: 14px; /** The line under a parked title, its labels, a pasted text. */
+  --text-small: 15px; /** A caption, a note, a small label. */
+  --text-body: 17px;
+  --text-button: 18px;
+  --text-item: 19px; /** An item on Today, a tab, a category name. */
+  --text-title: 20px; /** A section heading, and a row or text button of that rank. */
+  --text-lead: 22px; /** The wide button, the number of a Big 3. */
+  --text-read: 24px; /** Words to read at a distance: a focus item, what the phone heard. */
+  --text-band: 26px; /** A name on a wide hue band, and the signs on square buttons. */
+  --text-tile: 28px; /** A slot name on Today. */
+  --text-name: 30px; /** A slot name on Plan and on its own sheet. */
+  --text-date: 44px; /** The head of each screen. */
+  --text-focus: 76px; /** The one name of the focus view. */
+  --space-hair: 2px;
+  --space-line: 4px; /** Between a line and its caption. */
+  --space-gap: 6px; /** Between controls. */
+  --space-snug: 8px;
+  --space-inner: 10px; /** Inside a control or a tile. */
+  --space-edge: 12px; /** From the edge of the screen, and between parts. */
+  --space-head: 14px; /** Above a head, and at the sides of a button. */
+  --space-part: 18px; /** Between unlike parts. */
+  --target: 44px; /** The smallest thing to tap (SPEC 11). */
+  --target-wide: 52px; /** The wide button and the full-width rows of that rank. */
+  --small-line: 21px; /** The place kept for one line of text-small. */
+  --dim: .35; /** Opacity of a disabled control and of a placeholder. */
+  --done: .5; /** Opacity of a ticked item. */
+  --time-draw: .25s; /** The strikethrough draws across the words. */
+  --time-slide: .22s; /** A sheet slides up. */
+  --press: #0b0b0b;
+  --stock: #F1E9DA;
+  --ground: var(--cream); /** The page, and each control at rest. */
+  --text: var(--ink); /** All text, on the ground and on each hue. */
+  --line: var(--ink); /** Rules, frames, focus rings, the strikethrough, the gaps between tiles. */
+  --fill: var(--ink); /** A black-filled control: the chosen tab, the main button, a ticked chip or box. */
+  --on-fill: var(--cream); /** Text on fill. */
+  --rule: var(--line-width) solid var(--line);
+}
+:host([data-mode="dark"]) {
+  --cream: #0b0b0b;
+  --ink: #F1E9DA;
+}

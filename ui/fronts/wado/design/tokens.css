@@ -65,7 +65,7 @@
   --mono: "wado/Space Mono", ui-monospace, monospace;
   --kanji: "wado/Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
   --tile-radius: 14px;
-  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --spring: cubic-bezier(.34,1.56,.64,1);
   --spring-time: 450ms;
   --drawer-time: 200ms;
   --scrim: rgba(0, 0, 0, 0.7);

@@ -31,23 +31,23 @@
   "add": {
     "sans": [
       "\"wado/DM Sans\", system-ui, sans-serif",
-      "The app writes its families as literals"
+      "index.html: The app writes its families as literals"
     ],
     "mono": [
       "\"wado/Space Mono\", ui-monospace, monospace",
-      "The app writes its families as literals"
+      "index.html: The app writes its families as literals"
     ],
     "kanji": [
       "\"wado/Noto Serif JP\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
-      "The app takes the first Mincho of the phone; Noto Serif JP is in its stack, and a file looks the same on each phone"
+      "index.html: The app takes the first Mincho of the phone; Noto Serif JP is in its stack, and a file looks the same on each phone"
     ],
     "tile-radius": [
       "14px",
-      "The radius of each tile and card of the app, a literal there"
+      "index.html: The radius of each tile and card of the app, a literal there"
     ],
     "spring": [
-      "cubic-bezier(.34, 1.56, .64, 1)",
-      "The spring of the app's hovers, a literal there"
+      "cubic-bezier(.34,1.56,.64,1)",
+      "index.html: The spring of the app's hovers, a literal there"
     ],
     "spring-time": [
       "450ms",
