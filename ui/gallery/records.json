@@ -1,5 +1,5 @@
 {
- "looks": 6,
+ "looks": 7,
  "parts": 12,
  "libraries": 1,
  "library": {
@@ -26,6 +26,10 @@
   "rstr": {
    "kB": 48.3,
    "fonts_kB": 84.8
+  },
+  "grv": {
+   "kB": 51.6,
+   "fonts_kB": 36.9
   },
   "portfolio": {
    "kB": 58.1,

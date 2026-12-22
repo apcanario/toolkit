@@ -1,0 +1,56 @@
+:host {
+  --coral: #e27a5e;
+  --teal: #66ad97;
+  --blue: #7aa2cc;
+  --purple: #a48fd0;
+  --yellow: #e2b04a;
+  --orange: #e67d45;
+  --red: #c9503f;
+  --body: #d0cdc5;
+  --key: #eeebe4;
+  --win: #3c3b37;
+  --track: #c2bfb7;
+  --ink: #2b2a27;
+  --mut: #524f49;
+  --wtx: #e6e3da;
+  --wmut: #b3b0a6;
+  --wline: #4a4944;
+  --led: #b3b0a8;
+  --r6: 8px; /** The one radius (spec 8.13, Shapes) and the spacing it names. */
+  --side6: 14px;
+  --gap6: 6px;
+  --group6: 12px;
+  --sans: "grv/DM Sans", sans-serif;
+  --on: #2b2a27;
+  --amount: #3c3b37;
+  --rim: #3c3b37;
+  --cap: #eeebe4;
+  --shade: rgba(0, 0, 0, 0.6);
+  --hit: 48px;
+  --wipe: 0.14s;
+  --step: 0.5s;
+  --bg: var(--body); /** The look-3 names that style.css reads, pointed at look 6's, so a part that look6.css does not restyle still lands on look 6. */
+  --card: var(--key);
+  --line: var(--track);
+  --grid: var(--wline);
+  --text: var(--ink);
+  --dim: var(--mut);
+  --mute: var(--led);
+  --r: var(--r6);
+  --gap: var(--gap6);
+  --group: var(--group6);
+  --pad: var(--side6);
+}
+:host([data-mode="dark"]) {
+  --red: #d65a48;
+  --body: #2f2e2a;
+  --key: #4e4c45;
+  --win: #151411;
+  --track: #1e1d1a;
+  --ink: #eeebe4;
+  --mut: #c9c5ba;
+  --wline: #34332e;
+  --led: #858176;
+  --amount: #b3b0a8;
+  --rim: #97938a;
+}
