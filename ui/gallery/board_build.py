@@ -14,6 +14,8 @@ import tomllib
 from html import escape
 from pathlib import Path
 
+import front_tokens
+
 HERE = Path(__file__).resolve().parent
 UI = HERE.parent
 OUT = HERE / "out" / "switchboard.html"
@@ -23,6 +25,8 @@ MODES = ["light", "dark"]
 
 
 def tokens_css(front: Path) -> str:
+    if why := front_tokens.stale(front):
+        raise SystemExit(f"{front.name}: {why}")
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "tokens.css"
         subprocess.run(["node", UI.parent / "tokens" / "build.mjs", front / "design" / "tokens.json", out], check=True, stdout=subprocess.DEVNULL)

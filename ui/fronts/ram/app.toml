@@ -8,4 +8,4 @@ modes = ["dark"]
 parts = ["switch", "slider"]
 
 [not_shown]
-traits = ["text that code fits to its box", "speech", "the strike that is drawn on a done row"]
+traits = ["speech", "the swipe that puts a toast away"]

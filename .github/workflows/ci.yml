@@ -74,6 +74,7 @@ jobs:
 
   ui:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -111,7 +112,7 @@ jobs:
           cd ui
           # the time of a swap is measured with no other test beside it
           UI_WEBKIT=1 npx playwright test swap.spec --grep "CPU 6x" --workers 1
-          UI_WEBKIT=1 npx playwright test swap lib --grep-invert "CPU 6x"
+          UI_WEBKIT=1 npx playwright test swap lib --grep-invert "CPU 6x" --max-failures 6
 
   design:
     runs-on: ubuntu-latest
