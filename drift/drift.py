@@ -35,12 +35,14 @@ PROBES = {"docs": ["docs/x.txt"], "portfolio": ["portfolio/x.txt"], "design": ["
           ".agent": [".agent/x"], ".agents": [".agents/x"], ".claude": [".claude/x"], "md": ["x.md", "src/x.md"],
           # what an update of the guard, of the template or of the board writes: no build reads it
           "guard": ["scripts/guard/x.py", ".github/workflows/gate.yml", ".github/workflows/guard.yml"],
-          "answers": [".copier-answers.yml"], "dependabot": [".github/dependabot.yml"], "backlog": ["backlog/x.txt"]}
+          "answers": [".copier-answers.yml"], "dependabot": [".github/dependabot.yml"], "backlog": ["backlog/x.txt"],
+          "release": ["scripts/release/x.py", ".github/workflows/release.yml"]}
 IGNORE = {"md": ["**/*.md"], "guard": ["scripts/guard/**", ".github/workflows/gate.yml", ".github/workflows/guard.yml"],
-          "answers": [".copier-answers.yml"], "dependabot": [".github/dependabot.yml"]}
+          "answers": [".copier-answers.yml"], "dependabot": [".github/dependabot.yml"],
+          "release": ["scripts/release/**", ".github/workflows/release.yml"]}
 IGNORE = {k: IGNORE.get(k, [f"{k}/**"]) for k in PROBES}
 WHAT = {"md": "a Markdown file", "guard": "an update of the guard", "answers": ".copier-answers.yml",
-        "dependabot": ".github/dependabot.yml"}
+        "dependabot": ".github/dependabot.yml", "release": "an update of the release path"}
 ON_PURPOSE = ("nightly", "deploy")          # what a repo may call intended in its own .agent/profile.toml
 DEPLOYS = re.compile(r"deploy-pages|gh release create|action-gh-release|upload-google-play|fastlane supply|"
                      r"wrangler|firebase deploy|gradlew[^\n]*(bundle|assemble)")

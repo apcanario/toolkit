@@ -161,6 +161,40 @@ class Open(Repo):
         self.put(".agent/profile.toml", "[release]\ncode_base = 100000\n")
         self.assertIn("code=101000\n", self.run_it("plan"))
 
+    def test_a_version_name_with_the_run_number_is_refused_with_its_line(self):
+        for line, at in (('versionName "0.1.0+" + System.getenv("GITHUB_RUN_NUMBER")', 5),
+                         ('versionName "0.1.0+${build}"', 5), ('versionName = "0.1.0+" + versionCode', 5)):
+            text = GRADLE.replace('versionName "0.1.0"', line).replace(
+                "android {", 'def run = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()\ndef build = 3000 + run\nandroid {')
+            self.put("android/app/build.gradle", text)
+            out = self.run_it("open", "--bump", "minor", "--dry-run", code=1)
+            self.assertIn(f"android/app/build.gradle:{at + 2}: versionName is made from the run number", out)
+            self.assertIn(f"the line: {line}", out)
+            self.assertIn('write:    versionName "0.1.0"', out)
+        for fine in ('versionName "0.1.0"', "versionName pkg.version"):       # a plain one, and one that the build reads
+            self.put("android/app/build.gradle", GRADLE.replace('versionName "0.1.0"', fine).replace(
+                "android {", 'def run = System.getenv("GITHUB_RUN_NUMBER")\nandroid {'))
+            self.assertIsNone(release.name_from_run(self.root, self.cfg()))
+
+    def test_open_says_which_signing_secrets_are_missing_by_name(self):
+        self.put("android/app/build.gradle", GRADLE)
+        self.assertIn("would run: gh api repos/{owner}/{repo}/actions/secrets", self.run_it("open", "--bump", "minor", "--dry-run"))
+        git, calls = self.origin('case "$*" in *actions/secrets*) cat "{calls}/names" 2>/dev/null || exit 1;; '
+                                 '*) cat > /dev/null; echo https://example.invalid/pull/1;; esac\n')
+        (calls / "names").write_text("RDR_KEYSTORE_B64\nRDR_KEY_ALIAS\nANDROID_KEY_ALIAS\nPAGES_TOKEN\n")
+        out = self.run_it("open", "--bump", "minor", "--dry-run")
+        self.assertNotIn("secrets missing", out)                                  # a dry run asks nothing
+        note = release.signing_note(self.root, self.cfg(), False)
+        self.assertIn("no signed bundle: secrets missing: ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_PASSWORD.", note)
+        self.assertIn("This repo has RDR_KEYSTORE_B64, RDR_KEY_ALIAS:", note)
+        self.assertNotIn("PAGES_TOKEN", note)
+        (calls / "names").write_text("\n".join(release.SIGNING) + "\n")
+        self.assertEqual(release.signing_note(self.root, self.cfg(), False), "")
+        (calls / "names").unlink()
+        self.assertIn("could not be read", release.signing_note(self.root, self.cfg(), False))
+        self.put("android/app/build.gradle", GRADLE)
+        self.assertEqual(release.signing_note(self.root, {**self.cfg(), "android": ""}, False), "")
+
     def test_a_version_that_is_not_above_is_refused(self):
         self.put("package.json", '{"version": "1.4.0"}')
         for version in ("1.3.0", "1.4.0"):
@@ -410,6 +444,26 @@ class Workflow(unittest.TestCase):
         play = jobs["release-play"]
         self.assertLess(play.index("gem install"), play.index("secrets.PLAY_SERVICE_ACCOUNT_JSON"))
         self.assertNotIn("gem install", play[play.index("secrets.PLAY_SERVICE_ACCOUNT_JSON"):])
+
+    def test_the_run_names_each_missing_secret_and_prints_no_value(self):
+        step = self.TEXT.split("- name: Is there a signing key?", 1)[1].split("      - uses:", 1)[0]
+        script = "\n".join(l[10:] for l in step.split("        run: |\n", 1)[1].splitlines())
+        with tempfile.TemporaryDirectory() as tmp:
+            def run(**env):
+                files = {k: os.path.join(tmp, k) for k in ("GITHUB_OUTPUT", "GITHUB_STEP_SUMMARY")}
+                for f in files.values():
+                    open(f, "w").close()
+                got = subprocess.run(["sh", "-c", script], env={"PATH": os.environ["PATH"], "ANDROID_DIR": "android", **files, **env},
+                                     capture_output=True, text=True, check=True)
+                return got.stdout, *(pathlib.Path(files[k]).read_text() for k in ("GITHUB_OUTPUT", "GITHUB_STEP_SUMMARY"))
+            out, output, summary = run(KS="c2VjcmV0LWtleQ==", ALIAS="upload-alias-value")
+            self.assertEqual(output, "signing=no\n")
+            self.assertIn("::notice title=release::no signed bundle: secrets missing: ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_PASSWORD\n", out)
+            self.assertIn("no signed bundle: secrets missing: ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_PASSWORD.", summary)
+            for value in ("c2VjcmV0LWtleQ==", "upload-alias-value"):
+                self.assertNotIn(value, out + summary + output)
+            self.assertEqual(run(KS="a", KS_PASS="b", ALIAS="c", KEY_PASS="d")[1:], ("signing=yes\n", ""))
+            self.assertEqual(run(ANDROID_DIR="")[1:], ("signing=no\n", ""))
 
     def test_no_job_has_the_name_of_a_required_check(self):
         sys.path.insert(0, str(HERE.parent / "guard" / "files" / "scripts" / "guard"))

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-22 — v0.26.1 (Step P12, five gaps that rdr found on v0.26.0)
+- `template/adopt.py`: a deploy workflow that it changed is then read whole by actionlint and zizmor. It now pins each action for which the toolkit's own workflows have a pin of the same major version, and names the rest with file and line, and each file with no `permissions:` at the top. `drift.py --fix` changes the same files: `template/README.md` says what follows.
+- `release/release.yml`, `release.py open`: "no signed bundle: secrets missing:" with the names that are not there (names only). The four `ANDROID_*` names stay the only ones: a name from the profile would let a pull request choose which secret the signing job opens.
+- `release.py open` refuses a `versionName` that is made from `GITHUB_RUN_NUMBER`, `VERSION_CODE` or the versionCode, with the file, the line and the line to write. Before: a release named "0.2.0+3000".
+- `template/adopt.py`: an Android repo with its listing text in `store/` is told to move it to `fastlane/metadata/android/<locale>/`, with the three file names and their limits.
+- `workflows/paths-ignore.md`, `drift/drift.py`, the template's `pages.yml`: `scripts/release/**` and `.github/workflows/release.yml` start no deploy.
+- No file that the guard locks in a repo changed.
+
 ## 2026-12-22 — v0.26.0 (Step P10, one release path)
 - `release/`: `release.py` (open a release pull request, notes for GitHub and Play, changelog conversion, listing limits), `release.yml` (the merge builds, tags and publishes; signed bundle only with the four secrets; Play upload off), `pwa.mjs` (installable and offline), `smoke.sh` (emulator start on release pull requests).
 - `template/`: a product gets these files, `[release]` in its profile, the gate part `release`, the PWA check in `npm run page`, and for Android `fastlane/metadata/android/`. An old repo that adopts no longer gets a `capacitor.config.json`.

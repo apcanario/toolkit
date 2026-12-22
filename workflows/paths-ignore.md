@@ -22,17 +22,19 @@ on:
       - '.github/workflows/gate.yml'
       - '.github/workflows/guard.yml'
       - '.github/dependabot.yml'
+      - 'scripts/release/**'
+      - '.github/workflows/release.yml'
       - '.copier-answers.yml'
       - '**/*.md'
   workflow_dispatch:
 ```
 
-The six lines after `.claude/**` are what an update of the guard, of the project template and of the board writes. No build reads them, so they are in the block of every repo, also of a Markdown site.
+The eight lines after `.claude/**` are what an update of the guard, of the project template, of the release path and of the board writes. No build reads them, so they are in the block of every repo, also of a Markdown site.
 
 Inline form (equivalent):
 
 ```yaml
-paths-ignore: ['docs/**', 'portfolio/**', 'design/**', '.agent/**', '.agents/**', '.claude/**', 'backlog/**', 'scripts/guard/**', '.github/workflows/gate.yml', '.github/workflows/guard.yml', '.github/dependabot.yml', '.copier-answers.yml', '**/*.md']
+paths-ignore: ['docs/**', 'portfolio/**', 'design/**', '.agent/**', '.agents/**', '.claude/**', 'backlog/**', 'scripts/guard/**', '.github/workflows/gate.yml', '.github/workflows/guard.yml', '.github/dependabot.yml', 'scripts/release/**', '.github/workflows/release.yml', '.copier-answers.yml', '**/*.md']
 ```
 
 **A file that a build reads is never in the block.** `tools/tokens.mjs`, `package.json`, a workflow that deploys, `design/` where the site is built from it: each must still start the deploy.
@@ -60,6 +62,8 @@ on:
       - '.github/workflows/gate.yml'
       - '.github/workflows/guard.yml'
       - '.github/dependabot.yml'
+      - 'scripts/release/**'
+      - '.github/workflows/release.yml'
       - '.copier-answers.yml'
   workflow_dispatch:
 ```

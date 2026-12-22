@@ -163,6 +163,88 @@ class Reader(unittest.TestCase):
         self.assertEqual(json.loads(adopt.set_script('{"name": "x"}', "gate", "g"))["scripts"], {"gate": "g"})
 
 
+OLD_FLOW = """name: APK
+on:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5.1.0
+        with:
+          java-version: 21
+      - uses: someone/sign-android@v1
+      - uses: actions/upload-artifact@v3
+      - uses: ./.github/actions/local
+      - run: ./gradlew assembleRelease
+"""
+
+
+class Hints(unittest.TestCase):
+    """What a changed deploy workflow and a store folder need, said with the file and the line."""
+
+    def repo(self, files):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = pathlib.Path(tmp.name)
+        for name, body in files.items():
+            (root / name).parent.mkdir(parents=True, exist_ok=True)
+            (root / name).write_text(body, encoding="utf-8")
+        subprocess.run(["git", "init", "-q", "-b", "main", str(root)], check=True)
+        subprocess.run(["git", "-C", str(root), "add", "-A"], check=True)
+        return adopt.Run(root, "x", "HEAD")
+
+    def test_a_changed_workflow_gets_the_known_pins_and_the_rest_is_named_by_line(self):
+        run = self.repo({".github/workflows/apk.yml": OLD_FLOW})
+        run.lint([".github/workflows/apk.yml"])
+        text = (run.repo / ".github/workflows/apk.yml").read_text()
+        pins = adopt.known_pins()
+        self.assertIn(f"      - uses: actions/checkout@{pins[('actions/checkout', '4')][0]} # {pins[('actions/checkout', '4')][1]}\n", text)
+        self.assertIn(f"uses: actions/setup-java@{pins[('actions/setup-java', '5')][0]} # ", text)
+        for same in ("uses: someone/sign-android@v1\n", "uses: actions/upload-artifact@v3\n", "uses: ./.github/actions/local\n",
+                     "java-version: 21\n", "- run: ./gradlew assembleRelease\n"):
+            self.assertIn(same, text)
+        self.assertIn("workflows: 2 actions pinned by commit", run.did[0])
+        hand = run.hand[0]
+        self.assertIn("apk.yml changed (the deploy filter), so the check `gate` now reads each whole file", hand)
+        self.assertIn(".github/workflows/apk.yml:13: `- uses: someone/sign-android@v1`", hand)
+        self.assertIn(".github/workflows/apk.yml:14: `- uses: actions/upload-artifact@v3`", hand)    # no pin of major 3 is known
+        self.assertNotIn("actions/checkout", hand)
+        self.assertIn("no `permissions:` at the top", hand)
+        self.assertTrue(hand.rstrip().endswith(".github/workflows/apk.yml"))
+        again = self.repo({".github/workflows/apk.yml": text.replace("jobs:", "permissions:\n  contents: read\njobs:")})
+        again.lint([".github/workflows/apk.yml"])
+        self.assertEqual(again.did, [])
+        self.assertNotIn("no `permissions:`", again.hand[0])
+
+    def test_every_known_pin_is_a_full_commit_of_the_same_major(self):
+        pins = adopt.known_pins()
+        self.assertGreater(len(pins), 8)
+        for (name, major), (sha, version, _) in pins.items():
+            self.assertRegex(sha, r"^[0-9a-f]{40}$")
+            self.assertTrue(version.startswith(f"v{major}"), (name, major, version))
+
+    def test_a_listing_in_store_must_move_to_fastlane(self):
+        files = {"capacitor.config.json": '{"appId": "com.example.app"}', "store/listing.md": "# Title\n", "store/icon.png": "x",
+                 "store/notes.txt": "x"}
+        run = self.repo(files)
+        run.listing()
+        self.assertIn("listing: the store text is in store/listing.md, store/notes.txt.", run.hand[0])
+        self.assertIn("`fastlane/metadata/android/<locale>/`", run.hand[0])
+        for words in ("`title.txt` (30 characters)", "`short_description.txt` (80)", "`full_description.txt` (4,000)",
+                      "the pictures (1 in store/)", "release.py listing"):
+            self.assertIn(words, run.hand[0])
+        base = "fastlane/metadata/android/en-US/"
+        moved = self.repo({**files, **{base + n: "x" for n in ("title.txt", "short_description.txt", "full_description.txt")}})
+        moved.listing()
+        self.assertEqual(moved.hand, [])
+        web = self.repo({"store/listing.md": "x"})                    # no Android: no Play listing
+        web.listing()
+        self.assertEqual(web.hand, [])
+
+
 @unittest.skipUnless(importlib.util.find_spec("copier") and shutil.which("node"), "copier or node is not installed")
 class OldRepo(unittest.TestCase):
     """One invented old repo with an Android wrapper, a hand-written backlog, a token file and a deploy workflow."""
