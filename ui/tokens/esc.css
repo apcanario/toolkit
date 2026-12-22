@@ -1,7 +1,7 @@
 /* @system esc
    @source apcanario/esc at 6345aed5ae79c3ba5e2d20deebb325e3767d7dd8, file style.css; each number is a line of it
    @about Lagoon glass: gradients, translucent grounds, raised and sunk relief, Inter. The app has one theme.
-   @gap Contrast, a finding on the look and not a limit of the contract: on this page at 390 px, 95 of 163 texts have less than the WCAG AA contrast on the pixels behind them (least 2.4:1). The colours are those of the app. The rule pack lists them as not measured, because the ground is a gradient.
+   @gap Contrast, a finding on the look and not a limit of the contract: on this page at 390 px, more than half of the texts (94 of 161) have less than the WCAG AA contrast on the pixels behind them, the least 2.2:1. The colours are those of the app; the review of step G6 measured the app itself and found 9 of the 14 texts of its first screen under 4.5:1. The rule pack lists them as not measured, because the ground is a gradient.
    @gap Live palette: the app fades between palettes at run time (:17). This file holds the default palette; the app sets --ks-bg itself.
    @gap Press: the app cross-fades a raised shadow into a sunk one while a finger is down (:113 to :118). The contract has the scale only.
    @gap Selected chip: a glow on the text (:87) and one sweep of light (:122). No name for a text shadow; the sweep is a child that the app draws.
@@ -50,7 +50,7 @@
     --k-card-pad: 18px 18px 18px 20px; /* :155 the sides; above and below derived */
     --k-card-on-bg: linear-gradient(145deg, rgba(3,35,50,.36), rgba(255,255,255,.10)); /* :32 */
 
-    --k-choice-gap: 6px;           /* :84 */
+    --k-gap: 6px;           /* :84 */
     --k-choice-track-bg: linear-gradient(145deg, rgba(3,35,50,.36), rgba(255,255,255,.10)); /* :32 */
     --k-choice-track-radius: 99px; /* :89 */
     --k-choice-track-pad: 5px;     /* :89 */
@@ -98,7 +98,7 @@
   }
   /* the segmented control of the footer: chips that are off have no material (:90), the one that is on is raised (:94) */
   .k-seg, .k-seg .k-accent {
-    --k-choice-gap: 0px;           /* :89 no gap */
+    --k-gap: 0px;           /* :89 no gap */
     --k-chip-fg: rgba(255,255,255,.75); /* :90 */
     --k-chip-bg: none;             /* :90 */
     --k-chip-border: 1px solid transparent; /* :90 */

@@ -5,8 +5,7 @@
    @gap Text size: button 18 px, chip 17 px, tab 19 px, field 17 px (:87, :131, :168, :331). The contract has one control size, 18 px here.
    @gap Settings, slot and picker sheets fill the screen (:187). The contract has the greatest height, so a short sheet stays short; the app adds one line of CSS.
    @gap Select ("Move to", :279): not one of the ten components.
-   @gap Contrast, a finding on the look: the placeholder is ink at 35 % (:179), about 2:1 on the cream.
-   @gap A selected card cannot turn black: the contract has no text colour for it, and ink on ink is not legible. */
+   @gap Contrast, a finding on the look: the placeholder is ink at 35 % (:179), about 2:1 on the cream. */
 @layer kit.reset, kit.tokens, kit.components;
 
 @layer kit.tokens {
@@ -42,10 +41,11 @@
 
     --k-card-bg: var(--k-accent, var(--ks-surface)); /* :112 */
     --k-card-pad: 10px;            /* :112 */
-    --k-card-on-bg: var(--k-accent, var(--ks-surface)); /* :112 */
-    --k-card-on-border: 4px solid var(--ks-line); /* derived: a heavier rule, see the last gap */
+    --k-card-on-fg: var(--ks-on-accent); /* derived: as a selected chip, :341 */
+    --k-card-on-bg: var(--ks-accent); /* derived: as a selected chip, :341 */
+    --k-card-on-border: 2px solid var(--ks-line); /* :38 */
 
-    --k-choice-gap: 6px;           /* :329, :404 */
+    --k-gap: 6px;           /* :329, :404 */
     --k-chip-pad: 0 10px;          /* :338 */
     --k-chip-on-bg: var(--ks-accent); /* :341 */
     --k-chip-on-border: 2px solid var(--ks-line); /* :335 */

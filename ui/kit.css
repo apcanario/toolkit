@@ -37,7 +37,7 @@
     font-family: var(--k-text-font); font-size: inherit; text-align: start; text-decoration: none;
   }
   .k-card:is([aria-pressed="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"])) {
-    background: var(--k-card-on-bg); border: var(--k-card-on-border);
+    color: var(--k-card-on-fg); background: var(--k-card-on-bg); border: var(--k-card-on-border);
   }
 
   /* 3 sheet: a native dialog at the foot of the screen */
@@ -50,7 +50,7 @@
   :root:has(.k-sheet:modal) { overflow: hidden; }
 
   /* 4 choice: chips; with k-seg, equal chips on one ground */
-  .k-choice { display: flex; flex-wrap: wrap; gap: var(--k-choice-gap); }
+  .k-choice { display: flex; flex-wrap: wrap; gap: var(--k-gap); }
   .k-choice.k-seg {
     display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: var(--k-choice-track-pad);
     background: var(--k-choice-track-bg); border-radius: var(--k-choice-track-radius);
@@ -73,16 +73,16 @@
 
   /* 6 list row: an li, a link or a button */
   .k-row {
-    display: flex; align-items: center; justify-content: space-between; gap: var(--k-choice-gap); inline-size: 100%;
+    display: flex; align-items: center; justify-content: space-between; gap: var(--k-gap); inline-size: 100%;
     min-block-size: var(--k-hit); padding: var(--k-row-pad); color: var(--k-row-fg); background: var(--k-row-bg);
     border: none; border-block-end: var(--k-row-border); font-family: var(--k-text-font); font-size: inherit; text-align: start; text-decoration: none;
   }
   .k-card:is(a, button), .k-row:is(a, button) { min-block-size: var(--k-hit); cursor: pointer; touch-action: manipulation; }
 
   /* 7 disclosure: a native details */
-  .k-more { background: var(--k-more-bg); border: var(--k-more-border); border-radius: var(--k-more-radius); font-family: var(--k-text-font); }
+  .k-more { color: var(--k-more-fg); background: var(--k-more-bg); border: var(--k-more-border); border-radius: var(--k-more-radius); font-family: var(--k-text-font); }
   .k-more > summary {
-    display: flex; align-items: center; justify-content: space-between; gap: var(--k-choice-gap); min-block-size: var(--k-hit);
+    display: flex; align-items: center; justify-content: space-between; gap: var(--k-gap); min-block-size: var(--k-hit);
     padding: var(--k-more-pad); border-radius: var(--k-more-radius); list-style: none; cursor: pointer; touch-action: manipulation;
   }
   .k-more > summary::-webkit-details-marker { display: none; }
@@ -91,7 +91,7 @@
   .k-more-body { padding: var(--k-more-pad); padding-block-start: 0; }
 
   /* 8 pager: two buttons and an output */
-  .k-pager { display: flex; align-items: center; justify-content: space-between; gap: var(--k-choice-gap); }
+  .k-pager { display: flex; align-items: center; justify-content: space-between; gap: var(--k-gap); }
   .k-pager > output { flex: 1; text-align: center; }
 
   /* 9 slider: a native range; kit.js sets --_at from 0 to 1 */
@@ -102,6 +102,7 @@
     --_line: linear-gradient(to right, var(--k-slider-fill) var(--_edge), var(--k-slider-track) var(--_edge));
     -webkit-appearance: none; appearance: none; inline-size: 100%; min-inline-size: 0; block-size: var(--k-hit); margin: 0; background: none; cursor: pointer;
   }
+  .k-slider > input:dir(rtl) { --_line: linear-gradient(to left, var(--k-slider-fill) var(--_edge), var(--k-slider-track) var(--_edge)); }
   .k-slider > input::-webkit-slider-runnable-track {
     block-size: var(--k-slider-track-size); background: var(--_line); border-radius: var(--k-slider-track-radius); box-shadow: var(--k-slider-track-shadow);
   }
@@ -126,7 +127,7 @@
   }
   textarea.k-field { resize: vertical; }
   .k-field::placeholder { color: var(--k-field-placeholder); opacity: 1; }
-  .k-field[aria-invalid="true"] { border-color: var(--ks-danger); }
+  .k-field[aria-invalid="true"] { border: var(--k-field-invalid-border); }
 
   /* motion: none of it exists for a person who asked for less */
   @media (prefers-reduced-motion: no-preference) {
@@ -144,8 +145,11 @@
 
   /* high contrast mode drops every ground, so a selected state needs the system's own pair */
   @media (forced-colors: active) {
-    :is(.k-chip, .k-tab, .k-card):is([aria-checked="true"], [aria-pressed="true"], [aria-selected="true"]) {
+    :is(.k-chip, .k-tab, .k-card):is([aria-checked="true"], [aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"])) {
       forced-color-adjust: none; color: HighlightText; background: Highlight;
     }
   }
+
+  /* last: a display rule above would beat the browser's own rule for hidden */
+  :is([class^="k-"], [class*=" k-"])[hidden] { display: none; }
 }

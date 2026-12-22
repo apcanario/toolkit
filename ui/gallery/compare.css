@@ -10,6 +10,7 @@
     --k-control-case: none;
     --k-control-track: normal;
     --k-text-font: var(--ks-font-text);
+    --k-gap: 8px;
     --k-hit: 44px;
     --k-focus-ring: 2px solid var(--ks-fg);
     --k-focus-offset: 2px;
@@ -32,13 +33,13 @@
     --k-card-fg: var(--ks-fg);
     --k-card-bg: var(--ks-surface);
     --k-card-border: var(--ks-border) solid var(--ks-line);
-    --k-card-radius: var(--ks-radius);
+    --k-card-radius: min(var(--ks-radius), 24px);
     --k-card-shadow: var(--ks-shadow);
     --k-card-pad: 16px;
+    --k-card-on-fg: var(--ks-fg);
     --k-card-on-bg: linear-gradient(color-mix(in srgb, var(--k-accent, var(--ks-accent)) 12%, transparent) 0 0), var(--ks-surface);
     --k-card-on-border: var(--ks-border) solid var(--k-accent, var(--ks-accent));
 
-    --k-choice-gap: 8px;
     --k-choice-track-bg: none;
     --k-choice-track-radius: var(--ks-radius);
     --k-choice-track-pad: 0px;
@@ -65,7 +66,7 @@
     --k-sheet-bg: var(--ks-surface);
     --k-sheet-fg: var(--ks-fg);
     --k-sheet-border: var(--ks-border) solid var(--ks-line);
-    --k-sheet-radius: var(--ks-radius) var(--ks-radius) 0 0;
+    --k-sheet-radius: min(var(--ks-radius), 24px) min(var(--ks-radius), 24px) 0 0;
     --k-sheet-shadow: var(--ks-shadow);
     --k-sheet-pad: 16px 16px max(16px, env(safe-area-inset-bottom));
     --k-sheet-width: 480px;
@@ -76,9 +77,10 @@
     --k-row-border: var(--ks-border) solid var(--ks-line);
     --k-row-pad: 10px 4px;
 
+    --k-more-fg: var(--ks-fg);
     --k-more-bg: var(--ks-surface);
     --k-more-border: var(--ks-border) solid var(--ks-line);
-    --k-more-radius: var(--ks-radius);
+    --k-more-radius: min(var(--ks-radius), 24px);
     --k-more-pad: 10px 16px;
     --k-more-mark: "+" / "";
     --k-more-mark-open: "\2212" / "";
@@ -99,7 +101,8 @@
     --k-field-fg: var(--ks-fg);
     --k-field-bg: var(--ks-surface);
     --k-field-border: var(--ks-border) solid var(--ks-line);
-    --k-field-radius: var(--ks-radius);
+    --k-field-invalid-border: var(--ks-border) solid var(--ks-danger);
+    --k-field-radius: min(var(--ks-radius), 24px);
     --k-field-shadow: none;
     --k-field-pad: 10px 12px;
     --k-field-placeholder: var(--ks-muted);
@@ -146,7 +149,7 @@
     --k-card-pad: 12px;            
     --k-card-on-bg: color-mix(in srgb, var(--k-accent, var(--ks-accent)) 5%, var(--ks-bg)); 
 
-    --k-choice-gap: 8px;           
+    --k-gap: 8px;           
     --k-chip-fg: var(--ks-muted);  
     --k-chip-bg: transparent;      
     --k-chip-pad: 0 8px;           
@@ -186,6 +189,7 @@
     --k-control-case: none;
     --k-control-track: normal;
     --k-text-font: var(--ks-font-text);
+    --k-gap: 8px;
     --k-hit: 44px;
     --k-focus-ring: 2px solid var(--ks-fg);
     --k-focus-offset: 2px;
@@ -208,13 +212,13 @@
     --k-card-fg: var(--ks-fg);
     --k-card-bg: var(--ks-surface);
     --k-card-border: var(--ks-border) solid var(--ks-line);
-    --k-card-radius: var(--ks-radius);
+    --k-card-radius: min(var(--ks-radius), 24px);
     --k-card-shadow: var(--ks-shadow);
     --k-card-pad: 16px;
+    --k-card-on-fg: var(--ks-fg);
     --k-card-on-bg: linear-gradient(color-mix(in srgb, var(--k-accent, var(--ks-accent)) 12%, transparent) 0 0), var(--ks-surface);
     --k-card-on-border: var(--ks-border) solid var(--k-accent, var(--ks-accent));
 
-    --k-choice-gap: 8px;
     --k-choice-track-bg: none;
     --k-choice-track-radius: var(--ks-radius);
     --k-choice-track-pad: 0px;
@@ -241,7 +245,7 @@
     --k-sheet-bg: var(--ks-surface);
     --k-sheet-fg: var(--ks-fg);
     --k-sheet-border: var(--ks-border) solid var(--ks-line);
-    --k-sheet-radius: var(--ks-radius) var(--ks-radius) 0 0;
+    --k-sheet-radius: min(var(--ks-radius), 24px) min(var(--ks-radius), 24px) 0 0;
     --k-sheet-shadow: var(--ks-shadow);
     --k-sheet-pad: 16px 16px max(16px, env(safe-area-inset-bottom));
     --k-sheet-width: 480px;
@@ -252,9 +256,10 @@
     --k-row-border: var(--ks-border) solid var(--ks-line);
     --k-row-pad: 10px 4px;
 
+    --k-more-fg: var(--ks-fg);
     --k-more-bg: var(--ks-surface);
     --k-more-border: var(--ks-border) solid var(--ks-line);
-    --k-more-radius: var(--ks-radius);
+    --k-more-radius: min(var(--ks-radius), 24px);
     --k-more-pad: 10px 16px;
     --k-more-mark: "+" / "";
     --k-more-mark-open: "\2212" / "";
@@ -275,7 +280,8 @@
     --k-field-fg: var(--ks-fg);
     --k-field-bg: var(--ks-surface);
     --k-field-border: var(--ks-border) solid var(--ks-line);
-    --k-field-radius: var(--ks-radius);
+    --k-field-invalid-border: var(--ks-border) solid var(--ks-danger);
+    --k-field-radius: min(var(--ks-radius), 24px);
     --k-field-shadow: none;
     --k-field-pad: 10px 12px;
     --k-field-placeholder: var(--ks-muted);
@@ -317,10 +323,11 @@
 
     --k-card-bg: var(--k-accent, var(--ks-surface)); 
     --k-card-pad: 10px;            
-    --k-card-on-bg: var(--k-accent, var(--ks-surface)); 
-    --k-card-on-border: 4px solid var(--ks-line); 
+    --k-card-on-fg: var(--ks-on-accent); 
+    --k-card-on-bg: var(--ks-accent); 
+    --k-card-on-border: 2px solid var(--ks-line); 
 
-    --k-choice-gap: 6px;           
+    --k-gap: 6px;           
     --k-chip-pad: 0 10px;          
     --k-chip-on-bg: var(--ks-accent); 
     --k-chip-on-border: 2px solid var(--ks-line); 
@@ -362,6 +369,7 @@
     --k-control-case: none;
     --k-control-track: normal;
     --k-text-font: var(--ks-font-text);
+    --k-gap: 8px;
     --k-hit: 44px;
     --k-focus-ring: 2px solid var(--ks-fg);
     --k-focus-offset: 2px;
@@ -384,13 +392,13 @@
     --k-card-fg: var(--ks-fg);
     --k-card-bg: var(--ks-surface);
     --k-card-border: var(--ks-border) solid var(--ks-line);
-    --k-card-radius: var(--ks-radius);
+    --k-card-radius: min(var(--ks-radius), 24px);
     --k-card-shadow: var(--ks-shadow);
     --k-card-pad: 16px;
+    --k-card-on-fg: var(--ks-fg);
     --k-card-on-bg: linear-gradient(color-mix(in srgb, var(--k-accent, var(--ks-accent)) 12%, transparent) 0 0), var(--ks-surface);
     --k-card-on-border: var(--ks-border) solid var(--k-accent, var(--ks-accent));
 
-    --k-choice-gap: 8px;
     --k-choice-track-bg: none;
     --k-choice-track-radius: var(--ks-radius);
     --k-choice-track-pad: 0px;
@@ -417,7 +425,7 @@
     --k-sheet-bg: var(--ks-surface);
     --k-sheet-fg: var(--ks-fg);
     --k-sheet-border: var(--ks-border) solid var(--ks-line);
-    --k-sheet-radius: var(--ks-radius) var(--ks-radius) 0 0;
+    --k-sheet-radius: min(var(--ks-radius), 24px) min(var(--ks-radius), 24px) 0 0;
     --k-sheet-shadow: var(--ks-shadow);
     --k-sheet-pad: 16px 16px max(16px, env(safe-area-inset-bottom));
     --k-sheet-width: 480px;
@@ -428,9 +436,10 @@
     --k-row-border: var(--ks-border) solid var(--ks-line);
     --k-row-pad: 10px 4px;
 
+    --k-more-fg: var(--ks-fg);
     --k-more-bg: var(--ks-surface);
     --k-more-border: var(--ks-border) solid var(--ks-line);
-    --k-more-radius: var(--ks-radius);
+    --k-more-radius: min(var(--ks-radius), 24px);
     --k-more-pad: 10px 16px;
     --k-more-mark: "+" / "";
     --k-more-mark-open: "\2212" / "";
@@ -451,7 +460,8 @@
     --k-field-fg: var(--ks-fg);
     --k-field-bg: var(--ks-surface);
     --k-field-border: var(--ks-border) solid var(--ks-line);
-    --k-field-radius: var(--ks-radius);
+    --k-field-invalid-border: var(--ks-border) solid var(--ks-danger);
+    --k-field-radius: min(var(--ks-radius), 24px);
     --k-field-shadow: none;
     --k-field-pad: 10px 12px;
     --k-field-placeholder: var(--ks-muted);
@@ -499,7 +509,7 @@
     --k-card-pad: 18px 18px 18px 20px; 
     --k-card-on-bg: linear-gradient(145deg, rgba(3,35,50,.36), rgba(255,255,255,.10)); 
 
-    --k-choice-gap: 6px;           
+    --k-gap: 6px;           
     --k-choice-track-bg: linear-gradient(145deg, rgba(3,35,50,.36), rgba(255,255,255,.10)); 
     --k-choice-track-radius: 99px; 
     --k-choice-track-pad: 5px;     
@@ -546,7 +556,7 @@
     --k-field-pad: 12px 14px;      
   }
 .sys-esc .k-seg, .sys-esc .k-seg .k-accent {
-    --k-choice-gap: 0px;           
+    --k-gap: 0px;           
     --k-chip-fg: rgba(255,255,255,.75); 
     --k-chip-bg: none;             
     --k-chip-border: 1px solid transparent; 
@@ -571,6 +581,7 @@
     --k-control-case: none;
     --k-control-track: normal;
     --k-text-font: var(--ks-font-text);
+    --k-gap: 8px;
     --k-hit: 44px;
     --k-focus-ring: 2px solid var(--ks-fg);
     --k-focus-offset: 2px;
@@ -593,13 +604,13 @@
     --k-card-fg: var(--ks-fg);
     --k-card-bg: var(--ks-surface);
     --k-card-border: var(--ks-border) solid var(--ks-line);
-    --k-card-radius: var(--ks-radius);
+    --k-card-radius: min(var(--ks-radius), 24px);
     --k-card-shadow: var(--ks-shadow);
     --k-card-pad: 16px;
+    --k-card-on-fg: var(--ks-fg);
     --k-card-on-bg: linear-gradient(color-mix(in srgb, var(--k-accent, var(--ks-accent)) 12%, transparent) 0 0), var(--ks-surface);
     --k-card-on-border: var(--ks-border) solid var(--k-accent, var(--ks-accent));
 
-    --k-choice-gap: 8px;
     --k-choice-track-bg: none;
     --k-choice-track-radius: var(--ks-radius);
     --k-choice-track-pad: 0px;
@@ -626,7 +637,7 @@
     --k-sheet-bg: var(--ks-surface);
     --k-sheet-fg: var(--ks-fg);
     --k-sheet-border: var(--ks-border) solid var(--ks-line);
-    --k-sheet-radius: var(--ks-radius) var(--ks-radius) 0 0;
+    --k-sheet-radius: min(var(--ks-radius), 24px) min(var(--ks-radius), 24px) 0 0;
     --k-sheet-shadow: var(--ks-shadow);
     --k-sheet-pad: 16px 16px max(16px, env(safe-area-inset-bottom));
     --k-sheet-width: 480px;
@@ -637,9 +648,10 @@
     --k-row-border: var(--ks-border) solid var(--ks-line);
     --k-row-pad: 10px 4px;
 
+    --k-more-fg: var(--ks-fg);
     --k-more-bg: var(--ks-surface);
     --k-more-border: var(--ks-border) solid var(--ks-line);
-    --k-more-radius: var(--ks-radius);
+    --k-more-radius: min(var(--ks-radius), 24px);
     --k-more-pad: 10px 16px;
     --k-more-mark: "+" / "";
     --k-more-mark-open: "\2212" / "";
@@ -660,7 +672,8 @@
     --k-field-fg: var(--ks-fg);
     --k-field-bg: var(--ks-surface);
     --k-field-border: var(--ks-border) solid var(--ks-line);
-    --k-field-radius: var(--ks-radius);
+    --k-field-invalid-border: var(--ks-border) solid var(--ks-danger);
+    --k-field-radius: min(var(--ks-radius), 24px);
     --k-field-shadow: none;
     --k-field-pad: 10px 12px;
     --k-field-placeholder: var(--ks-muted);

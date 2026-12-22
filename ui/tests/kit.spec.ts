@@ -256,3 +256,113 @@ test.describe('the rules of the kit', () => {
     expect(await bg(0)).not.toBe(await bg(1));
   });
 });
+
+// Each of these broke the kit in the review of step G6, in the way that the test does it.
+test.describe('from the review', () => {
+  const put = (page: Page, html: string) => page.evaluate(h => { document.querySelector('main')!.innerHTML = h; }, html);
+  const chips = (page: Page, state: string) => page.locator('#g > *').evaluateAll((c, s) => c.map(x => `${x.textContent}=${x.getAttribute(s)}`), state);
+
+  test('E1: hidden hides each of the ten components', async ({ page, open }) => {
+    await open('button');
+    await put(page, `<button class="k-button" hidden>x</button><div class="k-card" hidden>x</div><dialog class="k-sheet" open hidden>x</dialog><div class="k-choice" hidden>x</div>
+      <div class="k-choice k-seg" hidden>x</div><button class="k-chip" hidden>x</button><div class="k-tabs" hidden>x</div><button class="k-tab" hidden>x</button><div class="k-row" hidden>x</div><details class="k-more" hidden>x</details>
+      <div class="k-more-body" hidden>x</div><div class="k-pager" hidden>x</div><div class="k-slider" hidden>x</div><input class="k-field" hidden><textarea class="k-field" hidden></textarea>`);
+    expect(await page.locator('main > *').evaluateAll(e => e.map(x => getComputedStyle(x).display))).toEqual(Array(15).fill('none'));
+  });
+  test('E1: cards as tab panels: one shows', async ({ page, open }) => {
+    await open('tabs');
+    await put(page, `<div class="k-tabs"><button class="k-tab" aria-controls="p1">a</button><button class="k-tab" aria-controls="p2">b</button></div><div class="k-card" id="p1">one</div><div class="k-card" id="p2">two</div>`);
+    await expect(page.locator('#p1')).toBeVisible(); await expect(page.locator('#p2')).toBeHidden();
+    await page.getByRole('tab', { name: 'b' }).click(); await expect(page.locator('#p2')).toBeVisible(); await expect(page.locator('#p1')).toBeHidden();
+  });
+  for (const way of ['innerHTML', 'replaceChildren']) for (const [kind, item, state] of [['k-choice', 'k-chip', 'aria-checked'], ['k-tabs', 'k-tab', 'aria-selected']])
+    test(`E2: ${kind}: the app draws its items again with ${way} in its k-change listener`, async ({ page, open }) => {
+      await open('choice');
+      await put(page, `<div class="${kind}" id="g"></div>`);
+      await page.evaluate(([way, item, state]) => { const g = document.querySelector('#g')!; let on = 'a';
+        const draw = () => { const html = ['a', 'b', 'c'].map(v => `<button class="${item}" value="${v}" ${state}="${v === on}">${v}</button>`).join('');
+          if (way === 'innerHTML') g.innerHTML = html; else { const t = document.createElement('template'); t.innerHTML = html; g.replaceChildren(t.content); } };
+        draw(); g.addEventListener('k-change', e => { on = (e as CustomEvent).detail.value; draw(); }); }, [way, item, state]);
+      await page.locator('#g > *').nth(1).click();
+      await expect.poll(() => chips(page, state)).toEqual(['a=false', 'b=true', 'c=false']);
+      await page.locator('#g > *').nth(1).focus(); await page.keyboard.press('ArrowRight');
+      expect(await chips(page, state)).toEqual(['a=false', 'b=false', 'c=true']); expect(await focused(page)).toBe('c');
+      await page.keyboard.press('ArrowRight'); expect(await focused(page)).toBe('a');
+    });
+  for (const [what, end] of [['a closed details that holds a button', '<details><summary id="last">more</summary><button>in</button></details>'], ['a button with visibility hidden', '<button id="last">y</button><button style="visibility:hidden">z</button>'],
+    ['a button in a fieldset that is off', '<button id="last">y</button><fieldset disabled><button>z</button></fieldset>'], ['a button in an inert part', '<button id="last">y</button><div inert><button>z</button></div>'],
+    ['a radio that is not the checked one', '<input type="radio" name="r" id="last" checked><input type="radio" name="r">']])
+    test(`E3: the focus stays in a sheet that ends with ${what}`, async ({ page, open }) => {
+      await open('sheet');
+      await put(page, `<button data-k-open="s">open</button><dialog class="k-sheet" id="s" aria-label="S"><button id="first">x</button>${end}</dialog>`);
+      await page.getByRole('button', { name: 'open' }).click(); await expect(page.locator('#first')).toBeFocused();
+      await page.keyboard.press('Shift+Tab'); await expect(page.locator('#last')).toBeFocused();
+      await page.keyboard.press('Tab'); await expect(page.locator('#first')).toBeFocused();
+    });
+  test('E4: a sheet keeps a name when its heading is drawn again, and gets one when its content comes later', async ({ page, open }) => {
+    await open('sheet');
+    await put(page, '<button data-k-open="s">open</button><dialog class="k-sheet" id="s"></dialog>');
+    await page.evaluate(() => { document.querySelector('#s')!.innerHTML = '<div><h2>First</h2></div><button data-k-close>x</button>'; });
+    await page.getByRole('button', { name: 'open' }).click(); await expect(page.getByRole('dialog', { name: 'First' })).toBeVisible();
+    await page.evaluate(() => { document.querySelector('#s div')!.innerHTML = '<h2>Second</h2>'; });
+    await expect(page.getByRole('dialog', { name: 'Second' })).toBeVisible();
+  });
+  test('E5: words that the app writes into the text node reach the screen reader, with no loop', async ({ page, open }) => {
+    await open('slider');
+    await put(page, '<div class="k-slider"><label for="r">Time</label><input id="r" type="range" min="0" max="60" value="32"><output>32 min</output></div>');
+    await page.evaluate(() => { (window as any).changes = 0; const r = document.querySelector<HTMLInputElement>('#r')!, text = document.querySelector('output')!.firstChild as Text;
+      new MutationObserver(m => { (window as any).changes += m.length; }).observe(document, { subtree: true, childList: true, characterData: true, attributes: true });
+      document.addEventListener('input', () => queueMicrotask(() => { text.data = `${r.value} min`; })); });
+    await page.locator('#r').focus(); await page.keyboard.press('ArrowRight');
+    await expect(page.locator('#r')).toHaveAttribute('aria-valuetext', '33 min');
+    const count = await page.evaluate(() => (window as any).changes); await page.waitForTimeout(200);
+    expect(await page.evaluate(() => (window as any).changes)).toBe(count); expect(count).toBeLessThan(8);
+  });
+  for (const attr of ['aria-pressed="true"', 'aria-current="page"']) test(`E6: a selected card is legible in high contrast mode: ${attr}`, async ({ page, open }) => {
+    await page.emulateMedia({ forcedColors: 'active' }); await open('card');
+    await put(page, `<button class="k-card" ${attr}>x</button><p style="forced-color-adjust:none;color:HighlightText;background:Highlight">x</p>`);
+    const look = (s: string) => page.locator(s).evaluate(e => { const c = getComputedStyle(e); return [c.color, c.backgroundColor, c.backgroundImage]; });
+    expect(await look('.k-card')).toEqual(await look('main p'));
+  });
+  test('S6: a panel that comes after its tabs gets its role, name and hidden', async ({ page, open }) => {
+    await open('tabs');
+    await put(page, '<div class="k-tabs"><button class="k-tab" aria-controls="p1">a</button><button class="k-tab" aria-controls="p2">b</button></div>');
+    await page.evaluate(() => document.querySelector('main')!.insertAdjacentHTML('beforeend', '<section><div id="p1">one</div><div id="p2">two</div></section>'));
+    await expect(page.getByRole('tabpanel', { name: 'a' })).toHaveText('one'); await expect(page.locator('#p2')).toBeHidden();
+  });
+  test('S7: a pager with no pages, and one with no last page', async ({ page, open }) => {
+    await open('pager');
+    const pager = (attrs: string) => put(page, `<div class="k-pager" ${attrs}><button data-k-step="-1">p</button><output>words</output><button data-k-step="1">n</button></div>`);
+    const state = () => page.locator('.k-pager').evaluate(e => [e.querySelector('output')!.textContent, ...[...e.querySelectorAll('button')].map(b => b.getAttribute('aria-disabled'))]);
+    await pager('data-k-count="0" data-k-text="{at} of {count}"'); await expect.poll(state).toEqual(['0 of 0', 'true', 'true']);
+    await pager('data-k-text="{at} of {count}"'); await expect.poll(state).toEqual(['words', 'true', 'false']);
+    await pager('data-k-at="4" data-k-text="day {at}"'); await expect.poll(state).toEqual(['day 4', 'false', 'false']);
+  });
+  test('S8: a chip with an empty value sends the empty value', async ({ page, open }) => {
+    await open('choice'); await events(page);
+    await put(page, '<div class="k-choice"><button class="k-chip" value="">All</button></div>');
+    await page.getByRole('radio', { name: 'All' }).click(); expect(await seen(page)).toEqual([{ value: '', on: true }]);
+  });
+  test('M1: the focus goes to the opener that the app drew again', async ({ page, open }) => {
+    await open('sheet');
+    await put(page, '<p><button data-k-open="s">open</button></p><dialog class="k-sheet" id="s" aria-label="S"><button>x</button></dialog>');
+    await page.getByRole('button', { name: 'open' }).click();
+    await page.evaluate(() => { document.querySelector('main p')!.innerHTML = '<button data-k-open="s">open</button>'; });
+    await page.keyboard.press('Escape'); await expect(page.getByRole('button', { name: 'open' })).toBeFocused();
+  });
+  test('M2: right to left: the arrow goes where it points, and the slider fills from the right', async ({ page, open }) => {
+    await open('choice'); await page.evaluate(() => { document.documentElement.dir = 'rtl'; });
+    await page.locator('#one .k-chip').first().focus(); await page.keyboard.press('ArrowLeft'); expect(await focused(page)).toBe('Weekend');
+    await put(page, '<div class="k-slider"><label for="r">L</label><input id="r" type="range" value="30"><output>30</output></div>');
+    expect(await page.locator('#r').evaluate(e => getComputedStyle(e).getPropertyValue('--_line'))).toContain('to left');
+  });
+  test('M3: a new max and a form reset reach the fill and the words', async ({ page, open }) => {
+    await open('slider');
+    await put(page, '<form><div class="k-slider" data-k-text="{value} %"><label for="r">L</label><input id="r" type="range" value="50"><output>50 %</output></div></form>');
+    const at = () => page.locator('#r').evaluate(e => (e as HTMLElement).style.getPropertyValue('--_at'));
+    await expect.poll(at).toBe('0.5');
+    await page.locator('#r').evaluate(e => e.setAttribute('max', '200')); await expect.poll(at).toBe('0.25');
+    await page.locator('#r').focus(); await page.keyboard.press('Home'); await expect(page.locator('output')).toHaveText('0 %');
+    await page.locator('form').evaluate(f => (f as HTMLFormElement).reset()); await expect(page.locator('output')).toHaveText('50 %');
+  });
+});

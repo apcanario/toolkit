@@ -2,25 +2,33 @@
 // All listeners are on the document, so markup that comes later works too. Each change of value sends a `k-change` event
 // from the component, before the state changes: preventDefault() leaves the state to the app.
 const KINDS = '.k-choice, .k-tabs, .k-pager, .k-slider, .k-sheet, [data-k-open]';
-const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls', 'disabled', 'data-k-at', 'data-k-count'];
+const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls', 'disabled', 'hidden', 'min', 'max', 'data-k-at', 'data-k-count'];
 
 const set = (el, name, value) => { if (el.getAttribute(name) !== String(value)) el.setAttribute(name, value); };
 const give = (el, name, value) => { if (!el.hasAttribute(name)) el.setAttribute(name, value); };
 let ids = 0;
-const idOf = el => { while (!el.id) { const id = `k-${++ids}`; if (!document.getElementById(id)) el.id = id; } return el.id; };
+const byId = id => document.getElementById(id);
+const idOf = el => { while (!el.id) { const id = `k-${++ids}`; if (!byId(id)) el.id = id; } return el.id; };
 const all = (el, selector) => [...el.querySelectorAll(selector)];
 const is = (el, name) => el.getAttribute(name) === 'true';
 const send = (el, detail) => el.dispatchEvent(new CustomEvent('k-change', { bubbles: true, cancelable: true, detail }));
-const valueOf = item => item.value || item.dataset.kValue || item.id || item.textContent.trim();
+const valueOf = item => item.getAttribute('value') ?? item.dataset.kValue ?? (item.id || item.textContent.trim());
 // the characters of the text that is there change; no node does
 const write = (out, text) => {
   const node = [...out?.childNodes ?? []].find(n => n.nodeType === 3);
   if (node && node.data !== text) node.data = text;
 };
+// what can take the focus in a group
+const free = item => !item.disabled && !item.hidden;
 // one tab stop per group
 const rove = (items, on) => {
-  const stop = on && !on.disabled ? on : items.find(i => !i.disabled);
+  const stop = on && free(on) ? on : items.find(free);
   for (const item of items) set(item, 'tabindex', item === stop ? 0 : -1);
+};
+// a pager with no data-k-count has no last place
+const place = el => {
+  const count = el.hasAttribute('data-k-count') ? +el.dataset.kCount || 0 : Infinity;
+  return { count, at: Math.min(Math.max(+el.dataset.kAt || 1, 1), count) };
 };
 
 const KIT = {
@@ -34,13 +42,13 @@ const KIT = {
     if (!many) rove(chips, chips.find(c => is(c, 'aria-checked')));
   },
   'k-tabs'(el) {
-    const tabs = all(el, '.k-tab'), on = tabs.find(t => is(t, 'aria-selected')) ?? tabs.find(t => !t.disabled);
+    const tabs = all(el, '.k-tab'), on = tabs.find(t => is(t, 'aria-selected')) ?? tabs.find(free);
     give(el, 'role', 'tablist');
     const panels = new Map();
     for (const tab of tabs) {
       give(tab, 'role', 'tab');
       set(tab, 'aria-selected', tab === on);
-      const panel = document.getElementById(tab.getAttribute('aria-controls'));
+      const panel = byId(tab.getAttribute('aria-controls'));
       if (panel && (tab === on || !panels.has(panel))) panels.set(panel, tab);
     }
     rove(tabs, on);
@@ -51,13 +59,13 @@ const KIT = {
     }
   },
   'k-pager'(el) {
-    const at = +el.dataset.kAt || 1, count = +el.dataset.kCount || Infinity;
+    const { at, count } = place(el), text = el.dataset.kText;
     give(el, 'role', 'group');
     for (const button of all(el, '[data-k-step]')) {
       const to = at + +button.dataset.kStep;
       set(button, 'aria-disabled', to < 1 || to > count);
     }
-    if (el.dataset.kText) write(el.querySelector('output'), el.dataset.kText.replace('{at}', at).replace('{count}', count));
+    if (text && (count < Infinity || !text.includes('{count}'))) write(el.querySelector('output'), text.replace('{at}', at).replace('{count}', count));
   },
   'k-slider'(el) {
     const range = el.querySelector('input'), out = el.querySelector('output');
@@ -70,8 +78,8 @@ const KIT = {
     set(range, 'aria-valuetext', out.textContent.trim());
   },
   'k-sheet'(el) {
-    const head = el.querySelector('h1, h2, h3');
-    if (head && !el.hasAttribute('aria-label')) give(el, 'aria-labelledby', idOf(head));
+    const head = el.querySelector('h1, h2, h3'), named = (el.getAttribute('aria-labelledby') ?? '').split(/\s+/).some(id => id && byId(id));
+    if (head && !named && !el.hasAttribute('aria-label')) set(el, 'aria-labelledby', idOf(head));
   },
 };
 
@@ -86,12 +94,19 @@ export function sync(root = document) {
 function pick(item) {
   const group = item.closest('.k-choice, .k-tabs');
   if (!group || item.disabled || is(item, 'aria-disabled')) return;
-  const tabs = group.matches('.k-tabs'), many = !tabs && group.hasAttribute('data-k-many');
+  const tabs = group.matches('.k-tabs'), many = !tabs && group.hasAttribute('data-k-many'), items = tabs ? '.k-tab' : '.k-chip';
   const state = tabs ? 'aria-selected' : many ? 'aria-pressed' : 'aria-checked', on = many ? !is(item, state) : true;
   if (!many && is(item, state)) return;
-  if (!send(group, { value: valueOf(item), on, item })) return;
+  const value = valueOf(item), focused = item === document.activeElement, go = send(group, { value, on, item });
+  if (!group.contains(item)) {
+    // the app drew the items again in its listener: what it drew is the state; only the focus went with the old item
+    sync(group);
+    if (focused && document.activeElement === document.body) all(group, items).find(i => valueOf(i) === value)?.focus();
+    return;
+  }
+  if (!go) return;
   if (many) set(item, state, on);
-  else for (const other of all(group, tabs ? '.k-tab' : '.k-chip')) set(other, state, other === item);
+  else for (const other of all(group, items)) set(other, state, other === item);
   sync(group);
 }
 
@@ -107,22 +122,26 @@ function onClick(e) {
   const el = e.target.closest?.('.k-chip, .k-tab, [data-k-step], [data-k-open], [data-k-close]');
   if (!el) return;
   if (el.matches('.k-chip, .k-tab')) return pick(el);
-  if (el.dataset.kOpen) { const sheet = document.getElementById(el.dataset.kOpen); if (sheet && !sheet.open) sheet.showModal(); }
+  if (el.dataset.kOpen) { const sheet = byId(el.dataset.kOpen); if (sheet && !sheet.open) { sync(sheet); sheet.showModal(); } }
   if (el.hasAttribute('data-k-close')) el.closest('dialog')?.close(el.value);
   const pager = el.dataset.kStep && el.closest('.k-pager');
   if (!pager || is(el, 'aria-disabled')) return;
-  const at = (+pager.dataset.kAt || 1) + +el.dataset.kStep;
+  const at = place(pager).at + +el.dataset.kStep;
   if (send(pager, { at })) { pager.dataset.kAt = at; sync(pager); }
 }
 
-const FOCUS = 'a[href], button, input, select, textarea, summary, [tabindex]';
+const FOCUS = 'a[href], button, input, select, textarea, summary, iframe, audio[controls], video[controls], [contenteditable], [tabindex]';
+// what the Tab key can reach: of the radios of one name, the browser stops at the checked one only
+const stopsIn = sheet => {
+  const list = all(sheet, FOCUS).filter(x => x.tabIndex >= 0 && !x.matches(':disabled') && !x.closest('[inert]') && x.checkVisibility({ visibilityProperty: true }));
+  return list.filter(x => x.type !== 'radio' || x.checked || !list.some(y => y.type === 'radio' && y.checked && y.name === x.name && y.form === x.form));
+};
 function onKey(e) {
   if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === 'Tab') {
     const sheet = e.target.closest?.('.k-sheet:modal');
     if (!sheet) return;
-    const stops = all(sheet, FOCUS).filter(x => !x.disabled && x.tabIndex >= 0 && x.getClientRects().length);
-    const edge = e.shiftKey ? stops[0] : stops.at(-1);
+    const stops = stopsIn(sheet), edge = e.shiftKey ? stops[0] : stops.at(-1);
     if (!stops.length || e.target === edge || (e.shiftKey && e.target === sheet)) {
       e.preventDefault();
       (e.shiftKey ? stops.at(-1) : stops[0])?.focus();
@@ -131,13 +150,30 @@ function onKey(e) {
   }
   const item = e.target.closest?.('.k-chip, .k-tab'), group = item?.closest('.k-choice, .k-tabs');
   if (!group) return;
-  const tabs = group.matches('.k-tabs'), items = all(group, tabs ? '.k-tab' : '.k-chip').filter(i => !i.disabled), at = items.indexOf(item);
-  const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: items.length - 1, ...tabs ? {} : { ArrowDown: at + 1, ArrowUp: at - 1 } }[e.key];
+  const tabs = group.matches('.k-tabs'), items = all(group, tabs ? '.k-tab' : '.k-chip').filter(free), at = items.indexOf(item);
+  const next = getComputedStyle(group).direction === 'rtl' ? -1 : 1;
+  const to = { ArrowRight: at + next, ArrowLeft: at - next, Home: 0, End: items.length - 1, ...tabs ? {} : { ArrowDown: at + 1, ArrowUp: at - 1 } }[e.key];
   if (to === undefined) return;
   e.preventDefault();
-  const next = items[(to + items.length) % items.length];
-  next.focus();
-  if (!group.hasAttribute('data-k-many')) pick(next);
+  const goal = items[(to + items.length) % items.length];
+  goal.focus();
+  if (!group.hasAttribute('data-k-many')) pick(goal);
+}
+
+function onRecords(records) {
+  const roots = new Set(), added = [];
+  for (const r of records) {
+    const at = r.target.nodeType === 1 ? r.target : r.target.parentElement, up = at?.closest(KINDS), sheet = at?.closest('.k-sheet');
+    if (up) roots.add(up);
+    if (sheet) roots.add(sheet);
+    for (const node of r.addedNodes) if (node.nodeType === 1) { roots.add(node); added.push(node); }
+  }
+  // a panel can come after its tabs
+  if (added.length) for (const tab of all(document, '.k-tab[aria-controls]')) {
+    const panel = byId(tab.getAttribute('aria-controls')), bar = tab.closest('.k-tabs');
+    if (panel && bar && added.some(node => node.contains(panel))) roots.add(bar);
+  }
+  for (const root of roots) if (root.isConnected) sync(root);
 }
 
 if (typeof document !== 'undefined') {
@@ -145,14 +181,13 @@ if (typeof document !== 'undefined') {
   document.addEventListener('keydown', onKey);
   document.addEventListener('pointerdown', e => { scrimDown = !!onScrim(e); });
   document.addEventListener('input', e => { const slider = e.target.closest?.('.k-slider'); if (slider) sync(slider); });
+  document.addEventListener('reset', e => { setTimeout(() => sync(e.target)); });
+  // the browser gives the focus back to the opener; when the app drew the opener again, that one is gone
+  document.addEventListener('close', e => {
+    const sheet = e.target, now = document.activeElement;
+    // while it slides out, a closed sheet can still hold the focus
+    if (sheet.matches?.('.k-sheet') && (now === document.body || sheet.contains(now))) document.querySelector(`[data-k-open="${CSS.escape(sheet.id)}"]`)?.focus();
+  }, true);
   sync();
-  new MutationObserver(records => {
-    const roots = new Set();
-    for (const r of records) {
-      const up = r.target.closest?.(KINDS);
-      if (up && (r.type === 'attributes' || !up.matches('.k-sheet'))) roots.add(up);
-      for (const node of r.addedNodes) if (node.nodeType === 1) roots.add(node);
-    }
-    for (const root of roots) if (root.isConnected) sync(root);
-  }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: STATE });
+  new MutationObserver(onRecords).observe(document, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: STATE });
 }

@@ -11,7 +11,8 @@ export const contract = JSON.parse(readFileSync(join(HERE, 'contract.json'), 'ut
 export const names = Object.values(contract.groups).flatMap(g => Object.keys(g)).map(n => contract.prefix + n);
 export const semantic = Object.keys(contract.semantic.names).map(n => contract.semantic.prefix + n);
 const element = Object.keys(contract.element).map(n => contract.prefix + n);
-const kitSemantic = contract.kitReadsSemantic.map(n => contract.semantic.prefix + n);
+const kinds = Object.fromEntries([...Object.values(contract.groups).flatMap(g => Object.entries(g)).map(([n, d]) => [contract.prefix + n, d.kind]),
+  ...Object.entries(contract.semantic.names).map(([n, d]) => [contract.semantic.prefix + n, d.kind])]);
 
 // ---- CSS to a flat list of declarations
 const blank = s => s.replace(/[^\n]/g, ' ');
@@ -49,8 +50,12 @@ const COLOUR_FN = /\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|ligh
 const LENGTH = /(?<![\w#-])[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?(?:px|r?em|r?ex|r?ch|r?cap|r?ic|r?lh|[sld]?v(?:w|h|i|b|min|max)|cq(?:w|h|i|b|min|max)|cm|mm|q|in|pt|pc)\b/i;
 const TIME = /(?<![\w#-])(?:\d+\.?\d*|\.\d+)m?s\b/i;
 // what a person can see: the value is a token, or one of the words that mean "nothing of its own"
-const LOOK = /^(?:font(?:-.+)?|line-height|letter-spacing|word-spacing|text-transform|text-shadow|text-decoration-.+|box-shadow|filter|backdrop-filter|color|caret-color|accent-color|fill|stroke|background(?:-.+)?|border(?:-.+)?|outline(?:-.+)?|padding(?:-.+)?|gap|row-gap|column-gap|scale|transition(?:-.+)?|animation(?:-.+)?)$/;
+const LOOK = /^(?:font(?:-.+)?|line-height|letter-spacing|word-spacing|text-transform|text-shadow|text-decoration(?:-.+)?|-webkit-text-.+|box-shadow|filter|backdrop-filter|mix-blend-mode|color|caret-color|accent-color|fill|stroke|background(?:-.+)?|border(?:-.+)?|outline(?:-.+)?|padding(?:-.+)?|gap|row-gap|column-gap|opacity|scale|rotate|transform|transition(?:-.+)?|animation(?:-.+)?)$/;
 const NOTHING = /^(?:inherit|none|0|transparent|currentcolor)$/i;
+// the only words that may stand beside a token in such a value
+const BESIDE = new Set('calc max min linear-gradient to left right allow-discrete scale translate overlay display opacity'.split(' '));
+// the numbers of structure: nothing, one, all, and the half in "/ 2"
+const STRUCTURE = new Set(['0', '1', '2', '100%']);
 
 function literalsIn(value) {
   const bare = value.replace(/var\(\s*--[\w-]+/g, 'var(').replace(/--[\w-]+/g, '');
@@ -71,21 +76,32 @@ export function checkKitCss(css, file = 'kit.css') {
     if (d.prop.startsWith('--') && !d.prop.startsWith('--_')) say(`the kit sets ${d.prop}; only a token file sets a token`);
     for (const r of refs(d.value)) {
       if (names.includes(r)) used.add(r);
-      else if (!privates.has(r) && !kitSemantic.includes(r)) say(`${r} is not in the contract`);
+      else if (!privates.has(r)) say(`${r} is not in the contract`);
     }
     const allowed = contract.allowedLiterals.some(a => a.selector === selectorOf(d) && a.property === d.prop && a.value === d.value);
     if (allowed) continue;
     const found = literalsIn(d.value), forced = d.stack.some(s => /forced-colors:\s*active/.test(s));
     for (const l of found) say(`${l} is a literal; use a token`);
     if (SYSTEM.test(d.value)) { if (!forced) say('a system colour outside forced-colors'); continue; }
-    if (/radius/.test(d.prop) && /%/.test(d.value)) say('a corner in % is a literal; use a token');
-    if (d.prop === 'opacity' && !/^(?:0|1)$/.test(d.value) && !d.value.includes('var(')) say('an opacity is a literal; use a token');
-    if (!found.length && LOOK.test(d.prop) && !NOTHING.test(d.value) && !d.value.includes('var(')) say('a look that is not a token');
+    if (/var\(\s*--k-[\w-]+\s*,/.test(d.value)) say('a token with a fallback; base.css gives every token a value');
+    const rest = d.value.replace(/(["'])(?:\\.|(?!\1).)*\1/g, '').replace(/--[\w-]+/g, '');
+    if (!found.length) for (const n of rest.match(/(?<![\w-])[-+]?(?:\d+\.?\d*|\.\d+)(?:%|[a-z]+)?/gi) ?? []) if (!STRUCTURE.has(n) && n !== '1fr') say(`the number ${n} is a literal; use a token`);
+    // a private name can go into any of these, so it obeys the same rule
+    if (!(LOOK.test(d.prop) || d.prop.startsWith('--_')) || NOTHING.test(d.value) || (d.prop === 'opacity' && d.value === '1')) continue;
+    if (!d.value.includes('var(')) { if (!found.length) say('a look that is not a token'); continue; }
+    for (const w of rest.match(/(?<![\w-])-?[a-z][\w-]*/gi) ?? []) if (w !== 'var' && !BESIDE.has(w)) say(`the word "${w}" beside a token is a literal`);
   }
   for (const n of names) if (!used.has(n)) out.push(`${file}: ${n} is in the contract and no component reads it`);
   return out;
 }
 
+const NODES = 'append appendChild prepend before after insertBefore insertAdjacentElement insertAdjacentHTML insertAdjacentText replaceWith replaceChild replaceChildren removeChild remove moveBefore createElement createElementNS createTextNode createDocumentFragment cloneNode importNode splitText'.split(' ').join('|');
+const JS_NO = [
+  [/\bstyle\b(?!\.setProperty\(\s*['"]--_at['"])|\b(?:cssText|attributeStyleMap|adoptedStyleSheets|CSSStyleSheet|insertRule)\b|\.\s*animate\s*\(/, 'the script writes a style'],
+  [new RegExp(`\\.\\s*(?:${NODES})\\b|(['"\`])(?:${NODES})\\1|\\b(?:innerHTML|outerHTML|setHTML|setHTMLUnsafe|DOMParser)\\b|\\b(?:textContent|innerText|nodeValue)\\s*[-+*/|&?]*=(?!=)`), 'the script makes, moves or removes a node'],
+  [/\}(?:px|r?em|%|[sd]?v[wh]|m?s|deg)\b/, 'a unit after a number is a literal'],
+  [/(['"`])\s*(?:arial|helvetica(?: neue)?|georgia|times(?: new roman)?|verdana|courier(?: new)?|inter|roboto|anton|newsreader|space mono|serif|sans-serif|monospace|system-ui)\b[^'"`]*\1/i, 'a font is a literal; use a token'],
+];
 export function checkKitJs(js, file = 'kit.js') {
   const out = [];
   js.replace(/\/\*[\s\S]*?\*\//g, blank).replace(/(^|[\s;{}(,])\/\/.*$/gm, (m, a) => a + blank(m.slice(a.length))).split('\n').forEach((text, i) => {
@@ -94,10 +110,100 @@ export function checkKitJs(js, file = 'kit.js') {
       for (const l of literalsIn(s)) if (!/^the colour/.test(l) || COLOURS.has(s.trim().toLowerCase())) say(`${l} is a literal; use a token`);
       for (const n of s.match(/--[\w-]+/g) ?? []) if (n !== '--_at') say(`${n}: the script sets --_at only`);
     }
-    if (/\.style\b(?!\.setProperty\(\s*['"]--_at['"])|cssText|adoptedStyleSheets|insertRule|\.animate\(|\[\s*['"`]style['"`]\s*\]|\(\s*['"`]style['"`]/.test(text)) say('the script writes a style');
-    if (/\b(?:append|appendChild|prepend|before|after|insertBefore|insertAdjacent\w+|replaceWith|replaceChild|replaceChildren|removeChild|remove|createElement|createTextNode|cloneNode)\(|\b(?:inner|outer)HTML\b|\b(?:textContent|innerText)\s*=[^=]/.test(text)) say('the script makes, moves or removes a node');
+    for (const [re, why] of JS_NO) if (re.test(text)) say(why);
   });
   return out;
+}
+
+// ---- the kind of a value
+const UNIT = '(?:px|r?em|r?ex|r?ch|r?cap|r?ic|r?lh|[sld]?v(?:w|h|i|b|min|max)|cq(?:w|h|i|b|min|max)|cm|mm|q|in|pt|pc)';
+const LINE = /^(?:solid|dashed|dotted|double|groove|ridge|inset|outset)$/;
+// one letter per part: C a colour, G a gradient or picture, L a length, Z a bare 0, P a percentage, N a number, T a time, E a curve, S a text, F an fr, M minmax() or repeat(); a word stays
+function shape(value) {
+  let v = value.replace(/(["'])(?:\\.|(?!\1).)*\1/g, ' \x01S ').replace(/url\(\s*(?:\x01S|[^()]*)\s*\)/gi, ' \x01G ');
+  for (let old = ''; old !== v;) {
+    old = v;
+    v = v.replace(/([\w-]+)\(([^()]*)\)/g, (m, name, args) => {
+      const n = name.toLowerCase();
+      if (!args.trim()) return ' \x01? ';
+      if (/^(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark)$/.test(n)) return args.includes('\x01G') ? ' \x01? ' : ' \x01C ';
+      if (/gradient$|^image-set$/.test(n)) return ' \x01G ';
+      if (/^(?:calc|min|max|clamp|env)$/.test(n)) return ' \x01L ';
+      if (/^(?:cubic-bezier|steps|linear)$/.test(n)) return ' \x01E ';
+      if (/^(?:minmax|repeat|fit-content)$/.test(n)) return ' \x01M ';
+      return ' \x01? ';
+    });
+  }
+  return v.replace(/([,/])/g, ' $1 ').trim().split(/\s+/).map(w => {
+    if (w[0] === '\x01') return w[1];
+    const x = w.toLowerCase();
+    if (/^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/.test(x) || COLOURS.has(x) || /^(?:transparent|currentcolor)$/.test(x) || SYSTEM.test(w)) return 'C';
+    if (/^[-+]?0(?:\.0+)?$/.test(x)) return 'Z';
+    if (new RegExp(`^[-+]?(?:\\d+\\.?\\d*|\\.\\d+)${UNIT}$`).test(x)) return 'L';
+    if (/^[-+]?(?:\d+\.?\d*|\.\d+)%$/.test(x)) return 'P';
+    if (/^(?:\d+\.?\d*|\.\d+)m?s$/.test(x)) return 'T';
+    if (/^(?:\d+\.?\d*|\.\d+)fr$/.test(x)) return 'F';
+    if (/^[-+]?(?:\d+\.?\d*|\.\d+)$/.test(x)) return 'N';
+    if (/^(?:ease|ease-in|ease-out|ease-in-out|linear|step-start|step-end)$/.test(x)) return 'E';
+    return x;
+  });
+}
+const LEN = p => 'LZP'.includes(p) && p.length === 1;
+const layers = ps => ps.join(' ').split(' , ').map(l => l.split(' '));
+const sorted = (ps, want) => ps.length <= want.length && ps.every(p => want.includes(p)) && new Set(ps).size === ps.length;
+const KIND = {
+  colour: ps => ps.join() === 'C',
+  ground: ps => ps.join() === 'none' || layers(ps).every((l, i, a) => l.some(p => p === 'C' || p === 'G') && (i === a.length - 1 || !l.includes('C'))
+    && l.filter(p => p === 'C').length < 2 && l.every(p => /^[CG/]$/.test(p) || LEN(p) || /^(?:center|top|bottom|left|right|cover|contain|(?:no-)?repeat|fixed)$/.test(p))),
+  size: ps => ps.join() === 'L',
+  length: ps => ps.length === 1 && LEN(ps[0]),
+  lengths: ps => ps.length <= 4 && ps.every(LEN),
+  limit: ps => ps.length === 1 && (LEN(ps[0]) || ps[0] === 'none'),
+  border: ps => /^(?:none|Z)$/.test(ps.join()) || (ps.some(p => LINE.test(p)) && sorted(ps.map(p => LINE.test(p) ? 'line' : p === 'Z' ? 'L' : p), ['L', 'line', 'C'])),
+  shadow: ps => ps.join() === 'none' || layers(ps).every(l => { const n = l.filter(p => p === 'L' || p === 'Z').length, o = l.filter(p => p !== 'L' && p !== 'Z');
+    return n >= 2 && n <= 4 && sorted(o, ['C', 'inset']); }),
+  font: ps => layers(ps).every(l => l.length && l.every(p => p === 'S' || /^[a-z_-][\w-]*$/.test(p)) && !l.includes('none')),
+  weight: (ps, v) => /^(?:normal|bold)$/.test(v) || (ps.join() === 'N' && +v >= 1 && +v <= 1000),
+  case: (ps, v) => /^(?:none|uppercase|lowercase|capitalize)$/.test(v),
+  track: (ps, v) => v === 'normal' || (ps.length === 1 && /^[LZ]$/.test(ps[0])),
+  opacity: (ps, v) => /^[NZ]$/.test(ps.join()) && +v >= 0 && +v <= 1,
+  number: (ps, v) => ps.join() === 'N' && +v > 0,
+  time: ps => /^(?:T|T,E|E,T)$/.test(ps.join()),
+  columns: ps => ps.every(p => /^(?:[LPFM]|auto|min-content|max-content)$/.test(p)),
+  content: ps => /^(?:none|[SG]+(?:,\/,S)?)$/.test(ps.join().replace(/(?<=[SG]),(?=[SG])/g, '')),
+};
+// every var() of a value put in its place; null when a name has no value
+function resolve(value, env, depth = 0) {
+  if (depth > 20) return null;
+  const at = value.search(/var\(/);
+  if (at < 0) return value;
+  let i = at + 4, level = 1;
+  while (i < value.length && level) { if (value[i] === '(') level++; else if (value[i] === ')') level--; i++; }
+  const [, name, , other] = value.slice(at + 4, i - 1).match(/^\s*(--[\w-]+)\s*(,([\s\S]*))?$/) ?? [];
+  const put = env[name] ?? other;
+  return put === undefined ? null : resolve(value.slice(0, at) + put.trim() + value.slice(i), env, depth + 1);
+}
+const BASE = declarations(readFileSync(join(HERE, 'tokens/base.css'), 'utf8')).filter(d => names.includes(d.prop));
+
+/** Each name, worked out for each block of a token file over its :root and base.css, against the kind of the contract. */
+function checkKinds(decls, file) {
+  const out = new Set(), blocks = Map.groupBy(decls, d => d.stack.join('|')), envOf = ds => Object.fromEntries(ds.map(d => [d.prop, d.value]));
+  const root = decls.filter(d => /^(?::root|:root, \.k-accent)$/.test(selectorOf(d)) && !d.stack.some(s => s.startsWith('@media')));
+  for (const block of blocks.values()) {
+    const env = { ...envOf(BASE), ...envOf(root), ...envOf(block) }, own = new Map([...root, ...block].map(d => [d.prop, d]));
+    const fails = list => list.filter(n => {
+      if (env[n] === undefined) return false;
+      const value = resolve(env[n], env);
+      if (value === null) return false; // a missing name has its own message
+      if (KIND[kinds[n]](shape(value), value.trim().toLowerCase())) return false;
+      const d = own.get(n), kind = `${kinds[n]}: ${contract.kinds[kinds[n]]}`;
+      out.add(d ? `${file}:${d.line} ${n}: "${d.value.slice(0, 60)}" is not of the kind ${kind}` : `${file}: ${n}: base.css makes "${value.slice(0, 60)}" of the semantic names; not of the kind ${kind}`);
+      return true;
+    });
+    // a wrong semantic value would name every token made from it again
+    if (!fails(semantic).length) fails(names);
+  }
+  return [...out];
 }
 
 // ---- token files
@@ -122,13 +228,13 @@ export function checkBase(css, file = 'base.css') {
     if (times !== 1) out.push(`${file}: ${n} is ${times ? `set ${times} times` : 'missing'}`);
   }
   for (const d of decls) if (selectorOf(d) !== ':root, .k-accent') out.push(`${file}:${d.line} ${d.prop}: outside ":root, .k-accent"`);
-  const read = new Set([...decls.flatMap(d => refs(d.value)), ...kitSemantic]);
+  const read = new Set(decls.flatMap(d => refs(d.value)));
   for (const s of semantic) if (!read.has(s)) out.push(`${file}: ${s} fills nothing`);
   return out;
 }
 
 export function checkTokens(css, file) {
-  const decls = declarations(css), out = checkValues(decls, file, new Set([...names, ...semantic]));
+  const decls = declarations(css), out = [...checkValues(decls, file, new Set([...names, ...semantic])), ...checkKinds(decls, file)];
   const root = new Set(decls.filter(d => selectorOf(d) === ':root' && !d.stack.some(s => s.startsWith('@media'))).map(d => d.prop));
   for (const s of semantic) if (!root.has(s)) out.push(`${file}: ${s} is missing from :root`);
   const seen = new Set();
@@ -164,6 +270,7 @@ export function checkCopy(folder) {
 export function checkAll() {
   const read = f => readFileSync(join(HERE, f), 'utf8'), count = names.length, out = [];
   if (new Set(names).size !== count) out.push('contract.json: a name is there twice');
+  for (const [n, k] of Object.entries(kinds)) if (!KIND[k] || !contract.kinds[k]) out.push(`contract.json: ${n} has no known kind`);
   out.push(...checkKitCss(read('kit.css')), ...checkKitJs(read('kit.js')), ...checkBase(read('tokens/base.css'), 'tokens/base.css'));
   for (const f of readdirSync(join(HERE, 'tokens')).filter(f => f.endsWith('.css') && f !== 'base.css').sort()) out.push(...checkTokens(read(`tokens/${f}`), `tokens/${f}`));
   return out;

@@ -45,7 +45,7 @@
     --k-card-pad: 12px;            /* derived: the page padding, :26 */
     --k-card-on-bg: color-mix(in srgb, var(--k-accent, var(--ks-accent)) 5%, var(--ks-bg)); /* :35 */
 
-    --k-choice-gap: 8px;           /* :32 */
+    --k-gap: 8px;           /* :32 */
     --k-chip-fg: var(--ks-muted);  /* :33 */
     --k-chip-bg: transparent;      /* :33 */
     --k-chip-pad: 0 8px;           /* :33 */
