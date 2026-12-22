@@ -42,6 +42,16 @@ class Files(unittest.TestCase):
             tasks.flows(repo, add=tasks.LATER)
             self.assertIn("TOOLKIT_REF: v9.9.9", (repo / ".github/workflows/full-nightly.yml").read_text(encoding="utf-8"))
 
+    def test_the_changelog_line_has_no_quotes_when_the_commit_is_digits_only(self):
+        tasks = load("tasks", ROOT / "template" / "tasks.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = pathlib.Path(tmp)
+            (repo / "docs").mkdir()
+            (repo / "docs" / "CHANGELOG.md").write_text("## [Unreleased]\n", encoding="utf-8")
+            (repo / ".copier-answers.yml").write_text("_commit: '6957313'\n", encoding="utf-8")
+            tasks.note(repo)
+            self.assertIn("updated to 6957313.", (repo / "docs" / "CHANGELOG.md").read_text(encoding="utf-8"))
+
     def test_the_first_items_give_a_board_that_passes(self):
         import datetime
         board = load("board", ROOT / "board" / "board.py")
@@ -143,7 +153,7 @@ class Product(unittest.TestCase):
         self.commit_template("planted")
         self.sh(self.repo, "python3", "-m", "copier", "update", "--trust", "--defaults", "--quiet", "--vcs-ref", "HEAD")
         head = self.sh(self.template, "git", "rev-parse", "--short", "HEAD").strip()
-        self.assertIn(f"_commit: {head}", self.read(".copier-answers.yml"))
+        self.assertRegex(self.read(".copier-answers.yml"), f"_commit: '?{head}")  # quoted when it is digits only
         self.assertIn("PLANTED: no", self.read("AGENTS.md"))
         self.assertIn("- OUR RULE.", self.read("AGENTS.md"))
         self.assertIn("OUR TEXT.", self.read("www/index.html"))

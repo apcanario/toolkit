@@ -40,7 +40,7 @@ def note(repo):
     path = repo / "docs" / "CHANGELOG.md"
     if not path.is_file():
         return
-    ref = next((l.split(":", 1)[1].strip() for l in (repo / ".copier-answers.yml").read_text(encoding="utf-8").splitlines()
+    ref = next((l.split(":", 1)[1].strip().strip("'\"") for l in (repo / ".copier-answers.yml").read_text(encoding="utf-8").splitlines()
                 if l.startswith("_commit:")), "a new version")
     text, line = path.read_text(encoding="utf-8"), f"- Project template updated to {ref}.\n"
     if line not in text:
