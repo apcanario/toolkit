@@ -5,6 +5,8 @@
 - The tokens come from the app's `design/look6/tokens.json`; the face is the app's own file of DM Sans.
 - `ui/tests/board-text.spec.ts`: in each look, mode and width, and in the view of one part, no word leaves its control, is cut, lies on another one, or comes nearer than 6 px to a side; with letters 15 % larger none leaves its control. Five known words of four looks are named there.
 - `ui/tests/swap.spec.ts`: the digit with no look is 0: nine looks use 1 to 9.
+- `ui/gallery/board.js`: a swap is quicker. After the frame that shows the look, one read of a colour made the browser compute all styles again at once (10 to 40 ms at CPU 6x); it is read before the sheets change.
+- `ui/tests/swap-layout.spec.ts`: axe waits until the open sheet is at rest. `ui/tests/board.spec.ts`: 55.0 kB is 55 in `records.json`.
 - `docs/plans/s7b/`: the script that draws the markup, each part beside the app, and the board with all nine looks.
 
 ## 2026-12-22 — Step S8: academy and rlx (no version)
