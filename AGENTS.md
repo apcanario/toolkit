@@ -18,6 +18,7 @@ Follow `system/pipeline/router.md` in `apcanario/personal-assistant-vault` when 
 - `narrative/` — evidence ledger and fact gate (step E1)
 - `media/` — stills (step F1) and motion capture (step F3)
 - `tokens/` — Design Tokens 2025.10 schema, extractor and builder (step G1)
+- `ui/` — component kit: components, token contract, token files, gallery (step G6)
 - `lean/` — lean code report and budgets (step H1)
 - `workflows/` — reusable GitHub Actions templates (step B2)
 - `board/` — one file per backlog item, `WAITING.md` and `next.md` sweep (step P5)

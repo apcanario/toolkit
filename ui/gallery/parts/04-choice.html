@@ -1,0 +1,41 @@
+<!-- title: Choice -->
+<!-- about: One of many, or many. Arrow keys move; the state is one that a screen reader reads. -->
+<!-- state: one of many; compare -->
+<div class="k-choice" id="{p}one" aria-label="Preset">
+  <button class="k-chip" type="button" value="weekday" aria-checked="true">Weekday</button>
+  <button class="k-chip" type="button" value="weekend">Weekend</button>
+  <button class="k-chip" type="button" value="trip">Trip</button>
+</div>
+<!-- state: segmented; compare -->
+<div class="k-choice k-seg" id="{p}seg" aria-label="Mode">
+  <button class="k-chip" type="button" value="listen">Listen</button>
+  <button class="k-chip" type="button" value="play" aria-checked="true">Play</button>
+  <button class="k-chip" type="button" value="see">See</button>
+</div>
+<!-- state: many; compare -->
+<div class="k-choice" id="{p}many" data-k-many aria-label="Sounds">
+  <button class="k-chip" type="button" value="rain" aria-pressed="true">Rain</button>
+  <button class="k-chip" type="button" value="waves">Waves</button>
+  <button class="k-chip" type="button" value="birds" aria-pressed="true">Birds</button>
+</div>
+<!-- state: own accent -->
+<div class="k-choice k-accent" style="--k-accent:{accent}" aria-label="Layer">
+  <button class="k-chip" type="button" aria-checked="true">Low</button>
+  <button class="k-chip" type="button">High</button>
+</div>
+<!-- state: keyboard focus -->
+<div class="k-choice" aria-label="Focus example">
+  <button class="k-chip is-focus" type="button" aria-checked="true">Weekday</button>
+  <button class="k-chip" type="button">Trip</button>
+</div>
+<!-- state: pressed -->
+<div class="k-choice" aria-label="Press example">
+  <button class="k-chip is-active" type="button">Weekday</button>
+  <button class="k-chip" type="button">Trip</button>
+</div>
+<!-- state: one chip off -->
+<div class="k-choice" id="{p}off" aria-label="Pace">
+  <button class="k-chip" type="button" value="slow" aria-checked="true">Slow</button>
+  <button class="k-chip" type="button" value="even" disabled>Even</button>
+  <button class="k-chip" type="button" value="fast">Fast</button>
+</div>

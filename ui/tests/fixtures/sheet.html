@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- written by ui/gallery/build.py; do not edit -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sheet: fixture</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../kit.css">
+<link rel="stylesheet" href="../../tokens/base.css">
+<link rel="stylesheet" href="../../tokens/plain.css">
+<link rel="stylesheet" href="../../gallery/gallery.css">
+<script type="module" src="../../kit.js"></script>
+
+</head>
+<body>
+<main>
+<h1>Sheet</h1>
+<div class="g-states">
+    <div class="g-state">
+      <p class="g-cap">try it</p>
+      <button class="k-button" type="button" data-k-open="sheet">Open settings</button>
+      <dialog class="k-sheet" id="sheet">
+        <div class="g-stack">
+          <h3>Settings</h3>
+          <label for="sheet-name">Name of the day</label>
+          <input class="k-field" id="sheet-name" placeholder="Tuesday">
+          <button class="k-button" type="button" data-k-close value="done">Done</button>
+        </div>
+      </dialog>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">open, drawn in the page</p>
+      <dialog class="k-sheet" open aria-label="Example of an open sheet">
+        <div class="g-stack">
+          <p>Delete this category? Its items go to Unfiltered.</p>
+          <button class="k-button k-primary" type="button">Delete</button>
+          <button class="k-button" type="button">Cancel</button>
+        </div>
+      </dialog>
+    </div>
+</div>
+</main>
+</body>
+</html>

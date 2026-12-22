@@ -1,0 +1,801 @@
+<!doctype html>
+<!-- written by ui/gallery/build.py; do not edit -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compare: component kit</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" href="../tokens/plain.css">
+<link rel="stylesheet" href="../gallery/compare.css">
+<link rel="stylesheet" href="../gallery/fonts.css">
+<link rel="stylesheet" href="../gallery/gallery.css">
+<link rel="stylesheet" href="../gallery/states.css">
+<script type="module" src="../kit.js"></script>
+
+</head>
+<body>
+<nav class="g-nav" aria-label="Gallery"><a href="index.html">Overview</a><a href="rdr.html">rdr</a><a href="ram.html">ram</a><a href="esc.html">esc</a><a href="plain.html">plain</a><a href="compare.html" aria-current=page>Compare</a></nav>
+<main class="g-wide">
+<header class="g-head">
+<h1>Compare</h1>
+<p>The same markup in each system. Only the token file differs.</p>
+<button class="k-button theme-switch" type="button">Light or dark</button>
+<script>
+document.querySelector('.theme-switch').addEventListener('click', () => {
+  const root = document.documentElement, dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+});
+</script>
+</header>
+<section id="button">
+  <h2>Button</h2>
+  <div class="g-systems">
+  <div class="g-panel sys-rdr">
+    <h3>rdr</h3>
+    <div class="g-state">
+      <p class="g-cap">rest</p>
+      <button class="k-button" type="button">Again</button>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">main action</p>
+      <button class="k-button k-primary" type="button">Save day</button>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">own accent</p>
+      <button class="k-button k-primary k-accent" type="button" style="--k-accent:#5d95b8">Pattern</button>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">off</p>
+      <button class="k-button" type="button" disabled>Again</button>
+    </div>
+  </div>
+  <div class="g-panel sys-ram">
+    <h3>ram</h3>
+    <div class="g-state">
+      <p class="g-cap">rest</p>
+      <button class="k-button" type="button">Again</button>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">main action</p>
+      <button class="k-button k-primary" type="button">Save day</button>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">own accent</p>
+      <button class="k-button k-primary k-accent" type="button" style="--k-accent:#5AA7F2">Pattern</button>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">off</p>
+      <button class="k-button" type="button" disabled>Again</button>
+    </div>
+  </div>
+  <div class="g-panel sys-esc">
+    <h3>esc</h3>
+    <div class="g-state">
+      <p class="g-cap">rest</p>
+      <button class="k-button" type="button">Again</button>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">main action</p>
+      <button class="k-button k-primary" type="button">Save day</button>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">own accent</p>
+      <button class="k-button k-primary k-accent" type="button" style="--k-accent:#ffd9a0">Pattern</button>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">off</p>
+      <button class="k-button" type="button" disabled>Again</button>
+    </div>
+  </div>
+  <div class="g-panel sys-plain">
+    <h3>plain</h3>
+    <div class="g-state">
+      <p class="g-cap">rest</p>
+      <button class="k-button" type="button">Again</button>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">main action</p>
+      <button class="k-button k-primary" type="button">Save day</button>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">own accent</p>
+      <button class="k-button k-primary k-accent" type="button" style="--k-accent:light-dark(#7a3fb5, #cfa8ff)">Pattern</button>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">off</p>
+      <button class="k-button" type="button" disabled>Again</button>
+    </div>
+  </div>
+  </div>
+</section>
+<section id="card">
+  <h2>Card</h2>
+  <div class="g-systems">
+  <div class="g-panel sys-rdr">
+    <h3>rdr</h3>
+    <div class="g-state">
+      <p class="g-cap">rest</p>
+      <div class="k-card">Three slots are free on Tuesday.</div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">a button, selected</p>
+      <button class="k-card" type="button" aria-pressed="true">Fall asleep, 10 minutes</button>
+    </div>
+  </div>
+  <div class="g-panel sys-ram">
+    <h3>ram</h3>
+    <div class="g-state">
+      <p class="g-cap">rest</p>
+      <div class="k-card">Three slots are free on Tuesday.</div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">a button, selected</p>
+      <button class="k-card" type="button" aria-pressed="true">Fall asleep, 10 minutes</button>
+    </div>
+  </div>
+  <div class="g-panel sys-esc">
+    <h3>esc</h3>
+    <div class="g-state">
+      <p class="g-cap">rest</p>
+      <div class="k-card">Three slots are free on Tuesday.</div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">a button, selected</p>
+      <button class="k-card" type="button" aria-pressed="true">Fall asleep, 10 minutes</button>
+    </div>
+  </div>
+  <div class="g-panel sys-plain">
+    <h3>plain</h3>
+    <div class="g-state">
+      <p class="g-cap">rest</p>
+      <div class="k-card">Three slots are free on Tuesday.</div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">a button, selected</p>
+      <button class="k-card" type="button" aria-pressed="true">Fall asleep, 10 minutes</button>
+    </div>
+  </div>
+  </div>
+</section>
+<section id="sheet">
+  <h2>Sheet</h2>
+  <div class="g-systems">
+  <div class="g-panel sys-rdr">
+    <h3>rdr</h3>
+    <div class="g-state">
+      <p class="g-cap">try it</p>
+      <button class="k-button" type="button" data-k-open="rdr-sheet-sheet">Open settings</button>
+      <dialog class="k-sheet" id="rdr-sheet-sheet">
+        <div class="g-stack">
+          <h3>Settings</h3>
+          <label for="rdr-sheet-sheet-name">Name of the day</label>
+          <input class="k-field" id="rdr-sheet-sheet-name" placeholder="Tuesday">
+          <button class="k-button" type="button" data-k-close value="done">Done</button>
+        </div>
+      </dialog>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">open, drawn in the page</p>
+      <dialog class="k-sheet" open aria-label="Example of an open sheet">
+        <div class="g-stack">
+          <p>Delete this category? Its items go to Unfiltered.</p>
+          <button class="k-button k-primary" type="button">Delete</button>
+          <button class="k-button" type="button">Cancel</button>
+        </div>
+      </dialog>
+    </div>
+  </div>
+  <div class="g-panel sys-ram">
+    <h3>ram</h3>
+    <div class="g-state">
+      <p class="g-cap">try it</p>
+      <button class="k-button" type="button" data-k-open="ram-sheet-sheet">Open settings</button>
+      <dialog class="k-sheet" id="ram-sheet-sheet">
+        <div class="g-stack">
+          <h3>Settings</h3>
+          <label for="ram-sheet-sheet-name">Name of the day</label>
+          <input class="k-field" id="ram-sheet-sheet-name" placeholder="Tuesday">
+          <button class="k-button" type="button" data-k-close value="done">Done</button>
+        </div>
+      </dialog>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">open, drawn in the page</p>
+      <dialog class="k-sheet" open aria-label="Example of an open sheet">
+        <div class="g-stack">
+          <p>Delete this category? Its items go to Unfiltered.</p>
+          <button class="k-button k-primary" type="button">Delete</button>
+          <button class="k-button" type="button">Cancel</button>
+        </div>
+      </dialog>
+    </div>
+  </div>
+  <div class="g-panel sys-esc">
+    <h3>esc</h3>
+    <div class="g-state">
+      <p class="g-cap">try it</p>
+      <button class="k-button" type="button" data-k-open="esc-sheet-sheet">Open settings</button>
+      <dialog class="k-sheet" id="esc-sheet-sheet">
+        <div class="g-stack">
+          <h3>Settings</h3>
+          <label for="esc-sheet-sheet-name">Name of the day</label>
+          <input class="k-field" id="esc-sheet-sheet-name" placeholder="Tuesday">
+          <button class="k-button" type="button" data-k-close value="done">Done</button>
+        </div>
+      </dialog>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">open, drawn in the page</p>
+      <dialog class="k-sheet" open aria-label="Example of an open sheet">
+        <div class="g-stack">
+          <p>Delete this category? Its items go to Unfiltered.</p>
+          <button class="k-button k-primary" type="button">Delete</button>
+          <button class="k-button" type="button">Cancel</button>
+        </div>
+      </dialog>
+    </div>
+  </div>
+  <div class="g-panel sys-plain">
+    <h3>plain</h3>
+    <div class="g-state">
+      <p class="g-cap">try it</p>
+      <button class="k-button" type="button" data-k-open="plain-sheet-sheet">Open settings</button>
+      <dialog class="k-sheet" id="plain-sheet-sheet">
+        <div class="g-stack">
+          <h3>Settings</h3>
+          <label for="plain-sheet-sheet-name">Name of the day</label>
+          <input class="k-field" id="plain-sheet-sheet-name" placeholder="Tuesday">
+          <button class="k-button" type="button" data-k-close value="done">Done</button>
+        </div>
+      </dialog>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">open, drawn in the page</p>
+      <dialog class="k-sheet" open aria-label="Example of an open sheet">
+        <div class="g-stack">
+          <p>Delete this category? Its items go to Unfiltered.</p>
+          <button class="k-button k-primary" type="button">Delete</button>
+          <button class="k-button" type="button">Cancel</button>
+        </div>
+      </dialog>
+    </div>
+  </div>
+  </div>
+</section>
+<section id="choice">
+  <h2>Choice</h2>
+  <div class="g-systems">
+  <div class="g-panel sys-rdr">
+    <h3>rdr</h3>
+    <div class="g-state">
+      <p class="g-cap">one of many</p>
+      <div class="k-choice" id="rdr-choice-one" aria-label="Preset">
+        <button class="k-chip" type="button" value="weekday" aria-checked="true">Weekday</button>
+        <button class="k-chip" type="button" value="weekend">Weekend</button>
+        <button class="k-chip" type="button" value="trip">Trip</button>
+      </div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">segmented</p>
+      <div class="k-choice k-seg" id="rdr-choice-seg" aria-label="Mode">
+        <button class="k-chip" type="button" value="listen">Listen</button>
+        <button class="k-chip" type="button" value="play" aria-checked="true">Play</button>
+        <button class="k-chip" type="button" value="see">See</button>
+      </div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">many</p>
+      <div class="k-choice" id="rdr-choice-many" data-k-many aria-label="Sounds">
+        <button class="k-chip" type="button" value="rain" aria-pressed="true">Rain</button>
+        <button class="k-chip" type="button" value="waves">Waves</button>
+        <button class="k-chip" type="button" value="birds" aria-pressed="true">Birds</button>
+      </div>
+    </div>
+  </div>
+  <div class="g-panel sys-ram">
+    <h3>ram</h3>
+    <div class="g-state">
+      <p class="g-cap">one of many</p>
+      <div class="k-choice" id="ram-choice-one" aria-label="Preset">
+        <button class="k-chip" type="button" value="weekday" aria-checked="true">Weekday</button>
+        <button class="k-chip" type="button" value="weekend">Weekend</button>
+        <button class="k-chip" type="button" value="trip">Trip</button>
+      </div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">segmented</p>
+      <div class="k-choice k-seg" id="ram-choice-seg" aria-label="Mode">
+        <button class="k-chip" type="button" value="listen">Listen</button>
+        <button class="k-chip" type="button" value="play" aria-checked="true">Play</button>
+        <button class="k-chip" type="button" value="see">See</button>
+      </div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">many</p>
+      <div class="k-choice" id="ram-choice-many" data-k-many aria-label="Sounds">
+        <button class="k-chip" type="button" value="rain" aria-pressed="true">Rain</button>
+        <button class="k-chip" type="button" value="waves">Waves</button>
+        <button class="k-chip" type="button" value="birds" aria-pressed="true">Birds</button>
+      </div>
+    </div>
+  </div>
+  <div class="g-panel sys-esc">
+    <h3>esc</h3>
+    <div class="g-state">
+      <p class="g-cap">one of many</p>
+      <div class="k-choice" id="esc-choice-one" aria-label="Preset">
+        <button class="k-chip" type="button" value="weekday" aria-checked="true">Weekday</button>
+        <button class="k-chip" type="button" value="weekend">Weekend</button>
+        <button class="k-chip" type="button" value="trip">Trip</button>
+      </div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">segmented</p>
+      <div class="k-choice k-seg" id="esc-choice-seg" aria-label="Mode">
+        <button class="k-chip" type="button" value="listen">Listen</button>
+        <button class="k-chip" type="button" value="play" aria-checked="true">Play</button>
+        <button class="k-chip" type="button" value="see">See</button>
+      </div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">many</p>
+      <div class="k-choice" id="esc-choice-many" data-k-many aria-label="Sounds">
+        <button class="k-chip" type="button" value="rain" aria-pressed="true">Rain</button>
+        <button class="k-chip" type="button" value="waves">Waves</button>
+        <button class="k-chip" type="button" value="birds" aria-pressed="true">Birds</button>
+      </div>
+    </div>
+  </div>
+  <div class="g-panel sys-plain">
+    <h3>plain</h3>
+    <div class="g-state">
+      <p class="g-cap">one of many</p>
+      <div class="k-choice" id="plain-choice-one" aria-label="Preset">
+        <button class="k-chip" type="button" value="weekday" aria-checked="true">Weekday</button>
+        <button class="k-chip" type="button" value="weekend">Weekend</button>
+        <button class="k-chip" type="button" value="trip">Trip</button>
+      </div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">segmented</p>
+      <div class="k-choice k-seg" id="plain-choice-seg" aria-label="Mode">
+        <button class="k-chip" type="button" value="listen">Listen</button>
+        <button class="k-chip" type="button" value="play" aria-checked="true">Play</button>
+        <button class="k-chip" type="button" value="see">See</button>
+      </div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">many</p>
+      <div class="k-choice" id="plain-choice-many" data-k-many aria-label="Sounds">
+        <button class="k-chip" type="button" value="rain" aria-pressed="true">Rain</button>
+        <button class="k-chip" type="button" value="waves">Waves</button>
+        <button class="k-chip" type="button" value="birds" aria-pressed="true">Birds</button>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+<section id="tabs">
+  <h2>Tab bar</h2>
+  <div class="g-systems">
+  <div class="g-panel sys-rdr">
+    <h3>rdr</h3>
+    <div class="g-state">
+      <p class="g-cap">with panels</p>
+      <div class="g-stack">
+        <div id="rdr-tabs-panel-today">Four items for today.</div>
+        <div id="rdr-tabs-panel-plan">Nothing planned yet.</div>
+        <div id="rdr-tabs-panel-parked">Two notes wait here.</div>
+        <div class="k-tabs" id="rdr-tabs-tabs" aria-label="Views">
+          <button class="k-tab" type="button" value="today" aria-controls="rdr-tabs-panel-today" aria-selected="true">Today</button>
+          <button class="k-tab" type="button" value="plan" aria-controls="rdr-tabs-panel-plan">Plan</button>
+          <button class="k-tab" type="button" value="parked" aria-controls="rdr-tabs-panel-parked">Parked</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="g-panel sys-ram">
+    <h3>ram</h3>
+    <div class="g-state">
+      <p class="g-cap">with panels</p>
+      <div class="g-stack">
+        <div id="ram-tabs-panel-today">Four items for today.</div>
+        <div id="ram-tabs-panel-plan">Nothing planned yet.</div>
+        <div id="ram-tabs-panel-parked">Two notes wait here.</div>
+        <div class="k-tabs" id="ram-tabs-tabs" aria-label="Views">
+          <button class="k-tab" type="button" value="today" aria-controls="ram-tabs-panel-today" aria-selected="true">Today</button>
+          <button class="k-tab" type="button" value="plan" aria-controls="ram-tabs-panel-plan">Plan</button>
+          <button class="k-tab" type="button" value="parked" aria-controls="ram-tabs-panel-parked">Parked</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="g-panel sys-esc">
+    <h3>esc</h3>
+    <div class="g-state">
+      <p class="g-cap">with panels</p>
+      <div class="g-stack">
+        <div id="esc-tabs-panel-today">Four items for today.</div>
+        <div id="esc-tabs-panel-plan">Nothing planned yet.</div>
+        <div id="esc-tabs-panel-parked">Two notes wait here.</div>
+        <div class="k-tabs" id="esc-tabs-tabs" aria-label="Views">
+          <button class="k-tab" type="button" value="today" aria-controls="esc-tabs-panel-today" aria-selected="true">Today</button>
+          <button class="k-tab" type="button" value="plan" aria-controls="esc-tabs-panel-plan">Plan</button>
+          <button class="k-tab" type="button" value="parked" aria-controls="esc-tabs-panel-parked">Parked</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="g-panel sys-plain">
+    <h3>plain</h3>
+    <div class="g-state">
+      <p class="g-cap">with panels</p>
+      <div class="g-stack">
+        <div id="plain-tabs-panel-today">Four items for today.</div>
+        <div id="plain-tabs-panel-plan">Nothing planned yet.</div>
+        <div id="plain-tabs-panel-parked">Two notes wait here.</div>
+        <div class="k-tabs" id="plain-tabs-tabs" aria-label="Views">
+          <button class="k-tab" type="button" value="today" aria-controls="plain-tabs-panel-today" aria-selected="true">Today</button>
+          <button class="k-tab" type="button" value="plan" aria-controls="plain-tabs-panel-plan">Plan</button>
+          <button class="k-tab" type="button" value="parked" aria-controls="plain-tabs-panel-parked">Parked</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+<section id="row">
+  <h2>List row</h2>
+  <div class="g-systems">
+  <div class="g-panel sys-rdr">
+    <h3>rdr</h3>
+    <div class="g-state">
+      <p class="g-cap">a list</p>
+      <ul class="g-list">
+        <li class="k-row"><span>Water the plants</span><span>08:00</span></li>
+        <li class="k-row"><span>Long run, 18 km</span><span>18:30</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="g-panel sys-ram">
+    <h3>ram</h3>
+    <div class="g-state">
+      <p class="g-cap">a list</p>
+      <ul class="g-list">
+        <li class="k-row"><span>Water the plants</span><span>08:00</span></li>
+        <li class="k-row"><span>Long run, 18 km</span><span>18:30</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="g-panel sys-esc">
+    <h3>esc</h3>
+    <div class="g-state">
+      <p class="g-cap">a list</p>
+      <ul class="g-list">
+        <li class="k-row"><span>Water the plants</span><span>08:00</span></li>
+        <li class="k-row"><span>Long run, 18 km</span><span>18:30</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="g-panel sys-plain">
+    <h3>plain</h3>
+    <div class="g-state">
+      <p class="g-cap">a list</p>
+      <ul class="g-list">
+        <li class="k-row"><span>Water the plants</span><span>08:00</span></li>
+        <li class="k-row"><span>Long run, 18 km</span><span>18:30</span></li>
+      </ul>
+    </div>
+  </div>
+  </div>
+</section>
+<section id="disclosure">
+  <h2>Disclosure</h2>
+  <div class="g-systems">
+  <div class="g-panel sys-rdr">
+    <h3>rdr</h3>
+    <div class="g-state">
+      <p class="g-cap">closed</p>
+      <details class="k-more" id="rdr-disclosure-more">
+        <summary>More settings</summary>
+        <div class="k-more-body">Pad, haptics, and the time to stop.</div>
+      </details>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">open</p>
+      <details class="k-more" open>
+        <summary>Why it was not filed</summary>
+        <div class="k-more-body">The note has no day in it.</div>
+      </details>
+    </div>
+  </div>
+  <div class="g-panel sys-ram">
+    <h3>ram</h3>
+    <div class="g-state">
+      <p class="g-cap">closed</p>
+      <details class="k-more" id="ram-disclosure-more">
+        <summary>More settings</summary>
+        <div class="k-more-body">Pad, haptics, and the time to stop.</div>
+      </details>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">open</p>
+      <details class="k-more" open>
+        <summary>Why it was not filed</summary>
+        <div class="k-more-body">The note has no day in it.</div>
+      </details>
+    </div>
+  </div>
+  <div class="g-panel sys-esc">
+    <h3>esc</h3>
+    <div class="g-state">
+      <p class="g-cap">closed</p>
+      <details class="k-more" id="esc-disclosure-more">
+        <summary>More settings</summary>
+        <div class="k-more-body">Pad, haptics, and the time to stop.</div>
+      </details>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">open</p>
+      <details class="k-more" open>
+        <summary>Why it was not filed</summary>
+        <div class="k-more-body">The note has no day in it.</div>
+      </details>
+    </div>
+  </div>
+  <div class="g-panel sys-plain">
+    <h3>plain</h3>
+    <div class="g-state">
+      <p class="g-cap">closed</p>
+      <details class="k-more" id="plain-disclosure-more">
+        <summary>More settings</summary>
+        <div class="k-more-body">Pad, haptics, and the time to stop.</div>
+      </details>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">open</p>
+      <details class="k-more" open>
+        <summary>Why it was not filed</summary>
+        <div class="k-more-body">The note has no day in it.</div>
+      </details>
+    </div>
+  </div>
+  </div>
+</section>
+<section id="pager">
+  <h2>Pager</h2>
+  <div class="g-systems">
+  <div class="g-panel sys-rdr">
+    <h3>rdr</h3>
+    <div class="g-state">
+      <p class="g-cap">in the middle</p>
+      <div class="k-pager" id="rdr-pager-pager" data-k-at="2" data-k-count="3" data-k-text="{at} of {count}" aria-label="Day">
+        <button class="k-button" type="button" data-k-step="-1" aria-label="Earlier day">&lsaquo;</button>
+        <output>2 of 3</output>
+        <button class="k-button" type="button" data-k-step="1" aria-label="Later day">&rsaquo;</button>
+      </div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">at the start</p>
+      <div class="k-pager" data-k-at="1" data-k-count="3" data-k-text="{at} of {count}" aria-label="Start example">
+        <button class="k-button" type="button" data-k-step="-1" aria-label="Earlier">&lsaquo;</button>
+        <output>1 of 3</output>
+        <button class="k-button" type="button" data-k-step="1" aria-label="Later">&rsaquo;</button>
+      </div>
+    </div>
+  </div>
+  <div class="g-panel sys-ram">
+    <h3>ram</h3>
+    <div class="g-state">
+      <p class="g-cap">in the middle</p>
+      <div class="k-pager" id="ram-pager-pager" data-k-at="2" data-k-count="3" data-k-text="{at} of {count}" aria-label="Day">
+        <button class="k-button" type="button" data-k-step="-1" aria-label="Earlier day">&lsaquo;</button>
+        <output>2 of 3</output>
+        <button class="k-button" type="button" data-k-step="1" aria-label="Later day">&rsaquo;</button>
+      </div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">at the start</p>
+      <div class="k-pager" data-k-at="1" data-k-count="3" data-k-text="{at} of {count}" aria-label="Start example">
+        <button class="k-button" type="button" data-k-step="-1" aria-label="Earlier">&lsaquo;</button>
+        <output>1 of 3</output>
+        <button class="k-button" type="button" data-k-step="1" aria-label="Later">&rsaquo;</button>
+      </div>
+    </div>
+  </div>
+  <div class="g-panel sys-esc">
+    <h3>esc</h3>
+    <div class="g-state">
+      <p class="g-cap">in the middle</p>
+      <div class="k-pager" id="esc-pager-pager" data-k-at="2" data-k-count="3" data-k-text="{at} of {count}" aria-label="Day">
+        <button class="k-button" type="button" data-k-step="-1" aria-label="Earlier day">&lsaquo;</button>
+        <output>2 of 3</output>
+        <button class="k-button" type="button" data-k-step="1" aria-label="Later day">&rsaquo;</button>
+      </div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">at the start</p>
+      <div class="k-pager" data-k-at="1" data-k-count="3" data-k-text="{at} of {count}" aria-label="Start example">
+        <button class="k-button" type="button" data-k-step="-1" aria-label="Earlier">&lsaquo;</button>
+        <output>1 of 3</output>
+        <button class="k-button" type="button" data-k-step="1" aria-label="Later">&rsaquo;</button>
+      </div>
+    </div>
+  </div>
+  <div class="g-panel sys-plain">
+    <h3>plain</h3>
+    <div class="g-state">
+      <p class="g-cap">in the middle</p>
+      <div class="k-pager" id="plain-pager-pager" data-k-at="2" data-k-count="3" data-k-text="{at} of {count}" aria-label="Day">
+        <button class="k-button" type="button" data-k-step="-1" aria-label="Earlier day">&lsaquo;</button>
+        <output>2 of 3</output>
+        <button class="k-button" type="button" data-k-step="1" aria-label="Later day">&rsaquo;</button>
+      </div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">at the start</p>
+      <div class="k-pager" data-k-at="1" data-k-count="3" data-k-text="{at} of {count}" aria-label="Start example">
+        <button class="k-button" type="button" data-k-step="-1" aria-label="Earlier">&lsaquo;</button>
+        <output>1 of 3</output>
+        <button class="k-button" type="button" data-k-step="1" aria-label="Later">&rsaquo;</button>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+<section id="slider">
+  <h2>Slider</h2>
+  <div class="g-systems">
+  <div class="g-panel sys-rdr">
+    <h3>rdr</h3>
+    <div class="g-state">
+      <p class="g-cap">rest</p>
+      <div class="k-slider" id="rdr-slider-slider" data-k-text="{value} %">
+        <label for="rdr-slider-level">Level</label>
+        <input id="rdr-slider-level" type="range" min="0" max="100" value="70">
+        <output for="rdr-slider-level">70 %</output>
+      </div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">own accent</p>
+      <div class="k-slider k-accent" style="--k-accent:#5d95b8" data-k-text="{value} bpm">
+        <label for="rdr-slider-tempo">Tempo</label>
+        <input id="rdr-slider-tempo" type="range" min="60" max="180" value="96">
+        <output for="rdr-slider-tempo">96 bpm</output>
+      </div>
+    </div>
+  </div>
+  <div class="g-panel sys-ram">
+    <h3>ram</h3>
+    <div class="g-state">
+      <p class="g-cap">rest</p>
+      <div class="k-slider" id="ram-slider-slider" data-k-text="{value} %">
+        <label for="ram-slider-level">Level</label>
+        <input id="ram-slider-level" type="range" min="0" max="100" value="70">
+        <output for="ram-slider-level">70 %</output>
+      </div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">own accent</p>
+      <div class="k-slider k-accent" style="--k-accent:#5AA7F2" data-k-text="{value} bpm">
+        <label for="ram-slider-tempo">Tempo</label>
+        <input id="ram-slider-tempo" type="range" min="60" max="180" value="96">
+        <output for="ram-slider-tempo">96 bpm</output>
+      </div>
+    </div>
+  </div>
+  <div class="g-panel sys-esc">
+    <h3>esc</h3>
+    <div class="g-state">
+      <p class="g-cap">rest</p>
+      <div class="k-slider" id="esc-slider-slider" data-k-text="{value} %">
+        <label for="esc-slider-level">Level</label>
+        <input id="esc-slider-level" type="range" min="0" max="100" value="70">
+        <output for="esc-slider-level">70 %</output>
+      </div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">own accent</p>
+      <div class="k-slider k-accent" style="--k-accent:#ffd9a0" data-k-text="{value} bpm">
+        <label for="esc-slider-tempo">Tempo</label>
+        <input id="esc-slider-tempo" type="range" min="60" max="180" value="96">
+        <output for="esc-slider-tempo">96 bpm</output>
+      </div>
+    </div>
+  </div>
+  <div class="g-panel sys-plain">
+    <h3>plain</h3>
+    <div class="g-state">
+      <p class="g-cap">rest</p>
+      <div class="k-slider" id="plain-slider-slider" data-k-text="{value} %">
+        <label for="plain-slider-level">Level</label>
+        <input id="plain-slider-level" type="range" min="0" max="100" value="70">
+        <output for="plain-slider-level">70 %</output>
+      </div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">own accent</p>
+      <div class="k-slider k-accent" style="--k-accent:light-dark(#7a3fb5, #cfa8ff)" data-k-text="{value} bpm">
+        <label for="plain-slider-tempo">Tempo</label>
+        <input id="plain-slider-tempo" type="range" min="60" max="180" value="96">
+        <output for="plain-slider-tempo">96 bpm</output>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+<section id="field">
+  <h2>Text field</h2>
+  <div class="g-systems">
+  <div class="g-panel sys-rdr">
+    <h3>rdr</h3>
+    <div class="g-state">
+      <p class="g-cap">empty</p>
+      <label class="g-stack"><span>What to park</span><input class="k-field" id="rdr-field-park" placeholder="Call the plumber"></label>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">filled</p>
+      <label class="g-stack"><span>What to park</span><input class="k-field" value="Buy new laces"></label>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">not valid</p>
+      <label class="g-stack"><span>Day, as a number</span><input class="k-field" id="rdr-field-bad" value="Tuesdy" aria-invalid="true" aria-describedby="rdr-field-bad-why"></label>
+      <p class="g-why" id="rdr-field-bad-why">Write a number from 1 to 31.</p>
+    </div>
+  </div>
+  <div class="g-panel sys-ram">
+    <h3>ram</h3>
+    <div class="g-state">
+      <p class="g-cap">empty</p>
+      <label class="g-stack"><span>What to park</span><input class="k-field" id="ram-field-park" placeholder="Call the plumber"></label>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">filled</p>
+      <label class="g-stack"><span>What to park</span><input class="k-field" value="Buy new laces"></label>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">not valid</p>
+      <label class="g-stack"><span>Day, as a number</span><input class="k-field" id="ram-field-bad" value="Tuesdy" aria-invalid="true" aria-describedby="ram-field-bad-why"></label>
+      <p class="g-why" id="ram-field-bad-why">Write a number from 1 to 31.</p>
+    </div>
+  </div>
+  <div class="g-panel sys-esc">
+    <h3>esc</h3>
+    <div class="g-state">
+      <p class="g-cap">empty</p>
+      <label class="g-stack"><span>What to park</span><input class="k-field" id="esc-field-park" placeholder="Call the plumber"></label>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">filled</p>
+      <label class="g-stack"><span>What to park</span><input class="k-field" value="Buy new laces"></label>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">not valid</p>
+      <label class="g-stack"><span>Day, as a number</span><input class="k-field" id="esc-field-bad" value="Tuesdy" aria-invalid="true" aria-describedby="esc-field-bad-why"></label>
+      <p class="g-why" id="esc-field-bad-why">Write a number from 1 to 31.</p>
+    </div>
+  </div>
+  <div class="g-panel sys-plain">
+    <h3>plain</h3>
+    <div class="g-state">
+      <p class="g-cap">empty</p>
+      <label class="g-stack"><span>What to park</span><input class="k-field" id="plain-field-park" placeholder="Call the plumber"></label>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">filled</p>
+      <label class="g-stack"><span>What to park</span><input class="k-field" value="Buy new laces"></label>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">not valid</p>
+      <label class="g-stack"><span>Day, as a number</span><input class="k-field" id="plain-field-bad" value="Tuesdy" aria-invalid="true" aria-describedby="plain-field-bad-why"></label>
+      <p class="g-why" id="plain-field-bad-why">Write a number from 1 to 31.</p>
+    </div>
+  </div>
+  </div>
+</section>
+</main>
+</body>
+</html>

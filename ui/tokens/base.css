@@ -1,0 +1,110 @@
+/* toolkit ui kit 1: fills the 93 names of contract.json from the 14 semantic names. A token file sets the 14, and any of the 93 it wants
+   different. A corner over 24 px would cut text, so card, sheet, disclosure and field stop there. `.k-accent` is in each selector, so that an element with its own --k-accent works out every name again from it. */
+@layer kit.reset, kit.tokens, kit.components;
+
+@layer kit.tokens.base {
+  :root, .k-accent {
+    --k-control-font: var(--ks-font);
+    --k-control-size: 16px;
+    --k-control-weight: 500;
+    --k-control-case: none;
+    --k-control-track: normal;
+    --k-text-font: var(--ks-font-text);
+    --k-gap: 8px;
+    --k-hit: 44px;
+    --k-focus-ring: 2px solid var(--ks-fg);
+    --k-focus-offset: 2px;
+    --k-disabled-opacity: .4;
+    --k-press-scale: .97;
+    --k-motion-release: var(--ks-ease);
+    --k-motion-sheet: var(--ks-ease);
+    --k-scrim: rgb(0 0 0 / .5);
+
+    --k-button-fg: var(--ks-fg);
+    --k-button-bg: var(--ks-surface);
+    --k-button-border: var(--ks-border) solid var(--ks-line);
+    --k-button-radius: var(--ks-radius);
+    --k-button-shadow: var(--ks-shadow);
+    --k-button-pad: 10px 16px;
+    --k-button-primary-fg: var(--ks-on-accent);
+    --k-button-primary-bg: var(--k-accent, var(--ks-accent));
+    --k-button-primary-border: var(--ks-border) solid var(--k-accent, var(--ks-accent));
+
+    --k-card-fg: var(--ks-fg);
+    --k-card-bg: var(--ks-surface);
+    --k-card-border: var(--ks-border) solid var(--ks-line);
+    --k-card-radius: min(var(--ks-radius), 24px);
+    --k-card-shadow: var(--ks-shadow);
+    --k-card-pad: 16px;
+    --k-card-on-fg: var(--ks-fg);
+    --k-card-on-bg: linear-gradient(color-mix(in srgb, var(--k-accent, var(--ks-accent)) 12%, transparent) 0 0), var(--ks-surface);
+    --k-card-on-border: var(--ks-border) solid var(--k-accent, var(--ks-accent));
+
+    --k-choice-track-bg: none;
+    --k-choice-track-radius: var(--ks-radius);
+    --k-choice-track-pad: 0px;
+    --k-chip-fg: var(--ks-fg);
+    --k-chip-bg: var(--ks-surface);
+    --k-chip-border: var(--ks-border) solid var(--ks-line);
+    --k-chip-radius: var(--ks-radius);
+    --k-chip-shadow: none;
+    --k-chip-pad: 8px 14px;
+    --k-chip-on-fg: var(--ks-on-accent);
+    --k-chip-on-bg: var(--k-accent, var(--ks-accent));
+    --k-chip-on-border: var(--ks-border) solid var(--k-accent, var(--ks-accent));
+    --k-chip-on-shadow: none;
+
+    --k-tabs-bg: var(--ks-bg);
+    --k-tabs-border: var(--ks-border) solid var(--ks-line);
+    --k-tab-fg: var(--ks-muted);
+    --k-tab-radius: 0px;
+    --k-tab-height: 52px;
+    --k-tab-on-fg: var(--ks-fg);
+    --k-tab-on-bg: none;
+    --k-tab-on-shadow: inset 0 3px 0 var(--k-accent, var(--ks-accent));
+
+    --k-sheet-bg: var(--ks-surface);
+    --k-sheet-fg: var(--ks-fg);
+    --k-sheet-border: var(--ks-border) solid var(--ks-line);
+    --k-sheet-radius: min(var(--ks-radius), 24px) min(var(--ks-radius), 24px) 0 0;
+    --k-sheet-shadow: var(--ks-shadow);
+    --k-sheet-pad: 16px 16px max(16px, env(safe-area-inset-bottom));
+    --k-sheet-width: 480px;
+    --k-sheet-height: 90%;
+
+    --k-row-fg: var(--ks-fg);
+    --k-row-bg: none;
+    --k-row-border: var(--ks-border) solid var(--ks-line);
+    --k-row-pad: 10px 4px;
+
+    --k-more-fg: var(--ks-fg);
+    --k-more-bg: var(--ks-surface);
+    --k-more-border: var(--ks-border) solid var(--ks-line);
+    --k-more-radius: min(var(--ks-radius), 24px);
+    --k-more-pad: 10px 16px;
+    --k-more-mark: "+" / "";
+    --k-more-mark-open: "\2212" / "";
+
+    --k-slider-columns: auto minmax(0, 1fr) auto;
+    --k-slider-gap: 12px;
+    --k-slider-fill: var(--k-accent, var(--ks-accent));
+    --k-slider-track: var(--ks-line);
+    --k-slider-track-size: 4px;
+    --k-slider-track-radius: var(--ks-radius);
+    --k-slider-track-shadow: none;
+    --k-slider-thumb: var(--k-accent, var(--ks-accent));
+    --k-slider-thumb-size: 24px;
+    --k-slider-thumb-border: none;
+    --k-slider-thumb-radius: var(--ks-radius);
+    --k-slider-thumb-shadow: none;
+
+    --k-field-fg: var(--ks-fg);
+    --k-field-bg: var(--ks-surface);
+    --k-field-border: var(--ks-border) solid var(--ks-line);
+    --k-field-invalid-border: var(--ks-border) solid var(--ks-danger);
+    --k-field-radius: min(var(--ks-radius), 24px);
+    --k-field-shadow: none;
+    --k-field-pad: 10px 12px;
+    --k-field-placeholder: var(--ks-muted);
+  }
+}

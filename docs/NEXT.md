@@ -10,6 +10,14 @@ Board built (`v0.9.0`, 2026-12-22, step P5): `board/`. The `ram` pilot is open: 
 
 Motion built (`v0.10.0`, 2026-12-22, step F3): `media/motion.py`. First real run: esc, Relax, 6 s, 780x1688, MP4 744,356 bytes, WebM 190,713 bytes; two runs give equal hashes for all 180 frames. The clip is on branch `restructure/F3-clip` (for step F4), not on `main`.
 
+Component kit built (`v0.15.0`, 2026-12-22, step G6): `ui/`. Ten components, 93 token names, token files for rdr, ram, esc and an example, a gallery, a check. No app uses it yet.
+
+## Open from G6
+- Pedro looks at the gallery (`ui/gallery/`, pictures in `ui/gallery/shots/`) and says which look is right.
+- Names that the three looks ask for and the contract does not have: pressed ground (rdr), line between tabs and border of a tab (ram, rdr), text size per component (rdr, ram), border and shadow of the segmented ground (esc). Add a name only when an app adopts the component that needs it.
+- esc: white text on its teal ground is under 4.5:1 in many places. This is the look of the app today, not a fault of the kit.
+- `ui/gallery/build.py` joins `tokens/showcase.py` when step G3 builds it. The general token lint is step P9.
+
 Contrast repaired (`v0.11.0`, 2026-12-22, step C3 repair): `verify/` computes the HTML text that axe leaves undecided. On the portfolio site 0 findings; what is left not measured is SVG text only (3,544 cases on 12 pages). To unblock C3, pin the portfolio to the merge commit of this step. Repos that copied `workflows/full-nightly.yml` need `include-hidden-files: true` on their ledger uploads.
 
 Guard built (`v0.14.0`, 2026-12-22, step P6): `guard/`. Tried on a local copy of `ram`: `verify.sh` 41 to 48 s with tests, 0.1 s docs only; on `rdr` 1.7 s.

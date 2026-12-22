@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "prefix": "--k-",
+  "kinds": {
+    "colour": "one plain colour, no gradient",
+    "ground": "a background: a colour, gradients, or none",
+    "size": "one length with a unit (0px, not 0), because the kit calculates with it",
+    "length": "one length, not under 0",
+    "offset": "one length, also under 0",
+    "lengths": "one to four lengths",
+    "limit": "one length, or none",
+    "border": "width, style and colour, or none",
+    "ring": "width, style and colour; never none or 0, because the keyboard focus must show",
+    "shadow": "shadows, or none",
+    "font": "a list of font names",
+    "weight": "1 to 1000, normal or bold",
+    "case": "a text-transform word",
+    "track": "one length, or normal",
+    "opacity": "0 to 1",
+    "number": "a number above 0",
+    "time": "a time and a curve",
+    "columns": "grid columns",
+    "content": "a text or a url(), then / and its words for a screen reader, or none"
+  },
+  "groups": {
+    "global": {
+      "control-font": { "kind": "font", "what": "font of every control" },
+      "control-size": { "kind": "size", "what": "text size of every control" },
+      "control-weight": { "kind": "weight", "what": "font weight of every control" },
+      "control-case": { "kind": "case", "what": "text-transform of every control" },
+      "control-track": { "kind": "track", "what": "letter-spacing of every control" },
+      "text-font": { "kind": "font", "what": "font of cards, rows, sheets and fields" },
+      "hit": { "kind": "size", "what": "least width and height of a control" },
+      "focus-ring": { "kind": "ring", "what": "outline of the element with the keyboard focus" },
+      "focus-offset": { "kind": "offset", "what": "distance of that outline" },
+      "disabled-opacity": { "kind": "opacity", "what": "opacity of a control that is off" },
+      "press-scale": { "kind": "number", "what": "scale while a finger is down" },
+      "motion-release": { "kind": "time", "what": "time and curve back from the pressed scale" },
+      "motion-sheet": { "kind": "time", "what": "time and curve of a sheet" },
+      "scrim": { "kind": "ground", "what": "ground behind an open sheet" },
+      "gap": { "kind": "length", "what": "gap between chips, and between the parts of a row, a disclosure or a pager" }
+    },
+    "button": {
+      "button-fg": { "kind": "colour", "what": "text" },
+      "button-bg": { "kind": "ground", "what": "ground" },
+      "button-border": { "kind": "border", "what": "border" },
+      "button-radius": { "kind": "lengths", "what": "corner" },
+      "button-shadow": { "kind": "shadow", "what": "shadow" },
+      "button-pad": { "kind": "lengths", "what": "padding" },
+      "button-primary-fg": { "kind": "colour", "what": "text of the main action" },
+      "button-primary-bg": { "kind": "ground", "what": "ground of the main action" },
+      "button-primary-border": { "kind": "border", "what": "border of the main action" }
+    },
+    "card": {
+      "card-fg": { "kind": "colour", "what": "text" },
+      "card-bg": { "kind": "ground", "what": "ground" },
+      "card-border": { "kind": "border", "what": "border" },
+      "card-radius": { "kind": "lengths", "what": "corner" },
+      "card-shadow": { "kind": "shadow", "what": "shadow" },
+      "card-pad": { "kind": "lengths", "what": "padding" },
+      "card-on-fg": { "kind": "colour", "what": "text when selected" },
+      "card-on-bg": { "kind": "ground", "what": "ground when selected" },
+      "card-on-border": { "kind": "border", "what": "border when selected" }
+    },
+    "choice": {
+      "choice-track-bg": { "kind": "ground", "what": "ground behind segmented chips" },
+      "choice-track-radius": { "kind": "lengths", "what": "corner of that ground" },
+      "choice-track-pad": { "kind": "lengths", "what": "padding of that ground" },
+      "chip-fg": { "kind": "colour", "what": "text" },
+      "chip-bg": { "kind": "ground", "what": "ground" },
+      "chip-border": { "kind": "border", "what": "border" },
+      "chip-radius": { "kind": "lengths", "what": "corner" },
+      "chip-shadow": { "kind": "shadow", "what": "shadow" },
+      "chip-pad": { "kind": "lengths", "what": "padding" },
+      "chip-on-fg": { "kind": "colour", "what": "text when selected" },
+      "chip-on-bg": { "kind": "ground", "what": "ground when selected" },
+      "chip-on-border": { "kind": "border", "what": "border when selected" },
+      "chip-on-shadow": { "kind": "shadow", "what": "shadow when selected" }
+    },
+    "tabs": {
+      "tabs-bg": { "kind": "ground", "what": "ground of the bar" },
+      "tabs-border": { "kind": "border", "what": "line above the bar" },
+      "tab-fg": { "kind": "colour", "what": "text" },
+      "tab-radius": { "kind": "lengths", "what": "corner" },
+      "tab-height": { "kind": "size", "what": "least height" },
+      "tab-on-fg": { "kind": "colour", "what": "text when selected" },
+      "tab-on-bg": { "kind": "ground", "what": "ground when selected" },
+      "tab-on-shadow": { "kind": "shadow", "what": "shadow when selected" }
+    },
+    "sheet": {
+      "sheet-bg": { "kind": "ground", "what": "ground" },
+      "sheet-fg": { "kind": "colour", "what": "text" },
+      "sheet-border": { "kind": "border", "what": "border" },
+      "sheet-radius": { "kind": "lengths", "what": "corner" },
+      "sheet-shadow": { "kind": "shadow", "what": "shadow" },
+      "sheet-pad": { "kind": "lengths", "what": "padding" },
+      "sheet-width": { "kind": "limit", "what": "greatest width" },
+      "sheet-height": { "kind": "limit", "what": "greatest height" }
+    },
+    "row": {
+      "row-fg": { "kind": "colour", "what": "text" },
+      "row-bg": { "kind": "ground", "what": "ground" },
+      "row-border": { "kind": "border", "what": "line below" },
+      "row-pad": { "kind": "lengths", "what": "padding" }
+    },
+    "more": {
+      "more-fg": { "kind": "colour", "what": "text" },
+      "more-bg": { "kind": "ground", "what": "ground" },
+      "more-border": { "kind": "border", "what": "border" },
+      "more-radius": { "kind": "lengths", "what": "corner" },
+      "more-pad": { "kind": "lengths", "what": "padding" },
+      "more-mark": { "kind": "content", "what": "mark when closed (a content value)" },
+      "more-mark-open": { "kind": "content", "what": "mark when open (a content value)" }
+    },
+    "slider": {
+      "slider-columns": { "kind": "columns", "what": "columns of label, range and output" },
+      "slider-gap": { "kind": "length", "what": "gap between them" },
+      "slider-fill": { "kind": "colour", "what": "colour before the thumb" },
+      "slider-track": { "kind": "colour", "what": "colour after the thumb" },
+      "slider-track-size": { "kind": "size", "what": "height of the track" },
+      "slider-track-radius": { "kind": "lengths", "what": "corner of the track" },
+      "slider-track-shadow": { "kind": "shadow", "what": "shadow of the track" },
+      "slider-thumb": { "kind": "ground", "what": "ground of the thumb" },
+      "slider-thumb-size": { "kind": "size", "what": "width and height of the thumb" },
+      "slider-thumb-border": { "kind": "border", "what": "border of the thumb" },
+      "slider-thumb-radius": { "kind": "lengths", "what": "corner of the thumb" },
+      "slider-thumb-shadow": { "kind": "shadow", "what": "shadow of the thumb" }
+    },
+    "field": {
+      "field-fg": { "kind": "colour", "what": "text" },
+      "field-bg": { "kind": "ground", "what": "ground" },
+      "field-border": { "kind": "border", "what": "border" },
+      "field-invalid-border": { "kind": "border", "what": "border when the value is not valid" },
+      "field-radius": { "kind": "lengths", "what": "corner" },
+      "field-shadow": { "kind": "shadow", "what": "shadow" },
+      "field-pad": { "kind": "lengths", "what": "padding" },
+      "field-placeholder": { "kind": "colour", "what": "colour of the placeholder" }
+    }
+  },
+  "element": {
+    "accent": "a colour that an app sets on one element of class k-accent; no token file sets it"
+  },
+  "semantic": {
+    "prefix": "--ks-",
+    "names": {
+      "bg": { "kind": "ground", "what": "ground of the page" },
+      "surface": { "kind": "ground", "what": "ground of what lies on the page" },
+      "fg": { "kind": "colour", "what": "text" },
+      "muted": { "kind": "colour", "what": "quiet text" },
+      "line": { "kind": "colour", "what": "colour of borders and rules" },
+      "accent": { "kind": "colour", "what": "selected and main" },
+      "on-accent": { "kind": "colour", "what": "text on the accent" },
+      "danger": { "kind": "colour", "what": "error" },
+      "font": { "kind": "font", "what": "font of controls" },
+      "font-text": { "kind": "font", "what": "font of text" },
+      "radius": { "kind": "size", "what": "corner" },
+      "border": { "kind": "size", "what": "width of borders" },
+      "shadow": { "kind": "shadow", "what": "shadow of what lies on the page" },
+      "ease": { "kind": "time", "what": "time and curve of motion" }
+    }
+  },
+  "allowedLiterals": [
+    {
+      "selector": ".k-field",
+      "property": "font-size",
+      "value": "max(16px, var(--k-control-size))",
+      "why": "behaviour, not look: iOS zooms the page into a field whose text is under 16 px"
+    }
+  ]
+}

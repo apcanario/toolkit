@@ -1,0 +1,155 @@
+/* toolkit ui kit 1: structure and behaviour, no look. Each value that can be seen is a token of contract.json.
+   Load order does not matter: the layers set the order, and an app's own CSS outside the layers always wins. */
+@layer kit.reset, kit.tokens, kit.components;
+
+@layer kit.reset {
+  :where([class^="k-"], [class*=" k-"]) { box-sizing: border-box; margin: 0; min-inline-size: 0; -webkit-tap-highlight-color: transparent; }
+}
+
+@layer kit.components {
+  /* what every control shares */
+  .k-button, .k-chip, .k-tab, .k-more > summary, .k-pager > output, .k-slider > label, .k-slider > output {
+    font-family: var(--k-control-font); font-size: var(--k-control-size); font-weight: var(--k-control-weight);
+    letter-spacing: var(--k-control-track); text-transform: var(--k-control-case);
+  }
+  .k-button, .k-chip, .k-tab {
+    display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none;
+    min-block-size: var(--k-hit); min-inline-size: var(--k-hit); cursor: pointer; touch-action: manipulation;
+  }
+  :is(.k-button, .k-chip, .k-tab, .k-card, .k-row, .k-field, .k-more > summary, .k-slider > input):focus-visible {
+    outline: var(--k-focus-ring); outline-offset: var(--k-focus-offset);
+  }
+  :is(.k-button, .k-chip, .k-tab, .k-card, .k-row, .k-field, .k-slider > input):is(:disabled, [aria-disabled="true"]) {
+    opacity: var(--k-disabled-opacity); cursor: default;
+  }
+
+  /* 1 button */
+  .k-button {
+    padding: var(--k-button-pad); color: var(--k-button-fg); background: var(--k-button-bg);
+    border: var(--k-button-border); border-radius: var(--k-button-radius); box-shadow: var(--k-button-shadow);
+  }
+  .k-button.k-primary { color: var(--k-button-primary-fg); background: var(--k-button-primary-bg); border: var(--k-button-primary-border); }
+
+  /* 2 card: a div, a link or a button */
+  .k-card {
+    display: block; inline-size: 100%; padding: var(--k-card-pad); color: var(--k-card-fg); background: var(--k-card-bg);
+    border: var(--k-card-border); border-radius: var(--k-card-radius); box-shadow: var(--k-card-shadow);
+    font-family: var(--k-text-font); font-size: inherit; text-align: start; text-decoration: none;
+  }
+  .k-card:is([aria-pressed="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"])) {
+    color: var(--k-card-on-fg); background: var(--k-card-on-bg); border: var(--k-card-on-border);
+  }
+
+  /* 3 sheet: a native dialog at the foot of the screen */
+  .k-sheet {
+    inset: auto 0 0; margin: 0 auto; inline-size: 100%; max-inline-size: var(--k-sheet-width); max-block-size: var(--k-sheet-height);
+    overflow: auto; overscroll-behavior: contain; padding: var(--k-sheet-pad); color: var(--k-sheet-fg); background: var(--k-sheet-bg);
+    border: var(--k-sheet-border); border-radius: var(--k-sheet-radius); box-shadow: var(--k-sheet-shadow); font-family: var(--k-text-font);
+  }
+  .k-sheet::backdrop { background: var(--k-scrim); }
+  :root:has(.k-sheet:modal) { overflow: hidden; }
+
+  /* 4 choice: chips; with k-seg, equal chips on one ground */
+  .k-choice { display: flex; flex-wrap: wrap; gap: var(--k-gap); }
+  .k-choice.k-seg {
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: var(--k-choice-track-pad);
+    background: var(--k-choice-track-bg); border-radius: var(--k-choice-track-radius);
+  }
+  .k-chip {
+    padding: var(--k-chip-pad); color: var(--k-chip-fg); background: var(--k-chip-bg);
+    border: var(--k-chip-border); border-radius: var(--k-chip-radius); box-shadow: var(--k-chip-shadow);
+  }
+  .k-chip:is([aria-checked="true"], [aria-pressed="true"]) {
+    color: var(--k-chip-on-fg); background: var(--k-chip-on-bg); border: var(--k-chip-on-border); box-shadow: var(--k-chip-on-shadow);
+  }
+
+  /* 5 tab bar */
+  .k-tabs {
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+    background: var(--k-tabs-bg); border-block-start: var(--k-tabs-border);
+  }
+  .k-tab { min-block-size: max(var(--k-tab-height), var(--k-hit)); padding: 0; color: var(--k-tab-fg); background: none; border: none; border-radius: var(--k-tab-radius); }
+  .k-tab[aria-selected="true"] { color: var(--k-tab-on-fg); background: var(--k-tab-on-bg); box-shadow: var(--k-tab-on-shadow); }
+
+  /* 6 list row: an li, a link or a button */
+  .k-row {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--k-gap); inline-size: 100%;
+    min-block-size: var(--k-hit); padding: var(--k-row-pad); color: var(--k-row-fg); background: var(--k-row-bg);
+    border: none; border-block-end: var(--k-row-border); font-family: var(--k-text-font); font-size: inherit; text-align: start; text-decoration: none;
+  }
+  .k-card:is(a, button), .k-row:is(a, button) { min-block-size: var(--k-hit); cursor: pointer; touch-action: manipulation; }
+
+  /* 7 disclosure: a native details */
+  .k-more { color: var(--k-more-fg); background: var(--k-more-bg); border: var(--k-more-border); border-radius: var(--k-more-radius); font-family: var(--k-text-font); }
+  .k-more > summary {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--k-gap); min-block-size: var(--k-hit);
+    padding: var(--k-more-pad); border-radius: var(--k-more-radius); list-style: none; cursor: pointer; touch-action: manipulation;
+  }
+  .k-more > summary::-webkit-details-marker { display: none; }
+  .k-more > summary::after { content: var(--k-more-mark); }
+  .k-more[open] > summary::after { content: var(--k-more-mark-open); }
+  .k-more-body { padding: var(--k-more-pad); padding-block-start: 0; }
+
+  /* 8 pager: two buttons and an output */
+  .k-pager { display: flex; align-items: center; justify-content: space-between; gap: var(--k-gap); }
+  .k-pager > output { flex: 1; text-align: center; }
+
+  /* 9 slider: a native range; kit.js sets --_at from 0 to 1 */
+  .k-slider { display: grid; grid-template-columns: var(--k-slider-columns); align-items: center; gap: var(--k-slider-gap); }
+  .k-slider > output { text-align: end; }
+  .k-slider > input {
+    --_edge: calc(var(--k-slider-thumb-size) / 2 + (100% - var(--k-slider-thumb-size)) * var(--_at, 0));
+    --_line: linear-gradient(to right, var(--k-slider-fill) var(--_edge), var(--k-slider-track) var(--_edge));
+    -webkit-appearance: none; appearance: none; inline-size: 100%; min-inline-size: 0; block-size: var(--k-hit); margin: 0; background: none; cursor: pointer;
+  }
+  .k-slider > input:dir(rtl) { --_line: linear-gradient(to left, var(--k-slider-fill) var(--_edge), var(--k-slider-track) var(--_edge)); }
+  .k-slider > input::-webkit-slider-runnable-track {
+    block-size: var(--k-slider-track-size); background: var(--_line); border-radius: var(--k-slider-track-radius); box-shadow: var(--k-slider-track-shadow);
+  }
+  .k-slider > input::-moz-range-track {
+    block-size: var(--k-slider-track-size); background: var(--_line); border-radius: var(--k-slider-track-radius); box-shadow: var(--k-slider-track-shadow);
+  }
+  .k-slider > input::-webkit-slider-thumb {
+    -webkit-appearance: none; box-sizing: border-box; inline-size: var(--k-slider-thumb-size); block-size: var(--k-slider-thumb-size);
+    margin-block-start: calc((var(--k-slider-track-size) - var(--k-slider-thumb-size)) / 2);
+    background: var(--k-slider-thumb); border: var(--k-slider-thumb-border); border-radius: var(--k-slider-thumb-radius); box-shadow: var(--k-slider-thumb-shadow);
+  }
+  .k-slider > input::-moz-range-thumb {
+    box-sizing: border-box; inline-size: var(--k-slider-thumb-size); block-size: var(--k-slider-thumb-size);
+    background: var(--k-slider-thumb); border: var(--k-slider-thumb-border); border-radius: var(--k-slider-thumb-radius); box-shadow: var(--k-slider-thumb-shadow);
+  }
+
+  /* 10 text field: input or textarea */
+  .k-field {
+    -webkit-appearance: none; appearance: none; display: block; inline-size: 100%; min-block-size: var(--k-hit); padding: var(--k-field-pad);
+    color: var(--k-field-fg); background: var(--k-field-bg); border: var(--k-field-border); border-radius: var(--k-field-radius);
+    box-shadow: var(--k-field-shadow); font-family: var(--k-text-font); font-size: max(16px, var(--k-control-size));
+  }
+  textarea.k-field { resize: vertical; }
+  .k-field::placeholder { color: var(--k-field-placeholder); opacity: 1; }
+  .k-field[aria-invalid="true"] { border: var(--k-field-invalid-border); }
+
+  /* motion: none of it exists for a person who asked for less */
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.k-button, .k-chip, .k-tab, a.k-card, button.k-card) { transition: scale var(--k-motion-release); }
+    :is(.k-button, .k-chip, .k-tab, a.k-card, button.k-card):active:not(:disabled, [aria-disabled="true"]) { scale: var(--k-press-scale); transition: none; }
+    .k-sheet { translate: 0 100%; transition: translate var(--k-motion-sheet), overlay var(--k-motion-sheet) allow-discrete, display var(--k-motion-sheet) allow-discrete; }
+    .k-sheet[open] { translate: none; }
+    .k-sheet::backdrop { opacity: 0; transition: opacity var(--k-motion-sheet), overlay var(--k-motion-sheet) allow-discrete, display var(--k-motion-sheet) allow-discrete; }
+    .k-sheet[open]::backdrop { opacity: 1; }
+    @starting-style {
+      .k-sheet[open] { translate: 0 100%; }
+      .k-sheet[open]::backdrop { opacity: 0; }
+    }
+  }
+
+  /* high contrast mode drops every ground, so a selected state needs the system's own pair */
+  @media (forced-colors: active) {
+    :is(.k-chip, .k-tab, .k-card):is([aria-checked="true"], [aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"])) {
+      forced-color-adjust: none; color: HighlightText; background: Highlight;
+    }
+  }
+
+  /* last: a display rule above would beat the browser's own rule for hidden */
+  :is([class^="k-"], [class*=" k-"], .k-more > summary)[hidden] { display: none; }
+}

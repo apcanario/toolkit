@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- written by ui/gallery/build.py; do not edit -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Text field: fixture</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../kit.css">
+<link rel="stylesheet" href="../../tokens/base.css">
+<link rel="stylesheet" href="../../tokens/plain.css">
+<link rel="stylesheet" href="../../gallery/gallery.css">
+<script type="module" src="../../kit.js"></script>
+
+</head>
+<body>
+<main>
+<h1>Text field</h1>
+<div class="g-states">
+    <div class="g-state">
+      <p class="g-cap">empty</p>
+      <label class="g-stack"><span>What to park</span><input class="k-field" id="park" placeholder="Call the plumber"></label>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">filled</p>
+      <label class="g-stack"><span>What to park</span><input class="k-field" value="Buy new laces"></label>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">keyboard focus</p>
+      <label class="g-stack"><span>What to park</span><input class="k-field is-focus" value="Buy new laces"></label>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">not valid</p>
+      <label class="g-stack"><span>Day, as a number</span><input class="k-field" id="bad" value="Tuesdy" aria-invalid="true" aria-describedby="bad-why"></label>
+      <p class="g-why" id="bad-why">Write a number from 1 to 31.</p>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">off</p>
+      <label class="g-stack"><span>What to park</span><input class="k-field" value="Buy new laces" disabled></label>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">a textarea</p>
+      <label class="g-stack"><span>Note</span><textarea class="k-field" rows="3">Two lines of words that a person wrote.</textarea></label>
+    </div>
+</div>
+</main>
+</body>
+</html>

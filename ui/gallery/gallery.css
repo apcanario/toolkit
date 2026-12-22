@@ -1,0 +1,32 @@
+/* The gallery's own page: plain layout in the system's colours. Not part of the kit. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; background: var(--ks-bg); background-attachment: fixed; color: var(--ks-fg); font: 16px/1.5 var(--ks-font-text); }
+main { max-width: 1080px; margin: 0 auto; padding: 8px 16px 64px; }
+main.g-wide { max-width: 1400px; }
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2, h3 { font-family: var(--ks-font); font-weight: 500; line-height: 1.2; }
+h1 { font-size: 34px; }
+h2 { font-size: 24px; margin-bottom: 14px; }
+h3 { font-size: 18px; }
+section { padding-top: 40px; }
+.g-nav { display: flex; flex-wrap: wrap; gap: 0 16px; max-width: 1080px; margin: 0 auto; padding: 8px 16px; }
+.g-nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: inherit; text-underline-offset: 4px; }
+.g-nav a[aria-current] { text-decoration: none; }
+.g-head { display: grid; gap: 12px; justify-items: start; padding-top: 16px; }
+.g-head p, .g-about, .g-gaps { max-width: 54ch; }
+.g-about { margin-bottom: 16px; }
+.g-states { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 32px 32px; align-items: start; }
+.g-states > *, .g-systems > * { min-width: 0; }
+.g-state { display: grid; gap: 12px; justify-items: start; align-content: start; }
+.g-state > :not(.k-button) { width: 100%; }
+.g-cap { font-size: 14px; color: var(--ks-muted); }
+.g-stack { display: grid; gap: 12px; }
+.g-list { list-style: none; padding: 0; }
+.g-why { font-size: 14px; }
+.g-gaps { display: grid; gap: 10px; padding-left: 20px; }
+.g-systems { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; align-items: stretch; }
+.g-panel { display: grid; gap: 24px; align-content: start; padding: 20px 16px 28px; background: var(--ks-bg); color: var(--ks-fg); font-family: var(--ks-font-text); }
+/* an open sheet that stands in the page and not over it */
+.g-state > .k-sheet[open]:not(:modal) { position: relative; max-height: none; }
+body:has(> .g-wide) > .g-nav { max-width: 1400px; }

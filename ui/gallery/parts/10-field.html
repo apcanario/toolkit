@@ -1,0 +1,15 @@
+<!-- title: Text field -->
+<!-- about: A class only. An input or a textarea, at least 16 px, so that iOS does not zoom the page. -->
+<!-- state: empty; compare -->
+<label class="g-stack"><span>What to park</span><input class="k-field" id="{p}park" placeholder="Call the plumber"></label>
+<!-- state: filled; compare -->
+<label class="g-stack"><span>What to park</span><input class="k-field" value="Buy new laces"></label>
+<!-- state: keyboard focus -->
+<label class="g-stack"><span>What to park</span><input class="k-field is-focus" value="Buy new laces"></label>
+<!-- state: not valid; compare -->
+<label class="g-stack"><span>Day, as a number</span><input class="k-field" id="{p}bad" value="Tuesdy" aria-invalid="true" aria-describedby="{p}bad-why"></label>
+<p class="g-why" id="{p}bad-why">Write a number from 1 to 31.</p>
+<!-- state: off -->
+<label class="g-stack"><span>What to park</span><input class="k-field" value="Buy new laces" disabled></label>
+<!-- state: a textarea -->
+<label class="g-stack"><span>Note</span><textarea class="k-field" rows="3">Two lines of words that a person wrote.</textarea></label>

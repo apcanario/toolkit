@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- written by ui/gallery/build.py; do not edit -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Card: fixture</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../kit.css">
+<link rel="stylesheet" href="../../tokens/base.css">
+<link rel="stylesheet" href="../../tokens/plain.css">
+<link rel="stylesheet" href="../../gallery/gallery.css">
+<script type="module" src="../../kit.js"></script>
+
+</head>
+<body>
+<main>
+<h1>Card</h1>
+<div class="g-states">
+    <div class="g-state">
+      <p class="g-cap">rest</p>
+      <div class="k-card">Three slots are free on Tuesday.</div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">own accent</p>
+      <div class="k-card k-accent" style="--k-accent:light-dark(#7a3fb5, #cfa8ff)">Sports, 18:30, one hour.</div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">a button, selected</p>
+      <button class="k-card" type="button" aria-pressed="true">Fall asleep, 10 minutes</button>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">a button, keyboard focus</p>
+      <button class="k-card is-focus" type="button">Calm down, 3 minutes</button>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">a button, pressed</p>
+      <button class="k-card is-active" type="button">Calm down, 3 minutes</button>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">a button, off</p>
+      <button class="k-card" type="button" disabled>Calm down, 3 minutes</button>
+    </div>
+</div>
+</main>
+</body>
+</html>

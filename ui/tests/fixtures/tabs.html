@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- written by ui/gallery/build.py; do not edit -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tab bar: fixture</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../kit.css">
+<link rel="stylesheet" href="../../tokens/base.css">
+<link rel="stylesheet" href="../../tokens/plain.css">
+<link rel="stylesheet" href="../../gallery/gallery.css">
+<script type="module" src="../../kit.js"></script>
+
+</head>
+<body>
+<main>
+<h1>Tab bar</h1>
+<div class="g-states">
+    <div class="g-state">
+      <p class="g-cap">with panels</p>
+      <div class="g-stack">
+        <div id="panel-today">Four items for today.</div>
+        <div id="panel-plan">Nothing planned yet.</div>
+        <div id="panel-parked">Two notes wait here.</div>
+        <div class="k-tabs" id="tabs" aria-label="Views">
+          <button class="k-tab" type="button" value="today" aria-controls="panel-today" aria-selected="true">Today</button>
+          <button class="k-tab" type="button" value="plan" aria-controls="panel-plan">Plan</button>
+          <button class="k-tab" type="button" value="parked" aria-controls="panel-parked">Parked</button>
+        </div>
+      </div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">keyboard focus</p>
+      <div class="k-tabs" aria-label="Focus example">
+        <button class="k-tab" type="button">Low</button>
+        <button class="k-tab is-focus" type="button" aria-selected="true">Mid</button>
+        <button class="k-tab" type="button">High</button>
+      </div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">own accent</p>
+      <div class="k-tabs k-accent" style="--k-accent:light-dark(#7a3fb5, #cfa8ff)" aria-label="Accent example">
+        <button class="k-tab" type="button" aria-selected="true">Low</button>
+        <button class="k-tab" type="button">High</button>
+      </div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">one tab off</p>
+      <div class="k-tabs" id="tabs-off" aria-label="Off example">
+        <button class="k-tab" type="button" aria-selected="true">Low</button>
+        <button class="k-tab" type="button" disabled>Mid</button>
+        <button class="k-tab" type="button">High</button>
+      </div>
+    </div>
+</div>
+</main>
+</body>
+</html>
