@@ -9,7 +9,9 @@ The same rules in every repo, in three layers. GitHub is the only layer that an 
 | Session | Start: "you are here" in 12 lines at most, then `docs/NEXT.md` for the agent. Stop: `verify.sh`, 3 tries, then it lets go and says so. Before a compaction: branch, commits, open files and item are kept. Deny rules: force push, edits to the rules, reads of `.env` and key files |
 
 ## Adopt it
-1. Outside the repo: `git clone --depth 1 https://github.com/apcanario/toolkit`. On a branch of the repo: `python3 <toolkit>/guard/install.py <repo>` (Python 3.11+; `--list` and `--check` write nothing). It deletes `.claude/hooks/print-next.sh` and overwrites a workflow named `gate.yml` or `guard.yml`. Commit all that it wrote, also `.agent/guard.lock`. Run it again to update.
+An old repo takes all of this, and the template, the board and the gate file, with one command: `python3 <toolkit>/template/adopt.py <repo>` (`template/README.md`). The steps below are what it does for the guard.
+
+1. Outside the repo: `git clone https://github.com/apcanario/toolkit`. On a branch of the repo: `python3 <toolkit>/guard/install.py <repo>` (Python 3.11+; `--list` and `--check` write nothing). It deletes `.claude/hooks/print-next.sh` and overwrites a workflow named `gate.yml` or `guard.yml`. Commit all that it wrote, also `.agent/guard.lock`. **One run is enough**: `.agent/board.py` is copied also before `backlog/` exists, and is used from the day it does. Run it again only to update, or when `design/tokens.json` is new: a repo with that file also gets `tools/tokens.mjs` (the toolkit's `tokens/check.mjs`), locked like the rest, so that `--check` and `drift/` see a changed copy.
 2. Tests: with `.agent/gate.toml` (`gate/README.md`) the row gate runs. `.agent/gate.py` is its one copy: set `"gate": "python3 .agent/gate.py run --base origin/main"` in `package.json` and delete `tools/gate.py`. A changed file that `gate.toml` does not list runs the tests: add `scripts/guard/**` to `gate.docs`, so that an update of the guard does not. No `gate.toml`: `commands.check` of `.agent/profile.toml` runs when source changed.
 3. `.agent/profile.toml`: `paths.changelog` (default `docs/CHANGELOG.md`) and `paths.next` (`docs/NEXT.md`) are read. Optional: `paths.source = ["src/", "index.html"]` (else each file that is not Markdown and not under `docs/`, `backlog/`, `portfolio/` or a folder of the rules is source), `name`, `phase`.
 4. Run `sh scripts/guard/verify.sh`. Another job `gate` or `guard` fails: add `name: <other>` under the job key (in ram: `aab.yml`). A workflow that you change must have its actions pinned by commit; older workflows are not read until then.
@@ -32,13 +34,14 @@ A repo with the deny rules refuses an agent session that edits the guard files. 
 ## What the check `guard` proves, and what it does not
 - It proves that a change to the rules is visible: red until someone sets the label on that commit.
 - It does not prove that Pedro set the label: an agent has his GitHub identity. An agent can also push a workflow that writes a green check on any commit. The rules stop drift and accidents, not an attacker.
-- An agent can delete a test. The commands in `gate.toml` and `profile.toml` must be the real commands, not `npm run <alias>`: a script alias in `package.json` is not guarded.
+- An agent can delete a test, and a script in `package.json` is not guarded: an agent can change what `npm test` runs. So name the program itself where one program is the check (`node --test tests/`, `npx vitest run`). `gate.py` starts one program and no shell, and refuses `a && b`: a check of two or more programs is `npm test` (the template does this) or `sh -c '<a> && <b>'`. With `npm test`, `package.json` is in `gate.force`, so its change runs every check and shows in the diff. No alias of an alias: `npm test` must not call `npm run <other>` that hides the list.
 - **Open point, not built:** a GitHub environment `guard-change` with Pedro as required reviewer (one tap on the phone, for each run) is the next candidate.
   It depends on whether a cloud session can approve a deployment: nobody has tested that.
 
 ## Limits
 - `guard` also starts on `edited`, so a changed base branch is read again. An edit of the title or the text also drops the label: set it again. No job-level `if`: a skipped required check counts as passed.
 - Hooks and deny rules load only in a session with this one repo. A deny rule does not stop a script that writes a file. The force push rule also stops `--force-with-lease` on the agent's own branch.
+- `.copier-answers.yml` is not source: `copier update` writes it, and the docs check does not ask for a changelog line for it.
 - `verify.sh` compares the files with `.agent/guard.lock`, and one pull request can change both. The proof against the toolkit is `install.py --check`: the input of `drift.py` (step P7).
 - `gitleaks:allow` in a line has no effect; a false alarm goes in `.gitleaksignore`, which is guarded. gitleaks reads commits, not open files.
 - Dependabot (monthly, actions only, no major versions) moves the pins; the file checks ignore that. Its pull request needs the label; its token is read-only, so the label stays after a rebase. `install.py` writes `dependabot.yml` only when the repo has none. Major versions and the tools in `tools.sh` move by hand, in the toolkit.

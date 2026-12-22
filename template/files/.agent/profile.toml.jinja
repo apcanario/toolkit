@@ -16,6 +16,10 @@ backlog = "backlog/"
 changelog = "docs/CHANGELOG.md"
 next = "docs/NEXT.md"
 
+# What drift/ may not call a difference. `tasks.py nightly` (slice 01) deletes this line with the workflow that it adds.
+[on_purpose]
+nightly = "slice 01 adds the nightly run"
+
 [budget]
 full_minutes = 10
 code_lines = 0

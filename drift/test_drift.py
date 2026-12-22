@@ -36,8 +36,10 @@ next = "docs/NEXT.md"
 [budget]
 full_minutes = 10
 code_lines = 0
+[on_purpose]
+nightly = "the row gate runs every check"
 """
-FILTER = "".join(f"      - '{g}'\n" for g in drift.IGNORE.values())
+FILTER = "".join(f"      - '{g}'\n" for globs in drift.IGNORE.values() for g in globs)
 FLOW = f"""name: pages
 on:
   push:
@@ -258,6 +260,72 @@ class PageAndFix(Case):
         drift.fix(self.repo, self.cfg, entry)
         self.assertEqual(self.found(**entry), [])
         self.assertNotIn("**/*.md", (self.repo / ".github/workflows/pages.yml").read_text())
+
+
+class GuardAndTemplateUpdates(Case):
+    """What an update of the guard, of the template or of the board writes must start no deploy."""
+
+    def test_each_new_line_of_the_filter_is_asked_for_and_fix_adds_it(self):
+        lines = ("scripts/guard/**", ".github/workflows/gate.yml", ".github/workflows/guard.yml",
+                 ".github/dependabot.yml", ".copier-answers.yml", "backlog/**")
+        for glob in lines:
+            self.change(".github/workflows/pages.yml", f"      - '{glob}'\n", "")
+        self.assertEqual(self.found(), ["an update of the guard starts a deploy (pages.yml)",
+                                        ".copier-answers.yml starts a deploy (pages.yml)",
+                                        ".github/dependabot.yml starts a deploy (pages.yml)",
+                                        "a file in backlog/ starts a deploy (pages.yml)"])
+        self.assertEqual(drift.fix_deploy(self.repo), ["repaired .github/workflows/pages.yml"])
+        body = (self.repo / ".github/workflows/pages.yml").read_text()
+        for glob in lines:
+            self.assertEqual(body.count(f"'{glob}'"), 1, glob)
+        self.assertEqual(self.found(), [])
+
+    def test_fix_adds_only_the_line_of_the_guard_that_is_missing_and_only_the_keys_asked_for(self):
+        self.change(".github/workflows/pages.yml", "      - '.github/workflows/guard.yml'\n", "")
+        self.change(".github/workflows/pages.yml", "      - '**/*.md'\n", "")
+        drift.fix_deploy(self.repo, keys=("guard", "answers", "dependabot", "backlog"))
+        body = (self.repo / ".github/workflows/pages.yml").read_text()
+        self.assertEqual(body.count("scripts/guard/**"), 1)
+        self.assertEqual(body.count(".github/workflows/guard.yml"), 1)
+        self.assertNotIn("**/*.md", body)
+
+    def test_the_token_check_is_compared_when_the_repo_has_a_token_file(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            install.install(self.repo)
+        self.put("design/tokens.json", "{}\n")
+        self.assertEqual(self.found(), ["guard files missing: tokens.mjs"])
+        with contextlib.redirect_stdout(io.StringIO()):
+            install.install(self.repo)
+        self.assertEqual(self.found(), [])
+        self.put("tools/tokens.mjs", "// own\n")
+        self.assertEqual(self.found(), ["guard files changed: tokens.mjs"])
+
+
+class Nightly(Case):
+    def setUp(self):
+        super().setUp()
+        with contextlib.redirect_stdout(io.StringIO()):
+            install.install(self.repo)
+
+    def test_a_repo_with_the_guard_and_no_nightly_run_is_named(self):
+        self.change(".agent/profile.toml", '[on_purpose]\nnightly = "the row gate runs every check"\n', "")
+        self.assertRegex(self.found()[0], r"^no full-nightly\.yml: add it .* `\[on_purpose\]` `nightly = ")
+
+    def test_the_repo_can_say_that_it_is_on_purpose(self):
+        row = self.row()
+        self.assertEqual(row["found"], [])
+        self.assertEqual(row["purpose"], ["no full-nightly.yml. On purpose, says the repo's profile: the row gate runs every check"])
+
+    def test_the_repo_cannot_call_its_guard_intended(self):
+        self.put(".agent/profile.toml", PROFILE + 'guard = "we like ours"\nrouter = "ours"\n')
+        self.put("scripts/guard/verify.sh", "exit 0\n")
+        self.change("AGENTS.md", "fresh", "old")
+        self.assertEqual([f[0] for f in self.row()["found"]], ["guard", "router"])
+
+    def test_with_the_workflow_there_is_nothing_to_say(self):
+        self.put(".github/workflows/full-nightly.yml", "name: full\non:\n  schedule:\n    - cron: '0 3 * * *'\njobs: {}\n")
+        row = self.row()
+        self.assertEqual((row["found"], row["purpose"]), ([], []))
 
 
 if __name__ == "__main__":

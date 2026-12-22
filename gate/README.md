@@ -11,6 +11,10 @@ Lean test gate: from the files changed since a base ref, run only what they can 
    **A changed file in none of these lists** (kind `unlisted`) runs `unit.full` and the parts in `smoke.default`; with no
    default, every part. The gate prints a note that names the file. List it: in `gate.docs` when it needs no test.
    A file listed only in `gate.shared` starts no step: it changes each fingerprint, the plan is `nothing` and the gate prints a note that names it.
+   **A command is one program.** `gate.py` starts it with no shell, so `a && b` would run `a` alone, with the rest as
+   its arguments, and pass. The config is refused when `unit.typecheck|related|full` or `smoke.build|command` holds
+   `&&`, `||`, `|`, `;`, `<` or `>` outside quotes; the message names the key. Two programs: one script of the repo
+   (`npm test`), or `sh -c 'a && b'`.
 3. Add `.gate/` to `.gitignore`. The smoke script reads the part from `smoke.parts_env`.
    **The tier rule, the same in every repo:** the gate runs every step with `GATE_TIER=small` (row gate) or
    `GATE_TIER=full` (full run). A test or smoke check that loops over seeds or cases uses its small count when

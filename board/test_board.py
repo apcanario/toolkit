@@ -535,5 +535,42 @@ class Sweep(Base):
         self.assertEqual(self.next_md(), "free text\n")
 
 
+class WaitsForAnotherRepo(Base):
+    def test_an_item_can_wait_for_another_repo_without_pedro(self):
+        code, out = run("--repo", self.repo, "add", "Drop the duplicate icons", "--size", "S", "--done-when", "the kit draws them",
+                        "--waits-for", "toolkit: the media kit draws from code")
+        self.assertEqual(code, 0, out)
+        item = self.items()[0]
+        self.assertEqual((item["state"], item["waits_for"]), ("waiting", "toolkit: the media kit draws from code"))
+        self.assertIn("waits_for: toolkit: the media kit draws from code", item["path"].read_text())
+        self.assertEqual(board.check(self.repo, self.items(), NOW), [])
+        self.assertIsNone(board.next_item(self.items(), NOW))
+        self.assertIsNone(board.next_item(self.items(), NOW, agent=True))
+        self.assertIn("waits for toolkit: the media kit draws from code", run("--repo", self.repo, "next", "--agent")[1])
+        self.assertIn("(S · waits for toolkit: the media kit draws from code)", board.view_text(self.repo, self.items()))
+        code, out = run("--repo", self.repo, "claim", "1")
+        self.assertEqual(code, 1)
+        self.assertIn("waits for toolkit", out)
+
+    def test_waiting_with_nothing_to_show_it_still_fails(self):
+        self.add("nobody sees me", state="waiting")
+        self.assertIn("no needs_pedro, no due and no waits_for", " ".join(board.check(self.repo, self.items(), NOW)))
+
+    def test_the_form_and_the_state_are_checked(self):
+        self.add("no repo named", state="waiting", waits_for="the media kit")
+        self.add("ready and waiting", state="ready", waits_for="toolkit: the media kit")
+        errors = " ".join(board.check(self.repo, self.items(), NOW))
+        self.assertIn("waits_for must be '<repo>: <what must be there>'", errors)
+        self.assertIn("ready with waits_for", errors)
+        self.assertEqual(run("--repo", self.repo, "add", "x", "--state", "ready", "--size", "S", "--done-when", "y",
+                             "--waits-for", "toolkit: z")[0], 1)
+
+    def test_a_file_without_the_field_is_written_without_it_and_the_sweep_shows_one_with_it(self):
+        plain = self.add("plain")
+        self.assertNotIn("waits_for", plain["path"].read_text())
+        self.add("waits", state="waiting", waits_for="toolkit: step F9")
+        self.assertIn("Waits for toolkit: step F9: waits (`02-waits`).", board.section("demo", self.items(), NOW))
+
+
 if __name__ == "__main__":
     unittest.main()

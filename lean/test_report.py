@@ -130,5 +130,24 @@ class Rules(unittest.TestCase):
         self.assertEqual(report.up5(100), 105)
 
 
+class Copies(unittest.TestCase):
+    def test_the_files_of_the_guard_lock_are_not_counted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = fixture(tmp, "ts")
+            os.makedirs(os.path.join(repo, ".agent"))
+            os.makedirs(os.path.join(repo, "tools"))
+            for name in (".agent/gate.py", ".agent/board.py", "tools/tokens.mjs", "tools/own.mjs"):
+                with open(os.path.join(repo, name), "w") as fh:
+                    fh.write("x = 1\n")
+            self.assertIn("tools/tokens.mjs", report.list_files(repo))           # no lock: nothing says it is a copy
+            with open(os.path.join(repo, ".agent", "guard.lock"), "w") as fh:
+                fh.write('{"toolkit": "0", "files": {".agent/gate.py": "a", ".agent/board.py": "b", "tools/tokens.mjs": "c"}}')
+            files = report.list_files(repo)
+            for name in (".agent/gate.py", ".agent/board.py", "tools/tokens.mjs"):
+                self.assertNotIn(name, files)
+            self.assertIn("tools/own.mjs", files)
+            self.assertIn("src/used.js", files)
+
+
 if __name__ == "__main__":
     unittest.main()

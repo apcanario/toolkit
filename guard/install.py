@@ -2,6 +2,8 @@
 """Copy the guard into a repo, or say whether a repo has it unchanged. Standard library, Python 3.11+.
 
     install.py <repo>            copy the files, merge .claude/settings.json, write .agent/guard.lock
+                                 one run is enough: it does not depend on backlog/; run it again only when
+                                 design/tokens.json is new (then it adds tools/tokens.mjs) or to update
     install.py <repo> --check    change nothing; exit 1 when a file is missing or not this version
     install.py --list            the files that a repo gets
 """
@@ -19,7 +21,9 @@ FILES = {p.relative_to(HERE / "files").as_posix(): p for p in sorted((HERE / "fi
          if p.is_file() and "__pycache__" not in p.parts}
 SEEDS = {".github/dependabot.yml": FILES.pop(".github/dependabot.yml")}     # written only when the repo has none
 FILES[".agent/gate.py"] = ROOT / "gate" / "gate.py"
-BOARD = {".agent/board.py": ROOT / "board" / "board.py"}                    # only when the repo has backlog/
+FILES[".agent/board.py"] = ROOT / "board" / "board.py"                      # used when the repo has backlog/
+TOKENS = {"tools/tokens.mjs": ROOT / "tokens" / "check.mjs"}                # only when the repo has the token file
+TOKEN_FILE = "design/tokens.json"
 SETTINGS = ".claude/settings.json"                                         # merged: a repo has its own keys
 OLD_HOOK = "print-next.sh"
 
@@ -30,7 +34,7 @@ spec.loader.exec_module(guard)
 
 
 def wanted(repo):
-    return {**FILES, **(BOARD if (repo / "backlog").is_dir() else {})}
+    return {**FILES, **(TOKENS if (repo / TOKEN_FILE).is_file() else {})}
 
 
 def version():
@@ -114,7 +118,7 @@ def main(argv=None):
     p.add_argument("--list", action="store_true")
     a = p.parse_args(argv)
     if a.list:
-        print("\n".join([*FILES, *(f"{n}  (when the repo has backlog/)" for n in BOARD),
+        print("\n".join([*FILES, *(f"{n}  (when the repo has {TOKEN_FILE})" for n in TOKENS),
                          *(f"{n}  (when the repo has none)" for n in SEEDS),
                          f"{SETTINGS}  (merged)", f"{guard.LOCK}  (written)"]))
         return 0

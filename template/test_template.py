@@ -52,6 +52,55 @@ class Files(unittest.TestCase):
             tasks.note(repo)
             self.assertIn("updated to 6957313.", (repo / "docs" / "CHANGELOG.md").read_text(encoding="utf-8"))
 
+    def test_a_product_file_at_the_root_is_named_from_the_root(self):
+        """`README.md` with no slash also matches design/README.md: an update would never bring it."""
+        text = (ROOT / "copier.yml").read_text(encoding="utf-8")
+        skip = re.findall(r"(?m)^  - (\S+)$", text.split("_skip_if_exists:", 1)[1].split("\n\n", 1)[0])
+        self.assertIn("/README.md", skip)
+        for pattern in skip:
+            self.assertTrue(pattern.startswith("/") or "/" in pattern, pattern)
+
+    def test_a_change_of_the_token_file_alone_runs_the_checks(self):
+        gate = load("gate", ROOT / "gate" / "gate.py")
+        cfg = gate.load_config(str(FILES / ".agent" / "gate.toml"))
+        self.assertEqual(gate.make_plan(cfg, ["design/tokens.json"])["kind"], "force")
+        for docs in (["design/README.md"], ["design/look.toml"], ["design/DESIGN.md", "backlog/03-design.md"]):
+            self.assertEqual(gate.make_plan(cfg, docs)["kind"], "nothing", docs)
+
+    def test_an_old_changelog_gets_a_dated_entry_before_its_first_one(self):
+        tasks = load("tasks", ROOT / "template" / "tasks.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = pathlib.Path(tmp)
+            (repo / "docs").mkdir()
+            (repo / "docs" / "CHANGELOG.md").write_text("# Changelog\n\nNewest first.\n\n## 2026-12-01 · old\n\nText.\n", encoding="utf-8")
+            (repo / ".copier-answers.yml").write_text("_commit: abc1234\n", encoding="utf-8")
+            tasks.note(repo)
+            tasks.note(repo)
+            text = (repo / "docs" / "CHANGELOG.md").read_text(encoding="utf-8")
+            self.assertEqual(text.count("- Project template updated to abc1234."), 1)
+            self.assertRegex(text, r"Newest first\.\n\n## \d{4}-\d\d-\d\d · project template updated\n\n- Project template updated to abc1234\.\n\n## 2026-12-01 · old")
+
+    def test_the_nightly_run_takes_its_reason_out_of_the_profile(self):
+        tasks = load("tasks", ROOT / "template" / "tasks.py")
+        text = (FILES / ".agent" / "profile.toml.jinja").read_text(encoding="utf-8")
+        self.assertIn('[on_purpose]\nnightly = "slice 01 adds the nightly run"', text)
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = pathlib.Path(tmp)
+            (repo / ".github/workflows").mkdir(parents=True)
+            (repo / ".agent").mkdir()
+            (repo / ".agent" / "profile.toml").write_text(text, encoding="utf-8")
+            (repo / "package.json").write_text('{"devDependencies": {"toolkit": "github:o/toolkit#v9.9.9"}}')
+            old = os.getcwd()
+            os.chdir(repo)
+            try:
+                self.assertEqual(tasks.main(["nightly"]), 0)
+            finally:
+                os.chdir(old)
+            new = (repo / ".agent" / "profile.toml").read_text(encoding="utf-8")
+            self.assertNotIn("on_purpose", new)
+            self.assertIn("[budget]", new)
+            self.assertTrue((repo / ".github/workflows/full-nightly.yml").is_file())
+
     def test_the_first_items_give_a_board_that_passes(self):
         import datetime
         board = load("board", ROOT / "board" / "board.py")
@@ -150,6 +199,7 @@ class Product(unittest.TestCase):
         files = self.template / "template" / "files"
         self.change(files, "AGENTS.md.jinja", 'No "done" without', 'PLANTED: no "done" without')
         self.change(files, "www/index.html.jinja", "This is the first page.", "PLANTED PAGE.")
+        self.change(files, "design/README.md", "The design stage works here.", "PLANTED DESIGN.")
         self.commit_template("planted")
         self.sh(self.repo, "python3", "-m", "copier", "update", "--trust", "--defaults", "--quiet", "--vcs-ref", "HEAD")
         head = self.sh(self.template, "git", "rev-parse", "--short", "HEAD").strip()
@@ -158,6 +208,8 @@ class Product(unittest.TestCase):
         self.assertIn("- OUR RULE.", self.read("AGENTS.md"))
         self.assertIn("OUR TEXT.", self.read("www/index.html"))
         self.assertNotIn("PLANTED PAGE", self.read("www/index.html"))
+        self.assertIn("PLANTED DESIGN.", self.read("design/README.md"))      # a template file, not the product's README
+        self.assertNotIn("PLANTED", self.read("README.md"))
         self.assertFalse((self.repo / "backlog" / "04-slice-1.md").exists())
         self.assertIn(f"Project template updated to {head}", self.read("docs/CHANGELOG.md"))
         self.assertIn("node_modules/preact", self.read("package-lock.json"))
@@ -192,6 +244,17 @@ class Product(unittest.TestCase):
             self.assertFalse((old / name).exists(), name)
         for name in (".copier-answers.yml", "scripts/guard/verify.sh", "marketing/product.md", "design/README.md"):
             self.assertTrue((old / name).is_file(), name)
+
+    def test_4_an_update_of_an_old_repo_passes_its_own_gate(self):
+        old = self.top / "old"
+        self.sh(old, "git", "add", "-A")
+        self.sh(old, "git", "commit", "-q", "-m", "adopted")
+        self.change(self.template / "template" / "files", "design/README.md", "This file is from the template.", "PLANTED AGAIN.")
+        self.commit_template("for the old repo")
+        self.sh(old, "python3", "-m", "copier", "update", "--trust", "--defaults", "--quiet", "--vcs-ref", "HEAD")
+        self.assertIn("PLANTED AGAIN.", (old / "design/README.md").read_text(encoding="utf-8"))
+        self.assertEqual((old / "docs/CHANGELOG.md").read_text(encoding="utf-8").count("Project template updated to"), 1)
+        self.assertIn("docs: OK", self.sh(old, "sh", "scripts/guard/docs-check.sh", "--base", "HEAD"))
 
 
 if __name__ == "__main__":

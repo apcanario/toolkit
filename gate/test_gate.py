@@ -336,5 +336,42 @@ class RunTest(unittest.TestCase):
         self.assertIn(("SMOKE", "logo"), self.calls)
 
 
+class OneProgramTest(unittest.TestCase):
+    """A step is one program, started with no shell: `a && b` would run `a` alone and pass."""
+
+    def load(self, line):
+        repo = FixtureRepo(CONFIG.replace('full = "FULL"', line))
+        self.addCleanup(repo.close)
+        return gate.load_config(os.path.join(repo.path, ".agent", "gate.toml"))
+
+    def test_a_shell_operator_is_refused_with_its_key_and_its_word(self):
+        for cmd, word in (("node a.mjs && node b.mjs", "&&"), ("a || b", "||"), ("a | b", "|"), ("a; b", ";"),
+                          ("a&&b", "&&"), ("a > out.txt", ">")):
+            with self.assertRaises(SystemExit) as stop:
+                self.load(f'full = "{cmd}"')
+            self.assertIn(f"unit.full has `{word}`", str(stop.exception))
+            self.assertIn("one program", str(stop.exception))
+
+    def test_a_quoted_operator_is_an_argument(self):
+        for cmd in ("node -e 'a && b'", "sh -c 'a; b'", "npx vitest run --exclude 'x|y'", "npm test"):
+            self.assertEqual(self.load(f'full = "{cmd}"')["unit"]["full"], cmd)
+
+    def test_without_the_refusal_the_chain_passes_and_the_second_program_never_starts(self):
+        py = sys.executable.replace("\\", "/")
+        chain = f"{py} -c pass && {py} -c 'raise SystemExit(1)'"      # a shell would fail here
+        repo = FixtureRepo()
+        self.addCleanup(repo.close)
+        self.assertEqual(gate.execute(repo.path, chain, {}, 30)[0], "pass")
+        with self.assertRaises(SystemExit):
+            self.load(f'full = "{chain}"')
+
+    def test_each_command_key_is_read(self):
+        for key in ('typecheck = "TYPECHECK"', 'related = "RELATED --run"', 'build = "BUILD"', 'command = "SMOKE"'):
+            repo = FixtureRepo(CONFIG.replace(key, key[:-1] + ' && x"'))
+            self.addCleanup(repo.close)
+            with self.assertRaises(SystemExit):
+                gate.load_config(os.path.join(repo.path, ".agent", "gate.toml"))
+
+
 if __name__ == "__main__":
     unittest.main()
