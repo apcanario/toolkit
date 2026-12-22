@@ -7,7 +7,7 @@ Lean test gate: from the files changed since a base ref, run only what they can 
    `gate.force` (full unit suite and every part: package.json, vite/vitest config, test helpers), `gate.source`
    (files given to `vitest related`), `gate.shared` (hashed into every part), `unit.typecheck|related|full|slow`,
    `unit.map` (a file a test reads by path -> that test), `smoke.build|command|parts_env|parts|default|default_for|map`
-   (changed-file glob -> parts), `smoke.full_only` (parts that only the full run has), `seed.small` (env of the small seed tier), `quarantine.parts|tests`.
+   (changed-file glob -> parts), `smoke.full_only` (parts that only the full run has; not every part, unless there is a `unit.full`), `seed.small` (env of the small seed tier), `quarantine.parts|tests`.
    **A changed file in none of these lists** (kind `unlisted`) runs `unit.full` and the parts in `smoke.default`; with no
    default, every part. The gate prints a note that names the file. List it: in `gate.docs` when it needs no test.
    A file listed only in `gate.shared` starts no step: it changes each fingerprint, the plan is `nothing` and the gate prints a note that names it.

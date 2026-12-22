@@ -296,6 +296,11 @@ class RefusedOrRun(unittest.TestCase):
         self.assertIn("app", gate.make_plan(cfg, [], full=True)["parts"])
         with self.assertRaises(SystemExit):
             self.load(('default = ["core"]', 'full_only = ["nope"]'))
+        every = ('default = ["core"]', 'full_only = ["core", "logo", "app", "flaky"]')
+        self.load(every)                                       # unit.full is left
+        with self.assertRaises(SystemExit) as stop:
+            self.load(every, ('full = "FULL"\n', ""))
+        self.assertIn("smoke.full_only names every part and there is no unit.full", str(stop.exception))
 
 
 class DataFolders(unittest.TestCase):

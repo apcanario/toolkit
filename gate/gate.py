@@ -159,6 +159,9 @@ def load_config(path: str) -> dict:
         raise SystemExit("gate.toml: unit.map has no effect without unit.related: the tests that it names would not run. "
                          "Set unit.related to the command that takes test files (`npx vitest related --run`, "
                          "`python3 -m unittest`), or name a part for these files in smoke.map")
+    if smoke["parts"] and set(smoke["parts"]) <= set(smoke["full_only"]) and not cfg["unit"].get("full"):
+        raise SystemExit("gate.toml: smoke.full_only names every part and there is no unit.full, so the row gate would run "
+                         "nothing. Set unit.full, or take a part out of smoke.full_only")
     can_exclude(cfg)
     return cfg
 

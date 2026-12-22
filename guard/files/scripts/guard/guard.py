@@ -148,12 +148,24 @@ def missing_packages(prof):
     return " && ".join(out)
 
 
+def lacks_package(out):
+    """Does the output of a failed test say that a package or its program is not there? A missing file of the repo does not count."""
+    own = {part.removesuffix(".py") for f in git("ls-files", "-z").split("\0") for part in f.split("/")}
+    for name in re.findall(r"Cannot find (?:module|package) ['\"]([^'\"]+)['\"]", out):
+        if "node_modules" in name or not re.match(r"[./\\]|[A-Za-z]:[/\\]|file:", name):
+            return True
+    if any(name.split(".")[0] not in own for name in re.findall(r"No module named ['\"]?([\w.]+)", out)):
+        return True
+    return bool(re.search(r"(?m)command not found|^(?:/bin/)?(?:sh|dash|bash): (?:line )?(?:\d+: )?[\w@./-]+: not found"
+                          r"|is not recognized as an internal or external command", out))
+
+
 # ---------- the checks: each returns a list of failures ----------
 
 def source(files, prof):
     data = data_folders(prof)
-    ours = json.loads(read(LOCK) or "{}").get("files", {})        # an update of the guard is no change of the product
-    files = [f for f in files if not in_data(f, data) and f not in ours]
+    ours = "tools/tokens.mjs" if "tools/tokens.mjs" in json.loads(read(LOCK) or "{}").get("files", {}) else None    # the toolkit's
+    files = [f for f in files if not in_data(f, data) and f != ours]
     roots = prof.get("paths", {}).get("source")       # optional: folders or files, as ["src/", "index.html"]
     if roots:
         return [f for f in files if any(f == r or f.startswith(r.rstrip("/") + "/") for r in roots)]
@@ -267,9 +279,9 @@ def verify(base, ci, skipped=None):
         finally:
             path.unlink(missing_ok=True)
 
-    def tests_failed(why):
-        """A failure is a failure on GitHub. Here, with packages missing, it proves nothing: say so and let go."""
-        want = "" if ci else missing_packages(prof)
+    def tests_failed(why, out):
+        """A failure is a failure. Only here, when its output names a package that is missing, it proves nothing: let go."""
+        want = missing_packages(prof) if not ci and lacks_package(out) else ""
         if not want:
             return [why]
         notes.append(f"{MISSING}: run `{want}`, then verify.sh again. The tests failed without them, so NOTHING is proved")
@@ -292,7 +304,7 @@ def verify(base, ci, skipped=None):
         lines = (ran if mark else out).strip().splitlines()[-25:]
         bad = re.findall(r'"name": "([^"]+)",\s*"result": "(?:fail|timeout)"', report)
         why = f"failed: {', '.join(bad) or 'see below'}\n" + "\n".join(lines)
-        return tests_failed(why) if mark else [why]          # no report: gate.py refused its config, no test ran
+        return tests_failed(why, ran) if mark else [why]          # no report: gate.py refused its config, no test ran
 
     def plain():
         left = None if ci else max(5, LIMIT - (time.time() - start))
@@ -304,7 +316,7 @@ def verify(base, ci, skipped=None):
         if ci:
             print(out, flush=True)
         return [] if proc.returncode == 0 else \
-            tests_failed(f"exit {proc.returncode}\n" + "\n".join(out.strip().splitlines()[-25:]))
+            tests_failed(f"exit {proc.returncode}\n" + "\n".join(out.strip().splitlines()[-25:]), out)
 
     check = prof.get("commands", {}).get("check")
     step("docs", lambda: docs_check(files, prof))

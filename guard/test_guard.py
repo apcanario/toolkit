@@ -314,6 +314,8 @@ class Packages(Repo):
         self.put("package-lock.json", self.LOCK)
         self.put("requirements.txt", "no-such-package-of-the-guard==1\n")
         self.put("src/app.txt", "broken\n")
+        gone = "import sys\nprint(\"Error: Cannot find package 'x' imported from /a/b.mjs\")\nsys.exit('broken' in open('src/app.txt').read())\n"
+        self.put("check.py", gone)
         self.records()
         want = "npm ci && pip install -r requirements.txt"
         code, out = self.sh("verify.sh")
@@ -331,9 +333,39 @@ class Packages(Repo):
         self.assertIn("unit.map has no effect", self.sh("verify.sh")[1])
         self.assertEqual(self.sh("verify.sh")[0], 1)
         self.put(".agent/gate.toml", GATE)
+        self.put("check.py", "assert 1 == 2\n")                       # a real failure stays one, packages or not
+        code, out = self.sh("verify.sh")
+        self.assertEqual(code, 1)
+        self.assertIn("FAIL gate: failed: unit", out)
+        self.assertNotIn("not run here: the tests", out)
         (self.repo / "node_modules").mkdir()                          # with the packages, a failure is a failure
         self.put("requirements.txt", "")
         self.assertIn("FAIL gate: failed: unit", self.sh("verify.sh")[1])
+
+
+    def test_what_counts_as_a_missing_package(self):
+        cwd = os.getcwd()
+        self.addCleanup(os.chdir, cwd)
+        os.chdir(self.repo)
+        for line in ("Error: Cannot find module 'playwright'", "Cannot find package '@scope/x' imported from /a/b.mjs", "sh: 1: vitest: not found",
+                     "Error: Cannot find module '/r/node_modules/vitest/vitest.mjs'", "ModuleNotFoundError: No module named 'markdown'",
+                     "bash: line 1: tsc: command not found", "'vite' is not recognized as an internal or external command,"):
+            self.assertTrue(guard.lacks_package("x\n" + line), line)
+        for line in ("Error: Cannot find module './own.js'", "Cannot find module '/r/src/own.mjs' imported from /r/t.mjs", "Cannot find module 'C:\\\\r\\\\own.js'",
+                     "No module named 'check'", "AssertionError: 1 != 2", "page: not found"):
+            self.assertFalse(guard.lacks_package("x\n" + line), line)
+
+    def test_only_the_token_check_of_the_lock_needs_no_changelog(self):
+        self.put(".agent/profile.toml", '[paths]\nsource = ["scripts/", "tools/"]\n')
+        self.put("design/tokens.json", "{}\n")
+        self.put("tokens.css", "")
+        self.commit("source")
+        self.git("branch", "-f", "main")
+        with mock.patch("builtins.print"):
+            install.install(self.repo)
+        self.assertEqual(self.sh("docs-check.sh")[0], 0)               # tools/tokens.mjs is new, and is the toolkit's
+        self.put("scripts/guard/verify.sh", "x\n")
+        self.assertEqual(self.sh("docs-check.sh")[0], 1)
 
 
 @unittest.skipIf(os.name == "nt", "the fake programs are sh scripts")
@@ -850,11 +882,101 @@ exit 0"""), **who, "GUARD_URL": str(self.top / "bare")}
         self.assertEqual(code, 1)
         self.assertIn("red: FAILED. verify.sh, nothing was pushed: FAIL files:", out)
         self.assertEqual(self.refs("red"), ["refs/heads/main"])
+        gate = '[gate]\ndocs = []\nforce = [".agent/**"]\n[unit]\nfull = "python3 check.py"\n'
+        check = "print('one line first')\nraise ValueError('chats/invented person.txt')\n"
+        self.repo("reason", **{".agent/gate.toml": gate, "check.py": check})
+        out = self.run_it("reason")[1]
+        self.assertIn("FAIL gate: failed: unit | ValueError: chats/invented", out)
+        self.repo("private", **{".agent/gate.toml": gate, "check.py": check, ".agent/profile.toml": '[paths]\ndata = ["chats/"]\n'})
+        out = self.run_it("private")[1]
+        self.assertIn("private: FAILED. verify.sh, nothing was pushed: FAIL gate: failed: unit (the reason is not shown: paths.data)", out)
+        self.assertNotIn("invented", out)
+
+    def test_a_python_with_another_name_is_enough(self):
+        self.repo("behind", **{".agent/gate.toml": '[gate]\ndocs = []\nforce = [".agent/**"]\n[unit]\nfull = "python3 check.py"\n',
+                               "check.py": "print('ran')\n"})
+        few = self.top / "few"                                # every program that the run needs, and python3 is a dead alias
+        few.mkdir()
+        for name in ("sh", "git", "awk", "sed", "grep", "tr", "cut", "tail", "head", "sort", "mktemp", "rm", "mkdir", "chmod", "cat", "dirname", "basename"):
+            (few / name).symlink_to(shutil.which(name, path="/usr/bin:/bin") or shutil.which(name))
+        (few / "py").write_text(f'#!/bin/sh\nexec "{sys.executable}" "$@"\n')
+        (few / "python3").write_text("#!/bin/sh\nexit 49\n")
+        shutil.copy(self.top / "gh", few / "gh")
+        for name in ("py", "python3"):
+            (few / name).chmod(0o755)
+        self.env["PATH"] = str(few)
+        code, out = self.run_it("behind")
+        self.assertEqual(code, 0, out)
+        self.assertIn("behind: DONE.", out)
+        self.assertNotIn("the tests", out)
+
+    def test_a_tag_at_another_commit_stops_and_an_annotated_one_is_peeled(self):
+        bare = self.top / "bare/toolkit.git"
+        self.sh("git", "tag", "-a", "-m", "x", self.tag, "main", cwd=bare)
+        self.assertIn(f"toolkit: ALREADY. The tag {self.tag} is there.", self.run_it("nope")[1])
+        (self.toolkit / "more.txt").write_text("x")
+        self.sh("git", "add", "-A", cwd=self.toolkit)
+        self.sh("git", "commit", "-q", "-m", "later", cwd=self.toolkit)
+        self.sh("git", "push", "-q", "origin", "main", cwd=self.toolkit)
+        code, out = self.run_it("nope")
+        self.assertEqual((code, len(out.splitlines())), (1, 1))
+        self.assertIn(f"toolkit: STOP. The tag {self.tag} is at ", out)
+        self.assertIn(f"toolkit: NOTE. main is not at the tag {self.tag}.", self.run_it("--rules", "secret-one")[1])
+
+    def test_no_network_is_not_a_missing_login(self):
+        for said, words in (("error connecting to api.github.com", "GitHub does not answer (no network?): error connecting"),
+                            ("To get started with GitHub CLI, please run:  gh auth login", "gh is not logged in"),
+                            ("gh: Bad credentials (HTTP 401)", "gh is not logged in")):
+            self.gh(f'echo "{said}" >&2; exit 1')
+            code, out = self.run_it("behind")
+            self.assertEqual(code, 2)
+            self.assertIn(words, out)
+
+    def test_line_ends_of_git_for_windows_make_no_noise(self):
+        config = self.top / "gitconfig"
+        config.write_text("[core]\n\tautocrlf = true\n\tsafecrlf = warn\n")
+        self.repo("behind", **{"notes.txt": "one\r\ntwo\r\n"})
+        self.env["GIT_CONFIG_GLOBAL"] = str(config)
+        code, out = self.run_it("behind")
+        self.assertIn("behind: DONE.", out)
+        self.assertEqual(self.sh("git", "diff", "--name-only", "main", f"guard/{self.tag}", cwd=self.top / "bare/behind.git").split(),
+                         [".agent/guard.lock", "scripts/guard/docs-check.sh"])
+
+    def test_an_old_branch_is_made_again_without_force_only_when_no_pull_request_is_open(self):
+        self.repo("behind")
+        bare, branch = self.top / "bare/behind.git", f"guard/{self.tag}"
+        old = self.sh("git", "commit-tree", "main^{tree}", "-p", "main", "-m", "an earlier run", cwd=bare)
+        self.sh("git", "update-ref", f"refs/heads/{branch}", old, cwd=bare)
+        (self.top / "open").write_text("")
+        code, out = self.run_it("behind")
+        self.assertEqual(code, 1)
+        self.assertIn("has other guard files than this toolkit. Close it, then run this again.", out)
+        self.assertEqual(self.sh("git", "rev-parse", branch, cwd=bare), old)
+        (self.top / "open").unlink()
+        self.sh("git", "config", "receive.denyNonFastForwards", "true", cwd=bare)
+        code, out = self.run_it("behind")
+        self.assertIn("behind: DONE.", out)
+        self.assertEqual(self.sh("git", "rev-list", "--parents", "-1", branch, cwd=bare).split()[1:],
+                         [old, self.sh("git", "rev-parse", "main", cwd=bare)])
+        self.assertIn("scripts/guard/docs-check.sh", self.sh("git", "diff", "--name-only", "main", branch, cwd=bare))
+
+    def test_the_paste_of_the_readme_works_from_any_folder(self):
+        self.repo("behind")
+        line = next(l for l in (HERE / "README.md").read_text(encoding="utf-8").splitlines() if l.startswith("d=~/toolkit-guard"))
+        line = line.replace("https://github.com/apcanario/toolkit", str(self.top / "bare/toolkit.git")).replace("<repo> <repo> ...", "--dry-run behind")
+        home = self.top / "a home"
+        home.mkdir()
+        for _ in range(2):                                    # no clone yet, then a clone that is there
+            got = subprocess.run(["bash", "-c", line], cwd=home, env={**self.env, "HOME": str(home)}, capture_output=True, text=True)
+            self.assertEqual((got.returncode, got.stderr), (0, ""), got.stdout)
+            self.assertIn("behind: DRY RUN.", got.stdout)
+            self.assertNotIn("STOP", got.stdout)
 
     def test_rules_skip_a_private_repo_and_one_whose_workflow_pushes(self):
         flow = "on: push\njobs:\n  site:\n    steps:\n      - run: |\n          if git pull && git push --quiet origin HEAD:main; then exit 0; fi\n"
         self.repo("snapshots", **{".github/workflows/site.yml": flow})
-        self.repo("plain", **{".github/workflows/site.yml": "on: push\n# git push is not used\njobs: {}\n"})
+        self.repo("late")
+        self.repo("plain", old=False, **{".github/workflows/site.yml": "on: push\n# git push is not used\njobs: {}\n"})
         script = self.toolkit / "guard/ruleset.sh"
         script.write_text('echo "ruleset $*"\n')
         self.sh("git", "commit", "-qam", "fake", cwd=self.toolkit)
@@ -865,6 +987,9 @@ exit 0"""), **who, "GUARD_URL": str(self.top / "bare")}
             "secret-one: SKIPPED. It is private: rulesets need a paid plan.",
             "snapshots: SKIPPED. Its workflow site.yml pushes to the repo, and the ruleset would stop a push to main.",
             "ruleset --apply plain"])
+        code, out = self.run_it("--rules", "late")
+        self.assertEqual((code, out.splitlines()[1:]), (1, [
+            f"late: REFUSED. main does not have the guard of toolkit {self.tag}. Merge the guard pull request first."]))
         self.assertIn("ruleset plain", self.run_it("--dry-run", "--rules", "plain")[1])
 
 

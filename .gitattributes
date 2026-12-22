@@ -1,0 +1,2 @@
+# Git for Windows writes CRLF by default, and sh cannot read a script with it.
+*.sh text eol=lf

@@ -25,25 +25,26 @@ An old repo takes all of this, and the template, the board and the gate file, wi
    A pull request that was open before needs one push, else `gate` never reports on it. The ruleset stops every direct push to `main`, also from a workflow: a workflow that commits to `main` must use a pull request.
 
 ## Who updates the guard in a repo
-A repo with the deny rules refuses an agent session that edits the guard files. So Pedro updates all of them with one command, on the laptop (Git Bash or Linux; git, `gh` with his login, Python 3.11+), from a clean `main` of the toolkit:
+A repo with the deny rules refuses an agent session that edits the guard files. So Pedro updates all of them with one paste in Git Bash or Linux, from any folder (git, `gh` with his login, Python 3.11+). It makes or updates a folder of its own, `~/toolkit-guard`, and touches no other clone:
 ```
-sh guard/update-all.sh <repo> <repo> ...            # a pull request in each repo that is behind; he merges each
-sh guard/update-all.sh --rules <repo> <repo> ...    # after the merges
+d=~/toolkit-guard; { [ -d "$d/.git" ] || git clone -q -c core.autocrlf=false https://github.com/apcanario/toolkit "$d"; } && git -C "$d" fetch -q origin main && git -C "$d" checkout -q --detach FETCH_HEAD && sh "$d/guard/update-all.sh" <repo> <repo> ...
 ```
-One line for each repo: `DONE` with the link, `ALREADY`, `SKIPPED` or `FAILED` with the reason; it goes on after a failure, and a second run takes up what is left. `--dry-run` as the first word prints each write and makes none. An agent does not run it and does not work around a refusal; Pedro can also say yes to `install.py` in one session. `drift/` names the repos that are behind.
+That makes a pull request in each repo that is behind; he merges each. After the merges the same paste with `--rules` before the first repo.
+
+One line for each repo: `DONE` with the link, `ALREADY`, `SKIPPED`, `REFUSED` or `FAILED` with the reason; it goes on after a failure, and a second run takes up what is left. In a repo with `paths.data` a failure has no reason: a test there can print a private name. No `python3` (Windows): the run gets one from `python` or `py`, in its temporary folder. `--dry-run` as the first word prints each write and makes none. An agent does not run it and does not work around a refusal; Pedro can also say yes to `install.py` in one session. `drift/` names the repos that are behind.
 
 What it writes, and nothing else. No force push, no merge, no token printed:
 | Where | What |
 |---|---|
-| Toolkit on GitHub | The tag `vX.Y.Z` on `main`, when it is missing. It stops when the folder is not `main` as on GitHub |
+| Toolkit on GitHub | The tag `vX.Y.Z` on `main`, when it is missing. It stops when the folder is not `main` as on GitHub, and when the tag is at another commit: then the toolkit needs a new version. `--rules` only notes the second, because it writes no guard file |
 | Laptop | A temporary folder with one shallow clone for each repo, removed at the end |
-| Each repo | The branch `guard/vX.Y.Z` with one commit (`install.py`, and one changelog line in the repo's format when `docs-check.sh` asks for it), only after `verify.sh` passes as far as it runs there; one pull request; the label `guard-change`, made when missing, set on it |
-| Each repo, `--rules` | What `ruleset.sh --apply` writes (step 6 above). A private repo is skipped, and one with a workflow of its own that pushes: the ruleset would stop a push to `main`. A push that is hidden in a script is not seen |
+| Each repo | The branch `guard/vX.Y.Z` with one commit (`install.py`, and one changelog line in the repo's format when `docs-check.sh` asks for it), only after `verify.sh` passes as far as it runs there; one pull request; the label `guard-change`, made when missing, set on it. A branch of an earlier run with no open pull request is made again on `main` when it differs, with the old commit as a second parent, so the push is a plain one |
+| Each repo, `--rules` | What `ruleset.sh --apply` writes (step 6 above). Refused when `main` of the repo does not have this version of the guard: merge its pull request first. A private repo is skipped, and one with a workflow of its own that pushes: the ruleset would stop a push to `main`. A push that is hidden in a script is not seen |
 
 ## What did not run
 The last line of `verify.sh` names it: `verify: OK, not run here: gitleaks, zizmor`. On GitHub each check runs, or the job fails.
 - Tools: `sh scripts/guard/tools.sh` puts the pinned gitleaks, actionlint and zizmor in `.git/guard/bin`, where `verify.sh` looks. Without Docker, Go builds gitleaks from its pinned version. zizmor: Linux x86_64 only.
-- Packages: a new session has a clone and no packages. The session start says `packages missing: run ...`. When the tests then fail, `verify.sh` says the same and lets go, because the failure proves nothing.
+- Packages: a new session has a clone and no packages. The session start says `packages missing: run ...`. When the tests then fail and their output names a missing package or program, `verify.sh` says the same and lets go, because the failure proves nothing. Each other failure is a failure.
 - zizmor asks GitHub only in Actions. In a session it runs with `--offline`: the token of a session gets a 401.
 
 ## Times
