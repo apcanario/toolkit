@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-22 — Step S11: a direction is a whole front folder (no version)
+- `design/directions.py`: a direction is a front folder, drawn by hand (tokens, roles, components, markup, `app.toml`, fonts), and no longer a token file on the old component kit. It runs `ui/front-check.mjs` on the three (also beside the looks of `ui/fronts/`, so a direction is no copy of one of those), holds each colour to a token, and draws the three beside each other on the switchboard's own parts: `overview.png`, two pictures for each look, and `live.html` with every part live. `--only A` checks one look while a session draws it.
+- `design/words.mjs`: a word in a control has 6 px or more to each edge of it, at each width from 320 to 1440 px, also in the open sheet and note.
+- `design/new-system.py`: writes `design/tokens.json` and `roles.json`, and nothing else. A dark ground gives a light mode too.
+- `design/lock.py`: writes the look to `front/` of the product, with `tokens.css` and `app.css` (the look for a page with no shadow root), and the pictures of all parts at three widths to `design/approved/`.
+- `design/check.py`: `lint` (files of the look, made files, copy of `ui/lib`, CSS and code of the app), `front` (in a browser), `screens` (the parts of `front/` as they are now against their pictures, and the screens of the app), `build`. `[design] kit` in a profile is now `lib`.
+- `design/fixtures/tern/`: three hand-drawn looks: a split-flap board, a paper ticket, the instruments of a bridge.
+- `design/README.md`: what a design session does, step by step, from the brief to the locked look.
+- Gone from `design/`: the names of the old kit, `page.css`, `live.html`, the three screens of tern, the gallery of a token file. A product that locked a look with an older version has `design/layout.css`: draw its front folder first, then lock again.
+
 ## 2026-12-22 — Step S8: academy and rlx (no version)
 - `ui/fronts/{academy,rlx}/`: two new looks, all 12 parts in both modes. academy is the course site: figures (a decision tree, a range, a heat matrix, a flow) and objects as reliefs, whose lines go out from the core when a hand comes. rlx is the pixel arcade: the paddle, the bricks, the balls, the tide, the boat; what moves goes in steps. Both take their two modes from the token file of the app and pass the front check with 0 faults.
 - `docs/plans/s8/`: the two scripts that draw the markup, and each part beside the app.

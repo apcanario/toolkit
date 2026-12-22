@@ -4,7 +4,7 @@ From a brief to three drawn looks, from one letter to the look of the product, a
 
 There is no shared look and no shared component kit. The library (`ui/lib/`) knows what a sheet, a choice or a slider **does**. How it **looks** is drawn by hand, for each product again, in one folder: the front folder. A direction is such a folder, whole. So a new product is: the same library, and a new drawing on it.
 
-`<toolkit>` is a clone of this repo, with `npm ci` done in it, or `node_modules/toolkit`. Python 3.11+, Node 22.
+`<toolkit>` is a clone of this repo, with `npm ci` done in it, or `node_modules/toolkit`. Python 3.11+, Node 22, and the Chromium of Playwright. Where `node ui/front-check.mjs` says "Executable doesn't exist", name the browser that is there: `export VERIFY_CHROMIUM=/opt/pw-browsers/chromium` (the Python tools find that one alone).
 
 ## 1. A design session, step by step
 

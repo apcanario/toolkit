@@ -17,15 +17,15 @@ button, input { font: inherit; color: inherit; border: 0; background: none; bord
 .fill { flex: 1; min-height: 0; }
 
 /* ---- Letter flaps. The advance of the face is half an em, so a letter of 1.75 flaps has 1/16 of a flap at each side ---- */
-.letters, .blank { --r: round(calc(var(--c) * 1.85), 2px); position: relative; isolation: isolate;
-  --gaps: linear-gradient(90deg, transparent calc(100% - 1px), var(--well) 0), linear-gradient(transparent calc(100% - 2px), var(--well) 0), radial-gradient(1.5px 2.5px at 0 calc(50% - 1px), var(--well) 95%, transparent), radial-gradient(1.5px 2.5px at calc(100% - 1px) calc(50% - 1px), var(--well) 95%, transparent);
+.letters, .blank { --seam: var(--well); --r: round(calc(var(--c) * 1.85), 2px); position: relative; isolation: isolate;
+  --gaps: linear-gradient(90deg, transparent calc(100% - 1px), var(--seam) 0), linear-gradient(transparent calc(100% - 2px), var(--seam) 0), radial-gradient(1.5px 2.5px at 0 calc(50% - 1px), var(--seam) 95%, transparent), radial-gradient(1.5px 2.5px at calc(100% - 1px) calc(50% - 1px), var(--seam) 95%, transparent);
   --cell: linear-gradient(var(--board), var(--board-low) calc(50% - 1px), var(--leaf) 0, var(--leaf-low)); }
 .letters { height: var(--r); font: 700 calc(var(--c) * 1.75)/calc(var(--r) - 2px) var(--font-letters); letter-spacing: calc(var(--c) * .125); padding-left: calc(var(--c) * .0625); text-transform: uppercase; white-space: nowrap; }
 .letters::before, .blank::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--gaps), var(--cell); background-size: var(--c) var(--r); }
 /* the hinge goes over the letters too */
 .letters::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(transparent calc(50% - 1.5px), color-mix(in srgb, var(--hinge) 42%, transparent) 0 calc(50% - .5px), transparent 0) 0 0 / 100% var(--r); }
 .end { text-align: right; padding-left: 0; } .end::before { left: auto; right: calc(var(--c) * .0625); width: 100%; }
-.lit, .lit::before { --cell: linear-gradient(var(--enamel), var(--enamel) calc(50% - 1px), var(--enamel-low) 0, var(--enamel-leaf)); color: var(--on-enamel); }
+.lit { --seam: var(--enamel-seam); --cell: linear-gradient(var(--enamel), var(--enamel) calc(50% - 1px), var(--enamel-low) 0, var(--enamel-leaf)); color: var(--on-enamel); }
 /* a field of flaps that say nothing, or a picture: some have turned */
 .blank { --cols: 14; --rows: 1; }
 .blank::before { background-size: calc(100% / var(--cols)) calc(100% / var(--rows)); }
@@ -42,7 +42,7 @@ button, input { font: inherit; color: inherit; border: 0; background: none; bord
   -webkit-mask: linear-gradient(currentColor, currentColor) 0 0 / 100% calc(50% - 4px) no-repeat, linear-gradient(currentColor, currentColor) 50% 50% / calc(100% - 6px) 12px no-repeat, linear-gradient(currentColor, currentColor) 0 100% / 100% calc(50% - 4px) no-repeat; mask: linear-gradient(currentColor, currentColor) 0 0 / 100% calc(50% - 4px) no-repeat, linear-gradient(currentColor, currentColor) 50% 50% / calc(100% - 6px) 12px no-repeat, linear-gradient(currentColor, currentColor) 0 100% / 100% calc(50% - 4px) no-repeat;
   background: linear-gradient(var(--under), var(--under)) 0 100% / 100% var(--lift) no-repeat, linear-gradient(var(--enamel), var(--enamel) 50%, var(--enamel-low) 0, var(--enamel-leaf)) 0 0 / 100% var(--turn) no-repeat, linear-gradient(var(--hi), var(--mid) 50%, var(--lo) 0, var(--end));
   transition: background-size var(--time-turn) steps(5); }
-.flap::after { content: ""; position: absolute; inset: calc(50% - 1px) 3px auto; height: 1px; background: color-mix(in srgb, var(--hinge) 55%, transparent); pointer-events: none; }
+.flap::after { content: ""; position: absolute; inset: calc(50% - 1px) 3px auto; height: 1px; background: color-mix(in srgb, var(--hinge) 36%, transparent); pointer-events: none; }
 .turned-up, .flap:is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]) { --turn: 100%; --under: var(--on-enamel); color: var(--on-enamel); }
 /* a thumb lifts the leaf: what is behind it shows at the foot */
 @media (hover: hover) { .flap:hover:not(:disabled, [aria-disabled="true"], :active) { --lift: 5px; } }
@@ -72,7 +72,7 @@ button, input { font: inherit; color: inherit; border: 0; background: none; bord
 .play [aria-pressed="true"] .tri { display: none; } .play [aria-pressed="true"] .bars { display: block; }
 
 /* ---- Choice: how many leaves of the stack have turned ---- */
-.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); } .three .flap { padding-inline: 4px; font-size: min(var(--text-control), 10.2cqw); letter-spacing: 0; }
 .high { flex: 1; min-height: 0; } .high .flap { flex-direction: column-reverse; justify-content: flex-start; padding: 7px 6px 9px; } .high .flap::after { display: none; }
 .high .flap::before { background: linear-gradient(var(--under), var(--under)) 0 100% / 100% var(--lift) no-repeat, linear-gradient(var(--enamel), var(--enamel)) 0 0 / 100% var(--turn) no-repeat, linear-gradient(var(--hi), var(--end)); -webkit-mask: none; mask: none; }
 .high .flap[aria-busy="true"]::before { background: var(--back); }
@@ -135,6 +135,8 @@ button, input { font: inherit; color: inherit; border: 0; background: none; bord
 .under { flex: 1; margin: 0 7px; padding: 9px 10px; border-radius: 0 0 var(--radius-flap) var(--radius-flap); background: linear-gradient(color-mix(in srgb, var(--shade) 34%, var(--leaf)), var(--leaf) 7px, var(--board)); font-size: clamp(var(--text-body), 9.6cqw, 28px); line-height: 1.12; text-wrap: pretty; transform-origin: 50% 0; transition: transform var(--time-turn) steps(5); }
 @starting-style { .hang[open] .under { transform: perspective(300px) rotateX(-80deg); } }
 
+@container (min-width: 440px) { .under { padding: 16px 20px; font-size: clamp(26px, 19cqh, 46px); } }
+
 /* ---- Pager: a reel. The place before and the place after stand half in the window ---- */
 .reel { display: grid; grid-template: minmax(0, 1fr) auto minmax(0, 1fr) 14px 44px / 1fr 1fr; } .reel > :nth-child(-n + 4) { grid-column: 1 / -1; }
 .reel .letters, .reel .blank { --c: round(down, var(--w) / 6, 1px); --r: round(min(calc(var(--c) * 2.1), 38cqh), 2px); width: calc(6 * var(--c)); justify-self: center; } .reel .letters { font-size: calc(var(--c) * 1.75); }
@@ -145,28 +147,32 @@ button, input { font: inherit; color: inherit; border: 0; background: none; bord
 
 /* ---- Field: two large digits. When it is wrong they jam in their slots ---- */
 /* on each side the end of the axle, as wide as the room beside a digit: so each digit stands in the middle of its flap */
-.digits { position: relative; flex: 1; min-height: 0; display: flex; justify-content: center; gap: var(--gap); --all: calc(var(--n) * var(--c)); --d: calc(var(--all) / 2.36); --f: min(calc(var(--d) * 1.4), 64cqh); --side: calc((var(--all) - 2 * var(--d) - var(--gap)) / 2);
+.digits { position: relative; flex: 1; min-height: 0; display: flex; justify-content: center; gap: var(--gap); --all: calc(var(--n) * var(--c)); --d: min(var(--all) / 2.5, 50cqh); --f: min(calc(var(--d) * 1.4), 64cqh); --side: calc((var(--all) - 2 * var(--d) - var(--gap)) / 2);
   padding: 5px var(--side); border-radius: 5px; background: linear-gradient(var(--case), var(--case)) 50% 50% / 100% 14px no-repeat; }
 .digit { flex: 1; border-radius: var(--radius-flap); background: linear-gradient(var(--board), var(--board-low) calc(50% - 1px), var(--hinge) 0 calc(50% + 1px), var(--leaf) 0, var(--leaf-low)); transition: transform var(--time-turn) steps(3); }
 .digits .slot { --gap-in: calc(var(--d) - var(--f) / 2); position: absolute; inset: 0; height: 100%; padding: 0 0 0 calc(var(--side) + var(--gap-in) / 2 - 2px); border-radius: 5px; background: none; font: 700 var(--f)/1 var(--font-letters); letter-spacing: var(--gap-in); }
 .write:has([aria-invalid="true"]) .digit { transform: rotate(-3deg) translateY(5px); } .write:has([aria-invalid="true"]) .digit + .digit { transform: rotate(2deg) translateY(-6px); } .write .slot[aria-invalid="true"] { border-width: 5px; }
 .word:has(+ .wrong:not([hidden])) { display: none; } .wrong { background: var(--enamel); color: var(--on-enamel); }
-.slot::placeholder { color: var(--ink); opacity: .72; font-style: italic; } .slot:disabled { opacity: .45; } .slot:read-only:not(:disabled) { border-style: dotted; }
+.slot::placeholder { color: var(--ink); opacity: .9; font-style: italic; } .slot:disabled { opacity: .45; } .slot:read-only:not(:disabled) { border-style: dotted; }
 @media (hover: hover) { .slot:hover:not(:disabled, :read-only, [aria-invalid="true"]) { border-width: 4px; } }
+
+@container (min-width: 440px) { .write { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1.1fr); } .write .word { height: auto; padding: 8px 14px; line-height: 1.1; align-self: stretch; font-size: 26px; } .write label { font-size: min(34cqh, 90px) !important; } .digits { grid-area: 1 / 2 / 3 / 3; --all: calc(var(--n) * var(--c) * .52); } }
 
 /* ---- Card: one sailing ---- */
 .sailing .blank.fill { --rows: 4; } .foot { flex: none; display: flex; } .foot > * { --c: round(down, min(var(--w) / 10, 17cqh), 1px); } .foot .letters { width: calc(6 * var(--c)); flex: none; } .foot .blank { flex: none; width: calc(round(down, var(--w), var(--c)) - 6 * var(--c)); } .foot .blank::before { background-size: var(--c) var(--r); }
+@container (min-width: 440px) { .sailing > .letters, .foot > * { --c: round(down, min(var(--w) / 10, 14cqh), 1px); } }
 
 /* ---- Row: three departures. The one of now has turned, the whole line of it ---- */
 .lines { list-style: none; } .lines li { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
 .lines li .letters { --c: round(down, min(var(--w) / 9, 10.5cqh), 1px); --r: round(calc(var(--c) * 1.75), 2px); width: round(down, var(--w), var(--c)); } .lines li .small { --c: round(down, min(var(--w) / 14, 6.8cqh), 1px); }
-.lines li[aria-current="true"] .letters, .lines li[aria-current="true"] .letters::before { --cell: linear-gradient(var(--enamel), var(--enamel) calc(50% - 1px), var(--enamel-low) 0, var(--enamel-leaf)); color: var(--on-enamel); }
+.lines li[aria-current="true"] .letters { --seam: var(--enamel-seam); --cell: linear-gradient(var(--enamel), var(--enamel) calc(50% - 1px), var(--enamel-low) 0, var(--enamel-leaf)); color: var(--on-enamel); }
 @container (min-width: 340px) { .lines li { flex-direction: row; align-items: center; justify-content: flex-start; } .lines li .letters { --c: round(down, min(var(--w) / 15, 15cqh), 1px); --r: round(calc(var(--c) * 1.85), 2px); width: calc(round(down, var(--w), var(--c)) - 6 * var(--c)); } .lines li .small { width: calc(6 * var(--c)); } }
 
+@container (min-width: 215px) { .plate { font-size: var(--text-control); } }
 @container (min-width: 340px) { .plate { font-size: 22px; padding: 7px 12px 9px; } }
 
 /* ---- Toast: one narrow line at the foot of the board ---- */
-.save .fill { --rows: 2; } .save .last { flex: none; height: 26px; } .save .flap { flex: none; height: 58%; } .save .main { font-size: min(52cqw, 58cqh); }
+.save .fill { --rows: 2; } .save .last { flex: none; height: 26px; } .save .flap { flex: none; height: 58%; } .save .main { font-size: min(48cqw, 58cqh); }
 [data-el="toast"]:has(:popover-open) ~ .case .last::before { --cell: linear-gradient(var(--enamel) calc(50% - 1px), var(--enamel-low) 0); }
 .note { position: fixed; inset: auto 0 calc(var(--foot, 0px) + 14px); width: min(520px, 100% - 20px); margin: 0 auto; padding: var(--gap); gap: var(--gap); align-items: stretch; border: var(--frame) solid var(--case); border-radius: var(--radius-case); background: var(--well); box-shadow: 0 0 0 1px var(--edge), 0 12px 30px color-mix(in srgb, var(--shade) 40%, transparent); transform-origin: 50% 100%; transform: perspective(500px) rotateX(90deg); transition: transform var(--time-fold) steps(8), display var(--time-fold) allow-discrete, overlay var(--time-fold) allow-discrete; }
 .note:popover-open { display: flex; transform: none; } @starting-style { .note:popover-open { transform: perspective(500px) rotateX(90deg); } }

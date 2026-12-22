@@ -5,9 +5,9 @@ about = "Tells people on three islands when the next ferry leaves, and sells the
 [A]
 name = "Split-flap"
 idea = "The departures board of the harbour: words on flaps that fall, turn and lock."
-roles = []
-rules = []
-never = []
+roles = ["enamel: what is chosen, and the main action", "board and ink: a flap and its letters", "well: the dark behind the flaps, never under words"]
+rules = ["One word that acts is one whole flap.", "A reading stands on letter flaps, one letter each.", "Prose is printed on a plate."]
+never = ["A second hue.", "A round control.", "A flap that slides: it falls or turns."]
 
 [B]
 name = "Paper ticket"
