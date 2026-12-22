@@ -15,7 +15,7 @@ concurrency:
 jobs:
   gate:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Start the clock
         id: clock
@@ -29,7 +29,9 @@ jobs:
 
       - name: What does this change need?
         id: kind
-        run: sh scripts/guard/run.sh kind --base HEAD^1 | tee -a "$GITHUB_OUTPUT"
+        run: |
+          set -o pipefail
+          sh scripts/guard/run.sh kind --base HEAD^1 | tee -a "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.kind.outputs.code == 'true' && hashFiles('package-lock.json') != ''

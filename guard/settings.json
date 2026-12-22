@@ -5,12 +5,14 @@
       "Bash(git push -f*)",
       "Bash(git push * -f*)",
       "Bash(git push * +*)",
-      "Edit(/.github/**)",
+      "Edit(/.github/workflows/gate.yml)",
+      "Edit(/.github/workflows/guard.yml)",
       "Edit(/scripts/guard/**)",
       "Edit(/.agent/gate.py)",
       "Edit(/.agent/board.py)",
       "Edit(/.agent/guard.lock)",
       "Edit(/.claude/settings.json)",
+      "Edit(/.claude/settings.local.json)",
       "Read(**/.env)",
       "Read(**/.env.*)",
       "Read(**/*.pem)",
@@ -24,13 +26,13 @@
   },
   "hooks": {
     "SessionStart": [
-      { "hooks": [{ "type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/guard/run.sh\" here", "timeout": 30 }] }
+      { "hooks": [{ "type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/guard/run.sh\" here || true", "timeout": 30 }] }
     ],
     "Stop": [
-      { "hooks": [{ "type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/guard/run.sh\" stop", "timeout": 120 }] }
+      { "hooks": [{ "type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/guard/run.sh\" stop || true", "timeout": 120 }] }
     ],
     "PreCompact": [
-      { "hooks": [{ "type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/guard/run.sh\" precompact", "timeout": 30 }] }
+      { "hooks": [{ "type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/guard/run.sh\" precompact || true", "timeout": 30 }] }
     ]
   }
 }

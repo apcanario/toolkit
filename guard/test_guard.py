@@ -107,11 +107,13 @@ class Verify(Repo):
         self.put("src/app.txt", "new\n")
         code, out = self.sh("docs-check.sh")
         self.assertEqual(code, 1, out)
-        self.assertIn("docs/CHANGELOG.md and docs/NEXT.md did not", out)
-        self.records()
+        self.assertIn("but docs/CHANGELOG.md did not", out)      # a board: the hand-off file is not asked for
+        self.put("docs/CHANGELOG.md", "x\n")
         self.assertEqual(self.sh("docs-check.sh")[0], 0)
 
-    def test_one_missing_record_fails(self):
+    def test_without_a_board_the_hand_off_must_change_too(self):
+        shutil.rmtree(self.repo / "backlog")
+        self.commit("no board")
         self.put("src/app.txt", "new\n")
         self.put("docs/CHANGELOG.md", "x\n")
         code, out = self.sh("docs-check.sh")
@@ -146,6 +148,32 @@ class Verify(Repo):
         code, out = self.sh("verify.sh")
         self.assertEqual(code, 1)
         self.assertIn("FAIL gate: failed: unit", out)
+
+    def test_without_gate_toml_the_check_of_the_profile_runs(self):          # E2
+        (self.repo / ".agent/gate.toml").unlink()
+        for cmd, want in (("false", 1), ("true", 0)):
+            self.put(".agent/profile.toml", f'[commands]\ncheck = "{cmd}"\n')
+            self.commit(cmd)
+            self.git("branch", "-f", "main")
+            self.put("docs/NEXT.md", f"NEXT: {cmd}\n")
+            self.assertIn("code=false", self.sh("run.sh", "kind", "--base", "main")[1])
+            self.assertEqual(self.sh("verify.sh", "--base", "main")[0], 0)     # docs only: it does not run
+            self.put("src/app.txt", cmd)
+            self.put("docs/CHANGELOG.md", cmd)
+            self.assertIn("code=true", self.sh("run.sh", "kind", "--base", "main")[1])
+            code, out = self.sh("verify.sh", "--base", "main")
+            self.assertEqual(code, want, out)
+            self.assertEqual("FAIL check: exit 1" in out, bool(want))
+            self.commit("next")
+        self.put(".agent/profile.toml", "")
+        self.assertIn("NO TEST RUNS", self.sh("verify.sh")[1])
+
+    def test_the_tests_do_not_get_the_token(self):
+        self.put("check.py", "import os, sys; sys.exit('GH_TOKEN' in os.environ)\n")
+        self.records()
+        self.put("src/app.txt", "new\n")
+        code, out = self.sh("verify.sh", env={"GH_TOKEN": "x"})
+        self.assertNotIn("FAIL gate", out)
 
     def test_broken_board_fails(self):
         self.put("backlog/01-first.md", ITEM.replace("size: S", "size: L"))
@@ -247,6 +275,20 @@ class Hooks(Repo):
         self.put("src/app.txt", "broken again\n")
         self.assertEqual(self.stop(False)["decision"], "block")
 
+    def test_hooks_never_block_when_the_guard_is_not_in_the_tree(self):       # E1
+        shutil.rmtree(self.repo / "scripts")
+        hooks = json.loads((self.repo / ".claude/settings.json").read_text(encoding="utf-8"))["hooks"]
+        for name in ("SessionStart", "Stop", "PreCompact"):
+            cmd = hooks[name][0]["hooks"][0]["command"]
+            got = subprocess.run(["sh", "-c", cmd], cwd=self.repo, input="{}", capture_output=True, text=True,
+                                 env={**os.environ, "CLAUDE_PROJECT_DIR": str(self.repo)})
+            self.assertEqual((got.returncode, got.stdout), (0, ""), name)
+
+    def test_stop_lets_go_with_a_broken_event(self):
+        self.put("src/app.txt", "broken\n")
+        got = [json.loads(self.sh("run.sh", "stop", stdin="not json")[1]) for _ in range(3)]
+        self.assertIn("systemMessage", got[2])
+
     def test_stop_is_silent_when_there_is_nothing_or_all_is_good(self):
         self.assertEqual(self.stop(False), {})
         self.put("src/app.txt", "new\n")
@@ -298,11 +340,20 @@ class Install(Repo):
         self.assertEqual(self.git("status", "--porcelain"), "")
         self.assertEqual(self.check()[0], 0)
         (self.repo / ".agent/board.py").unlink()
+        (self.repo / ".agent/guard.lock").unlink()
         self.put(".github/workflows/gate.yml", "on: push\n")
         code, out = self.check()
+        self.assertIn("MISSING  .agent/guard.lock", out)
         self.assertEqual(code, 1)
         self.assertIn("MISSING  .agent/board.py", out)
         self.assertIn("CHANGED  .github/workflows/gate.yml", out)
+
+    def test_a_broken_settings_file_stops_before_the_first_write(self):
+        shutil.rmtree(self.repo / "scripts")
+        self.put(".claude/settings.json", "{ not json")
+        with self.assertRaises(ValueError):
+            install.install(self.repo)
+        self.assertFalse((self.repo / "scripts").exists())
 
     def test_moved_pins_and_windows_line_ends_are_not_a_change(self):
         path = self.repo / ".github/workflows/gate.yml"
@@ -343,14 +394,19 @@ class FakeGh(unittest.TestCase):
 
 
 class GuardJob(FakeGh):
-    def job(self, files, labelled="false", count=None):
-        lines = "\n".join(json.dumps(f) for f in files)
-        env = self.gh(f"cat <<'EOF'\n{lines}\nEOF")
-        env.update(REPO="o/r", PR="1", COUNT=str(count or len(files)), LABELLED=labelled)
+    def job(self, files, labelled="false", count=None, action="labeled"):
+        (self.top / "list").write_text("".join(json.dumps(f) + "\n" for f in files))
+        env = self.gh(f'''case "$*" in
+*"-X DELETE"*) ;;
+*"/labels"*) echo {labelled} ;;
+*) cat "{self.top}/list" ;;
+esac''')
+        env.update(REPO="o/r", PR="1", COUNT=str(len(files)) if count is None else str(count), ACTION=action)
         return subprocess.run(["bash", "-c", job_script("guard.yml")], env=env, capture_output=True, text=True)
 
     def test_workflow_edit_needs_the_label(self):
-        for name in (".github/workflows/gate.yml", ".claude/settings.json", "scripts/guard/verify.sh", ".agent/gate.toml"):
+        for name in (".github/workflows/gate.yml", ".claude/settings.json", "scripts/guard/verify.sh", ".agent/gate.toml",
+                     ".Claude/settings.json"):
             files = [["src/a.js"], [name]]
             got = self.job(files)
             self.assertEqual(got.returncode, 1, name)
@@ -364,16 +420,27 @@ class GuardJob(FakeGh):
     def test_a_guarded_file_moved_away_needs_the_label(self):
         self.assertEqual(self.job([["old/verify.sh", "scripts/guard/verify.sh"]]).returncode, 1)
 
+    def test_a_new_commit_removes_the_label(self):
+        got = self.job([[".github/workflows/gate.yml"]], "true", action="synchronize")
+        self.assertEqual(got.returncode, 1)
+        self.assertIn("-X DELETE repos/o/r/issues/1/labels/guard-change", self.log.read_text())
+        self.assertEqual(self.job([["src/a.js"]], "true", action="synchronize").returncode, 0)
+
+    def test_no_file_count_fails(self):
+        self.assertEqual(self.job([["src/a.js"]], count="").returncode, 1)
+
     def test_a_short_list_fails(self):
         self.assertEqual(self.job([["src/a.js"]], "true", count=3001).returncode, 1)
 
 
 class Ruleset(FakeGh):
-    def run_script(self, *args, private="false", gate="  gate:", rulesets=""):
+    def run_script(self, *args, private="false", gate="  gate:", rulesets="", others=""):
         env = self.gh(f'''case "$*" in
 *"-X P"*) cat > "{self.top}/sent" ;;
 *contents/.github/workflows/gate.yml*) echo "{gate}" ;;
 *contents/.github/workflows/guard.yml*) echo "  guard:" ;;
+*"!="*) echo "{others}" ;;
+*branches/main/protection*) exit 1 ;;
 *rulesets*) echo "{rulesets}" ;;
 *".private"*) echo {private} ;;
 esac''')
@@ -388,6 +455,10 @@ esac''')
         self.assertEqual(code, 0, out)
         self.assertIn("ram: DRY RUN. Would create", out)
         self.assertEqual(self.writes(), [])
+
+    def test_other_rulesets_are_named(self):
+        self.assertIn("NOTE. Other rulesets stay active and add to this one: old one", self.run_script("ram", others="old one")[1])
+        self.assertNotIn("NOTE", self.run_script("ram")[1])
 
     def test_apply_creates_then_updates(self):
         self.assertIn("ram: DONE", self.run_script("--apply", "ram")[1])

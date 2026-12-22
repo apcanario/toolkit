@@ -49,6 +49,11 @@ one() {
   id=$(gh api "repos/$OWNER/$r/rulesets?includes_parents=false" --jq ".[] | select(.name == \"$NAME\") | .id" 2>/dev/null) \
     || { echo "$r: FAILED. GitHub does not show the rulesets."; return 1; }
   id=$(printf '%s' "$id" | tr -d '\r' | head -n 1)
+  others=$(gh api "repos/$OWNER/$r/rulesets?includes_parents=false" \
+    --jq "[.[] | select(.name != \"$NAME\") | .name] | join(\", \")" 2>/dev/null | tr -d '\r')
+  [ -n "$others" ] && echo "$r: NOTE. Other rulesets stay active and add to this one: $others"
+  gh api "repos/$OWNER/$r/branches/main/protection" >/dev/null 2>&1 \
+    && echo "$r: NOTE. Classic branch protection on main stays active."
   if [ -n "$id" ]; then method=PUT; path="repos/$OWNER/$r/rulesets/$id"; verb=update
   else method=POST; path="repos/$OWNER/$r/rulesets"; verb=create; fi
   if [ "$apply" = no ]; then

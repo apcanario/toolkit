@@ -72,6 +72,8 @@ def write(path, text):
 
 def install(repo):
     files = wanted(repo)
+    want = read_json(HERE / "settings.json")
+    settings = merge_settings(read_json(repo / SETTINGS), want)      # first: a broken file stops here, nothing written
     for name, src in files.items():
         write(repo / name, src.read_text(encoding="utf-8"))
         if name.endswith(".sh") and os.name == "posix":
@@ -79,14 +81,13 @@ def install(repo):
     for name, src in SEEDS.items():
         if not (repo / name).exists():
             write(repo / name, src.read_text(encoding="utf-8"))
-    want = read_json(HERE / "settings.json")
-    write(repo / SETTINGS, json.dumps(merge_settings(read_json(repo / SETTINGS), want), indent=2) + "\n")
+    write(repo / SETTINGS, json.dumps(settings, indent=2) + "\n")
     (repo / ".claude" / "hooks" / OLD_HOOK).unlink(missing_ok=True)
     lock = {"toolkit": version(), "files": {n: guard.digest(s.read_bytes()) for n, s in sorted(files.items())}}
     write(repo / guard.LOCK, json.dumps(lock, indent=2) + "\n")
     print(f"installed {len(files)} files, {SETTINGS} merged, {guard.LOCK} written (toolkit {version()})")
     if not (repo / ".agent" / "gate.toml").is_file():
-        print("note: no .agent/gate.toml, so there is no row gate yet: write one (gate/README.md)")
+        print("note: no .agent/gate.toml, so `commands.check` of .agent/profile.toml runs (gate/README.md)")
 
 
 def check(repo):
@@ -100,6 +101,8 @@ def check(repo):
     bad += [f"MISSING  {name}" for name in SEEDS if not (repo / name).is_file()]
     bad += [f"MISSING  {SETTINGS}: {m}" for m in
             missing_settings(read_json(repo / SETTINGS), read_json(HERE / "settings.json"))]
+    if not (repo / guard.LOCK).is_file():
+        bad.append(f"MISSING  {guard.LOCK}")
     print("\n".join(bad) or f"OK: the guard of toolkit {version()}, unchanged")
     return 1 if bad else 0
 

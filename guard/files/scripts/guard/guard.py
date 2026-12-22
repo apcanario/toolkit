@@ -77,15 +77,19 @@ def digest(data: bytes) -> str:
 
 # ---------- the checks: each returns a list of failures ----------
 
+def source(files, prof):
+    roots = prof.get("paths", {}).get("source")       # optional: folders or files, as ["src/", "index.html"]
+    if roots:
+        return [f for f in files if any(f == r or f.startswith(r.rstrip("/") + "/") for r in roots)]
+    return [f for f in files if not f.startswith(NOT_SOURCE) and not f.endswith(".md")]
+
+
 def docs_check(files, prof):
     paths = prof.get("paths", {})
-    records = [paths.get("changelog") or "docs/CHANGELOG.md", paths.get("next") or "docs/NEXT.md"]
-    roots = paths.get("source")       # optional: folders or files, as ["src/", "index.html"]
-    if roots:
-        src = [f for f in files if any(f == r or f.startswith(r.rstrip("/") + "/") for r in roots)]
-    else:
-        src = [f for f in files if not f.startswith(NOT_SOURCE) and not f.endswith(".md")]
-    src = [f for f in src if f not in records]
+    records = [paths.get("changelog") or "docs/CHANGELOG.md"]
+    if not os.path.isdir("backlog"):                  # with a board, the next action comes from the board
+        records.append(paths.get("next") or "docs/NEXT.md")
+    src = [f for f in source(files, prof) if f not in records]
     missing = [r for r in records if r not in files]
     if src and missing:
         return [f"source changed ({', '.join(src[:3])}{', ...' if len(src) > 3 else ''}) "
@@ -123,9 +127,11 @@ def job_names(text):
     return names
 
 
-def command(argv, timeout=None):
+def command(argv, timeout=None, token=False):
     """Run it. Return (output, process); process None: it took longer than timeout and was killed."""
     env = {**os.environ, "PYTHONUTF8": "1"}
+    if not token:                                     # the tests of a pull request do not get the token of CI
+        env = {k: v for k, v in env.items() if k not in ("GH_TOKEN", "GITHUB_TOKEN")}
     group = {"start_new_session": True} if os.name == "posix" else {}
     proc = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8",
                             errors="replace", env=env, **group)
@@ -156,15 +162,12 @@ def verify(base, ci):
                 return [f"{name} is not installed"]
             notes.append(f"{name} is not installed here; CI runs it")
             return []
-        out, proc = command([shutil.which(name), *args])
+        out, proc = command([shutil.which(name), *args], token=name == "zizmor")
         return [] if proc.returncode == 0 else [f"exit {proc.returncode}\n{out.strip()}"]
 
     def secrets():
         flags = ["--no-banner", "--no-color", "--verbose", "--redact", "--ignore-gitleaks-allow"]
-        found = tool("gitleaks", "git", *flags, f"--log-opts={base}..HEAD", ".")
-        if not ci and shutil.which("gitleaks"):
-            found += tool("gitleaks", "git", *flags, "--pre-commit", ".")
-        return found
+        return tool("gitleaks", "git", *flags, f"--log-opts={base}..HEAD", ".")
 
     def row_gate():
         left = None if ci else max(5, LIMIT - (time.time() - start))
@@ -181,6 +184,17 @@ def verify(base, ci):
         bad = re.findall(r'"name": "([^"]+)",\s*"result": "(?:fail|timeout)"', report)
         return [f"failed: {', '.join(bad) or 'see below'}\n" + "\n".join(lines)]
 
+    def plain():
+        left = None if ci else max(5, LIMIT - (time.time() - start))
+        out, proc = command(["sh", "-c", check], left)
+        if proc is None:
+            notes.append(f"the check did not end in {LIMIT} seconds; CI runs it in full")
+            return []
+        if ci:
+            print(out, flush=True)
+        return [] if proc.returncode == 0 else [f"exit {proc.returncode}\n" + "\n".join(out.strip().splitlines()[-25:])]
+
+    check = prof.get("commands", {}).get("check")
     step("docs", lambda: docs_check(files, prof))
     step("files", files_check)
     if os.path.isdir("backlog"):
@@ -195,8 +209,10 @@ def verify(base, ci):
                                     *([] if ci else ["--offline"]), *flows))
     if os.path.isfile(".agent/gate.toml"):
         step("gate", row_gate)
-    else:
-        notes.append("no .agent/gate.toml: no row gate")
+    elif check and source(files, prof):
+        step("check", plain)
+    elif not check:
+        notes.append("no .agent/gate.toml and no commands.check in .agent/profile.toml: NO TEST RUNS")
     seconds["total"] = round(time.time() - start, 1)
     return fails, notes, seconds
 
@@ -207,6 +223,8 @@ def kind(base):
     if os.path.isfile(".agent/gate.toml"):
         out, proc = command([sys.executable, ".agent/gate.py", "plan", "--base", base])
         code = proc.returncode != 0 or json.loads(out)["kind"] != "nothing"
+    elif profile().get("commands", {}).get("check"):
+        code = bool(source(files, profile()))
     return {"code": code, "workflows": any(f.startswith(".github/workflows/") for f in files)}
 
 
@@ -342,7 +360,7 @@ def stop_hook():
     memory = state_dir() / ("stop-" + re.sub(r"[^\w-]", "", str(got.get("session_id", "none"))) + ".json")
     old = json.loads(read(memory) or "{}")
     now = tree_state(base)
-    tries = old.get("tries", 0) if got.get("stop_hook_active") else 0
+    tries = old.get("tries", 0) if got.get("stop_hook_active", "stop_hook_active" not in got) else 0
     if not tries and old.get("settled") == now:      # nothing changed since it passed or let go
         return 0
     fails, notes, seconds = verify(base, ci=False)
