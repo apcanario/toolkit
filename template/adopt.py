@@ -61,6 +61,7 @@ def load(name, path):
 board = load("adopt_board", TOOLKIT / "board" / "board.py")
 gate = load("adopt_gate", TOOLKIT / "gate" / "gate.py")
 drift = load("adopt_drift", TOOLKIT / "drift" / "drift.py")
+release = load("adopt_release", TOOLKIT / "release" / "release.py")
 
 
 class Run:
@@ -162,6 +163,35 @@ class Run:
         if own:
             self.hand.append("design/README.md is the repo's own file, so the template's was not written. A later "
                              "`copier update` merges into it: rename yours if the two do not fit")
+
+    # ---------- the release path (toolkit release/) ----------
+
+    def release(self):
+        """The template wrote the files for a repo that has a release; each other repo says why it has none."""
+        try:
+            on = release.settings(self.repo)["enabled"]
+        except release.Stop as e:
+            self.hand.append(f"release: {e}")
+            return
+        there = [n for n in release.FILES if self.path(n).is_file()]
+        if on and len(there) == len(release.FILES):
+            self.kept.append("release: scripts/release/ and release.yml are there")
+            self.hand.append("release: before the first one (release/README.md): `[release]` in .agent/profile.toml "
+                             "(`code_base` when Gradle reads GITHUB_RUN_NUMBER), the gate part `release` in "
+                             ".agent/gate.toml, `release.py convert`, and for Android "
+                             "`console.log('release: page ready')` where the first screen is drawn")
+        elif on:
+            self.hand.append("release: the repo has a version and not all the release files: `copier update` "
+                             "(template/README.md)")
+        elif there:
+            self.hand.append(f"release: the profile says that there is none, and {', '.join(there)} are there: delete them")
+        elif self.path(".agent/profile.toml").is_file():
+            text = self.read(".agent/profile.toml")
+            why = ("a data repo" if self.profile().get("type") == "data"
+                   else "no version file and no android/: a site without versions")
+            if not (self.profile().get("on_purpose") or {}).get("release"):
+                self.write(".agent/profile.toml", set_field(text, "on_purpose", "release", why))
+                self.did.append(f"release: none; `[on_purpose]` release = \"{why}\" in the profile")
 
     # ---------- 2. the guard ----------
 
@@ -791,6 +821,7 @@ def main(argv=None):
     run.profile_fields()
     run.scripts()
     run.small_files()
+    run.release()
     run.deploy()
     run.changelog()
     return run.report(0, run.checks())

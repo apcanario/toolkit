@@ -48,7 +48,7 @@ One command, each step that a script can do; it writes only in `<repo>`, commits
 
 It ends with **DECIDE BY HAND**: what is `ready` on the board, what waits for Pedro, the named files of `gate.toml`, a filter line that it did not dare to add, the nightly run or its reason, the router text (the vault has it: `drift.py --fix`), the rest of the changelog entry. Tried on scratch copies of ten repos: `docs/NEXT.md`.
 
-The copy also writes the release files (`release/README.md`).
+The copy also writes the release files (`release/README.md`) for a repo with a version or `android/`; else `[on_purpose]` `release` says why not.
 
 `adopt=true` writes no app file and no `AGENTS.md`, `CLAUDE.md`, `.agent/profile.toml`, `package.json`, `.gitignore`, `capacitor.config.json`, deploy workflow, board or changelog. An update of an old repo writes its changelog line too: under `[Unreleased]`, else as a dated entry before the first one.
 

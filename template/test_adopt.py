@@ -174,11 +174,7 @@ class OldRepo(unittest.TestCase):
         cls.top = pathlib.Path(tmp.name)
         cls.env = {**os.environ, "GIT_AUTHOR_NAME": "Test", "GIT_AUTHOR_EMAIL": "test@example.invalid",
                    "GIT_COMMITTER_NAME": "Test", "GIT_COMMITTER_EMAIL": "test@example.invalid"}
-        cls.toolkit = cls.top / "toolkit"
-        shutil.copytree(ROOT, cls.toolkit, ignore=shutil.ignore_patterns(".git", "__pycache__", "out", "node_modules"))
-        cls.sh(cls.toolkit, "git", "init", "-q", "-b", "main")
-        cls.sh(cls.toolkit, "git", "add", "-A")
-        cls.sh(cls.toolkit, "git", "commit", "-q", "-m", "toolkit")
+        cls.toolkit = cls.toolkit_copy(cls.top)
         cls.repo = cls.top / "work" / "old-app"
         own = {"index.html": "<link rel=\"stylesheet\" href=\"tokens.css\"><p>app</p>\n", "AGENTS.md": "# old-app\n\nOwn rules.\n",
                "CLAUDE.md": "@AGENTS.md\n", "README.md": "# old-app\n", ".gitignore": "node_modules\n",
@@ -204,6 +200,17 @@ class OldRepo(unittest.TestCase):
         cls.first = cls.adopt()
         cls.after_first = cls.snapshot()
         cls.second = cls.adopt()
+
+    @classmethod
+    def toolkit_copy(cls, top):
+        """The working tree of this toolkit as a scratch git repo that copier renders."""
+        toolkit = top / "toolkit"
+        shutil.copytree(ROOT, toolkit, ignore=shutil.ignore_patterns(".git", "__pycache__", "out", "node_modules"))
+        env = {**os.environ, "GIT_AUTHOR_NAME": "Test", "GIT_AUTHOR_EMAIL": "test@example.invalid",
+               "GIT_COMMITTER_NAME": "Test", "GIT_COMMITTER_EMAIL": "test@example.invalid"}
+        for args in (("init", "-q", "-b", "main"), ("add", "-A"), ("commit", "-q", "-m", "toolkit")):
+            subprocess.run(["git", "-C", str(toolkit), *args], check=True, env=env, capture_output=True)
+        return toolkit
 
     @classmethod
     def sh(cls, cwd, *args):
@@ -236,6 +243,12 @@ class OldRepo(unittest.TestCase):
         self.assertIn("adopt: true", answers)
         self.assertIn("targets [web, android] (found capacitor.config.ts; app id com.example.oldapp)", self.first)
         self.assertFalse((self.repo / "capacitor.config.json").exists())     # the repo has its own, as .ts
+
+    def test_an_app_with_android_gets_the_release_files(self):
+        for name, src in adopt.release.FILES.items():
+            self.assertEqual(self.read(name), (ROOT / "release" / src).read_text(encoding="utf-8"), name)
+        self.assertNotIn("release", tomllib.loads(self.read(".agent/profile.toml")).get("on_purpose", {}))
+        self.assertIn("the gate part `release`", self.first)
 
     def test_no_file_of_the_app_changed(self):
         for name in ("index.html", "AGENTS.md", "README.md", "capacitor.config.ts", "android/build.gradle", "tools/build.mjs",
@@ -324,6 +337,42 @@ class OldRepo(unittest.TestCase):
         finally:
             self.sh(self.repo, "git", "switch", "-q", "restructure/P12")
             self.sh(self.repo, "git", "stash", "pop", "-q")
+
+
+@unittest.skipUnless(importlib.util.find_spec("copier") and shutil.which("node"), "copier or node is not installed")
+class NoRelease(unittest.TestCase):
+    """A site with no version and a data repo: no release file, and the reason in the profile."""
+
+    def adopted(self, profile, package):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        repo, toolkit = pathlib.Path(tmp.name) / "site", OldRepo.toolkit_copy(pathlib.Path(tmp.name))
+        own = {"index.html": "<p>site</p>\n", "package.json": package, "docs/CHANGELOG.md": "# Changelog\n",
+               ".agent/profile.toml": profile}
+        for name, body in own.items():
+            (repo / name).parent.mkdir(parents=True, exist_ok=True)
+            (repo / name).write_text(body, encoding="utf-8")
+        env = {**os.environ, "GIT_AUTHOR_NAME": "Test", "GIT_AUTHOR_EMAIL": "test@example.invalid",
+               "GIT_COMMITTER_NAME": "Test", "GIT_COMMITTER_EMAIL": "test@example.invalid"}
+        OldRepo.env = env
+        OldRepo.sh(repo, "git", "init", "-q", "-b", "main")
+        OldRepo.sh(repo, "git", "add", "-A")
+        OldRepo.sh(repo, "git", "commit", "-q", "-m", "site")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), mock_env(env):
+            self.assertEqual(adopt.main([str(repo), "--source", str(toolkit), "--vcs-ref", "HEAD", "--on-main"]), 0)
+        return repo, out.getvalue()
+
+    def test_no_file_and_an_on_purpose_reason(self):
+        for profile, package, why in (
+                (PROFILE, '{"name": "site"}\n', "a site without versions"),
+                (PROFILE.replace('type = "code"', 'type = "data"'), '{"name": "d", "version": "1.0.0"}\n', "a data repo")):
+            with self.subTest(why):
+                repo, out = self.adopted(profile, package)
+                self.assertEqual([n for n in adopt.release.FILES if (repo / n).exists()], [])
+                said = tomllib.loads((repo / ".agent/profile.toml").read_text(encoding="utf-8"))["on_purpose"]["release"]
+                self.assertIn(why, said)
+                self.assertIn("release: none", out)
 
 
 @contextlib.contextmanager

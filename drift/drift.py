@@ -205,12 +205,22 @@ def release(files, toolkit):
     from_guard = load_guard(toolkit)
     data = profile_of(files) or {}
     cfg = data.get("release", {})
+    if not isinstance(cfg, dict):
+        return [("release", "release", "[release] in .agent/profile.toml is not a table", "")], ""
+    there = [n for n in FILES if n in files]
     if not cfg.get("enabled", data.get("type") != "data"):
         why = "[release].enabled = false" if "enabled" in cfg else 'type = "data"'
+        if there:                                     # a release that is off must have nothing that can still run
+            return [("release", "release", f"the release is off ({why}), and its files are there: "
+                     f"{', '.join(n.rsplit('/', 1)[1] for n in there)}", "")], ""
         return [], f"no release. On purpose: {why} in .agent/profile.toml"
     # a repo that has neither the template nor one of the files has not taken the path yet
-    if ".copier-answers.yml" not in files and not any(n in files for n in FILES):
+    if ".copier-answers.yml" not in files and not there:
         return [], "release: not yet adopted (release/README.md)"
+    table = data.get("on_purpose")
+    said = table.get("release") if isinstance(table, dict) else None
+    if said and not there and "release" not in data:  # a site or a data repo: adopt.py writes the reason
+        return [], f"no release. On purpose, says the repo's profile: {said}"
     bad = {"missing": [n for n in FILES if n not in files],
            "changed": [n for n, src in FILES.items() if n in files
                        and from_guard.digest(files[n]) != from_guard.digest((toolkit / "release" / src).read_bytes())]}

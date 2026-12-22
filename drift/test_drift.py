@@ -299,6 +299,21 @@ class Release(unittest.TestCase):
             self.assertEqual(found, [])
             self.assertIn("On purpose", words)
 
+    def test_a_release_that_is_off_and_has_its_files_is_named(self):
+        found, words = self.texts(self.files(PROFILE + "[release]\nenabled = false\n"))
+        self.assertIn("is off", found[0])
+        self.assertEqual(words, "")
+
+    def test_a_release_key_that_is_no_table_is_a_row_and_no_crash(self):
+        found, _ = self.texts({".agent/profile.toml": ("release = 1\n" + PROFILE).encode()})
+        self.assertIn("is not a table", found[0])
+
+    def test_the_reason_that_adopt_wrote_is_on_purpose(self):
+        profile = PROFILE.replace("[on_purpose]\n", '[on_purpose]\nrelease = "a site without versions"\n')
+        found, words = self.texts({".agent/profile.toml": profile.encode(), ".copier-answers.yml": b""})
+        self.assertEqual(found, [])
+        self.assertIn("says the repo's profile: a site without versions", words)
+
     def test_an_old_repo_has_not_adopted_it_yet(self):
         found, words = self.texts({".agent/profile.toml": PROFILE.encode()})
         self.assertEqual((found, words), ([], "release: not yet adopted (release/README.md)"))

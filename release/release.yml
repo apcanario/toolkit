@@ -101,13 +101,12 @@ jobs:
           path: smoke-out
           if-no-files-found: ignore
 
+  # Runs the repo's own code (npm, Gradle): no secret and no write token here.
   release-build:
     needs: release-plan
     if: github.event.action == 'closed' && needs.release-plan.outputs.release == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    outputs:
-      signed: ${{ steps.key.outputs.signing }}
     env:
       ANDROID_DIR: ${{ needs.release-plan.outputs.android }}
       BUILD: ${{ needs.release-plan.outputs.build }}
@@ -118,6 +117,46 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.merge_commit_sha }}
           persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Build
+        run: |
+          if [ -f package-lock.json ]; then npm ci; fi
+          if [ -n "$BUILD" ]; then sh -c "$BUILD"; fi
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        if: needs.release-plan.outputs.android != ''
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Android bundle (unsigned)
+        if: needs.release-plan.outputs.android != ''
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          cd "$ANDROID_DIR"
+          VERSION_CODE="$CODE" GITHUB_RUN_NUMBER="$CODE" ./gradlew bundleRelease --no-daemon
+          cp app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/unsigned.aab"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: needs.release-plan.outputs.android != ''
+        with:
+          name: release-unsigned
+          path: ${{ runner.temp }}/unsigned.aab
+          if-no-files-found: error
+          retention-days: 1
+
+  # The only job with the upload key. No checkout and no code of the repo: the bundle comes from release-build.
+  release-sign:
+    needs: [release-plan, release-build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {}
+    outputs:
+      signed: ${{ steps.key.outputs.signing }}
+    env:
+      ANDROID_DIR: ${{ needs.release-plan.outputs.android }}
+      VERSION: ${{ needs.release-plan.outputs.version }}
+    steps:
       # The secrets context cannot be read in an `if`, so this step says whether all four are set.
       - name: Is there a signing key?
         id: key
@@ -136,25 +175,15 @@ jobs:
             echo "::notice title=release::skipped: no signing key"
             echo "Android bundle: skipped: no signing key" >> "$GITHUB_STEP_SUMMARY"
           fi
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 22
-          package-manager-cache: false
-      - name: Build
-        run: |
-          if [ -f package-lock.json ]; then npm ci; fi
-          if [ -n "$BUILD" ]; then sh -c "$BUILD"; fi
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
         if: steps.key.outputs.signing == 'yes'
         with:
           distribution: temurin
           java-version: 21
-      - name: Android bundle (unsigned)
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         if: steps.key.outputs.signing == 'yes'
-        run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-          cd "$ANDROID_DIR"
-          VERSION_CODE="$CODE" GITHUB_RUN_NUMBER="$CODE" ./gradlew bundleRelease --no-daemon
+        with:
+          name: release-unsigned
       - name: Sign with the upload key
         if: steps.key.outputs.signing == 'yes'
         env:
@@ -166,7 +195,7 @@ jobs:
           KEYSTORE="$RUNNER_TEMP/upload.keystore"
           trap 'rm -f "$KEYSTORE"' EXIT
           printf '%s' "$KS" | base64 -d > "$KEYSTORE"
-          cp "$ANDROID_DIR/app/build/outputs/bundle/release/app-release.aab" "app-$VERSION.aab"
+          mv unsigned.aab "app-$VERSION.aab"
           jarsigner -keystore "$KEYSTORE" -storepass:env KS_PASS -keypass:env KEY_PASS \
             -sigalg SHA256withRSA -digestalg SHA-256 "app-$VERSION.aab" "$ALIAS" > /dev/null
           jarsigner -verify "app-$VERSION.aab" | grep -q "jar verified"
@@ -180,7 +209,7 @@ jobs:
           retention-days: 30
 
   release-publish:
-    needs: [release-plan, release-build]
+    needs: [release-plan, release-build, release-sign]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -190,27 +219,30 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.merge_commit_sha }}
           persist-credentials: false
+      - name: The notes (the repo's script, without the token)
+        env:
+          VERSION: ${{ needs.release-plan.outputs.version }}
+        run: python3 scripts/release/release.py notes --version "$VERSION" --out "$RUNNER_TEMP/notes.md"
       - name: Tag and GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: v${{ needs.release-plan.outputs.version }}
-          VERSION: ${{ needs.release-plan.outputs.version }}
           SHA: ${{ github.event.pull_request.merge_commit_sha }}
         run: |
-          python3 scripts/release/release.py notes --version "$VERSION" --out "$RUNNER_TEMP/notes.md"
           if have=$(gh api "repos/$GITHUB_REPOSITORY/commits/tags/$TAG" --jq .sha 2>/dev/null); then
             if [ "$have" != "$SHA" ]; then echo "::error::the tag $TAG is on another commit"; exit 1; fi
           fi
-          if gh release view "$TAG" > /dev/null 2>&1; then
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
             echo "The release $TAG exists."
           else
-            gh release create "$TAG" --target "$SHA" --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$SHA" --title "$TAG" \
+              --notes-file "$RUNNER_TEMP/notes.md"
           fi
 
   # Off by default: [release] upload = true in .agent/profile.toml, and the secret PLAY_SERVICE_ACCOUNT_JSON.
   release-play:
-    needs: [release-plan, release-build, release-publish]
-    if: needs.release-plan.outputs.upload == 'true' && needs.release-build.outputs.signed == 'yes'
+    needs: [release-plan, release-sign, release-publish]
+    if: needs.release-plan.outputs.upload == 'true' && needs.release-sign.outputs.signed == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -225,6 +257,10 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: release-aab
+      - name: fastlane (before any step that has the key)
+        run: |
+          gem install --user-install --no-document fastlane --version 2.243.0
+          echo "$(ruby -r rubygems -e 'puts Gem.user_dir')/bin" >> "$GITHUB_PATH"
       - name: fastlane supply
         env:
           PLAY_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
@@ -234,8 +270,6 @@ jobs:
             echo "Play upload: skipped: no Play key" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          gem install --user-install --no-document fastlane --version 2.243.0
-          PATH="$(ruby -r rubygems -e 'puts Gem.user_dir')/bin:$PATH"
           trap 'rm -f "$RUNNER_TEMP/play.json"' EXIT
           printf '%s' "$PLAY_JSON" > "$RUNNER_TEMP/play.json"
           fastlane supply --aab "app-$VERSION.aab" --package_name "$APP_ID" --track "$TRACK" \

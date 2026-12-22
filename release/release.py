@@ -63,10 +63,16 @@ def settings(root):
     except tomllib.TOMLDecodeError as e:
         raise Stop(f".agent/profile.toml is not valid TOML: {e}") from e
     have = profile.get("release", {})
+    if not isinstance(have, dict):
+        raise Stop("[release] in .agent/profile.toml is not a table")
     android = have.get("android", "android" if (root / "android" / "app").is_dir() else "")
     found = [n for n in ("package.json", f"{android}/app/build.gradle", f"{android}/app/build.gradle.kts")
              if (root / n).is_file()]
-    return {"enabled": have.get("enabled", profile.get("type") != "data"),
+    try:                                              # a release by default: a [release] table, or a version somewhere
+        versioned = bool(android) or (root / "android").is_dir() or "version" in json.loads(read(root / "package.json") or "{}")
+    except (ValueError, TypeError):
+        versioned = False
+    return {"enabled": have.get("enabled", profile.get("type") != "data" and ("release" in profile or versioned)),
             "versions": have.get("versions", found), "android": android, "build": have.get("build", ""),
             "upload": have.get("upload", False), "track": have.get("track", "internal"),
             "code_base": have.get("code_base"),

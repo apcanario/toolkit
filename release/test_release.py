@@ -295,6 +295,22 @@ class Listing(Repo):
         self.assertIn("no [Unreleased]", self.run_it("part", code=1))
 
 
+class Enabled(Repo):
+    """Which repo has a release when its profile says nothing."""
+
+    def test_a_version_an_android_folder_or_a_table_and_else_none(self):
+        self.assertTrue(self.cfg()["enabled"])
+        self.put("package.json", '{"name": "site"}')
+        self.assertFalse(self.cfg()["enabled"])
+        self.put(".agent/profile.toml", "[release]\nversions = []\n")
+        self.assertTrue(self.cfg()["enabled"])
+        self.put(".agent/profile.toml", 'type = "data"\n')
+        self.put("package.json", '{"version": "1.0.0"}')
+        self.assertFalse(self.cfg()["enabled"])
+        self.put(".agent/profile.toml", "release = 1\n")
+        self.assertIn("is not a table", self.run_it("plan", code=1))
+
+
 class Plan(Repo):
     def test_a_capacitor_app(self):
         self.put("package.json", '{"version": "0.1.0", "devDependencies": {"@capacitor/cli": "8"}}')
@@ -375,6 +391,25 @@ class Workflow(unittest.TestCase):
             self.assertRegex(line, r"@[0-9a-f]{40}$")
         self.assertEqual(self.TEXT.count(": write"), 1)
         self.assertNotIn("git push", self.TEXT)
+
+    def jobs(self):
+        parts = re.split(r"(?m)^  (release-[\w-]+):\n", self.TEXT)
+        return dict(zip(parts[1::2], parts[2::2]))
+
+    def test_the_key_is_only_in_a_job_that_runs_no_code_of_the_repo(self):
+        jobs = self.jobs()
+        self.assertEqual([n for n, body in jobs.items() if "secrets.ANDROID_" in body], ["release-sign"])
+        for word in ("actions/checkout", "npm ", "gradlew", "scripts/release", "github.token"):
+            self.assertNotIn(word, jobs["release-sign"])
+        self.assertNotIn("secrets.", jobs["release-build"])
+
+    def test_the_token_and_the_play_key_meet_no_code_of_the_repo(self):
+        jobs = self.jobs()
+        step = next(s for s in jobs["release-publish"].split("      - ") if "GH_TOKEN" in s)
+        self.assertNotIn("release.py", step)
+        play = jobs["release-play"]
+        self.assertLess(play.index("gem install"), play.index("secrets.PLAY_SERVICE_ACCOUNT_JSON"))
+        self.assertNotIn("gem install", play[play.index("secrets.PLAY_SERVICE_ACCOUNT_JSON"):])
 
     def test_no_job_has_the_name_of_a_required_check(self):
         sys.path.insert(0, str(HERE.parent / "guard" / "files" / "scripts" / "guard"))

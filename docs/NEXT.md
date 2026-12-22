@@ -1,11 +1,11 @@
 # Next
 
-Release path built (`v0.24.0`, 2026-12-22, step P10): `release/`, in the template and in `drift/`. No repo uses it yet.
+Release path built (`v0.26.0`, 2026-12-22, step P10): `release/`, in the template and in `drift/`. No repo uses it yet.
 
 ## Open from P10
 - Pilot in `ram`: the steps are in the pull request.
 - Not seen: a merge of a release pull request on GitHub (tag, GitHub Release), a signed bundle with the real key, a `fastlane supply` run.
-- From the review, not repaired (not blocking): CRLF line ends are lost; `npm ci` runs in the job that gets the signing key; `scripts/release/` is not in the guard's label paths; a build that fails after the merge leaves a version with no tag; esc, rdr and 4rk4d3 name their signing secrets differently.
+- From the review, not repaired (not blocking): CRLF line ends are lost; `scripts/release/` is not in the guard's label paths and has no deny rule (`guard/` was outside step P10: add `scripts/release/` to the pattern in `guard.yml` and an Edit deny rule in `guard/settings.json`); esc, rdr and 4rk4d3 name their signing secrets differently.
 - Play: the service account steps in `release/README.md` are marked unverified.
 - `4rk4d3` keeps its app in `android-app/` and names its secrets `RLX_*`: it needs `android = "android-app/android"` and the four `ANDROID_*` secrets.
 
