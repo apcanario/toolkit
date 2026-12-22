@@ -23,8 +23,8 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 /* ---- Key. On: its colour runs in from the left. Held: the hatched frame. Off: a hole in the plate ---- */
 .key { position: relative; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: var(--hit); padding: 0 8px; white-space: nowrap; border-radius: var(--r6); background: linear-gradient(var(--c), var(--c)) 0 0 / 0 100% no-repeat, var(--key); transition: background-size var(--wipe) linear; }
 .key .ic { order: -1; }
-.key::before, .lid::before, .track::before { content: ""; position: absolute; inset: 0; padding: 5px; border-radius: inherit; background: repeating-linear-gradient(-45deg, var(--h, var(--ink)) 0 5px, transparent 5px 10px) 0 0 / 14.142px 14.142px; -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 0; pointer-events: none; }
-:is(.key, .lid, .track):active:not(:disabled, [aria-disabled="true"])::before, .key[aria-busy="true"]::before { opacity: 1; }
+/* the frame is made only while it shows: a mask on each key costs time in a swap */
+:is(.key, .lid, .track):active:not(:disabled, [aria-disabled="true"])::before, .key[aria-busy="true"]::before { content: ""; position: absolute; inset: 0; padding: 5px; border-radius: inherit; background: repeating-linear-gradient(-45deg, var(--h, var(--ink)) 0 5px, transparent 5px 10px) 0 0 / 14.142px 14.142px; -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; }
 .key[aria-busy="true"]::before { animation: march var(--step) linear infinite; } .key[aria-busy="true"] { cursor: progress; }
 @keyframes march { to { background-position: 14.142px 0; } }
 .key:is([aria-pressed="true"], [aria-checked="true"]) { background-size: 100% 100%; color: var(--on); --h: var(--on); font-weight: 700; }
