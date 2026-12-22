@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-22 — Step S5: esc and ram drawn from the apps (no version)
+- `ui/fronts/{esc,ram}/`: all 12 parts in both modes, drawn beside the running apps at 390 px. What an app does not have takes the shape of its nearest relative: the switch of ram is the tick box of its focus view, its slider is a tile that fills with ink; the pager of esc is its breath ring, its rows are the bands of Slide, its toast button is the middle of the pan. The tabs of esc are its mode bar, so they are not marked as new any more.
+- Each tile is filled from 320 to 1920 px: words take their size from the tile, a wide or a high tile shows more.
+- `ui/gallery/front_tokens.py` (new): the tokens of a look are made from the token file of its app and a short list of what the gallery adds. The board does not build when they do not agree; `--app <name> <clone>` names each difference with the app as it is now.
+- `ui/lib/parts/tabs.html`: a view has a title and a line, as in both apps. No library code changed.
+- The test that a page rule does not reach the grid sets no padding on the page now: the words take their size from the tile, so a narrower board has smaller words.
+
 ## 2026-12-22 — Steps S3 and S4: all 12 parts (no version)
 - `ui/lib/`: choice, switch, tabs, disclosure, pager, field and toast; card and row as contract files with no code. Each part has its contract and its bare markup. `data-controlled`: the app draws the state, the library sends `partchange` and writes nothing.
 - Repaired: a reset of a form in a shadow root did not reach a slider.

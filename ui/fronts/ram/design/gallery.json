@@ -1,0 +1,10 @@
+{
+  "source": {"repo": "https://github.com/apcanario/ram", "file": "design/tokens.json", "commit": "ae5a49d8cde570ef3f2e51dc584bc9d9c90107ae", "sha256": "0bed9d76cf5d7400864636f6d1b34511dfd56df0895eab6505a8217f49f4b78b"},
+  "mode": "light",
+  "pairs": [{"fg": "text", "bg": "ground"}, {"fg": "on-fill", "bg": "fill"}, {"fg": "press", "bg": "work"}, {"fg": "press", "bg": "personal"}, {"fg": "press", "bg": "family"}, {"fg": "press", "bg": "sports"}, {"fg": "press", "bg": "shomen"}, {"fg": "press", "bg": "coaching"}, {"fg": "press", "bg": "apps"}],
+  "add": {
+    "press": ["#0b0b0b", "The black on a hue. In the app it is --ink; a hue keeps black text in the mode that turns the ground and the ink around"],
+    "stock": ["#F1E9DA", "The cream on that black. In the app it is --cream"]
+  },
+  "other": {"cream": "#0b0b0b", "ink": "#F1E9DA"}
+}

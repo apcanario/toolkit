@@ -1,0 +1,534 @@
+{
+  "$extensions": {
+    "com.apcanario.toolkit": {
+      "format": "2025.10 subset",
+      "targets": [
+        {
+          "set": "base",
+          "at": [],
+          "selector": ":root"
+        },
+        {
+          "set": "body",
+          "at": [],
+          "selector": "body"
+        },
+        {
+          "set": "sheet",
+          "at": [],
+          "selector": "#sheet"
+        }
+      ],
+      "pairs": [
+        {
+          "fg": "fg",
+          "bg": "b1"
+        },
+        {
+          "fg": "fg",
+          "bg": "b2"
+        },
+        {
+          "fg": "fg",
+          "bg": "c1"
+        },
+        {
+          "fg": "fg",
+          "bg": "c2"
+        },
+        {
+          "fg": "fg",
+          "bg": "c3"
+        },
+        {
+          "fg": "accent",
+          "bg": "b1"
+        },
+        {
+          "fg": "accent",
+          "bg": "b2"
+        },
+        {
+          "fg": "accent",
+          "bg": "c1"
+        },
+        {
+          "fg": "accent",
+          "bg": "c2"
+        },
+        {
+          "fg": "accent",
+          "bg": "c3"
+        }
+      ],
+      "base": "base"
+    }
+  },
+  "sets": {
+    "base": {
+      "semantic": {
+        "c1": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1647,
+              0.498,
+              0.8157
+            ],
+            "hex": "#2a7fd0"
+          },
+          "$description": "The page's four light slots and two base slots. Here: Lagoon, before the script runs. main.js sets them from the palette the user picks (engine/theme.js)."
+        },
+        "c2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.098,
+              0.702,
+              0.6902
+            ],
+            "hex": "#19b3b0"
+          }
+        },
+        "c3": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2078,
+              0.7686,
+              0.5569
+            ],
+            "hex": "#35c48e"
+          }
+        },
+        "c4": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1647,
+              0.498,
+              0.8157
+            ],
+            "hex": "#2a7fd0"
+          }
+        },
+        "b1": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0431,
+              0.2078,
+              0.3451
+            ],
+            "hex": "#0b3558"
+          }
+        },
+        "b2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0588,
+              0.3529,
+              0.298
+            ],
+            "hex": "#0f5a4c"
+          }
+        },
+        "fg": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hex": "#ffffff"
+          }
+        },
+        "muted-opacity": {
+          "$type": "number",
+          "$value": 0.82,
+          "$description": "Kit: muted. esc makes quiet text with opacity, not with a colour."
+        },
+        "accent": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7765,
+              1.0,
+              0.9333
+            ],
+            "hex": "#c6ffee"
+          }
+        },
+        "line": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "alpha": 0.34,
+            "hex": "#ffffff"
+          }
+        },
+        "line-sunk": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "alpha": 0.14,
+            "hex": "#ffffff"
+          },
+          "$description": "Not in the kit: the edge of a sunk surface is weaker than that of a raised one."
+        },
+        "surface": {
+          "$type": "string",
+          "$value": "linear-gradient(145deg, rgba(255, 255, 255, .30), rgba(255, 255, 255, .07))"
+        },
+        "surface-sunk": {
+          "$type": "string",
+          "$value": "linear-gradient(145deg, rgba(3, 35, 50, .36), rgba(255, 255, 255, .10))",
+          "$description": "Not in the kit: the second glass layer, pressed into the page (track, card badge)."
+        },
+        "shadow": {
+          "$type": "string",
+          "$value": "-6px -6px 16px rgba(190, 255, 245, .14), 9px 13px 26px rgba(3, 30, 45, .48), inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -10px 18px rgba(3, 40, 55, .16)"
+        },
+        "shadow-sunk": {
+          "$type": "string",
+          "$value": "inset 5px 6px 12px rgba(3, 30, 45, .5), inset -4px -4px 10px rgba(200, 255, 245, .16)",
+          "$description": "Not in the kit: relief shadow and light of a sunk surface at rest."
+        },
+        "shadow-pressed": {
+          "$type": "string",
+          "$value": "inset 5px 6px 12px rgba(3, 30, 45, .55), inset -4px -4px 10px rgba(200, 255, 245, .16)",
+          "$description": "Kit: chip-on-shadow. Here also each raised button under a finger."
+        },
+        "scrim": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0078,
+              0.0863,
+              0.1333
+            ],
+            "alpha": 0.55,
+            "hex": "#021622"
+          }
+        },
+        "font": {
+          "$type": "fontFamily",
+          "$value": [
+            "Inter",
+            "system-ui",
+            "sans-serif"
+          ]
+        },
+        "font-display": {
+          "$type": "fontFamily",
+          "$value": [
+            "Instrument Serif",
+            "serif"
+          ],
+          "$description": "Not in the kit: titles, the word of the breath and small captions."
+        },
+        "text-s": {
+          "$type": "dimension",
+          "$value": {
+            "value": 12,
+            "unit": "px"
+          },
+          "$description": "Three text sizes that repeat; the kit has one, control-size."
+        },
+        "text-m": {
+          "$type": "dimension",
+          "$value": {
+            "value": 13,
+            "unit": "px"
+          }
+        },
+        "text-l": {
+          "$type": "dimension",
+          "$value": {
+            "value": 15,
+            "unit": "px"
+          }
+        },
+        "control-weight": {
+          "$type": "fontWeight",
+          "$value": 500
+        },
+        "display-weight": {
+          "$type": "fontWeight",
+          "$value": 400,
+          "$description": "Not in the kit: the one weight of font-display."
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": {
+            "value": 16,
+            "unit": "px"
+          }
+        },
+        "radius-pill": {
+          "$type": "dimension",
+          "$value": {
+            "value": 99,
+            "unit": "px"
+          },
+          "$description": "Kit: button-radius, choice-track-radius, tab-radius."
+        },
+        "border": {
+          "$type": "dimension",
+          "$value": {
+            "value": 1,
+            "unit": "px"
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": {
+            "value": 6,
+            "unit": "px"
+          }
+        },
+        "gap-wide": {
+          "$type": "dimension",
+          "$value": {
+            "value": 12,
+            "unit": "px"
+          },
+          "$description": "Not in the kit as a global: the gap between unlike parts of one row."
+        },
+        "page-gap": {
+          "$type": "string",
+          "$value": "clamp(8px, 1.7vh, 16px)",
+          "$description": "Not in the kit: the gap between the parts of the page, less on a low screen."
+        },
+        "page-width": {
+          "$type": "dimension",
+          "$value": {
+            "value": 440,
+            "unit": "px"
+          },
+          "$description": "Kit: sheet-width. The page column has the same width."
+        },
+        "press-scale": {
+          "$type": "number",
+          "$value": 0.96
+        },
+        "disabled-opacity": {
+          "$type": "number",
+          "$value": 0.42
+        },
+        "ease-slide": {
+          "$type": "string",
+          "$value": "cubic-bezier(.3, .8, .3, 1)",
+          "$description": "Not in the kit: the curve of what slides to a new place."
+        },
+        "time-press": {
+          "$type": "duration",
+          "$value": {
+            "value": 0.12,
+            "unit": "s"
+          },
+          "$description": "SPEC section 8. The kit has motion-release and motion-sheet only."
+        },
+        "time-release": {
+          "$type": "duration",
+          "$value": {
+            "value": 0.26,
+            "unit": "s"
+          }
+        },
+        "time-morph": {
+          "$type": "duration",
+          "$value": {
+            "value": 0.22,
+            "unit": "s"
+          },
+          "$description": "Play and pause change into each other."
+        },
+        "time-slide": {
+          "$type": "duration",
+          "$value": {
+            "value": 0.28,
+            "unit": "s"
+          },
+          "$description": "The thumb of the mode bar, the chevron."
+        },
+        "time-state": {
+          "$type": "duration",
+          "$value": {
+            "value": 0.32,
+            "unit": "s"
+          },
+          "$description": "A state or layout change."
+        },
+        "time-palette": {
+          "$type": "duration",
+          "$value": {
+            "value": 2.5,
+            "unit": "s"
+          },
+          "$description": "The cross-fade between palettes; FADE in engine/visual.js is the same."
+        },
+        "motion-release": {
+          "$type": "string",
+          "$value": "{semantic.time-release} cubic-bezier(.2, .9, .3, 1.2)"
+        },
+        "motion-sheet": {
+          "$type": "string",
+          "$value": "{semantic.time-state} {semantic.ease-slide}"
+        }
+      },
+      "component": {
+        "chip-on-bg": {
+          "$type": "string",
+          "$value": "linear-gradient(145deg, rgba(3, 35, 50, .42), rgba(255, 255, 255, .12))"
+        },
+        "chip-on-border": {
+          "$type": "string",
+          "$value": "{semantic.border} solid rgba(255, 255, 255, .18)"
+        },
+        "seg-on-bg": {
+          "$type": "string",
+          "$value": "linear-gradient(145deg, rgba(255, 255, 255, .36), rgba(255, 255, 255, .12))",
+          "$description": "Kit: chip-on-bg inside .k-seg."
+        },
+        "seg-on-shadow": {
+          "$type": "string",
+          "$value": "4px 6px 12px rgba(3, 30, 45, .5), inset 0 1px 0 rgba(255, 255, 255, .55)",
+          "$description": "Kit: chip-on-shadow inside .k-seg."
+        },
+        "button-pad": {
+          "$type": "string",
+          "$value": "11px 26px"
+        },
+        "card-radius": {
+          "$type": "dimension",
+          "$value": {
+            "value": 24,
+            "unit": "px"
+          }
+        },
+        "sheet-radius": {
+          "$type": "string",
+          "$value": "30px 30px 0 0"
+        },
+        "sheet-height": {
+          "$type": "string",
+          "$value": "92%"
+        },
+        "more-radius": {
+          "$type": "dimension",
+          "$value": {
+            "value": 18,
+            "unit": "px"
+          }
+        },
+        "more-pad": {
+          "$type": "string",
+          "$value": "13px 18px"
+        },
+        "slider-fill": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "alpha": 0.85,
+            "hex": "#ffffff"
+          }
+        },
+        "slider-track": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0118,
+              0.1373,
+              0.1961
+            ],
+            "alpha": 0.4,
+            "hex": "#032332"
+          }
+        },
+        "slider-track-size": {
+          "$type": "dimension",
+          "$value": {
+            "value": 12,
+            "unit": "px"
+          }
+        },
+        "slider-track-radius": {
+          "$type": "dimension",
+          "$value": {
+            "value": 9,
+            "unit": "px"
+          }
+        },
+        "slider-track-shadow": {
+          "$type": "string",
+          "$value": "inset 3px 4px 8px rgba(3, 30, 45, .5), inset -2px -2px 6px rgba(200, 255, 245, .16)"
+        },
+        "slider-thumb": {
+          "$type": "string",
+          "$value": "radial-gradient(circle at 35% 30%, #fff, #cfeee9)"
+        },
+        "slider-thumb-size": {
+          "$type": "dimension",
+          "$value": {
+            "value": 30,
+            "unit": "px"
+          }
+        },
+        "slider-thumb-border": {
+          "$type": "string",
+          "$value": "{semantic.border} solid rgba(255, 255, 255, .7)"
+        },
+        "slider-thumb-shadow": {
+          "$type": "string",
+          "$value": "5px 7px 14px rgba(3, 30, 45, .55), -3px -3px 8px rgba(190, 255, 245, .2)"
+        }
+      }
+    },
+    "body": {
+      "semantic": {
+        "bg": {
+          "$type": "string",
+          "$value": "radial-gradient(110vw 48vh at 88% 6%, color-mix(in srgb, {semantic.c1} 80%, transparent), transparent 70%), radial-gradient(120vw 52vh at 2% 42%, color-mix(in srgb, {semantic.c2} 85%, transparent), transparent 70%), radial-gradient(130vw 56vh at 82% 80%, color-mix(in srgb, {semantic.c3} 80%, transparent), transparent 70%), radial-gradient(90vw 40vh at 8% 100%, color-mix(in srgb, {semantic.c4} 70%, transparent), transparent 70%), linear-gradient(170deg, {semantic.b1}, color-mix(in srgb, {semantic.b1}, {semantic.b2}) 55%, {semantic.b2})",
+          "$description": "On body, where main.js sets the palette slots. It is not inherited (style.css): a child that needs it says --bg: inherit."
+        }
+      }
+    },
+    "sheet": {
+      "semantic": {
+        "sheet-bg": {
+          "$type": "string",
+          "$value": "linear-gradient(145deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .05)), linear-gradient(165deg, color-mix(in srgb, {semantic.c1} 45%, {semantic.b1}), color-mix(in srgb, {semantic.c2} 35%, color-mix(in srgb, {semantic.b1}, {semantic.b2})) 60%, color-mix(in srgb, {semantic.c3} 30%, {semantic.b2}))",
+          "$description": "On the sheet, which takes the slots from body."
+        }
+      }
+    }
+  }
+}
