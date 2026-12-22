@@ -8,7 +8,8 @@ OUT=${OUT:-smoke-out}
 mkdir -p "$OUT"
 HERE=$(dirname "$0")
 
-adb install -r "$APK"
+adb uninstall "$APP" > /dev/null 2>&1 || true   # an old service worker or its cache must not show the last page
+adb install "$APK"
 adb logcat -c
 ACTIVITY=$(adb shell cmd package resolve-activity --brief "$APP" | tr -d '\r' | tail -1)
 adb shell am start -W -n "$ACTIVITY"
