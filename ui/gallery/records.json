@@ -46,8 +46,8 @@
   "width": 390,
   "runs": 56,
   "looks": 8,
-  "median": 65,
-  "worst": 96,
+  "median": 113,
+  "worst": 170,
   "limit": 200
  }
 }
