@@ -7,7 +7,8 @@ import { RULES, type When } from './rules/index.ts';
 import { serve } from './serve.ts';
 
 export interface Found { page: string; theme: Theme; via: Via; width: number | null; rule: Rule; detail: string }
-export interface Checked { findings: Found[]; examined: Partial<Record<Rule, number>>; notes: string[] }
+export interface Note { page: string; detail: string }   // one case: one text at one width, theme and path
+export interface Checked { findings: Found[]; examined: Partial<Record<Rule, number>>; notes: Note[] }
 type Resolved = ReturnType<typeof resolveConfig>;
 
 async function watch(ctx: BrowserContext, page: Page, origin: string): Promise<Events> {
@@ -49,7 +50,7 @@ export async function checkPage(browser: Browser, origin: string, path: string, 
   const opts: Opts = { ...cfg, theme, events };
   const add = (rule: Rule, width: number | null, r: { findings: string[]; examined: number; notes?: string[] }, tail = '') => {
     out.examined[rule] = (out.examined[rule] ?? 0) + r.examined;
-    out.notes.push(...(r.notes ?? []));
+    out.notes.push(...(r.notes ?? []).map(detail => ({ page: path, detail })));
     for (const d of new Set(r.findings)) out.findings.push({ page: path, theme, via, width, rule, detail: d + tail });
   };
   const run = async (when: When, width: number | null, tail = '') => {
@@ -105,7 +106,8 @@ export function verifySite(site: SiteConfig): void {
   test.describe.configure({ mode: 'parallel' });
   const meta = { pages: cfg.pages, widths: cfg.widths, themes: cfg.themes, rules: cfg.rules, allowEmpty: cfg.allowEmpty };
   for (const path of cfg.pages) for (const theme of cfg.themes) {
-    test(`${path} ${theme}`, async ({ browser, origin }, info) => {
+    // the annotation tells the reporter which tests are the pack's, so it can name one that did not finish
+    test(`${path} ${theme}`, { annotation: { type: 'verify', description: path } }, async ({ browser, origin }, info) => {
       const r = await checkTheme(browser, origin, path, cfg, theme);
       await info.attach('verify', { contentType: 'application/json', body: JSON.stringify({ ...r, meta }) });
       expect(r.findings.map(f => `${f.rule} [${f.width ?? '-'} ${f.via}] ${f.detail}`)).toEqual([]);

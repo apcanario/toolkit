@@ -1,12 +1,27 @@
 # Changelog
 
-## 2026-12-22 — v0.11.0 (Step G6, component kit)
+## 2026-12-22 — v0.15.0 (Step G6, component kit)
 - `ui/kit.css`, `ui/kit.js`: ten components on native HTML with no look of their own: button, card, sheet, choice, tab bar, list row, disclosure, pager, slider, text field. No dependency, no build step. The kit adds roles, keys and state; it makes, moves and removes no node.
 - `ui/contract.json`: 90 `--k-` token names, 14 semantic `--ks-` names, and `--k-accent` for one element. `ui/tokens/base.css` fills the 90 from the 14.
 - Token files `rdr`, `ram` and `esc` from the CSS of the apps, a source line for each value, `@gap` lines for what tokens cannot reach; `plain`, an example with 14 values, light and dark.
 - `ui/check.mjs`: fails on a missing or extra name, on a literal in the kit, and on a copy that differs (`--copy`). `ui/check.test.mjs`: 65 tests.
 - `ui/gallery/` (made by `build.py`): one page for each system and `compare.html`. 43 Playwright tests of keys, roles and states on a fixture page per component; the rule pack runs on every gallery page. CI runs all of them.
 - Finding: the look of esc has text under the WCAG AA contrast; axe does not measure text on a gradient, so the rule pack does not fail on it.
+
+## 2026-12-22 — v0.13.0 (Step P5, fixes from the board review)
+- Changed commands: `check` writes nothing (new `reset-claims`), and fails on more cases, among them a stale `docs/BACKLOG.md`; its exit codes are the same. `next` prints the six action lines; new `next --agent`. `done` refuses an inbox or blocked item and writes `closed`. `add` refuses size `L` and a closed state. `view` refuses a hand-written file (`--force`) and lists done newest first. `sweep` checks first, keeps one marked section per board in `WAITING.md`, replaces only the first `next.md` row of a board, and writes nothing with no board.
+- An `inbox` item with `needs_pedro` is shown; no action line is dropped; a UTF-8 BOM, CRLF and a cp1252 console work.
+- Second read: `sweep` refuses rather than drop text from `WAITING.md`; a label given twice fails `check`; a `First:` line at the top; `<` is escaped outside code.
+- `board/test_board.py`: 51 tests.
+
+## 2026-12-22 — v0.11.0 (Step C3 repair, contrast)
+- `verify/rules/contrast.ts`: HTML text that axe leaves "incomplete" (a pseudo-element, a ground smaller than the line, lines over different elements) is now computed by the pack: the text colour over everything painted under points of the text, with alpha and opacity, against axe's own threshold (3:1 for large text, else 4.5:1). Before, such text was only listed and the run passed at any contrast.
+- Still not measured, with the reason: an image, a gradient, a filter or a covering pseudo-element behind the text; a text shadow axe cannot read; text in a frame or shadow tree; SVG text.
+- `verify-report.json`: `not_measured` is now a list of `{ page, detail, cases }` (it was a list of selectors without a page). The log has one line per page with the elements, the cases and the reasons.
+- The summary line gives the count and the pages of what is not measured.
+- A page test that does not finish (out of time, an error, never started) is counted and named: `verify: FAILED`, `ok: false` and `unfinished` in the report. Before, the line said `verify: ok` (the exit code was already 1), and a run where no test finished wrote no report.
+- 8 new tests and 9 fixture pages.
+- `workflows/full-nightly.yml`: `include-hidden-files: true` on the three ledger uploads; `actions/upload-artifact@v4` leaves out `.gate/` without it, so no ledger was uploaded. A test checks each upload. Repos that copied the template must copy the line too.
 
 ## 2026-12-22 — v0.10.0 (Step F3, motion)
 - `media/motion.py`: records a canvas app that exposes `window.__capture = { duration, seek(t) }` with `?capture=1`. Seeks each frame at 30 fps, takes a screenshot of the canvas, pipes it to ffmpeg, writes an MP4 (H.264, faststart) and a WebM (VP9), both yuv420p and tagged BT.709. `[[clips]]` in `media.toml` sets `seconds`, `size` and `max_bytes`.

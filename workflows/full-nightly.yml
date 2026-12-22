@@ -147,6 +147,7 @@ jobs:
         with:
           name: gate-ledger-unit
           path: .gate/ledger.json
+          include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 14
 
@@ -220,6 +221,7 @@ jobs:
         with:
           name: gate-ledger-${{ matrix.part }}
           path: .gate/ledger.json
+          include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 14
 
@@ -318,6 +320,7 @@ jobs:
         with:
           name: gate-ledger
           path: .gate/ledger.json
+          include-hidden-files: true
           retention-days: 30
 
       - name: Open or update "Full run failed" issue
