@@ -274,7 +274,8 @@ test('the hook of the host page: load, shown, and an answer of its own when a lo
 
 // ---- the records and the foundations -----------------------------------------------------------------------------------------------------------
 test('the page shows no number that is not in records.json', async ({ page }) => {
-  const known = new Set((JSON.stringify(RECORDS).match(/\d+(\.\d+)?/g) ?? []));
+  // as numbers: the page writes 55.0 kB, and 55.0 is 55 in JSON
+  const known = new Set((JSON.stringify(RECORDS).match(/\d+(\.\d+)?/g) ?? []).map(Number));
   await page.goto(FILE);
   expect(RECORDS.looks).toBe(LOOKS.length);
   expect(RECORDS.parts).toBe(PARTS.length);
@@ -287,8 +288,8 @@ test('the page shows no number that is not in records.json', async ({ page }) =>
     await expect.poll(() => page.locator('.records').innerText()).toContain('kB');
     const said = `${await page.locator('body > header').innerText()} ${await page.locator('.records').innerText()}`, numbers = said.match(/\d+(\.\d+)?/g)!;
     expect(numbers.length).toBeGreaterThan(6);
-    expect(numbers.filter(n => !known.has(n)), said).toEqual([]);
-    expect(said).toContain(`${RECORDS.fronts[look].kB} kB`);
+    expect(numbers.filter(n => !known.has(Number(n))), said).toEqual([]);
+    expect(said).toContain(`${RECORDS.fronts[look].kB.toFixed(1)} kB`);
   }
 });
 
