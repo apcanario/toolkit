@@ -6,7 +6,7 @@ name: guard
 
 on:
   pull_request_target: # zizmor: ignore[dangerous-triggers] no checkout, no code of the pull request
-    types: [opened, reopened, synchronize, edited, labeled, unlabeled]
+    types: [opened, reopened, synchronize, labeled, unlabeled]
 
 permissions: {}
 
@@ -31,7 +31,7 @@ jobs:
         run: |
           set -euo pipefail
           case "$COUNT" in ''|*[!0-9]*) echo "::error::no file count from GitHub"; exit 1 ;; esac
-          # Read now, not from the event: an edit just after a push still has the old label in its event.
+          # Read now, not from the event: an event that comes just after a push still has the old label.
           labelled=$(gh api "repos/$REPO/issues/$PR/labels" --jq 'any(.[]; .name == "guard-change")')
           # One JSON string per line, so that a file name can hold any character. A rename counts with its old name.
           gh api --paginate "repos/$REPO/pulls/$PR/files?per_page=100" \
@@ -43,7 +43,7 @@ jobs:
           guarded='"(\.github/|\.claude/|\.agent/|scripts/guard/|\.gitleaks\.toml"|\.gitleaksignore")'
           if ! grep -Ei "$guarded" "$RUNNER_TEMP/files"; then
             echo "No guarded file changed."
-          elif [ "$labelled" = true ] && [ "$ACTION" != synchronize ]; then
+          elif [ "$labelled" = true ] && [ "$ACTION" != synchronize ] && [ "$ACTION" != reopened ]; then
             echo "Guarded files changed. The label guard-change is set."
           else
             if [ "$labelled" = true ]; then

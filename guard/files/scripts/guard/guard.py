@@ -177,6 +177,7 @@ def verify(base, ci):
             return []
         if ci:
             print(out, flush=True)
+        notes.extend(l.removeprefix("gate: note: ") for l in out.splitlines() if l.startswith("gate: note: "))
         if proc.returncode == 0:
             return []
         ran, mark, report = out.rpartition("\n{\n")        # the output of the tests, then gate.py's report
@@ -222,7 +223,7 @@ def kind(base):
     code = False
     if os.path.isfile(".agent/gate.toml"):
         out, proc = command([sys.executable, ".agent/gate.py", "plan", "--base", base])
-        code = proc.returncode != 0 or json.loads(out)["kind"] != "nothing"
+        code = proc.returncode != 0 or '"kind": "nothing"' not in out
     elif profile().get("commands", {}).get("check"):
         code = bool(source(files, profile()))
     return {"code": code, "workflows": any(f.startswith(".github/workflows/") for f in files)}

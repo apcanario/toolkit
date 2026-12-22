@@ -111,7 +111,7 @@ def repo_files(repo: str) -> list:
 def make_plan(cfg: dict, changed: list, full: bool = False, only_part: str | None = None) -> dict:
     g, smoke, unit, q = cfg["gate"], cfg["smoke"], cfg["unit"], cfg["quarantine"]
     plan = {"changed": changed, "kind": None, "typecheck": None, "unit": None, "parts": [],
-            "quarantined": [], "seed": {}, "build": None, "reasons": {}}
+            "quarantined": [], "seed": {}, "build": None, "reasons": {}, "unlisted": []}
     if full:
         plan["kind"] = "full"
         parts = [only_part] if only_part else list(smoke["parts"])
@@ -130,6 +130,9 @@ def make_plan(cfg: dict, changed: list, full: bool = False, only_part: str | Non
             plan["kind"] = "nothing"
             return plan
         forced = [f for f in code if matches(f, g["force"])]
+        # a file in no list: nobody said what it can break, so it never plans "nothing"
+        known = g["source"] + g["shared"] + g["force"] + mapped + smoke["default_for"]
+        loose = plan["unlisted"] = [f for f in code if not matches(f, known)]
         reasons: dict = {}
         if forced:
             plan["kind"] = "force"
@@ -150,7 +153,12 @@ def make_plan(cfg: dict, changed: list, full: bool = False, only_part: str | Non
             src += sorted({t for f in code for glob, ts in by_path.items() if matches(f, [glob]) for t in ts} - set(src))
             if src and unit.get("related"):
                 plan["unit"] = unit["related"] + " " + " ".join(shlex.quote(f) for f in src)
-        if any(matches(f, g["source"] + g["force"]) for f in code):
+            if loose:      # the full unit suite, and the default parts; a repo that names no default runs every part
+                plan["kind"] = "unlisted"
+                plan["unit"] = unit.get("full")
+                for p in smoke["default"] or smoke["parts"]:
+                    reasons.setdefault(p, []).append("not listed: " + ", ".join(loose))
+        if loose or any(matches(f, g["source"] + g["force"]) for f in code):
             plan["typecheck"] = unit.get("typecheck")
         parts = [p for p in smoke["parts"] if p in reasons]
         plan["reasons"] = {p: reasons[p] for p in parts}
@@ -283,6 +291,9 @@ def main(argv=None) -> int:
         ap.error("--part needs --full")
     changed = [] if a.full else changed_files(repo, a.base)
     plan = make_plan(cfg, changed, full=a.full, only_part=a.part)
+    if plan["unlisted"]:
+        print(f"gate: note: not in any list of gate.toml: {', '.join(plan['unlisted'])}. "
+              "List each one (gate.docs: it needs no test).", file=sys.stderr, flush=True)
     if a.command == "plan":
         print(json.dumps(plan, indent=2))
         return 0

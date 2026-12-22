@@ -175,6 +175,15 @@ class Verify(Repo):
         code, out = self.sh("verify.sh", env={"GH_TOKEN": "x"})
         self.assertNotIn("FAIL gate", out)
 
+    def test_a_file_that_no_list_names_runs_the_tests(self):
+        self.put("android/build.gradle", "x\n")
+        self.put("check.py", "import sys; sys.exit(1)\n")
+        self.records()
+        self.assertEqual(self.sh("run.sh", "kind")[1].split(), ["code=true", "workflows=false"])
+        code, out = self.sh("verify.sh")
+        self.assertIn("FAIL gate: failed: unit", out)
+        self.assertIn("note: not in any list of gate.toml: android/build.gradle", out)
+
     def test_broken_board_fails(self):
         self.put("backlog/01-first.md", ITEM.replace("size: S", "size: L"))
         self.assertIn("FAIL board", self.sh("verify.sh")[1])
@@ -424,6 +433,7 @@ esac''')
         got = self.job([[".github/workflows/gate.yml"]], "true", action="synchronize")
         self.assertEqual(got.returncode, 1)
         self.assertIn("-X DELETE repos/o/r/issues/1/labels/guard-change", self.log.read_text())
+        self.assertEqual(self.job([[".github/workflows/gate.yml"]], "true", action="reopened").returncode, 1)
         self.assertEqual(self.job([["src/a.js"]], "true", action="synchronize").returncode, 0)
 
     def test_no_file_count_fails(self):

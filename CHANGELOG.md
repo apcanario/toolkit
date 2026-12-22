@@ -5,7 +5,8 @@
 - `gate`: one job, no path filter; it decides inside whether tests and workflow tools run, and writes its seconds as a notice. `guard`: `pull_request_target`, no checkout; a change to the rules needs the label `guard-change`, which a new commit removes.
 - A repo with no `gate.toml` runs `commands.check` of its profile; `gate` is never green without a note when no test runs.
 - Pinned: gitleaks 8.30.1 (image digest), actionlint 1.7.12 (Go module), zizmor 1.33.1 (wheel hash).
-- 39 tests, one planted case per failure. CI installs the three tools.
+- `gate/gate.py`: a changed file that no list of `gate.toml` names no longer plans "nothing"; it runs `unit.full` and the default parts (every part when there is no default), with a note. 2 tests.
+- 40 tests, one planted case per failure. CI installs the three tools.
 - Not done: the install in `ram`; `ruleset.sh` was not run against GitHub.
 
 ## 2026-12-22 — v0.13.0 (Step P5, fixes from the board review)
