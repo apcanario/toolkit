@@ -10,6 +10,7 @@ Lean test gate: from the files changed since a base ref, run only what they can 
    (changed-file glob -> parts), `seed.small` (env of the small seed tier), `quarantine.parts|tests`.
    **A changed file in none of these lists** (kind `unlisted`) runs `unit.full` and the parts in `smoke.default`; with no
    default, every part. The gate prints a note that names the file. List it: in `gate.docs` when it needs no test.
+   A file listed only in `gate.shared` starts no step: it changes each fingerprint, the plan is `nothing` and the gate prints a note that names it.
 3. Add `.gate/` to `.gitignore`. The smoke script reads the part from `smoke.parts_env`.
    **The tier rule, the same in every repo:** the gate runs every step with `GATE_TIER=small` (row gate) or
    `GATE_TIER=full` (full run). A test or smoke check that loops over seeds or cases uses its small count when

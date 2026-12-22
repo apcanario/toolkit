@@ -87,3 +87,9 @@ Board fixes from the review (`v0.13.0`, step P5): `board/`. `ram` keeps a copy o
 ## Open from F1 (for F2)
 - Chromium: pip's Playwright 1.66.1 wants Chromium revision 1260; this cloud ships 1243. `common.browser()` falls back to `/opt/pw-browsers/chromium`. CI installs the matching build with `npx playwright install`.
 - Read-only look at the old per-repo scripts (`ram/tools/play-shots.js`, `groovebox/tools/shots.py`, ...) was not done: those repos are not attached. F2 and F6 must check each screen list against them.
+
+Drift page built (`v0.21.0`, 2026-12-22, step P7): `drift/drift.py`; the job `gate` has time limits.
+
+## Open from P7
+- After the merge, each repo with the guard is behind: `guard/install.py`, label `guard-change`. Their `full-nightly.yml` copies need the new template for the budget check.
+- The time limits are not yet seen on GitHub Actions in a repo with the guard.

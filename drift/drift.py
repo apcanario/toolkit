@@ -1,0 +1,566 @@
+#!/usr/bin/env python3
+"""Compare the main branch of each repo with the standard, and write one page. Standard library, Python 3.11+.
+
+    drift.py --config <file.toml>                 print the page
+    drift.py --config <file.toml> --write         write it to `page` of the config
+    drift.py --config <file.toml> --fix <folder>  repair router text, CLAUDE.md and deploy filter in a checkout
+
+Options: --dir name=folder (read a folder instead of main of that repo, e.g. a scratch copy), --only name,
+--toolkit <folder> (the toolkit whose guard is the standard; default: this one). Config: see README.md.
+"""
+import argparse
+import datetime
+import difflib
+import hashlib
+import json
+import pathlib
+import re
+import subprocess
+import sys
+import tempfile
+import tomllib
+
+TOOLKIT = pathlib.Path(__file__).resolve().parent.parent
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(TOOLKIT / "gate"))
+from gate import glob_re  # noqa: E402  the same globs as the gate
+
+ROOT_FILES = ("AGENTS.md", "CLAUDE.md")
+FOLDERS = (".agent/", ".agents/", ".claude/", ".github/", "scripts/guard/", "backlog/")
+HEAD = "## How work runs here"
+GATE_WARN, GATE_FAIL = 600, 1200
+PROBES = {"docs": ["docs/x.txt"], "portfolio": ["portfolio/x.txt"], "design": ["design/x.json"],
+          ".agent": [".agent/x"], ".agents": [".agents/x"], ".claude": [".claude/x"], "md": ["x.md", "src/x.md"]}
+IGNORE = {"md": "**/*.md", **{k: f"{k}/**" for k in PROBES if k != "md"}}
+DEPLOYS = re.compile(r"deploy-pages|gh release create|action-gh-release|upload-google-play|fastlane supply|"
+                     r"wrangler|firebase deploy|gradlew[^\n]*(bundle|assemble)")
+FIELDS = {"type": str, "skills": list, "commands.check": str, "commands.gate": str, "commands.full": str,
+          "paths.spec": str, "paths.backlog": str, "paths.changelog": str, "paths.next": str,
+          "budget.full_minutes": int, "budget.code_lines": int}
+WORST = ("guard", "deploy", "time", "router", "claude", "profile", "skills", "hook")
+
+
+class NotChecked(Exception):
+    """It could not be read, so nothing is said about it."""
+
+
+def run(argv, **kw):
+    try:
+        return subprocess.run(argv, capture_output=True, **kw)
+    except OSError as e:
+        raise NotChecked(f"{argv[0]}: {e.strerror}") from e
+
+
+def short(data):
+    lines = data.decode("utf-8", "replace").strip().splitlines()
+    return (lines[-1] if lines else "no message")[:120]
+
+
+def gh(path):
+    got = run(["gh", "api", path])
+    if got.returncode:
+        code = re.search(rb"HTTP (\d+)", got.stderr)
+        raise NotChecked(f"GitHub answered {code.group(1).decode()}" if code else short(got.stderr))
+    return json.loads(got.stdout)
+
+
+# ---------- reading main: each reader returns {path: bytes} of the files that are compared ----------
+
+def wanted(path, only):
+    if only and not any(path == o or (o.endswith("/") and path.startswith(o)) for o in only):
+        return False
+    return path in ROOT_FILES or path.startswith(FOLDERS)
+
+
+def read_dir(folder):
+    folder = pathlib.Path(folder)
+    if not folder.is_dir():
+        raise NotChecked("no such folder")
+    paths = ((p.relative_to(folder).as_posix(), p) for p in folder.rglob("*") if p.is_file())
+    return {n: p.read_bytes() for n, p in paths if wanted(n, None)}
+
+
+def read_git(url):
+    """A clone with no file contents and no checkout: only the files that are compared are fetched."""
+    with tempfile.TemporaryDirectory() as tmp:
+        got = run(["git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--no-checkout", url, tmp])
+        if got.returncode:
+            raise NotChecked("git clone: " + short(got.stderr))
+        names = run(["git", "-C", tmp, "-c", "core.quotepath=off", "ls-tree", "-r", "--name-only", "HEAD"])
+        if names.returncode:
+            raise NotChecked("main is empty")
+        out = {}
+        for name in names.stdout.decode("utf-8").splitlines():
+            if not wanted(name, None):
+                continue
+            blob = run(["git", "-C", tmp, "cat-file", "blob", "HEAD:" + name])
+            if blob.returncode:
+                raise NotChecked(f"git could not read {name}")
+            out[name] = blob.stdout
+        return out
+
+
+def read_api(repo, only, api):
+    """The contents API: for a repo of which nothing but the listed paths may be opened."""
+    import base64
+    out = {}
+
+    def walk(path):
+        for e in api(f"repos/{repo}/contents/{path}".rstrip("/")):
+            name = e["path"] + ("/" if e["type"] == "dir" else "")
+            if e["type"] == "dir":
+                if any(f.startswith(name) or name.startswith(f) for f in FOLDERS) and (
+                        not only or any(o.startswith(name) or name.startswith(o) for o in only)):
+                    walk(e["path"])
+            elif wanted(name, only):
+                out[name] = base64.b64decode(api(f"repos/{repo}/contents/{name}")["content"])
+    walk("")
+    return out
+
+
+# ---------- the comparisons: each returns a list of (kind, key, text, repair) ----------
+
+def text(files, name):
+    return files.get(name, b"").decode("utf-8", "replace").replace("\r\n", "\n")
+
+
+def digest(block):
+    return hashlib.sha256(block.encode()).hexdigest()[:8]
+
+
+def router_block(agents):
+    """The router section of AGENTS.md: from its heading to the next empty line or heading."""
+    lines = agents.splitlines()
+    start = next((i for i, l in enumerate(lines) if l.startswith(HEAD)), None)
+    if start is None:
+        return None
+    end = next((i for i in range(start + 1, len(lines)) if not lines[i].strip() or lines[i].startswith("#")), len(lines))
+    return "\n".join(lines[start:end]).rstrip()
+
+
+def router(files, standard):
+    if "AGENTS.md" not in files:
+        return [("router", "router", "AGENTS.md is missing", "")]
+    have, want = router_block(text(files, "AGENTS.md")), standard.strip()
+    if have is None:
+        return [("router", "router", "AGENTS.md has no router text", "fix")]
+    if digest(have) == digest(want):
+        return []
+    what = "a line was added or removed"
+    for a, b in zip(want.splitlines(), have.splitlines()):
+        if a != b:
+            x, y = a.split(), b.split()
+            op = next(o for o in difflib.SequenceMatcher(None, x, y).get_opcodes() if o[0] != "equal") \
+                if x != y else ("", 0, 0, 0, 0)
+            rule = re.match(r"(\d+)\.", a)
+            what = (f"{'rule ' + rule.group(1) if rule else 'the heading'}: "
+                    f"“{' '.join(y[op[3]:op[4]])[:40]}” where the standard says “{' '.join(x[op[1]:op[2]])[:40]}”")
+            break
+    return [("router", "router", f"router text changed, {what} (hash {digest(have)}, standard {digest(want)})", "fix")]
+
+
+def claude_md(files):
+    have = text(files, "CLAUDE.md").strip()
+    if have == "@AGENTS.md":
+        return []
+    if not have:
+        return [("claude", "claude", "CLAUDE.md is missing", "fix")]
+    return [("claude", "claude", "CLAUDE.md is not the one line @AGENTS.md: move its text to AGENTS.md", "")]
+
+
+def profile_of(files):
+    try:
+        return tomllib.loads(text(files, ".agent/profile.toml"))
+    except tomllib.TOMLDecodeError:
+        return None
+
+
+def profile(files):
+    edit = "edit .agent/profile.toml"
+    if ".agent/profile.toml" not in files:
+        return [("profile", "profile", ".agent/profile.toml is missing", "")]
+    data = profile_of(files)
+    if data is None:
+        return [("profile", "profile", ".agent/profile.toml is not valid TOML", edit)]
+    bad = []
+    for name, kind in FIELDS.items():
+        value = data
+        for part in name.split("."):
+            value = value.get(part) if isinstance(value, dict) else None
+        if value is None:
+            bad.append(f"{name} is missing")
+        elif not isinstance(value, kind) or (name == "type" and value not in ("code", "text", "data")):
+            bad.append(f"{name} has a wrong value")
+    return [("profile", "profile", "profile: " + ", ".join(bad), edit)] if bad else []
+
+
+def push_filter(flow):
+    """The `on.push` of a workflow: None when a push to main does not start it, else {paths, paths-ignore}."""
+    lines = [l for l in flow.splitlines() if l.strip() and not l.lstrip().startswith("#")]
+    at = next((i for i, l in enumerate(lines) if re.match(r"['\"]?on['\"]?:", l)), None)
+    if at is None:
+        return None
+    inline = lines[at].split(":", 1)[1].split("#")[0].strip()
+    if inline:
+        return {} if re.search(r"\bpush\b", inline) else None
+    block = []
+    for line in lines[at + 1:]:
+        if not line.startswith((" ", "-")):
+            break
+        block.append(line)
+    push = next((i for i, l in enumerate(block) if re.match(r"\s+(- )?push\b", l)), None)
+    if push is None:
+        return None
+    depth = len(block[push]) - len(block[push].lstrip())
+    keys, key = {}, None
+    for line in block[push + 1:]:
+        indent = len(line) - len(line.lstrip())
+        item = re.match(r"\s*-\s+['\"]?([^'\"#]+?)['\"]?\s*(#.*)?$", line)
+        if item and indent >= depth and key:
+            keys[key].append(item.group(1))
+            continue
+        if indent <= depth:
+            break
+        key, _, rest = line.strip().partition(":")
+        keys[key] = re.findall(r"[^\[\]'\",\s]+", rest.split(" #")[0])
+    if "branches" in keys and not any(glob_re(b).fullmatch("main") for b in keys["branches"]):
+        return None
+    if "tags" in keys and "branches" not in keys:
+        return None
+    return keys
+
+
+def starts(filters, path):
+    def hit(glob):
+        return bool(glob_re(glob).fullmatch(path))
+    if "paths-ignore" in filters:
+        return not any(hit(g) for g in filters["paths-ignore"])
+    if "paths" not in filters:
+        return True
+    found = False
+    for g in filters["paths"]:
+        if hit(g.lstrip("!")):
+            found = not g.startswith("!")
+    return found
+
+
+def deploy_flows(files):
+    for name in sorted(files):
+        if re.match(r"\.github/workflows/[^/]+\.ya?ml$", name):
+            filters = push_filter(text(files, name))
+            if filters is not None and DEPLOYS.search(text(files, name)):
+                yield name, filters
+
+
+def deploy(files):
+    out = {}
+    for name, filters in deploy_flows(files):
+        for key, probes in PROBES.items():
+            if any(starts(filters, p) for p in probes):
+                out.setdefault(key, []).append((name.rsplit("/", 1)[1], "paths" in filters))
+    found = []
+    for key, flows in out.items():
+        what = "a Markdown file" if key == "md" else f"a file in {key}/"
+        found.append(("deploy", f"deploy:{key}", f"{what} starts a deploy ({', '.join(f for f, _ in flows)})",
+                      "" if any(inc for _, inc in flows) else "fix"))
+    return found
+
+
+def guard_check(files, toolkit):
+    """guard/install.py --check on a copy of the files, so that there is one comparison, not two."""
+    with tempfile.TemporaryDirectory() as tmp:
+        materialise(files, tmp)
+        (pathlib.Path(tmp) / ".git").mkdir()
+        got = run([sys.executable, str(toolkit / "guard" / "install.py"), tmp, "--check"])
+        out = got.stdout.decode("utf-8", "replace").splitlines()
+        if got.returncode == 0:
+            return []
+        if not out or not all(l.startswith(("MISSING  ", "CHANGED  ")) for l in out):
+            raise NotChecked("install.py --check: " + short(got.stderr or got.stdout))
+    repair = "guard"
+    settings = [l for l in out if ".claude/settings.json:" in l]
+    found = []
+    for word in ("CHANGED", "MISSING"):
+        names = [l.split("  ", 1)[1].rsplit("/", 1)[-1] for l in out if l.startswith(word) and l not in settings]
+        if names:
+            more = f" and {len(names) - 3} more" if len(names) > 3 else ""
+            found.append(("guard", "guard", f"guard files {word.lower()}: {', '.join(names[:3])}{more}", repair))
+    if settings:
+        found.append(("guard", "guard", f"guard: {len(settings)} settings missing in .claude/settings.json", repair))
+    return found
+
+
+def materialise(files, folder):
+    for name, data in files.items():
+        path = pathlib.Path(folder) / name
+        if ".." in path.parts:
+            raise NotChecked(f"unsafe path {name}")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+
+
+def skills(files, tool):
+    """The vault's own sync tool says whether the copies are equal to their source."""
+    if profile_of(files) is None or ".agent/profile.toml" not in files:
+        return []
+    with tempfile.TemporaryDirectory() as tmp:
+        materialise(files, tmp)
+        got = run([sys.executable, str(tool), "check", tmp])
+    if got.returncode == 0:
+        return []
+    bad = [l[7:] for l in got.stdout.decode("utf-8", "replace").splitlines() if l.startswith("DRIFT: ")]
+    if not bad:
+        raise NotChecked("skills check: " + short(got.stderr or got.stdout))
+    names = sorted({m for b in bad for m in re.findall(r"\.(?:claude|agents)/skills/([\w.-]+)", b)})
+    what = f"skill copies differ from the vault: {', '.join(names)}" if names else f"skills lock: {bad[0]}"
+    return [("skills", "skills", what, "skills")]
+
+
+def hook(files):
+    try:
+        entries = json.loads(text(files, ".claude/settings.json") or "{}").get("hooks", {}).get("SessionStart", [])
+        commands = [h.get("command", "") for e in entries for h in e.get("hooks", [])]
+    except (ValueError, AttributeError, TypeError):
+        return [("hook", "hook", ".claude/settings.json is not valid", "")]
+    if not commands:
+        return [("hook", "hook", "no SessionStart hook in .claude/settings.json", "")]
+    scripts = [s for c in commands for s in re.findall(r"(?:\.claude/hooks|scripts/guard)/[\w.-]+", c)]
+    gone = sorted({s for s in scripts if s not in files})
+    return [("hook", "hook", f"SessionStart hook calls a file that is missing: {', '.join(gone)}", "")] if gone else []
+
+
+# ---------- time ----------
+
+def seconds_between(start, end):
+    a, b = (datetime.datetime.fromisoformat(x.replace("Z", "+00:00")) for x in (start, end))
+    return int((b - a).total_seconds())
+
+
+def spell(seconds):
+    return f"{seconds} s" if seconds < 90 else f"{round(seconds / 60)} min"
+
+
+def last_runs(repo, flow, api):
+    got = api(f"repos/{repo}/actions/workflows/{flow}/runs?status=completed&per_page=10")["workflow_runs"]
+    return [r for r in got if r.get("conclusion") in ("success", "failure")]
+
+
+def times(repo, files, api):
+    """Return (words for the row, findings, what was not checked)."""
+    words, found, unknown = [], [], []
+    budget = ((profile_of(files) or {}).get("budget") or {}).get("full_minutes") or 0
+    for label, flow in (("gate", "gate.yml"), ("full run", "full-nightly.yml")):
+        value = "none yet"
+        try:
+            runs = last_runs(repo, flow, api) if f".github/workflows/{flow}" in files else []
+            if runs and label == "gate":
+                jobs = api(f"repos/{repo}/actions/runs/{runs[0]['id']}/jobs")["jobs"]
+                job = next((j for j in jobs if j["name"] == "gate" and j.get("completed_at")), None)
+                if job:
+                    took = seconds_between(job["started_at"], job["completed_at"])
+                    value = spell(took)
+                    if took > GATE_WARN:
+                        found.append(("time", "time:gate", f"last gate took {spell(took)} (limit "
+                                      f"{GATE_WARN // 60}, fails at {GATE_FAIL // 60})", "prune:the gate"))
+            elif runs:
+                took = seconds_between(runs[0]["run_started_at"], runs[0]["updated_at"])
+                value = spell(took) + (" (failed)" if runs[0]["conclusion"] == "failure" else "")
+                if budget and took > budget * 60:
+                    found.append(("time", "time:full", f"last full run took {spell(took)} (budget {budget} min)",
+                                  "prune:the full run"))
+        except NotChecked as e:
+            value = "not checked"
+            unknown.append(f"{label} time: {e}")
+        words.append(f"{label} {value}")
+    return " · ".join(words), found, unknown
+
+
+# ---------- one repo ----------
+
+def check_repo(entry, cfg, folder=None, api=gh, toolkit=TOOLKIT):
+    name, owner = entry["name"], cfg["owner"]
+    row = {"name": name, "found": [], "purpose": [], "unknown": [], "notes": [], "times": "", "skip": entry.get("skip")}
+    if row["skip"]:                                               # out of scope: nothing is read
+        return row
+    try:
+        if folder:
+            files = read_dir(folder)
+        elif entry.get("read") == "api":
+            files = read_api(f"{owner}/{name}", entry.get("only"), api)
+        else:
+            files = read_git(cfg.get("url", "https://github.com/{owner}/{name}").format(owner=owner, name=name))
+        if not files:
+            raise NotChecked("none of the files was found on main")
+    except (NotChecked, OSError) as e:
+        row["unknown"].append(str(e))
+        return row
+
+    checks = []
+    waits = entry.get("waits")
+    if waits:
+        row["notes"].append(f"not yet adopted: {waits}")
+    else:
+        checks += [lambda: router(files, cfg["router_text"]), lambda: claude_md(files), lambda: profile(files),
+                   lambda: skills(files, cfg["skills_tool"]), lambda: hook(files)]
+        adopted = entry.get("guard") or any(n.startswith("scripts/guard/") or n == ".agent/guard.lock" for n in files)
+        if adopted:
+            checks.append(lambda: guard_check(files, toolkit))
+        else:
+            row["notes"].append(f"guard: not yet adopted ({cfg['guard_waits']})")
+    checks.append(lambda: deploy(files))
+    found = []
+    for check in checks:
+        try:
+            found += check()
+        except NotChecked as e:
+            row["unknown"].append(str(e))
+    row["times"], slow, unknown = times(f"{owner}/{name}", files, api)
+    row["unknown"] += unknown
+    purpose = entry.get("on_purpose", {})
+    for f in found + slow:
+        reason = purpose.get(f[1]) or purpose.get(f[0])
+        if reason:
+            row["purpose"].append(f"{f[2]}. On purpose: {reason}")
+        else:
+            row["found"].append(f)
+    row["found"].sort(key=lambda f: WORST.index(f[0]))
+    return row
+
+
+# ---------- the page ----------
+
+def repairs(row, cfg):
+    name, out = row["name"], []
+    for kind, _, _, repair in row["found"]:
+        if repair == "fix":
+            line = f"`python3 ../toolkit/drift/drift.py --config {cfg['config_name']} --fix ../{name}`"
+        elif repair == "guard":
+            line = f"`python3 ../toolkit/guard/install.py ../{name}` (an agent needs Pedro's yes: deny rules)"
+        elif repair == "skills":
+            line = f"`python3 {cfg['skills_name']} sync ../{name}`"
+        elif repair.startswith("prune:"):
+            line = f'in {name}: `python3 .agent/board.py add "Prune {repair[6:]}" --size S --done-when "under the limit"`'
+        else:
+            line = repair or "by hand"
+        if line not in out:
+            out.append(line)
+    return out
+
+
+def state(row):
+    if row["skip"]:
+        return 4
+    if row["found"]:
+        return 0
+    if row["unknown"]:
+        return 1
+    return 2 if any(n.startswith("not yet adopted") for n in row["notes"]) else 3
+
+
+def page(rows, cfg, today):
+    rows = sorted(rows, key=lambda r: (state(r), min((WORST.index(f[0]) for f in r["found"]), default=99), r["name"]))
+    count = [sum(state(r) == i for r in rows) for i in range(5)]
+    out = ["# Drift", "",
+           f"**{count[0]} differ, {count[1]} not checked, {count[2]} not yet adopted, {count[3]} green, "
+           f"{count[4]} out of scope.**", "",
+           f"Made {today} by toolkit `drift/drift.py`. Do not edit. Template: no template yet. "
+           "Run a repair from the root of this repo, with the toolkit and the repo checked out next to it."]
+    for i, title in enumerate(("Differs", "Not checked", "Not yet adopted", "Green", "Out of scope")):
+        group = [r for r in rows if state(r) == i]
+        if not group:
+            continue
+        out += ["", f"## {title}"]
+        for r in group:
+            out += ["", f"**{r['name']}**" + (f" · {r['times']}" if r["times"] else "")]
+            if r["skip"]:
+                out.append(f"- out of scope: {r['skip']}. Nothing was read.")
+            out += [f"- {f[2]}" for f in r["found"]]
+            out += [f"- not checked: {u}" for u in r["unknown"]]
+            out += [f"- {p}" for p in r["purpose"]]
+            out += [f"- {n}" for n in r["notes"]]
+            out += [f"- repair: {x}" for x in repairs(r, cfg)]
+    return "\n".join(out) + "\n"
+
+
+# ---------- repair ----------
+
+def fix(folder, cfg, entry):
+    """Router text, CLAUDE.md and the deploy filter of a checkout. Return what was done and what was not."""
+    folder, done = pathlib.Path(folder), []
+    purpose = entry.get("on_purpose", {})
+    files = read_dir(folder)
+
+    def put(name, body):
+        (folder / name).write_bytes(body.encode("utf-8"))
+        done.append(f"repaired {name}")
+
+    if "AGENTS.md" in files and "router" not in purpose and router(files, cfg["router_text"]):
+        agents, have = text(files, "AGENTS.md"), router_block(text(files, "AGENTS.md"))
+        want = cfg["router_text"].strip()
+        put("AGENTS.md", agents.replace(have, want, 1) if have else want + "\n\n" + agents)
+    if "claude" not in purpose:
+        if not text(files, "CLAUDE.md").strip():
+            put("CLAUDE.md", "@AGENTS.md\n")
+        elif claude_md(files):
+            done.append("NOT repaired CLAUDE.md: it has text of its own; move it to AGENTS.md")
+    for name, filters in deploy_flows(files):
+        add = [IGNORE[k] for k, probes in PROBES.items()
+               if any(starts(filters, p) for p in probes) and f"deploy:{k}" not in purpose and "deploy" not in purpose]
+        if not add:
+            continue
+        body = text(files, name)
+        items = "".join(f"      - '{g}'\n" for g in add)
+        block = re.search(r"(?m)^    paths-ignore:[ \t]*\n", body)
+        branches = re.search(r"(?m)^    branches:.*\n", body)
+        if "paths" not in filters and block:
+            put(name, body[:block.end()] + items + body[block.end():])
+        elif "paths" not in filters and "paths-ignore" not in filters and branches and "[" in branches.group(0):
+            put(name, body[:branches.end()] + "    paths-ignore:\n" + items + body[branches.end():])
+        else:
+            done.append(f"NOT repaired {name}: add to its filter by hand: {', '.join(add)}")
+    return done or ["nothing to repair"]
+
+
+# ---------- command line ----------
+
+def load(path):
+    """The config, with the router text and the skills tool read from the folder `root` next to it."""
+    path = pathlib.Path(path).resolve()
+    cfg = tomllib.loads(path.read_text(encoding="utf-8"))
+    root = (path.parent / cfg.get("root", ".")).resolve()
+    cfg["router_text"] = (root / cfg["router"]).read_text(encoding="utf-8")
+    cfg["skills_name"], cfg["skills_tool"] = cfg["skills_tool"], root / cfg["skills_tool"]
+    cfg["config_name"] = path.relative_to(root).as_posix() if path.is_relative_to(root) else path.name
+    cfg["page_path"] = root / cfg["page"]
+    return cfg
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="drift.py", description=__doc__.splitlines()[0])
+    p.add_argument("--config", required=True)
+    p.add_argument("--write", action="store_true")
+    p.add_argument("--fix", metavar="FOLDER")
+    p.add_argument("--dir", action="append", default=[], metavar="NAME=FOLDER")
+    p.add_argument("--only", action="append", default=[])
+    p.add_argument("--toolkit", default=TOOLKIT, type=pathlib.Path)
+    a = p.parse_args(argv)
+    cfg = load(a.config)
+    entries = {e["name"]: e for e in cfg["repo"]}
+    if a.fix:
+        print("\n".join(fix(a.fix, cfg, entries.get(pathlib.Path(a.fix).resolve().name, {}))))
+        return 0
+    dirs = dict(d.split("=", 1) for d in a.dir)
+    unknown = [n for n in [*dirs, *a.only] if n not in entries]
+    if unknown or (a.write and a.only):
+        p.error(f"not in the config: {', '.join(unknown)}" if unknown else "--write needs every repo, not --only")
+    rows = [check_repo(e, cfg, dirs.get(n), toolkit=a.toolkit.resolve())
+            for n, e in entries.items() if not a.only or n in a.only]
+    result = page(rows, cfg, datetime.date.today().isoformat())
+    if a.write:
+        cfg["page_path"].write_text(result, encoding="utf-8")
+    print(result, end="")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

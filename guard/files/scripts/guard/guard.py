@@ -4,6 +4,7 @@
     guard.py verify [--base <ref>] [--ci]   docs, files, board, secrets, workflows, row gate; exit 1 on a failure
     guard.py docs-check [--base <ref>]      only the docs check
     guard.py kind [--base <ref>]            code=true|false and workflows=true|false, for the workflow
+    guard.py time --seconds <n>             CI: warn over 10 minutes of job gate, fail over 20
     guard.py here | stop | precompact       the session hooks
 """
 import argparse
@@ -21,7 +22,9 @@ import tomllib
 LOCK = ".agent/guard.lock"
 LIMIT = 60          # seconds for one local verify; CI has the job's own time limit
 TRIES = 3           # Stop: verify runs before it lets go
+SLOW, TOO_SLOW = 600, 1200    # seconds of the job `gate`: a warning, a failure
 NOT_SOURCE = ("docs/", "backlog/", "portfolio/", ".agent/", ".agents/", ".claude/", ".github/", "scripts/guard/")
+NEW_LABEL = r'label "ubuntu-26\.04" is unknown'   # the pinned actionlint is older than the image
 PIN = re.compile(r"@[0-9a-f]{40}( +#.*)?")
 
 
@@ -205,7 +208,7 @@ def verify(base, ci):
         step("board", board)
     step("secrets", secrets)
     if flows:
-        step("actionlint", lambda: tool("actionlint", "-shellcheck=", "-pyflakes=", *flows))
+        step("actionlint", lambda: tool("actionlint", "-shellcheck=", "-pyflakes=", "-ignore", NEW_LABEL, *flows))
         step("zizmor", lambda: tool("zizmor", "--no-progress", "--min-severity=medium",
                                     *([] if ci else ["--offline"]), *flows))
     if os.path.isfile(".agent/gate.toml"):
@@ -227,6 +230,37 @@ def kind(base):
     elif profile().get("commands", {}).get("check"):
         code = bool(source(files, profile()))
     return {"code": code, "workflows": any(f.startswith(".github/workflows/") for f in files)}
+
+
+# ---------- the time of the job `gate` ----------
+
+def timings(seconds):
+    """Keep what each step of a CI verify took, with the parts of the row gate, for `time`."""
+    steps = {k: v for k, v in seconds.items() if k != "total"}
+    try:
+        parts = {f"gate: {n}": i["seconds"] for n, i in json.loads(read(".gate/ledger.json") or "{}").items()}
+    except (ValueError, KeyError, TypeError, AttributeError):
+        parts = {}
+    if parts:
+        steps.pop("gate", None)
+    data = {"total": seconds["total"], "steps": {**steps, **parts}}
+    (state_dir() / "seconds.json").write_text(json.dumps(data), encoding="utf-8")
+
+
+def over_time(total):
+    """Exit 0 with a warning over SLOW, exit 1 over TOO_SLOW. The next session writes the prune item, not CI."""
+    if total <= SLOW:
+        return 0
+    data = json.loads(read(state_dir() / "seconds.json") or "{}")
+    steps = dict(data.get("steps", {}))
+    steps["install"] = max(0, total - data.get("total", total))          # all that is not verify
+    name = max(steps, key=steps.get)
+    add = (f'python3 .agent/board.py add "Prune the gate: {name}" --size S --done-when "gate takes under '
+           f'{SLOW // 60} minutes"') if has_board() else f"add a backlog row: prune the gate, step {name}"
+    level = "error" if total > TOO_SLOW else "warning"
+    print(f"::{level} title=gate-time::gate took {total // 60} min (limit {(TOO_SLOW if level == 'error' else SLOW) // 60}). "
+          f"Slowest step: {name} ({round(steps[name])} s). Next session: {add}")
+    return 1 if level == "error" else 0
 
 
 # ---------- you are here ----------
@@ -399,7 +433,8 @@ def precompact_hook():
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog="guard.py")
-    p.add_argument("cmd", choices=["verify", "docs-check", "kind", "here", "stop", "precompact"])
+    p.add_argument("cmd", choices=["verify", "docs-check", "kind", "time", "here", "stop", "precompact"])
+    p.add_argument("--seconds", type=int, default=0)
     p.add_argument("--base")
     p.add_argument("--ci", action="store_true")
     a = p.parse_args(argv)
@@ -408,6 +443,8 @@ def main(argv=None):
     os.chdir(git("rev-parse", "--show-toplevel"))
     if a.cmd in ("here", "stop", "precompact"):
         return {"here": start_hook, "stop": stop_hook, "precompact": precompact_hook}[a.cmd]()
+    if a.cmd == "time":
+        return over_time(a.seconds)
     base = base_ref(a.base)
     if a.cmd == "kind":
         print("\n".join(f"{k}={'true' if v else 'false'}" for k, v in kind(base).items()))
@@ -417,6 +454,8 @@ def main(argv=None):
         print("\n".join("FAIL docs: " + f for f in fails) or "docs: OK")
         return 1 if fails else 0
     fails, notes, seconds = verify(base, a.ci)
+    if a.ci:
+        timings(seconds)
     for line in ["FAIL " + f for f in fails] + ["note: " + n for n in notes]:
         print(line)
     print("verify: " + ("FAIL" if fails else "OK") + " · seconds " + json.dumps(seconds))

@@ -120,6 +120,16 @@ class PlanTest(unittest.TestCase):
         self.assertIsNone(p["unit"])
         self.assertEqual(p["parts"], [])
 
+    def test_a_file_only_in_shared_plans_nothing_and_says_so(self):
+        repo = FixtureRepo(CONFIG.replace('shared = ["index.html"]', 'shared = ["index.html", "styles.css"]'))
+        self.addCleanup(repo.close)
+        repo.change("styles.css")
+        p = repo.plan()
+        self.assertEqual((p["kind"], p["shared_only"]), ("nothing", ["styles.css"]))
+        got = subprocess.run([sys.executable, os.path.join(HERE, "gate.py"), "run", "--base", "base", "--repo", repo.path],
+                             capture_output=True, text=True)
+        self.assertIn("gate: note: only in gate.shared, so NOTHING ran: styles.css", got.stderr)
+
     def test_no_change_runs_nothing(self):
         self.assertEqual(self.repo.plan()["kind"], "nothing")
 

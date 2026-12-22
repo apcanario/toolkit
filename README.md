@@ -21,6 +21,7 @@ This repository is **public**. No private data, no content from the private vaul
 | `workflows/` | Reusable GitHub Actions templates (deploy filter, nightly run, quarantine) | Step B2 |
 | `board/` | One file per backlog item, generated backlog view, `next.md` and `WAITING.md` sweep | Step P5 |
 | `guard/` | The rules of every repo: required checks, `verify.sh`, session hooks, ruleset script, installer | Step P6 |
+| `drift/` | One page: how far each repo is from the standard, and its gate and full-run times | Step P7 |
 
 ## How to consume (pinned tag)
 
@@ -28,11 +29,11 @@ Always pin a release tag so consuming repos stay reproducible.
 
 - **Node tools** (`devDependencies` in `package.json`):
   ```json
-  "toolkit": "github:apcanario/toolkit#v0.20.1"
+  "toolkit": "github:apcanario/toolkit#v0.21.0"
   ```
 - **Python tools**:
   ```bash
-  pip install git+https://github.com/apcanario/toolkit@v0.20.1
+  pip install git+https://github.com/apcanario/toolkit@v0.21.0
   ```
 
 ## Licence

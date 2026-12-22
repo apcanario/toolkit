@@ -1,12 +1,13 @@
 # From apcanario/toolkit guard/: change it there, not here. The job `guard` is a required check on main.
 # A change to the rules themselves needs the label `guard-change`. This workflow runs from main, so a pull request
 # cannot change it for itself. It reads only the list of files: never add a checkout of the pull request here.
-# The label counts for the commit that has it: a new commit removes it.
+# The label counts for the commit that has it: a new commit removes it. So does an edit of the pull request: GitHub
+# keeps only one waiting run, so an `edited` run can take the place of the run for a new commit.
 name: guard
 
 on:
   pull_request_target: # zizmor: ignore[dangerous-triggers] no checkout, no code of the pull request
-    types: [opened, reopened, synchronize, labeled, unlabeled]
+    types: [opened, reopened, synchronize, edited, labeled, unlabeled] # edited: a changed base branch or text
 
 permissions: {}
 
@@ -43,13 +44,13 @@ jobs:
           guarded='"(\.github/|\.claude/|\.agent/|scripts/guard/|\.gitleaks\.toml"|\.gitleaksignore")'
           if ! grep -Ei "$guarded" "$RUNNER_TEMP/files"; then
             echo "No guarded file changed."
-          elif [ "$labelled" = true ] && [ "$ACTION" != synchronize ] && [ "$ACTION" != reopened ]; then
+          elif [ "$labelled" = true ] && [ "$ACTION" != synchronize ] && [ "$ACTION" != reopened ] && [ "$ACTION" != edited ]; then
             echo "Guarded files changed. The label guard-change is set."
           else
             if [ "$labelled" = true ]; then
               gh api -X DELETE "repos/$REPO/issues/$PR/labels/guard-change" > /dev/null || true
             fi
             echo "::error::This pull request changes the rules (files above). Read them, then add the label" \
-              "guard-change. A new commit removes the label."
+              "guard-change. A new commit or an edit of the pull request removes the label."
             exit 1
           fi

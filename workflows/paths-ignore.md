@@ -13,6 +13,7 @@ on:
     paths-ignore:
       - 'docs/**'
       - 'portfolio/**'
+      - 'design/**'      # not when the site is built from design/
       - '.agent/**'
       - '.agents/**'
       - '.claude/**'
@@ -23,7 +24,7 @@ on:
 Inline form (equivalent):
 
 ```yaml
-paths-ignore: ['docs/**', 'portfolio/**', '.agent/**', '.agents/**', '.claude/**', '**/*.md']
+paths-ignore: ['docs/**', 'portfolio/**', 'design/**', '.agent/**', '.agents/**', '.claude/**', '**/*.md']
 ```
 
 Keep `workflow_dispatch:` so a manual deploy always stays available.

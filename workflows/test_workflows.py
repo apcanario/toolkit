@@ -7,6 +7,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
+import textwrap
 import unittest
 
 try:
@@ -95,6 +97,27 @@ class WorkflowsTemplateTests(unittest.TestCase):
         got = subprocess.run(["zizmor", "--offline", "--min-severity=medium", os.path.join(HERE, "full-nightly.yml")],
                              capture_output=True, text=True)
         self.assertEqual(got.returncode, 0, got.stdout)
+
+    def test_a_full_run_over_budget_goes_into_the_issue(self):
+        """Runs the Python of the step "Merge ledgers" with a fake ledger."""
+        with open(os.path.join(HERE, "full-nightly.yml"), encoding="utf-8") as fh:
+            step = fh.read().split("- name: Merge ledgers and inspect results", 1)[1]
+        script = textwrap.dedent(step.split("python3 - <<'PY'\n", 1)[1].split("\n          PY\n", 1)[0])
+        for budget, want in ((60, "failed=true"), (0, "failed=false"), (90, "failed=false")):
+            with tempfile.TemporaryDirectory() as tmp:
+                os.makedirs(os.path.join(tmp, ".gate-parts", "a"))
+                with open(os.path.join(tmp, ".gate-parts", "a", "ledger.json"), "w") as fh:
+                    json.dump({"smoke:app": {"result": "pass", "seconds": 4000}}, fh)
+                env = {**os.environ, "PLAN_RESULT": "success", "UNIT_RESULT": "success", "PARTS_RESULT": "success",
+                       "RUN_URL": "u", "SHA": "abcdef012", "REF_NAME": "main", "BUDGET": str(budget),
+                       "STARTED": str(int(time.time()) - 72 * 60), "GITHUB_OUTPUT": os.path.join(tmp, "out"),
+                       "GITHUB_STEP_SUMMARY": os.path.join(tmp, "sum")}
+                subprocess.run([sys.executable, "-c", script], cwd=tmp, env=env, check=True)
+                with open(os.path.join(tmp, "out")) as fh:
+                    self.assertEqual(fh.read().strip(), want, budget)
+                with open(os.path.join(tmp, ".gate", "issue-body.md")) as fh:
+                    body = fh.read()
+                self.assertEqual("board.py add \"Prune the full run: smoke:app\"" in body, budget == 60)
 
     def test_nightly_unit_invocation_against_gate(self):
         """Verify the unit job pattern runs typecheck + unit at GATE_TIER=full without smoke parts."""
