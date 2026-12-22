@@ -4,7 +4,13 @@
 - After it: `learning` can set `paths.npm = ["kit/"]` and use `smoke.full_only` for its part `build`; a repo with private data sets `paths.data`; the vault's profile format gets both keys.
 - Left: `drift.py` does not compare the tag; a push to `main` that a workflow hides in a script is not seen by `--rules`.
 
-Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. Next rows of the plan: S2 (front check), then S5 (esc and ram drawn from the apps).
+Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. Next row of the plan: S5 (esc and ram drawn from the apps), then S6 to S8.
+
+## Open from S2
+- For S5: repair what `node ui/front-check.mjs ui/fronts/esc ui/fronts/ram` names, or give a reason under `[same_on_purpose]` in `app.toml`, then make `faults` in `ui/front-known.json` an empty list. CI fails on a line there that is repaired.
+- For S6 to S8: a new look has no line in that list. It passes the check or it does not merge.
+- For S9: when the tiles of the board change, change `TILES` in `ui/front-check.mjs`. The board does not run a `front.js` yet; the check does.
+- The check does not see WebKit, the opening and closing motion itself, "chosen differs in more than its colour", and rows and cards that hold a control: no grid part has one.
 
 ## Open from S1, S3, S4
 - `docs/plans/s1-switchboard.html` is a copy of the built page for these rows only: delete it when Pedro has seen it. `docs/plans/s1/` and `docs/plans/s3/` have the pictures of the pull requests.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22 — Step S2: the front check (no version)
+- `ui/front-check.mjs`: `node ui/front-check.mjs ui/fronts/<name>...` opens each part of a look in both modes and fails with look, part, state and reason. It judges pixels: states that are not drawn, contrast (also over a gradient or a picture), hit size, focus mark, a mode that is missing, motion with reduced motion, content that does not fit, and two looks that are too alike. From the files: missing markup, `:root` and `body`, `@import`, `k-` names, network, state writes in `front.js`. Two looks take about 20 s. How to read it: `ui/front-check.md`.
+- `ui/tests/front-check.spec.ts`: a clean look passes, each rule has a planted fault, and eight cases that must not be an alarm.
+- `ui/front-known.json`: the faults of esc and ram of today, so that CI can stop new ones. A repaired fault must leave the list. Step S5 empties it.
+
 ## 2026-12-22 — Steps S3 and S4: all 12 parts (no version)
 - `ui/lib/`: choice, switch, tabs, disclosure, pager, field and toast; card and row as contract files with no code. Each part has its contract and its bare markup. `data-controlled`: the app draws the state, the library sends `partchange` and writes nothing.
 - Repaired: a reset of a form in a shadow root did not reach a slider.
