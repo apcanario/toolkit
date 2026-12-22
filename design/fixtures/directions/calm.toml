@@ -1,0 +1,28 @@
+# Drift is an invented product: a breathing timer. Soft, round, calm.
+name = "Drift"
+idea = "A quiet app: a pale lilac ground, white rounded blocks, soft shadows, much air."
+fonts = [
+  { family = "Inter", weight = 400, file = "../../../ui/gallery/fonts/inter-latin-400-normal.woff2" },
+  { family = "Inter", weight = 500, file = "../../../ui/gallery/fonts/inter-latin-500-normal.woff2" },
+]
+
+[colours]
+ground = "#ece9f8"
+surface = "#ffffff"
+text = "#2c2745"
+accent = "#6a55c2"
+
+[type]
+base = 17
+ratio = 1.2
+display = { family = "Inter", weight = 400, track = "-0.03em" }
+title = { family = "Inter", weight = 500 }
+body = { family = "Inter" }
+label = { family = "Inter", weight = 500 }
+
+[shape]
+density = "airy"
+radius = 24
+line = "none"
+shadow = "soft"
+card = "raised"
