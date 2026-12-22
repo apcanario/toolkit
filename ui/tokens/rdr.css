@@ -70,6 +70,6 @@
     --k-slider-thumb-size: 11px;   /* :53 */
 
     --k-field-bg: transparent;     /* :34 from the select; the app has no text field */
-    --k-field-pad: 0 10px;         /* :34 */
+    --k-field-pad: 8px 10px;       /* :34 the sides; above and below derived, for a textarea */
   }
 }

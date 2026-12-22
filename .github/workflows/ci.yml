@@ -32,13 +32,20 @@ jobs:
           git diff --exit-code -- verify/dist || { echo "::error::verify/dist is stale: run node verify/build.mjs and commit"; exit 1; }
           cd verify && npx playwright test
 
+      - name: Component kit (names and literals, gallery current, behaviour, rule pack on the gallery)
+        run: |
+          set -euo pipefail
+          node ui/check.mjs
+          python3 ui/gallery/build.py --check
+          cd ui && npx playwright test && npx playwright test -c gallery.config.ts
+
       - name: Install media kit dependency (same Playwright version, same Chromium)
         run: pip install playwright==1.66.1
 
       - name: Run folder unit tests
         run: |
           set -euo pipefail
-          for dir in gate narrative media tokens lean workflows board; do
+          for dir in gate narrative media tokens lean workflows board ui; do
             ran=0
             if find "$dir" -maxdepth 4 -type f -name '*_test.py' | grep -q .; then
               python3 -m unittest discover -s "$dir" -p '*_test.py'

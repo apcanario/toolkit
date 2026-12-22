@@ -35,7 +35,7 @@
     --k-card-radius: var(--ks-radius);
     --k-card-shadow: var(--ks-shadow);
     --k-card-pad: 16px;
-    --k-card-on-bg: var(--ks-surface);
+    --k-card-on-bg: linear-gradient(color-mix(in srgb, var(--k-accent, var(--ks-accent)) 12%, transparent) 0 0), var(--ks-surface);
     --k-card-on-border: var(--ks-border) solid var(--k-accent, var(--ks-accent));
 
     --k-choice-gap: 8px;

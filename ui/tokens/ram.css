@@ -5,6 +5,7 @@
    @gap Text size: button 18 px, chip 17 px, tab 19 px, field 17 px (:87, :131, :168, :331). The contract has one control size, 18 px here.
    @gap Settings, slot and picker sheets fill the screen (:187). The contract has the greatest height, so a short sheet stays short; the app adds one line of CSS.
    @gap Select ("Move to", :279): not one of the ten components.
+   @gap Contrast, a finding on the look: the placeholder is ink at 35 % (:179), about 2:1 on the cream.
    @gap A selected card cannot turn black: the contract has no text colour for it, and ink on ink is not legible. */
 @layer kit.reset, kit.tokens, kit.components;
 
@@ -36,6 +37,8 @@
     --k-scrim: transparent;        /* :563 the small sheet has no scrim */
 
     --k-button-pad: 0 14px;        /* :139 */
+    --k-button-primary-bg: var(--ks-accent); /* :142 the hues are for cards; cream on a hue is not legible */
+    --k-button-primary-border: 2px solid var(--ks-line); /* :135 */
 
     --k-card-bg: var(--k-accent, var(--ks-surface)); /* :112 */
     --k-card-pad: 10px;            /* :112 */
@@ -68,7 +71,7 @@
     --k-slider-thumb: var(--k-accent, var(--ks-fg)); /* derived: a square in the ink, or in the hue */
     --k-slider-thumb-border: 2px solid var(--ks-line); /* derived: the rule, :38 */
 
-    --k-field-pad: 0 10px;         /* :174 */
+    --k-field-pad: 8px 10px;       /* :180 the area; an input keeps the 44 px of :173 */
     --k-field-placeholder: color-mix(in srgb, var(--ks-fg) 35%, transparent); /* :179 */
   }
 }

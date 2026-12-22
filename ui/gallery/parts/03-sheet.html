@@ -1,0 +1,20 @@
+<!-- title: Sheet -->
+<!-- about: A native dialog. Escape, a tap on the scrim or a close button closes it; focus stays inside and goes back. -->
+<!-- state: try it; compare -->
+<button class="k-button" type="button" data-k-open="{p}sheet">Open settings</button>
+<dialog class="k-sheet" id="{p}sheet">
+  <div class="g-stack">
+    <h3>Settings</h3>
+    <label for="{p}sheet-name">Name of the day</label>
+    <input class="k-field" id="{p}sheet-name" placeholder="Tuesday">
+    <button class="k-button" type="button" data-k-close value="done">Done</button>
+  </div>
+</dialog>
+<!-- state: open, drawn in the page; compare -->
+<dialog class="k-sheet" open aria-label="Example of an open sheet">
+  <div class="g-stack">
+    <p>Delete this category? Its items go to Unfiltered.</p>
+    <button class="k-button k-primary" type="button">Delete</button>
+    <button class="k-button" type="button">Cancel</button>
+  </div>
+</dialog>

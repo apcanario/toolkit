@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- written by ui/gallery/build.py; do not edit -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Choice: fixture</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../kit.css">
+<link rel="stylesheet" href="../../tokens/base.css">
+<link rel="stylesheet" href="../../tokens/plain.css">
+<link rel="stylesheet" href="../../gallery/gallery.css">
+<script type="module" src="../../kit.js"></script>
+
+</head>
+<body>
+<main>
+<h1>Choice</h1>
+<div class="g-states">
+    <div class="g-state">
+      <p class="g-cap">one of many</p>
+      <div class="k-choice" id="one" aria-label="Preset">
+        <button class="k-chip" type="button" value="weekday" aria-checked="true">Weekday</button>
+        <button class="k-chip" type="button" value="weekend">Weekend</button>
+        <button class="k-chip" type="button" value="trip">Trip</button>
+      </div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">segmented</p>
+      <div class="k-choice k-seg" id="seg" aria-label="Mode">
+        <button class="k-chip" type="button" value="listen">Listen</button>
+        <button class="k-chip" type="button" value="play" aria-checked="true">Play</button>
+        <button class="k-chip" type="button" value="see">See</button>
+      </div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">many</p>
+      <div class="k-choice" id="many" data-k-many aria-label="Sounds">
+        <button class="k-chip" type="button" value="rain" aria-pressed="true">Rain</button>
+        <button class="k-chip" type="button" value="waves">Waves</button>
+        <button class="k-chip" type="button" value="birds" aria-pressed="true">Birds</button>
+      </div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">own accent</p>
+      <div class="k-choice k-accent" style="--k-accent:light-dark(#7a3fb5, #cfa8ff)" aria-label="Layer">
+        <button class="k-chip" type="button" aria-checked="true">Low</button>
+        <button class="k-chip" type="button">High</button>
+      </div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">keyboard focus</p>
+      <div class="k-choice" aria-label="Focus example">
+        <button class="k-chip is-focus" type="button" aria-checked="true">Weekday</button>
+        <button class="k-chip" type="button">Trip</button>
+      </div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">pressed</p>
+      <div class="k-choice" aria-label="Press example">
+        <button class="k-chip is-active" type="button">Weekday</button>
+        <button class="k-chip" type="button">Trip</button>
+      </div>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">one chip off</p>
+      <div class="k-choice" id="off" aria-label="Pace">
+        <button class="k-chip" type="button" value="slow" aria-checked="true">Slow</button>
+        <button class="k-chip" type="button" value="even" disabled>Even</button>
+        <button class="k-chip" type="button" value="fast">Fast</button>
+      </div>
+    </div>
+</div>
+</main>
+</body>
+</html>

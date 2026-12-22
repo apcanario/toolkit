@@ -1,0 +1,5 @@
+/* written by ui/gallery/build.py from kit.css; do not edit */
+@layer kit.components {
+  :is(.k-button, .k-chip, .k-tab, .k-card, .k-row, .k-field, .k-more > summary, .k-slider > input).is-focus { outline: var(--k-focus-ring); outline-offset: var(--k-focus-offset); }
+  @media (prefers-reduced-motion: no-preference) { :is(.k-button, .k-chip, .k-tab, a.k-card, button.k-card).is-active:not(:disabled, [aria-disabled="true"]) { scale: var(--k-press-scale); transition: none; } }
+}

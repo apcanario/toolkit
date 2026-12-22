@@ -1,0 +1,26 @@
+<!-- title: Slider -->
+<!-- about: A native range. The kit writes the output, and gives the same words to a screen reader. -->
+<!-- state: rest; compare -->
+<div class="k-slider" id="{p}slider" data-k-text="{value} %">
+  <label for="{p}level">Level</label>
+  <input id="{p}level" type="range" min="0" max="100" value="70">
+  <output for="{p}level">70 %</output>
+</div>
+<!-- state: own accent; compare -->
+<div class="k-slider k-accent" style="--k-accent:{accent}" data-k-text="{value} bpm">
+  <label for="{p}tempo">Tempo</label>
+  <input id="{p}tempo" type="range" min="60" max="180" value="96">
+  <output for="{p}tempo">96 bpm</output>
+</div>
+<!-- state: keyboard focus -->
+<div class="k-slider" data-k-text="{value} %">
+  <label for="{p}pace">Pace</label>
+  <input class="is-focus" id="{p}pace" type="range" min="0" max="100" value="30">
+  <output for="{p}pace">30 %</output>
+</div>
+<!-- state: off -->
+<div class="k-slider" data-k-text="{value} %">
+  <label for="{p}mute">Reverb</label>
+  <input id="{p}mute" type="range" min="0" max="100" value="50" disabled>
+  <output for="{p}mute">50 %</output>
+</div>

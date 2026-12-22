@@ -1,0 +1,20 @@
+<!-- title: Pager -->
+<!-- about: At an end the button says that it is off, and keeps the focus. -->
+<!-- state: in the middle; compare -->
+<div class="k-pager" id="{p}pager" data-k-at="2" data-k-count="3" data-k-text="{at} of {count}" aria-label="Day">
+  <button class="k-button" type="button" data-k-step="-1" aria-label="Earlier day">&lsaquo;</button>
+  <output>2 of 3</output>
+  <button class="k-button" type="button" data-k-step="1" aria-label="Later day">&rsaquo;</button>
+</div>
+<!-- state: at the start; compare -->
+<div class="k-pager" data-k-at="1" data-k-count="3" data-k-text="{at} of {count}" aria-label="Start example">
+  <button class="k-button" type="button" data-k-step="-1" aria-label="Earlier">&lsaquo;</button>
+  <output>1 of 3</output>
+  <button class="k-button" type="button" data-k-step="1" aria-label="Later">&rsaquo;</button>
+</div>
+<!-- state: at the end -->
+<div class="k-pager" data-k-at="3" data-k-count="3" data-k-text="{at} of {count}" aria-label="End example">
+  <button class="k-button" type="button" data-k-step="-1" aria-label="Earlier">&lsaquo;</button>
+  <output>3 of 3</output>
+  <button class="k-button" type="button" data-k-step="1" aria-label="Later">&rsaquo;</button>
+</div>

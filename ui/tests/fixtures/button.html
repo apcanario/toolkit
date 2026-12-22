@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- written by ui/gallery/build.py; do not edit -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Button: fixture</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../kit.css">
+<link rel="stylesheet" href="../../tokens/base.css">
+<link rel="stylesheet" href="../../tokens/plain.css">
+<link rel="stylesheet" href="../../gallery/gallery.css">
+<script type="module" src="../../kit.js"></script>
+
+</head>
+<body>
+<main>
+<h1>Button</h1>
+<div class="g-states">
+    <div class="g-state">
+      <p class="g-cap">rest</p>
+      <button class="k-button" type="button">Again</button>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">main action</p>
+      <button class="k-button k-primary" type="button">Save day</button>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">own accent</p>
+      <button class="k-button k-primary k-accent" type="button" style="--k-accent:light-dark(#7a3fb5, #cfa8ff)">Pattern</button>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">keyboard focus</p>
+      <button class="k-button is-focus" type="button">Again</button>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">pressed</p>
+      <button class="k-button is-active" type="button">Again</button>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">off</p>
+      <button class="k-button" type="button" disabled>Again</button>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">main action, off</p>
+      <button class="k-button k-primary" type="button" disabled>Save day</button>
+    </div>
+    <div class="g-state">
+      <p class="g-cap">a link</p>
+      <a class="k-button" href="#button">Read more</a>
+    </div>
+</div>
+</main>
+</body>
+</html>

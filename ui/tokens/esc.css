@@ -1,6 +1,7 @@
 /* @system esc
    @source apcanario/esc at 6345aed5ae79c3ba5e2d20deebb325e3767d7dd8, file style.css; each number is a line of it
    @about Lagoon glass: gradients, translucent grounds, raised and sunk relief, Inter. The app has one theme.
+   @gap Contrast, a finding on the look and not a limit of the contract: on this page at 390 px, 95 of 163 texts have less than the WCAG AA contrast on the pixels behind them (least 2.4:1). The colours are those of the app. The rule pack lists them as not measured, because the ground is a gradient.
    @gap Live palette: the app fades between palettes at run time (:17). This file holds the default palette; the app sets --ks-bg itself.
    @gap Press: the app cross-fades a raised shadow into a sunk one while a finger is down (:113 to :118). The contract has the scale only.
    @gap Selected chip: a glow on the text (:87) and one sweep of light (:122). No name for a text shadow; the sweep is a child that the app draws.

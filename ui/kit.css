@@ -77,7 +77,7 @@
     min-block-size: var(--k-hit); padding: var(--k-row-pad); color: var(--k-row-fg); background: var(--k-row-bg);
     border: none; border-block-end: var(--k-row-border); font-family: var(--k-text-font); font-size: inherit; text-align: start; text-decoration: none;
   }
-  .k-card:is(a, button), .k-row:is(a, button) { cursor: pointer; touch-action: manipulation; }
+  .k-card:is(a, button), .k-row:is(a, button) { min-block-size: var(--k-hit); cursor: pointer; touch-action: manipulation; }
 
   /* 7 disclosure: a native details */
   .k-more { background: var(--k-more-bg); border: var(--k-more-border); border-radius: var(--k-more-radius); font-family: var(--k-text-font); }
