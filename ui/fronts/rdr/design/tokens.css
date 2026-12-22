@@ -1,0 +1,54 @@
+:host {
+  --red: #ff6b6b;
+  --orange: #f4a261;
+  --yellow: #e9c46a;
+  --green: #14b383;
+  --blue: #5d95b8;
+  --purple: #aa75e9;
+  --mono: "rdr/Space Mono", ui-monospace, Menlo, monospace;
+  --bg: #0a0a0c;
+  --tx: #ececf1;
+  --mut: #8d8d99;
+  --rule: #26262d;
+  --lattice: rgba(236, 236, 241, .045);
+  --range: rgba(236, 236, 241, .16);
+  --tick: rgba(255, 255, 255, .22);
+  --note-line: rgba(255, 255, 255, .30);
+  --trigger: rgba(255, 255, 255, .5);
+  --sweep: rgba(236, 236, 241, .30);
+  --tint: 5%;
+  --tint-press: 10%;
+  --cloud: 15%;
+  --dim: .45;
+  --future: .3;
+  --scrim: rgba(10, 10, 12, .78);
+  --turn: cubic-bezier(.2, .7, .2, 1);
+  --time-turn: 0.7s;
+  --time-scope: 0.26s;
+  --glow: 20%;
+  --halo: 40%;
+  --c: var(--red);
+}
+:host([data-mode="light"]) {
+  --red: #ad2430;
+  --orange: #884506;
+  --yellow: #6c5100;
+  --green: #066347;
+  --blue: #24587b;
+  --purple: #7239bd;
+  --bg: #f3f3ef;
+  --tx: #17171c;
+  --mut: #5a5a66;
+  --rule: #cbcbd0;
+  --lattice: rgba(23, 23, 28, 0.06);
+  --range: rgba(23, 23, 28, 0.24);
+  --tick: rgba(23, 23, 28, 0.3);
+  --note-line: rgba(23, 23, 28, 0.34);
+  --trigger: rgba(23, 23, 28, 0.55);
+  --sweep: rgba(23, 23, 28, 0.42);
+  --tint: 7%;
+  --cloud: 8%;
+  --scrim: rgba(222, 222, 216, 0.82);
+  --glow: 7%;
+  --halo: 14%;
+}

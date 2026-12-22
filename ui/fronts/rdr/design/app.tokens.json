@@ -1,0 +1,253 @@
+{
+  "$extensions": {
+    "com.apcanario.toolkit": {
+      "format": "2025.10 subset",
+      "targets": [
+        {
+          "set": "light",
+          "at": [],
+          "selector": ":root"
+        },
+        {
+          "set": "view-on",
+          "at": [],
+          "selector": "#view.on"
+        }
+      ],
+      "pairs": [
+        {
+          "fg": "tx",
+          "bg": "bg"
+        },
+        {
+          "fg": "mut",
+          "bg": "bg"
+        },
+        {
+          "fg": "red",
+          "bg": "bg"
+        },
+        {
+          "fg": "orange",
+          "bg": "bg"
+        },
+        {
+          "fg": "yellow",
+          "bg": "bg"
+        },
+        {
+          "fg": "green",
+          "bg": "bg"
+        },
+        {
+          "fg": "blue",
+          "bg": "bg"
+        }
+      ]
+    }
+  },
+  "sets": {
+    "light": {
+      "primitive": {
+        "red": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              0.4196,
+              0.4196
+            ],
+            "hex": "#ff6b6b"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#ff6b6b"
+            }
+          }
+        },
+        "orange": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9569,
+              0.6353,
+              0.3804
+            ],
+            "hex": "#f4a261"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#f4a261"
+            }
+          }
+        },
+        "yellow": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9137,
+              0.7686,
+              0.4157
+            ],
+            "hex": "#e9c46a"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#e9c46a"
+            }
+          }
+        },
+        "green": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0784,
+              0.702,
+              0.5137
+            ],
+            "hex": "#14b383"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#14b383"
+            }
+          }
+        },
+        "blue": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3647,
+              0.5843,
+              0.7216
+            ],
+            "hex": "#5d95b8"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#5d95b8"
+            }
+          }
+        },
+        "purple": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6667,
+              0.4588,
+              0.9137
+            ],
+            "hex": "#aa75e9"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#aa75e9"
+            }
+          }
+        },
+        "mono": {
+          "$type": "fontFamily",
+          "$value": [
+            "Space Mono",
+            "ui-monospace",
+            "Menlo",
+            "monospace"
+          ],
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "\"Space Mono\",ui-monospace,Menlo,monospace"
+            }
+          }
+        }
+      },
+      "semantic": {
+        "bg": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0392,
+              0.0392,
+              0.0471
+            ],
+            "hex": "#0a0a0c"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#0a0a0c"
+            }
+          }
+        },
+        "tx": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9255,
+              0.9255,
+              0.9451
+            ],
+            "hex": "#ececf1"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#ececf1"
+            }
+          }
+        },
+        "mut": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5529,
+              0.5529,
+              0.6
+            ],
+            "hex": "#8d8d99"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#8d8d99"
+            }
+          }
+        },
+        "rule": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.149,
+              0.149,
+              0.1765
+            ],
+            "hex": "#26262d"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#26262d"
+            }
+          }
+        },
+        "c": {
+          "$value": "{primitive.red}",
+          "$type": "color"
+        }
+      }
+    },
+    "view-on": {
+      "semantic": {
+        "c": {
+          "$value": "{semantic.tx}",
+          "$type": "color"
+        }
+      }
+    }
+  }
+}

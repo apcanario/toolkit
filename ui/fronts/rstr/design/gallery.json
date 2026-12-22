@@ -1,0 +1,290 @@
+{
+  "source": {
+    "repo": "https://github.com/apcanario/rstr",
+    "file": "src/app/app.css",
+    "commit": "b6c24073a8f70b99a0db824a45396753bcee7a83",
+    "sha256": "4f153c4be3c6dae7d669e57666b680d78b83eb205ef03b71f3c732fe15be8a57"
+  },
+  "mode": "dark",
+  "pairs": [
+    {
+      "fg": "ink",
+      "bg": "ground"
+    },
+    {
+      "fg": "ink",
+      "bg": "plate"
+    },
+    {
+      "fg": "ink",
+      "bg": "inner"
+    },
+    {
+      "fg": "ink",
+      "bg": "well"
+    },
+    {
+      "fg": "ink",
+      "bg": "on"
+    },
+    {
+      "fg": "on-main",
+      "bg": "main"
+    },
+    {
+      "fg": "swiss-ink",
+      "bg": "swiss-paper"
+    },
+    {
+      "fg": "alarm-ink",
+      "bg": "alarm"
+    },
+    {
+      "fg": "klein-ink",
+      "bg": "klein"
+    },
+    {
+      "fg": "citrus-ink",
+      "bg": "citrus"
+    }
+  ],
+  "add": {
+    "ground": [
+      "#0a0a0c",
+      "src/app/app.css: the page"
+    ],
+    "plate": [
+      "#141417",
+      "src/app/app.css: the stage, a panel, a button of the head"
+    ],
+    "inner": [
+      "#0e0e10",
+      "src/app/app.css: a plate in a panel"
+    ],
+    "well": [
+      "#0a0a0c",
+      "src/app/app.css: a text field"
+    ],
+    "on": [
+      "#2a2a30",
+      "src/app/app.css: what is chosen: a lighter plate"
+    ],
+    "ink": [
+      "#f1efe9",
+      "src/app/app.css: words"
+    ],
+    "ink-2": [
+      "#f1efe9b0",
+      "src/app/app.css: words of a control that is not chosen"
+    ],
+    "ink-3": [
+      "#f1efe990",
+      "src/app/app.css: small words. A hint there has 80"
+    ],
+    "off": [
+      "#f1efe945",
+      "src/app/app.css: words of what is off"
+    ],
+    "edge": [
+      "#f1efe990",
+      "src/app/app.css: the edge of what is chosen"
+    ],
+    "hair": [
+      "#f1efe930",
+      "src/app/app.css: the edge of a round button on the stage"
+    ],
+    "main": [
+      "#f1efe9",
+      "src/app/app.css: the one filled control"
+    ],
+    "on-main": [
+      "#0a0a0c",
+      "src/app/app.css: its words"
+    ],
+    "scrim": [
+      "#000000a0",
+      "src/app/app.css: the ground behind a sheet"
+    ],
+    "lift": [
+      "0 6px 30px #0009",
+      "src/app/app.css: the shadow of a poster on the stage"
+    ],
+    "radius": [
+      "10px",
+      "src/app/app.css: a button"
+    ],
+    "radius-seg": [
+      "12px",
+      "src/app/app.css: a row of options"
+    ],
+    "radius-plate": [
+      "14px",
+      "src/app/app.css: the stage, a panel, the main button"
+    ],
+    "radius-sheet": [
+      "18px",
+      "src/app/app.css: the upper corners of a sheet"
+    ],
+    "radius-poster": [
+      "2px",
+      "src/app/app.css: a small poster"
+    ],
+    "edge-width": [
+      "1.5px",
+      "src/app/app.css: the edge of what is chosen"
+    ],
+    "gap": [
+      "6px",
+      "src/app/app.css: between plates"
+    ],
+    "target": [
+      "48px",
+      "src/app/app.css: a control"
+    ],
+    "target-main": [
+      "56px",
+      "src/app/app.css: the main button"
+    ],
+    "time": [
+      "0.12s",
+      "src/app/app.css: the one motion of the app: the knob of a switch"
+    ],
+    "time-deal": [
+      "0.24s",
+      "The app draws a new poster in one frame. Here one goes and the next one comes"
+    ],
+    "deal": [
+      "cubic-bezier(.3, 1.3, .5, 1)",
+      "The same: a card that is dealt"
+    ],
+    "sans": [
+      "\"rstr/DM Sans\", sans-serif",
+      "src/app/app.css: the face of the app"
+    ],
+    "swiss": [
+      "\"rstr/Inter Tight\", sans-serif",
+      "src/data/pairings.json: a face of the posters, Swiss"
+    ],
+    "block": [
+      "\"rstr/Archivo Black\", sans-serif",
+      "src/data/pairings.json: a face of the posters, Brutalist"
+    ],
+    "caption": [
+      "\"rstr/DM Mono\", monospace",
+      "src/data/pairings.json: a face of the posters, for small lines"
+    ],
+    "swiss-paper": [
+      "#F2EFE8",
+      "src/data/palettes/swiss.ts: Cobalt, the ground"
+    ],
+    "swiss-ink": [
+      "#161616",
+      "src/data/palettes/swiss.ts: Cobalt, the ink"
+    ],
+    "swiss-blue": [
+      "#1B3FAB",
+      "src/data/palettes/swiss.ts: Cobalt, the accent"
+    ],
+    "swiss-red": [
+      "#E4002B",
+      "src/data/palettes/swiss.ts: Cobalt, the second accent"
+    ],
+    "prime-red": [
+      "#D62B1F",
+      "src/data/palettes/bauhaus.ts: Primaries, the square"
+    ],
+    "prime-yellow": [
+      "#F2C417",
+      "src/data/palettes/bauhaus.ts: Primaries, the triangle"
+    ],
+    "prime-blue": [
+      "#1F4E9E",
+      "src/data/palettes/bauhaus.ts: Primaries, the circle"
+    ],
+    "prime-paper": [
+      "#F1ECE0",
+      "src/data/palettes/bauhaus.ts: Primaries, the ground"
+    ],
+    "alarm": [
+      "#FF3B00",
+      "src/data/palettes/brutal.ts: Alarm, the ground"
+    ],
+    "alarm-ink": [
+      "#0A0A0A",
+      "src/data/palettes/brutal.ts: Alarm, the ink"
+    ],
+    "alarm-yellow": [
+      "#FFD400",
+      "src/data/palettes/brutal.ts: Alarm, the second accent"
+    ],
+    "alarm-sky": [
+      "#7FD6FF",
+      "src/data/palettes/brutal.ts: Alarm, the third accent"
+    ],
+    "klein": [
+      "#1F3BFF",
+      "src/data/palettes/brutal.ts: Klein, the ground"
+    ],
+    "klein-ink": [
+      "#F2F2F0",
+      "src/data/palettes/brutal.ts: Klein, the ink"
+    ],
+    "klein-acid": [
+      "#E8FF00",
+      "src/data/palettes/brutal.ts: Klein, the accent"
+    ],
+    "citrus": [
+      "#FFD23F",
+      "src/data/palettes/pomo.ts: Citrus, the ground"
+    ],
+    "citrus-ink": [
+      "#141414",
+      "src/data/palettes/pomo.ts: Citrus, the ink"
+    ],
+    "citrus-violet": [
+      "#3A36DB",
+      "src/data/palettes/pomo.ts: Citrus, the accent"
+    ],
+    "citrus-red": [
+      "#FF4F4F",
+      "src/data/palettes/pomo.ts: Citrus, the second accent"
+    ],
+    "vapor-1": [
+      "#7A04EB",
+      "src/data/palettes/vapor.ts: Sunset, the sky"
+    ],
+    "vapor-2": [
+      "#FF6AD5",
+      "src/data/palettes/vapor.ts: Sunset, the sky"
+    ],
+    "vapor-3": [
+      "#FFB86B",
+      "src/data/palettes/vapor.ts: Sunset, the sky"
+    ],
+    "vapor-floor": [
+      "#12032E",
+      "src/data/palettes/vapor.ts: Sunset, the ground"
+    ],
+    "vapor-line": [
+      "#01CDFE",
+      "src/data/palettes/vapor.ts: Sunset, the second accent"
+    ]
+  },
+  "other": {
+    "ground": "#d9d5ca",
+    "plate": "#e9e6dd",
+    "inner": "#f3f1ea",
+    "well": "#fbfaf6",
+    "on": "#ffffff",
+    "ink": "#141417",
+    "ink-2": "rgba(20, 20, 23, 0.76)",
+    "ink-3": "rgba(20, 20, 23, 0.7)",
+    "off": "rgba(20, 20, 23, 0.34)",
+    "edge": "rgba(20, 20, 23, 0.8)",
+    "hair": "rgba(20, 20, 23, 0.3)",
+    "main": "#141417",
+    "on-main": "#f1efe9",
+    "scrim": "rgba(60, 56, 46, 0.62)",
+    "lift": "0 5px 18px #14141740"
+  }
+}

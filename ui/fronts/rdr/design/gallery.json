@@ -1,0 +1,136 @@
+{
+  "source": {
+    "repo": "https://github.com/apcanario/rdr",
+    "file": "design/tokens.json",
+    "commit": "22fce0248821d17ea0bbbf9d9f1cc64265faeb39",
+    "sha256": "523c0c45b74c0783f6c59c6581543880a8aacfaba302fc036c7d701e10b6efb9"
+  },
+  "mode": "dark",
+  "pairs": [
+    {
+      "fg": "tx",
+      "bg": "bg"
+    },
+    {
+      "fg": "mut",
+      "bg": "bg"
+    },
+    {
+      "fg": "red",
+      "bg": "bg"
+    },
+    {
+      "fg": "orange",
+      "bg": "bg"
+    },
+    {
+      "fg": "yellow",
+      "bg": "bg"
+    },
+    {
+      "fg": "green",
+      "bg": "bg"
+    },
+    {
+      "fg": "blue",
+      "bg": "bg"
+    },
+    {
+      "fg": "purple",
+      "bg": "bg"
+    }
+  ],
+  "add": {
+    "lattice": [
+      "rgba(236, 236, 241, .045)",
+      "A literal in the app's screen.js: the lines of the scope. There .035, on a tile that is twice as large"
+    ],
+    "range": [
+      "rgba(236, 236, 241, .16)",
+      "A literal in the app's screen.js: the dashed range rings. There .07"
+    ],
+    "tick": [
+      "rgba(255, 255, 255, .22)",
+      "A literal in the app's screen.js: the long marks of the rim and of the pitch ruler"
+    ],
+    "note-line": [
+      "rgba(255, 255, 255, .30)",
+      "A literal in the app's screen.js: a note of the chord on the touch pad"
+    ],
+    "trigger": [
+      "rgba(255, 255, 255, .5)",
+      "A literal in the app's screen.js: the square of a trigger point. There .28"
+    ],
+    "sweep": [
+      "rgba(236, 236, 241, .30)",
+      "A literal in the app's screen.js: the playhead and the hand of the radar. There .25"
+    ],
+    "tint": [
+      "5%",
+      "A literal in the app's index.html: the hue in the ground of what is on"
+    ],
+    "tint-press": [
+      "10%",
+      "A literal in the app's index.html: the same while it is pressed"
+    ],
+    "cloud": [
+      "15%",
+      "A literal in the app's screen.js: the chord as weather. There .075, two or three clouds on each other"
+    ],
+    "dim": [
+      ".45",
+      "A literal in the app's index.html: the opacity of what is off. There .35, which leaves the word nearly gone"
+    ],
+    "future": [
+      ".3",
+      "A literal in the app's screen.js: the part of a voice that is not played yet. There .28"
+    ],
+    "scrim": [
+      "rgba(10, 10, 12, .78)",
+      "The app has no sheet: its ground, so that the page goes dark behind it"
+    ],
+    "turn": [
+      "cubic-bezier(.2, .7, .2, 1)",
+      "The app draws its glides with 3x2 - 2x3: a curve that starts at once and lands slowly"
+    ],
+    "time-turn": [
+      "0.7s",
+      "The app turns its rings all the time. A ring turns here when something changes"
+    ],
+    "time-scope": [
+      "0.26s",
+      "The app has no sheet: the time in which a scope opens from its line"
+    ],
+    "glow": [
+      "20%",
+      "A literal in the app's screen.js: the light round a voice that sounds. There .32, at its middle"
+    ],
+    "halo": [
+      "40%",
+      "A literal in the app's screen.js: the light round a voice at the playhead. There .32"
+    ]
+  },
+  "other": {
+    "bg": "#f3f3ef",
+    "tx": "#17171c",
+    "mut": "#5a5a66",
+    "rule": "#cbcbd0",
+    "red": "#ad2430",
+    "orange": "#884506",
+    "yellow": "#6c5100",
+    "green": "#066347",
+    "blue": "#24587b",
+    "purple": "#7239bd",
+    "lattice": "rgba(23, 23, 28, 0.06)",
+    "range": "rgba(23, 23, 28, 0.24)",
+    "tick": "rgba(23, 23, 28, 0.3)",
+    "note-line": "rgba(23, 23, 28, 0.34)",
+    "trigger": "rgba(23, 23, 28, 0.55)",
+    "sweep": "rgba(23, 23, 28, 0.42)",
+    "cloud": "8%",
+    "tint": "7%",
+    "scrim": "rgba(222, 222, 216, 0.82)",
+    "glow": "7%",
+    "halo": "14%"
+  }
+}

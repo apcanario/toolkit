@@ -24,13 +24,16 @@ test(`a swap of the 12 parts at CPU 6x is under ${LIMIT} ms in ${RUNS} of ${RUNS
   await page.addInitScript(() => {
     addEventListener('DOMContentLoaded', () => new MutationObserver(list => { for (const m of list) for (const e of m.removedNodes) if ((e as HTMLElement).inert) (window as any).warmed = true; }).observe(document.body, { childList: true }));
   });
-  await page.goto(`${FILE}?theme=esc&mode=dark`);
-  // the real fonts, all of them, are in the page before the first run
-  expect(await page.evaluate(async () => { await Promise.all([...document.fonts].map(f => f.load())); return [...document.fonts].filter(f => f.status === 'loaded').length; })).toBeGreaterThanOrEqual(5);
-  // the page first draws each other look one time out of sight (board.js, warm): the runs begin when that is over
-  await page.waitForFunction(() => (window as any).warmed === true);
-  if (browserName === 'chromium') await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 6 });
-  const { first, times } = await page.evaluate(async runs => {
+  // The first page of a cold browser pays one time for things of the machine: in WebKit on a runner one of its first swaps takes 230 to 295 ms, and
+  // nine new pages after it take 21 to 37 ms for the same swap (measured 22 Dec 2026). So one round goes first, and its times are in the line.
+  const load = async () => {
+    await page.goto(`${FILE}?theme=esc&mode=dark`);
+    // the real fonts, all of them, are in the page before the first run
+    expect(await page.evaluate(async () => { await Promise.all([...document.fonts].map(f => f.load())); return [...document.fonts].filter(f => f.status === 'loaded').length; })).toBeGreaterThanOrEqual(5);
+    // the page first draws each other look one time out of sight (board.js, warm): the runs begin when that is over
+    await page.waitForFunction(() => (window as any).warmed === true);
+  };
+  const measure = (runs: number) => page.evaluate(async runs => {
     // the frame is made after the animation callbacks; the message comes after it
     const frame = () => new Promise<void>(done => requestAnimationFrame(() => { const c = new MessageChannel(); c.port1.onmessage = () => done(); c.port2.postMessage(0); }));
     // Nobody taps a page that is not painted yet. On a cold runner WebKit takes seconds for its own first frames, with no swap
@@ -47,9 +50,14 @@ test(`a swap of the 12 parts at CPU 6x is under ${LIMIT} ms in ${RUNS} of ${RUNS
       await new Promise(done => setTimeout(done, 60));
     }
     return { first, times };
-  }, RUNS);
+  }, runs);
+  await load();
+  if (browserName === 'chromium') await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 6 });
+  const cold = (await measure(LOOKS.length)).times;
+  await load();
+  const { first, times } = await measure(RUNS);
   const each = LOOKS.map(look => { const own = times.filter((_, i) => LOOKS[(i + 1) % LOOKS.length] === look).sort((a, b) => a - b); return `${look} ${own[3].toFixed(0)}/${own[6].toFixed(0)}`; }).join(', ');
-  const sorted = [...times].sort((a, b) => a - b), said = `swap, tap to frame: median ${sorted[RUNS >> 1].toFixed(0)} ms, worst ${sorted.at(-1)!.toFixed(0)} ms, ${RUNS} runs, ${info.project.name}; the page's first frames, before the runs: ${first.toFixed(0)} ms; to each look, median/worst: ${each}; all, the first is to ram: ${times.map(t => t.toFixed(0)).join(" ")}`;
+  const sorted = [...times].sort((a, b) => a - b), said = `swap, tap to frame: median ${sorted[RUNS >> 1].toFixed(0)} ms, worst ${sorted.at(-1)!.toFixed(0)} ms, ${RUNS} runs, ${info.project.name}; the page's first frames, before the runs: ${first.toFixed(0)} ms; the round in the cold browser: ${cold.map(t => t.toFixed(0)).join(' ')}; to each look, median/worst: ${each}; all, the first is to ram: ${times.map(t => t.toFixed(0)).join(" ")}`;
   console.log(said);
   expect(times.filter(t => t >= LIMIT), said).toEqual([]);
 });
