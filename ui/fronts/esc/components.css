@@ -46,8 +46,9 @@ svg { display: block; pointer-events: none; }
 .raise:active:not(:disabled, [aria-disabled="true"])::before { opacity: .25; transition-duration: var(--time-press); }
 .raise:active:not(:disabled, [aria-disabled="true"])::after { opacity: 1; transition-duration: var(--time-press); }
 .raise:disabled, .raise[aria-disabled="true"] { opacity: var(--disabled-opacity); cursor: default; }
-.raise[aria-busy="true"] { cursor: progress; opacity: .6; }
-@media (hover: hover) { .raise:hover:not(:disabled, [aria-disabled="true"], [aria-pressed="true"], [aria-checked="true"]) { background: var(--surface); } }
+/* at work: it lies flat, with a bright edge */
+.raise[aria-busy="true"] { cursor: progress; border-color: var(--fg); } .raise[aria-busy="true"]::before { opacity: 0; }
+@media (hover: hover) { .raise:hover:not(:disabled, [aria-disabled="true"]) { border-color: color-mix(in srgb, var(--fg) 70%, transparent); } }
 :is(.raise, .field, .seg button, .switch):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 
 /* one light goes over a chip that a tap has chosen: it waits at the left while the finger is down */
@@ -99,7 +100,7 @@ svg { display: block; pointer-events: none; }
 .switch[aria-checked="true"] .rail::after { transform: translateX(30px); }
 .switch:active:not(:disabled) .rail::after { scale: 1.15; transition-duration: var(--time-press); }
 .switch:disabled { opacity: var(--disabled-opacity); cursor: default; }
-@media (hover: hover) { .switch:hover:not(:disabled) .rail { border-color: var(--fg); } .seg button:hover { opacity: 1; } }
+@media (hover: hover) { .switch:hover:not(:disabled) .rail { border-color: var(--fg); } .seg button:hover:not(:disabled, [aria-selected="true"]) { background: var(--line-sunk); } .field:hover:not(:disabled) { border-color: var(--fg); } }
 
 /* ---- Slider: a sunk track, a light fill, a pearl. Held: the pearl grows and the fill glows. Behind it the water is as high as the level ---- */
 .slider { align-self: stretch; flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 2px 4px 0; }
@@ -186,7 +187,10 @@ svg { display: block; pointer-events: none; }
 .note { line-height: 1.45; }
 .body > :is(.note, .caption) { align-self: stretch; }
 .body > .pill { max-width: none; margin-top: 4px; }
-.field { width: 100%; min-height: 48px; padding: 0 16px; border-radius: var(--radius); font: 400 16px/1.2 var(--font); color: inherit; }
+.field { width: 100%; min-height: 48px; padding: 0 16px; border-radius: var(--radius); font: 400 16px/1.2 var(--font); color: inherit; border: 1.5px solid color-mix(in srgb, var(--fg) 72%, transparent); }
+.field::placeholder { color: inherit; font-style: italic; opacity: .8; }
+.field:disabled { opacity: var(--disabled-opacity); }
+.field:read-only:not(:disabled) { background: none; box-shadow: none; border-style: dashed; }
 .body .field { margin-bottom: 10px; }
 
 /* ---- Disclosure: "More". One raised row; open, it stays sunk, the chevron turns, and the words slide down and fade in ---- */
@@ -197,7 +201,7 @@ svg { display: block; pointer-events: none; }
 .more .note { padding: 10px 6px 0; text-wrap: balance; font-size: clamp(var(--text-m), 6.2cqw, var(--text-l)); }
 .more[open] .note { transition: opacity var(--time-state) ease, transform var(--time-state) ease; }
 @starting-style { .more[open] .note { opacity: 0; transform: translateY(-10px); } }
-.chev { flex: none; width: 10px; height: 10px; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(-45deg); transition: transform var(--time-slide) var(--ease-slide); }
+.chev { flex: none; width: 11px; height: 11px; border: solid currentColor; border-width: 0 2.4px 2.4px 0; transform: rotate(-45deg); transition: transform var(--time-slide) var(--ease-slide); }
 .more[open] .chev { transform: rotate(45deg); }
 
 /* ---- Pager, drawn for the gallery: the breath ring. It is larger at each page; under it a light for each page, between two round buttons ---- */

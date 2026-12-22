@@ -6,7 +6,13 @@
 - `ui/gallery/front_tokens.py` (new): the tokens of a look are made from the token file of its app and a short list of what the gallery adds. The board does not build when they do not agree; `--app <name> <clone>` names each difference with the app as it is now.
 - `ui/gallery/board.js`: the page draws the other looks one time out of sight, on a copy that nobody reaches. The first swap in WebKit waited 230 to 490 ms for kinds of paint that the browser had not used yet. The swap test says the time of each swap. The `ui` job stops at six failures and at 20 minutes.
 - `ui/lib/parts/tabs.html`: a view has a title and a line, as in both apps. No library code changed.
+- Both looks pass the front check of step S2 with 0 faults, and `ui/front-known.json` is empty. One line is the same on purpose: the sheet of ram has no backdrop, as in the app.
 - The test that a page rule does not reach the grid sets no padding on the page now: the words take their size from the tile, so a narrower board has smaller words.
+
+## 2026-12-22 — Step S2: the front check (no version)
+- `ui/front-check.mjs`: `node ui/front-check.mjs ui/fronts/<name>...` opens each part of a look in both modes and fails with look, part, state and reason. It judges pixels: states that are not drawn, contrast (also over a gradient or a picture), hit size, focus mark, a mode that is missing, motion with reduced motion, content that does not fit, and two looks that are too alike. From the files: missing markup, `:root` and `body`, `@import`, `k-` names, network, state writes in `front.js`. Two looks take about 20 s. How to read it: `ui/front-check.md`.
+- `ui/tests/front-check.spec.ts`: a clean look passes, each rule has a planted fault, and eight cases that must not be an alarm.
+- `ui/front-known.json`: the faults of esc and ram of today, so that CI can stop new ones. A repaired fault must leave the list. Step S5 empties it.
 
 ## 2026-12-22 — Steps S3 and S4: all 12 parts (no version)
 - `ui/lib/`: choice, switch, tabs, disclosure, pager, field and toast; card and row as contract files with no code. Each part has its contract and its bare markup. `data-controlled`: the app draws the state, the library sends `partchange` and writes nothing.

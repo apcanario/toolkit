@@ -31,8 +31,10 @@ button { font: inherit; color: inherit; border-radius: var(--radius); cursor: po
 .primary, .chip[aria-pressed="true"], .btn:active:not(:disabled), .chip:active:not(:disabled) { background: var(--fill); color: var(--on-fill); }
 .primary:active:not(:disabled), .chip[aria-pressed="true"]:active:not(:disabled) { background: var(--ground); color: var(--text); }
 :is(.btn, .chip):is(:disabled, [aria-disabled="true"]) { opacity: var(--dim); cursor: default; }
-:is(.btn, .chip)[aria-busy="true"] { border-style: dashed; cursor: progress; }
-@media (hover: hover) { :is(.btn, .chip, .pick, .tab, .tick, .ptile, .head):hover:not(:disabled) { text-decoration: underline var(--line-width); text-underline-offset: 4px; } .step:hover:not([aria-disabled="true"]) .on { translate: 4px 0; } .step:hover:not([aria-disabled="true"]) .back { translate: -4px 0; } }
+:is(.pick, .tab, .head, .field):disabled { opacity: var(--dim); cursor: default; }
+/* at work: a dashed frame inside, as an open slot */
+:is(.btn, .chip, .head)[aria-busy="true"] { outline: var(--line-width) dashed currentColor; outline-offset: -8px; cursor: progress; }
+@media (hover: hover) { :is(.play, .sq):hover:not(:disabled) i { scale: 1.25; } .field:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--text); } :is(.btn, .chip, .pick, .tab, .tick, .ptile, .head):hover:not(:disabled) { text-decoration: underline var(--line-width); text-underline-offset: 4px; } .step:hover:not([aria-disabled="true"]) .on { translate: 4px 0; } .step:hover:not([aria-disabled="true"]) .back { translate: -4px 0; } }
 :is(.btn, .chip, .field):focus-visible { outline: var(--line-width) solid var(--line); outline-offset: 2px; }
 /* where the control goes from rule to rule, the mark is inside */
 :is(.pick, .tab, .tick, .ptile, .step, .park, .bar, .head):focus-visible { outline: var(--line-width) solid currentColor; outline-offset: -6px; }
@@ -132,6 +134,8 @@ button { font: inherit; color: inherit; border-radius: var(--radius); cursor: po
 .label { display: block; margin: var(--space-gap) 0 var(--space-line); font-size: var(--text-small); line-height: 1.2; }
 .field { display: block; width: 100%; min-height: var(--target); padding: 0 var(--space-inner); font: 400 var(--text-body)/1.2 var(--body); color: var(--text); background: var(--ground); border: var(--rule); border-radius: var(--radius); -webkit-appearance: none; appearance: none; }
 .sec .field { margin-bottom: var(--space-edge); }
+.field::placeholder { color: inherit; opacity: .68; }
+.field:read-only:not(:disabled) { border-style: dashed; }
 /* the app has two: as high as the screen for a long one, and this one, at the foot, for a short one. On a wide screen a rule goes round it */
 @media (min-width: 720px) { .sheet { width: 560px; border: var(--rule); border-bottom: 0; } }
 
@@ -205,7 +209,7 @@ button { font: inherit; color: inherit; border-radius: var(--radius); cursor: po
 
 /* ---- A tile of two tracks: the words are larger, and a field has its caption beside it ---- */
 @container (min-width: 400px) {
-  .inside { padding: var(--space-head) var(--space-edge); font-size: clamp(30px, 22cqh, 46px); line-height: 1.12; }
+  .inside { padding: var(--space-head) var(--space-edge); font-size: clamp(28px, 16cqh, 40px); line-height: 1.12; }
   .slot { font-size: clamp(56px, 46cqh, 112px); }
   .set .text { font-size: clamp(var(--text-read), 13cqh, 34px); }
   .tag { font-size: var(--text-lead); }

@@ -1,0 +1,4 @@
+{
+  "about": "Faults of ui/fronts/ on the day the front check came. CI lets these pass and no other. It empties by itself: when a look is repaired, CI fails until its line is out of here. Step S5 takes out all of them. No new line: a state that is the same on purpose goes to same_on_purpose in the app.toml of the look.",
+  "faults": []
+}

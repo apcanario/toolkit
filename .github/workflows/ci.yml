@@ -98,6 +98,12 @@ jobs:
           python3 ui/gallery/build.py --check
           cd ui && npx playwright test kit.spec && npx playwright test -c gallery.config.ts
 
+      - name: Front check (each look of ui/fronts, then one planted fault per rule)
+        run: |
+          set -euo pipefail
+          node ui/front-check.mjs ui/fronts/* --known ui/front-known.json
+          cd ui && npx playwright test front-check --workers 4
+
       - name: Library and switchboard (the parts, the board at eight widths, the same tests in WebKit)
         run: |
           set -euo pipefail
