@@ -24,11 +24,11 @@ test(`a swap of the 12 parts at CPU 6x is under ${LIMIT} ms in ${RUNS} of ${RUNS
   await page.addInitScript(copies => {
     let left = copies;
     addEventListener('DOMContentLoaded', () => new MutationObserver(list => { for (const m of list) for (const e of m.removedNodes) if ((e as HTMLElement).inert && --left === 0) (window as any).warmed = true; }).observe(document.body, { childList: true }));
-  }, LOOKS.length - 1);
+  }, LOOKS.length);
   await page.goto(`${FILE}?theme=esc&mode=dark`);
   // the real fonts, all of them, are in the page before the first run
   expect(await page.evaluate(async () => { await Promise.all([...document.fonts].map(f => f.load())); return [...document.fonts].filter(f => f.status === 'loaded').length; })).toBeGreaterThanOrEqual(5);
-  // the page first draws each other look one time out of sight (board.js, warm): the runs begin when that is over
+  // the page first draws each look one time out of sight (board.js, warm): the runs begin when that is over
   await page.waitForFunction(() => (window as any).warmed === true);
   if (browserName === 'chromium') await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 6 });
   const { first, times } = await page.evaluate(async runs => {

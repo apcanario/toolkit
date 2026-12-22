@@ -3,6 +3,7 @@
 ## 2026-12-22 — Step S6: rdr and rstr (no version)
 - `ui/fronts/{rdr,rstr}/`: two new looks, all 12 parts in both modes, drawn beside the running apps at 390 px. rdr is a scope: rings, voices that glide, a line that sounds, small words. rstr is plates with no hue, and all colour is in posters. Both pass the front check with 0 faults and no line in a list.
 - `ui/gallery/front_tokens.py`: an app that has no token file. `app.tokens.json` is what `tokens/extract.py` makes of its CSS, each literal is in `gallery.json` with the file that holds it, and `--app` says when it is no longer there. A look with a `design/tokens.css` gets it written and checked.
+- `ui/gallery/board.js`: the copy out of sight also draws the look that is on, as the last one: the first way back to it took 229 ms in WebKit.
 - `ui/gallery/page.css`: room for four switches on a phone and at 768 px.
 - `ui/tests/looks.ts`: the board tests take the looks from the folders. The swap test goes to each look seven times, says the times per look, and begins when the page has drawn its copies.
 
