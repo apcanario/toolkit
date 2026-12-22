@@ -6,6 +6,7 @@
 - `release.py open` refuses a `versionName` that is made from `GITHUB_RUN_NUMBER`, `VERSION_CODE` or the versionCode, with the file, the line and the line to write. Before: a release named "0.2.0+3000".
 - `template/adopt.py`: an Android repo with its listing text in `store/` is told to move it to `fastlane/metadata/android/<locale>/`, with the three file names and their limits.
 - `workflows/paths-ignore.md`, `drift/drift.py`, the template's `pages.yml`: `scripts/release/**` and `.github/workflows/release.yml` start no deploy.
+- `guard/install.py` writes `.gitleaks.toml` when the repo has none: the default rules, and one exception, a sha256 in `.agent/guard.lock` under `generic-api-key`. Before, gitleaks took the hash of `tools/tokens.mjs` for a key and `verify.sh` failed right after an install. `--check` does not ask for the file.
 - No file that the guard locks in a repo changed.
 
 ## 2026-12-22 — v0.26.0 (Step P10, one release path)
