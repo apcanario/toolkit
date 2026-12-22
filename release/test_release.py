@@ -143,6 +143,15 @@ class Open(Repo):
         self.assertNotIn("android/app/build.gradle", out)
         self.assertIn("fastlane/metadata/android/en-US/changelogs/1002003.txt", out)
 
+    def test_a_version_constant_in_a_source_file(self):
+        self.put("www/version.js", '// VERSION follows package.json\nexport const VERSION = "0.1.0";\nexport const BUILD = "local";\n')
+        self.put(".agent/profile.toml", '[release]\nversions = ["package.json", "www/version.js"]\n')
+        out, _ = release.changes(self.root, self.cfg(), "0.2.0", "2026-12-22")
+        self.assertIn('VERSION = "0.2.0";\nexport const BUILD = "local";', out["www/version.js"])
+        self.put("www/version.js", "// nothing\n")
+        with self.assertRaises(release.Stop):
+            release.changes(self.root, self.cfg(), "0.2.0", "2026-12-22")
+
     def test_a_board_needs_no_hand_off_line(self):
         (self.root / "backlog").mkdir()
         out, _ = release.changes(self.root, self.cfg(), "0.2.0", "2026-12-22")

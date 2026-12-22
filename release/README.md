@@ -9,7 +9,7 @@ One release path for every repo. A product gets `scripts/release/` and `.github/
 4. **Pedro merges. That is all.** `release.yml` builds, tags `vX.Y.Z`, publishes the GitHub Release. Android: the signed bundle is the artifact `release-aab` (30 days), only with the secrets `ANDROID_KEYSTORE_B64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`; else "skipped: no signing key".
 
 ## Settings: `[release]` in `.agent/profile.toml`
-`enabled` (false: no release; also `type = "data"`), `versions` (files with the version; `[]` for a site without one), `android` (Gradle folder, `""` for none), `build` (command before Gradle; it sees `$VERSION` and `$CODE`), `upload`, `track`.
+`enabled` (false: no release; also `type = "data"`), `versions` (files with the version: JSON, `build.gradle`, or a source file with `VERSION = "x.y.z"`; `[]` for a site without one), `android` (Gradle folder, `""` for none), `build` (command before Gradle; it sees `$VERSION` and `$CODE`), `upload`, `track`.
 A `versionCode` that is a number is raised by 1. A computed one gets major*1000000 + minor*1000 + patch, as `VERSION_CODE` and `GITHUB_RUN_NUMBER`.
 
 ## Store listing and the gate

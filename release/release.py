@@ -37,6 +37,9 @@ CODE_LINE = re.compile(r"(?m)^([ \t]*versionCode[ \t]*=?[ \t]*)(\d+)([ \t]*(?://
 NAME_LINE = re.compile(r"(?m)^([ \t]*versionName[ \t]*=?[ \t]*)([\"'])([^\"'$]*)([\"'])")
 
 
+CONSTANT = re.compile(r"(?m)^([ \t]*(?:export )?(?:const |let )?VERSION[ \t]*=[ \t]*)([\"'])([^\"'$]*)([\"'])")
+
+
 class Stop(Exception):
     """One plain line for the person who ran it."""
 
@@ -227,7 +230,7 @@ def code_of(root, cfg, version):
 
 
 def with_version(name, text, version):
-    """Return the file with the new version, or None when the build computes it."""
+    """Return the file with the new version, or None when a Gradle build computes it."""
     if name.endswith(".json"):
         data = json.loads(text)
         old = data["version"]
@@ -237,6 +240,11 @@ def with_version(name, text, version):
         new, count = re.subn(rf'("version"\s*:\s*"){re.escape(old)}(")', rf"\g<1>{version}\g<2>", text,
                              count=2 if name.endswith("package-lock.json") else 1)
         return new if count and json.loads(new) == data else json.dumps(data, indent=2) + "\n"
+    if not name.endswith((".gradle", ".gradle.kts")):          # a source file: `export const VERSION = "1.2.3"`
+        new, count = CONSTANT.subn(lambda m: f"{m.group(1)}{m.group(2)}{version}{m.group(4)}", text)
+        if not count:
+            raise Stop(f"{name}: no line `VERSION = \"x.y.z\"` to set")
+        return new
     new, codes = CODE_LINE.subn(lambda m: f"{m.group(1)}{int(m.group(2)) + 1}{m.group(3)}", text)
     new, names = NAME_LINE.subn(lambda m: f"{m.group(1)}{m.group(2)}{version}{m.group(4)}", new)
     return new if codes or names else None
