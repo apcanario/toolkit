@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22 — After step S5: what a site needs of a look (no version)
+- `ui/fronts/{esc,ram}/design/tokens.css`: the tokens printed as custom properties and committed, so that a site takes them with no Node. `front_tokens.py` writes it, and the board does not build when it is not what `tokens.json` gives.
+- `app.toml` of both looks: `case`, the id of the case study.
+- esc: a field with an error keeps its colour under the pointer.
+
 ## 2026-12-22 — Step S5: esc and ram drawn from the apps (no version)
 - `ui/fronts/{esc,ram}/`: all 12 parts in both modes, drawn beside the running apps at 390 px. What an app does not have takes the shape of its nearest relative: the switch of ram is the tick box of its focus view, its slider is a tile that fills with ink; the pager of esc is its breath ring, its rows are the bands of Slide, its toast button is the middle of the pan. The tabs of esc are its mode bar, so they are not marked as new any more.
 - Each tile is filled from 320 to 1920 px: words take their size from the tile, a wide or a high tile shows more.

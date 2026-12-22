@@ -8,8 +8,6 @@ import argparse
 import base64
 import json
 import re
-import subprocess
-import tempfile
 import tomllib
 from html import escape
 from pathlib import Path
@@ -27,10 +25,8 @@ MODES = ["light", "dark"]
 def tokens_css(front: Path) -> str:
     if why := front_tokens.stale(front):
         raise SystemExit(f"{front.name}: {why}")
-    with tempfile.TemporaryDirectory() as tmp:
-        out = Path(tmp) / "tokens.css"
-        subprocess.run(["node", UI.parent / "tokens" / "build.mjs", front / "design" / "tokens.json", out], check=True, stdout=subprocess.DEVNULL)
-        return out.read_text("utf-8")
+    css = front / "design" / "tokens.css"
+    return css.read_text("utf-8") if (front / "design" / "gallery.json").exists() else front_tokens.printed(front)
 
 
 def small(css: str) -> str:
