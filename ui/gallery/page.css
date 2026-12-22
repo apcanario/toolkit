@@ -63,9 +63,11 @@ kbd { display: none; }
   #themes:has(> :nth-child(4)) .dots i { width: 10px; height: 10px; }
   #themes:has(> :nth-child(4)) kbd, header:has(+ #bar #themes > :nth-child(4)) p { display: none; }
 }
+@media (min-width: 1280px) and (max-width: 1439px) { header:has(+ #bar #themes > :nth-child(5)) p { display: none; } }
 /* five looks and more on a phone: two rows, and the chosen one is a plate, not a marker that slides */
 @media (max-width: 719px) {
-  #themes:has(> :nth-child(5)) { grid-template-columns: repeat(auto-fit, minmax(max(60px, 21%), 1fr)); }
+  #themes:has(> :nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #themes:has(> :nth-child(7)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   #themes:has(> :nth-child(5))::before { display: none; }
   #themes:has(> :nth-child(5)) .switch[aria-checked="true"] { background: var(--plate); }
   :root:has(#themes > :nth-child(5)) { --foot: calc(138px + env(safe-area-inset-bottom)); }
