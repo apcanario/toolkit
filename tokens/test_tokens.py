@@ -1,6 +1,7 @@
 import copy
 import io
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -238,6 +239,42 @@ class Showcase(unittest.TestCase):
         self.assertIn('<ul class="sx-plain"><li><code>fg</code> on <code>bg</code>', body)
         two = showcase.render(extract.build_document(css + " .b{--y:2px}"), "Demo")[0]
         self.assertIn("2 more values apply to", two)
+
+    def test_sizes_that_say_type_are_the_scale_largest_first(self):
+        css = (":root{--bg:#fff;--fg:#000;--text-xs:.65rem;--text-3xl:3rem;--font-size-m:16px;--heading:32px;"
+               "--sp-1:4px;--text-gap:8px;--body-pad:2px;--space-2:6px}")
+        body, own = showcase.render(extract.build_document(css), "Demo")
+        scale = body[body.index('class="sx-scale"'):body.index("<h2>Colour</h2>")]
+        self.assertEqual(re.findall(r'<p class="sx-name">([\w-]+) ', scale), ["text-3xl", "heading", "font-size-m", "text-xs"])
+        self.assertIn("(10.4px). Shown at 11px.", scale)
+        self.assertIn(".sx-ts-0{font-size:48px;}", own)
+        self.assertIn(".sx-ts-3{font-size:11px;}", own)
+        self.assertNotIn("names no type sizes", body)
+        spacing = body[body.index("<h3>Spacing</h3>"):body.index("<h3>Radius</h3>")]
+        self.assertEqual(re.findall(r"<li><code>([\w-]+)</code>", spacing), ["sp-1", "text-gap", "body-pad", "space-2"])
+
+    def test_a_ground_of_a_declared_pair_is_not_called_not_for_text(self):
+        css = ":root{--bg:#fff;--fg:#000;--work:#cf0} /* @pairs --fg/--bg --fg/--work */"
+        body = showcase.render(extract.build_document(css), "Demo")[0]
+        self.assertNotIn("not for text", body)
+        self.assertIn(">surface</span>", body)
+
+    def test_a_long_list_of_pairs_shows_the_count_and_the_failures(self):
+        css = ":root{--bg:#fff;--faint:#ccc;" + "".join(f"--c{i}:#000;" for i in range(13)) + "} /* @pairs --faint/--bg "
+        css += " ".join(f"--c{i}/--bg" for i in range(13)) + " */"
+        body = showcase.render(extract.build_document(css), "Demo")[0]
+        self.assertIn("14 checks of the file&#x27;s pairs: 13 pass, 1 fails.", body)
+        self.assertLess(body.index("<code>faint</code> on"), body.index("<summary>All 14 checks</summary>"))
+
+    def test_colours_that_pairs_name_are_the_main_ones(self):
+        css = (":root{--bg:#fff;--fg:#000;" + "".join(f"--old{i}:#123;" for i in range(8)) +
+               "--accent-red:#900;--accent-blue:#009;--accent-teal:#066} /* @pairs --fg/--bg --accent-teal/--bg --fg/--accent-red */")
+        doc = extract.build_document(css)
+        base = showcase.themes(doc)[0]
+        found = showcase.main_colours(doc, base, list(base.named))
+        self.assertEqual(found[:2], ["accent-teal", "accent-red"])
+        self.assertEqual(len(found), 6)
+        self.assertIn("accent: 1 colour", showcase.render(doc, "Demo")[0])
 
     def test_the_sample_needs_font_and_accent(self):
         self.assertNotIn("sx-sample", showcase.render(self.doc, "Demo")[0])

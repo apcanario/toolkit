@@ -29,7 +29,7 @@
 .sx-cell code{display:block;margin:8px 0}
 .sx .sx-cell p{font-size:13px;line-height:1.5}
 .sx-ratio{font-family:var(--sx-mono);white-space:nowrap;margin-right:8px}
-.sx-grade{white-space:nowrap}
+.sx-grade,.sx-whole{white-space:nowrap}
 .sx .sx-cell .sx-caption{font-weight:700;margin:0 0 8px}
 .sx .sx-sample{border:1px solid var(--sx-line);border-radius:var(--sx-r,0px);padding:16px;max-width:420px}
 .sx .sx-sample p{margin:0 0 12px}
@@ -42,10 +42,14 @@
 .sx details>:not(summary){margin-bottom:16px}
 .sx .sx-plain li{padding:12px 0;border-bottom:1px solid var(--sx-line)}
 .sx-cols li>*+*{margin-left:12px}
+.sx .sx-cols li{max-width:43ch}
 .sx .sx-font{padding:24px 0;border-bottom:1px solid var(--sx-line)}
 .sx .sx-font p{margin:0 0 16px;font-family:inherit}
 .sx .sx-font .sx-big{font-size:clamp(28px,7vw,48px);line-height:1.25}
 .sx .sx-font .sx-small{font-size:14px}
+.sx .sx-scale li{padding:16px 0;border-bottom:1px solid var(--sx-line)}
+.sx .sx-scale .sx-name{font-weight:400;font-size:14px;margin:0 0 8px}
+.sx .sx-scale p:last-child{line-height:1.2;margin:0}
 .sx .sx-lengths{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:24px 16px}
 .sx .sx-lengths li{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-content:start}
 .sx-lengths svg{grid-column:1/-1;max-width:100%}

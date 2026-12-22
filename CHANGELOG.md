@@ -6,6 +6,12 @@
 - `drift/`: a repo whose template is older than the toolkit is named with its `copier update` command; the page says when the template's router text differs from the standard.
 - `template/` has 7 tests (copy, verify, update, adopt).
 
+## 2026-12-22 — v0.21.1 (Step G3, type scale and long files)
+- `tokens/showcase.py`: a size whose name says type (`text-`, `fs-`, `font-size-`, `heading`, `body`, `caption` and the like) is in the type scale, drawn at its size, largest first (from 11 to 96 px; a size outside that says where it is drawn). `wado-ryu`'s eight were "other sizes" and the page said it named none.
+- A colour that a declared pair uses as its ground is "surface", not "not for text" (ram's slot colours).
+- With declared pairs, the main colours are the ones the pairs name (up to eight). More than twelve checks: the count and the failures are open, the list is folded.
+- Long values in "Other named values" wrap (one line held 162 characters); "€%&?!" stays together in the sample.
+
 ## 2026-12-22 — v0.21.0 (Step P7, drift and time)
 - `drift/drift.py`: one page with a row per repo: green, or each difference from the standard on `main` with the command that repairs it, the worst first. Differences on purpose, repos that wait and repos out of scope are read from a config file. A repo that cannot be read is "not checked". It shows the last gate and full-run times. `--fix` repairs router text, `CLAUDE.md` and deploy filters. 16 tests.
 - `guard/`: the job `gate` warns over 10 minutes, naming the slowest step and the `board.py add` command, and fails over 20. `gate.yml` and `design/design-baselines.yml` run on `ubuntu-26.04`. `guard` also starts on `edited` (a changed base branch), and an edit drops the label like a new commit. The README says who updates the guard in a repo with deny rules. A repo with the guard gets these by `guard/install.py`.

@@ -24,10 +24,15 @@ HERE = Path(__file__).resolve().parent
 # names that are listed first: the surfaces, the text on them and the lines between
 SURFACE = _GROUNDS + _TEXTS + ("card", "surface", "muted", "dim", "mute", "line", "line-2", "grid", "border")
 SHOWN = 6           # main colours in the open list, after the surfaces; the rest is folded
+PAIRED = 8          # and up to this many when the file's pairs name them
+LARGEST = 96        # a type size is drawn between 11 px (the rule pack's floor) and this
+PAIR_ROWS = 12      # more checks than this: the count and the failures are open, the whole list is folded
+_WORDS = re.compile(r"^(text|fg|ink)($|-)")
 FAMILY = 3          # names that share `stem-` from this many on are folded as one family
 _RADIUS = re.compile(r"^(r|radius|rad|rounded)($|-|\d)|-radius$")
 _SPACE = re.compile(r"^(pad|gap|space|spacing|sp|s|group|gutter|margin)($|-|\d)|-(pad|gap|space)$")
-_TYPE_SIZE = re.compile(r"^(fs|font-size|text-size|type)($|-|\d)|-(font-size|text-size)$")
+_TYPE_SIZE = re.compile(r"^(fs|font|text|type|heading|body|caption|title|display|label|h[1-6])($|-|\d)|-(fs|font-size|text-size)$")
+_BOX = re.compile(r"(^|-)(width|height|max|min|gap|pad|padding|margin|space|spacing|radius|border|shadow|indent|offset|bar|icon)($|-|\d)")
 _SURFACE_NAME = re.compile(r"^(bg|background|ground|paper|card|surface|panel)($|-)|-(bg|background|surface)$")
 _LINE_NAME = re.compile(r"^(line|border|grid|rule|divider)($|-)|-(line|border)$")
 _FONT_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9 _-]*")
@@ -64,6 +69,7 @@ class Theme:
         self.all = tokens
         self.named = {_leaf(k): t for k, t in tokens.items()}
         self.ground_name, self.text_name = ground, text
+        self.grounds: set = set()   # the colours that a declared pair uses as its ground
         self.ground = self._opaque(ground)
         self.text = self._opaque(text)
         self.label = self._label()
@@ -106,6 +112,8 @@ def themes(doc: dict, ground: str | None = None, text: str | None = None) -> lis
     out = [Theme(base, first, ground, text)]
     out += [Theme(n, flat(sets, n, base), ground, text) for n in ("light", "dark")
             if n != base and n in sets and sets[n]]
+    for theme in out:
+        theme.grounds = {p["bg"] for p in pairs}
     if base == "base" or len({t.label for t in out}) != len(out):   # two that look alike keep their set names
         for t in out[1:] if base == "base" else out:
             t.label = t.set.capitalize()
@@ -137,6 +145,23 @@ def _stack(names: list[str]) -> str:
     return ", ".join(out)
 
 
+def main_colours(doc: dict, base: Theme, names: list[str]) -> list[str]:
+    """The colours to show first, out of `names`: those the file's pairs name, then the others in file order."""
+    pairs = doc.get("$extensions", {}).get(NS, {}).get("pairs", [])
+    opaque = [n for n in names if (c := base.colour(n)) and c[1] >= 1]
+    paired = [n for n in dict.fromkeys(p[k] for p in pairs for k in ("fg", "bg")) if n in opaque
+              and n not in (base.ground_name, base.text_name)
+              and not (_SURFACE_NAME.search(n) or _LINE_NAME.search(n) or _WORDS.search(n))][:PAIRED]
+    return paired + [n for n in opaque if n not in paired][:max(0, SHOWN - len(paired))]
+
+
+def type_sizes(base: Theme) -> list[tuple[str, dict, float]]:
+    """(name, token, px) of the sizes whose name says type, largest first."""
+    found = [(n, t, px) for n, t in base.named.items() if _TYPE_SIZE.search(n) and not _BOX.search(n)
+             and (px := _px(t, base.all)) is not None and px > 0]
+    return sorted(found, key=lambda row: -row[2])
+
+
 def facts(doc: dict, ground: str | None = None, text: str | None = None) -> dict:
     """Counts and names for a list of systems, all read from the file."""
     ts = themes(doc, ground, text)
@@ -145,7 +170,7 @@ def facts(doc: dict, ground: str | None = None, text: str | None = None) -> dict
     sizes = [n for n, t in base.named.items() if not alias_target(t) and t["$type"] == "dimension"]
     families = list(dict.fromkeys(f[0] for _, f in fonts_of(base)))
     head = [n for n in (base.ground_name, base.text_name) if n in colours]
-    main = head + [n for n in colours if n not in head and n not in SURFACE]
+    main = head + main_colours(doc, base, [n for n in colours if n not in head and n not in SURFACE])
     swatches = [_hex(over(c[0], c[1], base.ground or c[0])) for n in main[:8] if (c := base.colour(n))]
     return {"colours": len(colours), "sizes": len(sizes), "fonts": families,
             "themes": [t.label for t in ts], "swatches": swatches}
@@ -177,6 +202,8 @@ def _cell(theme: Theme, name: str, captioned: bool) -> str:
         note = '<span class="sx-grade">the ground</span>'
     elif (r := theme.on_ground(name)) is not None:
         kind = "line" if _LINE_NAME.search(name) else "surface" if _SURFACE_NAME.search(name) else None
+        if not kind and r < 3 and name in theme.grounds:
+            kind = "surface"
         note = grade(r, kind)
     else:
         note = '<span class="sx-grade">not measured</span>'
@@ -196,7 +223,7 @@ def _fold(summary: str, inner: str) -> str:
     return f'<details><summary>{esc(summary)}</summary>{inner}</details>'
 
 
-def _colours(ts: list[Theme]) -> str:
+def _colours(doc: dict, ts: list[Theme]) -> str:
     base = ts[0]
     names = [n for n, t in base.named.items() if not alias_target(t) and t["$type"] == "color"]
     aliases = [(n, _leaf(alias_target(t))) for n, t in base.named.items()
@@ -212,13 +239,12 @@ def _colours(ts: list[Theme]) -> str:
     lead = dict.fromkeys((base.ground_name, base.text_name) + SURFACE)
     surfaces = [n for n in lead if n in names]
     folded -= set(surfaces)
-    rest = [n for n in names if n not in folded and n not in surfaces]
-    families = {s: [n for n in m if n not in surfaces] for s, m in families.items()}
+    main = main_colours(doc, base, [n for n in names if n not in surfaces])
+    rest = [n for n in names if n not in folded and n not in surfaces and n not in main]
+    families = {s: left for s, m in families.items() if (left := [n for n in m if n not in surfaces and n not in main])}
     out = ""
     if surfaces:
         out += "<h3>Ground, text and lines</h3>" + _colour_list(ts, surfaces)
-    main = [n for n in rest if (c := base.colour(n)) and c[1] >= 1][:SHOWN]
-    rest = [n for n in rest if n not in main]
     if main:
         out += "<h3>Main colours</h3>" + _colour_list(ts, main)
     if rest:
@@ -236,17 +262,25 @@ def _pairs(doc: dict, ts: list[Theme]) -> str:
     if not pairs:
         return ("<p>The file declares no pair of text and ground, so nothing here passes or fails. "
                 "Each ratio under a colour is that colour against the ground.</p>")
-    rows = ""
+    rows, bad, unknown = [], [], 0
     for theme in ts:
         for pair in pairs:
             found, need = measure(theme.all, pair), pair.get("min", 4.5)
             if isinstance(found, str):
-                result = f"Not measured: {found}"
+                result, unknown = f"Not measured: {found}", unknown + 1
             else:
                 result = f"{int(found * 100) / 100:.2f}:1, {'passes' if found >= need else 'fails'} {need}"
-            rows += (f"<li><code>{esc(pair['fg'])}</code> on <code>{esc(pair['bg'])}</code>, "
-                     f"{esc(theme.label.lower())}: {esc(result)}</li>")
-    return f'<h3>Declared pairs</h3><ul class="sx-plain">{rows}</ul>'
+            rows.append(f"<li><code>{esc(pair['fg'])}</code> on <code>{esc(pair['bg'])}</code>, "
+                        f"{esc(theme.label.lower())}: {esc(result)}</li>")
+            if not isinstance(found, str) and found < need:
+                bad.append(rows[-1])
+    listed = lambda items: f'<ul class="sx-plain">{"".join(items)}</ul>'
+    if len(rows) <= PAIR_ROWS:
+        return f"<h3>Declared pairs</h3>{listed(rows)}"
+    count = f"{len(rows)} checks of the file's pairs: {len(rows) - len(bad) - unknown} pass, {len(bad)} {'fails' if len(bad) == 1 else 'fail'}"
+    count += f", {unknown} not measured." if unknown else "."
+    return (f"<h3>Declared pairs</h3><p>{esc(count)}</p>" + (listed(bad) if bad else "")
+            + _fold(f"All {len(rows)} checks", listed(rows)))
 
 
 def _button(theme: Theme, accent: str | None) -> tuple[str, str] | None:
@@ -276,9 +310,10 @@ def _sample(ts: list[Theme], base: Theme, accent: str | None) -> str:
 
 def _type(base: Theme, loaded: set) -> str:
     fonts = fonts_of(base)
-    sizes = [(n, t) for n, t in base.named.items() if _TYPE_SIZE.search(n)]
+    sizes = type_sizes(base)
     if not fonts:
-        out = "<p>The file names no font.</p>"
+        stand = " The type scale below is set in a stand-in." if sizes else ""
+        out = f"<p>The file names no font.{stand}</p>"
     else:
         out = ""
         for n, names in fonts:
@@ -287,11 +322,17 @@ def _type(base: Theme, loaded: set) -> str:
             out += (f'<div class="sx-font sx-f-{slot}"><p class="sx-name">{esc(n)}: {esc(names[0])}</p>'
                     f'<p class="sx-big">Aa Bb Cc 0123456789</p>'
                     f"<p>The quick brown fox jumps over the lazy dog.</p>"
-                    f'<p class="sx-small">ABCDEFGHIJKLMNOPQRSTUVWXYZ ÀÉÇÃÕ €%&amp;?!</p>'
+                    f'<p class="sx-small">ABCDEFGHIJKLMNOPQRSTUVWXYZ ÀÉÇÃÕ <span class="sx-whole">€%&amp;?!</span></p>'
                     + (f'<p class="sx-note">{missing.strip()}</p>' if missing else "") + "</div>")
     if sizes:
-        rows = "".join(f"<li><code>{esc(n)}</code> {esc(_spelled(t))}</li>" for n, t in sizes)
-        out += f'<h3>Type scale</h3><ul class="sx-plain">{rows}</ul>'
+        rows = ""
+        for i, (n, t, px) in enumerate(sizes):
+            shown = " Shown at 11px." if px < 11 else f" Shown at {LARGEST}px." if px > LARGEST else ""
+            said = _spelled(resolve(base.all, t) or t)
+            same = "" if said == f"{px:g}px" else f" ({px:g}px)"
+            rows += (f'<li><p class="sx-name">{esc(n)} <code>{esc(said)}</code>{same}.{shown}</p>'
+                     f'<p class="sx-ts-{i}">The quick brown fox</p></li>')
+        out += f'<h3>Type scale</h3><ul class="sx-scale">{rows}</ul>'
     else:
         out += ('<p class="sx-note">The file names no type sizes, so it has no type scale to show. '
                 "The sizes of the samples are this page's.</p>")
@@ -324,7 +365,8 @@ def _lengths(base: Theme, names: list[str], round_corner: bool) -> str:
 
 
 def _spacing(base: Theme) -> tuple[str, list[str]]:
-    dims = [n for n, t in base.named.items() if not _TYPE_SIZE.search(n)
+    scale = {n for n, _, _ in type_sizes(base)}
+    dims = [n for n, t in base.named.items() if n not in scale
             and (resolve(base.all, t) or {}).get("$type") == "dimension"]
     radius = [n for n in dims if _RADIUS.search(n)]
     space = [n for n in dims if n not in radius and _SPACE.search(n)]
@@ -341,7 +383,7 @@ def _others(doc: dict, ts: list[Theme], done: set) -> str:
     colour = {n for n, t in base.named.items() if t["$type"] == "color"}
     rows = ""
     for n, t in base.named.items():
-        if n in colour or n in done or _family(t, base.all) or _TYPE_SIZE.search(n):
+        if n in colour or n in done or _family(t, base.all):
             continue
         values = [(th.label, _spelled(th.named[n])) for th in ts if n in th.named]
         if len({v for _, v in values}) == 1:
@@ -401,6 +443,8 @@ def style(doc: dict, scope: str, ts: list[Theme], accent: str | None, fonts: dic
     radius = next((px for n, t in base.named.items() if _RADIUS.search(n) and (px := _px(t, base.all)) is not None), None)
     if radius is not None:
         out += f".{scope}{{--sx-r:{max(0, min(radius, 24)):g}px;}}"
+    for i, (_, _, px) in enumerate(type_sizes(base)):
+        out += f".{scope} .sx-scale .sx-ts-{i}{{font-size:{max(11, min(px, LARGEST)):g}px;}}"
     for _, names in found:
         slot = re.sub(r"[^a-z0-9]+", "-", names[0].lower()).strip("-")
         out += f".{scope} .sx-f-{slot}{{font-family:{_stack(names)};}}"
@@ -452,10 +496,10 @@ def render(doc: dict, name: str, *, scope: str = "sx-page", ground: str | None =
             + "".join(f'<p class="sx-note">{esc(n)}</p>' for n in notes)
             + (f'<p><a href="{esc(source)}">The token file</a></p>' if source else "") + "</header>"
             f'<section><h2>Type</h2>{_sample(ts, base, accent)}{_type(base, set(fonts))}</section>'
-            f'<section><h2>Colour</h2>{_pairs(doc, ts)}{_colours(ts)}'
+            f'<section><h2>Colour</h2>{_pairs(doc, ts)}{_colours(doc, ts)}'
             '<p class="sx-note">Ratios follow WCAG 2: text needs 4.5:1, large text 3:1.</p></section>'
             f'<section><h2>Space</h2>{spacing}</section>'
-            f'<section><h2>The rest</h2>{_others(doc, ts, set(dims))}</section></article>')
+            f'<section><h2>The rest</h2>{_others(doc, ts, set(dims) | {n for n, _, _ in type_sizes(base)})}</section></article>')
     return body, style(doc, scope, ts, accent, fonts)
 
 
