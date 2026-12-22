@@ -67,4 +67,4 @@ The app's own CSS outside the layers always wins, with no `!important`. Nothing 
 
 To see the gallery: `python3 -m http.server -d ui`, then open `/gallery/`.
 
-Limits: tests run in Chromium only. Without `@starting-style` and `overlay` (Chromium before 117) a sheet opens with no motion; before 122 it has no scrim.
+Limits: the kit acts on `click`, which a browser makes for the first finger only; an app that needs a tap from a second finger at the same time keeps its own handler. Tests run in Chromium only. Without `@starting-style` and `overlay` (Chromium before 117) a sheet opens with no motion; before 122 it has no scrim.
