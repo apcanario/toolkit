@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-22 — v0.26.0 (Step P10, one release path)
+- `release/`: `release.py` (open a release pull request, notes for GitHub and Play, changelog conversion, listing limits), `release.yml` (the merge builds, tags and publishes; signed bundle only with the four secrets; Play upload off), `pwa.mjs` (installable and offline), `smoke.sh` (emulator start on release pull requests).
+- `template/`: a product gets these files, `[release]` in its profile, the gate part `release`, the PWA check in `npm run page`, and for Android `fastlane/metadata/android/`. An old repo that adopts no longer gets a `capacitor.config.json`.
+- `drift/`: release files that differ from `release/` are a difference; `[release].enabled = false` or `type = "data"` is on purpose.
+- After review: `code_base` for a versionCode from the run number; a version must be above the one on `origin/main`; a second run after a failed pull request call makes only the pull request; notes keep wrapped `#` lines and code fences and drop comments; the smoke waits for the app's focus and `release: page ready`; the offline check compares the whole text and finds files that do not load.
+- `release.yml`: the job `release-sign` alone has the upload key and runs no code of the repo; the notes are written without the token; fastlane is installed before the Play key.
+- A repo with no `[release]` table, no version in `package.json` and no `android/` has no release. `adopt.py` then writes `[on_purpose]` `release` in the profile; `drift/` accepts it, and names release files of a release that is off.
+
 ## 2026-12-22 — v0.25.1 (Step P12, gap 12: the nightly run's toolkit checkout)
 - `workflows/full-nightly.yml`: each job moves the toolkit checkout from `.toolkit` to `$RUNNER_TEMP/toolkit` before a check runs. In the workspace, a test runner of the repo collected the toolkit's own tests: groovebox's first nightly run was red at `.toolkit/tokens/build.test.mjs`, while its 93 own files passed. A test runs the step and finds no file of the toolkit in the workspace. On a scratch vitest repo: red before, 1 file and 1 test after.
 - A repo that copied the workflow (groovebox, ram) takes the new copy; a product of the template gets it with `copier update`.

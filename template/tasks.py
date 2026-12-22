@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """What `copier copy` and `copier update` do after the files. Python 3.11+, standard library. Run by copier.yml.
 
-The guard, the gate tool, the nightly run and the picture workflow are not in template/files: each has one source in
+The guard, the gate tool, the release path, the nightly run and the picture workflow are not in template/files: each has one source in
 the toolkit, and is taken from there here.
 """
 import datetime
@@ -35,6 +35,17 @@ def flows(repo, add=()):
             continue
         text = src.read_text(encoding="utf-8").replace("TOOLKIT_REF: v0.3.0", f"TOOLKIT_REF: {ref}")
         (repo / ".github" / "workflows" / name).write_text(text, encoding="utf-8", newline="\n")
+
+
+def release(repo):
+    """The release path: one source in toolkit release/. Written again on each update: a product does not edit it."""
+    sys.path.insert(0, str(TOOLKIT / "release"))
+    from release import FILES, settings
+    if not settings(repo)["enabled"]:
+        return
+    for name, src in FILES.items():
+        (repo / name).parent.mkdir(parents=True, exist_ok=True)
+        (repo / name).write_bytes((TOOLKIT / "release" / src).read_bytes().replace(b"\r\n", b"\n"))
 
 
 def changelog(repo):
@@ -106,6 +117,7 @@ def main(argv):
     guard = TOOLKIT / "guard" / "install.py"
     if operation == "copy":
         run(sys.executable, guard, repo)
+        release(repo)
         if adopt:
             return 0
         flows(repo)
@@ -114,6 +126,7 @@ def main(argv):
         if android:
             run("npx", "cap", "add", "android")
     else:
+        release(repo)
         note(repo)                # also in an old repo: its gate asks for the line too
         if not adopt:
             flows(repo)

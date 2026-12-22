@@ -5,6 +5,7 @@ import importlib.util
 import io
 import pathlib
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -260,6 +261,62 @@ class PageAndFix(Case):
         drift.fix(self.repo, self.cfg, entry)
         self.assertEqual(self.found(**entry), [])
         self.assertNotIn("**/*.md", (self.repo / ".github/workflows/pages.yml").read_text())
+
+
+class Release(unittest.TestCase):
+    ROOT = HERE.parent
+
+    def files(self, profile=PROFILE):
+        sys.path.insert(0, str(self.ROOT / "release"))
+        from release import FILES
+        got = {n: (self.ROOT / "release" / s).read_bytes() for n, s in FILES.items()}
+        return {**got, ".agent/profile.toml": profile.encode(), ".copier-answers.yml": b"_commit: x\n"}
+
+    def texts(self, files):
+        found, words = drift.release(files, self.ROOT)
+        return [f[2] for f in found], words
+
+    def test_the_release_files_of_the_toolkit_are_equal_also_with_another_pin(self):
+        files = self.files()
+        flow = ".github/workflows/release.yml"
+        files[flow] = files[flow].replace(b"3d3c42e5aac5ba805825da76410c181273ba90b1", b"0" * 40)
+        self.assertEqual(self.texts(files), ([], ""))
+
+    def test_a_changed_and_a_missing_release_file_differ(self):
+        files = self.files()
+        files["scripts/release/release.py"] += b"# mine\n"
+        del files["scripts/release/smoke.sh"]
+        found, _ = self.texts(files)
+        self.assertEqual(found, ["release files missing: smoke.sh", "release files changed: release.py"])
+
+    def test_a_template_repo_with_no_release_file_differs(self):
+        found, _ = self.texts({".copier-answers.yml": b"_commit: x\n", ".agent/profile.toml": PROFILE.encode()})
+        self.assertEqual(len(found), 1)
+
+    def test_no_release_by_the_profile_is_on_purpose(self):
+        for text in (PROFILE.replace('type = "code"', 'type = "data"'), PROFILE + "[release]\nenabled = false\n"):
+            found, words = self.texts({".agent/profile.toml": text.encode(), ".copier-answers.yml": b""})
+            self.assertEqual(found, [])
+            self.assertIn("On purpose", words)
+
+    def test_a_release_that_is_off_and_has_its_files_is_named(self):
+        found, words = self.texts(self.files(PROFILE + "[release]\nenabled = false\n"))
+        self.assertIn("is off", found[0])
+        self.assertEqual(words, "")
+
+    def test_a_release_key_that_is_no_table_is_a_row_and_no_crash(self):
+        found, _ = self.texts({".agent/profile.toml": ("release = 1\n" + PROFILE).encode()})
+        self.assertIn("is not a table", found[0])
+
+    def test_the_reason_that_adopt_wrote_is_on_purpose(self):
+        profile = PROFILE.replace("[on_purpose]\n", '[on_purpose]\nrelease = "a site without versions"\n')
+        found, words = self.texts({".agent/profile.toml": profile.encode(), ".copier-answers.yml": b""})
+        self.assertEqual(found, [])
+        self.assertIn("says the repo's profile: a site without versions", words)
+
+    def test_an_old_repo_has_not_adopted_it_yet(self):
+        found, words = self.texts({".agent/profile.toml": PROFILE.encode()})
+        self.assertEqual((found, words), ([], "release: not yet adopted (release/README.md)"))
 
 
 class GuardAndTemplateUpdates(Case):
