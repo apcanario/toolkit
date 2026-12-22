@@ -1,22 +1,24 @@
 /* The neutral frame inside the shadow root. It owns the tracks of the grid and nothing in a cell: a front end draws the ground, the padding and the density.
    One block size per row, and no size from the content: no look moves the layout. The order is the same at each width; a wide screen gets more tiles
    in a row, not wider parts: the slider, the tabs and the rows take two tracks, the sheet is tall.
+   The caption holds 8 px of the gap under it: a place to tap that is high enough (content-visibility cuts at the edge of the item).
    content-visibility: a tap pays for the tiles that one sees; on a phone that is half of them. */
 :host { all: initial; display: block; }
-[data-grid] { display: grid; height: 100%; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 222px 206px 206px 206px 206px 206px; }
+[data-grid] { display: grid; height: 100%; gap: 4px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 230px 214px 214px 214px 214px 214px; }
 [data-item] { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: 6px; min-width: 0; min-height: 0; contain: size; content-visibility: auto; }
 /* a page rule on * reaches the host, and text values go down from there: each cell begins again. Custom properties (the tokens) still go in */
-[data-cell] { all: initial; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; }
+/* the colours are what is shown: forced colours and a printer would take the chosen one, the thumb and the icons away */
+[data-cell] { all: initial; forced-color-adjust: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; }
 /* the live region of a toast has no box in the tile: the tile comes first */
 [data-cell] > [data-part="toast"] { order: 1; }
-@media (max-width: 359px) { [data-grid] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 222px; grid-auto-rows: 206px; } }
+@media (max-width: 359px) { [data-grid] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 230px; grid-auto-rows: 214px; } }
 @media (min-width: 720px) {
-  [data-grid] { gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(218px, 1fr) repeat(3, minmax(198px, 1fr)); }
+  [data-grid] { gap: 8px 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(226px, 1fr) repeat(3, minmax(206px, 1fr)); }
 }
 @media (min-width: 1000px) {
-  [data-grid] { grid-template-areas: "button choice switch slider slider" "tabs tabs sheet disclosure pager" "field card sheet row toast"; grid-template-rows: minmax(218px, 1.1fr) minmax(196px, 1fr) minmax(196px, 1fr); grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  [data-grid] { grid-template-areas: "button choice switch slider slider" "tabs tabs sheet disclosure pager" "field card sheet row toast"; grid-template-rows: minmax(226px, 1.1fr) minmax(204px, 1fr) minmax(204px, 1fr); grid-template-columns: repeat(5, minmax(0, 1fr)); }
   [data-item] { grid-area: var(--item); }
 }
 @media (min-width: 1700px) {
-  [data-grid] { gap: 20px; grid-template-areas: "button choice switch slider slider tabs" "sheet disclosure disclosure pager field field" "sheet card card row row toast"; grid-template-rows: minmax(218px, 1fr) minmax(206px, 1fr) minmax(206px, 1fr); grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  [data-grid] { gap: 12px 20px; grid-template-areas: "button choice switch slider slider tabs" "sheet disclosure disclosure pager field field" "sheet card card row row toast"; grid-template-rows: minmax(226px, 1fr) minmax(214px, 1fr) minmax(214px, 1fr); grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }

@@ -7,6 +7,8 @@
 :root[data-mode="dark"] { color-scheme: dark; --ground: #191919; --plate: #3d3d3d; --bar: #262626; --text: #f2f2f2; --quiet: #ababab; --edge: #4d4d4d; }
 /* scroll-lock of lib.css, for the sheets in the shadow root */
 :root[data-sheet-open] { overflow: hidden; }
+/* what takes the focus is not under the bar */
+:root { scroll-padding: 16px 0 calc(var(--foot) + 8px); }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
 body {
@@ -17,12 +19,13 @@ header { display: flex; align-items: baseline; justify-content: space-between; g
 header > a { padding: 14px 0; margin: -14px 0; color: inherit; }
 h1 { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
 header p, .cap span, .cap b { color: var(--quiet); }
-#grid { padding-bottom: 14px; }
-.cap { all: initial; display: flex; justify-content: space-between; gap: 6px; min-height: 16px; font: 400 11px/16px var(--page-font); color: var(--text); white-space: nowrap; }
+#grid { padding-bottom: 6px; }
+.cap { all: initial; display: flex; justify-content: space-between; gap: 6px; height: 24px; font: 400 11px/16px var(--page-font); color: var(--text); white-space: nowrap; }
 .cap :is(span, b) { overflow: hidden; text-overflow: ellipsis; font-weight: 400; }
-/* the name of a part shows it in all looks, the name of a look shows all its parts. The place to tap goes from the tile to the next one */
-.name { position: relative; flex: none; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-decoration-color: var(--quiet); text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-.name::after { content: ""; position: absolute; inset: -6px -16px -12px 0; min-width: 64px; }
+/* the name of a part shows it in all looks, the name of a look shows all its parts. The place to tap goes from the tile to the next one, and four small tiles are the sign */
+.name { position: relative; flex: none; height: 16px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-decoration-color: var(--quiet); text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.name::after { content: ""; position: absolute; inset: -6px -16px -8px 0; min-width: 80px; }
+.name::before { --one: linear-gradient(currentColor, currentColor); content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 5px; background: var(--one) 0 0 / 4px 4px, var(--one) 5px 0 / 4px 4px, var(--one) 0 5px / 4px 4px, var(--one) 5px 5px / 4px 4px; background-repeat: no-repeat; opacity: .7; }
 @media (hover: hover) { .name:hover { text-decoration-thickness: 2px; text-decoration-color: currentColor; } }
 
 /* the bar: each look has a cell, and the marker is a plate that slides under the chosen one. On a phone the mode switch has the last cell of the second row */
@@ -59,7 +62,7 @@ kbd { display: none; }
 #compare-list li { display: grid; gap: 6px; scroll-margin: 16px 0 calc(var(--foot) + 8px); }
 .one { height: 220px; }
 .one p { padding: 16px; }
-[data-on] .name { font-weight: 700; }
+[data-on] .name { padding: 0 6px 0 5px; border-radius: 2px; background: var(--text); color: var(--ground); font-weight: 600; text-decoration: none; }
 
 /* what is under the grid: a swap does not pay for it while nobody sees it */
 #under { padding-top: 18px; content-visibility: auto; contain-intrinsic-size: auto 1400px; }
@@ -89,11 +92,10 @@ kbd { display: none; }
 .records dt { color: var(--quiet); }
 .records dd { margin: 0; }
 
-@media (max-width: 359px) { #grid { padding-bottom: 14px; } }
 @media (min-width: 720px) {
-  :root { --foot: 0px; --high: 1080px; --cell: 78px; }
+  :root { --foot: 0px; --high: 1088px; --cell: 78px; }
   /* the title and the bar, then the board to the end of the first screen. The bar stays in view over what is under it */
-  body { display: grid; grid-template: auto auto auto / auto minmax(0, 1fr); align-content: start; gap: 16px 20px; padding: 20px 32px 24px; }
+  body { display: grid; grid-template: auto auto auto / auto minmax(0, 1fr); align-content: start; gap: 16px 20px; padding: 20px 32px 16px; }
   body > header { align-self: center; justify-content: flex-start; padding: 0; white-space: nowrap; }
   body > header p { display: none; }
   h1 { font-size: 22px; }
@@ -105,7 +107,7 @@ kbd { display: none; }
   #bar > #said { grid-column: 1 / -1; align-self: end; justify-self: end; translate: 0 calc(100% + 8px); }
   #grid, #compare, #under { grid-column: 1 / -1; }
   /* on a very high screen the tiles stop: a part keeps its size, and a tile is not a hall */
-  #grid { display: grid; min-height: min(100vh - 112px, var(--high)); min-height: min(100dvh - 112px, var(--high)); padding: 0; }
+  #grid { display: grid; min-height: min(100vh - 104px, var(--high)); min-height: min(100dvh - 104px, var(--high)); padding: 0; }
   .cap { font-size: 12px; }
   #compare-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   #compare h2 { font-size: 22px; }
@@ -122,7 +124,7 @@ kbd { display: none; }
   .switch { letter-spacing: -.02em; }
 }
 @media (min-width: 1000px) {
-  :root { --high: 860px; --cell: 104px; }
+  :root { --high: 868px; --cell: 104px; }
   .switch { font-size: 13px; }
   #compare-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .one { height: 230px; }
@@ -138,9 +140,9 @@ kbd { display: none; }
 }
 /* the dots beside the name */
 @media (min-width: 1700px) {
-  :root { --high: 960px; --cell: 148px; }
-  body { padding: 28px 48px 36px; }
-  #grid { min-height: min(100vh - 132px, var(--high)); min-height: min(100dvh - 132px, var(--high)); }
+  :root { --high: 968px; --cell: 148px; }
+  body { padding: 28px 48px 28px; }
+  #grid { min-height: min(100vh - 124px, var(--high)); min-height: min(100dvh - 124px, var(--high)); }
   .switch { flex-direction: row; gap: 10px; font-size: 15px; }
   .dots i { width: 14px; height: 14px; }
   .dots i + i { margin-left: -4px; }
@@ -148,5 +150,7 @@ kbd { display: none; }
   .chips { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { #themes[data-part]::before, #mode svg { transition: none; } .switch[aria-busy] .dots { animation: none; opacity: .4; } }
+@media (forced-colors: active) { .dots i, .chip i, .corner, .gap, .name::before { forced-color-adjust: none; } .switch:is([aria-checked="true"], [aria-current]) { outline: 3px solid Highlight; outline-offset: -3px; } .switch:focus-visible { outline-offset: 2px; } }
+@media print { #bar { display: none; } body, .chip i, .gap { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
 /* with no script the switches are links, or there is none; the grid is there, and the browser's own parts work */
 @media (scripting: none) { button.switch, #mode, #themes:has(button) { display: none; } #bar noscript { padding: 14px 0; } }

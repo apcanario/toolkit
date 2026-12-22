@@ -14,7 +14,7 @@ import './field.js';
 import './toast.js';
 import { mount } from './core.js';
 
-const FACES = 600, LATE = 10_000, PAUSE = 300; // ms: how long a look waits for its faces, a person for a look, and what is under the grid for a pause
+const FACES = 600, LATE = 10_000, PAUSE = 300, SLOW = 1000, READ = 8000; // ms: how long a look waits for its faces, a person for a look, what is under the grid for a pause; when a slow look is said, and how long words stay
 const { lib, frame, fronts } = JSON.parse(document.getElementById('fronts').textContent), hook = globalThis.switchboard ?? {};
 const page = document.documentElement, host = document.getElementById('grid'), grid = host.shadowRoot, bar = document.getElementById('themes');
 const names = Object.keys(fronts);
@@ -125,12 +125,16 @@ function show(theme, mode = now.part ? now.mode : modeOf(theme)) {
   }, PAUSE);
 }
 
-let wanted = null;
-function settle(words = '') {
-  wanted = null;
-  for (const item of bar.children) item.removeAttribute('aria-busy');
+let wanted = null, words = 0;
+function tell(text) {
+  clearTimeout(words);
   const said = document.getElementById('said');
-  if (said && said.textContent !== words) said.textContent = words;
+  if (said && said.textContent !== text) said.textContent = text;
+}
+function settle() {
+  wanted = null;
+  tell('');
+  for (const item of bar.children) item.removeAttribute('aria-busy');
 }
 /** Show a look, now or when it is here. The last one that a person asked for wins; one that does not come leaves the board as it is. */
 export function want(name, mode) {
@@ -138,10 +142,11 @@ export function want(name, mode) {
   if (fronts[name].sheet || name === now.theme) return show(name, mode);
   wanted = name;
   for (const item of bar.children) if (item.value === name) item.setAttribute('aria-busy', 'true');
+  words = setTimeout(() => tell(`Loading ${fronts[name].name}`), SLOW);
   load(name).then(() => { if (wanted === name) { settle(); show(name, mode); } }, error => {
     if (wanted !== name) return;
     settle();
-    if (!hook.failed?.(name, error)) settle(`${fronts[name].name} did not load. Try it again.`);
+    if (!hook.failed?.(name, error)) { tell(`${fronts[name].name} did not load. Try it again.`); words = setTimeout(() => tell(''), READ); }
   });
 }
 
@@ -206,3 +211,5 @@ async function warm(list) {
 }
 const here = names.filter(name => fronts[name].sheet);
 Promise.all(here.map(faces)).then(() => warm(here));
+// the look that the page came with, as data: a swap back to it needs no network
+load(dressed).catch(() => {});

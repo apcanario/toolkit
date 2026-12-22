@@ -1,7 +1,7 @@
 // One part in all looks beside each other: a tap on the name of a part. The tiles are copies of the live part, each in a shadow root of its
 // own with the sheets of its look and the library on it, all in one mode. A tap on the name of a look opens the board in that look.
 import { mount } from './core.js';
-import { address, after, asked, cellsOf, dress, load, lock, markOf, now, sheets, stay, want } from './board.js';
+import { after, asked, cellsOf, dress, load, lock, markOf, now, sheets, stay, want } from './board.js';
 
 const view = document.getElementById('compare');
 if (view) {
@@ -11,7 +11,7 @@ if (view) {
   const ONE = new CSSStyleSheet();
   ONE.replaceSync('[data-cell] { height: 100%; } [data-el="next"] { display: none !important; }');
   const captions = Object.fromEntries([...host.querySelectorAll('.cap')].map(cap => [cap.slot, cap]));
-  const words = {};
+  const words = Object.create(null); // an address can ask for any name
   let tiles = [], from = 0, own = !!history.state?.compare;
 
   const button = (value, text, label) => { const b = Object.assign(document.createElement('button'), { type: 'button', className: 'name', value, textContent: text }); b.setAttribute('aria-label', label); return b; };
@@ -26,9 +26,11 @@ if (view) {
     cap.className = 'cap';
     cap.append(button(look, word, `${word}, all parts`), document.createElement('span'));
     item.append(box, cap);
-    const one = { look, item, box, mark: cap.lastChild, stop() {} };
-    load(look).then(() => {
+    const one = { look, item, box, mark: cap.lastChild, stop() {}, fill };
+    function fill() { one.failed = false; load(look).then(() => {
       if (!tiles.includes(one)) return;
+      box.replaceChildren();
+      root.replaceChildren();
       const copy = host.shadowRoot.querySelector(`[data-cell="${part}"]`).cloneNode(true);
       for (const sheet of copy.querySelectorAll('dialog')) sheet.removeAttribute('open');
       root.append(copy);
@@ -36,7 +38,8 @@ if (view) {
       dress(cellsOf(root)[0], look);
       one.stop = mount(root);
       lock(root);
-    }, () => { box.append(Object.assign(document.createElement('p'), { textContent: `${word} did not load.` })); root.append(document.createElement('slot')); });
+    }, () => { one.failed = true; box.replaceChildren(Object.assign(document.createElement('p'), { textContent: `${word} did not load.` })); root.replaceChildren(document.createElement('slot')); }); }
+    fill();
     return one;
   }
   const dressAll = moved => {
@@ -48,7 +51,10 @@ if (view) {
       if (moved && look === now.theme) item.scrollIntoView({ block: 'nearest' });
     }
   };
-  after.push(dressAll);
+  // a tile that did not come is asked for again with each tap, and when the network is back
+  const again = () => { for (const one of tiles) if (one.failed) one.fill(); };
+  after.push(dressAll, again);
+  addEventListener('online', again);
 
   function clear() {
     for (const one of tiles) one.stop();
@@ -56,7 +62,6 @@ if (view) {
     list.replaceChildren();
   }
   function open(part) {
-    if (!now.part) from = scrollY;
     clear();
     now.part = part;
     title.textContent = words[part];
@@ -75,7 +80,10 @@ if (view) {
     view.hidden = true;
     delete page.dataset.compare;
     scrollTo(0, from);
-    captions[part].querySelector('button').focus({ preventScroll: true });
+    // after a reload the place is not known any more: then it is the tile
+    const name = captions[part].querySelector('button');
+    name.scrollIntoView({ block: 'nearest' });
+    name.focus({ preventScroll: true });
     stay();
   }
   // the way back of the phone closes the view, so it has a place in the history
@@ -84,12 +92,22 @@ if (view) {
   host.addEventListener('click', e => {
     const name = e.target.closest('.cap .name');
     if (!name) return;
+    // the entry comes first: the browser keeps the place in the page for the way back
+    const top = scrollY;
+    try { history.pushState({ compare: true }, ''); own = true; } catch { own = false; }
+    from = top;
     open(name.value);
-    try { history.pushState({ compare: true }, '', address()); own = true; } catch { own = false; }
+    stay();
   });
   list.addEventListener('click', e => { const name = e.target.closest('.cap .name'); if (name) { want(name.value, now.mode); leave(); } });
   document.getElementById('compare-close').addEventListener('click', leave);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && now.part && !e.defaultPrevented && !page.hasAttribute('data-sheet-open')) leave(); });
+  const notes = () => tiles.flatMap(({ box }) => [...box.shadowRoot.querySelectorAll('[popover]:popover-open')]);
+  // Escape takes away what is on top: the sheet does it itself, then a note, then the view
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !now.part || e.defaultPrevented || page.hasAttribute('data-sheet-open')) return;
+    const open = notes();
+    if (open.length) for (const note of open) note.hidePopover(); else leave();
+  });
   addEventListener('popstate', () => {
     const part = new URLSearchParams(location.search).get('part');
     own = !!history.state?.compare;
@@ -100,7 +118,7 @@ if (view) {
   // one note at a time, also between the looks
   list.addEventListener('click', e => {
     if (!e.composedPath()[0].closest?.('[data-toasts]')) return;
-    for (const { box } of tiles) if (!e.composedPath().includes(box)) for (const note of box.shadowRoot.querySelectorAll('[popover]:popover-open')) note.hidePopover();
+    for (const note of notes()) if (!e.composedPath().includes(note.getRootNode().host)) note.hidePopover();
   }, true);
 
   if (words[asked.get('part')]) { open(asked.get('part')); stay(); }

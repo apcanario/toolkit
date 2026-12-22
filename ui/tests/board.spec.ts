@@ -232,6 +232,7 @@ test('files: the last look that a person asks for wins', async ({ page }) => {
   await page.route(`**/${second}/look.json`, async r => { await new Promise<void>(done => { free = done; }); await r.continue(); });
   await theme(page, second).click();
   await expect(theme(page, second)).toHaveAttribute('aria-busy', 'true');
+  await expect(page.locator('#said')).toHaveText(`Loading ${second}`);
   await theme(page, third).click();
   await expect(theme(page, third)).toBeChecked();
   free();
@@ -383,6 +384,66 @@ test('one part in all looks: the way back of the browser closes it, a switch goe
   await expect(page.locator('#grid')).toBeVisible();
 });
 
+test('one part in all looks: the way back goes to the same place, by each way and after a reload', async ({ page }) => {
+  for (const way of ['Escape', 'All parts', 'back', 'reload']) {
+    await page.goto(FILE);
+    const name = page.getByRole('button', { name: 'Row in all looks' });
+    await name.scrollIntoViewIfNeeded();
+    const from = await page.evaluate(() => scrollY);
+    expect(from).toBeGreaterThan(200);
+    await compare(page, 'row');
+    await page.locator('#mode').click();
+    if (way === 'reload') await page.reload();
+    if (way === 'back') await page.goBack(); else if (way === 'All parts') await page.locator('#compare-close').click(); else await page.keyboard.press('Escape');
+    await expect(page.locator('#grid')).toBeVisible();
+    await expect(name).toBeFocused();
+    await page.waitForTimeout(100);
+    await expect(name, way).toBeInViewport({ ratio: 1 });
+    expect((await name.boundingBox())!.y, `${way}: not under the bar`).toBeLessThan(844 - 126);
+    if (way !== 'reload') expect(Math.abs(await page.evaluate(() => scrollY) - from), way).toBeLessThan(3);
+  }
+});
+
+test('a phone, by keys: what has the focus is never under the bar', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'Tab reaches buttons in Safari only with a system setting');
+  for (const address of [FILE, `${FILE}?part=toast`]) {
+    await page.goto(address);
+    await page.locator('#mode').focus();
+    for (let i = 0; i < 40; i++) {
+      await page.keyboard.press('Tab');
+      const at = await page.evaluate(() => { let e = document.activeElement!; while (e.shadowRoot?.activeElement) e = e.shadowRoot.activeElement; const r = e.getBoundingClientRect(); return { name: e.outerHTML.slice(0, 80), bottom: r.bottom, bar: document.getElementById('bar')!.getBoundingClientRect().top, own: !!e.closest('#bar, body') && (e === document.body || !!e.closest('#bar')) }; });
+      if (at.own) break;
+      expect(at.bottom, at.name).toBeLessThanOrEqual(at.bar);
+    }
+  }
+});
+
+test('an address with a name that every object has is a wrong name', async ({ page }) => {
+  for (const part of ['__proto__', 'constructor', 'toString']) {
+    await page.goto(`${FILE}?part=${part}&theme=${part}`);
+    await expect(page.locator('#grid')).toBeVisible();
+    expect(query(page).theme).toBe(first);
+  }
+});
+
+test('one part in all looks: Escape takes the note away first, then the view', async ({ page }) => {
+  await page.goto(`${FILE}?part=toast`);
+  await page.locator('#compare-list [data-toasts]').first().click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#compare')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#grid')).toBeVisible();
+});
+
+test('forced colours: the chosen look has a mark, and the looks keep their colours', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'it has no forced colours');
+  await page.goto(`${FILE}?theme=${second}`);
+  const paint = () => page.locator('#grid [data-el="item"][aria-checked="true"]').evaluate(e => getComputedStyle(e).backgroundColor + getComputedStyle(e).color), before = await paint();
+  await page.emulateMedia({ forcedColors: 'active' });
+  expect(await paint()).toBe(before);
+  await expect(theme(page, second)).toHaveCSS('outline-style', 'solid');
+});
+
 test('one part in all looks: a sheet opens in its look and holds the page; one note at a time', async ({ page }) => {
   await page.goto(`${FILE}?part=sheet`);
   await page.getByRole('button', { name: 'Open sheet' }).nth(1).click();
@@ -402,6 +463,9 @@ test('files: the view of a part brings each look, and says so when one does not 
   await compare(page, 'button');
   await expect(page.getByRole('button', { name: 'Start' })).toHaveCount(LOOKS.length - 1);
   await expect(page.locator('#compare-list > li').nth(2)).toContainText(`${third} did not load.`);
+  await page.unroute(`**/${third}/look.json`);
+  await theme(page, second).click();
+  await expect(page.getByRole('button', { name: 'Start' })).toHaveCount(LOOKS.length);
 });
 
 test('axe finds no fault in the view of a part, on the page of a look, and with words that a look did not come', async ({ page }) => {

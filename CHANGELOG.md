@@ -8,6 +8,7 @@
 - Under the grid: the foundations of the look as data (`board_foundations.py`) in a plain form, and the records (`records.json`: file sizes and the last swap test).
 - `ui/tests/board.spec.ts`, `ui/test_board.py`: the six rules of the page, loading, records, foundations, the view of a part. In `swap-layout.spec.ts` the end of the board is measured, not the end of the page: the foundations come after it.
 - `ui/fronts/rdr/`: one rule for a disclosure tile of 340 to 440 px, a width that the board did not have before.
+- `ui/gallery/frame.css`: forced colours and a printer do not change the looks; the name of a part has 8 px more to tap, and no tile changes its size.
 - `ui/lib/README.md`: any number of looks, both modes from the app, an app with no token file, and how a site takes the page.
 
 ## 2026-12-22 — Steps S7 and S8b: portfolio and wado (no version)
