@@ -25,20 +25,28 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(TOOLKIT / "gate"))
 from gate import glob_re  # noqa: E402  the same globs as the gate
 
-ROOT_FILES = ("AGENTS.md", "CLAUDE.md", ".copier-answers.yml")
+ROOT_FILES = ("AGENTS.md", "CLAUDE.md", ".copier-answers.yml", "design/tokens.json", "tools/tokens.mjs")
 FOLDERS = (".agent/", ".agents/", ".claude/", ".github/", "scripts/guard/", "backlog/")
 HEAD = "## How work runs here"
 GATE_WARN, GATE_FAIL = 600, 1200
 COPIER = "9.19.1"
 PROBES = {"docs": ["docs/x.txt"], "portfolio": ["portfolio/x.txt"], "design": ["design/x.json"],
-          ".agent": [".agent/x"], ".agents": [".agents/x"], ".claude": [".claude/x"], "md": ["x.md", "src/x.md"]}
-IGNORE = {"md": "**/*.md", **{k: f"{k}/**" for k in PROBES if k != "md"}}
+          ".agent": [".agent/x"], ".agents": [".agents/x"], ".claude": [".claude/x"], "md": ["x.md", "src/x.md"],
+          # what an update of the guard, of the template or of the board writes: no build reads it
+          "guard": ["scripts/guard/x.py", ".github/workflows/gate.yml", ".github/workflows/guard.yml"],
+          "answers": [".copier-answers.yml"], "dependabot": [".github/dependabot.yml"], "backlog": ["backlog/x.txt"]}
+IGNORE = {"md": ["**/*.md"], "guard": ["scripts/guard/**", ".github/workflows/gate.yml", ".github/workflows/guard.yml"],
+          "answers": [".copier-answers.yml"], "dependabot": [".github/dependabot.yml"]}
+IGNORE = {k: IGNORE.get(k, [f"{k}/**"]) for k in PROBES}
+WHAT = {"md": "a Markdown file", "guard": "an update of the guard", "answers": ".copier-answers.yml",
+        "dependabot": ".github/dependabot.yml"}
+ON_PURPOSE = ("nightly", "deploy")          # what a repo may call intended in its own .agent/profile.toml
 DEPLOYS = re.compile(r"deploy-pages|gh release create|action-gh-release|upload-google-play|fastlane supply|"
                      r"wrangler|firebase deploy|gradlew[^\n]*(bundle|assemble)")
 FIELDS = {"type": str, "skills": list, "commands.check": str, "commands.gate": str, "commands.full": str,
           "paths.spec": str, "paths.backlog": str, "paths.changelog": str, "paths.next": str,
           "budget.full_minutes": int, "budget.code_lines": int}
-WORST = ("guard", "template", "deploy", "time", "router", "claude", "profile", "skills", "hook")
+WORST = ("guard", "template", "deploy", "time", "nightly", "router", "claude", "profile", "skills", "hook")
 
 
 class NotChecked(Exception):
@@ -281,7 +289,7 @@ def deploy(files):
                 out.setdefault(key, []).append((name.rsplit("/", 1)[1], "paths" in filters))
     found = []
     for key, flows in out.items():
-        what = "a Markdown file" if key == "md" else f"a file in {key}/"
+        what = WHAT.get(key, f"a file in {key}/")
         found.append(("deploy", f"deploy:{key}", f"{what} starts a deploy ({', '.join(f for f, _ in flows)})",
                       "" if any(inc for _, inc in flows) else "fix"))
     return found
@@ -348,6 +356,22 @@ def hook(files):
     scripts = [s for c in commands for s in re.findall(r"(?:\.claude/hooks|scripts/guard)/[\w.-]+", c)]
     gone = sorted({s for s in scripts if s not in files})
     return [("hook", "hook", f"SessionStart hook calls a file that is missing: {', '.join(gone)}", "")] if gone else []
+
+
+def nightly(files):
+    """A repo with the guard and no nightly run: every check must then be in the row gate, and the repo says so."""
+    if ".github/workflows/gate.yml" not in files or ".github/workflows/full-nightly.yml" in files:
+        return []
+    return [("nightly", "nightly", "no full-nightly.yml: add it (`template/tasks.py nightly`, or `workflows/`), or say "
+             "why not in `.agent/profile.toml`: `[on_purpose]` `nightly = \"<reason>\"`", "")]
+
+
+def own_purpose(files):
+    """`[on_purpose]` of the repo's profile: only the kinds in ON_PURPOSE; the rest stands in the config alone."""
+    table = (profile_of(files) or {}).get("on_purpose")
+    if not isinstance(table, dict):
+        return {}
+    return {k: v for k, v in table.items() if isinstance(v, str) and v.strip() and k.split(":")[0] in ON_PURPOSE}
 
 
 # ---------- time ----------
@@ -432,7 +456,7 @@ def check_repo(entry, cfg, folder=None, api=gh, toolkit=TOOLKIT):
             checks.append(lambda: template(files, toolkit))
         elif not entry.get("only"):
             row["notes"].append(f"template: not yet adopted ({cfg['guard_waits']})")
-    checks.append(lambda: deploy(files))
+    checks += [lambda: deploy(files), lambda: nightly(files)]
     found = []
     for check in checks:
         try:
@@ -441,11 +465,14 @@ def check_repo(entry, cfg, folder=None, api=gh, toolkit=TOOLKIT):
             row["unknown"].append(str(e))
     row["times"], slow, unknown = times(f"{owner}/{name}", files, api)
     row["unknown"] += unknown
-    purpose = entry.get("on_purpose", {})
+    purpose, own = entry.get("on_purpose", {}), own_purpose(files)
     for f in found + slow:
         reason = purpose.get(f[1]) or purpose.get(f[0])
+        said = own.get(f[1]) or own.get(f[0])
         if reason:
             row["purpose"].append(f"{f[2]}. On purpose: {reason}")
+        elif said:
+            row["purpose"].append(f"{f[2].split(':')[0]}. On purpose, says the repo's profile: {said}")
         else:
             row["found"].append(f)
     row["found"].sort(key=lambda f: WORST.index(f[0]))
@@ -533,9 +560,27 @@ def fix(folder, cfg, entry):
             put("CLAUDE.md", "@AGENTS.md\n")
         elif claude_md(files):
             done.append("NOT repaired CLAUDE.md: it has text of its own; move it to AGENTS.md")
+    return (done + fix_deploy(folder, {**own_purpose(files), **purpose})) or ["nothing to repair"]
+
+
+def fix_deploy(folder, purpose=(), keys=None):
+    """Add the missing lines to the deploy filter of each workflow of a checkout. `keys`: only these of PROBES."""
+    folder, done = pathlib.Path(folder), []
+    files = read_dir(folder)
+
+    def put(name, body):
+        (folder / name).write_bytes(body.encode("utf-8"))
+        done.append(f"repaired {name}")
+
     for name, filters in deploy_flows(files):
-        add = [IGNORE[k] for k, probes in PROBES.items()
-               if any(starts(filters, p) for p in probes) and f"deploy:{k}" not in purpose and "deploy" not in purpose]
+        add = []
+        for k, probes in PROBES.items():
+            if (keys is not None and k not in keys) or f"deploy:{k}" in purpose or "deploy" in purpose:
+                continue
+            if len(IGNORE[k]) == len(probes):               # one glob for each probe: add only what is missing
+                add += [g for g, p in zip(IGNORE[k], probes) if starts(filters, p)]
+            elif any(starts(filters, p) for p in probes):
+                add += IGNORE[k]
         if not add:
             continue
         body = text(files, name)
@@ -548,7 +593,7 @@ def fix(folder, cfg, entry):
             put(name, body[:branches.end()] + "    paths-ignore:\n" + items + body[branches.end():])
         else:
             done.append(f"NOT repaired {name}: add to its filter by hand: {', '.join(add)}")
-    return done or ["nothing to repair"]
+    return done
 
 
 # ---------- command line ----------

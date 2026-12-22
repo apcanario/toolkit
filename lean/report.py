@@ -45,8 +45,18 @@ class ToolError(Exception):
 
 # ---------------------------------------------------------------- files
 
+def copied(repo):
+    """The files that guard/install.py copied from the toolkit (.agent/guard.lock): the repo cannot make them leaner."""
+    try:
+        with open(os.path.join(repo, ".agent", "guard.lock"), encoding="utf-8") as fh:
+            return set(json.load(fh)["files"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return set()
+
+
 def list_files(repo, exclude=()):
-    """Tracked and unignored files, without documentation, build output and vendored code."""
+    """Tracked and unignored files, without documentation, build output, vendored code and the toolkit's copies."""
+    locked = copied(repo)
     got = subprocess.run(["git", "-C", repo, "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
                          capture_output=True, text=True)
     if got.returncode == 0:
@@ -55,7 +65,7 @@ def list_files(repo, exclude=()):
         files = [os.path.relpath(os.path.join(d, n), repo) for d, _, names in os.walk(repo) for n in names]
     keep = []
     for f in sorted(set(f.replace(os.sep, "/") for f in files)):
-        if set(f.split("/")[:-1]) & SKIP_DIRS or f.endswith(".min.js"):
+        if set(f.split("/")[:-1]) & SKIP_DIRS or f.endswith(".min.js") or f in locked:
             continue
         if any(fnmatch.fnmatch(f, g) for g in exclude) or not os.path.isfile(os.path.join(repo, f)):
             continue

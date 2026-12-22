@@ -64,9 +64,40 @@ def matches(path: str, globs) -> bool:
 
 # ---------------------------------------------------------------- config
 
+COMMANDS = (("unit", "typecheck"), ("unit", "related"), ("unit", "full"), ("smoke", "build"), ("smoke", "command"))
+SHELL = set("&|;<>()")
+
+
+def shell_words(cmd: str) -> list:
+    """The words of a command that only a shell reads: `&&`, `||`, `|`, `;`, `>`. A quoted one is an argument."""
+    shlex.split(cmd)                                   # an open quote is an error here
+    lex = shlex.shlex(cmd, posix=False, punctuation_chars=True)     # not posix: a quoted word keeps its quotes
+    lex.whitespace_split = True
+    return [w for w in lex if w and set(w) <= SHELL]
+
+
+def one_program(cfg: dict) -> None:
+    """gate.py starts one program per step, with no shell: `a && b` would run `a` alone and pass."""
+    for table, key in COMMANDS:
+        cmd = cfg.get(table, {}).get(key)
+        if cmd is None:
+            continue
+        if not isinstance(cmd, str) or not cmd.strip():
+            raise SystemExit(f"gate.toml: {table}.{key} must be one command, as text")
+        try:
+            words = shell_words(cmd)
+        except ValueError as e:
+            raise SystemExit(f"gate.toml: {table}.{key} cannot be read ({e}): {cmd}") from e
+        if words:
+            raise SystemExit(f"gate.toml: {table}.{key} has `{words[0]}`: {cmd}\n"
+                             "    gate.py starts one program and no shell, so the rest would not run. Name one program: "
+                             "a script of the repo that runs each step (`npm test`, `sh tools/check.sh`).")
+
+
 def load_config(path: str) -> dict:
     with open(path, "rb") as fh:
         cfg = tomllib.load(fh)
+    one_program(cfg)
     gate = cfg.setdefault("gate", {})
     for key in ("docs", "force", "source", "shared"):
         gate.setdefault(key, [])

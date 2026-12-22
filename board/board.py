@@ -16,8 +16,9 @@ STATES = ("inbox", "ready", "doing", "waiting", "done", "dropped")
 CLOSED = ("done", "dropped")
 NEEDS_DONE_WHEN = ("ready", "doing", "waiting")
 FIELDS = ("id", "type", "size", "state", "blocked_by", "touches", "needs_pedro",
-          "place", "model", "done_when", "claim", "due", "closed")
-OPTIONAL = ("due", "closed")  # written only when set
+          "place", "model", "done_when", "claim", "due", "closed", "waits_for")
+OPTIONAL = ("due", "closed", "waits_for")  # written only when set
+WAITS_FOR = re.compile(r"[A-Za-z0-9][\w.-]*: \S")  # `<repo>: <what must be there>`
 ACTIONS = ("Device", "App", "Button", "Paste", "You see", "Minutes")
 ACTIONS_HEAD = "## For Pedro"
 CLAIM_HOURS = 24
@@ -262,8 +263,13 @@ def check(repo, items, now):
         for b in i["blocked_by"]:
             if b not in ids:
                 errors.append(f"{name}: blocked_by {b!r} is not an item")
-        if i["state"] == "waiting" and not i["needs_pedro"] and not i["due"]:
-            errors.append(f"{name}: waiting, but no needs_pedro and no due: nothing would show it")
+        if i["state"] == "waiting" and not i["needs_pedro"] and not i["due"] and not i["waits_for"]:
+            errors.append(f"{name}: waiting, but no needs_pedro, no due and no waits_for: nothing would show it")
+        if i["waits_for"] and not WAITS_FOR.match(i["waits_for"]):
+            errors.append(f"{name}: waits_for must be '<repo>: <what must be there>'")
+        elif i["waits_for"] and i["state"] in ("ready", "doing"):
+            errors.append(f"{name}: {i['state']} with waits_for: set state waiting, or clear waits_for when "
+                          "the other repo has it")
         if i["due"] and not due_parts(i):
             errors.append(f"{name}: due must be 'YYYY-MM-DD what to read then'")
         if needs_actions(i):
@@ -322,6 +328,9 @@ def claim(items, ref, session, now):
     item = find(items, ref)
     if item["state"] not in ("ready", "waiting"):
         raise BoardError(f"{item['id']} is {item['state']}, not ready or waiting")
+    if item["waits_for"]:
+        raise BoardError(f"{item['id']} waits for {item['waits_for']}; when that is there, clear waits_for and "
+                         "set state ready")
     if not unblocked(item, items):
         raise BoardError(f"{item['id']} is blocked by {', '.join(item['blocked_by'])}")
     if not item["done_when"]:
@@ -359,6 +368,10 @@ def add(repo, text, **fields):
         raise BoardError(f"size {size!r}: use S or M; split a larger item")
     if state not in ("", "inbox", "ready", "waiting"):
         raise BoardError(f"state {state!r}: a new item is inbox, ready or waiting")
+    if fields.get("waits_for") and state not in ("", "waiting"):
+        raise BoardError(f"--waits-for makes the item waiting, not {state}")
+    if fields.get("waits_for"):
+        state = fields["state"] = "waiting"
     if state in ("ready", "waiting") and not (size and fields.get("done_when")):
         raise BoardError(f"a {state} item needs --size and --done-when")
     folder = pathlib.Path(repo) / "backlog"
@@ -394,6 +407,7 @@ def view_text(repo, items):
         for i in group:
             meta = " · ".join(x for x in (i["size"], "needs Pedro" if i["needs_pedro"] and state not in CLOSED else "",
                                           "blocked by " + ", ".join(i["blocked_by"]) if i["blocked_by"] else "",
+                                          "waits for " + i["waits_for"] if i["waits_for"] and state not in CLOSED else "",
                                           "closed " + i["closed"] if i["closed"] else "") if x)
             body = i["body"]
             if body.startswith("# "):  # the title is in the heading
@@ -434,6 +448,8 @@ def describe(item, now):
         lines.append("due {}: {}".format(*due_parts(item)))
     if item["needs_pedro"]:
         lines.append(f"needs Pedro: {item['needs_pedro']}")
+    if item["waits_for"]:
+        lines.append(f"waits for {item['waits_for']}")
     if (item["needs_pedro"] or is_due(item, now)) and actions(item):
         lines += action_lines(item)
     if item["done_when"]:
@@ -454,6 +470,8 @@ def why_nothing(items, now, agent):
             reasons.append(f"{i['id']} waits for Pedro")
         elif not unblocked(i, items):
             reasons.append(f"{i['id']} is blocked by {', '.join(i['blocked_by'])}")
+        elif i["state"] == "waiting" and i["waits_for"]:
+            reasons.append(f"{i['id']} waits for {i['waits_for']}")
         else:
             reasons.append(f"{i['id']} is {i['state']}")
     return "Nothing is ready: " + "; ".join(reasons) + "."
@@ -582,6 +600,9 @@ def section(name, items, now):
         if i["needs_pedro"] and i["state"] not in CLOSED and not is_due(i, now) and not unblocked(i, items):
             after = ", ".join(title(o) for o in items if o["id"] in i["blocked_by"] and o["state"] not in CLOSED)
             out += [escape(f"Later: {title(i)}, after {after}."), ""]
+    for i in items:
+        if i["state"] == "waiting" and i["waits_for"]:
+            out += [escape(f"Waits for {i['waits_for']}: {title(i)} (`{i['id']}`)."), ""]
     if mine:
         out.append(marker("first", mine[0], items, now, name, escape(f"{name}: {title(mine[0])}")))
     if rest:
@@ -681,7 +702,7 @@ def main(argv=None):
     a = sub.add_parser("add")
     a.add_argument("title")
     for f in ("type", "size", "state", "blocked-by", "touches", "needs-pedro", "place", "model",
-              "done-when", "due", "body"):
+              "done-when", "due", "waits-for", "body"):
         a.add_argument(f"--{f}", default="")
     s = sub.add_parser("sweep", help="write system/next.md and WAITING.md in the vault")
     s.add_argument("--vault", required=True)

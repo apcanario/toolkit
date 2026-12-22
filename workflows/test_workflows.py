@@ -36,6 +36,26 @@ class WorkflowsTemplateTests(unittest.TestCase):
         for repo in ("wado-ryu", "bielsko26", "learning"):
             self.assertIn(repo, text)
 
+    def test_an_update_of_the_guard_or_the_template_starts_no_deploy(self):
+        """Each block of paths-ignore.md, and the template's own deploy workflow, has the lines that drift.py asks for."""
+        root = os.path.dirname(HERE)
+        spec = importlib.util.spec_from_file_location("drift", os.path.join(root, "drift", "drift.py"))
+        drift = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(drift)
+        with open(os.path.join(HERE, "paths-ignore.md"), encoding="utf-8") as fh:
+            blocks = re.findall(r"```yaml\n(on:\n.*?)```", fh.read(), re.S)
+        with open(os.path.join(root, "template", "files", ".github", "workflows", "pages.yml"), encoding="utf-8") as fh:
+            blocks.append(fh.read())
+        self.assertEqual(len(blocks), 3)
+        for block in blocks:
+            filters = drift.push_filter(block)
+            for key in ("guard", "answers", "dependabot", "backlog", "docs", ".agent", ".claude"):
+                for probe in drift.PROBES[key]:
+                    self.assertFalse(drift.starts(filters, probe), f"{probe} starts a deploy:\n{block[:300]}")
+            # a file that a build reads is never ignored
+            for path in ("tools/tokens.mjs", "package.json", "index.html", ".github/workflows/pages.yml"):
+                self.assertTrue(drift.starts(filters, path), path)
+
     def test_quarantine_rule_contents(self):
         with open(os.path.join(HERE, "quarantine.md"), encoding="utf-8") as fh:
             text = fh.read().lower()
