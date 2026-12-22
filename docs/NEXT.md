@@ -129,3 +129,5 @@ Where a workflow changed, the check `gate` reads all of it with actionlint and z
 - A repo whose check needs a server (shomen-sports) or Python Playwright (4rk4d3) gets a `gate.toml` that fails until the check can run on a clean machine.
 - `drift.py` now names a guard repo with no nightly run. The vault's profile format does not know `[on_purpose]` yet.
 - The vault's router text is not in this repo: `adopt.py` cannot repair `AGENTS.md`. `drift.py --fix` does, with the vault.
+- Gap 12 (`v0.25.1`): the nightly run moves the toolkit out of the workspace. groovebox and ram copy `workflows/full-nightly.yml` again (keep their `TOOLKIT_REF`). `drift.py` does not compare that file with the toolkit: a candidate for the guard's lock.
+- Open in `tokens/capture.mjs`, from the G4 workers, not worked: `--diff` runs out of memory on 264 files; one failed state stops the run and there is no resume; blur layers give pixel noise.

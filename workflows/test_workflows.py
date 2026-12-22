@@ -56,6 +56,36 @@ class WorkflowsTemplateTests(unittest.TestCase):
             for path in ("tools/tokens.mjs", "package.json", "index.html", ".github/workflows/pages.yml"):
                 self.assertTrue(drift.starts(filters, path), path)
 
+    def test_no_file_of_the_toolkit_is_in_the_workspace_when_the_checks_run(self):
+        """A test runner of the repo (vitest) collects every test under the workspace, also the toolkit's."""
+        with open(os.path.join(HERE, "full-nightly.yml"), encoding="utf-8") as fh:
+            raw = fh.read()
+        jobs = re.split(r"(?m)^  (?=[a-z]+:\n)", raw.split("\njobs:\n", 1)[1])
+        with_toolkit = [j for j in jobs if "repository: apcanario/toolkit" in j]
+        self.assertEqual(len(with_toolkit), 3)
+        for job in with_toolkit:
+            checkout, rest = job.split("path: .toolkit\n", 1)
+            move = re.search(r"- name: Move the toolkit out of the workspace\n\s+run: (.+)\n", rest)
+            self.assertIsNotNone(move, job[:40])
+            after = rest[move.end():]
+            self.assertNotIn(".toolkit", after, job[:40])             # each later step uses the new place
+            self.assertLess(move.start(), rest.index("- uses:") if "- uses:" in rest else len(rest), "the move is the next step")
+            self.assertIn("RUNNER_TEMP", after)
+            with tempfile.TemporaryDirectory() as top:
+                work, temp = os.path.join(top, "work"), os.path.join(top, "temp")
+                os.makedirs(os.path.join(work, ".toolkit", "tokens"))
+                os.makedirs(os.path.join(work, "src"))
+                os.makedirs(os.path.join(temp, "toolkit", "old"))      # a second attempt on the same runner
+                for name in (".toolkit/tokens/build.test.mjs", ".toolkit/gate/gate.py", "src/own.test.ts"):
+                    os.makedirs(os.path.dirname(os.path.join(work, name)), exist_ok=True)
+                    with open(os.path.join(work, name), "w") as fh:
+                        fh.write("x\n")
+                subprocess.run(["sh", "-c", move.group(1)], cwd=work, check=True, env={**os.environ, "RUNNER_TEMP": temp})
+                left = sorted(os.path.relpath(os.path.join(d, n), work) for d, _, names in os.walk(work) for n in names)
+                self.assertEqual(left, [os.path.join("src", "own.test.ts")])
+                self.assertTrue(os.path.isfile(os.path.join(temp, "toolkit", "gate", "gate.py")))
+                self.assertFalse(os.path.exists(os.path.join(temp, "toolkit", "old")))
+
     def test_quarantine_rule_contents(self):
         with open(os.path.join(HERE, "quarantine.md"), encoding="utf-8") as fh:
             text = fh.read().lower()
