@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-22 — v0.25.0 (Step P12, the gaps of the pilot, and `adopt.py`)
+v0.24.0 is step P10 (its pull request was open first).
+The pilot of the shared pipeline (rdr) found eleven gaps. Each has a test that fails on v0.23.0.
+- `template/adopt.py` (new): an old repo takes the pipeline with one command: the template with the targets that the repo shows, the guard, the board from `docs/BACKLOG.md` with no line lost, a first `gate.toml` where each file is in a list, the profile fields, the scripts, the deploy filter, a changelog entry, then `verify.sh`, `install.py --check` and the comparisons of `drift.py`. It ends with the list "decide by hand". Tried on scratch copies of ten repos (`docs/NEXT.md`).
+- `copier.yml`: `/README.md`, `/media.toml` and `/capacitor.config.json` are named from the root, so an update brings `design/README.md` (1). An old repo gets no `capacitor.config.json`.
+- `template/files/.agent/gate.toml`: `design/tokens.json` is in `gate.force`; `design/` is no longer docs as a whole folder (2).
+- `template/tasks.py`: an update of an old repo writes its changelog line too; a changelog with no `[Unreleased]` gets a dated entry before its first one. `guard.py`: `.copier-answers.yml` is not source (3).
+- `gate/gate.py`: a command with `&&`, `||`, `|`, `;`, `<` or `>` outside quotes is refused, with its key. Before, `a && b` ran `a` alone and passed (4).
+- `guard/install.py`: a repo with `design/tokens.json` gets `tools/tokens.mjs` (`tokens/check.mjs`), locked and denied to edits; `drift/` compares it (5). `.agent/board.py` is copied also without `backlog/`: one run is enough (9).
+- `workflows/paths-ignore.md`, `drift/drift.py`, the template's `pages.yml`: an update of the guard, of the template or of the board starts no deploy (`scripts/guard/**`, `gate.yml`, `guard.yml`, `.github/dependabot.yml`, `.copier-answers.yml`, `backlog/**`). `drift.py` asks for each line and `--fix` adds it (6).
+- `lean/report.py` does not count the files of `.agent/guard.lock` (7).
+- `board/board.py`: `waits_for: <repo>: <what>` for an item that waits for another repo; `next` and `claim` leave it out and say why (8).
+- `guard/README.md`: when `npm test` is the right command (9). `template/README.md`: the adopt command with `targets` (10).
+- `drift/drift.py`: a repo with the guard and no nightly run is named; `[on_purpose]` in the repo's own profile gives the reason (`nightly`, `deploy:<key>` only). The template's profile has the line until `tasks.py nightly` (11).
+- **Each repo with the guard is behind after this** (`guard.py`, `gate.py`, `board.py`, one deny rule): `python3 <toolkit>/guard/install.py <repo>`.
+
 ## 2026-12-22 — v0.24.0 (Step P10, one release path)
 - `release/`: `release.py` (open a release pull request, notes for GitHub and Play, changelog conversion, listing limits), `release.yml` (the merge builds, tags and publishes; signed bundle only with the four secrets; Play upload off), `pwa.mjs` (installable and offline), `smoke.sh` (emulator start on release pull requests).
 - `template/`: a product gets these files, `[release]` in its profile, the gate part `release`, the PWA check in `npm run page`, and for Android `fastlane/metadata/android/`. An old repo that adopts no longer gets a `capacitor.config.json`.

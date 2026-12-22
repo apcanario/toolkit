@@ -23,7 +23,8 @@ LOCK = ".agent/guard.lock"
 LIMIT = 60          # seconds for one local verify; CI has the job's own time limit
 TRIES = 3           # Stop: verify runs before it lets go
 SLOW, TOO_SLOW = 600, 1200    # seconds of the job `gate`: a warning, a failure
-NOT_SOURCE = ("docs/", "backlog/", "portfolio/", ".agent/", ".agents/", ".claude/", ".github/", "scripts/guard/")
+NOT_SOURCE = ("docs/", "backlog/", "portfolio/", ".agent/", ".agents/", ".claude/", ".github/", "scripts/guard/",
+              ".copier-answers.yml")     # the last one is a file: written by `copier update`, read by no build
 NEW_LABEL = r'label "ubuntu-26\.04" is unknown'   # the pinned actionlint is older than the image
 PIN = re.compile(r"@[0-9a-f]{40}( +#.*)?")
 

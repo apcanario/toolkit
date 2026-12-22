@@ -24,20 +24,36 @@ An update that stops: `git restore . && git clean -fd`, then run it again. Files
 |---|---|---|
 | Template | `CLAUDE.md`, `.github/workflows/pages.yml`, `full-nightly.yml`, `design-baselines.yml`, `tools/build.mjs`, `tools/icons.mjs`, `tools/shot.mjs`, `tools/sw.js`, `playwright.config.mjs`, `design/README.md`, `.copier-answers.yml`, `scripts/release/`, `release.yml` (`release/README.md`) | Brings the change. Do not edit them in a product |
 | Both | `AGENTS.md`, `.agent/profile.toml`, `.agent/gate.toml`, `package.json`, `.gitignore` | Three-way merge: your lines stay |
-| Guard | `scripts/guard/`, `gate.yml`, `guard.yml`, `.agent/gate.py`, `.agent/board.py`, `.agent/guard.lock`, `.claude/settings.json` | Nothing. `guard/install.py`, with Pedro's yes |
+| Guard | `scripts/guard/`, `gate.yml`, `guard.yml`, `.agent/gate.py`, `.agent/board.py`, `tools/tokens.mjs`, `.agent/guard.lock`, `.claude/settings.json` | Nothing. `guard/install.py`, with Pedro's yes |
 | Product | `README.md`, `backlog/`, `www/`, `tests/`, `docs/`, `design/look.toml`, `marketing/`, `portfolio/`, `media.toml`, `capacitor.config.json`, `fastlane/`, `android/` | Never written over. A file you delete in `backlog/`, `www/` or `tests/` stays deleted |
 
 One line that an update adds to a product file: "Project template updated to vX" under `[Unreleased]` in `docs/CHANGELOG.md` (the gate asks for it).
 
-## An old repo takes the template (step P12)
-On a branch, with a clean tree:
+## An old repo takes the pipeline (step P12)
+On a branch, in a clone of the toolkit next to the repo:
 ```
-uvx --from copier==9.19.1 copier copy --trust --defaults --vcs-ref main -d adopt=true -d name=<repo> gh:apcanario/toolkit .
+python3 <toolkit>/template/adopt.py <repo>
 ```
-`adopt=true` writes no app file and no `AGENTS.md`, `CLAUDE.md`, `.agent/profile.toml`, `package.json`, `.gitignore`, deploy workflow, board or changelog. It adds `.copier-answers.yml`, `design/README.md`, `docs/decisions/README.md`, `marketing/product.md`, `portfolio/` files that are missing, the guard (`install.py`: it merges `.claude/settings.json` and removes `.claude/hooks/print-next.sh`) and the release files (`release/README.md`). Router text and deploy filter: `drift.py --fix`. Board, gate and PWA check: step P12 by hand. Compare the build before and after.
+One command, each step that a script can do; it writes only in `<repo>`, commits and pushes nothing, and a second run changes nothing more. It needs `copier==9.19.1` (`pip install`, or `uvx`), git and, for the token check, Node.
+
+| Step | What it does |
+|---|---|
+| Template | `copier copy` with `adopt=true` and the **targets that the repo shows**: web, and Android when it has `android/` or a `capacitor.config.*` (the app id is read from that file). By hand the command was `... -d adopt=true -d name=<repo> -d "targets=[web, android]" gh:apcanario/toolkit .`: without `targets` an Android repo is recorded as web |
+| Guard | `guard/install.py`: one run. With `design/tokens.json` also `tools/tokens.mjs`, locked |
+| Board | `docs/BACKLOG.md` to one file for each row in `backlog/`: a row is a top-level list item or a table row. `done` and `dropped` come from the heading (Done, Closed; Dropped, Rejected, Withdrawn) or a ticked box; each other row is `inbox`. Text that is no row goes to `backlog/README.md`. It compares each old line with the new view and prints `lines lost: 0`, or the lines |
+| Gate | `.agent/gate.toml` when there is none: `unit.full` from `commands.check` (as `sh -c '...'` when it is a chain), else `npm test`, else `npm run check`; each file in `docs` or `force`; a file that no standard list covers is named. With a `gate.toml`: the missing standard globs, and the files in no list |
+| Profile, scripts | `commands.gate`, `paths.backlog`; the scripts `gate` and `tokens:check` (only when the committed CSS is what the token file gives); `.gate/` in `.gitignore`; `CLAUDE.md` and a changelog when missing; one changelog entry |
+| Deploy filter | The lines for the guard, the template and the board in each workflow that deploys. `docs/**`, `design/**`, `portfolio/**`, `**/*.md` only in a workflow with no filter yet, and only when no script, no `package.json` and no deploy workflow of the repo names that folder or reads Markdown. A filter that a person wrote is not changed for these four: the list says so |
+| Checks | `verify.sh`, `install.py --check`, and the comparisons of `drift.py` that need no vault |
+
+It ends with **DECIDE BY HAND**: what is `ready` on the board, what waits for Pedro, the named files of `gate.toml`, a filter line that it did not dare to add, the nightly run or its reason, the router text (the vault has it: `drift.py --fix`), the rest of the changelog entry. Tried on scratch copies of ten repos: `docs/NEXT.md`.
+
+The copy also writes the release files (`release/README.md`).
+
+`adopt=true` writes no app file and no `AGENTS.md`, `CLAUDE.md`, `.agent/profile.toml`, `package.json`, `.gitignore`, `capacitor.config.json`, deploy workflow, board or changelog. An update of an old repo writes its changelog line too: under `[Unreleased]`, else as a dated entry before the first one.
 
 ## Release
 No tag is needed. A product is behind when `copier.yml` or `template/` changed after its commit (`drift/`).
 
 ## Tests
-`python3 -m unittest` in `template/` (the second part needs `copier==9.19.1`; CI installs it).
+`python3 -m unittest` in `template/` (`test_template.py` and `test_adopt.py`; the parts with a real product need `copier==9.19.1`; CI installs it).

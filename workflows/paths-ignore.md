@@ -17,15 +17,25 @@ on:
       - '.agent/**'
       - '.agents/**'
       - '.claude/**'
+      - 'backlog/**'
+      - 'scripts/guard/**'
+      - '.github/workflows/gate.yml'
+      - '.github/workflows/guard.yml'
+      - '.github/dependabot.yml'
+      - '.copier-answers.yml'
       - '**/*.md'
   workflow_dispatch:
 ```
 
+The six lines after `.claude/**` are what an update of the guard, of the project template and of the board writes. No build reads them, so they are in the block of every repo, also of a Markdown site.
+
 Inline form (equivalent):
 
 ```yaml
-paths-ignore: ['docs/**', 'portfolio/**', 'design/**', '.agent/**', '.agents/**', '.claude/**', '**/*.md']
+paths-ignore: ['docs/**', 'portfolio/**', 'design/**', '.agent/**', '.agents/**', '.claude/**', 'backlog/**', 'scripts/guard/**', '.github/workflows/gate.yml', '.github/workflows/guard.yml', '.github/dependabot.yml', '.copier-answers.yml', '**/*.md']
 ```
+
+**A file that a build reads is never in the block.** `tools/tokens.mjs`, `package.json`, a workflow that deploys, `design/` where the site is built from it: each must still start the deploy.
 
 Keep `workflow_dispatch:` so a manual deploy always stays available.
 
@@ -45,6 +55,12 @@ on:
       - '.agent/**'
       - '.agents/**'
       - '.claude/**'
+      - 'backlog/**'
+      - 'scripts/guard/**'
+      - '.github/workflows/gate.yml'
+      - '.github/workflows/guard.yml'
+      - '.github/dependabot.yml'
+      - '.copier-answers.yml'
   workflow_dispatch:
 ```
 
@@ -54,6 +70,9 @@ Paths that **must still deploy** (never put these in `paths-ignore`):
 - **`wado-ryu`**: root `index.html`, assets, data files, and any `.md` content files that the site reads.
 - **`bielsko26`**: root `index.html`, `archive/**`, and any site HTML or Markdown content.
 - **Other Markdown-driven sites** (such as `portfolio` with `content/**`): keep all content Markdown, data, templates and build scripts deploying.
+
+## The check and the repair
+`drift/drift.py` asks each workflow that deploys, with one path for each line of the block, and names the line that is missing. `drift.py --fix <repo>` adds it (`template/adopt.py` does the same for the six lines of the guard, the template and the board; `docs/**`, `design/**`, `portfolio/**` and `**/*.md` it adds only to a workflow with no filter yet, and only when no script of the repo names that folder or reads Markdown; else it prints the line under "decide by hand"). A line that is left out on purpose: `"deploy:md" = "<reason>"` under `[on_purpose]`, in the drift config or in the repo's `.agent/profile.toml`.
 
 ## Verification
 

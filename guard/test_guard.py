@@ -111,6 +111,12 @@ class Verify(Repo):
         self.put("docs/CHANGELOG.md", "x\n")
         self.assertEqual(self.sh("docs-check.sh")[0], 0)
 
+    def test_the_answers_file_of_the_template_is_not_source(self):
+        self.put(".copier-answers.yml", "_commit: abc1234\n")      # what `copier update` writes in an old repo
+        self.put("design/README.md", "# design\n")
+        code, out = self.sh("docs-check.sh")
+        self.assertEqual((code, out), (0, "docs: OK\n"))
+
     def test_without_a_board_the_hand_off_must_change_too(self):
         shutil.rmtree(self.repo / "backlog")
         self.commit("no board")
@@ -401,6 +407,37 @@ class Install(Repo):
         self.assertEqual(code, 1)
         self.assertIn("MISSING  .agent/board.py", out)
         self.assertIn("CHANGED  .github/workflows/gate.yml", out)
+
+    def test_one_run_is_enough_before_the_board_exists(self):
+        shutil.rmtree(self.repo / "backlog")
+        (self.repo / ".agent/board.py").unlink()
+        with mock.patch("builtins.print"):
+            install.install(self.repo)                       # the repo has no backlog/ yet
+        self.assertTrue((self.repo / ".agent/board.py").is_file())
+        self.put("backlog/01-first.md", ITEM)                # the board comes later: no second run
+        self.assertEqual(self.check(), (0, f"OK: the guard of toolkit {install.version()}, unchanged\n"))
+        self.put("docs/CHANGELOG.md", "# Changelog\n\n## 2026-01-03 The board\n")
+        code, out = self.sh("verify.sh")
+        self.assertEqual(code, 0, out)
+        self.assertIn('"board"', out)
+
+    def test_the_token_check_is_copied_and_locked_only_with_a_token_file(self):
+        self.assertFalse((self.repo / "tools/tokens.mjs").exists())
+        self.assertNotIn("tools/tokens.mjs", (self.repo / ".agent/guard.lock").read_text())
+        self.put("design/tokens.json", "{}\n")
+        code, out = self.check()
+        self.assertEqual((code, out), (1, "MISSING  tools/tokens.mjs\n"))
+        with mock.patch("builtins.print"):
+            install.install(self.repo)
+        same = (HERE.parent / "tokens" / "check.mjs").read_text(encoding="utf-8")
+        self.assertEqual((self.repo / "tools/tokens.mjs").read_text(encoding="utf-8"), same)
+        self.assertIn("tools/tokens.mjs", json.loads((self.repo / ".agent/guard.lock").read_text())["files"])
+        self.assertEqual(self.check()[0], 0)
+        self.assertIn("Edit(/tools/tokens.mjs)", (self.repo / ".claude/settings.json").read_text())
+        self.put("tools/tokens.mjs", same + "// an own line\n")
+        self.assertEqual(self.check(), (1, "CHANGED  tools/tokens.mjs\n"))
+        self.commit("tokens")
+        self.assertIn("FAIL files: tools/tokens.mjs is not the toolkit's version", self.sh("verify.sh")[1])
 
     def test_a_broken_settings_file_stops_before_the_first_write(self):
         shutil.rmtree(self.repo / "scripts")

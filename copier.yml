@@ -4,15 +4,16 @@ _subdirectory: template/files
 _answers_file: .copier-answers.yml
 
 # Product files. Written when they are missing, never written over.
+# A name with no folder starts with "/": without it the pattern matches in every folder (design/README.md).
 _skip_if_exists:
-  - README.md
+  - /README.md
   - backlog/**
   - docs/**
   - design/look.toml
   - marketing/**
   - portfolio/**
-  - media.toml
-  - capacitor.config.json
+  - /media.toml
+  - /capacitor.config.json
   - www/**
   - tests/**
   - fastlane/**

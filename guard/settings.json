@@ -10,6 +10,7 @@
       "Edit(/scripts/guard/**)",
       "Edit(/.agent/gate.py)",
       "Edit(/.agent/board.py)",
+      "Edit(/tools/tokens.mjs)",
       "Edit(/.agent/guard.lock)",
       "Edit(/.claude/settings.json)",
       "Edit(/.claude/settings.local.json)",

@@ -4,7 +4,9 @@
 The guard, the gate tool, the release path, the nightly run and the picture workflow are not in template/files: each has one source in
 the toolkit, and is taken from there here.
 """
+import datetime
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -46,9 +48,21 @@ def release(repo):
         (repo / name).write_bytes((TOOLKIT / "release" / src).read_bytes().replace(b"\r\n", b"\n"))
 
 
+def changelog(repo):
+    """`paths.changelog` of the profile, else docs/CHANGELOG.md."""
+    try:
+        import tomllib
+        paths = tomllib.loads((repo / ".agent" / "profile.toml").read_text(encoding="utf-8")).get("paths", {})
+    except (OSError, ValueError):
+        paths = {}
+    return repo / (paths.get("changelog") or "docs/CHANGELOG.md")
+
+
 def note(repo):
-    """The gate asks for a changelog line when source changed: an update writes its own, under [Unreleased]."""
-    path = repo / "docs" / "CHANGELOG.md"
+    """The gate asks for a changelog line when source changed: an update writes its own, under [Unreleased].
+
+    A changelog with no [Unreleased] (an old repo: dated entries, newest first) gets a dated entry before its first one."""
+    path = changelog(repo)
     if not path.is_file():
         return
     ref = next((l.split(":", 1)[1].strip().strip("'\"") for l in (repo / ".copier-answers.yml").read_text(encoding="utf-8").splitlines()
@@ -56,7 +70,14 @@ def note(repo):
     text, line = path.read_text(encoding="utf-8"), f"- Project template updated to {ref}.\n"
     if line not in text:
         head = "## [Unreleased]\n"
-        text = text.replace(head, f"{head}\n### Changed\n{line}", 1) if head in text else f"{text}\n{head}\n### Changed\n{line}"
+        first = re.search(r"(?m)^## ", text)
+        if head in text:
+            text = text.replace(head, f"{head}\n### Changed\n{line}", 1)
+        elif first:
+            entry = f"## {datetime.date.today().isoformat()} · project template updated\n\n{line}\n"
+            text = text[:first.start()] + entry + text[first.start():]
+        else:
+            text = f"{text.rstrip()}\n\n{head}\n### Changed\n{line}"
         path.write_text(text, encoding="utf-8", newline="\n")
 
 
@@ -80,6 +101,13 @@ def main(argv):
         return after(repo, adopt)
     if operation == "nightly":
         flows(repo, add=LATER)
+        profile = repo / ".agent" / "profile.toml"      # the reason for "no nightly run" goes with it
+        if profile.is_file():
+            text = profile.read_text(encoding="utf-8")
+            new = re.sub(r'(?m)^nightly = "slice 01 adds the nightly run"\n', "", text)
+            new = re.sub(r"(?m)^# What drift/ may not call a difference\..*\n\[on_purpose\]\n\n", "", new)
+            if new != text:
+                profile.write_text(new, encoding="utf-8", newline="\n")
         return 0
     # `update` renders the old and the new template into temporary folders first: nothing is run there.
     if operation == "update" and not (repo / ".git").exists():
@@ -99,8 +127,8 @@ def main(argv):
             run("npx", "cap", "add", "android")
     else:
         release(repo)
+        note(repo)                # also in an old repo: its gate asks for the line too
         if not adopt:
-            note(repo)
             flows(repo)
     if operation == "update" and subprocess.run([sys.executable, str(guard), str(repo), "--check"]).returncode:
         print(f"template: the guard is behind. It is not changed by an update (deny rules): with Pedro's yes, run\n"

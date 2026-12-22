@@ -11,6 +11,7 @@ Needs Python 3.11+, git, Node 22.19+ (`npx`), and `pipx` (`uvx` is used when `pi
 Stack is detected. JS/TS: knip, jscpd, size-limit (only if a bundle is built). Python: ruff (F401, F811, F841), vulture, deptry.
 Versions are pinned at the top of `report.py`; the measured repo gains no dependency. Run `npm ci` in it first.
 
+- Not counted: the files that `guard/install.py` copied from the toolkit (the names in `.agent/guard.lock`: the guard, `gate.py`, `board.py`, `tools/tokens.mjs`). They are changed in the toolkit.
 - A tool that cannot run stops the report: exit 2, a message, no file.
 - "Likely false positives" are not counted. For a file knip cannot see, add an `entry` to its config, not an ignore.
 - "Unused" is a claim to check, not a proof: a deletion is proved by the gate.

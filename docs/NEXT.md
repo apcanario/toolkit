@@ -107,3 +107,32 @@ Token CSS check built (`v0.23.0`, 2026-12-22, step G4): `tokens/check.mjs` (buil
 ## Open from G4
 - `rdr` has its own `tests/tokens.test.mjs` and proof script; replace them with a copy of `check.mjs` and a states file.
 - `design/README.md` still lists `style-dictionary` in a product's `devDependencies`; nothing needs it. `design/check.py lint` compares `design/tokens.css`; an app that ships the CSS has it outside `design/`.
+
+Gaps of the pilot closed, and `template/adopt.py` (`v0.25.0`, 2026-12-22, step P12): one command for an old repo. `CHANGELOG.md` lists the eleven repairs.
+
+## Open from P12
+`adopt.py` on scratch copies (not pushed), 22 Dec 2026. "By hand" counts the lines of DECIDE BY HAND without the two that every repo has (router text; commit and ruleset).
+
+| Repo | What `adopt.py` did | Stays by hand | Gate, seconds |
+|---|---|---|---|
+| 4rk4d3 | template (web, Android: `android-app/capacitor.config.json`), guard, board 20 files (12 inbox, 8 done), `gate.toml` from the six-program check, profile, scripts `gate` and `tokens:check`, changelog | 7: board states; named files; the repo's own check counts every shipped file, so it fails on the new ones; nightly | GATE_4rk4d3 |
+| esc | template (web, Android), guard, board 12 files, `gate.toml` (`npm test`), profile, script, deploy filter in 2 workflows, changelog | 10: board states, 8 rows of "For Pedro"; actions not pinned in the 2 changed workflows; step G4 for the tokens; nightly | 6.3, green |
+| wado-ryu | template (web), guard, profile, deploy filter, changelog | 9: no backlog file (the profile names `docs/PLAN.md`), no check, so no `gate.toml`; `**/*.md` in the filter; hand-off; pins | no gate: the repo has no check |
+| groovebox | template (web, Android), guard, board 182 files (101 inbox, 81 done), 5 globs added to its `gate.toml`, profile (the gate command was a clone of the toolkit), script, deploy filter in 2 workflows, changelog | 9: board states, the bundle table is an index, 2 sections for Pedro; 73 files in no list; pins; step G4 | GATE_groovebox |
+| portfolio | template (web), guard, board 101 files (67 inbox, 34 done), `gate.toml` from the four-program check, profile, script, deploy filter, changelog | 14: board states; named files; `design/**` and `**/*.md` in the filter (the site is built from them); an older `tools/gate.py`; pins; nightly | GATE_portfolio |
+| learning | template (web), guard, board 86 files, `gate.toml` from the three-program check, profile, changelog | 13: its own `design/README.md`; board states, 3 tables; named folders; no `package.json` for the token check; nightly | 5.3, green |
+| rstr | template (web), guard, board 218 files (170 inbox, 48 done), `gate.toml` (`npm run check`), a first profile, script, deploy filter, changelog | 16: no `AGENTS.md`, `CLAUDE.md` has the rules; board states, the bundle table is an index; `docs/**`, `design/**`, `**/*.md` in the filter; pins; nightly | GATE_rstr |
+| shomen-engine | template (web), guard, profile, a first changelog | 6: no backlog, no check, hand-off, nightly | no gate: the repo has no check |
+| shomen-sports | template (web), guard, `gate.toml` from the check, profile, a first changelog | 8: the check needs a server on port 8000, so the gate fails; no backlog; named files; hand-off | 3.8, red: no server |
+| bielsko26 | template (web), guard, a first profile, `CLAUDE.md`, deploy filter, a first changelog | 11: no `AGENTS.md`, no backlog, no check, hand-off, pins | no gate: the repo has no check |
+
+All ten: a second run changed nothing; `install.py --check` OK; no line of a backlog lost; nothing written outside the repo. ram (has the guard already), as an extra: `gate.toml` and profile completed, deploy filter in 3 workflows, full gate 62 s, green. rdr from its `main`: the same files as the pilot's branch, less what a person wrote (`AGENTS.md`, `README.md`, `docs/RUN.md`, `docs/NEXT.md`, the fix of `screen.js`, the two tests, the states of the five rows).
+
+Where a workflow changed, the check `gate` reads all of it with actionlint and zizmor. zizmor fails in esc, wado-ryu, groovebox, portfolio, rstr and bielsko26 until each `uses:` is pinned by commit: `adopt.py` names the files.
+
+- The recipe for the roll-out: `template/README.md`, "An old repo takes the pipeline". In short: branch, `adopt.py`, work the list DECIDE BY HAND, `npm ci` and `sh scripts/guard/verify.sh`, commit, pull request.
+- Each repo that has the guard (ram, rdr) is behind after v0.25.0: `guard/install.py` again. rdr then has `tools/tokens.mjs` in its lock.
+- `adopt.py` reads a row as a top-level list item or a table row. It does not know which table is an index of other rows (rstr, groovebox: the bundle table), and it makes each open row `inbox`.
+- A repo whose check needs a server (shomen-sports) or Python Playwright (4rk4d3) gets a `gate.toml` that fails until the check can run on a clean machine.
+- `drift.py` now names a guard repo with no nightly run. The vault's profile format does not know `[on_purpose]` yet.
+- The vault's router text is not in this repo: `adopt.py` cannot repair `AGENTS.md`. `drift.py --fix` does, with the vault.
