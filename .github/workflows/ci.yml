@@ -140,7 +140,7 @@ jobs:
           git diff --exit-code -- verify/dist || { echo "::error::verify/dist is stale: run node verify/build.mjs and commit"; exit 1; }
           cd verify && npx playwright test
 
-      - name: Design directions (three hand-drawn looks of an invented product: every check, the pictures, the live page)
+      - name: Design directions (three hand-drawn looks of an invented product, every check, the pictures, the live page)
         run: python3 design/directions.py design/fixtures/tern --out "$RUNNER_TEMP/tern"
 
       - uses: actions/upload-artifact@v4
