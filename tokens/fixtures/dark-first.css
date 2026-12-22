@@ -1,0 +1,13 @@
+/* Dark is the default; light comes by the device or by the switch.
+   @pairs --fg/--bg */
+:root {
+  color-scheme: dark;
+  --bg: #0a0a0c;
+  --fg: #ececf0;
+  --edge: var(--fg);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) { --bg: #f6f6f8; --fg: #101014; }
+}
+:root[data-theme="light"] { --bg: #f6f6f8; --fg: #101014; }
+body { color: var(--fg); background: var(--bg); }

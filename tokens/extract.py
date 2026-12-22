@@ -234,12 +234,99 @@ def canonical(type_: str, value) -> str:
 
 # ---------- token file ----------
 
-def set_name(at: tuple, selector: str) -> str:
+# ---------- which theme is which ----------
+
+_OTHER = {"light": "dark", "dark": "light"}
+_MEDIA_THEME = re.compile(r"prefers-color-scheme:\s*(light|dark)")
+_ATTR_THEME = re.compile(r"data-theme\s*=\s*[\"']?(light|dark)")
+_NOT = re.compile(r":not\([^()]*\)")
+_PAGE = re.compile(r"(?::root|html|\[data-theme)[^\s>+~]*")
+_GROUNDS = ("bg", "background", "ground", "paper")
+_TEXTS = ("fg", "text", "ink")
+
+
+def theme_of(at: tuple, selector: str) -> str | None:
+    """"light" or "dark" when the at-rules or the selector say it. `:not(…)` names what a block is not."""
+    text = " ".join(at + (_NOT.sub("", selector),))
+    found = _MEDIA_THEME.search(text) or _ATTR_THEME.search(text)
+    return found[1] if found else None
+
+
+def luminance(rgb) -> float:
+    lin = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+
+def _by_luminance(tokens: dict, pairs: list) -> tuple[str, str] | None:
+    """(theme, why) from the first opaque ground and text in `pairs` of (ground, text) names."""
+    named = {k.split(".", 1)[1]: t for k, t in tokens.items()}
+
+    def lum(name):
+        token = resolve(tokens, named[name]) if name in named else None
+        if not token or token.get("$type") != "color" or token["$value"].get("alpha", 1) < 1:
+            return None
+        return luminance(token["$value"]["components"])
+
+    for ground, text in pairs:
+        g, t = lum(ground), lum(text)
+        # under 3:1 the two do not say which way round the page is
+        if g is not None and t is not None and (max(g, t) + 0.05) / (min(g, t) + 0.05) >= 3:
+            word = "darker" if g < t else "lighter"
+            return ("dark" if g < t else "light"), f"--{ground} is {word} than --{text}"
+    return None
+
+
+def _page_pairs(css: str) -> list:
+    """(ground, text) names: what `:root`, `html` or `body` paints with, then the usual names."""
+    used: dict[str, list] = {"ground": [], "text": []}
+    for d in declarations(css):
+        if not d["at"] and d["selector"] in (":root", "html", "body", "html, body", "html,body"):
+            var = re.search(r"var\(\s*--([\w-]+)", d["value"])
+            if var and d["prop"] in ("background", "background-color"):
+                used["ground"].append(var[1])
+            elif var and d["prop"] == "color":
+                used["text"].append(var[1])
+    return ([(g, t) for g in used["ground"] for t in used["text"]]
+            + [(g, t) for g in _GROUNDS for t in _TEXTS])
+
+
+def base_theme(css: str, tokens: dict) -> tuple[str, str]:
+    """(name of the base set, the evidence). "base" when the CSS does not say which theme its `:root` holds."""
+    for d in declarations(css):
+        if d["prop"] == "color-scheme" and not d["at"] and d["selector"] in (":root", "html"):
+            words = [w for w in d["value"].split() if w != "only"]
+            if words in (["light"], ["dark"]):
+                return words[0], f"color-scheme: {words[0]} on {d['selector']}"
+    blocks = [(at, sel) for at, sel in custom_blocks(css) if (at, sel) != ((), ":root")]
+    pages = [(at, _NOT.sub("", sel)) for at, sel in blocks]
+    pages = [(at, sel) for at, sel in pages if _PAGE.fullmatch(sel)]
+    for pattern, what, read in (
+            (_MEDIA_THEME, "a prefers-color-scheme", lambda at, sel: " ".join(at)),
+            (_ATTR_THEME, "a data-theme", lambda at, sel: sel)):
+        said = {m[1] for at, sel in pages if (m := pattern.search(read(at, sel)))}
+        if len(said) == 1:
+            other = said.pop()
+            return _OTHER[other], f"{what} block of the page overrides it with {other}"
+    found = _by_luminance(tokens, _page_pairs(css))
+    if found:
+        return found
+    return "base", "no color-scheme, no light or dark block, no ground and text to compare"
+
+
+# ---------- token file ----------
+
+def base_of(doc: dict) -> str:
+    """The set that holds `:root`: "light" unless the file says "dark" or "base"."""
+    return doc.get("$extensions", {}).get(NS, {}).get("base", "light")
+
+
+def set_name(at: tuple, selector: str, base: str = "light") -> str:
     if not at and selector == ":root":
-        return "light"
+        return base
+    theme = theme_of(at, selector)
+    if theme and theme != base:
+        return theme
     text = " ".join(at + (selector,))
-    if re.search(r"prefers-color-scheme:\s*dark|data-theme=[\"']?dark", text):
-        return "dark"
     if selector.startswith(":root"):
         text = " ".join(at) or selector
     return re.sub(r"[^a-z0-9]+", "-", text.lower().replace("@media", "")).strip("-")
@@ -247,45 +334,47 @@ def set_name(at: tuple, selector: str) -> str:
 
 def build_document(css: str) -> dict:
     blocks = custom_blocks(css)
-    sets: dict[str, dict[str, str]] = {"light": {}}
+    root = blocks.get(((), ":root"), {})
+    known = {n for props in blocks.values() for n in props}
+
+    def typed(prop, text):
+        type_, value = classify(prop, text)
+        if type_ == "alias":
+            if value in known:
+                return {"$value": "{primitive.%s}" % value}
+            type_, value = "string", text
+        return {"$type": type_, "$value": value}
+
+    base = base_theme(css, {f"primitive.{n}": typed(n, t) for n, t in root.items()})[0]
+    sets: dict[str, dict[str, str]] = {base: {}}
     targets = []
     for (at, selector), props in blocks.items():
-        name = set_name(at, selector)
-        if name != "light":
-            base, n = name, 2
-            while name in sets and sets[name] != props:
-                name, n = f"{base}-{n}", n + 1
+        name = set_name(at, selector, base)
+        if at or selector != ":root":
+            stem, n = name, 2
+            while name == base or (name in sets and sets[name] != props):
+                name, n = f"{stem}-{n}", n + 1
         sets.setdefault(name, {}).update(props)
         targets.append({"set": name, "at": list(at), "selector": selector})
 
-    known = {n for props in sets.values() for n in props}
-    doc_sets = {}
-    for name, props in sets.items():
-        group = {}
-        for prop, text in props.items():
-            type_, value = classify(prop, text)
-            if type_ == "alias":
-                if value in known:
-                    group[prop] = {"$value": "{primitive.%s}" % value}
-                    continue
-                type_, value = "string", text
-            group[prop] = {"$type": type_, "$value": value}
-        doc_sets[name] = {"primitive": group}
-    _type_aliases(doc_sets)
+    doc_sets = {name: {"primitive": {p: typed(p, t) for p, t in props.items()}} for name, props in sets.items()}
+    _type_aliases(doc_sets, base)
     _spellings(doc_sets, sets)
 
     pairs = []
     for comment in re.findall(r"/\*.*?\*/", css, re.S):
         for line in re.findall(r"@pairs([^\n*]*)", comment):
             pairs += [{"fg": f, "bg": b} for f, b in re.findall(r"--([\w-]+)/--([\w-]+)", line)]
-    return {"$extensions": {NS: {"format": "2025.10 subset", "targets": targets, "pairs": pairs}},
-            "sets": doc_sets}
+    own = {"format": "2025.10 subset", "targets": targets, "pairs": pairs}
+    if base != "light":
+        own["base"] = base
+    return {"$extensions": {NS: own}, "sets": doc_sets}
 
 
-def _type_aliases(sets: dict) -> None:
+def _type_aliases(sets: dict, base: str = "light") -> None:
     """Give each alias the type of the token it ends at."""
     for name, tree in sets.items():
-        merged = flat(sets, name)
+        merged = flat(sets, name, base)
         for token in (t for group in tree.values() for t in group.values()):
             if "$type" not in token:
                 found = resolve(merged, token)
@@ -312,10 +401,10 @@ def _spellings(doc_sets: dict, sources: dict) -> None:
                 token["$extensions"] = {NS: {"css": sources[name][prop]}}
 
 
-def flat(sets: dict, name: str) -> dict[str, dict]:
-    """{'primitive.orange': token} for a set laid over the light set."""
+def flat(sets: dict, name: str, base: str = "light") -> dict[str, dict]:
+    """{'primitive.orange': token} for a set laid over the base set."""
     out = {}
-    for tree in (sets["light"], sets.get(name, {})):
+    for tree in (sets[base], sets.get(name, {})):
         for tier, group in tree.items():
             out.update({f"{tier}.{k}": v for k, v in group.items()})
     return out
@@ -349,11 +438,12 @@ def _agrees(name: str, token: dict, css: str) -> bool:
 def validate(doc: dict) -> list[str]:
     errors = []
     sets = doc.get("sets", {})
-    if "light" not in sets:
-        return ["no 'light' set"]
-    light = flat(sets, "light")
+    base = base_of(doc)
+    if base not in sets:
+        return [f"no '{base}' set"]
+    light = flat(sets, base, base)
     for name, tree in sets.items():
-        merged = flat(sets, name)
+        merged = flat(sets, name, base)
         short: dict[str, str] = {}
         for key in merged:
             leaf = key.split(".", 1)[1]
@@ -365,14 +455,14 @@ def validate(doc: dict) -> list[str]:
                 errors.append(f"{name}: unknown tier {tier}")
             for leaf, token in group.items():
                 where = f"{name}: {tier}.{leaf}"
-                if name == "dark" and f"{tier}.{leaf}" not in light:
-                    errors.append(f"{where}: a theme uses the same names as light; this name is new")
+                if name in _OTHER and name != base and f"{tier}.{leaf}" not in light:
+                    errors.append(f"{where}: a theme uses the same names as {base}; this name is new")
                 if token.get("$type") not in TYPES:
                     errors.append(f"{where}: type {token.get('$type')} is not in the subset")
                     continue
                 css = token.get("$extensions", {}).get(NS, {}).get("css")
                 if css is None and light.get(f"{tier}.{leaf}", {}).get("$extensions", {}).get(NS, {}).get("css"):
-                    errors.append(f"{where}: light stores a spelling, so this set must store one too")
+                    errors.append(f"{where}: {base} stores a spelling, so this set must store one too")
                 target = alias_target(token)
                 if target:
                     if resolve(merged, token) is None:
@@ -385,6 +475,20 @@ def validate(doc: dict) -> list[str]:
         if t["set"] not in sets:
             errors.append(f"target names a missing set: {t['set']}")
     return errors
+
+
+def warnings(doc: dict) -> list[str]:
+    """Not an error: a set whose name says the other theme than its colours (files made before 0.19.0)."""
+    base = base_of(doc)
+    if base not in _OTHER or base not in doc.get("sets", {}):
+        return []
+    pairs = doc.get("$extensions", {}).get(NS, {}).get("pairs", [])
+    found = _by_luminance(flat(doc["sets"], base, base),
+                          [(p["bg"], p["fg"]) for p in pairs[:1]] + [(g, t) for g in _GROUNDS for t in _TEXTS])
+    if not found or found[0] == base:
+        return []
+    return [f"warning: set '{base}' holds a {found[0]} theme ({found[1]}). "
+            "Read the CSS again with extract.py --force to name the sets by what they hold."]
 
 
 # ---------- report ----------
@@ -461,14 +565,19 @@ def propose(name: str, type_: str, css: str) -> str:
 
 def report(css: str, doc: dict, source: str) -> str:
     cell = lambda s: str(s).replace("|", "\\|")
-    lines = [f"# Token report: {source}", "", "## Defined values", "",
+    base = base_of(doc)
+    why = base_theme(css, flat(doc["sets"], base, base))[1]
+    said = (f"Unknown which theme `:root` holds ({why}). The base set has the neutral name `base`."
+            if base == "base" else f"`:root` is the set `{base}`: {why}.")
+    names = {(tuple(t["at"]), t["selector"]): t["set"] for t in doc["$extensions"][NS]["targets"]}
+    lines = [f"# Token report: {source}", "", "## Themes", "", said, "", "## Defined values", "",
              "Every token starts as primitive. Accept or refuse each proposed semantic name by hand.", "",
              "| Name | Set | Type | Value | Proposed semantic name |", "|---|---|---|---|---|"]
     proposals = {}
     for (at, selector), props in custom_blocks(css).items():
-        where = set_name(at, selector)
+        where = names[at, selector]
         for name, text in props.items():
-            type_ = doc["sets"]["light"]["primitive"].get(name, {}).get("$type") or classify(name, text)[0]
+            type_ = doc["sets"][base]["primitive"].get(name, {}).get("$type") or classify(name, text)[0]
             proposals.setdefault(name, propose(name, type_, css))
             lines.append(f"| `--{name}` | {where} | {type_} | `{cell(text)}` | {proposals[name]} |")
     rows = audit(css, doc)
@@ -488,8 +597,11 @@ def main(argv=None) -> int:
     ap.add_argument("--check", metavar="TOKENS", help="validate a token file and stop")
     args = ap.parse_args(argv)
     if args.check:
-        errors = validate(json.loads(Path(args.check).read_text(encoding="utf-8")))
+        doc = json.loads(Path(args.check).read_text(encoding="utf-8"))
+        errors = validate(doc)
         print("\n".join(errors) or "PASS")
+        for line in warnings(doc) if not errors else []:
+            print(line, file=sys.stderr)
         return 1 if errors else 0
     if not args.css:
         ap.error("give a CSS file or --check")

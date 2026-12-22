@@ -9,6 +9,7 @@ const [input, output, flag] = process.argv.slice(2);
 if (!output) throw new Error("usage: node build.mjs <tokens.json> <out.css> [--stock]");
 const NS = "com.apcanario.toolkit";
 const doc = JSON.parse(readFileSync(input, "utf8"));
+const base = doc.sets[doc.$extensions[NS].base ?? "light"]; // the set of :root
 const spelled = (token) => (token.$extensions ?? token.original?.$extensions)?.[NS]?.css;
 StyleDictionary.registerTransform({ name: "name/leaf", type: "name", transform: (token) => token.path.at(-1) });
 StyleDictionary.registerTransform({ name: "value/spelled", type: "value", filter: (t) => spelled(t) !== undefined, transform: spelled });
@@ -18,7 +19,7 @@ if (flag !== "--stock") transforms.push("value/spelled");
 let out = "";
 for (const target of doc.$extensions[NS].targets) {
   const own = doc.sets[target.set];
-  const tokens = structuredClone(doc.sets.light);
+  const tokens = structuredClone(base);
   for (const [tier, group] of Object.entries(own)) tokens[tier] = { ...tokens[tier], ...structuredClone(group) };
   const sd = new StyleDictionary({
     tokens,

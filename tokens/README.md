@@ -26,11 +26,11 @@ The Python tools need 3.11+ and nothing else.
 | `number` | plain number (opacity, line height) |
 | `string` | **not in the format.** CSS text the format cannot say: `calc()`, `clamp()`, `min()`, `max()`, `em`, keywords. |
 
-An alias is `"{tier.name}"` and resolves against the light set with the current set laid over it.
+An alias is `"{tier.name}"` and resolves against the base set with the current set laid over it.
 
 ## The file
 
-`sets` holds one token tree per set of overrides: `light` (all names), `dark`, and one for each other block of the CSS (media query, print, component selector). Each set is a tree of tiers. The container is ours; it is not a 2025.10 resolver document.
+`sets` holds one token tree per set of overrides: the base set (all names, the values of `:root`), the other theme, and one for each other block of the CSS (media query, print, component selector). Each set is a tree of tiers. The container is ours; it is not a 2025.10 resolver document.
 
 ```json
 {
@@ -46,7 +46,9 @@ An alias is `"{tier.name}"` and resolves against the light set with the current 
 ```
 
 - **Tiers:** `primitive`, `semantic`, `component`. A component never points at a primitive. The CSS name is the leaf name (`primitive.ink` gives `--ink`), so a leaf name is unique across tiers.
-- **Themes:** `dark` uses the same names as `light`; it adds none.
+- **Themes:** the other theme uses the same names as the base; it adds none.
+- **Which set is the base:** the name says what the set holds. A dark-first CSS gives the base set `dark` and the override `light`; the file then has `"base": "dark"` (no key means `light`). The evidence, in this order: `color-scheme` on `:root`; a `prefers-color-scheme` or `data-theme` block of the page (what `:not()` names does not count); the luminance of the ground against the text. With none, the base set is `base`, and the report says why.
+- **Files made before 0.19.0:** a dark-first one has a set `light` that holds the dark values. `--check` still passes (exit 0) and prints a `warning:` line on stderr. `extract.py --force` renames the sets (hand edits are lost; the built CSS is the same). Re-read a file only with the builder and `contrast.py` of 0.19.0 or later: older ones take `light` for the base.
 - **Targets:** where each set prints, in cascade order. One set can print in two places (dark by media query and by `data-theme`).
 - **Pairs:** text on ground, with optional `under` (the ground below a background that is not opaque) and `min` (default 4.5). The extractor copies them from `@pairs --fg/--bg` comment lines. It guesses none.
 - **Spelling:** `$extensions.com.apcanario.toolkit.css` on a token keeps the source CSS text, and the builder prints it. Without it the builder writes `$value` its own way. When you edit `$value`, edit or delete the spelling in every set of that name; `--check` fails on a mismatch.

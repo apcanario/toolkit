@@ -7,9 +7,8 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 const here = fileURLToPath(new URL(".", import.meta.url));
-const source = join(here, "fixtures/theme.css");
-
-test("extract, then build, gives the source custom-property blocks", () => {
+for (const file of ["theme.css", "dark-first.css"]) test(`extract, then build, gives the source custom-property blocks of ${file}`, () => {
+  const source = join(here, "fixtures", file);
   const dir = mkdtempSync(join(tmpdir(), "tokens-"));
   try {
     execFileSync("python3", [join(here, "extract.py"), source, "--out", dir]);
