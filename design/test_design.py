@@ -13,6 +13,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import check  # noqa: E402
 import directions  # noqa: E402
 from check import NS, TARGETS, token_findings  # noqa: E402
 
@@ -86,7 +87,8 @@ class Markup(unittest.TestCase):
             self.assertIn(say, "\n".join(directions.compose(self.SCREEN, template, "s.html")[1]), template)
 
     def test_a_look_in_the_markup_is_refused(self):
-        for text in ('<p style="color:red">', "<style>", '<img src="a.png">', '<p onclick="x()">', '<p class="hero">', '<p class="k-hero">', '<div style="--k-accent: #fff">'):
+        for text in ("<div class=d-hero style=font-size:23px;font-family:Georgia>", '<h1 STYLE="color:#b00020">', "<h1 style='color:red'>", "<center>", "<big>", "<hr>", "<br>",
+                     "<table border=9>", '<object data="x">', "<ul type=square>x</ul><p align=right>", '<p style="col&#111;r:red">', '<p style="color:red">', "<style>", '<img src="a.png">', '<p onclick="x()">', '<p class="hero">', '<p class="k-hero">', '<div style="--k-accent: #fff">'):
             self.assertTrue(directions.markup_findings(text), text)
         self.assertEqual(directions.markup_findings('<div class="k-card k-accent" style="--k-accent: var(--flag)">'), [])
 
@@ -143,6 +145,50 @@ class Run(unittest.TestCase):
         self.assertIn("<b>B is not shown.</b>", (self.bad / "live.html").read_text())
         self.assertEqual(call("lock.py", self.bad, "B", "--repo", self.tmp)[0], 1)
 
+    def test_layout_paints_nothing_and_adds_no_words(self):
+        for css, say in (("* { font-family: var(--d-body-font); }", "selector"), ("body { color: var(--ks-fg); }", "selector"), (".d-a, body { color: var(--ks-fg); }", "selector"),
+                         ('.d-head::after { content: "SALE NOW"; }', "content"), (".d-a { opacity: 0.9; }", "opacity"), (".d-a { text-transform: uppercase; }", "text-transform"),
+                         (".d-a { background: url(data:x); }", "url"), (".d-a { color: var(--i-made-this-up); }", "Unknown custom property")):
+            path = self.tmp / "layout.css"
+            path.write_text(css)
+            code, text = check.stylelint("layout.stylelint.mjs", path, reference=[self.good / "A/tokens.css"])
+            self.assertEqual((code, say in text), (2, True), css + text)
+
+    def test_a_run_that_broke_does_not_block_the_next(self):
+        out = self.tmp / "again"
+        code, text = call("directions.py", TERN, "--out", out, VERIFY_CHROMIUM="/nonexistent")
+        self.assertEqual(code, 2, text)
+        self.assertIn("the rule pack did not run", text)
+        self.assertFalse((out / "report.json").exists())
+        # the next run gets past the look at the folder: it stops at an input that is not there
+        text = call("directions.py", self.tmp / "no-input", "--out", out)[1]
+        self.assertIn("directions.toml", text)
+        self.assertNotIn("nothing was deleted", text)
+
+    def test_force_replaces_the_look_and_keeps_the_files_of_a_person(self):
+        design = self.product("force") / "design"
+        mine = [design / n for n in ("fonts/LICENCE.txt", "fonts/own.woff2", "approved/mine-light.png", "notes.md")]
+        for f in mine:
+            f.write_text("mine")
+        code, text = call("lock.py", self.good, "B", "--repo", design.parent, "--force")
+        self.assertEqual(code, 0, text)
+        self.assertEqual([f.read_text() for f in mine], ["mine"] * 4)
+        self.assertFalse((design / "fonts/anton-latin-400-normal.woff2").exists(), "a font of the old look is left")
+        self.assertEqual((design / "approved/next-dark.png").read_bytes(), (self.good / "B/next-dark.png").read_bytes())
+
+    def test_lock_with_a_missing_source_changes_nothing(self):
+        design = self.product("missing") / "design"
+        part = self.tmp / "part"
+        shutil.copytree(self.good, part)
+        (part / "B/layout.css").unlink()
+        state = lambda: {f: f.read_bytes() for f in design.rglob("*") if f.is_file()}
+        before = state()
+        code, text = call("lock.py", part, "B", "--repo", design.parent, "--force")
+        self.assertEqual(code, 1)
+        self.assertIn("layout.css", text)
+        self.assertNotIn("Traceback", text)
+        self.assertEqual(state(), before)
+
     def test_a_folder_of_somebody_else_is_not_deleted(self):
         other = self.tmp / "other"
         other.mkdir()
@@ -186,6 +232,12 @@ class Run(unittest.TestCase):
         code, text = call("check.py", "lint", cwd=repo)
         self.assertEqual(code, 1)
         self.assertIn("src/a.ts:1 the colour #ff0000", text)
+        for css, say in ((".a { color: var(--i-made-this-up); }", "Unknown custom property"), ('@import url("https://example.com/a.css");', "import")):
+            (repo / "src/app.css").write_text(css)
+            self.assertIn(say, call("check.py", "lint", cwd=repo)[1])
+        (repo / "src/app.css").write_text(".a { --mine: var(--ks-fg); color: var(--mine); padding: var(--safe-area-inset-top, 0) var(--k-hit); }\n")
+        (repo / "src/a.ts").write_text("")
+        self.assertEqual(call("check.py", "lint", cwd=repo)[0], 0)
 
     def test_lint_fails_on_a_stale_tokens_css_and_on_nothing_to_read(self):
         repo = self.product("stale")

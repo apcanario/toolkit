@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -120,6 +121,14 @@ Change `@tokens.json`, build `tokens.css`, and have new pictures made in GitHub 
 """
 
 
+def old_files(design: Path, folder: str) -> list[Path]:
+    """The files of the look that is there: the fonts that fonts.css names, the screens that screens.spec.mjs names."""
+    read = lambda n: (design / n).read_text(encoding="utf-8") if (design / n).exists() else ""
+    if folder == "fonts":
+        return [design / "fonts" / f for f in re.findall(r'url\("fonts/([^"/]+)"\)', read("fonts.css"))]
+    return [design / "approved" / f"{n}{end}" for n in re.findall(r"'([\w-]+)': '", read("screens.spec.mjs")) for end in (".html", "-light.png", "-dark.png")]
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("out", type=Path)
@@ -139,25 +148,30 @@ def main(argv=None) -> int:
         print(f"lock: {args.repo}: no such folder", file=sys.stderr)
         return 1
     src, to = args.out / args.letter, args.repo / "design"
+    names, fonts = [n for n, _ in report["screens"]], report["words"][args.letter]["fonts"]
+    copies = {n: src / n for n in ("tokens.json", "tokens.css", "layout.css")}
+    copies |= {f"fonts/{Path(f['file']).name}": src / "fonts" / Path(f["file"]).name for f in fonts}
+    copies |= {f"approved/{n}{end}": src / f"{n}{end}" for n in names for end in (".html", "-light.png", "-dark.png")}
+    if gone := [str(f) for f in copies.values() if not f.is_file()]:
+        print(f"lock: not there: {', '.join(gone)}: run directions.py again; nothing was changed", file=sys.stderr)
+        return 1
     there = [n for n in OURS if (to / n).exists()]
     if there and not args.force:
         print(f"lock: design/ has {', '.join(there)} already; --force replaces them", file=sys.stderr)
         return 1
-    for name in there:
-        shutil.rmtree(to / name) if (to / name).is_dir() else (to / name).unlink()
-    (to / "approved").mkdir(parents=True, exist_ok=True)
-    for name in ("tokens.json", "tokens.css"):
-        shutil.copy(src / name, to / name)
-    fonts = report["words"][args.letter]["fonts"]
-    faces = "".join(f'@font-face {{ font-family: "{f["family"]}"; font-weight: {f.get("weight", 400)}; font-display: swap; src: url("fonts/{Path(f["file"]).name}") format("woff2"); }}\n' for f in fonts)
-    shutil.copy(src / "layout.css", to / "layout.css")
+    old = {n: old_files(to, n) for n in ("fonts", "approved")}
+    for name in there:          # in the two folders only the files of a look go; a licence or a person's own file stays
+        if (to / name).is_dir():
+            for f in {*old[name], *(to / name / Path(c).name for c in copies if c.startswith(name + "/"))}:
+                f.unlink(missing_ok=True)
+        else:
+            (to / name).unlink()
+    for goal, source in copies.items():
+        (to / goal).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(source, to / goal)
     if fonts:
+        faces = "".join(f'@font-face {{ font-family: "{f["family"]}"; font-weight: {f.get("weight", 400)}; font-display: swap; src: url("fonts/{Path(f["file"]).name}") format("woff2"); }}\n' for f in fonts)
         (to / "fonts.css").write_text(faces, encoding="utf-8")
-        shutil.copytree(src / "fonts", to / "fonts")
-    names = [n for n, _ in report["screens"]]
-    for n in names:
-        for f in (f"{n}.html", f"{n}-light.png", f"{n}-dark.png"):
-            shutil.copy(src / f, to / "approved" / f)
     (to / "DESIGN.md").write_text(design_md(report, args.letter, json.loads((src / "tokens.json").read_text(encoding="utf-8"))), encoding="utf-8")
     (to / "screens.config.mjs").write_text(CONFIG, encoding="utf-8")
     (to / "screens.spec.mjs").write_text(SPEC.format(screens=", ".join(f"'{n}': '/design/approved/{n}.html'" for n in names)), encoding="utf-8")

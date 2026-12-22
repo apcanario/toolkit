@@ -59,12 +59,14 @@ export function colours(text) {
   const out = [...text.matchAll(hexes)].filter(m => [4, 5, 7, 9].includes(m[0].length)).map(m => m[0]);
   for (const m of text.matchAll(fns)) {
     const rest = text.slice(m.index), end = rest.indexOf(')');
-    // a mix of tokens is no literal; a colour in the mix is found by itself
+    // a mix of tokens is no literal; a hex or a word in the mix is found by itself
     if (!/^(?:color-mix|light-dark)\(|^[\w-]+\(\s*(?:from\s+)?var\(/i.test(rest)) out.push(end < 0 ? rest.trim().slice(0, 40) : rest.slice(0, end + 1));
   }
   const word = w => COLOURS.has(w.toLowerCase()) && out.push(w);
+  const words = t => (t.replace(/--[\w-]+/g, '').match(/(?<![\w-])[a-z]+(?![\w(-])/gi) ?? []).forEach(word);
   if (/^\s*[a-z]+\s*$/i.test(text)) word(text.trim());
-  else for (const [, value] of text.matchAll(DECLARED)) (value.replace(/--[\w-]+/g, '').match(/(?<![\w-])[a-z]+(?![\w(-])/gi) ?? []).forEach(word);
+  else if (/\b(?:color-mix|light-dark)\(/i.test(text)) words(text);
+  else for (const [, value] of text.matchAll(DECLARED)) words(value);
   return out;
 }
 

@@ -14,7 +14,7 @@ test('a colour in a string is found, in each way to write one', () => {
     ["ctx.fillStyle = '#ff0000'", '#ff0000'], ['const a = "tomato"', 'tomato'], ['g.addColorStop(0, "rgba(0,0,0,.5)")', 'rgba(0,0,0,.5)'],
     ['x = `<p style="color: navy">`', 'navy'], ['x = `a ${b ? `${c} #123` : 0} d`', '#123'], ['x = `hsl(${h} 50% 50%)`', 'hsl('],
     ["css = `\n.a { border: 1px solid red }\n`", 'red'], ["<p>Don't</p>; a = '#abc'", '#abc'], ["r = /['\"]/; a = '#abc'", '#abc'],
-    ["m = 'color-mix(in srgb, var(--a) 5%, #000)'", '#000'], ['a = b / c; d = "#fff"', '#fff'],
+    ["m = 'color-mix(in srgb, var(--a) 5%, #000)'", '#000'], ['a = b / c; d = "#fff"', '#fff'], ["m = 'color-mix(in srgb, red, var(--b))'", 'red'], ["m = 'light-dark(white, var(--b))'", 'white'],
   ]) assert.deepEqual(found(src), [want], src);
 });
 
@@ -35,7 +35,9 @@ test('the allow list: a reason is needed, and an entry that matches nothing fail
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
-const lint = async code => (await stylelint.lint({ code, config })).results[0].warnings.map(w => w.rule);
+// the names of the samples are defined by no file; test_design.py tests that rule
+const rules = { ...config.rules, 'no-unknown-custom-properties': null };
+const lint = async code => (await stylelint.lint({ code, config: { ...config, rules } })).results[0].warnings.map(w => w.rule);
 test('CSS: a literal fails for colour, type, space, radius and shadow, also where the plugin does not look', async () => {
   for (const css of ['color: #ff0000', 'color: red', 'color: rgb(0 0 0)', 'font-size: 16px', 'font-weight: 700', 'font-family: Arial', 'line-height: 1.4', 'padding: var(--a) 13px', 'margin: -4px',
     'gap: 1rem', 'border-radius: 4px', 'border: 1px solid var(--a)', 'box-shadow: 0 1px 2px var(--a)', 'padding: calc(var(--a) + 13px)', 'padding: var(--a, 13px)',

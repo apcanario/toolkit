@@ -18,6 +18,7 @@ import shutil
 import sys
 import tempfile
 import tomllib
+from html.parser import HTMLParser
 from pathlib import Path
 
 from check import HERE, TOOLKIT, build_css, flat, resolve, run, stylelint, token_findings, tool
@@ -67,16 +68,43 @@ def read_screen(folder: Path, name: str) -> dict:
     return {"name": name, "title": title[1], "blocks": blocks}
 
 
+TAGS = set("main header footer section article nav aside div h1 h2 h3 h4 p span strong em ul ol li dl dt dd button a label input output select option textarea "
+           "form fieldset legend details summary dialog time abbr".split())
+ATTRIBUTES = set("class id type value name for href role lang tabindex hidden open disabled checked selected placeholder min max step rows datetime style".split())
+
+
+class Markup(HTMLParser):
+    """Reads the tags as a browser does: quotes, capitals and entities make no difference."""
+
+    def __init__(self, text: str):
+        super().__init__()
+        self.out: list[str] = []
+        self.feed(text)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in TAGS:
+            self.out.append(f"<{tag}> is not allowed here")
+        for name, value in attrs:
+            if name not in ATTRIBUTES and not name.startswith(("aria-", "data-")):
+                self.out.append(f"{name} is not allowed here")
+            elif name == "style" and not re.fullmatch(r"\s*--k-accent:\s*var\(--[\w-]+\);?\s*", value or ""):
+                self.out.append(f'style="{value}": only --k-accent with a token may stand here')
+            elif name in ("class", "data-as"):
+                self.out += class_findings(value or "")
+
+
+def class_findings(classes: str) -> list[str]:
+    return [f"class {c}: not in the kit" if c.startswith("k-") else f"class {c}: a class starts with k- (kit) or d- (direction)"
+            for c in classes.split() if c not in KIT_CLASSES and not c.startswith("d-")]
+
+
 def markup_findings(text: str) -> list[str]:
     """Markup holds structure and words. Every look comes from a token file."""
-    out = [f"<{t}> is not allowed here" for t in sorted(set(re.findall(r"<(style|script|link|iframe|img|svg|canvas|font)\b", text, re.I)))]
-    out += [f"{a} is not allowed here" for a in sorted(set(re.findall(r"\s(on\w+|src|bgcolor|color|width|height)\s*=", text, re.I)))]
-    out += [f'style="{s}": only --k-accent with a token may stand here' for s in re.findall(r'style\s*=\s*["\']([^"\']*)', text)
-            if not re.fullmatch(r"\s*--k-accent:\s*var\(--[\w-]+\);?\s*", s)]
-    classes = {c for v in re.findall(r'(?:class|data-as)\s*=\s*"([^"]*)"', text) + re.findall(r"\{\{[\w-]+ ([^}]*)\}\}", text) for c in v.split()}
-    out += [f"class {c}: not in the kit" for c in sorted(classes) if c.startswith("k-") and c not in KIT_CLASSES]
-    out += [f"class {c}: a class starts with k- (kit) or d- (direction)" for c in sorted(classes) if not c.startswith(("k-", "d-"))]
-    return out
+    found = Markup(text).out
+    for look in re.findall(r"\{\{[\w-]+ ([^}]*)\}\}", text):
+        found += class_findings(look)
+    return sorted(set(found))
 
 
 def compose(screen: dict, template: str | None, where: str) -> tuple[str, list[str]]:
@@ -175,7 +203,7 @@ def prepare(folder: Path, letter: str, conf: dict, screens: list[dict], out: Pat
     layout = src / "layout.css"
     text = layout.read_text(encoding="utf-8") if layout.exists() else ""
     if text.strip():
-        code, said = stylelint("layout.stylelint.mjs", layout)
+        code, said = stylelint("layout.stylelint.mjs", layout, reference=[to / "tokens.css", layout])
         found += [f"layout.css: {l.strip()}" for l in said.splitlines() if re.match(r"\s*\d+:\d+", l)] or ([f"layout.css: {said}"] if code else [])
     faces, bad = font_findings(folder, letter, conf[letter], src / "tokens.json")
     found += bad
@@ -184,7 +212,8 @@ def prepare(folder: Path, letter: str, conf: dict, screens: list[dict], out: Pat
         template = src / f"{s['name']}.html"
         body, bad = compose(s, template.read_text(encoding="utf-8") if template.exists() else None, template.name)
         bodies[s["name"]] = f'<main class="d-{s["name"]}">\n{body}\n</main>'
-        found += bad
+        # again on the whole page: a tag that a file leaves open would take what follows into it
+        found += bad or [f"{template.name}: {f}" for f in markup_findings(bodies[s["name"]])]
     if found:
         return None, found
     look = {"faces": faces, "css": (to / "tokens.css").read_text(encoding="utf-8"), "layout": text, "screens": bodies}
@@ -223,13 +252,14 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     folder, out = args.folder.resolve(), (args.out or args.folder / "out").resolve()
     try:
-        if out.exists() and any(out.iterdir()) and not (out / "report.json").exists():
+        if out.exists() and any(out.iterdir()) and not any((out / n).exists() for n in (".directions", "report.json")):
             raise Bad(f"{out}: not empty, and not a folder of this tool; nothing was deleted")
         conf = read_config(folder)
         screens = [read_screen(folder, n) for n in conf["screens"]]
         # a picture of an older run must never stand beside a new report
         shutil.rmtree(out, ignore_errors=True)
         out.mkdir(parents=True)
+        (out / ".directions").touch()      # says whose folder this is, also when the run breaks
         report = {l: {"name": conf[l]["name"], "idea": conf[l]["idea"], "ok": False, "failures": [], "not_measured": []} for l in LETTERS}
         looks = {}
         for l in LETTERS:

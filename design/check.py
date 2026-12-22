@@ -123,8 +123,9 @@ def token_findings(path: Path) -> list[str]:
     return out
 
 
-def stylelint(config: str, *files) -> tuple[int, str]:
-    return run("node", tool("stylelint", "stylelint"), "--config", HERE / config, *files)
+def stylelint(config: str, *files, reference) -> tuple[int, str]:
+    """reference: the CSS files that may define a name."""
+    return run("node", tool("stylelint", "stylelint"), "--config", HERE / config, *files, env={"DESIGN_REFERENCE": json.dumps([str(f) for f in reference])})
 
 
 def lint(repo: Path) -> int:
@@ -160,7 +161,7 @@ def lint(repo: Path) -> int:
     if gone or not css:
         say("css", gone or ["no CSS file found: set source in [design] of .agent/profile.toml"], "")
     else:
-        code, text = stylelint("stylelint.config.mjs", *css)
+        code, text = stylelint("stylelint.config.mjs", *css, reference=[repo / "design/tokens.css", *css])
         say("css", (text or f"stylelint: exit {code}").splitlines() if code else [], f"{len(css)} file(s)")
     if not gone:
         code, text = run("node", HERE / "literals.mjs", *source, cwd=repo)
