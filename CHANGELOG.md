@@ -7,7 +7,7 @@
 - `design/check.py screens` and `design/screens.mjs`: `toHaveScreenshot` against `design/approved/`, in GitHub Actions only. `design-baselines.yml` makes new pictures.
 - `design/capacitor-checklist.md`, against Capacitor 9.2.0 and the Android documents.
 - `ui/check.mjs`: `COLOURS`, `HEX` and `COLOUR_FN` are now exported; nothing else changed. New exports `toolkit/design/screens` and `toolkit/design/stylelint`. New optional peers `stylelint` 18.2.0 and the plugin.
-- Fixture `design/fixtures/tern/`: an invented ferry timetable. 22 Python and 6 Node tests.
+- Fixture `design/fixtures/tern/`: an invented ferry timetable. 21 Python and 6 Node tests.
 
 ## 2026-12-22 — v0.15.0 (Step G6, component kit)
 - `ui/kit.css`, `ui/kit.js`: ten components on native HTML with no look of their own: button, card, sheet, choice, tab bar, list row, disclosure, pager, slider, text field. No dependency, no build step. The kit adds roles, keys and state; it makes, moves and removes no node.

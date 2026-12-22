@@ -17,8 +17,6 @@ import directions  # noqa: E402
 from check import NS, TARGETS, token_findings  # noqa: E402
 
 TERN = HERE / "fixtures/tern"
-PICTURES = HERE / "fixtures/approved"     # A, made by GitHub Actions
-IN_CI = os.environ.get("GITHUB_ACTIONS") == "true"
 
 
 def call(script, *args, cwd=None, **env):
@@ -225,17 +223,6 @@ class Run(unittest.TestCase):
         self.assertEqual(got.returncode, 1)
         self.assertIn("GitHub Actions only", got.stdout)
         self.assertEqual((repo / "design/approved/next-light.png").read_bytes(), before)
-
-    @unittest.skipUnless(IN_CI, "the pictures of design/fixtures/approved are from GitHub Actions; only it compares them")
-    def test_this_run_draws_what_an_earlier_run_drew(self):
-        repo = self.product("runs")
-        new, old = sorted(self.good.glob("A/*.png")), sorted(PICTURES.glob("*.png"))
-        self.assertEqual([p.name for p in new], [p.name for p in old])
-        print(f"\ndesign: {sum(a.read_bytes() == b.read_bytes() for a, b in zip(new, old))} of {len(old)} pictures have the same bytes as the earlier run")
-        for p in old:
-            shutil.copy(p, repo / "design/approved" / p.name)
-        code, text = call("check.py", "screens", cwd=repo)
-        self.assertEqual(code, 0, text)
 
 
 if __name__ == "__main__":

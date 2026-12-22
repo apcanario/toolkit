@@ -18,6 +18,7 @@ Directions built (`v0.16.0`, 2026-12-22, step P9): `design/`. Three looks to fou
 - G7 (`new-system.py`) writes `<letter>/tokens.json`: the format is in `design/README.md`, "The token file". `design/check.py` has `token_findings(path)`, which says if a file is good.
 - P2 (project template) copies `design/design-baselines.yml` to `.github/workflows/` and the `[smoke]` lines of `design/README.md` to `.agent/gate.toml`.
 - Nobody has checked `design/capacitor-checklist.md` on a device, and the lines with **[?]** need an official document. capacitorjs.com was not open to the build session.
+- `design-baselines.yml` has not run in a repo yet. Its artifact cannot be downloaded in a cloud session that blocks `*.blob.core.windows.net`.
 - A sticky panel over text is a `rhythm` finding of `verify/`. A direction cannot hold a picture or a drawing yet.
 
 ## Open from G6
