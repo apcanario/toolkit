@@ -71,7 +71,10 @@ send() {   # method, path, [jq]; the body on stdin. Dry run: print it. Else: the
   if got=$(printf '%s' "$body" | api -X "$1" "$2" --input - --jq "${3:-.id}" 2>&1); then
     got=$(printf '%s' "$got" | tr -d '\r'); return 0
   fi
-  err=$(printf '%s' "$got" | tr -d '\r' | tail -n 1); return 1
+  # the answer and the message of gh come in any order: take the message
+  err=$(printf '%s\n' "$got" | tr -d '\r' | grep '^gh: ' | head -n 1)
+  [ -n "$err" ] || err=$(printf '%s' "$got" | tr -d '\r\n' | cut -c 1-300)
+  return 1
 }
 
 has_job() {   # repo, name: is the job on main?

@@ -466,7 +466,7 @@ def out(value):
     else: sys.stdout.write(subprocess.run(["jq", "-r", jq], input=json.dumps(value), text=True, capture_output=True, check=True).stdout)
     (top / "db.json").write_text(json.dumps(db)); sys.exit()
 def fail(text="Not Found (HTTP 404)"):
-    (top / "db.json").write_text(json.dumps(db)); print("{}"); print("gh: " + text, file=sys.stderr); sys.exit(1)
+    (top / "db.json").write_text(json.dumps(db)); print("gh: " + text, file=sys.stderr, flush=True); print("{}"); sys.exit(1)
 if f"{method} {path}" in db["refuse"]: fail("Forbidden (HTTP 403)")
 if path == "user": out({"login": "x"})
 if path == "": out({"private": db["private"], "id": 1})
