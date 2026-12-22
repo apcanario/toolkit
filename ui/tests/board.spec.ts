@@ -456,7 +456,8 @@ test('one part in all looks: a sheet opens in its look and holds the page; one n
   await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);
   await page.goto(`${FILE}?part=toast`);
   for (const i of [0, 1, 2]) await page.locator('#compare-list [data-toasts]').nth(i).click();
-  expect(await page.evaluate(() => [...document.querySelectorAll('.one')].map(e => e.shadowRoot!.querySelectorAll(':popover-open').length))).toEqual(LOOKS.map((_, i) => +(i === 2)));
+  // WebKit gives the tap to the page a moment after click() is done
+  await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('.one')].map(e => e.shadowRoot!.querySelectorAll(':popover-open').length))).toEqual(LOOKS.map((_, i) => +(i === 2)));
 });
 
 test('files: the view of a part brings each look, and says so when one does not come', async ({ page }) => {
