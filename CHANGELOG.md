@@ -6,6 +6,13 @@
 - Four examples in `design/fixtures/directions/` (instrument panel, editorial page, poster, calm app), run in CI.
 - `design/rules.site.mjs` takes `DESIGN_ALLOW_EMPTY` (a mono body leaves the rule `measure` nothing to read); `design/shots.mjs` draws an overview with one column for each direction it got.
 
+## 2026-12-22 — v0.19.0 (Step G3, showcase)
+- `tokens/extract.py`: the set names say what the sets hold. A dark-first CSS (`:root` dark, light by a media query or `data-theme`) gave a set `light` with the dark values; now the base set is `dark`, the override `light`, and the file has `"base": "dark"`. Evidence: `color-scheme`, then a `prefers-color-scheme` or `data-theme` block of the page (not what `:not()` names), then the luminance of ground and text. With none, the base set is `base` and the report says why. A light-first file is written byte for byte as before. `build.mjs` and `contrast.py` read `base`.
+- Files committed before: `--check` still passes (exit 0) and prints a `warning:` line on a dark-first one. Extracted again with `--force` they change set names (seen in `learning` and `groovebox`; the built CSS is the same). Read a re-extracted file only with the tools of this version or later.
+- `tokens/showcase.py`, `showcase.html`, `showcase.css`: one page for a token file, with no script, painted with the file's own ground, text and font. No pair is guessed and nothing unmeasured is shown as measured.
+- `design/check.py`: a token file whose base is not light is a finding, not a crash.
+- 15 new tests (`tokens/`), 1 new build test, 1 new test in `design/`.
+
 ## 2026-12-22 — v0.18.0 (Step P9, directions, lock and drift checks)
 - `design/directions.py`: three directions of a product (two proposals and the usual as control) on three screens with real content. A direction is a token file, an order of the content blocks and a few lines of layout with tokens only. The rule pack runs on all 18 pages; four pictures and one live page for a phone. A direction that fails is not shown, with the reason, exit 1.
 - `design/lock.py`: writes the winner into a product: tokens, layout, fonts, a `DESIGN.md` skeleton with no value, the approved screens and their pictures.
