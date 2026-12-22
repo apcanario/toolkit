@@ -1,0 +1,12 @@
+name = "portfolio"
+line = "The site that shows the work: one peak per project, one orange."
+live = "https://apcanario.github.io/portfolio/"
+source = "https://github.com/apcanario/portfolio"
+# No `case`: the site has no case study of itself. A page that asks for one links the look to the home of the site, `/`.
+
+[new]
+modes = []
+parts = ["choice", "switch", "slider", "sheet", "field", "toast"]
+
+[not_shown]
+traits = ["the land that breathes by itself, 8 s each way: here it answers a hand", "the photos of the projects: the hatched place stands for them"]

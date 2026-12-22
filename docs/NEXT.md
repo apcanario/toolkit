@@ -4,7 +4,15 @@
 - After it: `learning` can set `paths.npm = ["kit/"]` and use `smoke.full_only` for its part `build`; a repo with private data sets `paths.data`; the vault's profile format gets both keys.
 - Left: `drift.py` does not compare the tag; a push to `main` that a workflow hides in a script is not seen by `--rules`.
 
-Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. Next rows of the plan: S6 to S8 (the other six looks), S9.
+Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. portfolio and wado are drawn the same way (steps S7 and S8b). Next rows of the plan: grv (S7), academy and rlx (S8), S9.
+
+## Open from S7 (portfolio, wado)
+- Pictures: `docs/plans/s7/`, each part beside the app. Pedro looks at them and at `docs/plans/s1-switchboard.html`.
+- The page of the portfolio: the look `portfolio` has no `case` in its `app.toml`, and `tools/switchboard.py` there takes the name of the look when `case` is not there and stops. It needs one line: a look with no case links to `/`.
+- `ui/lib/README.md` was outside this step. It must say: an app with both modes has `"other": {"$set": "<its set>"}` in `gallery.json`, so its second mode is not copied by hand.
+- `docs/plans/s7/terrain.py` draws the land of `portfolio` with the site's own `tools/topo.py`. When the site changes how it draws land, run it again and put the lines in the four markup files.
+- wado: the kanji are cut from the files of Noto Serif JP on npm (@fontsource): 16 signs in one file. A new kanji needs a new file.
+- The tile answers an open toast in both forms: before the note (the check) and after it (the board).
 
 ## Open from S5
 - Pictures of each part beside the app: `docs/plans/s5/`. Pedro looks at them and at `docs/plans/s1-switchboard.html`.

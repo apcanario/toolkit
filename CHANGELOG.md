@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-22 — Steps S7 and S8b: portfolio and wado (no version)
+- `ui/fronts/portfolio/`: the look of the site itself: bands with a rule of 3 px, condensed capitals, mono plates, one orange, and land drawn by the site's own `tools/topo.py`. The slider is a section over the land, the sheet unrolls from the top edge to edge.
+- `ui/fronts/wado/`: the Wado-Ryu handbook: belts of the grades (the slider goes from white to black), kanji of its terms, the feet of the stances as a pager, the way of a kata on the card, a drawer from the left, a toast from the top.
+- Both: all 12 parts in both modes, 0 faults in the front check, no line in the list of known faults, token CSS committed.
+- `ui/gallery/front_tokens.py`: an app that has both modes gives both (`"other": {"$set": "light"}`).
+- `ui/front-check.mjs`: the backdrop of a sheet at a side (a drawer) is seen: the check looked over and under the sheet only. A face with a narrow width (`font-stretch`) is measured with that width, not as the normal one.
+- `ui/gallery/page.css`: a long name in the switches; from five looks on, two rows on a phone.
+- Taken from step S6 as they are there: `ui/tests/looks.ts`, the board tests, `board.js` (one copy out of sight for all looks), `front_tokens.py` for an app with no token file.
+
 ## 2026-12-22 — Step S5: esc and ram drawn from the apps (no version)
 - `ui/fronts/{esc,ram}/`: all 12 parts in both modes, drawn beside the running apps at 390 px. What an app does not have takes the shape of its nearest relative: the switch of ram is the tick box of its focus view, its slider is a tile that fills with ink; the pager of esc is its breath ring, its rows are the bands of Slide, its toast button is the middle of the pan. The tabs of esc are its mode bar, so they are not marked as new any more.
 - Each tile is filled from 320 to 1920 px: words take their size from the tile, a wide or a high tile shows more.

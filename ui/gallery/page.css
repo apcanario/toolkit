@@ -35,6 +35,8 @@ kbd { display: none; }
 #mode[aria-pressed="true"] svg { rotate: 180deg; }
 .switch:focus-visible, #mode:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
+/* four looks and more on a phone: the dots stand under the name */
+@media (max-width: 719px) { .switch { flex-direction: column; gap: 4px; font-size: 14px; line-height: 16px; } .dots i { width: 11px; height: 11px; } .dots i + i { margin-left: -3px; } }
 @media (min-width: 720px) {
   :root { --foot: 0px; }
   body { display: grid; grid-template: auto 1fr / minmax(0, 1fr) auto; gap: 16px 24px; padding: 20px 32px 24px; }
@@ -51,5 +53,22 @@ kbd { display: none; }
 /* on a very high screen the tiles stop: a part keeps its size, and a tile is not a hall */
 @media (min-width: 720px) and (max-width: 999px) { #grid { max-height: 1080px; } }
 @media (min-width: 1000px) { #grid { max-height: 860px; } }
+/* four looks fill the line beside the title */
+@media (min-width: 720px) and (max-width: 899px) { header p { display: none; } }
+/* a long name keeps its dots beside it; where there is no room the dots stand under it, and the hint of the key goes */
+@media (min-width: 720px) { .switch { padding: 0 12px; } }
+@media (min-width: 720px) and (max-width: 1279px) {
+  #themes:has(> :nth-child(4)) { grid-template-columns: repeat(var(--n), minmax(78px, 1fr)); }
+  #themes:has(> :nth-child(4)) .switch { flex-direction: column; gap: 4px; font-size: 13px; line-height: 1; }
+  #themes:has(> :nth-child(4)) .dots i { width: 10px; height: 10px; }
+  #themes:has(> :nth-child(4)) kbd, header:has(+ #bar #themes > :nth-child(4)) p { display: none; }
+}
+/* five looks and more on a phone: two rows, and the chosen one is a plate, not a marker that slides */
+@media (max-width: 719px) {
+  #themes:has(> :nth-child(5)) { grid-template-columns: repeat(auto-fit, minmax(max(60px, 21%), 1fr)); }
+  #themes:has(> :nth-child(5))::before { display: none; }
+  #themes:has(> :nth-child(5)) .switch[aria-checked="true"] { background: var(--plate); }
+  :root:has(#themes > :nth-child(5)) { --foot: calc(138px + env(safe-area-inset-bottom)); }
+}
 @media (min-width: 1700px) { body { padding: 28px 48px 36px; } #grid { max-height: 960px; } }
 @media (prefers-reduced-motion: reduce) { #themes::before, #mode svg { transition: none; } }

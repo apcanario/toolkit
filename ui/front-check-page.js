@@ -55,9 +55,13 @@ const over = () => cell.querySelector('dialog[open], :popover-open') ?? cell;
 const up = el => { const list = []; for (let e = el; e && e !== cell; e = e.parentElement) list.push(e); return list; };
 
 const pen = document.createElement('canvas').getContext('2d');
+// a canvas knows the width of a face by these names only: a look with a width between two of them is measured with the nearest
+const STRETCH = [[50, 'ultra-condensed'], [62.5, 'extra-condensed'], [75, 'condensed'], [87.5, 'semi-condensed'], [100, 'normal'], [112.5, 'semi-expanded'], [125, 'expanded'], [150, 'extra-expanded'], [200, 'ultra-expanded']];
 /** From the top of the letters to their foot. The box of a line can be half as high again. */
 function letters(el, s, r, text) {
   pen.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+  pen.fontStretch = STRETCH.reduce((a, b) => Math.abs(b[0] - parseFloat(s.fontStretch)) < Math.abs(a[0] - parseFloat(s.fontStretch)) ? b : a)[1];
+  pen.letterSpacing = s.letterSpacing === 'normal' ? '0px' : s.letterSpacing;
   const m = pen.measureText(s.textTransform === 'uppercase' ? text.toUpperCase() : text), base = r.y + (r.h - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;
   return { y: base - m.actualBoundingBoxAscent, h: m.actualBoundingBoxAscent + m.actualBoundingBoxDescent };
 }
@@ -87,6 +91,8 @@ function words(from = cell) {
     if (!text || !seen(el)) continue;
     const s = getComputedStyle(el), r = box(el), pad = side => parseFloat(s[`padding${side}`]) + parseFloat(s[`border${side}Width`]);
     pen.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+  pen.fontStretch = STRETCH.reduce((a, b) => Math.abs(b[0] - parseFloat(s.fontStretch)) < Math.abs(a[0] - parseFloat(s.fontStretch)) ? b : a)[1];
+  pen.letterSpacing = s.letterSpacing === 'normal' ? '0px' : s.letterSpacing;
     const room = r.w - pad('Left') - pad('Right'), wide = Math.min(room, pen.measureText(text).width), free = room - wide;
     const at = { center: free / 2, right: free, end: free }[s.textAlign] ?? 0, high = parseFloat(s.fontSize) * 1.2, mid = r.y + pad('Top') + (r.h - pad('Top') - pad('Bottom')) / 2;
     add(el, [{ x: r.x + pad('Left') + at, y: mid - high / 2, w: wide, h: high }], text);
