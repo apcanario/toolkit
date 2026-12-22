@@ -124,7 +124,7 @@ def word_findings(page: Path, names: list[str]) -> dict[str, list[str]]:
     for f in found:
         w = f["widths"]
         say = f"leaves it by {-f['px']:g} px" if f["px"] < 0 else f"has {f['px']:g} px, not {need}"
-        out[f["look"]].append(f"{f['part']} words: {f['control']}: \"{f['word']}\" {say} ({f['side']}), at {w[0]}{f' to {w[-1]}' if len(w) > 1 else ''} px")
+        out[f["look"]].append(f"{f['part']} words: {f['control']}: \"{f['word']}\" {say} ({f['side']}), at {', '.join(map(str, w)) if len(w) < 5 else f'{len(w)} widths from {w[0]} to {w[-1]}'} px")
     return out
 
 

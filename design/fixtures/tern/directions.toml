@@ -19,6 +19,6 @@ never = ["A round corner that is not cut into the paper.", "A blurred shadow.", 
 [C]
 name = "Wheelhouse"
 idea = "The instruments of the bridge: enamel dials in brass rings, with a needle on what is chosen."
-roles = []
-rules = []
-never = []
+roles = ["needle: where one is, one on each instrument", "lamp: what is on, or pressed", "brass: the ring of each instrument, never words"]
+rules = ["Each part is a dial, or has one.", "Chosen is a filled sector with the needle or a lamp on it.", "Lines are arcs."]
+never = ["A table of flat boxes.", "A second red thing beside the needle.", "A line of words in brass."]

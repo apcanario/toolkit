@@ -47,7 +47,7 @@ name = "Split-flap"
 line = "The departures board of the harbour."
 ```
 - Take the elements from `<toolkit>/ui/lib/parts/button.html`: each `data-el` there is one time in your markup, in the same order and number, with your classes on it and no words. All else in the markup is drawing.
-- A tile is a drawing that fills its place, from 158 by 174 px to 595 by 280 px, not a control on a ground. Write its sizes in `cqw` and `cqh`.
+- A tile is a drawing that fills its place, from 158 by 174 px to 595 by 280 px, not a control on a ground. Make its outermost element a container (`container-type: size`) and write the sizes in it in `cqw` and `cqh`. A `cqw` or an `@container` rule on the container itself does not see that container: put it on a child.
 - `components.css` begins with a comment of three lines: what the look is made of, what a press does, what chosen is.
 - A drawing in the CSS (`url("data:image/svg+xml,…")`): write its address as `http:%2F%2Fwww.w3.org/2000/svg`, or the check takes it for a request. A mask is easier: its colour does not count, and the element under it has the token.
 - While you draw: `node <toolkit>/ui/front-check.mjs design/directions/A --part button` (some seconds). Repair until it says 0 faults. Then the next part: choice, switch, slider, tabs, sheet, disclosure, pager, field, card, row, toast.
