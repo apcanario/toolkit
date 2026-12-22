@@ -19,3 +19,12 @@ next = "docs/NEXT.md"
 [budget]
 full_minutes = 10
 code_lines = 0
+
+# The release path (toolkit release/README.md). A repo with no release: enabled = false.
+[release]
+enabled = true
+versions = ["package.json"{% if 'android' in targets %}, "android/app/build.gradle"{% endif %}]
+android = "{% if 'android' in targets %}android{% endif %}"
+build = "npm run {% if 'android' in targets %}sync{% else %}build{% endif %}"
+upload = false            # true: fastlane sends the bundle to Play (needs the secret PLAY_SERVICE_ACCOUNT_JSON)
+track = "internal"

@@ -12,6 +12,7 @@ import argparse
 import datetime
 import difflib
 import hashlib
+import importlib.util
 import json
 import pathlib
 import re
@@ -26,7 +27,7 @@ sys.path.insert(0, str(TOOLKIT / "gate"))
 from gate import glob_re  # noqa: E402  the same globs as the gate
 
 ROOT_FILES = ("AGENTS.md", "CLAUDE.md", ".copier-answers.yml")
-FOLDERS = (".agent/", ".agents/", ".claude/", ".github/", "scripts/guard/", "backlog/")
+FOLDERS = (".agent/", ".agents/", ".claude/", ".github/", "scripts/guard/", "scripts/release/", "backlog/")
 HEAD = "## How work runs here"
 GATE_WARN, GATE_FAIL = 600, 1200
 COPIER = "9.19.1"
@@ -38,7 +39,7 @@ DEPLOYS = re.compile(r"deploy-pages|gh release create|action-gh-release|upload-g
 FIELDS = {"type": str, "skills": list, "commands.check": str, "commands.gate": str, "commands.full": str,
           "paths.spec": str, "paths.backlog": str, "paths.changelog": str, "paths.next": str,
           "budget.full_minutes": int, "budget.code_lines": int}
-WORST = ("guard", "template", "deploy", "time", "router", "claude", "profile", "skills", "hook")
+WORST = ("guard", "template", "release", "deploy", "time", "router", "claude", "profile", "skills", "hook")
 
 
 class NotChecked(Exception):
@@ -187,6 +188,34 @@ def template(files, toolkit):
     if got.returncode != 1:
         raise NotChecked(f"template: the toolkit at {toolkit} does not have commit {have} (clone it with its full history)")
     return [("template", "template", f"template {have} is behind the toolkit's commit", "template")]
+
+
+def release(files, toolkit):
+    """The release files against toolkit release/. Return (findings, words when the profile says there is none)."""
+    sys.path.insert(0, str(toolkit / "release"))
+    from release import FILES
+    from_guard = load_guard(toolkit)
+    data = profile_of(files) or {}
+    cfg = data.get("release", {})
+    if not cfg.get("enabled", data.get("type") != "data"):
+        why = "[release].enabled = false" if "enabled" in cfg else 'type = "data"'
+        return [], f"no release. On purpose: {why} in .agent/profile.toml"
+    # a repo that has neither the template nor one of the files has not taken the path yet
+    if ".copier-answers.yml" not in files and not any(n in files for n in FILES):
+        return [], "release: not yet adopted (release/README.md)"
+    bad = {"missing": [n for n in FILES if n not in files],
+           "changed": [n for n, src in FILES.items() if n in files
+                       and from_guard.digest(files[n]) != from_guard.digest((toolkit / "release" / src).read_bytes())]}
+    return [("release", "release", f"release files {word}: {', '.join(n.rsplit('/', 1)[1] for n in names)}", "release")
+            for word, names in bad.items() if names], ""
+
+
+def load_guard(toolkit):
+    """guard.py, for its hash: the commit of a pinned action does not count, Dependabot moves it."""
+    spec = importlib.util.spec_from_file_location("guard", toolkit / "guard" / "files" / "scripts" / "guard" / "guard.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def profile_of(files):
@@ -433,6 +462,15 @@ def check_repo(entry, cfg, folder=None, api=gh, toolkit=TOOLKIT):
         elif not entry.get("only"):
             row["notes"].append(f"template: not yet adopted ({cfg['guard_waits']})")
     checks.append(lambda: deploy(files))
+
+    def released():
+        found, words = release(files, toolkit)
+        if words:
+            (row["purpose"] if "On purpose" in words else row["notes"]).append(words)
+        return found
+
+    if not waits:
+        checks.append(released)
     found = []
     for check in checks:
         try:
@@ -463,6 +501,9 @@ def repairs(row, cfg):
             line = f"`python3 ../toolkit/guard/install.py ../{name}` (an agent needs Pedro's yes: deny rules)"
         elif repair == "template":
             line = f"`cd ../{name} && uvx --from copier=={COPIER} copier update --trust --defaults --vcs-ref main` (on a branch)"
+        elif repair == "release":
+            line = (f"`cd ../{name} && uvx --from copier=={COPIER} copier update --trust --defaults --vcs-ref main` "
+                    "(on a branch, label `guard-change`)")
         elif repair == "skills":
             line = f"`python3 {cfg['skills_name']} sync ../{name}`"
         elif repair.startswith("prune:"):

@@ -7,7 +7,7 @@
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "build": "node tools/build.mjs",
-    "page": "npm run build && playwright test",
+    "page": "npm run build && playwright test{% if 'web' in targets %} && node scripts/release/pwa.mjs dist{% endif %}",
     "shot": "npm run build && node tools/shot.mjs",
     "check": "npm test && npm run page",
     "icons": "node tools/icons.mjs",

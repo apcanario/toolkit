@@ -1,7 +1,7 @@
 # Gate config. Format: toolkit gate/README.md. Add your own globs; an update keeps them.
 [gate]
 docs = ["**/*.md", "docs/**", "portfolio/**", "backlog/**", "marketing/**", "fastlane/**", "design/**", ".agent/**", ".agents/**", ".claude/**", "scripts/guard/**", ".copier-answers.yml", ".gitignore", "media.toml", "LICENSE"]
-force = ["www/**", "tests/**", "tools/**", "package.json", "package-lock.json", "playwright.config.mjs", "capacitor.config.json", "android/**", ".github/**"]
+force = ["www/**", "tests/**", "tools/**", "package.json", "package-lock.json", "playwright.config.mjs", "scripts/release/**", "capacitor.config.json", "android/**", ".github/**"]
 source = []
 shared = []
 
@@ -10,10 +10,14 @@ full = "npm test"
 slow = []
 
 [smoke]
-command = "npm run page"
+command = "python3 scripts/release/release.py part"
 parts_env = "GATE_PART"
-parts = ["page"]
+parts = ["page", "release"]
 timeout_minutes = 10
+
+# A change of the store listing starts the Play length checks (toolkit release/README.md).
+[smoke.map]
+"fastlane/**" = ["release"]
 
 [seed]
 small = {}

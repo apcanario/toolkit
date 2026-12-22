@@ -72,10 +72,12 @@ jobs:
           echo "$RUNNER_TEMP/guard-bin" >> "$GITHUB_PATH"
 
       - name: Run folder unit tests
+        env:
+          GH_TOKEN: ${{ github.token }} # zizmor reads the tags of the actions
         run: |
           set -euo pipefail
           pip install copier==9.19.1
-          for dir in gate narrative media tokens lean workflows board guard ui design drift template; do
+          for dir in gate narrative media tokens lean workflows board guard ui design drift release template; do
             ran=0
             if find "$dir" -maxdepth 4 -type f -name '*_test.py' | grep -q .; then
               python3 -m unittest discover -s "$dir" -p '*_test.py'

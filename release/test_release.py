@@ -1,0 +1,370 @@
+"""release.py: the five changelog forms, the pull request, and one planted fault for each check."""
+import contextlib
+import importlib.util
+import io
+import json
+import os
+import pathlib
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import unittest
+import zlib
+
+HERE = pathlib.Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location("release", HERE / "release.py")
+release = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(release)
+
+FORMS = sorted((HERE / "fixtures").glob("*.md"))
+NEWS = "\n### Added\n- You can export the day as **text**.\n- Project template updated to abc1234.\n"
+GRADLE = 'android {\n    defaultConfig {\n        applicationId "com.example.demo"\n        versionCode 3\n        versionName "0.1.0"\n    }\n}\n'
+COMPUTED = GRADLE.replace("versionCode 3", "versionCode runNumber").replace('versionName "0.1.0"', "versionName buildName")
+
+
+def png(path, width, height, pixel):
+    """A small RGB PNG; pixel(x, y) gives the colour."""
+    raw = b"".join(b"\0" + b"".join(bytes(pixel(x, y)) for x in range(width)) for y in range(height))
+
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+    path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
+                     + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
+
+
+class Repo(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = pathlib.Path(tmp.name)
+        self.put("package.json", '{\n  "name": "demo",\n  "version": "0.1.0",\n  "scripts": {"build": "x"}\n}\n')
+        self.put("docs/CHANGELOG.md", "# Changelog\n\n## [Unreleased]\n" + NEWS)
+        self.put("docs/NEXT.md", "# Next\n\nOld line.\n")
+
+    def put(self, name, text):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+    def read(self, name):
+        return (self.root / name).read_text(encoding="utf-8")
+
+    def run_it(self, *args, code=0):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            got = release.main(["--repo", str(self.root), *args])
+        self.assertEqual(got, code, out.getvalue() + err.getvalue())
+        return out.getvalue() + err.getvalue()
+
+    def cfg(self):
+        return release.settings(self.root)
+
+
+class Forms(Repo):
+    def test_there_are_five_forms(self):
+        self.assertEqual(len(FORMS), 5)
+
+    def test_each_form_converts_once_and_keeps_its_history(self):
+        for f in FORMS:
+            with self.subTest(f.name):
+                old = f.read_text(encoding="utf-8")
+                new = release.convert(old)
+                self.assertEqual(release.convert(new), new)
+                self.assertEqual([l for l in new.splitlines() if l and l != release.HEAD],
+                                 [l for l in old.splitlines() if l])
+                self.assertEqual(release.section(new), "")
+
+    def test_each_form_without_the_head_fails_and_says_how(self):
+        for f in FORMS:
+            with self.subTest(f.name):
+                self.put("docs/CHANGELOG.md", f.read_text(encoding="utf-8"))
+                self.assertIn("run `release.py convert`", self.run_it("notes", code=1))
+
+    def test_each_form_releases_after_convert(self):
+        for f in FORMS:
+            with self.subTest(f.name):
+                self.put("docs/CHANGELOG.md", f.read_text(encoding="utf-8"))
+                self.run_it("convert")
+                self.assertIn("is empty", self.run_it("notes", code=1))
+                self.put("docs/CHANGELOG.md", self.read("docs/CHANGELOG.md").replace(release.HEAD, release.HEAD + "\n- New thing.", 1))
+                out, body = release.changes(self.root, self.cfg(), "0.2.0", "2026-12-22")
+                self.assertEqual(body, "- New thing.")
+                log = out["docs/CHANGELOG.md"]
+                self.assertEqual(release.section(log), "")
+                self.assertEqual(release.section(log, "0.2.0"), "- New thing.")  # it ends before the history
+
+
+class Notes(Repo):
+    def test_no_fact_and_no_word_is_cut(self):
+        facts = [f"- Fact {i} " + "word " * 30 + "end." for i in range(6)]
+        got = release.play_text("\n".join(facts))
+        self.assertLessEqual(len(got), 500)
+        self.assertTrue(all(line in facts for line in got.splitlines()), got)
+        self.assertEqual(len(got.splitlines()), 3)
+
+    def test_a_long_fact_is_left_out_and_a_short_one_after_it_stays(self):
+        self.assertEqual(release.play_text("- Short.\n- " + "x " * 300 + "\n- Also short."), "- Short.\n- Also short.")
+
+    def test_a_first_fact_that_is_too_long_gives_whole_sentences(self):
+        self.assertEqual(release.play_text("- One. " + "two " * 200 + "."), "- One.")
+        with self.assertRaises(release.Stop):
+            release.play_text("- " + "two " * 200)
+
+    def test_wrapped_bullets_are_one_fact_and_markdown_goes(self):
+        self.assertEqual(release.play_text("### Added\n- A [link](http://x) and\n  `code`."), "- A link and code.")
+
+    def test_an_unreleased_with_only_the_template_line_is_empty(self):
+        self.put("docs/CHANGELOG.md", "## [Unreleased]\n\n### Changed\n- Project template updated to abc.\n")
+        self.assertIn("is empty", self.run_it("notes", code=1))
+
+
+class Open(Repo):
+    def test_versions_dates_play_notes_and_the_hand_off_line(self):
+        self.put("android/app/build.gradle", GRADLE)
+        self.put("package-lock.json", '{\n  "version": "0.1.0",\n  "packages": {"": {"version": "0.1.0"}, "node_modules/a": {"version": "0.1.0"}}\n}\n')
+        out, _ = release.changes(self.root, self.cfg(), "0.2.0", "2026-12-22")
+        self.assertEqual(json.loads(out["package.json"])["version"], "0.2.0")
+        lock = json.loads(out["package-lock.json"])
+        self.assertEqual((lock["version"], lock["packages"][""]["version"], lock["packages"]["node_modules/a"]["version"]),
+                         ("0.2.0", "0.2.0", "0.1.0"))
+        self.assertIn("versionCode 4\n", out["android/app/build.gradle"])
+        self.assertIn('versionName "0.2.0"', out["android/app/build.gradle"])
+        self.assertEqual(out["fastlane/metadata/android/en-US/changelogs/4.txt"], "- You can export the day as text.\n")
+        self.assertIn("## [Unreleased]\n\n## [0.2.0] - 2026-12-22\n", out["docs/CHANGELOG.md"])
+        self.assertNotIn("Project template", out["fastlane/metadata/android/en-US/changelogs/4.txt"])
+        self.assertIn("Release 0.2.0", out["docs/NEXT.md"])
+
+    def test_a_computed_version_code_comes_from_the_version(self):
+        self.put("android/app/build.gradle", COMPUTED)
+        out, _ = release.changes(self.root, self.cfg(), "1.2.3", "2026-12-22")
+        self.assertNotIn("android/app/build.gradle", out)
+        self.assertIn("fastlane/metadata/android/en-US/changelogs/1002003.txt", out)
+
+    def test_a_board_needs_no_hand_off_line(self):
+        (self.root / "backlog").mkdir()
+        out, _ = release.changes(self.root, self.cfg(), "0.2.0", "2026-12-22")
+        self.assertNotIn("docs/NEXT.md", out)
+
+    def test_bump_and_the_current_version(self):
+        self.assertEqual([release.bump("1.2.3", k) for k in ("patch", "minor", "major")], ["1.2.4", "1.3.0", "2.0.0"])
+        (self.root / "package.json").unlink()
+        self.put("docs/CHANGELOG.md", (HERE / "fixtures" / "versioned.md").read_text(encoding="utf-8"))
+        self.assertEqual(release.current(self.root, self.cfg()), "0.28.0")
+
+    def test_a_dry_run_prints_each_call_and_changes_nothing(self):
+        before = {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
+        out = self.run_it("open", "--bump", "minor", "--dry-run")
+        self.assertEqual({p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}, before)
+        for words in ("would run: git switch -c release/v0.2.0", "would write: package.json",
+                      "would run: git push -u origin release/v0.2.0", "would run: gh api repos/{owner}/{repo}/pulls"):
+            self.assertIn(words, out)
+
+    def test_no_release_and_no_news_stop_it(self):
+        self.put(".agent/profile.toml", 'type = "data"\n')
+        self.assertIn("no release", self.run_it("open", "--bump", "patch", "--dry-run", code=1))
+        self.put(".agent/profile.toml", 'type = "code"\n')
+        self.put("docs/CHANGELOG.md", "## [Unreleased]\n")
+        self.assertIn("is empty", self.run_it("open", "--bump", "patch", "--dry-run", code=1))
+
+    def test_a_real_run_makes_one_branch_and_one_pull_request(self):
+        calls = self.root.parent / f"{self.root.name}-calls"
+        calls.mkdir()
+        self.addCleanup(shutil.rmtree, calls)
+        fake = calls / "gh"
+        fake.write_text(f'#!/bin/sh\necho "$@" >> "{calls}/args"\ncat >> "{calls}/body"\necho https://example.invalid/pull/1\n')
+        fake.chmod(0o755)
+        origin = calls / "origin.git"
+        env = {"GIT_AUTHOR_NAME": "Test", "GIT_AUTHOR_EMAIL": "t@example.invalid", "GIT_COMMITTER_NAME": "Test",
+               "GIT_COMMITTER_EMAIL": "t@example.invalid", "PATH": f"{calls}{os.pathsep}{os.environ['PATH']}"}
+        old = dict(os.environ)
+        os.environ.update(env)
+        self.addCleanup(lambda: (os.environ.clear(), os.environ.update(old)))
+        git = lambda *a: subprocess.run(["git", "-C", str(self.root), *a], check=True, capture_output=True, text=True).stdout
+        subprocess.run(["git", "init", "-q", "--bare", str(origin)], check=True)
+        git("init", "-q", "-b", "main"); git("add", "-A"); git("commit", "-qm", "first")
+        git("remote", "add", "origin", str(origin)); git("push", "-q", "origin", "main")
+        self.run_it("open", "--version", "0.2.0", "--date", "2026-12-22")
+        self.assertEqual(git("branch", "--show-current").strip(), "release/v0.2.0")
+        self.assertIn("release/v0.2.0", git("ls-remote", "origin"))
+        self.assertIn("repos/{owner}/{repo}/pulls --method POST", (calls / "args").read_text())
+        self.assertEqual(json.loads((calls / "body").read_text())["head"], "release/v0.2.0")
+        self.assertEqual(git("log", "--oneline", "origin/main").count("\n"), 1)  # main is not touched
+
+
+class Listing(Repo):
+    BASE = "fastlane/metadata/android/en-US/"
+
+    def test_each_length_limit(self):
+        for name, limit in [*release.LIMITS.items(), ("changelogs/4.txt", release.NOTES_LIMIT)]:
+            with self.subTest(name):
+                self.put(self.BASE + name, "x" * limit + "\n")
+                self.assertEqual(release.listing(self.root), [])
+                self.put(self.BASE + name, "x" * (limit + 1))
+                self.assertIn(f"{limit + 1} characters, Play takes {limit}", release.listing(self.root)[0])
+                (self.root / self.BASE / name).unlink()
+
+    def test_a_wrong_icon_size(self):
+        (self.root / self.BASE / "images").mkdir(parents=True)
+        png(self.root / self.BASE / "images" / "icon.png", 512, 500, lambda x, y: (0, 0, 0))
+        self.assertIn("512x500, Play takes 512x512", release.listing(self.root)[0])
+
+    def test_an_empty_text_stops_only_a_repo_that_uploads(self):
+        self.put(self.BASE + "title.txt", "")
+        self.assertEqual(release.listing(self.root), [])
+        self.assertEqual(len(release.listing(self.root, full=True)), 3)
+
+    def test_the_gate_part_fails_on_a_planted_title_and_on_a_missing_head(self):
+        self.run_it("listing")
+        self.put(self.BASE + "title.txt", "x" * 31)
+        self.assertIn("31 characters", self.run_it("part", code=1))
+        self.put(self.BASE + "title.txt", "x")
+        self.put("docs/CHANGELOG.md", "# Changelog\n")
+        self.assertIn("no [Unreleased]", self.run_it("part", code=1))
+
+
+class Plan(Repo):
+    def test_a_capacitor_app(self):
+        self.put("package.json", '{"version": "0.1.0", "devDependencies": {"@capacitor/cli": "8"}}')
+        self.put("android/app/build.gradle", GRADLE)
+        got = release.plan(self.root, self.cfg())
+        self.assertEqual((got["code"], got["app_id"], got["build"], got["upload"]),
+                         ("3", "com.example.demo", "npx cap sync android", "false"))
+
+    def test_a_web_app(self):
+        got = release.plan(self.root, self.cfg())
+        self.assertEqual((got["release"], got["android"], got["code"], got["build"]), ("true", "", "", "npm run build"))
+
+
+class Screen(Repo):
+    def test_one_colour_is_blank_and_a_page_is_not(self):
+        png(self.root / "blank.png", 60, 120, lambda x, y: (241, 233, 218) if y >= 10 else (x * 4, y, 0))
+        png(self.root / "page.png", 60, 120, lambda x, y: (0, 0, 0) if y % 20 < 3 and x < 40 else (241, 233, 218))
+        self.assertIn("100.0%", self.run_it("screen", str(self.root / "blank.png"), code=1))
+        self.run_it("screen", str(self.root / "page.png"))
+
+
+@unittest.skipUnless(shutil.which("sh") and os.name == "posix", "a POSIX shell")
+class Smoke(Repo):
+    """smoke.sh against a fake adb: what the emulator would say."""
+
+    def smoke(self, pid="42", log="", colour=lambda x, y: (0, 0, 0) if x < 30 else (255, 255, 255), code=0):
+        png(self.root / "screen.png", 60, 120, colour)
+        self.put("logcat", log)
+        self.put("bin/adb", f"""#!/bin/sh
+case "$*" in
+  *resolve-activity*) echo com.example.demo/.MainActivity ;;
+  *pidof*) [ -n "{pid}" ] && echo {pid} ;;
+  "logcat -d") cat "{self.root}/logcat" ;;
+  *screencap*) cat "{self.root}/screen.png" ;;
+esac
+""")
+        (self.root / "bin" / "adb").chmod(0o755)
+        got = subprocess.run(["sh", str(HERE / "smoke.sh"), "app.apk", "com.example.demo"], capture_output=True, text=True,
+                             env={**os.environ, "PATH": f"{self.root}/bin{os.pathsep}{os.environ['PATH']}",
+                                  "SMOKE_WAIT": "0", "OUT": str(self.root / "out")})
+        self.assertEqual(got.returncode, code, got.stdout + got.stderr)
+        return got.stdout
+
+    def test_a_good_start(self):
+        self.assertIn("smoke: OK", self.smoke())
+
+    def test_a_crash(self):
+        self.assertIn("crashed", self.smoke(log="E AndroidRuntime: FATAL EXCEPTION: main\nE AndroidRuntime: Process: com.example.demo, PID: 1\n", code=1))
+
+    def test_no_process(self):
+        self.assertIn("does not run", self.smoke(pid="", code=1))
+
+    def test_a_blank_page(self):
+        self.assertIn("is blank", self.smoke(colour=lambda x, y: (255, 255, 255), code=1))
+
+    def test_a_script_error_in_the_page(self):
+        self.assertIn("page has an error", self.smoke(log="E Capacitor/Console: File: x - Msg: Uncaught ReferenceError\n", code=1))
+
+
+class Workflow(unittest.TestCase):
+    """The workflow against the rules of guard/: pinned actions, least permissions, actionlint, zizmor."""
+    TEXT = (HERE / "release.yml").read_text(encoding="utf-8")
+
+    def test_actions_are_pinned_and_only_the_publish_job_writes(self):
+        for line in re.findall(r"uses:\s*(\S+)", self.TEXT):
+            self.assertRegex(line, r"@[0-9a-f]{40}$")
+        self.assertEqual(self.TEXT.count(": write"), 1)
+        self.assertNotIn("git push", self.TEXT)
+
+    def test_no_job_has_the_name_of_a_required_check(self):
+        sys.path.insert(0, str(HERE.parent / "guard" / "files" / "scripts" / "guard"))
+        from guard import job_names
+        self.assertEqual(set(job_names(self.TEXT)) & {"gate", "guard"}, set())
+
+    def lint(self, *argv):
+        with tempfile.TemporaryDirectory() as tmp:
+            flow = pathlib.Path(tmp) / ".github" / "workflows" / "release.yml"
+            flow.parent.mkdir(parents=True)
+            flow.write_text(self.TEXT, encoding="utf-8")
+            got = subprocess.run([*argv, str(flow)], cwd=tmp, capture_output=True, text=True)
+            self.assertEqual(got.returncode, 0, got.stdout + got.stderr)
+
+    @unittest.skipUnless(shutil.which("actionlint"), "actionlint is not installed")
+    def test_actionlint(self):
+        self.lint("actionlint", "-pyflakes=")
+
+    @unittest.skipUnless(shutil.which("zizmor"), "zizmor is not installed")
+    def test_zizmor(self):
+        self.lint("zizmor", "--no-progress", "--min-severity=medium", *([] if os.environ.get("GITHUB_ACTIONS") else ["--offline"]))
+
+
+@unittest.skipUnless((HERE.parent / "node_modules" / "@playwright" / "test").is_dir(), "npm ci first")
+class Pwa(Repo):
+    """pwa.mjs on a copy of the first page of the template, then one planted fault each time."""
+
+    def site(self):
+        www = self.root / "site"
+        shutil.copytree(HERE.parent / "template" / "files" / "www", www, dirs_exist_ok=True)
+        (www / "index.html").write_text('<!doctype html><title>Demo</title><link rel="manifest" href="manifest.webmanifest">'
+                                        '<script type="module" src="app.js"></script><h1>Demo</h1>')
+        (www / "index.html.jinja").unlink()
+        manifest = json.loads((www / "manifest.webmanifest.jinja").read_text(encoding="utf-8")
+                              .replace("{{ title | tojson }}", '"Demo"').replace("{{ description | tojson }}", '""'))
+        (www / "manifest.webmanifest.jinja").unlink()
+        (www / "manifest.webmanifest").write_text(json.dumps(manifest))
+        shell = (HERE.parent / "template" / "files" / "tools" / "sw.js").read_text(encoding="utf-8")
+        files = ["./", "./index.html", "./app.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"]
+        (www / "sw.js").write_text(shell.replace("__VERSION__", "t").replace("__FILES__", json.dumps(files)))
+        return www, manifest
+
+    def check(self, www, code):
+        got = subprocess.run(["node", str(HERE / "pwa.mjs"), str(www)], cwd=HERE.parent, capture_output=True, text=True, timeout=60)
+        self.assertEqual(got.returncode, code, got.stdout + got.stderr)
+        return got.stdout
+
+    def test_the_first_page_passes(self):
+        self.assertIn("pwa: OK", self.check(self.site()[0], 0))
+
+    def test_planted_faults(self):
+        def icon(www, m):
+            png(www / "icon-512.png", 100, 100, lambda x, y: (0, 0, 0))
+
+        def display(www, m):
+            (www / "manifest.webmanifest").write_text(json.dumps({**m, "display": "browser"}))
+
+        def offline(www, m):
+            (www / "sw.js").write_text("self.addEventListener('install', () => self.skipWaiting());\n"
+                                       "self.addEventListener('activate', e => e.waitUntil(clients.claim()));\n")
+
+        def no_worker(www, m):
+            (www / "app.js").write_text("")
+
+        for plant, words in ((icon, "is 100x100"), (display, "display is not"), (offline, "offline, the page does not"),
+                             (no_worker, "no service worker")):
+            with self.subTest(plant.__name__):
+                www, manifest = self.site()
+                plant(www, manifest)
+                self.assertIn(words, self.check(www, 1))
+                shutil.rmtree(www)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -15,6 +15,7 @@ _skip_if_exists:
   - capacitor.config.json
   - www/**
   - tests/**
+  - fastlane/**
 
 # An old repo (adopt: true) gets only what cannot touch its app; drift/ repairs the rest (template/README.md).
 _exclude:
@@ -31,6 +32,7 @@ _exclude:
   - "{% if _copier_operation == 'update' %}/capacitor.config.json{% endif %}"
   - "{% if _copier_operation == 'update' %}/www{% endif %}"
   - "{% if _copier_operation == 'update' %}/tests{% endif %}"
+  - "{% if _copier_operation == 'update' %}/fastlane{% endif %}"
   - "{% if adopt %}/AGENTS.md{% endif %}"
   - "{% if adopt %}/CLAUDE.md{% endif %}"
   - "{% if adopt %}/README.md{% endif %}"
@@ -42,6 +44,7 @@ _exclude:
   - "{% if adopt %}/docs/CHANGELOG.md{% endif %}"
   - "{% if adopt %}/docs/NEXT.md{% endif %}"
   - "{% if adopt %}/design/look.toml{% endif %}"
+  - "{% if adopt %}/fastlane{% endif %}"
   - "{% if adopt %}/portfolio/case.toml{% endif %}"
   - "{% if adopt %}/media.toml{% endif %}"
   - "{% if adopt %}/package.json{% endif %}"
