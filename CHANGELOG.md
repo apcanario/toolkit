@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22 — v0.13.0 (Step P5, fixes from the board review)
+- Changed commands: `check` writes nothing (new `reset-claims`), and fails on more cases, among them a stale `docs/BACKLOG.md`; its exit codes are the same. `next` prints the six action lines; new `next --agent`. `done` refuses an inbox or blocked item and writes `closed`. `add` refuses size `L` and a closed state. `view` refuses a hand-written file (`--force`) and lists done newest first. `sweep` checks first, keeps one marked section per board in `WAITING.md`, replaces only the first `next.md` row of a board, and writes nothing with no board.
+- An `inbox` item with `needs_pedro` is shown; no action line is dropped; a UTF-8 BOM, CRLF and a cp1252 console work.
+- `board/test_board.py`: 45 tests.
+
 ## 2026-12-22 — v0.11.0 (Step C3 repair, contrast)
 - `verify/rules/contrast.ts`: HTML text that axe leaves "incomplete" (a pseudo-element, a ground smaller than the line, lines over different elements) is now computed by the pack: the text colour over everything painted under points of the text, with alpha and opacity, against axe's own threshold (3:1 for large text, else 4.5:1). Before, such text was only listed and the run passed at any contrast.
 - Still not measured, with the reason: an image, a gradient, a filter or a covering pseudo-element behind the text; a text shadow axe cannot read; text in a frame or shadow tree; SVG text.

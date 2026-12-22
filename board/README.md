@@ -22,7 +22,7 @@ due: 2027-03-01 read the kill criterion, heading 8 of docs/idea.md
 # Share card
 The row text.
 ```
-- One `key: value` per line. An unknown key is a failure. `due` is optional.
+- One `key: value` per line. An unknown or repeated key is a failure. `id` is the file name without `.md`. `due` and `closed` (set by `done`) are optional.
 - `size`: `S` or `M`. An `L` is split. An `inbox` item needs no size and no `done_when`.
 - `state`: `inbox`, `ready`, `doing`, `waiting`, `done`, `dropped`.
 - `needs_pedro`: empty, or the exact question. If it is filled, the body has the full actions:
@@ -35,19 +35,22 @@ Paste: nothing
 You see: the word Merged
 Minutes: 2
 ```
-A long paste goes in a code block under `Paste:`.
+Each label takes its own line and the lines after it, until the next label. Nothing stands between the heading and `Device:`. A long paste goes in a code block under `Paste:`. An item with `due` needs the same block.
 
 ## Commands (run from the repo root, or add `--repo <path>`)
 | Command | What it does |
 |---|---|
-| `board.py next` | Prints one item. Order: a `due` date that has come, then `needs_pedro`, then the one that unblocks the most, then the smallest, then the oldest |
-| `board.py add "<title>" --size S --done-when "<line>"` | Writes one new file. Without size and `done_when` the item is `inbox` |
-| `board.py claim <id>` / `done <id>` | `claim` refuses a blocked item and a second `doing` item that needs Pedro. `<id>` can be the number |
-| `board.py check` | Fails on: no `done_when`, size `L`, two `doing` items that need Pedro, a claim older than 24 hours (the item goes back to `ready`), `needs_pedro` without full actions, a bad field, a double id, an unknown blocker |
-| `board.py view` | Writes `docs/BACKLOG.md` with a `GENERATED` line on top |
-| `board.py sweep --vault <vault> <repo>...` | Writes `system/next.md` and `WAITING.md` in the vault |
+| `board.py next` | Pedro's view: one item, with its six lines if it needs him. Order: a `due` date that has come, then `needs_pedro`, then the one that unblocks the most, then the smallest, then the oldest |
+| `board.py next --agent` | The same order, without the items that wait for Pedro. An agent uses this one |
+| `board.py add "<title>" --size S --done-when "<line>"` | Writes one new file. Without size and `done_when` the item is `inbox`. Refuses size `L` and a closed state |
+| `board.py claim <id>` / `done <id>` | `claim` refuses a blocked item and a second `doing` item that needs Pedro. `done` refuses an inbox or blocked item. `<id>` can be the number |
+| `board.py check` | Writes nothing. Exit 1 on: a bad or repeated field, an id that is not the file name, no `done_when`, size `L`, an unknown or cyclic blocker, `waiting` with no `needs_pedro` or `due`, missing actions, a claim older than 24 hours or in the future, two `doing` items that need Pedro, merge conflict markers, a file in `backlog/` that is not read, a generated `docs/BACKLOG.md` that differs from the items |
+| `board.py reset-claims` | Sets claims older than 24 hours back to `ready` |
+| `board.py view [--force]` | Writes `docs/BACKLOG.md` (a `GENERATED` line, `backlog/README.md` if present, done newest first). Refuses to replace a hand-written file without `--force` |
+| `board.py sweep --vault <vault> <repo>...` | Writes `system/next.md` and `WAITING.md` in the vault. Runs `check` on each board first and writes nothing on a failure |
 
 ## Rules
 - `add` writes only the item file, so two clones that each add an item merge with no conflict. Two items can then share a number; the id is the full file name.
-- Do not edit `docs/BACKLOG.md`. If it conflicts in a merge, take either side and run `view` again.
-- `sweep` replaces the `system/next.md` row only for a repo that has `backlog/`; the project name in the row must equal the folder name of the repo. Each other line stays as it is.
+- After `add`, `claim`, `done` or an edit, run `view`: `check` fails until you do. If `docs/BACKLOG.md` conflicts in a merge, take either side and run `view`.
+- `WAITING.md` has one marked section per board. A sweep replaces only the sections of the boards that it was given. With no board it writes nothing.
+- `sweep` replaces only the first `system/next.md` row whose project equals the folder name of a repo with `backlog/`, and prints it. Each other line stays.
