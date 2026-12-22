@@ -12,6 +12,8 @@ Two sources in design/: `app.tokens.json` is the app's own file, byte for byte. 
 (`source`) and holds only what the gallery needs beside it: `mode` (what the app's base set is), `add` (a name that the app writes as a literal, or does not have), `change` (a name with another
 value here), `other` (the mode that the app does not have). `add` and `change` say why.
 Of the app only the set of :root is taken: a set of one of its elements holds sizes of a screen, not of a tile.
+An app with no token file: `source.file` is its CSS, and `app.tokens.json` is what tokens/extract.py makes of it. A value that
+the CSS writes as a literal is in `add`, its reason begins with the file, and --app says when it is no longer there.
 """
 import argparse
 import hashlib
@@ -62,7 +64,7 @@ def made(front: Path) -> str:
         base.setdefault("semantic", {})[name] = token(css)
         have[name] = "semantic"
     # @font-face is for the whole page, so a family has the name of the front end
-    for name in ("font", "font-display", "head", "body"):
+    for name in ("font", "font-display", "head", "body", "mono"):
         if name in have:
             families = [f"{front.name}/{base[have[name]][name]['$value'][0]}", *base[have[name]][name]["$value"][1:]]
             base[have[name]][name] = {"$type": "fontFamily", "$value": families, "$extensions": {NS: {"css": ", ".join([f'"{families[0]}"', *families[1:]])}}}
@@ -99,6 +101,22 @@ def commit_of(clone: Path) -> str:
     return subprocess.run(["git", "-C", clone, "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
 
 
+def of_app(clone: Path, file: str) -> bytes:
+    """The app's token file, or the one that extract.py makes of its CSS."""
+    if not file.endswith(".css"):
+        return (clone / file).read_bytes()
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run([sys.executable, FRONTS.parent.parent / "tokens" / "extract.py", clone / file, "--out", tmp], check=True, stdout=subprocess.DEVNULL)
+        return (Path(tmp) / "tokens.json").read_bytes()
+
+
+def gone(own: dict, clone: Path) -> list[str]:
+    """The names of `add` whose literal is no longer in the file of the app that their reason begins with."""
+    # a family has the name of the front end here, and not in the app
+    said = ((name, m[1] if (m := re.match(r'"[^"/]+/([^"]+)"', css)) else css, why.split(": ")[0]) for name, (css, why) in own.get("add", {}).items())
+    return [f"--{name}: {css} is not in {file} now" for name, css, file in said if (clone / file).is_file() and css.lower() not in (clone / file).read_text("utf-8").lower()]
+
+
 def stale(front: Path) -> str:
     """Why the token file of a front end is not right, or nothing."""
     design = front / "design"
@@ -120,18 +138,20 @@ def flat(doc: dict) -> dict:
 
 def against(front: Path, clone: Path, take: bool) -> int:
     source, mine = json.loads((front / "design" / "gallery.json").read_text("utf-8")), front / "design" / "app.tokens.json"
-    theirs = clone / source["source"]["file"]
-    if theirs.read_bytes() == mine.read_bytes():
-        print(f"{front.name}: equal to the app")
-        return 0
-    old, new = (flat(json.loads(p.read_text("utf-8"))) for p in (mine, theirs))
+    theirs, left = of_app(clone, source["source"]["file"]), gone(source, clone)
+    for line in left:
+        print(f"{front.name}: {line}")
+    if theirs == mine.read_bytes():
+        print(f"{front.name}: {'the token file is equal, these literals are not' if left else 'equal to the app'}")
+        return int(bool(left))
+    old, new = (flat(json.loads(b)) for b in (mine.read_bytes(), theirs))
     for name in sorted(old.keys() | new.keys()):
         if old.get(name) != new.get(name):
             print(f"{front.name}: {name}: {json.dumps(old.get(name, 'not there'), ensure_ascii=False)} -> {json.dumps(new.get(name, 'not there'), ensure_ascii=False)}")
     if not take:
         print(f"{front.name}: the app has another token file. --take takes it")
         return 1
-    mine.write_bytes(theirs.read_bytes())
+    mine.write_bytes(theirs)
     commit = commit_of(clone)
     source["source"].update(commit=commit, sha256=hashlib.sha256(mine.read_bytes()).hexdigest())
     (front / "design" / "gallery.json").write_text(json.dumps(source, ensure_ascii=False, indent=2) + "\n", "utf-8")

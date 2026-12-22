@@ -1,9 +1,9 @@
 // The board at each width: what a hand and an eye get. `python3 ui/gallery/board_build.py --one-file` first.
 import { createRequire } from 'node:module';
 import { expect, test, type Page } from '@playwright/test';
+import { LOOKS, MODES } from './looks';
 
 const FILE = new URL('../gallery/out/switchboard.html', import.meta.url).href;
-const LOOKS = ['esc', 'ram'], MODES = ['light', 'dark'];
 const PARTS = ['button', 'choice', 'switch', 'slider', 'tabs', 'sheet', 'disclosure', 'pager', 'field', 'card', 'row', 'toast'];
 // [width, height, tiles in the first row, is the whole board on the first screen]
 const SIZES: [number, number, number, boolean][] = [[320, 664, 1, false], [360, 780, 2, false], [390, 844, 2, false], [768, 1024, 3, false], [1024, 768, 4, true], [1280, 800, 4, true], [1440, 900, 4, true], [1920, 1080, 5, true]];
@@ -94,7 +94,7 @@ test('every control shows the focus, and the controls of the page show a hover',
   await page.keyboard.press('End');
   await range.evaluate((e: HTMLInputElement) => { e.value = '70'; e.dispatchEvent(new Event('input', { bubbles: true })); });
   expect((await range.screenshot()).equals(rest)).toBe(false);
-  for (const control of [page.locator('#themes [aria-checked="false"]'), page.locator('#mode')]) {
+  for (const control of [page.locator('#themes [aria-checked="false"]').first(), page.locator('#mode')]) {
     const look = () => control.evaluate(e => { const s = getComputedStyle(e); return s.color + s.boxShadow; }), before = await look();
     await control.hover();
     expect(await look()).not.toBe(before);

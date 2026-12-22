@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-22 — Step S6: rdr and rstr (no version)
+- `ui/fronts/{rdr,rstr}/`: two new looks, all 12 parts in both modes, drawn beside the running apps at 390 px. rdr is a scope: rings, voices that glide, a line that sounds, small words. rstr is plates with no hue, and all colour is in posters. Both pass the front check with 0 faults and no line in a list.
+- `ui/gallery/front_tokens.py`: an app that has no token file. `app.tokens.json` is what `tokens/extract.py` makes of its CSS, each literal is in `gallery.json` with the file that holds it, and `--app` says when it is no longer there.
+- `ui/gallery/board.js`: one copy out of sight for all looks, not one for each.
+- `ui/gallery/page.css`: room for four switches on a phone and at 768 px.
+- `ui/tests/looks.ts`: the board tests take the looks from the folders. The swap test goes to each look seven times, says the times per look, and measures after one round in the cold browser, whose times it logs.
+
 ## 2026-12-22 — After step S5: what a site needs of a look (no version)
 - `ui/fronts/{esc,ram}/design/tokens.css`: the tokens printed as custom properties and committed, so that a site takes them with no Node. `front_tokens.py` writes it, and the board does not build when it is not what `tokens.json` gives.
 - `app.toml` of both looks: `case`, the id of the case study.
