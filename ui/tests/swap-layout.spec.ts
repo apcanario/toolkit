@@ -3,6 +3,8 @@ import { createRequire } from 'node:module';
 import { expect, test, type Page } from '@playwright/test';
 import { LOOKS, MODES } from './looks';
 
+// eight looks in two modes: a test that opens each of them takes up to 30 s on a slow machine
+test.describe.configure({ timeout: 90_000 });
 const FILE = new URL('../gallery/out/switchboard.html', import.meta.url).href;
 const PARTS = ['button', 'choice', 'switch', 'slider', 'tabs', 'sheet', 'disclosure', 'pager', 'field', 'card', 'row', 'toast'];
 // [width, height, tiles in the first row, is the whole board on the first screen]

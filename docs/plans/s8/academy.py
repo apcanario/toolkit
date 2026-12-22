@@ -101,6 +101,10 @@ def play():
     return f'<svg class="relief sign" viewBox="16 8 96 104" aria-hidden="true"><g class="go-on">{nested([tri(o) for o in (-9, -5, 0, 5, 10, 14)], 1)}</g><g class="hold">{nested([bars(o) for o in (-9, -5, 0, 3, 6, 9)], 1)}</g></svg>'
 
 
+def small(name, tone):
+    return relief(name, levels=(-1, 0, 3), size=110, far=.5).replace('class="relief"', f'class="relief {tone}"')
+
+
 CHEV = '<i class="chev"></i>'
 PARTS = {
     "button": f'''<div class="tile acts red">
@@ -124,7 +128,7 @@ PARTS = {
 </div>''',
     "slider": '''<div class="tile teal">
   <div data-el="slider" class="heat">
-    <output data-el="output" class="stat"></output><label data-el="label" class="eye"></label>
+    <label data-el="label" class="eye"></label><output data-el="output" class="stat"></output>
     <i class="matrix"><i></i><i></i><i></i><i></i></i>
     <input data-el="input" class="range">
   </div>
@@ -137,14 +141,13 @@ PARTS = {
 </div>''',
     "sheet": f'''<div class="tile page leaf-of gold">
   {relief("owl", levels=(-2, 0, 2, 4, 6))}
-  <i class="ribbon"><i></i><i></i><i></i><i></i><i></i></i>
-  <i class="bars"><i class="teal"></i><i class="teal"></i><i class="blue"></i><i class="orange"></i><i class="purple"></i></i>
+  <i class="shelf">{small("amphora", "orange")}{small("torch", "red")}{small("winged-sandal", "teal")}{small("scales", "purple")}{small("greek-helmet", "blue")}{small("coins", "gold")}</i>
   <button data-el="opener" class="stepbar"><i class="menu"></i></button>
 </div>
 <dialog data-el="sheet" class="drawer red">
   <div class="top"><h2 data-el="heading" class="brand"></h2><button data-el="close" class="line"></button></div>
   <div data-el="body" class="body"><p data-el="text" class="lede"></p><label data-el="label" class="eye"></label><input data-el="field" class="box"><button data-el="next" class="fill"><i class="arrow"></i></button></div>
-  <i class="foot">{relief("bull")}</i>
+  <i class="foot">{relief("greek-helmet")}</i>
 </dialog>''',
     "disclosure": f'''<div class="tile page bands">
   <details data-el="disclosure" class="fold red"><summary data-el="summary" class="band">{CHEV}</summary><div data-el="body" class="read"></div>{ridge("1.1")}</details>

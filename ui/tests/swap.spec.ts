@@ -2,6 +2,8 @@
 import { expect, test, type Page } from '@playwright/test';
 import { LOOKS, MODES, drawnNew } from './looks';
 
+// eight looks in two modes: a test that opens each of them takes up to 30 s on a slow machine
+test.describe.configure({ timeout: 90_000 });
 const FILE = new URL('../gallery/out/switchboard.html', import.meta.url).href;
 // each look comes up seven times
 const LIMIT = 200, RUNS = 7 * LOOKS.length;
@@ -242,12 +244,11 @@ test('what an app does not have is marked in its cell', async ({ page }) => {
 });
 
 test('the tile of the toast answers when its note opens, in each look', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const look of LOOKS) {
     await page.goto(`${FILE}?theme=${look}`);
     await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
     // all but the button, which has a hover and a focus of its own
-    const paint = () => page.locator('[data-cell="toast"]').evaluate(cell => [...cell.querySelectorAll('*:not([data-el="toast"], [data-el="toast"] *, [data-el="opener"])')].map(el => ['', '::before', '::after'].map(p => { const s = getComputedStyle(el, p || null); return [s.fill, s.stroke, s.backgroundColor, s.borderColor, s.opacity, s.transform, s.left].join(); }).join()).join());
+    const paint = () => page.locator('[data-cell="toast"]').evaluate(cell => [...cell.querySelectorAll('*:not([data-el="toast"], [data-el="toast"] *, [data-el="opener"])')].map(el => ['', '::before', '::after'].map(p => { const s = getComputedStyle(el, p || null); return [s.fill, s.stroke, s.backgroundColor, s.borderColor, s.opacity, s.transform, s.translate, s.rotate, s.scale, s.left].join(); }).join()).join());
     const rest = await paint();
     await page.locator('[data-toasts]').evaluate((el: HTMLElement) => el.click());
     await expect(page.locator('[data-el="note"]')).toBeVisible();

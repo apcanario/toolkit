@@ -80,9 +80,10 @@ def sun(r):
 
 
 def moon(r):
+    """The app's crescent. There it stands half in the sea; here it has risen and is whole, so that a small one is read as a moon."""
     bx, by, br, out = r - round(r * .45), r - round(r * .3), r * .95, ""
-    for dy in range(1, r + 1):
-        half, y, run = round(sqrt(r * r - (dy - .5) ** 2)), r - dy, None
+    for y in range(2 * r):
+        half, run = round(sqrt(max(0, r * r - (y + .5 - r) ** 2))), None
         for x in range(r - half, r + half + 1):
             lit = x < r + half and hypot(x + .5 - bx, y + .5 - by) > br
             if lit:
@@ -96,7 +97,11 @@ def moon(r):
 
 def star_of_day(r):
     """The sun of the light mode and the moon of the dark one stand at the same place."""
-    return svg("sun day", 2 * r, r, ("f-sun", sun(r))) + svg("sun night", 2 * r, r, ("f-sun", moon(r)))
+    return svg("sun day", 2 * r, r, ("f-sun", sun(r))) + risen(round(r * .6))
+
+
+def risen(r):
+    return svg("sun night", 2 * r, 2 * r, ("f-sun", moon(r)))
 
 
 def ball(name, r=5, sign=()):
@@ -193,7 +198,7 @@ PARTS = {
   </div>
 </div>''',
     "tabs": f'''<div class="tile cabinet">
-  <div data-el="panel" class="screen day-1">{SKY}{sprite("gull g1", GULL, "f-ink")}{star_of_day(20)}{SEA}{BOAT}<h3 data-el="title" class="head"></h3><p data-el="text" class="say"></p></div>
+  <div data-el="panel" class="screen day-1">{SKY}{sprite("gull g1", GULL, "f-ink")}{svg("sun day noon", 19, 19, ("f-sun", disc(9, 9, 9)))}{risen(9).replace("night", "night noon")}{SEA}{BOAT}<h3 data-el="title" class="head"></h3><p data-el="text" class="say"></p></div>
   <div data-el="panel" class="screen day-2">{SKY}{CLOUDS}{star_of_day(20)}{SEA}<h3 data-el="title" class="head"></h3><p data-el="text" class="say"></p></div>
   <div data-el="panel" class="screen day-3">{SKY}{STARS}{SEA}{BOAT}{BOAT}{BOAT}<h3 data-el="title" class="head"></h3><p data-el="text" class="say"></p></div>
   <div data-el="tabs" class="keys"><button data-el="tab" class="body key b-1"></button><button data-el="tab" class="body key b-5"></button><button data-el="tab" class="body key b-8"></button></div>
@@ -202,8 +207,7 @@ PARTS = {
   <i class="games">{bricks_card()}{pool_card()}</i>
   <button data-el="opener" class="body coral"></button>
 </div>
-<dialog data-el="sheet" class="sheet"><i class="inner">{pool("p-l", 5)}{pool("p-r", 5)}</i>
-  <h2 data-el="heading" class="head"></h2><button data-el="close" class="body blue"></button>
+<dialog data-el="sheet" class="sheet">  <h2 data-el="heading" class="head"></h2><button data-el="close" class="body blue"></button>
   <div data-el="body" class="within"><p data-el="text" class="say"></p><label data-el="label" class="small"></label><input data-el="field" class="slot"><button data-el="next" class="body coral"></button></div>
 </dialog>''',
     "disclosure": f'''<div class="tile beach">
@@ -226,7 +230,7 @@ PARTS = {
   <ul data-el="list" class="day-of"><li data-el="row">{svg("time", 13, 9, ("f-sun", dots(["......#......", "..#.......#..", ".............", "....#####....", "...#######...", "#..#######..#", "...#######..."], 0, 1)), ("f-ink", "M0 8h13v1h-13z"))}<span data-el="name"></span><span data-el="meta"></span></li><li data-el="row">{svg("time", 13, 11, ("f-sun", disc(6, 5, 3) + dots(["......#......", "..#.......#..", "", "", "", "#...........#", "", "", "", "..#.......#..", "......#......"])))}<span data-el="name"></span><span data-el="meta"></span></li><li data-el="row">{svg("time", 13, 9, ("f-sun", dots(["....###......", "..###........", ".####......#.", ".####........", ".#####.......", "..#######....", "....####....."], 0, 1)), ("f-star", "M9 1h1v1h-1z"))}<span data-el="name"></span><span data-el="meta"></span></li></ul>
 </div>''',
     "toast": f'''<div class="tile table">
-  <i class="shot-at"><i class="aim"></i>{pool("goal", 11)}{svg("splash", 33, 33, ("f-splash", ring(16, 16, 16, 2)))}<i class="sink">{ball("cue", 5)}</i></i>
+  <i class="shot-at"><i class="aim"></i>{svg("spot", 11, 11, ("f-now", ring(5, 5, 5)))}{pool("goal", 11)}{svg("splash", 33, 33, ("f-splash", ring(16, 16, 16, 2)))}<i class="sink">{ball("cue", 5)}</i></i>
   <button data-el="opener" class="body coral save"></button>
 </div>
 <div data-el="toast">

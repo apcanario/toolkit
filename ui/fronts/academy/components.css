@@ -15,7 +15,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .red, .orange, .gold, .teal, .blue, .purple { --say: color-mix(in srgb, var(--c) var(--word), var(--fg)); --tint: color-mix(in srgb, var(--c) var(--node), var(--card)); --field: color-mix(in srgb, var(--c) var(--band), var(--card)); }
 
 /* ---- A tile of a course, or (page) a piece of the page itself ---- */
-.tile, .drawer, .toast { font: 400 14px/1.45 var(--sans); color: var(--fg); -webkit-font-smoothing: antialiased; }
+.tile, .drawer, .toast { --off: color-mix(in srgb, var(--muted) 76%, var(--card)); font: 400 14px/1.45 var(--sans); color: var(--fg); -webkit-font-smoothing: antialiased; }
 .tile { container-type: size; position: relative; display: flex; flex-direction: column; gap: 10px; overflow: hidden; padding: 9px 12px 12px; background: var(--card); border: 1px solid var(--line); border-top: var(--gap-line) solid var(--c, var(--line-2)); }
 .page { padding: 0; gap: 0; background: var(--bg); border-top-width: 1px; border-top-color: var(--line); }
 .h { font-weight: 600; font-size: clamp(18px, 10.4cqw, 26px); line-height: 1.15; letter-spacing: -.02em; }
@@ -41,7 +41,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .fill:active:not(:disabled) { background: color-mix(in srgb, var(--c) 78%, var(--fg)); } .fill:active .arrow { translate: 5px 0; }
 .line[aria-pressed="true"] { color: var(--on-accent); background: var(--c); border-color: var(--c); }
 .line:active:not(:disabled) { background: var(--line-2); border-color: var(--muted); } .line[aria-pressed="true"]:active { background: color-mix(in srgb, var(--c) 72%, var(--fg)); }
-:is(.fill, .line, .leaf, .cell, .state, .stepbar, .object):disabled, :is(.fill, .line, .stepbar, .object, .state)[aria-disabled="true"] { color: var(--dim); background: transparent; border: 1px dashed var(--line-2); cursor: default; }
+:is(.fill, .line, .leaf, .cell, .state, .stepbar, .object):disabled, :is(.fill, .line, .stepbar, .object, .state)[aria-disabled="true"] { color: var(--off); background: transparent; border: 1px dashed var(--dim); cursor: default; }
 .tile [aria-busy="true"], .toast [aria-busy="true"], .drawer [aria-busy="true"] { cursor: progress; border: 1.5px dashed var(--fg); }
 :disabled .relief, [aria-disabled="true"] .relief { --c: var(--dim); }
 :is(button, summary, input):focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
@@ -82,27 +82,30 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .cell[aria-pressed="true"] { color: var(--fg); background: color-mix(in srgb, var(--c) 40%, var(--card)); border: 1px solid var(--c); }
 .cell:active:not(:disabled) { color: var(--fg); background: var(--field); border: 1px solid var(--fg); transition: none; }
 
+/* at 360 px three places of 44 px need the edge of the tile */
+@container (max-width: 144px) { .tree, .cells { margin-inline: -8px; } }
+
 /* ---- Switch, drawn for the gallery: a range with its estimate. The white diamond goes along the bar, and what is on is full ---- */
-.ranges { gap: 0; padding: 0 12px; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc((100% - 25px) / 4)) 12px 0 / calc(100% - 24px) 100% no-repeat var(--card); }
+.ranges { gap: 0; padding: 0 12px; background: repeating-linear-gradient(90deg, transparent 0 calc((100% - 1px) / 4), var(--line) calc((100% - 1px) / 4) calc((100% - 1px) / 4 + 1px)) 12px 0 / calc(100% - 24px) 100% no-repeat var(--card); }
 .range-of { flex: 1; min-height: 44px; display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: clamp(6px, 4cqh, 12px); padding: 0; font-weight: 600; font-size: clamp(14px, 8.4cqw, 17px); line-height: 1.2; text-align: left; color: var(--fg); background: none; border: 0; }
 .range-of + .range-of { border-top: 1px solid var(--line-2); }
 .span { position: relative; height: 13px; background: var(--card); border: 1.5px solid var(--muted); }
 .span::before { content: ""; position: absolute; inset: 0; background: var(--c); transform: scaleX(0); transform-origin: 0 50%; transition: transform .24s ease-out; }
-.span { margin: 0 4px; }
-.span::after { content: ""; position: absolute; left: -5px; top: 50%; width: 16px; height: 16px; translate: 0 -50%; rotate: 45deg; background: var(--card); border: 2px solid var(--fg); transition: left .24s ease-out, background-color .24s; }
+.span { margin: 0 3px; }
+.span::after { content: ""; position: absolute; left: -1px; top: 50%; width: 16px; height: 16px; translate: 0 -50%; rotate: 45deg; background: var(--card); border: 2px solid var(--fg); transition: left .24s ease-out, background-color .24s; }
 .range-of[aria-checked="true"] .span { border-color: var(--c); } .range-of[aria-checked="true"] .span::before { transform: none; }
-.range-of[aria-checked="true"] .span::after { left: calc(100% - 11px); background: var(--fg); border-color: var(--card); }
+.range-of[aria-checked="true"] .span::after { left: calc(100% - 15px); background: var(--fg); border-color: var(--card); }
 .range-of:active:not(:disabled) .span { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 45%, transparent); }
-.range-of:disabled { color: var(--dim); cursor: default; } .range-of:disabled .span { border-style: dashed; border-color: var(--dim); } .range-of:disabled .span::after { border-color: var(--dim); }
+.range-of:disabled { color: var(--off); cursor: default; } .range-of:disabled .span { border-style: dashed; border-color: var(--dim); } .range-of:disabled .span::after { border-color: var(--dim); }
 .range-of:focus-visible { outline-offset: -3px; }
 @media (hover: hover) { .range-of:hover:not(:disabled) .span { border-color: var(--fg); } }
 
 /* ---- Slider, drawn for the gallery: the heat matrix. What is reached has its heat, the rest is empty cells; below, the line with its diamond ---- */
-.heat .eye { justify-self: start; }
-.heat { flex: 1; min-height: 0; display: grid; grid-template: auto minmax(0, 1fr) 44px / auto 1fr; column-gap: 10px; align-items: end; }
-.heat .eye { padding-bottom: 3px; font-size: 12px; color: var(--fg); }
+.heat { flex: 1; min-height: 0; display: grid; grid-template: auto auto minmax(0, 1fr) 44px / minmax(0, 1fr); align-items: end; }
+.heat .stat { padding: 1px 0 0 9px; word-spacing: -.32em; }
+.heat .eye { padding-left: 10px; font-size: 12px; }
 @container (max-width: 229px) { .heat .stat { font-size: 23px; } .heat .eye { font-size: 10.5px; letter-spacing: 0; } }
-.matrix { position: relative; grid-column: 1 / -1; align-self: stretch; margin: 10px 10px 0; display: grid; gap: 3px; }
+.matrix { position: relative; align-self: stretch; margin: 8px 10px 0; display: grid; gap: 3px; }
 .matrix > i { position: relative; background: var(--line); }
 .matrix > i::before { content: ""; position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--at) * 100%) 0 0); background: linear-gradient(90deg, var(--h1) 10%, var(--h2) 0 20%, var(--h3) 0 30%, var(--h4) 0 40%, var(--h5) 0 50%, var(--h6) 0 60%, var(--h7) 0 70%, var(--h8) 0 80%, var(--h9) 0 90%, var(--c) 0); }
 .matrix > i { --k: 0%; --h1: color-mix(in srgb, var(--c) calc(14% + var(--k)), var(--card)); --h2: color-mix(in srgb, var(--c) calc(20% + var(--k)), var(--card)); --h3: color-mix(in srgb, var(--c) calc(28% + var(--k)), var(--card)); --h4: color-mix(in srgb, var(--c) calc(34% + var(--k)), var(--card)); --h5: color-mix(in srgb, var(--c) calc(43% + var(--k)), var(--card)); --h6: color-mix(in srgb, var(--c) calc(52% + var(--k)), var(--card)); --h7: color-mix(in srgb, var(--c) calc(60% + var(--k)), var(--card)); --h8: color-mix(in srgb, var(--c) calc(72% + var(--k)), var(--card)); --h9: color-mix(in srgb, var(--c) calc(84% + var(--k)), var(--card)); }
@@ -140,21 +143,19 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 }
 
 /* ---- Sheet. In its cell a reading page: the object, the text, and the bar that says where one is. It opens the drawer, from the left ---- */
-.leaf-of .relief { flex: none; align-self: center; height: calc(100% - 62px); margin: 5px 0; }
-.ribbon, .bars { display: none; }
+.leaf-of > .relief { flex: none; align-self: center; height: calc(100% - 62px); margin: 5px 0; }
+.shelf { display: none; }
 .stepbar { flex: none; position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 14px; font-weight: 600; font-size: clamp(14px, 8.4cqw, 16px); background: var(--bg); border: 0; border-top: 1px solid var(--line-2); transition: background-color var(--time); }
 .stepbar::after { content: ""; position: absolute; inset: auto 0 0; height: var(--gap-line); background: linear-gradient(90deg, var(--c) 34%, var(--line-2) 0); }
 .stepbar:active { background: var(--field); } .stepbar:focus-visible { outline-offset: -4px; }
 .menu { width: 18px; height: 13px; background: linear-gradient(currentColor 2px, transparent 2px 5.5px, currentColor 5.5px 7.5px, transparent 7.5px 11px, currentColor 11px); }
 @media (hover: hover) { .stepbar:hover:not(:active) { background: var(--card); } .leaf-of:has(.stepbar:hover) .relief path { transform: scale(calc(1 + var(--d) * var(--grow) * .4)); } }
 @container (min-height: 340px) {
-  .leaf-of .relief { height: auto; width: min(100% - 30px, 100cqh - 210px); margin: 14px 0 14px; }
-  /* the ages of a course to scale, and a figure that compares */
-  .ribbon { flex: none; display: grid; grid-template-columns: 49fr 11fr 9fr 9fr 17fr; gap: 2px; height: 29px; margin: 0 14px 14px; padding-bottom: 7px; background: linear-gradient(90deg, var(--muted) 1px, transparent 0) 0 100% / calc((100% - 1px) / 4) 5px repeat-x; }
-  .ribbon i { background: var(--orange); } .ribbon :nth-child(2) { background: var(--dim); } .ribbon :nth-child(3) { background: var(--teal); } .ribbon :nth-child(4) { background: var(--blue); } .ribbon :nth-child(5) { background: var(--red); }
-  .bars { flex: 1; min-height: 0; display: grid; gap: 7px; margin: 0 14px 14px; } .bars i { max-height: 22px; background: linear-gradient(90deg, var(--c) var(--n), var(--line) 0); }
-  .bars :nth-child(1) { --n: 84%; } .bars :nth-child(2) { --n: 61%; } .bars :nth-child(3) { --n: 43%; } .bars :nth-child(4) { --n: 27%; } .bars :nth-child(5) { --n: 9%; }
+  .leaf-of > .relief { height: auto; width: min(100% - 30px, 100cqh - 200px); margin: 14px 0 12px; }
+  /* the library of objects: one for each page of a course */
+  .shelf { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / repeat(3, 1fr); gap: 10px; margin: 0 14px 14px; padding-top: 14px; border-top: 1px solid var(--line-2); } .shelf .relief { width: 100%; height: 100%; margin: 0; } .shelf .relief:nth-of-type(n+4) { display: none; }
 }
+@container (min-height: 520px) { .shelf { grid-template-rows: repeat(2, minmax(0, 1fr)); } .shelf .relief:nth-of-type(n+4) { display: block; } }
 .drawer { position: fixed; inset: 0 auto 0 0; width: min(88vw, 340px); max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0 0 max(12px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; color: var(--fg); background: var(--card); border: 0; border-right: 1px solid var(--line-2); translate: -100% 0; transition: translate var(--time-drawer) ease-out, display var(--time-drawer) allow-discrete, overlay var(--time-drawer) allow-discrete; }
 .drawer[open] { display: flex; flex-direction: column; translate: none; }
 .drawer::backdrop { background: var(--scrim); opacity: 0; transition: opacity var(--time-drawer), display var(--time-drawer) allow-discrete, overlay var(--time-drawer) allow-discrete; }
@@ -238,7 +239,9 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .course .relief { position: absolute; right: 8px; bottom: 6px; height: calc(100% - 118px); }
 .card .lede { line-height: 1.4; }
 @container (min-width: 230px) { .course .relief { height: calc(100% - 124px); right: 12px; bottom: 9px; } }
-@container (min-width: 440px) { .month { display: block; } .axis { display: none; } .big { font-size: 120px; border-bottom-color: transparent; } .in { border-bottom: 1px solid var(--muted); } .band { min-height: 62px; } .ridge { height: calc(100% - 136px); } .read { padding-top: 16px; font-size: 20px; } .card { max-width: 52%; gap: 12px; } .card .h { font-size: 34px; } .card .lede { font-size: 18px; } .course { padding: 15px 18px; } .course .relief { height: calc(100% - 18px); right: 24px; bottom: 9px; } }
+/* the strings of the lyre are too near for all their lines */
+@container (max-width: 439px) { .course .relief path:is(:nth-child(1), :nth-child(4), :nth-child(6)) { display: none; } }
+@container (min-width: 440px) { .month { display: block; } .axis { display: none; } .big { font-size: 120px; border-bottom-color: transparent; } .in { border-bottom: 1px solid var(--muted); } .band { min-height: 62px; } .ridge { height: calc(100% - 136px); } .read { padding-top: 16px; font-size: 20px; } .card { max-width: 52%; gap: 12px; } .card .h { font-size: 44px; } .card .lede { font-size: 22px; } .course { padding: 15px 18px; } .course .relief { height: calc(100% - 18px); right: 24px; bottom: 9px; } }
 
 /* ---- Row: the steps of a flow. Written, now, and planned ---- */
 .flow { flex: 1; min-height: 0; display: grid; grid-auto-rows: 1fr; gap: 13px; padding: 0; list-style: none; }

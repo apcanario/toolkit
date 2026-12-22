@@ -1,6 +1,6 @@
 # ui/lib, ui/fronts and the switchboard
 
-One library that knows what a part does, one folder per app that knows how it looks, one page that shows both. The plan: `docs/plans/2026-12-22-ui-library.md`. Twelve parts (steps S1, S3, S4), two looks: esc and ram.
+One library that knows what a part does, one folder per app that knows how it looks, one page that shows both. The plan: `docs/plans/2026-12-22-ui-library.md`. Twelve parts (steps S1, S3, S4), eight looks: esc, ram, academy, portfolio, rdr, rlx, rstr and wado.
 
 ```
 python3 ui/gallery/front_tokens.py                        # the tokens of each look, from its app
@@ -36,5 +36,9 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 - In the markup, an element with `data-el` is a place: the live element takes its classes and moves there. An element with no `data-el` is decoration and has no words. A `dialog` and the region of a toast (`data-el="toast"`) are children of the cell itself.
 - A note of a toast gets `display` on `:popover-open` only, and stays clear of `--foot`: what the page keeps free at its foot.
 - The board has tiles from 158 by 174 px to 595 by 280 px. A look fills its tile; a control keeps its size. Make the ground of the tile a size container: words take their size from it (`cqw`, `cqh`), and a wide or a high tile can show more. What an app does not have is drawn from its own rules and named in `app.toml`.
+- The mode: an app with both modes has `"other": {"$set": "<its set>"}` in `gallery.json`, so its second mode is not copied by hand. An app with no token file has its CSS as `source.file`, and each literal of it in `add`.
+- A class on a place is all that reaches a live element: a `style` or another attribute does not. A drawing that goes out of a control needs a box of its own that cuts it.
+- Classes: not `.cap`, which is the caption of the page in the board tests. A size in `cqw` or `cqh` on the container itself is measured on what is outside it: put it on a child.
+- The tile answers an open note with `[data-el="toast"]:has(:popover-open) ~ .tile`. A test asks each look for it.
 - `@font-face` and `@property` go to the document: a font family has the name of the front end (`esc/Inter`), and two front ends cannot register one property.
 - Motion that shows a state is a transition, not an animation: a swap stamps new markup, and an animation would run again.

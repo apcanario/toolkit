@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-22 — Step S8: academy and rlx (no version)
+- `ui/fronts/{academy,rlx}/`: two new looks, all 12 parts in both modes. academy is the course site: figures (a decision tree, a range, a heat matrix, a flow) and objects as reliefs, whose lines go out from the core when a hand comes. rlx is the pixel arcade: the paddle, the bricks, the balls, the tide, the boat; what moves goes in steps. Both take their two modes from the token file of the app and pass the front check with 0 faults.
+- `docs/plans/s8/`: the two scripts that draw the markup, and each part beside the app.
+- esc and ram: the tile answers when its note opens. The rule never matched on the board. A test asks each look for it.
+- `ui/gallery/page.css`: room for eight switches from 320 px. A test asks if each name is whole at each width.
+- `ui/lib/README.md`: eight looks, and what the last three steps learned.
+
 ## 2026-12-22 — Steps S7 and S8b: portfolio and wado (no version)
 - `ui/fronts/portfolio/`: the look of the site itself: bands with a rule of 3 px, condensed capitals, mono plates, one orange, and land drawn by the site's own `tools/topo.py`. The slider is a section over the land, the sheet unrolls from the top edge to edge.
 - `ui/fronts/wado/`: the Wado-Ryu handbook: belts of the grades (the slider goes from white to black), kanji of its terms, the feet of the stances as a pager, the way of a kata on the card, a drawer from the left, a toast from the top.
