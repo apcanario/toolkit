@@ -22,6 +22,7 @@ Follow `system/pipeline/router.md` in `apcanario/personal-assistant-vault` when 
 - `lean/` — lean code report and budgets (step H1)
 - `workflows/` — reusable GitHub Actions templates (step B2)
 - `board/` — one file per backlog item, `WAITING.md` and `next.md` sweep (step P5)
+- `guard/` — required checks, session hooks, ruleset and installer for every repo (step P6)
 
 ## Checks and CI
 

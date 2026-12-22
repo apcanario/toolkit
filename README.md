@@ -19,6 +19,7 @@ This repository is **public**. No private data, no content from the private vaul
 | `lean/` | Lean code report tool and budgets for TypeScript and Python | Step H1 |
 | `workflows/` | Reusable GitHub Actions templates (deploy filter, nightly run, quarantine) | Step B2 |
 | `board/` | One file per backlog item, generated backlog view, `next.md` and `WAITING.md` sweep | Step P5 |
+| `guard/` | The rules of every repo: required checks, `verify.sh`, session hooks, ruleset script, installer | Step P6 |
 
 ## How to consume (pinned tag)
 

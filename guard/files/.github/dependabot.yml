@@ -1,0 +1,13 @@
+# From apcanario/toolkit guard/. Moves the pinned commits of the actions, in one pull request a month.
+# That pull request changes .github/, so it needs the label guard-change.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
