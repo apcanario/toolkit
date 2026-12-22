@@ -169,6 +169,8 @@ def lint(repo: Path) -> int:
 
 
 def screens(repo: Path) -> int:
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        print("design: screens: NOT COMPARED here; GitHub Actions compares the pictures", flush=True)
     return subprocess.run([shutil.which("node") or "node", str(tool("@playwright/test", "playwright")), "test", "-c", "design/screens.config.mjs"], cwd=repo).returncode
 
 

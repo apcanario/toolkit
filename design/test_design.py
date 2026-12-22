@@ -218,6 +218,7 @@ class Run(unittest.TestCase):
         code, text = call("check.py", "screens", cwd=repo, GITHUB_ACTIONS="")
         self.assertEqual(code, 0)
         self.assertIn("6 skipped", text)
+        self.assertIn("NOT COMPARED here", text)
         before = (repo / "design/approved/next-light.png").read_bytes()
         cli = HERE.parent / "node_modules/@playwright/test/cli.js"
         got = subprocess.run(["node", str(cli), "test", "-c", "design/screens.config.mjs", "-u"], cwd=repo, env={**os.environ, "GITHUB_ACTIONS": ""}, capture_output=True, text=True)
