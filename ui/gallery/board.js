@@ -106,24 +106,26 @@ for (const sheet of grid.querySelectorAll('dialog')) new MutationObserver(() => 
 // iOS shows :active only when the page listens for touches
 document.addEventListener('touchstart', () => {}, { passive: true });
 // Each face is ready before the first tap needs it, and so is each look. A browser pays one time for each new kind of paint (letters cut by a
-// gradient, a dashed line, a blur), and the first tap would wait for it: so the page draws the looks one time on a copy that nobody sees or reaches.
-// The look that is on comes last: with four looks its paint is gone again when a person comes back to it (229 ms in WebKit).
+// gradient, a dashed line, a blur), and the first tap would wait for it: so the page draws the other looks one time on a copy that nobody sees or reaches.
+// One copy for all looks: a copy for each left so much to clean up that a tap just after it waited 229 to 274 ms in WebKit.
 const drawn = () => new Promise(done => requestAnimationFrame(() => setTimeout(done)));
-async function warm(name) {
-  const away = document.createElement('div'), root = away.attachShadow({ mode: 'closed' }), front = fronts[name];
+async function warm(list) {
+  const away = document.createElement('div'), root = away.attachShadow({ mode: 'closed' });
   away.inert = true;
   away.ariaHidden = 'true';
-  away.dataset.mode = modeOf(name);
   away.style.cssText = `position:fixed;inset:0 auto auto 0;z-index:-1;width:${host.clientWidth}px;height:100%;overflow:hidden;opacity:.01;pointer-events:none`;
   root.append(grid.querySelector('[data-grid]').cloneNode(true));
-  root.adoptedStyleSheets = [...ALWAYS, front.sheet, CUT];
-  for (const one of cellsOf(root)) {
-    one.stamped = one.cell.querySelectorAll(':not([data-el])');
-    dress(one, front.markup[one.part]);
-  }
+  const copies = cellsOf(root);
+  for (const one of copies) one.stamped = one.cell.querySelectorAll(':not([data-el])');
   document.body.append(away);
-  await drawn();
-  await drawn();
+  for (const name of list) {
+    const front = fronts[name];
+    away.dataset.mode = modeOf(name);
+    root.adoptedStyleSheets = [...ALWAYS, front.sheet, CUT];
+    for (const one of copies) one.stamped = dress(one, front.markup[one.part]);
+    await drawn();
+    await drawn();
+  }
   away.remove();
 }
-Promise.all([...document.fonts].map(face => face.load().catch(() => {}))).then(async () => { const on = now.theme; for (const name of [...names.filter(n => n !== on), on]) await warm(name); });
+Promise.all([...document.fonts].map(face => face.load().catch(() => {}))).then(() => warm(names.filter(name => name !== now.theme)));
