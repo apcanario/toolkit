@@ -1,0 +1,10 @@
+# An invented look for the test of front-check.mjs: complete and with no fault. Each test case breaks one thing in a copy of it.
+name = "tidy"
+line = "An invented look: rounded paper with a blue mark."
+
+[new]
+modes = []
+parts = []
+
+[same_on_purpose]
+"field.read only" = "a field that is read only has its words, its edge and its focus: only the keyboard tells"
