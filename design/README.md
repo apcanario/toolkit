@@ -47,7 +47,7 @@ A CSS exception: `/* stylelint-disable-next-line <rule> -- <reason> */`. A colou
 
 **Pictures come from GitHub Actions only.** Elsewhere `screens` skips and says NOT COMPARED, and `-u` is refused. Copy `design-baselines.yml` to `.github/workflows/`. For the first pictures and for each wanted change: push, start the workflow (or set the label `new-baselines`), take the artifact `approved`, look at it, commit it to `design/approved/`. The pull request then shows old and new. A cloud session can only take the artifact when its network allows GitHub's artifact host (`*.blob.core.windows.net`); this one did not, so a person or the laptop does it. When a screen of the app exists, change its path in `screens.spec.mjs`.
 
-**Tolerance**: `threshold` 0.01, `maxDiffPixels` 0. It passes about 2 steps of 255 in grey, the size of a rounding difference between two processors, and catches a colour that is 6 steps off in one channel; Playwright's own 0.2 passes 50. No pixel is free, because one moved letter is few pixels.
+**Tolerance**: `threshold` 0.01, `maxDiffPixels` 0. Measured on 2026-12-22: two CI runs of commit 44ea11d, one on an Intel and one on an AMD runner, gave the same bytes for all 18 pictures. The small threshold is for a runner that rounds in another way. It passes about 2 steps of 255 in grey and catches a colour that is 6 steps off in one channel; Playwright's own 0.2 passes 50. No pixel is free, because one moved letter is few pixels.
 
 ## Limits
 - No picture, drawing or script in a direction yet. A sticky panel over text is a `rhythm` finding. One width, Chromium only.
