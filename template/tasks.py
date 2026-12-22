@@ -32,6 +32,20 @@ def flows(repo):
         (repo / ".github" / "workflows" / name).write_text(text, encoding="utf-8", newline="\n")
 
 
+def note(repo):
+    """The gate asks for a changelog line when source changed: an update writes its own, under [Unreleased]."""
+    path = repo / "docs" / "CHANGELOG.md"
+    if not path.is_file():
+        return
+    ref = next((l.split(":", 1)[1].strip() for l in (repo / ".copier-answers.yml").read_text(encoding="utf-8").splitlines()
+                if l.startswith("_commit:")), "a new version")
+    text, line = path.read_text(encoding="utf-8"), f"- Project template updated to {ref}.\n"
+    if line not in text:
+        head = "## [Unreleased]\n"
+        text = text.replace(head, f"{head}\n### Changed\n{line}", 1) if head in text else f"{text}\n{head}\n### Changed\n{line}"
+        path.write_text(text, encoding="utf-8", newline="\n")
+
+
 def main(argv):
     operation, options = argv[0], dict(a.lstrip("-").split("=", 1) for a in argv[1:])
     adopt, android = options.get("adopt") == "True", options.get("android") == "True"
@@ -52,6 +66,7 @@ def main(argv):
         if android:
             run("npx", "cap", "add", "android")
     elif not adopt:
+        note(repo)
         flows(repo)
         run("npm", "install", "--package-lock-only", "--no-fund", "--no-audit")
     if operation == "update" and subprocess.run([sys.executable, str(guard), str(repo), "--check"]).returncode:

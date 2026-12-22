@@ -3,7 +3,7 @@ _min_copier_version: "9.19.1"
 _subdirectory: template/files
 _answers_file: .copier-answers.yml
 
-# Product files. They are written when they are missing and never touched again (copy and update).
+# Product files. Written when they are missing, never written over.
 _skip_if_exists:
   - README.md
   - backlog/**
@@ -24,6 +24,15 @@ _exclude:
   - "__pycache__"
   - "*.py[co]"
   - ".git"
+  # The starter files are written once. An update does not look at them, so one that you delete stays deleted.
+  - "{% if _copier_operation == 'update' %}/README.md{% endif %}"
+  - "{% if _copier_operation == 'update' %}/backlog{% endif %}"
+  - "{% if _copier_operation == 'update' %}/design/look.toml{% endif %}"
+  - "{% if _copier_operation == 'update' %}/media.toml{% endif %}"
+  - "{% if _copier_operation == 'update' %}/capacitor.config.json{% endif %}"
+  - "{% if _copier_operation == 'update' %}/fastlane{% endif %}"
+  - "{% if _copier_operation == 'update' %}/www{% endif %}"
+  - "{% if _copier_operation == 'update' %}/tests{% endif %}"
   - "{% if adopt %}/AGENTS.md{% endif %}"
   - "{% if adopt %}/CLAUDE.md{% endif %}"
   - "{% if adopt %}/README.md{% endif %}"
