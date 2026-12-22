@@ -1,0 +1,54 @@
+// Each planted fault is caught; the real files are clean.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { checkAll, checkBase, checkCopy, checkKitCss, checkKitJs, checkTokens, names, semantic } from './check.mjs';
+
+const here = fileURLToPath(new URL('.', import.meta.url)), read = f => readFileSync(join(here, f), 'utf8');
+const css = read('kit.css'), js = read('kit.js'), base = read('tokens/base.css'), rdr = read('tokens/rdr.css'), plain = read('tokens/plain.css');
+const swap = (s, a, b) => { assert.ok(s.includes(a), `the test's own text is gone: ${a}`); return s.replace(a, b); };
+
+test('the contract has 90 names and 14 semantic names', () => { assert.equal(names.length, 90); assert.equal(new Set(names).size, 90); assert.equal(semantic.length, 14); });
+test('the kit is clean', () => assert.deepEqual(checkAll(), []));
+
+const inCss = decl => checkKitCss(css + `\n@layer kit.components { .k-x { ${decl} } }`);
+for (const decl of ['color: #f00', 'color: red', 'color: rgb(1 2 3)', 'color: oklch(.5 .1 20)', 'background: linear-gradient(to right, White, var(--k-card-bg))',
+  'background: var(--k-card-bg, #fff)', 'font-family: Arial', 'font: inherit serif', 'font-weight: 700', 'font-size: 12px', 'font-size: large', 'line-height: 1.4',
+  'letter-spacing: .1em', 'text-transform: uppercase', 'margin: 0 4px', 'padding: 1rem', 'padding: 10%', 'inline-size: 20vw', 'gap: .5em', 'border-radius: 50%', 'border-radius: 4px',
+  'border: 1px solid', 'border: thin solid', 'box-shadow: 0 0 0 1px currentcolor', 'box-shadow: inset 0 0 0 var(--k-hit) black', 'transition: scale .2s', 'opacity: .5', 'scale: .9',
+  'color: CanvasText', 'content: "x"; color: #abc'])
+  test(`a literal in kit.css fails: ${decl}`, () => assert.ok(inCss(decl).length > 0));
+for (const decl of ['color: inherit', 'padding: 0', 'border: none', 'inline-size: 100%', 'margin: 0 auto', 'content: "#fff 12px"'.replace('#fff 12px', 'red-ish'), 'padding: var(--k-card-pad)'])
+  test(`structure in kit.css passes: ${decl}`, () => assert.deepEqual(inCss(decl), []));
+
+test('the one allowed literal holds for its own rule only', () => assert.ok(inCss('font-size: max(16px, var(--k-control-size))').length));
+test('a name that is not in the contract fails', () => assert.match(inCss('color: var(--k-button-colour)').join(), /--k-button-colour is not in the contract/));
+test('a semantic name in a component fails', () => assert.match(inCss('color: var(--ks-accent)').join(), /--ks-accent is not in the contract/));
+test('a name that no component reads fails', () => assert.match(checkKitCss(css.replaceAll('var(--k-tab-radius)', '0')).join(), /--k-tab-radius is in the contract and no component reads it/));
+
+const inJs = line => checkKitJs(`${js}\n${line}`);
+for (const line of ["const c = '#ff0000';", 'const c = "red";', "const w = '12px';", "const t = `.3s`;", "el.style.color = x;", "el.style.setProperty('--k-hit', x);", 'el.style.cssText = x;',
+  "el.setAttribute('style', x);", 'el.animate(x);', 'el.appendChild(x);', 'el.innerHTML = x;', "el.textContent = 'x';", 'el.remove();'])
+  test(`a look or a node made in kit.js fails: ${line}`, () => assert.ok(inJs(line).length > 0));
+
+test('a missing name in the base file fails', () => assert.match(checkBase(swap(base, '--k-hit: 44px;', '')).join(), /--k-hit is missing/));
+test('an extra name in the base file fails', () => assert.match(checkBase(swap(base, '--k-hit: 44px;', '--k-hit: 44px; --k-hitt: 1px;')).join(), /--k-hitt: extra/));
+test('a missing semantic name fails', () => assert.match(checkTokens(plain.replaceAll(/--ks-danger: [^;]+;/g, ''), 'x').join(), /--ks-danger is missing/));
+test('an extra name in a token file fails', () => assert.match(checkTokens(swap(rdr, '--k-choice-gap: 8px;', '--k-choice-space: 8px;'), 'x').join(), /--k-choice-space: extra/));
+test('a token file that sets --k-accent fails', () => assert.match(checkTokens(swap(rdr, '--k-choice-gap: 8px;', '--k-accent: red;'), 'x').join(), /on one element/));
+test('a token file outside the layer fails', () => assert.match(checkTokens(swap(plain, '@layer kit.tokens {', '@media all {'), 'x').join(), /outside the layer/));
+test('a value without its source line fails', () => assert.match(checkTokens(swap(rdr, '--k-choice-gap: 8px;           /* :32 */', '--k-choice-gap: 8px;'), 'x').join(), /--k-choice-gap: no source line/));
+test('a component value on :root alone fails', () => assert.match(checkTokens(swap(rdr, ':root, .k-accent {', ':root {'), 'x').join(), /does not name \.k-accent/));
+
+test('a copy that differs by one byte fails, and the command exits 1', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'kit-'));
+  for (const [a, b] of [['kit.css', 'kit.css'], ['kit.js', 'kit.js'], ['tokens/base.css', 'base.css']]) cpSync(join(here, a), join(dir, b));
+  assert.deepEqual(checkCopy(dir), []);
+  writeFileSync(join(dir, 'kit.css'), css + ' ');
+  const run = spawnSync(process.execPath, [join(here, 'check.mjs'), '--copy', dir], { encoding: 'utf8' });
+  assert.equal(run.status, 1); assert.match(run.stdout, /kit\.css: not the same/);
+});

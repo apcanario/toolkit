@@ -1,0 +1,74 @@
+/* @system ram
+   @source apcanario/ram at 8dcda8b2983a1d4f9e8b0ed690dba829124543e1, file www/css/app.css; each number is a line of it
+   @about Cream, one black ink, 2 px rules, Anton and Newsreader, no radius and no shadow. The hue of a slot goes on one element with --k-accent.
+   @gap Tab bar: a 2 px rule stands between the tabs (:97). The contract has a line above the bar and none between tabs.
+   @gap Text size: button 18 px, chip 17 px, tab 19 px, field 17 px (:87, :131, :168, :331). The contract has one control size, 18 px here.
+   @gap Settings, slot and picker sheets fill the screen (:187). The contract has the greatest height, so a short sheet stays short; the app adds one line of CSS.
+   @gap Select ("Move to", :279): not one of the ten components.
+   @gap A selected card cannot turn black: the contract has no text colour for it, and ink on ink is not legible. */
+@layer kit.reset, kit.tokens, kit.components;
+
+@layer kit.tokens {
+  :root {
+    color-scheme: light;           /* :28 */
+    --ks-bg: #F1E9DA;              /* :29 */
+    --ks-surface: #F1E9DA;         /* :134 controls stand on the same cream */
+    --ks-fg: #0b0b0b;              /* :30 */
+    --ks-muted: #0b0b0b;           /* :30 the look has one ink and no grey (:1) */
+    --ks-line: #0b0b0b;            /* :38 */
+    --ks-accent: #0b0b0b;          /* :142 */
+    --ks-on-accent: #F1E9DA;       /* :142 */
+    --ks-danger: #F2503F;          /* :35 derived: the app shows no error colour; its red hue */
+    --ks-font: "Anton", Impact, sans-serif;       /* :39 */
+    --ks-font-text: "Newsreader", Georgia, serif; /* :40 */
+    --ks-radius: 0px;              /* :136 */
+    --ks-border: 2px;              /* :38 */
+    --ks-shadow: none;             /* :2 */
+    --ks-ease: .22s ease-out;      /* :194 */
+  }
+  :root, .k-accent {
+    --k-control-size: 18px;        /* :131 */
+    --k-control-weight: 400;       /* :131 */
+    --k-control-case: uppercase;   /* :132 */
+    --k-disabled-opacity: .35;     /* :41, :148 */
+    --k-press-scale: 1;            /* derived: the app shows no press */
+    --k-motion-release: 0s;        /* derived: the app shows no press */
+    --k-scrim: transparent;        /* :563 the small sheet has no scrim */
+
+    --k-button-pad: 0 14px;        /* :139 */
+
+    --k-card-bg: var(--k-accent, var(--ks-surface)); /* :112 */
+    --k-card-pad: 10px;            /* :112 */
+    --k-card-on-bg: var(--k-accent, var(--ks-surface)); /* :112 */
+    --k-card-on-border: 4px solid var(--ks-line); /* derived: a heavier rule, see the last gap */
+
+    --k-choice-gap: 6px;           /* :329, :404 */
+    --k-chip-pad: 0 10px;          /* :338 */
+    --k-chip-on-bg: var(--ks-accent); /* :341 */
+    --k-chip-on-border: 2px solid var(--ks-line); /* :335 */
+
+    --k-tab-fg: var(--ks-fg);      /* :89 */
+    --k-tab-height: 54px;          /* :93 */
+    --k-tab-on-fg: var(--ks-on-accent); /* :98 */
+    --k-tab-on-bg: var(--ks-accent); /* :98 */
+    --k-tab-on-shadow: none;       /* :98 */
+
+    --k-sheet-border: none;        /* :563 */
+    --k-sheet-shadow: 0 -2px 0 var(--ks-line); /* :563 its rule on top, drawn as a shadow */
+    --k-sheet-pad: 14px 12px max(12px, env(safe-area-inset-bottom)); /* :564 */
+    --k-sheet-width: 100%;         /* :187 */
+    --k-sheet-height: 80vh;        /* :563 */
+
+    --k-row-pad: 8px 10px;         /* :303 */
+    --k-more-pad: 8px 10px;        /* :303 */
+
+    --k-slider-fill: var(--ks-line);  /* derived: the app has no slider */
+    --k-slider-track: var(--ks-line); /* derived: one ink, so the track is a rule */
+    --k-slider-track-size: 2px;    /* derived: the rule, :38 */
+    --k-slider-thumb: var(--k-accent, var(--ks-fg)); /* derived: a square in the ink, or in the hue */
+    --k-slider-thumb-border: 2px solid var(--ks-line); /* derived: the rule, :38 */
+
+    --k-field-pad: 0 10px;         /* :174 */
+    --k-field-placeholder: color-mix(in srgb, var(--ks-fg) 35%, transparent); /* :179 */
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "prefix": "--k-",
+  "groups": {
+    "global": {
+      "control-font": "font of every control",
+      "control-size": "text size of every control",
+      "control-weight": "font weight of every control",
+      "control-case": "text-transform of every control",
+      "control-track": "letter-spacing of every control",
+      "text-font": "font of cards, rows, sheets and fields",
+      "hit": "least width and height of a control",
+      "focus-ring": "outline of the element with the keyboard focus",
+      "focus-offset": "distance of that outline",
+      "disabled-opacity": "opacity of a control that is off",
+      "press-scale": "scale while a finger is down",
+      "motion-release": "time and curve back from the pressed scale",
+      "motion-sheet": "time and curve of a sheet",
+      "scrim": "ground behind an open sheet"
+    },
+    "button": {
+      "button-fg": "text", "button-bg": "ground", "button-border": "border", "button-radius": "corner",
+      "button-shadow": "shadow", "button-pad": "padding", "button-primary-fg": "text of the main action",
+      "button-primary-bg": "ground of the main action", "button-primary-border": "border of the main action"
+    },
+    "card": {
+      "card-fg": "text", "card-bg": "ground", "card-border": "border", "card-radius": "corner", "card-shadow": "shadow",
+      "card-pad": "padding", "card-on-bg": "ground when selected", "card-on-border": "border when selected"
+    },
+    "choice": {
+      "choice-gap": "gap between chips, and between the parts of a row or a pager",
+      "choice-track-bg": "ground behind segmented chips", "choice-track-radius": "corner of that ground",
+      "choice-track-pad": "padding of that ground",
+      "chip-fg": "text", "chip-bg": "ground", "chip-border": "border", "chip-radius": "corner", "chip-shadow": "shadow",
+      "chip-pad": "padding", "chip-on-fg": "text when selected", "chip-on-bg": "ground when selected",
+      "chip-on-border": "border when selected", "chip-on-shadow": "shadow when selected"
+    },
+    "tabs": {
+      "tabs-bg": "ground of the bar", "tabs-border": "line above the bar",
+      "tab-fg": "text", "tab-radius": "corner", "tab-height": "least height", "tab-on-fg": "text when selected",
+      "tab-on-bg": "ground when selected", "tab-on-shadow": "shadow when selected"
+    },
+    "sheet": {
+      "sheet-bg": "ground", "sheet-fg": "text", "sheet-border": "border", "sheet-radius": "corner", "sheet-shadow": "shadow",
+      "sheet-pad": "padding", "sheet-width": "greatest width", "sheet-height": "greatest height"
+    },
+    "row": {
+      "row-fg": "text", "row-bg": "ground", "row-border": "line below", "row-pad": "padding"
+    },
+    "more": {
+      "more-bg": "ground", "more-border": "border", "more-radius": "corner", "more-pad": "padding",
+      "more-mark": "mark when closed (a content value)", "more-mark-open": "mark when open (a content value)"
+    },
+    "slider": {
+      "slider-columns": "columns of label, range and output", "slider-gap": "gap between them",
+      "slider-fill": "colour before the thumb", "slider-track": "colour after the thumb",
+      "slider-track-size": "height of the track", "slider-track-radius": "corner of the track",
+      "slider-track-shadow": "shadow of the track", "slider-thumb": "ground of the thumb",
+      "slider-thumb-size": "width and height of the thumb", "slider-thumb-border": "border of the thumb",
+      "slider-thumb-radius": "corner of the thumb", "slider-thumb-shadow": "shadow of the thumb"
+    },
+    "field": {
+      "field-fg": "text", "field-bg": "ground", "field-border": "border", "field-radius": "corner", "field-shadow": "shadow",
+      "field-pad": "padding", "field-placeholder": "colour of the placeholder"
+    }
+  },
+  "element": { "accent": "a colour that an app sets on one element of class k-accent; no token file sets it" },
+  "semantic": {
+    "prefix": "--ks-",
+    "names": {
+      "bg": "ground of the page", "surface": "ground of what lies on the page", "fg": "text", "muted": "quiet text",
+      "line": "colour of borders and rules", "accent": "selected and main", "on-accent": "text on the accent",
+      "danger": "error", "font": "font of controls", "font-text": "font of text", "radius": "corner",
+      "border": "width of borders", "shadow": "shadow of what lies on the page", "ease": "time and curve of motion"
+    }
+  },
+  "kitReadsSemantic": ["danger"],
+  "allowedLiterals": [
+    { "selector": ".k-field", "property": "font-size", "value": "max(16px, var(--k-control-size))",
+      "why": "behaviour, not look: iOS zooms the page into a field whose text is under 16 px" }
+  ]
+}
