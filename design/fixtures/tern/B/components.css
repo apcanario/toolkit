@@ -239,7 +239,7 @@ button, summary { font: inherit; color: inherit; border: 0; background: none; cu
 /* ---- Larger tickets ---- */
 @container (min-width: 200px) { .strip .c, .stub, .head { font-size: var(--text-m); } .typed, .in { font-size: var(--text-m); } .sw { font-size: 24px; } .folder { --lid: 54px; padding: 12px 11px; } .lid { font-size: 25px; } .in { min-height: calc(100cqh - 2 * var(--lid) - 31px); padding-inline: 14px; } .leaves li { font-size: 25px; gap: 10px; } .leaves [data-el="meta"] { font-size: var(--text-m); } .leaf .big { font-size: 34px; } .price { font-size: 32px; } .hint, .cap-of { font-size: var(--text-m); } .stamp .main { font-size: 36px; } }
 @container (min-width: 340px) {
-  .gauge .seal { right: -20px; top: -60px; width: 210px; } .leaf { justify-content: center; padding: 10px 22px; } .leaf .big { font-size: 48px; } .leaf .typed { font-size: 17px; } .art { position: absolute; right: 22px; top: 50%; translate: 0 -50%; width: 42cqw; max-width: 230px; margin: 0; }
+  .gauge .seal { right: -20px; top: -60px; width: 210px; } .leaf { justify-content: center; padding: 10px 22px; } .leaf .big { font-size: min(48px, 9.2cqw); } .leaf .typed { max-width: 46cqw; font-size: 17px; } .art { position: absolute; right: 22px; top: 50%; translate: 0 -50%; width: 38cqw; max-width: 230px; margin: 0; }
   .huge { font-size: clamp(80px, 50cqh, 120px); } .leaves li { font-size: 30px; } .leaves [data-el="meta"] { font-size: 19px; }
 }
 @container (min-width: 440px) {
