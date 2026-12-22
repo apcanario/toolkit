@@ -62,9 +62,9 @@ button { font: inherit; color: inherit; border-radius: var(--radius); cursor: po
 .tick { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: var(--space-snug); width: 100%; min-height: var(--target); padding: 0 var(--space-edge); font: 400 clamp(20px, 13cqw, var(--text-tile))/1 var(--head); text-transform: uppercase; background: none; border: 0; }
 .tick + .tick { border-top: var(--rule); }
 .box { flex: none; width: 36px; height: 36px; border: var(--rule); }
-.box::after { content: ""; display: block; height: 100%; background: var(--on-fill); clip-path: polygon(18% 50%, 28% 40%, 43% 55%, 73% 24%, 83% 34%, 43% 75%); mask: linear-gradient(#000, #000) 0 0 / 0% 100% no-repeat; }
+.box::after { content: ""; display: block; height: 100%; background: linear-gradient(var(--on-fill), var(--on-fill)) 0 0 / 0% 100% no-repeat; clip-path: polygon(18% 50%, 28% 40%, 43% 55%, 73% 24%, 83% 34%, 43% 75%); }
 .tick[aria-checked="true"] .box { background: var(--fill); }
-.tick[aria-checked="true"] .box::after { mask-size: 100% 100%; transition: mask-size var(--time-draw) ease-out; }
+.tick[aria-checked="true"] .box::after { background-size: 100% 100%; transition: background-size var(--time-draw) ease-out; }
 .tick:active:not(:disabled) .box { outline: var(--line-width-strong) solid var(--line); outline-offset: 3px; }
 .tick:disabled { opacity: var(--dim); cursor: default; }
 
