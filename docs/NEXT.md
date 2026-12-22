@@ -12,6 +12,7 @@ Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/li
 - rstr has no `design/tokens.json`. When the app gets one, `source.file` in `ui/fronts/rstr/design/gallery.json` names it, and the names leave `add`.
 - For the next change of `ui/lib/README.md` (S6 did not touch `ui/lib/`): it says two looks, there are four; and an app with no token file has its CSS as `source.file`, with each literal in `add`.
 - For S7 and S8: a class on a place is all that reaches a live element, a `style` or another attribute does not. A drawing that goes out of a control needs a box of its own that cuts it, or the board test calls it too wide.
+- WebKit on a runner: in the first page of a cold browser one of the first swaps takes 230 to 295 ms, one time; no look, order or shadow causes it (nine variants, 21 to 37 ms). The swap test logs that round and does not judge it. A real iPhone was not measured.
 - A swap goes to each look in the tests now: with eight looks the test has 56 swaps.
 
 ## Open from S5
