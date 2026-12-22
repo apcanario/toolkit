@@ -324,13 +324,15 @@ class GuardAndTemplateUpdates(Case):
 
     def test_each_new_line_of_the_filter_is_asked_for_and_fix_adds_it(self):
         lines = ("scripts/guard/**", ".github/workflows/gate.yml", ".github/workflows/guard.yml",
-                 ".github/dependabot.yml", ".copier-answers.yml", "backlog/**")
+                 ".github/dependabot.yml", ".copier-answers.yml", "backlog/**", "scripts/release/**",
+                 ".github/workflows/release.yml")
         for glob in lines:
             self.change(".github/workflows/pages.yml", f"      - '{glob}'\n", "")
         self.assertEqual(self.found(), ["an update of the guard starts a deploy (pages.yml)",
                                         ".copier-answers.yml starts a deploy (pages.yml)",
                                         ".github/dependabot.yml starts a deploy (pages.yml)",
-                                        "a file in backlog/ starts a deploy (pages.yml)"])
+                                        "a file in backlog/ starts a deploy (pages.yml)",
+                                        "an update of the release path starts a deploy (pages.yml)"])
         self.assertEqual(drift.fix_deploy(self.repo), ["repaired .github/workflows/pages.yml"])
         body = (self.repo / ".github/workflows/pages.yml").read_text()
         for glob in lines:

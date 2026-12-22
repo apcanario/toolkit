@@ -24,6 +24,9 @@ FILES[".agent/gate.py"] = ROOT / "gate" / "gate.py"
 FILES[".agent/board.py"] = ROOT / "board" / "board.py"                      # used when the repo has backlog/
 TOKENS = {"tools/tokens.mjs": ROOT / "tokens" / "check.mjs"}                # only when the repo has the token file
 TOKEN_FILE = "design/tokens.json"
+# Written only when the repo has none, and not asked for by --check: a guard that was installed before it stays whole.
+GITLEAKS = {".gitleaks.toml": HERE / "gitleaks.toml"}
+ALLOWED = r"^\.agent/guard\.lock$"                                        # the one path of its one exception
 SETTINGS = ".claude/settings.json"                                         # merged: a repo has its own keys
 OLD_HOOK = "print-next.sh"
 
@@ -85,6 +88,12 @@ def install(repo):
     for name, src in SEEDS.items():
         if not (repo / name).exists():
             write(repo / name, src.read_text(encoding="utf-8"))
+    for name, src in GITLEAKS.items():
+        if not (repo / name).exists():
+            write(repo / name, src.read_text(encoding="utf-8"))
+        elif ALLOWED not in (repo / name).read_text(encoding="utf-8", errors="replace"):
+            print(f"note: {name} is the repo's own and was not changed. gitleaks takes a sha256 in {guard.LOCK} for a key "
+                  f"(the name tools/tokens.mjs): add the `[[allowlists]]` block of the toolkit's guard/gitleaks.toml to it")
     write(repo / SETTINGS, json.dumps(settings, indent=2) + "\n")
     (repo / ".claude" / "hooks" / OLD_HOOK).unlink(missing_ok=True)
     lock = {"toolkit": version(), "files": {n: guard.digest(s.read_bytes()) for n, s in sorted(files.items())}}
@@ -119,7 +128,7 @@ def main(argv=None):
     a = p.parse_args(argv)
     if a.list:
         print("\n".join([*FILES, *(f"{n}  (when the repo has {TOKEN_FILE})" for n in TOKENS),
-                         *(f"{n}  (when the repo has none)" for n in SEEDS),
+                         *(f"{n}  (when the repo has none)" for n in [*SEEDS, *GITLEAKS]),
                          f"{SETTINGS}  (merged)", f"{guard.LOCK}  (written)"]))
         return 0
     if not a.repo or not (pathlib.Path(a.repo) / ".git").exists():

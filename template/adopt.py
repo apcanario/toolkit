@@ -43,7 +43,7 @@ CODE_DIRS = ("src", "www", "tests", "test", "tools", "public", "android", ".gith
 CODE_EXT = (".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".html", ".css", ".json", ".webmanifest", ".py", ".sh", ".toml")
 DONE = re.compile(r"\b(done|closed|shipped|finished)\b", re.I)
 DROPPED = re.compile(r"\b(dropped|rejected|withdrawn)\b", re.I)
-SAFE_KEYS = ("guard", "answers", "dependabot", "backlog", ".agent", ".agents", ".claude")   # no build reads these
+SAFE_KEYS = ("guard", "answers", "dependabot", "backlog", "release", ".agent", ".agents", ".claude")   # no build reads these
 NAMES = r"(?:^|[\s\"'`(=,\[])(?:\./)?%s/"                 # a path that starts with the folder; not a part of a URL
 ASK_KEYS = {"docs": NAMES % "docs", "portfolio": NAMES % "portfolio", "design": NAMES % "design",
             "md": r"\.md[\"'`)\s,]|markdown|\.md$"}
@@ -205,6 +205,25 @@ class Run:
         else:
             self.did.append("guard: " + got.stdout.strip().splitlines()[0])
         return got.returncode, got.stdout
+
+    def listing(self):
+        """The Play length and picture checks read fastlane/metadata/android only (release/README.md)."""
+        if not self.facts()["android"]:
+            return
+        base = "fastlane/metadata/android"
+        have = [f for f in self.files() if f.startswith(base + "/") and f.endswith(("title.txt", "short_description.txt", "full_description.txt"))]
+        old = [f for f in self.files() if f.startswith("store/") and f.endswith((".md", ".txt"))]
+        pictures = [f for f in self.files() if f.startswith("store/") and f.endswith((".png", ".jpg", ".jpeg", ".webp"))]
+        if old and len(have) < 3:
+            self.hand.append(f"listing: the store text is in {shorten(old, 6)}. `release.py listing` and the gate part `release` "
+                             f"read only `{base}/<locale>/`: move it there as `title.txt` (30 characters), "
+                             "`short_description.txt` (80), `full_description.txt` (4,000), one file each, the text alone"
+                             + (f"; the pictures ({len(pictures)} in store/) as `images/icon.png` (512x512), "
+                                "`images/featureGraphic.png` (1024x500), `images/phoneScreenshots/`" if pictures else "")
+                             + ". Then `python3 scripts/release/release.py listing`")
+        elif len(have) < 3:
+            self.hand.append(f"listing: no store text was found. Before an upload to Play: `{base}/en-US/title.txt`, "
+                             "`short_description.txt`, `full_description.txt` (release/README.md)")
 
     # ---------- 3. the board ----------
 
@@ -487,16 +506,45 @@ class Run:
         fixed = sorted({d for d in done if d.startswith("repaired")})
         if fixed:
             self.did.append("deploy filter: " + ", ".join(fixed))
-            loose = [n.split(" ", 1)[1] for n in fixed
-                     if re.search(r"(?m)^\s*-?\s*uses:\s*[^#\s]+@(?![0-9a-f]{40}\b)", self.read(n.split(" ", 1)[1]))]
-            self.hand.append("workflows: " + ", ".join(n.split(" ", 1)[1].rsplit("/", 1)[1] for n in fixed) + " changed, so "
-                             "the check `gate` now reads each with actionlint and zizmor (guard/README.md, step 4)"
-                             + (". Not pinned by commit yet: " + ", ".join(l.rsplit("/", 1)[1] for l in loose)
-                                + ": write each `uses:` as `owner/name@<40 hex> # vN`" if loose else "")
-                             + ". Run `sh scripts/guard/verify.sh --ci` on the pull request, or both tools here")
+            self.lint([n.split(" ", 1)[1] for n in fixed])
         self.hand += ["deploy filter: " + d for d in done if d.startswith("NOT repaired")]
         if not flows:
             self.kept.append("deploy filter: no workflow of this repo deploys on a push to main")
+
+    def lint(self, names):
+        """A workflow that changed is read by actionlint and zizmor in the check `gate`: pin what can be pinned, name the rest."""
+        pins, pinned, left, broad = known_pins(), [], [], []
+        for name in names:
+            text, lines = self.read(name), []
+            for n, line in enumerate(text.split("\n"), 1):
+                hit = USES.match(line)
+                if not hit or re.fullmatch(r"[0-9a-f]{40}", hit.group(3)) or hit.group(2).startswith(("./", "docker:")):
+                    lines.append(line)
+                    continue
+                major = re.match(r"v?(\d+)", hit.group(3))
+                pin = pins.get((hit.group(2).lower(), major.group(1))) if major else None
+                if pin:
+                    lines.append(f"{hit.group(1)}{hit.group(2)}@{pin[0]} # {pin[1]}")
+                    pinned.append(f"{name}:{n} {hit.group(2)}@{hit.group(3)} is now {pin[1]}")
+                else:
+                    lines.append(line)
+                    left.append(f"{name}:{n}: `{line.strip()}`")
+            if lines != text.split("\n"):
+                self.write(name, "\n".join(lines))
+            if not re.search(r"(?m)^permissions:", text):
+                broad.append(name)
+        short = ", ".join(n.rsplit("/", 1)[1] for n in names)
+        if pinned:
+            self.did.append(f"workflows: {len(pinned)} actions pinned by commit, with the pins that the toolkit uses for the "
+                            "same major version: " + "; ".join(pinned))
+        self.hand.append(f"workflows: {short} changed (the deploy filter), so the check `gate` now reads each whole file with "
+                         "actionlint and zizmor, and fails on what was there before (guard/README.md, step 4). Run both "
+                         "here, or `sh scripts/guard/verify.sh --ci` on the pull request"
+                         + ("\n      not pinned, no pin known: write each as `owner/name@<40 hex> # vN.N.N` (the commit: "
+                            "`gh api repos/<owner>/<name>/commits/<tag> --jq .sha`)\n        " + "\n        ".join(left) if left else "")
+                         + ("\n      no `permissions:` at the top, so each job has every right: add `permissions:` with "
+                            "`contents: read`, and give a job only what it needs (`pages: write`, `id-token: write`)\n        "
+                            + "\n        ".join(broad) if broad else ""))
 
     def changelog(self):
         name = (self.profile().get("paths") or {}).get("changelog") or "docs/CHANGELOG.md"
@@ -799,6 +847,25 @@ def set_script(raw, name, value):
     return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
 
 
+USES = re.compile(r"(\s*(?:-\s+)?uses:\s*)([^@\s#]+)@([^\s#]+)")
+
+
+def known_pins():
+    """(action, major version) to (commit, version): the pins in the toolkit's own workflows. The newest of a major wins."""
+    found = {}
+    files = [*(TOOLKIT / "guard" / "files" / ".github" / "workflows").glob("*.yml"), TOOLKIT / "workflows" / "full-nightly.yml",
+             TOOLKIT / "release" / "release.yml", TOOLKIT / "design" / "design-baselines.yml",
+             *(TOOLKIT / "template" / "files" / ".github" / "workflows").glob("*.yml")]
+    for path in files:
+        text = path.read_text(encoding="utf-8") if path.is_file() else ""
+        for name, sha, version in re.findall(r"uses:\s*([^@\s]+)@([0-9a-f]{40})\s+#\s*(v\d+(?:\.\d+)*)", text):
+            key = (name.lower(), version[1:].split(".")[0])
+            order = tuple(int(x) for x in version[1:].split("."))
+            if key not in found or order > found[key][2]:
+                found[key] = (sha, version, order)
+    return found
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="adopt.py", description=__doc__.splitlines()[0])
     p.add_argument("repo")
@@ -822,6 +889,7 @@ def main(argv=None):
     run.scripts()
     run.small_files()
     run.release()
+    run.listing()
     run.deploy()
     run.changelog()
     return run.report(0, run.checks())

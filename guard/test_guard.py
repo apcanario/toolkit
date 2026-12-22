@@ -439,6 +439,48 @@ class Install(Repo):
         self.commit("tokens")
         self.assertIn("FAIL files: tools/tokens.mjs is not the toolkit's version", self.sh("verify.sh")[1])
 
+    def test_the_gitleaks_file_is_written_once_and_a_guard_without_it_stays_whole(self):
+        want = (HERE / "gitleaks.toml").read_text(encoding="utf-8")
+        self.assertEqual((self.repo / ".gitleaks.toml").read_text(encoding="utf-8"), want)
+        self.assertIn(install.ALLOWED, want)
+        self.assertNotIn(".gitleaks.toml", (self.repo / ".agent/guard.lock").read_text())
+        (self.repo / ".gitleaks.toml").unlink()                       # a guard that was installed before this file
+        self.assertEqual(self.check()[0], 0)
+        self.put(".gitleaks.toml", "[extend]\nuseDefault = true\n")    # the repo's own: kept, and the block is named
+        with mock.patch("builtins.print") as said:
+            install.install(self.repo)
+        self.assertEqual((self.repo / ".gitleaks.toml").read_text(), "[extend]\nuseDefault = true\n")
+        self.assertIn("add the `[[allowlists]]` block", " ".join(str(c.args[0]) for c in said.call_args_list))
+
+    @need("gitleaks")
+    def test_a_fresh_install_with_a_token_file_passes_the_scan_and_a_made_up_token_is_still_found(self):
+        self.put("design/tokens.json", "{}\n")
+        with mock.patch("builtins.print"):
+            install.install(self.repo)
+        self.assertIn("tools/tokens.mjs", (self.repo / ".agent/guard.lock").read_text())
+        self.records()
+        self.commit("the token check")
+        code, out = self.sh("verify.sh")
+        self.assertEqual(code, 0, out)
+        self.assertIn('"secrets"', out)
+        (self.repo / ".gitleaks.toml").unlink()                       # without the file: the finding that rdr had
+        self.commit("no exception")
+        code, out = self.sh("verify.sh")
+        self.assertIn("FAIL secrets", out)
+        self.assertIn(".agent/guard.lock", out)
+        self.git("reset", "-q", "--hard", "HEAD~1")
+        made_up = "tk_live_" + "9fQ2xLmZ81pRvT4cWy7BnH3sKd06JaEu"
+        self.put("src/app.txt", f'api_token = "{made_up}"\n')
+        lock = json.loads((self.repo / ".agent/guard.lock").read_text())
+        lock["files"]["tools/token-extra"] = made_up                   # in the lock, but not a sha256
+        self.put(".agent/guard.lock", json.dumps(lock, indent=2) + "\n")
+        self.commit("planted")
+        code, out = self.sh("verify.sh")
+        self.assertEqual(code, 1)
+        found = re.findall(r"File:\s+(\S+)", out)
+        self.assertEqual(sorted(found), [".agent/guard.lock", "src/app.txt"])
+        self.assertNotIn(made_up, out)
+
     def test_a_broken_settings_file_stops_before_the_first_write(self):
         shutil.rmtree(self.repo / "scripts")
         self.put(".claude/settings.json", "{ not json")

@@ -49,7 +49,7 @@ class WorkflowsTemplateTests(unittest.TestCase):
         self.assertEqual(len(blocks), 3)
         for block in blocks:
             filters = drift.push_filter(block)
-            for key in ("guard", "answers", "dependabot", "backlog", "docs", ".agent", ".claude"):
+            for key in ("guard", "answers", "dependabot", "backlog", "release", "docs", ".agent", ".claude"):
                 for probe in drift.PROBES[key]:
                     self.assertFalse(drift.starts(filters, probe), f"{probe} starts a deploy:\n{block[:300]}")
             # a file that a build reads is never ignored
