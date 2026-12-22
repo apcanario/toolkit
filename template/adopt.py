@@ -457,6 +457,13 @@ class Run:
         fixed = sorted({d for d in done if d.startswith("repaired")})
         if fixed:
             self.did.append("deploy filter: " + ", ".join(fixed))
+            loose = [n.split(" ", 1)[1] for n in fixed
+                     if re.search(r"(?m)^\s*-?\s*uses:\s*[^#\s]+@(?![0-9a-f]{40}\b)", self.read(n.split(" ", 1)[1]))]
+            self.hand.append("workflows: " + ", ".join(n.split(" ", 1)[1].rsplit("/", 1)[1] for n in fixed) + " changed, so "
+                             "the check `gate` now reads each with actionlint and zizmor (guard/README.md, step 4)"
+                             + (". Not pinned by commit yet: " + ", ".join(l.rsplit("/", 1)[1] for l in loose)
+                                + ": write each `uses:` as `owner/name@<40 hex> # vN`" if loose else "")
+                             + ". Run `sh scripts/guard/verify.sh --ci` on the pull request, or both tools here")
         self.hand += ["deploy filter: " + d for d in done if d.startswith("NOT repaired")]
         if not flows:
             self.kept.append("deploy filter: no workflow of this repo deploys on a push to main")
@@ -520,7 +527,7 @@ class Run:
         files = drift.read_dir(self.repo)
         found, unknown = [], []
         for check in (drift.claude_md, drift.profile, drift.hook, drift.deploy, drift.nightly,
-                      lambda f: drift.guard_check(f, TOOLKIT), lambda f: drift.template(f, TOOLKIT)):
+                      lambda f: drift.guard_check(f, TOOLKIT), lambda f: drift.template(f, self.toolkit())):
             try:
                 found += check(files)
             except drift.NotChecked as e:
@@ -538,6 +545,11 @@ class Run:
                              ".agent/profile.toml")
         self.hand += [f"drift: {t}" for t in open_ if not re.search(r"no full-nightly|starts a deploy|^CLAUDE\.md", t)]
         return out
+
+    def toolkit(self):
+        """The toolkit whose history has the commit of the answers file: a local source, else this one."""
+        local = pathlib.Path(self.source)
+        return local.resolve() if (local / "copier.yml").is_file() else TOOLKIT
 
     def report(self, code=0, checks=()):
         f = sys.stdout

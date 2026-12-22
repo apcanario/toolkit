@@ -1,6 +1,7 @@
 # Changelog
 
-## 2026-12-22 — v0.24.0 (Step P12, the gaps of the pilot, and `adopt.py`)
+## 2026-12-22 — v0.25.0 (Step P12, the gaps of the pilot, and `adopt.py`)
+v0.24.0 is step P10 (its pull request was open first).
 The pilot of the shared pipeline (rdr) found eleven gaps. Each has a test that fails on v0.23.0.
 - `template/adopt.py` (new): an old repo takes the pipeline with one command: the template with the targets that the repo shows, the guard, the board from `docs/BACKLOG.md` with no line lost, a first `gate.toml` where each file is in a list, the profile fields, the scripts, the deploy filter, a changelog entry, then `verify.sh`, `install.py --check` and the comparisons of `drift.py`. It ends with the list "decide by hand". Tried on scratch copies of ten repos (`docs/NEXT.md`).
 - `copier.yml`: `/README.md`, `/media.toml` and `/capacitor.config.json` are named from the root, so an update brings `design/README.md` (1). An old repo gets no `capacitor.config.json`.

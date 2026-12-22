@@ -99,7 +99,7 @@ Token CSS check built (`v0.23.0`, 2026-12-22, step G4): `tokens/check.mjs` (buil
 - `rdr` has its own `tests/tokens.test.mjs` and proof script; replace them with a copy of `check.mjs` and a states file.
 - `design/README.md` still lists `style-dictionary` in a product's `devDependencies`; nothing needs it. `design/check.py lint` compares `design/tokens.css`; an app that ships the CSS has it outside `design/`.
 
-Gaps of the pilot closed, and `template/adopt.py` (`v0.24.0`, 2026-12-22, step P12): one command for an old repo. `CHANGELOG.md` lists the eleven repairs.
+Gaps of the pilot closed, and `template/adopt.py` (`v0.25.0`, 2026-12-22, step P12): one command for an old repo. `CHANGELOG.md` lists the eleven repairs.
 
 ## Open from P12
 `adopt.py` on scratch copies (not pushed), 22 Dec 2026. "By hand" counts the lines of DECIDE BY HAND without the two that every repo has (router text; commit and ruleset).
@@ -107,7 +107,7 @@ Gaps of the pilot closed, and `template/adopt.py` (`v0.24.0`, 2026-12-22, step P
 ADOPT_TABLE
 
 - The recipe for the roll-out: `template/README.md`, "An old repo takes the pipeline". In short: branch, `adopt.py`, work the list DECIDE BY HAND, `npm ci` and `sh scripts/guard/verify.sh`, commit, pull request.
-- Each repo that has the guard (ram, rdr) is behind after v0.24.0: `guard/install.py` again. rdr then has `tools/tokens.mjs` in its lock.
+- Each repo that has the guard (ram, rdr) is behind after v0.25.0: `guard/install.py` again. rdr then has `tools/tokens.mjs` in its lock.
 - `adopt.py` reads a row as a top-level list item or a table row. It does not know which table is an index of other rows (rstr, groovebox: the bundle table), and it makes each open row `inbox`.
 - A repo whose check needs a server (shomen-sports) or Python Playwright (4rk4d3) gets a `gate.toml` that fails until the check can run on a clean machine.
 - `drift.py` now names a guard repo with no nightly run. The vault's profile format does not know `[on_purpose]` yet.
