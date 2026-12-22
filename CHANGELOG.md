@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-22 — Step S7b: grv, the last look (no version)
+- `ui/fronts/grv/`: the groovebox in look 6 of the app, all 12 parts in both modes. Three grounds: the body is empty, a key can be pressed, a window shows something. A key that is held has the hatched frame of "next bar", and its colour runs in from the left; a switch is a key that slides over its track; Play runs the head over the pattern and counts the beats; the slider is a dial with a fader. The dark mode is drawn for the gallery. The front check gives 0 faults.
+- The tokens come from the app's `design/look6/tokens.json`; the face is the app's own file of DM Sans.
+- `docs/plans/s7b/`: the script that draws the markup, each part beside the app, and the board with all nine looks.
+
+## 2026-12-22 — Step S8: academy and rlx (no version)
+- `ui/fronts/{academy,rlx}/`: two new looks, all 12 parts in both modes. academy is the course site: figures (a decision tree, a range, a heat matrix, a flow) and objects as reliefs, whose lines go out from the core when a hand comes. rlx is the pixel arcade: the paddle, the bricks, the balls, the tide, the boat; what moves goes in steps. Both take their two modes from the token file of the app and pass the front check with 0 faults.
+- `docs/plans/s8/`: the two scripts that draw the markup, and each part beside the app.
+- esc and ram: the tile answers when its note opens. The rule never matched on the board. A test asks each look for it.
+- `ui/lib/README.md`: what the drawing of the last looks taught.
+
 ## 2026-12-22 — Step S9: the switchboard page (no version)
 - `ui/gallery/board.js`: a look that is not in the page comes when its switch gets a pointer, the focus or a tap. One hook for the host page: `globalThis.switchboard` (`load`, `shown`, `failed`). One that does not come is said in words, and the old look stays.
 - `ui/gallery/board_build.py --files`: the parts as files, and small pages round them that need no script. A site with a frame of its own calls `read`, `write_files`, `grid`, `switches`, `dots`, `data`. The grid is dressed without a browser (`board_still.py`).

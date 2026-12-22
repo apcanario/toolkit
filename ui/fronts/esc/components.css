@@ -245,7 +245,7 @@ svg { display: block; pointer-events: none; }
 .stage .pan { position: absolute; inset: 0; width: 100%; }
 .stage circle { transition: fill var(--time-release) ease; }
 /* the pan answers: a field sounds while the toast is there */
-.page:has(+ [data-el="toast"] :popover-open) .pan circle:nth-child(1) { fill: var(--lit); stroke: var(--ring); stroke-width: 14; stroke-opacity: .3; paint-order: stroke; }
+[data-el="toast"]:has(:popover-open) ~ .page .pan circle:nth-child(1) { fill: var(--lit); stroke: var(--ring); stroke-width: 14; stroke-opacity: .3; paint-order: stroke; }
 .ding { width: 46%; min-width: 66px; aspect-ratio: 1; border-radius: 50%; font: italic 400 clamp(24px, 13cqh, 32px)/1 var(--font-display); }
 .toast {
   position: fixed; inset: auto 0 calc(var(--foot, 0px) + 16px); width: fit-content; min-width: min(340px, 100% - 24px); max-width: calc(100% - 24px); margin: 0 auto; padding: 10px 10px 10px 22px; align-items: center; gap: 8px;

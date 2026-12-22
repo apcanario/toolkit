@@ -1,0 +1,40 @@
+{
+  "source": {
+    "repo": "https://github.com/apcanario/4rk4d3",
+    "file": "design/tokens.json",
+    "commit": "d19bd0b510d1303b64271992e5efb9d927395de1",
+    "sha256": "429298419f75de916d87285c01d22fa7fe55cfdcc10432680622725d83bc4c3c"
+  },
+  "mode": "light",
+  "pairs": [
+    { "fg": "ink", "bg": "sky-top" },
+    { "fg": "ink", "bg": "sky-bottom" },
+    { "fg": "ink", "bg": "sand" },
+    { "fg": "ink", "bg": "foam" },
+    { "fg": "ink", "bg": "sea-1" },
+    { "fg": "ink", "bg": "dusk-sky-top" },
+    { "fg": "on-body", "bg": "coral" },
+    { "fg": "on-body", "bg": "brick-8" }
+  ],
+  "add": {
+    "font": ["\"rlx/Jersey 10\", ui-monospace, monospace", "The app has no word and no face. A pixel face with an open licence: a capital is ten dots high, and 2 and 5 are read at once"],
+    "t1": ["18.29px", "The size at which a dot of the face is 1 px"],
+    "t15": ["27.43px", "The same, 1.5 px: whole dots on a phone"],
+    "t2": ["36.57px", "The same, 2 px"],
+    "t3": ["54.86px", "The same, 3 px: the dot of the drawings"],
+    "t6": ["109.7px", "The same, 6 px"],
+    "u": ["3px", "The app draws 135 units over the width of the screen: 2 to 3 px for each unit on a phone. Here a unit is 3 px at each width, so a dot is a dot"],
+    "on-body": ["#241e38", "The app's keel colour of the light mode: words on a coral body or a brick. The bricks have the same colours in both modes, so their words too"],
+    "body-blue": ["#78b4d8", "The app's brick row 8, in both modes: the second control"],
+    "lit": ["52%", "A literal in the app's shared/tokens.js (HIGHLIGHT_AMOUNT .48): how much of its colour the light line under the top edge of a body keeps"],
+    "dark-line": ["62%", "A literal in the app's shared/tokens.js (SHADE_AMOUNT .38): the same of the dark line at its foot"],
+    "rim": ["30%", "A literal in the app's shared/tokens.js (EDGE_AMOUNT .7): how much of its colour the line round a body keeps"],
+    "drop": ["80%", "A literal in the app's hub/cards.js: the sand in the shade under a ball"],
+    "time-step": ["0.32s", "The app moves by whole units. What moves here goes in steps, not in a curve"],
+    "time-tide": ["0.45s", "The app has no part that opens: the time in which the tide goes out"]
+  },
+  "other": {
+    "$set": "dark",
+    "lit": "76%"
+  }
+}

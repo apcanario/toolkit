@@ -1,5 +1,5 @@
 {
- "looks": 7,
+ "looks": 9,
  "parts": 12,
  "libraries": 1,
  "library": {
@@ -23,9 +23,17 @@
    "kB": 72.3,
    "fonts_kB": 33.2
   },
+  "academy": {
+   "kB": 74.5,
+   "fonts_kB": 61.6
+  },
   "rstr": {
    "kB": 48.3,
    "fonts_kB": 84.8
+  },
+  "rlx": {
+   "kB": 79.4,
+   "fonts_kB": 13.3
   },
   "grv": {
    "kB": 54.9,
@@ -40,10 +48,10 @@
   "date": "2026-12-22",
   "cpu": 6,
   "width": 390,
-  "runs": 42,
-  "looks": 6,
-  "median": 98,
-  "worst": 170,
+  "runs": 63,
+  "looks": 9,
+  "median": 122,
+  "worst": 198,
   "limit": 200
  }
 }
