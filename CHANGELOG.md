@@ -4,7 +4,18 @@
 - `tokens/extract.py`: the set names say what the sets hold. A dark-first CSS (`:root` dark, light by a media query or `data-theme`) gave a set `light` with the dark values; now the base set is `dark`, the override `light`, and the file has `"base": "dark"`. Evidence: `color-scheme`, then a `prefers-color-scheme` or `data-theme` block of the page (not what `:not()` names), then the luminance of ground and text. With none, the base set is `base` and the report says why. A light-first file is written byte for byte as before. `build.mjs` and `contrast.py` read `base`.
 - Files committed before: `--check` still passes (exit 0) and prints a `warning:` line on a dark-first one. Extracted again with `--force` they change set names (seen in `learning` and `groovebox`; the built CSS is the same). Read a re-extracted file only with the tools of this version or later.
 - `tokens/showcase.py`, `showcase.html`, `showcase.css`: one page for a token file, with no script, painted with the file's own ground, text and font. No pair is guessed and nothing unmeasured is shown as measured.
-- 15 new tests (`tokens/`), 1 new build test.
+- `design/check.py`: a token file whose base is not light is a finding, not a crash.
+- 15 new tests (`tokens/`), 1 new build test, 1 new test in `design/`.
+
+## 2026-12-22 — v0.18.0 (Step P9, directions, lock and drift checks)
+- `design/directions.py`: three directions of a product (two proposals and the usual as control) on three screens with real content. A direction is a token file, an order of the content blocks and a few lines of layout with tokens only. The rule pack runs on all 18 pages; four pictures and one live page for a phone. A direction that fails is not shown, with the reason, exit 1.
+- `design/lock.py`: writes the winner into a product: tokens, layout, fonts, a `DESIGN.md` skeleton with no value, the approved screens and their pictures.
+- `design/check.py lint`: token file, contrast, stale CSS, kit copy, `stylelint-declaration-strict-value` 1.13.0 with core rules for what it lets through, and `literals.mjs` for a colour in a string of JS or TS, with an allow list that needs a reason.
+- `design/check.py screens` and `design/screens.mjs`: `toHaveScreenshot` against `design/approved/`, in GitHub Actions only. `design-baselines.yml` makes new pictures.
+- `design/capacitor-checklist.md`, against Capacitor 9.2.0 and the Android documents.
+- `ui/check.mjs`: `COLOURS`, `HEX` and `COLOUR_FN` are now exported; nothing else changed. New exports `toolkit/design/screens` and `toolkit/design/stylelint`. New optional peers `stylelint` 18.2.0 and the plugin.
+- Fixture `design/fixtures/tern/`: an invented ferry timetable. 25 Python and 6 Node tests.
+- After the review: tags and attributes by an allow list, read by a parser (a style with no quotes or in capitals passed); `layout.css` cannot paint the page or add words; an unknown token name and `@import` fail; a colour word in `color-mix()` or `light-dark()` in code is found; `lock.py --force` keeps files that are not of the look, and changes nothing when a source is missing; a broken run does not block the next.
 
 ## 2026-12-22 — v0.17.0 (Step E1 gaps, forms that passed the fact gate)
 - `narrative/extract.py` reads more forms. Numbers: `41k`, `2.5M`, `41 thousand`, `4173x`, `x4173`, each number of `1/4173` and `3-5 days`, `41st`, and words (`forty-one thousand`, `a dozen`, `ten weeks`). Quotes: single marks, guillemets, low marks, four or more words in italics, a quote around a code word. Names in inline code that holds words. Days: `May 3`, `3rd of May`.

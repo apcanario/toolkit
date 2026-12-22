@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{product}} directions</title>
+<style>
+{{faces}}
+{{kit}}
+</style>
+<style id="look"></style>
+<style>
+/* the bar is the tool's own: neutral, so that it belongs to no direction */
+#bar, #bar * { all: revert; box-sizing: border-box; font: 500 15px/1.35 system-ui, sans-serif; letter-spacing: 0; }
+#bar { position: sticky; top: 0; z-index: 9; padding: max(8px, env(safe-area-inset-top)) 10px 8px; background: #2c2c30; color: #fff; color-scheme: dark; }
+#bar div { display: flex; gap: 6px; margin-block-end: 6px; }
+#bar button { flex: 1; min-height: 44px; padding: 0 6px; border: 1px solid #8a8a92; border-radius: 8px; background: #2c2c30; color: #fff; }
+#bar button[aria-pressed="true"] { background: #fff; color: #18181b; }
+#bar p { margin: 0; font-size: 13px; color: #dcdce2; }
+</style>
+</head>
+<body>
+<nav id="bar" aria-label="Directions">
+<div id="letters"></div>
+<div id="screens"></div>
+<p id="about"></p>
+{{gone}}
+</nav>
+<div id="stage"></div>
+<script type="application/json" id="data">{{data}}</script>
+<script type="module">
+{{script}}
+</script>
+<script type="module">
+const data = JSON.parse(document.getElementById('data').textContent), $ = id => document.getElementById(id), letters = Object.keys(data.looks);
+const now = { look: letters[0], screen: data.screens[0][0], theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light' };
+const button = (text, on, press) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.setAttribute('aria-pressed', on()); b.onclick = () => { press(); draw(); }; b.on = on; return b; };
+$('letters').append(...letters.map(l => button(l, () => now.look === l, () => { now.look = l; })), button('Dark', () => now.theme === 'dark', () => { now.theme = now.theme === 'dark' ? 'light' : 'dark'; }));
+$('screens').append(...data.screens.map(([name, title]) => button(title, () => now.screen === name, () => { now.screen = name; })));
+function draw() {
+  const look = data.looks[now.look];
+  document.documentElement.dataset.theme = now.theme;
+  $('look').textContent = look.style;
+  $('stage').innerHTML = look.main[now.screen];
+  $('about').textContent = `${now.look}: ${look.name}. ${look.idea}${look.missed ? ` Contrast not measured: ${look.missed} case(s).` : ''}`;
+  for (const b of document.querySelectorAll('#bar button')) b.setAttribute('aria-pressed', b.on());
+}
+draw();
+</script>
+</body>
+</html>

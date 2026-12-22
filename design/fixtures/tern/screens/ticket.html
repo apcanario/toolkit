@@ -1,0 +1,33 @@
+<!-- title: Buy a ticket -->
+<!-- block: head -->
+<header class="d-head"><p class="d-label d-quiet">Tuesday 9 June, pier 2</p><h1>Vorn to Holm</h1></header>
+<!-- block: times -->
+<section data-as="k-card d-stack" aria-label="Times">
+  <p class="d-display d-num">09:40</p>
+  <p>Arrives at 10:55, after 1 hour 15 minutes.</p>
+</section>
+<!-- block: facts -->
+<ul class="d-list">
+  <li data-as="k-row"><span class="d-what">Boat</span><span>MV Auk</span></li>
+  <li data-as="k-row"><span class="d-what">Bike places</span><span>6 of 20 are free</span></li>
+  <li data-as="k-row"><span class="d-what">Sea</span><span>Slight, wind from the west</span></li>
+</ul>
+<!-- block: fare -->
+<section class="d-stack" aria-label="Fare">
+  <h2>Fare</h2>
+  <div class="k-choice" id="fare" aria-label="Kind of ticket">
+    <button class="k-chip" type="button" value="single" aria-checked="true">Single 14.50</button>
+    <button class="k-chip" type="button" value="return">Return 24.00</button>
+    <button class="k-chip" type="button" value="week">Week 61.00</button>
+  </div>
+  <div class="k-pager" id="people" data-k-at="2" data-k-count="8" data-k-text="{at} adults" aria-label="Adults">
+    <button class="k-button" type="button" data-k-step="-1" aria-label="One less">&minus;</button>
+    <output>2 adults</output>
+    <button class="k-button" type="button" data-k-step="1" aria-label="One more">+</button>
+  </div>
+</section>
+<!-- block: pay -->
+<section class="d-pay d-stack" aria-label="To pay">
+  <p class="d-sum"><span class="d-label d-quiet">To pay, in euro</span> <span class="d-title d-num">29.00</span></p>
+  <button class="k-button k-primary" type="button">Pay and get the ticket</button>
+</section>

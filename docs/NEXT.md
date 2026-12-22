@@ -15,16 +15,24 @@ Component kit built (`v0.15.0`, 2026-12-22, step G6): `ui/`. Ten components, 93 
 Showcase built (`v0.19.0`, 2026-12-22, step G3): `tokens/showcase.py`, one page for a token file; `extract.py` names the sets by what they hold.
 
 ## Open from G3
-- Merge the toolkit pull request before the portfolio one (the portfolio pins a commit of this branch).
+- The portfolio pull request waits until more systems have a token file; it pins the toolkit merge commit.
 - `learning` and `groovebox`: extract again with `--force` to get true set names; the built CSS does not change.
 - No repo declares `@pairs`, so no showcase passes or fails a pair. None names type sizes.
 - `ui/gallery/build.py` and `showcase.py` are not joined.
+
+Directions built (`v0.18.0`, 2026-12-22, step P9): `design/`. Three looks to four pictures, the lock of the winner, and the drift checks. No product uses it yet.
+
+## Open from P9
+- G7 (`new-system.py`) writes `<letter>/tokens.json`: the format is in `design/README.md`, "The token file". `design/check.py` has `token_findings(path)`, which says if a file is good.
+- P2 (project template) copies `design/design-baselines.yml` to `.github/workflows/` and the `[smoke]` lines of `design/README.md` to `.agent/gate.toml`.
+- Nobody has checked `design/capacitor-checklist.md` on a device, and the lines with **[?]** need an official document. capacitorjs.com was not open to the build session.
+- `design-baselines.yml` has not run in a repo yet. Its artifact cannot be downloaded in a cloud session that blocks `*.blob.core.windows.net`.
+- A sticky panel over text is a `rhythm` finding of `verify/`. A direction cannot hold a picture or a drawing yet.
 
 ## Open from G6
 - Pedro looks at the gallery (`ui/gallery/`, pictures in `ui/gallery/shots/`) and says which look is right.
 - Names that the three looks ask for and the contract does not have: pressed ground (rdr), line between tabs and border of a tab (ram, rdr), text size per component (rdr, ram), border and shadow of the segmented ground (esc). Add a name only when an app adopts the component that needs it.
 - esc: white text on its teal ground is under 4.5:1 in many places. This is the look of the app today, not a fault of the kit.
-- The general token lint is step P9.
 
 Contrast repaired (`v0.11.0`, 2026-12-22, step C3 repair): `verify/` computes the HTML text that axe leaves undecided. On the portfolio site 0 findings; what is left not measured is SVG text only (3,544 cases on 12 pages). To unblock C3, pin the portfolio to the merge commit of this step. Repos that copied `workflows/full-nightly.yml` need `include-hidden-files: true` on their ledger uploads.
 

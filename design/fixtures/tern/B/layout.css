@@ -1,0 +1,13 @@
+/* The page is a log: a line of time down the left, and a dark panel at the foot, under the thumb. */
+.d-list { display: grid; }
+.d-next .d-list { border-inline-start: var(--ks-border) solid var(--ks-line); }
+.d-entry { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--d-space-m); align-items: baseline; padding: var(--d-space-s) 0 var(--d-space-s) var(--d-space-m); }
+.d-panel {
+  display: grid; gap: var(--d-space-m); margin: auto calc(-1 * var(--d-gutter)) calc(-1 * var(--d-gutter)); padding: var(--d-gutter);
+  background: var(--ks-accent); color: var(--ks-on-accent); border-radius: var(--ks-radius) var(--ks-radius) 0 0;
+}
+.d-panel .d-quiet { color: inherit; }
+.d-sum { display: flex; justify-content: space-between; align-items: baseline; }
+.d-next .d-panel .d-stack { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+.d-next .d-panel .d-label { grid-column: 1 / -1; }
+.d-next .d-panel .d-stack > :last-child { grid-column: 1 / -1; }
