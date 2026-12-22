@@ -4,20 +4,16 @@
 - After it: `learning` can set `paths.npm = ["kit/"]` and use `smoke.full_only` for its part `build`; a repo with private data sets `paths.data`; the vault's profile format gets both keys.
 - Left: `drift.py` does not compare the tag; a push to `main` that a workflow hides in a script is not seen by `--rules`.
 
-Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). Next rows of the plan: S2 (front check, in work), S6 to S8 (the other six looks), S9.
+Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. Next rows of the plan: S6 to S8 (the other six looks), S9.
 
 ## Open from S5
 - Pictures of each part beside the app: `docs/plans/s5/`. Pedro looks at them and at `docs/plans/s1-switchboard.html`.
 - For S6 to S8: the recipe is in `ui/lib/README.md`. Run the app at 390 px first; a part that it does not have takes the shape of its nearest relative (the switch of ram is its tick box, the pager of esc its breath ring).
-- For S2: axe cannot read a ground that is a gradient. The words were measured on the pixels one time (4.5:1 or more); that measure is not in the repo.
 - esc: the raised glass and the chosen place of the mode bar are less bright than in the app, so that white words reach 4.5:1 (the app has 3:1 to 4.4:1). The names and the reasons are in `ui/fronts/esc/design/gallery.json`.
 - A swap is slower than with the first drawing: more elements and more words that take their size from the tile; the numbers are in the pull request (limit 200 ms). The next looks must not take more.
 
-Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. Next row of the plan: S5 (esc and ram drawn from the apps), then S6 to S8.
-
 ## Open from S2
-- For S5: repair what `node ui/front-check.mjs ui/fronts/esc ui/fronts/ram` names, or give a reason under `[same_on_purpose]` in `app.toml`, then make `faults` in `ui/front-known.json` an empty list. CI fails on a line there that is repaired.
-- For S6 to S8: a new look has no line in that list. It passes the check or it does not merge.
+- For S6 to S8: a new look has no line in `ui/front-known.json`, which is empty now. It passes the check or it does not merge.
 - For S9: when the tiles of the board change, change `TILES` in `ui/front-check.mjs`. The board does not run a `front.js` yet; the check does.
 - The check does not see WebKit, the opening and closing motion itself, "chosen differs in more than its colour", and rows and cards that hold a control: no grid part has one.
 

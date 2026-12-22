@@ -9,3 +9,6 @@ parts = ["switch", "slider"]
 
 [not_shown]
 traits = ["speech", "the swipe that puts a toast away"]
+
+[same_on_purpose]
+"sheet.backdrop" = "the app has no shade and no grey: a sheet is held by its rule, and what is behind it stays as it is"
