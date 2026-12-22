@@ -14,6 +14,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import dataclass
+from decimal import Decimal
 
 MONTHS: dict[str, int] = {
     "jan": 1, "january": 1,
@@ -42,7 +43,7 @@ MONTH_CAP_RE = (
 
 URL_RE = re.compile(r"https?://[^\s<>\"'`\])]+")
 
-ISO_DATE_RE = re.compile(r"\b((?:19|20)\d{2})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\b")
+ISO_DATE_RE = re.compile(r"\b((?:19|20)\d{2})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])(?:\b|(?=T\d{2}:))")
 DMY_DATE_RE = re.compile(
     rf"\b([1-9]|[12]\d|3[01])(?:st|nd|rd|th)?\s+({MONTH_CAP_RE})\.?,?\s+((?:19|20)\d{{2}})\b"
 )
@@ -51,10 +52,43 @@ MDY_DATE_RE = re.compile(
 )
 ISO_YM_RE = re.compile(r"\b((?:19|20)\d{2})-(0[1-9]|1[0-2])\b(?!-\d{2})")
 MY_DATE_RE = re.compile(rf"\b({MONTH_CAP_RE})\.?\s+((?:19|20)\d{{2}})\b")
-DM_DATE_RE = re.compile(rf"\b([1-9]|[12]\d|3[01])(?:st|nd|rd|th)?\s+({MONTH_CAP_RE})\b")
+DM_DATE_RE = re.compile(rf"\b([1-9]|[12]\d|3[01])(?:st|nd|rd|th)?\s+(?:of\s+)?({MONTH_CAP_RE})\b")
+MD_DATE_RE = re.compile(
+    rf"\b({MONTH_CAP_RE})\.?\s+([1-9]|[12]\d|3[01])(?:st|nd|rd|th)?\b(?![.,:/-]?\d|\s*%)"
+)
+YEAR_RE = re.compile(r"(?<![\w.,/$€£-])((?:19|20)\d{2})(?![\w%]|[.,]\d)")
 
-QUOTE_RE = re.compile(r'"([^"\n]+)"|“([^”\n]+)”')
+# An apostrophe is not a quote: a single quote opens only before a word and after a non-word, never
+# in an elision ('90s, 'til, rock 'n' roll); inside, a mark between two letters is an apostrophe.
+_ELISION = r"(?!\d\ds\b|(?i:n|til|em|tis|twas|cause|bout|round)\b)"
+SINGLE_QUOTE = (
+    rf"(?<![\w'’])'{_ELISION}(?=[^\W_])(?:[^'‘\n]|(?<=\w)'(?=\w))+(?<=[^\s'])'(?![\w'])"
+    rf"|(?<!\w)‘{_ELISION}(?=\S)(?:[^‘’\n]|(?<=\w)’(?=\w))+(?<=\S)’(?!\w)"
+)
+QUOTE = (
+    r'"[^"\n]+"|“[^”\n]+”|„[^„“”"\n]+[“”"]|«[^«»\n]+»|»[^«»\n]+«|‹(?=[^\s‹›])[^‹›\n]*[^\s‹›]›|'
+    + SINGLE_QUOTE
+)
+QUOTE_RE = re.compile(QUOTE)
+# The same marks over a line end. A straight mark must sit against the words, so that a stray inch
+# sign or an unclosed quote does not pair with a later one.
+WRAPPED_QUOTE_RE = re.compile(
+    r'(?<![\w"])"(?=[^\s"])[^"]+(?<=\S)"(?![\w"])|'
+    + QUOTE.split("|", 1)[1].replace("\\n]", "]")
+)
+QUOTE_OPENERS = "\"“„«»‹'‘"
+# Four words or more in italics read as speech or a citation; less is emphasis.
+ITALIC_QUOTE_RE = re.compile(
+    r"(?<![*\w\\])\*(?=[^\s*])([^*\n]+)(?<=\S)\*(?![*\w])|(?<![_\w\\/])_(?=[^\s_])([^_\n]+)(?<=\S)_(?![_\w])"
+)
+ITALIC_QUOTE_WORDS = 4
+BLOCKQUOTE_RE = re.compile(r"^\s*(?:>\s?)+")
+CALLOUT_RE = re.compile(r"^\[!\w+\]")
+ATTRIBUTION_RE = re.compile(r"(?:^|\s+)(?:—|–|--)\s*[^\W\d_a-z][^—–]{0,60}$")
 INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
+# Inline code that holds words, not code: one to four, letters and digits only, the first with a
+# capital, and not all in capitals (`PASS` is a constant).
+CODE_WORDS_RE = re.compile(r"`(?=[A-Z])(?=[^`]*[a-z])[^\W_]+(?:[ -][^\W_]+){0,3}`")
 MD_LINK_TARGET_RE = re.compile(r"\]\([^)\n]*\)")
 HEX_HASH_RE = re.compile(r"\b(?=[0-9a-f]*[a-f])(?=[0-9a-f]*\d)[0-9a-f]{7,40}\b")
 
@@ -79,6 +113,12 @@ UNIT_ALIASES: dict[str, str] = {
     "vcpu": "vcpu", "vcpus": "vcpu",
 }
 
+SCALES: dict[str, int] = {
+    "k": 10**3, "thousand": 10**3, "hundred": 100,
+    "m": 10**6, "mn": 10**6, "million": 10**6,
+    "b": 10**9, "bn": 10**9, "billion": 10**9,
+}
+
 UNIT_WORDS_RE = "|".join(
     sorted((re.escape(k) for k in UNIT_ALIASES if k != "%"), key=len, reverse=True)
 )
@@ -91,16 +131,51 @@ DIM_RE = re.compile(
     r"(?:\s*(px|dp|pt|mm|cm|m)\b)?(?![A-Za-z0-9_])"
 )
 RATIO_RE = re.compile(r"(?<![A-Za-z0-9_.:-])(\d+(?:\.\d+)?):(\d+(?:\.\d+)?)(?![A-Za-z0-9_.:-])")
+NUM = r"\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?"
+SCALE_WORDS = r"(?:\s+|-)(?:hundred|thousand|million|billion)\b"
 CURRENCY_RE = re.compile(
     rf"(?P<approx>{APPROX_PREFIX})?(?P<sym>[$€£¥])\s*"
-    r"(?P<num>\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)(?P<scale>[kKmMbB]\b)?"
+    rf"(?P<num>{NUM})(?P<scale>(?:[kKmMbB]|bn|mn)\b|{SCALE_WORDS})?"
 )
+# "41k", "41 thousand", "2.5M", "3bn". A lower-case "m" is a metre and a "B" a byte, as before.
 NUMBER_RE = re.compile(
     rf"(?P<approx>{APPROX_PREFIX})?"
-    r"(?<![A-Za-z0-9_/.:-])(?P<num>\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)"
-    rf"(?:(?:\s*|\s*-\s*)(?P<unit>{UNIT_WORDS_RE})\b|(?:\s*)(?P<pct>%))?(?![A-Za-z0-9_])",
+    rf"(?<![A-Za-z0-9_/.:-])(?P<num>{NUM})"
+    rf"(?P<scale>(?:\s?k|(?-i:M)|bn|mn)(?![A-Za-z0-9_])|{SCALE_WORDS})?"
+    rf"(?:(?:\s*|\s*-\s*)(?P<unit>{UNIT_WORDS_RE})\b|\s*(?P<pct>%)|(?P<mult>x|\s?×)|(?:st|nd|rd|th))?(?![A-Za-z0-9_])",
     re.IGNORECASE,
 )
+# "x4173", "×4173". x86, x64 and x1 to x9 are names of things.
+MULT_PREFIX_RE = re.compile(rf"(?<![\w.@-])(?:x(?!86\b|64\b|\d\b)|×\s?)(?P<num>{NUM})(?![A-Za-z0-9_])")
+# "1/4173", "3-5 days", "24/7": every number of the chain is a number.
+CHAIN_RE = re.compile(r"(?<![\w./:#-])\d[\d,]*(?:\.\d+)?(?:[/-]\d[\d,]*(?:\.\d+)?)+(?![\d/]|-\w)")
+
+# Numbers in words. "two" to "ten" are ordinary words of prose: only with a unit ("ten weeks") are they
+# a claim. "one" alone never is.
+WORD_ONES = {w: i for i, w in enumerate(
+    "one two three four five six seven eight nine".split(), start=1)}
+WORD_TEENS = {w: i for i, w in enumerate(
+    "ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(), start=10)}
+WORD_TENS = {w: i * 10 for i, w in enumerate(
+    "twenty thirty forty fifty sixty seventy eighty ninety".split(), start=2)}
+WORD_VALUES = {**WORD_ONES, **WORD_TEENS, **WORD_TENS, "a": 1, "an": 1, "dozen": 12}
+_SP = r"(?:\s+|[-‑])"
+_ONES, _TEENS, _TENS = ("(?:" + "|".join(d) + ")" for d in (WORD_ONES, WORD_TEENS, WORD_TENS))
+_S99 = rf"(?:{_TENS}(?:{_SP}{_ONES})?|{_TEENS}|{_ONES})\b"
+_S999 = rf"(?:(?:(?:an?|{_S99}){_SP})?hundred\b(?:(?:{_SP}and)?{_SP}{_S99})?|{_S99})"
+_BIG = r"(?:thousand|million|billion)\b"
+_JOIN = rf"(?:{_SP}and)?{_SP}"
+WORD_NUMBER_RE = re.compile(
+    rf"(?P<approx>{APPROX_PREFIX})?(?<![\w-])(?P<num>half{_SP}an?{_SP}(?:dozen\b|hundred\b|{_BIG})"
+    rf"|(?:(?:an?|{_S99}){_SP})?dozen\b"
+    rf"|(?:(?:{_S999}|an?){_SP})?{_BIG}(?:{_JOIN}{_S999}{_SP}{_BIG})*(?:{_JOIN}{_S999})?"
+    rf"|{_S999})"
+    rf"(?:{_SP}(?P<unit>{'|'.join(k for k in UNIT_ALIASES if len(k) > 2)})\b|\s*(?P<pct>%))?",
+    re.IGNORECASE,
+)
+WORD_NUMBER_MIN = 11
+# "53 times" and "53-fold" in a record also back "53x" in a text.
+TIMES_RE = re.compile(r"[\s-]*(?:times|fold)\b", re.IGNORECASE)
 
 # Leading words stripped from sentence-initial multi-word capitalized runs.
 LEADING_STOPWORDS = {
@@ -322,10 +397,17 @@ def normalize_ws(text: str) -> str:
 
 
 def normalize_quote(text: str) -> str:
-    s = text.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+    s = normalize_marks(text).replace("“", '"').replace("”", '"')
+    # Markdown emphasis and code marks are looks, not words.
+    s = re.sub(r"[*`]|(?<!\w)_|_(?!\w)", "", s)
     s = normalize_ws(s).lower()
     s = s.strip(".,;:!?")
     return s
+
+
+def normalize_marks(text: str) -> str:
+    """One form for a character that has two: composed accents, straight apostrophes."""
+    return unicodedata.normalize("NFC", text).replace("’", "'").replace("‘", "'")
 
 
 def normalize_url(url: str) -> str:
@@ -351,6 +433,29 @@ def normalize_number_str(num_str: str) -> str:
         whole = whole.lstrip("0") or "0"
         return f"{whole}.{frac}" if frac else whole
     return s.lstrip("0") or "0"
+
+
+def scale_number(norm: str, scale: str) -> str:
+    """"41" and "k" give "41000": the same key as "41,000"."""
+    factor = SCALES.get(scale.strip(" -\t\n").lower(), 1)
+    return normalize_number_str(f"{Decimal(norm) * factor:f}")
+
+
+def parse_word_number(text: str) -> str:
+    """"two thousand and twelve" gives "2012". The text must match WORD_NUMBER_RE's num."""
+    words = [w for w in re.split(r"[\s‑-]+", text.lower()) if w and w != "and"]
+    half = words[0] == "half"
+    total, cur = 0, 0
+    for w in words[1:] if half else words:
+        if w == "dozen":
+            cur = max(cur, 1) * 12
+        elif w == "hundred":
+            cur = max(cur, 1) * 100
+        elif w in SCALES:
+            total, cur = total + max(cur, 1) * SCALES[w], 0
+        else:
+            cur += WORD_VALUES[w]
+    return str((total + cur) // 2 if half else total + cur)
 
 
 def _mask_spans(text: str, spans: list[tuple[int, int]]) -> str:
@@ -419,6 +524,10 @@ def extract_dates(text: str, occupied: list[tuple[int, int]] | None = None) -> l
         mo = MONTHS[m.group(2).lower()]
         add(m.group(0), f"--{mo:02d}-{d:02d}", m.start(), m.end())
 
+    for m in MD_DATE_RE.finditer(text):
+        mo = MONTHS[m.group(1).lower()]
+        add(m.group(0), f"--{mo:02d}-{int(m.group(2)):02d}", m.start(), m.end())
+
     items.sort(key=lambda x: x.start)
     return items
 
@@ -426,18 +535,67 @@ def extract_dates(text: str, occupied: list[tuple[int, int]] | None = None) -> l
 def extract_quotes(text: str) -> list[ExtractedItem]:
     code_spans = [(m.start(), m.end()) for m in INLINE_CODE_RE.finditer(text)]
     items: list[ExtractedItem] = []
-    for m in QUOTE_RE.finditer(text):
-        if _overlaps(m.start(), m.end(), code_spans):
-            continue
-        inner = m.group(1) if m.group(1) is not None else m.group(2)
-        if inner is None:
-            continue
-        norm = normalize_quote(inner)
+
+    def add(raw: str, start: int, end: int) -> None:
+        norm = normalize_quote(raw.strip(QUOTE_OPENERS + "”’›*_"))
         # Skip punctuation-only UI symbols like "‹" or empty quotes.
-        if not norm or not any(ch.isalnum() for ch in norm):
+        if any(ch.isalnum() for ch in norm):
+            items.append(ExtractedItem("quote", raw, norm, start=start, end=end))
+
+    for m in QUOTE_RE.finditer(text):
+        # A mark inside code is code. A quote around a code word is a quote.
+        if _overlaps(m.start(), m.start() + 1, code_spans) or _overlaps(m.end() - 1, m.end(), code_spans):
             continue
-        items.append(ExtractedItem("quote", m.group(0), norm, start=m.start(), end=m.end()))
+        # One word in single quotes is a string of code or a label, not speech.
+        if m.group(0)[0] in "'‘" and len(m.group(0).split()) < 2:
+            continue
+        add(m.group(0), m.start(), m.end())
+
+    marked = [(x.start, x.end) for x in items]
+    for m in ITALIC_QUOTE_RE.finditer(text):
+        inner = m.group(1) or m.group(2)
+        if len(inner.split()) < ITALIC_QUOTE_WORDS or _overlaps(m.start(), m.end(), marked + code_spans):
+            continue
+        add(m.group(0), m.start(), m.end())
+
+    block = blockquote_text(text)
+    if block:
+        # Words outside the marks are quoted too, unless the line is only the marks and a name.
+        rest = _WORD_RE.findall(_mask_spans(text, [(x.start, x.end) for x in items]))
+        if not items or len(rest) >= ITALIC_QUOTE_WORDS:
+            start = text.index(block)
+            add(block, start, start + len(block))
     return items
+
+
+def blockquote_text(line: str) -> str:
+    """The quoted words of one Markdown blockquote line, without the attribution; "" for any other line."""
+    m = BLOCKQUOTE_RE.match(line)
+    if not m:
+        return ""
+    body = line[m.end():].strip()
+    if CALLOUT_RE.match(body):
+        return ""
+    return ATTRIBUTION_RE.sub("", body)
+
+
+def extract_wrapped_quotes(lines: list[str]) -> list[tuple[int, ExtractedItem]]:
+    """Quotes that open on one line of a paragraph and close on a later one, with the index of the first line."""
+    masked = []
+    for line in lines:
+        m = BLOCKQUOTE_RE.match(line)
+        spans = [(x.start, x.end) for x in extract_quotes(line) if x.raw[0] in QUOTE_OPENERS]
+        spans += [(c.start(), c.end()) for c in INLINE_CODE_RE.finditer(line) if re.search("[" + QUOTE_OPENERS + "”’›]", c.group(0))]
+        masked.append(_mask_spans(line, spans + ([(0, m.end())] if m else [])))
+    text = "\n".join(masked)
+    out: list[tuple[int, ExtractedItem]] = []
+    for m in WRAPPED_QUOTE_RE.finditer(text):
+        norm = normalize_quote(m.group(0)[1:-1])
+        if "\n" not in m.group(0) or not any(ch.isalnum() for ch in norm):
+            continue
+        index = text.count("\n", 0, m.start())
+        out.append((index, ExtractedItem("quote", normalize_ws(m.group(0)), norm)))
+    return out
 
 
 def extract_numbers(text: str, occupied: list[tuple[int, int]] | None = None) -> list[ExtractedItem]:
@@ -471,22 +629,35 @@ def extract_numbers(text: str, occupied: list[tuple[int, int]] | None = None) ->
         add(m.group(0), norm, "", m.start(), m.end())
 
     for m in CURRENCY_RE.finditer(text):
-        approx = bool(m.group("approx"))
-        sym = m.group("sym")
-        num = normalize_number_str(m.group("num"))
-        scale = (m.group("scale") or "").lower()
-        norm = f"{num}{scale}" if scale else num
-        add(m.group(0), norm, sym, m.start(), m.end(), approx=approx)
+        num = scale_number(normalize_number_str(m.group("num")), m.group("scale") or "")
+        add(m.group(0), num, m.group("sym"), m.start(), m.end(), approx=bool(m.group("approx")))
 
-    for m in NUMBER_RE.finditer(text):
-        approx = bool(m.group("approx"))
-        num = normalize_number_str(m.group("num"))
+    for m in MULT_PREFIX_RE.finditer(text):
+        add(m.group(0), normalize_number_str(m.group("num")), "x", m.start(), m.end())
+
+    # Same length, so the spans still fit: "1/4173" is read as "1 4173".
+    apart = CHAIN_RE.sub(lambda m: re.sub(r"[/-]", " ", m.group(0)), text)
+    for m in NUMBER_RE.finditer(apart):
+        num = scale_number(normalize_number_str(m.group("num")), m.group("scale") or "")
         raw_unit = (m.group("unit") or m.group("pct") or "").lower()
-        unit = UNIT_ALIASES.get(raw_unit, "")
-        add(m.group(0), num, unit, m.start(), m.end(), approx=approx)
+        unit = "x" if m.group("mult") else UNIT_ALIASES.get(raw_unit, "")
+        add(text[m.start():m.end()], num, unit, m.start(), m.end(), approx=bool(m.group("approx")))
+
+    for m in WORD_NUMBER_RE.finditer(text):
+        num = parse_word_number(m.group("num"))
+        unit = UNIT_ALIASES.get((m.group("unit") or m.group("pct") or "").lower(), "")
+        if int(num) >= WORD_NUMBER_MIN or "dozen" in m.group("num").lower() or (unit and num != "1"):
+            add(m.group(0), num, unit, m.start(), m.end(), approx=bool(m.group("approx")))
 
     items.sort(key=lambda x: x.start)
     return items
+
+
+def number_keys(text: str, items: list[ExtractedItem]) -> set[tuple[str, str]]:
+    """The (value, unit) keys that a record's text backs."""
+    keys = {(x.norm, x.unit) for x in items}
+    keys |= {(x.norm, "x") for x in items if not x.unit and TIMES_RE.match(text, x.end)}
+    return keys
 
 
 def _is_upper_letter(ch: str) -> bool:
@@ -536,7 +707,8 @@ def extract_proper_names(text: str, occupied: list[tuple[int, int]] | None = Non
     """Extract proper names, brand names, and acronyms from prose."""
     spans = list(occupied or [])
     for m in INLINE_CODE_RE.finditer(text):
-        spans.append((m.start(), m.end()))
+        if not CODE_WORDS_RE.fullmatch(m.group(0)):
+            spans.append((m.start(), m.end()))
     for m in MD_LINK_TARGET_RE.finditer(text):
         spans.append((m.start(), m.end()))
 
@@ -548,7 +720,7 @@ def extract_proper_names(text: str, occupied: list[tuple[int, int]] | None = Non
         start, end = m.start(), m.end()
         # Only capitalized tokens, camelCase/brand tokens, or ALL-CAPS acronyms.
         if _is_upper_letter(word[0]) or _is_camel_or_brand(word) or _is_acronym(word):
-            tokens.append((word, start, end, _starts_sentence(text, start)))
+            tokens.append((word, start, end, text[start - 1:start] == "`" or _starts_sentence(text, start)))
 
     # Group adjacent capitalized tokens separated only by spaces (not punctuation/newlines).
     groups: list[list[tuple[str, int, int, bool]]] = []
@@ -611,10 +783,12 @@ def extract_all(text: str) -> dict[str, list[ExtractedItem]]:
     date_spans = [(x.start, x.end) for x in dates]
 
     quotes = extract_quotes(text)
-    quote_spans = [(x.start, x.end) for x in quotes]
+    # A name in a marked quote is checked with the quote. In a blockquote or italics it is still a name.
+    quote_spans = [(x.start, x.end) for x in quotes if x.raw[0] in QUOTE_OPENERS]
 
     numbers = extract_numbers(text, occupied=url_spans + date_spans)
-    names = extract_proper_names(text, occupied=url_spans + date_spans + quote_spans)
+    word_spans = [(x.start, x.end) for x in numbers if not any(c.isdigit() for c in x.raw)]
+    names = extract_proper_names(text, occupied=url_spans + date_spans + quote_spans + word_spans)
 
     return {
         "url": urls,

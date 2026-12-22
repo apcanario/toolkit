@@ -307,6 +307,8 @@ def extract_from_file(
             # Emit dedicated verbatim quote rows for substantial quoted spans.
             for q in ext["quote"]:
                 q_text = q.raw
+                if q_text[0] not in extract.QUOTE_OPENERS:
+                    continue  # a blockquote line or italics: the sentence row has the same words
                 # Require at least 2 words or 12+ characters to avoid tiny label fragments.
                 inner = q_text[1:-1].strip()
                 if len(inner.split()) < 2 and len(inner) < 12:
@@ -434,6 +436,7 @@ def build_ledger(
 
     head_commit = get_head_commit(repo)
     existing_ids = load_existing_ids(out_path)
+    old_ids = frozenset(existing_ids)
 
     candidates: list[dict] = []
     for file_path, rel_source in discover_sources(repo, extra_files):
@@ -444,6 +447,12 @@ def build_ledger(
     for row in candidates:
         rid = row["id"]
         if rid in existing_ids:
+            continue
+        # The kind is part of the id. A row that an older version wrote with another kind is the same row.
+        if any(
+            make_row_id(row["source"], kind, row["label"], row["text"], row["commit"]) in old_ids
+            for kind in KINDS
+        ):
             continue
         existing_ids.add(rid)
         new_rows.append(row)
