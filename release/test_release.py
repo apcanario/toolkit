@@ -116,6 +116,23 @@ class Notes(Repo):
     def test_wrapped_bullets_are_one_fact_and_markdown_goes(self):
         self.assertEqual(release.play_text("### Added\n- A [link](http://x) and\n  `code`."), "- A link and code.")
 
+    def cut(self, body):
+        self.put("docs/CHANGELOG.md", "## [Unreleased]\n" + body + "\n## 0.0.9 \u2014 old\n")
+        return self.run_it("notes"), self.run_it("notes", "--play")
+
+    def test_a_wrapped_line_that_starts_with_a_number_sign_stays(self):
+        _, play = self.cut("- Fixed the crash from issue\n  #42 when the list is empty.\n")
+        self.assertEqual(play, "- Fixed the crash from issue #42 when the list is empty.\n")
+
+    def test_a_comment_of_many_lines_is_gone_from_both_texts(self):
+        full, play = self.cut("<!-- agents: do not\nship the INTERNAL line\n-->\n- News.\n")
+        self.assertEqual((full, play), ("- News.\n", "- News.\n"))
+
+    def test_a_number_sign_in_a_code_fence_does_not_end_the_section(self):
+        full, play = self.cut("- a\n\n```sh\n# install\n## x\n```\n- b\n")
+        self.assertIn("# install", full)
+        self.assertEqual(play, "- a\n- b\n")
+
     def test_an_unreleased_with_only_the_template_line_is_empty(self):
         self.put("docs/CHANGELOG.md", "## [Unreleased]\n\n### Changed\n- Project template updated to abc.\n")
         self.assertIn("is empty", self.run_it("notes", code=1))
@@ -136,6 +153,28 @@ class Open(Repo):
         self.assertIn("## [Unreleased]\n\n## [0.2.0] - 2026-12-22\n", out["docs/CHANGELOG.md"])
         self.assertNotIn("Project template", out["fastlane/metadata/android/en-US/changelogs/4.txt"])
         self.assertIn("Release 0.2.0", out["docs/NEXT.md"])
+
+    def test_a_run_number_build_needs_a_code_base(self):
+        self.put("android/app/build.gradle", COMPUTED.replace("versionCode runNumber", 'def n = System.getenv("GITHUB_RUN_NUMBER")\n        versionCode runNumber'))
+        self.assertIn("code_base", self.run_it("plan", code=1))
+        self.assertIn("code_base", self.run_it("open", "--bump", "patch", "--dry-run", code=1))
+        self.put(".agent/profile.toml", "[release]\ncode_base = 100000\n")
+        self.assertIn("code=101000\n", self.run_it("plan"))
+
+    def test_a_version_that_is_not_above_is_refused(self):
+        self.put("package.json", '{"version": "1.4.0"}')
+        for version in ("1.3.0", "1.4.0"):
+            self.assertIn("is not above 1.4.0", self.run_it("open", "--version", version, "--dry-run", code=1))
+
+    def test_the_current_version_from_a_constant_and_a_json_without_one(self):
+        self.put("app.js", 'export const VERSION = "2.3.1";\n')
+        self.put("docs/CHANGELOG.md", "## 22 Dec 2026 \u00b7 dated\n\n## [Unreleased]\n- x\n")
+        self.put(".agent/profile.toml", '[release]\nversions = ["app.js"]\n')
+        self.assertIn("version=2.3.1\n", self.run_it("plan"))
+        self.assertIn("release/v2.3.2", self.run_it("open", "--bump", "patch", "--dry-run"))
+        (self.root / ".agent" / "profile.toml").unlink()
+        self.put("package.json", '{"name": "demo"}')
+        self.assertIn('package.json has no "version": add it', self.run_it("plan", code=1))
 
     def test_a_computed_version_code_comes_from_the_version(self):
         self.put("android/app/build.gradle", COMPUTED)
@@ -178,23 +217,39 @@ class Open(Repo):
         self.put("docs/CHANGELOG.md", "## [Unreleased]\n")
         self.assertIn("is empty", self.run_it("open", "--bump", "patch", "--dry-run", code=1))
 
-    def test_a_real_run_makes_one_branch_and_one_pull_request(self):
+    def origin(self, gh):
+        """The repo with an origin and a fake gh: a shell script."""
         calls = self.root.parent / f"{self.root.name}-calls"
         calls.mkdir()
         self.addCleanup(shutil.rmtree, calls)
         fake = calls / "gh"
-        fake.write_text(f'#!/bin/sh\necho "$@" >> "{calls}/args"\ncat >> "{calls}/body"\necho https://example.invalid/pull/1\n')
+        fake.write_text("#!/bin/sh\n" + gh.format(calls=calls))
         fake.chmod(0o755)
-        origin = calls / "origin.git"
         env = {"GIT_AUTHOR_NAME": "Test", "GIT_AUTHOR_EMAIL": "t@example.invalid", "GIT_COMMITTER_NAME": "Test",
                "GIT_COMMITTER_EMAIL": "t@example.invalid", "PATH": f"{calls}{os.pathsep}{os.environ['PATH']}"}
         old = dict(os.environ)
         os.environ.update(env)
         self.addCleanup(lambda: (os.environ.clear(), os.environ.update(old)))
         git = lambda *a: subprocess.run(["git", "-C", str(self.root), *a], check=True, capture_output=True, text=True).stdout
-        subprocess.run(["git", "init", "-q", "--bare", str(origin)], check=True)
+        subprocess.run(["git", "init", "-q", "--bare", str(calls / "origin.git")], check=True)
         git("init", "-q", "-b", "main"); git("add", "-A"); git("commit", "-qm", "first")
-        git("remote", "add", "origin", str(origin)); git("push", "-q", "origin", "main")
+        git("remote", "add", "origin", str(calls / "origin.git")); git("push", "-q", "origin", "main")
+        return git, calls
+
+    def test_a_second_run_after_a_failed_pull_request_makes_only_the_pull_request(self):
+        git, calls = self.origin('cat > "{calls}/body"\n[ -f "{calls}/up" ] || {{ echo "gh: down" >&2; exit 1; }}\necho ok\n')
+        self.assertIn("run the same command again", self.run_it("open", "--bump", "minor", code=1))
+        (calls / "up").write_text("")
+        for at in ("release/v0.2.0", "main"):            # from the branch that was left, and from main
+            git("switch", "-q", at)
+            out = self.run_it("open", "--bump", "minor")
+            self.assertIn("on origin already", out)
+            self.assertEqual(json.loads((calls / "body").read_text())["head"], "release/v0.2.0")
+            self.assertIn("export the day", json.loads((calls / "body").read_text())["body"])
+        self.assertNotIn("v0.3.0", git("ls-remote", "origin"))
+
+    def test_a_real_run_makes_one_branch_and_one_pull_request(self):
+        git, calls = self.origin('echo "$@" >> "{calls}/args"\ncat >> "{calls}/body"\necho https://example.invalid/pull/1\n')
         self.put("docs/CHANGELOG.md", "## [Unreleased]\n")
         git("commit", "-qam", "no news"); git("push", "-q", "origin", "main")
         self.assertIn("is empty", self.run_it("open", "--version", "0.2.0", code=1))
@@ -265,11 +320,13 @@ class Screen(Repo):
 class Smoke(Repo):
     """smoke.sh against a fake adb: what the emulator would say."""
 
-    def smoke(self, pid="42", log="", colour=lambda x, y: (0, 0, 0) if x < 30 else (255, 255, 255), code=0):
+    def smoke(self, pid="42", log="", colour=lambda x, y: (0, 0, 0) if x < 30 else (255, 255, 255), code=0,
+              marker=True, focus="com.example.demo/com.example.demo.MainActivity"):
         png(self.root / "screen.png", 60, 120, colour)
-        self.put("logcat", log)
+        self.put("logcat", log + ("I Capacitor/Console: Msg: release: page ready\n" if marker else ""))
         self.put("bin/adb", f"""#!/bin/sh
 case "$*" in
+  *"dumpsys window"*) echo "  mCurrentFocus=Window{{1 u0 {focus}}}" ;;
   *resolve-activity*) echo com.example.demo/.MainActivity ;;
   *pidof*) [ -n "{pid}" ] && echo {pid} ;;
   "logcat -d") cat "{self.root}/logcat" ;;
@@ -279,7 +336,7 @@ esac
         (self.root / "bin" / "adb").chmod(0o755)
         got = subprocess.run(["sh", str(HERE / "smoke.sh"), "app.apk", "com.example.demo"], capture_output=True, text=True,
                              env={**os.environ, "PATH": f"{self.root}/bin{os.pathsep}{os.environ['PATH']}",
-                                  "SMOKE_WAIT": "0", "OUT": str(self.root / "out")})
+                                  "SMOKE_TIMEOUT": "0", "SMOKE_SETTLE": "0", "OUT": str(self.root / "out")})
         self.assertEqual(got.returncode, code, got.stdout + got.stderr)
         return got.stdout
 
@@ -294,6 +351,16 @@ esac
 
     def test_a_blank_page(self):
         self.assertIn("is blank", self.smoke(colour=lambda x, y: (255, 255, 255), code=1))
+
+    def test_a_splash_with_a_logo_and_no_page(self):
+        logo = lambda x, y: (0, 0, 0) if 20 < x < 30 and 50 < y < 70 else (255, 255, 255)
+        self.assertIn("did not say", self.smoke(colour=logo, marker=False, code=1))
+
+    def test_a_dialog_over_the_app(self):
+        self.assertIn("does not have the focus", self.smoke(focus="Application Not Responding: x", code=1))
+
+    def test_an_anr(self):
+        self.assertIn("ANR", self.smoke(log="E ActivityManager: ANR in com.example.demo (com.example.demo/.MainActivity)\n", code=1))
 
     def test_a_script_error_in_the_page(self):
         self.assertIn("page has an error", self.smoke(log="E Capacitor/Console: File: x - Msg: Uncaught ReferenceError\n", code=1))
@@ -357,6 +424,26 @@ class Pwa(Repo):
 
     def test_the_first_page_passes(self):
         self.assertIn("pwa: OK", self.check(self.site()[0], 0))
+
+    def cache_only_the_page(self, www):
+        sw = (www / "sw.js").read_text(encoding="utf-8")
+        sw = re.sub(r"const FILES = .*;", 'const FILES = ["./", "./index.html"];', sw)
+        (www / "sw.js").write_text(sw)
+
+    def test_a_worker_that_does_not_keep_the_script_fails(self):
+        www, _ = self.site()
+        (www / "app.js").write_text((www / "app.js").read_text() + "document.body.append('from the script');\n")
+        self.cache_only_the_page(www)
+        # the browser's own cache must not answer for the worker
+        self.assertIn("offline", self.check(www, 1))
+
+    def test_a_canvas_app_with_no_text_passes(self):
+        www, _ = self.site()
+        page = (www / "index.html").read_text().replace("<h1>Demo</h1>", '<canvas width="200" height="200"></canvas>')
+        (www / "index.html").write_text(page)
+        with (www / "app.js").open("a") as f:
+            f.write("const c = document.querySelector('canvas').getContext('2d'); c.fillRect(20, 20, 90, 90);\n")
+        self.assertIn("pwa: OK", self.check(www, 0))
 
     def test_planted_faults(self):
         def icon(www, m):

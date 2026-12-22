@@ -69,12 +69,27 @@ try {
     navigator.serviceWorker.ready.then(() => true), new Promise(done => setTimeout(done, 8000, false))]));
   if (!worker) bad.push('no service worker takes the page: it cannot start offline');
   else {
-    const before = (await page.locator('body').innerText()).trim();
+    // Digits aside: a clock or a counter may differ. With no text (a canvas), the pictures are compared by their size.
+    const words = async () => (await page.locator('body').innerText()).replace(/\d+/g, '0').replace(/\s+/g, ' ').trim();
+    const picture = () => page.screenshot({ animations: 'disabled' });
+    await page.reload();
+    await page.waitForLoadState('load');
+    await page.waitForTimeout(500);
+    const before = await words(), shot = await picture();
     await stop();
+    const lost = new Set();
+    page.on('requestfailed', r => { if (r.url().startsWith(url) && !r.url().endsWith('/favicon.ico')) lost.add(r.url().slice(url.length)); });
+    page.on('pageerror', e => bad.push(`offline, a script error: ${e.message}`));
     try {
       await page.reload({ timeout: 8000 });
-      const after = (await page.locator('body').innerText()).trim();
-      if (!after || (before && !after.includes(before.split('\n')[0]))) bad.push('offline, the page does not show its content');
+      await page.waitForTimeout(500);
+      if (before) {
+        if (await words() !== before) bad.push('offline, the page does not show the same text');
+      } else {
+        const now = await picture(), ratio = now.length / shot.length;
+        if (!now.equals(shot) && (ratio < 0.7 || ratio > 1.4)) bad.push('offline, the page does not show the same picture');
+      }
+      for (const file of lost) bad.push(`offline, ${file || 'the page'} does not load`);
     } catch (e) {
       bad.push(`offline, the page does not load: ${e.message.split('\n')[0]}`);
     }

@@ -17,11 +17,32 @@ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null
 adb logcat -c
 ACTIVITY=$(adb shell cmd package resolve-activity --brief "$APP" | tr -d '\r' | tail -1)
 adb shell am start -W -n "$ACTIVITY"
-sleep "${SMOKE_WAIT:-25}"
+
+# Wait until the app has the focus and its page has said that it is drawn. A splash screen does neither for the page.
+MARKER='release: page ready'
+waited=0
+focus=""
+ready=""
+while :; do
+  focus=$(adb shell dumpsys window | grep -m1 "mCurrentFocus" || true)
+  case "$focus" in *"$APP/"*) focus=yes ;; *) focus=no ;; esac
+  adb logcat -d > "$OUT/logcat.txt"
+  if grep -q "$MARKER" "$OUT/logcat.txt"; then ready=yes; else ready=no; fi
+  if [ "$focus" = yes ] && [ "$ready" = yes ]; then break; fi
+  if [ "$waited" -ge "${SMOKE_TIMEOUT:-90}" ]; then break; fi
+  sleep 3
+  waited=$((waited + 3))
+done
+sleep "${SMOKE_SETTLE:-5}"
 adb logcat -d > "$OUT/logcat.txt"
 adb exec-out screencap -p > "$OUT/screen.png"
 
 bad=0
+if [ "$focus" != yes ]; then echo "smoke: $APP does not have the focus (a dialog, or it closed)"; bad=1; fi
+if [ "$ready" != yes ]; then
+  echo "smoke: the page did not say '$MARKER' (add console.log('$MARKER') where the first screen is drawn)"; bad=1
+fi
+if grep -q "ANR in $APP" "$OUT/logcat.txt"; then echo "smoke: $APP does not respond (ANR)"; bad=1; fi
 if ! adb shell pidof "$APP" > /dev/null; then echo "smoke: $APP does not run"; bad=1; fi
 if grep -A3 "FATAL EXCEPTION" "$OUT/logcat.txt" | grep -q "Process: $APP"; then echo "smoke: $APP crashed"; bad=1; fi
 if grep -E "Capacitor/Console.*(Uncaught|Unable to load)|Unable to open asset URL" "$OUT/logcat.txt"; then

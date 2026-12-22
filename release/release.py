@@ -40,6 +40,9 @@ NAME_LINE = re.compile(r"(?m)^([ \t]*versionName[ \t]*=?[ \t]*)([\"'])([^\"'$]*)
 CONSTANT = re.compile(r"(?m)^([ \t]*(?:export )?(?:const |let )?VERSION[ \t]*=[ \t]*)([\"'])([^\"'$]*)([\"'])")
 
 
+COMMENT = re.compile(r"<!--.*?-->", re.S)
+
+
 class Stop(Exception):
     """One plain line for the person who ran it."""
 
@@ -66,6 +69,7 @@ def settings(root):
     return {"enabled": have.get("enabled", profile.get("type") != "data"),
             "versions": have.get("versions", found), "android": android, "build": have.get("build", ""),
             "upload": have.get("upload", False), "track": have.get("track", "internal"),
+            "code_base": have.get("code_base"),
             "changelog": profile.get("paths", {}).get("changelog") or "docs/CHANGELOG.md",
             "next": profile.get("paths", {}).get("next") or "docs/NEXT.md"}
 
@@ -78,6 +82,21 @@ def gradle_file(root, cfg):
 
 
 # ---------- the changelog ----------
+
+def structure(text):
+    """The lines, with comments and code fences emptied: what is in them is no heading. The line numbers stay."""
+    lines = COMMENT.sub(lambda m: "\n" * m.group().count("\n"), text).splitlines()
+    fence = None
+    for i, line in enumerate(lines):
+        mark = re.match(r"[ \t]*(```|~~~)", line)
+        if fence or mark:
+            lines[i] = ""
+        if fence and mark and mark.group(1) == fence:
+            fence = None
+        elif not fence and mark:
+            fence = mark.group(1)
+    return lines + [""] * (len(text.splitlines()) - len(lines))
+
 
 def section_end(lines, start):
     """A section ends at the next `##` or `#` heading, or where a table starts (groovebox keeps one row per change)."""
@@ -96,19 +115,19 @@ def heading(lines, version=None):
 
 
 def section(text, version=None):
-    lines = text.splitlines()
-    at = heading(lines, version)
+    lines, shape = text.splitlines(), structure(text)
+    at = heading(shape, version)
     if at is None:
         raise Stop(f"the changelog has no {'[Unreleased]' if version is None else '[' + version + ']'} section"
                    + (" (run `release.py convert`)" if version is None else ""))
-    return "\n".join(lines[at + 1:section_end(lines, at + 1)]).strip()
+    return COMMENT.sub("", "\n".join(lines[at + 1:section_end(shape, at + 1)])).strip()
 
 
 def blocks(body):
     """The facts of a section, in order: each bullet with its wrapped lines, and each paragraph. Headings are not facts."""
     out, open_ = [], False
-    for line in body.splitlines():
-        if not line.strip() or line.lstrip().startswith(("#", "<!--")):
+    for line, shape in zip(body.splitlines(), structure(body)):      # code in a fence is not a fact
+        if not shape.strip() or re.match(r"#{1,6}\s", shape):
             open_ = False
         elif re.match(r"\s*([-*+]|\d+\.)\s", line):
             out.append(line.strip())
@@ -124,8 +143,8 @@ def blocks(body):
 def public(body):
     """The section without headings that have nothing left under them, and without the toolkit's own lines."""
     keep, head = [], None
-    for line in body.splitlines():
-        if line.startswith("###"):
+    for line, shape in zip(body.splitlines(), structure(body)):
+        if re.match(r"#{3,6}\s", shape):
             head = line
         elif line.strip() and not any(mark in line for mark in BUILT_IN):
             if head:
@@ -171,11 +190,11 @@ def notes(root, cfg, version=None):
 
 def convert(text):
     """The one standard form is Keep a Changelog. The other forms keep their history as it is, under a new head."""
-    lines = text.splitlines()
-    if heading(lines) is not None:
+    lines, shape = text.splitlines(), structure(text)
+    if heading(shape) is not None:
         return text
-    at = next((i for i, l in enumerate(lines) if l.startswith("## ")), None)
-    table = section_end(lines, 1 if lines and lines[0].startswith("# ") else 0)
+    at = next((i for i, l in enumerate(shape) if l.startswith("## ")), None)
+    table = section_end(shape, 1 if lines and lines[0].startswith("# ") else 0)
     at = min(i for i in (at, table, len(lines)) if i is not None)
     before = "\n".join(lines[:at]).rstrip()
     after = "\n".join(lines[at:])
@@ -184,7 +203,7 @@ def convert(text):
 
 def cut(text, version, date):
     lines = text.splitlines()
-    at = heading(lines)
+    at = heading(structure(text))
     lines[at:at + 1] = [HEAD, "", f"## [{version}] - {date}"]
     return "\n".join(lines) + "\n"
 
@@ -198,11 +217,22 @@ def number(version):
     return tuple(int(x) for x in hit.groups())
 
 
+def json_version(name, text):
+    try:
+        return json.loads(text)["version"]
+    except (ValueError, KeyError, TypeError) as e:
+        raise Stop(f'{name} has no "version": add it, or take the file out of [release].versions') from e
+
+
 def current(root, cfg):
-    """The version of package.json, else the newest version heading of the changelog, else 0.0.0."""
+    """The version of the first JSON file, else of a VERSION constant, else of build.gradle, else of the changelog."""
     for name in cfg["versions"]:
         if name.endswith(".json"):
-            return json.loads(read(root / name))["version"]
+            return json_version(name, read(root / name))
+    for name in cfg["versions"]:
+        hit = None if name.endswith((".gradle", ".gradle.kts")) else CONSTANT.search(read(root / name))
+        if hit:
+            return hit.group(3)
     for name in cfg["versions"]:
         hit = NAME_LINE.search(read(root / name))
         if hit and re.fullmatch(r"\d+(\.\d+){0,2}", hit.group(3)):
@@ -223,17 +253,22 @@ def code_of(root, cfg, version):
     hit = CODE_LINE.search(read(path)) if path else None
     if hit:
         return int(hit.group(2))
+    base = cfg["code_base"]
+    if base is None and path and "GITHUB_RUN_NUMBER" in read(path):
+        raise Stop(f"{path.relative_to(root).as_posix()} takes versionCode from GITHUB_RUN_NUMBER: set [release].code_base "
+                   "above the highest versionCode that a workflow of this repo has made (release/README.md)")
     major, minor, patch = number(version)
-    if minor > 999 or patch > 999 or major > 2099:
-        raise Stop(f"{version} gives no versionCode: keep minor and patch under 1000")
-    return major * 1_000_000 + minor * 1000 + patch
+    code = (base or 0) + major * 1_000_000 + minor * 1000 + patch
+    if minor > 999 or patch > 999 or code > 2_100_000_000:
+        raise Stop(f"{version} gives no versionCode: keep minor and patch under 1000, the sum under 2,100,000,000")
+    return code
 
 
 def with_version(name, text, version):
     """Return the file with the new version, or None when a Gradle build computes it."""
     if name.endswith(".json"):
+        old = json_version(name, text)
         data = json.loads(text)
-        old = data["version"]
         data["version"] = version
         if name.endswith("package-lock.json") and "" in data.get("packages", {}):
             data["packages"][""]["version"] = version
@@ -261,7 +296,7 @@ def changes(root, cfg, version, date):
     """Every file that the release pull request writes: {name: text}. Nothing is written here."""
     log = read(root / cfg["changelog"])
     body = notes(root, cfg)
-    if heading(log.splitlines(), version) is not None:
+    if heading(structure(log), version) is not None:
         raise Stop(f"the changelog has [{version}] already")
     out = {cfg["changelog"]: cut(log, version, date)}
     names = list(cfg["versions"])
@@ -300,39 +335,70 @@ def shell(argv, root, dry, stdin=None):
     return got.stdout.strip()
 
 
-def open_release(root, cfg, version, date, dry):
-    if not cfg["enabled"]:
-        raise Stop("this repo has no release ([release].enabled = false, or type = \"data\")")
-    number(version)
-    branch = f"release/v{version}"
-    if not dry and shell(["git", "status", "--porcelain"], root, False):
-        raise Stop("the working tree is not clean")
-    shell(["git", "fetch", "origin", "main"], root, dry)
-    shell(["git", "switch", "-c", branch, "origin/main"], root, dry)
-    try:
-        out, body = changes(root, cfg, version, date)
-    except Stop:
-        if not dry:                                   # leave the repo as it was
-            shell(["git", "switch", "-"], root, False)
-            shell(["git", "branch", "-d", branch], root, False)
-        raise
-    for name, text in out.items():
-        print(("would write: " if dry else "write: ") + name)
-        if not dry:
-            path = root / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(text.encode("utf-8"))
-    shell(["git", "add", "--", *out], root, dry)
-    shell(["git", "commit", "-m", f"Release {version}"], root, dry)
-    shell(["git", "push", "-u", "origin", branch], root, dry)
+def target(root, cfg, version, kind):
+    """The version to release: the one asked for, or a bump. It is above the one that the repo has."""
+    have = current(root, cfg)
+    version = version or bump(have, kind)
+    if number(version) <= number(have):
+        raise Stop(f"{version} is not above {have}, which the repo has")
+    return version
+
+
+def pull_request(root, version, body, dry):
     text = f"Merge of this pull request releases {version}.\n\n{body}\n"
-    payload = json.dumps({"title": f"Release {version}", "head": branch, "base": "main", "body": text})
+    payload = json.dumps({"title": f"Release {version}", "head": f"release/v{version}", "base": "main", "body": text})
     url = shell(["gh", "api", "repos/{owner}/{repo}/pulls", "--method", "POST", "--input", "-",
                  "--jq", ".html_url"], root, dry, payload)
     if url:
         print(url)
-    if dry:
-        print("dry run: nothing was changed")
+
+
+def open_release(root, asked, kind, date, dry):
+    """Versions are read from origin/main, never from the branch that a run before this one left."""
+    if not dry and shell(["git", "status", "--porcelain"], root, False):
+        raise Stop("the working tree is not clean")
+    shell(["git", "fetch", "origin", "main"], root, dry)
+    before = None if dry else (shell(["git", "branch", "--show-current"], root, False) or
+                               shell(["git", "rev-parse", "HEAD"], root, False))
+    shell(["git", "switch", "--detach", "origin/main"], root, dry)
+    branch, done = None, False
+    try:
+        cfg = settings(root)
+        if not cfg["enabled"]:
+            raise Stop("this repo has no release ([release].enabled = false, or type = \"data\")")
+        version = target(root, cfg, asked, kind)
+        name = f"release/v{version}"
+        if not dry and shell(["git", "ls-remote", "--heads", "origin", name], root, False):
+            print(f"{name} is on origin already: only the pull request is made")
+            shell(["git", "fetch", "origin", name], root, False)
+            log = shell(["git", "show", f"FETCH_HEAD:{cfg['changelog']}"], root, False)
+            pull_request(root, version, public(section(log, version)), False)
+            return
+        if not dry and shell(["git", "branch", "--list", name], root, False):
+            raise Stop(f"the branch {name} is here but not on origin: push it, or delete it with `git branch -D {name}`")
+        out, body = changes(root, cfg, version, date)
+        branch = name
+        shell(["git", "switch", "-c", branch], root, dry)
+        for path_name, text in out.items():
+            print(("would write: " if dry else "write: ") + path_name)
+            if not dry:
+                path = root / path_name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(text.encode("utf-8"))
+        shell(["git", "add", "--", *out], root, dry)
+        shell(["git", "commit", "-m", f"Release {version}"], root, dry)
+        shell(["git", "push", "-u", "origin", branch], root, dry)
+        done = True
+        pull_request(root, version, body, dry)
+        if dry:
+            print("dry run: nothing was changed")
+    except Stop as e:
+        if done:
+            raise Stop(f"{e}\n{branch} is pushed: run the same command again, it makes only the pull request") from e
+        raise
+    finally:
+        if not dry and not branch:                      # nothing was made: leave the repo as it was
+            shell(["git", "switch", "-q", before], root, False)
 
 
 # ---------- the store listing ----------
@@ -379,7 +445,7 @@ def listing(root, full=False):
 
 def check_listing(root, cfg):
     bad = listing(root, full=bool(cfg["upload"]))
-    if cfg["enabled"] and heading(read(root / cfg["changelog"]).splitlines()) is None:
+    if cfg["enabled"] and heading(structure(read(root / cfg["changelog"]))) is None:
         bad.append(f"{cfg['changelog']} has no [Unreleased] section (run `release.py convert`)")
     print("\n".join(bad) or f"release: OK ({len(locales(root))} listing locales)")
     return 1 if bad else 0
@@ -494,7 +560,7 @@ def main(argv=None):
             return 1 if share > 0.995 else 0
         cfg = settings(root)
         if a.command == "open":
-            open_release(root, cfg, a.version or bump(current(root, cfg), a.bump), a.date, a.dry_run)
+            open_release(root, a.version, a.bump, a.date, a.dry_run)
         elif a.command == "notes":
             text = notes(root, cfg, a.version)
             text = play_text(text) if a.play else text
