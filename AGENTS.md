@@ -25,6 +25,7 @@ Follow `system/pipeline/router.md` in `apcanario/personal-assistant-vault` when 
 - `board/` — one file per backlog item, `WAITING.md` and `next.md` sweep (step P5)
 - `guard/` — required checks, session hooks, ruleset and installer for every repo (step P6)
 - `drift/` — how far each repo is from the standard, and its gate and full-run times (step P7)
+- `template/` — the `copier` template of a new product; `copier.yml` is at the root (step P2)
 
 ## Checks and CI
 
@@ -34,4 +35,4 @@ CI (`.github/workflows/ci.yml`) runs on every push and pull request:
 
 ## Releases
 
-Consuming repos pin a git tag (`#v0.5.0` for npm, `@v0.5.0` for pip). Bump `package.json`, `pyproject.toml`, `CHANGELOG.md` and the README install example together when cutting a new tag.
+Consuming repos pin a git tag (`#v0.5.0` for npm, `@v0.5.0` for pip). Bump `package.json`, `pyproject.toml`, `CHANGELOG.md`, the README install example and `toolkit_dep` in `copier.yml` together when cutting a new tag.

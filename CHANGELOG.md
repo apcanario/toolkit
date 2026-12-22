@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-22 — v0.22.0 (Step P2, the project template)
+- `copier.yml`, `template/`: a new product from one command: installable first page on the component kit, profile, router text, board with the first four items, docs, the guard and gate through `guard/install.py`, deploy workflow with the filter, look start file, media file, marketing form, case folder, and for Android `npx cap add android` with empty listing files.
+- `copier update` brings a change of the template into a product and keeps the product's own text. `adopt=true` lets an old repo take it without touching the app. Tried on a scratch copy of rdr: the built app is byte for byte the same.
+- `drift/`: a repo whose template is older than the toolkit is named with its `copier update` command; the page says when the template's router text differs from the standard.
+- `template/` has 7 tests (copy, verify, update, adopt).
+
 ## 2026-12-22 — v0.21.0 (Step P7, drift and time)
 - `drift/drift.py`: one page with a row per repo: green, or each difference from the standard on `main` with the command that repairs it, the worst first. Differences on purpose, repos that wait and repos out of scope are read from a config file. A repo that cannot be read is "not checked". It shows the last gate and full-run times. `--fix` repairs router text, `CLAUDE.md` and deploy filters. 16 tests.
 - `guard/`: the job `gate` warns over 10 minutes, naming the slowest step and the `board.py add` command, and fails over 20. `gate.yml` and `design/design-baselines.yml` run on `ubuntu-26.04`. `guard` also starts on `edited` (a changed base branch), and an edit drops the label like a new commit. The README says who updates the guard in a repo with deny rules. A repo with the guard gets these by `guard/install.py`.

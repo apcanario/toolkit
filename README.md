@@ -22,6 +22,7 @@ This repository is **public**. No private data, no content from the private vaul
 | `board/` | One file per backlog item, generated backlog view, `next.md` and `WAITING.md` sweep | Step P5 |
 | `guard/` | The rules of every repo: required checks, `verify.sh`, session hooks, ruleset script, installer | Step P6 |
 | `drift/` | One page: how far each repo is from the standard, and its gate and full-run times | Step P7 |
+| `template/` | A new product complete from the first commit, and `copier update` for later changes of the standard | Step P2 |
 
 ## How to consume (pinned tag)
 

@@ -131,6 +131,18 @@ class Differences(Case):
         self.assertEqual(row["found"], [])
         self.assertEqual(row["purpose"], ["a Markdown file starts a deploy (pages.yml). On purpose: the site is Markdown"])
 
+    def test_a_repo_behind_the_template_is_named_with_its_command(self):
+        now = drift.version_of(HERE.parent)
+        self.assertIn("template: not yet adopted (step P12)", self.row()["notes"])
+        self.put(".copier-answers.yml", f"_commit: v{now}\nname: demo\n")
+        self.assertEqual(self.row()["found"], [])
+        self.put(".copier-answers.yml", "_commit: v0.1.0-3-gabc1234\nname: demo\n")
+        row = self.row()
+        self.assertEqual([f[2] for f in row["found"]], [f"template v0.1.0-3-gabc1234 is behind v{now}"])
+        self.assertIn("cd ../demo && uvx --from copier==9.19.1 copier update --trust --defaults", drift.repairs(row, self.cfg)[0])
+        self.put(".copier-answers.yml", "_commit: fda4737\n")
+        self.assertIn("names no template version", self.row()["found"][0][2])
+
     def test_waits_and_out_of_scope(self):
         (self.repo / "AGENTS.md").unlink()
         row = self.row(waits="an answer")
