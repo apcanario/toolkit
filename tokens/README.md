@@ -62,7 +62,7 @@ The report lists literal colours, `px`, `rem`, `s`, `ms`, font stacks, font weig
 
 ## The showcase page
 
-`showcase.py` paints the page with the file's own ground, text and font. It guesses no pair: a ratio under a colour is that colour against the ground, and only a declared pair passes or fails. When the file does not say which colour is the ground, the page says so; `--ground` and `--text` choose one and the page says that too. `--fonts DIR` puts files named `Family Name@400.woff2` into the page; a font with no file is marked "not loaded". Type sizes, spacing and radius are found by token name (`fs-…`, `pad`, `gap`, `space-…`, `r`, `radius-…`); what the file does not name is not shown. Another program calls `render()` and `base_style()` and puts the parts in its own frame (the portfolio's `/systems/`). The component gallery in `ui/` shows components; this page shows tokens.
+`showcase.py` paints the page with the file's own ground, text and font. It guesses no pair: a ratio under a colour is that colour against the ground, and only a declared pair passes or fails. When the file does not say which colour is the ground, the page says so; `--ground` and `--text` choose one and the page says that too. `--fonts DIR` puts files named `Family Name@400.woff2` into the page; a font with no file is marked "not loaded". Type sizes, spacing and radius are found by token name (`text-…`, `fs-…`, `heading`; `pad`, `gap`, `sp-…`, `space-…`; `r`, `radius-…`); what the file does not name is not shown. Another program calls `render()` and `base_style()` and puts the parts in its own frame (the portfolio's `/systems/`). The component gallery in `ui/` shows components; this page shows tokens.
 
 ## The builder trial (2026-12-22)
 

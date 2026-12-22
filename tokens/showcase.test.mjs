@@ -20,7 +20,7 @@ before(async () => {
 after(async () => { await browser?.close(); rmSync(dir, { recursive: true, force: true }); });
 
 // the longest line of each paragraph, counted by where the browser puts each character
-const longest = () => [...document.querySelectorAll("p")].map((p) => {
+const longest = () => (document.querySelectorAll("details").forEach((d) => (d.open = true)), [...document.querySelectorAll("p, .sx-cols li")].map((p) => {
   const lines = new Map();
   const walk = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
   for (let node; (node = walk.nextNode());) {
@@ -35,11 +35,11 @@ const longest = () => [...document.querySelectorAll("p")].map((p) => {
     }
   }
   return { length: Math.max(0, ...[...lines.values()].map((t) => t.trim().length)), text: p.textContent.slice(0, 40) };
-});
+}));
 
 for (const family of ["DM Sans", "Gentium Book Plus", "Space Mono", "system-ui"]) test(`lines in ${family}`, async () => {
   const css = join(dir, "theme.css"), tokens = join(dir, "tokens.json"), out = join(dir, "page.html");
-  writeFileSync(css, `:root{--bg:#fff;--fg:#000;--body:"${family}", sans-serif}\n.a{--x:1px}\n`);
+  writeFileSync(css, `:root{--bg:#fff;--fg:#000;--body:"${family}", sans-serif}\n.a{--x:1px}\n:root{--shade:0 2px 12px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.04), 0 0 40px rgba(0,0,0,0.3)}\n`);
   execFileSync("python3", [join(here, "extract.py"), css, "--out", dir, "--force"]);
   execFileSync("python3", [join(here, "showcase.py"), tokens, "--name", "A product with a long enough name", "--out", out,
     "--fonts", join(here, "fixtures/fonts")]);
