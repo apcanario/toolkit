@@ -78,7 +78,9 @@ def write(item):
 def title(item):
     for line in item["body"].splitlines():
         if line.strip():
-            return line.strip().lstrip("# ").strip()
+            line = line.strip().lstrip("# ").removeprefix("- ").strip()
+            bold = re.match(r"\*\*(.+?)\*\*", line)
+            return bold.group(1).rstrip(".") if bold else line
     return item["id"]
 
 
@@ -264,19 +266,54 @@ def add(repo, text, **fields):
     return item
 
 
+def section(item):
+    if item["state"] in CLOSED:
+        return item["state"].capitalize()
+    if item["state"] == "inbox":
+        return "Ideas"
+    return "For Pedro" if item["needs_pedro"] else "Queue"
+
+
+def view_row(item):
+    """The row text of an item, without '## For Pedro'. A body that is one bullet stays that bullet."""
+    text = re.split(r"^%s[ \t]*$" % ACTIONS_HEAD, item["body"], maxsplit=1, flags=re.M)[0].rstrip()
+    if text.startswith("- "):
+        return text
+    first, _, rest = text.partition("\n")
+    name = title(item)
+    head = first.lstrip("# ").strip() if first.startswith("#") else name
+    if not re.match(re.escape(item["id"]) + r"[ .:]", head):
+        head = f"{item['id']} · {head}"
+    if not first.startswith("#"):
+        rest = text
+    meta = " · ".join(x for x in ("" if item["state"] in CLOSED else item["size"],
+                                  "blocked by " + ", ".join(item["blocked_by"]) if item["blocked_by"] else "") if x)
+    return f"### {head}" + (f" ({meta})" if meta else "") + ("\n" + rest.replace("\n## ", "\n#### ") if rest else "")
+
+
 def view(repo, items):
     out = [GENERATED, "# Backlog", ""]
-    heads = {"doing": "Doing", "waiting": "Waiting", "ready": "Ready", "inbox": "Inbox",
-             "done": "Done", "dropped": "Dropped"}
-    for state, head in heads.items():
-        group = [i for i in items if i["state"] == state]
+    intro = pathlib.Path(repo) / "backlog" / "README.md"
+    if intro.is_file():
+        out += [intro.read_text(encoding="utf-8").strip(), ""]
+    for name in ("Queue", "For Pedro", "Ideas", "Done", "Dropped"):
+        group = [i for i in items if section(i) == name]
         if not group:
             continue
-        out += [f"## {head}", ""]
+        if name in ("Done", "Dropped"):
+            group.reverse()  # newest first
+        out += [f"## {name}", ""]
+        previous = ""
         for i in group:
-            meta = " · ".join(x for x in (i["size"], "needs Pedro" if i["needs_pedro"] else "",
-                                          "blocked by " + ", ".join(i["blocked_by"]) if i["blocked_by"] else "") if x)
-            out += [f"### {i['id']}" + (f" ({meta})" if meta else ""), "", i["body"].replace("\n## ", "\n#### "), ""]
+            row = view_row(i)
+            if previous.startswith("- ") and not row.startswith("- "):
+                out.append("")
+            out.append(row)
+            if not row.startswith("- "):
+                out.append("")
+            previous = row
+        if previous.startswith("- "):
+            out.append("")
     path = pathlib.Path(repo) / "docs" / "BACKLOG.md"
     path.parent.mkdir(exist_ok=True)
     path.write_text("\n".join(out).rstrip("\n") + "\n", encoding="utf-8")

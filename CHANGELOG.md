@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-22 — v0.9.1 (Step P5, ram pilot)
+- `board.py view` keeps the lines of a converted row, orders Done newest first, and prints `backlog/README.md` as the intro. A title can come from the bold start of a bullet. One more test (24).
+- `ram` is the first converted repo.
+
 ## 2026-12-22 — v0.9.0 (Step P5, board)
 - `board/board.py` (standard library): one file per item in `backlog/`; `next`, `claim`, `done`, `add`, `check`, `view`, `sweep`. Optional `due` field. `needs_pedro` requires full actions.
 - `board/test_board.py` (23 tests, one with two real git clones); CI runs them. `board/README.md`.

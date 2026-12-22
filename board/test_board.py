@@ -157,7 +157,25 @@ class View(Base):
         self.assertEqual(run("--repo", self.repo, "view")[0], 0)
         text = (self.repo / "docs" / "BACKLOG.md").read_text()
         self.assertTrue(text.startswith("<!-- GENERATED"))
-        self.assertIn(self.items()[0]["body"], text)
+        self.assertIn("### 01-a · a (S)\n\nLine one | with a pipe.\n\nLine two.", text)
+
+    def test_converted_rows_keep_their_lines(self):
+        def put(num, ident, state, body, extra=""):
+            (self.repo / "backlog" / f"{num}-x.md").write_text(
+                f"---\nid: {ident}\nstate: {state}\nsize: S\ndone_when: x\n{extra}---\n\n{body}\n")
+        put("01", "S1", "done", "# S1 · Shell · 6 Dec\nAdded.\n**Phone check:** open it.")
+        put("02", "S2", "done", "# S2 · Capture\nBuilt.")
+        put("03", "H1", "ready", "- **H1. Key.** Make one.\n\n" + ASK, "needs_pedro: Made?\n")
+        put("04", "H2", "ready", "- **H2. Day.** Use it.\n\n" + ASK, "needs_pedro: Used?\n")
+        (self.repo / "backlog" / "README.md").write_text("One row per session.\n")
+        run("--repo", self.repo, "view")
+        text = (self.repo / "docs" / "BACKLOG.md").read_text()
+        self.assertIn("## For Pedro\n\n- **H1. Key.** Make one.\n- **H2. Day.** Use it.\n", text)
+        self.assertIn("### S1 · Shell · 6 Dec\nAdded.\n**Phone check:** open it.\n", text)
+        self.assertLess(text.index("### S2"), text.index("### S1"))
+        self.assertIn("One row per session.", text)
+        self.assertNotIn("Minutes:", text)
+        self.assertEqual(board.title(board.load(self.repo)[2]), "H1. Key")
 
 
 class Merge(Base):
