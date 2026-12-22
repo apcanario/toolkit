@@ -146,7 +146,7 @@ button { font: inherit; color: inherit; border-radius: var(--radius); cursor: po
 .ptile::-webkit-details-marker { display: none; }
 .ptile:active { background: var(--press); color: var(--c); }
 .group[open] .ptile { border-bottom: var(--rule); }
-.inside { padding: var(--space-inner) var(--space-edge); font-size: clamp(var(--text-body), min(8.6cqw, 12cqh), 28px); line-height: 1.25; }
+.inside { text-wrap: balance; padding: var(--space-inner) var(--space-edge); font-size: clamp(var(--text-body), min(8.6cqw, 12cqh), 28px); line-height: 1.25; }
 /* the sign after a name: go on */
 .on { flex: none; width: 12px; height: 18px; background: currentColor; clip-path: polygon(0 0, 42% 0, 100% 50%, 42% 100%, 0 100%, 52% 50%); }
 .group[open] .on { rotate: 90deg; }

@@ -194,7 +194,7 @@ svg { display: block; pointer-events: none; }
 .more summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 18px; border-radius: var(--more-radius); font-size: var(--text-l); cursor: pointer; list-style: none; user-select: none; }
 .more summary::-webkit-details-marker { display: none; }
 .more[open] summary::before { opacity: .25; } .more[open] summary::after { opacity: 1; }
-.more .note { padding: 10px 6px 0; font-size: clamp(var(--text-m), 6.2cqw, var(--text-l)); }
+.more .note { padding: 10px 6px 0; text-wrap: balance; font-size: clamp(var(--text-m), 6.2cqw, var(--text-l)); }
 .more[open] .note { transition: opacity var(--time-state) ease, transform var(--time-state) ease; }
 @starting-style { .more[open] .note { opacity: 0; transform: translateY(-10px); } }
 .chev { flex: none; width: 10px; height: 10px; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(-45deg); transition: transform var(--time-slide) var(--ease-slide); }
@@ -228,7 +228,7 @@ svg { display: block; pointer-events: none; }
 /* ---- Card: a need of Breathe: raised glass, the name in the title face, a line, and the time in a sunk pill ---- */
 .need { align-self: stretch; flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 12px 14px; border-radius: 18px; background: var(--surface-calm); border: var(--border) solid var(--line); box-shadow: var(--shadow); }
 .need .title { font-size: clamp(26px, 17cqw, 44px); }
-.need p:not(.badge) { margin-top: 4px; font-size: clamp(var(--text-m), 6.4cqw, 17px); line-height: 1.35; }
+.need p:not(.badge) { margin-top: 4px; text-wrap: balance; font-size: clamp(var(--text-m), 6.4cqw, 17px); line-height: 1.35; }
 .badge { margin-top: auto; padding: 4px 12px; border-radius: var(--radius-pill); font-weight: var(--control-weight); background: var(--surface-sunk); border: var(--border) solid var(--line-sunk); box-shadow: var(--slider-track-shadow); }
 
 /* ---- Row, drawn for the gallery: the pad of Slide, with its sunk bands. The band of now is the one that sounds ---- */
