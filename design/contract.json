@@ -1,30 +1,25 @@
 {
-  "version": 1,
-  "about": "The names a token file holds besides the 14 --ks- names of ui/contract.json: four type roles and four spaces. A type \"string\" is CSS text such as clamp() or an em.",
-  "names": {
-    "d-display-font": {"types": ["fontFamily"], "what": "font of the one large thing of a screen"},
-    "d-display-size": {"types": ["dimension", "string"], "what": "size of the one large thing of a screen"},
-    "d-display-weight": {"types": ["fontWeight"], "what": "weight of the one large thing of a screen"},
-    "d-display-leading": {"types": ["number"], "what": "leading of the one large thing of a screen"},
-    "d-display-track": {"types": ["dimension", "string"], "what": "track of the one large thing of a screen"},
-    "d-title-font": {"types": ["fontFamily"], "what": "font of headings"},
-    "d-title-size": {"types": ["dimension", "string"], "what": "size of headings"},
-    "d-title-weight": {"types": ["fontWeight"], "what": "weight of headings"},
-    "d-title-leading": {"types": ["number"], "what": "leading of headings"},
-    "d-title-track": {"types": ["dimension", "string"], "what": "track of headings"},
-    "d-body-font": {"types": ["fontFamily"], "what": "font of reading text"},
-    "d-body-size": {"types": ["dimension", "string"], "what": "size of reading text"},
-    "d-body-weight": {"types": ["fontWeight"], "what": "weight of reading text"},
-    "d-body-leading": {"types": ["number"], "what": "leading of reading text"},
-    "d-body-track": {"types": ["dimension", "string"], "what": "track of reading text"},
-    "d-label-font": {"types": ["fontFamily"], "what": "font of small words above or beside a value"},
-    "d-label-size": {"types": ["dimension", "string"], "what": "size of small words above or beside a value"},
-    "d-label-weight": {"types": ["fontWeight"], "what": "weight of small words above or beside a value"},
-    "d-label-leading": {"types": ["number"], "what": "leading of small words above or beside a value"},
-    "d-label-track": {"types": ["dimension", "string"], "what": "track of small words above or beside a value"},
-    "d-space-s": {"types": ["dimension"], "what": "space between things that belong together"},
-    "d-space-m": {"types": ["dimension"], "what": "space between the parts of one block"},
-    "d-space-l": {"types": ["dimension"], "what": "space between blocks"},
-    "d-gutter": {"types": ["dimension"], "what": "space between the content and the edge of the screen"}
-  }
+  "version": 2,
+  "about": "What a direction holds: a whole front folder, as ui/lib/README.md has it. The parts and their elements are in ui/lib/parts/; this file has what the design tools ask on top of that.",
+  "files": {
+    "components.css": "every rule of the look, drawn by hand",
+    "markup": "one file for each part of the library",
+    "design/tokens.json": "the named values, light and dark (new-system.py can write it)",
+    "roles.json": "which token is the ground, the text, the accent and the line (new-system.py can write it)",
+    "app.toml": "name, line, and [same_on_purpose] with reasons",
+    "fonts": "the font files and their licences"
+  },
+  "roles": {
+    "ground": "the colour behind everything",
+    "text": "the words",
+    "accent": "the one colour that people remember",
+    "line": "rules and edges"
+  },
+  "modes": ["light", "dark"],
+  "text_contrast": 4.5,
+  "words": {
+    "about": "px from a word to each edge of its control, at each width of the screen",
+    "edge": 6, "from": 320, "to": 1440, "step": 40, "also": [359, 390, 719, 999]
+  },
+  "pictures": [390, 768, 1440]
 }

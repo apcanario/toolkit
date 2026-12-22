@@ -1,46 +1,56 @@
-// The pictures of directions.py: each screen, one tall picture per direction, and the overview.
-//   node design/shots.mjs <out>
-import { readFileSync } from 'node:fs';
+// The pictures of directions.py. node design/shots.mjs <out>: it reads report.json and live.html, and writes
+//   pictures/<letter>/parts-<width>-<mode>.png    the parts alone, for lock.py: check.py compares the product with them
+//   <letter>.png, <letter>-wide.png               one look: on a phone, light beside dark, with its sheet and its note open; and on a wide screen
+//   overview.png                                  the looks beside each other, part for part
+import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from '@playwright/test';
-import { serve } from '../verify/dist/index.js';
-import { PHONE, THEMES, settle } from './screens.mjs';
+import { GRID, openLayer, openParts, TALL } from './parts.mjs';
+import { partName, PHONE, SHOT, THEMES, WIDTHS } from './screens.mjs';
 
-const out = process.argv[2], report = JSON.parse(readFileSync(join(out, 'report.json'), 'utf8'));
-const letters = Object.keys(report.directions), shown = letters.filter(l => report.directions[l].ok), names = report.screens.map(([n]) => n);
-const s = await serve(out), browser = await chromium.launch({ executablePath: process.env.VERIFY_CHROMIUM || undefined });
-const esc = t => t.replace(/[&<]/g, c => ({ '&': '&amp;', '<': '&lt;' })[c]);
+const out = process.argv[2], file = join(out, 'live.html'), report = JSON.parse(readFileSync(join(out, 'report.json'), 'utf8'));
+const letters = Object.keys(report.directions), shown = letters.filter(l => report.directions[l].ok), ready = {};
+const browser = await chromium.launch({ executablePath: process.env.VERIFY_CHROMIUM || undefined });
+const uri = png => `data:image/png;base64,${png.toString('base64')}`, esc = t => t.replace(/[&<]/g, c => ({ '&': '&amp;', '<': '&lt;' })[c]);
 
-async function screen(letter, name, colorScheme) {
-  const page = await browser.newPage({ ...PHONE, colorScheme });
-  await page.goto(`${s.origin}/${letter}/${name}.html`);
-  await settle(page);
-  await page.screenshot({ path: join(out, letter, `${name}-${colorScheme}.png`), fullPage: true, animations: 'disabled', caret: 'hide' });
+async function look(l) {
+  const own = join(out, 'pictures', l), page = await browser.newPage(PHONE);
+  mkdirSync(own, { recursive: true });
+  ready[l] = {};
+  for (const mode of THEMES) {
+    for (const width of WIDTHS) {
+      await openParts(page, file, { look: l, mode, width, height: TALL, picture: 'parts' });
+      await page.locator(GRID).screenshot({ ...SHOT, path: join(own, partName(width, mode)) });
+      await page.evaluate(() => { document.documentElement.dataset.picture = 'named'; });
+      ready[l][`${width} ${mode}`] = uri(await page.locator(GRID).screenshot(SHOT));
+    }
+    for (const part of ['sheet', 'toast']) {
+      await openParts(page, file, { look: l, mode, picture: 'named' });
+      await openLayer(page, part);
+      ready[l][`${part} ${mode}`] = uri(await page.screenshot(SHOT));
+    }
+  }
   await page.close();
 }
-await Promise.all(shown.map(async l => { for (const n of names) for (const t of THEMES) await screen(l, n, t); }));
+await Promise.all(shown.map(look));
 
 // the frame of the pictures is the tool's own: neutral, so that it belongs to no direction
-const CSS = `* { box-sizing: border-box; margin: 0 } body { background: #3a3a3e; color: #fff; font: 500 17px/1.4 system-ui, sans-serif }
-  header { padding: 20px 16px 4px } header b { font-size: 44px; line-height: 1; margin-inline-end: 10px } small { display: block; font-size: 14px; color: #d6d6dc }
-  h2 { font-size: 15px; font-weight: 500; padding: 18px 16px 6px } img { display: block; width: 390px }
-  .over { display: grid; grid-template-columns: repeat(${letters.length}, 390px); gap: 0 14px; width: ${404 * letters.length + 14}px; padding: 0 14px; } .over header { min-height: 190px; padding-inline: 0 } .over header b { font-size: 84px } .over h2 { grid-column: 1 / -1; padding-inline: 0; font-size: 22px }
-  .over header, .over small { font-size: 21px } .crop { height: 844px; overflow: hidden } .none { display: grid; place-content: center; text-align: center; padding: 30px; background: #5a5a60; font-size: 24px }`;
-const head = l => {
-  const d = report.directions[l], missed = d.not_measured.reduce((n, m) => n + m.cases, 0);
-  return `<header><b>${l}</b>${esc(d.name)}<small>${esc(d.idea)}${missed ? ` Contrast not measured: ${missed} case(s).` : ''}</small></header>`;
-};
-async function sheet(file, body, width, deviceScaleFactor) {
-  const page = await browser.newPage({ viewport: { width, height: 800 }, deviceScaleFactor });
-  await page.goto(`${s.origin}/report.json`);   // same origin, so the pictures load
-  await page.setContent(`<!doctype html><base href="${s.origin}/"><style>${CSS}</style>${body}`, { waitUntil: 'load' });
+const CSS = `* { box-sizing: border-box; margin: 0 } body { background: #ececec; color: #171717; font: 500 17px/1.4 system-ui, sans-serif; padding: 20px }
+  header { padding-bottom: 16px } header b { font-size: 44px; line-height: 1; margin-inline-end: 12px } small { display: block; font-size: 16px; font-weight: 400 }
+  img { display: block; width: 100% } .row { display: grid; gap: 20px; align-items: start } .row > div { padding: 16px; background: #ececec } .row > .dark { background: #191919 } .row > .bare { padding: 0 } .none { font-size: 20px }`;
+const head = l => `<header><b>${l}</b>${esc(report.directions[l].name)}<small>${esc(report.directions[l].idea)}</small></header>`;
+const box = (l, key, bare = '') => `<div class="${key.split(' ')[1]} ${bare}"><img src="${ready[l][key]}"></div>`;
+async function sheet(name, columns, wide, body, deviceScaleFactor) {
+  const page = await browser.newPage({ viewport: { width: columns * (wide + 32) + (columns - 1) * 20 + 40, height: 800 }, deviceScaleFactor });
+  await page.setContent(`<!doctype html><style>${CSS} .row { grid-template-columns: repeat(${columns}, minmax(0, 1fr)) }</style>${body}`, { waitUntil: 'load' });
   await page.evaluate(() => Promise.all([...document.images].map(i => i.decode())));
-  await page.screenshot({ path: join(out, file), fullPage: true });
+  await page.screenshot({ path: join(out, name), fullPage: true });
   await page.close();
 }
-const label = (n, t) => `${esc(report.screens.find(([k]) => k === n)[1])}, ${t}`;
-await Promise.all(shown.map(l => sheet(`${l}.png`, head(l) + THEMES.flatMap(t => names.map(n => `<h2>${label(n, t)}</h2><img src="${l}/${n}-${t}.png">`)).join(''), 390, 2)));
-const rows = [[names[0], 'light'], [names[0], 'dark'], [names[1], 'light'], [names[2], 'light']];
-await sheet('overview.png', `<div class="over">${letters.map(head).join('')}${rows.map(([n, t], i) => `<h2>${label(n, t)}</h2>` + letters.map(l => shown.includes(l)
-  ? `<div class="crop"><img src="${l}/${n}-${t}.png"></div>` : `<div class="crop none">${i ? '' : `${l} is not shown.<br>It failed ${report.directions[l].failures.length} check(s).`}</div>`).join('')).join('')}</div>`, 404 * letters.length + 14, 1);
-await browser.close(); s.close();
+for (const l of shown) {
+  await sheet(`${l}.png`, 2, 358, `${head(l)}<div class="row">${THEMES.map(m => box(l, `390 ${m}`)).join('')}${THEMES.map(m => box(l, `sheet ${m}`, 'bare')).join('')}${THEMES.map(m => box(l, `toast ${m}`, 'bare')).join('')}</div>`, 1.5);
+  await sheet(`${l}-wide.png`, 1, 1376, `${head(l)}<div class="row">${THEMES.map(m => box(l, `1440 ${m}`)).join('')}</div>`, 1);
+}
+const cell = (l, key) => shown.includes(l) ? box(l, key) : key.endsWith('light') ? `<div class="none">${l} is not shown. It failed ${report.directions[l].failures.length} check(s).</div>` : '<div></div>';
+await sheet('overview.png', letters.length, 358, `<div class="row">${letters.map(l => `<div class="bare">${head(l)}</div>`).join('')}${THEMES.map(m => letters.map(l => cell(l, `390 ${m}`)).join('')).join('')}</div>`, 1);
+await browser.close();

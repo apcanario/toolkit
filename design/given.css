@@ -1,0 +1,2 @@
+/* What a look reads and does not define: the library sets --at on a slider, the page sets --foot. stylelint reads this file for the names; no page loads it. */
+:root { --at: 0; --foot: 0px; }

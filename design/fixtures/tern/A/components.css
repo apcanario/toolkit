@@ -1,0 +1,179 @@
+/* Split-flap: the departures board of the harbour. A white housing, a dark well, and flaps with a hinge through the middle and a dent at each side.
+   What a hand touches is ONE whole flap; what a person reads stands on letter flaps, one letter each; long words are printed on a plate.
+   Chosen: the flap has turned to its enamel side. Pressed: it falls. At work: small leaves run at its foot. Off: an empty slot.
+   --c is the width of one letter flap and --r its height; a tile is --n of them wide. All colours are in design/tokens.json. */
+@font-face { font-family: "A/Barlow Condensed"; font-weight: 500; font-display: swap; src: url(fonts/barlow-condensed-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "A/Barlow Condensed"; font-weight: 600; font-display: swap; src: url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "A/M PLUS 1 Code"; font-weight: 700; font-display: swap; src: url(fonts/m-plus-1-code-latin-700-normal.woff2) format("woff2"); }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; -webkit-tap-highlight-color: transparent; }
+i, svg { display: block; pointer-events: none; }
+button, input { font: inherit; color: inherit; border: 0; background: none; border-radius: 0; }
+
+/* ---- The housing: a frame, a dark well in it, and --n columns of flaps ---- */
+.case { container-type: size; display: flex; justify-content: center; padding: var(--gap); border: var(--frame) solid var(--case); border-radius: var(--radius-case); background: var(--well); box-shadow: inset 0 3px 5px -2px var(--shade), 0 0 0 1px var(--edge); overflow: hidden; background-clip: padding-box; background-color: var(--well); }
+.case, .panel, .note { font: 500 var(--text-body)/1.15 var(--font-words); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.in { --n: 14; --c: round(down, calc(100cqw / var(--n)), 1px); --w: calc(var(--n) * round(down, calc(100cqw / var(--n)), 1px)); width: var(--w); height: 100%; min-height: 0; display: flex; flex-direction: column; gap: var(--gap); }
+.fill { flex: 1; min-height: 0; }
+
+/* ---- Letter flaps. The advance of the face is half an em, so a letter of 1.75 flaps has 1/16 of a flap at each side ---- */
+.letters, .blank { --r: round(calc(var(--c) * 1.85), 2px); position: relative; isolation: isolate;
+  --gaps: linear-gradient(90deg, transparent calc(100% - 1px), var(--well) 0), linear-gradient(transparent calc(100% - 2px), var(--well) 0), radial-gradient(1.5px 2.5px at 0 calc(50% - 1px), var(--well) 95%, transparent), radial-gradient(1.5px 2.5px at calc(100% - 1px) calc(50% - 1px), var(--well) 95%, transparent);
+  --cell: linear-gradient(var(--board), var(--board-low) calc(50% - 1px), var(--leaf) 0, var(--leaf-low)); }
+.letters { height: var(--r); font: 700 calc(var(--c) * 1.75)/calc(var(--r) - 2px) var(--font-letters); letter-spacing: calc(var(--c) * .125); padding-left: calc(var(--c) * .0625); text-transform: uppercase; white-space: nowrap; }
+.letters::before, .blank::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--gaps), var(--cell); background-size: var(--c) var(--r); }
+/* the hinge goes over the letters too */
+.letters::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(transparent calc(50% - 1.5px), color-mix(in srgb, var(--hinge) 42%, transparent) 0 calc(50% - .5px), transparent 0) 0 0 / 100% var(--r); }
+.end { text-align: right; padding-left: 0; } .end::before { left: auto; right: calc(var(--c) * .0625); width: 100%; }
+.lit, .lit::before { --cell: linear-gradient(var(--enamel), var(--enamel) calc(50% - 1px), var(--enamel-low) 0, var(--enamel-leaf)); color: var(--on-enamel); }
+/* a field of flaps that say nothing, or a picture: some have turned */
+.blank { --cols: 14; --rows: 1; }
+.blank::before { background-size: calc(100% / var(--cols)) calc(100% / var(--rows)); }
+.turned { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .turned .ink { fill: var(--ink); } .turned .lit { fill: var(--enamel); }
+/* words that are printed, not set */
+.plate { padding: 5px 7px 6px; border-radius: var(--radius-flap); background: linear-gradient(var(--board), var(--board-low)); font-size: var(--text-body); line-height: 1.15; text-wrap: pretty; }
+.word { flex: none; height: 22px; padding: 0 7px; border-radius: var(--radius-flap); background: var(--case); font: 600 var(--text-small)/21px var(--font-words); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+
+/* ---- One whole flap: what a hand touches. The enamel falls over it from the top (--turn) ---- */
+.flap { --turn: 0%; --lift: 0px; --hi: var(--board); --mid: var(--board-low); --lo: var(--leaf); --end: var(--leaf-low); --under: var(--enamel);
+  position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 7px 1px; font: 600 var(--text-control)/1 var(--font-words); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; color: var(--ink); cursor: pointer; touch-action: manipulation; user-select: none; list-style: none; transform-origin: 50% 0; }
+.flap::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: var(--radius-flap);
+  /* a dent at each side of the hinge */
+  -webkit-mask: linear-gradient(currentColor, currentColor) 0 0 / 100% calc(50% - 4px) no-repeat, linear-gradient(currentColor, currentColor) 50% 50% / calc(100% - 6px) 12px no-repeat, linear-gradient(currentColor, currentColor) 0 100% / 100% calc(50% - 4px) no-repeat; mask: linear-gradient(currentColor, currentColor) 0 0 / 100% calc(50% - 4px) no-repeat, linear-gradient(currentColor, currentColor) 50% 50% / calc(100% - 6px) 12px no-repeat, linear-gradient(currentColor, currentColor) 0 100% / 100% calc(50% - 4px) no-repeat;
+  background: linear-gradient(var(--under), var(--under)) 0 100% / 100% var(--lift) no-repeat, linear-gradient(var(--enamel), var(--enamel) 50%, var(--enamel-low) 0, var(--enamel-leaf)) 0 0 / 100% var(--turn) no-repeat, linear-gradient(var(--hi), var(--mid) 50%, var(--lo) 0, var(--end));
+  transition: background-size var(--time-turn) steps(5); }
+.flap::after { content: ""; position: absolute; inset: calc(50% - 1px) 3px auto; height: 1px; background: color-mix(in srgb, var(--hinge) 55%, transparent); pointer-events: none; }
+.turned-up, .flap:is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]) { --turn: 100%; --under: var(--on-enamel); color: var(--on-enamel); }
+/* a thumb lifts the leaf: what is behind it shows at the foot */
+@media (hover: hover) { .flap:hover:not(:disabled, [aria-disabled="true"], :active) { --lift: 5px; } }
+/* it falls: the flap folds away from the hand and shows its back */
+.flap:active:not(:disabled, [aria-disabled="true"]) { transform: perspective(160px) rotateX(-24deg); --hi: var(--back); --mid: var(--back); }
+.turned-up:active:not(:disabled), .flap:is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]):active:not(:disabled) { --turn: 50%; --lo: var(--enamel-leaf); --end: var(--enamel-low); }
+.flap { transition: transform var(--time-turn) steps(4); } .flap:active { transition-duration: 0s; }
+/* at work: small leaves at its foot */
+.flap[aria-busy="true"] { cursor: progress; } .flap[aria-busy="true"]::before { background: repeating-linear-gradient(90deg, var(--rail) 0 7px, transparent 7px 11px) 0 100% / 100% 7px no-repeat, linear-gradient(var(--enamel), var(--enamel) 50%, var(--enamel-low) 0, var(--enamel-leaf)) 0 0 / 100% var(--turn) no-repeat, linear-gradient(var(--hi), var(--mid) 50%, var(--lo) 0, var(--end)); }
+/* off: the slot is empty */
+.flap:disabled, .flap[aria-disabled="true"] { color: var(--off); cursor: default; --turn: 0%; }
+.flap:disabled::before, .flap[aria-disabled="true"]::before { background: none; border: 2px solid color-mix(in srgb, var(--off) 60%, transparent); }
+.flap:disabled::after, .flap[aria-disabled="true"]::after { background: color-mix(in srgb, var(--off) 45%, transparent); }
+:is(.flap, .side, .slot, .lever):focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; z-index: 2; }
+
+/* ---- Marks ---- */
+.tri { width: 15px; height: 18px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); } .tri.back { scale: -1 1; }
+.fold { flex: none; width: 18px; height: 10px; background: currentColor; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.cross { width: 18px; height: 18px; background: linear-gradient(currentColor, currentColor) 50% / 100% 3px no-repeat, linear-gradient(currentColor, currentColor) 50% / 3px 100% no-repeat; rotate: 45deg; }
+
+/* ---- Button ---- */
+.deck { display: grid; grid-template: minmax(0, 1.25fr) 44px minmax(0, 1.1fr) / 1fr 1fr; }
+.deck > .main { grid-column: 1 / -1; }
+.main { font-size: min(39cqw, 34cqh); padding-bottom: .04em; letter-spacing: 0; }
+.play { grid-column: 1 / -1; display: grid; grid-template-columns: calc(3 * var(--c)) 1fr calc(3 * var(--c)); gap: var(--gap); } .play .blank { --cols: 3; --rows: 3; }
+.play .tri { width: 28px; height: 34px; margin-left: 4px; } .bars { display: none; width: 28px; height: 32px; background: linear-gradient(90deg, currentColor 10px, transparent 0 18px, currentColor 0); }
+.play [aria-pressed="true"] .tri { display: none; } .play [aria-pressed="true"] .bars { display: block; }
+
+/* ---- Choice: how many leaves of the stack have turned ---- */
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.high { flex: 1; min-height: 0; } .high .flap { flex-direction: column-reverse; justify-content: flex-start; padding: 7px 6px 9px; } .high .flap::after { display: none; }
+.high .flap::before { background: linear-gradient(var(--under), var(--under)) 0 100% / 100% var(--lift) no-repeat, linear-gradient(var(--enamel), var(--enamel)) 0 0 / 100% var(--turn) no-repeat, linear-gradient(var(--hi), var(--end)); -webkit-mask: none; mask: none; }
+.high .flap[aria-busy="true"]::before { background: var(--back); }
+.stack { flex: 1; align-self: stretch; display: grid; gap: 2px; } .stack i { border-radius: 2px; border: 2px solid currentColor; opacity: .38; }
+.n1 i:nth-child(3), .n2 i:nth-child(n + 2), .n3 i { background: linear-gradient(currentColor calc(50% - 1px), transparent 0 calc(50% + 1px), currentColor 0); border-width: 0; opacity: 1; }
+
+/* ---- Switch: a line of the board, and one flap with two sides: a ring, or a bar on enamel ---- */
+.lines { gap: var(--gap); }
+.side { flex: 1; min-height: 46px; display: grid; grid-template-columns: minmax(0, 1fr) 62px; gap: var(--gap); align-items: stretch; font: 600 21px/1 var(--font-words); letter-spacing: .02em; text-transform: uppercase; text-align: left; cursor: pointer; touch-action: manipulation; isolation: isolate; position: relative; padding: 0 0 0 10px; align-content: stretch; line-height: 100%; }
+.side { display: flex; align-items: center; justify-content: space-between; }
+.side::before { content: ""; position: absolute; inset: 0 65px 0 0; z-index: -1; border-radius: var(--radius-flap); background: linear-gradient(var(--board), var(--board-low)); }
+.two { position: relative; flex: none; align-self: stretch; width: 62px; border-radius: var(--radius-flap); background: linear-gradient(var(--board), var(--board-low) calc(50% - 1px), var(--hinge) 0 calc(50% + 1px), var(--leaf) 0, var(--leaf-low)); display: grid; place-items: center; }
+.two::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(var(--enamel), var(--enamel) calc(50% - 1px), var(--on-enamel) 0 calc(50% + 1px), var(--enamel-low) 0, var(--enamel-leaf)); clip-path: inset(0 0 100%); transition: clip-path var(--time-turn) steps(5); }
+.two i { position: relative; width: 24px; height: 24px; border: 4px solid var(--ink); border-radius: 50%; }
+.side[aria-checked="true"] .two::before { clip-path: inset(0); } .side[aria-checked="true"] .two i { width: 7px; height: 28px; border: 0; border-radius: 1px; background: var(--on-enamel); }
+@media (hover: hover) { .side:hover:not(:disabled, :active) .two { box-shadow: inset 0 -5px var(--enamel); } .side:hover:not(:disabled, :active)[aria-checked="true"] .two i { width: 13px; } }
+.side:active:not(:disabled) .two { transform: perspective(160px) rotateX(-32deg); transform-origin: 50% 0; } .side:active:not(:disabled)::before { background: var(--back); }
+.two { transition: transform var(--time-turn) steps(4); }
+.side:disabled { color: var(--off); cursor: default; } .side:disabled::before, .side:disabled .two { background: none; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--off) 60%, transparent); } .side:disabled .two i { border-color: var(--off); opacity: .7; } .side:disabled .two::before { display: none; }
+
+/* ---- Slider: twenty leaves on one axle. Up to the value they stand, after it they hang ---- */
+.level { --k: calc(round(nearest, calc(var(--at) * 20), 1) * 5%); display: grid; grid-template: auto auto minmax(0, 1fr) 44px / minmax(0, 1fr); }
+.level .letters { --c: round(down, min(var(--w) / 6, 21cqh), 1px); --r: round(calc(var(--c) * 1.7), 2px); } .level .letters::before { width: 100%; background-position: 100% 0; }
+.leaves { position: relative; margin-top: 3px; } .leaves i { position: absolute; inset: 0; }
+.up { bottom: 34% !important; background: linear-gradient(90deg, transparent calc(100% - 2px), var(--well) 0) 0 0 / 5% 100%, linear-gradient(var(--enamel), var(--enamel-leaf)); clip-path: inset(0 calc(100% - var(--k)) 0 0); }
+.down { top: 66% !important; background: linear-gradient(90deg, transparent calc(100% - 2px), var(--well) 0) 0 0 / 5% 100%, linear-gradient(var(--leaf), var(--board)); clip-path: inset(0 0 0 var(--k)); }
+.axle { top: calc(66% - 2px) !important; bottom: auto !important; height: 4px; background: var(--case); }
+.lever { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; cursor: pointer; background: linear-gradient(var(--rail), var(--rail)) 0 50% / 100% 3px no-repeat, repeating-linear-gradient(90deg, var(--rail) 0 2px, transparent 2px 10%) 0 50% / 100% 15px no-repeat, linear-gradient(var(--board), var(--board-low)); border-radius: var(--radius-flap); }
+.lever::-webkit-slider-runnable-track { height: 44px; } .lever::-moz-range-track { height: 44px; }
+.lever::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 38px; margin-top: 3px; border-radius: var(--radius-flap); border: 3px solid var(--ink); background: linear-gradient(var(--enamel) calc(50% - 1px), var(--on-enamel) 0 calc(50% + 1px), var(--enamel-low) 0); }
+.lever::-moz-range-thumb { width: 28px; height: 38px; border-radius: var(--radius-flap); border: 3px solid var(--ink); background: linear-gradient(var(--enamel) calc(50% - 1px), var(--on-enamel) 0 calc(50% + 1px), var(--enamel-low) 0); }
+.lever:active:not(:disabled)::-webkit-slider-thumb { background: var(--ink); } .lever:active:not(:disabled)::-moz-range-thumb { background: var(--ink); }
+@media (hover: hover) { .lever:hover:not(:disabled, :active)::-webkit-slider-thumb { background: var(--enamel); } }
+.lever:disabled { opacity: .45; cursor: default; }
+
+/* ---- Tabs: the head of the board, and the lines under it ---- */
+.header .three { order: -1; flex: none; }
+.view { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--gap); }
+.view .letters, .sailing > .letters { --c: round(down, min(var(--w) / 10, 17cqh), 1px); width: round(down, var(--w), var(--c)); }
+.view .fill { min-height: 18px; } .day .blank { --rows: 2; } .week .blank { --cols: 7; } .year .blank { --cols: 6; --rows: 2; }
+
+/* ---- Sheet: the ferry in turned flaps. The panel folds down from the top ---- */
+.harbour .flap { flex: none; min-height: 48px; font-size: 21px; } .low { --rows: 8; } .tall { --rows: 16; display: none; }
+@container (min-height: 300px) { .low { display: none; } .tall { display: block; } .harbour .flap { min-height: 60px; font-size: var(--text-main); } }
+.panel { position: fixed; inset: 0 0 auto; width: 100%; max-width: 440px; max-height: calc(100% - 40px); margin: 0 auto; overflow-y: auto; overscroll-behavior: contain; padding: calc(10px + env(safe-area-inset-top)) 10px 26px; border: solid var(--case); border-width: 0 8px 8px; border-radius: 0 0 var(--radius-case) var(--radius-case); background: linear-gradient(var(--case), var(--case)) 50% calc(100% - 9px) / 72px 6px no-repeat, var(--well);
+  transform-origin: 50% 0; transform: perspective(900px) rotateX(-90deg); transition: transform var(--time-fold) steps(9), display var(--time-fold) allow-discrete, overlay var(--time-fold) allow-discrete; }
+.panel[open] { transform: none; }
+.panel::backdrop { background: color-mix(in srgb, var(--shade) 62%, transparent); opacity: 0; transition: opacity var(--time-fold), display var(--time-fold) allow-discrete, overlay var(--time-fold) allow-discrete; } .panel[open]::backdrop { opacity: 1; }
+@starting-style { .panel[open] { transform: perspective(900px) rotateX(-90deg); } .panel[open]::backdrop { opacity: 0; } }
+.top { display: flex; align-items: stretch; justify-content: space-between; gap: var(--gap); } .top .letters { --c: 26px; width: 208px; } .top .flap { flex: 1; }
+.body { display: grid; gap: var(--gap); padding-top: var(--gap); } .body .plate { padding: 10px 12px 12px; font-size: 19px; } .body .word { margin-top: 8px; height: 26px; line-height: 25px; padding: 0 12px; }
+.slot { display: block; width: 100%; min-height: 50px; padding: 0 12px; border: 2px solid var(--rail); border-radius: var(--radius-flap); background: linear-gradient(var(--board), var(--board-low) 50%, var(--leaf) 0, var(--leaf-low)); font: 600 var(--text-main)/1.2 var(--font-words); color: var(--ink); -webkit-appearance: none; appearance: none; }
+.body .flap { min-height: 60px; margin-top: 8px; font-size: var(--text-main); }
+
+/* ---- Disclosure: the lower leaf hangs from its hinge ---- */
+.hang { flex: none; display: flex; flex-direction: column; } .hang .flap { justify-content: space-between; min-height: 48px; padding: 0 12px 1px; font-size: 21px; }
+.hang[open], .hang:not([open]):has(+ .hang:not([open])), .hang:not([open]) + .hang:not([open]) { flex: 1; min-height: 0; } .hang:not([open]):has(+ .hang:not([open])) .flap, .hang:not([open]) + .hang:not([open]) .flap { flex: 1; font-size: var(--text-main); }
+.hang[open]::details-content { flex: 1; min-height: 0; display: flex; }
+.hang[open] .flap { --lo: var(--back); --end: var(--back); } .hang[open] .fold { scale: 1 -1; }
+.under { flex: 1; margin: 0 7px; padding: 9px 10px; border-radius: 0 0 var(--radius-flap) var(--radius-flap); background: linear-gradient(color-mix(in srgb, var(--shade) 34%, var(--leaf)), var(--leaf) 7px, var(--board)); font-size: clamp(var(--text-body), 9.6cqw, 28px); line-height: 1.12; text-wrap: pretty; transform-origin: 50% 0; transition: transform var(--time-turn) steps(5); }
+@starting-style { .hang[open] .under { transform: perspective(300px) rotateX(-80deg); } }
+
+/* ---- Pager: a reel. The place before and the place after stand half in the window ---- */
+.reel { display: grid; grid-template: minmax(0, 1fr) auto minmax(0, 1fr) 14px 44px / 1fr 1fr; } .reel > :nth-child(-n + 4) { grid-column: 1 / -1; }
+.reel .letters, .reel .blank { --c: round(down, var(--w) / 6, 1px); --r: round(min(calc(var(--c) * 2.1), 38cqh), 2px); width: calc(6 * var(--c)); justify-self: center; } .reel .letters { font-size: calc(var(--c) * 1.75); }
+.reel .blank::before { background: linear-gradient(var(--d, 0deg), color-mix(in srgb, var(--shade) 55%, transparent), transparent), var(--gaps), var(--cell); background-size: 100% 100%, var(--c) var(--r), var(--c) var(--r), var(--c) var(--r), var(--c) var(--r), var(--c) var(--r); background-position: 0 100%; } .reel .next { --d: 180deg; } .reel .next::before { background-position: 0 0; } .reel .before { --d: 180deg; } .reel .next { --d: 0deg; }
+.places { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--gap); } .places i { background: linear-gradient(var(--board) calc(50% - 1px), var(--hinge) 0 calc(50% + 1px), var(--leaf) 0); border-radius: 2px; }
+.reel[data-at="1"] .places :nth-child(1), .reel[data-at="2"] .places :nth-child(2), .reel[data-at="3"] .places :nth-child(3), .reel[data-at="4"] .places :nth-child(4), .reel[data-at="5"] .places :nth-child(5) { background: linear-gradient(var(--enamel) calc(50% - 1px), var(--on-enamel) 0 calc(50% + 1px), var(--enamel-low) 0); }
+.reel .flap .tri { width: 18px; height: 20px; }
+
+/* ---- Field: two large digits. When it is wrong they jam in their slots ---- */
+/* on each side the end of the axle, as wide as the room beside a digit: so each digit stands in the middle of its flap */
+.digits { position: relative; flex: 1; min-height: 0; display: flex; justify-content: center; gap: var(--gap); --all: calc(var(--n) * var(--c)); --d: calc(var(--all) / 2.36); --f: min(calc(var(--d) * 1.4), 64cqh); --side: calc((var(--all) - 2 * var(--d) - var(--gap)) / 2);
+  padding: 5px var(--side); border-radius: 5px; background: linear-gradient(var(--case), var(--case)) 50% 50% / 100% 14px no-repeat; }
+.digit { flex: 1; border-radius: var(--radius-flap); background: linear-gradient(var(--board), var(--board-low) calc(50% - 1px), var(--hinge) 0 calc(50% + 1px), var(--leaf) 0, var(--leaf-low)); transition: transform var(--time-turn) steps(3); }
+.digits .slot { --gap-in: calc(var(--d) - var(--f) / 2); position: absolute; inset: 0; height: 100%; padding: 0 0 0 calc(var(--side) + var(--gap-in) / 2 - 2px); border-radius: 5px; background: none; font: 700 var(--f)/1 var(--font-letters); letter-spacing: var(--gap-in); }
+.write:has([aria-invalid="true"]) .digit { transform: rotate(-3deg) translateY(5px); } .write:has([aria-invalid="true"]) .digit + .digit { transform: rotate(2deg) translateY(-6px); } .write .slot[aria-invalid="true"] { border-width: 5px; }
+.word:has(+ .wrong:not([hidden])) { display: none; } .wrong { background: var(--enamel); color: var(--on-enamel); }
+.slot::placeholder { color: var(--ink); opacity: .72; font-style: italic; } .slot:disabled { opacity: .45; } .slot:read-only:not(:disabled) { border-style: dotted; }
+@media (hover: hover) { .slot:hover:not(:disabled, :read-only, [aria-invalid="true"]) { border-width: 4px; } }
+
+/* ---- Card: one sailing ---- */
+.sailing .blank.fill { --rows: 4; } .foot { flex: none; display: flex; } .foot > * { --c: round(down, min(var(--w) / 10, 17cqh), 1px); } .foot .letters { width: calc(6 * var(--c)); flex: none; } .foot .blank { flex: none; width: calc(round(down, var(--w), var(--c)) - 6 * var(--c)); } .foot .blank::before { background-size: var(--c) var(--r); }
+
+/* ---- Row: three departures. The one of now has turned, the whole line of it ---- */
+.lines { list-style: none; } .lines li { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.lines li .letters { --c: round(down, min(var(--w) / 9, 10.5cqh), 1px); --r: round(calc(var(--c) * 1.75), 2px); width: round(down, var(--w), var(--c)); } .lines li .small { --c: round(down, min(var(--w) / 14, 6.8cqh), 1px); }
+.lines li[aria-current="true"] .letters, .lines li[aria-current="true"] .letters::before { --cell: linear-gradient(var(--enamel), var(--enamel) calc(50% - 1px), var(--enamel-low) 0, var(--enamel-leaf)); color: var(--on-enamel); }
+@container (min-width: 340px) { .lines li { flex-direction: row; align-items: center; justify-content: flex-start; } .lines li .letters { --c: round(down, min(var(--w) / 15, 15cqh), 1px); --r: round(calc(var(--c) * 1.85), 2px); width: calc(round(down, var(--w), var(--c)) - 6 * var(--c)); } .lines li .small { width: calc(6 * var(--c)); } }
+
+@container (min-width: 340px) { .plate { font-size: 22px; padding: 7px 12px 9px; } }
+
+/* ---- Toast: one narrow line at the foot of the board ---- */
+.save .fill { --rows: 2; } .save .last { flex: none; height: 26px; } .save .flap { flex: none; height: 58%; } .save .main { font-size: min(52cqw, 58cqh); }
+[data-el="toast"]:has(:popover-open) ~ .case .last::before { --cell: linear-gradient(var(--enamel) calc(50% - 1px), var(--enamel-low) 0); }
+.note { position: fixed; inset: auto 0 calc(var(--foot, 0px) + 14px); width: min(520px, 100% - 20px); margin: 0 auto; padding: var(--gap); gap: var(--gap); align-items: stretch; border: var(--frame) solid var(--case); border-radius: var(--radius-case); background: var(--well); box-shadow: 0 0 0 1px var(--edge), 0 12px 30px color-mix(in srgb, var(--shade) 40%, transparent); transform-origin: 50% 100%; transform: perspective(500px) rotateX(90deg); transition: transform var(--time-fold) steps(8), display var(--time-fold) allow-discrete, overlay var(--time-fold) allow-discrete; }
+.note:popover-open { display: flex; transform: none; } @starting-style { .note:popover-open { transform: perspective(500px) rotateX(90deg); } }
+.note .letters { --c: clamp(10px, calc((100vw - 158px) / 15), 22px); --r: 46px; flex: 1; } .note .flap { padding-inline: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .panel, .note { transform: none; opacity: 0; transition: opacity var(--time-fold), display var(--time-fold) allow-discrete, overlay var(--time-fold) allow-discrete !important; } .panel[open], .note:popover-open { opacity: 1; }
+  @starting-style { .panel[open], .note:popover-open { transform: none; opacity: 0; } .hang[open] .under { transform: none; } }
+}

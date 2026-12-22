@@ -1,34 +1,24 @@
-# Tern is an invented product: a ferry timetable for three invented islands.
+# Tern is an invented product: a ferry timetable for three invented islands. Each direction is a whole front folder, drawn by hand.
 product = "Tern"
 about = "Tells people on three islands when the next ferry leaves, and sells the ticket."
-screens = ["next", "ticket", "alert"]
 
 [A]
-name = "Signal board"
-idea = "The harbour board: one huge time on signal yellow, then a grid of departures."
-fonts = [
-  { family = "Anton", weight = 400, file = "../../../ui/gallery/fonts/anton-latin-400-normal.woff2" },
-  { family = "Inter", weight = 400, file = "../../../ui/gallery/fonts/inter-latin-400-normal.woff2" },
-  { family = "Inter", weight = 500, file = "../../../ui/gallery/fonts/inter-latin-500-normal.woff2" },
-]
-roles = ["signal: the next boat and the main action, nothing else", "ink: text and every rule"]
-rules = ["One yellow field on a screen, from edge to edge.", "Times are the largest thing on every screen."]
-never = ["A round corner.", "A shadow.", "Yellow text."]
+name = "Split-flap"
+idea = "The departures board of the harbour: words on flaps that fall, turn and lock."
+roles = []
+rules = []
+never = []
 
 [B]
-name = "Ship's log"
-idea = "A page from the log: a timeline to read, with the next boat in a dark panel at the foot."
-fonts = [
-  { family = "Newsreader", weight = 400, file = "../../../ui/gallery/fonts/newsreader-latin-400-normal.woff2" },
-]
-roles = ["deep: the panel under the thumb and what is selected", "fog: the page"]
-rules = ["The main action is at the foot of the screen, in the dark panel.", "Lists are lines on the page, not boxes."]
-never = ["A card in the list.", "Capital letters for a whole word."]
+name = "Paper ticket"
+idea = "What the purser hands over: coloured stock, tear lines, and a hole punched where you choose."
+roles = []
+rules = []
+never = []
 
 [C]
-name = "The usual"
-control = true
-idea = "The control: what most apps look like. System font, blue, white cards, tabs at the foot."
-roles = ["blue: links and the main action"]
-rules = ["Each block is a card."]
+name = "Wheelhouse"
+idea = "The instruments of the bridge: enamel dials in brass rings, with a needle on what is chosen."
+roles = []
+rules = []
 never = []

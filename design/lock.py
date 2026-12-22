@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Lock one direction into a product's repo. Python 3.11+, standard library only.
+"""Lock one direction into a product's repo. Python 3.11+, Node 22.
 
-    lock.py <out of directions.py> <A|B|C> --repo <product repo> [--force]
+    lock.py <out of directions.py> <A|B|C> --repo <product repo> [--name <word>] [--force]
 
-Writes, under design/: tokens.json, tokens.css, layout.css, fonts.css and fonts/, DESIGN.md, approved/ (three live screens and their
-pictures, light and dark), screens.config.mjs and screens.spec.mjs. It refuses a direction that failed a check, and a repo
-that has a look already (--force replaces it). Exit 1 when it refuses.
+Writes front/ (the whole look as it was drawn, plus design/tokens.css and app.css, which are made of it) and, under design/, DESIGN.md,
+approved/ (each part at three widths, light and dark), screens.config.mjs and screens.spec.mjs. The word before the font families
+("A/Inter") becomes the name of the product. It refuses a direction that failed a check, and a repo that has a look already
+(--force replaces it; a file of a person stays). Exit 1 when it refuses.
 """
 from __future__ import annotations
 
@@ -16,28 +17,24 @@ import shutil
 import sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "tokens"))
+import front as looks
+from check import build
 
-from extract import flat, resolve  # noqa: E402
-
-CONTRACT = json.loads((HERE / "contract.json").read_text(encoding="utf-8"))["names"]
-SEMANTIC = json.loads((HERE.parent / "ui/contract.json").read_text(encoding="utf-8"))["semantic"]["names"]
-OURS = ("tokens.json", "tokens.css", "layout.css", "fonts.css", "fonts", "DESIGN.md", "approved", "screens.config.mjs", "screens.spec.mjs")
-CONFIG = """// Pictures of the app against design/approved/. They are compared and made in GitHub Actions only.
+DESIGN = ("DESIGN.md", "approved", "screens.config.mjs", "screens.spec.mjs")
+CONFIG = """// Pictures of the look and of the app against design/approved/. They are compared and made in GitHub Actions only.
 import { screensConfig } from 'toolkit/design/screens';
 
 export default screensConfig();
 """
-SPEC = """// On day one each path is the approved page itself, so the check is green before the app exists.
-// When a screen is built, change its path to the app's own, and base to the built folder. Then the app must look like the picture.
-import {{ fileURLToPath }} from 'node:url';
-import {{ compareScreens }} from 'toolkit/design/screens';
+SPEC = """// `python3 node_modules/toolkit/design/check.py screens` makes a page of front/ as it is now and starts this file.
+import { compareParts } from 'toolkit/design/screens';
 
-compareScreens({{
-  base: fileURLToPath(new URL('..', import.meta.url)),
-  screens: {{ {screens} }},
-}});
+compareParts();
+
+// When a screen of the app is built, name it here. The workflow design-baselines makes its picture, a person looks at it, then it is compared.
+//   import { fileURLToPath } from 'node:url';
+//   import { compareScreens } from 'toolkit/design/screens';
+//   compareScreens({ base: fileURLToPath(new URL('../dist', import.meta.url)), screens: { today: '/index.html' } });
 """
 
 
@@ -45,16 +42,17 @@ def lines(items, empty: str) -> str:
     return "\n".join(f"- {i}" for i in items) or f"- {empty}"
 
 
-def design_md(report: dict, letter: str, doc: dict) -> str:
+def design_md(report: dict, letter: str, front: Path) -> str:
     """The reasons and the rules. No value stands here: a value in two places is wrong in one of them."""
     d, words = report["directions"][letter], report["words"][letter]
-    merged = flat(doc["sets"], "light")
-    semantic = [n for n, s in SEMANTIC.items() if s["kind"] in ("colour", "ground")]
-    named = [k.split(".", 1)[1] for k, t in merged.items() if k.startswith("primitive.") and (resolve(merged, t) or {}).get("$type") == "color"]
-    types = "\n".join(f"- `--d-{r}-*`: {CONTRACT[f'd-{r}-font']['what'].removeprefix('font of ')}" for r in ("display", "title", "body", "label"))
-    spaces = "\n".join(f"- `--{n}`: {CONTRACT[n]['what']}" for n in CONTRACT if n.startswith(("d-space", "d-gutter")))
-    screens = ", ".join(f"{t} (`@approved/{n}.html`)" for n, t in report["screens"])
-    omitted = "\n".join(f"  - section: {s}\n    reason: the values are in tokens.json" for s in ("colors", "typography", "spacing", "rounded", "motion", "components"))
+    doc, roles = (json.loads((front / n).read_text(encoding="utf-8")) for n in ("design/tokens.json", "roles.json"))
+    merged = looks.flat(doc["sets"], "light", looks.base_of(doc))
+    kinds = {}
+    for key, token in merged.items():
+        kinds.setdefault((looks.resolve(merged, token) or {}).get("$type"), []).append(f"`--{key.split('.', 1)[1]}`")
+    named = lambda *types: ", ".join(n for t in types for n in kinds.get(t, [])) or "none"
+    faces = sorted({f.split("/", 1)[-1] for f in re.findall(r"font-family:\s*[\"']([^\"']+)", " ".join(looks.FACE.findall(looks.bare((front / "components.css").read_text(encoding="utf-8")))))})
+    omitted = "\n".join(f"  - section: {s}\n    reason: the values are in front/design/tokens.json" for s in ("colors", "typography", "spacing", "rounded", "motion", "components"))
     return f"""---
 version: alpha
 name: {json.dumps(report['product'])}
@@ -65,7 +63,7 @@ omitted:
 
 # {report['product']}: {d['name']}
 
-The values are in `@tokens.json`, light and dark. This file gives reasons and rules and repeats no value.
+The look is the folder `@../front/`: `design/tokens.json` has the values, light and dark, and `components.css` draws each part. This file gives reasons and rules and repeats no value.
 Lines that start with TODO are for a person or an agent of the product to fill in or delete.
 
 ## Overview
@@ -78,31 +76,27 @@ TODO: why this look is right for the people who use it, in two sentences.
 
 ## Colors
 
-Named colours of this look: {', '.join(f'`--{n}`' for n in named)}. A component does not read them; it reads the roles:
+{chr(10).join(f"- `--{roles[r]}` is the {r}: {what}" for r, what in looks.CONTRACT['roles'].items())}
 
-{chr(10).join(f"- `--ks-{n}`: {SEMANTIC[n]['what']}" for n in semantic)}
+All named colours: {named('color')}.
 
 {lines(words['roles'], 'TODO: what each named colour is for')}
 
 ## Typography
 
-{types}
-
-Fonts in `fonts/`: {', '.join(dict.fromkeys(f['family'] for f in words['fonts'])) or 'none; the font of the system'}.
+Fonts in `front/fonts/`: {', '.join(faces) or 'none; the font of the system'}. Names: {named('fontFamily', 'fontWeight')}.
 
 ## Layout
 
-{spaces}
-
-The order and the size of the blocks on each screen are part of the look: {screens}. The rules are in `@layout.css`.
+Each part fills its tile in `approved/`: the pictures say how large its words and how tight its rows are. A screen of the app takes the parts as they are and puts them in an order.
 
 ## Shapes
 
-`--ks-radius`, `--ks-border` and `--ks-shadow` set every component. A `--k-` name in `@tokens.json` changes one part of one component.
+In `front/components.css`, beside the part that has the shape. The comment at its top says what the look is made of.
 
 ## Components
 
-The kit of apcanario/toolkit, `ui/`. A look changes tokens; it makes no component.
+{', '.join(looks.PARTS)}. The library (`ui/lib` of apcanario/toolkit) knows what each one does and has no look; `front/markup/<part>.html` and `front/components.css` are this product's own drawing. A new part gets a drawing of its own.
 
 ## Do's and Don'ts
 
@@ -113,20 +107,31 @@ Always:
 Never:
 
 {lines(words['never'], 'TODO: what this look never does')}
-- A colour, a size or a font that is not a token.
+- A colour that is not a token.
 
 ## Change it
 
-Change `@tokens.json`, build `tokens.css`, and have new pictures made in GitHub Actions. The pull request shows the old and the new picture.
+Change the files in `@../front/`, run `check.py build`, and have new pictures made in GitHub Actions. The pull request shows the old and the new picture.
 """
 
 
-def old_files(design: Path, folder: str) -> list[Path]:
-    """The files of the look that is there: the fonts that fonts.css names, the screens that screens.spec.mjs names."""
-    read = lambda n: (design / n).read_text(encoding="utf-8") if (design / n).exists() else ""
-    if folder == "fonts":
-        return [design / "fonts" / f for f in re.findall(r'url\("fonts/([^"/]+)"\)', read("fonts.css"))]
-    return [design / "approved" / f"{n}{end}" for n in re.findall(r"'([\w-]+)': '", read("screens.spec.mjs")) for end in (".html", "-light.png", "-dark.png")]
+def files_of(front: Path) -> list[Path]:
+    """The files of the look that is there. What is not in this list is a person's own."""
+    css = (front / "components.css").read_text(encoding="utf-8") if (front / "components.css").exists() else ""
+    named = [front / f for f in re.findall(r"url\([\"']?([^\"')]+)", css) if not f.startswith(("data:", "#", "/", ".."))]
+    return [f for f in (*(front / n for n in ("components.css", "app.css", "front.js", "roles.json", "app.toml", "design/tokens.json", "design/tokens.css")),
+                        *(front / "markup" / f"{p}.html" for p in looks.PARTS), *named) if f.is_file()]
+
+
+def rename(front: Path, old: str, new: str) -> None:
+    """The word before each font family of the look: "A/Inter" is "tern/Inter" in the product."""
+    css = front / "components.css"
+    families = set(re.findall(r"font-family:\s*[\"']%s/([^\"']+)" % re.escape(old), " ".join(looks.FACE.findall(css.read_text(encoding="utf-8")))))
+    for file in (css, front / "design/tokens.json", *(front / "markup").glob("*.html")):
+        text = file.read_text(encoding="utf-8")
+        for family in families:
+            text = re.sub(r"(?<![\w/.-])%s/%s(?![\w-])" % (re.escape(old), re.escape(family)), f"{new}/{family}", text)
+        file.write_text(text, encoding="utf-8")
 
 
 def main(argv=None) -> int:
@@ -134,51 +139,45 @@ def main(argv=None) -> int:
     ap.add_argument("out", type=Path)
     ap.add_argument("letter", choices=["A", "B", "C"])
     ap.add_argument("--repo", type=Path, required=True)
+    ap.add_argument("--name", help="the short name of the product; with none, the product of directions.toml in small letters")
     ap.add_argument("--force", action="store_true", help="replace the look that is there")
     args = ap.parse_args(argv)
+    no = lambda text: print(f"lock: {text}", file=sys.stderr) or 1
     try:
         report = json.loads((args.out / "report.json").read_text(encoding="utf-8"))
     except (OSError, ValueError) as e:
-        print(f"lock: {e}: run directions.py first", file=sys.stderr)
-        return 1
+        return no(f"{e}: run directions.py first")
+    if not report.get("whole"):
+        return no("this is a run with --only: run directions.py on all three first")
     if not report["directions"][args.letter]["ok"]:
-        print(f"lock: {args.letter} failed a check, so it cannot be locked: {report['directions'][args.letter]['failures'][0]}", file=sys.stderr)
-        return 1
+        return no(f"{args.letter} failed a check, so it cannot be locked: {report['directions'][args.letter]['failures'][0]}")
     if not args.repo.is_dir():
-        print(f"lock: {args.repo}: no such folder", file=sys.stderr)
-        return 1
-    src, to = args.out / args.letter, args.repo / "design"
-    names, fonts = [n for n, _ in report["screens"]], report["words"][args.letter]["fonts"]
-    copies = {n: src / n for n in ("tokens.json", "tokens.css", "layout.css")}
-    copies |= {f"fonts/{Path(f['file']).name}": src / "fonts" / Path(f["file"]).name for f in fonts}
-    copies |= {f"approved/{n}{end}": src / f"{n}{end}" for n in names for end in (".html", "-light.png", "-dark.png")}
-    if gone := [str(f) for f in copies.values() if not f.is_file()]:
-        print(f"lock: not there: {', '.join(gone)}: run directions.py again; nothing was changed", file=sys.stderr)
-        return 1
-    there = [n for n in OURS if (to / n).exists()]
+        return no(f"{args.repo}: no such folder")
+    name = args.name or re.sub(r"[^a-z0-9]+", "-", report["product"].lower()).strip("-") or "front"
+    src, pictures, front, design = args.out / args.letter, args.out / "pictures" / args.letter, args.repo / "front", args.repo / "design"
+    wanted = [f"parts-{w}-{m}.png" for w in looks.CONTRACT["pictures"] for m in looks.CONTRACT["modes"]]
+    needs = [*(src / n for n in ("components.css", "design/tokens.json", "roles.json", "app.toml")), *(src / "markup" / f"{p}.html" for p in looks.PARTS), *(pictures / n for n in wanted)]
+    if gone := [str(f) for f in needs if not f.is_file()]:
+        return no(f"not there: {', '.join(gone)}: run directions.py again; nothing was changed")
+    there = [*(["front/"] if front.is_dir() and files_of(front) else []), *(f"design/{n}" for n in DESIGN if (design / n).exists())]
     if there and not args.force:
-        print(f"lock: design/ has {', '.join(there)} already; --force replaces them", file=sys.stderr)
-        return 1
-    old = {n: old_files(to, n) for n in ("fonts", "approved")}
-    for name in there:          # in the two folders only the files of a look go; a licence or a person's own file stays
-        if (to / name).is_dir():
-            for f in {*old[name], *(to / name / Path(c).name for c in copies if c.startswith(name + "/"))}:
-                f.unlink(missing_ok=True)
-        else:
-            (to / name).unlink()
-    for goal, source in copies.items():
-        (to / goal).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(source, to / goal)
-    if fonts:
-        faces = "".join(f'@font-face {{ font-family: "{f["family"]}"; font-weight: {f.get("weight", 400)}; font-display: swap; src: url("fonts/{Path(f["file"]).name}") format("woff2"); }}\n' for f in fonts)
-        (to / "fonts.css").write_text(faces, encoding="utf-8")
-    (to / "DESIGN.md").write_text(design_md(report, args.letter, json.loads((src / "tokens.json").read_text(encoding="utf-8"))), encoding="utf-8")
-    (to / "screens.config.mjs").write_text(CONFIG, encoding="utf-8")
-    (to / "screens.spec.mjs").write_text(SPEC.format(screens=", ".join(f"'{n}': '/design/approved/{n}.html'" for n in names)), encoding="utf-8")
-    print(f"lock: {args.letter} ({report['directions'][args.letter]['name']}) is the look of {args.repo.resolve().name}: {', '.join('design/' + n for n in OURS if (to / n).exists())}")
+        return no(f"{', '.join(there)} is there already; --force replaces it")
+    for old in files_of(front) + [design / "approved" / n for n in wanted] + [design / n for n in DESIGN if (design / n).is_file()]:
+        old.unlink(missing_ok=True)
+    shutil.copytree(src, front, dirs_exist_ok=True)
+    rename(front, args.letter, name)
+    app = front / "app.toml"
+    app.write_text(re.sub(r"(?m)^name\s*=.*$", lambda _: f"name = {json.dumps(name)}", app.read_text(encoding="utf-8"), count=1), encoding="utf-8")
+    if bad := build(front):
+        return no(bad[0])
+    (design / "approved").mkdir(parents=True, exist_ok=True)
+    for n in wanted:
+        shutil.copy(pictures / n, design / "approved" / n)
+    (design / "DESIGN.md").write_text(design_md(report, args.letter, front), encoding="utf-8")
+    (design / "screens.config.mjs").write_text(CONFIG, encoding="utf-8")
+    (design / "screens.spec.mjs").write_text(SPEC, encoding="utf-8")
+    print(f"lock: {args.letter} ({report['directions'][args.letter]['name']}) is the look of {args.repo.resolve().name}: front/, {', '.join('design/' + n for n in DESIGN)}")
     print("lock: these pictures were not made in GitHub Actions. Run the workflow design-baselines once before you trust the comparison.")
-    if fonts:
-        print("lock: add the licence of each font in design/fonts/")
     return 0
 
 

@@ -1,6 +1,5 @@
 import importlib.util
 import json
-import os
 import subprocess
 import sys
 import tempfile
@@ -11,14 +10,14 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import colour  # noqa: E402
-from check import token_findings  # noqa: E402
+from front import NS, token_findings  # noqa: E402
 
 spec = importlib.util.spec_from_file_location("new_system", HERE / "new-system.py")
 new_system = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(new_system)
 
 EXAMPLES = sorted((HERE / "fixtures/directions").glob("*.toml"))
-JOURNAL = (HERE / "fixtures/directions/journal.toml").read_text(encoding="utf-8").replace("../../../ui", str(HERE.parent / "ui"))
+JOURNAL = (HERE / "fixtures/directions/journal.toml").read_text(encoding="utf-8").replace("../../../ui", (HERE.parent / "ui").as_posix())
 
 
 def direction(text: str) -> dict:
@@ -50,9 +49,9 @@ class Tokens(unittest.TestCase):
                 conf = new_system.read_direction(path)
                 doc, _ = new_system.build(conf)
                 self.assertEqual(doc, new_system.build(new_system.read_direction(path))[0])  # deterministic
-                out = Path(tmp) / "tokens.json"
-                out.write_text(json.dumps(doc))
-                self.assertEqual(token_findings(out), [])
+                self.assertEqual(new_system.main([str(path), "--into", tmp, "--letter", "B"]), 0)
+                self.assertEqual(json.loads((Path(tmp) / "B/design/tokens.json").read_text()), new_system.build(conf, "B")[0])
+                self.assertEqual(token_findings(Path(tmp) / "B"), [])
 
     def test_a_named_colour_that_fails_stops_with_the_pair_the_ratio_and_the_nearest(self):
         with self.assertRaises(new_system.Fails) as e:
@@ -68,9 +67,15 @@ class Tokens(unittest.TestCase):
         doc, _ = new_system.build(direction(JOURNAL + '\n[dark]\nground = "#000000"\n'))
         self.assertEqual(doc["sets"]["dark"]["primitive"]["ground"]["$value"]["hex"], "#000000")
 
-    def test_a_dark_look_is_the_same_in_both_sets(self):
+    def test_a_dark_ground_is_the_base_and_the_light_mode_is_worked_out(self):
         doc, _ = new_system.build(new_system.read_direction(HERE / "fixtures/directions/panel.toml"))
-        self.assertEqual(doc["sets"]["dark"]["primitive"], {})
+        self.assertEqual((doc["$extensions"][NS]["base"], list(doc["sets"])), ("dark", ["dark", "light"]))
+        self.assertEqual(doc["sets"]["dark"]["primitive"]["ground"]["$value"]["hex"], "#0b0f0e")
+        self.assertGreater(colour.oklch(doc["sets"]["light"]["primitive"]["ground"]["$value"]["hex"])[0], .9)
+
+    def test_the_mode_of_the_ground_cannot_be_named_again(self):
+        with self.assertRaisesRegex(new_system.Bad, r"light: colours\.ground is light already"):
+            direction(JOURNAL + '\n[light]\nground = "#ffffff"\n')
 
     def test_an_error_names_the_key(self):
         for old, new, key in (('radius = 4', 'radius = "round"', "shape.radius"), ('ground = "#f6efe2"', 'ground = "paper"', "colours.ground"),
@@ -81,19 +86,31 @@ class Tokens(unittest.TestCase):
 
 
 class Command(unittest.TestCase):
-    def test_one_command_gives_tokens_gallery_and_screens_that_pass(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            got = subprocess.run([sys.executable, str(HERE / "new-system.py"), str(HERE / "fixtures/directions/journal.toml"), "--out", f"{tmp}/out",
-                                  "--into", f"{tmp}/into", "--letter", "B"], env={**os.environ}, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-            self.assertEqual(got.returncode, 0, got.stdout)
-            for name in ("out/B/tokens.json", "out/gallery/gallery/marginalia.html", "out/screens/B.png", "into/B/tokens.json"):
-                self.assertTrue((Path(tmp) / name).is_file(), name)
+    def run_it(self, *args):
+        got = subprocess.run([sys.executable, str(HERE / "new-system.py"), *map(str, args)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        return got.returncode, got.stdout
 
-    def test_a_folder_of_someone_else_is_not_deleted(self):
+    def test_it_writes_tokens_and_roles_and_draws_nothing(self):
         with tempfile.TemporaryDirectory() as tmp:
-            (Path(tmp) / "keep.txt").write_text("x")
-            self.assertEqual(new_system.main([str(EXAMPLES[0]), "--out", tmp]), 2)
-            self.assertTrue((Path(tmp) / "keep.txt").exists())
+            code, text = self.run_it(HERE / "fixtures/directions/journal.toml", "--into", tmp, "--letter", "B")
+            self.assertEqual(code, 0, text)
+            self.assertEqual(sorted(p.relative_to(tmp).as_posix() for p in Path(tmp).rglob("*") if p.is_file()), ["B/design/tokens.json", "B/roles.json"])
+            self.assertIn('font-family: "B/Newsreader"', text)
+
+    def test_it_does_not_write_over_names_of_a_person(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            mine = Path(tmp) / "A/design/tokens.json"
+            mine.parent.mkdir(parents=True)
+            mine.write_text("mine")
+            code, text = self.run_it(EXAMPLES[0], "--into", tmp)
+            self.assertEqual((code, "--force" in text, mine.read_text()), (2, True, "mine"))
+            self.assertEqual(self.run_it(EXAMPLES[0], "--into", tmp, "--force")[0], 0)
+
+    def test_an_older_file_with_a_card_is_read_and_the_card_is_not(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "look.toml").write_text(JOURNAL.replace("radius = 4", 'radius = 4\ncard = "raised"'))
+            code, text = self.run_it(Path(tmp) / "look.toml", "--into", tmp)
+            self.assertEqual((code, "a card is drawn by hand" in text), (0, True), text)
 
 
 if __name__ == "__main__":

@@ -2,9 +2,9 @@
 name = "Loudhailer"
 idea = "A gig poster: yellow fields, black ink, huge condensed type, thick rules, hard shadows."
 fonts = [
-  { family = "Anton", weight = 400, file = "../../../ui/gallery/fonts/anton-latin-400-normal.woff2" },
-  { family = "Inter", weight = 400, file = "../../../ui/gallery/fonts/inter-latin-400-normal.woff2" },
-  { family = "Inter", weight = 500, file = "../../../ui/gallery/fonts/inter-latin-500-normal.woff2" },
+  { family = "Anton", weight = 400, file = "../../../ui/fronts/ram/fonts/anton-latin-400-normal.woff2" },
+  { family = "Inter", weight = 400, file = "../../../ui/fronts/esc/fonts/inter-latin-400-normal.woff2" },
+  { family = "Inter", weight = 500, file = "../../../ui/fronts/esc/fonts/inter-latin-500-normal.woff2" },
 ]
 
 [colours]
@@ -27,4 +27,3 @@ density = "regular"
 radius = 0
 line = "bold"
 shadow = "hard"
-card = "filled"

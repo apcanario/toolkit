@@ -2,8 +2,8 @@
 name = "Relay"
 idea = "An instrument panel: a dark ground, one mono face, tight rows, square-ish parts."
 fonts = [
-  { family = "Space Mono", weight = 400, file = "../../../ui/gallery/fonts/space-mono-400.woff2" },
-  { family = "Space Mono", weight = 700, file = "../../../ui/gallery/fonts/space-mono-700.woff2" },
+  { family = "Space Mono", weight = 400, file = "../../../ui/fronts/rdr/fonts/space-mono-400.woff2" },
+  { family = "Space Mono", weight = 700, file = "../../../ui/fronts/rdr/fonts/space-mono-700.woff2" },
 ]
 
 [colours]
@@ -26,4 +26,3 @@ density = "compact"
 radius = 2
 line = "hairline"
 shadow = "none"
-card = "raised"

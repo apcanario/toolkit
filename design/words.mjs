@@ -1,0 +1,78 @@
+#!/usr/bin/env node
+// A word in a control keeps its distance from the edge of that control, at each width of the screen. The numbers are `words` in contract.json.
+//   node design/words.mjs <page of parts.html> <look>...      one JSON list: { look, part, control, word, side, px, widths }
+// The edge is the box of the control, painted or not: there the pointer, the press and the mark of the focus have their end.
+import { readFileSync } from 'node:fs';
+import { chromium } from '@playwright/test';
+import { openLayer, openParts } from './parts.mjs';
+
+const { edge: EDGE, from, to, step, also } = JSON.parse(readFileSync(new URL('contract.json', import.meta.url), 'utf8')).words;
+const WIDTHS = [...new Set([...Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step), ...also, to])].sort((a, b) => a - b);
+const [file, ...looks] = process.argv.slice(2);
+
+/** In the page: every word that is nearer than `need` to a side of its control. */
+function near(need) {
+  const root = document.getElementById('grid').shadowRoot, pen = document.createElement('canvas').getContext('2d'), out = [];
+  const seen = el => el.getClientRects().length && el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  /** The top and the foot of the letters: the line box is higher than they are. */
+  const ink = (s, text, r) => {
+    pen.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+    const m = pen.measureText(s.textTransform === 'uppercase' ? text.toUpperCase() : text), base = r.top + (r.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;
+    return [base - m.actualBoundingBoxAscent, base + m.actualBoundingBoxDescent];
+  };
+  const say = (el, word, sides) => {
+    for (const [side, px] of Object.entries(sides)) if (px < need - .25) out.push({ part: el.closest('[data-cell]').dataset.cell, control: (el.dataset.el ?? el.localName) + (el.className ? `.${el.className.trim().split(/\s+/).join('.')}` : ''), word, side, px: Math.round(px * 10) / 10 });
+  };
+  for (const el of root.querySelectorAll('button, summary, a[href], select, textarea, input:not([type="range"], [type="checkbox"], [type="radio"])')) {
+    if (!seen(el)) continue;
+    const b = el.getBoundingClientRect(), s = getComputedStyle(el);
+    if (el.matches('input, textarea')) {
+      const pad = side => parseFloat(s[`padding${side}`]) + parseFloat(s[`border${side}Width`]), text = el.value || el.placeholder;
+      if (!text) continue;
+      pen.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+      pen.letterSpacing = s.letterSpacing === 'normal' ? '0px' : s.letterSpacing;
+      const free = b.width - pad('Left') - pad('Right') - pen.measureText(text).width, at = { center: .5, right: 1, end: 1 }[s.textAlign] ?? 0;
+      pen.letterSpacing = '0px';
+      say(el, text, { left: pad('Left') + free * at, right: pad('Right') + free * (1 - at) });
+      continue;
+    }
+    for (const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); walk.nextNode();) {
+      const node = walk.currentNode, text = node.data.trim();
+      if (!text || !seen(node.parentElement)) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      for (const r of range.getClientRects()) {
+        if (r.width < 1) continue;
+        const [top, foot] = ink(getComputedStyle(node.parentElement), text, r);
+        say(el, text, { left: r.left - b.left, right: b.right - r.right, top: top - b.top, foot: b.bottom - foot });
+      }
+    }
+  }
+  return out;
+}
+
+if (!file || !looks.length) { console.error('usage: node design/words.mjs <page.html> <look>...'); process.exit(2); }
+const browser = await chromium.launch({ executablePath: process.env.VERIFY_CHROMIUM || undefined });
+const found = new Map();
+await Promise.all(looks.map(async look => {
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  const measure = async width => {
+    for (const f of await page.evaluate(near, EDGE)) {
+      const key = [look, f.part, f.control, f.word, f.side].join('|'), old = found.get(key);
+      if (!old) { found.set(key, { look, ...f, widths: [width] }); continue; }
+      old.px = Math.min(old.px, f.px);
+      if (!old.widths.includes(width)) old.widths.push(width);
+    }
+  };
+  await openParts(page, file, { look, width: from });
+  // a low window makes low tiles on a wide screen
+  for (const width of WIDTHS) for (const height of width < 720 ? [844] : [700, 1000]) { await page.setViewportSize({ width, height }); await measure(width); }
+  for (const part of ['sheet', 'toast']) {
+    await openParts(page, file, { look, width: from });
+    await openLayer(page, part);
+    for (const width of WIDTHS) { await page.setViewportSize({ width, height: 844 }); await measure(width); }
+  }
+  await page.close();
+}));
+await browser.close();
+console.log(JSON.stringify([...found.values()]));
