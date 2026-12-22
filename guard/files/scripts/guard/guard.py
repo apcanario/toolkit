@@ -24,6 +24,7 @@ LIMIT = 60          # seconds for one local verify; CI has the job's own time li
 TRIES = 3           # Stop: verify runs before it lets go
 SLOW, TOO_SLOW = 600, 1200    # seconds of the job `gate`: a warning, a failure
 NOT_SOURCE = ("docs/", "backlog/", "portfolio/", ".agent/", ".agents/", ".claude/", ".github/", "scripts/guard/")
+NEW_LABEL = r'label "ubuntu-26\.04" is unknown'   # the pinned actionlint is older than the image
 PIN = re.compile(r"@[0-9a-f]{40}( +#.*)?")
 
 
@@ -207,7 +208,7 @@ def verify(base, ci):
         step("board", board)
     step("secrets", secrets)
     if flows:
-        step("actionlint", lambda: tool("actionlint", "-shellcheck=", "-pyflakes=", *flows))
+        step("actionlint", lambda: tool("actionlint", "-shellcheck=", "-pyflakes=", "-ignore", NEW_LABEL, *flows))
         step("zizmor", lambda: tool("zizmor", "--no-progress", "--min-severity=medium",
                                     *([] if ci else ["--offline"]), *flows))
     if os.path.isfile(".agent/gate.toml"):
