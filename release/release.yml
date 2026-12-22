@@ -58,6 +58,7 @@ jobs:
       ANDROID_DIR: ${{ needs.release-plan.outputs.android }}
       BUILD: ${{ needs.release-plan.outputs.build }}
       APP_ID: ${{ needs.release-plan.outputs.app_id }}
+      VERSION: ${{ needs.release-plan.outputs.version }}
       CODE: ${{ needs.release-plan.outputs.code }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

@@ -39,6 +39,7 @@ _exclude:
   - "{% if adopt %}/.agent{% endif %}"
   - "{% if adopt %}/.github{% endif %}"
   - "{% if adopt %}/.gitignore{% endif %}"
+  - "{% if adopt %}/capacitor.config.json{% endif %}"
   - "{% if adopt %}/backlog{% endif %}"
   - "{% if adopt %}/docs/idea.md{% endif %}"
   - "{% if adopt %}/docs/CHANGELOG.md{% endif %}"
