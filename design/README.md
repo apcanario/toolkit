@@ -20,6 +20,38 @@ It writes `out/`: `A.png`, `B.png`, `C.png` (three screens, light, then dark), `
 - `dark`: only what changes; `ks-` names that point at a changed primitive need no entry. `kit.component`: the `--k-` names that differ; never an alias to a primitive.
 - `pairs`: at least fg and muted on bg and on surface, and on-accent on accent. They are measured in both themes.
 
+## 1a. A look from a short file (step G7)
+`python3 <toolkit>/design/new-system.py <name>.toml [--into <folder> --letter A]` makes the token file, the kit's gallery and the three screens, and runs the rule pack on both. Exit 1: a named colour or a page fails. Nobody writes a component. Four examples: `fixtures/directions/`.
+```toml
+name = "Marginalia"
+idea = "A page of a journal: warm paper, a book serif, thin rules, no boxes."
+fonts = [ { family = "Newsreader", weight = 400, file = "fonts/newsreader-400.woff2" } ]   # path from this file
+
+[colours]          # ground, text, accent; may add surface, muted, line, second, signal (a ground), good, bad
+ground = "#f6efe2"
+text = "#2b211a"
+accent = "#8c2f1b"
+
+[type]             # display = base × ratio⁴, title = base × ratio²
+base = 19          # 14 to 24
+ratio = 1.33       # 1.05 to 1.9
+display = { family = "Newsreader", track = "-0.02em" }   # also weight, leading
+title = { family = "Newsreader" }
+body = { family = "Newsreader" }
+label = { family = "Newsreader" }                        # the face of the controls; case = "uppercase" is allowed here only
+
+[shape]
+density = "regular"    # compact | regular | airy
+radius = 4             # px; 16 or more makes pills
+line = "hairline"      # none | hairline | bold
+shadow = "none"        # none | soft | hard
+card = "open"          # open (no box) | flat | raised | filled (the signal colour)
+```
+- **Light and dark.** A light `ground`: the dark set is worked out in OKLCH (ground L 0.17, surface 0.22, text 0.94, accents at least 0.76, an ink accent turns light; `signal` stays). `[dark]` names what you want other. A dark `ground`: the look is dark in both; `[light]` changes that.
+- **Contrast** is 4.5 for text and 3 for the edges of controls. A worked-out colour that fails moves its lightness by the smallest step; the output says from, to and the ratio. A **named** colour that fails stops the run with the pair, the ratio and the nearest colour that passes; `accept = ["light.accent"]` takes that colour.
+- The token file also holds `--accent-hover`, `--accent-pressed` and `--good`. **The kit reads none of them**: it has no hover, pressed colour or success state.
+- A direction has no layout of its own: the screens keep the order of the content. For that, write templates and `layout.css` (above).
+
 ## 2. Lock the winner
 `python3 <toolkit>/design/lock.py <folder>/out B --repo <product>` writes under `design/`: `tokens.json`, `tokens.css`, `layout.css`, `fonts.css` with `fonts/`, `DESIGN.md` (reasons and rules, no value; format google-labs-code/design.md, alpha), `approved/` (three live pages, six pictures) and the two `screens.*.mjs` files. Fill in each TODO.
 

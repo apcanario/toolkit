@@ -22,8 +22,14 @@ Showcase built (`v0.19.0`, 2026-12-22, step G3): `tokens/showcase.py`, one page 
 
 Directions built (`v0.18.0`, 2026-12-22, step P9): `design/`. Three looks to four pictures, the lock of the winner, and the drift checks. No product uses it yet.
 
+New design systems built (`v0.20.0`, 2026-12-22, step G7): `design/new-system.py`, a short direction file to a token file, gallery and three screens. No product uses it yet.
+
+## Open from G7
+- `tokens/build.mjs` writes the text `undefined` when a target's set has no name to print (a dark set equal to the light one). `new-system.py` avoids it; fix it in `tokens/`.
+- Missing in the kit's names: `--k-row-radius`, a pressed and a hover colour, a success state; in `design/contract.json`: a case for title and display.
+- A direction changes the look, not the layout: screens keep the order of the content.
+
 ## Open from P9
-- G7 (`new-system.py`) writes `<letter>/tokens.json`: the format is in `design/README.md`, "The token file". `design/check.py` has `token_findings(path)`, which says if a file is good.
 - P2 (project template) copies `design/design-baselines.yml` to `.github/workflows/` and the `[smoke]` lines of `design/README.md` to `.agent/gate.toml`.
 - Nobody has checked `design/capacitor-checklist.md` on a device, and the lines with **[?]** need an official document. capacitorjs.com was not open to the build session.
 - `design-baselines.yml` has not run in a repo yet. Its artifact cannot be downloaded in a cloud session that blocks `*.blob.core.windows.net`.

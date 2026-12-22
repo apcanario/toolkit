@@ -1,0 +1,30 @@
+# Loudhailer is an invented product: a list of gigs. A loud poster with square corners.
+name = "Loudhailer"
+idea = "A gig poster: yellow fields, black ink, huge condensed type, thick rules, hard shadows."
+fonts = [
+  { family = "Anton", weight = 400, file = "../../../ui/gallery/fonts/anton-latin-400-normal.woff2" },
+  { family = "Inter", weight = 400, file = "../../../ui/gallery/fonts/inter-latin-400-normal.woff2" },
+  { family = "Inter", weight = 500, file = "../../../ui/gallery/fonts/inter-latin-500-normal.woff2" },
+]
+
+[colours]
+ground = "#ffffff"
+text = "#0d0d0d"
+accent = "#0d0d0d"
+second = "#d1005d"
+signal = "#ffd400"
+
+[type]
+base = 17
+ratio = 1.7
+display = { family = "Anton" }
+title = { family = "Anton", track = "0.01em" }
+body = { family = "Inter" }
+label = { family = "Inter", weight = 500, case = "uppercase", track = "0.04em" }
+
+[shape]
+density = "regular"
+radius = 0
+line = "bold"
+shadow = "hard"
+card = "filled"

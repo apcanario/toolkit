@@ -6,6 +6,12 @@
 - `gate/gate.py`: a note when a file is only in `gate.shared`, so that nothing ran.
 - `workflows/full-nightly.yml`: a run over `budget.full_minutes` goes into the issue, with the slowest step. `paths-ignore.md`: `design/**`.
 
+## 2026-12-22 — v0.20.0 (Step G7, a new design system from a short direction)
+- `design/new-system.py <name>.toml`: from a few named colours, type roles and the shape (density, radius, line, shadow, card) to a token file for `directions.py`, the kit's gallery and three screens, each checked by the rule pack. No component is written by hand.
+- `design/colour.py`: OKLCH in the standard library. Contrast 4.5 for text, 3 for the edges of controls. A worked-out colour moves by the smallest step; a named colour that fails stops the run with the nearest one that passes (`accept` takes it).
+- Four examples in `design/fixtures/directions/` (instrument panel, editorial page, poster, calm app), run in CI.
+- `design/rules.site.mjs` takes `DESIGN_ALLOW_EMPTY` (a mono body leaves the rule `measure` nothing to read); `design/shots.mjs` draws an overview with one column for each direction it got.
+
 ## 2026-12-22 — v0.19.1 (Step G3, the showcase for a reader)
 - `tokens/showcase.py`: "Light" and "Dark" over the two columns; Type comes before Colour, with one sample (heading, text, button, chip) in the system's own colours and font when the file has a ground, a text, a font and a readable accent; only the surfaces and six main colours are open, the rest is folded; a colour that its name calls a surface or a line says so and not "not for text".
 

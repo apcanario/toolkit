@@ -48,6 +48,19 @@ jobs:
           name: design-tern
           path: ${{ runner.temp }}/tern
 
+      - name: New design systems (four short direction files, each to a token file, a gallery and three screens)
+        run: |
+          set -euo pipefail
+          for f in design/fixtures/directions/*.toml; do
+            python3 design/new-system.py "$f" --out "$RUNNER_TEMP/systems/$(basename "$f" .toml)"
+          done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: design-systems
+          path: ${{ runner.temp }}/systems
+
       - name: Install media kit dependencies (same Playwright version, same Chromium; ffmpeg for the clips)
         run: |
           pip install playwright==1.66.1
