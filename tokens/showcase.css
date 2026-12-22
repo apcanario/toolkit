@@ -41,7 +41,7 @@
 .sx summary{cursor:pointer;padding:16px 0;font-weight:700;min-height:44px}
 .sx details>:not(summary){margin-bottom:16px}
 .sx .sx-plain li{padding:12px 0;border-bottom:1px solid var(--sx-line)}
-.sx-plain li>*+*{margin-left:12px}
+.sx-cols li>*+*{margin-left:12px}
 .sx .sx-font{padding:24px 0;border-bottom:1px solid var(--sx-line)}
 .sx .sx-font p{margin:0 0 16px;font-family:inherit}
 .sx .sx-font .sx-big{font-size:clamp(28px,7vw,48px);line-height:1.25}

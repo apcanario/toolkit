@@ -231,6 +231,14 @@ class Showcase(unittest.TestCase):
         self.assertIn('<p class="sx-caption">Dark</p>', body)
         self.assertLess(body.index("<h2>Type</h2>"), body.index("<h2>Colour</h2>"))
 
+    def test_one_value_applies_and_a_pair_has_single_spaces(self):
+        css = ":root{--bg:#fff;--fg:#000} .a{--x:1px} /* @pairs --fg/--bg */"
+        body = showcase.render(extract.build_document(css), "Demo")[0]
+        self.assertIn("1 more value applies to one component or one screen size. It is in the file", body)
+        self.assertIn('<ul class="sx-plain"><li><code>fg</code> on <code>bg</code>', body)
+        two = showcase.render(extract.build_document(css + " .b{--y:2px}"), "Demo")[0]
+        self.assertIn("2 more values apply to", two)
+
     def test_the_sample_needs_font_and_accent(self):
         self.assertNotIn("sx-sample", showcase.render(self.doc, "Demo")[0])
         css = ':root{--bg:#fff;--fg:#000;--accent:#900;--card:#eee;--line:#ddd;--faint:#eee;--r:6px;--sans:"A B",serif}'

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-22 — v0.19.2 (Step G3, two wording faults)
+- `tokens/showcase.py`, `showcase.css`: "1 more value applies" (it said "apply"), and no double space in a declared pair's line.
+
 ## 2026-12-22 — v0.19.1 (Step G3, the showcase for a reader)
 - `tokens/showcase.py`: "Light" and "Dark" over the two columns; Type comes before Colour, with one sample (heading, text, button, chip) in the system's own colours and font when the file has a ground, a text, a font and a readable accent; only the surfaces and six main colours are open, the rest is folded; a colour that its name calls a surface or a line says so and not "not for text".
 
