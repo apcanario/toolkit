@@ -311,8 +311,9 @@ def skills(files, tool):
     bad = [l[7:] for l in got.stdout.decode("utf-8", "replace").splitlines() if l.startswith("DRIFT: ")]
     if not bad:
         raise NotChecked("skills check: " + short(got.stderr or got.stdout))
-    more = f" (and {len(bad) - 1} more)" if len(bad) > 1 else ""
-    return [("skills", "skills", f"skills lock: {bad[0]}{more}", "skills")]
+    names = sorted({m for b in bad for m in re.findall(r"\.(?:claude|agents)/skills/([\w.-]+)", b)})
+    what = f"skill copies differ from the vault: {', '.join(names)}" if names else f"skills lock: {bad[0]}"
+    return [("skills", "skills", what, "skills")]
 
 
 def hook(files):
