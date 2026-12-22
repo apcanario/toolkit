@@ -37,10 +37,15 @@ jobs:
           pip install playwright==1.66.1
           sudo apt-get update -q && sudo apt-get install -yq ffmpeg
 
+      - name: Install the pinned tools of guard/ (gitleaks, actionlint, zizmor)
+        run: |
+          sh guard/files/scripts/guard/tools.sh "$RUNNER_TEMP/guard-bin" all
+          echo "$RUNNER_TEMP/guard-bin" >> "$GITHUB_PATH"
+
       - name: Run folder unit tests
         run: |
           set -euo pipefail
-          for dir in gate narrative media tokens lean workflows board; do
+          for dir in gate narrative media tokens lean workflows board guard; do
             ran=0
             if find "$dir" -maxdepth 4 -type f -name '*_test.py' | grep -q .; then
               python3 -m unittest discover -s "$dir" -p '*_test.py'

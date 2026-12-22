@@ -160,7 +160,7 @@ def verify(base, ci):
         return [] if proc.returncode == 0 else [f"exit {proc.returncode}\n{out.strip()}"]
 
     def secrets():
-        flags = ["--no-banner", "--redact", "--ignore-gitleaks-allow"]
+        flags = ["--no-banner", "--no-color", "--verbose", "--redact", "--ignore-gitleaks-allow"]
         found = tool("gitleaks", "git", *flags, f"--log-opts={base}..HEAD", ".")
         if not ci and shutil.which("gitleaks"):
             found += tool("gitleaks", "git", *flags, "--pre-commit", ".")
@@ -174,7 +174,12 @@ def verify(base, ci):
             return []
         if ci:
             print(out, flush=True)
-        return [] if proc.returncode == 0 else [f"exit {proc.returncode}\n" + "\n".join(out.strip().splitlines()[-25:])]
+        if proc.returncode == 0:
+            return []
+        ran, mark, report = out.rpartition("\n{\n")        # the output of the tests, then gate.py's report
+        lines = (ran if mark else out).strip().splitlines()[-25:]
+        bad = re.findall(r'"name": "([^"]+)",\s*"result": "(?:fail|timeout)"', report)
+        return [f"failed: {', '.join(bad) or 'see below'}\n" + "\n".join(lines)]
 
     step("docs", lambda: docs_check(files, prof))
     step("files", files_check)

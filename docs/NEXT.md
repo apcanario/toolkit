@@ -10,6 +10,14 @@ Board built (`v0.9.0`, 2026-12-22, step P5): `board/`. The `ram` pilot is open: 
 
 Motion built (`v0.10.0`, 2026-12-22, step F3): `media/motion.py`. First real run: esc, Relax, 6 s, 780x1688, MP4 744,356 bytes, WebM 190,713 bytes; two runs give equal hashes for all 180 frames. The clip is on branch `restructure/F3-clip` (for step F4), not on `main`.
 
+Guard built (`v0.14.0`, 2026-12-22, step P6): `guard/`. Tried on a local copy of `ram`: `verify.sh` 46 s with tests, 0.6 s docs only.
+
+## Open from P6
+- `ram` pilot: `guard/README.md`, "Adopt it". Its `aab.yml` has a job `gate` (add `name: signing`), and `tools/gate.py` is replaced by `.agent/gate.py`.
+- Only GitHub can prove: `guard` red without the label and green with it; a blocked merge; the seconds of a docs-only `gate`.
+- `workflows/full-nightly.yml` has actions pinned by tag and `issues: write` for the whole file: zizmor fails it when a repo changes that file.
+- This repo does not run the guard on itself. Dependabot for `guard/files/.github/workflows` needs an entry in this repo's `.github/dependabot.yml`.
+
 ## Open from F3
 - esc's hook is an open pull request (branch `restructure/F3`): the app ships it, so Pedro merges it. Until then, record esc from that branch.
 - A 6 s clip at 780x1688 takes about 2 minutes on 4 cores.

@@ -145,7 +145,7 @@ class Verify(Repo):
         self.assertIn("code=true", self.sh("run.sh", "kind")[1])
         code, out = self.sh("verify.sh")
         self.assertEqual(code, 1)
-        self.assertIn("FAIL gate", out)
+        self.assertIn("FAIL gate: failed: unit", out)
 
     def test_broken_board_fails(self):
         self.put("backlog/01-first.md", ITEM.replace("size: S", "size: L"))
@@ -196,6 +196,7 @@ class Verify(Repo):
         code, out = self.sh("verify.sh")
         self.assertEqual(code, 1, out)
         self.assertIn("FAIL secrets", out)
+        self.assertIn("docs/note.md", out)
         self.assertNotIn(token, out)
 
     @need("zizmor")

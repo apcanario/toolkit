@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-22 — v0.14.0 (Step P6, guard)
+- `guard/`: the same rules for every repo. `files/` (workflows `gate.yml` and `guard.yml`, `dependabot.yml`, `scripts/guard/`), `settings.json` (hooks and deny rules, merged), `install.py` (`--list`, `--check`), `ruleset.sh` (dry run by default, `--apply` writes), `README.md`.
+- `gate`: one job, no path filter; it decides inside whether tests and workflow tools run, and writes its seconds as a notice. `guard`: `pull_request_target`, no checkout; a change to the rules needs the label `guard-change`.
+- Pinned: gitleaks 8.30.1 (image digest), actionlint 1.7.12 (Go module), zizmor 1.33.1 (wheel hash).
+- 31 tests, one planted case per failure. CI installs the three tools.
+- Not done: the install in `ram`; `ruleset.sh` was not run against GitHub.
+
 ## 2026-12-22 — v0.10.0 (Step F3, motion)
 - `media/motion.py`: records a canvas app that exposes `window.__capture = { duration, seek(t) }` with `?capture=1`. Seeks each frame at 30 fps, takes a screenshot of the canvas, pipes it to ffmpeg, writes an MP4 (H.264, faststart) and a WebM (VP9), both yuv420p and tagged BT.709. `[[clips]]` in `media.toml` sets `seconds`, `size` and `max_bytes`.
 - It fails, and writes no file: over `max_bytes`; no `__capture`; a frame that is not the same when it is drawn again (clock, `Date`, order of the calls, random number); past `duration`; larger than `size`; an odd side.
