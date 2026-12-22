@@ -2,8 +2,6 @@
 
 body { background: var(--ks-bg); color: var(--ks-fg); font-family: var(--ks-font-text); line-height: 1.5; }
 main { max-width: 34rem; margin: 0 auto; padding: 32px 16px calc(32px + env(safe-area-inset-bottom)); display: grid; gap: 16px; }
-header { display: flex; align-items: center; gap: 16px; }
-header img { border-radius: var(--ks-radius); }
 h1 { font-size: 2rem; line-height: 1.15; overflow-wrap: anywhere; }
 h2 { font-size: 1.1rem; margin-bottom: 8px; }
 .lead { color: var(--ks-muted); }
