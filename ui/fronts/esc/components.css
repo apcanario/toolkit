@@ -22,7 +22,6 @@
 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; user-select: none; }
 i { display: block; pointer-events: none; }
 svg { display: block; pointer-events: none; }
-p, .note { text-wrap: pretty; }
 
 /* A tile is a piece of the lagoon: pools of light over a deep gradient, in another place in each tile. What the app has in
    its sheet stands on the sheet's glass (calm): the same colours, darker */
@@ -264,7 +263,7 @@ p, .note { text-wrap: pretty; }
   .badge { font-size: var(--text-l); }
   .entry { display: grid; grid-template: 1fr auto / 1fr 1.4fr; column-gap: 20px; max-width: none; }
   .entry .caption { font-size: 44px; }
-  .entry .field { grid-area: 1 / 2 / 3 / 3; height: 100%; font-size: min(74cqh, 150px); }
+  .entry .field { grid-area: 1 / 2 / 3 / 3; height: 100%; font-size: min(70cqh, 150px); }
   .hint { margin-bottom: 8px; font-size: var(--text-l); }
 }
 

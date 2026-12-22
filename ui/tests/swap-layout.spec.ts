@@ -28,7 +28,7 @@ for (const [width, height, first, whole] of SIZES) test(`${width} x ${height}: n
   let cells: unknown;
   for (const look of LOOKS) for (const mode of MODES) {
     await page.goto(`${FILE}?theme=${look}&mode=${mode}`);
-    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load()))); // the real fonts: another face is wider
     const m = await measure(page), at = `${look} ${mode}`;
     expect(m.page[0], at).toBe(width);
     expect(Object.keys(m.cells)).toEqual(PARTS);
