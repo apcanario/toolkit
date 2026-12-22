@@ -7,7 +7,7 @@
 Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. rdr and rstr are drawn the same way (step S6). portfolio and wado too (steps S7 and S8b). The page is built (step S9). Next rows of the plan: grv (S7), academy and rlx (S8), S10 (the portfolio takes S9).
 
 ## Open from S9
-- The portfolio takes it (S10): the list of its changes is in the pull request of S9. Tried on a scratch copy: its `tools/switchboard.py` goes from 500 to about 340 lines and `templates/switchboard.js` from 95 to about 20. `held()` there forbids `style=`, and the markup of rdr has it: the rule must leave the grid out, or rdr must lose it.
+- The portfolio takes it (S10): the list of its changes is in the pull request of S9. Tried on a scratch copy: its `tools/switchboard.py` goes from 500 to about 340 lines and `templates/switchboard.js` from 95 to about 20. `held()` there forbids `style=`, and the markup of rdr and portfolio has it: the rule must leave the grid out.
 - A look that is new or changed: build again and commit `ui/gallery/records.json`, or `ui/test_board.py` fails. `docs/plans/s1-switchboard.html` too.
 - Pictures: `docs/plans/s9/`. The words of the page wait for Pedro's yes.
 - A swap was over 200 ms on the cloud machine that built S9, and `main` too: the number in `records.json` is the one of the CI run.

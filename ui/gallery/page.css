@@ -47,7 +47,7 @@ kbd { display: none; }
 /* what did not load: over the bar, so nothing moves */
 #said { align-self: start; justify-self: center; translate: 0 calc(-100% - 16px); max-width: 100%; }
 #said:not(:empty) { padding: 12px 16px; border-radius: 2px; background: var(--text); color: var(--ground); font-size: 14px; }
-@media (max-width: 359px) { .switch { font-size: 12px; } }
+@media (max-width: 359px) { #bar { padding-inline: 8px; } .switch { font-size: 12px; letter-spacing: -.02em; } }
 
 /* one part in all looks */
 [data-compare] :is(#grid, #under) { display: none; }
@@ -112,6 +112,14 @@ kbd { display: none; }
   #under { padding-top: 0; }
   .founds { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
   .colour { grid-column: 1 / -1; }
+}
+/* nine names need the line: the edges give way */
+@media (min-width: 720px) and (max-width: 999px) {
+  body { column-gap: 12px; }
+  h1 { font-size: 17px; }
+  #bar { gap: 4px; grid-template-columns: minmax(0, 1fr) 46px; width: min(100%, var(--n) * var(--cell) + 58px); }
+  #bar > #mode { width: 46px; }
+  .switch { letter-spacing: -.02em; }
 }
 @media (min-width: 1000px) {
   :root { --high: 860px; --cell: 104px; }

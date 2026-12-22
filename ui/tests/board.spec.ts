@@ -117,7 +117,8 @@ for (const [width, height] of [[390, 844], [768, 1024], [1440, 900]]) test(`no c
 test.describe('without a script', () => {
   test.use({ javaScriptEnabled: false });
   const dressed = async (page: Page) => {
-    for (const part of PARTS) { const box = await page.locator(`#grid [data-cell="${part}"]`).boundingBox(); expect(Math.min(box!.width, box!.height), part).toBeGreaterThan(150); }
+    // a tile that is not near the screen is not laid out (content-visibility)
+    for (const part of PARTS) { const cell = page.locator(`#grid [data-cell="${part}"]`); await page.locator(`#grid [data-item="${part}"]`).scrollIntoViewIfNeeded(); await expect.poll(async () => (await cell.boundingBox())!.height, part).toBeGreaterThan(0); const box = await cell.boundingBox(); expect(Math.min(box!.width, box!.height), part).toBeGreaterThan(150); }
     await expect(page.locator('#grid [data-el="button"]').first()).not.toHaveCSS('background-color', 'rgb(239, 239, 239)');
     await expect(page.locator('#mode')).toBeHidden();
     await expect(page.getByText('needs JavaScript', { exact: true })).toHaveCount(2);
@@ -279,6 +280,9 @@ test('the page shows no number that is not in records.json', async ({ page }) =>
   for (const look of LOOKS) {
     await theme(page, look).click();
     await expect(page.locator('#under h2').first()).toContainText(look);
+    // what is not near the screen has no words for innerText
+    await page.locator('.records').scrollIntoViewIfNeeded();
+    await expect.poll(() => page.locator('.records').innerText()).toContain('kB');
     const said = `${await page.locator('body > header').innerText()} ${await page.locator('.records').innerText()}`, numbers = said.match(/\d+(\.\d+)?/g)!;
     expect(numbers.length).toBeGreaterThan(6);
     expect(numbers.filter(n => !known.has(n)), said).toEqual([]);
