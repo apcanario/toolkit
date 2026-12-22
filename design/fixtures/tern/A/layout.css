@@ -1,0 +1,13 @@
+/* The yellow field goes from edge to edge at the top; departures are a grid of two. */
+.d-hero { display: grid; gap: var(--d-space-s); margin: calc(-1 * var(--d-gutter)) calc(-1 * var(--d-gutter)) 0; padding: var(--d-gutter); background: var(--ks-accent); color: var(--ks-on-accent); }
+.d-hero .d-quiet { color: inherit; }
+.d-hero .d-stack { gap: var(--d-space-s); }
+.d-hero .d-display { margin-inline-start: calc(-1 * var(--ks-border)); }
+.d-list { display: grid; gap: var(--d-space-m); }
+.d-next .d-list { grid-template-columns: 1fr 1fr; }
+.d-tile { display: grid; gap: var(--d-space-s); align-content: start; }
+.d-next .d-title { font-size: var(--board-time-size); }
+.d-next h1 { font-size: var(--d-title-size); }
+.d-sum { display: flex; justify-content: space-between; align-items: baseline; }
+.d-days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.d-nav { margin: auto calc(-1 * var(--d-gutter)) calc(-1 * var(--d-gutter)); }

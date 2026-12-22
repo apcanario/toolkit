@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "about": "The names a token file holds besides the 14 --ks- names of ui/contract.json: four type roles and four spaces. A type \"string\" is CSS text such as clamp() or an em.",
+  "names": {
+    "d-display-font": {"types": ["fontFamily"], "what": "font of the one large thing of a screen"},
+    "d-display-size": {"types": ["dimension", "string"], "what": "size of the one large thing of a screen"},
+    "d-display-weight": {"types": ["fontWeight"], "what": "weight of the one large thing of a screen"},
+    "d-display-leading": {"types": ["number"], "what": "leading of the one large thing of a screen"},
+    "d-display-track": {"types": ["dimension", "string"], "what": "track of the one large thing of a screen"},
+    "d-title-font": {"types": ["fontFamily"], "what": "font of headings"},
+    "d-title-size": {"types": ["dimension", "string"], "what": "size of headings"},
+    "d-title-weight": {"types": ["fontWeight"], "what": "weight of headings"},
+    "d-title-leading": {"types": ["number"], "what": "leading of headings"},
+    "d-title-track": {"types": ["dimension", "string"], "what": "track of headings"},
+    "d-body-font": {"types": ["fontFamily"], "what": "font of reading text"},
+    "d-body-size": {"types": ["dimension", "string"], "what": "size of reading text"},
+    "d-body-weight": {"types": ["fontWeight"], "what": "weight of reading text"},
+    "d-body-leading": {"types": ["number"], "what": "leading of reading text"},
+    "d-body-track": {"types": ["dimension", "string"], "what": "track of reading text"},
+    "d-label-font": {"types": ["fontFamily"], "what": "font of small words above or beside a value"},
+    "d-label-size": {"types": ["dimension", "string"], "what": "size of small words above or beside a value"},
+    "d-label-weight": {"types": ["fontWeight"], "what": "weight of small words above or beside a value"},
+    "d-label-leading": {"types": ["number"], "what": "leading of small words above or beside a value"},
+    "d-label-track": {"types": ["dimension", "string"], "what": "track of small words above or beside a value"},
+    "d-space-s": {"types": ["dimension"], "what": "space between things that belong together"},
+    "d-space-m": {"types": ["dimension"], "what": "space between the parts of one block"},
+    "d-space-l": {"types": ["dimension"], "what": "space between blocks"},
+    "d-gutter": {"types": ["dimension"], "what": "space between the content and the edge of the screen"}
+  }
+}
