@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-22 — Steps G9, G10, G11: the plan (no version, nothing built)
+- `docs/plans/2026-12-22-ui-library.md`: one behaviour library with a front end per app, the switchboard on `/systems/`, and how each app moves. A trial swap of 12 parts took 20 ms on a slow phone profile.
+
 ## 2026-12-22 — v0.26.1 (Step P12, five gaps that rdr found on v0.26.0)
 - `template/adopt.py`: a deploy workflow that it changed is then read whole by actionlint and zizmor. It now pins each action for which the toolkit's own workflows have a pin of the same major version, and names the rest with file and line, and each file with no `permissions:` at the top. `drift.py --fix` changes the same files: `template/README.md` says what follows.
 - `release/release.yml`, `release.py open`: "no signed bundle: secrets missing:" with the names that are not there (names only). The four `ANDROID_*` names stay the only ones: a name from the profile would let a pull request choose which secret the signing job opens.
