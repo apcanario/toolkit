@@ -160,6 +160,26 @@ class PlanTest(unittest.TestCase):
         self.assertEqual(p["quarantined"], ["flaky"])
         self.assertEqual(p["seed"], {"GATE_TIER": "small", "N": "20"})
 
+    def test_unlisted_file_runs_full_unit_and_the_default_parts(self):
+        self.repo.write("android/build.gradle", "x")
+        p = self.repo.plan()
+        self.assertEqual((p["kind"], p["unlisted"]), ("unlisted", ["android/build.gradle"]))
+        self.assertTrue(p["unit"].startswith("FULL"))
+        self.assertEqual((p["typecheck"], p["parts"]), ("TYPECHECK", ["core"]))
+        self.repo.write("src/logo.ts", "changed")            # a listed file keeps its own part
+        self.assertEqual(self.repo.plan()["parts"], ["core", "logo"])
+        self.repo.write("package.json", "{}")                 # force wins: every part
+        self.assertEqual(self.repo.plan()["kind"], "force")
+
+    def test_unlisted_file_without_default_parts_runs_every_part(self):
+        path = os.path.join(self.repo.path, ".agent", "gate.toml")
+        with open(path) as fh:
+            text = fh.read()
+        with open(path, "w") as fh:
+            fh.write(text.replace('default = ["core"]', "default = []"))
+        self.repo.write("media.toml", "x")
+        self.assertEqual(self.repo.plan()["parts"], ["core", "logo", "app"])        # flaky is in quarantine
+
     def test_force_glob_with_star(self):
         self.repo.change("vite.config.ts")
         self.assertEqual(self.repo.plan()["kind"], "force")
@@ -268,6 +288,17 @@ class RunTest(unittest.TestCase):
         self.calls.clear()
         self.go()
         self.assertIn(("SMOKE", "logo"), self.calls)
+        self.assertEqual(self.calls[0][0], "TYPECHECK")
+
+    def test_a_change_to_an_unlisted_file_reruns_the_steps(self):
+        self.repo.write("android/build.gradle", "one")
+        self.go()
+        self.calls.clear()
+        self.go()
+        self.assertEqual(self.calls, [])
+        self.repo.write("android/build.gradle", "two")
+        self.go()
+        self.assertIn(("SMOKE", "core"), self.calls)
         self.assertEqual(self.calls[0][0], "TYPECHECK")
 
     def test_every_test_step_runs_at_the_small_tier(self):

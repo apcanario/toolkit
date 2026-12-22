@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-22 — v0.14.0 (Step P6, guard)
+- `guard/`: the same rules for every repo. `files/` (workflows `gate.yml` and `guard.yml`, `dependabot.yml`, `scripts/guard/`), `settings.json` (hooks and deny rules, merged), `install.py` (`--list`, `--check`), `ruleset.sh` (dry run by default, `--apply` writes), `README.md`.
+- `gate`: one job, no path filter; it decides inside whether tests and workflow tools run, and writes its seconds as a notice. `guard`: `pull_request_target`, no checkout; a change to the rules needs the label `guard-change`, which a new commit removes.
+- A repo with no `gate.toml` runs `commands.check` of its profile; `gate` is never green without a note when no test runs.
+- Pinned: gitleaks 8.30.1 (image digest), actionlint 1.7.12 (Go module), zizmor 1.33.1 (wheel hash).
+- `gate/gate.py`: a changed file that no list of `gate.toml` names no longer plans "nothing"; it runs `unit.full` and the default parts (every part when there is no default), with a note, and its content is part of the ledger fingerprint. 3 tests.
+- 40 tests, one planted case per failure. CI installs the three tools.
+- Not done: the install in `ram`; `ruleset.sh` was not run against GitHub.
+
 ## 2026-12-22 — v0.13.0 (Step P5, fixes from the board review)
 - Changed commands: `check` writes nothing (new `reset-claims`), and fails on more cases, among them a stale `docs/BACKLOG.md`; its exit codes are the same. `next` prints the six action lines; new `next --agent`. `done` refuses an inbox or blocked item and writes `closed`. `add` refuses size `L` and a closed state. `view` refuses a hand-written file (`--force`) and lists done newest first. `sweep` checks first, keeps one marked section per board in `WAITING.md`, replaces only the first `next.md` row of a board, and writes nothing with no board.
 - An `inbox` item with `needs_pedro` is shown; no action line is dropped; a UTF-8 BOM, CRLF and a cp1252 console work.
