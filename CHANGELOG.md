@@ -1,10 +1,17 @@
 # Changelog
 
-## 2026-12-22 — v0.19.2 (Step G3, two wording faults)
+## 2026-12-22 — v0.20.1 (Step G3, two wording faults)
 - `tokens/showcase.py`, `showcase.css`: "1 more value applies" (it said "apply"), and no double space in a declared pair's line.
+
+## 2026-12-22 — v0.20.0 (Step G7, a new design system from a short direction)
+- `design/new-system.py <name>.toml`: from a few named colours, type roles and the shape (density, radius, line, shadow, card) to a token file for `directions.py`, the kit's gallery and three screens, each checked by the rule pack. No component is written by hand.
+- `design/colour.py`: OKLCH in the standard library. Contrast 4.5 for text, 3 for the edges of controls. A worked-out colour moves by the smallest step; a named colour that fails stops the run with the nearest one that passes (`accept` takes it).
+- Four examples in `design/fixtures/directions/` (instrument panel, editorial page, poster, calm app), run in CI.
+- `design/rules.site.mjs` takes `DESIGN_ALLOW_EMPTY` (a mono body leaves the rule `measure` nothing to read); `design/shots.mjs` draws an overview with one column for each direction it got.
 
 ## 2026-12-22 — v0.19.1 (Step G3, the showcase for a reader)
 - `tokens/showcase.py`: "Light" and "Dark" over the two columns; Type comes before Colour, with one sample (heading, text, button, chip) in the system's own colours and font when the file has a ground, a text, a font and a readable accent; only the surfaces and six main colours are open, the rest is folded; a colour that its name calls a surface or a line says so and not "not for text".
+
 
 ## 2026-12-22 — v0.19.0 (Step G3, showcase)
 - `tokens/extract.py`: the set names say what the sets hold. A dark-first CSS (`:root` dark, light by a media query or `data-theme`) gave a set `light` with the dark values; now the base set is `dark`, the override `light`, and the file has `"base": "dark"`. Evidence: `color-scheme`, then a `prefers-color-scheme` or `data-theme` block of the page (not what `:not()` names), then the luminance of ground and text. With none, the base set is `base` and the report says why. A light-first file is written byte for byte as before. `build.mjs` and `contrast.py` read `base`.

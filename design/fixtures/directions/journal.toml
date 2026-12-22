@@ -1,0 +1,26 @@
+# Marginalia is an invented product: a reading journal. A warm editorial page.
+name = "Marginalia"
+idea = "A page of a journal: warm paper, a book serif, thin rules, no boxes."
+fonts = [
+  { family = "Newsreader", weight = 400, file = "../../../ui/gallery/fonts/newsreader-latin-400-normal.woff2" },
+]
+
+[colours]
+ground = "#f6efe2"
+text = "#2b211a"
+accent = "#8c2f1b"
+
+[type]
+base = 19
+ratio = 1.33
+display = { family = "Newsreader", track = "-0.02em" }
+title = { family = "Newsreader" }
+body = { family = "Newsreader" }
+label = { family = "Newsreader" }
+
+[shape]
+density = "regular"
+radius = 4
+line = "hairline"
+shadow = "none"
+card = "open"
