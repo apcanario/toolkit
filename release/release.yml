@@ -198,7 +198,7 @@ jobs:
           SHA: ${{ github.event.pull_request.merge_commit_sha }}
         run: |
           python3 scripts/release/release.py notes --version "$VERSION" --out "$RUNNER_TEMP/notes.md"
-          if have=$(gh api "repos/$GITHUB_REPOSITORY/commits/refs/tags/$TAG" --jq .sha 2>/dev/null); then
+          if have=$(gh api "repos/$GITHUB_REPOSITORY/commits/tags/$TAG" --jq .sha 2>/dev/null); then
             if [ "$have" != "$SHA" ]; then echo "::error::the tag $TAG is on another commit"; exit 1; fi
           fi
           if gh release view "$TAG" > /dev/null 2>&1; then
