@@ -349,9 +349,23 @@ class Packages(Repo):
         os.chdir(self.repo)
         for line in ("Error: Cannot find module 'playwright'", "Cannot find package '@scope/x' imported from /a/b.mjs", "sh: 1: vitest: not found",
                      "Error: Cannot find module '/r/node_modules/vitest/vitest.mjs'", "ModuleNotFoundError: No module named 'markdown'",
+                     # the first words of each tool on a clone with no packages, taken from a run on 22 Dec 2026
+                     "error TS2688: Cannot find type definition file for 'vite/client'.",
+                     "src/a.tsx(1,19): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.",
+                     "src/a.tsx(1,1): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found.",
+                     "error TS2591: Cannot find name 'process'. Do you need to install type definitions for node?",
+                     "Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@eslint/js' imported from /r/eslint.config.js",
+                     "Error: Cannot find package '@playwright/test' imported from /r/a.test.mjs",
+                     "# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'jsdom' imported from /r/a.test.mjs",
+                     'npm error npx canceled due to missing packages and no YES option: ["vitest@5.1.2"]',
+                     "/usr/bin/python3: No module named pytest", "/usr/bin/python3: No module named copier",
+                     "sh: 1: eslint: not found", "sh: 1: playwright: not found", "gate: command not found: pytest",
                      "bash: line 1: tsc: command not found", "'vite' is not recognized as an internal or external command,"):
             self.assertTrue(guard.lacks_package("x\n" + line), line)
-        for line in ("Error: Cannot find module './own.js'", "Cannot find module '/r/src/own.mjs' imported from /r/t.mjs", "Cannot find module 'C:\\\\r\\\\own.js'",
+        for line in ("src/a.tsx(1,45): error TS2307: Cannot find module './own' or its corresponding type declarations.",
+                     "src/a.tsx(1,45): error TS2307: Cannot find module '@/own' or its corresponding type declarations.",
+                     "src/a.ts(2,7): error TS2322: Type 'string' is not assignable to type 'number'.",
+                     "Error: Cannot find module './own.js'", "Cannot find module '/r/src/own.mjs' imported from /r/t.mjs", "Cannot find module 'C:\\\\r\\\\own.js'",
                      "No module named 'check'", "AssertionError: 1 != 2", "page: not found"):
             self.assertFalse(guard.lacks_package("x\n" + line), line)
 

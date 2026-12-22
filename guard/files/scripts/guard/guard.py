@@ -152,12 +152,16 @@ def lacks_package(out):
     """Does the output of a failed test say that a package or its program is not there? A missing file of the repo does not count."""
     own = {part.removesuffix(".py") for f in git("ls-files", "-z").split("\0") for part in f.split("/")}
     for name in re.findall(r"Cannot find (?:module|package) ['\"]([^'\"]+)['\"]", out):
-        if "node_modules" in name or not re.match(r"[./\\]|[A-Za-z]:[/\\]|file:", name):
+        if "node_modules" in name or not re.match(r"[./\\#~]|@/|[A-Za-z]:[/\\]|file:", name):      # `@/x`, `~/x`, `#x`: an alias
             return True
     if any(name.split(".")[0] not in own for name in re.findall(r"No module named ['\"]?([\w.]+)", out)):
         return True
     return bool(re.search(r"(?m)command not found|^(?:/bin/)?(?:sh|dash|bash): (?:line )?(?:\d+: )?[\w@./-]+: not found"
-                          r"|is not recognized as an internal or external command", out))
+                          r"|is not recognized as an internal or external command"
+                          r"|npx canceled due to missing packages|npm (?:error|ERR!) could not determine executable to run"
+                          r"|error TS2688: Cannot find type definition file for '[^'./]"          # tsc: `types` of tsconfig.json
+                          r"|error TS2875: This JSX tag requires the module path '[^'./]"
+                          r"|Do you need to install type definitions for ", out))
 
 
 # ---------- the checks: each returns a list of failures ----------
