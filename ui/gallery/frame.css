@@ -2,10 +2,11 @@
    One block size per row, and no size from the content: no look moves the layout. The order is the same at each width; a wide screen gets more tiles
    in a row, not wider parts: the slider, the tabs and the rows take two tracks, the sheet is tall.
    The caption holds 8 px of the gap under it: a place to tap that is high enough (content-visibility cuts at the edge of the item).
+   Its track has a size: WebKit lays out no caption that is not near the screen.
    content-visibility: a tap pays for the tiles that one sees; on a phone that is half of them. */
 :host { all: initial; display: block; }
 [data-grid] { display: grid; height: 100%; gap: 4px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 230px 214px 214px 214px 214px 214px; }
-[data-item] { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: 6px; min-width: 0; min-height: 0; contain: size; content-visibility: auto; }
+[data-item] { display: grid; grid-template: minmax(0, 1fr) 24px / minmax(0, 1fr); gap: 6px; min-width: 0; min-height: 0; contain: size; content-visibility: auto; }
 /* a page rule on * reaches the host, and text values go down from there: each cell begins again. Custom properties (the tokens) still go in */
 /* the colours are what is shown: forced colours and a printer would take the chosen one, the thumb and the icons away */
 [data-cell] { all: initial; forced-color-adjust: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; }

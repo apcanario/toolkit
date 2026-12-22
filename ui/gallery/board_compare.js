@@ -12,7 +12,7 @@ if (view) {
   ONE.replaceSync('[data-cell] { height: 100%; } [data-el="next"] { display: none !important; }');
   const captions = Object.fromEntries([...host.querySelectorAll('.cap')].map(cap => [cap.slot, cap]));
   const words = Object.create(null); // an address can ask for any name
-  let tiles = [], from = 0, own = !!history.state?.compare;
+  let tiles = [], from = null, own = !!history.state?.compare;
 
   const button = (value, text, label) => { const b = Object.assign(document.createElement('button'), { type: 'button', className: 'name', value, textContent: text }); b.setAttribute('aria-label', label); return b; };
   for (const [part, cap] of Object.entries(captions)) {
@@ -79,11 +79,9 @@ if (view) {
     now.part = null;
     view.hidden = true;
     delete page.dataset.compare;
-    scrollTo(0, from);
     // after a reload the place is not known any more: then it is the tile
-    const name = captions[part].querySelector('button');
-    name.scrollIntoView({ block: 'nearest' });
-    name.focus({ preventScroll: true });
+    if (from === null) host.shadowRoot.querySelector(`[data-item="${part}"]`).scrollIntoView({ block: 'nearest' }); else scrollTo(0, from);
+    captions[part].querySelector('button').focus({ preventScroll: true });
     stay();
   }
   // the way back of the phone closes the view, so it has a place in the history

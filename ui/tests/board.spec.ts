@@ -282,6 +282,7 @@ test('the page shows no number that is not in records.json', async ({ page }) =>
     await theme(page, look).click();
     await expect(page.locator('#under h2').first()).toContainText(look);
     // what is not near the screen has no words for innerText
+    await page.locator('#under').evaluate(e => e.scrollIntoView());
     await page.locator('.records').scrollIntoViewIfNeeded();
     await expect.poll(() => page.locator('.records').innerText()).toContain('kB');
     const said = `${await page.locator('body > header').innerText()} ${await page.locator('.records').innerText()}`, numbers = said.match(/\d+(\.\d+)?/g)!;
@@ -388,6 +389,7 @@ test('one part in all looks: the way back goes to the same place, by each way an
   for (const way of ['Escape', 'All parts', 'back', 'reload']) {
     await page.goto(FILE);
     const name = page.getByRole('button', { name: 'Row in all looks' });
+    await page.evaluate(() => scrollTo(0, 520));
     await name.scrollIntoViewIfNeeded();
     const from = await page.evaluate(() => scrollY);
     expect(from).toBeGreaterThan(200);
