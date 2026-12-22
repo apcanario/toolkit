@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-22 — Step S9: the switchboard page (no version)
+- `ui/gallery/board.js`: a look that is not in the page comes when its switch gets a pointer, the focus or a tap. One hook for the host page: `globalThis.switchboard` (`load`, `shown`, `failed`). One that does not come is said in words, and the old look stays.
+- `ui/gallery/board_build.py --files`: the parts as files, and small pages round them that need no script. A site with a frame of its own calls `read`, `write_files`, `grid`, `switches`, `dots`, `data`. The grid is dressed without a browser (`board_still.py`).
+- Room for nine looks: two rows with the mode switch on a phone, one row that stays in view from 720 px. `ui/gallery/board.json` has the order.
+- One part in all looks (`board_compare.js`): a tap on the name of a part, or `?part=`. Live copies, one mode for all.
+- Under the grid: the foundations of the look as data (`board_foundations.py`) in a plain form, and the records (`records.json`: file sizes and the last swap test).
+- `ui/tests/board.spec.ts`, `ui/test_board.py`: the six rules of the page, loading, records, foundations, the view of a part. In `swap-layout.spec.ts` the end of the board is measured, not the end of the page: the foundations come after it.
+- `ui/fronts/rdr/`: one rule for a disclosure tile of 340 to 440 px, a width that the board did not have before.
+- `ui/gallery/frame.css`: forced colours and a printer do not change the looks; the name of a part has 8 px more to tap, and no tile changes its size.
+- `ui/lib/README.md`: any number of looks, both modes from the app, an app with no token file, and how a site takes the page.
+
 ## 2026-12-22 — Steps S7 and S8b: portfolio and wado (no version)
 - `ui/fronts/portfolio/`: the look of the site itself: bands with a rule of 3 px, condensed capitals, mono plates, one orange, and land drawn by the site's own `tools/topo.py`. The slider is a section over the land, the sheet unrolls from the top edge to edge.
 - `ui/fronts/wado/`: the Wado-Ryu handbook: belts of the grades (the slider goes from white to black), kanji of its terms, the feet of the stances as a pager, the way of a kata on the card, a drawer from the left, a toast from the top.

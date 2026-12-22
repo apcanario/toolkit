@@ -1,11 +1,12 @@
 # ui/lib, ui/fronts and the switchboard
 
-One library that knows what a part does, one folder per app that knows how it looks, one page that shows both. The plan: `docs/plans/2026-12-22-ui-library.md`. Twelve parts (steps S1, S3, S4), two looks: esc and ram.
+One library that knows what a part does, one folder per app that knows how it looks, one page that shows both. The plan: `docs/plans/2026-12-22-ui-library.md`. Twelve parts, and one look for each folder in `ui/fronts/`; `ui/gallery/board.json` has the order of the looks and of the parts.
 
 ```
 python3 ui/gallery/front_tokens.py                        # the tokens of each look, from its app
-python3 ui/gallery/board_build.py --one-file              # ui/gallery/out/switchboard.html, no request
-cd ui && npx playwright test swap lib                     # UI_WEBKIT=1: in WebKit too
+python3 ui/gallery/board_build.py --one-file --files      # ui/gallery/out/switchboard.html, no request; and out/site/, a look loads on touch
+python3 ui/tests/nine.py                                  # the same with nine looks, for the tests of the switch bar
+cd ui && npx playwright test swap board lib               # UI_WEBKIT=1: in WebKit too
 cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a swap: alone, or the other tests are in the number
 ```
 
@@ -31,10 +32,45 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 
 **The tokens of a front end come from its app.** `design/app.tokens.json` is the app's file byte for byte; `design/gallery.json` says from which commit, and holds what the gallery adds (each with its reason) and the mode that the app does not have; `design/tokens.json` is made from the two, and `design/tokens.css` is the same printed as custom properties, for a site that has no Node. `python3 ui/gallery/front_tokens.py` writes both; the board does not build when one of the four files does not agree. `python3 ui/gallery/front_tokens.py --app esc <clone of esc>` names each token that is different in the app now, and `--take` takes the new file.
 
-**Add a front end.** Make `ui/fronts/<app>/`: `components.css`, `markup/<part>.html`, `design/tokens.json` (as above, or written by hand for a look with no app), `roles.json`, `app.toml`, `fonts/` with the licences. The board finds the folder.
+Two more forms of `design/gallery.json`:
+- An app that has both modes: `"other": {"$set": "<its set>"}` takes the app's own second mode; a name beside `$set` is the gallery's. Nobody copies the mode by hand.
+- An app with no token file: `source.file` is its CSS. `app.tokens.json` is then what `tokens/extract.py` makes of it, and each value that the CSS writes as a literal is in `add`, its reason beginning with the file that holds it.
+
+**Add a front end.** Make `ui/fronts/<app>/`: `components.css`, `markup/<part>.html`, `design/tokens.json` (as above, or written by hand for a look with no app), `roles.json`, `app.toml`, `fonts/` with the licences. The board finds the folder. Its place in the switches is in `ui/gallery/board.json`; a folder that is not in that list comes last. Then build again: `records.json` has the sizes of the files, and `ui/test_board.py` fails while it is old.
 - Put the tokens on `:host`, and the other mode on `:host([data-mode="…"])`. Put the text base (font, colour) on the app's own ground class, not on `:host`: the frame resets each cell.
 - In the markup, an element with `data-el` is a place: the live element takes its classes and moves there. An element with no `data-el` is decoration and has no words. A `dialog` and the region of a toast (`data-el="toast"`) are children of the cell itself.
 - A note of a toast gets `display` on `:popover-open` only, and stays clear of `--foot`: what the page keeps free at its foot.
 - The board has tiles from 158 by 174 px to 595 by 280 px. A look fills its tile; a control keeps its size. Make the ground of the tile a size container: words take their size from it (`cqw`, `cqh`), and a wide or a high tile can show more. What an app does not have is drawn from its own rules and named in `app.toml`.
 - `@font-face` and `@property` go to the document: a font family has the name of the front end (`esc/Inter`), and two front ends cannot register one property.
 - Motion that shows a state is a transition, not an animation: a swap stamps new markup, and an animation would run again.
+
+## The page
+
+- **Switches.** On a phone nine looks and the mode are ten cells in two rows; from 720 px one row, which stays in view.
+- **One part in all looks.** A tap on the name of a part, or `?part=button`: live copies, one mode for all. The name of a look opens the board in it. Escape and the way back close it.
+- **Under the grid.** The foundations of the look (`board_foundations.py`) and the records. `records.json` is written by the build from the file sizes and from `out/swap.json`, which the test "CPU 6x" writes. The page shows no other number about itself.
+- **No script.** The grid is dressed by the build (`board_still.py` does what `dress()` of `board.js` does; a test holds them equal).
+
+## A site with a frame of its own
+
+It takes `ui/lib`, `ui/fronts`, `ui/gallery/board*`, `page.css`, `frame.css`, `records.json`, and `tokens/{showcase,contrast,extract}.py` beside `ui/`. No Node.
+
+```python
+board = board_build.read(ui, check=False)          # .looks[name]: app (app.toml), own, mode, dots, markup, css, faces; .bare; .records
+board_build.write_files(board, out, {name: html})  # grid.css, board.js, files.js, parts.js, and for each look look.css, page.css, look.json, foundations.json, fonts/
+board_build.grid(board, look, links, "div")        # the dressed grid with its captions; one link has data-look="<name>"
+board_build.switches(board, current, href)         # the insides of #bar, each switch a link that board.js makes a button
+board_build.dots(board, dark)                      # the colours of the dots; `dark`: the site's selector of the dark mode
+board_build.data(board)                            # for <script type="application/json" id="fronts">
+board_build.foundations(look)                      # colour, type, space, shape, motion
+```
+
+The page runs `files.js`, its own script, then `board.js`. Its own script may add to the one hook:
+
+```js
+switchboard.load(name)              // a promise of { css, markup, under }; files.js has it
+switchboard.shown({ theme, mode })  // in the frame of each swap and change of mode, and at the start
+switchboard.failed(name, error)     // true: the page gave its own answer. Else #said says it
+```
+
+`under` is the HTML of the element with the id `under`; it comes in after the swap. `#under`, `#said`, `#mode` and `#compare` are what `board.template` shows; without `#compare` there is no view of one part.

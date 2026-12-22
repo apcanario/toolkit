@@ -1,0 +1,18 @@
+// The page of one look: the grid is dressed already, so the library alone makes its parts live. No swap.
+import './button.js';
+import './choice.js';
+import './switch.js';
+import './slider.js';
+import './tabs.js';
+import './sheet.js';
+import './disclosure.js';
+import './pager.js';
+import './field.js';
+import './toast.js';
+import { mount } from './core.js';
+
+const grid = document.getElementById('grid').shadowRoot;
+// there is no next look here
+for (const next of grid.querySelectorAll('[data-el="next"]')) next.hidden = true;
+for (const sheet of grid.querySelectorAll('dialog')) new MutationObserver(() => document.documentElement.toggleAttribute('data-sheet-open', sheet.open)).observe(sheet, { attributeFilter: ['open'] });
+mount(grid);

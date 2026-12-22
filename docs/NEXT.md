@@ -4,12 +4,18 @@
 - After it: `learning` can set `paths.npm = ["kit/"]` and use `smoke.full_only` for its part `build`; a repo with private data sets `paths.data`; the vault's profile format gets both keys.
 - Left: `drift.py` does not compare the tag; a push to `main` that a workflow hides in a script is not seen by `--rules`.
 
-Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. rdr and rstr are drawn the same way (step S6). portfolio and wado too (steps S7 and S8b). Next rows of the plan: grv (S7), academy and rlx (S8), S9.
+Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. rdr and rstr are drawn the same way (step S6). portfolio and wado too (steps S7 and S8b). The page is built (step S9). Next rows of the plan: grv (S7), academy and rlx (S8), S10 (the portfolio takes S9).
+
+## Open from S9
+- The portfolio takes it (S10): the list of its changes is in the pull request of S9. Tried on a scratch copy: its `tools/switchboard.py` goes from 500 to about 340 lines and `templates/switchboard.js` from 95 to about 20. `held()` there forbids `style=`, and the markup of rdr and portfolio has it: the rule must leave the grid out.
+- A look that is new or changed: build again and commit `ui/gallery/records.json`, or `ui/test_board.py` fails. `docs/plans/s1-switchboard.html` too.
+- Pictures: `docs/plans/s9/`. The words of the page wait for Pedro's yes.
+- A swap was over 200 ms on the cloud machine that built S9, and `main` too: the number in `records.json` is the one of the CI run.
+- Not seen: a real phone, a screen reader.
 
 ## Open from S7 (portfolio, wado)
 - Pictures: `docs/plans/s7/`, each part beside the app. Pedro looks at them and at `docs/plans/s1-switchboard.html`.
 - The page of the portfolio: the look `portfolio` has no `case` in its `app.toml`, and `tools/switchboard.py` there takes the name of the look when `case` is not there and stops. It needs one line: a look with no case links to `/`.
-- `ui/lib/README.md` was outside this step. It must say: an app with both modes has `"other": {"$set": "<its set>"}` in `gallery.json`, so its second mode is not copied by hand.
 - `docs/plans/s7/terrain.py` draws the land of `portfolio` with the site's own `tools/topo.py`. When the site changes how it draws land, run it again and put the lines in the four markup files.
 - wado: the kanji are cut from the files of Noto Serif JP on npm (@fontsource): 16 signs in one file. A new kanji needs a new file.
 - The tile answers an open toast in both forms: before the note (the check) and after it (the board).
@@ -18,7 +24,6 @@ Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/li
 - Pictures: `docs/plans/s6/`, each part beside the app. Pedro looks at them and at `docs/plans/s1-switchboard.html`, now with six looks.
 - esc and ram: `.page:has(+ [data-el="toast"] :popover-open)` (ram: `.tile:has(...)`) never matches on the board, because the live note stands before the tile. So the pan of esc and the week of ram do not answer when the note opens. The form that works: `[data-el="toast"]:has(:popover-open) ~ .tile`. Not changed in S6.
 - rstr has no `design/tokens.json`. When the app gets one, `source.file` in `ui/fronts/rstr/design/gallery.json` names it, and the names leave `add`.
-- For the next change of `ui/lib/README.md` (S6 did not touch `ui/lib/`): it says two looks, there are six; and an app with no token file has its CSS as `source.file`, with each literal in `add`.
 - For S7 and S8: a class on a place is all that reaches a live element, a `style` or another attribute does not. A drawing that goes out of a control needs a box of its own that cuts it, or the board test calls it too wide.
 - WebKit on a runner: in the first page of a cold browser one of the first swaps takes 230 to 295 ms, one time; no look, order or shadow causes it (nine variants, 21 to 37 ms). The swap test logs that round and does not judge it. A real iPhone was not measured.
 - A swap goes to each look in the tests now: with eight looks the test has 56 swaps.
@@ -38,7 +43,6 @@ Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/li
 - `docs/plans/s1-switchboard.html` is a copy of the built page for these rows only: delete it when Pedro has seen it. `docs/plans/s1/` and `docs/plans/s3/` have the pictures of the pull requests.
 - WebKit, first paint of the board on a CI runner: 4.3 s in the first browser that draws a full page, then about 0.2 s for the same page in each new browser. With no shadows it is 0.1 s; gradients, fonts and transitions change nothing. So the seconds are the cold machine, and shadows are the one effect that costs. A real iPhone was not measured.
 - Not seen: a real phone, a screen reader.
-- The page for the portfolio, with one CSS file per front end and no-JS pages, is S9.
 
 Release path built (`v0.26.0`, 2026-12-22, step P10): `release/`, in the template and in `drift/`. No repo uses it yet.
 

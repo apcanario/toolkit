@@ -1,0 +1,45 @@
+{
+ "looks": 6,
+ "parts": 12,
+ "libraries": 1,
+ "library": {
+  "lines": 385,
+  "kB": 22.9
+ },
+ "fronts": {
+  "esc": {
+   "kB": 45.6,
+   "fonts_kB": 91.1
+  },
+  "ram": {
+   "kB": 28.5,
+   "fonts_kB": 41.1
+  },
+  "wado": {
+   "kB": 48.5,
+   "fonts_kB": 79.5
+  },
+  "rdr": {
+   "kB": 72.3,
+   "fonts_kB": 33.2
+  },
+  "rstr": {
+   "kB": 48.3,
+   "fonts_kB": 84.8
+  },
+  "portfolio": {
+   "kB": 58.1,
+   "fonts_kB": 123.3
+  }
+ },
+ "swap": {
+  "date": "2026-12-22",
+  "cpu": 6,
+  "width": 390,
+  "runs": 42,
+  "looks": 6,
+  "median": 98,
+  "worst": 170,
+  "limit": 200
+ }
+}
