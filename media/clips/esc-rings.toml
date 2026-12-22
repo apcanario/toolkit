@@ -1,0 +1,13 @@
+[app]
+dir = "esc"  # a copy of esc from its branch restructure/F3
+[out]
+clips = "."
+[[clips]]
+name = "esc-rings"
+route = "/"
+clicks = ["[data-mood=relax]"]
+canvas = "#scene"
+size = "phone"
+start = 20
+seconds = 6
+max_bytes = 3000000
