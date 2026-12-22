@@ -11,13 +11,17 @@
     cwd       = "."                             # where the script and the generator run
 
 Steps: run the script, check the source is a 1,024 px PNG, run
-`npx @capacitor/assets@<pinned> generate --assetPath <source folder> ...`.
+`npx @capacitor/assets@<pinned> generate --assetPath <source folder> ...`, check
+that each platform got files. The generator joins --assetPath to the project root,
+so the path is relative to `cwd`; it exits 0 when it generates nothing, so the
+files are checked here.
 The generator writes into the project (for example `android/app/src/main/res`).
 To compare with committed icons, run it on a copy of the project and hash both.
 """
 from __future__ import annotations
 
 import argparse
+import os
 import shlex
 import subprocess
 import sys
@@ -55,11 +59,24 @@ def build_commands(cfg: dict) -> tuple[list[str] | None, list[str], "Path", "Pat
     if bad:
         raise common.MediaError(f"[icons] unknown platform: {bad}")
     script = shlex.split(ic["script"]) if ic.get("script") else None
-    gen = ["npx", "--yes", CAPACITOR_ASSETS, "generate", "--assetPath", str(source.parent)]
+    gen = ["npx", "--yes", CAPACITOR_ASSETS, "generate", "--assetPath", os.path.relpath(source.parent, cwd)]
     if ic.get("background"):
         gen += ["--iconBackgroundColor", ic["background"]]
     gen += [f"--{p}" for p in platforms]
     return script, gen, cwd, source
+
+
+def snapshot(cwd) -> dict[str, set]:
+    """Per platform, every file with its write time: android/ and ios/ by folder, pwa is the rest."""
+    found = {p: set() for p in PLATFORMS}
+    for folder, dirs, files in os.walk(cwd):
+        dirs[:] = [d for d in dirs if d not in ("node_modules", ".git")]
+        top = os.path.relpath(folder, cwd).split(os.sep)[0]
+        for name in files:
+            path = os.path.join(folder, name)
+            if not os.path.islink(path):
+                found[top if top in ("android", "ios") else "pwa"].add((path, os.stat(path).st_mtime_ns))
+    return found
 
 
 def run(cfg: dict, dry_run: bool = False, skip_script: bool = False) -> None:
@@ -72,8 +89,15 @@ def run(cfg: dict, dry_run: bool = False, skip_script: bool = False) -> None:
         print("+", shlex.join(gen))
         return
     check_source(source)
-    print("+", shlex.join(gen))
+    print("+", shlex.join(gen), flush=True)
+    before = snapshot(cwd)
     subprocess.run(gen, cwd=cwd, check=True)
+    after = snapshot(cwd)
+    platforms = [g[2:] for g in gen if g[2:] in PLATFORMS]
+    empty = [p for p in platforms if not after[p] - before[p]]
+    if empty:
+        raise common.MediaError(f"the generator wrote no file for: {', '.join(empty)}")
+    print("generated:", ", ".join(f"{p} {len(after[p] - before[p])} files" for p in platforms))
 
 
 def main(argv=None) -> int:

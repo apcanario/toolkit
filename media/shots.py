@@ -11,7 +11,6 @@ size (`to = ["shots", "store"]`; folders come from `[out]`).
 from __future__ import annotations
 
 import argparse
-import contextlib
 import sys
 from pathlib import Path
 
@@ -49,18 +48,10 @@ def run(cfg: dict, only: str | None = None) -> list[Path]:
         raise common.MediaError("duplicate screen names in the config")
     if only and only not in names:
         raise common.MediaError(f"unknown screen: {only}")
-    app = cfg.get("app", {})
     szs = common.sizes(cfg)
     fixed = cfg["time"]["fixed"]
     written: list[Path] = []
-    with contextlib.ExitStack() as stack:
-        if app.get("url"):
-            base = app["url"].rstrip("/")
-        elif app.get("dir"):
-            base = stack.enter_context(common.serve(common.root_path(cfg, app["dir"])))
-        else:
-            raise common.MediaError("[app] needs `dir` (built folder) or `url`")
-        b = stack.enter_context(common.browser())
+    with common.app_base(cfg) as base, common.browser() as b:
         for screen in screens:
             if only and screen["name"] != only:
                 continue
@@ -68,6 +59,8 @@ def run(cfg: dict, only: str | None = None) -> list[Path]:
                 if sname not in szs:
                     raise common.MediaError(f"screen {screen['name']}: unknown size {sname}")
                 size = szs[sname]
+                if not size.get("to", ["shots"]):
+                    continue  # a size for clips only
                 png = capture_screen(b, base, screen, size, fixed)
                 for dest in size.get("to", ["shots"]):
                     if dest not in ("shots", "store"):

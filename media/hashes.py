@@ -4,8 +4,8 @@
     hashes.py write --config media.toml
     hashes.py check --config media.toml
 
-Files covered: every file under the `[out]` folders `shots`, `store` and
-`cards`, plus any globs in `[lock] include` (for example the generated icons).
+Files covered: every file under the `[out]` folders `shots`, `store`,
+`cards` and `clips`, plus any globs in `[lock] include` (for example the generated icons).
 The lock holds `<sha256>  <path relative to the config>` lines in sorted order.
 `check` exits 1 when a file changed, is missing or is new.
 """
@@ -22,7 +22,7 @@ def collect(cfg: dict) -> dict[str, str]:
     root = cfg["_root"]
     lock_path = common.root_path(cfg, cfg["out"]["lock"])
     files: set[Path] = set()
-    for key in ("shots", "store", "cards"):
+    for key in ("shots", "store", "cards", "clips"):
         folder = common.root_path(cfg, cfg["out"][key])
         if folder.is_dir():
             files.update(p for p in folder.rglob("*") if p.is_file())

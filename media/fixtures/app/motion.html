@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion fixture</title>
+<style>body{margin:0;background:#0a0a0c}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="160" height="120"></canvas>
+<script>
+// ?fault= plants one fault: clock, date, order or random. Without it, seek(t) reads t alone.
+const q = new URLSearchParams(location.search), fault = q.get('fault'), g = document.getElementById('c').getContext('2d');
+let calls = 0;
+const shift = { clock: () => performance.now() / 10, date: () => Date.now() / 1e6, order: () => ++calls, random: () => Math.random() * 100 }[fault] ?? (() => 0);
+function draw(t) {
+  const x = (t * 60 + shift()) % 160;
+  g.fillStyle = '#131316'; g.fillRect(0, 0, 160, 120);
+  g.fillStyle = '#ff6b6b'; g.beginPath(); g.arc(x, 60 + 30 * Math.sin(t), 14, 0, 2 * Math.PI); g.fill();
+}
+draw(0);
+if (q.get('capture') === '1') window.__capture = { duration: 10, seek: draw };
+</script>
+</body></html>

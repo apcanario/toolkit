@@ -70,6 +70,16 @@ class WorkflowsTemplateTests(unittest.TestCase):
             self.assertIs(jobs["parts"]["strategy"]["fail-fast"], False)
             self.assertEqual(jobs["report"]["if"], "always()")
 
+    def test_every_upload_of_a_hidden_path_includes_hidden_files(self):
+        """actions/upload-artifact@v4 leaves out hidden paths (.gate/) unless the step says so."""
+        with open(os.path.join(HERE, "full-nightly.yml"), encoding="utf-8") as fh:
+            steps = fh.read().split("\n      - ")
+        uploads = [s for s in steps if "uses: actions/upload-artifact@" in s]
+        self.assertEqual(len(uploads), 3)
+        for step in uploads:
+            self.assertIn("path: .gate/", step)
+            self.assertIn("\n          include-hidden-files: true\n", step)
+
     def test_nightly_unit_invocation_against_gate(self):
         """Verify the unit job pattern runs typecheck + unit at GATE_TIER=full without smoke parts."""
         spec = importlib.util.spec_from_file_location("gate", os.path.join(GATE_DIR, "gate.py"))

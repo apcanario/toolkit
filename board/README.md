@@ -44,7 +44,7 @@ A long paste goes in a code block under `Paste:`.
 | `board.py add "<title>" --size S --done-when "<line>"` | Writes one new file. Without size and `done_when` the item is `inbox` |
 | `board.py claim <id>` / `done <id>` | `claim` refuses a blocked item and a second `doing` item that needs Pedro. `<id>` can be the number |
 | `board.py check` | Fails on: no `done_when`, size `L`, two `doing` items that need Pedro, a claim older than 24 hours (the item goes back to `ready`), `needs_pedro` without full actions, a bad field, a double id, an unknown blocker |
-| `board.py view` | Writes `docs/BACKLOG.md`: a `GENERATED` line, `backlog/README.md` if present, then Queue, For Pedro, Ideas, Done (newest first). `## For Pedro` actions are not shown; a one-bullet body stays one bullet |
+| `board.py view` | Writes `docs/BACKLOG.md` with a `GENERATED` line on top |
 | `board.py sweep --vault <vault> <repo>...` | Writes `system/next.md` and `WAITING.md` in the vault |
 
 ## Rules
