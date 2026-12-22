@@ -10,6 +10,10 @@ HERE=$(dirname "$0")
 
 adb uninstall "$APP" > /dev/null 2>&1 || true   # an old service worker or its cache must not show the last page
 adb install "$APK"
+# A dialog of the emulator ("Pixel Launcher isn't responding") covers the app and hides a blank page. A crash of the
+# app is still in the log.
+adb shell settings put global hide_error_dialogs 1
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1 || true
 adb logcat -c
 ACTIVITY=$(adb shell cmd package resolve-activity --brief "$APP" | tr -d '\r' | tail -1)
 adb shell am start -W -n "$ACTIVITY"
