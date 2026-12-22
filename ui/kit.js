@@ -75,7 +75,8 @@ const KIT = {
     if (!out) return;
     if (el.dataset.kText) write(out, el.dataset.kText.replace('{value}', range.value));
     give(out, 'aria-live', 'off');
-    set(range, 'aria-valuetext', out.textContent.trim());
+    const words = out.textContent.trim();
+    if (words) set(range, 'aria-valuetext', words); else range.removeAttribute('aria-valuetext');
   },
   'k-sheet'(el) {
     const head = el.querySelector('h1, h2, h3'), named = (el.getAttribute('aria-labelledby') ?? '').split(/\s+/).some(id => id && byId(id));
@@ -97,11 +98,13 @@ function pick(item) {
   const tabs = group.matches('.k-tabs'), many = !tabs && group.hasAttribute('data-k-many'), items = tabs ? '.k-tab' : '.k-chip';
   const state = tabs ? 'aria-selected' : many ? 'aria-pressed' : 'aria-checked', on = many ? !is(item, state) : true;
   if (!many && is(item, state)) return;
-  const value = valueOf(item), focused = item === document.activeElement, go = send(group, { value, on, item });
-  if (!group.contains(item)) {
-    // the app drew the items again in its listener: what it drew is the state; only the focus went with the old item
-    sync(group);
-    if (focused && document.activeElement === document.body) all(group, items).find(i => valueOf(i) === value)?.focus();
+  const value = valueOf(item), focused = item === document.activeElement, id = group.id, go = send(group, { value, on, item });
+  // the app drew the items, or the group with the same id, again in its listener: what it drew is the state; only the focus went with the old item
+  const now = group.isConnected ? group : byId(id);
+  if (now !== group || !group.contains(item)) {
+    if (!now) return;
+    sync(now);
+    if (focused && document.activeElement === document.body) all(now, items).find(i => valueOf(i) === value)?.focus();
     return;
   }
   if (!go) return;
@@ -118,7 +121,8 @@ const onScrim = e => e.target.matches?.('.k-sheet:modal') && outside(e, e.target
 let scrimDown = false;
 
 function onClick(e) {
-  if (onScrim(e) && scrimDown) return e.target.close();
+  // requestClose sends `cancel` first, as Escape does, so an app can refuse
+  if (onScrim(e) && scrimDown) return e.target.requestClose ? e.target.requestClose() : e.target.close();
   const el = e.target.closest?.('.k-chip, .k-tab, [data-k-step], [data-k-open], [data-k-close]');
   if (!el) return;
   if (el.matches('.k-chip, .k-tab')) return pick(el);
@@ -126,8 +130,14 @@ function onClick(e) {
   if (el.hasAttribute('data-k-close')) el.closest('dialog')?.close(el.value);
   const pager = el.dataset.kStep && el.closest('.k-pager');
   if (!pager || is(el, 'aria-disabled')) return;
-  const at = place(pager).at + +el.dataset.kStep;
-  if (send(pager, { at })) { pager.dataset.kAt = at; sync(pager); }
+  const step = el.dataset.kStep, at = place(pager).at + +step, focused = el === document.activeElement, id = pager.id, go = send(pager, { at });
+  const now = pager.isConnected ? pager : byId(id);
+  if (now !== pager || !pager.contains(el)) {
+    // the app drew the pager again in its listener: what it drew is the state; only the focus went with the old button
+    if (focused && document.activeElement === document.body) now?.querySelector(`[data-k-step="${CSS.escape(step)}"]`)?.focus();
+    return;
+  }
+  if (go) { pager.dataset.kAt = at; sync(pager); }
 }
 
 const FOCUS = 'a[href], button, input, select, textarea, summary, iframe, audio[controls], video[controls], [contenteditable], [tabindex]';

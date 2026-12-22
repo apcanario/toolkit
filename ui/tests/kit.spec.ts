@@ -1,5 +1,6 @@
 // What a keyboard and a screen reader get from each component, on its fixture page.
 import { test as base, expect, type Page } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { serve } from '../../verify/dist/index.js';
 
@@ -364,5 +365,53 @@ test.describe('from the review', () => {
     await page.locator('#r').evaluate(e => e.setAttribute('max', '200')); await expect.poll(at).toBe('0.25');
     await page.locator('#r').focus(); await page.keyboard.press('Home'); await expect(page.locator('output')).toHaveText('0 %');
     await page.locator('form').evaluate(f => (f as HTMLFormElement).reset()); await expect(page.locator('output')).toHaveText('50 %');
+  });
+
+  test('B1: a hidden summary is hidden', async ({ page, open }) => {
+    await open('disclosure');
+    await put(page, '<details class="k-more" open><summary hidden>x</summary><div class="k-more-body">y</div></details>');
+    expect(await page.locator('summary').evaluate(e => getComputedStyle(e).display)).toBe('none');
+  });
+  test('B2: the line of the README makes hidden win over a display rule of the app', async ({ page, open }) => {
+    await open('tabs');
+    const line = (await readFile(`${root}README.md`, 'utf8')).match(/`(\[hidden\] \{[^`]+\})`/)![1];
+    await put(page, `<div class="k-tabs"><button class="k-tab" aria-controls="p1">a</button><button class="k-tab" aria-controls="p2">b</button></div><div class="view" id="p1">one</div><div class="view" id="p2">two</div>`);
+    await page.addStyleTag({ content: '.view { display: flex; }' });
+    await expect(page.locator('#p2')).toHaveAttribute('hidden', ''); await expect(page.locator('#p2')).toBeVisible();
+    await page.addStyleTag({ content: line }); await expect(page.locator('#p2')).toBeHidden(); await expect(page.locator('#p1')).toBeVisible();
+  });
+  // the usual redraw: the listener draws the element of the component itself again
+  for (const place of ['the page', 'an open sheet']) for (const [kind, item, state] of [['k-choice', 'k-chip', 'aria-checked'], ['k-tabs', 'k-tab', 'aria-selected']])
+    test(`B3: ${kind} in ${place}: the group is drawn again; arrow keys go on`, async ({ page, open }) => {
+      await open('choice');
+      await put(page, place === 'the page' ? '<div id="box"></div>' : '<dialog class="k-sheet" aria-label="S"><div id="box"></div><button>end</button></dialog>');
+      await page.evaluate(([kind, item, state]) => { const box = document.querySelector('#box')!; let on = 'a';
+        const draw = () => { box.innerHTML = `<div class="${kind}" id="g">${['a', 'b', 'c'].map(v => `<button class="${item}" value="${v}" ${state}="${v === on}">${v}</button>`).join('')}</div>`; };
+        draw(); box.addEventListener('k-change', e => { on = (e as CustomEvent).detail.value; draw(); }); document.querySelector('dialog')?.showModal(); }, [kind, item, state]);
+      await page.locator('#g > *').first().focus();
+      for (const want of ['b', 'c', 'a']) { await page.keyboard.press('ArrowRight'); expect(await focused(page)).toBe(want); expect(await chips(page, state)).toContain(`${want}=true`); }
+    });
+  test('B3: the pager is drawn again; the button keeps the focus', async ({ page, open }) => {
+    await open('pager');
+    await put(page, '<div id="box"></div>');
+    await page.evaluate(() => { const box = document.querySelector('#box')!; let at = 1;
+      const draw = () => { box.innerHTML = `<div class="k-pager" id="g" data-k-at="${at}" data-k-count="3"><button data-k-step="-1">p</button><output>${at}</output><button data-k-step="1">n</button></div>`; };
+      draw(); box.addEventListener('k-change', e => { at = (e as CustomEvent).detail.at; draw(); }); });
+    await page.locator('#g [data-k-step="1"]').focus();
+    for (const want of ['2', '3', '3']) { await page.keyboard.press('Enter'); await expect(page.locator('#g output')).toHaveText(want); expect(await focused(page)).toBe('n'); }
+    await expect(page.locator('#g [data-k-step="1"]')).toHaveAttribute('aria-disabled', 'true');
+  });
+  test('C1: an app can refuse a tap on the scrim, as it can refuse Escape', async ({ page, open }) => {
+    await open('sheet');
+    await page.evaluate(() => document.querySelector('#sheet')!.addEventListener('cancel', e => { if (!(window as any).let) e.preventDefault(); }));
+    await page.getByRole('button', { name: 'Open settings' }).click();
+    await page.mouse.click(200, 20); await expect(page.locator('#sheet')).toHaveJSProperty('open', true);
+    await page.evaluate(() => { (window as any).let = true; }); await page.mouse.click(200, 20); await expect(page.locator('#sheet')).toHaveJSProperty('open', false);
+  });
+  test('C2: an empty output gives no empty words to a screen reader', async ({ page, open }) => {
+    await open('slider');
+    await put(page, '<div class="k-slider"><label for="r">L</label><input id="r" type="range" value="30"><output></output></div>');
+    await expect.poll(() => page.locator('#r').evaluate(e => (e as HTMLElement).style.getPropertyValue('--_at'))).toBe('0.3');
+    expect(await page.locator('#r').getAttribute('aria-valuetext')).toBeNull();
   });
 });

@@ -24,9 +24,12 @@ for (const decl of ['color: #f00', 'color: red', 'color: rgb(1 2 3)', 'color: ok
   // from the review of step G6
   'font-family: var(--k-control-font, Arial)', 'font-weight: var(--k-control-weight, 700)', 'opacity: var(--k-disabled-opacity, .4)', 'scale: var(--k-press-scale, .9)',
   '--_f: Arial', '--_w: 700', '--_o: .4', '--_r: 50%', 'rotate: 4deg', 'transform: scale(1.1)', 'text-decoration: underline', 'mix-blend-mode: multiply', '-webkit-text-stroke: thin',
-  'outline: thick solid var(--k-card-fg)', 'border: var(--k-card-border) dashed', 'min-block-size: calc(var(--k-hit) * 1.37)', 'font: var(--k-control-size) large serif'])
+  'outline: thick solid var(--k-card-fg)', 'border: var(--k-card-border) dashed', 'min-block-size: calc(var(--k-hit) * 1.37)', 'font: var(--k-control-size) large serif',
+  // from the last read of step G6
+  'content: "\\2713"', 'column-rule: thin solid buttonborder', 'scrollbar-color: canvastext canvas', 'color: accentcolor', 'list-style: square', 'clip-path: circle()', 'mask-image: linear-gradient(to top, transparent, currentcolor)',
+  'text-emphasis: dot', 'zoom: 2', 'aspect-ratio: 2 / 1'])
   test(`a literal in kit.css fails: ${decl}`, () => assert.ok(inCss(decl).length > 0));
-for (const decl of ['color: inherit', 'padding: 0', 'border: none', 'inline-size: 100%', 'margin: 0 auto', 'content: "x"', 'flex: 1', 'grid-template-columns: minmax(0, 1fr)', 'margin: calc((100% - var(--k-hit)) / 2)', 'padding: var(--k-card-pad)'])
+for (const decl of ['color: inherit', 'padding: 0', 'border: none', 'inline-size: 100%', 'margin: 0 auto', 'content: none', 'list-style: none', 'flex: 1', 'grid-template-columns: minmax(0, 1fr)', 'margin: calc((100% - var(--k-hit)) / 2)', 'padding: var(--k-card-pad)'])
   test(`structure in kit.css passes: ${decl}`, () => assert.deepEqual(inCss(decl), []));
 
 test('the one allowed literal holds for its own rule only', () => assert.ok(inCss('font-size: max(16px, var(--k-control-size))').length));
@@ -39,7 +42,9 @@ for (const line of ["const c = '#ff0000';", 'const c = "red";', "const w = '12px
   "el.setAttribute('style', x);", 'el.animate(x);', 'el.appendChild(x);', 'el.innerHTML = x;', "el.textContent = 'x';", 'el.remove();',
   // from the review of step G6
   "const f = 'Arial';", 'const w = `${n}px`;', 'const { style } = el;', 'el.attributeStyleMap.set(a, b);', "set(el, 'style', x);", 'el.append (x);', "el['append'](x);",
-  'el.textContent += x;', 'el.setHTMLUnsafe(x);', 'a.moveBefore(b, c);'])
+  'el.textContent += x;', 'el.setHTMLUnsafe(x);', 'a.moveBefore(b, c);',
+  // from the last read of step G6
+  'out.value = text;', "a.text = 'x';", 'x.outerText = y;', 'new Text(x);', 'new Option(x);', 't.insertRow();', 'range.deleteContents();', 'x.normalize();', "x.attachShadow({ mode: 'open' });", 'document.write(x);', "x['textContent'] = y;"])
   test(`a look or a node made in kit.js fails: ${line}`, () => assert.ok(inJs(line).length > 0));
 
 test('a missing name in the base file fails', () => assert.match(checkBase(swap(base, '--k-hit: 44px;', '')).join(), /--k-hit is missing/));
@@ -61,6 +66,15 @@ for (const [n, v] of [['--ks-bg', G], ['--ks-surface', `${G}, #fff`], ['--ks-acc
   test(`the right kind passes: ${n}: ${v}`, () => assert.equal(kind(n, v), ''));
 for (const [n, v] of [['--k-gap', 'banana'], ['--k-card-pad', '1px solid'], ['--k-control-size', '0'], ['--k-disabled-opacity', '1.5'], ['--k-slider-columns', 'wide'], ['--k-chip-on-fg', G], ['--k-focus-ring', '1px']])
   test(`the wrong kind of a component name fails: ${n}: ${v}`, () => assert.match(kind(n, v, rdr), new RegExp(`${n}: .* not of the kind`)));
+test('@import in kit.css fails', () => assert.match(checkKitCss(`@import url(x.css);\n${css}`).join(), /@import/));
+test('a name that reads itself fails, alone and in a circle', () => {
+  assert.match(kind('--ks-fg', 'var(--ks-fg)'), /--ks-fg: reads itself in a circle/);
+  assert.match(checkTokens(plain.replace(/--ks-fg: [^;]+;/, '--ks-fg: var(--ks-muted);').replace(/--ks-muted: [^;]+;/, '--ks-muted: var(--ks-fg);'), 'x').join(), /reads itself in a circle/);
+});
+for (const [n, v] of [['--k-focus-ring', 'none'], ['--k-focus-ring', '0'], ['--k-focus-ring', '0px solid red'], ['--ks-border', '-1px'], ['--k-hit', '-44px'], ['--k-button-pad', '-10px'], ['--k-button-pad', '4px -10px'], ['--k-gap', '-1px'], ['--k-card-border', '-1px solid red'], ['--ks-font', '""']])
+  test(`the wrong kind fails: ${n}: ${v}`, () =>
+    assert.match(n.startsWith('--ks-') ? kind(n, v) : checkTokens(`${plain}\n@layer kit.tokens { :root, .k-accent { ${n}: ${v}; } }`, 'x').join(), new RegExp(`${n}: .* not of the kind`)));
+test('an offset may be under 0, and calc may subtract', () => assert.deepEqual(checkTokens(`${plain}\n@layer kit.tokens { :root, .k-accent { --k-focus-offset: -8px; --k-gap: calc(10px - 2px); --k-hit: calc(-1 * -44px); } }`, 'x'), []));
 test('a wrong value in the dark block only fails', () => assert.match(checkTokens(plain.replaceAll('--ks-accent: #8ab0ff;', '--ks-accent: linear-gradient(red, blue);'), 'x').join(), /--ks-accent/));
 
 test('a copy that differs by one byte fails, and the command exits 1', () => {

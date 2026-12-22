@@ -44,13 +44,13 @@ const refs = v => [...v.matchAll(/var\(\s*(--[\w-]+)/g)].map(m => m[1]);
 
 // ---- literals
 const COLOURS = new Set(('aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen').split(' '));
-const SYSTEM = /\b(?:Highlight|HighlightText|Canvas|CanvasText|ButtonText|ButtonFace|ButtonBorder|LinkText|GrayText|Field|FieldText|Mark|MarkText)\b/;
+const SYSTEM = /(?<![\w-])(?:Highlight|HighlightText|Canvas|CanvasText|ButtonText|ButtonFace|ButtonBorder|LinkText|GrayText|Field|FieldText|Mark|MarkText|AccentColor|AccentColorText|ActiveText|VisitedText|SelectedItem|SelectedItemText)(?![\w-])/i;
 const HEX = /#[0-9a-f]{3,8}\b/i;
 const COLOUR_FN = /\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark)\(/i;
 const LENGTH = /(?<![\w#-])[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?(?:px|r?em|r?ex|r?ch|r?cap|r?ic|r?lh|[sld]?v(?:w|h|i|b|min|max)|cq(?:w|h|i|b|min|max)|cm|mm|q|in|pt|pc)\b/i;
 const TIME = /(?<![\w#-])(?:\d+\.?\d*|\.\d+)m?s\b/i;
 // what a person can see: the value is a token, or one of the words that mean "nothing of its own"
-const LOOK = /^(?:font(?:-.+)?|line-height|letter-spacing|word-spacing|text-transform|text-shadow|text-decoration(?:-.+)?|-webkit-text-.+|box-shadow|filter|backdrop-filter|mix-blend-mode|color|caret-color|accent-color|fill|stroke|background(?:-.+)?|border(?:-.+)?|outline(?:-.+)?|padding(?:-.+)?|gap|row-gap|column-gap|opacity|scale|rotate|transform|transition(?:-.+)?|animation(?:-.+)?)$/;
+const LOOK = /^(?:font(?:-.+)?|line-height|letter-spacing|word-spacing|text-transform|text-shadow|text-decoration(?:-.+)?|-webkit-text-.+|box-shadow|filter|backdrop-filter|mix-blend-mode|color|caret-color|accent-color|fill|stroke|background(?:-.+)?|border(?:-.+)?|outline(?:-.+)?|padding(?:-.+)?|gap|row-gap|column-gap|opacity|scale|rotate|transform|content|column-rule(?:-.+)?|scrollbar-color|list-style(?:-.+)?|clip-path|(?:-webkit-)?mask(?:-.+)?|text-emphasis(?:-.+)?|zoom|quotes|aspect-ratio|transition(?:-.+)?|animation(?:-.+)?)$/;
 const NOTHING = /^(?:inherit|none|0|transparent|currentcolor)$/i;
 // the only words that may stand beside a token in such a value
 const BESIDE = new Set('calc max min linear-gradient to left right allow-discrete scale translate overlay display opacity'.split(' '));
@@ -70,6 +70,7 @@ function literalsIn(value) {
 export function checkKitCss(css, file = 'kit.css') {
   const out = [], used = new Set(), decls = declarations(css), privates = new Set(['--_at']);
   for (const d of decls) if (d.prop.startsWith('--_')) privates.add(d.prop);
+  if (/@import\b/i.test(css.replace(/\/\*[\s\S]*?\*\//g, ''))) out.push(`${file}: @import brings in CSS that this check does not read`);
   for (const d of decls) {
     const say = m => out.push(`${file}:${d.line} ${selectorOf(d)} { ${d.prop}: ${d.value} }: ${m}`);
     if (d.broken) { say('not a declaration'); continue; }
@@ -82,7 +83,7 @@ export function checkKitCss(css, file = 'kit.css') {
     if (allowed) continue;
     const found = literalsIn(d.value), forced = d.stack.some(s => /forced-colors:\s*active/.test(s));
     for (const l of found) say(`${l} is a literal; use a token`);
-    if (SYSTEM.test(d.value)) { if (!forced) say('a system colour outside forced-colors'); continue; }
+    if (SYSTEM.test(d.value.replace(/(["'])(?:\\.|(?!\1).)*\1/g, ''))) { if (!forced) say('a system colour outside forced-colors'); continue; }
     if (/var\(\s*--k-[\w-]+\s*,/.test(d.value)) say('a token with a fallback; base.css gives every token a value');
     const rest = d.value.replace(/(["'])(?:\\.|(?!\1).)*\1/g, '').replace(/--[\w-]+/g, '');
     if (!found.length) for (const n of rest.match(/(?<![\w-])[-+]?(?:\d+\.?\d*|\.\d+)(?:%|[a-z]+)?/gi) ?? []) if (!STRUCTURE.has(n) && n !== '1fr') say(`the number ${n} is a literal; use a token`);
@@ -95,10 +96,10 @@ export function checkKitCss(css, file = 'kit.css') {
   return out;
 }
 
-const NODES = 'append appendChild prepend before after insertBefore insertAdjacentElement insertAdjacentHTML insertAdjacentText replaceWith replaceChild replaceChildren removeChild remove moveBefore createElement createElementNS createTextNode createDocumentFragment cloneNode importNode splitText'.split(' ').join('|');
+const NODES = 'append appendChild prepend before after insertBefore insertAdjacentElement insertAdjacentHTML insertAdjacentText replaceWith replaceChild replaceChildren removeChild remove moveBefore createElement createElementNS createTextNode createDocumentFragment cloneNode importNode splitText insertRow insertCell deleteRow deleteCell insertNode deleteContents extractContents surroundContents normalize attachShadow write writeln execCommand'.split(' ').join('|');
 const JS_NO = [
   [/\bstyle\b(?!\.setProperty\(\s*['"]--_at['"])|\b(?:cssText|attributeStyleMap|adoptedStyleSheets|CSSStyleSheet|insertRule)\b|\.\s*animate\s*\(/, 'the script writes a style'],
-  [new RegExp(`\\.\\s*(?:${NODES})\\b|(['"\`])(?:${NODES})\\1|\\b(?:innerHTML|outerHTML|setHTML|setHTMLUnsafe|DOMParser)\\b|\\b(?:textContent|innerText|nodeValue)\\s*[-+*/|&?]*=(?!=)`), 'the script makes, moves or removes a node'],
+  [new RegExp(`\\.\\s*(?:${NODES})\\b|(['"\`])(?:${NODES})\\1|\\b(?:innerHTML|outerHTML|setHTML|setHTMLUnsafe|DOMParser)\\b|\\b(?:textContent|innerText|outerText|nodeValue)\\b['"\`\\]]*\\s*[-+*/|&?]*=(?!=)|\\.\\s*(?:value|text|defaultValue)\\s*[-+*/|&?]*=(?![=>])|\\bnew\\s+(?:Text|Option|Image|Audio|Comment|Range|DocumentFragment)\\b`), 'the script makes, moves or removes a node'],
   [/\}(?:px|r?em|%|[sd]?v[wh]|m?s|deg)\b/, 'a unit after a number is a literal'],
   [/(['"`])\s*(?:arial|helvetica(?: neue)?|georgia|times(?: new roman)?|verdana|courier(?: new)?|inter|roboto|anton|newsreader|space mono|serif|sans-serif|monospace|system-ui)\b[^'"`]*\1/i, 'a font is a literal; use a token'],
 ];
@@ -148,21 +149,26 @@ function shape(value) {
     return x;
   });
 }
+// a length under 0 outside a function: the browser drops the whole declaration
+const under0 = v => { for (let old = ''; old !== v;) { old = v; v = v.replace(/\([^()]*\)/g, ''); } return /(?:^|\s)-[\d.]/.test(v); };
 const LEN = p => 'LZP'.includes(p) && p.length === 1;
 const layers = ps => ps.join(' ').split(' , ').map(l => l.split(' '));
 const sorted = (ps, want) => ps.length <= want.length && ps.every(p => want.includes(p)) && new Set(ps).size === ps.length;
+const line = (ps, v) => ps.some(p => LINE.test(p)) && sorted(ps.map(p => LINE.test(p) ? 'line' : p === 'Z' ? 'L' : p), ['L', 'line', 'C']) && !under0(v);
 const KIND = {
   colour: ps => ps.join() === 'C',
   ground: ps => ps.join() === 'none' || layers(ps).every((l, i, a) => l.some(p => p === 'C' || p === 'G') && (i === a.length - 1 || !l.includes('C'))
     && l.filter(p => p === 'C').length < 2 && l.every(p => /^[CG/]$/.test(p) || LEN(p) || /^(?:center|top|bottom|left|right|cover|contain|(?:no-)?repeat|fixed)$/.test(p))),
-  size: ps => ps.join() === 'L',
-  length: ps => ps.length === 1 && LEN(ps[0]),
-  lengths: ps => ps.length <= 4 && ps.every(LEN),
-  limit: ps => ps.length === 1 && (LEN(ps[0]) || ps[0] === 'none'),
-  border: ps => /^(?:none|Z)$/.test(ps.join()) || (ps.some(p => LINE.test(p)) && sorted(ps.map(p => LINE.test(p) ? 'line' : p === 'Z' ? 'L' : p), ['L', 'line', 'C'])),
+  size: (ps, v) => ps.join() === 'L' && !under0(v),
+  length: (ps, v) => ps.length === 1 && LEN(ps[0]) && !under0(v),
+  offset: ps => ps.length === 1 && LEN(ps[0]),
+  lengths: (ps, v) => ps.length <= 4 && ps.every(LEN) && !under0(v),
+  limit: (ps, v) => ps.length === 1 && !under0(v) && (LEN(ps[0]) || ps[0] === 'none'),
+  border: (ps, v) => /^(?:none|Z)$/.test(ps.join()) || line(ps, v),
+  ring: (ps, v) => line(ps, v) && ps.includes('L') && !/(?:^|\s)0(?:\.0+)?[a-z]/.test(v),
   shadow: ps => ps.join() === 'none' || layers(ps).every(l => { const n = l.filter(p => p === 'L' || p === 'Z').length, o = l.filter(p => p !== 'L' && p !== 'Z');
     return n >= 2 && n <= 4 && sorted(o, ['C', 'inset']); }),
-  font: ps => layers(ps).every(l => l.length && l.every(p => p === 'S' || /^[a-z_-][\w-]*$/.test(p)) && !l.includes('none')),
+  font: (ps, v) => !/(["'])\s*\1/.test(v) && layers(ps).every(l => l.length && l.every(p => p === 'S' || /^[a-z_-][\w-]*$/.test(p)) && !l.includes('none')),
   weight: (ps, v) => /^(?:normal|bold)$/.test(v) || (ps.join() === 'N' && +v >= 1 && +v <= 1000),
   case: (ps, v) => /^(?:none|uppercase|lowercase|capitalize)$/.test(v),
   track: (ps, v) => v === 'normal' || (ps.length === 1 && /^[LZ]$/.test(ps[0])),
@@ -172,9 +178,9 @@ const KIND = {
   columns: ps => ps.every(p => /^(?:[LPFM]|auto|min-content|max-content)$/.test(p)),
   content: ps => /^(?:none|[SG]+(?:,\/,S)?)$/.test(ps.join().replace(/(?<=[SG]),(?=[SG])/g, '')),
 };
-// every var() of a value put in its place; null when a name has no value
+// every var() of a value put in its place; null when a name has no value, undefined when it reads itself
 function resolve(value, env, depth = 0) {
-  if (depth > 20) return null;
+  if (depth > 100) return undefined;
   const at = value.search(/var\(/);
   if (at < 0) return value;
   let i = at + 4, level = 1;
@@ -194,6 +200,7 @@ function checkKinds(decls, file) {
     const fails = list => list.filter(n => {
       if (env[n] === undefined) return false;
       const value = resolve(env[n], env);
+      if (value === undefined) { out.add(`${file}: ${n}: reads itself in a circle, so it has no value`); return true; }
       if (value === null) return false; // a missing name has its own message
       if (KIND[kinds[n]](shape(value), value.trim().toLowerCase())) return false;
       const d = own.get(n), kind = `${kinds[n]}: ${contract.kinds[kinds[n]]}`;

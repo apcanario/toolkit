@@ -5,7 +5,7 @@ One shared set of components with structure and behaviour and no look. A compone
 ## Adopt one component
 
 1. Copy `kit.css`, `kit.js` and `tokens/base.css` of one toolkit tag into the app, for example into `kit/`.
-2. Write the app's token file: the 14 `--ks-` values, then only those of the 93 `--k-` names that differ. Start from `tokens/plain.css`.
+2. Write the app's token file: the 14 `--ks-` values, then only those of the 93 `--k-` names that differ. Start from `tokens/plain.css`. For rdr, ram and esc copy `tokens/<app>.css` as it is.
    ```html
    <link rel="stylesheet" href="kit/kit.css"><link rel="stylesheet" href="kit/base.css"><link rel="stylesheet" href="kit/tokens.css">
    <script type="module" src="kit/kit.js"></script>
@@ -14,9 +14,9 @@ One shared set of components with structure and behaviour and no look. A compone
    ```css
    @layer kit.reset { * { margin: 0; padding: 0 } button { border: 0 } }
    ```
-   A bare rule such as `button { color: … }` beats the kit too: limit it to the app's own classes.
+   A bare rule such as `button { color: … }` beats the kit too: limit it to the app's own classes. Or move that rule into `@layer kit.reset` too: it still styles the old elements and loses to the kit on a `k-` element.
    The kit never paints the page. The app does: `body { background: var(--ks-bg); color: var(--ks-fg); font-family: var(--ks-font-text) }`.
-4. Write the markup; take it from `gallery/parts/`. The kit adds roles, keys and state.
+4. Write the markup; take it from `gallery/parts/`. `{p}` and `{accent}` in a part are filled by `build.py`; the filled markup is in `tests/fixtures/`. The kit adds roles, keys and state.
    ```html
    <div class="k-choice" aria-label="Pace">
      <button class="k-chip" type="button" value="slow" aria-checked="true">Slow</button>
@@ -37,20 +37,21 @@ The app's own CSS outside the layers always wins, with no `!important`. An app t
 |---|---|---|---|
 | Button | `.k-button`, `.k-primary` | class only | |
 | Card | `.k-card` on a div, link or button | class only; `aria-pressed="true"` is the selected look | |
-| Sheet | `dialog.k-sheet`; `data-k-open="<id>"` on the opener, `data-k-close` inside | name from its heading, focus kept inside, scrim tap | |
+| Sheet | `dialog.k-sheet`; `data-k-open="<id>"` on the opener, `data-k-close` inside | name from its heading, focus kept inside, scrim tap; an app refuses a close in `cancel` | |
 | Choice | `.k-choice` > `.k-chip`; `.k-seg` for segmented; `data-k-many` for many | radio group or pressed buttons, arrow keys | `value`, `on`, `item` |
-| Tab bar | `.k-tabs` > `.k-tab` with `aria-controls` | tab roles, arrow keys, shows the panel | `value`, `on`, `item` |
+| Tab bar | `.k-tabs` > `.k-tab` with `aria-controls` | tab roles, arrow keys, shows the panel. Buttons only: a bar of links between pages gets tab roles and loses its tab stops; keep such a bar as the app's own nav. One tab is always selected and the other panels are hidden; an app that shows two panels at once leaves `aria-controls` off and shows its panels itself | `value`, `on`, `item` |
 | List row | `.k-row` on an li, link or button | class only | |
 | Disclosure | `details.k-more` > `summary`, `.k-more-body` | class only | |
 | Pager | `.k-pager` with `data-k-at`, `data-k-count`; buttons `.k-button` with `data-k-step`; `output` | end states | `at` |
 | Slider | `.k-slider` > `label`, `input type="range"`, `output` | fill, words for a screen reader | use `input` |
 | Text field | `.k-field` on an input or textarea | class only | |
 
-- `data-k-text="{at} of {count}"` or `"{value} %"` lets the kit write the output. The output must hold some text from the start: the kit changes its characters and makes no node. Without it the app writes the words.
+- `data-k-text="{at} of {count}"` or `"{value} %"` lets the kit write the output. The output must hold some text from the start: the kit changes its characters and makes no node. The output holds plain text only. Without it the app writes the words.
 - `{count}` needs `data-k-count`. A pager without it has no last page, and leaves a text that asks for `{count}` to the app.
-- The value of a range set in code sends no event: call `sync(element)` from `kit.js`. The kit sees a new `min` or `max` and a form reset by itself.
-- An app may draw its items again inside its `k-change` listener: what it drew is then the state, and the kit gives the focus back to the item with the same value.
-- `stopPropagation()` on a click or a key before it reaches the document stops the kit there. A `k-` class added later to an element that is already in the page is not seen: call `sync(element)`. Load `kit.js` once: two copies act twice.
+- The value of a range set in code sends no event: call `sync(group)` from `kit.js`, with the component and not a part of it. The kit sees a new `min` or `max` and a form reset by itself.
+- The kit shows and hides a tab panel with the `hidden` attribute, and an app may hide any component with it. An app rule that sets `display` on that element beats `hidden`. Put this line in the app's CSS, outside the layers: `[hidden] { display: none !important }`.
+- An app may draw again inside its `k-change` listener: what it drew is then the state. The kit gives the focus back to the item with the same value when the group element stays, or when the new group or pager has the same `id` as the old one. Give each group that the app draws again an `id`. A redraw after the listener (a timer, a frame) is not seen: the app sets the focus.
+- `stopPropagation()` on a click or a key before it reaches the document stops the kit there. A `k-` class added later to an element that is already in the page is not seen: call `sync(group)`. Load `kit.js` once: two copies act twice.
 - One element with its own colour: class `k-accent` and `style="--k-accent: …"`. All names are worked out again from it there.
 
 ## Tokens

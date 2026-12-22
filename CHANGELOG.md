@@ -4,8 +4,8 @@
 - `ui/kit.css`, `ui/kit.js`: ten components on native HTML with no look of their own: button, card, sheet, choice, tab bar, list row, disclosure, pager, slider, text field. No dependency, no build step. The kit adds roles, keys and state; it makes, moves and removes no node.
 - `ui/contract.json`: 93 `--k-` token names, each with its kind, 14 semantic `--ks-` names, and `--k-accent` for one element. `ui/tokens/base.css` fills the 93 from the 14.
 - Token files `rdr`, `ram` and `esc` from the CSS of the apps, a source line for each value, `@gap` lines for what tokens cannot reach; `plain`, an example with 14 values, light and dark.
-- `ui/check.mjs`: fails on a missing or extra name, on a value of the wrong kind, on a literal in the kit, and on a copy that differs (`--copy`). `ui/check.test.mjs`: 130 tests.
-- `ui/gallery/` (made by `build.py`): one page for each system and `compare.html`. 64 Playwright tests, 21 of them from the review of this step, of keys, roles and states on a fixture page per component; the rule pack runs on every gallery page. CI runs all of them.
+- `ui/check.mjs`: fails on a missing or extra name, on a value of the wrong kind, on a literal in the kit, and on a copy that differs (`--copy`). `ui/check.test.mjs`: 165 tests.
+- `ui/gallery/` (made by `build.py`): one page for each system and `compare.html`. 73 Playwright tests, 30 of them from the two reviews of this step, of keys, roles and states on a fixture page per component; the rule pack runs on every gallery page. CI runs all of them.
 - Finding: the look of esc has text under the WCAG AA contrast; axe does not measure text on a gradient, so the rule pack does not fail on it.
 
 ## 2026-12-22 — v0.13.0 (Step P5, fixes from the board review)

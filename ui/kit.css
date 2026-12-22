@@ -151,5 +151,5 @@
   }
 
   /* last: a display rule above would beat the browser's own rule for hidden */
-  :is([class^="k-"], [class*=" k-"])[hidden] { display: none; }
+  :is([class^="k-"], [class*=" k-"], .k-more > summary)[hidden] { display: none; }
 }
