@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-22 — v0.17.0 (Step E1 gaps, forms that passed the fact gate)
+- `narrative/extract.py` reads more forms. Numbers: `41k`, `2.5M`, `41 thousand`, `4173x`, `x4173`, each number of `1/4173` and `3-5 days`, `41st`, and words (`forty-one thousand`, `a dozen`, `ten weeks`). Quotes: single marks, guillemets, low marks, four or more words in italics, a quote around a code word. Names in inline code that holds words. Days: `May 3`, `3rd of May`.
+- `narrative/factgate.py`: a quote over several lines of a paragraph; each line of a blockquote with no marks; `3 May` needs that day in a year that the text names. `case.toml` is read with `tomllib`: inline tables, arrays over lines, `'''` strings and quoted keys are checked, with their line.
+- Changed: a TOML file that is not valid is an error (exit 2, `ValueError` from `check_texts`); before, the lines that no pattern matched were passed over. `41 million` no longer passes on `41`. `$41k` and `$41,000` are the same number.
+- `narrative/ledger.py`: a ledger of an older version is read as it is, and its rows are not written again when their kind changes.
+- Measured with the notes of nine portfolio cases as the ledger, and the toolkit's own records: 412 findings before, 418 now (20 new, 14 gone).
+- 25 new tests. `narrative/README.md`, "The gate does not see": what still passes, each with a test.
+
 ## 2026-12-22 — v0.15.1 (Step P6, after the pilot in ram)
 - Found in `ram`: `guard` ended in `startup_failure` on each pull request, with no check. GitHub blocks `pull_request_target` in public repos by default since 2 December 2026.
 - `guard/ruleset.sh`: first a policy `allow-guard` for `guard.yml` only, then a test pull request that proves `guard` (closed again, branch deleted), and only then the ruleset. It stops with one plain line and sets no ruleset when `guard` is not green; it removes the policy when that stops another workflow. The dry run prints each call. Not run against GitHub.

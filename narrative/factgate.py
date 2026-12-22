@@ -18,11 +18,15 @@ Python 3 standard library only.
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import os
 import re
 import subprocess
 import sys
+import tomllib
+import unicodedata
+from collections import defaultdict, deque
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -34,9 +38,14 @@ TOML_META_KEYS = {
     "lead_figure", "people", "source",
 }
 
-TOML_KV_STR_RE = re.compile(r'^\s*([A-Za-z0-9_.-]+)\s*=\s*"((?:\\.|[^"\\])*)"\s*(?:#.*)?$')
-TOML_KV_LIT_RE = re.compile(r"^\s*([A-Za-z0-9_.-]+)\s*=\s*'([^']*)'\s*(?:#.*)?$")
-TOML_KV_BARE_RE = re.compile(r"^\s*([A-Za-z0-9_.-]+)\s*=\s*([^#\"'\[\]{}\s]+)\s*(?:#.*)?$")
+# One TOML value or key as written: multi-line strings first, then strings, then anything bare.
+TOML_STRING_RE = re.compile(
+    r'"""(?:\\.|[^\\])*?"{3,5}|\'\'\'.*?\'{3,5}|"(?:\\.|[^"\\\n])*"|\'[^\'\n]*\'', re.DOTALL
+)
+TOML_BARE_KEY_RE = re.compile(r"[A-Za-z0-9_-]+")
+TOML_BARE_VALUE_RE = re.compile(r"[^,\]}#\n]+")
+TOML_GAP_RE = re.compile(r"(?:\s|#[^\n]*)*")
+MD_BLOCK_START_RE = re.compile(r"^(?:#{1,6}\s|[-*+]\s|\d+[.)]\s|\|)")
 MD_IMAGE_RE = re.compile(r'^!\[([^\]]*)\]\([^)\s]+(?:\s+"([^"]*)")?\)\s*$')
 
 
@@ -50,6 +59,7 @@ class LedgerIndex:
     number_values: set[str]   # norm_value regardless of unit
     corpus_lower: str         # all ledger row texts concatenated, lowercased
     corpus_norm_quote: str    # normalized for quote substring matching
+    yearless_dates: frozenset[str] = frozenset()  # --MM-DD written without a year in a row
 
 
 @dataclass(frozen=True)
@@ -70,7 +80,9 @@ def load_ledger(path: Path) -> LedgerIndex:
     md_dates: set[str] = set()
     numbers: set[tuple[str, str]] = set()
     number_values: set[str] = set()
+    yearless: set[str] = set()
     texts: list[str] = []
+    quote_rows: list[str] = []
 
     with path.open("r", encoding="utf-8") as fh:
         for lineno, raw_line in enumerate(fh, start=1):
@@ -81,29 +93,35 @@ def load_ledger(path: Path) -> LedgerIndex:
                 row = json.loads(line)
             except json.JSONDecodeError as exc:
                 raise ValueError(f"{path}:{lineno}: invalid JSON: {exc}") from exc
-            text = str(row.get("text", ""))
+            # json.loads has read the \\uXXXX escapes; NFC makes "e" with an accent one character.
+            text = unicodedata.normalize("NFC", str(row.get("text", "")))
             if not text:
                 continue
-            texts.append(text)
+            # The quote rows of ledger.py repeat a part of the row before them: kept apart, so that a
+            # quote over two lines of the record is still one run of words.
+            (quote_rows if row.get("kind") == "quote" else texts).append(text)
             ext = extract.extract_all(text)
             for item in ext["url"]:
                 urls.add(item.norm)
             for item in ext["date"]:
                 if item.norm.startswith("--"):
                     md_dates.add(item.norm)
+                    yearless.add(item.norm)
                 elif len(item.norm) == 7:
                     ym_dates.add(item.norm)
                 else:
                     full_dates.add(item.norm)
                     ym_dates.add(item.norm[:7])
                     md_dates.add("--" + item.norm[5:])
-            for item in ext["number"]:
-                numbers.add((item.norm, item.unit))
-                number_values.add(item.norm)
+            keys = extract.number_keys(text, ext["number"])
+            numbers |= keys
+            number_values |= {norm for norm, _unit in keys}
 
-    joined = "\n".join(texts)
-    corpus_lower = joined.lower()
-    corpus_norm_quote = extract.normalize_quote(joined)
+    joined = "\n".join(texts + quote_rows)
+    corpus_lower = extract.normalize_marks(joined).lower()
+    corpus_norm_quote = extract.normalize_quote(
+        "\n".join(extract.BLOCKQUOTE_RE.sub("", t) for t in texts + quote_rows)
+    )
     return LedgerIndex(
         urls=urls,
         full_dates=full_dates,
@@ -113,6 +131,7 @@ def load_ledger(path: Path) -> LedgerIndex:
         number_values=number_values,
         corpus_lower=corpus_lower,
         corpus_norm_quote=corpus_norm_quote,
+        yearless_dates=frozenset(yearless),
     )
 
 
@@ -128,22 +147,22 @@ def load_allowlist(path: Path | None) -> Allowlist:
     if path is None or not path.exists():
         return Allowlist(exact, names, urls, dates, numbers, number_values, quotes)
 
-    for raw_line in path.read_text(encoding="utf-8").splitlines():
+    for raw_line in unicodedata.normalize("NFC", path.read_text(encoding="utf-8")).splitlines():
         line = raw_line.strip()
         if not line or line.startswith("#"):
             continue
         low = line.lower()
         exact.add(low)
-        names.add(low)
+        names.add(extract.normalize_marks(low))
         quotes.add(extract.normalize_quote(line))
         ext = extract.extract_all(line)
         for item in ext["url"]:
             urls.add(item.norm)
         for item in ext["date"]:
             dates.add(item.norm)
-        for item in ext["number"]:
-            numbers.add((item.norm, item.unit))
-            number_values.add(item.norm)
+        keys = extract.number_keys(line, ext["number"])
+        numbers |= keys
+        number_values |= {norm for norm, _unit in keys}
 
     return Allowlist(exact, names, urls, dates, numbers, number_values, quotes)
 
@@ -163,86 +182,128 @@ def resolve_allowlist_path(ledger_path: Path, explicit: str | None) -> Path | No
     return None
 
 
-def _unescape_toml_string(s: str) -> str:
-    return (
-        s.replace(r'\"', '"')
-        .replace(r"\n", " ")
-        .replace(r"\t", " ")
-        .replace(r"\\", "\\")
-    )
+def _toml_value_lines(literal: str, value: object, lineno: int) -> list[tuple[int, str]]:
+    """The checkable text of one TOML value, a line of a multi-line string on its own line number."""
+    if isinstance(value, bool):
+        return []
+    if isinstance(value, datetime.datetime):
+        return [(lineno, value.strftime("%Y-%m-%d %H:%M"))]
+    if isinstance(value, datetime.time):
+        return [(lineno, value.strftime("%H:%M"))]
+    if not isinstance(value, str):
+        return [(lineno, str(value))]
+    mark = literal[:3]
+    if mark not in ('"""', "'''"):
+        return [(lineno, value.replace("\n", " "))]
+    out = []
+    for offset, part in enumerate(literal[3:-3].split("\n")):
+        if mark == '"""':
+            if (len(part) - len(part.rstrip("\\"))) % 2:
+                part = part[:-1]  # a backslash at the line end joins two lines
+            part = tomllib.loads(f'v = """{part}"""')["v"]
+        out.append((lineno + offset, part.replace("\n", " ")))
+    return out
 
 
-def iter_checkable_lines(path: Path, content: str | None = None) -> list[tuple[int, str]]:
-    """Yield (1-indexed lineno, text_to_check) for markdown, plain text, or TOML."""
-    raw = content if content is not None else path.read_text(encoding="utf-8")
-    is_toml = path.suffix.lower() == ".toml"
-    out: list[tuple[int, str]] = []
+def _locate_toml(raw: str) -> list[tuple[tuple[str, ...], object, list[tuple[int, str]]]]:
+    """(key path, value, its lines) for every scalar of a TOML text that tomllib accepts, in file order.
+
+    tomllib gives values without lines. This walk only finds where each one is written.
+    """
+    found: list[tuple[tuple[str, ...], object, list[tuple[int, str]]]] = []
+
+    def gap(i: int) -> int:
+        return TOML_GAP_RE.match(raw, i).end()
+
+    def key(i: int) -> tuple[tuple[str, ...], int]:
+        parts: list[str] = []
+        while True:
+            i = gap(i)
+            m = TOML_STRING_RE.match(raw, i) or TOML_BARE_KEY_RE.match(raw, i)
+            text = m.group(0)
+            parts.append(tomllib.loads(f"v = {text}")["v"] if text[0] in "\"'" else text)
+            i = gap(m.end())
+            if raw[i] != ".":
+                return tuple(parts), i
+            i += 1
+
+    def value(i: int, path: tuple[str, ...]) -> int:
+        i = gap(i)
+        if raw[i] == "[":
+            i = gap(i + 1)
+            while raw[i] != "]":
+                i = gap(value(i, path))
+                i = gap(i + 1) if raw[i] == "," else i
+            return i + 1
+        if raw[i] == "{":
+            i = gap(i + 1)
+            while raw[i] != "}":
+                name, i = key(i)
+                i = gap(value(i + 1, path + name))
+                i = gap(i + 1) if raw[i] == "," else i
+            return i + 1
+        m = TOML_STRING_RE.match(raw, i) or TOML_BARE_VALUE_RE.match(raw, i)
+        literal = m.group(0).rstrip()
+        parsed = tomllib.loads(f"v = {literal}")["v"]
+        found.append((path, parsed, _toml_value_lines(literal, parsed, raw.count("\n", 0, i) + 1)))
+        return m.end()
+
+    table: tuple[str, ...] = ()
+    i = gap(0)
+    while i < len(raw):
+        if raw[i] == "[":
+            double = raw.startswith("[[", i)
+            table, i = key(i + 1 + double)
+            i = gap(i + 1 + double)
+        else:
+            name, i = key(i)
+            i = gap(value(i + 1, table + name))
+    return found
+
+
+def _toml_blocks(path: Path, raw: str) -> list[list[tuple[int, str]]]:
+    """One block of lines for each value of a TOML file whose own key is not in TOML_META_KEYS."""
+    raw = raw.removeprefix("\ufeff").replace("\r\n", "\n")
+    try:
+        data = tomllib.loads(raw)
+    except tomllib.TOMLDecodeError as exc:
+        raise ValueError(f"{path}: invalid TOML: {exc}") from exc
+
+    where: dict[tuple, deque] = defaultdict(deque)
+    for keys, value, lines in _locate_toml(raw):
+        where[keys, repr(value)].append(lines)
+
+    blocks: list[list[tuple[int, str]]] = []
+
+    def walk(value: object, keys: tuple[str, ...]) -> None:
+        if isinstance(value, dict):
+            for k, v in value.items():
+                walk(v, keys + (k,))
+        elif isinstance(value, list):
+            for v in value:
+                walk(v, keys)
+        else:
+            # A value that the file has and the walk did not find is still checked, on line 1.
+            places = where[keys, repr(value)]
+            lines = places.popleft() if places else _toml_value_lines("", value, 1)
+            if keys[-1] not in TOML_META_KEYS:
+                blocks.append([(n, t.strip()) for n, t in lines if t.strip()])
+
+    walk(data, ())
+    return sorted((b for b in blocks if b), key=lambda b: b[0][0])
+
+
+def _markdown_blocks(raw: str) -> list[list[tuple[int, str]]]:
+    """The checkable lines of a Markdown or plain text, one block for each paragraph, list item or table row."""
+    blocks: list[list[tuple[int, str]]] = [[]]
     in_diagram_fence = False
-    in_toml_multiline = False
-    toml_multiline_skip = False
-
     for lineno, line in enumerate(raw.splitlines(), start=1):
         stripped = line.strip()
-        if not stripped:
-            continue
-
-        if is_toml:
-            if in_toml_multiline:
-                if '"""' in stripped:
-                    before = stripped.split('"""', 1)[0]
-                    if before.strip() and not toml_multiline_skip:
-                        out.append((lineno, _unescape_toml_string(before)))
-                    in_toml_multiline = False
-                    toml_multiline_skip = False
-                elif not toml_multiline_skip:
-                    out.append((lineno, _unescape_toml_string(stripped)))
-                continue
-
-            if stripped.startswith("#") or stripped.startswith("["):
-                continue
-
-            m_ml = re.match(r'^\s*([A-Za-z0-9_.-]+)\s*=\s*"""(.*)$', line)
-            if m_ml:
-                key, rest = m_ml.group(1), m_ml.group(2)
-                skip = key in TOML_META_KEYS
-                if '"""' in rest:
-                    body = rest.split('"""', 1)[0]
-                    if body.strip() and not skip:
-                        out.append((lineno, _unescape_toml_string(body)))
-                else:
-                    in_toml_multiline = True
-                    toml_multiline_skip = skip
-                    if rest.strip() and not skip:
-                        out.append((lineno, _unescape_toml_string(rest)))
-                continue
-
-            m_str = TOML_KV_STR_RE.match(line)
-            if m_str:
-                key, val = m_str.group(1), m_str.group(2)
-                if key not in TOML_META_KEYS and val.strip():
-                    out.append((lineno, _unescape_toml_string(val)))
-                continue
-
-            m_lit = TOML_KV_LIT_RE.match(line)
-            if m_lit:
-                key, val = m_lit.group(1), m_lit.group(2)
-                if key not in TOML_META_KEYS and val.strip():
-                    out.append((lineno, val))
-                continue
-
-            m_bare = TOML_KV_BARE_RE.match(line)
-            if m_bare:
-                key, val = m_bare.group(1), m_bare.group(2)
-                if key not in TOML_META_KEYS and val.lower() not in ("true", "false"):
-                    out.append((lineno, val))
-                continue
-            continue
-
-        # Markdown / plain text
-        if stripped.startswith("```"):
+        if not stripped or stripped.startswith("```"):
+            blocks.append([])
             if stripped.startswith("```diagram"):
                 in_diagram_fence = True
-            elif in_diagram_fence:
+            elif stripped:
                 in_diagram_fence = False
             continue
         if in_diagram_fence:
@@ -251,16 +312,42 @@ def iter_checkable_lines(path: Path, content: str | None = None) -> list[tuple[i
         m_img = MD_IMAGE_RE.match(stripped)
         if m_img:
             parts = [p for p in (m_img.group(1), m_img.group(2)) if p and p.strip()]
-            if parts:
-                out.append((lineno, " | ".join(parts)))
+            blocks += [[(lineno, " | ".join(parts))] if parts else [], []]
             continue
 
-        out.append((lineno, stripped))
+        if MD_BLOCK_START_RE.match(stripped):
+            blocks.append([])
+        blocks[-1].append((lineno, stripped))
+    return [b for b in blocks if b]
 
-    return out
+
+def iter_checkable_blocks(path: Path, content: str | None = None) -> list[list[tuple[int, str]]]:
+    """Lists of (1-indexed lineno, text to check): lines that belong together, for markdown, text or TOML."""
+    raw = content if content is not None else path.read_text(encoding="utf-8")
+    raw = unicodedata.normalize("NFC", raw)
+    return _toml_blocks(path, raw) if path.suffix.lower() == ".toml" else _markdown_blocks(raw)
 
 
-def item_in_ledger(item: extract.ExtractedItem, ledger: LedgerIndex, allow: Allowlist) -> bool:
+def iter_checkable_lines(path: Path, content: str | None = None) -> list[tuple[int, str]]:
+    """Yield (1-indexed lineno, text_to_check) for markdown, plain text, or TOML."""
+    return [line for block in iter_checkable_blocks(path, content) for line in block]
+
+
+def years_in(text: str, dates: list[extract.ExtractedItem]) -> set[str]:
+    """The years that a line names, in a date or alone."""
+    return {d.norm[:4] for d in dates if not d.norm.startswith("--")} | set(extract.YEAR_RE.findall(text))
+
+
+def item_in_ledger(
+    item: extract.ExtractedItem,
+    ledger: LedgerIndex,
+    allow: Allowlist,
+    years: set[str] | None = None,
+) -> bool:
+    """True when the ledger or the allowlist backs the item.
+
+    `years` are the years that the text is about: "3 May" then needs 3 May of one of them.
+    """
     if item.kind == "url":
         if item.norm in ledger.urls or item.norm in allow.urls:
             return True
@@ -270,6 +357,8 @@ def item_in_ledger(item: extract.ExtractedItem, ledger: LedgerIndex, allow: Allo
         if item.norm in allow.dates or item.raw.lower() in allow.exact:
             return True
         if item.norm.startswith("--"):
+            if years and item.norm not in ledger.yearless_dates:
+                return any(year + item.norm[1:] in ledger.full_dates for year in years)
             return item.norm in ledger.md_dates
         if len(item.norm) == 7:
             return item.norm in ledger.ym_dates
@@ -292,10 +381,11 @@ def item_in_ledger(item: extract.ExtractedItem, ledger: LedgerIndex, allow: Allo
     if item.kind == "name":
         if item.norm in allow.names or item.raw.lower() in allow.exact:
             return True
-        if extract.word_boundary_contains(ledger.corpus_lower, item.norm):
+        norm = extract.normalize_marks(item.norm)
+        if norm in allow.names or extract.word_boundary_contains(ledger.corpus_lower, norm):
             return True
         # Also allow a multi-word name if every word is individually in allow.names.
-        parts = item.norm.split()
+        parts = norm.split()
         if len(parts) > 1 and all(p in allow.names for p in parts):
             return True
         return False
@@ -362,17 +452,29 @@ def check_texts(
     new_numbers: dict[tuple[str, str], str] = {}
     new_number_values: set[str] = set()
 
-    for tpath in text_paths:
-        lines = iter_checkable_lines(tpath)
-        for lineno, text in lines:
-            ext = extract.extract_all(text)
+    files = [(tpath, iter_checkable_blocks(tpath)) for tpath in text_paths]
+    extracted = [
+        (tpath, block, [extract.extract_all(text) for _lineno, text in block])
+        for tpath, blocks in files
+        for block in blocks
+    ]
+    file_years: dict[Path, set[str]] = defaultdict(set)
+    for tpath, block, exts in extracted:
+        for (_lineno, text), ext in zip(block, exts):
+            file_years[tpath] |= years_in(text, ext["date"])
+    all_years = set().union(*file_years.values()) if file_years else set()
+
+    for tpath, block, exts in extracted:
+        for index, item in extract.extract_wrapped_quotes([text for _lineno, text in block]):
+            exts[index]["quote"].append(item)
+        for (lineno, _text), ext in zip(block, exts):
             for item in ext["number"]:
                 new_numbers.setdefault((item.norm, item.unit), item.raw)
                 new_number_values.add(item.norm)
 
             for kind in ("url", "date", "quote", "number", "name"):
                 for item in ext[kind]:
-                    if not item_in_ledger(item, ledger, allow):
+                    if not item_in_ledger(item, ledger, allow, file_years[tpath] or all_years):
                         failures.append(f"{tpath}:{lineno}: {kind} not found: {item.raw}")
 
     # Collect numbers from previous text(s): explicit --previous or git HEAD if modified.
@@ -386,7 +488,10 @@ def check_texts(
         for tpath in text_paths:
             old_content = _git_head_content(tpath)
             if old_content is not None:
-                prev_lines = iter_checkable_lines(tpath, content=old_content)
+                try:
+                    prev_lines = iter_checkable_lines(tpath, content=old_content)
+                except ValueError:
+                    continue  # the committed file was not valid TOML: nothing to compare with
                 for key, raw in collect_numbers_from_lines(prev_lines).items():
                     prev_numbers.setdefault(key, raw)
 
@@ -459,7 +564,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"ERROR: {exc}", file=sys.stderr)
             return 2
 
-        failures, warnings = check_texts(ledger_path, text_paths, allow_path, prev_paths)
+        try:
+            failures, warnings = check_texts(ledger_path, text_paths, allow_path, prev_paths)
+        except ValueError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 2
         for w in warnings:
             print(w)
         if failures:

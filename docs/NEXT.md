@@ -22,6 +22,8 @@ Contrast repaired (`v0.11.0`, 2026-12-22, step C3 repair): `verify/` computes th
 
 Guard built (`v0.14.0`, 2026-12-22, step P6): `guard/`. Tried on a local copy of `ram`: `verify.sh` 41 to 48 s with tests, 0.1 s docs only; on `rdr` 1.7 s.
 
+Fact gate gaps closed (`v0.17.0`, 2026-12-22, step E1 gaps): `narrative/`. What it still does not see is in `narrative/README.md`. The portfolio takes it with new copies of `extract.py` and `factgate.py` and new pins.
+
 ## Open from P6
 - The pilot is in `ram` (its pull request 7). `gate` works: 89 s for code, 5 s for docs. `guard` needs the policy that `guard/ruleset.sh --apply ram` makes: Pedro's laptop, `guard/README.md` step 6.
 - Then a second pull request in `ram`: the new `full-nightly.yml` and `dependabot.yml`, `install.py` again.
