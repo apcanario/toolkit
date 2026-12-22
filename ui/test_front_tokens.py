@@ -39,7 +39,7 @@ class FrontTokens(unittest.TestCase):
 
     def test_a_hand_edit_is_found_in_each_file(self):
         for front in self.fronts:
-            for name, word in (("tokens.json", "is not what its sources give"), ("app.tokens.json", "is not the app's file")):
+            for name, word in (("tokens.json", "is not what its sources give"), ("app.tokens.json", "is not the app's file"), ("tokens.css", "is not what tokens.json gives")):
                 path = front / "design" / name
                 kept = path.read_text("utf-8")
                 path.write_text(kept.replace("0", "1", 1), "utf-8")
@@ -48,8 +48,8 @@ class FrontTokens(unittest.TestCase):
 
     def test_a_change_in_the_app_is_named_and_taken(self):
         for front in self.fronts:
-            said, done = io.StringIO(), mock.Mock(stdout="abc1234\n")
-            with contextlib.redirect_stdout(said), mock.patch.object(front_tokens.subprocess, "run", return_value=done):
+            said = io.StringIO()
+            with contextlib.redirect_stdout(said), mock.patch.object(front_tokens, "commit_of", return_value="abc1234"):
                 self.assertEqual(front_tokens.against(front, self.clone(front, "same"), take=False), 0)
                 clone = self.clone(front, "new", CHANGE[front.name])
                 self.assertEqual(front_tokens.against(front, clone, take=False), 1)

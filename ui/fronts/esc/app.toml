@@ -2,6 +2,7 @@ name = "esc"
 line = "A generative handpan that plays slow music for a break."
 live = "https://apcanario.github.io/esc/"
 source = "https://github.com/apcanario/esc"
+case = "esc"
 
 # Drawn for the gallery: the app does not have it. The page marks each cell.
 [new]

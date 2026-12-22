@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """The token file of a front end, made from the token file of its app. Nobody writes it by hand.
 
-    python3 ui/gallery/front_tokens.py                       writes ui/fronts/*/design/tokens.json
+    python3 ui/gallery/front_tokens.py                       writes ui/fronts/*/design/tokens.json and tokens.css
     python3 ui/gallery/front_tokens.py --check               exit 1 when one is not what its sources give (board_build.py asks this too)
     python3 ui/gallery/front_tokens.py --app esc <clone>     compares with the app as it is now: says each name that differs, exit 1
     python3 ui/gallery/front_tokens.py --app esc <clone> --take    takes the app's file, its commit and its hash, and writes
+
+`tokens.css` is `tokens.json` printed by tokens/build.mjs: a site takes it with no Node.
 
 Two sources in design/: `app.tokens.json` is the app's own file, byte for byte. `gallery.json` says where it comes from
 (`source`) and holds only what the gallery needs beside it: `mode` (what the app's base set is), `add` (a name that the app writes as a literal, or does not have), `change` (a name with another
@@ -12,7 +14,6 @@ value here), `other` (the mode that the app does not have). `add` and `change` s
 Of the app only the set of :root is taken: a set of one of its elements holds sizes of a screen, not of a tile.
 An app with no token file: `source.file` is its CSS, and `app.tokens.json` is what tokens/extract.py makes of it. A value that
 the CSS writes as a literal is in `add`, its reason begins with the file, and --app says when it is no longer there.
-A look that has a design/tokens.css (the same tokens as CSS, for a reader) gets it written and checked too.
 """
 import argparse
 import hashlib
@@ -24,7 +25,6 @@ import tempfile
 from pathlib import Path
 
 FRONTS = Path(__file__).resolve().parent.parent / "fronts"
-TOKENS = FRONTS.parent.parent / "tokens"
 NS = "com.apcanario.toolkit"
 
 
@@ -84,16 +84,21 @@ def made(front: Path) -> str:
     return json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
 
 
-def as_css(front: Path) -> str:
+def printed(front: Path) -> str:
+    """tokens.json as custom properties."""
     with tempfile.TemporaryDirectory() as tmp:
-        subprocess.run(["node", TOKENS / "build.mjs", front / "design" / "tokens.json", Path(tmp) / "t.css"], check=True, stdout=subprocess.DEVNULL)
-        return (Path(tmp) / "t.css").read_text("utf-8")
+        out = Path(tmp) / "tokens.css"
+        subprocess.run(["node", FRONTS.parent.parent / "tokens" / "build.mjs", front / "design" / "tokens.json", out], check=True, stdout=subprocess.DEVNULL)
+        return out.read_text("utf-8")
 
 
 def write(front: Path) -> None:
     (front / "design" / "tokens.json").write_text(made(front), "utf-8")
-    if (css := front / "design" / "tokens.css").exists():
-        css.write_text(as_css(front), "utf-8")
+    (front / "design" / "tokens.css").write_text(printed(front), "utf-8")
+
+
+def commit_of(clone: Path) -> str:
+    return subprocess.run(["git", "-C", clone, "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
 
 
 def of_app(clone: Path, file: str) -> bytes:
@@ -101,7 +106,7 @@ def of_app(clone: Path, file: str) -> bytes:
     if not file.endswith(".css"):
         return (clone / file).read_bytes()
     with tempfile.TemporaryDirectory() as tmp:
-        subprocess.run([sys.executable, TOKENS / "extract.py", clone / file, "--out", tmp], check=True, stdout=subprocess.DEVNULL)
+        subprocess.run([sys.executable, FRONTS.parent.parent / "tokens" / "extract.py", clone / file, "--out", tmp], check=True, stdout=subprocess.DEVNULL)
         return (Path(tmp) / "tokens.json").read_bytes()
 
 
@@ -124,7 +129,7 @@ def stale(front: Path) -> str:
     if not out.exists() or out.read_text("utf-8") != made(front):
         return "tokens.json is not what its sources give: run python3 ui/gallery/front_tokens.py"
     css = design / "tokens.css"
-    return "tokens.css is not what tokens.json gives: run python3 ui/gallery/front_tokens.py" if css.exists() and css.read_text("utf-8") != as_css(front) else ""
+    return "" if css.exists() and css.read_text("utf-8") == printed(front) else "tokens.css is not what tokens.json gives: run python3 ui/gallery/front_tokens.py"
 
 
 def flat(doc: dict) -> dict:
@@ -147,7 +152,7 @@ def against(front: Path, clone: Path, take: bool) -> int:
         print(f"{front.name}: the app has another token file. --take takes it")
         return 1
     mine.write_bytes(theirs)
-    commit = subprocess.run(["git", "-C", clone, "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+    commit = commit_of(clone)
     source["source"].update(commit=commit, sha256=hashlib.sha256(mine.read_bytes()).hexdigest())
     (front / "design" / "gallery.json").write_text(json.dumps(source, ensure_ascii=False, indent=2) + "\n", "utf-8")
     write(front)

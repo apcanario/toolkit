@@ -2,6 +2,7 @@ name = "ram"
 line = "A planner for one day with four slots and no more."
 live = "https://apcanario.github.io/ram/"
 source = "https://github.com/apcanario/ram"
+case = "ram"
 
 [new]
 modes = ["dark"]

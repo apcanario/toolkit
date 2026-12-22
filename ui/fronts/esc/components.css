@@ -100,7 +100,7 @@ svg { display: block; pointer-events: none; }
 .switch[aria-checked="true"] .rail::after { transform: translateX(30px); }
 .switch:active:not(:disabled) .rail::after { scale: 1.15; transition-duration: var(--time-press); }
 .switch:disabled { opacity: var(--disabled-opacity); cursor: default; }
-@media (hover: hover) { .switch:hover:not(:disabled) .rail { border-color: var(--fg); } .seg button:hover:not(:disabled, [aria-selected="true"]) { background: var(--line-sunk); } .field:hover:not(:disabled) { border-color: var(--fg); } }
+@media (hover: hover) { .switch:hover:not(:disabled) .rail { border-color: var(--fg); } .seg button:hover:not(:disabled, [aria-selected="true"]) { background: var(--line-sunk); } .field:hover:not(:disabled, [aria-invalid="true"]) { border-color: var(--fg); } }
 
 /* ---- Slider: a sunk track, a light fill, a pearl. Held: the pearl grows and the fill glows. Behind it the water is as high as the level ---- */
 .slider { align-self: stretch; flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 2px 4px 0; }
