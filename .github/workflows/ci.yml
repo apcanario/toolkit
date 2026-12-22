@@ -4,8 +4,9 @@ on:
   push:
   pull_request:
 
+# Three jobs at the same time, each under 5 minutes. `check` is the one name that a ruleset asks for: it is green when the three are.
 jobs:
-  check:
+  units:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -23,50 +24,10 @@ jobs:
           npm pack --dry-run
           pip install --no-deps .
 
-      - name: Verify rule pack (dist up to date, then the planted-fault tests)
+      - name: Install the packages and Chromium
         run: |
-          set -euo pipefail
           npm ci
           npx playwright install --with-deps chromium
-          node verify/build.mjs
-          git diff --exit-code -- verify/dist || { echo "::error::verify/dist is stale: run node verify/build.mjs and commit"; exit 1; }
-          cd verify && npx playwright test
-
-      - name: Component kit (names and literals, gallery current, behaviour, rule pack on the gallery)
-        run: |
-          set -euo pipefail
-          node ui/check.mjs
-          python3 ui/gallery/build.py --check
-          cd ui && npx playwright test kit.spec && npx playwright test -c gallery.config.ts
-
-      - name: Library and switchboard (the swap at CPU 6x, the parts, the same tests in WebKit)
-        run: |
-          set -euo pipefail
-          npx playwright install --with-deps webkit
-          python3 ui/gallery/board_build.py --one-file
-          cd ui && UI_WEBKIT=1 npx playwright test swap lib
-
-      - name: Design directions (three looks of an invented product, rule pack, four pictures)
-        run: python3 design/directions.py design/fixtures/tern --out "$RUNNER_TEMP/tern"
-
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: design-tern
-          path: ${{ runner.temp }}/tern
-
-      - name: New design systems (four short direction files, each to a token file, a gallery and three screens)
-        run: |
-          set -euo pipefail
-          for f in design/fixtures/directions/*.toml; do
-            python3 design/new-system.py "$f" --out "$RUNNER_TEMP/systems/$(basename "$f" .toml)"
-          done
-
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: design-systems
-          path: ${{ runner.temp }}/systems
 
       - name: Install media kit dependencies (same Playwright version, same Chromium; ffmpeg for the clips)
         run: |
@@ -105,3 +66,95 @@ jobs:
               echo "[$dir] no tests yet — ok"
             fi
           done
+
+  ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the packages and Chromium
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Component kit (names and literals, gallery current, behaviour, rule pack on the gallery)
+        run: |
+          set -euo pipefail
+          node ui/check.mjs
+          python3 ui/gallery/build.py --check
+          cd ui && npx playwright test kit.spec && npx playwright test -c gallery.config.ts
+
+      - name: Library and switchboard (the parts, the board at eight widths, the same tests in WebKit)
+        run: |
+          set -euo pipefail
+          npx playwright install --with-deps webkit
+          python3 ui/gallery/board_build.py --one-file
+          cd ui
+          # the time of a swap is measured with no other test beside it
+          UI_WEBKIT=1 npx playwright test swap.spec --grep "CPU 6x" --workers 1
+          UI_WEBKIT=1 npx playwright test swap lib --grep-invert "CPU 6x"
+
+  design:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the packages and Chromium
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Verify rule pack (dist up to date, then the planted-fault tests)
+        run: |
+          set -euo pipefail
+          node verify/build.mjs
+          git diff --exit-code -- verify/dist || { echo "::error::verify/dist is stale: run node verify/build.mjs and commit"; exit 1; }
+          cd verify && npx playwright test
+
+      - name: Design directions (three looks of an invented product, rule pack, four pictures)
+        run: python3 design/directions.py design/fixtures/tern --out "$RUNNER_TEMP/tern"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: design-tern
+          path: ${{ runner.temp }}/tern
+
+      - name: New design systems (four short direction files, each to a token file, a gallery and three screens)
+        run: |
+          set -euo pipefail
+          for f in design/fixtures/directions/*.toml; do
+            python3 design/new-system.py "$f" --out "$RUNNER_TEMP/systems/$(basename "$f" .toml)"
+          done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: design-systems
+          path: ${{ runner.temp }}/systems
+
+  check:
+    needs: [units, ui, design]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: All three jobs passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: test "$RESULTS" = "success success success"

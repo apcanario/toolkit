@@ -1,0 +1,11 @@
+{
+  "part": "choice",
+  "elements": {"choice": "any element; it is the part, named by aria-label or aria-labelledby. data-many: many of the items", "item": "a button, 2 or more; its value is `value`, data-value, id or its words"},
+  "states": {"rest": "", "hover": "item:hover", "focus": "item:focus-visible", "pressed": "item:active", "chosen": "item[aria-checked=\"true\"], with data-many item[aria-pressed=\"true\"]", "disabled": "item:disabled, item[aria-disabled=\"true\"]"},
+  "events": {"partchange": "{value, on, item}, before the change. preventDefault() leaves the state to the app"},
+  "keys": {"arrows": "the next item, round the end; they pass over an item that is off. One of many: the item is chosen too", "Home, End": "the first and the last item", "Tab": "one stop for one of many; each item for many"},
+  "sets": ["role radiogroup or group", "role radio on the items", "aria-checked or aria-pressed", "tabindex on the items, one of many only"],
+  "controlled": "the app writes the roles, aria-checked or aria-pressed, and tabindex; the library sends partchange and moves the focus",
+  "front_draws": ["each state above in each mode; chosen differs in more than its colour", "a focus mark with 3:1 against the ground", "a hit area of 44 by 44 px or more", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
+  "library_never": ["moves or makes a thumb: a front end draws it from aria-checked", "tells a segmented look from chips: that is the front end's class"]
+}

@@ -1,12 +1,13 @@
 # Next
 
-Switchboard seed built (2026-12-22, step S1): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. Next rows of the plan: S2 (front check) and S3 (five more parts).
+Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. Next rows of the plan: S2 (front check), then S5 (esc and ram drawn from the apps).
 
-## Open from S1
-- `docs/plans/s1-switchboard.html` is a copy of the built page for this row only: delete it when Pedro has seen it. `docs/plans/s1/` has the pictures of the pull request.
-- Not seen: a real phone.
-- The switches are native radios until S3 brings the choice part. The page for the portfolio, with one CSS file per front end and no-JS pages, is S9.
-- esc: the glass of the sheet is a little deeper than in the app, so that white words reach 4.5:1. The app itself has 3:1 to 4.4:1 there.
+## Open from S1, S3, S4
+- `docs/plans/s1-switchboard.html` is a copy of the built page for these rows only: delete it when Pedro has seen it. `docs/plans/s1/` and `docs/plans/s3/` have the pictures of the pull requests.
+- For S5: what is under "From here on: a first drawing" in each `components.css` is not from the apps. esc has a real chevron button ("More"), segmented choice, chips and sheet to compare with. ram: session S3 did not read the app; its tabs, disclosure, pager, field, card, row and toast come from the facts in `ui/tokens/ram.css` and need the app beside them.
+- Not seen: a real phone, a screen reader.
+- The page for the portfolio, with one CSS file per front end and no-JS pages, is S9.
+- esc: the glass is a little deeper than in the app, so that white words reach 4.5:1. The app itself has 3:1 to 4.4:1 there.
 
 Release path built (`v0.26.0`, 2026-12-22, step P10): `release/`, in the template and in `drift/`. No repo uses it yet.
 

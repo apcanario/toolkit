@@ -1,0 +1,9 @@
+{
+  "part": "card",
+  "elements": {"card": "any element; it is the part. One that acts is an a or a button (then data-part=\"button\" on it, or in it)", "title": "optional: a heading", "text": "optional", "meta": "optional: a small fact"},
+  "states": {"rest": "", "when it is an a or a button": "hover, focus, pressed and disabled as button; chosen: [aria-pressed=\"true\"], [aria-current]"},
+  "events": {},
+  "sets": [],
+  "front_draws": ["a ground that is not the ground of the page, or an edge", "text at 4.5:1"],
+  "library_never": ["has code for it: the contract is this file"]
+}

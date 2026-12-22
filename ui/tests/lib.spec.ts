@@ -1,25 +1,6 @@
 // The parts of ui/lib/ on their bare markup, with no front end: in the document and in a shadow root.
-import { expect, test, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
-
-const LIB = new URL('../lib/', import.meta.url);
-const read = (path: string) => readFileSync(new URL(path, LIB), 'utf8');
-const TYPES: Record<string, string> = { js: 'text/javascript', css: 'text/css', html: 'text/html' };
-
-async function open(page: Page, part: string, shadow: boolean) {
-  await page.route('http://lib.test/**', r => {
-    const path = new URL(r.request().url()).pathname.slice(1);
-    if (path !== 'page.html') return r.fulfill({ contentType: TYPES[path.split('.').pop()!], body: read(path) });
-    const markup = read(`parts/${part}.html`);
-    return r.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="en"><title>${part}</title><style>${read('lib.css')} body { min-height: 300vh }</style>
-      <main id="host">${shadow ? `<template shadowrootmode="open">${markup}</template>` : markup}</main>
-      <script type="module">import './button.js'; import './sheet.js'; import './slider.js'; import { mount, sync } from './core.js';
-      const host = document.getElementById('host'); window.root = host.shadowRoot ?? document; window.stop = mount(root); window.lib = { mount, sync }; window.log = [];
-      for (const type of ['partchange', 'cancel', 'close', 'click']) root.addEventListener(type, e => log.push(type), true);</script></html>` });
-  });
-  await page.goto('http://lib.test/page.html');
-  await page.waitForFunction(() => (window as any).stop);
-}
+import { expect, test } from '@playwright/test';
+import { open } from './lib-page.ts';
 
 for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 'in the document', () => {
   test('button: aria-pressed turns by a tap, Enter and Space; the app can keep the state', async ({ page }) => {

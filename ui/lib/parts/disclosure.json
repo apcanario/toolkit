@@ -1,0 +1,11 @@
+{
+  "part": "disclosure",
+  "elements": {"disclosure": "a native details; it is the part. The same `name` on some of them: one is open at a time", "summary": "its first child", "body": "what it shows"},
+  "states": {"closed": ":not([open])", "open": "[open]", "hover": "summary:hover", "focus": "summary:focus-visible", "pressed": "summary:active"},
+  "events": {"partchange": "{open}, before the change, when a person opens or closes it. Not for one that the browser closes for its `name`", "toggle": "native, after each change"},
+  "keys": {"Enter, Space": "open and close (native)"},
+  "sets": [],
+  "controlled": "the app writes `open`",
+  "front_draws": ["a mark that shows open and closed, with no words", "the body", "a focus mark with 3:1 against the ground", "a hit area of 44 by 44 px or more", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
+  "library_never": ["animates the height", "writes `open`"]
+}

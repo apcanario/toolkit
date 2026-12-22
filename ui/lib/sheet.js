@@ -1,6 +1,6 @@
 // Sheet: a native modal dialog. The library opens it, names it, keeps the focus inside and gives it back.
 // Escape and a tap on the scrim take one path: requestClose(), so `cancel` comes first and the app can refuse.
-import { all, define, give, idOf, named, partOf, set } from './core.js';
+import { all, define, give, idOf, isControlled, named, partOf, send, set } from './core.js';
 
 const LIGHT = 'closedBy' in (globalThis.HTMLDialogElement?.prototype ?? {});
 const FOCUS = 'a[href], button, input, select, textarea, summary, iframe, audio[controls], video[controls], [contenteditable], [tabindex]';
@@ -14,6 +14,7 @@ const onScrim = e => {
   const r = e.target.getBoundingClientRect();
   return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
 };
+const ask = sheet => { if (isControlled(sheet)) send(sheet, { open: false }); else if (sheet.requestClose) sheet.requestClose(); else sheet.close(); };
 let down = false;
 
 define('sheet', {
@@ -24,15 +25,18 @@ define('sheet', {
   },
   opens(el) { for (const opener of all(el, '[data-opens]')) give(opener, 'aria-haspopup', 'dialog'); },
   on: {
-    pointerdown(e) { down = !LIGHT && onScrim(e); },
+    pointerdown(e) { down = !(LIGHT && e.target.closedBy === 'any') && onScrim(e); },
     click(e, root) {
       // a press that began inside and ended on the scrim is not a tap on the scrim
-      if (down && onScrim(e)) return e.target.requestClose ? e.target.requestClose() : e.target.close();
+      if (down && onScrim(e)) return ask(e.target);
       const opener = e.target.closest?.('[data-opens]'), sheet = opener && root.getElementById(opener.dataset.opens);
-      if (sheet && !sheet.open) sheet.showModal();
-      const close = e.target.closest?.('[data-el="close"]');
-      if (close) close.closest('dialog')?.close(close.value);
+      if (sheet && !sheet.open) { if (isControlled(sheet)) send(sheet, { open: true }); else sheet.showModal(); }
+      // a toast in the sheet has a close button of its own
+      const close = e.target.closest?.('[data-el="close"]'), own = close?.closest('[data-part="sheet"], [data-part="toast"]');
+      if (own?.matches('dialog')) { if (isControlled(own)) ask(own); else own.close(close.value); }
     },
+    // the app draws `open`: Escape asks it. A second Escape with no tap between is not refused by the browser: then `close` tells the app
+    cancel(e) { if (e.target.dataset?.part === 'sheet' && isControlled(e.target)) { e.preventDefault(); send(e.target, { open: false }); } },
     keydown(e, root) {
       const sheet = partOf(e, 'sheet');
       if (e.key !== 'Tab' || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || !sheet?.matches(':modal')) return;

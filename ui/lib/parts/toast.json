@@ -1,0 +1,13 @@
+{
+  "part": "toast",
+  "elements": {"toast": "any element with an id, always in the page, one per page; it is the part and the live region. data-time in ms (6000); 0: it stays", "note": "popover=\"manual\", one; it holds the rest", "text": "the words: the app's text node is there from the start", "action": "optional: a button", "close": "a button; needed with data-time=\"0\""},
+  "opener": "any element with data-toasts=\"<id>\" and data-text=\"<words>\", or toast(el, words, opener) in code",
+  "states": {"closed": "note:not(:popover-open)", "open": "note:popover-open", "opening": "@starting-style", "closing": "transition-behavior: allow-discrete"},
+  "events": {"partchange": "{open: true, text}, then {open: false, why: 'time' | 'close' | 'action'}, before the change. preventDefault() leaves the state to the app"},
+  "keys": {"Escape": "closes it while the focus is in it; the focus goes back to the opener"},
+  "rule": "one at a time: a new note takes the place of the old one. The time stops while the focus or a pointer is in the note, and begins again after. It does not run out in a hidden tab",
+  "sets": ["role status", "the text of `text`"],
+  "controlled": "the app shows and closes the note and has the time; the library sends partchange for the opener, the buttons and Escape",
+  "front_draws": ["the note over the page, clear of --foot (what the page keeps free at its foot)", "`display` on :popover-open only, or the note always shows", "a focus mark with 3:1 against the ground", "a hit area of 44 px for action and close", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
+  "library_never": ["takes the focus", "makes a node", "has a queue: an old note says something that is not true now"]
+}

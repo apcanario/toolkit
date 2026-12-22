@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-22 — Steps S3 and S4: all 12 parts (no version)
+- `ui/lib/`: choice, switch, tabs, disclosure, pager, field and toast; card and row as contract files with no code. Each part has its contract and its bare markup. `data-controlled`: the app draws the state, the library sends `partchange` and writes nothing.
+- Repaired: a reset of a form in a shadow root did not reach a slider.
+- The board shows 12 tiles from 320 to 1920 px, in one order; from 1000 px the slider, the tabs and the rows are wide and the sheet is tall. A look opens in the mode that its app has. Keys 1 to n change the look. The switches are the choice part.
+- `ui/fronts/{esc,ram}/`: a first drawing of the nine new parts from the same tokens; step S5 draws them from the apps.
+- CI: three jobs at the same time, and `check` is green when they are. The time of a swap is measured alone.
+
 ## 2026-12-22 — Step S1: the switchboard seed (no version)
 - `ui/lib/`: the behaviour of button, sheet and slider with no look, one file per part, the contract of each part, and `lib.css` with three rules. `mount(root)` works on the document and on a shadow root and refuses a second mount.
 - `ui/fronts/esc/`, `ui/fronts/ram/`: the looks of the two apps for these parts in light and dark. What an app does not have (light in esc; dark and the slider in ram) is marked on the page.

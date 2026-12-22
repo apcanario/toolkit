@@ -1,0 +1,11 @@
+{
+  "part": "tabs",
+  "elements": {"tabs": "any element; it is the part, named by aria-label", "tab": "a button, 2 or more, with aria-controls=\"<id of a panel>\"", "panel": "any element with that id, in the same root, not in the part. Tabs can share one"},
+  "states": {"rest": "", "hover": "tab:hover", "focus": "tab:focus-visible", "pressed": "tab:active", "chosen": "tab[aria-selected=\"true\"]", "disabled": "tab:disabled", "panel off": "panel[hidden]"},
+  "events": {"partchange": "{value, on, item}, before the change. preventDefault() leaves the state to the app"},
+  "keys": {"Left, Right": "the next tab, round the end, and its panel", "Home, End": "the first and the last tab", "Tab": "one stop for all tabs"},
+  "sets": ["role tablist, tab, tabpanel", "aria-selected", "tabindex on the tabs", "aria-labelledby and hidden on the panels"],
+  "controlled": "the app writes the roles, aria-selected, tabindex, and which panel is hidden",
+  "front_draws": ["each state above in each mode; chosen differs in more than its colour", "the panel", "a focus mark with 3:1 against the ground", "a hit area of 44 by 44 px or more", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
+  "library_never": ["draws or moves a line under a tab", "loads the content of a panel", "changes the address"]
+}

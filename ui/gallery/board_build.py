@@ -17,7 +17,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 UI = HERE.parent
 OUT = HERE / "out" / "switchboard.html"
-PARTS = ["button", "sheet", "slider"]
+PARTS = ["button", "choice", "switch", "slider", "tabs", "sheet", "disclosure", "pager", "field", "card", "row", "toast"]  # the order of the grid
 FIRST = ["esc", "ram"]  # the others follow by name
 MODES = ["light", "dark"]
 
@@ -69,7 +69,7 @@ def read_front(front: Path) -> tuple[str, dict]:
 def script() -> str:
     """The modules of the library and board.js as one classic script: each file in a function of its own."""
     out = []
-    for path in [UI / "lib" / "core.js", *(UI / "lib" / f"{p}.js" for p in PARTS), HERE / "board.js"]:
+    for path in [UI / "lib" / "core.js", *(f for p in PARTS if (f := UI / "lib" / f"{p}.js").exists()), HERE / "board.js"]:
         code = path.read_text("utf-8")
         code = re.sub(r"^import '\./[\w-]+\.js';\n", "", code, flags=re.M)
         code = re.sub(r"^import (\{[^}]*\}) from '\./([\w-]+)\.js';", r"const \1 = $\2;", code, flags=re.M)
@@ -96,8 +96,9 @@ def build() -> str:
     fill = {
         "page_css": small((HERE / "page.css").read_text("utf-8")) + "\n" + "\n".join(document),
         "looks": str(len(order)),
-        "switches": "".join(f'<label class="switch"><input type="radio" name="theme" value="{n}">{escape(fronts[n]["name"])}<span class="dots" data-of="{n}" aria-hidden="true"><i></i><i></i><i></i></span></label>' for n in order),
-        "cells": "".join(f'<div data-item="{p}"><div data-cell="{p}">{bare[p]}</div><slot name="{p}"></slot></div>' for p in PARTS),
+        "count": str(len(PARTS)),
+        "switches": "".join(f'<button class="switch" type="button" data-el="item" value="{n}"><kbd aria-hidden="true">{i}</kbd>{escape(fronts[n]["name"])}<span class="dots" data-of="{n}" aria-hidden="true"><i></i><i></i><i></i></span></button>' for i, n in enumerate(order, 1)),
+        "cells": "".join(f'<div data-item="{p}" style="--item:{p}"><div data-cell="{p}">{bare[p]}</div><slot name="{p}"></slot></div>' for p in PARTS),
         "captions": "".join(f'<h2 class="cap" slot="{p}">{p.capitalize()}<span></span></h2>' for p in PARTS),
         "fronts": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),
         "script": script(),
