@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-22 — Step S1: the switchboard seed (no version)
+- `ui/lib/`: the behaviour of button, sheet and slider with no look, one file per part, the contract of each part, and `lib.css` with three rules. `mount(root)` works on the document and on a shadow root and refuses a second mount.
+- `ui/fronts/esc/`, `ui/fronts/ram/`: the looks of the two apps for these parts in light and dark. What an app does not have (light in esc; dark and the slider in ram) is marked on the page.
+- `ui/gallery/board_build.py --one-file`: one page with the grid, a switch per look, the mode and the address. A swap keeps value, typed text, focus and an open sheet.
+- CI runs the swap at CPU 6x, and the same tests in WebKit. The old kit is as it was.
+
 ## 2026-12-22 — Steps G9, G10, G11: the plan (no version, nothing built)
 - `docs/plans/2026-12-22-ui-library.md`: one behaviour library with a front end per app, the switchboard on `/systems/`, and how each app moves. A trial swap of 12 parts took 20 ms on a slow phone profile.
 
