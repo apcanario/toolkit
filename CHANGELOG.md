@@ -1,6 +1,7 @@
 # Changelog
 
-## 2026-12-22 — v0.20.1 (Step G3, two wording faults)
+## 2026-12-22 — v0.20.1 (Step G3, wording and line length)
+- `tokens/showcase.css`: a paragraph is at most `43ch`, so a line holds at most 72 characters in DM Sans, Gentium Book Plus, Space Mono and the system font (before: 81 in the portfolio's run on GitHub, over the rule pack's 80). `tokens/showcase.test.mjs` measures it in Chromium with the fonts (`tokens/fixtures/fonts`, OFL).
 - `tokens/showcase.py`, `showcase.css`: "1 more value applies" (it said "apply"), and no double space in a declared pair's line.
 
 ## 2026-12-22 — v0.20.0 (Step G7, a new design system from a short direction)
