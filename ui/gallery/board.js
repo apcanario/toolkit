@@ -1,6 +1,7 @@
 // The board: one grid of live parts in one shadow root, and the switches that dress it.
 // A swap replaces the front end's style sheet and stamps its markup. The live elements are the same nodes all the time:
 // they move into the new places, so value, typed text, focus and an open sheet stay.
+// A look is in the page, or it comes when its switch is touched: globalThis.switchboard.load, see board_files.js.
 import './button.js';
 import './choice.js';
 import './switch.js';
@@ -13,32 +14,55 @@ import './field.js';
 import './toast.js';
 import { mount } from './core.js';
 
-const { lib, frame, fronts } = JSON.parse(document.getElementById('fronts').textContent);
-const page = document.documentElement, host = document.getElementById('grid'), grid = host.shadowRoot;
+const FACES = 600, LATE = 10_000, PAUSE = 300; // ms: how long a look waits for its faces, a person for a look, and what is under the grid for a pause
+const { lib, frame, fronts } = JSON.parse(document.getElementById('fronts').textContent), hook = globalThis.switchboard ?? {};
+const page = document.documentElement, host = document.getElementById('grid'), grid = host.shadowRoot, bar = document.getElementById('themes');
+const names = Object.keys(fronts);
+/** What the address asked for, before the board writes its own. */
+export const asked = new URLSearchParams(location.search);
 const sheetOf = css => { const s = new CSSStyleSheet(); s.replaceSync(css); return s; };
 const template = html => { const t = document.createElement('template'); t.innerHTML = html; return t; };
 const ALWAYS = [lib, frame].map(sheetOf);
 // while the look changes nothing moves: the grid cuts in one frame
 const CUT = sheetOf(':host, *, *::before, *::after, *::backdrop { transition: none !important; animation: none !important; }');
-for (const name in fronts) {
-  const front = fronts[name];
-  front.sheet = sheetOf(front.css);
-  for (const part in front.markup) front.markup[part] = template(front.markup[part]);
-}
 
-// the live elements of each cell, by name, in the order of the bare markup
-const cellsOf = root => [...root.querySelectorAll('[data-cell]')].map(cell => {
+// ---- the looks
+// the page comes dressed: this is the CSS of that look, and what the page has when there is no script
+const still = grid.querySelector('[data-look]'), dressed = still.dataset.look;
+function take(name, { css, markup, under }) {
+  const front = fronts[name];
+  front.markup = Object.fromEntries(Object.entries(markup).map(([part, html]) => [part, template(html)]));
+  front.under = under;
+  front.sheet = sheetOf(css);
+}
+for (const name of names) if (fronts[name].markup) take(name, { css: still.textContent, ...fronts[name] });
+
+const within = (ms, promise) => { let late; return Promise.race([promise, new Promise((_, no) => { late = setTimeout(no, ms, new Error('too late')); })]).finally(() => clearTimeout(late)); };
+const faces = name => Promise.all([...document.fonts].filter(f => f.family.replace(/["']/g, '').startsWith(`${name}/`)).map(f => f.load().catch(() => {})));
+const loads = {};
+/** A promise that a look is in the page, with its faces. One request for each look; one that failed can be asked for again. */
+export const load = name => fronts[name].sheet ? Promise.resolve() : loads[name] ??= (async () => {
+  const look = await within(LATE, hook.load(name));
+  await within(FACES, faces(name)).catch(() => {});
+  take(name, look);
+})().catch(e => { delete loads[name]; throw e; });
+// a hand that comes near, or the focus: not yet a wish
+const near = name => { if (fronts[name]) load(name).then(() => warm([name]), () => {}); };
+
+// ---- the cells
+// the live elements of each cell, by name, in the order of the bare markup; and what a look put there
+export const cellsOf = root => [...root.querySelectorAll('[data-cell]')].map(cell => {
   const live = {};
   for (const el of cell.querySelectorAll('[data-el]')) (live[el.dataset.el] ??= []).push(el);
-  return { cell, part: cell.dataset.cell, live, stamped: [] };
+  return { cell, part: cell.dataset.cell, live, stamped: [...cell.querySelectorAll(':not([data-el])')] };
 });
 const cells = cellsOf(grid);
 // moveBefore keeps the focus and the state of a node that moves; Safari does not have it
 const move = 'moveBefore' in Element.prototype ? (to, el, before) => to.moveBefore(el, before) : (to, el, before) => to.insertBefore(el, before);
 
-function dress({ cell, live, stamped }, markup) {
-  const stamp = markup.content.cloneNode(true), places = [...stamp.querySelectorAll('[data-el]')], used = {};
-  const fresh = [...stamp.querySelectorAll('*')].filter(el => !el.dataset.el);
+export function dress(one, name) {
+  const { cell, live, stamped } = one, stamp = fronts[name].markup[one.part].content.cloneNode(true), places = [...stamp.querySelectorAll('[data-el]')], used = {};
+  one.stamped = [...stamp.querySelectorAll('*')].filter(el => !el.dataset.el);
   cell.append(stamp);
   for (const place of places) {
     const name = place.dataset.el, el = live[name][used[name] = (used[name] ?? -1) + 1];
@@ -49,82 +73,136 @@ function dress({ cell, live, stamped }, markup) {
     place.remove();
   }
   for (const old of stamped) old.remove();
-  return fresh;
 }
+export const sheets = name => [...ALWAYS, fronts[name].sheet];
+export const markOf = (name, part, mode) => { const own = fronts[name].new; return own.parts.includes(part) ? 'new for the gallery' : own.modes.includes(mode) ? `${mode} is new` : ''; };
+/** The page does not scroll behind an open sheet of this root. */
+export const lock = root => { for (const sheet of root.querySelectorAll('dialog')) new MutationObserver(() => page.toggleAttribute('data-sheet-open', sheet.open)).observe(sheet, { attributeFilter: ['open'] }); };
 
-const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-const now = { theme: null, mode: null }, picked = {};
+// ---- the swap
+const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light', picked = {};
+/** What is on: the look, the mode, and the part that is shown in all looks (board_compare.js). */
+export const now = { theme: dressed, mode: host.dataset.mode, part: null };
+/** Called after each show(), with true when the look is another one. */
+export const after = [];
 // a look opens in the mode that its app has; with both, in the mode of the system. The mode that a person picks for a look stays with it
-const modeOf = theme => { const has = ['light', 'dark'].filter(m => !fronts[theme].new.modes.includes(m)); return picked[theme] ?? (has.length === 1 ? has[0] : system); };
-function show(theme, mode = modeOf(theme)) {
-  const front = fronts[theme], swap = theme !== now.theme;
+const modeOf = name => { const has = ['light', 'dark'].filter(m => !fronts[name].new.modes.includes(m)); return picked[name] ?? (has.length === 1 ? has[0] : system); };
+export const address = () => `?${new URLSearchParams({ theme: now.theme, mode: now.mode, ...now.part && { part: now.part } })}${location.hash}`;
+export const stay = () => { try { history.replaceState(history.state, '', address()); } catch { /* a frame with no address of its own */ } };
+
+let turn = 0, rest, below = dressed;
+function show(theme, mode = now.part ? now.mode : modeOf(theme)) {
+  const front = fronts[theme], other = theme !== now.theme, swap = other || (still.isConnected && !!front.sheet);
   if (swap) {
     const focus = grid.activeElement, caret = focus?.matches('input[type="text"]') && [focus.selectionStart, focus.selectionEnd, focus.selectionDirection];
-    grid.adoptedStyleSheets = [...ALWAYS, front.sheet, CUT];
+    grid.adoptedStyleSheets = [...sheets(theme), CUT];
+    if (still.isConnected) for (const el of [...grid.children]) if (el.matches('style, link')) el.remove();
     host.dataset.mode = mode;
-    for (const one of cells) one.stamped = dress(one, front.markup[one.part]);
+    for (const one of cells) dress(one, theme);
     if (focus && grid.activeElement !== focus) { focus.focus({ preventScroll: true }); if (caret) focus.setSelectionRange(...caret); }
   }
   host.dataset.mode = page.dataset.mode = mode;
   Object.assign(now, { theme, mode });
-  for (const { part } of cells) {
-    const mark = front.new.parts.includes(part) ? 'new for the gallery' : front.new.modes.includes(mode) ? `${mode} is new` : '';
-    host.querySelector(`[slot="${part}"] span`).textContent = mark;
-  }
+  for (const { part } of cells) host.querySelector(`[slot="${part}"] span`).textContent = markOf(theme, part, mode);
   for (const item of bar.children) item.setAttribute('aria-checked', item.value === theme);
-  bar.style.setProperty('--i', Object.keys(fronts).indexOf(theme));
-  for (const dots of document.querySelectorAll('.dots')) [...dots.children].forEach((dot, i) => { dot.style.background = fronts[dots.dataset.of].dots[mode][i]; });
+  bar.style.setProperty('--i', names.indexOf(theme));
   document.getElementById('mode').setAttribute('aria-pressed', mode === 'dark');
-  try { history.replaceState(null, '', `?${new URLSearchParams({ theme, mode })}${location.hash}`); } catch { /* a frame with no address of its own */ }
+  stay();
+  for (const follow of after) follow(other);
+  hook.shown?.({ theme, mode });
   // what makes the browser work out all styles again waits for the frame that shows the new look: the end of the cut, and the colour of the browser's bar
-  const turn = now.turn = (now.turn ?? 0) + 1;
+  const mine = ++turn;
   requestAnimationFrame(() => setTimeout(() => {
-    if (now.turn !== turn) return;
-    if (grid.adoptedStyleSheets.includes(CUT)) grid.adoptedStyleSheets = [...ALWAYS, front.sheet];
+    if (turn !== mine) return;
+    if (grid.adoptedStyleSheets.includes(CUT)) grid.adoptedStyleSheets = sheets(theme);
     document.querySelector('meta[name="theme-color"]').content = getComputedStyle(page).getPropertyValue('--ground');
   }));
+  // what is under the grid costs as much as half a swap, so it waits until no other swap comes
+  clearTimeout(rest);
+  rest = setTimeout(() => {
+    const under = document.getElementById('under');
+    if (under && front.under && below !== theme) { under.innerHTML = front.under; below = theme; }
+  }, PAUSE);
 }
 
-const bar = document.getElementById('themes'), names = Object.keys(fronts), asked = new URLSearchParams(location.search);
+let wanted = null;
+function settle(words = '') {
+  wanted = null;
+  for (const item of bar.children) item.removeAttribute('aria-busy');
+  const said = document.getElementById('said');
+  if (said && said.textContent !== words) said.textContent = words;
+}
+/** Show a look, now or when it is here. The last one that a person asked for wins; one that does not come leaves the board as it is. */
+export function want(name, mode) {
+  settle();
+  if (fronts[name].sheet || name === now.theme) return show(name, mode);
+  wanted = name;
+  for (const item of bar.children) if (item.value === name) item.setAttribute('aria-busy', 'true');
+  load(name).then(() => { if (wanted === name) { settle(); show(name, mode); } }, error => {
+    if (wanted !== name) return;
+    settle();
+    if (!hook.failed?.(name, error)) settle(`${fronts[name].name} did not load. Try it again.`);
+  });
+}
+
+// with no script each switch is a link to the page of its look
+for (const a of bar.querySelectorAll('a')) {
+  const item = Object.assign(document.createElement('button'), { className: a.className, type: 'button', value: a.dataset.value });
+  item.dataset.el = 'item';
+  item.append(...a.childNodes);
+  a.replaceWith(item);
+}
+bar.dataset.part = 'choice';
+
 const first = names.includes(asked.get('theme')) ? asked.get('theme') : names[0];
 if (['light', 'dark'].includes(asked.get('mode'))) picked[first] = asked.get('mode');
-show(first);
+// the page has a look, so its switch is on while another one is on its way
+if (first !== dressed && !fronts[first].sheet) show(dressed);
+want(first);
 mount(grid);
 mount(document);
+lock(grid);
 
-bar.addEventListener('partchange', e => show(e.detail.value));
-document.getElementById('mode').addEventListener('partchange', e => { picked[now.theme] = e.detail.on ? 'dark' : 'light'; show(now.theme); });
+bar.addEventListener('partchange', e => { e.preventDefault(); want(e.detail.value); });
+// the look that is on sends no change: a tap on it takes back what was asked for before
+bar.addEventListener('click', e => { if (wanted && e.target.closest('.switch')?.value === now.theme) settle(); });
+for (const type of ['pointerover', 'pointerdown', 'focusin']) bar.addEventListener(type, e => near(e.target.closest('.switch')?.value));
+document.getElementById('mode').addEventListener('partchange', e => { e.preventDefault(); picked[now.theme] = e.detail.on ? 'dark' : 'light'; show(now.theme, picked[now.theme]); });
 // the keys 1 to n are the looks, but not while a person types
 document.addEventListener('keydown', e => {
   const at = e.composedPath()[0], name = names[e.key - 1];
   if (!name || e.ctrlKey || e.metaKey || e.altKey || at.matches?.('input:not([type="range"]), textarea, select, [contenteditable]')) return;
-  show(name);
+  want(name);
 });
 // the switches are behind an open sheet, so the sheet has one of its own
-grid.addEventListener('click', e => { if (e.target.closest('[data-el="next"]')) show(names[(names.indexOf(now.theme) + 1) % names.length]); });
-for (const sheet of grid.querySelectorAll('dialog')) new MutationObserver(() => page.toggleAttribute('data-sheet-open', sheet.open)).observe(sheet, { attributeFilter: ['open'] });
+const next = e => e.target.closest?.('[data-el="next"]') && names[(names.indexOf(wanted ?? now.theme) + 1) % names.length];
+grid.addEventListener('click', e => { const name = next(e); if (name) want(name); });
+for (const type of ['pointerover', 'focusin']) grid.addEventListener(type, e => { const name = next(e); if (name) near(name); });
 // iOS shows :active only when the page listens for touches
 document.addEventListener('touchstart', () => {}, { passive: true });
+
 // Each face is ready before the first tap needs it, and so is each look. A browser pays one time for each new kind of paint (letters cut by a
-// gradient, a dashed line, a blur), and the first tap would wait for it: so the page draws the other looks one time on a copy that nobody sees or reaches.
-const drawn = () => new Promise(done => requestAnimationFrame(() => setTimeout(done)));
+// gradient, a dashed line, a blur), and the first tap would wait for it: so the page draws a look one time on a copy that nobody sees or reaches.
+const drawn = () => new Promise(done => requestAnimationFrame(() => setTimeout(done))), warmed = new Set([dressed]);
 async function warm(list) {
+  list = list.filter(name => !warmed.has(name) && name !== now.theme);
+  if (!list.length || !host.clientWidth) return;
+  for (const name of list) warmed.add(name);
   const away = document.createElement('div'), root = away.attachShadow({ mode: 'closed' });
   away.inert = true;
   away.ariaHidden = 'true';
   away.style.cssText = `position:fixed;inset:0 auto auto 0;z-index:-1;width:${host.clientWidth}px;height:100%;overflow:hidden;opacity:.01;pointer-events:none`;
   root.append(grid.querySelector('[data-grid]').cloneNode(true));
   const copies = cellsOf(root);
-  for (const one of copies) one.stamped = one.cell.querySelectorAll(':not([data-el])');
   document.body.append(away);
   for (const name of list) {
-    const front = fronts[name];
     away.dataset.mode = modeOf(name);
-    root.adoptedStyleSheets = [...ALWAYS, front.sheet, CUT];
-    for (const one of copies) one.stamped = dress(one, front.markup[one.part]);
+    root.adoptedStyleSheets = [...sheets(name), CUT];
+    for (const one of copies) dress(one, name);
     await drawn();
     await drawn();
   }
   away.remove();
 }
-Promise.all([...document.fonts].map(face => face.load().catch(() => {}))).then(() => warm(names.filter(name => name !== now.theme)));
+const here = names.filter(name => fronts[name].sheet);
+Promise.all(here.map(faces)).then(() => warm(here));

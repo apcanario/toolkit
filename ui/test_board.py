@@ -1,0 +1,92 @@
+"""The build of the switchboard: the order, the pieces for a site with its own frame, the foundations and the records."""
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+UI = Path(__file__).resolve().parent
+sys.path.insert(0, str(UI / "gallery"))
+import board_build  # noqa: E402
+import board_foundations  # noqa: E402
+import board_still  # noqa: E402
+
+
+class Board(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        """A pinned copy, as a site has it: no Node, no front_tokens.py, tokens/ beside ui/."""
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.top = Path(tmp.name)
+        cls.ui = cls.top / "ui"
+        for folder in ("lib", "fronts"):
+            shutil.copytree(UI / folder, cls.ui / folder)
+        (cls.ui / "gallery").mkdir()
+        (cls.top / "tokens").mkdir()
+        for name in ("showcase.py", "contrast.py", "extract.py"):
+            shutil.copyfile(UI.parent / "tokens" / name, cls.top / "tokens" / name)
+        for name in [*(UI / "gallery").glob("board*"), UI / "gallery" / "frame.css", UI / "gallery" / "page.css", UI / "gallery" / "records.json"]:
+            shutil.copyfile(name, cls.ui / "gallery" / name.name)
+        cls.board = board_build.read(cls.ui, check=False)
+
+    def test_the_order_is_the_one_of_board_json_and_a_new_folder_is_last(self):
+        order = json.loads((UI / "gallery" / "board.json").read_text("utf-8"))["looks"]
+        self.assertEqual(len(set(order)), 9)
+        known = [n for n in order if (UI / "fronts" / n).is_dir()]
+        self.assertEqual(list(self.board.looks)[:len(known)], known)
+        shutil.copytree(self.ui / "fronts" / "ram", self.ui / "fronts" / "aaa")
+        try:
+            self.assertEqual(list(board_build.read(self.ui, check=False).looks)[-1], "aaa")
+        finally:
+            shutil.rmtree(self.ui / "fronts" / "aaa")
+
+    def test_the_files_of_a_site(self):
+        out = self.top / "site"
+        board_build.write_files(self.board, out, {"esc": "<p>below</p>"})
+        self.assertEqual(list(out.rglob("*.html")), [], "a page is the site's")
+        self.assertEqual(json.loads((out / "esc" / "look.json").read_text("utf-8"))["under"], "<p>below</p>")
+        for name, look in self.board.looks.items():
+            page = (out / name / "page.css").read_text("utf-8")
+            self.assertNotIn("data:", page)
+            self.assertIn(f'"{name}/', page)
+            for font in board_build.re.findall(r"url\((fonts/[^)]+)\)", page):
+                self.assertTrue((out / name / font).is_file(), font)
+            self.assertNotIn("@font-face", (out / name / "look.css").read_text("utf-8"))
+        self.assertNotIn("$board", (out / "parts.js").read_text("utf-8").replace("$board_parts", ""))
+
+    def test_no_piece_carries_css_of_its_own(self):
+        look = self.board.looks["ram"]
+        for text in (board_build.grid(self.board, look, ""), board_build.switches(self.board, "ram", lambda n: f"{n}/")):
+            self.assertNotRegex(text, r"\sstyle=|<style|<script")
+
+    def test_each_live_element_is_dressed_once(self):
+        for name, look in self.board.looks.items():
+            for part, bare in self.board.bare.items():
+                names = lambda text: sorted(board_build.re.findall(r'data-el="(\w+)"', text))
+                self.assertEqual(names(board_still.dress(bare, look.markup[part])), names(bare), f"{name} {part}")
+
+    def test_the_foundations_say_both_modes_and_leave_nothing_out(self):
+        for name, look in self.board.looks.items():
+            data = board_foundations.foundations(look.folder)
+            self.assertEqual(list(data), board_foundations.GROUPS)
+            said = {n for c in data["colour"] for n in c["names"]}
+            sets = json.loads((look.folder / "design" / "tokens.json").read_text("utf-8"))["sets"]
+            colours = {n for tiers in sets.values() for group in tiers.values() for n, t in group.items() if not n.startswith("$") and t["$type"] == "color"}
+            self.assertEqual(colours - said, set(), name)
+            self.assertEqual(data["colour"][0]["role"], "ground")
+            self.assertTrue(all(c["light"] and c["dark"] for c in data["colour"]), name)
+            self.assertTrue(data["type"]["faces"], name)
+        ram = board_foundations.foundations(self.board.looks["ram"].folder)
+        self.assertEqual(ram["colour"][0], {"names": ["cream", "ground", "on-fill"], "role": "ground", "light": "#F1E9DA", "dark": "#0b0b0b", "contrast": {"light": 1.0, "dark": 1.0}})
+        self.assertIn({"name": "text-focus", "css": "76px", "px": 76}, ram["type"]["sizes"])
+
+    def test_the_records_are_the_sizes_of_the_files(self):
+        kept, now = json.loads((UI / "gallery" / "records.json").read_text("utf-8")), self.board.records
+        self.assertEqual({k: v for k, v in kept.items()}, now, "run python3 ui/gallery/board_build.py --one-file")
+        self.assertEqual(now["library"]["lines"], sum(len(p.read_text("utf-8").splitlines()) for p in (UI / "lib").glob("*") if p.suffix in (".js", ".css")))
+
+
+if __name__ == "__main__":
+    unittest.main()
