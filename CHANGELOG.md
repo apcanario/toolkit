@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22 — v0.8.0 (Step H1, lean report)
+- `lean/report.py` (standard library, Python 3.11+): detects the stack and writes `docs/lean-report.md` in the measured repo: findings (what, where, lines, impact, risk, effort, priority), totals, likely false positives, proposed `[budget]`. It changes no code.
+- Pinned: knip 6.53.0, jscpd 5.4.3, size-limit 14.3.0 (`npx`); ruff 0.17.6, vulture 2.16, deptry 0.25.1 (`pipx run`, or `uvx` without pipx). A tool that cannot run exits 2 and writes no report.
+- `lean/test_report.py` (13 tests, real tools) on `lean/fixtures/ts` and `lean/fixtures/py`; `lean/README.md`.
+
 ## 2026-12-22 — v0.7.0 (Step G1, tokens)
 - `tokens/extract.py` (standard library): CSS to a first `design/tokens.json` (sets per theme and block, everything `primitive`, pairs copied from `@pairs` comments) and `design/tokens-report.md` (defined values with proposed semantic names; hard-coded values with no token). `--check` validates tiers, themes, types, aliases and stored spellings.
 - `tokens/contrast.py` (standard library): WCAG 2 ratio of each declared pair in light and dark; fails under 4.5.

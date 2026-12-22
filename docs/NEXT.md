@@ -4,6 +4,13 @@ Skeleton complete (`v0.1.0`, 2026-12-21, step A4). Gate built with `GATE_TIER` r
 
 Tokens built (`v0.7.0`, 2026-12-22, step G1): `tokens/` (`extract.py`, `contrast.py`, `build.mjs`), Style Dictionary 5 chosen.
 
+Lean report built (`v0.8.0`, 2026-12-22, step H1): `lean/report.py`. First real run: esc, 13 findings, 4 of 2,307 lines, 1 duplicate block, 0 unused dependencies (after `npm ci`).
+
+## Open from H1 (for adoption in a repo)
+- Run `npm ci` before measuring: without `node_modules`, knip reports command-only devDependencies.
+- The budget in the report is a proposal; a person copies it to `.agent/profile.toml`.
+- `full_minutes` needs a `.gate/ledger.json` from a full run; the ledger does not record the tier.
+
 ## Open from G1 (for adoption in a repo)
 - The portfolio's dark pairs `--hi-fg/--hi-bg` and `--stamp-fg/--stamp-bg` have a transparent ground: add `"under": "ground"` to both after extraction.
 - All tokens are `primitive`: a person accepts or refuses the semantic names in `tokens-report.md`.
@@ -14,7 +21,6 @@ Tokens built (`v0.7.0`, 2026-12-22, step G1): `tokens/` (`extract.py`, `contrast
 - `C4` — Inventory of learning's 4,459-line verify (G-cloud, Neon).
 - `F2` — Pilot the stills in ram; hash check of the icons (C-cloud, Sonnet; needs D1 too).
 - `F3` — Motion: `seek(t)` contract and frame capture in `media/` (C-cloud, Opus).
-- `H1` — Lean report tool and budgets in `lean/` (G-cloud, Neon).
 
 ## Open from B1 (for B3/B4; decided 2026-12-21: the `GATE_TIER` rule, `gate/README.md` step 3)
 - rstr: `vitest related` on one engine file selects every test file (51 min); the row gate cannot meet 10 minutes there without a seed count for the unit tests too. See `gate/adopt/rstr-measure.md`.
