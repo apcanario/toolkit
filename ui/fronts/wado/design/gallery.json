@@ -1,0 +1,89 @@
+{
+  "source": {
+    "repo": "https://github.com/apcanario/wado-ryu",
+    "file": "design/tokens.json",
+    "commit": "8e60a86f1d7ec0722fc4f6184b4a1cfedabc8298",
+    "sha256": "b306ed8f0de6a722169f4a934369d26fd9a7a3b0a9ee4d9dc89c8da6b1af675a"
+  },
+  "mode": "dark",
+  "pairs": [
+    {
+      "fg": "text-primary",
+      "bg": "surface-bg"
+    },
+    {
+      "fg": "text-secondary",
+      "bg": "surface-bg"
+    },
+    {
+      "fg": "text-muted",
+      "bg": "surface-bg"
+    },
+    {
+      "fg": "accent-ink",
+      "bg": "surface-bg"
+    },
+    {
+      "fg": "accent-gold",
+      "bg": "surface-bg"
+    }
+  ],
+  "add": {
+    "sans": [
+      "\"wado/DM Sans\", system-ui, sans-serif",
+      "index.html: The app writes its families as literals"
+    ],
+    "mono": [
+      "\"wado/Space Mono\", ui-monospace, monospace",
+      "index.html: The app writes its families as literals"
+    ],
+    "kanji": [
+      "\"wado/Noto Serif JP\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+      "index.html: The app takes the first Mincho of the phone; Noto Serif JP is in its stack, and a file looks the same on each phone"
+    ],
+    "tile-radius": [
+      "14px",
+      "index.html: The radius of each tile and card of the app, a literal there"
+    ],
+    "spring": [
+      "cubic-bezier(.34,1.56,.64,1)",
+      "index.html: The spring of the app's hovers, a literal there"
+    ],
+    "spring-time": [
+      "450ms",
+      "As above"
+    ],
+    "drawer-time": [
+      "200ms",
+      "The drawer of the app, a literal there"
+    ],
+    "scrim": [
+      "rgba(0, 0, 0, 0.7)",
+      "What lies under the drawer of the app, a literal there"
+    ],
+    "on-accent": [
+      "#f0eeeb",
+      "Large words on the filled accent: the app's own pair --text-primary on --accent-red"
+    ],
+    "scale": [
+      "1.125",
+      "The app's html is 112.5 %: a rem of its scale is 18 px"
+    ],
+    "hit": [
+      "44px",
+      "The least size of a control in the app, a literal there"
+    ],
+    "belt-white": [
+      "#f0eeeb",
+      "The white belt. In the app it is --logo-body, which is black on the light ground"
+    ],
+    "belt-black": [
+      "#111114",
+      "The black belt. In the app it is --code-bg, the same in both modes"
+    ]
+  },
+  "other": {
+    "$set": "light",
+    "on-accent": "#ffffff"
+  }
+}

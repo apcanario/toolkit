@@ -281,7 +281,9 @@ async function look(tab, job) {
     if (!shown || changed(after, before, box) < DRAWN) say('state', 'it is open, and nothing is seen', { state: 'open', element: name });
     if (part === 'sheet') {
       const covers = box.x <= 0 && box.y <= 0 && box.w >= SCREEN.width && box.h >= SCREEN.height;
-      if (!covers && changed(after, before, { x: 0, y: 0, w: SCREEN.width, h: Math.max(box.y, 0) }) < DRAWN && changed(after, before, { x: 0, y: box.y + box.h, w: SCREEN.width, h: Math.max(0, SCREEN.height - box.y - box.h) }) < DRAWN) say('state', 'no backdrop: the page beside the sheet looks as before', { state: 'backdrop', element: name });
+      const beside = [{ x: 0, y: 0, w: SCREEN.width, h: Math.max(box.y, 0) }, { x: 0, y: box.y + box.h, w: SCREEN.width, h: Math.max(0, SCREEN.height - box.y - box.h) }, // over it, under it, and for a drawer at a side: left and right
+        { x: 0, y: 0, w: Math.max(box.x, 0), h: SCREEN.height }, { x: box.x + box.w, y: 0, w: Math.max(0, SCREEN.width - box.x - box.w), h: SCREEN.height }];
+      if (!covers && beside.every(r => changed(after, before, r) < DRAWN)) say('state', 'no backdrop: the page beside the sheet looks as before', { state: 'backdrop', element: name });
       for (const reason of await tab.do('scrolls')) say('fit', reason, { state: 'open', element: name });
     } else if (box.y + box.h > SCREEN.height - 100 + 1) say('fit', 'the note covers what the page keeps free at its foot (--foot)', { state: 'open', element: name });
     if (box.x < -1 || box.y < -1 || box.x + box.w > SCREEN.width + 1 || box.y + box.h > SCREEN.height + 1) say('fit', 'it goes out of the screen', { state: 'open', element: name });

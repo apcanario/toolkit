@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-22 — Steps S7 and S8b: portfolio and wado (no version)
+- `ui/fronts/portfolio/`: the look of the site itself: bands with a rule of 3 px, condensed capitals, mono plates, one orange, and land drawn by the site's own `tools/topo.py`. The slider is a section over the land, the sheet unrolls from the top edge to edge.
+- `ui/fronts/wado/`: the Wado-Ryu handbook: belts of the grades (the slider goes from white to black), kanji of its terms, the feet of the stances as a pager, the way of a kata on the card, a drawer from the left, a toast from the top.
+- Both: all 12 parts in both modes, 0 faults in the front check, no line in the list of known faults, token CSS committed.
+- `ui/gallery/front_tokens.py`: an app that has both modes gives both (`"other": {"$set": "light"}`).
+- `ui/front-check.mjs`: the backdrop of a sheet at a side (a drawer) is seen: the check looked over and under the sheet only. A face with a narrow width (`font-stretch`) is measured with that width, not as the normal one.
+- `ui/gallery/page.css`: a long name in the switches; from five looks on, two rows on a phone.
+
 ## 2026-12-22 — Step S6: rdr and rstr (no version)
 - `ui/fronts/{rdr,rstr}/`: two new looks, all 12 parts in both modes, drawn beside the running apps at 390 px. rdr is a scope: rings, voices that glide, a line that sounds, small words. rstr is plates with no hue, and all colour is in posters. Both pass the front check with 0 faults and no line in a list.
 - `ui/gallery/front_tokens.py`: an app that has no token file. `app.tokens.json` is what `tokens/extract.py` makes of its CSS, each literal is in `gallery.json` with the file that holds it, and `--app` says when it is no longer there.
