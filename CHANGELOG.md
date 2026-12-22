@@ -9,6 +9,13 @@
 - `ui/check.mjs`: `COLOURS`, `HEX` and `COLOUR_FN` are now exported; nothing else changed. New exports `toolkit/design/screens` and `toolkit/design/stylelint`. New optional peers `stylelint` 18.2.0 and the plugin.
 - Fixture `design/fixtures/tern/`: an invented ferry timetable. 21 Python and 6 Node tests.
 
+## 2026-12-22 — v0.15.1 (Step P6, after the pilot in ram)
+- Found in `ram`: `guard` ended in `startup_failure` on each pull request, with no check. GitHub blocks `pull_request_target` in public repos by default since 2 December 2026.
+- `guard/ruleset.sh`: first a policy `allow-guard` for `guard.yml` only, then a test pull request that proves `guard` (closed again, branch deleted), and only then the ruleset. It stops with one plain line and sets no ruleset when `guard` is not green; it removes the policy when that stops another workflow. The dry run prints each call. Not run against GitHub.
+- `workflows/full-nightly.yml`: actions pinned by commit, no checkout keeps the token, `issues: write` only for the job `report`; zizmor has no finding.
+- `guard/files/.github/dependabot.yml`: no major versions. A repo that has the file keeps its own: copy it by hand.
+- 6 new tests in `guard/` with a fake GitHub that keeps state, 2 in `workflows/`.
+
 ## 2026-12-22 — v0.15.0 (Step G6, component kit)
 - `ui/kit.css`, `ui/kit.js`: ten components on native HTML with no look of their own: button, card, sheet, choice, tab bar, list row, disclosure, pager, slider, text field. No dependency, no build step. The kit adds roles, keys and state; it makes, moves and removes no node.
 - `ui/contract.json`: 93 `--k-` token names, each with its kind, 14 semantic `--ks-` names, and `--k-accent` for one element. `ui/tokens/base.css` fills the 93 from the 14.

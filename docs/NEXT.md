@@ -32,10 +32,11 @@ Contrast repaired (`v0.11.0`, 2026-12-22, step C3 repair): `verify/` computes th
 Guard built (`v0.14.0`, 2026-12-22, step P6): `guard/`. Tried on a local copy of `ram`: `verify.sh` 41 to 48 s with tests, 0.1 s docs only; on `rdr` 1.7 s.
 
 ## Open from P6
-- `ram` pilot: `guard/README.md`, "Adopt it". Its `aab.yml` has a job `gate` (add `name: signing`), and `tools/gate.py` is replaced by `.agent/gate.py`. `test/kit.test.js` line 315 asks for `upload-artifact@v4`: change it with the pin.
-- Only GitHub can prove: `guard` red without the label and green with it; a blocked merge; the seconds of a docs-only `gate`.
-- `workflows/full-nightly.yml` has actions pinned by tag and `issues: write` for the whole file: zizmor fails it when a repo changes that file.
-- This repo does not run the guard on itself. Dependabot for `guard/files/.github/workflows` needs an entry in this repo's `.github/dependabot.yml`.
+- The pilot is in `ram` (its pull request 7). `gate` works: 89 s for code, 5 s for docs. `guard` needs the policy that `guard/ruleset.sh --apply ram` makes: Pedro's laptop, `guard/README.md` step 6.
+- Then a second pull request in `ram`: the new `full-nightly.yml` and `dependabot.yml`, `install.py` again.
+- Only GitHub can prove: the policy, `guard` red without the label and green with it, a blocked merge, Windows Git Bash.
+- This repo does not run the guard on itself. Dependabot for `guard/files/.github/workflows` and `workflows/` needs an entry in this repo's `.github/dependabot.yml`.
+- A file that is only in `gate.shared` still plans "nothing" (`gate/gate.py`).
 
 ## Open from F3
 - esc's hook is an open pull request (branch `restructure/F3`): the app ships it, so Pedro merges it. Until then, record esc from that branch.
