@@ -9,6 +9,7 @@ One way to manage design values in every repo. The values stay in each repo (`de
 | `python3 tokens/extract.py design/theme.css --out design` | Writes a first `tokens.json` and `tokens-report.md`. Refuses to overwrite without `--force`. |
 | `python3 tokens/extract.py --check design/tokens.json` | Validates the file (rules below). Exit 1 on an error. Run it before a build. |
 | `python3 tokens/contrast.py design/tokens.json` | WCAG 2 ratio of each declared pair in light and dark. Exit 1 under 4.5. |
+| `python3 tokens/showcase.py design/tokens.json --name Demo --out showcase.html` | One page for people: colours with contrast, fonts, spacing, radius, both themes. No script. |
 | `node node_modules/toolkit/tokens/build.mjs design/tokens.json design/tokens.css` | CSS custom properties, with Style Dictionary 5. Node 22; add `style-dictionary@5.8.1` to the repo's `devDependencies`. |
 
 The Python tools need 3.11+ and nothing else.
@@ -26,11 +27,11 @@ The Python tools need 3.11+ and nothing else.
 | `number` | plain number (opacity, line height) |
 | `string` | **not in the format.** CSS text the format cannot say: `calc()`, `clamp()`, `min()`, `max()`, `em`, keywords. |
 
-An alias is `"{tier.name}"` and resolves against the light set with the current set laid over it.
+An alias is `"{tier.name}"` and resolves against the base set with the current set laid over it.
 
 ## The file
 
-`sets` holds one token tree per set of overrides: `light` (all names), `dark`, and one for each other block of the CSS (media query, print, component selector). Each set is a tree of tiers. The container is ours; it is not a 2025.10 resolver document.
+`sets` holds one token tree per set of overrides: the base set (all names, the values of `:root`), the other theme, and one for each other block of the CSS (media query, print, component selector). Each set is a tree of tiers. The container is ours; it is not a 2025.10 resolver document.
 
 ```json
 {
@@ -46,7 +47,9 @@ An alias is `"{tier.name}"` and resolves against the light set with the current 
 ```
 
 - **Tiers:** `primitive`, `semantic`, `component`. A component never points at a primitive. The CSS name is the leaf name (`primitive.ink` gives `--ink`), so a leaf name is unique across tiers.
-- **Themes:** `dark` uses the same names as `light`; it adds none.
+- **Themes:** the other theme uses the same names as the base; it adds none.
+- **Which set is the base:** the name says what the set holds. A dark-first CSS gives the base set `dark` and the override `light`; the file then has `"base": "dark"` (no key means `light`). The evidence, in this order: `color-scheme` on `:root`; a `prefers-color-scheme` or `data-theme` block of the page (what `:not()` names does not count); the luminance of the ground against the text. With none, the base set is `base`, and the report says why.
+- **Files made before 0.19.0:** a dark-first one has a set `light` that holds the dark values. `--check` still passes (exit 0) and prints a `warning:` line on stderr. `extract.py --force` renames the sets (hand edits are lost; the built CSS is the same). Re-read a file only with the builder and `contrast.py` of 0.19.0 or later: older ones take `light` for the base.
 - **Targets:** where each set prints, in cascade order. One set can print in two places (dark by media query and by `data-theme`).
 - **Pairs:** text on ground, with optional `under` (the ground below a background that is not opaque) and `min` (default 4.5). The extractor copies them from `@pairs --fg/--bg` comment lines. It guesses none.
 - **Spelling:** `$extensions.com.apcanario.toolkit.css` on a token keeps the source CSS text, and the builder prints it. Without it the builder writes `$value` its own way. When you edit `$value`, edit or delete the spelling in every set of that name; `--check` fails on a mismatch.
@@ -56,6 +59,10 @@ The extractor guesses no tier: all is `primitive`. The report proposes semantic 
 ## Audit limits
 
 The report lists literal colours, `px`, `rem`, `s`, `ms`, font stacks, font weights and shadows that equal no token. It does not read `em`, `mm`, `pt`, `%`, named colours, or `@font-face` and `@page` blocks. Non-custom declarations such as `color-scheme` are not tokens: keep them in the repo's own CSS.
+
+## The showcase page
+
+`showcase.py` paints the page with the file's own ground, text and font. It guesses no pair: a ratio under a colour is that colour against the ground, and only a declared pair passes or fails. When the file does not say which colour is the ground, the page says so; `--ground` and `--text` choose one and the page says that too. `--fonts DIR` puts files named `Family Name@400.woff2` into the page; a font with no file is marked "not loaded". Type sizes, spacing and radius are found by token name (`fs-…`, `pad`, `gap`, `space-…`, `r`, `radius-…`); what the file does not name is not shown. Another program calls `render()` and `base_style()` and puts the parts in its own frame (the portfolio's `/systems/`). The component gallery in `ui/` shows components; this page shows tokens.
 
 ## The builder trial (2026-12-22)
 

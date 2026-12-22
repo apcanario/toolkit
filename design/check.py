@@ -23,7 +23,7 @@ TOOLKIT = HERE.parent
 sys.path.insert(0, str(TOOLKIT / "tokens"))
 
 import contrast  # noqa: E402
-from extract import NS, alias_target, flat, resolve, validate  # noqa: E402
+from extract import NS, alias_target, base_of, flat, resolve, validate  # noqa: E402
 
 LAYER = "@layer kit.tokens"
 # where each set of a direction's token file prints; the kit asks for .k-accent beside every --k- name
@@ -97,6 +97,8 @@ def token_findings(path: Path) -> list[str]:
     out = [f"{path.name}: {e}" for e in validate(doc)]
     if out:
         return out
+    if base_of(doc) != "light":   # a dark-first file of extract.py: `:root` is not the light theme
+        return [f"{path.name}: the base set is '{base_of(doc)}'; a product's token file has the light theme in :root"]
     ext = doc.get("$extensions", {}).get(NS, {})
     out += [f"{path.name}: no '{s}' set" for s in ("dark", "kit") if s not in doc["sets"]]
     if ext.get("targets") != TARGETS:

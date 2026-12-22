@@ -12,12 +12,7 @@ import json
 import sys
 from pathlib import Path
 
-from extract import NS, flat, resolve
-
-
-def luminance(rgb) -> float:
-    lin = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
-    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+from extract import NS, base_of, flat, luminance, resolve
 
 
 def ratio(a, b) -> float:
@@ -64,8 +59,8 @@ def check(doc: dict) -> tuple[list[str], int]:
     if not pairs:
         return ["FAIL no pairs declared"], 1
     lines, failed = [], 0
-    for theme in [t for t in ("light", "dark") if t in doc["sets"]]:
-        tokens = flat(doc["sets"], theme)
+    for theme in [t for t in ("light", "dark", "base") if t in doc["sets"]]:
+        tokens = flat(doc["sets"], theme, base_of(doc))
         for pair in pairs:
             label = f"{theme:5} --{pair['fg']} on --{pair['bg']}"
             found = measure(tokens, pair)

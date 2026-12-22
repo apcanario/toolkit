@@ -64,6 +64,12 @@ class Tokens(unittest.TestCase):
     def test_a_pair_that_is_not_declared(self):
         self.assertIn("is not declared", self.findings(lambda d: d["$extensions"][NS]["pairs"].pop(0)))
 
+    def test_a_dark_first_file_is_a_finding_and_no_crash(self):
+        def change(d):
+            d["sets"] = {"dark": d["sets"]["light"]}
+            d["$extensions"][NS].update(base="dark", targets=[], pairs=[])
+        self.assertIn("the base set is 'dark'", self.findings(change))
+
     def test_no_dark_set(self):
         def change(d):
             d["sets"].pop("dark")
