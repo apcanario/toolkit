@@ -1,6 +1,6 @@
 # ui/lib, ui/fronts and the switchboard
 
-One library that knows what a part does, one folder per app that knows how it looks, one page that shows both. The plan: `docs/plans/2026-12-22-ui-library.md`. Twelve parts (steps S1, S3, S4), two looks: esc and ram.
+One library that knows what a part does, one folder per app that knows how it looks, one page that shows both. The plan: `docs/plans/2026-12-22-ui-library.md`. Twelve parts (steps S1, S3, S4), four looks: esc, ram, rdr, rstr.
 
 ```
 python3 ui/gallery/front_tokens.py                        # the tokens of each look, from its app
@@ -29,11 +29,12 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 
 **An app that draws the state itself** (Preact, React) puts `data-controlled` on the part. The library then writes nothing in it, no role and no `tabindex` either: it sends `partchange` and moves the focus. `controlled` in the contract says what the app writes.
 
-**The tokens of a front end come from its app.** `design/app.tokens.json` is the app's file byte for byte; `design/gallery.json` says from which commit, and holds what the gallery adds (each with its reason) and the mode that the app does not have; `design/tokens.json` is made from the two. `python3 ui/gallery/front_tokens.py` writes it; the board does not build when one of the three does not agree. `python3 ui/gallery/front_tokens.py --app esc <clone of esc>` names each token that is different in the app now, and `--take` takes the new file.
+**The tokens of a front end come from its app.** `design/app.tokens.json` is the app's file byte for byte; `design/gallery.json` says from which commit, and holds what the gallery adds (each with its reason) and the mode that the app does not have; `design/tokens.json` is made from the two. `python3 ui/gallery/front_tokens.py` writes it; the board does not build when one of the three does not agree. `python3 ui/gallery/front_tokens.py --app esc <clone of esc>` names each token that is different in the app now, and `--take` takes the new file. An app with no token file (rstr): `source.file` is its CSS, and `add` holds the literals, each with the file of the app that has it.
 
 **Add a front end.** Make `ui/fronts/<app>/`: `components.css`, `markup/<part>.html`, `design/tokens.json` (as above, or written by hand for a look with no app), `roles.json`, `app.toml`, `fonts/` with the licences. The board finds the folder.
 - Put the tokens on `:host`, and the other mode on `:host([data-mode="…"])`. Put the text base (font, colour) on the app's own ground class, not on `:host`: the frame resets each cell.
 - In the markup, an element with `data-el` is a place: the live element takes its classes and moves there. An element with no `data-el` is decoration and has no words. A `dialog` and the region of a toast (`data-el="toast"`) are children of the cell itself.
+- A live element takes only the classes of its place. The live `dialog` and the live toast stand before the tile: `dialog[open] ~ .tile` lets the tile answer.
 - A note of a toast gets `display` on `:popover-open` only, and stays clear of `--foot`: what the page keeps free at its foot.
 - The board has tiles from 158 by 174 px to 595 by 280 px. A look fills its tile; a control keeps its size. Make the ground of the tile a size container: words take their size from it (`cqw`, `cqh`), and a wide or a high tile can show more. What an app does not have is drawn from its own rules and named in `app.toml`.
 - `@font-face` and `@property` go to the document: a font family has the name of the front end (`esc/Inter`), and two front ends cannot register one property.

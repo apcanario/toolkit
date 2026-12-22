@@ -4,7 +4,14 @@
 - After it: `learning` can set `paths.npm = ["kit/"]` and use `smoke.full_only` for its part `build`; a repo with private data sets `paths.data`; the vault's profile format gets both keys.
 - Left: `drift.py` does not compare the tag; a push to `main` that a workflow hides in a script is not seen by `--rules`.
 
-Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. Next rows of the plan: S6 to S8 (the other six looks), S9.
+Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. rdr and rstr are drawn the same way (step S6). Next rows of the plan: S7 (grv, wado-ryu), S8 (academy, rlx), S9.
+
+## Open from S6
+- Pictures: `docs/plans/s6/`, each part beside the app. Pedro looks at them and at `docs/plans/s1-switchboard.html`, now with four looks.
+- esc and ram: `.page:has(+ [data-el="toast"] :popover-open)` (ram: `.tile:has(...)`) never matches on the board, because the live note stands before the tile. So the pan of esc and the week of ram do not answer when the note opens. The form that works: `[data-el="toast"]:has(:popover-open) ~ .tile`. Not changed in S6.
+- rstr has no `design/tokens.json`. When the app gets one, `source.file` in `ui/fronts/rstr/design/gallery.json` names it, and the names leave `add`.
+- For S7 and S8: a class on a place is all that reaches a live element, a `style` or another attribute does not. A drawing that goes out of a control needs a box of its own that cuts it, or the board test calls it too wide.
+- A swap goes to each look in the tests now: with eight looks the test has 56 swaps.
 
 ## Open from S5
 - Pictures of each part beside the app: `docs/plans/s5/`. Pedro looks at them and at `docs/plans/s1-switchboard.html`.

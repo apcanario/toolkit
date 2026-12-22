@@ -76,8 +76,8 @@ button, summary { font: inherit; color: inherit; border: 0; background: none; cu
 
 /* ---- Switch: the knob of the app. Before the word a small print: blank paper when it is off, and on it is inked ---- */
 .layer { flex: 1; min-height: var(--target); display: flex; align-items: center; gap: clamp(7px, 4.4cqw, 14px); padding: 0 clamp(5px, 3.4cqw, 14px) 0 0; overflow: hidden; font-size: clamp(14px, 6.4cqw, 18px); border-radius: var(--radius); background: var(--plate); color: var(--ink-2); }
-.print { order: -1; align-self: stretch; flex: none; width: clamp(36px, 23cqw, 96px); height: auto; background: var(--inner); fill: var(--hair); border-right: 1px solid var(--hair); transition: background-color var(--time); }
-.print .st { fill: none; stroke: var(--hair); stroke-width: 4; } .pull { transform: translateX(-6px); transition: transform var(--time-deal) var(--deal); }
+.print { order: -1; align-self: stretch; flex: none; width: clamp(36px, 23cqw, 96px); height: auto; background: var(--inner); fill: var(--ink-3); border-right: 1px solid var(--hair); transition: background-color var(--time); }
+.print .st { fill: none; stroke: var(--ink-3); stroke-width: 4; } .pull { transform: translateX(-6px); transition: transform var(--time-deal) var(--deal); }
 .layer[aria-checked="true"] .print { background: var(--p); fill: var(--q); } .layer[aria-checked="true"] .st { stroke: var(--q); } .layer[aria-checked="true"] .two { fill: var(--t); } .layer[aria-checked="true"] .pull { transform: none; }
 .hap { --p: var(--alarm); --q: var(--alarm-ink); } .mot { --p: var(--klein); --q: var(--klein-acid); } .tim { --p: var(--citrus); --q: var(--citrus-violet); --t: var(--citrus-red); }
 .track { position: relative; flex: none; width: 42px; height: 26px; margin-left: auto; border-radius: 13px; background: var(--on); box-shadow: inset 0 0 0 var(--edge-width) var(--ink-3); }
@@ -92,7 +92,7 @@ button, summary { font: inherit; color: inherit; border: 0; background: none; cu
 .tone { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .half { background: var(--swiss-paper); container-type: size; }
 .dots { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(16, 1fr); }
-.dots i { --v: clamp(.08, 1.15 - (var(--k, 0) - var(--at) * 15) * .17, 1.15); background: radial-gradient(circle closest-side, var(--swiss-red) calc(var(--v) * 142%), transparent calc(var(--v) * 142% + 6%)) 0 0 / 100% calc(100cqw / 16); }
+.dots i { --d: calc(var(--k, 0) + .5 - var(--at) * 16); --v: calc(clamp(.07, .97 - var(--d) * .15, .97) + clamp(0, var(--d) * -99, .6)); background: radial-gradient(circle closest-side, var(--swiss-red) calc(var(--v) * 100%), transparent calc(var(--v) * 100% + 5%)) 0 0 / 100% calc(100cqw / 16); }
 .dots :nth-child(2) { --k: 1; } .dots :nth-child(3) { --k: 2; } .dots :nth-child(4) { --k: 3; } .dots :nth-child(5) { --k: 4; } .dots :nth-child(6) { --k: 5; } .dots :nth-child(7) { --k: 6; } .dots :nth-child(8) { --k: 7; }
 .dots :nth-child(9) { --k: 8; } .dots :nth-child(10) { --k: 9; } .dots :nth-child(11) { --k: 10; } .dots :nth-child(12) { --k: 11; } .dots :nth-child(13) { --k: 12; } .dots :nth-child(14) { --k: 13; } .dots :nth-child(15) { --k: 14; } .dots :nth-child(16) { --k: 15; }
 .slip { position: absolute; left: 0; bottom: 0; display: flex; flex-direction: column; padding: 7px 12px 8px 9px; background: var(--swiss-ink); color: var(--swiss-paper); }
@@ -145,14 +145,16 @@ button, summary { font: inherit; color: inherit; border: 0; background: none; cu
 .p4 { background: repeating-linear-gradient(var(--vapor-line) 0 1.5px, var(--vapor-floor) 1.5px 8px) 0 100% / 100% 36% no-repeat, linear-gradient(transparent 46%, var(--vapor-1) 46% 48%, transparent 48% 53%, var(--vapor-1) 53% 56%, transparent 56% 59%, var(--vapor-1) 59% 63%, transparent 63%), radial-gradient(circle closest-side at 50% 46%, var(--vapor-2) 78%, transparent 79%), var(--vapor-1); }
 .p5 { background: radial-gradient(circle closest-side at 68% 66%, var(--citrus-red) 82%, transparent 83%), linear-gradient(118deg, transparent 34%, var(--citrus-violet) 34.5% 60%, transparent 60.5%), repeating-linear-gradient(90deg, var(--citrus-ink) 0 3px, transparent 3px 8px) 0 0 / 100% 22% no-repeat, var(--citrus); }
 .p6 { background: repeating-radial-gradient(circle at 24% 84%, var(--klein-acid) 0 5%, transparent 5.5% 10%), var(--klein); }
+.p7 { background: radial-gradient(circle closest-side at 36% 60%, var(--swiss-ink) 98%, transparent), repeating-linear-gradient(58deg, var(--swiss-paper) 0 5px, transparent 5px 12px) 100% 0 / 52% 100% no-repeat, linear-gradient(var(--swiss-ink), var(--swiss-ink)) 0 100% / 100% 7% no-repeat, var(--alarm-sky); }
 .wide { height: 100%; }
 
 /* ---- Sheet: Kept. The posters that a person kept lie in a grid, and they are dealt when it opens ---- */
 .under { padding: 0; justify-content: flex-end; }
 .under > .stage { position: absolute; inset: 6px 6px 0; } .under > .stage .mini { width: 100%; height: 250px; max-height: 100%; aspect-ratio: auto; }
-.scrim { position: absolute; inset: 0; background: var(--scrim); }
+.scrim { position: absolute; inset: 0 0 40px; background: var(--scrim); }
 .drawer { box-shadow: 0 -1px 0 var(--hair); position: relative; display: flex; flex-direction: column; gap: 8px; height: calc(100% - 38px); padding: 8px 8px 8px; background: var(--plate); border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; }
 .drawer .plate { background: var(--inner); }
+.drawer .plate:not(:active, :hover) { box-shadow: inset 0 0 0 var(--edge-width) var(--edge); }
 .kept { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
 .cell { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); padding: 5px; border-radius: var(--radius); background: var(--inner); }
 .cell .mini { width: 100%; aspect-ratio: auto; box-shadow: none; }
@@ -202,7 +204,7 @@ button, summary { font: inherit; color: inherit; border: 0; background: none; cu
 .note:is(.acid, .rose)::after { content: ""; position: absolute; inset: auto 0 0; height: 15px; }
 .acid::after { background: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 10px); } .rose::after { background: radial-gradient(circle at 50% 100%, var(--klein-acid) 64%, transparent 68%) 0 0 / 22px 15px; }
 @container (min-width: 230px) { .note:is(.acid, .rose)::after { height: 24px; } .rose::after { background-size: 36px 24px; } }
-@container (min-width: 440px) { .keepsafe .note { padding: 16px 18px; padding-right: 46%; } .note:is(.acid, .rose)::after { inset: 0 0 0 auto; width: 42%; height: auto; } .acid::after { background: repeating-linear-gradient(90deg, currentColor 0 9px, transparent 9px 18px); } .rose::after { background-size: 62px 41px; } }
+@container (min-width: 440px) { .keepsafe .note { padding: 16px 18px; padding-right: 46%; } .note:is(.acid, .rose)::after { inset: 0 0 0 auto; width: 42%; height: auto; } .acid::after { background: repeating-linear-gradient(270deg, currentColor 0 9px, transparent 9px 18px); } .rose::after { background-size: 62px 41px; } }
 
 /* ---- Pager: the strip of posters. The one of now stands in the middle ---- */
 .pager { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) var(--target) / var(--target) 1fr var(--target); gap: var(--gap); align-items: center; --p: 1; }
@@ -244,12 +246,11 @@ button, summary { font: inherit; color: inherit; border: 0; background: none; cu
 /* ---- Row, drawn for the gallery: the text layers of the app as tickets: the time on the stub, a line of holes, the words. The one of now is printed ---- */
 .layers { flex: 1; display: grid; grid-auto-rows: 1fr; gap: var(--gap); list-style: none; }
 .layers li { position: relative; display: grid; grid-template-columns: var(--stub) 1fr; align-items: stretch; min-height: var(--target); overflow: hidden; border-radius: var(--radius); font-size: clamp(14px, 6.6cqw, 17px);
-  --stub: 68px; --hole: 6px; --print: linear-gradient(var(--plate), var(--plate)); background: radial-gradient(circle at var(--stub) 0, var(--ground) var(--hole), transparent calc(var(--hole) + .5px)), radial-gradient(circle at var(--stub) 100%, var(--ground) var(--hole), transparent calc(var(--hole) + .5px)), var(--print); }
+  --stub: 68px; --hole: 7px; --print: linear-gradient(var(--plate), var(--plate)); background: radial-gradient(circle at var(--stub) 0, var(--ground) var(--hole), transparent calc(var(--hole) + .5px)), radial-gradient(circle at var(--stub) 100%, var(--ground) var(--hole), transparent calc(var(--hole) + .5px)), repeating-linear-gradient(var(--ink-3) 0 3px, transparent 3px 7px) calc(var(--stub) - 1px) 50% / 2px calc(100% - 2 * var(--hole) - 10px) no-repeat, var(--print); }
 .layers span { display: grid; align-items: center; padding: 0 12px; white-space: nowrap; }
 .layers span + span { order: -1; padding: 0; justify-content: center; font: 400 clamp(12px, 6cqw, 15px)/1 var(--caption); color: var(--ink-2); }
-.layers span:first-child { border-left: 2px dotted var(--hair); }
 .layers li[aria-current="true"] { --print: linear-gradient(90deg, var(--klein-acid) var(--stub), var(--klein) var(--stub)); color: var(--klein-ink); }
-.layers li[aria-current="true"] span:first-child { font: 800 clamp(19px, 11.4cqw, 28px)/1 var(--swiss); letter-spacing: -.035em; border-color: var(--klein-acid); }
+.layers li[aria-current="true"] span:first-child { font: 800 clamp(19px, 11.4cqw, 28px)/1 var(--swiss); letter-spacing: -.035em; }
 .layers li[aria-current="true"] span + span { color: var(--alarm-ink); }
 
 /* ---- Toast, drawn for the gallery: Keep. The poster is stamped, and a small copy of it drops into the note ---- */

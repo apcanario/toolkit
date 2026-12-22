@@ -35,7 +35,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .btn:active:not(:disabled, [aria-disabled="true"]) { color: var(--c); background: color-mix(in srgb, var(--c) var(--tint-press), var(--bg)); box-shadow: inset 0 0 0 1px var(--c); }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: var(--dim); cursor: default; }
 .btn[aria-busy="true"] { border-style: dashed; border-color: currentColor; cursor: progress; }
-@container (min-width: 230px) { .mini { flex-direction: row; gap: 8px; } .btn { font-size: 14px; } .bloom .name, .note-at { font-size: 13px; } }
+@container (min-width: 230px) { .mini { flex-direction: row; gap: 8px; } .btn { font-size: 14px; } }
 .crop { position: absolute; inset: 0; overflow: hidden; }
 @media (hover: hover) { .btn:hover:not(:disabled, [aria-disabled="true"], :active) { border-color: currentColor; box-shadow: inset 0 -3px 0 var(--c); } .note-at:hover { background: linear-gradient(var(--lattice), var(--lattice)); } .turn:hover:not(:disabled) .rail::before, .lid:hover .arrow { background: var(--tx); } .range:hover { filter: brightness(1.2); } .box:hover { border-color: var(--tx); } }
 :is(.btn, .box, .range):focus-visible { outline: 1px solid var(--tx); outline-offset: 2px; box-shadow: 0 0 0 2px var(--bg); }
@@ -86,6 +86,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .note-at { position: relative; display: flex; align-items: flex-end; justify-content: center; padding: 0 0 5px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--mut); background: none; border: 0; }
 .note-at + .note-at { border-left: 1px dashed var(--range); }
 .note-at .pip { position: absolute; left: 50%; top: calc((100% - 26px) * var(--y)); translate: -50% -50%; background: var(--bg); }
+@container (min-width: 230px) { .note-at { font-size: 14px; } }
 .low { --y: .71; } .mid { --y: .455; } .high { --y: .2; }
 .note-at[aria-checked="true"] { font-weight: 700; color: var(--c); }
 .note-at:active { background: color-mix(in srgb, var(--c) var(--glow), transparent); color: var(--tx); }
@@ -118,6 +119,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
   flex: 1; display: grid; grid-template: auto minmax(0, 1fr) 44px / 1fr auto; align-items: baseline; min-height: 0;
   --s: clamp(0, (var(--at) - .24) / .14, 1); --r: clamp(0, (var(--at) - .56) / .14, 1);
 }
+@container (min-width: 230px) { .bloom .name { font-size: 14px; } }
 .bloom .value { font-size: clamp(18px, 12cqh, 30px); }
 .voices { position: relative; grid-column: 1 / -1; align-self: stretch; margin: 6px 6.5px 0; }
 .voices svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -140,12 +142,12 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 /* ---- Tabs: each layer has its hue, and its dial comes round when it opens ---- */
 .tab { padding: 0 2px; font-size: clamp(11px, 5cqw, 14px); letter-spacing: .06em; }
 .view { position: relative; flex: 1; min-height: 0; margin: -8px -8px 0; padding: 8px 10px; overflow: hidden; border-bottom: 1px solid var(--rule); background: radial-gradient(80% 90% at 90% 90%, color-mix(in srgb, var(--c) var(--cloud), transparent), transparent); }
-.view .radar { position: absolute; left: 50%; bottom: 0; width: 178px; translate: -50% 57%; }
+.view .radar { position: absolute; left: 50%; bottom: 0; width: 150px; translate: -50% 50%; }
 .view > :is(.name, .say) { position: relative; }
 .view .note { transition: transform var(--time-turn) var(--turn); }
 .view .ring path.wave { opacity: .9; } .view .ring:has(.wave) .still { opacity: 0; }
 @starting-style { .view .note { transform: rotate(calc(var(--a) - 120deg)); } }
-@container (min-width: 230px) { .view .radar { width: min(120cqw, (100cqh - 116px) * 2.05); } }
+@container (min-width: 230px) { .view .radar { width: min(104cqw, (100cqh - 122px) * 2.05); } }
 @container (min-width: 340px) {
   .view { display: flex; flex-direction: column; justify-content: center; padding-left: 22px; }
   .view .radar { left: auto; right: 6%; bottom: auto; top: 50%; width: auto; height: calc(100% - 4px); translate: 0 -50%; }
@@ -155,21 +157,22 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 
 /* ---- Sheet, drawn for the gallery. In its cell stands the first screen of the app: the scope, the held voices, the controls. It opens as a scope
    does: from a line. On a wide screen it is the right column of the app ---- */
-.scope { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--rule); }
-.scope .radar { width: min(100cqw - 18px, 330px); }
+.scope { position: relative; flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; overflow: hidden; border: 1px solid var(--rule); }
+/* cut at the line through its middle: the upper half of the dial */
+.scope .radar { width: calc((100cqh - 88px) * 2); align-self: end; translate: 0 50%; }
 .scope .note { transition: transform calc(1.6 * var(--time-turn)) var(--turn); }
 dialog[open] ~ .tile .note { transform: rotate(calc(var(--a) + 180deg)); }
 .strip { position: relative; flex: none; height: 24px; border: 1px solid var(--rule); background: linear-gradient(90deg, var(--tick) 1px, transparent 1px) 4px 50% / 24px 14px repeat-x, linear-gradient(90deg, var(--tick) 1px, transparent 1px) 4px 50% / 6px 5px repeat-x; }
 .strip::before { content: ""; position: absolute; left: 7%; top: 2px; width: 7px; height: 18px; background: var(--tx); }
 .strip i { position: absolute; top: 7.5px; width: 7px; height: 7px; background: var(--c); }
-.knobs { display: none; }
+.held { display: none; }
 .open { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; color: var(--tx); font-size: clamp(11px, 7cqw, 13px); letter-spacing: .04em; border-color: var(--mut); }
 .open .arrow { rotate: 180deg; }
 @container (min-height: 340px) {
   .tile .scope { flex: none; aspect-ratio: 1; }
-  .knobs { flex: 1; min-height: 0; display: grid; align-content: space-evenly; padding: 0 2px; }
-  .knobs i { height: 1px; background: var(--mut); --p: 38%; } .knobs i:nth-child(2) { --p: 66%; } .knobs i:nth-child(3) { --p: 12%; } .knobs i:nth-child(4) { --p: 80%; } .knobs i:nth-child(5) { --p: 47%; }
-  .knobs i::after { content: ""; display: block; width: 11px; height: 11px; margin-left: var(--p); translate: 0 -5px; background: var(--c); }
+  .tile .scope .radar { width: min(100cqw - 18px, 330px); translate: none; }
+  .held { position: relative; flex: 1; min-height: 0; display: block; padding: 12px 0; border: 1px solid var(--rule); background: linear-gradient(var(--sweep), var(--sweep)) 46% 0 / 1px 100% no-repeat; }
+  .held svg { width: 100%; height: 100%; } .held path { stroke: var(--c); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
   .open { min-height: 52px; }
 }
 .sheet {
@@ -182,7 +185,7 @@ dialog[open] ~ .tile .note { transform: rotate(calc(var(--a) + 180deg)); }
 .sheet[open]::backdrop { opacity: 1; }
 @starting-style { .sheet[open] { clip-path: inset(calc(50% - 1px) 0); } .sheet[open]::backdrop { opacity: 0; } }
 .sheet > * { flex: none; }
-.sheet .scope { height: 132px; } .sheet .scope .radar { width: 300px; }
+.sheet .scope { height: 132px; } .sheet .scope .radar { width: 262px; }
 .top { align-items: center; }
 .top .sub { flex: 1; }
 .done { flex: none; padding: 0 18px; }
@@ -192,7 +195,7 @@ dialog[open] ~ .tile .note { transform: rotate(calc(var(--a) + 180deg)); }
 .body .main { margin-top: 8px; }
 @media (min-width: 1000px) {
   .sheet { inset: 0 0 0 auto; width: 400px; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 16px; border: 0; border-left: 1px solid var(--mut); }
-  .sheet .scope { flex: 1 1 160px; height: auto; min-height: 0; } .sheet .scope .radar { width: 330px; }
+  .sheet .scope { flex: 1 1 160px; height: auto; min-height: 0; } .sheet .scope .radar { width: 330px; align-self: center; translate: none; }
 }
 
 /* ---- Disclosure, drawn for the gallery: the rule after a name is a line with no sound. Open it, and the line sounds ---- */
@@ -217,7 +220,7 @@ dialog[open] ~ .tile .note { transform: rotate(calc(var(--a) + 180deg)); }
 /* ---- Pager: five rings, five places. The dot of the ring comes round to twelve o'clock, and that ring sounds ---- */
 .pager { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) 44px / 44px 1fr 44px; gap: 8px; align-items: center; justify-items: center; }
 .pager .scope { grid-column: 1 / -1; align-self: stretch; justify-self: stretch; border: 0; margin: -4px 0 0; }
-.pager .radar { width: min(100cqw, 100cqh - 54px); }
+.pager .radar { width: min(100cqw, 100cqh - 54px); align-self: center; translate: none; }
 .pager .value { font-size: clamp(15px, 9.4cqw, 22px); }
 .step { width: 44px; padding: 0; display: grid; place-items: center; color: var(--tx); border-color: var(--mut); }
 .step .arrow { background: var(--tx); scale: 1.2; } .back { rotate: 90deg; } .arrow.on { rotate: -90deg; }
@@ -230,7 +233,7 @@ dialog[open] ~ .tile .note { transform: rotate(calc(var(--a) + 180deg)); }
 
 /* ---- Field, drawn for the gallery: the pad with one number on it, and the ruler of the days under it ---- */
 .entry { flex: 1; display: flex; flex-direction: column; gap: 6px; min-height: 0; }
-.entry .say { flex: none; font-size: 12px; line-height: 18px; color: var(--mut); }
+.entry .say { flex: none; width: fit-content; background: var(--bg); font-size: 12px; line-height: 18px; color: var(--mut); }
 .scale { position: relative; flex: 1; min-height: 60px; }
 .count { height: 100%; padding: 0 12px 6px 34px; font-size: clamp(52px, 46cqh, 150px); text-align: right; letter-spacing: -.04em; background: linear-gradient(var(--lattice) 1px, transparent 1px) 0 0 / 100% 12px, var(--bg); }
 /* the scale of the pad at its left; under the number the bar of the pitch that sounds */
@@ -238,7 +241,7 @@ dialog[open] ~ .tile .note { transform: rotate(calc(var(--a) + 180deg)); }
 .scale .bar { position: absolute; right: 14px; bottom: 13%; width: clamp(56px, 48cqh, 150px); height: 3px; background: var(--c); }
 /* where the tile is wide, the glide that came to this note */
 .glide { display: none; position: absolute; left: 23px; top: 18%; width: calc(100% - 37px - clamp(56px, 48cqh, 150px)); height: calc(69% + 1px); }
-.glide path { stroke: var(--c); stroke-width: 2; vector-effect: non-scaling-stroke; opacity: .7; }
+.glide path { stroke: var(--c); stroke-width: 3; vector-effect: non-scaling-stroke; }
 .scale:has([aria-invalid="true"]) { .bar { height: 11px; background: repeating-linear-gradient(90deg, var(--red) 0 2px, transparent 2px 5px); } .marks { --c: var(--red); } }
 .say:has(+ .wrong:not([hidden])) { display: none; }
 .entry .wrong { color: var(--red); font-weight: 700; }
@@ -271,8 +274,8 @@ dialog[open] ~ .tile .note { transform: rotate(calc(var(--a) + 180deg)); }
 
 /* ---- Toast, drawn for the gallery: the thump. A tap makes the flat line beat, and the note opens from its middle ---- */
 .hit { position: relative; flex: 1; display: grid; place-items: center; padding: 0; font-size: 15px; font-weight: 700; letter-spacing: .16em; color: var(--c); border-color: var(--c); background: none; }
-/* the word stands on a block of its own, in the middle of the ripple */
-.hit::before { content: ""; position: absolute; left: 50%; top: 50%; width: 88px; height: 48px; translate: -50% -50%; background: var(--bg); border: 1px solid var(--c); z-index: -1; }
+/* the word stands on a block of its own, and the beat begins at its edges */
+.hit::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(34%, 74px); height: 48px; translate: -50% -50%; background: var(--bg); border: 1px solid var(--c); z-index: -1; }
 .hit { isolation: isolate; } .hit .crop, .hit .thump { z-index: -2; }
 .thump { position: absolute; inset: 14% 0; width: 100%; height: 72%; transform: scaleY(.42); transition: transform .5s var(--turn); }
 .thump path { stroke: var(--c); stroke-width: 1.8; vector-effect: non-scaling-stroke; }
@@ -298,7 +301,7 @@ dialog[open] ~ .tile .note { transform: rotate(calc(var(--a) + 180deg)); }
   .glide { display: block; } .entry .sub { font-size: 14px; } .entry .say { font-size: 15px; }
   .water .big { font-size: 34px; }
   .water .say { font-size: 18px; max-width: 46%; }
-  .water { padding: 18px; }
+  .water { padding: 18px; } .tag { padding: 8px 14px; font-size: 14px; }
   .times li { font-size: 19px; padding-inline: 14px; }
 }
 @media (max-width: 379px) { .pad:not(.water) { padding-inline: 6px; } .fold { margin-inline: -6px; } .view { margin: -8px -6px 0; } .row { gap: 6px; } }
