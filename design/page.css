@@ -1,0 +1,22 @@
+/* toolkit design 1: what every direction shares. The kit does not paint the page; this does, with tokens only. A direction's layout.css comes after it. */
+@layer kit.reset { h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; } ul, ol { list-style: none; } }
+:root { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--ks-bg); color: var(--ks-fg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  font-family: var(--d-body-font); font-size: var(--d-body-size); font-weight: var(--d-body-weight); line-height: var(--d-body-leading); letter-spacing: var(--d-body-track);
+}
+main {
+  box-sizing: border-box; display: flex; flex-direction: column; gap: var(--d-space-l); min-block-size: 100dvh;
+  padding: max(var(--d-gutter), env(safe-area-inset-top)) max(var(--d-gutter), env(safe-area-inset-right)) max(var(--d-gutter), env(safe-area-inset-bottom)) max(var(--d-gutter), env(safe-area-inset-left));
+}
+main > * { min-inline-size: 0; }
+.d-display { font-family: var(--d-display-font); font-size: var(--d-display-size); font-weight: var(--d-display-weight); line-height: var(--d-display-leading); letter-spacing: var(--d-display-track); }
+h1, h2, .d-title { font-family: var(--d-title-font); font-size: var(--d-title-size); font-weight: var(--d-title-weight); line-height: var(--d-title-leading); letter-spacing: var(--d-title-track); }
+.d-label { font-family: var(--d-label-font); font-size: var(--d-label-size); font-weight: var(--d-label-weight); line-height: var(--d-label-leading); letter-spacing: var(--d-label-track); }
+.d-quiet { color: var(--ks-muted); }
+.d-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--d-space-m); }
+.d-head, .d-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--d-space-s); }
+.d-num { font-variant-numeric: tabular-nums; }

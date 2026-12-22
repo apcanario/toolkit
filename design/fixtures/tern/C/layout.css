@@ -1,0 +1,6 @@
+/* Cards in the order of the content, tabs at the foot. */
+.d-list { padding: 0 var(--d-space-m); background: var(--ks-surface); border: var(--ks-border) solid var(--ks-line); border-radius: var(--ks-radius); }
+.d-list > :last-child { border-block-end: none; }
+.d-what { flex: 1; }
+.d-sum { display: flex; justify-content: space-between; align-items: baseline; }
+.d-nav { position: sticky; inset-block-end: 0; margin: auto calc(-1 * var(--d-gutter)) calc(-1 * var(--d-gutter)); }
