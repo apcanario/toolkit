@@ -174,24 +174,32 @@ pushes() {   # a workflow of the repo's own that pushes a branch: the ruleset wo
   return 1
 }
 
+sum() { echo "  $r: guard $1" >> "$tmp/sum"; }     # for the summary at the end of --rules
+
 rules() {
   case "$(gh api "repos/$OWNER/$r" --jq .private 2>/dev/null | tr -d '\r')" in
     false) ;;
-    true) echo "$r: SKIPPED. It is private: rulesets need a paid plan."; return 0 ;;
-    *) fail "GitHub does not show this repo to you."; return 1 ;;
+    true) echo "$r: SKIPPED. It is private: rulesets need a paid plan."; sum "not proved to start (private, skipped)"; return 0 ;;
+    *) fail "GitHub does not show this repo to you."; sum "NOT proved to start"; return 1 ;;
   esac
-  clone || return 1
-  if flow=$(pushes); then
-    echo "$r: SKIPPED. Its workflow $flow pushes to the repo, and the ruleset would stop a push to main."; return 0
-  fi
+  clone || { sum "NOT proved to start"; return 1; }
   if ! ( cd "$tmp/$r" && "$py" "$here/install.py" . --check ) > "$tmp/out" 2>&1; then
-    echo "$r: REFUSED. main does not have the guard of toolkit $tag. Merge the guard pull request first."; return 1
+    echo "$r: REFUSED. main does not have the guard of toolkit $tag. Merge the guard pull request first."
+    sum "NOT proved to start (its pull request is not merged)"; return 1
   fi
-  if [ "$dry" = yes ]; then GUARD_OWNER="$OWNER" sh "$here/ruleset.sh" "$r"
-  else GUARD_OWNER="$OWNER" sh "$here/ruleset.sh" --apply "$r"; fi
+  set -- "$r"; also="ruleset on main"
+  if flow=$(pushes); then
+    echo "$r: NOTE. Its workflow $flow pushes to the repo, and a ruleset would stop a push to main. It gets all but the ruleset."
+    set -- --no-ruleset "$r"; also="no ruleset on main ($flow pushes)"
+  fi
+  if [ "$dry" = yes ]; then GUARD_OWNER="$OWNER" sh "$here/ruleset.sh" "$@"; return; fi
+  GUARD_OWNER="$OWNER" sh "$here/ruleset.sh" --apply "$@" 2>&1 | tee "$tmp/rules"
+  if grep -q "^$r: DONE\. guard runs (proved)" "$tmp/rules"; then sum "proved to start, $also"
+  else sum "NOT proved to start, or a step failed: see its line above"; return 1; fi
 }
 
 tag_it || exit 1
 bad=0
 for r in "$@"; do ( $mode ) < /dev/null || bad=1; done
+if [ -f "$tmp/sum" ] && [ "$dry" = no ]; then echo "SUMMARY"; cat "$tmp/sum"; fi
 exit $bad

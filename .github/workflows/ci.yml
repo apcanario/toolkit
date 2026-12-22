@@ -37,7 +37,14 @@ jobs:
           set -euo pipefail
           node ui/check.mjs
           python3 ui/gallery/build.py --check
-          cd ui && npx playwright test && npx playwright test -c gallery.config.ts
+          cd ui && npx playwright test kit.spec && npx playwright test -c gallery.config.ts
+
+      - name: Library and switchboard (the swap at CPU 6x, the parts, the same tests in WebKit)
+        run: |
+          set -euo pipefail
+          npx playwright install --with-deps webkit
+          python3 ui/gallery/board_build.py --one-file
+          cd ui && UI_WEBKIT=1 npx playwright test swap lib
 
       - name: Design directions (three looks of an invented product, rule pack, four pictures)
         run: python3 design/directions.py design/fixtures/tern --out "$RUNNER_TEMP/tern"

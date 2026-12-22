@@ -1,0 +1,12 @@
+/* The neutral frame inside the shadow root. It owns the tracks of the grid and nothing in a cell: a front end draws the ground, the padding and the density. */
+:host { all: initial; display: block; }
+[data-grid] { display: grid; height: 100%; gap: 12px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(268px, 1.8fr) minmax(176px, 1fr); }
+/* one block size per row, and no size from the content: no theme moves the layout */
+[data-item] { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: 6px; min-width: 0; min-height: 0; contain: size; }
+[data-item="slider"] { grid-column: 1 / -1; }
+/* a page rule on * reaches the host, and text values go down from there: each cell begins again. Custom properties (the tokens) still go in */
+[data-cell] { all: initial; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; }
+@media (min-width: 720px) {
+  [data-grid] { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(268px, 1fr); gap: 20px; }
+  [data-item="slider"] { grid-column: auto; }
+}

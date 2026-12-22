@@ -1,0 +1,11 @@
+name = "ram"
+line = "A planner for one day with four slots and no more."
+live = "https://apcanario.github.io/ram/"
+source = "https://github.com/apcanario/ram"
+
+[new]
+modes = ["dark"]
+parts = ["slider"]
+
+[not_shown]
+traits = ["text that code fits to its box", "speech", "the strike that is drawn on a done row"]

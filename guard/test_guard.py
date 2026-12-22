@@ -972,24 +972,34 @@ exit 0"""), **who, "GUARD_URL": str(self.top / "bare")}
             self.assertIn("behind: DRY RUN.", got.stdout)
             self.assertNotIn("STOP", got.stdout)
 
-    def test_rules_skip_a_private_repo_and_one_whose_workflow_pushes(self):
+    def test_rules_skip_a_private_repo_and_set_no_ruleset_where_a_workflow_pushes(self):
         flow = "on: push\njobs:\n  site:\n    steps:\n      - run: |\n          if git pull && git push --quiet origin HEAD:main; then exit 0; fi\n"
-        self.repo("snapshots", **{".github/workflows/site.yml": flow})
+        self.repo("snapshots", old=False, **{".github/workflows/site.yml": flow})
         self.repo("late")
         self.repo("plain", old=False, **{".github/workflows/site.yml": "on: push\n# git push is not used\njobs: {}\n"})
         script = self.toolkit / "guard/ruleset.sh"
-        script.write_text('echo "ruleset $*"\n')
+        script.write_text('echo "ruleset $*"\nfor r in "$@"; do :; done\n[ "$r" = broken ] && { echo "$r: STOP. x"; exit 1; }\n'
+                          'echo "$r: DONE. guard runs (proved), and so on"\n')
+        self.repo("broken", old=False)
         self.sh("git", "commit", "-qam", "fake", cwd=self.toolkit)
         self.sh("git", "push", "-q", "origin", "main", cwd=self.toolkit)
-        code, out = self.run_it("--rules", "secret-one", "snapshots", "plain")
-        self.assertEqual(code, 0, out)
+        code, out = self.run_it("--rules", "secret-one", "snapshots", "plain", "broken")
+        self.assertEqual(code, 1, out)
         self.assertEqual(out.splitlines()[1:], [
             "secret-one: SKIPPED. It is private: rulesets need a paid plan.",
-            "snapshots: SKIPPED. Its workflow site.yml pushes to the repo, and the ruleset would stop a push to main.",
-            "ruleset --apply plain"])
+            "snapshots: NOTE. Its workflow site.yml pushes to the repo, and a ruleset would stop a push to main. It gets all but the ruleset.",
+            "ruleset --apply --no-ruleset snapshots", "snapshots: DONE. guard runs (proved), and so on",
+            "ruleset --apply plain", "plain: DONE. guard runs (proved), and so on",
+            "ruleset --apply broken", "broken: STOP. x",
+            "SUMMARY",
+            "  secret-one: guard not proved to start (private, skipped)",
+            "  snapshots: guard proved to start, no ruleset on main (site.yml pushes)",
+            "  plain: guard proved to start, ruleset on main",
+            "  broken: guard NOT proved to start, or a step failed: see its line above"])
         code, out = self.run_it("--rules", "late")
         self.assertEqual((code, out.splitlines()[1:]), (1, [
-            f"late: REFUSED. main does not have the guard of toolkit {self.tag}. Merge the guard pull request first."]))
+            f"late: REFUSED. main does not have the guard of toolkit {self.tag}. Merge the guard pull request first.",
+            "SUMMARY", "  late: guard NOT proved to start (its pull request is not merged)"]))
         self.assertIn("ruleset plain", self.run_it("--dry-run", "--rules", "plain")[1])
 
 
@@ -1137,6 +1147,15 @@ class Ruleset(FakeGh):
         self.assertEqual(code, 0, out)
         self.assertIn("'guard-main' updated", out)
         self.assertEqual((len(self.db["policies"]), len(self.db["rulesets"])), (1, 1))
+
+    def test_without_the_ruleset_the_guard_is_still_switched_on_and_proved(self):
+        code, out = self.run_script("--apply", "--no-ruleset", "ram")
+        self.assertEqual(code, 0, out)
+        self.assertIn("ram: DONE. guard runs (proved), ruleset 'guard-main' NOT set, because a workflow of this repo pushes to main", out)
+        self.assertEqual((self.db["rulesets"], len(self.db["policies"]), self.db["label"], self.db["branch"]), ([], 1, True, False))
+        self.assertIn(("PATCH", ""), self.writes())                     # secret scanning
+        self.assertNotIn(("POST", "rulesets"), self.writes())
+        self.assertNotIn("POST repos/apcanario/ram/rulesets", self.run_script("--no-ruleset", "ram")[1])
 
     def test_no_ruleset_when_guard_does_not_run(self):
         for checks in ({"gate": "success"}, {"gate": "success", "guard": "failure"}):

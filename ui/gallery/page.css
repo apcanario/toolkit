@@ -1,0 +1,46 @@
+/* The page: system font, one grey scale, no accent, no radius above 2 px. At 390 px: the title, the grid, the switches at the foot. */
+:root {
+  color-scheme: light; --ground: #ececec; --plate: #ffffff; --bar: #dedede; --text: #171717; --quiet: #575757; --edge: #b9b9b9;
+  --foot: calc(90px + env(safe-area-inset-bottom));
+}
+:root[data-mode="dark"] { color-scheme: dark; --ground: #191919; --plate: #3d3d3d; --bar: #262626; --text: #f2f2f2; --quiet: #ababab; --edge: #4d4d4d; }
+/* scroll-lock of lib.css, for the sheets in the shadow root */
+:root[data-sheet-open] { overflow: hidden; }
+* { box-sizing: border-box; margin: 0; }
+body {
+  display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; padding: env(safe-area-inset-top) 16px var(--foot); background: var(--ground); color: var(--text);
+  font: 400 13px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%;
+}
+header { display: flex; align-items: baseline; justify-content: space-between; padding: 14px 0 12px; }
+h1 { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+header p, .cap span { color: var(--quiet); }
+.cap span { overflow: hidden; text-overflow: ellipsis; }
+#grid { flex: 1 0 auto; height: 480px; }
+.cap { all: initial; display: flex; justify-content: space-between; gap: 6px; min-height: 16px; font: 400 11px/16px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); white-space: nowrap; overflow: hidden; }
+
+#bar { position: fixed; z-index: 1; inset: auto 0 0; display: flex; gap: 8px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--ground); border-top: 1px solid var(--edge); }
+fieldset { position: relative; flex: 1; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); min-width: 0; padding: 0; border: 0; border-radius: 2px; background: var(--bar); }
+legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* the marker slides under the names */
+fieldset::before { content: ""; position: absolute; inset: 4px auto 4px 4px; width: calc((100% - 8px) / var(--n)); border-radius: 2px; background: var(--plate); translate: calc(var(--i) * 100%) 0; transition: translate .12s ease-out; }
+.switch { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; border-radius: 2px; font-size: 15px; font-weight: 500; color: var(--quiet); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.switch:has(:checked) { color: var(--text); }
+.switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.dots { display: flex; }
+.dots i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--quiet); }
+.dots i + i { margin-left: -4px; }
+#mode { flex: none; width: 56px; min-height: 56px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 2px; background: var(--bar); color: var(--text); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#mode svg { width: 22px; height: 22px; transition: rotate .12s ease-out; }
+#mode[aria-pressed="true"] svg { rotate: 180deg; }
+.switch:has(:focus-visible), #mode:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+@media (min-width: 720px) {
+  body { display: grid; grid-template: auto minmax(420px, 460px) / minmax(0, 1fr) auto; align-content: center; column-gap: 24px; row-gap: 20px; max-width: 1200px; margin: 0 auto; padding: 32px 40px; }
+  header { align-items: center; justify-content: flex-start; gap: 14px; padding: 0; }
+  h1 { font-size: 22px; }
+  #bar { position: static; padding: 0; border: 0; }
+  fieldset { width: 280px; flex: none; }
+  #grid { grid-column: 1 / -1; height: auto; min-height: 420px; }
+  .cap { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { fieldset::before, #mode svg { transition: none; } }

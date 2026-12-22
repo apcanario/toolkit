@@ -2,6 +2,7 @@
 # Sets the rules of `main` on GitHub. For Pedro, on the laptop, with his own `gh` login (Git Bash or Linux).
 #   sh guard/ruleset.sh ram                 dry run: reads GitHub, prints each call, changes nothing
 #   sh guard/ruleset.sh --apply ram rdr     does it. Run it again at any time: it updates the same things.
+#   sh guard/ruleset.sh --apply --no-ruleset x   all but the ruleset: for a repo with a workflow that pushes to main
 # In this order: 1. a policy that lets guard.yml run (GitHub blocks pull_request_target in public repos by default);
 # 2. a test pull request that proves it, closed again; 3. only then the ruleset, the label, secret scanning.
 # Exit 1 if a repo was refused or failed.
@@ -17,7 +18,9 @@ export MSYS_NO_PATHCONV=1    # Git Bash must not rewrite an argument as a Window
 
 apply=no
 if [ "$1" = "--apply" ]; then apply=yes; shift; fi
-if [ $# -eq 0 ]; then echo "Usage: sh guard/ruleset.sh [--apply] <repo> [<repo> ...]"; exit 2; fi
+ruleset=yes; flag=""
+if [ "$1" = "--no-ruleset" ]; then ruleset=no; flag="--no-ruleset "; shift; fi
+if [ $# -eq 0 ]; then echo "Usage: sh guard/ruleset.sh [--apply] [--no-ruleset] <repo> [<repo> ...]"; exit 2; fi
 case "$*" in *--*) echo "Unknown option. --apply must come first."; exit 2 ;; esac
 gh api user --jq .login >/dev/null 2>&1 || { echo "gh is not logged in. Run: gh auth login"; exit 2; }
 scopes=$(gh api -i user 2>/dev/null | tr -d '\r' | sed -n 's/^[Xx]-[Oo][Aa]uth-[Ss]copes: *//p')
@@ -198,11 +201,16 @@ one() {
   allow || return 1
   prove || return 1
 
+  if [ $ruleset = no ]; then
+    verb="NOT set, because a workflow of this repo pushes to main: a red check does not block a merge here"
+    [ -n "$rule" ] && verb="was there before and was not changed"
+  else
   if [ -n "$rule" ]; then method=PUT; path="$at/rulesets/$rule"; verb=updated
   else method=POST; path="$at/rulesets"; verb=created; fi
   send $method "$path" <<JSON || { echo "$r: FAILED. The policy works, but GitHub refused the ruleset: $err"; return 1; }
 $(rules)
 JSON
+  fi
   label="label OK"
   read_api "$at/labels/guard-change" --jq .name | grep -q '^guard-change$' || send POST "$at/labels" <<'JSON' || label="label NOT made"
 {"name": "guard-change", "color": "ff6b6b", "description": "Pedro read this change to the rules"}
@@ -217,5 +225,5 @@ JSON
 
 bad=0
 for r in "$@"; do one "$r" || bad=1; done
-[ "$apply" = no ] && echo "Nothing was changed. To do it: sh guard/ruleset.sh --apply $*"
+[ "$apply" = no ] && echo "Nothing was changed. To do it: sh guard/ruleset.sh --apply $flag$*"
 exit $bad
