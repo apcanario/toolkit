@@ -18,7 +18,7 @@ The Python tools need 3.11+ and nothing else.
 
 ## Adopt step 2: commit the built CSS
 
-1. `python3 <toolkit>/guard/install.py <repo>` copies `tokens/check.mjs` to `tools/tokens.mjs` in a repo with `design/tokens.json` and writes it into `.agent/guard.lock`: `verify.sh` fails on an edited copy, `install.py --check` and `drift/` on an old one. Do not copy it by hand.
+1. `python3 <toolkit>/guard/install.py <repo>` copies `tokens/check.mjs` to `tools/tokens.mjs` in a repo with `design/tokens.json` and a CSS that is built from it (write the scripts of step 2 first, or an empty `tokens.css`), and writes it into `.agent/guard.lock`: `verify.sh` fails on an edited copy, `install.py --check` and `drift/` on an old one. Do not copy it by hand.
 2. `package.json`: `"tokens": "node tools/tokens.mjs --write"`; end `"test"` with `&& node tools/tokens.mjs`.
 3. `npm run tokens` writes `tokens.css` beside the page, not under `design/` (deploy filters skip `design/**`).
 4. Take the custom properties out of the old CSS and load `tokens.css` before it.

@@ -1,5 +1,9 @@
 # Next
 
+**Now (`v0.27.0`, 2026-12-22, step P12):** after the merge Pedro runs, on the laptop, the paste in `guard/README.md` ("Who updates the guard in a repo") with each repo, merges the pull requests, then the same paste with `--rules`. Not seen yet: that script against GitHub and on Windows; `gate.yml` with `paths.npm` or a Python Playwright on a runner.
+- After it: `learning` can set `paths.npm = ["kit/"]` and use `smoke.full_only` for its part `build`; a repo with private data sets `paths.data`; the vault's profile format gets both keys.
+- Left: `drift.py` does not compare the tag; a push to `main` that a workflow hides in a script is not seen by `--rules`.
+
 Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. Next rows of the plan: S2 (front check), then S5 (esc and ram drawn from the apps).
 
 ## Open from S1, S3, S4

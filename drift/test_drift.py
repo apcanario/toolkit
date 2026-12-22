@@ -352,6 +352,8 @@ class GuardAndTemplateUpdates(Case):
         with contextlib.redirect_stdout(io.StringIO()):
             install.install(self.repo)
         self.put("design/tokens.json", "{}\n")
+        self.assertEqual(self.found(), [])                    # no CSS is built from it: a theme written by hand
+        self.put("www/tokens.css", ":root {}\n")
         self.assertEqual(self.found(), ["guard files missing: tokens.mjs"])
         with contextlib.redirect_stdout(io.StringIO()):
             install.install(self.repo)
@@ -382,9 +384,16 @@ class Nightly(Case):
         self.assertEqual([f[0] for f in self.row()["found"]], ["guard", "router"])
 
     def test_with_the_workflow_there_is_nothing_to_say(self):
-        self.put(".github/workflows/full-nightly.yml", "name: full\non:\n  schedule:\n    - cron: '0 3 * * *'\njobs: {}\n")
+        body = (drift.TOOLKIT / "workflows/full-nightly.yml").read_text(encoding="utf-8")
+        self.put(".github/workflows/full-nightly.yml", body.replace("TOOLKIT_REF: v0.3.0", "TOOLKIT_REF: " + "a" * 40))
         row = self.row()
         self.assertEqual((row["found"], row["purpose"]), ([], []))
+
+    def test_an_old_copy_of_the_workflow_is_named_until_the_repo_says_why(self):
+        self.put(".github/workflows/full-nightly.yml", "name: full\non:\n  schedule:\n    - cron: '0 3 * * *'\njobs: {}\n")
+        self.assertIn("full-nightly.yml is not the toolkit's", self.row()["purpose"][0])     # the reason in the profile
+        self.change(".agent/profile.toml", '[on_purpose]\nnightly = "the row gate runs every check"\n', "")
+        self.assertRegex(self.found()[0], r"^full-nightly\.yml is not the toolkit's: take the new copy")
 
 
 if __name__ == "__main__":

@@ -2,8 +2,8 @@
 """Copy the guard into a repo, or say whether a repo has it unchanged. Standard library, Python 3.11+.
 
     install.py <repo>            copy the files, merge .claude/settings.json, write .agent/guard.lock
-                                 one run is enough: it does not depend on backlog/; run it again only when
-                                 design/tokens.json is new (then it adds tools/tokens.mjs) or to update
+                                 one run is enough: it does not depend on backlog/; run it again only to update,
+                                 or when the CSS is built from design/tokens.json (then it adds tools/tokens.mjs)
     install.py <repo> --check    change nothing; exit 1 when a file is missing or not this version
     install.py --list            the files that a repo gets
 """
@@ -13,6 +13,7 @@ import json
 import os
 import pathlib
 import sys
+import tomllib
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -22,7 +23,7 @@ FILES = {p.relative_to(HERE / "files").as_posix(): p for p in sorted((HERE / "fi
 SEEDS = {".github/dependabot.yml": FILES.pop(".github/dependabot.yml")}     # written only when the repo has none
 FILES[".agent/gate.py"] = ROOT / "gate" / "gate.py"
 FILES[".agent/board.py"] = ROOT / "board" / "board.py"                      # used when the repo has backlog/
-TOKENS = {"tools/tokens.mjs": ROOT / "tokens" / "check.mjs"}                # only when the repo has the token file
+TOKENS = {"tools/tokens.mjs": ROOT / "tokens" / "check.mjs"}                # only when the CSS is built from the token file
 TOKEN_FILE = "design/tokens.json"
 # Written only when the repo has none, and not asked for by --check: a guard that was installed before it stays whole.
 GITLEAKS = {".gitleaks.toml": HERE / "gitleaks.toml"}
@@ -36,8 +37,42 @@ sys.dont_write_bytecode = True
 spec.loader.exec_module(guard)
 
 
-def wanted(repo):
-    return {**FILES, **(TOKENS if (repo / TOKEN_FILE).is_file() else {})}
+def by_hand(repo):
+    """`[on_purpose]` `tokens = "<reason>"` of the profile: the CSS is written by hand, also when it is called tokens.css."""
+    path = repo / ".agent" / "profile.toml"
+    said = tomllib.loads(path.read_text(encoding="utf-8")).get("on_purpose") if path.is_file() else None
+    return isinstance(said, dict) and isinstance(said.get("tokens"), str) and bool(said["tokens"].strip())
+
+
+def builds_css(repo):
+    """Is a CSS file built from the token file? A `tokens.css`, or a program of the repo that calls tools/tokens.mjs.
+
+    design/tokens.json alone says nothing: it can be extracted from a theme that a person writes."""
+    if not (repo / TOKEN_FILE).is_file() or by_hand(repo):
+        return False
+    for top, folders, names in os.walk(repo):
+        at = pathlib.Path(top).relative_to(repo)
+        folders[:] = [f for f in folders if f not in ("node_modules", ".git", ".agent", ".agents", ".claude", "__pycache__")
+                      and (at / f).as_posix() not in ("docs", "backlog", "portfolio", "scripts/guard", ".github/actions")]
+        for name in names:
+            if name == "tokens.css":
+                return True
+            path = at / name
+            if (name == "package.json" or name.endswith((".py", ".sh", ".mjs", ".js", ".ts", ".yml", ".yaml"))) \
+                    and path.as_posix() not in TOKENS and (repo / path).is_file() and (repo / path).stat().st_size < 1_000_000 \
+                    and next(iter(TOKENS)) in (repo / path).read_text(encoding="utf-8", errors="replace"):
+                return True
+    return False
+
+
+def locked(repo):
+    return read_json(repo / guard.LOCK).get("files", {})
+
+
+def wanted(repo, check=False):
+    """`check`: a copy that the lock names is compared also when the program that calls it is not seen (drift/)."""
+    has = builds_css(repo) or (check and not by_hand(repo) and (repo / TOKEN_FILE).is_file() and any(n in locked(repo) for n in TOKENS))
+    return {**FILES, **(TOKENS if has else {})}
 
 
 def version():
@@ -78,7 +113,7 @@ def write(path, text):
 
 
 def install(repo):
-    files = wanted(repo)
+    files, before = wanted(repo), locked(repo)
     want = read_json(HERE / "settings.json")
     settings = merge_settings(read_json(repo / SETTINGS), want)      # first: a broken file stops here, nothing written
     for name, src in files.items():
@@ -96,6 +131,11 @@ def install(repo):
                   f"(the name tools/tokens.mjs): add the `[[allowlists]]` block of the toolkit's guard/gitleaks.toml to it")
     write(repo / SETTINGS, json.dumps(settings, indent=2) + "\n")
     (repo / ".claude" / "hooks" / OLD_HOOK).unlink(missing_ok=True)
+    for name in TOKENS:                        # locked before, and nothing in the repo uses it
+        path = repo / name
+        if name in before and name not in files and path.is_file() and guard.digest(path.read_bytes()) == before[name]:
+            path.unlink()
+            print(f"removed {name}: no CSS here is built from {TOKEN_FILE}, and no program calls it")
     lock = {"toolkit": version(), "files": {n: guard.digest(s.read_bytes()) for n, s in sorted(files.items())}}
     write(repo / guard.LOCK, json.dumps(lock, indent=2) + "\n")
     print(f"installed {len(files)} files, {SETTINGS} merged, {guard.LOCK} written (toolkit {version()})")
@@ -105,7 +145,7 @@ def install(repo):
 
 def check(repo):
     bad = []
-    for name, src in wanted(repo).items():
+    for name, src in wanted(repo, check=True).items():
         path = repo / name
         if not path.is_file():
             bad.append(f"MISSING  {name}")
@@ -127,7 +167,7 @@ def main(argv=None):
     p.add_argument("--list", action="store_true")
     a = p.parse_args(argv)
     if a.list:
-        print("\n".join([*FILES, *(f"{n}  (when the repo has {TOKEN_FILE})" for n in TOKENS),
+        print("\n".join([*FILES, *(f"{n}  (when the CSS is built from {TOKEN_FILE})" for n in TOKENS),
                          *(f"{n}  (when the repo has none)" for n in [*SEEDS, *GITLEAKS]),
                          f"{SETTINGS}  (merged)", f"{guard.LOCK}  (written)"]))
         return 0

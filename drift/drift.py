@@ -26,7 +26,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(TOOLKIT / "gate"))
 from gate import glob_re  # noqa: E402  the same globs as the gate
 
-ROOT_FILES = ("AGENTS.md", "CLAUDE.md", ".copier-answers.yml", "design/tokens.json", "tools/tokens.mjs")
+ROOT_FILES = ("AGENTS.md", "CLAUDE.md", ".copier-answers.yml", "design/tokens.json", "tools/tokens.mjs", "package.json")
 FOLDERS = (".agent/", ".agents/", ".claude/", ".github/", "scripts/guard/", "scripts/release/", "backlog/")
 HEAD = "## How work runs here"
 GATE_WARN, GATE_FAIL = 600, 1200
@@ -81,6 +81,8 @@ def gh(path):
 def wanted(path, only):
     if only and not any(path == o or (o.endswith("/") and path.startswith(o)) for o in only):
         return False
+    if path.rsplit("/", 1)[-1] == "tokens.css":       # install.py --check: is the CSS built from the token file?
+        return not path.startswith(("docs/", "node_modules/")) and "/node_modules/" not in path
     return path in ROOT_FILES or path.startswith(FOLDERS)
 
 
@@ -399,9 +401,19 @@ def hook(files):
     return [("hook", "hook", f"SessionStart hook calls a file that is missing: {', '.join(gone)}", "")] if gone else []
 
 
-def nightly(files):
-    """A repo with the guard and no nightly run: every check must then be in the row gate, and the repo says so."""
-    if ".github/workflows/gate.yml" not in files or ".github/workflows/full-nightly.yml" in files:
+def nightly(files, toolkit=TOOLKIT):
+    """A repo with the guard and no nightly run: every check must then be in the row gate, and the repo says so.
+
+    A copy of the workflow is compared with the toolkit's; the commit of the toolkit and the pins of actions do not count."""
+    name = ".github/workflows/full-nightly.yml"
+    if name in files:
+        digest_of = load_guard(toolkit).digest
+        have, want = (digest_of(re.sub(rb"(?m)^(\s*TOOLKIT_REF:).*$", rb"\1", body.replace(b"\r\n", b"\n")))
+                      for body in (files[name], (toolkit / "workflows" / "full-nightly.yml").read_bytes()))
+        return [] if have == want else [("nightly", "nightly", "full-nightly.yml is not the toolkit's: take the new copy "
+                "(`template/tasks.py nightly`, in the repo), or say why it is your own in `.agent/profile.toml`: "
+                "`[on_purpose]` `nightly = \"<reason>\"`", "")]
+    if ".github/workflows/gate.yml" not in files:
         return []
     return [("nightly", "nightly", "no full-nightly.yml: add it (`template/tasks.py nightly`, or `workflows/`), or say "
              "why not in `.agent/profile.toml`: `[on_purpose]` `nightly = \"<reason>\"`", "")]
@@ -497,7 +509,7 @@ def check_repo(entry, cfg, folder=None, api=gh, toolkit=TOOLKIT):
             checks.append(lambda: template(files, toolkit))
         elif not entry.get("only"):
             row["notes"].append(f"template: not yet adopted ({cfg['guard_waits']})")
-    checks += [lambda: deploy(files), lambda: nightly(files)]
+    checks += [lambda: deploy(files), lambda: nightly(files, toolkit)]
 
     def released():
         found, words = release(files, toolkit)
@@ -594,6 +606,14 @@ def page(rows, cfg, today):
 
 # ---------- repair ----------
 
+def like(old, new):
+    """The new text as bytes, with the line ends and the byte order mark that the file had."""
+    data = new.replace("\r\n", "\n")
+    if old.count(b"\r\n") * 2 > old.count(b"\n"):
+        data = data.replace("\n", "\r\n")
+    return (b"\xef\xbb\xbf" if old.startswith(b"\xef\xbb\xbf") and not data.startswith("\ufeff") else b"") + data.encode("utf-8")
+
+
 def fix(folder, cfg, entry):
     """Router text, CLAUDE.md and the deploy filter of a checkout. Return what was done and what was not."""
     folder, done = pathlib.Path(folder), []
@@ -601,7 +621,7 @@ def fix(folder, cfg, entry):
     files = read_dir(folder)
 
     def put(name, body):
-        (folder / name).write_bytes(body.encode("utf-8"))
+        (folder / name).write_bytes(like(files.get(name, b""), body))
         done.append(f"repaired {name}")
 
     if "AGENTS.md" in files and "router" not in purpose and router(files, cfg["router_text"]):
@@ -622,7 +642,7 @@ def fix_deploy(folder, purpose=(), keys=None):
     files = read_dir(folder)
 
     def put(name, body):
-        (folder / name).write_bytes(body.encode("utf-8"))
+        (folder / name).write_bytes(like(files.get(name, b""), body))
         done.append(f"repaired {name}")
 
     for name, filters in deploy_flows(files):

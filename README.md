@@ -27,7 +27,7 @@ This repository is **public**. No private data, no content from the private vaul
 
 ## How to consume (pinned commit)
 
-Always pin a full commit id so consuming repos stay reproducible. `git ls-remote https://github.com/apcanario/toolkit main` gives the newest one. Tags stop at `v0.5.0`.
+Always pin a full commit id so consuming repos stay reproducible. `git ls-remote https://github.com/apcanario/toolkit main` gives the newest one. There is no tag between `v0.5.0` and `v0.27.0`; from then on `guard/update-all.sh` makes each one.
 
 - **Node tools** (`devDependencies` in `package.json`):
   ```json

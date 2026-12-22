@@ -7,6 +7,25 @@
 - `ui/fronts/{esc,ram}/`: a first drawing of the nine new parts from the same tokens; step S5 draws them from the apps.
 - CI: three jobs at the same time, and `check` is green when they are. The time of a swap is measured alone.
 
+## 2026-12-22 — v0.27.0 (Step P12, the gaps that thirteen repos reported)
+**Files that the guard locks: each repo with the guard is behind after this.** One command for all: `sh guard/update-all.sh <repo> ...` (`guard/README.md`).
+- `guard/update-all.sh` (new): a branch, `install.py`, `verify.sh`, a pull request and the label `guard-change` in each repo; `--rules` after the merges, with a summary that says where `guard` was proved to start; `--dry-run`. `ruleset.sh --no-ruleset`: the policy, the label and secret scanning for a repo whose workflow pushes to `main`. It makes the tag of the toolkit's version when it is missing.
+- `gate.yml`: `npm ci` also in the folders of `paths.npm`; Chromium also for a Playwright in `requirements.txt`.
+- `verify.sh`: the last line names what did not run here. Tests that fail because a package is missing (their output names it): "packages missing: run ...", and it lets go; each other failure stays one, and on GitHub it stays a failure. The session start says it too.
+- zizmor asks GitHub only in Actions, else `--offline`. `tools.sh` needs no Docker and has a default folder, `.git/guard/bin`.
+- `gate.py`: `unit.map` without `unit.related` is refused; `unit.slow` and `quarantine.tests` work with `python3 -m unittest`, and are refused for `node --test` and pytest; `smoke.full_only`. A file name with a letter outside ASCII is matched (git gave it in quotes).
+- `paths.data` in the profile: folders with private data. They are docs, and no tool names a file in them.
+- `tools/tokens.mjs` (the locked copy), `.gitleaks.toml` and `.gitleaksignore` are not source for the docs check.
+- After the review: `smoke.full_only` with every part and no `unit.full` is refused; `.gitattributes` keeps LF in `*.sh`.
+- `install.py`: `tools/tokens.mjs` only where the CSS is built from `design/tokens.json`.
+
+Not locked:
+- `template/adopt.py`: an app in `<folder>/android/app`; no second changelog entry; an old gate or board is known by its words; `git ls-remote --tags` for pins; `persist-credentials: false`; a warning when the whole folder is uploaded; Markdown is content only where a workflow deploys; folders that no program names are docs in a text repo; a table cell with several lines; scripts that name `BACKLOG.md`; no `ruleset.sh` for a private repo; line ends and last newline stay; an entry goes under `[Unreleased]` where there is one.
+- `adopt.py --no-guard` writes no guard file; store text is found outside `store/` too (`kit/play/listing.md`).
+- `drift/`: a `full-nightly.yml` that is not the toolkit's is named (the commit of the toolkit aside), or `[on_purpose]` `nightly` gives the reason. `[on_purpose]` `tokens`: the CSS is written by hand, so no `tools/tokens.mjs`.
+- `template/tasks.py nightly`: works with no `package.json`, and pins the commit of this toolkit.
+- `release/README.md`: a computed `versionCode` must read `VERSION_CODE`. `design/README.md`: no `style-dictionary`.
+
 ## 2026-12-22 — Step S1: the switchboard seed (no version)
 - `ui/lib/`: the behaviour of button, sheet and slider with no look, one file per part, the contract of each part, and `lib.css` with three rules. `mount(root)` works on the document and on a shadow root and refuses a second mount.
 - `ui/fronts/esc/`, `ui/fronts/ram/`: the looks of the two apps for these parts in light and dark. What an app does not have (light in esc; dark and the slider in ram) is marked on the page.

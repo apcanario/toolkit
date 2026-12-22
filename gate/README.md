@@ -7,10 +7,12 @@ Lean test gate: from the files changed since a base ref, run only what they can 
    `gate.force` (full unit suite and every part: package.json, vite/vitest config, test helpers), `gate.source`
    (files given to `vitest related`), `gate.shared` (hashed into every part), `unit.typecheck|related|full|slow`,
    `unit.map` (a file a test reads by path -> that test), `smoke.build|command|parts_env|parts|default|default_for|map`
-   (changed-file glob -> parts), `seed.small` (env of the small seed tier), `quarantine.parts|tests`.
+   (changed-file glob -> parts), `smoke.full_only` (parts that only the full run has; not every part, unless there is a `unit.full`), `seed.small` (env of the small seed tier), `quarantine.parts|tests`.
    **A changed file in none of these lists** (kind `unlisted`) runs `unit.full` and the parts in `smoke.default`; with no
    default, every part. The gate prints a note that names the file. List it: in `gate.docs` when it needs no test.
    A file listed only in `gate.shared` starts no step: it changes each fingerprint, the plan is `nothing` and the gate prints a note that names it.
+   `unit.map` needs `unit.related`, the command that gets the test files: without it the config is refused.
+   Folders in `paths.data` of `.agent/profile.toml` are docs; the plan counts their files and names none.
    **A command is one program.** `gate.py` starts it with no shell, so `a && b` would run `a` alone, with the rest as
    its arguments, and pass. The config is refused when `unit.typecheck|related|full` or `smoke.build|command` holds
    `&&`, `||`, `|`, `;`, `<` or `>` outside quotes; the message names the key. Two programs: one script of the repo
@@ -27,7 +29,9 @@ Lean test gate: from the files changed since a base ref, run only what they can 
 6. Ledger: `.gate/ledger.json` keeps per step its fingerprint (hash of its files, command and env), result and seconds.
    A step green on its fingerprint is skipped, so a run killed by a restart resumes. `--fresh` ignores it.
 7. Quarantine: a flaky part or test file goes in `quarantine` only with a dated line and two failing runs. The row
-   gate leaves it out and names it; the full run still runs it.
+   gate leaves it out and names it; the full run still runs it. Test files (`unit.slow`, `quarantine.tests`) are left
+   out with `--exclude` (vitest). `python3 -m unittest` has no such option, so `gate.py` runs it and leaves them out.
+   `node --test` and pytest are refused when one of the two lists is not empty.
 8. Tests: `python3 -m unittest` in `gate/`.
 
 Measured on rstr in step B1 (2026-12-21): see `adopt/rstr-measure.md`.
