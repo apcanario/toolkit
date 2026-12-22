@@ -2,6 +2,8 @@
 import importlib.util
 import json
 import os
+import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -64,8 +66,9 @@ class WorkflowsTemplateTests(unittest.TestCase):
             self.assertIsInstance(triggers, dict)
             self.assertIn("schedule", triggers)
             self.assertIn("workflow_dispatch", triggers)
-            self.assertEqual(doc["permissions"]["issues"], "write")
+            self.assertEqual(doc["permissions"], {"contents": "read"})
             jobs = doc["jobs"]
+            self.assertEqual(jobs["report"]["permissions"], {"issues": "write"})
             self.assertEqual(set(jobs.keys()), {"plan", "unit", "parts", "report"})
             self.assertIs(jobs["parts"]["strategy"]["fail-fast"], False)
             self.assertEqual(jobs["report"]["if"], "always()")
@@ -79,6 +82,19 @@ class WorkflowsTemplateTests(unittest.TestCase):
         for step in uploads:
             self.assertIn("path: .gate/", step)
             self.assertIn("\n          include-hidden-files: true\n", step)
+
+    def test_every_action_has_a_commit_and_no_checkout_keeps_the_token(self):
+        with open(os.path.join(HERE, "full-nightly.yml"), encoding="utf-8") as fh:
+            raw = fh.read()
+        for use in re.findall(r"uses: (.+)", raw):
+            self.assertRegex(use, r"^actions/[\w-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+$")
+        self.assertEqual(raw.count("uses: actions/checkout@"), raw.count("persist-credentials: false"))
+
+    @unittest.skipUnless(shutil.which("zizmor") or os.environ.get("CI"), "zizmor is not installed here")
+    def test_zizmor_has_no_finding(self):
+        got = subprocess.run(["zizmor", "--offline", "--min-severity=medium", os.path.join(HERE, "full-nightly.yml")],
+                             capture_output=True, text=True)
+        self.assertEqual(got.returncode, 0, got.stdout)
 
     def test_nightly_unit_invocation_against_gate(self):
         """Verify the unit job pattern runs typecheck + unit at GATE_TIER=full without smoke parts."""
