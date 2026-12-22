@@ -139,6 +139,20 @@ class Product(unittest.TestCase):
             self.assertTrue((self.repo / f"test-results/first-look-{theme}.png").is_file(), theme)
         self.assertNotIn("assets", self.sh(self.repo, "git", "check-ignore", "-v", "www/assets/logo.svg", ok=False))
 
+    def test_1b_the_release_path_is_in_the_product_and_in_its_gate(self):
+        for name, src in load("release", ROOT / "release" / "release.py").FILES.items():
+            self.assertEqual(self.read(name), (ROOT / "release" / src).read_text(encoding="utf-8"), name)
+        before = {p: p.read_bytes() for p in self.repo.rglob("*") if p.is_file() and "node_modules" not in p.parts}
+        out = self.sh(self.repo, "python3", "scripts/release/release.py", "open", "--bump", "minor", "--dry-run")
+        self.assertIn("would run: gh api repos/{owner}/{repo}/pulls", out)
+        self.assertEqual({p: p.read_bytes() for p in before}, before)
+        self.assertIn("pwa: OK", self.sh(self.repo, "npm", "run", "page"))
+        title = self.repo / "fastlane" / "metadata" / "android" / "en-US" / "title.txt"
+        title.parent.mkdir(parents=True)
+        title.write_text("x" * 31, encoding="utf-8")  # planted
+        self.assertIn("31 characters, Play takes 30", self.sh(self.repo, "sh", "scripts/guard/verify.sh", "--base", "HEAD", ok=False))
+        shutil.rmtree(self.repo / "fastlane")
+
     def test_2_an_update_brings_the_change_and_keeps_the_product_text(self):
         self.change(self.repo, "AGENTS.md", "## Product rules", "## Product rules\n- OUR RULE.")
         self.change(self.repo, "www/index.html", "This is the first page.", "OUR TEXT.")
