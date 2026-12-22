@@ -9,6 +9,7 @@ One way to manage design values in every repo. The values stay in each repo (`de
 | `python3 tokens/extract.py design/theme.css --out design` | Writes a first `tokens.json` and `tokens-report.md`. Refuses to overwrite without `--force`. |
 | `python3 tokens/extract.py --check design/tokens.json` | Validates the file (rules below). Exit 1 on an error. Run it before a build. |
 | `python3 tokens/contrast.py design/tokens.json` | WCAG 2 ratio of each declared pair in light and dark. Exit 1 under 4.5. |
+| `python3 tokens/showcase.py design/tokens.json --name Demo --out showcase.html` | One page for people: colours with contrast, fonts, spacing, radius, both themes. No script. |
 | `node node_modules/toolkit/tokens/build.mjs design/tokens.json design/tokens.css` | CSS custom properties, with Style Dictionary 5. Node 22; add `style-dictionary@5.8.1` to the repo's `devDependencies`. |
 
 The Python tools need 3.11+ and nothing else.
@@ -58,6 +59,10 @@ The extractor guesses no tier: all is `primitive`. The report proposes semantic 
 ## Audit limits
 
 The report lists literal colours, `px`, `rem`, `s`, `ms`, font stacks, font weights and shadows that equal no token. It does not read `em`, `mm`, `pt`, `%`, named colours, or `@font-face` and `@page` blocks. Non-custom declarations such as `color-scheme` are not tokens: keep them in the repo's own CSS.
+
+## The showcase page
+
+`showcase.py` paints the page with the file's own ground, text and font. It guesses no pair: a ratio under a colour is that colour against the ground, and only a declared pair passes or fails. When the file does not say which colour is the ground, the page says so; `--ground` and `--text` choose one and the page says that too. `--fonts DIR` puts files named `Family Name@400.woff2` into the page; a font with no file is marked "not loaded". Type sizes, spacing and radius are found by token name (`fs-…`, `pad`, `gap`, `space-…`, `r`, `radius-…`); what the file does not name is not shown. Another program calls `render()` and `base_style()` and puts the parts in its own frame (the portfolio's `/systems/`). The component gallery in `ui/` shows components; this page shows tokens.
 
 ## The builder trial (2026-12-22)
 

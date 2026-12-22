@@ -13,6 +13,7 @@ sys.path[:0] = [str(HERE), str(HERE / "trial")]
 import compare  # noqa: E402
 import contrast  # noqa: E402
 import extract  # noqa: E402
+import showcase  # noqa: E402
 
 CSS = (HERE / "fixtures" / "theme.css").read_text(encoding="utf-8")
 
@@ -207,6 +208,56 @@ class Themes(unittest.TestCase):
             code, out = quiet(extract.main, ["--check", str(path)])
         self.assertEqual(code, 0, out)
         self.assertIn("warning: set 'light' holds a dark theme (--bg is darker than --fg)", out)
+
+
+class Showcase(unittest.TestCase):
+    CSS = (HERE / "fixtures" / "dark-first.css").read_text(encoding="utf-8")
+
+    def setUp(self):
+        self.doc = extract.build_document(self.CSS)
+
+    def test_both_themes_declared_pair_and_no_script(self):
+        out = showcase.page(self.doc, "Demo")
+        self.assertNotIn("<script", out)
+        self.assertNotIn(" style=", out)
+        self.assertIn("light and dark side by side", out)
+        self.assertIn("#0a0a0c", out)
+        self.assertIn("passes 4.5", out)
+        self.assertIn("prefers-color-scheme:dark", out)
+
+    def test_a_failing_pair_is_shown_as_failing(self):
+        doc = extract.build_document(":root{--bg:#fff;--fg:#000;--faint:#ccc} /* @pairs --faint/--bg */")
+        body = showcase.render(doc, "Demo")[0]
+        self.assertIn("1.60:1, fails 4.5", body)
+
+    def test_no_pair_and_no_ground_are_said(self):
+        doc = extract.build_document(":root{--a:#111;--b:#eee}")
+        body, css = showcase.render(doc, "Demo")
+        self.assertIn("declares no pair", body)
+        self.assertIn("does not say which colour is the ground", body)
+        self.assertIn("not measured", body)
+        self.assertEqual(css, "")
+        chosen = showcase.render(doc, "Demo", ground="b", text="a")[0]
+        self.assertIn("For this page it is b, with a as text.", chosen)
+        self.assertNotIn("not measured", chosen)
+
+    def test_a_file_made_before_is_labelled_by_its_colours(self):
+        old = {"sets": {"light": self.doc["sets"]["dark"], "dark": self.doc["sets"]["light"]},
+               "$extensions": {extract.NS: {"targets": [], "pairs": []}}}
+        self.assertEqual([(t.label, t.set) for t in showcase.themes(old)], [("Light", "dark"), ("Dark", "light")])
+
+    def test_nothing_from_the_file_reaches_css_or_html_raw(self):
+        css = ':root{--bg:#fff;--fg:#000;--x:"</style><script>a()</script>";--f:"a;}body{x:1", serif}'
+        out = showcase.page(extract.build_document(css), "<b>")
+        self.assertNotIn("<script", out)
+        self.assertNotIn("<b>", out)
+        self.assertEqual(out.count("</style>"), 1)
+        self.assertNotIn("body{x:1", out.split("</style>")[0])
+
+    def test_a_file_that_check_refuses_is_refused(self):
+        self.doc["sets"]["dark"]["primitive"]["bg"]["$type"] = "typography"
+        with self.assertRaises(ValueError):
+            showcase.render(self.doc, "Demo")
 
 
 class Compare(unittest.TestCase):
