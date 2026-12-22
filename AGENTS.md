@@ -20,12 +20,13 @@ Follow `system/pipeline/router.md` in `apcanario/personal-assistant-vault` when 
 - `tokens/` — Design Tokens 2025.10 schema, extractor and builder (step G1)
 - `lean/` — lean code report and budgets (step H1)
 - `workflows/` — reusable GitHub Actions templates (step B2)
+- `board/` — one file per backlog item, `WAITING.md` and `next.md` sweep (step P5)
 
 ## Checks and CI
 
 CI (`.github/workflows/ci.yml`) runs on every push and pull request:
 1. Packaging checks: `npm pack --dry-run` and `pip install --no-deps .`.
-2. Per-folder unit tests across all seven folders (passes when a folder has no tests yet).
+2. Per-folder unit tests across all folders with Python or Node tests (passes when a folder has no tests yet).
 
 ## Releases
 

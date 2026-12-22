@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22 — v0.9.0 (Step P5, board)
+- `board/board.py` (standard library): one file per item in `backlog/`; `next`, `claim`, `done`, `add`, `check`, `view`, `sweep`. Optional `due` field. `needs_pedro` requires full actions.
+- `board/test_board.py` (23 tests, one with two real git clones); CI runs them. `board/README.md`.
+- Not done: the `ram` pilot (the session could not attach that repo).
+
 ## 2026-12-22 — v0.8.0 (Step H1, lean report)
 - `lean/report.py` (standard library, Python 3.11+): detects the stack and writes `docs/lean-report.md` in the measured repo: findings (what, where, lines, impact, risk, effort, priority), totals, likely false positives, proposed `[budget]`. It changes no code.
 - Pinned: knip 6.53.0, jscpd 5.4.3, size-limit 14.3.0 (`npx`); ruff 0.17.6, vulture 2.16, deptry 0.25.1 (`pipx run`, or `uvx` without pipx). A tool that cannot run exits 2 and writes no report.
