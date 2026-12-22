@@ -4,6 +4,7 @@
 - `ui/fronts/{esc,ram}/`: all 12 parts in both modes, drawn beside the running apps at 390 px. What an app does not have takes the shape of its nearest relative: the switch of ram is the tick box of its focus view, its slider is a tile that fills with ink; the pager of esc is its breath ring, its rows are the bands of Slide, its toast button is the middle of the pan. The tabs of esc are its mode bar, so they are not marked as new any more.
 - Each tile is filled from 320 to 1920 px: words take their size from the tile, a wide or a high tile shows more.
 - `ui/gallery/front_tokens.py` (new): the tokens of a look are made from the token file of its app and a short list of what the gallery adds. The board does not build when they do not agree; `--app <name> <clone>` names each difference with the app as it is now.
+- `ui/gallery/board.js`: the page draws the other looks one time out of sight, on a copy that nobody reaches. The first swap in WebKit waited 230 to 490 ms for kinds of paint that the browser had not used yet. The swap test says the time of each swap. The `ui` job stops at six failures and at 20 minutes.
 - `ui/lib/parts/tabs.html`: a view has a title and a line, as in both apps. No library code changed.
 - The test that a page rule does not reach the grid sets no padding on the page now: the words take their size from the tile, so a narrower board has smaller words.
 

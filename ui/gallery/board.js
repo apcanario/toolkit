@@ -27,11 +27,12 @@ for (const name in fronts) {
 }
 
 // the live elements of each cell, by name, in the order of the bare markup
-const cells = [...grid.querySelectorAll('[data-cell]')].map(cell => {
+const cellsOf = root => [...root.querySelectorAll('[data-cell]')].map(cell => {
   const live = {};
   for (const el of cell.querySelectorAll('[data-el]')) (live[el.dataset.el] ??= []).push(el);
   return { cell, part: cell.dataset.cell, live, stamped: [] };
 });
+const cells = cellsOf(grid);
 // moveBefore keeps the focus and the state of a node that moves; Safari does not have it
 const move = 'moveBefore' in Element.prototype ? (to, el, before) => to.moveBefore(el, before) : (to, el, before) => to.insertBefore(el, before);
 
@@ -104,5 +105,24 @@ grid.addEventListener('click', e => { if (e.target.closest('[data-el="next"]')) 
 for (const sheet of grid.querySelectorAll('dialog')) new MutationObserver(() => page.toggleAttribute('data-sheet-open', sheet.open)).observe(sheet, { attributeFilter: ['open'] });
 // iOS shows :active only when the page listens for touches
 document.addEventListener('touchstart', () => {}, { passive: true });
-// each face is ready before the first tap needs it
-for (const face of document.fonts) face.load().catch(() => {});
+// Each face is ready before the first tap needs it, and so is each look. A browser pays one time for each new kind of paint (letters cut by a
+// gradient, a dashed line, a blur), and the first tap would wait for it: so the page draws the other looks one time on a copy that nobody sees or reaches.
+const drawn = () => new Promise(done => requestAnimationFrame(() => setTimeout(done)));
+async function warm(name) {
+  const away = document.createElement('div'), root = away.attachShadow({ mode: 'closed' }), front = fronts[name];
+  away.inert = true;
+  away.ariaHidden = 'true';
+  away.dataset.mode = modeOf(name);
+  away.style.cssText = `position:fixed;inset:0 auto auto 0;z-index:-1;width:${host.clientWidth}px;height:100%;overflow:hidden;opacity:.01;pointer-events:none`;
+  root.append(grid.querySelector('[data-grid]').cloneNode(true));
+  root.adoptedStyleSheets = [...ALWAYS, front.sheet, CUT];
+  for (const one of cellsOf(root)) {
+    one.stamped = one.cell.querySelectorAll(':not([data-el])');
+    dress(one, front.markup[one.part]);
+  }
+  document.body.append(away);
+  await drawn();
+  await drawn();
+  away.remove();
+}
+Promise.all([...document.fonts].map(face => face.load().catch(() => {}))).then(async () => { for (const name of names) if (name !== now.theme) await warm(name); });

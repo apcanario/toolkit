@@ -47,6 +47,13 @@ test(`a swap of the 12 parts at CPU 6x is under ${LIMIT} ms in ${RUNS} of ${RUNS
   expect(times.filter(t => t >= LIMIT), said).toEqual([]);
 });
 
+test('the copy that is drawn out of sight goes away, and nobody reaches it', async ({ page }) => {
+  await page.addInitScript(() => { const was = Element.prototype.attachShadow; Element.prototype.attachShadow = function (init) { (window as any).copy = [this, init.mode]; return was.call(this, init); }; });
+  await page.goto(`${FILE}?theme=esc`);
+  await expect.poll(() => page.evaluate(() => (window as any).copy?.[0].isConnected)).toBe(false);
+  expect(await page.evaluate(() => { const [el, mode] = (window as any).copy; return [el.inert, el.ariaHidden, mode]; })).toEqual([true, 'true', 'closed']);
+});
+
 test('the swap changes three sheets together', async ({ page }) => {
   await page.goto(`${FILE}?theme=esc`);
   const look = () => page.locator('#grid').evaluate(host => [host.shadowRoot!.adoptedStyleSheets.length, getComputedStyle(host.shadowRoot!.querySelector('[data-el="button"]')!).borderRadius]);
