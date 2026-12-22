@@ -107,7 +107,8 @@ export function verifySite(site            )       {
   test.describe.configure({ mode: 'parallel' });
   const meta = { pages: cfg.pages, widths: cfg.widths, themes: cfg.themes, rules: cfg.rules, allowEmpty: cfg.allowEmpty };
   for (const path of cfg.pages) for (const theme of cfg.themes) {
-    test(`${path} ${theme}`, async ({ browser, origin }, info) => {
+    // the annotation tells the reporter which tests are the pack's, so it can name one that did not finish
+    test(`${path} ${theme}`, { annotation: { type: 'verify', description: path } }, async ({ browser, origin }, info) => {
       const r = await checkTheme(browser, origin, path, cfg, theme);
       await info.attach('verify', { contentType: 'application/json', body: JSON.stringify({ ...r, meta }) });
       expect(r.findings.map(f => `${f.rule} [${f.width ?? '-'} ${f.via}] ${f.detail}`)).toEqual([]);

@@ -4,7 +4,9 @@
 - `verify/rules/contrast.ts`: HTML text that axe leaves "incomplete" (a pseudo-element, a ground smaller than the line, lines over different elements) is now computed by the pack: the text colour over everything painted under points of the text, with alpha and opacity, against axe's own threshold (3:1 for large text, else 4.5:1). Before, such text was only listed and the run passed at any contrast.
 - Still not measured, with the reason: an image, a gradient, a filter or a covering pseudo-element behind the text; a text shadow axe cannot read; text in a frame or shadow tree; SVG text.
 - `verify-report.json`: `not_measured` is now a list of `{ page, detail, cases }` (it was a list of selectors without a page). The log has one line per page with the elements, the cases and the reasons.
-- 6 new tests and 8 fixture pages.
+- The summary line gives the count and the pages of what is not measured.
+- A page test that does not finish (out of time, an error, never started) is counted and named: `verify: FAILED`, `ok: false` and `unfinished` in the report. Before, the line said `verify: ok` (the exit code was already 1), and a run where no test finished wrote no report.
+- 8 new tests and 9 fixture pages.
 - `workflows/full-nightly.yml`: `include-hidden-files: true` on the three ledger uploads; `actions/upload-artifact@v4` leaves out `.gate/` without it, so no ledger was uploaded. A test checks each upload. Repos that copied the template must copy the line too.
 
 ## 2026-12-22 — v0.10.0 (Step F3, motion)

@@ -20,7 +20,7 @@ Shared Playwright Test and axe-core rule pack for static sites. It replaces each
    ```
 4. Run `npx playwright install --with-deps chromium`, then `npx playwright test`.
 
-Output: the list reporter, the Playwright HTML report (`playwright-report/`) and `verify-report.json` (`ok`, `pages`, `widths`, `themes`, `failures`, `not_measured`, `examined`). Exit 1 on any finding.
+Output: the list reporter, the Playwright HTML report (`playwright-report/`) and `verify-report.json` (`ok`, `pages`, `widths`, `themes`, `failures`, `unfinished`, `not_measured`, `examined`). Exit 1 on any finding, and when a page test did not finish: the summary then says `verify: FAILED` and names the test.
 
 To use a Chromium that is already installed, set `VERIFY_CHROMIUM` to its path.
 
@@ -58,7 +58,7 @@ To use a Chromium that is already installed, set `VERIFY_CHROMIUM` to its path.
 
 For HTML text that axe leaves "incomplete", the pack takes 15 points on each line of the text, asks the browser what is painted there, and computes the ratio of the text colour over that stack, with alpha and opacity. The worst point counts.
 
-It stays **not measured** when the ground cannot be known: an image, a gradient, a filter or blend mode, a painted box or pseudo-element over or under the text, a text shadow, a frame or shadow tree. SVG text is always not measured when axe leaves it. `not_measured` in the report lists `{ page, detail, cases }`: `detail` has the selector and the reason; a case is one text at one width, theme, switch path and fold. The log prints one line per page. Not measured does not fail the run: read the list.
+It stays **not measured** when the ground cannot be known: an image, a gradient, a filter or blend mode, a painted box or pseudo-element over or under the text, a text shadow, a frame or shadow tree. SVG text is always not measured when axe leaves it. `not_measured` in the report lists `{ page, detail, cases }`: `detail` has the selector and the reason; a case is one text at one width, theme, switch path and fold. The log prints one line per page. Not measured does not fail the run, so the summary line gives the count and the pages: read them.
 
 ## Exemptions
 
