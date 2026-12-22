@@ -4,8 +4,13 @@ on:
   push:
   pull_request:
 
+# The jobs run at the same time, each about 5 minutes or less. `check` is the one name to ask for: it is green when all of them are.
 jobs:
-  check:
+  units:
+    strategy:
+      fail-fast: false
+      matrix:
+        folders: [gate narrative media tokens lean workflows board guard, ui design drift release template]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -23,14 +28,67 @@ jobs:
           npm pack --dry-run
           pip install --no-deps .
 
-      - name: Verify rule pack (dist up to date, then the planted-fault tests)
+      - name: Install the packages and Chromium
         run: |
-          set -euo pipefail
           npm ci
           npx playwright install --with-deps chromium
-          node verify/build.mjs
-          git diff --exit-code -- verify/dist || { echo "::error::verify/dist is stale: run node verify/build.mjs and commit"; exit 1; }
-          cd verify && npx playwright test
+
+      - name: Install media kit dependencies (same Playwright version, same Chromium; ffmpeg for the clips)
+        run: |
+          pip install playwright==1.66.1
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+
+      - name: Install the pinned tools of guard/ (gitleaks, actionlint, zizmor)
+        run: |
+          sh guard/files/scripts/guard/tools.sh "$RUNNER_TEMP/guard-bin" all
+          echo "$RUNNER_TEMP/guard-bin" >> "$GITHUB_PATH"
+
+      - name: Run folder unit tests
+        env:
+          FOLDERS: ${{ matrix.folders }}
+          GH_TOKEN: ${{ github.token }} # zizmor reads the tags of the actions
+        run: |
+          set -euo pipefail
+          pip install copier==9.19.1
+          for dir in $FOLDERS; do
+            ran=0
+            if find "$dir" -maxdepth 4 -type f -name '*_test.py' | grep -q .; then
+              python3 -m unittest discover -s "$dir" -p '*_test.py'
+              ran=1
+            fi
+            if find "$dir" -maxdepth 4 -type f -name 'test_*.py' | grep -q .; then
+              python3 -m unittest discover -s "$dir" -p 'test_*.py'
+              ran=1
+            fi
+            if [ -f "$dir/package.json" ] && node -e "const p=require('./$dir/package.json'); process.exit(p.scripts && p.scripts.test ? 0 : 1)" 2>/dev/null; then
+              npm --prefix "$dir" test
+              ran=1
+            elif find "$dir" -maxdepth 4 -not -path 'template/files/*' -type f \( -name '*.test.js' -o -name '*.test.mjs' \) | grep -q .; then
+              find "$dir" -maxdepth 4 -not -path 'template/files/*' -type f \( -name '*.test.js' -o -name '*.test.mjs' \) -print0 | xargs -0 node --test
+              ran=1
+            fi
+            if [ "$ran" -eq 0 ]; then
+              echo "[$dir] no tests yet — ok"
+            fi
+          done
+
+  ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the packages and Chromium
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
 
       - name: Component kit (names and literals, gallery current, behaviour, rule pack on the gallery)
         run: |
@@ -39,12 +97,40 @@ jobs:
           python3 ui/gallery/build.py --check
           cd ui && npx playwright test kit.spec && npx playwright test -c gallery.config.ts
 
-      - name: Library and switchboard (the swap at CPU 6x, the parts, the same tests in WebKit)
+      - name: Library and switchboard (the parts, the board at eight widths, the same tests in WebKit)
         run: |
           set -euo pipefail
           npx playwright install --with-deps webkit
           python3 ui/gallery/board_build.py --one-file
-          cd ui && UI_WEBKIT=1 npx playwright test swap lib
+          cd ui
+          # the time of a swap is measured with no other test beside it
+          UI_WEBKIT=1 npx playwright test swap.spec --grep "CPU 6x" --workers 1
+          UI_WEBKIT=1 npx playwright test swap lib --grep-invert "CPU 6x"
+
+  design:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the packages and Chromium
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Verify rule pack (dist up to date, then the planted-fault tests)
+        run: |
+          set -euo pipefail
+          node verify/build.mjs
+          git diff --exit-code -- verify/dist || { echo "::error::verify/dist is stale: run node verify/build.mjs and commit"; exit 1; }
+          cd verify && npx playwright test
 
       - name: Design directions (three looks of an invented product, rule pack, four pictures)
         run: python3 design/directions.py design/fixtures/tern --out "$RUNNER_TEMP/tern"
@@ -68,40 +154,12 @@ jobs:
           name: design-systems
           path: ${{ runner.temp }}/systems
 
-      - name: Install media kit dependencies (same Playwright version, same Chromium; ffmpeg for the clips)
-        run: |
-          pip install playwright==1.66.1
-          sudo apt-get update -q && sudo apt-get install -yq ffmpeg
-
-      - name: Install the pinned tools of guard/ (gitleaks, actionlint, zizmor)
-        run: |
-          sh guard/files/scripts/guard/tools.sh "$RUNNER_TEMP/guard-bin" all
-          echo "$RUNNER_TEMP/guard-bin" >> "$GITHUB_PATH"
-
-      - name: Run folder unit tests
+  check:
+    needs: [units, ui, design]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: All jobs passed
         env:
-          GH_TOKEN: ${{ github.token }} # zizmor reads the tags of the actions
-        run: |
-          set -euo pipefail
-          pip install copier==9.19.1
-          for dir in gate narrative media tokens lean workflows board guard ui design drift release template; do
-            ran=0
-            if find "$dir" -maxdepth 4 -type f -name '*_test.py' | grep -q .; then
-              python3 -m unittest discover -s "$dir" -p '*_test.py'
-              ran=1
-            fi
-            if find "$dir" -maxdepth 4 -type f -name 'test_*.py' | grep -q .; then
-              python3 -m unittest discover -s "$dir" -p 'test_*.py'
-              ran=1
-            fi
-            if [ -f "$dir/package.json" ] && node -e "const p=require('./$dir/package.json'); process.exit(p.scripts && p.scripts.test ? 0 : 1)" 2>/dev/null; then
-              npm --prefix "$dir" test
-              ran=1
-            elif find "$dir" -maxdepth 4 -not -path 'template/files/*' -type f \( -name '*.test.js' -o -name '*.test.mjs' \) | grep -q .; then
-              find "$dir" -maxdepth 4 -not -path 'template/files/*' -type f \( -name '*.test.js' -o -name '*.test.mjs' \) -print0 | xargs -0 node --test
-              ran=1
-            fi
-            if [ "$ran" -eq 0 ]; then
-              echo "[$dir] no tests yet — ok"
-            fi
-          done
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: test "$RESULTS" = "success success success"

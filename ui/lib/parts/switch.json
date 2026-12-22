@@ -1,0 +1,11 @@
+{
+  "part": "switch",
+  "elements": {"switch": "a button; it is the part, named by its words or aria-label"},
+  "states": {"off": "[aria-checked=\"false\"]", "on": "[aria-checked=\"true\"]", "hover": ":hover", "focus": ":focus-visible", "pressed": ":active", "disabled": ":disabled, [aria-disabled=\"true\"]"},
+  "events": {"click": "native", "partchange": "{on}, before the change. preventDefault() leaves the state to the app"},
+  "keys": {"Enter, Space": "turn it (native)"},
+  "sets": ["role switch", "aria-checked"],
+  "controlled": "the app writes the role and aria-checked",
+  "front_draws": ["on and off, so that one sees which is which without colour", "a focus mark with 3:1 against the ground", "a hit area of 44 by 44 px or more", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
+  "library_never": ["handles a drag of the thumb", "waits for a Save button: a switch acts at once; for a value that a form sends, use a checkbox"]
+}

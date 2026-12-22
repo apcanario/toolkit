@@ -5,7 +5,7 @@ source = "https://github.com/apcanario/ram"
 
 [new]
 modes = ["dark"]
-parts = ["slider"]
+parts = ["switch", "slider"]
 
 [not_shown]
 traits = ["text that code fits to its box", "speech", "the strike that is drawn on a done row"]

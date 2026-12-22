@@ -1,11 +1,13 @@
 // toolkit parts, core 1: finds parts by data-part, elements by data-el, and puts the listeners of each part on one root.
 // It makes no element, sets no class, reads no token. State is in ARIA and native attributes.
+// data-controlled on a part: the app draws the state. The library then writes nothing there; it sends partchange and moves the focus.
 //   import './button.js'; import { mount } from './core.js'; mount(document);
 const PARTS = new Map(), KEY = Symbol.for('toolkit.lib.roots');
 const EACH = '[data-part]';
+const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls', 'disabled', 'hidden', 'min', 'max', 'data-text', 'data-at', 'data-count', 'data-controlled'];
 let ids = 0;
 
-/** A part file calls this one time. sync(el, root): bring one part in line with its markup. on: {event: handler(e, root)}; opens(root): more to sync. */
+/** A part file calls this one time. sync(el, root): bring one part in line with its markup. on: {event: handler(e, root)}; opens(el, root): more to sync in el. */
 export function define(name, part) { PARTS.set(name, part); }
 
 export const all = (el, selector) => [...el.querySelectorAll(selector)];
@@ -15,14 +17,69 @@ export const give = (el, name, value) => { if (!el.hasAttribute(name)) el.setAtt
 // the part of this kind that holds the target of an event
 export const partOf = (e, name) => e.target.closest?.(`[data-part="${name}"]`);
 export const idOf = (el, root) => { while (!el.id) { const id = `part-${++ids}`; if (!root.getElementById(id)) el.id = id; } return el.id; };
-/** Sent before the state changes; false: the app keeps the state for itself (preventDefault). */
-export const send = (el, detail) => el.dispatchEvent(new CustomEvent('partchange', { bubbles: true, cancelable: true, detail }));
+const is = (el, name) => el.getAttribute(name) === 'true';
+export const isOff = el => el.disabled || is(el, 'aria-disabled');
+export const isControlled = el => el.hasAttribute('data-controlled');
+/** Sent before the state changes; false: the app keeps the state for itself (preventDefault, or data-controlled). */
+export const send = (el, detail) => el.dispatchEvent(new CustomEvent('partchange', { bubbles: true, cancelable: true, detail })) && !isControlled(el);
+// the characters of the text that is there change; no node does
+export const write = (el, text) => {
+  const node = [...el?.childNodes ?? []].find(n => n.nodeType === 3);
+  if (node && node.data !== text) node.data = text;
+};
+/** A tap on a button that is on or off. */
+export function turn(el, state) {
+  if (!el || isOff(el)) return;
+  const on = !is(el, state);
+  if (send(el, { on })) set(el, state, on);
+}
+
+// A listener of the app can draw the part again: then what it drew is the state, and only the focus went with the old element.
+// Gives back true when that is so. find(part): the element that takes the focus.
+export function redrawn(el, item, id, root, focused, find) {
+  const now = el.isConnected ? el : id && root.getElementById(id);
+  if (now === el && el.contains(item)) return false;
+  if (now) {
+    sync(now);
+    if (focused && (!root.activeElement || root.activeElement === document.body)) find(now)?.focus();
+  }
+  return true;
+}
+
+// Items of which one is chosen, or many: choice and tabs. kind: {items: selector, state: attribute, many, upDown: the vertical arrows move too}
+const free = item => !isOff(item) && !item.hidden;
+export const chosen = (items, state) => items.find(i => is(i, state));
+/** One tab stop per group: the chosen item, or the first that can take the focus. */
+export function rove(items, on) {
+  const stop = on && free(on) ? on : items.find(free);
+  for (const item of items) set(item, 'tabindex', item === stop ? 0 : -1);
+}
+const valueOf = item => item.getAttribute('value') ?? item.dataset.value ?? (item.id || item.textContent.trim());
+export function pick(group, item, root, { items, state, many }) {
+  if (isOff(item) || (!many && is(item, state))) return;
+  const value = valueOf(item), on = !many || !is(item, state), focused = item === root.activeElement, id = group.id, go = send(group, { value, on, item });
+  if (redrawn(group, item, id, root, focused, now => all(now, items).find(i => valueOf(i) === value)) || !go) return;
+  if (many) set(item, state, on);
+  else for (const other of all(group, items)) set(other, state, other === item);
+  sync(group);
+}
+export function arrows(e, group, root, kind) {
+  const item = e.target.closest?.(kind.items);
+  if (!item || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+  const list = all(group, kind.items).filter(free), at = list.indexOf(item), next = getComputedStyle(group).direction === 'rtl' ? -1 : 1;
+  const to = { ArrowRight: at + next, ArrowLeft: at - next, Home: 0, End: list.length - 1, ...kind.upDown && { ArrowDown: at + 1, ArrowUp: at - 1 } }[e.key];
+  if (to === undefined || !list.length) return;
+  e.preventDefault();
+  const goal = list[(to + list.length) % list.length];
+  goal.focus();
+  if (!kind.many) pick(group, goal, root, kind);
+}
 
 /** Bring `el`, and every part in it, in line with its markup. An app calls it after it sets the value of a range in code. */
 export function sync(el) {
   const root = el.getRootNode();
-  for (const one of [...el.matches?.(EACH) ? [el] : [], ...all(el, EACH)]) PARTS.get(one.dataset.part)?.sync?.(one, root);
-  for (const part of PARTS.values()) part.opens?.(el);
+  for (const one of [...el.matches?.(EACH) ? [el] : [], ...all(el, EACH)]) if (!isControlled(one)) PARTS.get(one.dataset.part)?.sync?.(one, root);
+  for (const part of PARTS.values()) part.opens?.(el, root);
 }
 
 /** Put the listeners on a root: the document or a shadow root. Gives back stop(). A second mount on the same root throws, also from another copy of this file. */
@@ -32,8 +89,8 @@ export function mount(root = document) {
   roots.add(root);
   const off = new AbortController();
   for (const part of PARTS.values()) for (const [type, handler] of Object.entries(part.on ?? {})) {
-    // `close` does not bubble: it is heard on the way down
-    root.addEventListener(type, e => handler(e, root), { signal: off.signal, capture: type === 'close' });
+    // these do not bubble: they are heard on the way down
+    root.addEventListener(type, e => handler(e, root), { signal: off.signal, capture: ['close', 'cancel', 'invalid'].includes(type) });
   }
   sync(root);
   // markup that comes later, and state that the app writes
@@ -44,8 +101,10 @@ export function mount(root = document) {
       for (let up = at?.closest(EACH); up; up = up.parentElement?.closest(EACH)) changed.add(up);
       for (const node of r.addedNodes) if (node.nodeType === 1) changed.add(node);
     }
-    for (const el of changed) if (el.isConnected) sync(el);
+    // sync goes down: what is in another changed element is done with it
+    const inOther = el => { for (let up = el.parentElement; up; up = up.parentElement) if (changed.has(up)) return true; return false; };
+    for (const el of changed) if (el.isConnected && !inOther(el)) sync(el);
   });
-  seen.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['min', 'max', 'data-text'] });
+  seen.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: STATE });
   return () => { off.abort(); seen.disconnect(); roots.delete(root); };
 }

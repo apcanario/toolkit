@@ -1,0 +1,9 @@
+{
+  "part": "row",
+  "elements": {"list": "ul or ol", "row": "li; it is the part. One that acts has one a or button in it", "name": "the words", "meta": "optional: a time or a count"},
+  "states": {"rest": "", "current": "[aria-current=\"true\"]", "when it holds an a or a button": "hover, focus, pressed and disabled as button"},
+  "events": {},
+  "sets": [],
+  "front_draws": ["the line between rows, or the space", "current in more than its colour", "name and meta that do not meet at 320 px", "a hit area of 44 by 44 px or more for a row that acts", "text at 4.5:1"],
+  "library_never": ["has code for it: the contract is this file"]
+}

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-22 — Steps S3 and S4: all 12 parts (no version)
+- `ui/lib/`: choice, switch, tabs, disclosure, pager, field and toast; card and row as contract files with no code. Each part has its contract and its bare markup. `data-controlled`: the app draws the state, the library sends `partchange` and writes nothing.
+- Repaired: a reset of a form in a shadow root did not reach a slider.
+- The board shows 12 tiles from 320 to 1920 px, in one order; from 1000 px the slider, the tabs and the rows are wide and the sheet is tall. A look opens in the mode that its app has. Keys 1 to n change the look. The switches are the choice part.
+- `ui/fronts/{esc,ram}/`: a first drawing of the nine new parts from the same tokens; step S5 draws them from the apps.
+- CI: four jobs at the same time, and `check` is green when they are. The time of a swap is measured alone.
+
 ## 2026-12-22 — v0.27.0 (Step P12, the gaps that thirteen repos reported)
 **Files that the guard locks: each repo with the guard is behind after this.** One command for all: `sh guard/update-all.sh <repo> ...` (`guard/README.md`).
 - `guard/update-all.sh` (new): a branch, `install.py`, `verify.sh`, a pull request and the label `guard-change` in each repo; `--rules` after the merges, with a summary that says where `guard` was proved to start; `--dry-run`. `ruleset.sh --no-ruleset`: the policy, the label and secret scanning for a repo whose workflow pushes to `main`. It makes the tag of the toolkit's version when it is missing.

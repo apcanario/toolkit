@@ -5,6 +5,7 @@
   "states": { "closed": ":not([open])", "open": ":modal", "opening": "@starting-style", "closing": "transition-behavior: allow-discrete" },
   "events": { "cancel": "native: Escape and a tap on the scrim; the app can refuse", "close": "native" },
   "sets": ["aria-labelledby", "aria-haspopup on the opener", "closedby"],
+  "controlled": "the app opens and closes the dialog; the library sends partchange {open} for the opener, the close button, the scrim and Escape, and keeps the focus inside",
   "front_draws": ["the open sheet and its ::backdrop", "the close control", "a focus mark with 3:1 against the ground", "a body that scrolls at 390 by 600 px"],
   "library_never": ["sets the position or the size", "adds a scrim element", "animates", "locks the scroll in JS (the rule is in lib.css)"]
 }

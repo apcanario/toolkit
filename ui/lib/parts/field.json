@@ -1,0 +1,11 @@
+{
+  "part": "field",
+  "elements": {"field": "any element; it is the part", "input": "input or textarea", "label": "a label", "hint": "optional: words that are always there", "error": "optional: the app's words, hidden while the value is valid"},
+  "states": {"rest": "", "hover": "input:hover", "focus": "input:focus-visible", "empty": "input:placeholder-shown", "not valid": "input[aria-invalid=\"true\"]", "disabled": "input:disabled", "read only": "input:read-only"},
+  "events": {"input": "native", "change": "native", "partchange": "{valid}, before the error shows or goes. preventDefault() leaves it to the app"},
+  "rule": "a native one (required, pattern, type), or the app's own with setCustomValidity(). The error shows when the person leaves the field or sends the form, and goes while they type",
+  "sets": ["for on the label, id where one is missing", "aria-describedby from the hint and the error that show", "aria-invalid, only with an error element", "role alert on the error", "hidden on the error"],
+  "controlled": "the app writes all of these",
+  "front_draws": ["label, text, hint and error", "not valid in more than its colour", "place for the error, so that nothing moves", "a focus mark with 3:1 against the ground", "a height of 44 px or more", "text at 4.5:1; 16 px or more in the input (lib.css holds it)"],
+  "library_never": ["has words of its own", "changes what a person typed", "tells of an error while the person still types"]
+}

@@ -11,9 +11,9 @@
 </style>
 </head>
 <body>
-<header><h1>Systems</h1><p>{looks} looks, 1 library</p></header>
+<header><h1>Systems</h1><p>{looks} looks, {count} parts, 1 library</p></header>
 <div id="bar">
-<fieldset id="themes" style="--n:{looks};--i:0"><legend>Look</legend>{switches}</fieldset>
+<div id="themes" data-part="choice" aria-label="Look" style="--n:{looks};--i:0">{switches}</div>
 <button id="mode" type="button" data-part="button" aria-pressed="false" aria-label="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
 </div>
 <main id="grid"><template shadowrootmode="open"><div data-grid>{cells}</div></template>{captions}</main>

@@ -4,6 +4,7 @@
   "states": { "rest": "", "hover": ":hover", "focus": ":focus-visible", "pressed": ":active", "disabled": ":disabled, [aria-disabled=\"true\"]", "busy": "[aria-busy=\"true\"]", "on": "[aria-pressed=\"true\"]" },
   "events": { "click": "native", "partchange": "{on}, before the change; only with aria-pressed. preventDefault() leaves the state to the app" },
   "sets": ["aria-pressed"],
+  "controlled": "the app writes aria-pressed",
   "front_draws": ["each state above in each mode", "a focus mark with 3:1 against the ground", "a hit area of 44 by 44 px or more", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
   "library_never": ["sets a style, a class or a size", "acts on pointerdown", "stops a native click"]
 }

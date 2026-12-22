@@ -6,7 +6,7 @@ source = "https://github.com/apcanario/esc"
 # Drawn for the gallery: the app does not have it. The page marks each cell.
 [new]
 modes = ["light"]
-parts = []
+parts = ["switch", "tabs", "pager", "field", "row", "toast"]
 
 # What the gallery does not show of this look.
 [not_shown]
