@@ -45,3 +45,4 @@
 .sx-lengths svg{grid-column:1/-1;max-width:100%}
 .sx-bar rect{fill:var(--sx-fg)}
 .sx-corner rect{fill:none;stroke:var(--sx-fg);stroke-width:2}
+@media (max-width:480px){.sx .sx-cell code{font-size:11px}}
