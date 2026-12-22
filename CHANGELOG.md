@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-22 — v0.20.0 (Step G7, a new design system from a short direction)
+- `design/new-system.py <name>.toml`: from a few named colours, type roles and the shape (density, radius, line, shadow, card) to a token file for `directions.py`, the kit's gallery and three screens, each checked by the rule pack. No component is written by hand.
+- `design/colour.py`: OKLCH in the standard library. Contrast 4.5 for text, 3 for the edges of controls. A worked-out colour moves by the smallest step; a named colour that fails stops the run with the nearest one that passes (`accept` takes it).
+- Four examples in `design/fixtures/directions/` (instrument panel, editorial page, poster, calm app), run in CI.
+- `design/rules.site.mjs` takes `DESIGN_ALLOW_EMPTY` (a mono body leaves the rule `measure` nothing to read); `design/shots.mjs` draws an overview with one column for each direction it got.
+
 ## 2026-12-22 — v0.18.0 (Step P9, directions, lock and drift checks)
 - `design/directions.py`: three directions of a product (two proposals and the usual as control) on three screens with real content. A direction is a token file, an order of the content blocks and a few lines of layout with tokens only. The rule pack runs on all 18 pages; four pictures and one live page for a phone. A direction that fails is not shown, with the reason, exit 1.
 - `design/lock.py`: writes the winner into a product: tokens, layout, fonts, a `DESIGN.md` skeleton with no value, the approved screens and their pictures.

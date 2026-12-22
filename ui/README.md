@@ -31,6 +31,8 @@ One shared set of components with structure and behaviour and no look. A compone
 
 The app's own CSS outside the layers always wins, with no `!important`. An app that has its own `@layer` decides by the order of declaration: a layer named before the kit's layers loses to them, a layer named after them wins. Say it in one line at the top, for example `@layer kit.reset, kit.tokens, kit.components, app;`. Nothing in the kit draws on a canvas or handles a touch on it.
 
+To make a whole token file from a short direction: `design/new-system.py` (design/README.md, 1a).
+
 ## The ten components
 
 | Component | Markup | The kit adds | `k-change` detail |
