@@ -1,6 +1,8 @@
 /* An invented look for the test of front-check.mjs. Each case of the test breaks one thing in a copy, so the lines that it changes stay as they are written. */
+/* a font of its own: the font of the system is wider on one machine than on another, and then words do not fit */
+@font-face { font-family: "tidy/Inter"; font-weight: 400; src: url(fonts/inter-latin-400-normal.woff2) format("woff2"); }
 *, *::before, *::after { box-sizing: border-box; margin: 0; min-width: 0; }
-.sheet-of, .dlg, .n { font: 400 15px/1.3 system-ui, sans-serif; color: var(--ink); background: var(--ground); }
+.sheet-of, .dlg, .n { font: 400 15px/1.3 "tidy/Inter", sans-serif; color: var(--ink); background: var(--ground); }
 .sheet-of { display: flex; flex-direction: column; gap: 6px; justify-content: center; padding: 8px; border-radius: 10px; }
 .tight { gap: 0; justify-content: flex-start; }
 h2, h3 { font-size: 19px; font-weight: 600; }
@@ -43,7 +45,7 @@ h2, h3 { font-size: 19px; font-weight: 600; }
 .d[open] .arrow { rotate: 225deg; }
 
 .pg { display: flex; align-items: center; justify-content: space-between; }
-.in { width: 100%; min-height: 44px; padding: 0 8px; font: 400 16px/1.2 system-ui, sans-serif; color: var(--ink); background: var(--ground); border: 1px solid var(--edge); border-radius: 8px; }
+.in { width: 100%; min-height: 44px; padding: 0 8px; font: 400 16px/1.2 "tidy/Inter", sans-serif; color: var(--ink); background: var(--ground); border: 1px solid var(--edge); border-radius: 8px; }
 .in:hover { background: var(--soft); }
 .in::placeholder { color: var(--edge); font-style: italic; }
 .in[aria-invalid="true"] { border: 3px solid var(--ink); }
