@@ -1,0 +1,35 @@
+{
+  "source": {
+    "repo": "https://github.com/apcanario/learning",
+    "file": "design/tokens.json",
+    "commit": "d791639e522f5de6aaf245ca62091b050e27e2d7",
+    "sha256": "9f58e43d8b3955f71c83b0bbd08d12d1f309ab567249a4e4ad1a6c446dfd57f9"
+  },
+  "mode": "dark",
+  "pairs": [
+    { "fg": "fg", "bg": "bg" },
+    { "fg": "fg", "bg": "card" },
+    { "fg": "muted", "bg": "bg" },
+    { "fg": "muted", "bg": "card" },
+    { "fg": "on-accent", "bg": "red" },
+    { "fg": "on-accent", "bg": "orange" },
+    { "fg": "on-accent", "bg": "teal" },
+    { "fg": "on-accent", "bg": "blue" },
+    { "fg": "on-accent", "bg": "purple" },
+    { "fg": "on-accent", "bg": "gold" }
+  ],
+  "add": {
+    "node": ["18%", "A literal in the app's design/theme.css (.viz-node): the tone in the ground of a box of a figure"],
+    "band": ["24%", "A literal in the app's design/theme.css (.viz-band): the tone in a tinted field"],
+    "word": ["78%", "A literal in the app's design/theme.css (.pill.live): a tone as words is mixed with the text colour, so that it is read at 4.5:1"],
+    "time": ["0.15s", "A literal in the app's design/theme.css: what a hand changes"],
+    "time-drawer": ["0.22s", "A literal in the app's design/theme.css: the drawer comes from the left"],
+    "time-swell": ["0.9s", "In the app each line swells for 6 s (--topo-breath) and never stops. Here it answers a hand, so it is quick"],
+    "grow": ["0.14", "The app has .1 (--topo-grow), on drawings that are twice as large"],
+    "gap-line": ["3px", "A literal in the app's design/theme.css: the rule at the top of a tile, and the line of the section bar"]
+  },
+  "change": {
+    "sans": ["\"academy/DM Sans\",system-ui,-apple-system,Segoe UI,Roboto,sans-serif", "The same faces: @font-face is for the whole page, so a family has the name of the front end"]
+  },
+  "other": { "$set": "light-toggle" }
+}
