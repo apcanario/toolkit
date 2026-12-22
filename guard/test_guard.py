@@ -443,45 +443,154 @@ esac''')
         self.assertEqual(self.job([["src/a.js"]], "true", count=3001).returncode, 1)
 
 
+FAKE_GITHUB = r'''#!%s
+"""A small GitHub for ruleset.sh. State and faults in a JSON file; each call goes to the log; real jq runs the filters."""
+import json, pathlib, re, subprocess, sys
+top = pathlib.Path(__file__).parent
+db = json.loads((top / "db.json").read_text())
+args, method, jq, body = sys.argv[2:], "GET", None, None
+rest = []
+while args:
+    a = args.pop(0)
+    if a == "-X": method = args.pop(0)
+    elif a == "-H": args.pop(0)
+    elif a == "--jq": jq = args.pop(0)
+    elif a == "--input": args.pop(0); body = json.loads(sys.stdin.read())
+    elif a == "-f": k, v = args.pop(0).split("=", 1); body = {**(body or {}), k: v}
+    elif a == "-i": print("HTTP/2.0 200 OK\r\nX-Oauth-Scopes: " + db["scopes"] + "\r\n\r"); sys.exit()
+    else: rest.append(a)
+path = rest[0].split("?")[0].removeprefix("repos/apcanario/ram").strip("/")
+with open(top / "log", "a") as fh: fh.write(json.dumps([method, path, body]) + "\n")
+def out(value):
+    if jq is None: print(value if isinstance(value, str) else json.dumps(value))
+    else: sys.stdout.write(subprocess.run(["jq", "-r", jq], input=json.dumps(value), text=True, capture_output=True, check=True).stdout)
+    (top / "db.json").write_text(json.dumps(db)); sys.exit()
+def fail(text="Not Found (HTTP 404)"):
+    (top / "db.json").write_text(json.dumps(db)); print("{}"); print("gh: " + text, file=sys.stderr); sys.exit(1)
+if f"{method} {path}" in db["refuse"]: fail("Forbidden (HTTP 403)")
+if path == "user": out({"login": "x"})
+if path == "": out({"private": db["private"], "id": 1})
+if path.startswith("contents/.github"): out(db["flows"].get(path.split("/")[-1]) or fail())
+for name in ("rulesets", "actions/policies"):
+    rows = db[name.split("/")[-1]]
+    if path == name and method == "GET": out(rows if name == "rulesets" else {"policies": rows})
+    if path == name and method == "POST": rows.append({"id": 40 + len(rows), "source_type": "Repository", **body}); db["change"] and rows[-1].update(db["change"]); out(rows[-1])
+    if path.startswith(name + "/"):
+        row = next(x for x in rows if x["id"] == int(path.split("/")[-1]))
+        if method == "PUT": row.update(body)
+        if method == "DELETE": rows.remove(row)
+        out(row)
+if path == "git/ref/heads/main": out({"object": {"sha": "m1"}})
+if path == "git/refs": db["branch"] = True; out({"id": 1})
+if path == "git/refs/heads/guard-probe": was, db["branch"] = db["branch"], False; out({}) if was else fail()
+if path == "contents/docs/guard-probe.md": out({"commit": {"sha": "p1"}})
+if path == "pulls": db["pull"] = "open"; out({"number": 7})
+if path == "pulls/7": db["pull"] = body["state"]; out({})
+if path == "commits/p1/check-runs":
+    out({"check_runs": [{"name": n, "conclusion": c, "app": {"id": 15368}} for n, c in db["checks"].items()]})
+if path == "actions/workflows/guard.yml/runs": out({"workflow_runs": [{"conclusion": "startup_failure"}]})
+if path == "labels/guard-change": out({"name": "guard-change"}) if db["label"] else fail()
+if path == "labels": db["label"] = True; out({"id": 1})
+fail()
+'''
+
+
+@unittest.skipUnless(shutil.which("jq") or os.environ.get("CI"), "jq is not installed here")
 class Ruleset(FakeGh):
-    def run_script(self, *args, private="false", gate="  gate:", rulesets="", others=""):
-        env = self.gh(f'''case "$*" in
-*"-X P"*) cat > "{self.top}/sent" ;;
-*contents/.github/workflows/gate.yml*) echo "{gate}" ;;
-*contents/.github/workflows/guard.yml*) echo "  guard:" ;;
-*"!="*) echo "{others}" ;;
-*branches/main/protection*) exit 1 ;;
-*rulesets*) echo "{rulesets}" ;;
-*".private"*) echo {private} ;;
-esac''')
+    def setUp(self):
+        super().setUp()
+        (self.top / "gh").write_text(FAKE_GITHUB % sys.executable)
+        (self.top / "gh").chmod(0o755)
+        self.start = {"scopes": "gist, read:org, repo", "private": False, "refuse": [], "change": None, "rulesets": [],
+                      "policies": [], "branch": False, "pull": None, "label": False,
+                      "checks": {"gate": None, "guard": "success"},
+                      "flows": {n + ".yml": f"on: x\njobs:\n  {n}:\n    runs-on: x\n" for n in ("gate", "guard")}}
+
+    def run_script(self, *args, again=False, **db):
+        if not again:
+            (self.top / "db.json").write_text(json.dumps({**self.start, **db}))
+        self.log.write_text("")
+        env = {**os.environ, "PATH": f"{self.top}{os.pathsep}{os.environ['PATH']}", "GUARD_PAUSE": "0"}
         got = subprocess.run(["sh", str(HERE / "ruleset.sh"), *args], env=env, capture_output=True, text=True)
+        self.assertEqual(got.stderr, "")
+        self.db = json.loads((self.top / "db.json").read_text())
         return got.returncode, got.stdout
 
     def writes(self):
-        return [l for l in self.log.read_text().splitlines() if "-X P" in l or " -f " in l]
+        calls = [json.loads(l) for l in self.log.read_text().splitlines()]
+        return [(m, p) for m, p, _ in calls if m != "GET"]
 
-    def test_dry_run_writes_nothing(self):
+    def test_dry_run_prints_each_call_and_changes_nothing(self):
         code, out = self.run_script("ram")
         self.assertEqual(code, 0, out)
-        self.assertIn("ram: DRY RUN. Would create", out)
         self.assertEqual(self.writes(), [])
+        for text in ("POST repos/apcanario/ram/actions/policies {", '"allowed_events": ["pull_request_target"]',
+                     "POST repos/apcanario/ram/pulls {", "POST repos/apcanario/ram/rulesets {", "PATCH repos/apcanario/ram {"):
+            self.assertIn(text, out)
+
+    def test_apply_proves_the_guard_before_the_ruleset_and_cleans_up(self):
+        code, out = self.run_script("--apply", "ram")
+        self.assertEqual(code, 0, out)
+        self.assertIn("ram: DONE. guard runs (proved), ruleset 'guard-main' created, label OK", out)
+        calls = self.writes()
+        order = [calls.index(c) for c in (("POST", "actions/policies"), ("POST", "pulls"), ("PATCH", "pulls/7"),
+                                          ("POST", "rulesets"))]
+        self.assertEqual(order, sorted(order))
+        self.assertEqual((self.db["pull"], self.db["branch"]), ("closed", False))
+        policy = self.db["policies"][0]
+        self.assertEqual(policy["conditions"], {"workflow_path": {"include": [".github/workflows/guard.yml"], "exclude": []}})
+        code, out = self.run_script("--apply", "ram", again=True)       # twice: the same policy and ruleset, updated
+        self.assertEqual(code, 0, out)
+        self.assertIn("'guard-main' updated", out)
+        self.assertEqual((len(self.db["policies"]), len(self.db["rulesets"])), (1, 1))
+
+    def test_no_ruleset_when_guard_does_not_run(self):
+        for checks in ({"gate": "success"}, {"gate": "success", "guard": "failure"}):
+            code, out = self.run_script("--apply", "ram", checks=checks)
+            self.assertEqual(code, 1, out)
+            self.assertIn("ram: STOP. The check 'guard' is not green", out)
+            self.assertIn("last run: startup_failure", out)
+            self.assertEqual((self.db["rulesets"], self.db["policies"]), ([], []))
+            self.assertEqual((self.db["pull"], self.db["branch"]), ("closed", False))
+
+    def test_the_policy_goes_when_it_stops_another_workflow(self):
+        old = {"id": 9, "name": "allow-guard", "source_type": "Repository"}
+        code, out = self.run_script("--apply", "ram", checks={"guard": "success"}, policies=[old])
+        self.assertEqual(code, 1)
+        self.assertIn("'gate' did not start", out)
+        self.assertEqual((self.db["rulesets"], self.db["policies"], self.db["branch"]), ([], [], False))
+
+    def test_a_policy_with_a_wider_reach_is_removed_before_the_probe(self):
+        code, out = self.run_script("--apply", "ram", change={"conditions": {}})
+        self.assertEqual(code, 1)
+        self.assertIn("another policy than the one I sent", out)
+        self.assertEqual((self.db["policies"], self.db["pull"]), ([], None))
+
+    def test_a_refused_call_stops_with_the_reason(self):
+        for call, text in (("GET actions/policies", "does not show the Actions policies"),
+                           ("POST actions/policies", "refused the policy: gh: Forbidden (HTTP 403)"),
+                           ("POST pulls", "could not open the test pull request")):
+            code, out = self.run_script("--apply", "ram", refuse=[call])
+            self.assertEqual(code, 1)
+            self.assertIn(text, out)
+            self.assertEqual((self.db["rulesets"], self.db["policies"], self.db["branch"]), ([], [], False))
+
+    def test_a_missing_scope_gives_the_command(self):
+        code, out = self.run_script("ram", scopes="gist, public_repo")
+        self.assertEqual(code, 2)
+        self.assertIn("gh auth refresh -h github.com -s repo", out)
+        self.assertEqual(self.run_script("ram", scopes="")[0], 0)
 
     def test_other_rulesets_are_named(self):
-        self.assertIn("NOTE. Other rulesets stay active and add to this one: old one", self.run_script("ram", others="old one")[1])
+        self.assertIn("NOTE. Other rulesets stay active and add to this one: old one",
+                      self.run_script("ram", rulesets=[{"id": 1, "name": "old one"}])[1])
         self.assertNotIn("NOTE", self.run_script("ram")[1])
 
-    def test_apply_creates_then_updates(self):
-        self.assertIn("ram: DONE", self.run_script("--apply", "ram")[1])
-        self.assertIn("-X POST repos/apcanario/ram/rulesets", self.writes()[0])
-        self.log.write_text("")
-        self.assertIn("ram: DONE", self.run_script("--apply", "ram", rulesets="42")[1])
-        self.assertIn("-X PUT repos/apcanario/ram/rulesets/42", self.writes()[0])
-
     def test_refuses_without_the_gate_job_and_a_private_repo(self):
-        code, out = self.run_script("--apply", "ram", gate="  build:")
+        code, out = self.run_script("--apply", "ram", flows={})
         self.assertEqual(code, 1)
         self.assertIn("REFUSED. No job 'gate' on main yet", out)
-        code, out = self.run_script("--apply", "vault", private="true")
+        code, out = self.run_script("--apply", "ram", private=True)
         self.assertEqual(code, 1)
         self.assertIn("REFUSED. It is private", out)
         self.assertEqual(self.writes(), [])
