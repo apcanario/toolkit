@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-22 — v0.19.0 (Step G3, showcase)
+- `tokens/extract.py`: the set names say what the sets hold. A dark-first CSS (`:root` dark, light by a media query or `data-theme`) gave a set `light` with the dark values; now the base set is `dark`, the override `light`, and the file has `"base": "dark"`. Evidence: `color-scheme`, then a `prefers-color-scheme` or `data-theme` block of the page (not what `:not()` names), then the luminance of ground and text. With none, the base set is `base` and the report says why. A light-first file is written byte for byte as before. `build.mjs` and `contrast.py` read `base`.
+- Files committed before: `--check` still passes (exit 0) and prints a `warning:` line on a dark-first one. Extracted again with `--force` they change set names (seen in `learning` and `groovebox`; the built CSS is the same). Read a re-extracted file only with the tools of this version or later.
+- `tokens/showcase.py`, `showcase.html`, `showcase.css`: one page for a token file, with no script, painted with the file's own ground, text and font. No pair is guessed and nothing unmeasured is shown as measured.
+- 15 new tests (`tokens/`), 1 new build test.
+
 ## 2026-12-22 — v0.17.0 (Step E1 gaps, forms that passed the fact gate)
 - `narrative/extract.py` reads more forms. Numbers: `41k`, `2.5M`, `41 thousand`, `4173x`, `x4173`, each number of `1/4173` and `3-5 days`, `41st`, and words (`forty-one thousand`, `a dozen`, `ten weeks`). Quotes: single marks, guillemets, low marks, four or more words in italics, a quote around a code word. Names in inline code that holds words. Days: `May 3`, `3rd of May`.
 - `narrative/factgate.py`: a quote over several lines of a paragraph; each line of a blockquote with no marks; `3 May` needs that day in a year that the text names. `case.toml` is read with `tomllib`: inline tables, arrays over lines, `'''` strings and quoted keys are checked, with their line.
