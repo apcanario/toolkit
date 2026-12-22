@@ -301,7 +301,13 @@ def open_release(root, cfg, version, date, dry):
         raise Stop("the working tree is not clean")
     shell(["git", "fetch", "origin", "main"], root, dry)
     shell(["git", "switch", "-c", branch, "origin/main"], root, dry)
-    out, body = changes(root, cfg, version, date)
+    try:
+        out, body = changes(root, cfg, version, date)
+    except Stop:
+        if not dry:                                   # leave the repo as it was
+            shell(["git", "switch", "-"], root, False)
+            shell(["git", "branch", "-d", branch], root, False)
+        raise
     for name, text in out.items():
         print(("would write: " if dry else "write: ") + name)
         if not dry:

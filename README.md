@@ -21,6 +21,7 @@ This repository is **public**. No private data, no content from the private vaul
 | `workflows/` | Reusable GitHub Actions templates (deploy filter, nightly run, quarantine) | Step B2 |
 | `board/` | One file per backlog item, generated backlog view, `next.md` and `WAITING.md` sweep | Step P5 |
 | `guard/` | The rules of every repo: required checks, `verify.sh`, session hooks, ruleset script, installer | Step P6 |
+| `release/` | One release path: release pull request, notes, Play listing limits, PWA check, emulator smoke, GitHub Release | Step P10 |
 | `drift/` | One page: how far each repo is from the standard, and its gate and full-run times | Step P7 |
 | `template/` | A new product complete from the first commit, and `copier update` for later changes of the standard | Step P2 |
 

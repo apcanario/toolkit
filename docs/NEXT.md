@@ -1,5 +1,13 @@
 # Next
 
+Release path built (`v0.24.0`, 2026-12-22, step P10): `release/`, in the template and in `drift/`. No repo uses it yet.
+
+## Open from P10
+- Pilot in `ram`: the steps are in the pull request.
+- Not seen: a merge of a release pull request on GitHub (tag, GitHub Release), a signed bundle with the real key, a `fastlane supply` run.
+- Play: the service account steps in `release/README.md` are marked unverified.
+- `4rk4d3` keeps its app in `android-app/` and names its secrets `RLX_*`: it needs `android = "android-app/android"` and the four `ANDROID_*` secrets.
+
 Skeleton complete (`v0.1.0`, 2026-12-21, step A4). Gate built with `GATE_TIER` rule (`v0.3.0`, 2026-12-21, step B1): `gate/`. Workflow templates built (2026-12-21, step B2): `workflows/` (`paths-ignore.md`, `full-nightly.yml`, `quarantine.md`). Narrative ledger and fact gate built (`v0.4.0`, 2026-12-21, step E1): `narrative/` (`ledger.py`, `factgate.py`, `extract.py`). Verify rule pack built (`v0.5.0`, 2026-12-21, step C1): `verify/`, 17 rules, each proved by a planted fault. Media kit stills built (`v0.6.0`, 2026-12-21, step F1): `media/` (`shots.py`, `card.py`, `sheet.py`, `icons.py`, `hashes.py`), 19 tests, two fixture runs give equal hashes.
 
 Tokens built (`v0.7.0`, 2026-12-22, step G1): `tokens/` (`extract.py`, `contrast.py`, `build.mjs`), Style Dictionary 5 chosen.

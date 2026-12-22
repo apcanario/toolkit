@@ -186,12 +186,18 @@ class Open(Repo):
         subprocess.run(["git", "init", "-q", "--bare", str(origin)], check=True)
         git("init", "-q", "-b", "main"); git("add", "-A"); git("commit", "-qm", "first")
         git("remote", "add", "origin", str(origin)); git("push", "-q", "origin", "main")
+        self.put("docs/CHANGELOG.md", "## [Unreleased]\n")
+        git("commit", "-qam", "no news"); git("push", "-q", "origin", "main")
+        self.assertIn("is empty", self.run_it("open", "--version", "0.2.0", code=1))
+        self.assertEqual((git("branch", "--show-current").strip(), git("branch", "--list", "release/*")), ("main", ""))
+        self.put("docs/CHANGELOG.md", "# Changelog\n\n## [Unreleased]\n" + NEWS)
+        git("commit", "-qam", "news"); git("push", "-q", "origin", "main")
         self.run_it("open", "--version", "0.2.0", "--date", "2026-12-22")
         self.assertEqual(git("branch", "--show-current").strip(), "release/v0.2.0")
         self.assertIn("release/v0.2.0", git("ls-remote", "origin"))
         self.assertIn("repos/{owner}/{repo}/pulls --method POST", (calls / "args").read_text())
         self.assertEqual(json.loads((calls / "body").read_text())["head"], "release/v0.2.0")
-        self.assertEqual(git("log", "--oneline", "origin/main").count("\n"), 1)  # main is not touched
+        self.assertEqual(git("log", "--format=%s", "origin/main").split("\n")[0], "news")  # main is not touched
 
 
 class Listing(Repo):

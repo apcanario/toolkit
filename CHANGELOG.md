@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22 — v0.24.0 (Step P10, one release path)
+- `release/`: `release.py` (open a release pull request, notes for GitHub and Play, changelog conversion, listing limits), `release.yml` (the merge builds, tags and publishes; signed bundle only with the four secrets; Play upload off), `pwa.mjs` (installable and offline), `smoke.sh` (emulator start on release pull requests).
+- `template/`: a product gets these files, `[release]` in its profile, the gate part `release`, the PWA check in `npm run page`, and for Android `fastlane/metadata/android/`. An old repo that adopts no longer gets a `capacitor.config.json`.
+- `drift/`: release files that differ from `release/` are a difference; `[release].enabled = false` or `type = "data"` is on purpose.
+
 ## 2026-12-22 — v0.23.0 (Step G4, the check for committed token CSS)
 - `tokens/check.mjs`: one file, Node alone, that a repo copies into `npm test`. It fails when the committed CSS is not what the token file gives, and when `$value` and its css spelling do not say the same colour, dimension, duration, font list, number, shadow or string. `--write` builds the CSS.
 - `tokens/build.mjs` prints with the same code and no longer needs Style Dictionary (the peer dependency is gone). The output of 16 real token files is byte for byte the same. A set with no token prints nothing (it printed `undefined`).
