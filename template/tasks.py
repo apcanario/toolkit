@@ -5,6 +5,7 @@ The guard, the gate tool, the release path, the nightly run and the picture work
 the toolkit, and is taken from there here.
 """
 import datetime
+import os
 import pathlib
 import re
 import shutil
@@ -25,13 +26,32 @@ def run(*args):
     subprocess.run([exe, *map(str, args[1:])], check=True)
 
 
-def flows(repo, add=()):
-    """The nightly run checks the toolkit out at the tag that package.json pins."""
+def toolkit_ref(repo):
+    """The full commit of the toolkit for the nightly run: the one that package.json pins, else the one of this toolkit.
+
+    Not "v" + the version: nobody makes that tag before the release, and a run with a tag that is not there is red."""
     import json
-    pin = json.loads((repo / "package.json").read_text(encoding="utf-8"))["devDependencies"]["toolkit"]
-    ref = pin.rsplit("#", 1)[1] if "#" in pin else "v" + json.loads((TOOLKIT / "package.json").read_text())["version"]
+    try:
+        data = json.loads((repo / "package.json").read_text(encoding="utf-8"))
+        pin = {**data.get("dependencies", {}), **data.get("devDependencies", {})}.get("toolkit", "")
+    except (OSError, ValueError):
+        pin = ""
+    pinned = pin.rsplit("#", 1)[1] if "#" in pin else ""
+    if pinned:                                         # npm installed it, so it is there
+        return pinned
+    git = ["git", "-C", str(TOOLKIT), "rev-parse", "--show-toplevel", "HEAD"]      # in node_modules the top is the product
+    got = subprocess.run(git, capture_output=True, text=True).stdout.splitlines()
+    if len(got) == 2 and pathlib.Path(got[0]).resolve() == TOOLKIT:
+        return got[1]
+    sys.exit("template: the commit of the toolkit is not known. Run this from a git clone of the toolkit")
+
+
+def flows(repo, add=(), only=FLOWS):
+    """The nightly run checks the toolkit out at one commit."""
+    ref = toolkit_ref(repo)
+    (repo / ".github" / "workflows").mkdir(parents=True, exist_ok=True)
     for name, src in FLOWS.items():
-        if name in LATER and name not in add and not (repo / ".github" / "workflows" / name).is_file():
+        if name not in only or name in LATER and name not in add and not (repo / ".github" / "workflows" / name).is_file():
             continue
         text = src.read_text(encoding="utf-8").replace("TOOLKIT_REF: v0.3.0", f"TOOLKIT_REF: {ref}")
         (repo / ".github" / "workflows" / name).write_text(text, encoding="utf-8", newline="\n")
@@ -100,7 +120,7 @@ def main(argv):
     if operation == "after":
         return after(repo, adopt)
     if operation == "nightly":
-        flows(repo, add=LATER)
+        flows(repo, add=LATER, only=LATER)      # an old repo has no picture workflow, and does not get one here
         profile = repo / ".agent" / "profile.toml"      # the reason for "no nightly run" goes with it
         if profile.is_file():
             text = profile.read_text(encoding="utf-8")
@@ -116,7 +136,8 @@ def main(argv):
         run("git", "init", "-q", "-b", "main")
     guard = TOOLKIT / "guard" / "install.py"
     if operation == "copy":
-        run(sys.executable, guard, repo)
+        if not os.environ.get("ADOPT_NO_GUARD"):      # adopt.py --no-guard
+            run(sys.executable, guard, repo)
         release(repo)
         if adopt:
             return 0

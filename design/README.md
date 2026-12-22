@@ -56,7 +56,7 @@ card = "open"          # open (no box) | flat | raised | filled (the signal colo
 `python3 <toolkit>/design/lock.py <folder>/out B --repo <product>` writes under `design/`: `tokens.json`, `tokens.css`, `layout.css`, `fonts.css` with `fonts/`, `DESIGN.md` (reasons and rules, no value; format google-labs-code/design.md, alpha), `approved/` (three live pages, six pictures) and the two `screens.*.mjs` files. Fill in each TODO.
 
 ## 3. Checks in the product
-`devDependencies`: `toolkit` (tag), `@playwright/test` 1.66.1, `style-dictionary` 5.8.1, `stylelint` 18.2.0, `stylelint-declaration-strict-value` 1.13.0.
+`devDependencies`: `toolkit` (tag), `@playwright/test` 1.66.1, `stylelint` 18.2.0, `stylelint-declaration-strict-value` 1.13.0.
 
 | `python3 node_modules/toolkit/design/check.py …` | Fails on |
 |---|---|
