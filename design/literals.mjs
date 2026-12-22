@@ -1,7 +1,7 @@
 // A hard-coded colour in a string of TypeScript or JavaScript, canvas code too.
 //   node design/literals.mjs [--allow design/literals-allow.json] <file or folder>...
 // The allow list: [{ "file": "src/a.ts", "value": "#fff", "reason": "why this one cannot be a token" }]. An entry with no reason, or that
-// matches nothing, fails. Canvas code reads a token: getComputedStyle(document.documentElement).getPropertyValue('--ks-accent').
+// matches nothing, fails. Canvas code reads a token: getComputedStyle(document.documentElement).getPropertyValue('--accent').
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';

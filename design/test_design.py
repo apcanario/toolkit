@@ -109,6 +109,9 @@ class Files(unittest.TestCase):
     def test_a_font_that_nobody_brings(self):
         self.says('no @font-face has the family "Helvetica"', "design/tokens.json", lambda d: next(iter(d["sets"]["light"].values())).update(mine={"$type": "fontFamily", "$value": ["Helvetica", "sans-serif"]}))
 
+    def test_a_font_name_that_the_browser_drops(self):
+        self.says("--mine is printed with no quotes", "design/tokens.json", lambda d: next(iter(d["sets"]["light"].values())).update(mine={"$type": "fontFamily", "$value": ["A/Inter", "sans-serif"]}))
+
     def test_a_colour_that_is_no_token(self):
         for css, words in ((".x { color: #ff0000; }", "color-no-hex"), (".x { color: red; }", "color-named"), (".x { background: rgb(1 2 3 / .5); }", "function-disallowed-list"), (".x { color: var(--i-made-this-up); }", "Unknown custom property")):
             with self.subTest(css):

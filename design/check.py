@@ -80,6 +80,8 @@ def file_findings(front: Path, own: str) -> list[str]:
         if bad := build_css(front / "design/tokens.json", css):
             return out or bad   # with no tokens the rest says nothing
         out += looks.font_findings(front, own)
+        for name in dict.fromkeys(re.findall(r"(?m)^\s*--([\w-]+):[^;\"']*(?<![\w\"'/])%s/[\w-]+" % re.escape(own), css.read_text(encoding="utf-8"))):
+            out.append(f'design/tokens.json: --{name} is printed with no quotes, and the browser drops it. Add its spelling: "$extensions": {{"{looks.NS}": {{"css": "\\"{own}/<Face>\\", sans-serif"}}}}')
         code, text = stylelint("front.stylelint.mjs", front / "components.css", reference=[css, front / "components.css"])
     if code:
         lines = [f"components.css:{l.strip()}" for l in text.splitlines() if l.strip()[:1].isdigit()]

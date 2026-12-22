@@ -24,6 +24,8 @@ button, input { font: inherit; color: inherit; border: 0; background: none; bord
 .letters::before, .blank::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--gaps), var(--cell); background-size: var(--c) var(--r); }
 /* the hinge goes over the letters too */
 .letters::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(transparent calc(50% - 1.5px), color-mix(in srgb, var(--hinge) 42%, transparent) 0 calc(50% - .5px), transparent 0) 0 0 / 100% var(--r); }
+/* on a small flap the dents would lie in the letters */
+.letters.small { --gaps: linear-gradient(90deg, transparent calc(100% - 1px), color-mix(in srgb, var(--seam) 55%, transparent) 0), linear-gradient(transparent calc(100% - 2px), var(--seam) 0); }
 .end { text-align: right; padding-left: 0; } .end::before { left: auto; right: calc(var(--c) * .0625); width: 100%; }
 .lit { --seam: var(--enamel-seam); --cell: linear-gradient(var(--enamel), var(--enamel) calc(50% - 1px), var(--enamel-low) 0, var(--enamel-leaf)); color: var(--on-enamel); }
 /* a field of flaps that say nothing, or a picture: some have turned */

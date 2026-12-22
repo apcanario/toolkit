@@ -10,6 +10,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import colour  # noqa: E402
+from check import build_css  # noqa: E402
 from front import NS, token_findings  # noqa: E402
 
 spec = importlib.util.spec_from_file_location("new_system", HERE / "new-system.py")
@@ -52,6 +53,9 @@ class Tokens(unittest.TestCase):
                 self.assertEqual(new_system.main([str(path), "--into", tmp, "--letter", "B"]), 0)
                 self.assertEqual(json.loads((Path(tmp) / "B/design/tokens.json").read_text()), new_system.build(conf, "B")[0])
                 self.assertEqual(token_findings(Path(tmp) / "B"), [])
+                css = Path(tmp) / "tokens.css"
+                self.assertEqual(build_css(Path(tmp) / "B/design/tokens.json", css), [])
+                self.assertNotRegex(css.read_text(), r"[^\"]B/")   # with no quotes the browser drops the name
 
     def test_a_named_colour_that_fails_stops_with_the_pair_the_ratio_and_the_nearest(self):
         with self.assertRaises(new_system.Fails) as e:

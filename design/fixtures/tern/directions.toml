@@ -12,9 +12,9 @@ never = ["A second hue.", "A round control.", "A flap that slides: it falls or t
 [B]
 name = "Paper ticket"
 idea = "What the purser hands over: coloured stock, tear lines, and a hole punched where you choose."
-roles = []
-rules = []
-never = []
+roles = ["stamp: the main action and the bird, nothing else", "hole: what is chosen, and the tear lines", "rose, buff, sea, sky: the stock, one for each ticket"]
+rules = ["What is chosen has a hole.", "A tear line stands between two coupons.", "The slab announces, the typewriter fills in."]
+never = ["A round corner that is not cut into the paper.", "A blurred shadow.", "Chosen by colour alone."]
 
 [C]
 name = "Wheelhouse"

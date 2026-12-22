@@ -39,7 +39,7 @@ never = ["A round corner."]                                    # never
 
 **Step 4. Name the values.** Each look has `A/design/tokens.json` (light and dark) and `A/roles.json`. Part 2 makes both from a short file. Or write them by hand, as `fixtures/tern/A/design/tokens.json`. Add names of your own in the drawing: each colour in `components.css` is a token.
 
-**Step 5. Bring the fonts.** Free faces come as npm packages: `npm pack @fontsource/<face>` in an empty folder, `tar xf`, then take `files/<face>-latin-400-normal.woff2` and `LICENSE`. Put the file in `A/fonts/` and the licence beside it as `OFL-<Face>.txt`. One or two faces, at most three files. In `components.css` the family has the letter before it: `font-family: "A/Barlow"`. A face that no other direction has.
+**Step 5. Bring the fonts.** Free faces come as npm packages: `npm pack @fontsource/<face>` in an empty folder, `tar xf`, then take `files/<face>-latin-400-normal.woff2` and `LICENSE`. Put the file in `A/fonts/` and the licence beside it as `OFL-<Face>.txt`. One or two faces, at most three files. In `components.css` the family has the letter before it: `font-family: "A/Barlow"`. A face that no other direction has. In the token file such a name needs its quotes: `"$extensions": {"com.apcanario.toolkit": {"css": "\"A/Barlow\", sans-serif"}}` beside its `$value` (part 2 writes that).
 
 **Step 6. Draw one part whole, then the next.** Begin with `button`: `A/components.css`, `A/markup/button.html`, `A/app.toml`:
 ```toml
@@ -49,6 +49,7 @@ line = "The departures board of the harbour."
 - Take the elements from `<toolkit>/ui/lib/parts/button.html`: each `data-el` there is one time in your markup, in the same order and number, with your classes on it and no words. All else in the markup is drawing.
 - A tile is a drawing that fills its place, from 158 by 174 px to 595 by 280 px, not a control on a ground. Write its sizes in `cqw` and `cqh`.
 - `components.css` begins with a comment of three lines: what the look is made of, what a press does, what chosen is.
+- A drawing in the CSS (`url("data:image/svg+xml,…")`): write its address as `http:%2F%2Fwww.w3.org/2000/svg`, or the check takes it for a request. A mask is easier: its colour does not count, and the element under it has the token.
 - While you draw: `node <toolkit>/ui/front-check.mjs design/directions/A --part button` (some seconds). Repair until it says 0 faults. Then the next part: choice, switch, slider, tabs, sheet, disclosure, pager, field, card, row, toast.
 
 **Step 7. Look at it.** `python3 <toolkit>/design/directions.py design/directions --only A` runs every check on one look and draws it: open `design/directions/out/A.png` (a phone, light and dark, with the sheet and the note open) and `A-wide.png`. Look at each tile: is it full, is nothing cut, would a person know the thing it is made of with no words? No machine asks that. Repair, and look again.

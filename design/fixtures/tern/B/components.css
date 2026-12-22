@@ -1,0 +1,258 @@
+/* Paper ticket: what the purser hands over. Each tile is one ticket of coloured stock with bitten sides; a control is a coupon of it, between lines of perforation.
+   Two printed faces: a slab for what is announced, a typewriter for what is filled in. One rule carries the look: what is chosen has a hole. The conductor's punch
+   makes it (a tern, a star, a heart), and one sees through the paper: dark in daylight, a lamp at night. A press creases the coupon, a hand lifts its corner,
+   work is a row of printed dashes, and what is off is a void coupon, struck with fine lines. */
+@font-face { font-family: "B/Rokkitt"; font-weight: 800; font-display: swap; src: url(fonts/rokkitt-latin-800-normal.woff2) format("woff2"); }
+@font-face { font-family: "B/Courier Prime"; font-weight: 700; font-display: swap; src: url(fonts/courier-prime-latin-700-normal.woff2) format("woff2"); }
+
+:host {
+  --bird: url("data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1 8C6 4.5 9.6 6 11 9L12 5L13 9C14.4 6 18 4.500 23 8C18.500 8.500 16.200 10.500 14.800 14L17.500 22L12 17.500L6.500 22L9.200 14C7.800 10.500 5.500 8.500 1 8Z'/%3E%3C/svg%3E");
+  --star: url("data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1L15 8.700L23 9.200L16.800 14.300L18.900 22.200L12 17.800L5.100 22.200L7.200 14.300L1 9.200L9 8.700Z'/%3E%3C/svg%3E");
+  --heart: url("data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 22C4 15.500 1 11.500 1 7.500C1 4 3.500 2 6.300 2C8.800 2 11 3.500 12 6C13 3.500 15.200 2 17.700 2C20.500 2 23 4 23 7.500C23 11.500 20 15.500 12 22Z'/%3E%3C/svg%3E");
+  --ring: url("data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='none' stroke='black' stroke-width='2' stroke-dasharray='3.500 2.780'/%3E%3C/svg%3E");
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3Cg fill='none' stroke='black' stroke-width='.700'%3E%3Cpath d='M0 15q15 -26 30 0t30 0'/%3E%3Cpath d='M0 15q15 -19 30 0t30 0'/%3E%3Cpath d='M0 15q15 -12 30 0t30 0'/%3E%3Cpath d='M0 15q15 -5 30 0t30 0'/%3E%3Cpath d='M0 15q15 5 30 0t30 0'/%3E%3Cpath d='M0 15q15 12 30 0t30 0'/%3E%3Cpath d='M0 15q15 19 30 0t30 0'/%3E%3Cpath d='M0 15q15 26 30 0t30 0'/%3E%3C/g%3E%3C/svg%3E");
+  --seal: url("data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='black' stroke-width='.800'%3E%3Cellipse cx='100' cy='100' rx='98' ry='38' transform='rotate(0 100 100)'/%3E%3Cellipse cx='100' cy='100' rx='98' ry='38' transform='rotate(10 100 100)'/%3E%3Cellipse cx='100' cy='100' rx='98' ry='38' transform='rotate(20 100 100)'/%3E%3Cellipse cx='100' cy='100' rx='98' ry='38' transform='rotate(30 100 100)'/%3E%3Cellipse cx='100' cy='100' rx='98' ry='38' transform='rotate(40 100 100)'/%3E%3Cellipse cx='100' cy='100' rx='98' ry='38' transform='rotate(50 100 100)'/%3E%3Cellipse cx='100' cy='100' rx='98' ry='38' transform='rotate(60 100 100)'/%3E%3Cellipse cx='100' cy='100' rx='98' ry='38' transform='rotate(70 100 100)'/%3E%3Cellipse cx='100' cy='100' rx='98' ry='38' transform='rotate(80 100 100)'/%3E%3Cellipse cx='100' cy='100' rx='98' ry='38' transform='rotate(90 100 100)'/%3E%3Cellipse cx='100' cy='100' rx='98' ry='38' transform='rotate(100 100 100)'/%3E%3Cellipse cx='100' cy='100' rx='98' ry='38' transform='rotate(110 100 100)'/%3E%3Cellipse cx='100' cy='100' rx='98' ry='38' transform='rotate(120 100 100)'/%3E%3Cellipse cx='100' cy='100' rx='98' ry='38' transform='rotate(130 100 100)'/%3E%3Cellipse cx='100' cy='100' rx='98' ry='38' transform='rotate(140 100 100)'/%3E%3Cellipse cx='100' cy='100' rx='98' ry='38' transform='rotate(150 100 100)'/%3E%3Cellipse cx='100' cy='100' rx='98' ry='38' transform='rotate(160 100 100)'/%3E%3Cellipse cx='100' cy='100' rx='98' ry='38' transform='rotate(170 100 100)'/%3E%3Ccircle cx='100' cy='100' r='30'/%3E%3Ccircle cx='100' cy='100' r='26'/%3E%3C/g%3E%3C/svg%3E");
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; -webkit-tap-highlight-color: transparent; }
+i { display: block; font-style: normal; pointer-events: none; }
+svg { display: block; pointer-events: none; }
+button, summary { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; user-select: none; }
+
+/* ---- The stock. A ticket has bites down both sides; --p is the colour of its paper, --q the lighter side of it ---- */
+.rose { --p: var(--rose); } .buff { --p: var(--buff); } .sea { --p: var(--sea); } .sky { --p: var(--sky); }
+.tile, .sheet, .slip { --q: color-mix(in srgb, var(--p) 42%, var(--paper)); --faint: color-mix(in srgb, var(--ink) 24%, transparent); font: 700 var(--text-s)/1.25 var(--face-typed); color: var(--ink); }
+.tile {
+  container-type: size; position: relative; isolation: isolate; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); padding: 12px 11px; overflow: hidden; background: var(--p);
+  mask: radial-gradient(circle at 0 50%, transparent 3.5px, var(--ink) 4px) 0 0 / 51% 12px no-repeat round, radial-gradient(circle at 100% 50%, transparent 3.5px, var(--ink) 4px) 100% 0 / 51% 12px no-repeat round;
+}
+/* the fine print against copies */
+.guil::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--faint); mask: var(--wave) 0 0 / 60px 30px; }
+.seal { background: var(--faint); mask: var(--seal) 50% 50% / contain no-repeat; aspect-ratio: 1; }
+.big { font: 800 30px/.95 var(--face-print); letter-spacing: -.01em; }
+.typed { font-size: var(--text-s); line-height: 1.3; text-wrap: pretty; }
+.cap-of { font-size: var(--text-s); }
+.bars { background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4px, currentColor 4px 8px, transparent 8px 10px, currentColor 10px 11px, transparent 11px 15px); }
+.tern { fill: currentColor; }
+
+/* ---- A coupon: the four corners are cut by the round knife. The paper is on ::before, so the mark of the focus is not cut with it ---- */
+.c { --f: var(--q); position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; min-height: 44px; }
+.c::before {
+  content: ""; position: absolute; z-index: -1; inset: 0; background: var(--f); outline: 1px solid color-mix(in srgb, currentColor 45%, transparent); outline-offset: -4px;
+  --k: transparent var(--cut), var(--ink) calc(var(--cut) + .5px);
+  mask: radial-gradient(circle at 0 0, var(--k)) 0 0 / 51% 51% no-repeat, radial-gradient(circle at 100% 0, var(--k)) 100% 0 / 51% 51% no-repeat, radial-gradient(circle at 0 100%, var(--k)) 0 100% / 51% 51% no-repeat, radial-gradient(circle at 100% 100%, var(--k)) 100% 100% / 51% 51% no-repeat;
+}
+/* the corner that a hand lifts */
+.c::after { content: ""; position: absolute; right: 0; top: 0; width: 18px; height: 18px; background: linear-gradient(45deg, var(--shine) 48%, var(--ink) 48% 56%, var(--p) 56%); opacity: 0; transition: opacity var(--time-punch); }
+@media (hover: hover) { .c:hover:not(:disabled, [aria-disabled="true"])::after { opacity: 1; } }
+.c:active:not(:disabled, [aria-disabled="true"])::before { background: linear-gradient(135deg, transparent calc(100% - 15px), color-mix(in srgb, currentColor 70%, transparent) calc(100% - 15px) calc(100% - 13px), color-mix(in srgb, var(--f) 60%, var(--dusk)) 0), color-mix(in srgb, var(--f) 86%, var(--dusk)); }
+.c:active::after { opacity: 0 !important; }
+.c[aria-busy="true"]::before { background: repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 11px) 50% 100% / calc(100% - 16px) 5px no-repeat, repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 11px) 50% 0 / calc(100% - 16px) 5px no-repeat, var(--f); }
+.c:disabled, .c[aria-disabled="true"] { color: color-mix(in srgb, var(--ink) 58%, var(--p)); cursor: default; }
+.c:disabled::before, .c[aria-disabled="true"]::before { background: repeating-linear-gradient(135deg, var(--faint) 0 1px, transparent 1px 5px); }
+:is(.c, .sw, .box, .punch):focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+/* the main one is printed solid, in the ink of the stamp */
+.main { --f: var(--stamp); color: var(--on-stamp); gap: 12px; font: 800 26px/1 var(--face-print); }
+.main:active:not(:disabled)::before { background: linear-gradient(135deg, transparent calc(100% - 17px), var(--on-stamp) calc(100% - 17px) calc(100% - 15px), color-mix(in srgb, var(--f) 60%, var(--dusk)) 0), color-mix(in srgb, var(--f) 88%, var(--dusk)); }
+.main:disabled { color: color-mix(in srgb, var(--ink) 58%, var(--p)); }
+
+/* ---- The punch: a printed ring says where; the hole has the shape of the conductor's die ---- */
+.h { position: relative; flex: none; width: 22px; height: 22px; }
+.h::before, .h::after { content: ""; position: absolute; inset: 0; }
+.h::before { background: color-mix(in srgb, var(--ink) 62%, transparent); mask: var(--ring) 50% 50% / 66% no-repeat; }
+.h::after { background: var(--hole); opacity: 0; scale: .3; transition: scale var(--time-punch), opacity var(--time-punch); }
+.bird::after { mask: var(--bird) 50% 50% / contain no-repeat; } .star::after { mask: var(--star) 50% 50% / contain no-repeat; } .heart::after { mask: var(--heart) 50% 50% / contain no-repeat; }
+:is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"], [aria-current="true"]) .h::after, .slip .h::after, .sheet .plain:active .h::after { opacity: 1; scale: 1; }
+:is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"], [aria-current="true"]) .h::before, .slip .h::before { opacity: 0; }
+
+/* ---- Button: one ticket, four coupons ---- */
+.deck { grid-template: minmax(52px, 1fr) minmax(54px, .8fr) 44px / 1fr 1fr; gap: 7px 6px; }
+.deck .main { grid-column: 1 / -1; font-size: clamp(34px, 21cqh, 46px); justify-content: space-between; padding: 0 16px 0 14px; }
+.deck .main .bars { width: 30%; max-width: 52px; height: 56%; }
+.stub { flex-direction: column; justify-content: center; gap: 3px; } .stub .h { order: -1; }
+.go { grid-column: 1 / -1; gap: 10px; }
+.tri { width: 20px; height: 22px; background: var(--ink); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.pause { display: none; width: 22px; height: 22px; border-inline: 8px solid var(--hole); }
+.go[aria-pressed="true"] .tri { display: none; } .go[aria-pressed="true"] .pause { display: block; }
+.go[aria-pressed="true"] { --f: color-mix(in srgb, var(--q) 60%, var(--p)); }
+
+/* ---- Choice: coupons on one strip. The sea of the crossing is drawn on each, and the tern is punched in the one that counts ---- */
+.pick { grid-template-rows: minmax(0, 1fr) 62px; gap: 8px; }
+.strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cell { flex-direction: column; justify-content: center; gap: 4px; } .cell .h { order: -1; }
+.tall .cell { justify-content: space-evenly; gap: 2px; } .tall .h { width: 32px; height: 32px; }
+.swell { width: 32px; height: 27px; order: 0; fill: none; stroke: var(--ink); stroke-width: 2; }
+/* the lines where the strip tears */
+.strip { position: relative; }
+.strip::after { content: ""; position: absolute; z-index: 1; inset: 6px calc(100% / 3 - 1.5px); background: radial-gradient(circle, var(--hole) 1.5px, transparent 1.9px) 0 0 / 3px 6px repeat-y, radial-gradient(circle, var(--hole) 1.5px, transparent 1.9px) 100% 0 / 3px 6px repeat-y; pointer-events: none; }
+.strip .c::before { outline: 0; mask: none; }
+.strip .c:first-child::before { mask: radial-gradient(circle at 0 0, var(--k)) 0 0 / 100% 51% no-repeat, radial-gradient(circle at 0 100%, var(--k)) 0 100% / 100% 51% no-repeat; }
+.strip .c:last-child::before { mask: radial-gradient(circle at 100% 0, var(--k)) 0 0 / 100% 51% no-repeat, radial-gradient(circle at 100% 100%, var(--k)) 0 100% / 100% 51% no-repeat; }
+.strip .c:focus-visible { z-index: 2; outline-offset: -3px; }
+.strip .c[aria-checked="true"], .strip .c[aria-pressed="true"] { --f: var(--shine); }
+:host([data-mode="dark"]) .strip .c:is([aria-checked="true"], [aria-pressed="true"]) { --f: color-mix(in srgb, var(--p) 72%, var(--shine)); }
+
+/* ---- Switch: a stub. Kept, it is part of the ticket; on, it is torn off and has its hole ---- */
+.trio { grid-template: repeat(3, minmax(0, 1fr)) / minmax(0, 1fr); padding: 6px 11px; }
+.sw { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 44px; padding: 0 9px 0 7px; font: 800 18px/1 var(--face-print); text-align: left; }
+.sw + .sw { background: linear-gradient(var(--faint), var(--faint)) 50% 0 / calc(100% - 8px) 1px no-repeat; }
+.stubs { position: relative; flex: none; display: flex; width: 66px; height: 36px; }
+.kept { width: 24px; background: var(--q); box-shadow: inset 0 0 0 1.5px var(--ink); clip-path: polygon(0 0, 100% 0, 88% 12.5%, 100% 25%, 88% 37.5%, 100% 50%, 88% 62.5%, 100% 75%, 88% 87.5%, 100% 100%, 0 100%); }
+.torn { position: relative; width: 36px; margin-left: -3px; display: grid; place-items: center; background: var(--q); box-shadow: inset 0 0 0 1.5px var(--ink); clip-path: polygon(8% 0, 100% 0, 100% 100%, 8% 100%, 0 87.5%, 8% 75%, 0 62.5%, 8% 50%, 0 37.5%, 8% 25%, 0 12.5%); transition: transform var(--time-roll) var(--ease-roll); }
+.torn .h { width: 20px; height: 20px; }
+.sw[aria-checked="true"] .torn { background: var(--stamp); transform: translate(6px, -1px) rotate(7deg); }
+.sw[aria-checked="true"] .torn .h::after { background: var(--on-stamp); }
+.sw:active:not(:disabled) .torn { box-shadow: inset 0 0 0 5px var(--ink); }
+.sw:disabled { color: color-mix(in srgb, var(--ink) 58%, var(--p)); cursor: default; } .sw:disabled .stubs { opacity: .5; } .sw:disabled :is(.kept, .torn) { background: repeating-linear-gradient(135deg, var(--ink) 0 1px, transparent 1px 5px); }
+.sw:focus-visible { outline-offset: -3px; }
+@media (hover: hover) { .sw:hover:not(:disabled) :is(.kept, .torn) { box-shadow: inset 0 0 0 3px var(--ink); } }
+
+/* ---- Slider: a strip of the day. The punch goes along it and leaves a hole for each step ---- */
+.gauge { position: relative; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); padding: 0 5px; }
+.gauge .seal { position: absolute; right: -34px; top: -34px; width: min(80cqh, 70cqw); }
+.huge { position: relative; align-self: center; font: 800 clamp(48px, min(38cqh, 34cqw), 104px)/.8 var(--face-print); letter-spacing: -.03em; white-space: nowrap; }
+.gauge .cap-of { position: relative; }
+.tape { position: relative; height: 58px; margin: 0 -5px; background: linear-gradient(var(--ink), var(--ink)) 0 0 / 100% 1.5px no-repeat, linear-gradient(var(--ink), var(--ink)) 0 44px / 100% 1.5px no-repeat, linear-gradient(var(--q), var(--q)) 0 0 / 100% 44px no-repeat; }
+.dots { position: absolute; left: 14px; right: 14px; top: 0; height: 44px; background: radial-gradient(circle, transparent 3.2px, color-mix(in srgb, var(--ink) 70%, transparent) 3.7px 4.4px, transparent 5px) 0 0 / 12px 100% round no-repeat; }
+.dots.cut { background: radial-gradient(circle, var(--hole) 4.6px, transparent 5.1px) 0 0 / 12px 100% round no-repeat; clip-path: inset(0 calc(100% - var(--at) * 100%) 0 0); }
+.ticks { position: absolute; left: 14px; right: 14px; bottom: 0; height: 10px; background: linear-gradient(90deg, var(--ink) 1.5px, transparent 0) 0 0 / calc((100% - 1.5px) / 10) 100%; }
+.punch { -webkit-appearance: none; appearance: none; position: relative; display: block; width: 100%; height: 44px; background: none; cursor: pointer; }
+.punch::-webkit-slider-runnable-track { height: 44px; } .punch::-moz-range-track { height: 44px; }
+.punch::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 44px; border: 0; background: radial-gradient(circle at 50% 50%, var(--p) 6px, transparent 6.5px), var(--stamp); clip-path: polygon(0 0, 100% 0, 100% 78%, 64% 78%, 50% 100%, 36% 78%, 0 78%); }
+.punch::-moz-range-thumb { width: 28px; height: 44px; border: 0; border-radius: 0; background: radial-gradient(circle at 50% 50%, var(--p) 6px, transparent 6.5px), var(--stamp); clip-path: polygon(0 0, 100% 0, 100% 78%, 64% 78%, 50% 100%, 36% 78%, 0 78%); }
+.punch:active:not(:disabled)::-webkit-slider-thumb { background: radial-gradient(circle at 50% 50%, var(--hole) 9px, var(--shine) 9.500px 10.5px, transparent 11px), var(--ink); }
+.punch:active:not(:disabled)::-moz-range-thumb { background: radial-gradient(circle at 50% 50%, var(--hole) 9px, var(--shine) 9.500px 10.5px, transparent 11px), var(--ink); }
+.punch:disabled { cursor: default; } .tape:has(:disabled) { opacity: .45; } .punch:focus-visible { outline-offset: -3px; }
+
+/* ---- Tabs: the stubs at the head of the book, and the leaf that is open ---- */
+.file { grid-template-rows: 54px minmax(0, 1fr); padding: 0; }
+.heads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0 11px; background: radial-gradient(circle, var(--hole) 1.6px, transparent 2px) 50% 100% / 8px 5px repeat-x, color-mix(in srgb, var(--p) 80%, var(--ink)); }
+:host([data-mode="dark"]) .heads { background: radial-gradient(circle, var(--hole) 1.6px, transparent 2px) 50% 100% / 8px 5px repeat-x, color-mix(in srgb, var(--p) 55%, var(--paper)); }
+.head { --f: transparent; flex-direction: column; justify-content: center; gap: 3px; } .head .h { order: -1; width: 17px; height: 17px; }
+.head::before { outline-color: transparent; inset: 5px 0 0; mask: none; } .head::after { top: 5px; }
+.head[aria-selected="true"] { --f: var(--p); padding-top: 2px; } .head:focus-visible { outline-offset: -4px; }
+.leaf { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding: 11px 14px 10px; }
+.leaf .big { font-size: 27px; }
+.art { width: 100%; max-width: 170px; margin-top: auto; overflow: visible; }
+.land { fill: color-mix(in srgb, var(--ink) 26%, transparent); stroke: var(--ink); stroke-width: 1.5; } .gap { fill: var(--hole); stroke: var(--hole); stroke-width: 1.5; } .way { fill: none; stroke: var(--stamp); stroke-width: 2.5; stroke-dasharray: .1 5; stroke-linecap: round; } .boat { fill: var(--stamp); }
+
+/* ---- Sheet: the machine gives a ticket that is folded in turns. The sheet itself comes out of the foot of the screen ---- */
+.issue { display: flex; flex-direction: column; padding: 0 0 11px; }
+.slot { flex: none; height: 20px; background: linear-gradient(var(--hole), var(--hole)) 50% 14px / 84% 6px no-repeat, var(--ink); }
+:host([data-mode="dark"]) .slot { background: linear-gradient(var(--hole), var(--hole)) 50% 14px / 84% 6px no-repeat, color-mix(in srgb, var(--p) 50%, var(--paper)); }
+.fan { flex: 1; min-height: 0; overflow: hidden; width: 78%; margin: 0 auto; }
+.fold { display: grid; place-items: center; height: 54px; overflow: hidden; }
+.fold.one { background: linear-gradient(var(--q), var(--shine)); clip-path: polygon(0 0, 100% 0, 91% 100%, 9% 100%); } .fold.two { background: linear-gradient(color-mix(in srgb, var(--q) 78%, var(--ink)), var(--q)); clip-path: polygon(9% 0, 91% 0, 100% 100%, 0 100%); }
+:host([data-mode="dark"]) .fold.one { background: linear-gradient(var(--q), color-mix(in srgb, var(--p) 60%, var(--shine))); }
+.fold .bars { width: 62%; height: 24px; } .fold .tern { width: 40px; color: var(--stamp); } .fold .seal { width: 100px; background: color-mix(in srgb, var(--ink) 60%, transparent); }
+.issue .main { flex: none; margin: 8px 11px 0; min-height: 50px; font-size: 23px; }
+@container (min-height: 320px) { .fold { height: 76px; } .fold .tern { width: 56px; } .fold .bars { height: 36px; } .fold .seal { width: 130px; } .issue .main { min-height: 58px; } }
+.sheet {
+  --p: var(--rose); position: fixed; inset: auto 0 0; width: min(100%, 460px); max-width: none; max-height: calc(100% - 24px); margin: 0 auto; padding: 30px 24px max(24px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; border: 0; color: var(--ink);
+  background: radial-gradient(circle, var(--hole) 1.8px, transparent 2.2px) 0 92px / 9px 6px repeat-x, linear-gradient(var(--stamp), var(--stamp)) 0 8px / 100% 5px no-repeat, var(--paper);
+  mask: radial-gradient(circle at 50% 0, transparent 4.5px, var(--ink) 5px) 50% 0 / 15px 100% round no-repeat;
+  transform: translateY(102%); transition: transform var(--time-print) steps(9), display var(--time-print) allow-discrete, overlay var(--time-print) allow-discrete;
+}
+.sheet[open] { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 30px 12px; align-content: start; transform: none; }
+.sheet > .big { font-size: 40px; }
+.sheet::backdrop { background: var(--scrim); opacity: 0; transition: opacity var(--time-print), display var(--time-print) allow-discrete, overlay var(--time-print) allow-discrete; }
+.sheet[open]::backdrop { opacity: 1; }
+@starting-style { .sheet[open] { transform: translateY(102%); } .sheet[open]::backdrop { opacity: 0; } }
+.body { grid-column: 1 / -1; display: grid; gap: 8px; } .body .typed { font-size: var(--text-m); margin-bottom: 10px; } .body .main { min-height: 58px; margin-top: 12px; font-size: 28px; justify-content: space-between; padding: 0 18px; } .body .bars { width: 72px; height: 30px; }
+.plain { --f: var(--p); gap: 7px; padding: 0 14px; font-size: var(--text-m); } .plain .h { order: -1; width: 18px; height: 18px; }
+.box { display: block; width: 100%; min-height: 50px; padding: 0 14px; font: 700 17px/1.2 var(--face-typed); color: var(--ink); background: var(--shine); border: 2px solid var(--ink); border-radius: 0; }
+:host([data-mode="dark"]) .box { background: color-mix(in srgb, var(--paper) 86%, var(--hole)); background: var(--paper); }
+.box::placeholder { color: color-mix(in srgb, var(--ink) 76%, var(--paper)); font-style: italic; }
+.box:disabled { opacity: .5; background: repeating-linear-gradient(135deg, var(--faint) 0 1px, transparent 1px 5px); } .box:read-only:not(:disabled) { border-style: dashed; background: none; }
+@media (hover: hover) { .box:hover:not(:disabled, :read-only, [aria-invalid="true"]) { box-shadow: inset 0 0 0 2px var(--ink); } }
+
+/* ---- Disclosure: a folded coupon ---- */
+.folder { --lid: 45px; display: flex; flex-direction: column; gap: 7px; padding: 9px 11px; } .folder > .seal { position: absolute; z-index: -1; right: -30px; bottom: -36px; width: 62cqh; }
+.fo { flex: none; }
+.lid { justify-content: space-between; min-height: var(--lid); padding: 0 12px; font: 800 21px/1 var(--face-print); list-style: none; } .lid::-webkit-details-marker { display: none; }
+.flap { flex: none; width: 24px; height: 20px; background: linear-gradient(var(--ink), var(--ink)) 0 0 / 100% 3px no-repeat, linear-gradient(to bottom right, transparent 49%, transparent 50%), var(--ink); clip-path: polygon(0 0, 100% 0, 50% 100%); transition: transform var(--time-roll) var(--ease-roll); }
+.fo[open] .flap { transform: rotate(180deg); }
+/* under the fold: the crease, and the side that was inside */
+.in { display: grid; align-content: center; min-height: calc(100cqh - 2 * var(--lid) - 25px); margin: 0 5px; padding: 5px 7px 2px; background: linear-gradient(var(--shade), transparent 9px), var(--q); text-wrap: wrap; }
+
+/* ---- Pager: a roll of tickets behind a window. One step is one ticket ---- */
+.reel { padding: 12px 0; }
+.roller { --at: 0; position: relative; display: grid; grid-template: minmax(0, 1fr) 46px / 52px minmax(0, 1fr) 52px; gap: 8px 0; padding: 0; align-items: center; }
+.roller[data-at="2"] { --at: 1; } .roller[data-at="3"] { --at: 2; } .roller[data-at="4"] { --at: 3; } .roller[data-at="5"] { --at: 4; }
+.window { grid-area: 1 / 1 / 2 / -1; align-self: stretch; position: relative; overflow: hidden; background: color-mix(in srgb, var(--p) 78%, var(--ink)); box-shadow: inset 0 3px var(--ink), inset 0 -3px var(--ink); }
+:host([data-mode="dark"]) .window { background: var(--paper); }
+.band { --w: 72cqw; position: absolute; inset: 9px auto 9px 14cqw; display: flex; width: calc(5 * var(--w)); transform: translateX(calc(-1 * var(--at) * var(--w))); transition: transform var(--time-roll) var(--ease-roll); }
+.tick { width: var(--w); padding: 9px 12px; background: var(--p); mask: radial-gradient(circle at 0 50%, transparent 3px, var(--ink) 3.5px) 0 0 / 51% 10px no-repeat round, radial-gradient(circle at 100% 50%, transparent 3px, var(--ink) 3.5px) 100% 0 / 51% 10px no-repeat round; }
+.tick .tern { width: 26px; color: var(--stamp); }
+.p-rose { --p: var(--rose); } .p-buff { --p: var(--buff); } .p-sea { --p: var(--sea); }
+.roller output { grid-area: 1 / 1 / 2 / -1; position: relative; justify-self: center; align-self: center; font-size: clamp(34px, 22cqh, 50px); white-space: nowrap; padding-top: 14px; }
+.step { width: 48px; margin: 0 4px; } .step:first-of-type { justify-self: start; }
+.roller .step { margin: 0 0 0 11px; } .roller .count ~ .step { margin: 0 11px 0 -7px; }
+.arrow { width: 20px; height: 18px; background: currentColor; clip-path: polygon(0 34%, 48% 34%, 48% 0, 100% 50%, 48% 100%, 48% 66%, 0 66%); } .back { rotate: 180deg; }
+.count { display: flex; justify-content: center; gap: 4px; } .count i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--ink); }
+.roller[data-at] .count :nth-child(1), .roller:is([data-at="2"], [data-at="3"], [data-at="4"], [data-at="5"]) .count :nth-child(2), .roller:is([data-at="3"], [data-at="4"], [data-at="5"]) .count :nth-child(3), .roller:is([data-at="4"], [data-at="5"]) .count :nth-child(4), .roller[data-at="5"] .count :nth-child(5) { background: var(--hole); border-color: var(--hole); }
+
+/* ---- Field: the line of the form that the purser types ---- */
+.form { display: grid; grid-template: auto minmax(0, 1fr) 20px / minmax(0, 1fr); gap: 6px; padding: 0 4px; }
+.form .cap-of { font: 800 21px/1 var(--face-print); }
+.line { position: relative; overflow: hidden; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.typed-in { min-height: 0; height: 100%; font-size: clamp(64px, 46cqh, 112px); line-height: .9; text-align: center; letter-spacing: -.04em; padding: 8px 10px 0; }
+.typed-in:focus-visible { outline-offset: -7px; }
+.hint { grid-area: 3 / 1; font-size: var(--text-s); line-height: 20px; white-space: nowrap; } .hint:has(+ .wrong:not([hidden])) { visibility: hidden; }
+.wrong { letter-spacing: -.02em; } .wrong::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 5px; background: linear-gradient(45deg, transparent 40%, currentColor 40% 60%, transparent 60%), linear-gradient(-45deg, transparent 40%, currentColor 40% 60%, transparent 60%); }
+.typed-in[aria-invalid="true"] { border: 5px double var(--stamp); border-width: 6px; padding: 4px 6px 0; }
+
+/* ---- Card: the ticket itself, with the stub that the conductor keeps ---- */
+.fare { position: relative; display: flex; flex-direction: column; gap: 5px; padding: 2px 5px 0; }
+.fare .seal { position: absolute; z-index: -1; right: -30px; bottom: -30px; width: min(76cqh, 74cqw); }
+.fare .big { font-size: clamp(28px, 19cqw, 34px); }
+.end { display: flex; align-items: center; justify-content: space-between; margin: auto -16px 0; padding: 12px 18px 0; background: radial-gradient(circle, var(--hole) 1.7px, transparent 2.1px) 50% 0 / 8px 5px repeat-x; }
+.price { font: 800 25px/1.1 var(--face-print); } .end .tern { width: 34px; color: var(--stamp); }
+
+/* ---- Row: the leaves of a book of tickets. The one of now is pulled out and punched ---- */
+.book { padding: 0 11px 0 14px; }
+.leaves { display: grid; grid-auto-rows: minmax(0, 1fr); list-style: none; }
+.leaves li { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 6px; min-height: 44px; font: 800 18px/1 var(--face-print); white-space: nowrap; }
+.leaves li + li { background: radial-gradient(circle, var(--hole) 1.6px, transparent 2px) 50% 0 / 8px 5px repeat-x; }
+.leaves [data-el="meta"] { font: 700 var(--text-s)/1 var(--face-typed); }
+.leaves .h { grid-area: 1 / 1; }
+.leaves li[aria-current="true"] { z-index: 1; margin: 0 -11px 0 -4px; padding: 0 11px 0 4px; background: linear-gradient(var(--stamp), var(--stamp)) 0 0 / 5px 100% no-repeat, var(--shine); box-shadow: 0 0 0 1.5px var(--ink), 0 5px 0 var(--shade); padding-left: 9px; }
+:host([data-mode="dark"]) .leaves li[aria-current="true"] { background: linear-gradient(var(--stamp), var(--stamp)) 0 0 / 5px 100% no-repeat, color-mix(in srgb, var(--p) 40%, var(--paper)); }
+
+/* ---- Toast: a slip of the receipt roll. The rubber stamp comes down on the ticket ---- */
+.stamp { grid-template-rows: minmax(0, 1fr) 54px; gap: 6px; }
+.place { position: relative; }
+.mark { position: absolute; left: 50%; top: 50%; height: min(100%, 86cqw); aspect-ratio: 1; translate: -50% -50%; fill: none; stroke: color-mix(in srgb, var(--ink) 46%, transparent); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.mark g { fill: color-mix(in srgb, var(--ink) 20%, transparent); stroke-width: .6; stroke-dasharray: none; } .mark path { stroke-dasharray: none; stroke: color-mix(in srgb, var(--ink) 30%, transparent); }
+.done { stroke: var(--stamp); stroke-width: 3; stroke-dasharray: none; rotate: -14deg; opacity: 0; scale: 1.25; transition: scale var(--time-punch) ease-in, opacity var(--time-punch); } .done path { stroke: var(--stamp); } .done g { fill: var(--stamp); } .done g path { stroke: none; }
+[data-el="toast"]:has(:popover-open) ~ .stamp .done { opacity: 1; scale: 1; } [data-el="toast"]:has(:popover-open) ~ .stamp .mark:not(.done) { opacity: 0; }
+.stamp .main { font-size: 30px; }
+.slip {
+  --p: var(--buff); position: fixed; inset: auto 0 calc(var(--foot, 0px) + 14px); width: min(390px, 100% - 24px); max-width: none; margin: 0 auto; padding: 20px 12px 20px 16px; align-items: center; gap: 10px; border: 0; color: var(--ink); background: var(--paper);
+  clip-path: polygon(0 8px, 5% 0, 10% 8px, 15% 0, 20% 8px, 25% 0, 30% 8px, 35% 0, 40% 8px, 45% 0, 50% 8px, 55% 0, 60% 8px, 65% 0, 70% 8px, 75% 0, 80% 8px, 85% 0, 90% 8px, 95% 0, 100% 8px, 100% calc(100% - 8px), 95% 100%, 90% calc(100% - 8px), 85% 100%, 80% calc(100% - 8px), 75% 100%, 70% calc(100% - 8px), 65% 100%, 60% calc(100% - 8px), 55% 100%, 50% calc(100% - 8px), 45% 100%, 40% calc(100% - 8px), 35% 100%, 30% calc(100% - 8px), 25% 100%, 20% calc(100% - 8px), 15% 100%, 10% calc(100% - 8px), 5% 100%, 0 calc(100% - 8px));
+  opacity: 0; transform: translateY(110%); transition: transform var(--time-print) steps(7), opacity var(--time-punch), display var(--time-print) allow-discrete, overlay var(--time-print) allow-discrete;
+}
+.slip:popover-open { display: flex; opacity: 1; transform: none; }
+@starting-style { .slip:popover-open { opacity: 0; transform: translateY(110%); } }
+.said { flex: 1; font: 800 20px/1.05 var(--face-print); } .slip .h { width: 24px; height: 24px; } .x { width: 44px; padding: 0; }
+.cross { width: 16px; height: 16px; rotate: 45deg; background: linear-gradient(currentColor, currentColor) 50% 50% / 100% 3px no-repeat, linear-gradient(currentColor, currentColor) 50% 50% / 3px 100% no-repeat; }
+
+/* ---- Larger tickets ---- */
+@container (min-width: 200px) { .strip .c, .stub, .head { font-size: var(--text-m); } .typed, .in { font-size: var(--text-m); } .sw { font-size: 24px; } .folder { --lid: 54px; padding: 12px 11px; } .lid { font-size: 25px; } .in { min-height: calc(100cqh - 2 * var(--lid) - 31px); padding-inline: 14px; } .leaves li { font-size: 25px; gap: 10px; } .leaves [data-el="meta"] { font-size: var(--text-m); } .leaf .big { font-size: 34px; } .price { font-size: 32px; } .hint, .cap-of { font-size: var(--text-m); } .stamp .main { font-size: 36px; } }
+@container (min-width: 340px) {
+  .gauge .seal { right: -20px; top: -60px; width: 210px; } .leaf { justify-content: center; padding: 10px 22px; } .leaf .big { font-size: 48px; } .leaf .typed { font-size: 17px; } .art { position: absolute; right: 22px; top: 50%; translate: 0 -50%; width: 42cqw; max-width: 230px; margin: 0; }
+  .huge { font-size: clamp(80px, 50cqh, 120px); } .leaves li { font-size: 30px; } .leaves [data-el="meta"] { font-size: 19px; }
+}
+@container (min-width: 440px) {
+  .fare { display: grid; grid-template: auto 1fr / minmax(0, 1fr) 128px; gap: 8px 22px; padding: 8px 0 8px 12px; } .fare .big { font-size: 54px; } .fare .typed { font-size: 19px; max-width: 30ch; } .fare .seal { right: 60px; }
+  .end { grid-area: 1 / 2 / 3 / 3; flex-direction: column; justify-content: space-evenly; margin: -20px 0; padding: 20px 0; background: radial-gradient(circle, var(--hole) 1.7px, transparent 2.1px) 0 50% / 5px 8px repeat-y; } .end .tern { width: 74px; }
+  .form { grid-template: 1fr auto / 170px minmax(0, 1fr); gap: 6px 20px; padding: 2px 8px; } .form .cap-of { font-size: 60px; align-self: center; } .line { grid-area: 1 / 2 / 3 / 3; } .hint { grid-area: 2 / 1; line-height: 24px; } .typed-in { font-size: clamp(100px, 62cqh, 150px); }
+  .in { font-size: 22px; line-height: 1.25; } .lid { font-size: 30px; padding: 0 18px; }
+}
+@container (max-width: 199px) { .count { gap: 3px; } .count i { width: 6px; height: 6px; } }
+@container (max-width: 165px) { .leaves li { grid-template-columns: 18px minmax(0, 1fr) auto; gap: 5px; font-size: 17px; } .leaves .h { width: 18px; height: 18px; } .leaves [data-el="meta"] { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) {
+  .h::after { scale: 1; transition: opacity var(--time-punch); } .torn, .flap, .band { transition: none; } .done { scale: 1; transition: opacity var(--time-punch); }
+  .sheet { transform: none; opacity: 0; transition: opacity var(--time-print), display var(--time-print) allow-discrete, overlay var(--time-print) allow-discrete; } .sheet[open] { opacity: 1; }
+  .slip { transform: none; transition: opacity var(--time-print), display var(--time-print) allow-discrete, overlay var(--time-print) allow-discrete; }
+  @starting-style { .sheet[open] { transform: none; opacity: 0; } .slip:popover-open { transform: none; } }
+}

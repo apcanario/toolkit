@@ -224,7 +224,9 @@ def type_tokens(conf: dict, letter: str) -> dict:
     for role in ROLES:
         got = kind[role]
         family = [f"{letter}/{got['family']}", "sans-serif"] if got["family"] in own else [got["family"]]
-        out |= {f"face-{role}": {"$type": "fontFamily", "$value": family}, f"text-{role}": px(size[role]),
+        # a family with a "/" in it needs quotes, and tokens/build.mjs puts them round a name with a space only
+        spelled = {"$extensions": {NS: {"css": ", ".join([f'"{family[0]}"', *family[1:]])}}} if got["family"] in own else {}
+        out |= {f"face-{role}": {"$type": "fontFamily", "$value": family, **spelled}, f"text-{role}": px(size[role]),
                 f"weight-{role}": {"$type": "fontWeight", "$value": got.get("weight", 400)}}
         if "leading" in got:
             out[f"leading-{role}"] = {"$type": "number", "$value": got["leading"]}
