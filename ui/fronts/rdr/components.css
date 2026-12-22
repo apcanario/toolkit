@@ -35,13 +35,15 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .btn:active:not(:disabled, [aria-disabled="true"]) { color: var(--c); background: color-mix(in srgb, var(--c) var(--tint-press), var(--bg)); box-shadow: inset 0 0 0 1px var(--c); }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: var(--dim); cursor: default; }
 .btn[aria-busy="true"] { border-style: dashed; border-color: currentColor; cursor: progress; }
+@container (min-width: 230px) { .mini { flex-direction: row; gap: 8px; } .btn { font-size: 14px; } .bloom .name, .note-at { font-size: 13px; } }
+.crop { position: absolute; inset: 0; overflow: hidden; }
 @media (hover: hover) { .btn:hover:not(:disabled, [aria-disabled="true"], :active) { border-color: currentColor; box-shadow: inset 0 -3px 0 var(--c); } .note-at:hover { background: linear-gradient(var(--lattice), var(--lattice)); } .turn:hover:not(:disabled) .rail::before, .lid:hover .arrow { background: var(--tx); } .range:hover { filter: brightness(1.2); } .box:hover { border-color: var(--tx); } }
 :is(.btn, .box, .range):focus-visible { outline: 1px solid var(--tx); outline-offset: 2px; box-shadow: 0 0 0 2px var(--bg); }
 :is(.note-at, .turn, .lid):focus-visible { outline: 1px solid var(--tx); outline-offset: -4px; }
 
 /* the mark of a trigger point: hollow, or a full square a little larger */
 .pip { flex: none; width: 7px; height: 7px; border: 1px solid currentColor; }
-.mini { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 0 2px; font-size: clamp(10px, 6.2cqw, 12px); letter-spacing: .04em; }
+.mini { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 0 2px; font-size: clamp(11px, 5cqw, 14px); letter-spacing: .04em; }
 .mini .pip { order: -1; }
 .mini[aria-pressed="true"] .pip { background: currentColor; outline: 1px solid currentColor; }
 /* the small triangle of a select. It turns */
@@ -51,31 +53,30 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .radar { aspect-ratio: 1; overflow: visible; }
 .hair { stroke: var(--lattice); } .hand { stroke: var(--sweep); }
 .range:is(circle) { stroke: var(--range); stroke-dasharray: 2 5; }
-.rim { stroke: var(--tick); stroke-width: 4; stroke-dasharray: 1.4 8.6; }
+.rim { stroke: var(--tick); }
 .trig { stroke: var(--trigger); } .trig.on { fill: var(--trigger); stroke: none; }
 .ring { stroke: var(--c); }
 .still { opacity: .55; }
 .wave { opacity: 0; stroke-width: 1.4; }
-.note { transform: rotate(var(--a)); transform-origin: 100px 100px; }
-.note circle { fill: var(--c); stroke: none; }
-.t1 { opacity: .25; stroke-width: 1; } .t2 { opacity: .5; stroke-width: 1.8; } .t3 { opacity: .85; stroke-width: 3; }
+.note { fill: var(--c); stroke: none; transform: rotate(var(--a)); transform-origin: 100px 100px; }
 .free { stroke: var(--trigger); stroke-dasharray: 2 5; }
 .year { stroke: var(--c); stroke-width: 1.4; }
 
-/* ---- Button. Play is a piece of the radar: play it, and the rings go round and sound ---- */
-.play { position: relative; display: grid; place-items: center; overflow: hidden; padding: 0; background: none; }
-.play .radar { position: absolute; width: 104%; max-width: 250px; opacity: .7; }
-.play .wave, .play .still, .play .radar { transition: opacity .3s; }
-.play .note { transition: transform var(--time-turn) var(--turn); }
-.play[aria-pressed="true"] .radar { opacity: 1; }
-.play[aria-pressed="true"] .ring .wave { opacity: .9; } .play[aria-pressed="true"] .still { opacity: 0; }
-.play[aria-pressed="true"] .note { transform: rotate(calc(var(--a) + 150deg)); }
-.sign { position: relative; display: grid; place-items: center; width: 44px; height: 44px; color: var(--c); background: var(--bg); border: 1px solid var(--c); }
+/* ---- Button. Play has the eight trigger points of the rim, in a line: play it, and they light one after the other ---- */
+.play { display: flex; align-items: stretch; padding: 0; background: none; }
+.sign { flex: none; display: grid; place-items: center; width: 52px; color: var(--c); border-right: 1px solid var(--rule); }
 .play:active .sign { background: var(--c); color: var(--bg); }
 .sign i { grid-area: 1 / 1; }
 .tri { margin-left: 3px; border-left: 14px solid currentColor; border-block: 9px solid transparent; }
 .bars { width: 14px; height: 16px; border-inline: 4px solid currentColor; }
 .play:not([aria-pressed="true"]) .bars, .play[aria-pressed="true"] .tri { visibility: hidden; }
+.beats { flex: 1; display: grid; grid-template: 1fr 1fr / repeat(4, 1fr); place-items: center; padding: 0 4px; background: linear-gradient(var(--tick), var(--tick)) 0 25% / 100% 1px no-repeat, linear-gradient(var(--tick), var(--tick)) 0 75% / 100% 1px no-repeat; }
+.beats i { width: 11px; height: 11px; border: 1px solid var(--mut); background: var(--bg); transition: background-color .1s, border-color .1s, outline-color .1s; outline: 1px solid transparent; outline-offset: 3px; }
+.beats :nth-child(4n+1) { background: var(--mut); }
+.beats :nth-child(2) { transition-delay: 70ms; } .beats :nth-child(3) { transition-delay: .14s; } .beats :nth-child(4) { transition-delay: .21s; } .beats :nth-child(5) { transition-delay: .28s; } .beats :nth-child(6) { transition-delay: .35s; } .beats :nth-child(7) { transition-delay: .42s; } .beats :nth-child(8) { transition-delay: .49s; }
+.play[aria-pressed="true"] .beats i { background: var(--c); border-color: var(--c); }
+.play[aria-pressed="true"] .beats :nth-child(4n+1) { outline-color: var(--c); }
+@container (min-width: 230px) { .sign { width: 68px; scale: none; } .beats i { width: 15px; height: 15px; } .tri { border-left-width: 18px; border-block-width: 11px; } }
 
 /* ---- Choice. One of many: the touch pad. Up is high; the finger lands on a note and its bar says the pitch. Many: trigger points ---- */
 .notes { position: relative; flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--rule); overflow: hidden; }
@@ -98,14 +99,17 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 
 /* ---- Switch, drawn for the gallery: a voice on a line. Off, the square is hollow at the start; on, it has gone to the end and left its tail ---- */
 .list { gap: 0; padding-block: 0; }
-.turn { flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 2px; font-size: clamp(12px, 6cqw, 14px); letter-spacing: .06em; text-transform: uppercase; color: var(--mut); background: none; border: 0; }
+.turn { flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 2px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--mut); background: none; border: 0; }
+@container (min-width: 230px) { .turn { font-size: 14px; } .rail { width: calc(100% - 100px); } }
 .turn + .turn { border-top: 1px solid var(--rule); }
 .turn[aria-checked="true"] { color: var(--tx); }
-.rail { position: relative; flex: none; width: clamp(58px, 38cqw, 128px); height: 15px; }
-.rail::before { content: ""; position: absolute; inset: 7px 0; background: var(--mut); }
-.rail::after { content: ""; position: absolute; left: 0; top: 0; width: 15px; height: 15px; background: var(--bg); border: 2px solid var(--mut); transition: left .3s var(--turn); }
-.turn[aria-checked="true"] .rail::before { inset: 5px 0; background: linear-gradient(90deg, transparent, var(--c)); }
-.turn[aria-checked="true"] .rail::after { left: calc(100% - 15px); background: var(--c); border-color: var(--c); }
+/* a line with a stop at each end */
+.rail { position: relative; flex: none; width: calc(100% - 82px); height: 17px; border-inline: 1px solid var(--mut); }
+.rail::before { content: ""; position: absolute; inset: 8px 0; background: var(--mut); }
+.rail::after { content: ""; position: absolute; left: -1px; top: 0; width: 17px; height: 17px; background: var(--bg); border: 2px solid var(--mut); transition: left .3s var(--turn); }
+.turn[aria-checked="true"] .rail { border-color: var(--c); }
+.turn[aria-checked="true"] .rail::before { inset: 5px 0; background: repeating-linear-gradient(90deg, var(--c) 0 3px, transparent 3px 5px); }
+.turn[aria-checked="true"] .rail::after { left: calc(100% - 16px); background: var(--c); border-color: var(--c); }
 .turn:active:not(:disabled) .rail::after { outline: 1px solid var(--tx); outline-offset: 4px; }
 .turn:disabled { opacity: var(--dim); cursor: default; }
 
@@ -122,7 +126,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .stages { position: absolute; inset: 0 -6.5px -22px; border-inline: 0; background: linear-gradient(90deg, transparent 31%, var(--range) 31%, var(--range) calc(31% + 1px), transparent calc(31% + 1px), transparent 63%, var(--range) 63%, var(--range) calc(63% + 1px), transparent calc(63% + 1px)); -webkit-mask: repeating-linear-gradient(#000 0 2px, transparent 2px 7px); mask: repeating-linear-gradient(#000 0 2px, transparent 2px 7px); }
 .head { position: absolute; inset: 0 auto -22px calc(var(--at) * 100%); width: 1px; background: var(--sweep); }
 .now { position: absolute; left: -3px; top: calc((100% - 22px) / 100 * (var(--u) + (var(--v) - var(--u)) * var(--s) * var(--s) * (3 - 2 * var(--s)) + (var(--w) - var(--v)) * var(--r) * var(--r) * (3 - 2 * var(--r)))); width: 7px; height: 7px; translate: 0 -50%; background: var(--c); }
-.now::before { content: ""; position: absolute; inset: -13px; background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 40%, transparent), transparent); }
+.now::before { content: ""; position: absolute; inset: -13px; background: radial-gradient(closest-side, color-mix(in srgb, var(--c) var(--halo), transparent), transparent); }
 .range:is(input) { -webkit-appearance: none; appearance: none; grid-column: 1 / -1; display: block; width: 100%; height: 44px; background: none; cursor: pointer; }
 .range::-webkit-slider-runnable-track { height: 1px; background: var(--mut); }
 .range::-moz-range-track { height: 1px; background: var(--mut); }
@@ -134,14 +138,14 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .range:disabled { opacity: var(--dim); cursor: default; }
 
 /* ---- Tabs: each layer has its hue, and its dial comes round when it opens ---- */
-.tab { padding: 0 2px; font-size: clamp(11px, 6.4cqw, 12px); letter-spacing: .06em; }
+.tab { padding: 0 2px; font-size: clamp(11px, 5cqw, 14px); letter-spacing: .06em; }
 .view { position: relative; flex: 1; min-height: 0; margin: -8px -8px 0; padding: 8px 10px; overflow: hidden; border-bottom: 1px solid var(--rule); background: radial-gradient(80% 90% at 90% 90%, color-mix(in srgb, var(--c) var(--cloud), transparent), transparent); }
-.view .radar { position: absolute; left: 50%; bottom: 0; width: 196px; translate: -50% 56%; }
+.view .radar { position: absolute; left: 50%; bottom: 0; width: 178px; translate: -50% 57%; }
 .view > :is(.name, .say) { position: relative; }
 .view .note { transition: transform var(--time-turn) var(--turn); }
 .view .ring path.wave { opacity: .9; } .view .ring:has(.wave) .still { opacity: 0; }
 @starting-style { .view .note { transform: rotate(calc(var(--a) - 120deg)); } }
-@container (min-width: 230px) { .view .radar { width: min(120cqw, (100cqh - 100px) * 2.1); } }
+@container (min-width: 230px) { .view .radar { width: min(120cqw, (100cqh - 116px) * 2.05); } }
 @container (min-width: 340px) {
   .view { display: flex; flex-direction: column; justify-content: center; padding-left: 22px; }
   .view .radar { left: auto; right: 6%; bottom: auto; top: 50%; width: auto; height: calc(100% - 4px); translate: 0 -50%; }
@@ -154,7 +158,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .scope { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--rule); }
 .scope .radar { width: min(100cqw - 18px, 330px); }
 .scope .note { transition: transform calc(1.6 * var(--time-turn)) var(--turn); }
-.tile:has(+ dialog[open]) .note { transform: rotate(calc(var(--a) + 180deg)); }
+dialog[open] ~ .tile .note { transform: rotate(calc(var(--a) + 180deg)); }
 .strip { position: relative; flex: none; height: 24px; border: 1px solid var(--rule); background: linear-gradient(90deg, var(--tick) 1px, transparent 1px) 4px 50% / 24px 14px repeat-x, linear-gradient(90deg, var(--tick) 1px, transparent 1px) 4px 50% / 6px 5px repeat-x; }
 .strip::before { content: ""; position: absolute; left: 7%; top: 2px; width: 7px; height: 18px; background: var(--tx); }
 .strip i { position: absolute; top: 7.5px; width: 7px; height: 7px; background: var(--c); }
@@ -162,8 +166,9 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .open { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; color: var(--tx); font-size: clamp(11px, 7cqw, 13px); letter-spacing: .04em; border-color: var(--mut); }
 .open .arrow { rotate: 180deg; }
 @container (min-height: 340px) {
-  .knobs { flex: none; display: grid; gap: 22px; padding: 14px 2px; }
-  .knobs i { height: 1px; background: var(--mut); --p: 38%; } .knobs i:nth-child(2) { --p: 66%; } .knobs i:nth-child(3) { --p: 12%; }
+  .tile .scope { flex: none; aspect-ratio: 1; }
+  .knobs { flex: 1; min-height: 0; display: grid; align-content: space-evenly; padding: 0 2px; }
+  .knobs i { height: 1px; background: var(--mut); --p: 38%; } .knobs i:nth-child(2) { --p: 66%; } .knobs i:nth-child(3) { --p: 12%; } .knobs i:nth-child(4) { --p: 80%; } .knobs i:nth-child(5) { --p: 47%; }
   .knobs i::after { content: ""; display: block; width: 11px; height: 11px; margin-left: var(--p); translate: 0 -5px; background: var(--c); }
   .open { min-height: 52px; }
 }
@@ -177,7 +182,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .sheet[open]::backdrop { opacity: 1; }
 @starting-style { .sheet[open] { clip-path: inset(calc(50% - 1px) 0); } .sheet[open]::backdrop { opacity: 0; } }
 .sheet > * { flex: none; }
-.sheet .scope { display: none; }
+.sheet .scope { height: 132px; } .sheet .scope .radar { width: 300px; }
 .top { align-items: center; }
 .top .sub { flex: 1; }
 .done { flex: none; padding: 0 18px; }
@@ -187,7 +192,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .body .main { margin-top: 8px; }
 @media (min-width: 1000px) {
   .sheet { inset: 0 0 0 auto; width: 400px; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 16px; border: 0; border-left: 1px solid var(--mut); }
-  .sheet .scope { display: grid; flex: 1 1 160px; min-height: 0; }
+  .sheet .scope { flex: 1 1 160px; height: auto; min-height: 0; } .sheet .scope .radar { width: 330px; }
 }
 
 /* ---- Disclosure, drawn for the gallery: the rule after a name is a line with no sound. Open it, and the line sounds ---- */
@@ -211,8 +216,8 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 
 /* ---- Pager: five rings, five places. The dot of the ring comes round to twelve o'clock, and that ring sounds ---- */
 .pager { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) 44px / 44px 1fr 44px; gap: 8px; align-items: center; justify-items: center; }
-.pager .scope { grid-column: 1 / -1; align-self: stretch; justify-self: stretch; border: 0; margin: -8px -8px 0; container-type: size; }
-.pager .radar { width: min(100cqw - 10px, 100cqh - 2px); }
+.pager .scope { grid-column: 1 / -1; align-self: stretch; justify-self: stretch; border: 0; margin: -4px 0 0; }
+.pager .radar { width: min(100cqw, 100cqh - 54px); }
 .pager .value { font-size: clamp(15px, 9.4cqw, 22px); }
 .step { width: 44px; padding: 0; display: grid; place-items: center; color: var(--tx); border-color: var(--mut); }
 .step .arrow { background: var(--tx); scale: 1.2; } .back { rotate: 90deg; } .arrow.on { rotate: -90deg; }
@@ -220,15 +225,21 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .pager .wave { transition: opacity .3s; }
 .pager[data-at="1"] .n1, .pager[data-at="2"] .n2, .pager[data-at="3"] .n3, .pager[data-at="4"] .n4, .pager[data-at="5"] .n5 {
   opacity: 1; stroke-width: 1.6;
-  .note { transform: rotate(0deg); } .note circle { r: 7px; } .wave { opacity: 1; } .still { opacity: 0; } .t3 { stroke-width: 6; } .t2 { stroke-width: 3; }
+  .note { transform: rotate(0deg); stroke: var(--c); stroke-width: 5; stroke-linejoin: round; } .wave { opacity: 1; } .still { opacity: 0; }
 }
 
 /* ---- Field, drawn for the gallery: the pad with one number on it, and the ruler of the days under it ---- */
 .entry { flex: 1; display: flex; flex-direction: column; gap: 6px; min-height: 0; }
 .entry .say { flex: none; font-size: 12px; line-height: 18px; color: var(--mut); }
 .scale { position: relative; flex: 1; min-height: 60px; }
-.count { height: 100%; padding: 0 12px 18px; font-size: clamp(44px, 38cqh, 104px); text-align: center; letter-spacing: -.02em; background: linear-gradient(90deg, transparent calc(50% - .5px), var(--lattice) 0 calc(50% + .5px), transparent 0), linear-gradient(var(--lattice) 1px, transparent 1px) 0 0 / 100% 14px, var(--bg); }
-.marks { position: absolute; inset: auto 8px 1px; height: 16px; background: linear-gradient(90deg, var(--mut) 1px, transparent 1px) 0 100% / calc((100% - 1px) / 30) 6px repeat-x, linear-gradient(90deg, var(--c) 1px, transparent 1px) 0 100% / calc((100% - 1px) / 6) 14px repeat-x; pointer-events: none; }
+.count { height: 100%; padding: 0 12px 6px 34px; font-size: clamp(52px, 46cqh, 150px); text-align: right; letter-spacing: -.04em; background: linear-gradient(var(--lattice) 1px, transparent 1px) 0 0 / 100% 12px, var(--bg); }
+/* the scale of the pad at its left; under the number the bar of the pitch that sounds */
+.marks { position: absolute; inset: 1px auto 1px 1px; width: 22px; pointer-events: none; background: linear-gradient(var(--mut) 1px, transparent 1px) 0 0 / 8px 12px repeat-y, linear-gradient(var(--c) 1px, transparent 1px) 0 0 / 18px 48px repeat-y; border-right: 1px solid var(--rule); }
+.scale .bar { position: absolute; right: 14px; bottom: 13%; width: clamp(56px, 48cqh, 150px); height: 3px; background: var(--c); }
+/* where the tile is wide, the glide that came to this note */
+.glide { display: none; position: absolute; left: 23px; top: 18%; width: calc(100% - 37px - clamp(56px, 48cqh, 150px)); height: calc(69% + 1px); }
+.glide path { stroke: var(--c); stroke-width: 2; vector-effect: non-scaling-stroke; opacity: .7; }
+.scale:has([aria-invalid="true"]) { .bar { height: 11px; background: repeating-linear-gradient(90deg, var(--red) 0 2px, transparent 2px 5px); } .marks { --c: var(--red); } }
 .say:has(+ .wrong:not([hidden])) { display: none; }
 .entry .wrong { color: var(--red); font-weight: 700; }
 .wrong::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 8px; background: currentColor; }
@@ -239,8 +250,8 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 
 /* ---- Card: a canvas with its chord: rings on slow water, and the small button in its corner ---- */
 .water { gap: 4px; padding: 10px; background: radial-gradient(80% 70% at 100% 100%, color-mix(in srgb, var(--blue) 34%, transparent), transparent), radial-gradient(70% 60% at 0% 100%, color-mix(in srgb, var(--green) 20%, transparent), transparent), radial-gradient(60% 50% at 60% 0%, color-mix(in srgb, var(--purple) 14%, transparent), transparent), var(--bg); }
-.water > :not(.radar) { position: relative; }
-.drop { position: absolute; right: 0; bottom: 0; width: max(118cqw, 100cqh); max-width: 420px; translate: 34% 44%; }
+.water > :not(.crop) { position: relative; }
+.drop { position: absolute; right: 0; bottom: 0; width: max(118cqw, 100cqh); max-width: 420px; translate: 36% 50%; }
 .drop .wave { opacity: .9; } .drop .still { opacity: 0; } .far { stroke: var(--green); opacity: .4 !important; }
 .tag { margin-top: auto; align-self: flex-start; padding: 5px 10px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; background: var(--bg); border: 1px solid var(--mut); }
 .water .say { font-size: clamp(11px, 6cqw, 15px); }
@@ -253,23 +264,29 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .times li::before { content: ""; position: absolute; inset: auto 10px 6px; height: 7px; background: linear-gradient(var(--c), var(--c)) 0 50% / calc(var(--x) * 100%) 1px no-repeat, linear-gradient(var(--tick), var(--tick)) 0 50% / 100% 1px no-repeat; }
 .times li::after { content: ""; position: absolute; left: calc(10px + var(--x) * (100% - 27px)); bottom: 6px; width: 7px; height: 7px; background: var(--c); }
 .times li span + span { color: var(--mut); }
-.times li[aria-current="true"] { color: var(--c); font-weight: 700; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--c) var(--glow), transparent) calc(10px + var(--x) * (100% - 20px)), transparent 0), color-mix(in srgb, var(--c) var(--tint), transparent); box-shadow: inset 0 0 0 1px var(--c); }
+.times li[aria-current="true"] { color: var(--c); font-weight: 700; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--c) var(--glow), transparent) calc(10px + var(--x) * (100% - 20px)), transparent 0), color-mix(in srgb, var(--c) var(--tint), transparent); box-shadow: inset 0 1px 0 var(--c), inset 0 -1px 0 var(--c); }
 .times li[aria-current="true"] span + span { color: var(--tx); }
 .times li[aria-current="true"]::before { height: 7px; background-size: calc(var(--x) * 100%) 3px, 100% 1px; }
 .times li[aria-current="true"]::after { outline: 1px solid var(--tx); outline-offset: 3px; }
 
 /* ---- Toast, drawn for the gallery: the thump. A tap makes the flat line beat, and the note opens from its middle ---- */
-.hit { position: relative; flex: 1; display: grid; align-items: end; justify-items: center; overflow: hidden; padding: 0 0 12px; font-size: 14px; font-weight: 700; letter-spacing: .16em; color: var(--c); border-color: var(--c); background: none; }
-.thump { position: absolute; inset: 10px 0 42px; width: 100%; height: calc(100% - 52px); transform: scaleY(.28); transition: transform .5s var(--turn); overflow: visible; }
+.hit { position: relative; flex: 1; display: grid; place-items: center; padding: 0; font-size: 15px; font-weight: 700; letter-spacing: .16em; color: var(--c); border-color: var(--c); background: none; }
+/* the word stands on a block of its own, in the middle of the ripple */
+.hit::before { content: ""; position: absolute; left: 50%; top: 50%; width: 88px; height: 48px; translate: -50% -50%; background: var(--bg); border: 1px solid var(--c); z-index: -1; }
+.hit { isolation: isolate; } .hit .crop, .hit .thump { z-index: -2; }
+.thump { position: absolute; inset: 14% 0; width: 100%; height: 72%; transform: scaleY(.42); transition: transform .5s var(--turn); }
 .thump path { stroke: var(--c); stroke-width: 1.8; vector-effect: non-scaling-stroke; }
-.hit:active .thump, .tile:has(+ [data-el="toast"] :popover-open) .thump { transform: none; transition-duration: .08s; }
-.ripple { position: absolute; left: 24.5%; top: calc((100% - 52px) / 2 + 10px); width: 200%; aspect-ratio: 1; translate: -50% -50%; background: repeating-radial-gradient(closest-side, transparent 0 11.4px, var(--range) 11.5px 12px, transparent 12.1px 22px); }
+.hit:active .thump, [data-el="toast"]:has(:popover-open) ~ .tile .thump { transform: none; transition-duration: .08s; }
+.ripple { position: absolute; left: 50%; top: 50%; width: max(100%, 230px); aspect-ratio: 1; translate: -50% -50%; }
+.ripple circle { stroke: var(--range); }
+[data-el="toast"]:has(:popover-open) ~ .tile .ripple circle { stroke: var(--c); opacity: .5; }
 .toast {
-  position: fixed; inset: auto 0 calc(var(--foot, 0px) + 12px); width: min(400px, 100% - 24px); margin: 0 auto; padding: 34px 8px 8px 12px; align-items: center; gap: 8px; color: var(--tx); background: var(--bg); border: 1px solid var(--c);
+  position: fixed; inset: auto 0 calc(var(--foot, 0px) + 12px); width: min(400px, 100% - 24px); margin: 0 auto; padding: 32px 8px 8px 12px; align-items: center; gap: 8px; color: var(--tx); background: var(--bg); border: 1px solid var(--c);
   clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), display var(--time-scope) allow-discrete, overlay var(--time-scope) allow-discrete;
 }
 .toast:popover-open { display: flex; clip-path: inset(0); }
 @starting-style { .toast:popover-open { clip-path: inset(0 50%); } }
+@media (min-width: 720px) { .toast { margin-left: 24px; } }
 .toast .strip { position: absolute; inset: 0 0 auto; border-width: 0 0 1px; }
 .said { flex: 1; font-size: 13px; }
 .toast .btn { flex: none; color: var(--tx); border-color: var(--mut); padding: 0 14px; }
@@ -278,15 +295,11 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 
 /* ---- A tile of two tracks ---- */
 @container (min-width: 440px) {
-  .entry { display: grid; grid-template: auto 1fr auto / 1fr 1.9fr; column-gap: 20px; }
-  .entry .sub { font-size: 30px; font-weight: 700; letter-spacing: .06em; line-height: 1; }
-  .entry .scale { grid-area: 1 / 2 / 4 / 3; }
-  .entry .say { grid-area: 3 / 1; font-size: 15px; }
-  .count { font-size: min(52cqh, 130px); }
+  .glide { display: block; } .entry .sub { font-size: 14px; } .entry .say { font-size: 15px; }
   .water .big { font-size: 34px; }
-  .water .say { font-size: 18px; }
+  .water .say { font-size: 18px; max-width: 46%; }
   .water { padding: 18px; }
-  .times li { font-size: 16px; }
+  .times li { font-size: 19px; padding-inline: 14px; }
 }
 @media (max-width: 379px) { .pad:not(.water) { padding-inline: 6px; } .fold { margin-inline: -6px; } .view { margin: -8px -6px 0; } .row { gap: 6px; } }
 @media (prefers-reduced-motion: reduce) {

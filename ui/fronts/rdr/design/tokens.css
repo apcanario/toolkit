@@ -19,13 +19,14 @@
   --tint: 5%;
   --tint-press: 10%;
   --cloud: 15%;
-  --dim: .35;
+  --dim: .45;
   --future: .3;
   --scrim: rgba(10, 10, 12, .78);
   --turn: cubic-bezier(.2, .7, .2, 1);
   --time-turn: 0.7s;
   --time-scope: 0.26s;
   --glow: 20%;
+  --halo: 40%;
   --c: var(--red);
 }
 :host([data-mode="light"]) {
@@ -46,7 +47,8 @@
   --trigger: rgba(23, 23, 28, 0.55);
   --sweep: rgba(23, 23, 28, 0.42);
   --tint: 7%;
-  --cloud: 17%;
+  --cloud: 8%;
   --scrim: rgba(222, 222, 216, 0.82);
-  --glow: 11%;
+  --glow: 7%;
+  --halo: 14%;
 }

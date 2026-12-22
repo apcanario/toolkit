@@ -78,8 +78,8 @@
       "A literal in the app's screen.js: the chord as weather. There .075, two or three clouds on each other"
     ],
     "dim": [
-      ".35",
-      "A literal in the app's index.html: the opacity of what is off"
+      ".45",
+      "A literal in the app's index.html: the opacity of what is off. There .35, which leaves the word nearly gone"
     ],
     "future": [
       ".3",
@@ -104,6 +104,10 @@
     "glow": [
       "20%",
       "A literal in the app's screen.js: the light round a voice that sounds. There .32, at its middle"
+    ],
+    "halo": [
+      "40%",
+      "A literal in the app's screen.js: the light round a voice at the playhead. There .32"
     ]
   },
   "other": {
@@ -123,9 +127,10 @@
     "note-line": "rgba(23, 23, 28, 0.34)",
     "trigger": "rgba(23, 23, 28, 0.55)",
     "sweep": "rgba(23, 23, 28, 0.42)",
-    "cloud": "17%",
+    "cloud": "8%",
     "tint": "7%",
     "scrim": "rgba(222, 222, 216, 0.82)",
-    "glow": "7%"
+    "glow": "7%",
+    "halo": "14%"
   }
 }

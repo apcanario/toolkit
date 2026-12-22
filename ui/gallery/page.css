@@ -53,5 +53,7 @@ kbd { display: none; }
 /* on a very high screen the tiles stop: a part keeps its size, and a tile is not a hall */
 @media (min-width: 720px) and (max-width: 999px) { #grid { max-height: 1080px; } }
 @media (min-width: 1000px) { #grid { max-height: 860px; } }
+/* four looks fill the line beside the title */
+@media (min-width: 720px) and (max-width: 899px) { header p { display: none; } }
 @media (min-width: 1700px) { body { padding: 28px 48px 36px; } #grid { max-height: 960px; } }
 @media (prefers-reduced-motion: reduce) { #themes::before, #mode svg { transition: none; } }

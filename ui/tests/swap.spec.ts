@@ -1,9 +1,10 @@
 // The switchboard: `python3 ui/gallery/board_build.py --one-file` first, then `cd ui && npx playwright test swap`.
 import { expect, test, type Page } from '@playwright/test';
+import { LOOKS, MODES, drawnNew } from './looks';
 
 const FILE = new URL('../gallery/out/switchboard.html', import.meta.url).href;
-const LIMIT = 200, RUNS = 21;
-const LOOKS = ['esc', 'ram'], MODES = ['light', 'dark'];
+// each look comes up seven times
+const LIMIT = 200, RUNS = 7 * LOOKS.length;
 const theme = (page: Page, name: string) => page.locator(`#themes [value="${name}"]`);
 /** From code, so that the tap does not take the focus: what is tested is the move of the nodes. */
 const swapTo = (page: Page, name: string) => theme(page, name).evaluate((el: HTMLElement) => el.click());
@@ -20,9 +21,15 @@ test.beforeEach(async ({ page }) => {
 test.afterEach(() => { expect(noise, 'no console error, and no request that leaves the file').toEqual([]); });
 
 test(`a swap of the 12 parts at CPU 6x is under ${LIMIT} ms in ${RUNS} of ${RUNS} runs`, async ({ page, browserName }, info) => {
+  await page.addInitScript(copies => {
+    let left = copies;
+    addEventListener('DOMContentLoaded', () => new MutationObserver(list => { for (const m of list) for (const e of m.removedNodes) if ((e as HTMLElement).inert && --left === 0) (window as any).warmed = true; }).observe(document.body, { childList: true }));
+  }, LOOKS.length - 1);
   await page.goto(`${FILE}?theme=esc&mode=dark`);
   // the real fonts, all of them, are in the page before the first run
   expect(await page.evaluate(async () => { await Promise.all([...document.fonts].map(f => f.load())); return [...document.fonts].filter(f => f.status === 'loaded').length; })).toBeGreaterThanOrEqual(5);
+  // the page first draws each other look one time out of sight (board.js, warm): the runs begin when that is over
+  await page.waitForFunction(() => (window as any).warmed === true);
   if (browserName === 'chromium') await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 6 });
   const { first, times } = await page.evaluate(async runs => {
     // the frame is made after the animation callbacks; the message comes after it
@@ -33,7 +40,7 @@ test(`a swap of the 12 parts at CPU 6x is under ${LIMIT} ms in ${RUNS} of ${RUNS
     for (let quick = 0; quick < 2;) { const from = performance.now(); await frame(); quick = performance.now() - from < 50 ? quick + 1 : 0; }
     const first = performance.now() - open, times: number[] = [];
     for (let i = 0; i < runs; i++) {
-      const off = document.querySelector<HTMLElement>('#themes [aria-checked="false"]')!;
+      const all = [...document.querySelectorAll<HTMLElement>('#themes [value]')], off = all[(all.findIndex(e => e.ariaChecked === 'true') + 1) % all.length];
       const from = performance.now();
       off.click();
       await frame();
@@ -42,7 +49,8 @@ test(`a swap of the 12 parts at CPU 6x is under ${LIMIT} ms in ${RUNS} of ${RUNS
     }
     return { first, times };
   }, RUNS);
-  const sorted = [...times].sort((a, b) => a - b), said = `swap, tap to frame: median ${sorted[RUNS >> 1].toFixed(0)} ms, worst ${sorted.at(-1)!.toFixed(0)} ms, ${RUNS} runs, ${info.project.name}; the page's first frames, before the runs: ${first.toFixed(0)} ms; each (the first is to ram): ${times.map(t => t.toFixed(0)).join(" ")}`;
+  const each = LOOKS.map(look => { const own = times.filter((_, i) => LOOKS[(i + 1) % LOOKS.length] === look).sort((a, b) => a - b); return `${look} ${own[3].toFixed(0)}/${own[6].toFixed(0)}`; }).join(', ');
+  const sorted = [...times].sort((a, b) => a - b), said = `swap, tap to frame: median ${sorted[RUNS >> 1].toFixed(0)} ms, worst ${sorted.at(-1)!.toFixed(0)} ms, ${RUNS} runs, ${info.project.name}; the page's first frames, before the runs: ${first.toFixed(0)} ms; to each look, median/worst: ${each}; all, the first is to ram: ${times.map(t => t.toFixed(0)).join(" ")}`;
   console.log(said);
   expect(times.filter(t => t >= LIMIT), said).toEqual([]);
 });
@@ -91,7 +99,7 @@ for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
     const sheet = page.getByRole('dialog', { name: 'Settings' }), field = sheet.getByLabel('The words');
     await field.fill('Ring twice');
     await field.evaluate((el: HTMLInputElement) => el.setSelectionRange(4, 7));
-    for (const look of ['ram', 'esc', 'ram']) {
+    for (const look of [...LOOKS.slice(1), ...LOOKS]) {
       await swapTo(page, look);
       expect(now(page)).toBe(look);
       expect(await sheet.evaluate((el: HTMLDialogElement) => el.open && el.matches(':modal'))).toBe(true);
@@ -101,7 +109,7 @@ for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
     }
     // and by a tap: the sheet has a switch of its own
     await sheet.getByRole('button', { name: 'Next look' }).click();
-    expect(now(page)).toBe('esc');
+    expect(now(page)).toBe('esc'); // the last look was on: round the end
     await expect(sheet).toBeVisible();
     await sheet.getByRole('button', { name: 'Done' }).click();
     await expect(sheet).toBeHidden();
@@ -122,7 +130,7 @@ for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
     await page.getByRole('textbox', { name: 'Day' }).fill('99');
     await page.getByRole('button', { name: 'Save' }).click();
     await page.locator('#grid').evaluate(host => { (window as any).was = [...host.shadowRoot!.querySelectorAll('[data-el]')]; });
-    for (const look of ['ram', 'esc', 'ram']) {
+    for (const look of [...LOOKS.slice(1), ...LOOKS]) {
       await swapTo(page, look);
       await expect(page.getByRole('radio', { name: 'High' })).toBeChecked();
       await expect(page.getByRole('button', { name: 'Wind' })).toHaveAttribute('aria-pressed', 'true');
@@ -217,12 +225,12 @@ test('the switches: one tab stop, arrow keys, then the mode, then the grid', asy
 });
 
 test('what an app does not have is marked in its cell', async ({ page }) => {
-  const NEW: Record<string, string[]> = { esc: ['Switch', 'Pager', 'Field', 'Row', 'Toast'], ram: ['Switch', 'Slider'] }, MADE: Record<string, string> = { esc: 'light', ram: 'dark' };
+  expect(drawnNew('esc')).toEqual({ modes: ['light'], parts: ['switch', 'pager', 'field', 'row', 'toast'] });
   for (const look of LOOKS) for (const mode of MODES) {
     await page.goto(`${FILE}?theme=${look}&mode=${mode}`);
     const marks = await page.locator('.cap').evaluateAll(all => all.map(e => [e.firstChild!.textContent, e.querySelector('span')!.textContent]));
     expect(marks.length).toBe(12);
-    for (const [part, mark] of marks) expect(mark, `${look} ${mode} ${part}`).toBe(NEW[look].includes(part!) ? 'new for the gallery' : mode === MADE[look] ? `${mode} is new` : '');
+    for (const [part, mark] of marks) expect(mark, `${look} ${mode} ${part}`).toBe(drawnNew(look).parts.includes(part!.toLowerCase()) ? 'new for the gallery' : drawnNew(look).modes.includes(mode) ? `${mode} is new` : '');
   }
 });
 
