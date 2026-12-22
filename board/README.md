@@ -44,7 +44,7 @@ Each label takes its own line and the lines after it, until the next label. Noth
 | `board.py next --agent` | The same order, without the items that wait for Pedro. An agent uses this one |
 | `board.py add "<title>" --size S --done-when "<line>"` | Writes one new file. Without size and `done_when` the item is `inbox`. Refuses size `L` and a closed state |
 | `board.py claim <id>` / `done <id>` | `claim` refuses a blocked item and a second `doing` item that needs Pedro. `done` refuses an inbox or blocked item. `<id>` can be the number |
-| `board.py check` | Writes nothing. Exit 1 on: a bad or repeated field, an id that is not the file name, no `done_when`, size `L`, an unknown or cyclic blocker, `waiting` with no `needs_pedro` or `due`, missing actions, a claim older than 24 hours or in the future, two `doing` items that need Pedro, merge conflict markers, a file in `backlog/` that is not read, a generated `docs/BACKLOG.md` that differs from the items |
+| `board.py check` | Writes nothing. Exit 1 on: a bad or repeated field, an id that is not the file name, no `done_when`, size `L`, an unknown or cyclic blocker, `waiting` with no `needs_pedro` or `due`, missing actions, an action label given twice, a claim older than 24 hours or in the future, two `doing` items that need Pedro, merge conflict markers, a file in `backlog/` that is not read, a generated `docs/BACKLOG.md` that differs from the items |
 | `board.py reset-claims` | Sets claims older than 24 hours back to `ready` |
 | `board.py view [--force]` | Writes `docs/BACKLOG.md` (a `GENERATED` line, `backlog/README.md` if present, done newest first). Refuses to replace a hand-written file without `--force` |
 | `board.py sweep --vault <vault> <repo>...` | Writes `system/next.md` and `WAITING.md` in the vault. Runs `check` on each board first and writes nothing on a failure |
@@ -52,5 +52,6 @@ Each label takes its own line and the lines after it, until the next label. Noth
 ## Rules
 - `add` writes only the item file, so two clones that each add an item merge with no conflict. Two items can then share a number; the id is the full file name.
 - After `add`, `claim`, `done` or an edit, run `view`: `check` fails until you do. If `docs/BACKLOG.md` conflicts in a merge, take either side and run `view`.
+- `sweep` writes nothing when `WAITING.md` or `system/next.md` has conflict markers, or a section marker is damaged or missing. On a conflict in `WAITING.md`, keep both sections, then sweep.
 - `WAITING.md` has one marked section per board. A sweep replaces only the sections of the boards that it was given. With no board it writes nothing.
 - `sweep` replaces only the first `system/next.md` row whose project equals the folder name of a repo with `backlog/`, and prints it. Each other line stays.

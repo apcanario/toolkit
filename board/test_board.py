@@ -398,6 +398,73 @@ class Review(Base):
         self.assertEqual(board.title(self.items()[2]), "H1. Key")
 
 
+class SecondRead(Base):
+    def two_boards(self, second="second"):
+        other = self.tmp / second
+        (other / "backlog").mkdir(parents=True)
+        self.add("ask demo", needs_pedro="Demo?", body=ASK)
+        self.add("ask other", repo=other, needs_pedro="Other?", body=ASK)
+        vault = self.tmp / "vault"
+        (vault / "system").mkdir(parents=True)
+        (vault / "system" / "next.md").write_text(Sweep.OLD)
+        self.assertEqual(run("sweep", "--vault", vault, self.repo, other)[0], 0)
+        return vault, other
+
+    def refused(self, vault, name, text, expected):
+        (vault / name).write_text(text)
+        code, out = run("sweep", "--vault", vault, self.repo)
+        self.assertEqual(code, 1, out)
+        self.assertIn(expected, out)
+        self.assertEqual((vault / name).read_text(), text)
+
+    def test_B1_conflict_markers_in_waiting_or_next(self):
+        vault, _ = self.two_boards()
+        good = (vault / "WAITING.md").read_text()
+        self.refused(vault, "WAITING.md", good.replace("<!-- board:second", "<<<<<<< HEAD\n<!-- board:second"),
+                     "WAITING.md has merge conflict markers")
+        (vault / "WAITING.md").write_text(good)
+        self.refused(vault, "system/next.md", Sweep.OLD + ">>>>>>> other\n", "next.md has merge conflict markers")
+        self.assertEqual((vault / "WAITING.md").read_text(), good)
+
+    def test_B1_damaged_end_marker_and_listed_board_without_section(self):
+        vault, _ = self.two_boards()
+        good = (vault / "WAITING.md").read_text()
+        self.refused(vault, "WAITING.md", good.replace("<!-- /board:second -->", "<!-- /board:secon"), "board openings")
+        start, end = good.index("<!-- board:second"), good.index("<!-- /board:second -->") + 22
+        self.refused(vault, "WAITING.md", good[:start] + good[end:], "lists second but has no section")
+
+    def test_B1_a_board_folder_with_a_space(self):
+        vault, _ = self.two_boards("my board")
+        run("sweep", "--vault", vault, self.repo)
+        text = (vault / "WAITING.md").read_text()
+        self.assertIn("Other?", text)
+        self.assertIn("Boards in this file: demo, my board.", text)
+
+    def test_B2_a_label_given_twice_fails_and_loses_nothing(self):
+        self.add("a", needs_pedro="Merge?", body=ASK.replace("Button: ", "Button: STEP ONE\nButton: "))
+        code, out = run("--repo", self.repo, "check")
+        self.assertEqual(code, 1)
+        self.assertIn("label Button is given twice", out)
+        self.assertIn("STEP ONE", run("--repo", self.repo, "next")[1])
+
+    def test_C5_top_line_names_the_first_item_over_all_boards(self):
+        vault, other = self.two_boards()
+        self.add("blocked", repo=other, blocked_by="01-ask-other")  # that ask now unblocks one item
+        run("sweep", "--vault", vault, self.repo, other)
+        lines = (vault / "WAITING.md").read_text().split("\n")
+        self.assertEqual(lines[3], "**First: second: ask other**")
+
+    def test_C6_angle_brackets_outside_code_are_escaped(self):
+        body = ASK.replace("App: GitHub", "App: <slug> and `a<b`").replace(
+            "Paste: nothing", "Paste:\n```\nsay <your words>\n```")
+        vault, _ = self.two_boards()
+        self.add("c6", needs_pedro="Is <this> shown?", body=body)
+        run("sweep", "--vault", vault, self.repo)
+        text = (vault / "WAITING.md").read_text()
+        for part in ("Is &lt;this> shown?", "&lt;slug> and `a<b`", "say <your words>"):
+            self.assertIn(part, text)
+
+
 class Sweep(Base):
     OLD = ("# Next\n\nIntro text.\n\n| Date | Project | Next step | Model | Where |\n|---|---|---|---|---|\n"
            "| 2027-01-09 | restructure | Run \\| on | Opus | phone |\n"
