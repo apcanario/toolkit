@@ -5,7 +5,7 @@
 - Repaired: a reset of a form in a shadow root did not reach a slider.
 - The board shows 12 tiles from 320 to 1920 px, in one order; from 1000 px the slider, the tabs and the rows are wide and the sheet is tall. A look opens in the mode that its app has. Keys 1 to n change the look. The switches are the choice part.
 - `ui/fronts/{esc,ram}/`: a first drawing of the nine new parts from the same tokens; step S5 draws them from the apps.
-- CI: three jobs at the same time, and `check` is green when they are. The time of a swap is measured alone.
+- CI: four jobs at the same time, and `check` is green when they are. The time of a swap is measured alone.
 
 ## 2026-12-22 — v0.27.0 (Step P12, the gaps that thirteen repos reported)
 **Files that the guard locks: each repo with the guard is behind after this.** One command for all: `sh guard/update-all.sh <repo> ...` (`guard/README.md`).
