@@ -192,6 +192,9 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 @container (max-width: 229px) or (max-height: 239px) { .ridge { display: none; } .read { font-size: clamp(14px, 8.4cqw, 21px); } }
 .read { flex: none; padding: clamp(8px, 5cqh, 12px) 14px; font-size: clamp(14px, 7.8cqw, 18px); line-height: 1.42; text-wrap: pretty; }
 
+/* where the words take three lines */
+@container (max-width: 160px) { .band { min-height: 48px; } }
+
 /* ---- Pager: the units of a course. What is behind one is written and is a hill, what comes is a dashed ring ---- */
 .units { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) auto auto 46px / 1fr 1fr; gap: 0 8px; }
 .patch { grid-column: 1 / -1; width: 100%; height: 100%; overflow: visible; }
