@@ -479,6 +479,9 @@ esac''')
         self.assertEqual(got.returncode, 1)
         self.assertIn("-X DELETE repos/o/r/issues/1/labels/guard-change", self.log.read_text())
         self.assertEqual(self.job([[".github/workflows/gate.yml"]], "true", action="reopened").returncode, 1)
+        # `edited` can replace the waiting run of a new commit, so it does not trust the label either
+        self.assertEqual(self.job([[".github/workflows/gate.yml"]], "true", action="edited").returncode, 1)
+        self.assertEqual(self.job([["src/a.js"]], "true", action="edited").returncode, 0)
         self.assertEqual(self.job([["src/a.js"]], "true", action="synchronize").returncode, 0)
 
     def test_no_file_count_fails(self):

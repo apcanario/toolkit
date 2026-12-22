@@ -4,7 +4,7 @@ The same rules in every repo, in three layers. GitHub is the only layer that an 
 
 | Layer | What it does |
 |---|---|
-| GitHub | `gate.yml`, job `gate`: `verify.sh` on each pull request. `guard.yml`, job `guard`: a change to `.github/`, `.claude/`, `.agent/`, `scripts/guard/` or the gitleaks files needs the label `guard-change`; a new commit removes it. `ruleset.sh`: both are required on `main`; no force push, no deletion |
+| GitHub | `gate.yml`, job `gate`: `verify.sh` on each pull request. `guard.yml`, job `guard`: a change to `.github/`, `.claude/`, `.agent/`, `scripts/guard/` or the gitleaks files needs the label `guard-change`; a new commit or an edit of the pull request removes it. `ruleset.sh`: both are required on `main`; no force push, no deletion |
 | Repo | `scripts/guard/verify.sh`: docs, guard files, board, secrets (gitleaks), changed workflows (actionlint, zizmor), tests. `docs-check.sh`: source changed, so the changelog must change too, and the hand-off file when the repo has no `backlog/` |
 | Session | Start: "you are here" in 12 lines at most, then `docs/NEXT.md` for the agent. Stop: `verify.sh`, 3 tries, then it lets go and says so. Before a compaction: branch, commits, open files and item are kept. Deny rules: force push, edits to the rules, reads of `.env` and key files |
 
@@ -37,7 +37,7 @@ A repo with the deny rules refuses an agent session that edits the guard files. 
   It depends on whether a cloud session can approve a deployment: nobody has tested that.
 
 ## Limits
-- `guard` also starts on `edited`, so a changed base branch of a pull request is read again.
+- `guard` also starts on `edited`, so a changed base branch is read again. An edit of the title or the text also drops the label: set it again. No job-level `if`: a skipped required check counts as passed.
 - Hooks and deny rules load only in a session with this one repo. A deny rule does not stop a script that writes a file. The force push rule also stops `--force-with-lease` on the agent's own branch.
 - `verify.sh` compares the files with `.agent/guard.lock`, and one pull request can change both. The proof against the toolkit is `install.py --check`: the input of `drift.py` (step P7).
 - `gitleaks:allow` in a line has no effect; a false alarm goes in `.gitleaksignore`, which is guarded. gitleaks reads commits, not open files.

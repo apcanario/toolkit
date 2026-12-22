@@ -2,9 +2,13 @@
 
 ## 2026-12-22 — v0.21.0 (Step P7, drift and time)
 - `drift/drift.py`: one page with a row per repo: green, or each difference from the standard on `main` with the command that repairs it, the worst first. Differences on purpose, repos that wait and repos out of scope are read from a config file. A repo that cannot be read is "not checked". It shows the last gate and full-run times. `--fix` repairs router text, `CLAUDE.md` and deploy filters. 16 tests.
-- `guard/`: the job `gate` warns over 10 minutes, naming the slowest step and the `board.py add` command, and fails over 20. `gate.yml` and `design/design-baselines.yml` run on `ubuntu-26.04`. `guard` also starts on `edited` (a changed base branch). The README says who updates the guard in a repo with deny rules. A repo with the guard gets these by `guard/install.py`.
+- `guard/`: the job `gate` warns over 10 minutes, naming the slowest step and the `board.py add` command, and fails over 20. `gate.yml` and `design/design-baselines.yml` run on `ubuntu-26.04`. `guard` also starts on `edited` (a changed base branch), and an edit drops the label like a new commit. The README says who updates the guard in a repo with deny rules. A repo with the guard gets these by `guard/install.py`.
 - `gate/gate.py`: a note when a file is only in `gate.shared`, so that nothing ran.
 - `workflows/full-nightly.yml`: a run over `budget.full_minutes` goes into the issue, with the slowest step. `paths-ignore.md`: `design/**`.
+
+## 2026-12-22 — v0.20.1 (Step G3, wording and line length)
+- `tokens/showcase.css`: a paragraph is at most `43ch`, so a line holds at most 72 characters in DM Sans, Gentium Book Plus, Space Mono and the system font (before: 81 in the portfolio's run on GitHub, over the rule pack's 80). `tokens/showcase.test.mjs` measures it in Chromium with the fonts (`tokens/fixtures/fonts`, OFL).
+- `tokens/showcase.py`, `showcase.css`: "1 more value applies" (it said "apply"), and no double space in a declared pair's line.
 
 ## 2026-12-22 — v0.20.0 (Step G7, a new design system from a short direction)
 - `design/new-system.py <name>.toml`: from a few named colours, type roles and the shape (density, radius, line, shadow, card) to a token file for `directions.py`, the kit's gallery and three screens, each checked by the rule pack. No component is written by hand.

@@ -351,15 +351,16 @@ def _others(doc: dict, ts: list[Theme], done: set) -> str:
         rows += f"<li><code>{esc(n)}</code> <code>{esc(said)}</code> <span>{esc(kind)}</span></li>"
     out = ""
     if rows:
-        out += _fold(f"Other named values", f'<ul class="sx-plain">{rows}</ul>')
+        out += _fold("Other named values", f'<ul class="sx-plain sx-cols">{rows}</ul>')
     theme_sets = {t.set for t in ts}
     restated = [t.all for t in ts]
     local = sum(1 for name, tree in doc["sets"].items() if name not in theme_sets
                 for tier, group in tree.items() for leaf, token in group.items()
                 if not any(full.get(f"{tier}.{leaf}") == token for full in restated))
     if local:
-        out += (f"<p>{plural(local, 'more value')} apply to one component or one screen size. "
-                "They are in the file and not on this page.</p>")
+        applies, they = ("applies", "It is") if local == 1 else ("apply", "They are")
+        out += (f"<p>{plural(local, 'more value')} {applies} to one component or one screen size. "
+                f"{they} in the file and not on this page.</p>")
     out += ('<p class="sx-note">A value written straight into the CSS, with no name, is not in the token file '
             "and not on this page.</p>")
     return out
