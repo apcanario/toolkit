@@ -42,9 +42,16 @@ test(`a swap of the 12 parts at CPU 6x is under ${LIMIT} ms in ${RUNS} of ${RUNS
     }
     return { first, times };
   }, RUNS);
-  const sorted = [...times].sort((a, b) => a - b), said = `swap, tap to frame: median ${sorted[RUNS >> 1].toFixed(0)} ms, worst ${sorted.at(-1)!.toFixed(0)} ms, ${RUNS} runs, ${info.project.name}; the page's first frames, before the runs: ${first.toFixed(0)} ms`;
+  const sorted = [...times].sort((a, b) => a - b), said = `swap, tap to frame: median ${sorted[RUNS >> 1].toFixed(0)} ms, worst ${sorted.at(-1)!.toFixed(0)} ms, ${RUNS} runs, ${info.project.name}; the page's first frames, before the runs: ${first.toFixed(0)} ms; each (the first is to ram): ${times.map(t => t.toFixed(0)).join(" ")}`;
   console.log(said);
   expect(times.filter(t => t >= LIMIT), said).toEqual([]);
+});
+
+test('the copy that is drawn out of sight goes away, and nobody reaches it', async ({ page }) => {
+  await page.addInitScript(() => { const was = Element.prototype.attachShadow; Element.prototype.attachShadow = function (init) { (window as any).copy = [this, init.mode]; return was.call(this, init); }; });
+  await page.goto(`${FILE}?theme=esc`);
+  await expect.poll(() => page.evaluate(() => (window as any).copy?.[0].isConnected)).toBe(false);
+  expect(await page.evaluate(() => { const [el, mode] = (window as any).copy; return [el.inert, el.ariaHidden, mode]; })).toEqual([true, 'true', 'closed']);
 });
 
 test('the swap changes three sheets together', async ({ page }) => {
@@ -136,7 +143,8 @@ test('a page rule does not reach the grid', async ({ page }) => {
   await page.goto(`${FILE}?theme=ram&mode=light`);
   const paint = () => page.locator('#grid').evaluate(host => [...host.shadowRoot!.querySelectorAll('button, label, input, output, h2, h3, p, li, summary')].map(el => { const s = getComputedStyle(el); return [s.color, s.outline, s.font, s.letterSpacing, s.padding].join(); }));
   const before = await paint();
-  await page.addStyleTag({ content: 'label, button { color: red !important } input { outline: 9px solid red !important } * { padding: 40px; letter-spacing: 9px }' });
+  // no rule that makes the board narrower: a look takes the size of its words from its tile
+  await page.addStyleTag({ content: 'label, button { color: red !important; padding: 40px } input { outline: 9px solid red !important } * { letter-spacing: 9px; text-transform: lowercase }' });
   expect(await paint()).toEqual(before);
 });
 
@@ -209,7 +217,7 @@ test('the switches: one tab stop, arrow keys, then the mode, then the grid', asy
 });
 
 test('what an app does not have is marked in its cell', async ({ page }) => {
-  const NEW: Record<string, string[]> = { esc: ['Switch', 'Tabs', 'Pager', 'Field', 'Row', 'Toast'], ram: ['Switch', 'Slider'] }, MADE: Record<string, string> = { esc: 'light', ram: 'dark' };
+  const NEW: Record<string, string[]> = { esc: ['Switch', 'Pager', 'Field', 'Row', 'Toast'], ram: ['Switch', 'Slider'] }, MADE: Record<string, string> = { esc: 'light', ram: 'dark' };
   for (const look of LOOKS) for (const mode of MODES) {
     await page.goto(`${FILE}?theme=${look}&mode=${mode}`);
     const marks = await page.locator('.cap').evaluateAll(all => all.map(e => [e.firstChild!.textContent, e.querySelector('span')!.textContent]));

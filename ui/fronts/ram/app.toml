@@ -8,4 +8,7 @@ modes = ["dark"]
 parts = ["switch", "slider"]
 
 [not_shown]
-traits = ["text that code fits to its box", "speech", "the strike that is drawn on a done row"]
+traits = ["speech", "the swipe that puts a toast away"]
+
+[same_on_purpose]
+"sheet.backdrop" = "the app has no shade and no grey: a sheet is held by its rule, and what is behind it stays as it is"
