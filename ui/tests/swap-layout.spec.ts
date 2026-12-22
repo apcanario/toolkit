@@ -48,6 +48,20 @@ for (const [width, height, first, whole] of SIZES) test(`${width} x ${height}: n
   }
 });
 
+test('the name of each look is whole in its switch, and the title and the mode are on the screen beside them', async ({ page }) => {
+  await page.goto(FILE);
+  for (const [width, height] of SIZES) {
+    await page.setViewportSize({ width, height });
+    const out = await page.evaluate(() => {
+      const box = (n: Node) => { const r = document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect(); };
+      const bar = document.getElementById('themes')!.getBoundingClientRect(), title = box(document.querySelector('h1')!), mode = document.getElementById('mode')!.getBoundingClientRect();
+      const names = [...document.querySelectorAll('.switch')].filter(s => { const r = s.getBoundingClientRect(), n = box([...s.childNodes].find(c => c.nodeType === 3)!); return n.left < r.left - .5 || n.right > r.right + .5; }).map(s => (s as HTMLButtonElement).value);
+      return [...names, ...(bar.top < title.bottom && bar.left < title.right ? ['the title'] : []), ...(mode.right > innerWidth ? ['the mode'] : [])];
+    });
+    expect(out, `${width} px`).toEqual([]);
+  }
+});
+
 test('390 px: six live parts and the switches are on the first screen', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(FILE);

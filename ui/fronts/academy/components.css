@@ -65,12 +65,10 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .object:is(:hover, :active, [aria-pressed="true"]) .sign path { transform: scale(calc(1 + var(--d) * .2)); }
 
 /* ---- Choice, drawn for the gallery: a decision tree. The way to the answer is lit, and the answer is a full plate. Many: cells of a matrix ---- */
-.tree { flex: 1; min-height: 0; display: grid; grid-template: auto minmax(14px, 1fr) minmax(44px, .7fr) / repeat(3, minmax(0, 1fr)); column-gap: 6px; }
-.root { grid-column: 1 / -1; justify-self: center; }
-/* a screen of a figure: its title bar, and lines for its words */
-.screen { width: 62px; height: 36px; padding: 13px 7px 0; background: linear-gradient(var(--field) 9px, var(--tint) 0); border: 1.5px solid var(--c); border-radius: 2px; }
-.screen i { height: 3px; background: var(--line-2); background: color-mix(in srgb, var(--c) 60%, var(--card)); } .screen i + i { width: 60%; margin-top: 5px; }
-.wires { grid-column: 1 / -1; width: 100%; height: 100%; overflow: visible; }
+.tree { isolation: isolate; flex: 1; min-height: 0; display: grid; grid-template: auto minmax(20px, 1fr) minmax(44px, .9fr) / repeat(3, minmax(0, 1fr)); column-gap: 6px; }
+/* the start of a figure of states: a full dot */
+.root { grid-column: 1 / -1; justify-self: center; width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; background: var(--fg); box-shadow: 0 0 0 4px var(--card), 0 0 0 5.5px var(--muted); }
+.wires { position: relative; z-index: -1; margin-top: -3px; height: calc(100% + 3px); grid-column: 1 / -1; width: 100%; overflow: visible; }
 .wires path { stroke: var(--line-2); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .wires .on { stroke: var(--orange); stroke-width: 2.5; vector-effect: none; opacity: 0; }
 .wires .on { vector-effect: non-scaling-stroke; clip-path: inset(-3px -3px 100% -3px); transition: clip-path .28s ease-out, opacity 0s .28s; }
@@ -85,23 +83,25 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .cell:active:not(:disabled) { color: var(--fg); background: var(--field); border: 1px solid var(--fg); transition: none; }
 
 /* ---- Switch, drawn for the gallery: a range with its estimate. The white diamond goes along the bar, and what is on is full ---- */
-.ranges { gap: 0; padding: 0 12px; --c: var(--line-2); background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc((100% - 25px) / 4)) 12px 0 / calc(100% - 24px) 100% no-repeat var(--card); }
+.ranges { gap: 0; padding: 0 12px; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc((100% - 25px) / 4)) 12px 0 / calc(100% - 24px) 100% no-repeat var(--card); }
 .range-of { flex: 1; min-height: 44px; display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: clamp(6px, 4cqh, 12px); padding: 0; font-weight: 600; font-size: clamp(14px, 8.4cqw, 17px); line-height: 1.2; text-align: left; color: var(--fg); background: none; border: 0; }
 .range-of + .range-of { border-top: 1px solid var(--line-2); }
 .span { position: relative; height: 13px; background: var(--card); border: 1.5px solid var(--muted); }
 .span::before { content: ""; position: absolute; inset: 0; background: var(--c); transform: scaleX(0); transform-origin: 0 50%; transition: transform .24s ease-out; }
-.span::after { content: ""; position: absolute; left: -2px; top: 50%; width: 16px; height: 16px; translate: 0 -50%; rotate: 45deg; background: var(--card); border: 2px solid var(--fg); transition: left .24s ease-out, background-color .24s; }
+.span { margin: 0 4px; }
+.span::after { content: ""; position: absolute; left: -5px; top: 50%; width: 16px; height: 16px; translate: 0 -50%; rotate: 45deg; background: var(--card); border: 2px solid var(--fg); transition: left .24s ease-out, background-color .24s; }
 .range-of[aria-checked="true"] .span { border-color: var(--c); } .range-of[aria-checked="true"] .span::before { transform: none; }
-.range-of[aria-checked="true"] .span::after { left: calc(100% - 14px); background: var(--fg); border-color: var(--card); }
+.range-of[aria-checked="true"] .span::after { left: calc(100% - 11px); background: var(--fg); border-color: var(--card); }
 .range-of:active:not(:disabled) .span { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 45%, transparent); }
 .range-of:disabled { color: var(--dim); cursor: default; } .range-of:disabled .span { border-style: dashed; border-color: var(--dim); } .range-of:disabled .span::after { border-color: var(--dim); }
 .range-of:focus-visible { outline-offset: -3px; }
 @media (hover: hover) { .range-of:hover:not(:disabled) .span { border-color: var(--fg); } }
 
 /* ---- Slider, drawn for the gallery: the heat matrix. What is reached has its heat, the rest is empty cells; below, the line with its diamond ---- */
+.heat .eye { justify-self: start; }
 .heat { flex: 1; min-height: 0; display: grid; grid-template: auto minmax(0, 1fr) 44px / auto 1fr; column-gap: 10px; align-items: end; }
-.heat .eye { justify-self: end; padding-bottom: 2px; }
-@container (max-width: 229px) { .heat .stat { font-size: 23px; } .heat .eye { font-size: 10px; letter-spacing: 0; } }
+.heat .eye { padding-bottom: 3px; font-size: 12px; color: var(--fg); }
+@container (max-width: 229px) { .heat .stat { font-size: 23px; } .heat .eye { font-size: 10.5px; letter-spacing: 0; } }
 .matrix { position: relative; grid-column: 1 / -1; align-self: stretch; margin: 10px 10px 0; display: grid; gap: 3px; }
 .matrix > i { position: relative; background: var(--line); }
 .matrix > i::before { content: ""; position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--at) * 100%) 0 0); background: linear-gradient(90deg, var(--h1) 10%, var(--h2) 0 20%, var(--h3) 0 30%, var(--h4) 0 40%, var(--h5) 0 50%, var(--h6) 0 60%, var(--h7) 0 70%, var(--h8) 0 80%, var(--h9) 0 90%, var(--c) 0); }
@@ -110,8 +110,8 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 /* the gaps between the columns */
 .matrix::after { content: ""; position: absolute; inset: 0 -1.5px; background: repeating-linear-gradient(90deg, var(--card) 0 1.5px, transparent 1.5px calc(10% - 1.5px), var(--card) calc(10% - 1.5px) 10%); }
 .range { -webkit-appearance: none; appearance: none; grid-column: 1 / -1; align-self: center; display: block; width: 100%; height: 44px; background: none; cursor: pointer; }
-.range::-webkit-slider-runnable-track { height: 3px; background: linear-gradient(90deg, var(--c) calc(var(--at) * 100%), var(--muted) 0); }
-.range::-moz-range-track { height: 3px; background: linear-gradient(90deg, var(--c) calc(var(--at) * 100%), var(--muted) 0); }
+.range::-webkit-slider-runnable-track { height: 3px; background: linear-gradient(90deg, var(--c) calc(var(--at) * 100%), var(--muted) 0) 50% / calc(100% - 20px) 100% no-repeat; }
+.range::-moz-range-track { height: 3px; background: linear-gradient(90deg, var(--c) calc(var(--at) * 100%), var(--muted) 0) 50% / calc(100% - 20px) 100% no-repeat; }
 .range::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -8.5px; background: var(--fg); border: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .range::-moz-range-thumb { width: 20px; height: 20px; background: var(--fg); border: 0; border-radius: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .range:active:not(:disabled) { background: linear-gradient(var(--field), var(--field)) 0 50% / 100% 19px no-repeat; }
@@ -129,29 +129,31 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 @media (hover: hover) { .tab:hover { color: var(--fg); background: var(--hover); } }
 .view { position: relative; flex: 1; min-height: 0; padding: 10px 12px; }
 .view .relief { position: absolute; right: 8px; bottom: 5px; height: calc(100% - 66px); width: auto; }
-.view.gold .relief { stroke-width: 1.2; }
+.view.gold .relief { stroke-width: 1.2; } .view.blue .relief path { stroke: var(--say); }
 @starting-style { .view .relief path { transform: scale(calc(1 - var(--d) * .34)); } }
 @container (max-width: 229px) { .nav { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; } .tab { padding: 0; letter-spacing: -.01em; } .tab::before { width: 6px; height: 6px; margin-right: 4px; } }
 @container (min-width: 340px) {
   .view { display: flex; flex-direction: column; justify-content: center; padding: 0 0 0 20px; }
-  .view .h { font-size: 32px; } .view .lede { font-size: 16px; margin-top: 6px; max-width: 46%; }
-  .view .relief { right: 5%; top: 8px; bottom: auto; height: calc(100% - 16px); max-width: 46%; }
+  .view .h { font-size: 38px; } .view .lede { font-size: 18px; margin-top: 6px; max-width: 50%; }
+  .view .relief { right: 8%; top: 6px; bottom: auto; height: calc(100% - 12px); max-width: 44%; }
   .nav { justify-content: start; gap: 8px; padding: 0 10px; } .tab { padding: 0 12px; }
 }
 
 /* ---- Sheet. In its cell a reading page: the object, the text, and the bar that says where one is. It opens the drawer, from the left ---- */
 .leaf-of .relief { flex: none; align-self: center; height: calc(100% - 62px); margin: 5px 0; }
-.text { display: none; }
+.ribbon, .bars { display: none; }
 .stepbar { flex: none; position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 14px; font-weight: 600; font-size: clamp(14px, 8.4cqw, 16px); background: var(--bg); border: 0; border-top: 1px solid var(--line-2); transition: background-color var(--time); }
 .stepbar::after { content: ""; position: absolute; inset: auto 0 0; height: var(--gap-line); background: linear-gradient(90deg, var(--c) 34%, var(--line-2) 0); }
 .stepbar:active { background: var(--field); } .stepbar:focus-visible { outline-offset: -4px; }
 .menu { width: 18px; height: 13px; background: linear-gradient(currentColor 2px, transparent 2px 5.5px, currentColor 5.5px 7.5px, transparent 7.5px 11px, currentColor 11px); }
 @media (hover: hover) { .stepbar:hover:not(:active) { background: var(--card); } .leaf-of:has(.stepbar:hover) .relief path { transform: scale(calc(1 + var(--d) * var(--grow) * .4)); } }
 @container (min-height: 340px) {
-  .leaf-of .relief { height: auto; width: min(100% - 30px, 100cqh - 190px); margin: 14px 0 12px; }
-  .text { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 9px; overflow: hidden; }
-  .text i { flex: none; height: 6px; margin: 0 14px; background: var(--line-2); } .text i:nth-child(3) { width: 78%; } .text i:nth-child(4) { width: 52%; } .text i:nth-child(5) { margin-top: 12px; } .text i:nth-child(8) { width: 64%; }
-  .text .head { width: auto; height: 40px; margin: 0 0 3px; background: linear-gradient(var(--c), var(--c)) 14px 50% / 18px 18px no-repeat, linear-gradient(var(--say), var(--say)) 44px 50% / 46% 8px no-repeat, var(--field); }
+  .leaf-of .relief { height: auto; width: min(100% - 30px, 100cqh - 210px); margin: 14px 0 14px; }
+  /* the ages of a course to scale, and a figure that compares */
+  .ribbon { flex: none; display: grid; grid-template-columns: 49fr 11fr 9fr 9fr 17fr; gap: 2px; height: 29px; margin: 0 14px 14px; padding-bottom: 7px; background: linear-gradient(90deg, var(--muted) 1px, transparent 0) 0 100% / calc((100% - 1px) / 4) 5px repeat-x; }
+  .ribbon i { background: var(--orange); } .ribbon :nth-child(2) { background: var(--dim); } .ribbon :nth-child(3) { background: var(--teal); } .ribbon :nth-child(4) { background: var(--blue); } .ribbon :nth-child(5) { background: var(--red); }
+  .bars { flex: 1; min-height: 0; display: grid; gap: 7px; margin: 0 14px 14px; } .bars i { max-height: 22px; background: linear-gradient(90deg, var(--c) var(--n), var(--line) 0); }
+  .bars :nth-child(1) { --n: 84%; } .bars :nth-child(2) { --n: 61%; } .bars :nth-child(3) { --n: 43%; } .bars :nth-child(4) { --n: 27%; } .bars :nth-child(5) { --n: 9%; }
 }
 .drawer { position: fixed; inset: 0 auto 0 0; width: min(88vw, 340px); max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0 0 max(12px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; color: var(--fg); background: var(--card); border: 0; border-right: 1px solid var(--line-2); translate: -100% 0; transition: translate var(--time-drawer) ease-out, display var(--time-drawer) allow-discrete, overlay var(--time-drawer) allow-discrete; }
 .drawer[open] { display: flex; flex-direction: column; translate: none; }
@@ -184,7 +186,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 @media (hover: hover) { .band:hover:not(:active) { background: color-mix(in srgb, var(--c) 14%, var(--card)); } .fold[open] .band:hover:not(:active) { background: color-mix(in srgb, var(--c) 30%, var(--card)); } }
 .fold { position: relative; } .ridge { position: absolute; left: 14px; bottom: 12px; width: calc(100% - 28px); height: calc(100% - 124px); overflow: visible; } .ridge path { stroke: var(--c); stroke-opacity: var(--topo-s); vector-effect: non-scaling-stroke; transform-origin: var(--o); transition: transform var(--time-swell) cubic-bezier(.3, 0, .2, 1); }
 @starting-style { .fold[open] .ridge path { transform: scale(calc(1 - var(--d) * .6)); } }
-@container (max-width: 229px) or (max-height: 200px) { .ridge { display: none; } }
+@container (max-width: 229px) or (max-height: 239px) { .ridge { display: none; } .read { font-size: clamp(14px, 8.4cqw, 21px); } }
 .read { flex: none; padding: clamp(8px, 5cqh, 12px) 14px; font-size: clamp(14px, 7.8cqw, 18px); line-height: 1.42; text-wrap: pretty; }
 
 /* ---- Pager: the units of a course. What is behind one is written and is a hill, what comes is a dashed ring ---- */
@@ -219,7 +221,8 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .month { display: none; position: relative; flex: none; align-self: center; margin: 0 14px 10px 0; height: calc(100% - 26px); aspect-ratio: 7 / 5; background: linear-gradient(var(--c), var(--c)) 0 0 / 100% calc(.8 * (100% + 2px)) no-repeat, linear-gradient(var(--c), var(--c)) 0 100% / calc(3 / 7 * (100% + 2px)) 25% no-repeat; }
 .month i { position: absolute; inset: -2px; background: repeating-linear-gradient(90deg, var(--tint) 0 2px, transparent 2px calc((100% - 2px) / 7)), repeating-linear-gradient(var(--tint) 0 2px, transparent 2px calc((100% - 2px) / 5)); }
 .month::after { content: ""; position: absolute; inset: 0; background: var(--tint); opacity: .55; }
-.note { flex: none; padding: 7px 12px 8px; font: 400 12px/1.35 var(--mono); color: var(--muted); }
+.record:has([aria-invalid="true"]) .axis { opacity: 0; }
+.note { flex: none; padding: 7px 12px 8px; font: 400 12.5px/1.35 var(--mono); color: color-mix(in srgb, var(--fg) 82%, var(--card)); }
 .note:has(+ .wrong:not([hidden])) { display: none; }
 .record .wrong { font-weight: 700; color: var(--on-accent); background: var(--c); }
 .record:has([aria-invalid="true"]) { --c: var(--red); --tint: color-mix(in srgb, var(--red) var(--node), var(--card)); border-style: dashed; }
@@ -234,7 +237,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .chip { order: -1; padding: 4px 8px; font: 400 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--on-accent); background: var(--c); }
 .course .relief { position: absolute; right: 8px; bottom: 6px; height: calc(100% - 118px); }
 .card .lede { line-height: 1.4; }
-@container (min-width: 230px) { .course .relief { height: calc(100% - 116px); right: 12px; bottom: 9px; } }
+@container (min-width: 230px) { .course .relief { height: calc(100% - 124px); right: 12px; bottom: 9px; } }
 @container (min-width: 440px) { .month { display: block; } .axis { display: none; } .big { font-size: 120px; border-bottom-color: transparent; } .in { border-bottom: 1px solid var(--muted); } .band { min-height: 62px; } .ridge { height: calc(100% - 136px); } .read { padding-top: 16px; font-size: 20px; } .card { max-width: 52%; gap: 12px; } .card .h { font-size: 34px; } .card .lede { font-size: 18px; } .course { padding: 15px 18px; } .course .relief { height: calc(100% - 18px); right: 24px; bottom: 9px; } }
 
 /* ---- Row: the steps of a flow. Written, now, and planned ---- */
@@ -247,16 +250,16 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 
 /* ---- Toast, drawn for the gallery: two states. Saved is the end state: its double edge closes, and the scroll that was only an outline is written ---- */
 .states { gap: 0; }
-.state { flex: none; min-height: clamp(52px, 30cqh, 80px); font-weight: 600; font-size: clamp(18px, 11cqw, 26px); letter-spacing: -.02em; color: var(--fg); background: var(--tint); border: 1.5px solid var(--c); border-radius: 12px; transition: background-color var(--time); }
+.state { flex: none; min-height: clamp(52px, 27cqh, 76px); font-weight: 600; font-size: clamp(18px, 11cqw, 26px); letter-spacing: -.02em; color: var(--fg); background: var(--tint); border: 1.5px solid var(--c); border-radius: 12px; transition: background-color var(--time); }
 .state:active { background: color-mix(in srgb, var(--c) 45%, var(--card)); }
 .then { flex: none; align-self: center; width: 9px; height: 20px; margin: 2px 0; background: var(--muted); clip-path: polygon(3.7px 0, 5.3px 0, 5.3px 13px, 9px 13px, 4.5px 20px, 0 13px, 3.7px 13px); }
-.end { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; border: 1.5px dashed var(--line-2); border-radius: 12px; transition: border-color .3s, background-color .3s; }
+.end { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; background: var(--bg); border: 1.5px dashed var(--muted); border-radius: 12px; transition: border-color .3s, background-color .3s; }
 .end::after { content: ""; position: absolute; inset: 3px; border: 1.25px solid var(--c); border-radius: 8px; opacity: 0; transition: opacity .3s .15s; }
-.end .relief { height: calc(100cqh - 39px - max(52px, min(30cqh, 80px)) - 12px); }
-.end path { opacity: 0; transform: scale(calc(1 - var(--d) * .25)); transition: transform .6s, opacity .3s; } .end path:nth-child(3) { opacity: 1; stroke: var(--muted); stroke-dasharray: 3 3; transform: none; }
+.end .relief { height: calc(100cqh - 39px - max(52px, min(27cqh, 76px)) - 4px); }
+.end path { opacity: 0; transform: scale(calc(1 - var(--d) * .25)); transition: transform .6s, opacity .3s; } .end path:nth-child(3) { opacity: 1; stroke: var(--muted); stroke-width: 1.6; transform: none; }
 [data-el="toast"]:has(:popover-open) ~ .states .end { border: 1.5px solid var(--c); background: var(--tint); }
 [data-el="toast"]:has(:popover-open) ~ .states .end::after { opacity: 1; }
-[data-el="toast"]:has(:popover-open) ~ .states .end path { opacity: 1; transform: none; stroke: var(--c); stroke-dasharray: none; }
+[data-el="toast"]:has(:popover-open) ~ .states .end path { opacity: 1; transform: none; stroke: var(--c); }
 .toast { position: fixed; inset: auto 0 calc(var(--foot, 0px) + 12px); width: min(420px, 100% - 24px); margin: 0 auto; padding: 8px 8px 8px 16px; align-items: center; gap: 8px; color: var(--fg); background: var(--card); border: 1px solid var(--line-2); border-top: var(--gap-line) solid var(--c); clip-path: inset(0 0 100% 0); transition: clip-path .22s ease-out, display .22s allow-discrete, overlay .22s allow-discrete; }
 .toast:popover-open { display: flex; clip-path: inset(0); }
 @starting-style { .toast:popover-open { clip-path: inset(0 0 100% 0); } }

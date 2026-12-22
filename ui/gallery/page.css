@@ -74,3 +74,12 @@ kbd { display: none; }
 }
 @media (min-width: 1700px) { body { padding: 28px 48px 36px; } #grid { max-height: 960px; } }
 @media (prefers-reduced-motion: reduce) { #themes::before, #mode svg { transition: none; } }
+/* seven looks and more: the dots stay under the names up to a very wide screen, the title keeps its place at 768 px, and the longest name is whole at 320 px */
+@media (min-width: 1280px) and (max-width: 1699px) {
+  #themes:has(> :nth-child(7)) { grid-template-columns: repeat(var(--n), minmax(94px, 1fr)); }
+  #themes:has(> :nth-child(7)) .switch { flex-direction: column; gap: 4px; font-size: 14px; line-height: 1; }
+  #themes:has(> :nth-child(7)) .dots i { width: 11px; height: 11px; }
+  #themes:has(> :nth-child(7)) kbd { display: none; }
+}
+@media (min-width: 720px) and (max-width: 899px) { #themes:has(> :nth-child(7)) { grid-template-columns: repeat(var(--n), minmax(62px, 1fr)); } #themes:has(> :nth-child(7)) .switch { padding: 0; } }
+@media (max-width: 359px) { #themes:has(> :nth-child(7)) .switch { font-size: 12px; } }

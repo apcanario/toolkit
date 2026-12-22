@@ -105,7 +105,7 @@ def ball(name, r=5, sign=()):
 
 
 def pool(name, r):
-    return svg(f"pool {name}", 2 * r + 1, 2 * r + 1, ("f-ring", disc(r, r, r)), ("f-sea2", disc(r, r, r - 1)), ("f-deep", disc(r, r, r - 3)))
+    return svg(f"pool {name}", 2 * r + 1, 2 * r + 1, ("f-ring", disc(r, r, r)), ("f-sea2", disc(r, r, r - 1)), ("f-hole", disc(r, r, r - 2)))
 
 
 def sprite(name, rows, fill):
@@ -133,6 +133,14 @@ def small_ball(cx, cy, fill, rim="f-line"):
     return [("f-drop", disc(cx + 1, cy + 1, 4)), (rim, disc(cx, cy, 4)), (fill, disc(cx, cy, 3)), ("f-lit", f"M{cx - 2} {cy - 2}h2v1h-2z")]
 
 
+def joined(layers, last=("f-lit", "f-dark")):
+    """One path for each ink: a hub card has 40 pieces, and each element costs time in a swap."""
+    inks = {}
+    for ink, d in layers:
+        inks[ink] = inks.get(ink, "") + d
+    return [(i, d) for i, d in inks.items() if i not in last] + [(i, inks[i]) for i in last if i in inks]
+
+
 def frame(w, h):
     return [("f-keel", box(0, 0, w, h, 3)), ("f-coral", box(1, 1, w - 2, h - 2, 2)), ("f-lit", f"M4 2h{w - 8}v1h-{w - 8}z"), ("f-dark", f"M3 {h - 2}h{w - 6}v1h-{w - 6}z"), ("f-edge", box(3, 3, w - 6, h - 7, 2))]
 
@@ -143,7 +151,7 @@ def bricks_card():
         for c in range(3):
             if (r, c) != (3, 1):
                 rows += brick(5 + c * 11, 7 + r * 7, 9, 5, n)
-    return svg("game", w, h, *frame(w, h), ("sky1", "M4 4h33v45h-33z"), ("sky2", "M4 19h33v30h-33z"), ("sky3", "M4 34h33v19h-33z"), *rows,
+    return svg("game", w, h, *frame(w, h), ("sky1", "M4 4h33v45h-33z"), ("sky2", "M4 19h33v30h-33z"), ("sky3", "M4 34h33v19h-33z"), *joined(rows),
                ("f-trail", "M19 38h3v3h-3zM17 41h1v1h-1zM19 42h1v1h-1zM15 44h1v1h-1z"), ("f-blue", box(23, 34, 5, 5)), ("f-edge", box(12, 46, 20, 5, 2)), ("f-coral", box(13, 47, 18, 3)), ("f-lit", "M15 47h14v1h-14z"))
 
 
@@ -153,7 +161,7 @@ def pool_card():
         for i, n in enumerate(row):
             rack += small_ball(round(20 + (i - (len(row) - 1) / 2) * 9), 39 - round(r * 7.8), f"b{n}" if n else "f-blue")
     return svg("game", w, h, *frame(w, h), ("f-wall", "M4 4h33v49h-33z"), ("f-sand", "M7 7h27v43h-27z"),
-               ("f-ring", disc(12, 12, 4) + disc(29, 12, 4)), ("f-sea2", disc(12, 12, 3) + disc(29, 12, 3)), ("f-deep", disc(12, 12, 1) + disc(29, 12, 1)), *rack, *small_ball(25, 47, "f-foam", "f-keel"))
+               ("f-ring", disc(12, 12, 4) + disc(29, 12, 4)), ("f-sea2", disc(12, 12, 3) + disc(29, 12, 3)), ("f-deep", disc(12, 12, 1) + disc(29, 12, 1)), *joined(sorted(rack, key=lambda p: (p[0] != "f-drop", p[0] != "f-line"))), *small_ball(25, 47, "f-foam", "f-keel"))
 
 
 CLOUDS = sprite("cloud c1", CLOUD, "f-cloud") + sprite("cloud c2", SMALL, "f-cloud")
@@ -212,7 +220,7 @@ PARTS = {
     <i class="ground"><input data-el="input" class="slot big">{sprite("crab", CRAB, "f-coral")}{sprite("fish", FISH, "f-fish")}{castle()}</i>
   </div>
 </div>''',
-    "card": f'''<div class="tile cabinet"><i class="screen day-2 quiet">{SKY}{STARS}{star_of_day(24)}{SEA}{BOAT}</i>
+    "card": f'''<div class="tile cabinet"><i class="screen day-2 quiet">{SKY}{STARS}{SEA}{BOAT}<i class="mirror"></i></i>
   <article data-el="card" class="story"><h3 data-el="title" class="head"></h3><p data-el="text" class="say"></p><p data-el="meta" class="body tag b-8"></p></article></div>''',
     "row": f'''<div class="tile hours">
   <ul data-el="list" class="day-of"><li data-el="row">{svg("time", 13, 9, ("f-sun", dots(["......#......", "..#.......#..", ".............", "....#####....", "...#######...", "#..#######..#", "...#######..."], 0, 1)), ("f-ink", "M0 8h13v1h-13z"))}<span data-el="name"></span><span data-el="meta"></span></li><li data-el="row">{svg("time", 13, 11, ("f-sun", disc(6, 5, 3) + dots(["......#......", "..#.......#..", "", "", "", "#...........#", "", "", "", "..#.......#..", "......#......"])))}<span data-el="name"></span><span data-el="meta"></span></li><li data-el="row">{svg("time", 13, 9, ("f-sun", dots(["....###......", "..###........", ".####......#.", ".####........", ".#####.......", "..#######....", "....####....."], 0, 1)), ("f-star", "M9 1h1v1h-1z"))}<span data-el="name"></span><span data-el="meta"></span></li></ul>

@@ -61,14 +61,14 @@ def hills():
         mid, high = 58 + i * 98, 105 + (-36 if i % 2 else 36)
         big = round(112 / max(x1 - x0, int(y1) - int(y0)), 2)
         lines = re.sub(r"<path d=", '<path style="--d:0" d=', inner)
-        out += f'<g class="rise r{i + 1}" style="--o:{ax}px {ay}px" transform="translate({mid - big * (x0 + x1) / 2:.0f} {high - big * (int(y0) + int(y1)) / 2:.0f}) scale({big})">{lines}</g><circle class="plan p{i + 1}" cx="{mid}" cy="{high}" r="15"/>'
+        out += f'<g class="rise r{i + 1}" style="--o:{ax}px {ay}px" transform="translate({mid - big * (x0 + x1) / 2:.0f} {high - big * (int(y0) + int(y1)) / 2:.0f}) scale({big})">{lines}</g><circle class="plan p{i + 1}" cx="{mid}" cy="{high}" r="24"/>'
     return f'<svg class="patch" viewBox="0 0 508 210" aria-hidden="true">{out}</svg>'
 
 
-def ridge():
+def ridge(which):
     """The end of a section: a hill for each paragraph, on a ridge."""
-    page = (APP / "kit/academy/greece/r-1.1.html").read_text("utf-8")
-    drawing = min((d for d in page.split('viewBox="0 0 1200 170"')[1:] if d.split("</svg>")[0].count('" style="--o') >= 3), key=lambda d: len(d.split("</svg>")[0])).split("</svg>")[0]
+    page = (APP / f"kit/academy/greece/r-{which}.html").read_text("utf-8")
+    drawing = min((d.split("</svg>")[0] for d in page.split('viewBox="0 0 1200 170"')[1:] if d.split("</svg>")[0].count('" style="--o') >= 3), key=len)
     out = "".join(f'<g style="--o:{o}">{inner.replace("<path d=", '<path style="--d:0" d=')}</g>' for o, inner in re.findall(r'<g [^>]*--o:([^";]+)[^>]*>(.*?)</g>', drawing, re.S))
     return f'<svg class="ridge" viewBox="0 0 1200 170" aria-hidden="true">{out}</svg>'
 
@@ -102,7 +102,6 @@ def play():
 
 
 CHEV = '<i class="chev"></i>'
-SCREEN = '<i class="screen"><i></i><i></i></i>'
 PARTS = {
     "button": f'''<div class="tile acts red">
   <button data-el="button" class="fill go"><i class="arrow"></i></button>
@@ -112,13 +111,13 @@ PARTS = {
 </div>''',
     "choice": f'''<div class="tile blue">
   <div data-el="choice" class="tree">
-    <i class="root">{SCREEN}</i>
+    <i class="root"></i>
     <svg class="wires" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><path d="M60 0V20H20V40M60 0V40M60 0V20H100V40"/><path class="on w1" pathLength="1" d="M60 0V20H20V40"/><path class="on w2" pathLength="1" d="M60 0V40"/><path class="on w3" pathLength="1" d="M60 0V20H100V40"/></svg>
     <button data-el="item" class="leaf a orange"></button><button data-el="item" class="leaf b orange"></button><button data-el="item" class="leaf c orange"></button>
   </div>
   <div data-el="choice" class="cells"><button data-el="item" class="cell teal"></button><button data-el="item" class="cell teal"></button><button data-el="item" class="cell teal"></button></div>
 </div>''',
-    "switch": '''<div class="tile ranges">
+    "switch": '''<div class="tile ranges purple">
   <button data-el="switch" class="range-of teal"><i class="span"></i></button>
   <button data-el="switch" class="range-of blue"><i class="span"></i></button>
   <button data-el="switch" class="range-of purple"><i class="span"></i></button>
@@ -138,17 +137,18 @@ PARTS = {
 </div>''',
     "sheet": f'''<div class="tile page leaf-of gold">
   {relief("owl", levels=(-2, 0, 2, 4, 6))}
-  <i class="text"><i class="head"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></i>
+  <i class="ribbon"><i></i><i></i><i></i><i></i><i></i></i>
+  <i class="bars"><i class="teal"></i><i class="teal"></i><i class="blue"></i><i class="orange"></i><i class="purple"></i></i>
   <button data-el="opener" class="stepbar"><i class="menu"></i></button>
 </div>
 <dialog data-el="sheet" class="drawer red">
   <div class="top"><h2 data-el="heading" class="brand"></h2><button data-el="close" class="line"></button></div>
   <div data-el="body" class="body"><p data-el="text" class="lede"></p><label data-el="label" class="eye"></label><input data-el="field" class="box"><button data-el="next" class="fill"><i class="arrow"></i></button></div>
-  <i class="foot">{relief("owl", levels=(-2, 0, 2, 4, 6))}</i>
+  <i class="foot">{relief("bull")}</i>
 </dialog>''',
     "disclosure": f'''<div class="tile page bands">
-  <details data-el="disclosure" class="fold red"><summary data-el="summary" class="band">{CHEV}</summary><div data-el="body" class="read"></div>{ridge()}</details>
-  <details data-el="disclosure" class="fold purple"><summary data-el="summary" class="band">{CHEV}</summary><div data-el="body" class="read"></div>{ridge()}</details>
+  <details data-el="disclosure" class="fold red"><summary data-el="summary" class="band">{CHEV}</summary><div data-el="body" class="read"></div>{ridge("1.1")}</details>
+  <details data-el="disclosure" class="fold purple"><summary data-el="summary" class="band">{CHEV}</summary><div data-el="body" class="read"></div>{ridge("1.3")}</details>
 </div>''',
     "pager": f'''<div class="tile gold">
   <div data-el="pager" class="units">{hills()}<output data-el="output" class="stat"></output><i class="meter"></i>
@@ -163,7 +163,7 @@ PARTS = {
   </div>
 </div>''',
     "card": f'''<div class="tile course purple"><article data-el="card" class="card"><p data-el="meta" class="chip"></p><h3 data-el="title" class="h"></h3><p data-el="text" class="lede"></p></article>{relief("lyre")}</div>''',
-    "row": '''<div class="tile">
+    "row": '''<div class="tile red">
   <ul data-el="list" class="flow"><li data-el="row" class="orange"><span data-el="name"></span><span data-el="meta"></span></li><li data-el="row" class="red"><span data-el="name"></span><span data-el="meta"></span></li><li data-el="row" class="teal"><span data-el="name"></span><span data-el="meta"></span></li></ul>
 </div>''',
     "toast": f'''<div class="tile states teal">
