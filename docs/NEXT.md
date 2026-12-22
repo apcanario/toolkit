@@ -12,7 +12,7 @@ Motion built (`v0.10.0`, 2026-12-22, step F3): `media/motion.py`. First real run
 
 Component kit built (`v0.15.0`, 2026-12-22, step G6): `ui/`. Ten components, 93 token names, token files for rdr, ram, esc and an example, a gallery, a check. No app uses it yet.
 
-Directions built (`v0.16.0`, 2026-12-22, step P9): `design/`. Three looks to four pictures, the lock of the winner, and the drift checks. No product uses it yet.
+Directions built (`v0.18.0`, 2026-12-22, step P9): `design/`. Three looks to four pictures, the lock of the winner, and the drift checks. No product uses it yet.
 
 ## Open from P9
 - G7 (`new-system.py`) writes `<letter>/tokens.json`: the format is in `design/README.md`, "The token file". `design/check.py` has `token_findings(path)`, which says if a file is good.
@@ -30,6 +30,8 @@ Directions built (`v0.16.0`, 2026-12-22, step P9): `design/`. Three looks to fou
 Contrast repaired (`v0.11.0`, 2026-12-22, step C3 repair): `verify/` computes the HTML text that axe leaves undecided. On the portfolio site 0 findings; what is left not measured is SVG text only (3,544 cases on 12 pages). To unblock C3, pin the portfolio to the merge commit of this step. Repos that copied `workflows/full-nightly.yml` need `include-hidden-files: true` on their ledger uploads.
 
 Guard built (`v0.14.0`, 2026-12-22, step P6): `guard/`. Tried on a local copy of `ram`: `verify.sh` 41 to 48 s with tests, 0.1 s docs only; on `rdr` 1.7 s.
+
+Fact gate gaps closed (`v0.17.0`, 2026-12-22, step E1 gaps): `narrative/`. What it still does not see is in `narrative/README.md`. The portfolio takes it with new copies of `extract.py` and `factgate.py` and new pins.
 
 ## Open from P6
 - The pilot is in `ram` (its pull request 7). `gate` works: 89 s for code, 5 s for docs. `guard` needs the policy that `guard/ruleset.sh --apply ram` makes: Pedro's laptop, `guard/README.md` step 6.
