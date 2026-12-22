@@ -1,0 +1,109 @@
+# The project template of apcanario/toolkit (step P2). Folder: template/. How to use it: template/README.md.
+_min_copier_version: "9.19.1"
+_subdirectory: template/files
+_answers_file: .copier-answers.yml
+
+# Product files. Written when they are missing, never written over.
+_skip_if_exists:
+  - README.md
+  - backlog/**
+  - docs/**
+  - design/look.toml
+  - marketing/**
+  - portfolio/**
+  - media.toml
+  - capacitor.config.json
+  - www/**
+  - tests/**
+
+# An old repo (adopt: true) gets only what cannot touch its app; drift/ repairs the rest (template/README.md).
+_exclude:
+  - "copier.yml"
+  - "~*"
+  - "__pycache__"
+  - "*.py[co]"
+  - ".git"
+  # The starter files are written once. An update does not look at them, so one that you delete stays deleted.
+  - "{% if _copier_operation == 'update' %}/README.md{% endif %}"
+  - "{% if _copier_operation == 'update' %}/backlog{% endif %}"
+  - "{% if _copier_operation == 'update' %}/design/look.toml{% endif %}"
+  - "{% if _copier_operation == 'update' %}/media.toml{% endif %}"
+  - "{% if _copier_operation == 'update' %}/capacitor.config.json{% endif %}"
+  - "{% if _copier_operation == 'update' %}/www{% endif %}"
+  - "{% if _copier_operation == 'update' %}/tests{% endif %}"
+  - "{% if adopt %}/AGENTS.md{% endif %}"
+  - "{% if adopt %}/CLAUDE.md{% endif %}"
+  - "{% if adopt %}/README.md{% endif %}"
+  - "{% if adopt %}/.agent{% endif %}"
+  - "{% if adopt %}/.github{% endif %}"
+  - "{% if adopt %}/.gitignore{% endif %}"
+  - "{% if adopt %}/backlog{% endif %}"
+  - "{% if adopt %}/docs/idea.md{% endif %}"
+  - "{% if adopt %}/docs/CHANGELOG.md{% endif %}"
+  - "{% if adopt %}/docs/NEXT.md{% endif %}"
+  - "{% if adopt %}/design/look.toml{% endif %}"
+  - "{% if adopt %}/portfolio/case.toml{% endif %}"
+  - "{% if adopt %}/media.toml{% endif %}"
+  - "{% if adopt %}/package.json{% endif %}"
+  - "{% if adopt %}/playwright.config.mjs{% endif %}"
+  - "{% if adopt %}/tools{% endif %}"
+  - "{% if adopt %}/tests{% endif %}"
+  - "{% if adopt %}/www{% endif %}"
+
+name:
+  type: str
+  help: "Repo name: lower case, digits, hyphens"
+  validator: "{% if not (name | regex_search('^[a-z0-9][a-z0-9-]*$')) %}lower case letters, digits and hyphens; start with a letter or a digit{% endif %}"
+
+title:
+  type: str
+  help: "The name that people read"
+  default: "{{ name }}"
+
+description:
+  type: str
+  help: "One line: what it is"
+  default: ""
+
+targets:
+  type: str
+  help: "Where it runs"
+  multiselect: true
+  choices:
+    "Web, installable (PWA)": web
+    Android: android
+  default: [web]
+
+app_id:
+  type: str
+  help: "App id"
+  default: "com.apcanario.{{ name | replace('-', '') }}"
+  when: "{{ 'android' in targets }}"
+
+adopt:
+  type: bool
+  help: "Is this an old repo that takes the template?"
+  default: false
+
+# Not asked. The commit of the toolkit that copier renders (`--vcs-ref main`): `copier update` carries a new one into the product.
+toolkit_dep:
+  type: str
+  default: "github:apcanario/toolkit#{{ _copier_conf.vcs_ref_hash }}"
+  when: false
+
+# After the product's own lines are back in the files: the lock file, and the list of conflicts.
+_migrations:
+  - command:
+      - python3
+      - "{{ _copier_conf.src_path }}/template/tasks.py"
+      - after
+      - "--adopt={{ adopt }}"
+    when: "{{ _stage == 'after' }}"
+
+_tasks:
+  - command:
+      - python3
+      - "{{ _copier_conf.src_path }}/template/tasks.py"
+      - "{{ _copier_operation }}"
+      - "--adopt={{ adopt }}"
+      - "--android={{ 'android' in targets }}"

@@ -1,0 +1,21 @@
+# Repo profile. Format: apcanario/personal-assistant-vault system/pipeline/profile.md.
+# The phase of the product, shown at each session start. Each stage hand-off sets it.
+phase = "plan"
+type = "code"
+skills = []
+modules = []
+
+[commands]
+check = "npm run check"
+gate = "python3 .agent/gate.py run --base origin/main"
+full = "npm test && python3 .agent/gate.py run --full"
+
+[paths]
+spec = "docs/idea.md"
+backlog = "backlog/"
+changelog = "docs/CHANGELOG.md"
+next = "docs/NEXT.md"
+
+[budget]
+full_minutes = 10
+code_lines = 0

@@ -25,10 +25,11 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(TOOLKIT / "gate"))
 from gate import glob_re  # noqa: E402  the same globs as the gate
 
-ROOT_FILES = ("AGENTS.md", "CLAUDE.md")
+ROOT_FILES = ("AGENTS.md", "CLAUDE.md", ".copier-answers.yml")
 FOLDERS = (".agent/", ".agents/", ".claude/", ".github/", "scripts/guard/", "backlog/")
 HEAD = "## How work runs here"
 GATE_WARN, GATE_FAIL = 600, 1200
+COPIER = "9.19.1"
 PROBES = {"docs": ["docs/x.txt"], "portfolio": ["portfolio/x.txt"], "design": ["design/x.json"],
           ".agent": [".agent/x"], ".agents": [".agents/x"], ".claude": [".claude/x"], "md": ["x.md", "src/x.md"]}
 IGNORE = {"md": "**/*.md", **{k: f"{k}/**" for k in PROBES if k != "md"}}
@@ -37,7 +38,7 @@ DEPLOYS = re.compile(r"deploy-pages|gh release create|action-gh-release|upload-g
 FIELDS = {"type": str, "skills": list, "commands.check": str, "commands.gate": str, "commands.full": str,
           "paths.spec": str, "paths.backlog": str, "paths.changelog": str, "paths.next": str,
           "budget.full_minutes": int, "budget.code_lines": int}
-WORST = ("guard", "deploy", "time", "router", "claude", "profile", "skills", "hook")
+WORST = ("guard", "template", "deploy", "time", "router", "claude", "profile", "skills", "hook")
 
 
 class NotChecked(Exception):
@@ -166,6 +167,26 @@ def claude_md(files):
     if not have:
         return [("claude", "claude", "CLAUDE.md is missing", "fix")]
     return [("claude", "claude", "CLAUDE.md is not the one line @AGENTS.md: move its text to AGENTS.md", "")]
+
+
+def version_of(toolkit):
+    """The version of the toolkit whose template is the standard."""
+    return json.loads((toolkit / "package.json").read_text(encoding="utf-8"))["version"]
+
+
+def template(files, toolkit):
+    """The commit that `copier` wrote in .copier-answers.yml against this toolkit: do copier.yml or template/ differ?"""
+    hit = re.search(r"(?m)^_commit:\s*['\"]?([^'\"\s]+)", text(files, ".copier-answers.yml"))
+    if not hit:
+        return [("template", "template", ".copier-answers.yml names no template commit", "template")]
+    have = hit.group(1)
+    got = subprocess.run(["git", "-C", str(toolkit), "diff", "--quiet", have, "HEAD", "--", "copier.yml", "template"],
+                         capture_output=True, text=True)
+    if got.returncode == 0:
+        return []
+    if got.returncode != 1:
+        raise NotChecked(f"template: the toolkit at {toolkit} does not have commit {have} (clone it with its full history)")
+    return [("template", "template", f"template {have} is behind the toolkit's commit", "template")]
 
 
 def profile_of(files):
@@ -407,6 +428,10 @@ def check_repo(entry, cfg, folder=None, api=gh, toolkit=TOOLKIT):
             checks.append(lambda: guard_check(files, toolkit))
         else:
             row["notes"].append(f"guard: not yet adopted ({cfg['guard_waits']})")
+        if ".copier-answers.yml" in files:
+            checks.append(lambda: template(files, toolkit))
+        elif not entry.get("only"):
+            row["notes"].append(f"template: not yet adopted ({cfg['guard_waits']})")
     checks.append(lambda: deploy(files))
     found = []
     for check in checks:
@@ -436,6 +461,8 @@ def repairs(row, cfg):
             line = f"`python3 ../toolkit/drift/drift.py --config {cfg['config_name']} --fix ../{name}`"
         elif repair == "guard":
             line = f"`python3 ../toolkit/guard/install.py ../{name}` (an agent needs Pedro's yes: deny rules)"
+        elif repair == "template":
+            line = f"`cd ../{name} && uvx --from copier=={COPIER} copier update --trust --defaults --vcs-ref main` (on a branch)"
         elif repair == "skills":
             line = f"`python3 {cfg['skills_name']} sync ../{name}`"
         elif repair.startswith("prune:"):
@@ -463,8 +490,11 @@ def page(rows, cfg, today):
     out = ["# Drift", "",
            f"**{count[0]} differ, {count[1]} not checked, {count[2]} not yet adopted, {count[3]} green, "
            f"{count[4]} out of scope.**", "",
-           f"Made {today} by toolkit `drift/drift.py`. Do not edit. Template: no template yet. "
+           f"Made {today} by toolkit `drift/drift.py`. Do not edit. Template: v{cfg.get('template', '?')}. "
            "Run a repair from the root of this repo, with the toolkit and the repo checked out next to it."]
+    if cfg.get("template_router") not in (None, digest(cfg.get("router_text", "").strip())):
+        out += ["", "**The router text of the toolkit's `template/` differs from the standard.** Copy the standard into "
+                "`template/files/AGENTS.md.jinja` and release the toolkit, or each new repo starts behind."]
     for i, title in enumerate(("Differs", "Not checked", "Not yet adopted", "Green", "Out of scope")):
         group = [r for r in rows if state(r) == i]
         if not group:
@@ -545,6 +575,10 @@ def main(argv=None):
     p.add_argument("--toolkit", default=TOOLKIT, type=pathlib.Path)
     a = p.parse_args(argv)
     cfg = load(a.config)
+    cfg["template"] = version_of(a.toolkit.resolve())
+    source = a.toolkit.resolve() / "template" / "files" / "AGENTS.md.jinja"
+    block = router_block(source.read_text(encoding="utf-8")) if source.is_file() else None
+    cfg["template_router"] = digest(block) if block else None
     entries = {e["name"]: e for e in cfg["repo"]}
     if a.fix:
         print("\n".join(fix(a.fix, cfg, entries.get(pathlib.Path(a.fix).resolve().name, {}))))

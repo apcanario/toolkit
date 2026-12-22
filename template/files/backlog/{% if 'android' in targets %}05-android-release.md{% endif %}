@@ -1,0 +1,16 @@
+---
+id: 05-android-release
+type: code
+size: M
+state: inbox
+blocked_by: [04-slice-1]
+touches: android/, fastlane/, .github/workflows/
+needs_pedro:
+place: C-cloud
+model: sonnet
+done_when: a release pull request builds a signed AAB from android/
+claim:
+---
+
+# Android: build, signing and the store listing
+`android/` was made by `npx cap add android`. The APK and AAB workflow, the upload key and the listing in `fastlane/metadata/android/` wait for the release path (restructure step P10, `toolkit/release/`). Recipe in use until then: `apcanario/rdr`, `.github/workflows/apk.yml`.

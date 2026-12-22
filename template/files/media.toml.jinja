@@ -1,0 +1,14 @@
+# Screenshots and icons (toolkit media/README.md). Run `npm run build` first.
+[app]
+dir = "dist"
+
+[[screens]]
+name = "01-home"
+route = "/"
+{% if 'android' in targets %}
+[icons]
+script = "npm run icons"
+source = "assets/icon-only.png"
+background = "#1d5bd6"
+platforms = ["android"]
+{% endif %}

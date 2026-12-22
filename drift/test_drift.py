@@ -131,6 +131,33 @@ class Differences(Case):
         self.assertEqual(row["found"], [])
         self.assertEqual(row["purpose"], ["a Markdown file starts a deploy (pages.yml). On purpose: the site is Markdown"])
 
+    def test_a_repo_behind_the_template_is_named_with_its_command(self):
+        self.assertIn("template: not yet adopted (step P12)", self.row()["notes"])
+        with tempfile.TemporaryDirectory() as tmp:
+            kit = pathlib.Path(tmp)
+            git = lambda *a: subprocess.run(["git", "-C", tmp, "-c", "user.name=t", "-c", "user.email=t@example.invalid", *a],
+                                            check=True, capture_output=True, text=True).stdout.strip()
+            git("init", "-q")
+            (kit / "template").mkdir()
+            commits = []
+            for body, where in (("one", "template/a"), ("other", "lean.md"), ("two", "template/a")):
+                (kit / where).write_text(body)
+                git("add", "-A")
+                git("commit", "-q", "-m", body)
+                commits.append(git("rev-parse", "--short", "HEAD"))
+            answers = lambda ref: {".copier-answers.yml": f"_commit: {ref}\nname: demo\n".encode()}
+            self.assertEqual(drift.template(answers(commits[2]), kit), [])
+            self.assertEqual(drift.template(answers(f"v0.5.0-9-g{commits[2]}"), kit), [])
+            found = drift.template(answers(commits[1]), kit)
+            self.assertEqual([f[2] for f in found], [f"template {commits[1]} is behind the toolkit's commit"])
+            git("reset", "-q", "--hard", commits[1])
+            self.assertEqual(drift.template(answers(commits[0]), kit), [])  # a commit that changes no template file
+            with self.assertRaises(drift.NotChecked):
+                drift.template(answers("0000000"), kit)
+            self.assertIn("names no template commit", drift.template({".copier-answers.yml": b"name: demo\n"}, kit)[0][2])
+        row = {"name": "demo", "found": [("template", "template", "x", "template")], "unknown": [], "notes": [], "purpose": []}
+        self.assertIn("copier update --trust --defaults --vcs-ref main", "\n".join(drift.repairs(row, self.cfg)))
+
     def test_waits_and_out_of_scope(self):
         (self.repo / "AGENTS.md").unlink()
         row = self.row(waits="an answer")

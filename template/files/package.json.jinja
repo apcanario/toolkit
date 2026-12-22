@@ -1,0 +1,24 @@
+{
+  "name": "{{ name }}",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": {{ description | tojson }},
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "node tools/build.mjs",
+    "page": "npm run build && playwright test",
+    "shot": "npm run build && node tools/shot.mjs",
+    "check": "npm test && npm run page",
+    "icons": "node tools/icons.mjs",
+    "serve": "npm run build && python3 -m http.server -d dist 8080"{% if 'android' in targets %},
+    "sync": "npm run build && cap sync android"{% endif %}
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",{% if 'android' in targets %}
+    "@capacitor/android": "8.6.3",
+    "@capacitor/cli": "8.6.3",
+    "@capacitor/core": "8.6.3",{% endif %}
+    "toolkit": "{{ toolkit_dep }}"
+  }
+}
