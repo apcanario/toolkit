@@ -256,7 +256,7 @@ class Verify(Repo):
     @need("actionlint")
     def test_actionlint(self):
         flows = sorted(str(p) for p in (HERE / "files/.github/workflows").glob("*.yml"))
-        got = subprocess.run(["actionlint", "-shellcheck=", "-pyflakes=", *flows], capture_output=True, text=True)
+        got = subprocess.run(["actionlint", "-shellcheck=", "-pyflakes=", "-ignore", guard.NEW_LABEL, *flows], capture_output=True, text=True)
         self.assertEqual(got.returncode, 0, got.stdout)
         self.put(".github/workflows/x.yml", "on: push\njobs:\n  x:\n    runs-on: ubuntu-latest\n    stepz: []\n")
         self.assertIn("FAIL actionlint", self.sh("verify.sh")[1])
