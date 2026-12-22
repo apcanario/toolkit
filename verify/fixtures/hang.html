@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A page that never gets ready</title><link rel="stylesheet" href="base.css"></head>
+<body><main><p>Its fonts never finish loading.</p></main>
+<script>Object.defineProperty(document.fonts, 'ready', { value: new Promise(() => {}) });</script>
+</body></html>
