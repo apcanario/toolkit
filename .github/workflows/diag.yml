@@ -1,0 +1,19 @@
+name: Diag
+on:
+  push:
+    branches: [restructure/S1]
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: |
+          npm ci
+          npx playwright install --with-deps webkit
+          python3 ui/gallery/board_build.py --one-file
+          node ui/diag.mjs
