@@ -6,7 +6,7 @@ Tokens built (`v0.7.0`, 2026-12-22, step G1): `tokens/` (`extract.py`, `contrast
 
 Lean report built (`v0.8.0`, 2026-12-22, step H1): `lean/report.py`. First real run: esc, 13 findings, 4 of 2,307 lines, 1 duplicate block, 0 unused dependencies (after `npm ci`).
 
-Board built (`v0.9.0`, 2026-12-22, step P5): `board/`. `ram` is converted (`v0.9.1`); it keeps a copy of `board.py` in `.agent/`.
+Board built (`v0.9.0`, 2026-12-22, step P5): `board/`. `ram` is converted with `v0.9.0`; it keeps a copy of `board.py` in `.agent/`.
 
 ## Open from H1 (for adoption in a repo)
 - Run `npm ci` before measuring: without `node_modules`, knip reports command-only devDependencies.
