@@ -1,0 +1,14 @@
+name = "rlx"
+case = "rlx"
+line = "An arcade by the sea with no words: two pixel games and a sunset."
+live = "https://apcanario.github.io/4rk4d3/"
+source = "https://github.com/apcanario/4rk4d3"
+
+# Drawn for the gallery: the app is a canvas and has no part of a page. Each drawing is the app's own: its paddle, bricks, balls, pockets, boat, crab, sun.
+[new]
+modes = []
+parts = ["button", "choice", "switch", "slider", "tabs", "sheet", "disclosure", "pager", "field", "card", "row", "toast"]
+
+# What the gallery does not show of this look.
+[not_shown]
+traits = ["the games", "the haptics", "the life of the hub that never stops: gulls, clouds, cards that ride the sea", "that there is no word: the parts need theirs"]

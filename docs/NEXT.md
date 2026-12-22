@@ -4,7 +4,14 @@
 - After it: `learning` can set `paths.npm = ["kit/"]` and use `smoke.full_only` for its part `build`; a repo with private data sets `paths.data`; the vault's profile format gets both keys.
 - Left: `drift.py` does not compare the tag; a push to `main` that a workflow hides in a script is not seen by `--rules`.
 
-Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. rdr and rstr are drawn the same way (step S6). portfolio and wado too (steps S7 and S8b). The page is built (step S9). Next rows of the plan: grv (S7), academy and rlx (S8), S10 (the portfolio takes S9).
+Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. rdr and rstr are drawn the same way (step S6). portfolio and wado too (steps S7 and S8b), academy and rlx (step S8). The page is built (step S9). Next rows of the plan: grv, S10 (the portfolio takes S9).
+
+## Open from S8 (academy, rlx)
+- Pictures: `docs/plans/s8/`, each part beside the app. Pedro looks at them and at `docs/plans/s1-switchboard.html`, now with all eight looks.
+- The objects of academy are icons under CC BY 3.0 (`ui/fronts/academy/LICENSE-outlines.txt`). The credit is in the markup (`data-credit`) and in no visible words yet: the page needs one line for it, near the look.
+- `docs/plans/s8/academy.py <clone of learning>` and `docs/plans/s8/rlx.py` write the markup of the two looks. Change a drawing there, not in the markup.
+- rlx: the app has no word, so its face (Jersey 10) is a choice of the gallery. The crescent is whole here; in the app it stands half in the sea.
+- A cloud machine measures a swap two to five times slower than a CI runner, also on `main`: read the time from the job.
 
 ## Open from S9
 - The portfolio takes it (S10): the list of its changes is in the pull request of S9. Tried on a scratch copy: its `tools/switchboard.py` goes from 500 to about 340 lines and `templates/switchboard.js` from 95 to about 20. `held()` there forbids `style=`, and the markup of rdr and portfolio has it: the rule must leave the grid out.
@@ -22,7 +29,6 @@ Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/li
 
 ## Open from S6
 - Pictures: `docs/plans/s6/`, each part beside the app. Pedro looks at them and at `docs/plans/s1-switchboard.html`, now with six looks.
-- esc and ram: `.page:has(+ [data-el="toast"] :popover-open)` (ram: `.tile:has(...)`) never matches on the board, because the live note stands before the tile. So the pan of esc and the week of ram do not answer when the note opens. The form that works: `[data-el="toast"]:has(:popover-open) ~ .tile`. Not changed in S6.
 - rstr has no `design/tokens.json`. When the app gets one, `source.file` in `ui/fronts/rstr/design/gallery.json` names it, and the names leave `add`.
 - For S7 and S8: a class on a place is all that reaches a live element, a `style` or another attribute does not. A drawing that goes out of a control needs a box of its own that cuts it, or the board test calls it too wide.
 - WebKit on a runner: in the first page of a cold browser one of the first swaps takes 230 to 295 ms, one time; no look, order or shadow causes it (nine variants, 21 to 37 ms). The swap test logs that round and does not judge it. A real iPhone was not measured.

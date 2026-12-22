@@ -38,11 +38,11 @@ class FrontTokens(unittest.TestCase):
             self.assertEqual(front_tokens.stale(front), "")
 
     def test_an_app_with_both_modes_gives_both(self):
-        for name, which, own in (("portfolio", "dark", set()), ("wado", "light", {"on-accent"})):
+        for name, theirs, which, own in (("portfolio", "dark", "dark", set()), ("wado", "light", "light", {"on-accent"}), ("academy", "light-toggle", "light", set()), ("rlx", "dark", "dark", {"lit"})):
             front = front_tokens.FRONTS / name
             app, made = (json.loads((front / "design" / f).read_text("utf-8")) for f in ("app.tokens.json", "tokens.json"))
-            theirs, ours = (front_tokens.names(doc, which) for doc in (app, made))
-            self.assertEqual({n: t for n, t in ours.items() if n not in own}, theirs, name)
+            ours = front_tokens.names(made, which)
+            self.assertEqual({n: t for n, t in ours.items() if n not in own}, front_tokens.names(app, theirs), name)
 
     def test_a_hand_edit_is_found_in_each_file(self):
         for front in self.fronts:
