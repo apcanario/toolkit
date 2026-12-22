@@ -13,7 +13,7 @@ template inside the npm packages; the links go to the page or package of the sam
 - [ ] **P** Android 15 or newer: nothing lies under the status bar, the gesture bar or a cut-out, upright and on its side. Edge to edge cannot be refused when the app targets SDK 36 ([StatusBar, "Android 16+"](https://capacitorjs.com/docs/apis/status-bar), [Android](https://developer.android.com/develop/ui/views/layout/edge-to-edge)).
 
 ## Keyboard
-- [ ] **T** Text fields are 16 px or more (`.k-field` does this), so that iOS does not zoom. **[?]**
+- [ ] **T** Text fields are 16 px or more (`ui/lib/lib.css` holds it), so that iOS does not zoom. **[?]**
 - [ ] **T** `resizeOnFullScreen` is not in the config. Capacitor 9 warns that it works against its own inset handling ([SystemBars.java](https://www.npmjs.com/package/@capacitor/android)). `resize` works on iOS only ([Keyboard](https://capacitorjs.com/docs/apis/keyboard)).
 - [ ] **P** The field with the focus and its button stay in view when the keyboard opens; a bar at the foot does not cover them.
 - [ ] **T** No code takes the focus away on a resize. From WebView 139 the keyboard makes the visual viewport smaller, and that event would close the keyboard again ([insets in WebView](https://developer.android.com/develop/ui/views/layout/webapps/understand-window-insets)).
