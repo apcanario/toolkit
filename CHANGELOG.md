@@ -3,6 +3,8 @@
 ## 2026-12-22 — Step S7b: grv, the last look (no version)
 - `ui/fronts/grv/`: the groovebox in look 6 of the app, all 12 parts in both modes. Three grounds: the body is empty, a key can be pressed, a window shows something. A key that is held has the hatched frame of "next bar", and its colour runs in from the left; a switch is a key that slides over its track; Play runs the head over the pattern and counts the beats; the slider is a dial with a fader. The dark mode is drawn for the gallery. The front check gives 0 faults.
 - The tokens come from the app's `design/look6/tokens.json`; the face is the app's own file of DM Sans.
+- `ui/tests/board-text.spec.ts`: in each look, mode and width, and in the view of one part, no word leaves its control, is cut, lies on another one, or comes nearer than 6 px to a side; with letters 15 % larger none leaves its control. Four known words of three looks are named there.
+- `ui/tests/swap.spec.ts`: the digit with no look is 0: nine looks use 1 to 9.
 - `docs/plans/s7b/`: the script that draws the markup, each part beside the app, and the board with all nine looks.
 
 ## 2026-12-22 — Step S8: academy and rlx (no version)

@@ -55,7 +55,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 
 /* ---- Choice. One of many: the sections; the one that plays shows its notes in ink. Many: the keys of an instrument, each with its colour ---- */
 .sections { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap6); }
-.pad { align-items: flex-end; padding: 0 0 8px; font-size: clamp(15px, 8cqw, 21px); font-weight: 600; } .pad .run { inset: 24px 8px 38px; background: none; } .pad .notes { fill: var(--led); } .pad .head { display: none; }
+.pad { align-items: flex-end; padding: 0 0 8px; font-size: clamp(13px, 8cqw, 21px); font-weight: 600; } .pad .run { inset: 24px 8px 38px; background: none; } .pad .notes { fill: var(--led); } .pad .head { display: none; }
 .pad[aria-checked="true"] .notes { fill: var(--on); } .pad[aria-checked="true"] .head { display: block; width: 2px; background: var(--cap); inset: -6px auto 3px; left: 58%; }
 .three { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap6); }
 
@@ -169,7 +169,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 .note .shut { width: 48px; padding: 0; } .cross { width: 16px; height: 16px; background: linear-gradient(currentColor 0 0) 50% / 100% 2px no-repeat, linear-gradient(currentColor 0 0) 50% / 2px 100% no-repeat; rotate: 45deg; } .note .key:focus-visible { outline-color: var(--wtx); }
 
 /* ---- More room: the desk ---- */
-@container (max-width: 229px) { .lit { padding: 0 4px; } .pair .key { gap: 4px; font-size: 13.5px; } .pair .ic { width: 17px; height: 17px; } .three .key { align-items: flex-end; padding-bottom: 8px; } }
+@container (max-width: 229px) { .lit { padding: 0 4px; } .pair { grid-template-columns: 1.45fr 1fr; } .pair .key { gap: 4px; font-size: 13px; } .pair .ic { width: 16px; height: 16px; } .three .key { font-size: 12.5px; align-items: flex-end; padding-bottom: 8px; } }
 @container (min-width: 230px) { .cells { grid-template-columns: 34px repeat(4, minmax(0, 1fr)); gap: 5px; } .jam { gap: 5px; } .cells .ic { width: 24px; height: 24px; } .key:not(.save, .pad) { font-size: 15px; } .deck { grid-template-columns: 84px 1fr; } .song { padding-top: 54px; gap: 8px; } .view .run { inset: 68px 14px 12px; } }
 @container (min-width: 340px) and (min-aspect-ratio: 3 / 2) {
   .send { grid-template: minmax(0, 1fr) auto auto / clamp(110px, 58cqh, 190px) minmax(0, 1fr); column-gap: 18px; justify-items: center; } .send .dial { grid-area: 1 / 1; } .send .val { grid-area: 2 / 1; font-size: 30px; line-height: 1.1; } .send .name { grid-area: 3 / 1; font-size: 15px; } .send .win { display: block; grid-area: 1 / 2; width: 100%; height: 100%; } .send .fader { grid-area: 2 / 2 / 4 / 3; }
