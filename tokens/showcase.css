@@ -30,7 +30,13 @@
 .sx .sx-cell p{font-size:13px;line-height:1.5}
 .sx-ratio{font-family:var(--sx-mono);white-space:nowrap;margin-right:8px}
 .sx-grade{white-space:nowrap}
-.sx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sx .sx-cell .sx-caption{font-weight:700;margin:0 0 8px}
+.sx .sx-sample{border:1px solid var(--sx-line);border-radius:var(--sx-r,0px);padding:16px;max-width:420px}
+.sx .sx-sample p{margin:0 0 12px}
+.sx .sx-sample .sx-sample-head{font-size:24px;line-height:1.25;font-weight:700}
+.sx .sx-sample .sx-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0}
+.sx-button{background:var(--sx-accent);color:var(--sx-on);border-radius:var(--sx-r,0px);padding:10px 16px;font-weight:700}
+.sx-tag{background:var(--sx-card,var(--sx-bg));border:1px solid var(--sx-line);border-radius:var(--sx-r,0px);padding:8px 12px;font-size:14px}
 .sx details{margin-top:24px;border-top:1px solid var(--sx-line)}
 .sx summary{cursor:pointer;padding:16px 0;font-weight:700;min-height:44px}
 .sx details>:not(summary){margin-bottom:16px}
