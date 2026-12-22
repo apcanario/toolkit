@@ -21,20 +21,25 @@ test(`a swap at CPU 6x is under ${LIMIT} ms in ${RUNS} of ${RUNS} runs`, async (
   await page.goto(`${FILE}?theme=esc&mode=dark`);
   await page.evaluate(() => document.fonts.ready);
   if (browserName === 'chromium') await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 6 });
-  const times: number[] = await page.evaluate(async runs => {
-    const out: number[] = [];
+  const { first, times } = await page.evaluate(async runs => {
+    // the frame is made after the animation callbacks; the message comes after it
+    const frame = () => new Promise<void>(done => requestAnimationFrame(() => { const c = new MessageChannel(); c.port1.onmessage = () => done(); c.port2.postMessage(0); }));
+    // Nobody taps a page that is not painted yet. On a cold runner WebKit takes seconds for its own first frames, with no swap
+    // (6.9 s one time, then 0.2 to 0.7 s in the next browsers): the runs begin when two frames in a row are quick.
+    const open = performance.now();
+    for (let quick = 0; quick < 2;) { const from = performance.now(); await frame(); quick = performance.now() - from < 50 ? quick + 1 : 0; }
+    const first = performance.now() - open, times: number[] = [];
     for (let i = 0; i < runs; i++) {
       const off = document.querySelector<HTMLInputElement>('#themes input:not(:checked)')!;
       const from = performance.now();
       off.click();
-      // the frame is made after the animation callbacks; the message comes after it
-      await new Promise<void>(done => requestAnimationFrame(() => { const c = new MessageChannel(); c.port1.onmessage = () => done(); c.port2.postMessage(0); }));
-      out.push(performance.now() - from);
+      await frame();
+      times.push(performance.now() - from);
       await new Promise(done => setTimeout(done, 60));
     }
-    return out;
+    return { first, times };
   }, RUNS);
-  const sorted = [...times].sort((a, b) => a - b), said = `swap, tap to frame: median ${sorted[RUNS >> 1].toFixed(0)} ms, worst ${sorted.at(-1)!.toFixed(0)} ms, ${RUNS} runs, ${info.project.name}`;
+  const sorted = [...times].sort((a, b) => a - b), said = `swap, tap to frame: median ${sorted[RUNS >> 1].toFixed(0)} ms, worst ${sorted.at(-1)!.toFixed(0)} ms, ${RUNS} runs, ${info.project.name}; the page's first frames, before the runs: ${first.toFixed(0)} ms`;
   console.log(said);
   expect(times.filter(t => t >= LIMIT), said).toEqual([]);
 });
