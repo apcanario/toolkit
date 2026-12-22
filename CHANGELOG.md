@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-22 — v0.21.0 (Step P7, drift and time)
+- `drift/drift.py`: one page with a row per repo: green, or each difference from the standard on `main` with the command that repairs it, the worst first. Differences on purpose, repos that wait and repos out of scope are read from a config file. A repo that cannot be read is "not checked". It shows the last gate and full-run times. `--fix` repairs router text, `CLAUDE.md` and deploy filters. 16 tests.
+- `guard/`: the job `gate` warns over 10 minutes, naming the slowest step and the `board.py add` command, and fails over 20. `gate.yml` and `design/design-baselines.yml` run on `ubuntu-26.04`. `guard` also starts on `edited` (a changed base branch). The README says who updates the guard in a repo with deny rules. A repo with the guard gets these by `guard/install.py`.
+- `gate/gate.py`: a note when a file is only in `gate.shared`, so that nothing ran.
+- `workflows/full-nightly.yml`: a run over `budget.full_minutes` goes into the issue, with the slowest step. `paths-ignore.md`: `design/**`.
+
 ## 2026-12-22 — v0.19.1 (Step G3, the showcase for a reader)
 - `tokens/showcase.py`: "Light" and "Dark" over the two columns; Type comes before Colour, with one sample (heading, text, button, chip) in the system's own colours and font when the file has a ground, a text, a font and a readable accent; only the surfaces and six main colours are open, the rest is folded; a colour that its name calls a surface or a line says so and not "not for text".
 
