@@ -291,7 +291,8 @@ def verify(base, ci, skipped=None):
         ran, mark, report = out.rpartition("\n{\n")        # the output of the tests, then gate.py's report
         lines = (ran if mark else out).strip().splitlines()[-25:]
         bad = re.findall(r'"name": "([^"]+)",\s*"result": "(?:fail|timeout)"', report)
-        return tests_failed(f"failed: {', '.join(bad) or 'see below'}\n" + "\n".join(lines))
+        why = f"failed: {', '.join(bad) or 'see below'}\n" + "\n".join(lines)
+        return tests_failed(why) if mark else [why]          # no report: gate.py refused its config, no test ran
 
     def plain():
         left = None if ci else max(5, LIMIT - (time.time() - start))

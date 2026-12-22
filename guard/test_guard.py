@@ -327,6 +327,10 @@ class Packages(Repo):
         self.assertIn(f"packages missing: run `{want}`", got["hookSpecificOutput"]["additionalContext"])
         code, out = self.sh("verify.sh", "--ci")
         self.assertIn("FAIL gate: failed: unit", out)
+        self.put(".agent/gate.toml", GATE + '[unit.map]\n"a.md" = ["b.py"]\n')       # a refused config is no missing package
+        self.assertIn("unit.map has no effect", self.sh("verify.sh")[1])
+        self.assertEqual(self.sh("verify.sh")[0], 1)
+        self.put(".agent/gate.toml", GATE)
         (self.repo / "node_modules").mkdir()                          # with the packages, a failure is a failure
         self.put("requirements.txt", "")
         self.assertIn("FAIL gate: failed: unit", self.sh("verify.sh")[1])
