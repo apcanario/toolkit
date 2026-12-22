@@ -1,0 +1,482 @@
+// The rules of the page (the plan, part 4), in both forms, with the looks that exist and with all nine places filled.
+// First: python3 ui/gallery/board_build.py --one-file --files && python3 ui/tests/nine.py
+import { readFileSync } from 'node:fs';
+import { createServer, type Server } from 'node:http';
+import { extname } from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { expect, test, type Page } from '@playwright/test';
+import { LOOKS, PARTS, PLACES } from './looks';
+
+const OUT = new URL('../gallery/out/', import.meta.url), FILE = new URL('switchboard.html', OUT).href, NINE = new URL('nine/switchboard.html', OUT).href;
+const RECORDS = JSON.parse(readFileSync(new URL('../gallery/records.json', import.meta.url), 'utf8'));
+const TYPES: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2', '.txt': 'text/plain' };
+const [first, second, third] = LOOKS;
+
+let server: Server, SITE = '', noise: string[] = [], asked: string[] = [];
+test.beforeAll(async () => {
+  server = createServer((q, r) => {
+    const path = decodeURIComponent(q.url!.split('?')[0]).replace(/\/$/, '/index.html');
+    try { const body = readFileSync(fileURLToPath(new URL(`.${path}`, OUT))); r.writeHead(200, { 'content-type': TYPES[extname(path)] ?? 'application/octet-stream' }).end(body); } catch { r.writeHead(404).end(); }
+  });
+  await new Promise<void>(done => server.listen(0, '127.0.0.1', done));
+  SITE = `http://127.0.0.1:${(server.address() as { port: number }).port}/site/`;
+});
+test.afterAll(() => { server.close(); });
+test.use({ viewport: { width: 390, height: 844 } });
+test.beforeEach(({ page }) => {
+  noise = []; asked = [];
+  page.on('console', m => { if (['error', 'warning'].includes(m.type())) noise.push(m.text()); });
+  page.on('pageerror', e => noise.push(String(e)));
+  page.on('request', r => asked.push(r.url()));
+});
+test.afterEach(({}, info) => { if (!info.title.includes('does not come')) expect(noise).toEqual([]); });
+
+const theme = (page: Page, name: string) => page.locator(`#themes [value="${name}"]`);
+const query = (page: Page) => Object.fromEntries(new URL(page.url()).searchParams);
+const requests = (look: string) => asked.filter(u => u.startsWith(`${SITE}${look}/`)).map(u => u.split('/').at(-1)!);
+const cellsOf = (page: Page) => page.locator('#grid').evaluate(host => [...host.shadowRoot!.querySelectorAll('[data-cell]')].map(c => { const r = c.getBoundingClientRect(); return [r.x, r.y + scrollY, r.width, r.height].map(Math.round); }));
+const axe = async (page: Page) => {
+  await page.addScriptTag({ path: createRequire(import.meta.url).resolve('axe-core') });
+  return page.evaluate(async () => (await (window as any).axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })).violations.map((v: any) => `${v.id}: ${v.nodes.map((n: any) => n.target.flat().join(' ')).join(' | ')}`));
+};
+
+// ---- the bar with nine looks ------------------------------------------------------------------------------------------------------------
+for (const [width, height] of [[320, 568], [360, 780], [390, 844], [768, 1024], [1024, 768], [1280, 800], [1440, 900], [1920, 1080]]) test(`the switches of nine looks at ${width} px: in view, readable, in order`, async ({ page }) => {
+  await page.setViewportSize({ width, height });
+  await page.goto(NINE);
+  const at = await page.evaluate(() => {
+    const box = (e: Element) => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; };
+    const words = (e: Element) => { const range = document.createRange(); range.selectNodeContents(e); return box(range as unknown as Element); };
+    return {
+      wide: document.documentElement.scrollWidth, title: words(document.querySelector('h1')!), mode: box(document.getElementById('mode')!),
+      looks: [...document.querySelectorAll<HTMLButtonElement>('#themes .switch')].map(e => ({ value: e.value, box: box(e), word: words(e.querySelector('.word')!), size: parseFloat(getComputedStyle(e).fontSize), key: e.querySelector('kbd')!.checkVisibility() ? box(e.querySelector('kbd')!) : null })),
+    };
+  });
+  expect(at.wide).toBe(width);
+  expect(at.looks.map(k => k.value)).toEqual(PLACES);
+  const tops = new Set(at.looks.map(k => k.box.t));
+  expect(tops.size, 'rows').toBe(width < 720 ? 2 : 1);
+  const all = [...at.looks.map(k => k.box), at.mode];
+  for (const b of all) {
+    expect(b.l).toBeGreaterThanOrEqual(0); expect(b.r).toBeLessThanOrEqual(width); expect(b.b).toBeLessThanOrEqual(height);
+    expect(Math.min(b.r - b.l, b.b - b.t)).toBeGreaterThanOrEqual(44);
+    if (width < 720) expect(b.t, 'under the thumb: the last sixth of the screen').toBeGreaterThan(height - 130);
+    else expect(at.title.r, 'the title is beside the bar').toBeLessThan(b.l);
+  }
+  for (const [i, a] of all.entries()) for (const b of all.slice(i + 1)) expect(a.r <= b.l + .5 || b.r <= a.l + .5 || a.b <= b.t + .5 || b.b <= a.t + .5, 'no switch lies on another').toBe(true);
+  for (const k of at.looks) {
+    expect(k.size, k.value).toBeGreaterThanOrEqual(12);
+    expect(k.word.l, `${k.value} is cut`).toBeGreaterThanOrEqual(k.box.l + 1);
+    expect(k.word.r, `${k.value} is cut`).toBeLessThanOrEqual(k.box.r - 1);
+    if (k.key) expect(k.key.r <= k.word.l || k.key.b <= k.word.t, `the key of ${k.value} lies on its name`).toBe(true);
+  }
+});
+
+test('nine looks: a tap, the arrow keys and the digits reach each one, and the plate is under the chosen one', async ({ page, browserName }) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(NINE);
+    const plate = async (name: string) => {
+      await expect(theme(page, name)).toBeChecked();
+      await expect(theme(page, name)).toBeInViewport({ ratio: 1 });
+      await expect.poll(() => page.evaluate(() => {
+        const bar = document.getElementById('themes')!, s = getComputedStyle(bar, '::before'), [x, y = '0px'] = s.translate.split(' '), on = bar.querySelector('[aria-checked="true"]')!.getBoundingClientRect(), b = bar.getBoundingClientRect();
+        // WebKit gives back a percentage of the plate
+        const px = (v: string, size: string) => v.endsWith('%') ? parseFloat(v) / 100 * parseFloat(size) : parseFloat(v);
+        return Math.abs(b.left + 4 + px(x, s.width) - on.left) < 1.5 && Math.abs(b.top + 4 + px(y, s.height) - on.top) < 1.5;
+      }), name).toBe(true);
+    };
+    for (const name of PLACES) { await theme(page, name).click(); await plate(name); }
+    await theme(page, PLACES[0]).click();
+    for (const name of PLACES.slice(1)) { await page.keyboard.press('ArrowRight'); await expect(theme(page, name)).toBeFocused(); await plate(name); }
+    for (const [i, name] of PLACES.entries()) { await page.keyboard.press(`${i + 1}`); expect(query(page).theme).toBe(name); }
+  }
+});
+
+// ---- no layout shift, no script, reduced motion ----------------------------------------------------------------------------------------------
+for (const [width, height] of [[390, 844], [768, 1024], [1440, 900]]) test(`no cell moves while the looks change in one page, ${width} px, one file and files`, async ({ page, browserName }) => {
+  await page.setViewportSize({ width, height });
+  await page.addInitScript(() => { (window as any).moved = 0; try { new PerformanceObserver(l => { for (const e of l.getEntries()) (window as any).moved += (e as any).value; }).observe({ type: 'layout-shift', buffered: true }); } catch { /* WebKit does not tell */ } });
+  for (const address of [FILE, SITE]) {
+    await page.goto(address);
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(150);
+    // the faces of the first look come in after its first frame: words move a little in their tile, one time, and no tile does
+    expect(await page.evaluate(() => { const was = (window as any).moved; (window as any).moved = 0; return was; })).toBeLessThan(.01);
+    const before = await cellsOf(page);
+    for (const look of [...LOOKS.slice(1), first]) {
+      await theme(page, look).evaluate((el: HTMLElement) => el.click());
+      await expect(theme(page, look)).toBeChecked();
+      expect(await cellsOf(page), look).toEqual(before);
+    }
+    expect(await page.evaluate(() => (window as any).moved)).toBe(0);
+  }
+});
+
+test.describe('without a script', () => {
+  test.use({ javaScriptEnabled: false });
+  const dressed = async (page: Page) => {
+    // a tile that is not near the screen is not laid out (content-visibility)
+    for (const part of PARTS) { const cell = page.locator(`#grid [data-cell="${part}"]`); await page.locator(`#grid [data-item="${part}"]`).scrollIntoViewIfNeeded(); await expect.poll(async () => (await cell.boundingBox())!.height, part).toBeGreaterThan(0); const box = await cell.boundingBox(); expect(Math.min(box!.width, box!.height), part).toBeGreaterThan(150); }
+    await expect(page.locator('#grid [data-el="button"]').first()).not.toHaveCSS('background-color', 'rgb(239, 239, 239)');
+    await expect(page.locator('#mode')).toBeHidden();
+    await expect(page.getByText('needs JavaScript', { exact: true })).toHaveCount(2);
+    await page.locator('#grid summary').nth(1).click();
+    await expect(page.locator('#grid details').nth(1)).toHaveJSProperty('open', true);
+    await expect(page.locator('#under').getByRole('heading', { name: 'Colour' })).toBeVisible();
+  };
+  test('one file: the first look is there, and the page says that the switches need a script', async ({ page }) => {
+    await page.goto(FILE);
+    await dressed(page);
+    await expect(page.locator('#themes')).toBeHidden();
+    const words = page.locator('#bar noscript');
+    expect(await words.evaluate(e => e.textContent)).toBe('The switches need JavaScript.');
+    expect((await words.boundingBox())!.height).toBeGreaterThan(15);
+  });
+  test('files: each switch is a link to a page of its look', async ({ page }) => {
+    await page.goto(SITE);
+    await dressed(page);
+    for (const look of LOOKS) {
+      await page.locator(`a.switch[data-value="${look}"]`).click();
+      await expect(page).toHaveURL(`${SITE}${look}/`);
+      await dressed(page);
+    }
+    await page.getByRole('link', { name: 'All looks' }).click();
+    await expect(page).toHaveURL(`${SITE}?theme=${LOOKS.at(-1)}`);
+  });
+});
+
+test('the page of one look has live parts and no swap', async ({ page }) => {
+  await page.goto(`${SITE}${second}/`);
+  await page.getByRole('tab', { name: 'Week' }).click();
+  await expect(page.getByRole('tabpanel', { name: 'Week' })).toBeVisible();
+  await page.getByRole('button', { name: 'Open sheet' }).click();
+  await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible();
+  await expect(page.locator('[data-el="next"]')).toBeHidden();
+});
+
+test('the build dresses the grid as the browser does', async ({ browser, page }) => {
+  // names that the library gives, the marks it writes, and the space between two tags are not part of the dress
+  const dress = (p: Page) => p.locator('#grid').evaluate(host => {
+    const say = (e: Element): unknown => [e.localName, e.getAttribute('class') ?? '', (e as HTMLElement).dataset.el ?? '', [...e.childNodes].flatMap(n => n.nodeType === 1 ? [say(n as Element)] : n.textContent!.trim() ? [n.textContent!.trim()] : [])];
+    return [...host.shadowRoot!.querySelectorAll('[data-cell]')].map(say);
+  });
+  const plain = await browser.newContext({ javaScriptEnabled: false }), still = await plain.newPage();
+  await page.goto(FILE);
+  for (const look of LOOKS) {
+    await still.goto(`${SITE}${look}/`);
+    await theme(page, look).click();
+    expect(await dress(still), look).toEqual(await dress(page));
+  }
+  await plain.close();
+});
+
+test('reduced motion: the plate does not slide, and nothing moves when the view of a part opens', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(FILE);
+  await theme(page, second).click();
+  await page.getByRole('button', { name: 'Tabs in all looks' }).click();
+  await page.locator('#mode').click();
+  const roots = await page.evaluate(() => [document, ...[...document.querySelectorAll('.one')].map(e => e.shadowRoot!)].flatMap(r => r.getAnimations().map(a => (a as CSSTransition).transitionProperty)).filter(p => !['opacity', 'display', 'overlay'].includes(p) && !/color|shadow|fill|stroke|background/.test(p)));
+  expect(roots).toEqual([]);
+});
+
+// ---- a look comes when its switch is touched --------------------------------------------------------------------------------------------------
+test('files: the page asks for the first look only; the next one comes when a pointer is near, with its faces', async ({ page }) => {
+  await page.goto(SITE);
+  await expect(theme(page, first)).toBeChecked();
+  await page.waitForTimeout(300);
+  expect(LOOKS.slice(1).filter(k => requests(k).length)).toEqual([]);
+  await theme(page, second).hover();
+  await expect.poll(() => requests(second).sort()).toEqual(expect.arrayContaining(['look.css', 'look.json', 'page.css']));
+  await expect.poll(() => page.evaluate(n => [...document.fonts].filter(f => f.family.includes(`${n}/`)).map(f => f.status), second)).toContain('loaded');
+  expect(query(page).theme).toBe(first);
+  await theme(page, second).click();
+  await expect(theme(page, second)).toBeChecked();
+  await expect(page.locator('#under h2').first()).toContainText(second);
+  expect(requests(second).filter(f => f === 'look.json').length, 'one request for each file').toBe(1);
+  expect(LOOKS.slice(2).filter(k => requests(k).length)).toEqual([]);
+});
+
+test('files: the focus, a digit and the button in the sheet bring a look too; value and focus stay', async ({ page, browserName }) => {
+  await page.goto(SITE);
+  await page.locator('#level').focus();
+  await page.keyboard.press('ArrowRight');
+  await page.locator('#level').evaluate(e => { (window as any).was = e; });
+  await page.keyboard.press('3');
+  await expect(theme(page, third)).toBeChecked();
+  await expect(page.locator('#level')).toBeFocused();
+  expect(await page.locator('#level').evaluate((e: HTMLInputElement) => [(window as any).was === e, e.value])).toEqual([true, '71']);
+  await theme(page, third).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(theme(page, LOOKS[3])).toBeChecked();
+  await page.getByRole('button', { name: 'Open sheet' }).click();
+  await page.getByRole('button', { name: 'Next look' }).click();
+  await expect(theme(page, LOOKS[4])).toHaveAttribute('aria-checked', 'true');
+  await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible();
+});
+
+test('files: an address that names another look brings it; the first look comes back', async ({ page }) => {
+  await page.goto(`${SITE}?theme=${third}&mode=dark`);
+  await expect(theme(page, third)).toBeChecked();
+  expect(query(page)).toEqual({ theme: third, mode: 'dark' });
+  await theme(page, first).click();
+  await expect(theme(page, first)).toBeChecked();
+  await expect(page.locator('#under h2').first()).toContainText(first);
+});
+
+test('files: the last look that a person asks for wins', async ({ page }) => {
+  await page.goto(SITE);
+  let free = () => {};
+  await page.route(`**/${second}/look.json`, async r => { await new Promise<void>(done => { free = done; }); await r.continue(); });
+  await theme(page, second).click();
+  await expect(theme(page, second)).toHaveAttribute('aria-busy', 'true');
+  await expect(page.locator('#said')).toHaveText(`Loading ${second}`);
+  await theme(page, third).click();
+  await expect(theme(page, third)).toBeChecked();
+  free();
+  await page.waitForTimeout(400);
+  await expect(theme(page, third)).toBeChecked();
+  await expect(page.locator('[aria-busy]')).toHaveCount(0);
+});
+
+test('files: a look that does not come leaves the board, says so, and can be asked for again', async ({ page }) => {
+  await page.goto(SITE);
+  await page.route(`**/${second}/look.json`, r => r.abort());
+  const before = await cellsOf(page);
+  await theme(page, second).click();
+  await expect(page.getByRole('status').filter({ hasText: 'did not load' })).toHaveText(`${second} did not load. Try it again.`);
+  await expect(page.locator('#said')).toBeInViewport({ ratio: 1 });
+  await expect(theme(page, first)).toBeChecked();
+  expect(query(page).theme).toBe(first);
+  expect(await cellsOf(page)).toEqual(before);
+  await page.unroute(`**/${second}/look.json`);
+  await theme(page, second).click();
+  await expect(theme(page, second)).toBeChecked();
+  await expect(page.locator('#said')).toBeEmpty();
+});
+
+test('the hook of the host page: load, shown, and an answer of its own when a look does not come', async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as any).heard = [];
+    let own: any;
+    Object.defineProperty(globalThis, 'switchboard', { configurable: true, get: () => own, set: hook => { own = { ...hook, shown: (s: object) => (window as any).heard.push(s), failed: (n: string) => { (window as any).heard.push(n); return true; } }; } });
+  });
+  await page.goto(`${SITE}?mode=light`);
+  await page.locator('#mode').click();
+  await page.route(`**/${second}/look.css`, r => r.fulfill({ status: 500 }));
+  await theme(page, second).click();
+  await expect.poll(() => page.evaluate(() => (window as any).heard)).toEqual([{ theme: first, mode: 'light' }, { theme: first, mode: 'dark' }, second]);
+  await expect(page.locator('#said')).toBeEmpty();
+  noise = noise.filter(n => !n.includes('500'));
+});
+
+// ---- the records and the foundations -----------------------------------------------------------------------------------------------------------
+test('the page shows no number that is not in records.json', async ({ page }) => {
+  const known = new Set((JSON.stringify(RECORDS).match(/\d+(\.\d+)?/g) ?? []));
+  await page.goto(FILE);
+  expect(RECORDS.looks).toBe(LOOKS.length);
+  expect(RECORDS.parts).toBe(PARTS.length);
+  for (const look of LOOKS) {
+    await theme(page, look).click();
+    await expect(page.locator('#under h2').first()).toContainText(look);
+    // what is not near the screen has no words for innerText
+    await page.locator('#under').evaluate(e => e.scrollIntoView());
+    await page.locator('.records').scrollIntoViewIfNeeded();
+    await expect.poll(() => page.locator('.records').innerText()).toContain('kB');
+    const said = `${await page.locator('body > header').innerText()} ${await page.locator('.records').innerText()}`, numbers = said.match(/\d+(\.\d+)?/g)!;
+    expect(numbers.length).toBeGreaterThan(6);
+    expect(numbers.filter(n => !known.has(n)), said).toEqual([]);
+    expect(said).toContain(`${RECORDS.fronts[look].kB} kB`);
+  }
+});
+
+test('under the grid: five groups for each look, in its own faces, and no sideways scroll', async ({ page }) => {
+  test.setTimeout(60_000);
+  for (const width of [320, 390, 768, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(FILE);
+    for (const look of LOOKS) {
+      await theme(page, look).click();
+      await expect(page.locator('#under h2').first()).toContainText(look);
+      await expect(page.locator('.found h3')).toHaveText(['Colour', 'Type', 'Space', 'Shape', 'Motion']);
+      expect(await page.locator('.face').first().evaluate(e => getComputedStyle(e).fontFamily)).toContain(`${look}/`);
+      expect(await page.evaluate(() => [document.documentElement.scrollWidth, ...[...document.querySelectorAll('.found li')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent)]), `${look} ${width}`).toEqual([width]);
+    }
+  }
+});
+
+// ---- one part in all looks ----------------------------------------------------------------------------------------------------------------------
+const compare = async (page: Page, part: string) => {
+  await page.getByRole('button', { name: `${part[0].toUpperCase()}${part.slice(1)} in all looks` }).click();
+  await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);
+};
+
+test('one part in all looks: a list at 390 px and a grid at 1440 px, each tile is its look and holds what is in it', async ({ page }) => {
+  test.setTimeout(120_000);
+  for (const [width, height, columns] of [[320, 664, 1], [390, 844, 1], [768, 1024, 2], [1024, 768, 4], [1440, 900, 5], [1920, 1080, 5]]) {
+    await page.setViewportSize({ width, height });
+    for (const part of PARTS) for (const mode of width === 390 || width === 1440 ? ['light', 'dark'] : ['dark']) {
+      await page.goto(`${FILE}?theme=${first}&mode=${mode}&part=${part}`);
+      await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);
+      const seen = await page.evaluate(() => ({
+        wide: document.documentElement.scrollWidth, x: new Set([...document.querySelectorAll('.one')].map(e => e.getBoundingClientRect().left)).size,
+        tiles: [...document.querySelectorAll('.one')].map(box => {
+          const cell = box.shadowRoot!.querySelector('[data-cell]')!, ground = cell.querySelector(':scope > :not(dialog, [data-part="toast"])')!, a = box.getBoundingClientRect(), b = ground.getBoundingClientRect();
+          return { mode: (box as HTMLElement).dataset.mode, full: Math.abs(a.height - b.height) < 1.5 && Math.abs(a.width - b.width) < 1.5, over: [ground, ...ground.querySelectorAll('button, li')].filter(e => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1).map(e => `${e.localName}.${e.className}`), style: getComputedStyle(ground).background + getComputedStyle(ground).borderRadius };
+        }),
+      }));
+      const at = `${part} ${mode} ${width}`;
+      expect(seen.wide, at).toBe(width);
+      expect(seen.x, `${at}: columns`).toBe(columns);
+      for (const [i, t] of seen.tiles.entries()) expect(t, `${at} ${LOOKS[i]}`).toMatchObject({ mode, full: true, over: [] });
+      expect(new Set(seen.tiles.map(t => t.style)).size, `${at}: the looks differ`).toBeGreaterThan(3);
+    }
+  }
+});
+
+test('one part in all looks: nine tiles are on one screen at 1440 px', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${NINE}?part=button`);
+  await expect(page.locator('#compare-list > li')).toHaveCount(9);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(900);
+});
+
+test('one part in all looks: the tiles are live, one mode for all, and the board is as before after it', async ({ page }) => {
+  await page.goto(`${FILE}?theme=${second}&mode=light`);
+  await page.locator('#level').fill('30');
+  await compare(page, 'slider');
+  expect(query(page)).toEqual({ theme: second, mode: 'light', part: 'slider' });
+  await expect(page.getByRole('heading', { name: 'Slider', exact: true })).toBeFocused();
+  await expect(page.locator('#grid')).toBeHidden();
+  const ranges = page.locator('#compare-list input');
+  expect(await ranges.evaluateAll(all => all.map(e => (e as HTMLInputElement).value))).toEqual(LOOKS.map(() => '30'));
+  await ranges.nth(1).focus();
+  await page.keyboard.press('ArrowRight');
+  expect(await ranges.evaluateAll(all => all.slice(0, 2).map(e => [(e as HTMLInputElement).value, (e.closest('[data-part]') as HTMLElement).style.getPropertyValue('--at')]))).toEqual([['30', '0.3'], ['31', '0.31']]);
+  await page.locator('#mode').click();
+  expect(await page.locator('.one').evaluateAll(all => all.map(e => (e as HTMLElement).dataset.mode))).toEqual(LOOKS.map(() => 'dark'));
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#grid')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Slider in all looks' })).toBeFocused();
+  await expect(page.locator('#grid #level')).toHaveValue('30');
+  expect(query(page)).toEqual({ theme: second, mode: 'dark' });
+});
+
+test('one part in all looks: the way back of the browser closes it, a switch goes to its tile, and the name of a look opens it', async ({ page }) => {
+  await page.goto(FILE);
+  await compare(page, 'sheet');
+  await page.goBack();
+  await expect(page.locator('#grid')).toBeVisible();
+  await page.goForward();
+  await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);
+  const last = LOOKS.at(-1)!;
+  await theme(page, last).click();
+  await expect(page.locator('#compare-list > li').last()).toBeInViewport({ ratio: .9 });
+  await page.getByRole('button', { name: `${third}, all parts` }).click();
+  await expect(page.locator('#grid')).toBeVisible();
+  await expect(theme(page, third)).toBeChecked();
+  expect(query(page).theme).toBe(third);
+  expect(query(page).part).toBeUndefined();
+  // and from an address there is no way back to take
+  await page.goto(`${FILE}?part=row`);
+  await page.getByRole('button', { name: 'All parts', exact: true }).click();
+  await expect(page.locator('#grid')).toBeVisible();
+});
+
+test('one part in all looks: the way back goes to the same place, by each way and after a reload', async ({ page }) => {
+  for (const way of ['Escape', 'All parts', 'back', 'reload']) {
+    await page.goto(FILE);
+    const name = page.getByRole('button', { name: 'Row in all looks' });
+    await page.evaluate(() => scrollTo(0, 520));
+    await name.scrollIntoViewIfNeeded();
+    const from = await page.evaluate(() => scrollY);
+    expect(from).toBeGreaterThan(200);
+    await compare(page, 'row');
+    await page.locator('#mode').click();
+    if (way === 'reload') await page.reload();
+    if (way === 'back') await page.goBack(); else if (way === 'All parts') await page.locator('#compare-close').click(); else await page.keyboard.press('Escape');
+    await expect(page.locator('#grid')).toBeVisible();
+    await expect(name).toBeFocused();
+    await page.waitForTimeout(100);
+    await expect(name, way).toBeInViewport({ ratio: 1 });
+    expect((await name.boundingBox())!.y, `${way}: not under the bar`).toBeLessThan(844 - 126);
+    if (way !== 'reload') expect(Math.abs(await page.evaluate(() => scrollY) - from), way).toBeLessThan(3);
+  }
+});
+
+test('a phone, by keys: what has the focus is never under the bar', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'Tab reaches buttons in Safari only with a system setting');
+  for (const address of [FILE, `${FILE}?part=toast`]) {
+    await page.goto(address);
+    await page.locator('#mode').focus();
+    for (let i = 0; i < 40; i++) {
+      await page.keyboard.press('Tab');
+      const at = await page.evaluate(() => { let e = document.activeElement!; while (e.shadowRoot?.activeElement) e = e.shadowRoot.activeElement; const r = e.getBoundingClientRect(); return { name: e.outerHTML.slice(0, 80), bottom: r.bottom, bar: document.getElementById('bar')!.getBoundingClientRect().top, own: !!e.closest('#bar, body') && (e === document.body || !!e.closest('#bar')) }; });
+      if (at.own) break;
+      expect(at.bottom, at.name).toBeLessThanOrEqual(at.bar);
+    }
+  }
+});
+
+test('an address with a name that every object has is a wrong name', async ({ page }) => {
+  for (const part of ['__proto__', 'constructor', 'toString']) {
+    await page.goto(`${FILE}?part=${part}&theme=${part}`);
+    await expect(page.locator('#grid')).toBeVisible();
+    expect(query(page).theme).toBe(first);
+  }
+});
+
+test('one part in all looks: Escape takes the note away first, then the view', async ({ page }) => {
+  await page.goto(`${FILE}?part=toast`);
+  await page.locator('#compare-list [data-toasts]').first().click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#compare')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#grid')).toBeVisible();
+});
+
+test('forced colours: the chosen look has a mark, and the looks keep their colours', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'it has no forced colours');
+  await page.goto(`${FILE}?theme=${second}`);
+  const paint = () => page.locator('#grid [data-el="item"][aria-checked="true"]').evaluate(e => getComputedStyle(e).backgroundColor + getComputedStyle(e).color), before = await paint();
+  await page.emulateMedia({ forcedColors: 'active' });
+  expect(await paint()).toBe(before);
+  await expect(theme(page, second)).toHaveCSS('outline-style', 'solid');
+});
+
+test('one part in all looks: a sheet opens in its look and holds the page; one note at a time', async ({ page }) => {
+  await page.goto(`${FILE}?part=sheet`);
+  await page.getByRole('button', { name: 'Open sheet' }).nth(1).click();
+  await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-sheet-open', '');
+  await expect(page.getByRole('button', { name: 'Next look' })).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);
+  await page.goto(`${FILE}?part=toast`);
+  for (const i of [0, 1, 2]) await page.locator('#compare-list [data-toasts]').nth(i).click();
+  // WebKit gives the tap to the page a moment after click() is done
+  await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('.one')].map(e => e.shadowRoot!.querySelectorAll(':popover-open').length))).toEqual(LOOKS.map((_, i) => +(i === 2)));
+});
+
+test('files: the view of a part brings each look, and says so when one does not come', async ({ page }) => {
+  await page.goto(SITE);
+  await page.route(`**/${third}/look.json`, r => r.abort());
+  await compare(page, 'button');
+  await expect(page.getByRole('button', { name: 'Start' })).toHaveCount(LOOKS.length - 1);
+  await expect(page.locator('#compare-list > li').nth(2)).toContainText(`${third} did not load.`);
+  await page.unroute(`**/${third}/look.json`);
+  await theme(page, second).click();
+  await expect(page.getByRole('button', { name: 'Start' })).toHaveCount(LOOKS.length);
+});
+
+test('axe finds no fault in the view of a part, on the page of a look, and with words that a look did not come', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const mode of ['light', 'dark']) for (const part of ['button', 'field', 'tabs']) {
+    await page.goto(`${FILE}?mode=${mode}&part=${part}`);
+    expect(await axe(page), `${part} ${mode}`).toEqual([]);
+  }
+  await page.goto(`${SITE}${second}/`);
+  expect(await axe(page), 'the page of a look').toEqual([]);
+});

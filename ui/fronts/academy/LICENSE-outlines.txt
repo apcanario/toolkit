@@ -1,7 +1,7 @@
 The contour drawings of objects in markup/ are made from icons of game-icons.net, by way of the outline library of the app
 (https://github.com/apcanario/learning, design/outlines/). Changed: each icon is drawn as contour lines (docs/plans/s8/academy.py).
 Licence of each: Creative Commons Attribution 3.0 Unported (CC BY 3.0), https://creativecommons.org/licenses/by/3.0/
-Each drawing carries its credit as a comment in the markup, so the credit goes where the markup goes.
+Each drawing carries its credit in the attribute data-credit, so the credit goes where the markup goes.
 
 - an owl: Lorc, https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/owl.svg
 - the sun: Lorc, https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/sun.svg

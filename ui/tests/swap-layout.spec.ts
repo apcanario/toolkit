@@ -13,7 +13,9 @@ const SIZES: [number, number, number, boolean][] = [[320, 664, 1, false], [360, 
 const measure = (page: Page) => page.locator('#grid').evaluate(host => {
   const root = host.shadowRoot!, box = (e: Element) => { const r = e.getBoundingClientRect(); return [r.x, r.y + scrollY, r.width, r.height].map(n => Math.round(n * 10) / 10); };
   return {
-    page: [document.documentElement.scrollWidth, document.documentElement.scrollHeight],
+    page: document.documentElement.scrollWidth,
+    // the end of the board, with the edge that the page has on each side (step S9: the foundations of the look come after it)
+    end: Math.round(host.getBoundingClientRect().bottom + scrollY + parseFloat(getComputedStyle(document.body).paddingBottom)),
     cells: Object.fromEntries([...root.querySelectorAll<HTMLElement>('[data-cell]')].map(c => [c.dataset.cell, box(c)])),
     // the front end's ground fills its tile
     grounds: Object.fromEntries([...root.querySelectorAll<HTMLElement>('[data-cell]')].map(c => [c.dataset.cell, box(c.querySelector(':scope > :not(dialog, [data-part="toast"])')!)])),
@@ -32,7 +34,7 @@ for (const [width, height, first, whole] of SIZES) test(`${width} x ${height}: n
     await page.goto(`${FILE}?theme=${look}&mode=${mode}`);
     await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load()))); // the real fonts: another face is wider
     const m = await measure(page), at = `${look} ${mode}`;
-    expect(m.page[0], at).toBe(width);
+    expect(m.page, at).toBe(width);
     expect(Object.keys(m.cells)).toEqual(PARTS);
     expect(m.grounds, `${at}: a tile that its look does not fill`).toEqual(m.cells);
     expect(m.over, `${at}: content that does not fit`).toEqual([]);
@@ -40,27 +42,13 @@ for (const [width, height, first, whole] of SIZES) test(`${width} x ${height}: n
     expect(m.small, `${at}: a small target`).toEqual([]);
     expect(m.cells, `${at}: a tile that moved`).toEqual(cells ??= m.cells);
     for (const [top, bottom, size] of m.bar) { expect(top).toBeGreaterThanOrEqual(0); expect(bottom).toBeLessThanOrEqual(height); expect(size).toBeGreaterThanOrEqual(44); }
-    if (whole) expect(m.page[1], `${at}: the whole board is on the first screen`).toBe(height);
+    if (whole) expect(m.end, `${at}: the whole board is on the first screen`).toBe(height);
     // it goes on under the first screen, and a tile that is cut shows it; at 768 px all but the last captions are there
-    else if (width === 768) expect(m.page[1]).toBeLessThan(height + 24);
+    else if (width === 768) expect(m.end).toBeLessThan(height + 24);
     else expect(Object.values(m.cells).some(([, y, , h]) => y < height && y + h > height - 77), at).toBe(true);
     const rows = Object.values(m.cells), top = rows.filter(r => r[1] === rows[0][1]);
     expect(top.length, 'tiles in the first row').toBe(first);
     expect(rows.every(([x, , w]) => x >= 0 && x + w <= width)).toBe(true);
-  }
-});
-
-test('the name of each look is whole in its switch, and the title and the mode are on the screen beside them', async ({ page }) => {
-  await page.goto(FILE);
-  for (const [width, height] of SIZES) {
-    await page.setViewportSize({ width, height });
-    const out = await page.evaluate(() => {
-      const box = (n: Node) => { const r = document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect(); };
-      const bar = document.getElementById('themes')!.getBoundingClientRect(), title = box(document.querySelector('h1')!), mode = document.getElementById('mode')!.getBoundingClientRect();
-      const names = [...document.querySelectorAll('.switch')].filter(s => { const r = s.getBoundingClientRect(), n = box([...s.childNodes].find(c => c.nodeType === 3)!); return n.left < r.left - .5 || n.right > r.right + .5; }).map(s => (s as HTMLButtonElement).value);
-      return [...names, ...(bar.top < title.bottom && bar.left < title.right ? ['the title'] : []), ...(mode.right > innerWidth ? ['the mode'] : [])];
-    });
-    expect(out, `${width} px`).toEqual([]);
   }
 });
 

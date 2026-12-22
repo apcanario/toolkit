@@ -1,25 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mode="{mode}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ececec">
-<title>Systems switchboard</title>
+<title>{title}</title>
 <link rel="icon" href="data:,">
-<style>
-{page_css}
-</style>
+{head}
 </head>
 <body>
-<header><h1>Systems</h1><p>{looks} looks, {count} parts, 1 library</p></header>
-<div id="bar">
-<div id="themes" data-part="choice" aria-label="Look" style="--n:{looks};--i:0">{switches}</div>
-<button id="mode" type="button" data-part="button" aria-pressed="false" aria-label="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
-</div>
-<main id="grid"><template shadowrootmode="open"><div data-grid>{cells}</div></template>{captions}</main>
-<script type="application/json" id="fronts">{fronts}</script>
-<script>
+<header><h1>Systems</h1><p>{looks} looks, {parts} parts, {libraries} library</p>{back}</header>
+<div id="bar">{bar}</div>
+{grid}
+<section id="compare" aria-labelledby="compare-name" hidden><header><h2 id="compare-name" tabindex="-1"></h2><button id="compare-close" type="button">All parts</button></header><ul id="compare-list"></ul></section>
+<div id="under">{under}</div>
 {script}
-</script>
 </body>
 </html>

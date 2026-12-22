@@ -216,6 +216,8 @@ dialog[open] ~ .tile .note { transform: rotate(calc(var(--a) + 180deg)); }
 .lid:active { background: color-mix(in srgb, var(--c) var(--glow), var(--bg)); color: var(--tx); }
 .fold .say { padding: 8px 10px 10px; font-size: clamp(11.5px, 6.6cqw, 16px); }
 @container (min-width: 340px) { .fold .say { padding: 10px 14px; font-size: 20px; } .lid { padding-inline: 14px; } }
+/* the larger words take 13 px more: without them the second lid goes out of a tile of 340 to 440 px */
+@container (min-width: 340px) and (max-width: 439px) { .fold[open] .lid { min-height: calc(100cqh - 125px); } }
 
 /* ---- Pager: five rings, five places. The dot of the ring comes round to twelve o'clock, and that ring sounds ---- */
 .pager { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) 44px / 44px 1fr 44px; gap: 8px; align-items: center; justify-items: center; }

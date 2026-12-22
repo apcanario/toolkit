@@ -1,0 +1,4 @@
+{
+  "looks": ["esc", "ram", "wado", "rdr", "academy", "rstr", "rlx", "grv", "portfolio"],
+  "parts": ["button", "choice", "switch", "slider", "tabs", "sheet", "disclosure", "pager", "field", "card", "row", "toast"]
+}

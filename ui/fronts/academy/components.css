@@ -189,7 +189,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 @media (hover: hover) { .band:hover:not(:active) { background: color-mix(in srgb, var(--c) 14%, var(--card)); } .fold[open] .band:hover:not(:active) { background: color-mix(in srgb, var(--c) 30%, var(--card)); } }
 .fold { position: relative; } .ridge { position: absolute; left: 14px; bottom: 12px; width: calc(100% - 28px); height: calc(100% - 124px); overflow: visible; } .ridge path { stroke: var(--c); stroke-opacity: var(--topo-s); vector-effect: non-scaling-stroke; transform-origin: var(--o); transition: transform var(--time-swell) cubic-bezier(.3, 0, .2, 1); }
 @starting-style { .fold[open] .ridge path { transform: scale(calc(1 - var(--d) * .6)); } }
-@container (max-width: 229px) or (max-height: 239px) { .ridge { display: none; } .read { font-size: clamp(14px, 8.4cqw, 21px); } }
+@container (max-width: 339px) or (max-height: 239px) { .ridge { display: none; } .read { font-size: clamp(14px, 8.4cqw, 21px); } }
 .read { flex: none; padding: clamp(8px, 5cqh, 12px) 14px; font-size: clamp(14px, 7.8cqw, 18px); line-height: 1.42; text-wrap: pretty; }
 
 /* where the words take three lines */

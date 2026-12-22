@@ -4,15 +4,21 @@
 - After it: `learning` can set `paths.npm = ["kit/"]` and use `smoke.full_only` for its part `build`; a repo with private data sets `paths.data`; the vault's profile format gets both keys.
 - Left: `drift.py` does not compare the tag; a push to `main` that a workflow hides in a script is not seen by `--rules`.
 
-Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. rdr and rstr are drawn the same way (step S6). portfolio and wado too (steps S7 and S8b), academy and rlx (step S8). Next rows of the plan: S9, and grv.
+Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. rdr and rstr are drawn the same way (step S6). portfolio and wado too (steps S7 and S8b), academy and rlx (step S8). The page is built (step S9). Next rows of the plan: grv, S10 (the portfolio takes S9).
 
 ## Open from S8 (academy, rlx)
 - Pictures: `docs/plans/s8/`, each part beside the app. Pedro looks at them and at `docs/plans/s1-switchboard.html`, now with all eight looks.
-- The objects of academy are icons under CC BY 3.0 (`ui/fronts/academy/LICENSE-outlines.txt`). The credit is a comment in the markup; the page of step S9 shows it in words, near the look.
+- The objects of academy are icons under CC BY 3.0 (`ui/fronts/academy/LICENSE-outlines.txt`). The credit is in the markup (`data-credit`) and in no visible words yet: the page needs one line for it, near the look.
 - `docs/plans/s8/academy.py <clone of learning>` and `docs/plans/s8/rlx.py` write the markup of the two looks. Change a drawing there, not in the markup.
 - rlx: the app has no word, so its face (Jersey 10) is a choice of the gallery. The crescent is whole here; in the app it stands half in the sea.
-- With eight looks the names of the switch bar have their dots under them up to 1700 px. A ninth look needs a look at `ui/gallery/page.css` at 320 and 768 px first.
 - A cloud machine measures a swap two to five times slower than a CI runner, also on `main`: read the time from the job.
+
+## Open from S9
+- The portfolio takes it (S10): the list of its changes is in the pull request of S9. Tried on a scratch copy: its `tools/switchboard.py` goes from 500 to about 340 lines and `templates/switchboard.js` from 95 to about 20. `held()` there forbids `style=`, and the markup of rdr and portfolio has it: the rule must leave the grid out.
+- A look that is new or changed: build again and commit `ui/gallery/records.json`, or `ui/test_board.py` fails. `docs/plans/s1-switchboard.html` too.
+- Pictures: `docs/plans/s9/`. The words of the page wait for Pedro's yes.
+- A swap was over 200 ms on the cloud machine that built S9, and `main` too: the number in `records.json` is the one of the CI run.
+- Not seen: a real phone, a screen reader.
 
 ## Open from S7 (portfolio, wado)
 - Pictures: `docs/plans/s7/`, each part beside the app. Pedro looks at them and at `docs/plans/s1-switchboard.html`.
@@ -43,7 +49,6 @@ Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/li
 - `docs/plans/s1-switchboard.html` is a copy of the built page for these rows only: delete it when Pedro has seen it. `docs/plans/s1/` and `docs/plans/s3/` have the pictures of the pull requests.
 - WebKit, first paint of the board on a CI runner: 4.3 s in the first browser that draws a full page, then about 0.2 s for the same page in each new browser. With no shadows it is 0.1 s; gradients, fonts and transitions change nothing. So the seconds are the cold machine, and shadows are the one effect that costs. A real iPhone was not measured.
 - Not seen: a real phone, a screen reader.
-- The page for the portfolio, with one CSS file per front end and no-JS pages, is S9.
 
 Release path built (`v0.26.0`, 2026-12-22, step P10): `release/`, in the template and in `drift/`. No repo uses it yet.
 

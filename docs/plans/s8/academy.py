@@ -47,7 +47,7 @@ def relief(name, levels=(-2, -1, 0, 2, 4, 6), size=220, far=.6, least=5):
     lines = "".join(f'<path{" class=\"halo\"" if lv < 0 else ""} style="--d:{(top - lv) / (top + 2):.2f}" d="{"".join(p)}"/>' for lv, p in sorted(found.items()))
     m = round(size * .05)
     o = LIBRARY[name]
-    return f'<!-- {o["depicts"]}. {o["credit"]}; changed: drawn as contour lines --><svg class="relief" viewBox="{-m} {-m} {w + 2 * m} {h + 2 * m}" aria-hidden="true">{lines}</svg>'
+    return f'<svg class="relief" data-credit="{o["credit"]}; changed: drawn as contour lines" viewBox="{-m} {-m} {w + 2 * m} {h + 2 * m}" aria-hidden="true">{lines}</svg>'
 
 
 def hills():
