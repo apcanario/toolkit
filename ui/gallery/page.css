@@ -35,6 +35,8 @@ kbd { display: none; }
 #mode[aria-pressed="true"] svg { rotate: 180deg; }
 .switch:focus-visible, #mode:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
+/* four looks and more on a phone: the dots stand under the name */
+@media (max-width: 719px) { .switch { flex-direction: column; gap: 4px; font-size: 14px; line-height: 16px; } .dots i { width: 11px; height: 11px; } .dots i + i { margin-left: -3px; } }
 @media (min-width: 720px) {
   :root { --foot: 0px; }
   body { display: grid; grid-template: auto 1fr / minmax(0, 1fr) auto; gap: 16px 24px; padding: 20px 32px 24px; }

@@ -1,0 +1,14 @@
+name = "rstr"
+case = "rstr"
+line = "A phone app that makes posters inside the rules of design movements."
+live = "https://apcanario.github.io/rstr/"
+source = "https://github.com/apcanario/rstr"
+
+# Drawn for the gallery: the app does not have it. The page marks each cell.
+[new]
+modes = ["light"]
+parts = ["disclosure", "row", "toast"]
+
+# What the gallery does not show of this look.
+[not_shown]
+traits = ["the posters that the engine draws: these are drawn by hand in its palettes", "the pinch and the swipe of the full-size preview", "the 75 pairs of faces"]

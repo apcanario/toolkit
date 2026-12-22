@@ -1,0 +1,15 @@
+{
+  "$extensions": {
+    "com.apcanario.toolkit": {
+      "format": "2025.10 subset",
+      "targets": [],
+      "pairs": [],
+      "base": "base"
+    }
+  },
+  "sets": {
+    "base": {
+      "primitive": {}
+    }
+  }
+}
