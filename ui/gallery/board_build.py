@@ -102,7 +102,7 @@ def build() -> str:
         "fronts": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),
         "script": script(),
     }
-    return re.sub(r"\{(%s)\}" % "|".join(fill), lambda m: fill[m[1]], (HERE / "board.html").read_text("utf-8"))
+    return re.sub(r"\{(%s)\}" % "|".join(fill), lambda m: fill[m[1]], (HERE / "board.template").read_text("utf-8"))
 
 
 def main() -> None:
