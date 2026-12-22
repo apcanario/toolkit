@@ -28,11 +28,11 @@ Always pin a release tag so consuming repos stay reproducible.
 
 - **Node tools** (`devDependencies` in `package.json`):
   ```json
-  "toolkit": "github:apcanario/toolkit#v0.20.0"
+  "toolkit": "github:apcanario/toolkit#v0.20.1"
   ```
 - **Python tools**:
   ```bash
-  pip install git+https://github.com/apcanario/toolkit@v0.20.0
+  pip install git+https://github.com/apcanario/toolkit@v0.20.1
   ```
 
 ## Licence

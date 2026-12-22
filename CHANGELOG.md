@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-22 — v0.20.1 (Step G3, wording and line length)
+- `tokens/showcase.css`: a paragraph is at most `43ch`, so a line holds at most 72 characters in DM Sans, Gentium Book Plus, Space Mono and the system font (before: 81 in the portfolio's run on GitHub, over the rule pack's 80). `tokens/showcase.test.mjs` measures it in Chromium with the fonts (`tokens/fixtures/fonts`, OFL).
+- `tokens/showcase.py`, `showcase.css`: "1 more value applies" (it said "apply"), and no double space in a declared pair's line.
+
 ## 2026-12-22 — v0.20.0 (Step G7, a new design system from a short direction)
 - `design/new-system.py <name>.toml`: from a few named colours, type roles and the shape (density, radius, line, shadow, card) to a token file for `directions.py`, the kit's gallery and three screens, each checked by the rule pack. No component is written by hand.
 - `design/colour.py`: OKLCH in the standard library. Contrast 4.5 for text, 3 for the edges of controls. A worked-out colour moves by the smallest step; a named colour that fails stops the run with the nearest one that passes (`accept` takes it).
