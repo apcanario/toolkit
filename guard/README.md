@@ -20,9 +20,14 @@ The same rules in every repo, in three layers. GitHub is the only layer that an 
    - The ruleset, the label, secret scanning.
    A pull request that was open before needs one push, else `gate` never reports on it. The ruleset stops every direct push to `main`, also from a workflow: a workflow that commits to `main` must use a pull request.
 
+## Who updates the guard in a repo
+A repo with the deny rules refuses an agent session that edits the guard files. So an update is one of two: Pedro says yes to it in that session, or he runs `python3 <toolkit>/guard/install.py <repo>` on the laptop, on a branch. Then commit, pull request, label `guard-change`. An agent does not work around a refusal. `drift/` names the repos that are behind.
+
 ## Times
 - `verify.sh` has 60 seconds on a machine. Tests that need more are stopped, with a note; CI runs them in full.
 - `gate` writes a notice `gate-seconds`: `gh api repos/<repo>/check-runs/<id>/annotations`.
+- Over 10 minutes the job passes with a warning `gate-time` that names the slowest step and the `board.py add` command. Over 20 minutes it fails. CI cannot push to `main`, so the next session writes the prune item: it sees the warning on its pull request, and `drift/` lists it at each "what is next".
+- `gate` and `design/design-baselines.yml` run on `ubuntu-26.04`. Move both together.
 
 ## What the check `guard` proves, and what it does not
 - It proves that a change to the rules is visible: red until someone sets the label on that commit.
@@ -32,6 +37,7 @@ The same rules in every repo, in three layers. GitHub is the only layer that an 
   It depends on whether a cloud session can approve a deployment: nobody has tested that.
 
 ## Limits
+- `guard` also starts on `edited`, so a changed base branch of a pull request is read again.
 - Hooks and deny rules load only in a session with this one repo. A deny rule does not stop a script that writes a file. The force push rule also stops `--force-with-lease` on the agent's own branch.
 - `verify.sh` compares the files with `.agent/guard.lock`, and one pull request can change both. The proof against the toolkit is `install.py --check`: the input of `drift.py` (step P7).
 - `gitleaks:allow` in a line has no effect; a false alarm goes in `.gitleaksignore`, which is guarded. gitleaks reads commits, not open files.

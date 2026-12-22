@@ -337,6 +337,51 @@ class Hooks(Repo):
         self.assertNotIn("state before", fresh["hookSpecificOutput"]["additionalContext"])
 
 
+class GateTime(Repo):
+    """The job `gate`: a warning over 10 minutes, a failure over 20."""
+
+    def time(self, seconds):
+        got = subprocess.run([sys.executable, "scripts/guard/guard.py", "time", "--seconds", str(seconds)],
+                             cwd=self.repo, capture_output=True, text=True, encoding="utf-8")
+        return got.returncode, got.stdout
+
+    def keep(self, total, steps):
+        folder = self.repo / ".git" / "guard"
+        folder.mkdir(exist_ok=True)
+        (folder / "seconds.json").write_text(json.dumps({"total": total, "steps": steps}))
+
+    def test_under_ten_minutes_says_nothing(self):
+        self.assertEqual(self.time(600), (0, ""))
+
+    def test_over_ten_minutes_warns_and_names_the_slowest_step(self):
+        self.keep(600, {"docs": 1, "gate: smoke:app": 540})
+        code, out = self.time(700)
+        self.assertEqual(code, 0)
+        self.assertIn("::warning title=gate-time::gate took 11 min", out)
+        self.assertIn("Slowest step: gate: smoke:app (540 s)", out)
+        self.assertIn("board.py add", out)
+
+    def test_over_twenty_minutes_fails(self):
+        self.keep(100, {"gate": 90})
+        code, out = self.time(1300)
+        self.assertEqual(code, 1)
+        self.assertIn("::error title=gate-time::", out)
+        self.assertIn("Slowest step: install (1200 s)", out)
+
+    def test_ci_verify_keeps_the_parts_of_the_row_gate(self):
+        self.put("src/app.txt", "fine again\n")
+        self.put("docs/CHANGELOG.md", "# C\n\n## new\n")
+        self.sh("verify.sh", "--ci", "--base", "HEAD")
+        data = json.loads((self.repo / ".git/guard/seconds.json").read_text())
+        self.assertIn("gate: unit", data["steps"])
+        self.assertNotIn("gate", data["steps"])
+
+    def test_the_job_calls_it_and_a_changed_base_starts_guard(self):
+        flows = HERE / "files/.github/workflows"
+        self.assertIn('guard/run.sh time --seconds "$secs"', (flows / "gate.yml").read_text(encoding="utf-8"))
+        self.assertIn("synchronize, edited,", (flows / "guard.yml").read_text(encoding="utf-8"))
+
+
 class Install(Repo):
     def check(self):
         got = subprocess.run([sys.executable, str(HERE / "install.py"), str(self.repo), "--check"],

@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   gate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04 # the same as design-baselines.yml, which makes the pictures
     timeout-minutes: 45
     steps:
       - name: Start the clock
@@ -65,6 +65,8 @@ jobs:
           START: ${{ steps.clock.outputs.start }}
           CODE: ${{ steps.kind.outputs.code }}
         run: |
-          line="seconds=$(( $(date +%s) - START )) code=${CODE:-unknown}"
+          secs=$(( $(date +%s) - START ))
+          line="seconds=$secs code=${CODE:-unknown}"
           echo "::notice title=gate-seconds::$line"
           echo "gate: $line" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f scripts/guard/run.sh ]; then sh scripts/guard/run.sh time --seconds "$secs"; fi

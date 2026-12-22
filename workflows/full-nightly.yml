@@ -42,7 +42,13 @@ jobs:
       parts: ${{ steps.plan.outputs.parts }}
       has_parts: ${{ steps.plan.outputs.has_parts }}
       has_unit: ${{ steps.plan.outputs.has_unit }}
+      started: ${{ steps.clock.outputs.started }}
+      budget: ${{ steps.plan.outputs.budget }}
     steps:
+      - name: Start the clock
+        id: clock
+        run: echo "started=$(date +%s)" >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
@@ -65,8 +71,10 @@ jobs:
           INPUT_PART: ${{ github.event_name == 'workflow_dispatch' && inputs.part || '' }}
         run: |
           python3 - <<'PY'
-          import json, os, subprocess
+          import json, os, pathlib, subprocess, tomllib
 
+          profile = pathlib.Path(".agent/profile.toml")
+          budget = tomllib.loads(profile.read_text()).get("budget", {}).get("full_minutes", 0) if profile.is_file() else 0
           cmd = ["python3", ".toolkit/gate/gate.py", "plan", "--full", "--config", os.environ["GATE_CONFIG"]]
           part = os.environ.get("INPUT_PART", "").strip()
           if part:
@@ -80,6 +88,7 @@ jobs:
               fh.write(f"parts={json.dumps(parts)}\n")
               fh.write(f"has_parts={'true' if parts else 'false'}\n")
               fh.write(f"has_unit={'true' if has_unit else 'false'}\n")
+              fh.write(f"budget={budget}\n")
           PY
 
   unit:
@@ -257,6 +266,8 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           SHA: ${{ github.sha }}
           REF_NAME: ${{ github.ref_name }}
+          STARTED: ${{ needs.plan.outputs.started }}
+          BUDGET: ${{ needs.plan.outputs.budget }}
         run: |
           python3 - <<'PY'
           import glob, json, os, time
@@ -285,6 +296,9 @@ jobs:
           }
           any_job_failed = any(v in ("failure", "cancelled") for v in job_results.values())
           failed = any_job_failed or bool(failed_steps)
+          started, budget = int(os.environ["STARTED"] or 0), int(os.environ["BUDGET"] or 0)   # budget.full_minutes
+          minutes = round((time.time() - started) / 60) if started else 0
+          over = budget > 0 and minutes > budget
 
           date = time.strftime("%Y-%m-%d", time.gmtime())
           lines = [
@@ -302,6 +316,13 @@ jobs:
                   lines.append(f"| `{name}` | {info.get('result', '?')} | {info.get('seconds', '?')} |")
               lines.append("")
 
+          if over:
+              slowest = max(merged, key=lambda n: merged[n].get("seconds", 0), default="unknown")
+              lines += [f"**Over budget:** {minutes} min, `budget.full_minutes` is {budget}. Slowest step: `{slowest}`.",
+                        "The next session writes the prune item: "
+                        f'`python3 .agent/board.py add "Prune the full run: {slowest}" --size S '
+                        f'--done-when "full run under {budget} minutes"`', ""]
+
           summary_md = "\n".join(lines)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:
               fh.write(summary_md + "\n")
@@ -314,7 +335,10 @@ jobs:
               "Quarantine rule (`toolkit/workflows/quarantine.md`): a check goes into `[quarantine]` "
               "in `.agent/gate.toml` only with a dated line and two failing runs.\n"
           )
-          comment_body = f"- **{date}** (`{os.environ['SHA'][:7]}`): failed {failed_names} — {os.environ['RUN_URL']}\n"
+          what = f"failed {failed_names}" if failed else ""
+          if over:
+              what = "; ".join(filter(None, [what, f"took {minutes} min, over the budget of {budget}"]))
+          comment_body = f"- **{date}** (`{os.environ['SHA'][:7]}`): {what} — {os.environ['RUN_URL']}\n"
 
           with open(".gate/issue-body.md", "w") as fh:
               fh.write(issue_body)
@@ -322,7 +346,7 @@ jobs:
               fh.write(comment_body)
 
           with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
-              fh.write(f"failed={'true' if failed else 'false'}\n")
+              fh.write(f"failed={'true' if failed or over else 'false'}\n")
           PY
 
       - name: Upload merged ledger

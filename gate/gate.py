@@ -174,6 +174,8 @@ def make_plan(cfg: dict, changed: list, full: bool = False, only_part: str | Non
         plan["build"] = smoke.get("build")
     if not (plan["parts"] or plan["unit"] or plan["typecheck"]):
         plan["kind"] = "nothing"
+        if not full:       # listed only in gate.shared: it changes each fingerprint but starts no step
+            plan["shared_only"] = [f for f in code if matches(f, g["shared"])]
     return plan
 
 
@@ -300,6 +302,9 @@ def main(argv=None) -> int:
     if a.command == "plan":
         print(json.dumps(plan, indent=2))
         return 0
+    if plan.get("shared_only"):
+        print(f"gate: note: only in gate.shared, so NOTHING ran: {', '.join(plan['shared_only'])}. "
+              "Add it to gate.source, smoke.map or smoke.default_for.", file=sys.stderr)
     if plan["kind"] == "nothing":
         print(json.dumps({"kind": "nothing", "passed": True, "seconds": 0, "steps": []}, indent=2))
         return 0

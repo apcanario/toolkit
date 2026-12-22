@@ -6,7 +6,7 @@ name: guard
 
 on:
   pull_request_target: # zizmor: ignore[dangerous-triggers] no checkout, no code of the pull request
-    types: [opened, reopened, synchronize, labeled, unlabeled]
+    types: [opened, reopened, synchronize, edited, labeled, unlabeled] # edited: a changed base branch
 
 permissions: {}
 
