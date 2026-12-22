@@ -236,7 +236,7 @@ class Showcase(unittest.TestCase):
         css = ':root{--bg:#fff;--fg:#000;--accent:#900;--card:#eee;--line:#ddd;--faint:#eee;--r:6px;--sans:"A B",serif}'
         body, own = showcase.render(extract.build_document(css), "Demo")
         self.assertIn("sx-sample", body)
-        self.assertIn("own bg, fg, accent and bg", body)
+        self.assertIn("own bg, fg and accent, and its font", body)
         self.assertIn("--sx-r:6px", own)
         self.assertIn(">surface</span>", body)
         self.assertIn(">line</span>", body)

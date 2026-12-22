@@ -267,11 +267,11 @@ def _sample(ts: list[Theme], base: Theme, accent: str | None) -> str:
     if not (fonts_of(base) and all(t.ground and t.text and ratio(t.ground, t.text) >= 4.5 and _button(t, accent)
                                    for t in ts)):
         return ""
-    on = _button(base, accent)[1]
+    used = list(dict.fromkeys((base.ground_name, base.text_name, accent, _button(base, accent)[1])))
+    said = ", ".join(map(esc, used[:-1])) + " and " + esc(used[-1])
     return ('<div class="sx-sample"><p class="sx-sample-head">A heading</p><p>A line of text on the ground.</p>'
             '<p class="sx-controls"><span class="sx-button">A button</span><span class="sx-tag">A chip</span></p></div>'
-            f'<p class="sx-note">The sample uses the file\'s own {esc(base.ground_name)}, {esc(base.text_name)}, '
-            f"{esc(accent)} and {esc(on)}, and its font.</p>")
+            f'<p class="sx-note">The sample uses the file\'s own {said}, and its font.</p>')
 
 
 def _type(base: Theme, loaded: set) -> str:
