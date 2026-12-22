@@ -247,8 +247,11 @@ def run(repo: str, cfg: dict, plan: dict, fresh: bool) -> dict:
         steps.append((p, smoke["command"], part_globs(cfg, p), env, smoke["timeout_minutes"] * 60))
     report = {"kind": plan["kind"], "steps": []}
     results, built = [], False
+    # an unlisted file is in no glob, so each step gets its hash here; else the ledger would call the step green
+    loose = plan["unlisted"]
+    extra = "\0" + fingerprint(repo, files, loose, "\0".join(loose)) if loose else ""
     for name, cmd, globs, env, timeout in steps:
-        fp = fingerprint(repo, files, globs, cmd + "\0" + json.dumps(env, sort_keys=True))
+        fp = fingerprint(repo, files, globs, cmd + "\0" + json.dumps(env, sort_keys=True) + extra)
         old = ledger.get(name)
         if old and old.get("fingerprint") == fp and old.get("result") == "pass":
             report["steps"].append({"name": name, "result": "skipped (green in ledger)", "seconds": 0})

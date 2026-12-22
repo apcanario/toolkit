@@ -290,6 +290,17 @@ class RunTest(unittest.TestCase):
         self.assertIn(("SMOKE", "logo"), self.calls)
         self.assertEqual(self.calls[0][0], "TYPECHECK")
 
+    def test_a_change_to_an_unlisted_file_reruns_the_steps(self):
+        self.repo.write("android/build.gradle", "one")
+        self.go()
+        self.calls.clear()
+        self.go()
+        self.assertEqual(self.calls, [])
+        self.repo.write("android/build.gradle", "two")
+        self.go()
+        self.assertIn(("SMOKE", "core"), self.calls)
+        self.assertEqual(self.calls[0][0], "TYPECHECK")
+
     def test_every_test_step_runs_at_the_small_tier(self):
         self.repo.change("src/logo.ts")
         self.go()
