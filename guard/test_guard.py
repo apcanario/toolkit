@@ -1,0 +1,417 @@
+"""Tests for guard/: one planted case for each failure. Real git, sh, gitleaks, zizmor, actionlint; a fake `gh`."""
+import importlib.util
+import json
+import os
+import pathlib
+import random
+import re
+import shutil
+import string
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+from unittest import mock
+
+HERE = pathlib.Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location("install", HERE / "install.py")
+install = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(install)
+guard = install.guard
+
+ITEM = """---
+id: 01-first
+type: code
+size: S
+state: ready
+blocked_by: []
+touches:
+needs_pedro:
+place: C-cloud
+model: sonnet
+done_when: the check passes
+claim:
+---
+
+# The first item
+"""
+GATE = """[gate]
+docs = ["**/*.md", "docs/**"]
+force = ["src/**"]
+[unit]
+full = "%s check.py"
+""" % pathlib.Path(sys.executable).as_posix()
+# Fails when src/app.txt says "broken".
+CHECK = "import sys; sys.exit('broken' in open('src/app.txt').read())\n"
+
+
+def need(tool):
+    return unittest.skipUnless(shutil.which(tool) or os.environ.get("CI"), f"{tool} is not installed here")
+
+
+def job_script(name):
+    """The `run: |` block of the only step of guard.yml."""
+    text = (HERE / "files/.github/workflows" / name).read_text(encoding="utf-8")
+    return "\n".join(l[10:] for l in text.split("        run: |\n", 1)[1].splitlines()) + "\n"
+
+
+class Repo(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.top = pathlib.Path(tmp.name)
+        self.repo = self.top / "demo"
+        self.git("init", "-q", "-b", "main", str(self.repo), cwd=self.top)
+        self.git("config", "user.email", "test@example.com")
+        self.git("config", "user.name", "Test")
+        self.put("src/app.txt", "fine\n")
+        self.put("check.py", CHECK)
+        self.put(".gitignore", ".gate/\n__pycache__/\n")
+        self.put(".agent/gate.toml", GATE)
+        self.put(".agent/profile.toml", '[paths]\nchangelog = "docs/CHANGELOG.md"\nnext = "docs/NEXT.md"\n')
+        self.put("docs/CHANGELOG.md", "# Changelog\n\n## 2026-01-02 The newest entry\n\n## 2026-01-01 Older\n")
+        self.put("docs/NEXT.md", "# Next\n\nNEXT: do the first item\n")
+        self.put("backlog/01-first.md", ITEM)
+        with mock.patch("builtins.print"):
+            install.install(self.repo)
+        self.commit("base")
+        self.base = self.git("rev-parse", "HEAD")
+        self.git("checkout", "-q", "-b", "work")
+
+    def git(self, *args, cwd=None):
+        return subprocess.run(["git", *args], cwd=cwd or self.repo, check=True, capture_output=True,
+                              text=True).stdout.strip()
+
+    def put(self, name, text):
+        path = self.repo / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+    def commit(self, message):
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", message)
+
+    def sh(self, script, *args, stdin="", env=None):
+        got = subprocess.run(["sh", f"scripts/guard/{script}", *args], cwd=self.repo, input=stdin,
+                             capture_output=True, text=True, encoding="utf-8", env={**os.environ, **(env or {})})
+        return got.returncode, got.stdout + got.stderr
+
+    def records(self):
+        self.put("docs/CHANGELOG.md", "# Changelog\n\n## 2026-01-03 Now\n")
+        self.put("docs/NEXT.md", "NEXT: the second item\n")
+
+
+class Verify(Repo):
+    def test_source_without_docs_fails(self):
+        self.put("src/app.txt", "new\n")
+        code, out = self.sh("docs-check.sh")
+        self.assertEqual(code, 1, out)
+        self.assertIn("docs/CHANGELOG.md and docs/NEXT.md did not", out)
+        self.records()
+        self.assertEqual(self.sh("docs-check.sh")[0], 0)
+
+    def test_one_missing_record_fails(self):
+        self.put("src/app.txt", "new\n")
+        self.put("docs/CHANGELOG.md", "x\n")
+        code, out = self.sh("docs-check.sh")
+        self.assertEqual(code, 1)
+        self.assertIn("but docs/NEXT.md did not", out)
+
+    def test_paths_come_from_the_profile(self):
+        self.put(".agent/profile.toml", '[paths]\nchangelog = "LOG.md"\nnext = "docs/NEXT.md"\nsource = ["src/"]\n')
+        self.commit("profile")
+        self.put("other.txt", "not source here\n")
+        self.assertEqual(self.sh("docs-check.sh")[0], 0)
+        self.put("src/app.txt", "new\n")
+        self.assertIn("LOG.md", self.sh("docs-check.sh")[1])
+
+    def test_docs_only_is_fast_and_runs_no_tests(self):
+        self.put("check.py", "import sys; sys.exit(1)\n")     # would fail if it ran
+        self.commit("a check that fails")
+        self.git("branch", "-f", "main")
+        self.put("docs/NEXT.md", "NEXT: only words\n")
+        self.commit("docs")
+        code, out = self.sh("run.sh", "kind", "--base", "main")
+        self.assertEqual(out.split(), ["code=false", "workflows=false"])
+        t0 = time.time()
+        code, out = self.sh("verify.sh", "--base", "main")
+        self.assertEqual(code, 0, out)
+        self.assertLess(time.time() - t0, 10)
+
+    def test_failing_test_fails(self):
+        self.put("src/app.txt", "broken\n")
+        self.records()
+        self.assertIn("code=true", self.sh("run.sh", "kind")[1])
+        code, out = self.sh("verify.sh")
+        self.assertEqual(code, 1)
+        self.assertIn("FAIL gate", out)
+
+    def test_broken_board_fails(self):
+        self.put("backlog/01-first.md", ITEM.replace("size: S", "size: L"))
+        self.assertIn("FAIL board", self.sh("verify.sh")[1])
+
+    def test_changed_guard_file_fails(self):
+        self.put("scripts/guard/verify.sh", "exit 0\n")
+        code, out = self.sh("run.sh", "verify")
+        self.assertEqual(code, 1)
+        self.assertIn("scripts/guard/verify.sh is not the toolkit's version", out)
+
+    def test_second_job_called_gate_fails(self):
+        flow = "on: push\njobs:\n  gate:\n    runs-on: ubuntu-latest\n    steps: []\n"
+        self.put(".github/workflows/other.yml", flow)
+        self.assertIn("a job is also called 'gate'", self.sh("verify.sh")[1])
+        self.assertEqual(guard.job_names(flow.replace("  gate:\n", "  gate:\n    name: signing\n")), ["signing"])
+
+    def test_slow_gate_is_left_to_ci(self):
+        self.put("src/app.txt", "new\n")
+        self.records()
+        self.put("check.py", "import time; time.sleep(60)\n")
+        cwd = os.getcwd()
+        self.addCleanup(os.chdir, cwd)
+        os.chdir(self.repo)
+        t0 = time.time()
+        with mock.patch.object(guard, "LIMIT", 1):            # the gate then gets its minimum of 5 seconds
+            fails, notes, _ = guard.verify(self.base, ci=False)
+        self.assertLess(time.time() - t0, 30)
+        self.assertEqual(fails, [])
+        self.assertIn("CI runs it in full", " ".join(notes))
+
+    def test_missing_tool_fails_in_ci_only(self):
+        with mock.patch.object(guard.shutil, "which", return_value=None):
+            cwd = os.getcwd()
+            self.addCleanup(os.chdir, cwd)
+            os.chdir(self.repo)
+            self.assertEqual(guard.verify(self.base, ci=False)[0], [])
+            self.assertIn("gitleaks is not installed", " ".join(guard.verify(self.base, ci=True)[0]))
+
+    @need("gitleaks")
+    def test_secret_fails_even_when_a_later_commit_removes_it(self):
+        random.seed(7)
+        token = "ghp" + "_" + "".join(random.choices(string.ascii_letters + string.digits, k=36))
+        self.put("docs/note.md", f"token = '{token}'\n")
+        self.commit("oops")
+        self.put("docs/note.md", "nothing\n")
+        self.commit("removed")
+        code, out = self.sh("verify.sh")
+        self.assertEqual(code, 1, out)
+        self.assertIn("FAIL secrets", out)
+        self.assertNotIn(token, out)
+
+    @need("zizmor")
+    def test_action_pinned_by_tag_fails(self):
+        flow = ("on: push\npermissions: {}\njobs:\n  x:\n    runs-on: ubuntu-latest\n    steps:\n"
+                "      - uses: actions/setup-node@%s\n")
+        self.put(".github/workflows/x.yml", flow % "v4")
+        code, out = self.sh("verify.sh")
+        self.assertEqual(code, 1)
+        self.assertIn("unpinned-uses", out)
+        self.put(".github/workflows/x.yml", flow % "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0")
+        self.assertNotIn("FAIL zizmor", self.sh("verify.sh")[1])
+
+    @need("zizmor")
+    def test_templates_are_clean(self):
+        got = subprocess.run(["zizmor", "--offline", "--min-severity=medium", str(HERE / "files/.github/workflows")],
+                             capture_output=True, text=True)
+        self.assertEqual(got.returncode, 0, got.stdout)
+
+    @need("actionlint")
+    def test_actionlint(self):
+        flows = sorted(str(p) for p in (HERE / "files/.github/workflows").glob("*.yml"))
+        got = subprocess.run(["actionlint", "-shellcheck=", "-pyflakes=", *flows], capture_output=True, text=True)
+        self.assertEqual(got.returncode, 0, got.stdout)
+        self.put(".github/workflows/x.yml", "on: push\njobs:\n  x:\n    runs-on: ubuntu-latest\n    stepz: []\n")
+        self.assertIn("FAIL actionlint", self.sh("verify.sh")[1])
+
+    def test_every_action_in_the_templates_has_a_commit(self):
+        for path in (HERE / "files/.github/workflows").glob("*.yml"):
+            for use in re.findall(r"uses: (.+)", path.read_text(encoding="utf-8")):
+                self.assertRegex(use, r"^[\w./-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+$")
+
+
+class Hooks(Repo):
+    def stop(self, active):
+        code, out = self.sh("run.sh", "stop", stdin=json.dumps({"session_id": "s1", "stop_hook_active": active}))
+        self.assertEqual(code, 0, out)
+        return json.loads(out) if out.strip() else {}
+
+    def test_stop_lets_go_after_three_tries(self):
+        self.put("src/app.txt", "broken\n")
+        first, second, third = self.stop(False), self.stop(True), self.stop(True)
+        self.assertEqual((first["decision"], second["decision"]), ("block", "block"))
+        self.assertIn("try 2 of 3", second["reason"])
+        self.assertNotIn("decision", third)
+        self.assertIn("NOT verified", third["systemMessage"])
+        self.assertEqual(self.stop(False), {})                 # same files: it does not start again
+        self.put("src/app.txt", "broken again\n")
+        self.assertEqual(self.stop(False)["decision"], "block")
+
+    def test_stop_is_silent_when_there_is_nothing_or_all_is_good(self):
+        self.assertEqual(self.stop(False), {})
+        self.put("src/app.txt", "new\n")
+        self.records()
+        self.assertEqual(self.stop(False), {})
+
+    def test_you_are_here(self):
+        self.put("backlog/02-second.md", ITEM.replace("01-first", "02-second").replace("first item", "second item")
+                 .replace("state: ready", "state: doing").replace("claim:", "claim: s1 2999-01-01T00:00:00Z"))
+        self.put("portfolio/case.toml", 'status = "building"\n')
+        code, out = self.sh("run.sh", "here", stdin='{"source": "startup"}')
+        got = json.loads(out)
+        block = got["systemMessage"]
+        self.assertLessEqual(len(block.splitlines()), 12)
+        for text in ("YOU ARE HERE: demo · phase building", "Doing: 02-second: The second item",
+                     "Last change: 2026-01-02 The newest entry", "NEXT ACTION:", "01-first"):
+            self.assertIn(text, block)
+        self.assertIn("NEXT: do the first item", got["hookSpecificOutput"]["additionalContext"])
+
+    def test_you_are_here_without_a_board_and_with_a_long_hand_off(self):
+        shutil.rmtree(self.repo / "backlog")
+        self.put("docs/CHANGELOG.md", "# C\n\n| Date | Row |\n|---|---|\n| 2 Jan | D5 |\n| 1 Jan | D4 |\n")
+        self.put("docs/NEXT.md", "D5: DONE\nNEXT: look 6\n" + "x" * 20000)
+        got = json.loads(self.sh("run.sh", "here", stdin="{}")[1])
+        self.assertIn("NEXT ACTION: look 6", got["systemMessage"])
+        self.assertIn("Last change: 2 Jan | D5", got["systemMessage"])
+        self.assertLess(len(got["hookSpecificOutput"]["additionalContext"]), 10000)
+
+    def test_precompact_keeps_the_state(self):
+        self.put("src/app.txt", "half done\n")
+        code, out = self.sh("run.sh", "precompact", stdin='{"trigger": "auto"}')
+        self.assertEqual(code, 0, out)
+        self.assertIn("src/app.txt", out)
+        after = json.loads(self.sh("run.sh", "here", stdin='{"source": "compact"}')[1])
+        self.assertIn("state before the last compaction", after["hookSpecificOutput"]["additionalContext"])
+        fresh = json.loads(self.sh("run.sh", "here", stdin='{"source": "startup"}')[1])
+        self.assertNotIn("state before", fresh["hookSpecificOutput"]["additionalContext"])
+
+
+class Install(Repo):
+    def check(self):
+        got = subprocess.run([sys.executable, str(HERE / "install.py"), str(self.repo), "--check"],
+                             capture_output=True, text=True, encoding="utf-8")
+        return got.returncode, got.stdout
+
+    def test_twice_is_the_same_and_check_finds_a_change(self):
+        with mock.patch("builtins.print"):
+            install.install(self.repo)
+        self.assertEqual(self.git("status", "--porcelain"), "")
+        self.assertEqual(self.check()[0], 0)
+        (self.repo / ".agent/board.py").unlink()
+        self.put(".github/workflows/gate.yml", "on: push\n")
+        code, out = self.check()
+        self.assertEqual(code, 1)
+        self.assertIn("MISSING  .agent/board.py", out)
+        self.assertIn("CHANGED  .github/workflows/gate.yml", out)
+
+    def test_moved_pins_and_windows_line_ends_are_not_a_change(self):
+        path = self.repo / ".github/workflows/gate.yml"
+        text = re.sub(r"@[0-9a-f]{40} # v7\.0\.1", "@" + "a" * 40 + " # v7.0.2", path.read_text(encoding="utf-8"))
+        path.write_bytes(text.replace("\n", "\r\n").encode())
+        self.assertEqual(self.check()[0], 0)
+        self.assertNotIn("FAIL files", self.sh("verify.sh")[1])
+
+    def test_settings_keep_what_the_repo_has(self):
+        old = {"permissions": {"allow": ["Bash(ls)"], "deny": ["Bash(rm *)"]}, "hooks": {
+            "SessionStart": [{"hooks": [{"type": "command", "command": "sh .claude/hooks/print-next.sh"}]}],
+            "Stop": [{"hooks": [{"type": "command", "command": "sh own.sh"}]}]}}
+        want = json.loads((HERE / "settings.json").read_text(encoding="utf-8"))
+        got = install.merge_settings(old, want)
+        self.assertEqual(got["permissions"]["allow"], ["Bash(ls)"])
+        self.assertIn("Bash(rm *)", got["permissions"]["deny"])
+        self.assertNotIn("print-next", json.dumps(got))
+        self.assertIn("sh own.sh", json.dumps(got["hooks"]["Stop"]))
+        self.assertEqual(install.missing_settings(got, want), [])
+        del got["hooks"]["Stop"]
+        self.assertEqual(install.missing_settings(got, want), ["hook Stop"])
+
+
+@unittest.skipIf(os.name == "nt", "the fake gh is a sh script")
+class FakeGh(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.top = pathlib.Path(tmp.name)
+        self.log = self.top / "log"
+        self.log.write_text("")
+
+    def gh(self, body):
+        path = self.top / "gh"
+        path.write_text(f'#!/bin/sh\necho "$*" >> "{self.log}"\n{body}\n')
+        path.chmod(0o755)
+        return {**os.environ, "PATH": f"{self.top}{os.pathsep}{os.environ['PATH']}", "RUNNER_TEMP": str(self.top)}
+
+
+class GuardJob(FakeGh):
+    def job(self, files, labelled="false", count=None):
+        lines = "\n".join(json.dumps(f) for f in files)
+        env = self.gh(f"cat <<'EOF'\n{lines}\nEOF")
+        env.update(REPO="o/r", PR="1", COUNT=str(count or len(files)), LABELLED=labelled)
+        return subprocess.run(["bash", "-c", job_script("guard.yml")], env=env, capture_output=True, text=True)
+
+    def test_workflow_edit_needs_the_label(self):
+        for name in (".github/workflows/gate.yml", ".claude/settings.json", "scripts/guard/verify.sh", ".agent/gate.toml"):
+            files = [["src/a.js"], [name]]
+            got = self.job(files)
+            self.assertEqual(got.returncode, 1, name)
+            self.assertIn("add the label guard-change", got.stdout)
+            self.assertEqual(self.job(files, "true").returncode, 0, name)
+
+    def test_other_files_pass(self):
+        got = self.job([["src/a.js"], ["docs/.github/x.md"], ["docs/scripts/guard/x.md"]])
+        self.assertEqual(got.returncode, 0, got.stdout + got.stderr)
+
+    def test_a_guarded_file_moved_away_needs_the_label(self):
+        self.assertEqual(self.job([["old/verify.sh", "scripts/guard/verify.sh"]]).returncode, 1)
+
+    def test_a_short_list_fails(self):
+        self.assertEqual(self.job([["src/a.js"]], "true", count=3001).returncode, 1)
+
+
+class Ruleset(FakeGh):
+    def run_script(self, *args, private="false", gate="  gate:", rulesets=""):
+        env = self.gh(f'''case "$*" in
+*"-X P"*) cat > "{self.top}/sent" ;;
+*contents/.github/workflows/gate.yml*) echo "{gate}" ;;
+*contents/.github/workflows/guard.yml*) echo "  guard:" ;;
+*rulesets*) echo "{rulesets}" ;;
+*".private"*) echo {private} ;;
+esac''')
+        got = subprocess.run(["sh", str(HERE / "ruleset.sh"), *args], env=env, capture_output=True, text=True)
+        return got.returncode, got.stdout
+
+    def writes(self):
+        return [l for l in self.log.read_text().splitlines() if "-X P" in l or " -f " in l]
+
+    def test_dry_run_writes_nothing(self):
+        code, out = self.run_script("ram")
+        self.assertEqual(code, 0, out)
+        self.assertIn("ram: DRY RUN. Would create", out)
+        self.assertEqual(self.writes(), [])
+
+    def test_apply_creates_then_updates(self):
+        self.assertIn("ram: DONE", self.run_script("--apply", "ram")[1])
+        self.assertIn("-X POST repos/apcanario/ram/rulesets", self.writes()[0])
+        self.log.write_text("")
+        self.assertIn("ram: DONE", self.run_script("--apply", "ram", rulesets="42")[1])
+        self.assertIn("-X PUT repos/apcanario/ram/rulesets/42", self.writes()[0])
+
+    def test_refuses_without_the_gate_job_and_a_private_repo(self):
+        code, out = self.run_script("--apply", "ram", gate="  build:")
+        self.assertEqual(code, 1)
+        self.assertIn("REFUSED. No job 'gate' on main yet", out)
+        code, out = self.run_script("--apply", "vault", private="true")
+        self.assertEqual(code, 1)
+        self.assertIn("REFUSED. It is private", out)
+        self.assertEqual(self.writes(), [])
+
+    def test_the_rules_are_valid_json(self):
+        body = (HERE / "ruleset.sh").read_text(encoding="utf-8").split("rules() {", 1)[1].split("\n}\n", 1)[0]
+        got = subprocess.run(["sh", "-c", f'NAME=n; APP=15368; rules() {{{body}\n}}; rules'], capture_output=True, text=True)
+        rules = json.loads(got.stdout)
+        self.assertEqual(rules["bypass_actors"], [])
+        checks = rules["rules"][3]["parameters"]["required_status_checks"]
+        self.assertEqual([(c["context"], c["integration_id"]) for c in checks], [("gate", 15368), ("guard", 15368)])
+
+
+if __name__ == "__main__":
+    unittest.main()
