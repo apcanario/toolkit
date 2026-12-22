@@ -24,17 +24,17 @@ This repository is **public**. No private data, no content from the private vaul
 | `drift/` | One page: how far each repo is from the standard, and its gate and full-run times | Step P7 |
 | `template/` | A new product complete from the first commit, and `copier update` for later changes of the standard | Step P2 |
 
-## How to consume (pinned tag)
+## How to consume (pinned commit)
 
-Always pin a release tag so consuming repos stay reproducible.
+Always pin a full commit id so consuming repos stay reproducible. `git ls-remote https://github.com/apcanario/toolkit main` gives the newest one. Tags stop at `v0.5.0`.
 
 - **Node tools** (`devDependencies` in `package.json`):
   ```json
-  "toolkit": "github:apcanario/toolkit#v0.22.0"
+  "toolkit": "github:apcanario/toolkit#<commit>"
   ```
 - **Python tools**:
   ```bash
-  pip install git+https://github.com/apcanario/toolkit@v0.22.0
+  pip install git+https://github.com/apcanario/toolkit@<commit>
   ```
 
 ## Licence

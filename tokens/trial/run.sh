@@ -4,7 +4,6 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 css=$(realpath "$1"); mkdir -p "$2"; work=$(realpath "$2")
 [ -d "$here/node_modules" ] || (cd "$here" && npm ci)
-[ -d "$here/../../node_modules/style-dictionary" ] || (cd "$here/../.." && npm ci)
 cp "$css" "$work/original.css"
 python3 "$here/../extract.py" "$work/original.css" --out "$work/design" --force
 python3 "$here/../extract.py" --check "$work/design/tokens.json"

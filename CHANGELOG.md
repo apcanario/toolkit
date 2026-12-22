@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-22 — v0.23.0 (Step G4, the check for committed token CSS)
+- `tokens/check.mjs`: one file, Node alone, that a repo copies into `npm test`. It fails when the committed CSS is not what the token file gives, and when `$value` and its css spelling do not say the same colour, dimension, duration, font list, number, shadow or string. `--write` builds the CSS.
+- `tokens/build.mjs` prints with the same code and no longer needs Style Dictionary (the peer dependency is gone). The output of 16 real token files is byte for byte the same. A set with no token prints nothing (it printed `undefined`).
+- `tokens/capture.mjs`: computed styles, canvas pixels and pictures of a built app in the states that a small file of the app lists, and `--diff`, with `--mut` as the control.
+- `tokens/README.md`: "Adopt step 2". `README.md`: pin by commit (there is no tag `v0.22.0`).
+
 ## 2026-12-22 — v0.22.0 (Step P2, the project template)
 - `copier.yml`, `template/`: a new product from one command: installable first page on the component kit, profile, router text, board with the first four items, docs, the guard and gate through `guard/install.py`, deploy workflow with the filter, look start file, media file, marketing form, case folder, and for Android `npx cap add android` with empty listing files.
 - `copier update` brings a change of the template into a product and keeps the product's own text. `adopt=true` lets an old repo take it without touching the app. Tried on a scratch copy of rdr: the built app is byte for byte the same.
