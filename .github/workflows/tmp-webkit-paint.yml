@@ -1,0 +1,15 @@
+# TEMPORARY: which effect makes the first paint slow in WebKit. The next commit removes it.
+name: tmp webkit paint
+on:
+  push:
+    branches: [restructure/S3]
+permissions:
+  contents: read
+jobs:
+  paint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci && npx playwright install --with-deps webkit
+      - run: node tmp-paint.mjs

@@ -50,9 +50,10 @@ test(`a swap of the 12 parts at CPU 6x is under ${LIMIT} ms in ${RUNS} of ${RUNS
 test('the swap changes three sheets together', async ({ page }) => {
   await page.goto(`${FILE}?theme=esc`);
   const look = () => page.locator('#grid').evaluate(host => [host.shadowRoot!.adoptedStyleSheets.length, getComputedStyle(host.shadowRoot!.querySelector('[data-el="button"]')!).borderRadius]);
-  expect(await look()).toEqual([3, '99px']);
+  // the fourth sheet is the cut: it is there until the first frame of the new look is on the screen
+  await expect.poll(look).toEqual([3, '99px']);
   await theme(page, 'ram').click();
-  expect(await look()).toEqual([3, '0px']);
+  await expect.poll(look).toEqual([3, '0px']);
 });
 
 test('value, a pressed button and the focus stay, on the same nodes', async ({ page }) => {

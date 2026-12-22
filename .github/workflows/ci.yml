@@ -4,9 +4,13 @@ on:
   push:
   pull_request:
 
-# Three jobs at the same time, each under 5 minutes. `check` is the one name that a ruleset asks for: it is green when the three are.
+# The jobs run at the same time, each about 5 minutes or less. `check` is the one name to ask for: it is green when all of them are.
 jobs:
   units:
+    strategy:
+      fail-fast: false
+      matrix:
+        folders: [gate narrative media tokens lean workflows board guard, ui design drift release template]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -41,11 +45,12 @@ jobs:
 
       - name: Run folder unit tests
         env:
+          FOLDERS: ${{ matrix.folders }}
           GH_TOKEN: ${{ github.token }} # zizmor reads the tags of the actions
         run: |
           set -euo pipefail
           pip install copier==9.19.1
-          for dir in gate narrative media tokens lean workflows board guard ui design drift release template; do
+          for dir in $FOLDERS; do
             ran=0
             if find "$dir" -maxdepth 4 -type f -name '*_test.py' | grep -q .; then
               python3 -m unittest discover -s "$dir" -p '*_test.py'
@@ -154,7 +159,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: All three jobs passed
+      - name: All jobs passed
         env:
           RESULTS: ${{ join(needs.*.result, ' ') }}
         run: test "$RESULTS" = "success success success"

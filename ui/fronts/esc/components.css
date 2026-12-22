@@ -65,9 +65,9 @@ i { display: block; pointer-events: none; }
 .chip { min-width: 0; min-height: 46px; border-radius: var(--radius); font-size: var(--text-s); }
 
 /* play: the triangle and the bars change into each other */
-.go { width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; }
+.go { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; }
 .go > i { grid-area: 1 / 1; transition: opacity var(--time-morph) ease, transform var(--time-morph) ease; }
-.tri { margin-left: 5px; border-left: 19px solid currentColor; border-block: 11px solid transparent; }
+.tri { margin-left: 5px; border-left: 17px solid currentColor; border-block: 10px solid transparent; }
 .bars { width: 19px; height: 21px; border-inline: 6px solid var(--accent); opacity: 0; transform: scaleY(.3) rotate(-90deg); }
 .go[aria-pressed="true"] .tri { opacity: 0; transform: scaleX(.3) rotate(90deg); }
 .go[aria-pressed="true"] .bars { opacity: 1; transform: none; }

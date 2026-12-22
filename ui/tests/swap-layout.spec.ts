@@ -15,7 +15,9 @@ const measure = (page: Page) => page.locator('#grid').evaluate(host => {
     cells: Object.fromEntries([...root.querySelectorAll<HTMLElement>('[data-cell]')].map(c => [c.dataset.cell, box(c)])),
     // the front end's ground fills its tile
     grounds: Object.fromEntries([...root.querySelectorAll<HTMLElement>('[data-cell]')].map(c => [c.dataset.cell, box(c.querySelector(':scope > :not(dialog, [data-part="toast"])')!)])),
-    over: [...root.querySelectorAll<HTMLElement>('[data-cell] > :not(dialog), [data-cell] button, [data-cell] li')].filter(c => c.scrollWidth > c.clientWidth + 1 || c.scrollHeight > c.clientHeight + 1).map(c => `${c.closest('[data-cell]')!.getAttribute('data-cell')}: ${c.textContent}`),
+    over: [...root.querySelectorAll<HTMLElement>('[data-cell] > :not(dialog), [data-cell] button, [data-cell] li')].filter(c => c.scrollWidth > c.clientWidth + 1 || c.scrollHeight > c.clientHeight + 1).map(c => `${c.closest('[data-cell]')!.getAttribute('data-cell')}: ${c.localName}.${c.className} is ${c.scrollWidth - c.clientWidth} px too wide, ${c.scrollHeight - c.clientHeight} px too high`),
+    // a flex column makes a control smaller than its look says, and no engine calls that an overflow
+    squeezed: [...root.querySelectorAll<HTMLElement>('[data-cell] button')].filter(e => e.checkVisibility()).map(e => { const was = e.offsetHeight, own = e.style.flexShrink; e.style.flexShrink = '0'; const is = e.offsetHeight; e.style.flexShrink = own; return is - was > 1 ? `${e.closest('[data-cell]')!.getAttribute('data-cell')}: ${e.className} loses ${is - was} px` : ''; }).filter(Boolean),
     small: [...root.querySelectorAll<HTMLElement>('[data-cell] :is(button, summary, input)')].filter(e => e.checkVisibility()).map(e => { const r = e.getBoundingClientRect(); return { name: e.textContent || e.ariaLabel || e.id, size: Math.min(r.width, r.height) }; }).filter(x => x.size < 44),
     bar: [...document.querySelectorAll('#bar button')].map(e => { const r = e.getBoundingClientRect(); return [r.top, r.bottom, Math.min(r.width, r.height)]; }),
   };
@@ -32,6 +34,7 @@ for (const [width, height, first, whole] of SIZES) test(`${width} x ${height}: n
     expect(Object.keys(m.cells)).toEqual(PARTS);
     expect(m.grounds, `${at}: a tile that its look does not fill`).toEqual(m.cells);
     expect(m.over, `${at}: content that does not fit`).toEqual([]);
+    expect(m.squeezed, `${at}: a control that its tile makes smaller`).toEqual([]);
     expect(m.small, `${at}: a small target`).toEqual([]);
     expect(m.cells, `${at}: a tile that moved`).toEqual(cells ??= m.cells);
     for (const [top, bottom, size] of m.bar) { expect(top).toBeGreaterThanOrEqual(0); expect(bottom).toBeLessThanOrEqual(height); expect(size).toBeGreaterThanOrEqual(44); }
