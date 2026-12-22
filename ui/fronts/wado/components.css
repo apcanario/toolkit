@@ -219,6 +219,7 @@ button { font: inherit; color: inherit; padding: 0; border: 0; background: none;
 .note::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--accent); transform-origin: 0 0; }
 .note:popover-open::before { transition: scale .7s ease-out .1s; }
 @starting-style { .note:popover-open { transform: translateY(-140%); } .note:popover-open::before { scale: 0 1; } }
+.note .back { min-width: 48px; min-height: 48px; }
 .note-text { flex: 1; margin-left: 4px; font-size: 16px; font-weight: 700; }
 .cross { width: 16px; height: 16px; rotate: 45deg; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; }
 

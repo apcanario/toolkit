@@ -180,7 +180,8 @@ button.picture[aria-busy="true"] .inner { border-style: dashed; }
 .head:active { background: var(--ink); color: var(--ground); }
 .more { flex: none; width: 20px; height: 20px; margin-left: auto; background: linear-gradient(currentColor, currentColor) center / 100% 4px no-repeat, linear-gradient(currentColor, currentColor) center / 4px 100% no-repeat; }
 .fold[open] .more { background-size: 100% 4px, 4px 0; }
-.fold .reading { padding: var(--s3); font-size: clamp(15px, min(9.8cqw, 11.4cqh), 24px); line-height: 1.25; }
+/* balance, not pretty: WebKit takes a third line for pretty. There is room for three */
+.fold .reading { padding: var(--s2) var(--s3); font-size: clamp(15px, min(9cqw, 11.4cqh), 24px); line-height: 1.22; text-wrap: balance; }
 
 /* ---- Pager: the count of a case, the route of a diagram of the site, and the two ways on at the side ---- */
 .pager { flex: 1; display: grid; grid-template: 1fr 1fr / 1fr 56px; }
