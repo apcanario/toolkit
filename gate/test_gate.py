@@ -303,6 +303,20 @@ class RefusedOrRun(unittest.TestCase):
         self.assertIn("smoke.full_only names every part and there is no unit.full", str(stop.exception))
 
 
+class NoProgram(unittest.TestCase):
+    def test_a_program_that_is_not_there_is_a_failed_step_with_a_name(self):
+        repo = FixtureRepo()
+        self.addCleanup(repo.close)
+        repo.write("android/new.gradle", "x")
+        repo.write(".agent/gate.toml", CONFIG.replace('typecheck = "TYPECHECK"', 'typecheck = "no-such-checker --noEmit"'))
+        got = subprocess.run([sys.executable, os.path.join(HERE, "gate.py"), "run", "--base", "base", "--repo", repo.path],
+                             capture_output=True, text=True)
+        self.assertEqual(got.returncode, 1)
+        self.assertIn("gate: command not found: no-such-checker", got.stdout)
+        self.assertNotIn("Traceback", got.stderr)
+        self.assertIn('"passed": false', got.stdout)
+
+
 class DataFolders(unittest.TestCase):
     """`paths.data` of the profile: such files are docs, and no output names one."""
 

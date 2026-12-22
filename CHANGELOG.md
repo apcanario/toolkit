@@ -9,6 +9,7 @@
 - `gate.py`: `unit.map` without `unit.related` is refused; `unit.slow` and `quarantine.tests` work with `python3 -m unittest`, and are refused for `node --test` and pytest; `smoke.full_only`. A file name with a letter outside ASCII is matched (git gave it in quotes).
 - `paths.data` in the profile: folders with private data. They are docs, and no tool names a file in them.
 - `tools/tokens.mjs` (the locked copy), `.gitleaks.toml` and `.gitleaksignore` are not source for the docs check.
+- The guard knows the first words of vitest, tsc, eslint, Playwright, pytest, copier and `node --test` on a clone with no packages; a program that `gate.py` cannot start is a failed step with its name, not a traceback.
 - After the review: `smoke.full_only` with every part and no `unit.full` is refused; `.gitattributes` keeps LF in `*.sh`.
 - `install.py`: `tools/tokens.mjs` only where the CSS is built from `design/tokens.json`.
 

@@ -357,6 +357,9 @@ def execute(repo: str, cmd: str, env: dict, timeout: float | None) -> tuple:
         result = "pass" if ok else "fail"
     except subprocess.TimeoutExpired:
         result = "timeout"
+    except FileNotFoundError:                                  # words that guard.py knows
+        print(f"gate: command not found: {shlex.split(cmd)[0]}", flush=True)
+        result = "fail"
     return result, round(time.time() - t0, 1)
 
 
