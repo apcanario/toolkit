@@ -248,6 +248,27 @@ def doing():
     return out
 
 
+def has_board():
+    return os.path.isdir("backlog") and os.path.isfile(".agent/board.py")
+
+
+def next_item():
+    """Pedro's `board.py next` in 8 lines at most: the title, what he must decide, his six action lines."""
+    out, _ = command([sys.executable, ".agent/board.py", "next"])
+    rows, fenced, due = out.strip().splitlines() or ["the board gives nothing"], False, ""
+    keep = []
+    for line in rows[1:]:
+        if line.startswith("```"):
+            fenced = not fenced
+        elif fenced:
+            continue
+        elif line.startswith("due "):
+            due = f" ({cut(line, 100)})"
+        elif re.match(r"needs Pedro: |\d\. [A-Z]", line):
+            keep.append("  " + (line + " a block; read it with: board.py next" if line.endswith(":") else cut(line, 400)))
+    return [f"NEXT ACTION: {cut(rows[0], 220)}{due}"] + keep
+
+
 def here():
     prof = profile()
     paths = prof.get("paths", {})
@@ -268,9 +289,8 @@ def here():
         lines.append("Doing: " + (items[0] + (f" (and {len(items) - 1} more)" if len(items) > 1 else "")
                                   if items else "nothing"))
     lines.append("Last change: " + last_change(read(paths.get("changelog") or "docs/CHANGELOG.md")))
-    if os.path.isdir("backlog") and os.path.isfile(".agent/board.py"):
-        out, _ = command([sys.executable, ".agent/board.py", "next"])
-        lines += ["NEXT ACTION:"] + ["  " + cut(l, 220) for l in out.strip().splitlines()[:6]]
+    if has_board():
+        lines += next_item()
     else:
         lines.append("NEXT ACTION: " + next_line(read(paths.get("next") or "docs/NEXT.md")))
     return lines[:12]
@@ -287,6 +307,9 @@ def event():
 def start_hook():
     block = "\n".join(here())
     context = block
+    if has_board():
+        out, _ = command([sys.executable, ".agent/board.py", "next", "--agent"])
+        context += "\n\nThe next item that you, the agent, can take:\n" + out.strip()[:1500]
     note = read(state_dir() / "handoff.md")
     if note and event().get("source") in ("compact", "resume"):
         context += "\n\n" + note[:1500]
