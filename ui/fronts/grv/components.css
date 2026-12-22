@@ -10,8 +10,8 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 .ic { flex: none; width: 21px; height: 21px; fill: currentColor; }
 .coral { --c: var(--coral); } .teal { --c: var(--teal); } .blue { --c: var(--blue); } .purple { --c: var(--purple); } .yellow { --c: var(--yellow); }
 
-.tile, .sheet, .note { font: 500 14px/1.3 var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; text-transform: lowercase; --c: var(--teal); }
-.tile { container-type: size; position: relative; display: flex; flex-direction: column; gap: var(--gap6); padding: 10px; overflow: hidden; background: var(--body); border-radius: var(--r6); }
+.tile, .sheet, .note { font: 500 14px/1.3 var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; text-transform: lowercase; --c: var(--teal); --in: 10px; }
+.tile { container-type: size; position: relative; display: flex; flex-direction: column; gap: var(--gap6); padding: var(--in); overflow: hidden; background: var(--body); border-radius: var(--r6); }
 
 /* ---- Window: notes on beat lines, and the playhead ---- */
 .win { position: relative; overflow: hidden; background: var(--win); color: var(--wtx); border-radius: var(--r6); }
@@ -39,7 +39,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 /* ---- Button: DROP, two keys, and the transport. Play runs the head over the pattern and counts the beats ---- */
 .drop { flex: 1.3; position: relative; display: flex; align-items: center; gap: clamp(4px, 3cqw, 12px); min-height: var(--hit); padding: 0 clamp(8px, 5cqw, 16px); border-radius: var(--r6); background: var(--orange); color: var(--on); font-size: clamp(20px, 11cqw, 30px); font-weight: 700; letter-spacing: -.02em; }
 .drop .ic { order: -1; width: 1.35em; height: 1.35em; margin-left: -.2em; }
-.drop .leds { width: clamp(30px, 21cqw, 62px); height: clamp(6px, 4.2cqw, 11px); margin-left: auto; background: radial-gradient(circle closest-side, var(--red) 92%, transparent) 0 0 / 25% 100%; }
+.drop .leds { width: clamp(30px, 21cqw, 62px); height: clamp(6px, 4.2cqw, 11px); margin-left: auto; background: radial-gradient(circle closest-side, color-mix(in srgb, var(--orange), var(--on) 55%) 92%, transparent) 0 0 / 25% 100%; }
 .drop:active:not(:disabled), .drop[aria-busy="true"] { background: repeating-linear-gradient(-45deg, var(--orange) 0 8px, var(--cap) 8px 16px) 0 0 / 22.627px 22.627px; } .drop:active .leds { background-image: radial-gradient(circle closest-side, var(--on) 92%, transparent); }
 .drop[aria-busy="true"] { cursor: progress; animation: build var(--step) linear infinite; } @keyframes build { to { background-position: 22.627px 0; } }
 .drop:disabled { background: var(--body); box-shadow: inset 0 0 0 1.5px var(--track); color: var(--mut); } .drop:disabled .leds { opacity: .3; }
@@ -66,7 +66,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 .track .run { inset: 6px 7px; background: none; opacity: 0; transition: opacity var(--wipe); } .track .win::before { content: ""; position: absolute; inset: calc(50% - 1px) 7px auto; height: 2px; background: var(--wmut); opacity: .55; } .track[aria-checked="true"] .win::before { opacity: 0; }
 .slug { z-index: 1; position: absolute; inset: 3px auto 3px 3px; width: clamp(20px, 34%, 34px); border-radius: 4px; background: linear-gradient(90deg, var(--on) 1.5px, transparent 1.5px 4px, var(--on) 4px 5.5px, transparent 5.5px) 50% 50% / 5.5px 45% no-repeat, var(--cap); transition: left var(--wipe) steps(4); }
 .track[aria-checked="true"]::after { background: var(--c); width: 6px; } .track[aria-checked="true"] .run { opacity: 1; } .track[aria-checked="true"] .slug { left: calc(100% - 3px - clamp(20px, 34%, 34px)); }
-.track:disabled { background: var(--body); box-shadow: inset 0 0 0 1.5px var(--track); color: var(--mut); cursor: default; } .track:disabled :is(.win) { background: var(--track); } .track:disabled .slug { background-color: var(--body); opacity: .75; } .track:disabled::after { background: var(--track); }
+.track:disabled { background: var(--body); box-shadow: inset 0 0 0 1.5px var(--track); color: var(--mut); cursor: default; } .track:disabled :is(.win) { background: var(--track); } .track:disabled .slug { background-color: color-mix(in srgb, var(--led), var(--body) 55%); } .track:disabled::after { background: var(--track); }
 
 /* ---- Slider: a dial, its value and its name, and the send under it. The pointer turns with the hand ---- */
 .send { flex: 1; min-height: 0; display: grid; grid-template: auto minmax(0, 1fr) 44px / minmax(0, 58cqw) minmax(0, 1fr); column-gap: 4px; align-items: center; }
@@ -81,14 +81,14 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 .fader::-moz-range-thumb { width: 18px; height: 28px; border-radius: 6px; background: var(--cap); border: 1.5px solid var(--on); }
 .fader:active:not(:disabled)::-webkit-slider-thumb { background: var(--orange); } .fader:active:not(:disabled)::-moz-range-thumb { background: var(--orange); }
 .fader:disabled { opacity: .35; cursor: default; }
-.dim, .loud { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--wline); } .loud { fill: var(--purple); clip-path: inset(0 calc(100% - var(--at) * 100%) 0 0); }
+.dim, .loud { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--wline); } .loud { fill: var(--purple); clip-path: inset(0 calc(100% - round(var(--at) * 16, 1) * 6.3492%) 0 -1px); }
 
 /* ---- Tabs: the bar of the app: line icons over words, on one hairline; the orange mark sits on it. Each view is a pattern of its own ---- */
 .low { padding-bottom: 0; }
 .view { flex: 1; min-height: 0; padding: 9px 12px; } .view .run { inset: 60px 12px 10px; }
 .vibe { font-size: clamp(17px, 11.4cqw, 26px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; white-space: nowrap; } .sub { font-size: clamp(12px, 7.4cqw, 14px); font-weight: 400; color: var(--wmut); }
 .vweek .run { background-size: calc(100% / 7) 100%; } .vyear .run { background-size: calc(100% / 6) 100%; } .vday .head { left: 37%; } .vweek .head { left: 43%; } .vyear .head { left: 2%; }
-.bar { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 -10px; border-top: 1px solid var(--led); }
+.bar { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 calc(-1 * var(--in)); border-top: 1px solid var(--led); }
 .tab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 52px; font-size: 12px; font-weight: 400; color: var(--mut); }
 .tab .ic { order: -1; width: 22px; height: 22px; } .tab::before { content: ""; position: absolute; top: -2px; left: calc(50% - 16px); width: 32px; height: 3px; border-radius: 2px; background: var(--orange); transform: scaleX(0); transition: transform var(--wipe); }
 .tab[aria-selected="true"] { color: var(--ink); font-weight: 700; } .tab[aria-selected="true"]::before { transform: none; }
@@ -100,8 +100,8 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 .cells i { position: relative; border-radius: 6px; background: var(--key); } .cells .on { background: var(--c); }
 .now::before { content: ""; position: absolute; inset: 22% 12%; background: repeating-linear-gradient(90deg, var(--on) 0 14%, transparent 14% 28.6%); opacity: .55; } .teal .now::before, .yellow .now::before { background: linear-gradient(var(--on) 0 30%, transparent 30% 70%, var(--on) 70%); } .now::after { content: ""; position: absolute; inset: 0 auto; left: 62%; width: 2px; background: var(--cap); }
 .jam { margin-bottom: -20px; }
-.rise { flex: none; position: relative; margin: 0 -10px -10px; padding: 14px 10px 10px; background: var(--body); border-top: 1.5px solid var(--mut); border-radius: var(--r6) var(--r6) 0 0; } .rise::before { content: ""; position: absolute; top: 5px; left: calc(50% - 16px); width: 32px; height: 3px; border-radius: 2px; background: var(--mut); }
-.open { width: 100%; font-size: 15px; } .sends { display: none; } .sends i { height: 8px; margin: 14px 0 22px; border-radius: 4px; position: relative; background: linear-gradient(90deg, var(--amount) 66%, var(--track) 66%); } .sends i + i { background: linear-gradient(90deg, var(--amount) 38%, var(--track) 38%); } .sends i::after { content: ""; position: absolute; left: calc(66% - 9px); top: -10px; width: 18px; height: 28px; border-radius: 6px; background: var(--cap); border: 1.5px solid var(--on); } .sends i + i::after { left: calc(38% - 9px); }
+.rise { flex: none; position: relative; margin: 0 calc(-1 * var(--in)) calc(-1 * var(--in)); padding: 14px var(--in) var(--in); background: var(--body); border-top: 1.5px solid var(--mut); border-radius: var(--r6) var(--r6) 0 0; } .rise::before { content: ""; position: absolute; top: 5px; left: calc(50% - 16px); width: 32px; height: 3px; border-radius: 2px; background: var(--mut); }
+.open { width: 100%; font-size: 15px; } .sends { display: none; } .sends svg { float: left; margin: -2px 10px 0 0; } .sends i { height: 8px; margin: 14px 0 22px 34px; border-radius: 4px; position: relative; background: linear-gradient(90deg, var(--amount) 66%, var(--track) 66%); } .sends i:last-child { background: linear-gradient(90deg, var(--amount) 38%, var(--track) 38%); } .sends i::after { content: ""; position: absolute; left: calc(66% - 9px); top: -10px; width: 18px; height: 28px; border-radius: 6px; background: var(--cap); border: 1.5px solid var(--on); } .sends i:last-child::after { left: calc(38% - 9px); }
 @container (max-height: 299px) { .cells:nth-child(n+4) { display: none; } } @container (min-height: 300px) { .sends { display: block; } }
 .sheet {
   position: fixed; inset: auto 0 0; width: 100%; max-width: 480px; max-height: 90vh; max-height: 90dvh; margin: 0 auto; padding: 12px 14px max(18px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain;
@@ -120,28 +120,28 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 .lid { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: var(--hit); padding: 0 10px 0 20px; font-size: clamp(15px, 8.6cqw, 19px); font-weight: 600; border-radius: var(--r6); background: var(--key); list-style: none; } .lid::-webkit-details-marker { display: none; }
 .lid::after { content: ""; position: absolute; inset: 8px auto 8px 6px; width: 4px; border-radius: 2px; background: var(--led); transition: background-color var(--wipe), width var(--wipe); } .part[open] .lid::after { width: 8px; background: var(--c); }
 .turn { order: 1; width: 30px; height: 30px; transition: transform calc(1.5 * var(--wipe)); } .turn circle { fill: var(--win); stroke: var(--rim); stroke-width: 1.6; } .turn path { fill: none; stroke: var(--wtx); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } .part[open] .turn { transform: rotate(90deg); } .part[open] .turn path { stroke: var(--orange); }
-.says { min-height: calc(100cqh - 2 * var(--hit) - 2 * var(--gap6)); margin-top: var(--gap6); padding: 9px 12px; font-size: clamp(13px, 8cqw, 19px); font-weight: 400; line-height: 1.3; text-transform: none; }
-/* what it plays, along the foot of the window; on a wide tile it is the right half */
-.says::after { content: ""; position: absolute; inset: auto 12px 9px; height: 0; --n: linear-gradient(var(--c), var(--c)); background: var(--n) 0 100% / 13% 18%, var(--n) 17% 50% / 7% 18%, var(--n) 34% 0 / 7% 18%, var(--n) 50% 100% / 13% 18%, var(--n) 67% 50% / 7% 18%, var(--n) 83% 0 / 7% 18%, var(--n) 100% 50% / 7% 18%; background-repeat: no-repeat; }
-.part + .part .says::after { background-position: 0 0, 14% 50%, 30% 100%, 52% 50%, 66% 0, 82% 50%, 100% 100%; }
-@container (min-width: 230px) and (min-height: 262px) { .says::after { height: 20px; bottom: 11px; } }
+.says { min-height: calc(100cqh - 2 * var(--hit) - 2 * var(--gap6)); margin-top: var(--gap6); padding: 7px 11px; font-size: clamp(12.5px, 7.4cqw, 17px); font-weight: 400; line-height: 1.28; text-transform: none; }
+/* its three sounds, or its three moves: a track each, under the words; on a wide tile they are the right half */
+.says::after { content: ""; display: none; position: absolute; inset: auto 12px 10px; height: 17px; --r: linear-gradient(90deg, var(--blue) 45%, transparent 45%); --w: linear-gradient(90deg, var(--purple) 86%, transparent 86%); --s: linear-gradient(90deg, var(--teal) 70%, transparent 70%); background: var(--r) 0 0 / 6.25% 22% repeat-x, var(--w) 0 50% / 50% 22% repeat-x, var(--s) 0 100% / 25% 22% repeat-x; }
+.part + .part .says::after { background: var(--w) 0 0 / 25% 22% repeat-x, var(--s) 0 50% / 12.5% 22% repeat-x, var(--r) 0 100% / 50% 22% repeat-x; }
+@container (min-width: 230px) and (min-height: 190px) { .says { padding: 9px 12px; } .says::after { display: block; } }
 .part:not([open]):has(+ .part:not([open])) .lid, .part:not([open]) + .part:not([open]) .lid { min-height: calc(50cqh - 3px); }
 
 /* ---- Pager: the vibe of the app: a window between two keys. The song in five parts; the one of now has its colour ---- */
 .vibes { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) var(--hit) / 1fr 1fr; gap: var(--gap6); }
-.song { grid-area: 1 / 1 / 2 / 3; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; padding: 46px 10px 10px; } .song i { position: relative; border-top: 3px solid var(--wline); transition: border-color var(--wipe); } .song .notes { inset: 6px 0 0; height: calc(100% - 6px); opacity: .32; transition: opacity var(--wipe); }
+.song { grid-area: 1 / 1 / 2 / 3; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; padding: 46px 10px 10px; } .song i { position: relative; border-top: 3px solid var(--wline); transition: border-color var(--wipe); } .song .notes { inset: 6px 0 0; height: calc(100% - 6px); opacity: .45; transition: opacity var(--wipe); }
 .vibes[data-at="1"] :nth-child(1 of .song i), .vibes[data-at="2"] :nth-child(2 of .song i), .vibes[data-at="3"] :nth-child(3 of .song i), .vibes[data-at="4"] :nth-child(4 of .song i), .vibes[data-at="5"] :nth-child(5 of .song i) { border-color: var(--c); .notes { opacity: 1; } }
 .vibes .read { grid-area: 1 / 1 / 2 / 3; align-self: start; position: relative; padding: 9px 12px; font-size: clamp(20px, 12.6cqw, 30px); font-weight: 600; line-height: 1.1; letter-spacing: -.02em; color: var(--wtx); font-variant-numeric: tabular-nums; } .vibes .key .ic { width: 28px; height: 28px; stroke: currentColor; stroke-width: 26; }
 
 /* ---- Field: a key that one writes in, and under it the scale of a tuner, which says what is right. Not valid: the hatched frame, in red ---- */
 .entry { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) 46px / minmax(0, 1fr); gap: var(--gap6); }
-.entry .name { grid-area: 1 / 1; position: relative; z-index: 1; justify-self: start; align-self: start; padding: 8px 0 0 13px; pointer-events: none; }
+.entry .name { grid-area: 1 / 1; position: relative; z-index: 1; justify-self: start; align-self: start; padding: 10px 0 0 14px; pointer-events: none; }
 .number, .write { display: block; width: 100%; color: var(--ink); background: var(--key); border: 1.5px solid var(--mut); border-radius: var(--r6); -webkit-appearance: none; appearance: none; caret-color: var(--orange); }
 .number { grid-area: 1 / 1; height: 100%; padding: 16px 12px 0; font: 400 clamp(40px, min(46cqw, 46cqh), 130px)/1 var(--sans); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
 .write { min-height: var(--hit); padding: 0 14px; font: 500 16px/1.2 var(--sans); }
 .scale { grid-area: 2 / 1; } .scale::before { content: ""; position: absolute; inset: 0 12px auto; height: 16px; background: linear-gradient(90deg, var(--wtx) 1.5px, transparent 1.5px) 0 0 / calc((100% - 1.5px) / 6) 100% repeat-x, linear-gradient(90deg, var(--wmut) 1px, transparent 1px) 0 0 / calc((100% - 1px) / 30) 55% repeat-x; }
 .hint { grid-area: 2 / 1; position: relative; align-self: end; padding: 0 12px 6px; font-size: 13px; line-height: 16px; font-weight: 400; color: var(--wmut); white-space: nowrap; } .hint:has(+ .bad:not([hidden])) { display: none; } .bad { color: var(--wtx); font-weight: 600; text-transform: none; } .bad::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--red); }
-.number[aria-invalid="true"] { border: 6px solid transparent; padding: 11.5px 7.5px 0; background: linear-gradient(var(--key), var(--key)) padding-box, repeating-linear-gradient(-45deg, var(--red) 0 5px, var(--cap) 5px 10px) border-box; }
+.number[aria-invalid="true"] { border: 5px solid transparent; padding: 12.5px 8.5px 0; background: linear-gradient(var(--key), var(--key)) padding-box, repeating-linear-gradient(-45deg, var(--red) 0 5px, var(--cap) 5px 10px) border-box; }
 .number:disabled { background: var(--body); color: var(--mut); } .number:read-only { background: var(--track); } .number::placeholder { color: var(--mut); opacity: 1; }
 
 /* ---- Card: a progression of the Chords screen: a key with the bar of its instrument, its words, and what it plays ---- */
@@ -173,11 +173,12 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 @container (min-width: 230px) { .cells { grid-template-columns: 34px repeat(4, minmax(0, 1fr)); gap: 5px; } .jam { gap: 5px; } .cells .ic { width: 24px; height: 24px; } .key:not(.save, .pad) { font-size: 15px; } .deck { grid-template-columns: 84px 1fr; } .song { padding-top: 54px; gap: 8px; } .view .run { inset: 68px 14px 12px; } }
 @container (min-width: 440px) {
   .send { grid-template: minmax(0, 1fr) auto auto / 34cqh minmax(0, 1fr); grid-template-columns: clamp(120px, 58cqh, 190px) minmax(0, 1fr); column-gap: 18px; justify-items: center; } .send .dial { grid-area: 1 / 1; } .send .val { grid-area: 2 / 1; font-size: 30px; line-height: 1.1; } .send .name { grid-area: 3 / 1; font-size: 15px; } .send .win { display: block; grid-area: 1 / 2; width: 100%; height: 100%; } .send .fader { grid-area: 2 / 2 / 4 / 3; }
-  .view { padding: 14px 16px; } .view .run { inset: 12px 14px 12px 42%; } .vday .run { background-size: 12.5% 100%; } .view .vibe { font-size: 34px; } .view .sub { font-size: 17px; } .tab { flex-direction: row; gap: 8px; font-size: 14px; }
-  .entry { grid-template: minmax(0, 1fr) / minmax(0, .8fr) minmax(0, 1fr); } .entry :is(.scale, .hint) { grid-area: 1 / 2; } .entry .name { font-size: 15px; padding: 10px 0 0 17px; } .number { font-size: min(64cqh, 150px); padding-left: 16px; } .number[aria-invalid="true"] { padding-left: 11.5px; } .scale::before { inset: 0 18px auto; height: 58%; } .hint { font-size: 20px; line-height: 24px; padding: 0 18px 14px; } .says { padding: 14px 52% 14px 18px; font-size: 24px; } .says::after { inset: 18px 18px 18px 52%; height: auto; }
-  .slow { grid-template: auto minmax(0, 1fr) / minmax(0, .8fr) minmax(0, 1fr); column-gap: 20px; padding: 12px 10px 10px 30px; } .slow::before { width: 8px; inset: 10px auto 10px 10px; } .slow .vibe { padding-top: 6px; font-size: 32px; } .slow .sub { font-size: 17px; } .slow .win { grid-area: 1 / 2 / 3 / 3; margin: 0; } .slow .run { bottom: 34px; } .slow .read { grid-area: 1 / 2 / 3 / 3; font-size: 18px; margin: 0 8px 7px 0; }
+  .view { padding: 14px 16px; } .view .run { inset: 12px 14px 12px 42%; } .vday .run { background-size: 12.5% 100%; } .view .vibe { font-size: 34px; } .view .sub { font-size: 17px; } .tab { flex-direction: row; gap: 8px; font-size: 14px; } .tab::before { left: calc(50% - 44px); width: 88px; }
+  .entry { grid-template: minmax(0, 1fr) / minmax(0, .8fr) minmax(0, 1fr); } .entry :is(.scale, .hint) { grid-area: 1 / 2; } .entry .name { font-size: 15px; padding: 10px 0 0 17px; } .number { font-size: min(64cqh, 150px); padding-left: 16px; } .number[aria-invalid="true"] { padding-left: 12.5px; } .scale::before { inset: 0 18px auto; height: 44%; } .hint { font-size: 20px; line-height: 24px; padding: 0 18px 14px; } .says { padding: 14px 52% 14px 18px; font-size: 24px; } .says::after { display: block; inset: 20px 18px 20px 52%; height: auto; }
+  .slow { grid-template: auto minmax(0, 1fr) / minmax(0, .8fr) minmax(0, 1fr); column-gap: 20px; padding: 12px 10px 10px 30px; } .slow::before { width: 8px; inset: 10px auto 10px 10px; } .slow .vibe { padding-top: 6px; font-size: min(26cqh, 46px); } .slow .sub { font-size: 21px; } .slow .win { grid-area: 1 / 2 / 3 / 3; margin: 0; } .slow .run { bottom: 34px; } .slow .read { grid-area: 1 / 2 / 3 / 3; font-size: 18px; margin: 0 8px 7px 0; }
   .lanes li { font-size: 22px; padding: 0 18px; } .lanes li::before { inset: 14px 100px 14px 26%; height: auto; } .lanes li::after { left: calc(26% + var(--t) * (74% - 100px)); inset-block: 14px; width: 11%; height: auto; border-radius: 4px; }
 }
+@media (max-width: 379px) { .tile { --in: 6px; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .sheet, .note { opacity: 0; transform: none; transition: opacity var(--wipe), display var(--wipe) allow-discrete, overlay var(--wipe) allow-discrete !important; } .sheet[open], .note:popover-open { opacity: 1; }
