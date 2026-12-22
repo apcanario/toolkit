@@ -4,7 +4,8 @@
 - `copier.yml`, `template/`: a new product from one command: installable first page on the component kit, profile, router text, board with the first four items, docs, the guard and gate through `guard/install.py`, deploy workflow with the filter, look start file, media file, marketing form, case folder, and for Android `npx cap add android` with empty listing files.
 - `copier update` brings a change of the template into a product and keeps the product's own text. `adopt=true` lets an old repo take it without touching the app. Tried on a scratch copy of rdr: the built app is byte for byte the same.
 - `drift/`: a repo whose template is older than the toolkit is named with its `copier update` command; the page says when the template's router text differs from the standard.
-- `template/` has 7 tests (copy, verify, update, adopt).
+- `template/` has tests for copy, verify, update, conflict and adopt.
+- After review: the template is taken with `--vcs-ref main` and a product pins that commit (no tag); an update writes the lock file after the product's lines are back and names conflicts; `drift/` compares `copier.yml` and `template/` by commit; a `title` question replaces `kind`; the offline shell moved to `tools/sw.js`; a product starts at the plan; the nightly run comes with slice 01; `npm run shot` draws the first page.
 
 ## 2026-12-22 — v0.21.1 (Step G3, type scale and long files)
 - `tokens/showcase.py`: a size whose name says type (`text-`, `fs-`, `font-size-`, `heading`, `body`, `caption` and the like) is in the type scale, drawn at its size, largest first (from 11 to 96 px; a size outside that says where it is drawn). `wado-ryu`'s eight were "other sizes" and the page said it named none.

@@ -13,7 +13,6 @@ _skip_if_exists:
   - portfolio/**
   - media.toml
   - capacitor.config.json
-  - fastlane/**
   - www/**
   - tests/**
 
@@ -30,7 +29,6 @@ _exclude:
   - "{% if _copier_operation == 'update' %}/design/look.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/media.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/capacitor.config.json{% endif %}"
-  - "{% if _copier_operation == 'update' %}/fastlane{% endif %}"
   - "{% if _copier_operation == 'update' %}/www{% endif %}"
   - "{% if _copier_operation == 'update' %}/tests{% endif %}"
   - "{% if adopt %}/AGENTS.md{% endif %}"
@@ -44,6 +42,7 @@ _exclude:
   - "{% if adopt %}/docs/CHANGELOG.md{% endif %}"
   - "{% if adopt %}/docs/NEXT.md{% endif %}"
   - "{% if adopt %}/design/look.toml{% endif %}"
+  - "{% if adopt %}/portfolio/case.toml{% endif %}"
   - "{% if adopt %}/media.toml{% endif %}"
   - "{% if adopt %}/package.json{% endif %}"
   - "{% if adopt %}/playwright.config.mjs{% endif %}"
@@ -54,28 +53,26 @@ _exclude:
 name:
   type: str
   help: "Repo name: lower case, digits, hyphens"
-  validator: "{% if not (name | regex_search('^[a-z][a-z0-9-]*$')) %}lower case letters, digits and hyphens; start with a letter{% endif %}"
+  validator: "{% if not (name | regex_search('^[a-z0-9][a-z0-9-]*$')) %}lower case letters, digits and hyphens; start with a letter or a digit{% endif %}"
+
+title:
+  type: str
+  help: "The name that people read"
+  default: "{{ name }}"
 
 description:
   type: str
   help: "One line: what it is"
   default: ""
 
-kind:
-  type: str
-  help: "app or site"
-  choices: [app, site]
-  default: app
-
 targets:
   type: str
-  help: "Where it runs (a site is web only)"
+  help: "Where it runs"
   multiselect: true
   choices:
     "Web, installable (PWA)": web
     Android: android
   default: [web]
-  when: "{{ kind == 'app' }}"
 
 app_id:
   type: str
@@ -88,11 +85,20 @@ adopt:
   help: "Is this an old repo that takes the template?"
   default: false
 
-# Not asked. A new tag of the toolkit moves it, and `copier update` carries it into the product.
+# Not asked. The commit of the toolkit that copier renders (`--vcs-ref main`): `copier update` carries a new one into the product.
 toolkit_dep:
   type: str
-  default: "github:apcanario/toolkit#v0.22.0"
+  default: "github:apcanario/toolkit#{{ _copier_conf.vcs_ref_hash }}"
   when: false
+
+# After the product's own lines are back in the files: the lock file, and the list of conflicts.
+_migrations:
+  - command:
+      - python3
+      - "{{ _copier_conf.src_path }}/template/tasks.py"
+      - after
+      - "--adopt={{ adopt }}"
+    when: "{{ _stage == 'after' }}"
 
 _tasks:
   - command:

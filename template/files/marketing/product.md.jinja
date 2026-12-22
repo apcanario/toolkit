@@ -1,4 +1,4 @@
-# {{ name }} — product facts for marketing
+# {{ title }} — product facts for marketing
 
 Filled once, by the stage `system/pipeline/stages/market.md` of the vault. The first five are Pedro's own words; an agent never writes them. The other seven come from the record.
 
@@ -10,9 +10,9 @@ Filled once, by the stage `system/pipeline/stages/market.md` of the vault. The f
 5. **What it is not for:**
 
 ## From the record
-6. **Name:** {{ name }}
+6. **Name:** {{ title }}
 7. **Address:**
-8. **Targets:** {{ targets | join(', ') }}
+8. **Targets:**{% if not adopt %} {{ targets | join(', ') }}{% endif %}
 9. **Price:**
 10. **State:**
 11. **Proof:**

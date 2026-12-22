@@ -13,4 +13,4 @@ claim:
 ---
 
 # Android: build, signing and the store listing
-`android/` was made by `npx cap add android`. The APK and AAB workflow, the upload key and the listing texts in `fastlane/metadata/android/` wait for the release path (restructure step P10, `toolkit/release/`). Recipe in use until then: `apcanario/rdr`, `.github/workflows/apk.yml`.
+`android/` was made by `npx cap add android`. The APK and AAB workflow, the upload key and the listing in `fastlane/metadata/android/` wait for the release path (restructure step P10, `toolkit/release/`). Recipe in use until then: `apcanario/rdr`, `.github/workflows/apk.yml`.

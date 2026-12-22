@@ -14,8 +14,6 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FILES = ROOT / "template" / "files"
-VERSION = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["version"]
-PARTS = ("copier.yml", "package.json", "template", "guard", "gate", "board", "workflows", "design")
 
 
 def load(name, path):
@@ -26,8 +24,8 @@ def load(name, path):
 
 
 class Files(unittest.TestCase):
-    def test_the_pinned_toolkit_is_this_version(self):
-        self.assertIn(f'"github:apcanario/toolkit#v{VERSION}"', (ROOT / "copier.yml").read_text(encoding="utf-8"))
+    def test_the_product_pins_the_commit_that_copier_renders(self):
+        self.assertIn('"github:apcanario/toolkit#{{ _copier_conf.vcs_ref_hash }}"', (ROOT / "copier.yml").read_text(encoding="utf-8"))
 
     def test_each_action_is_pinned_by_commit(self):
         for line in re.findall(r"uses:\s*(\S+)", (FILES / ".github/workflows/pages.yml").read_text(encoding="utf-8")):
@@ -40,6 +38,8 @@ class Files(unittest.TestCase):
             (repo / ".github/workflows").mkdir(parents=True)
             (repo / "package.json").write_text('{"devDependencies": {"toolkit": "github:o/toolkit#v9.9.9"}}')
             tasks.flows(repo)
+            self.assertFalse((repo / ".github/workflows/full-nightly.yml").exists())  # not on day one
+            tasks.flows(repo, add=tasks.LATER)
             self.assertIn("TOOLKIT_REF: v9.9.9", (repo / ".github/workflows/full-nightly.yml").read_text(encoding="utf-8"))
 
     def test_the_first_items_give_a_board_that_passes(self):
@@ -53,7 +53,7 @@ class Files(unittest.TestCase):
             items = board.load(tmp)
             now = datetime.datetime.now(datetime.timezone.utc)
             self.assertEqual(board.check(tmp, items, now), [])
-            self.assertEqual(board.next_item(items, now)["id"], "01-idea")
+            self.assertEqual(board.next_item(items, now)["id"], "02-plan")
 
 
 @unittest.skipUnless(importlib.util.find_spec("copier"), "copier is not installed (pip install copier==9.19.1)")
@@ -67,20 +67,16 @@ class Product(unittest.TestCase):
         cls.top = pathlib.Path(tmp.name)
         cls.env = {**os.environ, "GIT_AUTHOR_NAME": "Test", "GIT_AUTHOR_EMAIL": "test@example.invalid",
                    "GIT_COMMITTER_NAME": "Test", "GIT_COMMITTER_EMAIL": "test@example.invalid"}
+        # The whole toolkit as a scratch git repo: the product pins its commit, and npm takes it from here, not from GitHub.
         cls.template = cls.top / "toolkit"
-        for part in PARTS:
-            src = ROOT / part
-            if src.is_dir():
-                shutil.copytree(src, cls.template / part, ignore=shutil.ignore_patterns("__pycache__", "out", "node_modules"))
-            else:
-                cls.template.mkdir(exist_ok=True)
-                shutil.copy(src, cls.template / part)
+        shutil.copytree(ROOT, cls.template, ignore=shutil.ignore_patterns(".git", "__pycache__", "out", "node_modules"))
+        for i, url in enumerate(("ssh://git@github.com/apcanario/toolkit.git", "https://github.com/apcanario/toolkit.git")):
+            cls.env |= {f"GIT_CONFIG_KEY_{i}": f"url.{cls.template.as_uri()}.insteadOf", f"GIT_CONFIG_VALUE_{i}": url}
+        cls.env["GIT_CONFIG_COUNT"] = "2"
         cls.sh(cls.template, "git", "init", "-q", "-b", "main")
-        cls.tag(f"v{VERSION}")
-        cls.sh(ROOT, "npm", "pack", "--pack-destination", str(cls.top))
-        cls.pin = f"toolkit_dep=file:{next(cls.top.glob('*.tgz'))}"
+        cls.commit_template("first")
         cls.repo = cls.top / "scratch"
-        cls.copy(cls.repo, "-d", "name=scratch", "-d", "description=A scratch product.")
+        cls.copy(cls.repo, "-d", "name=scratch", "-d", "title=Scratch Product", "-d", "description=A scratch product.")
         cls.sh(cls.repo, "git", "commit", "-q", "--allow-empty", "-m", "init")
         cls.commit("first")
 
@@ -93,10 +89,9 @@ class Product(unittest.TestCase):
         return got.stdout
 
     @classmethod
-    def tag(cls, tag):
+    def commit_template(cls, message):
         cls.sh(cls.template, "git", "add", "-A")
-        cls.sh(cls.template, "git", "commit", "-q", "-m", tag)
-        cls.sh(cls.template, "git", "tag", tag)
+        cls.sh(cls.template, "git", "commit", "-q", "-m", message)
 
     @classmethod
     def commit(cls, message):
@@ -106,7 +101,7 @@ class Product(unittest.TestCase):
     @classmethod
     def copy(cls, to, *args):
         cls.sh(cls.top, "python3", "-m", "copier", "copy", "--trust", "--defaults", "--quiet",
-               "-d", cls.pin, *args, str(cls.template), str(to))
+               "--vcs-ref", "HEAD", *args, str(cls.template), str(to))
 
     def read(self, name):
         return (self.repo / name).read_text(encoding="utf-8")
@@ -122,26 +117,55 @@ class Product(unittest.TestCase):
         out = self.sh(self.repo, "sh", "scripts/guard/verify.sh", "--base", tree)
         self.assertIn("verify: OK", out)
         self.assertIn("2 passed", self.sh(self.repo, "npm", "run", "page"))
-        self.assertIn("01-idea", self.sh(self.repo, "python3", ".agent/board.py", "next"))
+        here = self.sh(self.repo, "sh", "scripts/guard/run.sh", "here")
+        for words in ("phase plan", "02-plan", "Paste: Attach the repo"):
+            self.assertIn(words, here)
+        self.assertIn("<h1>Scratch Product</h1>", self.read("www/index.html"))
+        self.assertIn("__VERSION__", self.read("tools/sw.js"))
+        self.assertNotIn("__VERSION__", self.read("dist/sw.js"))
+        self.assertFalse((self.repo / ".github/workflows/full-nightly.yml").exists())
+        self.sh(self.repo, "npm", "run", "shot")
+        for theme in ("light", "dark"):
+            self.assertTrue((self.repo / f"test-results/first-look-{theme}.png").is_file(), theme)
+        self.assertNotIn("assets", self.sh(self.repo, "git", "check-ignore", "-v", "www/assets/logo.svg", ok=False))
 
     def test_2_an_update_brings_the_change_and_keeps_the_product_text(self):
         self.change(self.repo, "AGENTS.md", "## Product rules", "## Product rules\n- OUR RULE.")
         self.change(self.repo, "www/index.html", "This is the first page.", "OUR TEXT.")
+        self.change(self.repo, "package.json", '"devDependencies": {', '"dependencies": { "preact": "10.25.0" },\n  "devDependencies": {')
+        self.sh(self.repo, "npm", "install", "--no-fund", "--no-audit")
         (self.repo / "backlog" / "04-slice-1.md").unlink()
         self.sh(self.repo, "python3", ".agent/board.py", "view")
         self.commit("product text")
         files = self.template / "template" / "files"
         self.change(files, "AGENTS.md.jinja", 'No "done" without', 'PLANTED: no "done" without')
         self.change(files, "www/index.html.jinja", "This is the first page.", "PLANTED PAGE.")
-        self.tag("v99.0.0")
-        self.sh(self.repo, "python3", "-m", "copier", "update", "--trust", "--defaults", "--quiet", "-d", self.pin)
+        self.commit_template("planted")
+        self.sh(self.repo, "python3", "-m", "copier", "update", "--trust", "--defaults", "--quiet", "--vcs-ref", "HEAD")
+        head = self.sh(self.template, "git", "rev-parse", "--short", "HEAD").strip()
+        self.assertIn(f"_commit: {head}", self.read(".copier-answers.yml"))
         self.assertIn("PLANTED: no", self.read("AGENTS.md"))
         self.assertIn("- OUR RULE.", self.read("AGENTS.md"))
         self.assertIn("OUR TEXT.", self.read("www/index.html"))
         self.assertNotIn("PLANTED PAGE", self.read("www/index.html"))
         self.assertFalse((self.repo / "backlog" / "04-slice-1.md").exists())
-        self.assertIn("Project template updated to v99.0.0", self.read("docs/CHANGELOG.md"))
+        self.assertIn(f"Project template updated to {head}", self.read("docs/CHANGELOG.md"))
+        self.assertIn("node_modules/preact", self.read("package-lock.json"))
+        self.sh(self.repo, "npm", "ci", "--dry-run", "--no-fund", "--no-audit")
         self.assertIn("verify: OK", self.sh(self.repo, "sh", "scripts/guard/verify.sh", "--base", "HEAD"))
+        self.commit("updated")
+        self.sh(self.repo, "python3", "node_modules/toolkit/template/tasks.py", "nightly")
+        nightly = self.read(".github/workflows/full-nightly.yml")
+        self.assertRegex(nightly, r"TOOLKIT_REF: [0-9a-f]{40}")
+        self.commit("nightly")
+
+    def test_2b_a_conflict_is_named(self):
+        self.change(self.repo, "AGENTS.md", "PLANTED: no", "OURS: no")
+        self.commit("own router line")
+        self.change(self.template / "template" / "files", "AGENTS.md.jinja", "PLANTED: no", "THEIRS: no")
+        self.commit_template("again")
+        out = self.sh(self.repo, "python3", "-m", "copier", "update", "--trust", "--defaults", "--quiet", "--vcs-ref", "HEAD")
+        self.assertIn("CONFLICT. Resolve the marks in: AGENTS.md", out)
 
     def test_3_adoption_adds_files_and_changes_none_of_the_app(self):
         old = self.top / "old"

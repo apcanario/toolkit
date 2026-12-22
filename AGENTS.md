@@ -35,4 +35,4 @@ CI (`.github/workflows/ci.yml`) runs on every push and pull request:
 
 ## Releases
 
-Consuming repos pin a git tag (`#v0.5.0` for npm, `@v0.5.0` for pip). Bump `package.json`, `pyproject.toml`, `CHANGELOG.md`, the README install example and `toolkit_dep` in `copier.yml` together when cutting a new tag.
+Consuming repos pin a git tag (`#v0.5.0` for npm, `@v0.5.0` for pip). Bump `package.json`, `pyproject.toml`, `CHANGELOG.md` and the README install example together when cutting a new tag.

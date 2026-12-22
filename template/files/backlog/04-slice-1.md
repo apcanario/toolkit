@@ -13,4 +13,4 @@ claim:
 ---
 
 # Build slice 1
-The first narrow and complete path through the app. The plan stage writes what it is.
+The first narrow and complete path through the app. The plan stage writes what it is. It also adds the nightly full run: `python3 node_modules/toolkit/template/tasks.py nightly` (a change in `.github/` needs the label `guard-change` on the pull request).

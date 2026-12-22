@@ -16,10 +16,10 @@ mkdirSync(join(dist, 'kit'));
 for (const file of ['kit.css', 'kit.js', 'tokens/base.css']) cpSync(join(ui, file), join(dist, 'kit', file.split('/').pop()));
 
 const walk = d => readdirSync(d).sort().flatMap(f => statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]);
-const files = walk(dist).filter(f => !f.endsWith('sw.js'));
+const files = walk(dist);
 const hash = createHash('sha256');
 for (const f of files) hash.update(relative(dist, f)).update(readFileSync(f));
 const list = ['./', ...files.map(f => './' + relative(dist, f).split(sep).join('/'))];
-const sw = join(dist, 'sw.js');
-writeFileSync(sw, readFileSync(sw, 'utf8').replace('__VERSION__', hash.digest('hex').slice(0, 12)).replace('__FILES__', JSON.stringify(list)));
+writeFileSync(join(dist, 'sw.js'), readFileSync(join(root, 'tools', 'sw.js'), 'utf8')
+  .replace('__VERSION__', hash.digest('hex').slice(0, 12)).replace('__FILES__', JSON.stringify(list)));
 console.log(`build: dist/ (${list.length - 1} files)`);

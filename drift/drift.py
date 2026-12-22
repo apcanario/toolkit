@@ -175,14 +175,18 @@ def version_of(toolkit):
 
 
 def template(files, toolkit):
-    """The tag that `copier` wrote in .copier-answers.yml against the toolkit's version."""
+    """The commit that `copier` wrote in .copier-answers.yml against this toolkit: do copier.yml or template/ differ?"""
     hit = re.search(r"(?m)^_commit:\s*['\"]?([^'\"\s]+)", text(files, ".copier-answers.yml"))
-    have = re.match(r"v?(\d+)\.(\d+)\.(\d+)", hit.group(1)) if hit else None
-    now = version_of(toolkit)
-    if have and tuple(map(int, have.groups())) >= tuple(map(int, now.split("."))):
+    if not hit:
+        return [("template", "template", ".copier-answers.yml names no template commit", "template")]
+    have = hit.group(1)
+    got = subprocess.run(["git", "-C", str(toolkit), "diff", "--quiet", have, "HEAD", "--", "copier.yml", "template"],
+                         capture_output=True, text=True)
+    if got.returncode == 0:
         return []
-    what = f"template {hit.group(1)} is behind v{now}" if have else ".copier-answers.yml names no template version"
-    return [("template", "template", what, "template")]
+    if got.returncode != 1:
+        raise NotChecked(f"template: the toolkit at {toolkit} does not have commit {have} (clone it with its full history)")
+    return [("template", "template", f"template {have} is behind the toolkit's commit", "template")]
 
 
 def profile_of(files):
@@ -458,7 +462,7 @@ def repairs(row, cfg):
         elif repair == "guard":
             line = f"`python3 ../toolkit/guard/install.py ../{name}` (an agent needs Pedro's yes: deny rules)"
         elif repair == "template":
-            line = f"`cd ../{name} && uvx --from copier=={COPIER} copier update --trust --defaults` (on a branch)"
+            line = f"`cd ../{name} && uvx --from copier=={COPIER} copier update --trust --defaults --vcs-ref main` (on a branch)"
         elif repair == "skills":
             line = f"`python3 {cfg['skills_name']} sync ../{name}`"
         elif repair.startswith("prune:"):

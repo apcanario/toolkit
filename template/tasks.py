@@ -12,6 +12,7 @@ import sys
 TOOLKIT = pathlib.Path(__file__).resolve().parent.parent
 FLOWS = {"full-nightly.yml": TOOLKIT / "workflows" / "full-nightly.yml",
          "design-baselines.yml": TOOLKIT / "design" / "design-baselines.yml"}
+LATER = ("full-nightly.yml",)  # slice 01 adds it: `python3 node_modules/toolkit/template/tasks.py nightly`
 
 
 def run(*args):
@@ -22,12 +23,14 @@ def run(*args):
     subprocess.run([exe, *map(str, args[1:])], check=True)
 
 
-def flows(repo):
+def flows(repo, add=()):
     """The nightly run checks the toolkit out at the tag that package.json pins."""
     import json
     pin = json.loads((repo / "package.json").read_text(encoding="utf-8"))["devDependencies"]["toolkit"]
     ref = pin.rsplit("#", 1)[1] if "#" in pin else "v" + json.loads((TOOLKIT / "package.json").read_text())["version"]
     for name, src in FLOWS.items():
+        if name in LATER and name not in add and not (repo / ".github" / "workflows" / name).is_file():
+            continue
         text = src.read_text(encoding="utf-8").replace("TOOLKIT_REF: v0.3.0", f"TOOLKIT_REF: {ref}")
         (repo / ".github" / "workflows" / name).write_text(text, encoding="utf-8", newline="\n")
 
@@ -46,10 +49,27 @@ def note(repo):
         path.write_text(text, encoding="utf-8", newline="\n")
 
 
+def after(repo, adopt):
+    """Runs when the update has put the product's own lines back: only then is package.json whole."""
+    names = subprocess.run(["git", "grep", "-lE", "^(<<<<<<< before updating|>>>>>>> after updating)$"],
+                           cwd=repo, capture_output=True, text=True).stdout.split()
+    if names:
+        print("template: CONFLICT. Resolve the marks in: " + ", ".join(names) + "\n"
+              "    then run: npm install --package-lock-only")
+    elif not adopt and (repo / "package.json").is_file():
+        run("npm", "install", "--package-lock-only", "--no-fund", "--no-audit")
+    return 0
+
+
 def main(argv):
     operation, options = argv[0], dict(a.lstrip("-").split("=", 1) for a in argv[1:])
     adopt, android = options.get("adopt") == "True", options.get("android") == "True"
     repo = pathlib.Path.cwd()
+    if operation == "after":
+        return after(repo, adopt)
+    if operation == "nightly":
+        flows(repo, add=LATER)
+        return 0
     # `update` renders the old and the new template into temporary folders first: nothing is run there.
     if operation == "update" and not (repo / ".git").exists():
         return 0
@@ -68,10 +88,9 @@ def main(argv):
     elif not adopt:
         note(repo)
         flows(repo)
-        run("npm", "install", "--package-lock-only", "--no-fund", "--no-audit")
     if operation == "update" and subprocess.run([sys.executable, str(guard), str(repo), "--check"]).returncode:
         print(f"template: the guard is behind. It is not changed by an update (deny rules): with Pedro's yes, run\n"
-              f"    python3 <toolkit>/guard/install.py {repo}")
+              f"    git clone https://github.com/apcanario/toolkit /tmp/toolkit && python3 /tmp/toolkit/guard/install.py {repo}")
     return 0
 
 
