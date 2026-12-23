@@ -16,30 +16,56 @@
   --wmut: #b3b0a6;
   --wline: #4a4944;
   --led: #b3b0a8;
-  --r6: 8px; /** The one radius (spec 8.13, Shapes) and the spacing it names. */
-  --side6: 14px;
-  --gap6: 6px;
-  --group6: 12px;
+  --r: 8px; /** The one radius (spec 8.12, Shapes). */
+  --pad: 14px;
+  --gap: 6px;
+  --group: 12px;
+  --key-gap: 6px;
+  --area-gap: 12px;
+  --hit: 48px; /** smallest touch target */
+  --rowhead: 76px; /** the Play grid's row labels, and the strip's indent under them */
+  --p16: -1; /** Motion (src/ui/motion.ts): playhead in steps, fraction of the bar, fraction of the beat. */
+  --p: 0;
+  --beat: 0;
+  --shade: rgba(0, 0, 0, 0.6);
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-heavy: 800;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-3: 3px;
+  --space-4: 4px;
+  --space-5: 5px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --type-11: 11px;
+  --type-11-5: 11.5px;
+  --type-12: 12px;
+  --type-12-5: 12.5px;
+  --type-13: 13px;
+  --type-14: 14px;
+  --type-15: 15px;
+  --type-16: 16px;
+  --type-17: 17px;
+  --type-19: 19px;
+  --type-20: 20px;
+  --type-22: 22px;
+  --type-24: 24px;
+  --stroke-hair: 1px;
+  --stroke-line: 2px;
+  --stroke-edge: 4px;
   --sans: "grv/DM Sans", sans-serif;
   --on: #2b2a27;
   --amount: #3c3b37;
   --rim: #3c3b37;
   --cap: #eeebe4;
-  --shade: rgba(0, 0, 0, 0.6);
-  --hit: 48px;
   --wipe: 0.14s;
   --step: 0.5s;
-  --bg: var(--body); /** The look-3 names that style.css reads, pointed at look 6's, so a part that look6.css does not restyle still lands on look 6. */
-  --card: var(--key);
-  --line: var(--track);
-  --grid: var(--wline);
-  --text: var(--ink);
-  --dim: var(--mut);
-  --mute: var(--led);
-  --r: var(--r6);
-  --gap: var(--gap6);
-  --group: var(--group6);
-  --pad: var(--side6);
 }
 :host([data-mode="dark"]) {
   --red: #d65a48;
