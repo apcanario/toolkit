@@ -2,17 +2,22 @@
 // A change of look costs nothing here while the group is out of sight: it is dressed when it comes near. The sound is off until a person turns it on.
 import * as handpan from './instruments/handpan.js';
 import * as pad from './instruments/touch-pad.js';
+import * as dial from './instruments/dial.js';
+import { level } from './instruments/meter.js';
 import { mount } from './core.js';
 import { after, cellsOf, dress, instruments, now, worn } from './board.js';
-import { glide, sound, struck, wake } from './board_sound.js';
+import { glide, sound, struck, turned, wake } from './board_sound.js';
 
-const section = document.getElementById('instruments'), host = document.getElementById('played'), KINDS = { handpan, 'touch-pad': pad, 'harmony-pad': pad };
+const section = document.getElementById('instruments'), host = document.getElementById('played'), KINDS = { handpan, 'touch-pad': pad, 'harmony-pad': pad, dial, 'number-drag': dial, fader: dial };
 const names = Object.keys(instruments.bare).filter(name => KINDS[name]), root = host?.attachShadow({ mode: 'open' }), boxes = {};
 /** What the look draws on the instrument of a cell, by the name of the cell: two instruments can be one part. It is asked again after a change of the mode: a canvas has the old colours. */
 export const draw = (cell, look) => { const name = cell.dataset.cell, own = globalThis.switchboardLooks?.[look]?.[name]; if (own) KINDS[name].wear(cell.querySelector('[data-part]'), own); };
 let roots = 0;
-/** The hits of a root, and its fingers on a pad, make the sound of the page. */
-export const listen = at => { const id = ++roots; at.addEventListener('partchange', e => { if (e.detail.strength) struck(e.detail); else if (e.detail.phase) glide(`${id} ${e.target.closest('[data-cell]').dataset.cell}`, e.detail); }); };
+// a fader is heard, and its meter shows what is heard: as long as a hand moves it, and a moment more
+const quiet = new WeakMap();
+function show(part, at) { const meter = part.querySelector('[data-part="meter"]'); if (!meter) return; clearTimeout(quiet.get(meter)); level(meter, at); quiet.set(meter, setTimeout(level, 400, meter, 0)); }
+/** The hits of a root, its fingers on a pad and what a dial says make the sound of the page. */
+export const listen = at => { const id = ++roots; at.addEventListener('partchange', e => { if (e.detail.strength) struck(e.detail); else if (e.detail.phase) glide(`${id} ${e.target.closest('[data-cell]').dataset.cell}`, e.detail); else if (KINDS[e.target.closest('[data-cell]').dataset.cell] === dial) { turned(e.target.dataset.form, e.detail); show(e.target, e.detail.at); } }); };
 /** The cell of an instrument, for a copy. */
 export const cellOf = name => boxes[name]?.shadowRoot.querySelector('[data-cell]');
 export const isPlayed = name => names.includes(name);

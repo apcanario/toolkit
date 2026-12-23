@@ -283,8 +283,16 @@ test.describe('touch', () => {
     await expect.poll(() => said()).toEqual([`${groovebox(40, 74, 0, 100)} %`, true]);
     await f.move(1, { x: s.x, y: s.y - 78 });
     await expect.poll(async () => (await said())[0]).toBe(`${groovebox(40, 78, 0, 100)} %`);
+    // the hand is still over it when the finger is past it: the words stay until it is up, at the left; with no room there, at the right
     await f.move(1, { x: s.x, y: s.y - 10 });
-    await expect.poll(async () => (await said())[0]).toBe(null);
+    await expect.poll(async () => (await said())[0]).toBe(`${groovebox(40, 10, 0, 100)} %`);
+    expect([await has(page, 'data-right')]).toEqual([false]);
+    await f.up(1);
+    expect((await said())[0]).toBe(null);
+    await page.evaluate(() => { const b = document.querySelector('.box') as HTMLElement; b.style.width = '104px'; });
+    const e = await surface(page);
+    await f.down(1, e); await f.move(1, { x: e.x, y: e.y - 74 });
+    await expect.poll(() => has(page, 'data-right')).toBe(true);
     await f.up(1);
     await f.down(1, { x: n.x - n.w / 2 + 30, y: n.y }); await f.move(1, { x: n.x - n.w / 2 + 30, y: n.y - 23 });
     await expect.poll(() => said(1)).toEqual(['102', true]);

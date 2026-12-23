@@ -58,7 +58,7 @@ def page() -> str:
     lib = board.small("".join((UI / "lib" / f).read_text("utf-8") for f in ("lib.css", "instruments/dial.css", "instruments/meter.css")))
     frame = board.small((HERE / "mixer.css").read_text("utf-8"))
     head, sections = [], []
-    script = [pan.module(UI / "lib" / "core.js", "core"), pan.module(LIB / "dial.js", "dial"), pan.module(LIB / "meter.js", "meter")]
+    script = [pan.module(UI / "lib" / "core.js", "core"), pan.module(LIB / "frames.js", "frames"), pan.module(LIB / "dial.js", "dial"), pan.module(LIB / "meter.js", "meter")]
     for group, folders in LOOKS:
         cells = []
         for path in folders:

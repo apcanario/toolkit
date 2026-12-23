@@ -116,7 +116,7 @@ A session makes the behaviour, the contract, the tests, the look of the source a
 |---|---|---|
 | 0 | handpan | done: it proves the contract for a DOM look and a canvas look |
 | 1 | touch pad, harmony pad | done (steps I3 and I4), in all 13 looks and on the switchboard: one part, `touch-pad`; lanes are data of it |
-| 2 | dial, number to drag, fader and meter | outside music too; one source, with the role of a slider and no keys yet |
+| 2 | dial, number to drag, fader and meter | done (step I5), in all 13 looks and on the switchboard: one part, `dial`, in three layouts, and `meter` |
 | 3 | step grid, queued switch | plain buttons in rows: names and keys are sure; a week plan is the same grid |
 | 4 | lane with a playhead, transport, beat lights, play button | they show what batches 0 to 3 play, and share one clock |
 | 5 | native select, stepper, lock chips, colour chips | the holes that a form meets first; small |
@@ -212,3 +212,29 @@ One layout, `ui/lib/instruments/touch-pad.css`. The first four are of step I3; t
 | eightbit | the front of a house with one window lit, "Slider" | the house cut open, a floor for each note |
 
 To play: `docs/plans/i4/pads.html`. `docs/plans/i4/four-fingers.jpg` has four fingers on all 26, `*-beside-model.jpg` each new look beside its model.
+
+## 8. The dial, the number, the fader and the meter in the 13 looks (step I5)
+
+**Two parts, not four.** `ui/lib/instruments/dial.js`: one value that a finger drags up and down. A dial, a number and a fader are three layouts of it (`data-form`), for all that a hand does is the same; the length of the way is not (220 px, 400 px, the track), and only a number is typed. `meter.js` is the other one: it is seen and not touched. The slider of the library does not stand up to be the fader: a tap on a native range jumps to the finger, and in groovebox a touch alone changes nothing (`src/ui/components.tsx:360`), so it has no fine drag and no standard value either.
+
+What groovebox does is kept: from anywhere on it, up is more, never in a circle. What came: fine drag (72 px to the side, or Shift), two taps for the standard value, the wheel on the one with the focus, keys, typing, and the value beside a finger that covers it.
+
+One CSS file for each look, `<look>/instruments/dial.css`, for all three and the meter. No look has a script: all is drawn on `--at`, `--level` and `--peak`, so a frame of a meter costs no layout.
+
+| Look | Model (file and line of the app, at the commit in the first comment of the CSS) | Material |
+|---|---|---|
+| esc | the pan, `style.css:43`; the slider and its pearl, `front/parts.css:14` | glass with a groove, and light in the groove as far as the pearl |
+| ram | hues held by a rule, `www/css/app.css:452`; the box that gets full, `:525` | a ring and a block of a hue, and ink comes over it |
+| wado | the bar of the belts, `index.html:4196`; the diagram of a kata, `:2094` | what is reached is a tied belt, what is to come a thin line; a red step in the middle |
+| rdr | one ring of the radar with its tail, `screen.js:117`, `:123`; the ruler, `:134`; the slider, `index.html:51` | a dot that draws its tail; a square on a line |
+| academy | the relief, `kit/viz.py:3601`; the heat matrix, `:3039`; the estimate of a range, `:2930` | contour lines that get bold; cells with heat; a diamond |
+| rstr | two inks and the third, `src/engine/graphics/overprint.ts:35`; dots, `graphics/dots.ts`; the range, `src/app/App.tsx:750` | a halftone that closes up behind the hand |
+| rlx | its own ball, wall, paddle and aim, `ui/fronts/rlx/components.css` "Slider", "Choice", `markup/pager.html` | a ball with eleven dots round it; a wall of bricks with the paddle on it |
+| grv | the dial, the tempo, the fader and the meter as they are, `src/ui/components.tsx:193`, `:360`, `:578`, `src/ui/App.tsx:617` | a flat cap, a dark window, a track in the colour of the instrument |
+| portfolio | the land, `tools/topo.py:640`; the mark of a peak, `:600` | a hill and a slope: drawn in full as far as the orange square |
+| minimal | its own slider and its two sizes, `ui/concepts/minimal/components.css` "Slider" | a black disc, a black block, a large number; red only under a hand |
+| fantasy | its own oculus, flame, serpent and knob, `ui/concepts/fantasy/components.css` "Button", "Slider" | brass on stone, and the flame behind it |
+| scifi | its own ring, glass, grip and lock, `ui/concepts/scifi/components.css` "Slider", "Three panes" | a beam in a ring; brackets lock on what is held |
+| eightbit | its own windows and house, `ui/concepts/eightbit/components.css` "The slot", "Slider" | a clock with windows round it; a lift with a cat, and the floors under it are lit |
+
+To play: `docs/plans/i5/dials.html`, one mixer in 13 looks with a sound. `all-day.jpg` and `all-night.jpg` have a finger on three parts of each; `*-beside-*.jpg` each look beside its model.

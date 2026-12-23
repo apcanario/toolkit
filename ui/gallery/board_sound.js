@@ -59,3 +59,12 @@ export function glide(pad, { phase, finger, at, lane }) {
 }
 /** Each voice ends now. */
 export function hush() { for (const v of voices.values()) for (const [o] of v.sources) o.stop(); voices.clear(); }
+
+// ---- a dial, a number and a fader: a short tone, higher with the value; a fader has one note, and it is louder ----
+let last = 0;
+/** What a dial says, from the detail of partchange. No more than twelve in a second. */
+export function turned(form, { at }) {
+  if (!loud || performance.now() - last < 80) return;
+  last = performance.now();
+  if (form === 'fader') { if (at) tone(50, at * 0.8); } else tone(50 + Math.round(at * 24), 0.35);
+}

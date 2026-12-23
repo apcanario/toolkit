@@ -588,7 +588,16 @@ function glide(pad, { phase, finger, at, lane }) {
 }
 /** Each voice ends now. */
 function hush() { for (const v of voices.values()) for (const [o] of v.sources) o.stop(); voices.clear(); }
-return { sound, wake, tone, struck, glide, hush };
+
+// ---- a dial, a number and a fader: a short tone, higher with the value; a fader has one note, and it is louder ----
+let last = 0;
+/** What a dial says, from the detail of partchange. No more than twelve in a second. */
+function turned(form, { at }) {
+  if (!loud || performance.now() - last < 80) return;
+  last = performance.now();
+  if (form === 'fader') { if (at) tone(50, at * 0.8); } else tone(50 + Math.round(at * 24), 0.35);
+}
+return { sound, wake, tone, struck, glide, hush, turned };
 })();
 const $esc_touch = (() => {
 // esc: nothing moves by itself. The pearl is where the value is, and the ring of light round the finger, in its frame.

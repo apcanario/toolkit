@@ -13,6 +13,7 @@ const WAY = 220, NUMBER_WAY = 400;     // px from one end to the other
 const SLOP = 3;                        // px that a finger that taps may move
 const ASIDE = 72, FINE = 0.2;          // px to the side that make a drag fine, and how much of it counts then
 const COVER = 26;                      // px round the value where a finger is on it
+const BESIDE = 96;                     // px that the words beside a finger need, from the middle of the part
 const TWICE = 350, NEAR = 24;          // ms and px between two taps that are one double tap
 const fingers = new Map(), taps = new WeakMap(), rolled = new WeakMap(), before = new WeakMap(), heard = new WeakSet(); // pointerId -> finger; part -> its last tap; part -> the rest of the wheel; part -> the value before one types; elements with a listener of their own
 let own = false, tapped = false;       // a change that the library itself sends; a focus that comes from a tap
@@ -63,10 +64,18 @@ function placeOfValue(part) {
   return isNumber(input) ? { left: r.left, right: r.left + r.width * 0.62, top: r.top, bottom: r.bottom } : { left: r.left, right: r.right, top: r.top - COVER, bottom: r.bottom + COVER };
 }
 const say = part => set(part, 'data-said', named(part, 'value')?.textContent.trim() ?? inputOf(part).value);
-/** A finger that covers the value gets its words in another place: data-said, drawn by dial.css. */
+/** The left edge of what is seen round a part: of what cuts it, or of the window. */
+function edgeOf(part) {
+  for (let up = part.parentElement; up; up = up.parentElement) if (getComputedStyle(up).overflowX !== 'visible') return up.getBoundingClientRect().left;
+  return 0;
+}
+/** A finger that covers the value gets its words beside it, until it is up: data-said, drawn by dial.css. They are at the left, for most thumbs come from the right; with no room there, at the right. */
 function cover(part, f, e) {
+  if (part.hasAttribute('data-said')) return;
   const { left, right, top, bottom } = f.words, over = e.pointerType !== 'mouse' && e.clientX > left && e.clientX < right && e.clientY > top && e.clientY < bottom;
-  if (over) say(part); else part.removeAttribute('data-said');
+  if (!over) return;
+  part.toggleAttribute('data-right', (left + right) / 2 - BESIDE < edgeOf(part));
+  say(part);
 }
 const wayOf = (part, input) => {
   const track = part.querySelector('[data-thumb]');
@@ -80,6 +89,7 @@ function lift(e, whole = true) {
   part.removeAttribute('data-down');
   part.removeAttribute('data-fine');
   part.removeAttribute('data-said');
+  part.removeAttribute('data-right');
   if (f.told) done(part);
   if (f.moved || !whole || !part.isConnected || offPart(part)) return;
   // a tap: two of them give the standard value. One on a number types it

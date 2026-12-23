@@ -3,12 +3,12 @@
 // It comes from the meters of github.com/apcanario/groovebox at 617f681: src/ui/components.tsx:360 and :578, src/ui/motion.ts (one loop, only what changed is written).
 //   import { level } from './instruments/meter.js';   level(part, 0.7);   level(part, 0.7, '-6 dB')
 import { define, give, isControlled, set } from '../core.js';
+import { still } from './frames.js';
 
 const PART = 'meter', HOLD = 1000, FALL = 0.9; // ms that a peak stays; how much of the whole it falls in a second
 const SAID = 1000, STILL = 200;                // ms between two notes for a screen reader; ms between two pictures with less motion
-const seen = new Map(), low = matchMedia('(prefers-reduced-motion: reduce)');
+const seen = new Map();
 const clamp = v => Math.min(1, Math.max(0, +v || 0));
-const isStill = part => low.matches || part.hasAttribute('data-still');
 let raf = 0;
 
 function draw(part, m) {
@@ -26,13 +26,13 @@ function frame(now) {
   raf = 0;
   for (const [part, m] of seen) {
     if (!part.isConnected) { seen.delete(part); continue; }
-    const still = isStill(part), passed = Math.max(0, now - m.at) / 1000;
-    if (still && now - m.at < STILL && m.now) continue;
+    const calm = still(part), passed = Math.max(0, now - m.at) / 1000;
+    if (calm && now - m.at < STILL && m.now) continue;
     m.at = now;
     // the highest of all the numbers since the last picture: none is lost
     m.now = m.high; m.high = m.last;
     if (m.now >= m.peak) { m.peak = m.now; m.held = now; }
-    else if (now - m.held > HOLD) m.peak = still ? m.now : Math.max(m.now, m.peak - FALL * passed);
+    else if (now - m.held > HOLD) m.peak = calm ? m.now : Math.max(m.now, m.peak - FALL * passed);
     draw(part, m);
     if (now - m.said > SAID || !m.now) say(part, m, now);
     if (!m.now && !m.high && !m.peak) seen.delete(part);
