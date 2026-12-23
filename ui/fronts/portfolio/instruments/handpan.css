@@ -1,0 +1,16 @@
+/* portfolio, the handpan: a round map with nine peaks. The land is one: the contour lines go round each peak and join between them. Where a hand strikes, its own lines are orange for a moment, draw
+   a little nearer. A low note is a broad hill, a high one a steep top. A note of the app draws one orange line round its peak.
+   From github.com/apcanario/portfolio at e51b659. The land and its lines: tools/topo.py:110 (_field), :280 (_lines), :640 (home_terrain). The cross, the code and the orange plate of a peak: :600-625 and
+   design/theme.css:359-373. */
+.survey-of { border-block-width: var(--band-rule); }
+.survey-of > .plaque-of { left: 12px; font-size: 24px; line-height: 1; }
+.summit { border: 0; background: none; }
+.cross-of { position: absolute; left: 50%; top: 32%; width: calc(var(--size) * .32); height: calc(var(--size) * .32); translate: -50% -50%; fill: none; } .summit[data-centre] .cross-of { top: 36%; width: calc(var(--size) * .26); height: calc(var(--size) * .26); }
+.cross-of .xo { stroke: var(--x-edge); stroke-width: 6; } .cross-of .x { stroke: var(--orange); stroke-width: 3.2; }
+/* the code of the peak and its count, on the ground */
+.tag-of { position: absolute; left: 50%; top: 50%; translate: -50% 0; display: flex; font: 700 max(12px, var(--size) * .235)/1.25 var(--mono); border-radius: 3px; } .summit[data-centre] .tag-of { font-size: max(14px, var(--size) * .19); }
+.code-of { padding: 0 3px; background: var(--ground); color: var(--ink); } .count-of { padding: 0 3px 0 0; background: var(--ground); color: var(--ink); font-weight: 400; }
+.summit[data-down] .code-of { background: var(--ink); color: var(--ground); }
+.summit:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
+.summit:disabled { cursor: default; } .summit:disabled .x { stroke: var(--quiet); } .summit:disabled .count-of { color: var(--quiet); }
+@media (hover: hover) { .summit:hover:not(:disabled) .code-of { text-decoration: underline var(--row-rule); text-underline-offset: 2px; } }

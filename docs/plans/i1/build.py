@@ -119,7 +119,7 @@ def module(path: Path, name: str) -> str:
 
 def page() -> str:
     bare = (LIB / "handpan.html").read_text("utf-8")
-    lib = board.small((UI / "lib" / "lib.css").read_text("utf-8") + (LIB / "instruments.css").read_text("utf-8"))
+    lib = board.small((UI / "lib" / "lib.css").read_text("utf-8") + (LIB / "instruments.css").read_text("utf-8") + (LIB / "handpan.css").read_text("utf-8"))
     head, body, script = [], [], [module(UI / "lib" / "core.js", "core"), module(LIB / "handpan.js", "handpan")]
     for group, folders in LOOKS:
         cells = []

@@ -1,0 +1,10 @@
+/* scifi, the handpan: a round instrument of light, seen from over it. Each note is a disc of glass on the ring, with its arc on the rim. A hit is answered: the disc and its arc are lit, and the brackets lock on it for a
+   moment in the signal colour. A note of the app lights the edge, with no lock.
+   From the parts of this look: ../components.css, "Pager" (the ring and its ticks), "Three panes" (the lock), "Sheet" (the glass and its beam). */
+.deck-of > .call-of { left: var(--side); font-size: 25px; }
+.node { display: grid; place-items: center; border: 0; background: none; }
+.id-of { position: relative; font-size: max(14px, var(--pan) * .055); font-weight: 500; line-height: 1; } .oct-of { font-size: .74em; color: var(--faint); } .node[data-centre] .id-of { font-size: max(18px, var(--pan) * .08); }
+.node[data-hit] .oct-of { color: inherit; }
+.node:focus-visible { outline: 2px solid var(--words); outline-offset: 3px; }
+.node:disabled { cursor: default; color: var(--faint); }
+@media (hover: hover) { .node:hover:not(:disabled) .id-of { text-decoration: underline 1px; text-underline-offset: 4px; } }

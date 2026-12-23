@@ -80,10 +80,10 @@ test('every control shows the focus, and the controls of the page show a hover',
     await page.goto(`${FILE}?theme=${look}`);
     for (const inside of ['', 'toast', 'dialog']) {
       if (inside) await page.locator(inside === 'toast' ? '[data-toasts]' : '[data-opens]').click();
-      const at = page.locator(inside === 'dialog' ? 'dialog :is(button, input)' : inside ? '[data-el="note"] button' : '[data-cell] > :not(dialog, [data-part="toast"]) :is(button, input, summary)');
+      const at = page.locator(inside === 'dialog' ? 'dialog :is(button, input)' : inside ? '#grid [data-el="note"] button' : '#grid [data-cell] > :not(dialog, [data-part="toast"]) :is(button, input, summary)');
       await page.waitForTimeout(400);
       // a note or a sheet can open by growing: its controls have their size when it is at rest, and a busy browser begins late
-      if (inside) await expect.poll(() => page.locator(inside === 'toast' ? '[data-el="note"]' : 'dialog').evaluate(e => e.getAnimations({ subtree: true }).filter(a => 'transitionProperty' in a).length), { message: `${look}: the ${inside} is at rest` }).toBe(0);
+      if (inside) await expect.poll(() => page.locator(inside === 'toast' ? '#grid [data-el="note"]' : 'dialog').evaluate(e => e.getAnimations({ subtree: true }).filter(a => 'transitionProperty' in a).length), { message: `${look}: the ${inside} is at rest` }).toBe(0);
       await page.keyboard.press('Shift'); // the last input is the keyboard, so focus() shows the mark
       expect(await at.count()).toBeGreaterThan(1);
       for (const el of await at.all()) {
@@ -113,6 +113,10 @@ test('axe finds no fault in any look and mode, with the sheet, the toast and an 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const look of LOOKS) for (const mode of MODES) for (const open of [false, true]) {
     await page.goto(`${FILE}?theme=${look}&mode=${mode}`);
+    // the instrument gets its look when a person comes near: axe reads it when it is dressed and at rest, not in the middle of that
+    await page.locator('#instruments').evaluate(e => e.scrollIntoView());
+    await expect.poll(() => page.locator('#played').evaluate(e => [!!e.shadowRoot!.querySelector('[data-part]')!.className, e.shadowRoot!.getAnimations().length].join()), { message: `${look} ${mode}: the instrument is dressed and at rest` }).toBe('true,0');
+    await page.evaluate(() => scrollTo(0, 0));
     if (open) {
       await page.getByRole('textbox', { name: 'Day' }).fill('99');
       await page.locator('[data-toasts]').click();

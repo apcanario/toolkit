@@ -25,6 +25,16 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 
 **What may come in.** A standard part: two apps need it, or one app and a WAI-ARIA pattern. An instrument (`instruments/`, a part that no form has: the first is `handpan`): one app is enough, and it worked in that app first. Its contract and the list: `docs/plans/2026-12-23-components.md`.
 
+**The instruments.** `ui/lib/instruments/` is the behaviour, `<look>/instruments/<part>.{html,css,js}` the drawing: all 13 looks have the handpan. On the switchboard they are a group of their own after the parts (`"instruments"` in `ui/gallery/board.json`), with one switch for the sound of the page, off at the start. All of them on one page, to play: `docs/plans/i2/handpans.html` (`docs/plans/i2/build.py` writes it).
+- **The places and the gestures belong to the part, and a look never changes them.** The layout is a file of the part, `ui/lib/instruments/handpan.css`, one for all 13 looks: the round pan of esc. A field never moves, grows or shrinks, not at rest and not in a hit. A look decides the material, the colour, the line, the type, the light, what is drawn in a field and round the pan, and how a hit shows. A hit is quiet: at its field, thin, and gone soon.
+- The parts of the drawing are children of the part, side by side with the fields. `data-pan` gives one the box of the pan and puts it under the fields, where it holds a finger so that a slide can begin between two of them; `data-pan="over"` puts it over them and it takes no touch. `--pan` is the width of the pan and `--size` that of a field: type and marks can be a share of them.
+- A name that changes its ink on the light of a hit changes back while the light goes, in an animation of the same length, and not with `data-hit`: that stays for 1.4 s.
+- The markup of a look has the place of a field two times: the one with `data-centre`, first, and the one for each other field. An element with a `data-el` that the part does not have (a canvas) is the look's own.
+- A class of `components.css` works in it too, so look that a new class is not there already: `.foot`, `.spot` and `.floor` were.
+- A field is 48 px or more, in a tile of 288 by 340 px and larger. It is measured with a finger: the middle and 23 px to each side are of the same field.
+- `now` of `frame()` can be a little earlier than the time of the note: no age under 0. A canvas has no size while its tile is out of the page: draw nothing. A canvas that reads no colours yet gives back `false`, and is asked again.
+- A drawing that costs much is worked out one time for each size, and a frame only adds up (the land of portfolio).
+
 **The pads** (`instruments/touch-pad.js`): one part, two uses. A touch pad is two native ranges, a surface and as many `finger` elements as it takes fingers; with `lane` elements it is a harmony pad (`instruments/harmony-pad.html`), and each look draws that in a file of its own. The app says what a release does (`data-release="stay"`, `"home"`, `"none"`), listens to `partchange` (`phase`, `finger`, `x`, `y`, `lane`, `crossed`), and may write other lanes at each chord: a finger that is held keeps its height and is told its new lane. `place(part, x, y)` shows a value of the app itself. The layout is of the library (`instruments/touch-pad.css`) and the same in each look: a look has no box of its own for the surface, a lane or a name. The whole contract: `instruments/touch-pad.json`; to play: `docs/plans/i3/pads.html`.
 
 **Use a part.** `import './slider.js'; import { mount } from './core.js'; mount(document);` and write the markup with `data-part` and `data-el`: `parts/<part>.html` is the bare markup, `parts/<part>.json` the contract. `mount()` gives back `stop()`; a second mount of one root throws.
@@ -64,6 +74,7 @@ From the first one, esc (2026-12-23; its sheet: `docs/plans/2026-12-23-library-r
 **3. Take the files with the lock.**
 ```
 python3 <toolkit>/ui/take.py choice sheet slider --into lib     # core.js and lib.css come too; lib/lock.json has the commit and each sha256
+python3 <toolkit>/ui/take.py handpan --into lib                 # an instrument: lib/instruments/handpan.js, its layout handpan.css, and instruments.css. The app draws it and makes the sound
 python3 <toolkit>/ui/take.py --into lib                         # later: the same parts, at the commit of the clone
 python3 <toolkit>/ui/take.py --check lib                        # names a file that was edited by hand
 ```
@@ -88,6 +99,7 @@ The traps:
 - **One part in all looks.** A tap on the name of a part, or `?part=button`: live copies, one mode for all. The name of a look opens the board in it. Escape and the way back close it.
 - **Playground systems.** In the view of one part each has the word "playground"; under the grid stands `board_build.PUSHED`. What is drawn for the gallery is in `app.toml` (`new`), for us and the checks: the page does not say it.
 - **Under the grid.** The foundations of the look (`board_foundations.py`) and the records. `records.json` is written by the build from the file sizes and from `out/swap.json`, which the test "CPU 6x" writes. The page shows no other number about itself.
+- **Instruments.** `board_instruments.js` puts them in, so with no script the group is not there, and the page of one look has none. Out of sight a change of look writes nothing in it; it is dressed one screen before it is seen. A look with no drawing of any of them: the group stays away in it.
 - **No script.** The grid is dressed by the build (`board_still.py` does what `dress()` of `board.js` does; a test holds them equal).
 
 ## A site with a frame of its own
@@ -100,6 +112,7 @@ board_build.write_files(board, out, {name: html})  # grid.css, board.js, files.j
 board_build.grid(board, look, links, "div")        # the dressed grid with its captions; one link has data-look="<name>"
 board_build.switches(board, current, href)         # the insides of #bar in two groups, each switch a link that board.js makes a button
 board_build.dots(board, dark)                      # the numbers of the bar (on :root) and the colours of the dots; `dark`: the site's selector of the dark mode
+board_build.instruments(board)                     # the group of the instruments, or "". With no such element in the page there is none, and nothing else changes
 board_build.data(board)                            # for <script type="application/json" id="fronts">
 board_build.foundations(look)                      # colour, type, space, shape, motion
 ```
@@ -107,7 +120,7 @@ board_build.foundations(look)                      # colour, type, space, shape,
 The page runs `files.js`, its own script, then `board.js`. Its own script may add to the one hook:
 
 ```js
-switchboard.load(name)              // a promise of { css, markup, under }; files.js has it
+switchboard.load(name)              // a promise of { css, markup, under, instruments }; files.js has it
 switchboard.shown({ theme, mode })  // in the frame of each swap and change of mode, and at the start
 switchboard.failed(name, error)     // true: the page gave its own answer. Else #said says it
 ```
