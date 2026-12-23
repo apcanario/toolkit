@@ -10,6 +10,14 @@
 
 Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. rdr and rstr are drawn the same way (step S6). portfolio and wado too (steps S7 and S8b), academy and rlx (step S8), grv (step S7b): all nine. The page is built (step S9). Next row of the plan: S10 (the portfolio takes S9). The four playground systems are on the page too (step S14c).
 
+## Open from I2 (the handpan in all 13 looks, on the switchboard)
+- Pedro plays `docs/plans/i2/handpans.html` on a phone: is each hit quiet enough, and which material is the weakest.
+- The next instrument (touch pad, harmony pad): its name in `"instruments"` of `ui/gallery/board.json` and its file in `KINDS` of `ui/gallery/board_instruments.js`. `#played` of `page.css` keeps the height of one row: a phone with two needs two.
+- The portfolio (its pinned copy of the board): `instruments(board)` after the grid, `instruments.js` of each look comes from `write_files()`. Without it nothing changes there.
+- `docs/plans/i2/forms.py` writes the carving of fantasy; its eyes are on the circle of the layout. If the ring of `handpan.css` changes, the carving must too.
+- `data-pan` holds a finger on the whole pan, so on a phone the page scrolls beside the pan and not on it. A person who only wants to scroll past it must know that: not seen on a phone.
+- Not seen: a real phone, a screen reader, a pen; the sound was counted, not heard.
+
 ## Open from I3 (touch pad, harmony pad)
 - Pedro plays `docs/plans/i3/pads.html` on a phone and says which looks come next; then batch 2 of `docs/plans/2026-12-23-components.md` (dial, number to drag, fader and meter).
 - `wear()`, the one frame loop, is in `handpan.js` and in `touch-pad.js`: one file for both when no other session has the handpan open.
@@ -17,9 +25,6 @@ Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/li
 - Not seen: a real phone, a screen reader, a pen.
 
 ## Open from I1 (the first instrument)
-- Pedro plays `docs/plans/i1/handpan.html` on a phone and says if the other nine looks get a handpan, or if batch 1 comes first (`docs/plans/2026-12-23-components.md`, 2).
-- `ui/take.py` does not take a file of `ui/lib/instruments/`: it needs the folder, and `../core.js` in the copy.
-- The switchboard: part 6 of the plan. `joined()` of `board_build.py` reads `./` imports only.
 - Not seen: a real phone, a screen reader, a pen.
 
 ## Open from G11 (library repairs, after esc)

@@ -31,6 +31,7 @@ jobs:
       - name: Install the packages and Chromium
         run: |
           npm ci
+          python3 guard/fetch_browser.py chromium # a slow download of the packages is tried again
           npx playwright install --with-deps chromium
 
       - name: Install media kit dependencies (same Playwright version, same Chromium; ffmpeg for the clips)
@@ -89,6 +90,7 @@ jobs:
       - name: Install the packages and Chromium
         run: |
           npm ci
+          python3 guard/fetch_browser.py chromium # a slow download of the packages is tried again
           npx playwright install --with-deps chromium
 
       - name: Component kit (names and literals, gallery current, behaviour, rule pack on the gallery)
@@ -129,6 +131,7 @@ jobs:
       - name: Install the packages and the browser
         run: |
           npm ci
+          python3 guard/fetch_browser.py "$BROWSER" # a slow download of the packages is tried again
           npx playwright install --with-deps "$BROWSER"
 
       - name: Library and switchboard (the parts, the board at each width, each look)
@@ -156,6 +159,7 @@ jobs:
       - name: Install the packages and Chromium
         run: |
           npm ci
+          python3 guard/fetch_browser.py chromium # a slow download of the packages is tried again
           npx playwright install --with-deps chromium
 
       - name: Verify rule pack (dist up to date, then the planted-fault tests)

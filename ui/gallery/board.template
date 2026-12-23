@@ -12,6 +12,7 @@
 <header><h1>Systems</h1><p>{looks} looks, {parts} parts, {libraries} library</p>{back}</header>
 <div id="bar">{bar}</div>
 {grid}
+{instruments}
 <section id="compare" aria-labelledby="compare-name" hidden><header><h2 id="compare-name" tabindex="-1"></h2><button id="compare-close" type="button">All parts</button></header><ul id="compare-list"></ul></section>
 <div id="under">{under}</div>
 {script}

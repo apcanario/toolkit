@@ -1,23 +1,12 @@
-/* minimal, the handpan: opened out along the grid. The low note is the tall block in the middle, and the others go out from it, left and right in turn, each one shorter: the order of the two hands
-   on the instrument. A block that is struck goes down, one unit too far, and its name is large while it sounds; what stands beside it gives way by one unit. It climbs back in steps of a beat.
-   The hand is the one colour: it fills the block at once and goes out at the right. A note of the app moves its block and has no colour.
-   From the parts of this look: ../components.css, "Button" (the block that comes down), "Slider" (the number stands where the value is), and the two sizes. */
-.organ { height: 100%; --cols: var(--fields); --col: calc(100cqw / var(--cols)); }
-.organ > .pipe { --large: min(var(--col) * .9, 64px); }
-.organ > .title { position: absolute; left: var(--edge); top: 12px; font-size: min(18cqw, 74px); line-height: .86; letter-spacing: -.055em; width: min-content; }
-.pipe { position: absolute; bottom: 0; height: calc(var(--high) + 48px); width: var(--col); display: block; font-size: clamp(13.800px, 3.900cqw, 17px); outline-offset: -3px;
-  --step: round(up, var(--rank) / 2, 1); --side: calc(1 - 2 * mod(var(--rank), 2)); left: calc(var(--col) * (round(up, (var(--fields) - 1) / 2, 1) + var(--side) * var(--step)));
-  --high: calc(66cqh - 6.600cqh * (var(--rank) - 1) * .9); }
-.pipe[data-centre] { --high: 74cqh; }
-.fall { position: absolute; left: 0; right: 2px; bottom: 0; height: var(--high); background: var(--ink); overflow: hidden; }
-.hand { position: absolute; inset: 0; background: var(--hand); clip-path: inset(0 0 0 100%); }
-.pipe[data-down] .hand { clip-path: inset(0); }
-.pipe .name { position: absolute; left: 0; right: 2px; bottom: calc(var(--high) + 5px); text-align: center; line-height: .92; white-space: nowrap; }
-.pipe[data-hit] .name { font-size: var(--large); letter-spacing: -.05em; }
-.unsaid { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-/* held: the block stays down */
-.pipe > * { transition: translate var(--move) var(--way); } .pipe[data-down] > * { translate: 0 calc(4 * var(--bar)); }
-/* the mark of the focus is on the block, not round the place to hit */
-.pipe:focus-visible { outline: 0; } .pipe:focus-visible .fall::after { content: ""; position: absolute; inset: 4px; border: 3px solid var(--paper); }
-.pipe:disabled .fall { background: none; box-shadow: inset 0 0 0 1px var(--thin); }
-@media (hover: hover) { .pipe:hover:not(:disabled) .fall { box-shadow: inset 0 var(--bar) 0 var(--hand); } }
+/* minimal, the handpan: nine black discs on white, and nothing else. Two sizes: the low note is large, the others are small. The hand is the one colour: it stands in the edge of the disc for a beat, as a ring of one unit,
+   and goes out at the right in steps, as it goes through each part of this look. The name is never touched. A note of the app is the same ring in white.
+   From the parts of this look: ../components.css, "What one presses" (the colour comes at the left and goes at the right), the unit --bar and the two sizes. */
+.plate-of > .title { left: 12px; font-size: 24px; letter-spacing: -.05em; }
+.spot-of { display: grid; place-items: center; background: var(--ink); color: var(--paper); }
+.spot-of > .name { font-size: calc(var(--pan) * .056); line-height: 1; letter-spacing: -.02em; transition: none; } .spot-of[data-centre] > .name { font-size: calc(var(--pan) * .15); letter-spacing: -.05em; }
+.oct-of { font-size: .55em; vertical-align: .5em; margin-left: .08em; letter-spacing: 0; }
+.ring-of { position: absolute; inset: 0; border-radius: 50%; border: max(2.5px, var(--size) * .055) solid var(--hand); clip-path: inset(0 0 0 100%); } .spot-of[data-hit="app"] > .ring-of { border-color: var(--paper); border-width: 2px; margin: 3px; }
+.spot-of[data-down] > .ring-of { clip-path: inset(0); }
+.spot-of:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.spot-of:disabled { background: none; box-shadow: inset 0 0 0 1px var(--thin); color: var(--thin); cursor: default; }
+@media (hover: hover) { .spot-of:hover:not(:disabled, [data-down]) { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--hand); } }

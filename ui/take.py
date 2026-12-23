@@ -2,6 +2,7 @@
 """An app takes files of the behaviour library (ui/lib/) by copy, with a lock that says which commit they come from.
 
     python3 <toolkit>/ui/take.py choice sheet slider --into <app>/lib     core.js, these parts and lib.css, and lock.json
+    python3 <toolkit>/ui/take.py handpan --into <app>/lib                 an instrument too: it comes in lib/instruments/, with its layout and instruments.css
     python3 <toolkit>/ui/take.py --into <app>/lib                         the parts of the lock again, at the commit of the clone
     python3 <toolkit>/ui/take.py --check <app>/lib                        exit 1, and the name of each file that is not the one of the lock
 
@@ -41,7 +42,8 @@ def check(into: Path) -> list[str]:
             bad.append(f"{name}: missing")
         elif sha(file.read_bytes()) != want:
             bad.append(f"{name}: edited by hand. Change it in {REPO} and take it again")
-    return bad + [f"{p.name}: not in the lock" for p in sorted(into.iterdir()) if p.name not in {*lock["files"], "lock.json"}]
+    found = sorted(p.relative_to(into).as_posix() for p in into.rglob("*") if p.is_file())
+    return bad + [f"{name}: not in the lock" for name in found if name not in {*lock["files"], "lock.json"}]
 
 
 def git(clone: Path, *args: str) -> bytes:
@@ -51,12 +53,19 @@ def git(clone: Path, *args: str) -> bytes:
     return got.stdout
 
 
+def files_of(parts: list[str], clone: Path, commit: str) -> list[str]:
+    """The files of the parts, by the folder that the commit has them in. An instrument is in instruments/, for its import is ../core.js."""
+    there = set(git(clone, "ls-tree", "-r", "--name-only", commit, "--", PATH).decode().splitlines())
+    played = [p for p in parts if f"{PATH}/{p}.js" not in there and f"{PATH}/instruments/{p}.js" in there]
+    return ["core.js", *(f"{p}.js" for p in parts if p not in played), "lib.css", *(f"instruments/{p}{end}" for p in played for end in (".js", ".css") if f"{PATH}/instruments/{p}{end}" in there), *(["instruments/instruments.css"] if played else [])]
+
+
 def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD") -> dict:
     old = locked(into)["files"]
-    names = ["core.js", *(f"{p}.js" for p in sorted(set(parts))), "lib.css"] if parts else list(old)
-    if not names:
+    if not parts and not old:
         raise SystemExit(f"take.py: {into} has no lock.json: name the parts")
     commit = git(clone, "rev-parse", "--verify", f"{at}^{{commit}}").decode().strip()
+    names = files_of(sorted(set(parts)), clone, commit) if parts else list(old)
     bodies = {n: git(clone, "show", f"{commit}:{PATH}/{n}") for n in names}
     # all is read and looked at before one file is written
     mine = [n for n, body in bodies.items() if (into / n).exists() and sha((into / n).read_bytes()) not in (old.get(n), sha(body))]
@@ -64,6 +73,7 @@ def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD") ->
         raise SystemExit(f"take.py: edited by hand, nothing was written: {', '.join(mine)}. Delete or put back, then take again")
     into.mkdir(parents=True, exist_ok=True)
     for name, body in bodies.items():
+        (into / name).parent.mkdir(exist_ok=True)
         (into / name).write_bytes(body)
     lock = {"repo": REPO, "path": PATH, "commit": commit, "files": {n: sha(body) for n, body in bodies.items()}}
     (into / "lock.json").write_bytes((json.dumps(lock, indent=2) + "\n").encode())

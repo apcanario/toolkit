@@ -1,7 +1,8 @@
 // One part in all looks beside each other: a tap on the name of a part. The tiles are copies of the live part, each in a shadow root of its
 // own with the sheets of its look and the library on it, all in one mode. A tap on the name of a look opens the board in that look.
 import { mount } from './core.js';
-import { after, asked, cellsOf, dress, invented, load, lock, now, sheets, stay, want } from './board.js';
+import { after, asked, cellsOf, dress, invented, load, lock, now, sheets, stay, want, worn } from './board.js';
+import { cellOf, draw, isPlayed, listen } from './board_instruments.js';
 
 const view = document.getElementById('compare');
 if (view) {
@@ -10,7 +11,7 @@ if (view) {
   // a tile is one cell: no tracks. In a copy the sheet has no next look
   const ONE = new CSSStyleSheet();
   ONE.replaceSync('[data-cell] { height: 100%; } [data-el="next"] { display: none !important; }');
-  const captions = Object.fromEntries([...host.querySelectorAll('.cap')].map(cap => [cap.slot, cap]));
+  const captions = Object.fromEntries([...document.querySelectorAll('#grid > .cap, #played > .played-cap')].map(cap => [cap.slot, cap]));
   const words = Object.create(null); // an address can ask for any name
   let tiles = [], from = null, own = !!history.state?.compare;
 
@@ -31,13 +32,15 @@ if (view) {
       if (!tiles.includes(one)) return;
       box.replaceChildren();
       root.replaceChildren();
-      const copy = host.shadowRoot.querySelector(`[data-cell="${part}"]`).cloneNode(true);
+      const played = isPlayed(part), copy = (played ? cellOf(part) : host.shadowRoot.querySelector(`[data-cell="${part}"]`)).cloneNode(true);
+      if (played && !worn(look, part)) return one.item.remove();
       for (const sheet of copy.querySelectorAll('dialog')) sheet.removeAttribute('open');
       root.append(copy);
-      root.adoptedStyleSheets = [...sheets(look), ONE];
+      root.adoptedStyleSheets = [...played ? worn(look, part) : sheets(look), ONE];
       dress(cellsOf(root)[0], look);
       one.stop = mount(root);
       lock(root);
+      if (played) { draw(copy, look); listen(root); }
     }, () => { one.failed = true; box.replaceChildren(Object.assign(document.createElement('p'), { textContent: `${word} did not load.` })); root.replaceChildren(document.createElement('slot')); }); }
     fill();
     return one;
@@ -45,7 +48,9 @@ if (view) {
   const dressAll = moved => {
     if (!now.part) return;
     for (const { look, item, box, mark } of tiles) {
+      const turned = box.dataset.mode !== now.mode;
       box.dataset.mode = now.mode;
+      if (turned && isPlayed(now.part) && box.shadowRoot.querySelector('[data-part]')) draw(box.shadowRoot, look);
       mark.textContent = invented(look) ? 'playground' : '';
       item.toggleAttribute('data-on', look === now.theme);
       if (moved && look === now.theme) item.scrollIntoView({ block: 'nearest' });
@@ -69,6 +74,7 @@ if (view) {
     list.replaceChildren(...tiles.map(t => t.item));
     view.hidden = false;
     page.dataset.compare = part;
+    page.toggleAttribute('data-compare-played', isPlayed(part));
     dressAll();
     scrollTo(0, 0);
     title.focus({ preventScroll: true });
@@ -79,16 +85,17 @@ if (view) {
     now.part = null;
     view.hidden = true;
     delete page.dataset.compare;
+    page.removeAttribute('data-compare-played');
     // after a reload the place is not known any more: then it is the tile
-    if (from === null) host.shadowRoot.querySelector(`[data-item="${part}"]`).scrollIntoView({ block: 'nearest' }); else scrollTo(0, from);
+    if (from === null) (isPlayed(part) ? document.getElementById('instruments') : host.shadowRoot.querySelector(`[data-item="${part}"]`)).scrollIntoView({ block: 'nearest' }); else scrollTo(0, from);
     captions[part].querySelector('button').focus({ preventScroll: true });
     stay();
   }
   // the way back of the phone closes the view, so it has a place in the history
   const leave = () => { if (own) { own = false; history.back(); } else close(); };
 
-  host.addEventListener('click', e => {
-    const name = e.target.closest('.cap .name');
+  for (const place of [host, document.getElementById('played')]) place?.addEventListener('click', e => {
+    const name = e.target.closest(':is(.cap, .played-cap) .name');
     if (!name) return;
     // the entry comes first: the browser keeps the place in the page for the way back
     const top = scrollY;

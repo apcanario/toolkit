@@ -1,0 +1,16 @@
+/* ram, the handpan: nine things to do on a round board, each in its hue, each with its box. A hit does what a tap does there: the box is full of ink and has its tick, the line of the thing gets bold for a moment, and while
+   the note rings it is still to do. A note of the app gets the tick and no bold line.
+   From github.com/apcanario/ram at 2e309fa. The thing and its box: www/js/app.js:200 (itemButton), www/css/app.css:525-535 (.frow .box). The hues held by rules: app.css:452 (.day-tile), ../design/tokens.css. */
+.day-of { background: var(--ground); }
+.day-of > .date { left: 12px; font-size: 27px; line-height: 1; }
+.dish { border: var(--rule); background: var(--ground); }
+.do { --b: var(--press); --edge-of: var(--line-width); display: grid; align-content: center; justify-items: center; gap: calc(var(--size) * .06); border: 0; box-shadow: 0 0 0 var(--line-width) var(--line); color: var(--b); background: var(--c); font: 400 calc(var(--size) * .4)/1 var(--head); }
+.do[data-centre] { --c: var(--stock); font-size: calc(var(--size) * .42); }
+.do:nth-of-type(2) { --c: var(--sports); } .do:nth-of-type(3) { --c: var(--shomen); } .do:nth-of-type(4) { --c: var(--coaching); } .do:nth-of-type(5) { --c: var(--family); } .do:nth-of-type(6) { --c: var(--work); } .do:nth-of-type(7) { --c: var(--personal); } .do:nth-of-type(8) { --c: var(--apps); } .do:nth-of-type(9) { --c: var(--coaching); }
+.t-of { display: flex; align-items: baseline; gap: 1px; } .oct-of { font: 400 .55em/1 var(--body); }
+.do .box { width: calc(var(--size) * .24); height: calc(var(--size) * .24); border: var(--line-width) solid currentColor; }
+.do[data-hit] .box { background: currentColor; } .do[data-hit] .box::after { background: linear-gradient(var(--c), var(--c)) 0 0 / 100% 100% no-repeat; }
+.do::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 4px var(--b); opacity: 0; } .do[data-down]::after { opacity: 1; }
+.do:focus-visible { outline: var(--line-width-strong) solid var(--line); outline-offset: 5px; }
+.do:disabled { cursor: default; } .do:disabled > * { opacity: var(--dim); }
+@media (hover: hover) { .do:hover:not(:disabled) .t-of { text-decoration: underline var(--line-width); text-underline-offset: 3px; } }

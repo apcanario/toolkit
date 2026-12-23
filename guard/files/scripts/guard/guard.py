@@ -113,7 +113,7 @@ def npm_folders(prof):
 MIRRORS = "/etc/apt/apt-mirrors.txt"                # of GitHub's Ubuntu image: the servers, the nearest first
 
 
-def fetch_packages(folder, *playwright):
+def fetch_packages(folder, *playwright, browser="chromium"):
     """The Ubuntu packages of the browser, downloaded before `--with-deps` installs them. Never fails the check.
 
     Ubuntu's server gives now and then one machine 57 kB a second and the others 50 MB (rstr, 23 Dec 2026: 387 s for 22 MB,
@@ -123,7 +123,7 @@ def fetch_packages(folder, *playwright):
         return
     subprocess.run(["sudo", "timeout", "-k", "5", "60", "apt-get", "-q", "update"], stdout=subprocess.DEVNULL)
     try:
-        said = subprocess.run([shutil.which(playwright[0]) or playwright[0], *playwright[1:], "install-deps", "--dry-run", "chromium"],
+        said = subprocess.run([shutil.which(playwright[0]) or playwright[0], *playwright[1:], "install-deps", "--dry-run", browser],
                               cwd=folder, capture_output=True, text=True, timeout=60)
     except (OSError, subprocess.TimeoutExpired):
         return
@@ -135,7 +135,7 @@ def fetch_packages(folder, *playwright):
         if "are installed" not in said.stdout:
             print("::warning::guard: the package list of playwright is not read, so its download has no time limit", flush=True)
         return
-    for limit in (30, 45, 90):
+    for limit in (30, 45, 90) if browser == "chromium" else (60, 90, 180):          # WebKit is six times larger
         print(f"guard: the browser's {len(names)} packages, at most {limit} s", flush=True)
         if subprocess.run(["sudo", "timeout", "-k", "5", str(limit), "apt-get", "-q", "install", "-y", "--no-install-recommends",
                            "--download-only", *names]).returncode == 0:

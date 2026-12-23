@@ -21,9 +21,9 @@ class Take(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.clone, self.into = Path(tmp.name) / "toolkit", Path(tmp.name) / "app" / "lib"
-        (self.clone / "ui" / "lib").mkdir(parents=True)
+        (self.clone / "ui" / "lib" / "instruments").mkdir(parents=True)
         self.git("init", "-q")
-        self.commit = self.save({n: (LIB / n).read_bytes() for n in ("core.js", "choice.js", "sheet.js", "slider.js", "tabs.js", "lib.css")})
+        self.commit = self.save({n: (LIB / n).read_bytes() for n in ("core.js", "choice.js", "sheet.js", "slider.js", "tabs.js", "lib.css", "instruments/handpan.js", "instruments/handpan.css", "instruments/instruments.css")})
 
     def git(self, *args):
         return subprocess.run(["git", "-C", str(self.clone), "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false", *args], check=True, capture_output=True, text=True).stdout.strip()
@@ -87,6 +87,24 @@ class Take(unittest.TestCase):
         self.assertIn("tabs.js", self.refused())
         self.assertEqual({p.name: p.read_bytes() for p in self.into.iterdir()}, before)
 
+    def test_an_instrument_comes_in_its_folder_with_its_style_and_what_it_imports_is_there(self):
+        self.take("tabs", "handpan")
+        names = ["core.js", "tabs.js", "lib.css", "instruments/handpan.js", "instruments/handpan.css", "instruments/instruments.css"]
+        self.assertEqual(list(json.loads((self.into / "lock.json").read_text("utf-8"))["files"]), names)
+        for n in names:
+            self.assertEqual((self.into / n).read_bytes(), (LIB / n).read_bytes())
+        for asked in re.findall(r"^import .* from '(.+?)'", (self.into / "instruments/handpan.js").read_text("utf-8"), re.M):
+            self.assertTrue((self.into / "instruments" / asked).is_file(), asked)
+        self.assertEqual(take.check(self.into), [])
+        self.assertEqual(list(self.take()["files"]), names, "again, from the lock")
+
+    def test_the_check_sees_an_edit_and_a_strange_file_in_the_folder_of_the_instruments(self):
+        self.take("handpan")
+        (self.into / "instruments/handpan.js").write_text("mine")
+        (self.into / "instruments/drum.js").write_text("")
+        self.assertEqual([b.split(". ")[0] for b in take.check(self.into)], ["instruments/handpan.js: edited by hand", "instruments/drum.js: not in the lock"])
+        self.assertIn("instruments/handpan.js", self.refused())
+
     def test_a_part_that_is_not_there(self):
         self.assertIn("nothere.js", self.refused("nothere"))
         self.assertFalse(self.into.exists())
@@ -94,6 +112,8 @@ class Take(unittest.TestCase):
     def test_a_part_needs_no_other_part(self):
         for part in LIB.glob("*.js"):
             self.assertLessEqual(set(re.findall(r"from '(.+?)'", part.read_text("utf-8"))), {"./core.js"}, part.name)
+        for part in LIB.glob("instruments/*.js"):
+            self.assertLessEqual(set(re.findall(r"^import .* from '(.+?)'", part.read_text("utf-8"), re.M)), {"../core.js"}, part.name)
 
 
 if __name__ == "__main__":
