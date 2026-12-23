@@ -49,7 +49,7 @@ for (const [width, height] of [[320, 568], [360, 780], [390, 844], [667, 375], [
     const box = (e: Element) => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; };
     const words = (e: Element) => { const range = document.createRange(); range.selectNodeContents(e); return box(range as unknown as Element); };
     return {
-      wide: document.documentElement.scrollWidth, title: words(document.querySelector('h1')!), group: { value: 'the name of the group', box: box(document.getElementById('invented')!.parentElement!), word: words(document.getElementById('invented')!), size: parseFloat(getComputedStyle(document.getElementById('invented')!).fontSize), key: null }, mode: box(document.getElementById('mode')!),
+      wide: document.documentElement.scrollWidth, title: words(document.querySelector('h1')!), group: { value: 'the name of the group', box: box(document.getElementById('playground')!.parentElement!), word: words(document.getElementById('playground')!), size: parseFloat(getComputedStyle(document.getElementById('playground')!).fontSize), key: null }, mode: box(document.getElementById('mode')!),
       looks: [...document.querySelectorAll<HTMLButtonElement>('#themes .switch')].map(e => ({ value: e.value, box: box(e), word: words(e.querySelector('.word')!), size: parseFloat(getComputedStyle(e).fontSize), key: e.querySelector('kbd')?.checkVisibility() ? box(e.querySelector('kbd')!) : null })),
     };
   });
@@ -58,7 +58,7 @@ for (const [width, height] of [[320, 568], [360, 780], [390, 844], [667, 375], [
   const tops = new Set(at.looks.map(k => k.box.t));
   expect(tops.size, 'rows').toBe(width < 640 ? 3 : width < 1000 ? 2 : 1);
   const lastApp = at.looks[APPS.length - 1], firstConcept = at.looks[APPS.length];
-  expect(at.group.word.r, 'the name of the group is before its looks').toBeLessThanOrEqual(firstConcept.box.l);
+  expect(at.group.word.r, 'the name of the group is before its looks').toBeLessThanOrEqual(firstConcept.box.l - 4);
   expect(at.group.word.l >= lastApp.box.r || at.group.word.t >= lastApp.box.b, 'and after the apps').toBe(true);
   const all = [...at.looks.map(k => k.box), at.mode];
   for (const b of all) {
@@ -89,7 +89,7 @@ test('a tap and the arrow keys reach each look, the digits the first nine, and t
         // WebKit gives back a percentage of the plate
         const px = (v: string, size: string) => v.endsWith('%') ? parseFloat(v) / 100 * parseFloat(size) : parseFloat(v);
         const plates = [...document.querySelectorAll('.looks')].filter(e => getComputedStyle(e, '::before').content !== 'none').length;
-        return plates === 1 && Math.abs(b.left + 4 + px(x, s.width) - on.left) < 1.5 && Math.abs(b.top + parseFloat(s.top) + px(y, s.height) - on.top) < 1.5;
+        return plates === 1 && Math.abs(b.left + parseFloat(s.left) + px(x, s.width) - on.left) < 1.5 && Math.abs(b.top + parseFloat(s.top) + px(y, s.height) - on.top) < 1.5;
       }), name).toBe(true);
     };
     for (const name of LOOKS) { await theme(page, name).click(); await plate(name); }
@@ -99,21 +99,25 @@ test('a tap and the arrow keys reach each look, the digits the first nine, and t
   }
 });
 
-test('two named groups and one choice; what no app has is called invented in each place', async ({ page }) => {
+test('two named groups and one choice; what no app has is called a playground system in each place', async ({ page }) => {
   await page.goto(FILE);
   const choice = page.getByRole('radiogroup', { name: 'Look' });
   await expect(choice.getByRole('group')).toHaveCount(2);
-  for (const [name, looks] of [['Apps', APPS], ['Invented', CONCEPTS]] as const) expect(await choice.getByRole('group', { name }).getByRole('radio').evaluateAll(all => all.map(e => (e as HTMLButtonElement).value)), name).toEqual(looks);
+  for (const [name, looks] of [['Apps', APPS], ['Playground systems', CONCEPTS]] as const) expect(await choice.getByRole('group', { name }).getByRole('radio').evaluateAll(all => all.map(e => (e as HTMLButtonElement).value)), name).toEqual(looks);
   await expect(choice.locator('[tabindex="0"]')).toHaveCount(1);
   await expect(page.locator('body > header p')).toHaveText(`${LOOKS.length} looks, ${PARTS.length} parts, 1 library`);
-  const line = page.getByText('An invented look: no app has it.', { exact: true });
+  const line = page.getByText('A playground system: no app has it.', { exact: true });
   for (const look of LOOKS) {
     await theme(page, look).click();
     await expect(page.locator('#under h2').first()).toContainText(look);
     await expect(line, look).toHaveCount(CONCEPTS.includes(look) ? 1 : 0);
   }
+  await expect(page.locator('#playground')).toHaveText('Playground systems');
+  expect(await page.locator('#playground').innerText()).toBe('Playground');
+  const said = await page.evaluate(() => [document.title, ...[...document.body.querySelectorAll('*:not(script, style)')].flatMap(e => [e.ariaLabel ?? '', (e as HTMLElement).title ?? '', ...[...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent!)])].join('\n'));
+  expect(said, 'the old word').not.toMatch(/invented/i);
   await compare(page, 'button');
-  const marks = await page.locator('#compare-list > li').evaluateAll(all => all.map(e => e.querySelector('.cap span')!.textContent === 'invented'));
+  const marks = await page.locator('#compare-list > li').evaluateAll(all => all.map(e => e.querySelector('.cap span')!.textContent === 'playground'));
   expect(marks).toEqual(LOOKS.map(look => CONCEPTS.includes(look)));
 });
 
@@ -360,7 +364,7 @@ test('one part in all looks: a list at 390 px and a grid at 1440 px, each tile i
   }
 });
 
-test('one part in all looks: the tiles of the nine apps are on one screen at 1440 px, and the invented ones come after them', async ({ page }) => {
+test('one part in all looks: the tiles of the nine apps are on one screen at 1440 px, and the playground systems come after them', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${FILE}?part=button`);
   await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);

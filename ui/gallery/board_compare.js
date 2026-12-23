@@ -46,7 +46,7 @@ if (view) {
     if (!now.part) return;
     for (const { look, item, box, mark } of tiles) {
       box.dataset.mode = now.mode;
-      mark.textContent = invented(look) ? 'invented' : markOf(look, now.part, now.mode);
+      mark.textContent = invented(look) ? 'playground' : markOf(look, now.part, now.mode);
       item.toggleAttribute('data-on', look === now.theme);
       if (moved && look === now.theme) item.scrollIntoView({ block: 'nearest' });
     }

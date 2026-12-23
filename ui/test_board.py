@@ -61,7 +61,7 @@ class Board(unittest.TestCase):
 
     def test_a_pinned_copy_with_no_concepts_has_one_group(self):
         few = board_build.Board(self.board.ui, {n: k for n, k in self.board.looks.items() if not k.invented}, self.board.bare, "", "")
-        self.assertNotIn(board_build.INVENTED, board_build.switches(few))
+        self.assertNotIn(board_build.PLAYGROUND, board_build.switches(few))
         self.assertIn("--m:0;", board_build.dots(few))
 
     def test_the_files_of_a_site(self):

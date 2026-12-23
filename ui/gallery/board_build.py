@@ -32,8 +32,8 @@ UI = HERE.parent
 OUT = HERE / "out"
 MODES = ["light", "dark"]
 NEEDS = "needs JavaScript"
-INVENTED = "Invented"  # the name of the second group of switches
-NO_APP = "An invented look: no app has it."  # under the grid of a concept
+PLAYGROUND = "Playground"  # the name of the second group of switches is this and " systems"; a phone shows this alone
+NO_APP = "A playground system: no app has it."  # under the grid of a concept
 
 
 @dataclass
@@ -186,7 +186,7 @@ def switches(board: Board, current: str = "", href=None) -> str:
     each = [(k.invented, one(i, k)) for i, k in enumerate(board.looks.values(), 1)]
     groups = f'<div class="looks" role="group" aria-label="Apps">{"".join(s for invented, s in each if not invented)}</div>'
     if any(k.invented for k in board.looks.values()):
-        groups += f'<div class="looks" role="group" aria-labelledby="invented"><span id="invented">{INVENTED}</span>{"".join(s for invented, s in each if invented)}</div>'
+        groups += f'<div class="looks" role="group" aria-label="{PLAYGROUND} systems"><span id="playground">{PLAYGROUND}<span> systems</span></span>{"".join(s for invented, s in each if invented)}</div>'
     return (f'<div id="themes"{"" if href else " data-part=" + chr(34) + "choice" + chr(34)} aria-label="Look">{groups}</div>'
             '<button id="mode" type="button" data-part="button" aria-pressed="false" aria-label="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>'
             '<path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><p id="said" role="status"></p>')
@@ -194,11 +194,11 @@ def switches(board: Board, current: str = "", href=None) -> str:
 
 def dots(board: Board, dark: str = ':root[data-mode="dark"]') -> str:
     """The numbers of the switch bar, and the colours of the dots in both modes. On a phone the apps and the mode switch share two rows (--rows),
-    and the concepts come under them, their name in the first cell (--more: the rows of it)."""
+    and the concepts come under them, beside their name (--more: the rows of it)."""
     m = sum(k.invented for k in board.looks.values())
     n = len(board.looks) - m
     cols = min(5, max(3, (n + 2) // 2))
-    return f":root{{--n:{n};--m:{m};--cols:{cols};--rows:{-(-(n + 1) // cols)};--more:{-(-(m + 1) // cols) if m else 0}}}\n" + "\n".join(
+    return f":root{{--n:{n};--m:{m};--cols:{cols};--rows:{-(-(n + 1) // cols)};--more:{-(-m // (cols - 1))}}}\n" + "\n".join(
         "".join(f'{at}[data-of="{k.name}"] i:nth-child({i}){{background:{c}}}' for i, c in enumerate(k.dots[mode], 1)) for k in board.looks.values() for mode, at in (("light", ""), ("dark", dark + " ")))
 
 

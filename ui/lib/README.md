@@ -1,6 +1,6 @@
 # ui/lib, ui/fronts, ui/concepts and the switchboard
 
-One library that knows what a part does, one folder per app that knows how it looks, one page that shows both. The plan: `docs/plans/2026-12-22-ui-library.md`. Twelve parts, and one look for each folder in `ui/fronts/` (a real app) and in `ui/concepts/` (invented: no app has it); `ui/gallery/board.json` has the order of the looks, of the concepts and of the parts.
+One library that knows what a part does, one folder per app that knows how it looks, one page that shows both. The plan: `docs/plans/2026-12-22-ui-library.md`. Twelve parts, and one look for each folder in `ui/fronts/` (a real app) and in `ui/concepts/` (a playground system: no app has it); `ui/gallery/board.json` has the order of the looks, of the concepts and of the parts.
 
 ```
 python3 ui/gallery/front_tokens.py                        # the tokens of each look, from its app
@@ -49,9 +49,9 @@ Two more forms of `design/gallery.json`:
 
 ## The page
 
-- **Switches.** Two named groups and one choice: the apps, then the invented looks after the word "Invented". On a phone three rows of five cells hold all of it: nine apps and the mode, then the word and four looks. From 640 px each group is one row, from 1000 px all is one row. The digits 1 to 9 are the first nine.
+- **Switches.** Two named groups and one choice: the apps, then the playground systems, after that name (on a phone "Playground"). On a phone three rows hold all of it: nine apps and the mode, then the name and four looks. From 640 px each group is one row, from 1000 px all is one row. The digits 1 to 9 are the first nine.
 - **One part in all looks.** A tap on the name of a part, or `?part=button`: live copies, one mode for all. The name of a look opens the board in it. Escape and the way back close it.
-- **Invented looks.** In the view of one part each has the word "invented"; under the grid a line says that no app has it (`board_build.NO_APP`).
+- **Playground systems.** In the view of one part each has the word "playground"; under the grid a line says that no app has it (`board_build.NO_APP`).
 - **Under the grid.** The foundations of the look (`board_foundations.py`) and the records. `records.json` is written by the build from the file sizes and from `out/swap.json`, which the test "CPU 6x" writes. The page shows no other number about itself.
 - **No script.** The grid is dressed by the build (`board_still.py` does what `dress()` of `board.js` does; a test holds them equal).
 

@@ -28,16 +28,17 @@ header p, .cap span, .cap b { color: var(--quiet); }
 .name::before { --one: linear-gradient(currentColor, currentColor); content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 5px; background: var(--one) 0 0 / 4px 4px, var(--one) 5px 0 / 4px 4px, var(--one) 0 5px / 4px 4px, var(--one) 5px 5px / 4px 4px; background-repeat: no-repeat; opacity: .7; }
 @media (hover: hover) { .name:hover { text-decoration-thickness: 2px; text-decoration-color: currentColor; } }
 
-/* the bar: each look has a cell, and the marker is a plate that slides under the chosen one. The apps stand on a ground, the invented looks beside it or
-   under it, after their name. On a phone the mode switch has the last cell of the apps, so three rows of five hold all: no look is out of sight */
-#bar { --c: var(--cols); --r: var(--rows); position: fixed; z-index: 1; inset: auto 0 0; display: grid; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--ground); border-top: 1px solid var(--edge); }
+/* the bar: each look has a cell, and the marker is a plate that slides under the chosen one. The apps stand on a ground, the playground systems beside it or
+   under it, after their name, which has a column of its own width (--label). On a phone the mode switch has the last cell of the apps, so three rows hold all: no look is out of sight */
+#bar { --c: var(--cols); --r: var(--rows); --k: calc(var(--cols) - 1); --label: 82px; position: fixed; z-index: 1; inset: auto 0 0; display: grid; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--ground); border-top: 1px solid var(--edge); }
 #bar > * { grid-area: 1 / 1; }
 #themes { display: grid; gap: 4px; min-width: 0; }
 .looks { position: relative; display: grid; grid-template-columns: repeat(var(--c), minmax(0, 1fr)); min-width: 0; padding: 4px; border-radius: 2px; background: var(--bar); }
-.looks + .looks { --skip: 1; padding-block: 0; background: var(--ground); }
-#invented { place-self: center; font-size: 13px; line-height: 16px; font-weight: 500; }
-[data-on].looks::before { --at: calc(var(--i, 0) + var(--skip, 0)); content: ""; position: absolute; left: 4px; top: 4px; width: calc((100% - 8px) / var(--c)); height: 44px; border-radius: 2px; background: var(--plate); translate: calc(mod(var(--at), var(--c)) * 100%) calc(round(down, var(--at) / var(--c)) * 100%); transition: translate .12s ease-out; }
+.looks + .looks { --c: var(--k); --name: var(--label); grid-template-columns: var(--name) repeat(var(--c), minmax(0, 1fr)); padding-block: 0; background: var(--ground); }
+#playground { grid-row: 1 / span var(--more); place-self: center start; padding-left: 4px; white-space: nowrap; font-size: 13px; line-height: 16px; font-weight: 500; }
+[data-on].looks::before { --at: var(--i, 0); content: ""; position: absolute; left: calc(4px + var(--name, 0px)); top: 4px; width: calc((100% - 8px - var(--name, 0px)) / var(--c)); height: 44px; border-radius: 2px; background: var(--plate); translate: calc(mod(var(--at), var(--c)) * 100%) calc(round(down, var(--at) / var(--c)) * 100%); transition: translate .12s ease-out; }
 .looks + .looks::before { top: 0; }
+@media (max-width: 639px) { #playground span { display: none; } }
 .switch { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; min-height: 44px; padding: 0; border: 0; border-radius: 2px; background: none; font: inherit; font-size: 13px; line-height: 16px; font-weight: 500; color: var(--quiet); text-decoration: none; white-space: nowrap; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .switch:is([aria-checked="true"], [aria-current]) { color: var(--text); }
 .switch[aria-current] { background: var(--plate); }
@@ -55,9 +56,9 @@ kbd { display: none; }
 /* what did not load: over the bar, so nothing moves */
 #said { align-self: start; justify-self: center; translate: 0 calc(-100% - 16px); max-width: 100%; }
 #said:not(:empty) { padding: 12px 16px; border-radius: 2px; background: var(--text); color: var(--ground); font-size: 14px; }
-@media (max-width: 359px) { #bar { padding-inline: 8px; } :is(.switch, #invented) { font-size: 12.5px; letter-spacing: -.02em; } }
+@media (max-width: 359px) { #bar { --label: 76px; padding-inline: 8px; } :is(.switch, #playground) { font-size: 12.5px; letter-spacing: -.02em; } }
 /* a phone on its side: the apps in one row */
-@media (min-width: 640px) and (max-width: 719px) { :root { --foot: calc((1 + var(--more)) * 44px + 35px); } #bar { --c: calc(var(--n) + 1); --r: 1; } }
+@media (min-width: 640px) and (max-width: 719px) { :root { --foot: calc((1 + var(--more)) * 44px + 35px); } #bar { --c: calc(var(--n) + 1); --r: 1; --k: calc(var(--n) - 1); --label: 140px; } }
 
 /* one part in all looks */
 [data-compare] :is(#grid, #under) { display: none; }
@@ -106,8 +107,9 @@ kbd { display: none; }
   body > header { align-self: center; justify-content: flex-start; padding: 0; white-space: nowrap; }
   body > header p { display: none; }
   h1 { font-size: 22px; }
-  #bar { --c: var(--n); position: sticky; inset: 8px auto auto; grid-template-columns: minmax(0, 1fr) 52px; gap: 8px; place-self: start end; width: min(100%, (var(--n) + var(--m) + 1) * var(--cell) + 84px); padding: 0; border: 0; background: none; }
-  .switch { line-height: 1; font-size: 12.5px; }
+  #bar { --c: var(--n); --k: calc(var(--n) - 2); --label: 130px; position: sticky; inset: 8px auto auto; grid-template-columns: minmax(0, 1fr) 52px; gap: 8px; place-self: start end; width: min(100%, (var(--n) + var(--m)) * var(--cell) + var(--label) + 84px); padding: 0; border: 0; background: none; }
+  .switch { line-height: 1; }
+  :is(.switch, #playground) { font-size: 12.5px; }
   .dots i { width: 10px; height: 10px; }
   #bar > #mode { grid-area: 1 / 2; width: 52px; height: 52px; margin: 0; background: var(--bar); }
   #bar > #said { grid-column: 1 / -1; align-self: end; justify-self: end; translate: 0 calc(100% + 8px); }
@@ -121,21 +123,22 @@ kbd { display: none; }
   .founds { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
   .colour { grid-column: 1 / -1; }
 }
-/* nine names need the line, and the invented looks take the next one: the edges give way */
+/* nine names need the line, and the playground systems take the next one: the edges give way */
 @media (min-width: 720px) and (max-width: 999px) {
   body > header { align-self: start; line-height: 52px; }
   #bar { gap: 4px; width: min(100%, var(--n) * var(--cell) + 58px); }
-  :is(.switch, #invented) { letter-spacing: -.02em; }
+  :is(.switch, #playground) { letter-spacing: -.02em; }
   :root { --bars: calc(var(--more) * 48px); }
 }
 @media (min-width: 1000px) {
   :root { --high: 868px; --cell: 104px; }
-  :is(.switch, #invented) { letter-spacing: -.03em; }
-  /* one line: a cell has one width in both groups */
+  :is(.switch, #playground) { letter-spacing: -.03em; }
+  /* one line: a cell has one width in both groups, and the name of the second one has two lines */
+  #bar { --k: var(--m); --label: 75px; }
   #themes { display: flex; gap: 8px; }
   .looks { flex: var(--n) 1 0; }
-  #invented { justify-self: start; }
-  .looks + .looks { --c: calc(var(--m) + 1); flex-grow: calc(var(--m) + 1); padding-block: 4px; }
+  #playground { white-space: normal; }
+  .looks + .looks { flex: var(--m) 1 calc(var(--label) + 8px); padding-block: 4px; }
   .looks + .looks::before { top: 4px; }
   #compare-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .one { height: 230px; }
@@ -144,6 +147,7 @@ kbd { display: none; }
 /* 13 names in one line need it too */
 @media (min-width: 720px) and (max-width: 1279px) { body { column-gap: 12px; } h1 { font-size: 17px; } #bar { grid-template-columns: minmax(0, 1fr) 46px; } #bar > #mode { width: 46px; } }
 @media (min-width: 1000px) and (max-width: 1439px) { #themes, #bar { gap: 4px; } }
+@media (min-width: 1000px) and (max-width: 1279px) { body { column-gap: 8px; padding-inline: 24px; } }
 /* the hint of the key stands beside the dots: a name can be as wide as its cell */
 @media (min-width: 1000px) and (hover: hover) { kbd { display: block; position: absolute; left: 5px; bottom: 8px; font: 400 10px/1 var(--page-font); color: var(--quiet); } }
 @media (min-width: 1280px) {
@@ -152,12 +156,13 @@ kbd { display: none; }
   #compare-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .one { height: clamp(222px, (100dvh - 250px) / 2, 280px); }
 }
-@media (min-width: 1440px) { :is(.switch, #invented) { font-size: 13px; letter-spacing: normal; } }
+@media (min-width: 1440px) { :is(.switch, #playground) { font-size: 13px; letter-spacing: normal; } #bar { --label: 142px; } #playground { white-space: nowrap; } }
 @media (min-width: 1700px) {
   :root { --high: 968px; }
   body { padding: 28px 48px 28px; }
   #grid { min-height: min(100vh - 124px, var(--high)); min-height: min(100dvh - 124px, var(--high)); }
-  .switch, #invented { font-size: 14px; }
+  .switch, #playground { font-size: 14px; }
+  #bar { --label: 152px; }
   .chips { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { [data-on].looks::before, #mode svg { transition: none; } .switch[aria-busy] .dots { animation: none; opacity: .4; } }

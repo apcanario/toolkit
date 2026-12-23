@@ -4,10 +4,10 @@
 - After it: `learning` can set `paths.npm = ["kit/"]` and use `smoke.full_only` for its part `build`; a repo with private data sets `paths.data`; the vault's profile format gets both keys.
 - Left: `drift.py` does not compare the tag; a push to `main` that a workflow hides in a script is not seen by `--rules`.
 
-Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. rdr and rstr are drawn the same way (step S6). portfolio and wado too (steps S7 and S8b), academy and rlx (step S8), grv (step S7b): all nine. The page is built (step S9). Next row of the plan: S10 (the portfolio takes S9). The four invented looks are on the page too (step S14c).
+Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. rdr and rstr are drawn the same way (step S6). portfolio and wado too (steps S7 and S8b), academy and rlx (step S8), grv (step S7b): all nine. The page is built (step S9). Next row of the plan: S10 (the portfolio takes S9). The four playground systems are on the page too (step S14c).
 
-## Open from S14c (the invented looks on the page)
-- The new words wait for Pedro's yes: "Invented", "invented", "An invented look: no app has it.", "13 looks, 12 parts, 1 library", and "Apps", which only a screen reader says. They are in `board_build.py` (`INVENTED`, `NO_APP`, `switches`) and `board_compare.js`.
+## Open from S14c (the playground systems on the page)
+- Pedro's name for the group: "Playground systems" ("Playground" on a phone, "playground" on a tile, "A playground system: no app has it."). The words are in `board_build.py` (`PLAYGROUND`, `NO_APP`, `switches`) and `board_compare.js`. The folder is still `ui/concepts/`, the mark of a look in the code `invented`.
 - Pictures: `docs/plans/s14c/`.
 - The portfolio (S10): copy `ui/concepts/` too, and draw `board_build.NO_APP` under a look with `look.invented`: it has no `case`, `live` or `source`. `dots()` writes its numbers on `:root` now.
 - scifi: its slider still moves at about 20 frames a second at 1920 px with no graphics card. A smaller filter region changes nothing; with no filter it has 59, and no light on the oil.
