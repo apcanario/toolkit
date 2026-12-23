@@ -119,6 +119,25 @@ class Files(unittest.TestCase):
                 self.says(words, "components.css", lambda t: t + css)
                 (self.look / "components.css").write_text(was)
 
+    def test_a_rule_with_a_face_that_nobody_brings_and_a_face_with_no_licence_of_its_own(self):
+        self.says('no @font-face has the family "A/Barlwo"', "components.css", lambda t: t + '.x { font-family: "A/Barlwo"; }')
+        next((self.look / "fonts").glob("*.txt")).unlink()      # the other one is still there
+        self.says("has no licence of")
+
+    def test_a_sentence_or_a_role_that_is_not_there(self):
+        self.says("app.toml: name is missing", "app.toml", lambda t: re.sub(r"(?m)^name.*$", "", t))
+        self.says('accent is ["a"], which is no colour', "roles.json", lambda d: d.update(accent=["a"]))
+
+    def test_every_way_to_paint_in_the_markup(self):
+        clean = (self.look / "markup/card.html").read_text()
+        for bad, words in (('<path fill="red">', "red is a colour"), ("<path fill=#f00>", "#f00 is a colour"), ('<i style="background: tomato"></i>', "tomato is a colour"), ("<style>.x { gap: 0 }</style>", "<style>"),
+                           ('<i style="--c: oklch(1 0 0)"></i>', "oklch( is a colour"), ('<path fill="var(--nope)">', "nothing defines --nope")):
+            with self.subTest(bad):
+                (self.look / "markup/card.html").write_text(clean + bad)
+                self.says(words)
+        (self.look / "markup/card.html").write_text(clean + '<svg><mask id="m"><path fill="white"/></mask><path fill="none" stroke="currentColor"/><path style="--tan: 3px; width: var(--tan)"/></svg>')
+        self.assertEqual(check.file_findings(self.look, "A"), [])
+
     def test_a_colour_or_a_lost_style_in_the_markup(self):
         self.says('fill="#c00"', "markup/card.html", lambda t: t + '<svg><path fill="#c00" d="M0 0"/></svg>')
         self.says("has a style: only the classes of a place", "markup/row.html", lambda t: t.replace('<li data-el="row"', '<li style="--n: 1" data-el="row"', 1))
@@ -164,21 +183,27 @@ class Run(unittest.TestCase):
         change(broken / "B/markup/card.html", lambda t: t.replace('class="', f'class="{OLD}card ', 1))  # a class of the old kit
         change(broken / "C/components.css", lambda t: t + '\n[data-el="item"], [data-el="tab"] { letter-spacing: 14px !important; white-space: nowrap !important; }')      # words that leave their control
         cls.bad.mkdir()
-        (cls.bad / "report.json").write_text("{}")
+        (cls.bad / ".directions").touch()
         (cls.bad / "B.png").write_text("a picture of an older run")
-        # C is A with other colours, other class names and a rounder corner
+        # C is A with other colours, another face, larger words and a rounder corner: a palette, no second mind
         shutil.copytree(TERN / "A", twin / "A")
         shutil.copytree(TERN / "A", twin / "C")
-        change(twin / "C/components.css", lambda t: t.replace('"A/', '"C/') + "\n[data-part] { border-radius: 9px; }")
-        change(twin / "C/design/tokens.json", lambda d: d.update(json.loads(json.dumps(d).replace('"A/', '"C/'))))
+        change(twin / "C/components.css", lambda t: t.replace('"A/', '"C/') + "\n[data-part] { border-radius: 9px; } [data-el] { font-family: serif; font-size: 13px; line-height: 1.37; letter-spacing: .3px; padding: 7px; }")
+        change(twin / "C/design/tokens.json", lambda d: d.update(json.loads(re.sub(r'(?<="components": \[)[\d.]+', "0.5", json.dumps(d).replace('"A/', '"C/').replace('\\"A/', '\\"C/')))))
+        # B is A with another accent and other words round it in the markup: the front check sees that one
+        shutil.copytree(TERN / "A", twin / "B")
+        for file in (twin / "B/markup").glob("*.html"):
+            change(file, lambda t: t + "<i></i>")
+        for file in ("components.css", "design/tokens.json"):
+            (twin / "B" / file).write_text((twin / "B" / file).read_text().replace('"A/', '"B/').replace('\\"A/', '\\"B/'))
         with ThreadPoolExecutor() as pool:
             jobs = [pool.submit(call, "directions.py", TERN, "--out", cls.good), pool.submit(call, "directions.py", broken, "--out", cls.bad), pool.submit(cls.alike, twin)]
             cls.first, cls.second, cls.twins = (j.result() for j in jobs)
 
     @staticmethod
     def alike(folder):
-        report = {l: {"failures": []} for l in "AC"}
-        directions.check(folder, "AC", report)
+        report = {l: {"failures": []} for l in "ABC"}
+        directions.check(folder, "ABC", report)
         return report
 
     @classmethod
@@ -224,10 +249,11 @@ class Run(unittest.TestCase):
         self.assertEqual((code, "failed a check" in text), (1, True))
 
     def test_two_directions_that_are_one_look_are_both_out(self):
+        for l, other in ("AB", "BA"):
+            self.assertRegex("\n".join(self.twins[l]["failures"]), rf"alike: too much is as in {other} \(.*card")
         for l, other in ("AC", "CA"):
             found = "\n".join(self.twins[l]["failures"])
-            self.assertRegex(found, rf"alike: too much is as in {other} \(")
-            self.assertIn("card ", found)
+            self.assertIn(f"alike: 12 parts have the elements of {other}, one for one", found)
 
     def test_a_run_that_broke_does_not_block_the_next(self):
         out = self.tmp / "again"
@@ -240,12 +266,37 @@ class Run(unittest.TestCase):
         self.assertIn("directions.toml", text)
         self.assertNotIn("nothing was deleted", text)
 
+    def test_one_look_alone_is_drawn_with_its_faults_and_the_three_stay(self):
+        mine = self.tmp / "mine"
+        shutil.copytree(TERN, mine, ignore=shutil.ignore_patterns("out"))
+        shutil.copytree(self.good, mine / "out")
+        change(mine / "A/components.css", lambda t: t + '\n[data-el="summary"] { padding-inline: 1px !important; }')
+        code, text = call("directions.py", mine, "--only", "A")
+        self.assertEqual(code, 1, text)
+        self.assertRegex(text, r"A Split-flap: FAILED, drawn for you only, \d+ failure")
+        self.assertEqual(sorted(p.name for p in (mine / "out/only-A").glob("*.png")), ["A-wide.png", "A.png"])
+        self.assertTrue((mine / "out/overview.png").is_file())
+        self.assertEqual((mine / "out/.gitignore").read_text(), "*\n")
+        self.assertEqual(call("lock.py", mine / "out/only-A", "A", "--repo", self.tmp)[0], 1)
+
     def test_a_folder_of_somebody_else_is_not_deleted(self):
         other = self.tmp / "other"
         other.mkdir()
         (other / "work.txt").write_text("mine")
+        (other / "report.json").write_text("{}")      # many tools write a file of this name
         self.assertEqual(call("directions.py", TERN, "--out", other)[0], 2)
         self.assertTrue((other / "work.txt").exists())
+
+    def test_the_looks_are_never_the_place_of_the_output(self):
+        mine = self.tmp / "work/directions"
+        shutil.copytree(TERN, mine, ignore=shutil.ignore_patterns("out"))
+        (mine / ".directions").touch()
+        (mine.parent / ".directions").touch()
+        for out in (mine, mine.parent, mine / "A", mine / "B/pictures"):
+            with self.subTest(out.name):
+                code, text = call("directions.py", mine, "--out", out)
+                self.assertEqual((code, "name another folder" in text), (2, True), text)
+        self.assertTrue((mine / "A/components.css").is_file())
 
     def test_the_live_page_works_alone_on_a_phone(self):
         got = subprocess.run(["node", str(HERE / "tests/live.mjs"), str(self.good / "live.html")], capture_output=True, text=True)
@@ -280,12 +331,15 @@ class Run(unittest.TestCase):
     def test_force_replaces_the_look_and_keeps_the_files_of_a_person(self):
         repo = self.product("force")
         fonts = [f.name for f in (TERN / "A/fonts").glob("*.woff2")]
-        mine = [repo / n for n in ("front/fonts/own.woff2", "front/notes.md", "design/approved/today-light.png", "design/notes.md")]
+        mine = [repo / n for n in ("front/fonts/own.woff2", "front/notes.md", "design/approved/today-light.png", "design/notes.md", "design/DESIGN.md", "design/screens.spec.mjs", "src/precious.txt")]
         for f in mine:
             f.write_text("mine")
+        change(repo / "front/components.css", lambda t: t + ".x { background: url(fonts/../../src/precious.txt); }")      # what is not in front/ is not the look's
         code, text = call("lock.py", self.good, "B", "--repo", repo, "--force")
         self.assertEqual(code, 0, text)
-        self.assertEqual([f.read_text() for f in mine], ["mine"] * 4)
+        self.assertEqual([f.read_text() for f in mine], ["mine"] * 7)
+        self.assertIn("Paper ticket", (repo / "design/DESIGN.new.md").read_text())
+        self.assertIn("does not compare the parts", text)
         self.assertFalse((repo / "front/fonts" / fonts[0]).exists(), "a font of the old look is left")
         self.assertEqual((repo / "design/approved/parts-390-dark.png").read_bytes(), (self.good / "pictures/B/parts-390-dark.png").read_bytes())
         self.assertEqual((repo / "front/markup/row.html").read_text(), (TERN / "B/markup/row.html").read_text())
@@ -298,6 +352,10 @@ class Run(unittest.TestCase):
         before = state()
         code, text = call("lock.py", part, "B", "--repo", repo, "--force")
         self.assertEqual((code, "row.html" in text, "Traceback" in text), (1, True, False), text)
+        (part / "C/design/tokens.json").write_text("{}")       # a look that does not build
+        code, text = call("lock.py", part, "C", "--repo", repo, "--force")
+        self.assertEqual((code, "nothing was changed" in text or "Traceback" not in text), (1, True), text)
+        self.assertEqual(state(), before)
         change(part / "report.json", lambda d: d.update(whole=False))
         code, text = call("lock.py", part, "A", "--repo", repo, "--force")
         self.assertEqual((code, "--only" in text), (1, True), text)
@@ -358,6 +416,12 @@ class Run(unittest.TestCase):
         code, text = call("check.py", "screens", cwd=repo, GITHUB_ACTIONS="true")
         self.assertEqual(code, 1, text)
         self.assertIn("3 failed", text)
+
+    def test_a_clone_beside_the_repo_is_told_to_be_installed(self):
+        repo = self.product("clone")
+        (repo / "node_modules/toolkit").unlink()
+        code, text = call("check.py", "screens", cwd=repo)
+        self.assertEqual((code, "add it to devDependencies" in text), (2, True), text)
 
     def test_outside_github_nothing_is_compared_and_no_picture_is_made(self):
         repo = self.product("laptop")

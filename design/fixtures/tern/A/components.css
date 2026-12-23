@@ -68,7 +68,7 @@ button, input { font: inherit; color: inherit; border: 0; background: none; bord
 /* ---- Button ---- */
 .deck { display: grid; grid-template: minmax(0, 1.25fr) 44px minmax(0, 1.1fr) / 1fr 1fr; }
 .deck > .main { grid-column: 1 / -1; }
-.main { font-size: min(39cqw, 34cqh); padding-bottom: .04em; letter-spacing: 0; }
+.main { font-size: min(36.5cqw, 34cqh); padding-bottom: .04em; letter-spacing: 0; }
 .play { grid-column: 1 / -1; display: grid; grid-template-columns: calc(3 * var(--c)) 1fr calc(3 * var(--c)); gap: var(--gap); } .play .blank { --cols: 3; --rows: 3; }
 .play .tri { width: 28px; height: 34px; margin-left: 4px; } .bars { display: none; width: 28px; height: 32px; background: linear-gradient(90deg, currentColor 10px, transparent 0 18px, currentColor 0); }
 .play [aria-pressed="true"] .tri { display: none; } .play [aria-pressed="true"] .bars { display: block; }

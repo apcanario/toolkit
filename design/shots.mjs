@@ -9,7 +9,7 @@ import { GRID, openLayer, openParts, TALL } from './parts.mjs';
 import { partName, PHONE, SHOT, THEMES, WIDTHS } from './screens.mjs';
 
 const out = process.argv[2], file = join(out, 'live.html'), report = JSON.parse(readFileSync(join(out, 'report.json'), 'utf8'));
-const letters = Object.keys(report.directions), shown = letters.filter(l => report.directions[l].ok), ready = {};
+const letters = Object.keys(report.directions), shown = letters.filter(l => report.directions[l].drawn), ready = {};
 const browser = await chromium.launch({ executablePath: process.env.VERIFY_CHROMIUM || undefined });
 const uri = png => `data:image/png;base64,${png.toString('base64')}`, esc = t => t.replace(/[&<]/g, c => ({ '&': '&amp;', '<': '&lt;' })[c]);
 
@@ -52,5 +52,5 @@ for (const l of shown) {
   await sheet(`${l}-wide.png`, 1, 1376, `${head(l)}<div class="row">${THEMES.map(m => box(l, `1440 ${m}`)).join('')}</div>`, 1);
 }
 const cell = (l, key) => shown.includes(l) ? box(l, key) : key.endsWith('light') ? `<div class="none">${l} is not shown. It failed ${report.directions[l].failures.length} check(s).</div>` : '<div></div>';
-await sheet('overview.png', letters.length, 358, `<div class="row">${letters.map(l => `<div class="bare">${head(l)}</div>`).join('')}${THEMES.map(m => letters.map(l => cell(l, `390 ${m}`)).join('')).join('')}</div>`, 1);
+if (letters.length > 1) await sheet('overview.png', letters.length, 358, `<div class="row">${letters.map(l => `<div class="bare">${head(l)}</div>`).join('')}${THEMES.map(m => letters.map(l => cell(l, `390 ${m}`)).join('')).join('')}</div>`, 1);
 await browser.close();

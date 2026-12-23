@@ -74,12 +74,18 @@ def file_findings(front: Path, own: str) -> list[str]:
     """The files of a look, with no browser. `own`: the name that stands before each font family."""
     if missing := [f"{n} is not there ({what})" for n, what in looks.CONTRACT["files"].items() if n != "fonts" and not (front / n).exists()]:
         return missing
-    out = looks.token_findings(front) + looks.markup_findings(front)
+    out = looks.token_findings(front)
+    try:
+        app = looks.app_toml(front)
+        out += [f"app.toml: {k} is missing ({what})" for k, what in (("name", "the word for the look"), ("line", "one sentence")) if not isinstance(app.get(k), str) or not app[k].strip()]
+    except (OSError, ValueError) as e:
+        out.append(f"app.toml: {e}")
     with tempfile.TemporaryDirectory() as tmp:
         css = Path(tmp) / "tokens.css"
         if bad := build_css(front / "design/tokens.json", css):
             return out or bad   # with no tokens the rest says nothing
-        out += looks.font_findings(front, own)
+        defined = set(re.findall(r"(--[\w-]+)\s*:", css.read_text(encoding="utf-8") + looks.bare((front / "components.css").read_text(encoding="utf-8")))) | {"--at", "--foot"}
+        out += looks.font_findings(front, own) + looks.markup_findings(front, defined)
         for name in dict.fromkeys(re.findall(r"(?m)^\s*--([\w-]+):[^;\"']*(?<![\w\"'/])%s/[\w-]+" % re.escape(own), css.read_text(encoding="utf-8"))):
             out.append(f'design/tokens.json: --{name} is printed with no quotes, and the browser drops it. Add its spelling: "$extensions": {{"{looks.NS}": {{"css": "\\"{own}/<Face>\\", sans-serif"}}}}')
         code, text = stylelint("front.stylelint.mjs", front / "components.css", reference=[css, front / "components.css"])
@@ -223,6 +229,8 @@ def in_browser(repo: Path) -> int:
 
 
 def screens(repo: Path, make: bool) -> int:
+    if not (repo / "node_modules/toolkit/package.json").is_file():
+        raise Broken("screens: design/screens.spec.mjs reads the package `toolkit`: add it to devDependencies and run npm ci (a clone beside the repo is not enough for this part)")
     if os.environ.get("GITHUB_ACTIONS") != "true":
         print("design: screens: NOT COMPARED here; GitHub Actions compares the pictures", flush=True)
     with tempfile.TemporaryDirectory() as tmp:

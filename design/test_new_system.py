@@ -81,6 +81,18 @@ class Tokens(unittest.TestCase):
         with self.assertRaisesRegex(new_system.Bad, r"light: colours\.ground is light already"):
             direction(JOURNAL + '\n[light]\nground = "#ffffff"\n')
 
+    def test_a_colour_of_its_own_stands_in_both_modes(self):
+        doc, _ = new_system.build(direction(JOURNAL + '\n[own]\nribbon = ["#aa0000", "#ff8080"]\nseal = "#123456"\n'))
+        hexes = lambda mode: {n: t["$value"]["hex"] for n, t in doc["sets"][mode]["primitive"].items() if n in ("ribbon", "seal")}
+        self.assertEqual((hexes("light"), hexes("dark")), ({"ribbon": "#aa0000", "seal": "#123456"}, {"ribbon": "#ff8080"}))
+        for bad in ('accent = "#aa0000"', 'ribbon = "red"', 'ribbon = ["#aa0000"]'):
+            with self.subTest(bad), self.assertRaisesRegex(new_system.Bad, r"own\."):
+                direction(JOURNAL + f"\n[own]\n{bad}\n")
+
+    def test_the_shape_can_be_left_out(self):
+        doc, _ = new_system.build(direction(JOURNAL[:JOURNAL.index("[shape]")]))
+        self.assertEqual(doc["sets"]["light"]["semantic"]["border"]["$value"]["value"], 1)
+
     def test_an_error_names_the_key(self):
         for old, new, key in (('radius = 4', 'radius = "round"', "shape.radius"), ('ground = "#f6efe2"', 'ground = "paper"', "colours.ground"),
                               ('accent = "#8c2f1b"', 'accnet = "#8c2f1b"', "colours.accnet"), ('ratio = 1.33', 'ratio = 3', "type.ratio"),

@@ -12,6 +12,7 @@ import sys
 import tempfile
 import tomllib
 from html import escape
+from html.parser import HTMLParser
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -27,7 +28,17 @@ from extract import NS, base_of, flat, resolve, validate  # noqa: E402
 CONTRACT = json.loads((HERE / "contract.json").read_text(encoding="utf-8"))
 PARTS = sorted(p.stem for p in (UI / "lib/parts").glob("*.json"))
 FACE = re.compile(r"@font-face\s*\{([^{}]*)\}")
-GENERIC = {"serif", "sans-serif", "monospace", "system-ui", "ui-serif", "ui-sans-serif", "ui-monospace", "ui-rounded"}
+GENERIC = {"serif", "sans-serif", "monospace", "system-ui", "ui-serif", "ui-sans-serif", "ui-monospace", "ui-rounded", "cursive", "fantasy", "math"}
+NAMES = set("""aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse chocolate coral cornflowerblue
+cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue
+darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green
+greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey
+lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple
+mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid
+palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell
+sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen""".split())
+PAINT = ("style", "fill", "stroke", "color", "stop-color", "flood-color", "lighting-color", "bgcolor")
+SAME_DRAWING = 7      # parts of twelve: of the looks that exist, no two have the same elements in more than four
 COLOUR = re.compile(r"(?<!url\()(?<!&)#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(")
 
 
@@ -66,11 +77,13 @@ def token_findings(front: Path) -> list[str]:
     for role, what in CONTRACT["roles"].items():
         if role not in roles:
             out.append(f"roles.json: {role} is missing ({what})")
-        elif (tokens.get(roles[role]) or {}).get("$type") != "color":
-            out.append(f"roles.json: {role} is \"{roles[role]}\", which is no colour in design/tokens.json")
+        elif not isinstance(roles[role], str) or (tokens.get(roles[role]) or {}).get("$type") != "color":
+            out.append(f"roles.json: {role} is {json.dumps(roles[role])}, which is no colour in design/tokens.json")
     out += [f"roles.json: {r} is no role; the roles are {', '.join(CONTRACT['roles'])}" for r in roles if r not in CONTRACT["roles"]]
     if (roles.get("text"), roles.get("ground")) not in {(p["fg"], p["bg"]) for p in ext.get("pairs", []) if p.get("min", 4.5) >= CONTRACT["text_contrast"]}:
         out.append(f"design/tokens.json: the pair --{roles.get('text')} on --{roles.get('ground')} is not declared")
+    if any(l.startswith("roles.json") for l in out):
+        return out
     return out + [f"contrast: {line}" for line in contrast.check(doc)[0] if line.startswith("FAIL")]
 
 
@@ -88,26 +101,66 @@ def font_findings(front: Path, own: str) -> list[str]:
         merged = flat(doc["sets"], mode, base_of(doc))
         for key, token in merged.items():
             end = resolve(merged, token)
-            if end and end["$type"] == "fontFamily" and end["$value"][0] not in have | GENERIC:
-                out.append(f'design/tokens.json: --{key.split(".", 1)[1]}: no @font-face has the family "{end["$value"][0]}", so another font would show')
-    if have and not list((front / "fonts").glob("*.txt")):
-        out.append("fonts/ has no licence: put the licence of each font beside it (OFL-<name>.txt)")
+            if end and end["$type"] == "fontFamily":
+                first = end["$value"] if isinstance(end["$value"], str) else end["$value"][0]
+                if first not in have | GENERIC:
+                    out.append(f'design/tokens.json: --{key.split(".", 1)[1]}: no @font-face has the family "{first}", so another font would show')
+    for name in re.findall(r"[\"'](%s/[^\"']+)[\"']" % re.escape(own), FACE.sub("", css)):
+        if name not in have:
+            out.append(f'components.css: no @font-face has the family "{name}", so another font would show')
+    plain = lambda text: re.sub(r"[^a-z0-9]", "", text.lower())
+    licences = [plain(p.stem) for p in (front / "fonts").glob("*.txt")]
+    for name in sorted(have - {""}):
+        if not any(plain(name.rsplit("/", 1)[-1]) in l for l in licences):
+            out.append(f"fonts/ has no licence of {name.rsplit('/', 1)[-1]}: put it beside the font as OFL-{re.sub(r'[^A-Za-z0-9]', '', name.rsplit('/', 1)[-1])}.txt")
     return list(dict.fromkeys(out))
 
 
-def markup_findings(front: Path) -> list[str]:
-    """What front-check.mjs does not read: a colour in an attribute, and a style on a place."""
+class Tags(HTMLParser):
+    """The start tags of a markup file as a browser reads them: quotes, capitals and entities make no difference."""
+
+    def __init__(self, text: str):
+        super().__init__()
+        self.tags, self.masks = [], 0      # (tag, attributes, inside a mask)
+        self.feed(text)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        self.masks += tag == "mask"
+        self.tags.append((tag, {k: v or "" for k, v in attrs}, self.masks > 0))
+
+    def handle_endtag(self, tag):
+        self.masks -= tag == "mask"
+        self.tags.append(("/" + tag, {}, False))
+
+
+def markup_findings(front: Path, defined: set[str] | None = None) -> list[str]:
+    """What front-check.mjs does not read: a colour in an attribute, a name that nothing defines, and a style on a place. `defined`: the custom properties of the look's CSS."""
     out = []
     for file in sorted((front / "markup").glob("*.html")):
-        text = re.sub(r"<!--.*?-->", "", file.read_text(encoding="utf-8"), flags=re.S)
-        for tag in re.findall(r"<\w(?:[^<>\"']|\"[^\"]*\"|'[^']*')*>", text):
-            attributes = {name: value for name, _, value in re.findall(r"\s([\w-]+)=(\"|')(.*?)\2", tag, flags=re.S)}
+        tags = Tags(file.read_text(encoding="utf-8")).tags
+        own = {n for _, a, _ in tags for n in re.findall(r"(--[\w-]+)\s*:", a.get("style", ""))}
+        for tag, attributes, in_mask in tags:
+            if tag == "style":
+                out.append(f"markup/{file.name}: <style>: every rule of the look is in components.css")
             if "data-el" in attributes and "style" in attributes:
                 out.append(f"markup/{file.name}: data-el=\"{attributes['data-el']}\" has a style: only the classes of a place reach the live element")
-            for name in ("style", "fill", "stroke", "color", "stop-color", "flood-color"):
-                if found := COLOUR.search(attributes.get(name, "")):
-                    out.append(f"markup/{file.name}: {name}=\"{attributes[name][:40]}\": {found[0]} is a colour that is not in design/tokens.json")
+            for name in PAINT:
+                value = re.sub(r"url\([^)]*\)", "", attributes.get(name, ""))
+                words = re.sub(r"(?:^|;)\s*[\w-]+\s*:", ";", value) if name == "style" else value      # "tan: 1px" is a name of a property, not a colour
+                bad = COLOUR.search(words) or next((m for m in re.finditer(r"(?<![\w-])[a-z]+(?![\w(-])", words.lower()) if m[0] in NAMES), None)
+                if bad and not in_mask:   # in a mask a colour is an amount of light
+                    out.append(f"markup/{file.name}: {name}=\"{attributes[name][:40]}\": {bad[0]} is a colour that is not in design/tokens.json")
+                for used in re.findall(r"var\(\s*(--[\w-]+)\s*\)", value) if defined is not None else []:
+                    if used not in defined | own:
+                        out.append(f"markup/{file.name}: {name}=\"{attributes[name][:40]}\": nothing defines {used}")
     return list(dict.fromkeys(out))
+
+
+def same_drawing(a: Path, b: Path) -> list[str]:
+    """The parts whose markup has the same elements in the same order in two looks: classes and attributes do not count, and neither do colours, sizes and faces."""
+    bones = lambda file: [(t, x.get("data-el")) for t, x, _ in Tags(file.read_text(encoding="utf-8")).tags]
+    return [p for p in PARTS if (a / "markup" / f"{p}.html").is_file() and (b / "markup" / f"{p}.html").is_file() and bones(a / "markup" / f"{p}.html") == bones(b / "markup" / f"{p}.html")]
 
 
 # ---------- the page of parts ----------

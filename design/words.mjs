@@ -6,8 +6,10 @@ import { readFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { openLayer, openParts } from './parts.mjs';
 
-const { edge: EDGE, from, to, step, also } = JSON.parse(readFileSync(new URL('contract.json', import.meta.url), 'utf8')).words;
-const WIDTHS = [...new Set([...Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step), ...also, to])].sort((a, b) => a - b);
+const { edge: EDGE, from, phone, to, step, also } = JSON.parse(readFileSync(new URL('contract.json', import.meta.url), 'utf8')).words;
+const WIDTHS = [...new Set([...Array.from({ length: phone - from + 1 }, (_, i) => from + i), ...Array.from({ length: Math.ceil((to - phone) / step) }, (_, i) => phone + i * step), ...also, to])].sort((a, b) => a - b);
+// the sheet, the note and the other states: fewer widths
+const SOME = WIDTHS.filter((w, i) => w > phone ? i % 6 === 0 : w % 10 === 0 || w === 375 || w === 393 || w === 412).concat(to);
 const [file, ...looks] = process.argv.slice(2);
 
 /** In the page: every word that is nearer than `need` to a side of its control. */
@@ -67,10 +69,21 @@ await Promise.all(looks.map(async look => {
   await openParts(page, file, { look, width: from });
   // a low window makes low tiles on a wide screen
   for (const width of WIDTHS) for (const height of width < 720 ? [844] : [700, 1000]) { await page.setViewportSize({ width, height }); await measure(width); }
+  // each tab, item and switch when it is chosen, each summary when it is open, a button that is on
+  await page.setViewportSize({ width: from, height: 844 });
+  const turns = await page.evaluate(() => {
+    const root = document.getElementById('grid').shadowRoot;
+    window.turns = [...root.querySelectorAll('[data-cell] :is([data-el="tab"], [data-el="item"], [data-el="switch"], [data-el="summary"], [data-el="step"], [aria-pressed])')].filter(el => !el.disabled);
+    return window.turns.length;
+  });
+  for (let i = 0; i < turns; i++) {
+    await page.evaluate(async n => { window.turns[n].click(); document.getElementById('grid').shadowRoot.activeElement?.blur(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }, i);
+    for (const width of [from, 360, 390, 1000]) { await page.setViewportSize({ width, height: 844 }); await measure(width); }
+  }
   for (const part of ['sheet', 'toast']) {
     await openParts(page, file, { look, width: from });
     await openLayer(page, part);
-    for (const width of WIDTHS) { await page.setViewportSize({ width, height: 844 }); await measure(width); }
+    for (const width of SOME) { await page.setViewportSize({ width, height: 844 }); await measure(width); }
   }
   await page.close();
 }));

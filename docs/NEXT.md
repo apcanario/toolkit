@@ -11,6 +11,7 @@ The design tools treat a direction as a whole front folder (step S11): `design/R
 ## Open from S11 (for S12)
 - The template still has the old way: `template/files/design/look.toml.jinja` (its `card` line is read and not used), `design/README.md` and `backlog/03-design.md` ("three screens"; `design/approved/` now has the parts at three widths), `www/tokens.css`. `lock.py` writes to `front/`: `.agent/gate.toml` of the template needs `front/**` in `force`, and `docs` keeps `design/directions/**`.
 - `guard/install.py`, `drift/drift.py` and `template/adopt.py` look for `design/tokens.json`; a locked product has `front/design/tokens.json`, and `check.py lint` holds its CSS.
+- No release tag between S11 and S12: the template would send a product to the old steps.
 - Nothing in `design/` reads `ui/kit.*`, `ui/contract.json`, `ui/check.mjs`, `ui/tokens/` or `ui/gallery/build.py` now.
 - The stage file `system/pipeline/stages/design.md` in the vault was not read by S11: make it agree with `design/README.md`, part 1 (three proposals, no control direction, parts and no screens).
 - Pictures of the three looks of tern: `docs/plans/s11/`. Not seen: a phone, WebKit, the workflow `design-baselines.yml` with its new line.

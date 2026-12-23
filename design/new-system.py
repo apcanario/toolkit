@@ -23,6 +23,7 @@ from front import GENERIC, NS
 LETTERS = ("A", "B", "C")
 HEX = re.compile(r"#[0-9a-fA-F]{6}")
 NAMED = ("ground", "surface", "text", "muted", "line", "accent", "second", "signal", "good", "bad")
+MADE = ("on-accent", "on-signal", "accent-hover", "accent-pressed")
 ROLES = ("display", "title", "body", "label")
 SHAPE = {"density": ("compact", "regular", "airy"), "line": ("none", "hairline", "bold"), "shadow": ("none", "soft", "hard")}
 SPACE = {"compact": (6, 10, 14), "regular": (8, 14, 24), "airy": (12, 20, 36)}
@@ -52,7 +53,7 @@ def read_direction(path: Path) -> dict:
         conf = tomllib.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as e:
         raise Bad(f"{path.name}: {e}")
-    keys = ("name", "idea", "fonts", "accept", "colours", "light", "dark", "type", "shape")
+    keys = ("name", "idea", "fonts", "accept", "colours", "own", "light", "dark", "type", "shape")
     if unknown := sorted(set(conf) - set(keys)):
         raise Bad(f"{unknown[0]}: unknown key; known: {', '.join(keys)}")
     if not isinstance(conf.get("name"), str) or not re.search(r"[A-Za-z0-9]", conf["name"]):
@@ -98,12 +99,20 @@ def read_direction(path: Path) -> dict:
 
     if isinstance(conf.get("shape"), dict) and conf["shape"].pop("card", None):
         conf["note"] = "shape.card is not read any more: a card is drawn by hand"
-    shape = table(conf, "shape", ("radius", *SHAPE))
+    shape = conf["shape"] = {"density": "regular", "radius": 0, "line": "hairline", "shadow": "none", **table(conf, "shape", ("radius", *SHAPE))}
     if not isinstance(shape.get("radius"), int) or not 0 <= shape["radius"] <= 999:
         raise Bad("shape.radius: needs a whole number of px from 0 to 999")
     for key, words in SHAPE.items():
         if shape.get(key) not in words:
-            raise Bad(f"shape.{key}: needs one of {', '.join(words)}")
+            raise Bad(f"shape.{key}: {shape[key]!r} is not one of {', '.join(words)}")
+
+    for name, value in conf.get("own", {}).items():
+        both = value if isinstance(value, list) else [value, value]
+        if not re.fullmatch(r"[a-z][a-z0-9-]*", name) or name in NAMED + MADE:
+            raise Bad(f"own.{name}: needs a name in small letters that is not one of {', '.join(NAMED + MADE)}")
+        if len(both) != 2 or any(not isinstance(v, str) or not HEX.fullmatch(v) for v in both):
+            raise Bad(f'own.{name}: needs "#rrggbb", or two of them: ["<light>", "<dark>"]')
+        conf["own"][name] = dict(zip(("light", "dark"), (v.lower() for v in both)))
 
     accept = conf.setdefault("accept", [])
     if not isinstance(accept, list) or any(not isinstance(a, str) or not re.fullmatch(r"(light|dark)\.\w+", a) for a in accept):
@@ -242,6 +251,8 @@ def build(conf: dict, letter: str = "A") -> tuple[dict, list[str]]:
     sets = {mode: palette(mode, start, conf, said, failed) for mode, start in schemes(conf).items()}
     if failed:
         raise Fails("\n".join(failed))
+    for mode in sets:      # the colours of the look's own things: taken as they are, and measured by the front check where words stand on them
+        sets[mode] |= {name: value[mode] for name, value in conf.get("own", {}).items()}
     base, other = sets
     shape = conf["shape"]
     small, middle, large = SPACE[shape["density"]]

@@ -6,7 +6,7 @@
 Writes front/ (the whole look as it was drawn, plus design/tokens.css and app.css, which are made of it) and, under design/, DESIGN.md,
 approved/ (each part at three widths, light and dark), screens.config.mjs and screens.spec.mjs. The word before the font families
 ("A/Inter") becomes the name of the product. It refuses a direction that failed a check, and a repo that has a look already
-(--force replaces it; a file of a person stays). Exit 1 when it refuses.
+(--force replaces the look and its pictures; DESIGN.md, the two screens files and each file of a person stay). Exit 1 when it refuses.
 """
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ import json
 import re
 import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 import front as looks
@@ -119,8 +120,9 @@ def files_of(front: Path) -> list[Path]:
     """The files of the look that is there. What is not in this list is a person's own."""
     css = (front / "components.css").read_text(encoding="utf-8") if (front / "components.css").exists() else ""
     named = [front / f for f in re.findall(r"url\([\"']?([^\"')]+)", css) if not f.startswith(("data:", "#", "/", ".."))]
+    inside = lambda f: front.resolve() in f.resolve().parents
     return [f for f in (*(front / n for n in ("components.css", "app.css", "front.js", "roles.json", "app.toml", "design/tokens.json", "design/tokens.css")),
-                        *(front / "markup" / f"{p}.html" for p in looks.PARTS), *named) if f.is_file()]
+                        *(front / "markup" / f"{p}.html" for p in looks.PARTS), *named) if f.is_file() and inside(f)]
 
 
 def rename(front: Path, old: str, new: str) -> None:
@@ -162,22 +164,33 @@ def main(argv=None) -> int:
     there = [*(["front/"] if front.is_dir() and files_of(front) else []), *(f"design/{n}" for n in DESIGN if (design / n).exists())]
     if there and not args.force:
         return no(f"{', '.join(there)} is there already; --force replaces it")
-    for old in files_of(front) + [design / "approved" / n for n in wanted] + [design / n for n in DESIGN if (design / n).is_file()]:
-        old.unlink(missing_ok=True)
-    shutil.copytree(src, front, dirs_exist_ok=True)
-    rename(front, args.letter, name)
-    app = front / "app.toml"
-    app.write_text(re.sub(r"(?m)^name\s*=.*$", lambda _: f"name = {json.dumps(name)}", app.read_text(encoding="utf-8"), count=1), encoding="utf-8")
-    if bad := build(front):
-        return no(bad[0])
+    with tempfile.TemporaryDirectory() as tmp:      # the new look is whole before a file of the old one goes
+        fresh = Path(tmp) / "front"
+        shutil.copytree(src, fresh)
+        rename(fresh, args.letter, name)
+        app = fresh / "app.toml"
+        app.write_text(re.sub(r"(?m)^name\s*=.*$", lambda _: f"name = {json.dumps(name)}", app.read_text(encoding="utf-8"), count=1), encoding="utf-8")
+        if bad := build(fresh):
+            return no(f"{bad[0]}; nothing was changed")
+        text = design_md(report, args.letter, fresh)
+        for old in files_of(front):
+            old.unlink(missing_ok=True)
+        shutil.copytree(fresh, front, dirs_exist_ok=True)
     (design / "approved").mkdir(parents=True, exist_ok=True)
     for n in wanted:
         shutil.copy(pictures / n, design / "approved" / n)
-    (design / "DESIGN.md").write_text(design_md(report, args.letter, front), encoding="utf-8")
-    (design / "screens.config.mjs").write_text(CONFIG, encoding="utf-8")
-    (design / "screens.spec.mjs").write_text(SPEC, encoding="utf-8")
+    # people write in these three: what is there stays
+    said = "DESIGN.md" if not (design / "DESIGN.md").exists() else "DESIGN.new.md"
+    (design / said).write_text(text, encoding="utf-8")
+    for n, first in (("screens.config.mjs", CONFIG), ("screens.spec.mjs", SPEC)):
+        if not (design / n).exists():
+            (design / n).write_text(first, encoding="utf-8")
     print(f"lock: {args.letter} ({report['directions'][args.letter]['name']}) is the look of {args.repo.resolve().name}: front/, {', '.join('design/' + n for n in DESIGN)}")
     print("lock: these pictures were not made in GitHub Actions. Run the workflow design-baselines once before you trust the comparison.")
+    if said != "DESIGN.md":
+        print("lock: design/DESIGN.md was there and is not changed. The text of the new look is in design/DESIGN.new.md: take over what holds, then delete one of the two.")
+    if "compareParts" not in (design / "screens.spec.mjs").read_text(encoding="utf-8"):
+        print("lock: design/screens.spec.mjs was there and does not compare the parts: add `import { compareParts } from 'toolkit/design/screens'; compareParts();`")
     return 0
 
 

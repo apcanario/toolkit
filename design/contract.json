@@ -18,8 +18,8 @@
   "modes": ["light", "dark"],
   "text_contrast": 4.5,
   "words": {
-    "about": "px from a word to each edge of its control, at each width of the screen",
-    "edge": 6, "from": 320, "to": 1440, "step": 40, "also": [359, 390, 719, 999]
+    "about": "px from a word to each edge of its control. Measured at each px of a phone (from, phone), then at each step, and beside the widths where the board changes (also)",
+    "edge": 6, "from": 320, "phone": 430, "to": 1440, "step": 15, "also": [719, 720, 999, 1000]
   },
   "pictures": [390, 768, 1440]
 }

@@ -48,7 +48,7 @@ button, summary { font: inherit; color: inherit; border: 0; background: none; cu
 .c:active::after { opacity: 0 !important; }
 .c[aria-busy="true"]::before { background: repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 11px) 50% 100% / calc(100% - 16px) 5px no-repeat, repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 11px) 50% 0 / calc(100% - 16px) 5px no-repeat, var(--f); }
 .c:disabled, .c[aria-disabled="true"] { color: color-mix(in srgb, var(--ink) 58%, var(--p)); cursor: default; }
-.c:disabled::before, .c[aria-disabled="true"]::before { background: repeating-linear-gradient(135deg, var(--faint) 0 1px, transparent 1px 5px); }
+.c:disabled::before, .c[aria-disabled="true"]::before { background: radial-gradient(closest-side, var(--p) 62%, transparent) center 72% / 92% 62% no-repeat, repeating-linear-gradient(135deg, var(--faint) 0 1px, transparent 1px 5px); }
 :is(.c, .sw, .box, .punch):focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 /* the main one is printed solid, in the ink of the stamp */
 .main { --f: var(--stamp); color: var(--on-stamp); gap: 12px; font: 800 26px/1 var(--face-print); }
