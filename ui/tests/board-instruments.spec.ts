@@ -76,6 +76,18 @@ test('a look draws on the tile again after a change of look and of mode: the pic
   await expect.poll(async () => (await inks()).n).toBeGreaterThan(50);
 });
 
+test('near but not in view while the looks change fast: a look that draws on a canvas is all there when a person comes to it', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
+  for (const last of ['scifi', 'rdr', 'portfolio', 'rstr']) {
+    await page.goto(FILE);
+    for (const look of [...LOOKS, last]) await theme(page, look).evaluate((el: HTMLElement) => el.click());
+    await page.waitForTimeout(100);
+    await near(page);
+    await expect.poll(() => dress(page), last).toBe(dressOf(last));
+    await expect.poll(() => page.locator('#played canvas').evaluate((c: HTMLCanvasElement) => { const copy = new OffscreenCanvas(c.width, c.height).getContext('2d')!; copy.drawImage(c, 0, 0); return copy.getImageData(0, 0, c.width, c.height).data.filter((v, i) => i % 4 === 3 && v > 40).length; }), { message: `${last}: the canvas is empty` }).toBeGreaterThan(400);
+  }
+});
+
 test('out of sight the instrument costs a change of look nothing; it is in the look of the page when a person comes to it', async ({ page }) => {
   await page.goto(`${FILE}?theme=esc`);
   await page.waitForTimeout(300);

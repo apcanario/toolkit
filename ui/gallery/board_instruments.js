@@ -45,6 +45,8 @@ if (root && names.length) {
   after.push(show);
   // one screen before it is seen
   new IntersectionObserver(list => { near = list.at(-1).isIntersecting || section.hidden; if (near && stale) show(); }, { rootMargin: '60% 0px' }).observe(section);
+  // a canvas that had no colours while it was out of view is drawn when it comes in
+  new IntersectionObserver(list => { if (list.at(-1).isIntersecting && !stale) for (const one of cells) if (worn(now.theme, one.part)) draw(one.cell, now.theme); }).observe(host);
   mount(root);
   listen(root);
   root.addEventListener('partchange', () => { struckAt = performance.now(); });
