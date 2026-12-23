@@ -13,6 +13,7 @@ Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/li
 - Three fresh design directors saw only pictures. All three called scifi a film console or HUD; two of them named a game too, beside the films. No director said fire, neon or oil. Their last mark: minimal 8, scifi 7.
 - A registered property (`@property`) works for the whole page: `--hit` of minimal broke three looks that use this name for a size. The build finds a name that two looks register, not a name that another look only uses.
 - `ui/front-check.mjs` measures the contrast of words that lie. For the standing word of minimal the face has `ascent-override`, so that a line is as high as its letters.
+- minimal in Safari: WebKit works out a container unit after the first style, so a size in `cqh` can start a transition when the look changes. `min-height` has none for this reason; the size of the large words still has one. Look if they climb when one opens the look on an iPhone.
 - Not seen: a real phone, a screen reader.
 
 ## Open from S14c (the playground systems on the page)
