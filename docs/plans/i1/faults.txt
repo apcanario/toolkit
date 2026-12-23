@@ -1,0 +1,41 @@
+ 1 found  the event leaves in a later task
+     by: off, refused and drawn by the app: no hit is shown
+ 2 found  a second finger is not heard
+     by: two fingers at once, and one slides while the other holds
+ 3 found  a slide does not hit the next field
+     by: a slide hits each field one time, and not again when it comes back from the shell
+ 4 found  a slide hits the same field again when it comes back
+     by: a slide hits each field one time, and not again when it comes back from the shell
+ 5 found  the click after a touch is a second hit
+     by: off, refused and drawn by the app: no hit is shown
+ 6 found  the click of a screen reader is lost
+     by: names, and the click of a screen reader
+ 7 found  a key that is held hits again and again
+     by: keys: one tab stop, arrows go up and down in pitch, Enter and Space hit once, digits hit their field
+ 8 found  an arrow plays
+     by: off, refused and drawn by the app: no hit is shown
+ 9 found  each field is a tab stop
+     by: keys: one tab stop, arrows go up and down in pitch, Enter and Space hit once, digits hit their field
+10 found  a field that is off plays
+     by: off, refused and drawn by the app: no hit is shown
+11 found  the app cannot refuse
+     by: off, refused and drawn by the app: no hit is shown
+12 found  less motion is not told to the look
+     by: a note of the app is drawn and sends nothing; a look hears each hit; less motion is told
+13 found  the place is from the corner
+     by: a tap: one hit, with the field, the strength and the place, in the task of the input
+14 found  a hit never ends
+     by: the frames of a drawing: they run while a field sounds, the level falls to nothing, and at rest there are none
+15 found  a note of the app sends an event
+     by: a note of the app is drawn and sends nothing; a look hears each hit; less motion is told
+16 found  the frames go on at rest
+     by: the frames of a drawing: they run while a field sounds, the level falls to nothing, and at rest there are none
+17 found  a finger that is up still holds the field
+     by: a tap: one hit, with the field, the strength and the place, in the task of the input
+18 found  a finger on a field scrolls the page
+     by: two fingers at once, and one slides while the other holds
+19 found  a field has no name
+     by: names, and the click of a screen reader
+20 found  the part has no role
+     by: names, and the click of a screen reader
+20 of 20 found
