@@ -1,18 +1,20 @@
 :host {
-  --stone: #cbc5bc;
-  --stone-lit: #dcd7cd;
-  --stone-deep: #aea79d;
+  --stone: #d3cbbe;
+  --stone-lit: #e5ded1;
+  --stone-deep: #b7ad9f;
   --scribe: #756b72;
   --text: #1f1728;
   --quiet: #463c4a;
   --shine: rgba(255, 251, 240, 0.8);
-  --shade: rgba(30, 20, 40, 0.5);
-  --edge: rgba(30, 20, 40, 0.34);
+  --shade: rgba(58, 42, 44, 0.5);
+  --edge: rgba(58, 42, 44, 0.34);
   --flame: #f2a13a;
   --heart: #ffe2a0;
   --rim: #cf6a1c;
+  --ember: #e9b569;
+  --on-ember: #1f0a04;
   --soot: #1f0a04;
-  --brass: #7b5a2a;
+  --brass: #83602a;
   --hand: #1f1728;
   --veil: rgba(30, 20, 40, 0.62);
   --face: "fantasy/Marcellus", Palatino, serif;
@@ -39,6 +41,8 @@
   --flame: #f2a13a;
   --heart: #ffe6ad;
   --rim: #cf6a1c;
+  --ember: #643d1b;
+  --on-ember: #fdedce;
   --soot: #1f0a04;
   --brass: #c39a55;
   --hand: #f5e0ba;

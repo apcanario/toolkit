@@ -115,20 +115,22 @@ class Block:
         warm = nd.gaussian_filter(lit, .8 * SS) * .35 + lit * .65  # the light goes a little way into the stone
         return warm * (1 - .62 * nd.gaussian_filter(shadow, .5 * SS)) * dark
 
-    def day(self, ink=(30, 20, 40), shine=(255, 251, 240), strength=1.0, scale=1.6, **k):
-        """Shadow and shine on a clear ground."""
-        r = self.shade(**k)
-        r = small(r, scale)
-        down, up = np.clip((1 - r) * .98, 0, .84) * strength, np.clip((r - 1) * 1.45, 0, .92) * strength
-        a = np.where(r < 1, down, up)
+    def day(self, ink=(46, 34, 48), shine=(255, 251, 240), body=(203, 197, 188), coat=.46, scale=1.6, **k):
+        """Shadow and shine on a clear ground. The strand itself has a thin coat of the colour of the stone by day: by day nobody sees it, by night it lifts the form out of the dark."""
+        r = small(self.shade(**k), scale)
+        fill = coat * np.clip(small(nd.gaussian_filter((self.H > .9).astype(np.float32), .5 * SS), scale), 0, 1)
+        a = np.where(r < 1, np.clip((1 - r) * .92, 0, .74), np.clip((r - 1) * 1.3, 0, .86))
         a[a < .012] = 0
         m = np.clip((nd.gaussian_filter(r, 1.1) - .98) / .05, 0, 1)[..., None]  # ink or shine: a soft change, or the file is heavy
-        rgb = np.array(ink) * (1 - m) + np.array(shine) * m
-        return Image.fromarray(np.dstack([rgb, a * 255]).astype(np.uint8), "RGBA")
+        top = np.array(ink) * (1 - m) + np.array(shine) * m
+        out = a + fill * (1 - a)
+        rgb = (top * a[..., None] + np.array(body) * (fill * (1 - a))[..., None]) / np.maximum(out, 1e-3)[..., None]
+        rgb = np.where(out[..., None] > .01, rgb, np.array(body))
+        return Image.fromarray(np.dstack([rgb, out * 255]).astype(np.uint8), "RGBA")
 
-    def against(self, thick=.21, ink=(58, 17, 8), scale=1.0, most=.9):
+    def against(self, thick=.13, ink=(58, 17, 8), scale=1.0, most=.86):
         """The stone before a flame: the thicker, the darker. A clear picture too, so the flame behind it can move."""
-        H = nd.gaussian_filter(self.smooth(.5), .6 * SS)
+        H = self.smooth(.62)
         a = small(1 - np.exp(-thick * np.clip(H - .25, 0, None)), scale) * most
         a[a < .015] = 0
         return Image.fromarray(np.dstack([np.broadcast_to(np.array(ink), a.shape + (3,)), a * 255]).astype(np.uint8), "RGBA")
@@ -144,7 +146,7 @@ def veins(size=320, seed=5):
     bend = cloud(44) * 26 + cloud(18) * 5
     at = (2 * y + x + bend) / size * 2 * np.pi  # whole turns in both ways, so that the square repeats
     wave = np.sin(at) * .5 + np.sin(at * 3 + 1.1) * .3 + np.sin(at * 7 + .4) * .24 + np.sin(at * 13 + 2) * .15
-    down, up = np.clip(wave - .12, 0, 1) * .24, np.clip(-wave - .1, 0, 1) * .30
+    down, up = np.clip(wave - .30, 0, 1) * .30, np.clip(-wave - .28, 0, 1) * .36
     m = nd.gaussian_filter((up > down).astype(float), 1.2)[..., None]
     rgb = np.array((122, 72, 40)) * (1 - m) + np.array((255, 252, 244)) * m
     return Image.fromarray(np.dstack([rgb, np.maximum(down, up) * 255]).astype(np.uint8), "RGBA")
