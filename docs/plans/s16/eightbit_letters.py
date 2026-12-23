@@ -97,10 +97,8 @@ def percent(size):
             for x in range(box[0]):
                 if (x, y) not in ((0, 0), (box[0] - 1, 0)):
                     dots[oy + y][ox + x] = "#"
-    steps = (w - stem) // stem + 1  # the stair has steps as wide as a stem
-    for y in range(h):
-        k = min(steps - 1, y * steps // h)
-        x = (steps - 1 - k) * stem + (w - steps * stem)
+    for y in range(h):  # one step of a dot for each two rows, and air beside the windows
+        x = round((w - stem) * (1 - y / (h - 1)))
         for d in range(stem):
             if not (y < box[1] + 1 and x + d <= box[0]) and not (y >= h - box[1] - 1 and x + d >= w - box[0] - 1):
                 dots[y][x + d] = "#"

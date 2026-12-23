@@ -23,7 +23,7 @@ COLOURS = {
     "stone": ("#d3cbbe", "#252732"), "stone-lit": ("#e5ded1", "#313441"), "stone-deep": ("#b7ad9f", "#191a24"), "scribe": ("#756b72", "#8d90a6"),
     "text": ("#1f1728", "#fdedce"), "quiet": ("#463c4a", "#c9c2c6"),
     "shine": ("#fffbf0/.8", "#c4d2ff/.24"), "shade": ("#3a2a2c/.5", "#04040d/.72"), "edge": ("#3a2a2c/.34", "#04040d/.6"),
-    "flame": ("#f2a13a", "#f2a13a"), "heart": ("#ffe2a0", "#ffe6ad"), "rim": ("#cf6a1c", "#cf6a1c"), "ember": ("#e9b569", "#643d1b"), "on-ember": ("#1f0a04", "#fdedce"), "soot": ("#1f0a04", "#1f0a04"),
+    "flame": ("#f2a13a", "#f2a13a"), "heart": ("#ffe2a0", "#ffe6ad"), "rim": ("#cf6a1c", "#cf6a1c"), "ember": ("#e9b569", "#cb8836"), "on-ember": ("#1f0a04", "#1f0a04"), "soot": ("#1f0a04", "#1f0a04"),
     "brass": ("#83602a", "#c39a55"), "hand": ("#1f1728", "#f5e0ba"), "veil": ("#1e1428/.62", "#04040d/.74"),
 }
 PAIRS = [("text", "stone"), ("text", "stone-lit"), ("text", "stone-deep"), ("quiet", "stone"), ("soot", "flame"), ("on-ember", "ember"), ("soot", "heart"), ("soot", "rim", 3), ("brass", "stone", 3), ("hand", "stone", 3)]
@@ -99,7 +99,7 @@ def pictures():
     out, total = [], 0
     for name, (make, day, dark) in CARVED.items():
         block = make()
-        kept = ([(f"c-{name}", webp(block.day(scale=day, rough=0, coat={"boss": 0, "sea": .1, "disc": .16}.get(name, .46)), 24, 48))] if day else []) + ([(f"c-{name}-dark", webp(block.against(scale=dark), 5, 50))] if dark else [])
+        kept = ([(f"c-{name}", webp(block.day(scale=day, rough=0, coat={"boss": 0, "sea": .1, "disc": .3}.get(name, .46)), 24, 80 if name == "disc" else 48))] if day else []) + ([(f"c-{name}-dark", webp(block.against(scale=dark), 5, 50))] if dark else [])
         for css, data in kept:
             total += len(data)
             print(f"{css:16}{len(data):7}")

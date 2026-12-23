@@ -93,14 +93,14 @@ def frieze(w=560, h=96, waves=5, wide=7.4):
     return b
 
 
-def month(w=230, h=128, days=31, wide=3.5):
+def month(w=230, h=128, days=31, wide=2.7):
     """The frame of a number: one strand that goes round two times and crosses itself 31 times, one time for each day."""
     b, n = Block(w, h), 5200
     k = np.linspace(0, 1, n, endpoint=False)
     e, th = 3.4, TAU * 2 * k - np.pi / 2
     c, s = np.cos(th), np.sin(th)
     r = (np.abs(c) ** e + np.abs(s) ** e) ** (-1 / e)
-    m = 8.5
+    m = 7
     x, y = (w / 2 - m) * r * c, (h / 2 - m) * r * s
     # the crossings are at even steps of the way, not of the angle
     step = np.hypot(np.gradient(x), np.gradient(y))
@@ -108,7 +108,7 @@ def month(w=230, h=128, days=31, wide=3.5):
     ph = np.pi * days * way
     nx, ny = np.gradient(y), -np.gradient(x)
     q = np.hypot(nx, ny)
-    a = 4.3 * np.sin(ph)
+    a = 3.3 * np.sin(ph)
     x, y = w / 2 + x + nx / q * a, h / 2 + y + ny / q * a
     p = np.c_[x, y]
     b.strand(np.vstack([p, p[:30]]), np.full(n + 30, wide * .82), np.append(np.cos(ph), np.cos(ph)[:30]) * -1, lift=1.5, round_=.85, gap=1.1, apart=12, loop=True)
@@ -128,11 +128,11 @@ def rosette(p, q, size=132, R=.262, a=.150, wide=.034, turn=-np.pi / 2):
 
 
 def disc(size=112):
-    """The stone that goes before the light: a low dome, a line, and a plait of nine bows in its rim."""
+    """The stone that goes before the light: a low dome, a line, and a plait of eleven bows in its rim."""
     b = Block(size, size)
     yy, xx = np.mgrid[0:size * SS, 0:size * SS] / SS
     r = np.hypot(xx - size / 2, yy - size / 2) / (size / 2 - 1.5)
-    k = rosette(16, 5, size, R=.405, a=.036, wide=.0165)
+    k = rosette(11, 3, size, R=.402, a=.040, wide=.021)
     dome = np.where(r < 1, 3 + size * .06 * np.sqrt(np.clip(1 - (r / .66) ** 2, 0, 1)), 0)
     dome -= 1.5 * np.clip(1 - np.abs(r - .69) / .018, 0, 1) + 1.3 * np.clip(1 - np.abs(r - .955) / .016, 0, 1)
     b.H = np.where(k.solid, dome + k.H * .62, dome).astype(np.float32)
