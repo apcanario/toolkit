@@ -1,0 +1,136 @@
+/* Two sizes: one typeface, one weight, one grid, and two sizes with a jump between them. Large is the one that counts: on, chosen, open, now, the value; all the rest is small. Black is what acts
+   first. The square is full or empty. The one colour is nowhere at rest: it is the hand, a strip when it is near and the whole field when it is down. Disabled: thin ink. All starts at the
+   left, and what moves, moves along the grid. After the Swiss grid and the German functionalist school. No box, no line for beauty, no shadow, no round corner. */
+@font-face { font-family: "minimal/Inter Tight"; font-weight: 500; font-display: swap; src: url(fonts/inter-tight-latin-500-normal.woff2) format("woff2"); }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; -webkit-tap-highlight-color: transparent; }
+i { display: block; font-style: normal; pointer-events: none; }
+button, summary { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; text-align: left; cursor: pointer; touch-action: manipulation; user-select: none; }
+h2, h3 { font: inherit; }
+.page { container-type: size; position: relative; overflow: hidden; background: var(--paper); }
+.page, .cover, .strip { font-family: var(--face); font-weight: var(--weight); font-size: 16px; line-height: 1.22; letter-spacing: -.006em; color: var(--ink); -webkit-font-smoothing: antialiased; font-variant-numeric: lining-nums tabular-nums; }
+.page > * { --small: clamp(13.800px, 8.900cqmin, 17px); --large: min(23.300cqw, 25cqh, 64px); --foot-of: 15px; font-size: var(--small); }
+/* the two sizes. A word goes from one to the other in its place */
+.act, .say[aria-pressed="true"], .rank > .item[aria-checked="true"], .turn[aria-checked="true"], .fold[open] > .head, .place, .value, .entry, .title, .line[aria-current="true"] > .name { font-size: var(--large); line-height: .92; letter-spacing: -.05em; }
+/* the letters of a large word hang low in their line */
+.say[aria-pressed="true"], .rank > .item[aria-checked="true"], .turn[aria-checked="true"], .fold[open] > .head { padding-bottom: .2em; }
+/* and it has more air at its left: the stems stand on one line with the small words */
+.act, .say[aria-pressed="true"], .rank > .item[aria-checked="true"], .turn[aria-checked="true"], .fold[open] > .head, .entry { padding-left: calc(var(--edge) - .028em) !important; } .title:not(.cover > *), .place { margin-left: -.028em; } .line[aria-current="true"] > .name { margin-left: -.03em; }
+.say, .item, .turn, .head, .name { transition: font-size var(--move) var(--way), letter-spacing var(--move) var(--way); }
+
+/* ---- What one presses. The hand is the colour ---- */
+/* near: a strip of colour at the left. Down: all of it */
+@media (hover: hover) { :is(.say, .item, .turn, .head, .step, .tab, .act):hover:not(:active, :disabled, [aria-disabled="true"]) { box-shadow: inset 6px 0 0 var(--hand); } }
+:is(.say, .item, .turn, .head, .step, .tab, .act):active:not(:disabled, [aria-disabled="true"]) { background: var(--hand); color: var(--on-hand); }
+:is(button, summary):disabled, [aria-disabled="true"] { color: var(--thin); cursor: default; }
+:is(button, summary):focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+.act { position: relative; padding: 0 var(--edge) var(--foot-of, 15px); display: flex; align-items: flex-end; background: var(--ink); color: var(--paper); }
+.act:focus-visible { outline-color: var(--paper); outline-offset: -7px; }
+.act:disabled { background: none; box-shadow: inset 0 0 0 1px var(--thin); }
+.say { position: relative; padding: 0 var(--edge); display: flex; align-items: center; white-space: nowrap; }
+/* at work: a piece goes from column to column along the foot */
+[aria-busy="true"] { cursor: progress; }
+:is(.act, .say)[aria-busy="true"]::after { content: ""; position: absolute; left: 0; bottom: 0; width: 25%; height: var(--bar); background: currentColor; animation: columns 1.2s steps(4, jump-none) infinite alternate; }
+@keyframes columns { to { translate: 300% 0; } }
+
+/* the square */
+.mark { flex: none; width: 12px; height: 12px; border: 2px solid currentColor; transition: border-width var(--move) var(--way); } :is([aria-checked="true"], [aria-pressed="true"]) > .mark { border-width: 6px; }
+
+/* ---- Button ---- */
+.keys { display: grid; grid-template: 41fr 33fr 26fr / 1fr 1fr; }
+.keys > .act, .keys > .say:nth-of-type(2) { grid-column: 1 / 3; } .keys > .say { justify-content: space-between; } .keys > .say[aria-pressed="true"]:not(.play) { padding-bottom: .1em; } .keys > .play { justify-content: flex-end; }
+.sign { margin-right: -1px; width: 17px; height: 20px; background: currentColor; clip-path: polygon(0 0, 50% 25%, 50% 75%, 50% 75%, 50% 25%, 100% 50%, 100% 50%, 0 100%); transition: clip-path var(--move) var(--way), width var(--move) var(--way), height var(--move) var(--way); }
+[aria-pressed="true"] > .sign { width: 21px; height: 24px; clip-path: polygon(0 0, 36% 0, 36% 100%, 64% 100%, 64% 0, 100% 0, 100% 100%, 0 100%); }
+
+/* ---- Choice: high is high. One of three is large; of many, each has its square ---- */
+.picks { display: grid; grid-template-rows: minmax(0, 75fr) minmax(0, 25fr); }
+.rank { display: flex; flex-direction: column-reverse; } .rank > .item { flex: 1 0 44px; display: flex; align-items: center; padding: 0 var(--edge); }
+.set { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .set > .item { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 4px; padding: 0 0 10px var(--edge); } .set > .item > .mark { order: -1; }
+
+.rank > .item[aria-checked="true"] { flex-grow: 2.500; padding-bottom: .12em; } .rank > .item[aria-checked="true"]:last-of-type { padding-bottom: .16em; } .rank > .item:last-of-type:not([aria-checked="true"]) { align-items: flex-start; padding-top: 10px; }
+@container (max-height: 215px) { .picks > .rank { --large: min(22.500cqw, 18.500cqh); } }
+
+/* ---- Switch: on is large, and its mark is full ---- */
+.turns { display: flex; flex-direction: column; }
+.turn { flex: .6 0 44px; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 var(--edge); white-space: nowrap; }
+.turn[aria-checked="true"] { flex-grow: 1; }
+
+/* ---- Slider: the number stands where the value is ---- */
+.scale { position: absolute; inset: 0; }
+.scale .what { position: absolute; left: var(--edge); top: 10px; }
+.value { background: var(--paper); position: absolute; bottom: calc(var(--edge) + 34px); left: calc(var(--edge) + (100cqw - 2 * var(--edge)) * var(--at)); translate: calc(var(--at) * -100%) 0; white-space: nowrap; }
+.run { position: absolute; left: 0; bottom: 0; width: calc(4px + (100cqw - 8px) * var(--at)); height: var(--bar); background: var(--ink); }
+.index { position: absolute; left: calc((100cqw - 8px) * var(--at)); bottom: 0; width: 8px; height: 34px; background: var(--ink); transition: height var(--move) var(--way), background-color var(--quick); }
+.pull { position: absolute; left: 0; bottom: 0; width: 100%; height: max(56px, 40cqh); -webkit-appearance: none; appearance: none; background: none; outline: 0; cursor: pointer; }
+.pull::-webkit-slider-thumb { -webkit-appearance: none; width: 8px; height: 100px; background: none; } .pull::-moz-range-thumb { width: 8px; height: 100%; border: 0; border-radius: 0; background: none; }
+.scale:has(.pull:active) .index { height: 100cqh; background: var(--hand); } .scale:has(.pull:active) .run { background: var(--hand); }
+.scale:has(.pull:focus-visible) .index { width: 14px; height: 52px; margin-left: -3px; }
+.scale:has(.pull:disabled) { color: var(--thin); } .scale:has(.pull:disabled) :is(.index, .run) { background: var(--thin); }
+
+/* ---- Tabs: a piece of the head of the page stands over the one that is chosen ---- */
+.sections { display: grid; grid-template-rows: 46px minmax(0, 1fr); }
+.tabs { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tab { position: relative; padding: 4px 0 0 var(--edge); }
+.over { position: absolute; left: 0; top: 0; width: calc(100% / 3); height: var(--bar); background: var(--ink); transition: translate var(--move) var(--way); }
+.tabs:has(.tab:nth-of-type(2)[aria-selected="true"]) > .over { translate: 100% 0; } .tabs:has(.tab:nth-of-type(3)[aria-selected="true"]) > .over { translate: 200% 0; }
+.tabs:has(.tab[aria-selected="true"]:active) > .over { background: var(--ink); }
+.view { display: flex; flex-direction: column-reverse; justify-content: flex-start; gap: 6px; padding: 0 var(--edge) var(--foot-of); transition: translate var(--move) var(--way); }
+@starting-style { .view { translate: 25% 0; } }
+.view > .title { text-wrap: balance; }
+@container (min-width: 480px) { .view:nth-of-type(3) { padding-left: calc(100cqw / 3 + var(--edge)); } .view:nth-of-type(4) { padding-left: calc(200cqw / 3 + var(--edge)); } }
+
+/* ---- Sheet: a black page. It comes up over the other, and it has the same four columns ---- */
+.full { position: absolute; inset: 0; width: 100%; } .full > .room { width: 0; }
+.cover { --small: 17px; --large: clamp(40px, 11vw, 60px); position: fixed; inset: auto 0 0; margin: 0; width: 100%; max-width: none; max-height: 100%; border: 0; background: var(--ink); color: var(--paper); font-size: var(--small); translate: 0 100%; transition: translate var(--move) var(--way), display var(--move) allow-discrete, overlay var(--move) allow-discrete; }
+.cover[open] { display: flex; flex-direction: column; translate: 0 0; }
+.cover::backdrop { background: color-mix(in srgb, var(--paper) 84%, transparent); opacity: 0; transition: opacity var(--move), display var(--move) allow-discrete, overlay var(--move) allow-discrete; } .cover[open]::backdrop { opacity: 1; }
+@starting-style { .cover[open] { translate: 0 100%; } .cover[open]::backdrop { opacity: 0; } }
+.cover > .title { padding: 16px var(--edge) 12px; }
+.text { order: 1; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 0 24px; text-wrap: pretty; } .text > :is(p, label) { padding: 0 var(--edge); } .text > label { margin-top: 24px; }
+.write { width: 100%; height: 66px; padding: 0 var(--edge); border: 0; border-bottom: var(--bar) solid var(--paper); border-radius: 0; background: none; color: inherit; font: inherit; font-size: var(--large); letter-spacing: -.05em; outline: 0; -webkit-appearance: none; appearance: none; } .write:focus-visible { border-bottom-width: 14px; }
+.cover .say { min-height: 56px; margin-top: 8px; justify-content: space-between; } .cover .say:focus-visible { outline-color: var(--paper); }
+.cover > .act { order: 2; flex: none; min-height: 76px; background: var(--paper); color: var(--ink); } .cover > .act:focus-visible { outline-color: var(--ink); } .cover > .act:active { background: var(--hand); color: var(--on-hand); } .cover > .act:disabled { background: none; color: var(--thin); }
+@media (min-width: 900px) { .cover { --large: clamp(40px, 4.300vw, 60px); } .cover[open] { display: grid; grid-template: minmax(180px, auto) / 1fr 2fr 1fr; } .cover > .title { padding: 28px 32px; } .text { order: 0; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto; padding: 32px 0; } .text > p { grid-row: 1 / 4; } .text > label { margin: 0; } .write { align-self: start; } .cover > .act { grid-column: 3; margin: 12px; padding: 0 20px 14px; } .cover > .title { order: -1; } }
+
+/* ---- Disclosure ---- */
+.folds { display: flex; flex-direction: column; }
+.fold { flex: 1 0 auto; } .fold[open] { flex-grow: 9; } .fold:not([open]) > .head { height: 100%; }
+.head { display: flex; align-items: center; justify-content: space-between; min-height: 46px; padding: 0 var(--edge); list-style: none; } .head::-webkit-details-marker { display: none; }
+.fold[open] > .head { min-height: calc(var(--large) + 26px); padding-top: 6px; }
+.cross { flex: none; position: relative; width: 18px; height: 18px; background: linear-gradient(currentColor, currentColor) 50% 50% / 100% 3px no-repeat; } .cross::after { content: ""; position: absolute; left: calc(50% - 1.500px); top: 0; width: 3px; height: 100%; background: currentColor; transition: scale var(--move) var(--way); } .fold[open] .cross::after { scale: 1 0; }
+.told { padding: 5px var(--edge) 8px; text-wrap: pretty; }
+
+/* ---- Pager: five places, and the full one is where one is ---- */
+.pages { position: absolute; inset: 0; } .places { position: absolute; top: 14px; left: var(--edge); right: var(--edge); display: flex; justify-content: space-between; }
+.pages[data-at="1"] .mark:nth-child(1), .pages[data-at="2"] .mark:nth-child(2), .pages[data-at="3"] .mark:nth-child(3), .pages[data-at="4"] .mark:nth-child(4), .pages[data-at="5"] .mark:nth-child(5) { border-width: 6px; }
+.place { position: absolute; bottom: calc(26cqh + 4px); left: var(--edge); white-space: nowrap; }
+.step { position: absolute; bottom: 0; left: 0; width: 50%; height: max(46px, 26cqh); padding: 0 var(--edge); display: flex; align-items: center; } .step.next { left: 50%; justify-content: flex-end; }
+.arrow { width: 30px; height: 18px; background: currentColor; clip-path: polygon(0 50%, 30% 0, 41% 0, 41% 6%, 21% 41%, 100% 41%, 100% 59%, 21% 59%, 41% 94%, 41% 100%, 30% 100%); transition: translate var(--move) var(--way); } .next > .arrow { transform: scaleX(-1); }
+
+/* ---- Field: on a line. What is wrong is struck out, and the line under it is broken ---- */
+.ask { position: absolute; inset: 0; } .ask > :is(label, p) { position: absolute; z-index: 1; top: 10px; pointer-events: none; } .ask > label { left: var(--edge); } .ask > p { right: var(--edge); } .ask:has(.wrong:not([hidden])) .hint { visibility: hidden; }
+
+.entry { position: absolute; left: 0; bottom: 0; width: 100%; height: calc(100% - 42px); padding: calc(100cqh - 35px - var(--large) * 1.500 - var(--bar)) var(--edge) 0; border: 0; border-bottom: var(--bar) solid var(--ink); border-radius: 0; background: none; color: var(--ink); font-family: inherit; font-weight: inherit; outline: 0; -webkit-appearance: none; appearance: none; transition: border-width var(--move) var(--way), padding var(--move) var(--way), font-size var(--move) var(--way); }
+.entry:focus-visible { border-bottom-width: 18px; padding-top: calc(100cqh - 47px - var(--large) * 1.500 - var(--bar)); }
+.entry::placeholder { color: color-mix(in srgb, var(--ink) 56%, var(--paper)); opacity: 1; }
+.entry[aria-invalid="true"] { text-decoration: line-through .07em; border-color: transparent; background: linear-gradient(90deg, var(--ink) 36%, transparent 36% 64%, var(--ink) 64%) 0 100% / 100% var(--bar) no-repeat border-box; } .entry:read-only { border-bottom-style: dotted; } .entry:disabled { color: var(--thin); border-color: var(--thin); }
+@media (hover: hover) { .entry:hover:not(:focus, :disabled) { box-shadow: inset 6px 0 0 var(--hand); } }
+
+/* ---- Card ---- */
+.story { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 10px var(--edge) var(--foot-of); } .story > .title { order: 3; margin-top: auto; max-width: 9em; } .story > p { text-wrap: pretty; }
+
+/* ---- Row: now is large ---- */
+.lines { position: absolute; inset: 0; display: flex; flex-direction: column; list-style: none; }
+.line { flex: 1; display: flex; flex-wrap: wrap; align-content: center; align-items: baseline; justify-content: space-between; gap: 0 8px; padding: 0 var(--edge); white-space: nowrap; }
+.line:first-child:not([aria-current="true"]) { align-content: start; padding-top: 10px; } .line:last-child:not([aria-current="true"]) { align-content: end; padding-bottom: 16px; }
+.line[aria-current="true"] { flex-grow: 1.500; }
+
+/* ---- Toast: a strip comes along the foot ---- */
+[data-el="toast"]:has(:popover-open) ~ .page .full { background: var(--paper); color: var(--ink); }
+.strip { position: fixed; inset: auto auto var(--foot, 0px) 0; margin: 0; width: min(100%, 560px); max-width: none; padding: 0; border: 0; background: var(--ink); color: var(--paper); box-shadow: 0 0 0 3px var(--paper); font-size: 17px; translate: calc(-100% - 40px) 0; transition: translate var(--move) var(--way), display var(--move) allow-discrete, overlay var(--move) allow-discrete; }
+.strip:popover-open { display: flex; align-items: stretch; min-height: 64px; translate: 0 0; } @starting-style { .strip:popover-open { translate: calc(-100% - 40px) 0; } }
+@media (min-width: 720px) { .strip { left: 32px; width: 480px; } }
+.strip > span { margin: auto auto auto 0; padding: 8px var(--edge); } .strip > .say { padding: 0 16px; } .strip > .say:focus-visible { outline-color: var(--paper); }
+.shut { width: 20px; height: 20px; background: currentColor; clip-path: polygon(10% 0, 50% 40%, 90% 0, 100% 10%, 60% 50%, 100% 90%, 90% 100%, 50% 60%, 10% 100%, 0 90%, 40% 50%, 0 10%); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } .cover, .strip, .cover::backdrop { translate: none; transition: opacity var(--quick), display var(--quick) allow-discrete, overlay var(--quick) allow-discrete !important; } .cover:not([open]), .strip:not(:popover-open) { opacity: 0; } }

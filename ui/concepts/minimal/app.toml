@@ -1,0 +1,6 @@
+name = "minimal"
+line = "One typeface in two sizes on one grid: what counts is large, and the only colour is your hand."
+
+[new]
+modes = []
+parts = []
