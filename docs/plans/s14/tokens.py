@@ -59,5 +59,19 @@ def scifi():
         {"ground": "wall", "text": "ink", "accent": "oil", "line": "deep"})
 
 
+# ---- eightbit: six colours, the same by day and by night; only two registers change places
+def eightbit():
+    ink, white, lamp = "#0e0e1c", "#ffffff", "#ffd21e"
+    write("eightbit", {
+        "ink": (ink, ink), "white": (white, white), "lamp": (lamp, lamp), "red": ("#e2352b", "#e2352b"), "blue": ("#3a6cff", "#3a6cff"), "green": ("#12a150", "#12a150"),
+        "bg": (white, ink), "fg": (ink, white),
+    }, {
+        "slim": face("eightbit/Slim", "ui-monospace", "monospace"), "block": face("eightbit/Block", "ui-monospace", "monospace"), "tall": face("eightbit/Tall", "ui-monospace", "monospace"), "great": face("eightbit/Great", "ui-monospace", "monospace"),
+        "t-1": px(16), "t-2": px(32), "t-4": px(64), "dot": px(2), "bold-line": px(4), "cell": px(16),
+        "tick": ms(80), "walk": ms(480), "steps-2": text("steps(2, end)"), "steps-6": text("steps(6, end)"),
+    }, [("fg", "bg"), ("ink", "lamp"), ("red", "ink", 3), ("blue", "ink", 3), ("green", "ink", 3)],
+        {"ground": "bg", "text": "fg", "accent": "red", "line": "fg"})
+
+
 for name in sys.argv[1:] or ["scifi", "eightbit"]:
     globals()[name]()
