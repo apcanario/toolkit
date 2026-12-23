@@ -102,6 +102,7 @@ jobs:
         run: |
           set -euo pipefail
           node ui/front-check.mjs ui/fronts/* --known ui/front-known.json
+          node ui/front-check.mjs ui/concepts/*
           cd ui && npx playwright test front-check --workers 4
 
       - name: Library and switchboard (the parts, the board at eight widths, the same tests in WebKit)

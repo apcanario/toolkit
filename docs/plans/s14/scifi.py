@@ -4,7 +4,7 @@
 A ship whose wall is porcelain, with dishes in it. Under the wall runs one magnetic oil. All that is oil is in a box `.oil`: plain bodies in one colour,
 which the filter of the tile melts into each other and lights from three sides. So a body that moves pulls a neck behind it, with no drawing for it.
 """
-from math import cos, exp, pi, sin
+from math import cos, exp, hypot, sin
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[3] / "ui" / "concepts" / "scifi" / "markup"
@@ -15,10 +15,12 @@ def light(css, azimuth, height, constant, exponent, out, scale):
             f'<feDistantLight azimuth="{azimuth}" elevation="{height}"/></feSpecularLighting>')
 
 
-def oil_filter(name, melt, dome, scale, calm=0):
-    """melt: how far two bodies reach for each other. dome: how round the edge is. calm: the lights are made soft, or a wide dome shows the 256 steps of its height."""
+def oil_filter(name, melt, dome, scale, calm=0, far=False):
+    """melt: how far two bodies reach for each other. dome: how round the edge is. calm: the lights are made soft, or a wide dome shows the 256 steps of its height.
+    far: the oil comes from far over its dish; the place that is worked out is kept small everywhere else, for the speed."""
+    place = 'x="-10%" y="-170%" width="120%" height="300%"' if far else 'x="-3%" y="-6%" width="106%" height="112%"' if name.startswith("bead") else 'x="-5%" y="-30%" width="110%" height="160%"'
     soft = f'<feGaussianBlur in="lights" stdDeviation="{calm}" result="lights"/>' if calm else ""
-    return (f'<filter id="{name}" x="-20%" y="-60%" width="140%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="{melt}"/>'
+    return (f'<filter id="{name}" {place} color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="{melt}"/>'
             '<feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -8" result="body"/>'
             f'<feGaussianBlur in="body" stdDeviation="{dome}" result="height"/>'
             + light("lit-top", 0, 86, 1, 9, "top", scale) + light("lit-key", 240, 42, 1.3, 45, "key", scale) + light("lit-a", 40, 14, .9, 14, "a", scale) + light("lit-b", 140, 14, .9, 14, "b", scale)
@@ -27,8 +29,11 @@ def oil_filter(name, melt, dome, scale, calm=0):
             '<feMerge><feMergeNode in="below"/><feMergeNode in="body"/><feMergeNode in="film"/></feMerge></filter>')
 
 
+SMALL, DEEP = {"button", "choice", "slider", "tabs", "sheet", "disclosure"}, {"button", "toast", "sheet"}
+
+
 def tile(part, css, inside, after=""):
-    return (f'<div class="wall of-{part} {css}">\n  <svg class="defs" aria-hidden="true">{oil_filter("oil-" + part, 3, 3.6, 7)}{oil_filter("bead-" + part, 1.8, 2.4, 5)}{oil_filter("deep-" + part, 4, 9, 15, 2)}</svg>\n  {inside}\n</div>{after}\n')
+    return (f'<div class="wall of-{part} {css}">\n  <svg class="defs" aria-hidden="true">{oil_filter("oil-" + part, 3, 3.6, 7, .6, part == "toast")}{oil_filter("bead-" + part, 1.8, 2.4, 5, 0, part == "sheet") if part in SMALL else ""}{oil_filter("deep-" + part, 4, 9, 15, 2, part == "toast") if part in DEEP else ""}</svg>\n  {inside}\n</div>{after}\n')
 
 
 def body(css="", **style):
@@ -81,12 +86,46 @@ parts["tabs"] = tile("tabs", "views", "\n  ".join(f'<div data-el="panel" class="
 
 
 
-def urchin(css, n, more="", bodies=""):
-    return f'<i class="oil small {css}">{more}<i class="core"></i>' + "".join(body("ray", a=f"{round(360 / n * i + (9 if css == 'mid' else 0), 1)}deg", g=round(.86 + .14 * cos(i * 2.4), 2)) for i in range(n)) + f"{bodies}</i>"
+def ball(n=84, reach=.6, seed=2.399963):
+    """The ball of oil: n spikes on the half of a sphere that one sees. Each is a cone with two sides, and each side has the light that falls on it:
+    white from the upper left, one film from the lower left, the other from the lower right. Those at the edge are drawn first, those that come at you last."""
+    cones = []
+    for i in range(n):
+        z = 1 - (i + .5) / n * 1.06
+        r, a = max(0, 1 - z * z) ** .5, i * seed
+        cones.append((z, cos(a) * r, sin(a) * r))
+    out = {}
+    order = []
+    for z, x, y in sorted(cones):
+        r = hypot(x, y) or .01
+        ux, uy = x / r, y / r
+        size = 50 * (1 - reach / 1.62)
+        bx, by, tx, ty = x * size * .9, y * size * .9, x * size * (1 + reach * 1.05), y * size * (1 + reach * 1.05)
+        w = 5.6 + 1.8 * z
+        f = lambda *p: " ".join(f"{50 + q:.1f}".rstrip("0").rstrip(".") for q in p)
+        for side in (1, -1):
+            nx, ny = -uy * side, ux * side
+            ex, ey = bx + nx * w, by + ny * w
+            # hollow flanks: the line bends to the axis
+            qx, qy = bx + (tx - bx) * .34 + nx * w * .3, by + (ty - by) * .34 + ny * w * .3
+            # a side has light when it looks at the lamp, and when its place on the ball does: so the ball is round, and most of it is black
+            lamps = {"key": (-.5, -.86), "low-b": (-.8, .6), "low-a": (.8, .6)}
+            power, name = max(((nx * lx + ny * ly) * .5 + (x * lx + y * ly) * .95 - .3 + (.12 if k == "key" else 0), k) for k, (lx, ly) in lamps.items())
+            d = f"M{f(bx - ux * w * .7, by - uy * w * .7)}L{f(ex, ey)}Q{f(qx, qy)} {f(tx, ty)}z"
+            order.append((name + str(1 + min(4, max(0, int(power ** 1.5 * 5.6)))) if power > .04 else "dark", d))
+    # one path as long as the light stays the same
+    joined = []
+    for name, d in order:
+        if joined and joined[-1][0] == name:
+            joined[-1][1] += d
+        else:
+            joined.append([name, d])
+    return '<svg class="ball" viewBox="0 0 100 100" aria-hidden="true">' + "".join(f'<path class="c {name}" d="{d}"/>' for name, d in joined) + "</svg>"
 
 
-# a dome of spikes: those at the edge are seen from the side, and each ring before them comes more at you. In a high tile the pool under it reaches up
-URCHIN = urchin("far", 21, '<i class="stream"></i>', '<i class="under"></i>' + spikes(7, lambda x: exp(-(x * 1.5) ** 2)).replace("spike", "reach")) + urchin("mid", 15) + urchin("near", 9)
+# in a high tile the ball hangs over a pool, and the pool reaches up
+URCHIN = ('<i class="floor"><i class="oil small"><i class="under"></i>' + spikes(7, lambda x: exp(-(x * 1.5) ** 2)).replace("spike", "reach") + "</i></i>"
+          '<i class="oil small far"><i class="stream"></i><i class="core"></i></i>' + ball())
 parts["sheet"] = tile("sheet", "well-room", f'<i class="run shaft"></i><i class="bowl">{URCHIN}</i>\n  ' + key("wide", el="opener"),
     '\n<dialog data-el="sheet" class="flood of-sheet"><i class="oil deep"><i class="tide"></i><i class="crest"></i></i>'
     '<div class="flood-top"><h2 data-el="heading" class="title"></h2><button data-el="close" class="stone"></button></div>'
@@ -97,7 +136,7 @@ def stands(css):
     """How the oil stands up out of its own pool: a sound as a row of spikes, a motion as domes that run away."""
     if css == "sound":
         return "".join(body("tooth", i=i, h=round(.3 + .7 * abs(sin(i * .62) * cos(i * .2)), 2)) for i in range(17))
-    return "".join(body("ball", i=i, h=round(1 - .11 * i, 2)) for i in range(7))
+    return "".join(body("dome", i=i, h=round(1 - .11 * i, 2)) for i in range(7))
 
 
 parts["disclosure"] = tile("disclosure", "lids", "\n  ".join(
@@ -106,13 +145,13 @@ parts["disclosure"] = tile("disclosure", "lids", "\n  ".join(
 parts["pager"] = tile("pager", "route", '<div data-el="pager" class="pages"><i class="chain">' + "".join(body("stop", n=i) for i in range(5)) + '<i class="oil"><i class="pool lead"></i><i class="pool trail"></i></i></i>'
     + '<output data-el="output" class="figure"></output>' + f'<button data-el="step" class="key">{POOL}{GLYPH.format(" left")}</button><button data-el="step" class="key">{POOL}{GLYPH.format(" right")}</button></div>')
 
-parts["field"] = tile("field", "log", '<div data-el="field" class="entry-of"><label data-el="label" class="small-word"></label><div class="basin"><input data-el="input" class="number"><i class="oil"><i class="film"></i>'
+parts["field"] = tile("field", "log", '<div data-el="field" class="entry-of"><label data-el="label" class="small-word"></label><div class="basin"><input data-el="input" class="number"><i class="oil"><i class="film"></i><i class="lift"></i>'
     + spikes(11, lambda x: .55 + .45 * abs(cos(x * 7))) + '</i></div><div class="notes"><p data-el="hint" class="hint"></p><p data-el="error" class="hint wrong"></p></div></div>')
 
 parts["card"] = tile("card", "still", '<article data-el="card" class="lake"><i class="oil"><i class="level"></i><i class="foot"></i><i class="jet"></i><i class="falling"></i></i>'
     '<h3 data-el="title" class="title"></h3><p data-el="text" class="say"></p><p data-el="meta" class="depth"></p></article>')
 
-parts["row"] = tile("row", "steps", '<ul data-el="list" class="list">' + '<li data-el="row" class="step"><i class="oil"><i class="full"></i><i class="drip"></i><i class="drip second"></i></i><span data-el="name" class="what"></span><span data-el="meta" class="when"></span></li>' * 3 + "</ul>")
+parts["row"] = tile("row", "steps", '<ul data-el="list" class="list">' + '<li data-el="row" class="step"><i class="oil"><i class="full"></i><i class="drip"></i><i class="drip second"></i><i class="drip third"></i></i><span data-el="name" class="what"></span><span data-el="meta" class="when"></span></li>' * 3 + "</ul>")
 
 parts["toast"] = tile("toast", "source", '<i class="run shaft"></i>\n  <button data-el="opener" class="key great"><i class="oil deep"><i class="stream"></i><i class="full"></i><i class="swell"></i><i class="up"></i><i class="down"></i></i></button>',
     '\n<div data-el="toast"><div data-el="note" class="note of-toast"><i class="oil"><i class="cord"></i><i class="full"></i></i><span data-el="text" class="said"></span><button data-el="action" class="stone"></button><button data-el="close" class="stone cross"></button></div></div>')

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-23 — Step S14b: scifi and eightbit, two invented looks (no version)
+- `ui/concepts/{scifi,eightbit}/`: two looks that no app has, to show how far one library goes. All 12 parts, both modes. They are not on the page yet: a later step gives them their place.
+- scifi: a porcelain wall and one black magnetic oil. The oil runs to the dish that is chosen, stands up in spikes under a press, and by night it gives the light. All oil is plain boxes in one colour: a filter in the tile melts them and lights them, so a body that moves pulls a neck behind it.
+- eightbit: one apartment house in six colours, four in each tile, one size of dot. By night no drawing changes, only the registers of wall and line change places. The four faces are drawn dot by dot for it (`docs/plans/s14/letters.py`), 7 kB together.
+- `.github/workflows/ci.yml`: the front check runs on `ui/concepts/*` too.
+- `docs/plans/s14/`: the scripts that write tokens, markup and faces, and the pictures.
+
 ## 2026-12-22 — Step S7b: grv, the last look (no version)
 - `ui/fronts/grv/`: the groovebox in look 6 of the app, all 12 parts in both modes. Three grounds: the body is empty, a key can be pressed, a window shows something. A key that is held has the hatched frame of "next bar", and its colour runs in from the left; a switch is a key that slides over its track; Play runs the head over the pattern and counts the beats; the slider is a dial with a fader. The dark mode is drawn for the gallery. The front check gives 0 faults.
 - The tokens come from the app's `design/look6/tokens.json`; the face is the app's own file of DM Sans.

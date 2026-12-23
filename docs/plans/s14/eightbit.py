@@ -10,7 +10,7 @@ from letters import outline, twice
 
 OUT = Path(__file__).resolve().parents[3] / "ui" / "concepts" / "eightbit" / "markup"
 NAMES = {"#": "k", "o": "o", "y": "y", "r": "r", "f": "f", "b": "b", "@": "k"}
-LIVING = {"lodger", "stretch", "write", "run", "lighter", "tub", "shirt", "trousers", "socks", "dress", "case", "cup", "radio", "bowl"}
+LIVING = {"lodger", "stretch", "write", "run", "lighter", "tub", "shirt", "trousers", "socks", "dress", "case", "cup", "radio", "bowl", "pigeon", "fly"}
 
 
 def inner(rows):
@@ -49,7 +49,7 @@ def s(name, css="", big=False):
     for sign, kind in NAMES.items():
         plane = ["".join("#" if c == sign else "." for c in r) for r in rows]
         if d := "".join(f"M{x[0][0]} {x[0][1]}" + "".join(f"H{q[0]}" if o[1] == q[1] else f"V{q[1]}" for o, q in zip(x, x[1:])) + "z" for x in outline(plane)):
-            paths += f'<path class="{kind}{" n" if kind == "k" and name in LIVING else ""}" d="{d}"/>'
+            paths += f'<path class="{kind}{" n" if sign == "#" and name in LIVING else ""}" d="{d}"/>'
     return f'<svg class="s {css or name.lower()}{" big" if big else ""}" style="--w:{w};--h:{h}" viewBox="0 0 {w} {h}" aria-hidden="true">{paths}</svg>'
 
 
@@ -87,23 +87,23 @@ parts["choice"] = tile("choice", "blue", s("cloud") + '<i class="stacks">' + "".
 parts["switch"] = tile("switch", "green", "\n  ".join(b("room", f'<i class="hang">{s("bulb")}{s("lit", "glow")}{s("socket")}</i>{both("lodger")}', "switch") for _ in range(3)))
 
 parts["slider"] = tile("slider", "red", '<div data-el="slider" class="street"><i class="front"></i><i class="front lights"></i><div class="board"><label data-el="label" class="slim"></label><output data-el="output" class="tall"></output></div>'
-    + f'<i class="road"></i><i class="walker">{both("lighter")}</i><input data-el="input" class="range"></div>')
+    + f'<i class="doors">{s("shut", big=True) * 5}</i><i class="road"></i><i class="walker">{both("lighter")}</i><input data-el="input" class="range"></div>')
 
 SCENES = [
-    f'<i class="scene day">{both("sun")}{both("moon")}{s("cloud")}<i class="roof"></i>{both("cock")}</i>',
+    '<i class="scene day">' + "".join(f'<i class="win in">{both(n)}</i>' for n in ("stretch", "write", "run")) + '<i class="roof"></i></i>',
     '<i class="scene week"><i class="line"></i>' + "".join(f'<i class="peg">{x}</i>' for x in (both("shirt"), "", both("trousers"), "", both("socks"), "", both("dress"))) + '<i class="roof"></i></i>',
     f'<i class="scene year">{both("case")}{both("case", "case second")}{both("cup")}<i class="shelf"></i></i>']
 parts["tabs"] = tile("tabs", "blue", "\n  ".join(f'<div data-el="panel" class="view">{w}<h3 data-el="title" class="head"></h3><p data-el="text" class="slim say"></p></div>' for w in SCENES)
     + '\n  <div data-el="tabs" class="shops">' + b("shop", el="tab") * 3 + "</div>")
 
-parts["sheet"] = tile("sheet", "red", f'<i class="house">{windows(48)}</i>\n  ' + b("plate shutter", el="opener"),
+parts["sheet"] = tile("sheet", "red", f'<i class="house">{windows(60)}</i>\n  ' + b("plate shutter", el="opener"),
     '\n<dialog data-el="sheet" class="shopfront blue"><i class="awning"></i><div class="counter"><h2 data-el="heading" class="head"></h2>' + b("plate", el="close") + "</div>"
     '<div data-el="body" class="goods"><p data-el="text" class="slim say"></p><label data-el="label" class="slim"></label><input data-el="field" class="entry">' + b("plate main", el="next") + "</div></dialog>")
 
 parts["disclosure"] = tile("disclosure", "green", "\n  ".join(
     f'<details data-el="disclosure" class="flat"><summary data-el="summary" class="landing">{s("shut")}{s("ajar")}</summary><div data-el="body" class="slim inside">{both(n)}</div></details>' for n in ("radio", "bowl")))
 
-parts["pager"] = tile("pager", "blue", f'<div data-el="pager" class="well"><output data-el="output" class="tall"></output>{s("cloud")}<i class="stairs">' + "".join(f'<i class="stair" style="--n:{i}"></i>' for i in range(5)) + f'{both("lodger", "climber")}{s("cat")}</i>'
+parts["pager"] = tile("pager", "blue", f'<div data-el="pager" class="well"><output data-el="output" class="tall"></output><i class="stairs">' + "".join(f'<i class="stair" style="--n:{i}"></i>' for i in range(5)) + f'{both("lodger", "climber")}{s("cat")}</i>'
     + b("plate back", s("next"), "step") + b("plate on", s("next"), "step") + "</div>")
 
 parts["field"] = tile("field", "red", '<div data-el="field" class="number-of"><label data-el="label" class="tag"></label><div class="enamel"><input data-el="input" class="number"></div>'

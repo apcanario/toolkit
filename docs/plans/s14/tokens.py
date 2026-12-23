@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""The token files of the two invented looks: python3 docs/plans/s14/tokens.py
+"""The token files of the two invented looks: python3 docs/plans/s14/tokens.py   (needs Node, which prints tokens.css)
 
 A look with no app has no file to take its values from, so they are written here, light and dark side by side.
 """
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -40,6 +41,7 @@ def write(look, colours, plain, pairs, roles):
     folder = ROOT / "ui" / "concepts" / look
     (folder / "design").mkdir(parents=True, exist_ok=True)
     (folder / "design" / "tokens.json").write_text(json.dumps(doc, indent=1) + "\n", "utf-8")
+    subprocess.run(["node", str(ROOT / "tokens" / "build.mjs"), str(folder / "design" / "tokens.json"), str(folder / "design" / "tokens.css")], check=True)
     (folder / "roles.json").write_text("{ " + ", ".join(f'"{k}": "{v}"' for k, v in roles.items()) + " }\n", "utf-8")
 
 
