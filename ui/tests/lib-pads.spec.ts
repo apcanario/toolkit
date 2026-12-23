@@ -315,9 +315,13 @@ test('the drawing of a look: it hears each move and less motion; its frames run 
   const rest = await frames();
   await page.waitForTimeout(150);
   expect(await frames(), 'at rest').toBe(rest);
+  // a browser gives the setting to the page with its next frame, not at once
+  const system = (on: boolean) => page.waitForFunction(on => matchMedia('(prefers-reduced-motion: reduce)').matches === on && new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(true)))), on);
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  await system(true);
   await page.mouse.down(); await page.mouse.up();
   await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await system(false);
   await page.locator('[data-part]').evaluate(e => e.setAttribute('data-still', ''));
   await page.mouse.down(); await page.mouse.up();
   expect(await page.evaluate(() => (window as any).moves)).toEqual([['down', 0, false], ['up', 0, false], ['down', 0, true], ['up', 0, true], ['down', 0, true], ['up', 0, true]]);
