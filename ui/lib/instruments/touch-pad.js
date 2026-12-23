@@ -1,6 +1,8 @@
 // Touch pad: one finger or several drag for two values. Each axis is a native range with its name, so keys and a screen reader have it; a look draws the pad, on
 // elements or on a canvas under them. The part sends partchange for each move in the task of the input. The library has no sound, no colour and no words.
 // With lanes (data-el="lane", low to high) it is a harmony pad too: a finger is in the lane that is under it, and the keys go from lane to lane.
+// Where the surface, the lanes and the keys are is of the library (touch-pad.css), the same in each look: a hand that knows one look plays them all. A look decides the material, the line, the
+// letters, the light, and how a finger shows. What the two apps do differently is a setting of the app: data-release, the number of fingers, the lanes.
 // How it plays comes from two apps. github.com/apcanario/rdr at 95e9adf, index.html:261-288: four fingers, each with the first free number, a value at the edge when
 // a finger leaves the pad, the nearest note. github.com/apcanario/groovebox at 807c215: src/ui/components.tsx:259 (one finger, the value stays) and
 // src/ui/harmony.tsx:53, harmonyPad.ts (lanes; a finger that is held keeps its height when the chord changes; a finger on a pad that goes away is up).
@@ -33,6 +35,18 @@ function valueAt(range, at) {
 const homeOf = range => placeOf(range, range.getAttribute('value') ?? (ends(range)[0] + ends(range)[1]) / 2);
 
 // ---- lanes: the box is the one that the look has; beside each box the nearest one counts ----
+// their places: from the foot up, one that fits the chord as high as three others; with data-at each goes halfway to the next
+const WIDE = 3;
+function places(range, list) {
+  const at = list.map(l => l.dataset.at === undefined ? null : placeOf(range, l.dataset.at)), own = !at.includes(null), all = list.reduce((n, l) => n + (l.hasAttribute('data-wide') ? WIDE : 1), 0);
+  let from = 0;
+  list.forEach((lane, i) => {
+    const to = i === list.length - 1 ? 1 : own ? (at[i] + at[i + 1]) / 2 : from + (lane.hasAttribute('data-wide') ? WIDE : 1) / all;
+    property(lane, '--from', +from.toFixed(5)); property(lane, '--share', +(to - from).toFixed(5));
+    if (own) property(lane, '--at', at[i]);
+    from = to;
+  });
+}
 const laneValue = lane => lane?.dataset.value ?? lane?.textContent.trim();
 function laneAt(part, at) {
   const r = named(part, 'surface').getBoundingClientRect(), y = r.bottom - at * r.height;
@@ -43,7 +57,8 @@ function laneAt(part, at) {
   }
   return best;
 }
-const middleOf = (part, lane) => { const r = named(part, 'surface').getBoundingClientRect(), b = lane.getBoundingClientRect(); return clamp((r.bottom - (b.top + b.bottom) / 2) / r.height); };
+// the place of a lane for the keys: its note, or its middle
+const middleOf = (part, lane) => { if (lane.dataset.at !== undefined) return placeOf(named(part, 'y'), lane.dataset.at); const r = named(part, 'surface').getBoundingClientRect(), b = lane.getBoundingClientRect(); return clamp((r.bottom - (b.top + b.bottom) / 2) / r.height); };
 
 // ---- the drawing of a look: { move(part, finger, detail, still), frame(part, fingers, still, now) }, both optional ----
 // frame() is asked for one time when it is put on, at each new size and each change of the part, in each frame while a finger is down, and as long as it gives back
@@ -164,10 +179,10 @@ define(PART, {
     give(ranges[1], 'aria-orientation', 'vertical');
     // one tab stop: the axis that had the focus last
     if (!ranges.some(r => r.getAttribute('tabindex') === '0') || ranges.every(r => r.getAttribute('tabindex') === '0')) ranges.forEach((r, i) => set(r, 'tabindex', i ? -1 : 0));
-    for (const lane of part.querySelectorAll('[data-el="lane"][data-at]')) property(lane, '--at', placeOf(ranges[1], lane.dataset.at));
-    const now = lanesOf(part), was = lanes.get(part), fresh = now.map(l => `${laneValue(l)} ${l.textContent}`).join('|');
+    const now = lanesOf(part), was = lanes.get(part), fresh = now.map(l => `${laneValue(l)} ${l.textContent} ${l.hasAttribute('data-wide')} ${l.dataset.at}`).join('|');
     if (was?.fresh === fresh && was.list.every((l, i) => l === now[i])) { if (!fingersOf(part).length) words(part, now.length ? laneAt(part, placeOf(ranges[1])) : null); return; }
     lanes.set(part, { fresh, list: now });
+    places(ranges[1], now);
     // the lanes are new. A finger that is held keeps its height, and is told the lane that it is in now
     const held = fingersOf(part);
     if (was && !offPart(part)) for (const f of held) { const lane = laneAt(part, f.y); if (laneValue(lane) !== laneValue(f.lane) || !f.lane) tell(f, 'move', 'app', { x: f.x, y: f.y }); else f.lane = lane; }

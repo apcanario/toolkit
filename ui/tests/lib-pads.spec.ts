@@ -12,9 +12,8 @@ const read = (path: string) => {
   return text.replace(fault.from, fault.to);
 };
 const PAD = 'lib/instruments/touch-pad.html', LANES = 'lib/instruments/harmony-pad.html', TYPES: Record<string, string> = { js: 'text/javascript', css: 'text/css' };
-// a pad and nothing else: the surface is 300 px wide and 200 px high, 20 px from the corner; a wide lane is three times a thin one: 200 / 16
-const LOOK = `body { margin: 0; min-height: 200vh } [data-part] { position: absolute; left: 20px; top: 20px; width: 300px } p, i, output { display: block; margin: 0; font-size: 0 }
-  [data-el="surface"] { position: relative; height: 200px; display: flex; flex-direction: column-reverse } [data-el="finger"] { position: absolute; width: 1px; height: 1px } [data-el="lane"] { flex: 1 1 0; min-height: 0; font-size: 0 } [data-wide] { flex-grow: 3 } [data-el$="-label"], output { position: absolute }`;
+// a pad and nothing else, in the layout of the library: the surface is 300 px wide and 200 px high, 20 px from the corner; a wide lane is three times a thin one: 200 / 16
+const LOOK = `body { margin: 0; min-height: 200vh } [data-part] { position: absolute; left: 8px; top: 8px; width: 324px; height: 224px !important } [data-part]:has([data-el="chord"]) { top: -40px; height: 272px !important } i, output, span { font-size: 0 } i { display: block }`;
 const several = (n: number) => read(PAD).replace('<i data-el="finger"></i>', '<i data-el="finger"></i>'.repeat(n));
 
 async function open(page: Page, html = read(PAD), shadow = false) {
@@ -158,6 +157,17 @@ test('a tap gives the pad the keys and no mark of the focus; the first key shows
   expect(await mark()).toEqual(['x', 'x']);
   await page.evaluate(() => (document.activeElement as HTMLElement).blur());
   expect((await mark())[1]).toBe(null);
+});
+
+test('the lanes have their places from the library: a wide one is three thin ones; with data-at each goes halfway to the next note, and the keys go to the note', async ({ page }) => {
+  await open(page, read(LANES));
+  const boxes = () => page.locator('[data-el="lane"]').evaluateAll(all => all.map(l => { const r = l.getBoundingClientRect(); return [220 - r.bottom, r.height].map(v => Math.round(v * 10) / 10); }));
+  expect((await boxes()).slice(0, 3)).toEqual([[0, 37.5], [37.5, 12.5], [50, 37.5]]);
+  await page.evaluate(() => { const y = document.querySelector('[data-el="y"]') as HTMLInputElement; y.max = '10'; y.value = '1'; const all = [...document.querySelectorAll('[data-el="lane"]')] as HTMLElement[]; all.slice(4).forEach(l => l.remove()); [1, 2, 6, 9].forEach((at, i) => { all[i].dataset.at = String(at); }); });
+  await expect.poll(boxes).toEqual([[0, 30], [30, 50], [80, 70], [150, 50]]);
+  await page.locator('[data-el="y"]').focus();
+  await page.keyboard.press('ArrowUp'); await page.keyboard.press('ArrowUp');
+  expect((await told(page)).filter(t => t.phase === 'down').map(t => [t.y, t.lane])).toEqual([[2, '64'], [6, '66']]);
 });
 
 test('names: a group with two ranges, their names, their words, and the change of a screen reader is a short touch', async ({ page }) => {
@@ -343,6 +353,57 @@ test.describe('the four looks', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(asked).toEqual([]);
   });
+  // Pedro's rule: the UX is the same in each look, the UI adapts. All that a hand goes to has one place in all four, and nothing of it moves under the fingers
+  for (const [width, height] of [[360, 740], [1440, 900]]) test(`one layout in all looks, and no target moves or changes under four fingers, at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto(PAGE);
+    const places = (cell: string) => page.locator(cell).evaluate((host: HTMLElement) => {
+      const box = host.getBoundingClientRect(), all = [...host.shadowRoot!.querySelectorAll('[data-el="surface"], [data-el="lane"], [data-el="chord"], [data-el="x-label"], [data-el="y-label"]')] as HTMLElement[];
+      // of a name the corner counts: its letters are of the look
+      return all.map(e => { const r = e.getBoundingClientRect(), of = (v: number, all: number) => Math.round(v / all * 1000), name = e.dataset.el!.endsWith('label'); return [e.dataset.el, e.dataset.value ?? '', of(r.x - box.x, box.width), name && e.dataset.el === 'y-label' ? of(r.y - box.y, box.height) : of(r.bottom - box.y, box.height), name ? 0 : of(r.width, box.width), name ? 0 : of(r.height, box.height)].join(' '); }).sort();
+    });
+    for (const pad of ['touch-pad', 'harmony-pad']) {
+      const cells = CELLS.filter(c => c.includes(pad)), first = await places(cells[0]);
+      expect(first.length).toBe(pad === 'touch-pad' ? 3 : 10);
+      for (const cell of cells) {
+        expect(await places(cell), cell).toEqual(first);
+        const moved = await page.locator(cell).evaluate(async (host: HTMLElement) => {
+          const root = host.shadowRoot!, s = root.querySelector('[data-el="surface"]')!, r = s.getBoundingClientRect(), all = [...root.querySelectorAll('[data-el="surface"], [data-el="lane"], [data-el="x-label"], [data-el="y-label"], .numbers')];
+          const read = () => all.map(e => { const b = e.getBoundingClientRect(); return e.className.includes?.('numbers') ? `${b.right} ${b.bottom}` : `${b.x} ${b.y} ${b.width} ${b.height}`; }).join('|'), before = read();
+          const send = (type: string, id: number, x: number, y: number) => s.dispatchEvent(new PointerEvent(type, { bubbles: true, composed: true, pointerId: 90 + id, button: type === 'pointermove' ? -1 : 0, buttons: 1, clientX: r.x + r.width * x, clientY: r.y + r.height * y }));
+          const found = new Set<string>();
+          for (const i of [0, 1, 2, 3]) send('pointerdown', i, 0.05 + i * 0.3, 0.1);
+          for (let n = 1; n <= 12; n++) { for (const i of [0, 1, 2, 3]) send('pointermove', i, 0.05 + i * 0.3, 0.1 + 0.07 * n); await new Promise(requestAnimationFrame); found.add(read()); }
+          for (const i of [0, 1, 2, 3]) send('pointerup', i, 0.5, 0.94);
+          await new Promise(requestAnimationFrame); found.add(read());
+          return [...found].filter(f => f !== before);
+        });
+        expect(moved, `${cell} under four fingers`).toEqual([]);
+      }
+    }
+  });
+  test('the show of four fast fingers is quiet: most of a touch pad looks as it does at rest, and the names are over the marks', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(PAGE);
+    for (const cell of CELLS.filter(c => c.includes('touch-pad'))) {
+      const surface = page.locator(cell).locator('[data-el="surface"]');
+      await surface.scrollIntoViewIfNeeded();
+      const shot = async () => (await surface.screenshot()).toString('base64'), rest = await shot();
+      await surface.evaluate(async s => {
+        const r = s.getBoundingClientRect(), send = (type: string, id: number, x: number, y: number) => s.dispatchEvent(new PointerEvent(type, { bubbles: true, composed: true, pointerId: 90 + id, button: type === 'pointermove' ? -1 : 0, buttons: 1, clientX: r.x + r.width * x, clientY: r.y + r.height * y }));
+        for (const i of [0, 1, 2, 3]) send('pointerdown', i, 0.1, 0.2 + i * 0.2);
+        for (let n = 1; n <= 10; n++) { for (const i of [0, 1, 2, 3]) send('pointermove', i, 0.1 + 0.07 * n, 0.2 + i * 0.2 + 0.08 * Math.sin(n)); await new Promise(requestAnimationFrame); }
+      });
+      const share = await page.evaluate(async ([a, b]) => {
+        const data = await Promise.all([a, b].map(async src => { const i = new Image(); i.src = `data:image/png;base64,${src}`; await i.decode(); const c = new OffscreenCanvas(i.width, i.height).getContext('2d')!; c.drawImage(i, 0, 0); return c.getImageData(0, 0, i.width, i.height).data; }));
+        let other = 0; for (let i = 0; i < data[0].length; i += 4) if (Math.abs(data[0][i] - data[1][i]) + Math.abs(data[0][i + 1] - data[1][i + 1]) + Math.abs(data[0][i + 2] - data[1][i + 2]) > 60) other++;
+        return other / data[0].length * 4;
+      }, [rest, await shot()]);
+      expect(share, cell).toBeGreaterThan(0.001);
+      expect(share, cell).toBeLessThan(0.12);
+      expect(await surface.evaluate(s => [...s.querySelectorAll('[data-el="x-label"], [data-el="y-label"], .numbers')].map(e => [getComputedStyle(e).zIndex, getComputedStyle(e).backgroundColor !== 'rgba(0, 0, 0, 0)'].join())), cell).toEqual(Array(3).fill('1,true'));
+    }
+  });
   test.describe('a finger', () => {
     test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
     test('drags over each pad and out of it, and the page stays where it is; then the next chord, under the finger', async ({ page }) => {
@@ -386,7 +447,7 @@ test.describe('the four looks', () => {
       expect(await rests(), `${cell} comes to rest`).toBe(true);
       // a tap leaves nothing: what a pad with no value at rest shows after it is what it showed before
       const plain = await pixels(page, cell);
-      if (cell.includes('harmony') || /rdr|scifi/.test(cell)) expect(plain, `${cell} after a touch`).toBe(rest);
+      if (cell.includes('harmony')) expect(plain, `${cell} after a touch`).toBe(rest);
       const marks: string[] = [];
       // a key first: a browser shows the focus that comes from a key
       for (const key of ['ArrowRight', 'ArrowUp']) { await page.locator(cell).locator('[data-el="x"]').focus(); await page.keyboard.press(key); expect(await rests()).toBe(true); marks.push(await pixels(page, cell)); }

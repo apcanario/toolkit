@@ -14,12 +14,20 @@ const drag = async (page, r, ways) => {
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: points(0) });
   for (let i = 1; i <= 14; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: points(i) }); await page.waitForTimeout(22); }
 };
+/** The settings of rdr itself: the notes of A minor from 53 to 79, those of its first chord wide, and a note that ends with the finger (clock.js, padRange and scalePcs). */
+const asRdr = host => {
+  const part = host.shadowRoot.querySelector('[data-part]'), y = part.querySelector('[data-el="y"]'), names = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+  Object.assign(y, { min: 53, max: 79, step: 'any' }); part.dataset.release = 'none';
+  for (let n = 53; n < 80; n++) if ([0, 2, 3, 5, 7, 8, 10].includes((n + 3) % 12)) { const l = document.createElement('span'); Object.assign(l.dataset, { el: 'lane', value: n, at: n }); if ([9, 0, 4, 7].includes(n % 12)) l.dataset.wide = ''; l.className = 'pitch'; l.textContent = names[n % 12] + (Math.floor(n / 12) - 1); y.before(l); }
+};
 const RDR_WAYS = [[0.2, 0.7, 0.45, 0.74], [0.6, 0.2, 0.4, 0.26], [0.85, 0.5, 0.65, 0.57]], ONE = [[0.4, 0.6, 0.6, 0.42]];
 /** One cell of the page in a size of its own, with fingers down or without. */
-const mine = async (look, pad, width, height, ways, mode) => {
+const mine = async (look, pad, width, height, ways, mode, set) => {
   const page = await open(PAGE, Math.max(480, width + 40), 900, { colorScheme: mode }), cell = page.locator(`[data-look="${look}"][data-pad="${pad}-pad"]`);
   await page.addStyleTag({ content: `.host{height:${height}px!important;width:${width}px;border-radius:0!important}` });
   await cell.evaluate(h => h.scrollIntoView({ block: 'center' }));
+  if (set) await cell.evaluate(set);
+  await page.waitForTimeout(80);
   if (ways) await drag(page, await cell.locator('[data-el="surface"]').boundingBox(), ways);
   await page.waitForTimeout(120);
   const shot = await cut(page, await cell.boundingBox());
@@ -35,7 +43,7 @@ const jobs = {
     await pad.locator('#view').click();
     await drag(pad, await pad.locator('#cv').boundingBox(), RDR_WAYS);
     await bloom.locator('#view').click(); await bloom.locator('#view').click(); await bloom.locator('#play').click(); await bloom.waitForTimeout(2500);
-    await sheet('rdr-beside-app.jpg', [['the app: the pad', await cut(pad, { x: 12, y: 12, width: 366, height: 366 }), 366], ['touch pad', await mine('rdr', 'touch', 366, 366, RDR_WAYS, 'dark'), 366], ['the app: bloom, and the strip', await cut(bloom, { x: 12, y: 12, width: 366, height: 402 }), 366], ['harmony pad', await mine('rdr', 'harmony', 366, 436, ONE, 'dark'), 366]]);
+    await sheet('rdr-beside-app.jpg', [['the app: the pad', await cut(pad, { x: 12, y: 12, width: 366, height: 366 }), 366], ['touch pad, with the notes of rdr', await mine('rdr', 'touch', 390, 390, RDR_WAYS, 'dark', asRdr), 366], ['the app: bloom, and the strip', await cut(bloom, { x: 12, y: 12, width: 366, height: 402 }), 366], ['harmony pad', await mine('rdr', 'harmony', 366, 436, ONE, 'dark'), 366]]);
   },
   async grv() {
     const xy = await open(GRV), lanes = await open(GRV);

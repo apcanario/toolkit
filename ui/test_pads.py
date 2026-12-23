@@ -9,7 +9,7 @@ from pathlib import Path
 UI = Path(__file__).resolve().parent
 PLAN = UI.parent / "docs" / "plans" / "i3"
 LIB = UI / "lib" / "instruments"
-MUST = {"touch-pad": ["touch-pad", "surface", "x", "y", "finger"], "harmony-pad": ["touch-pad", "surface", "x", "y", "finger", "lane", "now", "next"]}
+MUST = {"touch-pad": ["touch-pad", "surface", "x", "y", "finger", "x-label", "y-label", "x-value", "y-value"], "harmony-pad": ["touch-pad", "surface", "x", "y", "finger", "lane", "now", "next"]}
 
 
 class Pads(unittest.TestCase):

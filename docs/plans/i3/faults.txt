@@ -64,6 +64,12 @@
      by: a tap gives the pad the keys and no mark of the focus; the first key shows it, and it goes with the focus
 33 found  the values stay with a finger that went up
      by: four fingers at once, each with its number; a fifth is not heard; the number of a finger that went up is free again
-34 found  an axis is not a range
+34 found  a wide lane is as high as two
+     by: the lanes have their places from the library: a wide one is three thin ones; with data-at each goes halfway to the next note, and the keys go to the note
+35 found  the lane of a note does not go halfway to the next
+     by: the lanes have their places from the library: a wide one is three thin ones; with data-at each goes halfway to the next note, and the keys go to the note
+36 found  the keys go to the middle of a lane and not to its note
+     by: the lanes have their places from the library: a wide one is three thin ones; with data-at each goes halfway to the next note, and the keys go to the note
+37 found  an axis is not a range
      by: names: a group with two ranges, their names, their words, and the change of a screen reader is a short touch
-34 of 34 found
+37 of 37 found

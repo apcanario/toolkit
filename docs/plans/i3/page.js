@@ -5,12 +5,12 @@ const parts = [...document.querySelectorAll('.host')].map(host => {
   const part = host.shadowRoot.querySelector('[data-part]');
   mount(host.shadowRoot);
   wear(part, lookOf(host));
-  part.addEventListener('partchange', e => hear(part, host, e.detail));
+  part.addEventListener('partchange', e => hear(host, e.detail));
   return part;
 });
 const button = (id, turned) => { const el = document.getElementById(id); el.addEventListener('click', () => { const on = el.getAttribute('aria-pressed') !== 'true'; el.setAttribute('aria-pressed', on); turned(on); }); return el; };
 
-// ---- sound: one voice for each finger. Up is pitch, right is bright; on the filter of groovebox up is the edge of the filter, on a chord that stays ----
+// ---- sound: one voice for each finger. Right is bright. On the harmony pad up is the note; on the touch pad up is the edge of the filter, on a chord that stays ----
 let ctx, out, loud = true;
 const voices = new Map(), hz = midi => 440 * 2 ** ((midi - 69) / 12), GLIDE = 0.03;
 function ready() {
@@ -31,20 +31,18 @@ function voice(notes) {
   gain.gain.setTargetAtTime(0.34, ctx.currentTime, 0.012);
   return { gain, filter, sources };
 }
-function hear(part, host, { phase, finger, at, lane, by }) {
-  const key = `${host.dataset.look} ${host.dataset.pad} ${finger}`, filter = host.dataset.look === 'grv' && host.dataset.pad === 'touch-pad';
+function hear(host, { phase, finger, at, lane, by }) {
+  const key = `${host.dataset.look} ${host.dataset.pad} ${finger}`, filter = host.dataset.pad === 'touch-pad';
   if (phase === 'up') { const v = voices.get(key); voices.delete(key); if (v) { v.gain.gain.setTargetAtTime(0, ctx.currentTime, 0.09); v.sources.forEach(([o]) => o.stop(ctx.currentTime + 0.8)); } return; }
   if (!loud) return;
   ready();
-  const own = lane === undefined ? 45 + 24 * at.y : +lane, t = ctx.currentTime;
+  const own = +lane, t = ctx.currentTime;
   let v = voices.get(key);
   if (!v) voices.set(key, v = voice(filter ? [45, 52, 60, 64] : [own]));
   v.filter.frequency.setTargetAtTime(260 * 26 ** at.x, t, GLIDE);
   v.filter.Q.setTargetAtTime(filter ? 0.5 + 17 * at.y : 2, t, GLIDE);
   if (filter) return;
-  // on the plate of rdr the pitch leans to the finger while it moves, and goes back to the note
-  const range = part.querySelector('[data-el="y"]'), lean = lane !== undefined && range.max > 12 ? 0.34 * (+range.min + at.y * (range.max - range.min) - own) : 0;
-  for (const [o, off] of v.sources) { o.frequency.cancelScheduledValues(t); o.frequency.setTargetAtTime(hz(own + lean) * off, t, GLIDE); if (lean) o.frequency.setTargetAtTime(hz(own) * off, t + 0.08, 0.2); }
+  for (const [o, off] of v.sources) o.frequency.setTargetAtTime(hz(own) * off, t, GLIDE);
 }
 // a phone lets a page sound when a finger goes up, not when it comes down
 for (const type of ['pointerup', 'keydown']) addEventListener(type, () => { if (loud) ready(); }, true);

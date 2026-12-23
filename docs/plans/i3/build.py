@@ -23,24 +23,8 @@ LOOKS = [("Apps", ["fronts/rdr", "fronts/grv", "fronts/ram"]), ("Playground syst
 WORDS = {"grv": "groovebox"}
 MANY = {"finger", "lane"}  # as many as the app has
 
-NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
-# the plate of rdr as it starts: A minor from 53 to 79 (clock.js, padRange and scalePcs), and the notes of its first chord
-RDR = "".join(f'<span data-el="lane" data-value="{n}" data-at="{n}"{" data-wide" if n % 12 in (9, 0, 4, 7) else ""}>{NOTES[n % 12]}{n // 12 - 1}</span>' for n in range(53, 80) if (n - 9) % 12 in (0, 2, 3, 5, 7, 8, 10))
-
-
-def pad(name, release, fingers, x, y, lanes=""):
-    """The bare markup with the data of one app: x and y are (name, min, max, step, value, words). The name is on the range too: a look has a place for the words or not."""
-    axis = lambda a, v: f'<span data-el="{a}-label">{v[0]}</span><output data-el="{a}-value">{(v[5] or "{value}").replace("{value}", str(v[4]))}</output><input data-el="{a}" type="range" aria-label="{v[0]}" min="{v[1]}" max="{v[2]}" step="{v[3]}" value="{v[4]}"' + (f' data-text="{v[5]}"' if v[5] else "") + ">"
-    return f'<div data-part="touch-pad" data-el="touch-pad" aria-label="{name}" data-release="{release}"><div data-el="surface">{lanes}' + '<i data-el="finger"></i>' * fingers + f'{axis("x", x)}{axis("y", y)}</div></div>'
-
-
-# what differs from the bare markup in ui/lib/instruments/: the data of each app
-DATA = {
-    ("rdr", "touch-pad"): pad("Pad", "none", 4, ("Brightness", 0, 100, 1, 50, ""), ("Pitch", 53, 79, "any", 66, ""), RDR),
-    ("ram", "touch-pad"): pad("Effort and worth", "stay", 1, ("Effort", 0, 10, 1, 6, ""), ("Worth", 0, 10, 1, 7, "")),
-    ("scifi", "touch-pad"): pad("Course", "home", 4, ("Bearing", -45, 45, 1, 0, "{value}°"), ("Elevation", -30, 30, 1, 0, "{value}°")),
-}
-FINGERS = {("rdr", "harmony-pad"): 4, ("scifi", "harmony-pad"): 4}
+# one instrument in each of the four looks: the same names, limits, lanes, release and number of fingers. Only the look is another
+FOUR = '<i data-el="finger"></i>' * 4
 
 
 def dress(bare: str, look: str) -> str:
@@ -83,10 +67,7 @@ def page() -> str:
                 if part == PADS[0][0]:
                     head.append(pan.faces(folder, css))
                 styles = board.small(board.tokens_css(folder, True) + board.for_document(css)[1] + (own / f"{part}.css").read_text("utf-8"))
-                data = DATA.get((name, part), bare).replace('<i data-el="finger"></i>', '<i data-el="finger"></i>' * FINGERS.get((name, part), 1))
-                # the harmony pad of rdr has the ground and the letters of its touch pad
-                if part != PADS[0][0] and name == "rdr":
-                    styles = styles.replace(board.small((own / f"{part}.css").read_text("utf-8")), "") + board.small((own / "touch-pad.css").read_text("utf-8") + (own / f"{part}.css").read_text("utf-8"))
+                data = bare.replace('<i data-el="finger"></i>', FOUR)
                 markup = dress(data, re.sub(r"\s*\n\s*", "", (own / f"{part}.html").read_text("utf-8")))
                 key = f"{name}_{part.split('-')[0]}"
                 names.append(f'"{name} {part}": ${key}.look')

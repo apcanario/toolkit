@@ -33,11 +33,14 @@ export const FAULTS = [
   { name: 'the app takes the pad from the hand', file: JS, from: 'if (fingersOf(part).length) return;\n  if (x', to: 'if (x' },
   { name: 'less motion is not told to the look', file: JS, from: 'low.matches || ', to: '' },
   { name: 'the frames go on at rest', file: JS, from: '|| down.length) paint(part);', to: '|| true) paint(part);' },
-  { name: 'a drag scrolls the page', file: CSS, from: '[data-part="touch-pad"] [data-el="surface"] { touch-action: none; }', to: '' },
+  { name: 'a drag scrolls the page', file: CSS, from: ' touch-action: none; }', to: ' }' },
   { name: 'the last lane keeps its light', file: JS, from: "else lane.removeAttribute('data-hit');", to: '' },
   { name: 'the part has no role', file: JS, from: "give(part, 'role', 'group');", to: '' },
   { name: 'a tap leaves the mark of the focus', file: JS, from: 'tapped = true;', to: '' },
   { name: 'the values stay with a finger that went up', file: JS, from: 'if (go && (home || left)) {', to: 'if (go && home) {' },
+  { name: 'a wide lane is as high as two', file: JS, from: 'const WIDE = 3;', to: 'const WIDE = 2;' },
+  { name: 'the lane of a note does not go halfway to the next', file: JS, from: '(at[i] + at[i + 1]) / 2', to: 'at[i]' },
+  { name: 'the keys go to the middle of a lane and not to its note', file: JS, from: "if (lane.dataset.at !== undefined) return placeOf(named(part, 'y'), lane.dataset.at);", to: '' },
   { name: 'an axis is not a range', file: PAD, from: '<input data-el="y" type="range"', to: '<input data-el="y" type="number"' },
 ];
 

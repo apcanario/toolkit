@@ -1,26 +1,18 @@
-/* ram, the touch pad: the board of a day, and the hand is on the place where its two rules cross. Drag the crossing, and the four slots get more or less of the day. Where a rule meets the edge there is
-   the number, in the square that ram gives a number. At rest an open box stands on the crossing; under a finger it is a black block, and both rules are as wide as a line that must show on a hue.
-   No thing moves by itself: ram has two motions, and neither is here.
-   Model, github.com/apcanario/ram at 2e309fa: the board of Plan, www/js/app.js:346 (renderPlan), www/css/app.css:88-99 (four tiles that 2 px rules hold); the number, app.css:386 (.num i); the box that
-   turns black, app.css:525-535 (.frow .box). Colours, sizes and rules: www/css/tokens.css. */
-.crossing { height: 100%; --line: var(--press); --rule: var(--line-width) solid var(--press); }
-.day-of { position: relative; flex: 1; overflow: hidden; background: var(--c); --fx: var(--held-x, var(--x)); --fy: var(--held-y, var(--y)); --left: calc(var(--fx) * 100%); --foot: calc(var(--fy) * 100%); --w: var(--line-width); }
-.q { position: absolute; } .q1, .q3 { left: 0; right: calc(100% - var(--left)); } .q2, .q4 { left: var(--left); right: 0; } .q1, .q2 { top: 0; bottom: var(--foot); } .q3, .q4 { bottom: 0; top: calc(100% - var(--foot)); }
-.q1 { background: var(--work); } .q2 { background: var(--personal); } .q3 { background: var(--family); } .q4 { background: var(--sports); }
-.axis { position: absolute; font: 400 var(--text-date)/.92 var(--head); text-transform: uppercase; color: var(--press); }
-/* a word stands whole in one slot: touch-pad.js says in which, clear of the rules and of the numbers */
-.up { left: calc(var(--target) + var(--space-edge)); top: var(--space-edge); } .along { left: 60%; bottom: calc(var(--target) + var(--space-inner)); }
-.cut-x, .cut-y { position: absolute; background: var(--press); }
-.cut-x { top: 0; bottom: 0; left: var(--left); width: var(--w); margin-left: calc(var(--w) / -2); } .cut-y { left: 0; right: 0; bottom: var(--foot); height: var(--w); margin-bottom: calc(var(--w) / -2); }
-.count { position: absolute; width: var(--target); height: var(--target); display: grid; place-items: center; font: 400 var(--text-lead)/1 var(--head); color: var(--press); background: var(--stock); border: var(--rule); }
-.at-y { left: -2px; bottom: clamp(-2px, var(--foot) - 22px, 100% - 42px); } .at-x { bottom: -2px; left: clamp(-2px, var(--left) - 22px, 100% - 42px); }
-/* a hand near the foot or the left edge would cover the number: it stands at the other end of its rule */
-.day-of[data-low] .at-x { bottom: auto; top: -2px; } .day-of[data-left] .at-y { left: auto; right: -2px; }
-.hold { position: absolute; left: var(--left); bottom: var(--foot); width: 36px; height: 36px; translate: -50% 50%; background: var(--stock); border: var(--rule); }
-.hold ~ .hold { display: none; }
-.crossing[data-down] .day-of { --w: calc(2 * var(--line-width-strong)); }
-.crossing[data-down] .count { background: var(--press); color: var(--stock); }
-.hold[data-down] { display: block; width: 76px; height: 76px; background: var(--press); outline: var(--line-width) solid var(--stock); outline-offset: -8px; }
-[data-focus] .day-of { outline: var(--line-width-strong) solid var(--press); outline-offset: -6px; }
-[data-focus="x"] .day-of .at-x, [data-focus="y"] .day-of .at-y { background: var(--press); color: var(--stock); outline: var(--line-width) solid var(--stock); outline-offset: -5px; }
-.crossing[aria-disabled="true"] .day-of { opacity: var(--dim); }
+/* ram, the touch pad: the board of a day. Four slots, each in its hue, that the rules of ram hold; they stay as they are. The value is an open box, as the box that one ticks; under a finger its rule
+   is thick and it is as large as a thumb. The two amounts are ink along the edges, from the corner to the place. Nothing in it moves by itself: ram has two motions, and neither is here.
+   Model, github.com/apcanario/ram at 2e309fa: the board of Plan, www/js/app.js:346 (renderPlan), www/css/app.css:88-99 (four tiles that 2 px rules hold); the box, app.css:525-535 (.frow .box);
+   the names, app.css:436 (.tile-main b). Colours, sizes and rules: www/css/tokens.css. */
+.board-of { border: 0; } .day-of { box-shadow: inset 0 0 0 var(--line-width) var(--text);
+  background: linear-gradient(var(--press), var(--press)) 50% 0 / var(--line-width) 100% no-repeat, linear-gradient(var(--press), var(--press)) 0 50% / 100% var(--line-width) no-repeat,
+    linear-gradient(var(--work), var(--work)) 0 0 / 50% 50% no-repeat, linear-gradient(var(--personal), var(--personal)) 100% 0 / 50% 50% no-repeat, linear-gradient(var(--family), var(--family)) 0 100% / 50% 50% no-repeat, linear-gradient(var(--sports), var(--sports)) 100% 100% / 50% 50% no-repeat; }
+/* on paper, as the button of a slot (app.css, .tag): a box that goes behind them leaves them whole */
+.axis, .numbers { font: 400 var(--text-title)/1 var(--head); text-transform: uppercase; color: var(--press); background: var(--stock); border: var(--line-width) solid var(--press); padding: 5px 8px; }
+.numbers > output + output::before { content: " · "; }
+.amount { position: absolute; background: var(--press); }
+.in-y { left: 0; bottom: 0; width: 6px; height: calc(var(--y) * 100%); } .in-x { left: 0; bottom: 0; height: 6px; width: calc(var(--x) * 100%); }
+.hold { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 36px; height: 36px; translate: -50% 50%; border: var(--line-width-strong) solid var(--press); background: var(--stock); }
+.hold:not(.value) { display: none; width: 60px; height: 60px; border-width: 5px; background: none; } .hold[data-down] { display: block; }
+.board-of[data-down] .hold.value { display: none; } .board-of[data-down] .in-y { width: 10px; } .board-of[data-down] .in-x { height: 10px; }
+[data-focus] .day-of { outline: var(--line-width-strong) solid var(--text); outline-offset: 3px; }
+[data-focus="x"] [data-el="x-label"], [data-focus="y"] [data-el="y-label"] { background: var(--press); color: var(--stock); }
+.board-of[aria-disabled="true"] .day-of { opacity: var(--dim); }

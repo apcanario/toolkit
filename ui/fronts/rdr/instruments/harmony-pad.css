@@ -1,17 +1,18 @@
-/* rdr, the harmony pad: the bloom side of the app, with a hand on it. Each note of the chord is a voice, a line with a hue; what is before the playhead is bright, what comes is dim. The finger
-   is the playhead: it writes its own voice to the left as time goes, the voice glides from note to note, and from the hand the notes of the chord open to the right as the bloom of the app does. When the
-   chord is another, the lines glide to their new places. Under it the strip of the app.
-   From github.com/apcanario/rdr at 95e9adf: screen.js:48-74 (drawBloom), :22-33 (the chord as weather, the lattice), :134-140 (the strip), index.html:31-32. */
-.bloomed { display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--bg); }
-.heading { flex: none; margin: 0; --c: var(--orange); font-size: 11px; }
+/* rdr, the harmony pad: the bloom side of the app, with a hand on it. Each note of the chord is a voice, a line with a hue on the lattice of the app; a finger is a playhead: a hair from top to foot, a square of
+   light on the line of its note, and a frame round the thumb. Before the playhead the voices are bright, after it dim. All lines stay where they are.
+   From github.com/apcanario/rdr at 95e9adf: screen.js:48-74 (drawBloom), :22-33 (the chord as weather, the lattice), index.html:31-32. */
+.instrument { background: var(--bg); font: 400 12px/1.4 var(--mono); color: var(--tx); }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.heading { --c: var(--orange); font-size: 11px; }
 .heading::after { order: 1; } .next-is { order: 2; color: var(--mut); } .next-is::before { content: "next "; }
 .now-is { font-size: 26px; line-height: 1; font-weight: 700; letter-spacing: 0; text-transform: none; }
-.stage { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column-reverse; overflow: hidden; border: 1px solid var(--rule);
+.stage { box-shadow: inset 0 0 0 1px var(--rule);
   background: linear-gradient(var(--lattice) 1px, transparent 1px) 50% 50% / 22px 22px, linear-gradient(90deg, var(--lattice) 1px, transparent 1px) 50% 50% / 22px 22px, radial-gradient(70% 60% at 78% 26%, color-mix(in srgb, var(--orange) var(--cloud), transparent), transparent), radial-gradient(60% 50% at 20% 80%, color-mix(in srgb, var(--purple) var(--cloud), transparent), transparent), var(--bg); }
-.voice { flex: 1 1 0; min-height: 0; position: relative; display: flex; align-items: center; padding: 0 0 15px 8px; font-size: 11px; line-height: 1; color: transparent; white-space: nowrap; }
-.voice[data-wide] { flex-grow: 3; color: var(--mut); } .voice[data-wide][data-hit] { color: var(--tx); }
-.voice:not([data-wide])[data-hit] { color: var(--tx); }
-.ruler { flex: none; display: block; width: 100%; height: 28px; border: 1px solid var(--rule); }
+/* the name stands over its line */
+.voice { display: flex; padding: 0 0 0 8px; font-size: 11px; line-height: 1; color: transparent; white-space: nowrap; }
+.voice[data-wide] { align-items: flex-start; padding-top: 14px; color: var(--mut); } .voice[data-wide][data-hit] { color: var(--tx); }
+.voice:not([data-wide]) { align-items: center; } .voice:not([data-wide])[data-hit] { color: var(--tx); }
 [data-focus] .stage { outline: 1px solid var(--tx); outline-offset: 2px; }
-[data-focus="y"] .stage::after { content: ""; position: absolute; right: 0; bottom: calc(var(--y) * 100%); width: 14px; height: 1px; background: var(--tx); }
-[data-focus="x"] .stage::after { content: ""; position: absolute; left: calc(var(--x) * 100%); bottom: 0; width: 1px; height: 14px; background: var(--tx); }
+[data-focus] .stage::after { content: ""; position: absolute; background: var(--tx); }
+[data-focus="y"] .stage::after { right: 0; bottom: calc(var(--y) * 100%); width: 14px; height: 1px; } [data-focus="x"] .stage::after { left: calc(var(--x) * 100%); bottom: 0; width: 1px; height: 14px; }
+.instrument[aria-disabled="true"] { opacity: var(--dim); }
