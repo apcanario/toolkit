@@ -225,6 +225,17 @@ test('the frames of a drawing: they run while a field sounds, the level falls to
   expect(await page.evaluate(() => (window as any).levels.length)).toBe(levels.length);
 });
 
+test('a drawing that is not ready gives back false and is asked again, and not for ever', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => { const w = window as any, part = w.root.querySelector('[data-part]'); w.asked = 0; w.pan.wear(part, { frame: () => ++w.asked > 5 ? undefined : false }); });
+  await expect.poll(() => page.evaluate(() => (window as any).asked)).toBeGreaterThan(5);
+  await page.waitForTimeout(150);
+  const asked = await page.evaluate(() => (window as any).asked);
+  expect(asked).toBeLessThan(9);
+  await page.evaluate(() => { const w = window as any; w.asked = 0; w.pan.wear(w.root.querySelector('[data-part]'), { frame: () => { w.asked++; return false; } }); });
+  await expect.poll(async () => { const was = await page.evaluate(() => (window as any).asked); await page.waitForTimeout(200); return was > 0 && was === await page.evaluate(() => (window as any).asked); }, { timeout: 8000 }).toBe(true);
+});
+
 // ---- the page of all looks ----
 const PAGE = new URL('../../docs/plans/i2/handpans.html', import.meta.url).href;
 const inLook = (page: Page, look: string) => page.locator(`[data-look="${look}"] [data-el="field"]`);

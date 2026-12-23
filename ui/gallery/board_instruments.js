@@ -36,7 +36,7 @@ if (root && names.length) {
       for (const a of root.getAnimations()) a.cancel();
       root.adoptedStyleSheets = [...new Set(drawn.flatMap(one => worn(now.theme, one.part)))];
       for (const one of drawn) dress(one, now.theme);
-      on = now.theme;
+      on = drawn.length ? now.theme : null;
     }
     for (const one of cells) one.cell.parentElement.style.display = drawn.includes(one) ? 'grid' : 'none';
     section.hidden = !drawn.length;

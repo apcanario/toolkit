@@ -13,6 +13,7 @@ export const look = {
     g.setTransform(k, 0, 0, k, 0, 0);
     g.clearRect(0, 0, box.width, box.height);
     const style = getComputedStyle(canvas), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()])), W = box.width, pitch = W * 0.052;
+    if (!c.disk) return false;
     const at = fields.map(f => { const r = f.el.getBoundingClientRect(); return { ...f, x: r.x + r.width / 2 - box.x, y: r.y + r.height / 2 - box.y, r: r.width / 2, mid: f.el.hasAttribute('data-centre') }; });
     const fill = (colour, list, draw) => { g.fillStyle = colour; g.beginPath(); list.forEach(draw); g.fill(); };
     // the first ink. A disc that is held is pressed: it is smaller by a tenth

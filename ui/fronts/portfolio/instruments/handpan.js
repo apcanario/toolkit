@@ -11,6 +11,7 @@ export const look = {
     if (w < 40 || h < 80) return;
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     const g = canvas.getContext('2d'), style = getComputedStyle(canvas), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()])), S = Math.min(W, H);
+    if (!c.ink) return false;
     g.setTransform(k, 0, 0, k, 0, 0);
     g.clearRect(0, 0, W, H);
     const last = Math.max(1, fields.length - 1);

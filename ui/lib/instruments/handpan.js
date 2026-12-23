@@ -22,6 +22,7 @@ export const levelOf = (note, now, ring) => note ? note.strength * Math.max(0, 1
 
 // ---- the drawing of a look: { hit(field, note, still), frame(part, fields, still) }, both optional ----
 // frame() is asked for one time when it is put on, at each new size, at each change of the fields, and in each frame while a field sounds. At rest nothing runs.
+// It gives back false when it cannot draw yet: then it is asked again.
 function paint(part) {
   const on = worn.get(part);
   if (!on || on.raf || !on.look.frame) return;
@@ -29,14 +30,15 @@ function paint(part) {
     on.raf = 0;
     if (!part.isConnected) return;
     const ring = ringOf(part), fields = fieldsOf(part).map(el => ({ el, note: notes.get(el), level: levelOf(notes.get(el), now, ring), down: el.hasAttribute('data-down') }));
-    on.look.frame(part, fields, isStill(part), now);
-    if (fields.some(f => f.level > 0)) paint(part);
+    // false: the look has no colours or no picture yet, and asks for the next frame. After a second it is left
+    on.late = on.look.frame(part, fields, isStill(part), now) === false ? on.late + 1 : 0;
+    if (fields.some(f => f.level > 0) || on.late && on.late < 60) paint(part);
   });
 }
 /** Put the drawing of a look on a part. Gives back off(). */
 export function wear(part, look) {
   worn.get(part)?.off();
-  const size = new ResizeObserver(() => paint(part)), on = { look, raf: 0, off() { size.disconnect(); cancelAnimationFrame(on.raf); if (worn.get(part) === on) worn.delete(part); } };
+  const size = new ResizeObserver(() => paint(part)), on = { look, raf: 0, late: 0, off() { size.disconnect(); cancelAnimationFrame(on.raf); if (worn.get(part) === on) worn.delete(part); } };
   worn.set(part, on);
   size.observe(part);
   paint(part);

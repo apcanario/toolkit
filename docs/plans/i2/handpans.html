@@ -477,7 +477,7 @@ background: radial-gradient(110cqw 48cqh at 88% 6%, color-mix(in srgb, var(--c1)
 :is(.tone, .ding):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 :is(.tone, .ding):disabled { opacity: var(--disabled-opacity); cursor: default; }
 .pulse { position: absolute; inset: -1px; border-radius: 50%; border: 1.5px solid var(--fg); opacity: 0; }
-.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.unseen { background: var(--b1); position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (prefers-reduced-motion: reduce) { :is(.tone, .ding)[data-down] { scale: 1; } }</style><div class="lagoon"><div data-part="handpan" data-el="handpan" aria-label="Handpan, D Kurd" class="pan"><p data-el="tuning" class="unseen">D Kurd</p><button data-el="field" data-centre type="button" value="50" aria-keyshortcuts="1" class="ding raised"><span data-el="note" class="">D</span><span data-el="octave" class="unseen">3</span></button><button data-el="field" type="button" value="57" aria-keyshortcuts="2" class="tone sink"><span data-el="note" class="unseen">A</span><span data-el="octave" class="unseen">3</span></button><button data-el="field" type="button" value="58" aria-keyshortcuts="3" class="tone sink"><span data-el="note" class="unseen">B♭</span><span data-el="octave" class="unseen">3</span></button><button data-el="field" type="button" value="60" aria-keyshortcuts="4" class="tone sink"><span data-el="note" class="unseen">C</span><span data-el="octave" class="unseen">4</span></button><button data-el="field" type="button" value="62" aria-keyshortcuts="5" class="tone sink"><span data-el="note" class="unseen">D</span><span data-el="octave" class="unseen">4</span></button><button data-el="field" type="button" value="64" aria-keyshortcuts="6" class="tone sink"><span data-el="note" class="unseen">E</span><span data-el="octave" class="unseen">4</span></button><button data-el="field" type="button" value="65" aria-keyshortcuts="7" class="tone sink"><span data-el="note" class="unseen">F</span><span data-el="octave" class="unseen">4</span></button><button data-el="field" type="button" value="67" aria-keyshortcuts="8" class="tone sink"><span data-el="note" class="unseen">G</span><span data-el="octave" class="unseen">4</span></button><button data-el="field" type="button" value="69" aria-keyshortcuts="9" class="tone sink"><span data-el="note" class="unseen">A</span><span data-el="octave" class="unseen">4</span></button></div></div></template></div></figure><figure id="ram"><figcaption>ram</figcaption><div class="host" data-look="ram"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
@@ -1072,6 +1072,7 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 .place[data-hit]::before, .place[data-down]::before { background: color-mix(in srgb, var(--accent) 24%, var(--surface-bg)); border: 2px solid var(--accent-ink); }
 .from:is([data-hit], [data-down])::before { background: var(--accent); border-color: var(--text-primary); }
 .place[data-hit="app"]::before { background: color-mix(in srgb, var(--accent) 46%, var(--surface-bg)); }
+.from[data-hit="app"]::before { background: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 40%, transparent); }
 .place[data-down]::before { scale: .86; transition-duration: 80ms, 0s; }
 .place:focus-visible { outline: 2.5px solid var(--accent-ink); outline-offset: 3px; } .from:focus-visible { outline-color: var(--text-primary); }
 .place:disabled { opacity: .5; cursor: default; }
@@ -3173,7 +3174,7 @@ h2, h3 { font: inherit; }
 .hand { position: absolute; inset: 0; background: var(--hand); clip-path: inset(0 0 0 100%); }
 .cut-of[data-down] .hand { clip-path: inset(0); }
 .cut-of .name { position: absolute; left: 50%; top: 50%; translate: -50% -50%; line-height: .92; white-space: nowrap; color: var(--paper); }
-.cut-of[data-centre] { --large: min(150px, 34cqmin); } .cut-of[data-centre] .name { font-size: var(--large); letter-spacing: -.05em; } .cut-of:nth-of-type(n+7) { --large: min(40px, 9cqmin); }
+.cut-of[data-centre] { --large: min(150px, 34cqmin); } .cut-of[data-centre] .name { font-size: var(--large); letter-spacing: -.05em; } .cut-of:nth-of-type(n+7) { --large: min(30px, 6.6cqmin); }
 .slab-of:has(> [data-centre]:is([data-hit], [data-down])) > .title { visibility: hidden; }
 .cut-of[data-hit] .name { font-size: var(--large); letter-spacing: -.05em; }
 .cut-of[data-hit="hand"] .name { color: var(--on-hand); } .cut-of[data-down] .name { color: var(--on-hand); }
@@ -3943,6 +3944,7 @@ const levelOf = (note, now, ring) => note ? note.strength * Math.max(0, 1 - Math
 
 // ---- the drawing of a look: { hit(field, note, still), frame(part, fields, still) }, both optional ----
 // frame() is asked for one time when it is put on, at each new size, at each change of the fields, and in each frame while a field sounds. At rest nothing runs.
+// It gives back false when it cannot draw yet: then it is asked again.
 function paint(part) {
   const on = worn.get(part);
   if (!on || on.raf || !on.look.frame) return;
@@ -3950,14 +3952,15 @@ function paint(part) {
     on.raf = 0;
     if (!part.isConnected) return;
     const ring = ringOf(part), fields = fieldsOf(part).map(el => ({ el, note: notes.get(el), level: levelOf(notes.get(el), now, ring), down: el.hasAttribute('data-down') }));
-    on.look.frame(part, fields, isStill(part), now);
-    if (fields.some(f => f.level > 0)) paint(part);
+    // false: the look has no colours or no picture yet, and asks for the next frame. After a second it is left
+    on.late = on.look.frame(part, fields, isStill(part), now) === false ? on.late + 1 : 0;
+    if (fields.some(f => f.level > 0) || on.late && on.late < 60) paint(part);
   });
 }
 /** Put the drawing of a look on a part. Gives back off(). */
 function wear(part, look) {
   worn.get(part)?.off();
-  const size = new ResizeObserver(() => paint(part)), on = { look, raf: 0, off() { size.disconnect(); cancelAnimationFrame(on.raf); if (worn.get(part) === on) worn.delete(part); } };
+  const size = new ResizeObserver(() => paint(part)), on = { look, raf: 0, late: 0, off() { size.disconnect(); cancelAnimationFrame(on.raf); if (worn.get(part) === on) worn.delete(part); } };
   worn.set(part, on);
   size.observe(part);
   paint(part);
@@ -4115,7 +4118,7 @@ const look = {
     lit.get(field)?.cancel();
     lit.set(field, field.animate([{ background: 'var(--lit)', boxShadow: 'var(--glow)' }, {}], { duration: 1400, easing: 'ease-out' }));
     // the name has the ink of what is lit, and its own again when the light is half gone
-    field.animate([{ color: 'var(--on-lit)' }, { color: 'var(--on-lit)', offset: 0.45 }, { color: 'var(--fg)', offset: 0.6 }, { color: 'var(--fg)' }], { duration: 1400 });
+    field.animate([{ color: 'var(--on-lit)' }, { color: 'var(--on-lit)', offset: 0.18 }, { color: 'var(--fg)', offset: 0.22 }, { color: 'var(--fg)' }], { duration: 1400 });
     const ring = field.appendChild(document.createElement('i'));
     ring.className = 'pulse';
     const gone = () => ring.remove();
@@ -4176,6 +4179,7 @@ const look = {
     if (w < 40 || h < 80) return;
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     const g = canvas.getContext('2d'), style = getComputedStyle(canvas), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()])), S = Math.min(W, H - STRIP), cx = W / 2, cy = (H - STRIP) / 2, R = S * 0.425;
+    if (!c.tx) return false;
     g.setTransform(k, 0, 0, k, 0, 0);
     g.clearRect(0, 0, W, H);
     const ring = +part.dataset.ring || 1.4;
@@ -4273,6 +4277,7 @@ const look = {
     g.setTransform(k, 0, 0, k, 0, 0);
     g.clearRect(0, 0, box.width, box.height);
     const style = getComputedStyle(canvas), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()])), W = box.width, pitch = W * 0.052;
+    if (!c.disk) return false;
     const at = fields.map(f => { const r = f.el.getBoundingClientRect(); return { ...f, x: r.x + r.width / 2 - box.x, y: r.y + r.height / 2 - box.y, r: r.width / 2, mid: f.el.hasAttribute('data-centre') }; });
     const fill = (colour, list, draw) => { g.fillStyle = colour; g.beginPath(); list.forEach(draw); g.fill(); };
     // the first ink. A disc that is held is pressed: it is smaller by a tenth
@@ -4333,7 +4338,7 @@ const look = {
     run(skin, [{ fill: '#fff', easing: 'step-end' }, { fill: 'color-mix(in srgb, var(--f) 55%, #fff)', offset: 0.08, easing: 'step-end' }, { fill: 'color-mix(in srgb, var(--f) 78%, #fff)', offset: 0.4, easing: 'step-end' }, { fill: 'var(--f)', offset: 0.8 }, { fill: 'var(--f)' }], { duration: RING });
     if (still || note.by === 'app') return;
     // away from the hand, and up out of the rack
-    const way = note.at.x > 0.15 ? -1 : note.at.x < -0.15 ? 1 : 0, high = 5 + 9 * s;
+    const way = note.at.x > 0.15 ? -1 : note.at.x < -0.15 ? 1 : 0, crowd = field.closest('[data-part]').querySelectorAll('[data-hit]').length > 2, high = (5 + 9 * s) * (crowd ? 0.5 : 1);
     const hop = [[0, way, -high * 0.45], [0.06, way * 2, -high * 0.8], [0.12, way * 3, -high], [0.25, way * 3, -high * 0.92], [0.33, way * 2, -high * 0.6], [0.41, way, -high * 0.2], [0.48, 0, 1], [0.54, 0, -high * 0.24], [0.66, 0, -high * 0.12], [0.74, 0, 0], [1, 0, 0]];
     for (const el of [ball, name]) run(el, jumps(hop, dot), { duration: 900 });
     field.animate([{ zIndex: 2 }, { zIndex: 2 }], { duration: 430 });
@@ -4345,8 +4350,7 @@ const look = {
       for (const el of other.querySelectorAll('.ball-of, .no')) if (moves.get(el)?.playState !== 'running') run(el, jumps(push, dot), { duration: 360 });
     }
     // many at once: fewer dots, so that the names can be read
-    const many = field.closest('[data-part]').querySelectorAll('[data-hit]').length > 2 ? 2 : 1;
-    for (let i = 0; i < 8; i += many) {
+    for (let i = 0; i < 8; i += crowd ? 2 : 1) {
       const bit = field.appendChild(document.createElement('i')), t = (i + 0.5) / 8 * Math.PI * 2, r = 15 + 5 * s + i % 3 * 2, gone = () => bit.remove(), wide = i % 2 ? 2 : 3;
       bit.style.cssText = `position:absolute;left:50%;top:50%;width:${wide * dot}px;height:${wide * dot}px;background:${i % 3 ? 'var(--f)' : 'var(--foam)'};box-shadow:0 0 0 ${dot}px color-mix(in srgb, var(--f) var(--rim), var(--edge-target))`;
       bit.animate(jumps([[0, Math.cos(t) * 12, Math.sin(t) * 12], [0.2, Math.cos(t) * r * 0.8, Math.sin(t) * r * 0.8 - 2], [0.45, Math.cos(t) * r, Math.sin(t) * r - 2], [0.75, Math.cos(t) * r * 1.1, Math.sin(t) * r * 1.1 + 2], [1, Math.cos(t) * r * 1.1, Math.sin(t) * r * 1.1 + 4]], dot), { duration: 420 }).finished.then(gone, gone);
@@ -4394,7 +4398,7 @@ const look = {
     if (fill && note.by !== 'app') { words.get(field)?.cancel(); words.set(field, field.querySelector('.cap').animate(still ? [{ backgroundPosition: '0 0' }, { backgroundPosition: '0 0', offset: 0.6 }, { backgroundPosition: '100% 0', offset: 0.6 }, { backgroundPosition: '100% 0' }]
       : [{ backgroundPosition: '0 0' }, { backgroundPosition: '0 0', offset: 0.07 }, { backgroundPosition: '100% 0' }], { duration: RING * (0.4 + 0.75 * s), easing: 'linear' })); }
     // the pad goes down under the hand, and its lamp is lit
-    if (note.by !== 'app') { const dent = fill ? 1 : 0; field.animate([{ boxShadow: `inset 0 0 0 ${3 * dent}px rgba(0, 0, 0, .55)`, ...(still ? {} : { translate: '0 3px' }) }, { boxShadow: 'inset 0 0 0 0 rgba(0, 0, 0, .55)', ...(still ? {} : { translate: '0 0' }) }], { duration: 130, easing: 'cubic-bezier(.5, 0, .8, .4)' }); field.querySelector('.led')?.animate([{ backgroundColor: 'var(--orange)', boxShadow: '0 0 0 3px var(--orange)' }, { backgroundColor: 'var(--orange)', boxShadow: '0 0 0 3px var(--orange)', offset: 0.6 }, {}], { duration: 260 }); }
+    if (note.by !== 'app') { const dent = fill ? 1 : 0; field.animate([{ boxShadow: `inset 0 0 0 0 rgba(0, 0, 0, .55), inset 0 ${9 * dent}px 7px -3px rgba(0, 0, 0, ${0.7 * dent})`, ...(still ? {} : { translate: '0 3px' }) }, { boxShadow: 'inset 0 0 0 0 rgba(0, 0, 0, .55), inset 0 0 7px -3px rgba(0, 0, 0, 0)', ...(still ? {} : { translate: '0 0' }) }], { duration: 170, easing: 'cubic-bezier(.5, 0, .8, .4)' }); field.querySelector('.led')?.animate([{ backgroundColor: 'var(--orange)', boxShadow: '0 0 0 3px var(--orange)' }, { backgroundColor: 'var(--orange)', boxShadow: '0 0 0 3px var(--orange)', offset: 0.6 }, {}], { duration: 260 }); }
     point(part.querySelector('.hub'), field);
     write(part, field, note, still);
   },
@@ -4422,6 +4426,7 @@ const look = {
     if (w < 40 || h < 80) return;
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     const g = canvas.getContext('2d'), style = getComputedStyle(canvas), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()])), S = Math.min(W, H);
+    if (!c.ink) return false;
     g.setTransform(k, 0, 0, k, 0, 0);
     g.clearRect(0, 0, W, H);
     const last = Math.max(1, fields.length - 1);
@@ -4496,7 +4501,7 @@ const UNIT = 6, BEAT = 80, RING = 1400, moves = new WeakMap();
 const move = (el, frames, options) => { moves.get(el)?.cancel(); moves.set(el, el.animate(frames, options)); };
 const look = {
   hit(field, note, still) {
-    const stone = field.querySelector('.stone'), box = field.getBoundingClientRect(), deep = Math.max(2, Math.min(3 + Math.round(3 * note.strength), Math.floor(Math.min(box.width, box.height) * 0.2 / UNIT)));
+    const stone = field.querySelector('.stone'), box = field.getBoundingClientRect(), deep = Math.max(1, Math.min(3 + Math.round(3 * note.strength), Math.floor(Math.min(box.width, box.height) * 0.2 / UNIT)));
     // the piece is knocked in, and the paper stands round it: more on the side where the hand came down
     const inn = n => { const side = v => Math.max(0, n + (n > 1 ? Math.round(v * 1.4) : 0)) * UNIT; return { clipPath: `inset(${side(-note.at.y)}px ${side(note.at.x)}px ${side(note.at.y)}px ${side(-note.at.x)}px)` }; };
     if (still) move(stone, [inn(1), inn(1)], { duration: RING });
@@ -4531,7 +4536,7 @@ const look = {
     const near = field.closest('[data-part]').querySelector('.near-of'), wheel = near.getBoundingClientRect(), r = field.getBoundingClientRect();
     near.style.setProperty('--fx', `${((r.x + r.width / 2 - wheel.x) / wheel.width * 100).toFixed(1)}%`); near.style.setProperty('--fy', `${((r.y + r.height / 2 - wheel.y) / wheel.height * 100).toFixed(1)}%`);
     run(near, [{ opacity: 1 }, { opacity: 0.8, offset: 0.2 }, { opacity: 0 }], { duration: 760 });
-    run(field, [{ boxShadow: 'inset 0 10px 16px 2px var(--soot), inset 0 0 0 40px color-mix(in srgb, var(--soot) 45%, transparent)' }, { boxShadow: 'inset 0 6px 12px 0 var(--soot), inset 0 0 0 0 transparent', offset: 0.5 }, { boxShadow: 'inset 0 0 0 0 transparent, inset 0 0 0 0 transparent' }], { duration: 230 });
+    run(field, [{ boxShadow: 'inset 0 16px 18px 4px var(--soot), inset 0 0 0 60px color-mix(in srgb, var(--soot) 50%, transparent)' }, { boxShadow: 'inset 0 16px 18px 4px var(--soot), inset 0 0 0 60px color-mix(in srgb, var(--soot) 30%, transparent)', offset: 0.3 }, { boxShadow: 'inset 0 6px 12px 0 var(--soot), inset 0 0 0 0 transparent', offset: 0.65 }, { boxShadow: 'inset 0 0 0 0 transparent, inset 0 0 0 0 transparent' }], { duration: 260 });
     if (still) return;
     run(field.querySelector('.rune'), [{ transform: 'translateY(4px) scale(.84)' }, { transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2, 1.4, .4, 1)' });
     field.querySelectorAll('.spark').forEach((spark, i) => {
@@ -4551,6 +4556,7 @@ const look = {
     if (w < 40 || h < 80) return;
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     const g = canvas.getContext('2d'), style = getComputedStyle(canvas), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()])), S = Math.min(W, H * 1.16);
+    if (!c.lit || !c.beam) return false;
     g.setTransform(k, 0, 0, k, 0, 0);
     g.clearRect(0, 0, W, H);
     const cx = W / 2, cy = H * 0.56, count = Math.max(1, fields.filter(f => !f.el.hasAttribute('data-centre')).length), high = Math.min(S * 0.17, cy - S * 0.2);
@@ -4571,12 +4577,14 @@ const look = {
       return { ...f, i, mid, turn, age, v, open, app: f.note?.by === 'app', near: mid ? 0 : Math.cos(turn * TAU) };
     });
     // a wave over the dish from each that is struck
-    if (!still) for (const q of all) if (q.v && !q.app && q.age < 0.9) {
+    if (!still) for (const q of [...all].sort((a, b) => a.age - b.age).slice(0, 3)) if (q.v && !q.app && q.age < 0.9) {
       const [x, y] = q.mid ? at(0, 0) : at(1, q.turn), r = S * (0.06 + 0.42 * (1 - (1 - q.age / 0.9) ** 2));
       g.save(); g.beginPath(); g.ellipse(cx, cy, S * 0.5, S * 0.36, 0, 0, TAU); g.clip();
       for (const [off, wide] of [[0, 2], [S * 0.03, 1]]) if (r > off) { g.beginPath(); g.ellipse(x, y, r - off, (r - off) * 0.72, 0, 0, TAU); g.strokeStyle = c.beam; g.lineWidth = wide; g.globalAlpha = (1 - q.age / 0.9) ** 1.5; g.stroke(); }
       g.globalAlpha = 1; g.restore();
     }
+    // many at once: the lock is on the last one
+    const last = Math.max(...all.map(q => q.v ? q.note.time : 0));
     const half = 0.5 / count - 0.008;
     // what is far is drawn first
     for (const q of [...all].sort((a, b) => a.near - b.near)) {
@@ -4595,7 +4603,7 @@ const look = {
       draw(head, { stroke: c.beam, wide: 2.5, alpha });
       for (const t of [0.25, 0.5, 0.75]) draw(foot.map(([x, y], i) => [x + (head[i][0] - x) * t, y + (head[i][1] - y) * t]), { stroke: c.trace, alpha: alpha * 0.8 });
       // the lock: four corners round the pane, in the signal colour, while the hit is new
-      const lock = still ? q.open : Math.max(0, 1 - q.age / 0.5);
+      const lock = q.note.time < last - 60 ? 0 : still ? q.open : Math.max(0, 1 - q.age / 0.5);
       if (lock > 0.02) {
         const xs = [...foot, ...head].map(p => p[0]), ys = [...foot, ...head].map(p => p[1]), off = still ? 4 : 4 + 12 * Math.max(0, 1 - q.age / 0.12), l = Math.min(...xs) - off, r = Math.max(...xs) + off, t = Math.min(...ys) - off, b = Math.max(...ys) + off, m = Math.min(13, (r - l) / 3);
         for (const [x, y, dx, dy] of [[l, t, m, m], [r, t, -m, m], [r, b, -m, -m], [l, b, m, -m]]) draw([[x + dx, y], [x, y], [x, y + dy]], { stroke: c.signal, wide: 2, alpha: Math.min(1, lock * 2) });

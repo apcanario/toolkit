@@ -26,5 +26,5 @@
 :is(.tone, .ding):disabled { opacity: var(--disabled-opacity); cursor: default; }
 .pulse { position: absolute; inset: -1px; border-radius: 50%; border: 1.5px solid var(--fg); opacity: 0; }
 /* the app shows the name of the centre alone; a screen reader hears each */
-.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.unseen { background: var(--b1); position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (prefers-reduced-motion: reduce) { :is(.tone, .ding)[data-down] { scale: 1; } }

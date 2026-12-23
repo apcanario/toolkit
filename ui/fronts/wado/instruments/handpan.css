@@ -19,6 +19,7 @@
 .place[data-hit]::before, .place[data-down]::before { background: color-mix(in srgb, var(--accent) 24%, var(--surface-bg)); border: 2px solid var(--accent-ink); }
 .from:is([data-hit], [data-down])::before { background: var(--accent); border-color: var(--text-primary); }
 .place[data-hit="app"]::before { background: color-mix(in srgb, var(--accent) 46%, var(--surface-bg)); }
+.from[data-hit="app"]::before { background: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 40%, transparent); }
 .place[data-down]::before { scale: .86; transition-duration: 80ms, 0s; }
 .place:focus-visible { outline: 2.5px solid var(--accent-ink); outline-offset: 3px; } .from:focus-visible { outline-color: var(--text-primary); }
 .place:disabled { opacity: .5; cursor: default; }

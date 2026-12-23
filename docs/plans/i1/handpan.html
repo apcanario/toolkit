@@ -436,7 +436,7 @@ background: radial-gradient(110cqw 48cqh at 88% 6%, color-mix(in srgb, var(--c1)
 :is(.tone, .ding):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 :is(.tone, .ding):disabled { opacity: var(--disabled-opacity); cursor: default; }
 .pulse { position: absolute; inset: -1px; border-radius: 50%; border: 1.5px solid var(--fg); opacity: 0; }
-.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.unseen { background: var(--b1); position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (prefers-reduced-motion: reduce) { :is(.tone, .ding)[data-down] { scale: 1; } }</style><div class="lagoon"><div data-part="handpan" data-el="handpan" aria-label="Handpan, D Kurd" class="pan"><p data-el="tuning" class="unseen">D Kurd</p><button data-el="field" data-centre type="button" value="50" aria-keyshortcuts="1" class="ding raised"><span data-el="note" class="">D</span><span data-el="octave" class="unseen">3</span></button><button data-el="field" type="button" value="57" aria-keyshortcuts="2" class="tone sink"><span data-el="note" class="unseen">A</span><span data-el="octave" class="unseen">3</span></button><button data-el="field" type="button" value="58" aria-keyshortcuts="3" class="tone sink"><span data-el="note" class="unseen">B♭</span><span data-el="octave" class="unseen">3</span></button><button data-el="field" type="button" value="60" aria-keyshortcuts="4" class="tone sink"><span data-el="note" class="unseen">C</span><span data-el="octave" class="unseen">4</span></button><button data-el="field" type="button" value="62" aria-keyshortcuts="5" class="tone sink"><span data-el="note" class="unseen">D</span><span data-el="octave" class="unseen">4</span></button><button data-el="field" type="button" value="64" aria-keyshortcuts="6" class="tone sink"><span data-el="note" class="unseen">E</span><span data-el="octave" class="unseen">4</span></button><button data-el="field" type="button" value="65" aria-keyshortcuts="7" class="tone sink"><span data-el="note" class="unseen">F</span><span data-el="octave" class="unseen">4</span></button><button data-el="field" type="button" value="67" aria-keyshortcuts="8" class="tone sink"><span data-el="note" class="unseen">G</span><span data-el="octave" class="unseen">4</span></button><button data-el="field" type="button" value="69" aria-keyshortcuts="9" class="tone sink"><span data-el="note" class="unseen">A</span><span data-el="octave" class="unseen">4</span></button></div></div></template></div></figure><figure id="grv"><figcaption>groovebox</figcaption><div class="host" data-look="grv"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
@@ -1202,7 +1202,7 @@ h2, h3 { font: inherit; }
 .hand { position: absolute; inset: 0; background: var(--hand); clip-path: inset(0 0 0 100%); }
 .cut-of[data-down] .hand { clip-path: inset(0); }
 .cut-of .name { position: absolute; left: 50%; top: 50%; translate: -50% -50%; line-height: .92; white-space: nowrap; color: var(--paper); }
-.cut-of[data-centre] { --large: min(150px, 34cqmin); } .cut-of[data-centre] .name { font-size: var(--large); letter-spacing: -.05em; } .cut-of:nth-of-type(n+7) { --large: min(40px, 9cqmin); }
+.cut-of[data-centre] { --large: min(150px, 34cqmin); } .cut-of[data-centre] .name { font-size: var(--large); letter-spacing: -.05em; } .cut-of:nth-of-type(n+7) { --large: min(30px, 6.6cqmin); }
 .slab-of:has(> [data-centre]:is([data-hit], [data-down])) > .title { visibility: hidden; }
 .cut-of[data-hit] .name { font-size: var(--large); letter-spacing: -.05em; }
 .cut-of[data-hit="hand"] .name { color: var(--on-hand); } .cut-of[data-down] .name { color: var(--on-hand); }
@@ -1362,6 +1362,7 @@ const levelOf = (note, now, ring) => note ? note.strength * Math.max(0, 1 - Math
 
 // ---- the drawing of a look: { hit(field, note, still), frame(part, fields, still) }, both optional ----
 // frame() is asked for one time when it is put on, at each new size, at each change of the fields, and in each frame while a field sounds. At rest nothing runs.
+// It gives back false when it cannot draw yet: then it is asked again.
 function paint(part) {
   const on = worn.get(part);
   if (!on || on.raf || !on.look.frame) return;
@@ -1369,14 +1370,15 @@ function paint(part) {
     on.raf = 0;
     if (!part.isConnected) return;
     const ring = ringOf(part), fields = fieldsOf(part).map(el => ({ el, note: notes.get(el), level: levelOf(notes.get(el), now, ring), down: el.hasAttribute('data-down') }));
-    on.look.frame(part, fields, isStill(part), now);
-    if (fields.some(f => f.level > 0)) paint(part);
+    // false: the look has no colours or no picture yet, and asks for the next frame. After a second it is left
+    on.late = on.look.frame(part, fields, isStill(part), now) === false ? on.late + 1 : 0;
+    if (fields.some(f => f.level > 0) || on.late && on.late < 60) paint(part);
   });
 }
 /** Put the drawing of a look on a part. Gives back off(). */
 function wear(part, look) {
   worn.get(part)?.off();
-  const size = new ResizeObserver(() => paint(part)), on = { look, raf: 0, off() { size.disconnect(); cancelAnimationFrame(on.raf); if (worn.get(part) === on) worn.delete(part); } };
+  const size = new ResizeObserver(() => paint(part)), on = { look, raf: 0, late: 0, off() { size.disconnect(); cancelAnimationFrame(on.raf); if (worn.get(part) === on) worn.delete(part); } };
   worn.set(part, on);
   size.observe(part);
   paint(part);
@@ -1503,7 +1505,7 @@ const look = {
     lit.get(field)?.cancel();
     lit.set(field, field.animate([{ background: 'var(--lit)', boxShadow: 'var(--glow)' }, {}], { duration: 1400, easing: 'ease-out' }));
     // the name has the ink of what is lit, and its own again when the light is half gone
-    field.animate([{ color: 'var(--on-lit)' }, { color: 'var(--on-lit)', offset: 0.45 }, { color: 'var(--fg)', offset: 0.6 }, { color: 'var(--fg)' }], { duration: 1400 });
+    field.animate([{ color: 'var(--on-lit)' }, { color: 'var(--on-lit)', offset: 0.18 }, { color: 'var(--fg)', offset: 0.22 }, { color: 'var(--fg)' }], { duration: 1400 });
     const ring = field.appendChild(document.createElement('i'));
     ring.className = 'pulse';
     const gone = () => ring.remove();
@@ -1551,7 +1553,7 @@ const look = {
     if (fill && note.by !== 'app') { words.get(field)?.cancel(); words.set(field, field.querySelector('.cap').animate(still ? [{ backgroundPosition: '0 0' }, { backgroundPosition: '0 0', offset: 0.6 }, { backgroundPosition: '100% 0', offset: 0.6 }, { backgroundPosition: '100% 0' }]
       : [{ backgroundPosition: '0 0' }, { backgroundPosition: '0 0', offset: 0.07 }, { backgroundPosition: '100% 0' }], { duration: RING * (0.4 + 0.75 * s), easing: 'linear' })); }
     // the pad goes down under the hand, and its lamp is lit
-    if (note.by !== 'app') { const dent = fill ? 1 : 0; field.animate([{ boxShadow: `inset 0 0 0 ${3 * dent}px rgba(0, 0, 0, .55)`, ...(still ? {} : { translate: '0 3px' }) }, { boxShadow: 'inset 0 0 0 0 rgba(0, 0, 0, .55)', ...(still ? {} : { translate: '0 0' }) }], { duration: 130, easing: 'cubic-bezier(.5, 0, .8, .4)' }); field.querySelector('.led')?.animate([{ backgroundColor: 'var(--orange)', boxShadow: '0 0 0 3px var(--orange)' }, { backgroundColor: 'var(--orange)', boxShadow: '0 0 0 3px var(--orange)', offset: 0.6 }, {}], { duration: 260 }); }
+    if (note.by !== 'app') { const dent = fill ? 1 : 0; field.animate([{ boxShadow: `inset 0 0 0 0 rgba(0, 0, 0, .55), inset 0 ${9 * dent}px 7px -3px rgba(0, 0, 0, ${0.7 * dent})`, ...(still ? {} : { translate: '0 3px' }) }, { boxShadow: 'inset 0 0 0 0 rgba(0, 0, 0, .55), inset 0 0 7px -3px rgba(0, 0, 0, 0)', ...(still ? {} : { translate: '0 0' }) }], { duration: 170, easing: 'cubic-bezier(.5, 0, .8, .4)' }); field.querySelector('.led')?.animate([{ backgroundColor: 'var(--orange)', boxShadow: '0 0 0 3px var(--orange)' }, { backgroundColor: 'var(--orange)', boxShadow: '0 0 0 3px var(--orange)', offset: 0.6 }, {}], { duration: 260 }); }
     point(part.querySelector('.hub'), field);
     write(part, field, note, still);
   },
@@ -1581,6 +1583,7 @@ const look = {
     g.setTransform(k, 0, 0, k, 0, 0);
     g.clearRect(0, 0, box.width, box.height);
     const style = getComputedStyle(canvas), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()])), W = box.width, pitch = W * 0.052;
+    if (!c.disk) return false;
     const at = fields.map(f => { const r = f.el.getBoundingClientRect(); return { ...f, x: r.x + r.width / 2 - box.x, y: r.y + r.height / 2 - box.y, r: r.width / 2, mid: f.el.hasAttribute('data-centre') }; });
     const fill = (colour, list, draw) => { g.fillStyle = colour; g.beginPath(); list.forEach(draw); g.fill(); };
     // the first ink. A disc that is held is pressed: it is smaller by a tenth
@@ -1635,7 +1638,7 @@ const UNIT = 6, BEAT = 80, RING = 1400, moves = new WeakMap();
 const move = (el, frames, options) => { moves.get(el)?.cancel(); moves.set(el, el.animate(frames, options)); };
 const look = {
   hit(field, note, still) {
-    const stone = field.querySelector('.stone'), box = field.getBoundingClientRect(), deep = Math.max(2, Math.min(3 + Math.round(3 * note.strength), Math.floor(Math.min(box.width, box.height) * 0.2 / UNIT)));
+    const stone = field.querySelector('.stone'), box = field.getBoundingClientRect(), deep = Math.max(1, Math.min(3 + Math.round(3 * note.strength), Math.floor(Math.min(box.width, box.height) * 0.2 / UNIT)));
     // the piece is knocked in, and the paper stands round it: more on the side where the hand came down
     const inn = n => { const side = v => Math.max(0, n + (n > 1 ? Math.round(v * 1.4) : 0)) * UNIT; return { clipPath: `inset(${side(-note.at.y)}px ${side(note.at.x)}px ${side(note.at.y)}px ${side(-note.at.x)}px)` }; };
     if (still) move(stone, [inn(1), inn(1)], { duration: RING });

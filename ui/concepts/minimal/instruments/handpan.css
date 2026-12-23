@@ -12,7 +12,7 @@
 .hand { position: absolute; inset: 0; background: var(--hand); clip-path: inset(0 0 0 100%); }
 .cut-of[data-down] .hand { clip-path: inset(0); }
 .cut-of .name { position: absolute; left: 50%; top: 50%; translate: -50% -50%; line-height: .92; white-space: nowrap; color: var(--paper); }
-.cut-of[data-centre] { --large: min(150px, 34cqmin); } .cut-of[data-centre] .name { font-size: var(--large); letter-spacing: -.05em; } .cut-of:nth-of-type(n+7) { --large: min(40px, 9cqmin); }
+.cut-of[data-centre] { --large: min(150px, 34cqmin); } .cut-of[data-centre] .name { font-size: var(--large); letter-spacing: -.05em; } .cut-of:nth-of-type(n+7) { --large: min(30px, 6.6cqmin); }
 /* the words of the slab are in its corner: they go when the paper comes there */
 .slab-of:has(> [data-centre]:is([data-hit], [data-down])) > .title { visibility: hidden; }
 .cut-of[data-hit] .name { font-size: var(--large); letter-spacing: -.05em; }

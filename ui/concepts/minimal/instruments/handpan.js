@@ -3,7 +3,7 @@ const UNIT = 6, BEAT = 80, RING = 1400, moves = new WeakMap();
 const move = (el, frames, options) => { moves.get(el)?.cancel(); moves.set(el, el.animate(frames, options)); };
 export const look = {
   hit(field, note, still) {
-    const stone = field.querySelector('.stone'), box = field.getBoundingClientRect(), deep = Math.max(2, Math.min(3 + Math.round(3 * note.strength), Math.floor(Math.min(box.width, box.height) * 0.2 / UNIT)));
+    const stone = field.querySelector('.stone'), box = field.getBoundingClientRect(), deep = Math.max(1, Math.min(3 + Math.round(3 * note.strength), Math.floor(Math.min(box.width, box.height) * 0.2 / UNIT)));
     // the piece is knocked in, and the paper stands round it: more on the side where the hand came down
     const inn = n => { const side = v => Math.max(0, n + (n > 1 ? Math.round(v * 1.4) : 0)) * UNIT; return { clipPath: `inset(${side(-note.at.y)}px ${side(note.at.x)}px ${side(note.at.y)}px ${side(-note.at.x)}px)` }; };
     if (still) move(stone, [inn(1), inn(1)], { duration: RING });

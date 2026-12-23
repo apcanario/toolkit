@@ -227,4 +227,4 @@ async function warm(list) {
 const here = names.filter(name => fronts[name].sheet);
 Promise.all(here.map(faces)).then(() => warm(here));
 // the look that the page came with, as data: a swap back to it needs no network
-load(dressed).catch(() => {});
+load(dressed).then(() => { if (now.theme === dressed) for (const follow of after) follow(false); }, () => {});

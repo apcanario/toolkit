@@ -29,7 +29,7 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 - The markup of a look has the place of a field two times: the one with `data-centre`, first, and the one for each other field. An element with a `data-el` that the part does not have (a canvas) is the look's own.
 - A class of `components.css` works in it too, so look that a new class is not there already: `.foot`, `.spot` and `.floor` were.
 - A field is 48 px or more, in a tile of 288 by 340 px and larger. It is measured with a finger: the middle and 23 px to each side are of the same field.
-- `now` of `frame()` can be a little earlier than the time of the note: no age under 0. A canvas has no size while its tile is out of the page: draw nothing.
+- `now` of `frame()` can be a little earlier than the time of the note: no age under 0. A canvas has no size while its tile is out of the page: draw nothing. A canvas that reads no colours yet gives back `false`, and is asked again.
 - A drawing that costs much is worked out one time for each size, and a frame only adds up (the land of portfolio).
 
 **Use a part.** `import './slider.js'; import { mount } from './core.js'; mount(document);` and write the markup with `data-part` and `data-el`: `parts/<part>.html` is the bare markup, `parts/<part>.json` the contract. `mount()` gives back `stop()`; a second mount of one root throws.

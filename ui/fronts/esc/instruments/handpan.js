@@ -6,7 +6,7 @@ export const look = {
     lit.get(field)?.cancel();
     lit.set(field, field.animate([{ background: 'var(--lit)', boxShadow: 'var(--glow)' }, {}], { duration: 1400, easing: 'ease-out' }));
     // the name has the ink of what is lit, and its own again when the light is half gone
-    field.animate([{ color: 'var(--on-lit)' }, { color: 'var(--on-lit)', offset: 0.45 }, { color: 'var(--fg)', offset: 0.6 }, { color: 'var(--fg)' }], { duration: 1400 });
+    field.animate([{ color: 'var(--on-lit)' }, { color: 'var(--on-lit)', offset: 0.18 }, { color: 'var(--fg)', offset: 0.22 }, { color: 'var(--fg)' }], { duration: 1400 });
     const ring = field.appendChild(document.createElement('i'));
     ring.className = 'pulse';
     const gone = () => ring.remove();

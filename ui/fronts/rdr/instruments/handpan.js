@@ -7,6 +7,7 @@ export const look = {
     if (w < 40 || h < 80) return;
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     const g = canvas.getContext('2d'), style = getComputedStyle(canvas), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()])), S = Math.min(W, H - STRIP), cx = W / 2, cy = (H - STRIP) / 2, R = S * 0.425;
+    if (!c.tx) return false;
     g.setTransform(k, 0, 0, k, 0, 0);
     g.clearRect(0, 0, W, H);
     const ring = +part.dataset.ring || 1.4;

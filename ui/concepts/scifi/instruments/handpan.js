@@ -6,6 +6,7 @@ export const look = {
     if (w < 40 || h < 80) return;
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     const g = canvas.getContext('2d'), style = getComputedStyle(canvas), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()])), S = Math.min(W, H * 1.16);
+    if (!c.lit || !c.beam) return false;
     g.setTransform(k, 0, 0, k, 0, 0);
     g.clearRect(0, 0, W, H);
     const cx = W / 2, cy = H * 0.56, count = Math.max(1, fields.filter(f => !f.el.hasAttribute('data-centre')).length), high = Math.min(S * 0.17, cy - S * 0.2);
@@ -26,12 +27,14 @@ export const look = {
       return { ...f, i, mid, turn, age, v, open, app: f.note?.by === 'app', near: mid ? 0 : Math.cos(turn * TAU) };
     });
     // a wave over the dish from each that is struck
-    if (!still) for (const q of all) if (q.v && !q.app && q.age < 0.9) {
+    if (!still) for (const q of [...all].sort((a, b) => a.age - b.age).slice(0, 3)) if (q.v && !q.app && q.age < 0.9) {
       const [x, y] = q.mid ? at(0, 0) : at(1, q.turn), r = S * (0.06 + 0.42 * (1 - (1 - q.age / 0.9) ** 2));
       g.save(); g.beginPath(); g.ellipse(cx, cy, S * 0.5, S * 0.36, 0, 0, TAU); g.clip();
       for (const [off, wide] of [[0, 2], [S * 0.03, 1]]) if (r > off) { g.beginPath(); g.ellipse(x, y, r - off, (r - off) * 0.72, 0, 0, TAU); g.strokeStyle = c.beam; g.lineWidth = wide; g.globalAlpha = (1 - q.age / 0.9) ** 1.5; g.stroke(); }
       g.globalAlpha = 1; g.restore();
     }
+    // many at once: the lock is on the last one
+    const last = Math.max(...all.map(q => q.v ? q.note.time : 0));
     const half = 0.5 / count - 0.008;
     // what is far is drawn first
     for (const q of [...all].sort((a, b) => a.near - b.near)) {
@@ -50,7 +53,7 @@ export const look = {
       draw(head, { stroke: c.beam, wide: 2.5, alpha });
       for (const t of [0.25, 0.5, 0.75]) draw(foot.map(([x, y], i) => [x + (head[i][0] - x) * t, y + (head[i][1] - y) * t]), { stroke: c.trace, alpha: alpha * 0.8 });
       // the lock: four corners round the pane, in the signal colour, while the hit is new
-      const lock = still ? q.open : Math.max(0, 1 - q.age / 0.5);
+      const lock = q.note.time < last - 60 ? 0 : still ? q.open : Math.max(0, 1 - q.age / 0.5);
       if (lock > 0.02) {
         const xs = [...foot, ...head].map(p => p[0]), ys = [...foot, ...head].map(p => p[1]), off = still ? 4 : 4 + 12 * Math.max(0, 1 - q.age / 0.12), l = Math.min(...xs) - off, r = Math.max(...xs) + off, t = Math.min(...ys) - off, b = Math.max(...ys) + off, m = Math.min(13, (r - l) / 3);
         for (const [x, y, dx, dy] of [[l, t, m, m], [r, t, -m, m], [r, b, -m, -m], [l, b, m, -m]]) draw([[x + dx, y], [x, y], [x, y + dy]], { stroke: c.signal, wide: 2, alpha: Math.min(1, lock * 2) });

@@ -12,7 +12,7 @@ export const look = {
     const near = field.closest('[data-part]').querySelector('.near-of'), wheel = near.getBoundingClientRect(), r = field.getBoundingClientRect();
     near.style.setProperty('--fx', `${((r.x + r.width / 2 - wheel.x) / wheel.width * 100).toFixed(1)}%`); near.style.setProperty('--fy', `${((r.y + r.height / 2 - wheel.y) / wheel.height * 100).toFixed(1)}%`);
     run(near, [{ opacity: 1 }, { opacity: 0.8, offset: 0.2 }, { opacity: 0 }], { duration: 760 });
-    run(field, [{ boxShadow: 'inset 0 10px 16px 2px var(--soot), inset 0 0 0 40px color-mix(in srgb, var(--soot) 45%, transparent)' }, { boxShadow: 'inset 0 6px 12px 0 var(--soot), inset 0 0 0 0 transparent', offset: 0.5 }, { boxShadow: 'inset 0 0 0 0 transparent, inset 0 0 0 0 transparent' }], { duration: 230 });
+    run(field, [{ boxShadow: 'inset 0 16px 18px 4px var(--soot), inset 0 0 0 60px color-mix(in srgb, var(--soot) 50%, transparent)' }, { boxShadow: 'inset 0 16px 18px 4px var(--soot), inset 0 0 0 60px color-mix(in srgb, var(--soot) 30%, transparent)', offset: 0.3 }, { boxShadow: 'inset 0 6px 12px 0 var(--soot), inset 0 0 0 0 transparent', offset: 0.65 }, { boxShadow: 'inset 0 0 0 0 transparent, inset 0 0 0 0 transparent' }], { duration: 260 });
     if (still) return;
     run(field.querySelector('.rune'), [{ transform: 'translateY(4px) scale(.84)' }, { transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2, 1.4, .4, 1)' });
     field.querySelectorAll('.spark').forEach((spark, i) => {

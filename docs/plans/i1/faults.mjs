@@ -20,7 +20,7 @@ export const FAULTS = [
   { name: 'the place is from the corner', file: JS, from: '/ r.width * 2 - 1)', to: '/ r.width)' },
   { name: 'a hit never ends', file: JS, from: "field.removeAttribute('data-hit');", to: '' },
   { name: 'a note of the app sends an event', file: JS, from: "if (field) show(part, field, { strength,", to: "if (field) send(part, { value: valueOf(field) }), show(part, field, { strength," },
-  { name: 'the frames go on at rest', file: JS, from: 'if (fields.some(f => f.level > 0)) paint(part);', to: 'paint(part);' },
+  { name: 'the frames go on at rest', file: JS, from: 'if (fields.some(f => f.level > 0) || on.late && on.late < 60) paint(part);', to: 'paint(part);' },
   { name: 'a finger that is up still holds the field', file: JS, from: 'over(finger, null);\n}', to: '}' },
   { name: 'a finger on a field scrolls the page', file: CSS, from: 'touch-action: none;', to: '' },
   { name: 'a field has no name', file: HTML, from: '<span data-el="note">F</span><span data-el="octave">4</span>', to: '' },
