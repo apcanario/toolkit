@@ -2,7 +2,7 @@
 
 ## 2026-12-23 — Step S14a: two invented looks, minimal and fantasy (no version)
 - `ui/concepts/`: looks that belong to no app, to show how far one library goes. Each is a whole front folder, all 12 parts in both modes. They are not on the page yet: a later step gives them their place.
-- `ui/concepts/minimal/`: one paper, one ink, one size of type, and one drop of ink in each control. The drop is the state: it moves, lies down, splits, runs out and leaves its edge. With a point it acts.
+- `ui/concepts/minimal/`: one typeface in two sizes on one grid. What counts is large, black is what acts first, a square is full or empty, and the only colour is the hand: nothing is red until one touches it.
 - `ui/concepts/fantasy/`: one old dragon, too big for the page. An eye is the switch, the neck is the slider, a foot is the tabs, the jaws are the disclosure, a wing is the sheet. `docs/plans/s14/fantasy.py` draws its markup.
 - CI: the front check runs on `ui/concepts/*` too, with no known faults. Pictures: `docs/plans/s14/`.
 

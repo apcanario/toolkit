@@ -1,4 +1,4 @@
-/* Two sizes: one typeface, one weight, one grid, and two sizes with a jump between them. Large is what is active: on, chosen, open, now, wrong; all the rest is small. Black is what acts
+/* Two sizes: one typeface, one weight, one grid, and two sizes with a jump between them. Large is the one that counts: on, chosen, open, now, the value; all the rest is small. Black is what acts
    first. The square is full or empty. The one colour is nowhere at rest: it is the hand, a strip when it is near and the whole field when it is down. Disabled: thin ink. All starts at the
    left, and what moves, moves along the grid. After the Swiss grid and the German functionalist school. No box, no line for beauty, no shadow, no round corner. */
 @font-face { font-family: "minimal/Inter Tight"; font-weight: 500; font-display: swap; src: url(fonts/inter-tight-latin-500-normal.woff2) format("woff2"); }
@@ -14,6 +14,8 @@ h2, h3 { font: inherit; }
 .act, .say[aria-pressed="true"], .rank > .item[aria-checked="true"], .turn[aria-checked="true"], .fold[open] > .head, .place, .value, .entry, .title, .line[aria-current="true"] > .name { font-size: var(--large); line-height: .92; letter-spacing: -.05em; }
 /* the letters of a large word hang low in their line */
 .say[aria-pressed="true"], .rank > .item[aria-checked="true"], .turn[aria-checked="true"], .fold[open] > .head { padding-bottom: .2em; }
+/* and it has more air at its left: the stems stand on one line with the small words */
+.act, .say[aria-pressed="true"], .rank > .item[aria-checked="true"], .turn[aria-checked="true"], .fold[open] > .head, .entry { padding-left: calc(var(--edge) - .028em) !important; } .title:not(.cover > *), .place { margin-left: -.028em; } .line[aria-current="true"] > .name { margin-left: -.03em; }
 .say, .item, .turn, .head, .name { transition: font-size var(--move) var(--way), letter-spacing var(--move) var(--way); }
 
 /* ---- What one presses. The hand is the colour ---- */
@@ -36,17 +38,17 @@ h2, h3 { font: inherit; }
 
 /* ---- Button ---- */
 .keys { display: grid; grid-template: 41fr 33fr 26fr / 1fr 1fr; }
-.keys > .act, .keys > .say:nth-of-type(2) { grid-column: 1 / 3; } .keys > .say { justify-content: space-between; } .keys > .play { justify-content: flex-end; }
+.keys > .act, .keys > .say:nth-of-type(2) { grid-column: 1 / 3; } .keys > .say { justify-content: space-between; } .keys > .say[aria-pressed="true"]:not(.play) { padding-bottom: .1em; } .keys > .play { justify-content: flex-end; }
 .sign { margin-right: -1px; width: 17px; height: 20px; background: currentColor; clip-path: polygon(0 0, 50% 25%, 50% 75%, 50% 75%, 50% 25%, 100% 50%, 100% 50%, 0 100%); transition: clip-path var(--move) var(--way), width var(--move) var(--way), height var(--move) var(--way); }
-[aria-pressed="true"] > .sign { width: 30px; height: 34px; clip-path: polygon(0 0, 36% 0, 36% 100%, 64% 100%, 64% 0, 100% 0, 100% 100%, 0 100%); }
+[aria-pressed="true"] > .sign { width: 21px; height: 24px; clip-path: polygon(0 0, 36% 0, 36% 100%, 64% 100%, 64% 0, 100% 0, 100% 100%, 0 100%); }
 
 /* ---- Choice: high is high. One of three is large; of many, each has its square ---- */
 .picks { display: grid; grid-template-rows: minmax(0, 75fr) minmax(0, 25fr); }
 .rank { display: flex; flex-direction: column-reverse; } .rank > .item { flex: 1 0 44px; display: flex; align-items: center; padding: 0 var(--edge); }
 .set { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .set > .item { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 4px; padding: 0 0 10px var(--edge); } .set > .item > .mark { order: -1; }
 
-.rank > .item[aria-checked="true"] { flex-grow: 2.500; padding-bottom: .14em; } .rank > .item:last-of-type:not([aria-checked="true"]) { align-items: flex-start; padding-top: 10px; }
-@container (max-height: 215px) { .picks > .rank { --large: min(22.500cqw, 20.500cqh); } }
+.rank > .item[aria-checked="true"] { flex-grow: 2.500; padding-bottom: .12em; } .rank > .item[aria-checked="true"]:last-of-type { padding-bottom: .1em; } .rank > .item:last-of-type:not([aria-checked="true"]) { align-items: flex-start; padding-top: 10px; }
+@container (max-height: 215px) { .picks > .rank { --large: min(22.500cqw, 18.500cqh); } }
 
 /* ---- Switch: on is large, and its mark is full ---- */
 .turns { display: flex; flex-direction: column; }
@@ -86,9 +88,9 @@ h2, h3 { font: inherit; }
 .cover > .title { padding: 16px var(--edge) 12px; }
 .text { order: 1; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 0 24px; text-wrap: pretty; } .text > :is(p, label) { padding: 0 var(--edge); } .text > label { margin-top: 24px; }
 .write { width: 100%; height: 66px; padding: 0 var(--edge); border: 0; border-bottom: var(--bar) solid var(--paper); border-radius: 0; background: none; color: inherit; font: inherit; font-size: var(--large); letter-spacing: -.05em; outline: 0; -webkit-appearance: none; appearance: none; } .write:focus-visible { border-bottom-width: 14px; }
-.cover .say { min-height: 56px; margin-top: 8px; } .cover .say:focus-visible { outline-color: var(--paper); }
+.cover .say { min-height: 56px; margin-top: 8px; justify-content: space-between; } .cover .say:focus-visible { outline-color: var(--paper); }
 .cover > .act { order: 2; flex: none; min-height: 76px; background: var(--paper); color: var(--ink); } .cover > .act:focus-visible { outline-color: var(--ink); } .cover > .act:active { background: var(--hand); color: var(--on-hand); } .cover > .act:disabled { background: none; color: var(--thin); }
-@media (min-width: 900px) { .cover { --large: clamp(40px, 4.300vw, 60px); } .cover[open] { display: grid; grid-template: minmax(210px, auto) / 1fr 2fr 1fr; } .cover > .title { padding: 28px 32px; } .text { order: 0; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto; padding: 32px 0; } .text > p { grid-row: 1 / 4; } .text > label { margin: 0; } .write { align-self: start; } .cover > .act { grid-column: 3; margin: 12px; padding: 0 20px 14px; } .cover > .title { order: -1; } }
+@media (min-width: 900px) { .cover { --large: clamp(40px, 4.300vw, 60px); } .cover[open] { display: grid; grid-template: minmax(180px, auto) / 1fr 2fr 1fr; } .cover > .title { padding: 28px 32px; } .text { order: 0; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto; padding: 32px 0; } .text > p { grid-row: 1 / 4; } .text > label { margin: 0; } .write { align-self: start; } .cover > .act { grid-column: 3; margin: 12px; padding: 0 20px 14px; } .cover > .title { order: -1; } }
 
 /* ---- Disclosure ---- */
 .folds { display: flex; flex-direction: column; }
@@ -105,13 +107,13 @@ h2, h3 { font: inherit; }
 .step { position: absolute; bottom: 0; left: 0; width: 50%; height: max(46px, 26cqh); padding: 0 var(--edge); display: flex; align-items: center; } .step.next { left: 50%; justify-content: flex-end; }
 .arrow { width: 30px; height: 18px; background: currentColor; clip-path: polygon(0 50%, 30% 0, 41% 0, 41% 6%, 21% 41%, 100% 41%, 100% 59%, 21% 59%, 41% 94%, 41% 100%, 30% 100%); transition: translate var(--move) var(--way); } .next > .arrow { transform: scaleX(-1); }
 
-/* ---- Field: on a line. When it is wrong, what one must know is large, and what one wrote is small ---- */
+/* ---- Field: on a line. What is wrong is struck out, and the line under it is broken ---- */
 .ask { position: absolute; inset: 0; } .ask > :is(label, p) { position: absolute; z-index: 1; top: 10px; pointer-events: none; } .ask > label { left: var(--edge); } .ask > p { right: var(--edge); } .ask:has(.wrong:not([hidden])) .hint { visibility: hidden; }
-.ask > .wrong { left: var(--edge); right: var(--edge); top: 34px; font-size: var(--large); line-height: .92; letter-spacing: -.05em; text-wrap: balance; }
-.entry { position: absolute; left: 0; bottom: 0; width: 100%; height: calc(100% - 42px); padding: calc(100cqh - 42px - var(--large) * 1.500 - var(--bar)) var(--edge) 0; border: 0; border-bottom: var(--bar) solid var(--ink); border-radius: 0; background: none; color: var(--ink); font-family: inherit; font-weight: inherit; outline: 0; -webkit-appearance: none; appearance: none; transition: border-width var(--move) var(--way), padding var(--move) var(--way), font-size var(--move) var(--way); }
-.entry:focus-visible { border-bottom-width: 18px; padding-top: calc(100cqh - 54px - var(--large) * 1.500 - var(--bar)); }
+
+.entry { position: absolute; left: 0; bottom: 0; width: 100%; height: calc(100% - 42px); padding: calc(100cqh - 35px - var(--large) * 1.500 - var(--bar)) var(--edge) 0; border: 0; border-bottom: var(--bar) solid var(--ink); border-radius: 0; background: none; color: var(--ink); font-family: inherit; font-weight: inherit; outline: 0; -webkit-appearance: none; appearance: none; transition: border-width var(--move) var(--way), padding var(--move) var(--way), font-size var(--move) var(--way); }
+.entry:focus-visible { border-bottom-width: 18px; padding-top: calc(100cqh - 47px - var(--large) * 1.500 - var(--bar)); }
 .entry::placeholder { color: color-mix(in srgb, var(--ink) 56%, var(--paper)); opacity: 1; }
-.entry[aria-invalid="true"] { padding-top: calc(100cqh - 42px - 40px - var(--bar)); font-size: max(16px, var(--small)); letter-spacing: 0; line-height: 1.2; } .entry:read-only { border-bottom-style: dotted; } .entry:disabled { color: var(--thin); border-color: var(--thin); }
+.entry[aria-invalid="true"] { text-decoration: line-through .07em; border-color: transparent; background: linear-gradient(90deg, var(--ink) 36%, transparent 36% 64%, var(--ink) 64%) 0 100% / 100% var(--bar) no-repeat border-box; } .entry:read-only { border-bottom-style: dotted; } .entry:disabled { color: var(--thin); border-color: var(--thin); }
 @media (hover: hover) { .entry:hover:not(:focus, :disabled) { box-shadow: inset 6px 0 0 var(--hand); } }
 
 /* ---- Card ---- */
@@ -120,7 +122,7 @@ h2, h3 { font: inherit; }
 /* ---- Row: now is large ---- */
 .lines { position: absolute; inset: 0; display: flex; flex-direction: column; list-style: none; }
 .line { flex: 1; display: flex; flex-wrap: wrap; align-content: center; align-items: baseline; justify-content: space-between; gap: 0 8px; padding: 0 var(--edge); white-space: nowrap; }
-.line:first-child:not([aria-current="true"]) { align-content: start; padding-top: 10px; } .line:last-child:not([aria-current="true"]) { align-content: end; padding-bottom: 12px; }
+.line:first-child:not([aria-current="true"]) { align-content: start; padding-top: 10px; } .line:last-child:not([aria-current="true"]) { align-content: end; padding-bottom: 16px; }
 .line[aria-current="true"] { flex-grow: 1.500; }
 
 /* ---- Toast: a strip comes along the foot ---- */

@@ -17,7 +17,8 @@ Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/li
 
 ## Open from S14a (minimal, fantasy)
 - Pedro looks at `docs/plans/s14/`. The two looks are in `ui/concepts/`, outside the page: the next session gives concepts their place on the board (`board_build.py` reads `ui/fronts/` only) and a word that says that they are invented.
-- In CI a concept is compared with the concepts beside it. The comparison with `ui/fronts/*` and tern A, B, C was done by hand on 2026-12-23: the nearest is 59 %, and that is the two with each other.
+- In CI a concept is compared with the concepts beside it. The comparison with `ui/fronts/*` (nine looks) and tern A, B, C was done by hand on 2026-12-23: the nearest is 55 % (minimal and tern B, the switch). `docs/plans/s14/minimal-beside-four.jpg`: minimal beside ram, portfolio, rstr and grv.
+- An earlier `minimal` (one drop of blue ink in each control) is in the history of this step, commit 04fea13.
 - fantasy: change a drawing in `docs/plans/s14/fantasy.py` and run it, not in the markup.
 - Not seen: WebKit and a real phone. Both use `:has()`, container units and `@starting-style`.
 
