@@ -97,6 +97,41 @@ class Files(unittest.TestCase):
             self.assertEqual(text.count("- Project template updated to abc1234."), 1)
             self.assertRegex(text, r"Newest first\.\n\n## \d{4}-\d\d-\d\d · project template updated\n\n- Project template updated to abc1234\.\n\n## 2026-12-01 · old")
 
+    def test_the_line_of_an_update_stands_last_in_unreleased(self):
+        tasks = load("tasks", ROOT / "template" / "tasks.py")
+        line = "- Project template updated to abc1234.\n"
+        cases = {"## [Unreleased]\n\n- Ours.\n\n## 1.0.0\n\n- Old.\n": f"## [Unreleased]\n\n- Ours.\n{line}\n## 1.0.0\n\n- Old.\n",
+                 "## [Unreleased]\n- Ours.\n": f"## [Unreleased]\n\n- Ours.\n{line}",
+                 "## [Unreleased]\n\n| Date |\n|---|\n": f"## [Unreleased]\n\n{line}\n| Date |\n|---|\n",
+                 "## [Unreleased]\n\n## 1.0.0\n": f"## [Unreleased]\n\n{line}\n## 1.0.0\n"}
+        for before, want in cases.items():
+            with tempfile.TemporaryDirectory() as tmp:
+                repo = pathlib.Path(tmp)
+                (repo / "docs").mkdir()
+                (repo / "docs" / "CHANGELOG.md").write_text("# Changelog\n\n" + before, encoding="utf-8")
+                (repo / ".copier-answers.yml").write_text("_commit: abc1234\n", encoding="utf-8")
+                tasks.note(repo)
+                tasks.note(repo)
+                self.assertEqual((repo / "docs" / "CHANGELOG.md").read_text(encoding="utf-8"), "# Changelog\n\n" + want)
+
+    def test_an_update_with_nothing_new_writes_no_line(self):
+        tasks = load("tasks", ROOT / "template" / "tasks.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = pathlib.Path(tmp)
+            (repo / "docs").mkdir()
+            for name in ("docs/CHANGELOG.md", ".copier-answers.yml", "app.js"):
+                (repo / name).write_text("## [Unreleased]\n", encoding="utf-8")
+            git = lambda *a: subprocess.run(["git", "-C", tmp, "-c", "user.name=t", "-c", "user.email=t@example.invalid", *a], check=True)
+            git("init", "-q")
+            git("add", "-A")
+            git("commit", "-q", "-m", "one")
+            (repo / ".copier-answers.yml").write_text("_commit: abc1234\n", encoding="utf-8")
+            tasks.after(repo, True)
+            self.assertNotIn("template", (repo / "docs/CHANGELOG.md").read_text(encoding="utf-8"))
+            (repo / "app.js").write_text("new", encoding="utf-8")
+            tasks.after(repo, True)
+            self.assertIn("- Project template updated to abc1234.", (repo / "docs/CHANGELOG.md").read_text(encoding="utf-8"))
+
     def test_the_nightly_run_takes_its_reason_out_of_the_profile(self):
         tasks = load("tasks", ROOT / "template" / "tasks.py")
         text = (FILES / ".agent" / "profile.toml.jinja").read_text(encoding="utf-8")

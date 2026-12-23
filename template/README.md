@@ -27,7 +27,7 @@ An update that stops: `git restore . && git clean -fd`, then run it again. Files
 | Guard | `scripts/guard/`, `gate.yml`, `guard.yml`, `.agent/gate.py`, `.agent/board.py`, `tools/tokens.mjs`, `.agent/guard.lock`, `.claude/settings.json` | Nothing. `guard/install.py`, with Pedro's yes |
 | Product | `README.md`, `backlog/`, `www/`, `tests/`, `docs/`, `design/look.toml`, `marketing/`, `portfolio/`, `media.toml`, `capacitor.config.json`, `fastlane/`, `android/` | Never written over. A file you delete in `backlog/`, `www/` or `tests/` stays deleted |
 
-One line that an update adds to a product file: "Project template updated to vX" under `[Unreleased]` in `docs/CHANGELOG.md` (the gate asks for it).
+One line that an update adds to a product file: "Project template updated to vX", last under `[Unreleased]` in `docs/CHANGELOG.md` (the gate asks for it). An update that brings only the new commit in `.copier-answers.yml` writes none.
 
 ## An old repo takes the pipeline (step P12)
 On a branch, in a clone of the toolkit next to the repo:

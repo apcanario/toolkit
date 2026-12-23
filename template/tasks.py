@@ -91,18 +91,27 @@ def note(repo):
     if line not in text:
         head = "## [Unreleased]\n"
         first = re.search(r"(?m)^## ", text)
-        if head in text:
-            text = text.replace(head, f"{head}\n### Changed\n{line}", 1)
+        if head in text:                              # last in its section: a heading before the repo's own lines would take them
+            start = text.index(head) + len(head)
+            nxt = re.search(r"(?m)^(## |\|)", text[start:])            # the next version, or a table of old rows
+            end = start + nxt.start() if nxt else len(text)
+            mine = text[start:end].strip("\n")
+            mine = f"{mine}\n{line}" if re.search(r"(?m)^- .*\Z", mine) else f"{mine}\n\n{line}" if mine else line
+            rest = text[end:]
+            text = f"{text[:start]}\n{mine}" + (f"\n{rest}" if rest else "")
         elif first:
             entry = f"## {datetime.date.today().isoformat()} · project template updated\n\n{line}\n"
             text = text[:first.start()] + entry + text[first.start():]
         else:
-            text = f"{text.rstrip()}\n\n{head}\n### Changed\n{line}"
+            text = f"{text.rstrip()}\n\n{head}\n{line}"
         path.write_text(text, encoding="utf-8", newline="\n")
 
 
 def after(repo, adopt):
     """Runs when the update has put the product's own lines back: only then is package.json whole."""
+    changed = subprocess.run(["git", "status", "--porcelain", "-uall"], cwd=repo, capture_output=True, text=True).stdout
+    if any(l[3:].strip('"') != ".copier-answers.yml" for l in changed.splitlines()):
+        note(repo)                # also in an old repo: its gate asks for the line. A new commit alone is no news
     names = subprocess.run(["git", "grep", "-lE", "^(<<<<<<< before updating|>>>>>>> after updating)$"],
                            cwd=repo, capture_output=True, text=True).stdout.split()
     if names:
@@ -148,7 +157,6 @@ def main(argv):
             run("npx", "cap", "add", "android")
     else:
         release(repo)
-        note(repo)                # also in an old repo: its gate asks for the line too
         if not adopt:
             flows(repo)
     if operation == "update" and subprocess.run([sys.executable, str(guard), str(repo), "--check"]).returncode:
