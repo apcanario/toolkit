@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-23 — v0.28.0 (Step S17: the check `gate` on several machines)
+**Files that the guard locks: each repo with the guard is behind after this.** One command for all: `sh guard/update-all.sh <repo> ...` (`guard/README.md`). No check is dropped and no limit is higher.
+- `gate.yml`: three jobs. `plan` asks which steps the change needs; `part` runs them on up to 10 machines at the same time, when that takes more than 2 minutes off; `gate`, the required check, does the guard's own checks as before and gives the verdict. A step that failed, was cancelled, was skipped, timed out or never started makes it red. A short change runs its tests in `gate`, as before.
+- `gate.py`: `split`, and `run --only <step> --report <file>`. In `.agent/gate.toml`: `[split] on`, `[split.seconds]`, `unit.shards`, `unit.shard`, `unit.list`. Without them: on for a public repo, off for a private one.
+- `guard.py`: `split`, `cell`, and the verdict. The time that is reported is what a person waits, with the time of all machines beside it, and the slowest step of any machine is named.
+- Repaired: a `.gate/ledger.json` in a commit could call a step green on GitHub. No ledger is read there now. A test no longer gets `GITHUB_ENV`, `GITHUB_PATH`, `GITHUB_OUTPUT` and `GITHUB_STATE`.
+- `drift/`: the time of `gate` is the wait, with the machine minutes beside it.
+- `guard/selftest.py` and `.github/workflows/gate-selftest.yml`: the real `gate.yml` in a made-up repo, on GitHub.
+
 ## 2026-12-23 — Step I1: the first instrument, a handpan in four looks (no version)
 - `ui/lib/instruments/handpan.js`: the behaviour of esc's pan (esc at 93614ef): one finger, many fingers, a slide from field to field, keys, the click of a screen reader. It sends `partchange` with the field, the strength and the place in the task of the input; the app makes the sound. The number of fields, their names and their places are data. `play()` draws a note of the app itself, `wear()` puts the drawing of a look on. No sound and no colour is in it.
 - Four looks, `<look>/instruments/handpan.{html,css,js}`: esc as it is in the app; grv, eight pads round a dial under a window; rstr, a poster on a canvas; minimal, blocks that are struck. The switchboard does not show it yet: its files are where the board does not look, and no file of the board changed.

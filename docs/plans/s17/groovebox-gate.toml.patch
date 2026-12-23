@@ -1,0 +1,22 @@
+diff --git a/.agent/gate.toml b/.agent/gate.toml
+index 5706137..4d1a6b8 100644
+--- a/.agent/gate.toml
++++ b/.agent/gate.toml
+@@ -150,6 +150,17 @@ timeout_minutes = 45
+ "tools/kickcheck.py" = ["low"]
+ "requirements.txt" = ["play"]
+ 
++# The check `gate` runs the steps on several machines at the same time (toolkit gate/README.md, "More than one machine").
++# Last known seconds on GitHub (23 Dec 2026). The job `gate` prints the new ones: "measured, for [split.seconds]".
++# No unit.shards: `check` is ten programs one after the other, and `pages` takes longer than it.
++[split.seconds]
++unit = 200
++pages = 291
++play = 249
++sound = 161
++low = 81
++lab = 56
++
+ [quarantine]
+ # a part or test file goes here only with a dated line and two failing runs (toolkit/workflows/quarantine.md).
+ # The night still runs it.

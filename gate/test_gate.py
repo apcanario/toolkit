@@ -445,6 +445,141 @@ class RunTest(unittest.TestCase):
         self.assertIn(("SMOKE", "logo"), self.calls)
 
 
+SPLIT = CONFIG.replace("RELATED --run", "npx vitest related --run").replace('full = "FULL"', 'full = "npx vitest run"\nshards = 3\nshard = "--shard={n}/{of}"\nlist = "LIST"') \
+    .replace("[seed]", "[split.seconds]\nunit = 300\ncore = 100\nlogo = 90\napp = 140\ntypecheck = 5\n\n[seed]")
+
+
+class SplitTest(unittest.TestCase):
+    """The plan over machines: every step once, 12 machines at most, and only when it pays."""
+
+    def cfg(self, text=SPLIT):
+        with tempfile.NamedTemporaryFile("w", suffix=".toml", delete=False) as fh:
+            fh.write(text)
+        self.addCleanup(os.unlink, fh.name)
+        return gate.load_config(fh.name)
+
+    def split(self, changed, text=SPLIT, public=True):
+        cfg = self.cfg(text)
+        return gate.split(cfg, gate.make_plan(cfg, changed), public)
+
+    def test_each_step_is_on_one_machine_and_the_unit_tests_on_three(self):
+        got = self.split(["package.json"])
+        self.assertTrue(got["split"], got)
+        steps = [s for c in got["cells"] for s in c["steps"]]
+        self.assertEqual(sorted(steps), ["app", "core", "logo", "typecheck", "unit-1-of-3", "unit-2-of-3", "unit-3-of-3"])
+        self.assertEqual([c["n"] for c in got["cells"]], list(range(1, len(got["cells"]) + 1)))
+
+    def test_a_short_change_and_a_docs_change_stay_on_one_machine(self):
+        short = SPLIT.replace("unit = 300", "unit = 90")
+        self.assertFalse(self.split(["src/logo.ts"], short)["split"])        # 185 s, and 100 s at best: saves 85 s
+        self.assertTrue(self.split(["src/logo.ts"])["split"])
+        self.assertEqual(self.split(["README.md"])["cells"], [])
+        self.assertFalse(self.split(["README.md"])["split"])
+
+    def test_the_rule_is_one_number(self):
+        for app, want in ((gate.SAVES, False), (gate.SAVES + 1, True)):
+            text = CONFIG.replace("[seed]", f"[split.seconds]\nunit = 200\ntypecheck = 0\napp = {app}\n[seed]")
+            self.assertIs(self.split(["src/app/App.tsx"], text)["split"], want, app)
+
+    def test_public_is_on_private_is_off_and_the_repo_can_say_otherwise(self):
+        self.assertFalse(self.split(["package.json"], public=False)["split"])
+        on, off = (SPLIT.replace("[split.seconds]", f"[split]\non = {v}\n[split.seconds]") for v in ("true", "false"))
+        self.assertTrue(self.split(["package.json"], on, public=False)["split"])
+        self.assertFalse(self.split(["package.json"], off)["split"])
+
+    def test_a_repo_that_says_nothing_splits_only_with_many_steps(self):
+        few = CONFIG.replace('parts = ["core", "logo", "app", "flaky"]', 'parts = ["core", "flaky"]') \
+            .replace('"src/logo.ts" = ["logo"]', "").replace('"src/app/**" = ["app"]', "")
+        self.assertFalse(self.split(["package.json"], few)["split"])          # 3 steps
+        self.assertTrue(self.split(["package.json"], CONFIG)["split"])        # 5 steps
+
+    def test_more_steps_than_machines(self):
+        steps = [(f"s{i}", 10 + i * 7 % 50) for i in range(40)]
+        got = gate.share_out(steps, gate.CELLS)
+        self.assertEqual(sorted(s for c in got for s in c), sorted(steps))
+        self.assertEqual(len(got), gate.CELLS)
+        self.assertLessEqual(gate.CELLS + 2, 12)
+        load = [sum(s for _, s in c) for c in got]
+        self.assertLess(max(load) - min(load), 60)
+
+    def test_a_long_step_leaves_the_short_ones_together(self):
+        got = gate.share_out([("pages", 291), ("play", 249), ("unit", 200), ("sound", 161), ("low", 81), ("lab", 56)], gate.CELLS)
+        self.assertEqual(max(sum(s for _, s in c) for c in got), 291)
+        self.assertEqual(len(got), 4)
+
+    def test_no_random_sharing_loses_or_doubles_a_step(self):
+        import random
+        rng = random.Random(17)
+        for _ in range(300):
+            steps = [(f"s{i}", rng.choice([0, 1, 60, rng.randrange(900)])) for i in range(rng.randrange(1, 30))]
+            got = gate.share_out(steps, rng.randrange(1, 11))
+            self.assertEqual(sorted(s for c in got for s in c), sorted(steps))
+
+    def test_the_shards_run_the_whole_suite_without_what_the_row_gate_leaves_out(self):
+        cfg = self.cfg()
+        plan = gate.make_plan(cfg, ["src/logo.ts"])
+        self.assertTrue(plan["unit"].startswith("npx vitest related"))
+        cmds = [s[1] for s in gate.steps_of(cfg, plan, 3) if s[0].startswith("unit-")]
+        self.assertEqual(cmds, [f"npx vitest run --exclude tests/big.test.ts --exclude tests/slow.test.ts --shard={n}/3" for n in (1, 2, 3)])
+        self.assertEqual([s[0] for s in gate.steps_of(cfg, plan)], ["typecheck", "unit", "logo"])     # a person's machine: as before
+
+    def test_a_split_that_cannot_be_proved_is_refused(self):
+        for bad, word in ((SPLIT.replace('list = "LIST"', ""), "unit.list"), (SPLIT.replace("/{of}", ""), "{of}"),
+                          (SPLIT.replace("npx vitest run", "npm test"), "test runner itself"),
+                          (SPLIT.replace("shards = 3", "shards = 11"), "1 to 10"), (SPLIT.replace("shards = 3", "shards = true"), "1 to 10"),
+                          (SPLIT.replace("unit = 300", "units = 300"), "not there"), (SPLIT.replace("unit = 300", 'unit = "x"'), "table"),
+                          (SPLIT.replace("[split.seconds]", '[split]\non = "no"\n[split.seconds]'), "true or false")):
+            with self.assertRaises(SystemExit) as e:
+                self.cfg(bad)
+            self.assertIn(word, str(e.exception))
+        for bad in (SPLIT.replace("npx vitest related --run", "LINT"), SPLIT.replace("unit = 300", "unit = nan")):
+            with self.assertRaises(SystemExit):
+                self.cfg(bad)
+
+    def test_a_name_that_the_split_cannot_use_stays_on_one_machine(self):
+        for name in ("unit", "typecheck", "a part", "x;y", "unit-1-of-3", "core"):
+            got = self.split(["package.json"], CONFIG.replace('"logo"', f'"{name}"'))
+            self.assertEqual((got["split"], got["cells"]), (False, []), name)
+
+
+class OnlyTest(unittest.TestCase):
+    """run --only: these steps, each one, or red."""
+
+    def setUp(self):
+        self.repo = FixtureRepo()
+        self.addCleanup(self.repo.close)
+        self.cfg = gate.load_config(os.path.join(self.repo.path, ".agent", "gate.toml"))
+        self.calls, self.result = [], {}
+        old = gate.execute
+        self.addCleanup(setattr, gate, "execute", old)
+        gate.execute = lambda repo, cmd, env, timeout: (self.calls.append(env.get("PARTS") or cmd), (self.result.get(cmd, "pass"), 0.1))[1]
+        self.repo.change("src/logo.ts")
+        self.plan = gate.make_plan(self.cfg, gate.changed_files(self.repo.path, "base"))
+
+    def go(self, *only, fresh=True):
+        return gate.run(self.repo.path, self.cfg, self.plan, fresh, list(only))
+
+    def test_only_what_is_named(self):
+        self.assertTrue(self.go("logo")["passed"])
+        self.assertEqual(self.calls, ["BUILD", "logo"])
+
+    def test_a_name_that_is_not_planned_no_name_and_a_name_twice_are_refused(self):
+        for only in (["app"], [], ["logo", "logo"], ["unit-1-of-3"], ["build"]):
+            with self.assertRaises(SystemExit):
+                self.go(*only)
+        self.assertEqual(self.calls, [])
+
+    def test_a_build_that_fails_leaves_no_step_green(self):
+        self.result["BUILD"] = "fail"
+        got = self.go("logo", "typecheck")
+        self.assertFalse(got["passed"])
+        self.assertEqual([(s["name"], s["result"], s.get("setup")) for s in got["steps"]], [("build", "fail", True)])
+
+    def test_a_step_that_a_ledger_calls_green_is_no_proof(self):
+        self.assertTrue(self.go("logo", fresh=False)["passed"])
+        self.assertFalse(self.go("logo", fresh=False)["passed"])
+
+
 class OneProgramTest(unittest.TestCase):
     """A step is one program, started with no shell: `a && b` would run `a` alone and pass."""
 
