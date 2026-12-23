@@ -14,32 +14,41 @@ const FILE = new URL('../gallery/out/switchboard.html', import.meta.url).href;
 const TOKENS = JSON.parse(readFileSync(new URL('../concepts/eightbit/design/tokens.json', import.meta.url), 'utf8')).sets.light.primitive;
 const SIX = ['ink', 'bone', 'lamp', 'rust', 'verdigris', 'lilac'].map(n => TOKENS[n].$value.hex as string);
 
-/** The picture when it is at rest: two in a row are the same, and the tile is on top. A cold browser needs seconds for its first frame. */
-async function still(page: Page, clip: { x: number; y: number; width: number; height: number }) {
-  const shot = async () => (await page.screenshot({ clip })).toString('base64');
-  await page.waitForFunction(([x, y]) => document.elementFromPoint(x, y)?.id === 'grid', [clip.x + 1, clip.y + 1]);
-  await page.evaluate(async () => { for (let quick = 0; quick < 3;) { const from = performance.now(); await new Promise(requestAnimationFrame); quick = performance.now() - from < 50 ? quick + 1 : 0; } });
-  for (let before = await shot(), i = 0; i < 20; i++) { const now = await shot(); if (now === before) return now; before = now; }
+const css = (n: number) => `rgb(${n * 16 + 15} 0 255)`;
+
+/** The tile at rest: two pictures in a row are the same, and the mark in the corner of the page says that the frame is of this part.
+    WebKit can give the frame before, when its first page is slow. */
+async function still(page: Page, n: number, w: number, h: number) {
+  const shot = async () => (await page.screenshot({ clip: { x: 0, y: 0, width: AT + w, height: AT + h } })).toString('base64');
+  const drawn = (png: string) => page.evaluate(async png => {
+    const at = new OffscreenCanvas(4, 4).getContext('2d')!; at.drawImage(await createImageBitmap(await (await fetch(`data:image/png;base64,${png}`)).blob()), 0, 0);
+    const [r, g, b] = at.getImageData(2, 2, 1, 1).data; return `rgb(${r} ${g} ${b})`;
+  }, png);
+  for (let before = await shot(), i = 0; i < 40; i++) { const now = await shot(); if (now === before && await drawn(now) === css(n)) return now; before = now; }
   throw new Error('the tile does not come to rest');
 }
+
+// the first page of a cold browser is slow: it is not in the time of a test
+test.beforeAll(async ({ browser }) => { const page = await browser.newPage(); await page.goto(`${FILE}?theme=eightbit`); await page.screenshot(); await page.close(); });
 
 for (const mode of MODES) for (const [w, h] of [[172, 184], [264, 222], [540, 246]]) test(`eightbit, ${mode}, a tile of ${w} by ${h} px: whole dots, four colours`, async ({ page }) => {
   test.setTimeout(90_000);
   await page.setViewportSize({ width: 640, height: 520 });
   await page.goto(`${FILE}?theme=eightbit&mode=${mode}`);
   await page.evaluate(async ([w, h, at]) => {
-    const css = new CSSStyleSheet();
-    css.replaceSync(`[data-grid] { display: block !important; } [data-item] { display: none !important; } [data-item][data-now] { display: block !important; position: fixed !important; z-index: 9; left: ${at}px; top: ${at}px; width: ${w}px; height: ${h}px; content-visibility: visible !important; } [data-now] > [data-cell] { width: ${w}px; height: ${h}px; }`);
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(`[data-grid] { display: block !important; } [data-item] { display: none !important; } [data-item][data-now] { display: block !important; position: fixed !important; z-index: 9; left: ${at}px; top: ${at}px; width: ${w}px; height: ${h}px; content-visibility: visible !important; } [data-now] > [data-cell] { width: ${w}px; height: ${h}px; }`);
     const root = document.getElementById('grid')!.shadowRoot!;
-    root.adoptedStyleSheets = [...root.adoptedStyleSheets, css];
+    root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+    root.append(Object.assign(document.createElement('i'), { id: 'mark', style: 'position: fixed; z-index: 9; inset: 0 auto auto 0; width: 8px; height: 8px' }));
     await document.fonts.ready;
   }, [w, h, AT]);
-  for (const part of PARTS) {
-    await page.locator('#grid').evaluate((host, part) => { for (const el of host.shadowRoot!.querySelectorAll('[data-item]')) el.toggleAttribute('data-now', el.getAttribute('data-item') === part); }, part);
-    const png = await still(page, { x: AT, y: AT, width: w, height: h });
-    const seen = await page.evaluate(async ([png, w, h]) => {
+  for (const [n, part] of PARTS.entries()) {
+    await page.locator('#grid').evaluate((host, [part, mark]) => { host.shadowRoot!.getElementById('mark')!.style.background = mark; for (const el of host.shadowRoot!.querySelectorAll('[data-item]')) el.toggleAttribute('data-now', el.getAttribute('data-item') === part); }, [part, css(n)]);
+    const png = await still(page, n, w, h);
+    const seen = await page.evaluate(async ([png, w, h, off]) => {
       const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${png}`)).blob());
-      const at = new OffscreenCanvas(w as number, h as number).getContext('2d')!; at.drawImage(image, 0, 0);
+      const at = new OffscreenCanvas(w as number, h as number).getContext('2d')!; at.drawImage(image, -off, -off);
       const px = new Uint32Array(at.getImageData(0, 0, w as number, h as number).data.buffer), count = new Map<string, number>();
       const split: string[] = [];
       for (let y = 0; y < (h as number); y += 2) for (let x = 0; x < (w as number); x += 2) {
@@ -49,7 +58,7 @@ for (const mode of MODES) for (const [w, h] of [[172, 184], [264, 222], [540, 24
         count.set(hex, (count.get(hex) ?? 0) + 1);
       }
       return { split: split.slice(0, 5), colours: [...count.keys()] };
-    }, [png, w, h] as const);
+    }, [png, w, h, AT] as const);
     expect.soft(seen.colours.filter(c => !SIX.includes(c)), `${part}: colours that the machine does not have`).toEqual([]);
     expect.soft(seen.colours.length, `${part}: colours in the tile`).toBeLessThanOrEqual(4);
     expect.soft(seen.split, `${part}: dots that are not whole, the first five`).toEqual([]);

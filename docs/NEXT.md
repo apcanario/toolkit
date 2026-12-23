@@ -12,6 +12,7 @@ Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/li
 - fantasy: all directors like the night more than the day; the last two call the day "the plaster cast". "The menu of a fantasy role-playing game" and "iPhone apps of 2010" came up in each round. The sheet slides up; two of them want the serpent to uncoil into it.
 - eightbit: the porter has one pose on the stairs and faces right when he goes left: CSS does not know the direction of a slider. The gull does not carry the note. The last directors ask for two faces, not three.
 - After the last directors one more pass: one night rule for the three walls, embers, a thinner rope, a bed under the knot. No director saw it.
+- WebKit gives an `svg` that only has `position: absolute` and `inset` its own size, and in a row of a grid the height of the whole box. Give it a width and a height, or put it in a box that has them. No test on Chromium sees it. `apt-get install webkit2gtk-driver` gives a WebKit on a machine that cannot get the one of Playwright.
 - `-webkit-text-stroke` spoils the contrast rule of `ui/front-check.mjs`: the stroke stays when the check takes the words away. Do not use it in a look.
 - Not seen: a real phone, a screen reader.
 
