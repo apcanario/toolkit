@@ -256,7 +256,8 @@ test('what is drawn for the gallery is known to us (app.toml), and no word on th
   const names = PARTS.map(p => p[0].toUpperCase() + p.slice(1));
   for (const look of LOOKS) for (const mode of MODES) {
     await page.goto(`${FILE}?theme=${look}&mode=${mode}`);
-    expect(await page.locator('.cap').evaluateAll(all => all.map(e => (e as HTMLElement).innerText.trim())), `${look} ${mode}`).toEqual(names);
+    // not innerText: WebKit gives none for a caption that is not near the screen
+    expect(await page.locator('.cap').evaluateAll(all => all.map(e => [...e.childNodes].filter(n => n.nodeName !== 'NOSCRIPT').map(n => n.textContent).join('').trim())), `${look} ${mode}`).toEqual(names);
   }
 });
 
