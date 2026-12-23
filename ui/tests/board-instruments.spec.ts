@@ -62,6 +62,9 @@ for (const width of [390, 1440]) test(`a group after the standard parts; each lo
     expect(seen, look).toEqual(NAMES.map(name => ({ name, inside: true, finger: true })));
     await fields(page).nth(4).click();
     await expect(fields(page).nth(4), look).toHaveAttribute('data-hit', 'hand');
+    // each has its own root, and in it the styles of the look and of itself alone: a class of one pad is no rule for the other
+    const own = await page.locator('#played [data-cell]').evaluateAll(all => all.map(c => (c.getRootNode() as ShadowRoot).adoptedStyleSheets.map(s => [...s.cssRules].map(r => r.cssText).join(''))));
+    expect([own.length, new Set(own.map(s => s.length)).size, new Set(own.flat()).size - own[0].length], `${look}: one sheet of each is its own`).toEqual([3, 1, 2]);
     for (const pad of PADS) {
       const found = await surface(page, pad).evaluate((s: HTMLElement) => {
         s.scrollIntoView({ block: 'center' }); // the bar of a phone lies over the foot of the page

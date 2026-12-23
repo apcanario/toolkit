@@ -11,7 +11,7 @@
 .peak-of { position: absolute; left: clamp(16px, var(--x) * 100%, 100% - 16px); bottom: clamp(16px, var(--y) * 100%, 100% - 16px); width: 34px; height: 34px; translate: -50% 50%; fill: none; } .peak-of .xo { stroke: var(--x-edge); stroke-width: 7; } .peak-of .x { stroke: var(--orange); stroke-width: 4; }
 .round-of { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 68px; height: 68px; translate: -50% 50%; border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%; border: 3px solid var(--orange); outline: var(--row-rule) solid var(--ink); display: none; } .round-of[data-down] { display: block; }
 .plate-is { padding: 3px 7px; background: var(--ground); border: var(--row-rule) solid var(--ink); color: var(--ink); font: 700 12px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
-.numbers.plate-is { font: 900 22px/1 var(--sans); font-stretch: 70%; letter-spacing: -.02em; padding: 4px 7px 3px; white-space: nowrap; } .numbers > output { display: inline; font: inherit; } .numbers > output + output::before { content: " / "; }
+.numbers.plate-is { font: 900 22px/1 var(--sans); font-stretch: 70%; letter-spacing: -.02em; padding: 4px 7px 3px; display: block; white-space: nowrap; } .numbers > output { display: inline; font: inherit; } .numbers > output + output::before { content: " / "; }
 [data-focus] .map-of { outline: 3px solid var(--ink); outline-offset: 3px; }
 [data-focus="x"] [data-el="x-label"], [data-focus="y"] [data-el="y-label"] { background: var(--ink); color: var(--ground); }
 .sheet-is[aria-disabled="true"] .map-of { opacity: .5; }

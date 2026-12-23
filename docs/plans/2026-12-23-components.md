@@ -115,7 +115,7 @@ A session makes the behaviour, the contract, the tests, the look of the source a
 | Batch | Parts | Why here |
 |---|---|---|
 | 0 | handpan | done: it proves the contract for a DOM look and a canvas look |
-| 1 | touch pad, harmony pad | done (step I3), in rdr, grv, ram and scifi: one part, `touch-pad`; lanes are data of it |
+| 1 | touch pad, harmony pad | done (steps I3 and I4), in all 13 looks and on the switchboard: one part, `touch-pad`; lanes are data of it |
 | 2 | dial, number to drag, fader and meter | outside music too; one source, with the role of a slider and no keys yet |
 | 3 | step grid, queued switch | plain buttons in rows: names and keys are sure; a week plan is the same grid |
 | 4 | lane with a playhead, transport, beat lights, play button | they show what batches 0 to 3 play, and share one clock |
@@ -189,4 +189,26 @@ To play: `docs/plans/i2/handpans.html`, all 13. `docs/plans/i2/eight-notes-five-
 
 ## 6. In the switchboard (step I2)
 
-A group of its own after the standard parts, `"instruments"` in `ui/gallery/board.json`: the next instrument needs its name there, its file in `KINDS` of `board_instruments.js` and nothing else. `spread()` of `board.js` repeats the place of a field for each field; the script of a look comes with its files and is put on with `wear()` after a swap; the tile is a square of two tracks on a phone. The sound is of the page (`board_sound.js`): one switch, off at the start. How it works: `ui/lib/README.md`.
+A group of its own after the standard parts, `"instruments"` in `ui/gallery/board.json`: the next instrument needs its name there, its file in `KINDS` of `board_instruments.js` and nothing else. `spread()` of `board.js` repeats the place of a field, a lane and a finger for each of them; the script of a look comes with its files and is put on with `wear()` after a swap; the tile is a square of two tracks on a phone. The sound is of the page (`board_sound.js`): one switch, off at the start. How it works: `ui/lib/README.md`.
+
+## 7. The pads in the 13 looks (steps I3 and I4)
+
+One layout, `ui/lib/instruments/touch-pad.css`. The first four are of step I3; the ram harmony pad is drawn again in I4. No pad moves anything by itself.
+
+| Look | Touch pad, and its model | Harmony pad, and its model |
+|---|---|---|
+| esc | a basin of sunk glass and the pearl of its sliders, `front/parts.css:7`, `:15`; quiet lines of Tide, `engine/scenes/tide.js:38` | raised chips that sink, `front/parts.css:30` |
+| ram | the four slots of a day, `www/js/app.js:346` | one slot, large, with a box to tick, `www/css/app.css:488` |
+| wado | the floor of a kata; the red sun and the step to it, `index.html:3785`, `:2700` | the belts of the grades, `index.html:4196` |
+| rdr | the plate, `screen.js:75` | the bloom, `screen.js:48` |
+| academy | a scatter with contour lines round its point, `kit/viz.py:2810`, `:3432` | the spans of a timeline, `kit/viz.py:741` |
+| rstr | a dot screen that is large where the value is, `src/engine/graphics/dots.ts:19`; the cross of the printer, `crosshairs.ts:33` | a poster of bars, `graphics/bars.ts:7` |
+| rlx | its table, white ball and aim, `ui/fronts/rlx/components.css` "Choice" | its wall of bricks, "A body" |
+| grv | its filter pad, `src/ui/components.tsx:259` | its lanes, `src/ui/harmony.tsx:53` |
+| portfolio | a sheet of the map with the cross of a peak, `tools/topo.py:642` | the rows between rules and the orange band, `design/theme.css:200` |
+| minimal | two bars and a square, "Slider" | black blocks in its two sizes, ".act" |
+| fantasy | a bowl with a rope round it, and a boss of brass, "Field", "Slider" | slabs and ropes, "A slab", "Row" |
+| scifi | a net of light | a harp of light |
+| eightbit | the front of a house with one window lit, "Slider" | the house cut open, a floor for each note |
+
+To play: `docs/plans/i4/pads.html`. `docs/plans/i4/four-fingers.jpg` has four fingers on all 26, `*-beside-model.jpg` each new look beside its model.

@@ -400,6 +400,7 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 [data-focus] .plot::after { content: ""; position: absolute; background: var(--tx); }
 [data-focus="x"] .plot::after { left: calc(var(--x) * 100%); bottom: 0; width: 1px; height: 14px; }
 [data-focus="y"] .plot::after { bottom: calc(var(--y) * 100%); right: 0; height: 1px; width: 14px; }
+[data-focus="x"] [data-el="x-label"], [data-focus="y"] [data-el="y-label"] { color: var(--tx); text-decoration: underline; text-underline-offset: 3px; }
 .instrument[aria-disabled="true"] { opacity: var(--dim); }</style><div data-part="touch-pad" data-el="touch-pad" aria-label="Filter" data-release="stay" class="instrument"><div data-el="surface" class="plot"><canvas class="ink" aria-hidden="true"></canvas><i data-el="finger" class="ring-of"></i><i data-el="finger" class="ring-of"></i><i data-el="finger" class="ring-of"></i><i data-el="finger" class="ring-of"></i><span data-el="y-label" class="tiny">Edge</span><span data-el="x-label" class="tiny">Tone</span><span class="numbers"><output data-el="x-value">70</output><output data-el="y-value">20</output></span><input data-el="x" type="range" min="0" max="100" value="70"><input data-el="y" type="range" min="0" max="100" value="20"></div></div></template></div></figure><figure><figcaption>groovebox</figcaption><div class="host" data-look="grv" data-pad="touch-pad"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
@@ -648,11 +649,11 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 @starting-style { .sheet[open], .note:popover-open { opacity: 0; transform: none; } }
 }
 .xy { --hd: 38px; --dotc: color-mix(in srgb, var(--wline) 72%, var(--wmut) 28%);  background: radial-gradient(circle 1px at 50% 50%, var(--dotc) 96%, transparent) 0 0 / 13px 13px, var(--win); }
-.hx, .hy, .dot { --left: calc(var(--hd) / 2 + (100% - var(--hd)) * var(--x)); --top: calc(var(--hd) / 2 + (100% - var(--hd)) * (1 - var(--y))); }
+.hx, .hy, .dot { --left: clamp(var(--hd) / 2, var(--x) * 100%, 100% - var(--hd) / 2); --top: clamp(var(--hd) / 2, (1 - var(--y)) * 100%, 100% - var(--hd) / 2); }
 .hx, .hy { position: absolute; background: color-mix(in srgb, var(--wmut) 50%, var(--win) 50%); }
 .hx { left: 0; right: 0; top: var(--top); height: 1px; } .hy { top: 0; bottom: 0; left: var(--left); width: 1px; }
 .dot { position: absolute; left: var(--left); top: var(--top); width: var(--hd); height: var(--hd); margin: calc(var(--hd) / -2) 0 0 calc(var(--hd) / -2); border-radius: 50%; background: var(--orange); }
-.xy > .dot:not(.value) { display: none; background: color-mix(in srgb, var(--orange) 30%, transparent); box-shadow: inset 0 0 0 3px var(--orange); } .xy > .dot[data-down] { display: block; }
+.xy > .dot:not(.value) { display: none; background: color-mix(in srgb, var(--orange) 30%, transparent); box-shadow: inset 0 0 0 3px var(--orange); } .xy > .dot[data-down] { display: block; outline: 1.5px solid var(--orange); outline-offset: 11px; }
 .word { border-radius: var(--r); background: color-mix(in srgb, var(--win) 85%, transparent); color: var(--wmut); padding: var(--space-1) var(--space-3); font-size: var(--type-13); font-weight: 400; line-height: 1.2; }
 .numbers { color: var(--wtx); font-size: var(--type-14); font-variant-numeric: tabular-nums; } .numbers > output + output::before { content: " · "; }
 [data-focus] .xy { outline: 2.5px solid var(--ink); outline-offset: 1.5px; }
@@ -1511,12 +1512,12 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 .heading::after { order: 1; } .next-is { order: 2; color: var(--mut); } .next-is { text-transform: none; } .next-is::before { content: "next "; }
 .now-is { font-size: 26px; line-height: 1; font-weight: 700; letter-spacing: 0; text-transform: none; }
 .stage { box-shadow: inset 0 0 0 1px var(--rule);
-background: linear-gradient(var(--lattice) 1px, transparent 1px) 50% 50% / 22px 22px, linear-gradient(90deg, var(--lattice) 1px, transparent 1px) 50% 50% / 22px 22px, radial-gradient(70% 60% at 78% 26%, color-mix(in srgb, var(--orange) var(--cloud), transparent), transparent), radial-gradient(60% 50% at 20% 80%, color-mix(in srgb, var(--purple) var(--cloud), transparent), transparent), var(--bg); }
+background: linear-gradient(90deg, var(--lattice) 1px, transparent 1px) 50% 50% / 22px 22px, radial-gradient(70% 60% at 78% 26%, color-mix(in srgb, var(--orange) var(--cloud), transparent), transparent), radial-gradient(60% 50% at 20% 80%, color-mix(in srgb, var(--purple) var(--cloud), transparent), transparent), var(--bg); }
 .voice { display: flex; padding: 0 0 0 8px; font-size: 11px; line-height: 1; color: transparent; white-space: nowrap; }
 .voice[data-wide] { align-items: flex-start; padding-top: 14px; color: var(--mut); } .voice[data-wide][data-hit] { color: var(--tx); }
 :is(.voice[data-wide], .voice[data-hit], .voice[data-chosen]) > .called { padding: 2px 4px; margin: -2px -4px; background: var(--bg); }
 .voice:is([data-wide], :not([data-wide]))[data-chosen] { color: var(--tx); } .voice[data-chosen] > .called { box-shadow: 0 0 0 1px var(--tx); }
-.voice:not([data-wide]) { align-items: center; } .voice:not([data-wide])[data-hit] { color: var(--tx); }
+.voice:not([data-wide]) { align-items: center; font-size: 10px; color: var(--mut); } .voice:not([data-wide])::before { content: ""; position: absolute; left: 34px; right: 0; top: 50%; height: 1px; background: var(--rule); } .voice:not([data-wide])[data-hit] { color: var(--tx); } .voice[data-hit]::before { display: none; }
 [data-focus] .stage { outline: 1px solid var(--tx); outline-offset: 2px; }
 [data-focus] .stage::after { content: ""; position: absolute; background: var(--tx); }
 [data-focus="y"] .stage::after { right: 0; bottom: calc(var(--y) * 100%); width: 14px; height: 1px; } [data-focus="x"] .stage::after { left: calc(var(--x) * 100%); bottom: 0; width: 1px; height: 14px; }
@@ -1770,11 +1771,11 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 .hstrip { display: flex; align-items: center; justify-content: space-between; gap: var(--space-10); padding: 0 var(--space-10); border-radius: var(--r); background: var(--win); color: var(--wtx); white-space: nowrap; overflow: hidden; }
 .hname { display: flex; align-items: baseline; gap: var(--space-6); } .hname small { font-size: var(--type-11-5); font-weight: 400; color: var(--wmut); } .hbold { font-size: var(--type-16); font-weight: 700; text-transform: none; }
 .hlanes { border-radius: var(--r); background: var(--win); }
-.hlane { display: flex; align-items: center; padding: 0 var(--space-10); border-top: var(--stroke-hair) solid var(--wline); color: transparent; font-size: var(--type-13); font-weight: 500; line-height: 1; text-transform: none; white-space: nowrap; }
+.hlane { display: flex; align-items: center; padding: 0 var(--space-10); border-top: var(--stroke-hair) solid var(--wline); color: var(--wmut); font-size: var(--type-13); font-weight: 500; line-height: 1; text-transform: none; white-space: nowrap; }
 .hlane[data-wide] { background: color-mix(in srgb, var(--teal) 22%, var(--win)); border-top-color: var(--win); color: var(--wtx); }
-.hlane[data-hit] { background: var(--teal); } .hlane[data-wide][data-hit] { color: var(--on); }
+.hlane:not([data-wide]) { font-size: var(--type-11-5); } .hlane[data-hit] { background: var(--teal); color: var(--on); }
 .hlane[data-chosen]:not([data-hit]) { box-shadow: inset 4px 0 0 var(--wtx); } .hlane[data-chosen] { color: var(--wtx); }
-.hdot { display: none; position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 22px; height: 22px; margin: 0 0 -11px -11px; border-radius: 50%; border: var(--stroke-line) solid var(--wtx); }
+.hdot { display: none; position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 58px; height: 58px; margin: 0 0 -29px -29px; border-radius: 50%; border: var(--stroke-line) solid var(--wtx); }
 .hdot[data-down] { display: block; }
 [data-focus] .hlanes { outline: 2.5px solid var(--ink); outline-offset: 1.5px; }
 [data-focus] .hlanes::after { content: ""; position: absolute; background: var(--wtx); border-radius: 2px; }
@@ -2039,7 +2040,7 @@ background: var(--ground);
 .band[data-hit] > .tick-of::before { content: ""; display: block; width: 14px; height: 7px; margin: 6px 0 0 6px; border: solid var(--stock); border-width: 0 0 4px 4px; rotate: -45deg; } .band[data-hit] > .tick-of { background: var(--press); }
 .band[data-hit] { box-shadow: inset 0 0 0 6px var(--press); } .band:not([data-wide])[data-hit] { background: var(--fill); color: var(--on-fill); box-shadow: inset 0 var(--line-width) 0 var(--press); }
 .band[data-chosen] > .called { text-decoration: underline var(--line-width-strong); text-underline-offset: 4px; }
-.called { background: inherit; padding: 0 6px; margin: 0 -6px; } .band:not([data-wide]) > .called { line-height: .8; }
+.called { background: inherit; padding: 0 6px; margin: 0 -6px; } .band:not([data-wide]) > .called { margin-top: 3px; }
 .bands::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 var(--line-width) var(--text); }
 .token { display: none; position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 60px; height: 60px; translate: -50% 50%; border: 5px solid var(--press); outline: var(--line-width) solid var(--stock); }
 .token[data-down] { display: block; }
@@ -2280,12 +2281,12 @@ path { vector-effect: non-scaling-stroke; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } .spin { transform: rotateY(-34deg); } .panel, .note, .panel::backdrop { clip-path: none; transition: opacity var(--near), display var(--near) allow-discrete, overlay var(--near) allow-discrete !important; } }
 .chord-of { display: flex; align-items: baseline; justify-content: space-between; } .figure-of { font-size: 36px; line-height: 1; font-weight: 200; letter-spacing: -.02em; } .after { color: var(--faint); } .after::before { content: "next "; }
 .light { position: absolute; inset: 0; width: 100%; height: 100%; }
-.string { display: flex; align-items: center; padding: 0 14px; color: transparent; line-height: 1; white-space: nowrap; }
-.string[data-wide] { align-items: flex-start; padding-top: 9px; color: var(--words); background: linear-gradient(transparent, var(--breath) 50%, transparent 50%) 0 50% / 100% calc(100% - 6px) no-repeat, linear-gradient(var(--glass), var(--glass)) 0 50% / 100% calc(100% - 6px) no-repeat; }
+.string { display: flex; align-items: center; padding: 0 14px; color: var(--faint); font-size: 12px; line-height: 1; white-space: nowrap; }
+.string[data-wide] { font-size: inherit; align-items: flex-start; padding-top: 9px; color: var(--words); background: linear-gradient(transparent, var(--breath) 50%, transparent 50%) 0 50% / 100% calc(100% - 6px) no-repeat, linear-gradient(var(--glass), var(--glass)) 0 50% / 100% calc(100% - 6px) no-repeat; }
 .string[data-hit] { background: linear-gradient(var(--lit), var(--lit)) 0 50% / 100% calc(100% - 4px) no-repeat; color: var(--words); }
 .string[data-chosen] { color: var(--words); } .string[data-chosen] > .called { box-shadow: 0 2px 0 var(--signal); }
 :is(.string[data-wide], .string[data-hit], .string[data-chosen]) > .called { padding: 0 4px; margin: 0 -4px; background: color-mix(in srgb, var(--air) 60%, transparent); }
-.string::before { content: ""; position: absolute; inset: 0; border: 2px solid var(--signal); mask: conic-gradient(at 14px 9px, transparent 75%, #000 0) 0 0 / calc(100% - 14px) calc(100% - 9px); opacity: 0; transition: opacity var(--near); }
+.string::before { content: ""; position: absolute; inset: 0 7px; border: 2px solid var(--signal); mask: conic-gradient(at 14px 9px, transparent 75%, #000 0) 0 0 / calc(100% - 14px) calc(100% - 9px); opacity: 0; transition: opacity var(--near); }
 .string[data-hit]::before { opacity: 1; }
 .bead { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 46px; height: 46px; margin: 0 0 -23px -23px; rotate: 45deg; border: 2px solid var(--beam); scale: .5; opacity: 0; transition: scale var(--near) var(--seat), opacity var(--near); }
 .bead[data-down] { scale: 1; opacity: 1; }
@@ -2863,9 +2864,10 @@ const look = {
       if (loose) swings = true;
       g.strokeStyle = b.held ? words : wide ? beam : trace;
       g.lineWidth = b.held ? 2.5 : wide ? 1.5 : 1;
-      g.beginPath(); g.moveTo(b.held && !wide ? Math.min(from, 34) : 0, y); g.lineTo(from, y); // the name of a note between stands before its beam
+      const first = wide ? 0 : 36; // the name of a note between stands before its beam
+      g.beginPath(); g.moveTo(b.held ? Math.min(from, first) : first, y); g.lineTo(Math.max(from, b.held ? 0 : first), y);
       const swing = big * Math.min(1, long / 60) * Math.sin(now / 1000 * TURN * (5 + 9 * (1 - long / W)));
-      for (let n = 1; n <= 24; n++) g.lineTo(from + long * n / 24, y + swing * Math.sin(Math.PI * n / 24));
+      for (let n = 1; n <= 24; n++) if (from + long * n / 24 > first) g.lineTo(from + long * n / 24, y + swing * Math.sin(Math.PI * n / 24));
       g.stroke();
     }
     return swings;

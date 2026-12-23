@@ -7,7 +7,7 @@
 .pearl { position: absolute; left: clamp(19px, var(--x) * 100%, 100% - 19px); bottom: clamp(19px, var(--y) * 100%, 100% - 19px); width: var(--slider-thumb-size); height: var(--slider-thumb-size); translate: -50% 50%; border-radius: 50%; border: var(--slider-thumb-border); background: var(--slider-thumb); box-shadow: var(--slider-thumb-shadow); }
 .halo { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 64px; height: 64px; translate: -50% 50%; border-radius: 50%; border: 1.5px solid var(--ring); background: radial-gradient(circle closest-side, transparent 60%, color-mix(in srgb, var(--ring) 34%, transparent)); opacity: 0; transition: opacity var(--time-release) ease; }
 .halo[data-down] { opacity: 1; transition-duration: 0s; }
-.said-of { padding: 1px 9px 3px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--b1) 50%, transparent); font: italic var(--display-weight) 19px/1.1 var(--font-display); }
+.said-of { padding: 1px 9px 3px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--b1) 84%, transparent); font: italic var(--display-weight) 19px/1.1 var(--font-display); }
 .numbers.said-of { font-style: normal; font-size: 25px; line-height: 1; } .numbers > output + output { margin-left: .5em; }
 [data-focus] .basin { outline: 2px solid var(--focus); outline-offset: 3px; }
 [data-focus="x"] [data-el="x-label"], [data-focus="y"] [data-el="y-label"] { background: var(--lit); color: var(--on-lit); }

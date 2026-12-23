@@ -1,7 +1,7 @@
 /* rlx, the harmony pad: the wall of bricks. A note that fits the chord is a long brick in one of the inks of the wall, with its rim, its light line and its dark one; a note between is a row of dots, the place of a brick that is gone.
    Under a finger the brick is pressed: its light goes to the foot, and the ring of dots is round the finger.
    From the parts of this look: ../components.css, "A body" (.body: the paddle and the bricks; pressed; off is a brick that is gone), ../markup/slider.html (the four rows of the wall). */
-.shore-of { background: linear-gradient(var(--sky-top) 25%, color-mix(in srgb, var(--sky-top) 50%, var(--sky-bottom)) 25% 60%, var(--sky-bottom) 60%); --spark: var(--keel); } :host([data-mode="dark"]) .shore-of { --spark: #fff; }
+.shore-of { background: linear-gradient(var(--sky-top) 25%, color-mix(in srgb, var(--sky-top) 50%, var(--sky-bottom)) 25% 60%, var(--sky-bottom) 60%); --spark: var(--keel); } :host([data-mode="dark"]) .shore-of { --spark: var(--white); }
 .call-of { display: flex; align-items: center; justify-content: space-between; white-space: nowrap; line-height: 1; } .call-is { font-size: 45px; } .call-next { font-size: var(--t15); } .call-next::before { content: "then "; }
 .wall-of { background: none; }
 .brick-of { --f: var(--brick-1); display: flex; align-items: center; padding: 0 15px; font: 400 var(--t1)/1 var(--font); color: var(--ink); white-space: nowrap; }

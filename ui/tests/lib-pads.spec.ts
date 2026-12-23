@@ -467,9 +467,10 @@ test.describe('all looks', () => {
       // a tap leaves nothing: what a pad with no value at rest shows after it is what it showed before
       const plain = await pixels(page, cell);
       if (cell.includes('harmony')) expect(await apart(page, rest, plain), `${cell} after a touch`).toBeLessThan(5); // one dot at a round corner of glass is no mark
+      // a key first: a browser shows the focus that comes from a key. Then each axis has it at the same value, so that only the marks are another
+      await page.locator(cell).locator('[data-el="x"]').focus(); await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowLeft');
       const marks: string[] = [];
-      // a key first: a browser shows the focus that comes from a key
-      for (const key of ['ArrowRight', 'ArrowUp']) { await page.locator(cell).locator('[data-el="x"]').focus(); await page.keyboard.press(key); expect(await rests()).toBe(true); marks.push(await pixels(page, cell)); }
+      for (const axis of ['x', 'y']) { await page.locator(cell).locator(`[data-el="${axis}"]`).focus(); expect(await rests()).toBe(true); marks.push(await pixels(page, cell)); }
       for (const [n, [a, b]] of [[plain, marks[0]], [plain, marks[1]], marks].entries()) expect(await apart(page, a, b), `${cell} the focus, on each axis ${n}`).toBeGreaterThan(20);
       await page.evaluate(() => (document.activeElement as HTMLElement)?.blur());
     }

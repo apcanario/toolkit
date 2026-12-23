@@ -21,4 +21,5 @@
 [data-focus] .plot::after { content: ""; position: absolute; background: var(--tx); }
 [data-focus="x"] .plot::after { left: calc(var(--x) * 100%); bottom: 0; width: 1px; height: 14px; }
 [data-focus="y"] .plot::after { bottom: calc(var(--y) * 100%); right: 0; height: 1px; width: 14px; }
+[data-focus="x"] [data-el="x-label"], [data-focus="y"] [data-el="y-label"] { color: var(--tx); text-decoration: underline; text-underline-offset: 3px; }
 .instrument[aria-disabled="true"] { opacity: var(--dim); }

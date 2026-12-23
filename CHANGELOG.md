@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-23 — Step I4: both pads in all 13 looks, on the switchboard (no version)
+- **One instrument in 13 materials**, as the handpan. `<look>/instruments/{touch-pad,harmony-pad}.{html,css,js}` in esc, wado, academy, rstr, rlx, portfolio, minimal, fantasy and eightbit, each from the nearest thing that its app really draws (file and line: the first comment of the CSS, and part 7 of `docs/plans/2026-12-23-components.md`). The ram harmony pad is drawn again: one slot of the day with boxes to tick. A finger is a line round the thumb, and nothing moves by itself.
+- The switchboard has both after the handpan, in each look and mode, with "in all looks" for each. Each instrument has a shadow root of its own. The sound stays off until a person turns it on; a pad has a voice for each finger (`glide()` in `board_sound.js`).
+- A change of look keeps its limit with three instruments in view: a pad asks where its lanes are only when they are other ones, and a drawing reads all sizes before it writes.
+- `ui/lib/instruments/frames.js`: the one loop of frames and the question of less motion, for the handpan and the pads. `ui/take.py` brings it with each instrument.
+- Three faults that the review of the site found. eightbit: the gull was cut in a low tile and stood at the wrong end. fantasy: the carving of the slider covered its number in a low tile. The page changed a second after its load: the copy on which the board draws the other looks was seen with 1 % of light, and the number field of esc was painted again in part.
+- `docs/plans/i4/`: `pads.html`, all 26 to play with a sound; `build.py`, `shots.mjs`, the pictures; `faults.mjs` plants 20 mistakes, and a test finds each (`faults.txt`).
+- Tests: the page of all looks takes the place of the page of four in `lib-pads.spec.ts`; `board-instruments.spec.ts` plays the pads too; `board-tiles.spec.ts` is new. A picture after a touch may differ in 4 pixels from the one before it: a browser paints a part of a gradient again with another step.
+
 ## 2026-12-23 — v0.28.1 (Step S17: a slow download does not hold the gate)
 **A file that the guard locks: each repo with the guard is behind after this.**
 - `guard.py`: the Ubuntu packages of the browser are downloaded first, with a time limit (30, 45, 90 s); a download that is stopped goes on from another server. Read in rstr, two runs of every test: one machine of eight got 57 kB a second and took 387 s for 22 MB, the others 1 to 10 s, and the check waits for the slowest machine. Only a download is stopped, never an install, and when no try works the install runs as before.

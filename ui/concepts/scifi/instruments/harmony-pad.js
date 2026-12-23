@@ -18,9 +18,10 @@ export const look = {
       if (loose) swings = true;
       g.strokeStyle = b.held ? words : wide ? beam : trace;
       g.lineWidth = b.held ? 2.5 : wide ? 1.5 : 1;
-      g.beginPath(); g.moveTo(b.held && !wide ? Math.min(from, 34) : 0, y); g.lineTo(from, y); // the name of a note between stands before its beam
+      const first = wide ? 0 : 36; // the name of a note between stands before its beam
+      g.beginPath(); g.moveTo(b.held ? Math.min(from, first) : first, y); g.lineTo(Math.max(from, b.held ? 0 : first), y);
       const swing = big * Math.min(1, long / 60) * Math.sin(now / 1000 * TURN * (5 + 9 * (1 - long / W)));
-      for (let n = 1; n <= 24; n++) g.lineTo(from + long * n / 24, y + swing * Math.sin(Math.PI * n / 24));
+      for (let n = 1; n <= 24; n++) if (from + long * n / 24 > first) g.lineTo(from + long * n / 24, y + swing * Math.sin(Math.PI * n / 24));
       g.stroke();
     }
     return swings;

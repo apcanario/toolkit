@@ -18,5 +18,5 @@ figure { min-width: 0; } figcaption { padding-bottom: 6px; color: var(--quiet); 
 .host { height: 350px; overflow: hidden; border-radius: 2px; } .harmony-pad .host { height: 430px; }
 @media (max-width: 479px) { body { padding-inline: 12px; } h1 { display: none; } header button, nav a { padding: 0 7px; } }
 @media (min-width: 700px) { .row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1000px) { .row { grid-template-columns: repeat(3, minmax(0, 1fr)); } div + div > .row, h2 ~ div:last-child > .row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (min-width: 1500px) { .row, h2 ~ div:last-child > .row { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1500px) { .row { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
