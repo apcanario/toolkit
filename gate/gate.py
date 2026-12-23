@@ -20,6 +20,7 @@ Config: .agent/gate.toml, see gate/README.md and gate/adopt/. Standard library o
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import shlex
@@ -113,7 +114,7 @@ def split_config(cfg: dict) -> None:
     secs = split.setdefault("seconds", {})
     if not isinstance(split.get("on", True), bool):
         raise SystemExit("gate.toml: split.on must be true or false")
-    if not isinstance(secs, dict) or any(isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0 for v in secs.values()):
+    if not isinstance(secs, dict) or any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v < 0 for v in secs.values()):
         raise SystemExit("gate.toml: split.seconds must be a table of step = seconds")
     known = {TYPECHECK, UNIT, *cfg["smoke"]["parts"]}
     if set(secs) - known:
@@ -130,6 +131,10 @@ def split_config(cfg: dict) -> None:
         if is_unittest(words) or words[0] in ("sh", "bash") or words[:1] == ["npm"]:
             raise SystemExit("gate.toml: unit.shard is added at the end of unit.full, so unit.full must be the test runner itself "
                              f"(`npx vitest run`), not: {unit['full']}")
+        same = [[w for w in shlex.split(unit.get(k) or unit["full"]) if w not in ("related", "run", "--run")] for k in ("related", "full")]
+        if same[0] != same[1]:
+            raise SystemExit("gate.toml: with unit.shards the shards of unit.full run in place of unit.related, so both must be the same "
+                             f"runner (`npx vitest related --run`, `npx vitest run`), not: {unit['related']} | {unit['full']}")
 
 
 def can_exclude(cfg: dict) -> None:
@@ -267,7 +272,7 @@ def make_plan(cfg: dict, changed: list, full: bool = False, only_part: str | Non
         return ", ".join(dict.fromkeys("a file in a data folder" if f in hidden else f for f in files))
     shown = [f for f in changed if f not in hidden] + ([f"({len(hidden)} in the data folders)"] if hidden else [])
     plan = {"changed": shown, "kind": None, "typecheck": None, "unit": None, "parts": [],
-            "quarantined": [], "seed": {}, "build": None, "reasons": {}, "unlisted": [], "full_only": []}
+            "quarantined": [], "seed": {}, "build": None, "reasons": {}, "unlisted": [], "full_only": [], "mapped": []}
     if full:
         plan["kind"] = "full"
         parts = [only_part] if only_part else list(smoke["parts"])
@@ -307,6 +312,7 @@ def make_plan(cfg: dict, changed: list, full: bool = False, only_part: str | Non
                         reasons[p].append(say([f]))
             # vitest related follows static imports only; a test that reads a file by path is named in unit.map
             src = [f for f in code if matches(f, g["source"]) and f not in hidden]
+            plan["mapped"] = sorted({t for f in code for glob, ts in by_path.items() if matches(f, [glob]) for t in ts})
             src += sorted({t for f in code for glob, ts in by_path.items() if matches(f, [glob]) for t in ts} - set(src))
             if src and unit.get("related"):
                 plan["unit"] = unit["related"] + " " + " ".join(shlex.quote(f) for f in src)
@@ -461,12 +467,13 @@ def split(cfg: dict, plan: dict, public: bool) -> dict:
     if plan["kind"] == "nothing":
         return {"split": False, "why": "no test to run", "plan": {}, "cells": []}
     secs, shards = cfg["split"]["seconds"], cfg["unit"]["shards"] if plan["unit"] else 1
+    parts = plan["parts"]
+    if len(set(parts)) != len(parts) or not all(STEP.fullmatch(p) for p in parts) \
+            or any(re.fullmatch(rf"{TYPECHECK}|{UNIT}(-\d+-of-\d+)?", p) for p in parts):       # one machine takes any name
+        return {"split": False, "why": "two steps have one name, or a name has a space or another sign", "plan": {}, "cells": []}
     alone = {name: secs.get(name, UNKNOWN) for name, *_ in steps_of(cfg, plan)}
     steps = [(name, secs.get(UNIT, UNKNOWN) / shards if name.startswith(UNIT + "-") and name not in alone else alone[name])
              for name, *_ in steps_of(cfg, plan, shards)]
-    names = [name for name, _ in steps]
-    if len(set(names)) != len(names) or not all(STEP.fullmatch(n) for n in names):
-        raise SystemExit(f"gate.toml: each step needs a name of its own, of letters, digits and . _ : / - : {names}")
     shared = share_out(steps, CELLS)
     longest = max(sum(s for _, s in c) for c in shared)
     saved = sum(alone.values()) - longest
@@ -510,7 +517,13 @@ def run(repo: str, cfg: dict, plan: dict, fresh: bool, only: list | None = None)
         if shard:                                              # which files are in it, for the proof in the job `gate`
             try:
                 mine = test_files(repo, cfg, shard_flag(cfg, *map(int, shard.groups())))
-                whole = sorted(digest([f]) for f in test_files(repo, cfg))
+                listed = test_files(repo, cfg)
+                # a test that unit.map asks for by name and that the runner does not list would run in no shard
+                lost = [t for t in plan.get("mapped", []) if t not in {os.path.normpath(f).replace(os.sep, "/") for f in listed}
+                        and not matches(t, cfg["unit"]["slow"] + cfg["quarantine"]["tests"])]
+                if lost:
+                    raise ValueError(f"unit.map asks for {', '.join(lost)}, and unit.list does not print it")
+                whole = sorted(digest([f]) for f in listed)
                 report.setdefault("shards", []).append({"step": name, "files": [digest([f]) for f in mine], "all": digest(whole)})
             except (ValueError, OSError) as e:
                 print(f"gate: {name}: {e}", flush=True)

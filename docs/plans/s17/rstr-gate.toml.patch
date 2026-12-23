@@ -1,0 +1,31 @@
+diff --git a/.agent/gate.toml b/.agent/gate.toml
+index d3c4397..a39f63d 100644
+--- a/.agent/gate.toml
++++ b/.agent/gate.toml
+@@ -28,6 +28,11 @@ typecheck = "npx tsc --noEmit"
+ # tools/ready.py fetches the font bundle when it is missing (a fresh clone, the check `gate`), then runs the command
+ related = "python3 tools/ready.py npx vitest related --run --maxWorkers=100%"
+ full = "python3 tools/ready.py npx vitest run --maxWorkers=100%"
++# On GitHub, when the change goes over more than one machine: the whole suite in three shards, each on its own machine.
++# `list` prints the files of a shard: the job `gate` proves with it that each test file ran in exactly one.
++shards = 3
++shard = "--shard={n}/{of}"
++list = "npx vitest list --filesOnly"
+ # slow test files not on GATE_TIER: none, every file that loops over seeds was converted (B4)
+ slow = []
+ 
+@@ -146,6 +151,14 @@ timeout_minutes = 300
+ "tests/fixtures/v1-kept.json" = ["library"]
+ "tests/fixtures/*-pixels.json" = ["library"]
+ 
++# The check `gate` runs the steps on several machines at the same time (toolkit gate/README.md, "More than one machine").
++# Last known seconds on GitHub (23 Dec 2026); a step that is not here counts as 60. The job `gate` prints the new ones:
++# "measured, for [split.seconds]". `unit` is the whole suite on one machine.
++[split.seconds]
++typecheck = 2
++unit = 311
++export = 136
++
+ [seed]
+ # nothing beside GATE_TIER=small, which gate.py sets: tests/tier.ts and tools/common.py read it
+ small = {}

@@ -445,7 +445,7 @@ class RunTest(unittest.TestCase):
         self.assertIn(("SMOKE", "logo"), self.calls)
 
 
-SPLIT = CONFIG.replace('full = "FULL"', 'full = "npx vitest run"\nshards = 3\nshard = "--shard={n}/{of}"\nlist = "LIST"') \
+SPLIT = CONFIG.replace("RELATED --run", "npx vitest related --run").replace('full = "FULL"', 'full = "npx vitest run"\nshards = 3\nshard = "--shard={n}/{of}"\nlist = "LIST"') \
     .replace("[seed]", "[split.seconds]\nunit = 300\ncore = 100\nlogo = 90\napp = 140\ntypecheck = 5\n\n[seed]")
 
 
@@ -518,7 +518,7 @@ class SplitTest(unittest.TestCase):
     def test_the_shards_run_the_whole_suite_without_what_the_row_gate_leaves_out(self):
         cfg = self.cfg()
         plan = gate.make_plan(cfg, ["src/logo.ts"])
-        self.assertTrue(plan["unit"].startswith("RELATED"))
+        self.assertTrue(plan["unit"].startswith("npx vitest related"))
         cmds = [s[1] for s in gate.steps_of(cfg, plan, 3) if s[0].startswith("unit-")]
         self.assertEqual(cmds, [f"npx vitest run --exclude tests/big.test.ts --exclude tests/slow.test.ts --shard={n}/3" for n in (1, 2, 3)])
         self.assertEqual([s[0] for s in gate.steps_of(cfg, plan)], ["typecheck", "unit", "logo"])     # a person's machine: as before
@@ -532,9 +532,14 @@ class SplitTest(unittest.TestCase):
             with self.assertRaises(SystemExit) as e:
                 self.cfg(bad)
             self.assertIn(word, str(e.exception))
-        for name in ("unit", "typecheck", "a part", "x;y"):          # two steps with one name, or a name that is no name
+        for bad in (SPLIT.replace("npx vitest related --run", "LINT"), SPLIT.replace("unit = 300", "unit = nan")):
             with self.assertRaises(SystemExit):
-                self.split(["package.json"], CONFIG.replace('"logo"', f'"{name}"'))
+                self.cfg(bad)
+
+    def test_a_name_that_the_split_cannot_use_stays_on_one_machine(self):
+        for name in ("unit", "typecheck", "a part", "x;y", "unit-1-of-3", "core"):
+            got = self.split(["package.json"], CONFIG.replace('"logo"', f'"{name}"'))
+            self.assertEqual((got["split"], got["cells"]), (False, []), name)
 
 
 class OnlyTest(unittest.TestCase):

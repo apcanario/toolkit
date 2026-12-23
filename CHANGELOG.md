@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-23 — v0.28.0 (Step S17: the check `gate` on several machines)
+**Files that the guard locks: each repo with the guard is behind after this.** One command for all: `sh guard/update-all.sh <repo> ...` (`guard/README.md`). No check is dropped and no limit is higher.
+- `gate.yml`: three jobs. `plan` asks which steps the change needs; `part` runs them on up to 10 machines at the same time, when that takes more than 2 minutes off; `gate`, the required check, does the guard's own checks as before and gives the verdict. A step that failed, was cancelled, was skipped, timed out or never started makes it red. A short change runs its tests in `gate`, as before.
+- `gate.py`: `split`, and `run --only <step> --report <file>`. In `.agent/gate.toml`: `[split] on`, `[split.seconds]`, `unit.shards`, `unit.shard`, `unit.list`. Without them: on for a public repo, off for a private one.
+- `guard.py`: `split`, `cell`, and the verdict. The time that is reported is what a person waits, with the time of all machines beside it, and the slowest step of any machine is named.
+- Repaired: a `.gate/ledger.json` in a commit could call a step green on GitHub. No ledger is read there now. A test no longer gets `GITHUB_ENV`, `GITHUB_PATH`, `GITHUB_OUTPUT` and `GITHUB_STATE`.
+- `drift/`: the time of `gate` is the wait, with the machine minutes beside it.
+- `guard/selftest.py` and `.github/workflows/gate-selftest.yml`: the real `gate.yml` in a made-up repo, on GitHub.
+
 ## 2026-12-23 — The drift page names a repo behind the template only when an update would bring it something (no version)
 - `drift/drift.py`: the template check compares `copier.yml`, `template/files/` and `template/tasks.py`. Before, a change of `template/adopt.py`, its README or its tests marked every repo, and none of them ever reaches a repo.
 - `template/tasks.py`: the changelog line of an update stands last under `[Unreleased]`. Before, it came first with a heading of its own, and the repo's own lines stood under that heading. An update that brings only a new commit number writes no line.

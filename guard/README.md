@@ -4,7 +4,7 @@ The same rules in every repo, in three layers. GitHub is the only layer that an 
 
 | Layer | What it does |
 |---|---|
-| GitHub | `gate.yml`, job `gate`: `verify.sh` on each pull request. `guard.yml`, job `guard`: a change to `.github/`, `.claude/`, `.agent/`, `scripts/guard/` or the gitleaks files needs the label `guard-change`; a new commit or an edit of the pull request removes it. `ruleset.sh`: both are required on `main`; no force push, no deletion |
+| GitHub | `gate.yml`, job `gate`: `verify.sh` on each pull request; long tests go over more machines first (below). `guard.yml`, job `guard`: a change to `.github/`, `.claude/`, `.agent/`, `scripts/guard/` or the gitleaks files needs the label `guard-change`; a new commit or an edit of the pull request removes it. `ruleset.sh`: both are required on `main`; no force push, no deletion |
 | Repo | `scripts/guard/verify.sh`: docs, guard files, board, secrets (gitleaks), changed workflows (actionlint, zizmor), tests. `docs-check.sh`: source changed, so the changelog must change too, and the hand-off file when the repo has no `backlog/` |
 | Session | Start: "you are here" in 12 lines at most, then `docs/NEXT.md` for the agent. Stop: `verify.sh`, 3 tries, then it lets go and says so. Before a compaction: branch, commits, open files and item are kept. Deny rules: force push, edits to the rules, reads of `.env` and key files |
 
@@ -47,10 +47,30 @@ The last line of `verify.sh` names it: `verify: OK, not run here: gitleaks, zizm
 - Packages: a new session has a clone and no packages. The session start says `packages missing: run ...`. When the tests then fail and their output names a missing package or program, `verify.sh` says the same and lets go, because the failure proves nothing. Each other failure is a failure.
 - zizmor asks GitHub only in Actions. In a session it runs with `--offline`: the token of a session gets a 401.
 
+## The tests on more than one machine
+`gate.yml` has three jobs. The required check is `gate`, as before.
+| Job | What it does |
+|---|---|
+| `gate plan` | Asks `gate.py split` which steps this change needs, and if they are long enough for more than one machine (`gate/README.md`, with the settings of a repo) |
+| `gate part <n>` | One machine for each share of the steps, 10 at most, at the same time. Each installs the packages and makes its own build. Not there when one machine is enough |
+| `gate` | Docs, guard files, board, secrets, workflows, as before. Then the tests, when one machine is enough; else the verdict |
+
+The verdict is green only when all of this is true (`split_verdict` in `guard.py`):
+- GitHub says `success` for the plan and for the machines together. Failed, cancelled, skipped, timed out: red.
+- The job makes the plan again from the same commit, and it is the same text as the one that started the machines.
+- Each step of the plan is on one machine, and each unit test file is in one shard.
+- Each machine wrote (a job output, no artifact) that it tested this commit and that each of its steps passed. This can only make the check red: GitHub's own word is asked too.
+`gate` has `if: always()`: GitHub counts a skipped required check as passed. Its last step is red when the verify step did not end green, for any reason.
+- Each machine makes the plan again after the install, too: a package script that writes a file which starts one more step makes it red.
+- GitHub makes the job `gate` only when the machines are done. "Re-run all jobs" on a commit that was green shows the old green until then, so that commit can be merged on its first result. A new push starts with no green.
+- "Re-run failed jobs" works: the machines that passed keep their result.
+- A test on any machine gets no token and none of the files that speak to the runner. On GitHub no ledger is read.
+- `.github/workflows/gate-selftest.yml` of the toolkit is this file, run in a made-up repo at each change of `guard/` or `gate/`. After a change of `gate.yml`: `python3 guard/selftest.py write`.
+
 ## Times
 - `verify.sh` has 60 seconds on a machine. Tests that need more are stopped, with a note; CI runs them in full.
-- `gate` writes a notice `gate-seconds`: `gh api repos/<repo>/check-runs/<id>/annotations`.
-- Over 10 minutes the job passes with a warning `gate-time` that names the slowest step and the `board.py add` command. Over 20 minutes it fails. CI cannot push to `main`, so the next session writes the prune item: it sees the warning on its pull request, and `drift/` lists it at each "what is next".
+- `gate` writes a notice `gate-seconds`: `gh api repos/<repo>/check-runs/<id>/annotations`. `seconds` is what a person waits, from the start of the plan to the end of `gate`, with the wait for machines between them; `machine_seconds` is all machines together. In a second attempt it is the longest machine and the job `gate`.
+- Over 10 minutes of wait the job passes with a warning `gate-time` that names the slowest step and the `board.py add` command. Over 20 minutes of work it fails (plan, longest machine and `gate`; the wait for a free machine is not in it, as before). CI cannot push to `main`, so the next session writes the prune item: it sees the warning on its pull request, and `drift/` lists it at each "what is next".
 - `gate` and `design/design-baselines.yml` run on `ubuntu-26.04`. Move both together.
 
 ## What the check `guard` proves, and what it does not

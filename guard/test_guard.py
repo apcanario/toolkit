@@ -646,6 +646,9 @@ class Split(Repo):
         code, text = self.sh("run.sh", *args, "--base", "HEAD^1", env=env)
         return code, text, dict(l.split("=", 1) for l in out.read_text().splitlines())
 
+    def after_plan(self):
+        pass
+
     def plan(self, **env):
         got = subprocess.run(["sh", "scripts/guard/run.sh", "split", "--base", "HEAD^1"], cwd=self.repo, capture_output=True, text=True,
                              env={**os.environ, "GATE_PRIVATE": "false", **env})
@@ -656,10 +659,12 @@ class Split(Repo):
         code, out, _ = self.plan()
         self.cells = json.loads(out["cells"]) if code == 0 else []
         said, result = {f"c{i}": "" for i in range(1, 11)}, "success" if self.cells else "skipped"
+        self.after_plan()                                              # what the install step of a machine writes
         for cell in self.cells:
             bad, _, wrote = self.job("cell", CELL=json.dumps(cell), START=str(int(time.time()) - 30))
             said.update({} if cell["n"] in lose else wrote)
             result = "failure" if bad else result
+        self.git("clean", "-fdq")                                      # the job `gate` has a checkout of its own
         env = {"GATE_PLAN": "success" if code == 0 else "failure", "GATE_SPLIT": out.get("split", ""), "GATE_CELLS": out.get("cells", ""),
                "GATE_PART": result, "GATE_SAID": json.dumps(said)}
         self.env = {**env, **{k: v(env[k]) if callable(v) else v for k, v in over.items()}}
@@ -717,6 +722,7 @@ class Split(Repo):
     def test_a_step_that_fails(self):
         self.change("play\n")
         self.red("failed: play (fail). The output is in the job `gate part")
+        self.assertEqual(self.env["GATE_PART"], "failure")             # the machine itself is red too, not only its receipt
 
     def test_a_step_that_fails_when_github_says_success(self):
         self.change("play\n")
@@ -779,7 +785,28 @@ class Split(Repo):
         self.change(UNITS.replace("files[n - 1::of]", "files[2 * n - 2:2 * n] if sys.argv[1] == 'run' else ['noise']"), "units.py")
         self.red("failed: unit-")
 
+    def test_an_install_that_writes_a_file_that_starts_a_step(self):
+        text = SPLIT.replace("[split.seconds]", '[smoke.map]\n"src/app.txt" = ["pages", "play"]\n"public/**" = ["low"]\n[split.seconds]')
+        self.put(".agent/gate.toml", text.replace('"src/**", ', "").replace("[unit]", 'source = ["src/**"]\n[unit]'))
+        self.commit("only two parts for the app")
+        self.change()
+        self.assertEqual(self.flow()[0], 0)
+        self.assertNotIn("low", str(self.cells))
+        self.after_plan = lambda: self.put("public/new.js", "written by npm ci\n")
+        self.red("plans other steps after the install")
+
+    def test_a_test_that_unit_map_names_and_no_shard_has(self):
+        self.put("src/odd.py", "x\n")
+        text = SPLIT.replace('"src/**", ', "").replace("[smoke]\n", '[unit.map]\n"src/app.txt" = ["src/odd.py"]\n[smoke]\ndefault = ["pages", "play"]\n'
+                                                      'default_for = ["src/**"]\n').replace("[unit]\n", f'[unit]\nrelated = "{PY} units.py related"\n')
+        self.put(".agent/gate.toml", text)
+        self.commit("map")
+        self.change()
+        self.red("failed: unit-")
+
     def test_a_ledger_in_the_commit_calls_nothing_green(self):
+        self.put(".agent/gate.toml", SPLIT.replace('"docs/**"]', '"docs/**", ".gate/**"]'))    # else the ledger itself is a change
+        self.commit("the ledger is in no fingerprint")
         self.change("play\n")
         # a ledger that is right in every way but one: the step never passed
         self.sh("run.sh", "verify", "--ci", "--base", "HEAD^1", env={"PATH": f"{self.bin}{os.pathsep}{os.environ['PATH']}"})
@@ -827,11 +854,18 @@ class Split(Repo):
         env = {"GATE_SPLIT": "true", "GATE_SAID": said, "PLAN_START": "9600", "PLAN_TOOK": "20", "PLAN_ATTEMPT": "1",
                "GITHUB_RUN_ATTEMPT": "1", "OWN": "9960"}
         with mock.patch.dict(os.environ, env):
-            self.assertEqual(guard.waited(now), (400, 20 + 500 + 40, 4))
+            self.assertEqual(guard.waited(now), (400, 360, 20 + 500 + 40, 4))
         with mock.patch.dict(os.environ, {**env, "GITHUB_RUN_ATTEMPT": "2"}):          # an hour later: not the clock of the plan
             self.assertEqual(guard.waited(now)[0], 340)
         with mock.patch.dict(os.environ, {**env, "PLAN_START": "", "PLAN_TOOK": "", "GATE_SPLIT": "", "GATE_SAID": "null"}):
-            self.assertEqual(guard.waited(now), (40, 40, 2))
+            self.assertEqual(guard.waited(now), (40, 40, 40, 2))
+
+    def test_a_queue_at_github_is_a_warning_and_long_work_is_a_failure(self):
+        for work, code, words in ((300, 0, "warning title=gate-time::gate took 21 min (limit 10). Slowest step: waiting for a free machine (1000 s)"),
+                                  (1250, 1, "error title=gate-time::gate took 20 min (limit 20)")):
+            with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.chdir(self.repo):
+                self.assertEqual(guard.over_time(1300, work), code)
+            self.assertIn(words, out.getvalue())
 
     def test_the_slowest_step_of_another_machine_is_named(self):
         self.change()

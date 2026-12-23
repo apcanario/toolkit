@@ -401,13 +401,14 @@ def cell_job(base):
     """One machine of the job `part`: run its steps, and write a receipt as the output c<n>. Exit 1 when a step fails."""
     cell = json.loads(os.environ["CELL"])
     number, steps = int(cell["n"]), cell["steps"]
+    seen = split_plan(base)["plan"]                   # after the packages came: did their scripts change a file that starts a step?
     with tempfile.TemporaryDirectory() as tmp:
         report = os.path.join(tmp, "report.json")
         code = subprocess.run([sys.executable, ".agent/gate.py", "run", "--base", base, "--fresh", "--report", report,
                                *(a for name in steps for a in ("--only", name))], env=clean_env()).returncode
         got = json.loads(read(report) or "{}")
     began = os.environ.get("START", "")
-    said = {"head": git("rev-parse", "HEAD"), "steps": got.get("steps", []), "shards": got.get("shards"),
+    said = {"head": git("rev-parse", "HEAD"), "plan": seen, "steps": got.get("steps", []), "shards": got.get("shards"),
             "seconds": int(time.time()) - int(began) if began.isdigit() else 0}
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
         fh.write(f"c{number}={one_line(said)}\n")
@@ -491,6 +492,9 @@ def split_verdict(base):
             bad.append(f"machine {c['n']} had to run {', '.join(c['steps'])} and ran {', '.join(str(n) for n, _ in steps) or 'nothing'}")
         if got.get("head") != head:
             bad.append(f"machine {c['n']} tested another commit")
+        if got.get("plan") != want["plan"]:
+            bad.append(f"machine {c['n']} plans other steps after the install: it wrote files that start a step. Put them in "
+                       ".gitignore, or set split.on = false in .agent/gate.toml")
         units += [n for n in c["steps"] if re.fullmatch(r"unit-\d+-of-\d+", n) and n not in want["plan"]["parts"]]
         shards += got.get("shards") or []
     if env["GATE_PART"] != "success":
@@ -527,7 +531,7 @@ def timings(seconds):
 
 
 def waited(now):
-    """(seconds that a person waits, seconds of all machines together, machines), from the clocks of the jobs.
+    """(seconds that a person waits, those without the wait for a free machine, seconds of all machines, machines).
 
     A second attempt keeps the plan of the first one, from an hour ago: then the wait is the longest machine and this job."""
     def number(key):
@@ -538,32 +542,37 @@ def waited(now):
     plan = number("PLAN_TOOK") or 0
     start = number("PLAN_START")
     fresh = start and os.environ.get("PLAN_ATTEMPT") == os.environ.get("GITHUB_RUN_ATTEMPT")
-    total = now - start if fresh else max(parts, default=0) + own
-    return total, plan + sum(parts) + own, len(parts) + 2
+    work = (plan if fresh else 0) + max(parts, default=0) + own
+    total = max(work, now - start) if fresh else work
+    return total, work, plan + sum(parts) + own, len(parts) + 2
 
 
 def time_job():
     """The job `gate`, at its end: the line that a person and drift/ read, then the limits."""
-    total, machine, count = waited(int(time.time()))
+    total, work, machine, count = waited(int(time.time()))
     line = f"seconds={total} code={os.environ.get('CODE') or 'unknown'} machine_seconds={machine} machines={count}"
     print(f"::notice title=gate-seconds::{line}")
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
             fh.write(f"gate: {line}\n")
-    return over_time(total)
+    return over_time(total, work)
 
 
-def over_time(total):
-    """Exit 0 with a warning over SLOW, exit 1 over TOO_SLOW. The next session writes the prune item, not CI."""
+def over_time(total, work=None):
+    """Exit 0 with a warning when the wait is over SLOW, exit 1 when the work is over TOO_SLOW: a queue at GitHub, which
+    other repos make, is in the wait and does not fail a pull request. The next session writes the prune item, not CI."""
+    work = total if work is None else work
     if total <= SLOW:
         return 0
     data = json.loads(read(state_dir() / "seconds.json") or "{}")
     steps = dict(data.get("steps", {}))
-    steps["install"] = max(0, total - data.get("total", total))          # all that is no check: machines, packages, waiting
+    steps["install"] = max(0, work - data.get("total", work))            # all that is no check
+    steps["waiting for a free machine"] = total - work
     name = max(steps, key=steps.get)
     add = (f'python3 .agent/board.py add "Prune the gate: {name}" --size S --done-when "gate takes under '
            f'{SLOW // 60} minutes"') if has_board() else f"add a backlog row: prune the gate, step {name}"
-    level = "error" if total > TOO_SLOW else "warning"
+    level = "error" if work > TOO_SLOW else "warning"
+    total = work if level == "error" else total
     print(f"::{level} title=gate-time::gate took {total // 60} min (limit {(TOO_SLOW if level == 'error' else SLOW) // 60}). "
           f"Slowest step: {name} ({round(steps[name])} s). Next session: {add}")
     return 1 if level == "error" else 0

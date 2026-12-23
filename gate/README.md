@@ -34,4 +34,25 @@ Lean test gate: from the files changed since a base ref, run only what they can 
    `node --test` and pytest are refused when one of the two lists is not empty.
 8. Tests: `python3 -m unittest` in `gate/`.
 
+## More than one machine (only the check `gate` on GitHub)
+`gate.py split` shares the steps of a plan out; `gate.yml` starts a machine for each share. `gate.py run` on a person's machine never splits.
+```toml
+[split]
+on = true                 # not there: on for a public repo, off for a private one
+[split.seconds]           # last known seconds of a step on GitHub; a step that is not here counts as 60
+unit = 311
+export = 136
+[unit]                    # only when the unit tests are long, and unit.full is the test runner itself
+shards = 3
+shard = "--shard={n}/{of}"                 # goes at the end of unit.full
+list = "npx vitest list --filesOnly"       # prints each test file on its own line; with `shard` those of one shard
+```
+- **The rule** is one number, `SAVES` in `gate.py`: split when it takes more than 120 seconds off the tests (all steps one after the other, less the longest machine). A split costs about 60 seconds.
+- At most 10 machines for the steps, so 12 for a pull request with the plan and the verdict. The longest step first, each to the machine with the least to do, on the fewest machines that end as early as 10 would.
+- With shards the unit step is `unit.full`, also where one machine would run `unit.related`: it holds the related tests, and only of the whole suite can the gate prove that each file ran in one shard. The proof is made in each run, from `unit.list`.
+- So with shards `unit.related` and `unit.full` must be the same runner, and each test that `unit.map` names must be in the list; else the config or the shard is red.
+- A step must not need a file that an earlier step wrote: it can be on another machine. The build is made on each. Else `split.on = false`.
+- A part with a space in its name, or called `unit` or `typecheck`: no split.
+- The job `gate` prints the new numbers (`measured, for [split.seconds]`). Old numbers make the shares uneven, never a step less.
+
 Measured on rstr in step B1 (2026-12-21): see `adopt/rstr-measure.md`.
