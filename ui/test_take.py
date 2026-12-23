@@ -23,7 +23,7 @@ class Take(unittest.TestCase):
         self.clone, self.into = Path(tmp.name) / "toolkit", Path(tmp.name) / "app" / "lib"
         (self.clone / "ui" / "lib" / "instruments").mkdir(parents=True)
         self.git("init", "-q")
-        self.commit = self.save({n: (LIB / n).read_bytes() for n in ("core.js", "choice.js", "sheet.js", "slider.js", "tabs.js", "lib.css", "instruments/handpan.js", "instruments/handpan.css", "instruments/instruments.css")})
+        self.commit = self.save({n: (LIB / n).read_bytes() for n in ("core.js", "choice.js", "sheet.js", "slider.js", "tabs.js", "lib.css", "instruments/handpan.js", "instruments/handpan.css", "instruments/frames.js", "instruments/instruments.css")})
 
     def git(self, *args):
         return subprocess.run(["git", "-C", str(self.clone), "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false", *args], check=True, capture_output=True, text=True).stdout.strip()
@@ -89,7 +89,7 @@ class Take(unittest.TestCase):
 
     def test_an_instrument_comes_in_its_folder_with_its_style_and_what_it_imports_is_there(self):
         self.take("tabs", "handpan")
-        names = ["core.js", "tabs.js", "lib.css", "instruments/handpan.js", "instruments/handpan.css", "instruments/instruments.css"]
+        names = ["core.js", "tabs.js", "lib.css", "instruments/handpan.js", "instruments/handpan.css", "instruments/frames.js", "instruments/instruments.css"]
         self.assertEqual(list(json.loads((self.into / "lock.json").read_text("utf-8"))["files"]), names)
         for n in names:
             self.assertEqual((self.into / n).read_bytes(), (LIB / n).read_bytes())
@@ -97,6 +97,15 @@ class Take(unittest.TestCase):
             self.assertTrue((self.into / "instruments" / asked).is_file(), asked)
         self.assertEqual(take.check(self.into), [])
         self.assertEqual(list(self.take()["files"]), names, "again, from the lock")
+
+    def test_an_instrument_that_was_taken_before_its_loop_had_a_file_gets_that_file(self):
+        new = (self.clone / "ui/lib/instruments/frames.js").read_bytes()
+        (self.clone / "ui/lib/instruments/frames.js").unlink()
+        self.save({})
+        self.assertNotIn("instruments/frames.js", self.take("handpan")["files"])
+        self.save({"instruments/frames.js": new})
+        self.assertIn("instruments/frames.js", self.take()["files"])
+        self.assertEqual(take.check(self.into), [])
 
     def test_the_check_sees_an_edit_and_a_strange_file_in_the_folder_of_the_instruments(self):
         self.take("handpan")
@@ -113,7 +122,7 @@ class Take(unittest.TestCase):
         for part in LIB.glob("*.js"):
             self.assertLessEqual(set(re.findall(r"from '(.+?)'", part.read_text("utf-8"))), {"./core.js"}, part.name)
         for part in LIB.glob("instruments/*.js"):
-            self.assertLessEqual(set(re.findall(r"^import .* from '(.+?)'", part.read_text("utf-8"), re.M)), {"../core.js"}, part.name)
+            self.assertLessEqual(set(re.findall(r"^import .* from '(.+?)'", part.read_text("utf-8"), re.M)), {"../core.js", "./frames.js"}, part.name)  # the loop is no part: it comes with each instrument
 
 
 if __name__ == "__main__":

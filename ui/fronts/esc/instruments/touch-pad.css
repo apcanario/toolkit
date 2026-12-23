@@ -1,0 +1,15 @@
+/* esc, the touch pad: a basin of sunk glass in the lagoon, and the pearl that each slider of the app has. The quiet lines are those of the scene Tide. A finger has a thin ring of light round it, as the pearl
+   glows while a hand holds it. Nothing moves by itself.
+   From github.com/apcanario/esc at 167b026: front/parts.css:7 (.sink), :15-28 (the trough, the thumb, held), :109 (the small words of the sheet), engine/scenes/tide.js:38 (the lines). */
+.pool-of { --base: linear-gradient(170deg, var(--b1), color-mix(in srgb, var(--b1), var(--b2)) 55%, var(--b2)); border-radius: var(--card-radius); overflow: hidden; color: var(--fg); font: 400 var(--text-m)/1.4 var(--font); }
+.basin { border-radius: var(--radius); background: var(--surface-sunk); box-shadow: var(--shadow-sunk), inset 0 0 0 1px var(--line-sunk); }
+.lines-of { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--fg); stroke-width: 1; opacity: .2; }
+.pearl { position: absolute; left: clamp(19px, var(--x) * 100%, 100% - 19px); bottom: clamp(19px, var(--y) * 100%, 100% - 19px); width: var(--slider-thumb-size); height: var(--slider-thumb-size); translate: -50% 50%; border-radius: 50%; border: var(--slider-thumb-border); background: var(--slider-thumb); box-shadow: var(--slider-thumb-shadow); }
+.halo { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 64px; height: 64px; translate: -50% 50%; border-radius: 50%; border: 1.5px solid var(--ring); background: radial-gradient(circle closest-side, transparent 60%, color-mix(in srgb, var(--ring) 34%, transparent)); opacity: 0; transition: opacity var(--time-release) ease; }
+.halo[data-down] { opacity: 1; transition-duration: 0s; }
+.said-of { padding: 1px 9px 3px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--b1) 84%, transparent); font: italic var(--display-weight) 19px/1.1 var(--font-display); }
+.numbers.said-of { font-style: normal; font-size: 25px; line-height: 1; } .numbers > output + output { margin-left: .5em; }
+[data-focus] .basin { outline: 2px solid var(--focus); outline-offset: 3px; }
+[data-focus="x"] [data-el="x-label"], [data-focus="y"] [data-el="y-label"] { background: var(--lit); color: var(--on-lit); }
+.pool-of[aria-disabled="true"] .basin { opacity: var(--disabled-opacity); }
+@media (prefers-reduced-motion: reduce) { .halo { transition: none; } }

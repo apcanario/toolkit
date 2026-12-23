@@ -95,7 +95,7 @@ test('every control shows the focus, and the controls of the page show a hover',
     }
   }
   await page.goto(`${FILE}?theme=esc`);
-  const range = page.getByRole('slider'), rest = await range.screenshot();
+  const range = page.locator('#grid').getByRole('slider'), rest = await range.screenshot();
   await range.focus();
   await page.keyboard.press('End');
   await range.evaluate((e: HTMLInputElement) => { e.value = '70'; e.dispatchEvent(new Event('input', { bubbles: true })); });
@@ -115,7 +115,7 @@ test('axe finds no fault in any look and mode, with the sheet, the toast and an 
     await page.goto(`${FILE}?theme=${look}&mode=${mode}`);
     // the instrument gets its look when a person comes near: axe reads it when it is dressed and at rest, not in the middle of that
     await page.locator('#instruments').evaluate(e => e.scrollIntoView());
-    await expect.poll(() => page.locator('#played').evaluate(e => [!!e.shadowRoot!.querySelector('[data-part]')!.className, e.shadowRoot!.getAnimations().length].join()), { message: `${look} ${mode}: the instrument is dressed and at rest` }).toBe('true,0');
+    await expect.poll(() => page.locator('#played [data-cell]').evaluateAll(all => [all.every(c => !!c.querySelector('[data-part]')!.className), all.flatMap(c => (c.getRootNode() as ShadowRoot).getAnimations()).length].join()), { message: `${look} ${mode}: the instrument is dressed and at rest` }).toBe('true,0');
     await page.evaluate(() => scrollTo(0, 0));
     if (open) {
       await page.getByRole('textbox', { name: 'Day' }).fill('99');

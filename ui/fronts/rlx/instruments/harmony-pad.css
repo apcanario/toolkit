@@ -1,0 +1,18 @@
+/* rlx, the harmony pad: the wall of bricks. A note that fits the chord is a long brick in one of the inks of the wall, with its rim, its light line and its dark one; a note between is a row of dots, the place of a brick that is gone.
+   Under a finger the brick is pressed: its light goes to the foot, and the ring of dots is round the finger.
+   From the parts of this look: ../components.css, "A body" (.body: the paddle and the bricks; pressed; off is a brick that is gone), ../markup/slider.html (the four rows of the wall). */
+.shore-of { background: linear-gradient(var(--sky-top) 25%, color-mix(in srgb, var(--sky-top) 50%, var(--sky-bottom)) 25% 60%, var(--sky-bottom) 60%); --spark: var(--keel); } :host([data-mode="dark"]) .shore-of { --spark: var(--white); }
+.call-of { display: flex; align-items: center; justify-content: space-between; white-space: nowrap; line-height: 1; } .call-is { font-size: 45px; } .call-next { font-size: var(--t15); } .call-next::before { content: "then "; }
+.wall-of { background: none; }
+.brick-of { --f: var(--brick-1); display: flex; align-items: center; padding: 0 15px; font: 400 var(--t1)/1 var(--font); color: var(--ink); white-space: nowrap; }
+.brick-of:nth-child(2 of [data-wide]) { --f: var(--brick-3); } .brick-of:nth-child(3 of [data-wide]) { --f: var(--brick-6); } .brick-of:nth-child(4 of [data-wide]) { --f: var(--brick-8); }
+.brick-of[data-wide] { font-size: var(--t15); color: var(--on-body); }
+.brick-of[data-wide]::before { --edge: color-mix(in srgb, var(--f) var(--rim), var(--edge-target)); --hi: color-mix(in srgb, var(--f) var(--lit), var(--white)); --lo: color-mix(in srgb, var(--f) var(--dark-line), var(--shade-target)); content: ""; position: absolute; inset: 4px 3px; background: linear-gradient(var(--hi), var(--hi)) 50% 3px / calc(100% - 12px) 3px no-repeat, linear-gradient(var(--lo), var(--lo)) 0 100% / 100% 3px no-repeat, var(--f); box-shadow: 0 -3px var(--edge), 0 3px var(--edge), -3px 0 var(--edge), 3px 0 var(--edge); }
+.brick-of:not([data-wide])::before { content: ""; position: absolute; left: 45px; right: 6px; top: calc(50% - 1.5px); height: 3px; background: repeating-linear-gradient(90deg, var(--ink) 0 3px, transparent 3px 9px); opacity: .5; }
+.brick-of[data-wide][data-hit]::before { background: linear-gradient(var(--lo), var(--lo)) 0 0 / 100% 6px no-repeat, linear-gradient(var(--foam), var(--foam)) 50% calc(100% - 3px) / calc(100% - 12px) 3px no-repeat, var(--f); --edge: var(--spark); }
+.brick-of:not([data-wide])[data-hit]::before { background: var(--ink); opacity: 1; }
+.dots-of { position: absolute; left: round(calc(var(--x) * 100% - 33px), 3px); bottom: round(calc(var(--y) * 100% - 33px), 3px); width: 66px; height: 66px; display: none; } .dots-of[data-down] { display: block; } .dots-of > svg { fill: var(--spark); }
+[data-focus] .wall-of { outline: 3px solid var(--ink); outline-offset: 3px; } .brick-of[data-chosen] > .nm { box-shadow: 0 3px 0 currentColor; }
+[data-focus] .wall-of::after { content: ""; position: absolute; background: var(--spark); }
+[data-focus="x"] .wall-of::after { left: round(calc(var(--x) * 100%), 3px); bottom: 0; width: 6px; height: 21px; margin-left: -3px; } [data-focus="y"] .wall-of::after { right: 0; bottom: round(calc(var(--y) * 100%), 3px); width: 21px; height: 6px; margin-bottom: -3px; }
+.shore-of[aria-disabled="true"] .wall-of { opacity: .45; }

@@ -1,0 +1,20 @@
+/* academy, the harmony pad: a figure of the site, the spans of a timeline. A note that fits the chord is a span, a plate with a tint and an edge of its tone; a note between is not written yet, a dashed line. Under a finger the span
+   has its full tone, and the contour lines stand round the finger.
+   From github.com/apcanario/learning at d9a5085. The spans and their guides: kit/viz.py:741 (timeline), design/theme.css:607 (.viz-span), :634 (.viz-band, the tint), :645 (.viz-grid). Dashed is what is not written: ../components.css,
+   "Pager". The lines: kit/viz.py:3432 (contours). Colours: ../design/tokens.css. */
+.sheet-of { font-family: var(--sans); }
+.key-of { display: flex; align-items: center; justify-content: space-between; white-space: nowrap; } .key-is { font: 600 34px/38px var(--sans); letter-spacing: -.02em; } .key-next { font: 400 13px/1 var(--mono); color: var(--muted); } .key-next::before { content: "next "; }
+.years { background: repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 1px), var(--line-2) calc(12.5% - 1px) 12.5%), var(--card); }
+.span-of { display: flex; align-items: center; padding: 0 12px; font: 400 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.span-of:nth-child(1 of [data-wide]) { --t: var(--red); } .span-of:nth-child(2 of [data-wide]) { --t: var(--gold); } .span-of:nth-child(3 of [data-wide]) { --t: var(--teal); } .span-of:nth-child(4 of [data-wide]) { --t: var(--blue); }
+.span-of[data-wide] { font: 600 17px/1 var(--sans); color: var(--fg); } .span-of[data-wide]::before { content: ""; position: absolute; inset: 2px 0; border: 1px solid var(--t); border-left-width: 6px; background: color-mix(in srgb, var(--t) var(--band), var(--card)); }
+.span-of:not([data-wide])::before { content: ""; position: absolute; left: 44px; right: 0; top: 50%; border-top: 1px dashed var(--dim); }
+.span-of:not([data-wide]) > .nm { background: var(--card); padding: 1px 3px; margin: 0 -3px; }
+.span-of[data-wide][data-hit] { color: var(--on-accent); } .span-of[data-wide][data-hit]::before { background: var(--t); }
+.span-of:not([data-wide])[data-hit] { color: var(--fg); } .span-of:not([data-wide])[data-hit]::before { border-top: 3px solid var(--fg); margin-top: -1.5px; }
+.grown { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 72px; height: 72px; translate: -50% 50%; display: none; } .grown[data-down] { display: block; }
+.grown > svg { width: 100%; height: 100%; overflow: visible; stroke: var(--fg); stroke-width: 1.3; } .grown path:last-child { stroke-width: 4; } .grown path:nth-child(2) { stroke-width: 2; } .grown > svg { filter: drop-shadow(1px 0 0 var(--card)) drop-shadow(-1px 0 0 var(--card)) drop-shadow(0 1px 0 var(--card)) drop-shadow(0 -1px 0 var(--card)); }
+[data-focus] .years { outline: 2px solid var(--fg); outline-offset: 3px; } .span-of[data-chosen]::before { border-color: var(--fg); } .span-of[data-chosen] > .nm { text-decoration: underline 2px; text-underline-offset: 4px; color: var(--fg); }
+[data-focus] .years::after { content: ""; position: absolute; background: var(--fg); outline: 2px solid var(--card); }
+[data-focus="x"] .years::after { left: calc(var(--x) * 100%); bottom: 0; width: 3px; height: 20px; margin-left: -1.5px; } [data-focus="y"] .years::after { right: 0; bottom: calc(var(--y) * 100%); width: 20px; height: 3px; margin-bottom: -1.5px; }
+.sheet-of[aria-disabled="true"] .years { opacity: .5; }

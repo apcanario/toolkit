@@ -9,14 +9,15 @@
 //   import './instruments/touch-pad.js'; import { mount } from './core.js'; mount(document);
 //   part.addEventListener('partchange', e => { const { phase, x, y, finger, lane } = e.detail; … });   place(part, x, y): a value of the app itself
 import { all, define, give, idOf, isControlled, isOff, named, partOf, send, set, sync, write } from '../core.js';
+import { drawings, still } from './frames.js';
 
 const PART = 'touch-pad', AXES = ['x', 'y'], SPOKEN = 400; // ms that a change of a screen reader holds the pad
-const fingers = new Map(), codes = new Set(), lanes = new WeakMap(), worn = new WeakMap(); // pointerId, or KEYS -> finger; keys that are down; part -> its lanes as last seen; part -> its drawing
-const KEYS = 'keys', low = matchMedia('(prefers-reduced-motion: reduce)');
+const fingers = new Map(), codes = new Set(), lanes = new WeakMap(); // pointerId, or KEYS -> finger; keys that are down; part -> its lanes as last seen
+const KEYS = 'keys';
 let spoken = 0, turns = 0, tapped = false;
 
 /** The system asks for less motion, or the app does (data-still). */
-export const isStill = part => low.matches || part.hasAttribute('data-still');
+export const isStill = still;
 export const lanesOf = part => all(part, '[data-el="lane"]');
 /** The fingers that are on a part now: { slot, x, y, lane, by, since, turn }, x and y 0 to 1 from the left and from the foot. The one with the highest turn moved last: the values are its. */
 export const fingersOf = part => [...fingers.values()].filter(f => f.part === part).sort((a, b) => a.slot - b.slot);
@@ -63,25 +64,9 @@ const middleOf = (part, lane) => { if (lane.dataset.at !== undefined) return pla
 // ---- the drawing of a look: { move(part, finger, detail, still), frame(part, fingers, still, now) }, both optional ----
 // frame() is asked for one time when it is put on, at each new size and each change of the part, in each frame while a finger is down, and as long as it gives back
 // true: something still goes to its place. At rest nothing runs.
-function paint(part) {
-  const on = worn.get(part);
-  if (!on || on.raf || !on.look.frame) return;
-  on.raf = requestAnimationFrame(now => {
-    on.raf = 0;
-    if (!part.isConnected) return;
-    const down = fingersOf(part);
-    if (on.look.frame(part, down, isStill(part), now) || down.length) paint(part);
-  });
-}
+const { paint, wear: dress, lookOf } = drawings((part, on, now) => { const down = fingersOf(part); return on.look.frame(part, down, isStill(part), now) || down.length; });
 /** Put the drawing of a look on a part. Gives back off(). */
-export function wear(part, look) {
-  worn.get(part)?.off();
-  const size = new ResizeObserver(() => paint(part)), on = { look, raf: 0, off() { size.disconnect(); cancelAnimationFrame(on.raf); if (worn.get(part) === on) worn.delete(part); } };
-  worn.set(part, on);
-  size.observe(part);
-  paint(part);
-  return on.off;
-}
+export const wear = dress;
 
 // ---- what is shown ----
 /** The words and --x, --y of the values that the ranges have. */
@@ -131,7 +116,7 @@ function tell(finger, phase, by, to) {
   put(part, to);
   words(part, lane);
   show(part);
-  worn.get(part)?.look.move?.(part, finger, detail, isStill(part));
+  lookOf(part)?.move?.(part, finger, detail, isStill(part));
   return true;
 }
 function down(id, part, by, to) {
@@ -156,7 +141,7 @@ function up(id) {
   if (isControlled(part)) return;
   if (go && (home || left)) { put(part, to); words(part, lanesOf(part).length ? laneAt(part, to.y) : null); }
   show(part);
-  worn.get(part)?.look.move?.(part, finger, detail, isStill(part));
+  lookOf(part)?.move?.(part, finger, detail, isStill(part));
 }
 /** A value of the app itself: it is drawn, and no event is sent. While a hand is on the pad the hand has it. place(part): the app is done. */
 export function place(part, x, y) {
@@ -192,7 +177,12 @@ define(PART, {
     // one tab stop: the axis that had the focus last
     if (!ranges.some(r => r.getAttribute('tabindex') === '0') || ranges.every(r => r.getAttribute('tabindex') === '0')) ranges.forEach((r, i) => set(r, 'tabindex', i ? -1 : 0));
     const now = lanesOf(part), was = lanes.get(part), fresh = now.map(l => `${laneValue(l)} ${l.textContent} ${l.hasAttribute('data-wide')} ${l.dataset.at}`).join('|');
-    if (was?.fresh === fresh && was.list.every((l, i) => l === now[i])) { if (!fingersOf(part).length) words(part, now.length ? laneAt(part, placeOf(ranges[1])) : null); return; }
+    // where the lanes are is a question that costs a layout. It is asked only when the lanes, a range or its words are other ones: not when a look puts the same parts in new places
+    const said = () => ranges.map(r => [r.value, r.min, r.max, r.dataset.text, r.getAttribute('aria-valuetext')].join(' ')).join('|');
+    if (was?.fresh === fresh && was.list.every((l, i) => l === now[i])) {
+      if (was.said !== said() && !fingersOf(part).length) { words(part, now.length ? laneAt(part, placeOf(ranges[1])) : null); was.said = said(); }
+      return;
+    }
     lanes.set(part, { fresh, list: now });
     places(ranges[1], now);
     // the lanes are new. A finger that is held keeps its height, and is told the lane that it is in now

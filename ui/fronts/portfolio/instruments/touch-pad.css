@@ -1,0 +1,17 @@
+/* portfolio, the touch pad: a sheet of the map. The land is the one of the site and stays as it is; the value is the orange cross that marks a peak, and a small plate of orange on each edge says where it is. A finger has a contour of
+   its own, and the lines of the land inside it are orange.
+   From github.com/apcanario/portfolio at 5812129. The land and the cross: tools/topo.py:642 (home_terrain), :640 (_cross), design/theme.css:319-363. The edge with its ticks and the plate on it: the slider of this look, ../components.css.
+   The lines of the land: ../markup/slider.html. Colours: ../design/tokens.css. */
+.sheet-is { border-block-width: 0; }
+.map-of { background: var(--ground); box-shadow: inset 0 0 0 var(--band-rule) var(--ink); }
+.map-of > .land { inset: 0; } .map-of > .glow-of { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* the edges are on the ground, with a tick at each tenth */
+.map-of::before { content: ""; position: absolute; inset: var(--band-rule); background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1.5px), var(--ink) calc(10% - 1.5px) 10%) 0 100% / 100% 8px no-repeat, repeating-linear-gradient(0deg, transparent 0 calc(10% - 1.5px), var(--ink) calc(10% - 1.5px) 10%) 0 0 / 8px 100% no-repeat; }
+.edge-is { position: absolute; background: var(--orange); outline: var(--row-rule) solid var(--ink); } .edge-is.on-x { left: calc(clamp(8px, var(--x) * 100%, 100% - 8px) - 5px); bottom: 0; width: 10px; height: 14px; } .edge-is.on-y { bottom: calc(clamp(8px, var(--y) * 100%, 100% - 8px) - 5px); left: 0; height: 10px; width: 14px; }
+.peak-of { position: absolute; left: clamp(16px, var(--x) * 100%, 100% - 16px); bottom: clamp(16px, var(--y) * 100%, 100% - 16px); width: 34px; height: 34px; translate: -50% 50%; fill: none; } .peak-of .xo { stroke: var(--x-edge); stroke-width: 7; } .peak-of .x { stroke: var(--orange); stroke-width: 4; }
+.round-of { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 68px; height: 68px; translate: -50% 50%; border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%; border: 3px solid var(--orange); outline: var(--row-rule) solid var(--ink); display: none; } .round-of[data-down] { display: block; }
+.plate-is { padding: 3px 7px; background: var(--ground); border: var(--row-rule) solid var(--ink); color: var(--ink); font: 700 12px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.numbers.plate-is { font: 900 22px/1 var(--sans); font-stretch: 70%; letter-spacing: -.02em; padding: 4px 7px 3px; display: block; white-space: nowrap; } .numbers > output { display: inline; font: inherit; } .numbers > output + output::before { content: " / "; }
+[data-focus] .map-of { outline: 3px solid var(--ink); outline-offset: 3px; }
+[data-focus="x"] [data-el="x-label"], [data-focus="y"] [data-el="y-label"] { background: var(--ink); color: var(--ground); }
+.sheet-is[aria-disabled="true"] .map-of { opacity: .5; }

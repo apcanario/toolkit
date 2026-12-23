@@ -369,7 +369,7 @@ transform: translateY(104%); transition: transform var(--motion-sheet), display 
 .round .back { transform: rotate(135deg); translate: 2px 0; }
 .entry { align-self: stretch; flex: 1; display: flex; flex-direction: column; max-width: 360px; width: 100%; margin: 0 auto; }
 .entry .caption { margin: 0 0 6px 8px; }
-.entry .field { flex: 1; min-height: 60px; padding: 0 18px; border-radius: var(--card-radius); font: 400 clamp(56px, 46cqh, 104px)/1 var(--font-display); text-align: center; }
+.entry .field { will-change: transform; flex: 1; min-height: 60px; padding: 0 18px; border-radius: var(--card-radius); font: 400 clamp(56px, 46cqh, 104px)/1 var(--font-display); text-align: center; }
 .hint { flex: none; margin: 8px 0 0 8px; font-size: var(--text-m); line-height: 18px; }
 .hint:has(+ .wrong:not([hidden])) { display: none; }
 .wrong { font-weight: 500; color: var(--alert); }
@@ -1338,6 +1338,37 @@ function mount(root = document) {
 }
 return { define, all, within, named, set, give, partOf, idOf, isOff, isControlled, send, write, turn, redrawn, chosen, rove, pick, arrows, sync, mount };
 })();
+const $frames = (() => {
+// What the instruments have in common: less motion, and the one loop of frames in which the drawing of a look runs. It has no colour, no sound and no node.
+const low = matchMedia('(prefers-reduced-motion: reduce)');
+/** The system asks for less motion, or the app does (data-still). */
+const still = part => low.matches || part.hasAttribute('data-still');
+
+/** The drawings of one kind of instrument. draw(part, on, now) asks on.look for a frame, and gives back true when the next one is wanted too.
+    A frame is asked for one time when a drawing is put on, at each new size, and with each paint(part) of the instrument. At rest nothing runs. */
+function drawings(draw) {
+  const worn = new WeakMap(); // part -> { look, raf, off() }
+  function paint(part) {
+    const on = worn.get(part);
+    if (!on || on.raf || !on.look.frame) return;
+    on.raf = requestAnimationFrame(now => {
+      on.raf = 0;
+      if (part.isConnected && draw(part, on, now)) paint(part);
+    });
+  }
+  /** Put the drawing of a look on a part. Gives back off(). */
+  function wear(part, look) {
+    worn.get(part)?.off();
+    const size = new ResizeObserver(() => paint(part)), on = { look, raf: 0, off() { size.disconnect(); cancelAnimationFrame(on.raf); if (worn.get(part) === on) worn.delete(part); } };
+    worn.set(part, on);
+    size.observe(part);
+    paint(part);
+    return on.off;
+  }
+  return { paint, wear, lookOf: part => worn.get(part)?.look };
+}
+return { still, drawings };
+})();
 const $handpan = (() => {
 // Handpan: struck fields. Each field is a native button; a look draws them, or draws on a canvas under them. The part sends partchange with
 // { value, strength, at, by, item } in the task of the input, and the app makes the sound. The library has no sound, no colour and no note.
@@ -1346,15 +1377,15 @@ const $handpan = (() => {
 //   import './instruments/handpan.js'; import { mount } from './core.js'; mount(document);
 //   part.addEventListener('partchange', e => sound(e.detail.value, e.detail.strength));   play(part, value, strength): a note of the app itself
 const { all, define, give, isOff, partOf, rove, send, set } = $core;
+const { drawings, still } = $frames;
 
 const FIELDS = '[data-el="field"]', HAND = 0.8, SLIDE = 0.75, RING = 1.4;
 const fingers = new Map(), keys = new Map(); // what is down now: pointerId -> { part, last, over }, code -> field
-const notes = new WeakMap(), taps = new WeakMap(), worn = new WeakMap(); // field -> its last hit; field -> the time of its last touch; part -> its drawing
-const low = matchMedia('(prefers-reduced-motion: reduce)');
+const notes = new WeakMap(), taps = new WeakMap(); // field -> its last hit; field -> the time of its last touch
 
 const fieldsOf = part => all(part, FIELDS);
 /** The system asks for less motion, or the app does (data-still). */
-const isStill = part => low.matches || part.hasAttribute('data-still');
+const isStill = still;
 // how long a hit is seen, in seconds. It is of the look and the app's sound can be longer
 const ringOf = part => +part.dataset.ring || RING;
 const property = (el, name, value) => { if (el.style.getPropertyValue(name) !== String(value)) el.style.setProperty(name, value); };
@@ -1364,27 +1395,14 @@ const levelOf = (note, now, ring) => note ? note.strength * Math.max(0, 1 - Math
 // ---- the drawing of a look: { hit(field, note, still), frame(part, fields, still) }, both optional ----
 // frame() is asked for one time when it is put on, at each new size, at each change of the fields, and in each frame while a field sounds. At rest nothing runs.
 // It gives back false when it cannot draw yet: then it is asked again.
-function paint(part) {
-  const on = worn.get(part);
-  if (!on || on.raf || !on.look.frame) return;
-  on.raf = requestAnimationFrame(now => {
-    on.raf = 0;
-    if (!part.isConnected) return;
-    const ring = ringOf(part), fields = fieldsOf(part).map(el => ({ el, note: notes.get(el), level: levelOf(notes.get(el), now, ring), down: el.hasAttribute('data-down') }));
-    // false: the look has no colours or no picture yet, and asks for the next frame. After a second it is left
-    on.late = on.look.frame(part, fields, isStill(part), now) === false ? on.late + 1 : 0;
-    if (fields.some(f => f.level > 0) || on.late && on.late < 60) paint(part);
-  });
-}
+const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
+  const ring = ringOf(part), fields = fieldsOf(part).map(el => ({ el, note: notes.get(el), level: levelOf(notes.get(el), now, ring), down: el.hasAttribute('data-down') }));
+  // false: the look has no colours or no picture yet, and asks for the next frame. After a second it is left
+  on.late = on.look.frame(part, fields, isStill(part), now) === false ? (on.late ?? 0) + 1 : 0;
+  return fields.some(f => f.level > 0) || on.late && on.late < 60;
+});
 /** Put the drawing of a look on a part. Gives back off(). */
-function wear(part, look) {
-  worn.get(part)?.off();
-  const size = new ResizeObserver(() => paint(part)), on = { look, raf: 0, late: 0, off() { size.disconnect(); cancelAnimationFrame(on.raf); if (worn.get(part) === on) worn.delete(part); } };
-  worn.set(part, on);
-  size.observe(part);
-  paint(part);
-  return on.off;
-}
+const wear = dress;
 
 // ---- a hit ----
 function show(part, field, note) {
@@ -1394,7 +1412,7 @@ function show(part, field, note) {
   note.end = setTimeout(() => { field.removeAttribute('data-hit'); paint(part); }, ringOf(part) * 1000);
   set(field, 'data-hit', note.by === 'app' ? 'app' : 'hand');
   property(field, '--strength', note.strength);
-  worn.get(part)?.look.hit?.(field, note, isStill(part));
+  lookOf(part)?.hit?.(field, note, isStill(part));
   paint(part);
 }
 const valueOf = field => field.getAttribute('value') ?? field.textContent.trim();

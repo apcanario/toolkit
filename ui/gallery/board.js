@@ -31,11 +31,15 @@ const CUT = sheetOf(':host, *, *::before, *::after, *::backdrop { transition: no
 const still = grid.querySelector('[data-look]'), dressed = still.dataset.look;
 /** The instruments of the library: their CSS, and the bare markup of each. */
 export const instruments = played ?? { css: '', bare: {} };
-/** The place of a field is for each field but the one in the centre, so the markup of a look has it as often as the part has fields. What a look has of its own (a canvas) is no place. */
+/** The place of a field is for each field but the one in the centre, that of a lane for each lane and that of a finger for each finger, so the markup of a look has it as often as the part has them: also not at all.
+    What a look has of its own (a canvas) is no place. */
 function spread(html, bare) {
-  const own = template(html), live = template(bare).content, one = own.content.querySelector('[data-el="field"]:not([data-centre])');
-  const more = live.querySelectorAll('[data-el="field"]:not([data-centre])').length - 1;
-  for (let i = 0; i < more; i++) one.after(one.cloneNode(true));
+  const own = template(html), live = template(bare).content;
+  for (const at of ['field', 'lane', 'finger'].map(name => `[data-el="${name}"]:not([data-centre])`)) {
+    const one = own.content.querySelector(at), many = live.querySelectorAll(at).length;
+    for (let i = 1; one && i < many; i++) one.after(one.cloneNode(true));
+    if (!many) one?.remove();
+  }
   for (const el of own.content.querySelectorAll('[data-el]')) if (!live.querySelector(`[data-el="${el.dataset.el}"]`)) el.removeAttribute('data-el');
   return own;
 }
@@ -203,6 +207,8 @@ document.addEventListener('touchstart', () => {}, { passive: true });
 
 // Each face is ready before the first tap needs it, and so is each look. A browser pays one time for each new kind of paint (letters cut by a
 // gradient, a dashed line, a blur), and the first tap would wait for it: so the page draws a look one time on a copy that nobody sees or reaches.
+// Its light is under half a step of a screen (.001 of 255), and it lies over the page: under it, the browser gives each tile a layer of its own as long as the copy is there, and a
+// gradient is a step of colour another. With .01 and under the page all tiles changed a second after the load.
 const drawn = () => new Promise(done => requestAnimationFrame(() => setTimeout(done))), warmed = new Set([dressed]);
 async function warm(list) {
   list = list.filter(name => !warmed.has(name) && name !== now.theme);
@@ -211,7 +217,7 @@ async function warm(list) {
   const away = document.createElement('div'), root = away.attachShadow({ mode: 'closed' });
   away.inert = true;
   away.ariaHidden = 'true';
-  away.style.cssText = `position:fixed;inset:0 auto auto 0;z-index:-1;width:${host.clientWidth}px;height:100%;overflow:hidden;opacity:.01;pointer-events:none`;
+  away.style.cssText = `position:fixed;inset:0 auto auto 0;z-index:9;width:${host.clientWidth}px;height:100%;overflow:hidden;opacity:.001;pointer-events:none`;
   root.append(grid.querySelector('[data-grid]').cloneNode(true));
   const copies = cellsOf(root);
   document.body.append(away);

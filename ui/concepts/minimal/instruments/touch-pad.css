@@ -1,0 +1,13 @@
+/* minimal, the touch pad: two bars and a square. The bars grow from the corner along the two edges, one unit thick, and the square stands where they say. Both numbers are large, for they count; the names are small. The hand is the one
+   colour: a square of one unit round the finger.
+   From the parts of this look: ../components.css, "Slider" (the bar and its line), "The square" (.mark), the unit --bar and the two sizes. */
+.page-of { background: var(--paper); }
+.field-of { background: linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 1px no-repeat, linear-gradient(var(--ink), var(--ink)) 0 0 / 1px 100% no-repeat, var(--paper); }
+.rule-of { position: absolute; left: 0; bottom: 0; background: var(--ink); } .rule-of.on-x { width: calc(var(--x) * 100%); height: var(--bar); } .rule-of.on-y { height: calc(var(--y) * 100%); width: var(--bar); }
+.square-of { position: absolute; left: clamp(15px, var(--x) * 100%, 100% - 9px); bottom: clamp(15px, var(--y) * 100%, 100% - 9px); width: 18px; height: 18px; translate: -50% 50%; background: var(--ink); }
+.hand-of { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 66px; height: 66px; translate: -50% 50%; border: var(--bar) solid var(--hand); display: none; } .hand-of[data-down] { display: block; }
+.word-of { padding: 1px 5px 1px 3px; background: var(--paper); font-size: 16px; line-height: 1.22; }
+.numbers.word-of { font-size: 46px; line-height: .84; letter-spacing: -.05em; padding: 0 0 0 6px; } .numbers > output + output { margin-left: .28em; }
+[data-focus] .field-of { outline: 3px solid var(--ink); outline-offset: 3px; }
+[data-focus="x"] [data-el="x-label"], [data-focus="y"] [data-el="y-label"] { background: var(--ink); color: var(--paper); }
+.page-of[aria-disabled="true"] .field-of { opacity: .4; }

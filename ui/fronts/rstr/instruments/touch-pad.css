@@ -1,0 +1,13 @@
+/* rstr, the touch pad: a poster of one dot screen. The dots stand on their grid and never leave it; where the value is they are large, so a disc comes out of the screen, and a registration cross of the printer stands on it.
+   A finger is the same disc in the second ink, a little out of register, with one hairline round it.
+   From github.com/apcanario/rstr at 96f2673. The dot screen with a focus: src/engine/graphics/dots.ts:19-37. The cross: graphics/crosshairs.ts:33-73. The poster on its stage: src/app/App.tsx, src/app/app.css. The two palettes are in
+   design/: Cobalt, and Klein by night. */
+.bed { background: var(--plate); border-radius: var(--radius-plate); --sheet: var(--swiss-paper); --type: var(--swiss-ink); --disk: var(--swiss-blue); --second: var(--swiss-red); --on-disk: var(--swiss-paper); }
+:host([data-mode="dark"]) .bed { --sheet: var(--klein); --type: var(--klein-ink); --disk: var(--klein-ink); --second: var(--klein-acid); --on-disk: var(--klein); }
+.print-of { background: var(--sheet); border-radius: var(--radius-poster); box-shadow: var(--lift); }
+.inks { position: absolute; inset: 0; width: 100%; height: 100%; }
+.set-of { padding: 1px 6px; background: var(--sheet); color: var(--type); font: 800 21px/1.1 var(--swiss); letter-spacing: -.045em; }
+.numbers.set-of { font: 400 13px/1.4 var(--caption); letter-spacing: 0; } .numbers > output + output::before { content: " / "; }
+[data-focus] .print-of { outline: 2.5px solid var(--ink); outline-offset: 3px; }
+[data-focus="x"] [data-el="x-label"], [data-focus="y"] [data-el="y-label"] { background: var(--type); color: var(--sheet); }
+.bed[aria-disabled="true"] .print-of { opacity: .5; }

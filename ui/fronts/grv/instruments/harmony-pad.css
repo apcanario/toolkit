@@ -1,14 +1,14 @@
 /* grv, the harmony pad: as it is in the app. A window with the chord of now and the next one; under it the lanes, a wide one in teal glass for each note that fits the chord, a thin one for a note between.
-   The lane under the finger is teal, full, and a ring is where the finger is. Colour, the follow chips and Latch are other parts of the app's screen, not of the pad.
+   The lane under the finger is teal, full, and a ring is round the finger, large enough to be seen beside a thumb (22 px in the app). A thin lane has its name here, as in each look; in the app it has none. Colour, the follow chips and Latch are other parts of the app's screen, not of the pad.
    From github.com/apcanario/groovebox at 807c215: src/ui/harmony.tsx:53-185, src/style.css:2879-3016, :4470-4502, src/music/harmony.ts:39 (a wide lane is three thin ones). The strip has 32 px there, and here the 40 of the library. */
 .hstrip { display: flex; align-items: center; justify-content: space-between; gap: var(--space-10); padding: 0 var(--space-10); border-radius: var(--r); background: var(--win); color: var(--wtx); white-space: nowrap; overflow: hidden; }
 .hname { display: flex; align-items: baseline; gap: var(--space-6); } .hname small { font-size: var(--type-11-5); font-weight: 400; color: var(--wmut); } .hbold { font-size: var(--type-16); font-weight: 700; text-transform: none; }
 .hlanes { border-radius: var(--r); background: var(--win); }
-.hlane { display: flex; align-items: center; padding: 0 var(--space-10); border-top: var(--stroke-hair) solid var(--wline); color: transparent; font-size: var(--type-13); font-weight: 500; line-height: 1; text-transform: none; white-space: nowrap; }
+.hlane { display: flex; align-items: center; padding: 0 var(--space-10); border-top: var(--stroke-hair) solid var(--wline); color: var(--wmut); font-size: var(--type-13); font-weight: 500; line-height: 1; text-transform: none; white-space: nowrap; }
 .hlane[data-wide] { background: color-mix(in srgb, var(--teal) 22%, var(--win)); border-top-color: var(--win); color: var(--wtx); }
-.hlane[data-hit] { background: var(--teal); } .hlane[data-wide][data-hit] { color: var(--on); }
+.hlane:not([data-wide]) { font-size: var(--type-11-5); } .hlane[data-hit] { background: var(--teal); color: var(--on); }
 .hlane[data-chosen]:not([data-hit]) { box-shadow: inset 4px 0 0 var(--wtx); } .hlane[data-chosen] { color: var(--wtx); }
-.hdot { display: none; position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 22px; height: 22px; margin: 0 0 -11px -11px; border-radius: 50%; border: var(--stroke-line) solid var(--wtx); }
+.hdot { display: none; position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 58px; height: 58px; margin: 0 0 -29px -29px; border-radius: 50%; border: var(--stroke-line) solid var(--wtx); }
 .hdot[data-down] { display: block; }
 [data-focus] .hlanes { outline: 2.5px solid var(--ink); outline-offset: 1.5px; }
 /* the keys: the place where the finger comes down, and the axis that moves */
