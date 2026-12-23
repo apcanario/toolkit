@@ -4,7 +4,7 @@ live = "https://apcanario.github.io/esc/"
 source = "https://github.com/apcanario/esc"
 case = "esc"
 
-# Drawn for the gallery: the app does not have it. The page marks each cell.
+# Drawn for the gallery: the app does not have it. For us and the checks; the page does not show it.
 [new]
 modes = ["light"]
 parts = ["switch", "pager", "field", "row", "toast"]

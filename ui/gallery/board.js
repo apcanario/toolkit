@@ -75,7 +75,6 @@ export function dress(one, name) {
   for (const old of stamped) old.remove();
 }
 export const sheets = name => [...ALWAYS, fronts[name].sheet];
-export const markOf = (name, part, mode) => { const own = fronts[name].new; return own.parts.includes(part) ? 'new for the gallery' : own.modes.includes(mode) ? `${mode} is new` : ''; };
 export const invented = name => !!fronts[name].invented;
 /** The page does not scroll behind an open sheet of this root. */
 export const lock = root => { for (const sheet of root.querySelectorAll('dialog')) new MutationObserver(() => page.toggleAttribute('data-sheet-open', sheet.open)).observe(sheet, { attributeFilter: ['open'] }); };
@@ -104,7 +103,6 @@ function show(theme, mode = now.part ? now.mode : modeOf(theme)) {
   }
   host.dataset.mode = page.dataset.mode = mode;
   Object.assign(now, { theme, mode });
-  for (const { part } of cells) host.querySelector(`[slot="${part}"] span`).textContent = markOf(theme, part, mode);
   for (const item of items) item.setAttribute('aria-checked', item.value === theme);
   // the place of the plate, in the group that has the look
   for (const group of bar.children) { const at = [...group.querySelectorAll('.switch')].findIndex(item => item.value === theme); group.toggleAttribute('data-on', at >= 0); if (at >= 0) group.style.setProperty('--i', at); }

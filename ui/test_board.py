@@ -54,7 +54,7 @@ class Board(unittest.TestCase):
 
     def test_a_concept_has_no_app_and_says_so(self):
         for name, look in self.board.looks.items():
-            self.assertEqual(board_build.NO_APP in board_build.under(self.board, look), look.invented, name)
+            self.assertEqual(board_build.PUSHED in board_build.under(self.board, look), look.invented, name)
             if look.invented:
                 self.assertEqual(set(look.app) & {"live", "source", "case"}, set(), name)
                 self.assertEqual(look.app["new"], {"modes": [], "parts": []}, name)

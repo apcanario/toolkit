@@ -106,7 +106,7 @@ test('two named groups and one choice; what no app has is called a playground sy
   for (const [name, looks] of [['Apps', APPS], ['Playground systems', CONCEPTS]] as const) expect(await choice.getByRole('group', { name }).getByRole('radio').evaluateAll(all => all.map(e => (e as HTMLButtonElement).value)), name).toEqual(looks);
   await expect(choice.locator('[tabindex="0"]')).toHaveCount(1);
   await expect(page.locator('body > header p')).toHaveText(`${LOOKS.length} looks, ${PARTS.length} parts, 1 library`);
-  const line = page.getByText('A playground system: no app has it.', { exact: true });
+  const line = page.getByText('A playground system: the same library, pushed further.', { exact: true });
   for (const look of LOOKS) {
     await theme(page, look).click();
     await expect(page.locator('#under h2').first()).toContainText(look);
@@ -115,7 +115,7 @@ test('two named groups and one choice; what no app has is called a playground sy
   await expect(page.locator('#playground')).toHaveText('Playground systems');
   expect(await page.locator('#playground').innerText()).toBe('Playground');
   const said = await page.evaluate(() => [document.title, ...[...document.body.querySelectorAll('*:not(script, style)')].flatMap(e => [e.ariaLabel ?? '', (e as HTMLElement).title ?? '', ...[...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent!)])].join('\n'));
-  expect(said, 'the old word').not.toMatch(/invented/i);
+  expect(said, 'what a portfolio does not say of itself').not.toMatch(/invented|no app|new for the gallery|is new|none named/i);
   await compare(page, 'button');
   const marks = await page.locator('#compare-list > li').evaluateAll(all => all.map(e => e.querySelector('.cap span')!.textContent === 'playground'));
   expect(marks).toEqual(LOOKS.map(look => CONCEPTS.includes(look)));
@@ -320,7 +320,7 @@ test('the page shows no number that is not in records.json', async ({ page }) =>
   }
 });
 
-test('under the grid: five groups for each look, in its own faces, and no sideways scroll', async ({ page }) => {
+test('under the grid: the groups of each look, in its own faces, and no sideways scroll', async ({ page }) => {
   test.setTimeout(60_000);
   for (const width of [320, 390, 768, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
@@ -328,7 +328,11 @@ test('under the grid: five groups for each look, in its own faces, and no sidewa
     for (const look of LOOKS) {
       await theme(page, look).click();
       await expect(page.locator('#under h2').first()).toContainText(look);
-      await expect(page.locator('.found h3')).toHaveText(['Colour', 'Type', 'Space', 'Shape', 'Motion']);
+      // a group with nothing in it is not there: what is there comes from the tokens of the look
+      const { colour, type, space, shape, motion } = JSON.parse(readFileSync(new URL(`site/${look}/foundations.json`, OUT), 'utf8'));
+      const has = { Colour: colour, Type: [...type.faces, ...type.sizes], Space: space, Shape: [...shape.radii, ...shape.shadows], Motion: [...motion.times, ...motion.curves] };
+      await expect(page.locator('.found h3'), look).toHaveText(Object.entries(has).filter(([, list]) => list.length).map(([name]) => name));
+      expect(await page.locator('.found:not(:has(li))').count(), `${look}: a heading with nothing under it`).toBe(0);
       expect(await page.locator('.face').first().evaluate(e => getComputedStyle(e).fontFamily)).toContain(`${look}/`);
       expect(await page.evaluate(() => [document.documentElement.scrollWidth, ...[...document.querySelectorAll('.found li')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent)]), `${look} ${width}`).toEqual([width]);
     }

@@ -51,7 +51,7 @@ Two more forms of `design/gallery.json`:
 
 - **Switches.** Two named groups and one choice: the apps, then the playground systems, after that name (on a phone "Playground"). On a phone three rows hold all of it: nine apps and the mode, then the name and four looks. From 640 px each group is one row, from 1000 px all is one row. The digits 1 to 9 are the first nine.
 - **One part in all looks.** A tap on the name of a part, or `?part=button`: live copies, one mode for all. The name of a look opens the board in it. Escape and the way back close it.
-- **Playground systems.** In the view of one part each has the word "playground"; under the grid a line says that no app has it (`board_build.NO_APP`).
+- **Playground systems.** In the view of one part each has the word "playground"; under the grid stands `board_build.PUSHED`. What is drawn for the gallery is in `app.toml` (`new`), for us and the checks: the page does not say it.
 - **Under the grid.** The foundations of the look (`board_foundations.py`) and the records. `records.json` is written by the build from the file sizes and from `out/swap.json`, which the test "CPU 6x" writes. The page shows no other number about itself.
 - **No script.** The grid is dressed by the build (`board_still.py` does what `dress()` of `board.js` does; a test holds them equal).
 

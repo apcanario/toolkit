@@ -94,7 +94,7 @@ def drawn(data: dict) -> str:
     """The data in the plain dress of the switchboard (page.css, .found)."""
     esc = lambda v: escape(str(v), quote=True)
     line = lambda name, value: f'<span class="what">{esc(name)}</span><span class="value">{esc(value)}</span>'
-    listed = lambda cls, items: f'<ul class="{cls}">{"".join(f"<li>{i}</li>" for i in items)}</ul>' if items else ""
+    listed = lambda cls, items: f'<ul class="{cls}">{"".join(f"<li>{i}</li>" for i in items)}</ul>' if (items := list(items)) else ""
 
     def chip(c):
         both = [c[m] for m in ("light", "dark") if m in c]
@@ -113,7 +113,7 @@ def drawn(data: dict) -> str:
         + listed("tiles", ('<svg class="curve" viewBox="-6 -40 112 180" aria-hidden="true"><path d="M0 100C{:g} {:g} {:g} {:g} 100 0"/></svg>'.format(*(100 * p if i % 2 == 0 else 100 - 100 * p for i, p in enumerate(c["points"])))
                            + line(c["name"], ", ".join(f"{p:g}" for p in c["points"])) for c in motion["curves"])),
     }
-    return "".join(f'<section class="found {g}"><h3>{g.capitalize()}</h3>{groups[g] or "<p>None named</p>"}</section>' for g in GROUPS)
+    return "".join(f'<section class="found {g}"><h3>{g.capitalize()}</h3>{groups[g]}</section>' for g in GROUPS if groups[g])
 
 
 if __name__ == "__main__":

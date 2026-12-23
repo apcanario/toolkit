@@ -1,7 +1,7 @@
 // The switchboard: `python3 ui/gallery/board_build.py --one-file` first, then `cd ui && npx playwright test swap`.
 import { writeFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
-import { LOOKS, MODES, drawnNew } from './looks';
+import { LOOKS, MODES, PARTS, drawnNew } from './looks';
 import { CAP, LIMIT, NORMAL, fixedWork, judge } from './swap-judge';
 
 // eight looks in two modes: a test that opens each of them takes up to 30 s on a slow machine
@@ -251,13 +251,12 @@ test('the switches: one tab stop, arrow keys, then the mode, then the grid', asy
   await expect(page.getByRole('button', { name: 'Start' })).toBeFocused();
 });
 
-test('what an app does not have is marked in its cell', async ({ page }) => {
+test('what is drawn for the gallery is known to us (app.toml), and no word on the page says it', async ({ page }) => {
   expect(drawnNew('esc')).toEqual({ modes: ['light'], parts: ['switch', 'pager', 'field', 'row', 'toast'] });
+  const names = PARTS.map(p => p[0].toUpperCase() + p.slice(1));
   for (const look of LOOKS) for (const mode of MODES) {
     await page.goto(`${FILE}?theme=${look}&mode=${mode}`);
-    const marks = await page.locator('.cap').evaluateAll(all => all.map(e => [e.firstChild!.textContent, e.querySelector('span')!.textContent]));
-    expect(marks.length).toBe(12);
-    for (const [part, mark] of marks) expect(mark, `${look} ${mode} ${part}`).toBe(drawnNew(look).parts.includes(part!.toLowerCase()) ? 'new for the gallery' : drawnNew(look).modes.includes(mode) ? `${mode} is new` : '');
+    expect(await page.locator('.cap').evaluateAll(all => all.map(e => (e as HTMLElement).innerText.trim())), `${look} ${mode}`).toEqual(names);
   }
 });
 

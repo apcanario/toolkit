@@ -33,7 +33,7 @@ OUT = HERE / "out"
 MODES = ["light", "dark"]
 NEEDS = "needs JavaScript"
 PLAYGROUND = "Playground"  # the name of the second group of switches is this and " systems"; a phone shows this alone
-NO_APP = "A playground system: no app has it."  # under the grid of a concept
+PUSHED = "A playground system: the same library, pushed further."  # under the grid of a concept
 
 
 @dataclass
@@ -159,12 +159,11 @@ def records(board: Board) -> dict:
 
 # ---- the pieces of a page ------------------------------------------------------------------------------------------------------------------
 
-def captions(board: Board, look: Look) -> str:
-    """The name of each part, and what of it is drawn for the gallery. board.js makes the name a button."""
+def captions(board: Board) -> str:
+    """The name of each part. board.js makes it a button."""
     out = ""
     for part in board.bare:
-        mark = "new for the gallery" if part in look.app["new"]["parts"] else f"{look.mode} is new" if look.mode in look.app["new"]["modes"] else ""
-        out += f'<h2 class="cap" slot="{part}">{part.capitalize()}<span>{mark}</span>' + (f"<noscript><b>{NEEDS}</b></noscript>" if part in ("sheet", "toast") else "") + "</h2>"
+        out += f'<h2 class="cap" slot="{part}">{part.capitalize()}' + (f"<noscript><b>{NEEDS}</b></noscript>" if part in ("sheet", "toast") else "") + "</h2>"
     return out
 
 
@@ -172,7 +171,7 @@ def grid(board: Board, look: Look, styles: str, tag: str = "main") -> str:
     """The grid dressed in one look, as a declarative shadow root: complete with no script. `styles`: the elements that hold or link
     the CSS; the one with the look has data-look="<name>"."""
     cells = "".join(f'<div data-item="{p}"><div data-cell="{p}">{board_still.dress(bare, look.markup[p])}</div><slot name="{p}"></slot></div>' for p, bare in board.bare.items())
-    return f'<{tag} id="grid" data-mode="{look.mode}"><template shadowrootmode="open">{styles}<div data-grid>{cells}</div></template>{captions(board, look)}</{tag}>'
+    return f'<{tag} id="grid" data-mode="{look.mode}"><template shadowrootmode="open">{styles}<div data-grid>{cells}</div></template>{captions(board)}</{tag}>'
 
 
 def switches(board: Board, current: str = "", href=None) -> str:
@@ -248,7 +247,7 @@ def under(board: Board, look: Look) -> str:
     if swap := r.get("swap"):
         rows.append(("Swap", f"{swap['median']} ms median, {swap['worst']} ms worst, {swap['runs']} runs, CPU {swap['cpu']}x slower"))
     listed = "".join(f"<div><dt>{escape(a)}</dt><dd>{escape(b)}</dd></div>" for a, b in rows)
-    return ((f"<p>{NO_APP}</p>" if look.invented else "") + f'<h2>Foundations <span>{escape(look.word)}</span></h2><div class="founds">{board_foundations.drawn(foundations(look))}</div>'
+    return ((f"<p>{PUSHED}</p>" if look.invented else "") + f'<h2>Foundations <span>{escape(look.word)}</span></h2><div class="founds">{board_foundations.drawn(foundations(look))}</div>'
             f'<h2>Records</h2><dl class="records">{listed}</dl>')
 
 

@@ -4,7 +4,7 @@ line = "An instrument of turning rings and gliding chords that plays itself."
 live = "https://apcanario.github.io/rdr/"
 source = "https://github.com/apcanario/rdr"
 
-# Drawn for the gallery: the app does not have it. The page marks each cell.
+# Drawn for the gallery: the app does not have it. For us and the checks; the page does not show it.
 [new]
 modes = ["light"]
 parts = ["switch", "sheet", "disclosure", "field", "row", "toast"]

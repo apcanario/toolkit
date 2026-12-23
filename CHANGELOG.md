@@ -1,7 +1,8 @@
 # Changelog
 
 ## 2026-12-23 — After step S14c: playground systems (no version)
-- The page calls the looks that no app has "Playground systems": the group, each tile in the view of one part ("playground"), and the line under the grid. On a phone the group is "Playground", in a column of its own width; no letter is smaller and the bar is not higher. A screen reader hears the whole name.
+- The page no longer says what is missing or new: "new for the gallery" and "light is new" are gone, and a group of the foundations with nothing in it is not shown (eight looks had a heading with nothing under it, or "None named"). `app.toml` keeps `new` for the checks. `captions()` takes the board alone.
+- The page calls the looks that no app has "Playground systems": the group, each tile in the view of one part ("playground"), and the line under the grid ("A playground system: the same library, pushed further."). On a phone the group is "Playground", in a column of its own width; no letter is smaller and the bar is not higher. A screen reader hears the whole name.
 
 ## 2026-12-23 — Step S14c: the invented looks are on the page (no version)
 - `ui/gallery/board_build.py` reads `ui/concepts/` too, as a second named group: `board.json` has the order in `concepts`, and a new folder appears with no change of the page. The page says that they are invented in three places: the name of the group ("Invented"), each tile in the view of one part ("invented"), and a line under the grid ("An invented look: no app has it.").
