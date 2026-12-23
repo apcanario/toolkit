@@ -9,7 +9,7 @@ Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/li
 ## Open from S7b (grv)
 - Pictures: `docs/plans/s7b/`: each part beside the app, the board in both modes, all nine looks. Pedro looks at them and at `docs/plans/s1-switchboard.html`.
 - **After the merge of groovebox branch `restructure/L4`** look 6 is that repo's `design/tokens.json`: change `source.file` in `ui/fronts/grv/design/gallery.json` from `design/look6/tokens.json` to `design/tokens.json`, then `python3 ui/gallery/front_tokens.py --app grv <clone of groovebox> --take`. The reasons of `sans`, `shade` and `hit` there name `src/tokens.css`: that file changes too.
-- `ui/tests/board-text.spec.ts` measures the room for the words in all looks. Five words of other looks have too little room on a phone: rstr "Repeat" (2.0 px at 360, 5.6 at 390, and it leaves the control at 15 % larger letters), ram "Week" (5.6 at 360), rlx "Repeat" and "Week" (5.7 at 360), rdr "Repeat" (0.6 px out of its control at 360 with 15 % larger letters, on a CI runner). They are in `KNOWN` there; step S7b was not to change other looks. Repair the padding in each look and take the line out.
+- `ui/tests/board-text.spec.ts` measures the room for the words in all looks, with no exception. rlx "Repeat" has 6.7 px to the edge of its button at 360 px, but the white line inside it takes 3 of them.
 - The swap: the heavy looks are rlx, rdr and esc; grv is in the middle. On the slowest CI runners a single swap came near 200 ms before the repair in `board.js`.
 - `docs/plans/s7b/grv.py <clone of groovebox>` writes the markup. Change a drawing there, not in the markup.
 - The case of grv in the portfolio has the id `groovebox`, not `grv`.

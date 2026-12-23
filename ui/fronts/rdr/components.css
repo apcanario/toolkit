@@ -307,6 +307,7 @@ dialog[open] ~ .tile .note { transform: rotate(calc(var(--a) + 180deg)); }
   .times li { font-size: 19px; padding-inline: 14px; }
 }
 @media (max-width: 379px) { .pad:not(.water) { padding-inline: 6px; } .fold { margin-inline: -6px; } .view { margin: -8px -6px 0; } .row { gap: 6px; } }
+@container (max-width: 150px) { .row .h6 { font-size: 11.5px; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
   .sheet { clip-path: none; opacity: 0; transition: opacity var(--time-scope), display var(--time-scope) allow-discrete, overlay var(--time-scope) allow-discrete !important; }

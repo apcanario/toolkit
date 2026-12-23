@@ -8,9 +8,6 @@ const FILE = new URL('../gallery/out/switchboard.html', import.meta.url).href;
 const WIDTHS = [320, 360, 390, 768, 1440];
 /** px to the side of a control; a look can ask for more of itself. */
 const ROOM = 6, MORE: Record<string, number> = { grv: 8 };
-/** Too near today on a phone of 390 px or less, found on the day this test came. Repair the padding, the gap or the size in the look, and take the line out. */
-const KNOWN = ['rdr button "Repeat"', 'rstr button "Repeat"', 'ram tabs "Week"', 'rlx button "Repeat"', 'rlx tabs "Week"'];
-const open = (faults: string[], width: number) => width > 390 ? faults : faults.filter(f => !KNOWN.some(k => f.startsWith(k)));
 
 /** Runs in the page. `roots`: the board, or each tile of the view of one part. */
 const read = ({ look: board, room, more, view }: { look: string; room: number; more: Record<string, number>; view: boolean }) => {
@@ -82,7 +79,7 @@ for (const width of WIDTHS) test(`room for the words at ${width} px, each look a
     await settle(page);
     faults.push(...(await page.evaluate(read, { look, room: ROOM, more: MORE, view: false })).map(f => `${f} (${mode})`));
   }
-  expect(open(faults, width)).toEqual([]);
+  expect(faults).toEqual([]);
 });
 
 for (const width of [390, 1440]) test(`room for the words in the view of one part at ${width} px`, async ({ page }) => {
@@ -95,5 +92,5 @@ for (const width of [390, 1440]) test(`room for the words in the view of one par
     await settle(page);
     faults.push(...(await page.evaluate(read, { look: '', room: ROOM, more: MORE, view: true })).map(f => `${f} (${mode})`));
   }
-  expect(open(faults, width)).toEqual([]);
+  expect(faults).toEqual([]);
 });

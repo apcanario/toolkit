@@ -280,7 +280,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 @container (max-width: 229px) {
   .deck .blue, .wall .body, .key, .pocket, .lane, .day-of li { font-size: var(--t1); }
   .cabinet .sun, .deck .sun { --u: 2px; } .deck .night { --u: 1.5px; bottom: calc(var(--sea) + 3px); } .cabinet .screen:not(.quiet) > * { --sea: 24px; } .screen .noon { --u: 1.5px; top: 5px; right: 6px; } .screen:not(.quiet) > * { --sea: 24px; } .day-2 .night, .hub .night { display: none; } .day-2 .day { transform: translateY(12px); clip-path: inset(0 0 12px); right: 4px; } .write { gap: 9px 6px; } .write .wrong { white-space: nowrap; margin-right: -9px; } .wrong::before { display: none; } .day-3 .s3, .day-3 .s4, .day-3 .s1 { display: none; } .screen .cloud { display: none; } .screen .gull, .hub .gull { display: none; } .cabinet .screen { padding: 9px 8px; } .screen .head, .story .head { font-size: var(--t15); }
-  .keys { gap: 0; margin-inline: -9px; } .day-1 .boat { --u: 2px; left: 60%; }
+  .keys { gap: 0; margin-inline: -10.5px; } .deck .blue { margin-inline: 2px; } .day-1 .boat { --u: 2px; left: 60%; }
   .story { padding: 7px 7px 5px; } .rack .score { font-size: var(--t15); grid-area: 1 / 1 / 2 / 3; }
   .rack { grid-template: auto minmax(0, 1fr) 44px / 1fr 1fr; gap: 6px 3px; } .rack .body { width: calc(100% - 6px); } .line-up > .ball, .shot .ball { height: 24px; } .shot { top: calc(50% - 12px); } .d::before { width: 18px; margin-top: 18px; } .quiet .star { display: none; } .quiet .s1 { display: block; }
   .roll { top: calc(50% - 28px); } .pockets .aim { top: calc(50% - 16px); } .day-3 .boat { --u: 2px; left: 52%; } .day-3 .boat ~ .boat { left: 80%; } .day-3 .boat ~ .boat ~ .boat { display: none; }
