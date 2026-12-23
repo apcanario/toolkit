@@ -8,6 +8,7 @@ import { mount } from './core.js';
 import { after, cellsOf, dress, instruments, now, worn } from './board.js';
 import { glide, sound, struck, turned, wake } from './board_sound.js';
 
+const PAUSE = 300; // ms: how long what is out of view waits, as what is under the grid (board.js)
 const section = document.getElementById('instruments'), host = document.getElementById('played'), KINDS = { handpan, 'touch-pad': pad, 'harmony-pad': pad, dial, 'number-drag': dial, fader: dial };
 const names = Object.keys(instruments.bare).filter(name => KINDS[name]), root = host?.attachShadow({ mode: 'open' }), boxes = {};
 /** What the look draws on the instrument of a cell, by the name of the cell: two instruments can be one part. It is asked again after a change of the mode: a canvas has the old colours. */
@@ -37,27 +38,34 @@ if (root && names.length) {
     boxes[name] = box;
   }
   const all = Object.values(boxes), cells = all.flatMap(box => cellsOf(box.shadowRoot).map(one => ({ ...one, box })));
-  let near = false, stale = true, on = null, struckAt = -Infinity;
+  let near = false, stale = true, struckAt = -Infinity, rest;
+  const inView = new Set();
+  /** One instrument in the look of now. */
+  const put = one => {
+    if (one.on !== now.theme) { one.box.shadowRoot.adoptedStyleSheets = [...worn(now.theme, one.part), FULL]; dress(one, now.theme); one.on = now.theme; }
+    draw(one.cell, now.theme);
+  };
   const show = () => {
     if (!near) { stale = true; return; }
     stale = false;
-    const other = on !== now.theme, drawn = cells.filter(one => worn(now.theme, one.part));
+    const drawn = cells.filter(one => worn(now.theme, one.part));
     for (const box of [host, ...all]) box.dataset.mode = now.mode;
-    if (other) {
-      // the hits of the look before end here. The question alone makes the browser work out all styles, in the middle of a change: it is asked only when somebody played
-      if (performance.now() - struckAt < 5000) for (const box of all) for (const a of box.shadowRoot.getAnimations()) a.cancel();
-      for (const one of drawn) { one.box.shadowRoot.adoptedStyleSheets = [...worn(now.theme, one.part), FULL]; dress(one, now.theme); }
-      on = drawn.length ? now.theme : null;
-    }
+    // the hits of the look before end here. The question alone makes the browser work out all styles, in the middle of a change: it is asked only when somebody played
+    if (drawn.some(one => one.on !== now.theme) && performance.now() - struckAt < 5000) for (const box of all) for (const a of box.shadowRoot.getAnimations()) a.cancel();
     for (const one of cells) one.box.parentElement.style.display = drawn.includes(one) ? 'grid' : 'none';
     section.hidden = !drawn.length;
-    for (const one of drawn) draw(one.cell, now.theme);
+    // those that a person sees change in the frame of the page. The others cost as much again, so they wait until no other change comes, or until they come into view
+    for (const one of drawn) if (inView.has(one.box)) put(one);
+    clearTimeout(rest);
+    rest = setTimeout(() => { if (!stale) for (const one of drawn) if (!inView.has(one.box)) put(one); }, PAUSE);
   };
+  const seen = new IntersectionObserver(list => { for (const { target, isIntersecting } of list) if (!isIntersecting) inView.delete(target); else { inView.add(target); const one = cells.find(c => c.box === target); if (!stale && one.on !== now.theme && worn(now.theme, one.part)) put(one); } }, { rootMargin: '10% 0px' });
+  for (const box of all) seen.observe(box);
   after.push(show);
   // one screen before it is seen
   new IntersectionObserver(list => { near = list.at(-1).isIntersecting || section.hidden; if (near && stale) show(); }, { rootMargin: '60% 0px' }).observe(section);
   // a canvas that had no colours while it was out of view is drawn when it comes in
-  new IntersectionObserver(list => { if (list.at(-1).isIntersecting && !stale) for (const one of cells) if (worn(now.theme, one.part)) draw(one.cell, now.theme); }).observe(host);
+  new IntersectionObserver(list => { if (list.at(-1).isIntersecting && !stale) for (const one of cells) if (one.on === now.theme) draw(one.cell, now.theme); }).observe(host);
   for (const box of all) { mount(box.shadowRoot); listen(box.shadowRoot); }
   root.addEventListener('partchange', () => { struckAt = performance.now(); });
   const button = document.getElementById('sound');
