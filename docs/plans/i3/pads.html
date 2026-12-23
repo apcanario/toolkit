@@ -2286,7 +2286,7 @@ path { vector-effect: non-scaling-stroke; }
 .string[data-hit] { background: linear-gradient(var(--lit), var(--lit)) 0 50% / 100% calc(100% - 4px) no-repeat; color: var(--words); }
 .string[data-chosen] { color: var(--words); } .string[data-chosen] > .called { box-shadow: 0 2px 0 var(--signal); }
 :is(.string[data-wide], .string[data-hit], .string[data-chosen]) > .called { padding: 0 4px; margin: 0 -4px; background: color-mix(in srgb, var(--air) 60%, transparent); }
-.string::before { content: ""; position: absolute; inset: 0 7px; border: 2px solid var(--signal); mask: conic-gradient(at 14px 9px, transparent 75%, #000 0) 0 0 / calc(100% - 14px) calc(100% - 9px); opacity: 0; transition: opacity var(--near); }
+.string::before { content: ""; position: absolute; inset: 2px 7px; border: 2px solid var(--signal); mask: conic-gradient(at 14px 9px, transparent 75%, #000 0) 0 0 / calc(100% - 14px) calc(100% - 9px); opacity: 0; transition: opacity var(--near); }
 .string[data-hit]::before { opacity: 1; }
 .bead { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 46px; height: 46px; margin: 0 0 -23px -23px; rotate: 45deg; border: 2px solid var(--beam); scale: .5; opacity: 0; transition: scale var(--near) var(--seat), opacity var(--near); }
 .bead[data-down] { scale: 1; opacity: 1; }

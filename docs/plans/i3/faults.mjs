@@ -32,7 +32,7 @@ export const FAULTS = [
   { name: 'a pad that is off plays', file: JS, from: 'e.button || offPart(part)) return;\n      if (fingers', to: 'e.button) return;\n      if (fingers' },
   { name: 'the app takes the pad from the hand', file: JS, from: 'if (fingersOf(part).length) return;\n  if (x', to: 'if (x' },
   { name: 'less motion is not told to the look', file: FRAMES, from: 'low.matches || ', to: '' },
-  { name: 'the frames go on at rest', file: JS, from: '|| down.length) paint(part);', to: '|| true) paint(part);' },
+  { name: 'the frames go on at rest', file: JS, from: '|| down.length; });', to: '|| true; });' },
   { name: 'a drag scrolls the page', file: CSS, from: ' touch-action: none; }', to: ' }' },
   { name: 'the last lane keeps its light', file: JS, from: "else lane.removeAttribute('data-hit');", to: '' },
   { name: 'the part has no role', file: JS, from: "give(part, 'role', 'group');", to: '' },

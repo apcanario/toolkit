@@ -29,8 +29,8 @@ class Pads(unittest.TestCase):
                 for name in places:
                     self.assertIn(f'data-el="{name}"', markup, look)
                 self.assertIn("export const look", (look / f"{part}.js").read_text("utf-8"))
-                css = re.sub(r"/\*.*?\*/", "", (look / f"{part}.css").read_text("utf-8"), flags=re.S)
-                # a colour is of the tokens of the look, and what fetches something is a file of the repo that the build must know
+                css = re.sub(r"/\*.*?\*/|\bmask: [^;]*;", "", (look / f"{part}.css").read_text("utf-8"), flags=re.S)
+                # (the black of a mask is no colour) a colour is of the tokens of the look, and what fetches something is a file of the repo that the build must know
                 self.assertNotRegex(css, r":[^;{}]*#[0-9a-fA-F]{3,8}\b|url\(", look)
                 first = re.match(r"(?s)/\*.*?\*/", (look / f"{part}.css").read_text("utf-8"))
                 self.assertTrue(first and re.search(r"github\.com/apcanario|components\.css", first[0]), f"{look}: the first comment does not name the model")

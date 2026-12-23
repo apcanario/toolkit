@@ -52,7 +52,7 @@ const jobs = {
     const page = await open(`${APPS}learning/kit/academy/viz-examples.html`, 1000, 900);
     await page.route('**/viz-examples.html', async r => r.fulfill({ contentType: 'text/html; charset=utf-8', body: await (await r.fetch()).body() })); await page.reload();
     await page.addStyleTag({ url: `${APPS}learning/kit/shell.css` }); await page.evaluate(() => { document.documentElement.dataset.theme = 'light'; }); await page.waitForTimeout(500); // the figures are a fragment: the site puts its style round them
-    await page.addStyleTag({ content: 'svg:has(.viz-quad) :is(text, rect) { visibility: hidden; }' }); // its words are of an example: the picture is about the drawing
+    await page.addStyleTag({ content: 'svg:has(.viz-quad) :is(text, rect), svg:has(.viz-span) text { visibility: hidden; }' }); // its words are of an example: the picture is about the drawing
     const figure = mark => page.locator('svg:not(.viz-alt)').filter({ has: page.locator(mark) }).first();
     await beside('academy', [['the site: a scatter', await png(figure('.viz-quad'))], ['the site: spans', await png(figure('.viz-span'))]], 'light');
   },
@@ -88,7 +88,7 @@ const jobs = {
       await fingers(host, 4); await page.waitForTimeout(150);
       cells.push([name, await png(host)]);
     }
-    // the last look of each group stands alone at the foot: thirteen in a row are too many
+    // seven in a row: first the 13 touch pads, then the 13 harmony pads
     await sheet('four-fingers.jpg', cells, { quality: 62, high: 290, columns: 7 });
   },
   async board() {

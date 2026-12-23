@@ -1,5 +1,5 @@
 /* rstr, the touch pad: a poster of one dot screen. The dots stand on their grid and never leave it; where the value is they are large, so a disc comes out of the screen, and a registration cross of the printer stands on it.
-   A finger is the same disc in the second ink, a little out of register, and its cross is long enough to be seen beside the thumb.
+   A finger is the same disc in the second ink, a little out of register, with one hairline round it.
    From github.com/apcanario/rstr at 96f2673. The dot screen with a focus: src/engine/graphics/dots.ts:19-37. The cross: graphics/crosshairs.ts:33-73. The poster on its stage: src/app/App.tsx, src/app/app.css. The two palettes are in
    design/: Cobalt, and Klein by night. */
 .bed { background: var(--plate); border-radius: var(--radius-plate); --sheet: var(--swiss-paper); --type: var(--swiss-ink); --disk: var(--swiss-blue); --second: var(--swiss-red); --on-disk: var(--swiss-paper); }

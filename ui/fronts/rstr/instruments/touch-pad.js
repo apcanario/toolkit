@@ -23,9 +23,12 @@ export const look = {
     if (fingers.length) screen(c.second, 2.5, 0);
     screen(c.disk, 0, 1.1);
     if (fingers.length) screen(c.second, 0, 0);
-    // the cross of the printer
-    const arm = fingers.length ? 38 : 30, ring = fingers.length ? 30 : 21;
-    g.strokeStyle = c.type; g.lineWidth = 1.2;
-    for (const [px, py] of places) { const x = Math.round(px) + 0.5, y = Math.round(py) + 0.5; g.beginPath(); g.moveTo(x - arm, y); g.lineTo(x + arm, y); g.moveTo(x, y - arm); g.lineTo(x, y + arm); g.moveTo(x + ring, y); g.arc(x, y, ring, 0, TAU); g.stroke(); if (!fingers.length) { g.strokeStyle = c.sheet; g.beginPath(); g.moveTo(x - 9, y); g.lineTo(x + 9, y); g.moveTo(x, y - 9); g.lineTo(x, y + 9); g.stroke(); g.strokeStyle = c.type; } }
+    // the mark of the printer: a cross in its ring where the value stays, and the ring alone round a finger
+    g.lineWidth = 1.2;
+    for (const [px, py] of places) {
+      const x = Math.round(px) + 0.5, y = Math.round(py) + 0.5, cross = (arm, ink) => { g.strokeStyle = ink; g.beginPath(); g.moveTo(x - arm, y); g.lineTo(x + arm, y); g.moveTo(x, y - arm); g.lineTo(x, y + arm); g.stroke(); };
+      if (!fingers.length) { cross(30, c.type); g.lineWidth = 2; cross(17, c.sheet); g.lineWidth = 1.2; }
+      g.strokeStyle = c.type; g.beginPath(); g.arc(x, y, fingers.length ? 31 : 21, 0, TAU); g.stroke();
+    }
   },
 };

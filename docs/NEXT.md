@@ -18,6 +18,7 @@ Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/li
 - The portfolio (its pinned copy of the board): nothing to change in its code, `instruments(board)` gives three tiles now. Its page check said that the tile of esc flashes: the cause is repaired here (`ui/tests/board-tiles.spec.ts`), so it goes away with the next copy.
 - At 768 to 1100 px the third instrument stands alone in its row.
 - On a phone the group is three tiles high, and a finger on a pad does not scroll the page: a person scrolls beside it.
+- What the design director said last and was left: the rope of fantasy shows where its picture repeats (each 110 px); the names and the numbers of a pad lie over the mark of a finger, by the rule of the part, so a value at the foot right is under its own numbers.
 - Not seen: a real phone, a screen reader, a pen; the sound was counted, not heard.
 
 ## Open from I2 (the handpan in all 13 looks, on the switchboard)
