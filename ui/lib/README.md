@@ -1,11 +1,10 @@
-# ui/lib, ui/fronts and the switchboard
+# ui/lib, ui/fronts, ui/concepts and the switchboard
 
-One library that knows what a part does, one folder per app that knows how it looks, one page that shows both. The plan: `docs/plans/2026-12-22-ui-library.md`. Twelve parts, and one look for each folder in `ui/fronts/`; `ui/gallery/board.json` has the order of the looks and of the parts.
+One library that knows what a part does, one folder per app that knows how it looks, one page that shows both. The plan: `docs/plans/2026-12-22-ui-library.md`. Twelve parts, and one look for each folder in `ui/fronts/` (a real app) and in `ui/concepts/` (invented: no app has it); `ui/gallery/board.json` has the order of the looks, of the concepts and of the parts.
 
 ```
 python3 ui/gallery/front_tokens.py                        # the tokens of each look, from its app
 python3 ui/gallery/board_build.py --one-file --files      # ui/gallery/out/switchboard.html, no request; and out/site/, a look loads on touch
-python3 ui/tests/nine.py                                  # the same with nine looks, for the tests of the switch bar
 cd ui && npx playwright test swap board lib               # UI_WEBKIT=1: in WebKit too
 cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a swap: alone, or the other tests are in the number
 ```
@@ -36,7 +35,7 @@ Two more forms of `design/gallery.json`:
 - An app that has both modes: `"other": {"$set": "<its set>"}` takes the app's own second mode; a name beside `$set` is the gallery's. Nobody copies the mode by hand.
 - An app with no token file: `source.file` is its CSS. `app.tokens.json` is then what `tokens/extract.py` makes of it, and each value that the CSS writes as a literal is in `add`, its reason beginning with the file that holds it.
 
-**Add a front end.** Make `ui/fronts/<app>/`: `components.css`, `markup/<part>.html`, `design/tokens.json` (as above, or written by hand for a look with no app), `roles.json`, `app.toml`, `fonts/` with the licences. The board finds the folder. Its place in the switches is in `ui/gallery/board.json`; a folder that is not in that list comes last. Then build again: `records.json` has the sizes of the files, and `ui/test_board.py` fails while it is old.
+**Add a front end.** Make `ui/fronts/<app>/`, or `ui/concepts/<name>/` for a look that no app has (its `app.toml` has no `live`, `source` or `case`, and `[new]` with two empty lists): `components.css`, `markup/<part>.html`, `design/tokens.json` (as above, or written by hand for a look with no app), `roles.json`, `app.toml`, `fonts/` with the licences. The board finds the folder. Its place in the switches is in `ui/gallery/board.json`; a folder that is not in the list of its group comes last in it. Then build again: `records.json` has the sizes of the files, and `ui/test_board.py` fails while it is old.
 - Put the tokens on `:host`, and the other mode on `:host([data-mode="…"])`. Put the text base (font, colour) on the app's own ground class, not on `:host`: the frame resets each cell.
 - In the markup, an element with `data-el` is a place: the live element takes its classes and moves there. An element with no `data-el` is decoration and has no words. A `dialog` and the region of a toast (`data-el="toast"`) are children of the cell itself.
 - A note of a toast gets `display` on `:popover-open` only, and stays clear of `--foot`: what the page keeps free at its foot.
@@ -50,21 +49,22 @@ Two more forms of `design/gallery.json`:
 
 ## The page
 
-- **Switches.** On a phone nine looks and the mode are ten cells in two rows; from 720 px one row, which stays in view.
+- **Switches.** Two named groups and one choice: the apps, then the invented looks after the word "Invented". On a phone three rows of five cells hold all of it: nine apps and the mode, then the word and four looks. From 640 px each group is one row, from 1000 px all is one row. The digits 1 to 9 are the first nine.
 - **One part in all looks.** A tap on the name of a part, or `?part=button`: live copies, one mode for all. The name of a look opens the board in it. Escape and the way back close it.
+- **Invented looks.** In the view of one part each has the word "invented"; under the grid a line says that no app has it (`board_build.NO_APP`).
 - **Under the grid.** The foundations of the look (`board_foundations.py`) and the records. `records.json` is written by the build from the file sizes and from `out/swap.json`, which the test "CPU 6x" writes. The page shows no other number about itself.
 - **No script.** The grid is dressed by the build (`board_still.py` does what `dress()` of `board.js` does; a test holds them equal).
 
 ## A site with a frame of its own
 
-It takes `ui/lib`, `ui/fronts`, `ui/gallery/board*`, `page.css`, `frame.css`, `records.json`, and `tokens/{showcase,contrast,extract}.py` beside `ui/`. No Node.
+It takes `ui/lib`, `ui/fronts`, `ui/concepts` (with no such folder there is one group), `ui/gallery/board*`, `page.css`, `frame.css`, `records.json`, and `tokens/{showcase,contrast,extract}.py` beside `ui/`. No Node.
 
 ```python
-board = board_build.read(ui, check=False)          # .looks[name]: app (app.toml), own, mode, dots, markup, css, faces; .bare; .records
+board = board_build.read(ui, check=False)          # .looks[name]: app (app.toml), own, mode, invented, dots, markup, css, faces; .bare; .records
 board_build.write_files(board, out, {name: html})  # grid.css, board.js, files.js, parts.js, and for each look look.css, page.css, look.json, foundations.json, fonts/
 board_build.grid(board, look, links, "div")        # the dressed grid with its captions; one link has data-look="<name>"
-board_build.switches(board, current, href)         # the insides of #bar, each switch a link that board.js makes a button
-board_build.dots(board, dark)                      # the colours of the dots; `dark`: the site's selector of the dark mode
+board_build.switches(board, current, href)         # the insides of #bar in two groups, each switch a link that board.js makes a button
+board_build.dots(board, dark)                      # the numbers of the bar (on :root) and the colours of the dots; `dark`: the site's selector of the dark mode
 board_build.data(board)                            # for <script type="application/json" id="fronts">
 board_build.foundations(look)                      # colour, type, space, shape, motion
 ```

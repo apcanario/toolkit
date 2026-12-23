@@ -4,13 +4,23 @@
 - After it: `learning` can set `paths.npm = ["kit/"]` and use `smoke.full_only` for its part `build`; a repo with private data sets `paths.data`; the vault's profile format gets both keys.
 - Left: `drift.py` does not compare the tag; a push to `main` that a workflow hides in a script is not seen by `--rules`.
 
-Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. rdr and rstr are drawn the same way (step S6). portfolio and wado too (steps S7 and S8b), academy and rlx (step S8), grv (step S7b): all nine. The page is built (step S9). Next row of the plan: S10 (the portfolio takes S9).
+Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. rdr and rstr are drawn the same way (step S6). portfolio and wado too (steps S7 and S8b), academy and rlx (step S8), grv (step S7b): all nine. The page is built (step S9). Next row of the plan: S10 (the portfolio takes S9). The four invented looks are on the page too (step S14c).
+
+## Open from S14c (the invented looks on the page)
+- The new words wait for Pedro's yes: "Invented", "invented", "An invented look: no app has it.", "13 looks, 12 parts, 1 library", and "Apps", which only a screen reader says. They are in `board_build.py` (`INVENTED`, `NO_APP`, `switches`) and `board_compare.js`.
+- Pictures: `docs/plans/s14c/`.
+- The portfolio (S10): copy `ui/concepts/` too, and draw `board_build.NO_APP` under a look with `look.invented`: it has no `case`, `live` or `source`. `dots()` writes its numbers on `:root` now.
+- scifi: its slider still moves at about 20 frames a second at 1920 px with no graphics card. A smaller filter region changes nothing; with no filter it has 59, and no light on the oil.
+- **The swap test is red in about half of the CI runs** (Chromium, 11 runs of this step: median 77 to 163 ms, worst 111 to 317, limit 200). Two causes. Runners differ by a factor of two on one commit: `ui/tests/swap-judge.ts` now measures the runner with a fixed work and corrects for a slow one, 1.5x at most, over that the run is red. And a machine stalls for a moment: all phases of one swap grow together, in any look, also `minimal`. The correction does not take that away. Open: judge the worst of the seven swaps to a look, as now, or the second worst.
+- The page is not slower: only the nine apps, pages in turn on one machine: `main` 111 ms, with the new bar 112, with 13 looks 108. In CI the swap to an app was slower in this step than in nine runs before it; the reason is not known.
+- The proof that a slow look is found: `SWAP_PLANT=240000` (rlx gets a fixed work more) is red, 273 ms after the correction; `SWAP_RATE=8` makes the machine slower.
+- fantasy, card: in a tile that is wide and low (one part in all looks, 390 px) the moon is cut flat at its top. No check sees it; not repaired.
+- Not seen: a real phone, a screen reader.
 
 ## Open from S14b (scifi, eightbit)
 - Pictures: `docs/plans/s14/`: each look at 1440 and 390 px, every part pressed, and each look beside its nearest neighbour (rdr, rlx). Pedro looks at them.
-- The two folders are in `ui/concepts/`, not in `ui/fronts/`: the page does not have them. A look moves there whole; then its place in `ui/gallery/board.json`, a new build, `records.json`, and `board-text`, `swap` and `board` run on it (`board-text` passed on a scratch copy).
 - Change a drawing in `docs/plans/s14/{scifi,eightbit}.py` (the sprites in `sprites.py`, the letters in `letters.py`, the colours in `tokens.py`), not in the markup.
-- scifi lights its oil with SVG filters. With no graphics card, at 1920 px, its slider moves with about 20 frames a second; at 390 px it has 60. Look at it on a real phone and in WebKit before it goes on the page: no session has.
+- scifi lights its oil with SVG filters. With no graphics card, at 1920 px, its slider moves with about 20 frames a second; at 390 px it has 60. Look at it on a real phone: no session has.
 - eightbit puts a control on cells of 16 px with `round()`; a browser from before 2024 does not know it.
 
 ## Open from S7b (grv)
@@ -23,11 +33,11 @@ Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/li
 - The field of grv has a scale with no needle: a look does not see the value of a field, and a needle on 24 would be wrong after one key.
 
 ## Open from S14a (minimal, fantasy)
-- Pedro looks at `docs/plans/s14/`. The two looks are in `ui/concepts/`, outside the page: the next session gives concepts their place on the board (`board_build.py` reads `ui/fronts/` only) and a word that says that they are invented.
-- In CI a concept is compared with the concepts beside it. The comparison with `ui/fronts/*` (nine looks) and tern A, B, C was done by hand on 2026-12-23: the nearest is 55 % (minimal and tern B, the switch). `docs/plans/s14/minimal-beside-four.jpg`: minimal beside ram, portfolio, rstr and grv.
+- Pedro looks at `docs/plans/s14/`.
+- CI compares a concept with the nine looks and the other concepts. The comparison with tern A, B, C was done by hand on 2026-12-23: the nearest is 55 % (minimal and tern B, the switch). `docs/plans/s14/minimal-beside-four.jpg`: minimal beside ram, portfolio, rstr and grv.
 - An earlier `minimal` (one drop of blue ink in each control) is in the history of this step, commit 04fea13.
 - fantasy: change a drawing in `docs/plans/s14/fantasy.py` and run it, not in the markup.
-- Not seen: WebKit and a real phone. Both use `:has()`, container units and `@starting-style`.
+- Not seen: a real phone. Both use `:has()`, container units and `@starting-style`.
 
 ## Open from S8 (academy, rlx)
 - Pictures: `docs/plans/s8/`, each part beside the app. Pedro looks at them and at `docs/plans/s1-switchboard.html`, now with all eight looks.

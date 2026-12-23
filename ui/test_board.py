@@ -21,7 +21,7 @@ class Board(unittest.TestCase):
         cls.addClassCleanup(tmp.cleanup)
         cls.top = Path(tmp.name)
         cls.ui = cls.top / "ui"
-        for folder in ("lib", "fronts"):
+        for folder in ("lib", "fronts", "concepts"):
             shutil.copytree(UI / folder, cls.ui / folder)
         (cls.ui / "gallery").mkdir()
         (cls.top / "tokens").mkdir()
@@ -33,14 +33,36 @@ class Board(unittest.TestCase):
 
     def test_the_order_is_the_one_of_board_json_and_a_new_folder_is_last(self):
         order = json.loads((UI / "gallery" / "board.json").read_text("utf-8"))["looks"]
+        concepts = json.loads((UI / "gallery" / "board.json").read_text("utf-8"))["concepts"]
         self.assertEqual(len(set(order)), 9)
-        known = [n for n in order if (UI / "fronts" / n).is_dir()]
-        self.assertEqual(list(self.board.looks)[:len(known)], known)
-        shutil.copytree(self.ui / "fronts" / "ram", self.ui / "fronts" / "aaa")
+        self.assertEqual(list(self.board.looks), order + concepts, "the apps come first")
+        self.assertEqual([n for n, k in self.board.looks.items() if k.invented], concepts)
+        for folder, last in (("fronts", order), ("concepts", order + concepts)):
+            shutil.copytree(self.ui / folder / last[-1], self.ui / folder / "aaa")
+            try:
+                self.assertEqual(list(board_build.read(self.ui, check=False).looks)[len(last)], "aaa", "last in its group")
+            finally:
+                shutil.rmtree(self.ui / folder / "aaa")
+
+    def test_a_look_has_one_folder(self):
+        shutil.copytree(self.ui / "fronts" / "ram", self.ui / "concepts" / "ram")
         try:
-            self.assertEqual(list(board_build.read(self.ui, check=False).looks)[-1], "aaa")
+            with self.assertRaisesRegex(SystemExit, "ram is in ui/fronts/ and in ui/concepts/"):
+                board_build.read(self.ui, check=False)
         finally:
-            shutil.rmtree(self.ui / "fronts" / "aaa")
+            shutil.rmtree(self.ui / "concepts" / "ram")
+
+    def test_a_concept_has_no_app_and_says_so(self):
+        for name, look in self.board.looks.items():
+            self.assertEqual(board_build.NO_APP in board_build.under(self.board, look), look.invented, name)
+            if look.invented:
+                self.assertEqual(set(look.app) & {"live", "source", "case"}, set(), name)
+                self.assertEqual(look.app["new"], {"modes": [], "parts": []}, name)
+
+    def test_a_pinned_copy_with_no_concepts_has_one_group(self):
+        few = board_build.Board(self.board.ui, {n: k for n, k in self.board.looks.items() if not k.invented}, self.board.bare, "", "")
+        self.assertNotIn(board_build.INVENTED, board_build.switches(few))
+        self.assertIn("--m:0;", board_build.dots(few))
 
     def test_the_files_of_a_site(self):
         out = self.top / "site"

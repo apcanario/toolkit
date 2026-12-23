@@ -133,7 +133,7 @@ SPINE = lambda x, y, w, h, lean=.3: P("w", f"M{f(x - w / 2)} {f(y)}Q{f(x - w * .
 def button():
     back = svg("spines", 173, 40, *(SPINE(14 + i * 24.5, 41, 25, h, .34) for i, h in enumerate((22, 29, 35, 38, 35, 29, 22))), fit="none")
     fire = svg("fire", 60, 60, G("flame", P("f", "M6 31C4 10 20 4 34 10C30 12 29 15 30 17C38 15 48 21 58 31C48 41 36 48 28 46C30 48 32 50 34 51C18 57 5 50 6 31Z"), P("n", "M19 16C29 19 40 25 46 31C39 38 29 43 19 46C22 36 22 26 19 16Z"), P("nd", "M46 31C39 38 29 43 19 46C21 42 21.500 38 21.600 34C30 35 39 34 46 31Z")), P("hold", "M17 14h9v32h-9zM34 14h9v32h-9z"))
-    write("button", '<div class="lair flank">', f'<button data-el="button" class="plate">{back}<i class="slab"></i></button>',
+    write("button", '<div class="lair flank"><i class="hill"></i>', f'<button data-el="button" class="plate">{back}<i class="slab"></i></button>',
           '<button data-el="button" class="scale one"></button>', '<button data-el="button" class="scale two"></button>', f'<button data-el="button" class="throat">{fire}</button>', "</div>")
 
 
@@ -145,7 +145,7 @@ def egg(k):
     spots = [((18, 32, 4), (40, 20, 3), (42, 34, 3), (27, 20, 2.4)), ((13, 38, 3), (45, 34, 4), (22, 18, 3), (31, 32, 2.4)), ((18, 26, 3.4), (40, 18, 3), (46, 38, 3.4), (12, 42, 3), (30, 34, 2.4))][k]
     return svg("egg", 60, 86, G("whole", P("shell", shell), P("shade", "M58 56C58 74 46 84 30 84C24 84 18 82 13 79C34 80 50 66 53 30C56.500 40 58 48 58 56Z"), *(C("spot", *s) for s in spots)),
                G("hatch", P("k", "M4 44C4 18 12 6 30 6C48 6 56 18 56 44L46 58H14Z"), *(E("ember", x, 30, 7, 7.500) + E("k", x + 1, 30, 1.900, 6.500) for x in (20, 40)), P("shell", low), P("shade", "M58 56C58 74 46 84 30 84C24 84 18 82 13 79C34 80 50 66 53 40L55.500 38C57 44 58 50 58 56Z"),
-                 f'<g transform="translate(-2 -20) rotate(-11 30 30)"><g class="cap">{P("shell", cap)}{P("shade", "M42 43L48 35L55.500 38C51 18 42 2 30 2C44 12 48 28 42 43Z")}</g></g>'), fit="xMidYMax meet")
+                 f'<g transform="translate(-2 -20) rotate(-11 30 30)"><g class="crown">{P("shell", cap)}{P("shade", "M42 43L48 35L55.500 38C51 18 42 2 30 2C44 12 48 28 42 43Z")}</g></g>'), fit="xMidYMax meet")
 
 
 
@@ -183,10 +183,10 @@ def slider():
 
 # ---- Tabs: a foot with three toes. The one that is chosen puts its claw out
 def tabs():
-    day = svg("scene", 200, 130, C("orb", 104, 66, 44), body([(214, 118), (170, 96), (150, 50), (104, 14), (58, 34), (52, 78), (84, 98)], 26, 5, 13, side=-1, tip=7))
-    week = svg("scene", 200, 130, C("orb", 164, 28, 15), body([(214, 122), (176, 112), (136, 78), (96, 66), (54, 74), (26, 52), (30, 24)], 30, 6, 7, side=-1, high=1.7, tip=8, first=.12, last=.86))
+    day = svg("scene", 200, 130, C("orb", 104, 66, 44), body([(214, 118), (170, 96), (150, 50), (104, 14), (58, 34), (52, 78), (84, 98)], 26, 5, 13, side=-1, tip=7), fit="xMinYMid slice")
+    week = svg("scene", 200, 130, C("orb", 164, 28, 15), body([(214, 122), (176, 112), (136, 78), (96, 66), (54, 74), (26, 52), (30, 24)], 30, 6, 7, side=-1, high=1.7, tip=8, first=.12, last=.86), fit="xMinYMid slice")
     ring = [(104 + 52 * math.cos(a), 66 + 50 * math.sin(a)) for a in [math.radians(60 + 24.2 * i) for i in range(15)]]
-    year = svg("scene", 200, 130, C("orb", 104, 66, 26), body(ring, 26, 6, 12, side=1, tip=7))
+    year = svg("scene", 200, 130, C("orb", 104, 66, 26), body(ring, 26, 6, 12, side=1, tip=7), fit="xMinYMid slice")
     toe = lambda: f'<button data-el="tab" class="toe">{svg("nail", 30, 40, claw(15, 40, 38, 17, 180, "claw"))}</button>'
     write("tabs", '<div class="lair paw">', svg("hills", 541, 90, P("far", "M0 90V44C70 12 150 26 230 44C330 66 420 8 541 26V90Z"), fit="none"), *(f'<div data-el="panel" class="vista">{s}<h3 data-el="title" class="title"></h3><p data-el="text" class="say"></p></div>' for s in (day, week, year)),
           f'<div data-el="tabs" class="toes">{toe() * 3}</div>', "</div>")

@@ -1,14 +1,14 @@
-// The rules of the page (the plan, part 4), in both forms, with the looks that exist and with all nine places filled.
-// First: python3 ui/gallery/board_build.py --one-file --files && python3 ui/tests/nine.py
+// The rules of the page (the plan, part 4), in both forms.
+// First: python3 ui/gallery/board_build.py --one-file --files
 import { readFileSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import { extname } from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
-import { LOOKS, PARTS, PLACES } from './looks';
+import { APPS, CONCEPTS, LOOKS, PARTS } from './looks';
 
-const OUT = new URL('../gallery/out/', import.meta.url), FILE = new URL('switchboard.html', OUT).href, NINE = new URL('nine/switchboard.html', OUT).href;
+const OUT = new URL('../gallery/out/', import.meta.url), FILE = new URL('switchboard.html', OUT).href;
 const RECORDS = JSON.parse(readFileSync(new URL('../gallery/records.json', import.meta.url), 'utf8'));
 const TYPES: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2', '.txt': 'text/plain' };
 const [first, second, third] = LOOKS;
@@ -41,57 +41,80 @@ const axe = async (page: Page) => {
   return page.evaluate(async () => (await (window as any).axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })).violations.map((v: any) => `${v.id}: ${v.nodes.map((n: any) => n.target.flat().join(' ')).join(' | ')}`));
 };
 
-// ---- the bar with nine looks ------------------------------------------------------------------------------------------------------------
-for (const [width, height] of [[320, 568], [360, 780], [390, 844], [768, 1024], [1024, 768], [1280, 800], [1440, 900], [1920, 1080]]) test(`the switches of nine looks at ${width} px: in view, readable, in order`, async ({ page }) => {
+// ---- the bar with all looks ------------------------------------------------------------------------------------------------------------
+for (const [width, height] of [[320, 568], [360, 780], [390, 844], [667, 375], [768, 1024], [1024, 768], [1280, 800], [1440, 900], [1920, 1080]]) test(`the switches at ${width} px: in view, readable, in order`, async ({ page }) => {
   await page.setViewportSize({ width, height });
-  await page.goto(NINE);
+  await page.goto(FILE);
   const at = await page.evaluate(() => {
     const box = (e: Element) => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; };
     const words = (e: Element) => { const range = document.createRange(); range.selectNodeContents(e); return box(range as unknown as Element); };
     return {
-      wide: document.documentElement.scrollWidth, title: words(document.querySelector('h1')!), mode: box(document.getElementById('mode')!),
-      looks: [...document.querySelectorAll<HTMLButtonElement>('#themes .switch')].map(e => ({ value: e.value, box: box(e), word: words(e.querySelector('.word')!), size: parseFloat(getComputedStyle(e).fontSize), key: e.querySelector('kbd')!.checkVisibility() ? box(e.querySelector('kbd')!) : null })),
+      wide: document.documentElement.scrollWidth, title: words(document.querySelector('h1')!), group: { value: 'the name of the group', box: box(document.getElementById('invented')!.parentElement!), word: words(document.getElementById('invented')!), size: parseFloat(getComputedStyle(document.getElementById('invented')!).fontSize), key: null }, mode: box(document.getElementById('mode')!),
+      looks: [...document.querySelectorAll<HTMLButtonElement>('#themes .switch')].map(e => ({ value: e.value, box: box(e), word: words(e.querySelector('.word')!), size: parseFloat(getComputedStyle(e).fontSize), key: e.querySelector('kbd')?.checkVisibility() ? box(e.querySelector('kbd')!) : null })),
     };
   });
   expect(at.wide).toBe(width);
-  expect(at.looks.map(k => k.value)).toEqual(PLACES);
+  expect(at.looks.map(k => k.value), 'the apps come first').toEqual(LOOKS);
   const tops = new Set(at.looks.map(k => k.box.t));
-  expect(tops.size, 'rows').toBe(width < 720 ? 2 : 1);
+  expect(tops.size, 'rows').toBe(width < 640 ? 3 : width < 1000 ? 2 : 1);
+  const lastApp = at.looks[APPS.length - 1], firstConcept = at.looks[APPS.length];
+  expect(at.group.word.r, 'the name of the group is before its looks').toBeLessThanOrEqual(firstConcept.box.l);
+  expect(at.group.word.l >= lastApp.box.r || at.group.word.t >= lastApp.box.b, 'and after the apps').toBe(true);
   const all = [...at.looks.map(k => k.box), at.mode];
   for (const b of all) {
     expect(b.l).toBeGreaterThanOrEqual(0); expect(b.r).toBeLessThanOrEqual(width); expect(b.b).toBeLessThanOrEqual(height);
     expect(Math.min(b.r - b.l, b.b - b.t)).toBeGreaterThanOrEqual(44);
-    if (width < 720) expect(b.t, 'under the thumb: the last sixth of the screen').toBeGreaterThan(height - 130);
+    if (width < 720) expect(b.t, 'under the thumb').toBeGreaterThan(height - 160);
     else expect(at.title.r, 'the title is beside the bar').toBeLessThan(b.l);
   }
   for (const [i, a] of all.entries()) for (const b of all.slice(i + 1)) expect(a.r <= b.l + .5 || b.r <= a.l + .5 || a.b <= b.t + .5 || b.b <= a.t + .5, 'no switch lies on another').toBe(true);
-  for (const k of at.looks) {
-    expect(k.size, k.value).toBeGreaterThanOrEqual(12);
+  if (width < 720) expect(Math.min(...all.map(b => b.t)), 'the board keeps most of the screen').toBeGreaterThan(height * .7);
+  for (const k of [...at.looks, at.group]) {
+    expect(k.size, k.value).toBeGreaterThanOrEqual(12.5);
     expect(k.word.l, `${k.value} is cut`).toBeGreaterThanOrEqual(k.box.l + 1);
     expect(k.word.r, `${k.value} is cut`).toBeLessThanOrEqual(k.box.r - 1);
-    if (k.key) expect(k.key.r <= k.word.l || k.key.b <= k.word.t, `the key of ${k.value} lies on its name`).toBe(true);
+    if (k.key) expect(k.key.r <= k.word.l || k.key.b <= k.word.t || k.key.t >= k.word.b, `the key of ${k.value} lies on its name`).toBe(true);
   }
 });
 
-test('nine looks: a tap, the arrow keys and the digits reach each one, and the plate is under the chosen one', async ({ page, browserName }) => {
+test('a tap and the arrow keys reach each look, the digits the first nine, and the plate is under the chosen one', async ({ page, browserName }) => {
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 844 });
-    await page.goto(NINE);
+    await page.goto(FILE);
     const plate = async (name: string) => {
       await expect(theme(page, name)).toBeChecked();
       await expect(theme(page, name)).toBeInViewport({ ratio: 1 });
       await expect.poll(() => page.evaluate(() => {
-        const bar = document.getElementById('themes')!, s = getComputedStyle(bar, '::before'), [x, y = '0px'] = s.translate.split(' '), on = bar.querySelector('[aria-checked="true"]')!.getBoundingClientRect(), b = bar.getBoundingClientRect();
+        const chosen = document.querySelector('#themes [aria-checked="true"]')!, bar = chosen.closest('.looks')!, s = getComputedStyle(bar, '::before'), [x, y = '0px'] = s.translate.split(' '), on = chosen.getBoundingClientRect(), b = bar.getBoundingClientRect();
         // WebKit gives back a percentage of the plate
         const px = (v: string, size: string) => v.endsWith('%') ? parseFloat(v) / 100 * parseFloat(size) : parseFloat(v);
-        return Math.abs(b.left + 4 + px(x, s.width) - on.left) < 1.5 && Math.abs(b.top + 4 + px(y, s.height) - on.top) < 1.5;
+        const plates = [...document.querySelectorAll('.looks')].filter(e => getComputedStyle(e, '::before').content !== 'none').length;
+        return plates === 1 && Math.abs(b.left + 4 + px(x, s.width) - on.left) < 1.5 && Math.abs(b.top + parseFloat(s.top) + px(y, s.height) - on.top) < 1.5;
       }), name).toBe(true);
     };
-    for (const name of PLACES) { await theme(page, name).click(); await plate(name); }
-    await theme(page, PLACES[0]).click();
-    for (const name of PLACES.slice(1)) { await page.keyboard.press('ArrowRight'); await expect(theme(page, name)).toBeFocused(); await plate(name); }
-    for (const [i, name] of PLACES.entries()) { await page.keyboard.press(`${i + 1}`); expect(query(page).theme).toBe(name); }
+    for (const name of LOOKS) { await theme(page, name).click(); await plate(name); }
+    await theme(page, first).click();
+    for (const name of LOOKS.slice(1)) { await page.keyboard.press('ArrowRight'); await expect(theme(page, name)).toBeFocused(); await plate(name); }
+    for (const [i, name] of LOOKS.slice(0, 9).entries()) { await page.keyboard.press(`${i + 1}`); expect(query(page).theme).toBe(name); }
   }
+});
+
+test('two named groups and one choice; what no app has is called invented in each place', async ({ page }) => {
+  await page.goto(FILE);
+  const choice = page.getByRole('radiogroup', { name: 'Look' });
+  await expect(choice.getByRole('group')).toHaveCount(2);
+  for (const [name, looks] of [['Apps', APPS], ['Invented', CONCEPTS]] as const) expect(await choice.getByRole('group', { name }).getByRole('radio').evaluateAll(all => all.map(e => (e as HTMLButtonElement).value)), name).toEqual(looks);
+  await expect(choice.locator('[tabindex="0"]')).toHaveCount(1);
+  await expect(page.locator('body > header p')).toHaveText(`${LOOKS.length} looks, ${PARTS.length} parts, 1 library`);
+  const line = page.getByText('An invented look: no app has it.', { exact: true });
+  for (const look of LOOKS) {
+    await theme(page, look).click();
+    await expect(page.locator('#under h2').first()).toContainText(look);
+    await expect(line, look).toHaveCount(CONCEPTS.includes(look) ? 1 : 0);
+  }
+  await compare(page, 'button');
+  const marks = await page.locator('#compare-list > li').evaluateAll(all => all.map(e => e.querySelector('.cap span')!.textContent === 'invented'));
+  expect(marks).toEqual(LOOKS.map(look => CONCEPTS.includes(look)));
 });
 
 // ---- no layout shift, no script, reduced motion ----------------------------------------------------------------------------------------------
@@ -337,11 +360,13 @@ test('one part in all looks: a list at 390 px and a grid at 1440 px, each tile i
   }
 });
 
-test('one part in all looks: nine tiles are on one screen at 1440 px', async ({ page }) => {
+test('one part in all looks: the tiles of the nine apps are on one screen at 1440 px, and the invented ones come after them', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(`${NINE}?part=button`);
-  await expect(page.locator('#compare-list > li')).toHaveCount(9);
-  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(900);
+  await page.goto(`${FILE}?part=button`);
+  await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);
+  const names = page.locator('#compare-list .name');
+  expect(await names.evaluateAll(all => all.map(e => (e as HTMLButtonElement).value))).toEqual(LOOKS);
+  for (let i = 0; i < 9; i++) await expect(names.nth(i)).toBeInViewport({ ratio: 1 });
 });
 
 test('one part in all looks: the tiles are live, one mode for all, and the board is as before after it', async ({ page }) => {
@@ -402,7 +427,7 @@ test('one part in all looks: the way back goes to the same place, by each way an
     await expect(name).toBeFocused();
     await page.waitForTimeout(100);
     await expect(name, way).toBeInViewport({ ratio: 1 });
-    expect((await name.boundingBox())!.y, `${way}: not under the bar`).toBeLessThan(844 - 126);
+    expect((await name.boundingBox())!.y, `${way}: not under the bar`).toBeLessThan(844 - 160);
     if (way !== 'reload') expect(Math.abs(await page.evaluate(() => scrollY) - from), way).toBeLessThan(3);
   }
 });

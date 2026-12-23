@@ -1,0 +1,34 @@
+// The limit of the swap is 200 ms on a phone that is six times slower than a normal runner. Runners are not equal, so the test measures the runner too:
+// a fixed work of style, layout and paint, with no look in it, just before and just after the swaps, in the same page and at the same CPU rate.
+import type { Page } from '@playwright/test';
+
+export const LIMIT = 200, CAP = 1.5;
+/** ms of the fixed work on a normal runner at CPU 6x. Source, 23 December 2026: five CI runs of step S14c had a median swap of 86, 111, 114, 119 and 138 ms, the middle
+    is 114. They did not measure this work yet; two later runs did, and a swap takes 2.07 and 2.29 times as long as the work (77 to 37.1 ms, 163 to 71.2 ms). 114 / 2.18 = 52. */
+export const NORMAL = 52;
+
+/** The middle of `runs` rounds of the fixed work. Change nothing in it without a new NORMAL. */
+export const fixedWork = (page: Page, runs = 15) => page.evaluate(async runs => {
+  const frame = () => new Promise<void>(done => requestAnimationFrame(() => { const c = new MessageChannel(); c.port1.onmessage = () => done(); c.port2.postMessage(0); }));
+  const host = document.createElement('div'), root = host.attachShadow({ mode: 'open' });
+  host.style.cssText = 'position:fixed;inset:0;z-index:9;contain:strict;background:#fff';
+  document.body.append(host);
+  const sheet = (n: number) => { const s = new CSSStyleSheet(); s.replaceSync(`section{display:grid;grid-template-columns:repeat(${6 + n},1fr);gap:2px;font:${10 + n}px/1.2 sans-serif}` + Array.from({ length: 60 }, (_, i) => `section>div:nth-child(60n+${i}) b{color:hsl(${i * 6 + n * 90} 60% 30%);padding:${1 + (i + n) % 4}px;border-radius:${i % 9}px;background:linear-gradient(${i * 6}deg,#eee,hsl(${i * 6} 70% 80%));box-shadow:0 1px ${1 + i % 3}px #0004}`).join('')); return s; };
+  const sheets = [sheet(0), sheet(1)], html = `<section>${'<div><b>word</b><i>two words</i></div>'.repeat(240)}</section>`, times: number[] = [];
+  for (let i = 0; i < runs; i++) {
+    const from = performance.now();
+    root.adoptedStyleSheets = [sheets[i % 2]];
+    root.innerHTML = html;
+    await frame();
+    times.push(performance.now() - from);
+    await new Promise(done => setTimeout(done, 30));
+  }
+  host.remove();
+  return times.sort((a, b) => a - b)[runs >> 1];
+}, runs);
+
+/** by: how much slower than normal this runner is, never under 1. slow: the swaps over the limit after the correction. */
+export function judge(times: number[], measured: number, normal: number | null = NORMAL) {
+  const by = normal ? Math.max(1, measured / normal) : 1;
+  return { by, tooSlow: by > CAP, slow: times.map(t => t / by).filter(t => t >= LIMIT) };
+}

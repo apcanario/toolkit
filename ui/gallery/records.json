@@ -1,5 +1,5 @@
 {
- "looks": 9,
+ "looks": 13,
  "parts": 12,
  "libraries": 1,
  "library": {
@@ -42,16 +42,32 @@
   "portfolio": {
    "kB": 58.1,
    "fonts_kB": 123.3
+  },
+  "minimal": {
+   "kB": 21.9,
+   "fonts_kB": 22.6
+  },
+  "fantasy": {
+   "kB": 116.5,
+   "fonts_kB": 15.4
+  },
+  "scifi": {
+   "kB": 93.9,
+   "fonts_kB": 61.1
+  },
+  "eightbit": {
+   "kB": 97.6,
+   "fonts_kB": 6.8
   }
  },
  "swap": {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "cpu": 6,
   "width": 390,
-  "runs": 63,
-  "looks": 9,
-  "median": 86,
-  "worst": 118,
+  "runs": 91,
+  "looks": 13,
+  "median": 111,
+  "worst": 185,
   "limit": 200
  }
 }
