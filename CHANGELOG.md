@@ -1,10 +1,10 @@
 # Changelog
 
 ## 2026-12-22 — Step S11: a direction is a whole front folder (no version)
-- `design/directions.py`: a direction is a front folder, drawn by hand (tokens, roles, components, markup, `app.toml`, fonts), and no longer a token file on the old component kit. It runs `ui/front-check.mjs` on the three (also beside the looks of `ui/fronts/`, so a direction is no copy of one of those), holds each colour to a token, and draws the three beside each other on the switchboard's own parts: `overview.png`, two pictures for each look, and `live.html` with every part live. `--only A` checks one look while a session draws it.
-- `design/words.mjs`: a word in a control has 6 px or more to each edge of it, at each width from 320 to 1440 px, also in the open sheet and note.
-- `design/new-system.py`: writes `design/tokens.json` and `roles.json`, and nothing else. A dark ground gives a light mode too.
-- `design/lock.py`: writes the look to `front/` of the product, with `tokens.css` and `app.css` (the look for a page with no shadow root), and the pictures of all parts at three widths to `design/approved/`.
+- `design/directions.py`: a direction is a front folder, drawn by hand (tokens, roles, components, markup, `app.toml`, fonts), and no longer a token file on the old component kit. It runs `ui/front-check.mjs` on the three (also beside the looks of `ui/fronts/`, so a direction is no copy of one of those), holds each colour to a token, refuses two looks with the same elements in 7 of 12 parts (a recoloured drawing), and draws the three beside each other on the switchboard's own parts: `overview.png`, two pictures for each look, and `live.html` with every part live. `--only A` checks one look while a session draws it.
+- `design/words.mjs`: a word in a control has 6 px or more to each edge of it, from 320 to 1440 px (each px of a phone, then each 15 px), also when it is chosen, and in the open sheet and note.
+- `design/new-system.py`: writes `design/tokens.json` and `roles.json`, and nothing else. A dark ground gives a light mode too; `[own]` names the colours of the look's own things.
+- `design/lock.py`: writes the look to `front/` of the product, with `tokens.css` and `app.css` (the look for a page with no shadow root), and the pictures of all parts at three widths to `design/approved/`. `--force` keeps `DESIGN.md`, the two `screens` files and each file of a person.
 - `design/check.py`: `lint` (files of the look, made files, copy of `ui/lib`, CSS and code of the app), `front` (in a browser), `screens` (the parts of `front/` as they are now against their pictures, and the screens of the app), `build`. `[design] kit` in a profile is now `lib`.
 - `design/fixtures/tern/`: three hand-drawn looks: a split-flap board, a paper ticket, the instruments of a bridge.
 - `design/README.md`: what a design session does, step by step, from the brief to the locked look.
