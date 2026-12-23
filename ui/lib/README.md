@@ -23,6 +23,8 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | toast | live region, one at a time, a time that stops on focus | native popover |
 | card, row | no code: a contract file only | |
 
+**What may come in.** A standard part: two apps need it, or one app and a WAI-ARIA pattern. An instrument (`instruments/`, a part that no form has: the first is `handpan`): one app is enough, and it worked in that app first. Its contract and the list: `docs/plans/2026-12-23-components.md`.
+
 **Use a part.** `import './slider.js'; import { mount } from './core.js'; mount(document);` and write the markup with `data-part` and `data-el`: `parts/<part>.html` is the bare markup, `parts/<part>.json` the contract. `mount()` gives back `stop()`; a second mount of one root throws.
 
 **Listen.** `el.addEventListener('partchange', e => …)` comes before the change; `preventDefault()` keeps the state as it is. The `detail` of each part is in its contract.

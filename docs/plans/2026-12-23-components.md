@@ -1,0 +1,173 @@
+# Plan: every component that the library does not have (step I1)
+
+Date: 2026-12-23. The library has twelve standard parts. This is the rest of what Pedro's apps have: what one plays, what one reads, and the plain pieces of a page. The handpan is built, in four looks; the rest is a list and an order. File and line are of `main` on this date: esc 93614ef, rdr bbac844, groovebox (grv) 8d42b19, rstr 203f4c1, ram 2e309fa, wado-ryu (wado) b305f05, learning f81a4d8, portfolio (pf) 84de6b2, 4rk4d3 02e8f23. "Lines" are logic and CSS, about. One app is not public and is not read here.
+
+**Looks** says what makes sense: **all** = each of the 13 looks draws its own; **beh.** = only the behaviour is worth sharing; **app** = it stays in its app. "Who" is a person outside these apps; "-" is nobody. A name in bold is in a batch of part 2.
+
+## 1. What the apps have
+
+### Played by hand
+
+| Name | What a person does | Source | Drawn in, lines | Needs | Who | Looks |
+|---|---|---|---|---|---|---|
+| **handpan** | hits round fields to play notes | esc `engine/main.js:118` | DOM 47 | audio | music toys, classrooms | all |
+| slide view | slides over bands to play notes | esc `engine/main.js:126` | DOM 18 | audio | children's instruments | all: a layout of the handpan |
+| **touch pad** | drags for two values | rdr `index.html:265` (4 fingers), grv `src/ui/components.tsx:259` | canvas 36, DOM 237 | - | synths, colour, light, robots | all |
+| **harmony pad** | drags over lanes that fit the chord | grv `src/ui/harmony.tsx:49`; its colour stops `:18` | DOM 440, 96 | chords | music lessons, stage | all |
+| **dial** | drags to turn a value | grv `src/ui/components.tsx:193` | SVG 369 | - | audio, light, camera | all |
+| **number to drag** | drags a number up or down | grv `src/ui/App.tsx:617` | DOM 88 | - | metronomes, quantities | all |
+| **fader, meter, send bar** | sets a level and sees the sound | grv `src/ui/components.tsx:360`, `:578`, `:316` | DOM 156, 121, 187 | level | mixers, podcast tools | all |
+| **punch pads** | holds or taps for an effect | grv `src/ui/punch.tsx:54` | DOM 242 | audio | sound boards | all |
+| **step grid** | taps steps on and off in rows | grv `src/ui/tabs/InstrumentTab.tsx:193`, `tabs/DeskPads.tsx:70` | DOM 98, 302 | a beat | beats, week and shift plans | all |
+| **queued switch** | taps; it waits for the next bar | grv `src/ui/components.tsx:398` | DOM 131 | a clock | lighting, planned changes | all |
+| **transport, beat lights** | plays, records, sees the beat | grv `src/ui/App.tsx:606`, `:625` | DOM 217, 55 | a clock | recorders, timers | all |
+| **play button** | starts and pauses; the shape changes | esc `engine/main.js:145`, grv `src/ui/App.tsx:608` | DOM 15 | - | players, timers | all |
+| drop, morph | starts a build; lets the song change itself | grv `src/ui/drop.tsx:12`, `morph.tsx:12` | DOM 248, 228 | audio | - | app |
+| section strip, chord editor | queues a section; edits a row of chords | grv `src/ui/App.tsx:86`, `tabs/ChordsTab.tsx:54` | DOM 288, 228 | song | song writers | app |
+| pull to shoot, paddle drag | aims and lets go; drags anywhere | 4rk4d3 `games/pool/pool.js:187`, `games/bricks/bricks.js:296` | canvas 137, 81 | frames | small games | beh. |
+
+### Seen, and touched a little
+
+| Name | What a person reads | Source | Drawn in, lines | Needs | Who | Looks |
+|---|---|---|---|---|---|---|
+| **lane with a playhead** | the notes of a bar as they pass | grv `src/ui/lanes.tsx:50`, rdr `screen.js:48` (bloom) | DOM 291, canvas 39 | notes, a clock | sequencers, video, lessons | all |
+| **radar** | rings that turn; taps the rim to add a hit | rdr `screen.js:91` | canvas 56 | notes, frames | loop makers | all |
+| strip of held notes | which notes sound, on a ruler | rdr `screen.js:136` | canvas 9 | notes | tuners, singers | all |
+| **breath ring** | a ring that grows and shrinks | esc `engine/main.js:173` | DOM 111 | a clock | sport, calm and sleep apps | all |
+| background scenes | a slow picture | esc `engine/visual.js:25`, 4rk4d3 `shared/pixel.js:349` | canvas 471, 194 | frames | players, waiting screens | beh.: the loop; a scene is of one look |
+| pixel screen | whole pixels at each size | 4rk4d3 `shared/pixel.js:44` | canvas 148 | - | pixel games | beh. |
+| hidden controls | a tap brings the controls back | esc `engine/main.js:222` | DOM 16 | - | video, photo, reading | beh. |
+| game launcher | living picture cards | 4rk4d3 `index.html:46` | canvas 625 | frames | - | app |
+
+### Drawn from data
+
+| Name | What a person reads | Source | Drawn in, lines | Needs | Who | Looks |
+|---|---|---|---|---|---|---|
+| **terrain map** | projects as peaks; taps one | pf `tools/topo.py:640` | SVG 690 | data | reports, team pages | all |
+| contour lines | slow lines of height | learning `kit/viz.py:3432`, `:3601`, wado `index.html:4287` | SVG 426, 23 | data | outdoor, reading sites | beh.: the sum; the line is of the look |
+| **flows, states, trees** | how a thing works | learning `kit/viz.py:1115`, pf `tools/viz.py:1729` | SVG 1351, 1850 | data | documentation | all |
+| **charts** | lines, bars, points, ranges | learning `kit/viz.py:2632` | SVG 720 | data | reports, news | all |
+| **timeline, era ribbon** | dates and periods in order | learning `kit/viz.py:741`, `kit/build.py:589` | SVG 403, DOM 30 | data | history, project plans | all |
+| wide figure frame | scrolls a wide figure; an edge says more | learning `kit/shell.js:82` | DOM 42 | - | tables on phones | beh. |
+| lineage chain | who followed whom | wado `index.html:2831` | DOM 25 | data | families, firms | all: a flow with one line |
+| belt bar | the order of the belts | wado `index.html:4196` | DOM 4 | data | - | app |
+
+### Pictures and files
+
+| Name | What a person does | Source | Drawn in, lines | Needs | Who | Looks |
+|---|---|---|---|---|---|---|
+| poster canvas | sees the design, taps for the large one | rstr `src/app/App.tsx:1123` | canvas 46 | a scene | card and ticket makers | beh. |
+| **large preview** | pinches, drags, swipes to the next | rstr `src/app/Preview.tsx:41` | canvas 363 | a picture | maps, plans, photos | all |
+| **thumbnails, kept designs** | chooses a small real picture; a hold deletes | rstr `src/app/App.tsx:496`, `:1206` | canvas 85, 46 | a scene | templates, filters | all |
+| **focus point** | taps the point that must stay in view | rstr `src/app/App.tsx:899` | canvas 63 | a photo | site editors, avatars | all |
+| **screenshot strip** | swipes pictures that snap | pf `tools/build.py:1119` | DOM 74 | pictures | product pages | all |
+| **picture tile, picture grid** | sees a picture with its facts; opens it | pf `tools/build.py:566`, wado `index.html:4376` | DOM 240, 21 | data | shops, galleries | all |
+| **colour chips, swatches** | picks a palette or one colour | rstr `src/app/App.tsx:687`, `:797`, esc `engine/main.js:243`, ram `www/js/app.js:1013` | DOM 17, 12 | data | theme and drawing tools | all |
+
+### Settings, lists and forms
+
+| Name | What a person does | Source | Drawn in, lines | Needs | Who | Looks |
+|---|---|---|---|---|---|---|
+| **native select** | picks from the list of the phone | ram `www/js/app.js:630`, rdr `index.html:78` | DOM 12 | - | each form | all |
+| **stepper** | goes on or back by one option or day | rstr `src/app/App.tsx:735`, ram `www/index.html:38` | DOM 10, 19 | data | bookings, quantities | all: a pager with no end |
+| slider with Auto | sets a value or gives it back | rstr `src/app/App.tsx:749` | DOM 18 | - | photo tools | all: slider and switch together |
+| **lock chips** | keeps a thing when all is shuffled | rstr `src/app/App.tsx:1137` | DOM 15 | data | generators | all |
+| preset switcher, dice | steps through presets or rolls one | grv `src/ui/vibes.tsx:254`, rdr `index.html:250`, rstr `src/app/App.tsx:347` | DOM 123 | data | radio, recipes | all: a pager and a button |
+| paged chips | "more" turns to the other chips | grv `src/ui/components.tsx:482` | DOM 155 | - | small screens | beh. |
+| chord cards | picks a row of chords by its blocks | grv `src/ui/tabs/SimpleChords.tsx:44` | DOM 117 | chords | music lessons | all: a choice with a picture |
+| **tick row, habit chips** | ticks; a line goes through | ram `www/js/app.js:200`, `:209` | DOM 90, 34 | data | lists, habits | all |
+| **list to edit** | renames, moves, removes, adds | ram `www/js/app.js:962`, grv `src/ui/sheets.tsx:113` | DOM 43, 144 | data | playlists, settings | all |
+| waiting list | opens an old note, moves it | ram `www/js/app.js:671` | DOM 80 | data | inboxes | all: rows in a disclosure |
+| day board, text layer | the day's tiles; a line of a poster | ram `www/js/app.js:215`, rstr `src/app/App.tsx:611` | DOM 143, 55 | data | - | app |
+| **speech capture** | speaks a note and sees the words | ram `www/js/app.js:817` | DOM 382 | microphone | notes, forms, access | all |
+| **filter panel, live search** | narrows a list by pills or words | wado `index.html:3259`, `:4110` | DOM 77, 20 | data | shops, libraries | all |
+| action toolbar, label of a group | the tools of a page; a heading with an icon | rstr `src/app/App.tsx:1144`, grv `src/ui/components.tsx:537` | DOM 13, 81 | - | editors, settings | all |
+
+### The page
+
+| Name | What a person does or reads | Source | Drawn in, lines | Needs | Who | Looks |
+|---|---|---|---|---|---|---|
+| **top bar, theme switch** | goes home, changes page and mode | pf `templates/base.html:17`, learning `kit/build.py:1644`, wado `index.html:2776` | DOM 23 | - | each site | all |
+| **drawer** | opens the menu, unfolds groups | learning `kit/shell.js:42`, wado `index.html:2666` | DOM 111 | data | large sites | all: a sheet at the side |
+| **breadcrumbs, contents** | sees the place; jumps to a part | learning `kit/build.py:260`, `kit/mdcourse.py:391`, pf `templates/deep.html:10` | DOM 26, 21 | data | shops, manuals | all |
+| **reader bar, progress** | reads one part; sees how far | learning `kit/shell.js:131`, wado `index.html:4511` | DOM 95, 9 | data | long articles, courses | all |
+| continue | goes back to the last page read | learning `kit/shell.js:249` | DOM 26 | store | books, video | beh. |
+| **questions to oneself** | answers, then opens the answer | learning `kit/mdcourse.py:168` | DOM 35 | data | teachers, exams | all |
+| **callout, pill** | a note beside the text; a short state | learning `kit/mdcourse.py:166`, `kit/build.py:680`, wado `index.html:3389`, `:3239` | DOM 5, 17 | - | articles, lists | all |
+| **copy box** | copies a text with one tap | learning `kit/mdcourse.py:429`, rstr `src/app/App.tsx:374` | DOM 22 | - | code and coupon pages | all |
+| **number band** | three large numbers | pf `tools/build.py:883`, learning `kit/build.py:601` | DOM 66 | data | reports, front pages | all |
+| **comparison table** | compares in columns; stacks on a phone | pf `tools/build.py:1706` | DOM 50 | data | prices, products | all |
+| **quote, dated list** | who said it; jobs beside dates | pf `tools/build.py:1518`, `:1824` | DOM 31, 94 | data | press pages, CVs | all |
+| session plan | timed blocks and their drills | wado `index.html:3687` | DOM 16 | data | coaches, events | all: a dated list |
+| **menu tile, need card** | a large tile that opens a page or starts | wado `index.html:2860`, learning `kit/build.py:661`, esc `engine/main.js:334` | DOM 98, 20 | - | handbooks, kiosks | all |
+| ground, title, foot of a page | what stands round the parts | each app | DOM | - | - | app: it is the look itself |
+
+### Behaviour with no look of its own
+
+Long press (grv `src/ui/components.tsx:107`, ram `www/js/app.js:96`, rstr `src/app/App.tsx:1212`); words that fit (ram `www/js/fit.js:6`, rstr `src/app/fit.ts:8`, grv `src/ui/fit.ts:123`, pf `tools/build.py:809`); swipe away and swipe back (ram `www/js/app.js:763`, wado `index.html:2599`, rstr `src/app/gesture.ts:62`); vibration (esc `engine/haptic.js:30`, 4rk4d3 `shared/haptics.js:39`, rdr `index.html:264`). Each is in three apps or more: they are helpers beside `core.js`, not parts.
+
+**Looked for and not there**: a calendar or a count of days in ram, a quiz with marks in learning, a score or pause part in 4rk4d3 (each game draws its own).
+
+## 2. The order, a batch for each session
+
+A session makes the behaviour, the contract, the tests, the look of the source app and two or three more looks. The other looks are drawn after Pedro has seen those. The order is by use for others, by how sure the source is, and one odd part early in each group.
+
+| Batch | Parts | Why here |
+|---|---|---|
+| 0 | handpan | done: it proves the contract for a DOM look and a canvas look |
+| 1 | touch pad, harmony pad | two apps have a pad, and it needs no data; lanes are a pad with steps |
+| 2 | dial, number to drag, fader and meter | outside music too; one source, with the role of a slider and no keys yet |
+| 3 | step grid, queued switch | plain buttons in rows: names and keys are sure; a week plan is the same grid |
+| 4 | lane with a playhead, transport, beat lights, play button | they show what batches 0 to 3 play, and share one clock |
+| 5 | native select, stepper, lock chips, colour chips | the holes that a form meets first; small |
+| 6 | tick row, list to edit, filter panel with search | three apps have lists, each does the keys anew |
+| 7 | top bar, drawer, breadcrumbs, contents, reader bar | a site needs them; drawer and sheet share the focus code |
+| 8 | number band, comparison table, quote, dated list, callout, pill, copy box, menu tile | contract and look, nearly no behaviour: many in one session |
+| 9 | terrain map | the most its own of the portfolio; the sum comes out of Python first |
+| 10 | flows, states, trees | two generators do the same: one must win |
+| 11 | charts, timeline, era ribbon | after 10, with its frame, words and widths |
+| 12 | large preview, screenshot strip, thumbnails | pinch, drag and swipe, one time, well |
+| 13 | breath ring, radar | small; the ring is of use far from music, the radar needs plain data first |
+| 14 | punch pads, focus point, questions to oneself, picture tile | each uses a part that is there by then: handpan, touch pad, disclosure, card |
+| 15 | speech capture | last: each browser hears in its own way, and it needs a real phone |
+
+Helpers (long press, words that fit, swipe, vibration) come with the first batch that needs them: 1, 7 and 12.
+
+## 3. The rule of entry
+
+A standard part needs two apps, or one app and a WAI-ARIA pattern. **For an instrument one app is enough, and it must have worked in that app first.** The other rules stay: behaviour only, with its tests and its contract in one pull request.
+
+## 4. The contract, for all of them
+
+A component has one of three depths, and the files are the same in each: a contract (`.json`), bare markup, a look in the folder of the look.
+
+- **Read** (number band, quote, table, figure, map): no library code, as card and row today. The data is markup: a list, a table, links. A drawn one keeps its words and links as real elements, and a drawing goes under them, made by the build or by the script of the look.
+- **Used** (select, drawer, list to edit): behaviour on native elements, `partchange`, state in ARIA. It is the contract of the twelve parts.
+- **Played or drawn live** (handpan, pad, dial, step grid, radar, preview): the contract of "used", and this:
+
+**I think live buttons with the drawing under or in them is the way**: the eye, the finger and the screen reader use the same box; a DOM look and a canvas look use the same library file; and it is how esc works today.
+
+1. **Fields.** Each thing that one can hit is a native element in the page, with its name: a `button`; for a value (pad, dial, fader) a native range for each axis; for a peak of the map a link. How many, their notes and their order are markup of the app. A hit is tested on the box as the look has it: round corners and `clip-path` count.
+2. **Behaviour**, `ui/lib/instruments/<part>.js`: fingers, slides, keys, clicks of a screen reader, tab stop, state. It has no colour, no sound and no data of an app. It sends `partchange` in the task of the input, and `preventDefault()` keeps the hit from the screen, as in each part.
+3. **State that a look can draw**: rest; `data-hit="hand"` or `"app"` with `--strength`; `data-down`; `:focus-visible`; `disabled`. For a value `--at`, as the slider has. Places of the handpan: `--turn`, `--rank`, `--fields`.
+4. **Look**, `<look>/instruments/<part>.{html,css,js}`: markup with places, CSS, and when it moves a script with one or both of `hit(field, note, still)` and `frame(part, fields, still)`. `wear(part, look)` puts it on. A canvas is `aria-hidden` under the fields and reads their boxes. The library has the one frame loop: it runs while a field sounds and stops at rest.
+5. **App**: the sound, in the listener of `partchange`; and `play(part, value, strength)` when it plays by itself. Less motion comes from the system or from `data-still`, and is told to the look as `still`.
+
+**The option that lost**: a canvas that owns the places and does its own hit test, with hidden buttons beside it for a screen reader. It is the way of rdr and of most canvas instruments, and it draws any form. But it has two maps of one instrument, and they drift; the focus has no place to show; and each look would do the hit test again.
+
+Files are in a folder of their own because the switchboard takes what is in `ui/lib/*.js` and `<look>/markup/`: an instrument is not in it yet.
+
+## 5. The four looks of the handpan
+
+| Look | Model (at the commits above) | Form | A hit |
+|---|---|---|---|
+| esc | `style.css:43-69`, `front/parts.css:55-67`, `engine/main.js:138,151` | the glass shell of the app | the field is lit, a ring of light leaves it |
+| grv | dial `src/ui/components.tsx:216`; pads `src/ui/tabs/DeskPads.tsx:70`, `src/style.css:2002`; window `src/ui/lanes.tsx:50` | eight pads round a dial, under a window | the pad fills and its colour runs out; the dial points; the window writes the note |
+| rstr | rings `src/engine/graphics/rings.ts`; discs `graphics/disc.ts`; third colour `graphics/overprint.ts`; stage `src/app/App.tsx:1123` | a poster of flat discs, large for low notes, on a canvas | rings in a second ink, from the place of the hand |
+| minimal | its own button and slider, `ui/concepts/minimal/components.css` | blocks on the grid, the low note in the middle | the block is struck down and climbs back in steps; the hand is the one colour |
+
+The page: `docs/plans/i1/handpan.html` (`build.py` writes it). Pictures beside the models: `docs/plans/i1/*-beside-*.jpg`.
+
+## 6. In the switchboard, later
+
+`board_build.py` reads `instruments/` of each look; `dress()` learns that the place of a field is for each field; the script of a look comes with its files and is put on with `wear()` after a swap; the tile is a square of two tracks. A look with no handpan: the tile stays away in that look, or nine more are drawn first.
