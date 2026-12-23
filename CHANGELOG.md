@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23 — Step S16b: fantasy and eightbit, drawn again (no version)
+- `ui/concepts/fantasy/`: the dragon with a face is gone. The look is a tide lamp, cut from one block of alabaster: by day the sun falls on the carving, by night the moon does, and what is chosen has the flame behind it. All that is carved is one strand, and it counts: one, two or three eyes for low, mid and high; 4 bows for a day, 7 for a week, 12 for a year; 31 crossings round the day of a month. What a hand moves is brass. The carvings are height fields with one light on them (`docs/plans/s16/fantasy_carve.py`), kept as WebP in the CSS. The face is Marcellus (OFL).
+- `ui/concepts/eightbit/`: one narrow house, for a machine with limits. Six colours of its own, four in a tile; one dot of 2 px, letters too; a person, a door and a window fill the same slot, 8 dots by 20, with a stepped arch, and each control has that arch; twelve pictures a second. The porter lights the windows and climbs the stairs, a shutter goes up and one sees who is there, the cat goes down one chimney and comes up in another. A new face, Slot, is as tall and thin as the windows. By night the three walls keep their colour, the paper goes dark and more windows are lit.
+- `ui/test_eightbit.py` and `ui/tests/board-eightbit.spec.ts` hold the limits: the files (colours, sizes, times), and each pixel of the 12 tiles in both modes at three sizes. The second found that the first drawing had centred words and thirds of a tile on half dots.
+- `docs/plans/s16/`: the scripts, the pictures, `fantasy-eightbit.html` with only these two looks, and `generic.py`, which draws the general 8-bit pictures of the line-up. The first scripts of the two looks in `docs/plans/s14/` are gone; `letters.py` there still draws the two small faces.
+
 ## 2026-12-23 — Step S7c: grv reads the app's own token file (no version)
 - `ui/fronts/grv/`: the source is `design/tokens.json` of groovebox at `bdc7257`, where look 6 is the app. The look uses the app's names (`--r`, `--gap`); `--hit` and `--shade` come from the app too. No value that the look uses changed.
 

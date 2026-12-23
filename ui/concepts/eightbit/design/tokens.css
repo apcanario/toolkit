@@ -1,12 +1,12 @@
 :host {
-  --ink: #0e0e1c;
-  --white: #ffffff;
-  --lamp: #ffd21e;
-  --red: #e2352b;
-  --blue: #3a6cff;
-  --green: #12a150;
-  --bg: #ffffff;
-  --fg: #0e0e1c;
+  --ink: #1f1435;
+  --bone: #f6ecd2;
+  --lamp: #ffc533;
+  --rust: #c4532c;
+  --verdigris: #24897b;
+  --lilac: #8576dc;
+  --bg: #f6ecd2;
+  --fg: #1f1435;
   --slim: "eightbit/Slim", ui-monospace, monospace;
   --block: "eightbit/Block", ui-monospace, monospace;
   --tall: "eightbit/Tall", ui-monospace, monospace;
@@ -17,18 +17,19 @@
   --dot: 2px;
   --bold-line: 4px;
   --cell: 16px;
-  --tick: 0.08s;
-  --walk: 0.48s;
-  --steps-2: steps(2, end);
+  --slot: 40px;
+  --short: 0.25s;
+  --walk: 0.5s;
+  --steps-3: steps(3, end);
   --steps-6: steps(6, end);
 }
 :host([data-mode="dark"]) {
-  --ink: #0e0e1c;
-  --white: #ffffff;
-  --lamp: #ffd21e;
-  --red: #e2352b;
-  --blue: #3a6cff;
-  --green: #12a150;
-  --bg: #0e0e1c;
-  --fg: #ffffff;
+  --ink: #1f1435;
+  --bone: #f6ecd2;
+  --lamp: #ffc533;
+  --rust: #c4532c;
+  --verdigris: #24897b;
+  --lilac: #8576dc;
+  --bg: #1f1435;
+  --fg: #f6ecd2;
 }
