@@ -6,7 +6,7 @@ const folder = (name: string) => new URL(`../${name}/`, import.meta.url);
 const inside = (name: string, places: string[]) => { const found = readdirSync(folder(name), { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name).sort(); return [...places.filter(n => found.includes(n)), ...found.filter(n => !places.includes(n))]; };
 export const MODES = ['light', 'dark'];
 export const PARTS = ORDER.parts;
-/** The looks of real apps, the invented ones, and all of them as the switches have them. */
+/** The looks of real apps, the playground systems, and all of them as the switches have them. */
 export const APPS = inside('fronts', ORDER.looks), CONCEPTS = inside('concepts', ORDER.concepts);
 export const LOOKS = [...APPS, ...CONCEPTS];
 /** What the app.toml of a look says is drawn for the gallery. */

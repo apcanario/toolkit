@@ -4,7 +4,7 @@ line = "A course site where each unit is a hill, each object a relief and each i
 live = "https://apcanario.github.io/learning/"
 source = "https://github.com/apcanario/learning"
 
-# Drawn for the gallery: the app does not have it. The page marks each cell.
+# Drawn for the gallery: the app does not have it. For us and the checks; the page does not show it.
 [new]
 modes = []
 parts = ["choice", "switch", "slider", "field", "toast"]

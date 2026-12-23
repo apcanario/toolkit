@@ -27,8 +27,15 @@ export const fixedWork = (page: Page, runs = 15) => page.evaluate(async runs => 
   return times.sort((a, b) => a - b)[runs >> 1];
 }, runs);
 
-/** by: how much slower than normal this runner is, never under 1. slow: the swaps over the limit after the correction. */
-export function judge(times: number[], measured: number, normal: number | null = NORMAL) {
-  const by = normal ? Math.max(1, measured / normal) : 1;
-  return { by, tooSlow: by > CAP, slow: times.map(t => t / by).filter(t => t >= LIMIT) };
+/** The times of the five swaps that were made at once after a slow one, by the number of the slow one. */
+export type Again = Record<number, number[]>;
+export const MOST = 3;
+const middle = (all: number[]) => [...all].sort((a, b) => a - b)[all.length >> 1];
+
+/** by: how much slower than normal this runner is, never under 1. again: the swaps over the limit after the correction; one of them can be a stall of a shared
+    machine, so its pair is measured five times more. slow: those whose middle of the five is over the limit too, or that have no second look. tooMany: more than MOST needed one. */
+export function judge(times: number[], measured: number, second: Again = {}, normal: number | null = NORMAL) {
+  const by = normal ? Math.max(1, measured / normal) : 1, over = (t: number) => t / by >= LIMIT;
+  const again = times.flatMap((t, i) => over(t) ? [i] : []);
+  return { by, tooSlow: by > CAP, again, slow: again.filter(i => !second[i]?.length || over(middle(second[i]))), tooMany: again.length > MOST };
 }

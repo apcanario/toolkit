@@ -32,8 +32,8 @@ UI = HERE.parent
 OUT = HERE / "out"
 MODES = ["light", "dark"]
 NEEDS = "needs JavaScript"
-INVENTED = "Invented"  # the name of the second group of switches
-NO_APP = "An invented look: no app has it."  # under the grid of a concept
+PLAYGROUND = "Playground"  # the name of the second group of switches is this and " systems"; a phone shows this alone
+PUSHED = "A playground system: the same library, pushed further."  # under the grid of a concept
 
 
 @dataclass
@@ -159,12 +159,11 @@ def records(board: Board) -> dict:
 
 # ---- the pieces of a page ------------------------------------------------------------------------------------------------------------------
 
-def captions(board: Board, look: Look) -> str:
-    """The name of each part, and what of it is drawn for the gallery. board.js makes the name a button."""
+def captions(board: Board) -> str:
+    """The name of each part. board.js makes it a button."""
     out = ""
     for part in board.bare:
-        mark = "new for the gallery" if part in look.app["new"]["parts"] else f"{look.mode} is new" if look.mode in look.app["new"]["modes"] else ""
-        out += f'<h2 class="cap" slot="{part}">{part.capitalize()}<span>{mark}</span>' + (f"<noscript><b>{NEEDS}</b></noscript>" if part in ("sheet", "toast") else "") + "</h2>"
+        out += f'<h2 class="cap" slot="{part}">{part.capitalize()}' + (f"<noscript><b>{NEEDS}</b></noscript>" if part in ("sheet", "toast") else "") + "</h2>"
     return out
 
 
@@ -172,7 +171,7 @@ def grid(board: Board, look: Look, styles: str, tag: str = "main") -> str:
     """The grid dressed in one look, as a declarative shadow root: complete with no script. `styles`: the elements that hold or link
     the CSS; the one with the look has data-look="<name>"."""
     cells = "".join(f'<div data-item="{p}"><div data-cell="{p}">{board_still.dress(bare, look.markup[p])}</div><slot name="{p}"></slot></div>' for p, bare in board.bare.items())
-    return f'<{tag} id="grid" data-mode="{look.mode}"><template shadowrootmode="open">{styles}<div data-grid>{cells}</div></template>{captions(board, look)}</{tag}>'
+    return f'<{tag} id="grid" data-mode="{look.mode}"><template shadowrootmode="open">{styles}<div data-grid>{cells}</div></template>{captions(board)}</{tag}>'
 
 
 def switches(board: Board, current: str = "", href=None) -> str:
@@ -186,7 +185,7 @@ def switches(board: Board, current: str = "", href=None) -> str:
     each = [(k.invented, one(i, k)) for i, k in enumerate(board.looks.values(), 1)]
     groups = f'<div class="looks" role="group" aria-label="Apps">{"".join(s for invented, s in each if not invented)}</div>'
     if any(k.invented for k in board.looks.values()):
-        groups += f'<div class="looks" role="group" aria-labelledby="invented"><span id="invented">{INVENTED}</span>{"".join(s for invented, s in each if invented)}</div>'
+        groups += f'<div class="looks" role="group" aria-label="{PLAYGROUND} systems"><span id="playground">{PLAYGROUND}<span> systems</span></span>{"".join(s for invented, s in each if invented)}</div>'
     return (f'<div id="themes"{"" if href else " data-part=" + chr(34) + "choice" + chr(34)} aria-label="Look">{groups}</div>'
             '<button id="mode" type="button" data-part="button" aria-pressed="false" aria-label="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>'
             '<path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><p id="said" role="status"></p>')
@@ -194,11 +193,11 @@ def switches(board: Board, current: str = "", href=None) -> str:
 
 def dots(board: Board, dark: str = ':root[data-mode="dark"]') -> str:
     """The numbers of the switch bar, and the colours of the dots in both modes. On a phone the apps and the mode switch share two rows (--rows),
-    and the concepts come under them, their name in the first cell (--more: the rows of it)."""
+    and the concepts come under them, beside their name (--more: the rows of it)."""
     m = sum(k.invented for k in board.looks.values())
     n = len(board.looks) - m
     cols = min(5, max(3, (n + 2) // 2))
-    return f":root{{--n:{n};--m:{m};--cols:{cols};--rows:{-(-(n + 1) // cols)};--more:{-(-(m + 1) // cols) if m else 0}}}\n" + "\n".join(
+    return f":root{{--n:{n};--m:{m};--cols:{cols};--rows:{-(-(n + 1) // cols)};--more:{-(-m // (cols - 1))}}}\n" + "\n".join(
         "".join(f'{at}[data-of="{k.name}"] i:nth-child({i}){{background:{c}}}' for i, c in enumerate(k.dots[mode], 1)) for k in board.looks.values() for mode, at in (("light", ""), ("dark", dark + " ")))
 
 
@@ -248,7 +247,7 @@ def under(board: Board, look: Look) -> str:
     if swap := r.get("swap"):
         rows.append(("Swap", f"{swap['median']} ms median, {swap['worst']} ms worst, {swap['runs']} runs, CPU {swap['cpu']}x slower"))
     listed = "".join(f"<div><dt>{escape(a)}</dt><dd>{escape(b)}</dd></div>" for a, b in rows)
-    return ((f"<p>{NO_APP}</p>" if look.invented else "") + f'<h2>Foundations <span>{escape(look.word)}</span></h2><div class="founds">{board_foundations.drawn(foundations(look))}</div>'
+    return ((f"<p>{PUSHED}</p>" if look.invented else "") + f'<h2>Foundations <span>{escape(look.word)}</span></h2><div class="founds">{board_foundations.drawn(foundations(look))}</div>'
             f'<h2>Records</h2><dl class="records">{listed}</dl>')
 
 
