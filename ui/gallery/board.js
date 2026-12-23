@@ -31,11 +31,15 @@ const CUT = sheetOf(':host, *, *::before, *::after, *::backdrop { transition: no
 const still = grid.querySelector('[data-look]'), dressed = still.dataset.look;
 /** The instruments of the library: their CSS, and the bare markup of each. */
 export const instruments = played ?? { css: '', bare: {} };
-/** The place of a field is for each field but the one in the centre, so the markup of a look has it as often as the part has fields. What a look has of its own (a canvas) is no place. */
+/** The place of a field is for each field but the one in the centre, that of a lane for each lane and that of a finger for each finger, so the markup of a look has it as often as the part has them: also not at all.
+    What a look has of its own (a canvas) is no place. */
 function spread(html, bare) {
-  const own = template(html), live = template(bare).content, one = own.content.querySelector('[data-el="field"]:not([data-centre])');
-  const more = live.querySelectorAll('[data-el="field"]:not([data-centre])').length - 1;
-  for (let i = 0; i < more; i++) one.after(one.cloneNode(true));
+  const own = template(html), live = template(bare).content;
+  for (const at of ['field', 'lane', 'finger'].map(name => `[data-el="${name}"]:not([data-centre])`)) {
+    const one = own.content.querySelector(at), many = live.querySelectorAll(at).length;
+    for (let i = 1; one && i < many; i++) one.after(one.cloneNode(true));
+    if (!many) one?.remove();
+  }
   for (const el of own.content.querySelectorAll('[data-el]')) if (!live.querySelector(`[data-el="${el.dataset.el}"]`)) el.removeAttribute('data-el');
   return own;
 }

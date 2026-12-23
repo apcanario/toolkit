@@ -14,8 +14,9 @@ export const look = {
     const pan = part.querySelector('.round'), wide = pan.clientWidth || pan.getBoundingClientRect().width;
     if (!wide || sized.get(part) === wide && part.querySelector('.skin').hasAttribute('d')) return;
     sized.set(part, wide);
+    const sizes = fields.map(f => f.el.offsetWidth); // all sizes are read before the first drawing is written: else the browser works out the page again for each ball
     dress(pan, wide, n => ({ wall: disc(n, n / 2), felt: disc(n, n / 2 - 5) }));
-    for (const { el } of fields) dress(el.querySelector('.orb'), el.offsetWidth, n => {
+    for (const [i, { el }] of fields.entries()) dress(el.querySelector('.orb'), sizes[i], n => {
       const r = n / 2 - 1, m = n / 2, g = Math.round(m * 0.42);
       return { shade: disc(n + 4, r, m + 1.5, m + 2), rim: disc(n, r), skin: disc(n, r - 1), low: disc(n, r - 1, m, m, (x, y) => Math.hypot(x + 0.5 - m + 1, y + 0.5 - m + 2) > r - 2.2), hi: `M${m - g} ${m - g - 2}h4v1h-1v1h-3v3h-2v-3h1v-1h1z`, 'white-of': disc(n, r * 0.62),
         glint: n < 24 ? '' : [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, y]) => `M${Math.round(m + x * r * 0.78) - 1} ${Math.round(m + y * r * 0.78) - 1}h2v2h-2z`).join('') };

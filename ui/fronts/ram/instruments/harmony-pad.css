@@ -13,7 +13,7 @@
 .band[data-hit] { box-shadow: inset 0 0 0 6px var(--press); } .band:not([data-wide])[data-hit] { background: var(--fill); color: var(--on-fill); box-shadow: inset 0 var(--line-width) 0 var(--press); }
 .band[data-chosen] > .called { text-decoration: underline var(--line-width-strong); text-underline-offset: 4px; }
 /* the box of a finger goes behind the name, which has the ground of its band */
-.called { background: inherit; padding: 1px 6px; margin: 0 -6px; }
+.called { background: inherit; padding: 0 6px; margin: 0 -6px; } .band:not([data-wide]) > .called { line-height: .8; }
 .bands::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 var(--line-width) var(--text); }
 /* two rules, dark and light: one of them is seen on each band */
 .token { display: none; position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 60px; height: 60px; translate: -50% 50%; border: 5px solid var(--press); outline: var(--line-width) solid var(--stock); }

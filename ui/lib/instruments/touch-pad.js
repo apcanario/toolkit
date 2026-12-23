@@ -177,7 +177,12 @@ define(PART, {
     // one tab stop: the axis that had the focus last
     if (!ranges.some(r => r.getAttribute('tabindex') === '0') || ranges.every(r => r.getAttribute('tabindex') === '0')) ranges.forEach((r, i) => set(r, 'tabindex', i ? -1 : 0));
     const now = lanesOf(part), was = lanes.get(part), fresh = now.map(l => `${laneValue(l)} ${l.textContent} ${l.hasAttribute('data-wide')} ${l.dataset.at}`).join('|');
-    if (was?.fresh === fresh && was.list.every((l, i) => l === now[i])) { if (!fingersOf(part).length) words(part, now.length ? laneAt(part, placeOf(ranges[1])) : null); return; }
+    // where the lanes are is a question that costs a layout. It is asked only when the lanes, a range or its words are other ones: not when a look puts the same parts in new places
+    const said = () => ranges.map(r => [r.value, r.min, r.max, r.dataset.text, r.getAttribute('aria-valuetext')].join(' ')).join('|');
+    if (was?.fresh === fresh && was.list.every((l, i) => l === now[i])) {
+      if (was.said !== said() && !fingersOf(part).length) { words(part, now.length ? laneAt(part, placeOf(ranges[1])) : null); was.said = said(); }
+      return;
+    }
     lanes.set(part, { fresh, list: now });
     places(ranges[1], now);
     // the lanes are new. A finger that is held keeps its height, and is told the lane that it is in now
