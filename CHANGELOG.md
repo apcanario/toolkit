@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23 — The drift page names a repo behind the template only when an update would bring it something (no version)
+- `drift/drift.py`: the template check compares `copier.yml`, `template/files/` and `template/tasks.py`. Before, a change of `template/adopt.py`, its README or its tests marked every repo, and none of them ever reaches a repo.
+- `template/tasks.py`: the changelog line of an update stands last under `[Unreleased]`. Before, it came first with a heading of its own, and the repo's own lines stood under that heading. An update that brings only a new commit number writes no line.
+
 ## 2026-12-23 — Step G11: library repairs, after the first real app (no version)
 esc runs on `ui/lib/` and found what it lacks. Each repair has a test that was red before (`ui/tests/lib-apps.spec.ts`, `ui/test_take.py`).
 - `sheet.js`: an empty listener for clicks on the dialog itself. iOS sends no click there when only the document listens, so a tap on the scrim did nothing. The contract says what `showModal()` does to the focus and to the scroll place, and what `closedby` does to the back button of Android. An opener that comes later gets its `aria-haspopup` also when it stands in no part.

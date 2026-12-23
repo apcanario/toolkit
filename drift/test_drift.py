@@ -141,9 +141,9 @@ class Differences(Case):
             git = lambda *a: subprocess.run(["git", "-C", tmp, "-c", "user.name=t", "-c", "user.email=t@example.invalid", *a],
                                             check=True, capture_output=True, text=True).stdout.strip()
             git("init", "-q")
-            (kit / "template").mkdir()
+            (kit / "template" / "files").mkdir(parents=True)
             commits = []
-            for body, where in (("one", "template/a"), ("other", "lean.md"), ("two", "template/a")):
+            for body, where in (("one", "template/files/a"), ("other", "template/adopt.py"), ("two", "template/files/a")):
                 (kit / where).write_text(body)
                 git("add", "-A")
                 git("commit", "-q", "-m", body)
@@ -154,7 +154,13 @@ class Differences(Case):
             found = drift.template(answers(commits[1]), kit)
             self.assertEqual([f[2] for f in found], [f"template {commits[1]} is behind the toolkit's commit"])
             git("reset", "-q", "--hard", commits[1])
-            self.assertEqual(drift.template(answers(commits[0]), kit), [])  # a commit that changes no template file
+            self.assertEqual(drift.template(answers(commits[0]), kit), [])  # adopt.py never reaches a product
+            for where in ("copier.yml", "template/tasks.py"):
+                git("reset", "-q", "--hard", commits[1])
+                (kit / where).write_text("new")
+                git("add", "-A")
+                git("commit", "-q", "-m", where)
+                self.assertEqual(len(drift.template(answers(commits[1]), kit)), 1, where)
             with self.assertRaises(drift.NotChecked):
                 drift.template(answers("0000000"), kit)
             self.assertIn("names no template commit", drift.template({".copier-answers.yml": b"name: demo\n"}, kit)[0][2])

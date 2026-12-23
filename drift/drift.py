@@ -187,13 +187,17 @@ def version_of(toolkit):
     return json.loads((toolkit / "package.json").read_text(encoding="utf-8"))["version"]
 
 
+# what `copier update` renders or runs. The rest of template/ (README, adopt.py, the tests) never reaches a product.
+TEMPLATE = ("copier.yml", "template/files", "template/tasks.py")
+
+
 def template(files, toolkit):
-    """The commit that `copier` wrote in .copier-answers.yml against this toolkit: do copier.yml or template/ differ?"""
+    """The commit that `copier` wrote in .copier-answers.yml against this toolkit: does a file of TEMPLATE differ?"""
     hit = re.search(r"(?m)^_commit:\s*['\"]?([^'\"\s]+)", text(files, ".copier-answers.yml"))
     if not hit:
         return [("template", "template", ".copier-answers.yml names no template commit", "template")]
     have = hit.group(1)
-    got = subprocess.run(["git", "-C", str(toolkit), "diff", "--quiet", have, "HEAD", "--", "copier.yml", "template"],
+    got = subprocess.run(["git", "-C", str(toolkit), "diff", "--quiet", have, "HEAD", "--", *TEMPLATE],
                          capture_output=True, text=True)
     if got.returncode == 0:
         return []
