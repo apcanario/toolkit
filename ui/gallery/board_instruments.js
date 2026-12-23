@@ -25,15 +25,15 @@ if (root && names.length) {
     root.append(item);
   }
   const cells = cellsOf(root);
-  let near = false, stale = true, on = null;
+  let near = false, stale = true, on = null, struckAt = -Infinity;
   const show = () => {
     if (!near) { stale = true; return; }
     stale = false;
     const other = on !== now.theme, drawn = cells.filter(one => worn(now.theme, one.part));
     host.dataset.mode = now.mode;
     if (other) {
-      // the hits of the look before end here
-      for (const a of root.getAnimations()) a.cancel();
+      // the hits of the look before end here. The question alone makes the browser work out all styles, in the middle of a change: it is asked only when somebody played
+      if (performance.now() - struckAt < 5000) for (const a of root.getAnimations()) a.cancel();
       root.adoptedStyleSheets = [...new Set(drawn.flatMap(one => worn(now.theme, one.part)))];
       for (const one of drawn) dress(one, now.theme);
       on = drawn.length ? now.theme : null;
@@ -47,6 +47,7 @@ if (root && names.length) {
   new IntersectionObserver(list => { near = list.at(-1).isIntersecting || section.hidden; if (near && stale) show(); }, { rootMargin: '60% 0px' }).observe(section);
   mount(root);
   listen(root);
+  root.addEventListener('partchange', () => { struckAt = performance.now(); });
   const button = document.getElementById('sound');
   button.addEventListener('click', () => button.setAttribute('aria-pressed', sound(!sound())));
   for (const type of ['pointerup', 'keydown']) addEventListener(type, wake, true);
