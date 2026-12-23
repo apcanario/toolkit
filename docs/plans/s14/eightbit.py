@@ -56,7 +56,7 @@ parts["slider"] = tile("slider", "red", '<div data-el="slider" class="street"><i
     + f'<i class="road"></i><i class="walker">{s("lighter")}</i><input data-el="input" class="range"></div>')
 
 SCENES = [
-    f'<i class="scene day">{s("sun")}{s("cloud")}<i class="roof"></i>{s("cock")}</i>',
+    f'<i class="scene day">{s("sun")}{s("moon")}{s("cloud")}<i class="roof"></i>{s("cock")}</i>',
     '<i class="scene week"><i class="line"></i>' + "".join(f'<i class="peg">{x}</i>' for x in (s("shirt"), "", s("trousers"), s("socks"), "", s("dress"), "")) + "</i>",
     f'<i class="scene year">{s("case")}{s("case")}{s("cup")}<i class="shelf"></i></i>']
 parts["tabs"] = tile("tabs", "blue", "\n  ".join(f'<div data-el="panel" class="view">{w}<h3 data-el="title" class="head"></h3><p data-el="text" class="slim say"></p></div>' for w in SCENES)
@@ -69,17 +69,17 @@ parts["sheet"] = tile("sheet", "red", f'<i class="house">{windows(48)}</i>\n  ' 
 parts["disclosure"] = tile("disclosure", "green", "\n  ".join(
     f'<details data-el="disclosure" class="flat"><summary data-el="summary" class="landing">{s("shut")}{s("ajar")}</summary><div data-el="body" class="slim inside">{s(n)}</div></details>' for n in ("radio", "bowl")))
 
-parts["pager"] = tile("pager", "blue", '<div data-el="pager" class="well"><output data-el="output" class="tall"></output><i class="stairs">' + "".join(f'<i class="stair" style="--n:{i}"></i>' for i in range(5)) + f'{s("lodger", "climber")}{s("cat")}</i>'
+parts["pager"] = tile("pager", "blue", f'<div data-el="pager" class="well"><output data-el="output" class="tall"></output>{s("cloud")}<i class="stairs">' + "".join(f'<i class="stair" style="--n:{i}"></i>' for i in range(5)) + f'{s("lodger", "climber")}{s("cat")}</i>'
     + b("plate back", s("next"), "step") + b("plate on", s("next"), "step") + "</div>")
 
 parts["field"] = tile("field", "red", '<div data-el="field" class="number-of"><label data-el="label" class="tag"></label><div class="enamel"><input data-el="input" class="number"></div>'
     '<div class="notes"><p data-el="hint" class="tag"></p><p data-el="error" class="tag wrong"></p></div></div>')
 
-parts["card"] = tile("card", "blue", f'<article data-el="card" class="bath"><i class="tiles"></i>{s("tub")}<i class="drip"></i><h3 data-el="title" class="head"></h3><p data-el="text" class="slim say"></p><p data-el="meta" class="slim meta"></p></article>')
+parts["card"] = tile("card", "blue", f'<article data-el="card" class="bath"><i class="tiles"></i>{s("tub")}{s("cat")}{s("plant")}<i class="drip"></i><h3 data-el="title" class="head"></h3><p data-el="text" class="slim say"></p><p data-el="meta" class="slim meta"></p></article>')
 
 parts["row"] = tile("row", "green", '<ul data-el="list" class="hall">' + "".join(f'<li data-el="row" class="lodge">{s(n)}<span data-el="name" class="what"></span><span data-el="meta" class="slim when"></span></li>' for n in ("stretch", "write", "run")) + "</ul>")
 
-parts["toast"] = tile("toast", "red", f'<i class="post">{s("pigeon")}<i class="lid"></i><i class="slot"><i class="letter"></i></i></i>\n  ' + b("plate save", el="opener"),
+parts["toast"] = tile("toast", "red", f'<i class="post">{s("pigeon")}<i class="lid"></i><i class="slot"><i class="letter"></i></i>{s("envelope")}</i>\n  ' + b("plate save", el="opener"),
     f'\n<div data-el="toast"><div data-el="note" class="note red">{s("fly")}<span data-el="text" class="said"></span>' + b("plate", el="action") + b("plate shut-it", s("cross"), "close") + "</div></div>")
 
 if __name__ == "__main__":

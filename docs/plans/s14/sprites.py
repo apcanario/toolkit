@@ -456,22 +456,6 @@ FLY = """
 .......#ooooooo#
 .......#########
 """
-BOX = """
-......################......
-....##rrrrrrrrrrrrrrrr##....
-...#rrrrrrrrrrrrrrrrrrrr#...
-..#rrr################rrr#..
-..#rrr#oooooooooooooo#rrr#..
-..#rrr################rrr#..
-..#rrrrrrrrrrrrrrrrrrrrrr#..
-..#rrrrrrrrrrrrrrrrrrrrrr#..
-..#rrrrryyyyyyyyyyyyrrrrr#..
-..#rrrrryy########yyrrrrr#..
-..#rrrrryyyyyyyyyyyyrrrrr#..
-..#rrrrrrrrrrrrrrrrrrrrrr#..
-..#rrrrrrrrrrrrrrrrrrrrrr#..
-..########################..
-"""
 TUB = """
 ..............................####......
 .............................#....#.....
@@ -520,11 +504,23 @@ SMOKE = """
 .....ffff.
 """
 CLOUD = """
-........ffffff..........
-......ff......ff........
-..ffff..........fff.....
-.f.................ff...
-f....................f..
-f.....................f.
-.ffffffffffffffffffffff.
+........oooooo..........
+......oooooooooo........
+..oooooooooooooooo......
+.ooooooooooooooooooo....
+oooooooooooooooooooooo..
+ooooooooooooooooooooooo.
+.oooooooooooooooooooooo.
+"""
+ENVELOPE = """
+################
+#oo##########oo#
+#oooo######oooo#
+#oooooo##oooooo#
+#oooooooooooooo#
+#oooooooooooooo#
+#oooooo##oooooo#
+#oooooo##oooooo#
+#oooooooooooooo#
+################
 """
