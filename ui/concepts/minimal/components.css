@@ -1,6 +1,6 @@
-/* One drop: a sheet of paper, one ink, one size of type, and one drop of that ink in each control. The drop is the state. It moves, it is pressed flat, it stretches, it splits,
-   it opens to a ring; its amount stays the same. A press squashes it. Chosen and on: the drop is there, and whole. Off: a ring. At night the page is full of ink, and the drop is
-   what is left of the paper. No line, no box, no shadow, no second size of type, no grey. */
+/* One drop: a sheet of paper, one ink, one size of type, and one drop of that ink in each control. The drop is the state, and it is never given more ink: it moves, it is pressed flat, it
+   stretches, it splits, it runs out and leaves its edge. A round drop says what is; a drop with a point does something, and the point says where to. A press squashes it. At night
+   the page is full of ink, and the drop is what is left of the paper. No line, no box, no shadow, no second size of type, no grey. */
 @font-face { font-family: "minimal/Familjen Grotesk"; font-weight: 500; font-display: swap; src: url(fonts/familjen-grotesk-latin-500-normal.woff2) format("woff2"); }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; -webkit-tap-highlight-color: transparent; }
@@ -13,12 +13,16 @@ h2, h3 { font: inherit; }
 :is(button, summary):focus-visible { outline: var(--ring) solid var(--ink); outline-offset: -4px; border-radius: 24px; }
 :is(button, summary, input):disabled { color: var(--thin); cursor: default; }
 
-/* ---- The drop. --d is its size as a disc. Open to a ring it is 5/4 as wide with a hole of 3/4: the same ink ---- */
+/* ---- The drop. --d is its size. Off, the ink is gone and its edge is left ---- */
 .drop { --size: var(--d); width: var(--size); height: var(--size); border-radius: 50%; border: calc(var(--d) / 2) solid var(--ink); background: var(--ink); transform-origin: 50% 100%; transition: scale var(--roll) var(--land), translate var(--roll) var(--land), width var(--roll) var(--land), height var(--roll) var(--land), border-width var(--roll) var(--land), left var(--roll) var(--land), border-radius var(--roll) var(--land); }
-.drop.open, [aria-pressed="false"] > .drop:not(.play), [aria-checked="false"] > .drop { --size: calc(var(--d) * 1.25); border-width: calc(var(--d) / 4); background: none; }
+[aria-pressed="false"] > .drop:not(.play), [aria-checked="false"] > .drop { border-width: max(3px, var(--d) * .09); background: none; }
 :is(button, summary):active > .drop { scale: 1.3 .77; transition-duration: var(--quick); }
 @media (hover: hover) { :is(button, summary):hover:not(:active, :disabled, [aria-disabled="true"]) > .drop { scale: .9 1.11; } }
 :disabled > .drop, [aria-disabled="true"] > .drop { border: 1.5px solid var(--thin); background: none; }
+/* a point: on, back, or up, where it hangs */
+.on.drop { border-bottom-right-radius: 0; rotate: -45deg; } .back.drop { border-bottom-left-radius: 0; rotate: 45deg; } .hang.drop { border-top-left-radius: 0; rotate: 45deg; }
+:is(.on, .back, .hang).drop { transform-origin: 50% 50%; } button:active > .on.drop { scale: 1; translate: 7px 0; } button:active > .back.drop { scale: 1; translate: -7px 0; } button:active > .hang.drop { scale: .9; translate: 0 8px; }
+@media (hover: hover) { button:hover:not(:active, :disabled, [aria-disabled="true"]) > .on.drop { scale: 1; translate: 3px 0; } button:hover:not(:active, :disabled, [aria-disabled="true"]) > .back.drop { scale: 1; translate: -3px 0; } button:hover:not(:active, :disabled) > .hang.drop { scale: 1.04; translate: 0 2px; } }
 /* at work: the drop is in three, and they go round */
 [aria-busy="true"] { cursor: progress; }
 [aria-busy="true"] > .drop.drop.drop { --b: calc(var(--d) * .29); border: 0; border-radius: 0; width: calc(var(--d) * 1.25); height: calc(var(--d) * 1.25); transform-origin: 50% 50%; background: radial-gradient(circle at 50% 23.5%, var(--ink) var(--b), transparent calc(var(--b) + .7px)), radial-gradient(circle at 24% 70%, var(--ink) var(--b), transparent calc(var(--b) + .7px)), radial-gradient(circle at 76% 70%, var(--ink) var(--b), transparent calc(var(--b) + .7px)); animation: round 1.6s linear infinite; clip-path: none; }
@@ -30,6 +34,7 @@ h2, h3 { font: inherit; }
 .act > .drop { position: absolute; left: var(--edge); top: var(--edge); }
 .act.less { --d: min(21cqw, 20cqh); }
 .play.drop { width: calc(var(--d) * 1.17); height: calc(var(--d) * 1.35); border: 0; border-radius: 0; background: var(--ink); clip-path: polygon(0 0, 50% 25%, 50% 75%, 50% 75%, 50% 25%, 100% 50%, 100% 50%, 0 100%); transition: scale var(--roll) var(--land), clip-path var(--roll) var(--pour); }
+.act:active > .play.drop { scale: .92 1; translate: 6px 0; }
 [aria-pressed="true"] > .play { clip-path: polygon(0 0, 36% 0, 36% 100%, 64% 100%, 64% 0, 100% 0, 100% 100%, 0 100%); }
 :disabled > .play { background: var(--thin); }
 
@@ -45,43 +50,40 @@ h2, h3 { font: inherit; }
 .level:has(.word:nth-of-type(3)[aria-checked="true"]) > .drop { left: calc((100% - 8px) * 5 / 6 + 4px - var(--d) / 2); top: var(--edge); }
 .level:has(.word[aria-checked="true"]:active) > .drop { scale: 1.3 .77; }
 .many { --d: min(23cqw, 37cqh - 44px); }
-.many .word .drop { order: -1; margin-bottom: calc((var(--d) - var(--size)) / 2); --size: calc(var(--d) * var(--part, 1)); border-width: calc(var(--size) / 2); }
-.many .word[aria-pressed="false"] .drop { --size: 0px; }
+.many .word .drop { order: -1; margin-bottom: calc((var(--d) - var(--size)) / 2); --size: calc(var(--d) * var(--part, 1)); border-width: calc(var(--size) / 2); background: var(--ink); }
+.many .word[aria-pressed="false"] .drop { border-width: 3px; background: none; }
 .many:has(.word[aria-pressed="true"] ~ .word[aria-pressed="true"]) { --part: .707; }
 .many:has(.word[aria-pressed="true"] ~ .word[aria-pressed="true"] ~ .word[aria-pressed="true"]) { --part: .577; }
 
-/* ---- Switch: the drop rolls from one end to the other, and the word makes room. At the far end it is whole, at the near end a ring ---- */
+/* ---- Switch: the drop rolls to the far end. At the near end only its edge is left ---- */
 .three { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); }
-.flip { position: relative; --d: min(19cqh, 21cqw); display: flex; align-items: center; padding-left: var(--edge); transition: padding var(--roll) var(--land); }
-.flip > .drop { position: absolute; top: calc(50% - var(--size) / 2); left: calc(100% - var(--size) - var(--edge)); }
-.flip[aria-checked="false"] { padding-left: calc(var(--edge) + var(--d) * 1.25 + 10px); }
-.flip[aria-checked="false"] > .drop { left: var(--edge); }
+.flip { position: relative; --d: min(23cqh, 24cqw); display: flex; align-items: center; padding-left: var(--edge); }
+.flip > .drop { position: absolute; top: calc(50% - var(--d) / 2); left: calc(100% - var(--d) - var(--edge)); }
+.flip[aria-checked="false"] > .drop { left: 48%; }
 @media (hover: hover) { .flip:hover:not(:active, :disabled) > .drop { scale: 1; translate: -5px 0; } .flip[aria-checked="false"]:hover:not(:active, :disabled) > .drop { translate: 5px 0; } }
 
-/* ---- Slider: the drop lies on the floor of the page, and what it says is where the hand holds it. A long one is a thin one ---- */
-.pool { --k: .58; --w: calc(100cqw - 2 * var(--edge)); --s: calc((var(--k) + var(--at) * (1 - var(--k))) / var(--k)); --y: calc((var(--s) - sqrt(var(--s) * var(--s) - .6742)) / .4292); --high: calc(var(--w) * var(--k) * var(--y)); --long: calc(var(--w) * var(--k) * var(--s)); position: absolute; inset: 0; }
-.pool .what { position: absolute; left: var(--edge); top: 10px; }
-.lie { position: absolute; left: var(--edge); bottom: var(--edge); width: var(--long); height: var(--high); border-radius: 999px; background: var(--ink); transform-origin: 50% 100%; transition: scale var(--quick); }
-.pool .read { position: absolute; bottom: calc(var(--edge) + var(--high) / 2); right: calc(var(--w) + var(--edge) - var(--long) + var(--high) * .34); translate: 0 50%; color: var(--paper); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.pull { position: absolute; left: var(--edge); bottom: 0; width: var(--w); height: calc(var(--w) * var(--k) + 2 * var(--edge)); -webkit-appearance: none; appearance: none; background: none; outline: 0; cursor: pointer; }
-.pull::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: calc(var(--w) * var(--k) + 2 * var(--edge)); background: none; }
-.pull::-moz-range-thumb { width: 44px; height: 100%; border: 0; background: none; }
-.pool:has(.pull:active) .lie { scale: 1.02 .84; }
+/* ---- Slider: the drop stands at nothing, and lies down to its full length at all. It ends where the value is; the small dot is as far as it goes ---- */
+.pool { --w: calc(100cqw - 2 * var(--edge)); --top: calc(100cqh - 44px - var(--edge)); --long: max(14px, var(--w) * var(--at)); --high: min(var(--top), var(--top) * .3 / max(var(--at), .01)); position: absolute; inset: 0; }
+.pool .what { position: absolute; left: var(--edge); top: 10px; } .pool .read { position: absolute; right: var(--edge); top: 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lie { position: absolute; left: var(--edge); bottom: var(--edge); width: var(--long); height: var(--high); border-radius: 999px; background: var(--ink); transform-origin: 0 100%; transition: scale var(--quick); }
+.pool::after { content: ""; position: absolute; right: var(--edge); bottom: var(--edge); width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+.pull { position: absolute; left: calc(var(--edge) - 10px); bottom: 0; width: calc(var(--w) + 20px); height: calc(var(--top) + var(--edge)); -webkit-appearance: none; appearance: none; background: none; outline: 0; cursor: pointer; }
+.pull::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: calc(var(--top) + var(--edge)); background: none; }
+.pull::-moz-range-thumb { width: 20px; height: 100%; border: 0; background: none; }
+.pool:has(.pull:active) .lie { scale: 1 .84; }
 .pool:has(.pull:focus-visible) .lie { outline: var(--ring) solid var(--ink); outline-offset: 3px; }
-.pool:has(.pull:disabled) :is(.what, .read) { color: var(--thin); } .pool:has(.pull:disabled) .lie { background: none; box-shadow: inset 0 0 0 1.5px var(--thin); }
-@container (min-width: 340px) { .pool { --k: .42; } .pool .what { left: auto; right: var(--edge); } }
-@container (min-width: 440px) and (max-height: 236px) { .pool { --k: .3; } }
+.pool:has(.pull:disabled) { color: var(--thin); } .pool:has(.pull:disabled) .lie { background: none; box-shadow: inset 0 0 0 1.5px var(--thin); } .pool:has(.pull:disabled)::after { background: var(--thin); }
 
 /* ---- Tabs: a day is one drop, a week is the same drop in seven, a year in twelve ---- */
 .span { display: grid; grid-template-rows: 44px minmax(0, 1fr); }
 .names { position: relative; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; padding: 0 5px; }
 .when { position: relative; min-width: 44px; padding: 0 7px; transition: padding var(--quick); }
-.when::after { content: ""; position: absolute; left: 7px; top: 33px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); scale: 0; transition: scale var(--roll) var(--land); }
+.when::after { content: ""; position: absolute; left: calc(50% - 5px); top: 33px; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); scale: 0; transition: scale var(--roll) var(--land); }
 .when[aria-selected="true"]::after { scale: 1; }
-.when:active { padding-top: 5px; } .when:active::after { scale: 1.3 .6; }
+.when:active { padding-top: 5px; } .when:active::after { scale: .5; } .when[aria-selected="true"]:active::after { scale: 1.6 .5; }
 @media (hover: hover) { .when:hover:not(:active, :disabled) { padding-bottom: 6px; } }
 .view { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 0 var(--edge) 10px; min-height: 0; }
-.view svg { flex: 0 1 auto; height: calc(100cqh - 44px - 74px); max-width: 100%; margin: 0 0 auto; fill: var(--ink); overflow: visible; }
+.view svg { flex: 0 1 auto; height: calc(100cqh - 44px - 80px); max-width: 100%; margin: 8px 0 auto; fill: var(--ink); overflow: visible; }
 @container (min-width: 340px) { .view svg { position: absolute; right: var(--edge); bottom: var(--edge); height: calc(100cqh - 44px - 2 * var(--edge)); } }
 .view circle { transform-box: fill-box; transform-origin: 50% 50%; transition: scale var(--roll) var(--land), translate var(--roll) var(--land); }
 @starting-style { .view circle { scale: .3; } }
@@ -128,15 +130,14 @@ h2, h3 { font: inherit; }
 .fold:not([open]) > .head { height: 100%; }
 .told { padding: 0 var(--edge) 2px calc(var(--edge) * 2 + var(--d)); text-wrap: pretty; }
 
-/* ---- Pager: the place is in the drop, and the drop is at the place. Its two halves are the way back and the way on ---- */
+/* ---- Pager: the place is in the drop, and the drop is at the place. A drop with a point is the way back, and the way on ---- */
 .walk { position: absolute; inset: 0; --d: min(48cqh, 50cqw); --p: 0; }
 .walk[data-at="2"] { --p: .25; } .walk[data-at="3"] { --p: .5; } .walk[data-at="4"] { --p: .75; } .walk[data-at="5"] { --p: 1; }
 .here { position: absolute; top: var(--edge); left: calc(var(--edge) + (100cqw - 2 * var(--edge) - var(--d)) * var(--p)); width: var(--d); height: var(--d); display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--paper); white-space: nowrap; transition: left var(--roll) var(--land); }
 .half { position: absolute; bottom: 0; width: 50%; height: calc(100cqh - var(--d) - 2 * var(--edge)); min-height: 44px; } .half:nth-of-type(1) { left: 0; } .half:nth-of-type(2) { right: 0; }
-.half > .drop { position: absolute; --h: min(100% - var(--edge), 25cqh); bottom: var(--edge); height: min(100% - var(--edge), 27cqh); width: auto; aspect-ratio: 1 / 2; border: 0; background: var(--ink); transform-origin: 50% 100%; }
-.half:nth-of-type(1) > .drop { left: var(--edge); border-radius: 999px 0 0 999px; } .half:nth-of-type(2) > .drop { right: var(--edge); border-radius: 0 999px 999px 0; }
-@media (hover: hover) { .half:hover:not(:active, [aria-disabled="true"]) > .drop { scale: 1; translate: 5px 0; } .half:nth-of-type(1):hover:not(:active, [aria-disabled="true"]) > .drop { translate: -5px 0; } }
-.half[aria-disabled="true"] { cursor: default; } .half[aria-disabled="true"] > .drop { border: 1.5px solid var(--thin); background: none; }
+.half > .drop { position: absolute; --d: min(28cqh, 56px); bottom: calc(var(--edge) + var(--d) * .1); }
+.half > .back { left: calc(var(--edge) + var(--d) * .2); } .half > .on { right: calc(var(--edge) + var(--d) * .2); }
+.half[aria-disabled="true"] { cursor: default; }
 
 /* ---- Field: the drop holds what one writes. Empty it is a ring; what is wrong breaks it ---- */
 .hold { position: absolute; inset: 0; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: 8px; padding: 10px var(--edge); }
@@ -144,27 +145,26 @@ h2, h3 { font: inherit; }
 .fill { width: 100%; height: 100%; padding: 0 20px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); caret-color: currentColor; font: inherit; text-align: center; outline: 0; -webkit-appearance: none; appearance: none; transition: scale var(--roll) var(--land); }
 .fill:focus-visible { outline: var(--ring) solid var(--ink); outline-offset: 3px; }
 .fill:placeholder-shown { background: none; color: var(--ink); box-shadow: inset 0 0 0 14px var(--ink); } .fill::placeholder { color: inherit; opacity: 1; }
-.fill[aria-invalid="true"] { color: var(--ink); background: linear-gradient(106deg, var(--ink) 26%, transparent calc(26% + .7px) 74%, var(--ink) calc(74% + .7px)); box-shadow: none; }
+.fill[aria-invalid="true"] { color: var(--ink); background: linear-gradient(106deg, var(--ink) calc(50% - 34px), transparent calc(50% - 33.3px) calc(50% + 33.3px), var(--ink) calc(50% + 34px)); box-shadow: none; }
 .fill:read-only { color: var(--ink); background: linear-gradient(var(--ink), var(--ink)) 50% 100% / 100% 14px no-repeat; border-radius: 0; box-shadow: none; }
 .fill:disabled { color: var(--thin); background: none; box-shadow: inset 0 0 0 1.5px var(--thin); border-radius: 999px; }
 @media (hover: hover) { .fill:hover:not(:focus, :disabled, :read-only) { scale: 1.03 .95; } }
 
-/* ---- Card: slow water. The drop falls, and the water takes it: three times the same ink ---- */
-.note { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 10px var(--edge) var(--edge); }
-.note p { text-wrap: pretty; } .note .last { order: 1; }
-.rings { position: absolute; left: var(--edge); width: calc(100% - 2 * var(--edge)); bottom: var(--edge); height: calc(100cqh - 5.6em - 2 * var(--edge)); max-height: 86px; } @container (min-width: 220px) { .rings { height: 46cqh; max-height: none; } }
+/* ---- Card: slow water. A drop comes down, and on the way it is longer and flatter: three times the same ink ---- */
+.note { position: absolute; inset: 0; padding: 10px var(--edge); }
+.note p { text-wrap: pretty; } .note h3 { margin-bottom: .3em; } .note .last { position: absolute; left: var(--edge); bottom: 8px; }
+.falls { position: absolute; right: var(--edge); bottom: var(--edge); width: calc(100% - 2 * var(--edge)); height: min(100cqh - 6.1em, 48cqh); fill: var(--ink); }
 
-/* ---- Row: from what one does to when one does it. Now, the way between the two is full ---- */
-.lines { position: absolute; inset: 0; display: grid; grid-auto-rows: minmax(0, 1fr); padding: 0 var(--edge); list-style: none; }
-.line { display: flex; align-items: center; gap: 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.line > .way { flex: 1; order: 0; height: min(20cqh, 44px); border-radius: 99px; } .line > [data-el="meta"] { order: 1; }
-.line[aria-current="true"] > .way { background: var(--ink); }
+/* ---- Row: now has the drop, and the words make room for it ---- */
+.lines { position: absolute; inset: 0; display: grid; grid-auto-rows: minmax(0, 1fr); list-style: none; }
+.line { --d: min(24cqh, 25cqw); position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 var(--edge); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.line > .drop { display: none; position: absolute; left: var(--edge); top: calc(50% - var(--d) / 2); } .line[aria-current="true"] > .drop { display: block; } .line[aria-current="true"] { padding-left: calc(var(--edge) + var(--d) + 9px); }
 
-/* ---- Toast: the drop hangs over the page. It falls out of it, and lies at the foot of the screen with the words in it ---- */
-.press { position: absolute; inset: 0; width: 100%; --d: min(58cqh, 56cqw); display: flex; align-items: flex-end; padding: 0 var(--edge) 10px; }
-.press > .drop { position: absolute; right: var(--edge); top: var(--edge); }
-[data-el="toast"]:has(:popover-open) ~ .leaf .press > .drop { translate: 0 100cqh; transition-timing-function: cubic-bezier(.6, 0, 1, .6); }
-.fallen { position: fixed; inset: auto 12px calc(var(--foot, 0px) + 14px); margin: 0 auto; width: fit-content; max-width: calc(100% - 24px); padding: 8px 8px 8px 26px; border: 0; border-radius: 40px; background: var(--ink); color: var(--paper); font-size: 17px; opacity: 0; translate: 0 -46vh; scale: .3 1.6; transition: translate var(--roll) cubic-bezier(.5, 0, .7, 1), scale var(--roll) var(--land), opacity var(--quick), display var(--roll) allow-discrete, overlay var(--roll) allow-discrete; }
+/* ---- Toast: the drop hangs over the page. It falls, its edge stays, and it lies at the foot of the screen with the words in it ---- */
+.press { position: absolute; inset: 0; width: 100%; --d: min(50cqh, 50cqw); display: flex; align-items: flex-end; padding: 0 var(--edge) 10px; }
+.press > .drop { position: absolute; right: calc(var(--edge) + var(--d) * .1); top: calc(var(--edge) + var(--d) * .2); }
+[data-el="toast"]:has(:popover-open) ~ .leaf .press > .drop { background: none; border-width: 3px; }
+.fallen { position: fixed; inset: auto 12px calc(var(--foot, 0px) + 14px); margin: 0 auto; width: fit-content; max-width: calc(100% - 24px); padding: 8px 8px 8px 26px; border: 0; border-radius: 40px; background: var(--ink); color: var(--paper); box-shadow: 0 0 0 3px var(--paper); font-size: 17px; opacity: 0; translate: 0 -46vh; scale: .3 1.6; transition: translate var(--roll) cubic-bezier(.5, 0, .7, 1), scale var(--roll) var(--land), opacity var(--quick), display var(--roll) allow-discrete, overlay var(--roll) allow-discrete; }
 .fallen:popover-open { display: flex; align-items: center; gap: 8px; opacity: 1; translate: 0 0; scale: 1; }
 @starting-style { .fallen:popover-open { opacity: 0; translate: 0 -46vh; scale: .3 1.6; } }
 .fallen > span { margin-right: auto; padding-right: 8px; }

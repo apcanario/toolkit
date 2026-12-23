@@ -58,7 +58,7 @@ def body(points, wide, narrow, spines=0, side=1, high=1.0, tip="", marks=True, b
             a, b = off(max(0, i - half), .8), off(min(n, i + half), .8)
             top = (line[i][0] + nrm[i][0] * side * (w[i] / 2 + h) - (b[0] - a[0]) * .35, line[i][1] + nrm[i][1] * side * (w[i] / 2 + h) - (b[1] - a[1]) * .35)
             mid = ((b[0] + top[0]) / 2 - nrm[i][0] * side * h * .16, (b[1] + top[1]) / 2 - nrm[i][1] * side * h * .16)
-            out.append(P("n", f"M{pt(a)}L{pt(top)}Q{pt(mid)} {pt(b)}Z"))
+            out.append(P("w", f"M{pt(a)}L{pt(top)}Q{pt(mid)} {pt(b)}Z") + P("wl", f"M{pt(top)}Q{pt(mid)} {pt(b)}L{pt(((a[0] + 2 * b[0]) / 3, (a[1] + 2 * b[1]) / 3))}Z"))
     if tip:
         i = n
         dx, dy = nrm[i][1] * -1, nrm[i][0]
@@ -126,13 +126,13 @@ def mirror(*inner):
     return "".join(inner) + f'<g transform="scale(-1 1)">{"".join(inner)}</g>'
 
 
-SPINE = lambda x, y, w, h, lean=.3: P("n", f"M{f(x - w / 2)} {f(y)}Q{f(x - w * .2)} {f(y - h * .5)} {f(x - w * lean)} {f(y - h)}Q{f(x + w * .34)} {f(y - h * .66)} {f(x + w / 2)} {f(y)}Z") + P("nd", f"M{f(x - w * lean)} {f(y - h)}Q{f(x + w * .34)} {f(y - h * .66)} {f(x + w / 2)} {f(y)}L{f(x + w * .14)} {f(y)}Q{f(x + w * .06)} {f(y - h * .6)} {f(x - w * lean)} {f(y - h)}Z")
+SPINE = lambda x, y, w, h, lean=.3: P("w", f"M{f(x - w / 2)} {f(y)}Q{f(x - w * .2)} {f(y - h * .5)} {f(x - w * lean)} {f(y - h)}Q{f(x + w * .34)} {f(y - h * .66)} {f(x + w / 2)} {f(y)}Z") + P("wl", f"M{f(x - w * lean)} {f(y - h)}Q{f(x + w * .34)} {f(y - h * .66)} {f(x + w / 2)} {f(y)}L{f(x + w * .14)} {f(y)}Q{f(x + w * .06)} {f(y - h * .6)} {f(x - w * lean)} {f(y - h)}Z")
 
 
 # ---- Button: its flank. The big plate is gold, and the spines over it lie down when one strokes it
 def button():
     back = svg("spines", 173, 40, *(SPINE(14 + i * 24.5, 41, 25, h, .34) for i, h in enumerate((22, 29, 35, 38, 35, 29, 22))), fit="none")
-    fire = svg("fire", 60, 60, f'<g transform="translate(6 30) rotate(90)">{flame("flame", 46, 52)}</g>', P("hold", "M17 14h9v32h-9zM34 14h9v32h-9z"))
+    fire = svg("fire", 60, 60, G("flame", P("f", "M6 31C4 10 20 4 34 10C30 12 29 15 30 17C38 15 48 21 58 31C48 41 36 48 28 46C30 48 32 50 34 51C18 57 5 50 6 31Z"), P("n", "M19 16C29 19 40 25 46 31C39 38 29 43 19 46C22 36 22 26 19 16Z"), P("nd", "M46 31C39 38 29 43 19 46C21 42 21.500 38 21.600 34C30 35 39 34 46 31Z")), P("hold", "M17 14h9v32h-9zM34 14h9v32h-9z"))
     write("button", '<div class="lair flank">', f'<button data-el="button" class="plate">{back}<i class="slab"></i></button>',
           '<button data-el="button" class="scale one"></button>', '<button data-el="button" class="scale two"></button>', f'<button data-el="button" class="throat">{fire}</button>', "</div>")
 
@@ -140,11 +140,13 @@ def button():
 # ---- Choice: three eggs in a nest. The chosen one has a crack, and somebody looks out
 def egg(k):
     shell = "M30 2C46 2 58 34 58 56C58 74 46 84 30 84C14 84 2 74 2 56C2 34 14 2 30 2Z"
-    spots = [((16, 36, 4), (41, 22, 3), (45, 41, 4), (27, 24, 2.4), (24, 79, 2.6)), ((13, 46, 3), (46, 42, 4), (22, 20, 3), (40, 78, 3), (30, 44, 2.4)), ((18, 28, 3.4), (40, 20, 3), (47, 45, 3.4), (12, 48, 3), (30, 80, 3.4))][k]
-    crack = "M4 34L13 40L19 31L28 41L36 31L43 40L50 32L56 37"
-    top = "M4 34L13 40L19 31L28 41L36 31L43 40L50 32L56 37C52 18 42 2 30 2C18 2 8 18 4 34Z"
-    return svg("egg", 60, 86, P("shell", shell), P("shade", "M58 56C58 74 46 84 30 84C20 84 12 80 7 73C30 80 48 70 52 32C56 40 58 48 58 56Z"), *(C("spot", *s) for s in spots),
-               G("hatch", P("k", f"{top}"), E("iris", 30, 25, 11, 10), E("k", 30, 25, 2.6, 9), P("cap", "M8 25C13 10 21 2 30 2C39 2 48 12 52 26L46 18L40 25L31 14L22 23L15 17Z")), P("crack", crack))
+    zig = "4.500 40L12 46L19 39L27 46L34 39L42 46L48 39L55.800 42"
+    low, cap = f"M{zig}C57 44 58 50 58 56C58 74 46 84 30 84C14 84 2 74 2 56C2 50 3 43 4.500 36Z", f"M{zig}C51 18 42 2 30 2C18 2 8 18 4.500 36Z"
+    spots = [((16, 34, 4), (41, 20, 3), (46, 36, 4), (28, 24, 2.4)), ((13, 38, 3), (45, 34, 4), (22, 18, 3), (31, 36, 2.4)), ((18, 26, 3.4), (40, 18, 3), (46, 38, 3.4), (12, 42, 3), (30, 34, 2.4))][k]
+    return svg("egg", 60, 86, G("whole", P("shell", shell), P("shade", "M58 56C58 74 46 84 30 84C24 84 18 82 13 79C34 80 50 66 53 30C56.500 40 58 48 58 56Z"), *(C("spot", *s) for s in spots)),
+               G("hatch", P("k", "M4 44C4 18 12 6 30 6C48 6 56 18 56 44L46 58H14Z"), *(E("ember", x, 30, 7, 7.500) + E("k", x + 1, 30, 1.900, 6.500) for x in (20, 40)), P("shell", low), P("shade", "M58 56C58 74 46 84 30 84C24 84 18 82 13 79C34 80 50 66 53 40L55.500 38C57 44 58 50 58 56Z"),
+                 f'<g transform="translate(-2 -20) rotate(-11 30 30)"><g class="cap">{P("shell", cap)}{P("shade", "M42 43L48 35L55.500 38C51 18 42 2 30 2C44 12 48 28 42 43Z")}</g></g>'))
+
 
 
 def choice():
@@ -159,21 +161,24 @@ def switch():
     write("switch", f'<div class="lair face">{skin}', *(f'<button data-el="switch" class="look">{eye()}</button>' for _ in range(3)), "</div>")
 
 
-# ---- Slider: it puts its neck out. The head is where the hand is
+# ---- Slider: it puts its neck out. The neck is drawn whole and comes in from the side; the head is where the hand is
 def head():
-    skull = "M-4 36C10 33 20 22 38 18C46 9 60 9 68 19C80 24 93 24 104 28C114 25 122 32 120 42C119 48 112 50 104 50C90 51 76 53 62 55C44 62 20 60 -4 66Z"
-    jaw = "M50 52C66 58 86 58 101 54C107 58 103 66 94 68C76 73 52 74 36 69C22 65 8 68 -4 72L-4 56Z"
-    return svg("head", 172, 84, G("breath", f'<g transform="translate(108 52) rotate(90)">{flame("flame", 34, 60)}</g>'),
-               P("w", "M22 34L-8 18L2 36L-16 42L0 52L-14 66L4 66L2 80L26 64Z"), P("wl", "M22 40L2 30L8 42L-4 46L8 54L-2 64L10 63L10 72L24 60Z"), P("n", "M40 20C30 4 12 -4 -12 -1C6 5 18 14 27 27Z"), P("nd", "M40 20C30 4 12 -4 -12 -1C10 1 24 10 33 24Z"), P("n", "M24 30C12 20 -4 18 -20 25C-4 27 6 33 14 40Z"),
-               G("jaw", P("hd", jaw), P("g", "M-4 63C10 60 24 60 38 64C56 69 78 68 97 61C100 64 98 67 94 68C76 73 52 74 36 69C22 65 8 68 -4 72Z"), P("n", "M70 57l4 -8l4 8zM84 57l3.4 -7l3.6 6z")),
-               P("h", skull), P("hl", "M-4 36C10 33 20 22 38 18C46 9 60 9 68 19C80 24 93 24 104 28C92 29 78 30 66 25C58 18 48 18 40 25C24 30 12 38 -4 42Z"), P("n", "M96 50l4 10l5 -10.500zM82 51.500l2.500 7l4 -7.500z"),
-               E("ember eyeball", 58, 28, 8, 6.4, 12), E("k", 59, 28, 2, 6), P("hd", "M46 24C52 15 64 16 70 26C62 21 54 21 46 24Z"), E("k", 111, 36, 3, 2, -30), P("u", "M8 44q5 6 10 0M20 40q5 6 10 0M32 38q5 6 10 0M14 52q5 6 10 0M28 50q5 6 10 0M42 46q5 6 10 0M74 36q5 6 10 0M86 38q5 6 10 0"), x=-20, y=-4)
+    skull = "M-6 34C10 32 20 22 38 16C46 6 60 6 68 17C75 23 83 24 90 25C96 15 107 18 110 29C112 40 107 48 96 50C84 51 74 53 62 55C44 63 20 62 -6 72Z"
+    jaw = "M48 52C64 58 80 58 91 54C98 57 96 65 86 68C70 74 52 75 36 70C22 66 8 70 -6 76L-6 56Z"
+    line = [(-470, 62), (-400, 42), (-330, 60), (-260, 44), (-190, 62), (-120, 46), (-60, 58), (-14, 55), (6, 53)]
+    neck = body(line, 58, 38, 19, side=1, high=.8, first=.01, last=.93)
+    frill = P("w", "M25 27C10 20 2 12 -4 2C-6 12 -5 18 -2 24C-14 20 -24 18 -36 18C-30 26 -24 31 -17 35C-28 38 -38 43 -46 51C-36 53 -26 53 -17 51C-24 60 -28 69 -29 79C-19 75 -10 70 -3 64C-3 72 -1 79 3 85C10 80 18 74 22 66C15 54 16 40 25 27Z") + P("wl", "M22 31C10 26 4 20 -1 12C-1 20 1 26 5 31C-6 28 -16 26 -26 24C-19 31 -12 35 -4 38C-15 40 -25 44 -34 49C-24 50 -14 49 -5 47C-13 54 -18 62 -22 71C-12 67 -4 60 3 55C2 64 4 72 6 77C12 72 16 67 18 62C13 52 15 41 22 31Z")
+    return svg("head", 158, 92, G("breath", f'<g transform="translate(98 53) rotate(90)">{flame("", 36, 62)}</g>'), neck,
+               P("n", "M43 18C34 3 14 -5 -10 0C10 3 20 12 27 26Z"), P("nd", "M43 18C34 3 14 -5 -10 0C14 -1 28 8 35 21Z"),
+               G("jaw", P("m", "M48 52C64 57 80 57 91 53L90 60L40 62Z"), P("hd", jaw), P("g", "M-6 68C8 62 24 61 38 65C54 70 72 69 91 62C93 65 91 67 86 68C70 74 52 75 36 70C22 66 8 70 -6 76Z"), P("n", "M64 58l4 -8l4 8zM78 58l3.500 -7l3.500 6z")),
+               P("h", skull), P("hl", "M-6 34C10 32 20 22 38 16C46 6 60 6 68 17C75 23 83 24 90 25C80 29 73 28 66 24C58 17 48 17 40 24C24 30 12 38 -6 42Z"), P("n", "M88 50l4 10l5 -10.500zM74 51.500l2.500 7l4 -7.500zM84 25C86 15 91 9 99 6C97 13 97 19 98 24Z"),
+               E("ember", 56, 29, 9, 7.500, 12), E("k", 57, 29, 2.300, 7), P("hd", "M43 25C49 13 64 14 71 26C62 20 53 20 43 25Z"), E("k", 101, 31, 3.200, 2.200, -30), P("u", "M26 38q5 6 10 0M38 41q5 6 10 0M30 51q5 6 10 0M43 48q5 6 10 0M72 36q5 6 10 0"), frill, x=-34, y=-10)
 
 
 def slider():
     land = svg("land", 541, 60, P("far", "M0 60V26C60 6 120 8 190 24C270 42 330 8 400 6C460 4 510 20 541 30V60Z"), P("earth", "M0 60V48C120 40 300 52 541 44V60Z"), fit="none")
     write("slider", '<div class="lair field-of">', land, '<div data-el="slider" class="reach">', '<label data-el="label" class="small"></label><output data-el="output" class="big"></output>',
-          '<i class="neck"><i class="ridge"></i></i>', head(), '<input data-el="input" class="pull">', "</div></div>")
+          head(), '<input data-el="input" class="pull">', "</div></div>")
 
 
 # ---- Tabs: a foot with three toes. The one that is chosen puts its claw out
@@ -204,12 +209,15 @@ def sheet():
     wing = P("w", "M18 330C40 250 60 190 84 92C92 60 108 30 128 6C130 60 134 90 131 120C150 160 146 190 131 214C140 250 134 280 100 330Z")
     wing = P("w", "M20 250C46 200 60 150 70 92L122 20C124 64 128 92 131 128C118 134 112 150 114 172C100 176 92 190 92 214C74 220 62 240 60 268Z")
     bones = P("bone", "M22 258C48 200 62 150 71 92L122 18M71 92C92 104 116 112 131 128M71 92C88 122 104 146 114 172M71 92C80 130 90 170 92 214M71 92C68 150 62 210 58 268") + claw(71, 94, 26, 11, 196)
-    scene = svg("beast", 262, 480, C("orb", 0, 118, 62), mirror(wing, bones), f'<g transform="translate(0 344) scale(1.12)">{P("h", "M-46 0C-60 60 -70 120 -90 160H90C70 120 60 60 46 0Z")}{scales(-70, 40, 60, 150, 20, lambda x, y: abs(x) < 44 + y * .2)}</g>',
+    scene = svg("beast", 262, 480, C("orb", 0, 118, 62), G("wings", mirror(wing, bones)), f'<g transform="translate(0 344) scale(1.12)">{P("h", "M-46 0C-60 60 -70 120 -90 160H90C70 120 60 60 46 0Z")}{scales(-70, 40, 60, 150, 20, lambda x, y: abs(x) < 44 + y * .2)}</g>',
                 f'<g transform="translate(0 326) scale(1.12)">{face()}</g>', fit="xMidYMax slice", x=-131)
     grip = svg("grip", 262, 44, *(E("h", x, 12, 13, 15) + P("hl", f"M{f(x - 10)} 8q10 -13 20 0q-10 -6 -20 0z") + claw(x - 1, 14, 26, 14, 0) for x in (30, 56, 82, 180, 206, 232)), fit="none")
     grip = '<i class="grip left">' + (half := svg("hand", 80, 44, *(E("h", x, 14, 14, 16) + P("hl", f"M{f(x - 10)} 9q10 -13 20 0q-10 -6 -20 0z") + claw(x - 1, 16, 26, 14, 0) for x in (15, 40, 65)))) + f'</i><i class="grip right">{half}</i>'
-    top = svg("arm", 390, 96, P("w", "M0 97V50C40 24 74 24 104 40C130 20 170 14 206 34C240 14 292 14 322 40C346 26 372 30 390 46V97Z"), *(P("wl", d) for d in ("M12 92C24 62 52 44 92 40C60 34 30 38 6 54L4 92Z", "M30 92C70 62 128 40 192 36C168 24 136 28 112 44C76 56 44 74 24 92Z", "M60 93C130 70 230 48 308 42C282 24 244 26 214 40C150 52 92 74 50 93Z", "M110 94C200 84 310 70 390 62V50C372 38 348 36 330 46C240 56 150 78 92 94Z")),
-              P("bone", "M4 95C24 70 62 52 104 40M10 95C60 74 140 46 206 34M20 95C110 76 250 50 322 40"), claw(104, 44, 36, 14, 192), claw(206, 38, 36, 14, 184), claw(322, 44, 36, 14, 172), fit="none")
+    fingers = ("M104 40C98 190 66 400 -10 620", "M206 34C204 220 170 440 96 620", "M322 40C322 250 296 450 236 620", "M390 60C392 280 384 480 362 620")
+    top = svg("arm", 390, 600, P("w", "M0 600V52C40 26 74 24 104 40C130 18 170 12 206 34C240 12 292 14 322 40C346 26 372 32 390 50V600Z"),
+              P("web", "M104 40C130 18 170 12 206 34C204 220 170 440 96 620H-10C66 400 98 190 104 40Z"), P("web", "M322 40C346 26 372 32 390 50V600H236C296 450 322 250 322 40Z"), *(P("rib", d) for d in fingers),
+              P("hem", "M0 52C40 26 74 24 104 40C130 18 170 12 206 34C240 12 292 14 322 40C346 26 372 32 390 50"), fit="none")
+    top += '<i class="tips">' + "".join(svg(f"tip t{i}", 24, 40, claw(12, 40, 38, 16, 186)) for i in (1, 2, 3)) + "</i>"
     write("sheet", f'<div class="lair watch">{scene}<button data-el="opener" class="plate bar"><i class="slab"></i>{grip}</button></div>',
           f'<dialog data-el="sheet" class="wing">{top}<h2 data-el="heading" class="title"></h2><button data-el="close" class="scale shut"></button>',
           '<div data-el="body" class="under"><p data-el="text" class="say"></p><label data-el="label"></label><input data-el="field" class="carve"><button data-el="next" class="scale"></button></div></dialog>')
@@ -228,15 +236,15 @@ def pager():
     hump = "M-4 190V104C20 78 54 66 86.500 66C120 66 152 78 177 104V190Z"
     back = svg("hump", 173, 184, P("far", "M0 120V84C30 70 60 86 100 78C130 72 150 60 173 66V120Z"), *(G(f"s{i + 1}", SPINE(x, y + 22, 27, 36, .1)) for i, (x, y) in enumerate(at)), P("h", hump), P("hl", "M-4 104C20 78 54 66 86.500 66C120 66 152 78 177 104V113C152 86 120 74 86.500 74C54 74 20 86 -4 113Z"),
                scales(-6, 92, 178, 184, 17, lambda x, y: y > 84 + abs(x - 86) ** 2 / 230), fit="none")
-    bird = svg("bird", 34, 30, P("fire", "M3 15C6 6 14 4 19 8C22 3 29 4 30 9L34 11L30 13C29 21 23 25 16 25C10 25 6 22 4 19L-2 21Z"), P("ember", "M8 17C12 12 19 13 21 18C18 22 11 22 8 17Z"), C("k", 26, 9, 1.5), P("legs", "M15 25v5M19 25v5"))
+    bird = svg("bird", 40, 32, P("legs", "M19 25v6M23 25v6"), P("w", "M-6 24L10 13C13 6 21 3 27 6C29 3.500 34 4 35 8L41 10.500L35 12.500C34 22 27 27 19 26C13 26 9 23 7 20Z"), P("wl", "M-6 24L10 13C16 11 22 14 25 21C18 25 11 23 7 20Z"), P("ember", "M27 14C31 14 34 13 35 12.500C34.500 19 31 24 26 25C29 21 29 17 27 14Z"), C("k", 31, 8.500, 1.300))
     step = lambda s: f'<button data-el="step" class="talon {s}">{svg("hook", 48, 34, P("n", "M46 4C28 0 10 6 2 20C16 14 24 18 30 30C40 30 48 20 46 4Z"), P("nd", "M2 20C16 14 24 18 30 30C40 30 48 20 46 4C42 14 32 18 22 14C14 12 7 15 2 20Z"))}</button>'
     write("pager", '<div class="lair ridgeway"><i class="moon"></i>', f'<div data-el="pager" class="count">{back}{bird}{step("back")}<output data-el="output" class="title"></output>{step("on")}</div>', "</div>")
 
 
 # ---- Field: its breast. Two hands hold the stone that one writes on
 def field():
-    hand = lambda s: svg(f"holder {s}", 44, 92, P("h", "M-4 10C10 2 24 6 26 20C34 22 34 40 26 44C34 48 32 66 24 68C22 84 8 90 -4 84Z"), P("hl", "M-4 10C10 2 24 6 26 20C20 12 8 12 -4 18Z"), *(claw(17, y, 27, 14, -90) for y in (22, 45, 68)), P("u", "M0 30q5 7 10 0M8 42q5 7 10 0M0 54q5 7 10 0M6 66q5 7 10 0"))
-    crack = svg("split", 150, 80, P("break", "M34 0L40 13L32 22L38 34M32 22L22 27M118 80L112 66L121 57L114 46M121 57L131 53M96 0L93 8L99 13"), fit="none")
+    hand = lambda s: svg(f"holder {s}", 44, 92, P("h", "M-4 10C10 2 24 6 26 20C34 22 34 40 26 44C34 48 32 66 24 68C22 84 8 90 -4 84Z"), P("hl", "M-4 10C10 2 24 6 26 20C20 12 8 12 -4 18Z"), *(claw(17, y, 29, 15, -90) for y in (22, 45, 68)), P("u", "M0 30q5 7 10 0M8 42q5 7 10 0M0 54q5 7 10 0M6 66q5 7 10 0"))
+    crack = svg("split", 150, 80, P("break", "M34 0L40 13L32 22L38 34M32 22L22 27M118 78L112 66L121 57L114 46M121 57L131 53M96 0L93 8L99 13"), fit="none")
     write("field", '<div class="lair breast"><div data-el="field" class="ask"><label data-el="label" class="small"></label>', f'<input data-el="input" class="stone">{crack}{hand("left")}{hand("right")}', '<p data-el="hint" class="small hint"></p><p data-el="error" class="small wrong"></p></div></div>')
 
 
@@ -244,11 +252,11 @@ def field():
 def card():
     drops = "".join(f"M{x} {y}l-3 9" for x, y in ((14, 8), (40, 20), (66, 4), (150, 16), (176, 6), (204, 22), (232, 8), (250, 30), (120, 26), (92, 14)))
     lake = svg("lake", 262, 110, C("orb", 200, 26, 18), P("far", "M0 62C40 34 80 40 120 56C160 40 210 44 262 54V80H0Z"), P("rain", drops),
-               P("water", "M0 66C40 60 80 72 130 66C180 60 220 70 262 64V110H0Z"), P("waterlit", "M150 74h70M176 82h54M20 98h52M96 104h40M200 100h44"),
+               P("water", "M0 66C40 60 80 72 130 66C180 60 220 70 262 64V110H0Z"), P("waterlit", "M20 92h40M34 102h62"),
                '<g transform="translate(46 11) scale(.86)">' +
                body([(52, 84), (56, 58), (72, 48), (88, 62), (92, 84)], 13, 14, 4, belly=False, marks=False, first=.3, last=.8) + body([(104, 84), (110, 66), (124, 58), (138, 68), (144, 84)], 13, 11, 4, belly=False, marks=False, first=.3, last=.8) + body([(158, 84), (162, 72), (172, 66), (182, 72), (190, 62)], 9, 3, 3, belly=False, marks=False, tip=4) +
                f'<g transform="translate(58 66) scale(-1 1)">{body([(18, 22), (20, 2), (26, -18), (38, -26)], 13, 9, 5, side=1, belly=True, marks=False)}<g transform="translate(30 -40) scale(.29)">{P("n", "M40 20C30 4 12 -4 -12 -1C6 5 18 14 27 27Z")}{P("h", "M10 40C16 30 26 20 38 18C46 9 60 9 68 19C80 24 93 24 104 28C114 25 122 32 120 42C119 60 100 66 80 64C60 66 40 70 14 72Z")}{E("ember", 60, 30, 8, 7)}</g></g>' + "</g>",
-               P("water", "M40 80C70 74 90 84 130 79C160 76 180 82 200 79L196 90H44Z"), P("waterlit", "M44 82h54M106 83h44M160 82h34"), fit="xMidYMax slice")
+               P("water", "M40 80C70 74 90 84 130 79C160 76 180 82 200 79L196 90H44Z"), P("waterlit", "M44 82h54M106 83h44"), fit="xMidYMax slice")
     write("card", '<div class="lair shore"><article data-el="card" class="tale"><h3 data-el="title" class="title"></h3><p data-el="text" class="say"></p><p data-el="meta" class="small tag"></p></article>', lake, "</div>")
 
 
@@ -259,12 +267,23 @@ def row():
 
 
 # ---- Toast: its nose. What is saved goes up in smoke, and the smoke has the words
+def plume(points, wide, narrow):
+    """Smoke: it leaves the nose thin, it is thick in the middle, and it curls up in itself."""
+    line, n = curve(points, 10), (len(points) - 1) * 10
+    nrm = normals(line)
+    w = [narrow + (wide - narrow) * math.sin(math.pi * min(1, (i / n) * .92 + .08)) ** .8 for i in range(n + 1)]
+    side = lambda k: [(line[i][0] + nrm[i][0] * w[i] / 2 * k, line[i][1] + nrm[i][1] * w[i] / 2 * k) for i in range(n + 1)]
+    return "M" + "L".join(pt(p) for p in side(1) + side(-1)[::-1]) + "Z"
+
+
 def toast():
-    puff = lambda x, y, r: C("puff", x, y, r) + P("curl", f"M{f(x - r * .5)} {f(y)}a{f(r * .5)} {f(r * .5)} 0 1 1 {f(r * .8)} {f(r * .3)}")
-    smoke = G("smoke", G("low", puff(52, 66, 9), puff(121, 66, 9)), G("mid", puff(40, 44, 13), puff(132, 46, 12)), G("top", puff(56, 16, 17), puff(118, 14, 18), puff(86, 26, 14)))
+    left = [(50, 100), (46, 84), (54, 70), (46, 54), (30, 42), (28, 24), (44, 12), (60, 20), (58, 34), (46, 34)]
+    right = [(123, 100), (128, 86), (120, 74), (124, 60), (138, 50), (142, 32), (130, 20), (116, 26), (118, 38), (128, 38)]
+    left, right = ([(m + (x - m) * .82, 101 + (y - 100) * .6) for x, y in s] for m, s in ((50, left), (123, right)))
+    smoke = G("smoke", G("low", P("puff", plume(left, 12, 3))), G("top", P("puff", plume(right, 11, 3))))
     muzzle = "M-6 200V150C-2 104 26 78 56 78C70 78 78 88 86.500 88C95 88 103 78 117 78C147 78 175 104 179 150V200Z"
-    nose = svg("nose-of", 173, 184, smoke, P("h", muzzle), P("hl", "M-6 150C-2 104 26 78 56 78C70 78 78 88 86.500 88C95 88 103 78 117 78C147 78 175 104 179 150C168 112 142 90 118 90C104 90 96 99 86.500 99C77 99 69 90 55 90C31 90 5 112 -6 150Z"),
-               E("k", 52, 102, 13, 7.500, -22), E("k", 121, 102, 13, 7.500, 22), E("glow", 52, 104, 7, 3, -22), E("glow", 121, 104, 7, 3, 22), scales(18, 122, 160, 134, 17), fit="xMidYMax slice")
+    nose = svg("nose-of", 173, 184, P("h", muzzle), P("hl", "M-6 150C-2 104 26 78 56 78C70 78 78 88 86.500 88C95 88 103 78 117 78C147 78 175 104 179 150C168 112 142 90 118 90C104 90 96 99 86.500 99C77 99 69 90 55 90C31 90 5 112 -6 150Z"),
+               E("k", 52, 102, 13, 7.500, -22), E("k", 121, 102, 13, 7.500, 22), E("glow", 52, 104, 7, 3, -22), E("glow", 121, 104, 7, 3, 22), smoke, scales(27, 121, 140, 126, 17), fit="xMidYMax slice")
     write("toast", '<div data-el="toast"><div data-el="note" class="cloud"><span data-el="text"></span><button data-el="action" class="scale"></button><button data-el="close" class="scale off"><i class="cross"></i></button></div></div>',
           f'<div class="lair doze">{nose}<button data-el="opener" class="plate bar"><i class="slab"></i></button></div>')
 

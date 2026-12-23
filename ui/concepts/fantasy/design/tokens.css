@@ -1,7 +1,7 @@
 :host {
-  --sky: #f6cfa0;
-  --air: #fce7bf;
-  --far: #dd9a77;
+  --sky: #f0bb88;
+  --air: #fbdfb0;
+  --far: #d18f72;
   --earth: #8d4a3c;
   --hide: #5d7431;
   --hide-deep: #3c5120;
@@ -11,6 +11,9 @@
   --gold-lit: #ffe08a;
   --horn: #fdf0d2;
   --horn-deep: #d6b083;
+  --hot: #f58c38;
+  --slate: #43302f;
+  --slate-lit: #c9b09a;
   --fire: #e2522a;
   --ember: #ffca45;
   --mouth: #6d1b30;
@@ -45,6 +48,9 @@
   --gold-lit: #ffd47a;
   --horn: #d9dcf0;
   --horn-deep: #8f93bd;
+  --hot: #ff9a4a;
+  --slate: #1d1633;
+  --slate-lit: #9a92c4;
   --fire: #ff6a35;
   --ember: #ffd25a;
   --mouth: #4d1230;
