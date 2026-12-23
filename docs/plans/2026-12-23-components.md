@@ -115,7 +115,7 @@ A session makes the behaviour, the contract, the tests, the look of the source a
 | Batch | Parts | Why here |
 |---|---|---|
 | 0 | handpan | done: it proves the contract for a DOM look and a canvas look |
-| 1 | touch pad, harmony pad | two apps have a pad, and it needs no data; lanes are a pad with steps |
+| 1 | touch pad, harmony pad | done (step I3), in rdr, grv, ram and scifi: one part, `touch-pad`; lanes are data of it |
 | 2 | dial, number to drag, fader and meter | outside music too; one source, with the role of a slider and no keys yet |
 | 3 | step grid, queued switch | plain buttons in rows: names and keys are sure; a week plan is the same grid |
 | 4 | lane with a playhead, transport, beat lights, play button | they show what batches 0 to 3 play, and share one clock |

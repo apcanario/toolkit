@@ -1,0 +1,19 @@
+/* scifi, the harmony pad: a harp of light. Each note is a beam from post to post; one that fits the chord runs in a pane of glass, with its name. Under the finger the pane is lit, the brackets in the signal
+   colour close on it, and its beam swings, by 3 px at most: the names and the other beams are still. A diamond of one line stands round the thumb.
+   From this look: ../components.css (.pane, the brackets .lock on what is chosen in "Three panes", the diamond on the key in "Switch", the thin figures). */
+.chord-of { display: flex; align-items: baseline; justify-content: space-between; } .figure-of { font-size: 36px; line-height: 1; font-weight: 200; letter-spacing: -.02em; } .after { color: var(--faint); } .after::before { content: "next "; }
+.light { position: absolute; inset: 0; width: 100%; height: 100%; }
+.string { display: flex; align-items: center; padding: 0 14px; color: transparent; line-height: 1; white-space: nowrap; }
+.string[data-wide] { align-items: flex-start; padding-top: 9px; color: var(--words); background: linear-gradient(transparent, var(--breath) 50%, transparent 50%) 0 50% / 100% calc(100% - 6px) no-repeat, linear-gradient(var(--glass), var(--glass)) 0 50% / 100% calc(100% - 6px) no-repeat; }
+.string[data-hit] { background: linear-gradient(var(--lit), var(--lit)) 0 50% / 100% calc(100% - 4px) no-repeat; color: var(--words); }
+.string[data-chosen] { color: var(--words); } .string[data-chosen] > .called { box-shadow: 0 2px 0 var(--signal); }
+:is(.string[data-wide], .string[data-hit], .string[data-chosen]) > .called { padding: 0 4px; margin: 0 -4px; background: color-mix(in srgb, var(--air) 60%, transparent); }
+.string::before { content: ""; position: absolute; inset: 0; border: 2px solid var(--signal); mask: conic-gradient(at 14px 9px, transparent 75%, #000 0) 0 0 / calc(100% - 14px) calc(100% - 9px); opacity: 0; transition: opacity var(--near); }
+.string[data-hit]::before { opacity: 1; }
+.bead { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 46px; height: 46px; margin: 0 0 -23px -23px; rotate: 45deg; border: 2px solid var(--beam); scale: .5; opacity: 0; transition: scale var(--near) var(--seat), opacity var(--near); }
+.bead[data-down] { scale: 1; opacity: 1; }
+[data-focus] .strings { outline: 2px solid var(--words); outline-offset: 3px; }
+[data-focus] .strings::after { content: ""; position: absolute; background: var(--signal); }
+[data-focus="x"] .strings::after { left: calc(var(--x) * 100%); bottom: 0; width: 2px; height: 22px; } [data-focus="y"] .strings::after { right: 0; bottom: calc(var(--y) * 100%); width: 22px; height: 2px; }
+.air[aria-disabled="true"] { opacity: .45; }
+@media (prefers-reduced-motion: reduce) { .string::before, .bead { transition: none; } }
