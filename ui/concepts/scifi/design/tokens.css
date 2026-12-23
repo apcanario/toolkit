@@ -1,0 +1,50 @@
+:host {
+  --wall: #cfe0d4;
+  --hollow: #b2c9ba;
+  --lip: #f4fff7;
+  --cut: #91ab9b;
+  --deep: #6f8c7b;
+  --ink: #0c1411;
+  --quiet: #43574c;
+  --brink: #5a7365;
+  --oil: #0a0a10;
+  --heart: #08070e;
+  --on-oil: #f2fff7;
+  --gloss: #ffffff;
+  --film-a: #ff6a2a;
+  --film-b: #6a4dff;
+  --cast: rgba(12, 32, 24, 0.35);
+  --focus: #4326d9;
+  --ring: #a99bff;
+  --shade: rgba(12, 32, 24, 0.5);
+  --face: "scifi/Unbounded", "Trebuchet MS", sans-serif;
+  --words: "scifi/Gabarito", "Trebuchet MS", sans-serif;
+  --t-m: 14px;
+  --t-l: 16px;
+  --rim: 10px;
+  --corner: 26px;
+  --run: 0.62s;
+  --grip: 0.18s;
+  --flow: cubic-bezier(.5, 0, .1, 1);
+  --surge: cubic-bezier(.3, 1.5, .5, 1);
+}
+:host([data-mode="dark"]) {
+  --wall: #12211c;
+  --hollow: #08130f;
+  --lip: #3d5c4e;
+  --cut: #030a07;
+  --deep: #010503;
+  --ink: #ecfff4;
+  --quiet: #a0bdae;
+  --brink: #6f9182;
+  --oil: #ee4b26;
+  --heart: #ff9a3d;
+  --on-oil: #1c0608;
+  --gloss: #fff0b8;
+  --film-a: #ff2f5a;
+  --film-b: #ffc93c;
+  --cast: rgba(255, 90, 42, 0.5);
+  --focus: #9fe8ff;
+  --ring: #12211c;
+  --shade: rgba(1, 5, 3, 0.72);
+}

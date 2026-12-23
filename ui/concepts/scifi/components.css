@@ -1,0 +1,210 @@
+/* Porcelain and oil: the wall of a ship is one glazed shell with dishes in it, and under it runs one magnetic oil. No key moves and no lamp burns: a field lifts the oil.
+   A dish that is chosen is full, one that is not is dry, one that is off was never opened. A press calls the field: the smooth oil stands up in spikes.
+   By day the light is on the wall and the oil is black; by night the wall is dark and the oil gives the light. */
+@font-face { font-family: "scifi/Unbounded"; font-weight: 600; font-display: swap; src: url(fonts/unbounded-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "scifi/Gabarito"; font-weight: 500; font-display: swap; src: url(fonts/gabarito-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "scifi/Gabarito"; font-weight: 700; font-display: swap; src: url(fonts/gabarito-latin-700-normal.woff2) format("woff2"); }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; -webkit-tap-highlight-color: transparent; }
+i, svg { display: block; pointer-events: none; font-style: normal; }
+button, summary { font: inherit; letter-spacing: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.wall, .flood, .note { font: 700 var(--t-m)/1.2 var(--words); color: var(--ink); -webkit-font-smoothing: antialiased; }
+/* each tile is a layer of its own: when the oil moves in one, the others are not drawn again */
+.wall { will-change: transform; isolation: isolate; container-type: size; position: relative; overflow: hidden; border-radius: var(--corner); background: var(--wall); }
+.defs { position: absolute; width: 0; height: 0; }
+.title, .figure { font-family: var(--face); font-weight: 600; letter-spacing: -.035em; line-height: 1.02; }
+.say { font-weight: 500; font-size: var(--t-l); line-height: 1.24; text-wrap: pretty; }
+.small-word { font-size: var(--t-m); }
+
+/* ---- the oil: flat bodies, which the filter of the tile melts and lights ---- */
+.oil { position: absolute; inset: 0; z-index: -1; } .oil i { position: absolute; background: var(--oil); }
+.cast { flood-color: var(--cast); } .lit-key { lighting-color: var(--gloss); } .lit-top { lighting-color: var(--heart); } .lit-a { lighting-color: var(--film-a); } .lit-b { lighting-color: var(--film-b); }
+.of-button .oil { filter: url(#oil-button); } .of-choice .oil { filter: url(#oil-choice); } .of-switch .oil { filter: url(#oil-switch); } .of-slider .oil { filter: url(#oil-slider); } .of-tabs .oil { filter: url(#oil-tabs); } .of-sheet .oil { filter: url(#oil-sheet); }
+.of-disclosure .oil { filter: url(#oil-disclosure); } .of-pager .oil { filter: url(#oil-pager); } .of-field .oil { filter: url(#oil-field); } .of-card .oil { filter: url(#oil-card); } .of-row .oil { filter: url(#oil-row); } .of-toast .oil { filter: url(#oil-toast); }
+.of-button .deep { filter: url(#deep-button); } .of-toast .deep { filter: url(#deep-toast); } .of-sheet .deep { filter: url(#deep-sheet); } .of-disclosure .small { filter: url(#bead-disclosure); }
+.of-button .small { filter: url(#bead-button); } .of-choice .small { filter: url(#bead-choice); } .of-slider .small { filter: url(#bead-slider); } .of-sheet .small { filter: url(#bead-sheet); } .of-tabs .small { filter: url(#bead-tabs); }
+
+/* ---- the wall: a dish is cut in, a run joins two dishes ---- */
+.key, .trough, .bowl, .basin, .lid, .step, .bed, .run, .well, .stop, .trio::before, .dish::before { background: var(--hollow); box-shadow: inset 0 3px 0 var(--cut), inset 0 9px 8px -5px var(--deep), inset 0 -2px 0 var(--lip), 0 1px 0 var(--lip); }
+.run { position: absolute; border-radius: 9px; }
+/* a drop is the one sign of this wall: it points where it runs */
+.drop { width: 15px; height: 15px; border-radius: 50% 0 50% 50%; background: currentColor; rotate: 135deg; transition: rotate var(--run) var(--surge), border-radius var(--grip); }
+.right { rotate: 45deg; } .left { rotate: 225deg; }
+
+/* ---- Button: a dish with a pool. Not pressed in: dry, with the port that the oil comes from. On: the field stays, so the spikes stay ---- */
+.key { position: relative; isolation: isolate; display: grid; place-items: center; min-height: 46px; padding: 0 8px; border-radius: 23px; white-space: nowrap; color: var(--on-oil); transition: color var(--grip); }
+.full { inset: 4px; border-radius: 19px; transform-origin: 50% 100%; transition: transform var(--run) var(--flow), inset var(--grip); }
+.up, .down { left: calc(50% - var(--c) / 2); width: var(--c); --c: min(76px, 100% - 10px); height: 20px; top: -9px; clip-path: polygon(0 100%, 9% 78%, 13% 48%, 17% 78%, 24% 82%, 30% 52%, 34% 16%, 38% 52%, 46% 74%, 53% 34%, 57% 0, 61% 34%, 69% 74%, 74% 62%, 78% 34%, 82% 62%, 90% 84%, 100% 100%); translate: 0 12px; transition: translate var(--grip) var(--surge), opacity var(--grip); }
+.key:nth-of-type(even) > .oil > .up { scale: -.86 .8; } .three .key:last-of-type > .oil > .up { scale: -1 1.15; margin-left: 4px; }
+.oil .down { top: auto; bottom: -9px; rotate: 180deg; translate: 0 -12px; }
+[aria-pressed="true"] > .oil > .full { inset-block-start: 7px; } [aria-pressed="true"] > .oil > .up { translate: 0 0; } .key:active > .oil > :is(.up, .down) { translate: 0 0; opacity: 1; } .key:active > .oil > .full { inset: 7px 4px; }
+.key[aria-pressed="false"], .key[data-el="item"]:not([aria-pressed="true"]) { color: var(--ink); }
+.key[aria-pressed="false"] > .oil > .full, .key[data-el="item"]:not([aria-pressed="true"]) > .oil > .full { transform: scale(.3, 0); }
+.key[aria-pressed="false"]:not(:active) > .oil > :is(.up, .down), .key[data-el="item"]:not([aria-pressed="true"], :active) > .oil > :is(.up, .down) { opacity: 0; }
+.key:is(:disabled, [aria-disabled="true"]) { color: var(--quiet); background: none; box-shadow: inset 0 0 0 1.5px var(--brink); cursor: default; } .key:is(:disabled, [aria-disabled="true"]) > .oil { display: none; }
+.key[aria-busy="true"] { color: var(--ink); cursor: progress; } .key[aria-busy="true"] > .oil > .full { inset: 4px; transform: none; clip-path: inset(0 0 calc(100% - 11px)); } .key[aria-busy="true"] > .oil > .swell { opacity: 0; } .key[aria-busy="true"] > .oil > .down { opacity: 0; } .key[aria-busy="true"] > .oil > .up { translate: 0 4px; }
+:is(.key, .stone, .lid-top, .valve):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media (hover: hover) { .key:hover:not(:active, :disabled, [aria-disabled="true"], [aria-pressed="true"], [aria-busy="true"]) > .oil > .up { translate: 0 5px; opacity: 1; } .key[aria-pressed="true"]:hover:not(:active) > .oil > .down { translate: 0 -4px; } }
+
+.desk { display: grid; grid-template: minmax(46px, 1.25fr) 46px minmax(46px, .8fr) / 1fr 1fr; gap: 9px 8px; padding: var(--rim); }
+.start, .play { grid-column: 1 / -1; } .start { border-radius: min(40px, 26cqh); font: 600 clamp(20px, min(16cqw, 16cqh), 46px)/1 var(--face); letter-spacing: -.05em; }
+.start > .oil > .full { inset: 16% 12%; } .swell { inset: 5px 34% 5px 5px; border-radius: 48% 52% 50% 50% / 56% 50% 50% 44%; transition: inset var(--grip) var(--surge); } .swell.b { inset: 14% 5px 5px 40%; border-radius: 50% 50% 48% 52% / 50% 62% 38% 50%; }
+.start > .oil > :is(.up, .down) { --c: min(150px, 70%); height: 42px; top: -8px; translate: 0 30px; } .start > .oil > .down { top: auto; bottom: -8px; translate: 0 -30px; } .start:active > .oil > .full { inset: 18% 13%; } .start[aria-busy="true"] > .oil > .up { opacity: 0; } .start:active > .oil > .swell { inset: 14% 26% 14% 10px; } .start:active > .oil > .swell.b { inset: 20% 10px 16% 34%; }
+/* play is one drop that points where it runs; playing, it is two */
+.play { border-radius: 40px; } .play > .oil > .full { border-radius: 36px; } .play .sign { z-index: 0; } .sign > * { left: calc(50% - var(--d) / 2); top: calc(50% - var(--d) / 2); --d: min(34px, 60%); width: var(--d); aspect-ratio: 1; } .sign > * { --d: 32px; height: var(--d); } .sign .drop { left: calc(50% - 5px); } .sign .bead { width: 12px; height: 12px; top: calc(50% - 6px); left: calc(50% - 26px); border-radius: 50%; aspect-ratio: auto; } .sign .last { left: calc(50% - 44px); width: 8px; height: 8px; top: calc(50% - 4px); } .play[aria-pressed="true"] .sign { filter: none; }
+.sign > * { transition: left var(--run) var(--surge), width var(--run) var(--surge), height var(--run) var(--surge), top var(--run) var(--surge); } .play[aria-pressed="true"] .sign i { background: var(--wall); border-radius: 6px; rotate: 0deg; width: 9px; height: 22px; top: calc(50% - 10px); left: calc(50% + 4px); } .play[aria-pressed="true"] .sign .bead { left: calc(50% - 13px); }
+.play:active .sign .drop { scale: 1.25; }
+
+/* ---- Choice and tabs: three dishes on one run. There is one pool, and it goes to the chosen one: a short body leads, a second one comes after, and the neck is between them ---- */
+.trio { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 54px; --at-item: 0; }
+.trio::before { content: ""; position: absolute; inset: 18px 16%; border-radius: 7px; z-index: -3; }
+.dish { position: relative; min-height: 46px; white-space: nowrap; transition: color var(--grip); } .dish::before { content: ""; position: absolute; inset: 0 2px; z-index: -2; border-radius: 25px; transition: box-shadow var(--grip); }
+.pool { left: calc((100% / 3) * var(--at-item) + 6px); top: 4px; width: calc(100% / 3 - 12px); height: calc(100% - 8px); border-radius: 22px; transition: left var(--run) var(--flow); } .lead { top: 7px; height: calc(100% - 11px); } .crown { --c: min(84px, 100% / 3 - 12px); left: calc((100% / 3) * var(--at-item) + (100% / 3 - var(--c)) / 2); width: var(--c); top: -9px; height: 24px; clip-path: polygon(0 100%, 9% 78%, 13% 48%, 17% 78%, 24% 82%, 30% 52%, 34% 16%, 38% 52%, 46% 74%, 53% 34%, 57% 0, 61% 34%, 69% 74%, 74% 62%, 78% 34%, 82% 62%, 90% 84%, 100% 100%); transition: left var(--run) var(--flow); } .trail { transition-duration: calc(var(--run) * .7); transition-delay: calc(var(--run) * .35); top: 17px; height: calc(100% - 25px); }
+.trio:has(:nth-of-type(2):is([aria-checked="true"], [aria-selected="true"])) { --at-item: 1; } .trio:has(:nth-of-type(3):is([aria-checked="true"], [aria-selected="true"])) { --at-item: 2; }
+.dish:is([aria-checked="true"], [aria-selected="true"]) { color: var(--on-oil); }
+.dish:active:not(:disabled)::before { box-shadow: inset 0 0 0 4px var(--oil), inset 0 9px 9px -2px var(--deep); }
+.dish:disabled { color: var(--quiet); cursor: default; } .dish:disabled::before { background: var(--wall); box-shadow: inset 0 0 0 1.5px var(--brink); }
+.dish:focus-visible { outline: 0; } .dish:focus-visible::before { outline: 3px solid var(--focus); outline-offset: 1px; }
+@media (hover: hover) { .dish:hover:not(:active, :disabled)::before { box-shadow: inset 0 0 0 2.5px var(--oil), inset 0 7px 8px -2px var(--deep); } }
+
+.field-of { display: grid; grid-template: minmax(0, 1fr) 54px 46px / minmax(0, 1fr); gap: 9px; padding: 8px 6px var(--rim); }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 0 2px; } .three .key { padding-inline: 0; }
+@container (max-width: 170px) { .dish, .three .key { font-size: 13px; letter-spacing: -.01em; } }
+/* the oil over the dishes stands as high as the level */
+.stand { position: relative; isolation: isolate; --amp: .72; } .stand .oil { left: 4px; right: 4px; }
+.stand::before, .stand::after { content: ""; position: absolute; z-index: -2; background: var(--hollow); box-shadow: inset 0 3px 0 var(--cut), inset 0 -2px 0 var(--lip); } .stand::before { inset: auto 6% -1px; height: 26px; border-radius: 14px; } .stand::after { left: calc(50% - 8px); width: 16px; top: calc(100% - 2px); height: 16px; box-shadow: none; }
+.heap { left: 8%; right: 8%; bottom: 2px; height: 30%; border-radius: 50% 50% 14px 14px / 90% 90% 14px 14px; }
+.spike { --w: max(17px, 8.4cqw); left: calc(50% + var(--x) * 37% - var(--w) / 2); bottom: 12%; width: var(--w); height: 86%; transform-origin: 50% 100%; scale: 1 calc(var(--amp) * var(--g)); clip-path: polygon(50% 0, 60% 34%, 74% 70%, 100% 100%, 0 100%, 26% 70%, 40% 34%); transition: scale var(--run) var(--surge); }
+.wall:has(.trio > :nth-of-type(1)[aria-checked="true"]) .stand { --amp: .08; } .wall:has(.trio > :nth-of-type(3)[aria-checked="true"]) .stand { --amp: 1; }
+
+/* ---- Switch: a trough with a pole at its end. On: the pole pulls the oil over ---- */
+.valves { display: grid; grid-auto-rows: 1fr; padding: 6px 12px 6px 6px; }
+.valve { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding-left: 9px; border-radius: 24px; text-align: left; font-size: clamp(15px, 9.4cqw, 22px); }
+.trough { position: relative; isolation: isolate; flex: none; width: clamp(66px, 44cqw, 190px); height: clamp(34px, 21cqh, 54px); border-radius: 30px; --h: clamp(34px, 21cqh, 54px); }
+.pole { position: absolute; z-index: -1; right: 7px; top: 7px; bottom: 7px; aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--brink); }
+.tail { left: 5px; top: calc(50% - 8px); width: 16px; height: 16px; border-radius: 50%; }
+.bar { left: 9px; right: 14px; top: calc(50% - 6px); height: 12px; border-radius: 6px; transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--run) var(--flow); }
+.head { left: 4px; top: 4px; width: calc(var(--h) - 8px); height: calc(var(--h) - 8px); border-radius: 50%; scale: .74; transition: left var(--run) var(--flow), scale var(--run) var(--surge); }
+.valve[aria-checked="true"] { .bar { transform: none; } .head { left: calc(100% - var(--h) + 2px); scale: 1.12; } }
+.valve:active:not(:disabled) .head { scale: 1.3 .8; } .valve:active:not(:disabled) .pole { border-width: 5px; border-color: var(--ink); }
+.valve:disabled { color: var(--quiet); cursor: default; } .valve:disabled .trough { background: none; box-shadow: inset 0 0 0 1.5px var(--brink); } .valve:disabled .oil { display: none; } .valve:disabled .pole { border: 1.5px solid var(--brink); right: auto; left: 7px; }
+@media (hover: hover) { .valve:hover:not(:active, :disabled) .pole { border-color: var(--ink); border-width: 3px; } }
+
+/* ---- Slider: a magnet under a long bed. The oil comes after it and stands over it ---- */
+.magnet { position: absolute; inset: 0; isolation: isolate; display: grid; grid-template: auto auto minmax(0, 1fr) 46px / minmax(0, 1fr); padding: 11px var(--rim) var(--rim); }
+.magnet .small-word { padding-left: 4px; } .magnet .figure { font-size: 25px; padding: 3px 0 0 3px; white-space: nowrap; justify-self: start; }
+.bed { position: absolute; inset: auto var(--rim) var(--rim); height: 46px; border-radius: 23px; z-index: -2; }
+.magnet .oil { inset: 60px var(--rim) var(--rim); } .filled { left: 5px; bottom: 5px; height: 36px; width: calc(11px + (100% - 32px) * var(--at) + 18px); border-radius: 18px; }
+.along { inset: 0 16px 5px; background: none !important; }
+/* the field is stronger where the value is higher, so the oil stands higher there */
+.quill { left: calc(var(--i) * 100% - 10px); bottom: 0; width: 17px; height: 100%; transform-origin: 50% 100%; scale: 1 calc((var(--low, .36) + (1 - var(--low, .36)) * var(--at)) * exp(-1 * pow((var(--i) - var(--at)) * var(--tight, 8), 2)));  clip-path: polygon(50% 0, 57% 40%, 72% 74%, 100% 100%, 0 100%, 28% 74%, 43% 40%); transition: scale var(--grip) ease-out; }
+@container (max-width: 339px) { .quill:not(:nth-child(3n + 1)) { display: none; } .quill { --tight: 3.6; --low: .6; } }
+.range { grid-row: 4; -webkit-appearance: none; appearance: none; width: 100%; height: 46px; border-radius: 23px; background: none; outline: 0; cursor: pointer; }
+.range::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; border-radius: 50%; border: 0 solid var(--wall); background: radial-gradient(circle at 36% 30%, var(--lip) 0 16%, transparent 40%), var(--hollow); box-shadow: 0 0 0 1.5px var(--ink), inset -3px -4px 5px var(--deep); transition: border-width var(--grip); }
+.range::-moz-range-thumb { box-sizing: border-box; width: 32px; height: 32px; border-radius: 50%; border: 0 solid var(--wall); background: radial-gradient(circle at 36% 30%, var(--lip) 0 16%, transparent 40%), var(--hollow); box-shadow: 0 0 0 1.5px var(--ink), inset -3px -4px 5px var(--deep); }
+.range:active:not(:disabled)::-webkit-slider-thumb { border-width: 6px; } .range:active:not(:disabled)::-moz-range-thumb { border-width: 6px; }
+.range:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.magnet:has(:disabled) { color: var(--quiet); } .magnet:has(:disabled) .oil { opacity: .3; } .range:disabled { cursor: default; }
+@container (min-width: 340px) { .magnet { padding: 14px 16px 14px; } .bed { inset: auto 14px 14px; } .magnet .oil { inset: 24% 14px 14px; } .magnet .small-word { font-size: 17px; } .magnet .figure { font-size: min(13cqw, 27cqh); padding: 5px 0 0; } }
+
+/* ---- Tabs: a tray over the dishes; a full well is a time that is taken ---- */
+.views { display: grid; grid-template: minmax(0, 1fr) 54px / minmax(0, 1fr); padding: 0 8px var(--rim); }
+.view { position: relative; display: flex; flex-direction: column; gap: 3px; padding: 13px 6px 0; transition: opacity var(--grip); } @starting-style { .view { opacity: 0; } }
+.view .title { font-size: clamp(19px, 12.6cqw, 30px); } .view .say { font-size: 14px; }
+.tray { position: absolute; isolation: isolate; inset: auto 6px 10px; display: grid; gap: 4px; height: calc(100% - 70px); } .hours { grid-template-columns: repeat(8, 1fr); } .days { grid-template-columns: repeat(7, 1fr); } .months { grid-template-columns: repeat(6, 1fr); }
+@container (min-width: 200px) { .tray { height: calc(100% - 84px); } }
+.well { border-radius: 30px; box-shadow: inset 0 2.5px 3px -1px var(--deep), 0 1px 0 var(--lip); } .tray .oil { display: grid; gap: inherit; grid-template-columns: inherit; } .tray .oil i { position: static; border-radius: 30px; } .tray .oil, .chain .oil { z-index: 0; } .days { gap: 7px !important; } .days .full-well { margin: 0 !important; } .dry-well { visibility: hidden; } .full-well { margin: -1px; }
+@container (min-width: 340px) { .views { padding: 0 14px 14px; } .view { padding: 0 0 6px 8px; justify-content: center; width: 54%; } .view .title { font-size: min(6.9cqw, 20cqh); } .view .say { font-size: 18px; } .tray { left: calc(100% + 4px); right: auto; width: calc(85.18% - 8px); top: 16px; height: auto; bottom: 14px; gap: 6px; } .hours { grid-template-columns: repeat(6, 1fr); } .months { grid-template-columns: repeat(4, 1fr); } .views .trio { font-size: 16px; } }
+
+/* ---- Sheet: in its tile the oil comes down the shaft and hangs in its bowl. The sheet is the oil itself: it floods up from the foot, and what lies in it is porcelain ---- */
+.well-room { --b: min(100cqw - 34px, 100cqh - 84px); }
+.shaft { left: calc(50% - 11px); top: -12px; bottom: 50%; width: 22px; }
+.bowl { position: absolute; isolation: isolate; left: calc(50% - var(--b) / 2); bottom: calc(66px + (100cqh - 76px - var(--b)) / 2); width: var(--b); height: var(--b); border-radius: 50%; }
+.core { inset: 24%; border-radius: 50%; } .stream { left: calc(50% - 5px); bottom: 50%; width: 10px; height: 100cqh; border-radius: 5px; } .floor { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; } .under, .reach { display: none; }
+.ball { position: absolute; inset: 7%; overflow: visible; transition: scale var(--run) var(--surge), rotate var(--run) var(--surge); } .ball { filter: blur(.5px); }
+.dark { fill: var(--oil); } .key1 { fill: color-mix(in srgb, var(--gloss) 7%, var(--oil)); } .key2 { fill: color-mix(in srgb, var(--gloss) 16%, var(--oil)); } .key3 { fill: color-mix(in srgb, var(--gloss) 32%, var(--oil)); } .key4 { fill: color-mix(in srgb, var(--gloss) 58%, var(--oil)); } .key5 { fill: color-mix(in srgb, var(--gloss) 86%, var(--oil)); }
+.low-a1 { fill: color-mix(in srgb, var(--film-a) 12%, var(--oil)); } .low-a2 { fill: color-mix(in srgb, var(--film-a) 28%, var(--oil)); } .low-a3 { fill: color-mix(in srgb, var(--film-a) 50%, var(--oil)); } .low-a4 { fill: color-mix(in srgb, var(--film-a) 75%, var(--oil)); } .low-a5 { fill: color-mix(in srgb, var(--film-a) 100%, var(--oil)); }
+.low-b1 { fill: color-mix(in srgb, var(--film-b) 12%, var(--oil)); } .low-b2 { fill: color-mix(in srgb, var(--film-b) 28%, var(--oil)); } .low-b3 { fill: color-mix(in srgb, var(--film-b) 50%, var(--oil)); } .low-b4 { fill: color-mix(in srgb, var(--film-b) 75%, var(--oil)); } .low-b5 { fill: color-mix(in srgb, var(--film-b) 100%, var(--oil)); }
+.wall:has(> [data-el="opener"]:active) .ball { scale: 1.08; } @media (hover: hover) { .wall:has(> [data-el="opener"]:hover) .ball { scale: 1.04; rotate: 4deg; } }
+.well-room .stream, .well-room .shaft { display: none; } @container (min-height: 360px) { .well-room .stream, .well-room .shaft { display: block; } .bowl { height: auto; top: 34px; bottom: 76px; border-radius: calc(var(--b) / 2); } .shaft { bottom: auto; height: 60px; } .far, .ball { top: calc(50% - var(--b) * .64); bottom: auto; left: 0; right: auto; width: var(--b); height: var(--b); } .ball { top: calc(50% - var(--b) * .58); left: calc(var(--b) * .06); width: calc(var(--b) * .88); height: calc(var(--b) * .88); }
+  .under { display: block; left: -20px; right: -20px; bottom: -20px; height: 72px; border-radius: 6px; }
+  .reach { display: block; --w: 26px; left: calc(50% + var(--x) * 26% - var(--w) / 2); width: var(--w); bottom: 40px; height: calc(var(--b) * .42 * var(--g) + 10px); clip-path: polygon(50% 0, 60% 34%, 74% 70%, 100% 100%, 0 100%, 26% 70%, 40% 34%); } }
+.well-room > .key { position: absolute; inset: auto var(--rim) var(--rim); min-height: 52px; border-radius: 26px; font-size: clamp(16px, 10cqw, 20px); } .well-room > .key .full { border-radius: 22px; }
+.flood { position: fixed; inset: auto 0 0; width: min(560px, 100%); max-width: none; max-height: calc(100% - 40px); margin: 0 auto; border: 0; background: none; color: var(--on-oil); overflow: visible; padding: 30px 26px 28px; translate: 0 105%; transition: translate var(--run) var(--flow), display var(--run) allow-discrete, overlay var(--run) allow-discrete; }
+.flood[open] { display: flex; flex-direction: column; translate: 0 0; isolation: isolate; }
+.tide { inset: 0 0 -60px; border-radius: 44px; } .crest { left: calc(50% - 110px); width: 220px; top: -26px; height: 44px; clip-path: polygon(0 100%, 9% 78%, 13% 48%, 17% 78%, 24% 82%, 30% 52%, 34% 16%, 38% 52%, 46% 74%, 53% 34%, 57% 0, 61% 34%, 69% 74%, 74% 62%, 78% 34%, 82% 62%, 90% 84%, 100% 100%); translate: 0 0; transition: translate calc(var(--run) * 2) var(--surge); }
+@starting-style { .flood[open] { translate: 0 105%; } .flood[open] .crest { translate: 0 -40px; } }
+.flood::backdrop { background: var(--shade); opacity: 0; transition: opacity var(--run), display var(--run) allow-discrete, overlay var(--run) allow-discrete; } .flood[open]::backdrop { opacity: 1; } @starting-style { .flood[open]::backdrop { opacity: 0; } }
+.flood-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; } .flood .title { font-size: 27px; }
+.flood-body { overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 10px; padding: 4px; margin: 0 -4px; } .flood-body .say { padding-bottom: 6px; }
+.stone { min-height: 48px; padding: 0 20px; border-radius: 24px; background: var(--wall); color: var(--ink); box-shadow: inset 0 2px 0 var(--lip), inset 0 -5px 6px -3px var(--deep); font-size: 15px; white-space: nowrap; transition: box-shadow var(--grip), scale var(--grip); } .main { min-height: 56px; border-radius: 28px; margin-top: 8px; font-size: 17px; }
+.stone:active:not(:disabled) { scale: .94; background: var(--hollow); box-shadow: inset 0 6px 8px -2px var(--deep); } .stone:disabled { background: none; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; opacity: .5; cursor: default; }
+.stone[aria-pressed="true"] { background: var(--lip); box-shadow: inset 0 0 0 4px var(--ink); } .stone[aria-busy="true"] { cursor: progress; border-radius: 8px 24px; } .stone:focus-visible, .flood .entry:focus-visible { outline-color: var(--ring); }
+@media (hover: hover) { .stone:hover:not(:active, :disabled, [aria-pressed="true"]) { background: var(--lip); } }
+.entry { width: 100%; min-height: 52px; padding: 0 20px; border: 2px solid var(--on-oil); border-radius: 26px; background: var(--hollow); color: var(--ink); font: 500 18px/1.2 var(--words); box-shadow: inset 0 5px 7px -2px var(--deep); -webkit-appearance: none; appearance: none; } .entry:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* ---- Disclosure: two lids on one supply. Open: the oil spills over the whole dish, and the words swim in it ---- */
+.lids { display: flex; flex-direction: column; gap: 8px; padding: var(--rim); }
+.lid { position: relative; isolation: isolate; flex: 0 0 auto; border-radius: 26px; } .lid[open], .lid:not([open]):has(+ .lid:not([open])), .lid:not([open]) + .lid:not([open]) { flex: 1 1 0; } .lid[open] { color: var(--on-oil); }
+.lid-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 50px; padding: 0 18px 0 16px; border-radius: 26px; list-style: none; font-size: clamp(17px, 10.5cqw, 21px); } .lid-top::-webkit-details-marker { display: none; }
+.lid-top .drop { rotate: 45deg; background: var(--ink); } .lid[open] .drop { rotate: 135deg; background: var(--on-oil); }
+.spill { inset: 4px; border-radius: 22px; transform-origin: calc(100% - 22px) 22px; scale: 0; transition: scale var(--run) var(--flow); } .lid[open] .spill { scale: 1; }
+/* where there is room the oil stands up out of its pool: a sound as spikes, a motion as domes that run away */
+.stands { display: none; inset: auto 22px 8px; height: 34%; transform-origin: 50% 100%; scale: 1 0; transition: scale var(--run) var(--surge); } .lid[open] .stands { scale: 1; }
+.tooth { bottom: 0; left: calc(var(--i) * 6.1% - 7px); width: 17px; height: calc(100% * var(--h)); clip-path: polygon(50% 0, 60% 34%, 74% 70%, 100% 100%, 0 100%, 26% 70%, 40% 34%); }
+@container (min-width: 230px) and (min-height: 200px) { .stands { display: block; } }
+.dome { bottom: 6%; left: calc(var(--i) * 15.4%); height: calc(62% * var(--h)); aspect-ratio: 1; border-radius: 50%; }
+.lid-top:active .spill { scale: .3 .5; } .lid:not([open]) .lid-top:active .drop { background: var(--on-oil); } .lid[open] .lid-top:active .spill { scale: .97 .9; } .lid-top:focus-visible { outline-offset: -3px; }
+@media (hover: hover) { .lid-top:hover:not(:active) .drop { scale: 1.35; } }
+.inside { padding: 0 14px 10px 16px; font-weight: 500; font-size: clamp(14.5px, 7.6cqw, 22px); line-height: 1.16; text-wrap: pretty; }
+
+/* ---- Pager: five dishes on a bent run ---- */
+.pages { position: absolute; inset: 0; display: grid; grid-template: minmax(0, 1fr) auto 50px / 1fr 1fr; gap: 6px 8px; padding: 10px var(--rim) var(--rim); --at-page: 0; }
+.pages[data-at="2"] { --at-page: 1; } .pages[data-at="3"] { --at-page: 2; } .pages[data-at="4"] { --at-page: 3; } .pages[data-at="5"] { --at-page: 4; }
+.chain { grid-column: 1 / -1; position: relative; isolation: isolate; --w: min(17cqw, 28cqh); } .chain::before { content: ""; position: absolute; z-index: -1; inset: calc(50% - 6px) var(--w); background: var(--hollow); } .stop { position: absolute; left: calc((100% - var(--w)) / 4 * var(--n)); top: calc(50% - var(--w) / 2); width: var(--w); height: var(--w); border-radius: 50%; }
+.chain .pool { left: calc((100% - var(--w)) / 4 * var(--at-page) + 2px); top: calc(50% - var(--w) / 2 + 2px); width: calc(var(--w) - 4px); height: calc(var(--w) - 4px); border-radius: 50%; }
+.chain .trail { inset-block: auto; top: calc(50% - var(--w) / 4); height: calc(var(--w) / 2); }
+.pages .figure { grid-column: 1 / -1; justify-self: center; font-size: clamp(24px, 17cqw, 44px); white-space: nowrap; } .pages .key { min-height: 50px; border-radius: 25px; } .pages .key .full { border-radius: 21px; } .pages .key .drop { width: 17px; height: 17px; }
+
+/* ---- Field: a number written in a wide basin, with the oil as its line. Not valid: the oil bristles ---- */
+.entry-of { position: absolute; inset: 0; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: 5px; padding: 10px var(--rim) 8px; } .entry-of .small-word, .notes { padding-left: 6px; }
+.basin { position: relative; isolation: isolate; border-radius: 30px; overflow: hidden; border: 1.5px solid var(--brink); }
+.number { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0 16px 14px; border: 0; background: none; outline: 0; color: var(--ink); font: 600 min(30cqw, 34cqh)/1 var(--face); letter-spacing: -.035em; text-align: center; -webkit-appearance: none; appearance: none; }
+.film { left: -8px; right: -8px; bottom: -8px; height: 28px; border-radius: 4px; transition: height var(--run) var(--flow); } .lift { left: 22%; right: 22%; bottom: 6px; height: 24px; border-radius: 50% 50% 0 0 / 100% 100% 0 0; transition: height var(--run) var(--flow); } .basin:has(:focus-visible) .lift { height: 40px; } .basin:has([aria-invalid="true"]) .lift, .basin:has(:disabled) .lift { height: 0; } .basin .oil { --amp: 0; } .basin .spike { left: calc(50% + var(--x) * 44% - 9px); width: 18px; height: 46px; bottom: 9px; }
+.basin:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; } .basin:has(:focus-visible) .film { height: 36px; }
+.basin:has([aria-invalid="true"]) .oil { --amp: 1; } .number:disabled { color: var(--quiet); opacity: 1; -webkit-text-fill-color: var(--quiet); } .number::placeholder { color: var(--quiet); opacity: .8; font-weight: 600; }
+.basin:has(:disabled) { background: none; box-shadow: none; } .basin:has(:disabled) .film { height: 0; } .basin:has(.number:read-only:not(:disabled)) { background: none; box-shadow: inset 0 0 0 5px var(--hollow); }
+@media (hover: hover) { .basin:has(.number:hover:not(:disabled)) .film { height: 33px; } }
+.notes { min-height: 18px; } .hint { font-weight: 500; font-size: var(--t-m); line-height: 18px; } .hint:has(+ .wrong:not([hidden])) { display: none; } .wrong { font-weight: 700; }
+
+/* ---- Card: a drop comes down on still oil ---- */
+.lake { position: absolute; inset: 0; isolation: isolate; display: flex; flex-direction: column; gap: 5px; padding: 14px 15px 13px; } .lake .title { font-size: clamp(20px, 13.4cqw, 34px); } .lake .say { font-size: clamp(14.5px, 6.9cqw, 21px); }
+.depth { margin-top: auto; color: var(--on-oil); font-size: 15px; }
+.level { left: -12px; right: -12px; bottom: -14px; height: 52px; border-radius: 8px; } .foot { right: 18%; width: 62px; margin-right: -31px; bottom: 33px; height: 10px; border-radius: 50% 50% 0 0; } .jet { right: 18%; margin-right: -7px; width: 14px; bottom: 34px; height: 20px; border-radius: 7px; } .falling { right: 18%; margin-right: -10px; bottom: 58px; width: 15px; height: 15px; border-radius: 50%; }
+
+@container (min-width: 340px) { .lake { padding: 20px 22px 14px; } .lake .title { font-size: min(9.6cqw, 24cqh); } .lake .say { font-size: 24px; } .depth { font-size: 18px; } .level { height: 62px; } .foot { bottom: 43px; } .jet { bottom: 44px; height: 26px; } .falling { bottom: 78px; width: 22px; height: 22px; } .inside { font-size: 26px; padding-left: 20px; } .lid-top { padding-left: 20px; } }
+
+/* ---- Row: three dishes, one under the other. The one of now is full, and it drips to the next ---- */
+.steps { display: grid; padding: var(--rim); } .list { display: grid; grid-auto-rows: 1fr; gap: 9px; list-style: none; }
+.step { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 15px; border-radius: 26px; font-size: clamp(14.5px, 9cqw, 21px); white-space: nowrap; } .when { font-weight: 500; font-variant-numeric: tabular-nums; }
+.step > .oil { display: none; } .step[aria-current="true"] { color: var(--on-oil); z-index: 1; } .step[aria-current="true"] > .oil { display: block; } .step[aria-current="true"] .when { font-weight: 700; } .step .full { border-radius: 22px; }
+/* it reaches for what comes next */
+.drip { left: 22%; bottom: -13px; width: 26px; height: 24px; clip-path: polygon(0 0, 100% 0, 66% 34%, 56% 70%, 50% 100%, 44% 70%, 34% 34%); } .drip.second { left: calc(22% - 17px); bottom: -5px; height: 17px; } .drip.third { left: calc(22% + 17px); bottom: -7px; height: 19px; }
+
+/* ---- Toast: the drop in the great dish is the note. It goes up the shaft and comes down over the page ---- */
+.source { display: grid; padding: 26px var(--rim) var(--rim); } .source .shaft { bottom: auto; height: 70px; width: 34px; left: calc(50% - 17px); }
+.great { border-radius: 60px; font: 600 clamp(24px, 18cqw, 52px)/1 var(--face); letter-spacing: -.05em; padding-top: 8px; } .great .full { inset: 20% 7px 7px; border-radius: 50% 50% 46% 46% / 46% 46% 54% 54%; transition: transform var(--run) var(--flow), inset var(--grip); } .great .swell { inset: 5% 25% 40%; border-radius: 50%; transition: transform var(--run) var(--flow); }
+.great > .oil > .up { display: none; } .great > .oil > .down { --c: min(170px, 80%); height: 46px; bottom: -4px; translate: 0 -30px; } .great:active > .oil > .full { inset: 24% 12px 22px; } @media (hover: hover) { .great:hover:not(:active) > .oil > .down { translate: 0 -2px; } } .great .stream { bottom: auto; top: -90px; height: 120px; left: calc(50% - 10px); width: 20px; }
+[data-el="toast"]:has(:popover-open) ~ .source, .source:has(~ [data-el="toast"] :popover-open) { .great { color: var(--ink); } .full { transform: translateY(-80%) scale(.12, .3); } .swell { transform: translateY(-60%) scale(.2); } .up, .down { opacity: 0; } }
+.note { position: fixed; inset: 26px 0 auto; margin: 0 auto; width: fit-content; min-width: min(350px, 100% - 24px); max-width: calc(100% - 24px); padding: 12px 12px 12px 26px; border: 0; background: none; color: var(--on-oil); overflow: visible; align-items: center; gap: 8px; translate: 0 -130px; transition: translate var(--run) var(--surge), display var(--run) allow-discrete, overlay var(--run) allow-discrete; }
+.note:popover-open { display: flex; isolation: isolate; translate: 0 0; } @starting-style { .note:popover-open { translate: 0 -130px; } }
+.note::before { content: ""; position: absolute; z-index: -2; inset: -6px; border-radius: 42px; background: var(--hollow); box-shadow: inset 0 3px 0 var(--cut), 0 2px 0 var(--lip), 0 8px 20px var(--shade); }
+.note .full { inset: 0; border-radius: 36px; } .cord { left: calc(50% - 6px); bottom: 60%; width: 12px; height: 120px; border-radius: 6px; } .said { flex: 1; font-size: 17px; }
+.cross { width: 48px; padding: 0; display: grid; place-items: center; } .cross::before { content: ""; width: 18px; height: 18px; background: linear-gradient(var(--ink), var(--ink)) 50% / 100% 3.5px no-repeat, linear-gradient(var(--ink), var(--ink)) 50% / 3.5px 100% no-repeat; rotate: 45deg; }
+
+/* a person who asked for less motion finds the oil where it goes; only a light may fade */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; } .range::-webkit-slider-thumb { transition: none; }
+  .flood, .note { translate: 0 0; opacity: 0; transition: opacity var(--grip), display var(--grip) allow-discrete, overlay var(--grip) allow-discrete !important; } .flood[open], .note:popover-open { opacity: 1; } .stone:active { scale: 1 !important; }
+  @starting-style { .flood[open], .note:popover-open { translate: 0 0; opacity: 0; } }
+}

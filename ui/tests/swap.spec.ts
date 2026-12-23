@@ -210,7 +210,7 @@ test('the keys 1 to n are the looks, but not while a person types', async ({ pag
   await page.goto(FILE);
   await page.keyboard.press('2');
   expect(now(page)).toBe('ram');
-  await page.keyboard.press('9');
+  await page.keyboard.press('0');
   expect(now(page)).toBe('ram');
   const day = page.getByRole('textbox', { name: 'Day' });
   await day.fill('');

@@ -68,7 +68,7 @@ def check(folder: Path, letters, report: dict) -> tuple[list[dict], list[str]]:
         for l in whole:
             copy_look(folder / l, beside / l)
         # the looks that exist are beside them: a direction is no copy of one of those
-        for other in sorted((TOOLKIT / "ui/fronts").glob("*/app.toml")):
+        for other in sorted([*(TOOLKIT / "ui/fronts").glob("*/app.toml"), *(TOOLKIT / "ui/concepts").glob("*/app.toml")]):
             copy_look(other.parent, beside / other.parent.name)
         step(f"the front check of {', '.join(whole)} (up to a minute)")
         got = front_check([beside / l for l in whole])

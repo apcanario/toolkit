@@ -1,0 +1,110 @@
+{
+  "source": {
+    "repo": "https://github.com/apcanario/groovebox",
+    "file": "design/look6/tokens.json",
+    "commit": "841da8019e36c2fb51bdc80781804a361cdf8879",
+    "sha256": "cae2e71024a6d6aa4fc31995029b208b536816f54eb8c1684114ede980b2df68"
+  },
+  "mode": "light",
+  "pairs": [
+    {
+      "fg": "ink",
+      "bg": "body"
+    },
+    {
+      "fg": "ink",
+      "bg": "key"
+    },
+    {
+      "fg": "mut",
+      "bg": "body"
+    },
+    {
+      "fg": "mut",
+      "bg": "key"
+    },
+    {
+      "fg": "wtx",
+      "bg": "win"
+    },
+    {
+      "fg": "wmut",
+      "bg": "win"
+    },
+    {
+      "fg": "on",
+      "bg": "coral"
+    },
+    {
+      "fg": "on",
+      "bg": "teal"
+    },
+    {
+      "fg": "on",
+      "bg": "blue"
+    },
+    {
+      "fg": "on",
+      "bg": "purple"
+    },
+    {
+      "fg": "on",
+      "bg": "yellow"
+    },
+    {
+      "fg": "on",
+      "bg": "orange"
+    }
+  ],
+  "add": {
+    "sans": [
+      "\"grv/DM Sans\", sans-serif",
+      "src/tokens.css: the one face of the app"
+    ],
+    "on": [
+      "#2b2a27",
+      "The ink on a colour fill. In the app it is --ink; a fill keeps dark words in the mode that turns the ink around"
+    ],
+    "amount": [
+      "#3c3b37",
+      "The fill of a slider. In the app it is --win; in the dark mode a window is darker than the recess, so the fill has a name of its own"
+    ],
+    "rim": [
+      "#3c3b37",
+      "The edge of a window that one writes in. In the light mode the window is its own edge"
+    ],
+    "cap": [
+      "#eeebe4",
+      "The cap of a dial and of a fader. In the app it is --key; a cap stays light in the dark mode, so that the hand finds it"
+    ],
+    "shade": [
+      "rgba(0, 0, 0, 0.6)",
+      "src/tokens.css: the ground behind a sheet"
+    ],
+    "hit": [
+      "48px",
+      "src/tokens.css: the smallest place to tap"
+    ],
+    "wipe": [
+      "0.14s",
+      "The quick wipe that fills a key on the bar line (spec 8.13, Motion). The app writes it frame by frame"
+    ],
+    "step": [
+      "0.5s",
+      "One beat at 120 bpm: what the lights, the hatch and the playhead count in"
+    ]
+  },
+  "other": {
+    "body": "#2f2e2a",
+    "key": "#4e4c45",
+    "win": "#151411",
+    "track": "#1e1d1a",
+    "ink": "#eeebe4",
+    "mut": "#c9c5ba",
+    "wline": "#34332e",
+    "led": "#858176",
+    "red": "#d65a48",
+    "amount": "#b3b0a8",
+    "rim": "#97938a"
+  }
+}
