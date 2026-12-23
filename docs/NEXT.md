@@ -11,6 +11,7 @@ Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/li
 - Pictures: `docs/plans/s14c/`.
 - The portfolio (S10): copy `ui/concepts/` too, and draw `board_build.NO_APP` under a look with `look.invented`: it has no `case`, `live` or `source`. `dots()` writes its numbers on `:root` now.
 - scifi: its slider still moves at about 20 frames a second at 1920 px with no graphics card. A smaller filter region changes nothing; with no filter it has 59, and no light on the oil.
+- The swap to scifi is the slowest: 115 to 165 ms median and up to 185 ms in three CI runs (limit 200). A slow runner can take it over the limit. Tried: no layer of its own for each tile; CI shows no gain.
 - fantasy, card: in a tile that is wide and low (one part in all looks, 390 px) the moon is cut flat at its top. No check sees it; not repaired.
 - Not seen: a real phone, a screen reader.
 

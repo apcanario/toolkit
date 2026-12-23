@@ -9,7 +9,8 @@
 i, svg { display: block; pointer-events: none; font-style: normal; }
 button, summary { font: inherit; letter-spacing: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
 .wall, .flood, .note { font: 700 var(--t-m)/1.2 var(--words); color: var(--ink); -webkit-font-smoothing: antialiased; }
-.wall { isolation: isolate; container-type: size; position: relative; overflow: hidden; border-radius: var(--corner); background: var(--wall); }
+/* each tile is a layer of its own: when the oil moves in one, the others are not drawn again */
+.wall { will-change: transform; isolation: isolate; container-type: size; position: relative; overflow: hidden; border-radius: var(--corner); background: var(--wall); }
 .defs { position: absolute; width: 0; height: 0; }
 .title, .figure { font-family: var(--face); font-weight: 600; letter-spacing: -.035em; line-height: 1.02; }
 .say { font-weight: 500; font-size: var(--t-l); line-height: 1.24; text-wrap: pretty; }
