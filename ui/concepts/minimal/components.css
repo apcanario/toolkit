@@ -9,8 +9,8 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 h2, h3 { font: inherit; }
 .leaf { container-type: size; position: relative; overflow: hidden; background: var(--paper); }
 .leaf, .dome, .fallen { font-family: var(--face); font-weight: var(--weight); font-size: 16px; line-height: 1.24; letter-spacing: -.005em; color: var(--ink); -webkit-font-smoothing: antialiased; }
-.leaf > * { font-size: clamp(16px, 8.4cqmin, 19px); }
-:is(button, summary):focus-visible { outline: var(--ring) solid var(--ink); outline-offset: -4px; border-radius: 2px; }
+.leaf > * { font-size: clamp(15px, min(9.25cqw, 8.4cqh), 19px); }
+:is(button, summary):focus-visible { outline: var(--ring) solid var(--ink); outline-offset: -4px; border-radius: 24px; }
 :is(button, summary, input):disabled { color: var(--thin); cursor: default; }
 
 /* ---- The drop. --d is its size as a disc. Open to a ring it is 5/4 as wide with a hole of 3/4: the same ink ---- */
@@ -25,7 +25,7 @@ h2, h3 { font: inherit; }
 @keyframes round { to { rotate: 1turn; } }
 
 /* ---- Button: four places of four sizes, a drop in each. The first one has the most room ---- */
-.four { display: grid; grid-template: 58% 42% / 57% 43%; }
+.four { display: grid; grid-template: 58% 42% / 55% 45%; }
 .act { position: relative; --d: min(35cqw, 33cqh); padding: 0 0 calc(var(--edge) - 2px) var(--edge); display: flex; align-items: flex-end; }
 .act > .drop { position: absolute; left: var(--edge); top: var(--edge); }
 .act.less { --d: min(21cqw, 20cqh); }
@@ -74,9 +74,9 @@ h2, h3 { font: inherit; }
 
 /* ---- Tabs: a day is one drop, a week is the same drop in seven, a year in twelve ---- */
 .span { display: grid; grid-template-rows: 44px minmax(0, 1fr); }
-.names { position: relative; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; padding: 0 2px; }
-.when { position: relative; padding: 0 10px; transition: padding var(--quick); }
-.when::after { content: ""; position: absolute; left: 10px; top: 33px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); scale: 0; transition: scale var(--roll) var(--land); }
+.names { position: relative; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; padding: 0 5px; }
+.when { position: relative; min-width: 44px; padding: 0 7px; transition: padding var(--quick); }
+.when::after { content: ""; position: absolute; left: 7px; top: 33px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); scale: 0; transition: scale var(--roll) var(--land); }
 .when[aria-selected="true"]::after { scale: 1; }
 .when:active { padding-top: 5px; } .when:active::after { scale: 1.3 .6; }
 @media (hover: hover) { .when:hover:not(:active, :disabled) { padding-bottom: 6px; } }
@@ -102,6 +102,7 @@ h2, h3 { font: inherit; }
 @starting-style { .dome[open] { translate: 0 100%; } .dome[open]::backdrop { opacity: 0; } }
 .dome > h2 { text-align: center; }
 .inner { order: 1; overflow-y: auto; overscroll-behavior: contain; display: grid; padding: 26px 28px 8px; text-wrap: pretty; }
+.inner > p { padding: 0 20px; text-align: center; text-wrap: balance; }
 .inner label { margin: 22px 0 6px; }
 .slip { width: 100%; height: 56px; padding: 0 24px; border: 0; border-radius: 28px; background: var(--paper); color: var(--ink); font: inherit; outline: 0; -webkit-appearance: none; appearance: none; }
 .slip:focus-visible { box-shadow: 0 0 0 3px var(--ink), 0 0 0 6px var(--paper); }
@@ -117,7 +118,7 @@ h2, h3 { font: inherit; }
 .dome .shut { order: 2; flex: none; margin: 10px 28px 24px; min-height: 56px; } .inner .chip { margin-top: 12px; min-height: 56px; }
 
 /* ---- Disclosure: closed it is a drop. Open, the drop runs down beside the words ---- */
-.folds { display: flex; flex-direction: column; padding: 4px 0; }
+.folds { display: flex; flex-direction: column; }
 .fold { flex: 1 0 auto; } .fold[open] { flex-grow: 4; }
 .fold { --d: min(22cqh, 22cqw, 42px); }
 .head { position: relative; display: flex; align-items: center; min-height: 46px; padding: 0 10px 0 calc(var(--edge) * 2 + var(--d)); list-style: none; }
@@ -125,7 +126,7 @@ h2, h3 { font: inherit; }
 .head > .drop { position: absolute; z-index: 1; left: var(--edge); top: calc(50% - var(--d) / 2); transform-origin: 50% 0; border: 0; background: var(--ink); border-radius: var(--d); }
 .fold[open] .head > .drop { left: calc(var(--edge) + var(--d) * .35); top: 12px; width: calc(var(--d) * .3); height: calc(var(--d) * 2.7); }
 .fold:not([open]) > .head { height: 100%; }
-.told { padding: 0 var(--edge) 8px calc(var(--edge) * 2 + var(--d)); text-wrap: pretty; }
+.told { padding: 0 var(--edge) 2px calc(var(--edge) * 2 + var(--d)); text-wrap: pretty; }
 
 /* ---- Pager: the place is in the drop, and the drop is at the place. Its two halves are the way back and the way on ---- */
 .walk { position: absolute; inset: 0; --d: min(48cqh, 50cqw); --p: 0; }
