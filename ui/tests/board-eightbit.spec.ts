@@ -36,6 +36,8 @@ for (const mode of MODES) for (const [w, h] of [[172, 184], [264, 222], [540, 24
   await page.setViewportSize({ width: 640, height: 520 });
   await page.goto(`${FILE}?theme=eightbit&mode=${mode}`);
   await page.evaluate(async ([w, h, at]) => {
+    // one frame after a change of look board.js writes the list of sheets again: a sheet that is added before that is lost, and a slow browser is late with the frame
+    await new Promise(done => requestAnimationFrame(() => setTimeout(done)));
     const sheet = new CSSStyleSheet();
     sheet.replaceSync(`[data-grid] { display: block !important; } [data-item] { display: none !important; } [data-item][data-now] { display: block !important; position: fixed !important; z-index: 9; left: ${at}px; top: ${at}px; width: ${w}px; height: ${h}px; content-visibility: visible !important; } [data-now] > [data-cell] { width: ${w}px; height: ${h}px; }`);
     const root = document.getElementById('grid')!.shadowRoot!;

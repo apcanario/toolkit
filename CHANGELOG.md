@@ -8,6 +8,7 @@ esc runs on `ui/lib/` and found what it lacks. Each repair has a test that was r
 - `disclosure.js`: a listener of `partchange` can set `e.detail.until` to a promise. The library takes `open` away when it ends; a tap before that opens it again.
 - `ui/take.py`: an app takes the library files of one commit with a lock (repo, commit, sha256 of each file). `--check` names a file that was edited by hand and needs no clone. For esc's commit it writes the same bytes as esc's own tool.
 - `ui/lib/README.md`: "Move an app to the library".
+- `ui/tests/board-eightbit.spec.ts` was red by chance in WebKit, on `main` too: one frame after a change of look the board writes its list of sheets again, and the sheet of the test was lost when that frame came late. The test waits for that frame now. With each frame 300 ms late in Chromium: 6 of 6 red before, 6 of 6 green now. No check of it changed.
 
 ## 2026-12-23 — Step S16b: fantasy and eightbit, drawn again (no version)
 - `ui/concepts/fantasy/`: the dragon with a face is gone. The look is a tide lamp, cut from one block of alabaster: by day the sun falls on the carving, by night the moon does, and what is chosen has the flame behind it. All that is carved is one strand, and it counts: one, two or three eyes for low, mid and high; 4 bows for a day, 7 for a week, 12 for a year; 31 crossings round the day of a month. What a hand moves is brass. The carvings are height fields with one light on them (`docs/plans/s16/fantasy_carve.py`), kept as WebP in the CSS. The face is Marcellus (OFL).

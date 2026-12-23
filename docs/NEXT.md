@@ -13,7 +13,7 @@ Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/li
   - states that the app hangs on an ancestor (`body.sheet`, `.playing`) and on the class `on`: a table in `app.toml` that maps each to the ARIA state of the library;
   - a decision: does the app's folder replace `ui/fronts/<app>/`, or stand beside it. Proof: esc's six parts against the pictures of its own proof.
 - `drift/` can read `lib/lock.json` of an app and say how far its library is behind (row S13 of the plan).
-- `ui/tests/board-eightbit.spec.ts` in WebKit is red by chance since S16b, on `main` too (2584ea4: 3 tiles in one run, 1 in the next): all twelve parts of one tile are grey, as if the page was not in the look yet. The test or the page needs a repair.
+- `ui/tests/board.spec.ts:483` (a sheet opens in its look) was red one time in WebKit, on the tag run of 2584ea4. Not looked into.
 - Not seen: a real iPhone (the tap on the scrim is tested with the rule of iOS put into the page), the back button of Android, a screen reader.
 
 ## Open from S16b (fantasy and eightbit, drawn again)
