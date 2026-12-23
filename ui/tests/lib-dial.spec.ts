@@ -24,14 +24,14 @@ async function open(page: Page, parts: string[], shadow = false) {
       <script type="module">import './lib/instruments/dial.js'; import { level } from './lib/instruments/meter.js'; import { mount, sync } from './lib/core.js';
       const host = document.getElementById('host'), root = host.shadowRoot ?? document; Object.assign(window, { level, sync, root, box: host.shadowRoot ?? host, told: [], ends: [], own: [], times: [] });
       let task = null; for (const type of ['pointerdown', 'pointermove', 'pointerup', 'keydown', 'wheel']) addEventListener(type, e => { task = e; e.heard = performance.now(); const c = new MessageChannel(); c.port1.onmessage = () => { if (task === e) task = null; }; c.port2.postMessage(0); }, true);
-      root.addEventListener('partchange', e => { const { item, ...rest } = e.detail; told.push({ ...rest, same: !!task, was: +item.value }); if (task) { own.push(performance.now() - task.heard); times.push(performance.now() - task.timeStamp); } });
+      root.addEventListener('partchange', e => { const { item, ...rest } = e.detail; told.push({ ...rest, same: !!task, was: +item.value, of: e.target.querySelector('[data-el="label"]')?.textContent }); if (task) { own.push(performance.now() - task.heard); times.push(performance.now() - task.timeStamp); } });
       root.addEventListener('change', e => ends.push(+e.target.value));
       mount(root); window.ready = true;</script></html>` });
   });
   await page.goto('http://dial.test/page.html');
   await page.waitForFunction(() => (window as any).ready);
 }
-type Told = { value: number; at: number; by: string; fine: boolean; same: boolean; was: number };
+type Told = { value: number; at: number; by: string; fine: boolean; same: boolean; was: number; of: string };
 const told = (page: Page) => page.evaluate(() => (window as any).told as Told[]), ends = (page: Page) => page.evaluate(() => (window as any).ends as number[]);
 const clear = (page: Page) => page.evaluate(() => { (window as any).told.length = 0; (window as any).ends.length = 0; });
 const value = (page: Page, i = 0) => page.evaluate(i => +(window as any).root.querySelectorAll('[data-el="input"]')[i].value, i);
@@ -254,6 +254,8 @@ test.describe('touch', () => {
     await f.down(1, a); await f.down(2, b); await f.down(3, { x: a.x + 20, y: a.y });
     for (let i = 1; i <= 5; i++) { await f.move(1, { x: a.x, y: a.y - 11 * i }); await f.move(2, { x: b.x, y: b.y + 8 * i }); await f.move(3, { x: a.x + 20, y: a.y + 12 * i }); }
     await expect.poll(async () => [await value(page), await value(page, 1) < 60]).toEqual([groovebox(40, 55, 0, 100), true]);
+    await page.waitForTimeout(80);
+    expect((await told(page)).filter(t => t.of === 'Tone').every(t => t.value > t.was), 'the second finger goes down, and the dial does not').toBe(true);
     await f.up(1);
     expect([await has(page, 'data-down'), await has(page, 'data-down', 1)]).toEqual([false, true]);
     const was = await value(page, 1);
@@ -355,13 +357,13 @@ test.describe('the 13 looks', () => {
     const places = (look: string) => page.locator(cell(look)).evaluate((host: HTMLElement) => {
       const box = host.getBoundingClientRect(), of = (v: number, all: number) => v / all * 100;
       // a look has a rule round its tile or not: 3 px at the most, that is what the 2 % are for
-      return [...host.shadowRoot!.querySelectorAll('[data-part="dial"] :is([data-el="surface"], [data-el="label"], [data-el="value"], [data-el="unit"], [data-part="meter"], [data-thumb], [data-mark])')].map(e => { const r = e.getBoundingClientRect(); return [of(r.x - box.x, box.width), of(r.y - box.y, box.height), of(r.width, box.width), of(r.height, box.height)]; });
+      return [...host.shadowRoot!.querySelectorAll('[data-part="dial"] :is([data-el="surface"], [data-el="label"], [data-el="value"], [data-el="unit"], [data-part="meter"], [data-thumb], [data-mark])')].map(e => { const r = e.getBoundingClientRect(); return [of(r.x - box.x, box.width), of(r.y - box.y, box.height), r.width, r.height]; });
     });
     const one = await places(LOOKS[0]);
     expect(one.length).toBe(28);
     for (const look of LOOKS) {
       const mine = await places(look);
-      expect(Math.max(...mine.flatMap((r, i) => r.map((v, k) => Math.abs(v - one[i][k])))), look).toBeLessThan(2);
+      expect(Math.max(...mine.flatMap((r, i) => r.map((v, k) => k < 2 ? Math.abs(v - one[i][k]) : Math.abs(v - one[i][k]) / (one[i][k] || 1) * 100))), look).toBeLessThan(2);
       const found = await page.locator(cell(look)).evaluate((host: HTMLElement) => [...host.shadowRoot!.querySelectorAll('[data-part="dial"]')].map(p => {
         const q = (n: string) => p.querySelector(`[data-el="${n}"]`), s = q('surface')!, r = s.getBoundingClientRect(), out = q('value')?.getBoundingClientRect(), input = q('input') as HTMLInputElement;
         host.scrollIntoView({ block: 'center' });
@@ -435,7 +437,7 @@ test.describe('the 13 looks', () => {
       for (const name of ['tempo', 'echo', 'bass']) await put(name, 'data-down', true);
       const down = await share(rest, await shot());
       expect(down, `${look}: three fingers are seen`).toBeGreaterThan(0.0003);
-      expect(down, `${look}: and quiet`).toBeLessThan(0.13);
+      expect(down, `${look}: and quiet`).toBeLessThan(0.04);
       expect(await host.evaluate((h: HTMLElement) => h.shadowRoot!.getAnimations().filter(a => a.playState === 'running').length), look).toBe(0);
       for (const name of ['tempo', 'echo', 'bass']) await put(name, 'data-down', false);
       for (const [name, mark] of [['tempo', 'data-typing'], ['echo', 'data-focus'], ['bass', 'data-focus']]) { await put(name, mark, true); expect(await share(rest, await shot()), `${look}: ${name}, the focus`).toBeGreaterThan(0.0008); await put(name, mark, false); }

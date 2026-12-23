@@ -67,7 +67,7 @@ def page() -> str:
             head.append(pan.faces(folder, css))
             styles = board.small(board.tokens_css(folder, True) + board.for_document(css)[1] + drawn)
             parts, ground = mixer(own)
-            cells.append(f'<figure><figcaption>{WORDS.get(name, name)}</figcaption><div class="host" data-look="{name}"><template shadowrootmode="open"><style>:host{{all:initial;display:block;height:100%}}[hidden]{{display:none!important}}\n{lib}\n{styles}\n{frame}</style><div class="{ground} mixer"><div class="desk v-desk">{parts}</div></div></template></div></figure>')
+            cells.append(f'<figure><figcaption>{WORDS.get(name, name)}</figcaption><div class="host" data-look="{name}"><template shadowrootmode="open"><style>:host{{all:initial;display:block;height:100%;container-type:size}}[hidden]{{display:none!important}}\n{lib}\n{styles}\n{frame}</style><div class="{ground} mixer"><div class="desk v-desk">{parts}</div></div></template></div></figure>')
         if cells:
             sections.append(f'<section aria-label="{group}"><h2>{group}</h2><div class="row">{"".join(cells)}</div></section>')
     script.append((HERE / "page.js").read_text("utf-8"))

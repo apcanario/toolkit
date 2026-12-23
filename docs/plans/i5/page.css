@@ -1,6 +1,9 @@
 /* the neutral frame of the switchboard: system font, one grey scale, no accent */
 :root { color-scheme: light; --ground: #ececec; --plate: #fff; --text: #171717; --quiet: #575757; --edge: #8a8a8a; }
 :root[data-mode="dark"] { color-scheme: dark; --ground: #191919; --plate: #3d3d3d; --text: #f2f2f2; --quiet: #ababab; --edge: #8a8a8a; }
+/* the size of a host, for the desk in it: the rule that some looks have round their tile takes nothing from the parts */
+@property --wide { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --tall { syntax: "<length>"; inherits: true; initial-value: 0px; }
 * { box-sizing: border-box; margin: 0; }
 body { padding: 0 16px calc(48px + env(safe-area-inset-bottom)); background: var(--ground); color: var(--text); font: 400 14px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
 header { position: sticky; z-index: 2; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 8px 0; background: var(--ground); }
@@ -16,4 +19,4 @@ h2 { padding: 2px 0 10px; font-size: 15px; font-weight: 600; }
 figure { width: 100%; max-width: 400px; } figcaption { padding-bottom: 6px; color: var(--quiet); }
 @media (min-width: 1080px) { .row { grid-template-columns: repeat(3, 334px); justify-content: start; } }
 @media (min-width: 1400px) { section:last-of-type > .row { grid-template-columns: repeat(4, 334px); } }
-.host { height: 532px; overflow: hidden; }
+.host { container-type: size; height: 532px; overflow: hidden; }

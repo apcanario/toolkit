@@ -34,11 +34,11 @@ export const FAULTS = [
   { name: 'a high number between two frames is lost', file: METER, from: 'm.high = Math.max(m.high, v);', to: 'm.high = v;' },
   { name: 'a screen reader is told of each change', file: METER, from: 'if (now - m.said > SAID || !m.now) say(part, m, now);', to: 'say(part, m, now);' },
   { name: 'less motion changes nothing in the meter', file: METER, from: 'low.matches || ', to: '' },
-  { name: 'the level of a meter has a height', file: PAGE, in: LOOKS, from: 'clip-path:inset(calc(100% - var(--level,0)*100%) 0 0 0)', to: 'top:auto;height:calc(var(--level,0)*100%)' },
-  { name: 'one look has a smaller dial', file: PAGE, in: LOOKS, from: '.v-tail{', to: '[data-part="dial"][data-part]:not([data-form])>[data-el="surface"]{--size:90px!important}.v-tail{' },
-  { name: 'a dial grows under the finger', file: PAGE, in: LOOKS, from: '.v-tail{', to: '[data-down]>.v-radar{inset:-3px;width:102px}.v-tail{' },
-  { name: 'a look has no mark of the focus', file: PAGE, in: LOOKS, from: '.v-tail{', to: '[data-focus]>.v-dial.v-dial{outline:none!important}.v-tail{' },
-  { name: 'the show is loud', file: PAGE, in: LOOKS, from: '.v-tail{', to: '[data-down]>.v-dial{background:red;box-shadow:0 0 0 20px red}.v-tail{' },
+  { name: 'the level of a meter has a height', file: PAGE, in: LOOKS, from: 'clip-path: inset(calc(100% - var(--level, 0) * 100%) 0 0 0);', to: 'top: auto; height: calc(var(--level, 0) * 100%);' },
+  { name: 'one look has a smaller dial', file: PAGE, in: LOOKS, from: '.v-tail {', to: '[data-part="dial"][data-part]:not([data-form])>[data-el="surface"]{--size:90px!important}.v-tail {' },
+  { name: 'a dial grows under the finger', file: PAGE, in: LOOKS, from: '.v-tail {', to: '[data-down] .v-radar.v-radar{inset:-3px;width:102px}.v-tail {' },
+  { name: 'a look has no mark of the focus', file: PAGE, in: LOOKS, from: '.v-tail {', to: '[data-focus]>.v-dial.v-dial{outline:none!important}.v-tail {' },
+  { name: 'the show is loud', file: PAGE, in: LOOKS, from: '.v-tail {', to: '[data-down]>.v-dial{background:red;box-shadow:0 0 0 20px red}.v-tail {' },
 ];
 
 const run = n => new Promise(done => {

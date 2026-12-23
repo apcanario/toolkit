@@ -15,6 +15,6 @@
 .v-plate { position: absolute !important; inset: 0; } .v-digits { color: var(--fg); font: var(--t-4)/64px var(--great); }
 .v-ladder { position: absolute; inset: 0 10px; background: repeating-linear-gradient(0deg, var(--fg) 0 2px, transparent 2px 8px); box-shadow: inset 2px 0 0 var(--fg), inset -2px 0 0 var(--fg); } .v-scale .v-run { position: absolute; inset: 0 12px; background: repeating-linear-gradient(0deg, var(--fg) 0 2px, var(--lamp) 2px 8px); clip-path: inset(calc(100cqh - 20px - round(var(--to), 2px)) 0 0 0); } .v-mark::before { content: ""; position: absolute; left: 4px; right: 4px; top: -6px; height: 12px; background: var(--rust); border: 4px solid var(--fg); }
 /* up or down: nothing between */
-[data-down] .v-bone { fill: var(--lamp); } [data-down] .v-lift { background: var(--lamp); } [data-down] .v-plate { --fill: var(--lamp); } [data-down] .v-digits { color: var(--ink); } [data-down] :is(.v-ladder, .v-scale) { --fg: var(--ink); }
+[data-down] .v-bone { fill: var(--lamp); } [data-down] .v-lift { background: var(--lamp); } [data-down] .v-mark::before { background: var(--lamp); } [data-down] .v-plate::after { box-shadow: inset 0 -4px 0 var(--lamp), inset 0 -6px 0 var(--fg); }
 [data-focus] > :is(.v-dial, .v-fader), [data-typing] > .v-number { outline: 4px solid var(--lamp); outline-offset: 0; box-shadow: 0 0 0 8px var(--ink); }
 .v:is([aria-disabled="true"], :has(:disabled)) > * { opacity: .4; }
