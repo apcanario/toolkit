@@ -1,5 +1,7 @@
-// grv: the colour runs out of a pad while the note rings, the dial turns to it, and the window writes the note. One turn of the playhead is a bar.
-const BAR = 4000, RING = 1400, playing = new WeakMap(), words = new WeakMap(), rolls = new WeakMap();
+// grv: a ring runs out in the cap while the note rings, and the dial turns to the cap.
+const RING = 600;
+const moves = new WeakMap();
+const run = (el, frames, options) => { moves.get(el)?.cancel(); moves.set(el, el.animate(frames, options)); };
 
 function point(hub, field) {
   if (field === hub) return;
@@ -8,37 +10,13 @@ function point(hub, field) {
   // the short way round
   hub.style.setProperty('--to', `${now + ((want - now) % 360 + 540) % 360 - 180}deg`);
 }
-function write(part, field, note, still) {
-  const roll = part.querySelector('.roll'), head = roll.querySelector('.head'), fields = [...part.querySelectorAll('[data-el="field"]')];
-  let on = rolls.get(part);
-  if (!on) {
-    on = { start: performance.now(), left: 0, head: still ? null : head.animate([{ left: '0%' }, { left: '100%' }], { duration: BAR, iterations: Infinity }) };
-    rolls.set(part, on);
-    head.style.opacity = 1;
-  }
-  const at = (performance.now() - on.start) % BAR / BAR * 100, n = roll.appendChild(document.createElement('i'));
-  if (still) head.style.left = `${at}%`;
-  n.className = 'n';
-  Object.assign(n.style, { left: `${at}%`, width: `${RING / BAR * 100 * note.strength}%`, top: `${(1 - fields.indexOf(field) / Math.max(1, fields.length - 1)) * 88}%` });
-  if (!still) n.animate([{ transform: 'scaleX(.06)' }, { transform: 'none' }], { duration: RING * note.strength });
-  on.left++;
-  // the playhead comes round again and takes it
-  setTimeout(() => { n.remove(); if (--on.left) return; on.head?.cancel(); head.style.opacity = 0; rolls.delete(part); }, BAR * 0.97);
-}
 export const look = {
   hit(field, note, still) {
-    const part = field.closest('[data-part]'), fill = field.querySelector('.tone'), s = note.strength;
-    playing.get(field)?.cancel();
-    // the full pad for one beat of light, then it runs out. Less motion: the same colour, and it fades
-    if (fill) playing.set(field, fill.animate(still ? [{ transform: 'none', opacity: 1 }, { transform: 'none', opacity: 0 }]
-      : [{ transform: 'none', filter: 'brightness(1.25)' }, { transform: 'none', filter: 'none', offset: 0.07 }, { transform: 'scaleX(0)', filter: 'none' }], { duration: RING * (0.4 + 0.75 * s), easing: 'linear' }));
-    // the word is dark on the colour and has the ink of the key beside it: its own edge goes with that of the colour
-    if (fill && note.by !== 'app') { words.get(field)?.cancel(); words.set(field, field.querySelector('.cap').animate(still ? [{ backgroundPosition: '0 0' }, { backgroundPosition: '0 0', offset: 0.6 }, { backgroundPosition: '100% 0', offset: 0.6 }, { backgroundPosition: '100% 0' }]
-      : [{ backgroundPosition: '0 0' }, { backgroundPosition: '0 0', offset: 0.07 }, { backgroundPosition: '100% 0' }], { duration: RING * (0.4 + 0.75 * s), easing: 'linear' })); }
-    // the pad goes down under the hand, and its lamp is lit
-    if (note.by !== 'app') { const dent = fill ? 1 : 0; field.animate([{ boxShadow: `inset 0 0 0 0 rgba(0, 0, 0, .55), inset 0 ${9 * dent}px 7px -3px rgba(0, 0, 0, ${0.7 * dent})`, ...(still ? {} : { translate: '0 3px' }) }, { boxShadow: 'inset 0 0 0 0 rgba(0, 0, 0, .55), inset 0 0 7px -3px rgba(0, 0, 0, 0)', ...(still ? {} : { translate: '0 0' }) }], { duration: 170, easing: 'cubic-bezier(.5, 0, .8, .4)' }); field.querySelector('.led')?.animate([{ backgroundColor: 'var(--orange)', boxShadow: '0 0 0 3px var(--orange)' }, { backgroundColor: 'var(--orange)', boxShadow: '0 0 0 3px var(--orange)', offset: 0.6 }, {}], { duration: 260 }); }
-    point(part.querySelector('.hub'), field);
-    write(part, field, note, still);
+    const s = note.strength, from = { opacity: note.by === 'app' ? 0.55 : 1, strokeDashoffset: 0 };
+    run(field.querySelector('.ring'), still ? [from, { opacity: 0, strokeDashoffset: 0 }] : [from, { ...from, strokeDashoffset: 100 }], { duration: RING * (0.5 + 0.6 * s), easing: still ? 'ease-in' : 'linear' });
+    const lamp = field.querySelector('.led'), lit = { backgroundColor: 'var(--orange)', boxShadow: '0 0 0 2px color-mix(in srgb, var(--orange) 45%, transparent)' };
+    if (lamp && note.by !== 'app') run(lamp, [lit, { ...lit, offset: 0.6 }, {}], { duration: 420 });
+    point(field.closest('[data-part]').querySelector('[data-centre]'), field);
   },
   // the ticks round the dial: the level of all that sounds
   frame(part, fields) {

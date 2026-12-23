@@ -1,13 +1,10 @@
-/* scifi, the handpan: a dish of light that lies before the person. Each note is a piece of its rim, the low one is the lens in the middle. A hit is answered: a pane of light stands up out of the piece, the
-   brackets lock on it for a moment in the signal colour, a wave goes out over the dish, and the pane folds down into the floor while the note rings. A note of the app sends the light up as lines, with no lock.
-   From the parts of this look: ../components.css, "Sheet" and "Toast" (what stands on the beam), "Pager" (the ring that lies), "Three panes" (the lock). It is drawn in the perspective of the pager. */
-.deck-of { height: 100%; }
-.call-of { position: absolute; left: var(--side); top: 9px; font-size: clamp(22px, 9cqmin, 40px); line-height: 1.1; }
-.beam-of { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* the ring lies: a circle that is seen from over its edge. What is near is a little larger */
-.node { --near: cos(var(--turn, 0) * 1turn); --s: min(100cqw, 116cqh); --d: max(48px, var(--s) * (.17 + .02 * var(--near))); position: absolute; width: var(--d); height: var(--d); translate: -50% -50%; border-radius: 50%; left: calc(50% + (.375 + .03 * var(--near)) * var(--s) * sin(var(--turn, 0) * 1turn)); top: calc(56% + .275 * var(--s) * var(--near)); }
-.node[data-centre] { --near: 0; left: 50%; top: 55%; --d: max(52px, var(--s) * .22); }
-.id-of { position: relative; font-size: clamp(14px, 5cqmin, 21px); font-weight: 500; text-shadow: 0 0 5px var(--air), 0 0 2px var(--air); } .oct-of { font-size: .7em; color: var(--faint); }
+/* scifi, the handpan: a round instrument of light, seen from over it. Each note is a disc of glass on the ring, with its arc on the rim. A hit is answered: the disc and its arc are lit, and the brackets lock on it for a
+   moment in the signal colour. A note of the app lights the edge, with no lock.
+   From the parts of this look: ../components.css, "Pager" (the ring and its ticks), "Three panes" (the lock), "Sheet" (the glass and its beam). */
+.deck-of > .call-of { left: var(--side); font-size: 25px; }
+.node { display: grid; place-items: center; border: 0; background: none; }
+.id-of { position: relative; font-size: max(14px, var(--pan) * .055); font-weight: 500; line-height: 1; } .oct-of { font-size: .74em; color: var(--faint); } .node[data-centre] .id-of { font-size: max(18px, var(--pan) * .08); }
 .node[data-hit] .oct-of { color: inherit; }
-.node:focus-visible { outline: 2px solid var(--words); outline-offset: -1px; }
+.node:focus-visible { outline: 2px solid var(--words); outline-offset: 3px; }
 .node:disabled { cursor: default; color: var(--faint); }
+@media (hover: hover) { .node:hover:not(:disabled) .id-of { text-decoration: underline 1px; text-underline-offset: 4px; } }

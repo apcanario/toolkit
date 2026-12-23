@@ -1,63 +1,39 @@
-// rdr: the radar on a canvas, drawn with the sums of the app's screen.js. The place of a dot at rest is that of its live field.
-const TAU = Math.PI * 2, HUES = ['red', 'orange', 'yellow', 'green', 'blue', 'purple'], INKS = [...HUES, 'tx', 'mut', 'lattice', 'range', 'tick', 'trigger', 'sweep', 'cloud'], STRIP = 34;
-const ease = x => 1 - (1 - x) ** 2.4;
+// rdr: the radar on a canvas. A place has its own ring, and all of a hit is on that ring.
+const TAU = Math.PI * 2, HUES = ['red', 'orange', 'yellow', 'green', 'blue', 'purple'], INKS = ['tx', ...HUES, 'mut', 'lattice', 'range', 'tick', 'bg'], TURN = 700;
+const ease = x => 1 - (1 - x) ** 2.2;
 export const look = {
   frame(part, fields, still, now) {
     const canvas = part.querySelector('canvas'), box = canvas.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1), W = box.width, H = box.height, w = Math.round(W * k), h = Math.round(H * k);
-    if (w < 40 || h < 80) return;
+    if (w < 40 || h < 40) return;
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-    const g = canvas.getContext('2d'), style = getComputedStyle(canvas), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()])), S = Math.min(W, H - STRIP), cx = W / 2, cy = (H - STRIP) / 2, R = S * 0.425;
-    if (!c.tx) return false;
+    const g = canvas.getContext('2d'), style = getComputedStyle(canvas), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()]));
+    if (INKS.some(n => !c[n])) return false; // the colours come with the style sheet: not all there yet
     g.setTransform(k, 0, 0, k, 0, 0);
     g.clearRect(0, 0, W, H);
-    const ring = +part.dataset.ring || 1.4;
-    const dots = fields.map((f, i) => {
-      const r = f.el.getBoundingClientRect(), x = r.x + r.width / 2 - box.x - cx, y = r.y + r.height / 2 - box.y - cy, share = f.note && f.level ? Math.min(1, Math.max(0, now - f.note.time) / 1000 / ring) : 1;
-      return { ...f, r: Math.hypot(x, y), a: Math.atan2(y, x), hue: c[HUES[i % 6]], v: f.note ? f.level / f.note.strength : 0, share, app: f.note?.by === 'app', mid: f.el.hasAttribute('data-centre') };
-    });
+    const M = W / 2;
     const line = (stroke, width, alpha, draw) => { g.strokeStyle = stroke; g.lineWidth = width; g.globalAlpha = alpha; g.beginPath(); draw(); g.stroke(); g.globalAlpha = 1; };
-    // the chord as weather: the colour of what sounds
-    for (const d of dots) if (d.v > 0) { const x = cx + Math.cos(d.a) * d.r * 0.7, y = cy + Math.sin(d.a) * d.r * 0.7, cloud = g.createRadialGradient(x, y, 0, x, y, S * 0.6); cloud.addColorStop(0, d.hue); cloud.addColorStop(1, 'transparent'); g.globalAlpha = parseFloat(c.cloud) / 100 * 1.3 * d.v; g.fillStyle = cloud; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
-    g.save(); g.translate(cx, cy);
+    g.translate(M, M);
     // the furniture: the scale of the rim, the spokes, the range rings
-    for (let q = 0; q < 64; q++) { const a = q / 64 * TAU, r0 = R + S * 0.022, r1 = r0 + S * (q % 8 ? 0.008 : 0.02); line(c.tick, 1, q % 8 ? 0.5 : 1, () => { g.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); g.lineTo(Math.cos(a) * r1, Math.sin(a) * r1); }); }
-    line(c.lattice, 1, 1, () => { for (let q = 0; q < 24; q++) { const a = q / 24 * TAU; g.moveTo(Math.cos(a) * R * 0.06, Math.sin(a) * R * 0.06); g.lineTo(Math.cos(a) * R, Math.sin(a) * R); } });
-    // a finger that is down holds the hand of the radar
-    for (const d of dots) if (d.down && !d.mid) line(c.sweep, 1, 1, () => { g.moveTo(0, 0); g.lineTo(Math.cos(d.a) * (R + S * 0.022), Math.sin(d.a) * (R + S * 0.022)); });
-    // rings that breathe with their note
-    for (const [i, d] of dots.entries()) {
-      if (d.mid) continue;
-      const wave = still || d.app ? 0 : d.v * S * 0.021;
-      line(d.hue, 1 + d.v * 1.4, 0.36 + d.v * 0.6, () => {
-        if (!wave) return g.arc(0, 0, d.r, 0, TAU);
-        for (let q = 0; q <= 144; q++) { const t = q / 144 * TAU, r = d.r + wave * Math.sin(6 * t + now / 1000 * 9 + i * 1.7); g.lineTo(Math.cos(t) * r, Math.sin(t) * r); }
-      });
+    const R = M * 0.955;
+    for (let q = 0; q < 64; q++) { const a = q / 64 * TAU, r1 = R + M * (q % 8 ? 0.018 : 0.042); line(c.tick, 1, q % 8 ? 0.6 : 1, () => { g.moveTo(Math.cos(a) * R, Math.sin(a) * R); g.lineTo(Math.cos(a) * r1, Math.sin(a) * r1); }); }
+    line(c.lattice, 1, 1, () => { for (let q = 0; q < 24; q++) { const a = q / 24 * TAU; g.moveTo(Math.cos(a) * M * 0.32, Math.sin(a) * M * 0.32); g.lineTo(Math.cos(a) * R, Math.sin(a) * R); } });
+    line(c.range, 1, 1, () => g.arc(0, 0, R, 0, TAU));
+    g.setLineDash([2, 5]); for (const r of [0.41, 0.7]) line(c.range, 1, 1, () => { g.moveTo(M * r, 0); g.arc(0, 0, M * r, 0, TAU); }); g.setLineDash([]);
+    for (const [i, f] of fields.entries()) {
+      const b = f.el.getBoundingClientRect(), x = b.x + b.width / 2 - box.x - M, y = b.y + b.height / 2 - box.y - M, r = b.width / 2 - 3, mid = f.el.hasAttribute('data-centre'), hue = c[HUES[i % 6]];
+      const age = f.note && f.level ? Math.max(0, now - f.note.time) / TURN : 1, v = age < 1 ? (1 - age) * f.note.strength : 0, app = f.note?.by === 'app', moves = v > 0 && !still && !app;
+      g.save(); g.translate(x, y);
+      // the place is clear of the furniture, so that its name can be read
+      g.fillStyle = c.bg; g.beginPath(); g.arc(0, 0, r + 3, 0, TAU); g.fill();
+      const wave = moves ? v * 2.2 : 0;
+      line(hue, 1.2 + v * 0.8, 0.75 + v * 0.25, () => { if (!wave) return g.arc(0, 0, r, 0, TAU); for (let q = 0; q <= 72; q++) { const t = q / 72 * TAU, at = r + wave * Math.sin(6 * t + now / 90); g.lineTo(Math.cos(t) * at, Math.sin(t) * at); } });
+      if (f.down) line(c.tx, 1, 1, () => g.arc(0, 0, r - 4, 0, TAU));
+      if (mid && moves) line(c.tx, 1.2, (1 - age) * 0.8, () => g.arc(0, 0, r * (0.62 + 0.38 * ease(age)), 0, TAU));
+      // the dot waits at the side of the rim
+      const home = mid ? -TAU / 4 : Math.atan2(y, x), head = home + (moves ? ease(age) * TAU : 0), long = moves ? 0.9 * v + 0.15 : 0.35;
+      for (let s = 0; s < 14; s++) { const k = (s + 1) / 14; line(hue, (1.5 + 2.2 * v) * (0.4 + 0.6 * k), k * k, () => g.arc(0, 0, r, head - long * (1 - s / 14), head - long * (1 - k) + 0.02)); }
+      g.fillStyle = hue; g.beginPath(); g.arc(Math.cos(head) * r, Math.sin(head) * r, Math.min(mid ? 4.5 : 3.8, r * 0.13) + 1.2 * v + (v && !moves ? 1.6 : 0), 0, TAU); g.fill();
+      g.restore();
     }
-    // the tail swells and thins back; the dot goes one time round and comes home
-    for (const d of dots) {
-      if (d.mid) continue;
-      const runs = d.v > 0 && !still && !d.app, head = d.a + (runs ? ease(Math.max(0, d.share - 0.1) / 0.9) * TAU : 0), e = d.v * d.v * (3 - 2 * d.v), long = (0.05 + (runs ? 0.34 * e : 0)) * TAU;
-      for (let s = 0; s < 24; s++) { const f = (s + 1) / 24; line(d.hue, (1.4 + 5 * e) * (0.35 + 0.65 * f), f * f * (0.5 + 0.5 * e), () => g.arc(0, 0, d.r, head - long * (1 - s / 24), head - long * (1 - (s + 1) / 24) + 0.01)); }
-      // the place it left keeps its trigger point
-      const x = Math.cos(d.a) * d.r, y = Math.sin(d.a) * d.r;
-      if (runs && d.share < 0.16) { g.fillStyle = d.hue; g.beginPath(); g.arc(x, y, 13, 0, TAU); g.fill(); }
-      if (runs) { g.strokeStyle = c.trigger; g.lineWidth = 1; g.strokeRect(Math.round(x) - 4.5, Math.round(y) - 4.5, 9, 9); }
-      g.fillStyle = d.hue; g.beginPath(); g.arc(Math.cos(head) * d.r, Math.sin(head) * d.r, 6 + 4.5 * d.v, 0, TAU); g.fill();
-      if (d.v > 0 && !runs || d.down) line(c.tx, 1, 1, () => g.arc(x, y, 13, 0, TAU));
-    }
-    // the middle: a hub, and the thump that goes out from it
-    for (const d of dots) {
-      if (!d.mid) continue;
-      g.fillStyle = c.tx; g.fillRect(-5 - 3 * d.v, -5 - 3 * d.v, 10 + 6 * d.v, 10 + 6 * d.v);
-      line(d.hue, 1 + 2 * d.v, 0.6 + 0.4 * d.v, () => g.arc(0, 0, S * 0.085, 0, TAU));
-      if (d.v > 0 && !still) for (let q = 0; q < 3; q++) { const t = Math.min(1, ease(Math.max(0, d.share * 1.9 - q * 0.13))); if (t > 0 && t < 1) line(q ? d.hue : c.tx, 2.5 - q * 0.6, (1 - t) * 0.95, () => g.arc(0, 0, S * 0.085 + t * (R - S * 0.085), 0, TAU)); }
-      if (d.v > 0 && still || d.down) line(c.tx, 1, 1, () => g.arc(0, 0, S * 0.105, 0, TAU));
-    }
-    g.restore();
-    // the strip: a ruler with a mark for each note, and a square for each that sounds
-    const top = H - STRIP + 4, last = Math.max(1, dots.length - 1), X = i => 18 + (W - 36) * i / last;
-    line(c.range, 1, 1, () => { g.moveTo(0, top - 3.5); g.lineTo(W, top - 3.5); });
-    for (let q = 0; q <= last * 4; q++) { g.fillStyle = c.tick; g.fillRect(Math.round(X(q / 4)), top + (q % 4 ? 11 : 5), 1, q % 4 ? 5 : 17); }
-    for (const [i, d] of dots.entries()) if (d.v > 0) { const tall = d.mid; g.fillStyle = tall ? c.tx : d.hue; g.globalAlpha = 0.25 + 0.75 * d.v; g.fillRect(Math.round(X(i)) - 5, top + (tall ? 4 : 8), 11, tall ? 19 : 11); g.globalAlpha = 1; }
   },
 };

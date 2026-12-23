@@ -69,7 +69,8 @@ test('a look draws on the tile again after a change of look and of mode: the pic
   await expect.poll(async () => (await inks()).n).toBeGreaterThan(50);
   const dark = await inks();
   await page.locator('#mode').click();
-  await expect.poll(async () => (await inks()).light).toBeLessThan(dark.light - 30);
+  // the ground of a place is drawn too, so the most of it goes from dark to light
+  await expect.poll(async () => (await inks()).light).toBeGreaterThan(dark.light + 100);
   await theme(page, 'esc').click();
   await expect(page.locator('#played canvas')).toHaveCount(0);
   await theme(page, 'portfolio').click();

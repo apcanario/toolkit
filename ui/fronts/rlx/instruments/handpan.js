@@ -1,30 +1,33 @@
-// rlx: the ball is knocked out of the rack, and what touches it gives way. All in whole dots, twelve pictures a second at the most.
-const moves = new WeakMap(), RING = 1400;
+// rlx: the balls and the table are made of dots of 2 px for the size that the part gives them. A hit is at the rim of its ball, in steps.
+const DOT = 2, sized = new WeakMap();
+const moves = new WeakMap();
 const run = (el, frames, options) => { moves.get(el)?.cancel(); moves.set(el, el.animate(frames, options)); };
-/** Frames that stand and then jump: [part of the time, x, y] in dots. */
-const jumps = (list, dot, more = {}) => list.map(([offset, x, y]) => ({ offset, transform: `translate(${Math.round(x) * dot}px, ${Math.round(y) * dot}px)`, easing: 'step-end', ...more }));
+/** A disc of whole dots, as a path in dots: the rows of it from the top, each one box. */
+const disc = (n, r, cx = n / 2, cy = n / 2, test = () => true) => { let d = ''; for (let y = 0; y < n; y++) { let a = -1, b = -1; for (let x = 0; x < n; x++) if (Math.hypot(x + 0.5 - cx, y + 0.5 - cy) <= r && test(x, y)) { if (a < 0) a = x; b = x; } if (a >= 0) d += `M${a} ${y}H${b + 1}V${y + 1}H${a}z`; } return d; };
+const dress = (svg, box, parts) => {
+  const n = Math.floor(box / DOT / 2) * 2, off = (box - n * DOT) / 2;
+  svg.setAttribute('viewBox', `${-off / DOT} ${-off / DOT} ${box / DOT} ${box / DOT}`);
+  for (const [name, d] of Object.entries(parts(n))) svg.querySelector(`.${name}`).setAttribute('d', d);
+};
 export const look = {
+  frame(part, fields) {
+    const pan = part.querySelector('.round'), wide = pan.clientWidth || pan.getBoundingClientRect().width;
+    if (!wide || sized.get(part) === wide && part.querySelector('.skin').hasAttribute('d')) return;
+    sized.set(part, wide);
+    dress(pan, wide, n => ({ wall: disc(n, n / 2), felt: disc(n, n / 2 - 5) }));
+    for (const { el } of fields) dress(el.querySelector('.orb'), el.offsetWidth, n => {
+      const r = n / 2 - 1, m = n / 2, g = Math.round(m * 0.42);
+      return { shade: disc(n + 4, r, m + 1.5, m + 2), rim: disc(n, r), skin: disc(n, r - 1), low: disc(n, r - 1, m, m, (x, y) => Math.hypot(x + 0.5 - m + 1, y + 0.5 - m + 2) > r - 2.2), hi: `M${m - g} ${m - g - 2}h4v1h-1v1h-3v3h-2v-3h1v-1h1z`, 'white-of': disc(n, r * 0.62),
+        glint: n < 24 ? '' : [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, y]) => `M${Math.round(m + x * r * 0.78) - 1} ${Math.round(m + y * r * 0.78) - 1}h2v2h-2z`).join('') };
+    });
+  },
   hit(field, note, still) {
-    const ball = field.querySelector('.ball-of'), name = field.querySelector('.no'), skin = field.querySelector('.skin'), s = note.strength, dot = field.offsetWidth / 24;
-    run(skin, [{ fill: '#fff', easing: 'step-end' }, { fill: 'color-mix(in srgb, var(--f) 55%, #fff)', offset: 0.08, easing: 'step-end' }, { fill: 'color-mix(in srgb, var(--f) 78%, #fff)', offset: 0.4, easing: 'step-end' }, { fill: 'var(--f)', offset: 0.8 }, { fill: 'var(--f)' }], { duration: RING });
-    if (still || note.by === 'app') return;
-    // away from the hand, and up out of the rack
-    const way = note.at.x > 0.15 ? -1 : note.at.x < -0.15 ? 1 : 0, crowd = field.closest('[data-part]').querySelectorAll('[data-hit]').length > 2, high = (5 + 9 * s) * (crowd ? 0.5 : 1);
-    const hop = [[0, way, -high * 0.45], [0.06, way * 2, -high * 0.8], [0.12, way * 3, -high], [0.25, way * 3, -high * 0.92], [0.33, way * 2, -high * 0.6], [0.41, way, -high * 0.2], [0.48, 0, 1], [0.54, 0, -high * 0.24], [0.66, 0, -high * 0.12], [0.74, 0, 0], [1, 0, 0]];
-    for (const el of [ball, name]) run(el, jumps(hop, dot), { duration: 900 });
-    field.animate([{ zIndex: 2 }, { zIndex: 2 }], { duration: 430 });
-    const a = field.getBoundingClientRect();
-    for (const other of field.closest('[data-part]').querySelectorAll('[data-el="field"]')) {
-      const b = other.getBoundingClientRect(), x = b.x - a.x, y = b.y - a.y, far = Math.hypot(x, y);
-      if (other === field || far > a.width * 1.3) continue;
-      const push = [[0, 0, 0], [0.12, x / far * 3, y / far * 3], [0.4, x / far * 2, y / far * 2], [0.6, x / far, y / far], [0.8, 0, 0], [1, 0, 0]];
-      for (const el of other.querySelectorAll('.ball-of, .no')) if (moves.get(el)?.playState !== 'running') run(el, jumps(push, dot), { duration: 360 });
-    }
-    // many at once: fewer dots, so that the names can be read
-    for (let i = 0; i < 8; i += crowd ? 2 : 1) {
-      const bit = field.appendChild(document.createElement('i')), t = (i + 0.5) / 8 * Math.PI * 2, r = 15 + 5 * s + i % 3 * 2, gone = () => bit.remove(), wide = i % 2 ? 2 : 3;
-      bit.style.cssText = `position:absolute;left:50%;top:50%;width:${wide * dot}px;height:${wide * dot}px;background:${i % 3 ? 'var(--f)' : 'var(--foam)'};box-shadow:0 0 0 ${dot}px color-mix(in srgb, var(--f) var(--rim), var(--edge-target))`;
-      bit.animate(jumps([[0, Math.cos(t) * 12, Math.sin(t) * 12], [0.2, Math.cos(t) * r * 0.8, Math.sin(t) * r * 0.8 - 2], [0.45, Math.cos(t) * r, Math.sin(t) * r - 2], [0.75, Math.cos(t) * r * 1.1, Math.sin(t) * r * 1.1 + 2], [1, Math.cos(t) * r * 1.1, Math.sin(t) * r * 1.1 + 4]], dot), { duration: 420 }).finished.then(gone, gone);
-    }
+    const step = (offset, value) => ({ offset, easing: 'step-end', ...value }), low = { fill: 'color-mix(in srgb, var(--f) 45%, var(--spark))' }, lit = note.by === 'app' ? low : { fill: 'var(--spark)' };
+    run(field.querySelector('.rim'), [step(0, lit), step(0.72, low), step(1, low)], { duration: 400 });
+    if (note.by === 'app') return;
+    const glint = field.querySelector('.glint');
+    if (still) return run(glint, [step(0, { visibility: 'visible' }), step(1, { visibility: 'visible' })], { duration: 340 });
+    // they stand off by one dot, by two, and are gone
+    run(glint, [step(0, { visibility: 'visible' }), step(0.35, { visibility: 'hidden' }), step(0.5, { visibility: 'visible' }), step(1, { visibility: 'visible' })], { duration: 340 });
   },
 };

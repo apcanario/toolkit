@@ -1,15 +1,10 @@
-/* rdr, the handpan: the radar, and a hand turns it. Each note has a ring of its own, low inside and high at the rim, and the nine dots stand on a spiral. A hit lets its dot go: it runs one time round its ring with its
-   tail, the ring breathes, and it is back when the note ends. The low note in the middle is the thump. A note of the app lets the dot glow and it stays where it is.
-   From github.com/apcanario/rdr at 95e9adf, screen.js. The rings that breathe: :155-160. The tails: :163-166. The dots: :168-169. The thump: :171. The rim, the spokes and the trigger points: :131-150. The
-   weather of the chord: :24 (nebula). The strip of held notes: :173-184. */
-.scope-of { height: 100%; padding: 0; }
-.scope-of > .name { position: absolute; left: 10px; top: 8px; color: var(--c); }
-.screen-of { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* the spiral: the ring of a field is its place in the order, and the ninth ring is at the rim. --s is what the radar has; under it is the strip */
-.orbit { --s: min(100cqw, 100cqh - 34px); --last: calc(var(--fields) - 1); --r: calc((.225 + .2 * (var(--rank) - 1) / (var(--last) - 1)) * var(--s)); --a: calc(var(--rank) / var(--last) * 1turn); position: absolute; width: clamp(48px, 17cqmin, 72px); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: none; translate: -50% -50%; left: calc(50% - var(--r) * sin(var(--a))); top: calc((100% - 34px) / 2 + var(--r) * cos(var(--a))); }
-.orbit[data-centre] { --r: 0px; width: clamp(48px, 20cqmin, 84px); }
-.at-of { position: absolute; left: 50%; top: calc(50% + 10px); translate: -50% 0; padding: 0 2px; font: 400 12px/1.15 var(--mono); color: var(--tx); background: color-mix(in srgb, var(--bg) 82%, transparent); } .orbit[data-centre] .at-of { top: calc(50% + 12px); }
-.orbit[data-hit] .at-of, .orbit[data-down] .at-of { color: var(--tx); font-weight: 700; }
-.orbit:focus-visible { outline: 1px solid var(--tx); outline-offset: -3px; box-shadow: inset 0 0 0 5px color-mix(in srgb, var(--tx) 22%, transparent); }
+/* rdr, the handpan: the radar with a small radar at each place. A place has a ring, and a dot that waits on it; a hit sends the dot one time round its own ring with its tail, and the ring breathes a little. The middle is the
+   thump: one hairline that goes out inside its ring. A note of the app lets the dot glow where it is.
+   From github.com/apcanario/rdr at 95e9adf, screen.js. The rings that breathe: :155-160. The tails: :163-166. The dots: :168. The thump: :171. The rim, the spokes and the range rings: :131-139. */
+.scope-of > .name { font-size: 12px; line-height: 1.6; color: var(--c); }
+.scope-of > .screen-of { z-index: 0; }
+.orbit { display: grid; place-items: center; border: 0; background: none; color: var(--tx); font: 400 max(12px, var(--pan) * .042)/1 var(--mono); } .orbit[data-centre] { font-size: max(13px, var(--pan) * .055); font-weight: 700; }
+.oct-of { color: var(--mut); }
+.orbit:focus-visible { outline: 1px solid var(--tx); outline-offset: 4px; }
 .orbit:disabled { opacity: var(--dim); cursor: default; }
-@media (hover: hover) { .orbit:hover:not(:disabled) .at-of { color: var(--tx); } }
+@media (hover: hover) { .orbit:hover:not(:disabled) { text-decoration: underline 1px; text-underline-offset: 4px; } }

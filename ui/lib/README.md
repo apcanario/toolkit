@@ -26,6 +26,9 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 **What may come in.** A standard part: two apps need it, or one app and a WAI-ARIA pattern. An instrument (`instruments/`, a part that no form has: the first is `handpan`): one app is enough, and it worked in that app first. Its contract and the list: `docs/plans/2026-12-23-components.md`.
 
 **The instruments.** `ui/lib/instruments/` is the behaviour, `<look>/instruments/<part>.{html,css,js}` the drawing: all 13 looks have the handpan. On the switchboard they are a group of their own after the parts (`"instruments"` in `ui/gallery/board.json`), with one switch for the sound of the page, off at the start. All of them on one page, to play: `docs/plans/i2/handpans.html` (`docs/plans/i2/build.py` writes it).
+- **The places and the gestures belong to the part, and a look never changes them.** The layout is a file of the part, `ui/lib/instruments/handpan.css`, one for all 13 looks: the round pan of esc. A field never moves, grows or shrinks, not at rest and not in a hit. A look decides the material, the colour, the line, the type, the light, what is drawn in a field and round the pan, and how a hit shows. A hit is quiet: at its field, thin, and gone soon.
+- The parts of the drawing are children of the part, side by side with the fields. `data-pan` gives one the box of the pan and puts it under the fields, where it holds a finger so that a slide can begin between two of them; `data-pan="over"` puts it over them and it takes no touch. `--pan` is the width of the pan and `--size` that of a field: type and marks can be a share of them.
+- A name that changes its ink on the light of a hit changes back while the light goes, in an animation of the same length, and not with `data-hit`: that stays for 1.4 s.
 - The markup of a look has the place of a field two times: the one with `data-centre`, first, and the one for each other field. An element with a `data-el` that the part does not have (a canvas) is the look's own.
 - A class of `components.css` works in it too, so look that a new class is not there already: `.foot`, `.spot` and `.floor` were.
 - A field is 48 px or more, in a tile of 288 by 340 px and larger. It is measured with a finger: the middle and 23 px to each side are of the same field.
@@ -71,7 +74,7 @@ From the first one, esc (2026-12-23; its sheet: `docs/plans/2026-12-23-library-r
 **3. Take the files with the lock.**
 ```
 python3 <toolkit>/ui/take.py choice sheet slider --into lib     # core.js and lib.css come too; lib/lock.json has the commit and each sha256
-python3 <toolkit>/ui/take.py handpan --into lib                 # an instrument: lib/instruments/handpan.js and instruments.css. The app draws it and makes the sound
+python3 <toolkit>/ui/take.py handpan --into lib                 # an instrument: lib/instruments/handpan.js, its layout handpan.css, and instruments.css. The app draws it and makes the sound
 python3 <toolkit>/ui/take.py --into lib                         # later: the same parts, at the commit of the clone
 python3 <toolkit>/ui/take.py --check lib                        # names a file that was edited by hand
 ```

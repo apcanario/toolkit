@@ -1,22 +1,28 @@
-// eightbit: the blind goes up at once, who lives there sings with two pictures, and the blind comes down a slat at a time. Every move is in whole dots, and no picture is shorter than a twelfth of a second.
-const moves = new WeakMap(), FRAME = 1000 / 12, FRAMES = 17;
+// eightbit: the windows are discs of whole dots for the size that the part gives them. The blind is up for some pictures, and comes down a slat at a time. Twelve pictures a second.
+const DOT = 2, FRAME = 1000 / 12, sized = new WeakMap();
+const moves = new WeakMap();
 const run = (el, frames, options) => { moves.get(el)?.cancel(); moves.set(el, el.animate(frames, options)); };
+/** A disc of whole dots as a polygon in px: down the right side and up the left one. cut: dots less on each side. */
+function round(n, cut = 0) {
+  const r = n / 2 - cut, right = [], left = [];
+  for (let y = 0; y < n; y++) { const w = Math.floor(Math.sqrt(Math.max(0, r * r - (y + 0.5 - n / 2) ** 2)) + 0.5); if (!w) continue; for (const e of [y, y + 1]) { right.push([(n / 2 + w) * DOT, e * DOT]); left.unshift([(n / 2 - w) * DOT, e * DOT]); } }
+  return `polygon(${[...right, ...left].map(([x, y]) => `${x}px ${y}px`).join(', ')})`;
+}
+const put = (el, box, place) => { const n = Math.floor(box / DOT / 2) * 2, gap = Math.round((box - n * DOT) / 2 / DOT) * DOT; el.style.setProperty('--n', `${n * DOT}px`); el.style.setProperty('--left', `${gap + place[0]}px`); el.style.setProperty('--up', `${gap + place[1]}px`); el.style.setProperty('--round', round(n)); el.style.setProperty('--round-hole', round(n, 2)); el.style.setProperty('--round-in', round(n - 4)); };
 export const look = {
+  frame(part, fields) {
+    const pan = part.querySelector('.wall-of'), wide = pan.clientWidth;
+    if (!wide || sized.get(pan) === wide) return;
+    sized.set(pan, wide);
+    put(pan, wide, [0, 0]);
+    // the dots of a window stand on the dots of the tile
+    const home = part.getBoundingClientRect(), even = v => Math.round(v / DOT) * DOT - v;
+    for (const { el } of fields) { const r = el.getBoundingClientRect(); put(el, r.width, [even(r.x - home.x), even(r.y - home.y)]); }
+  },
   hit(field, note, still) {
-    const roll = field.querySelector('.roll'), one = field.querySelector('.one'), two = field.querySelector('.two'), who = [...field.querySelectorAll('.w2, .w3, .w4')], tune = field.querySelector('.tune'), cat = field.querySelector('.hole > .cat'), time = { duration: FRAMES * FRAME };
-    for (const el of [roll, one, two, tune, cat, ...who]) if (el) moves.get(el)?.cancel();
     if (note.by === 'app') return;
-    const deep = Math.ceil(roll.offsetHeight / 8) * 8, step = (frame, value) => ({ offset: Math.min(1, frame / FRAMES), easing: 'step-end', ...value }), up = y => ({ transform: `translateY(${-y}px)` });
-    const open = 5 + Math.round(5 * note.strength), down = FRAMES - open;
-    if (still) run(roll, [step(0, { visibility: 'hidden' }), step(FRAMES, { visibility: 'hidden' })], time);
-    else run(roll, [step(0, up(deep)), ...Array.from({ length: down }, (_, i) => step(open + i, up(Math.round(deep / 8 * (1 - (i + 1) / down)) * 8))), step(FRAMES, up(0))], time);
-    // the blow: the whole window is two dots lower for one picture, and who is in it jumps
-    if (!still) { run(field, [{ translate: '0 4px' }, { translate: '0 4px' }], { duration: FRAME }); for (const el of [one, two]) if (el) el.animate([step(0, { transform: 'translateY(-8px)' }), step(FRAMES, { transform: 'translateY(-8px)' })], { duration: FRAME * 2 }); }
-    if (cat) run(cat, [step(0, { visibility: 'visible' }), step(FRAMES, { visibility: 'visible' })], time);
-    if (!still) for (const [el, first] of [[one, 0], [two, 1]]) run(el, Array.from({ length: 9 }, (_, i) => step(i * 2, { visibility: i % 2 === first ? 'hidden' : 'visible' })), time);
-    // the others have one picture: they go up by two dots with the beat
-    if (!still) for (const el of who) run(el, Array.from({ length: 9 }, (_, i) => step(i * 2, { transform: `translateY(${i % 2 ? 0 : -4}px)` })), time);
-    const path = still ? [[0, 0, 0], [FRAMES, 0, 0]] : [[0, 0, 4], [1, 2, 0], [2, 0, -4], [3, -2, -8], [4, 0, -12], [5, 2, -14], [6, 0, -14], [FRAMES, 0, -14]];
-    run(tune, path.map(([f, x, y]) => step(f, { visibility: f > 7 && !still && f < FRAMES ? 'hidden' : 'visible', transform: `translate(${x}px, ${y}px)` })), { duration: 10 * FRAME });
+    // it does not go up all the way: the light is a band under it. The large window keeps a third, a small one a slat
+    const roll = field.querySelector('.roll'), up = Math.round(roll.offsetHeight / 8 * (roll.offsetHeight > 80 ? 0.66 : 0.86)) * 8, open = 2 + Math.round(note.strength), down = 3, all = open + down, step = (f, y) => ({ offset: Math.min(1, f / all), easing: 'step-end', ...(still ? { clipPath: 'inset(0 0 66% 0)' } : { transform: `translateY(${-y}px)` }) });
+    run(roll, [step(0, up), ...Array.from({ length: down }, (_, i) => step(open + i, Math.round(up / 8 * (1 - (i + 1) / (down + 1))) * 8)), step(all, 0)], { duration: all * FRAME });
   },
 };

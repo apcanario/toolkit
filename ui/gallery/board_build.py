@@ -152,7 +152,7 @@ def read(ui: Path = UI, check: bool = True) -> Board:
     if names := order.get("instruments"):
         lib = ui / "lib" / "instruments"
         board.played = {n: re.sub(r"\s*\n\s*", "", (lib / f"{n}.html").read_text("utf-8")) for n in names}
-        board.played_css = small((lib / "instruments.css").read_text("utf-8"))
+        board.played_css = small("\n".join(p.read_text("utf-8") for p in [lib / "instruments.css", *(lib / f"{n}.css" for n in names)] if p.exists()))
     return board
 
 

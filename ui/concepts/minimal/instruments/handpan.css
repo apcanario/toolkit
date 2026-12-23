@@ -1,26 +1,12 @@
-/* minimal, the handpan: one black slab, cut eight times. The low note is the large piece, and from it the pieces go round and in, each smaller than the one before: the size is the pitch, and a hand that goes round
-   plays the scale. Two sizes of type, as in all of this look: the low note is large, the others are small until they are struck. A piece that is struck is knocked in, one unit too far, and the paper stands round it; its name is large while it sounds, and what stands beside it is cut back by one unit.
-   It comes back in steps of a beat. The hand is the one colour: it fills the piece at once and goes out at the right. A note of the app moves its piece and has no colour.
-   From the parts of this look: ../components.css, "Button" (the block that comes down), "Slider" (what is struck gives way), and the two sizes. */
-.slab-of { height: 100%; display: grid; grid-template: repeat(12, minmax(0, 1fr)) / repeat(12, minmax(0, 1fr)); }
-.slab-of > .title { position: absolute; z-index: 1; left: var(--edge); bottom: 13px; font-size: var(--small); line-height: 1; letter-spacing: -.006em; color: var(--paper); pointer-events: none; }
-.cut-of { grid-area: span 3 / span 3; position: relative; display: block; font-size: clamp(13.800px, 4.300cqmin, 20px); --large: min(60px, 13.5cqmin); outline-offset: -3px; }
-/* round and in, from the foot: 7 by 7, 5 by 5, 5 by 4, 4 by 3, 4 by 3, 4 by 3, and three small ones */
-.cut-of:nth-of-type(1) { grid-area: 6 / 1 / 13 / 8; } .cut-of:nth-of-type(2) { grid-area: 8 / 8 / 13 / 13; } .cut-of:nth-of-type(3) { grid-area: 4 / 8 / 8 / 13; } .cut-of:nth-of-type(4) { grid-area: 1 / 9 / 4 / 13; } .cut-of:nth-of-type(5) { grid-area: 1 / 5 / 4 / 9; }
-.cut-of:nth-of-type(6) { grid-area: 1 / 1 / 4 / 5; } .cut-of:nth-of-type(7) { grid-area: 4 / 1 / 6 / 3; } .cut-of:nth-of-type(8) { grid-area: 4 / 3 / 6 / 5; } .cut-of:nth-of-type(9) { grid-area: 4 / 5 / 6 / 8; }
-.stone { position: absolute; inset: 1px; background: var(--ink); overflow: hidden; }
-.hand { position: absolute; inset: 0; background: var(--hand); clip-path: inset(0 0 0 100%); }
-.cut-of[data-down] .hand { clip-path: inset(0); }
-.cut-of .name { position: absolute; left: 50%; top: 50%; translate: -50% -50%; line-height: .92; white-space: nowrap; color: var(--paper); }
-.cut-of[data-centre] { --large: min(150px, 34cqmin); } .cut-of[data-centre] .name { font-size: var(--large); letter-spacing: -.05em; } .cut-of:nth-of-type(n+7) { --large: min(30px, 6.6cqmin); }
-/* the words of the slab are in its corner: they go when the paper comes there */
-.slab-of:has(> [data-centre]:is([data-hit], [data-down])) > .title { visibility: hidden; }
-.cut-of[data-hit] .name { font-size: var(--large); letter-spacing: -.05em; }
-.cut-of[data-hit="hand"] .name { color: var(--on-hand); } .cut-of[data-down] .name { color: var(--on-hand); }
-.high { font-size: .5em; letter-spacing: 0; vertical-align: .62em; margin-left: .1em; }
-/* held: the piece stays in */
-.cut-of[data-down] .stone { clip-path: inset(var(--bar)); }
-/* the mark of the focus is on the piece, not round the place to hit */
-.cut-of:focus-visible { outline: 0; } .cut-of:focus-visible .stone::after { content: ""; position: absolute; inset: 4px; border: 3px solid var(--paper); }
-.cut-of:disabled .stone { background: none; box-shadow: inset 0 0 0 1px var(--thin); } .cut-of:disabled .name { color: var(--thin); }
-@media (hover: hover) { .cut-of:hover:not(:disabled) .stone { box-shadow: inset var(--bar) 0 0 var(--hand); } }
+/* minimal, the handpan: nine black discs on white, and nothing else. Two sizes: the low note is large, the others are small. The hand is the one colour: it stands in the edge of the disc for a beat, as a ring of one unit,
+   and goes out at the right in steps, as it goes through each part of this look. The name is never touched. A note of the app is the same ring in white.
+   From the parts of this look: ../components.css, "What one presses" (the colour comes at the left and goes at the right), the unit --bar and the two sizes. */
+.plate-of > .title { left: 12px; font-size: 24px; letter-spacing: -.05em; }
+.spot-of { display: grid; place-items: center; background: var(--ink); color: var(--paper); }
+.spot-of > .name { font-size: calc(var(--pan) * .056); line-height: 1; letter-spacing: -.02em; transition: none; } .spot-of[data-centre] > .name { font-size: calc(var(--pan) * .15); letter-spacing: -.05em; }
+.oct-of { font-size: .55em; vertical-align: .5em; margin-left: .08em; letter-spacing: 0; }
+.ring-of { position: absolute; inset: 0; border-radius: 50%; border: max(2.5px, var(--size) * .055) solid var(--hand); clip-path: inset(0 0 0 100%); } .spot-of[data-hit="app"] > .ring-of { border-color: var(--paper); border-width: 2px; margin: 3px; }
+.spot-of[data-down] > .ring-of { clip-path: inset(0); }
+.spot-of:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.spot-of:disabled { background: none; box-shadow: inset 0 0 0 1px var(--thin); color: var(--thin); cursor: default; }
+@media (hover: hover) { .spot-of:hover:not(:disabled, [data-down]) { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--hand); } }

@@ -2,7 +2,7 @@
 """An app takes files of the behaviour library (ui/lib/) by copy, with a lock that says which commit they come from.
 
     python3 <toolkit>/ui/take.py choice sheet slider --into <app>/lib     core.js, these parts and lib.css, and lock.json
-    python3 <toolkit>/ui/take.py handpan --into <app>/lib                 an instrument too: it comes in lib/instruments/, with instruments.css
+    python3 <toolkit>/ui/take.py handpan --into <app>/lib                 an instrument too: it comes in lib/instruments/, with its layout and instruments.css
     python3 <toolkit>/ui/take.py --into <app>/lib                         the parts of the lock again, at the commit of the clone
     python3 <toolkit>/ui/take.py --check <app>/lib                        exit 1, and the name of each file that is not the one of the lock
 
@@ -57,7 +57,7 @@ def files_of(parts: list[str], clone: Path, commit: str) -> list[str]:
     """The files of the parts, by the folder that the commit has them in. An instrument is in instruments/, for its import is ../core.js."""
     there = set(git(clone, "ls-tree", "-r", "--name-only", commit, "--", PATH).decode().splitlines())
     played = [p for p in parts if f"{PATH}/{p}.js" not in there and f"{PATH}/instruments/{p}.js" in there]
-    return ["core.js", *(f"{p}.js" for p in parts if p not in played), "lib.css", *(f"instruments/{p}.js" for p in played), *(["instruments/instruments.css"] if played else [])]
+    return ["core.js", *(f"{p}.js" for p in parts if p not in played), "lib.css", *(f"instruments/{p}{end}" for p in played for end in (".js", ".css") if f"{PATH}/instruments/{p}{end}" in there), *(["instruments/instruments.css"] if played else [])]
 
 
 def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD") -> dict:

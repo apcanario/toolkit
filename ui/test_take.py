@@ -23,7 +23,7 @@ class Take(unittest.TestCase):
         self.clone, self.into = Path(tmp.name) / "toolkit", Path(tmp.name) / "app" / "lib"
         (self.clone / "ui" / "lib" / "instruments").mkdir(parents=True)
         self.git("init", "-q")
-        self.commit = self.save({n: (LIB / n).read_bytes() for n in ("core.js", "choice.js", "sheet.js", "slider.js", "tabs.js", "lib.css", "instruments/handpan.js", "instruments/instruments.css")})
+        self.commit = self.save({n: (LIB / n).read_bytes() for n in ("core.js", "choice.js", "sheet.js", "slider.js", "tabs.js", "lib.css", "instruments/handpan.js", "instruments/handpan.css", "instruments/instruments.css")})
 
     def git(self, *args):
         return subprocess.run(["git", "-C", str(self.clone), "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false", *args], check=True, capture_output=True, text=True).stdout.strip()
@@ -89,7 +89,7 @@ class Take(unittest.TestCase):
 
     def test_an_instrument_comes_in_its_folder_with_its_style_and_what_it_imports_is_there(self):
         self.take("tabs", "handpan")
-        names = ["core.js", "tabs.js", "lib.css", "instruments/handpan.js", "instruments/instruments.css"]
+        names = ["core.js", "tabs.js", "lib.css", "instruments/handpan.js", "instruments/handpan.css", "instruments/instruments.css"]
         self.assertEqual(list(json.loads((self.into / "lock.json").read_text("utf-8"))["files"]), names)
         for n in names:
             self.assertEqual((self.into / n).read_bytes(), (LIB / n).read_bytes())

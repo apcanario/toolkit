@@ -1,62 +1,40 @@
-// rstr: the poster, on a canvas. Two inks and a third where they cross, all flat. The place and the size of a disc are those of the live field: what one sees is what one hits.
-const INKS = ['disk', 'second', 'cross', 'middle', 'on-middle'], TAU = Math.PI * 2;
-const disc = (g, x, y, r) => { g.moveTo(x + r, y); g.arc(x, y, r, 0, TAU); };
-
+// rstr: the poster, on a canvas. Flat inks, no fade: what gets weaker gets thinner. The place and the size of a disc are those of the live field.
+const INKS = ['disk', 'second', 'middle', 'type', 'sheet'], TAU = Math.PI * 2, SHOW = 520;
 /** How many times the poster was printed: each hit of a hand is a print. */
 const printed = new WeakMap();
 export const look = {
   hit(field, note) { const part = field.closest('[data-part]'); if (note.by !== 'app') printed.set(part, (printed.get(part) ?? 0) + 1); },
   frame(part, fields, still, now) {
-    const canvas = part.querySelector('canvas'), box = canvas.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1), w = Math.round(box.width * k), h = Math.round(box.height * k), g = canvas.getContext('2d');
-    if (!w) return;
+    const canvas = part.querySelector('canvas'), box = canvas.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1), W = box.width, H = box.height, w = Math.round(W * k), h = Math.round(H * k);
+    if (w < 40 || h < 40) return;
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    const g = canvas.getContext('2d'), style = getComputedStyle(canvas), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()]));
+    if (INKS.some(n => !c[n])) return false; // the colours come with the style sheet: not all there yet
     g.setTransform(k, 0, 0, k, 0, 0);
-    g.clearRect(0, 0, box.width, box.height);
-    const style = getComputedStyle(canvas), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()])), W = box.width, pitch = W * 0.052;
-    if (!c.disk) return false;
-    const at = fields.map(f => { const r = f.el.getBoundingClientRect(); return { ...f, x: r.x + r.width / 2 - box.x, y: r.y + r.height / 2 - box.y, r: r.width / 2, mid: f.el.hasAttribute('data-centre') }; });
-    const fill = (colour, list, draw) => { g.fillStyle = colour; g.beginPath(); list.forEach(draw); g.fill(); };
-    // the first ink. A disc that is held is pressed: it is smaller by a tenth
-    const whole = f => disc(g, f.x, f.y, f.r * (f.down && !still ? 0.9 : 1));
-    fill(c.disk, at.filter(f => !f.mid), whole);
-    const mids = at.filter(f => f.mid);
-    fill(c.middle, mids, whole);
-    // the satellite of the large disc
-    fill(c.disk, mids, f => disc(g, f.x + f.r * 0.72, f.y - f.r * 0.72, f.r * 0.24));
-    // the last note is the loud one: each note after it makes the rings of a note thinner, and three notes have rings
-    const last = at.filter(f => f.level > 0).sort((a, b) => b.note.time - a.note.time).slice(0, 3);
-    const rings = only => {
-      for (const [older, f] of last.entries()) {
-        const { note } = f, off = note.by === 'hand' ? f.r * 0.5 : 0, own = note.by === 'app', age = (now - note.time) / 1000, share = f.level / note.strength * Math.max(0.12, 0.62 ** older), x = f.x + note.at.x * off, y = f.y + note.at.y * off; // a slide enters at the edge of a disc: its rings are from the centre
-        // a hard hit has more rings; they go out fast and then slowly. Less motion: they stand, and get thin
-        const count = own ? 2 : Math.round(3 + 5 * note.strength), front = still ? f.r + count * pitch * 0.8 : f.r * 0.5 + W * 0.44 * (1 - Math.exp(-3.2 * age));
-        for (let i = 0; i < count; i++) {
-          const r = front - i * pitch, line = pitch * (own ? 0.2 : 0.74) * share * (1 - i / count * 0.7);
-          if (r <= 1 || line < 0.35) continue;
-          g.lineWidth = line; g.strokeStyle = only ?? (own ? c.disk : c.second);
-          g.beginPath(); g.arc(x, y, r, 0, TAU); g.stroke();
-        }
+    g.clearRect(0, 0, W, H);
+    const disc = (x, y, r, colour) => { g.fillStyle = colour; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); };
+    for (const f of fields) {
+      const b = f.el.getBoundingClientRect(), x = b.x + b.width / 2 - box.x, y = b.y + b.height / 2 - box.y, r = b.width / 2, mid = f.el.hasAttribute('data-centre'), own = mid ? c.middle : c.disk;
+      const age = f.note && f.level ? Math.max(0, now - f.note.time) / SHOW : 1, v = age < 1 ? (1 - age) ** 2 : 0, app = f.note?.by === 'app';
+      // out of register: the second ink is a little beside the first, away from the hand, and comes back under it
+      if (v > 0 && !app) {
+        const a = f.note.at.x || f.note.at.y ? Math.atan2(-f.note.at.y, -f.note.at.x) : TAU / 8, off = (3 + 4 * f.note.strength) * (still ? 0.8 : v);
+        disc(x + Math.cos(a) * off, y + Math.sin(a) * off, r, mid && own === c.second ? c.type : c.second);
       }
-    };
-    // the small data line of a poster: a word over what it says. It is of what one plays: the lowest field, the highest one, and the number of the print
-    const said = f => f?.el.textContent.replace(/\s+/g, '') ?? '', square = box.height < W * 1.1, size = Math.max(9.5, W * 0.031), left = W * (square ? 0.045 : 0.06);
-    const lines = [['Low', said(fields[0])], ['High', said(fields.at(-1))], ['Edition', String((printed.get(part) ?? 0) + 1).padStart(2, '0')]];
-    g.fillStyle = style.getPropertyValue('--type').trim(); g.font = `400 ${size}px ${style.getPropertyValue('--caption')}`; g.textBaseline = 'alphabetic';
-    g.textAlign = 'left';
-    for (const [i, [word, value]] of lines.entries()) {
-      // over the rule: beside the words in the square format, under them in the high one
-      const x = square ? W * (0.45 + 0.175 * i) : left + (W - 2 * left) * i / 3, y = square ? W * 0.155 : box.height - W;
-      g.fillText(word, x, y - size * 1.95); g.fillText(value, x, y - size * 0.75);
+      disc(x, y, r, own);
+      if (v > 0.02) { g.strokeStyle = app ? own : mid && own === c.second ? c.type : c.second; g.lineWidth = Math.max(0.6, 1.8 * v); g.beginPath(); g.arc(x, y, r + 6, 0, TAU); g.stroke(); }
+      if (f.down) { g.strokeStyle = c.sheet; g.lineWidth = 2.5; g.beginPath(); g.arc(x, y, r - 4.5, 0, TAU); g.stroke(); }
     }
-    if (!last.length) return;
-    // the graphic has its box, the square at the foot, and the words have theirs
-    g.save(); g.beginPath(); g.rect(0, square ? W * 0.157 : box.height - W, W, W); g.clip();
-    rings();
-    // where an ink lies on a disc there is the third colour
-    for (const [list, colour] of [[at.filter(f => !f.mid), c.cross], [mids, c['on-middle']]]) { g.save(); g.beginPath(); list.forEach(whole); g.clip(); rings(colour); g.restore(); }
-    g.restore();
-    // the name of a note stands on its own ink
-    const core = f => disc(g, f.x, f.y, f.r * 0.46);
-    fill(c.disk, at.filter(f => !f.mid), core); fill(c.middle, mids, core);
+    // the satellite of the large disc, and the marks of the printer
+    const mid = fields.find(f => f.el.hasAttribute('data-centre'))?.el.getBoundingClientRect();
+    if (mid) disc(mid.x + mid.width * 0.86 - box.x, mid.y + mid.height * 0.14 - box.y, mid.width * 0.075, c.disk);
+    g.strokeStyle = c.type; g.lineWidth = 1;
+    for (const [x, y, dx, dy] of [[10.5, H - 10.5, 1, -1], [W - 10.5, H - 10.5, -1, -1], [W - 10.5, 10.5, -1, 1]]) { g.beginPath(); g.moveTo(x + dx * 9, y); g.lineTo(x, y); g.lineTo(x, y + dy * 9); g.stroke(); }
+    g.fillStyle = c.type; g.fillRect(14, 39, W - 28, 1.5);
+    if (W < 270) return; // no room beside the title
+    // the small data line of a poster: a word over what it says. It is of what one plays: the lowest field, the highest one, and the number of the print
+    const said = f => f?.el.textContent.replace(/\s+/g, '') ?? '';
+    g.fillStyle = c.type; g.font = `400 10px ${style.getPropertyValue('--caption')}`; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+    for (const [i, [word, value]] of [['Low', said(fields[0])], ['High', said(fields.at(-1))], ['Edition', String((printed.get(part) ?? 0) + 1).padStart(2, '0')]].entries()) { const x = W - 158 + 46 * i; g.fillText(word, x, 21); g.fillText(value, x, 34); }
   },
 };

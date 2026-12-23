@@ -1,24 +1,18 @@
-/* rlx, the handpan: a rack of nine balls on the table by the sea, the dark one in the middle. A hit knocks its ball: it goes up out of the rack in whole dots, the balls that touch it are pushed away and
-   click back, and dots of its colour fly off. The white spot has the name, as a ball has its number. A note of the app makes the ball light up, and it stays in the rack.
-   From the parts of this look: ../markup/pager.html and ../components.css, "Pager" (the balls and their inks), "Choice" (the table, its cushion and its pockets). One unit is one dot, and a move goes in steps. */
-.cloth { --dot: 2px; height: 100%; padding: 0; background: var(--sand); box-shadow: inset 0 0 0 6px var(--sand-wall), inset 0 0 0 9px var(--wet-sand); }
-@container (min-width: 260px) and (min-height: 336px) { .cloth > * { --dot: 3px; } }
-@container (min-width: 470px) and (min-height: 470px) { .cloth > * { --dot: 4px; } }
-.sign-of { position: absolute; left: 24px; top: 24px; font-size: var(--t2); white-space: nowrap; }
-.bag { position: absolute; width: 36px; height: 36px; background: var(--deep); clip-path: polygon(0 0, 100% 0, 100% 50%, 83% 50%, 83% 67%, 67% 67%, 67% 83%, 50% 83%, 50% 100%, 0 100%); }
-.b1 { left: 6px; top: 6px; display: none; } .b2 { right: 6px; top: 6px; scale: -1 1; } .b3 { left: 6px; bottom: 6px; scale: 1 -1; } .b4 { right: 6px; bottom: 6px; scale: -1; }
-.diamond { --d: calc(24 * var(--dot)); position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
-/* 1, 2, 3, 2, 1: --col in half balls from the middle, --line in rows of 21 dots */
-:is(.shot, .cue-of) { --col: 0; --line: 0; position: absolute; width: var(--d); height: var(--d); padding: 0; border: 0; border-radius: 50%; background: none; left: calc(var(--col) * var(--d) / 2); top: calc(var(--line) * 21 * var(--dot)); translate: -50% -50%; }
-.shot:nth-of-type(2) { --col: -1; --line: 1; } .shot:nth-of-type(3) { --col: 1; --line: 1; } .shot:nth-of-type(4) { --col: -2; } .shot:nth-of-type(5) { --col: 2; } .shot:nth-of-type(6) { --col: -1; --line: -1; } .shot:nth-of-type(7) { --col: 1; --line: -1; } .shot:nth-of-type(8) { --line: 2; } .shot:nth-of-type(9) { --line: -2; }
-.shot:nth-of-type(2) { --f: var(--brick-1); } .shot:nth-of-type(3) { --f: var(--brick-8); } .shot:nth-of-type(4) { --f: var(--brick-6); } .shot:nth-of-type(5) { --f: var(--brick-3); } .shot:nth-of-type(6) { --f: var(--brick-9); } .shot:nth-of-type(7) { --f: var(--brick-7); } .shot:nth-of-type(8) { --f: var(--brick-4); } .shot:nth-of-type(9) { --f: var(--brick-1); } .cue-of { --f: var(--blue); }
-.ball-of, .orb { position: absolute; inset: 0; width: 100%; height: 100%; } .orb { shape-rendering: crispEdges; }
-.orb .rim { fill: color-mix(in srgb, var(--f) var(--rim), var(--edge-target)); } .orb .skin { fill: var(--f); } .orb .low { fill: color-mix(in srgb, var(--f) var(--dark-line), var(--shade-target)); } .orb .hi { fill: rgba(255, 255, 255, .75); } .orb .white-of { fill: var(--foam); }
-:host([data-mode="dark"]) .orb .white-of { fill: var(--sun); }
-.shade { position: absolute; left: calc(2 * var(--dot)); right: calc(-1 * var(--dot)); top: calc(3 * var(--dot)); bottom: calc(-2 * var(--dot)); background: color-mix(in srgb, var(--sand) var(--drop), var(--shade-target)); border-radius: 50%; }
-.no { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 400 calc(9.143 * var(--dot))/1 var(--font); color: var(--on-body); } .tiny { font-size: .75em; align-self: center; padding-top: .2em; }
-/* held: down in the cloth by two dots, and the ball is lit */
-:is(.shot, .cue-of)[data-down] :is(.ball-of, .no) { translate: 0 calc(2 * var(--dot)); } :is(.shot, .cue-of)[data-down] .orb .skin { fill: color-mix(in srgb, var(--f) 55%, #fff); }
-:is(.shot, .cue-of):focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; z-index: 1; }
-:is(.shot, .cue-of):disabled { opacity: .45; cursor: default; }
-@media (hover: hover) { :is(.shot, .cue-of):hover:not(:disabled) .orb .white-of { fill: var(--white); } :is(.shot, .cue-of):hover:not(:disabled) .orb .rim { fill: var(--keel); } }
+/* rlx, the handpan: nine balls on a round table by the sea, the dark one in the middle. A hit rings its ball: the rim is light for a moment, and four dots of light jump at its edge. The ball lies where it lies. The white spot
+   has the name, as a ball has its number. A note of the app lights the rim and has no dots.
+   From the parts of this look: ../markup/pager.html and ../components.css, "Pager" (the balls and their inks), "Choice" (the table, its cushion and its pockets). One unit is one dot of 2 px, and all is in whole dots. */
+/* --spark: the light of a hit. By day the sand is as light as light is, and it is the dark ink */
+.cloth { background: var(--wet-sand); --spark: var(--keel); } :host([data-mode="dark"]) .cloth { --spark: #fff; }
+.cloth > .head { font-size: 27px; line-height: 1; }
+.bag { position: absolute; width: 28px; height: 28px; background: var(--deep); clip-path: polygon(0 0, 100% 0, 100% 50%, 86% 50%, 86% 71%, 71% 71%, 71% 86%, 50% 86%, 50% 100%, 0 100%); } .b2 { right: 0; top: 0; scale: -1 1; } .b3 { left: 0; bottom: 0; scale: 1 -1; } .b4 { right: 0; bottom: 0; scale: -1; }
+.round, .orb { shape-rendering: crispEdges; } .round .wall { fill: var(--sand-wall); } .round .felt { fill: var(--sand); }
+.shot { border: 0; background: none; color: var(--on-body); }
+.shot { --f: var(--brick-1); } .shot[data-centre] { --f: var(--blue); } .shot:nth-of-type(3) { --f: var(--brick-8); } .shot:nth-of-type(4) { --f: var(--brick-6); } .shot:nth-of-type(5) { --f: var(--brick-3); } .shot:nth-of-type(6) { --f: var(--brick-9); } .shot:nth-of-type(7) { --f: var(--brick-7); } .shot:nth-of-type(8) { --f: var(--brick-4); } .shot:nth-of-type(9) { --f: var(--brick-5); }
+.orb { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+.orb .rim { fill: color-mix(in srgb, var(--f) var(--rim), var(--edge-target)); } .orb .skin { fill: var(--f); } .orb .low { fill: color-mix(in srgb, var(--f) var(--dark-line), var(--shade-target)); } .orb .hi { fill: rgba(255, 255, 255, .75); } .orb .white-of { fill: var(--foam); } .orb .glint { fill: var(--spark); visibility: hidden; }
+.orb .shade { fill: color-mix(in srgb, var(--sand) var(--drop), var(--shade-target)); } :host([data-mode="dark"]) .orb .white-of { fill: var(--sun); }
+.no { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 400 18.29px/1 var(--font); } .oct-of { font-size: 14px; padding-top: 3px; } .shot[data-centre] .no { font-size: 27.43px; } .shot[data-centre] .oct-of { font-size: 18.29px; }
+.shot[data-down] .orb .rim { fill: var(--spark); }
+.shot:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.shot:disabled { opacity: .45; cursor: default; }
+@media (hover: hover) { .shot:hover:not(:disabled, [data-down], [data-hit]) .orb .rim { fill: var(--keel); } :host([data-mode="dark"]) .shot:hover:not(:disabled, [data-down], [data-hit]) .orb .rim { fill: var(--ink); } }

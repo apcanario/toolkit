@@ -13,15 +13,14 @@ const read = (path: string) => {
   return text.replace(fault.from, fault.to);
 };
 const BARE = 'lib/instruments/handpan.html', TYPES: Record<string, string> = { js: 'text/javascript', css: 'text/css' };
-// a round pan and nothing else: 400 px, the centre 100, a field 76
-const LOOK = `body { margin: 0; min-height: 200vh } [data-part] { position: relative; width: 400px; height: 400px } p { margin: 0 }
-  [data-el="field"] { position: absolute; padding: 0; width: 76px; height: 76px; border: 0; border-radius: 50%; transform: translate(-50%, -50%); left: calc(50% + 35% * sin(var(--turn) * 1turn)); top: calc(50% + 35% * cos(var(--turn) * 1turn)) } [data-centre] { width: 100px; height: 100px; left: 50%; top: 50% }`;
+// the layout of the part and nothing else: in 400 px the pan is 348, the centre 104 and a field 66
+const LOOK = 'body { margin: 0; min-height: 200vh } [data-part] { width: 400px; height: 400px !important } button { border: 0 }';
 
 async function open(page: Page, shadow = false, html = read(BARE)) {
   await page.route('http://pan.test/**', r => {
     const path = new URL(r.request().url()).pathname.slice(1);
     if (path !== 'page.html') return r.fulfill({ contentType: TYPES[path.split('.').pop()!] ?? 'text/plain', body: read(path) });
-    const styles = `<style>${read('lib/instruments/instruments.css')}${LOOK}</style>`;
+    const styles = `<style>${read('lib/instruments/instruments.css')}${read('lib/instruments/handpan.css')}${LOOK}</style>`;
     return r.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="en"><meta charset="utf-8"><title>pan</title>${styles}<main id="host">${shadow ? `<template shadowrootmode="open">${styles}${html}</template>` : html}</main>
       <script type="module">import * as pan from './lib/instruments/handpan.js'; import { mount } from './lib/core.js';
       const host = document.getElementById('host'), root = host.shadowRoot ?? document; Object.assign(window, { pan, root, box: host.shadowRoot ?? host, hits: [], seen: [], times: [], own: [] });
@@ -62,7 +61,8 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
   test('a tap: one hit, with the field, the strength and the place, in the task of the input', async ({ page }) => {
     await open(page, shadow);
     const p = await centre(page, '60');
-    await page.mouse.move(p.x + 19, p.y - 19);
+    const quarter = (await page.locator('[value="60"]').boundingBox())!.width / 4;
+    await page.mouse.move(p.x + quarter, p.y - quarter);
     await page.mouse.down();
     const [hit] = await hits(page);
     expect(hit).toMatchObject({ value: '60', strength: 0.8, by: 'hand', same: true });
@@ -255,6 +255,84 @@ test.describe('all looks', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(asked).toEqual([]);
   });
+  // The rule of the instruments: the places and the gestures belong to the part, a look never changes them (docs/plans/2026-12-23-components.md, part 4).
+  for (const [width, height] of [[360, 740], [1440, 800]]) test(`one instrument: the fields have the same relative centres and sizes in all looks, and are round, at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto(PAGE);
+    // the page has tiles of more than one size: here each is the same, high on a phone and wide on a desktop
+    await page.addStyleTag({ content: `.row { display: block !important; } .host { width: ${width < 700 ? 320 : 620}px !important; height: ${width < 700 ? 400 : 420}px !important; }` });
+    const places: Record<string, number[][]> = {};
+    for (const look of LOOKS) {
+      const host = page.locator(`[data-look="${look}"]`);
+      await host.scrollIntoViewIfNeeded();
+      places[look] = await host.evaluate((h: HTMLElement) => {
+        const box = h.getBoundingClientRect(), side = Math.min(box.width, box.height);
+        return [...h.shadowRoot!.querySelectorAll('[data-el="field"]')].map(f => { const r = f.getBoundingClientRect(); return [(r.x + r.width / 2 - box.x) / side, (r.y + r.height / 2 - box.y) / side, r.width / side, r.height / side, parseFloat(getComputedStyle(f).borderTopLeftRadius) >= (getComputedStyle(f).borderTopLeftRadius.endsWith('%') ? 50 : r.width / 2) ? 1 : 0]; });
+      });
+    }
+    const model = places.esc;
+    for (const look of LOOKS) for (const [i, field] of places[look].entries()) for (const [n, what] of ['x', 'y', 'width', 'height', 'round'].entries()) expect(Math.abs(field[n] - model[i][n]), `${look}, field ${i}, ${what}: ${field[n].toFixed(3)}, in esc ${model[i][n].toFixed(3)}`).toBeLessThanOrEqual(0.02);
+    // the instrument itself: a low note in the middle, and the others on one ring round it, from the foot up on both sides
+    const [x, y] = model[0], far = model.slice(1).map(f => Math.hypot(f[0] - x, f[1] - y));
+    expect(Math.max(...far) - Math.min(...far)).toBeLessThan(0.01);
+    for (let i = 1; i < 8; i += 2) { expect(model[i][0]).toBeLessThan(x); expect(model[i + 1][0]).toBeGreaterThan(x); if (i > 1) expect(model[i][1]).toBeLessThan(model[i - 2][1]); }
+  });
+  test('a target stays: no box of a field or of its name changes in a hit, in a slide, or under a finger that is down', async ({ page }) => {
+    test.setTimeout(90_000);
+    await page.goto(PAGE);
+    for (const look of LOOKS) {
+      const host = page.locator(`[data-look="${look}"]`);
+      await host.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(100);
+      const moved = await host.evaluate(async (h: HTMLElement) => {
+        const root = h.shadowRoot!, fields = [...root.querySelectorAll('[data-el="field"]')], all = [...fields, ...root.querySelectorAll('[data-el="note"]')], boxes = () => { const o = h.getBoundingClientRect(); return all.map(e => { const r = e.getBoundingClientRect(); return [r.x - o.x, r.y - o.y, r.width, r.height]; }); }, rest = boxes();
+        const send = (i: number, type: string, to = i) => { const r = fields[to].getBoundingClientRect(); fields[i].dispatchEvent(new PointerEvent(type, { bubbles: true, composed: true, pointerId: 40 + i, button: 0, buttons: 1, clientX: r.x + r.width * 0.7, clientY: r.y + r.height * 0.7 })); };
+        const start = performance.now(), found: string[] = []; let step = 0;
+        // eight in a second, one slides on, five stay down
+        const does = [...[0, 3, 5, 7, 8, 6, 4, 2].flatMap((i, n) => [[n * 60, () => send(i, 'pointerdown')], [n * 60 + 40, () => send(i, 'pointerup')]]), [500, () => send(1, 'pointerdown')], [540, () => send(1, 'pointermove', 2)], ...[0, 4, 5, 8].map(i => [560, () => send(i, 'pointerdown')])] as [number, () => void][];
+        while (performance.now() - start < 1100) {
+          while (step < does.length && does[step][0] <= performance.now() - start) does[step++][1]();
+          await new Promise(requestAnimationFrame);
+          boxes().forEach((b, i) => b.forEach((v, n) => { if (Math.abs(v - rest[i][n]) > 0.6 && found.length < 4) found.push(`${i < fields.length ? 'field' : 'name'} ${i % fields.length}: ${['x', 'y', 'width', 'height'][n]} ${rest[i][n].toFixed(1)} is ${v.toFixed(1)} after ${Math.round(performance.now() - start)} ms`); }));
+        }
+        for (const i of [1, 0, 4, 5, 8]) send(i, 'pointerup');
+        return found;
+      });
+      expect(moved, look).toEqual([]);
+    }
+  });
+  test('a hit is quiet: what it changes is at its field, and with five fingers the most of the look is as it was', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto(PAGE);
+    for (const look of LOOKS) {
+      const host = page.locator(`[data-look="${look}"]`);
+      await host.scrollIntoViewIfNeeded();
+      // a sky that goes to the colours of the hour is no part of a hit
+      await expect.poll(() => host.evaluate((h: HTMLElement) => h.shadowRoot!.getAnimations().length + h.getAnimations().length), { timeout: 12_000 }).toBe(0);
+      await page.waitForTimeout(150);
+      const shot = async () => (await host.screenshot({ animations: 'allow', scale: 'css' })).toString('base64'), rest = await shot();
+      const touch = (list: number[], type: string) => inLook(page, look).evaluateAll((all, [list, type]) => { for (const i of list as number[]) all[i].dispatchEvent(new PointerEvent(type as string, { bubbles: true, composed: true, pointerId: 60 + i, button: 0, buttons: 1, clientX: 0, clientY: 0 })); }, [list, type] as const);
+      /** The share of the tile that is another colour than at rest: all of it, and what is farther from the fields that were struck than half a field. */
+      const changed = async (list: number[], after: number) => {
+        await touch(list, 'pointerdown'); await page.waitForTimeout(after);
+        const now = await shot(); await touch(list, 'pointerup');
+        return host.evaluate(async (h: HTMLElement, [a, b, list]) => {
+          const read = async (s: string) => { const i = new Image(); i.src = `data:image/png;base64,${s}`; await i.decode(); const g = new OffscreenCanvas(i.width, i.height).getContext('2d')!; g.drawImage(i, 0, 0); return g.getImageData(0, 0, i.width, i.height); };
+          const [p, q] = [await read(a as string), await read(b as string)], o = h.getBoundingClientRect(), hit = (list as number[]).map(i => { const r = h.shadowRoot!.querySelectorAll('[data-el="field"]')[i].getBoundingClientRect(); return [r.x - o.x + r.width / 2, r.y - o.y + r.height / 2, r.width]; });
+          let all = 0, off = 0; for (let n = 0; n < p.data.length; n += 4) if (Math.abs(p.data[n] - q.data[n]) + Math.abs(p.data[n + 1] - q.data[n + 1]) + Math.abs(p.data[n + 2] - q.data[n + 2]) > 60) { all++; const x = n / 4 % p.width, y = Math.floor(n / 4 / p.width); if (hit.every(([cx, cy, d]) => Math.hypot(x - cx, y - cy) > d)) off++; }
+          return { all: all / (p.width * p.height), off: off / (p.width * p.height) };
+        }, [rest, now, list] as const);
+      };
+      const one = await changed([3], 120);
+      await page.waitForTimeout(1600);
+      const five = await changed([0, 1, 4, 5, 8], 120);
+      if (process.env.SAY) console.log(look, one, five);
+      expect(one.off, `${look}: one hit, far from its field`).toBeLessThan(0.01);
+      expect(five.all, `${look}: five fingers`).toBeLessThan(0.2);
+      expect(five.off, `${look}: five fingers, far from their fields`).toBeLessThan(0.01);
+    }
+  });
   test.describe('a finger', () => {
     test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
     test('slides from field to field in each look, up and to the side, and the page stays', async ({ page }) => {
@@ -276,6 +354,13 @@ test.describe('all looks', () => {
           await fingers.up(1);
           expect(await page.evaluate(() => (window as any).slid.at(-1))).toBe(await inLook(page, look).nth(to).getAttribute('value'));
         }
+        // and one that begins on the shell, between the centre and the ring, and goes up: the way that would scroll the page
+        const [m, f] = [await at(0), await at(7)], way = (k: number) => ({ x: m.x + (f.x - m.x) * k, y: m.y + (f.y - m.y) * k });
+        await page.evaluate(() => { (window as any).slid.length = 0; });
+        await fingers.down(1, way(0.56));
+        for (let i = 1; i <= 8; i++) { await fingers.move(1, way(0.56 + 0.44 * i / 8)); await page.waitForTimeout(16); }
+        await expect.poll(() => page.evaluate(() => (window as any).slid.join()), { message: `${look}: from the shell` }).toBe('67');
+        await fingers.up(1);
         expect(await page.evaluate(() => scrollY), look).toBe(top);
       }
     });

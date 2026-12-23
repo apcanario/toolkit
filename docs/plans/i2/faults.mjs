@@ -8,13 +8,20 @@ import { fileURLToPath } from 'node:url';
 
 const REPO = fileURLToPath(new URL('../../../', import.meta.url)), PAN = 'lib-handpan', BOARD = 'board-instruments';
 export const FAULTS = [
-  { name: 'the balls of rlx are too small for a finger', file: 'ui/fronts/rlx/instruments/handpan.css', from: '--dot: 3px', to: '--dot: 2px', test: PAN },
-  { name: 'a carving lies over the fields and takes the touch', file: 'ui/concepts/fantasy/instruments/handpan.css', from: 'z-index: 2; pointer-events: none;', to: 'z-index: 2; pointer-events: auto !important;', test: PAN },
-  { name: 'the balls jump when the person asks for less motion', file: 'ui/fronts/rlx/instruments/handpan.js', from: "if (still || note.by === 'app') return;", to: "if (note.by === 'app') return;", test: PAN },
-  { name: 'a place of wado has no mark of the focus', file: 'ui/fronts/wado/instruments/handpan.css', from: '.place:focus-visible { outline: 2.5px solid var(--accent-ink); outline-offset: 3px; }', to: '.place:focus-visible { outline: 0; }', test: PAN },
-  { name: 'a look has a word of its own, and a screen reader says it', file: 'ui/concepts/scifi/instruments/handpan.html', from: '<span class="id-of">', to: '<span class="id-of">key ', test: PAN },
-  { name: 'a note of the app is not seen in ram', file: 'ui/fronts/ram/instruments/handpan.css', from: '.do[data-hit] .box {', to: '.do[data-hit="hand"] .box {', more: ['.do[data-hit] .box::after', '.do[data-hit="hand"] .box::after'], test: PAN },
-  { name: 'the light of a step in wado never goes out', file: 'ui/fronts/wado/instruments/handpan.js', from: "duration: 460, easing: 'ease-out' }", to: "duration: 460, iterations: Infinity }", test: PAN },
+  { name: 'a look moves its fields', file: 'ui/fronts/rlx/instruments/handpan.css', from: ".shot { border: 0;", to: ".cloth > .shot.shot { left: calc(var(--x) + var(--pan) * .4 * sin(var(--turn, 0) * 1turn) - var(--size) / 2); } .shot { border: 0;", test: PAN },
+  { name: 'a look makes its fields larger', file: 'ui/concepts/minimal/instruments/handpan.css', from: ".spot-of > .name { font-size", to: ".plate-of > .spot-of.spot-of { --size: calc(var(--pan) * .22); } .spot-of > .name { font-size", test: PAN },
+  { name: 'a cap of grv goes down under the hand', file: 'ui/fronts/grv/instruments/handpan.css', from: ".knob[data-down] .disc", to: ".rig > .knob[data-down] { margin-top: 3px; } .knob[data-down] .disc", test: PAN },
+  { name: 'a field of esc grows in a hit', file: 'ui/fronts/esc/instruments/handpan.css', from: ".tone:focus-visible", to: ".lagoon > .tone[data-hit] { --size: calc(var(--pan) * .21); } .tone:focus-visible", test: PAN },
+  { name: 'the rings of a hit go over the whole look', file: 'ui/fronts/esc/instruments/handpan.js', from: "transform: 'scale(1.3)'", to: "transform: 'scale(5)', borderWidth: '4px'", more: ["{ opacity: 0, transform", "{ opacity: 1, transform"], test: PAN },
+  { name: 'the padding of a look moves the pan on a small phone', file: 'ui/lib/instruments/handpan.css', from: "padding: 0 !important;", to: "padding: 0;", test: PAN },
+  { name: 'the fields are too small for a finger', file: 'ui/lib/instruments/handpan.css', from: "--size: calc(var(--pan) * .19)", to: "--size: calc(var(--pan) * .14)", test: PAN },
+  { name: 'a slide cannot begin between two fields', file: 'ui/lib/instruments/handpan.css', from: "pointer-events: auto; touch-action: none;", to: "pointer-events: none;", test: PAN },
+  { name: 'a carving lies over the fields and takes the touch', file: 'ui/concepts/fantasy/instruments/handpan.css', from: ".wreath { background-size", to: ".lamp-of > .wreath.wreath { pointer-events: auto; } .wreath { background-size", test: PAN },
+  { name: 'the ring of esc grows when the person asks for less motion', file: 'ui/fronts/esc/instruments/handpan.js', from: "still ? [{ opacity: 0.7 }, { opacity: 0 }] : ", to: "", test: PAN },
+  { name: 'a place of wado has no mark of the focus', file: 'ui/fronts/wado/instruments/handpan.css', from: ".place:focus-visible { outline: 2.5px solid var(--accent-ink); outline-offset: 4px; }", to: ".place:focus-visible { outline: 0; }", test: PAN },
+  { name: 'a look has a word of its own, and a screen reader says it', file: 'ui/concepts/scifi/instruments/handpan.html', from: "<span class=\"id-of\">", to: "<span class=\"id-of\">key ", test: PAN },
+  { name: 'a note of the app is not seen in academy', file: 'ui/fronts/academy/instruments/handpan.js', from: "    const hand = note.by !== 'app'", to: "    if (note.by === 'app') return;\n    const hand = note.by !== 'app'", test: PAN },
+  { name: 'the light of a hit in fantasy never goes out', file: 'ui/concepts/fantasy/instruments/handpan.js', from: "{ duration: RING * 0.7, easing: 'ease-out' }", to: "{ duration: RING * 0.7, iterations: Infinity }", test: PAN },
   { name: 'the sound is on at the start', file: 'ui/gallery/board_sound.js', from: 'loud = false', to: 'loud = true', test: BOARD },
   { name: 'the instrument keeps the first look', file: 'ui/gallery/board_instruments.js', from: 'on !== now.theme', to: '!on', test: BOARD },
   { name: 'a canvas keeps the colours of the other mode', file: 'ui/gallery/board_instruments.js', from: '    for (const one of drawn) draw(', to: '    if (other) for (const one of drawn) draw(', test: BOARD },
@@ -23,7 +30,7 @@ export const FAULTS = [
   { name: 'a look comes with no script for its instrument', file: 'ui/gallery/board_files.js', from: "if (look.instruments && !globalThis.switchboardLooks?.[name]) await", to: 'if (false) await', test: BOARD },
   { name: 'a look with no instrument shows the one of the look before', file: 'ui/gallery/board_instruments.js', from: '    section.hidden = !drawn.length;\n', to: '', test: BOARD },
   { name: 'the tile is higher in one look', file: 'ui/gallery/page.css', from: '#played { display: grid;', to: ':root:has([value="ram"][aria-checked="true"]) #played { padding-bottom: 9px; } #played { display: grid;', test: BOARD },
-  { name: 'an instrument that an app takes loses its folder', file: 'ui/take.py', from: '*(f"instruments/{p}.js" for p in played)', to: '*(f"{p}.js" for p in played)', test: 'python' },
+  { name: 'an instrument that an app takes loses its folder', file: 'ui/take.py', from: '*(f"instruments/{p}{end}" for p in played', to: '*(f"{p}{end}" for p in played', test: 'python' },
 ];
 
 const sh = (cmd, args, cwd) => new Promise(done => { const out = [], child = spawn(cmd, args, { cwd, env: { ...process.env, CI: '' } }); for (const s of [child.stdout, child.stderr]) s.on('data', d => out.push(d)); child.on('close', code => done({ code, text: Buffer.concat(out).toString() })); });

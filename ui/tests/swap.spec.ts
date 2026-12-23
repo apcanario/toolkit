@@ -82,7 +82,7 @@ test(`with the instrument in view a change of look at CPU 6x stays under ${LIMIT
   await page.goto(`${FILE}?theme=esc&mode=dark`);
   await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
   await page.locator('#instruments').evaluate(e => e.scrollIntoView());
-  await expect(page.locator('#played [data-part="handpan"]')).toHaveClass(/pan/);
+  await expect(page.locator('#played [data-part="handpan"]')).toHaveClass(/lagoon/);
   await page.waitForTimeout(1500); // the looks are drawn one time out of sight
   if (browserName === 'chromium') await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 6 });
   const before = await fixedWork(page), times = await page.evaluate(async names => {

@@ -1,28 +1,20 @@
-/* fantasy, the handpan: a wreath of two strands, cut from the block, that cross eight times and leave eight eyes; in the middle the knot of three. A flame is behind each of them. A hit is a breath on it: the flame
-   stands up in its eye, its light runs over the stone round it and shines through the strands, the stone gives way under the hand, sparks go up, and it burns down with the note. A note of the app is an ember in the eye, and it stays low.
+/* fantasy, the handpan: a wreath of two strands, cut from the block, that cross eight times and leave eight eyes; in the middle the knot of three. A hit is a breath on the flame behind its eye: it stands up, its light goes
+   a little over the stone and the strands beside it, and it is low again. A note of the app is an ember in the eye.
    From the parts of this look: ../components.css, "The flame", "Toast" (the knot, .c-three), "Pager" (the moon). The carving: docs/plans/s16/fantasy_carve.py, the wreath: docs/plans/i2/forms.py. */
-.lamp-of { height: 100%; }
-.lamp-of > .title { position: absolute; left: var(--pad); top: 11px; font-size: clamp(22px, 9cqmin, 38px); }
-.wheel { --s: min(100cqw, 100cqh); position: absolute; left: 50%; top: 50%; width: calc(var(--s) - 12px); aspect-ratio: 1; translate: -50% -50%; isolation: isolate; }
-@container (min-height: 120cqw) { .wheel { top: 54%; } }
-.wreath { z-index: 2; pointer-events: none; background-size: 100% 100%; }
-.near-of { opacity: 0; filter: brightness(1.55) sepia(.55) saturate(2.4); -webkit-mask: radial-gradient(circle at var(--fx, 50%) var(--fy, 50%), #000 9%, transparent 21%); mask: radial-gradient(circle at var(--fx, 50%) var(--fy, 50%), #000 9%, transparent 21%); }
-.well { position: absolute; z-index: -2; inset: 6%; border-radius: 50%; background: radial-gradient(circle closest-side, var(--stone-deep) 44%, transparent 45% 47%, var(--stone-deep) 48% 98%, transparent 99%); box-shadow: inset 0 0 0 1px var(--edge), 1px 1px 0 var(--shine); }
-.well::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 2px 5px 10px var(--shade); }
-.eye { position: absolute; width: 21%; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; left: calc(50% + 36.2% * sin(var(--turn) * 1turn)); top: calc(50% + 36.2% * cos(var(--turn) * 1turn)); z-index: 1; }
-.moon-of { left: 50%; top: 50%; width: 35%; }
+.lamp-of > .title { font-size: 25px; }
+/* the eyes of the carving are on the circle of the fields */
+.wreath { background-size: 100% 100%; scale: .967; }
+.near-of { opacity: 0; filter: brightness(1.4) sepia(.5) saturate(2); -webkit-mask: radial-gradient(circle at var(--fx, 50%) var(--fy, 50%), #000 9%, transparent 17%); mask: radial-gradient(circle at var(--fx, 50%) var(--fy, 50%), #000 9%, transparent 17%); }
+.well { background: radial-gradient(circle closest-side, var(--stone-deep) 41%, transparent 42% 44%, var(--stone-deep) 45% 99%, transparent 100%); box-shadow: inset 0 0 0 1px var(--edge), 1px 1px 0 var(--shine), inset 2px 5px 10px var(--shade); }
+/* a shallow bowl under the braid: it is as large as what a finger can hit */
+.eye { border: 0; background: radial-gradient(circle closest-side, transparent 70%, color-mix(in srgb, var(--shade) 45%, transparent) 100%); box-shadow: inset 0 1px 0 var(--shade), 0 1px 0 var(--edge); }
 /* the eye as one sees it is a lens that lies along the ring: the hollow behind the strands */
 .fire-of { position: absolute; z-index: -1; inset: 6%; border-radius: 50%; opacity: 0; background: radial-gradient(circle closest-side at 50% 56%, var(--heart) 22%, var(--flame) 58%, var(--rim) 96%); }
-.moon-of .fire-of { inset: 4%; }
-.spill-of { position: absolute; z-index: -1; left: 50%; top: 50%; width: 330%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, color-mix(in srgb, var(--flame) 85%, transparent), color-mix(in srgb, var(--flame) 34%, transparent) 42%, transparent); }
-.moon-of .spill-of { width: 260%; }
-.cover-of { inset: 5%; background-size: 100% 100%; } .cover-of.dark { opacity: 0; } .moon-of[data-hit] .cover-of.dark { opacity: 1; } .moon-of[data-hit] .cover-of.day { opacity: 0; }
-.rune { position: relative; font: 400 clamp(17px, 6cqmin, 27px)/1 var(--face); color: var(--text); } .deg { font-size: .62em; }
-.moon-of .rune { display: inline-block; padding: .16em .34em .1em; border-radius: 99px; background: color-mix(in srgb, var(--stone-deep) 78%, transparent); }
-.eye[data-hit="hand"] .rune { color: var(--soot); } .moon-of[data-hit] .rune { background: var(--heart); color: var(--soot); }
-.eye[data-hit="app"] .fire-of { opacity: .5; } .eye[data-hit="app"] .rune { color: var(--text); } .moon-of[data-hit="app"] .rune { color: var(--soot); }
-.eye[data-down] .rune { scale: .86; } .eye[data-down] .fire-of { box-shadow: 0 0 0 3px var(--brass), 0 0 18px 5px var(--flame); }
-.spark { position: absolute; z-index: 3; left: 50%; top: 40%; width: 4px; height: 4px; border-radius: 50%; background: var(--heart); box-shadow: 0 0 6px 2px var(--flame); opacity: 0; }
+.spill-of { position: absolute; z-index: -1; inset: -30%; border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, color-mix(in srgb, var(--flame) 80%, transparent), color-mix(in srgb, var(--flame) 30%, transparent) 60%, transparent); } .eye[data-centre] .spill-of { inset: -14%; }
+.cover-of { inset: 2%; background-size: 100% 100%; } .cover-of.dark { opacity: 0; }
+.rune { position: relative; font: 400 max(17px, var(--pan) * .066)/1 var(--face); color: var(--text); } .oct-of { font-size: .66em; }
+.eye[data-centre] .rune { display: inline-block; padding: .16em .34em .1em; border-radius: 99px; background: color-mix(in srgb, var(--stone-deep) 92%, transparent); }
+.eye[data-down] .fire-of { box-shadow: 0 0 0 3px var(--brass); }
 .eye:focus-visible { outline: 3px solid var(--hand); outline-offset: -2px; z-index: 3; }
 .eye:disabled { cursor: default; } .eye:disabled .rune { color: var(--scribe); }
 @media (hover: hover) { .eye:hover:not(:disabled, [data-hit]) .fire-of { opacity: .32; } }

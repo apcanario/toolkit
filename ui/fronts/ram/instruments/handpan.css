@@ -1,23 +1,16 @@
-/* ram, the handpan: the board of a day with nine things to do. A hit does what a tap does there: the row turns its ink around, the box gets its tick, and the line goes through the words. While the note rings
-   the line goes off to the box, the word first, and the thing is still to do. A note of the app only gets the tick.
-   From github.com/apcanario/ram at 2e309fa. The row and its tick: www/js/app.js:200 (itemButton), www/css/app.css:508-545 (.frow). The line: app.css:482-497, --time-draw. The hues: ../design/tokens.css. */
-.day-of { position: relative; height: 100%; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr); gap: var(--line-width); background: var(--line); }
-.do { --b: var(--press); position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-snug); overflow: hidden; padding: 0 var(--space-inner); border: 0; font: 400 clamp(26px, 12cqmin, 58px)/1 var(--head); color: var(--b); background: var(--c); }
-.do.lead { grid-column: 1 / 3; --c: var(--press); --b: var(--stock); justify-content: flex-end; font-size: clamp(30px, 15cqmin, 74px); }
-/* the words of the day stand in the first row, at its left */
-.title-of { position: absolute; z-index: 1; left: var(--space-edge); top: 0; height: 20%; display: grid; align-items: center; color: var(--stock); font-size: clamp(30px, 15cqmin, 74px); line-height: 1; pointer-events: none; }
-.do:nth-of-type(2) { --c: var(--sports); } .do:nth-of-type(3) { --c: var(--shomen); } .do:nth-of-type(4) { --c: var(--coaching); } .do:nth-of-type(5) { --c: var(--family); }
-.do:nth-of-type(6) { --c: var(--work); } .do:nth-of-type(7) { --c: var(--personal); } .do:nth-of-type(8) { --c: var(--apps); } .do:nth-of-type(9) { --c: var(--stock); }
-.t-of { display: flex; align-items: baseline; gap: 3px; } .when-of { font: 400 .42em/1 var(--body); }
-.do .box { --rule: var(--line-width) solid currentColor; width: clamp(24px, 10cqmin, 36px); height: clamp(24px, 10cqmin, 36px); }
-.lead .box { margin-left: 2px; }
+/* ram, the handpan: nine things to do on a round board, each in its hue, each with its box. A hit does what a tap does there: the box is full of ink and has its tick, the line of the thing gets bold for a moment, and while
+   the note rings it is still to do. A note of the app gets the tick and no bold line.
+   From github.com/apcanario/ram at 2e309fa. The thing and its box: www/js/app.js:200 (itemButton), www/css/app.css:525-535 (.frow .box). The hues held by rules: app.css:452 (.day-tile), ../design/tokens.css. */
+.day-of { background: var(--ground); }
+.day-of > .date { left: 12px; font-size: 27px; line-height: 1; }
+.dish { border: var(--rule); background: var(--ground); }
+.do { --b: var(--press); --edge-of: var(--line-width); display: grid; align-content: center; justify-items: center; gap: calc(var(--size) * .06); border: 0; box-shadow: 0 0 0 var(--line-width) var(--line); color: var(--b); background: var(--c); font: 400 calc(var(--size) * .4)/1 var(--head); }
+.do[data-centre] { --c: var(--stock); font-size: calc(var(--size) * .42); }
+.do:nth-of-type(2) { --c: var(--sports); } .do:nth-of-type(3) { --c: var(--shomen); } .do:nth-of-type(4) { --c: var(--coaching); } .do:nth-of-type(5) { --c: var(--family); } .do:nth-of-type(6) { --c: var(--work); } .do:nth-of-type(7) { --c: var(--personal); } .do:nth-of-type(8) { --c: var(--apps); } .do:nth-of-type(9) { --c: var(--coaching); }
+.t-of { display: flex; align-items: baseline; gap: 1px; } .oct-of { font: 400 .55em/1 var(--body); }
+.do .box { width: calc(var(--size) * .24); height: calc(var(--size) * .24); border: var(--line-width) solid currentColor; }
 .do[data-hit] .box { background: currentColor; } .do[data-hit] .box::after { background: linear-gradient(var(--c), var(--c)) 0 0 / 100% 100% no-repeat; }
-.do[data-down] { background: var(--b); color: var(--c); } .do[data-down] .box::after { background: linear-gradient(var(--b), var(--b)) 0 0 / 100% 100% no-repeat; }
-.strike { position: absolute; left: 0; right: calc(clamp(24px, 10cqmin, 36px) + 2 * var(--space-inner)); top: calc(50% - 3px); height: 6px; background: var(--b); transform: scaleX(0); }
-.day-of:has(> .lead[data-down]) > .title-of { color: var(--press); }
-.do[data-down] .strike { background: var(--c); }
-/* the first row has the words of the day too: the line is of the note */
-.lead .strike { left: auto; width: 26%; }
-.do:focus-visible { outline: var(--line-width-strong) solid currentColor; outline-offset: -8px; }
+.do::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 4px var(--b); opacity: 0; } .do[data-down]::after { opacity: 1; }
+.do:focus-visible { outline: var(--line-width-strong) solid var(--line); outline-offset: 5px; }
 .do:disabled { cursor: default; } .do:disabled > * { opacity: var(--dim); }
-@media (hover: hover) { .do:hover:not(:disabled, [data-down]) .box { outline: var(--line-width) solid currentColor; outline-offset: 3px; } }
+@media (hover: hover) { .do:hover:not(:disabled) .t-of { text-decoration: underline var(--line-width); text-underline-offset: 3px; } }

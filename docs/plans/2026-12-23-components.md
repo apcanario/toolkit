@@ -1,6 +1,6 @@
 # Plan: every component that the library does not have (step I1)
 
-Date: 2026-12-23. The library has twelve standard parts. This is the rest of what Pedro's apps have: what one plays, what one reads, and the plain pieces of a page. The handpan is built, in four looks; the rest is a list and an order. File and line are of `main` on this date: esc 93614ef, rdr bbac844, groovebox (grv) 8d42b19, rstr 203f4c1, ram 2e309fa, wado-ryu (wado) b305f05, learning f81a4d8, portfolio (pf) 84de6b2, 4rk4d3 02e8f23. "Lines" are logic and CSS, about. One app is not public and is not read here.
+Date: 2026-12-23. The library has twelve standard parts. This is the rest of what Pedro's apps have: what one plays, what one reads, and the plain pieces of a page. The handpan is built, in all 13 looks (step I2), and the pads in four (step I3); the rest is a list and an order. File and line are of `main` on this date: esc 93614ef, rdr bbac844, groovebox (grv) 8d42b19, rstr 203f4c1, ram 2e309fa, wado-ryu (wado) b305f05, learning f81a4d8, portfolio (pf) 84de6b2, 4rk4d3 02e8f23. "Lines" are logic and CSS, about. One app is not public and is not read here.
 
 **Looks** says what makes sense: **all** = each of the 13 looks draws its own; **beh.** = only the behaviour is worth sharing; **app** = it stays in its app. "Who" is a person outside these apps; "-" is nobody. A name in bold is in a batch of part 2.
 
@@ -145,44 +145,47 @@ A component has one of three depths, and the files are the same in each: a contr
 - **Used** (select, drawer, list to edit): behaviour on native elements, `partchange`, state in ARIA. It is the contract of the twelve parts.
 - **Played or drawn live** (handpan, pad, dial, step grid, radar, preview): the contract of "used", and this:
 
+**The rule of the instruments (Pedro): the UX is the same always, the UI adapts.** The places, the sizes, the order and the gestures belong to the part, and a look never changes them. A person who plays one look plays all. It is held by three things:
+
+- The layout is a file of the part, `ui/lib/instruments/<part>.css`, one for all looks. A look has no `left`, `top`, `width` or `height` for a target.
+- A target never moves, grows, shrinks or changes its place: not at rest, not in a hit, not under a finger. What moves is drawn in it or round it.
+- A hit is quiet. It is at its field or near it, thin and light, and gone soon. With eight notes in a second and with five fingers each name can be read, and the look does not fill up.
+
+A look decides the material, the colour, the line, the type, the light, what is drawn in a field and round the instrument, and how a hit shows. The tests hold it (`ui/tests/lib-handpan.spec.ts`: the same places in all looks to 2 %, no box changes, and how much of the picture a hit may change; `lib-pads.spec.ts` for the pads).
+
 **I think live buttons with the drawing under or in them is the way**: the eye, the finger and the screen reader use the same box; a DOM look and a canvas look use the same library file; and it is how esc works today.
 
 1. **Fields.** Each thing that one can hit is a native element in the page, with its name: a `button`; for a value (pad, dial, fader) a native range for each axis; for a peak of the map a link. How many, their notes and their order are markup of the app. A hit is tested on the box as the look has it: round corners and `clip-path` count.
-2. **Behaviour**, `ui/lib/instruments/<part>.js`: fingers, slides, keys, clicks of a screen reader, tab stop, state. It has no colour, no sound and no data of an app. It sends `partchange` in the task of the input, and `preventDefault()` keeps the hit from the screen, as in each part.
+2. **Layout and behaviour**, `ui/lib/instruments/<part>.css` and `<part>.js`. The layout: the rule above. The behaviour: fingers, slides, keys, clicks of a screen reader, tab stop, state. It has no colour, no sound and no data of an app. It sends `partchange` in the task of the input, and `preventDefault()` keeps the hit from the screen, as in each part.
 3. **State that a look can draw**: rest; `data-hit="hand"` or `"app"` with `--strength`; `data-down`; `:focus-visible`; `disabled`. For a value `--at`, as the slider has. Places of the handpan: `--turn`, `--rank`, `--fields`.
-4. **Look**, `<look>/instruments/<part>.{html,css,js}`: markup with places, CSS, and when it moves a script with one or both of `hit(field, note, still)` and `frame(part, fields, still)`. `wear(part, look)` puts it on. A canvas is `aria-hidden` under the fields and reads their boxes. The library has the one frame loop: it runs while a field sounds and stops at rest.
+4. **Look**, `<look>/instruments/<part>.{html,css,js}`: markup with places, CSS with no layout of the targets, and when it moves a script with one or both of `hit(field, note, still)` and `frame(part, fields, still)`. `wear(part, look)` puts it on. A canvas is `aria-hidden` under the fields and reads their boxes. The library has the one frame loop: it runs while a field sounds and stops at rest.
 5. **App**: the sound, in the listener of `partchange`; and `play(part, value, strength)` when it plays by itself. Less motion comes from the system or from `data-still`, and is told to the look as `still`.
 
 **The option that lost**: a canvas that owns the places and does its own hit test, with hidden buttons beside it for a screen reader. It is the way of rdr and of most canvas instruments, and it draws any form. But it has two maps of one instrument, and they drift; the focus has no place to show; and each look would do the hit test again.
 
 Files are in a folder of their own: the switchboard takes the twelve parts from `ui/lib/*.js` and `<look>/markup/`, and the instruments from `instruments/`.
 
-## 5. The four looks of the handpan
+## 5. The handpan in the 13 looks (steps I1 and I2)
 
-| Look | Model (at the commits above) | Form | A hit |
+One instrument, `ui/lib/instruments/handpan.css`: the round pan of esc (`style.css:45-53`). The low note is in the middle, 30 % of the pan; eight fields of 19 % are on one ring round it, the low ones at the foot and then up on both sides. The first drawings each had a layout of their own. Pedro played four and said it: one could not know where a target was, and the rings of rstr filled the screen.
+
+| Look | Model (file and line of the app, at the commit in the first comment of the CSS) | Material | A hit |
 |---|---|---|---|
-| esc | `style.css:43-69`, `front/parts.css:55-67`, `engine/main.js:138,151` | the glass shell of the app | the field is lit, a ring of light leaves it |
-| grv | dial `src/ui/components.tsx:216`; pads `src/ui/tabs/DeskPads.tsx:70`, `src/style.css:2002`; window `src/ui/lanes.tsx:50` | eight pads round a dial, under a window | the pad fills and its colour runs out; the dial points; the window writes the note |
-| rstr | rings `src/engine/graphics/rings.ts`; discs `graphics/disc.ts`; third colour `graphics/overprint.ts`; stage `src/app/App.tsx:1123` | a poster of flat discs, large for low notes, on a canvas | rings in a second ink, from the place of the hand |
-| minimal | its own button and slider, `ui/concepts/minimal/components.css` | one slab in nine pieces, the low note the largest (step I2; before: blocks on the grid) | the piece is knocked in and comes back in steps; the hand is the one colour |
+| esc | `style.css:43-69`, `engine/main.js:138`, `:151` | a shell of glass with pressed fields | the field is lit; a thin ring leaves it and is gone at 1.3 of its size |
+| grv | dial `src/ui/components.tsx:216`; caps and lamps `src/ui/tabs/DeskPads.tsx:66`, `src/style.css:2002` | round caps with a lamp in a well, the dial in the middle | the lamp, and a thin ring that runs out in the cap; the dial points |
+| rstr | discs `src/engine/graphics/disc.ts`; third colour `graphics/overprint.ts`; stage `src/app/App.tsx:1123` | a poster of flat discs with its data line, on a canvas | an edge of the second ink from the side of the hand, and one hairline |
+| minimal | its own button and slider, `ui/concepts/minimal/components.css` | nine black discs on white | a ring of one unit in the one red, which goes out at the right in five steps |
+| academy | the relief of an object, learning `kit/viz.py:3601`, `:3530` | the round back of a tortoise, each plate with its rings of growth | a tint, and the lines get bold from the core out |
+| portfolio | the land of the home, `tools/topo.py:640`, `:280`, `:600` | a round map with a peak in each field | its own contour lines are orange and draw a little nearer |
+| ram | the day and its boxes, `www/js/app.js:200`, `www/css/app.css:482`, `:508` | flat discs in the hues of the app, each with a box | the box has its tick, and the line of the disc is bold to the inside |
+| rdr | the radar, `screen.js:155`, `:163`, `:168` | a small radar at each place, a dot that waits on its ring | the dot runs one time round its ring, and the ring breathes |
+| rlx | its own balls and table, `ui/fronts/rlx/markup/pager.html` | nine pixel balls on a round table | the rim of the ball in steps, and four dots of light |
+| wado | the diagram of a kata and the feet of a stance, `index.html:2094`, `:2080` | white places on thin lines, one red sun | the line to the place is red, and a pale foot stands behind the name |
+| fantasy | its own strand and flame, `ui/concepts/fantasy/components.css` | a carved wreath with eight eyes, and a knot | a flame in the eye, a little light on the strands beside it |
+| scifi | its own ring, glass and lock, `ui/concepts/scifi/components.css` | discs of glass on a ring of light, from over it | the disc and its arc of the rim are lit, and brackets lock on it for a moment |
+| eightbit | its own windows and people, `ui/concepts/eightbit/components.css` | a house with nine round windows | the blind goes up in part for three pictures, and one sees who lives there |
 
-The page: `docs/plans/i1/handpan.html` (`build.py` writes it). Pictures beside the models: `docs/plans/i1/*-beside-*.jpg`.
-
-### The other nine (step I2)
-
-| Look | Model | Form | A hit |
-|---|---|---|---|
-| academy | the relief of an object, learning `kit/viz.py:3601`, `:3530` (f81a4d8) | the back of a tortoise: nine plates of contour lines | the plate fills, and its lines go out from the core |
-| portfolio | the land of the home, portfolio `tools/topo.py:640`, `:280`, `:600` (e51b659) | a map of nine peaks on one land | the peak floods with orange, comes up, and a wave goes through all lines |
-| ram | the day and its rows, ram `www/js/app.js:200`, `www/css/app.css:482`, `:508` (2e309fa) | nine things to do in their hues | the row turns its ink around, a line goes through it, the box gets its tick |
-| rdr | the radar, rdr `screen.js:91`, rings `:155`, tails `:163`, strip `:173` (95e9adf) | nine dots on a spiral, a ring for each | the dot runs one time round its ring, and the ring breathes |
-| rlx | its own balls and table, `ui/fronts/rlx/markup/pager.html` | a rack of nine balls | the ball is knocked out of the rack and pushes the others |
-| wado | the diagram of a kata and the feet of a stance, wado-ryu `index.html:2094`, `:2080` (b305f05) | nine places on the line of a kata | a foot comes down, and the line of the step is drawn |
-| fantasy | its own strand and flame, `ui/concepts/fantasy/components.css` | a wreath with eight eyes and a knot | a flame stands up behind the eye |
-| scifi | its own ring and panes, `ui/concepts/scifi/components.css` | a dish of light that lies | a pane stands up, and the lock closes on it |
-| eightbit | its own windows and people, `ui/concepts/eightbit/components.css` | eight windows and a door | the blind goes up, and who lives there sings |
-
-minimal is one black slab in nine pieces now: the size is the pitch. rstr has the small data line of its posters. The page: `docs/plans/i2/handpans.html`.
+To play: `docs/plans/i2/handpans.html`, all 13. `docs/plans/i2/eight-notes-five-fingers.jpg` is the test of the quiet hit in all of them, and `*-beside-model*.jpg` has each beside its model. The pictures in `docs/plans/i1/` are of the first drawings of four looks and are not made again.
 
 ## 6. In the switchboard (step I2)
 

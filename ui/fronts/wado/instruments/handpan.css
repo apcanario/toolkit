@@ -1,27 +1,17 @@
-/* wado, the handpan: the floor of a kata. The nine places are those of the diagram: a line at the foot, one at the head, and the slants between them. A hit is a step: a foot comes down on its place, the line that goes there
-   from the place before it is drawn, and the last steps stay on the floor while they ring, as in the pictures of the feet. The red place is where the kata begins: the low note. A note of the app lights its place.
-   From github.com/apcanario/wado-ryu at b305f05. The feet of a stance: index.html:2080 (foot_positions). The diagram of a kata: index.html:2094 (jitte_diagram). The lines behind: :317 (.bgfx-topo). The
-   spring and the red: tokens.css. The same diagram and the same foot in this look: ../markup/card.html, ../markup/pager.html. */
-.dojo { height: 100%; padding: 0; display: block; }
-.dojo > .title { position: absolute; left: 14px; top: 60%; translate: 0 -50%; font-size: clamp(18px, 7.5cqmin, 30px); }
-.yard { position: absolute; inset: 0; }
-.kata { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; } .kata path { stroke: var(--text-dim); stroke-width: 1.6; vector-effect: non-scaling-stroke; } .kata .way { stroke: var(--accent-ink); stroke-width: 5; stroke-linecap: round; }
-.place { --px: 50%; --py: 50%; --d: clamp(50px, 17.5cqmin, 76px); position: absolute; left: var(--px); top: var(--py); width: var(--d); height: var(--d); translate: -50% -50%; border-radius: 50%; }
-.place::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--text-dim); background: var(--surface-bg); transition: scale var(--spring-time) var(--spring), background-color .3s; }
-.place:nth-of-type(1) { --py: 88%; } .place:nth-of-type(2) { --px: 15%; --py: 88%; } .place:nth-of-type(3) { --px: 85%; --py: 88%; } .place:nth-of-type(4) { --py: 50%; }
-.place:nth-of-type(5) { --px: 21%; --py: 32%; } .place:nth-of-type(6) { --px: 79%; --py: 32%; } .place:nth-of-type(7) { --px: 15%; --py: 12%; } .place:nth-of-type(8) { --px: 85%; --py: 12%; } .place:nth-of-type(9) { --py: 12%; }
-.place.from::before { border: 0; background: var(--accent); }
-.call { position: relative; font: 800 clamp(14px, 5.4cqmin, 21px)/1 var(--sans); letter-spacing: -.02em; color: var(--text-primary); } .deg { font: 700 .66em/1 var(--mono); opacity: .8; } .from .call { color: var(--on-accent); }
-/* the foot: the left one on the left, the right one on the right. It waits as a thin drawing beside the name */
-.tread { position: absolute; left: 50%; top: 50%; width: calc(var(--d) * .74); height: calc(var(--d) * 1.46); translate: -50% -50%; rotate: 14deg; opacity: 0; color: var(--accent); }
-.sole { width: 100%; height: 100%; display: block; overflow: visible; fill: currentColor; }
-.place:is(:nth-of-type(2), :nth-of-type(5), :nth-of-type(7)) .tread { scale: -1 1; rotate: -14deg; }
-.place[data-hit]::before, .place[data-down]::before { background: color-mix(in srgb, var(--accent) 24%, var(--surface-bg)); border: 2px solid var(--accent-ink); }
-.from:is([data-hit], [data-down])::before { background: var(--accent); border-color: var(--text-primary); }
-.place[data-hit="app"]::before { background: color-mix(in srgb, var(--accent) 46%, var(--surface-bg)); }
-.from[data-hit="app"]::before { background: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 40%, transparent); }
-.place[data-down]::before { scale: .86; transition-duration: 80ms, 0s; }
-.place:focus-visible { outline: 2.5px solid var(--accent-ink); outline-offset: 3px; } .from:focus-visible { outline-color: var(--text-primary); }
+/* wado, the handpan: white places on thin lines, and one red: the sun in the middle, where each step begins. The lines are those of the diagram of a kata, from the middle to each place. A hit is a step: the line to the place
+   is red, and a foot stands in it for a moment, pale behind the name. A note of the app lights the line alone.
+   From github.com/apcanario/wado-ryu at b305f05. The diagram of a kata: index.html:2094 (KATA_IMAGES, the embusen). The feet of a stance: index.html:2080. The lines behind: :317 (.bgfx-topo). The red: tokens.css. The same
+   places, lines and foot in this look: ../markup/card.html, ../markup/pager.html. */
+.dojo > .title { font-size: 23px; }
+.dojo > .waves { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* the lines go under the places */
+.dojo > .yard { z-index: 0; fill: none; overflow: visible; } .yard > * { stroke: var(--text-dim); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.place { display: grid; place-items: center; border: 1.5px solid var(--text-dim); background: var(--surface-bg); color: var(--text-primary); overflow: hidden; }
+.place[data-centre] { border: 0; background: var(--accent); color: var(--on-accent); }
+.call { position: relative; font: 800 calc(var(--size) * .33)/1 var(--sans); letter-spacing: -.02em; } .place[data-centre] .call { font-size: calc(var(--size) * .3); } .oct-of { font: 700 .66em/1 var(--mono); }
+.tread { position: absolute; left: 28%; top: 8%; width: 44%; height: 84%; rotate: 12deg; opacity: 0; color: var(--accent); --step-of: .36; } :host([data-mode="dark"]) .tread { --step-of: .5; } .place[data-centre] .tread { --step-of: .36 !important; } .place:nth-of-type(2n) .tread { scale: -1 1; rotate: -12deg; } .place[data-centre] .tread { color: var(--on-accent); }
+.sole { display: block; width: 100%; height: 100%; overflow: visible; fill: currentColor; }
+.place[data-down] { box-shadow: 0 0 0 3px var(--accent-ink); } .place[data-centre][data-down] { box-shadow: inset 0 0 0 3px var(--on-accent); }
+.place:focus-visible { outline: 2.5px solid var(--accent-ink); outline-offset: 4px; } .place[data-centre]:focus-visible { outline-color: var(--text-primary); }
 .place:disabled { opacity: .5; cursor: default; }
-@media (hover: hover) { .place:hover:not(:disabled, [data-down])::before { border-color: var(--text-primary); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); } }
-@media (prefers-reduced-motion: reduce) { .place::before { transition: none; } }
+@media (hover: hover) { .place:hover:not(:disabled) { border-color: var(--text-primary); } }
