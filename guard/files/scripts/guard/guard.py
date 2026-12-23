@@ -121,19 +121,22 @@ def fetch_packages(folder, *playwright):
     download is stopped, never an install."""
     if os.environ.get("GITHUB_ACTIONS") != "true" or not shutil.which("sudo"):
         return
+    subprocess.run(["sudo", "timeout", "-k", "5", "60", "apt-get", "-q", "update"], stdout=subprocess.DEVNULL)
     try:
         said = subprocess.run([shutil.which(playwright[0]) or playwright[0], *playwright[1:], "install-deps", "--dry-run", "chromium"],
-                              cwd=folder, capture_output=True, text=True, timeout=60).stdout
+                              cwd=folder, capture_output=True, text=True, timeout=60)
     except (OSError, subprocess.TimeoutExpired):
         return
-    hit = re.search(r"apt-get install ([^\"'&|;\n]+)", said)
-    names = [w for w in hit.group(1).split() if re.fullmatch(r"[a-z0-9][a-z0-9.+:-]*", w)] if hit else []
+    # "Missing system dependencies (2):" and one name on each line (1.63), or before that the whole command of apt-get
+    new = re.search(r"Missing system dependencies \(\d+\):\n((?:  \S+\n?)+)", said.stdout)
+    old = re.search(r"apt-get install ([^\"'&|;\n]+)", said.stdout)
+    names = [w for w in (new or old).group(1).split() if re.fullmatch(r"[a-z0-9][a-z0-9.+:-]*", w)] if new or old else []
     if not names:
+        if "are installed" not in said.stdout:
+            print("::warning::guard: the package list of playwright is not read, so its download has no time limit", flush=True)
         return
     for limit in (30, 45, 90):
         print(f"guard: the browser's {len(names)} packages, at most {limit} s", flush=True)
-        if limit == 30:
-            subprocess.run(["sudo", "timeout", "-k", "5", "60", "apt-get", "-q", "update"])
         if subprocess.run(["sudo", "timeout", "-k", "5", str(limit), "apt-get", "-q", "install", "-y", "--no-install-recommends",
                            "--download-only", *names]).returncode == 0:
             return
