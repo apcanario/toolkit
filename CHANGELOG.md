@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23 — Step S14a: two invented looks, minimal and fantasy (no version)
+- `ui/concepts/`: looks that belong to no app, to show how far one library goes. Each is a whole front folder, all 12 parts in both modes. They are not on the page yet: a later step gives them their place.
+- `ui/concepts/minimal/`: one paper, one ink, one size of type, and one drop of ink in each control. The drop is the state: it moves, lies down, splits, runs out and leaves its edge. With a point it acts.
+- `ui/concepts/fantasy/`: one old dragon, too big for the page. An eye is the switch, the neck is the slider, a foot is the tabs, the jaws are the disclosure, a wing is the sheet. `docs/plans/s14/fantasy.py` draws its markup.
+- CI: the front check runs on `ui/concepts/*` too, with no known faults. Pictures: `docs/plans/s14/`.
+
 ## 2026-12-22 — Step S8: academy and rlx (no version)
 - `ui/fronts/{academy,rlx}/`: two new looks, all 12 parts in both modes. academy is the course site: figures (a decision tree, a range, a heat matrix, a flow) and objects as reliefs, whose lines go out from the core when a hand comes. rlx is the pixel arcade: the paddle, the bricks, the balls, the tide, the boat; what moves goes in steps. Both take their two modes from the token file of the app and pass the front check with 0 faults.
 - `docs/plans/s8/`: the two scripts that draw the markup, and each part beside the app.

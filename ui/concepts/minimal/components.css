@@ -16,44 +16,44 @@ h2, h3 { font: inherit; }
 /* ---- The drop. --d is its size. Off, the ink is gone and its edge is left ---- */
 .drop { --size: var(--d); width: var(--size); height: var(--size); border-radius: 50%; border: calc(var(--d) / 2) solid var(--ink); background: var(--ink); transform-origin: 50% 100%; transition: scale var(--roll) var(--land), translate var(--roll) var(--land), width var(--roll) var(--land), height var(--roll) var(--land), border-width var(--roll) var(--land), left var(--roll) var(--land), border-radius var(--roll) var(--land); }
 [aria-pressed="false"] > .drop:not(.play), [aria-checked="false"] > .drop { border-width: max(3px, var(--d) * .09); background: none; }
-:is(button, summary):active > .drop { scale: 1.3 .77; transition-duration: var(--quick); }
+[data-el]:active:not(:disabled) > .drop { scale: 1.3 .77; transition-duration: var(--quick); }
 @media (hover: hover) { :is(button, summary):hover:not(:active, :disabled, [aria-disabled="true"]) > .drop { scale: .9 1.11; } }
 :disabled > .drop, [aria-disabled="true"] > .drop { border: 1.5px solid var(--thin); background: none; }
 /* a point: on, back, or up, where it hangs */
-.on.drop { border-bottom-right-radius: 0; rotate: -45deg; } .back.drop { border-bottom-left-radius: 0; rotate: 45deg; } .hang.drop { border-top-left-radius: 0; rotate: 45deg; }
-:is(.on, .back, .hang).drop { transform-origin: 50% 50%; } button:active > .on.drop { scale: 1; translate: 7px 0; } button:active > .back.drop { scale: 1; translate: -7px 0; } button:active > .hang.drop { scale: .9; translate: 0 8px; }
+.on.drop { border-bottom-right-radius: 0; rotate: -45deg; } .back.drop { border-bottom-left-radius: 0; rotate: 45deg; } .hang.drop { border-top-left-radius: 0; rotate: 45deg; } .down.drop { border-bottom-right-radius: 0; rotate: 45deg; }
+:is(.on, .back, .hang, .down).drop { transform-origin: 50% 50%; } button:active:not(:disabled) > .on.drop { scale: 1; translate: 7px 0; } button:active:not(:disabled) > .back.drop { scale: 1; translate: -7px 0; } button:active:not(:disabled) > :is(.hang, .down).drop { scale: .93; translate: 0 7px; }
 @media (hover: hover) { button:hover:not(:active, :disabled, [aria-disabled="true"]) > .on.drop { scale: 1; translate: 3px 0; } button:hover:not(:active, :disabled, [aria-disabled="true"]) > .back.drop { scale: 1; translate: -3px 0; } button:hover:not(:active, :disabled) > .hang.drop { scale: 1.04; translate: 0 2px; } }
-/* at work: the drop is in three, and they go round */
-[aria-busy="true"] { cursor: progress; }
-[aria-busy="true"] > .drop.drop.drop { --b: calc(var(--d) * .29); border: 0; border-radius: 0; width: calc(var(--d) * 1.25); height: calc(var(--d) * 1.25); transform-origin: 50% 50%; background: radial-gradient(circle at 50% 23.5%, var(--ink) var(--b), transparent calc(var(--b) + .7px)), radial-gradient(circle at 24% 70%, var(--ink) var(--b), transparent calc(var(--b) + .7px)), radial-gradient(circle at 76% 70%, var(--ink) var(--b), transparent calc(var(--b) + .7px)); animation: round 1.6s linear infinite; clip-path: none; }
+/* at work: the ink has gone into its edge, and one small drop goes round on it */
+[aria-busy="true"] { cursor: progress; } .act[aria-busy="true"] { color: var(--ink); }
+[aria-busy="true"] > .drop.drop.drop { width: var(--d); height: var(--d); border: 0; border-radius: 50%; clip-path: none; transform-origin: 50% 50%; background: radial-gradient(circle at 50% 7px, var(--ink) 6.3px, transparent 7px), radial-gradient(closest-side, transparent calc(100% - 9px), var(--ink) calc(100% - 8.3px) calc(100% - 5.700px), transparent calc(100% - 5px)); animation: round 1.6s linear infinite; }
 @keyframes round { to { rotate: 1turn; } }
 
-/* ---- Button: four places of four sizes, a drop in each. The first one has the most room ---- */
-.four { display: grid; grid-template: 58% 42% / 55% 45%; }
-.act { position: relative; --d: min(35cqw, 33cqh); padding: 0 0 calc(var(--edge) - 2px) var(--edge); display: flex; align-items: flex-end; }
-.act > .drop { position: absolute; left: var(--edge); top: var(--edge); }
-.act.less { --d: min(21cqw, 20cqh); }
-.play.drop { width: calc(var(--d) * 1.17); height: calc(var(--d) * 1.35); border: 0; border-radius: 0; background: var(--ink); clip-path: polygon(0 0, 50% 25%, 50% 75%, 50% 75%, 50% 25%, 100% 50%, 100% 50%, 0 100%); transition: scale var(--roll) var(--land), clip-path var(--roll) var(--pour); }
-.act:active > .play.drop { scale: .92 1; translate: 6px 0; }
-[aria-pressed="true"] > .play { clip-path: polygon(0 0, 36% 0, 36% 100%, 64% 100%, 64% 0, 100% 0, 100% 100%, 0 100%); }
-:disabled > .play { background: var(--thin); }
+/* ---- Button: the word is in the drop. The one with the point goes on ---- */
+.act { position: relative; isolation: isolate; display: grid; place-items: center; padding: 0; text-align: center; color: var(--paper); }
+.act[aria-pressed="false"] { color: var(--ink); } .act:disabled { color: var(--thin); }
+.act > .drop { position: absolute; z-index: -1; left: calc(50% - var(--size) / 2); top: calc(50% - var(--size) / 2); }
+.four { display: grid; grid-template: 54% 46% / 57% 43%; } .act { --d: min(42.500cqw, 43cqh); } .act.less { --d: min(37.500cqw, 37cqh); } .four > .act:active:not(:disabled, :first-child) > .drop:not(.play) { scale: 1.12 .88; } .four > .act:first-child { padding-right: 4%; } .four > .act:first-child > .drop { left: calc(48% - var(--size) / 2); }
+.act > .play.drop { --e: calc(var(--d) * .76); left: calc(50% - var(--e) * .5); top: calc(50% - var(--e) * .675); width: calc(var(--e) * 1.17); height: calc(var(--e) * 1.35); border: 0; border-radius: 0; background: var(--ink); clip-path: polygon(0 0, 50% 25%, 50% 75%, 50% 75%, 50% 25%, 100% 50%, 100% 50%, 0 100%); transition: scale var(--roll) var(--land), translate var(--roll) var(--land), clip-path var(--roll) var(--pour); }
+.act:active:not(:disabled) > .play.drop { scale: .8 1.06; translate: 8px 0; }
+.act[aria-pressed="true"] > .play { clip-path: polygon(0 0, 36% 0, 36% 100%, 64% 100%, 64% 0, 100% 0, 100% 100%, 0 100%); }
+.act:disabled > .play.drop { background: var(--thin); }
 
-/* ---- Choice: one drop, and it stands as high as its word says. Many: the same drop, in as many pieces as there are words that are on ---- */
+/* ---- Choice: each word stands as high as it says, and the one drop goes to the one that is chosen. Many: each has a place for a drop ---- */
 .pick { display: grid; grid-template-rows: minmax(0, 63fr) minmax(0, 37fr); }
-.level, .many { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0 4px; }
-.level { --d: min(25cqw, 26cqh); }
-.word { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; padding-bottom: 10px; transition: padding var(--quick); }
-.word:active { padding-bottom: 6px; }
-@media (hover: hover) { .word:hover:not(:active, :disabled) { padding-bottom: 14px; } }
-.level > .drop { position: absolute; left: calc((100% - 8px) * .5 + 4px - var(--d) / 2); top: calc((100% - 40px - var(--d)) * .5 + var(--edge) / 2); transition: left var(--roll) var(--pour), top var(--roll) var(--land), scale var(--roll) var(--land); }
-.level:has(.word:nth-of-type(1)[aria-checked="true"]) > .drop { left: calc((100% - 8px) / 6 + 4px - var(--d) / 2); top: calc(100% - 38px - var(--d)); }
+.level, .many { --d: min(30.500cqw, 28cqh); position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0 4px; isolation: isolate; }
+.word { position: relative; display: grid; place-items: center; text-align: center; transition: color var(--quick); }
+.word::before { content: ""; position: absolute; z-index: -1; left: calc(50% - var(--d) / 2); top: var(--y); width: var(--d); height: var(--d); border-radius: 50%; border: 3px solid var(--ink); transition: border-width var(--quick), scale var(--roll) var(--land); }
+.level > .drop { position: absolute; z-index: -1; left: calc(50% - var(--d) / 2); top: calc(50% - var(--d) / 2 + 2px); transition: left var(--roll) var(--pour), top var(--roll) var(--land), scale var(--roll) var(--land); }
+.level > .word { --y: calc(50% - var(--d) / 2 + 2px); padding-top: 4px; } .level > .word:nth-of-type(1) { --y: calc(100% - var(--d)); align-items: end; padding: 0 0 calc(var(--d) / 2 - .62em); } .level > .word:nth-of-type(3) { --y: var(--edge); align-items: start; padding-top: calc(var(--edge) + var(--d) / 2 - .62em); }
+.level:has(.word:nth-of-type(1)[aria-checked="true"]) > .drop { left: calc((100% - 8px) / 6 + 4px - var(--d) / 2); top: calc(100% - var(--d)); }
 .level:has(.word:nth-of-type(3)[aria-checked="true"]) > .drop { left: calc((100% - 8px) * 5 / 6 + 4px - var(--d) / 2); top: var(--edge); }
-.level:has(.word[aria-checked="true"]:active) > .drop { scale: 1.3 .77; }
-.many { --d: min(23cqw, 37cqh - 44px); }
-.many .word .drop { order: -1; margin-bottom: calc((var(--d) - var(--size)) / 2); --size: calc(var(--d) * var(--part, 1)); border-width: calc(var(--size) / 2); background: var(--ink); }
-.many .word[aria-pressed="false"] .drop { border-width: 3px; background: none; }
-.many:has(.word[aria-pressed="true"] ~ .word[aria-pressed="true"]) { --part: .707; }
-.many:has(.word[aria-pressed="true"] ~ .word[aria-pressed="true"] ~ .word[aria-pressed="true"]) { --part: .577; }
+.level:has(.word[aria-checked="true"]:active) > .drop { scale: 1.12 .88; }
+.many .word { --y: calc(50% - var(--d) / 2); }
+.word:is([aria-checked="true"], [aria-pressed="true"]) { color: var(--paper); } .word[aria-pressed="true"]::before { background: var(--ink); }
+.word:active:not(:disabled)::before { scale: 1.12 .88; border-width: 7px; }
+@media (hover: hover) { .word:hover:not(:active, :disabled)::before { scale: .93 1.07; } }
+.word:disabled { color: var(--thin); } .word:disabled::before { border: 1.5px solid var(--thin); background: none; }
+.level:has(.word[aria-checked="true"]:disabled) > .drop { opacity: 0; }
 
 /* ---- Switch: the drop rolls to the far end. At the near end only its edge is left ---- */
 .three { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); }
@@ -66,25 +66,26 @@ h2, h3 { font: inherit; }
 .pool { --w: calc(100cqw - 2 * var(--edge)); --top: calc(100cqh - 44px - var(--edge)); --long: max(14px, var(--w) * var(--at)); --high: min(var(--top), var(--top) * .3 / max(var(--at), .01)); position: absolute; inset: 0; }
 .pool .what { position: absolute; left: var(--edge); top: 10px; } .pool .read { position: absolute; right: var(--edge); top: 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .lie { position: absolute; left: var(--edge); bottom: var(--edge); width: var(--long); height: var(--high); border-radius: 999px; background: var(--ink); transform-origin: 0 100%; transition: scale var(--quick); }
-.pool::after { content: ""; position: absolute; right: var(--edge); bottom: var(--edge); width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+.pool::after { content: ""; position: absolute; right: var(--edge); bottom: calc(var(--edge) + var(--top) * .15 - 6px); width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
 .pull { position: absolute; left: calc(var(--edge) - 10px); bottom: 0; width: calc(var(--w) + 20px); height: calc(var(--top) + var(--edge)); -webkit-appearance: none; appearance: none; background: none; outline: 0; cursor: pointer; }
 .pull::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: calc(var(--top) + var(--edge)); background: none; }
 .pull::-moz-range-thumb { width: 20px; height: 100%; border: 0; background: none; }
+@container (max-width: 165px) { .pool .read { top: calc(10px + 1.300em); } }
 .pool:has(.pull:active) .lie { scale: 1 .84; }
 .pool:has(.pull:focus-visible) .lie { outline: var(--ring) solid var(--ink); outline-offset: 3px; }
 .pool:has(.pull:disabled) { color: var(--thin); } .pool:has(.pull:disabled) .lie { background: none; box-shadow: inset 0 0 0 1.5px var(--thin); } .pool:has(.pull:disabled)::after { background: var(--thin); }
 
 /* ---- Tabs: a day is one drop, a week is the same drop in seven, a year in twelve ---- */
-.span { display: grid; grid-template-rows: 44px minmax(0, 1fr); }
+.span { display: grid; grid-template-rows: 48px minmax(0, 1fr); }
 .names { position: relative; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; padding: 0 5px; }
 .when { position: relative; min-width: 44px; padding: 0 7px; transition: padding var(--quick); }
-.when::after { content: ""; position: absolute; left: calc(50% - 5px); top: 33px; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); scale: 0; transition: scale var(--roll) var(--land); }
+.when::after { content: ""; position: absolute; left: calc(50% - 4.500px); top: 37px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); scale: 0; transition: scale var(--roll) var(--land); }
 .when[aria-selected="true"]::after { scale: 1; }
 .when:active { padding-top: 5px; } .when:active::after { scale: .5; } .when[aria-selected="true"]:active::after { scale: 1.6 .5; }
 @media (hover: hover) { .when:hover:not(:active, :disabled) { padding-bottom: 6px; } }
 .view { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 0 var(--edge) 10px; min-height: 0; }
-.view svg { flex: 0 1 auto; height: calc(100cqh - 44px - 80px); max-width: 100%; margin: 8px 0 auto; fill: var(--ink); overflow: visible; }
-@container (min-width: 340px) { .view svg { position: absolute; right: var(--edge); bottom: var(--edge); height: calc(100cqh - 44px - 2 * var(--edge)); } }
+.view svg { flex: 0 1 auto; height: calc(100cqh - 48px - 78px); max-width: 100%; margin: 8px 0 auto; fill: var(--ink); overflow: visible; }
+@container (min-width: 480px) { .view svg { position: absolute; right: var(--edge); bottom: var(--edge); height: calc(100cqh - 48px - 2 * var(--edge)); } }
 .view circle { transform-box: fill-box; transform-origin: 50% 50%; transition: scale var(--roll) var(--land), translate var(--roll) var(--land); }
 @starting-style { .view circle { scale: .3; } }
 
@@ -105,8 +106,8 @@ h2, h3 { font: inherit; }
 .dome > h2 { text-align: center; }
 .inner { order: 1; overflow-y: auto; overscroll-behavior: contain; display: grid; padding: 26px 28px 8px; text-wrap: pretty; }
 .inner > p { padding: 0 20px; text-align: center; text-wrap: balance; }
-.inner label { margin: 22px 0 6px; }
-.slip { width: 100%; height: 56px; padding: 0 24px; border: 0; border-radius: 28px; background: var(--paper); color: var(--ink); font: inherit; outline: 0; -webkit-appearance: none; appearance: none; }
+.inner label { margin: 20px 0 8px; text-align: center; }
+.slip { width: 100%; height: 56px; padding: 0 24px; border: 0; border-radius: 28px; background: var(--paper); color: var(--ink); font: inherit; text-align: center; outline: 0; -webkit-appearance: none; appearance: none; }
 .slip:focus-visible { box-shadow: 0 0 0 3px var(--ink), 0 0 0 6px var(--paper); }
 /* in the ink the paper is what one sees: a full one acts first, a ring acts second */
 .chip { position: relative; min-height: 48px; padding: 0 22px; border-radius: 28px; background: var(--paper); color: var(--ink); text-align: center; transition: scale var(--roll) var(--land); }
@@ -117,16 +118,19 @@ h2, h3 { font: inherit; }
 .chip[aria-busy="true"] { background: radial-gradient(circle 4px, currentColor 3.4px, transparent 4px) calc(50% - 12px) calc(100% - 3px) / 8px 8px no-repeat, radial-gradient(circle 4px, currentColor 3.4px, transparent 4px) 50% calc(100% - 3px) / 8px 8px no-repeat, radial-gradient(circle 4px, currentColor 3.4px, transparent 4px) calc(50% + 12px) calc(100% - 3px) / 8px 8px no-repeat, var(--under, var(--paper)); }
 .chip.ring { --under: transparent; }
 @media (hover: hover) { .chip:hover:not(:active, :disabled) { scale: .98 1.06; } }
-.dome .shut { order: 2; flex: none; margin: 10px 28px 24px; min-height: 56px; } .inner .chip { margin-top: 12px; min-height: 56px; }
+.dome .shut { --d: 84px; order: 2; flex: none; align-self: center; width: 110px; height: 104px; margin: 2px 0 18px; } .shut:focus-visible { border-radius: 40px; }
+.dome { --under-ink: var(--ink); --under-paper: var(--paper); } .dome > .shut { --ink: var(--under-paper); --paper: var(--under-ink); } .inner .chip { margin-top: 12px; min-height: 56px; }
 
-/* ---- Disclosure: closed it is a drop. Open, the drop runs down beside the words ---- */
+/* ---- Disclosure: closed it is a drop that points down. Open, the drop runs down beside the words ---- */
 .folds { display: flex; flex-direction: column; }
 .fold { flex: 1 0 auto; } .fold[open] { flex-grow: 4; }
 .fold { --d: min(22cqh, 22cqw, 42px); }
+@container (min-width: 440px) { .fold { --d: 22cqh; } }
 .head { position: relative; display: flex; align-items: center; min-height: 46px; padding: 0 10px 0 calc(var(--edge) * 2 + var(--d)); list-style: none; }
 .head::-webkit-details-marker { display: none; }
-.head > .drop { position: absolute; z-index: 1; left: var(--edge); top: calc(50% - var(--d) / 2); transform-origin: 50% 0; border: 0; background: var(--ink); border-radius: var(--d); }
-.fold[open] .head > .drop { left: calc(var(--edge) + var(--d) * .35); top: 12px; width: calc(var(--d) * .3); height: calc(var(--d) * 2.7); }
+.head > .drop { position: absolute; z-index: 1; left: var(--edge); top: calc(50% - var(--d) / 2); transform-origin: 50% 0; border: 0; background: var(--ink); border-radius: 50% 50% 0 50%; rotate: 45deg; scale: .84; transform-origin: 50% 50%; }
+.fold[open] .head > .drop { left: calc(var(--edge) + var(--d) * .35); top: 12px; width: calc(var(--d) * .3); height: calc(var(--d) * 2.7); border-radius: var(--d); rotate: 0deg; scale: 1; }
+.head:active > .drop.drop { scale: .7; } .fold[open] .head:active > .drop.drop { scale: 1.5 .9; } @media (hover: hover) { .head:hover:not(:active) > .drop.drop { translate: 0 3px; scale: .84; } .fold[open] .head:hover:not(:active) > .drop.drop { scale: 1 .92; translate: 0 0; } }
 .fold:not([open]) > .head { height: 100%; }
 .told { padding: 0 var(--edge) 2px calc(var(--edge) * 2 + var(--d)); text-wrap: pretty; }
 
@@ -153,17 +157,18 @@ h2, h3 { font: inherit; }
 /* ---- Card: slow water. A drop comes down, and on the way it is longer and flatter: three times the same ink ---- */
 .note { position: absolute; inset: 0; padding: 10px var(--edge); }
 .note p { text-wrap: pretty; } .note h3 { margin-bottom: .3em; } .note .last { position: absolute; left: var(--edge); bottom: 8px; }
-.falls { position: absolute; right: var(--edge); bottom: var(--edge); width: calc(100% - 2 * var(--edge)); height: min(100cqh - 6.1em, 48cqh); fill: var(--ink); }
+.falls { position: absolute; right: var(--edge); bottom: var(--edge); width: calc(100% - 2 * var(--edge)); height: min(100cqh - 6.1em, 48cqh); fill: var(--ink); } @container (min-width: 440px) { .falls { height: 66cqh; } }
 
-/* ---- Row: now has the drop, and the words make room for it ---- */
+/* ---- Row: the drop is on the hour that it is ---- */
 .lines { position: absolute; inset: 0; display: grid; grid-auto-rows: minmax(0, 1fr); list-style: none; }
-.line { --d: min(24cqh, 25cqw); position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 var(--edge); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.line > .drop { display: none; position: absolute; left: var(--edge); top: calc(50% - var(--d) / 2); } .line[aria-current="true"] > .drop { display: block; } .line[aria-current="true"] { padding-left: calc(var(--edge) + var(--d) + 9px); }
+.line { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 calc(var(--edge) + 6px) 0 var(--edge); isolation: isolate; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hour { position: relative; --d: 3.700em; } .hour > .drop { display: none; position: absolute; z-index: -1; left: calc(50% - var(--d) / 2); top: calc(50% - var(--d) / 2); }
+.line[aria-current="true"] > .hour { color: var(--paper); } .line[aria-current="true"] > .hour > .drop { display: block; }
 
 /* ---- Toast: the drop hangs over the page. It falls, its edge stays, and it lies at the foot of the screen with the words in it ---- */
-.press { position: absolute; inset: 0; width: 100%; --d: min(50cqh, 50cqw); display: flex; align-items: flex-end; padding: 0 var(--edge) 10px; }
-.press > .drop { position: absolute; right: calc(var(--edge) + var(--d) * .1); top: calc(var(--edge) + var(--d) * .2); }
-[data-el="toast"]:has(:popover-open) ~ .leaf .press > .drop { background: none; border-width: 3px; }
+.press { position: absolute; inset: 0; width: 100%; --d: min(66cqh, 68cqw); padding-top: calc(var(--d) * .1); }
+.press > .drop { top: calc(50% - var(--d) * .4); }
+[data-el="toast"]:has(:popover-open) ~ .leaf .press { color: var(--ink); } [data-el="toast"]:has(:popover-open) ~ .leaf .press > .drop { background: none; border-width: 3px; }
 .fallen { position: fixed; inset: auto 12px calc(var(--foot, 0px) + 14px); margin: 0 auto; width: fit-content; max-width: calc(100% - 24px); padding: 8px 8px 8px 26px; border: 0; border-radius: 40px; background: var(--ink); color: var(--paper); box-shadow: 0 0 0 3px var(--paper); font-size: 17px; opacity: 0; translate: 0 -46vh; scale: .3 1.6; transition: translate var(--roll) cubic-bezier(.5, 0, .7, 1), scale var(--roll) var(--land), opacity var(--quick), display var(--roll) allow-discrete, overlay var(--roll) allow-discrete; }
 .fallen:popover-open { display: flex; align-items: center; gap: 8px; opacity: 1; translate: 0 0; scale: 1; }
 @starting-style { .fallen:popover-open { opacity: 0; translate: 0 -46vh; scale: .3 1.6; } }

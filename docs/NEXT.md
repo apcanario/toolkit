@@ -6,6 +6,12 @@
 
 Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. rdr and rstr are drawn the same way (step S6). portfolio and wado too (steps S7 and S8b), academy and rlx (step S8). The page is built (step S9). Next rows of the plan: grv, S10 (the portfolio takes S9).
 
+## Open from S14a (minimal, fantasy)
+- Pedro looks at `docs/plans/s14/`. The two looks are in `ui/concepts/`, outside the page: the next session gives concepts their place on the board (`board_build.py` reads `ui/fronts/` only) and a word that says that they are invented.
+- In CI a concept is compared with the concepts beside it. The comparison with `ui/fronts/*` and tern A, B, C was done by hand on 2026-12-23: the nearest is 59 %, and that is the two with each other.
+- fantasy: change a drawing in `docs/plans/s14/fantasy.py` and run it, not in the markup.
+- Not seen: WebKit and a real phone. Both use `:has()`, container units and `@starting-style`.
+
 ## Open from S8 (academy, rlx)
 - Pictures: `docs/plans/s8/`, each part beside the app. Pedro looks at them and at `docs/plans/s1-switchboard.html`, now with all eight looks.
 - The objects of academy are icons under CC BY 3.0 (`ui/fronts/academy/LICENSE-outlines.txt`). The credit is in the markup (`data-credit`) and in no visible words yet: the page needs one line for it, near the look.

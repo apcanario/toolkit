@@ -142,15 +142,15 @@ def egg(k):
     shell = "M30 2C46 2 58 34 58 56C58 74 46 84 30 84C14 84 2 74 2 56C2 34 14 2 30 2Z"
     zig = "4.500 40L12 46L19 39L27 46L34 39L42 46L48 39L55.800 42"
     low, cap = f"M{zig}C57 44 58 50 58 56C58 74 46 84 30 84C14 84 2 74 2 56C2 50 3 43 4.500 36Z", f"M{zig}C51 18 42 2 30 2C18 2 8 18 4.500 36Z"
-    spots = [((16, 34, 4), (41, 20, 3), (46, 36, 4), (28, 24, 2.4)), ((13, 38, 3), (45, 34, 4), (22, 18, 3), (31, 36, 2.4)), ((18, 26, 3.4), (40, 18, 3), (46, 38, 3.4), (12, 42, 3), (30, 34, 2.4))][k]
+    spots = [((18, 32, 4), (40, 20, 3), (42, 34, 3), (27, 20, 2.4)), ((13, 38, 3), (45, 34, 4), (22, 18, 3), (31, 32, 2.4)), ((18, 26, 3.4), (40, 18, 3), (46, 38, 3.4), (12, 42, 3), (30, 34, 2.4))][k]
     return svg("egg", 60, 86, G("whole", P("shell", shell), P("shade", "M58 56C58 74 46 84 30 84C24 84 18 82 13 79C34 80 50 66 53 30C56.500 40 58 48 58 56Z"), *(C("spot", *s) for s in spots)),
                G("hatch", P("k", "M4 44C4 18 12 6 30 6C48 6 56 18 56 44L46 58H14Z"), *(E("ember", x, 30, 7, 7.500) + E("k", x + 1, 30, 1.900, 6.500) for x in (20, 40)), P("shell", low), P("shade", "M58 56C58 74 46 84 30 84C24 84 18 82 13 79C34 80 50 66 53 40L55.500 38C57 44 58 50 58 56Z"),
-                 f'<g transform="translate(-2 -20) rotate(-11 30 30)"><g class="cap">{P("shell", cap)}{P("shade", "M42 43L48 35L55.500 38C51 18 42 2 30 2C44 12 48 28 42 43Z")}</g></g>'))
+                 f'<g transform="translate(-2 -20) rotate(-11 30 30)"><g class="cap">{P("shell", cap)}{P("shade", "M42 43L48 35L55.500 38C51 18 42 2 30 2C44 12 48 28 42 43Z")}</g></g>'), fit="xMidYMax meet")
 
 
 
 def choice():
-    straws = "".join(P("twig" if i % 3 else "twig2", f"M{f(-6 + i * 9.5)} {f(20 + (i * 7) % 11)}q{f(18 + (i * 5) % 12)} {f(-14 + (i * 11) % 9)} {f(44)} {f(-2 + (i * 5) % 13)}") for i in range(18))
+    straws = "".join(P("twig" if i % 3 else "twig2", f"M{f(-6 + i * 9.5)} {f(20 + (i * 7) % 11)}q{f(18 + (i * 5) % 12)} {f(-14 + (i * 11) % 9)} {f(44)} {f(-2 + (i * 5) % 13)}") for i in range(16))
     nest = svg("nest", 173, 40, P("nestbed", "M-2 10C30 22 140 22 175 10C170 32 140 40 86 40C32 40 4 32 -2 10Z"), straws, fit="none")
     write("choice", '<div class="lair brood">', '<div data-el="choice" class="eggs">', *(f'<button data-el="item" class="hatchling {n}">{egg(i)}</button>' for i, n in enumerate(("small", "middle", "large"))), nest, "</div>",
           '<div data-el="choice" class="trio">', *(['<button data-el="item" class="scale"></button>'] * 3), "</div>", "</div>")
@@ -176,8 +176,8 @@ def head():
 
 
 def slider():
-    land = svg("land", 541, 60, P("far", "M0 60V26C60 6 120 8 190 24C270 42 330 8 400 6C460 4 510 20 541 30V60Z"), P("earth", "M0 60V48C120 40 300 52 541 44V60Z"), fit="none")
-    write("slider", '<div class="lair field-of">', land, '<div data-el="slider" class="reach">', '<label data-el="label" class="small"></label><output data-el="output" class="big"></output>',
+    land = svg("land", 541, 60, P("far", "M0 60V26C60 6 120 8 190 24C270 42 330 8 400 6C460 4 510 20 541 30V60Z"), P("earth", "M0 60V44H541V60Z"), fit="none")
+    write("slider", '<div class="lair field-of">', land, '<div data-el="slider" class="reach"><i class="way"></i>', '<label data-el="label" class="small"></label><output data-el="output" class="big"></output>',
           head(), '<input data-el="input" class="pull">', "</div></div>")
 
 
@@ -211,11 +211,10 @@ def sheet():
     bones = P("bone", "M22 258C48 200 62 150 71 92L122 18M71 92C92 104 116 112 131 128M71 92C88 122 104 146 114 172M71 92C80 130 90 170 92 214M71 92C68 150 62 210 58 268") + claw(71, 94, 26, 11, 196)
     scene = svg("beast", 262, 480, C("orb", 0, 118, 62), G("wings", mirror(wing, bones)), f'<g transform="translate(0 344) scale(1.12)">{P("h", "M-46 0C-60 60 -70 120 -90 160H90C70 120 60 60 46 0Z")}{scales(-70, 40, 60, 150, 20, lambda x, y: abs(x) < 44 + y * .2)}</g>',
                 f'<g transform="translate(0 326) scale(1.12)">{face()}</g>', fit="xMidYMax slice", x=-131)
-    grip = svg("grip", 262, 44, *(E("h", x, 12, 13, 15) + P("hl", f"M{f(x - 10)} 8q10 -13 20 0q-10 -6 -20 0z") + claw(x - 1, 14, 26, 14, 0) for x in (30, 56, 82, 180, 206, 232)), fit="none")
-    grip = '<i class="grip left">' + (half := svg("hand", 80, 44, *(E("h", x, 14, 14, 16) + P("hl", f"M{f(x - 10)} 9q10 -13 20 0q-10 -6 -20 0z") + claw(x - 1, 16, 26, 14, 0) for x in (15, 40, 65)))) + f'</i><i class="grip right">{half}</i>'
-    fingers = ("M104 40C98 190 66 400 -10 620", "M206 34C204 220 170 440 96 620", "M322 40C322 250 296 450 236 620", "M390 60C392 280 384 480 362 620")
-    top = svg("arm", 390, 600, P("w", "M0 600V52C40 26 74 24 104 40C130 18 170 12 206 34C240 12 292 14 322 40C346 26 372 32 390 50V600Z"),
-              P("web", "M104 40C130 18 170 12 206 34C204 220 170 440 96 620H-10C66 400 98 190 104 40Z"), P("web", "M322 40C346 26 372 32 390 50V600H236C296 450 322 250 322 40Z"), *(P("rib", d) for d in fingers),
+    grip = '<i class="grip left">' + (half := svg("hand", 80, 44, *(claw(x - 1, 20, 25, 15, 0) + E("h", x, 14, 14, 15) + P("hl", f"M{f(x - 11)} 10q11 -15 22 0q-11 -7 -22 0z") for x in (15, 40, 65)))) + f'</i><i class="grip right">{half}</i>'
+    fingers = ("M104 40C98 190 66 400 3 600", "M206 34C204 220 170 440 96 620", "M322 40C322 250 296 450 236 620")
+    top = svg("arm", 390, 600, P("w", "M3 600C9 420 9 220 0 52C40 26 74 24 104 40C130 18 170 12 206 34C240 12 292 14 322 40C346 26 372 32 390 50C381 220 381 420 387 600Z"),
+              P("web", "M104 40C130 18 170 12 206 34C204 220 170 440 96 600H3C66 400 98 190 104 40Z"), P("web", "M322 40C346 26 372 32 390 50C381 220 381 420 387 600H236C296 450 322 250 322 40Z"), *(P("rib", d) for d in fingers),
               P("hem", "M0 52C40 26 74 24 104 40C130 18 170 12 206 34C240 12 292 14 322 40C346 26 372 32 390 50"), fit="none")
     top += '<i class="tips">' + "".join(svg(f"tip t{i}", 24, 40, claw(12, 40, 38, 16, 186)) for i in (1, 2, 3)) + "</i>"
     write("sheet", f'<div class="lair watch">{scene}<button data-el="opener" class="plate bar"><i class="slab"></i>{grip}</button></div>',
@@ -237,13 +236,13 @@ def pager():
     back = svg("hump", 173, 184, P("far", "M0 120V84C30 70 60 86 100 78C130 72 150 60 173 66V120Z"), *(G(f"s{i + 1}", SPINE(x, y + 22, 27, 36, .1)) for i, (x, y) in enumerate(at)), P("h", hump), P("hl", "M-4 104C20 78 54 66 86.500 66C120 66 152 78 177 104V113C152 86 120 74 86.500 74C54 74 20 86 -4 113Z"),
                scales(-6, 92, 178, 184, 17, lambda x, y: y > 84 + abs(x - 86) ** 2 / 230), fit="none")
     bird = svg("bird", 40, 32, P("legs", "M19 25v6M23 25v6"), P("w", "M-6 24L10 13C13 6 21 3 27 6C29 3.500 34 4 35 8L41 10.500L35 12.500C34 22 27 27 19 26C13 26 9 23 7 20Z"), P("wl", "M-6 24L10 13C16 11 22 14 25 21C18 25 11 23 7 20Z"), P("ember", "M27 14C31 14 34 13 35 12.500C34.500 19 31 24 26 25C29 21 29 17 27 14Z"), C("k", 31, 8.500, 1.300))
-    step = lambda s: f'<button data-el="step" class="talon {s}">{svg("hook", 48, 34, P("n", "M46 4C28 0 10 6 2 20C16 14 24 18 30 30C40 30 48 20 46 4Z"), P("nd", "M2 20C16 14 24 18 30 30C40 30 48 20 46 4C42 14 32 18 22 14C14 12 7 15 2 20Z"))}</button>'
+    step = lambda s: f'<button data-el="step" class="talon {s}">{svg("hook", 60, 40, claw(34, 20, 34, 21, 90), E("hl", 45, 20, 14.500, 15), P("hd", "M32 27C38 38 53 38 58 26C52 33 40 34 32 27Z"), P("u", "M36 12q3 -4 8 -3M34 17q5 -5 13 -3"))}</button>'
     write("pager", '<div class="lair ridgeway"><i class="moon"></i>', f'<div data-el="pager" class="count">{back}{bird}{step("back")}<output data-el="output" class="title"></output>{step("on")}</div>', "</div>")
 
 
 # ---- Field: its breast. Two hands hold the stone that one writes on
 def field():
-    hand = lambda s: svg(f"holder {s}", 44, 92, P("h", "M-4 10C10 2 24 6 26 20C34 22 34 40 26 44C34 48 32 66 24 68C22 84 8 90 -4 84Z"), P("hl", "M-4 10C10 2 24 6 26 20C20 12 8 12 -4 18Z"), *(claw(17, y, 29, 15, -90) for y in (22, 45, 68)), P("u", "M0 30q5 7 10 0M8 42q5 7 10 0M0 54q5 7 10 0M6 66q5 7 10 0"))
+    hand = lambda s: svg(f"holder {s}", 44, 92, *(claw(17, y, 29, 15, -90) for y in (22, 45, 68)), P("h", "M-4 10C10 2 24 6 26 20C34 22 34 40 26 44C34 48 32 66 24 68C22 84 8 90 -4 84Z"), P("hl", "M-4 10C10 2 24 6 26 20C20 12 8 12 -4 18Z"), P("u", "M0 30q5 7 10 0M8 42q5 7 10 0M0 54q5 7 10 0M6 66q5 7 10 0"))
     crack = svg("split", 150, 80, P("break", "M34 0L40 13L32 22L38 34M32 22L22 27M118 78L112 66L121 57L114 46M121 57L131 53M96 0L93 8L99 13"), fit="none")
     write("field", '<div class="lair breast"><div data-el="field" class="ask"><label data-el="label" class="small"></label>', f'<input data-el="input" class="stone">{crack}{hand("left")}{hand("right")}', '<p data-el="hint" class="small hint"></p><p data-el="error" class="small wrong"></p></div></div>')
 
@@ -261,7 +260,7 @@ def card():
 
 
 def row():
-    grip = svg("nails", 26, 60, *(claw(0, y, 24, 13, -90) for y in (12, 30, 48)))
+    grip = svg("nails", 44, 76, *(claw(18, y, 25, 14, -90) for y in (17, 38, 59)), P("h", "M-4 4C10 0 24 4 26 14C35 17 35 32 27 37C34 42 33 55 25 59C22 72 8 76 -4 72Z"), P("hl", "M-4 4C10 0 24 4 26 14C19 7 8 7 -4 12Z"), P("u", "M2 24q5 7 10 0M10 36q5 7 10 0M2 48q5 7 10 0"))
     one = f'<li data-el="row" class="shingle"><span data-el="name" class="deed"></span><span data-el="meta" class="small"></span>{grip}</li>'
     write("row", '<div class="lair roof">', f'<ul data-el="list" class="shingles">{one * 3}</ul>', "</div>")
 
