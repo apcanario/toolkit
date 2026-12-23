@@ -292,11 +292,43 @@ class Packages(Repo):
         return {"PATH": f"{folder}{os.pathsep}{os.environ['PATH']}"}
 
     @unittest.skipIf(os.name == "nt", "the fake programs are sh scripts")
+    def test_a_slow_download_of_the_browsers_packages_is_stopped_and_tried_again(self):
+        self.put("requirements.txt", "playwright==1.66.1\n")
+        self.put("package-lock.json", self.LOCK)
+        env = {**self.fake("npm", "npx", "pip", "python3"), "GITHUB_ACTIONS": "true"}
+        folder, calls = self.top / "fake", self.top / "calls"
+        says = {"python3": 'sudo -- sh -c "apt-get update&& apt-get install -y --no-install-recommends libnss3 fonts-unifont libasound2t64"',
+                "npx": "Missing system dependencies (3):\\n  libnss3\\n  fonts-unifont\\n  libasound2t64"}     # 1.63 and later
+        for name, text in says.items():
+            old = (folder / name).read_text()
+            (folder / name).write_text(old.replace("#!/bin/sh\n", f"#!/bin/sh\ncase \"$*\" in *--dry-run*) printf '%b\\n' '{text}'; exit 1 ;; esac\n", 1))
+        fails = self.top / "fails"
+        (folder / "sudo").write_text(f'#!/bin/sh\necho "sudo $*" >> "{calls}"\ncase "$*" in *--download-only*) n=$(cat "{fails}"); '
+                                     f'[ "$n" -gt 0 ] && echo $((n - 1)) > "{fails}" && exit 124 ;; esac\nexit 0\n')
+        (folder / "sudo").chmod(0o755)
+        for bad, tries in ((0, 1), (1, 2), (9, 3)):
+            fails.write_text(str(bad))
+            calls.write_text("")
+            code, out = self.sh("run.sh", "install", env=env)
+            self.assertEqual(code, 0, out)                    # a download that never works leaves the install as it was
+            said = calls.read_text().splitlines()
+            got = [c for c in said if "--download-only" in c]
+            self.assertEqual(len(got), {0: 2, 1: 3, 9: 6}[bad], got)
+            for line in got:
+                self.assertTrue(line.endswith("--download-only libnss3 fonts-unifont libasound2t64"), line)
+            self.assertIn("timeout -k 5 30 ", got[0])
+            if tries > 1:
+                self.assertIn("timeout -k 5 45 ", got[1])
+            self.assertEqual(len([c for c in said if "install --with-deps chromium" in c]), 2, said)
+        (folder / "npx").write_text((folder / "npx").read_text().replace("Missing system", "Something new"))
+        self.assertIn("the package list of playwright is not read", self.sh("run.sh", "install", env=env)[1])
+
+    @unittest.skipIf(os.name == "nt", "the fake programs are sh scripts")
     def test_the_gate_installs_each_named_folder_and_a_browser_for_python_playwright(self):
         self.put(".agent/profile.toml", '[paths]\nnpm = ["kit/"]\n')
         self.put("kit/package-lock.json", self.LOCK)
         self.put("requirements.txt", "markdown==3.11\nplaywright==1.66.1  # the page tests\n")
-        env = self.fake("npm", "npx", "pip", "python3")
+        env = {**self.fake("npm", "npx", "pip", "python3"), "GITHUB_ACTIONS": ""}
         code, out = self.sh("run.sh", "install", env=env)
         self.assertEqual(code, 0, out)
         browser = "playwright install --with-deps chromium"

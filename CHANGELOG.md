@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 — v0.28.1 (Step S17: a slow download does not hold the gate)
+**A file that the guard locks: each repo with the guard is behind after this.**
+- `guard.py`: the Ubuntu packages of the browser are downloaded first, with a time limit (30, 45, 90 s); a download that is stopped goes on from another server. Read in rstr, two runs of every test: one machine of eight got 57 kB a second and took 387 s for 22 MB, the others 1 to 10 s, and the check waits for the slowest machine. Only a download is stopped, never an install, and when no try works the install runs as before.
+- `.github/workflows/ci.yml`: the toolkit's own jobs download the same way (`guard/fetch_browser.py`). One of them was stopped at its limit today: 12 minutes for 140 MB.
+
 ## 2026-12-23 — Step I2: the handpan in all 13 looks, on the switchboard (no version)
 - **One instrument in 13 materials.** Pedro: the UX is the same always, the UI adapts. The layout is a file of the part, `ui/lib/instruments/handpan.css`: the round pan of esc, the low note in the middle and eight fields in a ring. No field moves, grows or shrinks, in no look. A look decides material, colour, line, type, light and how a hit shows. The rule is in part 4 of `docs/plans/2026-12-23-components.md`, and three tests hold it: the same places to 2 %, no box that changes, and how much of the picture a hit changes.
 - `<look>/instruments/handpan.{html,css,js}` in all 13 looks, each from the nearest thing that its app really draws (file and line: first comment of the CSS): academy a tortoise shell of contour lines, portfolio a map with nine peaks, ram discs with a box to tick, rdr a small radar at each place, rlx balls on a table, wado the diagram of a kata, fantasy a carved wreath with flames, scifi discs of glass on a ring, eightbit a house with round windows. esc, grv, rstr and minimal are drawn again: the rings of rstr filled the screen, and the pieces of minimal had no place that one could know.
