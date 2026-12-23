@@ -1,18 +1,21 @@
 :host {
-  --paper: #fbfbfd;
-  --ink: #1d28cc;
-  --thin: #8f95e3;
-  --face: "minimal/Familjen Grotesk", "Helvetica Neue", sans-serif;
+  --paper: #ffffff;
+  --ink: #0a0a0a;
+  --thin: #999999;
+  --hand: #dc1f17;
+  --on-hand: #ffffff;
+  --face: "minimal/Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --weight: 500;
   --edge: 12px;
-  --ring: 3px;
-  --quick: 0.14s;
-  --roll: 0.52s;
-  --land: cubic-bezier(.3, 1.45, .5, 1);
-  --pour: cubic-bezier(.3, .9, .3, 1);
+  --bar: 6px;
+  --quick: 0.09s;
+  --move: 0.26s;
+  --way: cubic-bezier(.2, .8, .2, 1);
 }
 :host([data-mode="dark"]) {
-  --paper: #161d7a;
-  --ink: #f1f2ff;
-  --thin: #7f88dd;
+  --paper: #000000;
+  --ink: #ededea;
+  --thin: #7a7a7a;
+  --hand: #ff5a4a;
+  --on-hand: #0a0a0a;
 }
