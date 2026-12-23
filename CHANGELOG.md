@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-23 — Step S7c: grv reads the app's own token file (no version)
+- `ui/fronts/grv/`: the source is `design/tokens.json` of groovebox at `bdc7257`, where look 6 is the app. The look uses the app's names (`--r`, `--gap`); `--hit` and `--shade` come from the app too. No value that the look uses changed.
+
+## 2026-12-23 — Step S16a: scifi drawn again, minimal with an edge (no version)
+- `ui/concepts/scifi/`: drawn from zero. A console of light in the air: panes stand round the person, instruments lie at more than one distance, one colour of light, and one signal colour for what is locked on or wrong. The rings of a switch come into one line and the key goes in; the pager is an orbit; the sheet is taken apart on its tile and opens from its corners. By day it is ink on frosted glass. No filter and no blur: 60 frames a second at 390 and 1440 px with no graphics card. The face is Encode Sans Semi Expanded (OFL).
+- `ui/concepts/minimal/`: the still picture is as before, with one large thing: the name of the sheet stands as high as its tile. The moves are one family: a block strikes, what it strikes gives way by one unit of 6 px, and all is over in three beats of 80 ms. Type climbs in three steps. The red comes in at the left, pushes the word, and goes out at the right.
+- `docs/plans/s16/`: the script that writes tokens and markup of scifi, the pictures, and a page with only these two looks. `docs/plans/s14/scifi.py` is gone.
+
 ## 2026-12-23 — After step S14c: playground systems (no version)
 - `ui/tests/swap-judge.ts`: a swap over the limit is made again at once, five times. One stall of a shared machine is forgiven; a look that is slow is not, and more than 3 second looks in 91 swaps are red. The limit (200 ms) and the cap (1.5x) are as before.
 - The page no longer says what is missing or new: "new for the gallery" and "light is new" are gone, and a group of the foundations with nothing in it is not shown (eight looks had a heading with nothing under it, or "None named"). `app.toml` keeps `new` for the checks. `captions()` takes the board alone.

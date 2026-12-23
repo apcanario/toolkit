@@ -36,7 +36,7 @@
    "fonts_kB": 13.3
   },
   "grv": {
-   "kB": 55.0,
+   "kB": 55.5,
    "fonts_kB": 36.9
   },
   "portfolio": {
@@ -44,7 +44,7 @@
    "fonts_kB": 123.3
   },
   "minimal": {
-   "kB": 21.9,
+   "kB": 29.6,
    "fonts_kB": 22.6
   },
   "fantasy": {
@@ -52,8 +52,8 @@
    "fonts_kB": 14.6
   },
   "scifi": {
-   "kB": 93.9,
-   "fonts_kB": 61.1
+   "kB": 59.0,
+   "fonts_kB": 46.7
   },
   "eightbit": {
    "kB": 71.2,
