@@ -2,12 +2,13 @@
 import { writeFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { LOOKS, MODES, drawnNew } from './looks';
+import { CAP, LIMIT, NORMAL, fixedWork, judge } from './swap-judge';
 
 // eight looks in two modes: a test that opens each of them takes up to 30 s on a slow machine
 test.describe.configure({ timeout: 90_000 });
 const FILE = new URL('../gallery/out/switchboard.html', import.meta.url).href;
 // each look comes up seven times
-const LIMIT = 200, RUNS = 7 * LOOKS.length;
+const RUNS = 7 * LOOKS.length;
 const theme = (page: Page, name: string) => page.locator(`#themes [value="${name}"]`);
 /** From code, so that the tap does not take the focus: what is tested is the move of the nodes. */
 const swapTo = (page: Page, name: string) => theme(page, name).evaluate((el: HTMLElement) => el.click());
@@ -58,13 +59,27 @@ test(`a swap of the 12 parts at CPU 6x is under ${LIMIT} ms in ${RUNS} of ${RUNS
   if (browserName === 'chromium') await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 6 });
   const cold = (await measure(LOOKS.length)).times;
   await load();
-  const { first, times } = await measure(RUNS);
-  const each = LOOKS.map(look => { const own = times.filter((_, i) => LOOKS[(i + 1) % LOOKS.length] === look).sort((a, b) => a - b); return `${look} ${own[3].toFixed(0)}/${own[6].toFixed(0)}`; }).join(', ');
-  const sorted = [...times].sort((a, b) => a - b), said = `swap, tap to frame: median ${sorted[RUNS >> 1].toFixed(0)} ms, worst ${sorted.at(-1)!.toFixed(0)} ms, ${RUNS} runs, ${info.project.name}; the page's first frames, before the runs: ${first.toFixed(0)} ms; the round in the cold browser: ${cold.map(t => t.toFixed(0)).join(' ')}; to each look, median/worst: ${each}; all, the first is to ram: ${times.map(t => t.toFixed(0)).join(" ")}`;
+  // a proof, by hand only: SWAP_PLANT=<rounds> makes rlx slower by a fixed work, SWAP_RATE=<rate> makes the machine slower
+  const { SWAP_PLANT, SWAP_RATE } = process.env;
+  if (SWAP_RATE && browserName === 'chromium') await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: +SWAP_RATE });
+  if (SWAP_PLANT) await page.evaluate(n => document.querySelector('#themes [value="rlx"]')!.addEventListener('click', () => { let x = 1; for (let i = 0; i < n; i++) x = Math.sin(x + i); (window as any).planted = x; }), +SWAP_PLANT);
+  const before = await fixedWork(page), { first, times } = await measure(RUNS), after = await fixedWork(page);
+  const work = (before + after) / 2, { by, tooSlow, slow } = judge(times, work, browserName === 'chromium' ? NORMAL : null);
+  const each = LOOKS.map(look => { const own = times.filter((_, i) => LOOKS[(i + 1) % LOOKS.length] === look).sort((a, b) => a - b); return `${look} ${own[3].toFixed(0)}/${own[6].toFixed(0)}${by > 1 ? ` (${(own[3] / by).toFixed(0)}/${(own[6] / by).toFixed(0)})` : ''}`; }).join(', ');
+  const sorted = [...times].sort((a, b) => a - b), said = `swap, tap to frame: median ${sorted[RUNS >> 1].toFixed(0)} ms, worst ${sorted.at(-1)!.toFixed(0)} ms, ${RUNS} runs, ${info.project.name}; the runner: fixed work ${before.toFixed(1)} and ${after.toFixed(1)} ms, normal ${NORMAL ?? 'not known'}, so ${by.toFixed(2)}x slower, corrected worst ${(sorted.at(-1)! / by).toFixed(0)} ms (in brackets for each look); the page's first frames, before the runs: ${first.toFixed(0)} ms; the round in the cold browser: ${cold.map(t => t.toFixed(0)).join(' ')}; to each look, median/worst: ${each}; all, the first is to ram: ${times.map(t => t.toFixed(0)).join(" ")}`;
   console.log(said);
   // the next build puts it in ui/gallery/records.json, and the page shows it from there
   if (browserName === 'chromium') writeFileSync(new URL('../gallery/out/swap.json', import.meta.url), JSON.stringify({ date: new Date().toISOString().slice(0, 10), cpu: 6, width: 390, runs: RUNS, looks: LOOKS.length, median: Math.round(sorted[RUNS >> 1]), worst: Math.round(sorted.at(-1)!), limit: LIMIT }));
-  expect(times.filter(t => t >= LIMIT), said).toEqual([]);
+  expect(tooSlow, `runner too slow to judge: ${by.toFixed(2)}x, the most is ${CAP}x. ${said}`).toBe(false);
+  expect(slow, said).toEqual([]);
+});
+
+test('a slow runner is corrected up to the cap, a quick one never, and a slow look stays slow', () => {
+  expect(judge([199, 201], 50, 50)).toEqual({ by: 1, tooSlow: false, slow: [201] });
+  expect(judge([199, 201], 25, 50).slow).toEqual([201]); // no gift to hide behind, and no harder limit
+  expect(judge([250], 65, 50)).toMatchObject({ by: 1.3, tooSlow: false, slow: [] });
+  expect(judge([320], 65, 50).slow.length).toBe(1);
+  expect(judge([100], 76, 50).tooSlow).toBe(true);
 });
 
 test('the copy that is drawn out of sight goes away, and nobody reaches it', async ({ page }) => {
