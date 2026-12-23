@@ -115,6 +115,8 @@ test('axe finds no fault in any look and mode, with the sheet, the toast and an 
       await page.getByRole('textbox', { name: 'Day' }).fill('99');
       await page.locator('[data-toasts]').click();
       await page.locator('[data-opens]').click();
+      // axe reads the colours of a sheet that is all there: a fade begins late in a browser that is busy, so a fixed time is not enough
+      await expect.poll(() => page.locator('dialog').evaluate(e => [getComputedStyle(e).opacity, e.getAnimations({ subtree: true }).length].join()), { message: `${look} ${mode}: the sheet is open and at rest` }).toBe('1,0');
       await page.waitForTimeout(400);
     }
     await page.addScriptTag({ path: createRequire(import.meta.url).resolve('axe-core') });

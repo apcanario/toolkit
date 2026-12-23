@@ -6,6 +6,15 @@
 - `ui/concepts/fantasy/`: one old dragon, too big for the page. An eye is the switch, the neck is the slider, a foot is the tabs, the jaws are the disclosure, a wing is the sheet. `docs/plans/s14/fantasy.py` draws its markup.
 - CI: the front check runs on `ui/concepts/*` too, with no known faults. Pictures: `docs/plans/s14/`.
 
+## 2026-12-22 — Step S7b: grv, the last look (no version)
+- `ui/fronts/grv/`: the groovebox in look 6 of the app, all 12 parts in both modes. Three grounds: the body is empty, a key can be pressed, a window shows something. A key that is held has the hatched frame of "next bar", and its colour runs in from the left; a switch is a key that slides over its track; Play runs the head over the pattern and counts the beats; the slider is a dial with a fader. The dark mode is drawn for the gallery. The front check gives 0 faults.
+- The tokens come from the app's `design/look6/tokens.json`; the face is the app's own file of DM Sans.
+- `ui/tests/board-text.spec.ts`: in each look, mode and width, and in the view of one part, no word leaves its control, is cut, lies on another one, or comes nearer than 6 px to a side; with letters 15 % larger none leaves its control. Five words of rdr, rstr, rlx and ram were too near or could leave their control on a phone: padding, gap or size is repaired (`docs/plans/s7b/five-words-360.jpg`).
+- `ui/tests/swap.spec.ts`: the digit with no look is 0: nine looks use 1 to 9.
+- `ui/gallery/board.js`: a swap is quicker. After the frame that shows the look, one read of a colour made the browser compute all styles again at once (10 to 40 ms at CPU 6x); it is read before the sheets change.
+- `ui/tests/swap-layout.spec.ts`: axe waits until the open sheet is at rest. `ui/tests/board.spec.ts`: 55.0 kB is 55 in `records.json`.
+- `docs/plans/s7b/`: the script that draws the markup, each part beside the app, and the board with all nine looks.
+
 ## 2026-12-22 — Step S8: academy and rlx (no version)
 - `ui/fronts/{academy,rlx}/`: two new looks, all 12 parts in both modes. academy is the course site: figures (a decision tree, a range, a heat matrix, a flow) and objects as reliefs, whose lines go out from the core when a hand comes. rlx is the pixel arcade: the paddle, the bricks, the balls, the tide, the boat; what moves goes in steps. Both take their two modes from the token file of the app and pass the front check with 0 faults.
 - `docs/plans/s8/`: the two scripts that draw the markup, and each part beside the app.

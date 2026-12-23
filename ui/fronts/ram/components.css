@@ -219,6 +219,7 @@ button { font: inherit; color: inherit; border-radius: var(--radius); cursor: po
   .entry .note { font-size: var(--text-read); line-height: 1.2; }
 }
 
+@container (max-width: 160px) { .tab { font-size: 18px; } }
 @media (max-width: 379px) { .chips { gap: var(--space-line); padding: var(--space-snug); } .ptile { height: var(--target); } }
 @media (forced-colors: active) { .name, .huge { color: CanvasText; } }
 @media (prefers-reduced-motion: reduce) { .sheet[open], .toast:popover-open, .box::after, .tick[aria-checked="true"] .box::after, .t { transition: none; } }
