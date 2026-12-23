@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-23 — Step G11: library repairs, after the first real app (no version)
+esc runs on `ui/lib/` and found what it lacks. Each repair has a test that was red before (`ui/tests/lib-apps.spec.ts`, `ui/test_take.py`).
+- `sheet.js`: an empty listener for clicks on the dialog itself. iOS sends no click there when only the document listens, so a tap on the scrim did nothing. The contract says what `showModal()` does to the focus and to the scroll place, and what `closedby` does to the back button of Android. An opener that comes later gets its `aria-haspopup` also when it stands in no part.
+- `slider.js`: the words of `<output for="id">` anywhere in the page go into `aria-valuetext`, also when the app writes them later or draws them again. An output with more than one id in `for` is the word of none.
+- `core.js`: after a change it looks at the parts round it and no longer at each part in the outermost one. A slow drag in a sheet with 12 parts, the CPU six times slower: 780 looks at a row before, 0 now; 2.57 ms of script a step before, 1.94 now (`docs/plans/g11/cost.mjs`, `cost.txt`). One thing is different: a panel of tabs in a sheet that the app itself shows with `hidden` stays as the app wrote it, as it always did outside a sheet.
+- `disclosure.js`: a listener of `partchange` can set `e.detail.until` to a promise. The library takes `open` away when it ends; a tap before that opens it again.
+- `ui/take.py`: an app takes the library files of one commit with a lock (repo, commit, sha256 of each file). `--check` names a file that was edited by hand and needs no clone. For esc's commit it writes the same bytes as esc's own tool.
+- `ui/lib/README.md`: "Move an app to the library".
+
 ## 2026-12-23 — Step S16b: fantasy and eightbit, drawn again (no version)
 - `ui/concepts/fantasy/`: the dragon with a face is gone. The look is a tide lamp, cut from one block of alabaster: by day the sun falls on the carving, by night the moon does, and what is chosen has the flame behind it. All that is carved is one strand, and it counts: one, two or three eyes for low, mid and high; 4 bows for a day, 7 for a week, 12 for a year; 31 crossings round the day of a month. What a hand moves is brass. The carvings are height fields with one light on them (`docs/plans/s16/fantasy_carve.py`), kept as WebP in the CSS. The face is Marcellus (OFL).
 - `ui/concepts/eightbit/`: one narrow house, for a machine with limits. Six colours of its own, four in a tile; one dot of 2 px, letters too; a person, a door and a window fill the same slot, 8 dots by 20, with a stepped arch, and each control has that arch; twelve pictures a second. The porter lights the windows and climbs the stairs, a shutter goes up and one sees who is there, the cat goes down one chimney and comes up in another. A new face, Slot, is as tall and thin as the windows. By night the three walls keep their colour, the paper goes dark and more windows are lit.
