@@ -1,0 +1,18 @@
+:host {
+  --paper: #fbfbfd;
+  --ink: #1d28cc;
+  --thin: #8f95e3;
+  --face: "minimal/Familjen Grotesk", "Helvetica Neue", sans-serif;
+  --weight: 500;
+  --edge: 12px;
+  --ring: 3px;
+  --quick: 0.14s;
+  --roll: 0.52s;
+  --land: cubic-bezier(.3, 1.45, .5, 1);
+  --pour: cubic-bezier(.3, .9, .3, 1);
+}
+:host([data-mode="dark"]) {
+  --paper: #161d7a;
+  --ink: #f1f2ff;
+  --thin: #6a72c4;
+}

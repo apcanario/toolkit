@@ -1,0 +1,6 @@
+name = "minimal"
+line = "One drop of ink on paper: it moves, stretches and splits, and no part ever gets more of it."
+
+[new]
+modes = []
+parts = []
