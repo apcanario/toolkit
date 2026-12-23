@@ -53,7 +53,8 @@ class Block:
             other = (np.minimum(far, np.abs(along[-1] - far)) if loop else far) > apart
             view[:] = np.where((best < w + gap) & other & (best >= w), np.minimum(view, .4), view)
             t = np.clip(best / np.maximum(w, .05), 0, 1)
-            own = lift * (1 + zz) + round_ * w * np.sqrt(1 - t ** 2 * .985) ** .8
+            # a chisel leaves planes: a flat back, and a slope to each side
+            own = lift * (1 + zz) + round_ * w * (np.clip((1 - t) / .52, 0, 1) * .86 + .14 * np.sqrt(1 - t ** 2 * .985))
             if skin:
                 own = own - skin(at, t * side, w)
             on = best < w
@@ -90,7 +91,7 @@ class Block:
         self.H -= deep * np.clip(1 - d / wide, 0, 1)
 
     # ---- the two lights
-    def smooth(self, by=.45):
+    def smooth(self, by=.34):
         return nd.gaussian_filter(self.H, by * SS)
 
     def shade(self, sun=(-.55, -.62, .56), depth=1.0, throw=.85, rough=.18, seed=3):
@@ -118,7 +119,7 @@ class Block:
         """Shadow and shine on a clear ground."""
         r = self.shade(**k)
         r = small(r, scale)
-        down, up = np.clip((1 - r) * 1.02, 0, .93) * strength, np.clip((r - 1) * .95, 0, .85) * strength
+        down, up = np.clip((1 - r) * .98, 0, .84) * strength, np.clip((r - 1) * 1.45, 0, .92) * strength
         a = np.where(r < 1, down, up)
         a[a < .012] = 0
         m = np.clip((nd.gaussian_filter(r, 1.1) - .98) / .05, 0, 1)[..., None]  # ink or shine: a soft change, or the file is heavy

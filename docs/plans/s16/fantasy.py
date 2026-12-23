@@ -67,16 +67,16 @@ CUT = '<svg class="cut" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 
 P = {}
 P["button"] = tile("button", b("slab great", GLOW) + "\n  " + b("slab one", GLOW) + b("slab two", GLOW) + "\n  " + b("oculus", f'<i class="collar"></i>{GLOW}<svg class="sign" viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8.500 5.200 19 12 8.500 18.800z"/><path class="hold" d="M7 6h3.600v12H7zM13.400 6H17v12h-3.600z"/></svg>'))
 P["choice"] = tile("choice", '<div data-el="choice" class="arcade">' + "".join(b(f"niche n{i}", f'{GLOW}<i class="plait"><i class="day c-plait{i}"></i><i class="dark c-plait{i}-dark"></i></i>', "item") for i in (1, 2, 3)) + '</div>\n  <div data-el="choice" class="course">' + b("slab", GLOW, "item") * 3 + "</div>")
-P["switch"] = tile("switch", "\n  ".join(b("keep", '<i class="spill"></i><i class="slot"><i class="hole"></i><i class="shutter c-boss"></i></i>', "switch") for _ in range(3)))
+P["switch"] = tile("switch", "\n  ".join(b("keep", '<i class="spill"><i></i></i><i class="slot"><i class="hole"></i><i class="shutter c-boss"></i></i>', "switch") for _ in range(3)))
 P["slider"] = tile("slider", '<div data-el="slider" class="tide"><label data-el="label" class="small"></label><output data-el="output" class="big"></output><i class="shore"><i class="day c-frieze"></i><i class="lit"><i class="behind"><i class="spot"></i><i class="dark c-frieze-dark"></i></i></i></i>'
     '<i class="rail"></i><i class="grip"><i class="knob c-boss"></i></i><input data-el="input" class="pull"></div>')
 P["tabs"] = tile("tabs", "\n  ".join(f'<div data-el="panel" class="view"><i class="rose vein-after"><i class="dark c-{n}-dark"></i></i><h3 data-el="title" class="title"></h3><p data-el="text" class="say"></p></div>' for n in ("sun", "seven", "twelve"))
     + '\n  <i class="cord c-rope"></i><div data-el="tabs" class="course">' + b("slab", GLOW, "tab") * 3 + "</div>")
 P["sheet"] = tile("sheet", f'<i class="knot">{carved("knot")}</i>\n  ' + b("slab great", GLOW, "opener"),
     '\n<dialog data-el="sheet" class="leaf"><i class="cord c-rope"></i><h2 data-el="heading" class="title"></h2>' + b("slab", GLOW, "close") + '<div data-el="body" class="inner"><p data-el="text" class="say"></p><label data-el="label" class="small"></label><input data-el="field" class="hollow">' + b("slab great", GLOW, "next") + "</div></dialog>")
-P["disclosure"] = tile("disclosure", "\n  ".join('<details data-el="disclosure" class="hatch"><summary data-el="summary" class="lid"><i class="latch"><i class="c-boss"></i><i class="key"></i></i></summary><div data-el="body" class="chamber"></div></details>' for _ in range(2)))
+P["disclosure"] = tile("disclosure", "\n  ".join('<details data-el="disclosure" class="hatch"><summary data-el="summary" class="lid"><i class="latch"><i class="c-boss"></i>' + CUT + '</i></summary><div data-el="body" class="chamber"></div></details>' for _ in range(2)))
 P["pager"] = tile("pager", '<div data-el="pager" class="phases"><i class="moon"><i class="glow"></i><i class="dark c-moon-dark"></i><i class="cover"><i class="day c-moon"></i></i></i><output data-el="output" class="title"></output>' + b("slab before", GLOW + CUT, "step") + b("slab after", GLOW + CUT, "step") + "</div>")
-P["field"] = tile("field", '<div data-el="field" class="mark"><label data-el="label" class="small"></label><input data-el="input" class="number"><i class="frame day c-ring"></i><svg class="crack" viewBox="0 0 200 110" preserveAspectRatio="none" aria-hidden="true"><path d="M36 0l7 19-10 14 15 17-6 12"/><path d="M168 110l-9-21 12-13-14-15 5-14"/><path d="M48 50l12 4M157 61l-12-3"/></svg><p data-el="hint" class="small"></p><p data-el="error" class="small wrong"></p></div>')
+P["field"] = tile("field", '<div data-el="field" class="mark"><label data-el="label" class="small"></label><input data-el="input" class="number"><i class="frame day c-beads"></i><svg class="crack" viewBox="0 0 200 110" preserveAspectRatio="none" aria-hidden="true"><path d="M36 0l7 19-10 14 15 17-6 12"/><path d="M168 110l-9-21 12-13-14-15 5-14"/><path d="M48 50l12 4M157 61l-12-3"/></svg><p data-el="hint" class="small"></p><p data-el="error" class="small wrong"></p></div>')
 P["card"] = tile("card", '<article data-el="card" class="strait"><i class="sea"><i class="day c-sea"></i></i><h3 data-el="title" class="title"></h3><p data-el="text" class="say"></p><p data-el="meta" class="small meta"></p></article>')
 P["row"] = tile("row", '<ul data-el="list" class="hours">' + '<li data-el="row" class="hour"><i class="pit"></i><span data-el="name" class="deed"></span><span data-el="meta" class="small"></span></li>' * 3 + "</ul>")
 P["toast"] = tile("toast", f'<i class="lamp">{carved("lantern")}</i>\n  ' + b("slab great", GLOW, "opener"),
@@ -84,7 +84,7 @@ P["toast"] = tile("toast", f'<i class="lamp">{carved("lantern")}</i>\n  ' + b("s
 
 # name -> (block, scale of the day, scale of the dark or None)
 CARVED = {
-    "knot": (forms.knot, 1.3, 1), "frieze": (forms.frieze, 1.3, 1), "ring": (forms.ring, 1.4, None), "moon": (forms.moon, 1.3, .9), "sea": (forms.sea, 1.25, None),
+    "knot": (forms.knot, 1.3, 1), "frieze": (forms.frieze, 1.3, 1), "beads": (forms.beads, 1.4, None), "moon": (forms.moon, 1.3, .9), "sea": (forms.sea, 1.25, None),
     "sun": (forms.sun, None, 1.2), "seven": (forms.seven, None, 1.2), "twelve": (forms.twelve, None, 1.2), "lantern": (forms.lantern, 1.4, 1), "rope": (forms.rope, 2, None), "boss": (forms.boss, 2, None),
     "plait1": (lambda: forms.braid(1), 1.5, 1.1), "plait2": (lambda: forms.braid(2), 1.5, 1.1), "plait3": (lambda: forms.braid(3), 1.5, 1.1),
 }

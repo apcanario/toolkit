@@ -17,16 +17,15 @@ def curve(points, n=16, closed=True):
     return np.vstack(out + ([] if closed else [p[-1:]]))
 
 
-def skin(pitch=1.25, rim=.27, deep=.30):
-    """The back of the serpent, in strokes of the chisel: a line along each edge, a line in the middle, and from it a rib to each side. Sizes are parts of the width."""
+def skin(pitch=1.75, deep=.44):
+    """The back of the serpent, in few strokes of the chisel: a line in the middle, and from it one long cut to each side. Sizes are parts of the width."""
     def cut(s, t, w):
         r = np.abs(t)
-        fine = np.clip((w - 1.5) / 2, 0, 1)  # too thin to cut
-        edge = np.clip(1 - np.abs(r - (1 - rim)) / .13, 0, 1)
-        u = s / (pitch * np.maximum(w, 1.2)) + r * .95  # the ribs lean back
+        fine = np.clip((w - 1.9) / 1.6, 0, 1)  # too thin to cut
+        u = s / (pitch * np.maximum(w, 1.2)) + r * 1.15  # the cuts lean back
         f = np.abs(u - np.floor(u) - .5) * 2
-        rib = np.clip((f - .52) / .48, 0, 1) * np.clip((1 - rim - .1 - r) / .12, 0, 1) * np.clip((r - .06) / .1, 0, 1)
-        return w * deep * fine * (edge + .8 * rib)
+        rib = np.clip((f - .60) / .40, 0, 1) * np.clip((.80 - r) / .16, 0, 1) * np.clip((r - .10) / .14, 0, 1)
+        return w * deep * fine * rib
     return cut
 
 
@@ -94,18 +93,20 @@ def frieze(w=560, h=96, waves=5, wide=7.4):
     return b
 
 
-def ring(w=230, h=128, wide=4.6):
-    """The serpent as a frame, one turn: a window for a number."""
-    b, n = Block(w, h), 1800
-    k = np.linspace(0, 1, n)
-    th = -TAU * k * .957 - np.pi / 2 + .30
-    e = 2.55  # between an ellipse and a box
-    c, s = np.cos(th), np.sin(th)
+def beads(w=230, h=128, n=31):
+    """A cord of beads round a window, one for each day of a month."""
+    b = Block(w, h)
+    e, k = 3.2, np.linspace(0, 1, 2400, endpoint=False)
+    c, s = np.cos(TAU * k - np.pi / 2), np.sin(TAU * k - np.pi / 2)
     r = (np.abs(c) ** e + np.abs(s) ** e) ** (-1 / e)
-    x, y = w / 2 + (w / 2 - wide * 2.6) * r * c, h / 2 + (h / 2 - wide * 2.6) * r * s
-    wd = wide * (1 - .62 * k ** 2.4)
-    b.strand(np.c_[x, y], wd, np.zeros(n), lift=1.4, round_=.75, gap=1.5, skin=skin(), apart=60)
-    head(b, (x[0], y[0]), np.arctan2(y[0] - y[12], x[0] - x[12]) + .05, wd[0] * 1.0, flip=-1, lift=2.4)
+    x, y = w / 2 + (w / 2 - 8) * r * c, h / 2 + (h / 2 - 8) * r * s
+    along = np.concatenate([[0], np.cumsum(np.hypot(np.diff(x), np.diff(y)))])
+    b.strand(np.c_[np.append(x, x[0]), np.append(y, y[0])], np.full(2401, 1.5), np.full(2401, -1.), lift=.6, round_=.9, apart=30, loop=True)
+    for i in range(n):
+        j = np.searchsorted(along, along[-1] * i / n)
+        big = 6.2 if i == 0 else 4.1
+        a = np.linspace(0, TAU, 28, endpoint=False)
+        b.form([(x[j] + big * np.cos(q), y[j] + big * np.sin(q)) for q in a], high=big * .8, soft=big * .72, base=1, power=.8, moat=1)
     return b
 
 
@@ -127,14 +128,14 @@ def braid(turns, w=46, pitch=30, wide=3.6):
     return b
 
 
-def moon(size=112):
+def moon(size=112, pits=True):
     """The moon as a dome, its seas a little lower, and a line round it."""
     b = Block(size, size)
     yy, xx = np.mgrid[0:size * SS, 0:size * SS] / SS
     r = np.hypot(xx - size / 2, yy - size / 2) / (size / 2 - 3)
     b.H = np.where(r < 1, 3 + size * .085 * np.sqrt(np.clip(1 - r ** 2, 0, 1)), 0).astype(np.float32)
     c = lambda x, y, rx, ry, seed: curve([(size * (x + rx * np.cos(a) * (1 + .22 * np.sin(3 * a + seed))), size * (y + ry * np.sin(a) * (1 + .18 * np.cos(2 * a + seed)))) for a in np.linspace(0, TAU, 9, endpoint=False)], 10)
-    for x, y, q in ((.36, .40, .055), (.58, .30, .03), (.62, .60, .042), (.42, .70, .024), (.27, .58, .02)):
+    for x, y, q in () if not pits else ((.36, .40, .055), (.58, .30, .03), (.62, .60, .042), (.42, .70, .024), (.27, .58, .02)):
         b.form(c(x, y, q, q, 0), high=1.7, soft=2.2, cut=True, power=.8)
     edge = np.clip(1 - np.abs(r - .93) / .02, 0, 1)
     b.H -= (1.3 * edge).astype(np.float32)
@@ -207,7 +208,7 @@ def twelve(size=132):
 def sea(w=300, h=132):
     """The strait: rows of waves, one before the other, and the serpent that goes through them."""
     b = Block(w, h)
-    m = moon(46)
+    m = moon(46, False)
     mx, my = int(w * .80 - 23) * SS, 2 * SS
     b.H[my:my + 46 * SS, mx:mx + 46 * SS] = m.H * .8
     top = lambda i, x: h * .47 + i * 13.5 + 3.4 * np.sin(x / (15.5 + i * 2.2) + i * 1.9) ** 1 - 3.2 * np.abs(np.sin(x / (15.5 + i * 2.2) / 2 + i * .95 + .4)) ** 3
@@ -219,14 +220,17 @@ def sea(w=300, h=132):
         for j in (1, 2, 3):
             b.line(list(zip(x, y + 1.6 + j * 2.6)), .8, 1.1)
     row(0)
-    # the coils, each lower than the one before it
-    t = np.linspace(0, 1, 90)
-    for i, (cx, half, high, wide) in enumerate(((w * .335, 25, 44, 6.6), (w * .545, 20, 31, 5.4), (w * .72, 15, 20, 4.0), (w * .855, 10, 11, 2.7))):
-        a = np.pi * (1 - t)
-        b.strand(np.c_[cx + half * np.cos(a), h * .66 - high * np.sin(a) ** .8], np.full(90, wide), np.full(90, .2), lift=3, round_=.7, gap=1.4, skin=skin(), tag=i * 1e4)
-    neck = curve([(w * .165, h * .70), (w * .168, h * .52), (w * .205, h * .36), (w * .195, h * .20), (w * .150, h * .15)], 20, False)
-    b.strand(neck, np.linspace(7.2, 5.4, len(neck)), np.full(len(neck), .2), lift=3, round_=.7, gap=1.4, skin=skin(), tag=7e4)
-    head(b, neck[-1], np.arctan2(*(neck[-1] - neck[-8])[::-1]) - .05, 5.2, flip=-1, lift=3.4)
+    # a boat that comes home: a hull with a high stem and stern, a mast, one square sail with the wind in it
+    x0, y0 = w * .33, h * .44
+    b.strand(curve([(x0 - 58, y0 - 24), (x0 - 52, y0 - 12), (x0 - 36, y0 + 5), (x0, y0 + 11), (x0 + 36, y0 + 5), (x0 + 52, y0 - 12), (x0 + 58, y0 - 24)], 14, False), 6.4 * np.concatenate([np.linspace(.42, 1, 42), np.linspace(1, .42, 43)]), np.zeros(85), lift=2, round_=.8, gap=1.2)
+    for v in (-2.2, 1.6):
+        b.line(curve([(x0 - 47, y0 - 9 + v), (x0 - 34, y0 + 4 + v), (x0, y0 + 10 + v), (x0 + 34, y0 + 4 + v), (x0 + 47, y0 - 9 + v)], 14, False), .9, 1.8)
+    b.strand(np.linspace((x0, y0 + 4), (x0, y0 - 55), 12), np.linspace(1.9, 1.5, 12), np.zeros(12), lift=1.4, round_=.8, tag=3e4)
+    sail = lambda f: [(x0 - 27 * f, y0 - 48 * f - 4), (x0, y0 - 45 * f - 4), (x0 + 27 * f, y0 - 48 * f - 4), (x0 + 25 * f, y0 - 28), (x0 + 30 * f, y0 - 9), (x0, y0 - 4), (x0 - 30 * f, y0 - 9), (x0 - 25 * f, y0 - 28)]
+    b.form(curve(sail(1), 14), high=6, soft=11, base=2.2, power=.8, moat=1)
+    b.strand(np.linspace((x0 - 31, y0 - 51), (x0 + 31, y0 - 51), 12), np.full(12, 1.8), np.zeros(12), lift=3.6, round_=.8, tag=4e4)
+    for v in (-15, -5, 5, 15):
+        b.line(curve([(x0 + v, y0 - 48), (x0 + v * .92, y0 - 28), (x0 + v * 1.12, y0 - 7)], 12, False), .9, 1.5)
     row(1)
     row(2)
     row(3)

@@ -75,7 +75,7 @@ class Machine(unittest.TestCase):
     def test_one_thing_moves_by_itself_and_only_while_it_plays(self):
         self.assertEqual(re.findall(r"@keyframes (\w+)", self.plain), ["dance"])
         self.assertEqual(self.plain.count("infinite"), 1)
-        self.assertRegex(self.plain, r'\.bell\[aria-pressed="true"\] \+ \.ground-floor \{[^@]*infinite')
+        self.assertRegex(self.plain, r'\.bell\[aria-pressed="true"\] \+ \.hall-of \{[^@]*infinite')
 
 
 if __name__ == "__main__":

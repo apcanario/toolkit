@@ -63,29 +63,29 @@ def b(css, more="", el="button"):
 
 
 def win(kind="dark", more=""):
-    """One window. dark: nobody is seen; lit: a light; in: a light and who is at home; blind: it is down."""
-    home = kind not in ("dark", "lit", "blind")
+    """One window. dark: nobody is seen; lit: a light; in: a light and who is at home; blind: it is down; late: a light at night only."""
+    home = kind not in ("dark", "lit", "blind", "late")
     return f'<i class="win {"lit in" if home else kind}{more}">{s(kind) if home else ""}</i>'
 
 
 def front(n):
     """The front of the house. Who is at home is written once, so each night is the same night."""
-    who = "dark dancer dark lit blind dark cat dark lit dark dark writer dark dark lit dark blind dark lit dark dark runner dark lit dark dark lit dark dark porter dark dark blind dark lit dark dancer dark dark lit dark cat dark dark blind lit dark writer".split()
+    who = "dark dancer late lit blind dark cat dark lit late dark writer dark late lit dark blind dark lit late dark runner dark lit dark late lit dark dark porter late dark blind dark lit dark dancer dark late lit dark cat late dark blind lit dark writer".split()
     return "".join(win(who[i % len(who)]) for i in range(n))
 
 
 BOX = '<i class="box"></i>'
 TENANTS = ("dancer", "writer", "runner")
 P = {}
-P["button"] = tile("button", "rust", b("sign", s("shut", "to") + s("ajar", "open")) + "\n  " + b("plate") + b("plate") + "\n  " + b("plate bell", s("play", "go") + s("pause", "hold")) + f'<i class="ground-floor">{win("dark")}<i class="win stage">{s("dancer", "one")}{s("dancer2", "two")}</i>{win("dark")}<i class="win warm">{s("cat")}</i>{win("dark")}{win("dark")}</i>')
-P["choice"] = tile("choice", "lilac", '<i class="stacks">' + "".join(f'<i class="stack n{i}">{s("smoke")}</i>' for i in (1, 2, 3)) + s("cat") + '</i>\n  <div data-el="choice" class="floor top">' + b("pane", el="item") * 3
+P["button"] = tile("button", "rust", b("sign", s("shut", "to") + s("ajar", "open")) + "\n  " + b("plate") + b("plate") + "\n  " + b("plate bell", s("play", "go") + s("pause", "hold")) + f'<i class="hall-of arch">{s("dancer", "one")}{s("dancer2", "two")}{s("cat")}<i class="bulb"></i></i>')
+P["choice"] = tile("choice", "lilac", '<i class="stacks">' + "".join(f'<i class="stack n{i}"><i class="up">{s("cat")}</i></i>' for i in (1, 2, 3)) + '</i>\n  <div data-el="choice" class="floor top">' + b("pane", el="item") * 3
     + '</div>\n  <div data-el="choice" class="floor">' + "".join(b("pane sky", s(n), "item") for n in ("rain", "wind", "sea")) + "</div>")
 P["switch"] = tile("switch", "verdigris", "\n  ".join(f'<button data-el="switch" class="room"><i class="sash more">{s("cat")}<i class="blind"></i></i><i class="sash">{s(n)}<i class="blind"></i></i></button>' for n in ("dancer", "runner", "writer")))
 P["slider"] = tile("slider", "rust", '<div data-el="slider" class="street"><i class="front"></i><i class="front lights"></i><div class="board"><label data-el="label" class="slim"></label><output data-el="output" class="tall"></output></div>'
-    f'<i class="road"></i><i class="doors">{s("shut") * 6}</i><i class="walker">{s("porter")}<i class="pole">{s("pole", "torch")}</i></i><input data-el="input" class="range"></div>')
+    f'<i class="road"></i><i class="doors">{s("shut") * 6}</i><i class="walker">{s("porter")}{s("porter2", "stride")}<i class="pole">{s("pole", "torch")}</i></i><input data-el="input" class="range"></div>')
 SCENES = [
-    '<i class="scene day">' + "".join(win(n) for n in TENANTS) + "".join(win(k, " far") for k in ("dark", "dark", "blind", "dark", "lit", "dark", "dark")) + "</i>",
-    '<i class="scene week"><i class="line"></i>' + "".join(f'<i class="peg">{s(x)}</i>' for x in ("shirt", "trousers", "coat", "socks", "shirt", "coat", "trousers")) + '<i class="under">' + "".join(win(k) for k in ("dark", "lit", "dark", "cat", "dark")) + "</i></i>",
+    '<i class="scene day">' + "".join(win(n) for n in TENANTS) + "".join(win(k, " far") for k in ("dark", "late", "blind", "dark", "lit", "dark", "late")) + "</i>",
+    '<i class="scene week"><i class="line"></i>' + "".join(f'<i class="peg">{s(x)}</i>' for x in ("shirt", "trousers", "coat", "socks", "shirt", "coat", "trousers")) + '<i class="under">' + "".join(win(k) for k in ("late", "lit", "dark", "cat", "dark")) + "</i></i>",
     f'<i class="scene year">{s("case")}{s("case", "case second")}{s("cat")}{s("cup")}<i class="shelf"></i><i class="under">{"".join(win(k) for k in ("blind", "dark", "dark", "lit", "dark"))}</i></i>']
 P["tabs"] = tile("tabs", "lilac", "\n  ".join(f'<div data-el="panel" class="view">{w}<h3 data-el="title" class="head"></h3><p data-el="text" class="slim say"></p></div>' for w in SCENES)
     + '\n  <div data-el="tabs" class="shops">' + b("shop", el="tab") * 3 + "</div>")
@@ -96,7 +96,7 @@ P["disclosure"] = tile("disclosure", "verdigris", "\n  ".join(f'<details data-el
 P["pager"] = tile("pager", "lilac", '<div data-el="pager" class="well"><output data-el="output" class="tall"></output><i class="stairs">' + "".join(f'<i class="stair" style="--n:{i}"></i>' for i in range(5)) + f'<i class="climber">{s("porter")}</i>{s("cat")}</i>'
     + b("plate before", s("next"), "step") + b("plate after", s("next"), "step") + "</div>")
 P["field"] = tile("field", "rust", f'<div data-el="field" class="number-of"><label data-el="label" class="tag"></label><div class="enamel arch"><input data-el="input" class="number">{s("shut", "to")}</div><div class="notes"><p data-el="hint" class="tag"></p><p data-el="error" class="tag wrong"></p></div></div>')
-P["card"] = tile("card", "verdigris", f'<article data-el="card" class="bath"><i class="tiles"></i>{s("tub")}<i class="over">{win("dark")}{win("dark")}{win("lit")}{win("dark")}{win("dark")}{win("dark")}{win("dark")}</i><h3 data-el="title" class="head"></h3><p data-el="text" class="slim say"></p><p data-el="meta" class="slim meta"></p></article>')
+P["card"] = tile("card", "verdigris", f'<article data-el="card" class="bath"><i class="tiles"></i>{s("tub")}<i class="over">{win("dark")}{win("late")}{win("lit")}{win("dark")}{win("late")}{win("dark")}{win("dark")}</i><h3 data-el="title" class="head"></h3><p data-el="text" class="slim say"></p><p data-el="meta" class="slim meta"></p></article>')
 P["row"] = tile("row", "verdigris", '<ul data-el="list" class="hall">' + "".join(f'<li data-el="row" class="storey"><i class="win">{s(n)}</i><span data-el="name" class="what"></span><span data-el="meta" class="slim when"></span></li>' for n in TENANTS) + "</ul>")
 P["toast"] = tile("toast", "lilac", f'<i class="post">{s("gull")}{BOX * 4}<i class="box due"><i class="letter"></i></i>{BOX * 10}</i>\n  ' + b("plate save", s("envelope"), "opener"),
     f'\n<div data-el="toast"><div data-el="note" class="note lilac arch">{s("fly")}<span data-el="text" class="said"></span>' + b("plate", el="action") + b("plate shut-it", s("cross"), "close") + "</div></div>")

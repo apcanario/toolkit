@@ -88,19 +88,22 @@ def grow(rows, size):
 
 
 def percent(size):
-    """Two small windows and a stair between them."""
+    """Two small windows, and a stair between them with air on both sides."""
     stem, gap, bar, high, cut = size
-    h, w = 3 * bar + 2 * high, 4 * stem + gap - stem // 2
+    h, box, w = 3 * bar + 2 * high, (stem + gap // 2, 2 * bar + 1), 3 * stem + 2 * gap + 1
     dots = [["."] * w for _ in range(h)]
-    box = (stem + gap // 2, bar + high // 2 + stem // 2)
     for ox, oy in ((0, 0), (w - box[0], h - box[1])):
         for y in range(box[1]):
             for x in range(box[0]):
-                dots[oy + y][ox + x] = "#"
+                if (x, y) not in ((0, 0), (box[0] - 1, 0)):
+                    dots[oy + y][ox + x] = "#"
+    steps = (w - stem) // stem + 1  # the stair has steps as wide as a stem
     for y in range(h):
-        x = round((w - stem) * (1 - y / (h - 1)))
-        for k in range(stem):
-            dots[y][x + k] = "#"
+        k = min(steps - 1, y * steps // h)
+        x = (steps - 1 - k) * stem + (w - steps * stem)
+        for d in range(stem):
+            if not (y < box[1] + 1 and x + d <= box[0]) and not (y >= h - box[1] - 1 and x + d >= w - box[0] - 1):
+                dots[y][x + d] = "#"
     return ["".join(r) for r in dots]
 
 

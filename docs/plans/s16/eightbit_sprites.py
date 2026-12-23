@@ -26,6 +26,28 @@ cccccccc
 ..c..c..
 ..cc.cc.
 """
+PORTER2 = """
+..cccc..
+.cccccc.
+.ccccccc
+..c#ss..
+..cssss.
+..csss..
+...ss...
+..cccc..
+.cccccc.
+.ccycccs
+.cccccss
+.ccycc..
+.cccccc.
+.ccyccc.
+.cccccc.
+cccccccc
+cccccccc
+.cc...c.
+cc....c.
+c.....cc
+"""
 POLE = """
 .yy.
 yooy
