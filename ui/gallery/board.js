@@ -203,6 +203,8 @@ document.addEventListener('touchstart', () => {}, { passive: true });
 
 // Each face is ready before the first tap needs it, and so is each look. A browser pays one time for each new kind of paint (letters cut by a
 // gradient, a dashed line, a blur), and the first tap would wait for it: so the page draws a look one time on a copy that nobody sees or reaches.
+// Its light is under half a step of a screen (.001 of 255), and it lies over the page: under it, the browser gives each tile a layer of its own as long as the copy is there, and a
+// gradient is a step of colour another. With .01 and under the page all tiles changed a second after the load.
 const drawn = () => new Promise(done => requestAnimationFrame(() => setTimeout(done))), warmed = new Set([dressed]);
 async function warm(list) {
   list = list.filter(name => !warmed.has(name) && name !== now.theme);
@@ -211,7 +213,7 @@ async function warm(list) {
   const away = document.createElement('div'), root = away.attachShadow({ mode: 'closed' });
   away.inert = true;
   away.ariaHidden = 'true';
-  away.style.cssText = `position:fixed;inset:0 auto auto 0;z-index:-1;width:${host.clientWidth}px;height:100%;overflow:hidden;opacity:.01;pointer-events:none`;
+  away.style.cssText = `position:fixed;inset:0 auto auto 0;z-index:9;width:${host.clientWidth}px;height:100%;overflow:hidden;opacity:.001;pointer-events:none`;
   root.append(grid.querySelector('[data-grid]').cloneNode(true));
   const copies = cellsOf(root);
   document.body.append(away);
