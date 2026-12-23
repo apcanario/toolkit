@@ -1,0 +1,29 @@
+/* academy, the handpan: the back of a tortoise, of which Hermes made the first lyre. Nine plates, drawn as the site draws an object: contour lines round a core. A hit fills the plate with its tone,
+   and the lines go out from the core one after the other while the note rings; the core stays, as in the site. A note of the app moves the lines, and fills nothing.
+   From github.com/apcanario/learning at f81a4d8. The relief: kit/viz.py:3601 (relief) and :3530 (rel_lines). The way the lines go: design/theme.css, --topo-grow. The tones: ../design/tokens.css. */
+.lab { height: 100%; padding: 0; display: grid; --rest: var(--gold); }
+.lab > .h { position: absolute; left: 12px; top: 9px; font-size: clamp(18px, 7cqmin, 28px); }
+.carapace { position: relative; place-self: center; --wide: min(100cqw - 26px, (100cqh - 26px) * .872); width: var(--wide); aspect-ratio: 300 / 344; }
+.shell { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.shell path { vector-effect: non-scaling-stroke; stroke: var(--rest); stroke-width: 1.1; stroke-opacity: var(--topo-r); transform-origin: var(--o); }
+.limbs path { stroke-opacity: var(--topo-rh); } .shell .rim { stroke-width: 1.4; fill: color-mix(in srgb, var(--rest) 7%, var(--card)); }
+.shell .floor { stroke: none; fill: var(--card); }
+/* the fields lie on the drawing, and each has the form of its plate. */
+.scute { position: absolute; padding: 0; border: 0; background: none; color: var(--fg); }
+.mark { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; padding: 1px 3px; font: 700 clamp(13px, 5cqmin, 19px)/1.1 var(--mono); letter-spacing: -.04em; white-space: nowrap; } .low { font-weight: 400; font-size: .72em; opacity: .85; }
+.scute[data-hit="hand"] .mark { color: var(--on-accent); }
+.plate[data-on] .floor { fill: var(--field); } .plate[data-held] path { stroke-width: 2.2; }
+.scute:focus-visible { outline: 0; } .scute:focus-visible .mark { outline: 2px solid var(--fg); outline-offset: 3px; background: var(--card); color: var(--fg); }
+.scute:disabled { cursor: default; } .scute:disabled .mark { color: var(--off); outline: 1px dashed var(--dim); }
+@media (hover: hover) { .scute:hover:not(:disabled) .mark { text-decoration: underline; text-underline-offset: 3px; } }
+/* the plates, written by docs/plans/i2/forms.py */
+.scute:nth-of-type(1) { left: 33.3%; top: 37.7%; width: 33.5%; height: 26.9%; --x: 50%; --y: 50%; clip-path: polygon(19.2% 0%, 80.8% 0%, 100% 50%, 80.8% 100%, 19.2% 100%, 0% 50%); }
+.scute:nth-of-type(2) { left: 35.2%; top: 65.6%; width: 29.6%; height: 25.2%; --x: 50%; --y: 49.6%; clip-path: polygon(0% 48.9%, 15.2% 0%, 84.8% 0%, 100% 48.9%, 80.4% 100%, 19.6% 100%); }
+.scute:nth-of-type(3) { left: 9.3%; top: 65.6%; width: 30.9%; height: 25.2%; --x: 58%; --y: 47.4%; clip-path: polygon(18.7% 46.7%, 0% 6.7%, 95.8% 0%, 81.2% 48.9%, 100% 100%, 52.1% 82.2%); }
+.scute:nth-of-type(4) { left: 59.8%; top: 65.6%; width: 30.9%; height: 25.2%; --x: 42%; --y: 47.4%; clip-path: polygon(4.2% 0%, 100% 6.7%, 81.2% 46.7%, 47.9% 82.2%, 0% 100%, 18.8% 48.9%); }
+.scute:nth-of-type(5) { left: 6.6%; top: 36%; width: 32.2%; height: 30.3%; --x: 49.3%; --y: 50%; clip-path: polygon(8% 0%, 100% 5.6%, 80% 50%, 100% 94.4%, 8% 100%, 0% 50%); }
+.scute:nth-of-type(6) { left: 61.3%; top: 36%; width: 32.2%; height: 30.3%; --x: 50.7%; --y: 50%; clip-path: polygon(0% 5.6%, 92% 0%, 100% 50%, 92% 100%, 0% 94.4%, 20% 50%); }
+.scute:nth-of-type(7) { left: 9.3%; top: 12.7%; width: 30.2%; height: 24.1%; --x: 58.5%; --y: 51.2%; clip-path: polygon(17% 48.8%, 51.1% 14%, 100% 0%, 85.1% 51.2%, 97.9% 100%, 0% 93%); }
+.scute:nth-of-type(8) { left: 60.5%; top: 12.7%; width: 30.2%; height: 24.1%; --x: 41.5%; --y: 51.2%; clip-path: polygon(0% 0%, 48.9% 14%, 83% 48.8%, 100% 93%, 2.1% 100%, 14.9% 51.2%); }
+.scute:nth-of-type(9) { left: 35.8%; top: 12.7%; width: 28.3%; height: 24.1%; --x: 50%; --y: 50.4%; clip-path: polygon(15.9% 0%, 84.1% 0%, 100% 51.2%, 86.4% 100%, 13.6% 100%, 0% 51.2%); }
+/* end of the plates */

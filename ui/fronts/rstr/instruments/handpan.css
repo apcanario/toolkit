@@ -10,16 +10,18 @@
 }
 :host([data-mode="dark"]) .print { --sheet: var(--klein); --type: var(--klein-ink); --disk: var(--klein-ink); --second: var(--klein-acid); --cross: var(--klein); --middle: var(--klein-acid); --on-middle: var(--klein); --on-disk: var(--klein); }
 .ink { position: absolute; inset: 0; width: 100%; height: 100%; }
-.headline { position: absolute; left: 6cqw; top: 7cqw; font: 800 15.5cqw/.86 var(--swiss); letter-spacing: -.045em; word-spacing: .08em; pointer-events: none; }
+.headline { position: absolute; left: 6cqw; top: 6.5cqw; font: 800 13.5cqw/.86 var(--swiss); letter-spacing: -.045em; word-spacing: .08em; pointer-events: none; }
 /* the plate of the fields is a square at the foot of the sheet */
 /* the marks of the printer at the corners, and the rule between the words and the graphic, as on the posters of the app */
 .print::before { content: ""; position: absolute; inset: 3cqw; --m: linear-gradient(var(--type), var(--type)) no-repeat; background: var(--m) 0 0 / 4cqw 1px, var(--m) 0 0 / 1px 4cqw, var(--m) 100% 0 / 4cqw 1px, var(--m) 100% 0 / 1px 4cqw, var(--m) 0 100% / 4cqw 1px, var(--m) 0 100% / 1px 4cqw, var(--m) 100% 100% / 4cqw 1px, var(--m) 100% 100% / 1px 4cqw; pointer-events: none; }
 .edge { position: absolute; left: 6cqw; right: 6cqw; bottom: 100cqw; height: 1.5px; background: var(--type); }
 .forme { position: absolute; left: 0; right: 0; bottom: 0; aspect-ratio: 1; }
-.disk { --size: calc(24cqw - 1.35cqw * (var(--rank) - 1)); position: absolute; width: var(--size); aspect-ratio: 1; left: calc(50% + 35.5% * sin(var(--turn) * 1turn)); top: calc(50% + 35.5% * cos(var(--turn) * 1turn)); transform: translate(-50%, -50%); border-radius: 50%; color: var(--on-disk); }
+.disk { --size: max(48px, 24cqw - 1.35cqw * (var(--rank) - 1)); position: absolute; width: var(--size); aspect-ratio: 1; left: calc(50% + 35.5% * sin(var(--turn) * 1turn)); top: calc(50% + 35.5% * cos(var(--turn) * 1turn)); transform: translate(-50%, -50%); border-radius: 50%; color: var(--on-disk); }
 /* the place to hit is a little larger than the disc */
 .disk::after { content: ""; position: absolute; inset: -9%; border-radius: 50%; }
 .mid { --size: 30cqw; left: 50%; top: 50%; color: var(--sheet); }
+/* a tile that is nearly a square gets the square format of the app: the graphic has the whole sheet, and the words stand in its corners */
+@container (min-aspect-ratio: 5/6) { .print { --wide: min(100cqw - 20px, 100cqh - 20px); height: var(--wide); } .print > .headline { left: 4.5cqw; top: 5cqw; font-size: 8cqw; } .print .disk:not(.mid) { left: calc(50% + 33% * sin(var(--turn) * 1turn)); top: calc(53% + 33% * cos(var(--turn) * 1turn)); } .print .mid { top: 53%; } .print > .edge { display: none; } }
 .set { font: 400 max(11px, 3.6cqw)/1 var(--caption); }
 .disk:focus-visible { outline: 2.5px solid var(--type); outline-offset: 3px; }
 .disk:disabled { opacity: .5; cursor: default; }

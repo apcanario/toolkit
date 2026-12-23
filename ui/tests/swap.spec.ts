@@ -77,6 +77,32 @@ test(`a swap of the 12 parts at CPU 6x is under ${LIMIT} ms in ${RUNS} of ${RUNS
   expect(tooMany, `${again.length} swaps needed a second look, the most is ${MOST}. ${said}`).toBe(false);
 });
 
+test(`with the instrument in view a change of look at CPU 6x stays under ${LIMIT} ms too`, async ({ page, browserName }) => {
+  test.setTimeout(120_000);
+  await page.goto(`${FILE}?theme=esc&mode=dark`);
+  await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
+  await page.locator('#instruments').evaluate(e => e.scrollIntoView());
+  await expect(page.locator('#played [data-part="handpan"]')).toHaveClass(/pan/);
+  await page.waitForTimeout(1500); // the looks are drawn one time out of sight
+  if (browserName === 'chromium') await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 6 });
+  const before = await fixedWork(page), times = await page.evaluate(async names => {
+    // the canvas of a look is drawn in the frame after the tap: two frames
+    const frame = () => new Promise<void>(done => requestAnimationFrame(() => { const c = new MessageChannel(); c.port1.onmessage = () => done(); c.port2.postMessage(0); })), out: Record<string, number[]> = {};
+    for (let round = 0; round < 4; round++) for (const name of [...names.slice(1), names[0]]) {
+      const from = performance.now();
+      document.querySelector<HTMLElement>(`#themes [value="${name}"]`)!.click();
+      await frame();
+      if (round) (out[name] ??= []).push(performance.now() - from); // the first round warms the page
+      await new Promise(done => setTimeout(done, 60));
+    }
+    return out;
+  }, LOOKS);
+  const by = browserName === 'chromium' ? Math.max(1, (before + await fixedWork(page)) / 2 / NORMAL) : 1, middle = LOOKS.map(look => [look, Math.round([...times[look]].sort((a, b) => a - b)[1] / by)] as const);
+  console.log(`swap with the instrument in view, the middle of three, ${by.toFixed(2)}x corrected: ${middle.map(([look, t]) => `${look} ${t}`).join(', ')}`);
+  expect(by, 'runner too slow to judge').toBeLessThanOrEqual(CAP);
+  expect(middle.filter(([, t]) => t >= LIMIT)).toEqual([]);
+});
+
 test('the judge: a slow runner is corrected up to the cap, a stall is forgiven, a slow look and many stalls are not', () => {
   const five = (t: number) => [t, t, t, t, t];
   expect(judge([199, 201], 50, { 1: five(150) }, 50)).toEqual({ by: 1, tooSlow: false, again: [1], slow: [], tooMany: false });
@@ -175,7 +201,7 @@ for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
       await expect(page.locator('[data-part="pager"] output')).toHaveText('3 of 5');
       await expect(page.getByRole('textbox', { name: 'Day' })).toHaveValue('99');
       await expect(page.getByRole('textbox', { name: 'Day' })).toHaveAttribute('aria-invalid', 'true');
-      await expect(page.locator('[data-el="note"]')).toBeVisible();
+      await expect(page.locator('#grid [data-el="note"]')).toBeVisible();
       await expect(page.locator('#saved')).toContainText('Saved to Friday');
     }
     expect(await page.locator('#grid').evaluate(host => { const is = new Set(host.shadowRoot!.querySelectorAll('[data-el]')), was = (window as any).was; return was.length === is.size && was.every((e: Element) => is.has(e)); })).toBe(true);
@@ -277,7 +303,7 @@ test('the tile of the toast answers when its note opens, in each look', async ({
     const paint = () => page.locator('[data-cell="toast"]').evaluate(cell => [...cell.querySelectorAll('*:not([data-el="toast"], [data-el="toast"] *, [data-el="opener"])')].map(el => ['', '::before', '::after'].map(p => { const s = getComputedStyle(el, p || null); return [s.fill, s.stroke, s.backgroundColor, s.borderColor, s.opacity, s.transform, s.translate, s.rotate, s.scale, s.left].join(); }).join()).join());
     const rest = await paint();
     await page.locator('[data-toasts]').evaluate((el: HTMLElement) => el.click());
-    await expect(page.locator('[data-el="note"]')).toBeVisible();
+    await expect(page.locator('#grid [data-el="note"]')).toBeVisible();
     await expect.poll(paint, { message: look }).not.toBe(rest);
   }
 });

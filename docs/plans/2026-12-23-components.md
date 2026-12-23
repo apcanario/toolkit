@@ -155,7 +155,7 @@ A component has one of three depths, and the files are the same in each: a contr
 
 **The option that lost**: a canvas that owns the places and does its own hit test, with hidden buttons beside it for a screen reader. It is the way of rdr and of most canvas instruments, and it draws any form. But it has two maps of one instrument, and they drift; the focus has no place to show; and each look would do the hit test again.
 
-Files are in a folder of their own because the switchboard takes what is in `ui/lib/*.js` and `<look>/markup/`: an instrument is not in it yet.
+Files are in a folder of their own: the switchboard takes the twelve parts from `ui/lib/*.js` and `<look>/markup/`, and the instruments from `instruments/`.
 
 ## 5. The four looks of the handpan
 
@@ -164,10 +164,26 @@ Files are in a folder of their own because the switchboard takes what is in `ui/
 | esc | `style.css:43-69`, `front/parts.css:55-67`, `engine/main.js:138,151` | the glass shell of the app | the field is lit, a ring of light leaves it |
 | grv | dial `src/ui/components.tsx:216`; pads `src/ui/tabs/DeskPads.tsx:70`, `src/style.css:2002`; window `src/ui/lanes.tsx:50` | eight pads round a dial, under a window | the pad fills and its colour runs out; the dial points; the window writes the note |
 | rstr | rings `src/engine/graphics/rings.ts`; discs `graphics/disc.ts`; third colour `graphics/overprint.ts`; stage `src/app/App.tsx:1123` | a poster of flat discs, large for low notes, on a canvas | rings in a second ink, from the place of the hand |
-| minimal | its own button and slider, `ui/concepts/minimal/components.css` | blocks on the grid, the low note in the middle | the block is struck down and climbs back in steps; the hand is the one colour |
+| minimal | its own button and slider, `ui/concepts/minimal/components.css` | one slab in nine pieces, the low note the largest (step I2; before: blocks on the grid) | the piece is knocked in and comes back in steps; the hand is the one colour |
 
 The page: `docs/plans/i1/handpan.html` (`build.py` writes it). Pictures beside the models: `docs/plans/i1/*-beside-*.jpg`.
 
-## 6. In the switchboard, later
+### The other nine (step I2)
 
-`board_build.py` reads `instruments/` of each look; `dress()` learns that the place of a field is for each field; the script of a look comes with its files and is put on with `wear()` after a swap; the tile is a square of two tracks. A look with no handpan: the tile stays away in that look, or nine more are drawn first.
+| Look | Model | Form | A hit |
+|---|---|---|---|
+| academy | the relief of an object, learning `kit/viz.py:3601`, `:3530` (f81a4d8) | the back of a tortoise: nine plates of contour lines | the plate fills, and its lines go out from the core |
+| portfolio | the land of the home, portfolio `tools/topo.py:640`, `:280`, `:600` (e51b659) | a map of nine peaks on one land | the peak floods with orange, comes up, and a wave goes through all lines |
+| ram | the day and its rows, ram `www/js/app.js:200`, `www/css/app.css:482`, `:508` (2e309fa) | nine things to do in their hues | the row turns its ink around, a line goes through it, the box gets its tick |
+| rdr | the radar, rdr `screen.js:91`, rings `:155`, tails `:163`, strip `:173` (95e9adf) | nine dots on a spiral, a ring for each | the dot runs one time round its ring, and the ring breathes |
+| rlx | its own balls and table, `ui/fronts/rlx/markup/pager.html` | a rack of nine balls | the ball is knocked out of the rack and pushes the others |
+| wado | the diagram of a kata and the feet of a stance, wado-ryu `index.html:2094`, `:2080` (b305f05) | nine places on the line of a kata | a foot comes down, and the line of the step is drawn |
+| fantasy | its own strand and flame, `ui/concepts/fantasy/components.css` | a wreath with eight eyes and a knot | a flame stands up behind the eye |
+| scifi | its own ring and panes, `ui/concepts/scifi/components.css` | a dish of light that lies | a pane stands up, and the lock closes on it |
+| eightbit | its own windows and people, `ui/concepts/eightbit/components.css` | eight windows and a door | the blind goes up, and who lives there sings |
+
+minimal is one black slab in nine pieces now: the size is the pitch. rstr has the small data line of its posters. The page: `docs/plans/i2/handpans.html`.
+
+## 6. In the switchboard (step I2)
+
+A group of its own after the standard parts, `"instruments"` in `ui/gallery/board.json`: the next instrument needs its name there, its file in `KINDS` of `board_instruments.js` and nothing else. `spread()` of `board.js` repeats the place of a field for each field; the script of a look comes with its files and is put on with `wear()` after a swap; the tile is a square of two tracks on a phone. The sound is of the page (`board_sound.js`): one switch, off at the start. How it works: `ui/lib/README.md`.

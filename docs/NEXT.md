@@ -10,10 +10,14 @@
 
 Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. rdr and rstr are drawn the same way (step S6). portfolio and wado too (steps S7 and S8b), academy and rlx (step S8), grv (step S7b): all nine. The page is built (step S9). Next row of the plan: S10 (the portfolio takes S9). The four playground systems are on the page too (step S14c).
 
+## Open from I2 (the handpan in all 13 looks, on the switchboard)
+- Pedro plays `docs/plans/i2/handpans.html` on a phone: does each belong to its app, and which one is the weakest.
+- The next instrument (touch pad, harmony pad): its name in `"instruments"` of `ui/gallery/board.json` and its file in `KINDS` of `ui/gallery/board_instruments.js`. `#played` of `page.css` keeps the height of one row: a phone with two needs two.
+- The portfolio (its pinned copy of the board): `instruments(board)` after the grid, `instruments.js` of each look comes from `write_files()`. Without it nothing changes there.
+- `docs/plans/i2/forms.py` writes the markup of academy, wado, rlx and eightbit and the carving of fantasy: change them there.
+- Not seen: a real phone, a screen reader, a pen; the sound was counted, not heard.
+
 ## Open from I1 (the first instrument)
-- Pedro plays `docs/plans/i1/handpan.html` on a phone and says if the other nine looks get a handpan, or if batch 1 comes first (`docs/plans/2026-12-23-components.md`, 2).
-- `ui/take.py` does not take a file of `ui/lib/instruments/`: it needs the folder, and `../core.js` in the copy.
-- The switchboard: part 6 of the plan. `joined()` of `board_build.py` reads `./` imports only.
 - Not seen: a real phone, a screen reader, a pen.
 
 ## Open from G11 (library repairs, after esc)

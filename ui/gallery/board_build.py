@@ -47,6 +47,7 @@ class Look:
     markup: dict    # part -> the look's markup
     dots: dict      # mode -> three colours
     invented: bool = False  # from ui/concepts/
+    played: dict = field(default_factory=dict)  # instrument -> { html, css, js }: what the look draws of it
 
     @property
     def own(self) -> str:
@@ -68,6 +69,8 @@ class Board:
     lib: str
     frame: str
     records: dict = field(default_factory=dict)
+    played: dict = field(default_factory=dict)  # instrument -> the markup of the library
+    played_css: str = ""
 
 
 # ---- reading ---------------------------------------------------------------------------------------------------------------------------
@@ -112,11 +115,18 @@ def three(css: str, roles: dict) -> dict:
     return {mode: [colour(blocks.get(mode, "") + blocks[""], roles[r]) for r in ("ground", "text", "accent")] for mode in MODES}
 
 
-def read_look(front: Path, parts: list, check: bool = True) -> Look:
+def read_played(front: Path, names: list) -> dict:
+    """The instruments that a look draws. One that it does not draw stays away in that look."""
+    own, line = front / "instruments", lambda path: re.sub(r"\s*\n\s*", "", path.read_text("utf-8"))
+    return {n: {"html": line(own / f"{n}.html"), "css": small((own / f"{n}.css").read_text("utf-8")), "js": (own / f"{n}.js").read_text("utf-8") if (own / f"{n}.js").exists() else ""}
+            for n in names if (own / f"{n}.css").exists()}
+
+
+def read_look(front: Path, parts: list, check: bool = True, played: list = ()) -> Look:
     tokens, app = tokens_css(front, check), tomllib.loads((front / "app.toml").read_text("utf-8"))
     faces, css = for_document((front / "components.css").read_text("utf-8"))
     markup = {p: re.sub(r"\s*\n\s*", "", (front / "markup" / f"{p}.html").read_text("utf-8")) for p in parts}
-    return Look(front.name, app["name"], front, app, small(tokens + css), small(faces), markup, three(tokens, json.loads((front / "roles.json").read_text("utf-8"))), front.parent.name == "concepts")
+    return Look(front.name, app["name"], front, app, small(tokens + css), small(faces), markup, three(tokens, json.loads((front / "roles.json").read_text("utf-8"))), front.parent.name == "concepts", read_played(front, played))
 
 
 def read(ui: Path = UI, check: bool = True) -> Board:
@@ -128,7 +138,7 @@ def read(ui: Path = UI, check: bool = True) -> Board:
         if twice := set(folders) & set(looks):
             raise SystemExit(f"a look has one folder: {', '.join(sorted(twice))} is in ui/fronts/ and in ui/concepts/")
         for n in [n for n in places if n in folders] + sorted(set(folders) - set(places)):
-            looks[n] = read_look(folders[n], order["parts"], check)
+            looks[n] = read_look(folders[n], order["parts"], check, order.get("instruments", []))
     registered = re.findall(r"@property (--[\w-]+)", "".join(k.faces for k in looks.values()))
     if twice := {n for n in registered if registered.count(n) > 1}:
         raise SystemExit(f"@property is for the whole page: two front ends register {', '.join(sorted(twice))}")
@@ -139,6 +149,10 @@ def read(ui: Path = UI, check: bool = True) -> Board:
         frame += f':where([data-part="slider"]){{--at:{(at - low) / (high - low):g}}}'
     board = Board(ui, looks, bare, small((ui / "lib" / "lib.css").read_text("utf-8")), frame)
     board.records = records(board)
+    if names := order.get("instruments"):
+        lib = ui / "lib" / "instruments"
+        board.played = {n: re.sub(r"\s*\n\s*", "", (lib / f"{n}.html").read_text("utf-8")) for n in names}
+        board.played_css = small((lib / "instruments.css").read_text("utf-8"))
     return board
 
 
@@ -174,6 +188,26 @@ def grid(board: Board, look: Look, styles: str, tag: str = "main") -> str:
     return f'<{tag} id="grid" data-mode="{look.mode}"><template shadowrootmode="open">{styles}<div data-grid>{cells}</div></template>{captions(board)}</{tag}>'
 
 
+def instruments(board: Board) -> str:
+    """The group of the instruments, after the standard parts. board_instruments.js puts them in: with no script they do not play, and the group is not there.
+    The sound is off until a person turns it on: one switch for the page."""
+    if not board.played:
+        return ""
+    return ('<section id="instruments" aria-labelledby="instruments-name"><header><h2 id="instruments-name">Instruments</h2><button id="sound" type="button" aria-pressed="false">Sound</button></header>'
+            f'<div id="played">{"".join(f"""<h3 class="played-cap" slot="{n}">{n.replace("-", " ").capitalize()}</h3>""" for n in board.played)}</div></section>')
+
+
+def drawings(look: Look) -> str:
+    """The scripts of a look, one for each instrument, as one classic script. board_instruments.js finds them at globalThis.switchboardLooks[look][instrument]."""
+    own = ", ".join(f"{json.dumps(n)}: (() => {{\n{re.sub(r'^export ', '', p['js'], flags=re.M)}return look;\n}})()" for n, p in look.played.items() if p["js"])
+    return f"(globalThis.switchboardLooks ??= {{}})[{json.dumps(look.name)}] = {{ {own} }};"
+
+
+def drawn_as(look: Look) -> dict:
+    """The markup and the CSS of the instruments of a look, for its data."""
+    return {n: {"html": p["html"], "css": p["css"]} for n, p in look.played.items()}
+
+
 def switches(board: Board, current: str = "", href=None) -> str:
     """The insides of #bar: one choice in two named groups. href(name): the page of a look; each switch is then a link, and board.js makes it a button."""
     def one(i, k):
@@ -204,8 +238,8 @@ def dots(board: Board, dark: str = ':root[data-mode="dark"]') -> str:
 def data(board: Board, inline: bool = False, under: dict | None = None) -> str:
     """The JSON for <script type="application/json" id="fronts">. inline: with the looks in it; the CSS of the first one is in the page already."""
     first = next(iter(board.looks))
-    looks = {n: {"name": k.word, "new": k.app["new"], **({"invented": True} if k.invented else {}), **({"markup": k.markup, "under": (under or {}).get(n, ""), **({} if n == first else {"css": k.css})} if inline else {})} for n, k in board.looks.items()}
-    return json.dumps({"lib": board.lib, "frame": board.frame, "fronts": looks}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    looks = {n: {"name": k.word, "new": k.app["new"], **({"invented": True} if k.invented else {}), **({"markup": k.markup, "under": (under or {}).get(n, ""), **({"instruments": drawn_as(k)} if k.played else {}), **({} if n == first else {"css": k.css})} if inline else {})} for n, k in board.looks.items()}
+    return json.dumps({"lib": board.lib, "frame": board.frame, **({"played": {"css": board.played_css, "bare": board.played}} if board.played else {}), "fronts": looks}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
 def joined(paths: list) -> str:
@@ -213,19 +247,22 @@ def joined(paths: list) -> str:
     out = []
     for path in paths:
         code = path.read_text("utf-8")
-        code = re.sub(r"^import '\./[\w-]+\.js';\n", "", code, flags=re.M)
-        code = re.sub(r"^import (\{[^}]*\}) from '\./([\w-]+)\.js';", r"const \1 = $\2;", code, flags=re.M)
+        code = re.sub(r"^import '[./]+(?:[\w-]+/)*[\w-]+\.js';\n", "", code, flags=re.M)
+        code = re.sub(r"^import (\{[^}]*\}) from '[./]+(?:[\w-]+/)*([\w-]+)\.js';", lambda m: f"const {m[1]} = ${m[2].replace('-', '_')};", code, flags=re.M)
+        code = re.sub(r"^import \* as (\w+) from '[./]+(?:[\w-]+/)*([\w-]+)\.js';", lambda m: f"const {m[1]} = ${m[2].replace('-', '_')};", code, flags=re.M)
         names = re.findall(r"^export (?:const|let|function|async function) (\w+)", code, flags=re.M)
         code = re.sub(r"^export ", "", code, flags=re.M)
         if re.search(r"^\s*(?:import|export)\b", code, flags=re.M):
             raise SystemExit(f"{path.name}: an import or export that this build does not read")
-        out.append(f"const ${path.stem} = (() => {{\n{code}return {{ {', '.join(names)} }};\n}})();")
+        out.append(f"const ${path.stem.replace('-', '_')} = (() => {{\n{code}return {{ {', '.join(names)} }};\n}})();")
     return "\n".join(out)
 
 
-def script(board: Board, own: tuple = ("board.js", "board_compare.js")) -> str:
+def script(board: Board, own: tuple = ("board.js", "board_sound.js", "board_instruments.js", "board_compare.js")) -> str:
     """The library and the board."""
     lib = [board.ui / "lib" / "core.js", *(f for p in board.bare if (f := board.ui / "lib" / f"{p}.js").exists())]
+    if "board_instruments.js" in own:
+        lib += [board.ui / "lib" / "instruments" / f"{n}.js" for n in board.played]
     return "'use strict';\n{\n" + joined([*lib, *(board.ui / "gallery" / f for f in own)]) + "\n}"
 
 
@@ -269,8 +306,8 @@ def one_file(board: Board) -> str:
         "head": "<style>\n" + page_css(board) + "\n" + "\n".join(inside(k) for k in board.looks.values()) + "\n</style>",
         "bar": switches(board) + "<noscript>The switches need JavaScript.</noscript>",
         "grid": grid(board, first, f'<style>{board.lib}\n{board.frame}</style><style data-look="{first.name}">{first.css}</style>'),
-        "under": below[first.name],
-        "script": f'<script type="application/json" id="fronts">{data(board, True, below)}</script>\n<script>\n{script(board)}\n</script>',
+        "under": below[first.name], "instruments": instruments(board),
+        "script": "".join(f"<script>\n{drawings(k)}\n</script>\n" for k in board.looks.values() if k.played) + f'<script type="application/json" id="fronts">{data(board, True, below)}</script>\n<script>\n{script(board)}\n</script>',
     })
 
 
@@ -282,7 +319,8 @@ def write_files(board: Board, out: Path, below: dict | None = None) -> None:
         files.js            that hook, for the files that are here
         parts.js            the library alone, for a page of one look
         <look>/look.css     for the shadow root      <look>/page.css, fonts/   its faces, for the document
-        <look>/look.json    {markup, under}: under is `below[look]`, the HTML of the page's #under
+        <look>/instruments.js   how it draws the instruments
+        <look>/look.json    {markup, instruments, under}: under is `below[look]`, the HTML of the page's #under
         <look>/foundations.json
     """
     out.mkdir(parents=True, exist_ok=True)
@@ -297,7 +335,9 @@ def write_files(board: Board, out: Path, below: dict | None = None) -> None:
             shutil.copyfile(font, folder / "fonts" / font.name)
         (folder / "look.css").write_text(k.css + "\n", "utf-8")
         (folder / "page.css").write_text(k.faces + "\n", "utf-8")
-        (folder / "look.json").write_text(json.dumps({"markup": k.markup, "under": (below or {}).get(name, "")}, ensure_ascii=False, separators=(",", ":")), "utf-8")
+        (folder / "look.json").write_text(json.dumps({"markup": k.markup, **({"instruments": drawn_as(k)} if k.played else {}), "under": (below or {}).get(name, "")}, ensure_ascii=False, separators=(",", ":")), "utf-8")
+        if k.played:
+            (folder / "instruments.js").write_text(drawings(k) + "\n", "utf-8")
         (folder / "foundations.json").write_text(json.dumps(foundations(k), ensure_ascii=False, separators=(",", ":")), "utf-8")
 
 
@@ -317,7 +357,7 @@ def write_site(board: Board, out: Path) -> None:
             "head": link(f"{up}page.css") + link(f"{own}page.css"),
             "bar": switches(board, k.name if name else "", lambda n, up=up: f"{up}{n}/"),
             "grid": grid(board, k, link(f"{up}grid.css") + link(f"{own}look.css", f' data-look="{k.name}"')),
-            "under": below[k.name],
+            "under": below[k.name], "instruments": "" if name else instruments(board),
             "script": f'<script src="{up}parts.js" defer></script>' if name else f'<script type="application/json" id="fronts">{data(board)}</script>\n<script src="files.js" defer></script>\n<script src="board.js" defer></script>',
         }), "utf-8")
 

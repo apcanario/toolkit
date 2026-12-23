@@ -2,7 +2,10 @@
 const INKS = ['disk', 'second', 'cross', 'middle', 'on-middle'], TAU = Math.PI * 2;
 const disc = (g, x, y, r) => { g.moveTo(x + r, y); g.arc(x, y, r, 0, TAU); };
 
+/** How many times the poster was printed: each hit of a hand is a print. */
+const printed = new WeakMap();
 export const look = {
+  hit(field, note) { const part = field.closest('[data-part]'); if (note.by !== 'app') printed.set(part, (printed.get(part) ?? 0) + 1); },
   frame(part, fields, still, now) {
     const canvas = part.querySelector('canvas'), box = canvas.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1), w = Math.round(box.width * k), h = Math.round(box.height * k), g = canvas.getContext('2d');
     if (!w) return;
@@ -34,6 +37,12 @@ export const look = {
         }
       }
     };
+    // the small data line of a poster: a word over what it says. It is of what one plays: the lowest field, the highest one, and the number of the print
+    const said = f => f?.el.textContent.replace(/\s+/g, '') ?? '', square = box.height < W * 1.1, size = Math.max(9.5, W * 0.031), left = W * (square ? 0.045 : 0.06);
+    const lines = [['Low', said(fields[0])], ['High', said(fields.at(-1))], ['Edition', String((printed.get(part) ?? 0) + 1).padStart(2, '0')]];
+    g.fillStyle = style.getPropertyValue('--type').trim(); g.font = `400 ${size}px ${style.getPropertyValue('--caption')}`; g.textBaseline = 'alphabetic';
+    if (square) for (const [i, [word, value]] of [lines[0], lines[2]].entries()) { g.textAlign = i ? 'right' : 'left'; g.fillText(word, i ? W - left : left, box.height - left - size * 1.3); g.fillText(value, i ? W - left : left, box.height - left); }
+    else { g.textAlign = 'left'; for (const [i, [word, value]] of lines.entries()) { const x = left + (W - 2 * left) * i / 3, y = box.height - W; g.fillText(word, x, y - size * 1.95); g.fillText(value, x, y - size * 0.75); } }
     if (!last.length) return;
     // the graphic has its box, the square at the foot, and the words have theirs
     g.save(); g.beginPath(); g.rect(0, box.height - W, W, W); g.clip();

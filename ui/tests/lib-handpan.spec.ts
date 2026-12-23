@@ -1,8 +1,9 @@
-// The handpan of ui/lib/instruments/: the behaviour on the bare markup, in the document and in a shadow root, then the four looks on the page of docs/plans/i1/.
+// The handpan of ui/lib/instruments/: the behaviour on the bare markup, in the document and in a shadow root, then all looks on the page of docs/plans/i2/.
 // FAULT=<n> plants one fault of docs/plans/i1/faults.mjs in the files that the page gets: then a test here must be red.
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { FAULTS } from '../../docs/plans/i1/faults.mjs';
+import { LOOKS } from './looks';
 
 const UI = new URL('../', import.meta.url), fault = FAULTS[Number(process.env.FAULT) - 1];
 const read = (path: string) => {
@@ -224,21 +225,21 @@ test('the frames of a drawing: they run while a field sounds, the level falls to
   expect(await page.evaluate(() => (window as any).levels.length)).toBe(levels.length);
 });
 
-// ---- the page of the four looks ----
-const PAGE = new URL('../../docs/plans/i1/handpan.html', import.meta.url).href, LOOKS = ['esc', 'grv', 'rstr', 'minimal'];
+// ---- the page of all looks ----
+const PAGE = new URL('../../docs/plans/i2/handpans.html', import.meta.url).href;
 const inLook = (page: Page, look: string) => page.locator(`[data-look="${look}"] [data-el="field"]`);
 const pixels = async (page: Page, look: string) => (await page.locator(`[data-look="${look}"]`).screenshot()).toString('base64');
-test.describe('the four looks', () => {
-  for (const [width, height] of [[360, 740], [1440, 800]]) test(`each field is in its look, at least 32 px, and is the one under the hand, at ${width} px; the page asks for nothing`, async ({ page }) => {
+test.describe('all looks', () => {
+  for (const [width, height] of [[360, 740], [1440, 800]]) test(`each field is in its look, has 48 px for a finger, and is the one under the hand, at ${width} px; the page asks for nothing`, async ({ page }) => {
     const asked: string[] = [];
     page.on('request', r => { if (!r.url().startsWith('file:') && !r.url().startsWith('data:')) asked.push(r.url()); });
     await page.setViewportSize({ width, height });
     await page.goto(PAGE);
     for (const look of LOOKS) {
-      const found = await page.locator(`[data-look="${look}"]`).evaluate((host: HTMLElement) => { host.scrollIntoView({ block: 'center' }); const root = host.shadowRoot!, box = host.getBoundingClientRect(); return [...root.querySelectorAll('[data-el="field"]')].map((f: any) => { const r = f.getBoundingClientRect(), y = Math.min(r.bottom - 6, r.y + r.height / 2); return { name: f.textContent, small: Math.min(r.width, r.height), inside: r.x >= box.x - 1 && r.right <= box.right + 1 && r.y >= box.y - 1 && r.bottom <= box.bottom + 1, own: root.elementFromPoint(r.x + r.width / 2, y)?.closest('[data-el="field"]') === f }; }); });
+      const found = await page.locator(`[data-look="${look}"]`).evaluate((host: HTMLElement) => { host.scrollIntoView({ block: 'center' }); const root = host.shadowRoot!, box = host.getBoundingClientRect(); return [...root.querySelectorAll('[data-el="field"]')].map((f: any) => { const r = f.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2, finger = [[0, 0], [23, 0], [-23, 0], [0, 23], [0, -23]]; return { name: f.textContent, small: Math.min(r.width, r.height), inside: r.x >= box.x - 1 && r.right <= box.right + 1 && r.y >= box.y - 1 && r.bottom <= box.bottom + 1, own: finger.every(([dx, dy]) => root.elementFromPoint(x + dx, y + dy)?.closest('[data-el="field"]') === f) }; }); });
       expect(found.map(f => f.name), look).toEqual(['D3', 'A3', 'B♭3', 'C4', 'D4', 'E4', 'F4', 'G4', 'A4']);
       for (const f of found) expect(f, `${look} ${f.name}`).toMatchObject({ inside: true, own: true });
-      expect(Math.min(...found.map(f => f.small)), look).toBeGreaterThanOrEqual(32);
+      expect(Math.min(...found.map(f => f.small)), look).toBeGreaterThanOrEqual(48);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(asked).toEqual([]);
@@ -246,12 +247,13 @@ test.describe('the four looks', () => {
   test.describe('a finger', () => {
     test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
     test('slides from field to field in each look, up and to the side, and the page stays', async ({ page }) => {
+      test.setTimeout(90_000);
       await page.goto(PAGE);
       const fingers = await hand(page);
       for (const look of LOOKS) {
         const host = page.locator(`[data-look="${look}"]`);
         await host.evaluate((h: HTMLElement) => { h.scrollIntoView({ block: 'center' }); const w = window as any; w.slid = []; h.shadowRoot!.addEventListener('partchange', (e: any) => w.slid.push(e.detail.value)); });
-        const at = async (i: number) => { const r = (await inLook(page, look).nth(i).boundingBox())!; return { x: r.x + r.width / 2, y: r.y + r.height - 12 }; };
+        const at = async (i: number) => { const r = (await inLook(page, look).nth(i).boundingBox())!; return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; };
         expect(await inLook(page, look).evaluateAll(all => all.map(f => getComputedStyle(f).touchAction)), look).toEqual(Array(9).fill('none'));
         const top = await page.evaluate(() => scrollY);
         for (const [from, to] of [[3, 7], [1, 2]]) {
@@ -264,6 +266,36 @@ test.describe('the four looks', () => {
           expect(await page.evaluate(() => (window as any).slid.at(-1))).toBe(await inLook(page, look).nth(to).getAttribute('value'));
         }
         expect(await page.evaluate(() => scrollY), look).toBe(top);
+      }
+    });
+  });
+  test.describe('two hands', () => {
+    test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
+    test('each look: a tap, two fingers, keys and the names', async ({ page }) => {
+      test.setTimeout(90_000);
+      await page.goto(PAGE);
+      const fingers = await hand(page);
+      for (const look of LOOKS) {
+        const host = page.locator(`[data-look="${look}"]`), fields = inLook(page, look), heard = () => page.evaluate(() => (window as any).heard.map((d: any) => [d.value, d.by]));
+        await host.evaluate((h: HTMLElement) => { h.scrollIntoView({ block: 'center' }); const w = window as any; w.heard = []; h.shadowRoot!.addEventListener('partchange', (e: any) => w.heard.push({ value: e.detail.value, by: e.detail.by })); });
+        const at = async (i: number) => { const r = (await fields.nth(i).boundingBox())!; return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }, down = () => fields.evaluateAll(all => all.flatMap((f, i) => f.hasAttribute('data-down') ? [i] : []));
+        await fingers.down(1, await at(0));
+        await fingers.down(2, await at(6));
+        expect(await down(), `${look}: two fingers`).toEqual([0, 6]);
+        await fingers.up(1);
+        expect(await down(), look).toEqual([6]);
+        await fingers.up(2);
+        expect(await heard(), look).toEqual([['50', 'hand'], ['65', 'hand']]);
+        await fields.first().focus();
+        await page.keyboard.press('ArrowRight');
+        await page.keyboard.press('Enter');
+        await page.keyboard.press('9');
+        expect((await heard()).slice(2), `${look}: keys`).toEqual([['57', 'key'], ['69', 'key']]);
+        await expect(fields.and(page.locator('[tabindex="0"]')), `${look}: one tab stop`).toHaveCount(1);
+        await expect(host.getByRole('group', { name: 'Handpan, D Kurd' }), look).toHaveCount(1);
+        // the names are the same in each look: what a look draws beside them is not heard
+        // (a browser puts a space before an octave that nobody sees)
+        for (const name of ['D3', 'A3', 'B♭3', 'C4', 'D4', 'E4', 'F4', 'G4', 'A4']) await expect(host.getByRole('button', { name: new RegExp(`^${name.slice(0, -1)} ?${name.at(-1)}$`) }), look).toHaveCount(1);
       }
     });
   });

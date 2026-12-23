@@ -1,0 +1,24 @@
+/* portfolio, the handpan: a survey of nine peaks. The land is one: the contour lines go round each peak and join between them. Where a hand strikes, the land comes up, the top of the peak floods with the one
+   orange, and a wave goes out through the lines of all the others. A low note is a broad hill, a high one a steep top. A note of the app lifts the land and has no orange.
+   From github.com/apcanario/portfolio at e51b659. The land and its lines: tools/topo.py:110 (_field), :280 (_lines), :640 (home_terrain). The cross, the code and the orange plate of a peak: :600-625 and
+   design/theme.css:359-373. */
+.survey-of { height: 100%; border-block-width: var(--band-rule); }
+.ground-of { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plaque-of { position: absolute; left: 0; top: 0; z-index: 1; padding: 8px 10px 7px 12px; font-size: clamp(22px, 9cqmin, 40px); background: var(--ground); border-right: var(--band-rule) solid var(--ink); border-bottom: var(--band-rule) solid var(--ink); pointer-events: none; }
+/* a peak stands where it is, as on the map of the site: --px and --py. With another number of fields they stand in a ring */
+.summit { --d: clamp(50px, 19cqmin, 84px); position: absolute; width: var(--d); height: var(--d); translate: -50% -50%; border-radius: 50%; left: calc(50% + 37% * sin(var(--turn, 0) * 1turn)); top: calc(50% + 37% * cos(var(--turn, 0) * 1turn)); }
+.summit[data-centre] { left: 50%; top: 50%; }
+.survey-of:has(> .summit:nth-of-type(9)) {
+  > .summit:nth-of-type(1) { left: 45%; top: 55%; } > .summit:nth-of-type(2) { left: 18%; top: 76%; } > .summit:nth-of-type(3) { left: 71%; top: 85%; } > .summit:nth-of-type(4) { left: 15%; top: 45%; } > .summit:nth-of-type(5) { left: 78%; top: 58%; }
+  > .summit:nth-of-type(6) { left: 38%; top: 30%; } > .summit:nth-of-type(7) { left: 85%; top: 34%; } > .summit:nth-of-type(8) { left: 61%; top: 34%; } > .summit:nth-of-type(9) { left: 71%; top: 11%; }
+}
+.cross-of { position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; translate: -50% -50%; fill: none; }
+.cross-of .xo { stroke: var(--x-edge); stroke-width: 6; } .cross-of .x { stroke: var(--orange); stroke-width: 3.2; }
+/* the code of the peak on the ground, and its count on orange */
+.tag-of { position: absolute; left: calc(50% + 11px); top: calc(50% - 15px); display: flex; font: 700 12px/16px var(--mono); }
+.code-of { padding: 0 3px; background: var(--ground); color: var(--ink); } .count-of { padding: 0 3px; background: var(--orange); color: var(--on-orange); }
+.summit[data-hit="hand"] .cross-of .x { stroke: var(--on-orange); } .summit[data-hit="hand"] .cross-of .xo { stroke: none; }
+.summit[data-down] .code-of { background: var(--ink); color: var(--ground); }
+.summit:focus-visible { outline: 0; } .summit:focus-visible .tag-of { outline: 3px solid var(--ink); outline-offset: 2px; background: var(--ground); }
+.summit:disabled { cursor: default; } .summit:disabled .x { stroke: var(--quiet); } .summit:disabled .count-of { background: none; color: var(--quiet); }
+@media (hover: hover) { .summit:hover:not(:disabled) .code-of { text-decoration: underline var(--row-rule); text-underline-offset: 2px; } }

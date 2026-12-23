@@ -1,23 +1,26 @@
-/* minimal, the handpan: opened out along the grid. The low note is the tall block in the middle, and the others go out from it, left and right in turn, each one shorter: the order of the two hands
-   on the instrument. A block that is struck goes down, one unit too far, and its name is large while it sounds; what stands beside it gives way by one unit. It climbs back in steps of a beat.
-   The hand is the one colour: it fills the block at once and goes out at the right. A note of the app moves its block and has no colour.
-   From the parts of this look: ../components.css, "Button" (the block that comes down), "Slider" (the number stands where the value is), and the two sizes. */
-.organ { height: 100%; --cols: var(--fields); --col: calc(100cqw / var(--cols)); }
-.organ > .pipe { --large: min(var(--col) * .9, 64px); }
-.organ > .title { position: absolute; left: var(--edge); top: 12px; font-size: min(18cqw, 74px); line-height: .86; letter-spacing: -.055em; width: min-content; }
-.pipe { position: absolute; bottom: 0; height: calc(var(--high) + 48px); width: var(--col); display: block; font-size: clamp(13.800px, 3.900cqw, 17px); outline-offset: -3px;
-  --step: round(up, var(--rank) / 2, 1); --side: calc(1 - 2 * mod(var(--rank), 2)); left: calc(var(--col) * (round(up, (var(--fields) - 1) / 2, 1) + var(--side) * var(--step)));
-  --high: calc(66cqh - 6.600cqh * (var(--rank) - 1) * .9); }
-.pipe[data-centre] { --high: 74cqh; }
-.fall { position: absolute; left: 0; right: 2px; bottom: 0; height: var(--high); background: var(--ink); overflow: hidden; }
+/* minimal, the handpan: one black slab, cut eight times. The low note is the large piece, and from it the pieces go round and in, each smaller than the one before: the size is the pitch, and a hand that goes round
+   plays the scale. A piece that is struck is knocked in, one unit too far, and the paper stands round it; its name is large while it sounds, and what stands beside it gives way by one unit.
+   It comes back in steps of a beat. The hand is the one colour: it fills the piece at once and goes out at the right. A note of the app moves its piece and has no colour.
+   From the parts of this look: ../components.css, "Button" (the block that comes down), "Slider" (what is struck gives way), and the two sizes. */
+.slab-of { height: 100%; display: grid; grid-template: repeat(12, minmax(0, 1fr)) / repeat(12, minmax(0, 1fr)); }
+.slab-of > .title { position: absolute; z-index: 1; left: var(--edge); top: calc(5 * 100cqh / 12 + 14px); font-size: min(19cqw, 15cqh, 92px); line-height: .86; letter-spacing: -.055em; width: min-content; color: var(--paper); pointer-events: none; }
+.cut-of { grid-area: span 3 / span 3; position: relative; display: block; font-size: clamp(13.800px, 4.300cqmin, 20px); --large: min(64px, 17cqmin); outline-offset: -3px; }
+/* round and in, from the foot: 7 by 7, 5 by 5, 5 by 4, 4 by 3, 4 by 3, 4 by 3, and three small ones */
+.cut-of:nth-of-type(1) { grid-area: 6 / 1 / 13 / 8; } .cut-of:nth-of-type(2) { grid-area: 8 / 8 / 13 / 13; } .cut-of:nth-of-type(3) { grid-area: 4 / 8 / 8 / 13; } .cut-of:nth-of-type(4) { grid-area: 1 / 9 / 4 / 13; } .cut-of:nth-of-type(5) { grid-area: 1 / 5 / 4 / 9; }
+.cut-of:nth-of-type(6) { grid-area: 1 / 1 / 4 / 5; } .cut-of:nth-of-type(7) { grid-area: 4 / 1 / 6 / 3; } .cut-of:nth-of-type(8) { grid-area: 4 / 3 / 6 / 5; } .cut-of:nth-of-type(9) { grid-area: 4 / 5 / 6 / 8; }
+.stone { position: absolute; inset: 1px; background: var(--ink); overflow: hidden; }
 .hand { position: absolute; inset: 0; background: var(--hand); clip-path: inset(0 0 0 100%); }
-.pipe[data-down] .hand { clip-path: inset(0); }
-.pipe .name { position: absolute; left: 0; right: 2px; bottom: calc(var(--high) + 5px); text-align: center; line-height: .92; white-space: nowrap; }
-.pipe[data-hit] .name { font-size: var(--large); letter-spacing: -.05em; }
+.cut-of[data-down] .hand { clip-path: inset(0); }
+.cut-of .name { position: absolute; left: min(var(--edge), 9px); bottom: 8px; line-height: .92; white-space: nowrap; color: var(--paper); }
+.cut-of[data-centre] .name { left: var(--edge); bottom: 13px; } .cut-of[data-centre] { --large: min(150px, 34cqmin); } .cut-of:nth-of-type(n+7) { --large: min(40px, 9cqmin); }
+/* the words of the slab make room for the name of the large piece */
+.slab-of:has(> [data-centre][data-hit]) > .title { visibility: hidden; }
+.cut-of[data-hit] .name { font-size: var(--large); letter-spacing: -.05em; } .cut-of[data-hit] .name { left: 50%; bottom: 50%; translate: -50% 50%; }
+.cut-of[data-hit="hand"] .name { color: var(--on-hand); } .cut-of[data-down] .name { color: var(--on-hand); }
 .unsaid { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-/* held: the block stays down */
-.pipe > * { transition: translate var(--move) var(--way); } .pipe[data-down] > * { translate: 0 calc(4 * var(--bar)); }
-/* the mark of the focus is on the block, not round the place to hit */
-.pipe:focus-visible { outline: 0; } .pipe:focus-visible .fall::after { content: ""; position: absolute; inset: 4px; border: 3px solid var(--paper); }
-.pipe:disabled .fall { background: none; box-shadow: inset 0 0 0 1px var(--thin); }
-@media (hover: hover) { .pipe:hover:not(:disabled) .fall { box-shadow: inset 0 var(--bar) 0 var(--hand); } }
+/* held: the piece stays in */
+.cut-of[data-down] .stone { clip-path: inset(var(--bar)); }
+/* the mark of the focus is on the piece, not round the place to hit */
+.cut-of:focus-visible { outline: 0; } .cut-of:focus-visible .stone::after { content: ""; position: absolute; inset: 4px; border: 3px solid var(--paper); }
+.cut-of:disabled .stone { background: none; box-shadow: inset 0 0 0 1px var(--thin); } .cut-of:disabled .name { color: var(--thin); }
+@media (hover: hover) { .cut-of:hover:not(:disabled) .stone { box-shadow: inset var(--bar) 0 0 var(--hand); } }

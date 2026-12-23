@@ -16,7 +16,7 @@
 /* the whole shell holds a finger: a slide can begin between two fields */
 .pan { touch-action: none; position: relative; width: min(100cqw - 44px, 100cqh - 44px); aspect-ratio: 1; border-radius: 50%; border: var(--border) solid var(--line); background: var(--pan); box-shadow: var(--pan-shadow); }
 .tone, .ding { position: absolute; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); scale: 1; transition: scale var(--motion-release); }
-.tone { width: 19%; left: calc(50% + 35% * sin(var(--turn) * 1turn)); top: calc(50% + 35% * cos(var(--turn) * 1turn)); }
+.tone { width: max(48px, 19%); left: calc(50% + 35% * sin(var(--turn) * 1turn)); top: calc(50% + 35% * cos(var(--turn) * 1turn)); }
 .ding { left: 50%; top: 50%; width: 30%; isolation: isolate; background: var(--dome); border: var(--border) solid var(--line); font: italic var(--display-weight) 24px/1 var(--font-display); }
 .ding::before, .ding::after { content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; box-shadow: var(--shadow); transition: opacity var(--time-release) ease; }
 .ding::after { opacity: 0; box-shadow: var(--shadow-pressed); }

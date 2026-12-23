@@ -1,0 +1,33 @@
+ 1 found  the balls of rlx are too small for a finger
+     by: each field is in its look, has 48 px for a finger, and is the one under the hand, at 360 px; the page asks for nothing
+ 2 found  a carving lies over the fields and takes the touch
+     by: each field is in its look, has 48 px for a finger, and is the one under the hand, at 360 px; the page asks for nothing
+ 3 found  the balls jump when the person asks for less motion
+     by: rlx, less motion: a hit is seen, a note of the app too, and it comes to rest; the focus has a mark
+ 4 found  a place of wado has no mark of the focus
+     by: wado: a hit is seen, a note of the app too, and it comes to rest; the focus has a mark
+ 5 found  a look has a word of its own, and a screen reader says it
+     by: each field is in its look, has 48 px for a finger, and is the one under the hand, at 360 px; the page asks for nothing
+ 6 found  a note of the app is not seen in ram
+     by: ram: a hit is seen, a note of the app too, and it comes to rest; the focus has a mark
+ 7 found  the light of a step in wado never goes out
+     by: wado: a hit is seen, a note of the app too, and it comes to rest; the focus has a mark
+ 8 found  the sound is on at the start
+     by: sound: off until a person turns it on, one switch for the page, also in the view of all looks
+ 9 found  the instrument keeps the first look
+     by: a group after the standard parts; each look and mode dresses the tile, it plays, and nothing moves, at 390 px
+10 found  a canvas keeps the colours of the other mode
+     by: a look draws on the tile again after a change of look and of mode: the picture is not the old one, and it is not empty
+11 found  a change of look dresses the instrument out of sight too
+     by: out of sight the instrument costs a change of look nothing; it is in the look of the page when a person comes to it
+12 found  the tiles of the view of all looks make no sound
+     by: sound: off until a person turns it on, one switch for the page, also in the view of all looks
+13 found  a look comes with no script for its instrument
+     by: files: the instrument of a look comes with its look and its script, one time, and a page of one look has none
+14 found  a look with no instrument shows the one of the look before
+     by: a look that does not draw the instrument: the group stays away in it, and comes back
+15 found  the tile is higher in one look
+     by: a group after the standard parts; each look and mode dresses the tile, it plays, and nothing moves, at 390 px
+16 found  an instrument that an app takes loses its folder
+     by: test_an_instrument_comes_in_its_folder_with_its_style_and_what_it_imports_is_there
+16 of 16 found

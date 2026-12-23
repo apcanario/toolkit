@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-23 — Step I2: the handpan in all 13 looks, on the switchboard (no version)
+- `<look>/instruments/handpan.{html,css,js}` in the nine looks that had none, each from the nearest thing that its app really draws (file and line: first comment of the CSS, and part 5 of `docs/plans/2026-12-23-components.md`): academy a tortoise of contour lines, portfolio a map of nine peaks, ram a day of nine things to do, rdr nine dots on their rings, rlx a rack of balls, wado the places of a kata, fantasy a carved wreath with flames, scifi a dish with panes of light, eightbit a house with a choir.
+- Two repairs: minimal is one slab in nine pieces and no longer reads as a chart; rstr has the small data line of its posters and takes the square format in a square tile. A field of esc is 48 px at least.
+- The switchboard has the instruments as a group after the twelve parts, in each look and mode, and "Handpan in all looks". Sound is off until a person turns it on, one switch for the page. Out of sight the group costs a change of look nothing. New: `board_instruments.js`, `board_sound.js`; `"instruments"` in `board.json`; `instruments()` for a site with a frame of its own.
+- `ui/take.py` takes an instrument: `instruments/<part>.js` and `instruments/instruments.css`, in the same lock.
+- `docs/plans/i2/`: `handpans.html`, all 13 on one page, to play; `build.py`, `forms.py`, `shots.mjs`; `faults.mjs` plants 16 mistakes, and a test finds each (`faults.txt`).
+- Tests: the page of all looks takes the place of the page of four in `lib-handpan.spec.ts`, with 48 px where it had 32; `board-instruments.spec.ts` is new; `swap.spec.ts` measures a change of look with the instrument in view. Three old tests look for a note of the toast in `#grid` now, because a field of the handpan has a note too.
+
 ## 2026-12-23 — v0.28.0 (Step S17: the check `gate` on several machines)
 **Files that the guard locks: each repo with the guard is behind after this.** One command for all: `sh guard/update-all.sh <repo> ...` (`guard/README.md`). No check is dropped and no limit is higher.
 - `gate.yml`: three jobs. `plan` asks which steps the change needs; `part` runs them on up to 10 machines at the same time, when that takes more than 2 minutes off; `gate`, the required check, does the guard's own checks as before and gives the verdict. A step that failed, was cancelled, was skipped, timed out or never started makes it red. A short change runs its tests in `gate`, as before.
