@@ -1,7 +1,7 @@
 // One part in all looks beside each other: a tap on the name of a part. The tiles are copies of the live part, each in a shadow root of its
 // own with the sheets of its look and the library on it, all in one mode. A tap on the name of a look opens the board in that look.
 import { mount } from './core.js';
-import { after, asked, cellsOf, dress, load, lock, markOf, now, sheets, stay, want } from './board.js';
+import { after, asked, cellsOf, dress, invented, load, lock, markOf, now, sheets, stay, want } from './board.js';
 
 const view = document.getElementById('compare');
 if (view) {
@@ -46,7 +46,7 @@ if (view) {
     if (!now.part) return;
     for (const { look, item, box, mark } of tiles) {
       box.dataset.mode = now.mode;
-      mark.textContent = markOf(look, now.part, now.mode);
+      mark.textContent = invented(look) ? 'invented' : markOf(look, now.part, now.mode);
       item.toggleAttribute('data-on', look === now.theme);
       if (moved && look === now.theme) item.scrollIntoView({ block: 'nearest' });
     }

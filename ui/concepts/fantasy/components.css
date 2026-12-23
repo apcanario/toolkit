@@ -38,14 +38,14 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 @keyframes smoulder { from { opacity: 1; } to { opacity: .8; } }
 
 /* the great one is gold: the scales of its breast */
-.plate { position: relative; padding: 0 12px 15px; isolation: isolate; color: var(--dark); font-size: clamp(26px, 16cqmin, 38px); letter-spacing: -.01em; }
-.slab { --skin: var(--gold); --lip: var(--gold-lit); --under: var(--gold-deep); --wide: 27px; --deep: 19px; position: absolute; z-index: -1; inset: 0 0 -5px; } .slab::before, .slab::after { border-radius: 16px 16px 0 0; } .slab::after { inset: 0 0 6px; }
+.plate { position: relative; padding: 0 12px 20px; margin-bottom: -5px; isolation: isolate; color: var(--dark); font-size: clamp(26px, 16cqmin, 38px); letter-spacing: -.01em; }
+.slab { --skin: var(--gold); --lip: var(--gold-lit); --under: var(--gold-deep); --wide: 27px; --deep: 19px; position: absolute; z-index: -1; inset: 0; } .slab::before, .slab::after { border-radius: 16px 16px 0 0; } .slab::after { inset: 0 0 6px; }
 .plate:active:not(:disabled) > .slab::after { --one: var(--ember); --two: var(--gold-deep); translate: 0 6px; }
 .plate:disabled { color: var(--stone-deep); cursor: default; } .plate:disabled > .slab { --skin: var(--air); --lip: var(--stone); --under: var(--stone); }
 
 /* ---- Button: its flank ---- */
 .flank { display: grid; grid-template: minmax(0, 1fr) 46px 46px / minmax(0, 1fr) minmax(0, 1fr); gap: 9px 8px; padding: 11px var(--edge) 13px; }
-.flank::before { content: ""; position: absolute; inset: 26% -10% -20%; border-radius: 46% 54% 0 0 / 22% 30% 0 0; background: var(--hide); box-shadow: inset 0 5px 0 var(--hide-lit); }
+.hill { position: absolute; inset: 0; overflow: hidden; } .hill::before { content: ""; position: absolute; inset: 26% -10% -20%; border-radius: 46% 54% 0 0 / 22% 30% 0 0; background: var(--hide); box-shadow: inset 0 5px 0 var(--hide-lit); }
 .flank > .plate { grid-column: 1 / 3; margin-top: clamp(22px, 13cqh, 34px); }
 .spines { position: absolute; z-index: -2; left: 3%; bottom: calc(100% - 6px); width: 94%; height: clamp(26px, 15cqh, 38px); transform-origin: 50% 100%; transition: scale var(--slow) var(--wake), skew var(--slow); }
 .plate:active:not(:disabled) > .spines { scale: 1 .42; transition-duration: var(--quick); }
@@ -62,13 +62,13 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 
 /* ---- Choice: the nest ---- */
 .brood { display: grid; grid-template-rows: minmax(0, 1fr) 48px; gap: 10px; padding: 8px 10px 13px; }
-.eggs { position: relative; display: grid; grid-template-columns: .92fr 1fr 1.08fr; align-items: end; padding: 0 2px 6px; }
+.eggs { position: relative; display: grid; grid-template-columns: minmax(44px, .92fr) minmax(44px, 1fr) minmax(44px, 1.08fr); align-items: end; padding: 0 2px 6px; }
 .nest { position: absolute; left: -4px; right: -4px; bottom: -2px; width: calc(100% + 8px); height: min(21cqh, 24.300cqw); } .nestbed { fill: var(--earth); } .twig, .twig2 { fill: none; stroke: var(--gold-deep); stroke-width: 2.4; stroke-linecap: round; } .twig2 { stroke: var(--earth); }
 .hatchling { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: min(15.500cqh, 18.500cqw); color: var(--dark); isolation: isolate; font-size: clamp(17px, 9.4cqmin, 22px); }
 .small { --tall: 72%; } .middle { --tall: 82%; } .large { --tall: 92%; } .hatchling[aria-checked="true"] { --tall: 87%; }
 .hatchling { font-size: clamp(17px, 9.4cqmin, 22px); } .hatchling > .egg { position: absolute; z-index: -1; left: 2px; bottom: min(7cqh, 8cqw); width: calc(100% - 4px); height: calc(var(--tall) - 7cqh); transform-origin: 50% 90%; transition: rotate var(--slow) var(--wake), scale var(--slow) var(--wake); }
-.shell { fill: var(--horn); } .shade { fill: var(--horn-deep); } .spot { fill: var(--hide-lit); } .hatch { opacity: 0; } .cap { transition: translate var(--slow) var(--wake); }
-.hatchling[aria-checked="true"] .hatch { opacity: 1; } .hatchling[aria-checked="true"] .whole { opacity: 0; } .hatchling[aria-checked="false"] .cap { translate: 0 12px; } .hatchling[aria-checked="true"] .shell { fill: var(--gold); } .hatchling[aria-checked="true"] .shade { fill: var(--gold-deep); }
+.shell { fill: var(--horn); } .shade { fill: var(--horn-deep); } .spot { fill: var(--hide-lit); } .hatch { opacity: 0; } .crown { transition: translate var(--slow) var(--wake); }
+.hatchling[aria-checked="true"] .hatch { opacity: 1; } .hatchling[aria-checked="true"] .whole { opacity: 0; } .hatchling[aria-checked="false"] .crown { translate: 0 12px; } .hatchling[aria-checked="true"] .shell { fill: var(--gold); } .hatchling[aria-checked="true"] .shade { fill: var(--gold-deep); }
 .hatchling:active:not(:disabled) > .egg { rotate: -7deg; scale: .96; }
 @media (hover: hover) { .hatchling:hover:not(:active, :disabled) > .egg { rotate: 5deg; } }
 .hatchling:disabled { color: var(--dark); cursor: default; } .hatchling:disabled :is(.shell, .shade) { fill: var(--stone); } .hatchling:disabled .spot { fill: var(--stone-deep); }
@@ -99,17 +99,17 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 .way { position: absolute; left: 16px; right: 16px; bottom: 2.600cqh; height: 9px; --post: linear-gradient(var(--horn), var(--horn)); background: var(--post) 0 100% / 3px 100% no-repeat, var(--post) 100% 100% / 3px 100% no-repeat, var(--post) 50% 100% / 3px 100% no-repeat, repeating-linear-gradient(90deg, var(--horn-deep) 0 2px, transparent 2px 10%) 0 100% / 100% 5px no-repeat; }
 .head .jaw { transform-origin: 40px 58px; } .head .jaw { transition: rotate var(--slow) var(--wake); } .breath { scale: 0; transform-origin: 98px 53px; transition: scale var(--slow) var(--wake); }
 .reach:has(.pull:active) .jaw { rotate: 13deg; } .reach:has(.pull:active) .breath { scale: 1; }
-.pull { position: absolute; left: 0; bottom: 0; width: 100%; padding: 0; height: max(46px, 44cqh); -webkit-appearance: none; appearance: none; background: none; outline: 0; cursor: pointer; }
+.pull { position: absolute; left: 0; bottom: 0; width: 100%; padding: 0; height: max(46px, 44cqh); -webkit-appearance: none; appearance: none; background: none; outline: 0; cursor: pointer; overflow: hidden; }
 .pull::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 100px; background: none; }
 .pull::-moz-range-thumb { width: 32px; height: 100%; border: 0; background: none; }
-.pull:focus-visible { box-shadow: inset 0 0 0 3px var(--text); border-radius: 0 0 20px 20px; }
+.pull:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; border-radius: 0 0 20px 20px; }
 .reach:has(.pull:disabled) { color: var(--stone-deep); } .reach:has(.pull:disabled) .head { filter: grayscale(1) opacity(.5); }
 
 /* ---- Tabs: the foot ---- */
 .paw { display: grid; grid-template-rows: minmax(0, 1fr) 62px; isolation: isolate; } .hills { position: absolute; z-index: -2; left: 0; bottom: 0; width: 100%; height: 54%; }
 .vista { position: relative; padding: 9px calc(var(--edge) + 2px) 0; }
 .vista .title { font-size: clamp(25px, 15cqmin, 40px); }
-.scene { position: absolute; z-index: -1; right: -8px; bottom: -16px; height: 86cqh; height: calc(100cqh - 116px); width: auto; aspect-ratio: 200 / 130; } .vista { isolation: isolate; }
+.scene { position: absolute; z-index: -1; --high: calc(100cqh - 116px); right: 0; bottom: -16px; height: var(--high); width: calc(var(--high) * 200 / 130 - 8px); } .vista { isolation: isolate; }
 .scene > :not(.far, .orb) { transition: translate var(--slow) var(--breath); } @starting-style { .scene > :not(.far, .orb) { translate: 30px 10px; } }
 .toes { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding: 0 2px; align-items: end; background: linear-gradient(transparent 78%, var(--hide-deep) 78%); }
 .toe { position: relative; height: 50px; padding: 3px 0 0; font-size: clamp(15.2px, 9.4cqw, 22px); color: var(--pale); border-radius: 46% 46% 0 0 / 66% 66% 0 0; background: var(--hide); box-shadow: inset 0 3px 0 var(--hide-lit); transition: height var(--slow) var(--wake); }
@@ -120,13 +120,13 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 @media (hover: hover) { .toe:hover:not(:active, :disabled, [aria-selected="true"]) .nail { scale: .9 .7; } }
 .toe:disabled { background: var(--stone); color: var(--stone-deep); box-shadow: none; cursor: default; } .toe:focus-visible { outline-offset: -5px; outline-color: currentColor; }
 @container (min-width: 340px) { .vista { padding: 18px 20px 0; } .toes { padding: 0 24px; gap: 8px; } }
-@container (min-width: 480px) { .scene { height: calc(100cqh - 62px); bottom: -8px; } }
+@container (min-width: 480px) { .scene { --high: calc(100cqh - 62px); bottom: -8px; } }
 
 /* ---- Sheet: it looks at you, and then it spreads a wing ---- */
 .watch { background: linear-gradient(var(--sky), var(--air) 60%); } @container (max-height: 330px) { .wings { display: none; } }
 .beast { position: absolute; inset: 0; width: 100%; height: 100%; } .mouthline, .crease { fill: none; stroke: var(--dark); stroke-width: 2.4; stroke-linecap: round; } .lid { transform-box: view-box; } .lids .lid { transition: translate var(--slow) var(--breath), opacity var(--slow); }
 .watch:has(.plate:is(:hover, :active, :focus-visible)) .lids .lid, [data-cell]:has(dialog[open]) .lids .lid { opacity: 0; translate: 0 -9px; } .watch:has(.plate:is(:hover, :active, :focus-visible)) .crease { opacity: 0; }
-.bar { position: absolute; left: var(--edge); right: var(--edge); bottom: 15px; height: clamp(52px, 15cqh, 64px); font-size: clamp(21px, 12.6cqmin, 32px); }
+.bar { position: absolute; left: var(--edge); right: var(--edge); bottom: 10px; height: calc(clamp(52px, 15cqh, 64px) + 5px); margin-bottom: 0; font-size: clamp(21px, 12.6cqmin, 32px); }
 .grip { position: absolute; bottom: calc(100% - 15px); width: 25%; } .grip.left { left: 2px; } .grip.right { right: 2px; } .hand { width: 100%; } .hand .claw { transition: scale var(--slow) var(--wake); } .plate:active > .grip { translate: 0 4px; }
 .wing { position: fixed; inset: auto 0 0; margin: 0 auto; width: min(100%, 520px); max-width: none; max-height: calc(100% - 92px); padding: 6px 20px 22px; border: 0; overflow: visible; color: var(--pale); background: none; isolation: isolate; transform-origin: 0 100%; rotate: 62deg; scale: .5 1; opacity: 0; transition: rotate var(--slow) var(--breath), scale var(--slow) var(--breath), opacity var(--quick), display var(--slow) allow-discrete, overlay var(--slow) allow-discrete; }
 .wing[open] { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto; align-items: center; gap: 10px; rotate: 0deg; scale: 1; opacity: 1; }
@@ -161,7 +161,7 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 
 /* ---- Field: the stone in its hands ---- */
 .breast { --band: 17cqh; background: var(--gold); color: var(--dark); } .breast::before { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--gold-lit) 2px, transparent 2px calc(100% - 3px), var(--gold-deep) 0) 0 0 / 100% 16.700%; opacity: .75; }
-.ask { position: absolute; inset: 0; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: 6px; padding: 8px 14px 9px; } .ask > * { position: relative; } .ask .hint, .ask .wrong { grid-area: 3 / 1; } .ask:has(.wrong:not([hidden])) .hint { visibility: hidden; }
+.ask { position: absolute; inset: 0; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: 6px; padding: 8px 14px 9px; } .ask { overflow: hidden; } .ask > * { position: relative; } .ask .hint, .ask .wrong { grid-area: 3 / 1; } .ask:has(.wrong:not([hidden])) .hint { visibility: hidden; }
 .stone { grid-area: 2 / 1; width: calc(100% - 14px); height: 100%; margin: 0 7px; padding: 0 18px; border: 0; border-radius: 24px 20px 28px 22px / 22px 28px 20px 26px; background: var(--slate); color: var(--pale); caret-color: var(--ember); box-shadow: inset 0 6px 0 var(--dark), 0 3px 0 var(--gold-lit); font: inherit; font-size: min(38cqh, 29cqw, 62px); line-height: 1; text-align: center; font-variant-numeric: lining-nums; outline: 0; overflow: hidden; -webkit-appearance: none; appearance: none; transition: box-shadow var(--quick); }
 .stone::placeholder { color: var(--slate-lit); opacity: 1; } .stone:focus-visible { outline: 4px solid var(--dark); outline-offset: 2px; }
 .stone[aria-invalid="true"] { background: color-mix(in srgb, var(--fire) 60%, var(--dark)); } .stone:read-only { background: transparent; color: var(--dark); box-shadow: inset 0 0 0 3px var(--dark); } .stone:disabled { background: var(--stone); color: var(--stone-deep); box-shadow: none; }
@@ -178,14 +178,15 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 .roof { background: var(--hide-deep); } .shingles { position: absolute; inset: 0; display: grid; grid-auto-rows: minmax(0, 1fr); list-style: none; }
 .shingle { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 15px 0 17px; margin-bottom: -14px; padding-bottom: 6px; border-radius: 0 0 26px 26px; color: var(--pale); background: linear-gradient(var(--hide), var(--hide)); box-shadow: inset 0 -4px 0 var(--hide-lit), 0 5px 0 var(--hide-deep); white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
 .shingle:nth-child(1) { z-index: 3; } .shingle:nth-child(2) { z-index: 2; padding-top: 10px; } .shingle:nth-child(3) { z-index: 1; padding-top: 10px; margin-bottom: 0; padding-bottom: 0; } .deed { font-size: clamp(21px, 12.500cqmin, 29px); }
-.shingle .nails { position: absolute; display: none; left: 0; top: calc(50% - 38px); width: 44px; height: 76px; } .shingle[aria-current="true"] { z-index: 4; margin: -9px 0 -5px; padding: 0 15px 0 52px; border-radius: 22px 24px 28px 26px; color: var(--dark); background: var(--hot); box-shadow: inset 0 -5px 0 var(--ember), 0 5px 0 var(--fire); } .shingle[aria-current="true"] .nails { display: block; }
+.shingle .nails { position: absolute; display: none; left: 0; top: max(0px, 50% - 38px); width: 44px; height: min(76px, 100%); } .shingle[aria-current="true"] { z-index: 4; margin: -9px 0 -5px; padding: 0 15px 0 52px; border-radius: 22px 24px 28px 26px; color: var(--dark); background: var(--hot); box-shadow: inset 0 -5px 0 var(--ember), 0 5px 0 var(--fire); } .shingle[aria-current="true"] .nails { display: block; }
 
 /* ---- Toast: the nose, and the smoke ---- */
 .nose-of { position: absolute; inset: 0; width: 100%; height: 100%; } .puff { fill: var(--pale); } .glow { fill: var(--fire); } .smoke > g { transform-box: fill-box; transform-origin: 50% 100%; transition: translate var(--slow) var(--breath), scale var(--slow) var(--breath), opacity var(--slow); }
 [data-el="toast"]:has(:popover-open) ~ .doze .smoke > g { scale: 1.07; } [data-el="toast"]:has(:popover-open) ~ .doze .glow { fill: var(--ember); }
 .cloud { position: fixed; inset: auto 12px calc(var(--foot, 0px) + 20px); margin: 0 auto; width: fit-content; max-width: calc(100% - 24px); padding: 9px 10px 11px 22px; border: 0; overflow: visible; color: var(--dark); background: var(--pale); border-radius: 32px; opacity: 0; translate: 0 40px; scale: .5; transform-origin: 50% 100%; transition: translate var(--slow) var(--breath), scale var(--slow) var(--wake), opacity var(--quick), display var(--slow) allow-discrete, overlay var(--slow) allow-discrete; --p: var(--pale); }
 .cloud::before { content: ""; position: absolute; z-index: -1; inset: -24px 0 40%; background: radial-gradient(circle at 15% 100%, var(--pale) 30px, transparent 30.700px), radial-gradient(circle at 33% 46px, var(--pale) 45px, transparent 45.700px), radial-gradient(circle at 55% 100%, var(--pale) 38px, transparent 38.700px), radial-gradient(circle at 74% 44px, var(--pale) 36px, transparent 36.700px), radial-gradient(circle at 90% 100%, var(--pale) 26px, transparent 26.700px); }
-.cloud:popover-open { display: flex; align-items: center; gap: 9px; opacity: 1; translate: 0 0; scale: 1; } @starting-style { .cloud:popover-open { opacity: 0; translate: 0 40px; scale: .5; } }
+.cloud:popover-open { display: flex; align-items: center; gap: 9px; opacity: 1; translate: 0 0; scale: 1; } @media (min-width: 720px) { .cloud { inset-inline: 32px; margin-inline: 0 auto; } }
+@starting-style { .cloud:popover-open { opacity: 0; translate: 0 40px; scale: .5; } }
 .cloud > span { margin-right: auto; padding-right: 6px; font-size: 20px; } .cloud .off { width: 46px; padding: 0 0 3px; display: grid; place-items: center; } .cross { width: 16px; height: 16px; background: currentColor; clip-path: polygon(15% 0, 50% 35%, 85% 0, 100% 15%, 65% 50%, 100% 85%, 85% 100%, 50% 65%, 15% 100%, 0 85%, 35% 50%, 0 15%); } .cloud :is(.scale):focus-visible { outline-color: var(--dark); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } .wing, .cloud, .wing::backdrop { rotate: none; scale: none; translate: none; transition: opacity var(--quick), display var(--quick) allow-discrete, overlay var(--quick) allow-discrete !important; } }

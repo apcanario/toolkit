@@ -98,23 +98,47 @@ jobs:
           python3 ui/gallery/build.py --check
           cd ui && npx playwright test kit.spec && npx playwright test -c gallery.config.ts
 
-      - name: Front check (each look of ui/fronts, then one planted fault per rule)
+      - name: Front check (each look of ui/fronts and ui/concepts, all compared with each other, then one planted fault per rule)
         run: |
           set -euo pipefail
-          node ui/front-check.mjs ui/fronts/* --known ui/front-known.json
-          node ui/front-check.mjs ui/concepts/*
+          node ui/front-check.mjs ui/fronts/* ui/concepts/* --known ui/front-known.json
           cd ui && npx playwright test front-check --workers 4
 
-      - name: Library and switchboard (the parts, the board at eight widths, the same tests in WebKit)
+  # the library and the switchboard, one job for each browser: with 13 looks both in one job take too long
+  board:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BROWSER: ${{ matrix.browser }}
+      UI_WEBKIT: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the packages and the browser
+        run: |
+          npm ci
+          npx playwright install --with-deps "$BROWSER"
+
+      - name: Library and switchboard (the parts, the board at each width, each look)
         run: |
           set -euo pipefail
-          npx playwright install --with-deps webkit
           python3 ui/gallery/board_build.py --one-file --files
-          python3 ui/tests/nine.py
           cd ui
           # the time of a swap is measured with no other test beside it
-          UI_WEBKIT=1 npx playwright test swap.spec --grep "CPU 6x" --workers 1
-          UI_WEBKIT=1 npx playwright test swap board lib --grep-invert "CPU 6x" --max-failures 6
+          npx playwright test swap.spec --project "$BROWSER" --grep "CPU 6x" --workers 1
+          npx playwright test swap board lib --project "$BROWSER" --grep-invert "CPU 6x" --max-failures 6
 
   design:
     runs-on: ubuntu-latest
@@ -164,11 +188,11 @@ jobs:
           path: ${{ runner.temp }}/systems
 
   check:
-    needs: [units, ui, design]
+    needs: [units, ui, board, design]
     if: always()
     runs-on: ubuntu-latest
     steps:
       - name: All jobs passed
         env:
           RESULTS: ${{ join(needs.*.result, ' ') }}
-        run: test "$RESULTS" = "success success success"
+        run: test "$RESULTS" = "success success success success"

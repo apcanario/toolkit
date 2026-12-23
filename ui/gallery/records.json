@@ -1,5 +1,5 @@
 {
- "looks": 9,
+ "looks": 13,
  "parts": 12,
  "libraries": 1,
  "library": {
@@ -42,6 +42,22 @@
   "portfolio": {
    "kB": 58.1,
    "fonts_kB": 123.3
+  },
+  "minimal": {
+   "kB": 21.9,
+   "fonts_kB": 22.6
+  },
+  "fantasy": {
+   "kB": 116.5,
+   "fonts_kB": 15.4
+  },
+  "scifi": {
+   "kB": 93.8,
+   "fonts_kB": 61.1
+  },
+  "eightbit": {
+   "kB": 97.6,
+   "fonts_kB": 6.8
   }
  },
  "swap": {
