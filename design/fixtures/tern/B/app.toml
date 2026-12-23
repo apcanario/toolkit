@@ -1,0 +1,6 @@
+name = "Paper ticket"
+line = "What the purser hands over: coloured stock, bitten edges, and a punch for each thing that you choose."
+
+[new]
+modes = []
+parts = []

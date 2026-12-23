@@ -2,8 +2,8 @@
 name = "Drift"
 idea = "A quiet app: a pale lilac ground, white rounded blocks, soft shadows, much air."
 fonts = [
-  { family = "Inter", weight = 400, file = "../../../ui/gallery/fonts/inter-latin-400-normal.woff2" },
-  { family = "Inter", weight = 500, file = "../../../ui/gallery/fonts/inter-latin-500-normal.woff2" },
+  { family = "Inter", weight = 400, file = "../../../ui/fronts/esc/fonts/inter-latin-400-normal.woff2" },
+  { family = "Inter", weight = 500, file = "../../../ui/fronts/esc/fonts/inter-latin-500-normal.woff2" },
 ]
 
 [colours]
@@ -25,4 +25,3 @@ density = "airy"
 radius = 24
 line = "none"
 shadow = "soft"
-card = "raised"

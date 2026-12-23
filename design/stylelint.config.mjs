@@ -10,15 +10,13 @@ const LOOK = ['font', 'font-family', 'font-size', 'font-weight', 'line-height', 
 const WORDS = ['/', '0', 'none', 'inherit', 'initial', 'unset', 'auto', 'normal', 'transparent', 'currentColor', 'currentcolor', 'solid', 'dashed', 'dotted',
   'inset', 'collapse', 'separate', 'underline', 'from-font'];
 
-const kit = file => fileURLToPath(new URL(`../ui/${file}`, import.meta.url));
-
 export default {
   plugins: [fileURLToPath(import.meta.resolve('stylelint-declaration-strict-value'))],
   reportDescriptionlessDisables: true,
   reportNeedlessDisables: true,
   // a name that none of these files defines is no token; a name that a script sets needs a fallback: var(--safe-area-inset-top, 0)
-  referenceFiles: [{ files: [...(process.env.DESIGN_REFERENCE ? JSON.parse(process.env.DESIGN_REFERENCE) : ['design/tokens.css', 'design/layout.css', 'src/**/*.css'].map(f => resolve(f))),
-    kit('kit.css'), kit('tokens/base.css')] }],
+  referenceFiles: [{ files: [...(process.env.DESIGN_REFERENCE ? JSON.parse(process.env.DESIGN_REFERENCE) : ['front/design/tokens.css', 'front/components.css', 'src/**/*.css'].map(f => resolve(f))),
+    fileURLToPath(new URL('given.css', import.meta.url))] }],
   rules: {
     'no-unknown-custom-properties': true,
     'at-rule-disallowed-list': ['import'],

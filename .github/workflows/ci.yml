@@ -165,7 +165,7 @@ jobs:
           git diff --exit-code -- verify/dist || { echo "::error::verify/dist is stale: run node verify/build.mjs and commit"; exit 1; }
           cd verify && npx playwright test
 
-      - name: Design directions (three looks of an invented product, rule pack, four pictures)
+      - name: Design directions (three hand-drawn looks of an invented product, every check, the pictures, the live page)
         run: python3 design/directions.py design/fixtures/tern --out "$RUNNER_TEMP/tern"
 
       - uses: actions/upload-artifact@v4
@@ -174,18 +174,12 @@ jobs:
           name: design-tern
           path: ${{ runner.temp }}/tern
 
-      - name: New design systems (four short direction files, each to a token file, a gallery and three screens)
+      - name: Values from a short file (four, each to a token file and its roles)
         run: |
           set -euo pipefail
           for f in design/fixtures/directions/*.toml; do
-            python3 design/new-system.py "$f" --out "$RUNNER_TEMP/systems/$(basename "$f" .toml)"
+            python3 design/new-system.py "$f" --into "$RUNNER_TEMP/systems/$(basename "$f" .toml)"
           done
-
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: design-systems
-          path: ${{ runner.temp }}/systems
 
   check:
     needs: [units, ui, board, design]

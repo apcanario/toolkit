@@ -27,7 +27,7 @@ jobs:
       - run: npm ci
       # If the app is built before it is compared, build it here too.
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test -c design/screens.config.mjs --update-snapshots=all
+      - run: python3 node_modules/toolkit/design/check.py screens --make
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: approved

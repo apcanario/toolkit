@@ -2,7 +2,7 @@
 name = "Marginalia"
 idea = "A page of a journal: warm paper, a book serif, thin rules, no boxes."
 fonts = [
-  { family = "Newsreader", weight = 400, file = "../../../ui/gallery/fonts/newsreader-latin-400-normal.woff2" },
+  { family = "Newsreader", weight = 400, file = "../../../ui/fronts/ram/fonts/newsreader-latin-400-normal.woff2" },
 ]
 
 [colours]
@@ -23,4 +23,3 @@ density = "regular"
 radius = 4
 line = "hairline"
 shadow = "none"
-card = "open"

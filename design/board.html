@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-mode="{{mode}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ececec">
+<title>{{title}}</title>
+<link rel="icon" href="data:,">
+<style>
+{{faces}}
+</style>
+<style>
+{{css}}
+/* three looks and the mode switch are one row on a phone */
+#bar { --cols: 4; }
+/* what this page has beside the switchboard: the idea of the look that is on */
+body > header { display: grid; gap: 4px; }
+body > header p { display: block !important; min-height: 2.6em; white-space: normal; }
+.idea { font-size: 15px; line-height: 1.4; max-width: 60ch; }
+.words { display: grid; gap: 16px; margin-top: 16px; }
+.words h3 { margin-bottom: 6px; font-size: 13px; }
+.words li { padding: 2px 0; }
+.gone { padding: 10px 12px; margin-bottom: 12px; border: 1px solid var(--edge); }
+@media (min-width: 720px) { .words { grid-template-columns: repeat(3, minmax(0, 1fr)); } .gone { grid-column: 1 / -1; margin: 0; } body { grid-template-rows: none; grid-auto-rows: auto; } }
+/* for a picture: the parts alone. `parts` also leaves out what the font of the system draws */
+:root[data-picture] { --foot: 0px; }
+[data-picture] :is(body > header, #bar, #under, .gone) { display: none; }
+[data-picture] body { display: block; min-height: 0; padding: 16px; }
+[data-picture="parts"] .cap { visibility: hidden; }
+</style>
+</head>
+<body>
+<header><h1>{{title}}</h1><p id="idea">{{about}}</p></header>
+<div id="bar">{{bar}}</div>
+{{gone}}
+{{grid}}
+<section id="compare" aria-labelledby="compare-name" hidden><header><h2 id="compare-name" tabindex="-1"></h2><button id="compare-close" type="button">All parts</button></header><ul id="compare-list"></ul></section>
+<div id="under">{{under}}</div>
+<script type="application/json" id="fronts">{{data}}</script>
+<script>
+{ const names = {{names}}; globalThis.switchboard = { shown: ({ theme }) => { document.getElementById('idea').textContent = names[theme]; } }; }
+</script>
+<script>
+{{script}}
+</script>
+</body>
+</html>

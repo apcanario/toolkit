@@ -1,0 +1,35 @@
+// Opens the page of parts (front.py, page()) in one look and one mode, and waits until it stands still.
+import { pathToFileURL } from 'node:url';
+
+export const GRID = '#grid';
+/** The height of the window for a picture of the whole grid: a wide board grows with the window up to an end of its own, a phone has a fixed one. */
+export const TALL = 1600;
+
+/** picture: '' (as a person sees it), 'named' (the parts and their names) or 'parts' (the parts alone). */
+export async function openParts(page, file, { look, mode = 'light', width = 390, height = 844, picture = '' } = {}) {
+  await page.setViewportSize({ width, height });
+  await page.goto(`${pathToFileURL(file)}?${new URLSearchParams({ ...look && { theme: look }, mode })}`);
+  if (picture) await page.evaluate(p => { document.documentElement.dataset.picture = p; }, picture);
+  await page.evaluate(async () => {
+    const two = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))), root = document.getElementById('grid').shadowRoot;
+    // a tile out of sight has no layout, and what is measured here is all of them
+    const all = new CSSStyleSheet();
+    all.replaceSync('[data-item] { content-visibility: visible !important; }');
+    // the board draws each other look one time on a hidden copy: it is gone when all is quiet
+    await Promise.all([...document.fonts].map(f => f.load().catch(() => {})));
+    for (let quiet = 0; quiet < 3;) { await two(); quiet = document.querySelector('body > div[aria-hidden="true"]') ? 0 : quiet + 1; }
+    root.adoptedStyleSheets = [...root.adoptedStyleSheets, all];
+    await two();
+  });
+}
+
+/** Opens the sheet or the note of the look, as a tap does, and waits for the end of its motion. */
+export async function openLayer(page, part) {
+  await page.evaluate(async name => {
+    const root = document.getElementById('grid').shadowRoot, layer = root.querySelector(name === 'sheet' ? 'dialog' : '[popover]');
+    root.querySelector(name === 'sheet' ? '[data-opens]' : '[data-toasts]').click();
+    root.activeElement?.blur();
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    await Promise.allSettled(layer.getAnimations({ subtree: true }).filter(a => a.effect.getComputedTiming().iterations !== Infinity).map(a => a.finished));
+  }, part);
+}
