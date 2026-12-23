@@ -156,7 +156,7 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; border
 .dome { bottom: 6%; left: calc(var(--i) * 15.4%); height: calc(62% * var(--h)); aspect-ratio: 1; border-radius: 50%; }
 .lid-top:active .spill { scale: .3 .5; } .lid:not([open]) .lid-top:active .drop { background: var(--on-oil); } .lid[open] .lid-top:active .spill { scale: .97 .9; } .lid-top:focus-visible { outline-offset: -3px; }
 @media (hover: hover) { .lid-top:hover:not(:active) .drop { scale: 1.35; } }
-.inside { padding: 0 14px 10px 16px; font-weight: 500; font-size: clamp(14.5px, 7.6cqw, 22px); line-height: 1.16; text-wrap: pretty; } @container (max-width: 160px) { .inside { padding-bottom: 6px; } }
+.inside { padding: 0 14px 10px 16px; font-weight: 500; font-size: clamp(14.5px, 7.6cqw, 22px); line-height: 1.16; text-wrap: pretty; } @container (max-width: 160px) or (max-height: 200px) { .inside { padding-bottom: 4px; } .lid-top { min-height: 46px; } }
 
 /* ---- Pager: five dishes on a bent run ---- */
 .pages { position: absolute; inset: 0; display: grid; grid-template: minmax(0, 1fr) auto 50px / 1fr 1fr; gap: 6px 8px; padding: 10px var(--rim) var(--rim); --at-page: 0; }
