@@ -14,10 +14,10 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | button | turns `aria-pressed`, when the app wrote it | `aria-pressed` |
 | choice | one of many (radios, one tab stop, arrows choose) or many (`data-many`) | `aria-checked`, `aria-pressed` |
 | switch | role, a tap turns it | `aria-checked` |
-| slider | `--at` for the fill, the words | the native range |
+| slider | `--at` for the fill, the words, also of an `<output for="id">` elsewhere | the native range |
 | tabs | roles, arrows, shows the panel | `aria-selected`, `hidden` |
 | sheet | opens, names, holds the focus and gives it back | native `dialog` |
-| disclosure | `partchange` before it opens | native `details` |
+| disclosure | `partchange` before it opens; a close can wait for a fold (`e.detail.until`) | native `details` |
 | pager | counts, words, an end that keeps the focus | `data-at` |
 | field | ties label, hint and error; shows the error when the person leaves the field | the browser's validity |
 | toast | live region, one at a time, a time that stops on focus | native popover |
@@ -28,6 +28,8 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 **Listen.** `el.addEventListener('partchange', e => …)` comes before the change; `preventDefault()` keeps the state as it is. The `detail` of each part is in its contract.
 
 **An app that draws the state itself** (Preact, React) puts `data-controlled` on the part. The library then writes nothing in it, no role and no `tabindex` either: it sends `partchange` and moves the focus. `controlled` in the contract says what the app writes.
+
+**What the library hears.** It looks again at the parts round a change, and at all that is in markup that is new. A word that the app writes in a sheet costs a look at the sheet, not at each part in it.
 
 **The tokens of a front end come from its app.** `design/app.tokens.json` is the app's file byte for byte; `design/gallery.json` says from which commit, and holds what the gallery adds (each with its reason) and the mode that the app does not have; `design/tokens.json` is made from the two, and `design/tokens.css` is the same printed as custom properties, for a site that has no Node. `python3 ui/gallery/front_tokens.py` writes both; the board does not build when one of the four files does not agree. `python3 ui/gallery/front_tokens.py --app esc <clone of esc>` names each token that is different in the app now, and `--take` takes the new file.
 
@@ -46,6 +48,35 @@ Two more forms of `design/gallery.json`:
 - WebKit gives a text field at least the line height of its face: a large number needs a box that cuts it.
 - `@font-face` and `@property` go to the document: a font family has the name of the front end (`esc/Inter`), and two front ends cannot register one property, and a registered name changes each look that uses it: begin it with the name of the look (`--minimal-hit`).
 - Motion that shows a state is a transition, not an animation: a swap stamps new markup, and an animation would run again.
+
+## Move an app to the library
+
+From the first one, esc (2026-12-23; its sheet: `docs/plans/2026-12-23-library-result.md` in its repo). What it gained: arrow keys, one tab stop for a group, the focus in the sheet, words for a screen reader. What it did not gain: less code. For a finger nothing may change.
+
+**1. The proof first**, before any part, from a commit of `main`. A record of the app as it is: each state on each screen (computed styles, boxes, words, a picture) and each tap, drag and key (what moves and for how long, what is stored, each vibration). Replace the clock, chance and the audio in the page, so that two runs are equal. Then plant faults in the app, and see that each is found. Take `test/front/` of esc: `front.mjs`, `still.js` and the shape of `known.json` as they are, `app.mjs` with small edits.
+
+**2. Take a part only when it repairs something.** Put it in a throwaway copy, run the proof, read the numbers. In esc choice and sheet did, slider a little, disclosure not, so its More stayed as it was.
+
+**3. Take the files with the lock.**
+```
+python3 <toolkit>/ui/take.py choice sheet slider --into lib     # core.js and lib.css come too; lib/lock.json has the commit and each sha256
+python3 <toolkit>/ui/take.py --into lib                         # later: the same parts, at the commit of the clone
+python3 <toolkit>/ui/take.py --check lib                        # names a file that was edited by hand
+```
+The gate of the app has no clone of the toolkit: a test of ten lines that reads the lock does the same there (`test/lib.test.mjs` of esc). On Windows `lib/* -text` in `.gitattributes`, or git changes the bytes.
+
+**4. One part, one commit, the proof equal.** Each difference that is meant is a line in `known.json` with its reason.
+
+The traps:
+- **The blind proof.** Playwright's tree of names has the number of a slider and not `aria-valuetext`; `getComputedStyle` gives the input when it is asked for the thumb; the event `close` comes after the click. Ask for each of them.
+- **Frozen time.** It does not see a frame that comes late. Drag and tap fast in real time too, old beside new, the CPU six times slower.
+- **`render()` writes all.** Write a word only when it is new, `aria-checked` too (`set()` of `core.js`): the library hears each write.
+- **`partchange` goes up.** A listener on a sheet hears each part in it: look at `e.target` first.
+- **The tap that is no change.** A tap on the chosen item sends no `partchange`. An app that vibrates there listens for the click.
+- **The sheet.** `showModal()` moves the focus and loses the scroll place, and Android's back closes it: `browser` in `parts/sheet.json`. A motion of the way out begins in the tap, not in `close`, or it is frames late.
+- **`nav` cannot be a radio group.** A row of choices is a `div`.
+- **An id that becomes a class** is weaker: look at chosen and pressed together.
+- **Old pages meet new files** while a cache holds them (ten minutes on GitHub Pages). One stamp on the address of each script and style, and a page that is older than its script asks for itself again.
 
 ## The page
 

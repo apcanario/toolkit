@@ -6,6 +6,16 @@
 
 Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. rdr and rstr are drawn the same way (step S6). portfolio and wado too (steps S7 and S8b), academy and rlx (step S8), grv (step S7b): all nine. The page is built (step S9). Next row of the plan: S10 (the portfolio takes S9). The four playground systems are on the page too (step S14c).
 
+## Open from G11 (library repairs, after esc)
+- The board, to read the `front/` of an app (esc has one: `parts.css`, `markup/` with six parts, `roles.json`, `app.toml`), needs:
+  - the CSS files by the names in `app.toml` (today one `components.css`), and the app's own reset, with its `button { font: inherit }`, under them;
+  - tokens on `:root` moved to `:host`, one mode allowed, and fewer than twelve parts: a cell says "not drawn";
+  - states that the app hangs on an ancestor (`body.sheet`, `.playing`) and on the class `on`: a table in `app.toml` that maps each to the ARIA state of the library;
+  - a decision: does the app's folder replace `ui/fronts/<app>/`, or stand beside it. Proof: esc's six parts against the pictures of its own proof.
+- `drift/` can read `lib/lock.json` of an app and say how far its library is behind (row S13 of the plan).
+- `ui/tests/board.spec.ts:483` (a sheet opens in its look) was red one time in WebKit, on the tag run of 2584ea4. Not looked into.
+- Not seen: a real iPhone (the tap on the scrim is tested with the rule of iOS put into the page), the back button of Android, a screen reader.
+
 ## Open from S16b (fantasy and eightbit, drawn again)
 - Pedro looks at `docs/plans/s16/fantasy-eightbit.html` (only these two looks, on a phone).
 - Change a drawing in `docs/plans/s16/`: `fantasy_forms.py` (what is carved), `fantasy_carve.py` (the chisel and the light), `fantasy.py` (colours, markup; `--no-pictures` when no carving changed), `eightbit_sprites.py`, `eightbit_letters.py`, `eightbit.py`. The rules above the carvings in `components.css` are written by hand.

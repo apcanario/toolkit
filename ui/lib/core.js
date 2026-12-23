@@ -11,6 +11,8 @@ let ids = 0;
 export function define(name, part) { PARTS.set(name, part); }
 
 export const all = (el, selector) => [...el.querySelectorAll(selector)];
+// all in el, and el itself
+export const within = (el, selector) => [...el.matches?.(selector) ? [el] : [], ...all(el, selector)];
 export const named = (el, name) => el.querySelector(`[data-el="${name}"]`);
 export const set = (el, name, value) => { if (el.getAttribute(name) !== String(value)) el.setAttribute(name, value); };
 export const give = (el, name, value) => { if (!el.hasAttribute(name)) el.setAttribute(name, value); };
@@ -75,10 +77,11 @@ export function arrows(e, group, root, kind) {
   if (!kind.many) pick(group, goal, root, kind);
 }
 
+const look = (el, root) => { if (!isControlled(el)) PARTS.get(el.dataset.part)?.sync?.(el, root); };
 /** Bring `el`, and every part in it, in line with its markup. An app calls it after it sets the value of a range in code. */
 export function sync(el) {
   const root = el.getRootNode();
-  for (const one of [...el.matches?.(EACH) ? [el] : [], ...all(el, EACH)]) if (!isControlled(one)) PARTS.get(one.dataset.part)?.sync?.(one, root);
+  for (const one of within(el, EACH)) look(one, root);
   for (const part of PARTS.values()) part.opens?.(el, root);
 }
 
@@ -95,15 +98,21 @@ export function mount(root = document) {
   sync(root);
   // markup that comes later, and state that the app writes
   const seen = new MutationObserver(records => {
-    const changed = new Set();
+    // `added` is new with all that is in it. Of `changed`, the parts round a change, only the part itself is looked at: an app may write a word for each step of a drag
+    const added = new Set(), changed = new Set();
+    const round = el => { for (let up = el?.closest(EACH); up; up = up.parentElement?.closest(EACH)) changed.add(up); };
+    // an output outside the part: its words are of the part that has its `for`
+    const spoken = out => { if (out) round(root.getElementById(out.getAttribute('for'))); };
     for (const r of records) {
       const at = r.target.nodeType === 1 ? r.target : r.target.parentElement;
-      for (let up = at?.closest(EACH); up; up = up.parentElement?.closest(EACH)) changed.add(up);
-      for (const node of r.addedNodes) if (node.nodeType === 1) changed.add(node);
+      round(at);
+      spoken(at?.closest('output[for]'));
+      for (const node of r.addedNodes) if (node.nodeType === 1) { added.add(node); within(node, 'output[for]').forEach(spoken); }
     }
-    // sync goes down: what is in another changed element is done with it
-    const inOther = el => { for (let up = el.parentElement; up; up = up.parentElement) if (changed.has(up)) return true; return false; };
-    for (const el of changed) if (el.isConnected && !inOther(el)) sync(el);
+    // sync goes down: what is in an added element is done with it
+    const inAdded = el => { for (let up = el; up; up = up.parentElement) if (added.has(up)) return true; return false; };
+    for (const el of added) if (el.isConnected && !inAdded(el.parentElement)) sync(el);
+    for (const el of changed) if (el.isConnected && !inAdded(el)) look(el, root);
   });
   seen.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: STATE });
   return () => { off.abort(); seen.disconnect(); roots.delete(root); };

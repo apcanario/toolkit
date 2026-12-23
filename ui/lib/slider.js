@@ -1,10 +1,12 @@
 // Slider: a native range. The library writes --at (0 to 1) on the part, the app's words into the output, and the words into aria-valuetext.
+// The output is in the part, or anywhere in the page with for="<the id of the range>", and that id alone.
 import { all, define, give, named, partOf, set, sync, write } from './core.js';
 
 define('slider', {
-  sync(el) {
-    const range = named(el, 'input'), out = named(el, 'output');
+  sync(el, root) {
+    const range = named(el, 'input');
     if (!range) return;
+    const out = named(el, 'output') ?? (range.id && root.querySelector(`output[for="${CSS.escape(range.id)}"]`));
     const min = +(range.min || 0), max = +(range.max || 100), at = max > min ? (range.value - min) / (max - min) : 0;
     if (el.style.getPropertyValue('--at') !== String(at)) el.style.setProperty('--at', at);
     if (!out) return;
