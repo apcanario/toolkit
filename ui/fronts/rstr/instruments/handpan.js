@@ -19,11 +19,11 @@ export const look = {
     fill(c.middle, mids, whole);
     // the satellite of the large disc
     fill(c.disk, mids, f => disc(g, f.x + f.r * 0.72, f.y - f.r * 0.72, f.r * 0.24));
-    // the last note is the loud one: each note after it makes the rings of a note thinner
-    const last = at.filter(f => f.level > 0).sort((a, b) => b.note.time - a.note.time);
+    // the last note is the loud one: each note after it makes the rings of a note thinner, and three notes have rings
+    const last = at.filter(f => f.level > 0).sort((a, b) => b.note.time - a.note.time).slice(0, 3);
     const rings = only => {
       for (const [older, f] of last.entries()) {
-        const { note } = f, own = note.by === 'app', age = (now - note.time) / 1000, share = f.level / note.strength * Math.max(0.12, 0.62 ** older), x = f.x + note.at.x * f.r * 0.5, y = f.y + note.at.y * f.r * 0.5;
+        const { note } = f, off = note.by === 'hand' ? f.r * 0.5 : 0, own = note.by === 'app', age = (now - note.time) / 1000, share = f.level / note.strength * Math.max(0.12, 0.62 ** older), x = f.x + note.at.x * off, y = f.y + note.at.y * off; // a slide enters at the edge of a disc: its rings are from the centre
         // a hard hit has more rings; they go out fast and then slowly. Less motion: they stand, and get thin
         const count = own ? 2 : Math.round(3 + 5 * note.strength), front = still ? f.r + count * pitch * 0.8 : f.r * 0.5 + W * 0.44 * (1 - Math.exp(-3.2 * age));
         for (let i = 0; i < count; i++) {

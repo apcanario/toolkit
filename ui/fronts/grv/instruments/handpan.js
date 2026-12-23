@@ -32,8 +32,9 @@ export const look = {
     // the full pad for one beat of light, then it runs out. Less motion: the same colour, and it fades
     if (fill) playing.set(field, fill.animate(still ? [{ transform: 'none', opacity: 1 }, { transform: 'none', opacity: 0 }]
       : [{ transform: 'none', filter: 'brightness(1.25)' }, { transform: 'none', filter: 'none', offset: 0.07 }, { transform: 'scaleX(0)', filter: 'none' }], { duration: RING * (0.4 + 0.75 * s), easing: 'linear' }));
-    // the word is dark on the colour, and has the ink of the key again when the colour has gone from behind it
-    if (fill && note.by !== 'app') { words.get(field)?.cancel(); words.set(field, field.querySelector('.cap').animate([{ color: 'var(--on)' }, { color: 'var(--on)', offset: 0.66 }, { color: 'var(--ink)', offset: 0.7 }, { color: 'var(--ink)' }], { duration: RING * (0.4 + 0.75 * s) })); }
+    // the word is dark on the colour and has the ink of the key beside it: its own edge goes with that of the colour
+    if (fill && note.by !== 'app') { words.get(field)?.cancel(); words.set(field, field.querySelector('.cap').animate(still ? [{ backgroundPosition: '0 0' }, { backgroundPosition: '0 0', offset: 0.6 }, { backgroundPosition: '100% 0', offset: 0.6 }, { backgroundPosition: '100% 0' }]
+      : [{ backgroundPosition: '0 0' }, { backgroundPosition: '0 0', offset: 0.07 }, { backgroundPosition: '100% 0' }], { duration: RING * (0.4 + 0.75 * s), easing: 'linear' })); }
     point(part.querySelector('.hub'), field);
     write(part, field, note, still);
   },

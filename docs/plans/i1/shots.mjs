@@ -64,7 +64,7 @@ const jobs = {
   },
   async moves() {
     const cells = [];
-    for (const name of ['esc', 'grv', 'rstr', 'minimal']) for (const ms of [40, 300, 900]) cells.push([`${name}, ${ms} ms`, await look(name, 300, 400, [0, 3], ms, name === 'esc' ? 'dark' : 'light'), 150]);
+    for (const name of ['esc', 'grv', 'rstr', 'minimal']) for (const ms of [40, 300, 1000]) cells.push([`${name}, ${ms} ms`, await look(name, 300, 400, [0, 3], ms, 'esc grv'.includes(name) ? 'dark' : 'light'), 230]);
     await sheet('moves.jpg', cells, 80);
   },
 };

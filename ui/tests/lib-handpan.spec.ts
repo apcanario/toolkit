@@ -42,7 +42,7 @@ async function hand(page: Page) {
   const on = new Map<number, Point>();
   if (page.context().browser()!.browserType().name() !== 'chromium') {
     const send = (type: string, id: number, p: Point) => page.evaluate(([type, id, p]) => {
-      const w = window as any, first = type === 'pointerdown', target = first ? w.root.elementFromPoint(p.x, p.y) : w.held[id]; // a finger keeps the target of its touch
+      const w = window as any, deep = (root: any): any => { const at = root.elementFromPoint(p.x, p.y); return at?.shadowRoot ? deep(at.shadowRoot) : at; }, target = type === 'pointerdown' ? deep(document) : w.held[id]; // a finger keeps the target of its touch
       (w.held ??= {})[id] = target;
       target.dispatchEvent(new PointerEvent(type, { bubbles: true, composed: true, cancelable: true, pointerId: id + 10, pointerType: 'touch', isPrimary: id === 1, button: type === 'pointermove' ? -1 : 0, buttons: type === 'pointerup' ? 0 : 1, clientX: p.x, clientY: p.y }));
     }, [type, id, p] as const);
@@ -250,7 +250,7 @@ test.describe('the four looks', () => {
       const fingers = await hand(page);
       for (const look of LOOKS) {
         const host = page.locator(`[data-look="${look}"]`);
-        await host.evaluate((h: HTMLElement) => { h.scrollIntoView({ block: 'center' }); const w = window as any; w.root = document; w.slid = []; h.shadowRoot!.addEventListener('partchange', (e: any) => w.slid.push(e.detail.value)); });
+        await host.evaluate((h: HTMLElement) => { h.scrollIntoView({ block: 'center' }); const w = window as any; w.slid = []; h.shadowRoot!.addEventListener('partchange', (e: any) => w.slid.push(e.detail.value)); });
         const at = async (i: number) => { const r = (await inLook(page, look).nth(i).boundingBox())!; return { x: r.x + r.width / 2, y: r.y + r.height - 12 }; };
         expect(await inLook(page, look).evaluateAll(all => all.map(f => getComputedStyle(f).touchAction)), look).toEqual(Array(9).fill('none'));
         const top = await page.evaluate(() => scrollY);
@@ -285,13 +285,16 @@ test.describe('the four looks', () => {
     // the first note of the tune is that of the centre
     const before = await pixels(page, look);
     await page.locator('#tune').click(); await page.locator('#tune').click();
-    await expect(sounding).toHaveAttribute('data-hit', 'app');
+    // on a slow machine a second note comes before the second tap
+    await expect(sounding.first()).toHaveAttribute('data-hit', 'app');
+    expect(await sounding.evaluateAll(all => all.every(f => (f as HTMLElement).dataset.hit === 'app'))).toBe(true);
     expect(await pixels(page, look), 'a note of the app').not.toBe(before);
     await expect.poll(goesOn, { timeout: 8000 }).toEqual([0, 0]);
     await page.mouse.move(2, 2);
     const plain = await pixels(page, look);
-    await page.keyboard.press('Shift');
-    await field.evaluate((f: HTMLElement) => f.focus());
+    // an arrow brings it to the field: a browser shows the focus that comes from a key
+    await inLook(page, look).nth(2).focus();
+    await page.keyboard.press('ArrowRight');
     expect(await field.evaluate((f: HTMLElement) => f.matches(':focus-visible'))).toBe(true);
     expect(await pixels(page, look), 'the focus').not.toBe(plain);
   });
