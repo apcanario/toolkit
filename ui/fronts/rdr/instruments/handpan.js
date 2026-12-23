@@ -6,7 +6,7 @@ export const look = {
     const canvas = part.querySelector('canvas'), box = canvas.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1), W = box.width, H = box.height, w = Math.round(W * k), h = Math.round(H * k);
     if (w < 40 || h < 80) return;
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-    const g = canvas.getContext('2d'), style = getComputedStyle(canvas), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()])), S = Math.min(W, H - STRIP), cx = W / 2, cy = (H - STRIP) / 2, R = S * 0.44;
+    const g = canvas.getContext('2d'), style = getComputedStyle(canvas), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()])), S = Math.min(W, H - STRIP), cx = W / 2, cy = (H - STRIP) / 2, R = S * 0.425;
     g.setTransform(k, 0, 0, k, 0, 0);
     g.clearRect(0, 0, W, H);
     const ring = +part.dataset.ring || 1.4;
@@ -35,10 +35,11 @@ export const look = {
     // the tail swells and thins back; the dot goes one time round and comes home
     for (const d of dots) {
       if (d.mid) continue;
-      const runs = d.v > 0 && !still && !d.app, head = d.a + (runs ? ease(d.share) * TAU : 0), e = d.v * d.v * (3 - 2 * d.v), long = (0.05 + (runs ? 0.34 * e : 0)) * TAU;
+      const runs = d.v > 0 && !still && !d.app, head = d.a + (runs ? ease(Math.max(0, d.share - 0.1) / 0.9) * TAU : 0), e = d.v * d.v * (3 - 2 * d.v), long = (0.05 + (runs ? 0.34 * e : 0)) * TAU;
       for (let s = 0; s < 24; s++) { const f = (s + 1) / 24; line(d.hue, (1.4 + 5 * e) * (0.35 + 0.65 * f), f * f * (0.5 + 0.5 * e), () => g.arc(0, 0, d.r, head - long * (1 - s / 24), head - long * (1 - (s + 1) / 24) + 0.01)); }
       // the place it left keeps its trigger point
       const x = Math.cos(d.a) * d.r, y = Math.sin(d.a) * d.r;
+      if (runs && d.share < 0.16) { g.fillStyle = d.hue; g.beginPath(); g.arc(x, y, 13, 0, TAU); g.fill(); }
       if (runs) { g.strokeStyle = c.trigger; g.lineWidth = 1; g.strokeRect(Math.round(x) - 4.5, Math.round(y) - 4.5, 9, 9); }
       g.fillStyle = d.hue; g.beginPath(); g.arc(Math.cos(head) * d.r, Math.sin(head) * d.r, 6 + 4.5 * d.v, 0, TAU); g.fill();
       if (d.v > 0 && !runs || d.down) line(c.tx, 1, 1, () => g.arc(x, y, 13, 0, TAU));

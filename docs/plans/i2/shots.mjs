@@ -43,8 +43,13 @@ const jobs = {
   async ram() {
     const page = await open(RAM);
     await page.getByText('PLAN TODAY').click();
-    for (const [slot, words] of [['WORK', ['Send the plan', 'Read the notes']], ['PERSONAL', ['Stretch', 'Long run']]]) { await page.locator('.tile-main', { hasText: new RegExp(slot, 'i') }).first().click(); for (const w of words) { await page.locator('#slot').getByText(/add item/i).first().click(); await page.keyboard.type(w); await page.keyboard.press('Enter'); await page.waitForTimeout(150); } await page.keyboard.press('Escape'); await page.locator('#slot').getByRole('button').first().click({ timeout: 1000 }).catch(() => {}); await page.waitForTimeout(300); }
-    await page.getByRole('button', { name: /^today$/i }).first().click().catch(() => {}); await page.waitForTimeout(400);
+    // Work has three fields; Personal opens one at a time
+    for (const [slot, words] of [['work', ['Send the plan', 'Read the notes']], ['personal', ['Stretch', 'Long run']]]) {
+      await page.locator(`.tile-main[aria-label^="${slot}" i]`).click(); await page.waitForTimeout(400);
+      for (const word of words) { const empty = page.locator('#slot input[data-new]').first(); if (!await empty.count()) await page.locator('#slot .add').click(); await empty.click(); await page.keyboard.type(word); await page.keyboard.press('Enter'); await page.waitForTimeout(400); }
+      await page.locator('#slot-done').click(); await page.waitForTimeout(400);
+    }
+    await page.locator('nav button, [role=tab], .tab').filter({ hasText: /^today$/i }).first().click(); await page.waitForTimeout(500);
     await page.locator('[data-item]').first().click(); await page.locator('[data-item]').nth(2).click(); await page.waitForTimeout(500);
     await beside('ram', [['the app: the day, two things done', await cut(page, { x: 0, y: 0, width: 390, height: 440 })]], 'light', [2, 5], 330);
   },
@@ -64,7 +69,7 @@ const jobs = {
     const { writeFileSync, rmSync } = await import('node:fs'); writeFileSync(old, before);
     try { await sheet('repairs.jpg', [['minimal, before', await pan('minimal', 'light', null, 0, 330, 440, 'file://' + old)], ['now', await pan('minimal', 'light', null, 0, 330)], ['a hit', await pan('minimal', 'light', [1, 5], 130, 330)], ['rstr, before', await pan('rstr', 'light', null, 0, 330, 440, 'file://' + old)], ['now, with its data line', await pan('rstr', 'light', null, 0, 330)], ['the third print', await pan('rstr', 'light', [2, 5], 330, 330)]]); } finally { rmSync(old, { force: true }); }
   },
-  async all() { const page = await open(PAGE, 1700, 1000, { deviceScaleFactor: 1 }); await page.addStyleTag({ content: '.row{grid-template-columns:repeat(7,1fr)!important}.host{height:260px!important}header{display:none!important}' }); await page.waitForTimeout(600); await page.screenshot({ path: here('all-13.jpg'), type: 'jpeg', quality: 80, fullPage: true }); },
+  async all() { const page = await open(PAGE, 1700, 1000, { deviceScaleFactor: 1 }); await page.addStyleTag({ content: '.row{grid-template-columns:repeat(5,1fr)!important}.host{height:340px!important}header{display:none!important}' }); await page.waitForTimeout(600); await page.screenshot({ path: here('all-13.jpg'), type: 'jpeg', quality: 80, fullPage: true }); },
   async board() {
     const phone = await open(`${BOARD}?theme=ram`, 390, 844), desk = await open(`${BOARD}?theme=fantasy&mode=dark`, 1440, 900);
     for (const p of [phone, desk]) { await p.locator('#instruments').evaluate(e => e.scrollIntoView()); await p.waitForTimeout(700); }

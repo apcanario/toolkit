@@ -1,23 +1,23 @@
 /* minimal, the handpan: one black slab, cut eight times. The low note is the large piece, and from it the pieces go round and in, each smaller than the one before: the size is the pitch, and a hand that goes round
-   plays the scale. A piece that is struck is knocked in, one unit too far, and the paper stands round it; its name is large while it sounds, and what stands beside it gives way by one unit.
+   plays the scale. Two sizes of type, as in all of this look: the low note is large, the others are small until they are struck. A piece that is struck is knocked in, one unit too far, and the paper stands round it; its name is large while it sounds, and what stands beside it is cut back by one unit.
    It comes back in steps of a beat. The hand is the one colour: it fills the piece at once and goes out at the right. A note of the app moves its piece and has no colour.
    From the parts of this look: ../components.css, "Button" (the block that comes down), "Slider" (what is struck gives way), and the two sizes. */
 .slab-of { height: 100%; display: grid; grid-template: repeat(12, minmax(0, 1fr)) / repeat(12, minmax(0, 1fr)); }
-.slab-of > .title { position: absolute; z-index: 1; left: var(--edge); top: calc(5 * 100cqh / 12 + 14px); font-size: min(19cqw, 15cqh, 92px); line-height: .86; letter-spacing: -.055em; width: min-content; color: var(--paper); pointer-events: none; }
-.cut-of { grid-area: span 3 / span 3; position: relative; display: block; font-size: clamp(13.800px, 4.300cqmin, 20px); --large: min(64px, 17cqmin); outline-offset: -3px; }
+.slab-of > .title { position: absolute; z-index: 1; left: var(--edge); bottom: 13px; font-size: var(--small); line-height: 1; letter-spacing: -.006em; color: var(--paper); pointer-events: none; }
+.cut-of { grid-area: span 3 / span 3; position: relative; display: block; font-size: clamp(13.800px, 4.300cqmin, 20px); --large: min(60px, 13.5cqmin); outline-offset: -3px; }
 /* round and in, from the foot: 7 by 7, 5 by 5, 5 by 4, 4 by 3, 4 by 3, 4 by 3, and three small ones */
 .cut-of:nth-of-type(1) { grid-area: 6 / 1 / 13 / 8; } .cut-of:nth-of-type(2) { grid-area: 8 / 8 / 13 / 13; } .cut-of:nth-of-type(3) { grid-area: 4 / 8 / 8 / 13; } .cut-of:nth-of-type(4) { grid-area: 1 / 9 / 4 / 13; } .cut-of:nth-of-type(5) { grid-area: 1 / 5 / 4 / 9; }
 .cut-of:nth-of-type(6) { grid-area: 1 / 1 / 4 / 5; } .cut-of:nth-of-type(7) { grid-area: 4 / 1 / 6 / 3; } .cut-of:nth-of-type(8) { grid-area: 4 / 3 / 6 / 5; } .cut-of:nth-of-type(9) { grid-area: 4 / 5 / 6 / 8; }
 .stone { position: absolute; inset: 1px; background: var(--ink); overflow: hidden; }
 .hand { position: absolute; inset: 0; background: var(--hand); clip-path: inset(0 0 0 100%); }
 .cut-of[data-down] .hand { clip-path: inset(0); }
-.cut-of .name { position: absolute; left: min(var(--edge), 9px); bottom: 8px; line-height: .92; white-space: nowrap; color: var(--paper); }
-.cut-of[data-centre] .name { left: var(--edge); bottom: 13px; } .cut-of[data-centre] { --large: min(150px, 34cqmin); } .cut-of:nth-of-type(n+7) { --large: min(40px, 9cqmin); }
-/* the words of the slab make room for the name of the large piece */
-.slab-of:has(> [data-centre][data-hit]) > .title { visibility: hidden; }
-.cut-of[data-hit] .name { font-size: var(--large); letter-spacing: -.05em; } .cut-of[data-hit] .name { left: 50%; bottom: 50%; translate: -50% 50%; }
+.cut-of .name { position: absolute; left: 50%; top: 50%; translate: -50% -50%; line-height: .92; white-space: nowrap; color: var(--paper); }
+.cut-of[data-centre] { --large: min(150px, 34cqmin); } .cut-of[data-centre] .name { font-size: var(--large); letter-spacing: -.05em; } .cut-of:nth-of-type(n+7) { --large: min(40px, 9cqmin); }
+/* the words of the slab are in its corner: they go when the paper comes there */
+.slab-of:has(> [data-centre]:is([data-hit], [data-down])) > .title { visibility: hidden; }
+.cut-of[data-hit] .name { font-size: var(--large); letter-spacing: -.05em; }
 .cut-of[data-hit="hand"] .name { color: var(--on-hand); } .cut-of[data-down] .name { color: var(--on-hand); }
-.unsaid { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.high { font-size: .5em; letter-spacing: 0; vertical-align: .62em; margin-left: .1em; }
 /* held: the piece stays in */
 .cut-of[data-down] .stone { clip-path: inset(var(--bar)); }
 /* the mark of the focus is on the piece, not round the place to hit */

@@ -35,6 +35,8 @@ export const look = {
     // the word is dark on the colour and has the ink of the key beside it: its own edge goes with that of the colour
     if (fill && note.by !== 'app') { words.get(field)?.cancel(); words.set(field, field.querySelector('.cap').animate(still ? [{ backgroundPosition: '0 0' }, { backgroundPosition: '0 0', offset: 0.6 }, { backgroundPosition: '100% 0', offset: 0.6 }, { backgroundPosition: '100% 0' }]
       : [{ backgroundPosition: '0 0' }, { backgroundPosition: '0 0', offset: 0.07 }, { backgroundPosition: '100% 0' }], { duration: RING * (0.4 + 0.75 * s), easing: 'linear' })); }
+    // the pad goes down under the hand, and its lamp is lit
+    if (note.by !== 'app') { const dent = fill ? 1 : 0; field.animate([{ boxShadow: `inset 0 0 0 ${3 * dent}px rgba(0, 0, 0, .55)`, ...(still ? {} : { translate: '0 3px' }) }, { boxShadow: 'inset 0 0 0 0 rgba(0, 0, 0, .55)', ...(still ? {} : { translate: '0 0' }) }], { duration: 130, easing: 'cubic-bezier(.5, 0, .8, .4)' }); field.querySelector('.led')?.animate([{ backgroundColor: 'var(--orange)', boxShadow: '0 0 0 3px var(--orange)' }, { backgroundColor: 'var(--orange)', boxShadow: '0 0 0 3px var(--orange)', offset: 0.6 }, {}], { duration: 260 }); }
     point(part.querySelector('.hub'), field);
     write(part, field, note, still);
   },

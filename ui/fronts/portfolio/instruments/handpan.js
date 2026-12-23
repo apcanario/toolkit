@@ -43,12 +43,12 @@ export const look = {
     }
     // the orange lies on the top of a peak that a hand struck: it comes at once and goes back to the cross
     for (const { f, level, x, y, wide, i } of hills) {
-      if (!level || f.note.by === 'app') continue;
+      if (!level) continue;
       const out = wide * 1.6 * (still ? 0.8 : 1) * Math.sqrt(level);
       g.fillStyle = c.orange; g.globalAlpha = still ? Math.min(1, level * 1.6) : 1;
       g.beginPath();
       for (let a = 0; a <= 48; a++) { const t = a / 48 * TAU, r = out * lobe(i, t); g.lineTo(x + Math.cos(t) * r, y + Math.sin(t) * r); }
-      g.fill();
+      if (f.note.by === 'app') { g.closePath(); g.strokeStyle = c.orange; g.lineWidth = 5; g.stroke(); } else g.fill();
       g.globalAlpha = 1;
     }
     // each square of the grid gives its piece of each level that goes through it

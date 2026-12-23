@@ -1,5 +1,5 @@
 /* wado, the handpan: the floor of a kata. The nine places are those of the diagram: a line at the foot, one at the head, and the slants between them. A hit is a step: a foot comes down on its place, the line that goes there
-   from the place before it is drawn, and the last steps stay on the floor for a moment, as in the pictures of the feet. The red place is where the kata begins: the low note. A note of the app lights its place.
+   from the place before it is drawn, and the last steps stay on the floor while they ring, as in the pictures of the feet. The red place is where the kata begins: the low note. A note of the app lights its place.
    From github.com/apcanario/wado-ryu at b305f05. The feet of a stance: index.html:2080 (foot_positions). The diagram of a kata: index.html:2094 (jitte_diagram). The lines behind: :317 (.bgfx-topo). The
    spring and the red: tokens.css. The same diagram and the same foot in this look: ../markup/card.html, ../markup/pager.html. */
 .dojo { height: 100%; padding: 0; display: block; }
@@ -18,6 +18,7 @@
 .place:is(:nth-of-type(2), :nth-of-type(5), :nth-of-type(7)) .tread { scale: -1 1; rotate: -14deg; }
 .place[data-hit]::before, .place[data-down]::before { background: color-mix(in srgb, var(--accent) 24%, var(--surface-bg)); border: 2px solid var(--accent-ink); }
 .from:is([data-hit], [data-down])::before { background: var(--accent); border-color: var(--text-primary); }
+.place[data-hit="app"]::before { background: color-mix(in srgb, var(--accent) 46%, var(--surface-bg)); }
 .place[data-down]::before { scale: .86; transition-duration: 80ms, 0s; }
 .place:focus-visible { outline: 2.5px solid var(--accent-ink); outline-offset: 3px; } .from:focus-visible { outline-color: var(--text-primary); }
 .place:disabled { opacity: .5; cursor: default; }

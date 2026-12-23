@@ -18,7 +18,7 @@ export const isStill = part => low.matches || part.hasAttribute('data-still');
 const ringOf = part => +part.dataset.ring || RING;
 const property = (el, name, value) => { if (el.style.getPropertyValue(name) !== String(value)) el.style.setProperty(name, value); };
 /** 1 to 0 over the time of the ring, fast at first as struck steel is, times the strength. */
-export const levelOf = (note, now, ring) => note ? note.strength * Math.max(0, 1 - (now - note.time) / 1000 / ring) ** 2 : 0;
+export const levelOf = (note, now, ring) => note ? note.strength * Math.max(0, 1 - Math.max(0, now - note.time) / 1000 / ring) ** 2 : 0;
 
 // ---- the drawing of a look: { hit(field, note, still), frame(part, fields, still) }, both optional ----
 // frame() is asked for one time when it is put on, at each new size, at each change of the fields, and in each frame while a field sounds. At rest nothing runs.

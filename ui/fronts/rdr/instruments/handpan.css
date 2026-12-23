@@ -6,9 +6,9 @@
 .scope-of > .name { position: absolute; left: 10px; top: 8px; color: var(--c); }
 .screen-of { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* the spiral: the ring of a field is its place in the order, and the ninth ring is at the rim. --s is what the radar has; under it is the strip */
-.orbit { --s: min(100cqw, 100cqh - 34px); --last: calc(var(--fields) - 1); --r: calc((.225 + .215 * (var(--rank) - 1) / (var(--last) - 1)) * var(--s)); --a: calc(var(--rank) / var(--last) * 1turn); position: absolute; width: clamp(48px, 17cqmin, 72px); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: none; translate: -50% -50%; left: calc(50% - var(--r) * sin(var(--a))); top: calc((100% - 34px) / 2 + var(--r) * cos(var(--a))); }
+.orbit { --s: min(100cqw, 100cqh - 34px); --last: calc(var(--fields) - 1); --r: calc((.225 + .2 * (var(--rank) - 1) / (var(--last) - 1)) * var(--s)); --a: calc(var(--rank) / var(--last) * 1turn); position: absolute; width: clamp(48px, 17cqmin, 72px); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: none; translate: -50% -50%; left: calc(50% - var(--r) * sin(var(--a))); top: calc((100% - 34px) / 2 + var(--r) * cos(var(--a))); }
 .orbit[data-centre] { --r: 0px; width: clamp(48px, 20cqmin, 84px); }
-.at-of { position: absolute; left: 50%; top: calc(50% + 9px); translate: -50% 0; font: 400 11px/1.2 var(--mono); color: var(--mut); } .orbit[data-centre] .at-of { top: calc(50% + 12px); }
+.at-of { position: absolute; left: 50%; top: calc(50% + 10px); translate: -50% 0; padding: 0 2px; font: 400 12px/1.15 var(--mono); color: var(--tx); background: color-mix(in srgb, var(--bg) 82%, transparent); } .orbit[data-centre] .at-of { top: calc(50% + 12px); }
 .orbit[data-hit] .at-of, .orbit[data-down] .at-of { color: var(--tx); font-weight: 700; }
 .orbit:focus-visible { outline: 1px solid var(--tx); outline-offset: -3px; box-shadow: inset 0 0 0 5px color-mix(in srgb, var(--tx) 22%, transparent); }
 .orbit:disabled { opacity: var(--dim); cursor: default; }

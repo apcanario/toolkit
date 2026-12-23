@@ -41,11 +41,15 @@ export const look = {
     const said = f => f?.el.textContent.replace(/\s+/g, '') ?? '', square = box.height < W * 1.1, size = Math.max(9.5, W * 0.031), left = W * (square ? 0.045 : 0.06);
     const lines = [['Low', said(fields[0])], ['High', said(fields.at(-1))], ['Edition', String((printed.get(part) ?? 0) + 1).padStart(2, '0')]];
     g.fillStyle = style.getPropertyValue('--type').trim(); g.font = `400 ${size}px ${style.getPropertyValue('--caption')}`; g.textBaseline = 'alphabetic';
-    if (square) for (const [i, [word, value]] of [lines[0], lines[2]].entries()) { g.textAlign = i ? 'right' : 'left'; g.fillText(word, i ? W - left : left, box.height - left - size * 1.3); g.fillText(value, i ? W - left : left, box.height - left); }
-    else { g.textAlign = 'left'; for (const [i, [word, value]] of lines.entries()) { const x = left + (W - 2 * left) * i / 3, y = box.height - W; g.fillText(word, x, y - size * 1.95); g.fillText(value, x, y - size * 0.75); } }
+    g.textAlign = 'left';
+    for (const [i, [word, value]] of lines.entries()) {
+      // over the rule: beside the words in the square format, under them in the high one
+      const x = square ? W * (0.45 + 0.175 * i) : left + (W - 2 * left) * i / 3, y = square ? W * 0.155 : box.height - W;
+      g.fillText(word, x, y - size * 1.95); g.fillText(value, x, y - size * 0.75);
+    }
     if (!last.length) return;
     // the graphic has its box, the square at the foot, and the words have theirs
-    g.save(); g.beginPath(); g.rect(0, box.height - W, W, W); g.clip();
+    g.save(); g.beginPath(); g.rect(0, square ? W * 0.157 : box.height - W, W, W); g.clip();
     rings();
     // where an ink lies on a disc there is the third colour
     for (const [list, colour] of [[at.filter(f => !f.mid), c.cross], [mids, c['on-middle']]]) { g.save(); g.beginPath(); list.forEach(whole); g.clip(); rings(colour); g.restore(); }

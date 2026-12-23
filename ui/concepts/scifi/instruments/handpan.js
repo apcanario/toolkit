@@ -8,7 +8,7 @@ export const look = {
     const g = canvas.getContext('2d'), style = getComputedStyle(canvas), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()])), S = Math.min(W, H * 1.16);
     g.setTransform(k, 0, 0, k, 0, 0);
     g.clearRect(0, 0, W, H);
-    const cx = W / 2, cy = H * 0.56, count = Math.max(1, fields.filter(f => !f.el.hasAttribute('data-centre')).length), high = Math.min(S * 0.34, cy - S * 0.2);
+    const cx = W / 2, cy = H * 0.56, count = Math.max(1, fields.filter(f => !f.el.hasAttribute('data-centre')).length), high = Math.min(S * 0.17, cy - S * 0.2);
     // a place on the dish: r in parts of the ring where the fields are, a in turns from the near edge to the right, up in px
     const at = (r, a, up = 0) => { const near = Math.cos(a * TAU) * r; return [cx + (0.375 + 0.03 * near) * S * Math.sin(a * TAU) * r, cy + 0.275 * S * near - up]; };
     const trail = (r, from, to, up = 0) => { const n = Math.max(3, Math.ceil(Math.abs(to - from) * 64)); return Array.from({ length: n + 1 }, (_, i) => at(r, from + (to - from) * i / n, up)); };
@@ -37,12 +37,12 @@ export const look = {
     for (const q of [...all].sort((a, b) => a.near - b.near)) {
       const inner = q.mid ? 0 : 0.76, outer = q.mid ? 0.3 : 1.24, a0 = q.mid ? 0 : q.turn - half, a1 = q.mid ? 1 : q.turn + half;
       const key = q.mid ? trail(outer, 0, 1) : [...trail(outer, a0, a1), ...trail(inner, a1, a0)];
-      draw(key, { fill: q.down ? c.full : q.v ? c.lit : c.glass, stroke: q.v || q.down ? c.beam : c.trace, wide: q.v || q.down ? 1.75 : 1, close: true });
+      draw(key, { fill: q.down || q.v > 0.55 && !q.app ? c.full : q.v ? c.lit : c.glass, stroke: q.v || q.down ? c.beam : c.trace, wide: q.v || q.down ? 1.75 : 1, close: true });
       draw(trail(outer, a0, a1), { stroke: c.beam, wide: q.down ? 4 : 2, alpha: q.v || q.down ? 1 : 0.75 });
       if (!q.open) continue;
-      const up = high * (0.55 + 0.45 * q.note.strength) * (q.mid ? 1.15 : 1) * (still ? 0.5 : q.open);
-      // the pane: from the outer edge of the piece, its light runs up and thins out
-      const foot = q.mid ? [at(outer, 0.25), at(outer, -0.25)] : trail(1, a0, a1), head = foot.map(([x, y]) => [x + (x - cx) * 0.1 * q.open, y - up]), low = Math.max(...foot.map(p => p[1])), light = g.createLinearGradient(0, low, 0, low - up);
+      const up = high * (0.55 + 0.45 * q.note.strength) * (q.mid ? 1.05 : 0.68) * (still ? 0.5 : q.open);
+      // the pane faces the person: it is as wide as its piece and stops under the name behind it
+      const r = q.el.getBoundingClientRect(), wide = r.width * (q.mid ? 0.62 : 0.56), bx = r.x + r.width / 2 - box.x, by = r.y + r.height / 2 - box.y - r.height * (q.mid ? 0.1 : 0.16), foot = Array.from({ length: 9 }, (_, i) => [bx - wide + wide * i / 4, by + 5 * (1 - ((i - 4) / 4) ** 2)]), head = foot.map(([x, y]) => [bx + (x - bx) * (1 + 0.12 * q.open), y - up]), low = Math.max(...foot.map(p => p[1])), light = g.createLinearGradient(0, low, 0, low - up);
       if (q.app) { for (let i = 0; i <= 8; i++) { const p = foot[Math.round(i / 8 * (foot.length - 1))]; draw([p, [p[0], p[1] - up * (0.5 + 0.3 * (i % 3) / 2)]], { stroke: c.beam, alpha: q.v }); } continue; }
       light.addColorStop(0, c.full); light.addColorStop(0.5, c.lit); light.addColorStop(1, c.full);
       const alpha = still ? q.open : Math.min(1, q.open + 0.25);

@@ -1,5 +1,5 @@
 /* portfolio, the handpan: a survey of nine peaks. The land is one: the contour lines go round each peak and join between them. Where a hand strikes, the land comes up, the top of the peak floods with the one
-   orange, and a wave goes out through the lines of all the others. A low note is a broad hill, a high one a steep top. A note of the app lifts the land and has no orange.
+   orange, and a wave goes out through the lines of all the others. A low note is a broad hill, a high one a steep top. A note of the app lifts the land and draws one orange line round its peak.
    From github.com/apcanario/portfolio at e51b659. The land and its lines: tools/topo.py:110 (_field), :280 (_lines), :640 (home_terrain). The cross, the code and the orange plate of a peak: :600-625 and
    design/theme.css:359-373. */
 .survey-of { height: 100%; border-block-width: var(--band-rule); }
@@ -15,7 +15,7 @@
 .cross-of { position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; translate: -50% -50%; fill: none; }
 .cross-of .xo { stroke: var(--x-edge); stroke-width: 6; } .cross-of .x { stroke: var(--orange); stroke-width: 3.2; }
 /* the code of the peak on the ground, and its count on orange */
-.tag-of { position: absolute; left: calc(50% + 11px); top: calc(50% - 15px); display: flex; font: 700 12px/16px var(--mono); }
+.tag-of { position: absolute; left: calc(50% + 13px); top: calc(50% - 10px); display: flex; font: 700 15px/19px var(--mono); box-shadow: 0 0 0 2px var(--ground); }
 .code-of { padding: 0 3px; background: var(--ground); color: var(--ink); } .count-of { padding: 0 3px; background: var(--orange); color: var(--on-orange); }
 .summit[data-hit="hand"] .cross-of .x { stroke: var(--on-orange); } .summit[data-hit="hand"] .cross-of .xo { stroke: none; }
 .summit[data-down] .code-of { background: var(--ink); color: var(--ground); }

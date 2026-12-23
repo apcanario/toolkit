@@ -10,6 +10,8 @@ export const look = {
     const open = 5 + Math.round(5 * note.strength), down = FRAMES - open;
     if (still) run(roll, [step(0, { visibility: 'hidden' }), step(FRAMES, { visibility: 'hidden' })], time);
     else run(roll, [step(0, up(deep)), ...Array.from({ length: down }, (_, i) => step(open + i, up(Math.round(deep / 8 * (1 - (i + 1) / down)) * 8))), step(FRAMES, up(0))], time);
+    // the blow: the whole window is two dots lower for one picture, and who is in it jumps
+    if (!still) { run(field, [{ translate: '0 4px' }, { translate: '0 4px' }], { duration: FRAME }); for (const el of [one, two]) if (el) el.animate([step(0, { transform: 'translateY(-8px)' }), step(FRAMES, { transform: 'translateY(-8px)' })], { duration: FRAME * 2 }); }
     if (cat) run(cat, [step(0, { visibility: 'visible' }), step(FRAMES, { visibility: 'visible' })], time);
     if (!still) for (const [el, first] of [[one, 0], [two, 1]]) run(el, Array.from({ length: 9 }, (_, i) => step(i * 2, { visibility: i % 2 === first ? 'hidden' : 'visible' })), time);
     // the others have one picture: they go up by two dots with the beat

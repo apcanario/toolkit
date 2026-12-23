@@ -70,7 +70,7 @@ def academy():
         poly = turned(plate)
         cx, cy = core(poly)
         cut = [(cx + (x - cx) * .965, cy + (y - cy) * .965) for x, y in poly]
-        lines = "".join(f'<path d="{soft([(cx + (x - cx) * k, cy + (y - cy) * k) for x, y in poly])}"/>' for k in (.44, .55, .66, .77, .88, .97))
+        lines = "".join(f'<path d="{soft([(cx + (x - cx) * k, cy + (y - cy) * k) for x, y in poly])}"/>' for k in (.5, .66, .82, .97))
         groups += f'<g class="plate" style="--o:{n(cx)}px {n(cy)}px"><path class="floor" d="{soft(cut)}"/><g class="grow">{lines}</g></g>'
         x0, y0, x1, y1 = min(p[0] for p in cut), min(p[1] for p in cut), max(p[0] for p in cut), max(p[1] for p in cut)
         shape = ", ".join(f"{n((x - x0) / (x1 - x0) * 100)}% {n((y - y0) / (y1 - y0) * 100)}%" for x, y in cut)
@@ -81,7 +81,7 @@ def academy():
     for poly in ([(136, 14), (142, -8), (150, -14), (158, -8), (164, 14)], [(238, 32), (268, 10), (284, 20), (278, 48), (262, 62)], [(262, 258), (282, 272), (284, 300), (264, 304), (236, 288)], [(142, 306), (158, 306), (150, 326)]):
         for one in [poly] + ([flip(poly)] if poly[0][0] > 200 else []):
             cx, cy = core(one)
-            for k in (1, .66, .33):
+            for k in (1, .55):
                 out += f'<path d="{soft([(cx + (x - cx) * k, cy + (y - cy) * k) for x, y in one])}"/>'
     shell = f'<svg class="shell" viewBox="0 -16 {W} 344" aria-hidden="true"><g class="limbs">{out}</g><path class="rim" d="{soft([(150, 16), (232, 24), (276, 88), (294, 160), (276, 232), (232, 296), (150, 308), (68, 296), (24, 232), (6, 160), (24, 88), (68, 24)])}"/>{groups}</svg>'
     inside = f'<span class="mark">{NAME.format(oct="low")}</span>'
@@ -158,7 +158,7 @@ def fantasy():
     css.write_text(f"{text}{start}\n.wreath {{ background-image: url(data:image/webp;base64,{base64.b64encode(data).decode()}); }}\n", "utf-8")
     inside = f'<i class="spill-of"></i><i class="fire-of"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><span class="rune">{NAME.format(oct="deg")}</span>'
     moon = f'<i class="spill-of"></i><i class="fire-of"></i><i class="cover-of day c-three"></i><i class="cover-of dark c-three-dark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><span class="rune">{NAME.format(oct="deg")}</span>'
-    write("concepts/fantasy", "handpan.html", f'<div data-el="handpan" class="block lamp-of"><i class="skin vein"></i>{TUNING.format(css="title")}<div class="wheel"><i class="well"></i>{field("eye moon-of", moon, True)}{field("eye", inside)}<i class="wreath day"></i></div></div>')
+    write("concepts/fantasy", "handpan.html", f'<div data-el="handpan" class="block lamp-of"><i class="skin vein"></i>{TUNING.format(css="title")}<div class="wheel"><i class="well"></i>{field("eye moon-of", moon, True)}{field("eye", inside)}<i class="wreath day"></i><i class="wreath day near-of"></i></div></div>')
 
 
 if __name__ == "__main__":
