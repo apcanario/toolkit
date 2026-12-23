@@ -33,6 +33,10 @@ MIXER = [("number-drag", "tempo", "Tempo", 'min="60" max="180" value="96"'), ("d
          ("fader", "drums", "Drums", 'min="0" max="100" value="74"'), ("fader", "bass", "Bass", 'min="0" max="100" value="66"'), ("fader", "keys", "Keys", 'min="0" max="100" value="48"')]
 
 
+
+HUES = {"drums": 1, "bass": 2, "keys": 3, "tone": 4, "echo": 5, "space": 6}  # the number of a colour, for a look that has one for each voice
+
+
 def mixer(own: Path) -> tuple[str, str]:
     """The seven parts in the markup of a look, and the classes of the ground they stand on: those of the dial but for `v`, which is for what is drawn."""
     out, ground = [], ""
@@ -46,7 +50,7 @@ def mixer(own: Path) -> tuple[str, str]:
         ground = " ".join(c for c in root if c != "v")
         at = (int(value) - int(re.search(r'min="(\d+)"', limits)[1])) / (int(re.search(r'max="(\d+)"', limits)[1]) - int(re.search(r'min="(\d+)"', limits)[1]))
         markup = pads.dress(bare, look.replace(f'class="{" ".join(root)}"', 'class="v"', 1))
-        out.append(markup.replace("<div ", f'<div data-name="{name}" style="--at:{at:.5g}" ', 1))
+        out.append(markup.replace("<div ", f'<div data-name="{name}"{f' data-hue="{HUES[name]}"' if name in HUES else ""} style="--at:{at:.5g}" ', 1))
     return "".join(out), ground
 
 

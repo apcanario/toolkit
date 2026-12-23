@@ -30,7 +30,11 @@
 [data-part="dial"] [data-el="input"][type="number"] { position: absolute; z-index: 1; left: 0; top: 0; width: calc(100% - 64px); height: 100%; margin: 0; padding: 0 0 0 14px; border: 0; outline: 0; border-radius: 0; background: none; text-align: left; -webkit-appearance: none; appearance: none; -moz-appearance: textfield; user-select: text; -webkit-user-select: text; font-variant-numeric: tabular-nums; }
 [data-part="dial"] [data-el="input"][type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
 [data-part="dial"] [data-scale] { position: absolute; right: 12px; top: 10px; bottom: 10px; width: 40px; }
+/* a finger that covers the value: the same words stand at the foot of what it holds, or over the number between its name and its unit. A look gives them its letters and its ground */
+[data-part="dial"][data-said]::after { content: attr(data-said); position: absolute; z-index: 3; left: 50cqw; bottom: calc(var(--inset) + 4px); translate: -50% 0; padding: 0 8px; white-space: nowrap; line-height: 26px; pointer-events: none; }
+[data-part="dial"][data-said]:not([data-form])::after { bottom: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - var(--over-it) - 96px) / 2)); }
+[data-part="dial"][data-form="number"][data-said]::after { bottom: auto; top: calc(var(--inset) - 7px); }
 /* a line with no height at the place of the value */
 [data-part="dial"] [data-mark] { position: absolute; left: 0; right: 0; bottom: 0; height: 0; translate: 0 calc(var(--at, 0) * (20px - 100cqh)); }
-/* for the look: --to is the middle of the thumb, from the foot of the track, and the place of the mark from the foot of the scale */
-[data-part="dial"][data-form="fader"] > [data-el="surface"] > * { --to: calc(14px + var(--at, 0) * (100cqh - 28px)); } [data-part="dial"][data-form="number"] > [data-el="surface"] > * { --to: calc(var(--at, 0) * (100cqh - 20px)); }
+/* for the look: --mid is the middle of the thumb; --to is how high the track is full: up to there, but nothing at the least and all of it at the most. For a number --to is the place of the mark. All from the foot */
+[data-part="dial"][data-form="fader"] > [data-el="surface"] > * { --mid: calc(14px + var(--at, 0) * (100cqh - 28px)); --to: calc(var(--mid) - 14px * max(0, 1 - 12 * var(--at, 0)) + 14px * max(0, 12 * var(--at, 0) - 11)); } [data-part="dial"][data-form="number"] > [data-el="surface"] > * { --to: calc(var(--at, 0) * (100cqh - 20px)); }

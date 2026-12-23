@@ -7,13 +7,15 @@
 .v-hand::before { content: ""; position: absolute; left: calc(50% - 1px); top: 10cqh; width: 2px; height: 24cqh; background: var(--fg); }
 .v-point, .v-thumb::after, .v-mark::after { content: ""; position: absolute; background: var(--fg); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } .v-point { left: calc(50% - 9px); top: 1cqh; width: 18px; height: 18px; }
 .v-cells { position: absolute; inset: 0; display: block; background: linear-gradient(var(--line-2), var(--line-2)); --gaps: linear-gradient(90deg, #000 16.7px, transparent 0 19.6px, #000 0 36.3px, transparent 0 39.2px, #000 0), linear-gradient(0deg, #000 calc(100% - 3px), transparent 0); -webkit-mask: var(--gaps); mask: var(--gaps); -webkit-mask-size: 100% 100%, 100% 10%; mask-size: 100% 100%, 100% 10%; -webkit-mask-composite: source-in; mask-composite: intersect; }
-.v-heat { background: linear-gradient(0deg, color-mix(in srgb, var(--c) 34%, var(--card)), var(--c)); clip-path: inset(calc(100cqh - var(--to)) 0 0 0); }
+.v-heat { background: linear-gradient(0deg, color-mix(in srgb, var(--c) 34%, var(--card)), var(--c)); clip-path: inset(calc(100cqh - round(var(--at) * 10, 1) * 10cqh) 0 0 0); }
 .v-thumb::before { content: ""; position: absolute; inset: 12.5px 0; background: var(--fg); } .v-thumb::after { left: 16px; top: 2px; width: 24px; height: 24px; }
 .v-meter { background: repeating-linear-gradient(0deg, var(--line-2) 0 5px, transparent 5px 8px); } .v-level { background: repeating-linear-gradient(0deg, var(--c) 0 5px, transparent 5px 8px); } .v-peak { background: var(--fg); }
 .v-number { border: 1.5px solid var(--c); border-radius: 2px; background: color-mix(in srgb, var(--c) var(--node), var(--card)); } .v-digits { color: var(--fg); font: 400 42px/1 var(--mono); letter-spacing: -.06em; caret-color: var(--c); }
 .v-ruler { position: absolute; inset: 0; border-right: 1.5px solid var(--muted); background: linear-gradient(var(--muted) 1px, transparent 1px) 100% 0 / 8px calc((100% - 1px) / 12) repeat-y, linear-gradient(var(--muted) 1px, transparent 1px) 100% 0 / 16px calc((100% - 1px) / 2) repeat-y; }
 .v-scale .v-run { position: absolute; inset: 0 -1px 0 auto; width: 4px; background: linear-gradient(0deg, var(--c) var(--to), transparent 0); } .v-mark::before { content: ""; position: absolute; right: 0; top: -1px; width: 26px; height: 2px; background: var(--fg); } .v-mark::after { right: -8px; top: -8px; width: 16px; height: 16px; }
 /* the lines take the hand: they get a tint */
-[data-down] .v-core { background: color-mix(in srgb, var(--c) 46%, var(--card)); } [data-down] :is(.v-point), [data-down] :is(.v-thumb, .v-mark)::after { background: var(--c); } [data-down] > .v-number { background: color-mix(in srgb, var(--c) var(--band), var(--card)); }
+[data-down] .v-core { background: color-mix(in srgb, var(--c) 46%, var(--card)); } [data-down] :is(.v-point), [data-down] :is(.v-thumb, .v-mark)::after { background: var(--c); } [data-down] .v-thumb::before { inset-block: 11.5px; background: var(--c); } [data-down] .v-mark::before { height: 4px; translate: 0 -1px; background: var(--c); } [data-down] > .v-number { background: color-mix(in srgb, var(--c) var(--band), var(--card)); }
 [data-focus] > :is(.v-dial, .v-fader), [data-typing] > .v-number { outline: 2px solid var(--gold); outline-offset: 3px; }
 .v:is([aria-disabled="true"], :has(:disabled)) > * { opacity: .45; }
+/* the value beside a finger that covers it */
+.v::after { font: 400 18px/1 var(--mono); background: var(--card); border-radius: 0; box-shadow: 0 0 0 1px currentColor; }

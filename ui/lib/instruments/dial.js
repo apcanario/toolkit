@@ -12,6 +12,7 @@ const PART = 'dial', ROOTS = Symbol.for('toolkit.lib.roots');
 const WAY = 220, NUMBER_WAY = 400;     // px from one end to the other
 const SLOP = 3;                        // px that a finger that taps may move
 const ASIDE = 72, FINE = 0.2;          // px to the side that make a drag fine, and how much of it counts then
+const COVER = 26;                      // px round the value where a finger is on it
 const TWICE = 350, NEAR = 24;          // ms and px between two taps that are one double tap
 const fingers = new Map(), taps = new WeakMap(), rolled = new WeakMap(), before = new WeakMap(), heard = new WeakSet(); // pointerId -> finger; part -> its last tap; part -> the rest of the wheel; part -> the value before one types; elements with a listener of their own
 let own = false, tapped = false;       // a change that the library itself sends; a focus that comes from a tap
@@ -39,6 +40,7 @@ function show(part) {
   if (part.dataset.text) out ? write(out, part.dataset.text.replace('{value}', input.value)) : set(input, 'aria-valuetext', part.dataset.text.replace('{value}', input.value));
   const words = out?.textContent.trim();
   if (words) set(input, 'aria-valuetext', words);
+  if (part.hasAttribute('data-said')) say(part);
 }
 /** One change: the app hears it first, in the task of the input, and may refuse it. */
 function change(part, value, by, fine = false) {
@@ -55,6 +57,17 @@ function done(part) { own = true; try { inputOf(part).dispatchEvent(new Event('c
 const once = (part, value, by) => { const other = change(part, value, by); if (other) done(part); return other; };
 
 // ---- a finger ----
+/** Where the value stands: the output, or the digits of a number. Read when a finger comes down: nothing of it moves while the finger is there. */
+function placeOfValue(part) {
+  const input = inputOf(part), r = (named(part, 'value') ?? input).getBoundingClientRect();
+  return isNumber(input) ? { left: r.left, right: r.left + r.width * 0.62, top: r.top, bottom: r.bottom } : { left: r.left, right: r.right, top: r.top - COVER, bottom: r.bottom + COVER };
+}
+const say = part => set(part, 'data-said', named(part, 'value')?.textContent.trim() ?? inputOf(part).value);
+/** A finger that covers the value gets its words in another place: data-said, drawn by dial.css. */
+function cover(part, f, e) {
+  const { left, right, top, bottom } = f.words, over = e.pointerType !== 'mouse' && e.clientX > left && e.clientX < right && e.clientY > top && e.clientY < bottom;
+  if (over) say(part); else part.removeAttribute('data-said');
+}
 const wayOf = (part, input) => {
   const track = part.querySelector('[data-thumb]');
   return +part.dataset.way || (track ? named(part, 'surface').clientHeight - track.offsetHeight : 0) || (isNumber(input) ? NUMBER_WAY : WAY);
@@ -66,6 +79,7 @@ function lift(e, whole = true) {
   const { part } = f;
   part.removeAttribute('data-down');
   part.removeAttribute('data-fine');
+  part.removeAttribute('data-said');
   if (f.told) done(part);
   if (f.moved || !whole || !part.isConnected || offPart(part)) return;
   // a tap: two of them give the standard value. One on a number types it
@@ -124,8 +138,8 @@ define(PART, {
       const part = partOf(e, PART), surface = part && named(part, 'surface');
       // a second finger on the same one is not heard
       if (!surface?.contains(e.target) || e.button || offPart(part) || [...fingers.values()].some(f => f.part === part)) return;
-      fingers.set(e.pointerId, { part, x: e.clientX, y: e.clientY, last: e.clientY, raw: null, way: 1, moved: false, told: false });
-      if (!isControlled(part)) set(part, 'data-down', '');
+      fingers.set(e.pointerId, { part, x: e.clientX, y: e.clientY, last: e.clientY, raw: null, way: 1, moved: false, told: false, words: placeOfValue(part) });
+      if (!isControlled(part)) { set(part, 'data-down', ''); cover(part, fingers.get(e.pointerId), e); }
       // it has the finger until it goes up, also outside it and outside the window
       try { surface.setPointerCapture(e.pointerId); } catch { /* an event that a script made has no pointer */ }
     },
@@ -146,6 +160,7 @@ define(PART, {
       f.last = e.clientY;
       const [min, max] = ends(input), value = min + clamp(f.raw) * (max - min);
       if (change(part, value, 'hand', fine)) f.told = true;
+      if (!isControlled(part)) cover(part, f, e);
     },
     pointerup: lift,
     pointercancel: e => lift(e, false),

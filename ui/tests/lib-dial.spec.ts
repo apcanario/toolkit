@@ -274,6 +274,23 @@ test.describe('touch', () => {
     await f.down(1, s); await f.up(1); await f.down(1, s); await f.up(1);
     expect(await value(page)).toBe(40);
   });
+  test('a finger that covers the value gets its words in another place, on a dial and on a number; they go when it goes', async ({ page }) => {
+    await open(page, [DIAL, NUMBER]);
+    const s = await surface(page), n = await surface(page, 1), f = await hand(page), said = (i = 0) => page.evaluate(i => { const p = document.querySelectorAll('[data-part="dial"]')[i], c = getComputedStyle(p, '::after'); return [p.getAttribute('data-said'), c.content.includes(String(p.getAttribute('data-said')))]; }, i);
+    await f.down(1, s); await f.move(1, { x: s.x, y: s.y - 20 });
+    expect((await said())[0]).toBe(null);
+    await f.move(1, { x: s.x, y: s.y - 74 });
+    await expect.poll(() => said()).toEqual([`${groovebox(40, 74, 0, 100)} %`, true]);
+    await f.move(1, { x: s.x, y: s.y - 78 });
+    await expect.poll(async () => (await said())[0]).toBe(`${groovebox(40, 78, 0, 100)} %`);
+    await f.move(1, { x: s.x, y: s.y - 10 });
+    await expect.poll(async () => (await said())[0]).toBe(null);
+    await f.up(1);
+    await f.down(1, { x: n.x - n.w / 2 + 30, y: n.y }); await f.move(1, { x: n.x - n.w / 2 + 30, y: n.y - 23 });
+    await expect.poll(() => said(1)).toEqual(['102', true]);
+    await f.up(1);
+    expect((await said(1))[0]).toBe(null);
+  });
   test('the time from the touch to the event in a drag of 120 moves: the same task, and the library takes under 2 ms of it', async ({ page }) => {
     await open(page, [DIAL.replace('step', 'x').replace('max="100"', 'max="100" step="any"')]);
     const s = await surface(page), f = await hand(page), middle = (l: number[]) => [...l].sort((a, b) => a - b)[l.length >> 1].toFixed(2), worst = (l: number[]) => Math.max(...l).toFixed(2);

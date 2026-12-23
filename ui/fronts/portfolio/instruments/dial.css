@@ -15,6 +15,8 @@
 .v-ruler { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, var(--ink) 0 1.5px, transparent 1.5px 10%) 100% 100% / 12px 100% no-repeat, linear-gradient(var(--ink), var(--ink)) 100% 0 / 1.5px 100% no-repeat; } .v-scale .v-run { position: absolute; inset: 0 0 0 auto; width: 5px; background: linear-gradient(0deg, var(--ink) var(--to), transparent 0); }
 .v-mark::before { content: ""; position: absolute; left: 0; right: 0; top: -1.5px; height: 3px; background: var(--orange); } .v-mark::after { content: ""; position: absolute; left: 0; top: -8px; width: 16px; height: 16px; border: 2px solid var(--x-edge); background: var(--orange); }
 /* a press is the other colour, at once */
-[data-down] .v-point, [data-down] .v-thumb::before, [data-down] .v-mark::after { background: var(--ink); } [data-down] .v-plus { stroke: var(--ground); }
+[data-down] .v-point, [data-down] .v-thumb::before, [data-down] .v-mark::after { background: var(--ink); } [data-down] .v-dial .v-line, [data-down] .v-mark::before { background: var(--ink); } [data-down] .v-plus { stroke: var(--ground); }
 [data-focus] > :is(.v-dial, .v-fader), [data-typing] > .v-number { outline: 3px solid var(--ink); outline-offset: 3px; }
 .v:is([aria-disabled="true"], :has(:disabled)) > * { opacity: .4; }
+/* the value beside a finger that covers it */
+.v::after { font: 900 20px/1 var(--sans); font-stretch: 70%; color: var(--on-orange); background: var(--orange); border-radius: 0; box-shadow: 0 0 0 1px currentColor; }

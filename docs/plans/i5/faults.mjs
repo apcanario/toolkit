@@ -29,6 +29,7 @@ export const FAULTS = [
   { name: 'the end of a drag is not said', file: JS, from: 'if (f.told) done(part);', to: '' },
   { name: 'a tap leaves the mark of the focus', file: JS, from: '      tapped = true;\n', to: '' },
   { name: 'a drag scrolls the page', file: CSS, from: ' touch-action: none;', to: '' },
+  { name: 'a finger covers the value and nobody says it', file: JS, from: 'if (over) say(part); else', to: '' },
   { name: 'the peak is not held', file: METER, from: 'else if (now - m.held > HOLD)', to: 'else' },
   { name: 'the frames go on at rest', file: METER, from: 'if (!m.now && !m.high && !m.peak) seen.delete(part);', to: '' },
   { name: 'a high number between two frames is lost', file: METER, from: 'm.high = Math.max(m.high, v);', to: 'm.high = v;' },

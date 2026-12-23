@@ -19,4 +19,4 @@ h2 { padding: 2px 0 10px; font-size: 15px; font-weight: 600; }
 figure { width: 100%; max-width: 400px; } figcaption { padding-bottom: 6px; color: var(--quiet); }
 @media (min-width: 1080px) { .row { grid-template-columns: repeat(3, 334px); justify-content: start; } }
 @media (min-width: 1400px) { section:last-of-type > .row { grid-template-columns: repeat(4, 334px); } }
-.host { container-type: size; height: 532px; overflow: hidden; }
+.host { container-type: size; height: 540px; overflow: hidden; }
