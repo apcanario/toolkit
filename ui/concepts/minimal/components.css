@@ -47,7 +47,7 @@ h2, h3 { font: inherit; }
 .rank { display: flex; flex-direction: column-reverse; } .rank > .item { flex: 1 0 44px; display: flex; align-items: center; padding: 0 var(--edge); }
 .set { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .set > .item { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 4px; padding: 0 0 10px var(--edge); } .set > .item > .mark { order: -1; }
 
-.rank > .item[aria-checked="true"] { flex-grow: 2.500; padding-bottom: .12em; } .rank > .item[aria-checked="true"]:last-of-type { padding-bottom: .1em; } .rank > .item:last-of-type:not([aria-checked="true"]) { align-items: flex-start; padding-top: 10px; }
+.rank > .item[aria-checked="true"] { flex-grow: 2.500; padding-bottom: .12em; } .rank > .item[aria-checked="true"]:last-of-type { padding-bottom: .16em; } .rank > .item:last-of-type:not([aria-checked="true"]) { align-items: flex-start; padding-top: 10px; }
 @container (max-height: 215px) { .picks > .rank { --large: min(22.500cqw, 18.500cqh); } }
 
 /* ---- Switch: on is large, and its mark is full ---- */
