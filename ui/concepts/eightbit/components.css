@@ -152,4 +152,7 @@ button, summary { font: inherit; color: inherit; border: 0; background: none; cu
 .note { position: fixed; inset: 16px 0 auto; margin: 0 auto; width: fit-content; min-width: min(344px, 100% - 16px); max-width: calc(100% - 16px); padding: 12px 12px 12px 12px; border: 0; background: none; color: var(--fg); overflow: visible; align-items: center; gap: 8px; --in: 4px 4px 4px; translate: 100vw 0; transition: translate var(--walk) var(--steps-6), display var(--walk) allow-discrete, overlay var(--walk) allow-discrete; }
 .note:popover-open { display: flex; translate: 0 0; } @starting-style { .note:popover-open { translate: 100vw 0; } } .said { flex: 1; font-family: var(--slim); } .note .plate { padding-inline: 10px; } .note .shut-it { width: 44px; padding-inline: 14px 0; } .note .plate .k { fill: currentColor; } .note > .fly .r { fill: var(--fg); } .note > .fly .o { fill: var(--hue); }
 
+/* the narrowest tile of a phone: the rows of three take the border of the screen too, so that a word keeps its air */
+@container (max-width: 165px) { .at-tabs .cells { width: calc(var(--w) + 12px); margin: 0 -6px; } .at-tabs .shops { grid-template-columns: 44px 58px minmax(0, 1fr); } .at-choice :is(.floor, .stacks) { --third: round(down, (var(--w) + 8px) / 3, 2px); margin-inline: -6px; } }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } .lodge-of, .note { translate: 0 0; } .street:has(:active) .walker { translate: 0 0; } .enamel:has([aria-invalid="true"]) { translate: 0 0; } }
