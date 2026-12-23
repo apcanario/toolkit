@@ -1,0 +1,21 @@
+/* esc, the harmony pad: the row of moods of the app, as steps of glass over the lagoon. A note that fits the chord is a raised chip; under a finger it sinks and its word glows, as each chosen chip of the app. A note
+   between two of them is the water between, with its name.
+   From github.com/apcanario/esc at 167b026: front/parts.css:5 (.raise), :30-33 (.chips, a chip that is on), :57-64 (raised and pressed are two layers), style.css (the title in Instrument Serif). */
+.pool-of { --base: linear-gradient(170deg, var(--b1), color-mix(in srgb, var(--b1), var(--b2)) 55%, var(--b2)); border-radius: var(--card-radius); overflow: hidden; color: var(--fg); font: 400 var(--text-m)/1.4 var(--font); }
+.tune { display: flex; align-items: baseline; justify-content: space-between; padding: 0 6px; font-family: var(--font-display); white-space: nowrap; }
+.chord-is { font-size: 38px; line-height: 40px; } .then-is { font-size: 19px; font-style: italic; opacity: var(--muted-opacity); } .then-is::before { content: "then "; }
+.steps { border-radius: var(--radius); }
+.step-of { display: flex; align-items: center; padding: 0 20px; font-size: 12px; line-height: 1; white-space: nowrap; }
+.step-of[data-wide] { font-size: var(--text-l); font-weight: var(--control-weight); }
+.step-of::before { content: ""; position: absolute; inset: 1px 5px; border-radius: var(--radius-pill); border: var(--border) solid transparent; }
+.step-of[data-wide]::before { inset: 3px 5px; border-radius: var(--radius); border-color: var(--line); background: var(--surface); box-shadow: 2px 3px 7px color-mix(in srgb, var(--b1) 60%, transparent), inset 0 1px 0 var(--line-sunk); }
+.step-of[data-hit]::before { border: var(--chip-on-border); background: var(--chip-on-bg); box-shadow: var(--shadow-pressed); }
+.step-of[data-hit] { color: var(--accent); text-shadow: var(--chip-glow); }
+.step-of:not([data-wide]) > .nm { opacity: .92; }
+.halo { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 64px; height: 64px; translate: -50% 50%; border-radius: 50%; border: 1.5px solid var(--ring); background: radial-gradient(circle closest-side, transparent 60%, color-mix(in srgb, var(--ring) 34%, transparent)); opacity: 0; transition: opacity var(--time-release) ease; }
+.halo[data-down] { opacity: 1; transition-duration: 0s; }
+[data-focus] .steps { outline: 2px solid var(--focus); outline-offset: 3px; } .step-of[data-chosen]::before { border: 2px solid var(--focus); }
+[data-focus] .steps::after { content: ""; position: absolute; background: var(--focus); border-radius: 2px; }
+[data-focus="x"] .steps::after { left: calc(var(--x) * 100%); bottom: 0; width: 3px; height: 20px; margin-left: -1.5px; } [data-focus="y"] .steps::after { right: 0; bottom: calc(var(--y) * 100%); width: 20px; height: 3px; margin-bottom: -1.5px; }
+.pool-of[aria-disabled="true"] .steps { opacity: var(--disabled-opacity); }
+@media (prefers-reduced-motion: reduce) { .halo { transition: none; } }

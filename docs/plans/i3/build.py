@@ -55,7 +55,7 @@ def dress(bare: str, look: str) -> str:
 
 def page() -> str:
     lib = board.small((UI / "lib" / "lib.css").read_text("utf-8") + (LIB / "touch-pad.css").read_text("utf-8"))
-    head, sections, script, names = [], [], [pan.module(UI / "lib" / "core.js", "core"), pan.module(LIB / "touch-pad.js", "pads")], []
+    head, sections, script, names = [], [], [pan.module(UI / "lib" / "core.js", "core"), pan.module(LIB / "frames.js", "frames"), pan.module(LIB / "touch-pad.js", "pads")], []
     for part, title in PADS:
         bare, groups = (LIB / f"{part}.html").read_text("utf-8"), []
         for group, folders in LOOKS:

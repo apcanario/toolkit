@@ -3,7 +3,7 @@
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const JS = 'lib/instruments/handpan.js', CSS = 'lib/instruments/instruments.css', HTML = 'lib/instruments/handpan.html';
+const JS = 'lib/instruments/handpan.js', FRAMES = 'lib/instruments/frames.js', CSS = 'lib/instruments/instruments.css', HTML = 'lib/instruments/handpan.html';
 export const FAULTS = [
   { name: 'the event leaves in a later task', file: JS, from: "if (send(part, { value: valueOf(field), strength, at, by, item: field })) show(part, field, { strength, at, by });", to: "setTimeout(() => { if (send(part, { value: valueOf(field), strength, at, by, item: field })) show(part, field, { strength, at, by }); });" },
   { name: 'a second finger is not heard', file: JS, from: 'if (!part || e.button) return;', to: 'if (!part || e.button || !e.isPrimary) return;' },
@@ -16,7 +16,7 @@ export const FAULTS = [
   { name: 'each field is a tab stop', file: JS, from: "rove(fields, fields.find(f => f.getAttribute('tabindex') === '0'));", to: '' },
   { name: 'a field that is off plays', file: JS, from: 'if (isOff(field)) return;\n  const r', to: 'const r' },
   { name: 'the app cannot refuse', file: JS, from: 'at, by, item: field })) show(', to: 'at, by, item: field }) || true) show(' },
-  { name: 'less motion is not told to the look', file: JS, from: 'low.matches || ', to: '' },
+  { name: 'less motion is not told to the look', file: FRAMES, from: 'low.matches || ', to: '' },
   { name: 'the place is from the corner', file: JS, from: '/ r.width * 2 - 1)', to: '/ r.width)' },
   { name: 'a hit never ends', file: JS, from: "field.removeAttribute('data-hit');", to: '' },
   { name: 'a note of the app sends an event', file: JS, from: "if (field) show(part, field, { strength,", to: "if (field) send(part, { value: valueOf(field) }), show(part, field, { strength," },

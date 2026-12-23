@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pads</title>
+<style>
+{{css}}
+{{faces}}
+</style>
+</head>
+<body>
+<header><h1>Pads</h1><nav aria-label="Pads"><a href="#touch-pad">Touch</a><a href="#harmony-pad">Harmony</a></nav><div role="group" aria-label="Page"><button id="sound" type="button" aria-pressed="true">Sound</button><button id="chord" type="button">Next chord</button><button id="dark" type="button" aria-pressed="false">Dark</button></div></header>
+<main>
+{{body}}
+</main>
+<script type="application/json" id="sheets">{{sheets}}</script>
+<script>
+{{script}}
+</script>
+</body>
+</html>

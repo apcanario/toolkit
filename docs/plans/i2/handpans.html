@@ -410,7 +410,7 @@ transform: translateY(104%); transition: transform var(--motion-sheet), display 
 .round .back { transform: rotate(135deg); translate: 2px 0; }
 .entry { align-self: stretch; flex: 1; display: flex; flex-direction: column; max-width: 360px; width: 100%; margin: 0 auto; }
 .entry .caption { margin: 0 0 6px 8px; }
-.entry .field { flex: 1; min-height: 60px; padding: 0 18px; border-radius: var(--card-radius); font: 400 clamp(56px, 46cqh, 104px)/1 var(--font-display); text-align: center; }
+.entry .field { will-change: transform; flex: 1; min-height: 60px; padding: 0 18px; border-radius: var(--card-radius); font: 400 clamp(56px, 46cqh, 104px)/1 var(--font-display); text-align: center; }
 .hint { flex: none; margin: 8px 0 0 8px; font-size: var(--text-m); line-height: 18px; }
 .hint:has(+ .wrong:not([hidden])) { display: none; }
 .wrong { font-weight: 500; color: var(--alert); }
@@ -3320,12 +3320,12 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 @media (hover: hover) { .keep[aria-checked="false"]:hover:not(:active, :disabled) { .shutter { translate: 5px 0; } .hole { opacity: 1; } } .keep[aria-checked="true"]:hover:not(:active) .shutter { translate: 34px 0; } }
 .keep:disabled { cursor: default; color: var(--scribe); .slot { background: none; box-shadow: none; border: 1px solid color-mix(in srgb, var(--scribe) 60%, transparent); } .shutter { background: none; box-shadow: none; border: 1px solid color-mix(in srgb, var(--scribe) 60%, transparent); } .hole { display: none; } } .keep:focus-visible { outline-offset: -5px; border-radius: 9px; }
 @container (max-width: 190px) { .slot { width: 68px; } .keep[aria-checked="true"] .shutter { translate: 28px 0; } .keep[aria-checked="true"]:active .shutter { translate: 20px 0; } }
-.tide { position: absolute; inset: 0; --long: calc(100cqw - 40px); --go: calc(var(--long) * var(--at)); } .tide > label { position: absolute; left: var(--pad); top: 9px; } .tide > .big { position: absolute; left: var(--pad); top: calc(14px + clamp(16px, 8.4cqmin, 19px)); font-size: min(21cqh, 24cqw); line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
-.shore { position: absolute; left: 20px; right: 20px; border-radius: 3px; bottom: 50px; height: 96px; overflow: hidden; background: color-mix(in srgb, var(--stone-deep) 72%, transparent); } .shore::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 4px 7px var(--shade), inset 0 1px 0 var(--edge), inset 0 -1px 0 var(--shine); } .shore .day, .shore .dark { background-size: 560px 96px; background-position: 100% 0; }
+.tide { position: absolute; inset: 0; --long: calc(100cqw - 40px); --go: calc(var(--long) * var(--at)); --high: min(21cqh, 24cqw); --tall: clamp(48px, 100cqh - 70px - clamp(16px, 8.4cqmin, 19px) - var(--high), 96px); } .tide > label { position: absolute; left: var(--pad); top: 9px; } .tide > .big { position: absolute; left: var(--pad); top: calc(14px + clamp(16px, 8.4cqmin, 19px)); font-size: var(--high); line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+.shore { position: absolute; left: 20px; right: 20px; border-radius: 3px; bottom: 50px; height: var(--tall); overflow: hidden; background: color-mix(in srgb, var(--stone-deep) 72%, transparent); } .shore::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 4px 7px var(--shade), inset 0 1px 0 var(--edge), inset 0 -1px 0 var(--shine); } .shore .day, .shore .dark { background-size: max(100%, var(--tall) * 5.8333) var(--tall); background-position: 100% 0; }
 .lit { position: absolute; inset: 0; overflow: hidden; transform: translateX(calc(var(--go) - var(--long))); } .behind { position: absolute; inset: 0; transform: translateX(calc(var(--long) - var(--go))); background: linear-gradient(var(--rim) -20%, var(--flame) 40% 60%, var(--rim) 120%); }
 .spot { position: absolute; left: -150px; top: -52px; width: 300px; height: 200px; transform: translateX(var(--go)); } .spot::before { content: ""; position: absolute; inset: 0; background: radial-gradient(closest-side, var(--heart) 25%, transparent); scale: .8; transition: scale var(--turn) var(--burn); } .tide:has(.pull:active) .spot::before { scale: 1.2; }
 .rail { position: absolute; left: 18px; right: 18px; bottom: 25px; height: 6px; border-radius: 3px; background: var(--stone-deep); box-shadow: inset 1px 2px 2px var(--shade), inset 0 0 0 1px var(--scribe), 0 1px 0 var(--shine); }
-.grip { position: absolute; left: 0; bottom: 10px; width: 0; transform: translateX(calc(20px + var(--go))); } .grip::before { content: ""; position: absolute; left: -1px; bottom: 18px; width: 2px; height: 118px; background: linear-gradient(transparent, var(--brass) 20%); } .knob { width: 36px; height: 36px; margin-left: -18px; position: relative; transition: scale var(--touch), box-shadow var(--touch); }
+.grip { position: absolute; left: 0; bottom: 10px; width: 0; transform: translateX(calc(20px + var(--go))); } .grip::before { content: ""; position: absolute; left: -1px; bottom: 18px; width: 2px; height: calc(var(--tall) + 22px); background: linear-gradient(transparent, var(--brass) 20%); } .knob { width: 36px; height: 36px; margin-left: -18px; position: relative; transition: scale var(--touch), box-shadow var(--touch); }
 .tide:has(.pull:active) .knob { scale: 1.12; box-shadow: 0 0 0 3px var(--rim), 0 0 18px 4px var(--flame); }
 .pull { position: absolute; left: 2px; right: 2px; bottom: 0; width: calc(100% - 4px); height: 144px; -webkit-appearance: none; appearance: none; background: none; cursor: pointer; } .pull:focus-visible { outline: 3px solid var(--hand); outline-offset: -4px; border-radius: 8px; } .pull::-webkit-slider-thumb { -webkit-appearance: none; width: 36px; height: 144px; background: none; } .pull::-moz-range-thumb { width: 36px; height: 144px; border: 0; background: none; }
 .tide:has(.pull:focus-visible) .knob { outline: 3px solid var(--hand); outline-offset: 3px; } @media (hover: hover) { .tide:has(.pull:hover:not(:active, :disabled)) .knob { scale: 1.06; } }
@@ -3333,7 +3333,7 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 .at-tabs { display: grid; grid-template-rows: minmax(0, 1fr) 11px 48px; padding: 0 10px 10px; } .view { position: relative; overflow: hidden; margin: 0 -10px; padding: 13px 14px 0; } .view > .title { position: relative; } .view > .say { position: relative; margin-top: 5px; max-width: 62cqw; }
 .cord { height: 11px; margin: 0 -10px; background-size: 110px 11px; } .at-tabs > .course { gap: 7px; margin-top: 1px; } @container (max-width: 190px) { .at-tabs > .course { gap: 4px; margin-inline: -7px; } }
 .rose { position: absolute; right: -26px; bottom: -26px; width: 88px; height: 88px; border-radius: 50%; isolation: isolate; background: radial-gradient(circle, var(--heart) 18%, var(--flame) 52%, var(--rim)); box-shadow: 0 0 0 5px var(--stone-lit), 0 0 0 6px var(--edge), 2px 4px 8px 6px var(--edge); } .rose::before { content: ""; position: absolute; z-index: 1; inset: 0; border-radius: 50%; box-shadow: inset 2px 5px 9px var(--shade), inset 0 0 0 1px var(--rim); } .rose .dark { inset: 5%; transition: rotate var(--kindle) var(--heavy); } @starting-style { .rose .dark { rotate: -45deg; } }
-@container (max-height: 236px) and (max-width: 339px) { .shore { height: 66px; } .shore .day, .shore .dark { background-size: 100% 66px; } .grip::before { height: 94px; } }
+@container (max-height: 236px) and (max-width: 339px) { .tide { --tall: clamp(48px, 100cqh - 70px - clamp(16px, 8.4cqmin, 19px) - var(--high), 66px); } .shore .day, .shore .dark { background-size: 100% var(--tall); } }
 @container (min-width: 440px) { .view { padding: 0 26px; display: flex; flex-direction: column; justify-content: center; } .view > .title { font-size: 40px; } .view > .say { font-size: 21px; } .rose { right: 26px; bottom: auto; top: max(12px, calc(50% - min(66px, 31cqh))); width: min(132px, 62cqh); height: min(132px, 62cqh); } }
 .at-sheet > .great { position: absolute; left: var(--pad); right: var(--pad); bottom: var(--pad); height: clamp(48px, 14cqh, 62px); font-size: clamp(21px, 12cqmin, 30px); padding-inline: 0; }
 .knot { --d: min(100cqw - 12px, 100cqh - 82px); position: absolute; left: calc(50% - var(--d) / 2); top: calc((100cqh - var(--pad) - clamp(48px, 14cqh, 62px) - var(--d)) / 2); width: var(--d); height: var(--d); }
@@ -3797,8 +3797,9 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 .at-toast .cells { display: grid; grid-template: minmax(0, 1fr) 48px / minmax(0, 1fr); gap: 8px; }
 .post { position: relative; align-self: end; margin: 0; display: grid; --box: round(down, (var(--w) - 16px) / 3, 2px); grid-template-columns: var(--box) var(--box) minmax(0, 1fr); grid-auto-rows: 36px; gap: 4px; padding: 8px 4px 4px; isolation: isolate; } .post::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--fg); clip-path: var(--arched); }
 .box { position: relative; background: linear-gradient(var(--fg), var(--fg)) 10px 8px / 20px 4px no-repeat, linear-gradient(var(--hue), var(--hue)) 10px calc(100% - 6px) / 20px 6px no-repeat, var(--bg); } .box.due { background: linear-gradient(var(--ink), var(--ink)) 10px 8px / 20px 4px no-repeat, linear-gradient(var(--hue), var(--hue)) 10px calc(100% - 6px) / 20px 6px no-repeat, var(--lamp); }
-.letter { position: absolute; left: 12px; top: 12px; width: 16px; height: 14px; background: linear-gradient(var(--ink), var(--ink)) 50% 4px / 4px 4px no-repeat, var(--bone); border: 2px solid var(--ink); border-top: 0; } .post > .gull { position: absolute; left: 110px; bottom: 100%; } @container (min-width: 230px) { .post > .gull { left: min(206px, var(--w) - 24px); } } .gull .r { fill: var(--fg); }
+.letter { position: absolute; left: 12px; top: 12px; width: 16px; height: 14px; background: linear-gradient(var(--ink), var(--ink)) 50% 4px / 4px 4px no-repeat, var(--bone); border: 2px solid var(--ink); border-top: 0; } .post > .gull { position: absolute; left: 110px; bottom: 100%; } @container (min-width: 230px) { .post > .gull { left: min(206px, 100% - 24px); } } .gull .r { fill: var(--fg); }
 @container (max-width: 229px) { .post > :nth-child(n+8) { display: none; } } @container (min-width: 230px) { .post { --box: round(down, (var(--w) - 24px) / 5, 2px); grid-template-columns: repeat(4, var(--box)) minmax(0, 1fr); } }
+@container (max-height: 215px) and (min-width: 230px) { .post > :nth-child(n+12) { display: none; } } @container (max-height: 183px) { .post { grid-auto-rows: 32px; } }
 .save { font: var(--t-2)/32px var(--tall); } .save > .envelope { position: absolute; right: 16px; bottom: 16px; } .save > .envelope .k { fill: var(--fg); } .save > .envelope .o { fill: var(--hue); } .save:active > .envelope { visibility: hidden; } [data-el="toast"]:has(:popover-open) ~ .at-toast, .at-toast:has(~ [data-el="toast"] :popover-open) { .gull, .letter { visibility: hidden; } .box.due { background-color: var(--bone); } }
 .note { position: fixed; inset: 16px 0 auto; margin: 0 auto; width: fit-content; min-width: min(344px, 100% - 16px); max-width: calc(100% - 16px); padding: 12px 12px 12px 12px; border: 0; background: none; color: var(--fg); overflow: visible; align-items: center; gap: 8px; --in: 4px 4px 4px; translate: 100vw 0; transition: translate var(--walk) var(--steps-6), display var(--walk) allow-discrete, overlay var(--walk) allow-discrete; }
 .note:popover-open { display: flex; translate: 0 0; } @starting-style { .note:popover-open { translate: 100vw 0; } } .said { flex: 1; font-family: var(--slim); } .note .plate { padding-inline: 10px; } .note .shut-it { width: 44px; padding-inline: 14px 0; } .note .plate .k { fill: currentColor; } .note > .fly .r { fill: var(--fg); } .note > .fly .o { fill: var(--hue); }
@@ -3947,6 +3948,37 @@ function mount(root = document) {
 }
 return { define, all, within, named, set, give, partOf, idOf, isOff, isControlled, send, write, turn, redrawn, chosen, rove, pick, arrows, sync, mount };
 })();
+const $frames = (() => {
+// What the instruments have in common: less motion, and the one loop of frames in which the drawing of a look runs. It has no colour, no sound and no node.
+const low = matchMedia('(prefers-reduced-motion: reduce)');
+/** The system asks for less motion, or the app does (data-still). */
+const still = part => low.matches || part.hasAttribute('data-still');
+
+/** The drawings of one kind of instrument. draw(part, on, now) asks on.look for a frame, and gives back true when the next one is wanted too.
+    A frame is asked for one time when a drawing is put on, at each new size, and with each paint(part) of the instrument. At rest nothing runs. */
+function drawings(draw) {
+  const worn = new WeakMap(); // part -> { look, raf, off() }
+  function paint(part) {
+    const on = worn.get(part);
+    if (!on || on.raf || !on.look.frame) return;
+    on.raf = requestAnimationFrame(now => {
+      on.raf = 0;
+      if (part.isConnected && draw(part, on, now)) paint(part);
+    });
+  }
+  /** Put the drawing of a look on a part. Gives back off(). */
+  function wear(part, look) {
+    worn.get(part)?.off();
+    const size = new ResizeObserver(() => paint(part)), on = { look, raf: 0, off() { size.disconnect(); cancelAnimationFrame(on.raf); if (worn.get(part) === on) worn.delete(part); } };
+    worn.set(part, on);
+    size.observe(part);
+    paint(part);
+    return on.off;
+  }
+  return { paint, wear, lookOf: part => worn.get(part)?.look };
+}
+return { still, drawings };
+})();
 const $handpan = (() => {
 // Handpan: struck fields. Each field is a native button; a look draws them, or draws on a canvas under them. The part sends partchange with
 // { value, strength, at, by, item } in the task of the input, and the app makes the sound. The library has no sound, no colour and no note.
@@ -3955,15 +3987,15 @@ const $handpan = (() => {
 //   import './instruments/handpan.js'; import { mount } from './core.js'; mount(document);
 //   part.addEventListener('partchange', e => sound(e.detail.value, e.detail.strength));   play(part, value, strength): a note of the app itself
 const { all, define, give, isOff, partOf, rove, send, set } = $core;
+const { drawings, still } = $frames;
 
 const FIELDS = '[data-el="field"]', HAND = 0.8, SLIDE = 0.75, RING = 1.4;
 const fingers = new Map(), keys = new Map(); // what is down now: pointerId -> { part, last, over }, code -> field
-const notes = new WeakMap(), taps = new WeakMap(), worn = new WeakMap(); // field -> its last hit; field -> the time of its last touch; part -> its drawing
-const low = matchMedia('(prefers-reduced-motion: reduce)');
+const notes = new WeakMap(), taps = new WeakMap(); // field -> its last hit; field -> the time of its last touch
 
 const fieldsOf = part => all(part, FIELDS);
 /** The system asks for less motion, or the app does (data-still). */
-const isStill = part => low.matches || part.hasAttribute('data-still');
+const isStill = still;
 // how long a hit is seen, in seconds. It is of the look and the app's sound can be longer
 const ringOf = part => +part.dataset.ring || RING;
 const property = (el, name, value) => { if (el.style.getPropertyValue(name) !== String(value)) el.style.setProperty(name, value); };
@@ -3973,27 +4005,14 @@ const levelOf = (note, now, ring) => note ? note.strength * Math.max(0, 1 - Math
 // ---- the drawing of a look: { hit(field, note, still), frame(part, fields, still) }, both optional ----
 // frame() is asked for one time when it is put on, at each new size, at each change of the fields, and in each frame while a field sounds. At rest nothing runs.
 // It gives back false when it cannot draw yet: then it is asked again.
-function paint(part) {
-  const on = worn.get(part);
-  if (!on || on.raf || !on.look.frame) return;
-  on.raf = requestAnimationFrame(now => {
-    on.raf = 0;
-    if (!part.isConnected) return;
-    const ring = ringOf(part), fields = fieldsOf(part).map(el => ({ el, note: notes.get(el), level: levelOf(notes.get(el), now, ring), down: el.hasAttribute('data-down') }));
-    // false: the look has no colours or no picture yet, and asks for the next frame. After a second it is left
-    on.late = on.look.frame(part, fields, isStill(part), now) === false ? on.late + 1 : 0;
-    if (fields.some(f => f.level > 0) || on.late && on.late < 60) paint(part);
-  });
-}
+const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
+  const ring = ringOf(part), fields = fieldsOf(part).map(el => ({ el, note: notes.get(el), level: levelOf(notes.get(el), now, ring), down: el.hasAttribute('data-down') }));
+  // false: the look has no colours or no picture yet, and asks for the next frame. After a second it is left
+  on.late = on.look.frame(part, fields, isStill(part), now) === false ? (on.late ?? 0) + 1 : 0;
+  return fields.some(f => f.level > 0) || on.late && on.late < 60;
+});
 /** Put the drawing of a look on a part. Gives back off(). */
-function wear(part, look) {
-  worn.get(part)?.off();
-  const size = new ResizeObserver(() => paint(part)), on = { look, raf: 0, late: 0, off() { size.disconnect(); cancelAnimationFrame(on.raf); if (worn.get(part) === on) worn.delete(part); } };
-  worn.set(part, on);
-  size.observe(part);
-  paint(part);
-  return on.off;
-}
+const wear = dress;
 
 // ---- a hit ----
 function show(part, field, note) {
@@ -4003,7 +4022,7 @@ function show(part, field, note) {
   note.end = setTimeout(() => { field.removeAttribute('data-hit'); paint(part); }, ringOf(part) * 1000);
   set(field, 'data-hit', note.by === 'app' ? 'app' : 'hand');
   property(field, '--strength', note.strength);
-  worn.get(part)?.look.hit?.(field, note, isStill(part));
+  lookOf(part)?.hit?.(field, note, isStill(part));
   paint(part);
 }
 const valueOf = field => field.getAttribute('value') ?? field.textContent.trim();

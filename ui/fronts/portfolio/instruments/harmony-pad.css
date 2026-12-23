@@ -1,0 +1,16 @@
+/* portfolio, the harmony pad: the rows of the site, held by rules. A note that fits the chord is a row with its name in the condensed capitals; a note between is hatched, as each place of the site that has no picture yet. Under a
+   finger the row is the orange band, and one contour of the map goes round the finger.
+   From github.com/apcanario/portfolio at 5812129. The bands and their rules: design/theme.css:200-219 (.band, .block). The hatch and the row that is on: ../components.css (--hatch, .entry-row). The contour: tools/topo.py:642.
+   Colours: ../design/tokens.css. */
+.sheet-is { border-block-width: 0; }
+.head-is { display: flex; align-items: center; justify-content: space-between; border-bottom: 0; white-space: nowrap; } .now-of { font: 900 42px/40px var(--sans); font-stretch: 70%; letter-spacing: -.02em; } .next-of { font: 700 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; } .next-of::before { content: "Next "; }
+.table-is { background: var(--ground); box-shadow: inset 0 calc(-1 * var(--band-rule)) 0 var(--ink); }
+.row-of { display: flex; align-items: center; padding: 0 var(--s3); border-top: var(--row-rule) solid var(--ink); font: 700 12px/1 var(--mono); color: var(--ink); white-space: nowrap; }
+.row-of[data-wide] { border-top-width: var(--band-rule); font: 900 28px/1 var(--sans); font-stretch: 70%; letter-spacing: -.02em; text-transform: uppercase; }
+.row-of:not([data-wide]) { background: var(--hatch); } .row-of:not([data-wide]) > .nm { padding: 1px 6px; margin: 0 -6px; background: var(--ground); }
+.row-of[data-hit] { background: var(--orange); } .row-of[data-hit][data-wide] { color: var(--on-orange); }
+.round-of { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 68px; height: 68px; translate: -50% 50%; border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%; border: 3px solid var(--ink); outline: 2px solid var(--ground); display: none; } .round-of[data-down] { display: block; }
+[data-focus] .table-is { outline: 3px solid var(--ink); outline-offset: 3px; } .row-of[data-chosen] > .nm { text-decoration: underline 3px; text-underline-offset: 3px; }
+[data-focus] .table-is::after { content: ""; position: absolute; background: var(--orange); outline: var(--row-rule) solid var(--ink); }
+[data-focus="x"] .table-is::after { left: calc(var(--x) * 100%); bottom: 0; width: 8px; height: 22px; margin-left: -4px; } [data-focus="y"] .table-is::after { right: 0; bottom: calc(var(--y) * 100%); width: 22px; height: 8px; margin-bottom: -4px; }
+.sheet-is[aria-disabled="true"] .table-is { opacity: .5; }

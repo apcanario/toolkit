@@ -57,7 +57,7 @@ def files_of(parts: list[str], clone: Path, commit: str) -> list[str]:
     """The files of the parts, by the folder that the commit has them in. An instrument is in instruments/, for its import is ../core.js."""
     there = set(git(clone, "ls-tree", "-r", "--name-only", commit, "--", PATH).decode().splitlines())
     played = [p for p in parts if f"{PATH}/{p}.js" not in there and f"{PATH}/instruments/{p}.js" in there]
-    return ["core.js", *(f"{p}.js" for p in parts if p not in played), "lib.css", *(f"instruments/{p}{end}" for p in played for end in (".js", ".css") if f"{PATH}/instruments/{p}{end}" in there), *(["instruments/instruments.css"] if played else [])]
+    return ["core.js", *(f"{p}.js" for p in parts if p not in played), "lib.css", *(f"instruments/{p}{end}" for p in played for end in (".js", ".css") if f"{PATH}/instruments/{p}{end}" in there), *([f"instruments/{n}" for n in ("frames.js", "instruments.css") if f"{PATH}/instruments/{n}" in there] if played else [])]
 
 
 def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD") -> dict:
@@ -65,7 +65,9 @@ def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD") ->
     if not parts and not old:
         raise SystemExit(f"take.py: {into} has no lock.json: name the parts")
     commit = git(clone, "rev-parse", "--verify", f"{at}^{{commit}}").decode().strip()
-    names = files_of(sorted(set(parts)), clone, commit) if parts else list(old)
+    # with no name: the parts of the lock. A file that they need since then comes too (instruments/frames.js)
+    parts = parts or [Path(n).stem for n in old if n.endswith(".js") and Path(n).stem not in ("core", "frames")]
+    names = files_of(sorted(set(parts)), clone, commit)
     bodies = {n: git(clone, "show", f"{commit}:{PATH}/{n}") for n in names}
     # all is read and looked at before one file is written
     mine = [n for n, body in bodies.items() if (into / n).exists() and sha((into / n).read_bytes()) not in (old.get(n), sha(body))]

@@ -29,7 +29,7 @@ def page() -> str:
     bare = (lib_folder / "handpan.html").read_text("utf-8")
     lib = board.small((UI / "lib" / "lib.css").read_text("utf-8") + (lib_folder / "instruments.css").read_text("utf-8") + (lib_folder / "handpan.css").read_text("utf-8"))
     head, body, names = [], [], []
-    script = [i1.module(UI / "lib" / "core.js", "core"), i1.module(lib_folder / "handpan.js", "handpan"), i1.module(UI / "gallery" / "board_sound.js", "sound")]
+    script = [i1.module(UI / "lib" / "core.js", "core"), i1.module(lib_folder / "frames.js", "frames"), i1.module(lib_folder / "handpan.js", "handpan"), i1.module(UI / "gallery" / "board_sound.js", "sound")]
     for group, where, looks in GROUPS:
         cells = []
         for name in looks:
