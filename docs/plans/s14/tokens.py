@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The token files of the two invented looks: python3 docs/plans/s14/tokens.py   (needs Node, which prints tokens.css)
+"""The token file of the look eightbit (scifi: docs/plans/s16/scifi.py): python3 docs/plans/s14/tokens.py   (needs Node, which prints tokens.css)
 
 A look with no app has no file to take its values from, so they are written here, light and dark side by side.
 """
@@ -45,22 +45,6 @@ def write(look, colours, plain, pairs, roles):
     (folder / "roles.json").write_text("{ " + ", ".join(f'"{k}": "{v}"' for k, v in roles.items()) + " }\n", "utf-8")
 
 
-# ---- scifi: the light is behind the wall by day, and in the oil by night
-def scifi():
-    write("scifi", {
-        "wall": ("#cfe0d4", "#12211c"), "hollow": ("#b2c9ba", "#08130f"), "lip": ("#f4fff7", "#3d5c4e"), "cut": ("#91ab9b", "#030a07"), "deep": ("#6f8c7b", "#010503"),
-        "ink": ("#0c1411", "#ecfff4"), "quiet": ("#43574c", "#a0bdae"), "brink": ("#5a7365", "#6f9182"),
-        "oil": ("#0a0a10", "#ee4b26"), "heart": ("#08070e", "#ff9a3d"), "on-oil": ("#f2fff7", "#1c0608"), "gloss": ("#ffffff", "#fff0b8"), "film-a": ("#ff6a2a", "#ff2f5a"), "film-b": ("#6a4dff", "#ffc93c"),
-        "cast": ("#0c2018/.35", "#ff5a2a/.5"), "focus": ("#4326d9", "#9fe8ff"), "ring": ("#a99bff", "#12211c"), "shade": ("#0c2018/.5", "#010503/.72"),
-    }, {
-        "face": face("scifi/Unbounded", "Trebuchet MS", "sans-serif"), "words": face("scifi/Gabarito", "Trebuchet MS", "sans-serif"),
-        "t-m": px(14), "t-l": px(16),
-        "rim": px(10), "corner": px(26),
-        "run": ms(620), "grip": ms(180), "flow": text("cubic-bezier(.5, 0, .1, 1)"), "surge": text("cubic-bezier(.3, 1.5, .5, 1)"),
-    }, [("ink", "wall"), ("quiet", "wall"), ("on-oil", "oil"), ("ink", "hollow"), ("focus", "wall", 3)],
-        {"ground": "wall", "text": "ink", "accent": "oil", "line": "deep"})
-
-
 # ---- eightbit: six colours, the same by day and by night; only two registers change places
 def eightbit():
     ink, white, lamp = "#0e0e1c", "#ffffff", "#ffd21e"
@@ -75,5 +59,5 @@ def eightbit():
         {"ground": "bg", "text": "fg", "accent": "red", "line": "fg"})
 
 
-for name in sys.argv[1:] or ["scifi", "eightbit"]:
+for name in sys.argv[1:] or ["eightbit"]:
     globals()[name]()

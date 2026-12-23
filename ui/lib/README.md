@@ -44,7 +44,7 @@ Two more forms of `design/gallery.json`:
 - Classes: not `.cap`, which is the caption of the page in the board tests. A size in `cqw` or `cqh` on the container itself is measured on what is outside it: put it on a child.
 - The tile answers an open note with `[data-el="toast"]:has(:popover-open) ~ .tile`. A test asks each look for it.
 - WebKit gives a text field at least the line height of its face: a large number needs a box that cuts it.
-- `@font-face` and `@property` go to the document: a font family has the name of the front end (`esc/Inter`), and two front ends cannot register one property.
+- `@font-face` and `@property` go to the document: a font family has the name of the front end (`esc/Inter`), and two front ends cannot register one property, and a registered name changes each look that uses it: begin it with the name of the look (`--minimal-hit`).
 - Motion that shows a state is a transition, not an animation: a swap stamps new markup, and an animation would run again.
 
 ## The page
