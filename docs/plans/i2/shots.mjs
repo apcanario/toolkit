@@ -51,13 +51,11 @@ const jobs = {
     }
     await page.locator('nav button, [role=tab], .tab').filter({ hasText: /^today$/i }).first().click(); await page.waitForTimeout(500);
     await page.locator('[data-item]').first().click(); await page.locator('[data-item]').nth(2).click(); await page.waitForTimeout(500);
+    await page.locator('#today-baseline').evaluate(e => e.remove()); await page.waitForTimeout(200); // the row of the person's own habits is not for a picture
     await beside('ram', [['the app: the day, two things done', await cut(page, { x: 0, y: 0, width: 390, height: 440 })]], 'light', [2, 5], 330);
   },
   async rdr() { const page = await open(RDR, 390, 844, { colorScheme: 'dark' }); await page.getByRole('button', { name: /play/i }).first().click(); await page.waitForTimeout(2600); await beside('rdr', [['the app: the radar', await cut(page, { x: 0, y: 0, width: 390, height: 430 })]], 'dark', [0, 3, 7], 330); },
-  async wado() {
-    const page = await open(WADO, 390, 844), pictures = readFileSync(process.env.WADO_HTML ?? '/dev/null', 'utf8'), from = name => `data:image/jpeg;base64,${pictures.match(new RegExp(`"${name}":"data:image/\\w+;base64,([^"]+)"`))?.[1]}`;
-    await beside('wado', [['the app', await cut(page, { x: 0, y: 70, width: 390, height: 600 })], ...(pictures ? [['its diagram of a kata', from('pinan-nidan_embusen')], ['its feet of the stances', from('foot_positions_2')]] : [])], 'light', [0, 3, 5], 260);
-  },
+  async wado() { const page = await open(WADO, 390, 844); await beside('wado', [['the app', await cut(page, { x: 0, y: 70, width: 390, height: 600 })], ...await tiles('wado', 'light', ['card', 'pager'])], 'light', [0, 3, 5], 260); },
   async academy() { const page = await open(`${LEARNING}kit/academy/index.html`); await beside('academy', [['the site: lines round a core', await cut(page, { x: 0, y: 60, width: 390, height: 440 })], ...(await tiles('academy', 'light', ['sheet']))], 'light', [0, 5], 150); },
   async portfolio() { const page = await open(`${PORTFOLIO}`); await page.locator('.terrain').first().scrollIntoViewIfNeeded(); await page.waitForTimeout(400); const box = await page.locator('.terrain').first().boundingBox(); await beside('portfolio', [['the site: one peak for each project', await cut(page, { x: 0, y: box.y, width: 390, height: box.height })]], 'light', [0, 5], 200); },
   async rlx() { await beside('rlx', await tiles('rlx', 'light', ['sheet', 'pager']), 'light', [0, 5], 160); },
