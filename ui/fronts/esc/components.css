@@ -222,7 +222,8 @@ svg { display: block; pointer-events: none; }
 /* ---- Field, drawn for the gallery: the sunk glass, and the number as the title of a screen ---- */
 .entry { align-self: stretch; flex: 1; display: flex; flex-direction: column; max-width: 360px; width: 100%; margin: 0 auto; }
 .entry .caption { margin: 0 0 6px 8px; }
-.entry .field { flex: 1; min-height: 60px; padding: 0 18px; border-radius: var(--card-radius); font: 400 clamp(56px, 46cqh, 104px)/1 var(--font-display); text-align: center; }
+/* a layer of its own: when the text caret comes or goes the browser paints the glass again, and without this only a part of it, 3 steps of colour beside the rest */
+.entry .field { will-change: transform; flex: 1; min-height: 60px; padding: 0 18px; border-radius: var(--card-radius); font: 400 clamp(56px, 46cqh, 104px)/1 var(--font-display); text-align: center; }
 .hint { flex: none; margin: 8px 0 0 8px; font-size: var(--text-m); line-height: 18px; }
 .hint:has(+ .wrong:not([hidden])) { display: none; }
 .wrong { font-weight: 500; color: var(--alert); }

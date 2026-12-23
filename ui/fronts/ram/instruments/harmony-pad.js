@@ -1,2 +1,2 @@
-// ram: nothing moves by itself. The band has its ink and the box its place in the frame of the finger.
+// ram: nothing moves by itself. The box has its tick and the row its rule in the frame of the finger.
 export const look = {};

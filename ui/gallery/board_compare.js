@@ -10,7 +10,7 @@ if (view) {
   const title = document.getElementById('compare-name'), list = document.getElementById('compare-list');
   // a tile is one cell: no tracks. In a copy the sheet has no next look
   const ONE = new CSSStyleSheet();
-  ONE.replaceSync('[data-cell] { height: 100%; } [data-el="next"] { display: none !important; }');
+  ONE.replaceSync('[data-cell] { height: 100%; } button[data-el="next"] { display: none !important; }');
   const captions = Object.fromEntries([...document.querySelectorAll('#grid > .cap, #played > .played-cap')].map(cap => [cap.slot, cap]));
   const words = Object.create(null); // an address can ask for any name
   let tiles = [], from = null, own = !!history.state?.compare;
@@ -50,7 +50,7 @@ if (view) {
     for (const { look, item, box, mark } of tiles) {
       const turned = box.dataset.mode !== now.mode;
       box.dataset.mode = now.mode;
-      if (turned && isPlayed(now.part) && box.shadowRoot.querySelector('[data-part]')) draw(box.shadowRoot, look);
+      if (turned && isPlayed(now.part) && box.shadowRoot.querySelector('[data-part]')) draw(box.shadowRoot.querySelector('[data-cell]'), look);
       mark.textContent = invented(look) ? 'playground' : '';
       item.toggleAttribute('data-on', look === now.theme);
       if (moved && look === now.theme) item.scrollIntoView({ block: 'nearest' });

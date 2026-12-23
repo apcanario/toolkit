@@ -8,7 +8,7 @@
  },
  "fronts": {
   "esc": {
-   "kB": 45.6,
+   "kB": 45.8,
    "fonts_kB": 91.1
   },
   "ram": {
@@ -48,7 +48,7 @@
    "fonts_kB": 22.6
   },
   "fantasy": {
-   "kB": 247.2,
+   "kB": 247.5,
    "fonts_kB": 14.6
   },
   "scifi": {
@@ -56,8 +56,8 @@
    "fonts_kB": 46.7
   },
   "eightbit": {
-   "kB": 71.7,
-   "fonts_kB": 5.4
+   "kB": 71.9,
+   "fonts_kB": 5.5
   }
  },
  "swap": {
@@ -66,8 +66,8 @@
   "width": 390,
   "runs": 91,
   "looks": 13,
-  "median": 122,
-  "worst": 226,
+  "median": 150,
+  "worst": 329,
   "limit": 200
  }
 }

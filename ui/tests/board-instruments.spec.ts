@@ -32,11 +32,16 @@ const tones = (page: Page) => page.evaluate(() => Math.round((window as any).ton
 const theme = (page: Page, name: string) => page.locator(`#themes [value="${name}"]`);
 const near = (page: Page) => page.locator('#instruments').evaluate(e => e.scrollIntoView({ block: 'start' }));
 const fields = (page: Page) => page.locator('#played [data-el="field"]');
-/** What is dressed: the class of the part. */
-const dress = (page: Page) => page.locator('#played [data-part="handpan"]').getAttribute('class');
-const dressOf = (look: string) => readFileSync(new URL(`site/${look}/look.json`, OUT), 'utf8').match(/data-el=\\"handpan\\" class=\\"([^"\\]*)\\"/)![1];
+const ALL = ['handpan', 'touch-pad', 'harmony-pad'], PADS = ALL.slice(1);
+/** What is dressed: the class of each instrument, in the order of the board. */
+const dress = (page: Page) => page.locator('#played [data-cell] > [data-part]').evaluateAll(all => all.map(p => p.className).join(' | '));
+const classIn = (look: string, name: string) => JSON.parse(readFileSync(new URL(`site/${look}/look.json`, OUT), 'utf8')).instruments[name].html.match(/^<div data-el="[\w-]+" class="([^"]*)"/)![1] as string;
+const dressOf = (look: string) => ALL.map(name => classIn(look, name)).join(' | ');
+const surface = (page: Page, pad: string) => page.locator(`#played [data-cell="${pad}"] [data-el="surface"]`);
+/** Dots of ink on each canvas in the group. */
+const inkOn = (page: Page) => page.locator('#played canvas').evaluateAll(all => all.map(c => { const copy = new OffscreenCanvas((c as HTMLCanvasElement).width, (c as HTMLCanvasElement).height).getContext('2d')!; copy.drawImage(c as HTMLCanvasElement, 0, 0); return copy.getImageData(0, 0, (c as HTMLCanvasElement).width, (c as HTMLCanvasElement).height).data.filter((v, i) => i % 4 === 3 && v > 40).length; }));
 
-for (const width of [390, 1440]) test(`a group after the standard parts; each look and mode dresses the tile, it plays, and nothing moves, at ${width} px`, async ({ page }) => {
+for (const width of [390, 1440]) test(`a group after the standard parts; each look and mode dresses the three tiles, they play, and nothing moves, at ${width} px`, async ({ page }) => {
   await page.setViewportSize({ width, height: 844 });
   await page.goto(FILE);
   const place = () => page.evaluate(() => { const box = (id: string) => { const r = document.getElementById(id)!.getBoundingClientRect(); return [r.x, r.y + scrollY, r.width, r.height].map(Math.round); }; return { grid: box('grid'), section: box('instruments'), played: box('played'), under: box('under').slice(0, 3), wide: document.documentElement.scrollWidth }; });
@@ -45,7 +50,7 @@ for (const width of [390, 1440]) test(`a group after the standard parts; each lo
   expect(first.under[1]).toBeGreaterThanOrEqual(first.section[1] + first.section[3]);
   await expect(page.getByRole('heading', { name: 'Instruments' })).toHaveCount(1);
   await near(page);
-  await page.evaluate(() => { (window as any).nodes = [...document.getElementById('played')!.shadowRoot!.querySelectorAll('[data-el]')]; });
+  await page.evaluate(() => { (window as any).live = () => [...document.getElementById('played')!.shadowRoot!.querySelectorAll('div')].flatMap(d => d.shadowRoot ? [...d.shadowRoot.querySelectorAll('[data-el]')] : []); (window as any).nodes = (window as any).live(); });
   for (const look of LOOKS) {
     await theme(page, look).click();
     await expect.poll(() => dress(page), look).toBe(dressOf(look));
@@ -53,24 +58,42 @@ for (const width of [390, 1440]) test(`a group after the standard parts; each lo
       if ((await page.locator('#mode').getAttribute('aria-pressed') === 'true') !== (mode === 'dark')) await page.locator('#mode').click();
       await expect(page.locator('#played')).toHaveAttribute('data-mode', mode);
     }
-    const seen = await page.locator('#played').evaluate(host => { const root = host.shadowRoot!, box = root.querySelector('[data-cell]')!.getBoundingClientRect(); return [...root.querySelectorAll('[data-el="field"]')].map(f => { const r = f.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2; return { name: f.textContent, inside: r.x >= box.x - 1 && r.right <= box.right + 1 && r.y >= box.y - 1 && r.bottom <= box.bottom + 1, finger: [[0, 0], [23, 0], [-23, 0], [0, 23], [0, -23]].every(([a, b]) => root.elementFromPoint(x + a, y + b)?.closest('[data-el="field"]') === f) }; }); });
+    const seen = await page.locator('#played [data-cell="handpan"]').evaluate(cell => { const root = cell.getRootNode() as ShadowRoot, box = root.querySelector('[data-cell]')!.getBoundingClientRect(); return [...root.querySelectorAll('[data-el="field"]')].map(f => { const r = f.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2; return { name: f.textContent, inside: r.x >= box.x - 1 && r.right <= box.right + 1 && r.y >= box.y - 1 && r.bottom <= box.bottom + 1, finger: [[0, 0], [23, 0], [-23, 0], [0, 23], [0, -23]].every(([a, b]) => root.elementFromPoint(x + a, y + b)?.closest('[data-el="field"]') === f) }; }); });
     expect(seen, look).toEqual(NAMES.map(name => ({ name, inside: true, finger: true })));
     await fields(page).nth(4).click();
     await expect(fields(page).nth(4), look).toHaveAttribute('data-hit', 'hand');
+    // each has its own root, and in it the styles of the look and of itself alone: a class of one pad is no rule for the other
+    const own = await page.locator('#played [data-cell]').evaluateAll(all => all.map(c => (c.getRootNode() as ShadowRoot).adoptedStyleSheets.map(s => [...s.cssRules].map(r => r.cssText).join(''))));
+    expect([own.length, new Set(own.map(s => s.length)).size, new Set(own.flat()).size - own[0].length], `${look}: one sheet of each is its own`).toEqual([3, 1, 2]);
+    for (const pad of PADS) {
+      const found = await surface(page, pad).evaluate((s: HTMLElement) => {
+        s.scrollIntoView({ block: 'center' }); // the bar of a phone lies over the foot of the page
+        const root = s.getRootNode() as ShadowRoot, r = s.getBoundingClientRect(), box = s.closest('[data-cell]')!.getBoundingClientRect(), part = s.closest('[data-part]')!, q = (n: string) => part.querySelectorAll(`[data-el="${n}"]`);
+        const send = (type: string, x: number, y: number) => s.dispatchEvent(new PointerEvent(type, { bubbles: true, composed: true, pointerId: 70, button: type === 'pointermove' ? -1 : 0, buttons: 1, clientX: r.x + r.width * x, clientY: r.y + r.height * y }));
+        const at = [[0.5, 0.5], [0.05, 0.05], [0.95, 0.95]].every(([x, y]) => { const X = r.x + r.width * x, Y = r.y + r.height * y; return root.elementFromPoint(X, Y) === s; });
+        send('pointerdown', 0.25, 0.5); send('pointermove', 0.5, 0.75);
+        const down = q('finger').length + ' ' + part.querySelectorAll('[data-el="finger"][data-down]').length, hit = [...q('lane')].filter(l => l.hasAttribute('data-hit')).length;
+        send('pointerup', 0.5, 0.75);
+        return { inside: r.x >= box.x && r.right <= box.right && r.y >= box.y && r.bottom <= box.bottom, edge: Math.round(r.x - box.x), at, down, hit, x: +(q('x')[0] as HTMLInputElement).value, lanes: q('lane').length, left: part.hasAttribute('data-down') };
+      });
+      expect(found, `${look} ${pad}`).toEqual({ inside: true, edge: 12, at: true, down: '4 1', hit: pad === 'touch-pad' ? 0 : 1, x: 50, lanes: pad === 'touch-pad' ? 0 : 8, left: false });
+    }
     expect(await place(), `${look}: the page moved`).toEqual(first);
+    await near(page);
   }
-  expect(await page.evaluate(() => { const now = [...document.getElementById('played')!.shadowRoot!.querySelectorAll('[data-el]')], was = (window as any).nodes; return now.length === was.length && now.every((n, i) => was.includes(n)); }), 'the live nodes are the same').toBe(true);
+  expect(await page.evaluate(() => { const now = (window as any).live() as Element[], was = (window as any).nodes; return was.length > 40 && now.length === was.length && now.every((n, i) => was.includes(n)); }), 'the live nodes are the same').toBe(true);
 });
 
 test('a look draws on the tile again after a change of look and of mode: the picture is not the old one, and it is not empty', async ({ page }) => {
   await page.goto(`${FILE}?theme=rdr&mode=dark`);
   await near(page);
-  const inks = () => page.locator('#played canvas').evaluate((c: HTMLCanvasElement) => { const copy = new OffscreenCanvas(c.width, c.height).getContext('2d', { willReadFrequently: true })!; copy.drawImage(c, 0, 0); const d = copy.getImageData(0, 0, c.width, c.height).data; let light = 0, n = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200) { n++; light += d[i] + d[i + 1] + d[i + 2]; } return { n, light: n && light / n / 3 }; });
+  const inks = () => page.locator('#played [data-cell="handpan"] canvas').evaluate((c: HTMLCanvasElement) => { const copy = new OffscreenCanvas(c.width, c.height).getContext('2d', { willReadFrequently: true })!; copy.drawImage(c, 0, 0); const d = copy.getImageData(0, 0, c.width, c.height).data; let light = 0, n = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200) { n++; light += d[i] + d[i + 1] + d[i + 2]; } return { n, light: n && light / n / 3 }; });
   await expect.poll(async () => (await inks()).n).toBeGreaterThan(50);
   const dark = await inks();
   await page.locator('#mode').click();
   // the ground of a place is drawn too, so the most of it goes from dark to light
   await expect.poll(async () => (await inks()).light).toBeGreaterThan(dark.light + 100);
+  await expect.poll(async () => (await inkOn(page)).filter(n => n > 50).length, 'the handpan and the harmony pad; the touch pad draws only a finger').toBe(2);
   await theme(page, 'esc').click();
   await expect(page.locator('#played canvas')).toHaveCount(0);
   await theme(page, 'portfolio').click();
@@ -85,14 +108,15 @@ test('near but not in view while the looks change fast: a look that draws on a c
     await page.waitForTimeout(100);
     await near(page);
     await expect.poll(() => dress(page), last).toBe(dressOf(last));
-    await expect.poll(() => page.locator('#played canvas').evaluate((c: HTMLCanvasElement) => { const copy = new OffscreenCanvas(c.width, c.height).getContext('2d')!; copy.drawImage(c, 0, 0); return copy.getImageData(0, 0, c.width, c.height).data.filter((v, i) => i % 4 === 3 && v > 40).length; }), { message: `${last}: the canvas is empty` }).toBeGreaterThan(400);
+    // the touch pads of rdr and of the portfolio draw on their canvas only under a finger
+    await expect.poll(async () => { const all = await inkOn(page); return [all.length > 0, all.filter(n => n > 400).length >= all.length - +['rdr', 'portfolio'].includes(last)]; }, { message: `${last}: a canvas is empty` }).toEqual([true, true]);
   }
 });
 
 test('out of sight the instrument costs a change of look nothing; it is in the look of the page when a person comes to it', async ({ page }) => {
   await page.goto(`${FILE}?theme=esc`);
   await page.waitForTimeout(300);
-  await page.locator('#played').evaluate(host => { (window as any).writes = 0; new MutationObserver(l => { (window as any).writes += l.length; }).observe(host.shadowRoot!, { subtree: true, childList: true, attributes: true }); });
+  await page.locator('#played').evaluate(host => { (window as any).writes = 0; for (const at of [host.shadowRoot!, ...[...host.shadowRoot!.querySelectorAll('div')].flatMap(d => d.shadowRoot ?? [])]) new MutationObserver(l => { (window as any).writes += l.length; }).observe(at, { subtree: true, childList: true, attributes: true }); });
   for (const look of ['ram', 'scifi', 'rlx']) { await theme(page, look).click(); await expect(theme(page, look)).toBeChecked(); }
   expect(await page.evaluate(() => (window as any).writes)).toBe(0);
   await near(page);
@@ -123,6 +147,18 @@ test('sound: off until a person turns it on, one switch for the page, also in th
   await button.click();
   await page.locator('#compare-list [data-el="field"]').nth(9 + 3).click();
   expect(await tones(page), 'off again').toBe(2);
+  // the pads have the same switch: a voice for each finger, as long as it is down
+  await page.keyboard.press('Escape');
+  const press = async (pad: string) => { await surface(page, pad).scrollIntoViewIfNeeded(); const r = (await surface(page, pad).boundingBox())!; await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await page.mouse.down(); await page.mouse.move(r.x + r.width / 2 + 9, r.y + r.height / 2); await page.mouse.up(); };
+  const starts = () => page.evaluate(() => Math.round((window as any).tones * 6));
+  const before = await starts();
+  for (const pad of PADS) await press(pad);
+  expect(await starts(), 'off: a finger on a pad makes no sound').toBe(before);
+  await button.click();
+  await press('touch-pad');
+  expect(await starts(), 'a chord of four notes').toBe(before + 8);
+  await press('harmony-pad');
+  expect(await starts(), 'one note').toBe(before + 10);
 });
 
 test('the handpan in all looks: each tile is its look and plays, one mode for all, and the way back', async ({ page }) => {
@@ -134,7 +170,7 @@ test('the handpan in all looks: each tile is its look and plays, one mode for al
   expect(new URL(page.url()).searchParams.get('part')).toBe('handpan');
   await expect(page.locator('#played')).toBeHidden();
   const tiles = await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => { const root = e.shadowRoot!, box = e.getBoundingClientRect(), part = root.querySelector('[data-part]')!; return { dress: part.className, names: [...root.querySelectorAll('[data-el="field"]')].map(f => f.textContent), inside: [...root.querySelectorAll('[data-el="field"]')].every(f => { const r = f.getBoundingClientRect(); return Math.min(r.width, r.height) >= 48 && r.x >= box.x - 1 && r.right <= box.right + 1 && r.y >= box.y - 1 && r.bottom <= box.bottom + 1; }) }; }));
-  expect(tiles).toEqual(LOOKS.map(look => ({ dress: dressOf(look), names: NAMES, inside: true })));
+  expect(tiles).toEqual(LOOKS.map(look => ({ dress: classIn(look, 'handpan'), names: NAMES, inside: true })));
   await page.locator('#compare-list [data-el="field"]').nth(9 * 3 + 5).click();
   await expect(page.locator('#compare-list > li').nth(3).locator('[data-hit]')).toHaveCount(1);
   await expect(page.locator('#compare-list > li').nth(2).locator('[data-hit]')).toHaveCount(0);
@@ -148,6 +184,28 @@ test('the handpan in all looks: each tile is its look and plays, one mode for al
   await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);
   await page.getByRole('button', { name: 'All parts', exact: true }).click();
   await expect(page.locator('#played')).toBeInViewport();
+});
+
+for (const [pad, name] of [['touch-pad', 'Touch pad'], ['harmony-pad', 'Harmony pad']]) test(`the ${name.toLowerCase()} in all looks: each tile is its look, with all its words, and plays alone; one mode for all, and the way back`, async ({ page }) => {
+  await page.goto(`${FILE}?theme=wado&mode=light`);
+  await near(page);
+  await page.getByRole('button', { name: `${name} in all looks` }).click();
+  await expect(page.locator('#compare-list > li > .one [data-part="touch-pad"]')).toHaveCount(LOOKS.length);
+  expect(new URL(page.url()).searchParams.get('part')).toBe(pad);
+  const tiles = await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => { const root = e.shadowRoot!, box = e.getBoundingClientRect(), s = root.querySelector('[data-el="surface"]')!.getBoundingClientRect(), low = [...root.querySelectorAll('[data-el="lane"]')].map(l => l.getBoundingClientRect().height);
+    return { dress: root.querySelector('[data-part]')!.className, words: [...root.querySelectorAll('[data-el$="-label"], [data-el="now"], [data-el="next"]')].map(w => w.getBoundingClientRect().width > 4 ? w.textContent : 'not seen').join(), place: [s.x - box.x, s.y - box.y, s.width / box.width, s.height / box.height].map(v => Math.round(v * 100) / 100).join(), low: low.length ? Math.min(...low) >= 16 : true }; }));
+  expect(tiles).toEqual(LOOKS.map(look => ({ dress: classIn(look, pad), words: pad === 'touch-pad' ? 'Edge,Tone' : 'D,A', place: tiles[0].place, low: true })));
+  const third = page.locator('#compare-list > li').nth(3), s = third.locator('[data-el="surface"]');
+  await s.scrollIntoViewIfNeeded();
+  const r = (await s.boundingBox())!;
+  await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await page.mouse.down();
+  expect(await page.locator('#compare-list > li').evaluateAll(all => all.flatMap((li, i) => li.querySelector('.one')!.shadowRoot!.querySelector('[data-part][data-down]') ? [i] : []))).toEqual([3]);
+  await page.mouse.up();
+  await page.locator('#mode').click();
+  expect(new Set(await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => (e as HTMLElement).dataset.mode)))).toEqual(new Set(['dark']));
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: `${name} in all looks` })).toBeFocused();
+  await expect(page.getByRole('button', { name: `${name} in all looks` })).toBeInViewport();
 });
 
 test('files: the instrument of a look comes with its look and its script, one time, and a page of one look has none', async ({ page }) => {
@@ -176,7 +234,7 @@ test('a look that does not draw the instrument: the group stays away in it, and 
   await expect.poll(() => dress(page)).toBe(dressOf('wado'));
 });
 
-test('less motion: a hit on the board moves nothing from place to place', async ({ page }) => {
+test('less motion: a hit and a finger on the board move nothing from place to place', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(FILE);
   await near(page);
@@ -184,7 +242,8 @@ test('less motion: a hit on the board moves nothing from place to place', async 
     await theme(page, look).click();
     await expect.poll(() => dress(page)).toBe(dressOf(look));
     await fields(page).nth(2).evaluate((f: HTMLElement) => f.click());
-    expect(await page.locator('#played').evaluate(host => host.shadowRoot!.getAnimations().filter(a => new Set((a.effect as KeyframeEffect).getKeyframes().map(k => [k.transform, k.translate, k.left].join())).size > 1).length), look).toBe(0);
+    for (const pad of PADS) await surface(page, pad).evaluate(s => { const r = s.getBoundingClientRect(); for (const [type, x] of [['pointerdown', 0.3], ['pointermove', 0.7]] as const) s.dispatchEvent(new PointerEvent(type, { bubbles: true, composed: true, pointerId: 71, button: 0, buttons: 1, clientX: r.x + r.width * x, clientY: r.y + r.height / 2 })); });
+    expect(await page.locator('#played').evaluate(host => [...host.shadowRoot!.querySelectorAll('div')].flatMap(d => d.shadowRoot?.getAnimations() ?? []).filter(a => new Set((a.effect as KeyframeEffect).getKeyframes().map(k => [k.transform, k.translate, k.left].join())).size > 1).length), look).toBe(0);
   }
 });
 

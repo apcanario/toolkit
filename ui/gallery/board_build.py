@@ -32,6 +32,7 @@ UI = HERE.parent
 OUT = HERE / "out"
 MODES = ["light", "dark"]
 NEEDS = "needs JavaScript"
+FINGER, HANDS = '<i data-el="finger"></i>', 4  # how many fingers a pad of the board takes: the part leaves it to the app
 PLAYGROUND = "Playground"  # the name of the second group of switches is this and " systems"; a phone shows this alone
 PUSHED = "A playground system: the same library, pushed further."  # under the grid of a concept
 
@@ -151,7 +152,7 @@ def read(ui: Path = UI, check: bool = True) -> Board:
     board.records = records(board)
     if names := order.get("instruments"):
         lib = ui / "lib" / "instruments"
-        board.played = {n: re.sub(r"\s*\n\s*", "", (lib / f"{n}.html").read_text("utf-8")) for n in names}
+        board.played = {n: re.sub(r"\s*\n\s*", "", (lib / f"{n}.html").read_text("utf-8")).replace(FINGER, FINGER * HANDS) for n in names}
         board.played_css = small("\n".join(p.read_text("utf-8") for p in [lib / "instruments.css", *(lib / f"{n}.css" for n in names)] if p.exists()))
     return board
 
@@ -262,7 +263,8 @@ def script(board: Board, own: tuple = ("board.js", "board_sound.js", "board_inst
     """The library and the board."""
     lib = [board.ui / "lib" / "core.js", *(f for p in board.bare if (f := board.ui / "lib" / f"{p}.js").exists())]
     if "board_instruments.js" in own:
-        lib += [board.ui / "lib" / "instruments" / f"{n}.js" for n in board.played]
+        # an instrument can be another one with more in its markup: then it has no script of its own (the harmony pad is the touch pad with lanes)
+        lib += [f for n in ("frames", *board.played) if (f := board.ui / "lib" / "instruments" / f"{n}.js").exists()]
     return "'use strict';\n{\n" + joined([*lib, *(board.ui / "gallery" / f for f in own)]) + "\n}"
 
 

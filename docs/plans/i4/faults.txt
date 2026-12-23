@@ -1,0 +1,41 @@
+ 1 found  a look has a surface of its own size
+     by: one layout in all looks, and no target moves or changes under four fingers, at 360 px
+ 2 found  a look moves the name of an axis
+     by: one layout in all looks, and no target moves or changes under four fingers, at 360 px
+ 3 found  a lane grows under the finger
+     by: one layout in all looks, and no target moves or changes under four fingers, at 360 px
+ 4 found  the padding of a look moves the surface on a small phone
+     by: one layout in all looks, and no target moves or changes under four fingers, at 360 px
+ 5 found  the ring of a finger fills the pad
+     by: the show of four fast fingers is quiet: most of a touch pad looks as it does at rest, and the names are over the marks
+ 6 found  a finger is not seen
+     by: rlx, light: a finger is seen, its move too, it comes to rest, and each axis has its mark of the focus
+ 7 found  the light of a lane stays when the finger is gone
+     by: wado, light: a finger is seen, its move too, it comes to rest, and each axis has its mark of the focus
+ 8 found  an axis has no mark of the focus
+     by: portfolio, light: a finger is seen, its move too, it comes to rest, and each axis has its mark of the focus
+ 9 found  a mark lies over the numbers
+     by: the show of four fast fingers is quiet: most of a touch pad looks as it does at rest, and the names are over the marks
+10 found  a drawing asks for frames at rest
+     by: rstr, light: a finger is seen, its move too, it comes to rest, and each axis has its mark of the focus
+11 found  a colour is not of the look
+     by: test_each_look_has_its_files_and_the_places_of_the_part
+12 found  both pads of a look have one drawing
+     by: a group after the standard parts; each look and mode dresses the three tiles, they play, and nothing moves, at 390 px
+13 found  the board gives a pad one finger
+     by: a group after the standard parts; each look and mode dresses the three tiles, they play, and nothing moves, at 390 px
+14 found  the place of a lane is there one time
+     by: the touch pad in all looks: each tile is its look, with all its words, and plays alone; one mode for all, and the way back
+15 found  the word of the next chord is hidden in all looks
+     by: the harmony pad in all looks: each tile is its look, with all its words, and plays alone; one mode for all, and the way back
+16 found  a finger on a pad sounds when the sound is off
+     by: sound: off until a person turns it on, one switch for the page, also in the view of all looks
+17 found  all instruments share one root
+     by: a group after the standard parts; each look and mode dresses the three tiles, they play, and nothing moves, at 390 px
+18 found  the copy of the other looks is seen
+     by: while the board draws the other looks on a copy, the page does not change
+19 found  the gull stands over the edge of a low tile
+     by: eightbit: the gull stands whole on its boxes, at each size of the window, and beside the letter that it takes
+20 found  the carving of fantasy covers the number
+     by: fantasy: the number of the slider is over the carving, not under it, at each size of the window
+20 of 20 found

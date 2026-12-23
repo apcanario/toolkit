@@ -1,7 +1,8 @@
 /* What the pads need to work, and where all of it is: the layout is the same in each look, a look draws on it. */
 /* a finger on the surface plays; beside it the page scrolls. What lies on the surface takes no touch: the surface has it all */
 :where([data-part="touch-pad"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="touch-pad"][data-el="touch-pad"] { box-sizing: border-box; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); gap: 8px; height: 100%; padding: 12px; border: 0; }
+[data-part="touch-pad"][data-el="touch-pad"] { box-sizing: border-box; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); gap: 8px; height: 100%; padding: 12px !important; border: 0; }
+/* (a look says how much its tiles are padded, some of them again for a small phone: here that would move the surface) */
 [data-part="touch-pad"][data-el="touch-pad"]:has(> [data-el="chord"]) { grid-template-rows: 40px minmax(0, 1fr); }
 [data-part="touch-pad"] > [data-el="chord"] { box-sizing: border-box; min-width: 0; height: 40px; margin: 0; overflow: hidden; }
 [data-part="touch-pad"] > [data-el="surface"] { position: relative; inset: auto; min-width: 0; min-height: 0; height: auto; margin: 0; padding: 0; border: 0; overflow: hidden; touch-action: none; }

@@ -3,7 +3,7 @@
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const JS = 'lib/instruments/touch-pad.js', CSS = 'lib/instruments/touch-pad.css', PAD = 'lib/instruments/touch-pad.html';
+const JS = 'lib/instruments/touch-pad.js', FRAMES = 'lib/instruments/frames.js', CSS = 'lib/instruments/touch-pad.css', PAD = 'lib/instruments/touch-pad.html';
 export const FAULTS = [
   { name: 'the event leaves in a later task', file: JS, from: "      tell(finger, 'move', 'hand', { x: clamp((e.clientX", to: "      const { clientX, clientY } = e; setTimeout(() => tell(finger, 'move', 'hand', { x: clamp((clientX - r.left) / r.width), y: clamp(1 - (clientY - r.top) / r.height) })); if (0) tell(finger, 'move', 'hand', { x: clamp((e.clientX" },
   { name: 'up is low', file: JS, from: 'y: clamp(1 - (e.clientY - r.top) / r.height) };', to: 'y: clamp((e.clientY - r.top) / r.height) };' },
@@ -31,8 +31,8 @@ export const FAULTS = [
   { name: 'the library writes where the app draws', file: JS, from: 'if (isControlled(part)) return true;', to: '' },
   { name: 'a pad that is off plays', file: JS, from: 'e.button || offPart(part)) return;\n      if (fingers', to: 'e.button) return;\n      if (fingers' },
   { name: 'the app takes the pad from the hand', file: JS, from: 'if (fingersOf(part).length) return;\n  if (x', to: 'if (x' },
-  { name: 'less motion is not told to the look', file: JS, from: 'low.matches || ', to: '' },
-  { name: 'the frames go on at rest', file: JS, from: '|| down.length) paint(part);', to: '|| true) paint(part);' },
+  { name: 'less motion is not told to the look', file: FRAMES, from: 'low.matches || ', to: '' },
+  { name: 'the frames go on at rest', file: JS, from: '|| down.length; });', to: '|| true; });' },
   { name: 'a drag scrolls the page', file: CSS, from: ' touch-action: none; }', to: ' }' },
   { name: 'the last lane keeps its light', file: JS, from: "else lane.removeAttribute('data-hit');", to: '' },
   { name: 'the part has no role', file: JS, from: "give(part, 'role', 'group');", to: '' },
@@ -46,7 +46,7 @@ export const FAULTS = [
 ];
 
 const run = n => new Promise(done => {
-  const out = [], child = spawn('npx', ['playwright', 'test', 'lib-pads', '--project', 'chromium', '--grep-invert', 'the four looks', '--workers', '1', '--max-failures', '1', '--timeout', '9000', '--reporter', 'json', '--output', `/tmp/pads-fault-${n}`], { cwd: fileURLToPath(new URL('../../../ui/', import.meta.url)), env: { ...process.env, FORCE_COLOR: '0', FAULT: String(n) } });
+  const out = [], child = spawn('npx', ['playwright', 'test', 'lib-pads', '--project', 'chromium', '--grep-invert', 'all looks', '--workers', '1', '--max-failures', '1', '--timeout', '9000', '--reporter', 'json', '--output', `/tmp/pads-fault-${n}`], { cwd: fileURLToPath(new URL('../../../ui/', import.meta.url)), env: { ...process.env, FORCE_COLOR: '0', FAULT: String(n) } });
   child.stdout.on('data', d => out.push(d));
   child.on('close', () => {
     const red = []; let ran = false; const walk = s => { for (const x of s.specs ?? []) for (const { status, error } of x.tests.flatMap(t => t.results)) { if (status === 'passed') ran = true; if (status === 'failed' || status === 'timedOut') red.push([x.title, error?.message ?? '']); } (s.suites ?? []).forEach(walk); };
