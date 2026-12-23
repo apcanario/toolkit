@@ -142,6 +142,10 @@ test('keys go from lane to lane, and say the name of the lane', async ({ page })
   expect((await told(page)).filter(t => t.phase === 'down').map(t => t.lane)).toEqual(['66', '67', '66', '71', '74', '74', '62', '64']);
   await page.keyboard.press('ArrowRight');
   expect((await told(page)).at(-1)).toMatchObject({ x: 51, lane: '64' });
+  const chosen = () => page.locator('[data-chosen]').evaluateAll(all => all.map(l => (l as HTMLElement).dataset.value));
+  expect(await chosen(), 'the lane that Enter would play').toEqual(['64']);
+  await page.mouse.click(at(0.5, 0.9).x, at(0.5, 0.9).y);
+  expect(await chosen(), 'a hand needs no mark').toEqual([]);
 });
 
 test('a tap gives the pad the keys and no mark of the focus; the first key shows it, and it goes with the focus', async ({ page }) => {

@@ -41,6 +41,7 @@ export const FAULTS = [
   { name: 'a wide lane is as high as two', file: JS, from: 'const WIDE = 3;', to: 'const WIDE = 2;' },
   { name: 'the lane of a note does not go halfway to the next', file: JS, from: '(at[i] + at[i + 1]) / 2', to: 'at[i]' },
   { name: 'the keys go to the middle of a lane and not to its note', file: JS, from: "if (lane.dataset.at !== undefined) return placeOf(named(part, 'y'), lane.dataset.at);", to: '' },
+  { name: 'the lane of the keys has no mark', file: JS, from: "lane.toggleAttribute('data-chosen', lane === on)", to: 'on' },
   { name: 'an axis is not a range', file: PAD, from: '<input data-el="y" type="range"', to: '<input data-el="y" type="number"' },
 ];
 

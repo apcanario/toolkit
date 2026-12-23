@@ -14,7 +14,7 @@
 .plot:has(.pitch) > :is(.tiny, .numbers) { display: none; }
 .numbers { color: var(--tx); } .numbers > output + output::before { content: " · "; color: var(--mut); }
 /* the value that stays: a square of the app */
-[data-release="stay"] .plot::before { content: ""; position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 7px; height: 7px; translate: -50% 50%; background: var(--c); box-shadow: 0 0 0 5px var(--bg), 0 0 0 6px var(--c); }
+[data-release="stay"] .plot::before { content: ""; position: absolute; left: clamp(10px, var(--x) * 100%, 100% - 10px); bottom: clamp(10px, var(--y) * 100%, 100% - 10px); width: 7px; height: 7px; translate: -50% 50%; background: var(--c); box-shadow: 0 0 0 5px var(--bg), 0 0 0 6px var(--c); }
 [data-release="stay"][data-down] .plot::before { opacity: 0; }
 /* the keys: the outline of the app, and a line from the place to the edge of the axis */
 [data-focus] .plot { outline: 1px solid var(--tx); outline-offset: 2px; }

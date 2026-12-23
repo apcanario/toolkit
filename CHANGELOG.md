@@ -5,7 +5,7 @@
 - The harmony pad is the same part with lanes, not a second one: `ui/lib/instruments/harmony-pad.html` is its markup, and nothing of groovebox's pad was lost. Its Colour stops, follow chips and Latch are other parts.
 - The UX is the same in each look, the UI adapts (Pedro): the layout is in `ui/lib/instruments/touch-pad.css`, one for all looks. No target moves or changes its size, and the show of a finger is quiet; tests hold both.
 - Four looks of each, `<look>/instruments/{touch-pad,harmony-pad}.{html,css,js}`: rdr, the plate and the bloom of the app; grv as in the app; ram, the board of a day and the groups of Parked; scifi, a net of light and a harp. The switchboard does not show them, and no file of it changed.
-- `docs/plans/i3/`: `pads.html`, one page to play all eight with a small sound; `build.py` writes it, `shots.mjs` the pictures beside the apps. `faults.mjs` plants 37 mistakes in the library, and `ui/tests/lib-pads.spec.ts` finds each (`faults.txt`).
+- `docs/plans/i3/`: `pads.html`, one page to play all eight with a small sound; `build.py` writes it, `shots.mjs` the pictures beside the apps. `faults.mjs` plants 38 mistakes in the library, and `ui/tests/lib-pads.spec.ts` finds each (`faults.txt`).
 
 ## 2026-12-23 — v0.28.0 (Step S17: the check `gate` on several machines)
 **Files that the guard locks: each repo with the guard is behind after this.** One command for all: `sh guard/update-all.sh <repo> ...` (`guard/README.md`). No check is dropped and no limit is higher.

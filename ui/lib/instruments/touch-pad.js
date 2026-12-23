@@ -93,6 +93,17 @@ function words(part, lane) {
     if (said) set(range, 'aria-valuetext', said); else range.removeAttribute('aria-valuetext');
   }
 }
+// the lane that the keys are in, while they are: the one that Enter would play
+function choose(part) {
+  const on = part.hasAttribute('data-focus') ? laneAt(part, placeOf(named(part, 'y'))) : null;
+  for (const lane of lanesOf(part)) lane.toggleAttribute('data-chosen', lane === on);
+}
+/** The mark of the focus: an axis, or none. */
+function mark(part, axis) {
+  if (axis) set(part, 'data-focus', axis); else part.removeAttribute('data-focus');
+  choose(part);
+  paint(part);
+}
 function show(part, by) {
   const down = fingersOf(part), hit = new Set(down.map(f => f.lane)), marks = all(part, '[data-el="finger"]');
   marks.forEach((el, slot) => {
@@ -101,6 +112,7 @@ function show(part, by) {
     el.toggleAttribute('data-down', !!f);
   });
   part.toggleAttribute('data-down', !!down.length);
+  choose(part);
   if (by === 'app') hit.add(laneAt(part, placeOf(named(part, 'y')))), set(part, 'data-hit', 'app');
   else if (down.length) set(part, 'data-hit', 'hand'); else part.removeAttribute('data-hit');
   for (const lane of lanesOf(part)) if (hit.has(lane)) set(lane, 'data-hit', by === 'app' ? 'app' : 'hand'); else lane.removeAttribute('data-hit');
@@ -213,7 +225,7 @@ define(PART, {
       const part = partOf(e, PART);
       if (!part || e.button || offPart(part) || !named(part, 'surface')?.contains(e.target)) return;
       e.preventDefault();
-      part.removeAttribute('data-focus');
+      mark(part);
       tapped = true;
       AXES.map(a => named(part, a)).find(r => r.tabIndex === 0)?.focus({ preventScroll: true });
       tapped = false;
@@ -222,7 +234,7 @@ define(PART, {
       const part = partOf(e, PART), axis = axisOf(e, part);
       if (!axis || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || offPart(part)) return;
       const to = whereNow(part), ways = { ArrowRight: ['x', 1], ArrowLeft: ['x', -1], ArrowUp: ['y', 1], ArrowDown: ['y', -1], PageUp: [axis, 10], PageDown: [axis, -10], Home: [axis, -Infinity], End: [axis, Infinity] }[e.key];
-      set(part, 'data-focus', axis);
+      mark(part, axis);
       if (!ways && e.key !== 'Enter' && e.key !== ' ') return;
       e.preventDefault();
       if (ways) {
@@ -249,9 +261,9 @@ define(PART, {
       clearTimeout(spoken);
       spoken = setTimeout(letGo, SPOKEN);
     },
-    focusin(e) { const part = partOf(e, PART), axis = axisOf(e, part); if (!axis) return; for (const a of AXES) set(named(part, a), 'tabindex', a === axis ? 0 : -1); if (!tapped) set(part, 'data-focus', axis); },
+    focusin(e) { const part = partOf(e, PART), axis = axisOf(e, part); if (!axis) return; for (const a of AXES) set(named(part, a), 'tabindex', a === axis ? 0 : -1); if (!tapped) mark(part, axis); },
     // a key that is held when the focus goes says no keyup here
-    focusout(e) { const part = partOf(e, PART); if (!part || part.contains(e.relatedTarget)) return; part.removeAttribute('data-focus'); if (fingers.get(KEYS)?.part === part) letGo(); },
+    focusout(e) { const part = partOf(e, PART); if (!part || part.contains(e.relatedTarget)) return; mark(part); if (fingers.get(KEYS)?.part === part) letGo(); },
     // after the event: only then the ranges have their first values
     reset({ target }) { setTimeout(() => { for (const el of all(target, `[data-part="${PART}"]`)) sync(el); }); },
   },

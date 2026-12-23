@@ -15,9 +15,9 @@ export const look = {
     for (let j = 1; j < ny; j++) { const y = Math.round(j / ny * H) + 0.5; net.moveTo(0, y); net.lineTo(W, y); }
     g.lineWidth = 1; g.globalAlpha = 0.45; g.strokeStyle = s.getPropertyValue('--trace').trim(); g.stroke(net);
     for (const l of lights.values()) {
-      const near = g.createRadialGradient(l.x, l.y, 0, l.x, l.y, 110);
+      const near = g.createRadialGradient(l.x, l.y, 0, l.x, l.y, 76);
       near.addColorStop(0, beam); near.addColorStop(0.4, `color-mix(in srgb, ${beam} 55%, transparent)`); near.addColorStop(1, 'transparent');
-      g.globalAlpha = l.gone ? 1 - (now - l.gone) / FADE : 1; g.strokeStyle = near; g.lineWidth = 1.5; g.stroke(net);
+      g.globalAlpha = l.gone ? 0.85 * (1 - (now - l.gone) / FADE) : 0.85; g.strokeStyle = near; g.lineWidth = 1.5; g.stroke(net);
     }
     g.globalAlpha = 1;
     return [...lights.values()].some(l => l.gone);

@@ -61,10 +61,10 @@ document.getElementById('chord').addEventListener('click', () => {
     const old = [...part.querySelectorAll('[data-el="lane"]')], fresh = [];
     for (let n = low; n <= low + 12; n++) {
       if (!SCALE.includes(n % 12)) continue;
-      const lane = old[0].cloneNode(), tone = tones.indexOf((n - low) % 12), word = NAMES[n % 12];
-      lane.removeAttribute('data-hit');
+      const lane = old[0].cloneNode(true), tone = tones.indexOf((n - low) % 12), word = NAMES[n % 12];
+      lane.removeAttribute('data-hit'); lane.removeAttribute('data-chosen');
       lane.dataset.value = n; lane.toggleAttribute('data-wide', tone >= 0);
-      lane.textContent = tone < 0 ? word : `${word} · ${['root', '3rd', '5th'][tone]}`;
+      lane.firstElementChild.textContent = tone < 0 ? word : `${word} · ${['root', '3rd', '5th'][tone]}`;
       fresh.push(lane);
     }
     old[0].before(...fresh);

@@ -4,13 +4,16 @@
 .instrument { background: var(--bg); font: 400 12px/1.4 var(--mono); color: var(--tx); }
 .ink { position: absolute; inset: 0; width: 100%; height: 100%; }
 .heading { --c: var(--orange); font-size: 11px; }
-.heading::after { order: 1; } .next-is { order: 2; color: var(--mut); } .next-is::before { content: "next "; }
+.heading::after { order: 1; } .next-is { order: 2; color: var(--mut); } .next-is { text-transform: none; } .next-is::before { content: "next "; }
 .now-is { font-size: 26px; line-height: 1; font-weight: 700; letter-spacing: 0; text-transform: none; }
 .stage { box-shadow: inset 0 0 0 1px var(--rule);
   background: linear-gradient(var(--lattice) 1px, transparent 1px) 50% 50% / 22px 22px, linear-gradient(90deg, var(--lattice) 1px, transparent 1px) 50% 50% / 22px 22px, radial-gradient(70% 60% at 78% 26%, color-mix(in srgb, var(--orange) var(--cloud), transparent), transparent), radial-gradient(60% 50% at 20% 80%, color-mix(in srgb, var(--purple) var(--cloud), transparent), transparent), var(--bg); }
 /* the name stands over its line */
 .voice { display: flex; padding: 0 0 0 8px; font-size: 11px; line-height: 1; color: transparent; white-space: nowrap; }
 .voice[data-wide] { align-items: flex-start; padding-top: 14px; color: var(--mut); } .voice[data-wide][data-hit] { color: var(--tx); }
+/* a frame and a hair of a finger go behind the name */
+:is(.voice[data-wide], .voice[data-hit], .voice[data-chosen]) > .called { padding: 2px 4px; margin: -2px -4px; background: var(--bg); }
+.voice:is([data-wide], :not([data-wide]))[data-chosen] { color: var(--tx); } .voice[data-chosen] > .called { box-shadow: 0 0 0 1px var(--tx); }
 .voice:not([data-wide]) { align-items: center; } .voice:not([data-wide])[data-hit] { color: var(--tx); }
 [data-focus] .stage { outline: 1px solid var(--tx); outline-offset: 2px; }
 [data-focus] .stage::after { content: ""; position: absolute; background: var(--tx); }

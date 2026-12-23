@@ -59,6 +59,7 @@ figure { min-width: 0; } figcaption { padding-bottom: 6px; color: var(--quiet); 
 [data-part="touch-pad"] [data-el="surface"] > [data-el="lane"] { position: absolute; box-sizing: border-box; left: 0; right: 0; bottom: calc(var(--from) * 100%); height: calc(var(--share) * 100%); margin: 0; transform: none; }
 [data-part="touch-pad"] [data-el="surface"] > :is([data-el="x-label"], [data-el="y-label"], .numbers) { position: absolute; z-index: 1; margin: 0; }
 [data-part="touch-pad"] [data-el="surface"] > [data-el="y-label"] { left: 12px; top: 11px; } [data-part="touch-pad"] [data-el="surface"] > [data-el="x-label"] { left: 12px; bottom: 11px; } [data-part="touch-pad"] [data-el="surface"] > .numbers { right: 12px; bottom: 11px; }
+[data-part="touch-pad"] [data-el="name"] { position: relative; z-index: 1; }
 :where([data-part="touch-pad"] :is([data-el="x"], [data-el="y"])) { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
 :host {
 --red: #ff6b6b;
@@ -393,7 +394,7 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 .tiny, .numbers { font-size: 11px; line-height: 1.2; letter-spacing: .06em; color: var(--mut); text-transform: uppercase; background: var(--bg); }
 .plot:has(.pitch) > :is(.tiny, .numbers) { display: none; }
 .numbers { color: var(--tx); } .numbers > output + output::before { content: " · "; color: var(--mut); }
-[data-release="stay"] .plot::before { content: ""; position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 7px; height: 7px; translate: -50% 50%; background: var(--c); box-shadow: 0 0 0 5px var(--bg), 0 0 0 6px var(--c); }
+[data-release="stay"] .plot::before { content: ""; position: absolute; left: clamp(10px, var(--x) * 100%, 100% - 10px); bottom: clamp(10px, var(--y) * 100%, 100% - 10px); width: 7px; height: 7px; translate: -50% 50%; background: var(--c); box-shadow: 0 0 0 5px var(--bg), 0 0 0 6px var(--c); }
 [data-release="stay"][data-down] .plot::before { opacity: 0; }
 [data-focus] .plot { outline: 1px solid var(--tx); outline-offset: 2px; }
 [data-focus] .plot::after { content: ""; position: absolute; background: var(--tx); }
@@ -412,6 +413,7 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 [data-part="touch-pad"] [data-el="surface"] > [data-el="lane"] { position: absolute; box-sizing: border-box; left: 0; right: 0; bottom: calc(var(--from) * 100%); height: calc(var(--share) * 100%); margin: 0; transform: none; }
 [data-part="touch-pad"] [data-el="surface"] > :is([data-el="x-label"], [data-el="y-label"], .numbers) { position: absolute; z-index: 1; margin: 0; }
 [data-part="touch-pad"] [data-el="surface"] > [data-el="y-label"] { left: 12px; top: 11px; } [data-part="touch-pad"] [data-el="surface"] > [data-el="x-label"] { left: 12px; bottom: 11px; } [data-part="touch-pad"] [data-el="surface"] > .numbers { right: 12px; bottom: 11px; }
+[data-part="touch-pad"] [data-el="name"] { position: relative; z-index: 1; }
 :where([data-part="touch-pad"] :is([data-el="x"], [data-el="y"])) { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
 :host {
 --coral: #e27a5e;
@@ -668,6 +670,7 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 [data-part="touch-pad"] [data-el="surface"] > [data-el="lane"] { position: absolute; box-sizing: border-box; left: 0; right: 0; bottom: calc(var(--from) * 100%); height: calc(var(--share) * 100%); margin: 0; transform: none; }
 [data-part="touch-pad"] [data-el="surface"] > :is([data-el="x-label"], [data-el="y-label"], .numbers) { position: absolute; z-index: 1; margin: 0; }
 [data-part="touch-pad"] [data-el="surface"] > [data-el="y-label"] { left: 12px; top: 11px; } [data-part="touch-pad"] [data-el="surface"] > [data-el="x-label"] { left: 12px; bottom: 11px; } [data-part="touch-pad"] [data-el="surface"] > .numbers { right: 12px; bottom: 11px; }
+[data-part="touch-pad"] [data-el="name"] { position: relative; z-index: 1; }
 :where([data-part="touch-pad"] :is([data-el="x"], [data-el="y"])) { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
 :host {
 --cream: #F1E9DA;
@@ -908,10 +911,11 @@ linear-gradient(var(--work), var(--work)) 0 0 / 50% 50% no-repeat, linear-gradie
 .axis, .numbers { font: 400 var(--text-title)/1 var(--head); text-transform: uppercase; color: var(--press); background: var(--stock); border: var(--line-width) solid var(--press); padding: 5px 8px; }
 .numbers > output + output::before { content: " · "; }
 .amount { position: absolute; background: var(--press); }
-.in-y { left: 0; bottom: 0; width: 6px; height: calc(var(--y) * 100%); } .in-x { left: 0; bottom: 0; height: 6px; width: calc(var(--x) * 100%); }
+.in-y { left: var(--line-width); bottom: var(--line-width); width: 6px; height: calc(var(--y) * (100% - 2 * var(--line-width))); } .in-x { left: var(--line-width); bottom: var(--line-width); height: 6px; width: calc(var(--x) * (100% - 2 * var(--line-width))); }
 .hold { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 36px; height: 36px; translate: -50% 50%; border: var(--line-width-strong) solid var(--press); background: var(--stock); }
+.hold.value { left: clamp(18px, var(--x) * 100%, 100% - 18px); bottom: clamp(18px, var(--y) * 100%, 100% - 18px); }
 .hold:not(.value) { display: none; width: 60px; height: 60px; border-width: 5px; background: none; } .hold[data-down] { display: block; }
-.board-of[data-down] .hold.value { display: none; } .board-of[data-down] .in-y { width: 10px; } .board-of[data-down] .in-x { height: 10px; }
+.board-of[data-down] .hold.value { display: none; } .board-of[data-down] .in-y { width: 9px; } .board-of[data-down] .in-x { height: 9px; }
 [data-focus] .day-of { outline: var(--line-width-strong) solid var(--text); outline-offset: 3px; }
 [data-focus="x"] [data-el="x-label"], [data-focus="y"] [data-el="y-label"] { background: var(--press); color: var(--stock); }
 .board-of[aria-disabled="true"] .day-of { opacity: var(--dim); }</style><div data-part="touch-pad" data-el="touch-pad" aria-label="Filter" data-release="stay" class="tile board-of"><div data-el="surface" class="day-of"><i class="amount in-y"></i><i class="amount in-x"></i><i class="hold value"></i><i data-el="finger" class="hold"></i><i data-el="finger" class="hold"></i><i data-el="finger" class="hold"></i><i data-el="finger" class="hold"></i><span data-el="y-label" class="axis">Edge</span><span data-el="x-label" class="axis">Tone</span><span class="numbers"><output data-el="x-value">70</output><output data-el="y-value">20</output></span><input data-el="x" type="range" min="0" max="100" value="70"><input data-el="y" type="range" min="0" max="100" value="20"></div></div></template></div></figure></div></div><div class="group" role="group" aria-label="Touch pad, Playground systems"><h3>Playground systems</h3><div class="row"><figure><figcaption>scifi</figcaption><div class="host" data-look="scifi" data-pad="touch-pad"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%}[hidden]{display:none!important}
@@ -927,6 +931,7 @@ linear-gradient(var(--work), var(--work)) 0 0 / 50% 50% no-repeat, linear-gradie
 [data-part="touch-pad"] [data-el="surface"] > [data-el="lane"] { position: absolute; box-sizing: border-box; left: 0; right: 0; bottom: calc(var(--from) * 100%); height: calc(var(--share) * 100%); margin: 0; transform: none; }
 [data-part="touch-pad"] [data-el="surface"] > :is([data-el="x-label"], [data-el="y-label"], .numbers) { position: absolute; z-index: 1; margin: 0; }
 [data-part="touch-pad"] [data-el="surface"] > [data-el="y-label"] { left: 12px; top: 11px; } [data-part="touch-pad"] [data-el="surface"] > [data-el="x-label"] { left: 12px; bottom: 11px; } [data-part="touch-pad"] [data-el="surface"] > .numbers { right: 12px; bottom: 11px; }
+[data-part="touch-pad"] [data-el="name"] { position: relative; z-index: 1; }
 :where([data-part="touch-pad"] :is([data-el="x"], [data-el="y"])) { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
 :host {
 --air: #dfe9ed;
@@ -1151,11 +1156,11 @@ path { vector-effect: non-scaling-stroke; }
 .edge-x { left: 0; right: 0; bottom: 0; height: 7px; background: repeating-linear-gradient(90deg, var(--beam) 0 1px, transparent 0 calc((100% - 1px) / 20)); }
 .edge-y { top: 0; bottom: 0; left: 0; width: 7px; background: repeating-linear-gradient(var(--beam) 0 1px, transparent 0 calc((100% - 1px) / 20)); }
 .mark-x, .mark-y { position: absolute; background: var(--words); }
-.mark-x { left: calc(var(--x) * 100%); bottom: 0; width: 2px; height: 14px; margin-left: -1px; } .mark-y { bottom: calc(var(--y) * 100%); left: 0; height: 2px; width: 14px; margin-bottom: -1px; }
-[data-down] .mark-x { height: 20px; } [data-down] .mark-y { width: 20px; }
+.mark-x { left: calc(var(--x) * 100%); bottom: 0; width: 2px; height: 9px; margin-left: -1px; } .mark-y { bottom: calc(var(--y) * 100%); left: 0; height: 2px; width: 9px; margin-bottom: -1px; }
+[data-down] .mark-x { width: 4px; margin-left: -2px; } [data-down] .mark-y { height: 4px; margin-bottom: -2px; }
 .name-of, .figure-of { padding: 1px 5px; background: color-mix(in srgb, var(--air) 82%, transparent); } .figure-of { font-size: 26px; line-height: 1; font-weight: 200; letter-spacing: -.02em; } .figure-of > output + output { margin-left: 12px; }
 .rest, .aim { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); }
-.rest { width: 34px; height: 34px; margin: 0 0 -17px -17px; } .rest > .lock { --tone: var(--beam); } [data-down] .rest { opacity: 0; }
+.rest { left: clamp(18px, var(--x) * 100%, 100% - 18px); bottom: clamp(18px, var(--y) * 100%, 100% - 18px); width: 34px; height: 34px; margin: 0 0 -17px -17px; } .rest > .lock { --tone: var(--words); } [data-down] .rest { opacity: 0; }
 .aim { width: 64px; height: 64px; margin: 0 0 -32px -32px; }
 .aim > .lock { --tone: var(--signal); --off: 14px; --corner: 13px; opacity: 0; transition: inset var(--near) var(--seat), opacity var(--near); } .aim > .lock::before { border-width: 2px; } .aim[data-down] > .lock { --off: 0px; opacity: 1; }
 [data-focus] .net { outline: 2px solid var(--words); outline-offset: 3px; }
@@ -1176,6 +1181,7 @@ path { vector-effect: non-scaling-stroke; }
 [data-part="touch-pad"] [data-el="surface"] > [data-el="lane"] { position: absolute; box-sizing: border-box; left: 0; right: 0; bottom: calc(var(--from) * 100%); height: calc(var(--share) * 100%); margin: 0; transform: none; }
 [data-part="touch-pad"] [data-el="surface"] > :is([data-el="x-label"], [data-el="y-label"], .numbers) { position: absolute; z-index: 1; margin: 0; }
 [data-part="touch-pad"] [data-el="surface"] > [data-el="y-label"] { left: 12px; top: 11px; } [data-part="touch-pad"] [data-el="surface"] > [data-el="x-label"] { left: 12px; bottom: 11px; } [data-part="touch-pad"] [data-el="surface"] > .numbers { right: 12px; bottom: 11px; }
+[data-part="touch-pad"] [data-el="name"] { position: relative; z-index: 1; }
 :where([data-part="touch-pad"] :is([data-el="x"], [data-el="y"])) { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
 :host {
 --red: #ff6b6b;
@@ -1502,17 +1508,19 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 .instrument { background: var(--bg); font: 400 12px/1.4 var(--mono); color: var(--tx); }
 .ink { position: absolute; inset: 0; width: 100%; height: 100%; }
 .heading { --c: var(--orange); font-size: 11px; }
-.heading::after { order: 1; } .next-is { order: 2; color: var(--mut); } .next-is::before { content: "next "; }
+.heading::after { order: 1; } .next-is { order: 2; color: var(--mut); } .next-is { text-transform: none; } .next-is::before { content: "next "; }
 .now-is { font-size: 26px; line-height: 1; font-weight: 700; letter-spacing: 0; text-transform: none; }
 .stage { box-shadow: inset 0 0 0 1px var(--rule);
 background: linear-gradient(var(--lattice) 1px, transparent 1px) 50% 50% / 22px 22px, linear-gradient(90deg, var(--lattice) 1px, transparent 1px) 50% 50% / 22px 22px, radial-gradient(70% 60% at 78% 26%, color-mix(in srgb, var(--orange) var(--cloud), transparent), transparent), radial-gradient(60% 50% at 20% 80%, color-mix(in srgb, var(--purple) var(--cloud), transparent), transparent), var(--bg); }
 .voice { display: flex; padding: 0 0 0 8px; font-size: 11px; line-height: 1; color: transparent; white-space: nowrap; }
 .voice[data-wide] { align-items: flex-start; padding-top: 14px; color: var(--mut); } .voice[data-wide][data-hit] { color: var(--tx); }
+:is(.voice[data-wide], .voice[data-hit], .voice[data-chosen]) > .called { padding: 2px 4px; margin: -2px -4px; background: var(--bg); }
+.voice:is([data-wide], :not([data-wide]))[data-chosen] { color: var(--tx); } .voice[data-chosen] > .called { box-shadow: 0 0 0 1px var(--tx); }
 .voice:not([data-wide]) { align-items: center; } .voice:not([data-wide])[data-hit] { color: var(--tx); }
 [data-focus] .stage { outline: 1px solid var(--tx); outline-offset: 2px; }
 [data-focus] .stage::after { content: ""; position: absolute; background: var(--tx); }
 [data-focus="y"] .stage::after { right: 0; bottom: calc(var(--y) * 100%); width: 14px; height: 1px; } [data-focus="x"] .stage::after { left: calc(var(--x) * 100%); bottom: 0; width: 1px; height: 14px; }
-.instrument[aria-disabled="true"] { opacity: var(--dim); }</style><div data-part="touch-pad" data-el="touch-pad" aria-label="Harmony" data-release="none" class="instrument"><p data-el="chord" class="sub heading"><span data-el="now" class="now-is">D</span><span data-el="next" class="next-is">A</span></p><div data-el="surface" class="stage"><canvas class="ink" aria-hidden="true"></canvas><span data-el="lane" data-value="62" data-wide class="voice">D · root</span><span data-el="lane" data-value="64" class="voice">E</span><span data-el="lane" data-value="66" data-wide class="voice">F# · 3rd</span><span data-el="lane" data-value="67" class="voice">G</span><span data-el="lane" data-value="69" data-wide class="voice">A · 5th</span><span data-el="lane" data-value="71" class="voice">B</span><span data-el="lane" data-value="73" class="voice">C#</span><span data-el="lane" data-value="74" data-wide class="voice">D · root</span><i data-el="finger"></i><i data-el="finger"></i><i data-el="finger"></i><i data-el="finger"></i><input data-el="x" type="range" min="0" max="100" value="50" aria-label="Expression"><input data-el="y" type="range" min="0" max="1" step="any" value="0.2" aria-label="Note"></div></div></template></div></figure><figure><figcaption>groovebox</figcaption><div class="host" data-look="grv" data-pad="harmony-pad"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%}[hidden]{display:none!important}
+.instrument[aria-disabled="true"] { opacity: var(--dim); }</style><div data-part="touch-pad" data-el="touch-pad" aria-label="Harmony" data-release="none" class="instrument"><p data-el="chord" class="sub heading"><span data-el="now" class="now-is">D</span><span data-el="next" class="next-is">A</span></p><div data-el="surface" class="stage"><canvas class="ink" aria-hidden="true"></canvas><span data-el="lane" data-value="62" data-wide class="voice"><span data-el="name" class="called">D · root</span></span><span data-el="lane" data-value="64" class="voice"><span data-el="name" class="called">E</span></span><span data-el="lane" data-value="66" data-wide class="voice"><span data-el="name" class="called">F# · 3rd</span></span><span data-el="lane" data-value="67" class="voice"><span data-el="name" class="called">G</span></span><span data-el="lane" data-value="69" data-wide class="voice"><span data-el="name" class="called">A · 5th</span></span><span data-el="lane" data-value="71" class="voice"><span data-el="name" class="called">B</span></span><span data-el="lane" data-value="73" class="voice"><span data-el="name" class="called">C#</span></span><span data-el="lane" data-value="74" data-wide class="voice"><span data-el="name" class="called">D · root</span></span><i data-el="finger"></i><i data-el="finger"></i><i data-el="finger"></i><i data-el="finger"></i><input data-el="x" type="range" min="0" max="100" value="50" aria-label="Expression"><input data-el="y" type="range" min="0" max="1" step="any" value="0.2" aria-label="Note"></div></div></template></div></figure><figure><figcaption>groovebox</figcaption><div class="host" data-look="grv" data-pad="harmony-pad"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
@@ -1525,6 +1533,7 @@ background: linear-gradient(var(--lattice) 1px, transparent 1px) 50% 50% / 22px 
 [data-part="touch-pad"] [data-el="surface"] > [data-el="lane"] { position: absolute; box-sizing: border-box; left: 0; right: 0; bottom: calc(var(--from) * 100%); height: calc(var(--share) * 100%); margin: 0; transform: none; }
 [data-part="touch-pad"] [data-el="surface"] > :is([data-el="x-label"], [data-el="y-label"], .numbers) { position: absolute; z-index: 1; margin: 0; }
 [data-part="touch-pad"] [data-el="surface"] > [data-el="y-label"] { left: 12px; top: 11px; } [data-part="touch-pad"] [data-el="surface"] > [data-el="x-label"] { left: 12px; bottom: 11px; } [data-part="touch-pad"] [data-el="surface"] > .numbers { right: 12px; bottom: 11px; }
+[data-part="touch-pad"] [data-el="name"] { position: relative; z-index: 1; }
 :where([data-part="touch-pad"] :is([data-el="x"], [data-el="y"])) { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
 :host {
 --coral: #e27a5e;
@@ -1764,13 +1773,14 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 .hlane { display: flex; align-items: center; padding: 0 var(--space-10); border-top: var(--stroke-hair) solid var(--wline); color: transparent; font-size: var(--type-13); font-weight: 500; line-height: 1; text-transform: none; white-space: nowrap; }
 .hlane[data-wide] { background: color-mix(in srgb, var(--teal) 22%, var(--win)); border-top-color: var(--win); color: var(--wtx); }
 .hlane[data-hit] { background: var(--teal); } .hlane[data-wide][data-hit] { color: var(--on); }
+.hlane[data-chosen]:not([data-hit]) { box-shadow: inset 4px 0 0 var(--wtx); } .hlane[data-chosen] { color: var(--wtx); }
 .hdot { display: none; position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 22px; height: 22px; margin: 0 0 -11px -11px; border-radius: 50%; border: var(--stroke-line) solid var(--wtx); }
 .hdot[data-down] { display: block; }
 [data-focus] .hlanes { outline: 2.5px solid var(--ink); outline-offset: 1.5px; }
 [data-focus] .hlanes::after { content: ""; position: absolute; background: var(--wtx); border-radius: 2px; }
 [data-focus="x"] .hlanes::after { left: calc(var(--x) * 100%); bottom: 0; top: 0; width: 2px; margin-left: -1px; }
 [data-focus="y"] .hlanes::after { bottom: calc(var(--y) * 100%); right: 0; width: 26px; height: 4px; margin-bottom: -2px; }
-.tile[aria-disabled="true"] .hlanes { opacity: .45; }</style><div data-part="touch-pad" data-el="touch-pad" aria-label="Harmony" data-release="none" class="tile"><p data-el="chord" class="hstrip"><span class="hname"><small>now</small><span data-el="now" class="hbold">D</span></span><span class="hname"><small>next</small><span data-el="next" class="hbold">A</span></span></p><div data-el="surface" class="hlanes"><span data-el="lane" data-value="62" data-wide class="hlane">D · root</span><span data-el="lane" data-value="64" class="hlane">E</span><span data-el="lane" data-value="66" data-wide class="hlane">F# · 3rd</span><span data-el="lane" data-value="67" class="hlane">G</span><span data-el="lane" data-value="69" data-wide class="hlane">A · 5th</span><span data-el="lane" data-value="71" class="hlane">B</span><span data-el="lane" data-value="73" class="hlane">C#</span><span data-el="lane" data-value="74" data-wide class="hlane">D · root</span><i data-el="finger" class="hdot"></i><i data-el="finger" class="hdot"></i><i data-el="finger" class="hdot"></i><i data-el="finger" class="hdot"></i><input data-el="x" type="range" min="0" max="100" value="50" aria-label="Expression"><input data-el="y" type="range" min="0" max="1" step="any" value="0.2" aria-label="Note"></div></div></template></div></figure><figure><figcaption>ram</figcaption><div class="host" data-look="ram" data-pad="harmony-pad"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%}[hidden]{display:none!important}
+.tile[aria-disabled="true"] .hlanes { opacity: .45; }</style><div data-part="touch-pad" data-el="touch-pad" aria-label="Harmony" data-release="none" class="tile"><p data-el="chord" class="hstrip"><span class="hname"><small>now</small><span data-el="now" class="hbold">D</span></span><span class="hname"><small>next</small><span data-el="next" class="hbold">A</span></span></p><div data-el="surface" class="hlanes"><span data-el="lane" data-value="62" data-wide class="hlane"><span data-el="name" class="called">D · root</span></span><span data-el="lane" data-value="64" class="hlane"><span data-el="name" class="called">E</span></span><span data-el="lane" data-value="66" data-wide class="hlane"><span data-el="name" class="called">F# · 3rd</span></span><span data-el="lane" data-value="67" class="hlane"><span data-el="name" class="called">G</span></span><span data-el="lane" data-value="69" data-wide class="hlane"><span data-el="name" class="called">A · 5th</span></span><span data-el="lane" data-value="71" class="hlane"><span data-el="name" class="called">B</span></span><span data-el="lane" data-value="73" class="hlane"><span data-el="name" class="called">C#</span></span><span data-el="lane" data-value="74" data-wide class="hlane"><span data-el="name" class="called">D · root</span></span><i data-el="finger" class="hdot"></i><i data-el="finger" class="hdot"></i><i data-el="finger" class="hdot"></i><i data-el="finger" class="hdot"></i><input data-el="x" type="range" min="0" max="100" value="50" aria-label="Expression"><input data-el="y" type="range" min="0" max="1" step="any" value="0.2" aria-label="Note"></div></div></template></div></figure><figure><figcaption>ram</figcaption><div class="host" data-look="ram" data-pad="harmony-pad"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
@@ -1783,6 +1793,7 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 [data-part="touch-pad"] [data-el="surface"] > [data-el="lane"] { position: absolute; box-sizing: border-box; left: 0; right: 0; bottom: calc(var(--from) * 100%); height: calc(var(--share) * 100%); margin: 0; transform: none; }
 [data-part="touch-pad"] [data-el="surface"] > :is([data-el="x-label"], [data-el="y-label"], .numbers) { position: absolute; z-index: 1; margin: 0; }
 [data-part="touch-pad"] [data-el="surface"] > [data-el="y-label"] { left: 12px; top: 11px; } [data-part="touch-pad"] [data-el="surface"] > [data-el="x-label"] { left: 12px; bottom: 11px; } [data-part="touch-pad"] [data-el="surface"] > .numbers { right: 12px; bottom: 11px; }
+[data-part="touch-pad"] [data-el="name"] { position: relative; z-index: 1; }
 :where([data-part="touch-pad"] :is([data-el="x"], [data-el="y"])) { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
 :host {
 --cream: #F1E9DA;
@@ -2019,19 +2030,21 @@ background: var(--ground);
 @media (prefers-reduced-motion: reduce) { .sheet[open], .toast:popover-open, .box::after, .tick[aria-checked="true"] .box::after, .t { transition: none; } }
 .groups { border: 0; }
 .chord-head { display: flex; align-items: baseline; justify-content: space-between; }
-.chord-head .date { font: 400 var(--text-date)/.92 var(--head); } .chord-head .sub { margin: 0; font-size: var(--text-body); } .chord-head .sub::before { content: "then "; }
+.chord-head .date { text-transform: none; font: 400 var(--text-date)/.92 var(--head); } .chord-head .sub { margin: 0; font-size: var(--text-body); } .chord-head .sub::before { content: "then "; }
 .bands { background: var(--ground); }
 .band { display: flex; align-items: center; padding: 0 var(--space-edge); font: 400 var(--text-small)/1 var(--body); color: var(--text); background: var(--ground); box-shadow: inset 0 var(--line-width) 0 var(--text); white-space: nowrap; }
 .band[data-wide] { font: 400 var(--text-band)/1 var(--head); text-transform: uppercase; color: var(--press); background: var(--c); }
 .band:nth-child(1 of [data-wide]) { --c: var(--work); } .band:nth-child(2 of [data-wide]) { --c: var(--coaching); } .band:nth-child(3 of [data-wide]) { --c: var(--personal); } .band:nth-child(4 of [data-wide]) { --c: var(--work); }
-.band[data-hit] { background: var(--fill); color: var(--on-fill); }
+.band[data-hit] { background: var(--fill); color: var(--on-fill); box-shadow: inset 0 var(--line-width) 0 var(--on-fill), inset 0 calc(2 * var(--line-width)) 0 var(--fill); }
+.band[data-chosen] > .called { text-decoration: underline var(--line-width-strong); text-underline-offset: 4px; }
+.called { background: inherit; padding: 1px 6px; margin: 0 -6px; }
 .bands::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 var(--line-width) var(--text); }
 .token { display: none; position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 60px; height: 60px; translate: -50% 50%; border: 5px solid var(--on-fill); outline: var(--line-width) solid var(--fill); }
 .token[data-down] { display: block; }
 [data-focus] .bands { outline: var(--line-width-strong) solid var(--text); outline-offset: 3px; }
 [data-focus] .bands::before { content: ""; position: absolute; z-index: 1; background: var(--press); outline: var(--line-width) solid var(--stock); }
 [data-focus="x"] .bands::before { left: calc(var(--x) * 100%); bottom: 0; width: 6px; height: 24px; margin-left: -3px; } [data-focus="y"] .bands::before { bottom: calc(var(--y) * 100%); right: 0; height: 6px; width: 24px; margin-bottom: -3px; }
-.groups[aria-disabled="true"] .bands { opacity: var(--dim); }</style><div data-part="touch-pad" data-el="touch-pad" aria-label="Harmony" data-release="none" class="tile groups"><p data-el="chord" class="chord-head"><span data-el="now" class="date">D</span><span data-el="next" class="sub">A</span></p><div data-el="surface" class="bands"><span data-el="lane" data-value="62" data-wide class="band">D · root</span><span data-el="lane" data-value="64" class="band">E</span><span data-el="lane" data-value="66" data-wide class="band">F# · 3rd</span><span data-el="lane" data-value="67" class="band">G</span><span data-el="lane" data-value="69" data-wide class="band">A · 5th</span><span data-el="lane" data-value="71" class="band">B</span><span data-el="lane" data-value="73" class="band">C#</span><span data-el="lane" data-value="74" data-wide class="band">D · root</span><i data-el="finger" class="token"></i><i data-el="finger" class="token"></i><i data-el="finger" class="token"></i><i data-el="finger" class="token"></i><input data-el="x" type="range" min="0" max="100" value="50" aria-label="Expression"><input data-el="y" type="range" min="0" max="1" step="any" value="0.2" aria-label="Note"></div></div></template></div></figure></div></div><div class="group" role="group" aria-label="Harmony pad, Playground systems"><h3>Playground systems</h3><div class="row"><figure><figcaption>scifi</figcaption><div class="host" data-look="scifi" data-pad="harmony-pad"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%}[hidden]{display:none!important}
+.groups[aria-disabled="true"] .bands { opacity: var(--dim); }</style><div data-part="touch-pad" data-el="touch-pad" aria-label="Harmony" data-release="none" class="tile groups"><p data-el="chord" class="chord-head"><span data-el="now" class="date">D</span><span data-el="next" class="sub">A</span></p><div data-el="surface" class="bands"><span data-el="lane" data-value="62" data-wide class="band"><span data-el="name" class="called">D · root</span></span><span data-el="lane" data-value="64" class="band"><span data-el="name" class="called">E</span></span><span data-el="lane" data-value="66" data-wide class="band"><span data-el="name" class="called">F# · 3rd</span></span><span data-el="lane" data-value="67" class="band"><span data-el="name" class="called">G</span></span><span data-el="lane" data-value="69" data-wide class="band"><span data-el="name" class="called">A · 5th</span></span><span data-el="lane" data-value="71" class="band"><span data-el="name" class="called">B</span></span><span data-el="lane" data-value="73" class="band"><span data-el="name" class="called">C#</span></span><span data-el="lane" data-value="74" data-wide class="band"><span data-el="name" class="called">D · root</span></span><i data-el="finger" class="token"></i><i data-el="finger" class="token"></i><i data-el="finger" class="token"></i><i data-el="finger" class="token"></i><input data-el="x" type="range" min="0" max="100" value="50" aria-label="Expression"><input data-el="y" type="range" min="0" max="1" step="any" value="0.2" aria-label="Note"></div></div></template></div></figure></div></div><div class="group" role="group" aria-label="Harmony pad, Playground systems"><h3>Playground systems</h3><div class="row"><figure><figcaption>scifi</figcaption><div class="host" data-look="scifi" data-pad="harmony-pad"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
@@ -2044,6 +2057,7 @@ background: var(--ground);
 [data-part="touch-pad"] [data-el="surface"] > [data-el="lane"] { position: absolute; box-sizing: border-box; left: 0; right: 0; bottom: calc(var(--from) * 100%); height: calc(var(--share) * 100%); margin: 0; transform: none; }
 [data-part="touch-pad"] [data-el="surface"] > :is([data-el="x-label"], [data-el="y-label"], .numbers) { position: absolute; z-index: 1; margin: 0; }
 [data-part="touch-pad"] [data-el="surface"] > [data-el="y-label"] { left: 12px; top: 11px; } [data-part="touch-pad"] [data-el="surface"] > [data-el="x-label"] { left: 12px; bottom: 11px; } [data-part="touch-pad"] [data-el="surface"] > .numbers { right: 12px; bottom: 11px; }
+[data-part="touch-pad"] [data-el="name"] { position: relative; z-index: 1; }
 :where([data-part="touch-pad"] :is([data-el="x"], [data-el="y"])) { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
 :host {
 --air: #dfe9ed;
@@ -2267,6 +2281,8 @@ path { vector-effect: non-scaling-stroke; }
 .string { display: flex; align-items: center; padding: 0 14px; color: transparent; line-height: 1; white-space: nowrap; }
 .string[data-wide] { align-items: flex-start; padding-top: 9px; color: var(--words); background: linear-gradient(transparent, var(--breath) 50%, transparent 50%) 0 50% / 100% calc(100% - 6px) no-repeat, linear-gradient(var(--glass), var(--glass)) 0 50% / 100% calc(100% - 6px) no-repeat; }
 .string[data-hit] { background: linear-gradient(var(--lit), var(--lit)) 0 50% / 100% calc(100% - 4px) no-repeat; color: var(--words); }
+.string[data-chosen] { color: var(--words); } .string[data-chosen] > .called { box-shadow: 0 2px 0 var(--signal); }
+:is(.string[data-wide], .string[data-hit], .string[data-chosen]) > .called { padding: 0 4px; margin: 0 -4px; background: color-mix(in srgb, var(--air) 60%, transparent); }
 .string::before { content: ""; position: absolute; inset: 0; border: 2px solid var(--signal); mask: conic-gradient(at 14px 9px, transparent 75%, #000 0) 0 0 / calc(100% - 14px) calc(100% - 9px); opacity: 0; transition: opacity var(--near); }
 .string[data-hit]::before { opacity: 1; }
 .bead { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 46px; height: 46px; margin: 0 0 -23px -23px; rotate: 45deg; border: 2px solid var(--beam); scale: .5; opacity: 0; transition: scale var(--near) var(--seat), opacity var(--near); }
@@ -2275,7 +2291,7 @@ path { vector-effect: non-scaling-stroke; }
 [data-focus] .strings::after { content: ""; position: absolute; background: var(--signal); }
 [data-focus="x"] .strings::after { left: calc(var(--x) * 100%); bottom: 0; width: 2px; height: 22px; } [data-focus="y"] .strings::after { right: 0; bottom: calc(var(--y) * 100%); width: 22px; height: 2px; }
 .air[aria-disabled="true"] { opacity: .45; }
-@media (prefers-reduced-motion: reduce) { .string::before, .bead { transition: none; } }</style><div data-part="touch-pad" data-el="touch-pad" aria-label="Harmony" data-release="none" class="air"><p data-el="chord" class="chord-of"><span data-el="now" class="figure-of">D</span><span data-el="next" class="after">A</span></p><div data-el="surface" class="strings"><span data-el="lane" data-value="62" data-wide class="string">D · root</span><span data-el="lane" data-value="64" class="string">E</span><span data-el="lane" data-value="66" data-wide class="string">F# · 3rd</span><span data-el="lane" data-value="67" class="string">G</span><span data-el="lane" data-value="69" data-wide class="string">A · 5th</span><span data-el="lane" data-value="71" class="string">B</span><span data-el="lane" data-value="73" class="string">C#</span><span data-el="lane" data-value="74" data-wide class="string">D · root</span><canvas class="light" aria-hidden="true"></canvas><i data-el="finger" class="bead"></i><i data-el="finger" class="bead"></i><i data-el="finger" class="bead"></i><i data-el="finger" class="bead"></i><input data-el="x" type="range" min="0" max="100" value="50" aria-label="Expression"><input data-el="y" type="range" min="0" max="1" step="any" value="0.2" aria-label="Note"></div></div></template></div></figure></div></div></div></section>
+@media (prefers-reduced-motion: reduce) { .string::before, .bead { transition: none; } }</style><div data-part="touch-pad" data-el="touch-pad" aria-label="Harmony" data-release="none" class="air"><p data-el="chord" class="chord-of"><span data-el="now" class="figure-of">D</span><span data-el="next" class="after">A</span></p><div data-el="surface" class="strings"><span data-el="lane" data-value="62" data-wide class="string"><span data-el="name" class="called">D · root</span></span><span data-el="lane" data-value="64" class="string"><span data-el="name" class="called">E</span></span><span data-el="lane" data-value="66" data-wide class="string"><span data-el="name" class="called">F# · 3rd</span></span><span data-el="lane" data-value="67" class="string"><span data-el="name" class="called">G</span></span><span data-el="lane" data-value="69" data-wide class="string"><span data-el="name" class="called">A · 5th</span></span><span data-el="lane" data-value="71" class="string"><span data-el="name" class="called">B</span></span><span data-el="lane" data-value="73" class="string"><span data-el="name" class="called">C#</span></span><span data-el="lane" data-value="74" data-wide class="string"><span data-el="name" class="called">D · root</span></span><canvas class="light" aria-hidden="true"></canvas><i data-el="finger" class="bead"></i><i data-el="finger" class="bead"></i><i data-el="finger" class="bead"></i><i data-el="finger" class="bead"></i><input data-el="x" type="range" min="0" max="100" value="50" aria-label="Expression"><input data-el="y" type="range" min="0" max="1" step="any" value="0.2" aria-label="Note"></div></div></template></div></figure></div></div></div></section>
 </main>
 <script>
 'use strict';
@@ -2498,6 +2514,17 @@ function words(part, lane) {
     if (said) set(range, 'aria-valuetext', said); else range.removeAttribute('aria-valuetext');
   }
 }
+// the lane that the keys are in, while they are: the one that Enter would play
+function choose(part) {
+  const on = part.hasAttribute('data-focus') ? laneAt(part, placeOf(named(part, 'y'))) : null;
+  for (const lane of lanesOf(part)) lane.toggleAttribute('data-chosen', lane === on);
+}
+/** The mark of the focus: an axis, or none. */
+function mark(part, axis) {
+  if (axis) set(part, 'data-focus', axis); else part.removeAttribute('data-focus');
+  choose(part);
+  paint(part);
+}
 function show(part, by) {
   const down = fingersOf(part), hit = new Set(down.map(f => f.lane)), marks = all(part, '[data-el="finger"]');
   marks.forEach((el, slot) => {
@@ -2506,6 +2533,7 @@ function show(part, by) {
     el.toggleAttribute('data-down', !!f);
   });
   part.toggleAttribute('data-down', !!down.length);
+  choose(part);
   if (by === 'app') hit.add(laneAt(part, placeOf(named(part, 'y')))), set(part, 'data-hit', 'app');
   else if (down.length) set(part, 'data-hit', 'hand'); else part.removeAttribute('data-hit');
   for (const lane of lanesOf(part)) if (hit.has(lane)) set(lane, 'data-hit', by === 'app' ? 'app' : 'hand'); else lane.removeAttribute('data-hit');
@@ -2618,7 +2646,7 @@ define(PART, {
       const part = partOf(e, PART);
       if (!part || e.button || offPart(part) || !named(part, 'surface')?.contains(e.target)) return;
       e.preventDefault();
-      part.removeAttribute('data-focus');
+      mark(part);
       tapped = true;
       AXES.map(a => named(part, a)).find(r => r.tabIndex === 0)?.focus({ preventScroll: true });
       tapped = false;
@@ -2627,7 +2655,7 @@ define(PART, {
       const part = partOf(e, PART), axis = axisOf(e, part);
       if (!axis || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || offPart(part)) return;
       const to = whereNow(part), ways = { ArrowRight: ['x', 1], ArrowLeft: ['x', -1], ArrowUp: ['y', 1], ArrowDown: ['y', -1], PageUp: [axis, 10], PageDown: [axis, -10], Home: [axis, -Infinity], End: [axis, Infinity] }[e.key];
-      set(part, 'data-focus', axis);
+      mark(part, axis);
       if (!ways && e.key !== 'Enter' && e.key !== ' ') return;
       e.preventDefault();
       if (ways) {
@@ -2654,9 +2682,9 @@ define(PART, {
       clearTimeout(spoken);
       spoken = setTimeout(letGo, SPOKEN);
     },
-    focusin(e) { const part = partOf(e, PART), axis = axisOf(e, part); if (!axis) return; for (const a of AXES) set(named(part, a), 'tabindex', a === axis ? 0 : -1); if (!tapped) set(part, 'data-focus', axis); },
+    focusin(e) { const part = partOf(e, PART), axis = axisOf(e, part); if (!axis) return; for (const a of AXES) set(named(part, a), 'tabindex', a === axis ? 0 : -1); if (!tapped) mark(part, axis); },
     // a key that is held when the focus goes says no keyup here
-    focusout(e) { const part = partOf(e, PART); if (!part || part.contains(e.relatedTarget)) return; part.removeAttribute('data-focus'); if (fingers.get(KEYS)?.part === part) letGo(); },
+    focusout(e) { const part = partOf(e, PART); if (!part || part.contains(e.relatedTarget)) return; mark(part); if (fingers.get(KEYS)?.part === part) letGo(); },
     // after the event: only then the ranges have their first values
     reset({ target }) { setTimeout(() => { for (const el of all(target, `[data-part="${PART}"]`)) sync(el); }); },
   },
@@ -2703,7 +2731,7 @@ const look = {
       let sound = y;
       if (f.lane?.dataset.at !== undefined) { const note = (1 - f.lane.style.getPropertyValue('--at')) * H; sound = note + (y - note) * (still ? 0 : 0.34 * Math.exp(-(now - (t?.moved ?? 0)) / 350)); }
       g.beginPath(); g.arc(x, y, 13, 0, 7); g.stroke();
-      g.fillRect(x - 22, Math.round(sound) - 1, 44, 3);
+      g.fillRect(x - 40, Math.round(sound) - 1, 80, 3); // 44 px in the app: a thumb covers that
     }
   },
 };
@@ -2737,9 +2765,9 @@ const look = {
     for (let j = 1; j < ny; j++) { const y = Math.round(j / ny * H) + 0.5; net.moveTo(0, y); net.lineTo(W, y); }
     g.lineWidth = 1; g.globalAlpha = 0.45; g.strokeStyle = s.getPropertyValue('--trace').trim(); g.stroke(net);
     for (const l of lights.values()) {
-      const near = g.createRadialGradient(l.x, l.y, 0, l.x, l.y, 110);
+      const near = g.createRadialGradient(l.x, l.y, 0, l.x, l.y, 76);
       near.addColorStop(0, beam); near.addColorStop(0.4, `color-mix(in srgb, ${beam} 55%, transparent)`); near.addColorStop(1, 'transparent');
-      g.globalAlpha = l.gone ? 1 - (now - l.gone) / FADE : 1; g.strokeStyle = near; g.lineWidth = 1.5; g.stroke(net);
+      g.globalAlpha = l.gone ? 0.85 * (1 - (now - l.gone) / FADE) : 0.85; g.strokeStyle = near; g.lineWidth = 1.5; g.stroke(net);
     }
     g.globalAlpha = 1;
     return [...lights.values()].some(l => l.gone);
@@ -2748,7 +2776,7 @@ const look = {
 return { look };
 })();
 const $rdr_harmony = (() => {
-// rdr: the voices of the bloom side, with the playhead where the hand is (screen.js:62-70). No line moves; with no hand the playhead is in the middle, as in the app.
+// rdr: the voices of the bloom side, with the playhead where the hand is (screen.js:62-70). No line moves; with no hand the playhead is in the middle, as in the app, and with the keys it is at their place.
 const HUES = ['red', 'orange', 'yellow', 'green', 'blue', 'purple'];
 const look = {
   frame(part, fingers) {
@@ -2758,7 +2786,7 @@ const look = {
     if (canvas.height !== Math.round(H * k)) canvas.height = Math.round(H * k);
     g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, W, H);
     const style = getComputedStyle(part), colour = n => style.getPropertyValue(`--${n}`).trim(), tx = colour('tx'), dim = +colour('future'), middle = el => { const r = el.getBoundingClientRect(); return Math.round(r.top + r.height / 2 - top); };
-    const chord = [...part.querySelectorAll('[data-wide]')], last = fingers.toSorted((a, b) => b.turn - a.turn)[0], x0 = last ? last.x * W : W / 2;
+    const chord = [...part.querySelectorAll('[data-wide]')], last = fingers.toSorted((a, b) => b.turn - a.turn)[0], x0 = last ? last.x * W : part.dataset.focus ? part.style.getPropertyValue('--x') * W : W / 2;
     chord.forEach((el, i) => {
       const y = middle(el), sounds = fingers.some(f => f.lane === el);
       g.strokeStyle = g.fillStyle = colour(HUES[i % 6]);
@@ -2886,10 +2914,10 @@ document.getElementById('chord').addEventListener('click', () => {
     const old = [...part.querySelectorAll('[data-el="lane"]')], fresh = [];
     for (let n = low; n <= low + 12; n++) {
       if (!SCALE.includes(n % 12)) continue;
-      const lane = old[0].cloneNode(), tone = tones.indexOf((n - low) % 12), word = NAMES[n % 12];
-      lane.removeAttribute('data-hit');
+      const lane = old[0].cloneNode(true), tone = tones.indexOf((n - low) % 12), word = NAMES[n % 12];
+      lane.removeAttribute('data-hit'); lane.removeAttribute('data-chosen');
       lane.dataset.value = n; lane.toggleAttribute('data-wide', tone >= 0);
-      lane.textContent = tone < 0 ? word : `${word} · ${['root', '3rd', '5th'][tone]}`;
+      lane.firstElementChild.textContent = tone < 0 ? word : `${word} · ${['root', '3rd', '5th'][tone]}`;
       fresh.push(lane);
     }
     old[0].before(...fresh);

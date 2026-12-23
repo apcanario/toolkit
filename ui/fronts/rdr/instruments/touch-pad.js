@@ -37,7 +37,7 @@ export const look = {
       let sound = y;
       if (f.lane?.dataset.at !== undefined) { const note = (1 - f.lane.style.getPropertyValue('--at')) * H; sound = note + (y - note) * (still ? 0 : 0.34 * Math.exp(-(now - (t?.moved ?? 0)) / 350)); }
       g.beginPath(); g.arc(x, y, 13, 0, 7); g.stroke();
-      g.fillRect(x - 22, Math.round(sound) - 1, 44, 3);
+      g.fillRect(x - 40, Math.round(sound) - 1, 80, 3); // 44 px in the app: a thumb covers that
     }
   },
 };

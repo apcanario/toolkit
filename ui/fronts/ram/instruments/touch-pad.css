@@ -9,10 +9,11 @@
 .axis, .numbers { font: 400 var(--text-title)/1 var(--head); text-transform: uppercase; color: var(--press); background: var(--stock); border: var(--line-width) solid var(--press); padding: 5px 8px; }
 .numbers > output + output::before { content: " · "; }
 .amount { position: absolute; background: var(--press); }
-.in-y { left: 0; bottom: 0; width: 6px; height: calc(var(--y) * 100%); } .in-x { left: 0; bottom: 0; height: 6px; width: calc(var(--x) * 100%); }
+.in-y { left: var(--line-width); bottom: var(--line-width); width: 6px; height: calc(var(--y) * (100% - 2 * var(--line-width))); } .in-x { left: var(--line-width); bottom: var(--line-width); height: 6px; width: calc(var(--x) * (100% - 2 * var(--line-width))); }
 .hold { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 36px; height: 36px; translate: -50% 50%; border: var(--line-width-strong) solid var(--press); background: var(--stock); }
+.hold.value { left: clamp(18px, var(--x) * 100%, 100% - 18px); bottom: clamp(18px, var(--y) * 100%, 100% - 18px); }
 .hold:not(.value) { display: none; width: 60px; height: 60px; border-width: 5px; background: none; } .hold[data-down] { display: block; }
-.board-of[data-down] .hold.value { display: none; } .board-of[data-down] .in-y { width: 10px; } .board-of[data-down] .in-x { height: 10px; }
+.board-of[data-down] .hold.value { display: none; } .board-of[data-down] .in-y { width: 9px; } .board-of[data-down] .in-x { height: 9px; }
 [data-focus] .day-of { outline: var(--line-width-strong) solid var(--text); outline-offset: 3px; }
 [data-focus="x"] [data-el="x-label"], [data-focus="y"] [data-el="y-label"] { background: var(--press); color: var(--stock); }
 .board-of[aria-disabled="true"] .day-of { opacity: var(--dim); }

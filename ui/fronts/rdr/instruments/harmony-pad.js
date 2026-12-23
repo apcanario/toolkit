@@ -1,4 +1,4 @@
-// rdr: the voices of the bloom side, with the playhead where the hand is (screen.js:62-70). No line moves; with no hand the playhead is in the middle, as in the app.
+// rdr: the voices of the bloom side, with the playhead where the hand is (screen.js:62-70). No line moves; with no hand the playhead is in the middle, as in the app, and with the keys it is at their place.
 const HUES = ['red', 'orange', 'yellow', 'green', 'blue', 'purple'];
 export const look = {
   frame(part, fingers) {
@@ -8,7 +8,7 @@ export const look = {
     if (canvas.height !== Math.round(H * k)) canvas.height = Math.round(H * k);
     g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, W, H);
     const style = getComputedStyle(part), colour = n => style.getPropertyValue(`--${n}`).trim(), tx = colour('tx'), dim = +colour('future'), middle = el => { const r = el.getBoundingClientRect(); return Math.round(r.top + r.height / 2 - top); };
-    const chord = [...part.querySelectorAll('[data-wide]')], last = fingers.toSorted((a, b) => b.turn - a.turn)[0], x0 = last ? last.x * W : W / 2;
+    const chord = [...part.querySelectorAll('[data-wide]')], last = fingers.toSorted((a, b) => b.turn - a.turn)[0], x0 = last ? last.x * W : part.dataset.focus ? part.style.getPropertyValue('--x') * W : W / 2;
     chord.forEach((el, i) => {
       const y = middle(el), sounds = fingers.some(f => f.lane === el);
       g.strokeStyle = g.fillStyle = colour(HUES[i % 6]);

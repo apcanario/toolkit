@@ -70,6 +70,8 @@
      by: the lanes have their places from the library: a wide one is three thin ones; with data-at each goes halfway to the next note, and the keys go to the note
 36 found  the keys go to the middle of a lane and not to its note
      by: the lanes have their places from the library: a wide one is three thin ones; with data-at each goes halfway to the next note, and the keys go to the note
-37 found  an axis is not a range
+37 found  the lane of the keys has no mark
+     by: keys go from lane to lane, and say the name of the lane
+38 found  an axis is not a range
      by: names: a group with two ranges, their names, their words, and the change of a screen reader is a short touch
-37 of 37 found
+38 of 38 found

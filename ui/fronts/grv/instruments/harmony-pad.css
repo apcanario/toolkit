@@ -7,6 +7,7 @@
 .hlane { display: flex; align-items: center; padding: 0 var(--space-10); border-top: var(--stroke-hair) solid var(--wline); color: transparent; font-size: var(--type-13); font-weight: 500; line-height: 1; text-transform: none; white-space: nowrap; }
 .hlane[data-wide] { background: color-mix(in srgb, var(--teal) 22%, var(--win)); border-top-color: var(--win); color: var(--wtx); }
 .hlane[data-hit] { background: var(--teal); } .hlane[data-wide][data-hit] { color: var(--on); }
+.hlane[data-chosen]:not([data-hit]) { box-shadow: inset 4px 0 0 var(--wtx); } .hlane[data-chosen] { color: var(--wtx); }
 .hdot { display: none; position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 22px; height: 22px; margin: 0 0 -11px -11px; border-radius: 50%; border: var(--stroke-line) solid var(--wtx); }
 .hdot[data-down] { display: block; }
 [data-focus] .hlanes { outline: 2.5px solid var(--ink); outline-offset: 1.5px; }
