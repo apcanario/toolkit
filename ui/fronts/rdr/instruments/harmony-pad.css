@@ -1,0 +1,16 @@
+/* rdr, the harmony pad: the bloom side of the app, with a hand on it. Each note of the chord is a voice, a line with a hue; what is before the playhead is bright, what comes is dim. The finger
+   is the playhead: it writes its own voice to the left as time goes, and the voice glides from note to note. When the chord is another, the lines glide to their new places. Under it the strip of the app.
+   From github.com/apcanario/rdr at 95e9adf: screen.js:48-74 (drawBloom), :22-33 (the chord as weather, the lattice), :134-140 (the strip), index.html:31-32. */
+.bloomed { display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--bg); }
+.heading { flex: none; margin: 0; --c: var(--orange); font-size: 11px; }
+.heading::after { order: 1; } .next-is { order: 2; color: var(--mut); } .next-is::before { content: "next "; }
+.now-is { font-size: 26px; line-height: 1; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.stage { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column-reverse; overflow: hidden; border: 1px solid var(--rule);
+  background: linear-gradient(var(--lattice) 1px, transparent 1px) 50% 50% / 22px 22px, linear-gradient(90deg, var(--lattice) 1px, transparent 1px) 50% 50% / 22px 22px, radial-gradient(70% 60% at 78% 26%, color-mix(in srgb, var(--orange) var(--cloud), transparent), transparent), radial-gradient(60% 50% at 20% 80%, color-mix(in srgb, var(--purple) var(--cloud), transparent), transparent), var(--bg); }
+.voice { flex: 1 1 0; min-height: 0; position: relative; display: flex; align-items: center; padding-left: 8px; font-size: 9px; line-height: 1; color: transparent; white-space: nowrap; }
+.voice[data-wide] { flex-grow: 3; color: var(--mut); padding-bottom: 14px; } .voice[data-wide][data-hit] { color: var(--tx); }
+.voice:not([data-wide])[data-hit] { color: var(--tx); padding-bottom: 14px; }
+.ruler { flex: none; display: block; width: 100%; height: 28px; border: 1px solid var(--rule); }
+.stage:has(:focus-visible) { outline: 1px solid var(--tx); outline-offset: 2px; }
+.stage:has([data-el="y"]:focus-visible)::after { content: ""; position: absolute; right: 0; bottom: calc(var(--y) * 100%); width: 14px; height: 1px; background: var(--tx); }
+.stage:has([data-el="x"]:focus-visible)::after { content: ""; position: absolute; left: calc(var(--x) * 100%); bottom: 0; width: 1px; height: 14px; background: var(--tx); }

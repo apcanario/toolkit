@@ -1,0 +1,18 @@
+/* rdr, the touch pad: as it is in the app. A dark plate with one line for each note of the scale; those of the chord are brighter, and have their names. A finger has a colour of its own, a ring,
+   a trail that fades in 0.7 s, and a bar at the pitch that sounds: it leans to the finger, and settles on the note when the finger stops.
+   From github.com/apcanario/rdr at 95e9adf: screen.js:75-90 (drawPad), index.html:30 (canvas), :261-288 (the fingers), clock.js:39 (padPitch). The names of the notes have 9 px there. */
+.instrument { height: 100%; font: 400 12px/1.4 var(--mono); color: var(--tx); --thin: rgba(255, 255, 255, .09); }
+:host([data-mode="light"]) .instrument { --thin: var(--rule); }
+.plot { position: relative; height: 100%; overflow: hidden; border: 1px solid var(--rule); background: var(--bg); }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pitch { position: absolute; left: 0; right: 0; bottom: calc(var(--at) * 100%); height: 1px; background: var(--thin); font-size: 9px; line-height: 1px; color: transparent; text-indent: 8px; white-space: nowrap; }
+.pitch[data-wide] { background: linear-gradient(var(--note-line), var(--note-line)) 34px 0 / 100% 100% no-repeat; color: var(--mut); }
+/* the keys: the outline of the app, and a hollow square at the place where a finger comes down */
+.plot:has(:focus-visible) { outline: 1px solid var(--tx); outline-offset: 2px; }
+.plot:has(:focus-visible)::after { content: ""; position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 17px; height: 17px; translate: -50% 50%; border: 1px solid var(--tx); }
+.plot:has(:focus-visible)::before { content: ""; position: absolute; background: var(--tx); }
+.plot:has([data-el="x"]:focus-visible)::before { left: calc(var(--x) * 100%); bottom: 0; width: 1px; height: 14px; }
+.plot:has([data-el="y"]:focus-visible)::before { bottom: calc(var(--y) * 100%); right: 0; height: 1px; width: 14px; }
+/* a name that would be cut by the edge is not there, as in the app */
+.pitch { opacity: clamp(0, (.975 - var(--at)) * 1000, 1); }
+.instrument[aria-disabled="true"] { opacity: var(--dim); }

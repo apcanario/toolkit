@@ -10,6 +10,12 @@
 
 Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. rdr and rstr are drawn the same way (step S6). portfolio and wado too (steps S7 and S8b), academy and rlx (step S8), grv (step S7b): all nine. The page is built (step S9). Next row of the plan: S10 (the portfolio takes S9). The four playground systems are on the page too (step S14c).
 
+## Open from I3 (touch pad, harmony pad)
+- Pedro plays `docs/plans/i3/pads.html` on a phone and says which looks come next; then batch 2 of `docs/plans/2026-12-23-components.md` (dial, number to drag, fader and meter).
+- `wear()`, the one frame loop, is in `handpan.js` and in `touch-pad.js`: one file for both when no other session has the handpan open.
+- rdr and groovebox still have their own pads. groovebox `src/ui/components.tsx:285` is a group with no range in it: no key moves its XY pad today.
+- Not seen: a real phone, a screen reader, a pen.
+
 ## Open from I1 (the first instrument)
 - Pedro plays `docs/plans/i1/handpan.html` on a phone and says if the other nine looks get a handpan, or if batch 1 comes first (`docs/plans/2026-12-23-components.md`, 2).
 - `ui/take.py` does not take a file of `ui/lib/instruments/`: it needs the folder, and `../core.js` in the copy.

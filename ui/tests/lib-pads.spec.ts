@@ -1,0 +1,371 @@
+// The touch pad and the harmony pad of ui/lib/instruments/: the behaviour on the bare markup, in the document and in a shadow root, then the four looks of each on the page of docs/plans/i3/.
+// FAULT=<n> plants one fault of docs/plans/i3/faults.mjs in the files that the page gets: then a test here must be red.
+import { expect, test, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { FAULTS } from '../../docs/plans/i3/faults.mjs';
+
+const UI = new URL('../', import.meta.url), fault = FAULTS[Number(process.env.FAULT) - 1];
+const read = (path: string) => {
+  const text = readFileSync(new URL(path, UI), 'utf8');
+  if (fault?.file !== path) return text;
+  if (!text.includes(fault.from)) throw new Error(`the fault "${fault.name}" finds nothing to change in ${path}`);
+  return text.replace(fault.from, fault.to);
+};
+const PAD = 'lib/instruments/touch-pad.html', LANES = 'lib/instruments/harmony-pad.html', TYPES: Record<string, string> = { js: 'text/javascript', css: 'text/css' };
+// a pad and nothing else: the surface is 300 px wide and 200 px high, 20 px from the corner; a wide lane is three times a thin one: 200 / 16
+const LOOK = `body { margin: 0; min-height: 200vh } [data-part] { position: absolute; left: 20px; top: 20px; width: 300px } p, i, output { display: block; margin: 0; font-size: 0 }
+  [data-el="surface"] { position: relative; height: 200px; display: flex; flex-direction: column-reverse } [data-el="finger"] { position: absolute; width: 1px; height: 1px } [data-el="lane"] { flex: 1 1 0; min-height: 0; font-size: 0 } [data-wide] { flex-grow: 3 } [data-el$="-label"], output { position: absolute }`;
+const several = (n: number) => read(PAD).replace('<i data-el="finger"></i>', '<i data-el="finger"></i>'.repeat(n));
+
+async function open(page: Page, html = read(PAD), shadow = false) {
+  await page.route('http://pad.test/**', r => {
+    const path = new URL(r.request().url()).pathname.slice(1);
+    if (path !== 'page.html') return r.fulfill({ contentType: TYPES[path.split('.').pop()!] ?? 'text/plain', body: read(path) });
+    const styles = `<style>${read('lib/instruments/instruments.css')}${LOOK}</style>`;
+    return r.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="en"><meta charset="utf-8"><title>pad</title>${styles}<main id="host">${shadow ? `<template shadowrootmode="open">${styles}${html}</template>` : html}</main>
+      <script type="module">import * as pads from './lib/instruments/touch-pad.js'; import { mount } from './lib/core.js';
+      const host = document.getElementById('host'), root = host.shadowRoot ?? document; Object.assign(window, { pads, root, box: host.shadowRoot ?? host, told: [], times: [], own: [] });
+      let task = null; for (const type of ['pointerdown', 'pointermove', 'pointerup', 'keydown', 'keyup']) addEventListener(type, e => { task = e; e.heard = performance.now(); const c = new MessageChannel(); c.port1.onmessage = () => { if (task === e) task = null; }; c.port2.postMessage(0); }, true);
+      root.addEventListener('partchange', e => { const { item, ...rest } = e.detail; told.push({ ...rest, same: !!task }); if (task) { const now = performance.now(); times.push(now - task.timeStamp); own.push(now - task.heard); } });
+      mount(root); window.ready = true;</script></html>` });
+  });
+  await page.goto('http://pad.test/page.html');
+  await page.waitForFunction(() => (window as any).ready);
+}
+type Told = { phase: string; finger: number; x: number; y: number; at: { x: number; y: number }; lane?: string; crossed: boolean; by: string; same: boolean };
+const told = (page: Page) => page.evaluate(() => (window as any).told as Told[]);
+const clear = (page: Page) => page.evaluate(() => { (window as any).told.length = 0; });
+const line = (t: Told) => `${t.phase} ${t.finger}: ${t.x} ${t.y}`;
+const lines = async (page: Page) => (await told(page)).map(line);
+/** What one sees: the values of the ranges, --x and --y of the part, the fingers that are down, and if the part is. */
+const state = (page: Page) => page.evaluate(() => { const q = (s: string) => [...(window as any).root.querySelectorAll(s)] as HTMLElement[], part = q('[data-part]')[0], n = (e: HTMLElement, a: string) => Math.round(+e.style.getPropertyValue(a) * 100) / 100;
+  return { values: [q('[data-el="x"]')[0], q('[data-el="y"]')[0]].map((r: any) => +r.value), part: [n(part, '--x'), n(part, '--y')], down: q('[data-el="finger"][data-down]').map(f => [n(f, '--x'), n(f, '--y')]), held: part.hasAttribute('data-down') }; });
+const lit = (page: Page) => page.evaluate(() => [...(window as any).root.querySelectorAll('[data-el="lane"][data-hit]')].map((l: any) => l.dataset.value));
+/** A place on the surface, 0 to 1 from the left and from the foot. */
+const at = (x: number, y: number) => ({ x: 20 + 300 * x, y: 20 + 200 * (1 - y) });
+/** Fingers. In Chromium real ones, through the browser's own input; WebKit has no such door, and gets the events that a finger makes. */
+type Point = { x: number; y: number };
+async function hand(page: Page) {
+  const on = new Map<number, Point>();
+  if (page.context().browser()!.browserType().name() !== 'chromium') {
+    const send = (type: string, id: number, p: Point) => page.evaluate(([type, id, p]) => {
+      const w = window as any, deep = (root: any): any => { const el = root.elementFromPoint(p.x, p.y); return el?.shadowRoot ? deep(el.shadowRoot) : el; }, target = type === 'pointerdown' ? deep(document) : w.held[id]; // a finger keeps the target of its touch
+      (w.held ??= {})[id] = target;
+      target.dispatchEvent(new PointerEvent(type, { bubbles: true, composed: true, cancelable: true, pointerId: id + 10, pointerType: 'touch', isPrimary: id === 1, button: type === 'pointermove' ? -1 : 0, buttons: type === 'pointerup' ? 0 : 1, clientX: p.x, clientY: p.y }));
+    }, [type, id, p] as const);
+    return { down: (id: number, p: Point) => { on.set(id, p); return send('pointerdown', id, p); }, move: (id: number, p: Point) => { on.set(id, p); return send('pointermove', id, p); }, up: (id: number) => send('pointerup', id, on.get(id)!) };
+  }
+  const cdp = await page.context().newCDPSession(page);
+  const send = (type: string, points: [number, Point][]) => cdp.send('Input.dispatchTouchEvent', { type: type as any, touchPoints: points.map(([id, p]) => ({ id, ...p })) });
+  return { down: (id: number, p: Point) => { on.set(id, p); return send('touchStart', [...on]); }, move: (id: number, p: Point) => { on.set(id, p); return send('touchMove', [...on]); }, up: (id: number) => { const p = on.get(id)!; on.delete(id); return send('touchEnd', on.size ? [[id, p]] : []); } };
+}
+let errors: string[] = [];
+test.beforeEach(({ page }) => { errors = []; page.on('pageerror', e => errors.push(String(e))); });
+test.afterEach(() => { expect(errors).toEqual([]); });
+
+for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 'in the document', () => {
+  test('a drag: both values with each move, in the task of the input; out of the pad it stays at the edge, and it comes back', async ({ page }) => {
+    await open(page, read(PAD), shadow);
+    const go = async (x: number, y: number) => page.mouse.move(at(x, y).x, at(x, y).y);
+    await go(0.25, 0.5);
+    await page.mouse.down();
+    expect(await told(page)).toMatchObject([{ phase: 'down', finger: 0, x: 25, y: 50, at: { x: 0.25, y: 0.5 }, by: 'hand', same: true }]);
+    expect(await state(page)).toEqual({ values: [25, 50], part: [0.25, 0.5], down: [[0.25, 0.5]], held: true });
+    await go(0.5, 0.75);
+    await page.mouse.move(500, 300); // out at the right, under the foot
+    expect(await state(page)).toMatchObject({ values: [100, 0], down: [[1, 0]] });
+    await go(0.1, 0.9);
+    expect(await lines(page)).toEqual(['down 0: 25 50', 'move 0: 50 75', 'move 0: 100 0', 'move 0: 10 90']);
+    expect((await told(page)).every(t => t.same)).toBe(true);
+    await page.mouse.move(500, 10);
+    await page.mouse.up();
+    expect((await lines(page)).slice(-2)).toEqual(['move 0: 100 100', 'up 0: 100 100']);
+    expect(await state(page), 'the value stays').toEqual({ values: [100, 100], part: [1, 1], down: [], held: false });
+    await go(0.5, 0.5);
+    await page.mouse.click(at(0.5, 0.5).x, at(0.5, 0.5).y, { button: 'right' });
+    expect((await told(page)).length, 'the hand is up, and the other button of a mouse does not play').toBe(6);
+  });
+  test('lanes: a finger is in the lane under it, the wide ones too; it says when it crosses, and keeps its height when the chord is another', async ({ page }) => {
+    await open(page, read(LANES), shadow);
+    const go = async (y: number) => page.mouse.move(at(0.4, y).x, at(0.4, y).y);
+    await go(2 / 16);
+    await page.mouse.down();
+    await go(1 / 16); await go(3.5 / 16); await go(5 / 16); await go(1.2);
+    expect((await told(page)).map(t => [t.lane, t.crossed])).toEqual([['62', true], ['62', false], ['64', true], ['66', true], ['74', true]]);
+    expect(await lit(page)).toEqual(['74']);
+    await go(9 / 16);
+    expect(await lit(page)).toEqual(['69']);
+    await clear(page);
+    // the next chord: nine lanes, and the finger does not move
+    await page.evaluate(() => { const s = (window as any).root.querySelector('[data-el="surface"]'); s.querySelectorAll('[data-el="lane"]').forEach((l: any) => l.remove()); s.insertAdjacentHTML('afterbegin', [57, 59, 61, 62, 64, 66, 68, 69].map((n, i) => `<span data-el="lane" data-value="${n}"${[0, 2, 4, 7].includes(i) ? ' data-wide' : ''}>n${n}</span>`).join('')); });
+    await expect.poll(() => lit(page)).toEqual(['64']);
+    expect((await told(page)).map(t => [t.phase, t.lane, t.by, t.crossed, Math.round(t.y * 16)])).toEqual([['move', '64', 'app', true, 9]]);
+    await page.mouse.up();
+    expect(await lit(page)).toEqual([]);
+    expect((await told(page)).at(-1)).toMatchObject({ phase: 'up', lane: '64' });
+  });
+  test('keys: one tab stop, arrows on both axes, the focus goes to the axis that moves, the ends, ten steps, and a finger as long as a key is down', async ({ page, browserName }) => {
+    await open(page, read(PAD), shadow);
+    const focus = () => page.evaluate(() => (window as any).root.activeElement?.dataset.el);
+    if (browserName === 'webkit') await page.locator('[data-el="x"]').focus(); else await page.keyboard.press('Tab');
+    expect(await focus()).toBe('x');
+    const values = async () => (await state(page)).values;
+    for (const [key, want, axis] of [['ArrowRight', [71, 20], 'x'], ['ArrowLeft', [70, 20], 'x'], ['ArrowUp', [70, 21], 'y'], ['ArrowDown', [70, 20], 'y'], ['PageUp', [70, 30], 'y'], ['End', [70, 100], 'y'], ['Home', [70, 0], 'y'], ['Shift+ArrowLeft', [60, 0], 'x'], ['End', [100, 0], 'x'], ['ArrowRight', [100, 0], 'x']] as const) { await page.keyboard.press(key); expect(await values(), key).toEqual(want); expect(await focus(), key).toBe(axis); }
+    expect(await page.evaluate(() => [...(window as any).root.querySelectorAll('input')].map((r: any) => r.tabIndex))).toEqual([0, -1]);
+    const all = await told(page);
+    expect(all.map(t => t.phase).join(' ')).toBe(Array(10).fill('down up').join(' '));
+    expect(all.every(t => t.by === 'key' && t.same)).toBe(true);
+    await clear(page);
+    await page.keyboard.down('Enter'); await page.keyboard.down('Enter');
+    await page.keyboard.down('ArrowUp'); await page.keyboard.down('ArrowUp');
+    expect((await state(page)).held).toBe(true);
+    await page.keyboard.up('ArrowUp');
+    expect((await state(page)).held, 'one key is still down').toBe(true);
+    await page.keyboard.up('Enter');
+    expect(await lines(page)).toEqual(['down 0: 100 0', 'move 0: 100 1', 'move 0: 100 2', 'up 0: 100 2']);
+    await page.keyboard.down('ArrowLeft');
+    await page.evaluate(() => (window as any).root.activeElement.blur());
+    expect((await state(page)).held, 'the focus went while a key was down').toBe(false);
+    await page.keyboard.up('ArrowLeft');
+  });
+});
+
+test('keys go from lane to lane, and say the name of the lane', async ({ page }) => {
+  await open(page, read(LANES));
+  await page.locator('[data-el="y"]').focus();
+  const said = () => page.locator('[data-el="y"]').getAttribute('aria-valuetext');
+  expect(await said()).toBe('E');
+  for (const [key, want] of [['ArrowUp', 'F# · 3rd'], ['ArrowUp', 'G'], ['ArrowDown', 'F# · 3rd'], ['PageUp', 'B'], ['End', 'D · root'], ['ArrowUp', 'D · root'], ['Home', 'D · root'], ['ArrowUp', 'E']]) { await page.keyboard.press(key); expect(await said(), key).toBe(want); }
+  expect((await told(page)).filter(t => t.phase === 'down').map(t => t.lane)).toEqual(['66', '67', '66', '71', '74', '74', '62', '64']);
+  await page.keyboard.press('ArrowRight');
+  expect((await told(page)).at(-1)).toMatchObject({ x: 51, lane: '64' });
+});
+
+test('names: a group with two ranges, their names, their words, and the change of a screen reader is a short touch', async ({ page }) => {
+  await open(page);
+  await expect(page.getByRole('group', { name: 'Filter' })).toMatchAriaSnapshot(`- group "Filter":\n  - text: Tone\n  - status: "70"\n  - text: Edge\n  - status: "20"\n  - slider "Tone": "70"\n  - slider "Edge": "20"`);
+  expect(await page.locator('[data-el="y"]').getAttribute('aria-orientation')).toBe('vertical');
+  await page.locator('[data-el="y"]').evaluate((r: HTMLInputElement) => { r.dataset.text = '{value} percent'; r.value = '60'; r.dispatchEvent(new Event('input', { bubbles: true })); });
+  expect(await told(page)).toMatchObject([{ phase: 'down', x: 70, y: 60, by: 'click' }]);
+  await expect.poll(async () => (await told(page)).length).toBe(2);
+  expect((await told(page))[1]).toMatchObject({ phase: 'up', x: 70, y: 60 });
+  expect(await page.locator('[data-el="y"]').getAttribute('aria-valuetext')).toBe('60 percent');
+  await expect(page.locator('[data-el="y-value"]')).toHaveText('60 percent');
+});
+
+test('data-release="home": the values go home when the last finger is up; the range has steps, the finger has none', async ({ page }) => {
+  await open(page, several(2).replace('"stay"', '"home"').replace('max="100" value="70"', 'max="100" step="25" value="50"'));
+  await page.mouse.move(at(0.9, 0.61).x, at(0.9, 0.61).y);
+  await page.mouse.down();
+  expect((await told(page))[0]).toMatchObject({ x: 100, y: 61 });
+  expect(await state(page)).toMatchObject({ values: [100, 61], part: [1, 0.61], down: [[0.9, 0.61]] });
+  await page.mouse.up();
+  expect((await told(page)).at(-1)).toMatchObject({ phase: 'up', x: 50, y: 20 });
+  expect(await state(page)).toEqual({ values: [50, 20], part: [0.5, 0.2], down: [], held: false });
+});
+
+test.describe('touch', () => {
+  test.use({ hasTouch: true });
+  test('four fingers at once, each with its number; a fifth is not heard; the number of a finger that went up is free again', async ({ page }) => {
+    await open(page, several(4));
+    const fingers = await hand(page);
+    for (let i = 0; i < 5; i++) await fingers.down(i + 1, at(0.1 + 0.2 * i, 0.5));
+    expect(await lines(page)).toEqual(['down 0: 10 50', 'down 1: 30 50', 'down 2: 50 50', 'down 3: 70 50']);
+    expect((await state(page)).down.length).toBe(4);
+    await clear(page);
+    await fingers.move(3, at(0.55, 0.8));
+    await expect.poll(() => lines(page)).toEqual(['move 2: 55 80']);
+    expect((await state(page)).down).toEqual([[0.1, 0.5], [0.3, 0.5], [0.55, 0.8], [0.7, 0.5]]);
+    await fingers.up(2);
+    expect((await state(page)).down).toEqual([[0.1, 0.5], [0.55, 0.8], [0.7, 0.5]]);
+    await fingers.down(6, at(0.2, 0.2));
+    expect((await lines(page)).slice(1)).toEqual(['up 1: 30 50', 'down 1: 20 20']);
+    for (const id of [1, 3, 4, 5, 6]) await fingers.up(id);
+    expect((await state(page)).held).toBe(false);
+  });
+  test('a second finger on a pad for one is not heard, and does not stop the first', async ({ page }) => {
+    await open(page);
+    const fingers = await hand(page);
+    await fingers.down(1, at(0.2, 0.2)); await fingers.down(2, at(0.8, 0.8)); await fingers.move(2, at(0.7, 0.7)); await fingers.move(1, at(0.3, 0.3)); await fingers.up(2);
+    await expect.poll(() => lines(page)).toEqual(['down 0: 20 20', 'move 0: 30 30']);
+    expect((await state(page)).held).toBe(true);
+    await fingers.up(1);
+    expect((await state(page)).held).toBe(false);
+  });
+  test('a drag on the pad does not scroll the page, up, down and out of it; beside the pad the page scrolls', async ({ page }) => {
+    await open(page);
+    const fingers = await hand(page);
+    await fingers.down(1, at(0.5, 0.1));
+    for (let i = 1; i < 12; i++) await fingers.move(1, at(0.5, 0.1 + i * 0.12));
+    await fingers.up(1);
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+    expect((await told(page)).at(-1)).toMatchObject({ phase: 'up', y: 100 });
+    expect(await page.evaluate(() => { const q = (s: string) => getComputedStyle(document.querySelector(s)!).touchAction; return [q('[data-el="surface"]'), q('[data-part]')]; })).toEqual(['none', 'auto']);
+  });
+  test('the time from the touch to the event, in 40 touches and in a drag of 120 moves: the same task, and the library takes under 2 ms of it', async ({ page }) => {
+    await open(page, read(LANES));
+    const fingers = await hand(page), middle = (list: number[]) => [...list].sort((a, b) => a - b)[list.length >> 1].toFixed(2), worst = (list: number[]) => Math.max(...list).toFixed(2);
+    for (let i = 0; i < 40; i++) { await fingers.down(1, at(0.1, 0.1)); await fingers.up(1); }
+    const first = await page.evaluate(() => { const w = window as any, down = w.times.filter((_: number, i: number) => w.told[i].phase === 'down'); for (const list of [w.times, w.own, w.told]) list.length = 0; return down as number[]; });
+    await fingers.down(1, at(0.1, 0.1));
+    for (let i = 1; i <= 120; i++) await fingers.move(1, at(0.1 + 0.8 * i / 120, 0.5 + 0.4 * Math.sin(i / 9)));
+    await fingers.up(1);
+    const { times, own, all } = await page.evaluate(() => { const { times, own, told } = window as any; return { times, own, all: told }; }) as { times: number[]; own: number[]; all: Told[] };
+    console.log(`40 touches. Touch to event: median ${middle(first)} ms, worst ${worst(first)} ms. ${all.length} events in a drag of 120 moves, which the browser gives with its frames. Input to event: median ${middle(times)} ms, worst ${worst(times)} ms. Of that the library: median ${middle(own)} ms, worst ${worst(own)} ms`);
+    expect(first.length).toBe(40);
+    expect(all.length).toBeGreaterThan(20);
+    expect(all.every(t => t.same)).toBe(true);
+    expect(+middle(own)).toBeLessThan(2);
+  });
+});
+
+test('a pad that comes later plays; one that goes away under a finger says that the finger is up', async ({ page }) => {
+  await open(page, '<p>empty</p>');
+  await page.evaluate(html => (window as any).box.append(document.createRange().createContextualFragment(html)), read(PAD));
+  await expect(page.locator('[data-part]')).toHaveAttribute('role', 'group');
+  await expect(page.getByRole('slider', { name: 'Edge' })).toHaveCount(1);
+  await page.mouse.move(at(0.3, 0.4).x, at(0.3, 0.4).y);
+  await page.mouse.down();
+  expect(await lines(page)).toEqual(['down 0: 30 40']);
+  await page.evaluate(() => { const part = document.querySelector('[data-part]')!; (window as any).last = []; part.addEventListener('partchange', (e: any) => (window as any).last.push(e.detail.phase)); part.remove(); });
+  await page.mouse.move(400, 300);
+  await page.mouse.up();
+  expect(await page.evaluate(() => (window as any).last)).toEqual(['up']);
+});
+
+test('off, refused, and drawn by the app', async ({ page }) => {
+  await open(page);
+  const tap = async (x: number, y: number) => { await page.mouse.move(at(x, y).x, at(x, y).y); await page.mouse.down(); };
+  await page.locator('[data-part]').evaluate(e => e.setAttribute('aria-disabled', 'true'));
+  await tap(0.5, 0.5); expect((await state(page)).held).toBe(false); await page.mouse.up();
+  await page.locator('[data-el="x"]').focus(); await page.keyboard.press('ArrowRight');
+  expect(await lines(page)).toEqual([]);
+  expect((await state(page)).values).toEqual([70, 20]);
+  await page.locator('[data-part]').evaluate(e => { e.removeAttribute('aria-disabled'); (window as any).no = (e: Event) => e.preventDefault(); document.addEventListener('partchange', (window as any).no); });
+  await tap(0.5, 0.5); await page.mouse.move(at(0.6, 0.6).x, at(0.6, 0.6).y); await page.mouse.up();
+  expect(await lines(page), 'refused when it comes down: it is not heard again').toEqual(['down 0: 50 50']);
+  expect(await state(page)).toEqual({ values: [70, 20], part: [0.7, 0.2], down: [], held: false });
+  await page.evaluate(() => { document.removeEventListener('partchange', (window as any).no); document.querySelector('[data-part]')!.setAttribute('data-controlled', ''); });
+  await clear(page);
+  await tap(0.5, 0.5); await page.mouse.move(at(0.6, 0.6).x, at(0.6, 0.6).y); await page.mouse.up();
+  expect(await lines(page)).toEqual(['down 0: 50 50', 'move 0: 60 60', 'up 0: 60 60']);
+  expect(await state(page), 'the app writes, not the library').toEqual({ values: [70, 20], part: [0.7, 0.2], down: [], held: false });
+});
+
+test('a value of the app is drawn and sends nothing; the hand has the pad before the app', async ({ page }) => {
+  await open(page, read(LANES));
+  const app = (...to: number[]) => page.evaluate(to => { const w = window as any; w.pads.place(w.root.querySelector('[data-part]'), ...to); }, to), hit = () => page.locator('[data-part]').getAttribute('data-hit');
+  await app(80, 0.3);
+  expect(await state(page)).toMatchObject({ values: [80, 0.3], part: [0.8, 0.3], held: false });
+  expect([await hit(), await lit(page), await told(page)]).toEqual(['app', ['66'], []]);
+  await page.mouse.move(at(0.2, 0.05).x, at(0.2, 0.05).y); await page.mouse.down();
+  await app(10, 0.9);
+  expect([await hit(), await lit(page), (await state(page)).values[0]]).toEqual(['hand', ['62'], 20]);
+  await page.mouse.up();
+  await app(10, 0.9); await app();
+  expect([await hit(), await lit(page)]).toEqual([null, []]);
+});
+
+test('the drawing of a look: it hears each move and less motion; its frames run while a finger is down or it asks for more, and at rest there are none', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => { const w = window as any; Object.assign(w, { moves: [], frames: 0, more: 0 }); w.pads.wear(w.root.querySelector('[data-part]'), { move: (_: any, f: any, d: any, still: boolean) => w.moves.push([d.phase, f.slot, still]), frame: () => { w.frames++; return w.more-- > 0; } }); });
+  const frames = () => page.evaluate(() => (window as any).frames as number);
+  await page.waitForTimeout(80);
+  expect(await frames(), 'one, when it is put on').toBeLessThanOrEqual(2);
+  await page.mouse.move(at(0.5, 0.5).x, at(0.5, 0.5).y); await page.mouse.down();
+  await page.waitForTimeout(150);
+  const held = await frames();
+  expect(held, 'a finger that is still').toBeGreaterThan(4);
+  await page.evaluate(() => { (window as any).more = 5; });
+  await page.mouse.up();
+  await page.waitForTimeout(250);
+  const rest = await frames();
+  await page.waitForTimeout(150);
+  expect(await frames(), 'at rest').toBe(rest);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.mouse.down(); await page.mouse.up();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.locator('[data-part]').evaluate(e => e.setAttribute('data-still', ''));
+  await page.mouse.down(); await page.mouse.up();
+  expect(await page.evaluate(() => (window as any).moves)).toEqual([['down', 0, false], ['up', 0, false], ['down', 0, true], ['up', 0, true], ['down', 0, true], ['up', 0, true]]);
+});
+
+test('a form that is reset gives the pad its first values; a value that the app sets in code is drawn after sync()', async ({ page }) => {
+  await open(page, `<form>${read(PAD)}</form>`);
+  await page.mouse.click(at(0.3, 0.3).x, at(0.3, 0.3).y);
+  expect((await state(page)).part).toEqual([0.3, 0.3]);
+  await page.evaluate(() => document.querySelector('form')!.reset());
+  await expect.poll(async () => (await state(page)).part).toEqual([0.7, 0.2]);
+});
+
+// ---- the page of the four looks ----
+const PAGE = new URL('../../docs/plans/i3/pads.html', import.meta.url).href, CELLS = ['touch-pad', 'harmony-pad'].flatMap(pad => ['rdr', 'grv', 'ram', 'scifi'].map(look => `[data-look="${look}"][data-pad="${pad}"]`));
+const pixels = async (page: Page, cell: string) => (await page.locator(cell).screenshot()).toString('base64');
+test.describe('the four looks', () => {
+  for (const [width, height] of [[360, 740], [1440, 900]]) test(`the surface is in its look, large, and has the hand; the page asks for nothing, at ${width} px`, async ({ page }) => {
+    const asked: string[] = [];
+    page.on('request', r => { if (!r.url().startsWith('file:') && !r.url().startsWith('data:')) asked.push(r.url()); });
+    await page.setViewportSize({ width, height });
+    await page.goto(PAGE);
+    for (const cell of CELLS) {
+      const found = await page.locator(cell).evaluate((host: HTMLElement) => {
+        host.scrollIntoView({ block: 'center' });
+        const root = host.shadowRoot!, q = (s: string) => root.querySelector(`[data-el="${s}"]`)!, s = q('surface').getBoundingClientRect(), box = host.getBoundingClientRect(), lanes = [...root.querySelectorAll('[data-el="lane"]')];
+        return { large: s.width >= 200 && s.height >= 200, inside: s.x >= box.x - 1 && s.right <= box.right + 1 && s.y >= box.y - 1 && s.bottom <= box.bottom + 1, own: [0.03, 0.5, 0.97].every(k => root.elementFromPoint(s.x + s.width * k, s.y + s.height * k) === q('surface')),
+          touch: getComputedStyle(q('surface')).touchAction, low: host.dataset.pad === 'touch-pad' ? 16 : Math.min(...lanes.map(l => l.getBoundingClientRect().height)), names: ['x', 'y'].map(a => !!((q(a) as HTMLInputElement).getAttribute('aria-label') || root.getElementById(q(a).getAttribute('aria-labelledby')!)?.textContent)) };
+      });
+      expect(found, cell).toMatchObject({ large: true, inside: true, own: true, touch: 'none', names: [true, true] });
+      expect(found.low, cell).toBeGreaterThanOrEqual(16);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect(asked).toEqual([]);
+  });
+  test.describe('a finger', () => {
+    test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
+    test('drags over each pad and out of it, and the page stays where it is; then the next chord, under the finger', async ({ page }) => {
+      await page.goto(PAGE);
+      const fingers = await hand(page);
+      for (const cell of CELLS) {
+        const r = await page.locator(cell).evaluate((h: HTMLElement) => { h.scrollIntoView({ block: 'center' }); const w = window as any; w.heard = []; h.shadowRoot!.addEventListener('partchange', (e: any) => w.heard.push([e.detail.phase, e.detail.by])); const b = h.shadowRoot!.querySelector('[data-el="surface"]')!.getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height }; });
+        const top = await page.evaluate(() => scrollY);
+        await fingers.down(1, { x: r.x + r.w / 2, y: r.y + r.h * 0.8 });
+        for (let i = 1; i <= 8; i++) { await fingers.move(1, { x: r.x + r.w * (0.5 + i / 40), y: r.y + r.h * (0.8 - i * 0.12) }); await page.waitForTimeout(16); }
+        if (cell.includes('harmony')) { await page.evaluate(() => { (window as any).heard.length = 0; document.getElementById('chord')!.click(); }); await expect.poll(() => page.evaluate(() => (window as any).heard), { message: cell }).toEqual([['move', 'app']]); }
+        await fingers.up(1);
+        expect(await page.evaluate(() => (window as any).heard.at(-1)), cell).toEqual(['up', cell.includes('harmony') ? 'app' : 'hand']);
+        expect(await page.evaluate(() => scrollY), cell).toBe(top);
+      }
+    });
+  });
+  for (const [mode, still] of [['light', false], ['dark', true]] as const) for (const look of ['rdr', 'grv', 'ram', 'scifi']) test(`${look}, ${mode}${still ? ', less motion' : ''}: a finger is seen, its move too, it comes to rest, and each axis has its mark of the focus`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: still ? 'reduce' : 'no-preference', colorScheme: mode });
+    // each frame that a drawing asks for is counted: at rest there are none
+    await page.addInitScript(() => { const raf = requestAnimationFrame.bind(window), w = window as any; w.asked = 0; w.requestAnimationFrame = (f: FrameRequestCallback) => { w.asked++; return raf(f); }; });
+    await page.goto(PAGE);
+    for (const cell of CELLS.filter(c => c.includes(`"${look}"`))) {
+      const surface = page.locator(cell).locator('[data-el="surface"]'), rests = () => page.locator(cell).evaluate(async (h: HTMLElement) => {
+        const w = window as any, from = performance.now();
+        for (;;) { const n = w.asked; await new Promise(r => setTimeout(r, 80)); if (w.asked === n && !h.shadowRoot!.getAnimations().length) return true; if (performance.now() - from > 6000) return false; }
+      });
+      await page.locator(cell).scrollIntoViewIfNeeded();
+      expect(await rests()).toBe(true);
+      const rest = await pixels(page, cell), r = (await surface.boundingBox())!;
+      const send = (type: string, x: number, y: number) => surface.dispatchEvent(type, { pointerId: 7, pointerType: 'touch', button: type === 'pointermove' ? -1 : 0, buttons: 1, clientX: r.x + r.width * x, clientY: r.y + r.height * y });
+      await send('pointerdown', 0.3, 0.3);
+      if (still) await page.waitForTimeout(60);
+      const down = await pixels(page, cell);
+      expect(down, `${cell} a finger`).not.toBe(rest);
+      if (still) { await page.waitForTimeout(100); expect(await pixels(page, cell), `${cell} held, less motion: nothing goes by itself`).toBe(down); }
+      await send('pointermove', 0.7, 0.75);
+      await page.waitForTimeout(60);
+      expect(await pixels(page, cell), `${cell} a move`).not.toBe(down);
+      await send('pointerup', 0.7, 0.75);
+      expect(await rests(), `${cell} comes to rest`).toBe(true);
+      const plain = await pixels(page, cell), marks: string[] = [];
+      // a key first: a browser shows the focus that comes from a key
+      for (const key of ['ArrowRight', 'ArrowUp']) { await page.locator(cell).locator('[data-el="x"]').focus(); await page.keyboard.press(key); expect(await rests()).toBe(true); marks.push(await pixels(page, cell)); }
+      expect(new Set([plain, ...marks]).size, `${cell} the focus, on each axis`).toBe(3);
+      await page.evaluate(() => (document.activeElement as HTMLElement)?.blur());
+    }
+  });
+});
