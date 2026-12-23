@@ -1,0 +1,243 @@
+/* Wheelhouse: the bridge of a ship. Each part is an instrument: a round enamel dial, engraved, in a brass ring, and the one red needle says where one is.
+   Chosen: the needle stands on it and its sector is filled. A press turns the ring or clicks the lamp in. At work: a hatch runs. Off: an engraved
+   outline with no paint. Words are engraved capitals. The bulkhead (the tile) has no line of its own: all lines are arcs. */
+@font-face { font-family: "C/Jost"; font-weight: 500; font-display: swap; src: url(fonts/jost-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "C/Jost"; font-weight: 600; font-display: swap; src: url(fonts/jost-latin-600-normal.woff2) format("woff2"); }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; -webkit-tap-highlight-color: transparent; }
+i, svg { display: block; pointer-events: none; font-style: normal; }
+svg { overflow: visible; }
+button, summary { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; user-select: none; }
+.panel, .hatch, .signal { font: 600 var(--text-s)/1.2 var(--face); letter-spacing: .05em; color: var(--ink); -webkit-font-smoothing: antialiased; }
+.panel, .hatch { --metal: conic-gradient(from 210deg, var(--bronze), var(--brass) 12%, var(--glint) 24%, var(--brass) 36%, var(--bronze) 52%, var(--brass) 66%, var(--glint) 76%, var(--brass) 88%, var(--bronze)); }
+.panel { container-type: size; position: relative; overflow: hidden; border-radius: var(--corner); background: radial-gradient(120% 90% at 24% 0%, color-mix(in srgb, var(--enamel) 24%, var(--bulkhead)), var(--bulkhead) 62%); }
+.name { font-weight: 600; font-size: clamp(20px, 13cqw, 30px); line-height: 1.08; letter-spacing: -.01em; }
+.say, .hint { font-weight: 500; font-size: var(--text-m); line-height: 1.28; letter-spacing: 0; text-wrap: pretty; }
+.tag { text-transform: uppercase; font-size: var(--text-s); letter-spacing: .1em; }
+
+/* ---- The inks of the engraver ---- */
+.brass { fill: none; stroke: var(--brass); } .shine { fill: none; stroke: var(--glint); }
+.brass-fill { fill: var(--brass); stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; } .gleam { fill: var(--glint); }
+.enamel { fill: var(--enamel); } .face { fill: var(--enamel); stroke: var(--ink); stroke-width: 1.4; }
+.cut { fill: none; stroke: var(--ink); stroke-width: 1.3; } .bold { stroke-width: 3; } .line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.point, .index, .lubber { fill: var(--needle); stroke: var(--needle); stroke-width: 1; stroke-linejoin: round; } .hub { fill: var(--ink); } .boss { fill: var(--brass); }
+.sea { fill: var(--sea); } .swell { fill: var(--swell); } .land { fill: var(--land); } .air { fill: var(--sky); } .mark { fill: var(--lamp); } .full { fill: var(--ink); } .free { fill: var(--dial); stroke: var(--ink); stroke-width: 1.4; }
+.arc { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 3 5; } .sun { fill: var(--lamp); stroke: var(--ink); stroke-width: 2; }
+.sign { width: 24px; height: 24px; fill: currentColor; } .stroke { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+
+/* ---- The engraved plate: a rounded bar of enamel in a brass edge. All small buttons are one ---- */
+.plate { position: relative; min-height: 46px; padding: 0 16px; border-radius: 23px; background: var(--enamel); border: 3px solid var(--brass); box-shadow: inset 0 0 0 1.5px var(--ink), var(--cast); text-transform: uppercase; white-space: nowrap; letter-spacing: .08em; transition: background-color var(--click), box-shadow var(--click), scale var(--click); }
+.plate[aria-pressed="true"] { background: var(--ink); color: var(--enamel); }
+.plate:active:not(:disabled) { scale: .96; box-shadow: inset 0 0 0 1.5px var(--ink), inset 0 5px 0 1px var(--brass); }
+.plate:disabled { background: none; color: var(--quiet); border: 1.5px dashed var(--quiet); box-shadow: none; cursor: default; }
+.plate[aria-busy="true"] { cursor: progress; background: repeating-linear-gradient(115deg, var(--ink) 0 5px, transparent 5px 11px) 50% calc(100% - 3px) / calc(100% - 40px) 5px no-repeat, var(--enamel); }
+.wide { width: 100%; }
+.knob { position: relative; flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 5px solid var(--brass); background: var(--enamel); box-shadow: inset 0 0 0 1.5px var(--ink), 0 0 0 1px var(--bronze), var(--cast); transition: background-color var(--click), box-shadow var(--click), rotate var(--turn); }
+.knob[aria-pressed="true"] { background: var(--ink); color: var(--enamel); }
+.knob:active:not(:disabled, [aria-disabled="true"]) { rotate: 14deg; background: var(--lamp); color: var(--on-lamp); }
+.knob:disabled, .knob[aria-disabled="true"] { background: none; color: var(--quiet); border: 1.5px dashed var(--quiet); box-shadow: none; cursor: default; }
+.knob[aria-busy="true"] { cursor: progress; background: repeating-conic-gradient(var(--dial) 0 15deg, var(--enamel) 0 30deg); border-style: dotted; }
+:is(.plate, .knob, .order, .cover, .breaker, .stop, .cap-on, .entry):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media (hover: hover) { .plate:hover:not(:disabled, :active, [aria-pressed="true"], [aria-busy="true"]), .knob:hover:not(:disabled, :active, [aria-disabled="true"], [aria-pressed="true"], [aria-busy="true"]) { background: color-mix(in srgb, var(--lamp) 45%, var(--enamel)); } :is(.plate, .knob)[aria-pressed="true"]:hover:not(:active) { background: color-mix(in srgb, var(--ink) 82%, var(--brass)); } }
+
+/* ---- Button: the order dial. Its bezel is a knurled ring with one red index; a press turns it ---- */
+.engine { --d: min(100cqh - 77px, 100cqw - 50px); }
+.engine > * { position: absolute; }
+.order { left: 9px; bottom: 64px; width: var(--d); height: var(--d); border-radius: 50%; display: grid; place-items: center; font-size: calc(var(--d) * .2); text-transform: uppercase; letter-spacing: .04em; color: var(--enamel); background: radial-gradient(circle, var(--ink) 0 calc(var(--d) * .405), var(--glint) calc(var(--d) * .41) calc(var(--d) * .422), transparent calc(var(--d) * .427)), var(--metal); box-shadow: 0 0 0 1.5px var(--ink), var(--cast); isolation: isolate; }
+.bezel { position: absolute; inset: 0; z-index: -1; transition: rotate var(--swing); }
+.index { stroke: var(--enamel); stroke-width: 2; }
+.order:active:not(:disabled) .bezel { rotate: 60deg; } .order:active:not(:disabled) { box-shadow: 0 0 0 1.5px var(--ink); }
+@media (hover: hover) { .order:hover:not(:active, :disabled, [aria-busy="true"]) { box-shadow: 0 0 0 1.5px var(--ink), 0 0 0 6px color-mix(in srgb, var(--lamp) 80%, transparent), var(--cast); } }
+.order[aria-busy="true"] { cursor: progress; background: radial-gradient(circle, var(--ink) 0 calc(var(--d) * .34), transparent 0), repeating-conic-gradient(var(--ink) 0 9deg, var(--lamp) 0 18deg); }
+.order:disabled { color: var(--quiet); background: none; box-shadow: inset 0 0 0 1.5px var(--quiet); } .order:disabled .bezel { opacity: .3; }
+.engine .knob { right: 9px; top: 9px; width: clamp(46px, 27cqw, 74px); height: clamp(46px, 27cqw, 74px); } .engine .knob .sign { width: 44%; height: auto; }
+.knob[aria-pressed="true"] > .go, .knob:not([aria-pressed="true"]) > .hold { display: none; } .go { translate: 1px 0; }
+.engine .plate { bottom: 9px; width: calc(50cqw - 12px); padding: 0; font-size: 12.5px; letter-spacing: .04em; } .engine .plate:nth-of-type(2) { left: 9px; } .engine .plate:nth-of-type(3) { right: 9px; }
+/* the lamp of a plate stands on its edge */
+.light { position: absolute; left: 50%; top: -9px; width: 15px; height: 15px; translate: -50% 0; border-radius: 50%; border: 2px solid var(--ink); background: var(--dial); }
+[aria-pressed="true"] > .light { background: radial-gradient(circle at 40% 35%, var(--glint) 0 18%, var(--lamp) 40%); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lamp) 45%, transparent); } :disabled > .light { display: none; }
+@container (min-width: 270px) and (max-height: 235px) { .order { left: 24px; } .engine .knob { right: 34px; top: calc((100cqh - 64px - 74px) / 2); } }
+
+/* ---- Choice: the engine telegraph. The lever goes to the chosen sector. Many: lamps under a glass cover ---- */
+.bridge { display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 12px 8px 9px; }
+.bridge { --l: clamp(46px, min(26cqh, (100cqw - 28px) / 3), 68px); }
+.fan { --f: min(100cqw - 16px, (100cqh - var(--l) - 30px) * 1.6); position: relative; width: var(--f); aspect-ratio: 200 / 125; }
+.telegraph { position: absolute; inset: 0 0 auto; width: 100%; }
+.post { fill: var(--bronze); } .sec { fill: var(--enamel); stroke: var(--ink); stroke-width: 1.5; transition: fill var(--turn); } .lever { transform-origin: 100px 100px; transition: transform var(--swing); } .fan .point { stroke-width: 3; }
+.fan:has(.low[aria-checked="true"]) .lever { transform: rotate(-60deg); } .fan:has(.high[aria-checked="true"]) .lever { transform: rotate(60deg); }
+.slot { position: absolute; top: 28%; width: 33.4%; height: 53%; min-height: 44px; font-size: max(13px, var(--f) * .09); letter-spacing: 0; outline: 0; } .slot.low { left: 4%; } .slot.high { right: 4%; } .slot.mid { left: 33.3%; top: 2%; }
+.fan:has(.low[aria-checked="true"]) .s1, .fan:has(.mid[aria-checked="true"]) .s2, .fan:has(.high[aria-checked="true"]) .s3 { fill: var(--ink); } .slot[aria-checked="true"] { color: var(--enamel); }
+.fan:has(.low:active) .s1, .fan:has(.mid:active) .s2, .fan:has(.high:active) .s3 { fill: var(--lamp); } .slot:active:not(:disabled) { color: var(--on-lamp); }
+.fan:has(.low:disabled) .s1, .fan:has(.mid:disabled) .s2, .fan:has(.high:disabled) .s3 { fill: var(--bulkhead); stroke-dasharray: 4 4; } .slot:disabled { color: var(--quiet); cursor: default; }
+.fan:has(.low:focus-visible) .s1, .fan:has(.mid:focus-visible) .s2, .fan:has(.high:focus-visible) .s3 { stroke: var(--focus); stroke-width: 6; }
+.slot:focus-visible { outline: 3px solid var(--focus); outline-offset: -5px; border-radius: 40%; }
+@media (hover: hover) { .fan:has(.low:hover:not(:active, :disabled, [aria-checked="true"])) .s1, .fan:has(.mid:hover:not(:active, :disabled, [aria-checked="true"])) .s2, .fan:has(.high:hover:not(:active, :disabled, [aria-checked="true"])) .s3 { fill: color-mix(in srgb, var(--lamp) 45%, var(--enamel)); } }
+.lamps { position: relative; display: flex; justify-content: space-evenly; width: 100%; }
+.cover { width: var(--l); height: var(--l); border-radius: 50%; border: 3px solid var(--brass); background: var(--dial); box-shadow: 0 0 0 1.5px var(--ink), inset 0 0 0 1.5px var(--ink); font-size: calc(var(--l) * .265); letter-spacing: -.01em; transition: background-color var(--turn), box-shadow var(--turn); }
+.cover[aria-pressed="true"] { color: var(--on-lamp); background: radial-gradient(circle at 38% 30%, color-mix(in srgb, var(--lamp) 40%, var(--glint)), var(--lamp) 58%); box-shadow: 0 0 0 1.5px var(--ink), inset 0 0 0 1.5px var(--on-lamp), 0 0 12px 3px color-mix(in srgb, var(--lamp) 70%, transparent); }
+.cover:active:not(:disabled) { box-shadow: 0 0 0 1.5px var(--ink), inset 0 0 0 6px var(--ink); }
+.cover:disabled { color: var(--quiet); background: none; border: 1.5px dashed var(--quiet); box-shadow: none; cursor: default; }
+@media (hover: hover) { .cover:hover:not(:active, :disabled) { border-color: var(--ink); } }
+
+/* ---- Switch: three rotary breakers on the curve of one brass rail ---- */
+.breakers { display: grid; grid-auto-rows: 1fr; padding: 8px 10px; }
+.sweep { position: absolute; right: calc(8px + min(29cqh, 74px) / 2); top: 50%; width: 180cqh; aspect-ratio: 1; translate: 12px -50%; border-radius: 50%; border: 7px solid var(--brass); box-shadow: inset 0 0 0 1.5px var(--ink), 0 0 0 1.5px var(--ink); }
+.breaker { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 48px; padding: 0 12px 0 8px; border-radius: 30px; text-align: left; font-size: clamp(var(--text-m), 8cqw, 20px); letter-spacing: .01em; }
+.breaker:nth-of-type(2) { padding-right: 0; } .breaker:focus-visible { outline-offset: -3px; }
+.rotary { flex: none; width: min(29cqh, 74px); min-width: 48px; border-radius: 50%; }
+.grip { transform-origin: 30px 30px; rotate: -45deg; transition: rotate var(--swing); } .grip rect { fill: var(--ink); } .grip path { stroke: var(--enamel); stroke-width: 3; stroke-linecap: round; }
+.live { fill: var(--dial); transition: fill var(--turn); } .nought, .one { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; } .live { transform: none; }
+.breaker[aria-checked="true"] .grip { rotate: 45deg; } .breaker[aria-checked="true"] .face { fill: var(--lamp); } .breaker[aria-checked="true"] .live { fill: var(--lamp); } .breaker[aria-checked="true"] .grip path { stroke: var(--lamp); } .breaker[aria-checked="true"] :is(.nought, .one) { stroke: var(--on-lamp); } .breaker[aria-checked="true"] .grip rect { fill: var(--on-lamp); }
+.breaker:active:not(:disabled) .brass { stroke: var(--ink); } .breaker:active:not(:disabled) .grip { rotate: 0deg; }
+.breaker:disabled { color: var(--quiet); cursor: default; } .breaker:disabled :is(.brass, .shine) { stroke: none; } .breaker:disabled .face { fill: var(--bulkhead); stroke: var(--quiet); stroke-dasharray: 3 3; } .breaker:disabled .live { fill: none; } .breaker:disabled .grip rect { fill: none; stroke: var(--quiet); stroke-width: 1.6; } .breaker:disabled .grip path, .breaker:disabled :is(.nought, .one) { stroke: var(--quiet); }
+@media (hover: hover) { .breaker:hover:not(:disabled, :active) .shine { stroke: var(--ink); stroke-width: 3; } }
+
+/* ---- Slider: the pressure gauge. The needle and the steam follow the throttle ---- */
+.boiler { display: grid; padding: 9px 8px 2px; }
+.gauge { --w: min(100cqw - 16px, (100cqh - 76px) * 1.9); display: grid; grid-template: auto auto 44px / minmax(0, 1fr); justify-items: center; align-content: space-between; }
+.glass { position: relative; width: var(--w); aspect-ratio: 200 / 104; grid-area: 1 / 1; }
+.scale { position: absolute; inset: 0; width: 100%; }
+.glass::before { content: ""; position: absolute; inset: 4% 2% 0; border-radius: var(--w) var(--w) 0 0; background: var(--enamel); }
+.steam { position: absolute; left: 5%; right: 5%; top: 9.6%; aspect-ratio: 2; border-radius: var(--w) var(--w) 0 0; background: conic-gradient(from -90deg at 50% 100%, var(--lamp) calc(var(--at) * 180deg), var(--dial) 0); -webkit-mask: radial-gradient(circle at 50% 100%, transparent 0 73%, var(--ink) 73.6%); mask: radial-gradient(circle at 50% 100%, transparent 73%, var(--ink) 73.6%); -webkit-mask-size: 100% 100%; }
+.hand { position: absolute; left: calc(50% - 5px); bottom: 3.8%; width: 10px; height: calc(var(--w) * .44); transform-origin: 50% 100%; rotate: calc((var(--at) - .5) * 180deg); background: var(--needle); clip-path: polygon(50% 0, 100% 22%, 68% 22%, 68% 100%, 32% 100%, 32% 22%, 0 22%); }
+.window { position: absolute; left: 27%; right: 27%; bottom: 3.8%; aspect-ratio: 2; border-radius: var(--w) var(--w) 0 0; background: var(--enamel); border: 2px solid var(--ink); border-bottom: 0; box-shadow: 0 0 0 2px var(--brass); }
+.gauge .read { grid-area: 1 / 1; align-self: end; padding-bottom: calc(var(--w) * .024); position: relative; font-size: calc(var(--w) * .145); line-height: 1; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gauge .tag { grid-area: 2 / 1; margin-top: 4px; }
+.throttle { grid-area: 3 / 1; -webkit-appearance: none; appearance: none; width: 100%; height: 44px; border-radius: 22px; outline: 0; cursor: pointer; background: repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 10%) 0 29px / calc(100% - 24px) 7px no-repeat, linear-gradient(var(--ink), var(--ink)) 50% 50% / calc(100% - 20px) 8px no-repeat; background-position: 12px 29px, 50% 50%; }
+.throttle::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 40px; border: 3px solid var(--ink); border-radius: 12px; background: linear-gradient(var(--ink), var(--ink)) 50% 50% / 3px 16px no-repeat, linear-gradient(90deg, var(--brass), var(--glint) 40%, var(--brass)); transition: scale var(--click); }
+.throttle::-moz-range-thumb { box-sizing: border-box; width: 24px; height: 40px; border: 3px solid var(--ink); border-radius: 12px; background: linear-gradient(var(--ink), var(--ink)) 50% 50% / 3px 16px no-repeat, var(--brass); }
+.throttle:active:not(:disabled)::-webkit-slider-thumb { background: linear-gradient(var(--ink), var(--ink)) 50% 50% / 3px 16px no-repeat, var(--lamp); scale: 1.08; }
+.throttle:active:not(:disabled)::-moz-range-thumb { background: var(--lamp); }
+.throttle:focus-visible { box-shadow: inset 0 0 0 3px var(--focus); }
+.throttle:disabled { opacity: .45; cursor: default; }
+@container (min-width: 340px) {
+  .gauge { --w: min(50cqw, (100cqh - 68px) * 1.9); padding: 8px 14px 6px; grid-template: auto minmax(0, 1fr) 44px / minmax(0, 1fr) var(--w); column-gap: 12px; justify-items: start; }
+  .glass { grid-area: 1 / 2 / 3 / 3; align-self: end; } .window { left: 38%; right: 38%; background: var(--ink); }
+  .gauge .tag { grid-area: 1 / 1; font-size: var(--text-m); margin: 4px 0 0 2px; } .gauge .read { grid-area: 2 / 1; align-self: end; padding: 0; margin-left: -.04em; line-height: .86; font-size: min(15.5cqw, 46cqh); }
+  .throttle { grid-area: 3 / 1 / 4 / 3; margin-top: 4px; }
+}
+
+/* ---- Tabs: one wheel under the instruments. The red index and the dark window go to the stop that is chosen ---- */
+.selector { display: flex; flex-direction: column; }
+.card { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 0 14px 10px; transition: opacity var(--turn); }
+@starting-style { .card { opacity: 0; } }
+.card .dial { position: absolute; right: 9px; top: 9px; width: min(100cqh - 144px, 62px); }
+.rim { --r: 150cqw; --high: 76px; position: relative; flex: none; height: var(--high); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 20px 6px 0; }
+.wheel { position: absolute; left: calc(50% - var(--r) / 2); top: 0; width: var(--r); } .teeth { fill: none; stroke: var(--ink); stroke-width: 8; stroke-dasharray: .35 1.65; }
+.runner { position: absolute; left: calc(50% - 9px); top: 2px; width: 18px; height: calc(var(--r) / 2); transform-origin: 50% 100%; transition: rotate var(--swing); --go: 0deg; rotate: var(--go); --lean: 24.5deg; }
+.runner::before { content: ""; position: absolute; inset: 0 0 auto; height: 16px; background: var(--needle); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.rim:has(.stop:nth-of-type(1)[aria-selected="true"]) .runner { --go: calc(-1 * var(--lean)); } .rim:has(.stop:nth-of-type(3)[aria-selected="true"]) .runner { --go: var(--lean); }
+.stop { position: relative; height: 44px; font-size: clamp(12.5px, 8.1cqw, 17px); letter-spacing: 0; isolation: isolate; border-radius: 22px; } .stop:nth-of-type(odd) { top: 5px; } .stop:nth-of-type(1) { rotate: -12deg; } .stop:nth-of-type(3) { rotate: 12deg; }
+.stop::before { content: ""; position: absolute; inset: 4px 1px; z-index: -1; border-radius: 20px; transition: background-color var(--turn); }
+.stop[aria-selected="true"] { color: var(--enamel); } .stop[aria-selected="true"]::before { background: var(--ink); }
+.stop:active:not(:disabled) { color: var(--on-lamp); } .stop:active:not(:disabled)::before { background: var(--lamp); }
+.stop:disabled { color: var(--quiet); cursor: default; } .stop:disabled::before { border: 1.5px dashed var(--quiet); background: none; } .stop:focus-visible { outline-offset: -4px; }
+@media (hover: hover) { .stop:hover:not(:active, :disabled, [aria-selected="true"])::before { background: color-mix(in srgb, var(--lamp) 45%, var(--enamel)); } }
+@container (min-width: 200px) and (max-width: 339px) { .stop:nth-of-type(odd) { top: 8px; } .rim { --high: 88px; } .card { padding-inline: 20px; } .card .dial { width: min(100cqh - 156px, 38cqw); } }
+@container (min-width: 340px) {
+  .runner { --lean: 11.5deg; } .rim { --r: 300cqw; --high: 84px; padding-inline: 5cqw; } .stop { font-size: 19px; } .stop:nth-of-type(odd) { top: 9px; } .stop:nth-of-type(1) { rotate: -11deg; } .stop:nth-of-type(3) { rotate: 11deg; } .stop { justify-self: center; width: 92px; }
+  .wheel .brass { r: 197.8px; stroke-width: 4; } .wheel .shine { r: 198.9px; stroke-width: .7; } .wheel .enamel { r: 196px; } .teeth { r: 197.8px; stroke-width: 3; stroke-dasharray: .1 .9; }
+  .card { padding: 0 0 0 24px; justify-content: center; } .card .name { font-size: min(10cqw, 24cqh); } .card .say { font-size: var(--text-l); }
+  .card .dial { right: 22px; top: 10px; width: min(66cqh, 36cqw); }
+}
+
+/* ---- Sheet: in its cell a porthole, and the horizon lies aslant. The sheet is the hatch: it turns open in the middle of the screen ---- */
+.hull { --p: min(100cqw - 18px, 100cqh - 40px); }
+.port { position: absolute; left: calc(50% - var(--p) / 2); top: 9px; width: var(--p); }
+.rim-in { fill: none; stroke: var(--ink); } .bolts { fill: var(--bronze); stroke: var(--glint); stroke-width: 1.4; }
+.view { transform-origin: 100px 100px; rotate: -8deg; transition: rotate 900ms cubic-bezier(.3, 1.6, .5, 1); } .house { fill: var(--enamel); stroke: var(--ink); stroke-width: 1.5; } .hull .hull { fill: var(--ink); } .funnel { fill: var(--needle); } .boat .hull { fill: var(--ink); }
+.panel:has(> [data-el="opener"]:is(:hover, :active)) .view { rotate: 7deg; }
+.hull > .plate { position: absolute; left: 9px; right: 9px; bottom: 9px; width: auto; min-height: 50px; padding: 0 10px; font-size: clamp(var(--text-s), 7cqw, 17px); border-radius: 25px; }
+.clino { display: none; position: absolute; left: 14%; width: 72%; bottom: 78px; } .plumb { transform-origin: 100px 8px; rotate: 8deg; transition: rotate 900ms cubic-bezier(.3, 1.6, .5, 1); } .hull:has(.plate:is(:hover, :active)) .plumb { rotate: -7deg; }
+@container (min-height: 360px) { .clino { display: block; } }
+.hatch { position: fixed; inset: 0; margin: auto; width: min(440px, 100% - 20px); height: fit-content; max-height: calc(100% - 20px); overflow: hidden; border-radius: 64px; border: 14px solid transparent; padding: 20px 18px 22px; color: var(--ink); --bolt: radial-gradient(circle 6px, var(--glint) 0 1.5px, var(--bronze) 2.2px 4.2px, var(--ink) 4.8px 5.4px, transparent 6px);
+  background: linear-gradient(var(--enamel), var(--enamel)) padding-box, var(--bolt) 14px 14px / 14px 14px no-repeat border-box, var(--bolt) calc(100% - 14px) 14px / 14px 14px no-repeat border-box, var(--bolt) 14px calc(100% - 14px) / 14px 14px no-repeat border-box, var(--bolt) calc(100% - 14px) calc(100% - 14px) / 14px 14px no-repeat border-box, var(--bolt) 50% 0 / 14px 14px no-repeat border-box, var(--bolt) 50% 100% / 14px 14px no-repeat border-box, var(--bolt) 0 50% / 14px 14px no-repeat border-box, var(--bolt) 100% 50% / 14px 14px no-repeat border-box, var(--metal) border-box; box-shadow: inset 0 0 0 2px var(--ink), 0 0 0 2px var(--ink), 0 18px 50px var(--shade); opacity: 0; rotate: -28deg; scale: .7; transition: rotate var(--swing), scale var(--swing), opacity var(--turn), display var(--turn) allow-discrete, overlay var(--turn) allow-discrete; }
+.hatch[open] { display: flex; flex-direction: column; opacity: 1; rotate: 0deg; scale: 1; }
+.hatch::backdrop { background: color-mix(in srgb, var(--swell) 78%, transparent); opacity: 0; transition: opacity var(--turn), display var(--turn) allow-discrete, overlay var(--turn) allow-discrete; } .hatch[open]::backdrop { opacity: 1; }
+@starting-style { .hatch[open] { opacity: 0; rotate: -28deg; scale: .7; } .hatch[open]::backdrop { opacity: 0; } }
+.top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 2px 14px 12px; } .hatch .name { font-size: 28px; }
+.hold { overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 10px; padding: 4px 6px 6px; } .hold .say { padding: 0 6px 6px; font-size: 16px; } .hold .tag { padding-left: 6px; } .hold .plate { margin-top: 8px; min-height: 52px; border-radius: 26px; font-size: 16px; }
+.entry { display: block; width: 100%; min-height: 50px; padding: 0 18px; border-radius: 25px; border: 2px solid var(--ink); background: var(--dial); color: var(--ink); font: 500 18px/1.2 var(--face); -webkit-appearance: none; appearance: none; }
+
+/* ---- Disclosure: a hinged cover. Open, the lid hangs aside and the light in the hole is on ---- */
+.lids { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 8px; }
+.locker { border-radius: 30px; background: color-mix(in srgb, var(--enamel) 60%, var(--bulkhead)); overflow: hidden; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.locker[open], .locker:not([open]):has(+ .locker:not([open])), .locker:not([open]) + .locker:not([open]) { flex: 1; } .locker[open] { background: var(--enamel); }
+.locker:not([open]) { display: grid; }
+.cap-on { display: flex; align-items: center; justify-content: space-between; gap: 26px; min-height: 58px; padding: 0 5px 0 18px; border-radius: 30px; list-style: none; font-size: clamp(var(--text-l), 9.5cqw, 26px); letter-spacing: 0; }
+.cap-on::-webkit-details-marker { display: none; } .cap-on:focus-visible { outline-offset: -4px; }
+.port-lid { position: relative; flex: none; width: 48px; height: 48px; }
+.hole, .lid { position: absolute; inset: 0; border-radius: 50%; } .hole { border: 5px solid var(--brass); background: radial-gradient(circle at 38% 32%, var(--glint), var(--lamp) 60%); box-shadow: inset 0 0 0 1.5px var(--ink), 0 0 0 1.5px var(--ink); }
+/* seen from the front, a lid that opens gets narrow and comes over to the other side of its hinge */
+.lid { inset: 2px; border: 2px solid var(--ink); background: radial-gradient(circle, var(--enamel) 0 4px, var(--ink) 4.5px 6.5px, transparent 7px), var(--metal); transform-origin: 0 50%; transition: transform var(--swing); }
+.port-lid::after { content: ""; position: absolute; left: -4px; top: 14px; width: 8px; height: 20px; border-radius: 4px; background: var(--ink); }
+.locker[open] .lid { transform: scaleX(-.42); background: radial-gradient(circle, var(--ink) 0 5px, transparent 6px), var(--bronze); }
+.cap-on:active .hole { background: var(--needle); } .cap-on:active .lid, .locker[open] .cap-on:active .lid { transform: scaleX(.4); }
+@media (hover: hover) { .cap-on:hover:not(:active) .hole { box-shadow: 0 0 0 4px color-mix(in srgb, var(--lamp) 80%, transparent), 0 0 0 5.5px var(--ink); } }
+.inside { padding: 0 10px 8px 18px; font-weight: 500; font-size: clamp(14px, 7.4cqw, 17px); line-height: 1.22; letter-spacing: 0; }
+@container (max-width: 165px) { .cap-on { min-height: 56px; padding-left: 14px; padding-right: 4px; gap: 24px; } .inside { padding: 0 8px 8px 14px; font-size: 14px; } .locker { border-radius: 28px; } }
+@container (max-width: 150px) { .cap-on { gap: 20px; padding-left: 12px; } .inside { padding-left: 12px; } .port-lid { width: 44px; height: 44px; } }
+.scene { display: none; }
+@container (min-width: 340px) { .locker { position: relative; } .inside { padding: 2px 290px 12px 18px; font-size: 24px; text-wrap: balance; } .scene { display: block; position: absolute; right: 106px; top: 50%; translate: 0 -50%; width: 150px; } .locker:not([open]) .scene { display: none; } }
+
+/* ---- Pager: the compass. A step turns the card, and the page comes under the red line; each point has its count of dots ---- */
+.binnacle { --c: min(100cqw - 18px, 100cqh - 26px); }
+.course { position: absolute; inset: 0; }
+.compass { position: absolute; left: calc(50% - var(--c) / 2); top: 9px; width: var(--c); }
+.rose { transform-origin: 100px 100px; transition: rotate var(--swing); rotate: 0deg; } .petal path { fill: var(--dial); stroke: var(--ink); stroke-width: 1.5; transition: fill var(--turn); } .petal .half { fill: var(--ink); } .pip { fill: var(--ink); }
+.course[data-at="2"] .rose { rotate: -72deg; } .course[data-at="3"] .rose { rotate: -144deg; } .course[data-at="4"] .rose { rotate: -216deg; } .course[data-at="5"] .rose { rotate: -288deg; }
+.course[data-at="1"] .p1 path, .course[data-at="2"] .p2 path, .course[data-at="3"] .p3 path, .course[data-at="4"] .p4 path, .course[data-at="5"] .p5 path { fill: var(--needle); }
+.course .read { position: absolute; left: 50%; top: calc(9px + var(--c) / 2); translate: -50% -50%; font-size: calc(var(--c) * .125); line-height: 1; letter-spacing: -.01em; white-space: nowrap; }
+.course .knob { position: absolute; bottom: 8px; width: clamp(48px, 25cqw, 60px); height: clamp(48px, 25cqw, 60px); } .port-side { left: 8px; } .starboard { right: 8px; } .starboard .sign { scale: -1 1; }
+
+/* ---- Field: the day of the log in a round window, with a mark for each of its 31 days ---- */
+.counter { --c: min(100cqh - 46px, 100cqw - 18px); }
+.counter { position: absolute; inset: 0; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); justify-items: center; align-items: center; padding: 9px 12px 8px; }
+.counter .tag { position: absolute; left: 12px; top: 10px; }
+.drum { position: relative; width: var(--c); height: var(--c); }
+.back { position: absolute; inset: 5%; border-radius: 50%; background: var(--enamel); } .drum .scale { position: absolute; inset: 0; }
+.number { position: absolute; inset: 15%; width: 70%; height: 70%; min-height: 0; padding: 0 2px 3%; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--dial); box-shadow: inset 0 5px 10px var(--shade); text-align: center; font: 600 calc(var(--c) * .39)/1 var(--face); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.entry:disabled { color: var(--quiet); background: none; border-style: dashed; border-color: var(--quiet); box-shadow: none; } .entry:read-only:not(:disabled) { border-style: double; border-width: 7px; background: var(--enamel); box-shadow: none; } .entry::placeholder { color: var(--quiet); font-weight: 500; opacity: 1; }
+.entry[aria-invalid="true"] { border: 6px solid var(--needle); background: var(--enamel); } .drum:has([aria-invalid="true"]) .scale .brass { stroke: var(--needle); stroke-dasharray: 14 9; }
+@media (hover: hover) { .entry:hover:not(:disabled, :read-only, [aria-invalid="true"]) { background: color-mix(in srgb, var(--lamp) 32%, var(--enamel)); } }
+.note-of { min-height: 20px; } .hint { font-weight: 600; white-space: nowrap; line-height: 20px; } .hint:has(+ .wrong:not([hidden])) { display: none; } .wrong { color: var(--needle); color: var(--ink); } .wrong::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; background: var(--needle); box-shadow: 0 0 0 1.5px var(--ink); }
+@container (min-width: 340px) { .counter { --c: calc(100cqh - 24px); grid-template: 1fr 1fr / 1fr auto; padding: 12px 40px; justify-items: start; } .drum { grid-area: 1 / 2 / 3 / 3; } .counter .tag { position: static; grid-area: 1 / 1; align-self: end; font-size: min(38cqh, 84px); letter-spacing: 0; text-transform: none; line-height: 1; } .note-of { grid-area: 2 / 1; align-self: start; padding: 10px 0 0 4px; } .hint { font-size: 24px; } }
+
+/* ---- Card: the barometer. The plate has the words, and its dial goes out of the corner ---- */
+.weather { display: grid; padding: 7px; }
+.barometer { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 13px 12px; border-radius: 28px; background: var(--enamel); border: 4px solid var(--brass); box-shadow: inset 0 0 0 1.5px var(--ink), 0 0 0 1.5px var(--ink); }
+.baro { position: absolute; right: -21cqw; bottom: -21cqw; width: 61cqw; } .barometer > :not(.baro) { position: relative; } .barometer .name { font-size: clamp(22px, 14cqw, 36px); }
+.barometer .say { font-size: clamp(14px, 7.6cqw, 18px); } .span { margin-top: auto; padding: 4px 11px; border-radius: 14px; background: var(--ink); color: var(--enamel); font-size: var(--text-m); letter-spacing: .02em; white-space: nowrap; }
+@container (max-width: 169px) { .barometer .span { font-size: var(--text-s); padding: 4px 9px; } .baro { right: -24cqw; } }
+@container (min-width: 340px) { .baro { right: 26px; bottom: auto; top: 50%; translate: 0 -50%; width: calc(100cqh - 44px); } .barometer { padding: 20px 26px 18px; } .barometer .name { font-size: min(11cqw, 28cqh); } .barometer .say { font-size: 20px; max-width: 54%; } .span { font-size: 20px; padding: 6px 16px; border-radius: 20px; } }
+
+/* ---- Row: three clocks of the chart room; each has the time of its line. The watch of now is lit ---- */
+.chart-room { display: grid; padding: 9px 8px; }
+.watches { display: grid; grid-auto-rows: 1fr; gap: 6px; list-style: none; }
+.watch { --k: min(29cqh, 76px); position: relative; display: grid; grid-template-columns: var(--k) minmax(0, 1fr) auto; align-items: center; gap: 8px; padding-right: 10px; border-radius: 40px; font-size: clamp(14px, 7.8cqw, 19px); letter-spacing: 0; white-space: nowrap; }
+.clock { width: var(--k); } .hour, .minute { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; fill: none; } .minute { stroke: var(--needle); stroke-width: 2.4; }
+.when { font-weight: 500; font-variant-numeric: tabular-nums; font-size: clamp(var(--text-s), 7cqw, 17px); }
+.watch[aria-current="true"] { background: var(--ink); color: var(--enamel); } .watch[aria-current="true"] .face { fill: var(--lamp); } .watch[aria-current="true"] :is(.hour, .cut) { stroke: var(--on-lamp); } .watch[aria-current="true"] .when { font-weight: 600; } .watch[aria-current="true"] .minute { stroke: var(--on-lamp); }
+@container (max-width: 215px) { .watch { grid-template: 1fr 1fr / var(--k) minmax(0, 1fr); gap: 0 10px; font-size: 17px; line-height: 1; } .clock { grid-row: 1 / 3; } .what { align-self: end; padding-bottom: 2px; } .when { align-self: start; padding-top: 2px; } }
+@container (min-width: 340px) { .watch { font-size: 24px; gap: 18px; padding-right: 24px; } .when { font-size: 22px; } }
+
+/* ---- Toast: the bell. It rings while the plate hangs from its two chains at the top of the screen ---- */
+.belfry { --b: min(100cqw - 24px, (100cqh - 72px) * 1.18); }
+.bell { position: absolute; left: calc(50% - var(--b) / 2); top: 2px; width: var(--b); }
+.yoke { fill: var(--bronze); } .band { fill: none; stroke: var(--ink); stroke-width: 2.2; } .lip { fill: var(--brass); stroke: var(--ink); stroke-width: 2.4; } .clapper { fill: var(--needle); stroke: var(--ink); stroke-width: 2.4; }
+.swing { transform-origin: 100px 12px; transition: rotate 700ms cubic-bezier(.3, 2.2, .5, 1); } .clapper { transform-origin: 100px 40px; transition: rotate 500ms cubic-bezier(.3, 2.2, .5, 1); } .ringing { opacity: 0; transition: opacity var(--turn); }
+.belfry:has(.plate:active) .swing { rotate: -6deg; }
+[data-el="toast"]:has(:popover-open) ~ .belfry { .swing { rotate: 11deg; } .clapper { rotate: -16deg; } .ringing { opacity: 1; } }
+.belfry .plate { position: absolute; left: 9px; right: 9px; bottom: 9px; width: auto; min-height: 50px; border-radius: 25px; font-size: clamp(var(--text-m), 9cqw, 20px); }
+.signal { position: fixed; inset: 44px 0 auto; margin: 0 auto; width: fit-content; min-width: min(360px, 100% - 24px); max-width: calc(100% - 24px); padding: 8px 9px 8px 24px; align-items: center; gap: 8px; overflow: visible; border-radius: 34px; border: 4px solid var(--brass); color: var(--ink); background: var(--enamel); box-shadow: inset 0 0 0 1.5px var(--ink), 0 0 0 1.5px var(--ink), 0 10px 30px var(--shade); translate: 0 -140px; transition: translate var(--swing), opacity var(--turn), display var(--turn) allow-discrete, overlay var(--turn) allow-discrete; }
+.signal:popover-open { display: flex; translate: 0 0; }
+@starting-style { .signal:popover-open { translate: 0 -140px; } }
+.chain { position: absolute; bottom: calc(100% + 4px); left: 44px; width: 9px; height: 60px; background: radial-gradient(ellipse 2.2px 4px at 50% 50%, transparent 85%, var(--ink) 90% 170%, transparent 175%) 50% 100% / 9px 11px repeat-y; } .chain + .chain { left: auto; right: 44px; }
+.said { flex: 1; font-size: 17px; letter-spacing: 0; } .signal .plate { min-height: 44px; padding: 0 14px; box-shadow: none; } .signal .knob { width: 46px; height: 46px; box-shadow: inset 0 0 0 1.5px var(--ink); }
+
+/* for a person who asked for less motion, all is where it goes at once; only a light may fade */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; } .throttle::-webkit-slider-thumb { transition: none; }
+  .hatch, .signal { rotate: 0deg !important; scale: 1 !important; translate: 0 0 !important; opacity: 0; transition: opacity var(--turn), display var(--turn) allow-discrete, overlay var(--turn) allow-discrete !important; } .hatch[open], .signal:popover-open { opacity: 1; } .plate:active { scale: 1 !important; }
+  @starting-style { .hatch[open], .signal:popover-open { opacity: 0; } }
+}

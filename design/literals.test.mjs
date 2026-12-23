@@ -19,7 +19,7 @@ test('a colour in a string is found, in each way to write one', () => {
 });
 
 test('what is no hard-coded colour is left alone', () => {
-  for (const src of ["// '#ff0000'", "/* 'red' */ x = 1", "a = 'a red car'", "el.href = '#section'", "p.getPropertyValue('--ks-accent')", "s = 'var(--ks-red)'",
+  for (const src of ["// '#ff0000'", "/* 'red' */ x = 1", "a = 'a red car'", "el.href = '#section'", "p.getPropertyValue('--accent')", "s = 'var(--red)'",
     "s = 'color-mix(in srgb, var(--a) 5%, var(--b))'", 'this.#fade = 1', "r = /#fff/", "s = 'border: var(--tan)'"]) assert.deepEqual(found(src), [], src);
 });
 
@@ -45,7 +45,7 @@ test('CSS: a literal fails for colour, type, space, radius and shadow, also wher
     assert.notDeepEqual(await lint(`.a { ${css}; }`), [], css);
 });
 test('CSS: a token passes', async () => {
-  for (const css of ['color: var(--ks-fg)', 'font: var(--w) var(--s) / var(--l) var(--f)', 'padding: var(--a) 0', 'margin: 0 auto', 'margin: calc(-1 * var(--a))', 'border: var(--w) solid var(--c)',
+  for (const css of ['color: var(--ink)', 'font: var(--w) var(--s) / var(--l) var(--f)', 'padding: var(--a) 0', 'margin: 0 auto', 'margin: calc(-1 * var(--a))', 'border: var(--w) solid var(--c)',
     'border: 0', 'box-shadow: var(--s)', 'background: linear-gradient(var(--a), var(--b))', 'padding: max(var(--a), env(safe-area-inset-bottom))', 'color: inherit', 'inline-size: 40px', 'color: color-mix(in srgb, var(--a) 5%, var(--b))'])
     assert.deepEqual(await lint(`.a { ${css}; }`), [], css);
 });

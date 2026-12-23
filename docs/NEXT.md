@@ -44,6 +44,17 @@ Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/li
 - The page is not slower: only the nine apps, pages in turn on one machine: `main` 111 ms, with the new bar 112, with 13 looks 108. In CI the swap to an app was slower in this step than in nine runs before it; the reason is not known.
 - The proof that a slow look is found, by hand: `SWAP_PLANT=<rounds>` gives rlx a fixed work more, `SWAP_RATE=7` makes the machine slower. With 240000 rounds rlx has about 155 ms after the correction: under the limit, so green. 360000 (about 180 ms) and 480000 (about 190 ms): red, too many second looks. 480000 at rate 7 (about 225 ms): red, all seven swaps to rlx are slow at the second look too.
 - Not seen: a real phone, a screen reader.
+Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. rdr and rstr are drawn the same way (step S6). portfolio and wado too (steps S7 and S8b), academy and rlx (step S8), grv (step S7b): all nine. The page is built (step S9). Next rows of the plan: S10 (the portfolio takes S9), S12.
+
+The design tools treat a direction as a whole front folder (step S11): `design/README.md`.
+
+## Open from S11 (for S12)
+- The template still has the old way: `template/files/design/look.toml.jinja` (its `card` line is read and not used), `design/README.md` and `backlog/03-design.md` ("three screens"; `design/approved/` now has the parts at three widths), `www/tokens.css`. `lock.py` writes to `front/`: `.agent/gate.toml` of the template needs `front/**` in `force`, and `docs` keeps `design/directions/**`.
+- `guard/install.py`, `drift/drift.py` and `template/adopt.py` look for `design/tokens.json`; a locked product has `front/design/tokens.json`, and `check.py lint` holds its CSS.
+- No release tag between S11 and S12: the template would send a product to the old steps.
+- Nothing in `design/` reads `ui/kit.*`, `ui/contract.json`, `ui/check.mjs`, `ui/tokens/` or `ui/gallery/build.py` now.
+- The stage file `system/pipeline/stages/design.md` in the vault was not read by S11: make it agree with `design/README.md`, part 1 (three proposals, no control direction, parts and no screens).
+- Pictures of the three looks of tern: `docs/plans/s11/`. Not seen: a phone, WebKit, the workflow `design-baselines.yml` with its new line.
 
 ## Open from S14b (scifi, eightbit)
 - Pictures: `docs/plans/s14/`: each look at 1440 and 390 px, every part pressed, and each look beside its nearest neighbour (rdr, rlx). Pedro looks at them.
@@ -141,15 +152,11 @@ Directions built (`v0.18.0`, 2026-12-22, step P9): `design/`. Three looks to fou
 
 New design systems built (`v0.20.0`, 2026-12-22, step G7): `design/new-system.py`, a short direction file to a token file, gallery and three screens. No product uses it yet.
 
-## Open from G7
-- Missing in the kit's names: `--k-row-radius`, a pressed and a hover colour, a success state; in `design/contract.json`: a case for title and display.
-- A direction changes the look, not the layout: screens keep the order of the content.
-
 ## Open from P9
 - P2 (project template) copies `design/design-baselines.yml` to `.github/workflows/` and the `[smoke]` lines of `design/README.md` to `.agent/gate.toml`.
 - Nobody has checked `design/capacitor-checklist.md` on a device, and the lines with **[?]** need an official document. capacitorjs.com was not open to the build session.
 - `design-baselines.yml` has not run in a repo yet. Its artifact cannot be downloaded in a cloud session that blocks `*.blob.core.windows.net`.
-- A sticky panel over text is a `rhythm` finding of `verify/`. A direction cannot hold a picture or a drawing yet.
+- A sticky panel over text is a `rhythm` finding of `verify/`.
 
 ## Open from G6
 - Pedro looks at the gallery (`ui/gallery/`, pictures in `ui/gallery/shots/`) and says which look is right.
