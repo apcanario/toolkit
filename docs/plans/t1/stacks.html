@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<title>Stacks and engines</title>
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme: dark; --bg: #0a0a0c; --card: #131316; --line: #26262c; --text: #f2f0ea; --soft: #c9c6bd;
+  --red: #ff6b6b; --orange: #f4a261; --teal: #2a9d8f; --blue: #457b9d; --violet: #9b5de5; --yellow: #e9c46a;
+  --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: "Space Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 400 16px/1.5 var(--sans); padding: calc(20px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom)); -webkit-text-size-adjust: 100%; }
+main { max-width: 680px; margin: 0 auto; }
+h1 { font: 700 30px/1.1 var(--sans); letter-spacing: -.02em; margin-bottom: 8px; }
+h2 { font: 700 13px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--red); margin: 40px 0 12px; }
+h3 { font: 700 19px/1.25 var(--sans); }
+p { color: var(--soft); }
+p + p { margin-top: 8px; }
+b, strong { color: var(--text); font-weight: 700; }
+.lead { font-size: 17px; }
+.date { font: 400 12px/1.4 var(--mono); color: var(--yellow); margin-bottom: 18px; }
+.card { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--c, var(--red)); padding: 16px; margin-top: 12px; }
+.card > * + * { margin-top: 8px; }
+.tag { display: inline-block; font: 700 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--bg); background: var(--c, var(--red)); padding: 5px 7px; }
+.who { font: 400 13px/1.5 var(--mono); color: var(--text); }
+dl { display: grid; grid-template-columns: 84px 1fr; gap: 6px 12px; font-size: 14px; }
+dt { font: 400 12px/1.6 var(--mono); color: var(--c, var(--yellow)); }
+dd { color: var(--text); }
+.lost { border-top: 1px solid var(--line); padding-top: 8px; font-size: 14px; }
+.lost b { color: var(--orange); }
+ol.ten { list-style: none; counter-reset: n; padding: 0; }
+ol.ten li { counter-increment: n; position: relative; padding: 10px 0 10px 40px; border-bottom: 1px solid var(--line); color: var(--soft); }
+ol.ten li::before { content: counter(n, decimal-leading-zero); position: absolute; left: 0; top: 12px; font: 700 13px/1.5 var(--mono); color: var(--red); }
+.plugs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.plug { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--c); padding: 12px 10px; min-width: 0; }
+.plug h3 { font-size: 16px; }
+.plug .n { font: 400 11px/1.4 var(--mono); color: var(--c); margin: 2px 0 6px; }
+.plug p { font-size: 13px; line-height: 1.4; }
+.plug code { display: block; margin-top: 8px; font: 400 11px/1.4 var(--mono); color: var(--text); overflow-wrap: anywhere; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font: 400 12px/1.4 var(--mono); color: var(--soft); }
+.key i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; background: var(--c); }
+.row { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin-top: 8px; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: baseline; }
+.row h3 { font-size: 17px; }
+.row .v { font: 700 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--c); }
+.row p { grid-column: 1 / -1; font-size: 14px; }
+.row .s { grid-column: 1 / -1; font: 400 12px/1.5 var(--mono); color: var(--yellow); }
+.bar { display: flex; height: 26px; margin-top: 12px; border: 1px solid var(--line); }
+.bar span { display: block; background: var(--c); }
+.steps { list-style: none; padding: 0; counter-reset: s -1; }
+.steps li { counter-increment: s; position: relative; padding: 10px 0 10px 40px; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--soft); }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 9px; width: 26px; height: 26px; text-align: center; font: 700 13px/26px var(--mono); color: var(--bg); background: var(--violet); }
+.q { --c: var(--yellow); }
+.q h3 { font-size: 18px; }
+.q .a { color: var(--text); }
+.q .a::before { content: "I think yes. "; font-weight: 700; color: var(--teal); }
+.foot { margin-top: 40px; font: 400 12px/1.6 var(--mono); color: var(--soft); }
+@media (min-width: 620px) { .plugs { grid-template-columns: repeat(3, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+<p class="date">23 December 2026 · a plan, no code is changed</p>
+<h1>Stacks and engines</h1>
+<p class="lead">Three kinds of project. One stack for each. Small engines that plug in. No app is rewritten for its stack.</p>
+
+<h2>In ten lines</h2>
+<ol class="ten">
+<li><b>Three kinds:</b> a site, an app, an engine with no screen. A game is an app with a drawn screen.</li>
+<li><b>Site:</b> your own Python generator stays for many pages. One page is plain HTML by hand.</li>
+<li><b>Each new app:</b> TypeScript, Vite, no framework, native elements with the library.</li>
+<li><b>The four plain apps stay plain</b> and get a loose type check. <b>Preact stays</b> in groovebox and rstr and starts no new app.</li>
+<li><b>Engines</b> are small own modules in the toolkit, copied with a lock, as the library.</li>
+<li><b>Eleven things</b> are built two to four times today. Most become one each.</li>
+<li><b>Outside packages</b> only for large work: Tone.js inside groovebox, opentype.js for the typeface generator.</li>
+<li><b>wado-ryu</b> is refactored in six steps, one run. Addresses, content and look stay. Offline becomes real.</li>
+<li><b>Order:</b> the toolkit, then esc, then rdr. wado-ryu runs beside them.</li>
+<li><b>Cost:</b> about 33 sessions for all, 10 for the engine rules, esc and rdr. An estimate.</li>
+</ol>
+
+<h2>The kinds and their stack</h2>
+
+<section class="card" style="--c: var(--teal)">
+<span class="tag">Site</span>
+<h3>Pages to read</h3>
+<p class="who">learning · portfolio · shomen-sports · bielsko26</p>
+<dl>
+<dt>Language</dt><dd>Python, HTML, CSS</dd>
+<dt>Build</dt><dd>many pages: your own generator. One page: by hand, no build</dd>
+<dt>Tests</dt><dd>Python tests, Playwright on the pages</dd>
+<dt>Deploy</dt><dd>GitHub Pages</dd>
+<dt>Android</dt><dd>no</dd>
+</dl>
+<p class="lost"><b>Lost: Astro, Eleventy.</b> Astro had two major versions this year and has a new owner. Eleventy 4 is an alpha with a new name. Your generators have nothing above them that can break.</p>
+</section>
+
+<section class="card" style="--c: var(--red)">
+<span class="tag">App</span>
+<h3>State on the phone, installable</h3>
+<p class="who">esc · rdr · ram · groovebox · rstr · 4rk4d3 · wado-ryu · typeface generator</p>
+<dl>
+<dt>Language</dt><dd>TypeScript 7</dd>
+<dt>Framework</dt><dd>none: native elements and the library</dd>
+<dt>Build</dt><dd>Vite 8</dd>
+<dt>Tests</dt><dd>Vitest for logic, Playwright for the page</dd>
+<dt>Storage</dt><dd>the storage engine (IndexedDB)</dd>
+<dt>Deploy</dt><dd>GitHub Pages, own service worker</dd>
+<dt>Android</dt><dd>Capacitor 8</dd>
+</dl>
+<p>The template does not have Vite yet. That is two sessions.</p>
+<p class="lost"><b>Lost: Preact for all.</b> A look is markup files. Plain code uses them as they are. Preact must write them a second time, and it is a second owner of state.</p>
+<p class="lost"><b>Lost: plain modules with no build for all.</b> A large outside package needs a bundler. And the compiler stops an agent before the gate does.</p>
+</section>
+
+<section class="card" style="--c: var(--blue)">
+<span class="tag">Engine, no screen</span>
+<h3>Python that makes files or data</h3>
+<p class="who">shomen-engine · one private project</p>
+<dl>
+<dt>Language</dt><dd>Python</dd>
+<dt>Tests</dt><dd>Python tests</dd>
+<dt>Deploy</dt><dd>a tag</dd>
+</dl>
+</section>
+
+<h2>Do two app stacks stay?</h2>
+<p>Yes, where they are. No, for a new app. Most of the code is on the new stack already.</p>
+<div class="bar" role="img" aria-label="76 percent TypeScript with no framework, 12 percent plain JavaScript, 9 percent Preact screens, 3 percent React screens">
+<span style="--c: var(--teal); width: 76%"></span><span style="--c: var(--orange); width: 12%"></span><span style="--c: var(--violet); width: 9%"></span><span style="--c: var(--red); width: 3%"></span>
+</div>
+<div class="key">
+<span><i style="--c: var(--teal)"></i>56,509 lines: TypeScript, no framework</span>
+<span><i style="--c: var(--orange)"></i>8,948 lines: plain JavaScript (esc, rdr, ram, 4rk4d3)</span>
+<span><i style="--c: var(--violet)"></i>7,115 lines: Preact screens (groovebox, rstr)</span>
+<span><i style="--c: var(--red)"></i>1,912 lines: React screens (wado-ryu)</span>
+</div>
+<p style="margin-top: 12px">A rewrite of the orange or the violet part changes each line. Few page tests are under them. A person would see nothing. So they stay. The plain apps get a loose type check. It is work: 9 to 61 errors in each app to repair first.</p>
+
+<h2>The engines that plug in</h2>
+<p>An app names the engines it needs. Each has one small interface. An engine can change and the app does not.</p>
+<div class="key">
+<span><i style="--c: var(--teal)"></i>own module</span>
+<span><i style="--c: var(--orange)"></i>outside package behind an own file</span>
+<span><i style="--c: var(--blue)"></i>stays in its app</span>
+<span><i style="--c: var(--violet)"></i>not built yet</span>
+</div>
+<div class="plugs">
+<div class="plug" style="--c: var(--teal)"><h3>Clock</h3><p class="n">built 2 times</p><p>Notes on time. It gives a window of time; the app makes steps of it.</p><code>clock(ctx, opts, tick)</code></div>
+<div class="plug" style="--c: var(--teal)"><h3>Sound start</h3><p class="n">built 2 times</p><p>Opens the sound and wakes it on a touch. Small.</p><code>openSound()</code></div>
+<div class="plug" style="--c: var(--teal)"><h3>Stage</h3><p class="n">built 4 times</p><p>A canvas at the right size and one frame loop.</p><code>stage(canvas, {draw})</code></div>
+<div class="plug" style="--c: var(--teal)"><h3>Haptics</h3><p class="n">built 3 times</p><p>A short buzz. Silent on an iPhone.</p><code>buzz(pattern, level)</code></div>
+<div class="plug" style="--c: var(--teal)"><h3>Storage</h3><p class="n">built 3 times</p><p>Thin. Each app owns its stores. For ram and each new app.</p><code>openDb(name, version, upgrade)</code></div>
+<div class="plug" style="--c: var(--teal)"><h3>File out</h3><p class="n">built 2 times</p><p>Share or download a file. Android needs a plugin.</p><code>share(files) · save(file)</code></div>
+<div class="plug" style="--c: var(--teal)"><h3>Random</h3><p class="n">built 4 times</p><p>The same numbers from the same seed. rdr keeps its own.</p><code>rng(seed)</code></div>
+<div class="plug" style="--c: var(--teal)"><h3>Pitch</h3><p class="n">built 3 times</p><p>The pitch of a note. Names and scales stay in the apps.</p><code>hz(midi)</code></div>
+<div class="plug" style="--c: var(--teal)"><h3>Wake lock</h3><p class="n">built 3 times</p><p>The screen stays on.</p><code>awake(on)</code></div>
+<div class="plug" style="--c: var(--teal)"><h3>Offline</h3><p class="n">built 3 times</p><p>The service worker of the template. The build writes its list.</p><code>network first</code></div>
+<div class="plug" style="--c: var(--teal)"><h3>Figures</h3><p class="n">built 2 times, Python</p><p>The shared core of the two figure makers: measure, wrap, contours.</p><code>measure · wrap · svg</code></div>
+<div class="plug" style="--c: var(--orange)"><h3>Font files</h3><p class="n">opentype.js 2.0.2</p><p>Lives in the typeface generator. Writes OTF for sure.</p><code>writeFont(glyphs, names)</code></div>
+<div class="plug" style="--c: var(--blue)"><h3>MP3</h3><p class="n">groovebox, an exception</p><p>No release since 2023. The live one is the same code.</p><code>its worker</code></div>
+<div class="plug" style="--c: var(--blue)"><h3>Synth</h3><p class="n">groovebox, on Tone.js</p><p>10,937 lines. No new app takes Tone.js.</p><code>its own Engine</code></div>
+<div class="plug" style="--c: var(--blue)"><h3>Speech</h3><p class="n">ram</p><p>Stays until a second app needs it.</p><code>createSpeech()</code></div>
+<div class="plug" style="--c: var(--blue)"><h3>Pictures</h3><p class="n">rstr</p><p>Its own PNG and JPEG export.</p><code>makeExport()</code></div>
+<div class="plug" style="--c: var(--violet)"><h3>Video, 3D, PDF, sync</h3><p class="n">no app has them</p><p>Not built until an app needs one.</p><code>-</code></div>
+</div>
+
+<section class="card" style="--c: var(--teal)">
+<h3>The rules of an engine</h3>
+<p><b>Enters</b> when two apps have built it, or one has it and a second needs it. It worked in an app first.</p>
+<p><b>Is</b> one plain file with its tests and its interface. No look, no data of an app.</p>
+<p><b>Is taken</b> by copy with a lock. The guard fails on an edit by hand.</p>
+<p><b>An outside package</b> is named in one file only. It needs a known maintainer, a free licence and a release in the last 18 months. One that fails stays only as a named exception of one app.</p>
+<p><b>Is tested</b> against its interface. A new engine passes the same test, and the app does not change.</p>
+</section>
+
+<h2>What each project does</h2>
+<div class="row" style="--c: var(--teal)"><h3>esc</h3><span class="v">stay · first</span><p>Stays plain. Gets the type check. Seven engines come out of it.</p><p class="s">5 sessions</p></div>
+<div class="row" style="--c: var(--teal)"><h3>rdr</h3><span class="v">stay · second</span><p>Takes six of them with no change. That is the test. It keeps its own random.</p><p class="s">4 sessions</p></div>
+<div class="row" style="--c: var(--teal)"><h3>ram</h3><span class="v">stay</span><p>The thin storage engine comes out of its store. Its data does not change. Speech stays.</p><p class="s">6 sessions</p></div>
+<div class="row" style="--c: var(--teal)"><h3>4rk4d3</h3><span class="v">stay</span><p>Takes stage, haptics, random, offline.</p><p class="s">2 sessions</p></div>
+<div class="row" style="--c: var(--teal)"><h3>groovebox</h3><span class="v">stay</span><p>Preact 10 to 11 when it is opened. Takes random and file out.</p><p class="s">3 sessions</p></div>
+<div class="row" style="--c: var(--teal)"><h3>rstr</h3><span class="v">stay</span><p>Takes random and file out. Its two sheets go to the library.</p><p class="s">2 sessions</p></div>
+<div class="row" style="--c: var(--red)"><h3>wado-ryu</h3><span class="v">refactor</span><p>One page becomes many files. React stays. See below.</p><p class="s">8 sessions, one run</p></div>
+<div class="row" style="--c: var(--blue)"><h3>learning · portfolio</h3><span class="v">stay</span><p>The shared core of the figures comes later, with the figures.</p><p class="s">0 sessions now</p></div>
+<div class="row" style="--c: var(--blue)"><h3>shomen-sports · bielsko26</h3><span class="v">stay</span><p>One page by hand each. bielsko26 takes its fonts from files.</p><p class="s">0 sessions</p></div>
+<div class="row" style="--c: var(--blue)"><h3>shomen-engine</h3><span class="v">stay</span><p>Python, no screen.</p><p class="s">0 sessions</p></div>
+<div class="row" style="--c: var(--yellow)"><h3>Typeface generator</h3><span class="v">new</span><p>Starts after ram, from the template. It proves the stack of a new app.</p><p class="s">brings the font engine</p></div>
+
+<h2>wado-ryu</h2>
+<section class="card" style="--c: var(--violet)">
+<h3>What is in the 11 MB page</h3>
+<div class="bar" role="img" aria-label="88 percent pictures, 8 percent content, 4 percent screens and CSS">
+<span style="--c: var(--red); width: 88%"></span><span style="--c: var(--yellow); width: 8%"></span><span style="--c: var(--violet); width: 4%"></span>
+</div>
+<div class="key">
+<span><i style="--c: var(--red)"></i>167 pictures as text, 9.9 MB</span>
+<span><i style="--c: var(--yellow)"></i>content in two languages, 0.86 MB</span>
+<span><i style="--c: var(--violet)"></i>screens and CSS, 0.4 MB</span>
+</div>
+<p><b>The 320 MB</b> are 38 old copies of the page in an archive folder (311 MB). A rule of the repo says to keep each one. Git keeps them already.</p>
+<p><b>They are on the live site.</b> The deploy sends the whole folder: the old copies and three source PDF files.</p>
+<p><b>Offline is by luck today.</b> No service worker. React, Babel, the fonts and the icons come from outside hosts.</p>
+</section>
+<section class="card" style="--c: var(--violet)">
+<h3>The steps, one run</h3>
+<ol class="steps">
+<li><b>Pictures of each address</b>, in both languages and both modes. No code changes. Each later step is held against them.</li>
+<li><b>The deploy sends the site only.</b> The old copies leave the main branch. The files fall from 366 MB to 55 MB. Git keeps the old copies.</li>
+<li><b>A build.</b> The phone no longer compiles the screens. React, the fonts and the icons come from the site. A service worker makes offline real.</li>
+<li><b>The pictures become files.</b> All 167 are kept for offline at the first visit. The page falls from 11 MB to under 1.4 MB.</li>
+<li><b>Content and screens go to files</b> that an agent can read. Styles are not touched.</li>
+<li><b>The library</b>, three sessions: drawer, disclosure, choice. Last, if the pictures stay equal: React to Preact.</li>
+</ol>
+<p><b>Stays:</b> each address (the router on # stays), the content, the look.</p>
+<p><b>Proof at each step:</b> the same pictures, the same text, 167 pictures load, and each address opens with the network cut, after steps 2, 3 and 4.</p>
+</section>
+
+<h2>The order</h2>
+<section class="card" style="--c: var(--orange)">
+<p><b>1. Toolkit.</b> The engine folder, its rules, the type check in the gate. Two more sessions for the template, before the typeface generator.</p>
+<p><b>2. esc.</b> The smallest plain app with sound, canvas, haptics and storage. The engines come out of it.</p>
+<p><b>3. rdr.</b> It must take six of them with no change. We count how often an interface had to change. More than two: the engines came out too early.</p>
+<p><b>4.</b> ram, 4rk4d3, rstr, groovebox.</p>
+<p><b>Beside all of it:</b> wado-ryu. <b>After ram:</b> the typeface generator.</p>
+<p>Each app is opened one time: pictures, type check, engines, library parts.</p>
+</section>
+<section class="card" style="--c: var(--orange)">
+<h3>The template asks</h3>
+<p><b>Kind:</b> site of one page, site of many pages, app, or engine with no screen.</p>
+<p><b>Where it runs:</b> web, Android.</p>
+<p><b>Engines:</b> sound, stage, haptics, storage, file out, random, offline. Each comes with one working line of use.</p>
+<p><b>Look:</b> one of the looks, or none.</p>
+</section>
+
+<h2>Five questions for you</h2>
+<section class="card q"><h3>1. Each new app on TypeScript and Vite with no framework?</h3><p>Preact stays in groovebox and rstr only.</p><p class="a">One tool chain, no rewrite, and the library fits best.</p></section>
+<section class="card q"><h3>2. wado-ryu: take the old copies and the source PDF files off the live site?</h3><p>And out of the main branch. Git keeps each version.</p><p class="a">The PDF files are the work of others and are public today.</p></section>
+<section class="card q"><h3>3. Stay on Capacitor 8 until the conversions are done?</h3><p>Version 9 came on 30 November and changes the Android build.</p><p class="a">One change for all apps, later.</p></section>
+<section class="card q"><h3>4. groovebox: keep its MP3 encoder?</h3><p>It is LGPL and has had no release since 2023. The one live package is the same code under the same licence. The other way is no MP3.</p><p class="a">Keep it, as a named exception.</p></section>
+<section class="card q"><h3>5. Typeface generator: OTF and WOFF first?</h3><p>TTF and WOFF2 later. Drawn in the app, no tracing of a photo at first.</p><p class="a">The WOFF2 packages are weak and the tracing packages are GPL.</p></section>
+
+<p class="foot">A second reader tried to break the plan. Its nine finds are repaired here. Not verified: no stack was installed or run. No phone was used. Session counts are estimates. The tables, the file and line of each engine and the sources are in docs/plans/2026-12-23-stacks.md.</p>
+</main>
+</body>
+</html>
