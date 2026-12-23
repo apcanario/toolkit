@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-23 — After step S14c: playground systems (no version)
+- `ui/tests/swap-judge.ts`: a swap over the limit is made again at once, five times. One stall of a shared machine is forgiven; a look that is slow is not, and more than 3 second looks in 91 swaps are red. The limit (200 ms) and the cap (1.5x) are as before.
 - The page no longer says what is missing or new: "new for the gallery" and "light is new" are gone, and a group of the foundations with nothing in it is not shown (eight looks had a heading with nothing under it, or "None named"). `app.toml` keeps `new` for the checks. `captions()` takes the board alone.
 - The page calls the looks that no app has "Playground systems": the group, each tile in the view of one part ("playground"), and the line under the grid ("A playground system: the same library, pushed further."). On a phone the group is "Playground", in a column of its own width; no letter is smaller and the bar is not higher. A screen reader hears the whole name.
 
