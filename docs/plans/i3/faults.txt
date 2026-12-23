@@ -1,0 +1,77 @@
+ 1 found  the event leaves in a later task
+     by: a drag: both values with each move, in the task of the input; out of the pad it stays at the edge, and it comes back
+ 2 found  up is low
+     by: lanes: a finger is in the lane under it, the wide ones too; it says when it crosses, and keeps its height when the chord is another
+ 3 found  a finger that leaves the pad goes over the end
+     by: a drag: both values with each move, in the task of the input; out of the pad it stays at the edge, and it comes back
+ 4 found  a finger that leaves the pad is up
+     by: a drag: both values with each move, in the task of the input; out of the pad it stays at the edge, and it comes back
+ 5 found  a second finger is not heard
+     by: four fingers at once, each with its number; a fifth is not heard; the number of a finger that went up is free again
+ 6 found  a pad for one takes a second finger
+     by: four fingers at once, each with its number; a fifth is not heard; the number of a finger that went up is free again
+ 7 found  a finger gets the number of one that is down
+     by: four fingers at once, each with its number; a fifth is not heard; the number of a finger that went up is free again
+ 8 found  the value does not go home
+     by: data-release="home": the values go home when the last finger is up; the range has steps, the finger has none
+ 9 found  the values have no steps
+     by: data-release="home": the values go home when the last finger is up; the range has steps, the finger has none
+10 found  the lanes are upside down
+     by: lanes: a finger is in the lane under it, the wide ones too; it says when it crosses, and keeps its height when the chord is another
+11 found  each move is a crossing
+     by: lanes: a finger is in the lane under it, the wide ones too; it says when it crosses, and keeps its height when the chord is another
+12 found  a new chord does not reach the finger that is held
+     by: lanes: a finger is in the lane under it, the wide ones too; it says when it crosses, and keeps its height when the chord is another
+13 found  the finger loses its height when the chord is another
+     by: lanes: a finger is in the lane under it, the wide ones too; it says when it crosses, and keeps its height when the chord is another
+14 found  the arrows up and down move x
+     by: keys: one tab stop, arrows on both axes, the focus goes to the axis that moves, the ends, ten steps, and a finger as long as a key is down
+15 found  the focus stays on the axis that does not move
+     by: keys: one tab stop, arrows on both axes, the focus goes to the axis that moves, the ends, ten steps, and a finger as long as a key is down
+16 found  the keys pass a lane
+     by: keys go from lane to lane, and say the name of the lane
+17 found  a key that is held gives a finger that does not go up
+     by: keys: one tab stop, arrows on both axes, the focus goes to the axis that moves, the ends, ten steps, and a finger as long as a key is down
+18 found  a lost focus leaves the finger down
+     by: keys: one tab stop, arrows on both axes, the focus goes to the axis that moves, the ends, ten steps, and a finger as long as a key is down
+19 found  the change of a screen reader is lost
+     by: names: a group with two ranges, their names, their words, and the change of a screen reader is a short touch
+20 found  the range does not say its words
+     by: keys go from lane to lane, and say the name of the lane
+21 found  the names do not reach the ranges
+     by: names: a group with two ranges, their names, their words, and the change of a screen reader is a short touch
+22 found  both axes are tab stops
+     by: keys: one tab stop, arrows on both axes, the focus goes to the axis that moves, the ends, ten steps, and a finger as long as a key is down
+23 found  the app cannot refuse
+     by: off, refused, and drawn by the app
+24 found  the library writes where the app draws
+     by: off, refused, and drawn by the app
+25 found  a pad that is off plays
+     by: off, refused, and drawn by the app
+26 found  the app takes the pad from the hand
+     by: a value of the app is drawn and sends nothing; the hand has the pad before the app
+27 found  less motion is not told to the look
+     by: the drawing of a look: it hears each move and less motion; its frames run while a finger is down or it asks for more, and at rest there are none
+28 found  the frames go on at rest
+     by: the drawing of a look: it hears each move and less motion; its frames run while a finger is down or it asks for more, and at rest there are none
+29 found  a drag scrolls the page
+     by: four fingers at once, each with its number; a fifth is not heard; the number of a finger that went up is free again
+30 found  the last lane keeps its light
+     by: lanes: a finger is in the lane under it, the wide ones too; it says when it crosses, and keeps its height when the chord is another
+31 found  the part has no role
+     by: names: a group with two ranges, their names, their words, and the change of a screen reader is a short touch
+32 found  a tap leaves the mark of the focus
+     by: a tap gives the pad the keys and no mark of the focus; the first key shows it, and it goes with the focus
+33 found  the values stay with a finger that went up
+     by: four fingers at once, each with its number; a fifth is not heard; the number of a finger that went up is free again
+34 found  a wide lane is as high as two
+     by: the lanes have their places from the library: a wide one is three thin ones; with data-at each goes halfway to the next note, and the keys go to the note
+35 found  the lane of a note does not go halfway to the next
+     by: the lanes have their places from the library: a wide one is three thin ones; with data-at each goes halfway to the next note, and the keys go to the note
+36 found  the keys go to the middle of a lane and not to its note
+     by: the lanes have their places from the library: a wide one is three thin ones; with data-at each goes halfway to the next note, and the keys go to the note
+37 found  the lane of the keys has no mark
+     by: keys go from lane to lane, and say the name of the lane
+38 found  an axis is not a range
+     by: names: a group with two ranges, their names, their words, and the change of a screen reader is a short touch
+38 of 38 found

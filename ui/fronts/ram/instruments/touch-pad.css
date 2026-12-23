@@ -1,0 +1,19 @@
+/* ram, the touch pad: the board of a day. Four slots, each in its hue, that the rules of ram hold; they stay as they are. The value is an open box, as the box that one ticks; under a finger its rule
+   is thick and it is as large as a thumb. The two amounts are ink along the edges, from the corner to the place. Nothing in it moves by itself: ram has two motions, and neither is here.
+   Model, github.com/apcanario/ram at 2e309fa: the board of Plan, www/js/app.js:346 (renderPlan), www/css/app.css:88-99 (four tiles that 2 px rules hold); the box, app.css:525-535 (.frow .box);
+   the names, app.css:436 (.tile-main b). Colours, sizes and rules: www/css/tokens.css. */
+.board-of { border: 0; } .day-of { box-shadow: inset 0 0 0 var(--line-width) var(--text);
+  background: linear-gradient(var(--press), var(--press)) 50% 0 / var(--line-width) 100% no-repeat, linear-gradient(var(--press), var(--press)) 0 50% / 100% var(--line-width) no-repeat,
+    linear-gradient(var(--work), var(--work)) 0 0 / 50% 50% no-repeat, linear-gradient(var(--personal), var(--personal)) 100% 0 / 50% 50% no-repeat, linear-gradient(var(--family), var(--family)) 0 100% / 50% 50% no-repeat, linear-gradient(var(--sports), var(--sports)) 100% 100% / 50% 50% no-repeat; }
+/* on paper, as the button of a slot (app.css, .tag): a box that goes behind them leaves them whole */
+.axis, .numbers { font: 400 var(--text-title)/1 var(--head); text-transform: uppercase; color: var(--press); background: var(--stock); border: var(--line-width) solid var(--press); padding: 5px 8px; }
+.numbers > output + output::before { content: " · "; }
+.amount { position: absolute; background: var(--press); }
+.in-y { left: var(--line-width); bottom: var(--line-width); width: 6px; height: calc(var(--y) * (100% - 2 * var(--line-width))); } .in-x { left: var(--line-width); bottom: var(--line-width); height: 6px; width: calc(var(--x) * (100% - 2 * var(--line-width))); }
+.hold { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 36px; height: 36px; translate: -50% 50%; border: var(--line-width-strong) solid var(--press); background: var(--stock); }
+.hold.value { left: clamp(18px, var(--x) * 100%, 100% - 18px); bottom: clamp(18px, var(--y) * 100%, 100% - 18px); }
+.hold:not(.value) { display: none; width: 60px; height: 60px; border-width: 5px; background: none; } .hold[data-down] { display: block; }
+.board-of[data-down] .hold.value { display: none; } .board-of[data-down] .in-y { width: 9px; } .board-of[data-down] .in-x { height: 9px; }
+[data-focus] .day-of { outline: var(--line-width-strong) solid var(--text); outline-offset: 3px; }
+[data-focus="x"] [data-el="x-label"], [data-focus="y"] [data-el="y-label"] { background: var(--press); color: var(--stock); }
+.board-of[aria-disabled="true"] .day-of { opacity: var(--dim); }
