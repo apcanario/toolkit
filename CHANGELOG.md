@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23 — v0.28.1 (Step S17: a slow download does not hold the gate)
+**A file that the guard locks: each repo with the guard is behind after this.**
+- `guard.py`: the Ubuntu packages of the browser are downloaded first, with a time limit (30, 45, 90 s); a download that is stopped goes on from another server. Read in rstr, two runs of every test: one machine of eight got 57 kB a second and took 387 s for 22 MB, the others 1 to 10 s, and the check waits for the slowest machine. Only a download is stopped, never an install, and when no try works the install runs as before.
+
 ## 2026-12-23 — v0.28.0 (Step S17: the check `gate` on several machines)
 **Files that the guard locks: each repo with the guard is behind after this.** One command for all: `sh guard/update-all.sh <repo> ...` (`guard/README.md`). No check is dropped and no limit is higher.
 - `gate.yml`: three jobs. `plan` asks which steps the change needs; `part` runs them on up to 10 machines at the same time, when that takes more than 2 minutes off; `gate`, the required check, does the guard's own checks as before and gives the verdict. A step that failed, was cancelled, was skipped, timed out or never started makes it red. A short change runs its tests in `gate`, as before.
