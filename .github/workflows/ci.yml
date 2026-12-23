@@ -137,7 +137,7 @@ jobs:
           python3 ui/gallery/board_build.py --one-file --files
           cd ui
           npx playwright test swap board lib --project "$BROWSER" --grep-invert "CPU 6x" --max-failures 6
-          # the time of a swap is measured with no other test beside it, and last: a machine that has just installed a browser is slower
+          # the time of a swap is measured with no other test beside it
           npx playwright test swap.spec --project "$BROWSER" --grep "CPU 6x" --workers 1
 
   design:

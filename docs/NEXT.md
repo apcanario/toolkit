@@ -11,7 +11,9 @@ Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/li
 - Pictures: `docs/plans/s14c/`.
 - The portfolio (S10): copy `ui/concepts/` too, and draw `board_build.NO_APP` under a look with `look.invented`: it has no `case`, `live` or `source`. `dots()` writes its numbers on `:root` now.
 - scifi: its slider still moves at about 20 frames a second at 1920 px with no graphics card. A smaller filter region changes nothing; with no filter it has 59, and no light on the oil.
-- **The swap test can fail on a slow runner.** One commit, two runs at the same time: 114 ms median, 181 worst (green), and 138 median, 229 worst (red: rlx 229, scifi 214, eightbit 210; limit 200). The page itself is not slower: the nine apps have 151 ms now and 146 before, on one machine. The time is the browser that works out the styles of the new look. rlx, scifi and eightbit need less of it. Tried on scifi: no layer of its own for each tile; CI shows no gain.
+- **The swap test is red in about half of the CI runs** (Chromium, 11 runs of this step: median 77 to 163 ms, worst 111 to 317, limit 200). Two causes. Runners differ by a factor of two on one commit: `ui/tests/swap-judge.ts` now measures the runner with a fixed work and corrects for a slow one, 1.5x at most, over that the run is red. And a machine stalls for a moment: all phases of one swap grow together, in any look, also `minimal`. The correction does not take that away. Open: judge the worst of the seven swaps to a look, as now, or the second worst.
+- The page is not slower: only the nine apps, pages in turn on one machine: `main` 111 ms, with the new bar 112, with 13 looks 108. In CI the swap to an app was slower in this step than in nine runs before it; the reason is not known.
+- The proof that a slow look is found: `SWAP_PLANT=240000` (rlx gets a fixed work more) is red, 273 ms after the correction; `SWAP_RATE=8` makes the machine slower.
 - fantasy, card: in a tile that is wide and low (one part in all looks, 390 px) the moon is cut flat at its top. No check sees it; not repaired.
 - Not seen: a real phone, a screen reader.
 

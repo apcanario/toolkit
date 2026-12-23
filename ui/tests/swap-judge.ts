@@ -3,8 +3,9 @@
 import type { Page } from '@playwright/test';
 
 export const LIMIT = 200, CAP = 1.5;
-/** ms of the fixed work on a normal runner at CPU 6x; null: not known, so nothing is corrected. */
-export const NORMAL: number | null = null;
+/** ms of the fixed work on a normal runner at CPU 6x. Source, 23 December 2026: five CI runs of step S14c had a median swap of 86, 111, 114, 119 and 138 ms, the middle
+    is 114. They did not measure this work yet; two later runs did, and a swap takes 2.07 and 2.29 times as long as the work (77 to 37.1 ms, 163 to 71.2 ms). 114 / 2.18 = 52. */
+export const NORMAL = 52;
 
 /** The middle of `runs` rounds of the fixed work. Change nothing in it without a new NORMAL. */
 export const fixedWork = (page: Page, runs = 15) => page.evaluate(async runs => {
@@ -27,7 +28,7 @@ export const fixedWork = (page: Page, runs = 15) => page.evaluate(async runs => 
 }, runs);
 
 /** by: how much slower than normal this runner is, never under 1. slow: the swaps over the limit after the correction. */
-export function judge(times: number[], measured: number, normal = NORMAL) {
+export function judge(times: number[], measured: number, normal: number | null = NORMAL) {
   const by = normal ? Math.max(1, measured / normal) : 1;
   return { by, tooSlow: by > CAP, slow: times.map(t => t / by).filter(t => t >= LIMIT) };
 }

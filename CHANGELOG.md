@@ -7,6 +7,7 @@
 - At 720 to 999 px the first row of tiles has a fixed height, so that the board stays on the first screen under the second row of switches.
 - `ui/concepts/`: small repairs where a check of the page failed, no new drawing. A decoration that hung out of its tile or control ends at the edge now (all four); the mark of the focus is on the control (all four); eightbit "Long run" was cut at 360 px; an egg of fantasy was 41 px wide at 360 px; its note lay on "Open sheet" on a wide screen; the lids of scifi are 4 px lower in a low tile, so that three lines fit; the toast tile of minimal answers with a bar at its foot.
 - CI: the looks and the concepts are compared with each other in one front check. The library and the switchboard are a job of their own, `board`, one for each browser. `ui/tests/nine.py` is gone: all places have a look.
+- `ui/tests/swap-judge.ts`: the swap test measures the runner too, with a fixed work before and after the swaps, and divides by how much slower than normal it is: never under 1, and over 1.5 the run is red. The limit is 200 ms as before. The line has the raw and the corrected numbers of each look.
 
 ## 2026-12-23 — Step S14b: scifi and eightbit, two invented looks (no version)
 - `ui/concepts/{scifi,eightbit}/`: two looks that no app has, to show how far one library goes. All 12 parts, both modes. They are not on the page yet: a later step gives them their place.
