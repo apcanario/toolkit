@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23 — Step S14a: two invented looks, minimal and fantasy (no version)
+- `ui/concepts/`: looks that belong to no app, to show how far one library goes. Each is a whole front folder, all 12 parts in both modes. They are not on the page yet: a later step gives them their place.
+- `ui/concepts/minimal/`: one typeface in two sizes on one grid. What counts is large, black is what acts first, a square is full or empty, and the only colour is the hand: nothing is red until one touches it.
+- `ui/concepts/fantasy/`: one old dragon, too big for the page. An eye is the switch, the neck is the slider, a foot is the tabs, the jaws are the disclosure, a wing is the sheet. `docs/plans/s14/fantasy.py` draws its markup.
+- CI: the front check runs on `ui/concepts/*` too, with no known faults. Pictures: `docs/plans/s14/`.
+
 ## 2026-12-22 — Step S7b: grv, the last look (no version)
 - `ui/fronts/grv/`: the groovebox in look 6 of the app, all 12 parts in both modes. Three grounds: the body is empty, a key can be pressed, a window shows something. A key that is held has the hatched frame of "next bar", and its colour runs in from the left; a switch is a key that slides over its track; Play runs the head over the pattern and counts the beats; the slider is a dial with a fader. The dark mode is drawn for the gallery. The front check gives 0 faults.
 - The tokens come from the app's `design/look6/tokens.json`; the face is the app's own file of DM Sans.
