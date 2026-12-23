@@ -4,6 +4,46 @@
 - After it: `learning` can set `paths.npm = ["kit/"]` and use `smoke.full_only` for its part `build`; a repo with private data sets `paths.data`; the vault's profile format gets both keys.
 - Left: `drift.py` does not compare the tag; a push to `main` that a workflow hides in a script is not seen by `--rules`.
 
+Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. rdr and rstr are drawn the same way (step S6). portfolio and wado too (steps S7 and S8b), academy and rlx (step S8), grv (step S7b): all nine. The page is built (step S9). Next row of the plan: S10 (the portfolio takes S9). The four playground systems are on the page too (step S14c).
+
+## Open from G11 (library repairs, after esc)
+- The board, to read the `front/` of an app (esc has one: `parts.css`, `markup/` with six parts, `roles.json`, `app.toml`), needs:
+  - the CSS files by the names in `app.toml` (today one `components.css`), and the app's own reset, with its `button { font: inherit }`, under them;
+  - tokens on `:root` moved to `:host`, one mode allowed, and fewer than twelve parts: a cell says "not drawn";
+  - states that the app hangs on an ancestor (`body.sheet`, `.playing`) and on the class `on`: a table in `app.toml` that maps each to the ARIA state of the library;
+  - a decision: does the app's folder replace `ui/fronts/<app>/`, or stand beside it. Proof: esc's six parts against the pictures of its own proof.
+- `drift/` can read `lib/lock.json` of an app and say how far its library is behind (row S13 of the plan).
+- `ui/tests/board.spec.ts:483` (a sheet opens in its look) was red one time in WebKit, on the tag run of 2584ea4. Not looked into.
+- Not seen: a real iPhone (the tap on the scrim is tested with the rule of iOS put into the page), the back button of Android, a screen reader.
+
+## Open from S16b (fantasy and eightbit, drawn again)
+- Pedro looks at `docs/plans/s16/fantasy-eightbit.html` (only these two looks, on a phone).
+- Change a drawing in `docs/plans/s16/`: `fantasy_forms.py` (what is carved), `fantasy_carve.py` (the chisel and the light), `fantasy.py` (colours, markup; `--no-pictures` when no carving changed), `eightbit_sprites.py`, `eightbit_letters.py`, `eightbit.py`. The rules above the carvings in `components.css` are written by hand.
+- fantasy: all directors like the night more than the day; the last two call the day "the plaster cast". "The menu of a fantasy role-playing game" and "iPhone apps of 2010" came up in each round. The sheet slides up; two of them want the serpent to uncoil into it.
+- eightbit: the porter has one pose on the stairs and faces right when he goes left: CSS does not know the direction of a slider. The gull does not carry the note. The last directors ask for two faces, not three.
+- After the last directors one more pass: one night rule for the three walls, embers, a thinner rope, a bed under the knot. No director saw it.
+- WebKit gives an `svg` that only has `position: absolute` and `inset` its own size, and in a row of a grid the height of the whole box. Give it a width and a height, or put it in a box that has them. No test on Chromium sees it. `apt-get install webkit2gtk-driver` gives a WebKit on a machine that cannot get the one of Playwright.
+- `-webkit-text-stroke` spoils the contrast rule of `ui/front-check.mjs`: the stroke stays when the check takes the words away. Do not use it in a look.
+- Not seen: a real phone, a screen reader.
+
+## Open from S16a (scifi drawn again, minimal with an edge)
+- Pedro looks at `docs/plans/s16/scifi-minimal.html` (only these two looks, on a phone) and says if scifi is the console of light that he meant, and if minimal has its edge.
+- Change a drawing of scifi in `docs/plans/s16/scifi.py`, not in the markup. The moves of minimal are one family: the first comment of its `components.css`.
+- Three fresh design directors saw only pictures. All three called scifi a film console or HUD; two of them named a game too, beside the films. No director said fire, neon or oil. Their last mark: minimal 8, scifi 7.
+- A registered property (`@property`) works for the whole page: `--hit` of minimal broke three looks that use this name for a size. The build finds a name that two looks register, not a name that another look only uses.
+- `ui/front-check.mjs` measures the contrast of words that lie. For the standing word of minimal the face has `ascent-override`, so that a line is as high as its letters.
+- minimal in Safari: WebKit works out a container unit after the first style, so a size in `cqh` can start a transition when the look changes. `min-height` has none for this reason; the size of the large words still has one. Look if they climb when one opens the look on an iPhone.
+- Not seen: a real phone, a screen reader.
+
+## Open from S14c (the playground systems on the page)
+- Pedro's name for the group: "Playground systems" ("Playground" on a phone, "playground" on a tile, "A playground system: the same library, pushed further."). The words are in `board_build.py` (`PLAYGROUND`, `PUSHED`, `switches`) and `board_compare.js`. The folder is still `ui/concepts/`, the mark of a look in the code `invented`.
+- Pedro's rule for the words of the page: it does not say what is missing or new ("new for the gallery", "no app has it"), and no word says that a part comes from the app where it does not.
+- Pictures: `docs/plans/s14c/`.
+- The portfolio (S10): copy `ui/concepts/` too, and draw `board_build.PUSHED` under a look with `look.invented`: it has no `case`, `live` or `source`. `dots()` writes its numbers on `:root` now.
+- The swap test (`ui/tests/swap-judge.ts`), limit 200 ms. Before it had a judge, 6 of 11 CI runs were red, for two reasons that no look causes. Runners differ by a factor of two on one commit: a fixed work measures the runner and corrects for a slow one, 1.5x at most, over that the run is red. And a shared machine stalls for a moment: a swap over the limit is made again at once, five times; it counts when the middle of the five is over too, and more than 3 such swaps of the 91 are red in any case. Each second look is in the line of the test.
+- The page is not slower: only the nine apps, pages in turn on one machine: `main` 111 ms, with the new bar 112, with 13 looks 108. In CI the swap to an app was slower in this step than in nine runs before it; the reason is not known.
+- The proof that a slow look is found, by hand: `SWAP_PLANT=<rounds>` gives rlx a fixed work more, `SWAP_RATE=7` makes the machine slower. With 240000 rounds rlx has about 155 ms after the correction: under the limit, so green. 360000 (about 180 ms) and 480000 (about 190 ms): red, too many second looks. 480000 at rate 7 (about 225 ms): red, all seven swaps to rlx are slow at the second look too.
+- Not seen: a real phone, a screen reader.
 Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. rdr and rstr are drawn the same way (step S6). portfolio and wado too (steps S7 and S8b), academy and rlx (step S8), grv (step S7b): all nine. The page is built (step S9). Next rows of the plan: S10 (the portfolio takes S9), S12.
 
 The design tools treat a direction as a whole front folder (step S11): `design/README.md`.
@@ -18,14 +58,11 @@ The design tools treat a direction as a whole front folder (step S11): `design/R
 
 ## Open from S14b (scifi, eightbit)
 - Pictures: `docs/plans/s14/`: each look at 1440 and 390 px, every part pressed, and each look beside its nearest neighbour (rdr, rlx). Pedro looks at them.
-- The two folders are in `ui/concepts/`, not in `ui/fronts/`: the page does not have them. A look moves there whole; then its place in `ui/gallery/board.json`, a new build, `records.json`, and `board-text`, `swap` and `board` run on it (`board-text` passed on a scratch copy).
-- Change a drawing in `docs/plans/s14/{scifi,eightbit}.py` (the sprites in `sprites.py`, the letters in `letters.py`, the colours in `tokens.py`), not in the markup.
-- scifi lights its oil with SVG filters. With no graphics card, at 1920 px, its slider moves with about 20 frames a second; at 390 px it has 60. Look at it on a real phone and in WebKit before it goes on the page: no session has.
 - eightbit puts a control on cells of 16 px with `round()`; a browser from before 2024 does not know it.
 
 ## Open from S7b (grv)
 - Pictures: `docs/plans/s7b/`: each part beside the app, the board in both modes, all nine looks. Pedro looks at them and at `docs/plans/s1-switchboard.html`.
-- **After the merge of groovebox branch `restructure/L4`** look 6 is that repo's `design/tokens.json`: change `source.file` in `ui/fronts/grv/design/gallery.json` from `design/look6/tokens.json` to `design/tokens.json`, then `python3 ui/gallery/front_tokens.py --app grv <clone of groovebox> --take`. The reasons of `sans`, `shade` and `hit` there name `src/tokens.css`: that file changes too.
+- The tokens come from groovebox `design/tokens.json` (`bdc7257`, step S7c). `front_tokens.py --app grv <clone>` says if the app has moved on.
 - `ui/tests/board-text.spec.ts` measures the room for the words in all looks, with no exception. rlx "Repeat" has 6.7 px to the edge of its button at 360 px, but the white line inside it takes 3 of them.
 - The swap: the heavy looks are rlx, rdr and esc; grv is in the middle. On the slowest CI runners a single swap came near 200 ms before the repair in `board.js`.
 - `docs/plans/s7b/grv.py <clone of groovebox>` writes the markup. Change a drawing there, not in the markup.
@@ -33,11 +70,10 @@ The design tools treat a direction as a whole front folder (step S11): `design/R
 - The field of grv has a scale with no needle: a look does not see the value of a field, and a needle on 24 would be wrong after one key.
 
 ## Open from S14a (minimal, fantasy)
-- Pedro looks at `docs/plans/s14/`. The two looks are in `ui/concepts/`, outside the page: the next session gives concepts their place on the board (`board_build.py` reads `ui/fronts/` only) and a word that says that they are invented.
-- In CI a concept is compared with the concepts beside it. The comparison with `ui/fronts/*` (nine looks) and tern A, B, C was done by hand on 2026-12-23: the nearest is 55 % (minimal and tern B, the switch). `docs/plans/s14/minimal-beside-four.jpg`: minimal beside ram, portfolio, rstr and grv.
+- Pedro looks at `docs/plans/s14/`.
+- CI compares a concept with the nine looks and the other concepts. The comparison with tern A, B, C was done by hand on 2026-12-23: the nearest is 55 % (minimal and tern B, the switch). `docs/plans/s14/minimal-beside-four.jpg`: minimal beside ram, portfolio, rstr and grv.
 - An earlier `minimal` (one drop of blue ink in each control) is in the history of this step, commit 04fea13.
-- fantasy: change a drawing in `docs/plans/s14/fantasy.py` and run it, not in the markup.
-- Not seen: WebKit and a real phone. Both use `:has()`, container units and `@starting-style`.
+- Not seen: a real phone. Both use `:has()`, container units and `@starting-style`.
 
 ## Open from S8 (academy, rlx)
 - Pictures: `docs/plans/s8/`, each part beside the app. Pedro looks at them and at `docs/plans/s1-switchboard.html`, now with all eight looks.

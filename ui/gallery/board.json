@@ -1,4 +1,5 @@
 {
   "looks": ["esc", "ram", "wado", "rdr", "academy", "rstr", "rlx", "grv", "portfolio"],
+  "concepts": ["minimal", "fantasy", "scifi", "eightbit"],
   "parts": ["button", "choice", "switch", "slider", "tabs", "sheet", "disclosure", "pager", "field", "card", "row", "toast"]
 }

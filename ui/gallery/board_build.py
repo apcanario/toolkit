@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""The switchboard: one page with the parts of ui/lib/ in the look of each folder of ui/fronts/.
+"""The switchboard: one page with the parts of ui/lib/ in the look of each folder of ui/fronts/ (an app)
+and of ui/concepts/ (invented: no app has it).
 
     python3 ui/gallery/board_build.py --one-file          out/switchboard.html: fonts, styles and script inside, no request
     python3 ui/gallery/board_build.py --files [FOLDER]    the same as files (out/site): a look loads when its switch is touched, and a page
                                                           for each look that needs no script
 
-Needs Python 3.11 and Node (tokens/build.mjs prints the tokens). A new folder in ui/fronts/ appears with no change here; board.json says
-the order of the looks and of the parts. Both forms write records.json: the sizes of the files, and the last swap test (out/swap.json).
+Needs Python 3.11 and Node (tokens/build.mjs prints the tokens). A new folder in one of the two appears with no change here;
+board.json says the order of the looks, of the concepts and of the parts. Both forms write records.json: the sizes of the files, and the last swap test (out/swap.json).
 
 A site with a frame of its own calls the functions: `read()`, then `write_files()`, `grid()`, `switches()`, `captions()`, `dots()`, `data()`.
 """
@@ -31,6 +32,8 @@ UI = HERE.parent
 OUT = HERE / "out"
 MODES = ["light", "dark"]
 NEEDS = "needs JavaScript"
+PLAYGROUND = "Playground"  # the name of the second group of switches is this and " systems"; a phone shows this alone
+PUSHED = "A playground system: the same library, pushed further."  # under the grid of a concept
 
 
 @dataclass
@@ -43,6 +46,7 @@ class Look:
     faces: str      # @font-face and @property, for the document, with url(fonts/…)
     markup: dict    # part -> the look's markup
     dots: dict      # mode -> three colours
+    invented: bool = False  # from ui/concepts/
 
     @property
     def own(self) -> str:
@@ -112,15 +116,19 @@ def read_look(front: Path, parts: list, check: bool = True) -> Look:
     tokens, app = tokens_css(front, check), tomllib.loads((front / "app.toml").read_text("utf-8"))
     faces, css = for_document((front / "components.css").read_text("utf-8"))
     markup = {p: re.sub(r"\s*\n\s*", "", (front / "markup" / f"{p}.html").read_text("utf-8")) for p in parts}
-    return Look(front.name, app["name"], front, app, small(tokens + css), small(faces), markup, three(tokens, json.loads((front / "roles.json").read_text("utf-8"))))
+    return Look(front.name, app["name"], front, app, small(tokens + css), small(faces), markup, three(tokens, json.loads((front / "roles.json").read_text("utf-8"))), front.parent.name == "concepts")
 
 
 def read(ui: Path = UI, check: bool = True) -> Board:
     """Everything that the page is made of. check=False: a pinned copy, whose tokens.css is taken as it is, with no Node."""
     order = json.loads((ui / "gallery" / "board.json").read_text("utf-8"))
-    folders = {p.parent.name: p.parent for p in (ui / "fronts").glob("*/app.toml")}
-    names = [n for n in order["looks"] if n in folders] + sorted(set(folders) - set(order["looks"]))
-    looks = {n: read_look(folders[n], order["parts"], check) for n in names}
+    looks = {}
+    for folder, places in (("fronts", order["looks"]), ("concepts", order["concepts"])):  # the apps come first
+        folders = {p.parent.name: p.parent for p in (ui / folder).glob("*/app.toml")}
+        if twice := set(folders) & set(looks):
+            raise SystemExit(f"a look has one folder: {', '.join(sorted(twice))} is in ui/fronts/ and in ui/concepts/")
+        for n in [n for n in places if n in folders] + sorted(set(folders) - set(places)):
+            looks[n] = read_look(folders[n], order["parts"], check)
     registered = re.findall(r"@property (--[\w-]+)", "".join(k.faces for k in looks.values()))
     if twice := {n for n in registered if registered.count(n) > 1}:
         raise SystemExit(f"@property is for the whole page: two front ends register {', '.join(sorted(twice))}")
@@ -151,12 +159,11 @@ def records(board: Board) -> dict:
 
 # ---- the pieces of a page ------------------------------------------------------------------------------------------------------------------
 
-def captions(board: Board, look: Look) -> str:
-    """The name of each part, and what of it is drawn for the gallery. board.js makes the name a button."""
+def captions(board: Board) -> str:
+    """The name of each part. board.js makes it a button."""
     out = ""
     for part in board.bare:
-        mark = "new for the gallery" if part in look.app["new"]["parts"] else f"{look.mode} is new" if look.mode in look.app["new"]["modes"] else ""
-        out += f'<h2 class="cap" slot="{part}">{part.capitalize()}<span>{mark}</span>' + (f"<noscript><b>{NEEDS}</b></noscript>" if part in ("sheet", "toast") else "") + "</h2>"
+        out += f'<h2 class="cap" slot="{part}">{part.capitalize()}' + (f"<noscript><b>{NEEDS}</b></noscript>" if part in ("sheet", "toast") else "") + "</h2>"
     return out
 
 
@@ -164,32 +171,40 @@ def grid(board: Board, look: Look, styles: str, tag: str = "main") -> str:
     """The grid dressed in one look, as a declarative shadow root: complete with no script. `styles`: the elements that hold or link
     the CSS; the one with the look has data-look="<name>"."""
     cells = "".join(f'<div data-item="{p}"><div data-cell="{p}">{board_still.dress(bare, look.markup[p])}</div><slot name="{p}"></slot></div>' for p, bare in board.bare.items())
-    return f'<{tag} id="grid" data-mode="{look.mode}"><template shadowrootmode="open">{styles}<div data-grid>{cells}</div></template>{captions(board, look)}</{tag}>'
+    return f'<{tag} id="grid" data-mode="{look.mode}"><template shadowrootmode="open">{styles}<div data-grid>{cells}</div></template>{captions(board)}</{tag}>'
 
 
 def switches(board: Board, current: str = "", href=None) -> str:
-    """The insides of #bar. href(name): the page of a look; each switch is then a link, and board.js makes it a button."""
+    """The insides of #bar: one choice in two named groups. href(name): the page of a look; each switch is then a link, and board.js makes it a button."""
     def one(i, k):
-        inner = f'<kbd aria-hidden="true">{i}</kbd><span class="word">{escape(k.word)}</span><span class="dots" data-of="{k.name}" aria-hidden="true"><i></i><i></i><i></i></span>'
+        key = f'<kbd aria-hidden="true">{i}</kbd>' if i < 10 else ""  # a digit is one key
+        inner = f'{key}<span class="word">{escape(k.word)}</span><span class="dots" data-of="{k.name}" aria-hidden="true"><i></i><i></i><i></i></span>'
         if href:
             return f'<a class="switch" href="{href(k.name)}" data-value="{k.name}"{" aria-current=" + chr(34) + "page" + chr(34) if k.name == current else ""}>{inner}</a>'
         return f'<button class="switch" type="button" data-el="item" value="{k.name}">{inner}</button>'
-    return (f'<div id="themes"{"" if href else " data-part=" + chr(34) + "choice" + chr(34)} aria-label="Look">{"".join(one(i, k) for i, k in enumerate(board.looks.values(), 1))}</div>'
+    each = [(k.invented, one(i, k)) for i, k in enumerate(board.looks.values(), 1)]
+    groups = f'<div class="looks" role="group" aria-label="Apps">{"".join(s for invented, s in each if not invented)}</div>'
+    if any(k.invented for k in board.looks.values()):
+        groups += f'<div class="looks" role="group" aria-label="{PLAYGROUND} systems"><span id="playground">{PLAYGROUND}<span> systems</span></span>{"".join(s for invented, s in each if invented)}</div>'
+    return (f'<div id="themes"{"" if href else " data-part=" + chr(34) + "choice" + chr(34)} aria-label="Look">{groups}</div>'
             '<button id="mode" type="button" data-part="button" aria-pressed="false" aria-label="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>'
             '<path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><p id="said" role="status"></p>')
 
 
 def dots(board: Board, dark: str = ':root[data-mode="dark"]') -> str:
-    """The numbers of the switch bar, and the colours of the dots in both modes. On a phone the looks and the mode switch share two rows."""
-    n = len(board.looks)
-    return f"#bar{{--n:{n};--cols:{min(5, max(3, (n + 2) // 2))}}}\n" + "\n".join(
+    """The numbers of the switch bar, and the colours of the dots in both modes. On a phone the apps and the mode switch share two rows (--rows),
+    and the concepts come under them, beside their name (--more: the rows of it)."""
+    m = sum(k.invented for k in board.looks.values())
+    n = len(board.looks) - m
+    cols = min(5, max(3, (n + 2) // 2))
+    return f":root{{--n:{n};--m:{m};--cols:{cols};--rows:{-(-(n + 1) // cols)};--more:{-(-m // (cols - 1))}}}\n" + "\n".join(
         "".join(f'{at}[data-of="{k.name}"] i:nth-child({i}){{background:{c}}}' for i, c in enumerate(k.dots[mode], 1)) for k in board.looks.values() for mode, at in (("light", ""), ("dark", dark + " ")))
 
 
 def data(board: Board, inline: bool = False, under: dict | None = None) -> str:
     """The JSON for <script type="application/json" id="fronts">. inline: with the looks in it; the CSS of the first one is in the page already."""
     first = next(iter(board.looks))
-    looks = {n: {"name": k.word, "new": k.app["new"], **({"markup": k.markup, "under": (under or {}).get(n, ""), **({} if n == first else {"css": k.css})} if inline else {})} for n, k in board.looks.items()}
+    looks = {n: {"name": k.word, "new": k.app["new"], **({"invented": True} if k.invented else {}), **({"markup": k.markup, "under": (under or {}).get(n, ""), **({} if n == first else {"css": k.css})} if inline else {})} for n, k in board.looks.items()}
     return json.dumps({"lib": board.lib, "frame": board.frame, "fronts": looks}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
@@ -232,7 +247,7 @@ def under(board: Board, look: Look) -> str:
     if swap := r.get("swap"):
         rows.append(("Swap", f"{swap['median']} ms median, {swap['worst']} ms worst, {swap['runs']} runs, CPU {swap['cpu']}x slower"))
     listed = "".join(f"<div><dt>{escape(a)}</dt><dd>{escape(b)}</dd></div>" for a, b in rows)
-    return (f'<h2>Foundations <span>{escape(look.word)}</span></h2><div class="founds">{board_foundations.drawn(foundations(look))}</div>'
+    return ((f"<p>{PUSHED}</p>" if look.invented else "") + f'<h2>Foundations <span>{escape(look.word)}</span></h2><div class="founds">{board_foundations.drawn(foundations(look))}</div>'
             f'<h2>Records</h2><dl class="records">{listed}</dl>')
 
 

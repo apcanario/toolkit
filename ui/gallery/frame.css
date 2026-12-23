@@ -14,7 +14,7 @@
 [data-cell] > [data-part="toast"] { order: 1; }
 @media (max-width: 359px) { [data-grid] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 230px; grid-auto-rows: 214px; } }
 @media (min-width: 720px) {
-  [data-grid] { gap: 8px 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(226px, 1fr) repeat(3, minmax(206px, 1fr)); }
+  [data-grid] { gap: 8px 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 226px repeat(3, minmax(210px, 1fr)); }
 }
 @media (min-width: 1000px) {
   [data-grid] { grid-template-areas: "button choice switch slider slider" "tabs tabs sheet disclosure pager" "field card sheet row toast"; grid-template-rows: minmax(226px, 1.1fr) minmax(204px, 1fr) minmax(204px, 1fr); grid-template-columns: repeat(5, minmax(0, 1fr)); }

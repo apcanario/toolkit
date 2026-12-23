@@ -1,13 +1,14 @@
 // The switchboard: `python3 ui/gallery/board_build.py --one-file` first, then `cd ui && npx playwright test swap`.
 import { writeFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
-import { LOOKS, MODES, drawnNew } from './looks';
+import { LOOKS, MODES, PARTS, drawnNew } from './looks';
+import { CAP, LIMIT, MOST, NORMAL, fixedWork, judge, type Again } from './swap-judge';
 
 // eight looks in two modes: a test that opens each of them takes up to 30 s on a slow machine
 test.describe.configure({ timeout: 90_000 });
 const FILE = new URL('../gallery/out/switchboard.html', import.meta.url).href;
 // each look comes up seven times
-const LIMIT = 200, RUNS = 7 * LOOKS.length;
+const RUNS = 7 * LOOKS.length;
 const theme = (page: Page, name: string) => page.locator(`#themes [value="${name}"]`);
 /** From code, so that the tap does not take the focus: what is tested is the move of the nodes. */
 const swapTo = (page: Page, name: string) => theme(page, name).evaluate((el: HTMLElement) => el.click());
@@ -24,6 +25,7 @@ test.beforeEach(async ({ page }) => {
 test.afterEach(() => { expect(noise, 'no console error, and no request that leaves the file').toEqual([]); });
 
 test(`a swap of the 12 parts at CPU 6x is under ${LIMIT} ms in ${RUNS} of ${RUNS} runs`, async ({ page, browserName }, info) => {
+  test.setTimeout(240_000); // a look that is really slow has many second looks: they must end in the judge, not in the clock
   await page.addInitScript(() => {
     addEventListener('DOMContentLoaded', () => new MutationObserver(list => { for (const m of list) for (const e of m.removedNodes) if ((e as HTMLElement).inert) (window as any).warmed = true; }).observe(document.body, { childList: true }));
   });
@@ -36,35 +38,56 @@ test(`a swap of the 12 parts at CPU 6x is under ${LIMIT} ms in ${RUNS} of ${RUNS
     // the page first draws each other look one time out of sight (board.js, warm): the runs begin when that is over
     await page.waitForFunction(() => (window as any).warmed === true);
   };
-  const measure = (runs: number) => page.evaluate(async runs => {
+  // a swap of `slow` ms or more is made again at once, five times, from the same look: the judge decides if it counts
+  const measure = (runs: number, slow = Infinity) => page.evaluate(async ({ runs, slow }) => {
     // the frame is made after the animation callbacks; the message comes after it
     const frame = () => new Promise<void>(done => requestAnimationFrame(() => { const c = new MessageChannel(); c.port1.onmessage = () => done(); c.port2.postMessage(0); }));
     // Nobody taps a page that is not painted yet. On a cold runner WebKit takes seconds for its own first frames, with no swap
     // (6.9 s one time, then 0.2 to 0.7 s in the next browsers): the runs begin when two frames in a row are quick.
     const open = performance.now();
     for (let quick = 0; quick < 2;) { const from = performance.now(); await frame(); quick = performance.now() - from < 50 ? quick + 1 : 0; }
-    const first = performance.now() - open, times: number[] = [];
+    const first = performance.now() - open, times: number[] = [], again: Record<number, number[]> = {}, rest = () => new Promise(done => setTimeout(done, 60));
+    const swap = async (to: HTMLElement) => { const from = performance.now(); to.click(); await frame(); return performance.now() - from; };
     for (let i = 0; i < runs; i++) {
-      const all = [...document.querySelectorAll<HTMLElement>('#themes [value]')], off = all[(all.findIndex(e => e.ariaChecked === 'true') + 1) % all.length];
-      const from = performance.now();
-      off.click();
-      await frame();
-      times.push(performance.now() - from);
-      await new Promise(done => setTimeout(done, 60));
+      const all = [...document.querySelectorAll<HTMLElement>('#themes [value]')], on = all.findIndex(e => e.ariaChecked === 'true'), off = all[(on + 1) % all.length];
+      times.push(await swap(off));
+      await rest();
+      if (times[i] >= slow) for (let k = 0; k < 5; k++) { await swap(all[on]); await rest(); (again[i] ??= []).push(await swap(off)); await rest(); }
     }
-    return { first, times };
-  }, runs);
+    return { first, times, again };
+  }, { runs, slow: slow === Infinity ? 1e9 : slow });
   await load();
   if (browserName === 'chromium') await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 6 });
   const cold = (await measure(LOOKS.length)).times;
   await load();
-  const { first, times } = await measure(RUNS);
-  const each = LOOKS.map(look => { const own = times.filter((_, i) => LOOKS[(i + 1) % LOOKS.length] === look).sort((a, b) => a - b); return `${look} ${own[3].toFixed(0)}/${own[6].toFixed(0)}`; }).join(', ');
-  const sorted = [...times].sort((a, b) => a - b), said = `swap, tap to frame: median ${sorted[RUNS >> 1].toFixed(0)} ms, worst ${sorted.at(-1)!.toFixed(0)} ms, ${RUNS} runs, ${info.project.name}; the page's first frames, before the runs: ${first.toFixed(0)} ms; the round in the cold browser: ${cold.map(t => t.toFixed(0)).join(' ')}; to each look, median/worst: ${each}; all, the first is to ram: ${times.map(t => t.toFixed(0)).join(" ")}`;
+  // a proof, by hand only: SWAP_PLANT=<rounds> makes rlx slower by a fixed work, SWAP_RATE=<rate> makes the machine slower
+  const { SWAP_PLANT, SWAP_RATE } = process.env;
+  if (SWAP_RATE && browserName === 'chromium') await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: +SWAP_RATE });
+  if (SWAP_PLANT) await page.evaluate(n => document.querySelector('#themes [value="rlx"]')!.addEventListener('click', () => { let x = 1; for (let i = 0; i < n; i++) x = Math.sin(x + i); (window as any).planted = x; }), +SWAP_PLANT);
+  const before = await fixedWork(page), { first, times, again: second } = await measure(RUNS, LIMIT), after = await fixedWork(page);
+  const work = (before + after) / 2, { by, tooSlow, again, slow, tooMany } = judge(times, work, second as Again, browserName === 'chromium' ? NORMAL : null);
+  const looked = again.map(i => `to ${LOOKS[(i + 1) % LOOKS.length]} ${(times[i] / by).toFixed(0)}, then ${second[i].map(t => (t / by).toFixed(0)).join(' ')}`).join('; ') || 'none';
+  const each = LOOKS.map(look => { const own = times.filter((_, i) => LOOKS[(i + 1) % LOOKS.length] === look).sort((a, b) => a - b); return `${look} ${own[3].toFixed(0)}/${own[6].toFixed(0)}${by > 1 ? ` (${(own[3] / by).toFixed(0)}/${(own[6] / by).toFixed(0)})` : ''}`; }).join(', ');
+  const sorted = [...times].sort((a, b) => a - b), said = `swap, tap to frame: median ${sorted[RUNS >> 1].toFixed(0)} ms, worst ${sorted.at(-1)!.toFixed(0)} ms, ${RUNS} runs, ${info.project.name}; the runner: fixed work ${before.toFixed(1)} and ${after.toFixed(1)} ms, normal ${NORMAL}, so ${by.toFixed(2)}x slower, corrected worst ${(sorted.at(-1)! / by).toFixed(0)} ms (in brackets for each look); second looks, corrected: ${looked}; the page's first frames, before the runs: ${first.toFixed(0)} ms; the round in the cold browser: ${cold.map(t => t.toFixed(0)).join(' ')}; to each look, median/worst: ${each}; all, the first is to ram: ${times.map(t => t.toFixed(0)).join(" ")}`;
   console.log(said);
   // the next build puts it in ui/gallery/records.json, and the page shows it from there
-  if (browserName === 'chromium') writeFileSync(new URL('../gallery/out/swap.json', import.meta.url), JSON.stringify({ date: new Date().toISOString().slice(0, 10), cpu: 6, width: 390, runs: RUNS, looks: LOOKS.length, median: Math.round(sorted[RUNS >> 1]), worst: Math.round(sorted.at(-1)!), limit: LIMIT }));
-  expect(times.filter(t => t >= LIMIT), said).toEqual([]);
+  if (browserName === 'chromium' && !SWAP_PLANT && !SWAP_RATE) writeFileSync(new URL('../gallery/out/swap.json', import.meta.url), JSON.stringify({ date: new Date().toISOString().slice(0, 10), cpu: 6, width: 390, runs: RUNS, looks: LOOKS.length, median: Math.round(sorted[RUNS >> 1]), worst: Math.round(sorted.at(-1)!), limit: LIMIT }));
+  expect(tooSlow, `runner too slow to judge: ${by.toFixed(2)}x, the most is ${CAP}x. ${said}`).toBe(false);
+  expect(slow.map(i => LOOKS[(i + 1) % LOOKS.length]), `slow at the second look too. ${said}`).toEqual([]);
+  expect(tooMany, `${again.length} swaps needed a second look, the most is ${MOST}. ${said}`).toBe(false);
+});
+
+test('the judge: a slow runner is corrected up to the cap, a stall is forgiven, a slow look and many stalls are not', () => {
+  const five = (t: number) => [t, t, t, t, t];
+  expect(judge([199, 201], 50, { 1: five(150) }, 50)).toEqual({ by: 1, tooSlow: false, again: [1], slow: [], tooMany: false });
+  expect(judge([199, 201], 50, { 1: [150, 150, 201, 201, 201] }, 50).slow).toEqual([1]);
+  expect(judge([201], 50, {}, 50).slow, 'no second look').toEqual([0]);
+  expect(judge([201], 25, { 0: five(201) }, 50).slow, 'a quick runner has no other limit').toEqual([0]);
+  expect(judge([250], 65, { 0: five(250) }, 50)).toMatchObject({ by: 1.3, tooSlow: false, again: [], slow: [] });
+  expect(judge([320], 65, { 0: five(320) }, 50).slow).toEqual([0]);
+  expect(judge([210, 210, 210], 50, { 0: five(100), 1: five(100), 2: five(100) }, 50)).toMatchObject({ slow: [], tooMany: false });
+  expect(judge([210, 210, 210, 210], 50, { 0: five(100), 1: five(100), 2: five(100), 3: five(100) }, 50)).toMatchObject({ slow: [], tooMany: true });
+  expect(judge([100], 76, {}, 50).tooSlow).toBe(true);
 });
 
 test('the copy that is drawn out of sight goes away, and nobody reaches it', async ({ page }) => {
@@ -236,13 +259,13 @@ test('the switches: one tab stop, arrow keys, then the mode, then the grid', asy
   await expect(page.getByRole('button', { name: 'Start' })).toBeFocused();
 });
 
-test('what an app does not have is marked in its cell', async ({ page }) => {
+test('what is drawn for the gallery is known to us (app.toml), and no word on the page says it', async ({ page }) => {
   expect(drawnNew('esc')).toEqual({ modes: ['light'], parts: ['switch', 'pager', 'field', 'row', 'toast'] });
+  const names = PARTS.map(p => p[0].toUpperCase() + p.slice(1));
   for (const look of LOOKS) for (const mode of MODES) {
     await page.goto(`${FILE}?theme=${look}&mode=${mode}`);
-    const marks = await page.locator('.cap').evaluateAll(all => all.map(e => [e.firstChild!.textContent, e.querySelector('span')!.textContent]));
-    expect(marks.length).toBe(12);
-    for (const [part, mark] of marks) expect(mark, `${look} ${mode} ${part}`).toBe(drawnNew(look).parts.includes(part!.toLowerCase()) ? 'new for the gallery' : drawnNew(look).modes.includes(mode) ? `${mode} is new` : '');
+    // not innerText: WebKit gives none for a caption that is not near the screen
+    expect(await page.locator('.cap').evaluateAll(all => all.map(e => [...e.childNodes].filter(n => n.nodeName !== 'NOSCRIPT').map(n => n.textContent).join('').trim())), `${look} ${mode}`).toEqual(names);
   }
 });
 

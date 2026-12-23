@@ -1,7 +1,6 @@
 name = "eightbit"
-line = "One apartment block in tiles of 8 by 8 dots: six colours, four in each tile, one size of dot, and a light in the window that you choose."
+line = "One narrow house on a street of steps, for a machine with six colours: a window, a door, a person and a letter all fill the same slot, 8 dots by 20."
 
-# An invented look: no app has it, so nothing in it is new beside an app.
 [new]
 modes = []
 parts = []

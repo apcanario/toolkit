@@ -2,10 +2,10 @@
   "part": "disclosure",
   "elements": {"disclosure": "a native details; it is the part. The same `name` on some of them: one is open at a time", "summary": "its first child", "body": "what it shows"},
   "states": {"closed": ":not([open])", "open": "[open]", "hover": "summary:hover", "focus": "summary:focus-visible", "pressed": "summary:active"},
-  "events": {"partchange": "{open}, before the change, when a person opens or closes it. Not for one that the browser closes for its `name`", "toggle": "native, after each change"},
+  "events": {"partchange": "{open}, before the change, when a person opens or closes it. Not for one that the browser closes for its `name`. A listener that folds the body first sets e.detail.until to a promise (`body.animate(…).finished`): `open` goes when the promise ends, also when it fails; a tap before that sends {open: true} and the body stays. Until then a screen reader hears \"expanded\". A front end that folds in CSS alone needs none of this: ::details-content with transition-behavior: allow-discrete", "toggle": "native, after each change"},
   "keys": {"Enter, Space": "open and close (native)"},
-  "sets": [],
+  "sets": ["`open` goes at the end of a fold that the app asked to wait for (e.detail.until); else nothing"],
   "controlled": "the app writes `open`",
   "front_draws": ["a mark that shows open and closed, with no words", "the body", "a focus mark with 3:1 against the ground", "a hit area of 44 by 44 px or more", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
-  "library_never": ["animates the height", "writes `open`"]
+  "library_never": ["animates the height", "writes `open`, but at the end of that fold"]
 }

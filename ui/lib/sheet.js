@@ -1,6 +1,6 @@
 // Sheet: a native modal dialog. The library opens it, names it, keeps the focus inside and gives it back.
 // Escape and a tap on the scrim take one path: requestClose(), so `cancel` comes first and the app can refuse.
-import { all, define, give, idOf, isControlled, named, partOf, send, set } from './core.js';
+import { all, define, give, idOf, isControlled, named, partOf, send, set, within } from './core.js';
 
 const LIGHT = 'closedBy' in (globalThis.HTMLDialogElement?.prototype ?? {});
 const FOCUS = 'a[href], button, input, select, textarea, summary, iframe, audio[controls], video[controls], [contenteditable], [tabindex]';
@@ -16,6 +16,8 @@ const onScrim = e => {
 };
 const ask = sheet => { if (isControlled(sheet)) send(sheet, { open: false }); else if (sheet.requestClose) sheet.requestClose(); else sheet.close(); };
 let down = false;
+// iOS sends a click only to an element that listens for one, or to a control; the document does not count. The one on the root does the work.
+const listens = () => {};
 
 define('sheet', {
   sync(el, root) {
@@ -23,7 +25,10 @@ define('sheet', {
     const head = named(el, 'heading'), known = (el.getAttribute('aria-labelledby') ?? '').split(/\s+/).some(id => id && root.getElementById(id));
     if (head && !known && !el.hasAttribute('aria-label')) set(el, 'aria-labelledby', idOf(head, root));
   },
-  opens(el) { for (const opener of all(el, '[data-opens]')) give(opener, 'aria-haspopup', 'dialog'); },
+  opens(el) {
+    for (const opener of within(el, '[data-opens]')) give(opener, 'aria-haspopup', 'dialog');
+    for (const sheet of within(el, '[data-part="sheet"]')) sheet.addEventListener('click', listens);
+  },
   on: {
     pointerdown(e) { down = !(LIGHT && e.target.closedBy === 'any') && onScrim(e); },
     click(e, root) {

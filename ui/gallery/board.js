@@ -16,7 +16,7 @@ import { mount } from './core.js';
 
 const FACES = 600, LATE = 10_000, PAUSE = 300, SLOW = 1000, READ = 8000; // ms: how long a look waits for its faces, a person for a look, what is under the grid for a pause; when a slow look is said, and how long words stay
 const { lib, frame, fronts } = JSON.parse(document.getElementById('fronts').textContent), hook = globalThis.switchboard ?? {};
-const page = document.documentElement, host = document.getElementById('grid'), grid = host.shadowRoot, bar = document.getElementById('themes');
+const page = document.documentElement, host = document.getElementById('grid'), grid = host.shadowRoot, bar = document.getElementById('themes'), items = bar.getElementsByClassName('switch');
 const names = Object.keys(fronts);
 /** What the address asked for, before the board writes its own. */
 export const asked = new URLSearchParams(location.search);
@@ -75,7 +75,7 @@ export function dress(one, name) {
   for (const old of stamped) old.remove();
 }
 export const sheets = name => [...ALWAYS, fronts[name].sheet];
-export const markOf = (name, part, mode) => { const own = fronts[name].new; return own.parts.includes(part) ? 'new for the gallery' : own.modes.includes(mode) ? `${mode} is new` : ''; };
+export const invented = name => !!fronts[name].invented;
 /** The page does not scroll behind an open sheet of this root. */
 export const lock = root => { for (const sheet of root.querySelectorAll('dialog')) new MutationObserver(() => page.toggleAttribute('data-sheet-open', sheet.open)).observe(sheet, { attributeFilter: ['open'] }); };
 
@@ -103,9 +103,9 @@ function show(theme, mode = now.part ? now.mode : modeOf(theme)) {
   }
   host.dataset.mode = page.dataset.mode = mode;
   Object.assign(now, { theme, mode });
-  for (const { part } of cells) host.querySelector(`[slot="${part}"] span`).textContent = markOf(theme, part, mode);
-  for (const item of bar.children) item.setAttribute('aria-checked', item.value === theme);
-  bar.style.setProperty('--i', names.indexOf(theme));
+  for (const item of items) item.setAttribute('aria-checked', item.value === theme);
+  // the place of the plate, in the group that has the look
+  for (const group of bar.children) { const at = [...group.querySelectorAll('.switch')].findIndex(item => item.value === theme); group.toggleAttribute('data-on', at >= 0); if (at >= 0) group.style.setProperty('--i', at); }
   document.getElementById('mode').setAttribute('aria-pressed', mode === 'dark');
   stay();
   for (const follow of after) follow(other);
@@ -135,14 +135,14 @@ function tell(text) {
 function settle() {
   wanted = null;
   tell('');
-  for (const item of bar.children) item.removeAttribute('aria-busy');
+  for (const item of items) item.removeAttribute('aria-busy');
 }
 /** Show a look, now or when it is here. The last one that a person asked for wins; one that does not come leaves the board as it is. */
 export function want(name, mode) {
   settle();
   if (fronts[name].sheet || name === now.theme) return show(name, mode);
   wanted = name;
-  for (const item of bar.children) if (item.value === name) item.setAttribute('aria-busy', 'true');
+  for (const item of items) if (item.value === name) item.setAttribute('aria-busy', 'true');
   words = setTimeout(() => tell(`Loading ${fronts[name].name}`), SLOW);
   load(name).then(() => { if (wanted === name) { settle(); show(name, mode); } }, error => {
     if (wanted !== name) return;
@@ -174,7 +174,7 @@ bar.addEventListener('partchange', e => { e.preventDefault(); want(e.detail.valu
 bar.addEventListener('click', e => { if (wanted && e.target.closest('.switch')?.value === now.theme) settle(); });
 for (const type of ['pointerover', 'pointerdown', 'focusin']) bar.addEventListener(type, e => near(e.target.closest('.switch')?.value));
 document.getElementById('mode').addEventListener('partchange', e => { e.preventDefault(); picked[now.theme] = e.detail.on ? 'dark' : 'light'; show(now.theme, picked[now.theme]); });
-// the keys 1 to n are the looks, but not while a person types
+// the keys 1 to 9 are the first looks, but not while a person types
 document.addEventListener('keydown', e => {
   const at = e.composedPath()[0], name = names[e.key - 1];
   if (!name || e.ctrlKey || e.metaKey || e.altKey || at.matches?.('input:not([type="range"]), textarea, select, [contenteditable]')) return;

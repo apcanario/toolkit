@@ -7,5 +7,11 @@
   "sets": ["aria-labelledby", "aria-haspopup on the opener", "closedby"],
   "controlled": "the app opens and closes the dialog; the library sends partchange {open} for the opener, the close button, the scrim and Escape, and keeps the focus inside",
   "front_draws": ["the open sheet and its ::backdrop", "the close control", "a focus mark with 3:1 against the ground", "a body that scrolls at 390 by 600 px"],
+  "browser": {
+    "focus": "showModal() moves the focus: to the element with `autofocus`, or the first that can take it, or the dialog itself. A tap in the sheet that hits no control gives the focus to the dialog: a front end that wants no ring round it says so",
+    "scroll": "showModal() puts a sheet that scrolls back at its top. An app that wants the old place reads scrollTop in its own listener on the opener, which runs before the library, and writes it back in a later listener of the same tap. close() stops a scroll that is still moving",
+    "back": "the back button and the back gesture of Android close a native dialog, in Chromium with closedby=\"any\" (what the library gives) and \"closerequest\". An app that writes closedby=\"none\" keeps back for itself: then Escape is the app's to hear too, and a tap on the scrim still closes, by the library. Chrome 126 to 133 does not know closedby, and back closes there",
+    "scrim": "iOS gives a click only to an element that listens for one: the library puts an empty listener on the dialog. iOS can then flash a tap on an empty place of the sheet: -webkit-tap-highlight-color: transparent on the dialog, by the front end"
+  },
   "library_never": ["sets the position or the size", "adds a scrim element", "animates", "locks the scroll in JS (the rule is in lib.css)"]
 }
