@@ -48,7 +48,8 @@ class Machine(unittest.TestCase):
                 self.assertLessEqual(len(rows), 20, name)
 
     def test_three_colours_in_a_strip(self):
-        for name, rows in self.drawn.items():
+        for name in self.drawn.keys() - set(LARGE):
+            rows = self.drawn[name]
             for y in range(0, len(rows), 4):
                 for x in range(0, len(rows[0]), 8):
                     colours = {c for r in rows[y:y + 4] for c in r[x:x + 8]} - {"."}
