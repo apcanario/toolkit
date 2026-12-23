@@ -6,99 +6,180 @@
         {
           "set": "light",
           "at": [],
-          "selector": ":root[data-look=\"6\"]"
+          "selector": ":root"
         },
         {
-          "set": "root-data-look-6-tog-data-toggle",
+          "set": "sec",
           "at": [],
-          "selector": ":root[data-look=\"6\"] .tog[data-toggle]"
+          "selector": ".sec"
         },
         {
-          "set": "root-data-look-6-drop",
+          "set": "tile",
           "at": [],
-          "selector": ":root[data-look=\"6\"] .drop"
+          "selector": ".tile"
         },
         {
-          "set": "root-data-look-6-drop-on-pending",
+          "set": "chip",
           "at": [],
-          "selector": ":root[data-look=\"6\"] .drop.on.pending"
+          "selector": ".chip"
         },
         {
-          "set": "root-data-look-6-tog-morph-root-data-look-6-tog-harm",
+          "set": "chordtab",
           "at": [],
-          "selector": ":root[data-look=\"6\"] .tog.morph, :root[data-look=\"6\"] .tog.harm"
+          "selector": ".chordtab"
         },
         {
-          "set": "root-data-look-6-xy",
+          "set": "xy",
           "at": [],
-          "selector": ":root[data-look=\"6\"] .xy"
+          "selector": ".xy"
         },
         {
-          "set": "root-data-look-6-morphthings-tog",
+          "set": "tabs",
           "at": [],
-          "selector": ":root[data-look=\"6\"] .morphthings .tog"
+          "selector": ".tabs"
         },
         {
-          "set": "root-data-look-6-tog-morph",
+          "set": "drumseq-cell",
           "at": [],
-          "selector": ":root[data-look=\"6\"] .tog.morph"
+          "selector": ".drumseq .cell"
         },
         {
-          "set": "root-data-look-6-shell-tablet-inst-data-whole",
+          "set": "vibe",
           "at": [],
-          "selector": ":root[data-look=\"6\"] .shell.tablet .inst [data-whole]"
+          "selector": ".vibe"
         },
         {
-          "set": "root-data-look-6-tablet-portrait-pads-dock",
+          "set": "drop",
           "at": [],
-          "selector": ":root[data-look=\"6\"] .tablet.portrait .pads.dock"
+          "selector": ".drop"
         },
         {
-          "set": "root-data-look-6-drumwhole-xy",
+          "set": "drop-on-pending",
           "at": [],
-          "selector": ":root[data-look=\"6\"] .drumwhole .xy"
+          "selector": ".drop.on.pending"
+        },
+        {
+          "set": "tablet-landscape",
+          "at": [],
+          "selector": ".tablet.landscape"
+        },
+        {
+          "set": "tablet-portrait",
+          "at": [],
+          "selector": ".tablet.portrait"
+        },
+        {
+          "set": "max-height-999-98px-tablet-portrait",
+          "at": [
+            "@media (max-height: 999.98px)"
+          ],
+          "selector": ".tablet.portrait"
+        },
+        {
+          "set": "hstop",
+          "at": [],
+          "selector": ".hstop"
+        },
+        {
+          "set": "hchips-chip",
+          "at": [],
+          "selector": ".hchips .chip"
+        },
+        {
+          "set": "hchips-chip-latch",
+          "at": [],
+          "selector": ".hchips .chip.latch"
+        },
+        {
+          "set": "min-width-1280px-tablet-landscape-pads",
+          "at": [
+            "@media (min-width: 1280px)"
+          ],
+          "selector": ".tablet.landscape .pads > *"
+        },
+        {
+          "set": "tog-data-toggle",
+          "at": [],
+          "selector": ".tog[data-toggle]"
+        },
+        {
+          "set": "tog-harm",
+          "at": [],
+          "selector": ".tog.harm"
+        },
+        {
+          "set": "morphthings-tog",
+          "at": [],
+          "selector": ".morphthings .tog"
+        },
+        {
+          "set": "tog-morph",
+          "at": [],
+          "selector": ".tog.morph"
+        },
+        {
+          "set": "shell-tablet-inst-data-whole",
+          "at": [],
+          "selector": ".shell.tablet .inst [data-whole]"
+        },
+        {
+          "set": "tablet-portrait-pads-dock",
+          "at": [],
+          "selector": ".tablet.portrait .pads.dock"
+        },
+        {
+          "set": "drumwhole-xy",
+          "at": [],
+          "selector": ".drumwhole .xy"
         },
         {
           "set": "orientation-landscape-and-max-width-1199-98px-orientation-portrait-and-max-height-1199-98px",
           "at": [
             "@media (orientation: landscape) and (max-width: 1199.98px), (orientation: portrait) and (max-height: 1199.98px)"
           ],
-          "selector": ":root[data-look=\"6\"] .shell.tablet"
+          "selector": ".shell.tablet"
         },
         {
           "set": "orientation-landscape-and-min-width-1280px",
           "at": [
             "@media (orientation: landscape) and (min-width: 1280px)"
           ],
-          "selector": ":root[data-look=\"6\"] .shell.tablet.landscape .pads, :root[data-look=\"6\"] .shell.tablet.landscape .hpad"
+          "selector": ".shell.tablet.landscape .pads, .shell.tablet.landscape .hpad"
         },
         {
           "set": "orientation-landscape-and-min-width-1280px-2",
           "at": [
             "@media (orientation: landscape) and (min-width: 1280px)"
           ],
-          "selector": ":root[data-look=\"6\"] .shell.tablet.landscape .pads"
+          "selector": ".shell.tablet.landscape .pads"
         },
         {
           "set": "orientation-landscape-and-min-width-1280px-3",
           "at": [
             "@media (orientation: landscape) and (min-width: 1280px)"
           ],
-          "selector": ":root[data-look=\"6\"] .shell.tablet.landscape .pads .deck"
+          "selector": ".shell.tablet.landscape .pads .deck"
         },
         {
           "set": "orientation-portrait-and-min-height-1200px",
           "at": [
             "@media (orientation: portrait) and (min-height: 1200px)"
           ],
-          "selector": ":root[data-look=\"6\"] .shell.tablet.portrait .pads.dock"
+          "selector": ".shell.tablet.portrait .pads.dock"
         },
         {
           "set": "orientation-landscape-and-min-width-1200px",
           "at": [
             "@media (orientation: landscape) and (min-width: 1200px)"
           ],
-          "selector": ":root[data-look=\"6\"] .sheet.vpick"
+          "selector": ".sheet.vpick"
+        },
+        {
+          "set": "max-width-383-98px",
+          "at": [
+            "@media (max-width: 383.98px)"
+          ],
+          "selector": ":root"
         }
       ],
       "pairs": [
@@ -435,121 +516,353 @@
             }
           }
         },
-        "r6": {
+        "r": {
           "$type": "dimension",
           "$value": {
             "value": 8,
             "unit": "px"
           },
-          "$description": "The one radius (spec 8.13, Shapes) and the spacing it names."
+          "$description": "The one radius (spec 8.12, Shapes)."
         },
-        "side6": {
+        "pad": {
           "$type": "dimension",
           "$value": {
             "value": 14,
             "unit": "px"
           }
         },
-        "gap6": {
+        "gap": {
           "$type": "dimension",
           "$value": {
             "value": 6,
             "unit": "px"
           }
         },
-        "group6": {
+        "group": {
           "$type": "dimension",
           "$value": {
             "value": 12,
             "unit": "px"
           }
         },
-        "bg": {
-          "$value": "{semantic.body}",
+        "key-gap": {
+          "$type": "dimension",
+          "$value": {
+            "value": 6,
+            "unit": "px"
+          }
+        },
+        "area-gap": {
+          "$type": "dimension",
+          "$value": {
+            "value": 12,
+            "unit": "px"
+          }
+        },
+        "hit": {
+          "$type": "dimension",
+          "$value": {
+            "value": 48,
+            "unit": "px"
+          },
+          "$description": "smallest touch target"
+        },
+        "rowhead": {
+          "$type": "dimension",
+          "$value": {
+            "value": 76,
+            "unit": "px"
+          },
+          "$description": "the Play grid's row labels, and the strip's indent under them"
+        },
+        "p16": {
+          "$type": "number",
+          "$value": -1,
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "-1"
+            }
+          },
+          "$description": "Motion (src/ui/motion.ts): playhead in steps, fraction of the bar, fraction of the beat."
+        },
+        "p": {
+          "$type": "number",
+          "$value": 0,
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "0"
+            }
+          }
+        },
+        "beat": {
+          "$type": "number",
+          "$value": 0,
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "0"
+            }
+          }
+        },
+        "shade": {
           "$type": "color",
-          "$description": "The look-3 names that style.css reads, pointed at look 6's, so a part that look6.css does not restyle still lands on look 6."
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.6,
+            "hex": "#000000"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "rgba(0, 0, 0, 0.6)"
+            }
+          }
         },
-        "card": {
-          "$value": "{semantic.key}",
-          "$type": "color"
+        "weight-regular": {
+          "$type": "fontWeight",
+          "$value": 400
         },
-        "line": {
-          "$value": "{semantic.track}",
-          "$type": "color"
+        "weight-medium": {
+          "$type": "fontWeight",
+          "$value": 500
         },
-        "grid": {
-          "$value": "{semantic.wline}",
-          "$type": "color"
+        "weight-semibold": {
+          "$type": "fontWeight",
+          "$value": 600
         },
-        "text": {
-          "$value": "{semantic.ink}",
-          "$type": "color"
+        "weight-bold": {
+          "$type": "fontWeight",
+          "$value": 700
         },
-        "dim": {
-          "$value": "{semantic.mut}",
-          "$type": "color"
+        "weight-heavy": {
+          "$type": "fontWeight",
+          "$value": 800
         },
-        "mute": {
-          "$value": "{semantic.led}",
-          "$type": "color"
+        "space-1": {
+          "$type": "dimension",
+          "$value": {
+            "value": 1,
+            "unit": "px"
+          }
         },
-        "r": {
-          "$value": "{semantic.r6}",
-          "$type": "dimension"
+        "space-2": {
+          "$type": "dimension",
+          "$value": {
+            "value": 2,
+            "unit": "px"
+          }
         },
-        "gap": {
-          "$value": "{semantic.gap6}",
-          "$type": "dimension"
+        "space-3": {
+          "$type": "dimension",
+          "$value": {
+            "value": 3,
+            "unit": "px"
+          }
         },
-        "group": {
-          "$value": "{semantic.group6}",
-          "$type": "dimension"
+        "space-4": {
+          "$type": "dimension",
+          "$value": {
+            "value": 4,
+            "unit": "px"
+          }
         },
-        "pad": {
-          "$value": "{semantic.side6}",
-          "$type": "dimension"
+        "space-5": {
+          "$type": "dimension",
+          "$value": {
+            "value": 5,
+            "unit": "px"
+          }
+        },
+        "space-6": {
+          "$type": "dimension",
+          "$value": {
+            "value": 6,
+            "unit": "px"
+          }
+        },
+        "space-8": {
+          "$type": "dimension",
+          "$value": {
+            "value": 8,
+            "unit": "px"
+          }
+        },
+        "space-10": {
+          "$type": "dimension",
+          "$value": {
+            "value": 10,
+            "unit": "px"
+          }
+        },
+        "space-12": {
+          "$type": "dimension",
+          "$value": {
+            "value": 12,
+            "unit": "px"
+          }
+        },
+        "space-14": {
+          "$type": "dimension",
+          "$value": {
+            "value": 14,
+            "unit": "px"
+          }
+        },
+        "type-11": {
+          "$type": "dimension",
+          "$value": {
+            "value": 11,
+            "unit": "px"
+          }
+        },
+        "type-11-5": {
+          "$type": "dimension",
+          "$value": {
+            "value": 11.5,
+            "unit": "px"
+          }
+        },
+        "type-12": {
+          "$type": "dimension",
+          "$value": {
+            "value": 12,
+            "unit": "px"
+          }
+        },
+        "type-12-5": {
+          "$type": "dimension",
+          "$value": {
+            "value": 12.5,
+            "unit": "px"
+          }
+        },
+        "type-13": {
+          "$type": "dimension",
+          "$value": {
+            "value": 13,
+            "unit": "px"
+          }
+        },
+        "type-14": {
+          "$type": "dimension",
+          "$value": {
+            "value": 14,
+            "unit": "px"
+          }
+        },
+        "type-15": {
+          "$type": "dimension",
+          "$value": {
+            "value": 15,
+            "unit": "px"
+          }
+        },
+        "type-16": {
+          "$type": "dimension",
+          "$value": {
+            "value": 16,
+            "unit": "px"
+          }
+        },
+        "type-17": {
+          "$type": "dimension",
+          "$value": {
+            "value": 17,
+            "unit": "px"
+          }
+        },
+        "type-19": {
+          "$type": "dimension",
+          "$value": {
+            "value": 19,
+            "unit": "px"
+          }
+        },
+        "type-20": {
+          "$type": "dimension",
+          "$value": {
+            "value": 20,
+            "unit": "px"
+          }
+        },
+        "type-22": {
+          "$type": "dimension",
+          "$value": {
+            "value": 22,
+            "unit": "px"
+          }
+        },
+        "type-24": {
+          "$type": "dimension",
+          "$value": {
+            "value": 24,
+            "unit": "px"
+          }
+        },
+        "stroke-hair": {
+          "$type": "dimension",
+          "$value": {
+            "value": 1,
+            "unit": "px"
+          }
+        },
+        "stroke-line": {
+          "$type": "dimension",
+          "$value": {
+            "value": 2,
+            "unit": "px"
+          }
+        },
+        "stroke-edge": {
+          "$type": "dimension",
+          "$value": {
+            "value": 4,
+            "unit": "px"
+          }
         }
       }
     },
-    "root-data-look-6-tog-data-toggle": {
-      "semantic": {
-        "c": {
-          "$type": "string",
-          "$value": "var(--teal) !important",
-          "$description": "An instrument's On switch: teal for On (8.13, States), not the instrument's colour. A solid fill: the wipe is slice c's. Slice c (motion): the teal rides on --c, so the On fill arrives with style.css's quick wipe, in teal (case 9)."
-        }
-      }
-    },
-    "root-data-look-6-drop": {
-      "semantic": {
-        "c": {
-          "$value": "{primitive.orange}",
-          "$type": "color"
-        },
-        "hc": {
-          "$value": "{primitive.orange}",
-          "$type": "color"
-        }
-      }
-    },
-    "root-data-look-6-drop-on-pending": {
-      "semantic": {
-        "hc": {
-          "$value": "{semantic.ink}",
-          "$type": "color"
-        }
-      }
-    },
-    "root-data-look-6-tog-morph-root-data-look-6-tog-harm": {
+    "sec": {
       "semantic": {
         "c": {
           "$value": "{primitive.teal}",
-          "$type": "color",
-          "$description": "Morph and Harmony: keys; on, filled teal (On), ink"
+          "$type": "color"
         }
       }
     },
-    "root-data-look-6-xy": {
+    "tile": {
+      "semantic": {
+        "f": {
+          "$type": "number",
+          "$value": 0,
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "0"
+            }
+          }
+        }
+      }
+    },
+    "chip": {
+      "semantic": {
+        "c": {
+          "$type": "string",
+          "$value": "var(--chip, var(--purple))"
+        }
+      }
+    },
+    "chordtab": {
+      "semantic": {
+        "chip": {
+          "$value": "{primitive.yellow}",
+          "$type": "color"
+        }
+      }
+    },
+    "xy": {
       "semantic": {
         "hd": {
           "$type": "dimension",
@@ -564,25 +877,182 @@
         }
       }
     },
-    "root-data-look-6-morphthings-tog": {
+    "tabs": {
+      "semantic": {
+        "ti": {
+          "$type": "number",
+          "$value": 0,
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "0"
+            }
+          }
+        }
+      }
+    },
+    "drumseq-cell": {
+      "semantic": {
+        "c": {
+          "$value": "{primitive.coral}",
+          "$type": "color"
+        }
+      }
+    },
+    "vibe": {
+      "semantic": {
+        "c": {
+          "$value": "{primitive.coral}",
+          "$type": "color"
+        }
+      }
+    },
+    "drop": {
+      "semantic": {
+        "c": {
+          "$value": "{primitive.orange}",
+          "$type": "color"
+        },
+        "hc": {
+          "$value": "{primitive.orange}",
+          "$type": "color"
+        },
+        "p": {
+          "$type": "number",
+          "$value": 0,
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "0"
+            }
+          }
+        }
+      }
+    },
+    "drop-on-pending": {
+      "semantic": {
+        "hc": {
+          "$value": "{semantic.ink}",
+          "$type": "color"
+        }
+      }
+    },
+    "tablet-landscape": {
+      "semantic": {
+        "rowhead": {
+          "$type": "string",
+          "$value": "clamp(124px, 12vw, 160px)"
+        },
+        "punch": {
+          "$value": "{semantic.perform}",
+          "$type": "dimension"
+        },
+        "perform": {
+          "$type": "dimension",
+          "$value": {
+            "value": 68,
+            "unit": "px"
+          }
+        }
+      }
+    },
+    "tablet-portrait": {
+      "semantic": {
+        "rowhead": {
+          "$type": "string",
+          "$value": "clamp(124px, 17vw, 160px)"
+        },
+        "punch": {
+          "$type": "dimension",
+          "$value": {
+            "value": 56,
+            "unit": "px"
+          }
+        },
+        "dockrow": {
+          "$type": "string",
+          "$value": "clamp(48px, 4.7vh, 64px)"
+        }
+      }
+    },
+    "max-height-999-98px-tablet-portrait": {
+      "semantic": {
+        "punch": {
+          "$type": "dimension",
+          "$value": {
+            "value": 48,
+            "unit": "px"
+          }
+        }
+      }
+    },
+    "hstop": {
+      "semantic": {
+        "c": {
+          "$value": "{primitive.teal}",
+          "$type": "color"
+        }
+      }
+    },
+    "hchips-chip": {
+      "semantic": {
+        "c": {
+          "$value": "{primitive.teal}",
+          "$type": "color"
+        }
+      }
+    },
+    "hchips-chip-latch": {
+      "semantic": {
+        "c": {
+          "$value": "{primitive.yellow}",
+          "$type": "color"
+        }
+      }
+    },
+    "min-width-1280px-tablet-landscape-pads": {
+      "semantic": {
+        "deskcol": {
+          "$type": "string",
+          "$value": "var(--deskcolp)"
+        }
+      }
+    },
+    "tog-data-toggle": {
       "semantic": {
         "c": {
           "$type": "string",
           "$value": "var(--teal) !important",
-          "$description": "Mix, Morph page: the five switches are On switches, so teal for On (8.13, States), as Morph on Play; not Layer 1's purple."
+          "$description": "An instrument's On switch: teal for On (8.12, States), not the instrument's colour. The teal rides on --c, so the On fill arrives with the quick wipe, in teal."
         }
       }
     },
-    "root-data-look-6-tog-morph": {
+    "tog-harm": {
+      "semantic": {
+        "c": {
+          "$value": "{primitive.teal}",
+          "$type": "color",
+          "$description": "Harmony: a key; on, filled teal (On), ink"
+        }
+      }
+    },
+    "morphthings-tog": {
       "semantic": {
         "c": {
           "$type": "string",
           "$value": "var(--teal) !important",
-          "$description": "Morph on is teal (8.13: teal for On; L1's Morph and Harmony rule). Morph's markup sets --c to purple inline, so the look-6 value needs !important, as the On switch's (.tog[data-toggle]) does."
+          "$description": "Mix, Morph page: the five switches are On switches, so teal for On (8.12, States), as Morph on Play; not Layer 1's purple."
         }
       }
     },
-    "root-data-look-6-shell-tablet-inst-data-whole": {
+    "tog-morph": {
+      "semantic": {
+        "c": {
+          "$type": "string",
+          "$value": "var(--teal) !important",
+          "$description": "Morph on is teal (8.12: teal for On; L1's Morph and Harmony rule). Morph's markup sets --c to purple inline, so this value needs !important, as the On switch's (.tog[data-toggle]) does."
+        }
+      }
+    },
+    "shell-tablet-inst-data-whole": {
       "semantic": {
         "gap": {
           "$type": "dimension",
@@ -590,7 +1060,7 @@
             "value": 2,
             "unit": "px"
           },
-          "$description": "A whole panel on a tablet (spec 9.2, 9.3; T2's PAGELESS sizes) keeps look 3's spacing inside it, keys 2 px apart and groups 10 px, and so does the dock's pad grid and its group gaps: at 8.13's 6 and 12 px the Layer panels at 1280 x 800 and Bass, Synth and Mix on the dock at 800 x 1280 no longer fit and fall to pages, which would change what the panel does (a reskin changes no behaviour). Case W1 in docs/reviews/L3.md, carried for Pedro at H14."
+          "$description": "A whole panel on a tablet (spec 9.2, 9.3; T2's PAGELESS sizes) keeps the old look's spacing inside it, keys 2 px apart and groups 10 px, and so does the dock's pad grid and its group gaps: at 8.12's 6 and 12 px the Layer panels at 1280 x 800 and Bass, Synth and Mix on the dock at 800 x 1280 no longer fit and fall to pages, which would change what the panel does (a reskin changes no behaviour). Case W1 in docs/reviews/L3.md, accepted at H14."
         },
         "group": {
           "$type": "dimension",
@@ -601,7 +1071,7 @@
         }
       }
     },
-    "root-data-look-6-tablet-portrait-pads-dock": {
+    "tablet-portrait-pads-dock": {
       "semantic": {
         "group": {
           "$type": "dimension",
@@ -612,7 +1082,7 @@
         }
       }
     },
-    "root-data-look-6-drumwhole-xy": {
+    "drumwhole-xy": {
       "semantic": {
         "hd": {
           "$type": "dimension",
@@ -620,7 +1090,7 @@
             "value": 30,
             "unit": "px"
           },
-          "$description": "L3 slice b (P1, E2): the desk's two Drums XY pads are 74 px wide. 8.13's 38 px dot was over half the kick quadrant's short side (bundle 10 S1: at most half), so here it keeps look 3's 30 px; and the readout starts 30 px down, clear of the top name on its backing (12 to 29 px), as look 3 keeps it clear (case X1 in docs/reviews/L3.md)."
+          "$description": "L3 slice b (P1, E2): the desk's two Drums XY pads are 74 px wide. 8.12's 38 px dot was over half the kick quadrant's short side (bundle 10 S1: at most half), so here it keeps the old look's 30 px; and the readout starts 30 px down, clear of the top name on its backing (12 to 29 px), as the old look keeps it clear (case X1 in docs/reviews/L3.md)."
         }
       }
     },
@@ -632,7 +1102,7 @@
             "value": 2,
             "unit": "px"
           },
-          "$description": "The smaller tablets (the desk under 1200 px wide, the dock under 1200 px tall: 1024 x 768, 880 x 620, 768 x 1024, 600 x 960) keep look 3's spacing and side margin throughout: at 8.13's 6, 12 and 14 px their panels and pads no longer fit and controls are cut off or scroll (case W2 in docs/reviews/L3.md, carried for Pedro at H14)."
+          "$description": "The smaller tablets (the desk under 1200 px wide, the dock under 1200 px tall: 1024 x 768, 880 x 620, 768 x 1024, 600 x 960) keep the old look's spacing and side margin throughout: at 8.12's 6, 12 and 14 px their panels and pads no longer fit and controls are cut off or scroll (case W2 in docs/reviews/L3.md, accepted at H14)."
         },
         "group": {
           "$type": "dimension",
@@ -658,7 +1128,7 @@
             "value": 2,
             "unit": "px"
           },
-          "$description": "L3 slice b (spec 10.6, Perform on the Y700): from 1280 px wide the desk is the performing surface, sized in millimetres and by the thumbs' reach (PERFORM_MM). Look 6 keeps 8.13's 12 px between groups there, and 6 px between the punch pads and between the deck's keys (L3 fixer, review S2 and E1). Two places keep look 3's 2 px between keys, each for a limit measured at 1280 x 800 (case W3 in docs/reviews/L3.md, for Pedro at H14): the grid and the strip (at 6 px section pad 4's centre is 449 px from the left corner, the reach 439 px; the strip stays under the grid's columns, spec 9.2), the pads' half's side margin 12 px (at 14 px section pad 4 is 441 px from the corner), and the harmony pad (at 6 px wide lane 4's centre is 442 px from the right corner, the reach 439 px)."
+          "$description": "L3 slice b (spec 10.6, Perform on the Y700): from 1280 px wide the desk is the performing surface, sized in millimetres and by the thumbs' reach (PERFORM_MM). The desk keeps 8.12's 12 px between groups there, and 6 px between the punch pads and between the deck's keys (L3 fixer, review S2 and E1). Two places keep the old look's 2 px between keys, each for a limit measured at 1280 x 800 (case W3 in docs/reviews/L3.md, accepted at H14): the grid and the strip (at 6 px section pad 4's centre is 449 px from the left corner, the reach 439 px; the strip stays under the grid's columns, spec 9.2), the pads' half's side margin 12 px (at 14 px section pad 4 is 441 px from the corner), and the harmony pad (at 6 px wide lane 4's centre is 442 px from the right corner, the reach 439 px)."
         }
       }
     },
@@ -689,7 +1159,7 @@
         "dockrow": {
           "$type": "string",
           "$value": "calc(clamp(48px, 4.7vh, 64px) - 8.4px)",
-          "$description": "L3 fixer (review E1): the dock's groups 12 px apart on the body (8.13): the lanes or grid and DROP's row, the strip and the transport, the transport and the rail. The 22 px they take more come from the dock's five rows (4.4 px each, 60.2 to 55.8 px at 800 x 1280), not from the panel above, so the whole Mix panel's fader tracks keep their 57.3 px (W3's E1)."
+          "$description": "L3 fixer (review E1): the dock's groups 12 px apart on the body (8.12): the lanes or grid and DROP's row, the strip and the transport, the transport and the rail. The 22 px they take more come from the dock's five rows (4.4 px each, 60.2 to 55.8 px at 800 x 1280), not from the panel above, so the whole Mix panel's fader tracks keep their 57.3 px (W3's E1)."
         },
         "group": {
           "$type": "dimension",
@@ -708,7 +1178,7 @@
             "value": 2,
             "unit": "px"
           },
-          "$description": "The vibe picker on the desk from 1200 px wide (800 px tall): at 8.13's 6, 12 and 14 px its 25 tiles need 815 px and the sheet scrolls (F1's Done-when: no scroll). It keeps look 3's 2, 10 and 12 px there, as the smaller tablets do (W2; found by shots.py --look 6, L3 slice b)."
+          "$description": "The vibe picker on the desk from 1200 px wide (800 px tall): at 8.12's 6, 12 and 14 px its 25 tiles need 815 px and the sheet scrolls (F1's Done-when: no scroll). It keeps the old look's 2, 10 and 12 px there, as the smaller tablets do (W2; found by shots.py, L3 slice b)."
         },
         "group": {
           "$type": "dimension",
@@ -721,6 +1191,46 @@
           "$type": "dimension",
           "$value": {
             "value": 12,
+            "unit": "px"
+          }
+        }
+      }
+    },
+    "max-width-383-98px": {
+      "semantic": {
+        "gap": {
+          "$type": "dimension",
+          "$value": {
+            "value": 2,
+            "unit": "px"
+          },
+          "$description": "A phone under the floor (Pedro, D6: the Samsung S25+ class, 412 px wide, and up) keeps the old look's spacing, as the smaller tablets do: at 6, 12 and 14 px its row of seven page chips is 46.6 px a chip and pages are taller than their body (L4)."
+        },
+        "group": {
+          "$type": "dimension",
+          "$value": {
+            "value": 10,
+            "unit": "px"
+          }
+        },
+        "pad": {
+          "$type": "dimension",
+          "$value": {
+            "value": 12,
+            "unit": "px"
+          }
+        },
+        "key-gap": {
+          "$type": "dimension",
+          "$value": {
+            "value": 2,
+            "unit": "px"
+          }
+        },
+        "area-gap": {
+          "$type": "dimension",
+          "$value": {
+            "value": 10,
             "unit": "px"
           }
         }

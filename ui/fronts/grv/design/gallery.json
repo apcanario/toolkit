@@ -1,9 +1,9 @@
 {
   "source": {
     "repo": "https://github.com/apcanario/groovebox",
-    "file": "design/look6/tokens.json",
-    "commit": "841da8019e36c2fb51bdc80781804a361cdf8879",
-    "sha256": "cae2e71024a6d6aa4fc31995029b208b536816f54eb8c1684114ede980b2df68"
+    "file": "design/tokens.json",
+    "commit": "bdc72577d4ca5f45a3359a8b612ac138f05d1f62",
+    "sha256": "2daf4db961207ac5bcd0d7810842ef82b4b18c3b88f88be9b4d6ce5f9b648180"
   },
   "mode": "light",
   "pairs": [
@@ -59,7 +59,7 @@
   "add": {
     "sans": [
       "\"grv/DM Sans\", sans-serif",
-      "src/tokens.css: the one face of the app"
+      "src/style.css: the one face of the app"
     ],
     "on": [
       "#2b2a27",
@@ -76,14 +76,6 @@
     "cap": [
       "#eeebe4",
       "The cap of a dial and of a fader. In the app it is --key; a cap stays light in the dark mode, so that the hand finds it"
-    ],
-    "shade": [
-      "rgba(0, 0, 0, 0.6)",
-      "src/tokens.css: the ground behind a sheet"
-    ],
-    "hit": [
-      "48px",
-      "src/tokens.css: the smallest place to tap"
     ],
     "wipe": [
       "0.14s",
