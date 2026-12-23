@@ -127,7 +127,7 @@ button, summary { font: inherit; letter-spacing: inherit; text-transform: inheri
 .runner { position: absolute; left: calc(50% - 9px); top: 2px; width: 18px; height: calc(var(--r) / 2); transform-origin: 50% 100%; transition: rotate var(--swing); --go: 0deg; rotate: var(--go); --lean: 24.5deg; }
 .runner::before { content: ""; position: absolute; inset: 0 0 auto; height: 16px; background: var(--needle); clip-path: polygon(0 0, 100% 0, 50% 100%); }
 .rim:has(.stop:nth-of-type(1)[aria-selected="true"]) .runner { --go: calc(-1 * var(--lean)); } .rim:has(.stop:nth-of-type(3)[aria-selected="true"]) .runner { --go: var(--lean); }
-.stop { position: relative; height: 44px; font-size: clamp(13.5px, 8.8cqw, 17px); letter-spacing: 0; isolation: isolate; border-radius: 22px; } .stop:nth-of-type(odd) { top: 5px; } .stop:nth-of-type(1) { rotate: -12deg; } .stop:nth-of-type(3) { rotate: 12deg; }
+.stop { position: relative; height: 44px; font-size: clamp(12.5px, 8.1cqw, 17px); letter-spacing: 0; isolation: isolate; border-radius: 22px; } .stop:nth-of-type(odd) { top: 5px; } .stop:nth-of-type(1) { rotate: -12deg; } .stop:nth-of-type(3) { rotate: 12deg; }
 .stop::before { content: ""; position: absolute; inset: 4px 1px; z-index: -1; border-radius: 20px; transition: background-color var(--turn); }
 .stop[aria-selected="true"] { color: var(--enamel); } .stop[aria-selected="true"]::before { background: var(--ink); }
 .stop:active:not(:disabled) { color: var(--on-lamp); } .stop:active:not(:disabled)::before { background: var(--lamp); }

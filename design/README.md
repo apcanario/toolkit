@@ -73,7 +73,7 @@ A direction that fails is not shown: the overview and the live page say so, and 
 | colours | a colour in `components.css` or in an attribute of the markup that is not a token (inside an SVG `<mask>` it is an amount of light, and passes); a `var()` that nothing defines; a `<style>` in the markup |
 | front check | all rules of `ui/front-check.md`: a part with no markup, a state that is not drawn, contrast, focus, 44 px, both modes, motion, words that are cut, a name of the old component kit |
 | alike | more than 80 % of the styles of a part are those of another direction, or of a look in `ui/fronts/`; or 7 of the 12 parts have the same elements as in another direction, whatever the colours, the sizes and the face. Two directions that are one are both out |
-| words | a word in a button, tab, choice, switch, summary or field is nearer than 6 px to an edge of that control, at rest, chosen, open and on, and in the open sheet and note. Measured at each px from 320 to 430 and at each 15 px up to 1440 (the other states and the sheet at fewer widths). The edge is the box of the control, painted or not |
+| words | a word in a button, tab, choice, switch, summary or field is nearer than 6 px to an edge of that control, at rest, chosen, open and on, and in the open sheet and note. Measured at each px from 320 to 430 and at each 15 px up to 1440 (the other states and the sheet at fewer widths). Leave 7 px: the Chromium of another machine draws a word up to half a px wider. The edge is the box of the control, painted or not |
 
 A contrast fault on words whose colours are right: something is drawn behind them. Give the words a plate, or move the drawing.
 

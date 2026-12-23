@@ -74,7 +74,7 @@ button, input { font: inherit; color: inherit; border: 0; background: none; bord
 .play [aria-pressed="true"] .tri { display: none; } .play [aria-pressed="true"] .bars { display: block; }
 
 /* ---- Choice: how many leaves of the stack have turned ---- */
-.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); } .three .flap { padding-inline: 4px; font-size: min(var(--text-control), 10.2cqw); letter-spacing: 0; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); } .three .flap { padding-inline: 4px; font-size: min(var(--text-control), 9.8cqw); letter-spacing: 0; }
 .high { flex: 1; min-height: 0; } .high .flap { flex-direction: column-reverse; justify-content: flex-start; padding: 7px 6px 9px; } .high .flap::after { display: none; }
 .high .flap::before { background: linear-gradient(var(--under), var(--under)) 0 100% / 100% var(--lift) no-repeat, linear-gradient(var(--enamel), var(--enamel)) 0 0 / 100% var(--turn) no-repeat, linear-gradient(var(--hi), var(--end)); -webkit-mask: none; mask: none; }
 .high .flap[aria-busy="true"]::before { background: var(--back); }
@@ -174,7 +174,7 @@ button, input { font: inherit; color: inherit; border: 0; background: none; bord
 @container (min-width: 340px) { .plate { font-size: 22px; padding: 7px 12px 9px; } }
 
 /* ---- Toast: one narrow line at the foot of the board ---- */
-.save .fill { --rows: 2; } .save .last { flex: none; height: 26px; } .save .flap { flex: none; height: 58%; } .save .main { font-size: min(48cqw, 58cqh); }
+.save .fill { --rows: 2; } .save .last { flex: none; height: 26px; } .save .flap { flex: none; height: 58%; } .save .main { font-size: min(46.5cqw, 58cqh); }
 [data-el="toast"]:has(:popover-open) ~ .case .last::before { --cell: linear-gradient(var(--enamel) calc(50% - 1px), var(--enamel-low) 0); }
 .note { position: fixed; inset: auto 0 calc(var(--foot, 0px) + 14px); width: min(520px, 100% - 20px); margin: 0 auto; padding: var(--gap); gap: var(--gap); align-items: stretch; border: var(--frame) solid var(--case); border-radius: var(--radius-case); background: var(--well); box-shadow: 0 0 0 1px var(--edge), 0 12px 30px color-mix(in srgb, var(--shade) 40%, transparent); transform-origin: 50% 100%; transform: perspective(500px) rotateX(90deg); transition: transform var(--time-fold) steps(8), display var(--time-fold) allow-discrete, overlay var(--time-fold) allow-discrete; }
 .note:popover-open { display: flex; transform: none; } @starting-style { .note:popover-open { transform: perspective(500px) rotateX(90deg); } }
