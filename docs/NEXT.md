@@ -17,6 +17,12 @@ Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/li
 - `docs/plans/i2/forms.py` writes the markup of academy, wado, rlx and eightbit and the carving of fantasy: change them there.
 - Not seen: a real phone, a screen reader, a pen; the sound was counted, not heard.
 
+## Open from I3 (touch pad, harmony pad)
+- Pedro plays `docs/plans/i3/pads.html` on a phone and says which looks come next; then batch 2 of `docs/plans/2026-12-23-components.md` (dial, number to drag, fader and meter).
+- `wear()`, the one frame loop, is in `handpan.js` and in `touch-pad.js`: one file for both when no other session has the handpan open.
+- rdr and groovebox still have their own pads. groovebox `src/ui/components.tsx:285` is a group with no range in it: no key moves its XY pad today.
+- Not seen: a real phone, a screen reader, a pen.
+
 ## Open from I1 (the first instrument)
 - Not seen: a real phone, a screen reader, a pen.
 

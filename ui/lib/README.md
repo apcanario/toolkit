@@ -32,6 +32,8 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 - `now` of `frame()` can be a little earlier than the time of the note: no age under 0. A canvas has no size while its tile is out of the page: draw nothing. A canvas that reads no colours yet gives back `false`, and is asked again.
 - A drawing that costs much is worked out one time for each size, and a frame only adds up (the land of portfolio).
 
+**The pads** (`instruments/touch-pad.js`): one part, two uses. A touch pad is two native ranges, a surface and as many `finger` elements as it takes fingers; with `lane` elements it is a harmony pad (`instruments/harmony-pad.html`), and each look draws that in a file of its own. The app says what a release does (`data-release="stay"`, `"home"`, `"none"`), listens to `partchange` (`phase`, `finger`, `x`, `y`, `lane`, `crossed`), and may write other lanes at each chord: a finger that is held keeps its height and is told its new lane. `place(part, x, y)` shows a value of the app itself. The layout is of the library (`instruments/touch-pad.css`) and the same in each look: a look has no box of its own for the surface, a lane or a name. The whole contract: `instruments/touch-pad.json`; to play: `docs/plans/i3/pads.html`.
+
 **Use a part.** `import './slider.js'; import { mount } from './core.js'; mount(document);` and write the markup with `data-part` and `data-el`: `parts/<part>.html` is the bare markup, `parts/<part>.json` the contract. `mount()` gives back `stop()`; a second mount of one root throws.
 
 **Listen.** `el.addEventListener('partchange', e => …)` comes before the change; `preventDefault()` keeps the state as it is. The `detail` of each part is in its contract.
