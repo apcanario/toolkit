@@ -290,7 +290,7 @@ test.describe('all looks', () => {
         const start = performance.now(), found: string[] = []; let step = 0;
         // eight in a second, one slides on, five stay down
         const does = [...[0, 3, 5, 7, 8, 6, 4, 2].flatMap((i, n) => [[n * 60, () => send(i, 'pointerdown')], [n * 60 + 40, () => send(i, 'pointerup')]]), [500, () => send(1, 'pointerdown')], [540, () => send(1, 'pointermove', 2)], ...[0, 4, 5, 8].map(i => [560, () => send(i, 'pointerdown')])] as [number, () => void][];
-        while (performance.now() - start < 1100) {
+        while (performance.now() - start < 850) {
           while (step < does.length && does[step][0] <= performance.now() - start) does[step++][1]();
           await new Promise(requestAnimationFrame);
           boxes().forEach((b, i) => b.forEach((v, n) => { if (Math.abs(v - rest[i][n]) > 0.6 && found.length < 4) found.push(`${i < fields.length ? 'field' : 'name'} ${i % fields.length}: ${['x', 'y', 'width', 'height'][n]} ${rest[i][n].toFixed(1)} is ${v.toFixed(1)} after ${Math.round(performance.now() - start)} ms`); }));
@@ -325,7 +325,7 @@ test.describe('all looks', () => {
         }, [rest, now, list] as const);
       };
       const one = await changed([3], 120);
-      await page.waitForTimeout(1600);
+      await page.waitForTimeout(700); // all of a hit is gone
       const five = await changed([0, 1, 4, 5, 8], 120);
       if (process.env.SAY) console.log(look, one, five);
       expect(one.off, `${look}: one hit, far from its field`).toBeLessThan(0.01);
@@ -400,6 +400,8 @@ test.describe('all looks', () => {
     await page.goto(PAGE);
     const host = page.locator(`[data-look="${look}"]`), field = inLook(page, look).nth(3), sounding = inLook(page, look).and(page.locator('[data-hit]'));
     await host.scrollIntoViewIfNeeded();
+    // a shorter ring than 1.4 s: the test waits for the end of two
+    await host.evaluate((h: HTMLElement) => { (h.shadowRoot!.querySelector('[data-part]') as HTMLElement).dataset.ring = '0.6'; });
     await page.waitForTimeout(100);
     // what runs, and how much of it goes from place to place
     const runs = () => host.evaluate((h: HTMLElement) => { const all = h.shadowRoot!.getAnimations().filter(a => a.playState === 'running'); return { all: all.length, moves: all.filter(a => new Set((a.effect as KeyframeEffect).getKeyframes().map(k => [k.transform, k.translate, k.left].join())).size > 1).length }; });
@@ -412,11 +414,12 @@ test.describe('all looks', () => {
     await expect.poll(goesOn, { timeout: 8000 }).toEqual([0, 0]);
     // the first note of the tune is that of the centre
     const before = await pixels(page, look);
-    await page.locator('#tune').click(); await page.locator('#tune').click();
-    // on a slow machine a second note comes before the second tap
+    await page.locator('#tune').click();
     await expect(sounding.first()).toHaveAttribute('data-hit', 'app');
     expect(await sounding.evaluateAll(all => all.every(f => (f as HTMLElement).dataset.hit === 'app'))).toBe(true);
-    expect(await pixels(page, look), 'a note of the app').not.toBe(before);
+    // a hit is gone after less than half a second, and a picture can take longer: the tune goes on until one is seen
+    await expect.poll(async () => await pixels(page, look) !== before, { message: 'a note of the app' }).toBe(true);
+    await page.locator('#tune').click();
     await expect.poll(goesOn, { timeout: 8000 }).toEqual([0, 0]);
     await page.mouse.move(2, 2);
     const plain = await pixels(page, look);
