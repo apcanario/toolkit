@@ -114,8 +114,9 @@ function show(theme, mode = now.part ? now.mode : modeOf(theme)) {
   const mine = ++turn;
   requestAnimationFrame(() => setTimeout(() => {
     if (turn !== mine) return;
-    if (grid.adoptedStyleSheets.includes(CUT)) grid.adoptedStyleSheets = sheets(theme);
+    // the colour is read first: after a change of the sheets the same read makes the browser work out all styles at once, 10 to 40 ms on a slow phone
     document.querySelector('meta[name="theme-color"]').content = getComputedStyle(page).getPropertyValue('--ground');
+    if (grid.adoptedStyleSheets.includes(CUT)) grid.adoptedStyleSheets = sheets(theme);
   }));
   // what is under the grid costs as much as half a swap, so it waits until no other swap comes
   clearTimeout(rest);

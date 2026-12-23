@@ -61,7 +61,7 @@ button, summary { font: inherit; color: inherit; border: 0; background: none; cu
 .bars { width: 15px; height: 17px; border-inline: 5px solid currentColor; }
 .knob:not([aria-pressed="true"]) .bars, .knob[aria-pressed="true"] .tri { visibility: hidden; }
 .knob:disabled { opacity: .4; }
-@container (max-width: 229px) { .pair .plate { font-size: 13px; } .pair .ic { width: 17px; height: 17px; } }
+@container (max-width: 229px) { .pair .plate { gap: 3px; font-size: 12px; } .pair .ic { width: 17px; height: 17px; } }
 @container (min-width: 230px) { .knob { bottom: 12px; translate: none; width: 56px; height: 56px; } }
 
 /* ---- Choice. One of many: the moods, each a poster of its own: soft, bold, wild. Many: a row of options, an icon over each word ---- */
@@ -276,6 +276,7 @@ button, summary { font: inherit; color: inherit; border: 0; background: none; cu
   .entry { grid-template: var(--target) minmax(0, 1fr) 18px / minmax(0, 1fr) minmax(0, 1.15fr); }
   .entry .stage { grid-area: 1 / 2 / 4 / 3; } .entry .lvl { grid-area: 1 / 1; justify-content: start; padding: 0 16px; font-size: 14px; } .entry .field { grid-area: 2 / 1; height: 100%; font-size: min(48cqh, 128px); letter-spacing: -.04em; } .entry .hint { grid-column: 1; font-size: 14px; }
 }
+@container (max-width: 150px) { .pair { gap: 4px; } .pair .plate { font-size: 11px; } }
 @media (max-width: 379px) { .main { letter-spacing: .1em; } .tab { letter-spacing: .06em; } .layer { gap: 5px; padding-right: 4px; font-size: 13px; } .print { width: 32px; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }

@@ -4,7 +4,16 @@
 - After it: `learning` can set `paths.npm = ["kit/"]` and use `smoke.full_only` for its part `build`; a repo with private data sets `paths.data`; the vault's profile format gets both keys.
 - Left: `drift.py` does not compare the tag; a push to `main` that a workflow hides in a script is not seen by `--rules`.
 
-Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. rdr and rstr are drawn the same way (step S6). portfolio and wado too (steps S7 and S8b), academy and rlx (step S8). The page is built (step S9). Next rows of the plan: grv, S10 (the portfolio takes S9).
+Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. rdr and rstr are drawn the same way (step S6). portfolio and wado too (steps S7 and S8b), academy and rlx (step S8), grv (step S7b): all nine. The page is built (step S9). Next row of the plan: S10 (the portfolio takes S9).
+
+## Open from S7b (grv)
+- Pictures: `docs/plans/s7b/`: each part beside the app, the board in both modes, all nine looks. Pedro looks at them and at `docs/plans/s1-switchboard.html`.
+- **After the merge of groovebox branch `restructure/L4`** look 6 is that repo's `design/tokens.json`: change `source.file` in `ui/fronts/grv/design/gallery.json` from `design/look6/tokens.json` to `design/tokens.json`, then `python3 ui/gallery/front_tokens.py --app grv <clone of groovebox> --take`. The reasons of `sans`, `shade` and `hit` there name `src/tokens.css`: that file changes too.
+- `ui/tests/board-text.spec.ts` measures the room for the words in all looks, with no exception. rlx "Repeat" has 6.7 px to the edge of its button at 360 px, but the white line inside it takes 3 of them.
+- The swap: the heavy looks are rlx, rdr and esc; grv is in the middle. On the slowest CI runners a single swap came near 200 ms before the repair in `board.js`.
+- `docs/plans/s7b/grv.py <clone of groovebox>` writes the markup. Change a drawing there, not in the markup.
+- The case of grv in the portfolio has the id `groovebox`, not `grv`.
+- The field of grv has a scale with no needle: a look does not see the value of a field, and a needle on 24 would be wrong after one key.
 
 ## Open from S8 (academy, rlx)
 - Pictures: `docs/plans/s8/`, each part beside the app. Pedro looks at them and at `docs/plans/s1-switchboard.html`, now with all eight looks.

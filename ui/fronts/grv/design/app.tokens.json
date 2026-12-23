@@ -1,0 +1,730 @@
+{
+  "$extensions": {
+    "com.apcanario.toolkit": {
+      "format": "2025.10 subset",
+      "targets": [
+        {
+          "set": "light",
+          "at": [],
+          "selector": ":root[data-look=\"6\"]"
+        },
+        {
+          "set": "root-data-look-6-tog-data-toggle",
+          "at": [],
+          "selector": ":root[data-look=\"6\"] .tog[data-toggle]"
+        },
+        {
+          "set": "root-data-look-6-drop",
+          "at": [],
+          "selector": ":root[data-look=\"6\"] .drop"
+        },
+        {
+          "set": "root-data-look-6-drop-on-pending",
+          "at": [],
+          "selector": ":root[data-look=\"6\"] .drop.on.pending"
+        },
+        {
+          "set": "root-data-look-6-tog-morph-root-data-look-6-tog-harm",
+          "at": [],
+          "selector": ":root[data-look=\"6\"] .tog.morph, :root[data-look=\"6\"] .tog.harm"
+        },
+        {
+          "set": "root-data-look-6-xy",
+          "at": [],
+          "selector": ":root[data-look=\"6\"] .xy"
+        },
+        {
+          "set": "root-data-look-6-morphthings-tog",
+          "at": [],
+          "selector": ":root[data-look=\"6\"] .morphthings .tog"
+        },
+        {
+          "set": "root-data-look-6-tog-morph",
+          "at": [],
+          "selector": ":root[data-look=\"6\"] .tog.morph"
+        },
+        {
+          "set": "root-data-look-6-shell-tablet-inst-data-whole",
+          "at": [],
+          "selector": ":root[data-look=\"6\"] .shell.tablet .inst [data-whole]"
+        },
+        {
+          "set": "root-data-look-6-tablet-portrait-pads-dock",
+          "at": [],
+          "selector": ":root[data-look=\"6\"] .tablet.portrait .pads.dock"
+        },
+        {
+          "set": "root-data-look-6-drumwhole-xy",
+          "at": [],
+          "selector": ":root[data-look=\"6\"] .drumwhole .xy"
+        },
+        {
+          "set": "orientation-landscape-and-max-width-1199-98px-orientation-portrait-and-max-height-1199-98px",
+          "at": [
+            "@media (orientation: landscape) and (max-width: 1199.98px), (orientation: portrait) and (max-height: 1199.98px)"
+          ],
+          "selector": ":root[data-look=\"6\"] .shell.tablet"
+        },
+        {
+          "set": "orientation-landscape-and-min-width-1280px",
+          "at": [
+            "@media (orientation: landscape) and (min-width: 1280px)"
+          ],
+          "selector": ":root[data-look=\"6\"] .shell.tablet.landscape .pads, :root[data-look=\"6\"] .shell.tablet.landscape .hpad"
+        },
+        {
+          "set": "orientation-landscape-and-min-width-1280px-2",
+          "at": [
+            "@media (orientation: landscape) and (min-width: 1280px)"
+          ],
+          "selector": ":root[data-look=\"6\"] .shell.tablet.landscape .pads"
+        },
+        {
+          "set": "orientation-landscape-and-min-width-1280px-3",
+          "at": [
+            "@media (orientation: landscape) and (min-width: 1280px)"
+          ],
+          "selector": ":root[data-look=\"6\"] .shell.tablet.landscape .pads .deck"
+        },
+        {
+          "set": "orientation-portrait-and-min-height-1200px",
+          "at": [
+            "@media (orientation: portrait) and (min-height: 1200px)"
+          ],
+          "selector": ":root[data-look=\"6\"] .shell.tablet.portrait .pads.dock"
+        },
+        {
+          "set": "orientation-landscape-and-min-width-1200px",
+          "at": [
+            "@media (orientation: landscape) and (min-width: 1200px)"
+          ],
+          "selector": ":root[data-look=\"6\"] .sheet.vpick"
+        }
+      ],
+      "pairs": [
+        {
+          "fg": "ink",
+          "bg": "body"
+        },
+        {
+          "fg": "ink",
+          "bg": "key"
+        },
+        {
+          "fg": "ink",
+          "bg": "track"
+        },
+        {
+          "fg": "ink",
+          "bg": "teal"
+        },
+        {
+          "fg": "ink",
+          "bg": "yellow"
+        },
+        {
+          "fg": "ink",
+          "bg": "orange"
+        },
+        {
+          "fg": "mut",
+          "bg": "body"
+        },
+        {
+          "fg": "mut",
+          "bg": "track"
+        },
+        {
+          "fg": "wtx",
+          "bg": "win"
+        }
+      ]
+    }
+  },
+  "sets": {
+    "light": {
+      "primitive": {
+        "coral": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8863,
+              0.4784,
+              0.3686
+            ],
+            "hex": "#e27a5e"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#e27a5e"
+            }
+          }
+        },
+        "teal": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4,
+              0.6784,
+              0.5922
+            ],
+            "hex": "#66ad97"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#66ad97"
+            }
+          }
+        },
+        "blue": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4784,
+              0.6353,
+              0.8
+            ],
+            "hex": "#7aa2cc"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#7aa2cc"
+            }
+          }
+        },
+        "purple": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6431,
+              0.5608,
+              0.8157
+            ],
+            "hex": "#a48fd0"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#a48fd0"
+            }
+          }
+        },
+        "yellow": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8863,
+              0.6902,
+              0.2902
+            ],
+            "hex": "#e2b04a"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#e2b04a"
+            }
+          }
+        },
+        "orange": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.902,
+              0.4902,
+              0.2706
+            ],
+            "hex": "#e67d45"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#e67d45"
+            }
+          }
+        },
+        "red": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7882,
+              0.3137,
+              0.2471
+            ],
+            "hex": "#c9503f"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#c9503f"
+            }
+          }
+        }
+      },
+      "semantic": {
+        "body": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8157,
+              0.8039,
+              0.7725
+            ],
+            "hex": "#d0cdc5"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#d0cdc5"
+            }
+          }
+        },
+        "key": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9333,
+              0.9216,
+              0.8941
+            ],
+            "hex": "#eeebe4"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#eeebe4"
+            }
+          }
+        },
+        "win": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2353,
+              0.2314,
+              0.2157
+            ],
+            "hex": "#3c3b37"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#3c3b37"
+            }
+          }
+        },
+        "track": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7608,
+              0.749,
+              0.7176
+            ],
+            "hex": "#c2bfb7"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#c2bfb7"
+            }
+          }
+        },
+        "ink": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1686,
+              0.1647,
+              0.1529
+            ],
+            "hex": "#2b2a27"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#2b2a27"
+            }
+          }
+        },
+        "mut": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3216,
+              0.3098,
+              0.2863
+            ],
+            "hex": "#524f49"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#524f49"
+            }
+          }
+        },
+        "wtx": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.902,
+              0.8902,
+              0.8549
+            ],
+            "hex": "#e6e3da"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#e6e3da"
+            }
+          }
+        },
+        "wmut": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.702,
+              0.6902,
+              0.651
+            ],
+            "hex": "#b3b0a6"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#b3b0a6"
+            }
+          }
+        },
+        "wline": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2902,
+              0.2863,
+              0.2667
+            ],
+            "hex": "#4a4944"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#4a4944"
+            }
+          }
+        },
+        "led": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.702,
+              0.6902,
+              0.6588
+            ],
+            "hex": "#b3b0a8"
+          },
+          "$extensions": {
+            "com.apcanario.toolkit": {
+              "css": "#b3b0a8"
+            }
+          }
+        },
+        "r6": {
+          "$type": "dimension",
+          "$value": {
+            "value": 8,
+            "unit": "px"
+          },
+          "$description": "The one radius (spec 8.13, Shapes) and the spacing it names."
+        },
+        "side6": {
+          "$type": "dimension",
+          "$value": {
+            "value": 14,
+            "unit": "px"
+          }
+        },
+        "gap6": {
+          "$type": "dimension",
+          "$value": {
+            "value": 6,
+            "unit": "px"
+          }
+        },
+        "group6": {
+          "$type": "dimension",
+          "$value": {
+            "value": 12,
+            "unit": "px"
+          }
+        },
+        "bg": {
+          "$value": "{semantic.body}",
+          "$type": "color",
+          "$description": "The look-3 names that style.css reads, pointed at look 6's, so a part that look6.css does not restyle still lands on look 6."
+        },
+        "card": {
+          "$value": "{semantic.key}",
+          "$type": "color"
+        },
+        "line": {
+          "$value": "{semantic.track}",
+          "$type": "color"
+        },
+        "grid": {
+          "$value": "{semantic.wline}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{semantic.ink}",
+          "$type": "color"
+        },
+        "dim": {
+          "$value": "{semantic.mut}",
+          "$type": "color"
+        },
+        "mute": {
+          "$value": "{semantic.led}",
+          "$type": "color"
+        },
+        "r": {
+          "$value": "{semantic.r6}",
+          "$type": "dimension"
+        },
+        "gap": {
+          "$value": "{semantic.gap6}",
+          "$type": "dimension"
+        },
+        "group": {
+          "$value": "{semantic.group6}",
+          "$type": "dimension"
+        },
+        "pad": {
+          "$value": "{semantic.side6}",
+          "$type": "dimension"
+        }
+      }
+    },
+    "root-data-look-6-tog-data-toggle": {
+      "semantic": {
+        "c": {
+          "$type": "string",
+          "$value": "var(--teal) !important",
+          "$description": "An instrument's On switch: teal for On (8.13, States), not the instrument's colour. A solid fill: the wipe is slice c's. Slice c (motion): the teal rides on --c, so the On fill arrives with style.css's quick wipe, in teal (case 9)."
+        }
+      }
+    },
+    "root-data-look-6-drop": {
+      "semantic": {
+        "c": {
+          "$value": "{primitive.orange}",
+          "$type": "color"
+        },
+        "hc": {
+          "$value": "{primitive.orange}",
+          "$type": "color"
+        }
+      }
+    },
+    "root-data-look-6-drop-on-pending": {
+      "semantic": {
+        "hc": {
+          "$value": "{semantic.ink}",
+          "$type": "color"
+        }
+      }
+    },
+    "root-data-look-6-tog-morph-root-data-look-6-tog-harm": {
+      "semantic": {
+        "c": {
+          "$value": "{primitive.teal}",
+          "$type": "color",
+          "$description": "Morph and Harmony: keys; on, filled teal (On), ink"
+        }
+      }
+    },
+    "root-data-look-6-xy": {
+      "semantic": {
+        "hd": {
+          "$type": "dimension",
+          "$value": {
+            "value": 38,
+            "unit": "px"
+          }
+        },
+        "dotc": {
+          "$type": "string",
+          "$value": "color-mix(in srgb, var(--wline) 72%, var(--wmut) 28%)"
+        }
+      }
+    },
+    "root-data-look-6-morphthings-tog": {
+      "semantic": {
+        "c": {
+          "$type": "string",
+          "$value": "var(--teal) !important",
+          "$description": "Mix, Morph page: the five switches are On switches, so teal for On (8.13, States), as Morph on Play; not Layer 1's purple."
+        }
+      }
+    },
+    "root-data-look-6-tog-morph": {
+      "semantic": {
+        "c": {
+          "$type": "string",
+          "$value": "var(--teal) !important",
+          "$description": "Morph on is teal (8.13: teal for On; L1's Morph and Harmony rule). Morph's markup sets --c to purple inline, so the look-6 value needs !important, as the On switch's (.tog[data-toggle]) does."
+        }
+      }
+    },
+    "root-data-look-6-shell-tablet-inst-data-whole": {
+      "semantic": {
+        "gap": {
+          "$type": "dimension",
+          "$value": {
+            "value": 2,
+            "unit": "px"
+          },
+          "$description": "A whole panel on a tablet (spec 9.2, 9.3; T2's PAGELESS sizes) keeps look 3's spacing inside it, keys 2 px apart and groups 10 px, and so does the dock's pad grid and its group gaps: at 8.13's 6 and 12 px the Layer panels at 1280 x 800 and Bass, Synth and Mix on the dock at 800 x 1280 no longer fit and fall to pages, which would change what the panel does (a reskin changes no behaviour). Case W1 in docs/reviews/L3.md, carried for Pedro at H14."
+        },
+        "group": {
+          "$type": "dimension",
+          "$value": {
+            "value": 10,
+            "unit": "px"
+          }
+        }
+      }
+    },
+    "root-data-look-6-tablet-portrait-pads-dock": {
+      "semantic": {
+        "group": {
+          "$type": "dimension",
+          "$value": {
+            "value": 10,
+            "unit": "px"
+          }
+        }
+      }
+    },
+    "root-data-look-6-drumwhole-xy": {
+      "semantic": {
+        "hd": {
+          "$type": "dimension",
+          "$value": {
+            "value": 30,
+            "unit": "px"
+          },
+          "$description": "L3 slice b (P1, E2): the desk's two Drums XY pads are 74 px wide. 8.13's 38 px dot was over half the kick quadrant's short side (bundle 10 S1: at most half), so here it keeps look 3's 30 px; and the readout starts 30 px down, clear of the top name on its backing (12 to 29 px), as look 3 keeps it clear (case X1 in docs/reviews/L3.md)."
+        }
+      }
+    },
+    "orientation-landscape-and-max-width-1199-98px-orientation-portrait-and-max-height-1199-98px": {
+      "semantic": {
+        "gap": {
+          "$type": "dimension",
+          "$value": {
+            "value": 2,
+            "unit": "px"
+          },
+          "$description": "The smaller tablets (the desk under 1200 px wide, the dock under 1200 px tall: 1024 x 768, 880 x 620, 768 x 1024, 600 x 960) keep look 3's spacing and side margin throughout: at 8.13's 6, 12 and 14 px their panels and pads no longer fit and controls are cut off or scroll (case W2 in docs/reviews/L3.md, carried for Pedro at H14)."
+        },
+        "group": {
+          "$type": "dimension",
+          "$value": {
+            "value": 10,
+            "unit": "px"
+          }
+        },
+        "pad": {
+          "$type": "dimension",
+          "$value": {
+            "value": 12,
+            "unit": "px"
+          }
+        }
+      }
+    },
+    "orientation-landscape-and-min-width-1280px": {
+      "semantic": {
+        "gap": {
+          "$type": "dimension",
+          "$value": {
+            "value": 2,
+            "unit": "px"
+          },
+          "$description": "L3 slice b (spec 10.6, Perform on the Y700): from 1280 px wide the desk is the performing surface, sized in millimetres and by the thumbs' reach (PERFORM_MM). Look 6 keeps 8.13's 12 px between groups there, and 6 px between the punch pads and between the deck's keys (L3 fixer, review S2 and E1). Two places keep look 3's 2 px between keys, each for a limit measured at 1280 x 800 (case W3 in docs/reviews/L3.md, for Pedro at H14): the grid and the strip (at 6 px section pad 4's centre is 449 px from the left corner, the reach 439 px; the strip stays under the grid's columns, spec 9.2), the pads' half's side margin 12 px (at 14 px section pad 4 is 441 px from the corner), and the harmony pad (at 6 px wide lane 4's centre is 442 px from the right corner, the reach 439 px)."
+        }
+      }
+    },
+    "orientation-landscape-and-min-width-1280px-2": {
+      "semantic": {
+        "pad": {
+          "$type": "dimension",
+          "$value": {
+            "value": 12,
+            "unit": "px"
+          }
+        }
+      }
+    },
+    "orientation-landscape-and-min-width-1280px-3": {
+      "semantic": {
+        "gap": {
+          "$type": "dimension",
+          "$value": {
+            "value": 6,
+            "unit": "px"
+          }
+        }
+      }
+    },
+    "orientation-portrait-and-min-height-1200px": {
+      "semantic": {
+        "dockrow": {
+          "$type": "string",
+          "$value": "calc(clamp(48px, 4.7vh, 64px) - 8.4px)",
+          "$description": "L3 fixer (review E1): the dock's groups 12 px apart on the body (8.13): the lanes or grid and DROP's row, the strip and the transport, the transport and the rail. The 22 px they take more come from the dock's five rows (4.4 px each, 60.2 to 55.8 px at 800 x 1280), not from the panel above, so the whole Mix panel's fader tracks keep their 57.3 px (W3's E1)."
+        },
+        "group": {
+          "$type": "dimension",
+          "$value": {
+            "value": 12,
+            "unit": "px"
+          }
+        }
+      }
+    },
+    "orientation-landscape-and-min-width-1200px": {
+      "semantic": {
+        "gap": {
+          "$type": "dimension",
+          "$value": {
+            "value": 2,
+            "unit": "px"
+          },
+          "$description": "The vibe picker on the desk from 1200 px wide (800 px tall): at 8.13's 6, 12 and 14 px its 25 tiles need 815 px and the sheet scrolls (F1's Done-when: no scroll). It keeps look 3's 2, 10 and 12 px there, as the smaller tablets do (W2; found by shots.py --look 6, L3 slice b)."
+        },
+        "group": {
+          "$type": "dimension",
+          "$value": {
+            "value": 10,
+            "unit": "px"
+          }
+        },
+        "pad": {
+          "$type": "dimension",
+          "$value": {
+            "value": 12,
+            "unit": "px"
+          }
+        }
+      }
+    }
+  }
+}
