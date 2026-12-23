@@ -1,5 +1,8 @@
 # Next
 
+**Stacks and engines (2026-12-23, step T1, a plan):** `docs/plans/2026-12-23-stacks.md`, page `docs/plans/t1/stacks.html`. Pedro answers its five questions (part 8). Then: one toolkit session for `engines/` and `take.py` for a second folder; then esc, in one run (pictures, loose type check, engines, library parts); then rdr.
+- Not verified: no stack was installed or run; no phone. The error counts of the type check are of TypeScript 6.0.2.
+
 **The check `gate` on several machines (`v0.28.0`, 2026-12-23, step S17):** `docs/plans/2026-12-23-split-gate.md`. The conductor makes the release, then groovebox and rstr with `docs/plans/s17/*.patch`, reads `gate-seconds`, then the other 12.
 - After the first run of each: put the printed `[split.seconds]` in its `gate.toml`. groovebox `pages` in two steps is the next gain.
 - Not seen: a private repo; the real groovebox and rstr on the split gate.
