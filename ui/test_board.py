@@ -54,14 +54,14 @@ class Board(unittest.TestCase):
 
     def test_a_concept_has_no_app_and_says_so(self):
         for name, look in self.board.looks.items():
-            self.assertEqual(board_build.NO_APP in board_build.under(self.board, look), look.invented, name)
+            self.assertEqual(board_build.PUSHED in board_build.under(self.board, look), look.invented, name)
             if look.invented:
                 self.assertEqual(set(look.app) & {"live", "source", "case"}, set(), name)
                 self.assertEqual(look.app["new"], {"modes": [], "parts": []}, name)
 
     def test_a_pinned_copy_with_no_concepts_has_one_group(self):
         few = board_build.Board(self.board.ui, {n: k for n, k in self.board.looks.items() if not k.invented}, self.board.bare, "", "")
-        self.assertNotIn(board_build.INVENTED, board_build.switches(few))
+        self.assertNotIn(board_build.PLAYGROUND, board_build.switches(few))
         self.assertIn("--m:0;", board_build.dots(few))
 
     def test_the_files_of_a_site(self):
