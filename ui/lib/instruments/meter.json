@@ -1,0 +1,13 @@
+{
+  "part": "meter",
+  "source": "https://github.com/apcanario/groovebox at 617f681: src/ui/components.tsx:360 and :578, src/ui/motion.ts. The held peak that falls is of the library",
+  "elements": { "meter": "any element with an aria-label; it is the part. data-still: less motion", "level": "the whole column: one sees what is under the level", "peak": "a line at the highest level of the last second" },
+  "layout": "meter.css: both are cut or moved, never sized. The size of the part is of the app, or of dial.css beside a fader",
+  "states": { "rest": "--level: 0, --peak: 0", "level": "--level, 0 to 1", "peak": "--peak, 0 to 1: it stays for 1 s, then it falls nine tenths of the whole in a second" },
+  "calls": { "level(part, value, words)": "what sounds now, 0 to 1, as often as the app likes. It is drawn in the next frame; of more numbers in one frame the highest counts. words: what a screen reader finds, as \"-6 dB\"" },
+  "events": {},
+  "sets": ["role=\"meter\" with its limits", "--level and --peak", "aria-valuenow and aria-valuetext, one time in a second at the most, and at rest. It is no live region: nobody is told"],
+  "controlled": "data-controlled: the app draws it",
+  "front_draws": ["the ground of the column, the level and the peak, with nothing that needs a new size"],
+  "library_never": ["listens to a sound", "costs a layout", "runs a frame when all is quiet"]
+}

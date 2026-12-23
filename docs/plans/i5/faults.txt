@@ -1,0 +1,73 @@
+ 1 found  up is less
+     by: a drag: up is more, 220 px for all of it as in groovebox, in the task of the input; a touch alone changes nothing; a way too far is a way back; the end is said one time
+ 2 found  all of it is 200 px
+     by: a drag: up is more, 220 px for all of it as in groovebox, in the task of the input; a touch alone changes nothing; a way too far is a way back; the end is said one time
+ 3 found  a touch alone moves the value
+     by: a drag: up is more, 220 px for all of it as in groovebox, in the task of the input; a touch alone changes nothing; a way too far is a way back; the end is said one time
+ 4 found  the value jumps when the drag gets fine
+     by: a drag: up is more, 220 px for all of it as in groovebox, in the task of the input; a touch alone changes nothing; a way too far is a way back; the end is said one time
+ 5 found  far to the side is not fine
+     by: a fine drag: far to the side, or with Shift, the way counts a fifth, and the value does not jump on the way there or back
+ 6 found  the event leaves in a later task
+     by: a drag: up is more, 220 px for all of it as in groovebox, in the task of the input; a touch alone changes nothing; a way too far is a way back; the end is said one time
+ 7 found  two taps give the lowest value
+     by: two taps give the standard value; two slow ones, two that are far from each other, and one do not
+ 8 found  two slow taps are a double tap
+     by: two taps give the standard value; two slow ones, two that are far from each other, and one do not
+ 9 found  a finger that is up still turns
+     by: a drag: up is more, 220 px for all of it as in groovebox, in the task of the input; a touch alone changes nothing; a way too far is a way back; the end is said one time
+10 found  a second finger takes the dial over
+     by: two fingers on two controls, each has its own; a second finger on one is not heard
+11 found  a finger on another dial is not heard
+     by: two fingers on two controls, each has its own; a second finger on one is not heard
+12 found  the thumb runs away from the finger
+     by: a fader: the thumb stays under the finger from one end to the other, and the way is the track
+13 found  a typed number goes over the limit
+     by: a number: a tap types it, Enter takes it, the limits and the steps hold, Escape and no number put it back, and leaving it takes it
+14 found  Escape keeps what is typed
+     by: a number: a tap types it, Enter takes it, the limits and the steps hold, Escape and no number put it back, and leaving it takes it
+15 found  no number is taken for zero
+     by: a number: a tap types it, Enter takes it, the limits and the steps hold, Escape and no number put it back, and leaving it takes it
+16 found  a drag on the number opens the keyboard
+     by: a number: it is dragged 400 px for all of it, as the tempo of groovebox, and a drag does not open it; a drag takes what is typed
+17 found  the wheel turns a dial that nobody touched
+     by: the wheel turns the one that has the focus, a fiftieth or a step; over another one the page scrolls
+18 found  Delete does nothing
+     by: keys: steps, tenths, the ends, the standard value; the mark of the focus is there for a key and not for a tap
+19 found  the words do not reach the range
+     by: names: a slider, a number with its unit, a meter; their words; the change of a screen reader
+20 found  the unit is not in the name
+     by: names: a slider, a number with its unit, a meter; their words; the change of a screen reader
+21 found  the app cannot refuse
+     by: off, refused, and drawn by the app
+22 found  the end of a drag is not said
+     by: a drag: up is more, 220 px for all of it as in groovebox, in the task of the input; a touch alone changes nothing; a way too far is a way back; the end is said one time
+23 found  a tap leaves the mark of the focus
+     by: keys: steps, tenths, the ends, the standard value; the mark of the focus is there for a key and not for a tap
+24 found  a drag scrolls the page
+     by: two fingers on two controls, each has its own; a second finger on one is not heard
+25 found  a finger covers the value and nobody says it
+     by: a finger that covers the value gets its words in another place, on a dial and on a number; they go when it goes
+26 found  the words go when the finger is past the value
+     by: a finger that covers the value gets its words in another place, on a dial and on a number; they go when it goes
+27 found  the peak is not held
+     by: the meter: the highest number of a frame is drawn, the peak stays a second and falls, and at rest there are no frames
+28 found  the frames go on at rest
+     by: the meter: the highest number of a frame is drawn, the peak stays a second and falls, and at rest there are no frames
+29 found  a high number between two frames is lost
+     by: the meter: the highest number of a frame is drawn, the peak stays a second and falls, and at rest there are no frames
+30 found  a screen reader is told of each change
+     by: the meter: a screen reader finds the level when it looks; it is written one time in a second, and it is no live region
+31 found  less motion changes nothing in the meter
+     by: the meter with less motion: five pictures in a second, and the peak does not glide
+32 found  the level of a meter has a height
+     by: the meters take 60 numbers in a second in each look, and none of them costs a layout
+33 found  one look has a smaller dial
+     by: one layout in all looks to 2 %, each target is 48 px or more, the value is over it, and the page asks for nothing, at 360 px
+34 found  a dial grows under the finger
+     by: the same drag gives the same values in each look, nothing but the pointers moves or changes its size, and the page stays where it is
+35 found  a look has no mark of the focus
+     by: light: in each look the show of a finger is seen and quiet, the value is seen, the focus and "off" have a mark, and with less motion nothing goes by itself
+36 found  the show is loud
+     by: light: in each look the show of a finger is seen and quiet, the value is seen, the focus and "off" have a mark, and with less motion nothing goes by itself
+36 of 36 found

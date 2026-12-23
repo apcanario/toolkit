@@ -32,7 +32,7 @@ const tones = (page: Page) => page.evaluate(() => Math.round((window as any).ton
 const theme = (page: Page, name: string) => page.locator(`#themes [value="${name}"]`);
 const near = (page: Page) => page.locator('#instruments').evaluate(e => e.scrollIntoView({ block: 'start' }));
 const fields = (page: Page) => page.locator('#played [data-el="field"]');
-const ALL = ['handpan', 'touch-pad', 'harmony-pad'], PADS = ALL.slice(1);
+const ALL = ['handpan', 'touch-pad', 'harmony-pad', 'dial', 'number-drag', 'fader'], PADS = ALL.slice(1, 3), DIALS = ALL.slice(3);
 /** What is dressed: the class of each instrument, in the order of the board. */
 const dress = (page: Page) => page.locator('#played [data-cell] > [data-part]').evaluateAll(all => all.map(p => p.className).join(' | '));
 const classIn = (look: string, name: string) => JSON.parse(readFileSync(new URL(`site/${look}/look.json`, OUT), 'utf8')).instruments[name].html.match(/^<div data-el="[\w-]+" class="([^"]*)"/)![1] as string;
@@ -41,7 +41,7 @@ const surface = (page: Page, pad: string) => page.locator(`#played [data-cell="$
 /** Dots of ink on each canvas in the group. */
 const inkOn = (page: Page) => page.locator('#played canvas').evaluateAll(all => all.map(c => { const copy = new OffscreenCanvas((c as HTMLCanvasElement).width, (c as HTMLCanvasElement).height).getContext('2d')!; copy.drawImage(c as HTMLCanvasElement, 0, 0); return copy.getImageData(0, 0, (c as HTMLCanvasElement).width, (c as HTMLCanvasElement).height).data.filter((v, i) => i % 4 === 3 && v > 40).length; }));
 
-for (const width of [390, 1440]) test(`a group after the standard parts; each look and mode dresses the three tiles, they play, and nothing moves, at ${width} px`, async ({ page }) => {
+for (const width of [390, 1440]) test(`a group after the standard parts; each look and mode dresses each tile, they play, and nothing moves, at ${width} px`, async ({ page }) => {
   await page.setViewportSize({ width, height: 844 });
   await page.goto(FILE);
   const place = () => page.evaluate(() => { const box = (id: string) => { const r = document.getElementById(id)!.getBoundingClientRect(); return [r.x, r.y + scrollY, r.width, r.height].map(Math.round); }; return { grid: box('grid'), section: box('instruments'), played: box('played'), under: box('under').slice(0, 3), wide: document.documentElement.scrollWidth }; });
@@ -64,7 +64,7 @@ for (const width of [390, 1440]) test(`a group after the standard parts; each lo
     await expect(fields(page).nth(4), look).toHaveAttribute('data-hit', 'hand');
     // each has its own root, and in it the styles of the look and of itself alone: a class of one pad is no rule for the other
     const own = await page.locator('#played [data-cell]').evaluateAll(all => all.map(c => (c.getRootNode() as ShadowRoot).adoptedStyleSheets.map(s => [...s.cssRules].map(r => r.cssText).join(''))));
-    expect([own.length, new Set(own.map(s => s.length)).size, new Set(own.flat()).size - own[0].length], `${look}: one sheet of each is its own`).toEqual([3, 1, 2]);
+    expect([own.length, new Set(own.map(s => s.length)).size, new Set(own.flat()).size - own[0].length], `${look}: one sheet of each is its own, and the three layouts of the dial have one`).toEqual([6, 1, 3]);
     for (const pad of PADS) {
       const found = await surface(page, pad).evaluate((s: HTMLElement) => {
         s.scrollIntoView({ block: 'center' }); // the bar of a phone lies over the foot of the page
@@ -77,6 +77,17 @@ for (const width of [390, 1440]) test(`a group after the standard parts; each lo
         return { inside: r.x >= box.x && r.right <= box.right && r.y >= box.y && r.bottom <= box.bottom, edge: Math.round(r.x - box.x), at, down, hit, x: +(q('x')[0] as HTMLInputElement).value, lanes: q('lane').length, left: part.hasAttribute('data-down') };
       });
       expect(found, `${look} ${pad}`).toEqual({ inside: true, edge: 12, at: true, down: '4 1', hit: pad === 'touch-pad' ? 0 : 1, x: 50, lanes: pad === 'touch-pad' ? 0 : 8, left: false });
+    }
+    for (const dial of DIALS) {
+      const found = await surface(page, dial).evaluate((s: HTMLElement) => {
+        s.scrollIntoView({ block: 'center' });
+        const root = s.getRootNode() as ShadowRoot, r = s.getBoundingClientRect(), box = s.closest('[data-cell]')!.getBoundingClientRect(), part = s.closest('[data-part]') as HTMLElement, input = part.querySelector('[data-el="input"]') as HTMLInputElement, was = +input.value;
+        const send = (type: string, y: number) => s.dispatchEvent(new PointerEvent(type, { bubbles: true, composed: true, pointerId: 72, button: type === 'pointermove' ? -1 : 0, buttons: 1, clientX: r.x + r.width / 2, clientY: r.y + r.height / 2 + y }));
+        const at = [0.05, 0.5, 0.95].every(k => root.elementFromPoint(r.x + r.width * k, r.y + r.height * k) === s);
+        send('pointerdown', 0); send('pointermove', -23); const down = part.hasAttribute('data-down'), more = +input.value > was; send('pointermove', -3); send('pointerup', -3);
+        return { inside: r.x >= box.x && r.right <= box.right && r.y >= box.y && r.bottom <= box.bottom, large: Math.min(r.width, r.height) >= 48, at, down, more, back: Math.abs(+input.value - was) <= 1, left: part.hasAttribute('data-down') };
+      });
+      expect(found, `${look} ${dial}`).toEqual({ inside: true, large: true, at: true, down: true, more: true, back: true, left: false });
     }
     expect(await place(), `${look}: the page moved`).toEqual(first);
     await near(page);
@@ -159,6 +170,12 @@ test('sound: off until a person turns it on, one switch for the page, also in th
   expect(await starts(), 'a chord of four notes').toBe(before + 8);
   await press('harmony-pad');
   expect(await starts(), 'one note').toBe(before + 10);
+  await press('dial');
+  expect(await starts(), 'a dial that goes to the side says nothing').toBe(before + 10)
+  await surface(page, 'dial').scrollIntoViewIfNeeded();
+  const r = (await surface(page, 'dial').boundingBox())!;
+  await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await page.mouse.down(); await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2 - 30); await page.mouse.up();
+  expect(await starts(), 'a dial that turns: one tone').toBe(before + 16);
 });
 
 test('the handpan in all looks: each tile is its look and plays, one mode for all, and the way back', async ({ page }) => {
@@ -206,6 +223,27 @@ for (const [pad, name] of [['touch-pad', 'Touch pad'], ['harmony-pad', 'Harmony 
   await page.keyboard.press('Escape');
   await expect(page.getByRole('button', { name: `${name} in all looks` })).toBeFocused();
   await expect(page.getByRole('button', { name: `${name} in all looks` })).toBeInViewport();
+});
+
+for (const [dial, name] of [['dial', 'Dial'], ['number-drag', 'Number drag'], ['fader', 'Fader']]) test(`the ${name.toLowerCase()} in all looks: each tile is its look, in one place, and turns alone; the fader has its meter; one mode for all, and the way back`, async ({ page }) => {
+  await page.goto(`${FILE}?theme=wado&mode=light`);
+  await near(page);
+  await page.getByRole('button', { name: `${name} in all looks` }).click();
+  await expect(page.locator('#compare-list > li > .one [data-part="dial"]')).toHaveCount(LOOKS.length);
+  expect(new URL(page.url()).searchParams.get('part')).toBe(dial);
+  const tiles = await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => { const root = e.shadowRoot!, box = e.getBoundingClientRect(), part = root.querySelector('[data-part]')!, s = part.querySelector('[data-el="surface"]')!.getBoundingClientRect(), wide = part.getBoundingClientRect().width; return { dress: part.className, name: part.querySelector('[data-el="label"]')!.textContent, off: [Math.round(Math.abs((s.x + s.right) / 2 - (box.x + box.right) / 2) * 100 / wide), Math.round((s.y - box.y) * 25 / box.height)].join(), meter: part.querySelectorAll('[data-part="meter"]').length }; }));
+  expect(tiles).toEqual(LOOKS.map(look => ({ dress: classIn(look, dial), name: { dial: 'Tone', 'number-drag': 'Tempo', fader: 'Bass' }[dial], off: tiles[0].off, meter: +(dial === 'fader') })));
+  const third = page.locator('#compare-list > li').nth(3), s = third.locator('[data-el="surface"]'), values = () => page.locator('#compare-list > li').evaluateAll(all => all.map(li => +(li.querySelector('.one')!.shadowRoot!.querySelector('[data-el="input"]') as HTMLInputElement).value));
+  await s.scrollIntoViewIfNeeded();
+  const r = (await s.boundingBox())!, was = await values();
+  await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await page.mouse.down(); await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2 - 30);
+  expect((await values()).flatMap((v, i) => v === was[i] ? [] : [i])).toEqual([3]);
+  if (dial === 'fader') await expect.poll(() => third.locator('[data-part="meter"]').evaluate((m: HTMLElement) => +m.style.getPropertyValue('--peak'))).toBeGreaterThan(0.5);
+  await page.mouse.up();
+  await page.locator('#mode').click();
+  expect(new Set(await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => (e as HTMLElement).dataset.mode)))).toEqual(new Set(['dark']));
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: `${name} in all looks` })).toBeFocused();
 });
 
 test('files: the instrument of a look comes with its look and its script, one time, and a page of one look has none', async ({ page }) => {

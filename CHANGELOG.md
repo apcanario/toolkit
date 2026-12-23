@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-23 — Step I5: dial, number to drag, fader and meter in all 13 looks, on the switchboard (no version)
+- **Two parts for four things.** `ui/lib/instruments/dial.js` is one value that a finger drags up and down, in three layouts (a dial, a number, a fader), as it works in groovebox; `meter.js` shows a level, holds its peak and costs no layout. New beside groovebox: a fine drag, two taps for the standard value, the wheel on the one with the focus, keys, typing, and the value beside a finger that covers it. Contracts: `dial.json`, `meter.json`.
+- `<look>/instruments/{dial,number-drag,fader}.html` and one `dial.css` for all of them in each look, with no script. Each from the nearest thing that its app really draws (file and line: the first comment of the CSS, and part 8 of `docs/plans/2026-12-23-components.md`). The places, the sizes and the axis are of the part (`ui/lib/instruments/dial.css`), and equal in all looks.
+- The switchboard has the three after the pads, in each look and mode, with "in all looks" for each. With the sound on, a dial says its value in a short tone. `board_build.py`: an instrument can be a layout of another part and share its CSS, and a part in a part brings its files.
+- `docs/plans/i5/`: `dials.html`, one small mixer in 13 looks that changes a sound; `build.py`, `shots.mjs`, ten pictures; `faults.mjs` plants 36 mistakes, and a test finds each (`faults.txt`).
+- Tests: `lib-dial.spec.ts` and `test_dials.py` are new; `board-instruments.spec.ts` plays the three too.
+
 ## 2026-12-23 — Step I4: both pads in all 13 looks, on the switchboard (no version)
 - **One instrument in 13 materials**, as the handpan. `<look>/instruments/{touch-pad,harmony-pad}.{html,css,js}` in esc, wado, academy, rstr, rlx, portfolio, minimal, fantasy and eightbit, each from the nearest thing that its app really draws (file and line: the first comment of the CSS, and part 7 of `docs/plans/2026-12-23-components.md`). The ram harmony pad is drawn again: one slot of the day with boxes to tick. A finger is a line round the thumb, and nothing moves by itself.
 - The switchboard has both after the handpan, in each look and mode, with "in all looks" for each. Each instrument has a shadow root of its own. The sound stays off until a person turns it on; a pad has a voice for each finger (`glide()` in `board_sound.js`).

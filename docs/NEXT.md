@@ -13,6 +13,12 @@
 
 Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. rdr and rstr are drawn the same way (step S6). portfolio and wado too (steps S7 and S8b), academy and rlx (step S8), grv (step S7b): all nine. The page is built (step S9). Next row of the plan: S10 (the portfolio takes S9). The four playground systems are on the page too (step S14c).
 
+## Open from I5 (dial, number, fader, meter)
+- Not verified: a real phone, above all the keyboard that comes with a tap on the number, and the value beside a thumb; a screen reader in use; Firefox.
+- The live site of the portfolio takes them with its next copy of `ui/`.
+- No setting turns off the double tap or the wheel: add one when an app asks.
+- groovebox itself still has its own dials: to take these it needs the proof of `ui/lib/README.md`, "Move an app to the library".
+
 ## Open from I4 (both pads in all 13 looks, on the switchboard)
 - Pedro plays `docs/plans/i4/pads.html` on a phone: is a finger quiet enough in each look, and which material is the weakest.
 - The portfolio (its pinned copy of the board): nothing to change in its code, `instruments(board)` gives three tiles now. Its page check said that the tile of esc flashes: the cause is repaired here (`ui/tests/board-tiles.spec.ts`), so it goes away with the next copy.

@@ -1,0 +1,22 @@
+/* portfolio, the dial, the number and the fader: a hill seen from over it, and a section that goes over the land. What it has passed is drawn in full, what is to come is pale. The orange square with its cross is the mark of a peak, and
+   here it is what the hand holds.
+   From github.com/apcanario/portfolio at 5812129. The land and its lines: tools/topo.py:280 (_lines), :640 (home_terrain). The cross and the plate of a peak: tools/topo.py:600-625. The letters, the rules and the orange:
+   design/theme.css. The section over the land is that of this look: ../components.css, "Slider". */
+.v-name { font: 700 11px/16px var(--mono); letter-spacing: .06em; text-transform: uppercase; } .v-val { font-size: 23px; font-weight: 900; font-stretch: 70%; letter-spacing: -.02em; text-transform: uppercase; }
+.v-land { position: absolute; inset: 0; width: 100%; height: 100%; } .v-land path { fill: none; stroke: var(--ink); stroke-width: 1.1; opacity: .85; vector-effect: non-scaling-stroke; } .v-land .v-idx { stroke-width: 2; opacity: 1; }
+.v-dial :is(.v-land, .v-veil) { border-radius: 50%; overflow: hidden; } .v-dial .v-veil { position: absolute; inset: 0; background: conic-gradient(from 225deg, transparent calc(var(--at) * 270deg), color-mix(in srgb, var(--ground) 78%, transparent) 0); }
+.v-rim { position: absolute; z-index: 1; inset: 0; border-radius: 50%; border: var(--band-rule) solid var(--ink); }
+.v-line { position: absolute; background: var(--orange); } .v-dial .v-line { left: calc(50% - 1.5px); top: 0; width: 3px; height: 50%; } .v-dial .v-hand::after { content: ""; position: absolute; inset: 45.5%; border-radius: 50%; background: var(--ink); }
+.v-point { position: absolute; left: calc(50% - 10px); top: 9cqh; width: 20px; height: 20px; border: 2px solid var(--x-edge); background: var(--orange); } .v-plus { position: absolute; inset: 0; margin: auto; width: 16px; height: 16px; fill: none; stroke: var(--on-orange); stroke-width: 4; }
+.v-fader { overflow: hidden; background: var(--ground); box-shadow: inset 0 0 0 var(--row-rule) var(--ink); } .v-fader .v-veil { position: absolute; inset: 0; background: linear-gradient(0deg, transparent var(--to), color-mix(in srgb, var(--ground) 80%, transparent) 0); } .v-fader .v-line { display: none; } .v-fader::after { content: ""; position: absolute; z-index: 2; inset: 0; box-shadow: inset 0 0 0 var(--row-rule) var(--ink); }
+.v-thumb::before { content: ""; position: absolute; inset: 0; border: var(--band-rule) solid var(--x-edge); background: var(--orange); }
+.v-meter { background: var(--hatch); box-shadow: inset 0 0 0 var(--row-rule) var(--ink); } .v-level { background: var(--ink); } .v-peak { height: 5px !important; background: var(--orange); border-block: 1px solid var(--x-edge); }
+.v-number { border-block: var(--band-rule) solid var(--ink); } .v-digits { color: var(--ink); font: 900 58px/1 var(--sans); font-stretch: 70%; letter-spacing: -.03em; caret-color: var(--orange); }
+.v-ruler { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, var(--ink) 0 1.5px, transparent 1.5px 10%) 100% 100% / 12px 100% no-repeat, linear-gradient(var(--ink), var(--ink)) 100% 0 / 1.5px 100% no-repeat; } .v-scale .v-run { position: absolute; inset: 0 0 0 auto; width: 5px; background: linear-gradient(0deg, var(--ink) var(--to), transparent 0); }
+.v-mark::before { content: ""; position: absolute; left: 0; right: 0; top: -1.5px; height: 3px; background: var(--orange); } .v-mark::after { content: ""; position: absolute; left: 0; top: -8px; width: 16px; height: 16px; border: 2px solid var(--x-edge); background: var(--orange); }
+/* a press is the other colour, at once */
+[data-down] .v-point, [data-down] .v-thumb::before, [data-down] .v-mark::after { background: var(--ink); } [data-down] .v-dial .v-line, [data-down] .v-mark::before { background: var(--ink); } [data-down] .v-plus { stroke: var(--ground); }
+[data-focus] > :is(.v-dial, .v-fader), [data-typing] > .v-number { outline: 3px solid var(--ink); outline-offset: 3px; }
+.v:is([aria-disabled="true"], :has(:disabled)) > * { opacity: .4; }
+/* the value beside a finger that covers it */
+.v::after { font: 900 20px/1 var(--sans); font-stretch: 70%; color: var(--on-orange); background: var(--orange); border-radius: 0; box-shadow: 0 0 0 1px currentColor; }

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dials</title>
+<style>
+{{css}}
+{{faces}}
+</style>
+</head>
+<body>
+<header><h1>Dials</h1><div role="group" aria-label="Page"><button id="play" type="button" aria-pressed="false">Play</button><button id="mute" type="button" aria-pressed="false">Mute</button><button id="dark" type="button" aria-pressed="false">Dark</button></div></header>
+<p class="how">Drag up and down. Go to the side for fine steps. Two taps: the first value. Tap the tempo to type it.</p>
+<main>
+{{body}}
+</main>
+<script>
+{{script}}
+</script>
+</body>
+</html>

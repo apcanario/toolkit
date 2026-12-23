@@ -1,0 +1,5 @@
+/* A meter: what sounds stands up from the foot. Both are cut or moved and never sized, so a frame costs no layout. A look paints level (the whole column, of which one sees what is under the level) and peak (a line of 3 px). */
+[data-part="meter"] { position: relative; box-sizing: border-box; container-type: size; min-width: 0; padding: 0; overflow: hidden; pointer-events: none; }
+[data-part="meter"] > :is([data-el="level"], [data-el="peak"]) { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; }
+[data-part="meter"] > [data-el="level"] { top: 0; clip-path: inset(calc(100% - var(--level, 0) * 100%) 0 0 0); }
+[data-part="meter"] > [data-el="peak"] { height: 3px; opacity: clamp(0, calc(var(--peak, 0) * 1000), 1); translate: 0 calc(var(--peak, 0) * (3px - 100cqh)); }
