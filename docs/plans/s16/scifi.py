@@ -17,10 +17,10 @@ NS = "com.apcanario.toolkit"
 COLOURS = {
     "air": ("#dfe9ed", "#04090e"), "haze": ("#f8fbfc", "#0d2230"),           # the ground, and the light in it
     "words": ("#0b2633", "#e2f5fc"), "faint": ("#48636f", "#86a8b6"),        # what one reads; what is off
-    "beam": ("#17607f", "#9adcf2"), "trace": ("#17607f/.42", "#9adcf2/.4"),  # a line of light; the same line farther away
-    "glass": ("#ffffff/.62", "#9adcf2/.07"), "lit": ("#17607f/.14", "#9adcf2/.2"), "breath": ("#17607f/.1", "#9adcf2/.16"),
+    "beam": ("#17607f", "#9adcf2"), "trace": ("#17607f/.52", "#9adcf2/.4"),  # a line of light; the same line farther away
+    "glass": ("#ffffff/.62", "#9adcf2/.07"), "lit": ("#17607f/.18", "#9adcf2/.2"), "breath": ("#17607f/.12", "#9adcf2/.16"),
     "signal": ("#c23a08", "#ffb152"), "alert": ("#c23a08/.12", "#ffb152/.14"),
-    "main": ("#17607f", "#9adcf2/.26"), "on-main": ("#ffffff", "#ffffff"), "pale": ("#ffffff/.26", "#9adcf2/.07"), "full": ("#17607f/.4", "#9adcf2/.42"), "solid": ("#f3f8fa", "#081621"), "shade": ("#b9ccd4/.72", "#010407/.76"),
+    "main": ("#17607f", "#a5dcee"), "on-main": ("#ffffff", "#04131c"), "pale": ("#ffffff/.26", "#9adcf2/.07"), "full": ("#17607f/.4", "#9adcf2/.42"), "solid": ("#f3f8fa", "#081621"), "shade": ("#b9ccd4/.72", "#010407/.76"),
 }
 PAIRS = [("words", "air"), ("faint", "air"), ("words", "solid"), ("beam", "air", 3), ("signal", "air", 3), ("on-main", "main")]
 
@@ -105,8 +105,8 @@ def choice():
 
 # ---- switch: three rings, each with one gap. When the gaps stand in one line the key goes in: armed ----------------------------------------
 def switch():
-    tumblers = "".join(ring(c, path(arc(r, 270 + g, 630 - g), "bold" if c == "r1" else "")) for c, r, g in (("r3", 94, 13), ("r2", 68, 18), ("r1", 42, 29)))
-    tile("switch", "arms", "\n  ".join(f'<button data-el="switch" class="arm"><i class="lead"></i><i class="tumbler">{tumblers}<i class="key"></i></i></button>' for _ in range(3)))
+    tumblers = "".join(ring(c, path(arc(r, 270 + g, 630 - g), "bold" if c == "r1" else "")) for c, r, g in (("r3", 94, 13), ("r2", 68, 18), ("r1", 42, 22)))
+    tile("switch", "arms", "\n  ".join(f'<button data-el="switch" class="arm"><i class="lead"></i><i class="tumbler"><i class="cut">{tumblers}</i><i class="key"></i></i></button>' for _ in range(3)))
 
 
 # ---- slider: the instrument goes along the scale with the hand. Outer ring: the whole; inner ring: the ones, ten times as fast ----------------
@@ -115,7 +115,7 @@ def slider():
             + '<i class="whole"></i>'
             + ring("ones", ticks(70, 50, "", 4, .14) + ticks(68, 10, "bold", 8, .05) + path("M0 -61L3 -54L-3 -54Z", "mark"))
             + ring("still", path(arc(58, 128, 232)) + path(arc(58, -52, 52)) + path("M0 100L0 88", "bold")))
-    tile("slider", "bench", f'<div data-el="slider" class="gauge"><label data-el="label" class="what"></label><i class="rays"></i><i class="scale"></i><i class="run"></i><i class="dial">{dial}</i><i class="grip"></i>'
+    tile("slider", "bench", f'<div data-el="slider" class="gauge"><label data-el="label" class="what"></label><i class="scale"></i><i class="run"></i><i class="cut"><i class="dial">{dial}</i></i><i class="grip"></i>'
          '<output data-el="output" class="figure"></output><input data-el="input" class="pull"></div>')
 
 
@@ -157,16 +157,16 @@ def disclosure():
 def pager():
     body = '<svg viewBox="-12 -16 24 32" aria-hidden="true"><path d="M0 -15L11 0L0 15L-11 0ZM-11 0L-3 4L11 0M0 -15L-3 4L0 15"/></svg>'  # an octahedron
     bodies = "".join(f'<i class="body" style="--a:{i * 72}deg"><i class="up">{body}</i></i>' for i in range(5))
-    tile("pager", "sky", '<div data-el="pager" class="pages"><i class="system"><i class="orbit">' + ring("way", path(arc(100, 0, 360)) + ticks(90, 60, "", 6, .08) + "".join(path(arc(78, i * 72 + 8, i * 72 + 64)) for i in range(5)))
-         + f'{bodies}</i><i class="here"><i class="lock"></i></i></i>\n  <button data-el="step" class="step"><i class="arrow"></i></button><output data-el="output" class="place"></output><button data-el="step" class="step next"><i class="arrow"></i></button></div>')
+    tile("pager", "sky", '<div data-el="pager" class="pages"><i class="cut"><i class="system"><i class="orbit">' + ring("way", path(arc(100, 0, 360)) + ticks(90, 60, "", 6, .08) + "".join(path(arc(78, i * 72 + 8, i * 72 + 64)) for i in range(5)))
+         + f'{bodies}</i><i class="here"><i class="lock"></i></i></i></i>\n  <button data-el="step" class="step"><i class="arrow"></i></button><output data-el="output" class="place"></output><button data-el="step" class="step next"><i class="arrow"></i></button></div>')
 
 
-# ---- field: 31 marks for 31 days. The beam reads what is written, and stops at what it cannot accept -------------------------------------------
+# ---- field: 31 marks for 31 days. The beam reads what is written, and lets go of what it cannot accept -------------------------------------------
 def field():
     span = 264
     marks = "".join(path(f"M{at(98, a)}L{at(88 if i % 5 else 82, a)}", "" if i % 5 else "bold") for i in range(31) for a in [-span / 2 + i * span / 30])
     tile("field", "asks", f'<div data-el="field" class="ask"><label data-el="label" class="what"></label>' + ring("days", marks + path(arc(74, -132, -60)) + path(arc(74, 60, 132)))
-         + '<i class="lock"></i><input data-el="input" class="entry"><i class="beam"></i><p data-el="hint" class="hint"></p><p data-el="error" class="wrong"></p></div>')
+         + '<i class="lock"></i><input data-el="input" class="entry"><i class="scan"><i class="beam"></i></i><p data-el="hint" class="hint"></p><p data-el="error" class="wrong"></p></div>')
 
 
 # ---- card: one drop in slow water ------------------------------------------------------------------------------------------------------------------
@@ -184,7 +184,7 @@ def card():
         rows.append(line([seen(x, steps[j]) for x in steps]))
         rows.append(line([seen(steps[j], y) for y in steps]))
     time = ring("time", path(arc(90, 0, 360)) + path(arc(90, 0, 240), "bold"))  # 40 of 60 minutes
-    tile("card", "scene", f'<article data-el="card" class="story"><i class="water"><svg viewBox="-160 -70 320 150" aria-hidden="true">{path("".join(rows))}</svg></i><h3 data-el="title" class="title"></h3><p data-el="text"></p>'
+    tile("card", "scene", f'<article data-el="card" class="story"><i class="cut"><i class="water"><svg viewBox="-160 -70 320 150" aria-hidden="true">{path("".join(rows))}</svg></i></i><h3 data-el="title" class="title"></h3><p data-el="text"></p>'
          f'<p data-el="meta" class="time-of">{time}</p></article>')
 
 

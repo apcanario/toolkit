@@ -6,12 +6,20 @@
 
 Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. rdr and rstr are drawn the same way (step S6). portfolio and wado too (steps S7 and S8b), academy and rlx (step S8), grv (step S7b): all nine. The page is built (step S9). Next row of the plan: S10 (the portfolio takes S9). The four playground systems are on the page too (step S14c).
 
+## Open from S16a (scifi drawn again, minimal with an edge)
+- Pedro looks at `docs/plans/s16/scifi-minimal.html` (only these two looks, on a phone) and says if scifi is the console of light that he meant, and if minimal has its edge.
+- `docs/plans/s1-switchboard.html` still has the old scifi and minimal: build it one time when the second round of all four playground systems is in.
+- Change a drawing of scifi in `docs/plans/s16/scifi.py`, not in the markup. The moves of minimal are one family: the first comment of its `components.css`.
+- Three fresh design directors saw only pictures. All three called scifi a film console or HUD; two of them named a game too, beside the films. No director said fire, neon or oil. Their last mark: minimal 8, scifi 7.
+- A registered property (`@property`) works for the whole page: `--hit` of minimal broke three looks that use this name for a size. The build finds a name that two looks register, not a name that another look only uses.
+- `ui/front-check.mjs` measures the contrast of words that lie. For the standing word of minimal the face has `ascent-override`, so that a line is as high as its letters.
+- Not seen: a real phone, a screen reader.
+
 ## Open from S14c (the playground systems on the page)
 - Pedro's name for the group: "Playground systems" ("Playground" on a phone, "playground" on a tile, "A playground system: the same library, pushed further."). The words are in `board_build.py` (`PLAYGROUND`, `PUSHED`, `switches`) and `board_compare.js`. The folder is still `ui/concepts/`, the mark of a look in the code `invented`.
 - Pedro's rule for the words of the page: it does not say what is missing or new ("new for the gallery", "no app has it"), and no word says that a part comes from the app where it does not.
 - Pictures: `docs/plans/s14c/`.
 - The portfolio (S10): copy `ui/concepts/` too, and draw `board_build.PUSHED` under a look with `look.invented`: it has no `case`, `live` or `source`. `dots()` writes its numbers on `:root` now.
-- scifi: its slider still moves at about 20 frames a second at 1920 px with no graphics card. A smaller filter region changes nothing; with no filter it has 59, and no light on the oil.
 - The swap test (`ui/tests/swap-judge.ts`), limit 200 ms. Before it had a judge, 6 of 11 CI runs were red, for two reasons that no look causes. Runners differ by a factor of two on one commit: a fixed work measures the runner and corrects for a slow one, 1.5x at most, over that the run is red. And a shared machine stalls for a moment: a swap over the limit is made again at once, five times; it counts when the middle of the five is over too, and more than 3 such swaps of the 91 are red in any case. Each second look is in the line of the test.
 - The page is not slower: only the nine apps, pages in turn on one machine: `main` 111 ms, with the new bar 112, with 13 looks 108. In CI the swap to an app was slower in this step than in nine runs before it; the reason is not known.
 - The proof that a slow look is found, by hand: `SWAP_PLANT=<rounds>` gives rlx a fixed work more, `SWAP_RATE=7` makes the machine slower. With 240000 rounds rlx has about 155 ms after the correction: under the limit, so green. 360000 (about 180 ms) and 480000 (about 190 ms): red, too many second looks. 480000 at rate 7 (about 225 ms): red, all seven swaps to rlx are slow at the second look too.
@@ -20,8 +28,7 @@ Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/li
 
 ## Open from S14b (scifi, eightbit)
 - Pictures: `docs/plans/s14/`: each look at 1440 and 390 px, every part pressed, and each look beside its nearest neighbour (rdr, rlx). Pedro looks at them.
-- Change a drawing in `docs/plans/s14/{scifi,eightbit}.py` (the sprites in `sprites.py`, the letters in `letters.py`, the colours in `tokens.py`), not in the markup.
-- scifi lights its oil with SVG filters. With no graphics card, at 1920 px, its slider moves with about 20 frames a second; at 390 px it has 60. Look at it on a real phone: no session has.
+- Change a drawing of eightbit in `docs/plans/s14/eightbit.py` (the sprites in `sprites.py`, the letters in `letters.py`, the colours in `tokens.py`), not in the markup.
 - eightbit puts a control on cells of 16 px with `round()`; a browser from before 2024 does not know it.
 
 ## Open from S7b (grv)

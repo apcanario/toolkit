@@ -4,10 +4,10 @@
   --words: #0b2633;
   --faint: #48636f;
   --beam: #17607f;
-  --trace: rgba(23, 96, 127, 0.42);
+  --trace: rgba(23, 96, 127, 0.52);
   --glass: rgba(255, 255, 255, 0.62);
-  --lit: rgba(23, 96, 127, 0.14);
-  --breath: rgba(23, 96, 127, 0.1);
+  --lit: rgba(23, 96, 127, 0.18);
+  --breath: rgba(23, 96, 127, 0.12);
   --signal: #c23a08;
   --alert: rgba(194, 58, 8, 0.12);
   --main: #17607f;
@@ -40,8 +40,8 @@
   --breath: rgba(154, 220, 242, 0.16);
   --signal: #ffb152;
   --alert: rgba(255, 177, 82, 0.14);
-  --main: rgba(154, 220, 242, 0.26);
-  --on-main: #ffffff;
+  --main: #a5dcee;
+  --on-main: #04131c;
   --pale: rgba(154, 220, 242, 0.07);
   --full: rgba(154, 220, 242, 0.42);
   --solid: #081621;
