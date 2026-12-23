@@ -6,6 +6,13 @@
 
 Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. rdr and rstr are drawn the same way (step S6). portfolio and wado too (steps S7 and S8b), academy and rlx (step S8), grv (step S7b): all nine. The page is built (step S9). Next row of the plan: S10 (the portfolio takes S9).
 
+## Open from S14b (scifi, eightbit)
+- Pictures: `docs/plans/s14/`: each look at 1440 and 390 px, every part pressed, and each look beside its nearest neighbour (rdr, rlx). Pedro looks at them.
+- The two folders are in `ui/concepts/`, not in `ui/fronts/`: the page does not have them. A look moves there whole; then its place in `ui/gallery/board.json`, a new build, `records.json`, and `board-text`, `swap` and `board` run on it (`board-text` passed on a scratch copy).
+- Change a drawing in `docs/plans/s14/{scifi,eightbit}.py` (the sprites in `sprites.py`, the letters in `letters.py`, the colours in `tokens.py`), not in the markup.
+- scifi lights its oil with SVG filters. With no graphics card, at 1920 px, its slider moves with about 20 frames a second; at 390 px it has 60. Look at it on a real phone and in WebKit before it goes on the page: no session has.
+- eightbit puts a control on cells of 16 px with `round()`; a browser from before 2024 does not know it.
+
 ## Open from S7b (grv)
 - Pictures: `docs/plans/s7b/`: each part beside the app, the board in both modes, all nine looks. Pedro looks at them and at `docs/plans/s1-switchboard.html`.
 - **After the merge of groovebox branch `restructure/L4`** look 6 is that repo's `design/tokens.json`: change `source.file` in `ui/fronts/grv/design/gallery.json` from `design/look6/tokens.json` to `design/tokens.json`, then `python3 ui/gallery/front_tokens.py --app grv <clone of groovebox> --take`. The reasons of `sans`, `shade` and `hit` there name `src/tokens.css`: that file changes too.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23 — Step S14b: scifi and eightbit, two invented looks (no version)
+- `ui/concepts/{scifi,eightbit}/`: two looks that no app has, to show how far one library goes. All 12 parts, both modes. They are not on the page yet: a later step gives them their place.
+- scifi: a porcelain wall and one black magnetic oil. The oil runs to the dish that is chosen, stands up in spikes under a press, and by night it gives the light. All oil is plain boxes in one colour: a filter in the tile melts them and lights them, so a body that moves pulls a neck behind it.
+- eightbit: one apartment house in six colours, four in each tile, one size of dot. By night no drawing changes, only the registers of wall and line change places. The four faces are drawn dot by dot for it (`docs/plans/s14/letters.py`), 7 kB together.
+- `docs/plans/s14/`: the scripts that write tokens, markup and faces, and the pictures.
+
 ## 2026-12-23 — Step S14a: two invented looks, minimal and fantasy (no version)
 - `ui/concepts/`: looks that belong to no app, to show how far one library goes. Each is a whole front folder, all 12 parts in both modes. They are not on the page yet: a later step gives them their place.
 - `ui/concepts/minimal/`: one typeface in two sizes on one grid. What counts is large, black is what acts first, a square is full or empty, and the only colour is the hand: nothing is red until one touches it.

@@ -1,0 +1,7 @@
+name = "scifi"
+line = "One black magnetic oil in a porcelain wall: it runs to what you choose and stands up in spikes under your hand."
+
+# An invented look: no app has it, so nothing in it is new beside an app.
+[new]
+modes = []
+parts = []
