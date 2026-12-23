@@ -3,17 +3,18 @@
    From this look: ../components.css (.pane, the brackets .lock on what is chosen in "Three panes", the diamond on the key in "Switch", the thin figures). */
 .harp { height: 100%; display: flex; flex-direction: column; }
 .chord-of { flex: none; display: flex; align-items: baseline; justify-content: space-between; margin: 0; padding: 10px 16px 6px; } .chord-of .figure-of { font-size: 40px; line-height: 1.05; font-weight: 200; letter-spacing: -.02em; } .after { color: var(--faint); } .after::before { content: "next "; }
-.strings { position: relative; flex: 1; min-height: 0; margin: 0 16px 16px; display: flex; flex-direction: column-reverse; }
+.strings { position: relative; flex: 1; min-height: 0; margin: 0 16px 16px; clip-path: inset(-3px -8px -8px); display: flex; flex-direction: column-reverse; }
 .strings::before, .strings::after { content: ""; position: absolute; top: 0; bottom: 0; width: 2px; background: var(--beam); } .strings::before { left: -2px; } .strings::after { right: -2px; }
 .light { position: absolute; inset: 0; width: 100%; height: 100%; }
 .string { position: relative; flex: 1 1 0; min-height: 0; padding: 0 12px; color: transparent; line-height: 1; white-space: nowrap; }
 .string[data-wide] { flex-grow: 3; padding-top: 9px; color: var(--words); background: linear-gradient(transparent, var(--breath) 50%, transparent 50%) 0 50% / 100% calc(100% - 6px) no-repeat, linear-gradient(var(--glass), var(--glass)) 0 50% / 100% calc(100% - 6px) no-repeat; }
 .string[data-hit] { background: linear-gradient(var(--lit), var(--lit)) 0 50% / 100% calc(100% - 4px) no-repeat; }
+.string[data-hit] { color: var(--words); }
 .string::before { content: ""; position: absolute; inset: -3px -9px; border: 2px solid var(--signal); mask: conic-gradient(at 14px 9px, transparent 75%, #000 0) 0 0 / calc(100% - 14px) calc(100% - 9px); opacity: 0; transition: inset var(--near) var(--seat), opacity var(--near); }
 .string[data-hit]::before { inset: 1px -5px; opacity: 1; }
 .bead { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 58px; height: 58px; margin: 0 0 -29px -29px; rotate: 45deg; border: 2px solid var(--beam); background: var(--breath); scale: .3; opacity: 0; transition: scale var(--near) var(--seat), opacity var(--near); }
 .bead[data-down] { scale: 1; opacity: 1; }
-.strings:has(:focus-visible) { outline: 2px solid var(--words); outline-offset: 5px; }
-.strings:has([data-el="x"]:focus-visible) > .light { background: linear-gradient(var(--signal), var(--signal)) calc(var(--x) * 100%) 100% / 2px 22px no-repeat; } .strings:has([data-el="y"]:focus-visible) > .light { background: linear-gradient(var(--signal), var(--signal)) 100% calc((1 - var(--y)) * 100%) / 22px 2px no-repeat; }
+[data-focus] .strings { outline: 2px solid var(--words); outline-offset: 5px; }
+[data-focus="x"] .strings > .light { background: linear-gradient(var(--signal), var(--signal)) calc(var(--x) * 100%) 100% / 2px 22px no-repeat; } [data-focus="y"] .strings > .light { background: linear-gradient(var(--signal), var(--signal)) 100% calc((1 - var(--y)) * 100%) / 22px 2px no-repeat; }
 .harp[aria-disabled="true"] { opacity: .45; }
 @media (prefers-reduced-motion: reduce) { .string::before, .bead { transition: none; } }

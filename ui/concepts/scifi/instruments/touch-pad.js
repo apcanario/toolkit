@@ -22,9 +22,11 @@ export const look = {
       w.held = false; w.deep *= Math.exp(-dt * 3.4);
       if (w.deep < 0.03) on.weights.delete(slot);
     }
-    const last = fingers.toSorted((a, b) => b.since - a.since)[0], lead = last ? on.weights.get(last.slot) : [...on.weights.values()].at(-1);
+    const last = fingers.toSorted((a, b) => b.turn - a.turn)[0], lead = last ? on.weights.get(last.slot) : [...on.weights.values()].at(-1);
     // the hands on the scales go with the weight, also on its way back
     if (lead) { surface.style.setProperty('--px', Math.min(1, Math.max(0, lead.x))); surface.style.setProperty('--py', Math.min(1, Math.max(0, 1 - lead.y))); } else { surface.style.removeProperty('--px'); surface.style.removeProperty('--py'); }
+    const near = fingers.some(f => f.x < 0.5 && f.y > 0.6) ? 'top' : fingers.some(f => f.x > 0.5 && f.y < 0.4) ? 'foot' : '';
+    if (surface.dataset.near !== near) surface.dataset.near = near;
     const c = colours(part), weights = [...on.weights.values()].map(w => ({ ...w, x: w.x * W, y: w.y * H })), wide = Math.min(W, H) * 0.24, two = 2 * wide * wide;
     if (!weights.length) weights.push({ x: home.x * W, y: home.y * H, deep: 0.16 });
     // the frame holds the edges of the cloth

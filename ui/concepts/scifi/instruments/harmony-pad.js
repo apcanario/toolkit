@@ -17,8 +17,8 @@ export const look = {
         if (!b.held) b.since = now;
         Object.assign(b, { held: true, x: hand[0].x * W, off: (1 - hand[0].y) * H - y });
       } else if (b.held) Object.assign(b, { held: false, free: now });
-      const loose = !b.held && b.free ? Math.max(0, 1 - (now - b.free) / REST) ** 2 : 0;
-      if (loose && !still) swings = true;
+      const loose = !still && !b.held && b.free ? Math.max(0, 1 - (now - b.free) / REST) ** 2 : 0;
+      if (loose) swings = true;
       g.strokeStyle = b.held ? words : wide || loose ? beam : trace;
       g.lineWidth = b.held ? 2.5 : wide ? 1.5 : 1;
       g.beginPath(); g.moveTo(0, y);
@@ -30,7 +30,7 @@ export const look = {
           const [x0, y0] = at[i], [x1, y1] = at[i + 1], long = x1 - x0, big = still ? 0 : Math.min(9, long / 14) * (0.45 + 0.55 * Math.exp(-(now - b.since) / 260)) * Math.sin(now / 1000 * TURN * (5 + 9 * (1 - long / W)));
           for (let n = 1; n <= 24; n++) g.lineTo(x0 + long * n / 24, y0 + (y1 - y0) * n / 24 + big * Math.sin(Math.PI * n / 24));
         }
-      } else if (loose && !still) {
+      } else if (loose) {
         const t = (now - b.free) / 1000, big = (Math.abs(b.off) * 0.6 + 7) * loose * Math.cos(t * TURN * 6) * (Math.sign(b.off) || 1), peak = Math.min(0.9, Math.max(0.1, b.x / W));
         for (let n = 1; n <= 40; n++) { const u = n / 40, form = (u < peak ? u / peak : (1 - u) / (1 - peak)) * loose + Math.sin(Math.PI * u) * (1 - loose); g.lineTo(u * W, y + big * form); }
       } else g.lineTo(W, y);

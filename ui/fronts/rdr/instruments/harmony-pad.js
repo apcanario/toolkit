@@ -1,5 +1,5 @@
 // rdr: the bloom side. Time goes to the left from the playhead, 60 px in a second; a voice needs 0.35 s to glide to its note, on the curve of the app (3x² - 2x³).
-const HUES = ['red', 'orange', 'yellow', 'green', 'blue', 'purple'], SPEED = 0.06, GLIDE = 350, FADE = 700, kept = new WeakMap();
+const HUES = ['red', 'orange', 'yellow', 'green', 'blue', 'purple'], SPEED = 0.06, GLIDE = 350, FADE = 700, FAN = 90, OPEN = 180, kept = new WeakMap();
 const ease = x => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
 const glide = (v, now, still) => still ? v.to : v.from + (v.to - v.from) * ease((now - v.since) / GLIDE);
 const aim = (v, to, now, still) => { if (v.to !== to) Object.assign(v, { from: glide(v, now, still), to, since: now }); };
@@ -26,36 +26,41 @@ export const look = {
       let h = on.hands.get(f.slot);
       if (!h || h.up) on.hands.set(f.slot, h = { from: y, to: y, since: 0, line: [], born: now });
       aim(h, y, now, still);
-      h.x = f.x * W; h.y = glide(h, now, still); h.hue = f.slot * 3 % 6;
+      h.x = f.x * W; h.at = (1 - f.y) * H; h.y = glide(h, now, still); h.hue = f.slot * 3 % 6;
       h.line.push([now, h.y]);
       while (h.line.length > 2 && (now - h.line[1][0]) * SPEED > W) h.line.shift();
     }
     for (const [slot, h] of on.hands) if (!fingers.some(f => f.slot === slot)) { h.up ??= now; if (still || now - h.up > FADE) on.hands.delete(slot); }
     // the playhead is where the hand is; with no hand in the middle, as in the app
-    const last = fingers.toSorted((a, b) => b.since - a.since)[0], x0 = last ? last.x * W : W / 2;
+    const last = fingers.toSorted((a, b) => b.turn - a.turn)[0], x0 = last ? last.x * W : W / 2, lead = last && on.hands.get(last.slot), open = !last ? 0 : still ? 1 : ease((now - lead.born) / OPEN);
     g.lineJoin = 'round';
     on.voices.forEach((v, i) => {
       const y = glide(v, now, still), sounds = fingers.some(f => f.lane === chord[i].el);
       g.strokeStyle = hues[i % 6];
-      for (const [a, b, alpha, width] of [[0, x0, 0.9, 1.6], [x0, W, dim, 1.2]]) { g.globalAlpha = sounds ? 1 : alpha; g.lineWidth = sounds ? width + 1.4 : width; g.beginPath(); g.moveTo(a, y); g.lineTo(b, y); g.stroke(); }
+      for (const [a, b, alpha, width] of [[0, x0, 0.9, 1.6], [x0, W, dim, 1.2]]) { g.globalAlpha = sounds ? 1 : last ? 0.55 : alpha; g.lineWidth = sounds ? width + 1.4 : width; g.beginPath(); 
+        // the chord opens from the hand
+        if (a && open) { const from = y + (lead.y - y) * open; g.moveTo(a, from); for (let n = 1; n <= 20; n++) g.lineTo(a + FAN * n / 20, from + (y - from) * ease(n / 20)); } else g.moveTo(a, y);
+        g.lineTo(Math.max(b, a && open ? a + FAN : 0), y); g.stroke(); }
       if (!last) { g.globalAlpha = 1; g.fillStyle = hues[i % 6]; g.fillRect(Math.round(x0) - 3, Math.round(y) - 3, 7, 7); }
     });
     g.globalAlpha = 1; g.lineWidth = 1;
     g.strokeStyle = colour('sweep');
     for (const x of last ? fingers.map(f => f.x * W) : [x0]) { g.beginPath(); g.moveTo(Math.round(x) + 0.5, 0); g.lineTo(Math.round(x) + 0.5, H); g.stroke(); }
+    const hand = colour('orange');
     for (const h of on.hands.values()) {
       const out = h.up ? 1 - (now - h.up) / FADE : 1;
-      g.strokeStyle = tx; g.lineWidth = 3; g.globalAlpha = Math.max(0, out);
+      g.strokeStyle = hand; g.lineWidth = 3; g.globalAlpha = Math.max(0, out);
       g.beginPath(); g.moveTo(h.x - (h.up ? (now - h.up) * SPEED : 0), h.y);
       for (let i = h.line.length - 1; i >= 0; i--) g.lineTo(h.x - (now - h.line[i][0]) * SPEED, h.line[i][1]);
       if (!still) g.stroke();
       g.globalAlpha = 1; g.lineWidth = 1;
       if (h.up) continue;
+      // the frame is on the finger, at once; the voice comes after it
       const glow = g.createRadialGradient(h.x, h.y, 0, h.x, h.y, 60);
-      glow.addColorStop(0, `color-mix(in srgb, ${tx} ${colour('halo')}, transparent)`); glow.addColorStop(1, 'transparent');
+      glow.addColorStop(0, `color-mix(in srgb, ${hand} ${colour('halo')}, transparent)`); glow.addColorStop(1, 'transparent');
       g.fillStyle = glow; g.fillRect(h.x - 60, h.y - 60, 120, 120);
-      g.fillStyle = tx; g.fillRect(Math.round(h.x) - 4, Math.round(h.y) - 4, 9, 9);
-      g.strokeRect(Math.round(h.x) - 25.5, Math.round(h.y) - 25.5, 51, 51);
+      g.strokeStyle = tx; g.fillStyle = hand; g.fillRect(Math.round(h.x) - 4, Math.round(h.y) - 4, 9, 9);
+      g.strokeRect(Math.round(h.x) - 28.5, Math.round(h.at) - 28.5, 57, 57);
     }
     strip(part, lanes, fingers, tx, colour);
     return on.hands.size > 0 || on.voices.some(v => now - v.since < GLIDE && !still);

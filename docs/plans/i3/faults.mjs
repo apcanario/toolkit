@@ -3,7 +3,7 @@
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const JS = 'lib/instruments/touch-pad.js', CSS = 'lib/instruments/instruments.css', PAD = 'lib/instruments/touch-pad.html';
+const JS = 'lib/instruments/touch-pad.js', CSS = 'lib/instruments/touch-pad.css', PAD = 'lib/instruments/touch-pad.html';
 export const FAULTS = [
   { name: 'the event leaves in a later task', file: JS, from: "      tell(finger, 'move', 'hand', { x: clamp((e.clientX", to: "      const { clientX, clientY } = e; setTimeout(() => tell(finger, 'move', 'hand', { x: clamp((clientX - r.left) / r.width), y: clamp(1 - (clientY - r.top) / r.height) })); if (0) tell(finger, 'move', 'hand', { x: clamp((e.clientX" },
   { name: 'up is low', file: JS, from: 'y: clamp(1 - (e.clientY - r.top) / r.height) };', to: 'y: clamp((e.clientY - r.top) / r.height) };' },
@@ -22,10 +22,10 @@ export const FAULTS = [
   { name: 'the focus stays on the axis that does not move', file: JS, from: 'if (range !== e.target) range.focus({ preventScroll: true });', to: '' },
   { name: 'the keys pass a lane', file: JS, from: 'Math.sign(by) * 3 : by)', to: 'Math.sign(by) * 3 : 2 * by)' },
   { name: 'a key that is held gives a finger that does not go up', file: JS, from: 'e.preventDefault(); if (!codes.size) letGo(); }', to: 'e.preventDefault(); codes.clear(); }' },
-  { name: 'a lost focus leaves the finger down', file: JS, from: 'fingers.get(KEYS)?.part === part) letGo(); },', to: 'false) letGo(); },' },
+  { name: 'a lost focus leaves the finger down', file: JS, from: 'if (fingers.get(KEYS)?.part === part) letGo(); },', to: '},' },
   { name: 'the change of a screen reader is lost', file: JS, from: "if (!axis || isControlled(part)) return;", to: 'return;' },
   { name: 'the range does not say its words', file: JS, from: "if (said) set(range, 'aria-valuetext', said);", to: "if (false) set(range, 'aria-valuetext', said);" },
-  { name: 'the names do not reach the ranges', file: JS, from: "give(range, 'aria-labelledby', idOf(label, root));", to: '' },
+  { name: 'the names do not reach the ranges', file: JS, from: "give(range, 'aria-labelledby', idOf(label, root));", to: ';' },
   { name: 'both axes are tab stops', file: JS, from: "ranges.forEach((r, i) => set(r, 'tabindex', i ? -1 : 0));", to: "ranges.forEach(r => set(r, 'tabindex', 0));" },
   { name: 'the app cannot refuse', file: JS, from: 'if (!send(part, detail) && !isControlled(part)) return false;', to: 'send(part, detail);' },
   { name: 'the library writes where the app draws', file: JS, from: 'if (isControlled(part)) return true;', to: '' },
@@ -36,11 +36,13 @@ export const FAULTS = [
   { name: 'a drag scrolls the page', file: CSS, from: '[data-part="touch-pad"] [data-el="surface"] { touch-action: none; }', to: '' },
   { name: 'the last lane keeps its light', file: JS, from: "else lane.removeAttribute('data-hit');", to: '' },
   { name: 'the part has no role', file: JS, from: "give(part, 'role', 'group');", to: '' },
+  { name: 'a tap leaves the mark of the focus', file: JS, from: 'tapped = true;', to: '' },
+  { name: 'the values stay with a finger that went up', file: JS, from: 'if (go && (home || left)) {', to: 'if (go && home) {' },
   { name: 'an axis is not a range', file: PAD, from: '<input data-el="y" type="range"', to: '<input data-el="y" type="number"' },
 ];
 
 const run = n => new Promise(done => {
-  const out = [], child = spawn('npx', ['playwright', 'test', 'lib-pads', '--project', 'chromium', '--grep-invert', 'the four looks', '--workers', '1', '--max-failures', '1', '--timeout', '9000', '--reporter', 'json', '--output', `/tmp/pads-fault-${n}`], { cwd: fileURLToPath(new URL('../../../ui/', import.meta.url)), env: { ...process.env, FAULT: String(n) } });
+  const out = [], child = spawn('npx', ['playwright', 'test', 'lib-pads', '--project', 'chromium', '--grep-invert', 'the four looks', '--workers', '1', '--max-failures', '1', '--timeout', '9000', '--reporter', 'json', '--output', `/tmp/pads-fault-${n}`], { cwd: fileURLToPath(new URL('../../../ui/', import.meta.url)), env: { ...process.env, FORCE_COLOR: '0', FAULT: String(n) } });
   child.stdout.on('data', d => out.push(d));
   child.on('close', () => {
     const red = []; let ran = false; const walk = s => { for (const x of s.specs ?? []) for (const { status, error } of x.tests.flatMap(t => t.results)) { if (status === 'passed') ran = true; if (status === 'failed' || status === 'timedOut') red.push([x.title, error?.message ?? '']); } (s.suites ?? []).forEach(walk); };

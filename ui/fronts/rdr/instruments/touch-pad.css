@@ -8,11 +8,11 @@
 .pitch { position: absolute; left: 0; right: 0; bottom: calc(var(--at) * 100%); height: 1px; background: var(--thin); font-size: 9px; line-height: 1px; color: transparent; text-indent: 8px; white-space: nowrap; }
 .pitch[data-wide] { background: linear-gradient(var(--note-line), var(--note-line)) 34px 0 / 100% 100% no-repeat; color: var(--mut); }
 /* the keys: the outline of the app, and a hollow square at the place where a finger comes down */
-.plot:has(:focus-visible) { outline: 1px solid var(--tx); outline-offset: 2px; }
-.plot:has(:focus-visible)::after { content: ""; position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 17px; height: 17px; translate: -50% 50%; border: 1px solid var(--tx); }
-.plot:has(:focus-visible)::before { content: ""; position: absolute; background: var(--tx); }
-.plot:has([data-el="x"]:focus-visible)::before { left: calc(var(--x) * 100%); bottom: 0; width: 1px; height: 14px; }
-.plot:has([data-el="y"]:focus-visible)::before { bottom: calc(var(--y) * 100%); right: 0; height: 1px; width: 14px; }
+[data-focus] .plot { outline: 1px solid var(--tx); outline-offset: 2px; }
+[data-focus] .plot::after { content: ""; position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 17px; height: 17px; translate: -50% 50%; border: 1px solid var(--tx); }
+[data-focus] .plot::before { content: ""; position: absolute; background: var(--tx); }
+[data-focus="x"] .plot::before { left: calc(var(--x) * 100%); bottom: 0; width: 1px; height: 14px; }
+[data-focus="y"] .plot::before { bottom: calc(var(--y) * 100%); right: 0; height: 1px; width: 14px; }
 /* a name that would be cut by the edge is not there, as in the app */
 .pitch { opacity: clamp(0, (.975 - var(--at)) * 1000, 1); }
 .instrument[aria-disabled="true"] { opacity: var(--dim); }

@@ -1,0 +1,6 @@
+/* What the pads need to work, and no look. A finger on the surface plays; beside it the page scrolls. What lies on the surface takes no touch: the surface has it all */
+:where([data-part="touch-pad"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+[data-part="touch-pad"] [data-el="surface"] { touch-action: none; }
+[data-part="touch-pad"] [data-el="surface"] * { pointer-events: none; }
+/* the ranges are there for the keys and for a screen reader; the look draws the values, and the mark of the focus */
+:where([data-part="touch-pad"] :is([data-el="x"], [data-el="y"])) { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }

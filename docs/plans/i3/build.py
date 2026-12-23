@@ -38,9 +38,9 @@ def pad(name, release, fingers, x, y, lanes=""):
 DATA = {
     ("rdr", "touch-pad"): pad("Pad", "none", 4, ("Brightness", 0, 100, 1, 50, ""), ("Pitch", 53, 79, "any", 66, ""), RDR),
     ("ram", "touch-pad"): pad("Effort and worth", "stay", 1, ("Effort", 0, 10, 1, 6, ""), ("Worth", 0, 10, 1, 7, "")),
-    ("scifi", "touch-pad"): pad("Course", "home", 3, ("Bearing", -45, 45, 1, 0, "{value}°"), ("Elevation", -30, 30, 1, 0, "{value}°")),
+    ("scifi", "touch-pad"): pad("Course", "home", 4, ("Bearing", -45, 45, 1, 0, "{value}°"), ("Elevation", -30, 30, 1, 0, "{value}°")),
 }
-FINGERS = {("rdr", "harmony-pad"): 4, ("scifi", "harmony-pad"): 3}
+FINGERS = {("rdr", "harmony-pad"): 4, ("scifi", "harmony-pad"): 4}
 
 
 def dress(bare: str, look: str) -> str:
@@ -70,7 +70,7 @@ def dress(bare: str, look: str) -> str:
 
 
 def page() -> str:
-    lib = board.small((UI / "lib" / "lib.css").read_text("utf-8") + (LIB / "instruments.css").read_text("utf-8"))
+    lib = board.small((UI / "lib" / "lib.css").read_text("utf-8") + (LIB / "touch-pad.css").read_text("utf-8"))
     head, sections, script, names = [], [], [pan.module(UI / "lib" / "core.js", "core"), pan.module(LIB / "touch-pad.js", "pads")], []
     for part, title in PADS:
         bare, groups = (LIB / f"{part}.html").read_text("utf-8"), []

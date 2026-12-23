@@ -1,5 +1,5 @@
-/* ram, the harmony pad: the groups of Parked. A note that fits the chord is a band in its hue, its name in capitals; a note between is a line of the list, in the serif. The band under the finger is
-   black, as all that is chosen in ram, and a cream square with a rule stands in it: it goes with the finger from left to right, and from slot to slot it jumps. It is never between two.
+/* ram, the harmony pad: the groups of Parked. A note that fits the chord is a band in its hue, its name in capitals; a note between is a line of the list, in the serif. The band under the finger
+   turns its ink round, as all that is chosen in ram, black by day and cream by night, and a square with a rule stands in it: it goes with the finger from left to right, and from slot to slot it jumps. It is never between two.
    Model, github.com/apcanario/ram at 2e309fa: www/js/app.js:671 (parkedGroup), www/css/app.css:274-300 (.ptile, .prow); chosen is black: app.css:85; the head with the date: app.css:69-75.
    Colours, sizes and rules: www/css/tokens.css. */
 .groups { height: 100%; }
@@ -10,10 +10,12 @@
 .band[data-wide] { flex-grow: 3; font: 400 var(--text-band)/1 var(--head); text-transform: uppercase; color: var(--press); background: var(--c); border-color: var(--press); }
 .band:nth-child(1 of [data-wide]) { --c: var(--work); } .band:nth-child(2 of [data-wide]) { --c: var(--coaching); } .band:nth-child(3 of [data-wide]) { --c: var(--personal); } .band:nth-child(4 of [data-wide]) { --c: var(--work); }
 .band:nth-last-child(1 of [data-el="lane"]) { border-top: 0; }
-.band[data-hit] { background: var(--press); color: var(--stock); }
-.token { display: none; position: absolute; left: clamp(26px, var(--x) * 100%, 100% - 26px); top: var(--mid, 50%); width: 52px; height: 52px; translate: -50% -50%; background: linear-gradient(var(--press), var(--press)) center / 6px 24px no-repeat, var(--stock); border: var(--line-width-strong) solid var(--press); }
+.band[data-hit] { background: var(--fill); color: var(--on-fill); }
+/* the square would cover the name: the name of the band is at the other end */
+.bands[data-left] .band[data-hit] { justify-content: flex-end; }
+.token { display: none; position: absolute; left: clamp(26px, var(--x) * 100%, 100% - 26px); top: var(--mid, 50%); width: 52px; height: 52px; translate: -50% -50%; background: linear-gradient(var(--fill), var(--fill)) center / 6px 24px no-repeat, var(--on-fill); border: var(--line-width-strong) solid var(--fill); }
 .token[data-down] { display: block; }
-.bands:has(:focus-visible) { outline: var(--line-width-strong) solid var(--text); outline-offset: -6px; }
-.bands:has(:focus-visible)::after { content: ""; position: absolute; background: var(--press); outline: var(--line-width) solid var(--stock); }
-.bands:has([data-el="x"]:focus-visible)::after { left: calc(var(--x) * 100%); bottom: 0; width: 6px; height: 24px; margin-left: -3px; } .bands:has([data-el="y"]:focus-visible)::after { bottom: calc(var(--y) * 100%); right: 0; height: 6px; width: 24px; margin-bottom: -3px; }
+[data-focus] .bands { outline: var(--line-width-strong) solid var(--text); outline-offset: -6px; }
+[data-focus] .bands::after { content: ""; position: absolute; background: var(--press); outline: var(--line-width) solid var(--stock); }
+[data-focus="x"] .bands::after { left: calc(var(--x) * 100%); bottom: 0; width: 6px; height: 24px; margin-left: -3px; } [data-focus="y"] .bands::after { bottom: calc(var(--y) * 100%); right: 0; height: 6px; width: 24px; margin-bottom: -3px; }
 .groups[aria-disabled="true"] .bands { opacity: var(--dim); }

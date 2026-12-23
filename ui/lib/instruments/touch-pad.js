@@ -11,12 +11,12 @@ import { all, define, give, idOf, isControlled, isOff, named, partOf, send, set,
 const PART = 'touch-pad', AXES = ['x', 'y'], SPOKEN = 400; // ms that a change of a screen reader holds the pad
 const fingers = new Map(), codes = new Set(), lanes = new WeakMap(), worn = new WeakMap(); // pointerId, or KEYS -> finger; keys that are down; part -> its lanes as last seen; part -> its drawing
 const KEYS = 'keys', low = matchMedia('(prefers-reduced-motion: reduce)');
-let spoken = 0;
+let spoken = 0, turns = 0, tapped = false;
 
 /** The system asks for less motion, or the app does (data-still). */
 export const isStill = part => low.matches || part.hasAttribute('data-still');
 export const lanesOf = part => all(part, '[data-el="lane"]');
-/** The fingers that are on a part now: { slot, x, y, lane, by, since }, x and y 0 to 1 from the left and from the foot. */
+/** The fingers that are on a part now: { slot, x, y, lane, by, since, turn }, x and y 0 to 1 from the left and from the foot. The one with the highest turn moved last: the values are its. */
 export const fingersOf = part => [...fingers.values()].filter(f => f.part === part).sort((a, b) => a.slot - b.slot);
 const clamp = v => Math.min(1, Math.max(0, v));
 const property = (el, name, value) => { if (el.style.getPropertyValue(name) !== String(value)) el.style.setProperty(name, value); };
@@ -99,7 +99,7 @@ function tell(finger, phase, by, to) {
   // crossed: the finger is in another lane than at its last event
   const detail = { phase, finger: slot, x, y, at: { ...to }, lane: laneValue(lane), crossed: !!lane && lane !== finger.lane, by, item: lane };
   if (!send(part, detail) && !isControlled(part)) return false;
-  Object.assign(finger, to, { lane, by });
+  Object.assign(finger, to, { lane, by, turn: ++turns });
   if (isControlled(part)) return true;
   put(part, to);
   words(part, lane);
@@ -121,12 +121,13 @@ function up(id) {
   const finger = fingers.get(id);
   if (!finger) return;
   fingers.delete(id);
-  const { part, slot, lane, by } = finger, home = part.dataset.release === 'home' && !fingersOf(part).length;
-  const to = home ? { x: homeOf(named(part, 'x')), y: homeOf(named(part, 'y')) } : { x: finger.x, y: finger.y };
+  // the values are those of a finger that is still down, the one that moved last
+  const { part, slot, lane, by } = finger, left = fingersOf(part).sort((a, b) => b.turn - a.turn)[0], home = part.dataset.release === 'home' && !left;
+  const to = home ? { x: homeOf(named(part, 'x')), y: homeOf(named(part, 'y')) } : { x: (left ?? finger).x, y: (left ?? finger).y };
   const detail = { phase: 'up', finger: slot, x: valueAt(named(part, 'x'), to.x), y: valueAt(named(part, 'y'), to.y), at: to, lane: laneValue(lane), crossed: false, by, item: lane };
   const go = send(part, detail);
   if (isControlled(part)) return;
-  if (go && home) { put(part, to); words(part, lanesOf(part).length ? laneAt(part, to.y) : null); }
+  if (go && (home || left)) { put(part, to); words(part, lanesOf(part).length ? laneAt(part, to.y) : null); }
   show(part);
   worn.get(part)?.look.move?.(part, finger, detail, isStill(part));
 }
@@ -197,12 +198,16 @@ define(PART, {
       const part = partOf(e, PART);
       if (!part || e.button || offPart(part) || !named(part, 'surface')?.contains(e.target)) return;
       e.preventDefault();
+      part.removeAttribute('data-focus');
+      tapped = true;
       AXES.map(a => named(part, a)).find(r => r.tabIndex === 0)?.focus({ preventScroll: true });
+      tapped = false;
     },
     keydown(e) {
       const part = partOf(e, PART), axis = axisOf(e, part);
       if (!axis || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || offPart(part)) return;
       const to = whereNow(part), ways = { ArrowRight: ['x', 1], ArrowLeft: ['x', -1], ArrowUp: ['y', 1], ArrowDown: ['y', -1], PageUp: [axis, 10], PageDown: [axis, -10], Home: [axis, -Infinity], End: [axis, Infinity] }[e.key];
+      set(part, 'data-focus', axis);
       if (!ways && e.key !== 'Enter' && e.key !== ' ') return;
       e.preventDefault();
       if (ways) {
@@ -229,9 +234,9 @@ define(PART, {
       clearTimeout(spoken);
       spoken = setTimeout(letGo, SPOKEN);
     },
-    focusin(e) { const part = partOf(e, PART), axis = axisOf(e, part); if (axis) for (const a of AXES) set(named(part, a), 'tabindex', a === axis ? 0 : -1); },
+    focusin(e) { const part = partOf(e, PART), axis = axisOf(e, part); if (!axis) return; for (const a of AXES) set(named(part, a), 'tabindex', a === axis ? 0 : -1); if (!tapped) set(part, 'data-focus', axis); },
     // a key that is held when the focus goes says no keyup here
-    focusout(e) { const part = partOf(e, PART); if (part && !part.contains(e.relatedTarget) && fingers.get(KEYS)?.part === part) letGo(); },
+    focusout(e) { const part = partOf(e, PART); if (!part || part.contains(e.relatedTarget)) return; part.removeAttribute('data-focus'); if (fingers.get(KEYS)?.part === part) letGo(); },
     // after the event: only then the ranges have their first values
     reset({ target }) { setTimeout(() => { for (const el of all(target, `[data-part="${PART}"]`)) sync(el); }); },
   },

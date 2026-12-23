@@ -10,9 +10,9 @@
 .hlane[data-hit] { background: var(--teal); } .hlane[data-wide][data-hit] { color: var(--on); }
 .hdot { display: none; position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 22px; height: 22px; margin: 0 0 -11px -11px; border-radius: 50%; border: var(--stroke-line) solid var(--wtx); }
 .hdot[data-down] { display: block; }
-.hlanes:has(:focus-visible) { outline: 2.5px solid var(--ink); outline-offset: 1.5px; }
+[data-focus] .hlanes { outline: 2.5px solid var(--ink); outline-offset: 1.5px; }
 /* the keys: the place where the finger comes down, and the axis that moves */
-.hlanes:has(:focus-visible)::after { content: ""; position: absolute; background: var(--wtx); border-radius: 2px; }
-.hlanes:has([data-el="x"]:focus-visible)::after { left: calc(var(--x) * 100%); bottom: 0; top: 0; width: 2px; margin-left: -1px; }
-.hlanes:has([data-el="y"]:focus-visible)::after { bottom: calc(var(--y) * 100%); right: 0; width: 26px; height: 4px; margin-bottom: -2px; }
+[data-focus] .hlanes::after { content: ""; position: absolute; background: var(--wtx); border-radius: 2px; }
+[data-focus="x"] .hlanes::after { left: calc(var(--x) * 100%); bottom: 0; top: 0; width: 2px; margin-left: -1px; }
+[data-focus="y"] .hlanes::after { bottom: calc(var(--y) * 100%); right: 0; width: 26px; height: 4px; margin-bottom: -2px; }
 .hpad[aria-disabled="true"] .hlanes { opacity: .45; }

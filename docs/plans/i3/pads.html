@@ -50,9 +50,6 @@ figure { min-width: 0; } figcaption { padding-bottom: 6px; color: var(--quiet); 
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
-:where([data-part="handpan"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="handpan"] [data-el="field"] { touch-action: none; }
-:where([data-part="handpan"] :is(canvas, i, svg)) { pointer-events: none; }
 :where([data-part="touch-pad"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="touch-pad"] [data-el="surface"] { touch-action: none; }
 [data-part="touch-pad"] [data-el="surface"] * { pointer-events: none; }
@@ -385,19 +382,16 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 .ink { position: absolute; inset: 0; width: 100%; height: 100%; }
 .pitch { position: absolute; left: 0; right: 0; bottom: calc(var(--at) * 100%); height: 1px; background: var(--thin); font-size: 9px; line-height: 1px; color: transparent; text-indent: 8px; white-space: nowrap; }
 .pitch[data-wide] { background: linear-gradient(var(--note-line), var(--note-line)) 34px 0 / 100% 100% no-repeat; color: var(--mut); }
-.plot:has(:focus-visible) { outline: 1px solid var(--tx); outline-offset: 2px; }
-.plot:has(:focus-visible)::after { content: ""; position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 17px; height: 17px; translate: -50% 50%; border: 1px solid var(--tx); }
-.plot:has(:focus-visible)::before { content: ""; position: absolute; background: var(--tx); }
-.plot:has([data-el="x"]:focus-visible)::before { left: calc(var(--x) * 100%); bottom: 0; width: 1px; height: 14px; }
-.plot:has([data-el="y"]:focus-visible)::before { bottom: calc(var(--y) * 100%); right: 0; height: 1px; width: 14px; }
+[data-focus] .plot { outline: 1px solid var(--tx); outline-offset: 2px; }
+[data-focus] .plot::after { content: ""; position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 17px; height: 17px; translate: -50% 50%; border: 1px solid var(--tx); }
+[data-focus] .plot::before { content: ""; position: absolute; background: var(--tx); }
+[data-focus="x"] .plot::before { left: calc(var(--x) * 100%); bottom: 0; width: 1px; height: 14px; }
+[data-focus="y"] .plot::before { bottom: calc(var(--y) * 100%); right: 0; height: 1px; width: 14px; }
 .pitch { opacity: clamp(0, (.975 - var(--at)) * 1000, 1); }
 .instrument[aria-disabled="true"] { opacity: var(--dim); }</style><div data-part="touch-pad" data-el="touch-pad" aria-label="Pad" data-release="none" class="instrument"><div data-el="surface" class="plot"><span data-el="lane" data-value="53" data-at="53" class="pitch">F3</span><span data-el="lane" data-value="55" data-at="55" data-wide class="pitch">G3</span><span data-el="lane" data-value="57" data-at="57" data-wide class="pitch">A3</span><span data-el="lane" data-value="59" data-at="59" class="pitch">B3</span><span data-el="lane" data-value="60" data-at="60" data-wide class="pitch">C4</span><span data-el="lane" data-value="62" data-at="62" class="pitch">D4</span><span data-el="lane" data-value="64" data-at="64" data-wide class="pitch">E4</span><span data-el="lane" data-value="65" data-at="65" class="pitch">F4</span><span data-el="lane" data-value="67" data-at="67" data-wide class="pitch">G4</span><span data-el="lane" data-value="69" data-at="69" data-wide class="pitch">A4</span><span data-el="lane" data-value="71" data-at="71" class="pitch">B4</span><span data-el="lane" data-value="72" data-at="72" data-wide class="pitch">C5</span><span data-el="lane" data-value="74" data-at="74" class="pitch">D5</span><span data-el="lane" data-value="76" data-at="76" data-wide class="pitch">E5</span><span data-el="lane" data-value="77" data-at="77" class="pitch">F5</span><span data-el="lane" data-value="79" data-at="79" data-wide class="pitch">G5</span><canvas class="ink" aria-hidden="true"></canvas><i data-el="finger"></i><i data-el="finger"></i><i data-el="finger"></i><i data-el="finger"></i><input data-el="x" type="range" aria-label="Brightness" min="0" max="100" step="1" value="50"><input data-el="y" type="range" aria-label="Pitch" min="53" max="79" step="any" value="66"></div></div></template></div></figure><figure><figcaption>groovebox</figcaption><div class="host" data-look="grv" data-pad="touch-pad"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
-:where([data-part="handpan"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="handpan"] [data-el="field"] { touch-action: none; }
-:where([data-part="handpan"] :is(canvas, i, svg)) { pointer-events: none; }
 :where([data-part="touch-pad"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="touch-pad"] [data-el="surface"] { touch-action: none; }
 [data-part="touch-pad"] [data-el="surface"] * { pointer-events: none; }
@@ -639,21 +633,17 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 flex: 1; min-height: 120px; background: radial-gradient(circle 1px at 50% 50%, var(--dotc) 96%, transparent) 0 0 / 13px 13px, var(--win); }
 .hx, .hy { position: absolute; background: color-mix(in srgb, var(--wmut) 50%, var(--win) 50%); }
 .hx { left: 0; right: 0; top: var(--top); height: 1px; } .hy { top: 0; bottom: 0; left: var(--left); width: 1px; }
-[data-down] :is(.hx, .hy) { background: var(--wtx); }
 .dot { position: absolute; left: var(--left); top: var(--top); width: var(--hd); height: var(--hd); margin: calc(var(--hd) / -2) 0 0 calc(var(--hd) / -2); border-radius: 50%; background: var(--orange); }
 .dot ~ .dot { display: none; } .dot[data-down] { display: block; }
 .word { position: absolute; z-index: 1; border-radius: var(--r); background: color-mix(in srgb, var(--win) 85%, transparent); color: var(--wmut); padding: var(--space-1) var(--space-3); font-size: var(--type-13); font-weight: 400; line-height: 1.2; }
 .lx, .ly { left: 12px; } .ly { top: 11px; } .lx { bottom: 11px; }
 .rv { right: 12px; bottom: 10px; color: var(--wtx); font-size: var(--type-14); font-variant-numeric: tabular-nums; text-transform: none; } .rv > output + output::before { content: " · "; }
-.xy:has(:focus-visible) { outline: 2.5px solid var(--ink); outline-offset: 1.5px; }
-.xy:has([data-el="x"]:focus-visible) .lx, .xy:has([data-el="y"]:focus-visible) .ly { background: var(--wtx); color: var(--win); font-weight: 700; }
+[data-focus] .xy { outline: 2.5px solid var(--ink); outline-offset: 1.5px; }
+[data-focus="x"] .xy .lx, [data-focus="y"] .xy .ly { background: var(--wtx); color: var(--win); font-weight: 700; }
 .plate[aria-disabled="true"] .xy { opacity: .45; }</style><div data-part="touch-pad" data-el="touch-pad" aria-label="Filter" data-release="stay" class="tile plate"><div data-el="surface" class="win xy"><i class="hx"></i><i class="hy"></i><i data-el="finger" class="dot"></i><span data-el="y-label" class="word ly">Edge</span><span data-el="x-label" class="word lx">Tone</span><span class="word rv"><output data-el="x-value">70</output><output data-el="y-value">20</output></span><input data-el="x" type="range" min="0" max="100" value="70"><input data-el="y" type="range" min="0" max="100" value="20"></div></div></template></div></figure><figure><figcaption>ram</figcaption><div class="host" data-look="ram" data-pad="touch-pad"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
-:where([data-part="handpan"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="handpan"] [data-el="field"] { touch-action: none; }
-:where([data-part="handpan"] :is(canvas, i, svg)) { pointer-events: none; }
 :where([data-part="touch-pad"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="touch-pad"] [data-el="surface"] { touch-action: none; }
 [data-part="touch-pad"] [data-el="surface"] * { pointer-events: none; }
@@ -896,7 +886,7 @@ background: var(--ground);
 .q { position: absolute; } .q1, .q3 { left: 0; right: calc(100% - var(--left)); } .q2, .q4 { left: var(--left); right: 0; } .q1, .q2 { top: 0; bottom: var(--foot); } .q3, .q4 { bottom: 0; top: calc(100% - var(--foot)); }
 .q1 { background: var(--work); } .q2 { background: var(--personal); } .q3 { background: var(--family); } .q4 { background: var(--sports); }
 .axis { position: absolute; font: 400 var(--text-date)/.92 var(--head); text-transform: uppercase; color: var(--press); }
-.up { left: calc(var(--target) + var(--space-edge)); top: var(--space-edge); } .along { right: var(--space-edge); bottom: calc(var(--target) + var(--space-inner)); }
+.up { left: calc(var(--target) + var(--space-edge)); top: var(--space-edge); } .along { left: 60%; bottom: calc(var(--target) + var(--space-inner)); }
 .cut-x, .cut-y { position: absolute; background: var(--press); }
 .cut-x { top: 0; bottom: 0; left: var(--left); width: var(--w); margin-left: calc(var(--w) / -2); } .cut-y { left: 0; right: 0; bottom: var(--foot); height: var(--w); margin-bottom: calc(var(--w) / -2); }
 .count { position: absolute; width: var(--target); height: var(--target); display: grid; place-items: center; font: 400 var(--text-lead)/1 var(--head); color: var(--press); background: var(--stock); border: var(--rule); }
@@ -907,15 +897,12 @@ background: var(--ground);
 .crossing[data-down] .day-of { --w: calc(2 * var(--line-width-strong)); }
 .crossing[data-down] .count { background: var(--press); color: var(--stock); }
 .hold[data-down] { display: block; width: 76px; height: 76px; background: var(--press); outline: var(--line-width) solid var(--stock); outline-offset: -8px; }
-.day-of:has(:focus-visible) { outline: var(--line-width-strong) solid var(--press); outline-offset: -6px; }
-.day-of:has([data-el="x"]:focus-visible) .at-x, .day-of:has([data-el="y"]:focus-visible) .at-y { background: var(--press); color: var(--stock); outline: var(--line-width) solid var(--stock); outline-offset: -5px; }
+[data-focus] .day-of { outline: var(--line-width-strong) solid var(--press); outline-offset: -6px; }
+[data-focus="x"] .day-of .at-x, [data-focus="y"] .day-of .at-y { background: var(--press); color: var(--stock); outline: var(--line-width) solid var(--stock); outline-offset: -5px; }
 .crossing[aria-disabled="true"] .day-of { opacity: var(--dim); }</style><div data-part="touch-pad" data-el="touch-pad" aria-label="Effort and worth" data-release="stay" class="tile flush crossing"><div data-el="surface" class="day-of"><i class="q q1"></i><i class="q q2"></i><i class="q q3"></i><i class="q q4"></i><span data-el="y-label" class="axis up">Worth</span><span data-el="x-label" class="axis along">Effort</span><i class="cut-x"></i><i class="cut-y"></i><output data-el="y-value" class="count at-y">7</output><output data-el="x-value" class="count at-x">6</output><i data-el="finger" class="hold"></i><input data-el="x" type="range" aria-label="Effort" min="0" max="10" step="1" value="6"><input data-el="y" type="range" aria-label="Worth" min="0" max="10" step="1" value="7"></div></div></template></div></figure></div></div><div class="group" role="group" aria-label="Touch pad, Playground systems"><h3>Playground systems</h3><div class="row"><figure><figcaption>scifi</figcaption><div class="host" data-look="scifi" data-pad="touch-pad"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
-:where([data-part="handpan"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="handpan"] [data-el="field"] { touch-action: none; }
-:where([data-part="handpan"] :is(canvas, i, svg)) { pointer-events: none; }
 :where([data-part="touch-pad"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="touch-pad"] [data-el="surface"] { touch-action: none; }
 [data-part="touch-pad"] [data-el="surface"] * { pointer-events: none; }
@@ -1146,24 +1133,22 @@ path { vector-effect: non-scaling-stroke; }
 .mark-x, .mark-y { position: absolute; background: var(--words); transition: scale var(--near) var(--seat); }
 .mark-x { left: calc(var(--px, var(--x)) * 100%); bottom: 0; width: 2px; height: 26px; margin-left: -1px; transform-origin: 50% 100%; } .mark-y { bottom: calc(var(--py, var(--y)) * 100%); left: 0; height: 2px; width: 26px; margin-bottom: -1px; transform-origin: 0 50%; }
 [data-down] .mark-x { scale: 1.5 1.3; } [data-down] .mark-y { scale: 1.3 1.5; }
-.says { position: absolute; display: grid; gap: 0; } .top { left: 22px; top: 14px; } .foot { right: 16px; bottom: 20px; text-align: right; }
+.says { position: absolute; display: grid; padding: 4px 14px; margin: -4px -14px; background: radial-gradient(closest-side, var(--air) 30%, transparent); } .top { left: 22px; top: 14px; } .foot { right: 16px; bottom: 20px; text-align: right; }
+.cloth[data-near="top"] .top { left: auto; right: 16px; text-align: right; } .cloth[data-near="foot"] .foot { right: auto; left: 44px; text-align: left; }
 .figure-of { font-size: 40px; line-height: 1.05; font-weight: 200; letter-spacing: -.02em; }
 .rest, .aim { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 88px; height: 88px; margin: 0 0 -44px -44px; }
 .rest { width: 34px; height: 34px; margin: 0 0 -17px -17px; transition: opacity var(--fold) var(--fold); } [data-down] .rest { opacity: 0; transition: none; }
 .aim > .lock { --tone: var(--signal); --off: 26px; --corner: 16px; opacity: 0; } .aim > .lock::before { border-width: 2px; }
 .aim > .lock { transition: inset var(--near) var(--seat), opacity var(--near); } .aim[data-down] > .lock { --off: 0px; opacity: 1; }
-.cloth:has(:focus-visible) { outline: 2px solid var(--words); outline-offset: -3px; }
-.cloth:has([data-el="x"]:focus-visible) .mark-x, .cloth:has([data-el="y"]:focus-visible) .mark-y { background: var(--signal); }
-.cloth:has([data-el="x"]:focus-visible) .foot, .cloth:has([data-el="y"]:focus-visible) .top { text-decoration: underline 2px var(--signal); text-underline-offset: 5px; }
+[data-focus] .cloth { outline: 2px solid var(--words); outline-offset: -3px; }
+[data-focus="x"] .cloth .mark-x, [data-focus="y"] .cloth .mark-y { background: var(--signal); }
+[data-focus="x"] .cloth .foot, [data-focus="y"] .cloth .top { text-decoration: underline 2px var(--signal); text-underline-offset: 5px; }
 .well[aria-disabled="true"] { opacity: .45; }
-@media (prefers-reduced-motion: reduce) { .aim > .lock, .mark-x, .mark-y, .rest { transition: none; } .aim > .lock { --off: 0px; } }</style><div data-part="touch-pad" data-el="touch-pad" aria-label="Course" data-release="home" class="air well"><div data-el="surface" class="cloth"><canvas class="light" aria-hidden="true"></canvas><i class="edge-y"><i class="mark-y"></i></i><i class="edge-x"><i class="mark-x"></i></i><span class="says top"><span data-el="y-label">Elevation</span><output data-el="y-value" class="figure-of">0°</output></span><span class="says foot"><span data-el="x-label">Bearing</span><output data-el="x-value" class="figure-of">0°</output></span><i class="rest"><i class="lock"></i></i><i data-el="finger" class="aim"><i class="lock"></i></i><i data-el="finger" class="aim"><i class="lock"></i></i><i data-el="finger" class="aim"><i class="lock"></i></i><input data-el="x" type="range" aria-label="Bearing" min="-45" max="45" step="1" value="0" data-text="{value}°"><input data-el="y" type="range" aria-label="Elevation" min="-30" max="30" step="1" value="0" data-text="{value}°"></div></div></template></div></figure></div></div></div></section>
+@media (prefers-reduced-motion: reduce) { .aim > .lock, .mark-x, .mark-y, .rest { transition: none; } .aim > .lock { --off: 0px; } }</style><div data-part="touch-pad" data-el="touch-pad" aria-label="Course" data-release="home" class="air well"><div data-el="surface" class="cloth"><canvas class="light" aria-hidden="true"></canvas><i class="edge-y"><i class="mark-y"></i></i><i class="edge-x"><i class="mark-x"></i></i><span class="says top"><span data-el="y-label">Elevation</span><output data-el="y-value" class="figure-of">0°</output></span><span class="says foot"><span data-el="x-label">Bearing</span><output data-el="x-value" class="figure-of">0°</output></span><i class="rest"><i class="lock"></i></i><i data-el="finger" class="aim"><i class="lock"></i></i><i data-el="finger" class="aim"><i class="lock"></i></i><i data-el="finger" class="aim"><i class="lock"></i></i><i data-el="finger" class="aim"><i class="lock"></i></i><input data-el="x" type="range" aria-label="Bearing" min="-45" max="45" step="1" value="0" data-text="{value}°"><input data-el="y" type="range" aria-label="Elevation" min="-30" max="30" step="1" value="0" data-text="{value}°"></div></div></template></div></figure></div></div></div></section>
 <section class="harmony-pad"><h2>Harmony pad</h2><div class="groups"><div class="group" role="group" aria-label="Harmony pad, Apps"><h3>Apps</h3><div class="row"><figure><figcaption>rdr</figcaption><div class="host" data-look="rdr" data-pad="harmony-pad"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
-:where([data-part="handpan"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="handpan"] [data-el="field"] { touch-action: none; }
-:where([data-part="handpan"] :is(canvas, i, svg)) { pointer-events: none; }
 :where([data-part="touch-pad"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="touch-pad"] [data-el="surface"] { touch-action: none; }
 [data-part="touch-pad"] [data-el="surface"] * { pointer-events: none; }
@@ -1496,11 +1481,11 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 .ink { position: absolute; inset: 0; width: 100%; height: 100%; }
 .pitch { position: absolute; left: 0; right: 0; bottom: calc(var(--at) * 100%); height: 1px; background: var(--thin); font-size: 9px; line-height: 1px; color: transparent; text-indent: 8px; white-space: nowrap; }
 .pitch[data-wide] { background: linear-gradient(var(--note-line), var(--note-line)) 34px 0 / 100% 100% no-repeat; color: var(--mut); }
-.plot:has(:focus-visible) { outline: 1px solid var(--tx); outline-offset: 2px; }
-.plot:has(:focus-visible)::after { content: ""; position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 17px; height: 17px; translate: -50% 50%; border: 1px solid var(--tx); }
-.plot:has(:focus-visible)::before { content: ""; position: absolute; background: var(--tx); }
-.plot:has([data-el="x"]:focus-visible)::before { left: calc(var(--x) * 100%); bottom: 0; width: 1px; height: 14px; }
-.plot:has([data-el="y"]:focus-visible)::before { bottom: calc(var(--y) * 100%); right: 0; height: 1px; width: 14px; }
+[data-focus] .plot { outline: 1px solid var(--tx); outline-offset: 2px; }
+[data-focus] .plot::after { content: ""; position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 17px; height: 17px; translate: -50% 50%; border: 1px solid var(--tx); }
+[data-focus] .plot::before { content: ""; position: absolute; background: var(--tx); }
+[data-focus="x"] .plot::before { left: calc(var(--x) * 100%); bottom: 0; width: 1px; height: 14px; }
+[data-focus="y"] .plot::before { bottom: calc(var(--y) * 100%); right: 0; height: 1px; width: 14px; }
 .pitch { opacity: clamp(0, (.975 - var(--at)) * 1000, 1); }
 .instrument[aria-disabled="true"] { opacity: var(--dim); }
 .bloomed { display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--bg); }
@@ -1509,19 +1494,16 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 .now-is { font-size: 26px; line-height: 1; font-weight: 700; letter-spacing: 0; text-transform: none; }
 .stage { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column-reverse; overflow: hidden; border: 1px solid var(--rule);
 background: linear-gradient(var(--lattice) 1px, transparent 1px) 50% 50% / 22px 22px, linear-gradient(90deg, var(--lattice) 1px, transparent 1px) 50% 50% / 22px 22px, radial-gradient(70% 60% at 78% 26%, color-mix(in srgb, var(--orange) var(--cloud), transparent), transparent), radial-gradient(60% 50% at 20% 80%, color-mix(in srgb, var(--purple) var(--cloud), transparent), transparent), var(--bg); }
-.voice { flex: 1 1 0; min-height: 0; position: relative; display: flex; align-items: center; padding-left: 8px; font-size: 9px; line-height: 1; color: transparent; white-space: nowrap; }
-.voice[data-wide] { flex-grow: 3; color: var(--mut); padding-bottom: 14px; } .voice[data-wide][data-hit] { color: var(--tx); }
-.voice:not([data-wide])[data-hit] { color: var(--tx); padding-bottom: 14px; }
+.voice { flex: 1 1 0; min-height: 0; position: relative; display: flex; align-items: center; padding: 0 0 15px 8px; font-size: 11px; line-height: 1; color: transparent; white-space: nowrap; }
+.voice[data-wide] { flex-grow: 3; color: var(--mut); } .voice[data-wide][data-hit] { color: var(--tx); }
+.voice:not([data-wide])[data-hit] { color: var(--tx); }
 .ruler { flex: none; display: block; width: 100%; height: 28px; border: 1px solid var(--rule); }
-.stage:has(:focus-visible) { outline: 1px solid var(--tx); outline-offset: 2px; }
-.stage:has([data-el="y"]:focus-visible)::after { content: ""; position: absolute; right: 0; bottom: calc(var(--y) * 100%); width: 14px; height: 1px; background: var(--tx); }
-.stage:has([data-el="x"]:focus-visible)::after { content: ""; position: absolute; left: calc(var(--x) * 100%); bottom: 0; width: 1px; height: 14px; background: var(--tx); }</style><div data-part="touch-pad" data-el="touch-pad" aria-label="Harmony" data-release="none" class="instrument bloomed"><p data-el="chord" class="sub heading"><span data-el="now" class="now-is">D</span><span data-el="next" class="next-is">A</span></p><div data-el="surface" class="stage"><canvas class="ink" aria-hidden="true"></canvas><span data-el="lane" data-value="62" data-wide class="voice">D · root</span><span data-el="lane" data-value="64" class="voice">E</span><span data-el="lane" data-value="66" data-wide class="voice">F# · 3rd</span><span data-el="lane" data-value="67" class="voice">G</span><span data-el="lane" data-value="69" data-wide class="voice">A · 5th</span><span data-el="lane" data-value="71" class="voice">B</span><span data-el="lane" data-value="73" class="voice">C#</span><span data-el="lane" data-value="74" data-wide class="voice">D · root</span><i data-el="finger"></i><i data-el="finger"></i><i data-el="finger"></i><i data-el="finger"></i><input data-el="x" type="range" min="0" max="100" value="50" aria-label="Expression"><input data-el="y" type="range" min="0" max="1" step="any" value="0.2" aria-label="Note"></div><canvas class="ruler" aria-hidden="true"></canvas></div></template></div></figure><figure><figcaption>groovebox</figcaption><div class="host" data-look="grv" data-pad="harmony-pad"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%}[hidden]{display:none!important}
+[data-focus] .stage { outline: 1px solid var(--tx); outline-offset: 2px; }
+[data-focus="y"] .stage::after { content: ""; position: absolute; right: 0; bottom: calc(var(--y) * 100%); width: 14px; height: 1px; background: var(--tx); }
+[data-focus="x"] .stage::after { content: ""; position: absolute; left: calc(var(--x) * 100%); bottom: 0; width: 1px; height: 14px; background: var(--tx); }</style><div data-part="touch-pad" data-el="touch-pad" aria-label="Harmony" data-release="none" class="instrument bloomed"><p data-el="chord" class="sub heading"><span data-el="now" class="now-is">D</span><span data-el="next" class="next-is">A</span></p><div data-el="surface" class="stage"><canvas class="ink" aria-hidden="true"></canvas><span data-el="lane" data-value="62" data-wide class="voice">D · root</span><span data-el="lane" data-value="64" class="voice">E</span><span data-el="lane" data-value="66" data-wide class="voice">F# · 3rd</span><span data-el="lane" data-value="67" class="voice">G</span><span data-el="lane" data-value="69" data-wide class="voice">A · 5th</span><span data-el="lane" data-value="71" class="voice">B</span><span data-el="lane" data-value="73" class="voice">C#</span><span data-el="lane" data-value="74" data-wide class="voice">D · root</span><i data-el="finger"></i><i data-el="finger"></i><i data-el="finger"></i><i data-el="finger"></i><input data-el="x" type="range" min="0" max="100" value="50" aria-label="Expression"><input data-el="y" type="range" min="0" max="1" step="any" value="0.2" aria-label="Note"></div><canvas class="ruler" aria-hidden="true"></canvas></div></template></div></figure><figure><figcaption>groovebox</figcaption><div class="host" data-look="grv" data-pad="harmony-pad"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
-:where([data-part="handpan"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="handpan"] [data-el="field"] { touch-action: none; }
-:where([data-part="handpan"] :is(canvas, i, svg)) { pointer-events: none; }
 :where([data-part="touch-pad"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="touch-pad"] [data-el="surface"] { touch-action: none; }
 [data-part="touch-pad"] [data-el="surface"] * { pointer-events: none; }
@@ -1767,17 +1749,14 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 .hlane[data-hit] { background: var(--teal); } .hlane[data-wide][data-hit] { color: var(--on); }
 .hdot { display: none; position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 22px; height: 22px; margin: 0 0 -11px -11px; border-radius: 50%; border: var(--stroke-line) solid var(--wtx); }
 .hdot[data-down] { display: block; }
-.hlanes:has(:focus-visible) { outline: 2.5px solid var(--ink); outline-offset: 1.5px; }
-.hlanes:has(:focus-visible)::after { content: ""; position: absolute; background: var(--wtx); border-radius: 2px; }
-.hlanes:has([data-el="x"]:focus-visible)::after { left: calc(var(--x) * 100%); bottom: 0; top: 0; width: 2px; margin-left: -1px; }
-.hlanes:has([data-el="y"]:focus-visible)::after { bottom: calc(var(--y) * 100%); right: 0; width: 26px; height: 4px; margin-bottom: -2px; }
+[data-focus] .hlanes { outline: 2.5px solid var(--ink); outline-offset: 1.5px; }
+[data-focus] .hlanes::after { content: ""; position: absolute; background: var(--wtx); border-radius: 2px; }
+[data-focus="x"] .hlanes::after { left: calc(var(--x) * 100%); bottom: 0; top: 0; width: 2px; margin-left: -1px; }
+[data-focus="y"] .hlanes::after { bottom: calc(var(--y) * 100%); right: 0; width: 26px; height: 4px; margin-bottom: -2px; }
 .hpad[aria-disabled="true"] .hlanes { opacity: .45; }</style><div data-part="touch-pad" data-el="touch-pad" aria-label="Harmony" data-release="none" class="tile hpad"><p data-el="chord" class="hstrip"><span class="hname"><small>now</small><span data-el="now" class="hbold">D</span></span><span class="hname"><small>next</small><span data-el="next" class="hbold">A</span></span></p><div data-el="surface" class="hlanes"><span data-el="lane" data-value="62" data-wide class="hlane">D · root</span><span data-el="lane" data-value="64" class="hlane">E</span><span data-el="lane" data-value="66" data-wide class="hlane">F# · 3rd</span><span data-el="lane" data-value="67" class="hlane">G</span><span data-el="lane" data-value="69" data-wide class="hlane">A · 5th</span><span data-el="lane" data-value="71" class="hlane">B</span><span data-el="lane" data-value="73" class="hlane">C#</span><span data-el="lane" data-value="74" data-wide class="hlane">D · root</span><i data-el="finger" class="hdot"></i><input data-el="x" type="range" min="0" max="100" value="50" aria-label="Expression"><input data-el="y" type="range" min="0" max="1" step="any" value="0.2" aria-label="Note"></div></div></template></div></figure><figure><figcaption>ram</figcaption><div class="host" data-look="ram" data-pad="harmony-pad"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
-:where([data-part="handpan"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="handpan"] [data-el="field"] { touch-action: none; }
-:where([data-part="handpan"] :is(canvas, i, svg)) { pointer-events: none; }
 :where([data-part="touch-pad"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="touch-pad"] [data-el="surface"] { touch-action: none; }
 [data-part="touch-pad"] [data-el="surface"] * { pointer-events: none; }
@@ -2023,19 +2002,17 @@ background: var(--ground);
 .band[data-wide] { flex-grow: 3; font: 400 var(--text-band)/1 var(--head); text-transform: uppercase; color: var(--press); background: var(--c); border-color: var(--press); }
 .band:nth-child(1 of [data-wide]) { --c: var(--work); } .band:nth-child(2 of [data-wide]) { --c: var(--coaching); } .band:nth-child(3 of [data-wide]) { --c: var(--personal); } .band:nth-child(4 of [data-wide]) { --c: var(--work); }
 .band:nth-last-child(1 of [data-el="lane"]) { border-top: 0; }
-.band[data-hit] { background: var(--press); color: var(--stock); }
-.token { display: none; position: absolute; left: clamp(26px, var(--x) * 100%, 100% - 26px); top: var(--mid, 50%); width: 52px; height: 52px; translate: -50% -50%; background: linear-gradient(var(--press), var(--press)) center / 6px 24px no-repeat, var(--stock); border: var(--line-width-strong) solid var(--press); }
+.band[data-hit] { background: var(--fill); color: var(--on-fill); }
+.bands[data-left] .band[data-hit] { justify-content: flex-end; }
+.token { display: none; position: absolute; left: clamp(26px, var(--x) * 100%, 100% - 26px); top: var(--mid, 50%); width: 52px; height: 52px; translate: -50% -50%; background: linear-gradient(var(--fill), var(--fill)) center / 6px 24px no-repeat, var(--on-fill); border: var(--line-width-strong) solid var(--fill); }
 .token[data-down] { display: block; }
-.bands:has(:focus-visible) { outline: var(--line-width-strong) solid var(--text); outline-offset: -6px; }
-.bands:has(:focus-visible)::after { content: ""; position: absolute; background: var(--press); outline: var(--line-width) solid var(--stock); }
-.bands:has([data-el="x"]:focus-visible)::after { left: calc(var(--x) * 100%); bottom: 0; width: 6px; height: 24px; margin-left: -3px; } .bands:has([data-el="y"]:focus-visible)::after { bottom: calc(var(--y) * 100%); right: 0; height: 6px; width: 24px; margin-bottom: -3px; }
+[data-focus] .bands { outline: var(--line-width-strong) solid var(--text); outline-offset: -6px; }
+[data-focus] .bands::after { content: ""; position: absolute; background: var(--press); outline: var(--line-width) solid var(--stock); }
+[data-focus="x"] .bands::after { left: calc(var(--x) * 100%); bottom: 0; width: 6px; height: 24px; margin-left: -3px; } [data-focus="y"] .bands::after { bottom: calc(var(--y) * 100%); right: 0; height: 6px; width: 24px; margin-bottom: -3px; }
 .groups[aria-disabled="true"] .bands { opacity: var(--dim); }</style><div data-part="touch-pad" data-el="touch-pad" aria-label="Harmony" data-release="none" class="tile flush groups"><p data-el="chord" class="chord-head"><span data-el="now" class="date">D</span><span data-el="next" class="sub">A</span></p><div data-el="surface" class="bands"><span data-el="lane" data-value="62" data-wide class="band">D · root</span><span data-el="lane" data-value="64" class="band">E</span><span data-el="lane" data-value="66" data-wide class="band">F# · 3rd</span><span data-el="lane" data-value="67" class="band">G</span><span data-el="lane" data-value="69" data-wide class="band">A · 5th</span><span data-el="lane" data-value="71" class="band">B</span><span data-el="lane" data-value="73" class="band">C#</span><span data-el="lane" data-value="74" data-wide class="band">D · root</span><i data-el="finger" class="token"></i><input data-el="x" type="range" min="0" max="100" value="50" aria-label="Expression"><input data-el="y" type="range" min="0" max="1" step="any" value="0.2" aria-label="Note"></div></div></template></div></figure></div></div><div class="group" role="group" aria-label="Harmony pad, Playground systems"><h3>Playground systems</h3><div class="row"><figure><figcaption>scifi</figcaption><div class="host" data-look="scifi" data-pad="harmony-pad"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
-:where([data-part="handpan"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="handpan"] [data-el="field"] { touch-action: none; }
-:where([data-part="handpan"] :is(canvas, i, svg)) { pointer-events: none; }
 :where([data-part="touch-pad"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="touch-pad"] [data-el="surface"] { touch-action: none; }
 [data-part="touch-pad"] [data-el="surface"] * { pointer-events: none; }
@@ -2259,20 +2236,21 @@ path { vector-effect: non-scaling-stroke; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } .spin { transform: rotateY(-34deg); } .panel, .note, .panel::backdrop { clip-path: none; transition: opacity var(--near), display var(--near) allow-discrete, overlay var(--near) allow-discrete !important; } }
 .harp { height: 100%; display: flex; flex-direction: column; }
 .chord-of { flex: none; display: flex; align-items: baseline; justify-content: space-between; margin: 0; padding: 10px 16px 6px; } .chord-of .figure-of { font-size: 40px; line-height: 1.05; font-weight: 200; letter-spacing: -.02em; } .after { color: var(--faint); } .after::before { content: "next "; }
-.strings { position: relative; flex: 1; min-height: 0; margin: 0 16px 16px; display: flex; flex-direction: column-reverse; }
+.strings { position: relative; flex: 1; min-height: 0; margin: 0 16px 16px; clip-path: inset(-3px -8px -8px); display: flex; flex-direction: column-reverse; }
 .strings::before, .strings::after { content: ""; position: absolute; top: 0; bottom: 0; width: 2px; background: var(--beam); } .strings::before { left: -2px; } .strings::after { right: -2px; }
 .light { position: absolute; inset: 0; width: 100%; height: 100%; }
 .string { position: relative; flex: 1 1 0; min-height: 0; padding: 0 12px; color: transparent; line-height: 1; white-space: nowrap; }
 .string[data-wide] { flex-grow: 3; padding-top: 9px; color: var(--words); background: linear-gradient(transparent, var(--breath) 50%, transparent 50%) 0 50% / 100% calc(100% - 6px) no-repeat, linear-gradient(var(--glass), var(--glass)) 0 50% / 100% calc(100% - 6px) no-repeat; }
 .string[data-hit] { background: linear-gradient(var(--lit), var(--lit)) 0 50% / 100% calc(100% - 4px) no-repeat; }
+.string[data-hit] { color: var(--words); }
 .string::before { content: ""; position: absolute; inset: -3px -9px; border: 2px solid var(--signal); mask: conic-gradient(at 14px 9px, transparent 75%, #000 0) 0 0 / calc(100% - 14px) calc(100% - 9px); opacity: 0; transition: inset var(--near) var(--seat), opacity var(--near); }
 .string[data-hit]::before { inset: 1px -5px; opacity: 1; }
 .bead { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 58px; height: 58px; margin: 0 0 -29px -29px; rotate: 45deg; border: 2px solid var(--beam); background: var(--breath); scale: .3; opacity: 0; transition: scale var(--near) var(--seat), opacity var(--near); }
 .bead[data-down] { scale: 1; opacity: 1; }
-.strings:has(:focus-visible) { outline: 2px solid var(--words); outline-offset: 5px; }
-.strings:has([data-el="x"]:focus-visible) > .light { background: linear-gradient(var(--signal), var(--signal)) calc(var(--x) * 100%) 100% / 2px 22px no-repeat; } .strings:has([data-el="y"]:focus-visible) > .light { background: linear-gradient(var(--signal), var(--signal)) 100% calc((1 - var(--y)) * 100%) / 22px 2px no-repeat; }
+[data-focus] .strings { outline: 2px solid var(--words); outline-offset: 5px; }
+[data-focus="x"] .strings > .light { background: linear-gradient(var(--signal), var(--signal)) calc(var(--x) * 100%) 100% / 2px 22px no-repeat; } [data-focus="y"] .strings > .light { background: linear-gradient(var(--signal), var(--signal)) 100% calc((1 - var(--y)) * 100%) / 22px 2px no-repeat; }
 .harp[aria-disabled="true"] { opacity: .45; }
-@media (prefers-reduced-motion: reduce) { .string::before, .bead { transition: none; } }</style><div data-part="touch-pad" data-el="touch-pad" aria-label="Harmony" data-release="none" class="air harp"><p data-el="chord" class="chord-of"><span data-el="now" class="figure-of">D</span><span data-el="next" class="after">A</span></p><div data-el="surface" class="strings"><span data-el="lane" data-value="62" data-wide class="string">D · root</span><span data-el="lane" data-value="64" class="string">E</span><span data-el="lane" data-value="66" data-wide class="string">F# · 3rd</span><span data-el="lane" data-value="67" class="string">G</span><span data-el="lane" data-value="69" data-wide class="string">A · 5th</span><span data-el="lane" data-value="71" class="string">B</span><span data-el="lane" data-value="73" class="string">C#</span><span data-el="lane" data-value="74" data-wide class="string">D · root</span><canvas class="light" aria-hidden="true"></canvas><i data-el="finger" class="bead"></i><i data-el="finger" class="bead"></i><i data-el="finger" class="bead"></i><input data-el="x" type="range" min="0" max="100" value="50" aria-label="Expression"><input data-el="y" type="range" min="0" max="1" step="any" value="0.2" aria-label="Note"></div></div></template></div></figure></div></div></div></section>
+@media (prefers-reduced-motion: reduce) { .string::before, .bead { transition: none; } }</style><div data-part="touch-pad" data-el="touch-pad" aria-label="Harmony" data-release="none" class="air harp"><p data-el="chord" class="chord-of"><span data-el="now" class="figure-of">D</span><span data-el="next" class="after">A</span></p><div data-el="surface" class="strings"><span data-el="lane" data-value="62" data-wide class="string">D · root</span><span data-el="lane" data-value="64" class="string">E</span><span data-el="lane" data-value="66" data-wide class="string">F# · 3rd</span><span data-el="lane" data-value="67" class="string">G</span><span data-el="lane" data-value="69" data-wide class="string">A · 5th</span><span data-el="lane" data-value="71" class="string">B</span><span data-el="lane" data-value="73" class="string">C#</span><span data-el="lane" data-value="74" data-wide class="string">D · root</span><canvas class="light" aria-hidden="true"></canvas><i data-el="finger" class="bead"></i><i data-el="finger" class="bead"></i><i data-el="finger" class="bead"></i><i data-el="finger" class="bead"></i><input data-el="x" type="range" min="0" max="100" value="50" aria-label="Expression"><input data-el="y" type="range" min="0" max="1" step="any" value="0.2" aria-label="Note"></div></div></template></div></figure></div></div></div></section>
 </main>
 <script>
 'use strict';
@@ -2413,12 +2391,12 @@ const { all, define, give, idOf, isControlled, isOff, named, partOf, send, set, 
 const PART = 'touch-pad', AXES = ['x', 'y'], SPOKEN = 400; // ms that a change of a screen reader holds the pad
 const fingers = new Map(), codes = new Set(), lanes = new WeakMap(), worn = new WeakMap(); // pointerId, or KEYS -> finger; keys that are down; part -> its lanes as last seen; part -> its drawing
 const KEYS = 'keys', low = matchMedia('(prefers-reduced-motion: reduce)');
-let spoken = 0;
+let spoken = 0, turns = 0, tapped = false;
 
 /** The system asks for less motion, or the app does (data-still). */
 const isStill = part => low.matches || part.hasAttribute('data-still');
 const lanesOf = part => all(part, '[data-el="lane"]');
-/** The fingers that are on a part now: { slot, x, y, lane, by, since }, x and y 0 to 1 from the left and from the foot. */
+/** The fingers that are on a part now: { slot, x, y, lane, by, since, turn }, x and y 0 to 1 from the left and from the foot. The one with the highest turn moved last: the values are its. */
 const fingersOf = part => [...fingers.values()].filter(f => f.part === part).sort((a, b) => a.slot - b.slot);
 const clamp = v => Math.min(1, Math.max(0, v));
 const property = (el, name, value) => { if (el.style.getPropertyValue(name) !== String(value)) el.style.setProperty(name, value); };
@@ -2501,7 +2479,7 @@ function tell(finger, phase, by, to) {
   // crossed: the finger is in another lane than at its last event
   const detail = { phase, finger: slot, x, y, at: { ...to }, lane: laneValue(lane), crossed: !!lane && lane !== finger.lane, by, item: lane };
   if (!send(part, detail) && !isControlled(part)) return false;
-  Object.assign(finger, to, { lane, by });
+  Object.assign(finger, to, { lane, by, turn: ++turns });
   if (isControlled(part)) return true;
   put(part, to);
   words(part, lane);
@@ -2523,12 +2501,13 @@ function up(id) {
   const finger = fingers.get(id);
   if (!finger) return;
   fingers.delete(id);
-  const { part, slot, lane, by } = finger, home = part.dataset.release === 'home' && !fingersOf(part).length;
-  const to = home ? { x: homeOf(named(part, 'x')), y: homeOf(named(part, 'y')) } : { x: finger.x, y: finger.y };
+  // the values are those of a finger that is still down, the one that moved last
+  const { part, slot, lane, by } = finger, left = fingersOf(part).sort((a, b) => b.turn - a.turn)[0], home = part.dataset.release === 'home' && !left;
+  const to = home ? { x: homeOf(named(part, 'x')), y: homeOf(named(part, 'y')) } : { x: (left ?? finger).x, y: (left ?? finger).y };
   const detail = { phase: 'up', finger: slot, x: valueAt(named(part, 'x'), to.x), y: valueAt(named(part, 'y'), to.y), at: to, lane: laneValue(lane), crossed: false, by, item: lane };
   const go = send(part, detail);
   if (isControlled(part)) return;
-  if (go && home) { put(part, to); words(part, lanesOf(part).length ? laneAt(part, to.y) : null); }
+  if (go && (home || left)) { put(part, to); words(part, lanesOf(part).length ? laneAt(part, to.y) : null); }
   show(part);
   worn.get(part)?.look.move?.(part, finger, detail, isStill(part));
 }
@@ -2599,12 +2578,16 @@ define(PART, {
       const part = partOf(e, PART);
       if (!part || e.button || offPart(part) || !named(part, 'surface')?.contains(e.target)) return;
       e.preventDefault();
+      part.removeAttribute('data-focus');
+      tapped = true;
       AXES.map(a => named(part, a)).find(r => r.tabIndex === 0)?.focus({ preventScroll: true });
+      tapped = false;
     },
     keydown(e) {
       const part = partOf(e, PART), axis = axisOf(e, part);
       if (!axis || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || offPart(part)) return;
       const to = whereNow(part), ways = { ArrowRight: ['x', 1], ArrowLeft: ['x', -1], ArrowUp: ['y', 1], ArrowDown: ['y', -1], PageUp: [axis, 10], PageDown: [axis, -10], Home: [axis, -Infinity], End: [axis, Infinity] }[e.key];
+      set(part, 'data-focus', axis);
       if (!ways && e.key !== 'Enter' && e.key !== ' ') return;
       e.preventDefault();
       if (ways) {
@@ -2631,9 +2614,9 @@ define(PART, {
       clearTimeout(spoken);
       spoken = setTimeout(letGo, SPOKEN);
     },
-    focusin(e) { const part = partOf(e, PART), axis = axisOf(e, part); if (axis) for (const a of AXES) set(named(part, a), 'tabindex', a === axis ? 0 : -1); },
+    focusin(e) { const part = partOf(e, PART), axis = axisOf(e, part); if (!axis) return; for (const a of AXES) set(named(part, a), 'tabindex', a === axis ? 0 : -1); if (!tapped) set(part, 'data-focus', axis); },
     // a key that is held when the focus goes says no keyup here
-    focusout(e) { const part = partOf(e, PART); if (part && !part.contains(e.relatedTarget) && fingers.get(KEYS)?.part === part) letGo(); },
+    focusout(e) { const part = partOf(e, PART); if (!part || part.contains(e.relatedTarget)) return; part.removeAttribute('data-focus'); if (fingers.get(KEYS)?.part === part) letGo(); },
     // after the event: only then the ranges have their first values
     reset({ target }) { setTimeout(() => { for (const el of all(target, `[data-part="${PART}"]`)) sync(el); }); },
   },
@@ -2689,13 +2672,25 @@ const look = {};
 return { look };
 })();
 const $ram_touch = (() => {
-// ram: the crossing is under the finger to the pixel; when the finger goes it stands on a whole number.
+// ram: the crossing is under the finger to the pixel; when the finger goes it stands on a whole number. A word is never cut by a rule: when its slot is too small it is in the one beside it, at once.
+const NEAR = 84, NUMBER = 44, EDGE = 12; // the black block and half of a number; the square of a number; --space-edge
 const look = {
   move(part, finger, { phase }) {
-    const board = part.querySelector('.day-of'), { style } = board, box = board.getBoundingClientRect(), near = 84; // the block and half of a number
+    const { style } = part.querySelector('.day-of');
     for (const a of ['x', 'y']) if (phase === 'up') style.removeProperty(`--held-${a}`); else style.setProperty(`--held-${a}`, finger[a]);
-    board.toggleAttribute('data-low', phase !== 'up' && finger.y * box.height < near);
-    board.toggleAttribute('data-left', phase !== 'up' && finger.x * box.width < near);
+  },
+  frame(part, fingers) {
+    const board = part.querySelector('.day-of'), W = board.clientWidth, H = board.clientHeight, held = fingers.toSorted((a, b) => b.turn - a.turn)[0], value = a => +part.style.getPropertyValue(`--${a}`), x = (held?.x ?? value('x')) * W, y = (1 - (held?.y ?? value('y'))) * H, half = (held ? 38 : 18) + EDGE, beside = 11; // over and under the block; beside a rule
+    board.toggleAttribute('data-low', !!held && H - y < NEAR);
+    board.toggleAttribute('data-left', !!held && x < NEAR);
+    const [up, along] = board.querySelectorAll('.axis'), low = board.hasAttribute('data-low'), left = board.hasAttribute('data-left'), set = (el, name, v) => { const to = `${Math.round(v)}px`; if (el.style[name] !== to) el.style[name] = to; };
+    // the free part of a side: between the edge, or the number that is there, and the rule
+    const start = left ? EDGE : NUMBER + EDGE, end = W - (left ? NUMBER + EDGE : EDGE), top = low ? NUMBER + EDGE : EDGE, foot = H - (low ? EDGE : NUMBER + EDGE);
+    set(up, 'left', x - beside - start >= up.offsetWidth ? start : Math.max(start, Math.min(x + beside, end - up.offsetWidth)));
+    set(up, 'top', y - half - top >= up.offsetHeight ? top : y + half);
+    set(along, 'left', end - x - beside >= along.offsetWidth ? end - along.offsetWidth : Math.min(end - along.offsetWidth, Math.max(x - beside - along.offsetWidth, start)));
+    along.style.bottom = 'auto';
+    set(along, 'top', foot - y - half >= along.offsetHeight ? foot - along.offsetHeight : y - half - along.offsetHeight);
   },
 };
 return { look };
@@ -2725,9 +2720,11 @@ const look = {
       w.held = false; w.deep *= Math.exp(-dt * 3.4);
       if (w.deep < 0.03) on.weights.delete(slot);
     }
-    const last = fingers.toSorted((a, b) => b.since - a.since)[0], lead = last ? on.weights.get(last.slot) : [...on.weights.values()].at(-1);
+    const last = fingers.toSorted((a, b) => b.turn - a.turn)[0], lead = last ? on.weights.get(last.slot) : [...on.weights.values()].at(-1);
     // the hands on the scales go with the weight, also on its way back
     if (lead) { surface.style.setProperty('--px', Math.min(1, Math.max(0, lead.x))); surface.style.setProperty('--py', Math.min(1, Math.max(0, 1 - lead.y))); } else { surface.style.removeProperty('--px'); surface.style.removeProperty('--py'); }
+    const near = fingers.some(f => f.x < 0.5 && f.y > 0.6) ? 'top' : fingers.some(f => f.x > 0.5 && f.y < 0.4) ? 'foot' : '';
+    if (surface.dataset.near !== near) surface.dataset.near = near;
     const c = colours(part), weights = [...on.weights.values()].map(w => ({ ...w, x: w.x * W, y: w.y * H })), wide = Math.min(W, H) * 0.24, two = 2 * wide * wide;
     if (!weights.length) weights.push({ x: home.x * W, y: home.y * H, deep: 0.16 });
     // the frame holds the edges of the cloth
@@ -2753,7 +2750,7 @@ return { look };
 })();
 const $rdr_harmony = (() => {
 // rdr: the bloom side. Time goes to the left from the playhead, 60 px in a second; a voice needs 0.35 s to glide to its note, on the curve of the app (3x² - 2x³).
-const HUES = ['red', 'orange', 'yellow', 'green', 'blue', 'purple'], SPEED = 0.06, GLIDE = 350, FADE = 700, kept = new WeakMap();
+const HUES = ['red', 'orange', 'yellow', 'green', 'blue', 'purple'], SPEED = 0.06, GLIDE = 350, FADE = 700, FAN = 90, OPEN = 180, kept = new WeakMap();
 const ease = x => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
 const glide = (v, now, still) => still ? v.to : v.from + (v.to - v.from) * ease((now - v.since) / GLIDE);
 const aim = (v, to, now, still) => { if (v.to !== to) Object.assign(v, { from: glide(v, now, still), to, since: now }); };
@@ -2780,36 +2777,41 @@ const look = {
       let h = on.hands.get(f.slot);
       if (!h || h.up) on.hands.set(f.slot, h = { from: y, to: y, since: 0, line: [], born: now });
       aim(h, y, now, still);
-      h.x = f.x * W; h.y = glide(h, now, still); h.hue = f.slot * 3 % 6;
+      h.x = f.x * W; h.at = (1 - f.y) * H; h.y = glide(h, now, still); h.hue = f.slot * 3 % 6;
       h.line.push([now, h.y]);
       while (h.line.length > 2 && (now - h.line[1][0]) * SPEED > W) h.line.shift();
     }
     for (const [slot, h] of on.hands) if (!fingers.some(f => f.slot === slot)) { h.up ??= now; if (still || now - h.up > FADE) on.hands.delete(slot); }
     // the playhead is where the hand is; with no hand in the middle, as in the app
-    const last = fingers.toSorted((a, b) => b.since - a.since)[0], x0 = last ? last.x * W : W / 2;
+    const last = fingers.toSorted((a, b) => b.turn - a.turn)[0], x0 = last ? last.x * W : W / 2, lead = last && on.hands.get(last.slot), open = !last ? 0 : still ? 1 : ease((now - lead.born) / OPEN);
     g.lineJoin = 'round';
     on.voices.forEach((v, i) => {
       const y = glide(v, now, still), sounds = fingers.some(f => f.lane === chord[i].el);
       g.strokeStyle = hues[i % 6];
-      for (const [a, b, alpha, width] of [[0, x0, 0.9, 1.6], [x0, W, dim, 1.2]]) { g.globalAlpha = sounds ? 1 : alpha; g.lineWidth = sounds ? width + 1.4 : width; g.beginPath(); g.moveTo(a, y); g.lineTo(b, y); g.stroke(); }
+      for (const [a, b, alpha, width] of [[0, x0, 0.9, 1.6], [x0, W, dim, 1.2]]) { g.globalAlpha = sounds ? 1 : last ? 0.55 : alpha; g.lineWidth = sounds ? width + 1.4 : width; g.beginPath(); 
+        // the chord opens from the hand
+        if (a && open) { const from = y + (lead.y - y) * open; g.moveTo(a, from); for (let n = 1; n <= 20; n++) g.lineTo(a + FAN * n / 20, from + (y - from) * ease(n / 20)); } else g.moveTo(a, y);
+        g.lineTo(Math.max(b, a && open ? a + FAN : 0), y); g.stroke(); }
       if (!last) { g.globalAlpha = 1; g.fillStyle = hues[i % 6]; g.fillRect(Math.round(x0) - 3, Math.round(y) - 3, 7, 7); }
     });
     g.globalAlpha = 1; g.lineWidth = 1;
     g.strokeStyle = colour('sweep');
     for (const x of last ? fingers.map(f => f.x * W) : [x0]) { g.beginPath(); g.moveTo(Math.round(x) + 0.5, 0); g.lineTo(Math.round(x) + 0.5, H); g.stroke(); }
+    const hand = colour('orange');
     for (const h of on.hands.values()) {
       const out = h.up ? 1 - (now - h.up) / FADE : 1;
-      g.strokeStyle = tx; g.lineWidth = 3; g.globalAlpha = Math.max(0, out);
+      g.strokeStyle = hand; g.lineWidth = 3; g.globalAlpha = Math.max(0, out);
       g.beginPath(); g.moveTo(h.x - (h.up ? (now - h.up) * SPEED : 0), h.y);
       for (let i = h.line.length - 1; i >= 0; i--) g.lineTo(h.x - (now - h.line[i][0]) * SPEED, h.line[i][1]);
       if (!still) g.stroke();
       g.globalAlpha = 1; g.lineWidth = 1;
       if (h.up) continue;
+      // the frame is on the finger, at once; the voice comes after it
       const glow = g.createRadialGradient(h.x, h.y, 0, h.x, h.y, 60);
-      glow.addColorStop(0, `color-mix(in srgb, ${tx} ${colour('halo')}, transparent)`); glow.addColorStop(1, 'transparent');
+      glow.addColorStop(0, `color-mix(in srgb, ${hand} ${colour('halo')}, transparent)`); glow.addColorStop(1, 'transparent');
       g.fillStyle = glow; g.fillRect(h.x - 60, h.y - 60, 120, 120);
-      g.fillStyle = tx; g.fillRect(Math.round(h.x) - 4, Math.round(h.y) - 4, 9, 9);
-      g.strokeRect(Math.round(h.x) - 25.5, Math.round(h.y) - 25.5, 51, 51);
+      g.strokeStyle = tx; g.fillStyle = hand; g.fillRect(Math.round(h.x) - 4, Math.round(h.y) - 4, 9, 9);
+      g.strokeRect(Math.round(h.x) - 28.5, Math.round(h.at) - 28.5, 57, 57);
     }
     strip(part, lanes, fingers, tx, colour);
     return on.hands.size > 0 || on.voices.some(v => now - v.since < GLIDE && !still);
@@ -2833,6 +2835,7 @@ const $ram_harmony = (() => {
 // ram: the square stands in the middle of its band.
 const look = {
   frame(part, fingers) {
+    part.querySelector('.bands').toggleAttribute('data-left', fingers.some(f => f.x < 0.5));
     const top = part.querySelector('.bands').getBoundingClientRect().top, marks = part.querySelectorAll('[data-el="finger"]');
     for (const f of fingers) if (f.lane) { const r = f.lane.getBoundingClientRect(); marks[f.slot]?.style.setProperty('--mid', `${r.top + r.height / 2 - top}px`); }
   },
@@ -2859,8 +2862,8 @@ const look = {
         if (!b.held) b.since = now;
         Object.assign(b, { held: true, x: hand[0].x * W, off: (1 - hand[0].y) * H - y });
       } else if (b.held) Object.assign(b, { held: false, free: now });
-      const loose = !b.held && b.free ? Math.max(0, 1 - (now - b.free) / REST) ** 2 : 0;
-      if (loose && !still) swings = true;
+      const loose = !still && !b.held && b.free ? Math.max(0, 1 - (now - b.free) / REST) ** 2 : 0;
+      if (loose) swings = true;
       g.strokeStyle = b.held ? words : wide || loose ? beam : trace;
       g.lineWidth = b.held ? 2.5 : wide ? 1.5 : 1;
       g.beginPath(); g.moveTo(0, y);
@@ -2872,7 +2875,7 @@ const look = {
           const [x0, y0] = at[i], [x1, y1] = at[i + 1], long = x1 - x0, big = still ? 0 : Math.min(9, long / 14) * (0.45 + 0.55 * Math.exp(-(now - b.since) / 260)) * Math.sin(now / 1000 * TURN * (5 + 9 * (1 - long / W)));
           for (let n = 1; n <= 24; n++) g.lineTo(x0 + long * n / 24, y0 + (y1 - y0) * n / 24 + big * Math.sin(Math.PI * n / 24));
         }
-      } else if (loose && !still) {
+      } else if (loose) {
         const t = (now - b.free) / 1000, big = (Math.abs(b.off) * 0.6 + 7) * loose * Math.cos(t * TURN * 6) * (Math.sign(b.off) || 1), peak = Math.min(0.9, Math.max(0.1, b.x / W));
         for (let n = 1; n <= 40; n++) { const u = n / 40, form = (u < peak ? u / peak : (1 - u) / (1 - peak)) * loose + Math.sin(Math.PI * u) * (1 - loose); g.lineTo(u * W, y + big * form); }
       } else g.lineTo(W, y);

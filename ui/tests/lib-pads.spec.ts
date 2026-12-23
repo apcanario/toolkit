@@ -21,7 +21,7 @@ async function open(page: Page, html = read(PAD), shadow = false) {
   await page.route('http://pad.test/**', r => {
     const path = new URL(r.request().url()).pathname.slice(1);
     if (path !== 'page.html') return r.fulfill({ contentType: TYPES[path.split('.').pop()!] ?? 'text/plain', body: read(path) });
-    const styles = `<style>${read('lib/instruments/instruments.css')}${LOOK}</style>`;
+    const styles = `<style>${read('lib/instruments/touch-pad.css')}${LOOK}</style>`;
     return r.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="en"><meta charset="utf-8"><title>pad</title>${styles}<main id="host">${shadow ? `<template shadowrootmode="open">${styles}${html}</template>` : html}</main>
       <script type="module">import * as pads from './lib/instruments/touch-pad.js'; import { mount } from './lib/core.js';
       const host = document.getElementById('host'), root = host.shadowRoot ?? document; Object.assign(window, { pads, root, box: host.shadowRoot ?? host, told: [], times: [], own: [] });
@@ -107,13 +107,17 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
   test('keys: one tab stop, arrows on both axes, the focus goes to the axis that moves, the ends, ten steps, and a finger as long as a key is down', async ({ page, browserName }) => {
     await open(page, read(PAD), shadow);
     const focus = () => page.evaluate(() => (window as any).root.activeElement?.dataset.el);
+    const stops = () => page.evaluate(() => [...(window as any).root.querySelectorAll('input')].map((r: any) => r.tabIndex));
+    expect(await stops()).toEqual([0, -1]);
     if (browserName === 'webkit') await page.locator('[data-el="x"]').focus(); else await page.keyboard.press('Tab');
     expect(await focus()).toBe('x');
     const values = async () => (await state(page)).values;
     for (const [key, want, axis] of [['ArrowRight', [71, 20], 'x'], ['ArrowLeft', [70, 20], 'x'], ['ArrowUp', [70, 21], 'y'], ['ArrowDown', [70, 20], 'y'], ['PageUp', [70, 30], 'y'], ['End', [70, 100], 'y'], ['Home', [70, 0], 'y'], ['Shift+ArrowLeft', [60, 0], 'x'], ['End', [100, 0], 'x'], ['ArrowRight', [100, 0], 'x']] as const) { await page.keyboard.press(key); expect(await values(), key).toEqual(want); expect(await focus(), key).toBe(axis); }
-    expect(await page.evaluate(() => [...(window as any).root.querySelectorAll('input')].map((r: any) => r.tabIndex))).toEqual([0, -1]);
+    await page.keyboard.press('ArrowUp'); await page.keyboard.press('ArrowDown');
+    expect(await stops(), 'the axis that moved last').toEqual([-1, 0]);
+    await page.keyboard.press('ArrowRight');
     const all = await told(page);
-    expect(all.map(t => t.phase).join(' ')).toBe(Array(10).fill('down up').join(' '));
+    expect(all.map(t => t.phase).join(' ')).toBe(Array(13).fill('down up').join(' '));
     expect(all.every(t => t.by === 'key' && t.same)).toBe(true);
     await clear(page);
     await page.keyboard.down('Enter'); await page.keyboard.down('Enter');
@@ -139,6 +143,21 @@ test('keys go from lane to lane, and say the name of the lane', async ({ page })
   expect((await told(page)).filter(t => t.phase === 'down').map(t => t.lane)).toEqual(['66', '67', '66', '71', '74', '74', '62', '64']);
   await page.keyboard.press('ArrowRight');
   expect((await told(page)).at(-1)).toMatchObject({ x: 51, lane: '64' });
+});
+
+test('a tap gives the pad the keys and no mark of the focus; the first key shows it, and it goes with the focus', async ({ page }) => {
+  await open(page);
+  const mark = () => page.evaluate(() => [(document.activeElement as HTMLElement).dataset.el, document.querySelector('[data-part]')!.getAttribute('data-focus')]);
+  await page.mouse.click(at(0.5, 0.5).x, at(0.5, 0.5).y);
+  expect(await mark()).toEqual(['x', null]);
+  await page.keyboard.press('ArrowUp');
+  expect(await mark()).toEqual(['y', 'y']);
+  await page.mouse.click(at(0.5, 0.5).x, at(0.5, 0.5).y);
+  expect(await mark()).toEqual(['y', null]);
+  await page.locator('[data-el="x"]').focus();
+  expect(await mark()).toEqual(['x', 'x']);
+  await page.evaluate(() => (document.activeElement as HTMLElement).blur());
+  expect((await mark())[1]).toBe(null);
 });
 
 test('names: a group with two ranges, their names, their words, and the change of a screen reader is a short touch', async ({ page }) => {
@@ -177,10 +196,14 @@ test.describe('touch', () => {
     await expect.poll(() => lines(page)).toEqual(['move 2: 55 80']);
     expect((await state(page)).down).toEqual([[0.1, 0.5], [0.3, 0.5], [0.55, 0.8], [0.7, 0.5]]);
     await fingers.up(2);
-    expect((await state(page)).down).toEqual([[0.1, 0.5], [0.55, 0.8], [0.7, 0.5]]);
+    expect(await state(page), 'the values are those of the finger that moved last').toMatchObject({ values: [55, 80], down: [[0.1, 0.5], [0.55, 0.8], [0.7, 0.5]] });
     await fingers.down(6, at(0.2, 0.2));
-    expect((await lines(page)).slice(1)).toEqual(['up 1: 30 50', 'down 1: 20 20']);
-    for (const id of [1, 3, 4, 5, 6]) await fingers.up(id);
+    expect((await lines(page)).slice(1)).toEqual(['up 1: 55 80', 'down 1: 20 20']);
+    expect((await state(page)).values).toEqual([20, 20]);
+    await fingers.up(6);
+    expect((await state(page)).values, 'the last one is up: those of the finger that moved before it').toEqual([55, 80]);
+    expect((await lines(page)).at(-1)).toBe('up 1: 55 80');
+    for (const id of [1, 3, 4, 5]) await fingers.up(id);
     expect((await state(page)).held).toBe(false);
   });
   test('a second finger on a pad for one is not heard, and does not stop the first', async ({ page }) => {
@@ -361,7 +384,10 @@ test.describe('the four looks', () => {
       expect(await pixels(page, cell), `${cell} a move`).not.toBe(down);
       await send('pointerup', 0.7, 0.75);
       expect(await rests(), `${cell} comes to rest`).toBe(true);
-      const plain = await pixels(page, cell), marks: string[] = [];
+      // a tap leaves nothing: what a pad with no value at rest shows after it is what it showed before
+      const plain = await pixels(page, cell);
+      if (cell.includes('harmony') || /rdr|scifi/.test(cell)) expect(plain, `${cell} after a touch`).toBe(rest);
+      const marks: string[] = [];
       // a key first: a browser shows the focus that comes from a key
       for (const key of ['ArrowRight', 'ArrowUp']) { await page.locator(cell).locator('[data-el="x"]').focus(); await page.keyboard.press(key); expect(await rests()).toBe(true); marks.push(await pixels(page, cell)); }
       expect(new Set([plain, ...marks]).size, `${cell} the focus, on each axis`).toBe(3);

@@ -8,8 +8,8 @@
 .q { position: absolute; } .q1, .q3 { left: 0; right: calc(100% - var(--left)); } .q2, .q4 { left: var(--left); right: 0; } .q1, .q2 { top: 0; bottom: var(--foot); } .q3, .q4 { bottom: 0; top: calc(100% - var(--foot)); }
 .q1 { background: var(--work); } .q2 { background: var(--personal); } .q3 { background: var(--family); } .q4 { background: var(--sports); }
 .axis { position: absolute; font: 400 var(--text-date)/.92 var(--head); text-transform: uppercase; color: var(--press); }
-/* clear of the numbers, which go along the left edge and the foot */
-.up { left: calc(var(--target) + var(--space-edge)); top: var(--space-edge); } .along { right: var(--space-edge); bottom: calc(var(--target) + var(--space-inner)); }
+/* a word stands whole in one slot: touch-pad.js says in which, clear of the rules and of the numbers */
+.up { left: calc(var(--target) + var(--space-edge)); top: var(--space-edge); } .along { left: 60%; bottom: calc(var(--target) + var(--space-inner)); }
 .cut-x, .cut-y { position: absolute; background: var(--press); }
 .cut-x { top: 0; bottom: 0; left: var(--left); width: var(--w); margin-left: calc(var(--w) / -2); } .cut-y { left: 0; right: 0; bottom: var(--foot); height: var(--w); margin-bottom: calc(var(--w) / -2); }
 .count { position: absolute; width: var(--target); height: var(--target); display: grid; place-items: center; font: 400 var(--text-lead)/1 var(--head); color: var(--press); background: var(--stock); border: var(--rule); }
@@ -21,6 +21,6 @@
 .crossing[data-down] .day-of { --w: calc(2 * var(--line-width-strong)); }
 .crossing[data-down] .count { background: var(--press); color: var(--stock); }
 .hold[data-down] { display: block; width: 76px; height: 76px; background: var(--press); outline: var(--line-width) solid var(--stock); outline-offset: -8px; }
-.day-of:has(:focus-visible) { outline: var(--line-width-strong) solid var(--press); outline-offset: -6px; }
-.day-of:has([data-el="x"]:focus-visible) .at-x, .day-of:has([data-el="y"]:focus-visible) .at-y { background: var(--press); color: var(--stock); outline: var(--line-width) solid var(--stock); outline-offset: -5px; }
+[data-focus] .day-of { outline: var(--line-width-strong) solid var(--press); outline-offset: -6px; }
+[data-focus="x"] .day-of .at-x, [data-focus="y"] .day-of .at-y { background: var(--press); color: var(--stock); outline: var(--line-width) solid var(--stock); outline-offset: -5px; }
 .crossing[aria-disabled="true"] .day-of { opacity: var(--dim); }
