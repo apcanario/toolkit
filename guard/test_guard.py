@@ -577,8 +577,317 @@ class GateTime(Repo):
 
     def test_the_job_calls_it_and_a_changed_base_starts_guard(self):
         flows = HERE / "files/.github/workflows"
-        self.assertIn('guard/run.sh time --seconds "$secs"', (flows / "gate.yml").read_text(encoding="utf-8"))
+        self.assertIn("guard/run.sh time;", (flows / "gate.yml").read_text(encoding="utf-8"))
         self.assertIn("synchronize, edited,", (flows / "guard.yml").read_text(encoding="utf-8"))
+
+
+PY = pathlib.Path(sys.executable).as_posix()
+SPLIT = f"""[gate]
+docs = ["**/*.md", "docs/**"]
+force = ["src/**", "part.py", "units.py", "check.py"]
+[unit]
+full = "{PY} units.py run"
+shards = 2
+shard = "--shard={{n}}/{{of}}"
+list = "{PY} units.py list"
+[smoke]
+command = "{PY} part.py"
+build = "{PY} part.py build"
+parts_env = "PART"
+parts = ["pages", "play", "low"]
+[split.seconds]
+unit = 300
+pages = 290
+play = 250
+low = 80
+"""
+# A step fails when src/app.txt holds its name; `list` and `run` share four test files out as a real runner does.
+PART = """import os, sys
+name = sys.argv[1] if sys.argv[1:] else os.environ["PART"]
+print("ran", name)
+sys.exit(name in open("src/app.txt").read().split())
+"""
+UNITS = """import sys
+files = sorted(f"src/{n}.test" for n in "abcd")
+flag = [a for a in sys.argv if a.startswith("--shard=")]
+n, of = map(int, flag[0][8:].split("/")) if flag else (1, 1)
+mine = files[n - 1::of]
+print("\\n".join(mine))
+sys.exit(sys.argv[1] == "run" and any(f in open("src/app.txt").read().split() for f in mine))
+"""
+
+
+class Split(Repo):
+    """gate.yml on several machines, played here job by job with the real scripts. Each planted fault must be red."""
+
+    def setUp(self):
+        super().setUp()
+        self.put(".agent/gate.toml", SPLIT)
+        self.put("part.py", PART)
+        self.put("units.py", UNITS)
+        for n in "abcd":
+            self.put(f"src/{n}.test", "x\n")
+        self.commit("split")
+        # gitleaks and the like have tests of their own; here they only have to be there
+        self.bin = self.top / "bin"
+        self.bin.mkdir()
+        (self.bin / "gitleaks").write_text("#!/bin/sh\nexit 0\n")
+        (self.bin / "gitleaks").chmod(0o755)
+
+    def change(self, text="new\n", name="src/app.txt"):
+        self.put(name, text)
+        self.put("docs/CHANGELOG.md", "# Changelog\n\n## 2026-01-03 Now\n")
+        self.commit("change")
+
+    def job(self, *args, **env):
+        out = self.top / "output"
+        out.write_text("")
+        env = {"PATH": f"{self.bin}{os.pathsep}{os.environ['PATH']}", "GITHUB_OUTPUT": str(out), "GATE_PRIVATE": "false", **env}
+        code, text = self.sh("run.sh", *args, "--base", "HEAD^1", env=env)
+        return code, text, dict(l.split("=", 1) for l in out.read_text().splitlines())
+
+    def plan(self, **env):
+        got = subprocess.run(["sh", "scripts/guard/run.sh", "split", "--base", "HEAD^1"], cwd=self.repo, capture_output=True, text=True,
+                             env={**os.environ, "GATE_PRIVATE": "false", **env})
+        return got.returncode, dict(l.split("=", 1) for l in got.stdout.splitlines()), got.stderr
+
+    def flow(self, lose=(), **over):
+        """The whole workflow. `lose`: machines that write no receipt. `over`: what the job `gate` gets instead."""
+        code, out, _ = self.plan()
+        self.cells = json.loads(out["cells"]) if code == 0 else []
+        said, result = {f"c{i}": "" for i in range(1, 11)}, "success" if self.cells else "skipped"
+        for cell in self.cells:
+            bad, _, wrote = self.job("cell", CELL=json.dumps(cell), START=str(int(time.time()) - 30))
+            said.update({} if cell["n"] in lose else wrote)
+            result = "failure" if bad else result
+        env = {"GATE_PLAN": "success" if code == 0 else "failure", "GATE_SPLIT": out.get("split", ""), "GATE_CELLS": out.get("cells", ""),
+               "GATE_PART": result, "GATE_SAID": json.dumps(said)}
+        self.env = {**env, **{k: v(env[k]) if callable(v) else v for k, v in over.items()}}
+        return self.job("verify", "--ci", **self.env)[:2]
+
+    def red(self, words, **kw):
+        code, out = self.flow(**kw)
+        self.assertEqual(code, 1, out)
+        self.assertIn(words, out)
+        self.assertIn("verify: FAIL", out)
+
+    def said(self, n, **change):
+        """GATE_SAID with the receipt of machine n changed."""
+        def edit(text):
+            said = json.loads(text)
+            said[f"c{n}"] = json.dumps({**json.loads(said[f"c{n}"]), **change})
+            return json.dumps(said)
+        return edit
+
+    # ---------- green ----------
+
+    def test_green_and_no_test_runs_in_the_job_gate(self):
+        self.change()
+        code, out = self.flow()
+        self.assertEqual(code, 0, out)
+        self.assertGreater(len(self.cells), 2)
+        self.assertNotIn("ran pages", out)
+        steps = json.loads((self.repo / ".git/guard/seconds.json").read_text())["steps"]
+        self.assertLessEqual({"gate: pages", "gate: play", "gate: low", "gate: unit-1-of-2", "docs", "secrets"}, set(steps))
+        self.assertNotIn("gate", steps)
+        self.assertIn('for [split.seconds] of .agent/gate.toml: "', out)
+
+    def test_docs_only_is_one_machine_and_its_docs_are_still_checked(self):
+        self.put("docs/x.md", "words\n")
+        self.commit("docs")
+        self.assertEqual(self.flow()[0], 0)
+        self.assertEqual((self.cells, self.env["GATE_PART"]), ([], "skipped"))
+        (self.repo / "scripts/guard/docs-check.sh").write_text("exit 0\n")
+        self.commit("a changed guard file")
+        self.red("files: scripts/guard/docs-check.sh is not the toolkit's version")
+
+    def test_a_private_repo_runs_every_step_in_the_job_gate(self):
+        self.change("play\n")
+        code, out, _ = self.plan(GATE_PRIVATE="true")
+        self.assertEqual((code, out), (0, {"split": "false", "cells": "[]"}))
+        env = {"GATE_PRIVATE": "true", "GATE_PLAN": "success", "GATE_SPLIT": "false", "GATE_CELLS": "[]", "GATE_PART": "skipped"}
+        code, text, _ = self.job("verify", "--ci", **env)
+        self.assertEqual(code, 1)
+        self.assertIn("gate: failed: play", text)
+        self.assertIn("ran pages", text)
+        self.assertEqual(self.plan(GATE_PRIVATE="")[1]["split"], "false")        # GitHub does not say: one machine
+
+    # ---------- every way to be wrongly green ----------
+
+    def test_a_step_that_fails(self):
+        self.change("play\n")
+        self.red("failed: play (fail). The output is in the job `gate part")
+
+    def test_a_step_that_fails_when_github_says_success(self):
+        self.change("play\n")
+        self.red("failed: play (fail)", GATE_PART="success")
+
+    def test_a_unit_test_that_fails_in_one_shard(self):
+        self.change("src/c.test\n")
+        self.red("failed: unit-1-of-2 (fail)")
+
+    def test_a_build_that_fails(self):
+        self.change("build\n")
+        self.red("failed: build (fail)")
+
+    def test_github_does_not_say_success(self):
+        self.change()
+        for word in ("failure", "cancelled", "skipped", ""):         # with a good receipt from each machine
+            self.red(f"GitHub says '{word}' for the machines", GATE_PART=word)
+
+    def test_a_machine_that_wrote_nothing(self):
+        self.change()
+        self.red("machine 2 (", lose=[2])
+        self.red("wrote no result", GATE_SAID="")
+        self.red("wrote no result", GATE_SAID="null")
+        self.red("wrote no result", GATE_SAID="{not json")
+
+    def test_the_plan_job_failed(self):
+        self.change()
+        for word in ("failure", "cancelled", "skipped", ""):
+            self.red(f"the job `plan` ended with '{word}'", GATE_PLAN=word)
+
+    def test_a_plan_that_says_less(self):
+        self.change()
+        self.red("planned something else", GATE_CELLS="[]")
+        self.red("planned something else", GATE_CELLS=lambda c: json.dumps(json.loads(c)[:-1], separators=(",", ":")))
+        self.red("planned something else", GATE_CELLS="[]", GATE_SPLIT="false", GATE_PART="skipped")
+        self.red("planned something else", GATE_CELLS="", GATE_SPLIT="")
+
+    def test_one_machine_planned_and_the_others_did_not_end_as_skipped(self):
+        self.put("docs/x.md", "words\n")
+        self.commit("docs")
+        self.red("one machine was planned", GATE_PART="failure")
+
+    def test_a_receipt_with_less_work_or_of_another_commit(self):
+        self.change()
+        self.red("and ran nothing", GATE_SAID=self.said(1, steps=[]))
+        self.red("and ran docs", GATE_SAID=self.said(1, steps=[{"name": "docs", "result": "pass", "seconds": 1}]))
+        self.red("(skipped (green in ledger))", GATE_SAID=self.said(1, steps=[{"name": self.cells[0]["steps"][0], "result": "skipped (green in ledger)"}]))
+        self.red("machine 1 tested another commit", GATE_SAID=self.said(1, head="0" * 40))
+
+    def test_a_shard_that_loses_or_doubles_a_file_or_does_not_say(self):
+        self.change()
+        self.flow()
+        n = next(c["n"] for c in self.cells if "unit-1-of-2" in c["steps"])
+        self.red("did not say which test files", GATE_SAID=self.said(n, shards=None))
+        runner = UNITS.replace("mine = files[n - 1::of]", "mine = files[n - 1::of][:1 if flag else 9]")
+        self.change(runner, "units.py")
+        self.red("a test file is in no shard")
+        self.change(UNITS.replace("files[n - 1::of]", "files"), "units.py")          # a runner that does not know --shard
+        self.red("a test file is in more than one shard")
+        self.change(UNITS.replace("files[n - 1::of]", "files[2 * n - 2:2 * n] if sys.argv[1] == 'run' else ['noise']"), "units.py")
+        self.red("failed: unit-")
+
+    def test_a_ledger_in_the_commit_calls_nothing_green(self):
+        self.change("play\n")
+        # a ledger that is right in every way but one: the step never passed
+        self.sh("run.sh", "verify", "--ci", "--base", "HEAD^1", env={"PATH": f"{self.bin}{os.pathsep}{os.environ['PATH']}"})
+        ledger = json.loads((self.repo / ".gate/ledger.json").read_text())
+        for step in ledger.values():
+            step["result"] = "pass"
+        self.put(".gate/ledger.json", json.dumps(ledger))
+        self.git("add", "-f", ".gate/ledger.json")
+        self.git("commit", "-q", "--amend", "-m", "with a ledger")
+        self.red("failed: play (fail)")
+        self.git("checkout", "-q", ".gate")                                       # and on one machine
+        code, out = self.sh("run.sh", "verify", "--ci", "--base", "HEAD^1", env={"PATH": f"{self.bin}{os.pathsep}{os.environ['PATH']}"})
+        self.assertEqual(code, 1, out)
+        self.assertIn("gate: failed: play", out)
+
+    def test_a_config_that_gate_py_refuses_is_no_plan(self):
+        self.change(SPLIT.replace("shards = 2", "shards = 99"), ".agent/gate.toml")
+        self.assertNotEqual(self.plan()[0], 0)
+        self.red("the job `plan` ended with 'failure'")
+        self.red("no plan", GATE_PLAN="success", GATE_SPLIT="false", GATE_CELLS="[]", GATE_PART="skipped")
+
+    def test_a_fault_in_the_sharing_out_is_found_too(self):
+        """The same fault in both jobs: the plans are equal, and the step is still missing."""
+        self.change()
+        path = self.repo / ".agent/gate.py"
+        path.write_text(path.read_text().replace("    shared = share_out(steps, CELLS)\n", "    shared = share_out(steps, CELLS)[:-1]\n"))
+        self.commit("a fault")
+        self.git("commit", "-q", "--allow-empty", "-m", "x")
+        self.git("reset", "-q", "--soft", "HEAD~3")
+        self.git("commit", "-q", "-m", "one commit")
+        self.red("do not have each planned step once")
+
+    def test_a_test_cannot_speak_to_the_runner(self):
+        self.put("part.py", PART + "\nassert not [k for k in os.environ if k in ('GITHUB_OUTPUT', 'GITHUB_ENV', 'GITHUB_PATH', 'GH_TOKEN')]\n")
+        self.put("part.py", (self.repo / "part.py").read_text().replace("sys.exit(", "if ", 1).replace(".split())", ".split(): sys.exit(1)", 1))
+        self.change()
+        code, out = self.flow()
+        self.assertEqual(code, 0, out)
+
+    # ---------- the time ----------
+
+    def test_the_time_is_the_wait_and_the_machine_time_is_beside_it(self):
+        now = 10_000
+        said = json.dumps({"c1": json.dumps({"steps": [], "seconds": 300}), "c2": json.dumps({"steps": [], "seconds": 200}), "c3": ""})
+        env = {"GATE_SPLIT": "true", "GATE_SAID": said, "PLAN_START": "9600", "PLAN_TOOK": "20", "PLAN_ATTEMPT": "1",
+               "GITHUB_RUN_ATTEMPT": "1", "OWN": "9960"}
+        with mock.patch.dict(os.environ, env):
+            self.assertEqual(guard.waited(now), (400, 20 + 500 + 40, 4))
+        with mock.patch.dict(os.environ, {**env, "GITHUB_RUN_ATTEMPT": "2"}):          # an hour later: not the clock of the plan
+            self.assertEqual(guard.waited(now)[0], 340)
+        with mock.patch.dict(os.environ, {**env, "PLAN_START": "", "PLAN_TOOK": "", "GATE_SPLIT": "", "GATE_SAID": "null"}):
+            self.assertEqual(guard.waited(now), (40, 40, 2))
+
+    def test_the_slowest_step_of_another_machine_is_named(self):
+        self.change()
+        self.flow()
+        path = self.repo / ".git/guard/seconds.json"
+        data = json.loads(path.read_text())
+        data["steps"]["gate: play"], data["total"] = 640, 660
+        path.write_text(json.dumps(data))
+        got = subprocess.run([sys.executable, "scripts/guard/guard.py", "time"], cwd=self.repo, capture_output=True, text=True,
+                             env={**os.environ, **self.env, "PLAN_START": str(int(time.time()) - 700), "PLAN_ATTEMPT": "1",
+                                  "GITHUB_RUN_ATTEMPT": "1", "CODE": "true", "OWN": str(int(time.time()) - 30)})
+        self.assertRegex(got.stdout, r"title=gate-seconds::seconds=70\d code=true machine_seconds=\d+ machines=\d")
+        self.assertIn("Slowest step: gate: play (640 s)", got.stdout)
+
+
+class SplitFlow(unittest.TestCase):
+    """What gate.yml itself must hold: GitHub counts a skipped required check as passed."""
+
+    def setUp(self):
+        self.text = (HERE / "files/.github/workflows/gate.yml").read_text(encoding="utf-8")
+        parts = re.split(r"(?m)^  (?=\w+:$)", self.text.split("\njobs:\n", 1)[1])
+        self.jobs = {p.split(":", 1)[0]: p for p in parts if p}
+
+    def test_the_verdict_is_never_skipped_and_waits_for_both(self):
+        self.assertEqual(list(self.jobs), ["plan", "part", "gate"])
+        gate = self.jobs["gate"]
+        self.assertIn("\n    needs: [plan, part]\n    if: always() #", gate)
+        self.assertNotIn("\n    name:", gate)                          # the required check is called by its key
+        self.assertNotIn("continue-on-error", self.text)
+        for line in ("GATE_PLAN: ${{ needs.plan.result }}", "GATE_PART: ${{ needs.part.result }}", "VERDICT: ${{ steps.verify.outcome }}",
+                     '[ "$VERDICT" = success ]\n'):
+            self.assertIn(line, gate)
+        verify = gate.split("- name: Verify", 1)[1].split("- name:", 1)[0]
+        self.assertNotIn(" if:", verify)
+
+    def test_a_machine_cannot_use_a_secret_or_write(self):
+        self.assertIn("\npermissions:\n  contents: read\n", self.text)
+        self.assertEqual(self.text.count("permissions:"), 1)
+        self.assertNotIn("secrets.", self.text)
+        self.assertNotIn("github.token", self.jobs["part"] + self.jobs["plan"])
+        self.assertEqual(self.text.count("uses: actions/checkout@"), self.text.count("persist-credentials: false"))
+        for job in self.jobs.values():                                 # what a repo wrote reaches a shell only as a variable
+            for run in re.findall(r"run: (?:\|\n((?:          .*\n|\n)+)|(.+))", job):
+                self.assertNotIn("${{", "".join(run))
+
+    def test_the_copy_that_runs_in_the_toolkit_is_this_file(self):
+        spec = importlib.util.spec_from_file_location("selftest", HERE / "selftest.py")
+        selftest = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(selftest)
+        self.assertEqual(selftest.COPY.read_text(encoding="utf-8"), selftest.flow(), "run: python3 guard/selftest.py write")
+
+    def test_each_machine_has_an_output_and_there_are_twelve_at_most(self):
+        cells = int(re.search(r"(?m)^MACHINES = (\d+)", (HERE.parent / "gate/gate.py").read_text()).group(1)) - 2
+        self.assertEqual(re.findall(r"(?m)^      (c\d+): \$\{\{ steps\.cell\.outputs\.\1 \}\}$", self.jobs["part"]),
+                         [f"c{i}" for i in range(1, cells + 1)])
+        self.assertEqual(cells + 2, 12)
 
 
 class Install(Repo):

@@ -239,6 +239,25 @@ class Times(Case):
         self.assertEqual([f[1] for f in row["found"]], ["time:gate", "time:full"])
         self.assertIn('board.py add "Prune the gate"', " ".join(drift.repairs(row, self.cfg)))
 
+    def test_a_split_gate_is_the_time_that_a_person_waits(self):
+        def at(name, start, end, **more):
+            return {"name": name, "started_at": f"2026-01-01T{start}Z", "completed_at": f"2026-01-01T{end}Z", **more}
+        run = {"run_started_at": "2026-01-01T09:59:50Z"}
+        jobs = [at("gate plan", "10:00:00", "10:00:20"), at("gate part 1 (unit)", "10:00:25", "10:04:25"),
+                at("gate part 2 (app)", "10:00:25", "10:05:25"), at("gate", "10:05:30", "10:06:10")]
+        self.assertEqual(drift.gate_time(run, jobs), (370, 20 + 240 + 300 + 40, 4))
+        api = lambda p: {"jobs": jobs} if "/jobs" in p else {"workflow_runs": [{**run, "id": 1, "conclusion": "success",     # noqa: E731
+                                                                               "updated_at": "2026-01-01T10:06:10Z"}]}
+        self.assertIn("gate 6 min (10 machine min on 4)", self.row(api=api)["times"])
+        # one machine: the job that did not run costs nothing, and the plan is part of the wait
+        one = [jobs[0], at("gate part", "10:00:20", "10:00:20", conclusion="skipped"), at("gate", "10:00:25", "10:02:00")]
+        self.assertEqual(drift.gate_time(run, one), (120, 115, 2))
+        # a second attempt: the plan and a machine of the first one, an hour before, do not count
+        again = {"run_started_at": "2026-01-01T11:00:00Z"}
+        self.assertEqual(drift.gate_time(again, [*jobs[:2], at("gate part 2 (app)", "11:00:05", "11:05:05"),
+                                                 at("gate", "11:05:10", "11:05:50")]), (345, 340, 2))
+        self.assertIsNone(drift.gate_time(run, jobs[:3]))
+
     def test_no_access_is_not_checked(self):
         row = self.row()
         self.assertEqual(row["times"], "gate not checked · full run not checked")

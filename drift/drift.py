@@ -442,6 +442,22 @@ def spell(seconds):
     return f"{seconds} s" if seconds < 90 else f"{round(seconds / 60)} min"
 
 
+def gate_time(run, jobs):
+    """(seconds that a person waited, seconds of all its machines, machines) of one run of gate.yml; None: no verdict.
+
+    From the start of its first job to the end of the job `gate`. A job that ended before this attempt started belongs to
+    an older attempt, and is not counted."""
+    since = run.get("run_started_at") or ""
+    done = [j for j in jobs if j.get("started_at") and j.get("completed_at") and j.get("conclusion") != "skipped"]
+    done = [j for j in done if seconds_between(since, j["completed_at"]) >= 0] if since else done
+    verdict = next((j for j in done if j["name"] == "gate"), None)
+    if not verdict:
+        return None
+    first = min((j["started_at"] for j in done), key=lambda t: seconds_between(verdict["completed_at"], t))
+    return (seconds_between(first, verdict["completed_at"]),
+            sum(max(0, seconds_between(j["started_at"], j["completed_at"])) for j in done), len(done))
+
+
 def last_runs(repo, flow, api):
     got = api(f"repos/{repo}/actions/workflows/{flow}/runs?status=completed&per_page=10")["workflow_runs"]
     return [r for r in got if r.get("conclusion") in ("success", "failure")]
@@ -456,11 +472,10 @@ def times(repo, files, api):
         try:
             runs = last_runs(repo, flow, api) if f".github/workflows/{flow}" in files else []
             if runs and label == "gate":
-                jobs = api(f"repos/{repo}/actions/runs/{runs[0]['id']}/jobs")["jobs"]
-                job = next((j for j in jobs if j["name"] == "gate" and j.get("completed_at")), None)
-                if job:
-                    took = seconds_between(job["started_at"], job["completed_at"])
-                    value = spell(took)
+                got = gate_time(runs[0], api(f"repos/{repo}/actions/runs/{runs[0]['id']}/jobs?per_page=100")["jobs"])
+                if got:
+                    took, machine, count = got
+                    value = spell(took) + (f" ({round(machine / 60)} machine min on {count})" if count > 1 else "")
                     if took > GATE_WARN:
                         found.append(("time", "time:gate", f"last gate took {spell(took)} (limit "
                                       f"{GATE_WARN // 60}, fails at {GATE_FAIL // 60})", "prune:the gate"))
