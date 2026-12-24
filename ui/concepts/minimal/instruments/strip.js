@@ -14,12 +14,14 @@ function pen(part, { w, h }) {
 }
 /** A note of another kind has data-other on its item. */
 const others = part => [...part.querySelectorAll('[data-el="note"]')].map(n => !!n.closest('[data-other]'));
+/** The steps, but for the short ones that touch a note. */
+const clearOf = ({ ticks, notes }, by) => ticks.filter(t => t.on || notes.every(n => Math.abs(n.x - t.x) > by));
 export const look = {
   frame(part, view) {
     const [g, c] = pen(part, view);
     if (!g) return;
     const other = others(part);
-    for (const { x, on } of view.ticks) { g.fillStyle = on ? c.ink : c.thin; g.fillRect(x - (on ? 1 : 0.5), on ? 0 : 22, on ? 2 : 1, on ? 28 : 6); }
+    for (const { x, on } of clearOf(view, 12)) { g.fillStyle = on ? c.ink : c.thin; g.fillRect(x - (on ? 1 : 0.5), on ? 0 : 22, on ? 2 : 1, on ? 28 : 6); }
     for (const { i, x } of view.notes) {
       g.fillStyle = c.paper; g.beginPath(); if (other[i]) g.rect(x - 9, 0, 18, 28); else g.arc(x, 14, 11, 0, TAU); g.fill();
       g.fillStyle = c.ink; g.beginPath(); if (other[i]) g.rect(x - 6, 0, 12, 28); else g.arc(x, 14, 8.5, 0, TAU); g.fill();

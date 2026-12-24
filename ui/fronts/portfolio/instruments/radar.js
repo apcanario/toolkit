@@ -1,4 +1,4 @@
-// portfolio: contours of one peak. No line of the land moves: the marks go round on it, and round one that sounds its line is orange until the note is over.
+// portfolio: contours of one peak. No line of the land moves: the marks go round on it, and before one that sounds the line is orange until the note is over.
 const TAU = Math.PI * 2, INKS = ['ink', 'orange', 'ground', 'quiet'];
 /** The canvas in the size of the view, empty, and the inks of the look. Nothing while the tile is out of the page, or an ink is not there yet. */
 function pen(part, { w, h }) {
@@ -16,6 +16,7 @@ const kept = new WeakMap();
 /** What stands still is drawn one time for each size and each set of inks. */
 function stands(g, key, paint) {
   let one = kept.get(g);
+  key += ` ${g.canvas.width} ${g.canvas.height}`; // a page that is made larger has more dots in the same size
   if (one?.key !== key) { one = { key, on: Object.assign(document.createElement('canvas'), { width: g.canvas.width, height: g.canvas.height }) }; const p = one.on.getContext('2d'); p.setTransform(g.getTransform()); paint(p); kept.set(g, one); }
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(one.on, 0, 0); g.restore();
 }
@@ -35,8 +36,8 @@ export const look = {
     });
     for (const { radius: r, dots } of rings) {
       for (const { at: head, level: own } of dots) {
-        if (own) { const reach = Math.min(0.5, 120 / (TAU * r)); g.strokeStyle = c.orange; g.lineWidth = 1.5 + 2.5 * own; line(g, r, A(head - reach), A(head + reach)); }
         g.strokeStyle = c.ink; g.lineWidth = 6; line(g, r, A(head - Math.min(0.3, 62 / (TAU * r))), A(head));
+        if (own) { g.strokeStyle = c.orange; g.lineWidth = 1.5 + 3.5 * own; line(g, r, A(head), A(head + Math.min(0.3, 76 / (TAU * r)))); }
         const [x, y] = at(r, A(head)), s = Math.round(8 + 3 * own);
         g.fillStyle = c.ground; g.fillRect(x - s - 3, y - s - 3, 2 * s + 6, 2 * s + 6); g.fillStyle = c.ink; g.fillRect(x - s - 1, y - s - 1, 2 * s + 2, 2 * s + 2); g.fillStyle = c.orange; g.fillRect(x - s + 1, y - s + 1, 2 * s - 2, 2 * s - 2);
       }

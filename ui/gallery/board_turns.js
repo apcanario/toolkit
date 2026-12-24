@@ -32,13 +32,14 @@ const DATA = {
 
 /** One frame of the clock, for all parts of a music. What is over in it: the hits of the dots that passed a mark that is on, and a new chord. */
 function pass(m, now) {
-  const by = Math.min(100, Math.max(0, now - (m.was ?? now))) / 1000; // a page that slept goes on where it was
+  // out of view the picture stands and the time of the hand goes on: a person who comes back later finds it at rest
+  const passed = Math.max(0, now - (m.was ?? now)) / 1000, by = Math.min(0.1, passed);
   m.was = now;
   m.lived += by;
   m.hits = m.hits.filter(h => m.lived - h.at < LIFE);
+  m.left -= passed;
   if (m.left <= 0) return;
   const from = m.time, to = m.time += by;
-  m.left -= by;
   const marks = m.radar && radar.marksOf(m.radar).map(b => b.getAttribute('aria-pressed') === 'true');
   if (marks) RINGS.forEach(([dots, speed], ring) => dots.forEach((d, dot) => {
     const at = Math.floor((d + speed * to) * marks.length + 1e-9);
@@ -59,7 +60,7 @@ export function begin(parts) {
     const one = loop(part, now => {
       const was = m.time, calm = still(part);
       if (m.was !== now) pass(m, now);
-      const next = calm ? `${Math.floor(m.time / CALM)} ${m.hits.length}` : `${m.time} ${m.hits.length ? m.lived : ''}`;
+      const size = `${part.clientWidth} ${part.clientHeight} ${devicePixelRatio} `, next = size + (calm ? `${Math.floor(m.time / CALM)} ${m.hits.length}` : `${m.time} ${m.hits.length ? m.lived : ''}`);
       if (asked || next !== shown) kind.draw(part, m.time * 1000);
       shown = next; asked = false;
       return m.left > 0 || m.hits.length > 0 || was !== m.time;
@@ -71,8 +72,8 @@ export function begin(parts) {
 const all = m => { for (const go of m.loops) go(); };
 /** The drawing of a look on a part, now and from now on. It is drawn a second time when a look that holds its colours back has them (esc: 0.7 s): a canvas does not change with them. */
 export function wear(part, look) { if (!musics.has(part)) begin([part]); KIND[part.dataset.part].wear(part, look); all(musics.get(part)); clearTimeout(late.get(part)); late.set(part, setTimeout(all, HELD, musics.get(part))); }
-/** Let the music of a part go, for some seconds or for as long as the page says (0: it stands). heard: what of it sounds, when the sound of the page is on. */
-export function go(part, seconds = GOES, heard = []) { const m = musics.get(part); if (!m) return; m.left = seconds; for (const name of heard) m.heard.add(name); all(m); }
+/** Let the music of a part go, for some seconds or for as long as the page says (0: it stands). heard: what of it sounds too, when the sound of the page is on. */
+export function go(part, seconds = GOES, heard = []) { const m = musics.get(part); if (!m) return; if (m.left <= 0) { m.heard.clear(); m.was = undefined; } m.left = seconds; for (const name of heard) m.heard.add(name); all(m); }
 /** What a hand did, from partchange: the music goes, and what was picked sounds. */
 export function touched(part, { stage, line, on }) {
   const m = musics.get(part);

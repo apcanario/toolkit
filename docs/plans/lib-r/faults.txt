@@ -12,7 +12,8 @@
      by: radar, keys: one tab stop, the arrows go round, Home and End, Enter and Space turn a mark, and a key that is held turns it one time
  7 found  a mark that is off can be turned
      by: off, refused, and drawn by the app
- 8 NOT FOUND  a hit never ends
+ 8 found  a hit does not get weaker
+     by: they draw when they are told to, and at no other time: one drawing for each draw(), with the places of the data
  9 found  the darkest hit counts
      by: they draw when they are told to, and at no other time: one drawing for each draw(), with the places of the data
 10 found  a finger on the radar scrolls the page
@@ -57,12 +58,22 @@
      by: light, the bloom and the strip: what was and what comes, a stage, a line, a step of the chord and the bass differ with no colour; the focus and "off" have a mark
 30 found  what comes looks as what was
      by: light, the bloom and the strip: what was and what comes, a stage, a line, a step of the chord and the bass differ with no colour; the focus and "off" have a mark
-31 NOT FOUND  the stage that is picked is a tint
+31 found  one does not see which stage is picked
+     by: light, the bloom and the strip: what was and what comes, a stage, a line, a step of the chord and the bass differ with no colour; the focus and "off" have a mark
 32 found  the bass looks as a voice
      by: light, the bloom and the strip: what was and what comes, a stage, a line, a step of the chord and the bass differ with no colour; the focus and "off" have a mark
 33 found  the page goes by itself
      by: the page: silent and at rest until a hand comes; a mark is turned in all looks; it goes, and what is out of view is not drawn; with the sound on it is heard; then it stands again
 34 found  the sound is on with the first tap
      by: the page: silent and at rest until a hand comes; a mark is turned in all looks; it goes, and what is out of view is not drawn; with the sound on it is heard; then it stands again
-35 NOT FOUND  the page never stands again
-32 of 35 found
+35 found  the page never stands again
+     by: the page: silent and at rest until a hand comes; a mark is turned in all looks; it goes, and what is out of view is not drawn; with the sound on it is heard; then it stands again
+36 found  a new size is not drawn at rest
+     by: the page: silent and at rest until a hand comes; a mark is turned in all looks; it goes, and what is out of view is not drawn; with the sound on it is heard; then it stands again
+37 found  the time of a hand stands out of view
+     by: the page: a person who goes away while it plays, and comes back later than it would have stood, finds it at rest
+38 found  the ground keeps the dots of the old screen
+     by: each look draws a very small radar with many rings, one with no ring and no dot, and a bloom with one line and with twelve; and the ground is right after a change of the dots of the screen
+39 found  a very small ring stops the drawing
+     by: each look draws a very small radar with many rings, one with no ring and no dot, and a bloom with one line and with twelve; and the ground is right after a change of the dots of the screen
+39 of 39 found

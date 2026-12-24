@@ -1,5 +1,5 @@
 // fantasy: grooves, a rail and bosses. The light comes from the top left.
-const TAU = Math.PI * 2, INKS = ['stone-lit', 'stone-deep', 'scribe', 'shine', 'shade', 'edge', 'flame', 'heart', 'rim', 'brass', 'hand'];
+const TAU = Math.PI * 2, INKS = ['slab', 'lip', 'stone-deep', 'scribe', 'shine', 'shade', 'edge', 'flame', 'heart', 'rim', 'brass', 'hand'];
 /** The canvas in the size of the view, empty, and the inks of the look. Nothing while the tile is out of the page, or an ink is not there yet. */
 function pen(part, { w, h }) {
   const canvas = part.querySelector('canvas'), k = Math.min(2, devicePixelRatio || 1), W = Math.round(w * k), H = Math.round(h * k), style = getComputedStyle(part), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()]));
@@ -23,11 +23,11 @@ export const look = {
       g.fillStyle = c.scribe; g.fillRect(s.from - 0.5, 10, 1, h - 20); g.fillStyle = c.shine; g.fillRect(s.from + 0.5, 10, 1, h - 20);
       if (s.stage === chosen?.stage) {
         const [x, wide] = [s.from + 3, s.to - s.from - 6];
-        g.fillStyle = c.shade; g.beginPath(); g.roundRect(x + 2, 10, wide, h - 16, 5); g.fill(); g.fillStyle = c['stone-lit']; g.beginPath(); g.roundRect(x, 7, wide, h - 15, 5); g.fill();
+        g.fillStyle = c.shade; g.beginPath(); g.roundRect(x + 2, 10, wide, h - 16, 5); g.fill(); g.fillStyle = c.slab; g.beginPath(); g.roundRect(x, 7, wide, h - 15, 5); g.fill();
         g.strokeStyle = c.shine; g.lineWidth = 1.5; g.beginPath(); g.roundRect(x + 1, 8, wide - 2, h - 17, 4); g.stroke(); g.strokeStyle = c.brass; g.lineWidth = 2; g.beginPath(); g.roundRect(x, 7, wide, h - 15, 5); g.stroke();
       }
     }
-    const groove = (points, k, wide) => { way(g, points, k, v => y(v) + 1.4); g.strokeStyle = c.shine; g.lineWidth = wide; g.stroke(); way(g, points, k, y); g.strokeStyle = c['stone-deep']; g.stroke(); way(g, points, k, v => y(v) - wide * 0.32); g.strokeStyle = c.shade; g.lineWidth = 2.2; g.stroke(); };
+    const groove = (points, k, wide) => { way(g, points, k, v => y(v) + 1.4); g.strokeStyle = c.lip; g.lineWidth = wide; g.stroke(); way(g, points, k, y); g.strokeStyle = c['stone-deep']; g.stroke(); way(g, points, k, v => y(v) - wide * 0.32); g.strokeStyle = c.shade; g.lineWidth = 2.2; g.stroke(); };
     for (let k = 0; k < lines; k++) {
       const own = chosen?.line === k, wide = own ? 13 : 9;
       groove(next, k, wide); groove(past, k, wide);

@@ -157,3 +157,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 2 guides, 16 known gaps (`ui/guide-known.json`). A planted fault for each rule, all found (`ui/guide-check.test.mjs`, `ui/tests/lib-guides.spec.ts`).
 - **Went wrong:** two sources of the plan were not true when the apps were opened. groovebox has no tabs for a screen reader: its row is a `nav`. In esc only the low note of the pan has a name, not each field. Both lines are corrected. A fresh reader chose the right part in 5 of 5 cases from the two guides, and named six lines that it did not understand; those are written again. The first run of the CI was red: a tool of `design/` counted a guide as a part.
 - **Picture:** `docs/plans/ds-1/guides.jpg`
+
+### LIB-R: the three parts of rdr come home to the library
+- **Changed:** `radar`, `bloom` and `strip`: rings that turn past marks, lines that go through stages of time, and a ruler of what sounds. rdr wrote them in the form of the library; they are here with the same bytes, and each of the 14 looks draws them.
+- **Decision:** a part that draws only when it is told to, for an app with a clock has a frame already. Lost: a loop inside each part, which would give rdr two clocks. A page with no clock takes `loop()`.
+- **Numbers:** 42 drawings, light and dark. rdr's own drawing is no more than 24 of 255 from its app in any dot (`docs/plans/lib-r/equal.mjs`). Five hits at once change less than 6 % of a picture. 39 of 39 planted faults found (`docs/plans/lib-r/faults.txt`).
+- **Went wrong:** 12 px of padding moved the marks of five looks 3 % away from where a finger finds them. esc held its colours back for 0.7 s, and a canvas drew with an ink that was not there. A second reader found that a phone that is turned kept the old picture at rest. The first drawings of rlx, groovebox and academy were a template with other colours, said the design director; they were made again, and one more time after the second round, which nobody saw.
+- **Picture:** `docs/plans/lib-r/all-day.jpg`, `docs/plans/lib-r/rdr-beside-app.jpg`

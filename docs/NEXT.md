@@ -1,5 +1,14 @@
 # Next
 
+**Radar, bloom and strip (2026-12-24, step LIB-R):** `ui/lib/instruments/{radar,bloom,strip}.js`, page `docs/plans/lib-r/parts.html`.
+- Pedro plays the page on a phone: is a hit quiet enough with all marks on, and which look is the weakest. The director said rlx, ram and academy; they were drawn again after that, and no director saw it.
+- rdr: `python3 ui/take.py tabs touch-pad radar bloom strip --into <rdr>/lib` from `main`, `git rm -r parts tests/parts.test.mjs`, `git apply docs/plans/lib-r/rdr.patch`. Its `npm test` was green on a copy, its pictures the same; its record of the style addresses needs the new names.
+- The portfolio takes the board again: all files of the board together, `board_turns.js` is new.
+- No key lets a strip go in "Strip in all looks": there is no radar beside it. It shows only, so nobody loses a function.
+- After a zoom of the browser at rest the drawings are a little soft until the next touch.
+- In a browser with no round gradient (Safari under 16.1) the tails of esc, fantasy and scifi and two sweeps would stop the drawing. The marks need a newer one already (sin() in CSS).
+- Not seen: a real phone, a screen reader, a pen, Firefox; the sound was counted, not heard.
+
 **The guides (2026-12-24, step DS-1):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-1/guides.html`.
 - DS-2 (16 guides) and DS-3 (the site, in the portfolio) start when the first app runs completely on the library. DS-2 takes each name out of `ui/guide-known.json`; when the list is empty rule 7 is a fault.
 - The guide of the sphere (step I7) has another form: on a branch with both steps `guide-check` is red until it is written in this one.

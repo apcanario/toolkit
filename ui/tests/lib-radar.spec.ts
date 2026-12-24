@@ -233,12 +233,12 @@ test('loop(): one picture at the start, one for each go(), more as long as the d
 // ---- the looks, each with data of the test ----
 const RINGS = [[0.1], [0.35, 0.85], [0.6], [0.05, 0.4], [0.24, 0.9]];
 /** One part in one look and mode, 328 px wide, in a shadow root. draw(change) draws one moment: all is as it was but for `change`. */
-async function stand(page: Page, look: string, mode: string, part: Part) {
+async function stand(page: Page, look: string, mode: string, part: Part, wide = 328) {
   const dir = folder(look), html = read(`${dir}/instruments/${part}.html`), notes = ['Voice 1', 'Voice 2', 'Voice 3', 'Voice 4', 'Bass'];
-  await page.evaluate(async ([dir, part, mode, html, notes, rings]) => {
+  await page.evaluate(async ([dir, part, mode, html, notes, rings, wide]) => {
     const w = window as any, css = async (f: string) => (await fetch(`/${f}`)).text(), host = Object.assign(document.createElement('div'), { id: 'host' }), root = host.attachShadow({ mode: 'open' });
     w.stop?.(); document.getElementById('host')?.remove();
-    host.dataset.mode = mode; host.style.cssText = `width:328px;height:${part === 'strip' ? 64 : 328}px`;
+    host.dataset.mode = mode; host.style.cssText = `width:${wide}px;height:${part === 'strip' ? 64 : wide}px`;
     const sheet = new CSSStyleSheet(); sheet.replaceSync([...await Promise.all(['lib/lib.css', `lib/instruments/${part}.css`, `${dir}/design/tokens.css`, `${dir}/components.css`, `${dir}/instruments/${part}.css`].map(css))].join('\n').replace(/@font-face\s*\{[^}]*\}/g, ''));
     root.adoptedStyleSheets = [sheet]; root.innerHTML = html.replace(/(data-el="(radar|bloom|strip)")/, '$1 data-part="$2" aria-label="It"');
     for (const [name, many] of [['mark', 8], ['entry', 5]] as const) { const one = root.querySelector(`[data-el="${name}"]`); for (let i = 1; one && i < many; i++) one.after(one.cloneNode(true)); }
@@ -251,7 +251,7 @@ async function stand(page: Page, look: string, mode: string, part: Part) {
     let now: any = {}; kind.feed(own, () => ({ w: own.clientWidth, h: own.clientHeight, ...BASE[part], ...now })); w.stop = mount(root); kind.wear(own, look);
     Object.assign(w, { own, kind, shadow: root, drawn: (change: any = {}, at = 0) => { now = change; if (now.flat) now.at = () => [20, 40, 60, 80]; kind.draw(own, at); } });
     w.drawn();
-  }, [dir, part, mode, html, notes, RINGS] as const);
+  }, [dir, part, mode, html, notes, RINGS, wide] as const);
 }
 const drawn = (page: Page, change: object = {}, at = 0) => page.evaluate(([c, at]) => (window as any).drawn(c, at), [change, at] as const);
 const shot = async (page: Page) => (await page.locator('#host').screenshot({ scale: 'css', animations: 'disabled' })).toString('base64');
@@ -298,7 +298,7 @@ test.describe('all looks', () => {
         expect.soft(seen, `${look}: a mark that is off has 3:1`).toBeGreaterThan(look === 'rdr' ? 1.6 : 3);
         expect.soft(turned, `${look}: on and off, with no colour`).toBeGreaterThan(0.1);
         expect.soft(grey, `${look}: five hits are seen, with no colour`).toBeGreaterThan(0.0015);
-        expect.soft(five, `${look}: and quiet`).toBeLessThan(0.075);
+        expect.soft(five, `${look}: and quiet`).toBeLessThan(0.06);
         expect.soft(gone, `${look}: gone with the note`).toBe(0);
         await page.evaluate(() => { (window as any).shadow.querySelector('[data-el="mark"]').focus(); }); await page.keyboard.press('ArrowRight');
         expect.soft(await share(page, on, await shot(page), { box: at(1, 17), grey: true }), `${look}: the focus`).toBeGreaterThan(0.04);
@@ -340,6 +340,22 @@ test.describe('all looks', () => {
         expect.soft(bass, `${look}: the bass is another kind`).toBeGreaterThan(0.015);
       }
     });
+  }
+});
+
+test('each look draws a very small radar with many rings, one with no ring and no dot, and a bloom with one line and with twelve; and the ground is right after a change of the dots of the screen', async ({ page }) => {
+  test.slow();
+  await serve(page, () => '<!doctype html><title>looks</title><body style="margin:0;background:#888">');
+  await page.goto('http://radar.test/page.html');
+  const picture = () => page.evaluate(() => (window as any).shadow.querySelector('canvas').toDataURL() as string), dots = (n: number) => page.evaluate(n => { Object.defineProperty(window, 'devicePixelRatio', { value: n, configurable: true }); }, n);
+  for (const look of LOOKS) {
+    await stand(page, look, 'light', 'radar', 60);
+    for (const rings of [Array(12).fill([0.2]), [[0.5]], [[], []], []]) await drawn(page, { rings, hits: rings[0]?.length ? [{ ring: 0, dot: 0, at: 9.8 }] : [] });
+    await stand(page, look, 'light', 'bloom', 90);
+    for (const lines of [0, 1, 12]) { await page.evaluate(lines => { (window as any).drawn({ lines, at: () => Array.from({ length: lines }, (_, k) => 8 * k), chosen: { stage: 1, line: lines - 1 } }); }, lines); }
+    await dots(1); await stand(page, look, 'light', 'radar'); await dots(2); await drawn(page); const after = await picture();
+    await stand(page, look, 'light', 'radar'); const fresh = await picture(); await dots(1);
+    expect(after === fresh, `${look}: the ground after a change of the dots`).toBe(true);
   }
 });
 
@@ -396,4 +412,21 @@ test('the page: silent and at rest until a hand comes; a mark is turned in all l
   await page.waitForTimeout(1800);
   expect(await draws(), 'it stands').toEqual({});
   expect(await page.evaluate(() => (window as any).asked), 'and no frame is asked for').toBe(0);
+  // a phone that is turned, at rest: each part in view is drawn in its new size
+  await page.setViewportSize({ width: 340, height: 844 });
+  await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('.host')].filter(h => { const r = h.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }).every(h => { const c = h.shadowRoot!.querySelector('canvas')!; return Math.abs(c.getBoundingClientRect().width - (c.parentElement as HTMLElement).clientWidth) < 3 && c.width === Math.round((c.parentElement as HTMLElement).clientWidth * Math.min(2, devicePixelRatio)); })), { message: 'a new size at rest' }).toBe(true);
+});
+test('the page: a person who goes away while it plays, and comes back later than it would have stood, finds it at rest', async ({ page }) => {
+  await page.addInitScript(() => { const ask = window.requestAnimationFrame; (window as any).later = 0; window.requestAnimationFrame = f => ask.call(window, t => f(t + (window as any).later)); });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await songs(page);
+  const radar = page.locator(cell('esc', 'radar')), picture = () => radar.evaluate(h => h.shadowRoot!.querySelector('canvas')!.toDataURL()), box = (await radar.boundingBox())!;
+  await page.waitForTimeout(1000);
+  await page.mouse.click(box.x + box.width * 0.95, box.y + box.height / 2);
+  const was = await picture(); await expect.poll(picture, 'it goes').not.toBe(was);
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await page.waitForTimeout(200);
+  await page.evaluate(() => { (window as any).later = 20_000; scrollTo(0, 0); });
+  await page.waitForTimeout(400);
+  const back = await picture(); await page.waitForTimeout(400);
+  expect(await picture()).toBe(back);
 });

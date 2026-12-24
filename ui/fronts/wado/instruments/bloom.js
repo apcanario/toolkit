@@ -29,7 +29,7 @@ export const look = {
       const own = chosen?.line === k, belt = c[BELTS[k % 6]];
       way(g, next, k, y); g.strokeStyle = own ? c['accent-ink'] : c['text-dim']; g.lineWidth = own ? 3 : 1.6; g.stroke();
       way(g, past, k, y); g.strokeStyle = own ? c['accent-ink'] : c['text-primary']; g.lineWidth = own ? 16 : 11; g.stroke(); g.strokeStyle = belt; g.lineWidth = own ? 11 : 8.6; g.stroke();
-      g.globalAlpha = 0.28; g.strokeStyle = c['text-primary']; g.lineWidth = 0.9; for (const by of [-1.6, 1.6]) { way(g, past, k, v => y(v) + by); g.stroke(); } g.globalAlpha = 1;
+      g.globalAlpha = 0.34; g.strokeStyle = '#000'; g.lineWidth = 1; for (const by of [-1.6, 1.6]) { way(g, past, k, v => y(v) + by); g.stroke(); } g.globalAlpha = 1;
     }
     g.fillStyle = c['accent-ink']; g.fillRect(head - 1.25, 0, 2.5, h);
     for (let k = 0; k < lines; k++) {

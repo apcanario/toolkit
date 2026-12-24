@@ -1,4 +1,4 @@
-/* rstr, the bloom: a poster of flat bands. What was played is printed full, what is to come is a line of dots, and the second ink is now: its bar and its discs. The part that is picked is printed over with a screen of dots.
+/* rstr, the bloom: a poster of flat bands. What was played is printed full, what is to come is a line of dots, and the second ink is now: its bar and its discs. The part that is picked is printed over with a screen of dots between two rules.
    From github.com/apcanario/rstr at 96f2673. The bands, and the ink of each n-th: src/engine/graphics/bars.ts:7-31. The dots: graphics/dots.ts:19. The disc: graphics/disc.ts:13. The two inks: graphics/overprint.ts:35. The two palettes are in ../design/: Cobalt, and Klein by night. */
 .bed { background: var(--plate); --sheet: var(--swiss-paper); --type: var(--swiss-ink); --disk: var(--swiss-blue); --second: var(--swiss-red); } :host([data-mode="dark"]) .bed { --sheet: var(--klein); --type: var(--klein-ink); --disk: var(--klein-ink); --second: var(--klein-acid); }
 .print-of { position: absolute; inset: 5px; background: var(--sheet); border-radius: var(--radius-poster); box-shadow: var(--lift); }

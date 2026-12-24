@@ -16,6 +16,7 @@ const kept = new WeakMap();
 /** What stands still is drawn one time for each size and each set of inks. */
 function stands(g, key, paint) {
   let one = kept.get(g);
+  key += ` ${g.canvas.width} ${g.canvas.height}`; // a page that is made larger has more dots in the same size
   if (one?.key !== key) { one = { key, on: Object.assign(document.createElement('canvas'), { width: g.canvas.width, height: g.canvas.height }) }; const p = one.on.getContext('2d'); p.setTransform(g.getTransform()); paint(p); kept.set(g, one); }
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(one.on, 0, 0); g.restore();
 }
@@ -29,7 +30,7 @@ export const look = {
     stands(g, `${w} ${h} ${rings.length} ${c['stone-deep']}${c.shine}`, p => {
       // the collar of cuts
       for (let k = 0; k < 72; k++) { const a = k / 72 * TAU, to = r => [x0 + Math.cos(a) * r, y0 + Math.sin(a) * r], cut = (ink, by) => { p.strokeStyle = ink; p.beginPath(); const [x, y] = to(R * 1.045), [u, v] = to(R * 1.07); p.moveTo(x + by, y + by); p.lineTo(u + by, v + by); p.stroke(); }; p.lineWidth = 1.5; cut(c.shine, 1); cut(c.scribe, 0); }
-      for (const { radius: r } of rings) { p.lineWidth = 9; p.strokeStyle = c.shine; arc(p, x0 + 1, y0 + 1, r); p.strokeStyle = c['stone-deep']; arc(p, x0, y0, r); const no = clear(p, c.shade); for (const [by, from, to] of [[3.2, -1, 0.35], [-3.2, 1, -0.35]]) { const dark = p.createLinearGradient(0, y0 + from * r, 0, y0 + to * r); dark.addColorStop(0, c.shade); dark.addColorStop(1, no); p.lineWidth = 2.5; p.strokeStyle = dark; arc(p, x0, y0, r + by); } }
+      for (const { radius: r } of rings) { p.lineWidth = 9; p.strokeStyle = c.shine; arc(p, x0 + 1, y0 + 1, r); p.strokeStyle = c['stone-deep']; arc(p, x0, y0, r); const no = clear(p, c.shade); for (const [by, from, to] of [[3.2, -1, 0.35], [-3.2, 1, -0.35]]) { const dark = p.createLinearGradient(0, y0 + from * r, 0, y0 + to * r); dark.addColorStop(0, c.shade); dark.addColorStop(1, no); p.lineWidth = 2.5; p.strokeStyle = dark; arc(p, x0, y0, Math.max(0, r + by)); } }
       const hub = p.createRadialGradient(x0 - 3, y0 - 4, 1, x0, y0, 10); hub.addColorStop(0, c.shine); hub.addColorStop(1, c.scribe); p.fillStyle = hub; p.beginPath(); p.arc(x0, y0, 7, 0, TAU); p.fill();
     });
     for (const { radius: r, dots } of rings) for (const { at, level } of dots) {

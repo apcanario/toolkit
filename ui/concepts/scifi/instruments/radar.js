@@ -16,6 +16,7 @@ const kept = new WeakMap();
 /** What stands still is drawn one time for each size and each set of inks. */
 function stands(g, key, paint) {
   let one = kept.get(g);
+  key += ` ${g.canvas.width} ${g.canvas.height}`; // a page that is made larger has more dots in the same size
   if (one?.key !== key) { one = { key, on: Object.assign(document.createElement('canvas'), { width: g.canvas.width, height: g.canvas.height }) }; const p = one.on.getContext('2d'); p.setTransform(g.getTransform()); paint(p); kept.set(g, one); }
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(one.on, 0, 0); g.restore();
 }
@@ -40,7 +41,7 @@ export const look = {
       g.strokeStyle = light; g.lineWidth = 3.5; g.beginPath(); g.arc(x0, y0, r, A(t - long + 0.004), A(t)); g.stroke(); // the two ends of a round gradient meet at its beginning
       diamond(x, y, 9); g.fillStyle = level ? c.words : c.air; g.fill(); g.strokeStyle = c.words; g.lineWidth = 1.8; g.stroke();
       if (level) {
-        const off = still ? 14 : 14 + 8 * Math.max(0, (level - 0.85) / 0.15), arm = 6;
+        const near = r < R * 0.5 ? 12 : 14, off = still ? near : near + 8 * Math.max(0, (level - 0.85) / 0.15), arm = 6;
         g.globalAlpha = Math.min(1, level * 1.8); g.strokeStyle = c.signal; g.lineWidth = 2; g.beginPath();
         for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { g.moveTo(x + a * off, y + b * (off - arm)); g.lineTo(x + a * off, y + b * off); g.lineTo(x + a * (off - arm), y + b * off); }
         g.stroke(); g.globalAlpha = 1;

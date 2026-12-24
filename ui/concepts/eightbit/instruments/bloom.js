@@ -33,7 +33,7 @@ export const look = {
       g.fillStyle = own ? c.lamp : c.ink; walk(next, k, head, d(view.w), (x, v) => { if (x % 4 < 1 + own) g.fillRect(x, v - 1, 1 + +own, 2); });
     }
     g.fillStyle = c.ink; g.fillRect(head - 1, 0, 3, H);
-    for (let k = 0; k < lines; k++) { const v = y(heights[k]); g.fillRect(head - 6, v - 1, 13, 3); if (chosen?.line === k) { g.fillStyle = c.lamp; g.fillRect(head - 9, v + 3, 19, 2); g.fillStyle = c.ink; } }
-    for (let k = 0; k < lines; k++) put(g, c, GULL, head - 6, y(heights[k]) - 10);
+    for (let k = 0; k < lines; k++) { const v = y(heights[k]); if (chosen?.line === k) { g.fillRect(head - 7, v - 2, 15, 6); g.fillStyle = c.lamp; g.fillRect(head - 6, v - 1, 13, 4); g.fillStyle = c.ink; } else g.fillRect(head - 6, v - 1, 13, 3); }
+    for (let k = 0; k < lines; k++) put(g, c, GULL, head - 6, y(heights[k]) - 10 - +(chosen?.line === k));
   },
 };

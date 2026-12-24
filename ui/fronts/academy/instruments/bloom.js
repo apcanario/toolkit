@@ -21,9 +21,11 @@ export const look = {
     const { w, h, head, y, lines, heights, stages, past, next, chosen } = view, foot = h - 14, tone = k => c[TONES[k % 6]];
     g.fillStyle = c.line; for (let v = 14; v < foot; v += (foot - 14) / 8) g.fillRect(0, Math.round(v), w, 1);
     for (const s of stages) {
-      if (s.stage === chosen?.stage) { g.fillStyle = c.gold; g.globalAlpha = 0.2; g.fillRect(s.from, 0, s.to - s.from, foot); g.globalAlpha = 1; g.fillRect(s.from, 0, 2, foot); g.fillRect(s.to - 2, 0, 2, foot); g.fillRect(s.from, foot - 4, s.to - s.from, 4); }
+      if (s.stage === chosen?.stage) { g.fillStyle = c.gold; g.globalAlpha = 0.12; g.fillRect(s.from, 0, s.to - s.from, foot); g.globalAlpha = 1; g.fillRect(s.from, 0, 2, foot); g.fillRect(s.to - 2, 0, 2, foot); g.fillRect(s.from, foot - 4, s.to - s.from, 4); }
       g.fillStyle = c['line-2']; g.fillRect(Math.round(s.from), 0, 1, foot); g.fillStyle = c.muted; for (let q = 0; q < 4; q++) g.fillRect(Math.round(s.from + (s.to - s.from) * q / 4), foot, 1, q ? 4 : 9);
     }
+    // the ground under a line that was measured, as far as the next one
+    for (let k = 0; k < lines; k++) { way(g, past, k, y); if (k) for (let i = past.length - 1; i >= 0; i--) g.lineTo(past[i][0], y(past[i][1][k - 1])); else { g.lineTo(head, foot); g.lineTo(0, foot); } g.closePath(); g.globalAlpha = 0.11; g.fillStyle = tone(k); g.fill(); g.globalAlpha = 1; }
     g.fillStyle = c.muted; g.fillRect(0, foot, w, 1.5);
     for (let k = 0; k < lines; k++) {
       const wide = chosen?.line === k ? 3 : 0;

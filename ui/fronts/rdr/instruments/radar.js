@@ -16,6 +16,7 @@ const kept = new WeakMap();
 /** What stands still is drawn one time for each size and each set of inks. */
 function stands(g, key, paint) {
   let one = kept.get(g);
+  key += ` ${g.canvas.width} ${g.canvas.height}`; // a page that is made larger has more dots in the same size
   if (one?.key !== key) { one = { key, on: Object.assign(document.createElement('canvas'), { width: g.canvas.width, height: g.canvas.height }) }; const p = one.on.getContext('2d'); p.setTransform(g.getTransform()); paint(p); kept.set(g, one); }
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(one.on, 0, 0); g.restore();
 }

@@ -14,12 +14,14 @@ function pen(part, { w, h }) {
 }
 /** A note of another kind has data-other on its item. */
 const others = part => [...part.querySelectorAll('[data-el="note"]')].map(n => !!n.closest('[data-other]'));
+/** The steps, but for the short ones that touch a note. */
+const clearOf = ({ ticks, notes }, by) => ticks.filter(t => t.on || notes.every(n => Math.abs(n.x - t.x) > by));
 export const look = {
   frame(part, view) {
     const [g, c] = pen(part, view);
     if (!g) return;
     const other = others(part);
-    for (const { x, on } of view.ticks) { g.fillStyle = on ? c['light-of'] : c['step-of']; g.beginPath(); g.roundRect(x - (on ? 1.25 : 0.5), on ? 6 : 12, on ? 2.5 : 1, on ? 16 : 4, 1); g.fill(); }
+    for (const { x, on } of clearOf(view, 10)) { g.fillStyle = on ? c['light-of'] : c['step-of']; g.beginPath(); g.roundRect(x - (on ? 1.25 : 0.5), on ? 6 : 12, on ? 2.5 : 1, on ? 16 : 4, 1); g.fill(); }
     for (const { i, x } of view.notes) {
       const [a, b] = other[i] ? [5.5, 11] : [6.5, 6.5], pearl = g.createRadialGradient(x - 2.5, 14 - b * 0.4, 0, x, 14, b + 1);
       pearl.addColorStop(0, c['pearl-a']); pearl.addColorStop(0.45, c['pearl-a']); pearl.addColorStop(1, c['pearl-b']);

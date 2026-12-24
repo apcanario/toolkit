@@ -23,7 +23,7 @@ export const look = {
       const n = Math.max(6, Math.round(TAU * r / 11)), reach = Math.min(0.5, 96 / (TAU * r));
       g.fillStyle = c.back; g.beginPath(); for (let i = 0; i < n; i++) point(x0 + Math.cos(A(i / n)) * r, y0 + Math.sin(A(i / n)) * r, 1.2); g.fill();
       g.fillStyle = c.fg; g.beginPath();
-      for (let i = 0; i < n; i++) { const near = Math.max(0, ...dots.map(({ at }) => 1 - (((at - i / n) % 1 + 1) % 1) / reach)); if (near) point(x0 + Math.cos(A(i / n)) * r, y0 + Math.sin(A(i / n)) * r, 1.2 + 3.8 * near ** 1.5); }
+      for (let i = 0; i < n; i++) { const near = Math.max(0, ...dots.map(({ at }) => 1 - (((at - i / n) % 1 + 1) % 1) / reach)); if (near && near < 1 - (dots.some(d => d.level) ? 17 : 13) / Math.max(18, reach * TAU * r)) point(x0 + Math.cos(A(i / n)) * r, y0 + Math.sin(A(i / n)) * r, 1.2 + 3.8 * near ** 1.5); }
       g.fill();
       for (const { at, level } of dots) {
         const x = x0 + Math.cos(A(at)) * r, y = y0 + Math.sin(A(at)) * r;

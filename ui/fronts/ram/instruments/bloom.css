@@ -1,4 +1,4 @@
-/* ram, the bloom: the days of a plan, a rule between two of them. A thing that is done has its hue and its rule, one that is to come is an empty band; the thick rule is now, with a box for each. The day that is picked is ink.
+/* ram, the bloom: the days of a plan, a rule between two of them. A thing that is done has its hue and its rule, one that is to come is an empty band; the thick rule is now, with a box for each. The day that is picked has the heavy rule, and ink at its head and its foot.
    From github.com/apcanario/ram at 3283251. The days and their rules: www/css/app.css:88-99, :452 (.day-tile). Full and empty: www/css/app.css:525-535 (.frow .box). Colours and rules: ../design/tokens.css. */
 .days-of { border: 0; }
 .ink { position: absolute; inset: 0; width: 100%; height: 100%; }

@@ -116,7 +116,7 @@ The traps:
 - **One part in all looks.** A tap on the name of a part, or `?part=button`: live copies, one mode for all. The name of a look opens the board in it. Escape and the way back close it.
 - **Playground systems.** In the view of one part each has the word "playground"; under the grid stands `board_build.PUSHED`. What is drawn for the gallery is in `app.toml` (`new`), for us and the checks: the page does not say it.
 - **Under the grid.** The foundations of the look (`board_foundations.py`) and the records. `records.json` is written by the build from the file sizes and from `out/swap.json`, which the test "CPU 6x" writes. The page shows no other number about itself.
-- **The music.** `board_turns.js` is the clock of the radar, the bloom and the strip, and what they show. It goes for 16 s after a hand was there, and then nothing moves.
+- **The music.** `board_turns.js` is the clock of the radar, the bloom and the strip, and what they show. It goes for 16 s after a hand was there, also when nobody looks, and then nothing moves. A part is drawn in its new size at rest too.
 - **Instruments.** `board_instruments.js` puts them in, so with no script the group is not there, and the page of one look has none. Each instrument has a shadow root of its own, so a class of one pad does not change the other. A pad takes four fingers here (`HANDS` in `board_build.py`). Out of sight a change of look writes nothing in it; it is dressed one screen before it is seen. A look with no drawing of any of them: the group stays away in it.
 - **No script.** The grid is dressed by the build (`board_still.py` does what `dress()` of `board.js` does; a test holds them equal).
 

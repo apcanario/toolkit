@@ -1,5 +1,5 @@
 // ram: bands with a hue or with none, and boxes on the rule of now.
-const HUES = ['sports', 'coaching', 'work', 'personal', 'family'], INKS = [...HUES, 'line', 'ground', 'fill'];
+const HUES = ['sports', 'coaching', 'work', 'personal', 'family'], INKS = [...HUES, 'line', 'ground'];
 /** The canvas in the size of the view, empty, and the inks of the look. Nothing while the tile is out of the page, or an ink is not there yet. */
 function pen(part, { w, h }) {
   const canvas = part.querySelector('canvas'), k = Math.min(2, devicePixelRatio || 1), W = Math.round(w * k), H = Math.round(h * k), style = getComputedStyle(part), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()]));
@@ -19,16 +19,15 @@ export const look = {
     const [g, c] = pen(part, view);
     if (!g) return;
     const { h, head, y, lines, heights, stages, past, next, chosen } = view;
-    for (const s of stages) if (s.stage === chosen?.stage) { g.fillStyle = c.fill; g.fillRect(s.from, 0, s.to - s.from, h); }
+    for (const s of stages) if (s.stage === chosen?.stage) { g.fillStyle = c.line; g.fillRect(s.from, 0, 6, h); g.fillRect(s.to - 6, 0, 6, h); g.fillRect(s.from, 0, s.to - s.from, 16); g.fillRect(s.from, h - 16, s.to - s.from, 16); }
     g.fillStyle = c.line; for (const s of stages) g.fillRect(Math.round(s.from) - 1, 0, 2, h);
-    // on the day that is ink a rule needs the paper beside it
     for (let k = 0; k < lines; k++) for (const points of [past, next]) {
       const wide = chosen?.line === k ? 20 : 13;
       way(g, points, k, y); g.strokeStyle = c.ground; g.lineWidth = wide + 3; g.stroke();
       g.strokeStyle = c.line; g.lineWidth = wide; g.stroke();
       g.strokeStyle = points === past ? c[HUES[k % 5]] : c.ground; g.lineWidth = wide - 4; g.stroke();
     }
-    g.fillStyle = c.ground; g.fillRect(head - 4.5, 0, 9, h); g.fillStyle = c.line; g.fillRect(head - 3, 0, 6, h);
+    g.fillStyle = c.ground; g.fillRect(head - 5, 0, 10, h); g.fillStyle = c.line; g.fillRect(head - 3.5, 0, 7, h);
     for (let k = 0; k < lines; k++) {
       const v = y(heights[k]), own = chosen?.line === k, s = own ? 13 : 10;
       g.fillStyle = c.ground; g.fillRect(head - s - 1.5, v - s - 1.5, 2 * s + 3, 2 * s + 3); g.fillStyle = c.line; g.fillRect(head - s, v - s, 2 * s, 2 * s); g.fillStyle = own ? c.line : c[HUES[k % 5]]; g.fillRect(head - s + 3, v - s + 3, 2 * s - 6, 2 * s - 6);

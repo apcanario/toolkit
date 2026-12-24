@@ -12,6 +12,8 @@ function pen(part, { w, h }) {
 }
 /** A note of another kind has data-other on its item. */
 const others = part => [...part.querySelectorAll('[data-el="note"]')].map(n => !!n.closest('[data-other]'));
+/** The steps, but for the short ones that touch a note. */
+const clearOf = ({ ticks, notes }, by) => ticks.filter(t => t.on || notes.every(n => Math.abs(n.x - t.x) > by));
 /** A picture of letters: k ink, o bone, y lamp. */
 function put(g, c, rows, x, y) { rows.forEach((row, v) => [...row].forEach((dot, u) => { const ink = { k: c.ink, o: c.bone, y: c.lamp }[dot]; if (ink) { g.fillStyle = ink; g.fillRect(x + u, y + v, 1, 1); } })); }
 const GULL = ['....kkk..', '...kooook', '...koooyy', 'kkkkooook', 'koooooook', '.kooooook', '..kooook.', '...kkkk..', '....k.k..'], DOOR = ['..kkkkk..', '.kyyyyyk.', 'kyyyyyyyk', 'kyykkkyyk', 'kyyyyyyyk', 'kyykkkyyk', 'kyyyyyyyk', 'kyyyyyykk', 'kyyyyyyyk', 'kyykkkyyk', 'kyyyyyyyk', 'kyykkkyyk', 'kyyyyyyyk', 'kkkkkkkkk'];
@@ -21,7 +23,7 @@ export const look = {
     if (!g) return;
     const other = others(part), d = v => Math.round(v / DOT);
     g.fillStyle = c.ink; g.fillRect(0, 10, g.canvas.width, 4);
-    for (const { x, on } of view.ticks) { g.fillStyle = on ? c.lamp : c.bone; g.fillRect(d(x) - +on, on ? 11 : 12, on ? 3 : 1, on ? 3 : 1); if (on) { g.fillStyle = c.ink; g.fillRect(d(x), 1, 1, 9); } }
+    for (const { x, on } of clearOf(view, 12)) { g.fillStyle = on ? c.lamp : c.bone; g.fillRect(d(x) - +on, on ? 11 : 12, on ? 3 : 1, on ? 3 : 1); if (on) { g.fillStyle = c.ink; g.fillRect(d(x), 1, 1, 9); } }
     for (const { i, x } of view.notes) put(g, c, other[i] ? DOOR : GULL, d(x) - 4, other[i] ? 0 : 1);
   },
 };

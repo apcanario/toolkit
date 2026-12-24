@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-24 — Step LIB-R: radar, bloom and strip, from rdr, in all 14 looks (no version)
+- `ui/lib/instruments/{radar,bloom,strip}.js` and `.css`: the parts that rdr runs on, byte for byte from its `docs/plans/rdr-2/lib/` at `e4bb2af`, with contracts, guides and examples. They draw only when they are told to: `feed`, `wear`, `draw`.
+- `loop(part, draw)` in `frames.js`: the frames for a page that has no clock. It sleeps out of view and at rest. An app that takes any instrument gets the new `frames.js` with its next `take.py`; nothing else in it changed.
+- A drawing of each in all 14 looks, light and dark, on a canvas under the live elements. rdr is the drawing of its app: `docs/plans/lib-r/equal.mjs` finds no dot of the radar, the bloom or the strip more than 24 of 255 away. The model of each look: part 10 of `docs/plans/2026-12-23-components.md`.
+- The switchboard has the three after the queued switch, with one music (`board_turns.js`, new). A site that copies the board needs `board.js`, `board_turns.js`, `board_instruments.js`, `board_compare.js`, `board_build.py`, `board.json` and `page.css` together.
+- `strip.html` and `strip.json`: `data-el="entry"` on an item, so that a page can dress it, and `data-other` for a note of another kind.
+- `docs/plans/lib-r/`: `parts.html`, one music in 14 looks to play on a phone; `faults.mjs` plants 39 mistakes, and a test finds each; `rdr.patch`, what rdr changes to run on these files.
+
 ## 2026-12-24 — Step DS-1: the guide of a part, its check, and the first two (no version)
 - `<part>.guide.json` beside the contract says when to take a part, when to take another one, and what the app must bring. The form: `ui/guide.schema.json`. How to write one: `ui/guide.md`.
 - `ui/guide-check.mjs`: seven rules, each with a planted fault; a message names the file, the key and the repair. `ui/guide-known.json` holds the 16 parts with no guide yet, and can only get shorter. Rule 5, each example mounts, is `ui/tests/lib-guides.spec.ts`.

@@ -20,7 +20,10 @@ export const look = {
     if (!g) return;
     const { w, h, head, y, lines, heights, stages, past, next, chosen } = view;
     for (const s of stages) {
-      if (s.stage === chosen?.stage) { g.fillStyle = c.orange; g.fillRect(s.from, 0, s.to - s.from, h); }
+      if (s.stage === chosen?.stage) {
+        g.save(); g.beginPath(); g.rect(s.from, 0, s.to - s.from, h); g.clip(); g.strokeStyle = c.orange; g.lineWidth = 2; g.beginPath(); for (let v = -(s.to - s.from); v < h; v += 17) { g.moveTo(s.from, v + (s.to - s.from)); g.lineTo(s.to, v); } g.stroke(); g.restore();
+        g.fillStyle = c.orange; g.fillRect(s.from, 0, 6, h); g.fillRect(s.to - 6, 0, 6, h); g.fillRect(s.from, h - 14, s.to - s.from, 11);
+      }
       g.fillStyle = c.ink; g.fillRect(s.from - 0.75, 0, 1.5, 12); g.fillRect(s.from - 0.75, h - 26, 1.5, 26); for (let q = 1; q < 5; q++) g.fillRect(s.from + (s.to - s.from) * q / 5 - 0.75, h - 9, 1.5, 9);
     }
     g.fillStyle = c.ink; g.fillRect(0, h - 3, w, 3);

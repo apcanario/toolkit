@@ -1,4 +1,4 @@
-// eightbit: cabins, rings and windows on whole dots. Lit or not lit, and nothing between; four sparks stand round a cabin that sounds, for the half of its note.
+// eightbit: cabins, rings and windows on whole dots. Lit or not lit, and nothing between. A cabin that sounds is open, with a ray over it and under it for the half of its note.
 const DOT = 2, TAU = Math.PI * 2, INKS = ['ink', 'bone', 'lamp', 'lilac'];
 /** The canvas in whole dots, empty, and the inks of the look: a dot of it is DOT px of the page. Nothing while the tile is out of the page, or an ink is not there yet. */
 function pen(part, { w, h }) {
@@ -14,6 +14,7 @@ const kept = new WeakMap();
 /** What stands still is drawn one time for each size and each set of inks. */
 function stands(g, key, paint) {
   let one = kept.get(g);
+  key += ` ${g.canvas.width} ${g.canvas.height}`; // a page that is made larger has more dots in the same size
   if (one?.key !== key) { one = { key, on: Object.assign(document.createElement('canvas'), { width: g.canvas.width, height: g.canvas.height }) }; const p = one.on.getContext('2d'); p.setTransform(g.getTransform()); paint(p); kept.set(g, one); }
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(one.on, 0, 0); g.restore();
 }
@@ -34,8 +35,10 @@ export const look = {
     for (const { radius: r, dots } of rings) for (const { at: t, level } of dots) {
       const step = DOT / (TAU * r), many = Math.min(26, Math.floor(0.3 / step)), [x, y] = at(t, r), lit = level > 0.2;
       g.fillStyle = c.ink; for (let n = 0; n <= many; n++) { const [a, b] = at(t - n * step, r); g.fillRect(a - 1, b - 1, 2, 2); }
-      put(g, c, lit ? LIT : CABIN, x - 4, y - 4);
-      if (level > 0.5) { g.fillStyle = c.lamp; for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) g.fillRect(x + a * 6 - +(a < 0), y + b * 6 - +(b < 0), 2, 2); }
+      if (!lit) { put(g, c, CABIN, x - 4, y - 4); continue; }
+      const open = level > 0.5 ? 2 : 1;
+      g.fillStyle = c.ink; g.fillRect(x - 3, y - open, 7, 2 * open + 1); put(g, c, LIT.slice(0, 5), x - 4, y - 4 - open); put(g, c, LIT.slice(4), x - 4, y + open); g.fillStyle = c.bone; g.fillRect(x - 1, y - open + 1, 3, 2 * open - 1);
+      if (level > 0.5) { for (const [ink, by] of [[c.ink, 1], [c.lamp, 0]]) { g.fillStyle = ink; for (const [a, b, w, h] of [[-1, -10, 3, 2], [-1, 9, 3, 2]]) g.fillRect(x + a - by, y + b - by, w + 2 * by, h + 2 * by); } }
     }
   },
 };

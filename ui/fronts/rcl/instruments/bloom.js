@@ -30,7 +30,7 @@ export const look = {
     for (let k = 0; k < lines; k++) {
       const own = chosen?.line === k, ink = own ? c.red : c.fg;
       g.strokeStyle = ink; g.lineWidth = own ? 2 : 1; way(g, past, k, y); g.stroke(); g.strokeStyle = own ? c.red : c.back; way(g, next, k, y); g.stroke();
-      g.fillStyle = ink; g.beginPath(); for (let x = stages[0].from; x < w + 6; x += step) if (Math.abs(x - head) > 9) point(x, height(k, x), x < head ? (own ? 4.6 : 3.4) * (0.62 + 0.38 * Math.max(0, x / head)) : own ? 2.2 : 1.5); g.fill();
+      g.fillStyle = ink; g.beginPath(); for (let x = stages[0].from; x < w + 6; x += step) if (Math.abs(x - head) > (own ? 17 : 14)) point(x, height(k, x), x < head ? (own ? 4.6 : 3.4) * (0.62 + 0.38 * Math.max(0, x / head)) : own ? 2.2 : 1.5); g.fill();
     }
     g.fillStyle = c.fg; g.fillRect(head - 0.5, 0, 1, h);
     for (let k = 0; k < lines; k++) { const v = y(heights[k]), own = chosen?.line === k; g.fillStyle = c.bg; g.beginPath(); point(head, v, own ? 13 : 10); g.fill(); g.fillStyle = own ? c.red : c.fg; g.beginPath(); point(head, v, own ? 10 : 7.5); g.fill(); }

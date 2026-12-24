@@ -39,7 +39,7 @@ def page() -> str:
             sheets[name] = board.small(board.tokens_css(folder, True) + board.for_document(css)[1])
             for part in PARTS:
                 sheets[f"{name} {part}"] = board.small((own / f"{part}.css").read_text("utf-8"))
-                markup = pads.dress((LIB / f"{part}.html").read_text("utf-8"), re.sub(r"\s*\n\s*", "", (own / f"{part}.html").read_text("utf-8")))
+                markup = pads.dress(re.sub(r'(data-part="\w+" [^>]*aria-label="[^"]*)', rf"\1, {WORDS.get(name, name)}", (LIB / f"{part}.html").read_text("utf-8")), re.sub(r"\s*\n\s*", "", (own / f"{part}.html").read_text("utf-8")))
                 names.append(f'"{name} {part}": ${name}_{part}.look')
                 script.append(pan.module(own / f"{part}.js", f"{name}_{part}"))
                 hosts.append(f'<div class="host" data-look="{name}" data-kind="{part}"><template shadowrootmode="open">{markup}</template></div>')

@@ -16,6 +16,7 @@ const kept = new WeakMap();
 /** What stands still is drawn one time for each size and each set of inks. */
 function stands(g, key, paint) {
   let one = kept.get(g);
+  key += ` ${g.canvas.width} ${g.canvas.height}`; // a page that is made larger has more dots in the same size
   if (one?.key !== key) { one = { key, on: Object.assign(document.createElement('canvas'), { width: g.canvas.width, height: g.canvas.height }) }; const p = one.on.getContext('2d'); p.setTransform(g.getTransform()); paint(p); kept.set(g, one); }
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(one.on, 0, 0); g.restore();
 }
@@ -27,7 +28,7 @@ export const look = {
     if (!g) return;
     const { w, h, radius: R, rings } = view, x0 = view.left + view.centre, y0 = view.top + view.centre, A = t => t * TAU - TAU / 4, arc = (p, r, a, b) => { p.beginPath(); p.arc(x0, y0, r, a, b); p.stroke(); };
     stands(g, `${w} ${h} ${rings.length} ${c.cut}`, p => {
-      for (const { radius: r } of rings) { p.lineWidth = 7; p.strokeStyle = c.cut; arc(p, r, 0, TAU); p.lineWidth = 1; p.strokeStyle = c['edge-of']; arc(p, r + 3.5, 0, TAU); arc(p, r - 3.5, TAU * 0.1, TAU * 0.4); }
+      for (const { radius: r } of rings) { p.lineWidth = 5; p.strokeStyle = c.cut; arc(p, r, 0, TAU); p.lineWidth = 1; p.strokeStyle = c['edge-of']; arc(p, r + 2.5, 0, TAU); arc(p, Math.max(0, r - 2.5), TAU * 0.1, TAU * 0.4); }
       p.fillStyle = c['edge-of']; p.beginPath(); p.arc(x0, y0, 4, 0, TAU); p.fill();
     });
     for (const { radius: r, dots } of rings) for (const { at, level } of dots) {
@@ -36,7 +37,7 @@ export const look = {
       light.addColorStop(0, clear(g, c['light-of'])); light.addColorStop(long * 0.96, c['light-of']); light.addColorStop(1, c['light-of']);
       g.strokeStyle = light; g.lineWidth = 4 + 1.5 * level; arc(g, r, A(at - long + 0.004), A(at)); // the two ends of a round gradient meet at its beginning
       const x = x0 + Math.cos(A(at)) * r, y = y0 + Math.sin(A(at)) * r;
-      if (level) { g.globalAlpha = level ** 1.5; g.strokeStyle = c.ring; g.lineWidth = 1.5 + 1.5 * level; g.beginPath(); g.arc(x, y, still ? 13 : 9 + 13 * (1 - level), 0, TAU); g.stroke(); }
+      if (level) { g.globalAlpha = level; g.strokeStyle = c.ring; g.lineWidth = 2 + 2 * level; g.beginPath(); g.arc(x, y, still ? 13 : 9 + 13 * (1 - level), 0, TAU); g.stroke(); }
       g.globalAlpha = 1;
       const pearl = g.createRadialGradient(x - 2.5, y - 3, 0, x, y, 7.5);
       pearl.addColorStop(0, c['pearl-a']); pearl.addColorStop(0.45, c['pearl-a']); pearl.addColorStop(1, c['pearl-b']);

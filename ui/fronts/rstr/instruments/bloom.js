@@ -21,7 +21,7 @@ export const look = {
     const { h, head, y, lines, heights, stages, past, next, chosen } = view, disc = (x, v, r) => { g.moveTo(x + r, v); g.arc(x, v, r, 0, TAU); };
     for (const s of stages) {
       // a screen that goes with its part: small dots, on their own grid
-      if (s.stage === chosen?.stage) { g.fillStyle = c.second; g.beginPath(); const n = Math.max(1, Math.floor((s.to - s.from) / 9)), gap = (s.to - s.from) / n; for (let i = 0; i < n; i++) for (let v = 14; v < h - 8; v += 9) disc(s.from + gap * (i + 0.5), v, 1.9); g.fill(); }
+      if (s.stage === chosen?.stage) { g.fillStyle = c.second; g.beginPath(); const n = Math.max(1, Math.floor((s.to - s.from) / 13)), gap = (s.to - s.from) / n; for (let i = 0; i < n; i++) for (let v = 14; v < h - 8; v += 13) disc(s.from + gap * (i + 0.5), v, 1.9); g.fill(); g.fillRect(s.from - 1, 0, 2, h); g.fillRect(s.to - 1, 0, 2, h); }
       g.fillStyle = c.type; g.fillRect(s.from - 0.75, h - 24, 1.5, 19); g.fillRect(s.from - 0.75, 5, 1.5, 8);
     }
     const inkOf = k => k % 2 ? c.type : c.disk;
