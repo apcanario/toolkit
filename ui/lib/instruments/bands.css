@@ -1,0 +1,8 @@
+/* Where all of the bands are, the same in each look: a strip of fields, one over the other, each as wide as the part. The fields stand high to low, and the
+   last one, the lowest note, is one and a half times as high. A field never moves, grows or shrinks. A look draws on it: material, colour, line, and how a hit shows.
+   From esc (github.com/apcanario/esc at 070c8f4, style.css:55-57, :70). In the toolkit, instruments.css names this part beside the handpan. */
+[data-part="bands"] { display: flex; flex-direction: column; box-sizing: border-box; padding: var(--bands-pad, 10px); gap: var(--bands-gap, 6px);
+  /* a finger on the strip plays, and does not scroll or zoom */
+  touch-action: none; }
+[data-part="bands"] > [data-el="field"] { position: relative; box-sizing: border-box; flex: 1; }
+[data-part="bands"] > [data-el="field"]:last-child { flex: 1.5; }

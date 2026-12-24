@@ -20,7 +20,6 @@ import argparse
 import datetime
 import importlib.util
 import json
-import os
 import pathlib
 import re
 import shlex
@@ -37,7 +36,7 @@ ENTRY = "the shared pipeline (restructure step P12)"
 MARK = "toolkit `template/adopt.py`"
 # gate.toml: a changed file here needs no test. The first seven are in every file that this script writes.
 DOCS = ["docs/**", "portfolio/**", "backlog/**", "marketing/**", ".agent/**", ".agents/**", ".claude/**",
-        "scripts/guard/**", ".copier-answers.yml", ".gitignore"]
+        "scripts/guard/**", ".copier-answers.yml", ".gitignore", ".gitleaks.toml"]
 DOCS_IF = ["LICENSE", "LICENSE.md", "LICENSE.txt", "media.toml", "media.lock", "store/**", "fastlane/**"]
 DOC_DIRS = ("docs", "portfolio", "backlog", "marketing", ".agent", ".agents", ".claude", "design", "store", "fastlane")
 # gate.toml: what is known as code. A tracked file that is in neither set is named by its own line.
@@ -65,6 +64,7 @@ board = load("adopt_board", TOOLKIT / "board" / "board.py")
 gate = load("adopt_gate", TOOLKIT / "gate" / "gate.py")
 drift = load("adopt_drift", TOOLKIT / "drift" / "drift.py")
 release = load("adopt_release", TOOLKIT / "release" / "release.py")
+tasks = load("adopt_tasks", TOOLKIT / "template" / "tasks.py")
 
 
 class Run:
@@ -172,17 +172,18 @@ class Run:
         if not tool:
             self.hand.append(f"copier is not installed: `pip install copier=={COPIER}`, then run this again")
             return
-        argv = [*tool, "copy", "--trust", "--defaults", "--quiet", "--vcs-ref", self.ref, "-d", "adopt=true",
+        argv = [*tool, "copy", "--defaults", "--quiet", "--vcs-ref", self.ref, "-d", "adopt=true",
                 "-d", f"name={f['name']}", "-d", f"targets={targets}", "-d", f"description={f['description']}"]
         if f["app_id"]:
             argv += ["-d", f"app_id={f['app_id']}"]
         own = self.path("design/README.md").is_file()
         if own:                                     # the repo's own file: copier would ask, and nobody answers
             argv += ["--skip", "design/README.md"]
-        got = self.sh([*argv, self.source, "."], env={**os.environ, **({} if self.guarded else {"ADOPT_NO_GUARD": "1"})})
+        got = self.sh([*argv, self.source, "."])
         if got.returncode or not self.path(".copier-answers.yml").is_file():
             self.hand.append("copier copy failed; nothing else was done:\n      " + (got.stderr or got.stdout).strip()[-600:])
             raise SystemExit(self.report(1))
+        tasks.release(self.repo)                    # the files of the release path, when the repo has a release
         self.did.append(f"template: copier copy, adopt=true, targets {targets}"
                         + (f" (found {f['why'][0]}; app id {f['app_id'] or 'the default'})" if f["android"] else "")
                         + f", name {f['name']}")

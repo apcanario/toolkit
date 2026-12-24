@@ -1,0 +1,25 @@
+<link rel="stylesheet" href="./lib/lib.css">
+
+<div style="height: 240px">
+<canvas style="width: 100%; height: 100%" data-part="scenes" data-el="scenes" aria-hidden="true"></canvas>
+</div>
+
+<script type="module">
+import { scenes } from './lib/instruments/scenes.js';
+import { mount } from './lib/core.js';
+
+// a stand-in with the interface of the engine `stage` of the toolkit (engines/stage/stage.js), which an app takes and gives to the part
+const stage = (canvas, { draw }) => { const g = canvas.getContext('2d'); let on = false, asked = 0; const poke = () => { asked ||= requestAnimationFrame(t => { asked = 0; draw(g, t, !on); if (on) poke(); }); };
+  return g && { start() { on = true; poke(); }, stop() { on = false; }, poke, size() { const w = canvas.clientWidth, h = canvas.clientHeight; if (canvas.width !== w) canvas.width = w; if (canvas.height !== h) canvas.height = h; return { w, h, k: 1 }; } }; };
+const css = c => `rgb(${c.map(Math.round)})`;
+const drawings = {
+  rings(g, f) { for (let i = 0; i < 5; i++) { g.strokeStyle = css(f.c[i % f.c.length]); g.beginPath(); g.arc(f.w / 2, f.h / 2, 20 + 18 * i + 8 * Math.sin(f.t + i), 0, 7); g.stroke(); } },
+  bars(g, f) { for (let i = 0; i < 8; i++) { g.fillStyle = css(f.c[i % f.c.length]); g.fillRect(i * f.w / 8, f.h / 2, f.w / 10, 40 * Math.sin(f.t + i)); } },
+};
+let name = 'rings', colours = [[42, 127, 208], [53, 196, 142]];
+const show = scenes(document.querySelector('[data-part="scenes"]'), { stage, drawings, read: () => ({ name, colours, t: performance.now() / 1000 }) });
+show?.run(true);
+// each four seconds the other drawing, in other colours: the colours fade, the drawing changes at once
+setInterval(() => { name = name === 'rings' ? 'bars' : 'rings'; colours = name === 'rings' ? [[42, 127, 208], [53, 196, 142]] : [[255, 154, 74], [232, 69, 122]]; }, 4000);
+mount(document);
+</script>

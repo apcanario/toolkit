@@ -1,0 +1,13 @@
+/* The queued switch: the window of the switch in ../components.css, in the box data-lamp. While it waits the flap stands up on its fold, so one sees both halves; and the words say when. */
+.pane { position: absolute; inset-inline-end: 0; top: 5px; width: 42px; height: 22px; background: var(--well); border: var(--weight) solid var(--line); } .pane:dir(rtl) { transform: scaleX(-1); }
+.pane::before { content: ""; position: absolute; inset: 0 50% 0 0; background: var(--shade); }
+.pane::after { content: ""; position: absolute; inset: -1px 50% -1px -1px; background: var(--leaf); border: var(--weight) solid var(--line); border-right-style: dashed; box-shadow: 2px 2px 0 var(--shade); transform-origin: 100% 50%; transition: transform calc(1.4 * var(--quick)); }
+[aria-checked="true"] .pane::before { background: var(--accent); box-shadow: inset 2px 3px 0 var(--deep); } [aria-checked="true"] .pane::after { transform: perspective(300px) rotateY(180deg); box-shadow: -2px 2px 0 var(--shade); }
+[data-waiting] .pane { border: 2px dashed var(--text); } [data-waiting] .pane::after { transform: perspective(60px) rotateY(76deg); border-color: var(--text); background: var(--text); box-shadow: none; }
+[data-waiting] [aria-checked="true"] .pane::after { transform: perspective(60px) rotateY(104deg); }
+.name { font-weight: var(--strong); } .state { font-size: var(--small); color: var(--soft); }
+.line { background: linear-gradient(90deg, var(--back) 6px, var(--paper) 0); box-shadow: inset 0 0 0 var(--weight) var(--line), 4px 5px 0 var(--shade); }
+@media (hover: hover) { .line:hover { box-shadow: inset 0 0 0 var(--weight) var(--line), 7px 8px 0 var(--shade); } }
+.line:active { background: var(--back); box-shadow: inset 0 0 0 var(--weight) var(--text); }
+.line:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.channel:has(:disabled), [aria-disabled="true"] > .channel { opacity: .5; }

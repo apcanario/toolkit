@@ -10,7 +10,8 @@
     { "say": "a person drags for two values at once", "instead": "touch-pad", "why": "a field says where a hit landed; it holds no value that stays" },
     { "say": "the fields are choices of a form", "instead": "choice", "why": "a hit is not a choice: nothing stays chosen" },
     { "say": "a person types a number", "instead": "field", "why": "a form wants a value that one can read and correct" },
-    { "say": "there are more than twelve notes, at any size of the pan", "instead": "none", "why": "one is in the middle, and with twelve round it the fields lie on each other. A keyboard is another part, and the library does not have it" }
+    { "say": "there are more than twelve notes, at any size of the pan", "instead": "none", "why": "one is in the middle, and with twelve round it the fields lie on each other. A keyboard is another part, and the library does not have it" },
+    { "say": "a person plays runs of notes with one finger that slides, and need not aim", "instead": "bands", "why": "the places of the round pan are for single hits; the strip has wide fields in the order of the notes" }
   ],
   "app_gives": [
     "the sound: the library makes none. In the listener of partchange, play the note of e.detail.value (what you wrote on the field) at e.detail.strength (0 to 1)",

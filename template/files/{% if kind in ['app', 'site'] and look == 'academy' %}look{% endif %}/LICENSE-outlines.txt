@@ -1,0 +1,17 @@
+The contour drawings of objects in markup/ are made from icons of game-icons.net, by way of the outline library of the app
+(https://github.com/apcanario/learning, design/outlines/). Changed: each icon is drawn as contour lines (docs/plans/s8/academy.py).
+Licence of each: Creative Commons Attribution 3.0 Unported (CC BY 3.0), https://creativecommons.org/licenses/by/3.0/
+Each drawing carries its credit in the attribute data-credit, so the credit goes where the markup goes.
+
+- an owl: Lorc, https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/owl.svg
+- the sun: Lorc, https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/sun.svg
+- a classical temple front: Delapouite, https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/greek-temple.svg
+- an oared warship under sail: Delapouite, https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/trireme.svg
+- a lyre: Lorc, https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/lyre.svg
+- a scroll: Lorc, https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/scroll-unfurled.svg
+- an amphora: Delapouite, https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/amphora.svg
+- a burning torch: Delapouite, https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/torch.svg
+- a winged sandal: Lorc, https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/wingfoot.svg
+- a pair of scales (the sign for the law): Lorc, https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/scales.svg
+- a crested Greek helmet: Lorc, https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/crested-helmet.svg
+- two coins: Delapouite, https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/two-coins.svg

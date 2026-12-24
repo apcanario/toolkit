@@ -122,11 +122,24 @@ def parts_of(ui: Path, name: str) -> list:
     return re.findall(r'data-part="([\w-]+)"', (ui / "lib" / "instruments" / f"{name}.html").read_text("utf-8"))
 
 
+def drawn_in(ui: Path, name: str) -> str:
+    """The file in which a look draws an instrument, when its contract says one: four parts that stand together in an app share one."""
+    contract = ui / "lib" / "instruments" / f"{name}.json"
+    return json.loads(contract.read_text("utf-8")).get("drawn_in", name) if contract.exists() else name
+
+
+def made_of(ui: Path, name: str) -> list:
+    """The modules of instruments/ that this one imports, each after its own, and then this one."""
+    path = ui / "lib" / "instruments" / f"{name}.js"
+    own = re.findall(r"^import (?:[^']* from )?'\./([\w-]+)\.js';", path.read_text("utf-8"), flags=re.M) if path.exists() else []
+    return [*(m for n in own for m in made_of(ui, n)), name]
+
+
 def read_played(front: Path, names: list) -> dict:
     """The instruments that a look draws. One that it does not draw stays away in that look. Its CSS has its name, or that of its part, when the look draws all layouts of the part in one file."""
     own, sheets, line = front / "instruments", {}, lambda path: re.sub(r"\s*\n\s*", "", path.read_text("utf-8"))
     for n in names:
-        sheets[n] = next((f for c in (n, parts_of(front.parents[1], n)[0]) if (f := own / f"{c}.css").exists() and (own / f"{n}.html").exists()), None)
+        sheets[n] = next((f for c in (n, parts_of(front.parents[1], n)[0], drawn_in(front.parents[1], n)) if (f := own / f"{c}.css").exists() and (own / f"{n}.html").exists()), None)
     return {n: {"html": line(own / f"{n}.html"), "css": small(sheets[n].read_text("utf-8")), "js": (own / f"{n}.js").read_text("utf-8") if (own / f"{n}.js").exists() else ""}
             for n in names if sheets[n]}
 
@@ -145,7 +158,7 @@ def read(ui: Path = UI, check: bool = True) -> Board:
     order = json.loads((ui / "gallery" / "board.json").read_text("utf-8"))
     looks = {}
     for folder, places in (("fronts", order["looks"]), ("concepts", order["concepts"])):  # the apps come first
-        folders = {p.parent.name: p.parent for p in (ui / folder).glob("*/app.toml")}
+        folders = {p.parent.name: p.parent for p in (ui / folder).glob("*/app.toml") if p.parent.name not in order.get("starters", [])}  # a starter is what a new look begins from: no switch has it
         if twice := set(folders) & set(looks):
             raise SystemExit(f"a look has one folder: {', '.join(sorted(twice))} is in ui/fronts/ and in ui/concepts/")
         for n in [n for n in places if n in folders] + sorted(set(folders) - set(places)):
@@ -173,7 +186,7 @@ def read(ui: Path = UI, check: bool = True) -> Board:
 def records(board: Board) -> dict:
     """What the page says about itself: the sizes of the files now, and the swap test that ran last."""
     size = lambda paths: round(sum(p.stat().st_size for p in paths) / 1000, 1)
-    lib = [p for p in (board.ui / "lib").glob("*") if p.suffix in (".js", ".css")]
+    lib = [p for p in (board.ui / "lib").glob("*") if p.suffix in (".js", ".css") and p.stem in ("core", "lib", *board.bare)]  # what the board shows, not the parts beside it
     kept, fresh = board.ui / "gallery" / "records.json", board.ui / "gallery" / "out" / "swap.json"
     swap = json.loads(fresh.read_text("utf-8")) if fresh.exists() else json.loads(kept.read_text("utf-8")).get("swap") if kept.exists() else None
     return {
@@ -286,12 +299,12 @@ def joined(paths: list) -> str:
     return "\n".join(out)
 
 
-def script(board: Board, own: tuple = ("board.js", "board_form.js", "board_sound.js", "board_data.js", "board_turns.js", "board_instruments.js", "board_compare.js")) -> str:
+def script(board: Board, own: tuple = ("board.js", "board_form.js", "board_sound.js", "board_data.js", "board_turns.js", "board_tasks.js", "board_instruments.js", "board_compare.js")) -> str:
     """The library and the board."""
     lib = [board.ui / "lib" / "core.js", *(f for p in board.bare if (f := board.ui / "lib" / f"{p}.js").exists())]
     if "board_instruments.js" in own:
         # an instrument can be another one with more in its markup: then it has no script of its own (the harmony pad is the touch pad with lanes)
-        lib += [f for n in dict.fromkeys(("frames", *(m for name in board.played for m in (*parts_of(board.ui, name), name)))) if (f := board.ui / "lib" / "instruments" / f"{n}.js").exists()]
+        lib += [f for n in dict.fromkeys(("frames", *(m for name in board.played for part in (*parts_of(board.ui, name), name) for m in made_of(board.ui, part)))) if (f := board.ui / "lib" / "instruments" / f"{n}.js").exists()]
     return "'use strict';\n{\n" + joined([*lib, *(board.ui / "gallery" / f for f in own)]) + "\n}"
 
 

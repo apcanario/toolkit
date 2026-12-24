@@ -2,25 +2,47 @@
 
 A new product, complete from the first commit. A `copier` template (`copier.yml` at the root of the toolkit, files in `template/files/`). Needs Python 3.11+, git, Node 22, npm. Built in step P2.
 
-## New product
+## From go to a green repo
+For a public repo that a person made and that is empty. An agent can do all of it, apart from the last step. About 30 seconds of machine time up to `verify.sh`. A browser for the page test, first, one time for each machine: point 3.
 ```
-uvx --from copier==9.19.1 copier copy --trust --vcs-ref main gh:apcanario/toolkit <folder>
+git clone https://github.com/<owner>/<name> && cd <name>
+git commit --allow-empty -m "Start" && git push -u origin main      # only when the repo has no commit: a pull request needs a main
+git switch -c start
+uvx --from copier==9.19.1 copier copy --defaults --vcs-ref main -d name=<name> -d "title=<Title>" -d "description=<One sentence.>" -d kind=<page, app, site or engine> gh:apcanario/toolkit .
+npm ci                                                              # not for an engine
+                                                                    # your own slices: here (point 5)
+npx cap add android                                                 # only with the target android
+git add -A && git commit -m "First commit"
+sh scripts/guard/verify.sh                                          # its last line begins with: verify: OK
+git push -u origin start                                            # then open the pull request; merge it when the check `gate` is green
 ```
-It asks: name, title (default the name), one line, kind (**page**: one page of plain HTML; **app**: TypeScript and Vite, see "A new app"; **site**: many pages from folders of Markdown and data, see "A new site"; **engine**: a Python package with no screen, see "A new engine"), for a page or an app its targets (web, Android) and its app id (Android only), for an app its engines, for an app or a site its look, for a page "old repo?" (no). `--defaults -d name=x` asks nothing. `--vcs-ref main` takes the newest commit of `main`; the product pins that commit. Never run it without `--vcs-ref`: the old tags have no template. `--trust` lets the template run `tasks.py`: it installs the guard and the gate (`guard/install.py`), copies the picture workflow (slice 01 adds the nightly run), writes `docs/BACKLOG.md`, runs `npm install` and, for Android, `npx cap add android`.
+- **For an app or a site, in the same `copier` line:** `-d look=<none, or a folder of ui/fronts/>`; an app also `-d "engines=[sound-start, stage]"`; a page or an app for the phone `-d "targets=[web, android]"`. What they are: "A new app", "A new site".
 
-You get, for a page: a first page on the component kit (installable, opens offline, passes the rule pack in both themes), `.agent/`, `AGENTS.md` with the router text, `backlog/` (idea as done, then plan, design, slice 1), `docs/`, `design/`, `marketing/product.md`, `portfolio/`, `media.toml`, the guard and the workflows. Pages publishes only when Pages is switched on. Android: `android/`, `fastlane/metadata/android/` and one backlog item for the key and the listing. Release: `release/README.md`. `npm run shot` draws the first page at 390 px, light and dark.
+1. **No `--trust`, and nobody has to say yes.** The copy runs no script: it only writes files. Each command that runs something is a line above. (`copier update` still asks for `--trust`: see "Change of the standard".)
+2. **Tools:** Python 3.11+, git, `uvx`, and Node 22 with npm (not for an engine). A site also needs `pip install -r requirements.txt` in a virtual environment before `verify.sh`.
+3. **The browser of the page test:** `npx playwright install chromium`, one time for each machine. Where one is there already and may not be installed again: `export VERIFY_CHROMIUM=<path of chromium>` (in a cloud session of Claude: `/opt/pw-browsers/chromium`).
+4. **`verify.sh` compares with `main`**, so that empty first commit is why it looks at each file. `not run here: gitleaks, actionlint, zizmor` in its last line is no fault: GitHub runs them. To have them here: `sh scripts/guard/tools.sh`.
+5. **You bring your own slices?** Say `-d own_slices=true`: the board then has no item "plan the slices" and no example slice. Before the first commit, put a file for each slice in `backlog/`, with `python3 .agent/board.py add "<title>" --size S --done-when "<line>"`, then `board.py view` and `board.py check`, and write the first one in `docs/NEXT.md`. Without it: fill `04-slice-1`, or delete it when your own slices are there.
+6. **Not on GitHub yet?** `mkdir <name> && cd <name> && git init -b main` in the place of the first line, and no `git push`.
+7. **After the merge, the owner, one time:** `sh guard/ruleset.sh --apply <name>` from a clone of the toolkit makes `gate` and `guard` required (`guard/README.md`, step 6). Pages: Settings, Pages, Source: GitHub Actions.
+8. **The first change** comes after that merge, on a new branch from `main`, with a line in `docs/CHANGELOG.md` under `[Unreleased]`: the check is red without it when source changed. While you work: `python3 .agent/gate.py run --base HEAD`. `"kind": "nothing"` with `"passed": true` means that only docs or the board changed, so no test had to run. Before the push: `sh scripts/guard/verify.sh`.
+
+## New product
+What the command above can ask, with no `--defaults`: name, title (default the name), one line, kind (**page**: one page of plain HTML; **app**: TypeScript and Vite, see "A new app"; **site**: many pages from folders of Markdown and data, see "A new site"; **engine**: a Python package with no screen, see "A new engine"), for a page or an app its targets (web, Android) and its app id (Android only), for an app its engines, for an app or a site its look, for a page "old repo?" (no), and "your own slices?" (no). `--vcs-ref main` takes the newest commit of `main`; the product pins that commit. Never run it without `--vcs-ref`: the old tags have no template. Slice 01 adds the nightly run.
+
+You get, for a page: a first page on the component kit (installable, opens offline, passes the rule pack in both themes), `.agent/`, `AGENTS.md` with the router text, `backlog/` (idea as done, then plan, design, slice 1), `docs/`, `design/`, `marketing/product.md`, `portfolio/`, `media.toml`, the guard and the workflows. Pages publishes only when Pages is switched on. Android: `android/`, `fastlane/metadata/android/` and one backlog item for the key and the listing. Release: `release/README.md`. `npm run shot` draws the first page at 390 px, light and dark, in `.media/` (not in git).
 
 ## A new app
 ```
-uvx --from copier==9.19.1 copier copy --trust --defaults --vcs-ref main -d kind=app -d name=<name> -d "title=<Title>" -d "engines=[sound-start, stage]" -d look=none gh:apcanario/toolkit <folder>
-cd <folder>
+uvx --from copier==9.19.1 copier copy --defaults --vcs-ref main -d kind=app -d name=<name> -d "title=<Title>" -d "engines=[sound-start, stage]" -d look=none gh:apcanario/toolkit <folder>
+cd <folder> && npm ci
 npm run dev        # the page while you work: http://localhost:5173
 npm run check      # types, unit tests, the locks of the copies, the build, the page in Chromium, a reload with no network
 ```
-- `engines`: `[]`, or any of `sound-start` (opens the audio, wakes it, lets it sleep), `clock` (windows of audio time, to put notes in), `pitch` (the frequency of a note), `stage` (a canvas with the size of its box, and its frames), `haptics` (a short vibration), `random` (the same numbers from a seed), `wake-lock` (keeps the screen on), `storage` (one database in IndexedDB, with its versions, and whole transactions). In the app the head of `engines/<name>.js` says how to call it, and `src/main.ts` has a line that works.
+- `engines`: `[]`, or any of `sound-start` (opens the audio, wakes it, lets it sleep), `clock` (windows of audio time, to put notes in), `pitch` (the frequency of a note), `file-out` (a file leaves the app: the share sheet, or a download; an Android app needs a plugin for it), `stage` (a canvas with the size of its box, and its frames), `haptics` (a short vibration), `random` (the same numbers from a seed), `wake-lock` (keeps the screen on), `storage` (one database in IndexedDB, with its versions, and whole transactions). In the app the head of `engines/<name>.js` says how to call it, and `src/main.ts` has a line that works.
 - `look`: `none` (a plain style of your own in `src/tokens.css` and `src/app.css`), or a folder of `ui/fronts/`. Android too: `-d "targets=[web, android]"`.
 - Chromium of Playwright: `npx playwright install chromium` one time. Where a browser is there already and may not be installed again: `export VERIFY_CHROMIUM=<path of chromium>`.
-- The gate. First commit what you got: `git add -A && git commit -m "First commit"`. Then, after a change and before its commit: `python3 .agent/gate.py run --base HEAD`. Green is `"passed": true`. GitHub runs it inside `sh scripts/guard/verify.sh`, which looks at the changelog, the board and the secrets too.
+- The first commit and its check: "From go to a green repo". Then, after a change and before its commit: `python3 .agent/gate.py run --base HEAD`. Green is `"passed": true`. GitHub runs it inside `sh scripts/guard/verify.sh`, which looks at the changelog, the board and the secrets too.
 
 **Where things are.**
 | Folder | What | Whose |
@@ -54,8 +76,8 @@ The first engine, or the first look, of an app: write the folder in `npm test` t
 ## A new site
 For many pages to read: a course, a handbook, a set of notes. Needs Python 3.11+, git, Node 22 and npm (Node only for the page test). Run all of it in Linux, macOS or Git Bash.
 ```
-uvx --from copier==9.19.1 copier copy --trust --defaults --vcs-ref main -d kind=site -d name=<name> -d "title=<Title>" -d "description=<One sentence.>" -d look=none gh:apcanario/toolkit <folder>
-cd <folder>
+uvx --from copier==9.19.1 copier copy --defaults --vcs-ref main -d kind=site -d name=<name> -d "title=<Title>" -d "description=<One sentence.>" -d look=none gh:apcanario/toolkit <folder>
+cd <folder> && npm ci
 python3 -m venv .venv && . .venv/bin/activate      # Windows: . .venv/Scripts/activate. In each new terminal: only the second part
 pip install -r requirements.txt                    # one package: markdown
 npx playwright install chromium                    # one time for each machine
@@ -64,7 +86,7 @@ npm run check                                      # each edition, the unit test
 ```
 - `look`: `none` (DM Sans and plain colours, in `src/tokens.css`), or a folder of `ui/fronts/`: academy, esc, grv, portfolio, ram, rcl, rdr, rlx, rstr, wado. All of them are light and dark, by the setting of the phone.
 - A browser is there already and may not be installed again: `export VERIFY_CHROMIUM=<path of chromium>`, and leave out the line with `playwright install`.
-- The gate. First commit what you got: `git add -A && git commit -m "First commit"`. Then, after a change and before its commit: `python3 .agent/gate.py run --base HEAD`. Green is `"passed": true`.
+- The first commit and its check: "From go to a green repo". Then, after a change and before its commit: `python3 .agent/gate.py run --base HEAD`. Green is `"passed": true`.
 
 **Where things are.**
 | Place | What | Whose |
@@ -129,12 +151,12 @@ A link to a module that an edition does not hold keeps its words and loses its l
 ## A new engine
 For work with no screen: a program that reads something and makes a file. Needs Python 3.11+ and git. No Node, nothing to install.
 ```
-uvx --from copier==9.19.1 copier copy --trust --defaults --vcs-ref main -d kind=engine -d name=<name> -d "title=<Title>" -d "description=<One sentence.>" gh:apcanario/toolkit <folder>
+uvx --from copier==9.19.1 copier copy --defaults --vcs-ref main -d kind=engine -d name=<name> -d "title=<Title>" -d "description=<One sentence.>" gh:apcanario/toolkit <folder>
 cd <folder>
 python3 -m <package> examples/first.toml --out out/first.svg     # <package> is the name with _ in the place of -
 python3 -m unittest discover tests
 ```
-- The gate: `git add -A && git commit -m "First commit"`, then after a change `python3 .agent/gate.py run --base HEAD`. Green is `"passed": true`.
+- The first commit and its check: "From go to a green repo". Then after a change `python3 .agent/gate.py run --base HEAD`. Green is `"passed": true`.
 - As a command of its own: `pip install -e .` in a virtual environment, then `<name> examples/first.toml --out out/first.svg`.
 - A name that Python has already (`json`, `types`) is refused. A name that begins with a digit gets an `e` before it (`4-bars` is `e4_bars`).
 
@@ -183,7 +205,7 @@ One command, each step that a script can do; it writes only in `<repo>`, commits
 
 | Step | What it does |
 |---|---|
-| Template | `copier copy` with `adopt=true` and the **targets that the repo shows**: web, and Android when it has `android/`, `<folder>/android/app/` (then also `[release] android` in the profile) or a `capacitor.config.*` (the app id is read from that file). By hand the command was `... -d adopt=true -d name=<repo> -d "targets=[web, android]" gh:apcanario/toolkit .`: without `targets` an Android repo is recorded as web |
+| Template | `copier copy` with `adopt=true` and the **targets that the repo shows**: web, and Android when it has `android/`, `<folder>/android/app/` (then also `[release] android` in the profile) or a `capacitor.config.*` (the app id is read from that file). The command is `... -d adopt=true -d name=<repo> -d "targets=[web, android]" gh:apcanario/toolkit .`: without `targets` an Android repo is recorded as web |
 | Guard | `guard/install.py`: one run. With `design/tokens.json` also `tools/tokens.mjs`, locked |
 | Board | `docs/BACKLOG.md` to one file for each row in `backlog/`: a row is a top-level list item or a table row. `done` and `dropped` come from the heading (Done, Closed; Dropped, Rejected, Withdrawn) or a ticked box; each other row is `inbox`. Text that is no row goes to `backlog/README.md`. It compares each old line with the new view and prints `lines lost: 0`, or the lines |
 | Gate | `.agent/gate.toml` when there is none: `unit.full` from `commands.check` (as `sh -c '...'` when it is a chain), else `npm test`, else `npm run check`; each file in `docs` or `force`; a file that no standard list covers is named. With `type = "text"` a folder that no program names goes to `docs`. Markdown outside `docs/` is content only when a workflow deploys. With a `gate.toml`: the missing standard globs, and the files in no list |
@@ -195,7 +217,7 @@ One command, each step that a script can do; it writes only in `<repo>`, commits
 
 It ends with **DECIDE BY HAND**: what is `ready` on the board, what waits for Pedro, the named files of `gate.toml`, a filter line that it did not dare to add, the nightly run or its reason, the router text (the vault has it: `drift.py --fix`), the rest of the changelog entry. Tried on scratch copies of ten repos: `docs/NEXT.md`.
 
-The copy also writes the release files (`release/README.md`) for a repo with a version or `android/`; else `[on_purpose]` `release` says why not.
+It also writes the release files (`release/README.md`) for a repo with a version or `android/`; else `[on_purpose]` `release` says why not.
 
 `adopt=true` writes no app file and no `AGENTS.md`, `CLAUDE.md`, `.agent/profile.toml`, `package.json`, `.gitignore`, `capacitor.config.json`, deploy workflow, board or changelog. An update of an old repo writes its changelog line too: under `[Unreleased]`, else as a dated entry before the first one.
 
@@ -203,7 +225,9 @@ The copy also writes the release files (`release/README.md`) for a repo with a v
 No tag is needed. A product is behind when `copier.yml` or `template/` changed after its commit (`drift/`).
 
 ## Change the template
-What only an app gets is in the folder `template/files/{% if kind == 'app' %}.{% endif %}/` (its name becomes `.`, or nothing). The folders with `site` and `engine` in their name do the same. A file that more kinds have, with small differences, is one `.jinja` file; one with large differences has a condition in its own name. What a kind does not get is in `_exclude` of `copier.yml`. **A change for one kind keeps the bytes of the others**: `docs/plans/tpl-2/same.sh` compares each kind with `main`. A new engine in `engines/`: its name in `copier.yml` and its line in `src/main.ts.jinja`; a test asks for both. A new look: its name in `copier.yml`.
+**What has its source elsewhere in the toolkit** (the guard, the gate, the board, the release path, `lib/`, `engines/`, `look/`, the lock files of npm) is a copy in `template/files/`, so that `copier copy` runs no script. `template/carry.py` writes these copies; its head says after which change to run it, and a test is red until you did. The same after a merge that touched one of the sources: `python3 template/carry.py`, never by hand. No `_tasks` in `copier.yml`: with one entry copier asks for `--trust` again. The drawn parts of the first page of an app are in `template/html/`.
+
+What only an app gets is in the folder `template/files/{% if kind == 'app' %}.{% endif %}/` (its name becomes `.`, or nothing). The folders with `site` and `engine` in their name do the same. A file that more kinds have, with small differences, is one `.jinja` file; one with large differences has a condition in its own name. What a kind does not get is in `_exclude` of `copier.yml`. **A change for one kind keeps the bytes of the others**: `docs/plans/tpl-2/same.sh` compares each kind with `main` (from a commit that has `carry.py`). A new engine in `engines/`: its name in `copier.yml` and its line in `src/main.ts.jinja`; a test asks for both. A new look: its name in `copier.yml`.
 
 ## Tests
 `python3 -m unittest` in `template/` (`test_template.py` and `test_adopt.py`; the parts with a real product need `copier==9.19.1`; CI installs it; the test of a site installs `markdown` in its own folder). `node --test template/shell.test.mjs`: the offline shell of a page and an app.

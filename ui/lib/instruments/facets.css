@@ -1,0 +1,35 @@
+/* Where all of the full filter is, the same in each look. Narrow: a line with the button and how many are left, the chips, the list; the groups are in the sheet. Wide (data-wide): the groups stand beside the list. A look draws the choices, their numbers, the chips and the sheet.
+   --facets-side: how wide the groups are beside the list. */
+[data-part="facets"][data-el="facets"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; gap: 0; place-content: stretch; place-items: stretch; padding: 0 !important; white-space: normal; overflow-wrap: anywhere; display: grid; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); grid-template-areas: "bar" "chips" "results"; height: 100%; min-width: 0; text-align: start; }
+[data-part="facets"][data-el="facets"][data-wide] { --facets-side: 288px; grid-template: auto auto minmax(0, 1fr) / var(--facets-side) minmax(0, 1fr); grid-template-areas: "side bar" "side chips" "side results"; }
+:where([data-part="facets"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; }
+[data-part="facets"] :is(summary, button) { white-space: normal; } [data-part="facets"] :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
+[data-part="facets"] > [data-el="bar"] { grid-area: bar; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; min-height: 44px; padding: 12px 12px 8px; }
+[data-part="facets"] [data-el="opener"] { box-sizing: border-box; flex: none; display: inline-flex; align-items: center; gap: 8px; min-width: 88px; min-height: 44px; cursor: pointer; touch-action: manipulation; } [data-part="facets"] [data-el="opener"]::after { display: inline-grid; place-items: center; }
+[data-part="facets"][data-wide] [data-el="opener"] { display: none; }
+[data-part="facets"] [data-el="left"] { min-width: 0; margin: 0; }
+[data-part="facets"] > [data-el="chips"] { grid-area: chips; display: flex; flex-wrap: wrap; gap: 0 6px; padding: 0 12px 4px; }
+/* a chip is 44 px high for a finger; what one sees of it is the span */
+[data-part="facets"] [data-chip], [data-part="facets"] [data-all] { min-width: 0; max-width: 100%; }
+[data-part="facets"] :is([data-off], [data-clear], [data-el="clear"]) { box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-width: 44px; min-height: 44px; margin: 0; text-align: start; cursor: pointer; touch-action: manipulation; }
+[data-part="facets"] [data-cross] { flex: none; width: 10px; height: 10px; }
+[data-part="facets"] > [data-el="side"] { grid-area: side; min-height: 0; overflow: hidden auto; padding: 12px 0 12px 12px; }
+[data-part="facets"]:not([data-wide]) > [data-el="side"] { display: none; }
+[data-part="facets"] > [data-el="results"] { grid-area: results; min-width: 0; min-height: 0; }
+/* the sheet of the narrow place: from the foot of the screen, its own line at the top and at the foot, the groups scroll between them */
+[data-part="facets"] > [data-el="sheet"] { box-sizing: border-box; width: 100%; max-width: 560px; max-height: min(88dvh, 760px); margin: auto auto 0; padding: 0; overflow: hidden; }
+[data-part="facets"] > [data-el="sheet"][open] { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); }
+[data-part="facets"] > [data-el="sheet"] { translate: 0 100%; transition: translate .24s cubic-bezier(.2, .8, .2, 1), opacity .16s, display .24s allow-discrete, overlay .24s allow-discrete; } [data-part="facets"] > [data-el="sheet"][open] { translate: 0 0; @starting-style { translate: 0 100%; } }
+@media (prefers-reduced-motion: reduce) { [data-part="facets"] > [data-el="sheet"] { translate: 0 0; opacity: 0; transition-property: opacity, display, overlay; } [data-part="facets"] > [data-el="sheet"][open] { opacity: 1; @starting-style { opacity: 0; } } }
+[data-part="facets"] > [data-el="sheet"] > [data-el="groups"] { min-height: 0; overflow: hidden auto; overscroll-behavior: contain; padding: 0 16px 24px; }
+[data-part="facets"] [data-el="top"] { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px 8px; } [data-part="facets"] [data-el="heading"] { margin: 0; }
+/* for a screen reader alone: the button under it says the same to the eye */
+[data-part="facets"] [data-el="told"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-part="facets"] [data-el="foot"] { padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); } [data-part="facets"] [data-el="close"] { box-sizing: border-box; display: grid; place-items: center; width: 100%; min-height: 48px; cursor: pointer; touch-action: manipulation; }
+[data-part="facets"] [data-group] > summary { box-sizing: border-box; display: flex; align-items: center; gap: 10px; min-height: 48px; list-style: none; cursor: pointer; touch-action: manipulation; } [data-part="facets"] summary::-webkit-details-marker { display: none; }
+[data-part="facets"] [data-group] > summary > [data-picked] { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: end; } [data-part="facets"] [data-group][open] > summary > [data-picked] { visibility: hidden; }
+[data-part="facets"] [data-group] > [data-part="choice"] { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0 14px; }
+[data-part="facets"] [data-group] [data-el="item"] { box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; max-width: 100%; min-width: 44px; min-height: 44px; margin: 0; text-align: start; cursor: pointer; touch-action: manipulation; }
+[data-part="facets"] [data-group] [data-el="item"][aria-disabled="true"] { cursor: default; } [data-part="facets"] [data-count] { flex: none; }
+[data-part="facets"] label[data-group] { display: grid; gap: 4px; padding: 10px 0 14px; } [data-part="facets"] [data-search] { box-sizing: border-box; width: 100%; min-height: 48px; margin: 0; }
+@media print { [data-part="facets"][data-el="facets"], [data-part="facets"] > [data-el="results"] { display: block; height: auto; } [data-part="facets"] :is([data-el="opener"], [data-el="side"], [data-all], [data-cross]) { display: none; } }

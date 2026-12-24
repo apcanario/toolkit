@@ -949,7 +949,7 @@ class Split(Repo):
         self.red("failed: unit-")
 
     def test_an_install_that_writes_a_file_that_starts_a_step(self):
-        text = SPLIT.replace("[split.seconds]", '[smoke.map]\n"src/app.txt" = ["pages", "play"]\n"public/**" = ["low"]\n[split.seconds]')
+        text = SPLIT.replace("[split.seconds]", '[smoke.map]\n"src/app.txt" = ["pages", "play"]\n"public/**" = ["low"]\n[split.seconds]').replace("= 290", "= 400").replace("= 250", "= 400")
         self.put(".agent/gate.toml", text.replace('"src/**", ', "").replace("[unit]", 'source = ["src/**"]\n[unit]'))
         self.commit("only two parts for the app")
         self.change()
@@ -1022,6 +1022,28 @@ class Split(Repo):
             self.assertEqual(guard.waited(now)[0], 340)
         with mock.patch.dict(os.environ, {**env, "PLAN_START": "", "PLAN_TOOK": "", "GATE_SPLIT": "", "GATE_SAID": "null"}):
             self.assertEqual(guard.waited(now), (40, 40, 40, 2))
+        with mock.patch.dict(os.environ, {"OWN": "9960"}):                             # the workflow with one job
+            self.assertEqual(guard.waited(now), (40, 40, 40, 1))
+
+    def test_one_job_runs_each_step_and_says_when_a_split_would_pay(self):
+        self.change()
+        env = {k: "" for k in ("GATE_PLAN", "GATE_SPLIT")}
+        for seconds, says in ((100, False), (301, True)):
+            (self.repo / ".gate").mkdir(exist_ok=True)
+            (self.repo / ".gate/ledger.json").write_text(json.dumps({"unit": {"seconds": 400}, "pages": {"seconds": seconds}}))
+            with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.chdir(self.repo), mock.patch.dict(os.environ):
+                for name in env:
+                    os.environ.pop(name, None)
+                guard.timings({"total": 5, "gate": 5})
+            self.assertEqual("title=gate-split" in out.getvalue(), says, out.getvalue())
+        code, out, _ = self.job("verify", "--ci")
+        self.assertEqual(code, 0, out)
+        for part in ("pages", "play", "low"):
+            self.assertIn(f"ran {part}", out)
+        self.change("play\n")
+        code, out, _ = self.job("verify", "--ci")
+        self.assertEqual(code, 1)
+        self.assertIn("failed: play", out)
 
     def test_a_queue_at_github_is_a_warning_and_long_work_is_a_failure(self):
         for work, code, words in ((300, 0, "warning title=gate-time::gate took 21 min (limit 10). Slowest step: waiting for a free machine (1000 s)"),
@@ -1064,6 +1086,32 @@ class SplitFlow(unittest.TestCase):
         verify = gate.split("- name: Verify", 1)[1].split("- name:", 1)[0]
         self.assertNotIn(" if:", verify)
 
+    def test_a_new_push_stops_the_machines_and_waits_for_no_verdict(self):
+        """`gate` runs also after a stop. In a group of the whole run it held the next run until it got a machine."""
+        self.assertNotIn("concurrency:", self.text.split("\njobs:\n", 1)[0])
+        self.assertNotIn("concurrency:", self.jobs["gate"])
+        for job, group in (("plan", "gate-plan-${{ github.event.pull_request.number }}"),
+                           ("part", "gate-part-${{ github.event.pull_request.number }}-${{ matrix.n }}")):
+            self.assertIn(f"    concurrency:\n      group: {group}\n      cancel-in-progress: true\n", self.jobs[job])
+
+    def test_the_file_with_one_job_does_what_the_job_gate_does(self):
+        one = (HERE / "gate-one.yml").read_text(encoding="utf-8")
+        head, job = one.split("\njobs:\n  gate:\n", 1)
+        self.assertIn("\npermissions:\n  contents: read\n", head)
+        self.assertIn("  cancel-in-progress: true", head)
+        above = job.split("    steps:\n", 1)[0]
+        for word in ("needs", " if:", "name:"):                        # no other job, never skipped, the name of the required check
+            self.assertNotIn(word, above)
+        self.assertNotIn("needs.", job)
+
+        def steps(text):
+            """The steps without what only the file with three jobs has."""
+            text = re.sub(r"(?m)^ *#.*\n", "", text.split("    steps:\n", 1)[1])
+            text = re.sub(r"(?m)^          (GATE|PLAN)_\w+: .*\n| # else the machines have it", "", text)
+            got = [s for s in re.split(r"(?m)^(?=      - )", text.replace(" && needs.plan.outputs.split == 'false'", "")) if s.strip()]
+            return [s.strip() for s in got if "A run that was stopped" not in s]
+        self.assertEqual(steps(job), steps(self.jobs["gate"]))
+
     def test_a_machine_cannot_use_a_secret_or_write(self):
         self.assertIn("\npermissions:\n  contents: read\n", self.text)
         self.assertEqual(self.text.count("permissions:"), 1)
@@ -1088,6 +1136,26 @@ class SplitFlow(unittest.TestCase):
 
 
 class Install(Repo):
+    def test_a_repo_with_short_tests_gets_one_job_and_one_with_long_tests_three(self):
+        def jobs():
+            with mock.patch("builtins.print"):
+                install.install(self.repo)
+            self.assertEqual(self.check()[0], 0)
+            return re.findall(r"(?m)^  (\w+):$", (self.repo / ".github/workflows/gate.yml").read_text(encoding="utf-8").split("\njobs:\n")[1])
+        self.assertEqual(jobs(), ["gate"])                             # no gate.toml, or no number in it
+        self.put(".agent/gate.toml", SPLIT.split("[split.seconds]")[0])
+        self.assertEqual(jobs(), ["gate"])
+        self.put(".agent/gate.toml", SPLIT)                            # measured: a split pays
+        self.assertIn("CHANGED  .github/workflows/gate.yml", self.check()[1])
+        self.assertEqual(jobs(), ["plan", "part", "gate"])
+        self.put(".agent/gate.toml", SPLIT.replace("[split.seconds]", "[split]\non = false\n[split.seconds]"))
+        self.assertEqual(jobs(), ["gate"])
+        self.put(".agent/gate.toml", "[gate\n")                         # broken: the gate says so
+        self.assertEqual(jobs(), ["gate"])
+
+    def test_the_number_of_the_rule_is_the_one_of_the_gate(self):
+        self.assertEqual(guard.SPLIT_PAYS, install.gate.SAVES)
+
     def check(self):
         got = subprocess.run([sys.executable, str(HERE / "install.py"), str(self.repo), "--check"],
                              capture_output=True, text=True, encoding="utf-8")

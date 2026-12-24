@@ -1,0 +1,9 @@
+/* scifi, the bands: nine strings from side to side, each with its note. One that sounds is closed to a heavy red ring; one that the app played is dashed; under a finger it is full.
+   From the parts of this look: ../components.css, "a held word" (the arcs that close); ./harmony-pad.css (the line of a note). */
+.x-strip { --bands-pad: 0px; --bands-gap: 4px; position: relative; width: 100%; height: 100%; }
+.x-band { isolation: isolate; display: flex; align-items: center; gap: 3px; width: 100%; text-align: start; }
+.x-band::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .9s; }
+.x-band[data-hit]::after { opacity: 1; transition: none; }
+.x-band:disabled { cursor: default; }
+.x-band { padding: 0 18px; border: 0; border-radius: 24px; background: linear-gradient(var(--soft), var(--soft)) 50% / calc(100% - 128px) 1px no-repeat, linear-gradient(var(--veil), var(--veil)); color: var(--hi); font: 400 21px/1 var(--face); box-shadow: inset 1.8px 0 0 var(--rest), inset -1.8px 0 0 var(--rest); cursor: pointer; } .x-band:last-child { font-size: 32px; font-weight: 300; background-size: calc(100% - 160px) 2px, auto; } .x-oct { margin-inline-start: auto; font-size: 14px; font-weight: 500; color: var(--words); }
+.x-band::after { border: 4px solid var(--live); background: var(--ember); box-shadow: 0 0 10px 1px var(--halo); } .x-band[data-hit="app"]::after { border: 2px dashed var(--live); background: none; box-shadow: none; } .x-band[data-hit] .x-oct { color: var(--hi); } .x-band[data-down] { background: var(--live); color: var(--air); } .x-band[data-down] .x-oct { color: inherit; } .x-band:focus-visible { outline: 2px solid var(--hi); outline-offset: 2px; } .x-band:disabled { color: var(--words); opacity: .5; background: none; box-shadow: inset 1px 0 0 var(--soft), inset -1px 0 0 var(--soft); }

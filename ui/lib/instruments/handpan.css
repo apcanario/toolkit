@@ -4,6 +4,10 @@
 /* (a look says how much its tiles are padded, some of them again for a small phone: here that would move the pan) */
 /* --pan: how wide the pan is; --x and --y: its middle */
 [data-part="handpan"] > * { --pan: min(100cqw - 20px, 100cqh - 52px); --x: 50cqw; --y: calc(42px + (100cqh - 52px) / 2); }
+/* data-room="none": no room round it, for a name or at the sides: the pan is as large as its box, and stands in the middle of it. For an app with a stage of its own.
+   The box needs a size from the app; its shadow may go out of it */
+[data-part="handpan"][data-room="none"] { container-type: size; overflow: visible; }
+[data-part="handpan"][data-room="none"] > * { --pan: min(100cqw, 100cqh); --x: 50cqw; --y: 50cqh; }
 [data-part="handpan"] > [data-el="field"] { --size: calc(var(--pan) * .19); position: absolute; z-index: 1; box-sizing: border-box; width: var(--size); height: var(--size); min-width: 0; min-height: 0; margin: 0; padding: 0; border-radius: 50%;
   left: calc(var(--x) + var(--pan) * .35 * sin(var(--turn, 0) * 1turn) - var(--size) / 2); top: calc(var(--y) + var(--pan) * .35 * cos(var(--turn, 0) * 1turn) - var(--size) / 2);
   /* a target never moves, grows or shrinks: not at rest and not in a hit. No move of a look is stronger than this */

@@ -18,7 +18,7 @@ NS = "com.apcanario.toolkit"
 BASE = {
     "air": ("#f6f9fd", "#02050d"), "haze": ("#dce6f2", "#040b1c"), "glow": ("#ffffff", "#07183a"),
     "hi": ("#061026", "#f4f8ff"), "words": ("#16386f", "#b9d6ff"), "rest": ("#0a50c8", "#3d8fff"), "val": ("#0a50c8", "#3d8fff"), "live": ("#c20e27", "#ff4655"),
-    "warn": ("#7a5200", "#ffd23f"), "sign": ("#ffc814", "#ffd23f"), "on-sign": ("#100c00", "#100c00"),
+    "warn": ("#7a5200", "#ffd23f"), "flag": ("#ffc814", "#ffd23f"), "on-flag": ("#100c00", "#100c00"),
     "lens": ("#07122b", "#050d20"), "on-lens": ("#ffffff", "#f4f8ff"), "lens-live": ("#ff9aa4", "#ff4655"),
     "solid": ("#eef4fb", "#071129"), "shade": ("#0a1c3c/.5", "#01030a/.76"),
 }
@@ -27,7 +27,7 @@ C = {**BASE, "air": ("#fdf7f6", "#0b0204"), "haze": ("#f3e0e0", "#15040a"), "glo
 BALANCE = {"A": A, "B": BASE, "C": C}
 # made from the ones above: a line that is only drawing, a fill, and the light of what is on, by night only
 ALPHA = {"soft": ("rest", .68, .68), "faint": ("rest", .34, .24), "veil": ("rest", .09, .1), "ember": ("live", .1, .16), "lit": ("val", .16, .2), "halo": ("live", 0, .6)}
-PAIRS = [(a, b) for a in ("hi", "words", "live", "warn") for b in ("air", "haze", "solid")] + [("on-lens", "lens"), ("on-sign", "sign")] + [(a, b, 3) for a in ("rest", "val") for b in ("air", "haze", "solid")] + [("lens-live", "lens", 3)]
+PAIRS = [(a, b) for a in ("hi", "words", "live", "warn") for b in ("air", "haze", "solid")] + [("on-lens", "lens"), ("on-flag", "flag")] + [(a, b, 3) for a in ("rest", "val") for b in ("air", "haze", "solid")] + [("lens-live", "lens", 3)]
 
 
 def tokens(balance):
@@ -41,7 +41,7 @@ def tokens(balance):
     one = lambda i: {k: colour(v[i]) for k, v in all_.items()}
     plain = {
         "face": {"$type": "fontFamily", "$value": ["scifi/Saira", "DIN Alternate", "sans-serif"], "$extensions": {NS: {"css": '"scifi/Saira", "DIN Alternate", sans-serif'}}},
-        "t-s": px(12), "t-m": px(15), "t-l": px(19), "side": px(14),
+        "t-s": px(12), "t-m": px(15), "t-l": px(19), "brink": px(14),
         "near": ms(140), "fold": ms(320), "turn": ms(560), "glide": say("cubic-bezier(.3, 0, .1, 1)"), "seat": say("cubic-bezier(.2, 1.3, .4, 1)"),
     }
     doc = {"$extensions": {NS: {"format": "2025.10 subset",

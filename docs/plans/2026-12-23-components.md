@@ -120,7 +120,7 @@ A session makes the behaviour, the contract, the tests, the look of the source a
 | 3 | step grid, queued switch | done (step I6), in all 14 looks and on the switchboard; a week plan is the same grid with other words |
 | 4 | lane with a playhead, transport, beat lights, play button | they show what batches 0 to 3 play, and share one clock |
 | 5 | native select, stepper, lock chips, colour chips | the holes that a form meets first; small |
-| 6 | tick row, list to edit, filter panel with search | three apps have lists, each does the keys anew |
+| 6 | tick row, list to edit (the filter with search is done: `facets`, step I9, with task cards, role rows and a ladder) | three apps have lists, each does the keys anew |
 | 7 | top bar, drawer, breadcrumbs, contents, reader bar | a site needs them; drawer and sheet share the focus code |
 | 8 | number band, comparison table, quote, dated list, callout, pill, copy box, menu tile | contract and look, nearly no behaviour: many in one session |
 | 9 | terrain map | the most its own of the portfolio; the sum comes out of Python first |
@@ -328,3 +328,31 @@ The file and the line of the app, at the commit in the first comment of each CSS
 | eightbit | the big wheel of the fair, its cabins are lamps, a window for each mark | `ui/concepts/eightbit/components.css`, "The slot" | gulls on wires over the street; chimneys on the roof | the same, "Slider" |
 
 To play: `docs/plans/lib-r/parts.html`, one music in 14 looks. `rdr-beside-app.jpg` has the app at the left and the look at the right; `equal.mjs` counts the difference.
+
+## 12. The task cards, the role rows, the full filter and the ladder in the 14 looks (step I9)
+
+All four come from the handbook of karate (`wado-ryu`, public), and are for anybody: a recipe, a machine, a garden, a lesson, a course. **`task-cards`**: closed, a card says what it is, how long, how hard; open, it says how. **`role-rows`**: who does what, on one scale with marks and words. **`facets`**: several groups at once, with how many things are left at each choice before the tap. **`ladder`**: stages in their order, where one stands, what the next one asks. How to use them: `ui/lib/README.md`. When, and when not: `ui/lib/instruments/<part>.guide.json`. What the handbook does today and where it hurts: `docs/plans/i9/cases.md`.
+
+- **They are made of the standard parts:** a card, a stage and a group are a `disclosure`, the choices are `choice`, the narrow filter is a `sheet`. `disclosure` alone lacked four things: the place under the finger, an address, the print, and what is in it as data.
+- **The place under a finger** is one file for all, `place.js`: `hold()`. When the page gets shorter, the part gets empty room at its end, and it goes as the person scrolls away.
+- **One drawing for the four**, `<look>/instruments/tasks.css`: they stand together in an app, and share their type, their marks and their buttons. The contract says so with `drawn_in`.
+- `filter-rail` (step I8) and `facets` are two parts: the rail is one row of kinds beside a picture; `facets` is several groups over a list, with counts.
+
+| Look | A card is | A step of the scale | The ladder | Drawn from |
+|---|---|---|---|---|
+| esc | glass on the water | a small glass, full of light | a groove with pearls, and the tube of water at its head | `front/parts.css:14-15`, `:29-40`, `:97-112`, `style.css:43-69` |
+| ram | a row whose head is full of its hue | a box full of ink | a rule with boxes, one ticked | `www/css/app.css:317-328`, `:284-303`, `:525-535` |
+| wado | a tile with the belt of its kind over it | a stripe on a belt | the way of the belts, and the red sun | `index.html:3271`, `:3251`, `:3154`, `:272`, `:4196` |
+| rdr | a plate of one hairline | a line of the level | the ruler, with notes: held, sounding, waiting | `index.html:33-41`, `screen.js:131-139`, `:155-168` |
+| academy | a course with its rule; open, its contour lines | a cell of the heat matrix | units: written is solid, planned is dashed | `design/theme.css:506-509`, `:331-333`, `:310-317` |
+| rstr | a ticket; its stub is one of eight graphics of the app, from the seed of the card | a plain bar | a bar of ink with printed discs | `src/app/app.css:26-32`, `:117-121`, `src/engine/graphics/{bars,checker,arcs,sun,barcode,quarter,blocks,disc}.ts` |
+| rlx | a brick | a brick of the wall | the balls of the table, under a band of the sunset | its own parts, "Button", "Pager", "Choice" |
+| grv | a key; open, a dark window | a lamp of the meter | lamps; now is a full key, the next one has its outline | `src/style.css:633`, `:91-103`, `:1102-1138`, `:134-164` |
+| portfolio | a row of the index | the bar of a map | the scale of a map, and the orange plate of a peak | `design/theme.css:900-908`, `:397-459`, `tools/topo.py:600-625` |
+| rcl | a row between hairlines | a disc on the thread | bodies on a thread, the red one is now | its own parts, "Choice", "Row", "Disclosure", "Tabs" |
+| minimal | a rule and a name | a square | a bar and squares | its parts "Disclosure", "Choice", "Slider" |
+| fantasy | a slab of stone | a boss of brass, or its hole | the rope with its bosses; now is the flame | its parts "Disclosure", "Slider", "Tabs" |
+| scifi | a pane, and the lock on the open one | a beam, each one higher | a beam with rings | its parts "Disclosure", "Three panes", "Slider", "Pager" |
+| eightbit | a sign on the wall | a window with its light | the storeys of a house; the door is where one stands | its parts "Disclosure", "The slot", "Choice", "Row" |
+
+The signature of a look is at full strength on one part only, and small on the other three, so that four parts beside each other do not say the same thing four times. The commit of each app is in the first comment of `tasks.css`. To play: `docs/plans/i9/handbook.html`.

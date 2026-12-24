@@ -1,10 +1,16 @@
 {
   "part": "slider",
   "is": "One amount between a least and a most, which a person sets on a line, in a list of settings.",
+  "forms": [
+    { "name": "plain", "is": "A line with a thumb, a name and the value in words." },
+    { "name": "ticks", "is": "The same, and it tells the app each time the value comes into another of some equal steps, so that a thumb can feel how far it went." }
+  ],
   "use_when": [
     { "say": "more or less of one thing, and the exact number does not matter", "seen": "esc index.html: #bgSlider, \"Background level\", with data-part=\"slider\", which says a word and no number, at 070c8f4" },
     { "say": "a long list of amounts, one to a line, each with its name and its value", "seen": "rdr main.js: DEF, 43 ranges on five tabs (Harmony and Bloom share one), each with a label and an output, at db0bd61" },
-    { "say": "one sees or hears the change while the finger moves", "seen": "rstr src/app/App.tsx: the range in ctlRow(), which draws the poster again at each step, at 652497f" }
+    { "say": "one sees or hears the change while the finger moves", "seen": "rstr src/app/App.tsx: the range in ctlRow(), which draws the poster again at each step, at 652497f" },
+    { "say": "a person drags over a long range and should feel how far the value went, without a look at it (ticks)", "seen": "esc engine/main.js: bind(), at 070c8f4" },
+    { "say": "the look shows that a finger is on the slider (ticks)", "seen": "esc front/parts.css: .slider.held, at 070c8f4" }
   ],
   "not_when": [
     { "say": "some of them stand side by side and are turned while it sounds", "instead": "dial", "why": "a dial takes a drag from any place on it, and a touch alone changes nothing; a tap on a slider jumps" },
@@ -20,7 +26,8 @@
     "a native range with min, max, step and value",
     "its name: a label, or aria-label",
     "the words of the value: data-text=\"{value} %\", or the app writes the output",
-    "after a value that the app sets itself: sync(part) of core.js. The browser says nothing then, and it also puts old values in on the way back: call it in pageshow, or write autocomplete=\"off\""
+    "after a value that the app sets itself: sync(part) of core.js. The browser says nothing then, and it also puts old values in on the way back: call it in pageshow, or write autocomplete=\"off\"",
+    "ticks: how many steps, in data-ticks, and what a tick is: a vibration, a click, a mark. The library makes none"
   ],
   "words": [
     "the name is a noun: \"Background\", and not \"Set the background\"",
@@ -29,12 +36,15 @@
   ],
   "examples": [
     { "name": "the size of a text", "good": true, "markup": "slider.size.html", "why": "one sees what it does while the finger is still down, and the number is only a help" },
+    { "name": "a level with ten ticks", "good": true, "markup": "slider-ticks.ten.html", "why": "a long range, ten marks that a thumb can feel" },
+    { "name": "a tick for each of a hundred values", "good": false, "markup": "slider-ticks.bad-hundred.html", "why": "a hundred vibrations in one drag is a buzz and no mark: listen to the native input, or take fewer steps" },
     { "name": "a year on a line", "good": false, "markup": "slider.bad-year.html", "why": "a hundred years on 300 px are three pixels for a year: a person who knows the year writes it in a field" }
   ],
   "access": [
     "it is a native range: a screen reader says its name and the words of its value, and can change it",
     "the words of the output are not said a second time",
-    "a value that is a word (\"soft\") is heard as that word, and not as 45"
+    "a value that is a word (\"soft\") is heard as that word, and not as 45",
+    "a value that a key gives ticks as one that a finger gives. A tick is never the only sign: the words say the value"
   ],
   "limits": [
     "one thumb: no range from this to that",
@@ -42,6 +52,7 @@
     "a finger that comes down on the track sets a value at once, also when it wanted to scroll the page",
     "data-text knows no plural and no number format: in such a language the app writes the output",
     "the keys and the fill turn from right to left with the native range; the drawing of the looks is not tested so",
+    "ticks: esc alone has them. With two of them under two fingers both lose the mark of the finger when one finger leaves",
     "no person has tested it with a screen reader"
   ],
   "related": ["dial", "choice", "meter", "pager"],

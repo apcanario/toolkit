@@ -1,0 +1,23 @@
+{
+  "part": "fit",
+  "is": "A name of one line that gets smaller until it is in its box, and is cut only at the smallest size that can be read.",
+  "use_when": [
+    {"say": "a person types the names, and the tile or button has a fixed place", "seen": "ram www/js/fit.js: fit(), on tiles, chips and buttons, at 95a79eb"},
+    {"say": "large type in a narrow column", "seen": "docs/plans/2026-12-23-components.md, part 1, \"Behaviour with no look of its own\": ram, rstr, grv and portfolio have it"}
+  ],
+  "not_when": [
+    {"say": "it is a sentence", "instead": "none", "why": "text breaks into lines; small text in one line is worse to read"},
+    {"say": "the box has a known width and the words are the app's own", "instead": "none", "why": "a size in cqi or clamp() needs no script"},
+    {"say": "the names of a group must have one size", "instead": "none", "why": "each element is fitted alone"}
+  ],
+  "app_gives": ["one line: nowrap, and what cuts it", "a call of fitAll() after it wrote words, changed the width or showed a view"],
+  "words": ["short names first: this is the net, not the plan"],
+  "examples": [
+    {"name": "two names on buttons", "good": true, "markup": "fit.names.html", "why": "the long one is a little smaller, the short one keeps its size"},
+    {"name": "a sentence", "good": false, "markup": "fit.bad-sentence.html", "why": "it ends in three dots at 12 px: let it break"}
+  ],
+  "access": ["the words are whole for a screen reader, also when they are cut", "a person who makes the text larger gets less of it on names that are at their limit: keep the smallest size at 12 px or more"],
+  "limits": ["it reads and writes for each px: keep it for some dozens of names, not for a table", "it does not see that a box got another width: the app says it", "words in a face of whole dots get sizes between two dots"],
+  "related": ["button", "card", "row"],
+  "status": {"state": "trial", "since": "014954e", "reviewed": null}
+}

@@ -198,7 +198,8 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False) -> list:
             copy = out / "try" / "lib" / f.relative_to(ui / "lib")
             if not copy.is_file() or copy.read_bytes() != f.read_bytes():
                 say(f"try/lib/{f.relative_to(ui / 'lib').as_posix()}", "is not the file of the library")
-    for look in [p.parent for folder in ("fronts", "concepts") for p in (ui / folder).glob("*/app.toml")]:
+    starters = json.loads((ui / "gallery" / "board.json").read_text("utf-8")).get("starters", [])  # what a new look begins from: no switch has it
+    for look in [p.parent for folder in ("fronts", "concepts") for p in (ui / folder).glob("*/app.toml") if p.parent.name not in starters]:
         for file in ("look.css", "page.css", "index.json"):
             if not (out / "looks" / look.name / file).is_file():
                 say(f"looks/{look.name}/{file}", "is not there")

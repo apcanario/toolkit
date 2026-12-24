@@ -8,8 +8,8 @@
   --val: #0a50c8;
   --live: #c20e27;
   --warn: #7a5200;
-  --sign: #ffc814;
-  --on-sign: #100c00;
+  --flag: #ffc814;
+  --on-flag: #100c00;
   --lens: #07122b;
   --on-lens: #ffffff;
   --lens-live: #ff9aa4;
@@ -25,7 +25,7 @@
   --t-s: 12px;
   --t-m: 15px;
   --t-l: 19px;
-  --side: 14px;
+  --brink: 14px;
   --near: 0.14s;
   --fold: 0.32s;
   --turn: 0.56s;
@@ -42,8 +42,8 @@
   --val: #3d8fff;
   --live: #ff4655;
   --warn: #ffd23f;
-  --sign: #ffd23f;
-  --on-sign: #100c00;
+  --flag: #ffd23f;
+  --on-flag: #100c00;
   --lens: #050d20;
   --on-lens: #f4f8ff;
   --lens-live: #ff4655;
