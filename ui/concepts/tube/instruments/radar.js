@@ -27,9 +27,11 @@ export const look = {
     const [g, c] = pen(part, view);
     if (!g) return;
     const { w, h, radius: R, rings, marks } = view, x0 = view.left + view.centre, y0 = view.top + view.centre, A = t => t * TAU - TAU / 4, at = (t, r) => [x0 + Math.cos(A(t)) * r, y0 + Math.sin(A(t)) * r];
+    const style = getComputedStyle(part);
     stands(g, `${w} ${h} ${rings.length} ${marks.length} ${c.beam}`, p => {
       const line = (ink, wide) => { p.strokeStyle = ink; p.lineWidth = wide; if (ink === c.glow && c.lip) { p.save(); p.translate(0, c.lip); p.lineWidth = 2; p.stroke(); p.restore(); } else p.stroke(); };
-      for (const [i, { radius: r }] of rings.entries()) { p.beginPath(); p.arc(x0, y0, r, 0, TAU); if (i === rings.length - 1) line(c.glow, 8); line(i === rings.length - 1 ? c.beam : c.far, i === rings.length - 1 ? 2 : 1.25); }
+      const dash = (style.getPropertyValue('--dash').match(/\d+/g) ?? []).map(Number); // by day a line that is far is broken
+      for (const [i, { radius: r }] of rings.entries()) { p.setLineDash(i === rings.length - 1 ? [] : dash); p.beginPath(); p.arc(x0, y0, r, 0, TAU); if (i === rings.length - 1) line(c.glow, 8); line(i === rings.length - 1 ? c.beam : c.far, i === rings.length - 1 ? 2 : 1.25); }
       p.beginPath(); for (let k = 0; k < marks.length; k++) { p.moveTo(...at(marks[k].at, R)); p.lineTo(...at(marks[k].at, R * 1.1)); } line(c.far, 1.25);
     });
     if (!still) {

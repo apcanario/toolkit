@@ -10,9 +10,8 @@
   --far: rgba(13, 47, 87, 0.6);
   --deep: rgba(13, 47, 87, 0.36);
   --lit: rgba(13, 47, 87, 0.13);
-  --glow: rgba(255, 255, 236, 0.9);
+  --glow: rgba(255, 255, 236, 0.62);
   --signal: #a3120a;
-  --lip-ink: rgba(255, 255, 236, 0.7);
   --alert: rgba(163, 18, 10, 0.16);
   --main: #0d2f57;
   --on-main: #dffbd8;
@@ -49,7 +48,6 @@
   --lit: rgba(255, 181, 46, 0.17);
   --glow: rgba(255, 160, 30, 0.36);
   --signal: #ff7350;
-  --lip-ink: rgba(0, 0, 0, 0);
   --alert: rgba(255, 115, 80, 0.2);
   --main: #ffb52e;
   --on-main: #1a0d00;

@@ -19,7 +19,7 @@ TOKENS = {
         "glass": ("#8fd39a", "#0a0603"), "haze": ("#d4f5c4", "#1f1206"), "back": ("#a3dba6", "#120a04"), "plate": ("#eafccb", "#120a04"),
         "words": ("#071b36", "#ffe3a8"), "faint": ("#17395a", "#e0a654"), "beam": ("#0d2f57", "#ffb52e"), "hot": ("#04142b", "#fff3d0"),
         "far": ("rgba(13, 47, 87, 0.6)", "rgba(255, 181, 46, 0.46)"), "deep": ("rgba(13, 47, 87, 0.36)", "rgba(255, 181, 46, 0.24)"), "lit": ("rgba(13, 47, 87, 0.13)", "rgba(255, 181, 46, 0.17)"),
-        "glow": ("rgba(255, 255, 236, 0.9)", "rgba(255, 160, 30, 0.36)"), "signal": ("#a3120a", "#ff7350"), "lip-ink": ("rgba(255, 255, 236, 0.7)", "rgba(0, 0, 0, 0)"), "alert": ("rgba(163, 18, 10, 0.16)", "rgba(255, 115, 80, 0.2)"),
+        "glow": ("rgba(255, 255, 236, 0.62)", "rgba(255, 160, 30, 0.36)"), "signal": ("#a3120a", "#ff7350"), "alert": ("rgba(163, 18, 10, 0.16)", "rgba(255, 115, 80, 0.2)"),
         "main": ("#0d2f57", "#ffb52e"), "on-main": ("#dffbd8", "#1a0d00"), "edge": ("rgba(0, 0, 0, 0)", "rgba(0, 0, 0, 0.72)"), "rim": ("#f2ffe2", "#1c1207"), "shade": ("rgba(140, 200, 146, 0.86)", "rgba(6, 3, 1, 0.84)"),
     },
     # what makes two devices of it: the light of a tube is in its middle, that of a plate comes in at its foot; what is near lets the light through; a line cut into glass has a lit lip under it (--lip), a beam has a glow round it (--halo); lines that are far are broken; a tube is round, a plate is cut
