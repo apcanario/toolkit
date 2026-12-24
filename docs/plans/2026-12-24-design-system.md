@@ -367,7 +367,7 @@ Five steps. A session is one run with one pull request. "Top" is the strongest m
 - **Which sections of a component page people use: no data.** The one statement of point 2 comes from a search summary.
 - "No other system has these parts", "no system describes a check for a custom theme", "the behaviour libraries give no advice", "not this, but that is prose": each is true for the files read, and no more. The full component lists were not read, Spectrum's `relationships` files were not opened, and small audio libraries were not searched.
 - The live showcase was blocked (apcanario.github.io). The source of its page in the portfolio repo was read (`tools/systems.py`, the row of 23 December that turned the switchboard on); the page itself was not seen.
-- Right to left, long words, Firefox, a real phone, a screen reader: nothing was run. The count of 250 and 21 is a text search, not a test.
+- Right to left, long words, Firefox, a real phone, a screen reader: nothing was run. The count of 503 and 34 is a text search, not a test.
 - Where each font subset comes from, and whether a reserved font name is touched.
 - Rights: no lawyer. No trade mark register was searched.
 - The WAI-ARIA pattern pages were blocked: a `seen` that would name one is not in the two examples.
