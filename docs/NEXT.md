@@ -12,7 +12,7 @@
 
 **How somebody else installs the library (2026-12-24, step DS-5a):** `ui/docs/pages/install.md`, page `docs/plans/ds-5a/install.html`. No tag, nothing released.
 - With Pedro's yes: `git apply docs/plans/ds-5a/ci.patch` (a note on a pull request that changes a contract).
-- A new part: its line in `HELD` of `ui/docs/access.mjs`, then `node ui/docs/access.mjs`; and the browser table again (the head of `ui/docs/browsers.mjs`). Until then its cells are empty, and no test is red.
+- A new part: its line in `HELD` of `ui/docs/access.mjs`, then `node ui/docs/access.mjs`; and the browser table again (the head of `ui/docs/browsers.mjs`). Until then its cells are empty, and no test is red. The five parts of I7 and LIB-R are in both; no test holds less motion for bloom and strip.
 - The first version: the top of `ui/files.py`. The page says "There is no version yet" until then: take the note out. The changelog of the library alone, the name and the source of each font are open (rest of DS-5).
 - The template has a second way to put a look in a page (`take_look` in `template/tasks.py`). `take.py --look` could take its place.
 - A look is drawn for the number of items in its demo: a fourth tab breaks the row in `minimal` (three fixed columns, a mark for three). The page says so. For DS-4: a rule of the front check, or a line in the recipe.
@@ -21,7 +21,7 @@
 
 **The documentation site (2026-12-24, step DS-3):** `ui/docs/`, how it works in `ui/docs/README.md`, pictures `docs/plans/ds-3/site.html`. Built, tested, not published.
 - The portfolio takes it by its pin, into a folder that nothing links to: `docs/plans/ds-3/README.md`. It was tried on a scratch copy of the pin, not in the portfolio.
-- Two pages wait for their text: `ui/docs/pages/install.md` (DS-5a) and `make-a-look.md` (DS-4). `ui/docs/README.md`, "A page by hand", has the form. No other file changes.
+- One page waits for its text: `ui/docs/pages/make-a-look.md` (DS-4). `ui/docs/README.md`, "A page by hand", has the form. No other file changes.
 - Words that people say and no guide has ("volume", "dropdown", "accordion", "snackbar") find nothing. An optional key `also` in a guide would repair it: the search reads `also` of a contract already.
 - For the library, found by a reader and not changed here: the meter tells a screen reader an old level (`say()` in `ui/lib/instruments/meter.js`); a sheet that asks a question keeps the `returnValue` of the time before when Escape closes it, and no page speaks of it.
 - For `ui/take.py`: a second call with another part drops the first one from the lock and ends with 1. The site says "name all parts in one call".
@@ -34,11 +34,10 @@
 - Not seen: a real phone, above all the frames of the ball with 3,000 points (here the browser paints with no graphics card); a screen reader, a pen, Firefox.
 
 **The guides (2026-12-24, steps DS-1 and DS-2):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-2/guides.html`, the table `docs/plans/ds-2/which.md`.
-- DS-3 (the site, in the portfolio) can start: it reads the guides, `which.md` and the first examples.
-- The list of known gaps is empty. A new part (I7, I8, I9) brings its guide, and another guide names it, or rule 7 is red. It also wants a line in `which.md` and a hand in `prove.mjs`. The branch of I7 has the guides of sphere and thread: the one that merges second does this.
+- The list of known gaps is empty. A new part (I7, I8, I9) brings its guide, and another guide names it, or rule 7 is red. It also wants a line in `which.md` and a hand in `prove.mjs`. sphere, thread, radar, bloom and strip have theirs.
 - After a change of a guide, or of the look of esc or ram: `python3 docs/plans/ds-2/build.py`, then `node docs/plans/ds-2/prove.mjs`. Neither is in the CI yet. For tabs and handpan also `python3 docs/plans/ds-1/build.py`, or `ui/test_guides.py` is red.
 - To repair in the guides of DS-1, with their page: `tabs`, second case: Sound and FX of rdr are no voices, write "one panel shows one group of settings at a time"; `handpan`, "the fields are choices of a form" sends to choice, and choice sends nothing with a form.
-- `ui/lib/README.md`, line 26, still says that only tabs and handpan have a guide.
+- `prove.mjs`: the hand of the meter reads the peak at one moment and is red now and then; a second run is green.
 - Not seen: a real phone, a screen reader, the sound of the examples in Safari.
 
 **Faults of parts and looks, found while the guides were written (not repaired):**

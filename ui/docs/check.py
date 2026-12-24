@@ -147,7 +147,7 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False) -> list:
             for to in re.findall(r"(?<!`)\[[^\]]+\]\(([^)]+)\)", re.sub(r"`[^`\n]+`", "`", prose)):
                 if why := leads(name, to):
                     say(name, f'"{to}" {why}')
-            if "{{" in prose:
+            if re.search(r"\{\{\w+\}\}", prose):  # as build.py fills it; an object in JSX has two braces too
                 say(name, "a place that nobody filled")
 
     data = json.loads(text.get("parts.json", "{}") or "{}")

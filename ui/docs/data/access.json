@@ -494,6 +494,48 @@
    }
   },
   {
+   "part": "bloom",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode",
+     "say": "the words by axe, which does not measure words on a gradient or a picture. Marks and lines are not measured"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/tests/lib-radar.spec.ts",
+     "test": "the bloom and the strip: what was and what comes, a stage, a line, a step of the chord and the bass differ with no colour; the focus and \"off\" have a mark",
+     "say": "a mark is seen in each look; its 3:1 is not measured"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-radar.spec.ts",
+     "test": "three parts in each look, one layout to 2 %, each target takes a finger 22 px to each side, and it asks for nothing"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-radar.spec.ts",
+     "test": "bloom, keys and words: left and right are the stage, up and down the line, the focus goes to the range that moves, and each range says its words",
+     "say": "not pressed by a test: Tab, that it is one stop"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "dial",
    "kind": "instrument",
    "cells": {
@@ -661,6 +703,91 @@
    }
   },
   {
+   "part": "radar",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/lib-radar.spec.ts",
+     "test": "the radar: in each look a mark is on or off with no colour",
+     "say": "a mark that is off has 3:1, in rdr alone 1.6:1 as in its app; rings and dots are not measured"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/tests/lib-radar.spec.ts",
+     "test": "the radar: in each look a mark is on or off with no colour",
+     "say": "a mark is seen in each look; its 3:1 is not measured"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-radar.spec.ts",
+     "test": "three parts in each look, one layout to 2 %, each target takes a finger 22 px to each side, and it asks for nothing"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/tests/lib-radar.spec.ts",
+     "test": "the radar: in each look a mark is on or off with no colour"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-radar.spec.ts",
+     "test": "radar, keys: one tab stop, the arrows go round, Home and End, Enter and Space turn a mark, and a key that is held turns it one time"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "sphere",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/lib-sphere.spec.ts",
+     "test": "each word on its plate has 4.5:1, a word of 24 px 3:1; and the mark of the keys has 3:1",
+     "say": "the words are measured in each look; the points and the lines of the ball are not"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/tests/lib-sphere.spec.ts",
+     "test": "each word on its plate has 4.5:1, a word of 24 px 3:1; and the mark of the keys has 3:1",
+     "say": "the ring round a point has 3:1 in each look; the mark on a group is not measured"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-sphere.spec.ts",
+     "test": "a finger beside the round scrolls the page, on it not; the round is 44 px or more, and so is a group"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/tests/lib-sphere.spec.ts",
+     "test": "less motion: no turn, no flight, no first show, and the same information; then no frame at all"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-sphere.spec.ts",
+     "test": "the arrows go through the named points, the largest first, and the ball brings each to the front; Enter chooses, then the arrows go through its links; Escape goes back",
+     "say": "not pressed by a test: Tab from the ball to the groups; ArrowRight; ArrowUp, ArrowLeft; PageDown, PageUp; Space; +, -"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "step-grid",
    "kind": "instrument",
    "cells": {
@@ -690,6 +817,86 @@
      "state": "held",
      "by": "ui/tests/lib-steps.spec.ts",
      "test": "keys: one tab stop, arrows go by step and by row and stop at the ends, Space and Enter turn, Shift with an arrow draws"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "strip",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode",
+     "say": "the words by axe, which does not measure words on a gradient or a picture. Marks and lines are not measured"
+    },
+    "focus": {
+     "state": "not needed",
+     "say": "it takes no focus"
+    },
+    "size": {
+     "state": "not needed",
+     "say": "nobody taps it"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "not needed",
+     "say": "it has no key"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "thread",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/lib-thread.spec.ts",
+     "test": "each word has 4.5:1, one of 24 px 3:1, also in the chosen day; the mark of the focus is seen",
+     "say": "the words are measured in each look; the discs and the line are not"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/tests/lib-thread.spec.ts",
+     "test": "each word has 4.5:1, one of 24 px 3:1, also in the chosen day; the mark of the focus is seen",
+     "say": "the mark on a year has 3:1 in each look; that on a day is not measured"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-thread.spec.ts",
+     "test": "a full year has a larger disc, a longer stem and more small points, 16 at the most, only while it is in view; the targets have 44 px or more"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/tests/lib-thread.spec.ts",
+     "test": "less motion: nothing goes round and nothing unfolds"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-thread.spec.ts",
+     "test": "the arrows: from year to year, right opens and goes in, from day to day, left goes back and closes",
+     "say": "not pressed by a test: PageDown, PageUp; Space"
     },
     "wcag": {
      "state": "held",

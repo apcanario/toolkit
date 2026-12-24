@@ -18,7 +18,8 @@ h3 { padding: 22px 0 6px; font-size: 16px; font-weight: 650; }
 .live, .guide { display: grid; gap: 16px 32px; }
 figure { min-width: 0; } figcaption { padding-bottom: 4px; color: var(--quiet); font-size: 14px; }
 .host { height: 320px; overflow: hidden; border-radius: 2px; background: var(--plate); }
-.host:is([data-part-of="handpan"], [data-part-of="touch-pad"], [data-part-of="step-grid"]) { height: 430px; }
+.host:is([data-part-of="handpan"], [data-part-of="touch-pad"], [data-part-of="step-grid"], [data-part-of="sphere"], [data-part-of="thread"], [data-part-of="radar"]) { height: 430px; }
+.host[data-part-of="strip"] { height: 120px; }
 ul { padding-left: 18px; } li { max-width: 34em; padding-bottom: 8px; } .guide > div { min-width: 0; }
 .needs { padding: 0; list-style: none; } .needs li { display: flex; max-width: none; padding: 0; border-top: 1px solid var(--edge); } .needs li > span { flex: 1 1 50%; min-width: 0; padding: 11px 12px 11px 0; } .needs li > span + span { flex-basis: 34%; padding-right: 0; }
 .needs a { display: block; margin: -11px 0; padding: 11px 0; }

@@ -29,6 +29,9 @@ export const EXTRA = {
   'css.properties.overflow-clip-margin': 'the edge of a sheet is cut 12 px earlier',
   'css.types.easing-function.linear-function': 'a move stops with no spring',
   'css.properties.field-sizing': 'a field keeps its width',
+  'css.properties.content-visibility': 'the years of a thread that are out of view are laid out too, so a very long one is slower',
+  'css.properties.contain-intrinsic-size': 'nothing: it stands beside content-visibility',
+  'css.properties.scrollbar-width': 'a scroll bar can stand under the groups of a sphere, or beside the years of a thread',
   'css.properties.user-select': 'the name with -webkit- does the same',
   'api.HTMLDialogElement.closedBy': 'the library closes the sheet at a tap beside it by itself',
   'api.HTMLDialogElement.requestClose': 'the app cannot refuse that a tap beside the sheet closes it',
@@ -44,7 +47,7 @@ export const SCRIPTS = [
 ];
 
 // names of the library that a browser has for another thing
-const OWN = ['level'];
+const OWN = ['level', 'ink', 'to', 'hand', 'turn'];
 const extraOf = key => Object.keys(EXTRA).find(e => key === e || key.startsWith(`${e}.`));
 const list = (folder, end) => existsSync(folder) ? readdirSync(folder).filter(n => n.endsWith(end)).sort().map(n => join(folder, n)) : [];
 /** What a person takes, and its files. */
@@ -107,7 +110,7 @@ let all;
 function index(data) {
   if (all) return all;
   all = new Map();
-  for (const [top, places] of [['api', data.api], ['javascript.builtins', data.javascript.builtins]]) for (const face in places) for (const name in places[face]) if (name !== '__compat' && name !== face) { const n = name.replace(/_static$/, ''); all.set(n, [...all.get(n) ?? [], `${top}.${face}.${name}`]); }
+  for (const [top, places] of [['api', data.api], ['javascript.builtins', data.javascript.builtins], ['javascript.builtins.Intl', data.javascript.builtins.Intl]]) for (const face in places) for (const name in places[face]) if (name !== '__compat' && name !== face) { const n = name.replace(/_static$/, ''); all.set(n, [...all.get(n) ?? [], `${top}.${face}.${name}`]); }
   return all;
 }
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The proof of step DS-2, which ui/guide-check.mjs and ui/tests/lib-guides.spec.ts do not have:
 //   1. which.md and the guides say the same: each part that it names is there, and a pair of two that look alike stands in both guides
-//   2. the first example of each part does what it says when it is copied; that of an instrument sounds (the meter: moves)
+//   2. the first example of each part does what it says when it is copied; that of an instrument sounds (the meter: moves; the ball and the thread have no sound)
 //   3. guides.html asks for nothing, is not wider than a phone of 360 px, and each part is live in both looks
 //   node docs/plans/ds-2/prove.mjs [--browser webkit]      VERIFY_CHROMIUM: another Chromium. exit 1: a fault
 import { existsSync, readFileSync } from 'node:fs';
@@ -76,6 +76,11 @@ const DOES = {
   'queued-switch': async p => { await p.click(el('switch')); const waits = await text(p, el('state')); await p.waitForFunction(() => document.querySelector('[data-el="switch"]').getAttribute('aria-checked') === 'true', null, { timeout: 4000 }); return waits === 'Next bar' && await text(p, el('state')) === 'On' && await heard(p); },
   'step-grid': async p => { await p.click(`${el('step')} >> nth=1`); const tap = await heard(p); await p.click(el('button')); await p.waitForFunction(() => document.querySelectorAll('[data-now]').length === 3); return tap && await heard(p); },
   'touch-pad': async p => await drag(p, el('surface'), [0.3, 0.9], [0.7, 0.2], () => heard(p)),
+  sphere: async p => { await p.locator(el('list')).focus(); await p.keyboard.press('Home'); await p.keyboard.press('Enter'); const chosen = await text(p, el('title')); await p.keyboard.press('Escape'); return chosen !== 'Garden' && await text(p, el('title')) === 'Garden' && await p.locator('[data-group]').count() === 3; },
+  thread: async p => { await p.click('[data-year="2015"] [data-open]'); return await p.getAttribute('[data-year="2015"] [data-open]', 'aria-expanded') === 'true' && await p.locator('[data-item]').count() === 3; },
+  radar: async p => { const mark = `${el('mark')} >> nth=2`; await drag(p, el('surface'), [0.965, 0.5], [0.965, 0.5]); return await p.getAttribute(mark, 'aria-pressed') === 'true' && await p.waitForFunction(() => window.tones > 0, null, { timeout: 8000 }).then(() => heard(p)); },
+  bloom: async p => { await drag(p, el('surface'), [0.5, 0.02], [0.5, 0.02]); return /^chord [1-3], all voices$/.test(await text(p, 'output')) && await heard(p); },
+  strip: async p => { const was = await text(p, el('note')); await p.click('button'); return /^[A-G]#?\d$/.test(was) && await heard(p); },
 };
 const sound = engine === chromium; // a WebKit with no sound card does not run its clock
 for (const { part, folder, guide } of ALL) {

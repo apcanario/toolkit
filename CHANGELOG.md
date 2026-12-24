@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 — Steps I7, DS-3, DS-5a and LIB-R together: what one had to know of the other (no version)
+- `docs/plans/ds-2/`: the page of all guides, `which.md` and `prove.mjs` know sphere, thread, radar, bloom and strip. The builder keeps small data that stands in a part.
+- `ui/docs/access.mjs`: a line for each of the five, with the tests that hold it. `ui/docs/data/browsers.json` is built again: the least versions stay, and a thing that a part works without is named.
+- `ui/docs/check.py`: two braces in a line of JSX on the page how to install are no place that nobody filled.
+- The switchboard has 13 instruments, and its tests count them.
+
 ## 2026-12-24 — Step LIB-R: radar, bloom and strip, from rdr, in all 14 looks (no version)
 - `ui/lib/instruments/{radar,bloom,strip}.js` and `.css`: the parts that rdr runs on, byte for byte from its `docs/plans/rdr-2/lib/` at `e4bb2af`, with contracts, guides and examples. They draw only when they are told to: `feed`, `wear`, `draw`.
 - `loop(part, draw)` in `frames.js`: the frames for a page that has no clock. It sleeps out of view and at rest. An app that takes any instrument gets the new `frames.js` with its next `take.py`; nothing else in it changed.
