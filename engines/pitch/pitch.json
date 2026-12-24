@@ -1,0 +1,19 @@
+{
+  "name": "pitch",
+  "what": "The frequency of a note.",
+  "interface": 1,
+  "apps": {
+    "esc": "engines/pitch.js:7",
+    "rdr": "sound.js:6",
+    "groovebox": "src/music/scales.ts:69"
+  },
+  "exports": {
+    "hz": {
+      "params": ["midi"],
+      "does": "Turns the MIDI number of a note into its frequency: equal temperament, 69 is 440 Hz. A part of a number is a glide between two notes.",
+      "gives": "the frequency in hertz"
+    }
+  },
+  "never": ["It has no names of notes and no scales: they differ from app to app and stay there."],
+  "phone": []
+}

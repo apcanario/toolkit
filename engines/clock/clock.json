@@ -1,0 +1,26 @@
+{
+  "name": "clock",
+  "what": "Windows of audio time, ahead of the ear, for an app that puts notes into them.",
+  "interface": 1,
+  "apps": {
+    "esc": "engines/clock.js:14",
+    "rdr": "clock.js:49"
+  },
+  "exports": {
+    "clock": {
+      "params": ["ctx", "pace", "tick"],
+      "does": "Makes a clock on the time of ctx. pace is { ahead, every } in seconds. While it runs it calls tick(from, to) each `every` seconds with the next window: from the end of the window before to `ahead` seconds past now. No window is empty. After a late timer the window is longer and can begin in the past: the app says what to do with a note that is late.",
+      "gives": {
+        "start": "start(at?) runs it; the first window begins at the time `at` (none: now) and comes after `every` seconds. While it runs, start(at) only moves the beginning of the next window",
+        "fill": "fill() gives the next window at once and does not wait for the timer: the first notes after a touch",
+        "stop": "stop() ends it; what the app has already given to the audio still sounds"
+      }
+    }
+  },
+  "never": [
+    "It does not know steps, turns, a tempo or a breath: the app makes them of the window.",
+    "It makes no sound and touches no screen.",
+    "It does not wake the audio: while the time of ctx stands, no window comes."
+  ],
+  "phone": ["Is there a hole in the sound when the screen is busy, or when the app is behind another?"]
+}

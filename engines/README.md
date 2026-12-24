@@ -5,6 +5,12 @@ Small modules that more than one app needs: behaviour with no look and no data o
 | Engine | What | Interface |
 |---|---|---|
 | `random` | the same numbers from the same seed | `rng(seed)` gives `{ next, clone }`; `pick(r, items)`; `shuffle(r, items)` |
+| `clock` | windows of audio time, ahead of the ear | `clock(ctx, { ahead, every }, tick)` gives `{ start, fill, stop }` |
+| `sound-start` | opens the audio of the page, wakes it, lets it sleep | `openSound(hint)` gives `{ ctx, wake, sleep }`, or null |
+| `stage` | a canvas with the size of its box, and its frames | `stage(canvas, { draw, scale?, fps?, box? })` gives `{ start, stop, poke, size }`, or null |
+| `haptics` | one short vibration, where the phone can | `buzz(pattern, gap?)` |
+| `pitch` | the frequency of a note | `hz(midi)` |
+| `wake-lock` | keeps the screen on; with a native file | `awake(on, plugin?)` |
 
 ## The rules
 1. **What it is.** One folder, `engines/<name>/`. A plain module: no build, no package, no look.

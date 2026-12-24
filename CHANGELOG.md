@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — Step EN2: the six engines of esc (no version)
+- `engines/{clock,sound-start,stage,haptics,pitch,wake-lock}/`, from `docs/plans/esc-1/engines/` of esc at `070c8f4`. `wake-lock` has a native file. Each module keeps its bytes.
+- In each interface file the place in esc is now `engines/<name>.js`: the old places were of the code before the engines.
+- `docs/plans/en2/rdr.test.mjs`: how rdr uses the six, with its own numbers. Run it with `node --test docs/plans/en2/rdr.test.mjs`.
+
 ## 2026-12-24 — Step S15: rcl, the tenth real look (no version)
 - `ui/fronts/rcl/`: rcl, the app of the second brain. Flat dots, hairlines, thin Archivo beside Space Mono, one red point, and a sphere with a tilted ring. All 12 parts and all six instruments, light and dark. Which part comes from where, and each value that is not the one of the app: `docs/plans/s15/pairs.md`.
 - `docs/plans/s15/rcl.py` writes its tokens and markup, `docs/plans/s15/build.py` writes `rcl.html`, the page with this look alone, to play on a phone.

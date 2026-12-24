@@ -1,0 +1,27 @@
+{
+  "name": "stage",
+  "what": "A canvas with the size of its box, and the frames to draw on it.",
+  "interface": 1,
+  "apps": {
+    "esc": "engines/stage.js:15",
+    "rdr": "screen.js:89"
+  },
+  "exports": {
+    "stage": {
+      "params": ["canvas", "how"],
+      "does": "Binds a canvas. how is { draw(g, t, still), scale?, fps?, box? }: draw makes one frame, scale is a share of the screen's pixels, fps the most frames in a second, box() gives [width, height] in CSS pixels when it is not that of the canvas. With no box the canvas needs a width and a height from CSS: without them it takes its size from its own pixels and grows with each frame. Nothing is drawn before start or poke. Gives null where there is no canvas to draw on.",
+      "gives": {
+        "start": "start() draws frame after frame. A second start adds no second loop",
+        "stop": "stop() ends it. A frame that was already asked for still comes, with still true",
+        "poke": "poke() asks for one frame: after a change while it stands. A frame sooner after the last one than fps allows is left out",
+        "size": "size() fits the canvas to its box and gives { w, h, k }: the box in CSS pixels, and the pixels of the canvas for each. A canvas that is not shown gives w and h 0: draw nothing then. Call it first in draw. A new size clears the canvas"
+      }
+    }
+  },
+  "never": [
+    "It does not clear the canvas, scale the drawing or choose a colour: draw does it.",
+    "It does not hear a change of the window: the app pokes it when the canvas is in view.",
+    "It does not hide an error of draw: the error goes to the page, and the next frame comes."
+  ],
+  "phone": ["Is the drawing as smooth and as sharp as before?", "Does it go on after the screen was locked?"]
+}
