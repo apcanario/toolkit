@@ -2,9 +2,7 @@
    From the parts of this look: ../components.css, "Slider" (the grip, the ruler), the scale of ./dial.css. */
 .tp { box-shadow: inset 0 0 0 1px var(--faint); }
 .ink { position: absolute; inset: 0; width: 100%; height: 100%; }
-.tp-far, .tp-h, .tp-v, .tp-foot, .tp-edge { position: absolute; }
-/* rings of distance round the value, and they are only ground */
-.tp-far { left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 900px; height: 900px; margin: 0 0 -450px -450px; border-radius: 50%; background: repeating-radial-gradient(circle closest-side, transparent 0 58px, var(--faint) 58.5px 59.5px, transparent 60px); mask: radial-gradient(closest-side, #000, transparent 78%); opacity: .7; }
+.tp-h, .tp-v, .tp-foot, .tp-edge { position: absolute; }
 .tp-h { left: 0; right: 0; bottom: calc(var(--y) * 100%); height: 1px; background: var(--hi); opacity: .75; } .tp-v { top: 0; bottom: 0; left: calc(var(--x) * 100%); width: 1px; background: var(--hi); opacity: .75; }
 .tp-foot { left: 0; right: 0; bottom: 0; height: 12px; background: repeating-linear-gradient(90deg, var(--hi) 0 1.5px, transparent 0 calc((100% - 1.5px) / 10)), repeating-linear-gradient(90deg, var(--soft) 0 1px, transparent 0 calc((100% - 1px) / 50)) 0 100% / 100% 7px no-repeat; }
 .tp-edge { top: 0; bottom: 0; right: 0; width: 12px; background: repeating-linear-gradient(0deg, var(--hi) 0 1.5px, transparent 0 calc((100% - 1.5px) / 10)), repeating-linear-gradient(0deg, var(--soft) 0 1px, transparent 0 calc((100% - 1px) / 50)) 100% 0 / 7px 100% no-repeat; }

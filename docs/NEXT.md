@@ -1,15 +1,15 @@
 # Next
 
-**The sci-fi look from zero (2026-12-24, step LOOK-SCIFI-2):** `docs/plans/look-scifi-2/page.html`, three directions that move. Nothing is built in `ui/`, nothing of the first round is in it.
-- Pedro opens the page on a phone and picks 1 Rings, 2 Tube or 3 Rain. The session and seven of seven art directors take 2.
-- Before he sees 3: every viewer names one film, and the directors would not hand it in. To take it out, delete its section in `src/page.html` and `'rain'` in the loop of the script, then `python3 docs/plans/look-scifi-2/src/build.py`.
-- A fourth direction, a wall of pictures, was drawn and thrown away: viewers said "just an app". It is in commit `e8ddead`.
-- The build is a step of its own. All parts are drawn on one canvas for each tile, over native buttons and inputs (`src/core.js` holds the model, one file for each look the drawing). In the library the drawing goes into the parts and instruments, and the words back into the page as text.
-- Open in 2: the directors want one quieter frame with uneven wear, and fewer rings in the tempo.
-- Not seen: a real phone, Safari, a screen reader. The art directors and viewers were models, not people, and the last small repairs were not shown to them.
+**The look scifi is rings (2026-12-24, step LOOK-SCIFI-2):** `ui/concepts/scifi/`, picture `docs/plans/look-scifi-2/all.jpg`. How Pedro came to it: `page.html` (three directions, he took 1 and 2) and `colours.html` (three balances, he took B, blue with live red) in the same folder.
+- **Pedro looks at `all.jpg`** (all parts, night beside day) before the look goes in.
+- Direction 2, Tube, becomes a look of its own with the id `tube`. Another session builds it from this branch: `docs/plans/look-scifi-2/src/core.js` and `src/tube.js`.
+- To change a drawing: the CSS and the scripts by hand; a colour, a ring or a tick in `docs/plans/look-scifi-2/rings.py`. `rings.py A` or `C` gives the other two balances: only the tokens change. Then build the board and the pages of i2, i4, i5, i6, i7 and lib-r, and run `ui/front-check.mjs`.
+- **For the danger button of FIX-F:** red says "on" in this look, so red alone cannot say "danger". The proposal: the warning colour with its sign, and an edge that is cut in teeth, not two arcs.
+- The scale of the choice and the arcs of the tabs are drawn for three items, as in `minimal`. A fourth one breaks the row.
+- Not seen: a real phone, Safari, a screen reader, a real finger.
 
 **Radar, bloom and strip (2026-12-24, step LIB-R):** `ui/lib/instruments/{radar,bloom,strip}.js`, page `docs/plans/lib-r/parts.html`.
-- Pedro plays the page on a phone: is a hit quiet enough with all marks on, and which look is the weakest. The last director said eightbit, minimal and esc; they were drawn again after that, and no director saw it. scifi and fantasy have the same motif in all three parts: they wait for their new drawing.
+- Pedro plays the page on a phone: is a hit quiet enough with all marks on, and which look is the weakest. The last director said eightbit, minimal and esc; they were drawn again after that, and no director saw it. fantasy has the same motif in all three parts: it waits for its new drawing.
 - rstr: `data-seed` on a part deals another poster. An app gives its own seed.
 - rdr: `python3 ui/take.py tabs touch-pad radar bloom strip --into <rdr>/lib` from `main`, `git rm -r parts tests/parts.test.mjs`, `git apply docs/plans/lib-r/rdr.patch`. Its `npm test` was green on a copy, its pictures the same; its record of the style addresses needs the new names.
 - The portfolio takes the board again: all files of the board together, `board_turns.js` is new.
@@ -23,7 +23,7 @@
 - The first version: the top of `ui/files.py`. The page says "There is no version yet" until then: take the note out. The changelog of the library alone, the name and the source of each font are open (rest of DS-5).
 - The template has a second way to put a look in a page (`take_look` in `template/tasks.py`). `take.py --look` could take its place.
 - A look is drawn for the number of items in its demo: a fourth tab breaks the row in `minimal` (three fixed columns, a mark for three). The page says so. For DS-4: a rule of the front check, or a line in the recipe.
-- Found, not repaired: the thin ring of the dial of scifi is broken at 380 px; no test presses Space on the pager, Tab and Enter on the queued switch, PageDown and Space on the touch pad.
+- Found, not repaired: no test presses Space on the pager, Tab and Enter on the queued switch, PageDown and Space on the touch pad.
 - Not seen: Firefox, Safari, a real phone, Windows, the real address on GitHub.
 
 **The documentation site (2026-12-24, step DS-3):** `ui/docs/`, how it works in `ui/docs/README.md`, pictures `docs/plans/ds-3/site.html`. Built, tested, not published.
@@ -180,8 +180,8 @@ Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/li
 - Not seen: a real phone, a screen reader.
 
 ## Open from S16a (scifi drawn again, minimal with an edge)
-- Pedro looks at `docs/plans/s16/scifi-minimal.html` (only these two looks, on a phone) and says if scifi is the console of light that he meant, and if minimal has its edge.
-- Change a drawing of scifi in `docs/plans/s16/scifi.py`, not in the markup. The moves of minimal are one family: the first comment of its `components.css`.
+- The scifi of this step is gone: rings took its place (step LOOK-SCIFI-2). Its pictures are still in `docs/plans/s16/`.
+- Pedro looks at minimal in `docs/plans/s16/scifi-minimal.html`, on a phone, and says if it has its edge. The moves of minimal are one family: the first comment of its `components.css`.
 - Three fresh design directors saw only pictures. All three called scifi a film console or HUD; two of them named a game too, beside the films. No director said fire, neon or oil. Their last mark: minimal 8, scifi 7.
 - A registered property (`@property`) works for the whole page: `--hit` of minimal broke three looks that use this name for a size. The build finds a name that two looks register, not a name that another look only uses.
 - `ui/front-check.mjs` measures the contrast of words that lie. For the standing word of minimal the face has `ascent-override`, so that a line is as high as its letters.

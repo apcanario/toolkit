@@ -25,7 +25,7 @@ export const look = {
       if (!centre) {
         g.strokeStyle = c.soft; g.lineWidth = 1; g.beginPath(); g.moveTo(Math.cos(a) * (hub + 5), Math.sin(a) * (hub + 5)); g.lineTo(Math.cos(a) * (far - r - 5), Math.sin(a) * (far - r - 5)); g.stroke();
         g.strokeStyle = c.hi; g.lineWidth = 2; g.beginPath(); g.moveTo(Math.cos(a) * M * 0.962, Math.sin(a) * M * 0.962); g.lineTo(Math.cos(a) * M * 0.996, Math.sin(a) * M * 0.996); g.stroke();
-        bars(M * 0.92, a - half, a + half, e ? c.live : c.val, M * 0.034, e ? 1 : 0.55);
+        bars(M * 0.92, a - half, a + half, e ? c.live : c.val, M * (0.052 - 0.03 * i / fields.length), e ? 1 : 0.8); // a low note has a heavy piece
       }
       g.beginPath(); g.arc(x, y, r, 0, TAU); g.fillStyle = e && !app ? c.ember : c.veil; g.fill();
       if (e || f.down) { // closed: one heavy ring

@@ -19,7 +19,7 @@ export const FAULTS = [
   { name: 'a carving lies over the fields and takes the touch', file: 'ui/concepts/fantasy/instruments/handpan.css', from: ".wreath { background-size", to: ".lamp-of > .wreath.wreath { pointer-events: auto; } .wreath { background-size", test: PAN },
   { name: 'the ring of esc grows when the person asks for less motion', file: 'ui/fronts/esc/instruments/handpan.js', from: "still ? [{ opacity: 0.7 }, { opacity: 0 }] : ", to: "", test: PAN },
   { name: 'a place of wado has no mark of the focus', file: 'ui/fronts/wado/instruments/handpan.css', from: ".place:focus-visible { outline: 2.5px solid var(--accent-ink); outline-offset: 4px; }", to: ".place:focus-visible { outline: 0; }", test: PAN },
-  { name: 'a look has a word of its own, and a screen reader says it', file: 'ui/concepts/scifi/instruments/handpan.html', from: "<span class=\"id-of\">", to: "<span class=\"id-of\">key ", test: PAN },
+  { name: 'a look has a word of its own, and a screen reader says it', file: 'ui/concepts/scifi/instruments/handpan.html', from: "<span class=\"hn-id\">", to: "<span class=\"hn-id\">key ", test: PAN },
   { name: 'a note of the app is not seen in academy', file: 'ui/fronts/academy/instruments/handpan.js', from: "    const hand = note.by !== 'app'", to: "    if (note.by === 'app') return;\n    const hand = note.by !== 'app'", test: PAN },
   { name: 'the light of a hit in fantasy never goes out', file: 'ui/concepts/fantasy/instruments/handpan.js', from: "{ duration: RING * 0.7, easing: 'ease-out' }", to: "{ duration: RING * 0.7, iterations: Infinity }", test: PAN },
   { name: 'the sound is on at the start', file: 'ui/gallery/board_sound.js', from: 'loud = false', to: 'loud = true', test: BOARD },

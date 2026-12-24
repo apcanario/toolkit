@@ -16,9 +16,9 @@ export const look = {
       const loose = !still && !b.held && b.free ? Math.max(0, 1 - (now - b.free) / REST) : 0, big = still ? 0 : b.held ? WIDEST : WIDEST * loose, from = b.held ? b.x : 0, long = W - from;
       if (loose) swings = true;
       g.strokeStyle = b.held ? live : wide ? rest : soft;
-      g.lineWidth = b.held ? 2.5 : wide ? 1.5 : 1;
-      const first = wide ? 1 : 42; // the name of a note between stands before its beam
-      g.beginPath(); g.moveTo(b.held ? Math.min(from, first) : first, y); g.lineTo(Math.max(from, b.held ? 0 : first), y);
+      g.lineWidth = b.held ? 2.5 : wide ? 2 : 1;
+      const name = el.firstElementChild?.getBoundingClientRect(), first = name ? name.right - r.left + 10 : 1; // the name of a note between stands before its beam
+      g.beginPath(); g.moveTo(first, y); g.lineTo(Math.max(from, first), y);
       const swing = big * Math.min(1, long / 60) * Math.sin(now / 1000 * TURN * (5 + 9 * (1 - long / W)));
       for (let n = 1; n <= 24; n++) if (from + long * n / 24 > first) g.lineTo(from + long * n / 24, y + swing * Math.sin(Math.PI * n / 24));
       if (b.held) { g.strokeStyle = glow; g.lineWidth = 10; g.stroke(); g.strokeStyle = live; g.lineWidth = 2.5; }

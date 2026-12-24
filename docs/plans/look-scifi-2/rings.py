@@ -112,7 +112,7 @@ def lamp():
 
 def markup():
     play = svg("ring disc", path(ticks(84, 92, 22.5)), bars(74, 13, 16, .2), bars(74, 13, 16, .2, cls="heavy on"), circle(56, "lens"), path("M-15 -24L27 0L-15 24Z", "tri"))
-    big = svg("ring back", circle(99, "faint"), path(ticks(88, 94, 6), "faint"), path(arc(74, 150, 330), "faint"))
+    big = svg("ring back", path(arc(98, 30, 150) + arc(98, 210, 330), "faint"), path(ticks(86, 93, 5, 30, 150) + ticks(86, 93, 5, 210, 330)), path(arc(78, 50, 130) + arc(78, 230, 310)))
     out = {
         "button": f'''<div class="air keys">
   <i class="cut">{big}</i>
@@ -171,10 +171,10 @@ def markup():
     fifths = "".join(f'<g class="s{i + 1}">{path(arc(94, i * 72 + 2, i * 72 + 70) + arc(74, i * 72 + 3, i * 72 + 69))}{glow(arc(84, i * 72 + 4, i * 72 + 68))}{bars(84, 13, 80, .35, i * 72 + 4, i * 72 + 68)}</g>' for i in range(5))
     arrow = svg("arrow", circle(92, "far"), path(arc(70, 20, 160) + arc(70, 200, 340), "apart"), path("M12 -26L-15 0L12 26", "mark"))
     out["pager"] = f'''<div class="air sky">
-  <div data-el="pager" class="pages">{svg("ring orbit", circle(58, "lens"), fifths, '<g class="hand"><path class="tri" d="M0 -72L5.500 -62H-5.500Z"/></g>')}<button data-el="step" class="step">{arrow}</button><output data-el="output" class="place"></output><button data-el="step" class="step next">{arrow}</button></div>
+  <div data-el="pager" class="pages">{svg("ring orbit", circle(56, "lens"), circle(56, "faint"), fifths, '<g class="hand"><path class="tri" d="M0 -72L5.500 -62H-5.500Z"/></g>')}<button data-el="step" class="step">{arrow}</button><output data-el="output" class="place"></output><button data-el="step" class="step next">{arrow}</button></div>
 </div>'''
     out["field"] = f'''<div class="air asks">
-  <div data-el="field" class="ask"><label data-el="label" class="what"></label>{svg("ring days", circle(99, "faint"), path(ticks(86, 93, 10, skip=3)), path(ticks(82, 93, 30), "mark"), circle(76), path(arc(68, 200, 340), "faint"))}<i class="lock"></i><input data-el="input" class="entry"><p data-el="hint" class="hint"></p><p data-el="error" class="wrong"></p></div>
+  <div data-el="field" class="ask"><label data-el="label" class="what"></label>{svg("ring days", circle(99, "faint"), path(ticks(86, 93, 10, skip=3)), path(ticks(83, 93, 30), "mark"))}<i class="lock"></i><input data-el="input" class="entry"><p data-el="hint" class="hint"></p><p data-el="error" class="wrong"></p></div>
 </div>'''
     out["card"] = f'''<div class="air scene">
   <article data-el="card" class="story">{svg("ring min", circle(99, "faint"), path(ticks(90, 96, 9)), glow(arc(78, 0, 243)), bars(78, 15, 40, .3, 0, 243), path(arc(85, 243, 360) + arc(71, 243, 360)), circle(60), path(ticks(50, 55, 6)), path(arc(40, 0, 200), "mark"), circle(26, "faint"), path(f"M{at(26, 243)}L{at(88, 243)}", "mark"))}<h3 data-el="title" class="title"></h3><p data-el="text"></p><i class="lead"></i><p data-el="meta" class="time-of"></p></article>
@@ -202,6 +202,13 @@ def instruments():
     # two rings round the finger: the outer one is as long as x, the inner one as y
     aim = lambda k: svg(f"tp-ring {k}", circle(94, "void"), circle(94, "faint"), path(arc(84, -135, 135) + arc(56, -135, 135)), '<g class="tp-x">' + path(arc(84, -135, 135), "heavy", ' pathLength="100" stroke-width="13"') + '</g><g class="tp-y">' + path(arc(56, -135, 135), "heavy", ' pathLength="100" stroke-width="9"') + "</g>", path(ticks(18, 34, 90), "mark"), circle(6, "dot"))
     grip = svg("v-grip", circle(94, "void"), path(cross, "rim"), circle(20, "dot"))
+    # the scale of a number is a piece of a large ring too, on its side: 76 high, as the box of the library
+    S = 90
+    bx = lambda y, r: 40 - ((S + r) ** 2 - (y - 38) ** 2) ** .5 + S
+    lie = lambda r, a=0, b=76: f"M{n(bx(b, r))} {b}A{S + r} {S + r} 0 0 1 {n(bx(a, r))} {a}"
+    tick = lambda y, r0, r1: "M" + "L".join(f"{n(40 + S - (S + r) * cos((38 - y) / S))} {n(38 - (S + r) * sin((38 - y) / S))}" for r in (r0, r1))
+    bow = svg("v-bow", path(lie(5) + lie(-5) + lie(11)), path("".join(tick(76 / 30 * i, -8, -12) for i in range(31) if i % 5)), path("".join(tick(76 / 6 * i, -8, -16) for i in range(7)), "mark"), box="0 0 76 76")
+    full = svg("v-bow", path(lie(0), "heavy", ' stroke-width="7" pathLength="200" stroke-dasharray="6.5 3.5"'), box="0 0 76 76")
     out = {
         "dial": f'''<div data-el="dial" class="air v">
   <span data-el="label" class="v-name"></span><output data-el="value" class="v-val"></output>
@@ -212,12 +219,12 @@ def instruments():
   <div data-el="surface" class="v-fader"><i class="v-track"></i><i class="v-run"></i><i class="v-thumb" data-thumb>{grip}</i><input data-el="input"></div>
   <div data-part="meter" data-el="meter" class="v-meter"><i data-el="level" class="v-level"></i><i data-el="peak" class="v-peak"></i></div>
 </div>''',
-        "number-drag": '''<div data-el="dial" class="air v">
+        "number-drag": f'''<div data-el="dial" class="air v">
   <span data-el="label" class="v-name"></span><span data-el="unit" class="v-name v-unit"></span>
-  <div data-el="surface" class="v-number"><i class="lock"></i><i class="v-scale" data-scale><i class="v-ruler"></i><i class="v-run"></i><i class="v-mark" data-mark></i></i><input data-el="input" class="v-digits"></div>
+  <div data-el="surface" class="v-number"><i class="lock"></i>{bow}<i class="v-fill">{full}</i><i class="v-scale" data-scale><i class="v-mark" data-mark></i></i><input data-el="input" class="v-digits"></div>
 </div>''',
         "touch-pad": f'''<div data-el="touch-pad" class="air">
-  <div data-el="surface" class="tp"><canvas class="ink" aria-hidden="true"></canvas><i class="tp-far"></i><i class="tp-h"></i><i class="tp-v"></i>{aim("tp-rest")}<i data-el="finger" class="tp-aim">{aim("tp-held")}</i><i class="tp-foot"></i><i class="tp-edge"></i><span data-el="y-label" class="what tp-name"></span><span data-el="x-label" class="what tp-name"></span><span class="numbers tp-figure"><output data-el="x-value"></output><output data-el="y-value"></output></span><input data-el="x"><input data-el="y"></div>
+  <div data-el="surface" class="tp"><canvas class="ink" aria-hidden="true"></canvas><i class="tp-h"></i><i class="tp-v"></i>{aim("tp-rest")}<i data-el="finger" class="tp-aim">{aim("tp-held")}</i><i class="tp-foot"></i><i class="tp-edge"></i><span data-el="y-label" class="what tp-name"></span><span data-el="x-label" class="what tp-name"></span><span class="numbers tp-figure"><output data-el="x-value"></output><output data-el="y-value"></output></span><input data-el="x"><input data-el="y"></div>
 </div>''',
         "harmony-pad": '''<div data-el="touch-pad" class="air">
   <p data-el="chord" class="hp-chord"><span data-el="now" class="hp-now"></span><span data-el="next" class="hp-next"></span></p>
@@ -226,7 +233,7 @@ def instruments():
         "handpan": '''<div data-el="handpan" class="air hn"><canvas data-pan aria-hidden="true"></canvas><p data-el="tuning" class="what hn-call"></p>''' + "".join(f'<button data-el="field"{c} class="hn-field"><span class="hn-id"><span data-el="note"></span><span data-el="octave" class="hn-oct"></span></span></button>' for c in (" data-centre", "")) + "</div>",
         "queued-switch": '''<div data-el="queued-switch" class="air qs">
   <div data-el="channel" class="qs-item">
-    <button data-el="switch" class="hold qs-key"><i data-lamp class="qs-lamp"><i class="qs-half"></i><i class="qs-half qs-next"></i><i class="qs-core"></i></i></button>
+    <button data-el="switch" class="hold qs-key"><i class="echo"></i><i data-lamp class="qs-lamp"><i class="qs-half"></i><i class="qs-half qs-next"></i><i class="qs-core"></i></i></button>
     <p data-el="words" class="qs-words"><span data-el="label" class="qs-name"></span><span data-el="state" class="qs-state"></span></p>
   </div>
 </div>''',

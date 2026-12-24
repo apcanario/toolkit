@@ -28,16 +28,15 @@ export const look = {
     if (!g) return;
     const { w, h, radius: R, rings, marks } = view, x0 = view.left + view.centre, y0 = view.top + view.centre, A = t => t * TAU - TAU / 4, at = (t, r) => [x0 + Math.cos(A(t)) * r, y0 + Math.sin(A(t)) * r], round = (p, r, from = 0, to = 1) => { p.beginPath(); p.arc(x0, y0, r, A(from), A(to)); p.stroke(); };
     stands(g, `${w} ${h} ${rings.length} ${c.rest} ${c.air}`, p => {
-      p.strokeStyle = c.soft; for (const { radius: r } of rings) { round(p, r - 4); round(p, r + 4); }
+      p.strokeStyle = c.soft; for (const { radius: r } of rings) { round(p, r); }
       const tick = (each, from, to, ink, wide) => { p.strokeStyle = ink; p.lineWidth = wide; p.beginPath(); for (let k = 0; k < 96; k++) if (each(k)) { p.moveTo(...at(k / 96, R * from)); p.lineTo(...at(k / 96, R * to)); } p.stroke(); };
       tick(k => k % 6, 1.045, 1.065, c.soft, 1); tick(k => k % 6 === 0, 1.04, 1.075, c.hi, 1.6);
-      p.strokeStyle = c.faint; p.lineWidth = 1; p.beginPath(); for (let k = 0; k < 4; k++) { p.moveTo(...at(k / 4, R * 0.09)); p.lineTo(...at(k / 4, R)); } p.stroke();
     });
     if (!still) { // the hand of the clock, and the light that it leaves
       const t = now / 6000 % 1, a = A(t), cone = g.createConicGradient(a - 1.1, x0, y0); for (const [stop, ink] of [[0, clear(g, c.live)], [0.175, c.ember], [0.1755, clear(g, c.live)], [1, clear(g, c.live)]]) cone.addColorStop(stop, ink);
       g.fillStyle = cone; g.beginPath(); g.arc(x0, y0, R, 0, TAU); g.fill(); g.strokeStyle = c.live; g.lineWidth = 2; g.beginPath(); g.moveTo(...at(t, R * 0.07)); g.lineTo(...at(t, R * 1.03)); g.stroke();
     }
-    g.setLineDash([4, 3]); g.strokeStyle = c.live; g.lineWidth = 2; for (const { at: t, on } of marks) if (on) { g.beginPath(); g.moveTo(...at(t, R * 0.09)); g.lineTo(...at(t, R * 1.1)); g.stroke(); } g.setLineDash([]);
+    g.setLineDash([3, 4]); g.strokeStyle = c.hi; g.lineWidth = 1.6; for (const { at: t, on } of marks) if (on) { g.beginPath(); g.moveTo(...at(t, R * 0.09)); g.lineTo(...at(t, R * 1.1)); g.stroke(); } g.setLineDash([]);
     g.strokeStyle = c.rest; g.lineWidth = 1.5; g.beginPath(); g.arc(x0, y0, R * 0.06, 0, TAU); g.stroke();
     for (const { radius: r, dots } of rings) for (const { at: t, level } of dots) {
       const long = Math.min(0.36, 86 / (TAU * r)), [x, y] = at(t, r), light = g.createConicGradient(A(t - long), x0, y0);
