@@ -1,0 +1,9 @@
+/* rdr, the bloom: as it is in the app. A voice is a line of its colour, bright where it was played and dim where it is to come; a square that glows is where it is now, on the line of the playhead.
+   From github.com/apcanario/rdr at e4bb2af: screen.js:45-70 (drawBloom), :30-41 (the chord as weather, the lattice), tokens.css. The clouds stand still here: the chord is data of the app. */
+.instrument { background: var(--bg); font: 400 12px/1.4 var(--mono); color: var(--tx); }
+.plate-of { --net: rgba(236, 236, 241, .035); --to-come: .28; --rule-of: rgba(236, 236, 241, .09); --foot-of: rgba(141, 141, 153, .45); --head-of: rgba(236, 236, 241, .25); --near: .32; --pick: .04;
+  background: radial-gradient(70% 60% at 78% 26%, color-mix(in srgb, var(--orange) var(--cloud), transparent), transparent), radial-gradient(60% 50% at 20% 80%, color-mix(in srgb, var(--purple) var(--cloud), transparent), transparent), var(--bg); box-shadow: inset 0 0 0 1px var(--rule); }
+:host([data-mode="light"]) .plate-of { --net: var(--lattice); --to-come: var(--future); --rule-of: var(--range); --foot-of: var(--sweep); --head-of: var(--sweep); --near: .16; --pick: .09; }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plate-of:focus-within { outline: 1px solid var(--tx); outline-offset: -4px; }
+.instrument[aria-disabled="true"] { opacity: var(--dim); }

@@ -1,0 +1,4 @@
+/* rlx, the strip: a shelf on the sand with a flat peg in its colour for each voice. The steps of the chord are pins, and the bass is a brick that stands up.
+   From the parts of this look: ../components.css, "Choice" (.table), "A body" (the brick). One dot is 3 px. */
+.tile.strip-of { box-sizing: border-box; display: grid; align-content: center; height: 100%; padding: 0 15px; }
+.st > .ink { position: absolute; left: 0; top: 0; image-rendering: pixelated; }

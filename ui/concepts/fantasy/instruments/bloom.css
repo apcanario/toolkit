@@ -1,0 +1,6 @@
+/* fantasy, the bloom: grooves in the stone, and the flame comes up behind them as far as the rail of brass. What is to come is a groove with no light. The slab that is picked stands out of the block, and the groove that is picked burns white.
+   From the parts of this look: ../components.css, "Slider" (the flame behind the serpent, the rail and the knob), "The flame", "A slab" (.slab, chosen). */
+.block { --lip: var(--shine); --slab: color-mix(in srgb, var(--stone-lit) 78%, var(--ember)); } :host([data-mode="dark"]) .block { --lip: rgba(196, 210, 255, .5); --slab: color-mix(in srgb, var(--stone-lit) 87%, var(--ember)); }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.block:focus-within { outline: 3px solid var(--hand); outline-offset: -6px; }
+.block[aria-disabled="true"] { opacity: .5; }

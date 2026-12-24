@@ -99,6 +99,15 @@ jobs:
           python3 guard/fetch_browser.py chromium # a slow download of the packages is tried again
           npx playwright install --with-deps chromium
 
+      # a note and never red, until there is a version 0: then a change that is not in the changelog fails
+      - name: What an app must change (the contracts beside those of main)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch -q --depth=1 origin "$BASE"
+          node ui/breaking.mjs --since "$BASE" --github
+
       - name: Component kit (names and literals, gallery current, behaviour, rule pack on the gallery)
         run: |
           set -euo pipefail
@@ -112,16 +121,25 @@ jobs:
           node ui/front-check.mjs ui/fronts/* ui/concepts/* --known ui/front-known.json
           cd ui && npx playwright test front-check --workers 4
 
-  # the library and the switchboard, one job for each browser: with 13 looks both in one job take too long
+  # the library and the switchboard, one browser and one part of its tests in each job: WebKit alone took longer than
+  # the limit of 20 minutes on 24 December 2026, with 480 tests. More parts in the library: more shards here.
   board:
+    name: board (${{ matrix.browser }} ${{ matrix.shard }})
     strategy:
       fail-fast: false
       matrix:
-        browser: [chromium, webkit]
+        include:
+          - { browser: chromium, shard: 1/2 }
+          - { browser: chromium, shard: 2/2 }
+          - { browser: webkit, shard: 1/4 }
+          - { browser: webkit, shard: 2/4 }
+          - { browser: webkit, shard: 3/4 }
+          - { browser: webkit, shard: 4/4 }
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
       BROWSER: ${{ matrix.browser }}
+      SHARD: ${{ matrix.shard }}
       UI_WEBKIT: "1"
     steps:
       - uses: actions/checkout@v4
@@ -145,8 +163,9 @@ jobs:
           set -euo pipefail
           python3 ui/gallery/board_build.py --one-file --files
           cd ui
-          npx playwright test swap board lib --project "$BROWSER" --grep-invert "CPU 6x" --max-failures 6
-          # the time of a swap is measured with no other test beside it
+          npx playwright test swap board lib --project "$BROWSER" --grep-invert "CPU 6x" --max-failures 6 --shard "$SHARD"
+          # the time of a swap is measured with no other test beside it, one time for each browser
+          case "$SHARD" in 1/*) ;; *) exit 0 ;; esac
           npx playwright test swap.spec --project "$BROWSER" --grep "CPU 6x" --workers 1
 
   design:

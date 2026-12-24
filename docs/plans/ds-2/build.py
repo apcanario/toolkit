@@ -23,10 +23,11 @@ pan, board, still, UI, LIB, text, lines = one.pan, one.board, one.board.board_st
 
 LOOKS = ["fronts/esc", "fronts/ram"]
 ORDER = {"parts": ["button", "switch", "choice", "slider", "field", "tabs", "pager", "disclosure", "sheet", "toast", "card", "row"],
-         "instruments": ["dial", "touch-pad", "handpan", "step-grid", "queued-switch", "meter", "sphere", "thread", "sphere-swap", "picked-card", "filter-rail"]}
+         "instruments": ["dial", "touch-pad", "handpan", "step-grid", "queued-switch", "meter", "sphere", "thread", "radar", "bloom", "strip", "sphere-swap", "picked-card", "filter-rail"]}
 # what a look calls the drawing of a first example, when that is not the name of the part
 DRAWN = {"touch-pad": "harmony-pad", "meter": "fader"}
 SHEET = {"fader": "dial"}
+DATA = r'(?s)<script type="application/json" data-el="data">.*?</script>'
 key = lambda name: name.replace("-", "_")
 
 
@@ -92,10 +93,10 @@ def unboxed(markup: str) -> str:
 
 
 def with_data(markup: str, line: str) -> tuple[str, str]:
-    """dress(), and the data of a part that draws data: it stands in the example, and no look has a place for it, so it goes in as it is."""
-    data = re.search(r'<script type="application/json" data-el="data">.*?</script>\n?', markup, flags=re.S)
-    tile, rest = dress(markup.replace(data[0], "") if data else markup, line)
-    return f"{tile[:tile.rindex('</div>')]}{data[0].strip()}</div>" if data else tile, rest
+    """dress(), and the data of a part that draws data: it stands in the part itself, and no look has a place for it, so it goes back in as it is."""
+    markup, data = re.sub(DATA, "", markup), "".join(re.findall(DATA, markup))
+    tile, rest = dress(markup, line)
+    return (re.sub(r'(<\w+[^>]*data-part="[^>]*>)', lambda m: m[1] + data, tile, count=1) if data else tile), rest
 
 
 def example(folder: str, guide: dict) -> tuple[str, str, list]:
@@ -103,7 +104,7 @@ def example(folder: str, guide: dict) -> tuple[str, str, list]:
     code = (LIB / folder / guide["examples"][0]["markup"]).read_text("utf-8")
     sheets = re.findall(r'<link rel="stylesheet" href="\./lib/([^"]+)">', code)
     script = re.search(r'<script type="module">\n(.*)</script>', code, flags=re.S)
-    markup = re.sub(r"<link [^>]*>\n|<style>.*?</style>|<script type=\"module\">.*</script>", "", code, flags=re.S)
+    markup = re.sub(r"<link [^>]*>\n|<style>.*?</style>|<script type=\"module\">.*?</script>", "", code, flags=re.S)
     markup = unboxed(markup)  # the page gives the height
     own = script[1] if script else ""
     own = re.sub(r"^import (\{[^}]*\}) from '\./lib/(?:instruments/)?([\w-]+)\.js';\n", lambda m: "" if m[2] == "core" else f"const {m[1]} = ${key(m[2])};\n", own, flags=re.M)

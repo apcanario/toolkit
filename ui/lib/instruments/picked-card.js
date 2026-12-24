@@ -23,7 +23,7 @@ function dealt(part, name, list) {
     if (one.role) set(el, 'data-role', one.role); else el.removeAttribute('data-role');
   });
 }
-/** The way back of the phone closes the card, where the browser says it (Chromium). Elsewhere the app calls close(). */
+/** The way back of the phone closes the card, where the browser says it (CloseWatcher). Elsewhere the app calls close(). */
 function watch(part, s) {
   if (s.watch || !s.own || !part.isConnected || !globalThis.CloseWatcher) return;
   try { s.watch = new CloseWatcher(); } catch { return; }

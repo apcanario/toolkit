@@ -1,0 +1,6 @@
+/* grv, the bloom: the window of the arranger. Each voice has the flat colour of its instrument, full where it was played and an empty groove where it is to come, and a cap on the line of now. The section that is picked is a lighter field between two orange bars.
+   From github.com/apcanario/groovebox at 807c215. The lane with its playhead: src/ui/lanes.tsx:50. The window: src/style.css:906-962, src/tokens.css. The section that is on: src/ui/App.tsx:86. */
+.glass-of { position: absolute; inset: 8px; border-radius: var(--r); background: var(--win); }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; clip-path: inset(8px round 8px); }
+.tile:focus-within { outline: 2.5px solid var(--ink); outline-offset: -5px; }
+.tile[aria-disabled="true"] { opacity: .45; }
