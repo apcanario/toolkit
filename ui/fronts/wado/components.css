@@ -42,8 +42,8 @@ button { font: inherit; color: inherit; padding: 0; border: 0; background: none;
 .pill { min-height: var(--hit); padding: 0 4px; font-size: 13px; white-space: nowrap; color: var(--text-secondary); background: color-mix(in srgb, var(--surface-bg) 60%, transparent); border: 1px solid var(--border-active); border-radius: 14px; transition: scale var(--spring-time) var(--spring); }
 .pill[aria-pressed="true"] { color: var(--text-primary); border: 2px solid var(--accent-ink); background: color-mix(in srgb, var(--accent) 24%, transparent); }
 .rise { position: relative; flex: none; align-self: center; margin-block: auto; width: 48px; height: 48px; display: grid; place-items: center; }
-/* the horizon is a drawing, not a place to tap: the line that fades at both ends. It is red while it plays */
-.rise::before { content: ""; position: absolute; left: 50%; top: 50%; width: 100cqw; height: 1px; translate: -50% -50%; background: var(--fade); pointer-events: none; }
+/* the horizon is a drawing, not a place to tap: the line that fades at both ends. It keeps clear of the ring, so nobody takes the two for a slider. It is red while it plays */
+.rise::before { content: ""; position: absolute; left: 50%; top: 50%; width: 100cqw; height: 1px; translate: -50% -50%; background: var(--fade); -webkit-mask: var(--hole); mask: var(--hole); --hole: linear-gradient(90deg, #000 calc(50% - 28px), transparent 0 calc(50% + 28px), #000 0); pointer-events: none; }
 .rise[aria-pressed="true"]::before { height: 2px; background: linear-gradient(90deg, transparent, var(--accent-ink) 20% 80%, transparent); }
 .disc { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--accent-ink); color: var(--accent-ink); background: var(--surface-bg); transition: scale var(--spring-time) var(--spring); }
 .tri, .bars { grid-area: 1 / 1; width: 15px; height: 16px; background: currentColor; }
@@ -88,9 +88,10 @@ button { font: inherit; color: inherit; padding: 0; border: 0; background: none;
 .level[aria-checked="true"]::after { scale: 1 1; }
 
 /* ---- Switch, drawn for the gallery: the sun and the moon of the theme button. A ring that is empty; it goes over and is the sun ---- */
-.lines { gap: 0; padding-block: 0; justify-content: space-evenly; }
+/* three rows of one height, with the lines at the thirds of the tile */
+.lines { gap: 0; padding-block: 0; justify-content: space-around; }
 .line { position: relative; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding: 0 2px; font-size: clamp(16px, 9.5cqw, 21px); font-weight: 700; text-align: start; overflow-wrap: anywhere; }
-.line + .line::after { content: ""; position: absolute; inset: calc((100cqh - 144px) / -8) 0 auto; height: 1px; background: var(--fade); pointer-events: none; }
+.line + .line::after { content: ""; position: absolute; inset: calc((100cqh - 144px) / -6) 0 auto; height: 1px; background: var(--fade); pointer-events: none; }
 .sky { flex: none; position: relative; width: 48px; height: 28px; border: 1px solid var(--text-dim); border-radius: 8px; background: var(--bg); overflow: hidden; transition: background-color .3s ease; }
 .moon { position: absolute; left: 5px; top: 5px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--text-secondary); transition: translate var(--spring-time) var(--spring), scale var(--spring-time) var(--spring); }
 .line[aria-checked="true"] .sky { border-color: var(--accent-ink); background-color: color-mix(in srgb, var(--accent) 22%, var(--bg)); }
@@ -185,10 +186,10 @@ button { font: inherit; color: inherit; padding: 0; border: 0; background: none;
 
 /* ---- Field: the search of the drawer, under the belt of a grade: the belt is as wide as cloth, and the box as high as a finger ---- */
 .belt { padding-top: 19px; } .belt::before { content: ""; position: absolute; inset: 0 0 auto; height: 8px; background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(0, 0, 0, .18) 2px 3px), var(--c); }
-.belt:has(> .grade) { padding-top: 12px; } .belt:has(> .grade)::before { position: static; flex: none; margin: -12px -12px 0; height: 24cqh; background: repeating-linear-gradient(0deg, transparent 0 8px, rgba(0, 0, 0, .18) 8px 9px), var(--c); }
-.grade { flex: 1; display: grid; grid-template-rows: 1fr 48px auto; gap: 7px; }
-.grade > .eyebrow { align-self: end; font-size: 26px; line-height: 1.1; overflow-wrap: anywhere; color: var(--gold-ink); }
-.number { height: 48px; min-height: 0; padding: 0 14px; font-size: 28px; font-weight: 800; letter-spacing: -.03em; }
+.belt:has(> .grade) { padding-top: 12px; } .belt:has(> .grade)::before { position: static; flex: none; margin: -12px -12px 0; height: 24px; background: repeating-linear-gradient(0deg, transparent 0 7px, rgba(0, 0, 0, .18) 7px 8px), var(--c); }
+.grade { margin-block: auto; display: grid; gap: 7px; }
+.grade > .eyebrow { font-size: 14px; color: var(--gold-ink); }
+.number { height: 48px; min-height: 0; padding: 0 14px; font-size: 34px; font-weight: 800; letter-spacing: -.03em; }
 .small:has(+ .wrong:not([hidden])) { display: none; }
 .wrong { color: var(--accent-ink); font-weight: 700; }
 /* not valid is the full red; chosen is only a tint of it */
@@ -239,7 +240,6 @@ button { font: inherit; color: inherit; padding: 0; border: 0; background: none;
   .expand-head { font-size: 26px; }
   .journey .eyebrow { font-size: 14px; } .belts { height: 30px; }
   .exam { padding: 10px 14px; } .exam .title { font-size: min(12cqw, 56px); } .exam .body, .exam .title { width: 60%; } .rank { font-size: 16px; } .embusen { position: absolute; right: 24px; top: 28px; width: 44%; height: calc(100% - 50px); }
-  .grade { grid-template: 1fr 48px 1fr / 1fr 1.4fr; column-gap: 16px; } .number { grid-area: 2 / 2; } .grade > .small { grid-area: 3 / 2; font-size: 16px; } .grade > .eyebrow { grid-area: 2 / 1; align-self: center; font-size: min(18cqh, 44px); }
   .expand > .body { font-size: min(14.5cqh, 34px); line-height: 1.12; max-width: 15em; letter-spacing: -.01em; padding: 10px 16px; text-wrap: balance; }
   .technique { padding: 0 20px; gap: 18px; font-size: 24px; } .time { font-size: 17px; }
 }

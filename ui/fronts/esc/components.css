@@ -90,13 +90,17 @@ svg { display: block; pointer-events: none; }
 .go[aria-pressed="true"]:not(:active) > .ring { animation: breathe 4s ease-in-out infinite alternate; }
 @keyframes breathe { from { opacity: .9; outline-offset: 0; } to { opacity: .35; outline-offset: 7px; } }
 
-/* ---- Choice. One of many: three small glasses, with water at one, two and three thirds and the word in it; the chosen one sinks and gets a ring.
+/* ---- Choice. One of many: three small glasses, with water at a quarter, a half and four fifths; the chosen one sinks and gets a ring. The words
+   stand on one line, between the surface of Low and that of Mid, so no surface cuts a word: Low is over the water, the others are dark ink in it.
    Many: the chips of Sounds ---- */
-.page:has(> .cells) { justify-content: space-evenly; }
-.cell { display: flex; align-items: flex-end; justify-content: center; height: auto; min-height: 56px; padding: 6px 6px 7px; text-align: center; line-height: 1.1; }
-.sw { position: absolute; inset: 4px; z-index: -1; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); background: linear-gradient(0deg, color-mix(in srgb, var(--c3) 26%, var(--b2)), color-mix(in srgb, var(--c2) 42%, var(--b2)) var(--h), color-mix(in srgb, var(--fg) 70%, var(--c2)) var(--h), var(--b1) calc(var(--h) + 2px), color-mix(in srgb, var(--c1) 50%, var(--b1))); }
+.page:has(> .cells) { gap: 26%; }
+.cell { display: flex; align-items: flex-end; justify-content: center; height: auto; min-height: 56px; padding: 6px 6px 15px; text-align: center; line-height: 1.1; --ink: var(--on-lit); }
+:host([data-mode="light"]) .cell { --ink: var(--fg); }
+/* a longer word has two lines: a soft edge in the colour behind it keeps it clear where it goes through the surface */
+.cell.cell { color: var(--ink); --halo: var(--c2); text-shadow: 0 0 2px var(--halo), 0 0 2px var(--halo), 0 0 3px var(--halo), 0 0 3px var(--halo); } .cell.cell:has(> .low) { color: var(--fg); --halo: var(--b1); }
+.sw { position: absolute; inset: 4px; z-index: -1; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); background: linear-gradient(0deg, var(--c3), var(--c2) var(--h), color-mix(in srgb, var(--fg) 70%, var(--c2)) var(--h), var(--b1) calc(var(--h) + 2px), color-mix(in srgb, var(--c1) 50%, var(--b1))); }
 .cell::after { z-index: -2; } /* under the water: the ring stays clear */
-.low { --h: 40%; } .mid { --h: 64%; } .high { --h: 88%; }
+.low { --h: 22%; } .mid { --h: 58%; } .high { --h: 84%; }
 [aria-checked="true"] > .sw { outline: 2px solid var(--fg); outline-offset: 1px; }
 
 /* ---- Switch, drawn for the gallery: the slider's track, short, and its pearl. On, the track is full of light ---- */
@@ -217,16 +221,16 @@ svg { display: block; pointer-events: none; }
 .round .chev { translate: -2px 0; }
 .round .back { transform: rotate(135deg); translate: 2px 0; }
 
-/* ---- Field, drawn for the gallery: the name in the title face, as over a screen, and under it the sunk glass, as high as a finger ---- */
-.entry { align-self: stretch; flex: 1; display: flex; flex-direction: column; max-width: 360px; width: 100%; margin: 0 auto; }
-.entry .caption { margin-block: auto; padding-inline-start: 6px; font-size: clamp(36px, 31cqw, 64px); line-height: 1; overflow-wrap: anywhere; }
+/* ---- Field, drawn for the gallery: the sunk glass, as high as a finger, and in it the number as the title of a screen ---- */
+.entry { align-self: stretch; display: flex; flex-direction: column; max-width: 360px; width: 100%; margin: auto; }
+.entry .caption { margin-bottom: 6px; padding-inline-start: 6px; }
 /* a layer of its own: when the text caret comes or goes the browser paints the glass again, and without this only a part of it, 3 steps of colour beside the rest */
-.entry .field { will-change: transform; flex: none; height: 48px; padding: 0 16px; font: 400 30px/1 var(--font-display); }
+.entry .field { will-change: transform; flex: none; height: 48px; padding: 0 14px; font: 400 38px/1 var(--font-display); }
 .hint { flex: none; margin: 8px 0 0; padding-inline-start: 6px; font-size: var(--text-m); line-height: 18px; }
 .hint:has(+ .wrong:not([hidden])) { display: none; }
 .wrong { font-weight: 500; color: var(--alert); }
 .wrong::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: currentColor; }
-.field[aria-invalid="true"] { border: 2px solid var(--alert); padding: 0 15.5px; }
+.field[aria-invalid="true"] { border: 2px solid var(--alert); padding: 0 13.5px; }
 
 /* ---- Card: a need of Breathe: raised glass, the name in the title face, a line, and the time in a sunk pill ---- */
 .need { align-self: stretch; flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 12px 14px; border-radius: 18px; background: var(--surface-calm); border: var(--border) solid var(--line); box-shadow: var(--shadow); }
@@ -258,17 +262,13 @@ svg { display: block; pointer-events: none; }
 .said { flex: 1; font-size: var(--text-l); }
 .cross { width: 16px; height: 16px; background: linear-gradient(currentColor, currentColor) center / 100% 1.6px no-repeat, linear-gradient(currentColor, currentColor) center / 1.6px 100% no-repeat; rotate: 45deg; }
 
-/* ---- A tile of two tracks: the words are larger, and a field has its caption beside it ---- */
+/* ---- A tile of two tracks: the words are larger ---- */
 @container (min-width: 440px) {
   .more { max-width: none; }
   .more .note { font: italic 400 clamp(26px, 14cqh, 32px)/1.15 var(--font-display); }
   .need .title { font-size: clamp(56px, 36cqh, 88px); }
   .need p:not(.badge) { font-size: 20px; }
   .badge { font-size: var(--text-l); }
-  .entry { display: grid; grid-template: 1fr 1fr / 1fr 1.4fr; column-gap: 20px; max-width: none; }
-  .entry .caption { grid-area: 1 / 1 / 3 / 2; font-size: min(56cqh, 112px); }
-  .entry .field { grid-area: 1 / 2; align-self: end; }
-  .hint { grid-column: 2; font-size: var(--text-l); }
 }
 
 @media (max-width: 379px) { .page:not(.peek) { padding-inline: 8px; } .chips { gap: 4px; } }

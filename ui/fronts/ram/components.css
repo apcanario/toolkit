@@ -53,10 +53,9 @@ button { font: inherit; color: inherit; border-radius: var(--radius); cursor: po
 .play[aria-pressed="true"] { background: var(--fill); color: var(--on-fill); }
 
 /* ---- Choice. One of many: hues held by rules, and a black frame inside the chosen one (the swatches of a category). Over them a
-   plane of the chosen hue, one, two or three thirds high: it is no control. Many: the chips of the baseline ---- */
-.hues { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) 48px / repeat(3, 1fr); column-gap: var(--line-width); border-bottom: var(--rule); background: linear-gradient(var(--line), var(--line)) bottom / 100% 48px no-repeat; }
-.hues::before { content: ""; grid-column: 1 / -1; align-self: end; height: 66.7%; background: var(--c); border-block: var(--rule); }
-.hues:has(> :nth-child(1)[aria-checked="true"])::before { --c: var(--sports); height: 33.4%; } .hues:has(> :nth-child(2)[aria-checked="true"])::before { --c: var(--coaching); } .hues:has(> :nth-child(3)[aria-checked="true"])::before { --c: var(--shomen); height: 100%; border-top: 0; }
+   board of three slots, no control: one, two or three of them have the chosen hue. Many: the chips of the baseline ---- */
+.hues { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--line-width); border-block: var(--rule); background: var(--line); }
+.tile:has(.pick:nth-child(1)[aria-checked="true"]) .level :nth-child(3) { --c: var(--sports); } .tile:has(.pick:nth-child(2)[aria-checked="true"]) .level :nth-child(n+2) { --c: var(--coaching); } .tile:has(.pick:nth-child(3)[aria-checked="true"]) .level i { --c: var(--shomen); }
 .pick { min-height: 48px; padding: 0 7px; font: 400 min(10.6cqw, var(--text-name))/1 var(--head); text-transform: uppercase; color: var(--press); background: var(--c); border: 0; }
 .pick:nth-child(1) { --c: var(--sports); } .pick:nth-child(2) { --c: var(--coaching); } .pick:nth-child(3) { --c: var(--shomen); }
 .pick[aria-checked="true"] { box-shadow: inset 0 0 0 3px var(--c), inset 0 0 0 calc(3px + var(--line-width-strong)) var(--press); }
@@ -172,10 +171,10 @@ button { font: inherit; color: inherit; border-radius: var(--radius); cursor: po
 .step[aria-disabled="true"] { cursor: default; }
 .step[aria-disabled="true"] .on { opacity: var(--dim); }
 
-/* ---- Field: the name in the size of the focus view, and under it a band in the hue of a category, as high as a finger ---- */
-.entry { flex: 1; display: flex; flex-direction: column; }
-.entry .label { margin: 0; flex: 1; font: 400 min(33cqw, 100cqh - 96px, var(--text-focus))/1 var(--head); text-transform: uppercase; overflow-wrap: anywhere; }
-.cat-name { --text: var(--press); --ground: var(--c); /* WebKit keeps the full line of the face in an input: 1.5 for Anton */ flex: none; height: 48px; padding: 0 var(--space-inner); font: 400 var(--text-tile)/1.1 var(--head); text-transform: uppercase; }
+/* ---- Field: the name of a category: capitals on a band of its hue, as high as a finger, a small caption over it ---- */
+.entry { margin-block: auto; display: flex; flex-direction: column; }
+.entry .label { margin-top: 0; }
+.cat-name { --text: var(--press); --ground: var(--c); /* WebKit keeps the full line of the face in an input: 1.5 for Anton */ flex: none; height: 48px; padding: 0 var(--space-inner); font: 400 34px/1.1 var(--head); text-transform: uppercase; }
 .note { flex: none; margin-top: var(--space-gap); font-size: var(--text-small); line-height: var(--small-line); }
 .note:has(+ .wrong:not([hidden])) { display: none; }
 .wrong { width: fit-content; padding: 0 var(--space-gap); background: var(--shomen); color: var(--press); }
@@ -208,16 +207,12 @@ button { font: inherit; color: inherit; border-radius: var(--radius); cursor: po
 .cross { width: 18px; height: 18px; rotate: 45deg; background: linear-gradient(currentColor, currentColor) center / 100% 3px no-repeat, linear-gradient(currentColor, currentColor) center / 3px 100% no-repeat; }
 @media (min-width: 720px) { .toast { width: 480px; margin: 0 auto; border: var(--rule); border-bottom: 0; } }
 
-/* ---- A tile of two tracks: the words are larger, and a field has its caption beside it ---- */
+/* ---- A tile of two tracks: the words are larger ---- */
 @container (min-width: 400px) {
   .inside { padding: var(--space-head) var(--space-edge); font-size: clamp(28px, 16cqh, 40px); line-height: 1.12; }
   .slot { font-size: clamp(56px, 46cqh, 112px); }
   .set .text { font-size: clamp(var(--text-read), 13cqh, 34px); }
   .tag { font-size: var(--text-lead); }
-  .entry { display: grid; grid-template: 1fr 1fr / 1fr 1.4fr; min-height: 0; column-gap: var(--space-part); }
-  .entry .label { grid-area: 1 / 1 / 3 / 2; align-self: center; font-size: min(70cqh, 140px); }
-  .cat-name { grid-area: 1 / 2; align-self: end; }
-  .entry .note { grid-column: 2; align-self: start; font-size: var(--text-read); line-height: 1.2; }
 }
 
 @container (max-width: 160px) { .tab { font-size: 18px; } }
