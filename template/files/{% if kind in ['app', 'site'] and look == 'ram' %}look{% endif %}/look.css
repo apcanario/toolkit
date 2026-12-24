@@ -82,6 +82,7 @@ button { font: inherit; color: inherit; border-radius: var(--radius); cursor: po
   min-width: var(--target); min-height: var(--target); padding: 0 var(--space-head); font: 400 var(--text-button)/1 var(--head); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   color: var(--text); background: var(--ground); border: var(--rule);
 }
+.chip, .pick, .tab { white-space: normal; overflow-wrap: anywhere; } /* a word that has no room breaks: a longer language */
 .chip { padding: 0 var(--space-line); font-size: clamp(14px, 9cqw, var(--text-body)); }
 .wide { width: 100%; min-height: var(--target-wide); font-size: clamp(17px, 12cqw, var(--text-lead)); }
 .primary, .chip[aria-pressed="true"], .btn:active:not(:disabled), .chip:active:not(:disabled) { background: var(--fill); color: var(--on-fill); }

@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 const at = name => `lib/instruments/${name}`, PLACE = at('place.js'), ROWS = at('role-rows.js'), CARDS = at('task-cards.js'), FACETS = at('facets.js'), LADDER = at('ladder.js'), PAGE = 'page';
 export const FAULTS = [
   { name: 'a card moves away from the finger when the page gets shorter', file: PLACE, from: 'if (low > 0.5) {', to: 'if (low > 1e9) {' },
-  { name: 'what closes over the finger moves it', file: PLACE, from: 'if (Math.abs(off) > 0.5) box.scrollTo(', to: 'if (Math.abs(off) > 1e9) box.scrollTo(' },
+  { name: 'what closes over the finger moves it', file: PLACE, from: 'const off = topOf(el) - goal, to', to: 'const off = 0, to' },
+  { name: 'in Safari a head stays a pixel away', file: PLACE, from: 'go(Math.round(to))', to: 'go(to)' },
   { name: 'a head that is stuck to the top jumps when its card closes', file: PLACE, from: "part.dataset.holding = '';", to: '' },
   { name: 'two changes in one moment leave the page without its own hold', file: PLACE, from: 'if (--on.by) return;', to: 'on.was = el.style.overflowAnchor;' },
   { name: 'a box that is not full gets too little room', file: PLACE, from: 'low + box.clientHeight', to: 'low' },

@@ -2,6 +2,7 @@
 
 **The third train (2026-12-24, step TRAIN-3):** EN5, DS-4, I9, LIB-EM and TPL-3 together, on TRAIN-2.
 - Read `board (webkit)` of its run first: no WebKit saw the repairs of I9, `ui/tests/lib-outside.spec.ts` or the parts of LIB-EM before.
+- A swipe that begins on radar or bloom does not scroll the page on a phone, and one on thread scrolls its years first. No edge on the board repairs it: radar and bloom act when the finger comes down, so with `touch-action: pan-y` a swipe would turn a mark. They must act when the finger goes up without a move, and rdr runs on these files byte for byte: a row of its own.
 - `ui/front-check-instruments.mjs` does not know the states of the nine newer instruments of the switchboard and says so as a note. The starter does not draw them.
 - The time of a change of look did not grow with the four merges (no brake, the container): 43, 41, 40 ms with the thread in view.
 
@@ -36,7 +37,7 @@
 - Not seen: a real phone, a screen reader in use, Firefox, paper (print is tested on the screen).
 
 **A look by somebody else (2026-12-24, step DS-4):** `ui/docs/pages/make-a-look.md`, `ui/concepts/starter/`, `ui/front-check.md`, page `docs/plans/ds-4/theming.html`.
-- `ui/front-known.json` has 128 lines. 57 are right to left, one for a part of a look: most are the slider (its fill begins at the wrong end) and the pager (its arrows). Who repairs a look takes its lines out.
+- `ui/front-known.json` has 124 lines. 57 are right to left, one for a part of a look: most are the slider (its fill begins at the wrong end) and the pager (its arrows). Who repairs a look takes its lines out.
 - A new drawing in one of the 14 looks must turn round and hold long words, or the CI is red: the rules hold for new parts too. A new standard part needs its drawing in `ui/concepts/starter/` too, or `front-check-outside.spec.ts` is red. A new instrument is a note there, and no fault.
 - A new instrument in `ui/lib/instruments/`: its states go into `STATES` of `ui/front-check-instruments.mjs`, and its hand into the file beside it. Until then the check says that it does not know them.
 - For the review of the looks (DS-0), from WebKitGTK 2.52: in minimal, fantasy and scifi the hint and the error of the field lie on each other (`:has(.wrong:not([hidden]))` does not follow the change there, `:has(> .wrong:not([hidden]))` does); in scifi and eightbit a slider that is off looks as at rest. These are in no list, for CI does not run it.

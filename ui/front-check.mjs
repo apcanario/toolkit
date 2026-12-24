@@ -540,7 +540,7 @@ export async function check(folders, { parts: only, jobs = Math.min(8, Math.max(
       if (asked.length && found !== asked[0]) notes.push(`${front.look}: the typeface "${asked[0]}" is not on this machine. The words were measured in ${found ? `"${found}"` : 'a general one of the browser'}: on another machine they can be wider`);
     }
     shares = compare(fronts, others, parts, results, faults, notes, all, only === undefined);
-    if (page) {
+    if (page && faults.some(f => f.twin)) {
       const browser = given ?? await launch(), tab = await Tab.open(browser);
       for (const f of faults) if (f.twin) { await tab.load(f.twin, f.part, MODES[0]); f.beside = { look: f.twin.look, png: (await tab.png(grow(await tab.do('cell'), 0), 2)).toString('base64') }; }
       await tab.page.context().close(); if (!given) await browser.close();

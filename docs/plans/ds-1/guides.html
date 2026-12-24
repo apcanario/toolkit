@@ -365,7 +365,7 @@ transform: translateY(104%); transition: transform var(--motion-sheet), display 
 .need p:not(.badge) { margin-top: 4px; text-wrap: balance; font-size: clamp(var(--text-m), 6.4cqw, 17px); line-height: 1.35; }
 .badge { margin-top: auto; padding: 4px 12px; border-radius: var(--radius-pill); font-weight: var(--control-weight); background: var(--surface-sunk); border: var(--border) solid var(--line-sunk); box-shadow: var(--slider-track-shadow); }
 .bands { align-self: stretch; flex: 1; display: grid; grid-auto-rows: 1fr; gap: var(--gap); padding: 0; list-style: none; }
-.bands li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 14px; font-size: var(--text-l); font-variant-numeric: tabular-nums; background: var(--slider-track); box-shadow: var(--slider-track-shadow); }
+.bands li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 0 14px; line-height: 1.15; border-radius: 14px; font-size: var(--text-l); font-variant-numeric: tabular-nums; background: var(--slider-track); box-shadow: var(--slider-track-shadow); }
 .bands li[aria-current="true"] { background: var(--lit); box-shadow: var(--lit-glow); color: var(--on-lit); font-weight: 500; }
 .stage { position: relative; flex: none; display: grid; place-items: center; width: min(100cqw - 24px, 100cqh - 20px, 270px); aspect-ratio: 1; }
 .stage .pan { position: absolute; inset: 0; width: 100%; }
@@ -489,6 +489,7 @@ button { font: inherit; color: inherit; border-radius: var(--radius); cursor: po
 min-width: var(--target); min-height: var(--target); padding: 0 var(--space-head); font: 400 var(--text-button)/1 var(--head); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 color: var(--text); background: var(--ground); border: var(--rule);
 }
+.chip, .pick, .tab { white-space: normal; overflow-wrap: anywhere; } 
 .chip { padding: 0 var(--space-line); font-size: clamp(14px, 9cqw, var(--text-body)); }
 .wide { width: 100%; min-height: var(--target-wide); font-size: clamp(17px, 12cqw, var(--text-lead)); }
 .primary, .chip[aria-pressed="true"], .btn:active:not(:disabled), .chip:active:not(:disabled) { background: var(--fill); color: var(--on-fill); }
@@ -1011,7 +1012,7 @@ transform: translateY(104%); transition: transform var(--motion-sheet), display 
 .need p:not(.badge) { margin-top: 4px; text-wrap: balance; font-size: clamp(var(--text-m), 6.4cqw, 17px); line-height: 1.35; }
 .badge { margin-top: auto; padding: 4px 12px; border-radius: var(--radius-pill); font-weight: var(--control-weight); background: var(--surface-sunk); border: var(--border) solid var(--line-sunk); box-shadow: var(--slider-track-shadow); }
 .bands { align-self: stretch; flex: 1; display: grid; grid-auto-rows: 1fr; gap: var(--gap); padding: 0; list-style: none; }
-.bands li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 14px; font-size: var(--text-l); font-variant-numeric: tabular-nums; background: var(--slider-track); box-shadow: var(--slider-track-shadow); }
+.bands li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 0 14px; line-height: 1.15; border-radius: 14px; font-size: var(--text-l); font-variant-numeric: tabular-nums; background: var(--slider-track); box-shadow: var(--slider-track-shadow); }
 .bands li[aria-current="true"] { background: var(--lit); box-shadow: var(--lit-glow); color: var(--on-lit); font-weight: 500; }
 .stage { position: relative; flex: none; display: grid; place-items: center; width: min(100cqw - 24px, 100cqh - 20px, 270px); aspect-ratio: 1; }
 .stage .pan { position: absolute; inset: 0; width: 100%; }
@@ -1163,6 +1164,7 @@ button { font: inherit; color: inherit; border-radius: var(--radius); cursor: po
 min-width: var(--target); min-height: var(--target); padding: 0 var(--space-head); font: 400 var(--text-button)/1 var(--head); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 color: var(--text); background: var(--ground); border: var(--rule);
 }
+.chip, .pick, .tab { white-space: normal; overflow-wrap: anywhere; } 
 .chip { padding: 0 var(--space-line); font-size: clamp(14px, 9cqw, var(--text-body)); }
 .wide { width: 100%; min-height: var(--target-wide); font-size: clamp(17px, 12cqw, var(--text-lead)); }
 .primary, .chip[aria-pressed="true"], .btn:active:not(:disabled), .chip:active:not(:disabled) { background: var(--fill); color: var(--on-fill); }

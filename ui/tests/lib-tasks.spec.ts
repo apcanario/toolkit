@@ -49,7 +49,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     const was = await top(page, 'bread');
     await head(page, 'bread').click();
     await page.waitForTimeout(120);
-    expect(await top(page, 'bread'), 'closed, with the page shorter').toBeCloseTo(was, 0);
+    expect(Math.abs(await top(page, 'bread') - was), 'closed, with the page shorter').toBeLessThanOrEqual(0.51);
     expect(await run(page, "parseFloat(part.style.getPropertyValue('--place-room'))")).toBeGreaterThan(50);
     await page.evaluate(() => scrollTo(0, 0));
     await expect.poll(() => run(page, "part.style.getPropertyValue('--place-room')")).toBe('');
@@ -207,9 +207,11 @@ test('two changes in one moment leave nothing behind on the page; a page whose b
   await page.waitForTimeout(100);
   expect(await page.evaluate(() => [document.documentElement.style.overflowAnchor, document.body.style.overflowAnchor])).toEqual(['', '']);
   await head(page, 'bread').evaluate(s => { document.body.scrollTop += s.getBoundingClientRect().top - 40; });
+  const was = await top(page, 'bread'); // 40, or up to a pixel more where a browser scrolls by whole pixels
+  expect(Math.abs(was - 40)).toBeLessThan(1);
   await head(page, 'bread').click();
   await page.waitForTimeout(100);
-  expect(await top(page, 'bread')).toBeCloseTo(40, 0);
+  expect(Math.abs(await top(page, 'bread') - was)).toBeLessThanOrEqual(0.51);
 });
 test('role rows with no roles, in markup that comes later, do not stop the page', async ({ page }) => {
   await open(page, 'role-rows');

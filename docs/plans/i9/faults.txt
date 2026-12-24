@@ -1,8 +1,9 @@
-# node docs/plans/i9/faults.mjs, chromium
 found  a card moves away from the finger when the page gets shorter
        lib-tasks: in the document › what the finger is on does not move: it opens, and it closes at the end of the page, where the page gets shorter; the empty room goe
 found  what closes over the finger moves it
        lib-ladder: in the document › a stage opens in its place, one at a time, and what the finger is on does not move, also when a longer one over it closes
+found  in Safari a head stays a pixel away
+       lib-ladder: in the document › in a browser that scrolls by whole pixels, as Safari, the head stays too: it is never a pixel away
 found  a head that is stuck to the top jumps when its card closes
        lib-tasks: an address opens one card, at the start and when it changes: it is at the top and has the focus; an address of something else opens nothing
 found  two changes in one moment leave the page without its own hold
@@ -95,4 +96,4 @@ found  minimal: a full mark and an empty one are the same
        lib-handbook: light, the first seven looks: with no colour and no word one still sees a step of the scale, a stage that is done, now, next or later, a choice that i
 found  rcl: the next stage looks as the later ones
        lib-handbook: light, the other seven looks: with no colour and no word one still sees a step of the scale, a stage that is done, now, next or later, a choice that i
-48 of 48 found
+49 of 49 found

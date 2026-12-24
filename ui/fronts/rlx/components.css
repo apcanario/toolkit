@@ -148,7 +148,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .day-3 .s1 { left: 58%; top: 42%; } .day-3 .s2 { left: 88%; top: 12%; } .day-3 .s3 { left: 74%; top: 34%; } .day-3 .s4 { display: none; }
 @starting-style { .noon { transform: translateY(72px); } .day-2 .sun { transform: translateY(60px); } .day-3 .boat, .day-3 .boat ~ .boat { left: -12%; } }
 .keys { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin: 12px -3px 0; }
-.key { min-height: 44px; padding: 0 2px 2px; font-size: var(--t15); }
+.key { overflow-wrap: anywhere; min-height: 44px; padding: 0 2px 2px; font-size: var(--t15); }
 .key:focus-visible { outline-color: var(--on-body); outline-offset: 3px; }
 :host([data-mode="dark"]) .key[aria-selected="true"] { color: var(--on-body); }
 .key[aria-selected="true"] { background: var(--foam); box-shadow: 0 -3px var(--keel), 0 3px var(--keel), -3px 0 var(--keel), 3px 0 var(--keel), inset 0 -6px var(--f); }

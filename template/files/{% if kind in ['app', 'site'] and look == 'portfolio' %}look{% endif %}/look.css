@@ -88,6 +88,7 @@ button { font: inherit; color: inherit; padding: 0; border: 0; border-radius: 0;
 .block .to { font-size: .64em; color: inherit; background: none; }
 .pair { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-block: var(--row-rule) solid var(--ink); }
 .plate { min-height: var(--hit); padding: 0 var(--s2); white-space: nowrap; background: var(--ground); }
+.pair > .plate { white-space: normal; overflow-wrap: anywhere; } /* a word that has no room breaks: a longer language */
 .plate + .plate { border-left: var(--row-rule) solid var(--ink); }
 .plate:is([aria-pressed="true"], .on) { background: var(--ink); color: var(--ground); }
 .picture { position: relative; flex: 1; min-height: var(--hit); display: grid; background: var(--hatch); }
@@ -143,7 +144,7 @@ button.picture[aria-busy="true"] .inner { border-style: dashed; }
 .peak[aria-checked="true"] { color: var(--on-orange); background: linear-gradient(var(--orange), var(--orange)) 0 100% / 100% 30px no-repeat; }
 .peak:active:not(:disabled) { color: var(--ground); background: linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 30px no-repeat; }
 .marks { flex: none; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; padding: 0 var(--s2); border-top: var(--band-rule) solid var(--ink); }
-.mark { display: flex; align-items: center; justify-content: center; gap: 5px; min-width: var(--hit); min-height: 48px; font: 700 12px/1 var(--mono); text-transform: uppercase; }
+.mark { overflow-wrap: anywhere; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: var(--hit); min-height: 48px; font: 700 12px/1 var(--mono); text-transform: uppercase; }
 .mark::before { content: ""; width: 10px; height: 10px; border: var(--row-rule) solid var(--ink); }
 .mark[aria-pressed="true"]::before { background: var(--orange); box-shadow: 0 0 0 2px var(--ground), 0 0 0 3.5px var(--orange); border-color: var(--x-edge); }
 .mark:active:not(:disabled) { background: var(--orange); color: var(--on-orange); }

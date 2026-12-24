@@ -40,12 +40,23 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await expect(page.locator('[data-stage="clay"] [data-to]')).toHaveCount(1);
     await page.getByRole('button', { name: 'After: Pinch pot' }).click();
     expect(await opened(page)).toEqual(['pinch']);
-    expect(await top(page, 'pinch')).toBeCloseTo(was, 0);
+    expect(Math.abs(await top(page, 'pinch') - was)).toBeLessThanOrEqual(0.51);
     expect(await focused(page)).toBe('Pinch pot, Done');
     await page.getByRole('button', { name: 'After: Coil' }).click(); await page.getByRole('button', { name: 'Before: Pinch pot' }).click();
     expect((await told(page)).slice(1)).toEqual([{ phase: 'go', id: 'pinch', from: 'clay', by: 'hand' }, { phase: 'go', id: 'coil', from: 'pinch', by: 'hand' }, { phase: 'go', id: 'pinch', from: 'coil', by: 'hand' }]);
     await head(page, 'kiln').click();
     await expect(page.locator('[data-stage="kiln"] [data-to]')).toHaveCount(1);
+  });
+  test('in a browser that scrolls by whole pixels, as Safari, the head stays too: it is never a pixel away', async ({ page }) => {
+    await page.addInitScript(() => { const was = Element.prototype.scrollTo; Element.prototype.scrollTo = function (this: Element, to: any) { was.call(this, { ...to, top: Math.floor(to.top) }); } as any; });
+    await page.setViewportSize({ width: 390, height: 500 });
+    await open(page, 'ladder', { shadow, css: '[data-stage] > details > summary { min-height: 56.3px !important; } [data-body] { padding-bottom: 7.4px; }', after: '<div style="height:900px"></div>' });
+    for (const id of ['clay', 'wheel', 'kiln', 'glaze', 'pinch', 'coil']) {
+      await head(page, id).evaluate(e => e.scrollIntoView({ block: 'center' }));
+      const was = await top(page, id);
+      await head(page, id).click();
+      expect(Math.abs(await top(page, id) - was), id).toBeLessThanOrEqual(0.51);
+    }
   });
   test('keys: the arrows, Home and End go from stage to stage, Enter opens; the app can refuse', async ({ page }) => {
     await open(page, 'ladder', { shadow });
