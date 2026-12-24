@@ -20,6 +20,11 @@ each(import.meta.url, ({ test, load, native }) => {
     const b = browser(), { awake } = await web(t, b);
     await awake(true); assert.equal(await awake(true), true); assert.deepEqual(b.log, ['screen']);
   });
+  test('a lock that does not say if it is released (Chrome 84 to 86): off leaves none', async t => {
+    const b = browser(), { awake } = await web(t, b), on = new Set(); let n = 0;
+    b.navigator.wakeLock.request = async () => { const id = ++n; on.add(id); return { release: async () => { on.delete(id); } }; };
+    await awake(true); await awake(true); await soon(); assert.equal(on.size, 1); await awake(false); assert.equal(on.size, 0);
+  });
   test('the page was hidden, so the browser took the lock: it is asked for again when the page comes back, and only while it is wanted', async t => {
     const b = browser(), { awake } = await web(t, b); await awake(true); assert.equal(b.heard.length, 1);
     b.locks[0].released = true; b.document.visibilityState = 'hidden'; b.heard[0](); await soon(); assert.deepEqual(b.log, ['screen']);

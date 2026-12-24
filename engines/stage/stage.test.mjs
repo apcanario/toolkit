@@ -100,11 +100,11 @@ each(import.meta.url, ({ test, load }) => {
     const element = tag => { const e = { tag, width: 300, height: 150, style: {}, getContext: (type, o) => (type === '2d' ? (e.g ??= Object.assign(context(e), o)) : null) }; made.push(e); return e; };
     const canvas = element('canvas'), hear = [], body = [];
     canvas.getBoundingClientRect = () => ({ left, top: 0, width: p.width, height: p.height });
-    const entry = e => { const [w, h] = e === canvas ? [p.width, p.height] : [p.insets[3], p.insets[0]], k = box === 'css' ? 1 : p.ratio;
+    const entry = e => { const [w, h] = e === canvas ? [p.width, p.height] : [p.insets[3] + 2 * p.insets[1], p.insets[0] + 2 * p.insets[2]], k = box === 'css' ? 1 : p.ratio;
       return { target: e, contentRect: { width: w, height: h }, devicePixelContentBoxSize: box === 'none' ? undefined : [{ inlineSize: Math.round(w * k), blockSize: Math.round(h * k) }] }; };
     return Object.assign(p, { canvas, made, put, watched, body, resize: (...which) => { for (const fn of hear) fn((which.length ? which : watched).map(entry)); },
       set: (w, h) => { p.width = w; p.height = h; for (const fn of hear) fn([entry(canvas)]); },
-      browser: { get devicePixelRatio() { return p.ratio; }, document: { createElement: element, body: { appendChild: e => body.push(e) } }, getComputedStyle: () => { const px = p.insets.map(v => `${v}px`); return { height: px[0], paddingRight: px[1], paddingBottom: px[2], width: px[3] }; },
+      browser: { get devicePixelRatio() { return p.ratio; }, document: { createElement: element, body: { appendChild: e => body.push(e) } }, getComputedStyle: () => { const px = p.insets.map(v => `${v}px`); return { paddingTop: px[0], paddingRight: px[1], paddingBottom: px[2], paddingLeft: px[3] }; },
         ResizeObserver: class { constructor(fn) { hear.push(fn); } observe(e, how) { if (how && box === 'none') throw new TypeError('no such box'); watched.push(e); } } } });
   };
   /** Each pixel of the canvas is painted by one piece: no gap, and nothing two times. */
@@ -167,6 +167,13 @@ each(import.meta.url, ({ test, load }) => {
     const p = page({ ratio: 1, width: 270, height: 600 }), { pixelStage } = await load(t, p.browser); let bad = true;
     const st = pixelStage(p.canvas, { width: 135, draw() { if (bad) { bad = false; throw new Error('one bad frame'); } } });
     assert.throws(() => p.resize(), /one bad frame/); assert.equal(st.size().k, 2); assert.equal(p.put.length, 0); st.render(); assert.equal(covered(p), 270 * 600);
+  });
+  test('edges that throw at a new size change nothing; a page with no body yet', async t => {
+    const p = page({ ratio: 1, width: 270, height: 600 }); let bad = false; delete p.browser.document.body; p.browser.document.documentElement = { appendChild: e => p.body.push(e) };
+    const { pixelStage } = await load(t, p.browser), st = pixelStage(p.canvas, { width: 135, edges() { if (bad) throw new Error('no edges'); return [0, 0, 0, 0]; }, draw() {} });
+    p.resize(); const was = st.at(100, 100); bad = true; assert.throws(() => p.set(600, 270), /no edges/); assert.equal(p.canvas.width, 270); assert.equal(st.size().h, 300);
+    p.width = 270; p.height = 600; assert.deepEqual(st.at(100, 100), was);
+    pixelStage(p.canvas, { width: 135, draw() {} }); assert.equal(p.body.length, 1);
   });
   test('no canvas, nothing to draw on, or no ResizeObserver: null', async t => {
     const p = page(), { pixelStage } = await load(t, p.browser), how = { width: 135, draw() {} };

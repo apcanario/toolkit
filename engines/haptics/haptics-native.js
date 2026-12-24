@@ -16,7 +16,8 @@ export function buzz(pattern, gap = 0, plugin) {
   if (now - last < Math.max(gap, LEAST)) return false;
   last = now;
   try {
-    const own = typeof plugin === 'string' ? /** @type {any} */ (globalThis).Capacitor?.Plugins?.[plugin] : plugin;
+    const bridge = /** @type {any} */ (globalThis).Capacitor;
+    const own = typeof plugin !== 'string' ? plugin : bridge?.isPluginAvailable?.(plugin) === false ? null : bridge?.Plugins?.[plugin]; // a name that is only registered has each method, and refuses later
     if (typeof own?.vibrate !== 'function') return web(pattern);
     own.vibrate({ ms: pattern })?.catch?.(() => {}); // it refuses later: silent, and not a second time by the browser
     return true;

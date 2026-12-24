@@ -1,5 +1,11 @@
 # Next
 
+**Whole pixels, small calls and haptics for a phone app (2026-12-24, step EN4):** `engines/stage/` and `engines/haptics/`. No release, no tag.
+- rlx, after the merge, from `main`: `docs/plans/en4/rlx.patch`, its first lines say how. The version of its service worker goes up by one.
+- esc and rdr can take it when they like: nothing in them changes. What esc must do in one test: `CHANGELOG.md`.
+- `pixelStage` is a function of `stage` and no engine of its own, because one app uses it. When a second app takes it, look again: esc and rdr carry its code and do not use it.
+- Not seen: a real phone (whole pixels, the edges after a half turn, the plugin), a real Chrome 80, Safari.
+
 **The guides (2026-12-24, step DS-1):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-1/guides.html`.
 - DS-2 (16 guides) and DS-3 (the site, in the portfolio) start when the first app runs completely on the library. DS-2 takes each name out of `ui/guide-known.json`; when the list is empty rule 7 is a fault.
 - The guide of the sphere (step I7) has another form: on a branch with both steps `guide-check` is red until it is written in this one.

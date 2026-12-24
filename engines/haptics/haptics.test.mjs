@@ -41,7 +41,7 @@ each(import.meta.url, ({ test, load, native }) => {
     assert.deepEqual([p.sent, p.got], native ? [[{ ms: 8 }, { ms: 8 }, { ms: [10, 40, 10] }], []] : [[], [8, 8, [10, 40, 10]]]);
   });
   test('no bridge, no such plugin, or one that cannot vibrate: the browser does it', async t => {
-    for (const Capacitor of [undefined, {}, { Plugins: {} }, { Plugins: { Hum: {} } }]) {
+    for (const Capacitor of [undefined, {}, { Plugins: {} }, { Plugins: { Hum: {} } }, { isPluginAvailable: () => false, Plugins: { Hum: { vibrate: () => Promise.reject(new Error('not on the web')) } } }]) {
       const p = phone(), { buzz } = await load(t, { navigator: p.navigator, performance: p.performance, Capacitor });
       assert.equal(buzz(8, 0, 'Hum'), true); p.wait(40); assert.equal(buzz(9, 0, null), true); assert.deepEqual(p.got, [8, 9]);
     }

@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-24 — Step EN4: haptics for a phone app, small calls and whole pixels in `stage`, an old WebView (no version)
+- **`haptics-native.js`**: a plugin of the phone app vibrates, `buzz(pattern, gap?, plugin?)`. The app gives the plugin or its name. At most one call in 40 ms. With no bridge or no plugin it does what the web file does.
+- **`stage`**: `poke()` says if it asked for a frame; `drop()` takes one back and ends the loop; `draw()` draws at once, before the browser shows a canvas that a new size has cleared; `asked` is true while a frame is on its way.
+- **`pixelStage`**, a second function of `stage`: a small picture in whole steps of the true pixels of the screen, the rest at the sides, a place of the finger in its pixels, the safe edges. From rlx.
+- **Chrome 80**: `stage` and `clock` had syntax of Chrome 85. `engines/README.md` promises ES2020 now, and `engines/check.mjs` holds it for each engine, for the syntax and for the library of the language.
+- `docs/plans/en4/rlx.patch`: rlx on these versions, as a proof. How to use it: its first lines.
+- **When an app takes the new version:** no call has changed, `interface` stays 1.
+  - `take.py` brings one file more, `haptics-native.js`. An app that does not use it still has it in its folder. In esc, two tests of `test/engines.test.mjs` want each file of `engines/` on the page, and are red until they leave this one out. rdr needs nothing.
+  - A fake of `requestAnimationFrame` in a test needs `cancelAnimationFrame` only when the app calls `drop()`.
+  - rlx loses `shared/frames.js` and most of `createScreen`: the patch.
+
 ## 2026-12-24 — Step DS-1: the guide of a part, its check, and the first two (no version)
 - `<part>.guide.json` beside the contract says when to take a part, when to take another one, and what the app must bring. The form: `ui/guide.schema.json`. How to write one: `ui/guide.md`.
 - `ui/guide-check.mjs`: seven rules, each with a planted fault; a message names the file, the key and the repair. `ui/guide-known.json` holds the 16 parts with no guide yet, and can only get shorter. Rule 5, each example mounts, is `ui/tests/lib-guides.spec.ts`.
