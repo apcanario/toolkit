@@ -374,3 +374,27 @@ test.describe('all looks', () => {
     }
   });
 });
+
+// ---- a tap after a stroke. The browser calls a stroke that ends while it moves a throw, and takes the next tap to stop it: 29 of 1680 taps on the switch gave no click on an overloaded machine, and here without noThrow() more than half
+test.describe('a throw', () => {
+  test.use({ hasTouch: true });
+  for (const [name, path, spot] of [['step grid', 'step-grid', '[data-el="step"]'], ['touch pad', 'touch-pad', '[data-el="surface"]'], ['harmony pad', 'harmony-pad', '[data-el="surface"]'], ['dial', 'dial', '[data-el="surface"]'], ['fader', 'fader', '[data-el="surface"]'], ['handpan', 'handpan', '[data-el="field"]'], ['radar', 'radar', '[data-el="surface"]'], ['bloom', 'bloom', '[data-el="surface"]'], ['sphere', 'sphere', '[data-el="grip"]']] as const) test(`${name}: after a quick stroke on it the next tap on any button gives a click`, async ({ page }) => {
+    test.skip(page.context().browser()!.browserType().name() !== 'chromium', 'only Chromium takes real touches from a test');
+    const part = { handpan: 'handpan', 'step-grid': 'step-grid', 'touch-pad': 'touch-pad', 'harmony-pad': 'touch-pad', dial: 'dial', fader: 'dial', radar: 'radar', bloom: 'bloom', sphere: 'sphere' }[path], css = ['instruments.css', `${part}.css`].map(f => read(`lib/instruments/${f}`)).join('');
+    await page.route('http://throw.test/**', r => {
+      const file = new URL(r.request().url()).pathname.slice(1);
+      return file === 'page.html' ? r.fulfill({ contentType: 'text/html', body: `<!doctype html><meta name="viewport" content="width=device-width"><title>throw</title><style>${css} body { margin: 0; height: 3000px } #box { position: absolute; top: 0; left: 0; width: 360px; height: 360px } #tap { position: absolute; z-index: 9; top: 600px; left: 20px; width: 300px; height: 60px }</style><div id="box">${read(`lib/instruments/${path}.html`)}</div><button id="tap">Play</button>
+        <script type="module">import * as own from './lib/instruments/${part}.js'; import { mount } from './lib/core.js'; mount(document); own.fill?.(document.querySelector('[data-part]'), { points: Array.from({ length: 40 }, (_, i) => ({ id: 'p' + i, name: 'Plant ' + i, group: 'one' })), links: [['p0', 'p1']], groups: [{ id: 'one', name: 'Herbs' }] }); window.ups = window.clicks = 0; const b = document.getElementById('tap'); b.onpointerup = () => ups++; b.onclick = () => clicks++;
+        setInterval(() => { const t = performance.now(); while (performance.now() - t < ${path === "sphere" ? 3 : 12}); }, 25); window.ready = true;</script>` }) : r.fulfill({ contentType: TYPES[file.split('.').pop()!] ?? 'text/plain', body: read(file) });
+    });
+    await page.goto('http://throw.test/page.html');
+    await page.waitForFunction(() => (window as any).ready);
+    const f = await hand(page), from = await page.locator(spot).first().evaluate(e => { const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
+    for (let i = 1; i <= 12; i++) {
+      await f.down(1, from); await f.move(1, { x: from.x + 90, y: from.y - 10 }); await f.move(1, { x: from.x + 180, y: from.y - 30 }); await f.up(1);
+      await f.down(1, { x: 150, y: 630 }); await f.up(1);
+      await expect.poll(() => page.evaluate(() => (window as any).ups), 'the finger was on the button').toBe(i);
+      await expect.poll(() => page.evaluate(() => (window as any).clicks), { message: `tap ${i}`, timeout: 1500 }).toBe(i);
+    }
+  });
+});

@@ -30,7 +30,7 @@ h2, h3 { font-size: 19px; font-weight: 600; }
 .sw:hover { background: var(--soft); }
 .sw:active { background: var(--soft); text-decoration: underline; }
 
-.sl { display: grid; grid-template-columns: 1fr auto; }
+.sl { display: grid; grid-template-columns: 1fr auto; row-gap: 8px; }
 .range { grid-column: 1 / -1; -webkit-appearance: none; appearance: none; width: 100%; height: 44px; border-radius: 8px; background: linear-gradient(90deg, var(--mark) calc(var(--at) * 100%), var(--edge) 0) center / 100% 6px no-repeat; }
 .range::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); }
 .range:active::-webkit-slider-thumb { outline: 4px solid var(--mark); }
@@ -49,6 +49,7 @@ h2, h3 { font-size: 19px; font-weight: 600; }
 .in:hover { background: var(--soft); }
 .in::placeholder { color: var(--edge); font-style: italic; }
 .in[aria-invalid="true"] { border: 3px solid var(--ink); }
+.f label { display: block; margin-bottom: 6px; } .f .in { margin-bottom: 6px; } /* the frame of the focus has its place */
 .under { min-height: 24px; }
 .wrong { font-weight: 600; }
 .under :first-child:has(+ .wrong:not([hidden])) { display: none; }
