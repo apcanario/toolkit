@@ -185,7 +185,7 @@ def markup():
     cross = '<i class="cross"></i>'
     out["toast"] = f'''<div data-el="toast"><div data-el="note" class="note">{svg("lamp said", circle(92, "far"), path(arc(64, 5, 175) + arc(64, 185, 355), "shut"), circle(22, "core"))}<span data-el="text"></span><button data-el="action" class="undo"></button><button data-el="close" class="shut-of">{cross}</button></div></div>
 <div class="air caster">
-  <button data-el="opener" class="opener">{svg("ring wave", circle(99, "faint"), path(ticks(92, 96, 7.500)), bars(86.5, 8, 48, .3, 8, 172), bars(86.5, 8, 48, .3, 188, 352))}</button>
+  <button data-el="opener" class="opener">{svg("ring wave", circle(99, "faint"), path(ticks(94, 97, 7.500)), bars(88.5, 7, 48, .3, 8, 172), bars(88.5, 7, 48, .3, 188, 352))}</button>
 </div>'''
     # the group "Form" of the board: the input of the sheet and the held word, in the states of an app
     line = lambda more="", cls="": f'  <div data-el="field" class="form-line"><label data-el="label"></label><input data-el="input" class="write{cls}">{more}</div>\n'
