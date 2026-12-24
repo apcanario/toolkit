@@ -1167,9 +1167,7 @@
     },
     "keys": {
      "state": "none",
-     "by": "ui/tests/lib-tasks.spec.ts",
-     "test": [],
-     "say": "not pressed by a test: Tab to the key; Enter and Space on the key: both are native"
+     "say": "no test presses Tab, Enter or Space on the key: all are native"
     },
     "wcag": {
      "state": "held",

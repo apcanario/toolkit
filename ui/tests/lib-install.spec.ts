@@ -35,19 +35,19 @@ for name in sorted(at.there):
 print(json.dumps(out))
 `, look], { encoding: 'utf8', maxBuffer: 1e8 }));
 
-for (const look of LOOKS) test(`${look}: each part alone has the styles of the gallery, in both modes, and the rest of the page keeps its own`, async ({ page }) => {
+for (const look of LOOKS) for (const mode of ['light', 'dark']) test(`${look}, ${mode}: each part alone has the styles of the gallery, and the rest of the page keeps its own`, async ({ page }) => {
   test.slow();
   await page.setViewportSize({ width: 800, height: 900 });
   await page.route('http://copy.test/**', r => r.fulfill({ contentType: 'text/html', body: '<!doctype html><html lang="en"><meta charset="utf-8"><title>x</title>' }));
   const all = Object.entries(pieces(look)) as [string, { html: string; css: string; layout: string; gallery: string }][];
   expect(all.length, '12 parts and the instruments').toBeGreaterThan(12);
-  for (const [form, one] of all) for (const mode of ['light', 'dark']) for (const open of one.html.includes(' popover') ? [false, true] : [false]) {
+  for (const [form, one] of all) for (const open of one.html.includes(' popover') ? [false, true] : [false]) {
     await page.goto('http://copy.test/');
     const wrong = await page.evaluate(async ([one, mode, open]) => {
       const still = '<style>*, *::before, *::after, *::backdrop { transition: none !important; animation: none !important; }</style>', mine = '<h2>A heading</h2><button>A button</button><p>Words</p>';
       const styles = (el: Element, pseudo?: string) => { const s = getComputedStyle(el, pseudo); return Object.fromEntries([...s].map(n => [n, s.getPropertyValue(n)])); };
       document.body.innerHTML = `<style>body { font: 17px serif; color: teal; margin: 0; } main { width: 330px; }</style>${still}<section>${mine}</section>`;
-      const own = () => [...document.querySelectorAll('section, section *')].map(e => JSON.stringify(Object.entries(styles(e)).filter(([n]) => !n.startsWith('--')))); // a name that a look registers is on each element
+      const own = () => [...document.querySelectorAll('body > section, body > section *')].map(e => JSON.stringify(Object.entries(styles(e)).filter(([n]) => !n.startsWith('--')))); // a name that a look registers is on each element
       const before = own();
       document.head.insertAdjacentHTML('beforeend', `<style>${one.layout}</style><style>${one.css}</style>`);
       document.documentElement.dataset.mode = mode;

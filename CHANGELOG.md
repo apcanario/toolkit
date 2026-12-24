@@ -8,6 +8,7 @@
 - The switchboard has 17 instruments: radar, bloom, strip, then sphere and thread, then the four of the handbook. The contrast test opens a window for as many as there are.
 - `ui/docs/`: the table of access has a line for each of the 13 new parts, and the table of browsers is built again. **The instruments want Safari 17.4 now, before 16.4:** the full filter asks `checkVisibility()`.
 - The template carries the new parts and the engine `file-out` (`template/carry.py`).
+- On the site two tables of a page have two names for a screen reader: axe found it on "Make a look". Two tests that opened all pages, or all parts in both modes, are one test for each now: they ran out of their time.
 
 ## 2026-12-24 — v0.30.0 (Step TPL-3: a start that waits for nobody, and one job for a small repo)
 **Files that the guard locks changed: each repo with the guard is behind after this.** The paste in `guard/README.md`. What the first product from the template (fnt) found, repaired.

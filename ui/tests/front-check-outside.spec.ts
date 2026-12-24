@@ -126,12 +126,12 @@ test('a tint is named a tint, in words, against the looks of this repo; one that
   rmSync(join(dir, 'instruments'), { recursive: true });
   const found = await run(dir), lines = found.faults.map(lineFor).join('\n');
   expect(found.faults.map(short), lines).toEqual(['tint']);
-  expect(lines).toMatch(/this is a tint of starter, not a look of its own: 1[012] of 12 parts/);
+  expect(lines).toMatch(/this is a tint of starter, not a look of its own: 1[789] of 19 parts/);
   expect(found.notes.join()).toMatch(/does not draw handpan/);
   writeFileSync(join(dir, 'app.toml'), `tint_of = "starter"\n${readFileSync(join(dir, 'app.toml'), 'utf8')}`);
   const said = await run(dir);
   expect(said.faults.map(lineFor)).toEqual([]);
-  expect(said.notes.join()).toMatch(/autumn is a tint of starter: 1[012] of 12 parts/);
+  expect(said.notes.join()).toMatch(/autumn is a tint of starter: 1[789] of 19 parts/);
 });
 
 test('an empty look is no look, two tints of one look stand beside each other, and part of a look is no tint', async ({ browser }, info) => {
