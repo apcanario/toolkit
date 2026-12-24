@@ -1,0 +1,3 @@
+# The input of the example. Make its file: see README.md
+title = "Four walks"
+values = [3, 5.5, 2, 8]

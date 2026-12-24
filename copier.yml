@@ -20,6 +20,11 @@ _skip_if_exists:
   - public/**
   - tests/**
   - fastlane/**
+  - /catalog.toml
+  - modules/**
+  - /pyproject.toml
+  - examples/**
+  - "{% if kind == 'engine' %}{{ package }}/**{% endif %}"
 
 # An old repo (adopt: true) gets only what cannot touch its app; drift/ repairs the rest (template/README.md).
 _exclude:
@@ -34,12 +39,25 @@ _exclude:
   - "{% if _copier_operation == 'update' %}/design/look.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/media.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/capacitor.config.json{% endif %}"
-  - "{% if _copier_operation == 'update' or kind == 'app' %}/www{% endif %}"
+  - "{% if _copier_operation == 'update' or kind != 'page' %}/www{% endif %}"
   - "{% if _copier_operation == 'update' %}/index.html{% endif %}"
   - "{% if _copier_operation == 'update' %}/src{% endif %}"
   - "{% if _copier_operation == 'update' %}/public{% endif %}"
   - "{% if _copier_operation == 'update' %}/tests{% endif %}"
   - "{% if _copier_operation == 'update' %}/fastlane{% endif %}"
+  - "{% if _copier_operation == 'update' %}/catalog.toml{% endif %}"
+  - "{% if _copier_operation == 'update' %}/modules{% endif %}"
+  - "{% if _copier_operation == 'update' %}/pyproject.toml{% endif %}"
+  - "{% if _copier_operation == 'update' %}/examples{% endif %}"
+  - "{% if _copier_operation == 'update' and kind == 'engine' %}/{{ package }}{% endif %}"
+  # An engine has no screen: no look, no pictures, no Node. A site has an offline shell of its own.
+  - "{% if kind == 'engine' %}/design{% endif %}"
+  - "{% if kind == 'engine' %}/backlog/03-design.md{% endif %}"
+  - "{% if kind == 'engine' %}/media.toml{% endif %}"
+  - "{% if kind == 'engine' %}/package.json{% endif %}"
+  - "{% if kind == 'engine' %}/playwright.config.mjs{% endif %}"
+  - "{% if kind == 'engine' %}/tools{% endif %}"
+  - "{% if kind == 'site' %}/tools/sw.js{% endif %}"
   - "{% if adopt %}/AGENTS.md{% endif %}"
   - "{% if adopt %}/CLAUDE.md{% endif %}"
   - "{% if adopt %}/README.md{% endif %}"
@@ -82,6 +100,8 @@ kind:
   choices:
     "One page, plain HTML": page
     "App: TypeScript and Vite, with controls, engines and a look": app
+    "Site of many pages: folders of Markdown and data, made by Python": site
+    "Engine with no screen: a Python package and a command": engine
   default: page
 
 targets:
@@ -92,6 +112,8 @@ targets:
     "Web, installable (PWA)": web
     Android: android
   default: [web]
+  validator: "{% if kind in ['site', 'engine'] and 'android' in targets %}only a page or an app has Android{% endif %}"
+  when: "{{ kind in ['page', 'app'] }}"
 
 app_id:
   type: str
@@ -114,7 +136,7 @@ look:
   help: "Which look does it start with?"
   choices: [none, academy, esc, grv, portfolio, ram, rcl, rdr, rlx, rstr, wado]
   default: none
-  when: "{{ kind == 'app' }}"
+  when: "{{ kind in ['app', 'site'] }}"
 
 adopt:
   type: bool
@@ -126,6 +148,12 @@ adopt:
 toolkit_dep:
   type: str
   default: "github:apcanario/toolkit#{{ _copier_conf.vcs_ref_hash }}"
+  when: false
+
+# Not asked. The Python package of an engine: its name with `_`, and never a digit first.
+package:
+  type: str
+  default: "{{ 'e' if name[:1] in '0123456789' else '' }}{{ name | replace('-', '_') }}"
   when: false
 
 # After the product's own lines are back in the files: the lock file, and the list of conflicts.
@@ -147,3 +175,4 @@ _tasks:
       - "--kind={{ kind }}"
       - "--engines={{ engines | join(',') }}"
       - "--look={{ look }}"
+      - "--package={{ package }}"

@@ -1,0 +1,111 @@
+"""Draws the pages: the only file with HTML in it. Yours. tools/build.py calls pages() and BLOCKS; what it gives you is described there (Site, Module, Page).
+
+`to(address)` is the way from the page that is drawn to another address: to("site.css"), to(module.address), to(page.address), to("") for the home.
+Never write an address with / at its start: the site can stand in a folder.
+"""
+from html import escape
+
+
+def pages(site):
+    """Each page of the site: {address: a function that gets `to` and gives the HTML}. Add your own here, as out["about/"] = ..."""
+    out = {"": lambda to: home(site, to), "offline/": lambda to: offline(site, to)}
+    for m in site.modules:
+        out[m.address] = lambda to, m=m: module(site, m, to)
+        for i, p in enumerate(m.pages):
+            out[p.address] = lambda to, m=m, i=i: page(site, m, i, to)
+    return out
+
+
+def shell(site, to, title, line, main, trail=""):
+    """What is round each page."""
+    name = title if title == site.title else f"{title} · {site.title}"
+    return f"""<!doctype html>
+<html lang="{escape(site.language)}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{escape(name)}</title>
+  <meta name="description" content="{escape(line)}">
+  <link rel="manifest" href="{to("manifest.webmanifest")}">
+  <link rel="icon" href="{to("icon.svg")}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{to("icon-192.png")}">
+  <link rel="stylesheet" href="{to("lib/lib.css")}">
+{%- if look != 'none' %}
+  <link rel="stylesheet" href="{to("look/look.css")}">
+{%- endif %}
+  <link rel="stylesheet" href="{to("tokens.css")}">
+  <link rel="stylesheet" href="{to("site.css")}">
+{%- if look != 'none' %}
+  {MODE}
+{%- endif %}
+  <script type="module" src="{to("site.js")}"></script>
+</head>
+<body>
+  <header class="top"><a href="{to("")}">{escape(site.title)}</a>{trail}</header>
+  <main>
+{main}
+  </main>
+</body>
+</html>
+"""
+{%- if look != 'none' %}
+
+
+# The look reads its mode from <html data-mode>. It follows the phone.
+MODE = ("<script>{ const dark = matchMedia('(prefers-color-scheme: dark)'), show = () => { document.documentElement.dataset.mode = "
+        "dark.matches ? 'dark' : 'light'; }; show(); dark.addEventListener('change', show); }</script>")
+{%- endif %}
+
+
+def head(title, line):
+    return f'<h1>{escape(title)}</h1>\n' + (f'<p class="lead">{escape(line)}</p>\n' if line else "")
+
+
+def rows(things, to, here=None):
+    """A list of modules or pages, each with its sentence."""
+    return '<ul class="rows">\n' + "".join(
+        f'<li><a href="{to(t.address)}"{" aria-current=page" if t is here else ""}><b>{escape(t.title)}</b>'
+        + (f"<span>{escape(t.line)}</span>" if t.line else "") + "</a></li>\n" for t in things) + "</ul>"
+
+
+def home(site, to):
+    return shell(site, to, site.title, site.line, head(site.title, site.line) + rows(site.modules, to))
+
+
+def module(site, m, to):
+    return shell(site, to, m.title, m.line, head(m.title, m.line) + rows(m.pages, to))
+
+
+def page(site, m, i, to):
+    p = m.pages[i]
+    # The one part that moves: site.js keeps the list open from page to page.
+    others = (f'<details data-part="disclosure" data-el="disclosure" id="others"><summary data-el="summary">Page {i + 1} of {len(m.pages)}</summary>\n'
+              f'<div data-el="body">{rows(m.pages, to, p)}</div></details>\n')
+    # A wide table scrolls in its own box, so the page does not.
+    body = p.body.replace("<table>", '<div class="scroll" tabindex="0"><table>').replace("</table>", "</table></div>")
+    steps = [(name, m.pages[j]) for name, j in (("Before", i - 1), ("Next", i + 1)) if 0 <= j < len(m.pages)]
+    turn = '<nav class="turn">' + "".join(f'<a href="{to(q.address)}"><span>{name}</span><b>{escape(q.title)}</b></a>' for name, q in steps) + "</nav>"
+    return shell(site, to, p.title, p.line, f"{head(p.title, p.line)}{others}<article>\n{body}\n</article>\n{turn if steps else ''}",
+                 f'<a href="{to(m.address)}">{escape(m.title)}</a>')
+
+
+def offline(site, to):
+    words = "This page is not on your device yet. Open it one time with a network, and it stays."
+    return shell(site, to, "No network", words, head("No network", words) + rows(site.modules, to))
+
+
+# ---------- the blocks of a page in JSON: {"<name>": value} in its `body`. Add your own. ("text" is Markdown and is always there.) ----------
+
+def table(value):
+    """{"head": ["Year", "Metres"], "rows": [[1998, 12], ...]}"""
+    line = lambda cells, tag: "<tr>" + "".join(f"<{tag}>{escape(str(c))}</{tag}>" for c in cells) + "</tr>"
+    return f'<table><thead>{line(value["head"], "th")}</thead><tbody>{"".join(line(r, "td") for r in value["rows"])}</tbody></table>'
+
+
+def picture(value):
+    """{"file": "hill.svg", "alt": "what a person who cannot see it must know", "caption": "optional"}"""
+    under = f'<figcaption>{escape(value["caption"])}</figcaption>' if value.get("caption") else ""
+    return f'<figure><img src="{escape(value["file"])}" alt="{escape(value["alt"])}">{under}</figure>'
+
+
+BLOCKS = {"table": table, "picture": picture}

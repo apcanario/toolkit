@@ -1,0 +1,27 @@
+"""The command: reads one file, writes one file. The work is in make.py."""
+import argparse
+import pathlib
+import sys
+
+from . import VERSION, Fault, make, read
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="{{ name }}", description={{ (description or title) | tojson }})
+    ap.add_argument("input", type=pathlib.Path, help="a TOML file, as examples/first.toml")
+    ap.add_argument("--out", type=pathlib.Path, required=True, metavar="FILE", help="the file to write; its folder is made")
+    ap.add_argument("--version", action="version", version=VERSION)
+    args = ap.parse_args(argv)
+    try:
+        result = make(read(args.input.read_text(encoding="utf-8")))
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(result, encoding="utf-8", newline="\n")
+    except (Fault, OSError, UnicodeDecodeError) as e:
+        print(f"{{ name }}: {args.input}: {e}", file=sys.stderr)
+        return 1
+    print(f"{args.out}: {len(result.encode())} bytes")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

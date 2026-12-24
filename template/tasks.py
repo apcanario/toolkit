@@ -131,6 +131,57 @@ def first_page(repo, look):
         item.write_text(item.read_text(encoding="utf-8").replace(old, new), encoding="utf-8", newline="\n")
 
 
+def first_site(repo, look):
+    """Day one of a site: the part of ui/lib/ that it has, its look, or else the two fonts of its plain style."""
+    import json
+    sys.path.insert(0, str(TOOLKIT / "ui"))
+    import take
+    take.take(["disclosure"], repo / "lib")
+    if look == "none":
+        fonts = TOOLKIT / "ui" / "fronts" / "academy" / "fonts"
+        (repo / "src" / "fonts").mkdir(exist_ok=True)
+        for name in ("dm-sans-latin-400-normal.woff2", "dm-sans-latin-600-normal.woff2", "OFL-DMSans.txt"):
+            shutil.copyfile(fonts / name, repo / "src" / "fonts" / name)
+    else:
+        take_look(repo, look)
+        roles = json.loads((TOOLKIT / "ui" / "fronts" / look / "roles.json").read_text(encoding="utf-8"))
+        names = {"ground": GROUND.get(look, roles["ground"]), "text": roles["text"], "quiet": roles["text"], "accent": roles["accent"], "line": roles["line"]}
+        own = "".join(f"  --{mine}: var(--{its});\n" for mine, its in names.items() if mine != its)
+        (repo / "src" / "tokens.css").write_text(
+            f"/* The names that site.css uses, from look/look.css (the look `{look}`: colours, ground, type, light and dark). Yours. */\n:root {{\n{own}}}\n",
+            encoding="utf-8", newline="\n")
+    words(repo, SITE_WORDS)
+
+
+SITE_WORDS = {"03-design.md": [("www/tokens.css", "src/")], "04-slice-1.md": [("www/, tests/", "modules/, src/, tests/"), ("path through the app", "path through the site")]}
+ENGINE_WORDS = {"04-slice-1.md": [
+    ("blocked_by: [03-design]", "blocked_by: [02-plan]"),
+    ("a person can do the first thing of the plan on the phone, and", "the command makes the first real file of the plan, and"),
+    ("path through the app", "path through the engine"),
+    (" It also adds the nightly full run: `python3 node_modules/toolkit/template/tasks.py nightly` (a change in `.github/` needs the label `guard-change` on the pull request).", "")]}
+
+
+def words(repo, changes):
+    """The first items of the board, in the words of this kind."""
+    for name, pairs in changes.items():
+        item = repo / "backlog" / name
+        text = item.read_text(encoding="utf-8")
+        for old, new in pairs:
+            text = text.replace(old, new)
+        item.write_text(text, encoding="utf-8", newline="\n")
+
+
+def first_engine(repo, package):
+    """Day one of an engine: the file that its example makes, and the folder names on the board."""
+    import keyword
+    if package in sys.stdlib_module_names or keyword.iskeyword(package) or package in ("tests", "examples", "scripts", "docs", "backlog", "marketing", "portfolio"):
+        sys.exit(f"template: an engine cannot have the name {package}: Python or this repo uses it. Delete the folder and take another name")
+    run(sys.executable, "-m", package, "examples/first.toml", "--out", "examples/first.svg")
+    text = (repo / "backlog" / "04-slice-1.md").read_text(encoding="utf-8")
+    (repo / "backlog" / "04-slice-1.md").write_text(text.replace("www/, tests/", f"{package}/, tests/"), encoding="utf-8", newline="\n")
+    words(repo, ENGINE_WORDS)
+
+
 def changelog(repo):
     """`paths.changelog` of the profile, else docs/CHANGELOG.md."""
     try:
@@ -187,7 +238,7 @@ def after(repo, adopt):
 
 def main(argv):
     operation, options = argv[0], dict(a.lstrip("-").split("=", 1) for a in argv[1:] if "=" in a)
-    adopt, android = options.get("adopt") == "True", options.get("android") == "True"
+    adopt, android, kind = options.get("adopt") == "True", options.get("android") == "True", options.get("kind", "page")
     repo = pathlib.Path.cwd()
     if operation == "after":
         return after(repo, adopt)
@@ -216,17 +267,23 @@ def main(argv):
         release(repo)
         if adopt:
             return 0
-        flows(repo)
-        if options.get("kind") == "app":
+        if kind != "engine":
+            flows(repo)
+        if kind == "app":
             copies(repo, [e for e in options["engines"].split(",") if e], options["look"])
             first_page(repo, options["look"])
+        if kind == "site":
+            first_site(repo, options["look"])
+        if kind == "engine":
+            first_engine(repo, options["package"])
         run(sys.executable, ".agent/board.py", "view")
-        run("npm", "install", "--no-fund", "--no-audit")
+        if kind != "engine":
+            run("npm", "install", "--no-fund", "--no-audit")
         if android:
             run("npx", "cap", "add", "android")
     else:
         release(repo)
-        if not adopt:
+        if not adopt and kind != "engine":
             flows(repo)
     if operation == "update" and subprocess.run([sys.executable, str(guard), str(repo), "--check"]).returncode:
         print(f"template: the guard is behind. It is not changed by an update (deny rules): with Pedro's yes, run\n"
