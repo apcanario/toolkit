@@ -3,7 +3,7 @@
    Here: ../components.css:62-71 ("Switch"). */
 .sg-row { --c: var(--work); } .sg-row:nth-of-type(3n + 2) { --c: var(--coaching); } .sg-row:nth-of-type(3n) { --c: var(--sports); }
 .sg-name { font: 400 18px/1 var(--head); text-transform: uppercase; }
-.sg-step { background: var(--ground); color: var(--text); font: 400 17px/1 var(--head); box-shadow: inset 0 0 0 1px var(--line), 0 0 0 1px var(--line); align-items: start !important; justify-items: start !important; padding: 6px 0 0 7px !important; }
+.sg-step { background: var(--ground); color: var(--text); font: 400 17px/1 var(--head); box-shadow: inset 0 0 0 1px var(--line), 0 0 0 1px var(--line); align-items: start !important; justify-items: start !important; padding: 9px 0 0 10px !important; }
 .sg-step[aria-pressed="true"] { background: var(--c); color: var(--press); }
 .sg-step[aria-pressed="true"]::after { content: ""; position: absolute; right: 4px; bottom: 3px; width: 26px; height: 26px; background: var(--press); clip-path: polygon(18% 50%, 28% 40%, 43% 55%, 73% 24%, 83% 34%, 43% 75%); }
 /* a beat begins at a heavy rule */
