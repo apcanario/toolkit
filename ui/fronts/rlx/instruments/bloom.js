@@ -37,9 +37,10 @@ export const look = {
       const own = chosen?.line === k, wide = own ? 4 : 2, ink = c[BALLS[k % 5]];
       let was = null;
       for (const [rim, by] of [[c['on-body'], 1], [ink, 0]]) { if (by && !own) continue; was = null; g.fillStyle = rim; walk(past, k, 0, head, (x, v) => { const top = Math.min(v, was ?? v), foot = Math.max(v, was ?? v); g.fillRect(x, top - (wide >> 1) - by, 1, foot - top + wide + 2 * by); was = v; }); }
-      g.fillStyle = c.ink; walk(next, k, head, d(view.w), (x, v) => { if (own ? x % 4 < 2 : x % 3 === 0) g.fillRect(x, v - +own, 1, 1 + +own); });
+      // the dots go up and down with the line too, so that no step of it is a gap
+      let n = 0; was = null; g.fillStyle = `color-mix(in srgb, ${ink} 66%, ${c.ink})`; walk(next, k, head, d(view.w), (x, v) => { const from = was ?? v, to = v < from ? -1 : 1; for (let q = was === null || v === from ? v : from + to; ; q += to) { if (own ? n % 4 < 2 : n % 3 === 0) g.fillRect(x, q - +own, 1 + +own, 1 + +own); n++; if (q === v) break; } was = v; });
     }
     g.fillStyle = c['on-body']; g.fillRect(head - 1, 0, 3, H); g.fillStyle = c.foam; g.fillRect(head, 0, 1, H);
-    for (let k = 0; k < lines; k++) { const v = y(heights[k]), own = chosen?.line === k; if (own) { g.fillStyle = c.ink; disc(g, head, v, 7); g.fillStyle = c['sky-top']; disc(g, head, v, 6); } ball(g, head, v, 4, c[BALLS[k % 5]], c['on-body'], c); }
+    for (let k = 0; k < lines; k++) { const v = y(heights[k]), own = chosen?.line === k; if (own) { g.fillStyle = c.ink; disc(g, head, v, 5); g.fillStyle = c['sky-top']; disc(g, head, v, 4); } ball(g, head, v, 3, c[BALLS[k % 5]], c['on-body'], c); }
   },
 };

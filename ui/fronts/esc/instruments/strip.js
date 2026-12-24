@@ -1,4 +1,4 @@
-// esc: pearls in a trough.
+// esc: lights in a trough, and one pearl.
 const INKS = ['step-of', 'light-of', 'pearl-a', 'pearl-b', 'pearl-c'];
 /** The canvas in the size of the view, empty, and the inks of the look. Nothing while the tile is out of the page, or an ink is not there yet. */
 function pen(part, { w, h }) {
@@ -21,9 +21,10 @@ export const look = {
     const [g, c] = pen(part, view);
     if (!g) return;
     const other = others(part);
-    for (const { x, on } of clearOf(view, 10)) { g.fillStyle = on ? c['light-of'] : c['step-of']; g.beginPath(); g.roundRect(x - (on ? 1.25 : 0.5), on ? 6 : 12, on ? 2.5 : 1, on ? 16 : 4, 1); g.fill(); }
+    for (const { x, on } of clearOf(view, 10)) { g.fillStyle = on ? c['light-of'] : c['step-of']; g.beginPath(); g.roundRect(x - (on ? 0.75 : 0.5), on ? 7 : 12, on ? 1.5 : 1, on ? 14 : 4, 1); g.fill(); }
     for (const { i, x } of view.notes) {
-      const [a, b] = other[i] ? [5.5, 11] : [6.5, 6.5], pearl = g.createRadialGradient(x - 2.5, 14 - b * 0.4, 0, x, 14, b + 1);
+      if (!other[i]) { g.fillStyle = c['light-of']; g.beginPath(); g.roundRect(x - 3.5, 4, 7, 20, 3.5); g.fill(); continue; }
+      const a = 8, b = 8, pearl = g.createRadialGradient(x - 2.5, 14 - b * 0.4, 0, x, 14, b + 1);
       pearl.addColorStop(0, c['pearl-a']); pearl.addColorStop(0.45, c['pearl-a']); pearl.addColorStop(1, c['pearl-b']);
       g.fillStyle = pearl; g.strokeStyle = c['pearl-c']; g.lineWidth = 1.5; g.beginPath(); g.roundRect(x - a, 14 - b, 2 * a, 2 * b, a); g.fill(); g.stroke();
     }

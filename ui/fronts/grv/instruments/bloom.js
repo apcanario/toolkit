@@ -32,9 +32,9 @@ export const look = {
     g.fillStyle = c.wtx; g.fillRect(head - 1, 0, 2, h);
     for (let k = 0; k < lines; k++) {
       const v = y(heights[k]), own = chosen?.line === k;
-      g.fillStyle = c.win; g.beginPath(); g.arc(head, v, own ? 15 : 12, 0, TAU); g.fill();
-      g.fillStyle = c[HUES[k % 6]]; g.beginPath(); g.arc(head, v, own ? 12.5 : 9.5, 0, TAU); g.fill();
-      if (own) { g.strokeStyle = c.orange; g.lineWidth = 4; g.beginPath(); g.arc(head, v, 16.5, 0, TAU); g.stroke(); }
+      g.fillStyle = c.win; g.beginPath(); g.arc(head, v, own ? 12 : 10, 0, TAU); g.fill();
+      g.fillStyle = c[HUES[k % 6]]; g.beginPath(); g.arc(head, v, own ? 9 : 7.5, 0, TAU); g.fill();
+      if (own) { g.strokeStyle = c.orange; g.lineWidth = 3; g.beginPath(); g.arc(head, v, 12, 0, TAU); g.stroke(); }
     }
   },
 };

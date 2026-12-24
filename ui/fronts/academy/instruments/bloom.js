@@ -21,7 +21,7 @@ export const look = {
     const { w, h, head, y, lines, heights, stages, past, next, chosen } = view, foot = h - 14, tone = k => c[TONES[k % 6]];
     g.fillStyle = c.line; for (let v = 14; v < foot; v += (foot - 14) / 8) g.fillRect(0, Math.round(v), w, 1);
     for (const s of stages) {
-      if (s.stage === chosen?.stage) { g.fillStyle = c.gold; g.globalAlpha = 0.12; g.fillRect(s.from, 0, s.to - s.from, foot); g.globalAlpha = 1; g.fillRect(s.from, 0, 2, foot); g.fillRect(s.to - 2, 0, 2, foot); g.fillRect(s.from, foot - 4, s.to - s.from, 4); }
+      if (s.stage === chosen?.stage) { g.fillStyle = c.fg; g.globalAlpha = 0.09; g.fillRect(s.from, 0, s.to - s.from, foot); g.globalAlpha = 1; g.fillRect(s.from, 0, 1.5, foot); g.fillRect(s.to - 1.5, 0, 1.5, foot); g.fillRect(s.from, foot - 4, s.to - s.from, 4); }
       g.fillStyle = c['line-2']; g.fillRect(Math.round(s.from), 0, 1, foot); g.fillStyle = c.muted; for (let q = 0; q < 4; q++) g.fillRect(Math.round(s.from + (s.to - s.from) * q / 4), foot, 1, q ? 4 : 9);
     }
     // the ground under a line that was measured, as far as the next one
@@ -37,8 +37,8 @@ export const look = {
     const diamond = (v, d) => { g.beginPath(); g.moveTo(head, v - d); g.lineTo(head + d, v); g.lineTo(head, v + d); g.lineTo(head - d, v); g.closePath(); };
     for (let k = 0; k < lines; k++) {
       const v = y(heights[k]), own = chosen?.line === k;
-      if (own) { diamond(v, 17); g.fillStyle = c.card; g.fill(); g.strokeStyle = c.fg; g.lineWidth = 1.5; g.stroke(); }
-      diamond(v, 10); g.fillStyle = tone(k); g.fill(); g.strokeStyle = c.card; g.lineWidth = 2; g.stroke();
+      if (own) { diamond(v, 13); g.fillStyle = c.card; g.fill(); g.strokeStyle = c.fg; g.lineWidth = 1.5; g.stroke(); }
+      g.beginPath(); g.arc(head, v, own ? 5 : 6, 0, Math.PI * 2); g.fillStyle = tone(k); g.fill(); g.strokeStyle = c.card; g.lineWidth = 2; g.stroke();
     }
   },
 };

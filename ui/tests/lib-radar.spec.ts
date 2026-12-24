@@ -359,6 +359,22 @@ test('each look draws a very small radar with many rings, one with no ring and n
   }
 });
 
+test('rstr: a seed deals the patterns of the poster: the same seed gives the same picture, another one another picture', async ({ page }) => {
+  await serve(page, () => '<!doctype html><title>looks</title><body style="margin:0;background:#888">');
+  await page.goto('http://radar.test/page.html');
+  for (const part of PARTS) {
+    await stand(page, 'rstr', 'light', part);
+    const picture = (seed: string | null) => page.evaluate(seed => {
+      const { shadow, drawn } = window as any, own = shadow.querySelector('[data-part]');
+      if (seed === null) delete own.dataset.seed; else own.dataset.seed = seed;
+      drawn(); return shadow.querySelector('canvas').toDataURL() as string;
+    }, seed);
+    const all: string[] = []; for (const seed of [null, '1', '4', '9', '1', null]) all.push(await picture(seed));
+    expect(all[5] === all[0] && all[4] === all[1], `${part}: the same seed`).toBe(true);
+    expect(new Set(all).size, `${part}: other seeds`).toBeGreaterThan(2);
+  }
+});
+
 // ---- the page of all looks ----
 const songs = async (page: Page) => { await page.route('http://songs.test/**', r => r.fulfill({ contentType: 'text/html', body: read(PAGE) })); await page.goto('http://songs.test/'); };
 const cell = (look: string, part: string) => `.host[data-look="${look}"][data-kind="${part}"]`;

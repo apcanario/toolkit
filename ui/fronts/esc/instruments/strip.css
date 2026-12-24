@@ -1,4 +1,4 @@
-/* esc, the strip: the trough of a slider with a pearl for each voice in it. The steps of the chord are lit, and the bass is a long pearl.
+/* esc, the strip: the trough of a slider with a slim light for each voice in it. The steps of the chord are thin lines, and the bass is the one pearl.
    From github.com/apcanario/esc at 167b026: front/parts.css:7 (.sink), :14-28 (the trough and the pearl). */
 .pool-of { --base: linear-gradient(170deg, var(--b1), color-mix(in srgb, var(--b1), var(--b2)) 55%, var(--b2)); border-radius: var(--card-radius); overflow: hidden; color: var(--fg); font: 400 var(--text-m)/1.4 var(--font); }
 .strip-of { box-sizing: border-box; display: grid; align-content: center; height: 100%; padding: 0 12px; }

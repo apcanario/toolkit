@@ -277,24 +277,25 @@ What is decided, and is the same in each look:
 - A hit is at its dot, gone with its note. Five at once change less than 6 % of the picture.
 - On and off, what was and what comes, the stage and the line that are picked, and the bass differ with no colour. rdr alone has the 4 % tint of its app for a stage.
 - Nothing goes by itself: the music goes for 16 s after a hand.
+- One hero for each look: its own idea stands at full strength on one part, the radar in most (the bloom in eightbit and minimal), and by small means on the two others. Marks have 44 px for the finger, and 14 to 21 px of ink. scifi and fantasy may be drawn again; they are simple.
 
 The file and the line of the app, at the commit in the first comment of each CSS. rdr was opened at its commit; the lines of the other apps are those that steps I2 to I6 found and wrote down.
 
 | Look | Radar | Its model | Bloom and strip | Their model |
 |---|---|---|---|---|
-| esc | the pan of glass, a groove for each ring, pearls with their light behind them | `style.css:43-53`, `front/parts.css:14-28`, `engine/main.js:151` | troughs full of light up to the pearl; a trough with pearls | `front/parts.css:14-28`, `engine/scenes/tide.js:38` |
-| ram | five hues held by round rules, black boxes that open when they sound | `www/css/app.css:452`, `:525` | bands with a hue, or empty; boxes on a rule | `www/css/app.css:88`, `:525` |
-| wado | the floor of a kata; a belt behind each place, the red sun on a mark and on a hit | `index.html:2094`, `:4196`, `:2700` | belts, thin ways and knots; places on a way | `index.html:4196`, `:300` |
+| esc | the pan of glass, a groove for each ring, pearls with their light behind them | `style.css:43-53`, `front/parts.css:14-28`, `engine/main.js:151` | troughs full of light up to the pearl; slim lights in a trough, the bass is the pearl | `front/parts.css:14-28`, `engine/scenes/tide.js:38` |
+| ram | five hues held by round rules, black boxes that open when they sound | `www/css/app.css:452`, `:525` | bands with a hue, then thin rules; boxes under a rule | `www/css/app.css:88`, `:525` |
+| wado | the floor of a kata; a belt behind each place, the red sun on a mark, a red ring on a hit | `index.html:2094`, `:4196`, `:2700` | ways in the colours of the grades; places on a way, the knot is the bass | `index.html:1584`, `:300` |
 | rdr | as it is in the app | `screen.js:100-135` | as they are in the app | `screen.js:45-70`, `:137-144` |
-| academy | an object as contour lines, bold behind a diamond; a small relief is a hit | `kit/viz.py:3601`, `:2930` | a chart, dashed where it is planned; diamonds on an axis | `kit/viz.py:2632`, `:1353`, `:2930` |
-| rstr | a poster of heavy rings, a halftone behind a red disc | `src/engine/graphics/disc.ts:13`, `dots.ts:19`, `crosshairs.ts:33` | bands and dots, a screen over what is picked; discs on rules | `graphics/bars.ts:7`, `dots.ts:19` |
-| rlx | balls on the pool table, a button of the arcade for each mark | `ui/fronts/rlx/components.css`, "Choice" | balls over the shore, and on a shelf | the same, "Choice", "A body" |
+| academy | an object as contour lines, bold behind a diamond; a small relief is a hit | `kit/viz.py:3601`, `:2930` | a chart, dashed where it is planned, with points; small diamonds on an axis | `kit/viz.py:2632`, `:1353`, `:2930` |
+| rstr | a poster of rings, a seed deals each its pattern; red discs with a wedge | `src/engine/graphics/rings.ts`, `disc.ts:13`, `rulings.ts`, `crosshairs.ts:33` | bands, and a pattern from the seed for what comes; slips with a pattern of the seed | `graphics/bars.ts:7`, `rulings.ts`, `dots.ts:19` |
+| rlx | balls on the pool table, a button of the arcade for each mark | `ui/fronts/rlx/components.css`, "Choice" | lines over the shore, dots where they will go; pegs on a shelf | the same, "Choice", "A body" |
 | grv | a round window with the caps of the faders, the pads round it | `src/style.css:906`, `src/ui/tabs/DeskPads.tsx:66` | the window of the arranger; caps on a scale | `src/ui/lanes.tsx:50`, `src/style.css:4056` |
-| portfolio | one peak of the map; orange plates go round on its contours | `tools/topo.py:642`, `:600` | a section through the land; plates on the edge of the map | `tools/topo.py:642`, `design/theme.css:200` |
-| rcl | points of the sphere that get near and large; red sounds | `ui/fronts/rcl/components.css`, "The sphere" | points on threads; the moon is the bass | the same, "Slider", "Switch" |
-| minimal | thin circles, black discs, a bar cut off square; the red square of the hand is a hit | `ui/concepts/minimal/components.css:66` | a bar for what was, a line for what comes | the same, "Slider", "Tabs" |
+| portfolio | one peak of the map; points go round on its contours, orange plates are the marks | `tools/topo.py:642`, `:600` | a section through the land at an orange rule; slips on the edge of the map | `tools/topo.py:642`, `design/theme.css:200` |
+| rcl | points of the sphere that get near and large; red sounds | `ui/fronts/rcl/components.css`, "The sphere" | threads, with points on the one that is picked; the moon is the bass | the same, "Slider", "Switch" |
+| minimal | thin circles, black discs, a bar cut off square; a hit is large and red | `ui/concepts/minimal/components.css:66` | bars of one unit to four, a line for what comes; discs on a scale | the same, "Slider", "Tabs" |
 | fantasy | a wheel of stone, brass in its grooves, the flame behind it | `ui/concepts/fantasy/components.css`, "Button", "The flame" | grooves with a flame up to the rail; brass in a slot | the same, "Slider" |
 | scifi | rings of light, diamonds, the brackets lock on a hit | `ui/concepts/scifi/components.css`, "Slider", "Three panes" | beams through a scale; diamonds on a scale | the same, "A pane" |
-| eightbit | the big wheel of the fair, its cabins are lamps, a window for each mark | `ui/concepts/eightbit/components.css`, "The slot" | gulls on wires over the street, and on the roof | the same, "Slider" |
+| eightbit | the big wheel of the fair, its cabins are lamps, a window for each mark | `ui/concepts/eightbit/components.css`, "The slot" | gulls on wires over the street; chimneys on the roof | the same, "Slider" |
 
 To play: `docs/plans/lib-r/parts.html`, one music in 14 looks. `rdr-beside-app.jpg` has the app at the left and the look at the right; `equal.mjs` counts the difference.

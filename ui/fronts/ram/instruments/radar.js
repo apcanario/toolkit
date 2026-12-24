@@ -31,12 +31,12 @@ export const look = {
     });
     rings.forEach(({ radius: r, dots }, i) => {
       for (const { at, level } of dots) {
-        const long = Math.min(0.3, 56 / (TAU * r)), x = x0 + Math.cos(A(at)) * r, y = y0 + Math.sin(A(at)) * r, lit = level > 0.15, s = level > 0.55 ? 11 : lit ? 9 : 7;
+        const long = Math.min(0.3, 56 / (TAU * r)), x = x0 + Math.cos(A(at)) * r, y = y0 + Math.sin(A(at)) * r, lit = level > 0.15, s = level > 0.55 ? 9 : lit ? 8 : 6;
         g.strokeStyle = i === rings.length - 1 ? c.line : c.press; g.lineWidth = 7; g.beginPath(); g.arc(x0, y0, r, A(at - long), A(at)); g.stroke();
         // paper round the box, so that it stands clear of its rule in each hue
         g.fillStyle = c.stock; g.fillRect(x - s - 2, y - s - 2, 2 * s + 4, 2 * s + 4);
         g.fillStyle = c.press; g.fillRect(x - s, y - s, 2 * s, 2 * s);
-        if (lit) { g.fillStyle = c.stock; g.fillRect(x - s + 3.5, y - s + 3.5, 2 * s - 7, 2 * s - 7); g.fillStyle = c.press; g.fillRect(x - s + 7, y - s + 7, 2 * s - 14, 2 * s - 14); }
+        if (lit) { g.fillStyle = c.stock; g.fillRect(x - s + 2.5, y - s + 2.5, 2 * s - 5, 2 * s - 5); g.fillStyle = c.press; g.fillRect(x - s + 5.5, y - s + 5.5, 2 * s - 11, 2 * s - 11); }
       }
     });
   },

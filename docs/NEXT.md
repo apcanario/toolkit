@@ -1,7 +1,8 @@
 # Next
 
 **Radar, bloom and strip (2026-12-24, step LIB-R):** `ui/lib/instruments/{radar,bloom,strip}.js`, page `docs/plans/lib-r/parts.html`.
-- Pedro plays the page on a phone: is a hit quiet enough with all marks on, and which look is the weakest. The director said rlx, ram and academy; they were drawn again after that, and no director saw it.
+- Pedro plays the page on a phone: is a hit quiet enough with all marks on, and which look is the weakest. The last director said eightbit, minimal and esc; they were drawn again after that, and no director saw it. scifi and fantasy have the same motif in all three parts: they wait for their new drawing.
+- rstr: `data-seed` on a part deals another poster. An app gives its own seed.
 - rdr: `python3 ui/take.py tabs touch-pad radar bloom strip --into <rdr>/lib` from `main`, `git rm -r parts tests/parts.test.mjs`, `git apply docs/plans/lib-r/rdr.patch`. Its `npm test` was green on a copy, its pictures the same; its record of the style addresses needs the new names.
 - The portfolio takes the board again: all files of the board together, `board_turns.js` is new.
 - No key lets a strip go in "Strip in all looks": there is no radar beside it. It shows only, so nobody loses a function.

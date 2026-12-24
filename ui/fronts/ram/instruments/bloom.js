@@ -1,4 +1,4 @@
-// ram: bands with a hue or with none, and boxes on the rule of now.
+// ram: bands with a hue, thin rules, and boxes on the rule of now.
 const HUES = ['sports', 'coaching', 'work', 'personal', 'family'], INKS = [...HUES, 'line', 'ground'];
 /** The canvas in the size of the view, empty, and the inks of the look. Nothing while the tile is out of the page, or an ink is not there yet. */
 function pen(part, { w, h }) {
@@ -19,18 +19,19 @@ export const look = {
     const [g, c] = pen(part, view);
     if (!g) return;
     const { h, head, y, lines, heights, stages, past, next, chosen } = view;
-    for (const s of stages) if (s.stage === chosen?.stage) { g.fillStyle = c.line; g.fillRect(s.from, 0, 6, h); g.fillRect(s.to - 6, 0, 6, h); g.fillRect(s.from, 0, s.to - s.from, 16); g.fillRect(s.from, h - 16, s.to - s.from, 16); }
-    g.fillStyle = c.line; for (const s of stages) g.fillRect(Math.round(s.from) - 1, 0, 2, h);
-    for (let k = 0; k < lines; k++) for (const points of [past, next]) {
-      const wide = chosen?.line === k ? 20 : 13;
-      way(g, points, k, y); g.strokeStyle = c.ground; g.lineWidth = wide + 3; g.stroke();
+    for (const s of stages) if (s.stage === chosen?.stage) { g.fillStyle = c.line; g.globalAlpha = 0.14; g.fillRect(s.from, 0, s.to - s.from, h); g.globalAlpha = 1; g.fillRect(s.to - 1, 0, 2, h); }
+    g.fillStyle = c.line; for (const s of stages) g.fillRect(Math.round(s.from) - (s.stage === chosen?.stage ? 1 : 0.5), 0, s.stage === chosen?.stage ? 2 : 1, h);
+    for (let k = 0; k < lines; k++) {
+      const own = chosen?.line === k, wide = own ? 14 : 9;
+      way(g, next, k, y); g.strokeStyle = c.line; g.lineWidth = own ? 4 : 2; g.stroke();
+      way(g, past, k, y); g.strokeStyle = c.ground; g.lineWidth = wide + 3; g.stroke();
       g.strokeStyle = c.line; g.lineWidth = wide; g.stroke();
-      g.strokeStyle = points === past ? c[HUES[k % 5]] : c.ground; g.lineWidth = wide - 4; g.stroke();
+      g.strokeStyle = c[HUES[k % 5]]; g.lineWidth = wide - 4; g.stroke();
     }
     g.fillStyle = c.ground; g.fillRect(head - 5, 0, 10, h); g.fillStyle = c.line; g.fillRect(head - 3.5, 0, 7, h);
     for (let k = 0; k < lines; k++) {
-      const v = y(heights[k]), own = chosen?.line === k, s = own ? 13 : 10;
-      g.fillStyle = c.ground; g.fillRect(head - s - 1.5, v - s - 1.5, 2 * s + 3, 2 * s + 3); g.fillStyle = c.line; g.fillRect(head - s, v - s, 2 * s, 2 * s); g.fillStyle = own ? c.line : c[HUES[k % 5]]; g.fillRect(head - s + 3, v - s + 3, 2 * s - 6, 2 * s - 6);
+      const v = y(heights[k]), own = chosen?.line === k, s = own ? 11 : 7;
+      g.fillStyle = c.ground; g.fillRect(head - s - 1.5, v - s - 1.5, 2 * s + 3, 2 * s + 3); g.fillStyle = c.line; g.fillRect(head - s, v - s, 2 * s, 2 * s); g.fillStyle = own ? c.line : c[HUES[k % 5]]; g.fillRect(head - s + 2, v - s + 2, 2 * s - 4, 2 * s - 4);
       if (own) { g.strokeStyle = c.ground; g.lineWidth = 4; g.beginPath(); g.moveTo(head - 7, v); g.lineTo(head - 2, v + 5); g.lineTo(head + 8, v - 6); g.stroke(); }
     }
   },

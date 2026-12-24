@@ -1,4 +1,4 @@
-// ram: boxes on a rule.
+// ram: boxes under a rule.
 const HUES = ['sports', 'coaching', 'work', 'personal', 'family'], INKS = [...HUES, 'press', 'line', 'ground'];
 /** The canvas in the size of the view, empty, and the inks of the look. Nothing while the tile is out of the page, or an ink is not there yet. */
 function pen(part, { w, h }) {
@@ -21,10 +21,10 @@ export const look = {
     const [g, c] = pen(part, view);
     if (!g) return;
     const other = others(part);
-    g.fillStyle = c.line; g.fillRect(0, 25, view.w, 3);
-    for (const { x, on } of clearOf(view, 11)) g.fillRect(Math.round(x) - (on ? 1.5 : 0.5), on ? 9 : 20, on ? 3 : 1, on ? 16 : 5);
+    g.fillStyle = c.line; g.fillRect(0, 0, view.w, 3);
+    for (const { x, on } of clearOf(view, 11)) g.fillRect(Math.round(x) - (on ? 1.5 : 0.5), 3, on ? 3 : 1, on ? 16 : 5);
     for (const { i, x } of view.notes) {
-      const [a, top, foot] = other[i] ? [6, 0, 28] : [8, 4, 20];
+      const [a, top, foot] = other[i] ? [6, 0, 28] : [6, 9, 23];
       g.fillStyle = c.ground; g.fillRect(x - a - 2, top - 2, 2 * a + 4, foot - top + 4); g.fillStyle = c.line; g.fillRect(x - a, top, 2 * a, foot - top);
       if (!other[i]) { g.fillStyle = c[HUES[i % 5]]; g.fillRect(x - a + 2, top + 2, 2 * a - 4, foot - top - 4); }
     }

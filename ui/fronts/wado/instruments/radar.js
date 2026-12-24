@@ -1,5 +1,5 @@
-// wado: ways, belts and places. A hit: the place is the red sun for a moment, with one ring round it.
-const TAU = Math.PI * 2, BELTS = ['belt-white', 'accent-gold', 'accent-orange', 'accent-teal', 'belt-blue', 'belt-brown'], INKS = [...BELTS, 'surface-bg', 'text-dim', 'text-primary', 'accent', 'accent-ink'];
+// wado: ways, belts and places. A hit: one red ring round the place, for a moment.
+const TAU = Math.PI * 2, BELTS = ['belt-white', 'accent-gold', 'accent-orange', 'accent-teal', 'belt-blue', 'belt-brown'], INKS = [...BELTS, 'surface-bg', 'text-dim', 'text-primary', 'accent-ink'];
 /** The canvas in the size of the view, empty, and the inks of the look. Nothing while the tile is out of the page, or an ink is not there yet. */
 function pen(part, { w, h }) {
   const canvas = part.querySelector('canvas'), k = Math.min(2, devicePixelRatio || 1), W = Math.round(w * k), H = Math.round(h * k), style = getComputedStyle(part), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()]));
@@ -26,8 +26,8 @@ export const look = {
         belt(c['text-primary'], 11, r); belt(c[BELTS[i % 6]], 8.6, r);
         // the two seams of a belt
         g.globalAlpha = 0.34; belt('#000', 1, r - 1.6); belt('#000', 1, r + 1.6); g.globalAlpha = 1;
-        if (level > 0) { g.globalAlpha = Math.min(1, level * 1.6); g.strokeStyle = c['accent-ink']; g.lineWidth = 2.5; ring(x, y, 15); g.stroke(); g.globalAlpha = 1; }
-        g.fillStyle = level > 0.3 ? c.accent : c['surface-bg']; g.strokeStyle = level > 0.3 ? c.accent : c['text-primary']; g.lineWidth = 2.4; ring(x, y, 7.5); g.fill(); g.stroke();
+        if (level > 0) { g.globalAlpha = Math.min(1, level * 1.6); g.strokeStyle = c['accent-ink']; g.lineWidth = 3.5; ring(x, y, 15); g.stroke(); g.globalAlpha = 1; }
+        g.fillStyle = c['surface-bg']; g.strokeStyle = c['text-primary']; g.lineWidth = 2.4; ring(x, y, 7.5); g.fill(); g.stroke();
       }
     });
   },

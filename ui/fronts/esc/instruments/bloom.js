@@ -27,15 +27,15 @@ export const look = {
     for (let k = 0; k < lines; k++) {
       const wide = chosen?.line === k ? 3 : 0;
       // the empty trough: a cut, and the light on its lower side
-      way(g, next, k, v => y(v) + 1.6); g.strokeStyle = c['edge-of']; g.lineWidth = 7 + wide; g.stroke();
-      way(g, next, k, y); g.strokeStyle = c.cut; g.lineWidth = 7 + wide; g.stroke();
-      way(g, past, k, y); g.stroke();
+      way(g, next, k, v => y(v) + 1.6); g.strokeStyle = c['edge-of']; g.lineWidth = 3.5 + wide / 2; g.stroke();
+      way(g, next, k, y); g.strokeStyle = c.cut; g.lineWidth = 3.5 + wide / 2; g.stroke();
+      way(g, past, k, y); g.lineWidth = 7 + wide; g.stroke();
       way(g, past, k, y); g.strokeStyle = c['light-of']; g.lineWidth = 4 + wide; g.stroke();
     }
     g.fillStyle = c.line; g.fillRect(head - 1, 14, 2, h - 28);
     for (let k = 0; k < lines; k++) {
-      const v = y(heights[k]), own = chosen?.line === k, r = own ? 10 : 7.5, pearl = g.createRadialGradient(head - r * 0.35, v - r * 0.4, 0, head, v, r + 0.5);
-      if (own) { g.strokeStyle = c.ring; g.lineWidth = 3; g.beginPath(); g.arc(head, v, 16, 0, TAU); g.stroke(); }
+      const v = y(heights[k]), own = chosen?.line === k, r = own ? 8 : 6.5, pearl = g.createRadialGradient(head - r * 0.35, v - r * 0.4, 0, head, v, r + 0.5);
+      if (own) { g.strokeStyle = c.ring; g.lineWidth = 2.5; g.beginPath(); g.arc(head, v, 12.5, 0, TAU); g.stroke(); }
       pearl.addColorStop(0, c['pearl-a']); pearl.addColorStop(0.45, c['pearl-a']); pearl.addColorStop(1, c['pearl-b']);
       g.fillStyle = pearl; g.strokeStyle = c['pearl-c']; g.lineWidth = 1.5; g.beginPath(); g.arc(head, v, r, 0, TAU); g.fill(); g.stroke();
     }

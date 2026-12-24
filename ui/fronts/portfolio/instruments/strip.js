@@ -1,4 +1,4 @@
-// portfolio: plates on the edge of a map.
+// portfolio: slips on the edge of a map.
 const INKS = ['ink', 'orange', 'ground'];
 /** The canvas in the size of the view, empty, and the inks of the look. Nothing while the tile is out of the page, or an ink is not there yet. */
 function pen(part, { w, h }) {
@@ -23,6 +23,6 @@ export const look = {
     const other = others(part), plate = (x, top, wide, high, ink) => { g.fillStyle = ink; g.fillRect(x - wide / 2, top, wide, high); };
     g.fillStyle = c.ink; g.fillRect(0, 25, view.w, 3);
     for (const { x, on } of clearOf(view, 11)) g.fillRect(x - (on ? 1.5 : 0.75), on ? 6 : 18, on ? 3 : 1.5, on ? 20 : 8);
-    for (const { i, x } of view.notes) if (other[i]) { plate(x, 0, 20, 28, c.ground); plate(x, 0, 16, 28, c.ink); plate(x, 12.75, 9, 2.5, c.ground); plate(x, 9.5, 2.5, 9, c.ground); } else { plate(x, 2, 20, 20, c.ground); plate(x, 4, 16, 16, c.ink); plate(x, 6, 12, 12, c.orange); }
+    for (const { i, x } of view.notes) if (other[i]) { plate(x, 0, 20, 28, c.ground); plate(x, 0, 14, 28, c.ink); } else { plate(x, 0, 13, 23, c.ground); plate(x, 2, 9, 21, c.ink); plate(x, 3.5, 6, 18, c.orange); }
   },
 };

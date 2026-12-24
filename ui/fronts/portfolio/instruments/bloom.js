@@ -21,8 +21,8 @@ export const look = {
     const { w, h, head, y, lines, heights, stages, past, next, chosen } = view;
     for (const s of stages) {
       if (s.stage === chosen?.stage) {
-        g.save(); g.beginPath(); g.rect(s.from, 0, s.to - s.from, h); g.clip(); g.strokeStyle = c.orange; g.lineWidth = 2; g.beginPath(); for (let v = -(s.to - s.from); v < h; v += 17) { g.moveTo(s.from, v + (s.to - s.from)); g.lineTo(s.to, v); } g.stroke(); g.restore();
-        g.fillStyle = c.orange; g.fillRect(s.from, 0, 6, h); g.fillRect(s.to - 6, 0, 6, h); g.fillRect(s.from, h - 14, s.to - s.from, 11);
+        g.fillStyle = c.orange; g.globalAlpha = 0.18; g.fillRect(s.from, 0, s.to - s.from, h); g.globalAlpha = 1; g.fillRect(s.from, 0, 3, h);
+        g.save(); g.beginPath(); g.rect(s.from, h - 24, s.to - s.from, 14); g.clip(); g.strokeStyle = c.orange; g.lineWidth = 2; g.beginPath(); for (let x = s.from - 14; x < s.to; x += 7) { g.moveTo(x, h - 10); g.lineTo(x + 14, h - 24); } g.stroke(); g.restore();
       }
       g.fillStyle = c.ink; g.fillRect(s.from - 0.75, 0, 1.5, 12); g.fillRect(s.from - 0.75, h - 26, 1.5, 26); for (let q = 1; q < 5; q++) g.fillRect(s.from + (s.to - s.from) * q / 5 - 0.75, h - 9, 1.5, 9);
     }
@@ -30,17 +30,15 @@ export const look = {
     g.strokeStyle = c.ink;
     for (let k = 0; k < lines; k++) {
       const own = chosen?.line === k;
-      // the lines of height under a ridge: they come nearer to a plain line with the depth
-      g.lineWidth = 1; for (const [points, alpha] of [[past, 0.5], [next, 0.2]]) for (const by of [7, 13]) { g.globalAlpha = alpha; way(g, points, k, v => y(v) + by); g.stroke(); }
-      g.globalAlpha = 1; way(g, next, k, y); g.lineWidth = own ? 4 : 1.8; g.stroke();
+      way(g, next, k, y); g.lineWidth = own ? 4 : 1.8; g.stroke();
       way(g, past, k, y); g.lineWidth = own ? 11 : 4.5; g.stroke();
       if (own) { g.strokeStyle = c.orange; g.lineWidth = 5; g.stroke(); g.strokeStyle = c.ink; }
     }
-    g.fillStyle = c.ground; g.fillRect(head - 3.5, 0, 7, h); g.fillStyle = c.ink; g.fillRect(head - 2, 0, 4, h);
+    g.fillStyle = c.ground; g.fillRect(head - 3.5, 0, 7, h); g.fillStyle = c.orange; g.fillRect(head - 2, 0, 4, h);
     for (let k = 0; k < lines; k++) {
-      const v = y(heights[k]), s = chosen?.line === k ? 14 : 10;
-      g.fillStyle = c.ground; g.fillRect(head - s - 2, v - s - 2, 2 * s + 4, 2 * s + 4); g.fillStyle = c.ink; g.fillRect(head - s, v - s, 2 * s, 2 * s); g.fillStyle = c.orange; g.fillRect(head - s + 2, v - s + 2, 2 * s - 4, 2 * s - 4);
-      g.fillStyle = c['on-orange']; g.fillRect(head - s * 0.5, v - 1.25, s, 2.5); g.fillRect(head - 1.25, v - s * 0.5, 2.5, s);
+      const v = y(heights[k]), own = chosen?.line === k, s = own ? 11 : 6;
+      g.fillStyle = c.ground; g.fillRect(head - s - 2, v - s - 2, 2 * s + 4, 2 * s + 4); g.fillStyle = c.ink; g.fillRect(head - s, v - s, 2 * s, 2 * s); if (!own) continue;
+      g.fillStyle = c.orange; g.fillRect(head - s + 2, v - s + 2, 2 * s - 4, 2 * s - 4); g.fillStyle = c['on-orange']; g.fillRect(head - s * 0.5, v - 1.25, s, 2.5); g.fillRect(head - 1.25, v - s * 0.5, 2.5, s);
     }
   },
 };

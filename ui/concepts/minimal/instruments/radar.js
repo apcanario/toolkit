@@ -1,4 +1,4 @@
-// minimal: a hit goes in steps, as all that moves in this look: an open square of the one red stands round the disc, then its corners, and it is gone.
+// minimal: a hit goes in steps, as all that moves in this look: the disc is large and in the one red, then less large, and then it is as before.
 const TAU = Math.PI * 2, INKS = ['ink', 'thin', 'hand'];
 /** The canvas in the size of the view, empty, and the inks of the look. Nothing while the tile is out of the page, or an ink is not there yet. */
 function pen(part, { w, h }) {
@@ -22,8 +22,7 @@ export const look = {
       for (const { at, level } of dots) {
         g.strokeStyle = c.ink; g.lineWidth = 6; g.beginPath(); g.arc(x0, y0, r, A(at - Math.min(0.3, 58 / (TAU * r))), A(at)); g.stroke();
         const x = x0 + Math.cos(A(at)) * r, y = y0 + Math.sin(A(at)) * r;
-        g.fillStyle = c.ink; g.beginPath(); g.arc(x, y, 10, 0, TAU); g.fill();
-        if (level > 0.15) { g.strokeStyle = c.hand; g.lineWidth = level > 0.5 ? 3.5 : 2; g.setLineDash(level > 0.5 ? [] : [6, 16, 6, 0]); g.beginPath(); g.rect(x - 14, y - 14, 28, 28); g.stroke(); g.setLineDash([]); }
+        g.fillStyle = level > 0.15 ? c.hand : c.ink; g.beginPath(); g.arc(x, y, level > 0.5 ? 12.5 : level > 0.15 ? 10.5 : 8, 0, TAU); g.fill();
       }
     }
   },

@@ -24,6 +24,6 @@ export const look = {
     g.fillStyle = c.muted; g.fillRect(0, 13.25, view.w, 1.5);
     for (const { x, on } of clearOf(view, 11)) { g.fillStyle = on ? c.fg : c.muted; g.fillRect(x - (on ? 0.9 : 0.5), on ? 3 : 14, on ? 1.8 : 1, on ? 22 : 5); }
     g.lineWidth = 2; g.strokeStyle = c.card;
-    for (const { i, x } of view.notes) { g.fillStyle = other[i] ? c.fg : c[TONES[i % 6]]; g.beginPath(); if (other[i]) g.rect(x - 4.5, 2, 9, 24); else { g.moveTo(x, 4.5); g.lineTo(x + 9.5, 14); g.lineTo(x, 23.5); g.lineTo(x - 9.5, 14); g.closePath(); } g.stroke(); g.fill(); }
+    for (const { i, x } of view.notes) { g.fillStyle = other[i] ? c.fg : c[TONES[i % 6]]; g.beginPath(); if (other[i]) g.rect(x - 4.5, 2, 9, 24); else { g.moveTo(x, 7); g.lineTo(x + 7, 14); g.lineTo(x, 21); g.lineTo(x - 7, 14); g.closePath(); } g.stroke(); g.fill(); }
   },
 };
