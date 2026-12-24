@@ -65,7 +65,7 @@ The markup is a small demo. It is yours from the moment that you copy it:
 
 **Your own CSS reaches into the box too.** A rule of yours for each `p`, `h3`, `label` or `button` meets the words of the part too, with its colour and its typeface. So write your rules on classes, and put your style sheet before `look.css`.
 
-**Colours.** A part paints its own ground. The colours have names at the top of `look.css`, other ones in each look, and your CSS can give them another value. The contrast is then yours to check:
+**Colours.** A part paints its own ground, and your page round it keeps yours. The colours have names at the top of `look.css`, other ones in each look, and your CSS can give them another value. The contrast is then yours to check:
 
 ```css
 [data-cell] { --hand: #0057d9 }
@@ -100,7 +100,7 @@ A part sends `partchange` before it changes. Read `e.detail`, not the element: t
 
 `item` is the element that was touched: the button, the input. `on` is what it will be. The whole contract of a part is `lib/<part>.json`.
 
-**To open a sheet** from a button of your own: `<button data-opens="settings">` opens `<dialog id="settings" data-part="sheet">`. The `dialog` stays in its box. With a button of your own, delete the `<div>` that holds "Open sheet", beside the `dialog`, and write `[data-cell="sheet"] { height: 0 }`. What is in the body of the sheet is a demo: put your own there. Each button with `data-el="close"` closes it, and so does `close()` of the `dialog`. A `data-part="button"` in the markup of another part works without taking `button`.
+**To open a sheet** from a button of your own: `<button data-opens="settings">` opens `<dialog id="settings" data-part="sheet">`. The `dialog` stays in its box. With a button of your own, delete the `<div>` that holds "Open sheet", beside the `dialog`, and write `[data-cell="sheet"] { height: 0 }`. What is in the body of the sheet is a demo: put your own there. A button of yours has the style of your page; the one in the demo has that of the look, so keep that one when you want it. Each button with `data-el="close"` closes it, and so does `close()` of the `dialog`. A `data-part="button"` in the markup of another part works without taking `button`.
 
 ## What you have now
 
@@ -175,7 +175,7 @@ tabs.addEventListener('partchange', e => {
 
 ## In an app that draws its own state: React, Preact
 
-Write `data-controlled` on the part. Then the library writes nothing in it: it moves the focus and sends `partchange`, and your app draws the rest.
+Take the files into the source, `--into src/lib`, and have a `<div id="app">` in `index.html`. Write `data-controlled` on the part. Then the library writes nothing in it: it moves the focus and sends `partchange`, and your app draws the rest.
 
 Start the library one time, in the file that starts your app, and not in a file with a component: a hot reload would run it again, and a second `mount` stops with an error.
 
@@ -230,7 +230,7 @@ export function Plan() {
 
 - **React** is the same, with `react` in the place of `preact/hooks`, and `createRoot` of `react-dom/client`.
 - **Another part.** In its contract `controlled` names what your app must write, and `sets` has the roles, for example `radiogroup` and `radio` for a `choice`.
-- **From the markup to JSX.** `class` is `className`, `for` is `htmlFor`, `tabindex` is `tabIndex`, and a `style` is an object.
+- **From the markup to JSX.** `class` is `className`, `for` is `htmlFor`, `tabindex` is `tabIndex`, and a `style` is an object: `style={{ '--a': '40deg' }}`. In a drawing Preact takes `stroke-width` as it stands, and React wants `strokeWidth`.
 - **To refuse a change**, do not set the state. After an arrow key the focus is then on the item that was refused, and the next arrow goes on from there.
 - **A listener that reads other state** needs it in the list at the end of `useEffect`, or it reads the first one for ever.
 - **`slider`, `field` and `sheet`** need no `data-controlled`: they are native. Give the range `value` and `onInput`. Leave the `dialog` to the library, open it with `data-opens`, and listen for `close`.

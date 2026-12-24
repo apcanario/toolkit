@@ -205,8 +205,8 @@ def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
         made_of = re.findall(r'data-part="([\w-]+)"', bare)            # a layout comes when all its parts were taken: a fader is a dial with a meter
         if played and not set(made_of) <= set(parts):
             continue
-        dressed = re.sub(r"\n\s*\n", "\n", dress(bare.strip(), re.sub(r"\s*\n\s*", "", text(drawn))))
-        cell = f'<div data-cell="{form}"{" data-played" if played else ""}>\n{dressed}\n</div>\n'
+        dressed = dress(bare.strip(), re.sub(r"\s*\n\s*", "", text(drawn)))
+        cell = f'<div data-cell="{form}"{" data-played" if played else ""}>{by_line(Tree(dressed).top)}\n</div>\n'
         out[f"look/markup/{form}.html"] = cell.encode()
         words += cell
         if played:
@@ -345,6 +345,23 @@ def spread(bare: list, stamp: list) -> None:
     for n in every(stamp):
         if n[1].get("data-el") not in names:
             n[1].pop("data-el", None)                                  # the look's own: a canvas
+
+
+def by_line(node, deep: int = 1) -> str:
+    """One element on a line, so a person can read it and see what an update changed. Where words are, no space comes in: it could be seen."""
+    out = ""
+    for child in node[2]:
+        if isinstance(child, str):
+            out += html.escape(child, quote=False) if child.strip() else ""
+            continue
+        words = child[0] not in ("div", "dialog", "ul", "ol", "li", "svg", "g", "defs", "details") or any(isinstance(c, str) and c.strip() for c in child[2])
+        out += "\n" + "  " * deep
+        if words:
+            out += text_of(child)
+        else:
+            head = text_of([child[0], child[1], []]).rpartition("</")[0]
+            out += f"{head}{by_line(child, deep + 1)}" + ("\n" + "  " * deep if child[2] else "") + f"</{child[0]}>"
+    return out
 
 
 def dress(bare: str, markup: str) -> str:
