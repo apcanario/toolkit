@@ -15,7 +15,7 @@ export const FAULTS = [
   { name: 'a small point takes a tap only on itself', file: S, from: 'reach = Math.max(REACH, b.r[i] + 14 + 3 * b.named[i])', to: 'reach = b.r[i] + 4' },
   { name: 'a point at the back takes a tap', file: S, from: 'if (b.z[i] < -0.15 || !isIn(w, i)) continue;', to: 'if (!isIn(w, i)) continue;' },
   { name: 'a group that is away takes a tap', file: S, from: 'if (b.z[i] < -0.15 || !isIn(w, i)) continue;', to: 'if (b.z[i] < -0.15) continue;' },
-  { name: 'the event comes after the choice', file: S, from: "if (send(w.part, { phase: 'choose', id: w.points[i].id, point: w.points[i], by })) choose(w, i); };", to: "choose(w, i); send(w.part, { phase: 'choose', id: w.points[i].id, point: w.points[i], by }); };" },
+  { name: 'the event comes after the choice', file: S, from: "  if (!send(w.part, { phase: 'choose', id: point.id, point, by })) return;", to: "  choose(w, i); if (!send(w.part, { phase: 'choose', id: point.id, point, by })) return;" },
   { name: 'the names lie over each other', file: S, from: 'y < p.y + Math.max(15, p.tall) && p.y < y + Math.max(15, tall)', to: 'y < p.y + 8 && p.y < y + 8' },
   { name: 'a name goes out at the edge', file: S, from: 'sides.find(x => x >= 4 && x + wide <= W - 4)', to: 'sides[0]' },
   { name: 'the places are of chance', file: S, from: 'rnd = chance(String(w.points[i].id))', to: 'rnd = Math.random' },
