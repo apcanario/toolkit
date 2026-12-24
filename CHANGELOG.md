@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-24 — Step DS-5a: how somebody else installs the library (no version)
+- `ui/take.py` brings the contract, the guide and `LICENSE` with each part. An app gets them at its next take: the locks of today stay right.
+- `take.py <parts> --tag ui-v0.1.0 --into lib` works with no clone: one file, Python 3.9, the standard library, HTTPS, no redirect. It asks for `ui/files.json` of the tag, compares each file with its sha256, and writes all or nothing. There is no tag yet. `ui/files.py` writes and checks that list; how to make a version is at its top. `--from` takes a mirror.
+- `--look <name>`: a look for the parts that were taken, in `lib/look/`: one style sheet, the dressed markup, the fonts with their licences. The CSS begins at a box with `data-cell`, so the rest of the page keeps its style. `--drop <part>` takes one away, and one more part comes beside those that are there, as an engine did.
+- `ui/breaking.mjs`: the contracts beside those of an older commit, one line for each change with what an app must do. The step for the CI waits in `docs/plans/ds-5a/ci.patch`.
+- `ui/docs/data/browsers.json` (the least version of each browser, from the data of MDN) and `access.json` (what a test holds for each part, and what none holds). `ui/docs/browsers.mjs` and `access.mjs` write them.
+- `ui/docs/pages/install.md`: the page for a person outside. `docs/plans/ds-5a/install.html`: the same for a phone, with the two tables.
+
 ## 2026-12-24 — Step DS-1: the guide of a part, its check, and the first two (no version)
 - `<part>.guide.json` beside the contract says when to take a part, when to take another one, and what the app must bring. The form: `ui/guide.schema.json`. How to write one: `ui/guide.md`.
 - `ui/guide-check.mjs`: seven rules, each with a planted fault; a message names the file, the key and the repair. `ui/guide-known.json` holds the 16 parts with no guide yet, and can only get shorter. Rule 5, each example mounts, is `ui/tests/lib-guides.spec.ts`.
