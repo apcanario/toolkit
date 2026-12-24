@@ -69,7 +69,7 @@ kbd { display: none; }
 #sound { min-width: 84px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 2px; background: var(--bar); color: inherit; font: inherit; font-size: 14px; cursor: pointer; touch-action: manipulation; }
 #sound[aria-pressed="true"] { background: var(--text); color: var(--ground); font-weight: 600; } #sound[aria-pressed="false"] { text-decoration: line-through; }
 @media (hover: hover) { #sound:hover { box-shadow: inset 0 0 0 1px var(--quiet); } }
-#played { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+#played { --trio: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 @media (scripting: none) { #instruments { display: none; } }
 [data-compare] :is(#grid, #under, #played, #forms), [data-compare]:not([data-compare-played]) #instruments { display: none; }
 [data-compare] #instruments { position: relative; z-index: 1; padding: 0; pointer-events: none; } #sound { pointer-events: auto; } [data-compare] #instruments > header { justify-content: flex-end; padding: 0; border: 0; } [data-compare] #instruments h2 { display: none; }
@@ -3651,11 +3651,11 @@ if (root && names.length) {
   // each has a shadow root of its own: a look has one style sheet for each, and a class of one must not change another
   const FULL = new CSSStyleSheet();
   FULL.replaceSync('[data-cell] { height: 100%; }');
-  // three small ones share the place of a large one: two beside each other, and the number over the whole width
-  const SMALL = ['dial', 'fader', 'number-drag'], trio = document.createElement('div');
+  // three small ones share the place of a large one, when the page says --trio: 1 (page.css): two beside each other, and the number over the whole width. Another page (ui/docs/) has a tile for each
+  const SMALL = ['dial', 'fader', 'number-drag'], share = SMALL.every(name => names.includes(name)) && getComputedStyle(host).getPropertyValue('--trio').trim() === '1', trio = document.createElement('div');
   trio.style.cssText = 'display:grid;grid-template:minmax(0,1fr) 174px/repeat(2,minmax(0,1fr));gap:16px 10px;height:470px;min-width:0';
   for (const name of names) {
-    const small = SMALL.includes(name), item = document.createElement('div'), box = document.createElement('div'), cell = document.createElement('div'), slot = document.createElement('slot');
+    const small = share && SMALL.includes(name), item = document.createElement('div'), box = document.createElement('div'), cell = document.createElement('div'), slot = document.createElement('slot');
     // out of view a tile costs a change of look nothing: with eight of them the styles alone took 19 ms more each time. Its size is of the page, so nothing moves
     // the height is that of a large tile, of a low one, or of its row in the trio
     item.style.cssText = 'scroll-margin-top:64px;display:grid;grid-template:minmax(0,1fr) 24px/minmax(0,1fr);gap:6px;min-width:0;contain:strict;content-visibility:auto;' + (small ? name === 'number-drag' ? 'grid-column:1/-1' : '' : LOW[name] ? `height:${LOW[name] + 30}px;grid-column:1/-1` : 'height:calc(var(--tile) + 30px)');
