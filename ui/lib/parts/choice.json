@@ -2,6 +2,7 @@
   "part": "choice",
   "elements": {"choice": "any element; it is the part, named by aria-label or aria-labelledby. data-many: many of the items", "item": "a button, 2 or more; its value is `value`, data-value, id or its words"},
   "states": {"rest": "", "hover": "item:hover", "focus": "item:focus-visible", "pressed": "item:active", "chosen": "item[aria-checked=\"true\"], with data-many item[aria-pressed=\"true\"]", "disabled": "item:disabled, item[aria-disabled=\"true\"]"},
+  "order": {"item": "left to right: low before high. What does not fit goes on in the next line"},
   "events": {"partchange": "{value, on, item}, before the change. preventDefault() leaves the state to the app"},
   "keys": {"arrows": "the next item, round the end; they pass over an item that is off. One of many: the item is chosen too", "Home, End": "the first and the last item", "Tab": "one stop for one of many; each item for many"},
   "sets": ["role radiogroup or group", "role radio on the items", "aria-checked or aria-pressed", "tabindex on the items, one of many only"],
