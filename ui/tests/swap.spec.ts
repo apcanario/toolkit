@@ -77,12 +77,13 @@ test(`a swap of the 12 parts at CPU 6x is under ${LIMIT} ms in ${RUNS} of ${RUNS
   expect(tooMany, `${again.length} swaps needed a second look, the most is ${MOST}. ${said}`).toBe(false);
 });
 
-test(`with the instrument in view a change of look at CPU 6x stays under ${LIMIT} ms too`, async ({ page, browserName }) => {
+for (const [name, part] of [['the instrument', 'handpan'], ['the radar', 'radar']]) test(`with ${name} in view a change of look at CPU 6x stays under ${LIMIT} ms too`, async ({ page, browserName }) => {
   test.setTimeout(120_000);
   await page.goto(`${FILE}?theme=esc&mode=dark`);
   await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
   await page.locator('#instruments').evaluate(e => e.scrollIntoView());
   await expect(page.locator('#played [data-part="handpan"]')).toHaveClass(/lagoon/);
+  if (part !== 'handpan') await page.locator(`#played [data-cell="${part}"]`).evaluate(e => e.scrollIntoView({ block: 'center' }));
   await page.waitForTimeout(1500); // the looks are drawn one time out of sight
   if (browserName === 'chromium') await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 6 });
   const before = await fixedWork(page), times = await page.evaluate(async names => {
@@ -98,7 +99,7 @@ test(`with the instrument in view a change of look at CPU 6x stays under ${LIMIT
     return out;
   }, LOOKS);
   const by = browserName === 'chromium' ? Math.max(1, (before + await fixedWork(page)) / 2 / NORMAL) : 1, middle = LOOKS.map(look => [look, Math.round([...times[look]].sort((a, b) => a - b)[1] / by)] as const);
-  console.log(`swap with the instrument in view, the middle of three, ${by.toFixed(2)}x corrected: ${middle.map(([look, t]) => `${look} ${t}`).join(', ')}`);
+  console.log(`swap with ${name} in view, the middle of three, ${by.toFixed(2)}x corrected: ${middle.map(([look, t]) => `${look} ${t}`).join(', ')}`);
   expect(by, 'runner too slow to judge').toBeLessThanOrEqual(CAP);
   expect(middle.filter(([, t]) => t >= LIMIT)).toEqual([]);
 });

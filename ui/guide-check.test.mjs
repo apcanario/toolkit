@@ -63,6 +63,7 @@ planted('6, a sentence that is too long', tabs(g => { g.is = `${'Views '.repeat(
 planted('6, the first example is a bad one', tabs(g => { g.examples.reverse(); }), [TABS, 'examples[0].good', 'rule 6', 'put a good one first']);
 planted('7, a part that nobody finds, when the list of gaps is empty', ({ list, edit, drop, write }) => {
   // a library of three parts that all have a guide, and nothing sends a person to the pager
+  for (const { part, folder } of guides()) if (!['tabs', 'handpan', 'pager'].includes(part) && !list.gaps.includes(part)) for (const end of ['json', 'guide.json']) drop(`${folder.endsWith('instruments') ? 'instruments' : 'parts'}/${part}.${end}`);
   for (const part of list.gaps) if (part !== 'pager') drop(`${['dial', 'meter', 'queued-switch', 'step-grid', 'touch-pad'].includes(part) ? 'instruments' : 'parts'}/${part}.json`);
   list.gaps = [];
   edit(TABS, g => { g.not_when = [{ say: 'a person plays', instead: 'handpan', why: 'it sounds' }]; g.related = []; write('parts/pager.guide.json', JSON.stringify({ ...g, part: 'pager' })); });
