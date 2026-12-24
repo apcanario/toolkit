@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>How somebody else installs the library</title>
+<style>
+{{faces}}
+{{css}}
+</style>
+</head>
+<body>
+<header>
+<p class="over">Step DS-5a</p>
+<h1>How somebody else installs the library</h1>
+<nav aria-label="On this page"><a href="#three">Three readers</a><a href="#browser-table">Browsers</a><a href="#access-table">Access</a><a href="#install">The page</a></nav>
+</header>
+<main>
+<section class="card" id="three">
+{{readers}}
+</section>
+<section class="card" id="browser-table"><h2>The least browser</h2>
+{{browsers}}
+</section>
+<section class="card" id="access-table"><h2>What a test holds</h2>
+{{access}}
+</section>
+<section class="visitor">
+<p class="over">From here on: the page as a visitor reads it</p>
+{{install}}
+</section>
+</main>
+</body>
+</html>
