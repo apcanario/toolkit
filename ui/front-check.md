@@ -29,6 +29,8 @@ A line is: look, part, mode, state, rule, element, reason. Your look is also com
 | `alike` | more than 80 % of the styles of a part are those of another look | box, border, radius, shadow, font, spacing, display of each element of the contract. Colour does not count, nor what the browser gives to both |
 | `contract`, `library style` | the check does not know a state of `lib/parts/*.json`; `lib.css` has a look | |
 
+**The parts beside the board** (`ui/lib/README.md`): tick-row, edit-list and so on, the forms `slider-ticks` and `halo`, and the instruments bands and breath-ring. A look can leave one out, and then it is not looked at. Their tiles are 288 to 595 px wide. The list and the heights: `BESIDE` in `front-check.mjs`. scenes is a canvas and is not here.
+
 **Same on purpose.** A state that a look does not draw has a line in `app.toml`. The key is part and state, or part and `mode`. A focus mark cannot be left out. A line that nothing needs is a fault.
 
 ```toml

@@ -167,7 +167,7 @@ def read(ui: Path = UI, check: bool = True) -> Board:
 def records(board: Board) -> dict:
     """What the page says about itself: the sizes of the files now, and the swap test that ran last."""
     size = lambda paths: round(sum(p.stat().st_size for p in paths) / 1000, 1)
-    lib = [p for p in (board.ui / "lib").glob("*") if p.suffix in (".js", ".css")]
+    lib = [p for p in (board.ui / "lib").glob("*") if p.suffix in (".js", ".css") and p.stem in ("core", "lib", *board.bare)]  # what the board shows, not the parts beside it
     kept, fresh = board.ui / "gallery" / "records.json", board.ui / "gallery" / "out" / "swap.json"
     swap = json.loads(fresh.read_text("utf-8")) if fresh.exists() else json.loads(kept.read_text("utf-8")).get("swap") if kept.exists() else None
     return {

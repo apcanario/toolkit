@@ -103,6 +103,31 @@ for (const [name, parts, changes, faults, line] of PLANTED) {
   });
 }
 
+// the parts beside the switchboard: not in the clean look, so a look that has them is copied
+const RAM = fileURLToPath(new URL('../fronts/ram', import.meta.url));
+for (const [name, part, file, from, to, want] of [
+  ['a tick that is done looks as at rest', 'tick-row', 'extra.css', /\.x-tick\[aria-pressed="true"\][^{]*\{[^}]*\}/g, '', ['state / tick-row / done']],
+  ['a slider that is held looks as at rest', 'slider-ticks', 'extra.css', /\.x-slide\[data-held\][^{]*\{[^}]*\}/g, '', ['state / slider-ticks / held']],
+  ['a hit that nobody sees', 'bands', 'instruments/bands.css', '.x-band[data-hit]::after { opacity: 1;', '.x-band[data-hit]::after { opacity: 0;', ['state / bands / hit']],
+  ['controls that do not go away', 'hidden-controls', 'extra.css', 'opacity: 0; visibility: hidden;', '', ['state / hidden-controls / hidden']],
+  ['the small ring moves with less motion', 'halo', 'instruments/breath-ring.css', /@media \(prefers-reduced-motion[^\n]*\n/, '', ['motion / halo / phase']],
+] as const) test(`planted beside the board: ${name}`, async ({ browser }, info) => {
+  const dir = join(info.outputDir, 'planted'), path = join(dir, file);
+  cpSync(RAM, dir, { recursive: true });
+  const was = readFileSync(path, 'utf8'), now = was.replace(from as any, to);
+  expect(now, 'the change finds its place').not.toBe(was);
+  writeFileSync(path, now);
+  const found = await check([dir], { parts: [part], jobs: 1, browser, modes: ['light'] });
+  expect([...new Set(found.faults.map(short))], found.faults.map(lineFor).join('\n')).toEqual([...want]);
+});
+test('a look can leave out a part beside the board; one that has it has all its elements', async ({ browser }, info) => {
+  expect((await check([TIDY], { parts: ['tick-row', 'bands'], jobs: 1, browser, modes: ['light'] })).faults).toEqual([]);
+  const dir = join(info.outputDir, 'planted'), path = join(dir, 'markup/tick-row.html');
+  cpSync(RAM, dir, { recursive: true });
+  writeFileSync(path, readFileSync(path, 'utf8').replace('<i data-el="box" class="x-box"></i>', ''));
+  expect((await check([dir], { parts: ['tick-row'], jobs: 1, browser, modes: ['light'] })).faults.map(short)).toEqual(['missing / tick-row']);
+});
+
 const FINE: [string, string, Change[]][] = [
   ['a small button with a large place to tap', 'pager', [css('.sign { display: grid;', '.pg .sign { position: relative; min-width: 30px; width: 30px; } .pg .sign::after { content: ""; position: absolute; inset: -9px; } .sign { display: grid;')]],
   ['a field with one line at its foot', 'field', [css('background: var(--ground); border: 1px solid var(--edge); border-radius: 8px; }\n.in:hover', 'background: var(--ground); border: solid var(--edge); border-width: 0 0 2px; border-radius: 0; }\n.in:hover')]],

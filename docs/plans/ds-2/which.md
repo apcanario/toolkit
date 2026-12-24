@@ -19,6 +19,10 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | sets two levels with one finger | touch-pad |
 | plays notes of a chord by sliding over lanes | touch-pad:harmony-pad |
 | hits the notes of one scale | handpan |
+| plays runs of one scale with a finger that slides | bands |
+| follows a breath: in, hold, out | breath-ring |
+| looks at a slow picture that fills the screen | scenes |
+| looks at what is under the controls | hidden-controls |
 | draws what comes when, in rows of steps | step-grid |
 | sees how loud it is | meter |
 | goes between two to five named views | tabs |
@@ -29,6 +33,12 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | types words | field |
 | sees one thing, with a title and some words | card |
 | looks for one line in a list | row |
+| ticks off what is done | tick-row |
+| looks for the newest lines of some groups | grouped-list |
+| keeps a list of names: writes, moves, takes out | edit-list |
+| wants a second, rarer action on a thing that a tap already uses | long-press |
+| reads a name that another person wrote, in a place of a fixed width | fit |
+| sets a level and feels how far it went | slider:ticks |
 
 ## Two that look alike
 
@@ -52,6 +62,12 @@ Ask the question. The first answer is the part at the left.
 | disclosure, tabs | Can all of it be closed, or all of it be open? | disclosure | tabs: one panel always shows |
 | field, dial | Does a person know the value and write it? | field | dial (as `dial:number`): it is found by ear or by eye |
 | meter, slider | Does the app alone change it? | meter | slider: a person sets it |
+| tick-row, switch | Is it a thing to do, and over then? | tick-row: "Send the letter" | switch: a setting that works from now on |
+| edit-list, tick-row | Does a person change the names or the order? | edit-list | tick-row: one tap says that it is done |
+| grouped-list, disclosure | Are the first lines always in sight? | grouped-list | disclosure: closed, it shows nothing of the list |
+| hidden-controls, sheet | Do the controls go away while nobody touches them? | hidden-controls: a touch anywhere brings them back | sheet: it waits until it is closed |
+| bands, handpan | Does the finger slide over the notes? | bands: wide fields, low at the foot | handpan: single hits, in the places of the real one |
+| breath-ring, meter | Does a person follow it? | breath-ring: it says "in" and "out" | meter: it shows how loud it is |
 | handpan, touch-pad | Is each place one note with a name? | handpan | touch-pad: the pitch goes smoothly, or a finger holds two values |
 
 ## Nothing here for it

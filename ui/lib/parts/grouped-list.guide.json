@@ -20,5 +20,5 @@
   "access": ["the button goes away when it is used, and the focus goes to the first row that came", "a hidden row is hidden for a screen reader too", "headings are real headings, so a person can jump from group to group"],
   "limits": ["there is no way back to the short list in the part", "rows that nobody can focus take no focus: then it is lost with the button"],
   "related": ["row", "disclosure", "tick-row"],
-  "status": {"state": "trial", "since": "5e6a962", "reviewed": null}
+  "status": {"state": "trial", "since": "014954e", "reviewed": null}
 }

@@ -77,6 +77,18 @@ const DOES = {
   'step-grid': async p => { await p.click(`${el('step')} >> nth=1`); const tap = await heard(p); await p.click(el('button')); await p.waitForFunction(() => document.querySelectorAll('[data-now]').length === 3); return tap && await heard(p); },
   'touch-pad': async p => await drag(p, el('surface'), [0.3, 0.9], [0.7, 0.2], () => heard(p)),
 };
+// ---- those that came from esc and ram ----
+Object.assign(DOES, {
+  'tick-row': async p => { await p.click('text=Water'); await p.click('text=Buy', { timeout: 300 }).catch(() => {}); return await p.locator('[aria-pressed="true"]').count() === 2; },
+  'grouped-list': async p => { await p.click(el('more')); return await p.locator('li:visible').count() === 5; },
+  'edit-list': async p => { const n = await p.locator(el('row')).count(); await p.click('[data-el="down"]'); await p.click(`${el('remove')} >> nth=1`); return await p.locator(el('row')).count() === n - 1; },
+  'long-press': async p => { await p.click(el('held')); const tap = await text(p, 'p'); await p.click(el('held'), { delay: 620 }); return /^Open/.test(tap) && /^What to do/.test(await text(p, 'p')); },
+  fit: async p => { const size = i => p.locator(el('words')).nth(i).evaluate(e => parseFloat(getComputedStyle(e).fontSize)); return await size(0) < 24 && await size(1) === 24; },
+  'hidden-controls': async p => { const b = await p.locator('[data-part]').boundingBox(); await p.mouse.click(b.x + b.width - 5, b.y + b.height - 5); await p.waitForTimeout(700); const away = !await p.locator('button').isVisible(); await p.mouse.click(b.x + b.width - 5, b.y + b.height - 5); await p.waitForTimeout(400); return away && await p.locator('button').isVisible(); },
+  bands: async p => await drag(p, '[data-part="bands"]', [0.5, 0.05], [0.5, 0.6], () => heard(p)),
+  'breath-ring': async p => { const at = () => p.locator(el('ring')).evaluate(e => +e.style.getPropertyValue('--at')), a = await at(); await p.waitForTimeout(400); return await at() !== a && await text(p, el('word')) === 'in'; },
+  scenes: async p => p.locator('canvas').evaluate(c => new Promise(done => setTimeout(() => done(c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some(v => v)), 200))),
+});
 const sound = engine === chromium; // a WebKit with no sound card does not run its clock
 for (const { part, folder, guide } of ALL) {
   if (!DOES[part]) { faults.push(`prove.mjs knows no hand for ${part}`); continue; }

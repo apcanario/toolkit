@@ -19,5 +19,5 @@
   "access": ["what is held must be able to take the focus, or no key reaches it", "a person who cannot hold still for half a second needs the second way"],
   "limits": ["one finger at a time: a second finger is not heard", "the menu of the browser does not open on this element, so on a text field paste needs another way", "with a screen reader on a phone a hold is a gesture of the reader: not tested"],
   "related": ["button", "sheet", "tick-row"],
-  "status": {"state": "trial", "since": "5e6a962", "reviewed": null}
+  "status": {"state": "trial", "since": "014954e", "reviewed": null}
 }

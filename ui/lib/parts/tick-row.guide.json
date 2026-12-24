@@ -8,7 +8,8 @@
   "not_when": [
     {"say": "it turns something on that works from then on", "instead": "switch", "why": "a switch says on and off; a line through the words says that it is over"},
     {"say": "it picks some things for a next step", "instead": "choice", "why": "many of a set that a button then uses are choices"},
-    {"say": "the write needs a yes first", "instead": "sheet", "why": "this row changes before the write"}
+    {"say": "the write needs a yes first", "instead": "sheet", "why": "this row changes before the write"},
+    {"say": "a person changes the words or the order of the rows", "instead": "edit-list", "why": "a tick is the only thing that a tap can do here"}
   ],
   "app_gives": ["the words", "the write, as a promise in e.detail.until", "what is drawn in the box, when it is not CSS", "a message when a write is refused: the row goes back in silence"],
   "words": ["begin with the verb: \"Water the plants\"", "no count and no date in the words"],
@@ -19,5 +20,5 @@
   "access": ["a screen reader hears a button that is pressed or not", "the line through the words is not the only sign: the state is told", "a row that goes back is not told by itself: the app says why in a live region"],
   "limits": ["the way back has no motion of its own", "a tap during a write counts: the last one decides, and the writes of the app must end in their order"],
   "related": ["button", "switch", "choice", "long-press", "edit-list", "fit"],
-  "status": {"state": "trial", "since": "5e6a962", "reviewed": null}
+  "status": {"state": "trial", "since": "014954e", "reviewed": null}
 }

@@ -17,7 +17,7 @@
     {"name": "a sentence", "good": false, "markup": "fit.bad-sentence.html", "why": "it ends in three dots at 12 px: let it break"}
   ],
   "access": ["the words are whole for a screen reader, also when they are cut", "a person who makes the text larger gets less of it on names that are at their limit: keep the smallest size at 12 px or more"],
-  "limits": ["it reads and writes for each px: keep it for some dozens of names, not for a table", "it does not see that a box got another width: the app says it"],
+  "limits": ["it reads and writes for each px: keep it for some dozens of names, not for a table", "it does not see that a box got another width: the app says it", "words in a face of whole dots get sizes between two dots"],
   "related": ["button", "card", "row"],
-  "status": {"state": "trial", "since": "5e6a962", "reviewed": null}
+  "status": {"state": "trial", "since": "014954e", "reviewed": null}
 }

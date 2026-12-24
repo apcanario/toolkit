@@ -22,8 +22,8 @@ spec.loader.exec_module(one)
 pan, board, still, UI, LIB, text, lines = one.pan, one.board, one.board.board_still, one.UI, one.LIB, one.text, one.lines
 
 LOOKS = ["fronts/esc", "fronts/ram"]
-ORDER = {"parts": ["button", "switch", "choice", "slider", "field", "tabs", "pager", "disclosure", "sheet", "toast", "card", "row"],
-         "instruments": ["dial", "touch-pad", "handpan", "step-grid", "queued-switch", "meter"]}
+ORDER = {"parts": ["button", "switch", "choice", "slider", "field", "tabs", "pager", "disclosure", "sheet", "toast", "card", "row", "tick-row", "grouped-list", "edit-list", "long-press", "fit", "hidden-controls"],
+         "instruments": ["dial", "touch-pad", "handpan", "step-grid", "queued-switch", "meter", "bands", "breath-ring", "scenes"]}
 # what a look calls the drawing of a first example, when that is not the name of the part
 DRAWN = {"touch-pad": "harmony-pad", "meter": "fader"}
 SHEET = {"fader": "dial"}
@@ -105,7 +105,7 @@ class Page:
         own = look / ("instruments" if folder == "instruments" else "markup")
         line = re.sub(r"\s*\n\s*", "", (own / f"{drawing}.html").read_text("utf-8"))
         names = [self.sheet(s, lambda s=s: (LIB / s).read_text("utf-8")) for s in lib]
-        names.append(self.sheet(look.name, lambda: board.tokens_css(look, True) + board.for_document((look / "components.css").read_text("utf-8"))[1]))
+        names.append(self.sheet(look.name, lambda: board.tokens_css(look, True) + board.for_document((look / "components.css").read_text("utf-8") + (look / "extra.css").read_text("utf-8"))[1]))
         if folder == "instruments":
             css = own / f"{SHEET.get(drawing, drawing)}.css"
             names.append(self.sheet(f"{look.name}/{css.stem}", lambda: css.read_text("utf-8")))
