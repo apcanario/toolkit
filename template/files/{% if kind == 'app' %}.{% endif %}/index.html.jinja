@@ -42,8 +42,6 @@
     <p id="say" role="status"></p>
 {%- endif %}
 {%- set drawn = 'bare' if look == 'none' else look %}
-{% include 'template/html/' ~ drawn ~ '/slider.html' %}
-{%- include 'template/html/' ~ drawn ~ '/disclosure.html' %}
-  </main>
+{% include 'template/html/' ~ drawn ~ '/slider.html' %}{% include 'template/html/' ~ drawn ~ '/disclosure.html' %}  </main>
 </body>
 </html>
