@@ -36,13 +36,14 @@ export const EXTRA = {
   'api.HTMLDialogElement.closedBy': 'the library closes the sheet at a tap beside it by itself',
   'api.HTMLDialogElement.requestClose': 'the app cannot refuse that a tap beside the sheet closes it',
   'api.PointerEvent.getCoalescedEvents': 'a very fast slide can leave out a field',
+  'api.TouchEvent.changedTouches': 'nothing: a browser with no touch has no throw to stop',
 };
 // the scripts and the markup: [what it is, its key in the data, the words in the code, the scripts it is in]
 export const SCRIPTS = [
   ['a native dialog', 'api.HTMLDialogElement.showModal', /\.showModal\(/], ['closedby', 'api.HTMLDialogElement.closedBy', /closedBy/], ['requestClose()', 'api.HTMLDialogElement.requestClose', /requestClose/],
   ['checkVisibility()', 'api.Element.checkVisibility', /checkVisibility\(/], [':modal', 'css.selectors.modal', /:modal/], ['a popover', 'api.HTMLElement.showPopover', /showPopover\(/], [':popover-open', 'css.selectors.popover-open', /:popover-open/],
   ['modules', 'javascript.statements.import', /^import /m], ['??=', 'javascript.operators.nullish_coalescing_assignment', /\?\?=/], ['at()', 'javascript.builtins.Array.at', /\.at\(/],
-  ['pointer events', 'api.Element.setPointerCapture', /setPointerCapture/], ['getCoalescedEvents()', 'api.PointerEvent.getCoalescedEvents', /getCoalescedEvents/],
+  ['pointer events', 'api.Element.setPointerCapture', /setPointerCapture/], ['getCoalescedEvents()', 'api.PointerEvent.getCoalescedEvents', /getCoalescedEvents/], ['touches', 'api.TouchEvent.changedTouches', /changedTouches/],
   ['CSS.escape()', 'api.CSS.escape_static', /CSS\.escape/], ['a listener with a signal', 'api.EventTarget.addEventListener.options_parameter.options_signal_parameter', /signal: /], ['prefers-reduced-motion', 'css.at-rules.media.prefers-reduced-motion', /prefers-reduced-motion/],
 ];
 

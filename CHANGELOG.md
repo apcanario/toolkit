@@ -1,10 +1,11 @@
 # Changelog
 
 ## 2026-12-24 — Step LOOK-TUBE: the 15th look, a tube with one beam (no version)
-- `ui/concepts/tube/`: all 12 parts and all 13 instruments, by night and by day. Everything is wire in space: what counts is near, bright and thick, the rest is far, dim and thin. No raster, no dots, no frame. By day it is another device: a cut plate of green glass with its lamp at the foot, and a pen on it that breaks the lines that are far.
+- `ui/concepts/tube/`: all 12 parts, the group "Form" and all 13 instruments, by night and by day. Everything is wire in space: what counts is near, bright and thick, the rest is far, dim and thin. No raster, no dots, no frame. By day it is another device: a cut plate of green glass with its lamp at the foot, and a pen on it that breaks the lines that are far.
 - The letters are drawn for it, one line of one width with round ends: `docs/plans/look-tube/letters.py`, 283 letters, two weights, 28 kB. `draw.py` beside it writes the tokens, the markup and the drawings of the parts, `make.sh` builds all that follows, `shots.mjs` makes the pictures.
 - The bar of the switchboard holds five playground looks on a phone, still in three rows: the mode switch stands beside the apps now (`dots()` in `ui/gallery/board_build.py`, `page.css`).
 - `ui/docs/pages/install.md` and `ui/docs/data/browsers.json` know the look. It asks for Chrome 120, Firefox 125 and Safari 17.
+- `ui/docs/browsers.mjs` knows `changedTouches`, which came with FIX-AB: without it the table could not be built again.
 
 ## 2026-12-24 — Step FIX-AB: the states that lied, the group "Form", and the lost tap (no version)
 - **The states of finding 10 of the review (`docs/plans/ds-0/review.html`), repaired:** the letter B of portfolio is seen on a press by day; a wrong value in eightbit has the light out, it does not look "on"; the focus no longer cuts the words in the slider of fantasy and of minimal and in the field of rcl; a pressed one does not look chosen in fantasy (choice, tabs) and rdr (tabs, and the lower row of the choice). Start in minimal moves no other button.

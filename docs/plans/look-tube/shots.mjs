@@ -8,7 +8,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const here = dirname(fileURLToPath(import.meta.url)), out = resolve(process.argv[2] ?? 'shots'), look = process.argv[3] ?? 'tube';
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch(process.env.VERIFY_CHROMIUM ? { executablePath: process.env.VERIFY_CHROMIUM } : {}), errors = [], png = b => `data:image/png;base64,${b.toString('base64')}`;
-const open = async (mode, height = 7600) => {
+const open = async (mode, height = 9200) => {
   const page = await browser.newPage({ viewport: { width: 390, height }, deviceScaleFactor: 2, hasTouch: true });
   page.on('pageerror', e => errors.push(e.message));
   page.on('request', r => { if (!/^(data|file|blob):/.test(r.url())) errors.push(r.url()); });

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The tokens and the markup of the look `tube`: every drawing of its twelve parts, worked out as wire in space.
+"""The tokens and the markup of the look `tube`: every drawing of its twelve parts and of the group "Form", worked out as wire in space.
 
     python3 docs/plans/look-tube/draw.py      writes ui/concepts/tube/{design,markup,roles.json}
 
@@ -231,6 +231,15 @@ def dial():
 ''', "utf-8")
 
 
+def form():
+    """The group "Form" of the switchboard: the input of the sheet at its normal size, and the other buttons."""
+    line = lambda css="write", more="": f'<div data-el="field" class="form-line"><label data-el="label"></label><input data-el="input" class="{css}">{more}</div>'
+    wrong = '<p data-el="error" class="form-wrong"></p>'
+    keys = "".join(f'<button data-el="button" class="{css}"></button>' for css in ("face key", "key form-quiet", "start form-main", "start form-main"))
+    for name, lines in (("text-field", [line(), line(), line(more=wrong)]), ("typed-fields", [line(), line(), line("write form-area")]), ("fixed-fields", [line(), line()]), ("form-buttons", [f'<div class="form-keys">{keys}</div>'])):
+        tile(name, "sheet-of", '<div class="form">' + "".join(lines) + "</div>")
+
+
 def peak():
     """The peak of the step grid as a cut (clip-path): a line of 2.5 px along a bell, and what is under it. Shares of the step, and the width of the line in px."""
     from math import exp, hypot
@@ -253,6 +262,7 @@ if __name__ == "__main__":
     tokens()
     peak()
     dial()
+    form()
     for part in (button, choice, switch, slider, tabs, sheet, disclosure, pager, field, card, row, toast):
         part()
     print({f.name: f.stat().st_size for f in sorted((LOOK / "markup").iterdir())})

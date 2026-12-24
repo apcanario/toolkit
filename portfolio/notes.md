@@ -208,9 +208,9 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Picture:** `docs/plans/lib-r/all-day.jpg`, `docs/plans/lib-r/rdr-beside-app.jpg`
 
 ### LOOK-TUBE: the 15th look, a tube with one beam
-- **Changed:** `ui/concepts/tube/`, all 12 parts and all 13 instruments, by night and by day, and its own letters. Everything is wire in space. The bar of the switchboard holds five playground looks on a phone, in three rows as before.
+- **Changed:** `ui/concepts/tube/`, all 12 parts, the group "Form" and all 13 instruments, by night and by day, and its own letters. Everything is wire in space. The bar of the switchboard holds five playground looks on a phone, in three rows as before.
 - **Decision:** a beam draws lines, so there is no raster, no dot and no frame, and depth has one meaning: what is chosen or held is near. By day the plate is lit from its foot and what is near lets the lamp through. Lost: a scratched frame round each tile, letters in boxes, blocks for the steps of a rhythm (all three read as an old arcade), a hatching by day (it ran through the words), and a gauge with rings.
-- **Numbers:** the front check has 0 faults on 12 parts in 2 modes. A change of look to it takes 105 ms at CPU 6x, corrected, the middle of 7 runs; the other looks take 86 to 138 on the same machine, and the limit is 200. 283 letters in two weights are 28 kB, the look 51 kB.
+- **Numbers:** the front check has 0 faults on 12 parts and 4 tiles of the form, in 2 modes. A change of look to it takes 105 ms at CPU 6x, corrected, the middle of 7 runs; the other looks take 86 to 138 on the same machine, and the limit is 200. 283 letters in two weights are 28 kB, the look 51 kB.
 - **Went wrong:** four rounds with eight art directors and three people who saw pictures only. The first drew "6.5, no" twice: the day was the night in another colour. The night got a yes and 7.5 from one of the two directors in each round after that; the day went from 5.5 to 6.5 and got one narrow yes at the end. A repair for one director was a fault for the next one two times: words that stop a line were "a box cut out", and lines that fade behind words were "a smudge". Two classes had the same name in two parts, and the button of a sheet filled the whole sheet.
 - **Picture:** `docs/plans/look-tube/all.jpg`
 
