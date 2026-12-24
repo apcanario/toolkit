@@ -27,7 +27,7 @@ for name in sorted(at.there):
     got = take.look_of(look, parts, at)
     layout = "".join(text(n) for n in ["ui/lib/lib.css", "ui/lib/instruments/instruments.css", *(f"ui/lib/instruments/{p}.css" for p in parts)] if n in at.there)
     drawn = next((s for s in (f"ui/concepts/{look}/instruments/{n}.css" for n in (kind[2], parts[0])) if s in at.there), None) if kind[1] == "instruments" else None
-    out[kind[2]] = {"html": got[f"look/markup/{kind[2]}.html"].decode(), "css": got["look/look.css"].decode(), "layout": layout, "gallery": whole + (take.apart(text(drawn))[1] if drawn else "")}
+    out[kind[2]] = {"html": got[f"look/markup/{kind[2]}.html"].decode(), "css": re.sub(r"@import [^;]*;", "", got["look/look.css"].decode()), "layout": layout, "gallery": whole + (take.apart(text(drawn))[1] if drawn else "")}
 print(json.dumps(out))
 `, look], { encoding: 'utf8', maxBuffer: 1e8 }));
 
@@ -71,8 +71,9 @@ for (const look of LOOKS) test(`${look}: each part alone has the styles of the g
 // The page docs/pages/install.md: what it tells a person to write works as it stands.
 const PAGE = readFileSync(`${UI}docs/pages/install.md`, 'utf8'), blocks = (kind: string) => [...PAGE.matchAll(new RegExp(`^\`\`\`${kind}\\n([\\s\\S]*?)^\`\`\``, 'gm'))].map(m => m[1]);
 /** A folder as the page makes it: the parts and the look that the command names, and the page with the markup in the place of the comment. */
+let folder = ''; // of the last one
 async function follow(page: Page, parts: string[], html: string) {
-  const into = mkdtempSync(join(tmpdir(), 'install-'));
+  const into = folder = mkdtempSync(join(tmpdir(), 'install-'));
   execFileSync('python3', [`${UI}take.py`, ...parts, '--look', 'minimal', '--into', join(into, 'lib')]);
   const whole = html.replace(/<!-- here: all that is in (\S+) -->/, (_, file) => readFileSync(join(into, file), 'utf8'));
   expect(whole, 'the page says where the markup goes').not.toBe(html);
@@ -99,6 +100,12 @@ test('install.md, the first part: the tabs stand in their look, change with a ta
   expect(await page.locator('[data-cell]').evaluate(e => [Math.round(e.getBoundingClientRect().height), getComputedStyle(e.querySelector('.page')!).fontFamily.includes('Inter Tight')])).toEqual([230, true]);
   await page.locator('html').evaluate(e => { e.dataset.mode = 'dark'; });
   await expect(page.locator('.page')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+  // the page has a style for each of its buttons and paragraphs, before the look: the drawing stays
+  await page.mouse.move(700, 700);
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // no way there: the end at once
+  const drawn = () => page.locator('[data-el="tab"], [data-el="text"]').evaluateAll(all => all.map(e => { const s = getComputedStyle(e); return [s.background, s.padding, s.margin, s.border, s.fontFamily].join(); })), before = await drawn();
+  await page.evaluate(() => document.head.insertAdjacentHTML('afterbegin', '<style>button { background: red; border: 9px solid; padding: 30px; font: 40px serif; } p { margin: 50px; }</style>'));
+  expect(await drawn()).toEqual(before);
   expect(lost).toEqual([]);
 });
 test('install.md, the instrument: a hit is heard and drawn', async ({ page }) => {
@@ -117,4 +124,15 @@ test('install.md: each name on the page is there, and the versions of the browse
   expect(row('the parts, with your own look')).toEqual(most(of('standard')));
   expect(row('with an instrument')).toEqual(most(of('standard', 'instruments')));
   expect(row('with a look to take')).toEqual(most(groups));
+});
+test('install.md, a sheet: a button of the page opens it when its tile is deleted and its box has no height', async ({ page }) => {
+  const { lost } = await follow(page, ['tabs', 'sheet'], blocks('html')[0].replace("import './lib/tabs.js';", "import './lib/tabs.js'; import './lib/sheet.js';").replace('<script', '<button data-opens="settings">Mine</button><div id="here"></div>\n<script'));
+  const sheet = readFileSync(join(folder, 'lib/look/markup/sheet.html'), 'utf8').replace(/(?<=<\/dialog>)[\s\S]*(?=\n<\/div>)/, '').replace('id="sheet"', 'id="settings"').replace('<div data-cell="sheet">', '<div data-cell="sheet" style="height: 0">');
+  expect(sheet).not.toContain('Open sheet');
+  await page.locator('#here').evaluate((e, html) => { e.innerHTML = html; }, sheet);
+  await page.getByRole('button', { name: 'Mine' }).click();
+  await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: 'Mine' })).toBeFocused();
+  expect(lost).toEqual([]);
 });

@@ -66,7 +66,7 @@ def check(into: Path) -> list[str]:
         if not file.is_file():
             bad.append(f"{name}: missing")
         elif sha(file.read_bytes()) != want:
-            bad.append(f"{name}: edited by hand. Change it in {REPO} and take it again")
+            bad.append(f"{name}: edited by hand. To have it back, delete it and take again; a change for good is made in {REPO}")
     found = sorted(p.relative_to(into).as_posix() for p in into.rglob("*") if p.is_file())
     return bad + [f"{name}: not in the lock" for name in found if name not in {*lock["files"], "lock.json"}]
 
@@ -217,13 +217,16 @@ def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
                 words += text(script)
     if not out:
         stop(f"{look} draws none of {', '.join(parts)}")
-    # each rule begins at a cell: the look touches nothing outside one, and a class of one instrument does not reach another
-    css = CELL + in_page(text(f"{home}/design/tokens.css"))
+    # each rule begins at a cell: the look touches nothing outside one, and a class of one instrument does not reach another.
+    # `div` gives each rule the weight of one element more, so `button { ... }` of the page does not win over the look
+    # what the look stands on comes with it: a page has one style sheet to link
+    under = ["lib.css", *(["instruments/instruments.css"] if any(f"{PATH}/instruments/{p}.js" in source.there for p in parts) else []), *(f"instruments/{p}.css" for p in parts)]
+    css = "".join(f'@import "../{n}";\n' for n in under if f"{PATH}/{n}" in source.there) + CELL + in_page(text(f"{home}/design/tokens.css"))
     pages, rest = apart(in_page(text(f"{home}/components.css")))
-    css += pages + begun(rest, ":where([data-cell])", set(re.findall(r"[\w-]+", words))).strip() + "\n"
+    css += pages + begun(rest, "div:where([data-cell])", set(re.findall(r"[\w-]+", words))).strip() + "\n"
     for form, sheet in sheets:
         pages, rest = apart(in_page(sheet))
-        css += pages + begun(rest, f':where([data-cell="{form}"])').strip() + "\n"
+        css += pages + begun(rest, f'div:where([data-cell="{form}"])').strip() + "\n"
     out["look/look.css"] = css.encode()
     out.update({f"look/{n[len(home) + 1:]}": source.read(n) for n in sorted(source.there) if n.startswith((f"{home}/fonts/", f"{home}/LICENSE"))})
     return out
@@ -258,7 +261,7 @@ def rules(css: str):
 
 
 def begun(css: str, cell: str, words: set[str] | None = None) -> str:
-    """The CSS with `cell` before each selector; it has no weight, so the look stays as it was drawn. With `words`, the words of the markup: a rule that needs a class
+    """The CSS with `cell` before each selector, the same weight for each, so the look stays as it was drawn. With `words`, the words of the markup: a rule that needs a class
     which is not one of them is left out. A class in brackets, as in :is(.a, .b), is not looked at: then the rule stays."""
     out = ""
     for head, body in rules(css):
@@ -406,7 +409,7 @@ def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", en
         stop(f"{out[0]!r} is outside {into}. Nothing was written")
     gone = [n for n in old if n not in new and (into / n).is_file()]
     if mine := [n for n in [*new, *gone] if (into / n).exists() and sha((into / n).read_bytes()) not in (old.get(n), new.get(n))]:
-        stop(f"edited by hand, nothing was written: {', '.join(mine)}. Delete or put back, then take again")
+        stop(f"edited by hand, nothing was written: {', '.join(mine)}. Delete {'it' if len(mine) == 1 else 'them'} and say this again, and you have the file of the library; keep your change in a file of your own")
     for name, body in bodies.items():
         (into / name).parent.mkdir(parents=True, exist_ok=True)
         (into / name).write_bytes(body)
@@ -437,8 +440,11 @@ def main(argv: list[str] | None = None) -> int:
             stop("--tag is for a copy with no clone, --at for a clone: say one of them")
         if not tag and not clone:
             stop("say the version: --tag ui-v0.1.0")
+        before = locked(args.into)["files"]
         lock = take(args.parts, args.into, at=args.at or "HEAD", engines=args.engines, look=args.look, drop=args.drop, tag=tag, base=args.base)
         print(f"{args.into} is {lock.get('tag') or lock['commit'][:7]}: {', '.join(lock['files'])}")
+        if other := [n for n, h in lock["files"].items() if n.startswith("look/markup/") and before.get(n, h) != h]:
+            print(f"another markup now, so copy it into your page again and write your words in it: {', '.join(other)}")
     bad = check(args.into or args.check)
     print("\n".join(bad) or "each file is the one of the lock")
     return 1 if bad else 0

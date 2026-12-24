@@ -138,7 +138,8 @@ class Good(WithServer):
         self.ok("handpan", "--into", "lib")
         self.assertEqual(sorted(p.name for p in (look / "markup").iterdir()), ["handpan.html", "tabs.html"])
         self.assertTrue((look / "handpan.js").is_file())
-        self.ok("--look", "scifi", "--into", "lib")
+        self.assertNotIn("another markup now", self.ok("--into", "lib"))
+        self.assertRegex(self.ok("--look", "scifi", "--into", "lib"), r"another markup now, .*look/markup/handpan\.html, look/markup/tabs\.html")
         self.assertEqual([p.name for p in (look / "fonts").iterdir() if "tight" in p.name], [], "the files of the other look are gone")
         self.ok("--look", "none", "--into", "lib")
         self.assertEqual([p for p in look.rglob("*") if p.is_file()], [])
@@ -212,7 +213,9 @@ class Attacks(WithServer):
     def test_a_file_that_a_person_changed(self):
         (self.app / "lib/tabs.js").write_text("mine")
         self.assertIn("lib/tabs.js"[4:], self.update("edited by hand, nothing was written: tabs.js"))
-        self.refused("--drop", "tabs", "--into", "lib", says="edited by hand|name the parts|no part")
+        self.refused("--drop", "tabs", "--into", "lib", says="edited by hand")
+        (self.app / "lib/tabs.js").unlink()                          # what the message says to do
+        self.ok("--into", "lib")
 
     def test_no_network_no_such_tag_a_wrong_certificate_and_no_https(self):
         self.update("no answer from localhost:1 .*This needs the network; --check does not", url="https://localhost:1")
@@ -271,11 +274,11 @@ class Look(unittest.TestCase):
         got = take.begun(css, "C", {"a"})
         self.assertEqual(re.sub(r"\s+", " ", got).strip(), "/* a */ C .a, C .b { x: 1 } @media print { C .a { y: 2 }} C :is(.d, .e:not(.f, :has(.g, .h))) > i, C u { x: 3 } C .a:not(.d)::before { content: \"{;\" } @keyframes k { to { x: 1 } } C p[title='.z,('] { x: 4 }")
         self.assertEqual(take.in_page(':host { a: b } :host([data-mode="dark"]) .x { c: d }'), '[data-cell] { a: b } [data-mode="dark"] [data-cell] .x { c: d }')
-        plain = lambda text: re.sub(r"/\*.*?\*/|\s|:where\(\[data-cell\]\)", "", text, flags=re.S)
+        plain = lambda text: re.sub(r"/\*.*?\*/|\s|div:where\(\[data-cell\]\)", "", text, flags=re.S)
         for look in LOOKS:                                           # with all words nothing goes away, and nothing else changes
             for sheet in [look / "components.css", *(look / "instruments").glob("*.css")]:
                 css = take.apart(take.in_page(sheet.read_text("utf-8")))[1]
-                self.assertTrue(plain(take.begun(css, ":where([data-cell])", set(re.findall(r"[\w-]+", css)))) == plain(css), sheet)
+                self.assertTrue(plain(take.begun(css, "div:where([data-cell])", set(re.findall(r"[\w-]+", css)))) == plain(css), sheet)
 
 
 class List(unittest.TestCase):
