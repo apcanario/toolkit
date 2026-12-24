@@ -1,0 +1,117 @@
+#!/usr/bin/env node
+// The proof of step DS-2, which ui/guide-check.mjs and ui/tests/lib-guides.spec.ts do not have:
+//   1. which.md and the guides say the same: each part that it names is there, and a pair of two that look alike stands in both guides
+//   2. the first example of each part does what it says when it is copied; that of an instrument sounds (the meter: moves)
+//   3. guides.html asks for nothing, is not wider than a phone of 360 px, and each part is live in both looks
+//   node docs/plans/ds-2/prove.mjs [--browser webkit]      VERIFY_CHROMIUM: another Chromium. exit 1: a fault
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium, webkit } from '@playwright/test';
+import { guides, LIB } from '../../../ui/guide-check.mjs';
+
+const HERE = fileURLToPath(new URL('.', import.meta.url)), ALL = guides(), by = new Map(ALL.map(g => [g.part, g])), faults = [];
+const wants = (ok, say) => { if (!ok) faults.push(say); };
+
+// ---- 1 ----
+const tables = readFileSync(join(HERE, 'which.md'), 'utf8').split(/^## /m).slice(1).map(part => part.split('\n').filter(l => /^\|(?!---)/.test(l)).slice(1).map(l => l.split('|').slice(1, -1).map(c => c.trim())));
+const [needs, pairs, none] = tables;
+const known = to => { const [part, form] = to.split(':'); return to === 'none' || part === 'native' || (by.has(part) && (!form || by.get(part).guide.forms?.some(f => f.name === form))); };
+for (const [say, to] of [...needs, ...none]) wants(known(to), `which.md, "${say}": ${to} is not there`);
+for (const { part } of ALL) wants(needs.some(([, to]) => to.split(':')[0] === part), `which.md: no need leads to ${part}`);
+const sends = (a, b) => by.get(a)?.guide.not_when.some(n => n.instead.split(':')[0] === b);
+for (const [pair] of pairs) { const [a, b] = pair.split(', '); for (const [x, y] of [[a, b], [b, a]]) wants(sends(x, y), `which.md, "${pair}": not_when of ${x} does not send to ${y}`); }
+
+// ---- 2 ----
+const engine = process.argv.includes('webkit') ? webkit : chromium;
+const browser = await engine.launch(engine === chromium && process.env.VERIFY_CHROMIUM ? { executablePath: process.env.VERIFY_CHROMIUM } : {});
+const TYPES = { js: 'text/javascript', css: 'text/css' };
+/** A page with the example alone in it, as a person copies it. It counts the tones, and hears the loudest sample. */
+async function open(markup) {
+  const page = await browser.newPage({ viewport: { width: 360, height: 740 } }), errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.addInitScript(() => {
+    const connect = AudioNode.prototype.connect, start = OscillatorNode.prototype.start;
+    window.tones = 0; window.ears = [];
+    AudioNode.prototype.connect = function (to, ...rest) { if (to instanceof AudioDestinationNode) { const ear = new AnalyserNode(this.context); connect.call(this, ear); window.ears.push(ear); } return connect.call(this, to, ...rest); };
+    OscillatorNode.prototype.start = function (...a) { window.tones += 1; return start.apply(this, a); };
+    window.loud = () => Math.max(0, ...window.ears.map(ear => { const d = new Float32Array(ear.fftSize); ear.getFloatTimeDomainData(d); return Math.max(...d.map(Math.abs)); }));
+  });
+  await page.route('http://copy.test/**', r => {
+    const path = new URL(r.request().url()).pathname.slice(1), at = join(LIB, path.replace(/^lib\//, ''));
+    if (path === 'page.html') return r.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>copy</title>\n${markup}</html>` });
+    return path.startsWith('lib/') && existsSync(at) ? r.fulfill({ contentType: TYPES[path.split('.').pop()], body: readFileSync(at) }) : r.fulfill({ status: 404 });
+  });
+  await page.goto('http://copy.test/page.html');
+  return { page, errors };
+}
+const text = (page, at) => page.locator(at).first().textContent();
+const heard = async page => { for (let i = 0; i < 40; i++) { if (await page.evaluate(() => window.loud()) > 0.005) return true; await page.waitForTimeout(25); } return false; };
+/** A press at a place of a box, 0 to 1, and a drag to another one. `meanwhile` runs before the finger is up. */
+async function drag(page, at, from, to, meanwhile = async () => {}) {
+  const b = await page.locator(at).first().boundingBox(), p = ([x, y]) => [b.x + b.width * x, b.y + b.height * y];
+  await page.mouse.move(...p(from)); await page.mouse.down(); await page.mouse.move(...p(to), { steps: 8 });
+  const seen = await meanwhile();
+  await page.mouse.up();
+  return seen;
+}
+const el = name => `[data-el="${name}"]`;
+/** What a person does with the first example of a part, and what they must get. Gives back what is wrong, or nothing. */
+const DOES = {
+  button: async p => { await p.click('[value="water"]'); await p.click('[value="remind"]'); return await text(p, 'p') === 'Water today: 1. A reminder comes tomorrow.' && await p.getAttribute('[value="remind"]', 'aria-pressed') === 'true'; },
+  card: async p => { await p.click(el('button')); return /It plays/.test(await text(p, el('meta'))); },
+  choice: async p => { await p.click('[value="long"]'); await p.click('[value="shade"]'); return await text(p, 'p') === 'A long walk with water and shade.'; },
+  disclosure: async p => { await p.click('summary >> nth=1'); await p.click('text=Ticket'); return await text(p, 'summary >> nth=1') === 'Papers, 1 to pack' && await p.locator('details[open]').count() === 1; },
+  field: async p => { await p.fill('input', '4'); const early = await p.isVisible(el('error')); await p.press('input', 'Tab'); const late = await p.isVisible(el('error')); await p.fill('input', '042'); return !early && late && !await p.isVisible(el('error')); },
+  pager: async p => { await p.click('[data-step="1"]'); return await text(p, 'p') === 'Fry them for ten minutes, slowly.' && await text(p, 'output') === '2 of 4'; },
+  row: async p => await p.locator('li').count() === 3 && await p.locator('[aria-current]').count() === 1,
+  sheet: async p => { await p.click(el('opener')); await p.fill('#name', 'Sunday'); await p.click(el('close')); return await p.waitForFunction(() => document.querySelector('#said').textContent === 'The list is “Sunday”.', null, { timeout: 1000 }); }, // the browser sends `close` in a task after the tap
+  slider: async p => { await p.locator('input').fill('30'); return await text(p, 'output') === '30 px' && await p.locator('p').evaluate(e => e.style.fontSize) === '30px'; },
+  switch: async p => { await p.click('[value="buzz"]'); await p.click('[value="weekend"]'); return await text(p, 'p') === 'A reminder at nine, and the phone shakes.'; },
+  tabs: async p => { await p.click('[value="week"]'); return await p.isVisible('#plan-week') && !await p.isVisible('#plan-day'); },
+  toast: async p => { await p.click(el('opener')); const off = await text(p, '#list'), seen = await p.isVisible(el('note')); await p.click(el('action')); return seen && off === 'Bread, tea' && await text(p, '#list') === 'Bread, tea, milk'; },
+  dial: async p => { const loud = await drag(p, el('surface'), [0.5, 0.8], [0.5, 0.2], () => heard(p)); return loud && +(await p.inputValue('input')) > 60; },
+  handpan: async p => { await p.click('[value="69"]'); return await heard(p); },
+  meter: async p => { await p.click(el('button')); if (!await heard(p)) return false; const at = await p.locator('[data-part="meter"]').evaluate(e => +e.style.getPropertyValue('--peak')); return at > 0.5; },
+  'queued-switch': async p => { await p.click(el('switch')); const waits = await text(p, el('state')); await p.waitForFunction(() => document.querySelector('[data-el="switch"]').getAttribute('aria-checked') === 'true', null, { timeout: 4000 }); return waits === 'Next bar' && await text(p, el('state')) === 'On' && await heard(p); },
+  'step-grid': async p => { await p.click(`${el('step')} >> nth=1`); const tap = await heard(p); await p.click(el('button')); await p.waitForFunction(() => document.querySelectorAll('[data-now]').length === 3); return tap && await heard(p); },
+  'touch-pad': async p => await drag(p, el('surface'), [0.3, 0.9], [0.7, 0.2], () => heard(p)),
+  sphere: async p => { await p.focus(el('list')); await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); return await p.locator('[role="option"]').count() >= 1 && await text(p, el('title')) !== ''; },
+  thread: async p => { const years = p.locator('[data-open]'); await years.nth(1).click(); return await years.nth(1).getAttribute('aria-expanded') === 'true' && await p.locator('[data-item]').count() > 0; },
+  'task-cards': async p => { await p.click('summary >> nth=0'); await p.click('summary >> nth=1'); return await p.locator('[data-card] > details[open]').count() === 2 && await p.locator('[data-card] ol li').count() > 2; },
+  'role-rows': async p => { const heard = await p.locator('[role="img"]').first().getAttribute('aria-label'); await p.click('summary'); return /^\d of \d, \w/.test(heard) && await p.locator('details[open]').count() === 1; },
+  facets: async p => { await p.click(el('opener')); await p.click('[data-group="level"] [value="easy"]'); const said = await text(p, el('left')); await p.click(el('close')); return said === '4 of 8 classes' && await p.locator(`${el('results')} li:visible`).count() === 4; },
+  ladder: async p => { await p.click('summary >> nth=0'); await p.click('[data-stage="clay"] [data-to="pinch"]'); return await p.locator('[data-stage] > details[open]').count() === 1 && await p.locator('[data-stage="pinch"] > details').getAttribute('open') !== null; },
+};
+const SOUND = new Set(['dial', 'touch-pad', 'handpan', 'step-grid', 'queued-switch', 'meter']), sound = engine === chromium; // a WebKit with no sound card does not run its clock
+for (const { part, folder, guide } of ALL) {
+  if (!DOES[part]) { faults.push(`prove.mjs knows no hand for ${part}`); continue; }
+  if (!sound && SOUND.has(part)) continue;
+  const { page, errors } = await open(readFileSync(join(folder, guide.examples[0].markup), 'utf8'));
+  let why = '';
+  const does = await DOES[part](page).catch(e => { why = ` (${e.message.split('\n')[0]})`; return false; });
+  wants(does, `${guide.examples[0].markup} does not do what it says${why}`);
+  wants(!errors.length, `${guide.examples[0].markup}: ${errors.join('; ')}`);
+  wants(await page.evaluate(() => document.documentElement.scrollWidth) <= 360, `${guide.examples[0].markup} is wider than 360 px`);
+  if (process.env.SHOTS) await page.screenshot({ path: join(process.env.SHOTS, `${part}.png`) });
+  await page.close();
+}
+
+// ---- 3 ----
+if (existsSync(join(HERE, 'guides.html'))) {
+  const page = await browser.newPage({ viewport: { width: 360, height: 740 } }), asked = [], errors = [];
+  page.on('request', r => { if (!/^(file|data|blob):/.test(r.url())) asked.push(r.url()); });
+  page.on('pageerror', e => errors.push(e.message));
+  await page.goto(new URL('guides.html', import.meta.url).href);
+  for (const { part } of ALL) wants(await page.locator(`.host[data-part-of="${part}"]`).evaluateAll(all => all.filter(h => h.shadowRoot?.querySelector('[data-part]')?.getBoundingClientRect().height > 20).length) === 2, `guides.html: ${part} is not live in two looks`);
+  for (const one of await page.locator('details summary').all()) if (await one.isVisible()) await one.click();
+  wants(await page.evaluate(() => document.documentElement.scrollWidth) === 360, 'guides.html scrolls sideways at 360 px');
+  const lost = await page.evaluate(() => [...document.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute('href')).filter(h => !document.getElementById(h.slice(1))));
+  wants(!lost.length, `guides.html: ${lost.join(', ')} leads nowhere`);
+  wants(!asked.length, `guides.html asks for ${asked.join(', ')}`);
+  wants(!errors.length, `guides.html: ${errors.join('; ')}`);
+}
+await browser.close();
+for (const f of faults) console.error(f);
+console.log(`${engine.name()}: ${pairs.length} pairs, ${ALL.length} parts, ${faults.length} faults`);
+process.exitCode = faults.length ? 1 : 0;

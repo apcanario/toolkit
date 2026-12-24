@@ -23,7 +23,7 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | toast | live region, one at a time, a time that stops on focus | native popover |
 | card, row | no code: a contract file only | |
 
-**Which part, and when not.** `<part>.guide.json` beside the contract: what the part is for, when to take another one, what the app must bring, and an example that works when it is copied. `node ui/guide-check.mjs` checks it. How to write one: `ui/guide.md`. tabs, handpan, sphere, thread, task cards, role rows, facets and ladder have theirs; the others are in `ui/guide-known.json`.
+**Which part, and when not.** `<part>.guide.json` beside the contract: what the part is for, when to take another one, what the app must bring, and an example that works when it is copied. `node ui/guide-check.mjs` checks it. How to write one: `ui/guide.md`. Each part has one. Which part of two that look alike: `docs/plans/ds-2/which.md`.
 
 **What may come in.** A standard part: two apps need it, or one app and a WAI-ARIA pattern. An instrument (`instruments/`, a part that no form has: the first is `handpan`): one app is enough, and it worked in that app first. Its contract and the list: `docs/plans/2026-12-23-components.md`.
 

@@ -1,0 +1,55 @@
+{
+  "part": "choice",
+  "is": "A few named values, all in sight: a person picks one of them, or some of them, and it counts at once.",
+  "use_when": [
+    { "say": "one of two to seven short values is on, and the others stay in sight", "seen": "esc index.html: #mode, Listen, Play or Breathe, with data-part=\"choice\", at 070c8f4" },
+    { "say": "some of them can be on at the same time", "seen": "esc index.html: #amb, \"Ambient sounds\", with data-part=\"choice\" and data-many, at 070c8f4" },
+    { "say": "a list is made shorter by group, level or form", "seen": "wado-ryu site/index.html: the FilterPill rows of KumiteDrillsLibrary(), where the first pill of a row is \"All\", at 5b5b03a" },
+    { "say": "a setting has two values, and each has a name of its own", "seen": "rstr src/app/App.tsx: modeRow, Light or Dark, at 652497f" }
+  ],
+  "not_when": [
+    { "say": "it is only on or off", "instead": "switch", "why": "\"On\" and \"Off\" as two buttons take two places to say one thing" },
+    { "say": "a panel under it changes with it", "instead": "tabs", "why": "with tabs a screen reader hears that there is a panel, and its name" },
+    { "say": "the values are steps of one amount, from less to more, and there are more than five", "instead": "slider", "why": "a person drags to a place and does not read ten words" },
+    { "say": "the things come in the order of time, in rows of the same steps", "instead": "step-grid", "why": "there one stroke draws over many, and a mark shows what plays now" },
+    { "say": "it is on or off, and it waits for the next bar of the music", "instead": "queued-switch", "why": "a choice counts at once" },
+    { "say": "a tap opens the thing or starts it", "instead": "card", "why": "nothing stays chosen then: it is a link or a button on a card" },
+    { "say": "a person picks a place on a plan or in a picture: a seat, a point of a map", "instead": "none", "why": "the items stand in a row and have no place of their own" },
+    { "say": "one of some named values waits for the next bar of the music", "instead": "none", "why": "the queued switch knows on and off only. The app shows what waits, and refuses the change of the choice until the bar is there" },
+    { "say": "there are more than about seven, or the list grows", "instead": "native:select", "why": "the part shows all of them and has no way to fold or scroll" },
+    { "say": "a form sends the value to a server", "instead": "native:input[type=radio]", "why": "the items are buttons, and a form does not send them" },
+    { "say": "a long list gets short with some groups of choices at the same time", "instead": "facets", "why": "it says at each choice how many are left, before the tap" }
+  ],
+  "app_gives": [
+    "a name for the group (aria-label, or aria-labelledby with the heading over it)",
+    "two or more buttons with a value and a word",
+    "which one is chosen at the start: aria-checked=\"true\", or with data-many aria-pressed=\"true\" on each",
+    "data-many on the part, when more than one can be on",
+    "what the value does, in the listener of partchange. A tap on the one that is chosen already sends nothing"
+  ],
+  "words": [
+    "one or two words for a value, of the same kind: \"Low, Mid, High\", and not \"Low, Loud, On\"",
+    "the name of the group is a noun, and it is not said again in each item",
+    "the item that takes a filter away is the first one, and its word is \"All\""
+  ],
+  "examples": [
+    { "name": "one of three, and some of three", "good": true, "markup": "choice.walk.html", "why": "both kinds on one page: with the first a tap takes the place of the one before, with the second each tap stands for itself" },
+    { "name": "on and off as two values", "good": false, "markup": "choice.bad-on-off.html", "why": "one thing that is on or off is a switch: here a person reads three words to learn one" }
+  ],
+  "access": [
+    "one of many is heard as radio buttons with the name of the group and \"2 of 3\"",
+    "for one of many the keyboard stops one time at the group, and a move to an item chooses it too: do not start slow or loud work with it",
+    "with data-many each item is a stop and is heard as pressed or not",
+    "a nav cannot be the part: its own role stays, and nobody hears a group of radio buttons. Take a div"
+  ],
+  "limits": [
+    "it sends nothing with a form",
+    "with one of many a person cannot take the choice back to none: write an item for it, such as \"All\" or \"None\"",
+    "the items stand in one row or break into rows as the look says: nothing scrolls",
+    "before the script runs the items are plain buttons with no state that one hears",
+    "the looks are not tested from right to left",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["switch", "tabs", "slider", "step-grid"],
+  "status": { "state": "stable", "since": "361cd11", "reviewed": null }
+}

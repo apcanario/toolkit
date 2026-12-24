@@ -1,0 +1,47 @@
+{
+  "part": "pager",
+  "is": "One on, one back: a person goes through things in their order and sees at which one they are.",
+  "use_when": [
+    { "say": "pages of the same kind, and how many there are changes with the data", "seen": "rstr src/app/App.tsx: data-testid=\"kept-prev\" and \"kept-next\", pages of saved designs, and between the buttons the place, as \"1 / 3\", and a help, at 652497f" },
+    { "say": "days or weeks, with a first one and no last one", "seen": "ram www/js/app.js: renderPlan(), where #plan-prev is off on the first day that one can plan, at 95a79eb" },
+    { "say": "chapters that one reads in their order", "seen": "learning kit/shell.js: prevB and nextB, which are off at the first and the last page of a course, at 9daef92f" }
+  ],
+  "not_when": [
+    { "say": "there are two to five views, each has a name, and any order is right", "instead": "tabs", "why": "then all names are in sight, and a person goes to the one that they want with one tap" },
+    { "say": "each page has its own address", "instead": "native:a", "why": "two links do it with no script, and can be opened in a new window" },
+    { "say": "there are more than about thirty, or a person goes to the middle at once", "instead": "slider", "why": "one tap is one step here" },
+    { "say": "it sets a number: how many, how fast", "instead": "dial:number", "why": "a drag goes far, and after a tap one can type the number; a pager says at which one a person is" },
+    { "say": "after the last one the first one comes again", "instead": "none", "why": "the pager stops at both ends. Two buttons and a line of words do it" },
+    { "say": "the pages are stages of a long way, and a person stands on one of them", "instead": "ladder", "why": "a ladder shows all stages, and what the next one asks" }
+  ],
+  "app_gives": [
+    "a name for the group: what the pages are (aria-label)",
+    "data-at, from 1, and data-count, when there is a last one",
+    "two buttons with data-step and a name each: \"Day before\", \"Day after\"",
+    "the place in words: data-text=\"{at} of {count}\", or the app writes the output",
+    "the page itself, in the listener of partchange: the part only counts"
+  ],
+  "words": [
+    "the names of the buttons say what comes: \"Day after\", and not \"Next\"",
+    "the place is short, \"2 of 5\", or it is the name of the page, \"Tue 5 May\""
+  ],
+  "examples": [
+    { "name": "the steps of a recipe", "good": true, "markup": "pager.recipe.html", "why": "the steps have an order, there is a first and a last one, and one sees how far it is" },
+    { "name": "three views with a name", "good": false, "markup": "pager.bad-views.html", "why": "a person must tap to find out that there is a year: tabs show all three names" }
+  ],
+  "access": [
+    "it is heard as a group with its name, and each button with its own",
+    "a button at an end keeps the focus and is heard as not available, so nobody is thrown out of the group",
+    "the change of the page is not said by the library. When the new page has a heading, move the focus there or make the output a live region"
+  ],
+  "limits": [
+    "no swipe",
+    "no way to go far at once: no first, no last and no list of numbers",
+    "the output with data-text knows no plural and no number format",
+    "with no script the buttons do nothing",
+    "the pictures on the buttons are of the look, and are not tested from right to left",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["tabs", "slider"],
+  "status": { "state": "stable", "since": "361cd11", "reviewed": null }
+}

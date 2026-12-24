@@ -1,0 +1,66 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/dial.css">
+<link rel="stylesheet" href="./lib/instruments/meter.css">
+<style>
+/* a look draws both. With no look these lines do */
+[data-el="surface"], [data-part="meter"] { border: 1px solid; }
+[data-thumb], [data-el="level"] { background: #555; }
+[data-el="peak"] { background: #e07000; }
+[data-focus] [data-el="surface"] { outline: 3px solid; }
+[aria-pressed="true"] { font-weight: bold; box-shadow: inset 0 0 0 2px; }
+</style>
+
+<div style="height: 300px">
+<div data-part="dial" data-el="dial" data-form="fader" data-text="{value} %">
+<span data-el="label">Pulse</span>
+<output data-el="value">60 %</output>
+<div data-el="surface"><i data-thumb></i><input data-el="input" type="range" min="0" max="100" value="60" autocomplete="off"></div>
+<div data-part="meter" data-el="meter" aria-label="Level of the pulse"><i data-el="level"></i><i data-el="peak"></i></div>
+</div>
+</div>
+<button type="button" data-part="button" data-el="button" id="play" aria-pressed="false">Play</button>
+
+<script type="module">
+import './lib/button.js';
+import './lib/instruments/dial.js';
+import { level } from './lib/instruments/meter.js';
+import { mount } from './lib/core.js';
+
+const fader = document.querySelector('[data-part="dial"]'), meter = document.querySelector('[data-part="meter"]');
+let sound, out, ear, clock, frame, at = 0.6, held = -48;
+function build() {
+  sound = new AudioContext();
+  out = new GainNode(sound, { gain: at ** 2 });
+  ear = new AnalyserNode(sound, { fftSize: 1024 });
+  out.connect(ear).connect(sound.destination);
+}
+function pulse() {
+  const start = sound.currentTime, tone = new OscillatorNode(sound, { type: 'triangle', frequency: 110 }), fade = new GainNode(sound, { gain: 0.9 });
+  fade.gain.exponentialRampToValueAtTime(0.001, start + 0.5);
+  tone.connect(fade).connect(out);
+  tone.start(start);
+  tone.stop(start + 0.5);
+}
+// the loudest sample of the last 20 ms, in decibels: -48 dB is the foot of the column, 0 dB is its top
+function look() {
+  const wave = new Float32Array(ear.fftSize);
+  ear.getFloatTimeDomainData(wave);
+  const loud = 20 * Math.log10(Math.max(1e-5, ...wave.map(Math.abs)));
+  // the words fall slowly: between two pulses a screen reader must not hear "quiet"
+  held = clock ? Math.max(loud, held - 0.2) : loud;
+  level(meter, 1 + loud / 48, held > -48 ? `${Math.round(held)} dB` : 'quiet');
+  if (clock || loud > -48) frame = requestAnimationFrame(look); // it goes on until the last pulse is gone
+}
+// the square of the place: half way up sounds half as loud, about
+fader.addEventListener('partchange', e => { at = e.detail.at; if (sound) out.gain.setTargetAtTime(at ** 2, sound.currentTime, 0.02); });
+document.querySelector('#play').addEventListener('partchange', e => {
+  if (!sound) build();
+  sound.resume();
+  clearInterval(clock);
+  cancelAnimationFrame(frame);
+  clock = e.detail.on ? setInterval(pulse, 600) : 0;
+  if (clock) pulse();
+  look();
+});
+mount(document);
+</script>
