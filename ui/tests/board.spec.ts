@@ -489,7 +489,7 @@ test('one part in all looks: a sheet opens in its look and holds the page; one n
   await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);
   await page.goto(`${FILE}?part=toast`);
   // The next tap comes when the note of the one before is there, as from a person. With three taps in one go the last one did nothing now and then
-  // (three runs of WebKit on GitHub). Why is not known: 2,000 runs there to find it did not show it. If it happens again, the message says which tap, and which events came
+  // (three runs of WebKit on GitHub). Why is not known: about 1,900 runs there to find it did not show it. If it happens again, the message says which tap, and which events came
   await page.evaluate(() => { const came: string[] = (window as any).came = []; for (const type of ['pointerdown', 'pointerup', 'click']) addEventListener(type, e => came.push(`${type} on ${(e.composedPath()[0] as Element).getAttribute?.('data-el')}`), true); });
   const open = () => page.evaluate(() => [...document.querySelectorAll('.one')].map(e => e.shadowRoot!.querySelectorAll(':popover-open').length));
   for (const i of [0, 1, 2]) {

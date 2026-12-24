@@ -5,7 +5,7 @@
 - The new drawings of rstr, scifi and fantasy (rows G, H, I): take their lines out of `ui/front-known.json`; the check says which are repaired.
 - A new part gets a line `order` in its contract when its controls have one. The check reads the first words: "left to right", "as one reads" or "low at the left".
 - **The instruments are not in the rule for pictures.** By hand: each of their drawings answers a hit or a value, but the maps in the nine fields of the handpan of portfolio and the globe behind the bands of the harmony pad of rcl hide what one must read. A row for these two.
-- **Not found:** in WebKit on GitHub the third of three quick taps in the view of all looks did nothing in three runs (`ui/tests/board.spec.ts`, "one note at a time"). 2,000 runs there in five settings did not show it, nor 200 rounds in WebKitGTK. The test taps now when the note before is open, and says which events came. If it is red again, start with that message.
+- **Not found:** in WebKit on GitHub the third of three quick taps in the view of all looks did nothing in three runs (`ui/tests/board.spec.ts`, "one note at a time"). About 1,900 runs there in five settings did not show it, nor 200 rounds in WebKitGTK. The test taps now when the note before is open, and says which events came. If it is red again, start with that message.
 - Row E (the right sizes) is next: some buttons are emptier now, above all Save in portfolio and Play in portfolio and rdr, and they are as large as before.
 - An app does not get a new drawing by itself: portfolio, rcl, rdr, grv, ram and esc keep their own page. The board of the portfolio is taken again.
 - Not seen: a real phone, Safari, a screen reader.
