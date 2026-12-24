@@ -33,8 +33,16 @@
 </div>
 
 <script type="module">
-import './lib/instruments/sphere.js';
+import { wear } from './lib/instruments/sphere.js';
 import { mount } from './lib/core.js';
 
 mount(document);
+// the library says where each point is, and a look draws it: here an edge, the links and a dot for each point
+wear(document.querySelector('[data-part="sphere"]'), { frame(part, ball) {
+  const { g } = ball;
+  g.strokeStyle = g.fillStyle = getComputedStyle(part).color;
+  g.beginPath(); g.arc(0, 0, ball.R, 0, 7); g.stroke();
+  g.beginPath(); for (const link of ball.links) ball.bow(g, link, true); g.stroke();
+  ball.dots(g, { paint(g, group, alpha) { g.globalAlpha = alpha; g.fill(); } });
+} });
 </script>

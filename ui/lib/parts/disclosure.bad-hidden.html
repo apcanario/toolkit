@@ -1,0 +1,14 @@
+<link rel="stylesheet" href="./lib/lib.css">
+
+<p>The boat goes each hour, from nine to six.</p>
+<details data-part="disclosure" data-el="disclosure">
+<summary data-el="summary">More</summary>
+<div data-el="body">There is no boat on Monday.</div>
+</details>
+
+<script type="module">
+import './lib/disclosure.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

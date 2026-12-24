@@ -1,0 +1,33 @@
+/* the neutral frame of the switchboard, as in DS-1: system font, one grey scale, no accent */
+:root { color-scheme: light; --ground: #ececec; --plate: #fff; --text: #171717; --quiet: #575757; --edge: #8a8a8a; scroll-padding-top: 64px; }
+:root[data-mode="dark"] { color-scheme: dark; --ground: #191919; --plate: #2b2b2b; --text: #f2f2f2; --quiet: #ababab; --edge: #8a8a8a; }
+* { box-sizing: border-box; margin: 0; }
+body { padding: 0 16px calc(48px + env(safe-area-inset-bottom)); background: var(--ground); color: var(--text); font: 400 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; overflow-wrap: break-word; }
+header, main { max-width: 1040px; margin: 0 auto; }
+header { position: sticky; z-index: 2; top: 0; display: flex; align-items: center; gap: 16px; padding: 8px 0; background: var(--ground); }
+header > a { min-height: 44px; margin-left: auto; line-height: 44px; }
+h1 { font-size: 17px; font-weight: 600; }
+button#dark { min-width: 64px; height: 44px; padding: 0 12px; border: 1px solid var(--edge); border-radius: 2px; background: none; color: var(--text); font: inherit; cursor: pointer; }
+#dark[aria-pressed="true"] { background: var(--plate); font-weight: 600; }
+:is(#dark, a, summary, pre):focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.how { color: var(--quiet); }
+section { padding-top: 48px; } #which { padding-top: 24px; }
+h2 { font-size: 28px; line-height: 1.2; font-weight: 650; letter-spacing: -.01em; }
+.is { max-width: 34em; padding: 6px 0 16px; font-size: 18px; line-height: 1.4; }
+h3 { padding: 22px 0 6px; font-size: 16px; font-weight: 650; }
+.live, .guide { display: grid; gap: 16px 32px; }
+figure { min-width: 0; } figcaption { padding-bottom: 4px; color: var(--quiet); font-size: 14px; }
+.host { height: 320px; overflow: hidden; border-radius: 2px; background: var(--plate); }
+.host:is([data-part-of="handpan"], [data-part-of="touch-pad"], [data-part-of="step-grid"], [data-part-of="sphere-swap"]) { height: 430px; } .host[data-part-of="picked-card"] { height: 480px; }
+ul { padding-left: 18px; } li { max-width: 34em; padding-bottom: 8px; } .guide > div { min-width: 0; }
+.needs { padding: 0; list-style: none; } .needs li { display: flex; max-width: none; padding: 0; border-top: 1px solid var(--edge); } .needs li > span { flex: 1 1 50%; min-width: 0; padding: 11px 12px 11px 0; } .needs li > span + span { flex-basis: 34%; padding-right: 0; }
+.needs a { display: block; margin: -11px 0; padding: 11px 0; }
+cite, .then, .status { display: block; color: var(--quiet); font-size: 14px; font-style: normal; } .then :is(a, b) { color: var(--text); } .then b, .status b { font-weight: 600; }
+.status { padding-top: 14px; }
+a { color: inherit; }
+code, pre { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+details { border-top: 1px solid var(--edge); } details:has(+ :not(details)) { border-bottom: 1px solid var(--edge); }
+.guide + details { margin-top: 16px; }
+summary { min-height: 44px; padding: 10px 0; cursor: pointer; } details p { max-width: 34em; padding-bottom: 8px; } .more h3 { padding-top: 10px; } .more { padding-bottom: 12px; }
+pre { max-height: 420px; margin-bottom: 14px; padding: 12px; overflow: auto; background: var(--plate); }
+@media (min-width: 720px) { .live, .guide { grid-template-columns: repeat(2, minmax(0, 1fr)); } #which details p, #which .needs { max-width: 44em; } }

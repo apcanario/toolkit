@@ -1,0 +1,16 @@
+<link rel="stylesheet" href="./lib/lib.css">
+
+<article data-part="card" data-el="card">
+<h3 data-el="title">Slow water</h3>
+<p data-el="text">Rain on a lake, for a long evening.</p>
+<p data-el="meta">40 min</p>
+</article>
+<button type="button" data-part="button" data-el="button" aria-label="Start Slow water">Start</button>
+
+<script type="module">
+import './lib/button.js';
+import { mount } from './lib/core.js';
+
+document.querySelector('[data-part="button"]').addEventListener('click', () => { document.querySelector('[data-el="meta"]').textContent = 'It plays: 40 min to go'; });
+mount(document);
+</script>
