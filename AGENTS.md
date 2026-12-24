@@ -28,6 +28,10 @@ Follow `system/pipeline/router.md` in `apcanario/personal-assistant-vault` when 
 - `drift/` — how far each repo is from the standard, and its gate and full-run times (step P7)
 - `template/` — the `copier` template of a new product: a page, an app, a site or an engine; `copier.yml` is at the root (step P2). `adopt.py`: an old repo takes the pipeline (step P12)
 
+## The record
+
+`portfolio/notes.md` is the record of the library, for a later case study. A row that changes `ui/` adds its block there in the same pull request: what changed, the decision and what lost, the numbers with their file or commit, what went wrong, the best picture. Facts only. A new part brings its guide too: `ui/guide.md`.
+
 ## Checks and CI
 
 CI (`.github/workflows/ci.yml`) runs on every push and pull request:

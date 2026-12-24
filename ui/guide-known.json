@@ -1,0 +1,5 @@
+{
+  "about": "gaps: the parts that have a contract and no guide yet. The list can only get shorter: a part in it that has a guide is a fault, and no new part comes in. Step DS-2 empties it. repos: the public repos that a line of `seen` can name.",
+  "gaps": ["button", "card", "choice", "dial", "disclosure", "field", "meter", "pager", "queued-switch", "row", "sheet", "slider", "step-grid", "switch", "toast", "touch-pad"],
+  "repos": ["4rk4d3", "esc", "groovebox", "learning", "portfolio", "ram", "rdr", "rstr", "wado-ryu"]
+}

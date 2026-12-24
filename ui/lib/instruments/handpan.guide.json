@@ -1,0 +1,41 @@
+{
+  "part": "handpan",
+  "is": "A round instrument, one field in the middle and a ring of fields round it, that a person hits to play the notes of one scale.",
+  "use_when": [
+    { "say": "a person plays the notes of one scale by hand", "seen": "esc engine/main.js: buildPan(), eight fields round the low note, and touch() for a hit, at 93614ef" },
+    { "say": "the app plays too, and shows its notes on the same fields", "seen": "esc engine/main.js: flash(), which hit() calls for a note of the app and for a touch, at 93614ef" }
+  ],
+  "not_when": [
+    { "say": "a person sets a value", "instead": "dial", "why": "a hit has no value that stays" },
+    { "say": "a person drags for two values at once", "instead": "touch-pad", "why": "a field says where a hit landed; it holds no value that stays" },
+    { "say": "the fields are choices of a form", "instead": "choice", "why": "a hit is not a choice: nothing stays chosen" },
+    { "say": "a person types a number", "instead": "field", "why": "a form wants a value that one can read and correct" },
+    { "say": "there are more than twelve notes, at any size of the pan", "instead": "none", "why": "one is in the middle, and with twelve round it the fields lie on each other. A keyboard is another part, and the library does not have it" }
+  ],
+  "app_gives": [
+    "the sound: the library makes none. In the listener of partchange, play the note of e.detail.value (what you wrote on the field) at e.detail.strength (0 to 1)",
+    "the notes, low to high, as buttons with a value and a name",
+    "a name for the instrument with its scale (aria-label)",
+    "a place with a height: the pan fills it, and with none it is not seen",
+    "a way to wake the sound: a hit comes when the finger goes down, and a phone lets a page sound when it goes up. The first example does it; engines/sound-start is the same for an app",
+    "for notes that the app plays itself: the call play() of the contract. It shows the note and sends no partchange, so nothing sounds two times"
+  ],
+  "words": ["a field has the name of its note and its octave: they are what a screen reader says", "no word in a field other than its name"],
+  "examples": [
+    { "name": "nine notes with a tone for each", "good": true, "markup": "handpan.sound.html", "why": "the bare markup and some lines that make a tone: it sounds when it is copied" },
+    { "name": "a number pad made of a handpan", "good": false, "markup": "handpan.bad-numbers.html", "why": "round buttons with digits are not a handpan: a form wants a field" }
+  ],
+  "access": [
+    "each field is a native button with its note as its name, so a switch or a screen reader can play it",
+    "the keyboard stops one time at the instrument, and each field can be reached and hit from there. A field can have a key of its own: the app names it in aria-keyshortcuts, the library hears it",
+    "in some looks a ring leaves the field that was hit; with less motion a hit is light only"
+  ],
+  "limits": [
+    "under 288 by 340 px a field is smaller than 48 px, and a finger hits the wrong one",
+    "a finger on the pan does not scroll the page: leave room beside it on a phone",
+    "the delay of the sound on a phone is the app's and is not measured here",
+    "no person has played it with a screen reader on a phone, where a tap is two taps"
+  ],
+  "related": ["touch-pad", "dial"],
+  "status": { "state": "trial", "since": "b9ce488", "reviewed": null }
+}

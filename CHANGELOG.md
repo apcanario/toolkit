@@ -7,6 +7,14 @@
 - **An engine:** a package, a command, an example that a test compares byte for byte, a release as a tag. No Node, no page, no Pages workflow.
 - A page and an app are the same, byte for byte (`docs/plans/tpl-2/same.sh`). A repo that has the template: `copier update` changes only `.copier-answers.yml`.
 
+## 2026-12-24 — Step DS-1: the guide of a part, its check, and the first two (no version)
+- `<part>.guide.json` beside the contract says when to take a part, when to take another one, and what the app must bring. The form: `ui/guide.schema.json`. How to write one: `ui/guide.md`.
+- `ui/guide-check.mjs`: seven rules, each with a planted fault; a message names the file, the key and the repair. `ui/guide-known.json` holds the 16 parts with no guide yet, and can only get shorter. Rule 5, each example mounts, is `ui/tests/lib-guides.spec.ts`.
+- The guides of tabs and handpan. Their examples start themselves; the first one of the handpan makes a sound when it is copied.
+- `docs/plans/ds-1/guides.html`: the two guides beside their live part in two looks. It is a test page, not the site.
+- `ui/front-check.mjs` and `design/front.py` do not take a guide for a contract.
+- `portfolio/notes.md`: the record of the library since 22 December. A step that changes `ui/` adds its block.
+
 ## 2026-12-24 — Step I6: the step grid and the queued switch (no version)
 - `ui/lib/instruments/step-grid.js` and `queued-switch.js`, with layout, contract and bare markup, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. The model of each look: part 9 of `docs/plans/2026-12-23-components.md`.
 - On the switchboard: two more instruments, and a clock that goes for two bars after a hand was there. A site that copies the board needs `board.js`, `board_instruments.js`, `board_compare.js`, `board.json` and `page.css` together.

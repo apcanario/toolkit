@@ -37,7 +37,7 @@ const HANDLED = {
 const statesOf = part => (HANDLED[part] ?? '').split('|').flatMap((s, i) => i ? [s] : s.split(' '));
 
 export function contract(lib = LIB) {
-  const parts = readdirSync(join(lib, 'parts')).filter(f => f.endsWith('.json')).map(f => basename(f, '.json')), faults = [];
+  const parts = readdirSync(join(lib, 'parts')).filter(f => f.endsWith('.json') && !f.endsWith('.guide.json')).map(f => basename(f, '.json')), faults = [];
   for (const part of parts) {
     const states = Object.keys(JSON.parse(readFileSync(join(lib, 'parts', `${part}.json`), 'utf8')).states);
     for (const s of states) if (!statesOf(part).includes(s)) faults.push({ look: 'lib', part, state: s, rule: 'contract', reason: 'front-check.mjs does not know this state: add it to HANDLED and to TAKES in front-check-page.js' });
