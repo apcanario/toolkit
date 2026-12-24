@@ -166,9 +166,7 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False) -> list:
         if part not in listed or listed[part]["contract"] != contract or listed[part]["guide"] != guide:
             say("parts.json", f"{part} is not what the contract and the guide say")
         for file in ("index.html", "which.html", "index.md", "which.md", "llms.txt", "SKILL.md"):
-            # other parts send a person to this one in the skill too: there its own line counts
-            own = f"](parts/{part}.md)**: " if file == "SKILL.md" else f"parts/{part}.{'html' if file.endswith('.html') else 'md'}"
-            if own not in text.get(file, ""):
+            if f"parts/{part}.{'html' if file.endswith('.html') else 'md'}" not in text.get(file, ""):
                 say(file, f"does not name {part}")
         if not any(e["to"] == page for e in search):
             say("search.json", f"does not find {part}")

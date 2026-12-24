@@ -134,9 +134,10 @@ test('a look that a person picks changes the part and not the page, keeps the st
 
 test('on the first screen of a phone: the part, its switches, and a copy of the example', async ({ page, context, browserName }) => {
   if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  for (const [width, height, part] of [[390, 844, 'handpan'], [390, 844, 'dial'], [320, 568, 'tabs']] as const) {
+  for (const [width, height, part] of [...PARTS.map(p => [390, 844, p.part] as const), [320, 568, 'tabs'] as const]) {
     await page.setViewportSize({ width, height });
     await page.goto(`${SITE}parts/${part}.html`);
+    if (!await page.locator('#live').count()) continue;
     await expect(chip(page, 'minimal')).toHaveAttribute('aria-checked', 'true');
     const foot = await page.locator('.thumb').evaluate(e => e.getBoundingClientRect().top);
     for (const what of ['#bar', ...height > 600 && guideOf(PARTS.find(p => p.part === part)!) ? ['.copy.first'] : []]) expect(await page.locator(what).evaluate(e => e.getBoundingClientRect().bottom), `${part}: ${what} is over the foot`).toBeLessThanOrEqual(foot);

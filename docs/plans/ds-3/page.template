@@ -22,7 +22,7 @@ figcaption { padding: 10px 2px 2px; font: 400 13px/1.4 "Space Mono", monospace; 
 </head>
 <body>
 <h1>The documentation site</h1>
-<p>Pictures only. It is built and not published. On this branch two parts have their guide, handpan and tabs. The other sixteen show their contract, and say that the guide is in work.</p>
+<p>Pictures only. It is built and not published. All 18 parts have their guide. “Install” and “Make a look” say that they are in work.</p>
 {{body}}
 </body>
 </html>

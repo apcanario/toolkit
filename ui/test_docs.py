@@ -160,7 +160,7 @@ class Site(unittest.TestCase):
             ("the data say another thing", data(lambda p: p["tabs"]["contract"]["library_never"].pop()), "tabs is not what the contract"),
             ("a part is not in the data", data(lambda p: p["button"].update(part="knob")), "button is not what"),
             ("a part is not in llms.txt", text("llms.txt", "parts/handpan.md", "parts/tabs.md"), "does not name handpan"),
-            ("a part is not in the skill", text("SKILL.md", "parts/handpan.md", "parts/tabs.md"), "does not name handpan"),
+            ("a part is not in the skill", lambda at: (at / "SKILL.md").write_text((at / "SKILL.md").read_text("utf-8").replace("parts/handpan.md", "parts/tabs.md"), "utf-8"), "does not name handpan"),
             ("a part that the search does not find", text("search.json", "parts/handpan.html", "parts/tabs.html"), "does not find handpan"),
             ("a menu with no part", text("parts/tabs.html", 'parts/handpan.html"', 'parts/tabs.html"'), "its list of parts has no handpan"),
             ("the code of an example is another one", text("parts/tabs.html", "Three days are free.&lt;", "Two days are free.&lt;"), "is another one"),

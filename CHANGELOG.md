@@ -4,9 +4,9 @@
 - `docs/plans/ds-2/`: the page of all guides, `which.md` and `prove.mjs` know sphere, thread, radar, bloom and strip. The builder keeps small data that stands in a part.
 - `ui/docs/access.mjs`: a line for each of the five, with the tests that hold it. `ui/docs/data/browsers.json` is built again: the least versions stay, and a thing that a part works without is named.
 - `ui/docs/check.py`: two braces in a line of JSX on the page how to install are no place that nobody filled.
-- The check of the site asks for the own line of a part in `SKILL.md`, for other parts name it there too. The test of the files of a part uses `take.py` as DS-5a made it, and compares scripts and styles.
+- The test of the files of a part uses `take.py` as DS-5a made it, and compares scripts and styles.
 - The switchboard has 13 instruments, and its tests count them.
-- The examples of bloom and strip start their voices when a finger or a key has let the page sound: before that a browser wrote a warning. The site gives a strip a low tile, and each code on a page a name of its own for a screen reader. The first sentence of the dial is shorter, so that the button to copy is on the first screen of a phone.
+- The examples of bloom and strip start their voices when a finger or a key has let the page sound: before that a browser wrote a warning. The site gives a strip a low tile, and each code on a page a name of its own for a screen reader.
 
 ## 2026-12-24 — Step LIB-R: radar, bloom and strip, from rdr, in all 14 looks (no version)
 - `ui/lib/instruments/{radar,bloom,strip}.js` and `.css`: the parts that rdr runs on, byte for byte from its `docs/plans/rdr-2/lib/` at `e4bb2af`, with contracts, guides and examples. They draw only when they are told to: `feed`, `wear`, `draw`.
