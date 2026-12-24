@@ -1,5 +1,14 @@
 # Next
 
+**A look by somebody else (2026-12-24, step DS-4):** `ui/docs/pages/make-a-look.md`, `ui/concepts/starter/`, `ui/front-check.md`, page `docs/plans/ds-4/theming.html`.
+- `ui/front-known.json` has 128 lines. 57 are right to left, one for a part of a look: most are the slider (its fill begins at the wrong end) and the pager (its arrows). Who repairs a look takes its lines out.
+- A new drawing in one of the 14 looks must turn round and hold long words, or the CI is red: the rules hold for new parts too. A new standard part needs its drawing in `ui/concepts/starter/` too, or `missing` is red. A new instrument is a note there, and no fault.
+- A new instrument in `ui/lib/instruments/`: its states go into `STATES` of `ui/front-check-instruments.mjs`, and its hand into the file beside it. Until then the check says that it does not know them.
+- For the review of the looks (DS-0), from WebKitGTK 2.52: in minimal, fantasy and scifi the hint and the error of the field lie on each other (`:has(.wrong:not([hidden]))` does not follow the change there, `:has(> .wrong:not([hidden]))` does); in scifi and eightbit a slider that is off looks as at rest. These are in no list, for CI does not run it.
+- 12 of 14 looks draw a handpan that is off only field by field: `aria-disabled` on the whole part shows nothing.
+- `theming.html` is the record of one day: no test asks if it is current.
+- Not seen: a real phone, Firefox, a person who is no agent and follows the recipe.
+
 **File out, and the strips of `pixelStage` (2026-12-24, step EN5):** `engines/file-out/`, `engines/stage/`. No release, no tag.
 - groovebox (its item 149) and rstr, after the merge, from `main`: `docs/plans/en5/groovebox.patch` and `rstr.patch`, the first lines say how.
 - rlx (its item 29): `python3 <toolkit>/ui/take.py --into engines`, the version in `sw.js` up by one if the one of today is out already, then the record of its front again: tried on its branch `restructure/RLX-3` (9026796), 11 of 48 runs differ, all of them on the one screen that has strips (1082 by 2402).
@@ -27,7 +36,6 @@
 
 **The documentation site (2026-12-24, step DS-3):** `ui/docs/`, how it works in `ui/docs/README.md`, pictures `docs/plans/ds-3/site.html`. Built, tested, not published.
 - The portfolio takes it by its pin, into a folder that nothing links to: `docs/plans/ds-3/README.md`. It was tried on a scratch copy of the pin, not in the portfolio.
-- One page waits for its text: `ui/docs/pages/make-a-look.md` (DS-4). `ui/docs/README.md`, "A page by hand", has the form. No other file changes.
 - Words that people say and no guide has ("volume", "dropdown", "accordion", "snackbar") find nothing. An optional key `also` in a guide would repair it: the search reads `also` of a contract already.
 - For the library, found by a reader and not changed here: the meter tells a screen reader an old level (`say()` in `ui/lib/instruments/meter.js`); a sheet that asks a question keeps the `returnValue` of the time before when Escape closes it, and no page speaks of it.
 - For `ui/take.py`: a second call with another part drops the first one from the lock and ends with 1. The site says "name all parts in one call".

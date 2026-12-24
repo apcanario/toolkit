@@ -20,7 +20,7 @@ class Dials(unittest.TestCase):
 
     def test_each_look_has_its_files_and_the_places_of_the_part(self):
         looks = sorted(p.parent for p in UI.glob("*/*/instruments/dial.css"))
-        self.assertEqual([p.parent.name for p in looks], sorted(ORDER["concepts"]) + sorted(ORDER["looks"]))
+        self.assertEqual([p.parent.name for p in looks], sorted(ORDER["concepts"] + ORDER["starters"]) + sorted(ORDER["looks"]))
         for look in looks:
             for part in PARTS:
                 markup = (look / f"{part}.html").read_text("utf-8")

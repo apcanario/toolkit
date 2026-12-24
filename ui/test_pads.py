@@ -23,7 +23,7 @@ class Pads(unittest.TestCase):
     def test_each_look_has_its_files_and_the_places_of_the_part(self):
         for part, places in MUST.items():
             looks = sorted(p.parent for p in UI.glob(f"*/*/instruments/{part}.css"))
-            self.assertEqual([p.parent.name for p in looks], sorted(ORDER["concepts"]) + sorted(ORDER["looks"]), part)
+            self.assertEqual([p.parent.name for p in looks], sorted(ORDER["concepts"] + ORDER["starters"]) + sorted(ORDER["looks"]), part)
             for look in looks:
                 markup = (look / f"{part}.html").read_text("utf-8")
                 for name in places:

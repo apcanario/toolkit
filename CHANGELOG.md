@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-24 — Step DS-4: how somebody else makes a look (no version)
+- `ui/concepts/starter/`: a plain look with all 12 parts and all eight instruments, light and dark, also from right to left. It is what a new look starts from, and it is on no switch: `"starters"` in `ui/gallery/board.json`.
+- `ui/docs/pages/make-a-look.md`: the recipe. Level 1, a tint: five decisions. Level 2, a look: twelve decisions, the rule of the instruments, the rule of the signature.
+- `ui/front-check.mjs <folder> --all`, for a folder anywhere on the disk: the instruments with the bare part as the model, "a tint, not a look" against the looks of this repo, one run in WebKit, the licence of each typeface, right to left, words 40 % longer, and `<name>-check.html` with a picture of each fault, its repair in words, and each control in each state. `--part` takes an instrument too. `--page <file>`.
+- `ui/front-check-live.py <folder>`: all parts of a look live, in one file.
+- For the looks of this repo `right to left`, `long words`, `licence`, `token`, `json` and `dropped` run in CI too. `ui/front-known.json` has the 128 lines of the day: 57 right to left, 39 long words, 32 others. A folder outside the repo gets the new rules only with `--all` (`design/` calls it without).
+- Two holes of the old check, repaired for all: words that one can see through (`rgb(… / .3)`) were measured in the full ink of their parent, and an empty `components.css` passed.
+- The page of the check says its charset: "♭" was measured as three other letters before.
+- `docs/plans/ds-4/`: `theming.html`, two looks that fresh makers invented with the recipe alone, and `webkitgtk.mjs`, the check in the WebKit of Ubuntu.
+
 ## 2026-12-24 — Step EN5: file out, and the strips of `pixelStage` in line (no version)
 - **`engines/file-out/`**, from `docs/plans/grv-1/engines/` of groovebox at `52dfc4d`: `canShare(files)`, `share(files, about?)`, `save(file, keep?)`. The module and its test keep their bytes. No file for the phone app: a WebView has no download and no share.
 - `docs/plans/en5/groovebox.patch` and `rstr.patch`: the two apps on it, after `take.py`. The front proof of each app is equal: 97 states and 73 cases in groovebox; 96 states, 99 cases and 43 exported files in rstr.

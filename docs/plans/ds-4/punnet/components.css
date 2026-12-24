@@ -1,0 +1,157 @@
+/* punnet: a market hall in enamel. A sign hangs on its nail; press it and it swings, and comes to rest.
+   Three things have a colour, and each has one job. Cobalt (by night the lamp): what is chosen, how far a value goes. Tomato: the cloth of an awning, and each pointer. White enamel: what one takes in the hand.
+   Loud: the awning at the sheet and the tabs, the sign of the card, the scale and the crate. The others have the nail, the pointer and the swing. */
+@font-face { font-family: "punnet/Sansita"; font-weight: 400; src: url(fonts/sansita-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "punnet/Sansita"; font-weight: 800; src: url(fonts/sansita-latin-800-normal.woff2) format("woff2"); }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; min-width: 0; -webkit-tap-highlight-color: transparent; }
+button, summary, input { font: inherit; color: inherit; }
+button, summary { padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; user-select: none; }
+h2, h3 { font-size: var(--large); font-weight: var(--strong); line-height: 1; letter-spacing: -.01em; text-wrap: balance; }
+i { font-style: normal; pointer-events: none; }
+
+.tile, .sheet, .note {
+  --soft: color-mix(in srgb, var(--text) 80%, var(--ground));  /* a word that is second */
+  --shade: color-mix(in srgb, var(--text) 12%, var(--plate));  /* enamel with a hand over it */
+  --deep: color-mix(in srgb, var(--text) 24%, var(--plate));   /* enamel under a finger */
+  --thin: color-mix(in srgb, var(--line) 45%, var(--ground));  /* a line that only parts two things */
+  --tip: polygon(0 0, 100% 0, 50% 100%);                      /* the pointer */
+  font: 400 var(--normal)/1.3 var(--face); color: var(--text); background: var(--ground);
+}
+.tile { container-type: inline-size; display: flex; flex-direction: column; justify-content: center; gap: var(--unit); padding: calc(2 * var(--unit)); overflow: hidden; }
+/* the smallest tile: a smaller title, and less air in the card and under the awning */
+@container (max-width: 200px) { h3 { font-size: var(--less); } .tabs::after { height: 18px; } .panel.panel { min-height: 62px; margin-top: -14px; padding: 10px 0 0; } .panel.panel > p { margin-top: 0; line-height: 1.1; } .tab.tab { min-width: 0; padding-inline: 4px; } .card.card { gap: 4px; padding: 22px 14px 14px; font-size: var(--small); line-height: 1.2; } }
+
+/* ---- The awning: stripes of 18 px, each with a round end. It takes a whole number of them at each width ---- */
+.tabs::after, .sheet::before {
+  --two: 36px; --end: 9px; content: "";
+  background: linear-gradient(rgb(0 0 0 / .22), rgb(0 0 0 / .22)) 0 calc(100% - var(--end) - 5px) / 100% 1px no-repeat, linear-gradient(90deg, var(--cloth) 50%, var(--stripe) 0) 0 0 / var(--two) 100% round;
+  -webkit-mask: linear-gradient(#000, #000) 0 0 / 100% calc(100% - var(--end) + 1px) no-repeat, radial-gradient(25% 100% at 25% 0, #000 96%, transparent) 0 100% / var(--two) var(--end) round no-repeat, radial-gradient(25% 100% at 75% 0, #000 96%, transparent) 0 100% / var(--two) var(--end) round no-repeat;
+  mask: linear-gradient(#000, #000) 0 0 / 100% calc(100% - var(--end) + 1px) no-repeat, radial-gradient(25% 100% at 25% 0, #000 96%, transparent) 0 100% / var(--two) var(--end) round no-repeat, radial-gradient(25% 100% at 75% 0, #000 96%, transparent) 0 100% / var(--two) var(--end) round no-repeat;
+}
+
+/* ---- What one presses: a sign of 36 px, in a target of 44. It hangs on a nail in the middle of its upper edge ---- */
+.key { position: relative; z-index: 0; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 2px calc(3 * var(--unit)) 0; transform-origin: 50% 8px; transition: rotate var(--swing); }
+.key::before { --nail: var(--line); content: ""; position: absolute; z-index: -1; inset: 4px 0; border: var(--weight) solid var(--line); border-radius: var(--corner); box-shadow: var(--depth); transition: background-color var(--quick), border-color var(--quick), box-shadow var(--quick);
+  background: radial-gradient(circle at 50% 3px, var(--nail) 1.4px, transparent 2px) var(--plate); }
+.icon { margin-inline: -4px; padding: 0; } .icon::before { inset: 4px; }
+/* 11. Near: a shade on the enamel. Down: it hangs askew, flat on the wall. Then it swings back. */
+@media (hover: hover) { .key:hover::before { background-color: var(--shade); } }
+.key:active { rotate: 2.5deg; transition: rotate 70ms; } .icon:active { rotate: 9deg; }
+.key:active::before { background-color: var(--deep); box-shadow: none; }
+/* 10. What is chosen is a cobalt sign with a line inside its edge. A button that is on has the two lines, on white. What acts first is full, in the ink, and has one edge only. */
+.on[aria-pressed="true"]::before { --nail: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--plate), inset 0 0 0 3px var(--accent), var(--depth); }
+.on[aria-pressed="true"] { font-weight: var(--strong); }
+.first, .pick:is([aria-checked="true"], [aria-pressed="true"]) { color: var(--ground); font-weight: var(--strong); }
+.first::before { --nail: var(--ground); background-color: var(--text); border-color: var(--text); }
+.pick:is([aria-checked="true"], [aria-pressed="true"])::before { --nail: transparent; background-color: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent), inset 0 0 0 2px var(--ground), var(--depth); }
+@media (hover: hover) { .first:hover::before { background-color: color-mix(in srgb, var(--text) 84%, var(--ground)); } .pick:is([aria-checked="true"], [aria-pressed="true"]):hover::before { background-color: color-mix(in srgb, var(--accent) 88%, var(--ground)); } }
+.first:active::before { background-color: color-mix(in srgb, var(--text) 74%, var(--ground)); } .pick:is([aria-checked="true"], [aria-pressed="true"]):active::before { background-color: color-mix(in srgb, var(--accent) 78%, var(--ground)); }
+/* The focus is one mark in all parts: a line of 3 px, 2 px away */
+:is(button, summary, input):focus-visible { outline: none; }
+.key:focus-visible::before, .text:focus-visible, .range:focus-visible, .head:focus-visible, .turn:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.key:focus-visible { z-index: 1; }
+/* Off: the sign is taken away, and its place on the wall is left. */
+:is(button, input):disabled, .key[aria-disabled="true"] { color: color-mix(in srgb, var(--text) 50%, var(--ground)); cursor: default; }
+:is(.key:disabled, .key[aria-disabled="true"]) { rotate: none; } :is(.key:disabled, .key[aria-disabled="true"])::before { background: none; border: 1px dashed var(--line); box-shadow: none; }
+/* Busy: a pointer goes along the foot. */
+.key[aria-busy="true"] { cursor: progress; }
+.key[aria-busy="true"]::after { content: ""; position: absolute; inset-inline: 10px; bottom: 5px; height: 5px; background: conic-gradient(from 135deg at 50% 0, currentColor 90deg, transparent 0) 0 0 / 10px 5px no-repeat; animation: along .9s ease-in-out infinite alternate; }
+@keyframes along { to { background-position: 100% 0; } }
+
+/* ---- Button, choice ---- */
+.wrap { display: flex; flex-wrap: wrap; gap: 0 calc(2 * var(--unit)); }
+.tight { gap: 0 var(--unit); } .tight > .key { flex: 1 1 auto; padding-inline: calc(2 * var(--unit)); }
+/* One of many hangs under one rail, and the chosen one hangs lower. Any of many are loose signs, each on its nail. */
+.joined { gap: 0; } .joined > .key { rotate: none; padding: 0 8px; }
+.joined > .key::before { --nail: transparent; inset: 6px 1.5px 6px; border-top-width: 0; border-radius: 0 0 var(--corner) var(--corner); transition: background-color var(--quick), inset var(--swing); }
+.joined > .key::after { content: ""; position: absolute; inset: 4px 0 auto; height: 3px; background: var(--text); }
+.joined > .key:first-child::after { border-start-start-radius: 2px; border-end-start-radius: 2px; } .joined > .key:last-child::after { border-start-end-radius: 2px; border-end-end-radius: 2px; }
+.joined > .key:active::before { bottom: 3px; } .joined > .key[aria-checked="true"]::before { bottom: 2px; }
+.play { translate: 1px -1px; width: 13px; height: 15px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+
+/* ---- Switch: a small sign goes along its slot, 40 by 22 px. On: it has a stroke ---- */
+.turn { display: flex; align-items: center; justify-content: space-between; gap: calc(2 * var(--unit)); min-height: 44px; text-align: start; border-radius: var(--corner); }
+.rail { flex: none; width: 40px; height: 22px; padding: 2px; border: var(--weight) solid var(--line); border-radius: var(--corner); background: var(--plate); transition: background-color var(--quick); }
+.rail::before { content: ""; display: block; width: 15px; height: 14px; border-radius: 3px; background: var(--line); transition: margin var(--swing), width var(--quick); }
+.turn[aria-checked="true"] > .rail { background: var(--accent); border-color: var(--accent); } .turn[aria-checked="true"] > .rail::before { margin-inline-start: 17px; background: linear-gradient(var(--accent), var(--accent)) 50% 50% / 2px 8px no-repeat var(--ground); }
+@media (hover: hover) { .turn:hover > .rail { box-shadow: 0 0 0 3px var(--thin); } }
+.turn:active > .rail { box-shadow: 0 0 0 3px var(--line); } .turn:active > .rail::before { width: 20px; } .turn[aria-checked="true"]:active > .rail::before { margin-inline-start: 12px; }
+.turn:disabled > .rail { background: none; border: 1px dashed var(--line); padding: 3px; } .turn:disabled > .rail::before { opacity: .5; }
+
+/* ---- Slider: the arm of a scale. A bar up to the value, a mark at each tenth, and the pointer. The marks and the bar follow the middle of the thumb, 18 px wide ---- */
+.level { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 calc(2 * var(--unit)); } .level > output { font-weight: var(--strong); font-variant-numeric: tabular-nums; }
+.range { --way: to right; --go: calc(100% - 18px); width: 100%; height: 44px; margin: 0; border-radius: var(--corner); -webkit-appearance: none; appearance: none; cursor: pointer;
+  background: linear-gradient(var(--way), var(--accent) calc(9px + var(--at) * var(--go)), transparent 0) 0 13px / 100% 6px no-repeat, linear-gradient(var(--line), var(--line)) 0 15px / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, var(--text) 0 2px, transparent 0 calc(50% - 1px)) 8px 33px / calc(100% - 16px) 9px no-repeat, repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 0 calc(10% - .1px)) 8.5px 33px / calc(100% - 17px) 5px no-repeat; }
+.range:dir(rtl) { --way: to left; }
+.range::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 26px; translate: 0 -2px; background: var(--pointer); clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%); }
+.range::-moz-range-thumb { width: 18px; height: 26px; translate: 0 -2px; border: 0; border-radius: 0; background: var(--pointer); clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%); }
+@media (hover: hover) { .range:hover::-webkit-slider-thumb { background: color-mix(in srgb, var(--pointer) 80%, var(--text)); } }
+.range:active::-webkit-slider-thumb { background: var(--text); }
+.range:disabled { opacity: .4; cursor: default; }
+
+/* ---- Tabs: signs on the roof of an awning; what is chosen is under it ---- */
+.tabs { display: flex; flex-wrap: wrap; } .tabs::after { flex: 1 0 100%; height: 26px; }
+.tab { flex: 1 1 auto; padding: 2px var(--unit) 0; transform-origin: 50% 100%; } .tab:active { rotate: none; }
+.tab::before { inset: 6px 3px 0; border: 0; border-radius: var(--corner) var(--corner) 0 0; background: none; box-shadow: none; }
+@media (hover: hover) { .tab:hover::before { background: color-mix(in srgb, var(--plate) 60%, var(--ground)); } }
+.tab:active::before { top: 10px; background: var(--plate); }
+.tab[aria-selected="true"] { color: var(--ground); font-weight: var(--strong); } .tab[aria-selected="true"]::before { background: var(--accent); box-shadow: inset 0 3px 0 var(--accent), inset 0 4px 0 var(--ground); }
+.panel { flex: 0 1 auto; min-height: 76px; margin-top: -14px; padding: 20px 6px 0; background: linear-gradient(color-mix(in srgb, var(--text) 22%, transparent), transparent) 0 0 / 100% 18px no-repeat; } .panel > p { margin-top: var(--unit); }
+
+/* ---- Sheet: a stall. Its awning rolls out as it opens ---- */
+.sheet { position: fixed; inset: auto 0 0; width: min(100%, 480px); max-width: none; max-height: calc(100% - 24px); margin: 0 auto; padding: 0 calc(4 * var(--unit)) calc(4 * var(--unit)); border: 0; border-radius: var(--corner) var(--corner) 0 0; box-shadow: 0 12px 40px rgb(0 0 0 / .4); overflow-y: auto; }
+.sheet[open] { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: calc(3 * var(--unit)) calc(2 * var(--unit)); animation: up .3s cubic-bezier(.2, .8, .3, 1); }
+.sheet::before { --two: 60px; --end: 15px; grid-column: 1 / -1; height: 52px; margin-inline: calc(-4 * var(--unit)); animation: roll var(--swing) .1s backwards; }
+.sheet::backdrop { background: rgb(30 8 30 / .55); }
+.sheet > .inside { grid-column: 1 / -1; display: grid; gap: calc(3 * var(--unit)); }
+@media (min-width: 640px) { .sheet { inset: 0; height: fit-content; margin: auto; border-radius: var(--corner); } }
+@keyframes up { from { translate: 0 40px; } } @keyframes roll { from { height: 22px; } }
+
+/* ---- Disclosure: a pointer that falls to what is open ---- */
+.fold + .fold { border-top: 1px solid var(--line); }
+.head { display: flex; align-items: center; gap: calc(2 * var(--unit)); min-height: 44px; list-style: none; border-radius: var(--corner); } .head::-webkit-details-marker { display: none; }
+.head::before { content: ""; flex: none; width: 13px; height: 10px; margin-inline-start: 2px; background: var(--pointer); clip-path: var(--tip); rotate: -90deg; transition: rotate var(--swing), translate var(--quick); } .head:dir(rtl)::before { rotate: 90deg; }
+.fold[open] > .head { font-weight: var(--strong); } .fold[open] > .head::before { rotate: 0deg; }
+@media (hover: hover) { .head:hover { background: color-mix(in srgb, var(--plate) 50%, var(--ground)); } }
+.head:active { background: var(--plate); } .head:active::before { translate: 3px 0; } .head:dir(rtl):active::before { translate: -3px 0; }
+.inside-fold { padding: 0 0 calc(2 * var(--unit)); padding-inline-start: 25px; color: var(--soft); }
+
+/* ---- Pager: the pointer, on its side ---- */
+.pager { display: flex; align-items: center; justify-content: space-between; } .pager > output { font-weight: var(--strong); font-variant-numeric: tabular-nums; }
+.arrow { width: 14px; height: 11px; background: currentColor; clip-path: var(--tip); rotate: 90deg; translate: -1px 0; } .next { rotate: -90deg; translate: 1px 0; }
+.arrow:dir(rtl) { rotate: -90deg; translate: 1px 0; } .next:dir(rtl) { rotate: 90deg; translate: -1px 0; }
+
+/* ---- Field ---- */
+.field { display: grid; gap: var(--unit); } .field > label { font-weight: var(--strong); } .field p { font-size: var(--small); }
+.text { width: 100%; min-height: 44px; padding: 0 calc(2 * var(--unit)); background: var(--plate); border: var(--weight) solid var(--line); border-radius: var(--corner); box-shadow: inset 0 2px 3px rgb(0 0 0 / .18); }
+@media (hover: hover) { .text:hover { border-color: var(--text); } }
+.text::placeholder { color: var(--soft); opacity: 1; }
+.text[aria-invalid="true"] { border-color: var(--text); box-shadow: inset 0 0 0 2px var(--text); } .text:disabled { background: none; border: 1px dashed var(--line); box-shadow: none; }
+.below { display: grid; min-height: 36px; } .below > * { grid-area: 1 / 1; } .hint { color: var(--soft); } .wrong { font-weight: var(--strong); } .hint:has(+ .wrong:not([hidden])) { visibility: hidden; }
+.wrong::before { content: ""; display: inline-block; width: 11px; height: 8px; margin-inline-end: 6px; background: var(--pointer); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+/* ---- Card: the large enamel sign, on two nails ---- */
+.card { position: relative; display: grid; gap: calc(1.5 * var(--unit)); padding: calc(5 * var(--unit)) calc(3.6 * var(--unit)) calc(3.6 * var(--unit)); border-radius: calc(2 * var(--corner)); box-shadow: inset 0 0 0 4px var(--plate), inset 0 0 0 8px var(--cloth), var(--depth);
+  background: radial-gradient(circle at 16px 15px, var(--text) 2.2px, transparent 2.8px), radial-gradient(circle at calc(100% - 16px) 15px, var(--text) 2.2px, transparent 2.8px), var(--plate); }
+.card > :last-child { font-weight: var(--strong); }
+
+/* ---- Row: the list of prices. Dots lead to the end; now is a white sign ---- */
+.rows { padding: 0; list-style: none; }
+.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--unit); min-height: 44px; padding-inline: calc(1.6 * var(--unit)); }
+.row::before { content: ""; order: 1; flex: 1 1 10px; height: 3px; margin-top: 8px; background: radial-gradient(circle, var(--line) 1.2px, transparent 1.6px) 0 0 / 7px 3px round; } .row > :last-child { order: 2; font-variant-numeric: tabular-nums; }
+.row[aria-current="true"] { border-radius: var(--corner); background: var(--plate); box-shadow: inset 0 0 0 var(--weight) var(--line), var(--depth); font-weight: var(--strong); }
+
+/* ---- Toast: the ticket of the scale, on its nail ---- */
+.note { position: fixed; inset: auto 0 calc(var(--foot, 0px) + 12px); width: fit-content; max-width: min(100% - 24px, 420px); margin: 0 auto; padding: 10px calc(1.6 * var(--unit)) 6px calc(3 * var(--unit)); border: var(--weight) solid var(--line); border-radius: var(--corner); box-shadow: 0 6px 18px rgb(40 10 20 / .35); background: radial-gradient(circle at 50% 6px, var(--text) 2.2px, transparent 2.8px) var(--plate); transform-origin: 50% 6px; }
+.note:dir(rtl) { padding-inline: calc(3 * var(--unit)) calc(1.6 * var(--unit)); }
+.note > span { margin-inline-end: var(--unit); }
+.note:popover-open { display: flex; align-items: center; gap: calc(2 * var(--unit)); animation: hang var(--swing); }
+@keyframes hang { from { rotate: -5deg; translate: 0 14px; } }
+/* its own nail holds it, so its buttons have none */
+.note .key::before { --nail: transparent; box-shadow: none; }
+.cross { width: 13px; height: 13px; background: currentColor; clip-path: polygon(0 14%, 14% 0, 50% 36%, 86% 0, 100% 14%, 64% 50%, 100% 86%, 86% 100%, 50% 64%, 14% 100%, 0 86%, 36% 50%); }
+[data-el="toast"]:has(:popover-open) ~ .tile .key { rotate: -2.5deg; } [data-el="toast"]:has(:popover-open) ~ .tile .key::before { box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

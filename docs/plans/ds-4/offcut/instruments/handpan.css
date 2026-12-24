@@ -1,0 +1,18 @@
+/* The handpan. A large paper with twelve sides, folded from its middle; each field is a smaller one on it. The places are of the part: here is no size, no left and no top of a field.
+   A hit: the light comes through a thin cut inside the field, and is gone after 0.4 s. A note of the app is the same cut, half as wide. */
+.shell > i { position: absolute; inset: 0; clip-path: var(--twelve); }
+.shell > .low { translate: 6px 8px; background: var(--shade); } .shell > .edge { background: var(--line); }
+.shell > .edge::before { content: ""; position: absolute; inset: 1px; clip-path: var(--twelve); --m: color-mix(in srgb, var(--paper) 62%, var(--ground)); --n: color-mix(in srgb, var(--shade) 32%, var(--ground)); background: conic-gradient(from -15deg, var(--m) 30deg, var(--ground) 0 60deg, var(--m) 0 90deg, var(--n) 0 120deg, var(--ground) 0 150deg, var(--n) 0 180deg, var(--ground) 0 210deg, var(--n) 0 240deg, var(--m) 0 270deg, var(--ground) 0 300deg, var(--m) 0 330deg, var(--ground) 0); }
+.tuning { font-size: var(--small); color: var(--soft); }
+.spot { font-weight: var(--strong); background: none; }
+.spot > i { position: absolute; inset: 0; z-index: -1; clip-path: var(--twelve); }
+.spot > .low { background: var(--shade); translate: 4px 5px; } .spot > .edge { background: var(--line); }
+.spot > .edge::before { content: ""; position: absolute; inset: 1.5px; clip-path: var(--twelve); background: linear-gradient(115deg, var(--paper) 50%, color-mix(in srgb, var(--paper) 55%, var(--back)) 0); }
+.spot[data-centre] { font-size: var(--large); }
+.octave { font-size: .75em; font-weight: 400; color: var(--soft); }
+.spot > .ring { inset: 5px; background: var(--accent); opacity: 0; clip-path: polygon(evenodd, 37.1% 1.7%, 62.9% 1.7%, 85.4% 14.6%, 98.3% 37.1%, 98.3% 62.9%, 85.4% 85.4%, 62.9% 98.3%, 37.1% 98.3%, 14.6% 85.4%, 1.7% 62.9%, 1.7% 37.1%, 14.6% 14.6%, 37.1% 1.7%, 39.2% 9.4%, 20.3% 20.3%, 9.4% 39.2%, 9.4% 60.8%, 20.3% 79.7%, 39.2% 90.6%, 60.8% 90.6%, 79.7% 79.7%, 90.6% 60.8%, 90.6% 39.2%, 79.7% 20.3%, 60.8% 9.4%, 39.2% 9.4%, 37.1% 1.7%); }
+.spot[data-hit="app"] > .ring { clip-path: polygon(evenodd, 37.1% 1.7%, 62.9% 1.7%, 85.4% 14.6%, 98.3% 37.1%, 98.3% 62.9%, 85.4% 85.4%, 62.9% 98.3%, 37.1% 98.3%, 14.6% 85.4%, 1.7% 62.9%, 1.7% 37.1%, 14.6% 14.6%, 37.1% 1.7%, 38.1% 5.6%, 17.4% 17.4%, 5.6% 38.1%, 5.6% 61.9%, 17.4% 82.6%, 38.1% 94.4%, 61.9% 94.4%, 82.6% 82.6%, 94.4% 61.9%, 94.4% 38.1%, 82.6% 17.4%, 61.9% 5.6%, 38.1% 5.6%, 37.1% 1.7%); }
+.spot[data-down] > .ring { opacity: 1; } .spot[data-down] > .low { translate: 1px 1px; }
+@media (hover: hover) { .spot:hover > .low { translate: 6px 8px; } }
+.spot:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.pan[aria-disabled="true"] .spot { opacity: .55; } .pan[aria-disabled="true"] .low { display: none; }

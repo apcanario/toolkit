@@ -142,7 +142,7 @@ def read(ui: Path = UI, check: bool = True) -> Board:
     order = json.loads((ui / "gallery" / "board.json").read_text("utf-8"))
     looks = {}
     for folder, places in (("fronts", order["looks"]), ("concepts", order["concepts"])):  # the apps come first
-        folders = {p.parent.name: p.parent for p in (ui / folder).glob("*/app.toml")}
+        folders = {p.parent.name: p.parent for p in (ui / folder).glob("*/app.toml") if p.parent.name not in order.get("starters", [])}  # a starter is what a new look begins from: no switch has it
         if twice := set(folders) & set(looks):
             raise SystemExit(f"a look has one folder: {', '.join(sorted(twice))} is in ui/fronts/ and in ui/concepts/")
         for n in [n for n in places if n in folders] + sorted(set(folders) - set(places)):
