@@ -52,7 +52,7 @@
    "fonts_kB": 22.6
   },
   "fantasy": {
-   "kB": 45.9,
+   "kB": 46.1,
    "fonts_kB": 25.3
   },
   "scifi": {
@@ -65,13 +65,13 @@
   }
  },
  "swap": {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "cpu": 6,
   "width": 390,
-  "runs": 91,
-  "looks": 13,
-  "median": 129,
-  "worst": 198,
+  "runs": 98,
+  "looks": 14,
+  "median": 199,
+  "worst": 448,
   "limit": 200
  }
 }

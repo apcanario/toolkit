@@ -16,7 +16,7 @@ export const FAULTS = [
   { name: 'the padding of a look moves the pan on a small phone', file: 'ui/lib/instruments/handpan.css', from: "padding: 0 !important;", to: "padding: 0;", test: PAN },
   { name: 'the fields are too small for a finger', file: 'ui/lib/instruments/handpan.css', from: "--size: calc(var(--pan) * .19)", to: "--size: calc(var(--pan) * .14)", test: PAN },
   { name: 'a slide cannot begin between two fields', file: 'ui/lib/instruments/handpan.css', from: "pointer-events: auto; touch-action: none;", to: "pointer-events: none;", test: PAN },
-  { name: 'the serpent lies over the fields and takes the touch', file: 'ui/concepts/fantasy/instruments/handpan.css', from: ".adder { background-size", to: ".pan-of > .adder.adder { pointer-events: auto; } .adder { background-size", test: PAN },
+  { name: 'the serpent lies over the fields and takes the touch', file: 'ui/concepts/fantasy/instruments/handpan.css', from: ".adder::before, .adder::after {", to: ".pan-of > .adder.adder { pointer-events: auto; } .adder::before, .adder::after {", test: PAN },
   { name: 'the ring of esc grows when the person asks for less motion', file: 'ui/fronts/esc/instruments/handpan.js', from: "still ? [{ opacity: 0.7 }, { opacity: 0 }] : ", to: "", test: PAN },
   { name: 'a place of wado has no mark of the focus', file: 'ui/fronts/wado/instruments/handpan.css', from: ".place:focus-visible { outline: 2.5px solid var(--accent-ink); outline-offset: 4px; }", to: ".place:focus-visible { outline: 0; }", test: PAN },
   { name: 'a look has a word of its own, and a screen reader says it', file: 'ui/concepts/scifi/instruments/handpan.html', from: "<span class=\"id-of\">", to: "<span class=\"id-of\">key ", test: PAN },

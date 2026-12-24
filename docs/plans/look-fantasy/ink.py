@@ -100,13 +100,33 @@ def serpent_():
     r = np.clip(np.abs(t) / np.maximum(ww, .1), 0, 1)
     H = np.where(on, (1.5 + .75 * (z[k] + 1)) * step(ww - np.abs(t), 1.1) + 1.5 * np.sqrt(1 - r ** 2 * .98), 0) - .5 * scales(at, t, ww, way, 3.6) * on - 1.2 * eyes(p, w, u, s)
     out = matt(blur(H, .16), np.broadcast_to(rgb(221, 213, 195), H.shape + (3,)), sun=(-.62, -.66, .75), ambient=.30, k=.12)
-    # one line at its edge: ink by day, so that its form does not hang on the relief
-    out = mix(out, rgb(106, 96, 79), .85 * np.exp(-((ww - np.abs(t) - .35) / .4) ** 2) * on)
     sh = blur(np.roll(on.astype(np.float32), (int(1.6 * RS), int(1.1 * RS)), (0, 1)), .9) * .45
     return webp(out * on[..., None], np.maximum(np.clip(blur(on.astype(np.float32), .16) * 2 - .6, 0, 1), sh), 560, 42, 50)
 
 
 START = "/* ---- Written by docs/plans/look-fantasy/ink.py ---- */"
+
+
+def serpent_line():
+    """The two edges of the serpent as one path, broken where it goes under itself: the line with pigment that each form of this look has."""
+    s = 340
+    p, w, z, way, u, at, t, k, on, ww = serpent_map(s)
+    d = np.gradient(p, axis=0)
+    n = np.stack([-d[:, 1], d[:, 0]], 1) / np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-6)[:, None]
+    seen, out = lambda q, a: 0 <= int(q[1] * RS) < at.shape[0] and 0 <= int(q[0] * RS) < at.shape[1] and on[int(q[1] * RS), int(q[0] * RS)] and abs(at[int(q[1] * RS), int(q[0] * RS)] - a) < 12, []
+    picks = np.searchsorted(way, np.arange(way[0], way[-1], 4.0))
+    for side in (1, -1):
+        run = []
+        for i in picks:
+            if seen(p[i] + side * n[i] * w[i] * .72, way[i]):
+                run.append(p[i] + side * n[i] * (w[i] - .3))
+            elif run:
+                out.append(run)
+                run = []
+        out.append(run)
+    path = "".join("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in r) for r in out if len(r) > 1)
+    svg = f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {s} {s}'><path d='{path}' fill='none' stroke='%23000' stroke-width='1.3' stroke-linejoin='round'/></svg>"
+    return "url(\"data:image/svg+xml," + svg.replace("<", "%3C").replace(">", "%3E") + "\")"
 
 
 def foot(file, rules):
@@ -117,8 +137,8 @@ def foot(file, rules):
 
 if __name__ == "__main__":
     tokens()
-    a, b, c = paper(), moon(), serpent_()
+    a, b, c, edge = paper(), moon(), serpent_(), serpent_line()
     foot("components.css", [f".sheet-of {{ background-image: {url(a)}; background-size: 128px; }}", f".seas {{ background-image: {url(b)}; background-size: 100% 100%; }}"]
          + [f'.phases[data-at="{i + 1}"] > .moon > .shut {{ clip-path: {v}; }}' for i, v in enumerate(phases())])
-    foot("instruments/handpan.css", [f".adder {{ background-image: {url(c)}; }}"])
-    print("paper", len(a), "moon", len(b), "serpent", len(c), "bytes")
+    foot("instruments/handpan.css", [f".adder::before {{ background-image: {url(c)}; }}", f".adder::after {{ -webkit-mask-image: {edge}; mask-image: {edge}; }}"])
+    print("paper", len(a), "moon", len(b), "serpent", len(c), "and its line", len(edge), "bytes")
