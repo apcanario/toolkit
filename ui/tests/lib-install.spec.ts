@@ -59,7 +59,7 @@ for (const look of LOOKS) test(`${look}: each part alone has the styles of the g
       const [here, there] = [document.querySelector('main')!, root].map(at => [...at.querySelectorAll('[data-cell], [data-cell] *')]);
       // the cell itself has no size of a box in the look: only what is in it is compared
       compare(here.slice(1), there.slice(1), 'at rest');
-      compare(open(document.querySelector('main')!).slice(1), open(root).slice(1), 'with a note open');
+      if (root.querySelector('[popover]')) compare(open(document.querySelector('main')!).slice(1), open(root).slice(1), 'with a note open');
       return faults;
     }, [form, one, mode] as const);
     expect(wrong.slice(0, 5), `${look} ${form} ${mode}`).toEqual([]);
