@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
-const { chromium } = createRequire(import.meta.url)('@playwright/test'), REPO = fileURLToPath(new URL('../../../', import.meta.url)), I7 = 'f545bf2', MS = 2500;
+const { chromium } = createRequire(import.meta.url)('@playwright/test'), REPO = fileURLToPath(new URL('../../../', import.meta.url)), I7 = '846fadc', MS = 2500;
 const ORDER = JSON.parse(readFileSync(`${REPO}ui/gallery/board.json`, 'utf8')), folder = n => ['fronts', 'concepts'].map(k => `ui/${k}/${n}/`).find(f => existsSync(REPO + f)), looks = process.argv.length > 2 ? process.argv.slice(2) : [...ORDER.looks, ...ORDER.concepts];
 const now = path => readFileSync(REPO + path, 'utf8'), then = path => execFileSync('git', ['-C', REPO, 'show', `${I7}:${path}`], { encoding: 'utf8', maxBuffer: 1 << 26 });
 const MANY = `const named = Array.from({ length: 80 }, (_, i) => ({ id: i, name: 'Plant ' + i, group: 'g' + i % 5, named: true })), points = [...named, ...Array.from({ length: 2920 }, (_, i) => ({ id: 80 + i, name: 'Bed ' + i, group: 'g' + i % 5 }))]; const DATA = { points, links: Array.from({ length: 9000 }, (_, i) => [i % 3000, (i * 7 + 13) % 3000, 1 + i % 5, 'beside']) };`;

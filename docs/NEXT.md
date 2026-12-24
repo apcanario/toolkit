@@ -1,5 +1,12 @@
 # Next
 
+**Arcs, the swap, the picked card and the filter rail (2026-12-24, step I8):** `data-arcs` in `ui/lib/instruments/sphere.js`, `sphere-swap.js`, `picked-card.js`, `filter-rail.js`, page `docs/plans/i8/world2.html`.
+- Pedro plays the page on a phone: is the way of the two balls right, is the list of the rail too long, and which look is the weakest. A design director named eightbit, wado and fantasy; they were drawn again after that, and no director saw it.
+- An app takes them with `ui/take.py sphere sphere-swap picked-card filter-rail` and ties them by their events: 30 lines in `docs/plans/i8/page.js`.
+- A part is tried with four things that broke these: `fill()` in the listener of its own event, the part taken out of the page and put back, ids that are numbers, a mouse that closes and gives the focus back. The older instruments were not tried with them.
+- The portfolio takes the board again: all files of the board together.
+- Not seen: a real phone, above all the frames of the swap (14 to 33 a second here, with no graphics card and the CPU 6 times slower); a screen reader, a pen, Firefox. The way back of a phone closes the card and the list by itself only in Chromium; elsewhere the app calls `close()`.
+
 **Data sphere and timeline thread (2026-12-24, step I7):** `ui/lib/instruments/sphere.js`, `thread.js`, page `docs/plans/i7/world.html`.
 - **Open from I7, the ball in WebKit with less motion:** on the runner it stayed empty on the switchboard, dressed and filled, with a canvas that never got a size. Two repairs did not help (a size of 0 asked again; an answer of the observer that comes late). The third draws the still picture without the observer (`checkVisibility` in `sphere.js`). If `ui/tests/board-instruments.spec.ts`, "the ball and the thread have the garden", is red again, it prints where the tile stands and what an observer says of it. WebKitGTK never showed the fault after the first repair.
 - Pedro plays the page on a phone: does the ball feel like the one of rcl, is each ball a thing, and which look is the weakest.
