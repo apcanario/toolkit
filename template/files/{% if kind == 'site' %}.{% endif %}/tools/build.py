@@ -104,7 +104,7 @@ def read_page(module, path, root):
         try:
             data = json.loads(text)
         except json.JSONDecodeError as e:
-            raise Faults(f"{source}: {e}") from None
+            raise Faults(f"{source}: not valid JSON: {e}") from None
         if not isinstance(data, dict) or not isinstance(data.get("body"), list):
             raise Faults(f'{source}: a page in JSON is {{"title": "...", "body": [ ... ]}}')
         text = data["body"]
@@ -191,7 +191,7 @@ class Text:
     """Markdown and blocks to HTML, each link of a file to its address."""
 
     def __init__(self, root, site, modules, draw):
-        self.root, self.draw, self.bad = root, draw, []
+        self.root, self.draw, self.bad, self.wrote = root, draw, [], {}
         self.pages = {p.source: p for m in modules for p in m.pages}
         self.held = {m.slug for m in site.modules}
         self.reader = markdown.Markdown(extensions=["extra", "sane_lists", "toc"], output_format="html")
@@ -226,7 +226,7 @@ class Text:
             return self.tag(page, tag)
         except Faults as e:
             self.bad.append(str(e))
-            return tag
+            return "<a data-gone>" if tag.startswith("<a ") else ""
 
     def tag(self, page, tag):
         if tag.startswith("<img") and not re.search(r'\balt="\s*[^"\s]', tag):
@@ -264,7 +264,9 @@ class Text:
             else:
                 to = ""
             if to and slug in self.held:
-                return urllib.parse.quote(relative(page.address, to)) + hash_ + part
+                built = urllib.parse.quote(relative(page.address, to)) + hash_ + part
+                self.wrote[page.source, built] = url
+                return built
             if to and link:
                 return None
             if to:
@@ -364,7 +366,6 @@ def build(root, name=None):
                 p.body = text.body(p)
             except Faults as e:
                 bad.append(str(e))
-    bad += text.bad
     if bad:
         raise Faults("\n".join(bad))
     drawn = draw.pages(site)
@@ -376,7 +377,7 @@ def build(root, name=None):
             bad.append(f"src/draw.py: pages() gives no page for the address /{need}")
     for old, thing in moved(site).items():
         put(file_of(old), leads_on(site, old, thing).encode(), f"`was` of {thing.address}")
-    bad += look(out, sources)
+    bad += text.bad + look(out, sources, text.wrote)
     if bad:
         raise Faults("\n".join(bad))
     files = ["./", "./offline/", *(f"./{n}" for n in shell)]
@@ -403,7 +404,7 @@ class Read(html.parser.HTMLParser):
         self.urls += [(part.split()[0], True) for part in a.get("srcset", "").split(",") if part.strip()]
 
 
-def look(out, sources):
+def look(out, sources, wrote):
     """Each address in the built pages and in the CSS leads to a built file, and nothing is loaded from another host."""
     read, bad = {n: Read(b.decode()) for n, b in out.items() if n.endswith(".html")}, []
     refs = [(n, url, loads) for n, r in read.items() for url, loads in r.urls]
@@ -422,7 +423,7 @@ def look(out, sources):
         if target not in out or path.startswith("/"):
             bad.append(f"{sources[name]}: broken link: {url} (in /{name})")
         elif part and target in read and urllib.parse.unquote(part) not in read[target].ids:
-            bad.append(f"{sources[name]}: broken link: {url}: that page has no heading with this name")
+            bad.append(f"{sources[name]}: broken link: {wrote.get((sources[name], url), url)}: that page has no heading with this name")
     return bad
 
 

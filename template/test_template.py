@@ -296,7 +296,8 @@ class Scratch(unittest.TestCase):
             out = self.sh(self.repo, "python3", ".agent/gate.py", "run", "--base", "HEAD", "--only", step, "--report", ".gate/report.json", ok=False)
         finally:
             file.write_bytes(before) if before is not None else file.unlink()
-        self.assertIn(says, out)
+        for words in [says] if isinstance(says, str) else says:
+            self.assertIn(words, out)
         self.assertIn('"passed": false', out)
         self.assertEqual(self.sh(self.repo, "git", "status", "--porcelain"), "")
 
@@ -551,7 +552,7 @@ class Site(Scratch):
             "a link in the drawing": ("src/draw.py", lambda b: b.replace(b'to("site.css")', b'to("nothing.css")'), "src/draw.py: broken link: nothing.css"),
             "an old address that is in use": (page, lambda b: b.replace(b'"a-page"', b'"numbers"'), "the address /first-steps/numbers/ is there already"),
             "an edition with a module that is not there": ("catalog.toml", lambda b: b.replace(b'["first-steps"]', b'["first-step"]'), "Not there: first-step"),
-            "two faults of one page, in one run": (page, add("\n[x](no-such.md) ![y](no-such.svg)\n"), "missing picture or file: no-such.svg"),
+            "two faults of one page, in one run": (page, add("\n[x](no-such.md) ![y](no-such.svg) [z](../builds/editions.md#nothing)\n"), ("broken link: no-such.md", "missing picture or file: no-such.svg", "broken link: ../builds/editions.md#nothing: that page")),
             "a head with no end": ("modules/builds/new.md", add('+++\nline = "x"\n# New\n'), "there is no second line +++"),
             "a block with no key": ("modules/builds/new.json", add('{"title": "x", "body": [{"table": {"head": []}}]}'), "(table): the key 'rows' is missing"),
             "a page with no title": ("modules/builds/new.md", add("Words.\n"), "modules/builds/new.md: no title"),
@@ -642,6 +643,14 @@ class Engine(Scratch):
         self.assertEqual(self.read("out/first.svg"), self.read("examples/first.svg"))
         self.fault("bar_maker/make.py", lambda b: b.replace(b"WIDE, HIGH, GAP = 320", b"WIDE, HIGH, GAP = 321"), "unit", "test_the_example_gives_its_file")
         self.fault("tests/test_make.py", lambda b: b + b"raise SystemExit(3)\n", "unit", '"passed": false')
+
+    def test_2b_the_gate_sees_an_example_that_is_markdown(self):
+        gate = load("gate", ROOT / "gate" / "gate.py")
+        cfg = gate.load_config(str(self.repo / ".agent" / "gate.toml"))
+        for name in ("examples/first.md", "tests/x.md", "bar_maker/words.md"):
+            self.assertEqual(gate.make_plan(cfg, [name])["kind"], "force", name)
+        for name in ("README.md", "docs/NEXT.md", "backlog/02-plan.md", "marketing/product.md"):
+            self.assertEqual(gate.make_plan(cfg, [name])["kind"], "nothing", name)
 
     def test_3_it_installs_as_a_command_and_has_a_release(self):
         self.sh(self.repo, sys.executable, "-m", "pip", "install", "-q", "--no-deps", "--target", str(self.top / "installed"), ".")

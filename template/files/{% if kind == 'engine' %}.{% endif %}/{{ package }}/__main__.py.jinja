@@ -17,7 +17,7 @@ def main(argv=None):
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(result, encoding="utf-8", newline="\n")
     except (Fault, OSError, UnicodeDecodeError) as e:
-        print(f"{{ name }}: {args.input}: {e}", file=sys.stderr)
+        print(f"{{ name }}: {getattr(e, 'filename', None) or args.input}: {getattr(e, 'strerror', None) or e}", file=sys.stderr)
         return 1
     print(f"{args.out}: {len(result.encode())} bytes")
     return 0

@@ -29,5 +29,8 @@ Date: 2026-12-24. The guide is `template/README.md`. This file has the facts of 
 ## Not seen
 A real phone, GitHub Pages itself, a screen reader, Firefox, Windows. The full run of a site of 200 pages: about 13 minutes by the time of one page.
 
+## The two readers
+Each made a site and an engine from the guide alone, in 5 and 6 minutes. The first was not stopped; it named seven gaps of the guide. The second was stopped one time: the line of the guide for a link to `/about/` was under 44 px. It also found that the gate of an engine did not see a changed Markdown example. All of it is repaired; no third reader tried it.
+
 ## An idea, not done
 The offline shell of a page and of an app (`tools/sw.js`) deletes each store whose name begins with `shell-`. All sites of one account on GitHub Pages share one origin, so two apps delete each other's shell. The site has its folder in the name of its store. The old file kept its bytes in this step.
