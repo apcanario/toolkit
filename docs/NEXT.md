@@ -1,12 +1,15 @@
 # Next
 
-**The sci-fi look from zero (2026-12-24, step LOOK-SCIFI-2):** `docs/plans/look-scifi-2/page.html`, three directions that move. Nothing is built in `ui/`, nothing of the first round is in it.
-- Pedro opens the page on a phone and picks 1 Rings, 2 Tube or 3 Rain. The session and seven of seven art directors take 2.
-- Before he sees 3: every viewer names one film, and the directors would not hand it in. To take it out, delete its section in `src/page.html` and `'rain'` in the loop of the script, then `python3 docs/plans/look-scifi-2/src/build.py`.
-- A fourth direction, a wall of pictures, was drawn and thrown away: viewers said "just an app". It is in commit `e8ddead`.
-- The build is a step of its own. All parts are drawn on one canvas for each tile, over native buttons and inputs (`src/core.js` holds the model, one file for each look the drawing). In the library the drawing goes into the parts and instruments, and the words back into the page as text.
-- Open in 2: the directors want one quieter frame with uneven wear, and fewer rings in the tempo.
-- Not seen: a real phone, Safari, a screen reader. The art directors and viewers were models, not people, and the last small repairs were not shown to them.
+**The look tube, the 15th (2026-12-24, step LOOK-TUBE):** `ui/concepts/tube/`, picture `docs/plans/look-tube/all.jpg`. No release, no tag, no pull request.
+- Pedro sees the picture before it goes in. To play: `sh docs/plans/look-tube/make.sh`, then `ui/gallery/out/switchboard.html?theme=tube`.
+- To change it: drawings and tokens in `docs/plans/look-tube/draw.py`, the rest by hand in the CSS and the scripts of the look, then `make.sh`. After new CSS build `ui/docs/data/browsers.json` again.
+- **The day is weaker than the night.** The directors gave the night 7.5 and the day 6 to 6.5 of 10: dark lines on a green plate are always near to a small display. A ground of another colour would end that, and it is not what was asked for.
+- Said and left, because the library sets it: the names on the sphere run into marks, the points of the thread stand at uneven places, dial and number are small in a large tile, radar, bloom and strip have no title on the board.
+- The board has six switches in a row on a phone now. The portfolio takes `board_build.py` and `page.css` with `board.json`.
+- In a branch with another set of playground looks `ui/gallery/board.json` and `records.json` meet: keep both names, build again.
+- Not seen: a real phone, Safari, Firefox, a screen reader.
+
+**The sci-fi look from zero (2026-12-24, step LOOK-SCIFI-2):** `docs/plans/look-scifi-2/page.html`, three directions that move. Number 2 is `ui/concepts/tube/`, number 1 is built by a step of its own, number 3 is not built.
 
 **Radar, bloom and strip (2026-12-24, step LIB-R):** `ui/lib/instruments/{radar,bloom,strip}.js`, page `docs/plans/lib-r/parts.html`.
 - Pedro plays the page on a phone: is a hit quiet enough with all marks on, and which look is the weakest. The last director said eightbit, minimal and esc; they were drawn again after that, and no director saw it. scifi and fantasy have the same motif in all three parts: they wait for their new drawing.
