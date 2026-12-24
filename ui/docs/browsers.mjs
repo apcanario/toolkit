@@ -35,6 +35,7 @@ export const EXTRA = {
   'css.properties.contain-intrinsic-size': 'nothing: it stands beside content-visibility',
   'css.properties.scrollbar-width': 'a scroll bar can stand under the groups of a sphere, or beside the years of a thread',
   'css.properties.box-decoration-break': 'the name with -webkit- does the same',
+  'css.properties.forced-color-adjust': 'nothing: a browser with no forced colours needs no word about them',
   'css.properties.user-select': 'the name with -webkit- does the same',
   'api.CloseWatcher': 'the way back of a phone does not close a picked card by itself: the app calls close()',
   'api.HTMLDialogElement.closedBy': 'the library closes the sheet at a tap beside it by itself',
