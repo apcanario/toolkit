@@ -113,7 +113,8 @@ i { font-style: normal; pointer-events: none; }
 .below { display: grid; min-height: 36px; } .below > * { grid-area: 1 / 1; } .hint { color: var(--soft); } .wrong { font-weight: var(--strong); } .hint:has(+ .wrong:not([hidden])) { visibility: hidden; }
 
 /* ---- Card, row ---- */
-.card { display: grid; gap: var(--unit); padding: calc(3 * var(--unit)); border: var(--weight) solid var(--thin); border-radius: var(--corner); } .card > :last-child { color: var(--soft); font-size: var(--small); }
+.tile:has(> .card) { padding: calc(2 * var(--unit)); }
+.card { display: grid; gap: var(--unit); padding: calc(2 * var(--unit)) calc(3 * var(--unit)); border: var(--weight) solid var(--thin); border-radius: var(--corner); } .card > :last-child { color: var(--soft); font-size: var(--small); }
 .rows { padding: 0; list-style: none; }
 .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 calc(2 * var(--unit)); min-height: 44px; } .row + .row { border-top: var(--weight) solid var(--thin); }
 .row > :last-child { color: var(--soft); font-size: var(--small); font-variant-numeric: tabular-nums; }

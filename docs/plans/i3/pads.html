@@ -531,6 +531,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 .drop[aria-busy="true"] { cursor: progress; animation: build var(--step) linear infinite; } @keyframes build { to { background-position: 22.627px 0; } }
 .drop:disabled { background: var(--body); box-shadow: inset 0 0 0 1.5px var(--track); color: var(--mut); } .drop:disabled .leds { opacity: .3; }
 .pair { flex: none; display: grid; grid-template-columns: 1.25fr 1fr; gap: var(--gap); }
+.pair > .key { white-space: normal; overflow-wrap: anywhere; } 
 .deck { flex: 1; min-height: var(--hit); display: grid; grid-template-columns: minmax(48px, 30%) 1fr; gap: var(--gap); }
 .play { --c: var(--red); } .play i { grid-area: 1 / 1; } .tri { margin-left: 4px; border-left: 17px solid var(--ink); border-block: 10px solid transparent; } .stop { display: none; width: 18px; height: 18px; background: var(--wtx); } .play[aria-pressed="true"] :is(.stop) { display: block; } .play[aria-pressed="true"] .tri { display: none; }
 .play:disabled .tri { opacity: .4; }
@@ -1014,7 +1015,7 @@ path { vector-effect: non-scaling-stroke; }
 .loop { --h: calc((100cqh - 34px) * .477); --d: calc(var(--h) - 2px); position: absolute; left: calc(50% - var(--d) / 2); bottom: 7px; width: var(--d); height: var(--d); }
 .start { grid-column: 1 / 3; font-size: clamp(22px, 13cqmin, 32px); font-weight: 200; letter-spacing: 0; background: linear-gradient(var(--main), var(--main)) 50% / calc(100% - 8px) calc(100% - 8px) no-repeat !important; box-shadow: none !important; color: var(--on-main); transition: background-size var(--near) var(--glide), scale var(--near) var(--seat); }
 @media (hover: hover) { .start:hover:not(:disabled) { background-size: 100% 100% !important; } } .start:active:not(:disabled) { background-size: 100% 100% !important; } .start[aria-busy="true"] > .lock::before { border: 3px dotted var(--beam); mask: none; } .start:disabled { background: none !important; background: none; color: var(--faint); } .start > .lock { --tone: var(--beam); }
-.keys > :is(.left, .right) { font-size: clamp(12px, 7.300cqw, 15px); }
+.keys > :is(.left, .right) { overflow-wrap: anywhere; font-size: clamp(12px, 7.300cqw, 15px); }
 .play { grid-column: 1 / 3; position: relative; }
 .play::before { content: ""; position: absolute; inset: 0; margin: auto; height: 48%; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--trace); background: var(--glass); transition: scale var(--near) var(--seat), border-color var(--near); }
 .sign { position: absolute; inset: 0; margin: auto; width: 20px; height: 24px; background: var(--words); clip-path: polygon(8% 0, 53% 25%, 53% 75%, 53% 75%, 53% 25%, 98% 50%, 98% 50%, 8% 100%); transition: clip-path var(--fold) var(--glide), scale var(--near); }
@@ -1652,6 +1653,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 .drop[aria-busy="true"] { cursor: progress; animation: build var(--step) linear infinite; } @keyframes build { to { background-position: 22.627px 0; } }
 .drop:disabled { background: var(--body); box-shadow: inset 0 0 0 1.5px var(--track); color: var(--mut); } .drop:disabled .leds { opacity: .3; }
 .pair { flex: none; display: grid; grid-template-columns: 1.25fr 1fr; gap: var(--gap); }
+.pair > .key { white-space: normal; overflow-wrap: anywhere; } 
 .deck { flex: 1; min-height: var(--hit); display: grid; grid-template-columns: minmax(48px, 30%) 1fr; gap: var(--gap); }
 .play { --c: var(--red); } .play i { grid-area: 1 / 1; } .tri { margin-left: 4px; border-left: 17px solid var(--ink); border-block: 10px solid transparent; } .stop { display: none; width: 18px; height: 18px; background: var(--wtx); } .play[aria-pressed="true"] :is(.stop) { display: block; } .play[aria-pressed="true"] .tri { display: none; }
 .play:disabled .tri { opacity: .4; }
@@ -2143,7 +2145,7 @@ path { vector-effect: non-scaling-stroke; }
 .loop { --h: calc((100cqh - 34px) * .477); --d: calc(var(--h) - 2px); position: absolute; left: calc(50% - var(--d) / 2); bottom: 7px; width: var(--d); height: var(--d); }
 .start { grid-column: 1 / 3; font-size: clamp(22px, 13cqmin, 32px); font-weight: 200; letter-spacing: 0; background: linear-gradient(var(--main), var(--main)) 50% / calc(100% - 8px) calc(100% - 8px) no-repeat !important; box-shadow: none !important; color: var(--on-main); transition: background-size var(--near) var(--glide), scale var(--near) var(--seat); }
 @media (hover: hover) { .start:hover:not(:disabled) { background-size: 100% 100% !important; } } .start:active:not(:disabled) { background-size: 100% 100% !important; } .start[aria-busy="true"] > .lock::before { border: 3px dotted var(--beam); mask: none; } .start:disabled { background: none !important; background: none; color: var(--faint); } .start > .lock { --tone: var(--beam); }
-.keys > :is(.left, .right) { font-size: clamp(12px, 7.300cqw, 15px); }
+.keys > :is(.left, .right) { overflow-wrap: anywhere; font-size: clamp(12px, 7.300cqw, 15px); }
 .play { grid-column: 1 / 3; position: relative; }
 .play::before { content: ""; position: absolute; inset: 0; margin: auto; height: 48%; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--trace); background: var(--glass); transition: scale var(--near) var(--seat), border-color var(--near); }
 .sign { position: absolute; inset: 0; margin: auto; width: 20px; height: 24px; background: var(--words); clip-path: polygon(8% 0, 53% 25%, 53% 75%, 53% 75%, 53% 25%, 98% 50%, 98% 50%, 8% 100%); transition: clip-path var(--fold) var(--glide), scale var(--near); }

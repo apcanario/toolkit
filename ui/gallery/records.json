@@ -8,7 +8,7 @@
  },
  "fronts": {
   "esc": {
-   "kB": 48.6,
+   "kB": 48.8,
    "fonts_kB": 91.1
   },
   "ram": {
@@ -32,15 +32,15 @@
    "fonts_kB": 84.8
   },
   "rlx": {
-   "kB": 82.3,
+   "kB": 82.5,
    "fonts_kB": 13.3
   },
   "grv": {
-   "kB": 58.2,
+   "kB": 58.4,
    "fonts_kB": 36.9
   },
   "portfolio": {
-   "kB": 61.0,
+   "kB": 61.1,
    "fonts_kB": 123.3
   },
   "rcl": {
@@ -56,7 +56,7 @@
    "fonts_kB": 14.6
   },
   "scifi": {
-   "kB": 61.8,
+   "kB": 61.9,
    "fonts_kB": 46.7
   },
   "eightbit": {

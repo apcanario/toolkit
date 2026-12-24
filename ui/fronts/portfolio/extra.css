@@ -45,7 +45,7 @@
 .x-add { background-color: var(--orange); color: var(--on-orange); padding: 0 24px; } .x-add:active { background-color: var(--ink); color: var(--ground); } .x-add:focus-visible { outline-color: var(--on-orange); }
 .x-hold { min-height: 56px; background-image: linear-gradient(var(--ink), var(--ink)); background-size: 0 7px; } .x-hold:active { background-size: 100% 7px; }
 .x-fit { min-height: 56px; font-size: 31px; } .x-fit + .x-fit { border-inline-start: var(--band-rule) solid var(--ink); }
-.x-see { padding: 12px 0; } .x-hide > [data-keep] { font-weight: 900; font-stretch: 70%; font-size: 40px; line-height: .92; letter-spacing: -.02em; text-transform: uppercase; text-wrap: balance; } .x-hide > button { padding: 0 24px; background-color: var(--ink); color: var(--ground); } .x-hide > button:focus-visible { outline-color: var(--ground); }
+.x-see { padding: 12px 0; } .x-hide > [data-keep] { font-weight: 900; font-stretch: 70%; font-size: 36px; line-height: .92; letter-spacing: -.02em; text-transform: uppercase; text-wrap: balance; } .x-hide > button { padding: 0 24px; background-color: var(--ink); color: var(--ground); } .x-hide > button:focus-visible { outline-color: var(--ground); }
 /* a finger is on the slider: the marks grow */
 .x-slide[data-held] .x-ticks { height: 14px; }
 @media (prefers-reduced-motion: reduce) { .x-g *, .x-g *::before, .x-g *::after { transition-property: opacity, visibility, background-color, color !important; } .x-hold:active { transition: none !important; } }

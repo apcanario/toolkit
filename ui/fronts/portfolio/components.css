@@ -81,6 +81,7 @@ button.picture[aria-busy="true"] .inner { border-style: dashed; }
 /* ---- Choice, drawn for the gallery: low, mid and high are three heights of land. The chosen one has its peak marked, as a project has ---- */
 .map { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); }
 .peak { position: relative; display: grid; align-items: end; padding: 0 0 7px; font: 700 13px/16px var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+@container (max-width: 200px) { .peak { letter-spacing: 0; } } /* room for a longer word on the smallest tiles */
 .peak + .peak { border-left: var(--row-rule) solid var(--ink); }
 .peak .land { height: calc(100% - 30px); border-bottom: var(--row-rule) solid var(--ink); }
 .peak :is(.x, .xo) { visibility: hidden; }

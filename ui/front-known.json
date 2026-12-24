@@ -4,7 +4,6 @@
     {"look": "esc", "fault": "esc | handpan |  |  | colour", "reason": "a value of the app: instruments/handpan.css:5 rgba(3, 40, 55, .14) is no token of the look: it stays the same in the other mode"},
     {"look": "esc", "fault": "esc | handpan | note | down | contrast", "reason": "drawn before the check looked at the instruments (DS-4): \"C\" has 4.1:1, not 4.5:1"},
     {"look": "esc", "fault": "esc | handpan | octave.oct-of | down | contrast", "reason": "drawn before the check looked at the instruments (DS-4): \"4\" has 4.1:1, not 4.5:1"},
-    {"look": "esc", "fault": "esc | choice |  |  | long words", "reason": "drawn before the check put in words that are 40 % longer (DS-4): \"Lowow\" is cut or goes 5 px out of its box, in a tile of 158 by 184 px"},
     {"look": "esc", "fault": "esc | tabs |  |  | long words", "reason": "drawn before the check put in words that are 40 % longer (DS-4): \"Weekee\" is cut or goes 6 px out of its box, in a tile of 158 by 184 px"},
     {"look": "esc", "fault": "esc | pager |  |  | right to left", "reason": "drawn before the check read a page from right to left (DS-4): the arrow of \"page before\" points to the left, and that is the way forward here"},
     {"look": "esc", "fault": "esc | slider |  |  | right to left", "reason": "drawn before the check read a page from right to left (DS-4): the value is drawn from the left, and the finger drags it from the right"},

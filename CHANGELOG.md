@@ -9,7 +9,7 @@
 - `ui/docs/`: the table of access has a line for each of the 13 new parts, and the table of browsers is built again. **The instruments want Safari 17.4 now, before 16.4:** the full filter asks `checkVisibility()`.
 - The template carries the new parts and the engine `file-out` (`template/carry.py`).
 - **What the WebKit of the first run showed, repaired:** what a finger is on could stand up to one pixel away after a card or a stage opened, for Safari scrolls by whole pixels (`place.js`). In rlx the frame of the focus went through the first word of a group and of the key, in each browser.
-- Words that are 40 % longer: nine cases in six looks stood 1 to 3 px beside the limit and were red in one version of Chromium and green in another. They have room now (a word that has no room breaks), and four lines are out of `ui/front-known.json`.
+- Words that are 40 % longer: some cases in ten looks stood less than 4 px beside the limit and were red in one version of Chromium and green in another. They have room now (a word that has no room breaks), and five lines are out of `ui/front-known.json`.
 - On the site two tables of a page have two names for a screen reader: axe found it on "Make a look". Two tests that opened all pages, or all parts in both modes, are one test for each now: they ran out of their time.
 
 ## 2026-12-24 — v0.30.0 (Step TPL-3: a start that waits for nobody, and one job for a small repo)
