@@ -1,4 +1,8 @@
 <link rel="stylesheet" href="./lib/lib.css">
+<style>
+/* a look draws the state. With no look this line does */
+:is([aria-checked="true"], [aria-pressed="true"]) { font-weight: bold; outline: 2px solid; outline-offset: -2px; }
+</style>
 
 <div data-part="choice" data-el="choice" aria-label="Length">
 <button type="button" data-el="item" value="short">Short</button>

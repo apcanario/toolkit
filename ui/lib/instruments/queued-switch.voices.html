@@ -21,7 +21,7 @@ import { bar } from './lib/instruments/queued-switch.js';
 import { mount } from './lib/core.js';
 
 const voices = document.querySelector('[data-part="queued-switch"]'), count = document.querySelector('#count'), playing = new Map();
-let sound, beat = 0;
+let sound, clock, beat;
 function tone(pitch, loud) {
   const wave = new OscillatorNode(sound, { type: 'triangle', frequency: pitch }), level = new GainNode(sound, { gain: loud });
   wave.connect(level).connect(sound.destination);
@@ -30,6 +30,12 @@ function tone(pitch, loud) {
 }
 function tick() {
   if (beat % 4 === 0) bar(voices); // the bar line: all that wait turn now
+  if (!playing.size && !voices.querySelector('[data-waiting]')) { // nobody plays: the clock stands still
+    clearInterval(clock);
+    clock = 0;
+    count.textContent = 'Tap one: it comes in on the one.';
+    return;
+  }
   count.textContent = `${beat % 4 + 1}`;
   const { wave, level } = tone(beat % 4 ? 880 : 1320, 0.15);
   level.gain.exponentialRampToValueAtTime(0.0001, sound.currentTime + 0.06);
@@ -38,9 +44,10 @@ function tick() {
 }
 voices.addEventListener('partchange', e => {
   const { phase, on, value } = e.detail;
-  // the first tap starts the clock, two beats before the bar
-  if (!sound) { sound = new AudioContext(); beat = 2; tick(); setInterval(tick, 500); }
+  sound ??= new AudioContext();
   sound.resume();
+  // the first tap starts the clock, two beats before the bar
+  if (!clock) { beat = 2; clock = setInterval(tick, 500); }
   if (phase !== 'turn') return;
   if (on) playing.set(value, tone(+value, 0.15)); else { playing.get(value)?.wave.stop(); playing.delete(value); }
 });

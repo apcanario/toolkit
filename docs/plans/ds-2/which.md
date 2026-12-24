@@ -53,7 +53,6 @@ Ask the question. The first answer is the part at the left.
 | field, dial | Does a person know the value and write it? | field | dial (as `dial:number`): it is found by ear or by eye |
 | meter, slider | Does the app alone change it? | meter | slider: a person sets it |
 | handpan, touch-pad | Is each place one note with a name? | handpan | touch-pad: the pitch goes smoothly, or a finger holds two values |
-| handpan, step-grid | Does it sound when the hand comes? | handpan | step-grid: it sounds when the clock comes there |
 
 ## Nothing here for it
 
