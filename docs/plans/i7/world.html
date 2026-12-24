@@ -116,7 +116,7 @@ figure { width: 100%; max-width: 448px; } figcaption { padding-bottom: 6px; colo
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -512,6 +512,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 [data-role="1"] { --c: var(--r1); } [data-role="2"] { --c: var(--r2); } [data-role="3"] { --c: var(--r3); } [data-role="4"] { --c: var(--r4); } [data-role="5"] { --c: var(--r5); } [data-role="6"] { --c: var(--r6); }
 .sp-title { font: italic 400 26px/28px var(--font-display); } .sp-note { font: 400 13px/18px var(--font); }
 .sp-names > * { padding: 0 9px 1px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--b1) 74%, transparent); color: var(--fg); font: italic 400 16px/21px var(--font-display); } .sp-names > [data-chosen] { background: var(--lit); color: var(--on-lit); font-size: 18px; line-height: 24px; }
+.sp-names > [data-word] { padding: 0 7px; background: color-mix(in srgb, var(--b1) 88%, transparent); font: 500 12.500px/18px var(--font); }
 .sp-mark { border: 2px solid var(--focus); border-radius: 50%; }
 .sp-groups { border-radius: var(--radius-pill); background: color-mix(in srgb, var(--b1) 58%, transparent); } .sp-groups > button { font: 500 12.500px/18px var(--font); color: var(--fg); } .sp-groups > button > i { flex: none; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, white, var(--c) 62%); } .sp-groups > button[aria-pressed="false"] > i { background: none; box-shadow: inset 0 0 0 1.500px currentColor; } .sp-groups > button[aria-pressed="false"] > span { text-decoration: line-through; }
 .sp-groups > button:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; border-radius: var(--radius); }</style><div data-part="sphere" data-el="sphere" aria-label="Garden" class="page pool-c sp"><p data-el="title" class="sp-title">Garden</p><p data-el="note" class="sp-note">Tap a plant</p><div data-el="stage" class="sp-stage"><canvas data-el="ball" aria-hidden="true"></canvas><div data-el="grip"></div><div data-el="names" aria-hidden="true" class="sp-names"></div><i data-el="mark" class="sp-mark"></i><ul data-el="list"></ul></div><div data-el="groups" class="sp-groups"></div></div></template></div></figure><figure><figcaption>esc</figcaption><div class="host" data-look="esc" data-kind="thread"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
@@ -524,7 +525,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -935,7 +936,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -1214,6 +1215,7 @@ background: var(--ground);
 [data-role="1"] { --c: var(--r1); } [data-role="2"] { --c: var(--r2); } [data-role="3"] { --c: var(--r3); } [data-role="4"] { --c: var(--r4); } [data-role="5"] { --c: var(--r5); } [data-role="6"] { --c: var(--r6); }
 .sp-title { font: 400 28px/28px var(--head); text-transform: uppercase; } .sp-note { font: 400 15px/18px var(--body); }
 .sp-names > * { padding: 1px 5px; border: 2px solid var(--press); background: var(--stock); color: var(--press); font: 400 13px/16px var(--head); text-transform: uppercase; letter-spacing: .02em; } .sp-names > [data-chosen] { background: var(--press); color: var(--stock); border-color: var(--stock); font-size: 16px; line-height: 19px; }
+.sp-names > [data-word] { padding: 1px 4px; border: 0; background: var(--press); color: var(--stock); font: 400 14px/17px var(--body); text-transform: none; letter-spacing: 0; }
 .sp-mark { border: 3px solid var(--line); outline: 2px solid var(--ground); }
 .sp-groups { gap: 4px; } .sp-groups > button { flex: 1 1 auto; box-shadow: inset 0 0 0 var(--line-width) var(--line); background: var(--c); color: var(--press); font: 400 13px/18px var(--head); text-transform: uppercase; letter-spacing: .02em; } .sp-groups > button > i { display: none; } .sp-groups > button[aria-pressed="false"] { background: var(--ground); color: var(--text); text-decoration: line-through 2px; }
 .sp-groups > button:focus-visible { outline: 3px solid var(--line); outline-offset: -6px; }</style><div data-part="sphere" data-el="sphere" aria-label="Garden" class="tile sp"><p data-el="title" class="sp-title">Garden</p><p data-el="note" class="sp-note">Tap a plant</p><div data-el="stage" class="sp-stage"><canvas data-el="ball" aria-hidden="true"></canvas><div data-el="grip"></div><div data-el="names" aria-hidden="true" class="sp-names"></div><i data-el="mark" class="sp-mark"></i><ul data-el="list"></ul></div><div data-el="groups" class="sp-groups"></div></div></template></div></figure><figure><figcaption>ram</figcaption><div class="host" data-look="ram" data-kind="thread"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
@@ -1226,7 +1228,7 @@ background: var(--ground);
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -1521,7 +1523,7 @@ background: var(--ground);
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -1883,9 +1885,11 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 [data-role="1"] { --c: var(--r1); } [data-role="2"] { --c: var(--r2); } [data-role="3"] { --c: var(--r3); } [data-role="4"] { --c: var(--r4); } [data-role="5"] { --c: var(--r5); } [data-role="6"] { --c: var(--r6); }
 .sp-title { font: 800 24px/28px var(--sans); letter-spacing: -.02em; } .sp-note { font: 400 14px/18px var(--sans); color: var(--text-secondary); }
 .sp-names > * { padding: 0 6px; border-radius: 6px; background: var(--bg-card); color: var(--text-primary); font: 700 12.500px/18px var(--sans); box-shadow: 0 0 0 1px var(--border-active); } .sp-names > [data-chosen] { background: var(--accent-red); color: var(--on-accent); box-shadow: none; font-size: 15px; line-height: 21px; } :host([data-mode="dark"]) .sp-names > [data-chosen] { color: var(--belt-black); }
+.sp-names > [data-word] { padding: 0 5px; border-radius: 5px; background: var(--bg-card); color: var(--text-secondary); font: 400 12.500px/17px var(--sans); box-shadow: none; }
 .sp-mark { border: 2.500px solid var(--text-primary); outline: 2px solid var(--bg-card); border-radius: 50%; }
 .sp-groups > button { font: 700 12.500px/18px var(--sans); color: var(--text-primary); } .sp-groups > button > i { flex: none; width: 12px; height: 5px; border-radius: 1px; background: var(--c); } .sp-groups > button[aria-pressed="false"] { color: var(--text-muted); } .sp-groups > button[aria-pressed="false"] > i { background: none; box-shadow: inset 0 0 0 1px currentColor; }
-.sp-groups > button:focus-visible { outline: 2px solid var(--text-primary); outline-offset: -4px; border-radius: 10px; }</style><div data-part="sphere" data-el="sphere" aria-label="Garden" class="tile red aqua sp"><p data-el="title" class="sp-title">Garden</p><p data-el="note" class="sp-note">Tap a plant</p><div data-el="stage" class="sp-stage"><canvas data-el="ball" aria-hidden="true"></canvas><div data-el="grip"></div><div data-el="names" aria-hidden="true" class="sp-names"></div><i data-el="mark" class="sp-mark"></i><ul data-el="list"></ul></div><div data-el="groups" class="sp-groups"></div></div></template></div></figure><figure><figcaption>wado-ryu</figcaption><div class="host" data-look="wado" data-kind="thread"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
+.sp-groups > button:focus-visible { outline: 2px solid var(--text-primary); outline-offset: -4px; border-radius: 10px; }
+.sp { --wound: color-mix(in srgb, #14181b 74%, var(--cloth)); }</style><div data-part="sphere" data-el="sphere" aria-label="Garden" class="tile red aqua sp"><p data-el="title" class="sp-title">Garden</p><p data-el="note" class="sp-note">Tap a plant</p><div data-el="stage" class="sp-stage"><canvas data-el="ball" aria-hidden="true"></canvas><div data-el="grip"></div><div data-el="names" aria-hidden="true" class="sp-names"></div><i data-el="mark" class="sp-mark"></i><ul data-el="list"></ul></div><div data-el="groups" class="sp-groups"></div></div></template></div></figure><figure><figcaption>wado-ryu</figcaption><div class="host" data-look="wado" data-kind="thread"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
@@ -1895,7 +1899,7 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -2273,7 +2277,7 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -2643,6 +2647,7 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 [data-role="1"] { --c: var(--r1); } [data-role="2"] { --c: var(--r2); } [data-role="3"] { --c: var(--r3); } [data-role="4"] { --c: var(--r4); } [data-role="5"] { --c: var(--r5); } [data-role="6"] { --c: var(--r6); }
 .sp-title { font: 700 19px/28px var(--mono); letter-spacing: .02em; text-transform: uppercase; } .sp-note { font: 400 12.500px/18px var(--mono); color: color-mix(in srgb, var(--tx) 78%, var(--bg)); }
 .sp-names > * { padding: 0 3px; background: color-mix(in srgb, var(--bg) 94%, transparent); color: var(--c); font: 700 13px/18px var(--mono); } .sp-names > [data-chosen] { background: var(--tx); color: var(--bg); font-size: 13.500px; line-height: 20px; padding: 0 6px; }
+.sp-names > [data-word] { padding: 0 4px; background: var(--bg); color: var(--tx); font: 400 12px/17px var(--mono); box-shadow: 0 0 0 1px var(--rule); }
 .sp-mark { border: 1.500px solid var(--tx); outline: 1.500px solid var(--bg); }
 .sp-groups { box-shadow: 0 -1px 0 var(--rule); } .sp-groups > button { font: 400 12px/18px var(--mono); color: var(--tx); gap: 4px; padding: 0 1px; } .sp-groups > button > i { flex: none; width: 7px; height: 7px; background: var(--c); } .sp-groups > button[aria-pressed="false"] { color: var(--mut); } .sp-groups > button[aria-pressed="false"] > i { background: none; box-shadow: inset 0 0 0 1px var(--mut); }
 .sp-groups > button:focus-visible { outline: 1.500px solid var(--tx); outline-offset: -4px; }</style><div data-part="sphere" data-el="sphere" aria-label="Garden" class="tile h4 sp"><p data-el="title" class="sp-title">Garden</p><p data-el="note" class="sp-note">Tap a plant</p><div data-el="stage" class="sp-stage"><canvas data-el="ball" aria-hidden="true"></canvas><div data-el="grip"></div><div data-el="names" aria-hidden="true" class="sp-names"></div><i data-el="mark" class="sp-mark"></i><ul data-el="list"></ul></div><div data-el="groups" class="sp-groups"></div></div></template></div></figure><figure><figcaption>rdr</figcaption><div class="host" data-look="rdr" data-kind="thread"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
@@ -2655,7 +2660,7 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -3041,7 +3046,7 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -3386,6 +3391,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 [data-role="1"] { --c: var(--r1); } [data-role="2"] { --c: var(--r2); } [data-role="3"] { --c: var(--r3); } [data-role="4"] { --c: var(--r4); } [data-role="5"] { --c: var(--r5); } [data-role="6"] { --c: var(--r6); }
 .sp-title { font: 600 22px/28px var(--sans); letter-spacing: -.02em; } .sp-note { font: 400 12.500px/18px var(--mono); color: color-mix(in srgb, var(--fg) 80%, var(--card)); }
 .sp-names > * { padding: 0 5px; background: var(--card); color: var(--fg); font: 600 12.500px/18px var(--sans); box-shadow: 0 0 0 1px var(--line-2); } .sp-names > [data-chosen] { background: var(--fg); color: var(--card); box-shadow: none; font-size: 15px; line-height: 21px; }
+.sp-names > [data-word] { padding: 0 4px; background: var(--card); color: var(--fg); font: 400 12px/17px var(--mono); box-shadow: none; }
 .sp-mark::before { content: ""; position: absolute; inset: 7px; rotate: 45deg; border: 2.500px solid var(--fg); outline: 2px solid var(--card); }
 .sp-groups > button { font: 600 12.500px/18px var(--sans); color: var(--fg); } .sp-groups > button > i { flex: none; width: 8px; height: 8px; rotate: 45deg; background: var(--c); } .sp-groups > button[aria-pressed="false"] { color: var(--muted); } .sp-groups > button[aria-pressed="false"] > i { background: none; box-shadow: inset 0 0 0 1.500px var(--c); }
 .sp-groups > button:focus-visible { outline: 2px solid var(--fg); outline-offset: -4px; }</style><div data-part="sphere" data-el="sphere" aria-label="Garden" class="tile teal sp"><p data-el="title" class="sp-title">Garden</p><p data-el="note" class="sp-note">Tap a plant</p><div data-el="stage" class="sp-stage"><canvas data-el="ball" aria-hidden="true"></canvas><div data-el="grip"></div><div data-el="names" aria-hidden="true" class="sp-names"></div><i data-el="mark" class="sp-mark"></i><ul data-el="list"></ul></div><div data-el="groups" class="sp-groups"></div></div></template></div></figure><figure><figcaption>academy</figcaption><div class="host" data-look="academy" data-kind="thread"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
@@ -3398,7 +3404,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -3759,7 +3765,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -4120,10 +4126,12 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 .form-quiet { text-decoration: underline 1.5px; text-underline-offset: 4px; } .form-quiet:not(:active, :hover, [aria-busy="true"]) { background: none; }.sp { --sheet: var(--swiss-paper); --type: var(--swiss-ink); --first: var(--swiss-blue); --second: var(--swiss-red); background: var(--sheet); } :host([data-mode="dark"]) .sp { --sheet: var(--klein); --type: var(--klein-ink); --first: var(--klein-ink); --second: var(--klein-acid); }
 .sp-title { font: 800 28px/28px var(--swiss); letter-spacing: -.05em; color: var(--type); } .sp-note { font: 400 12.500px/18px var(--caption); color: var(--type); }
 .sp-names > * { padding: 0 5px 1px; background: var(--sheet); color: var(--type); font: 800 14px/17px var(--swiss); letter-spacing: -.03em; box-shadow: 0 0 0 1.500px var(--type); } .sp-names > [data-chosen] { background: var(--type); color: var(--sheet); font-size: 18px; line-height: 21px; }
+.sp-names > [data-word] { padding: 0 5px; background: var(--type); color: var(--sheet); font: 400 12px/18px var(--caption); letter-spacing: 0; box-shadow: none; }
 .sp-mark { border: 2.500px solid var(--type); outline: 2px solid var(--sheet); }
 .sp-groups { box-shadow: 0 -1.500px 0 var(--type); } .sp-groups > button { font: 800 13px/18px var(--swiss); letter-spacing: -.02em; color: var(--type); } .sp-groups > button > i { flex: none; width: 11px; height: 11px; clip-path: var(--sign); background: var(--second); } .sp-groups > button[aria-pressed="false"] { text-decoration: line-through 1.500px; } .sp-groups > button[aria-pressed="false"] > i { background: var(--type); opacity: .3; }
 :host([data-mode="light"]) .sp-groups > button[aria-pressed="true"] > i { background: var(--second); }
-.sp-groups > button:focus-visible { outline: 2.500px solid var(--type); outline-offset: -4px; }</style><div data-part="sphere" data-el="sphere" aria-label="Garden" class="tile sp"><p data-el="title" class="sp-title">Garden</p><p data-el="note" class="sp-note">Tap a plant</p><div data-el="stage" class="sp-stage"><canvas data-el="ball" aria-hidden="true"></canvas><div data-el="grip"></div><div data-el="names" aria-hidden="true" class="sp-names"></div><i data-el="mark" class="sp-mark"></i><ul data-el="list"></ul></div><div data-el="groups" class="sp-groups"></div></div></template></div></figure><figure><figcaption>rstr</figcaption><div class="host" data-look="rstr" data-kind="thread"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
+.sp-groups > button:focus-visible { outline: 2.500px solid var(--type); outline-offset: -4px; }
+:host([data-mode="dark"]) .sp-names > [data-word] { background: var(--swiss-ink); color: var(--klein-ink); }</style><div data-part="sphere" data-el="sphere" aria-label="Garden" class="tile sp"><p data-el="title" class="sp-title">Garden</p><p data-el="note" class="sp-note">Tap a plant</p><div data-el="stage" class="sp-stage"><canvas data-el="ball" aria-hidden="true"></canvas><div data-el="grip"></div><div data-el="names" aria-hidden="true" class="sp-names"></div><i data-el="mark" class="sp-mark"></i><ul data-el="list"></ul></div><div data-el="groups" class="sp-groups"></div></div></template></div></figure><figure><figcaption>rstr</figcaption><div class="host" data-look="rstr" data-kind="thread"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
@@ -4133,7 +4141,7 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -4510,7 +4518,7 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -4902,6 +4910,7 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 [data-role="1"] { --c: var(--r1); } [data-role="2"] { --c: var(--r2); } [data-role="3"] { --c: var(--r3); } [data-role="4"] { --c: var(--r4); } [data-role="5"] { --c: var(--r5); } [data-role="6"] { --c: var(--r6); }
 .sp-title { font: 400 var(--t2)/28px var(--font); } .sp-note { font: 400 var(--t1)/18px var(--font); }
 .sp-names > * { padding: 0 6px; border: 3px solid var(--on-body); background: var(--band); color: var(--on-body); font: 400 var(--t1)/15px var(--font); } .sp-names > [data-chosen] { background: var(--on-body); color: var(--band); font-size: var(--t15); line-height: 21px; }
+.sp-names > [data-word] { padding: 0 6px; border: 0; background: var(--on-body); color: var(--band); font: 400 var(--t1)/18px var(--font); }
 .sp-mark { border: 3px dashed var(--ink); outline: 3px solid var(--sand); }
 .sp-groups { margin-inline: -3px; } .sp-groups > button { font: 400 var(--t1)/18px var(--font); color: var(--ink); gap: 4px; padding: 0 1px; } .sp-groups > button > i { flex: none; width: 12px; height: 12px; border: 3px solid var(--on-body); background: var(--c); } .sp-groups > button[aria-pressed="false"] { text-decoration: line-through 3px; } .sp-groups > button[aria-pressed="false"] > i { background: none; }
 :host([data-mode="dark"]) .sp-groups > button > i { border-color: var(--court-line); }
@@ -4915,7 +4924,7 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -5324,7 +5333,7 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -5605,6 +5614,7 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 [data-role="1"] { --c: var(--r1); } [data-role="2"] { --c: var(--r2); } [data-role="3"] { --c: var(--r3); } [data-role="4"] { --c: var(--r4); } [data-role="5"] { --c: var(--r5); } [data-role="6"] { --c: var(--r6); }
 .sp-title { font: 600 var(--type-22)/28px var(--sans); letter-spacing: -.01em; } .sp-note { font: 500 var(--type-13)/18px var(--sans); color: var(--mut); }
 .sp-names > * { padding: 0 6px; border-radius: 5px; background: var(--win); color: var(--wtx); font: 500 12.500px/18px var(--sans); } .sp-names > [data-chosen] { background: var(--orange); color: var(--soot); font-weight: 700; font-size: 14.500px; line-height: 21px; }
+.sp-names > [data-word] { padding: 0 5px; background: var(--wtx); color: var(--soot); font: 500 12px/17px var(--sans); }
 .sp-mark { border: 2.500px solid var(--wtx); outline: 2px solid var(--win); border-radius: 50%; }
 .sp-groups { gap: var(--space-4); } .sp-groups > button { flex: 1 1 auto; border-radius: var(--r); background: var(--key); color: var(--ink); font: 600 12.500px/18px var(--sans); text-transform: lowercase; } .sp-groups > button > i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--c); } .sp-groups > button[aria-pressed="false"] { background: var(--track); color: var(--mut); } .sp-groups > button[aria-pressed="false"] > i { background: var(--led); }
 .sp-groups > button:focus-visible { outline: 2.500px solid var(--ink); outline-offset: -4px; }</style><div data-part="sphere" data-el="sphere" aria-label="Garden" class="tile sp"><p data-el="title" class="sp-title">Garden</p><p data-el="note" class="sp-note">Tap a plant</p><div data-el="stage" class="sp-stage"><canvas data-el="ball" aria-hidden="true"></canvas><div data-el="grip"></div><div data-el="names" aria-hidden="true" class="sp-names"></div><i data-el="mark" class="sp-mark"></i><ul data-el="list"></ul></div><div data-el="groups" class="sp-groups"></div></div></template></div></figure><figure><figcaption>groovebox</figcaption><div class="host" data-look="grv" data-kind="thread"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
@@ -5617,7 +5627,7 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -5914,7 +5924,7 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -6235,6 +6245,7 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { width: 88px;
 .form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block: auto; } .form-keys > button { white-space: normal; overflow-wrap: anywhere; min-height: 48px; } .form-keys > .plate { border: var(--row-rule) solid var(--ink); } .form-keys > .block { justify-content: center; font-size: 26px; }
 .form-keys > .form-quiet { border-color: transparent; } .form-quiet { text-decoration: underline var(--row-rule); text-underline-offset: 5px; } @media (hover: hover) { .form-keys > .form-quiet:hover:not(:active, :disabled) { text-decoration-thickness: 3px; } }.sp-title { font: 900 30px/28px var(--sans); font-stretch: 68%; letter-spacing: -.01em; text-transform: uppercase; } .sp-note { font: 400 12.500px/18px var(--mono); color: var(--quiet); }
 .sp-names > * { padding: 1px 5px; border: var(--row-rule) solid var(--ink); background: var(--ground); color: var(--ink); font: 700 11.500px/15px var(--mono); letter-spacing: .02em; text-transform: uppercase; } .sp-names > [data-chosen] { background: var(--orange); color: var(--on-orange); border-color: var(--on-orange); font-size: 14px; line-height: 19px; }
+.sp-names > [data-word] { padding: 1px 5px; border: 0; background: var(--ink); color: var(--ground); font: 400 12px/16px var(--mono); letter-spacing: 0; text-transform: none; }
 .sp-mark { border: 3px solid var(--ink); outline: 2px solid var(--ground); }
 .sp-groups { box-shadow: 0 calc(-1 * var(--band-rule)) 0 var(--ink); margin-inline: -12px; } .sp-groups > button { font: 700 12px/18px var(--mono); letter-spacing: -.02em; color: var(--ink); } .sp-groups > button + button { border-left: var(--row-rule) solid var(--ink); } .sp-groups > button > i { flex: none; width: 10px; height: 10px; clip-path: var(--sign); background: var(--ink); } .sp-groups > button[aria-pressed="false"] { background: var(--ink); color: var(--ground); text-decoration: line-through 1.500px; } .sp-groups > button[aria-pressed="false"] > i { background: var(--ground); }
 .sp-groups > button:focus-visible { outline: 3px solid var(--orange); outline-offset: -5px; }</style><div data-part="sphere" data-el="sphere" aria-label="Garden" class="tile sp"><p data-el="title" class="sp-title">Garden</p><p data-el="note" class="sp-note">Tap a plant</p><div data-el="stage" class="sp-stage"><canvas data-el="ball" aria-hidden="true"></canvas><div data-el="grip"></div><div data-el="names" aria-hidden="true" class="sp-names"></div><i data-el="mark" class="sp-mark"></i><ul data-el="list"></ul></div><div data-el="groups" class="sp-groups"></div></div></template></div></figure><figure><figcaption>portfolio</figcaption><div class="host" data-look="portfolio" data-kind="thread"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
@@ -6247,7 +6258,7 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { width: 88px;
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -6584,7 +6595,7 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { width: 88px;
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -6799,6 +6810,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-role="1"] { --c: var(--r1); } [data-role="2"] { --c: var(--r2); } [data-role="3"] { --c: var(--r3); } [data-role="4"] { --c: var(--r4); } [data-role="5"] { --c: var(--r5); } [data-role="6"] { --c: var(--r6); }
 .sp-title { font: 200 26px/28px var(--sans); letter-spacing: -.03em; } .sp-note { font: 400 12.500px/18px var(--mono); color: color-mix(in srgb, var(--fg) 74%, var(--bg)); }
 .sp-names > * { padding: 1px 4px; background: color-mix(in srgb, var(--bg) 78%, transparent); font: 400 13px/16px var(--sans); color: var(--fg); } .sp-names > [data-chosen] { font-size: 15px; line-height: 18px; background: var(--bg); }
+.sp-names > [data-word] { padding: 0 5px; background: var(--bg); box-shadow: 0 0 0 1px var(--back); font: 400 12.500px/17px var(--mono); }
 .sp-mark { border: 2px solid var(--red); border-radius: 50%; }
 .sp-groups { box-shadow: 0 -1px 0 var(--line); margin-inline: -12px; padding-inline: 8px; }
 .sp-groups > button { font: 300 13.500px/18px var(--sans); color: var(--fg); } .sp-groups > button > i { flex: none; width: 7px; height: 7px; background: var(--c); } .sp-groups > button[aria-pressed="false"] { color: var(--mut); } .sp-groups > button[aria-pressed="false"] > i { background: none; box-shadow: inset 0 0 0 1.500px var(--c); }
@@ -6812,7 +6824,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -7043,7 +7055,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -7230,6 +7242,7 @@ h2, h3 { font: inherit; }
 .form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: auto calc(-1 * var(--edge)); padding: 0 var(--edge); } .form-keys > button { min-height: 48px; padding: 0 12px !important; } .form-keys > .act { align-items: center; font-size: 16px; line-height: 1.22; letter-spacing: inherit; } .form-keys > .act:focus-visible { outline-offset: -6px; }
 .form-second { box-shadow: inset 0 0 0 2px var(--ink); } .form-keys > .say:not(.form-second) { text-decoration: underline 1.5px; text-underline-offset: 5px; }.sp-title { font: 500 28px/28px var(--face); letter-spacing: -.045em; } .sp-note { font: 500 14px/18px var(--face); }
 .sp-names > * { padding: 0 4px 1px; background: var(--ink); color: var(--paper); box-shadow: 0 0 0 1px var(--paper); font: 500 13.500px/16px var(--face); } .sp-names > [data-chosen] { background: var(--hand); color: var(--on-hand); font-size: 20px; line-height: 23px; letter-spacing: -.03em; }
+.sp-names > [data-word] { padding: 0 4px; background: var(--paper); color: var(--ink); box-shadow: 0 0 0 1px var(--ink); font: 500 13px/16px var(--face); }
 .sp-mark { border: 3px solid var(--hand); outline: 3px solid var(--paper); }
 .sp-groups { box-shadow: 0 -1px 0 var(--ink); } .sp-groups > button { font: 500 14px/18px var(--face); color: var(--ink); } .sp-groups > button > i { flex: none; width: 10px; height: 10px; clip-path: var(--sign); background: var(--ink); } .sp-groups > button[aria-pressed="false"] > i { background: var(--thin); } .sp-groups > button[aria-pressed="false"] { text-decoration: line-through 1.500px; }
 .sp-groups > button:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; }</style><div data-part="sphere" data-el="sphere" aria-label="Garden" class="page sp"><p data-el="title" class="sp-title">Garden</p><p data-el="note" class="sp-note">Tap a plant</p><div data-el="stage" class="sp-stage"><canvas data-el="ball" aria-hidden="true"></canvas><div data-el="grip"></div><div data-el="names" aria-hidden="true" class="sp-names"></div><i data-el="mark" class="sp-mark"></i><ul data-el="list"></ul></div><div data-el="groups" class="sp-groups"></div></div></template></div></figure><figure><figcaption>minimal</figcaption><div class="host" data-look="minimal" data-kind="thread"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
@@ -7242,7 +7255,7 @@ h2, h3 { font: inherit; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -7444,7 +7457,7 @@ h2, h3 { font: inherit; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -7670,9 +7683,13 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 [data-role="1"] { --c: var(--r1); } [data-role="2"] { --c: var(--r2); } [data-role="3"] { --c: var(--r3); } [data-role="4"] { --c: var(--r4); } [data-role="5"] { --c: var(--r5); } [data-role="6"] { --c: var(--r6); }
 .sp-title { font: 400 27px/28px var(--face); } .sp-note { font: 400 16px/18px var(--face); }
 .sp-names > * { padding: 1px 8px 0; border-radius: 4px; background: var(--stone); box-shadow: inset 0 0 0 1px var(--edge), 1px 2px 3px var(--shade); color: var(--text); font: 400 15.500px/19px var(--face); } .sp-names > [data-chosen] { background: var(--ember); color: var(--on-ember); font-size: 18px; line-height: 23px; }
+.sp-names > [data-word] { padding: 1px 7px 0; border-radius: 3px; background: var(--soot); color: var(--heart); box-shadow: none; font: 400 14.500px/18px var(--face); }
 .sp-mark { border: 3px solid var(--hand); outline: 2px solid var(--stone-lit); border-radius: 50%; } :host([data-mode="dark"]) .sp-mark { outline-color: var(--stone-deep); }
 .sp-groups { margin-inline: -6px; } .sp-groups > button { font: 400 14.500px/18px var(--face); color: var(--text); gap: 4px; padding: 0; } .sp-groups > button > i { flex: none; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, white, transparent 46%), var(--c); box-shadow: 1px 1px 2px var(--shade), 0 0 0 1px var(--shade); } .sp-groups > button[aria-pressed="false"] > i { background: var(--stone-deep); box-shadow: inset 1px 1px 2px var(--shade); } .sp-groups > button[aria-pressed="false"] { color: var(--quiet); text-decoration: line-through 1px; }
-.sp-groups > button:focus-visible { outline: 3px solid var(--hand); outline-offset: -5px; }</style><div data-part="sphere" data-el="sphere" aria-label="Garden" class="block sp"><i class="skin vein"></i><p data-el="title" class="sp-title">Garden</p><p data-el="note" class="sp-note">Tap a plant</p><div data-el="stage" class="sp-stage"><canvas data-el="ball" aria-hidden="true"></canvas><div data-el="grip"></div><div data-el="names" aria-hidden="true" class="sp-names"></div><i data-el="mark" class="sp-mark"></i><ul data-el="list"></ul></div><div data-el="groups" class="sp-groups"></div></div></template></div></figure><figure><figcaption>fantasy</figcaption><div class="host" data-look="fantasy" data-kind="thread"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
+.sp-groups > button:focus-visible { outline: 3px solid var(--hand); outline-offset: -5px; }
+.sp > .skin { opacity: .22; } :host([data-mode="dark"]) .sp > .skin { opacity: .14; }
+.sp { --high: var(--stone-lit); } :host([data-mode="dark"]) .sp { --high: color-mix(in srgb, var(--stone-lit) 48%, #b9c4e6); }
+:host([data-mode="light"]) .sp-names > :not([data-chosen], [data-word]) { background: var(--text); color: var(--stone-lit); } :host([data-mode="light"]) .sp-names > [data-word] { background: var(--stone-lit); color: var(--text); }</style><div data-part="sphere" data-el="sphere" aria-label="Garden" class="block sp"><i class="skin vein"></i><p data-el="title" class="sp-title">Garden</p><p data-el="note" class="sp-note">Tap a plant</p><div data-el="stage" class="sp-stage"><canvas data-el="ball" aria-hidden="true"></canvas><div data-el="grip"></div><div data-el="names" aria-hidden="true" class="sp-names"></div><i data-el="mark" class="sp-mark"></i><ul data-el="list"></ul></div><div data-el="groups" class="sp-groups"></div></div></template></div></figure><figure><figcaption>fantasy</figcaption><div class="host" data-look="fantasy" data-kind="thread"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
@@ -7682,7 +7699,7 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -7924,7 +7941,7 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -8186,6 +8203,7 @@ path { vector-effect: non-scaling-stroke; }
 .form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block: auto; } .form-keys > .pane { min-height: 48px; } .form-keys > .start { grid-column: auto; font-size: 16px; font-weight: 500; }
 .form-quiet:not(:active, :hover, [aria-busy="true"]) { background: none; box-shadow: none; } .form-quiet { text-decoration: underline 1px; text-underline-offset: 5px; }.sp-title { font: 200 26px/28px var(--face); letter-spacing: -.01em; } .sp-note { font: 500 13px/18px var(--face); color: var(--faint); }
 .sp-names > * { padding: 0 5px; background: color-mix(in srgb, var(--air) 86%, transparent); color: var(--words); font: 500 12.500px/18px var(--face); } .sp-names > [data-chosen] { background: var(--solid); box-shadow: inset 0 -2px 0 var(--signal); font-size: 15px; line-height: 22px; }
+.sp-names > [data-word] { padding: 0 6px; background: var(--main); color: var(--on-main); font: 500 12px/17px var(--face); }
 .sp-mark { --arm: linear-gradient(var(--words), var(--words)); background: var(--arm) 0 0 / 12px 2px, var(--arm) 0 0 / 2px 12px, var(--arm) 100% 0 / 12px 2px, var(--arm) 100% 0 / 2px 12px, var(--arm) 0 100% / 12px 2px, var(--arm) 0 100% / 2px 12px, var(--arm) 100% 100% / 12px 2px, var(--arm) 100% 100% / 2px 12px; background-repeat: no-repeat; }
 .sp-groups { box-shadow: 0 -1px 0 var(--trace); } .sp-groups > button { font: 500 12px/18px var(--face); color: var(--words); gap: 4px; padding: 0 1px; } .sp-groups > button > i { flex: none; width: 10px; height: 10px; clip-path: var(--sign); background: var(--beam); } .sp-groups > button[aria-pressed="false"] { color: var(--faint); text-decoration: line-through 1px; } .sp-groups > button[aria-pressed="false"] > i { background: var(--trace); }
 .sp-groups > button:focus-visible { outline: 2px solid var(--words); outline-offset: -4px; }</style><div data-part="sphere" data-el="sphere" aria-label="Garden" class="air sp"><p data-el="title" class="sp-title">Garden</p><p data-el="note" class="sp-note">Tap a plant</p><div data-el="stage" class="sp-stage"><canvas data-el="ball" aria-hidden="true"></canvas><div data-el="grip"></div><div data-el="names" aria-hidden="true" class="sp-names"></div><i data-el="mark" class="sp-mark"></i><ul data-el="list"></ul></div><div data-el="groups" class="sp-groups"></div></div></template></div></figure><figure><figcaption>scifi</figcaption><div class="host" data-look="scifi" data-kind="thread"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
@@ -8198,7 +8216,7 @@ path { vector-effect: non-scaling-stroke; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -8477,7 +8495,7 @@ path { vector-effect: non-scaling-stroke; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -8667,8 +8685,9 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 .form-area { height: 88px; padding-block: 8px; resize: none; }
 .form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; margin-block: auto; } .form-keys > button { white-space: normal; overflow-wrap: anywhere; } .form-keys > .plate { font-family: var(--block); padding-inline: 12px; } .form-keys > .plate:disabled { font-family: var(--slim); }
 .form-quiet { min-height: 48px; padding: 0 12px; text-align: left; color: var(--ink); font: var(--t-1)/16px var(--block); text-decoration: underline 2px; text-underline-offset: 6px; } .form-quiet:active:not(:disabled) { color: var(--lamp); background: var(--ink); } .form-quiet:disabled { cursor: default; text-decoration: line-through 4px; } .form-quiet[aria-busy="true"] { cursor: progress; text-decoration: underline 4px dashed; } .form-quiet:focus-visible { outline: 4px solid var(--lamp); outline-offset: 0; box-shadow: 0 0 0 8px var(--ink); }
-@media (hover: hover) { .form-quiet:hover:not(:active, :disabled, [aria-busy="true"]) { text-decoration-thickness: 4px; } .form-keys .main:hover:not(:active, :disabled, [aria-busy="true"])::after { box-shadow: inset 0 -4px 0 var(--ink), inset 0 4px 0 var(--ink); } }.sp > .sp-title, .sp > .sp-note { justify-self: start; padding: 0 8px; background: var(--bg); color: var(--fg); } .sp-title { font: 400 var(--t-2)/28px var(--slim); } .sp-note { font: 400 var(--t-1)/18px var(--slim); }
+@media (hover: hover) { .form-quiet:hover:not(:active, :disabled, [aria-busy="true"]) { text-decoration-thickness: 4px; } .form-keys .main:hover:not(:active, :disabled, [aria-busy="true"])::after { box-shadow: inset 0 -4px 0 var(--ink), inset 0 4px 0 var(--ink); } }.sp > .sp-title, .sp > .sp-note { justify-self: stretch; padding: 0 8px; background: var(--bg); color: var(--fg); } .sp > .sp-title { box-shadow: 0 -4px 0 var(--bg); font: 400 var(--t-2)/28px var(--slim); } .sp > .sp-note { position: relative; translate: 0 5px; box-shadow: 0 3px 0 var(--bg); font: 400 var(--t-1)/18px var(--slim); }
 .sp-names > * { padding: 0 6px; border: 2px solid var(--ink); background: var(--bone); color: var(--ink); font: 400 var(--t-1)/16px var(--slim); } .sp-names > [data-chosen] { background: var(--ink); color: var(--lamp); border-color: var(--lamp); }
+.sp-names > [data-word] { padding: 0 5px; border: 0; background: var(--ink); color: var(--bone); font: 400 var(--t-1)/18px var(--slim); }
 .sp-mark { border: 4px solid var(--lamp); outline: 2px solid var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
 .sp-groups { margin-inline: -8px; background: var(--bg); } .sp-groups > button { font: 400 var(--t-1)/18px var(--slim); color: var(--fg); flex-direction: column; gap: 2px; padding: 0; } .sp-groups > button > i { flex: none; width: 10px; height: 10px; clip-path: var(--sign); background: var(--fg); } .sp-groups > button[aria-pressed="false"] { background: var(--fg); color: var(--bg); } .sp-groups > button[aria-pressed="false"] > i { background: var(--bg); }
 .sp-groups > button:focus-visible { outline: 4px solid var(--lamp); outline-offset: -4px; }</style><div data-part="sphere" data-el="sphere" aria-label="Garden" class="lot verdigris sp"><p data-el="title" class="sp-title">Garden</p><p data-el="note" class="sp-note">Tap a plant</p><div data-el="stage" class="sp-stage"><canvas data-el="ball" aria-hidden="true"></canvas><div data-el="grip"></div><div data-el="names" aria-hidden="true" class="sp-names"></div><i data-el="mark" class="sp-mark"></i><ul data-el="list"></ul></div><div data-el="groups" class="sp-groups"></div></div></template></div></figure><figure><figcaption>eightbit</figcaption><div class="host" data-look="eightbit" data-kind="thread"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
@@ -8681,7 +8700,7 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 [data-part="sphere"] [data-el="mark"] { position: absolute; left: -22px; top: -22px; box-sizing: border-box; width: 44px; height: 44px; margin: 0; pointer-events: none; visibility: hidden; translate: none !important; rotate: none !important; scale: none !important; } [data-part="sphere"][data-focus] [data-el="mark"][data-on] { visibility: visible; }
@@ -8919,15 +8938,16 @@ const write = (el, text) => {
   if (node && node.data !== text) node.data = text;
 };
 /** A finger that leaves the glass while it still moves is a throw for the browser, also where nothing scrolls. The next tap, on any button of the page, then only ends the throw: it gives no click, up to
- *  a second later and more. So a part that a finger draws on says that it uses the way of the finger itself. what: where a stroke begins, the elements with touch-action: none. */
-function noThrow(part, what) {
+ *  a second later and more. So a part that a finger draws on says that it uses the way of the finger itself. what: where a stroke begins, the elements with touch-action: none.
+ *  side: only the way of one finger to the side counts, for elements with touch-action: pan-y; up and down, and two fingers, stay with the browser. */
+function noThrow(part, what, side = false) {
   if (drawnOn.has(part)) return;
   drawnOn.add(part);
   const from = new Map(); // finger -> where it came down: one that only trembles still taps
   part.addEventListener('touchstart', e => { for (const t of e.changedTouches) from.set(t.identifier, t); }, { passive: true });
   for (const end of ['touchend', 'touchcancel']) part.addEventListener(end, e => { for (const t of e.changedTouches) from.delete(t.identifier); }, { passive: true });
   part.addEventListener('touchmove', e => {
-    const goes = [...e.changedTouches].some(t => { const at = from.get(t.identifier); return !at || Math.hypot(t.clientX - at.clientX, t.clientY - at.clientY) > 5; });
+    const goes = !(side && e.touches.length > 1) && [...e.changedTouches].some(t => { const at = from.get(t.identifier), x = t.clientX - at?.clientX, y = t.clientY - at?.clientY; return !at || Math.hypot(x, y) > 5 && (!side || Math.abs(x) > Math.abs(y)); });
     if (goes && e.cancelable && e.target.closest(what)) e.preventDefault();
   }, { passive: false });
 }
@@ -9071,6 +9091,7 @@ const $sphere = (() => {
 // How it plays comes from an app of the same person that is not public: the ball that runs on, the flight, the links that grow, the two rings. New here: the list, the arrows, the mark, the groups as buttons, a wheel that needs the focus.
 //   import { fill, wear, select } from './instruments/sphere.js'; import { mount } from './core.js'; mount(document);
 //   fill(part, { points: [{ id, name, group, size, named }], links: [[a, b, weight, word]], groups: [{ id, name, role }], words });
+//   data-arcs on the part: each link with a word is an arc over the ball, quiet until its point is chosen or pointed at. scale: 'log' and a state: 'ring' of a point: fill() below.
 //   part.addEventListener('partchange', e => { const { phase, id, point } = e.detail; … });   select(part, id), focus(part, id), groups(part, ids): the app itself
 const { all, define, give, idOf, isControlled, isOff, named, noThrow, partOf, send, set, write } = $core;
 const { drawings, still } = $frames;
@@ -9079,9 +9100,10 @@ const PART = 'sphere', TAU = Math.PI * 2, GOLD = 2.39996;
 const SLOP = 7, REACH = 22, HELD = 80; // px that a tap may move; px round a point that take a tap; ms after which a finger that rests throws nothing
 const NAMES = 8, NEAR = 9, LINKS = 90, STEPS = 14; // names at rest, and beside a chosen point; its links that are drawn; the pieces of one link
 const FLIGHT = 2200, HOP = 700, GROW = 1300, AFTER = 22, RING = 3600, SHOW = 3400; // ms: to a chosen point, to one of the arrows, a link, from link to link, a ring, the first show
+const ARC = 1100, PIECES = 16, LIFT = 0.14, ARCS = [400, 200, 120, 60], BESIDE = 6, FIRST = 3, SLOWLY = 80; // ms that an arc grows, its pieces, how high its middle is; how many quiet ones are drawn; names beside a point with arcs; the arcs that have their names and words before all others; ms from picture to picture of a ball in a corner
 const LOW = 0.6, HIGH = 3.4, FRONT = [0, 0.06, 1], BINS = 64;
-/** The English words, in one place. {name}, {group}, {links}, {word} and {n} are filled in; `links` has one form for each plural of the language. */
-const WORDS = { lang: 'en', point: '{name}, {group}, {links}', link: '{name}, {group}, {word}', note: '{group}, {links}', links: { one: '1 link', other: '{n} links' }, linked: 'Linked to {name}', groups: 'Groups' };
+/** The English words, in one place. {name}, {group}, {links}, {word} and {n} are filled in; `links` has one form for each plural of the language. `states`: what a ring, dashed or hole says, when points have a state. */
+const WORDS = { lang: 'en', point: '{name}, {group}, {links}', link: '{name}, {group}, {word}', note: '{group}, {links}', states: {}, links: { one: '1 link', other: '{n} links' }, linked: 'Linked to {name}', groups: 'Groups' };
 
 const worlds = new WeakMap(), hands = new Map(); // part -> its world; pointerId -> { part, x, y, … }
 let tapped = false, ids = 0;
@@ -9131,29 +9153,55 @@ function lay(w) {
   }
 }
 
+/** A link as an arc over the ball: 16 pieces of the great circle from one place to the other, highest in the middle. */
+function arcOf(w, i, j) {
+  const [ax, ay, az] = w.at.subarray(3 * i, 3 * i + 3), [bx, by, bz] = w.at.subarray(3 * j, 3 * j + 3), a = Math.acos(clamp(ax * bx + ay * by + az * bz, -1, 1)), s = Math.sin(a), line = new Float32Array(3 * PIECES + 3);
+  for (let k = 0; k <= PIECES; k++) { const t = k / PIECES, p = s < 1e-4 ? 1 - t : Math.sin((1 - t) * a) / s, q = s < 1e-4 ? t : Math.sin(t * a) / s, l = 1 + LIFT * Math.sin(Math.PI * t) * Math.min(1, a); line.set([(ax * p + bx * q) * l, (ay * p + by * q) * l, (az * p + bz * q) * l], 3 * k); }
+  return line;
+}
+
 // ---- data ----
-/** The points, their links and their groups. The same call again with other data: what is chosen stays, when it is still there. */
-function fill(part, { points, links = [], groups: list = [], words = {} }) {
+const STATES = ['full', 'ring', 'dashed', 'hole'];
+/** The points, their links and their groups. The same call again with other data: what is chosen stays, when it is still there.
+    scale: 'log': the size of a named point is an amount, and ten times as much is always the same step. A named point can have a state: full, ring, dashed or hole. */
+function fill(part, { points, links = [], groups: list = [], words = {}, scale = '' }) {
   const was = worlds.get(part), n = points.length, index = new Map(points.map((p, i) => [p.id, i])), groups = list.map(g => ({ ...g }));
   for (const { group } of points) if (!groups.some(g => g.id === group)) groups.push({ id: group, name: String(group) });
   const F = k => new Float32Array(n * k), w = {
-    part, points, n, index, groups, words: { ...WORDS, ...words }, at: F(3), size: F(1), late: F(1), degree: F(1), wide: F(1), high: 16, near: new Uint8Array(n), group: Uint8Array.from(points, p => groups.findIndex(g => g.id === p.group)),
+    part, points, n, index, groups, words: { ...WORDS, ...words }, at: F(3), size: F(1), state: new Uint8Array(n), late: F(1), degree: F(1), wide: F(1), high: 16, near: new Uint8Array(n), group: Uint8Array.from(points, p => groups.findIndex(g => g.id === p.group)),
     ties: points.map(() => []), off: new Set(groups.flatMap((g, i) => was?.groups[[...was.off].find(o => was.groups[o].id === g.id)] ? [i] : [])),
-    q: was?.q ?? norm([0.12, -0.3, 0, 1]), v: [0, 0], zoom: was?.zoom ?? 1, goal: was?.goal ?? 1, back: 1, flight: null, chosen: -1, active: -1, since: 0, dim: 0, opened: was?.opened ?? null, last: 0, W: 0, H: 0, rest: was?.rest ?? false, inView: seen.get(part) ?? false, slow: 0, cost: 0, frames: 0, tied: [], tags: new Map(), sides: new Map(), shown: [],
+    q: was?.q ?? norm([0.12, -0.3, 0, 1]), v: [0, 0], zoom: was?.zoom ?? 1, goal: was?.goal ?? 1, back: 1, flight: null, chosen: -1, active: -1, since: 0, dim: 0, opened: was?.opened ?? null, last: 0, W: 0, H: 0, rest: was?.rest ?? false, inView: seen.get(part) ?? false, most: was?.most ?? true, slow: 0, cost: 0, frames: 0, tied: [], tags: new Map(), sides: new Map(), shown: [], arcs: [], over: -1, tip: null, plates: new Map(), wides: new Map(), spot: spots.get(part) ?? null,
   };
-  for (const [a, b, weight = 1, word = ''] of links) { const i = index.get(a), j = index.get(b); if (i === undefined || j === undefined || i === j) continue; w.ties[i].push({ to: j, weight, word }); w.ties[j].push({ to: i, weight, word }); }
+  // two points have one link, as strong as the strongest that they were given, with the words of all: one place in the list, one arc, one plate
+  const pairs = new Map();
+  for (const [a, b, weight = 1, word = ''] of links) {
+    const i = index.get(a), j = index.get(b), key = Math.min(i, j) * n + Math.max(i, j), had = pairs.get(key);
+    if (i === undefined || j === undefined || i === j) continue;
+    if (!had) pairs.set(key, { i, j, weight, words: word ? [word] : [] });
+    else { if (word && !had.words.includes(word)) had.words[weight > had.weight ? 'unshift' : 'push'](word); had.weight = Math.max(had.weight, weight); }
+  }
+  const linked = [...pairs.values()].map(p => ({ ...p, word: p.words.join(', ') }));
+  for (const { i, j, weight, word } of linked) { w.ties[i].push({ to: j, weight, word }); w.ties[j].push({ to: i, weight, word }); }
   for (const [i, t] of w.ties.entries()) { t.sort((a, b) => b.weight - a.weight || a.to - b.to); w.degree[i] = t.length; }
-  points.forEach((p, i) => { w.size[i] = p.named ? Math.min(6, 1.15 + Math.sqrt(p.size ?? w.degree[i]) * 0.4) : 0.95; });
+  const amounts = points.flatMap(p => p.named && p.size > 0 ? [Math.log(p.size)] : []), least = amounts.reduce((a, b) => Math.min(a, b), Infinity), most = amounts.reduce((a, b) => Math.max(a, b), -Infinity);
+  const large = (p, i) => scale === 'log' ? 1.5 + 4.5 * (p.size > 0 ? most > least ? (Math.log(p.size) - least) / (most - least) : 0.5 : 0) : Math.min(6, 1.15 + Math.sqrt(p.size ?? w.degree[i]) * 0.4);
+  // a form needs room: a point with a state is never the smallest
+  points.forEach((p, i) => { const state = p.named ? Math.max(0, STATES.indexOf(p.state)) : 0; w.state[i] = state; w.size[i] = p.named ? Math.max(large(p, i), state && 4) : 0.95; });
   w.named = points.flatMap((p, i) => p.named ? [i] : []).sort((a, b) => w.size[b] - w.size[a] || w.degree[b] - w.degree[a] || a - b);
   w.ball = ball(w);
   worlds.set(part, w);
   lay(w);
+  w.arched = part.hasAttribute('data-arcs');
+  if (w.arched) w.arcs = linked.filter(l => l.word).sort((a, b) => b.weight - a.weight).slice(0, ARCS[0]).map(({ i, j, weight }) => ({ i, j, weight, line: arcOf(w, i, j), lit: false }));
+  part.removeAttribute('data-over');
   dressed(w, was);
   eyes.observe(part);
   if (!lookOf(part)) dress(part, {});
-  const kept = was && was.chosen >= 0 ? index.get(was.points[was.chosen].id) : undefined;
+  const again = i => i >= 0 ? index.get(was.points[i].id) : undefined, kept = again(was?.chosen), at = again(was?.active);
   if (was?.chosen >= 0) { w.title = was.title; w.note = was.note; w.back = was.back; w.chosen = 0; if (kept === undefined) unchoose(w); }
-  if (kept !== undefined) choose(w, kept, false); else listed(w);
+  // a flight goes on to where it went, and the arcs that have grown out stay
+  if (kept !== undefined) { choose(w, kept, !!was.flight && at === kept); w.since = was.since; } else listed(w);
+  if (at !== undefined && at !== kept && w.list?.includes(at)) { w.active = at; here(w); if (was.flight) flyTo(w, at, HOP); }
   paint(part);
 }
 /** The buttons of the groups, one for each. */
@@ -9162,13 +9210,13 @@ function dressed(w, was) {
   if (was) named(part, 'names').replaceChildren();
   if (box) {
     give(box, 'role', 'group'); set(box, 'aria-label', w.words.groups);
-    box.replaceChildren(...w.groups.map((g, i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.group = g.id; b.dataset.role = g.role ?? i + 1; b.setAttribute('aria-pressed', !w.off.has(i)); b.append(document.createElement('i'), Object.assign(document.createElement('span'), { textContent: g.name })); return b; }));
+    box.replaceChildren(...w.groups.map((g, i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.group = g.id; b.dataset.role = w.ball.role(i); b.setAttribute('aria-pressed', !w.off.has(i)); b.append(document.createElement('i'), Object.assign(document.createElement('span'), { textContent: g.name })); return b; }));
   }
 }
 
 // ---- the list: the named points, or the chosen one and its links. It is what the ball shows, for the keys and a screen reader ----
 const linksOf = (w, i) => said(w.words.links[(w.plural ??= new Intl.PluralRules(w.words.lang)).select(w.degree[i])] ?? w.words.links.other, { n: w.degree[i] });
-const wordsOf = (w, i) => ({ name: w.points[i].name, group: w.groups[w.group[i]].name, links: linksOf(w, i) });
+const wordsOf = (w, i) => ({ name: w.points[i].name, group: w.groups[w.group[i]].name, links: linksOf(w, i) }), withState = (w, i, text) => { const state = w.words.states?.[STATES[w.state[i]]]; return state ? `${text}, ${state}` : text; };
 const isIn = (w, i) => !w.off.has(w.group[i]);
 /** The links of the chosen point that are drawn, the strongest first, and what they leave bright. */
 function tied(w) { w.near.fill(0); w.tied = w.chosen < 0 ? [] : w.ties[w.chosen].filter(t => isIn(w, t.to)).slice(0, LINKS); if (w.chosen >= 0) w.near[w.chosen] = 1; for (const t of w.tied) w.near[t.to] = 1; const to = w.tied.map(t => t.to); w.firsts = [...to.filter(i => w.ball.named[i]), ...to.filter(i => !w.ball.named[i])]; }
@@ -9180,7 +9228,7 @@ function listed(w) {
   set(list, 'aria-label', w.chosen < 0 ? w.part.getAttribute('aria-label') ?? '' : said(words.linked, wordsOf(w, w.chosen)));
   w.list = w.chosen < 0 ? w.named.filter(i => isIn(w, i)) : [w.chosen, ...w.tied.map(t => t.to)];
   const word = new Map(w.chosen < 0 ? [] : w.tied.map(t => [t.to, t.word]));
-  list.replaceChildren(...w.list.map(i => { const by = { ...wordsOf(w, i), word: word.get(i) }; return option(i, said(by.word ? words.link : words.point, by)); }));
+  list.replaceChildren(...w.list.map(i => { const by = { ...wordsOf(w, i), word: word.get(i) }; return option(i, withState(w, i, said(by.word ? words.link : words.point, by))); }));
   if (!w.list.includes(w.active)) w.active = w.chosen;
   here(w);
 }
@@ -9196,7 +9244,7 @@ function choose(w, i, fly = true) {
   if (w.chosen < 0) { w.back = w.goal; w.title = named(w.part, 'title')?.textContent; w.note = named(w.part, 'note')?.textContent; }
   w.chosen = w.active = i; w.since = null; tied(w);
   set(w.part, 'data-chosen', w.points[i].id);
-  write(named(w.part, 'title'), w.points[i].name); write(named(w.part, 'note'), said(w.words.note, wordsOf(w, i)));
+  write(named(w.part, 'title'), w.points[i].name); write(named(w.part, 'note'), withState(w, i, said(w.words.note, wordsOf(w, i))));
   if (fly) { flyTo(w, i, FLIGHT); w.goal = w.W < 600 ? clamp(w.goal, 1, 1.15) : Math.max(w.goal, 1.25); }
   listed(w); paint(w.part);
 }
@@ -9205,10 +9253,17 @@ function unchoose(w) {
   w.chosen = -1; tied(w); w.goal = w.back; w.part.removeAttribute('data-chosen');
   listed(w); paint(w.part);
 }
-const ask = (w, i, by) => { if (i === w.chosen) return back(w, by); if (send(w.part, { phase: 'choose', id: w.points[i].id, point: w.points[i], by })) choose(w, i); };
-const back = (w, by) => { if (w.chosen >= 0 && send(w.part, { phase: 'back', id: null, point: w.points[w.chosen], by })) unchoose(w); };
+// the app may call fill() while it hears: then what was asked for is done on the new data
+const ask = (w, i, by) => {
+  if (i === w.chosen) return back(w, by);
+  const point = w.points[i];
+  if (!send(w.part, { phase: 'choose', id: point.id, point, by })) return;
+  const now = worlds.get(w.part), at = now.index.get(point.id);
+  if (at !== undefined) choose(now, at);
+};
+const back = (w, by) => { if (w.chosen < 0 || !send(w.part, { phase: 'back', id: null, point: w.points[w.chosen], by })) return; const now = worlds.get(w.part); if (now.chosen >= 0) unchoose(now); };
 /** The arrows go to a point: it comes to the front, and nothing is chosen. */
-function go(w, i, long = HOP) { w.active = i; here(w); if (i >= 0) flyTo(w, i, long); paint(w.part); }
+function go(w, i, long = HOP) { hover(w.part, -1); w.active = i; here(w); if (i >= 0) flyTo(w, i, long); paint(w.part); }
 const worldOf = part => { const w = worlds.get(part); if (!w) throw new Error('sphere: fill() comes first'); return w; };
 const of = (w, id) => { const i = w.index.get(id); if (i === undefined) throw new Error(`sphere: no point ${id}`); return i; };
 /** Chosen by the app itself, with no event. select(part, null): all go back. */
@@ -9230,9 +9285,9 @@ const chosen = part => { const w = worldOf(part); return w.chosen < 0 ? null : w
 // ---- what a look gets: the ball of this moment. x, y, r, alpha, z, group of each point; order: from the back to the front, `first` is the first one in front ----
 function ball(w) {
   const { n } = w, F = () => new Float32Array(n), v = new Float32Array(3), o = {
-    g: null, W: 0, H: 0, k: 1, R: 0, zoom: 1, dim: 0, born: 1, slow: 0, still: false, held: false, m: new Float32Array(9), n, x: F(), y: F(), z: F(), r: F(), alpha: F(), group: w.group, groups: w.groups, near: w.near, order: new Uint32Array(n), count: 0, first: 0, chosen: -1, active: -1, links: [], rings: [], sheets: {}, named: Uint8Array.from(w.points, p => +!!p.named), v,
+    g: null, W: 0, H: 0, k: 1, R: 0, zoom: 1, dim: 0, born: 1, slow: 0, still: false, held: false, m: new Float32Array(9), n, x: F(), y: F(), z: F(), r: F(), alpha: F(), group: w.group, groups: w.groups, near: w.near, state: w.state, cx: 0, cy: 0, small: 0, hush: 1, order: new Uint32Array(n), count: 0, first: 0, chosen: -1, active: -1, links: [], rings: [], sheets: {}, named: Uint8Array.from(w.points, p => +!!p.named), v,
     /** The colours of the look: a custom property as it is on the canvas; the number of the colour of a group, and that colour (--r1 and on); a colour as three numbers. */
-    ink: name => o.inks[name] ??= o.style.getPropertyValue(name).trim(), role: g => w.groups[g].role ?? g + 1, hue: g => o.ink(`--r${o.role(g)}`), rgb: name => parts(o.ink(name)), word: colour => { const [a, b, c] = parts(colour); return c << 16 | b << 8 | a; }, map: (...a) => map(w, ...a), make: (id, work) => make(w, id, work),
+    ink: name => o.inks[name] ??= o.style.getPropertyValue(name).trim(), role: g => w.groups[g].role ?? g % 6 + 1, hue: g => o.ink(`--r${o.role(g)}`), rgb: name => parts(o.ink(name)), word: colour => { const [a, b, c] = parts(colour); return c << 16 | b << 8 | a; }, map: (...a) => map(w, ...a), make: (id, work) => make(w, id, work),
     /** Where a point lies on the ball: x, y, z of the ball itself, that never change. */
     placeOf: i => w.at.subarray(3 * i, 3 * i + 3),
     /** Is a point one that the choice leaves bright: the chosen one, one of its links, or any when nothing is chosen. */
@@ -9278,6 +9333,18 @@ function ball(w) {
         }
       });
     },
+    /** The state of a point as its form, a path that is filled: the whole form, a ring, a dashed ring, or the form with a hole. kind: 0 a disc, 1 to 5 the forms of sign(). */
+    form(g, i, x, y, r, kind = 0, state = w.state[i]) {
+      const line = EDGES[kind], put = (k, q, first) => { const [a, b] = line[(k + 24) % 24]; g[first ? 'moveTo' : 'lineTo'](x + a * r * q, y + b * r * q); }, inner = state === 3 ? Math.max(0.38, Math.min(0.5, 1.6 / r)) : Math.max(0.3, 1 - Math.max(1.6, r * 0.32) / r);
+      if (!state && !kind) { g.moveTo(x + r, y); g.arc(x, y, r, 0, TAU); return; }
+      if (state === 2) { for (let d = 0; d < 24; d += 6) { for (let k = -2; k <= 2; k++) put(d + k, 1, k === -2); for (let k = 2; k >= -2; k--) put(d + k, inner); g.closePath(); } return; }
+      for (let k = 0; k < 24; k++) put(k, 1, !k); g.closePath();
+      if (state) { for (let k = 24; k > 0; k--) put(k, inner, k === 24); g.closePath(); }
+    },
+    /** The number of the form of a point's group, for form(). */
+    kindOf: i => (o.role(w.group[i]) - 1) % 6,
+    /** The quiet arcs as one path: each link with a word whose ends are neither chosen nor pointed at. front: the parts of them before the ball, or behind it. Draw what is behind weaker, and both times b.hush. A ball in a corner has none. */
+    quiet(g, front) { let left = ARCS[o.slow]; if (o.small > 0.5) return; for (const a of w.arcs) { if (a.lit || !isIn(w, a.i) || !isIn(w, a.j)) continue; o.line(g, a.line, front); if (!--left) break; } },
     /** The sign of a group, as a path: a disc, a square, a triangle, a diamond, a cross, a hexagon. For a look with few colours; sphere.css has the same six as --sign. */
     sign(g, group, x, y, r) {
       const kind = (o.role(group) - 1) % 6;
@@ -9298,6 +9365,7 @@ function ball(w) {
     },
     /** A link as a path: a bow over the ball from the chosen point, as far as it has grown. It comes down to the ball at the edge, so that a link to the far side ends there and not in the air. front: the part that the ball does not hide. */
     bow(g, link, front) {
+      if (link.line) return o.line(g, link.grown < 1 ? piece(link.line, link.grown) : link.line, front);
       const { R } = o, [ax, ay, az] = link.from, [bx, by, bz] = link.to, d = clamp(ax * bx + ay * by + az * bz, -1, 1), a = Math.acos(d), s = Math.sin(a) || 1, high = 0.05 + 0.17 * a / Math.PI, steps = Math.max(3, Math.ceil(STEPS * Math.min(1, a / 1.6 + 0.2)));
       let on = false;
       for (let j = 0; j <= steps; j++) {
@@ -9340,7 +9408,11 @@ function stamp(size, fx, fy) {
   if (!own) { const l = size / 4, X = fx / 4 + 0.125, Y = fy / 4 + 0.125, n = Math.ceil(l + 1), list = []; for (let y = -n; y <= n; y++) for (let x = -n; x <= n; x++) { const near = Math.min(1, l + 0.5 - Math.hypot(x + 0.5 - X, y + 0.5 - Y)); if (near > 0.02) list.push(x, y, Math.round(near * 255)); } stamps.set(key, own = Int16Array.from(list)); }
   return own;
 }
+/** The first piece of a line: as far as it has grown. */
+function piece(line, grown) { const far = grown * (line.length / 3 - 1), whole = Math.floor(far), t = far - whole, some = Float32Array.from(line.subarray(0, 3 * whole + 6)); for (let k = 0; k < 3; k++) some[3 * whole + 3 + k] = line[3 * whole + k] + (line[3 * whole + 3 + k] - line[3 * whole + k]) * t; return some; }
 const SIGNS = [[], [[-0.88, -0.88], [0.88, -0.88], [0.88, 0.88], [-0.88, 0.88]], [[0, -1.1], [1.1, 0.8], [-1.1, 0.8]], [[0, -1.25], [1.25, 0], [0, 1.25], [-1.25, 0]], [[-0.4, -1.2], [0.4, -1.2], [0.4, -0.4], [1.2, -0.4], [1.2, 0.4], [0.4, 0.4], [0.4, 1.2], [-0.4, 1.2], [-0.4, 0.4], [-1.2, 0.4], [-1.2, -0.4], [-0.4, -0.4]], [[0.55, -0.95], [1.1, 0], [0.55, 0.95], [-0.55, 0.95], [-1.1, 0], [-0.55, -0.95]]];
+// the forms as 24 places on their edge, from corner to corner: so each can be a ring, and a dashed one
+const EDGES = SIGNS.map(form => form.length ? form.flatMap(([a, b], j) => { const [c, d] = form[(j + 1) % form.length], n = 24 / form.length; return Array.from({ length: n }, (_, k) => [a + (c - a) * k / n, b + (d - b) * k / n]); }) : Array.from({ length: 24 }, (_, k) => [Math.cos(k / 24 * TAU), Math.sin(k / 24 * TAU)]));
 const read = new Map();
 /** A colour as red, green and blue, 0 to 255. */
 function parts(text) {
@@ -9381,7 +9453,7 @@ function step(w, now, dt, calm) {
     w.v = w.v.map(v => v * 0.955 ** (dt * 60));
   } else if (!held) w.v = [0, 0];
   // it turns by itself: not under a hand, not while the arrows are on it, not after a tap that said so
-  w.turns = !calm && !w.rest && !held && !w.part.hasAttribute('data-focus') && w.part.dataset.turn !== 'off';
+  w.turns = !calm && !w.rest && !held && w.over < 0 && !w.part.hasAttribute('data-focus') && w.part.dataset.turn !== 'off';
   if (w.turns && !w.flight) w.q = norm(times(axis(0, 1, 0, (w.chosen < 0 ? 0.05 : 0.012) * dt), w.q));
   w.zoom = calm || Math.abs(w.goal - w.zoom) < 0.002 ? w.goal : w.zoom + (w.goal - w.zoom) * (1 - Math.exp(-dt * 3.2));
   const dim = +(w.chosen >= 0);
@@ -9389,7 +9461,7 @@ function step(w, now, dt, calm) {
   return { held, moves: !!w.flight || Math.hypot(...w.v) > 2e-5 || w.turns || w.zoom !== w.goal || w.dim !== dim };
 }
 function project(w, now, calm) {
-  const { ball: b, n, at, size, late, group, off } = w, { m, x, y, z, r, alpha, near, named } = b, { R } = b, scale = Math.sqrt(w.zoom), shown = calm ? 1 : (now - w.opened) / SHOW, opening = shown < 1, dim = 1 - 0.86 * w.dim;
+  const { ball: b, n, at, size, late, group, off } = w, { m, x, y, z, r, alpha, near, named } = b, { R } = b, scale = Math.sqrt(w.spot ? w.zoom + (R / b.R1 - w.zoom) * Math.min(1, w.spot.q * 2) : w.zoom), shown = calm ? 1 : (now - w.opened) / SHOW, opening = shown < 1, dim = 1 - 0.86 * w.dim;
   for (let i = 0, j = 0; i < n; i++, j += 3) {
     const a = at[j], c = at[j + 1], d = at[j + 2], Z = m[6] * a + m[7] * c + m[8] * d, born = opening ? out(clamp((shown - late[i] * 0.55) / 0.45, 0, 1)) : 1;
     x[i] = (m[0] * a + m[1] * c + m[2] * d) * R * born; y[i] = -(m[3] * a + m[4] * c + m[5] * d) * R * born; z[i] = Z;
@@ -9409,15 +9481,24 @@ function project(w, now, calm) {
   for (let d = 0; d < BINS; d++) { const c = fill[d]; if (d === BINS / 2) first = sum; fill[d] = sum; sum += c; }
   for (let i = 0; i < n; i++) if (!skip(i)) b.order[fill[drawer(z[i])]++] = i;
   b.count = count; b.first = first; b.born = clamp(shown, 0, 1);
+  b.hush = clamp((shown - 0.6) / 0.4, 0, 1) * (1 - 0.6 * w.dim) * Math.max(0, 1 - 2 * b.small); // the quiet arcs come when the points are there, and step back for a choice
   return opening;
 }
+/** The point that a mouse or the arrows are at: its arcs are strong too. */
+const pointed = w => !w.arched ? -1 : w.over >= 0 && w.over !== w.chosen && isIn(w, w.over) ? w.over : w.part.hasAttribute('data-focus') && w.active !== w.chosen ? w.active : -1;
 function tie(w, now, calm) {
-  const { ball: b } = w, c = w.chosen;
+  const { ball: b } = w, c = w.chosen, p = pointed(w);
   b.links.length = 0; b.rings.length = 0;
+  if (w.tip?.i !== p) w.tip = p < 0 ? null : { i: p, at: now };
+  for (const a of w.arcs) a.lit = c >= 0 && (a.i === c || a.j === c) || p >= 0 && (a.i === p || a.j === p);
+  const place = i => [...b.turn(w.at[3 * i], w.at[3 * i + 1], w.at[3 * i + 2])];
+  /** The links of one point, each as far as it has grown. An arc grows from the point, all at the same time; a link with no word is a bow, one after the other. */
+  const grow = (i, ties, age) => { const from = place(i); ties.forEach((t, j) => { const arc = w.arched && !!t.word, grown = out(clamp(arc ? age / ARC : (age - j * AFTER) / GROW, 0, 1)); if (grown > 0) b.links.push({ i: t.to, of: i, weight: t.weight, word: t.word, group: w.group[t.to], grown, from, to: place(t.to), line: arc ? t.line ??= arcOf(w, i, t.to) : null }); }); };
+  if (p >= 0) grow(p, w.ties[p].filter(t => t.word && t.to !== c && isIn(w, t.to)).slice(0, LINKS), calm ? Infinity : now - w.tip.at);
   if (c < 0) return;
   w.since ??= now;
-  const age = calm ? Infinity : now - w.since, place = i => [...b.turn(w.at[3 * i], w.at[3 * i + 1], w.at[3 * i + 2])], from = place(c);
-  w.tied.slice(0, [LINKS, 60, 40, 28][w.slow]).forEach((t, j) => { const grown = out(clamp((age - j * AFTER) / GROW, 0, 1)); if (grown > 0) b.links.push({ i: t.to, weight: t.weight, group: w.group[t.to], grown, from, to: place(t.to) }); });
+  const age = calm ? Infinity : now - w.since;
+  grow(c, w.tied.slice(0, [LINKS, 60, 40, 28][w.slow]), age);
   for (const p of calm ? [0.35] : age < RING / 2 ? [age / RING] : [age / RING % 1, (age / RING + 0.5) % 1]) b.rings.push({ r: b.r[c] + 3 + p * 26, alpha: (1 - p) * 0.7 });
 }
 /** How wide a name is, asked for all new ones at once. */
@@ -9432,32 +9513,88 @@ function measure(w, list) {
   for (const t of tags) t.remove();
 }
 function name(w) {
-  const { ball: b, part } = w, box = named(part, 'names'), { W, H } = b, must = new Set([w.chosen, part.hasAttribute('data-focus') ? w.active : -1]);
+  const { ball: b, part, spot } = w, box = named(part, 'names'), { W, H } = w, midX = W / 2 + b.cx, midY = H / 2 + b.cy, tip = w.tip?.i ?? -1, must = new Set([w.chosen, part.hasAttribute('data-focus') ? w.active : -1, tip]);
   if (!box) return;
+  // on its way to the corner the ball has no names
+  if (spot && spot.q >= SEEN) { if (box.firstChild) { box.replaceChildren(); w.tags.clear(); w.plates.clear(); } return; }
   for (const i of must) if (i < 0 || b.z[i] < -0.05) must.delete(i);
-  const list = [...must], most = w.chosen < 0 ? NAMES : NEAR + 1;
-  if (b.born === 1) for (const i of w.chosen < 0 ? w.named : w.firsts) { if (list.length >= most + 14) break; if (isIn(w, i) && b.z[i] > (w.chosen < 0 ? 0.3 : 0.05) && !must.has(i)) list.push(i); }
+  const list = [...must], most = w.chosen < 0 ? NAMES : (w.arched ? BESIDE : NEAR) + 1;
+  if (b.born === 1) for (const i of tip >= 0 ? new Set([...w.ties[tip].filter(t => t.word).map(t => t.to), ...w.chosen < 0 ? w.named : w.firsts]) : w.chosen < 0 ? w.named : w.firsts) { if (list.length >= most + 14) break; if (isIn(w, i) && b.z[i] > (w.chosen < 0 ? 0.3 : 0.05) && !must.has(i)) list.push(i); }
   measure(w, list);
-  const placed = [], high = w.high;
-  for (const i of list) {
-    if (placed.length >= most && !must.has(i)) break;
-    const X = W / 2 + b.x[i], Y = H / 2 + b.y[i], r = b.r[i] + (i === w.chosen ? 15 : 6), own = i === w.chosen && w.large, wide = own ? own.wide : w.wide[i], tall = own ? own.high : high, sides = [X + r, X - r - wide];
+  // the name of what is chosen stands on the side to which fewer of its arcs go: the arcs have words too
+  const from = w.chosen >= 0 ? w.chosen : tip, sum = b.links.reduce((n, l) => l.of === from && l.line ? n + Math.sign(b.x[l.i] - b.x[from]) : n, 0), lean = Math.abs(sum) > 0 ? sum : 0;
+  // what the app keeps free: no name goes there
+  const placed = [], high = w.high, meets = (x, y, wide, tall) => placed.some(p => x < p.x + p.wide + 6 && x + wide + 6 > p.x && y < p.y + Math.max(15, p.tall) && p.y < y + Math.max(15, tall));
+  if (spot?.keep) placed.push({ i: -1, ...spot.keep });
+  const words = new Set(), strong = b.links.filter(l => l.line), has = i => placed.some(p => p.i === i);
+  let count = 0;
+  /** A name beside its point: on the one side, or on the other, or not at all. */
+  const beside = i => {
+    const X = midX + b.x[i], Y = midY + b.y[i], r = b.r[i] + (i === w.chosen ? 15 : 6), own = i === w.chosen && w.large, wide = own ? own.wide : w.wide[i], tall = own ? own.high : high, sides = [X + r, X - r - wide];
+    if (w.arched && i === from) { if (lean) w.sides.set(i, +(lean > 0)); }
     if (w.sides.get(i) === 1) sides.reverse();
     let to = sides.find(x => x >= 4 && x + wide <= W - 4), y = Y - tall / 2;
     if (must.has(i)) { to ??= clamp(sides[0], 4, W - 4 - wide); y = clamp(y, 2, H - tall - 2); } else if (y < 2 || y > H - tall - 2) to = undefined;
-    if (to === undefined || placed.some(p => to < p.x + p.wide + 6 && to + wide + 6 > p.x && y < p.y + Math.max(15, p.tall) && p.y < y + Math.max(15, tall))) continue;
+    if (to === undefined || meets(to, y, wide, tall)) return;
     w.sides.set(i, +(to < X));
     placed.push({ i, x: to, y, wide, tall });
-  }
+    count++;
+  };
+  /** An arc that goes over the edge has the name of its far end there, or it would go to nowhere. */
+  const beyond = l => {
+    if (l.grown < 1 || has(l.i)) return;
+    let k = 0; while (k < PIECES && b.turn(l.line[3 * k + 3], l.line[3 * k + 4], l.line[3 * k + 5])[2] > 0) k++;
+    const [x, y] = b.turn(l.line[3 * k], l.line[3 * k + 1], l.line[3 * k + 2]), wide = w.wide[l.i], X = midX + x * b.R, Y = midY - y * b.R, to = [X - wide / 2, X + 8, X - 8 - wide].map(v => clamp(v, 4, W - 4 - wide)), at = [Y - high / 2 - y * (high / 2 + 7), Y - high / 2].map(v => clamp(v, 2, H - high - 2)), free = to.flatMap(u => at.map(v => [u, v])).find(([u, v]) => !meets(u, v, wide, high));
+    if (free) { placed.push({ i: l.i, x: free[0], y: free[1], wide, tall: high }); count++; }
+  };
+  measure(w, strong.map(l => l.i));
+  // what must be there; then where the strongest arcs go, and their words; then the other names, the other far ends, the other words
+  for (const i of must) beside(i);
+  for (const l of strong.slice(0, FIRST)) if (b.z[l.i] > 0.05) { if (!has(l.i)) beside(l.i); } else beyond(l);
+  if (w.arched) say(w, box, placed, meets, midX, midY, words, FIRST);
+  for (const i of list) { if (count >= most) break; if (!has(i)) beside(i); }
+  for (const l of strong) if (b.z[l.i] <= 0.05 && count < most + 3) beyond(l);
   for (const [i, tag] of w.tags) if (!placed.some(p => p.i === i)) { tag.remove(); w.tags.delete(i); }
   for (const { i, x, y } of placed) {
+    if (i < 0) continue;
     let tag = w.tags.get(i);
     if (!tag) { tag = document.createElement('span'); tag.textContent = w.points[i].name; tag.dataset.id = i; tag.dataset.role = b.role(w.group[i]); w.tags.set(i, tag); box.append(tag); }
     tag.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
     tag.toggleAttribute('data-chosen', i === w.chosen);
   }
+  if (w.arched) { say(w, box, placed, meets, midX, midY, words, w.W < 600 ? 6 : 10); for (const [key, { el }] of w.plates) if (!words.has(key)) { el.remove(); w.plates.delete(key); } }
   const mark = named(part, 'mark'), on = part.hasAttribute('data-focus') && w.active >= 0;
-  if (mark) { mark.toggleAttribute('data-on', on); if (on) mark.style.transform = `translate(${(W / 2 + b.x[w.active]).toFixed(1)}px,${(H / 2 + b.y[w.active]).toFixed(1)}px)`; }
+  if (mark) { mark.toggleAttribute('data-on', on); if (on) mark.style.transform = `translate(${(midX + b.x[w.active]).toFixed(1)}px,${(midY + b.y[w.active]).toFixed(1)}px)`; }
+}
+// the pieces of an arc from its middle out: near the edge of the ball the middle is seen beside the end, so what is seen as the middle is a few pieces further in
+const NEARLY = [8, 7, 9, 6, 10, 5, 11];
+/** The word of each strong arc on a small plate at its middle, when the arc has come so far. Where a name or another plate is, there is none. */
+function say(w, box, placed, meets, midX, midY, now, most) {
+  const { ball: b } = w, some = b.links.filter(l => l.line && l.grown > 0.5), fresh = [...new Set(some.map(l => l.word))].filter(t => !w.wides.has(t));
+  if (fresh.length) {
+    const all = fresh.map(t => { const el = Object.assign(document.createElement('span'), { textContent: t }); el.dataset.word = ''; return el; });
+    box.append(...all);
+    all.forEach((el, j) => w.wides.set(fresh[j], [el.offsetWidth || 1, el.offsetHeight || 16]));
+    for (const el of all) el.remove();
+  }
+  // the two ends of its arc are free too, and what is chosen
+  const free = (i, x, y, wide, tall) => { const X = midX + b.x[i], Y = midY + b.y[i], r = b.r[i] + (i === w.chosen ? 15 : 4); return b.z[i] < 0 || X + r < x || X - r > x + wide || Y + r < y || Y - r > y + tall; };
+  for (const l of some) {
+    if (now.size >= most) break;
+    const key = `${l.of} ${l.i}`;
+    if (now.has(key)) continue;
+    const was = w.plates.get(key), [wide, tall] = w.wides.get(l.word);
+    for (const k of was ? [was.at, ...NEARLY] : NEARLY) {
+      const [X, Y, Z] = b.turn(l.line[3 * k], l.line[3 * k + 1], l.line[3 * k + 2]), x = midX + X * b.R - wide / 2, y = midY - Y * b.R - tall / 2;
+      if (Z < 0.05 || x < 4 || y < 2 || x + wide > w.W - 4 || y + tall > w.H - 2 || meets(x, y, wide, tall) || !free(l.of, x, y, wide, tall) || !free(l.i, x, y, wide, tall) || w.chosen >= 0 && !free(w.chosen, x, y, wide, tall)) continue;
+      let el = was?.el;
+      if (!el) { el = Object.assign(document.createElement('span'), { textContent: l.word }); el.dataset.word = ''; el.dataset.role = b.role(l.group); box.append(el); }
+      el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+      w.plates.set(key, { el, at: k }); now.add(key);
+      placed.push({ i: -1, x, y, wide, tall });
+      break;
+    }
+  }
 }
 /** Less is drawn when frames come late, and all of it again when there is time or the ball is at rest. */
 function pace(w, gap, cost) {
@@ -9466,20 +9603,37 @@ function pace(w, gap, cost) {
   if (++w.frames < 14) return;
   if (w.cost > 13 && w.slow < 3) { w.slow++; w.frames = 0; w.cost = 9; } else if (w.cost < 4.5 && w.slow && w.frames > 240) { w.slow--; w.frames = 0; w.cost = 9; }
 }
+const rooms = new WeakMap(), measured = stage => { const room = { W: stage.clientWidth, H: stage.clientHeight }; if (room.W && room.H) { rooms.set(stage, room); resized.observe(stage); } return room; };
+const resized = new ResizeObserver(list => { for (const { target } of list) { const was = rooms.get(target), room = { W: target.clientWidth, H: target.clientHeight }; if (was?.W === room.W && was.H === room.H) continue; rooms.set(target, room); const part = target.closest(`[data-part="${PART}"]`); if (part) paint(part); } });
 const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   const w = worlds.get(part), stage = named(part, 'stage'), canvas = named(part, 'ball');
   if (!w || !stage || !canvas) return false;
   // out of view it is not even asked for its size: a page that leaves such a tile out would keep half of the old styles in it
   // With less motion the ball is one still picture. It does not wait for the observer: it is drawn when it has its data, its look and its size, in view or not, but not in a tile that the page leaves out
-  const calm = still(part), W = (w.inView || (calm && part.checkVisibility?.({ contentVisibilityAuto: true }))) && stage.clientWidth, H = W && stage.clientHeight;
-  if (!W || !H) { w.last = 0; return false; }
+  // The size is the one that the browser told last (rooms). A ball that asks for it in its frame makes the browser lay out the page there, and each ball in view does so again after the one before has written
+  const calm = still(part), seen = w.inView || (calm && part.checkVisibility?.({ contentVisibilityAuto: true })), room = seen ? rooms.get(stage) ?? measured(stage) : null, W = room?.W, H = W && room.H;
+  if (!W || !H) { w.last = 0; w.drawn = false; return false; }
+  // a change of look: the small ball of two, and one that is more than half out of view, come one frame after the others, so that the tap is answered sooner
+  if (w.fresh && w.drawn && !w.waited && (w.spot?.q === 1 || !w.most)) { w.waited = true; return true; }
+  w.waited = false;
+  w.drawn = true; // with less motion the browser can say late that it is in view: the picture is there already
+  const { spot } = w;
+  // a small ball in a corner goes a hair in each frame: a few pictures in a second are enough
+  if (spot?.q === 1 && !spot.moving && !w.fresh && w.last && now - w.last < SLOWLY) return true;
+  // two balls on their way are drawn in each frame, and nobody reads a hair of them then
+  const slow = spot?.moving ? Math.max(w.slow, 2) : w.slow;
   const begun = performance.now(), gap = w.last ? now - w.last : 0, b = w.ball;
   w.opened ??= calm ? now - SHOW : now;
   const { moves, held } = step(w, now, Math.min(gap, 50) / 1000, calm);
-  w.last = now; w.W = W;
-  const R0 = Math.min(W * 0.4, H * 0.43, 330), beat = w.turns ? 1 + 0.012 * Math.sin(now * 0.0007) : 1;
-  if (w.grip !== R0) { w.grip = R0; part.style.setProperty('--sphere-grip', `${Math.round(R0 * 2.2)}px`); }
-  Object.assign(b, { W, H, k: Math.min([2, 1.5, 1.25, 1][w.fresh ? 3 : w.slow], devicePixelRatio || 1), R: R0 * w.zoom * beat, R0, zoom: w.zoom, dim: w.dim, chosen: w.chosen, active: w.active, still: calm, held: held > 0, slow: w.slow });
+  w.last = now; w.W = W; w.H = H;
+  const R1 = Math.min(W * 0.4, H * 0.43, 330), R0 = spot ? R1 + (spot.r - R1) * spot.q : R1, [cx, cy] = spot ? wayTo(spot, W, H, R1) : [0, 0], beat = w.turns ? 1 + 0.012 * Math.sin(now * 0.0007) : 1;
+  // how near a hand has brought it is gone before the ball is half on its way: there the two pass each other
+  const real = spot ? R0 + R1 * (w.zoom * beat - 1) * Math.max(0, 1 - 2 * spot.q) : R0 * w.zoom * beat;
+  // a ball that is far off is a large one, seen small: its lines get thin with it. A look that stands on whole dots says `whole`, and gets b.small instead
+  const small = spot ? clamp((spot.q - SEEN) / (1 - SEEN), 0, 1) : 0, far = on.look.whole ? 1 : 1 + (FAR - 1) * small, R = real * far;
+  if (w.grip !== R1) { w.grip = R1; part.style.setProperty('--sphere-grip', `${Math.round(R1 * 2.2)}px`); }
+  // W and H are the room round the middle of the ball, to its farther sides
+  Object.assign(b, { W: (W + 2 * Math.abs(cx)) * far, H: (H + 2 * Math.abs(cy)) * far, cx, cy, R1, small, k: Math.min([2, 1.5, 1.25, 1][w.fresh ? 3 : slow], devicePixelRatio || 1), R, R0: R0 * far, zoom: w.zoom, dim: w.dim, chosen: w.chosen, active: w.active, still: calm, held: held > 0, slow });
   matrix(w);
   const opening = project(w, now, calm);
   tie(w, now, calm);
@@ -9488,33 +9642,59 @@ const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   if (canvas.height !== py) canvas.height = py;
   const g = b.g ??= canvas.getContext('2d');
   b.style ??= getComputedStyle(canvas); b.inks = {};
-  g.setTransform(b.k, 0, 0, b.k, px / 2, py / 2); g.clearRect(-W, -H, 2 * W, 2 * H); g.globalAlpha = 1;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, px, py); g.setTransform(b.k / far, 0, 0, b.k / far, px / 2 + cx * b.k, py / 2 + cy * b.k); g.globalAlpha = 1;
   // the first frame of a look is a quick one, for a change of look waits for it: less is drawn, and the names come in the next one
-  const quick = w.fresh; b.slow = quick ? 3 : w.slow; w.fresh = w.building = false;
+  const quick = w.fresh; b.slow = quick ? 3 : slow; w.fresh = w.building = false;
   const more = on.look.frame?.(part, b, calm, now);
   if (!quick) name(w);
   pace(w, gap, performance.now() - begun);
-  const goes = moves || opening || more || w.building || quick || (!calm && w.chosen >= 0);
+  const goes = moves || spot?.moving || opening || (w.tip && !calm && now - w.tip.at < ARC + 50) || more || w.building || quick || (!calm && w.chosen >= 0);
   if (!goes) { w.last = 0; if (w.slow && !held) { w.slow = 0; w.frames = 0; return true; } }
   return goes;
 });
 /** Put the drawing of a look on a part: { frame(part, ball, still, now) }. Gives back off(). */
 function wear(part, look) {
-  const w = worlds.get(part), fresh = () => { if (w) { w.wide.fill(0); w.large = null; w.fresh = true; w.tags.clear(); named(part, 'names')?.replaceChildren(); paint(part); } };
+  const w = worlds.get(part), fresh = () => { if (w) { w.wide.fill(0); w.large = null; w.fresh = true; w.tags.clear(); w.plates.clear(); w.wides.clear(); named(part, 'names')?.replaceChildren(); paint(part); } };
   fresh();
   // a face can still be on its way: then the names are measured again. The question alone makes the browser work out the page, so it waits until the change is over
   setTimeout(() => { const { fonts } = part.ownerDocument; if (part.isConnected && fonts?.status === 'loading') fonts.ready.then(fresh); }, 200);
   return dress(part, look);
 }
 
+// ---- a place that another part gives the ball: two balls in one stage (sphere-swap.js, which says it with the event `sphereplace`) ----
+const spots = new WeakMap(), SEEN = 0.4, FAR = 2.3; // the way to the corner on which the names are gone; how much larger a small ball is drawn, before it is made small
+/** The ball in a corner, or on its way there: { q, x, y, r, near, keep, moving }; null: it has the stage for itself. No event.
+    q: how far it is on the way, 0 to 1; x, y: the middle of the corner, from the middle of the stage; r: how large it is there; keep: { x, y, wide, tall } of the stage, where no name goes.
+    near: which of two ways it takes. Two balls that change their places take one each, and stand beside each other in the middle of it. */
+function place(part, spot) {
+  const w = worlds.get(part);
+  if (spot) spots.set(part, spot); else spots.delete(part);
+  part.style.setProperty('--sphere-in', spot ? clamp((SEEN - spot.q) / SEEN, 0, 1).toFixed(3) : 1);
+  if (w) { w.spot = spot; paint(part); }
+}
+/** Where a ball on its way is, from the middle of the stage: a line to the corner that is bent to one side, and on all of it the ball is inside the stage. */
+function wayTo({ q, x, y, r, near = true }, W, H, big) {
+  const half = (big + r) / 2 + 4, tall = H > W * 0.9, [long, short, a, c] = tall ? [H, W, y, x] : [W, H, x, y], own = big + (r - big) * q + 2, s = Math.sin(Math.PI * q);
+  // in the middle of the way: on the longer side one ball is where the corner is, and the other one beside it
+  const first = clamp(a / 2 + half, 0, Math.max(0, long / 2 - half + 4)), goal = near ? first : Math.max(first - 2 * half, half - 4 - long / 2), wide = clamp(c / 2, 0, Math.max(0, short / 2 - half));
+  const inside = (v, side) => { const free = Math.max(0, side / 2 - own); return clamp(v, -free, free); }, along = inside(a * q + (goal - a / 2) * s, long), across = inside(c * q + (wide - c / 2) * s, short);
+  return tall ? [across, along] : [along, across];
+}
+
 // ---- a hand ----
 // is a part in view: asked from its first data on, and kept, for the answer can come before the data does
-const seen = new WeakMap(), eyes = new IntersectionObserver(list => { for (const { target, isIntersecting } of list) { const w = worlds.get(target); seen.set(target, isIntersecting); if (w) { w.inView = isIntersecting; if (isIntersecting) paint(target); } } });
+const seen = new WeakMap(), eyes = new IntersectionObserver(list => { for (const { target, isIntersecting, intersectionRatio } of list) {
+  const w = worlds.get(target), was = w?.inView;
+  seen.set(target, isIntersecting);
+  if (!w) continue;
+  w.inView = isIntersecting; w.most = intersectionRatio >= 0.5;
+  if (isIntersecting && !was && !(still(target) && w.drawn)) paint(target);
+} }, { threshold: [0, 0.5] });
 const heard = new WeakSet(), offPart = part => isOff(part) || !worlds.has(part);
 const others = h => [...hands.values()].filter(o => o.part === h.part && o !== h);
 /** The point under a finger: the nearest one in front whose round takes the place, 44 px across or more. */
 function under(w, e) {
-  const box = named(w.part, 'stage').getBoundingClientRect(), { ball: b } = w, X = e.clientX - box.left - box.width / 2, Y = e.clientY - box.top - box.height / 2;
+  const box = named(w.part, 'stage').getBoundingClientRect(), { ball: b } = w, X = e.clientX - box.left - box.width / 2 - b.cx, Y = e.clientY - box.top - box.height / 2 - b.cy;
   let best = -1, far = Infinity;
   for (let i = 0; i < w.n; i++) {
     if (b.z[i] < -0.15 || !isIn(w, i)) continue;
@@ -9534,8 +9714,15 @@ function lift(e, tap = true) {
   if (h.moved || left.length || h.many) { if (e.timeStamp - h.at > HELD || left.length || h.many) w.v = [0, 0]; } else if (tap) touch(w, e);
   paint(h.part);
 }
+/** The ball gets the keys, and no mark of the focus. */
+function keys(part) { part.removeAttribute('data-focus'); tapped = true; named(part, 'list').focus({ preventScroll: true }); tapped = false; }
+/** A mouse that goes over the ball, with no button: the point under it. */
+function hover(part, i) { const w = worlds.get(part); if (!w || w.over === i) return; w.over = i; part.toggleAttribute('data-over', i >= 0); paint(part); }
 function touch(w, e) {
+  // after a finger the browser sends a mousedown of its own, when the app may have given the focus to something else: so it is given here, before the event
+  if (e.pointerType && e.pointerType !== 'mouse') { keys(w.part); w.keyed = e.timeStamp; }
   const i = under(w, e);
+  hover(w.part, -1); // what is chosen flies away from under the mouse
   w.v = [0, 0];
   if (i >= 0) { if (i !== w.chosen) ask(w, i, 'hand'); } else if (w.chosen >= 0) back(w, 'hand'); else { w.rest = !w.rest; w.part.toggleAttribute('data-rest', w.rest); paint(w.part); }
 }
@@ -9563,6 +9750,7 @@ define(PART, {
     if (data && !worlds.has(part)) fill(part, JSON.parse(data.textContent));
   },
   on: {
+    sphereplace(e) { const part = partOf(e, PART); if (part) place(part, e.detail); },
     pointerdown(e) {
       const part = partOf(e, PART), grip = part && named(part, 'grip');
       if (!grip || e.target !== grip || e.button || offPart(part)) return;
@@ -9577,7 +9765,7 @@ define(PART, {
     },
     pointermove(e) {
       const h = hands.get(e.pointerId);
-      if (!h) return;
+      if (!h) { const part = e.pointerType === 'mouse' && !e.buttons && partOf(e, PART); if (part && worlds.get(part)?.arched) hover(part, !offPart(part) && named(part, 'stage')?.contains(e.target) ? under(worlds.get(part), e) : -1); return; }
       if (!e.buttons || !h.part.isConnected || offPart(h.part)) return lift(e, false);
       const w = worlds.get(h.part), dx = e.clientX - h.x, dy = e.clientY - h.y, two = others(h);
       if (!h.moved && Math.hypot(e.clientX - h.fromX, e.clientY - h.fromY) < SLOP) return;
@@ -9589,6 +9777,7 @@ define(PART, {
       if (two.length && w.pinch) w.zoom = w.goal = clamp(w.pinch.goal * Math.hypot(two[0].x - h.x, two[0].y - h.y) / w.pinch.wide, LOW, HIGH);
       paint(h.part);
     },
+    pointerout(e) { const part = partOf(e, PART); if (part && worlds.get(part)?.over >= 0 && !named(part, 'stage')?.contains(e.relatedTarget)) hover(part, -1); },
     pointerup: e => lift(e),
     pointercancel: e => lift(e, false),
     lostpointercapture: e => lift(e, false),
@@ -9597,15 +9786,14 @@ define(PART, {
       const part = partOf(e, PART);
       if (!part || e.button || offPart(part) || !named(part, 'stage')?.contains(e.target)) return;
       e.preventDefault();
-      part.removeAttribute('data-focus');
-      tapped = true; named(part, 'list').focus({ preventScroll: true }); tapped = false;
+      if (!(e.timeStamp - worlds.get(part).keyed < 900)) keys(part);
     },
     click(e) {
       const part = partOf(e, PART), w = worlds.get(part), group = e.target.closest?.('button[data-group]'), option = e.target.closest?.('[role="option"]');
       if (!w || isOff(part)) return;
       if (group && part.contains(group)) {
         const g = w.groups.findIndex(g => String(g.id) === group.dataset.group), on = w.off.has(g);
-        if (g >= 0 && send(part, { phase: 'group', group: w.groups[g].id, on, by: 'hand' })) groups(part, w.groups.flatMap((o, i) => (i === g ? on : !w.off.has(i)) ? [o.id] : []));
+        if (g >= 0 && send(part, { phase: 'group', group: w.groups[g].id, on, by: 'hand' })) { const now = worldOf(part); groups(part, now.groups.flatMap((o, i) => (o.id === w.groups[g].id ? on : !now.off.has(i)) ? [o.id] : [])); }
       } else if (option) ask(w, +option.dataset.id, 'click'); // a screen reader
       else if (e.target === named(part, 'stage')) touch(w, e); // beside the round: free, or a point that came near
     },
@@ -9625,11 +9813,12 @@ define(PART, {
       }
       if (!had) paint(part);
     },
-    focusin(e) { const part = partOf(e, PART), w = worlds.get(part); if (!w || e.target !== named(part, 'list') || tapped) return; set(part, 'data-focus', ''); if (w.active < 0 && w.list?.length) go(w, w.list[0]); else paint(part); },
+    // the focus that comes back after a mouse or a finger has no mark, and brings no point to the front
+    focusin(e) { const part = partOf(e, PART), w = worlds.get(part); if (!w || e.target !== named(part, 'list') || tapped) return; if (!e.target.matches(':focus-visible')) return paint(part); set(part, 'data-focus', ''); if (w.active < 0 && w.list?.length) go(w, w.list[0]); else paint(part); },
     focusout(e) { const part = partOf(e, PART); if (part && e.target === named(part, 'list')) { part.removeAttribute('data-focus'); paint(part); } },
   },
 });
-return { WORDS, fill, select, focus, groups, chosen, wear };
+return { WORDS, fill, select, focus, groups, chosen, wear, place };
 })();
 const $thread = (() => {
 // Timeline thread: one line down the page, and for each year a stem with a disc, as large as the year is full. A tap opens the year in its place: its months, then its days, each a button.
@@ -9866,7 +10055,37 @@ function diary() {
   }
   return { items, groups };
 }
-return { garden, diary };
+// ---- two small worlds for the sphere with arcs, the swap, the card and the rail: a garden with its plans, and the kitchen that cooks from it ----
+const GROW = {
+  trees: 'Oak Hazel Rowan Linden Willow Holly Birch Medlar', flowers: 'Rose Iris Peony Poppy Lupin Violet Aster Dahlia Lily', herbs: 'Thyme Sage Mint Dill Lovage Fennel Hyssop Tarragon', fruit: 'Apple Quince Cherry Fig Currant Plum Pear Mulberry', roots: 'Beet Carrot Leek Garlic Radish Celeriac Salsify',
+}, COOK = {
+  soups: 'Broth|Leek soup|Beet soup|Bean pot|Cold cherry soup|Barley soup|Fish soup', breads: 'Rye loaf|Oat cakes|Fig bread|Seed rolls|Flat bread|Plum loaf|Nut bread|Milk rolls', salads: 'Green bowl|Radish salad|Warm roots|Herb salad|Pear salad|Bean salad|Dill cucumbers', pies: 'Apple pie|Onion pie|Quince tart|Mushroom pie|Cheese tart|Plum tart|Leek tart|Egg pie', drinks: 'Mint tea|Elder water|Apple juice|Pear cider|Linden tea|Sage tea|Rose syrup',
+};
+const world = (seed, groups, names, ties, states, sizes) => {
+  const next = chance(seed), key = name => name.toLowerCase().replace(/ /g, '-'), points = [], links = [], tied = new Set();
+  for (const { id: group } of groups) for (const name of names[group]) points.push({ id: key(name), name, group, named: true, size: Math.round(sizes[0] * (sizes[1] / sizes[0]) ** next()), state: states[next() * states.length | 0] });
+  for (const p of points) for (let i = 0, some = 1 + (next() < 0.4); i < some; i++) { const o = points[next() * points.length | 0], two = [p.id, o.id].sort().join(' '); if (o === p || tied.has(two)) continue; tied.add(two); links.push([p.id, o.id, 1 + Math.round(next() * 8), ties[next() * ties.length | 0]]); }
+  return { points, links, groups, scale: 'log' };
+};
+/** The garden of this year: how much it gave is the size, and its form says how far it is. */
+const beds = () => ({ ...world(5, ['Trees', 'Flowers', 'Herbs', 'Fruit', 'Roots'].map((name, i) => ({ id: name.toLowerCase(), name, role: i + 1 })), Object.fromEntries(Object.entries(GROW).map(([k, v]) => [k, v.split(' ')])), ['shades', 'feeds', 'guards', 'helps'], ['full', 'full', 'full', 'ring', 'dashed', 'hole'], [2, 4000]), words: { states: { full: 'grown', ring: 'planned', dashed: 'gone', hole: 'in a pot' } } });
+/** The kitchen: how often a dish is made is the size. */
+const kitchen = () => ({ ...world(14, ['Soups', 'Breads', 'Salads', 'Pies', 'Drinks'].map((name, i) => ({ id: name.toLowerCase(), name, role: i + 1 })), Object.fromEntries(Object.entries(COOK).map(([k, v]) => [k, v.split('|')])), ['goes with', 'made from', 'after'], ['full', 'full', 'full', 'ring', 'hole'], [1, 900]), words: { states: { full: 'on the table', ring: 'to try', hole: 'for a feast' } } });
+/** What the card says of a point of such a world. order: how the near things stand. */
+function cardOf({ points, links, groups, words }, id, { order = { id: 'near', way: 0 } } = {}) {
+  const by = new Map(points.map(p => [p.id, p])), p = by.get(id), group = groups.find(g => g.id === p.group), roleOf = q => groups.find(g => g.id === q.group).role;
+  const near = links.filter(l => l[0] === id || l[1] === id).map(([a, b, weight, word]) => ({ point: by.get(a === id ? b : a), weight, word })).filter(n => n.point);
+  near.sort((a, b) => order.id === 'name' ? a.point.name.localeCompare(b.point.name) : b.weight - a.weight);
+  if (order.way) near.reverse();
+  return { id, kind: group.name, role: group.role, name: p.name, line: `${words.states[p.state][0].toUpperCase()}${words.states[p.state].slice(1)}. ${p.size} this year, ${near.length} things near it.`, near: near.map(n => ({ id: n.point.id, name: n.point.name, role: roleOf(n.point) })), actions: [{ id: 'keep', name: 'Keep' }, { id: 'note', name: 'Note' }, { id: 'next', name: 'Next' }] };
+}
+/** The sections of the rail for such a world. */
+const sectionsOf = ({ points, groups, words }) => [
+  { id: 'groups', name: 'Groups', items: groups.map(g => ({ ...g, count: points.filter(p => p.group === g.id).length })) },
+  { id: 'states', name: 'State', items: Object.entries(words.states).map(([id, name]) => ({ id, name: `${name[0].toUpperCase()}${name.slice(1)}`, state: id, count: points.filter(p => p.state === id).length })) },
+  { id: 'order', name: 'Order', kind: 'order', items: [{ id: 'near', name: 'Nearness', ways: ['near first', 'far first'] }, { id: 'name', name: 'Name', ways: ['A to Z', 'Z to A'] }] },
+];
+return { garden, diary, beds, kitchen, cardOf, sectionsOf };
 })();
 const $esc_sphere = (() => {
 // esc: a ball of glass, half full of the lagoon. The light is at the top left, as on the pan; the water is level at each turn.
@@ -9889,12 +10108,14 @@ const look = {
     g.fillStyle = glow(R * 0.25, R * 0.75, R * 0.95, 0, R * 0.9, [[0, white(light ? 0.55 : 0.26)], [1, white(0)]]); g.fillRect(-R, 0, 2 * R, R);
     g.restore();
     const thread = (front, alpha) => { if (!b.links.length) return; g.strokeStyle = light ? 'white' : fg; g.lineCap = 'round'; g.beginPath(); for (const l of b.links) b.bow(g, l, front); if (b.slow < 2) { g.globalAlpha = alpha * (light ? 0.8 : 0.4); g.lineWidth = 4; g.stroke(); } g.strokeStyle = light ? lit : fg; g.globalAlpha = alpha * 0.85; g.lineWidth = 1.2; g.stroke(); };
-    thread(false, 0.24);
+    // the quiet arcs: hairs of light, drowned behind
+    const hair = (front, alpha) => { g.strokeStyle = fg; g.lineWidth = 1; g.globalAlpha = alpha * b.hush; g.beginPath(); b.quiet(g, front); g.stroke(); };
+    hair(false, 0.06); thread(false, 0.24);
     b.dots(g, { front: false, pick: i => b.named[i], paint(g, q, alpha) { g.globalAlpha = Math.min(0.5, alpha * 1.5); g.fillStyle = fg; g.fill(); } });
-    thread(true, 0.85);
+    hair(true, light ? 0.2 : 0.24); thread(true, 0.85);
     b.dust(g, { sides: 'both', colour: () => fg, alpha: (a, i) => b.z[i] < 0 ? Math.min(0.5, a * 1.5) : a * 0.8 });
     // the pearls: the body, then the light on all of them
-    const pearls = i => b.named[i] && i !== b.chosen, big = k => (g, x, y, r) => { const R = r * 1.5 + 0.8, X = x - k * R * 0.3, Y = y - k * R * 0.34, s = k ? R * 0.42 : R; g.moveTo(X + s, Y); g.arc(X, Y, s, 0, TAU); };
+    const pearls = i => b.named[i] && i !== b.chosen, big = k => (g, x, y, r, i) => { const R = r * 1.5 + 0.8, X = x - k * R * 0.3, Y = y - k * R * 0.34; if (!k) b.form(g, i, X, Y, R); else if (!b.state[i]) { g.moveTo(X + R * 0.42, Y); g.arc(X, Y, R * 0.42, 0, TAU); } };
     b.dots(g, { back: false, pick: pearls, shape: big(0), paint(g, q, alpha) { g.globalAlpha = Math.min(1, alpha * 1.25); g.fillStyle = b.hue(q); g.fill(); } });
     b.dots(g, { back: false, pick: pearls, shape: big(1), paint(g, q, alpha) { g.globalAlpha = Math.min(1, alpha * 1.1); g.fillStyle = white(0.8); g.fill(); } });
     if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
@@ -9936,6 +10157,7 @@ const look = {
     const { g, R } = b, dark = b.ink('--dark'), pale = b.ink('--pale'), line = b.ink('--line');
     if (!dark) return true; // the colours come with the style sheet
     const { seams, near } = sewn(b), patch = b.map(`ram ${b.groups.length}`, 128, near, Uint8Array), off = b.groups.map((_, q) => part.querySelectorAll('button[data-group]')[q]?.getAttribute('aria-pressed') === 'false'), word = ([r, q, s]) => (255 << 24 | s << 16 | q << 8 | r) >>> 0, stock = b.rgb('--pale'), hues = b.groups.map((_, q) => word(off[q] ? stock : b.rgb(`--r${b.role(q)}`))), { list, at } = patch;
+    g.strokeStyle = line; g.lineWidth = 1.5; g.globalAlpha = 0.1 * b.hush; g.beginPath(); b.quiet(g, false); g.stroke(); g.globalAlpha = 1;
     b.skin((x, y, z) => hues[list[at(x, y, z)]], { cell: 2.5, smooth: false, round: true });
     const seam = (w, colour) => { g.lineCap = g.lineJoin = 'round'; g.lineWidth = w; g.strokeStyle = colour; g.stroke(); };
     g.beginPath(); for (const s of seams) b.line(g, s, true); seam(5, dark);
@@ -9944,11 +10166,12 @@ const look = {
     g.globalAlpha = 1; g.strokeStyle = pale; g.lineCap = 'butt'; g.lineWidth = R * 0.055; g.beginPath(); g.arc(0, 0, R * 0.84, TAU * 0.55, TAU * 0.63); g.moveTo(Math.cos(TAU * 0.645) * R * 0.84, Math.sin(TAU * 0.645) * R * 0.84); g.arc(0, 0, R * 0.84, TAU * 0.645, TAU * 0.665); g.stroke();
     b.dust(g, { colour: () => dark, size: 1.15, alpha: (a, i) => b.bright(i) && a > 0.1 ? 1 : 0.2 });
     g.globalAlpha = 1;
+    g.globalAlpha = 0.36 * b.hush; g.beginPath(); b.quiet(g, true); seam(1.5, dark); g.globalAlpha = 1;
     if (b.links.length) { g.beginPath(); for (const l of b.links) b.bow(g, l, true); seam(4.5, pale); seam(2, dark); }
     // the boxes: ink round their hue. With one chosen, those it does not know are small
     const known = i => b.named[i] && i !== b.chosen, size = i => b.dim && !b.near[i] ? 1 - 0.55 * b.dim : 1;
     b.dots(g, { back: false, pick: known, shape: (g, x, y, r, i) => box(1.5 * size(i), -2.2)(g, x, y, r), paint(g) { g.fillStyle = dark; g.fill(); } });
-    b.dots(g, { back: false, pick: known, shape: (g, x, y, r, i) => box(1.5 * size(i), 0)(g, x, y, r), paint(g, q) { g.fillStyle = b.hue(q); g.fill(); } });
+    b.dots(g, { back: false, pick: known, shape: (g, x, y, r, i) => b.form(g, i, x, y, r * 1.5 * size(i) / 0.88, 1), paint(g, q) { g.fillStyle = b.hue(q); g.fill(); } });
     g.beginPath(); g.arc(0, 0, R, 0, TAU); g.lineWidth = 6; g.strokeStyle = dark; g.stroke();
     g.beginPath(); g.arc(0, 0, R + 4, 0, TAU); g.lineWidth = 2; g.strokeStyle = line; g.stroke();
     if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
@@ -9963,7 +10186,7 @@ return { look };
 })();
 const $wado_sphere = (() => {
 // wado: a ball wound of cloth. Each belt is a band round the ball; one lies over the other, with a shade at its edge and the rows of its stitches.
-const TAU = Math.PI * 2, BELTS = ['belt-blue', 'belt-brown', 'accent-teal', 'accent-gold', 'belt-black'], TILT = [[0.18, 0.96, 0.2], [0.82, -0.3, 0.5], [-0.42, 0.35, 0.84], [0.62, 0.62, -0.48], [-0.75, 0.6, 0.28]].map(v => { const l = Math.hypot(...v); return v.map(c => c / l); }), WIDE = 0.1;
+const TAU = Math.PI * 2, BELTS = ['belt-blue', 'belt-brown', 'accent-teal', 'accent-gold', 'wound'], TILT = [[0.18, 0.96, 0.2], [0.82, -0.3, 0.5], [-0.42, 0.35, 0.84], [0.62, 0.62, -0.48], [-0.75, 0.6, 0.28]].map(v => { const l = Math.hypot(...v); return v.map(c => c / l); }), WIDE = 0.1;
 // what lies on top at a place: the belt, 0 is the cloth, and how light it is, 0 to 31
 const winding = (x, y, z) => {
   for (let k = 0; k < BELTS.length; k++) { const [a, b, c] = TILT[k], d = a * x + b * y + c * z; if (Math.abs(d) < WIDE) { const row = Math.abs(d) / WIDE; return (k + 1) * 32 + Math.round(26 * (row > 0.86 ? 0.72 : 1) * (Math.abs((row * 4) % 1 - 0.5) < 0.12 ? 0.84 : 1)); } if (Math.abs(d) < WIDE + 0.035) return 17; }
@@ -9976,17 +10199,20 @@ const look = {
   frame(part, b) {
     const { g, R } = b, red = b.ink('--accent-red'), white = b.ink('--cloth'), knot = b.ink('--knot');
     if (!red || !white) return true; // the colours come with the style sheet
-    const { list, at } = b.map('wado', 200, winding, Uint8Array), inks = [b.rgb('--cloth'), ...BELTS.map(n => b.rgb(`--${n}`))], round = (x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, TAU); };
+    const { list, at } = b.map('wado', 340, winding, Uint8Array), inks = [b.rgb('--cloth'), ...BELTS.map(n => b.rgb(`--${n}`))], round = (x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, TAU); };
     // it lies on the floor: its shade
     g.save(); g.scale(1, 0.14); const shade = g.createRadialGradient(0, R * 7.7, 0, 0, R * 7.7, R * 0.9); shade.addColorStop(0, 'rgba(0,0,0,.42)'); shade.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = shade; g.fillRect(-R, R * 6.7, 2 * R, R * 2); g.restore();
+    const cord = (front, colour, alpha) => { g.beginPath(); b.quiet(g, front); g.lineWidth = 1.2; g.globalAlpha = alpha * b.hush; g.strokeStyle = colour; g.stroke(); g.globalAlpha = 1; };
+    cord(false, b.ink('--text-dim'), 0.12);
     b.skin((X, Y, Z, x, y, z) => { const v = list[at(X, Y, Z)], ink = inks[v >> 5], l = (v & 31) / 31 * Math.min(1.04, 0.5 + 0.6 * Math.max(0, -0.42 * x + 0.55 * y + 0.72 * z)); return (255 << 24 | Math.min(255, ink[2] * l) << 16 | Math.min(255, ink[1] * l) << 8 | Math.min(255, ink[0] * l)) >>> 0; }, { cell: 1.8 });
     const steps = i => { g.beginPath(); for (const l of b.links) b.bow(g, l, true); g.lineCap = 'round'; g.lineWidth = i ? 2 : 5; g.strokeStyle = i ? red : white; g.stroke(); };
     b.dust(g, { colour: () => knot, size: 1.1 });
     g.globalAlpha = 1;
+    cord(true, knot, 0.34);
     if (b.links.length) { steps(0); steps(1); }
     const places = i => b.named[i] && i !== b.chosen, disc = k => (g, x, y, r) => { const s = (r * 1.35 + 1.4) * k; g.moveTo(x + s, y); g.arc(x, y, s, 0, TAU); }, faint = alpha => b.dim > 0.4 && alpha < 0.34 ? 0.3 : 1;
     b.dots(g, { back: false, pick: places, shape: disc(1), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = white; g.fill(); g.lineWidth = 1.4; g.strokeStyle = knot; g.stroke(); } });
-    b.dots(g, { back: false, pick: places, shape: disc(0.58), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = b.hue(q); g.fill(); } });
+    b.dots(g, { back: false, pick: places, shape: (g, x, y, r, i) => b.form(g, i, x, y, (r * 1.35 + 1.4) * (b.state[i] ? 0.8 : 0.58)), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = b.hue(q); g.fill(); } });
     g.globalAlpha = 1;
     if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen];
@@ -10013,6 +10239,7 @@ const look = {
     line(b.ink('--range'), 1, 1, () => { g.arc(0, 0, R * 1.05, 0, TAU); });
     line(b.ink('--tick'), 1, 1, () => { for (let q = 0; q < 72; q++) { const a = q / 72 * TAU, r = R * (q % 6 ? 1.075 : 1.11); g.moveTo(Math.cos(a) * R * 1.05, Math.sin(a) * R * 1.05); g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } });
     line(b.ink('--range'), 1, 0.55, () => { for (const l of CAGE) b.line(g, l, false); });
+    line(tx, 1, 0.08 * b.hush, () => b.quiet(g, false));
     if (b.links.length) line(tx, 1, 0.2, () => { for (const l of b.links) b.bow(g, l, false); });
     const square = k => (g, x, y, r) => { const s = r * k; g.rect(x - s, y - s, 2 * s, 2 * s); };
     b.dots(g, { front: false, pick: i => b.named[i], shape: square(0.9), paint(g, q, alpha) { g.globalAlpha = Math.min(1, alpha * 1.5); g.fillStyle = tx; g.fill(); } });
@@ -10020,13 +10247,14 @@ const look = {
     line(tx, 1.6, 0.9, () => g.arc(0, 0, R, 0, TAU)); // the edge of the ball itself
     line(b.ink('--trigger'), 1, 0.9, () => { g.moveTo(0, -R * 1.11); g.lineTo(0, -R * 0.97); g.moveTo(0, R * 1.11); g.lineTo(0, R * 0.97); g.moveTo(-R * 1.11, 0); g.lineTo(-R * 0.97, 0); g.moveTo(R * 1.11, 0); g.lineTo(R * 0.97, 0); });
     b.dust(g, { sides: 'both', colour: () => tx, alpha: (a, i) => b.z[i] < 0 ? Math.min(1, a * 1.5) : a * 0.8 });
+    line(tx, 1, 0.3 * b.hush, () => b.quiet(g, true));
     // the tails, a piece of all of one group at a time
     const G = b.groups.length, own = Array.from({ length: G }, () => []);
     for (let j = b.first; j < b.count; j++) { const i = b.order[j]; if (b.named[i] && b.r[i] > 1.2 && b.alpha[i] > 0.12) own[b.group[i]].push(i); }
     g.lineCap = 'round';
     for (let q = 0; q < G; q++) for (let k = BITS - 1; k >= 0; k--) if (own[q].length) line(b.hue(q), 2.6 - k * 0.4, 0.85 - k * 0.16, () => { for (const i of own[q]) b.line(g, tailOf(b, i, b.placeOf(i))[k], true); });
     for (const front of [0, 1]) if (b.links.length && front) for (let q = 0; q < G; q++) { const some = b.links.filter(l => l.group === q); if (some.length) line(b.hue(q), 1.1, 0.9, () => { for (const l of some) b.bow(g, l, true); }); }
-    b.dots(g, { back: false, pick: i => b.named[i] && i !== b.chosen, shape: (g, x, y, r) => { const s = r * 1.15; g.moveTo(x + s, y); g.arc(x, y, s, 0, TAU); }, paint(g, q, alpha) { g.globalAlpha = Math.min(1, alpha * 1.2); g.fillStyle = b.hue(q); g.fill(); } });
+    b.dots(g, { back: false, pick: i => b.named[i] && i !== b.chosen, shape: (g, x, y, r, i) => b.form(g, i, x, y, r * 1.15 + (b.state[i] ? 1.4 : 0)), paint(g, q, alpha) { g.globalAlpha = Math.min(1, alpha * 1.2); g.fillStyle = b.hue(q); g.fill(); } });
     if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen], hue = b.hue(b.group[b.chosen]);
       g.globalAlpha = 1; g.fillStyle = bg; g.beginPath(); g.arc(x, y, 11, 0, TAU); g.fill();
@@ -10067,15 +10295,17 @@ const look = {
     g.beginPath(); g.ellipse(0, foot - 4, R * 0.42, Math.max(4, R * 0.055), 0, 0, TAU); g.fill(); g.stroke();
     // each land in the tints of its colour, five steps
     const inks = b.groups.map((_, q) => { const c = b.rgb(`--r${b.role(q)}`); return STEPS.map((_, s) => { const k = 0.2 + s * 0.12; return sea.map((v, j) => v + (c[j] - v) * k); }); });
+    stroke(fg, 1, 0.06 * b.hush, () => b.quiet(g, false));
     b.skin((X, Y, Z, x, y, z) => { const v = list[at(X, Y, Z)], ink = v ? inks[(v >> 3) - 1][v & 7] : sea, l = 0.86 + 0.16 * Math.max(0, -0.4 * x + 0.5 * y + 0.77 * z); return (255 << 24 | Math.min(255, ink[2] * l) << 16 | Math.min(255, ink[1] * l) << 8 | Math.min(255, ink[0] * l)) >>> 0; }, { cell: 1.9 });
     stroke(fg, 0.8, 0.2, () => { for (const l of NET) b.line(g, l, true); });
     heights.forEach((own, q) => { stroke(b.hue(q), 1.6, 0.95, () => b.line(g, own[0], true)); stroke(b.hue(q), 0.9, 0.8, () => { for (const l of own.slice(1)) b.line(g, l, true); }); });
     stroke(dark, 1.4, 1, () => g.arc(0, 0, R, 0, TAU));
     b.dust(g, { colour: () => fg, alpha: a => a * 0.85 });
+    stroke(fg, 1, 0.26 * b.hush, () => b.quiet(g, true));
     if (b.links.length) { stroke(card, 3.4, 0.9, () => { for (const l of b.links) b.bow(g, l, true); }); stroke(fg, 1.3, 1, () => { for (const l of b.links) b.bow(g, l, true); }); }
     const diamond = more => (g, x, y, r) => { const s = r * 1.35 + more; g.moveTo(x, y - s); g.lineTo(x + s, y); g.lineTo(x, y + s); g.lineTo(x - s, y); g.closePath(); }, own = i => b.named[i] && i !== b.chosen, faint = a => b.dim > 0.4 && a < 0.34 ? 0.35 : 1;
     b.dots(g, { back: false, pick: own, shape: diamond(2.2), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = card; g.fill(); } });
-    b.dots(g, { back: false, pick: own, shape: diamond(0.4), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = b.hue(q); g.fill(); } });
+    b.dots(g, { back: false, pick: own, shape: (g, x, y, r, i) => b.form(g, i, x, y, (r * 1.35 + 0.4 + (b.state[i] ? 1 : 0)) / 1.25, 3), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = b.hue(q); g.fill(); } });
     // the ring goes in front of the edge, from end to end of the axis
     const from = -TAU / 4 + lean, X = Math.cos(from), Y = Math.sin(from);
     stroke(dark, 6.5, 1, () => g.arc(0, 0, r + 2, from - 0.06, from + TAU / 2 + 0.06)); stroke(brass, 4, 1, () => g.arc(0, 0, r + 2, from - 0.05, from + TAU / 2 + 0.05));
@@ -10091,8 +10321,10 @@ const look = {
 return { look };
 })();
 const $rstr_sphere = (() => {
-// rstr: a ball as a dot screen. The grid stands still; what goes round under it makes the dots large and small. The points are the second ink.
-const TAU = Math.PI * 2, GRID = 6.4;
+// rstr: a ball as a print screen. The screen stands still; what goes round under it makes it thick and thin. The points are the second ink.
+// The names of its groups are the seed, as in the app: it chooses the screen (dots, bars or a disc) and how it is turned, so two worlds are two prints, and the same world is always the same one.
+const TAU = Math.PI * 2, GRID = 6.4, KINDS = ['dots', 'bars', 'disc'];
+const seeds = new WeakMap(), seedOf = b => { let s = seeds.get(b); if (s === undefined) { s = 2166136261; for (const c of b.groups.map(g => g.name).join()) s = Math.imul(s ^ c.charCodeAt(0), 16777619) >>> 0; seeds.set(b, s = (s ^ s >>> 15) >>> 0); } return s; };
 /** How thick the groups are at a place of the ball, 0 to 1. */
 function tone(b) { const G = b.groups.length, mid = b.groups.map((_, i) => { const y = 1 - 2 * (i + 0.5) / G, r = Math.sqrt(1 - y * y), t = i * 2.39996; return [Math.cos(t) * r, y, Math.sin(t) * r]; }); return b.map(`rstr ${G}`, 96, (x, y, z) => { let far = -1; for (const m of mid) far = Math.max(far, x * m[0] + y * m[1] + z * m[2]); return Math.max(0, Math.min(1, (far - 0.62) / 0.34)); }); }
 const look = {
@@ -10100,23 +10332,34 @@ const look = {
     const { g, R, m } = b, first = b.ink('--first'), second = b.ink('--second'), type = b.ink('--type'), sheet = b.ink('--sheet');
     if (!first || !second) return true; // the colours come with the style sheet
     const { list, at } = tone(b), step = GRID * (b.slow > 1 ? 1.3 : 1), n = Math.ceil(Math.min(R, Math.hypot(b.W, b.H) / 2) * 1.5 / step), light = part.getRootNode().host?.dataset.mode !== 'dark';
-    // the screen is turned by 45 degrees, as a printer turns it
+    const hair = (front, alpha) => { g.strokeStyle = type; g.lineWidth = 1.2; g.globalAlpha = alpha * b.hush; g.beginPath(); b.quiet(g, front); g.stroke(); g.globalAlpha = 1; };
+    hair(false, 0.1);
+    // dots are turned by 45 degrees, as a printer turns them; bars by what the seed says; a disc has its middle beside that of the ball
     const ink = b.word(first);
-    b.write(g, 'screen', put => { for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) {
-      const px = (i + j) * step * 0.7071, py = (i - j) * step * 0.7071, x = px / R, y = -py / R, l = x * x + y * y;
-      if (l > 1 || Math.abs(px) > b.W / 2 + 6 || Math.abs(py) > b.H / 2 + 6) continue;
-      const z = Math.sqrt(1 - l), thick = list[at(m[0] * x + m[3] * y + m[6] * z, m[1] * x + m[4] * y + m[7] * z, m[2] * x + m[5] * y + m[8] * z)], lit = Math.max(0, -0.5 * x + 0.52 * y + 0.69 * z), dark = light ? 1 - lit : lit, s = step * Math.min(0.66, 0.12 + 0.44 * dark ** 1.15 + 0.19 * thick * (light ? 1 : 0.9));
+    const seed = seedOf(b), kind = KINDS[seed % 3], turn = (15 + (seed >>> 4) % 5 * 15) * Math.PI / 180, cos = Math.cos(turn), sin = Math.sin(turn);
+    b.write(g, 'screen', put => { const spot = (px, py, most, more) => {
+      const x = px / R, y = -py / R, l = x * x + y * y;
+      if (l > 1 || Math.abs(px) > b.W / 2 + 6 || Math.abs(py) > b.H / 2 + 6) return;
+      const z = Math.sqrt(1 - l), thick = list[at(m[0] * x + m[3] * y + m[6] * z, m[1] * x + m[4] * y + m[7] * z, m[2] * x + m[5] * y + m[8] * z)], lit = Math.max(0, -0.5 * x + 0.52 * y + 0.69 * z), dark = light ? 1 - lit : lit, s = step * Math.min(most, 0.12 + 0.44 * dark ** 1.15 + 0.19 * thick * (light ? 1 : 0.9)) * more;
       put(px, py, s, ink, 1);
-    } });
+    };
+      if (kind === 'dots') for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) spot((i + j) * step * 0.7071, (i - j) * step * 0.7071, 0.66, 1);
+      // a line is a row of dots so close that they are one
+      const wide = step * 1.15, close = step * 0.42, end = R * 1.02;
+      if (kind === 'bars') for (let v = -Math.floor(end / wide) * wide; v < end; v += wide) for (let half = Math.sqrt(Math.max(0, R * R - v * v)), u = -half; u <= half; u += close) spot(u * cos - v * sin, u * sin + v * cos, 0.5, 0.92);
+      if (kind === 'disc') { const ox = -0.34 * R * cos, oy = 0.34 * R * sin; for (let r = wide / 2; r < 1.4 * R; r += wide) { const m = Math.max(6, Math.ceil(TAU * r / close)); for (let k = 0; k < m; k++) spot(ox + Math.cos(k / m * TAU) * r, oy + Math.sin(k / m * TAU) * r, 0.5, 0.92); } }
+    });
     const stroke = (colour, width, alpha, draw) => { g.strokeStyle = colour; g.lineWidth = width; g.globalAlpha = alpha; g.beginPath(); draw(); g.stroke(); };
     // the crosses of the printer
     const cx = b.W / 2 - 18, cy = b.H / 2 - 18;
-    stroke(type, 1, 1, () => { for (const [x, y] of [[-cx, -cy], [cx, -cy], [-cx, cy], [cx, cy]]) { g.moveTo(x - 7, y); g.lineTo(x + 7, y); g.moveTo(x, y - 7); g.lineTo(x, y + 7); g.moveTo(x + 4, y); g.arc(x, y, 4, 0, TAU); } });
+    // (they are of the sheet, so they stay away while the ball goes to another place)
+    if (!b.cx && !b.cy) stroke(type, 1, 1, () => { for (const [x, y] of [[-cx, -cy], [cx, -cy], [-cx, cy], [cx, cy]]) { g.moveTo(x - 7, y); g.lineTo(x + 7, y); g.moveTo(x, y - 7); g.lineTo(x, y + 7); g.moveTo(x + 4, y); g.arc(x, y, 4, 0, TAU); } });
     const over = light ? 'multiply' : 'source-over', own = i => b.named[i] && i !== b.chosen, sign = (k, more) => (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * k + more), faint = a => b.dim > 0.4 && a < 0.34 ? 0.26 : 1;
     b.dust(g, { colour: () => light ? type : second, size: 1.25, alpha: a => a < 0.1 ? 0 : faint(a) });
+    hair(true, 0.45);
     if (b.links.length) { if (b.slow < 2) stroke(sheet, 4, 1, () => { for (const l of b.links) b.bow(g, l, true); }); stroke(type, 1.6, 1, () => { for (const l of b.links) b.bow(g, l, true); }); }
     b.dots(g, { back: false, pick: own, shape: sign(1.7, 3.2), paint(g, q, alpha) { if (faint(alpha) < 1) return; g.globalAlpha = 1; g.fillStyle = sheet; g.fill(); } });
-    b.dots(g, { back: false, pick: own, shape: (g, x, y, r, i) => sign(b.bright(i) ? 1.7 : 1, 1.2)(g, x, y, r, i), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = second; g.fill(); } });
+    b.dots(g, { back: false, pick: own, shape: (g, x, y, r, i) => b.form(g, i, x, y, r * (b.bright(i) ? 1.7 : 1) + 1.2, b.kindOf(i)), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = second; g.fill(); } });
     if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen], r = 17;
       g.globalAlpha = 1; g.globalCompositeOperation = over; g.fillStyle = second; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.globalCompositeOperation = 'source-over';
@@ -10134,6 +10377,7 @@ const TAU = Math.PI * 2, U = 3, on = v => Math.round(v / U) * U;
 /** A path that is not drawn but kept, so that dots can be put on it. */
 const walk = () => { const at = []; return { at, moveTo(x, y) { at.push([x, y, 1]); }, lineTo(x, y) { at.push([x, y, 0]); } }; };
 const look = {
+  whole: true, // each dot has 3 px, also on a small ball
   frame(part, b) {
     const { g, R } = b, dark = b.ink('--line-of'), ink = b.ink('--ink');
     if (!dark || !ink) return true; // the colours come with the style sheet
@@ -10141,6 +10385,9 @@ const look = {
     const steps = c => [mix(c, sun, 0.45), c, mix(c, night, 0.22), mix(c, night, 0.46)].map(word), blue = steps(body), white = steps(band), edge = word(b.rgb('--line-of')), r = Math.round(R / U) * U;
     // the drop on the table
     g.globalAlpha = 1; g.fillStyle = b.ink('--shadow'); for (let y = -r; y < r; y += U) { const w = on(Math.sqrt(Math.max(0, r * r - (y + 1.5) ** 2))); g.fillRect(-w + 9, y + 12, 2 * w, U); }
+    // the quiet arcs: small dots, far from each other
+    const chain = (front, gap, s, alpha) => { g.globalAlpha = alpha * b.hush; let X = 0, Y = 0, left = 0; b.quiet({ moveTo(x, y) { X = x; Y = y; left = gap / 2; }, lineTo(x, y) { const d = Math.hypot(x - X, y - Y); if (d) for (; left < d; left += gap) g.fillRect(on(X + (x - X) * left / d) - s, on(Y + (y - Y) * left / d) - s, 2 * s, 2 * s); left -= d; X = x; Y = y; } }, front); g.globalAlpha = 1; };
+    g.fillStyle = ink; chain(false, 15, U / 2, 0.2);
     let n = 0;
     b.skin((X, Y, Z, x, y, z) => {
       n++;
@@ -10152,9 +10399,14 @@ const look = {
     const square = (x, y, s) => g.fillRect(on(x) - s, on(y) - s, 2 * s, 2 * s);
     b.dust(g, { colour: () => dark, cell: U, alpha: (a, i) => b.near[i] || (b.z[i] > 0.25 && a > 0.3) ? 1 : 0 });
     g.globalAlpha = 1;
+    g.fillStyle = dark; chain(true, 12, U / 2, 0.5);
     // the aim: a dot at each 9 px
-    if (b.links.length) { const s = U / 2; g.fillStyle = dark; for (const l of b.links) { const p = walk(); b.bow(p, l, true); let left = 0; for (let i = 1; i < p.at.length; i++) { const [x0, y0] = p.at[i - 1], [x, y, up] = p.at[i], d = Math.hypot(x - x0, y - y0); if (up || !d) continue; for (; left < d; left += 6) square(x0 + (x - x0) * left / d, y0 + (y - y0) * left / d, s); left -= d; } } }
-    const own = i => b.named[i] && i !== b.chosen, size = (i, r) => (b.dim > 0.5 && !b.near[i] ? 1 : r < 1.9 ? 1 : r < 3.6 ? 2 : 3) * U + U / 2, pip = more => (g, x, y, r, i) => { const s = size(i, r) - U / 2 + more, X = on(x), Y = on(y); if (s > 4) { g.rect(X - s, Y - s + U, 2 * s, 2 * s - 2 * U); g.rect(X - s + U, Y - s, 2 * s - 2 * U, 2 * s); } else g.rect(X - s, Y - s, 2 * s, 2 * s); };
+    if (b.links.length) { const s = U; g.fillStyle = dark; for (const l of b.links) { const p = walk(); b.bow(p, l, true); let left = 0; for (let i = 1; i < p.at.length; i++) { const [x0, y0] = p.at[i - 1], [x, y, up] = p.at[i], d = Math.hypot(x - x0, y - y0); if (up || !d) continue; for (; left < d; left += 12) square(x0 + (x - x0) * left / d, y0 + (y - y0) * left / d, s); left -= d; } } }
+    const far = b.small > 0.5; if (far) { g.globalAlpha = 1; for (let j = b.first; j < b.count; j++) { const i = b.order[j]; if (!b.named[i] || b.z[i] < 0.3 || i % 2) continue; g.fillStyle = b.hue(b.group[i]); square(b.x[i], b.y[i], U / 2); } }
+    const own = i => !far && b.named[i] && i !== b.chosen, size = (i, r) => (b.dim > 0.5 && !b.near[i] ? 1 : r < 1.9 ? 1 : r < 3.6 ? 2 : 3) * U + U / 2, pip = more => (g, x, y, r, i) => { const s = size(i, r) - U / 2 + more, X = on(x), Y = on(y), state = b.state[i];
+      // a state in dots: a frame, the four corners, a frame with its middle out
+      if (state && !more && s > U) { const t = state === 3 ? U / 2 : s - U; if (state === 2) for (const [a, c] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) g.rect(X + a * (s - U) - U, Y + c * (s - U) - U, 2 * U, 2 * U); else { g.rect(X - s, Y - s, 2 * s, 2 * s); g.rect(X + t, Y - t, -2 * t, 2 * t); } return; }
+      if (s > 4) { g.rect(X - s, Y - s + U, 2 * s, 2 * s - 2 * U); g.rect(X - s + U, Y - s, 2 * s - 2 * U, 2 * s); } else g.rect(X - s, Y - s, 2 * s, 2 * s); };
     b.dots(g, { back: false, pick: own, shape: pip(U), paint(g) { g.globalAlpha = 1; g.fillStyle = dark; g.fill(); } });
     b.dots(g, { back: false, pick: own, shape: pip(0), paint(g, q) { g.fillStyle = b.hue(q); g.fill(); } });
     // the light on the ball: two spots, as each ball of this look has them
@@ -10182,6 +10434,8 @@ const look = {
     // the ticks: as many are lit as the ball is near
     const lit = (b.zoom - 0.6) / 2.8, from = TAU * 0.375, long = TAU * 0.75; g.lineCap = 'round'; g.lineWidth = 2.5;
     for (let i = 0; i <= 40; i++) { const a = from + i / 40 * long, on = i / 40 <= lit + 0.001; g.strokeStyle = on ? orange : b.ink('--mut'); g.globalAlpha = on ? 1 : 0.35; g.beginPath(); g.moveTo(Math.cos(a) * (W + 5), Math.sin(a) * (W + 5)); g.lineTo(Math.cos(a) * (W + 10), Math.sin(a) * (W + 10)); g.stroke(); }
+    const wire = (front, alpha) => { g.strokeStyle = b.ink(front ? '--wtx' : '--mut'); g.lineWidth = 1.2; g.globalAlpha = alpha * b.hush; g.beginPath(); b.quiet(g, front); g.stroke(); g.globalAlpha = 1; };
+    wire(false, 0.14);
     // the ball: dark, dull, with a soft light at the top left and its own shade in the well
     g.globalAlpha = 1; round(R + 4); g.fillStyle = 'rgba(0,0,0,.24)'; g.fill();
     const c = g.createRadialGradient(-R * 0.42, -R * 0.5, 0, -R * 0.1, -R * 0.12, R * 1.12); c.addColorStop(0, 'rgba(255,255,255,.46)'); c.addColorStop(0.34, 'rgba(255,255,255,.2)'); c.addColorStop(0.7, 'rgba(255,255,255,.03)'); c.addColorStop(1, 'rgba(0,0,0,.5)');
@@ -10189,12 +10443,13 @@ const look = {
     const hole = b.word(b.ink('--dimple')), light = b.word('#fff'), r = R * 0.024;
     b.write(g, 'dimples', put => { for (const [x, y, z] of DIMPLES) { b.turn(x, y, z); if (v[2] < 0.14) continue; const X = v[0] * R, Y = -v[1] * R, s = r * (0.55 + 0.45 * v[2]); put(X + 1, Y + 1.2, s, light, 0.42 * Math.max(0.1, 0.5 - 0.6 * X / R - 0.6 * Y / R)); put(X, Y, s, hole, 1); } });
     b.dust(g, { colour: () => b.ink('--led'), size: 1.1, alpha: a => a * 0.9 });
+    wire(true, 0.36);
     if (b.links.length) for (let q = 0; q < b.groups.length; q++) { g.beginPath(); for (const l of b.links) if (l.group === q) b.bow(g, l, true); g.globalAlpha = 1; g.lineWidth = 1.8; g.strokeStyle = b.hue(q); g.stroke(); }
     // the lamps: a seat, the light, and its middle
     const own = i => b.named[i] && i !== b.chosen, lamp = (k, more) => (g, x, y, r) => { const s = r * k + more; g.moveTo(x + s, y); g.arc(x, y, s, 0, TAU); }, faint = a => b.dim > 0.4 && a < 0.34 ? 0.3 : 1;
     b.dots(g, { back: false, pick: own, shape: lamp(2.6, 1), paint(g, q, alpha) { g.globalAlpha = 0.2 * faint(alpha); g.fillStyle = b.hue(q); g.fill(); } });
-    b.dots(g, { back: false, pick: own, shape: lamp(1.25, 1), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = b.hue(q); g.fill(); } });
-    b.dots(g, { back: false, pick: i => own(i) && b.r[i] > 1.6, shape: lamp(0.5, 0), paint(g, q, alpha) { g.globalAlpha = 0.65 * faint(alpha); g.fillStyle = 'white'; g.fill(); } });
+    b.dots(g, { back: false, pick: own, shape: (g, x, y, r, i) => b.form(g, i, x, y, r * 1.25 + 1 + (b.state[i] ? 1 : 0)), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = b.hue(q); g.fill(); } });
+    b.dots(g, { back: false, pick: i => own(i) && b.r[i] > 1.6 && !b.state[i], shape: lamp(0.5, 0), paint(g, q, alpha) { g.globalAlpha = 0.65 * faint(alpha); g.fillStyle = 'white'; g.fill(); } });
     if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen];
       g.lineWidth = 1.8; g.strokeStyle = orange; for (const r of b.rings) { g.globalAlpha = Math.min(1, r.alpha * 1.4); g.beginPath(); g.arc(x, y, r.r + 7, 0, TAU); g.stroke(); }
@@ -10240,16 +10495,19 @@ const look = {
     const lines = b.make(`portfolio ${b.groups.length}`, () => land(b)) ?? [];
     lines.forEach((own, n) => { if (n % 4 !== 1) stroke(ink, 0.9, 0.5, () => { for (const l of own) b.line(g, l, true); }); });
     lines.forEach((own, n) => { if (n % 4 === 1) stroke(ink, 2, 0.95, () => { for (const l of own) b.line(g, l, true); }); });
+    stroke(ink, 1.2, 0.1 * b.hush, () => b.quiet(g, false));
     stroke(ink, 3, 1, () => g.arc(0, 0, R, 0, TAU));
     b.dust(g, { colour: () => ink, size: 1.15, alpha: a => a * 0.9 });
+    stroke(ink, 1.3, 0.3 * b.hush, () => b.quiet(g, true));
     if (b.links.length) { stroke(edge, 5, 1, () => { for (const l of b.links) b.bow(g, l, true); }); stroke(orange, 2.6, 1, () => { for (const l of b.links) b.bow(g, l, true); }); }
     const own = i => b.named[i] && i !== b.chosen, sign = (k, more) => (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * k + more), faint = a => b.dim > 0.4 && a < 0.34;
     b.dots(g, { back: false, pick: own, shape: sign(1.6, 3.4), paint(g, q, alpha) { g.globalAlpha = faint(alpha) ? 0.5 : 1; g.fillStyle = ground; g.fill(); } });
-    b.dots(g, { back: false, pick: own, shape: sign(1.6, 1), paint(g, q, alpha) { g.globalAlpha = faint(alpha) ? 0.3 : 1; g.fillStyle = ink; g.fill(); } });
+    b.dots(g, { back: false, pick: own, shape: (g, x, y, r, i) => b.form(g, i, x, y, r * 1.6 + 1 + (b.state[i] ? 0.8 : 0), b.kindOf(i)), paint(g, q, alpha) { g.globalAlpha = faint(alpha) ? 0.3 : 1; g.fillStyle = ink; g.fill(); } });
     if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
-      const x = b.x[b.chosen], y = b.y[b.chosen], cross = () => { g.moveTo(x - 14, y); g.lineTo(x + 14, y); g.moveTo(x, y - 14); g.lineTo(x, y + 14); };
+      const x = b.x[b.chosen], y = b.y[b.chosen];
       g.lineCap = 'butt'; for (const r of b.rings) stroke(orange, 2, Math.min(1, r.alpha * 1.5), () => { for (let s = 0; s <= 40; s++) { const t = s / 40 * TAU, l = (r.r + 9) * (1 + 0.05 * Math.sin(2 * t + 1) + 0.03 * Math.sin(3 * t)); g.lineTo(x + Math.cos(t) * l, y + Math.sin(t) * l); } });
-      g.lineCap = 'square'; stroke(edge, 10, 1, cross); stroke(orange, 6, 1, cross);
+      // the sign of its group, larger and in the one colour: a cross would say that it is of the group with the cross
+      g.lineCap = 'butt'; g.globalAlpha = 1; for (const [colour, r] of [[edge, 13.5], [orange, 10.5]]) { g.fillStyle = colour; g.beginPath(); b.sign(g, b.group[b.chosen], x, y, r); g.fill(); }
     }
     g.globalAlpha = 1;
   },
@@ -10271,11 +10529,13 @@ const look = {
     line(ink, 1.2, 1, () => g.arc(0, 0, R * 1.03, 0, TAU));
     const ring = 1 - 0.72 * b.dim; // with one chosen the ring steps back: the links are the lines now
     line(back, 1, ring, () => b.line(g, RING, false));
+    line(back, 1, 0.16 * b.hush, () => b.quiet(g, false));
     if (b.links.length) line(back, 1, 0.7, () => { for (const l of b.links) b.bow(g, l, false); });
     b.dust(g, { size: 1.3, sides: 'both', colour: (q, front) => front ? ink : back, alpha: (a, i) => b.z[i] < 0 ? Math.min(1, a * 3.2) : Math.max(a, 0.24) });
     b.dots(g, { front: false, pick: i => b.named[i], paint(g, group, alpha) { g.globalAlpha = Math.min(1, alpha * 3.2); g.fillStyle = back; g.fill(); } });
+    line(ink, 1, 0.3 * b.hush, () => b.quiet(g, true));
     if (b.links.length) line(ink, 1.7, 0.85, () => { for (const l of b.links) b.bow(g, l, true); });
-    b.dots(g, { back: false, pick: i => b.named[i] && i !== b.chosen, shape: (g, x, y, r) => { const s = r * 1.3 + 0.4; g.moveTo(x + s, y); g.arc(x, y, s, 0, TAU); }, paint(g, group, alpha) { g.globalAlpha = Math.min(1, alpha * 1.3); g.fillStyle = b.hue(group); g.fill(); } });
+    b.dots(g, { back: false, pick: i => b.named[i] && i !== b.chosen, shape: (g, x, y, r, i) => b.form(g, i, x, y, r * 1.3 + 0.4), paint(g, group, alpha) { g.globalAlpha = Math.min(1, alpha * 1.3); g.fillStyle = b.hue(group); g.fill(); } });
     line(ink, 1, ring, () => b.line(g, RING, true));
     if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen];
@@ -10294,16 +10554,20 @@ const look = {
   frame(part, b) {
     const { g, R } = b, ink = b.ink('--ink'), paper = b.ink('--paper'), hand = b.ink('--hand');
     if (!ink || !hand) return true; // the colours come with the style sheet
+    const thread = (front, colour, alpha) => { g.strokeStyle = colour; g.lineWidth = 1; g.globalAlpha = alpha * b.hush; g.beginPath(); b.quiet(g, front); g.stroke(); g.globalAlpha = 1; };
+    thread(false, ink, 0.12);
     g.globalAlpha = 1; g.fillStyle = ink; g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill();
     // the one step of shade, with a hard edge
     g.globalAlpha = 0.42; g.fillStyle = b.ink('--thin'); g.beginPath(); g.arc(0, 0, R, 0, TAU); g.arc(-R * 0.24, -R * 0.26, R * 1.06, 0, TAU, true); g.save(); g.clip('evenodd'); g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill(); g.restore(); g.globalAlpha = 1;
     // a sign that lies on the ball: narrow to the edge, along the way to the middle
     const narrow = (more, k) => (g, x, y, r, i) => {
       const a = Math.atan2(y, x), l = Math.max(0.42, b.z[i]), c = Math.cos(a), s = Math.sin(a), put = (u, w) => { const p = (u * c + w * s) * l, q = -u * s + w * c; return [x + p * c - q * s, y + p * s + q * c]; };
-      b.sign({ moveTo: (u, w) => g.moveTo(...put(u, w)), lineTo: (u, w) => g.lineTo(...put(u, w)), closePath: () => g.closePath(), arc: (u, w, e) => { g.moveTo(x + c * e * l, y + s * e * l); g.ellipse(x, y, e * l, e, a, 0, TAU); } }, b.group[i], 0, 0, r * k + more);
+      b.form({ moveTo: (u, w) => g.moveTo(...put(u, w)), lineTo: (u, w) => g.lineTo(...put(u, w)), closePath: () => g.closePath(), arc: (u, w, e) => { g.moveTo(x + c * e * l, y + s * e * l); g.ellipse(x, y, e * l, e, a, 0, TAU); } }, i, 0, 0, r * k + more, b.kindOf(i));
     };
     const far = i => b.dim > 0.5 && !b.near[i];
     b.dust(g, { colour: () => paper, size: 1.1, alpha: (a, i) => a < 0.05 ? 0 : far(i) ? 0.42 : 0.35 + 0.65 * b.z[i] });
+    // over the edge of the black the lines are black
+    thread(true, paper, 0.48); g.save(); g.beginPath(); g.rect(-b.W, -b.H, 2 * b.W, 2 * b.H); g.arc(0, 0, R, 0, TAU, true); g.clip('evenodd'); thread(true, ink, 0.4); g.restore();
     if (b.links.length) { g.beginPath(); for (const l of b.links) b.bow(g, l, true); g.lineWidth = 4; g.strokeStyle = ink; g.stroke(); g.lineWidth = 1.8; g.strokeStyle = paper; g.stroke(); }
     b.dots(g, { back: false, pick: i => b.named[i] && i !== b.chosen && b.alpha[i] > 0.05 && !far(i), shape: narrow(1.2, 1.7), paint(g, q, alpha) { g.globalAlpha = Math.min(1, 0.1 + alpha); // what looks away from the eye is less bright
       g.fillStyle = paper; g.fill(); } });
@@ -10311,7 +10575,7 @@ const look = {
     if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen];
       g.strokeStyle = hand; g.lineWidth = 3; for (const r of b.rings) { g.globalAlpha = r.alpha > 0.12 ? 1 : r.alpha * 8; g.lineWidth = Math.max(0.6, r.alpha * 4.5); g.beginPath(); g.arc(x, y, r.r + 9, 0, TAU); g.stroke(); }
-      g.globalAlpha = 1; g.fillStyle = hand; g.beginPath(); g.arc(x, y, 13, 0, TAU); g.fill();
+      g.globalAlpha = 1; g.fillStyle = hand; g.beginPath(); b.sign(g, b.group[b.chosen], x, y, 12); g.fill(); // its group keeps its sign
     }
     g.globalAlpha = 1;
   },
@@ -10350,24 +10614,28 @@ const look = {
   frame(part, b) {
     const { g, R, m } = b, flame = b.ink('--flame'), heart = b.ink('--heart'), rim = b.ink('--rim'), soot = b.ink('--soot');
     if (!flame || !soot) return true; // the colours come with the style sheet
-    const { list, at } = b.map('fantasy', 200, carve, Int32Array), lit = b.rgb('--stone-lit'), deep = b.rgb('--stone-deep'), black = b.rgb('--soot'), night = part.getRootNode().host?.dataset.mode === 'dark';
+    const { list, at } = b.map('fantasy', 240, carve, Int32Array), lit = b.rgb('--high'), deep = b.rgb('--stone-deep'), black = b.rgb('--soot'), night = part.getRootNode().host?.dataset.mode === 'dark';
     // its shade on the block
     const shade = g.createRadialGradient(R * 0.16, R * 0.2, R * 0.7, R * 0.16, R * 0.2, R * 1.22); shade.addColorStop(0, b.ink('--shade')); shade.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = 1; g.fillStyle = shade; g.beginPath(); g.arc(R * 0.16, R * 0.2, R * 1.22, 0, TAU); g.fill();
+    const vein = (front, w, colour, alpha) => { g.strokeStyle = colour; g.lineWidth = w; g.globalAlpha = alpha * b.hush; g.beginPath(); b.quiet(g, front); g.stroke(); g.globalAlpha = 1; };
+    vein(false, 1, b.ink('--scribe'), 0.18);
     // the light, seen from the ball: it stands still, and the ball turns under it
     const L = [-0.52, 0.6, 0.61], l0 = (m[0] * L[0] + m[3] * L[1] + m[6] * L[2]) / 127.5, l1 = (m[1] * L[0] + m[4] * L[1] + m[7] * L[2]) / 127.5, l2 = (m[2] * L[0] + m[5] * L[1] + m[8] * L[2]) / 127.5, less = l0 * 127.5 + l1 * 127.5 + l2 * 127.5;
     b.skin((X, Y, Z, x, y, z) => {
-      const v = list[at(X, Y, Z)], h = (v & 255) / 255, d = (v >>> 24) * l0 + (v >>> 16 & 255) * l1 + (v >>> 8 & 255) * l2 - less, k = Math.max(0, d) * (0.62 + 0.38 * Math.min(1, h * 1.8)) * 1.12, dark = (1 - Math.min(1, h * 2.6)) * 0.42 + (d < 0 ? 0.3 : 0) + (1 - z) * 0.18;
-      const f = Math.min(1, dark), t = Math.min(1.12, k * (night ? 1.5 : 1.06) + (night ? 0.2 : 0.12));
+      const v = list[at(X, Y, Z)], h = (v & 255) / 255, d = (v >>> 24) * l0 + (v >>> 16 & 255) * l1 + (v >>> 8 & 255) * l2 - less, k = Math.max(0, d) * (0.62 + 0.38 * Math.min(1, h * 1.8)) * 1.12, dark = (1 - Math.min(1, h * 2.6)) * 0.42 + (d < 0 ? 0.3 : 0) + (1 - z) * (night ? 0.1 : 0.34);
+      const f = Math.min(1, dark), t = Math.min(night ? 1.9 : 1.12, k * (night ? 1.9 : 1.02) + (night ? 0.34 : 0.02) + (night && z < 0.34 ? 0.3 : 0));
       return (255 << 24 | Math.min(255, (deep[2] + (lit[2] - deep[2]) * t) * (1 - f) + black[2] * f) << 16 | Math.min(255, (deep[1] + (lit[1] - deep[1]) * t) * (1 - f) + black[1] * f) << 8 | Math.min(255, (deep[0] + (lit[0] - deep[0]) * t) * (1 - f) + black[0] * f)) >>> 0;
     }, { cell: 1.7 });
     const round = (k, dx = 0, dy = 0, more = 0) => (g, x, y, r) => { const s = r * k + more, X = x + dx, Y = y + dy; g.moveTo(X + s, Y); g.arc(X, Y, s, 0, TAU); }, faint = a => b.dim > 0.4 && a < 0.34 ? 0.35 : 1;
     b.dust(g, { colour: () => soot, size: 1.2 });
+    // the quiet ones are drawn with the scriber: a dark cut with a line of brass in it
+    vein(true, 1, b.ink('--brass'), night ? 0.6 : 0.5);
     if (b.links.length) for (const [w, colour, a] of b.slow > 1 ? [[3.4, rim, 1], [1.4, flame, 1]] : [[7, rim, 0.34], [3.4, rim, 1], [2, flame, 1], [0.8, heart, 1]]) { g.beginPath(); for (const l of b.links) b.bow(g, l, true); g.lineCap = 'round'; g.lineWidth = w; g.globalAlpha = a; g.strokeStyle = colour; g.stroke(); }
     const own = i => b.named[i] && i !== b.chosen;
     b.dots(g, { back: false, pick: own, shape: round(1.6, 1.2, 1.8, 1.6), paint(g, q, alpha) { g.globalAlpha = 0.5 * faint(alpha); g.fillStyle = soot; g.fill(); } });
     b.dots(g, { back: false, pick: own, shape: round(1.6, 0, 0, 1.5), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = soot; g.fill(); } });
-    b.dots(g, { back: false, pick: own, shape: round(1.6, 0, 0, 0.5), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = b.hue(q); g.fill(); } });
-    b.dots(g, { back: false, pick: own, shape: (g, x, y, r) => round(0.55, -r * 0.5, -r * 0.55)(g, x, y, r), paint(g, q, alpha) { g.globalAlpha = 0.75 * faint(alpha); g.fillStyle = 'white'; g.fill(); } });
+    b.dots(g, { back: false, pick: own, shape: (g, x, y, r, i) => b.form(g, i, x, y, r * 1.6 + 0.5), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = b.hue(q); g.fill(); } });
+    b.dots(g, { back: false, pick: i => own(i) && !b.state[i], shape: (g, x, y, r) => round(0.55, -r * 0.5, -r * 0.55)(g, x, y, r), paint(g, q, alpha) { g.globalAlpha = 0.75 * faint(alpha); g.fillStyle = 'white'; g.fill(); } });
     if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen], glow = g.createRadialGradient(x, y, 0, x, y, 40);
       glow.addColorStop(0, flame); glow.addColorStop(1, 'rgba(242,161,58,0)'); g.globalAlpha = 0.6; g.fillStyle = glow; g.beginPath(); g.arc(x, y, 40, 0, TAU); g.fill();
@@ -10405,6 +10673,7 @@ const look = {
     const glass = g.createRadialGradient(0, 0, R * 0.55, 0, 0, R); glass.addColorStop(0, 'rgba(0,0,0,0)'); glass.addColorStop(0.7, b.ink('--breath')); glass.addColorStop(1, b.ink('--full'));
     g.globalAlpha = 1; g.fillStyle = b.ink('--pale'); g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill(); g.fillStyle = glass; g.fill();
     line(trace, 1, 0.5, () => { for (const e of NET) b.line(g, e, false); });
+    line(beam, 1, 0.1 * b.hush, () => b.quiet(g, false));
     if (b.links.length) line(beam, 1, 0.28, () => { for (const l of b.links) b.bow(g, l, false); });
     b.dots(g, { front: false, pick: i => b.named[i], shape: (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * 1.5), paint(g, q, alpha) { g.globalAlpha = Math.min(0.5, alpha * 1.4); g.fillStyle = beam; g.fill(); } });
     // in front: what one sees from the side is bright, what looks at the eye is thin
@@ -10412,10 +10681,11 @@ const look = {
     line(trace, 1, 0.75, () => { for (const e of sides[0]) b.line(g, e, true); }); line(beam, 1, 0.85, () => { for (const e of sides[1]) b.line(g, e, true); });
     line(beam, 1.6, 1, () => g.arc(0, 0, R, 0, TAU));
     b.dust(g, { colour: () => beam });
+    line(words, 1, 0.36 * b.hush, () => b.quiet(g, true));
     if (b.links.length) { if (b.slow < 2) line(b.ink('--full'), 4.5, 0.7, () => { for (const l of b.links) b.bow(g, l, true); }); line(words, 1.2, 0.95, () => { for (const l of b.links) b.bow(g, l, true); }); }
     const own = i => b.named[i] && i !== b.chosen, sign = (k, more) => (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * k + more), faint = a => b.dim > 0.4 && a < 0.34 ? 0.3 : 1;
     b.dots(g, { back: false, pick: own, shape: sign(1.7, 3), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = b.ink('--solid'); g.fill(); } });
-    b.dots(g, { back: false, pick: own, shape: sign(1.7, 0.9), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = beam; g.fill(); } });
+    b.dots(g, { back: false, pick: own, shape: (g, x, y, r, i) => b.form(g, i, x, y, r * 1.7 + 0.9 + (b.state[i] ? 0.8 : 0), b.kindOf(i)), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = beam; g.fill(); } });
     if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen];
       for (const r of b.rings) line(beam, 1.3, Math.min(1, r.alpha * 1.4), () => g.arc(x, y, r.r + 7, 0, TAU));
@@ -10430,39 +10700,50 @@ return { look };
 const $eightbit_sphere = (() => {
 // eightbit: a round house in dots of 2 px. The windows are rows of latitude: a floor near the top has fewer of them.
 const TAU = Math.PI * 2, U = 2, on = v => Math.round(v / U) * U, FLOOR = 0.44, SIGNS = ['.###.|#####|#####|#####|.###.', '#####|#####|#####|#####|#####', '..#..|..#..|.###.|.###.|#####', '..#..|.###.|#####|.###.|..#..', '.###.|.###.|#####|.###.|.###.', '.###.|#####|#####|.###.|..#..'], CAT = '#....#..|######..|#.##.#..|######..|.####..#|.#####.#|.######.|.#.##.#.';
+// a state in dots: the edge alone, every second dot of the edge, the whole with its middle out
+const dotOf = keep => SIGNS.map(s => { const rows = s.split('|'), at = (i, j) => rows[j]?.[i] === '#', edge = (i, j) => !(at(i - 1, j) && at(i + 1, j) && at(i, j - 1) && at(i, j + 1)); return rows.map((row, j) => [...row].map((c, i) => c === '#' && keep(i, j, edge(i, j)) ? '#' : '.').join('')).join('|'); });
+const STATES = [SIGNS, dotOf((i, j, edge) => edge), dotOf((i, j, edge) => edge && !(i + j & 1)), dotOf((i, j) => i !== 2 || j !== 2)];
 const sprite = (g, rows, x, y, u) => rows.split('|').forEach((row, j) => { for (let i = 0; i < row.length; i++) if (row[i] === '#') g.rect(x + i * u, y + j * u, u, u); });
 /** What the house shows at a place: 0 wall, 1 the line of a floor or a sill, 3 the glass of a window, 4 the bar in it. */
 const wall = (x, y, z) => {
   const up = Math.asin(Math.max(-1, Math.min(1, y))) / FLOOR + 0.5, row = Math.floor(up), v = up - row; if (Math.abs(row * FLOOR) > 1.35) return 1;
   if (v < 0.055) return 1;
-  const many = Math.max(5, Math.round(15 * Math.cos(row * FLOOR))), a = (Math.atan2(z, x) / TAU + 1.5 + (row & 1) * 0.5 / many) * many, u = a - Math.floor(a);
-  if (v > 0.17 && v < 0.225 && u > 0.18 && u < 0.82) return 1; // the sill
-  if (u < 0.26 || u > 0.74 || v < 0.225 || v > 0.86) return 0;
-  if (v > 0.79 && (u < 0.33 || u > 0.67)) return 0;
+  const many = Math.max(4, Math.round(10 * Math.cos(row * FLOOR))), a = (Math.atan2(z, x) / TAU + 1.5 + (row & 1) * 0.5 / many) * many, u = a - Math.floor(a);
+  // few windows, and wall between them: the points and their names stand on it
+  if (v > 0.17 && v < 0.225 && u > 0.28 && u < 0.72) return 1; // the sill
+  if (u < 0.34 || u > 0.66 || v < 0.225 || v > 0.86) return 0;
+  if (v > 0.79 && (u < 0.39 || u > 0.61)) return 0;
   return Math.abs(u - 0.5) < 0.04 || Math.abs(v - 0.56) < 0.03 ? 4 : 3;
 };
 const look = {
+  whole: true, // each dot has 2 px, also on a small ball
   frame(part, b) {
     const { g, R } = b, ink = b.ink('--ink'), bone = b.ink('--bone'), lamp = b.ink('--lamp');
     if (!ink || !lamp) return true; // the colours come with the style sheet
     const word = n => { const [r, q, s] = b.rgb(n); return (255 << 24 | s << 16 | q << 8 | r) >>> 0; }, I = word('--ink'), B = word('--bone'), H = word('--verdigris'), { list, at } = b.map('eightbit', 256, wall, Uint8Array), r = Math.round(R / U) * U, night = b.dim > 0.5;
     // the shade side of the wall is a row of every second dot, in the colour of the street
-    g.globalAlpha = 1; g.fillStyle = ink; for (let k = 0; k < 6; k++) { const w = on(R * (0.86 - k * k * 0.012)); g.fillRect(-w + 8, r + 6 + k * U, 2 * w, U); }
+    // the shadow is of the street: a house on its way has none
+    g.globalAlpha = 1; g.fillStyle = ink; if (!b.cx && !b.cy) for (let k = 0; k < 6; k++) { const w = on(R * (0.86 - k * k * 0.012)); g.fillRect(-w + 8, r + 6 + k * U, 2 * w, U); }
+    // the quiet arcs: the washing lines of the street, a dot of 2 px and a gap
+    const rope = (front, gap, colour) => { if (b.hush < 0.35) return; g.fillStyle = colour; let X = 0, Y = 0, left = 0; b.quiet({ moveTo(x, y) { X = x; Y = y; left = 0; }, lineTo(x, y) { const d = Math.hypot(x - X, y - Y); if (d) for (; left < d; left += gap) g.fillRect(on(X + (x - X) * left / d), on(Y + (y - Y) * left / d), U, U); left -= d; X = x; Y = y; } }, front); };
+    rope(false, 20, ink);
     b.skin((X, Y, Z, x, y, z) => {
       if (x * x + y * y > (1 - 2.2 * U / R) ** 2) return I;
       const t = list[at(X, Y, Z)], i = Math.round(x * R / U), j = Math.round(y * R / U), dark = 0.55 * z - 0.5 * x + 0.45 * y;
-      if (night) return t === 1 || t === 3 ? H : I; // one is chosen: the house is dark, and only the lamps of its links are lit
+      if (night) return t === 1 ? H : I; // one is chosen: the house is dark, and only the lamps of its links are lit. A dark window is as dark as the wall
       if (t === 1) return I; if (t === 3) return H; if (t === 4) return B;
       return dark < -0.02 ? (i + j & 1 ? H : B) : dark < 0.2 ? ((i & 1) + (j & 1) === 2 ? H : B) : B;
     }, { cell: U, smooth: false });
     b.dust(g, { colour: () => night ? lamp : b.ink('--verdigris'), cell: 2 * U, alpha: (a, i) => b.z[i] > 0.1 && a > 0.08 && (!night || b.near[i]) ? 1 : 0 });
+    rope(true, 8, night ? b.ink('--verdigris') : ink);
     // the way from the open window: a dot of 4 px, then a gap
     if (b.links.length) for (const [s, colour] of [[2, lamp]]) {
       g.fillStyle = colour; let X = 0, Y = 0, left = 0;
       const p = { moveTo(x, y) { X = x; Y = y; left = 0; }, lineTo(x, y) { const d = Math.hypot(x - X, y - Y); for (; left < d; left += 8) g.fillRect(on(X + (x - X) * left / d) - s, on(Y + (y - Y) * left / d) - s, 2 * s, 2 * s); left -= d; X = x; Y = y; } };
       for (const l of b.links) b.bow(p, l, true);
     }
-    const own = i => b.named[i] && i !== b.chosen, far = i => b.dim > 0.5 && !b.near[i], unit = (i, r) => r > 3.4 ? 4 : 2, put = (dx, dy) => (g, x, y, r, i) => { const u = far(i) ? 2 : unit(i, r); sprite(g, SIGNS[(b.role(b.group[i]) - 1) % 6], on(x - 2.5 * u) + dx, on(y - 2.5 * u) + dy, u); };
+    const small = b.small > 0.5; if (small) { g.fillStyle = lamp; for (let j = b.first; j < b.count; j++) { const i = b.order[j]; if (b.named[i] && b.z[i] > 0.3 && i % 3 === 0) g.fillRect(on(b.x[i]) - U, on(b.y[i]) - U, 2 * U, 2 * U); } }
+    const own = i => !small && b.named[i] && i !== b.chosen, far = i => b.dim > 0.5 && !b.near[i], unit = (i, r) => r > 3.4 ? 4 : 2, put = (dx, dy) => (g, x, y, r, i) => { const u = far(i) ? 2 : unit(i, r); sprite(g, STATES[dx || dy || far(i) ? 0 : b.state[i]][(b.role(b.group[i]) - 1) % 6], on(x - 2.5 * u) + dx, on(y - 2.5 * u) + dy, u); };
     for (const [dx, dy] of [[-2, 0], [2, 0], [0, -2], [0, 2]]) b.dots(g, { back: false, pick: own, shape: put(dx, dy), paint(g) { g.globalAlpha = 1; g.fillStyle = ink; g.fill(); } });
     b.dots(g, { back: false, pick: own, shape: put(0, 0), paint(g, q, alpha) { g.globalAlpha = 1; g.fillStyle = b.dim > 0.4 && alpha < 0.34 ? b.ink('--verdigris') : lamp; g.fill(); } });
     if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {

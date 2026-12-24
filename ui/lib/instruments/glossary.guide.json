@@ -1,0 +1,25 @@
+{
+  "part": "glossary",
+  "is": "Words with their reading and their meaning, in groups or from A to Z, with a search that marks what it finds.",
+  "use_when": [
+    {"say": "a text uses words of another language or of a trade, and a person meets them again and again", "seen": "wado-ryu site/index.html: GlossaryView, 202 Japanese terms with what they mean, at 5b5b03a"},
+    {"say": "a person knows the group of a word and not the word: a kick, a stance", "seen": "wado-ryu site/index.html: GLOSSARY, the terms in groups such as stances and punches, at 5b5b03a"},
+    {"say": "a person heard a word and does not know how it is written", "seen": "docs/plans/i10/cases.md, Glossary: \"mae-geri\" and \"maegeri\" find nothing, and \"Mae geri\" is there"}
+  ],
+  "not_when": [
+    {"say": "one knows the thing by how it looks", "instead": "picture-dictionary", "why": "a list of words asks for the word that the person does not have"},
+    {"say": "there are ten words or less", "instead": "native:ul", "why": "a search and a strip are more than the list itself. A plain list of terms is enough"},
+    {"say": "one word in a text needs a line of help, there and now", "instead": "disclosure", "why": "a person who has to leave the sentence does not come back to it"},
+    {"say": "each thing has more than a line, and opens", "instead": "row", "why": "here nothing opens: all that one reads is in the list"}
+  ],
+  "app_gives": ["the terms, each with its meaning in one line or two", "the groups in the order in which a person learns them", "the language of the page and of the terms", "a name for the glossary (aria-label)", "a place with a height, or a page that scrolls; with a bar of the site that stays, its height in --finder-top", "the words in the language of the page"],
+  "words": ["a meaning says what the thing is, in one line, and does not use the term again", "a group is one noun: Kicks", "the empty field says what one can type there: Term or meaning"],
+  "examples": [
+    {"name": "the words of bread", "good": true, "markup": "glossary.bread.html", "why": "a trade with words of another language, in three groups, and each meaning in one line. It works when it is copied"},
+    {"name": "questions and long answers", "good": false, "markup": "glossary.bad-answers.html", "why": "an answer of ten lines is no meaning: one scrolls past what one looks for. Such questions open one by one"}
+  ],
+  "access": ["how many are found, and that nothing is found, is said while the focus stays in the field", "a term, its reading and its meaning are a list of definitions, and each has its own language, so the voice changes with it", "the names of the sections are headings, and a jump puts the focus on one", "a section with nothing in it stays in the strip and says so", "not tested: a person who uses it with a screen reader"],
+  "limits": ["little use yet: one public app has the case, with code of its own. So it is a trial", "up to 500 terms: then a search takes a tenth of a second on a slow phone, and with 1,000 a third", "no word that sounds alike: Otsuka is found, Ohtsuka is not", "the letters are those of the reading, or of the term when it has none; Chinese and Japanese signs with no reading are each a letter of their own", "the looks are not tested from right to left"],
+  "related": ["picture-dictionary", "row", "field", "language"],
+  "status": {"state": "trial", "since": "0e99c2b", "reviewed": null}
+}

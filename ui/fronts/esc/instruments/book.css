@@ -1,0 +1,34 @@
+/* esc, the four parts of a book: the search is a groove pressed into the glass, a name in the strip is a raised chip, and where one reads the chip is full of light. A plate is white shell, so that ink can be read on it. The film lies in the glass like the pan.
+   From the parts of this look: ../components.css, "Field" (the sunk glass), "Choice" (the chip that is lit), "Sheet", "Button" (the light one). */
+.bk { font: 400 14.5px/1.45 var(--font); color: var(--fg); --deep: color-mix(in srgb, var(--b1) 34%, transparent); --glass: linear-gradient(145deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .03)), color-mix(in srgb, var(--b1) 50%, transparent); box-shadow: inset 0 0 0 100vmax var(--deep); --finder-ground: transparent; }
+:host([data-mode="light"]) .bk { --glass: var(--surface); --deep: transparent; }
+/* The search and the strip */
+.bk [data-el="search"] { border: 1px solid var(--line); border-radius: var(--radius-pill); background: color-mix(in srgb, var(--b1) 26%, transparent); box-shadow: var(--shadow-sunk); color: inherit; font: 500 16px/1 var(--font); } .bk ::placeholder { color: inherit; opacity: .88; font-weight: 400; }
+.bk [data-el="left"] { font: italic 400 18px/22px var(--font-display); }
+.bk [data-by] { border: 1px solid var(--line); background: var(--glass); font: 500 13.5px/1 var(--font); } .bk [data-by="group"] { border-radius: var(--radius-pill) 0 0 var(--radius-pill); border-inline-end: 0; } .bk [data-by="letter"] { border-radius: 0 var(--radius-pill) var(--radius-pill) 0; }
+.bk [data-to] { border: 1px solid var(--line); border-radius: var(--radius); background: var(--glass); font: 500 14px/18px var(--font); } .bk [data-n] { font-weight: 400; font-size: 13px; }
+.bk :is([data-by][aria-checked="true"], [data-to][aria-current="true"], [data-to][aria-checked="true"]) { background: var(--lit); color: var(--on-lit); border-color: var(--fg); box-shadow: inset 3px 4px 8px color-mix(in srgb, black 30%, transparent); }
+.bk [data-to][aria-disabled="true"] { border: 1.5px dashed var(--fg); background: none; opacity: .8; text-decoration: line-through; }
+/* what goes under the head goes under a line */
+.bk :is([data-el="head"], [data-el="bar"]) { box-shadow: 0 1px 0 color-mix(in srgb, currentColor 26%, transparent); } @container (min-width: 680px) { .bk [data-el="head"] { box-shadow: none; } }
+/* The terms */
+.bk [data-heading] { font: italic 400 23px/28px var(--font-display); } .bk [data-term] + [data-term] { border-top: 1px solid var(--line); }
+.bk dt { font-weight: 600; font-size: 18px; line-height: 24px; } .bk [data-reading] { font: italic 400 18px/27px var(--font-display); }
+.bk [data-reading] mark { padding: 0 .16em 0 .06em; margin: 0 -.16em 0 -.06em; } .bk mark { background: var(--lit); color: var(--on-lit); border-radius: 4px; }
+.bk :is([data-all], [data-el="after"], [data-play] > [data-sign], [data-play] > [data-word]) { background: var(--lit); color: var(--on-lit); font: 600 15px/1 var(--font); } .bk :is([data-all], [data-el="after"]) { border-radius: var(--radius-pill); }
+/* The signs */
+.bk [data-plate] { border-radius: var(--radius); background: #f3fbf9; box-shadow: 4px 7px 16px color-mix(in srgb, var(--b1) 30%, transparent), inset 0 -8px 14px rgba(20, 90, 100, .12); } .bk [data-steps] > i { border-radius: 50%; } .bk [data-sign] > [data-name] { font-weight: 500; font-size: 13.5px; line-height: 18px; }
+.bk > [data-el="large"] { border: 0; background: var(--sheet-light), linear-gradient(165deg, color-mix(in srgb, var(--c1) 37%, var(--b1)), color-mix(in srgb, var(--c2) 28%, color-mix(in srgb, var(--b1), var(--b2))) 60%, color-mix(in srgb, var(--c3) 20%, var(--b2))); color: var(--fg); } .bk > [data-el="large"]::backdrop { background: var(--scrim); }
+@media (min-width: 700px) and (min-height: 560px) { .bk > [data-el="large"] { border: 1px solid var(--line); border-radius: 26px; } }
+.bk [data-el="close"] { border: 1px solid var(--line); border-radius: 50%; background: var(--glass); } .bk [data-number] { top: 8px; left: 8px; border-radius: 50%; background: #0b3558; color: white; font: 600 14px/1 var(--font); }
+.bk [data-el="about"] > [data-name] { font: italic 400 29px/33px var(--font-display); } .bk [data-el="about"] > [data-meaning] { font-size: 16px; line-height: 23px; } .bk [data-place] { font-weight: 500; font-size: 13.5px; }
+.bk [data-el="before"] { border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--glass); font: 500 15px/1 var(--font); } .bk [data-el="foot"] > [aria-disabled="true"] { border: 1.5px dashed var(--fg); background: none; color: var(--fg); opacity: .6; }
+/* The film */
+.bk [data-el="frame"] { background: var(--deep), linear-gradient(150deg, var(--b1), var(--b2)); } .bk [data-play] > [data-sign] { border-radius: 24px 0 0 24px; padding-left: 8px; width: 48px; } .bk [data-play] > [data-word] { border-radius: 0 24px 24px 0; padding-right: 22px; } .bk [data-play] > [data-length] { min-height: 0; padding: 5px 11px; border-radius: 14px; background: #0b3558; color: white; font: 500 13.5px/18px var(--font); }
+.bk [data-el="beside"] > [data-el="name"] { font: italic 400 24px/29px var(--font-display); } .bk [data-el="said"] { font-size: 13.5px; } .bk [data-page] { color: inherit; font-weight: 500; text-underline-offset: 4px; } .bk [data-stop] { border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--glass); font: 500 14px/1 var(--font); }
+/* The language */
+.bk [data-el="choices"] { gap: 6px; } .bk [data-el="page"] h2 { padding: 4px 0 6px; font: italic 400 30px/34px var(--font-display); } .bk [data-el="page"] h3 { padding: 16px 0 2px; font-weight: 600; font-size: 15.5px; } .bk [data-el="page"] p { font-size: 15.5px; line-height: 23px; } .bk [data-el="page"] a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: inherit; font-weight: 500; text-underline-offset: 4px; }
+/* A hand */
+.bk :is(button, a):active { scale: var(--press-scale); } .bk [data-play]:active { scale: none; } .bk [data-play]:active > * { filter: brightness(.9); } .bk :is(button, a, input, [data-heading]):focus-visible { outline: 2.5px solid var(--focus); outline-offset: -4px; } .bk :is([data-to][aria-current="true"], [data-to][aria-checked="true"], [data-by][aria-checked="true"], [data-el="after"], [data-all]):focus-visible { outline-color: var(--on-lit); } .bk [data-play]:focus-visible { outline: 4px solid white; box-shadow: inset 0 0 0 7px #0b3558; }
+.bk [data-heading]:focus-visible { outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .bk * { transition: none !important; } }

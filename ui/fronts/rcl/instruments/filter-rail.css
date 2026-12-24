@@ -1,0 +1,11 @@
+/* rcl, the filter rail: a square of 9 px for each group, full or only its line. The list stands on hairlines.
+   From the parts of this look: ../components.css, "Choice" (.fl and its square), .sq, "Row" (.ls, .line). */
+.fr { --r1: var(--a3); --r2: var(--a1); --r3: var(--a2); --r4: var(--a6); --r5: var(--a8); --r6: var(--a4); }
+[data-role="1"] { --c: var(--r1); } [data-role="2"] { --c: var(--r2); } [data-role="3"] { --c: var(--r3); } [data-role="4"] { --c: var(--r4); } [data-role="5"] { --c: var(--r5); } [data-role="6"] { --c: var(--r6); } [data-item]:not([data-role]) { --c: currentColor; }
+.fr-rail { border: var(--hair) solid var(--back); background: var(--bg); font: 400 var(--t-mono)/18px var(--mono); } .fr-rail:active, .fr[data-open] > .fr-rail { border-color: var(--fg); } .fr-rail:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.fr-marks { gap: 7px; } .fr-marks > i { width: 9px; height: 9px; box-shadow: inset 0 0 0 1.500px var(--c); } .fr-marks > [data-on] { background: var(--c); }
+.fr-list { padding: 4px 12px 12px !important; border: var(--hair) solid var(--back); background: var(--bg); color: var(--fg); font: 300 15px/1.4 var(--sans); }
+.fr-list [data-name] { font: 300 20px/26px var(--sans); letter-spacing: -.02em; } .fr-list [data-all] { padding-right: 0 !important; font: 400 var(--t-mono)/18px var(--mono); }
+.fr-list [role="group"] > button { padding: 4px 0; border-top: var(--hair) solid var(--line); font: 300 16px/20px var(--sans); color: color-mix(in srgb, var(--fg) 74%, var(--bg)); transition: color var(--ease) var(--e); } .fr-list [role="group"] > [aria-pressed="true"] { color: var(--fg); font-weight: 400; }
+.fr-list [role="group"] > button > i { width: 9px; height: 9px; margin: 0 2px; box-shadow: inset 0 0 0 1.500px var(--c); } .fr-list [role="group"] > [aria-pressed="true"] > i { background: var(--c); } .fr-list [data-state] > i { width: 13px; height: 13px; margin: 0; border-radius: 50%; } .fr-list [data-items="order"] > button > i { border-radius: 50%; box-shadow: none; } .fr-list [data-items="order"] > [aria-pressed="true"] > i { background: var(--dot); }
+.fr-list b, .fr-list em { font: 400 var(--t-mono)/18px var(--mono); } @media (hover: hover) { .fr-list button:hover { background: var(--soft); } } .fr-list button:focus-visible { outline: 2px solid var(--fg); outline-offset: -3px; }

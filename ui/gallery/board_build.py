@@ -33,6 +33,7 @@ OUT = HERE / "out"
 MODES = ["light", "dark"]
 NEEDS = "needs JavaScript"
 FINGER, HANDS = '<i data-el="finger"></i>', 4  # how many fingers a pad of the board takes: the part leaves it to the app
+BOOK = "book"  # the file in which a look draws the glossary, the picture dictionary, the film and the language switch: it can have a typeface of its own
 PLAYGROUND = "Playground"  # the name of the second group of switches is this and " systems"; a phone shows this alone
 PUSHED = "A playground system: the same library, pushed further."  # under the grid of a concept
 
@@ -136,17 +137,27 @@ def made_of(ui: Path, name: str) -> list:
 
 
 def read_played(front: Path, names: list) -> dict:
-    """The instruments that a look draws. One that it does not draw stays away in that look. Its CSS has its name, or that of its part, when the look draws all layouts of the part in one file."""
+    """The instruments that a look draws. One that it does not draw stays away in that look. Its CSS has its name, or that of its part, when the look draws all layouts of the part in one file.
+    An instrument that holds another one (the two spheres of sphere-swap) takes the drawing of that one: its CSS comes first, its script when there is no other, and its markup where the look says <div data-el="sphere"></div>."""
     own, sheets, line = front / "instruments", {}, lambda path: re.sub(r"\s*\n\s*", "", path.read_text("utf-8"))
     for n in names:
         sheets[n] = next((f for c in (n, parts_of(front.parents[1], n)[0], drawn_in(front.parents[1], n)) if (f := own / f"{c}.css").exists() and (own / f"{n}.html").exists()), None)
-    return {n: {"html": line(own / f"{n}.html"), "css": small(sheets[n].read_text("utf-8")), "js": (own / f"{n}.js").read_text("utf-8") if (own / f"{n}.js").exists() else ""}
-            for n in names if sheets[n]}
+    held = {n: [c for c in dict.fromkeys(parts_of(front.parents[1], n)[1:]) if c != n and (own / f"{c}.css").exists()] for n in names if sheets[n]}
+    def html(n):
+        text = line(own / f"{n}.html")
+        for c in held[n]:
+            text = text.replace(f'<div data-el="{c}"></div>', line(own / f"{c}.html"))
+        return text
+    def js(n):
+        return next((f.read_text("utf-8") for c in (n, *held[n]) if (f := own / f"{c}.js").exists()), "")
+    return {n: {"html": html(n), "css": small("\n".join(for_document(f.read_text("utf-8"))[1] for f in [*(own / f"{c}.css" for c in held[n]), sheets[n]])), "js": js(n)} for n in held}
 
 
 def read_look(front: Path, parts: list, check: bool = True, played: list = (), form: list = ()) -> Look:
     tokens, app = tokens_css(front, check), tomllib.loads((front / "app.toml").read_text("utf-8"))
     faces, css = for_document((front / "components.css").read_text("utf-8"))
+    if (book := front / "instruments" / f"{BOOK}.css").exists() and any(played):  # a drawing can need a face of its own; it is of the document, as the others
+        faces += for_document(book.read_text("utf-8"))[0]
     # a look that draws no tile of the group "Form" has no group; one that draws a tile draws all
     tiles = form if any((front / "markup" / f"{n}.html").exists() for n in form) else []
     markup = {p: re.sub(r"\s*\n\s*", "", (front / "markup" / f"{p}.html").read_text("utf-8")) for p in [*parts, *tiles]}
@@ -179,7 +190,7 @@ def read(ui: Path = UI, check: bool = True) -> Board:
     if names := order.get("instruments"):
         lib = ui / "lib" / "instruments"
         board.played = {n: re.sub(r"\s*\n\s*", "", (lib / f"{n}.html").read_text("utf-8")).replace(FINGER, FINGER * HANDS) for n in names}
-        board.played_css = small("\n".join(p.read_text("utf-8") for p in [lib / "instruments.css", *(lib / f"{n}.css" for n in dict.fromkeys(m for name in names for m in (name, *parts_of(ui, name))))] if p.exists()))
+        board.played_css = small("\n".join(p.read_text("utf-8") for p in [lib / "instruments.css", lib / "finder.css", *(lib / f"{n}.css" for n in dict.fromkeys(m for name in names for m in (name, *parts_of(ui, name))))] if p.exists()))
     return board
 
 
@@ -289,7 +300,7 @@ def joined(paths: list) -> str:
     for path in paths:
         code = path.read_text("utf-8")
         code = re.sub(r"^import '[./]+(?:[\w-]+/)*[\w-]+\.js';\n", "", code, flags=re.M)
-        code = re.sub(r"^import (\{[^}]*\}) from '[./]+(?:[\w-]+/)*([\w-]+)\.js';", lambda m: f"const {m[1]} = ${m[2].replace('-', '_')};", code, flags=re.M)
+        code = re.sub(r"^import (\{[^}]*\}) from '[./]+(?:[\w-]+/)*([\w-]+)\.js';", lambda m: f"const {m[1].replace(' as ', ': ')} = ${m[2].replace('-', '_')};", code, flags=re.M)
         code = re.sub(r"^import \* as (\w+) from '[./]+(?:[\w-]+/)*([\w-]+)\.js';", lambda m: f"const {m[1]} = ${m[2].replace('-', '_')};", code, flags=re.M)
         names = re.findall(r"^export (?:const|let|function|async function) (\w+)", code, flags=re.M)
         code = re.sub(r"^export ", "", code, flags=re.M)
@@ -299,7 +310,7 @@ def joined(paths: list) -> str:
     return "\n".join(out)
 
 
-def script(board: Board, own: tuple = ("board.js", "board_form.js", "board_sound.js", "board_data.js", "board_turns.js", "board_tasks.js", "board_instruments.js", "board_compare.js")) -> str:
+def script(board: Board, own: tuple = ("board.js", "board_form.js", "board_sound.js", "board_data.js", "board_turns.js", "board_tasks.js", "board_reading.js", "board_book.js", "board_instruments.js", "board_compare.js")) -> str:
     """The library and the board."""
     lib = [board.ui / "lib" / "core.js", *(f for p in board.bare if (f := board.ui / "lib" / f"{p}.js").exists())]
     if "board_instruments.js" in own:

@@ -36,8 +36,10 @@ export const instruments = played ?? { css: '', bare: {} };
     What a look has of its own (a canvas) is no place. */
 function spread(html, bare) {
   const own = template(html), live = template(bare).content;
-  for (const at of ['field', 'lane', 'finger', 'step', 'row', 'channel', 'mark', 'entry'].map(name => `[data-el="${name}"]:not([data-centre])`)) {
-    const one = own.content.querySelector(at), many = (at.includes('"step"') && live.querySelector('[data-el="row"]') || live).querySelectorAll(at).length;
+  for (const at of ['field', 'lane', 'finger', 'step', 'row', 'channel', 'mark', 'entry', 'sphere'].map(name => `[data-el="${name}"]:not([data-centre])`)) {
+    const one = own.content.querySelector(at);
+    if (at.includes('"mark"') && one?.closest('[data-el="sphere"]')) continue; // the ring of a ball is one, and comes with its ball
+    const many = (at.includes('"step"') && live.querySelector('[data-el="row"]') || live).querySelectorAll(at).length;
     for (let i = 1; one && i < many; i++) one.after(one.cloneNode(true));
     if (!many) one?.remove();
   }
@@ -49,7 +51,9 @@ function take(name, { css, markup, under, instruments: own }) {
   front.markup = Object.fromEntries(Object.entries(markup).map(([part, html]) => [part, template(html)]));
   front.under = under;
   front.worn = {};
-  for (const [part, { html, css }] of Object.entries(own ?? {})) if (instruments.bare[part]) { front.markup[part] = spread(html, instruments.bare[part]); front.worn[part] = sheetOf(css); }
+  // parts that a look draws in one file (the dials, the parts of a book) share one sheet
+  const made = new Map(), once = css => made.get(css) ?? made.set(css, sheetOf(css)).get(css);
+  for (const [part, { html, css }] of Object.entries(own ?? {})) if (instruments.bare[part]) { front.markup[part] = spread(html, instruments.bare[part]); front.worn[part] = once(css); }
   front.sheet = sheetOf(css);
 }
 for (const name of names) if (fronts[name].markup) take(name, { css: still.textContent, ...fronts[name] });

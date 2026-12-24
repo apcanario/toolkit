@@ -6,6 +6,13 @@
 [data-role="1"] { --c: var(--r1); } [data-role="2"] { --c: var(--r2); } [data-role="3"] { --c: var(--r3); } [data-role="4"] { --c: var(--r4); } [data-role="5"] { --c: var(--r5); } [data-role="6"] { --c: var(--r6); }
 .sp-title { font: 400 27px/28px var(--face); } .sp-note { font: 400 16px/18px var(--face); }
 .sp-names > * { padding: 1px 8px 0; border-radius: 4px; background: var(--stone); box-shadow: inset 0 0 0 1px var(--edge), 1px 2px 3px var(--shade); color: var(--text); font: 400 15.500px/19px var(--face); } .sp-names > [data-chosen] { background: var(--ember); color: var(--on-ember); font-size: 18px; line-height: 23px; }
+.sp-names > [data-word] { padding: 1px 7px 0; border-radius: 3px; background: var(--soot); color: var(--heart); box-shadow: none; font: 400 14.500px/18px var(--face); }
 .sp-mark { border: 3px solid var(--hand); outline: 2px solid var(--stone-lit); border-radius: 50%; } :host([data-mode="dark"]) .sp-mark { outline-color: var(--stone-deep); }
 .sp-groups { margin-inline: -6px; } .sp-groups > button { font: 400 14.500px/18px var(--face); color: var(--text); gap: 4px; padding: 0; } .sp-groups > button > i { flex: none; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, white, transparent 46%), var(--c); box-shadow: 1px 1px 2px var(--shade), 0 0 0 1px var(--shade); } .sp-groups > button[aria-pressed="false"] > i { background: var(--stone-deep); box-shadow: inset 1px 1px 2px var(--shade); } .sp-groups > button[aria-pressed="false"] { color: var(--quiet); text-decoration: line-through 1px; }
 .sp-groups > button:focus-visible { outline: 3px solid var(--hand); outline-offset: -5px; }
+/* the veins of the block step back behind the ball */
+.sp > .skin { opacity: .22; } :host([data-mode="dark"]) .sp > .skin { opacity: .14; }
+/* what the light falls on: by night it is the moon, and the ball has more of it than the block */
+.sp { --high: var(--stone-lit); } :host([data-mode="dark"]) .sp { --high: color-mix(in srgb, var(--stone-lit) 48%, #b9c4e6); }
+/* by day the names are cut dark, and the words of the arcs are light: stone on stone is not read */
+:host([data-mode="light"]) .sp-names > :not([data-chosen], [data-word]) { background: var(--text); color: var(--stone-lit); } :host([data-mode="light"]) .sp-names > [data-word] { background: var(--stone-lit); color: var(--text); }

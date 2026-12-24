@@ -18,7 +18,8 @@
     { "say": "one of some named values waits for the next bar of the music", "instead": "none", "why": "the queued switch knows on and off only. The app shows what waits, and refuses the change of the choice until the bar is there" },
     { "say": "there are more than about seven, or the list grows", "instead": "native:select", "why": "the part shows all of them and has no way to fold or scroll" },
     { "say": "a form sends the value to a server", "instead": "native:input[type=radio]", "why": "the items are buttons, and a form does not send them" },
-    { "say": "a long list gets short with some groups of choices at the same time", "instead": "facets", "why": "it says at each choice how many are left, before the tap" }
+    { "say": "a long list gets short with some groups of choices at the same time", "instead": "facets", "why": "it says at each choice how many are left, before the tap" },
+    { "say": "five or more groups are on or off over one picture, and the row must stay one line of a phone", "instead": "filter-rail", "why": "it shows a small mark for each, and the names and counts in a list that opens" }
   ],
   "app_gives": [
     "a name for the group (aria-label, or aria-labelledby with the heading over it)",

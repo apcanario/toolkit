@@ -3,12 +3,15 @@ import { createRequire } from 'node:module';
 import { expect, test, type Page } from '@playwright/test';
 import { LOOKS, MODES } from './looks';
 
-// eight looks in two modes: a test that opens each of them takes up to 30 s on a slow machine
+// each look in two modes: a test that opens all of them reaches this limit on a slow machine, so the two longest are split by look
 test.describe.configure({ timeout: 90_000 });
 const FILE = new URL('../gallery/out/switchboard.html', import.meta.url).href;
 const PARTS = ['button', 'choice', 'switch', 'slider', 'tabs', 'sheet', 'disclosure', 'pager', 'field', 'card', 'row', 'toast'];
 // [width, height, tiles in the first row, is the whole board on the first screen]
 const SIZES: [number, number, number, boolean][] = [[320, 664, 1, false], [360, 780, 2, false], [390, 844, 2, false], [768, 1024, 3, false], [1024, 768, 4, true], [1280, 800, 4, true], [1440, 900, 4, true], [1920, 1080, 5, true]];
+
+// the looks in two halves; each begins with the first look, which all the others are held against
+const HALVES = [LOOKS.slice(0, Math.ceil(LOOKS.length / 2)), [LOOKS[0], ...LOOKS.slice(Math.ceil(LOOKS.length / 2))]];
 
 const measure = (page: Page) => page.locator('#grid').evaluate(host => {
   const root = host.shadowRoot!, box = (e: Element) => { const r = e.getBoundingClientRect(); return [r.x, r.y + scrollY, r.width, r.height].map(n => Math.round(n * 10) / 10); };
@@ -27,10 +30,10 @@ const measure = (page: Page) => page.locator('#grid').evaluate(host => {
   };
 });
 
-for (const [width, height, first, whole] of SIZES) test(`${width} x ${height}: no horizontal scroll, 12 full tiles in order, targets of 44 px, the same place in each look and mode`, async ({ page }) => {
+for (const [width, height, first, whole] of SIZES) for (const [half, looks] of HALVES.entries()) test(`${width} x ${height}: no horizontal scroll, 12 full tiles in order, targets of 44 px, the same place in each look and mode, half ${half + 1} of the looks`, async ({ page }) => {
   await page.setViewportSize({ width, height });
   let cells: unknown;
-  for (const look of LOOKS) for (const mode of MODES) {
+  for (const look of looks) for (const mode of MODES) {
     await page.goto(`${FILE}?theme=${look}&mode=${mode}`);
     await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load()))); // the real fonts: another face is wider
     const m = await measure(page), at = `${look} ${mode}`;
@@ -107,15 +110,14 @@ test('every control shows the focus, and the controls of the page show a hover',
   }
 });
 
-test('axe finds no fault in any look and mode, with the sheet, the toast and an error open too', async ({ page }) => {
-  test.setTimeout(15_000 * LOOKS.length); // four pages for each look
+for (const look of LOOKS) test(`${look}: axe finds no fault in any mode, with the sheet, the toast and an error open too`, async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const look of LOOKS) for (const mode of MODES) for (const open of [false, true]) {
+  for (const mode of MODES) for (const open of [false, true]) {
     await page.goto(`${FILE}?theme=${look}&mode=${mode}`);
     // the instrument gets its look when a person comes near: axe reads it when it is dressed and at rest, not in the middle of that
     await page.locator('#instruments').evaluate(e => e.scrollIntoView());
-    await expect.poll(() => page.locator('#played [data-cell]').evaluateAll(all => [all.every(c => !!c.querySelector('[data-part]')!.className), all.flatMap(c => (c.getRootNode() as ShadowRoot).getAnimations()).length].join()), { message: `${look} ${mode}: the instrument is dressed and at rest` }).toBe('true,0');
+    await expect.poll(() => page.locator('#played [data-cell]').evaluateAll(all => [all.every(c => !!c.firstElementChild!.className), all.flatMap(c => (c.getRootNode() as ShadowRoot).getAnimations()).length].join()), { message: `${look} ${mode}: the instrument is dressed and at rest` }).toBe('true,0');
     await page.evaluate(() => scrollTo(0, 0));
     if (open) {
       await page.getByRole('textbox', { name: 'Day' }).fill('99');

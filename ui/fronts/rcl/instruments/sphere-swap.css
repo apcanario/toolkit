@@ -1,0 +1,4 @@
+/* rcl, the two balls: the small one is the same ball far off, with its ring, and its name under it in small typewriter letters.
+   From the parts of this look: ../components.css, "The sphere" (the two tones, .rim, .ring), "Card" (.k, the typed line). */
+.swp-to { color: var(--fg); background: color-mix(in srgb, var(--bg) 78%, transparent); padding: 0 4px; font: 400 var(--t-mono)/20px var(--mono); }
+.swp-go:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }

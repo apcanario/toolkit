@@ -1,0 +1,197 @@
+node docs/plans/i8/faults.mjs, 24 December 2026, Chromium. In the first run of all, 11 were not found: their tests were made sharper, and these 11 ran again.
+
+ 1 found  an arc is lifted by half
+     by: an arc lies on the great circle between its ends, in 16 pieces, and is highest in its middle: 1 + 0.14 * min(1, angle)
+ 2 found  a short arc is lifted as much as a long one
+     by: an arc lies on the great circle between its ends, in 16 pieces, and is highest in its middle: 1 + 0.14 * min(1, angle)
+ 3 found  an arc has eight pieces
+     by: at rest all links with a word are quiet; a chosen point makes its own strong, with their words; a link with no word is a bow as before
+ 4 found  an arc is a straight line under the ball
+     by: an arc lies on the great circle between its ends, in 16 pieces, and is highest in its middle: 1 + 0.14 * min(1, angle)
+ 5 found  an arc grows in 3 s
+     by: an arc grows out of the chosen point in 1.1 s, all of them at the same time; its word comes when it is past its middle
+ 6 found  the arcs grow one after the other
+     by: an arc grows out of the chosen point in 1.1 s, all of them at the same time; its word comes when it is past its middle
+ 7 found  a word comes before its arc
+     by: an arc grows out of the chosen point in 1.1 s, all of them at the same time; its word comes when it is past its middle
+ 8 found  a strong arc is drawn as a quiet one too
+     by: at rest all links with a word are quiet; a chosen point makes its own strong, with their words; a link with no word is a bow as before
+ 9 found  the arcs of a group that is away stay
+     by: a group that is away takes its arcs with it
+10 found  the quiet arcs do not step back for a choice
+     by: at rest all links with a word are quiet; a chosen point makes its own strong, with their words; a link with no word is a bow as before
+11 found  arcs with no data-arcs
+     by: with no data-arcs nothing of it is there: no arc, no word, and the mouse points at nothing
+12 found  a word lies over a name
+     by: 60 points and 200 arcs at 360 px: names and words never lie over each other and stay in the stage, while it flies, turns and a mouse goes over it
+13 found  a word goes out of the stage
+     by: 60 points and 200 arcs at 360 px: names and words never lie over each other and stay in the stage, while it flies, turns and a mouse goes over it
+14 found  the mouse points at nothing
+     by: the mouse over a point makes its arcs strong, with no event; away from it they are quiet again
+15 found  the mouse goes away and the arcs stay
+     by: the mouse over a point makes its arcs strong, with no event; away from it they are quiet again
+16 found  a point that is chosen and pointed at has its arcs two times
+     by: the mouse over a point makes its arcs strong, with no event; away from it they are quiet again
+17 found  a ring is full
+     by: a state is a form, not a colour: the whole, a ring, a dashed ring, the whole with a hole, for each sign of a group
+18 found  a dashed ring has no gaps
+     by: a state is a form, not a colour: the whole, a ring, a dashed ring, the whole with a hole, for each sign of a group
+19 found  a state on a small point is a dot
+     by: a state is a form, not a colour: the whole, a ring, a dashed ring, the whole with a hole, for each sign of a group
+20 found  the size is not by a log scale
+     by: scale: 'log': ten times as much is always the same step; with no scale a size is what it was
+21 found  the state is not in the list
+     by: what a state says is in the list and in the line, in the words of the app
+22 found  the mouse events after a finger take the focus back
+     by: a finger that chooses: the app can give the focus to something else, and the mouse events after the finger do not take it back
+23 found  after a finger the ball did not have the keys
+     by: a finger that chooses: the app can give the focus to something else, and the mouse events after the finger do not take it back
+24 found  the names of a small ball are there
+     by: place(): the ball goes where another part says, with its points, and has no names from there on; null: it is back
+25 found  the ball goes out of the stage on its way
+     by: 768 by 520 px: the small ball has 46 px, its target 44 px or more; on the whole way both are in the stage, and beside each other in the middle
+26 found  both take the same way
+     by: 360 by 480 px: the small ball has 26 px, its target 44 px or more; on the whole way both are in the stage, and beside each other in the middle
+27 found  a ball that was brought near is a large one in the corner
+     by: each keeps its turn, its nearness and its choice, also as a small ball
+28 found  the small ball is drawn in each frame
+     by: a small ball that turns by itself is drawn some times in a second, and not in each frame; what is out of view is not drawn
+29 found  a name goes under the small ball
+     by: no name of the large ball goes under the small one, whichever point is at the front
+30 found  the way takes 4 s
+     by: one is large, the other one is a small ball in a corner, a picture on a button that says where it goes; a tap changes them in 1.8 s
+31 found  a tap on the way begins at the start again
+     by: turned back at any moment, many times: no ball jumps, and the end is the right one
+32 found  the two have two curves
+     by: sizes and places go by one curve; the names of the one that goes are gone early, those of the one that comes are there from 60 % of the way
+33 found  less motion still goes the whole way
+     by: each keeps its turn, its nearness and its choice, also as a small ball
+34 found  the small ball can be touched
+     by: one is large, the other one is a small ball in a corner, a picture on a button that says where it goes; a tap changes them in 1.8 s
+35 found  the button says the world that is there
+     by: one is large, the other one is a small ball in a corner, a picture on a button that says where it goes; a tap changes them in 1.8 s
+36 found  the event comes after the change
+     by: one is large, the other one is a small ball in a corner, a picture on a button that says where it goes; a tap changes them in 1.8 s
+37 found  the focus stays in what gets small
+     by: the focus does not stay in the ball that gets small: the button has it
+38 found  a small ball of 20 px on a wide page
+     by: 768 by 520 px: the small ball has 46 px, its target 44 px or more; on the whole way both are in the stage, and beside each other in the middle
+39 found  nothing says the new world
+     by: one is large, the other one is a small ball in a corner, a picture on a button that says where it goes; a tap changes them in 1.8 s
+40 found  the names of both are there all the time
+     by: place(): the ball goes where another part says, with its points, and has no names from there on; null: it is back
+41 found  the page jumps to the card
+     by: a choice gives the focus to the card, with its name and its words, and the page does not move; the way back closes it and gives the focus to where it came from
+42 found  the focus stays where it was
+     by: a choice gives the focus to the card, with its name and its words, and the page does not move; the way back closes it and gives the focus to where it came from
+43 found  a screen reader hears it two times
+     by: a screen reader hears a new thing one time: by the focus, or by the live region when the focus stays, and never by both
+44 found  a screen reader hears nothing when the focus stays
+     by: a screen reader hears a new thing one time: by the focus, or by the live region when the focus stays, and never by both
+45 found  the focus does not go back
+     by: a choice gives the focus to the card, with its name and its words, and the page does not move; the way back closes it and gives the focus to where it came from
+46 found  the focus is taken from a person who is elsewhere
+     by: the way back is refused by the app; close() has no event; a person who is elsewhere keeps the focus
+47 found  after a tag the way back goes to the tag
+     by: beside a data sphere, tied by events alone: a finger on a point gives the card the focus, a tag chooses the next point, and the way back gives the ball the keys
+48 found  eight near things
+     by: nothing is chosen: there is no card. Then its kind, name and line, six near things at the most and three actions; a thing with less has less
+49 found  Escape does nothing
+     by: a choice gives the focus to the card, with its name and its words, and the page does not move; the way back closes it and gives the focus to where it came from
+50 found  an example is closed by the way back of the page
+     by: the way back of a phone closes the card, where the browser says it
+51 found  the way back of a phone does not close it
+     by: the way back of a phone closes the card, where the browser says it
+52 found  the app cannot refuse the way back
+     by: the way back is refused by the app; close() has no event; a person who is elsewhere keeps the focus
+53 found  a tag has 36 px
+     by: the targets have 44 px or more at 320 px, and all of the card is in the part, or it scrolls in itself
+54 found  a card with no room is cut
+     by: a card with no room is as high as its place, and scrolls in itself
+55 found  the event has only what was tapped
+     by: a mark for each group; a tap opens the list, with a pressed button for each group and its count; a tap on one tells the full set, one time, before the change
+56 found  the app gets the set of the part itself
+     by: the app can refuse, set a part of it with no event, and bring other data: what was put away stays away, and what is new is on
+57 found  it changes when the app refuses
+     by: the app can refuse, set a part of it with no event, and bring other data: what was put away stays away, and what is new is on
+58 found  "None" stays "None"
+     by: "All" turns into "None" when all are on, and back; both tell one event
+59 found  "All" puts them away
+     by: "All" turns into "None" when all are on, and back; both tell one event
+60 found  an order does not turn round
+     by: an order: a tap on another one takes it, a tap on the one that is on turns it round
+61 found  another order keeps the way of the last one
+     by: an order: a tap on another one takes it, a tap on the one that is on turns it round
+62 found  the marks do not change
+     by: a mark for each group; a tap opens the list, with a pressed button for each group and its count; a tap on one tells the full set, one time, before the change
+63 found  the rail says all of them are on
+     by: a mark for each group; a tap opens the list, with a pressed button for each group and its count; a tap on one tells the full set, one time, before the change
+64 found  new data forgets what was put away
+     by: the app can refuse, set a part of it with no event, and bring other data: what was put away stays away, and what is new is on
+65 found  a new group is off
+     by: the app can refuse, set a part of it with no event, and bring other data: what was put away stays away, and what is new is on
+66 found  after Escape the focus is nowhere
+     by: a tap outside, Escape and the rail itself close it; after Escape the focus is on the rail
+67 found  the list goes out of the window
+     by: the list is in the window and does not lie on the rail, at 360 by 640 px, margin: 10px 0 0 200px; its targets have 44 px
+68 found  the list is always under the rail
+     by: the list is in the window and does not lie on the rail, at 360 by 640 px, margin: 560px 0 0 0; its targets have 44 px
+69 found  the list stays where it was when the page scrolls
+     by: the list is in the window and does not lie on the rail, at 360 by 640 px, margin: 10px 0 0 200px; its targets have 44 px
+70 found  the list stays open under a tap beside it
+     by: a tap outside, Escape and the rail itself close it; after Escape the focus is on the rail
+71 found  a row has 32 px
+     by: the list is in the window and does not lie on the rail, at 360 by 640 px, margin: 10px 0 0 200px; its targets have 44 px
+72 found  the arrows do nothing
+     by: keys: Enter opens, Tab goes into the list, the arrows go from button to button, Space turns one
+73 found  an arc over the edge goes to nowhere
+     by: an arc that goes over the edge has the name of its far end there; no strong arc goes to nowhere
+74 found  the list does not show the forms of the states
+     by: a row that stands for a state has its form on the mark while it is on: so the list says what a ring on the ball is
+75 found  nothing of the swap is laid when the app draws the state
+     by: the app can refuse it, or do it itself with no event; a name that is not there is an error
+76 found  the small ball is under the large one
+     by: one is large, the other one is a small ball in a corner, a picture on a button that says where it goes; a tap changes them in 1.8 s
+77 found  a tap goes on the data of before when the app brings new data
+     by: new data while the event is heard: the tap is put on the new data, the next tap goes on from it, and the focus stays on its row
+78 found  new counts take the focus from the list
+     by: new data while the event is heard: the tap is put on the new data, the next tap goes on from it, and the focus stays on its row
+79 found  a section with a number for its id is not found
+     by: ids of sections that are numbers, and more than six groups: the colours and signs begin again
+80 found  the seventh group has no colour
+     by: ids of sections that are numbers, and more than six groups: the colours and signs begin again
+81 found  a list that went with its part stays open in the markup
+     by: taken out of the page while it is open, and put back: it is closed, says so, and opens again
+82 found  an id that is a number comes back as a word
+     by: ids that are numbers stay numbers, 0 too
+83 found  a card that is out of the page keeps the way back
+     by: a card that is out of the page does not take the way back from what is there, and takes it again when it is back
+84 found  the focus goes with a tag
+     by: focus: false while the focus is on a tag that goes: the card has it. A card in a box that is not seen says the thing by the live region
+85 found  a card that is not seen says nothing
+     by: focus: false while the focus is on a tag that goes: the card has it. A card in a box that is not seen says the thing by the live region
+86 found  a card that is not in the page yet throws
+     by: it can be filled before it is in the page: its name comes with it
+87 found  the way stops after one picture
+     by: one is large, the other one is a small ball in a corner, a picture on a button that says where it goes; a tap changes them in 1.8 s
+88 found  the first change is not said
+     by: the first change is said when the markup has the name of the other one; a button that is off does nothing; large() before mount() is no fault
+89 found  a button that is off swaps
+     by: the first change is said when the markup has the name of the other one; a button that is off does nothing; large() before mount() is no fault
+90 found  a ball that could not hear stays large
+     by: the first change is said when the markup has the name of the other one; a button that is off does nothing; large() before mount() is no fault
+91 found  the word of the sphere for a mouse is that of the swap for in front
+     by: 360 by 480 px: the small ball has 26 px, its target 44 px or more; on the whole way both are in the stage, and beside each other in the middle
+92 found  a choice goes on the data of before when the app brings new data
+     by: fill() while the choice is heard: the new data has it, and the way back too
+93 found  new data stops the flight
+     by: fill() in the middle of a flight: the flight goes on, and arcs that have grown out do not grow again
+94 found  new data lets the arcs grow again
+     by: fill() in the middle of a flight: the flight goes on, and arcs that have grown out do not grow again
+95 found  two links of the same two points are two
+     by: two links between the same two points are one, with both words; the arrows go past it
+96 found  a mouse that rests keeps the arcs
+     by: the arrows take the arcs from a mouse that rests; the seventh group has the first colour again
+97 found  the focus that comes back after a mouse brings the mark
+     by: beside a data sphere: a mouse that closes the card leaves the ball as it was, with no mark and no strong arc; a key brings the mark
+97 of 97 found

@@ -23,7 +23,7 @@ pan, board, still, UI, LIB, text, lines = one.pan, one.board, one.board.board_st
 
 LOOKS = ["fronts/esc", "fronts/ram"]
 ORDER = {"parts": ["button", "switch", "choice", "slider", "field", "tabs", "pager", "disclosure", "sheet", "toast", "card", "row", "tick-row", "grouped-list", "edit-list", "long-press", "fit", "hidden-controls"],
-         "instruments": ["dial", "touch-pad", "handpan", "step-grid", "queued-switch", "meter", "sphere", "thread", "radar", "bloom", "strip", "task-cards", "role-rows", "facets", "ladder", "bands", "breath-ring", "scenes"]}
+         "instruments": ["dial", "touch-pad", "handpan", "step-grid", "queued-switch", "meter", "sphere", "thread", "radar", "bloom", "strip", "task-cards", "role-rows", "facets", "ladder", "sphere-swap", "picked-card", "filter-rail", "glossary", "picture-dictionary", "film", "language", "trail-reader", "find-all", "cited-answer", "line-in-place", "work-steps", "bands", "breath-ring", "scenes"]}
 # what a look calls the drawing of a first example, when that is not the name of the part
 DRAWN = {"touch-pad": "harmony-pad", "meter": "fader"}
 SHEET = {"fader": "dial"}
@@ -87,13 +87,35 @@ def dress(bare: str, look: str) -> tuple[str, str]:
     return tile, still.text_of(["", {}, rest])
 
 
+def unboxed(markup: str) -> str:
+    """The example without the box that only gives it a height."""
+    box = re.search(r'<div style="height: \d+px">\n', markup)
+    if not box:
+        return markup
+    deep, at = 1, box.end()
+    for tag in re.finditer(r"<(/?)div\b", markup[at:]):
+        deep += -1 if tag[1] else 1
+        if not deep:
+            return markup[:box.start()] + markup[at:at + tag.start()].rstrip("\n") + markup[at + tag.start() + len("</div>"):]
+    raise ValueError("a box that is not closed")
+
+
+def with_data(markup: str, line: str) -> tuple[str, str]:
+    """dress(), and the data of a part that draws data: it stands in the part itself, and no look has a place for it, so it goes back in as it is."""
+    markup, data = re.sub(DATA, "", markup), "".join(re.findall(DATA, markup))
+    tile, rest = dress(markup, line)
+    return (re.sub(r'(<\w+[^>]*data-part="[^>]*>)', lambda m: m[1] + data, tile, count=1) if data else tile), rest
+
+
 def example(folder: str, guide: dict) -> tuple[str, str, list]:
     """(the markup, the script with its imports from the modules of this page, the sheets of the library) of the first example."""
     code = (LIB / folder / guide["examples"][0]["markup"]).read_text("utf-8")
     sheets = re.findall(r'<link rel="stylesheet" href="\./lib/([^"]+)">', code)
     script = re.search(r'<script type="module">\n(.*)</script>', code, flags=re.S)
     markup = re.sub(r"<link [^>]*>\n|<style>.*?</style>|<script type=\"module\">.*?</script>", "", code, flags=re.S)
-    markup = re.sub(r'<div style="height: \d+px">\n(.*?)\n</div>(?=\n(?:<|\n|$))', r"\1", markup, flags=re.S)  # the page gives the height
+    markup = unboxed(markup)  # the page gives the height
+    # a switch in the bar of a page: here the page is the place that the part has for one, or all of guides.html would change
+    markup = re.sub(r'<header>\n(<div data-part="language".*?)</div>\n</header>\s*<main>(.*?)</main>', r'\1<div data-el="page">\2</div>\n</div>', markup, flags=re.S)
     own = script[1] if script else ""
     own = re.sub(r"^import (\{[^}]*\}) from '\./lib/(?:instruments/)?([\w-]+)\.js';\n", lambda m: "" if m[2] == "core" else f"const {m[1]} = ${key(m[2])};\n", own, flags=re.M)
     return markup.strip(), re.sub(r"^import .*\n", "", own, flags=re.M).strip(), sheets
@@ -115,6 +137,10 @@ class Page:
         line = re.sub(r"\s*\n\s*", "", (own / f"{drawing}.html").read_text("utf-8"))
         names = [self.sheet(s, lambda s=s: (LIB / s).read_text("utf-8")) for s in lib]
         names.append(self.sheet(look.name, lambda: board.tokens_css(look, True) + board.for_document((look / "components.css").read_text("utf-8") + (look / "extra.css").read_text("utf-8"))[1]))
+        held = next((h for h in re.findall(r'<div data-el="([\w-]+)"></div>', line) if (own / f"{h}.html").exists()), None)
+        if held:
+            names.append(self.sheet(f"{look.name}/{held}", lambda: (own / f"{held}.css").read_text("utf-8")))
+            self.wear.append(f'"{look.name} {part}": [${key(held)}.wear, ${look.name}_{key(held)}.look, "{held}"]')
         if folder == "instruments":
             css = own / f"{sheet_of(drawing)}.css"
             names.append(self.sheet(f"{look.name}/{css.stem}", lambda: css.read_text("utf-8")))
@@ -122,11 +148,15 @@ class Page:
                 self.modules.append(pan.module(own / f"{drawing}.js", f"{look.name}_{key(part)}"))
                 self.wear.append(f'"{look.name} {part}": [${key(part)}.wear, ${look.name}_{key(part)}.look]')
         # the handpan has a place for the middle and one for the ring: the page of I1 knows them
-        # small data stands in the part itself: a look has no place for it, so it goes back in as it is
-        markup, data = re.sub(DATA, "", markup), "".join(re.findall(DATA, markup))
-        tile, rest = (pan.dress(markup, line), "") if part == "handpan" else dress(markup, line)
-        if data:
-            tile = re.sub(r'(<\w+[^>]*data-part="[^>]*>)', lambda m: m[1] + data, tile, count=1)
+        if held:  # each of the parts that it holds is dressed alone, and stands in the empty place that is left for it
+            each = re.compile(rf'<div data-part="{held}".*?</script>\n</div>', re.S)
+            inner = re.sub(r"\s*\n\s*", "", (own / f"{held}.html").read_text("utf-8"))
+            tile, rest = dress(each.sub(lambda m: re.match("<[^>]*>", m[0])[0] + "</div>", markup), line)
+            for one_held in each.findall(markup):
+                empty = re.search(rf'<div data-part="{held}"[^>]*></div>', tile)
+                tile = tile[:empty.start()] + with_data(one_held, inner)[0] + tile[empty.end():]
+        else:
+            tile, rest = (pan.dress(markup, line), "") if part == "handpan" else with_data(markup, line)
         return (f'<figure><figcaption>{look.name}</figcaption><div class="host" data-part-of="{part}" data-look="{look.name}" data-sheets="{" ".join(names)}"><template shadowrootmode="open">'
                 f'<div class="tile-of">{tile}</div>{f"""<div class="rest">{rest}</div>""" if rest else ""}</template></div></figure>')
 

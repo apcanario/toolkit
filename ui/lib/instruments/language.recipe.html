@@ -1,0 +1,76 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/language.css">
+<style>
+/* a look draws the switch. With no look these lines do */
+body { margin: 0; font: 18px/1.5 system-ui, sans-serif; } header { position: sticky; top: 0; padding: 8px; background: white; border-bottom: 1px solid; } main { padding: 0 16px 60vh; }
+[data-to] { border: 1px solid; } [data-to][aria-checked="true"] { background: black; color: white; } [data-to][aria-busy="true"] { border-style: dashed; }
+</style>
+
+<header>
+<div data-part="language" data-el="language">
+<div data-el="bar"><div data-el="choices"></div><p data-el="said" role="status"></p></div>
+</div>
+</header>
+
+<main>
+<h1 data-t="title">White bread</h1>
+<p data-t="lead">Five things to do, and a lot of waiting.</p>
+<h2 data-t="h1">Mix</h2>
+<p data-t="p1">Put the flour, the water and the yeast in a bowl. Stir until no dry flour is left. Leave it alone for an hour.</p>
+<h2 data-t="h2">Salt</h2>
+<p data-t="p2">Now the salt. It comes late, because it slows the yeast.</p>
+<h2 data-t="h3">Fold</h2>
+<p data-t="p3">Pull one side up and lay it over the middle. Turn the bowl. Do that four times, and once more after half an hour.</p>
+<h2 data-t="h4">Shape</h2>
+<p data-t="p4">Flour on the table, dough on the flour. Make it round, with the fold below.</p>
+<h2 data-t="h5">Bake</h2>
+<p data-t="p5">In a closed pot, forty minutes at 230 degrees. The last ten minutes with no lid.</p>
+<h2 data-t="h6">Wait</h2>
+<p data-t="p6">An hour. It is still baking inside.</p>
+</main>
+
+<script type="module">
+import { best, fill } from './lib/instruments/language.js';
+import { mount } from './lib/core.js';
+
+const part = document.querySelector('[data-part="language"]'), KEY = 'bread.language';
+let kept = null;
+try { kept = localStorage.getItem(KEY); } catch { /* a page that may keep nothing */ }
+fill(part, {
+  languages: [{ id: 'en', name: 'English', group: 'Language', said: 'The page is in English.' }, { id: 'pt-PT', name: 'Português', group: 'Língua', said: 'A página está em português.' }],
+  at: best(['en', 'pt-PT'], navigator.languages, kept),
+  words: { en: {
+    title: "White bread",
+    lead: "Five things to do, and a lot of waiting.",
+    h1: "Mix",
+    p1: "Put the flour, the water and the yeast in a bowl. Stir until no dry flour is left. Leave it alone for an hour.",
+    h2: "Salt",
+    p2: "Now the salt. It comes late, because it slows the yeast.",
+    h3: "Fold",
+    p3: "Pull one side up and lay it over the middle. Turn the bowl. Do that four times, and once more after half an hour.",
+    h4: "Shape",
+    p4: "Flour on the table, dough on the flour. Make it round, with the fold below.",
+    h5: "Bake",
+    p5: "In a closed pot, forty minutes at 230 degrees. The last ten minutes with no lid.",
+    h6: "Wait",
+    p6: "An hour. It is still baking inside.",
+  }, 'pt-PT': {
+    title: "Pão branco",
+    lead: "Cinco coisas para fazer, e muita espera.",
+    h1: "Misturar",
+    p1: "Ponha a farinha, a água e o fermento numa tigela. Mexa até não haver farinha seca. Deixe a massa em paz durante uma hora, tapada com um pano.",
+    h2: "Sal",
+    p2: "Agora o sal. Entra tarde, porque trava o fermento, e uma massa sem tempo não tem sabor.",
+    h3: "Dobrar",
+    p3: "Puxe um lado para cima e deite-o sobre o meio. Rode a tigela. Faça isto quatro vezes, e outra vez depois de meia hora, sem pressa e com a mão molhada.",
+    h4: "Dar forma",
+    p4: "Farinha na mesa, massa na farinha. Faça uma bola, com a dobra para baixo, e deixe-a descansar enquanto o forno aquece.",
+    h5: "Cozer",
+    p5: "Numa panela fechada, quarenta minutos a 230 graus. Nos últimos dez minutos sem tampa, para a côdea ganhar cor.",
+    h6: "Esperar",
+    p6: "Uma hora. Por dentro ainda está a cozer, e uma faca agora estraga o miolo.",
+  } },
+});
+part.addEventListener('partchange', e => { if (e.detail.phase === 'changed') try { localStorage.setItem(KEY, e.detail.lang); } catch { /* then the next visit asks the browser */ } });
+mount(document);
+</script>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>World 2</title>
+<style>
+{{css}}
+{{faces}}
+</style>
+</head>
+<body>
+<header><h1>World 2</h1><div role="group" aria-label="Page"><button id="dark" type="button" aria-pressed="false">Dark</button></div></header>
+<p class="how">Tap a plant: its links grow and the card says what it is. Tap a tag on the card to go on. Tap the small ball, and the two change places; tap again on the way, and they turn back. The row at the top puts groups away.</p>
+<main>
+{{body}}
+</main>
+<script>
+{{script}}
+</script>
+</body>
+</html>

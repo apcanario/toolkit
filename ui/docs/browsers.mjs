@@ -25,6 +25,8 @@ export const EXTRA = {
   'css.selectors.details-content': 'a disclosure opens with no motion',
   'css.properties.text-wrap': 'lines break at another word',
   'css.properties.overscroll-behavior': 'at the end of a long sheet the page behind it can scroll',
+  'css.properties.overscroll-behavior-x': 'at the end of the strip of groups the page can bounce or go back',
+  'css.selectors.marker': 'the number of a step has the colour of the words beside it',
   'css.properties.cursor': 'a phone has no pointer to draw',
   'css.properties.overflow-clip-margin': 'the edge of a sheet is cut 12 px earlier',
   'css.types.easing-function.linear-function': 'a move stops with no spring',
@@ -32,7 +34,9 @@ export const EXTRA = {
   'css.properties.content-visibility': 'the years of a thread that are out of view are laid out too, so a very long one is slower',
   'css.properties.contain-intrinsic-size': 'nothing: it stands beside content-visibility',
   'css.properties.scrollbar-width': 'a scroll bar can stand under the groups of a sphere, or beside the years of a thread',
+  'css.properties.box-decoration-break': 'the name with -webkit- does the same',
   'css.properties.user-select': 'the name with -webkit- does the same',
+  'api.CloseWatcher': 'the way back of a phone does not close a picked card by itself: the app calls close()',
   'api.HTMLDialogElement.closedBy': 'the library closes the sheet at a tap beside it by itself',
   'api.HTMLDialogElement.requestClose': 'the app cannot refuse that a tap beside the sheet closes it',
   'api.PointerEvent.getCoalescedEvents': 'a very fast slide can leave out a field',
@@ -46,11 +50,12 @@ export const SCRIPTS = [
   ['checkVisibility()', 'api.Element.checkVisibility', /checkVisibility\(/], [':modal', 'css.selectors.modal', /:modal/], ['a popover', 'api.HTMLElement.showPopover', /showPopover\(/], [':popover-open', 'css.selectors.popover-open', /:popover-open/],
   ['modules', 'javascript.statements.import', /^import /m], ['??=', 'javascript.operators.nullish_coalescing_assignment', /\?\?=/], ['at()', 'javascript.builtins.Array.at', /\.at\(/],
   ['pointer events', 'api.Element.setPointerCapture', /setPointerCapture/], ['getCoalescedEvents()', 'api.PointerEvent.getCoalescedEvents', /getCoalescedEvents/],
-  ['CSS.escape()', 'api.CSS.escape_static', /CSS\.escape/], ['touch events', 'api.TouchEvent.changedTouches', /changedTouches/], ['a listener with a signal', 'api.EventTarget.addEventListener.options_parameter.options_signal_parameter', /signal: /], ['prefers-reduced-motion', 'css.at-rules.media.prefers-reduced-motion', /prefers-reduced-motion/],
+  ['CloseWatcher', 'api.CloseWatcher', /CloseWatcher/], ['its end', 'api.CloseWatcher.destroy', /watch\??\.destroy\(/],
+  ['CSS.escape()', 'api.CSS.escape_static', /CSS\.escape/], ['touch events', 'api.TouchEvent.changedTouches', /changedTouches/], ['the fingers that are down', 'api.TouchEvent.touches', /\.touches\b/], ['a listener with a signal', 'api.EventTarget.addEventListener.options_parameter.options_signal_parameter', /signal: /], ['prefers-reduced-motion', 'css.at-rules.media.prefers-reduced-motion', /prefers-reduced-motion/],
 ];
 
 // names of the library that a browser has for another thing
-const OWN = ['level', 'ink', 'to', 'hand', 'turn', 'in', 'address'];
+const OWN = ['level', 'ink', 'to', 'hand', 'turn', 'in', 'address', 'first'];
 const extraOf = key => Object.keys(EXTRA).find(e => key === e || key.startsWith(`${e}.`));
 const list = (folder, end) => existsSync(folder) ? readdirSync(folder).filter(n => n.endsWith(end)).sort().map(n => join(folder, n)) : [];
 /** What a person takes, and its files. The starter has no tokens.css: a new look begins from it, and nobody takes it. */

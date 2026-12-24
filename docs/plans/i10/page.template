@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Book parts</title>
+<style>
+{{css}}
+{{faces}}
+</style>
+{{lib}}
+{{sheets}}
+</head>
+<body>
+<header><h1>Book parts</h1><div role="group" aria-label="Page"><select id="jump" aria-label="Go to a look">{{jumps}}</select><button id="dark" type="button" aria-pressed="false">Dark</button></div></header>
+<p class="how">Type a word in the glossary, or tap a group to go there. Find a sign by its picture and go on from one to the next. Play the film: until you tap, it is only a picture. Change the language in the middle of the text: the line that you read stays where it is.</p>
+<main>
+{{body}}
+</main>
+<script>
+{{script}}
+</script>
+</body>
+</html>

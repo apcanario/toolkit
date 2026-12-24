@@ -4,7 +4,7 @@
 - Pedro looks at "Form" on a phone: which look has the weakest field, and is the quiet button (a line under the word, no box) right.
 - esc, groovebox and each app with an instrument of the library: take the parts again (`python3 ui/take.py --into lib`), then a quick stroke does not take the next tap away. `core.js` changed.
 - Radar and bloom have one line more than the files of rdr, `noThrow()`: rdr takes them from `main` (its `rdr.patch` stays right), and its own touch pad needs the new `core.js` too.
-- A new part that a finger drags (the picked card, the filter rail) calls `noThrow(part, what)` in its `sync`, or it takes the next tap away; the test "a throw" at the end of `ui/tests/lib-steps.spec.ts` gets its line.
+- A new part that a finger drags calls `noThrow(part, what)` in its `sync`, or it takes the next tap away; the test "a throw" at the end of `ui/tests/lib-steps.spec.ts` gets its line. The picked card and the filter rail do not call it: nobody draws on them, a stroke there scrolls the page as on any words, and `noThrow()` would stop that scroll.
 - The native range has the same throw, and the library cannot stop it there: a tap that comes within a second of a quick drag on a slider can be lost in Chromium, on any page.
 - The portfolio takes the board again: all `board*` files (`board_form.js` and `board_form.html` are new), `frame.css`, `page.css`, `board.json`, and the looks.
 - Next rows of the review: C (pictures), D (order), then F (select, checkbox, radio, link, danger button): F has its place in "Form".
@@ -42,6 +42,15 @@
 - The front check takes longer: 155 seconds before, and 78 more for the parts beside the board, on four cores. If the CI job `ui` gets near its 20 minutes, look at the parts beside the board in one mode.
 - Not seen: a real phone, Safari and the WebKit of Playwright (it was not on the machine), a screen reader.
 
+**Trail reader, find-all, cited answer, line in place and work steps (2026-12-24, step I11):** `ui/lib/instruments/{trail-reader,find-all,cited-answer,line-in-place,work-steps}.js`, page `docs/plans/i11/library.html`.
+- Pedro plays the page on a phone: does the reader leave enough of the list free, is a number in a text easy to hit, and which look is the weakest.
+- The app that they come from can take all five with `ui/take.py`. What a person feels there today: `docs/plans/i11/cases.md`.
+- The found line and a scroll that still rolls: iOS can drop a move of the scroll then. Nobody saw it on a phone.
+- Not seen: WebKit (it runs in the CI only: read `board (webkit)` first), a real phone, a screen reader in use, Firefox.
+- After the review rlx, academy and esc were repaired, as the three weakest, and no reviewer saw that.
+- The tests with "CPU 6x" judge nothing on the machine of this step, with these parts or without: read them in the CI.
+- `swap-layout`: the board has five more tiles. The axe test went over its limit of 210 s here, with these parts and without, so its last looks were not judged; it is one test for each look now, and each width is two tests. All 33 pass here in 4.2 minutes.
+
 **Task cards, role rows, full filter and ladder (2026-12-24, step I9):** `ui/lib/instruments/{task-cards,role-rows,facets,ladder}.js`, page `docs/plans/i9/handbook.html`.
 - Pedro plays the page on a phone: is the sheet quick for a thumb, does the head of a long open card help, and which look is the weakest.
 - The handbook can take all four: `ui/take.py task-cards role-rows facets ladder`. What it feels today: `docs/plans/i9/cases.md`.
@@ -65,6 +74,13 @@
 - rstr, not repaired: when the files take longer than about 5 seconds (the limit of Chrome after a tap), the browser refuses the share sheet, and the page says nothing. `share()` gives false there, so the page could say it.
 - When a second app has a plugin that takes a file out of the phone app (groovebox has `TakePlugin.java`): `file-out-native.js`.
 - Not seen: a real share sheet, a real phone, Safari, Firefox.
+
+**Arcs, the swap, the picked card and the filter rail (2026-12-24, step I8):** `data-arcs` in `ui/lib/instruments/sphere.js`, `sphere-swap.js`, `picked-card.js`, `filter-rail.js`, page `docs/plans/i8/world2.html`.
+- Pedro plays the page on a phone: is the way of the two balls right, is the list of the rail too long, and which look is the weakest. Two design directors named eightbit two times, and once each wado, rlx and fantasy; they were drawn again after that, and no director saw it. Not done of what they said: the light card of rlx by night (the look has that panel in its own parts), and a lighter ground for eightbit.
+- An app takes them with `ui/take.py sphere sphere-swap picked-card filter-rail` and ties them by their events: 30 lines in `docs/plans/i8/page.js`.
+- A part is tried with four things that broke these: `fill()` in the listener of its own event, the part taken out of the page and put back, ids that are numbers, a mouse that closes and gives the focus back. The older instruments were not tried with them.
+- The portfolio takes the board again: all files of the board together.
+- Not seen: a real phone, above all the frames of the swap (14 to 33 a second here, with no graphics card and the CPU 6 times slower); a screen reader, a pen, Firefox. The way back of a phone closes the card by itself only where the browser has `CloseWatcher` (Chrome 126, Firefox 149, Safari 27.3, by the data of MDN); elsewhere the app calls `close()`. It was seen in Chromium only.
 
 **Radar, bloom and strip (2026-12-24, step LIB-R):** `ui/lib/instruments/{radar,bloom,strip}.js`, page `docs/plans/lib-r/parts.html`.
 - Pedro plays the page on a phone: is a hit quiet enough with all marks on, and which look is the weakest. The last director said eightbit, minimal and esc; they were drawn again after that, and no director saw it. scifi and fantasy have the same motif in all three parts: they wait for their new drawing.
@@ -98,11 +114,22 @@
 - The portfolio takes the board again: all files of the board together, `board_data.js` is new.
 - Not seen: a real phone, above all the frames of the ball with 3,000 points (here the browser paints with no graphics card); a screen reader, a pen, Firefox.
 
+**The parts of a book (2026-12-24, step I10):** `ui/lib/instruments/{glossary,picture-dictionary,film,language}`, page `docs/plans/i10/book.html`. 
+- Pedro opens the page on a phone: does he find a word, a sign and his place after a change of language, in each look?
+- **The handbook takes the four parts of a book** (`wado-ryu`, from the React source of its branch `restructure/W2`). `python3 <toolkit>/ui/take.py glossary picture-dictionary film language --into <its lib>`; each part is a `div` with the bare markup, made one time (`useRef`, `useEffect`), and `fill()` again when the language changes. React writes nothing in it.
+  - Glossary: `GLOSSARY` and `GLOSSARY_PT` become groups with an id and terms `{ id, term, meaning, group }` (`jp` is the term, `en` the meaning). The kanji can come later as `term`, then `jp` is the reading.
+  - Signs: `WKF_GESTURES` by sign and not by picture: `YAME (1/2)` and `(2/2)` are one sign with `pictures` in order. Write `looks` for each, in both languages. The pictures become files; they show a referee, so look at the rights of each.
+  - Film: `KATA_VIDEOS` and `KUMITE_VIDEOS` with `src` at youtube-nocookie.com, `page` at youtube.com, and a still as a file of the handbook, or none.
+  - Language: `setLang()` goes. In the listener of `change`: set `LANG` and draw with `flushSync`, so that the page is new before the listener ends; `changed` stores it. A group that is chosen is kept by its id.
+- `scroller()` of `finder.js` and `place.js` of I9 do the same thing: make them one when both are in `main`.
+- Weak: the faces of eightbit have no accents (á, ç, ü), so those letters come from another face. Repair it in `docs/plans/s16/eightbit_letters.py`.
+- Open, from the agent that tried to break them: at 400 % in a place with a height the head still takes two thirds of the view; two groups with the same id are not refused; a search by the sound of a word.
+- A test that is not stable: `lib-pads.spec.ts`, "drags over each pad and out of it". One move of the hand can come late when the machine has much work (1 of 5 runs; alone 4 of 4, as on `main`).
+- Not seen: Safari and WebKit (not on the machine of this step), a real phone, a screen reader, a real player of a video host, right to left in the looks.
+
 **The guides (2026-12-24, steps DS-1 and DS-2):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-2/guides.html`, the table `docs/plans/ds-2/which.md`.
 - DS-3 (the site, in the portfolio) can start: it reads the guides, `which.md` and the first examples.
-- The list of known gaps is empty. A new part (I8) brings its guide, and another guide names it, or rule 7 is red. It also wants a line in `which.md` and a hand in `prove.mjs`. sphere, thread, task cards, role rows, facets and ladder have all of it (step I9).
-
-- The list of known gaps is empty. A new part (I7, I8, I9) brings its guide, and another guide names it, or rule 7 is red. It also wants a line in `which.md` and a hand in `prove.mjs`. sphere, thread, radar, bloom and strip have theirs.
+- The list of known gaps is empty. A new part brings its guide, and another guide names it, or rule 7 is red. It also wants a line in `which.md` and a hand in `prove.mjs`.
 - After a change of a guide, or of the look of esc or ram: `python3 docs/plans/ds-2/build.py`, then `node docs/plans/ds-2/prove.mjs`. Neither is in the CI yet. For tabs and handpan also `python3 docs/plans/ds-1/build.py`, or `ui/test_guides.py` is red.
 - To repair in the guides of DS-1, with their page: `tabs`, second case: Sound and FX of rdr are no voices, write "one panel shows one group of settings at a time"; `handpan`, "the fields are choices of a form" sends to choice, and choice sends nothing with a form.
 - `prove.mjs`: the hand of the meter reads the peak at one moment and is red now and then; a second run is green.

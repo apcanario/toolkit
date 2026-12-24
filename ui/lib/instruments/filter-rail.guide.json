@@ -1,0 +1,24 @@
+{
+  "part": "filter-rail",
+  "is": "Which groups are seen, in one short row of marks; a tap opens the list in which one turns them on and off.",
+  "use_when": [
+    { "say": "five to twelve groups are seen at the same time, and which are on must be seen all the time", "seen": "docs/plans/i8/cases.md, rail 1: which groups are on, in one line" },
+    { "say": "a person looks at one group alone, and then wants all back", "seen": "docs/plans/i8/cases.md, rail 2: none, one, all" }
+  ],
+  "not_when": [
+    { "say": "there are three or four groups and nothing else to filter", "instead": "choice", "why": "all of them have room as buttons, and one tap less" },
+    { "say": "one of the groups is seen at a time", "instead": "tabs", "why": "here several are on together" },
+    { "say": "a person looks for one thing by its name", "instead": "field", "why": "a search is faster than a filter" },
+    { "say": "it is one setting that is on or off", "instead": "switch", "why": "a rail of one mark says nothing" }
+  ],
+  "app_gives": ["the groups with their counts, and more sections when it needs them", "a listener that puts the set on what is seen, and stores it", "the set of the last time", "what to show when nothing is on", "the words, when they are not English"],
+  "words": ["the name of a group has up to 20 letters", "a section has one noun as its name", "the two ways of an order have up to 12 letters: A to Z"],
+  "examples": [
+    { "name": "the beds of a garden", "good": true, "markup": "filter-rail.beds.html", "why": "five groups, a state and an order; the line under it says the set, so one sees that it is one event" },
+    { "name": "yes or no", "good": false, "markup": "filter-rail.bad-switch.html", "why": "one group that is on or off: a switch says it with no list" }
+  ],
+  "access": ["the rail says how many groups are on, and the browser says if the list is open", "each row says its name, its count and if it is on", "the focus is back on the rail when the list goes", "not tested: a person who uses it with a screen reader"],
+  "limits": ["12 groups on a phone; with more the marks are cut", "it needs a browser with popover: Safari 17, Chrome 114, Firefox 125", "a count is a text of the app: it does not change by itself when another section filters"],
+  "related": ["choice", "sphere", "field"],
+  "status": { "state": "trial", "since": "0b616dc", "reviewed": null }
+}

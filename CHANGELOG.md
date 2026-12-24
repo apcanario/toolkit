@@ -42,6 +42,14 @@
 - `ui/front-check.mjs` looks at them too, as at the others; a look can leave them out. The design tools ask a new product for the twelve parts of the switchboard only, as before.
 - What esc and ram do to take them, tried on copies of both: `docs/plans/lib-em/apps.md`.
 
+## 2026-12-24 — Step I11: the trail reader, find-all, the cited answer, the line in place and the work steps (no version)
+- `ui/lib/instruments/trail-reader.js`, `find-all.js`, `cited-answer.js`, `line-in-place.js` and `work-steps.js`, with layout, contract, bare markup and guide, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. What each look draws, and from which line: part 15 of `docs/plans/2026-12-23-components.md`.
+- `ui/lib/instruments/make.js`: the small functions that the parts with data share. They were in `role-rows.js`; `facets` and `ladder` do not bring the role rows any more.
+- `ui/lib/instruments/place.js` moves a scroll to the nearest dot of the screen: a line that is held was off by almost one before, and is now off by half of one.
+- On the switchboard: five more instruments, with invented data (`ui/gallery/board_reading.js`). A site that copies the board needs `board_reading.js` with the other files of the board.
+- The guides: lines in `which.md`, hands in `prove.mjs` and a place on `docs/plans/ds-2/guides.html` for the five. pager, sheet, field, disclosure and facets name the new parts.
+- `docs/plans/i11/library.html`: the page for the phone. `docs/plans/i11/faults.mjs`: planted faults, each found (`faults.txt`).
+
 ## 2026-12-24 — Step I9: the task cards, the role rows, the full filter and the ladder (no version)
 - `ui/lib/instruments/task-cards.js`, `role-rows.js`, `facets.js` and `ladder.js`, with layout, contract, bare markup and guide, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. What each look draws, and from which line: part 12 of `docs/plans/2026-12-23-components.md`.
 - `ui/lib/instruments/place.js`: what the finger is on stays where it is when something opens or closes; an address opens a thing; print shows all that folds.
@@ -68,6 +76,16 @@
 - **`pixelStage`, a fault:** the strips above and under the picture were stretched over the whole width of the canvas, so they stood beside the picture where pixels are left at its sides (at 393 by 873 with a ratio of 3: 3,198 wrong pixels of the screen, now 0). They go from `x` over `w * k`, and each corner has the pixel in it. Found in the game Pool of rlx, its item 29. No call has changed, `interface` stays 1.
 - `docs/plans/en5/page.mjs`: both in a real Chromium, by hand.
 - The template offers `file-out`. Its tests take 512 sets of engines.
+
+## 2026-12-24 — Step I8: arcs on the sphere, the swap, the picked card and the filter rail (no version)
+- `sphere`: `data-arcs` makes each link with a word an arc over the ball, quiet until its point is chosen or pointed at; a named point can have a `state` that is a form (a ring, a dashed ring, a hole); `scale: 'log'` for sizes that are amounts. Without them a sphere is drawn as before. New for a look: `ball.quiet`, `ball.form`, `ball.hush`, `ball.small`, `whole`.
+- `ui/lib/instruments/sphere-swap.js`, `picked-card.js` and `filter-rail.js`, with layout, contract, bare markup and guide, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. The model of each look: part 13 of `docs/plans/2026-12-23-components.md`. The cases that the guides name: `docs/plans/i8/cases.md`.
+- On the switchboard: three more tiles. A site that copies the board needs `board_build.py`, `board_data.js`, `board_instruments.js`, `board.js` and `board.json` together: a part that holds another one takes its drawing.
+- `docs/plans/i8/world2.html`: the page for the phone, the four parts tied in 30 lines of an app. `docs/plans/i8/faults.mjs`: 101 planted faults, each found. `docs/plans/i8/speed.mjs`: the frames on a phone profile.
+- `sphere` for an app that has it already: `fill()` can be called while an event is heard, and a flight goes on after it; two links between the same two points are one, with both words, so a point can have less links than before; the seventh group has the first colour again; the chosen point keeps the sign of its group in portfolio and minimal; the ball of rstr is another print for other groups; in a change of look a ball that is more than half out of view comes one frame later; after a mouse the focus brings no mark; after a finger the app can give the focus to something else, and the mouse events of the browser do not take it back.
+- The switchboard has 16 instruments: sphere, picked card, thread, filter rail and sphere swap stand last, a light one beside each heavy one.
+- `take.py --look` knows a part that holds another one: its markup and its CSS come with it. The least browsers of the instruments go up, for the filter rail is a native popover: Firefox 125 and Safari 17 (`ui/docs/data/browsers.json`).
+- The guides of the three are in `docs/plans/ds-2/which.md` and on the page of all guides. Its builder can show a part that holds another part.
 
 ## 2026-12-24 — The browser tests on more machines (no version)
 - `ci.yml`, job `board`: the tests of Chromium run in two parts and those of WebKit in four, each on a machine of its own. WebKit was stopped at its limit of 20 minutes with 480 tests, none of them red. No test is dropped: the parts together are all of them, and the time of a swap is still measured with no other test beside it.
@@ -111,6 +129,15 @@
 - The guides of the two, with examples that start themselves when they are copied. The cases that they name: `docs/plans/i7/cases.md`. Both are in `docs/plans/ds-2/which.md` and on the page of all guides.
 - On the switchboard: two more instruments, with the data of a garden (`ui/gallery/board_data.js`). A site that copies the board needs `board_data.js`, `board_build.py`, `board_instruments.js`, `board_compare.js` and `board.json` together.
 - `docs/plans/i7/world.html`: the page for the phone. `docs/plans/i7/faults.mjs`: planted faults, each found.
+
+## 2026-12-24 — Step I10: glossary, picture dictionary, film in its place, language switch (no version)
+- Four parts from the handbook of karate, `ui/lib/instruments/{glossary,picture-dictionary,film,language}.js`, with layout, contract, bare markup, guide and examples, drawn in all 14 looks, light and dark: one file for each look, `<look>/instruments/book.css`. How to use them: `ui/lib/README.md`, "The parts of a book". What is decided: the last part of `docs/plans/2026-12-23-components.md`.
+- `finder.js` and `finder.css`: what the glossary and the picture dictionary share. `ui/take.py` brings the parts that a part imports (the change is the one of the branch of I9).
+- On the switchboard: four more tiles. A site that copies the board needs `board_book.js`, `board_build.py`, `board_instruments.js` and `board.json` together. A drawing can have an `@font-face` of its own in `book.css`.
+- `docs/plans/i10/book.html`: the page for the phone. `docs/plans/i10/cases.md`: what the handbook does today, measured. `docs/plans/i10/faults.mjs`: 75 planted faults, each found by a test.
+- `docs/plans/ds-2/`: four needs and one pair more in `which.md`, and four hands in `prove.mjs`. The hand of the meter waits for the peak: before, it read it one time and too early, and failed 3 times of 8.
+- `ui/gallery/board.js`: tiles with the same CSS share one style sheet.
+- What an app does to take a part from this library in place of its own: `docs/NEXT.md`, "The handbook takes the four parts of a book".
 
 ## 2026-12-24 — Step DS-2: a guide for each part (no version)
 - 16 more guides: each of the 18 contracts has one. The list of known gaps is empty and stays empty, so rule 7 of `ui/guide-check.mjs` (another guide names the part) is a fault now. A guide with no contract is no longer counted by rule 7 too.
