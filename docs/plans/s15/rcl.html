@@ -402,6 +402,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .form .form-area { height: 92px; padding: 10px 0; line-height: 1.3; resize: none; }
 .form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block: auto; } .form-keys > .btn { min-height: 48px; padding: 0 6px; }
 .form-quiet { text-decoration: underline var(--hair); text-underline-offset: 6px; } .form-quiet:not(:active, :hover) { border-color: transparent; }
+/*form*/
 .p-ground { position: relative; }
 .p-ground > .plain { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px; font: 300 16px/1.45 var(--sans); letter-spacing: 0; color: var(--fg); }
 .plain :where(p, fieldset) { margin: 0; padding: 0; border: 0; min-width: 0; font: inherit; } :where(.plain legend) { margin: 0; padding: 0; font: inherit; }
@@ -3238,7 +3239,8 @@ function take(name, { css, markup, under, instruments: own }) {
   front.under = under;
   front.worn = {};
   for (const [part, { html, css }] of Object.entries(own ?? {})) if (instruments.bare[part]) { front.markup[part] = spread(html, instruments.bare[part]); front.worn[part] = sheetOf(css); }
-  front.sheet = sheetOf(css);
+  // the plain set of a form is a quarter of the CSS of a look: a grid without it changes its look about a tenth sooner
+  [front.sheet, front.form] = css.split('/*form*/').map(sheetOf);
 }
 for (const name of names) if (fronts[name].markup) take(name, { css: still.textContent, ...fronts[name] });
 
@@ -3279,21 +3281,22 @@ function dress(one, name) {
   }
   for (const old of stamped) old.remove();
 }
-const sheets = name => [...ALWAYS, fronts[name].sheet];
+/** `form`: with the sheet of the plain set (the group "Form"). */
+const sheets = (name, form) => [...ALWAYS, fronts[name].sheet, ...form && fronts[name].form ? [fronts[name].form] : []];
 /** The sheets of an instrument in a look, or nothing when the look does not draw it. */
 const worn = (name, part) => fronts[name].worn?.[part] && [PLAYED, ...sheets(name), fronts[name].worn[part]];
 /** Does a look draw this part, or this tile of the group "Form"? A look that is not here yet: nobody knows, so yes. */
 const draws = (name, part) => !fronts[name].markup || !!fronts[name].markup[part];
 const invented = name => !!fronts[name].invented;
 /** A root in another look. The live elements move to their new places; the focus and the caret stay. Nothing moves in the frame of the change: settled() ends that. */
-function wear(root, cells, name) {
+function wear(root, cells, name, form) {
   const focus = root.activeElement, caret = focus?.matches('input[type="text"], input[type="password"], input[type="search"], textarea') && [focus.selectionStart, focus.selectionEnd, focus.selectionDirection];
-  root.adoptedStyleSheets = [...sheets(name), CUT];
+  root.adoptedStyleSheets = [...sheets(name, form), CUT];
   for (const el of [...root.children]) if (el.matches('style, link')) el.remove();
   for (const one of cells) dress(one, name);
   if (focus && root.activeElement !== focus) { focus.focus({ preventScroll: true }); if (caret) focus.setSelectionRange(...caret); }
 }
-const settled = (root, name) => { if (root.adoptedStyleSheets.includes(CUT)) root.adoptedStyleSheets = sheets(name); };
+const settled = (root, name, form) => { if (root.adoptedStyleSheets.includes(CUT)) root.adoptedStyleSheets = sheets(name, form); };
 /** The page does not scroll behind an open sheet of this root. */
 const lock = root => { for (const sheet of root.querySelectorAll('dialog')) new MutationObserver(() => page.toggleAttribute('data-sheet-open', sheet.open)).observe(sheet, { attributeFilter: ['open'] }); };
 
@@ -3448,8 +3451,8 @@ if (root) {
     host.dataset.mode = now.mode;
     if (on === now.theme) return;
     const theme = on = now.theme;
-    wear(root, cells, theme);
-    requestAnimationFrame(() => setTimeout(() => { if (on === theme) settled(root, theme); }));
+    wear(root, cells, theme, true);
+    requestAnimationFrame(() => setTimeout(() => { if (on === theme) settled(root, theme, true); }));
   };
   const show = () => {
     section.hidden = !draws(now.theme, cells[0].part);
@@ -3829,7 +3832,7 @@ if (view) {
       for (const sheet of copy.querySelectorAll('dialog')) sheet.removeAttribute('open');
       copy.dataset.copy = '';
       root.append(copy);
-      cut(root, [...played ? worn(look, part) : sheets(look), ONE]);
+      cut(root, [...played ? worn(look, part) : sheets(look, !!formOf(part)), ONE]);
       dress(cellsOf(root)[0], look);
       one.stop = mount(root);
       lock(root);
