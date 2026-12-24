@@ -81,7 +81,7 @@ def moon():
     return webp(np.broadcast_to(rgb(58, 44, 28), sea.shape + (3,)), np.clip(sea * .85, 0, 1) * (r < R), 224, 40, 60)
 
 
-def phases(count=5, n=12):
+def phases(count=5, n=24):
     """The dark part of the moon at each page: its right limb, and the line where the light ends."""
     out = []
     for at in range(count):

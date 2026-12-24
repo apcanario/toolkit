@@ -25,6 +25,7 @@ await Promise.all(['dark', 'light'].map(async mode => {
     const out = [];
     for (const [name, css] of Object.entries(list)) for (const r of roots) for (const e of r.querySelectorAll(css)) {
       const b = e.getBoundingClientRect(), s = getComputedStyle(e), p = getComputedStyle(e, '::before'); if (b.width < 8 || e.matches(':disabled, :disabled *') || !e.checkVisibility({ visibilityProperty: true })) continue;
+      const box = e.closest('[data-el="years"]')?.getBoundingClientRect(); if (box && (b.top < box.top + 8 || b.bottom > box.bottom - 8 || !e.closest('[data-seen]'))) continue; // a year that is not in view
       const own = ['.v-thumb', '.sg-step', '.stave', '.mk'].some(c => e.matches(c)) && p.content !== 'none' ? { l: parseFloat(p.left), t: parseFloat(p.top), w: parseFloat(p.width), h: parseFloat(p.height) } : { l: 0, t: 0, w: b.width, h: b.height };
       out.push({ name, x: b.x + scrollX + own.l, y: b.y + scrollY + own.t, w: own.w, h: own.h, top: own.l || own.t ? p.borderTopLeftRadius : s.borderTopLeftRadius, foot: own.l || own.t ? p.borderBottomLeftRadius : s.borderBottomLeftRadius, on: ['aria-pressed', 'aria-checked', 'aria-current'].some(a => e.closest(`[${a}="true"]`)) });
     }
