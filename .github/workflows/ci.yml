@@ -99,6 +99,15 @@ jobs:
           python3 guard/fetch_browser.py chromium # a slow download of the packages is tried again
           npx playwright install --with-deps chromium
 
+      # a note and never red, until there is a version 0: then a change that is not in the changelog fails
+      - name: What an app must change (the contracts beside those of main)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch -q --depth=1 origin "$BASE"
+          node ui/breaking.mjs --since "$BASE" --github
+
       - name: Component kit (names and literals, gallery current, behaviour, rule pack on the gallery)
         run: |
           set -euo pipefail
