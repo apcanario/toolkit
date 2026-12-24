@@ -1,5 +1,11 @@
 # Next
 
+**The storage engine (2026-12-24, step EN3):** `engines/storage/`, from ram at `95a79eb`. No release, no tag.
+- The template: `storage` goes in the `choices` of `engines` in `copier.yml`, with a line in `src/main.ts.jinja`, and in `template/test_template.py` (the engines of `App`, 256 sets). The check `check` is red until then.
+- ram, after the merge, from `main`: `python3 ui/take.py --engines storage --into <ram>/www/engines`. The module is the same byte for byte; only `lock.json` is new. Its test that compares the copy with `docs/plans/ram-1/engines/` can then go.
+- groovebox and rstr keep their own storage (`docs/plans/2026-12-23-stacks.md`, part 3).
+- Not seen: a real phone, a phone with no room left.
+
 **The guides (2026-12-24, step DS-1):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-1/guides.html`.
 - DS-2 (16 guides) and DS-3 (the site, in the portfolio) start when the first app runs completely on the library. DS-2 takes each name out of `ui/guide-known.json`; when the list is empty rule 7 is a fault.
 - The guide of the sphere (step I7) has another form: on a branch with both steps `guide-check` is red until it is written in this one.

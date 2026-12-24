@@ -157,3 +157,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 2 guides, 16 known gaps (`ui/guide-known.json`). A planted fault for each rule, all found (`ui/guide-check.test.mjs`, `ui/tests/lib-guides.spec.ts`).
 - **Went wrong:** two sources of the plan were not true when the apps were opened. groovebox has no tabs for a screen reader: its row is a `nav`. In esc only the low note of the pan has a name, not each field. Both lines are corrected. A fresh reader chose the right part in 5 of 5 cases from the two guides, and named six lines that it did not understand; those are written again. The first run of the CI was red: a tool of `design/` counted a guide as a part.
 - **Picture:** `docs/plans/ds-1/guides.jpg`
+
+### EN3: the storage engine of ram
+- **Changed:** `engines/storage/`: one database in IndexedDB, with its versions and whole transactions. No change in `ui/`.
+- **Decision:** the module comes as ram wrote it. Lost: a change of it for the toolkit, which was not necessary.
+- **Numbers:** module sha256 `9dd87032…`, equal in the source and the copy of ram (commit `95a79eb`). Two cases added to the test; four planted faults, each found.
+- **Went wrong:** the interface file named an app with no public code. The template does not offer the engine yet, and its test is red for that.
+- **Picture:** none: an engine has no look.

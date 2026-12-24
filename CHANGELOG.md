@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 — Step EN3: the storage engine of ram (no version)
+- `engines/storage/`, from `docs/plans/ram-1/engines/storage/` of ram at `95a79eb`: `openDb(name, version, upgrade, idb?)` and `done(req)`. The module keeps its bytes.
+- Interface file: `apps` names ram, groovebox and rstr, each with the place of its code today. It takes the place of an app that has no public code yet.
+- The interface test has two cases more, from the tests of ram: a tab that lets go for a later version, and stores of key and value.
+- The template does not offer it yet: `template/test_template.py` is red until `copier.yml` and `src/main.ts.jinja` name it.
+
 ## 2026-12-24 — Step DS-1: the guide of a part, its check, and the first two (no version)
 - `<part>.guide.json` beside the contract says when to take a part, when to take another one, and what the app must bring. The form: `ui/guide.schema.json`. How to write one: `ui/guide.md`.
 - `ui/guide-check.mjs`: seven rules, each with a planted fault; a message names the file, the key and the repair. `ui/guide-known.json` holds the 16 parts with no guide yet, and can only get shorter. Rule 5, each example mounts, is `ui/tests/lib-guides.spec.ts`.
