@@ -1,0 +1,61 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/queued-switch.css">
+<style>
+/* a look draws the lamp. With no look these lines do: off is empty, on is full. Waiting has stripes: thin ones when it is off and comes, thick ones when it is on and goes */
+[data-el="switch"] { border: 1px solid; background: none; }
+[data-lamp] { border: 2px solid; }
+[aria-checked="true"] [data-lamp] { background: currentColor; }
+[data-waiting="on"] [data-lamp] { background: repeating-linear-gradient(45deg, currentColor 0 2px, transparent 2px 10px); }
+[data-waiting="off"] [data-lamp] { background: repeating-linear-gradient(45deg, currentColor 0 8px, transparent 8px 10px); }
+</style>
+
+<div style="height: 160px">
+<div data-part="queued-switch" data-el="queued-switch" data-words="Off|On|Next bar" aria-label="Voices">
+<div data-el="channel" data-value="110"><button data-el="switch" type="button" aria-checked="false"><i data-lamp></i></button><p data-el="words"><span data-el="label">Low</span><span data-el="state">Off</span></p></div>
+<div data-el="channel" data-value="277"><button data-el="switch" type="button" aria-checked="false"><i data-lamp></i></button><p data-el="words"><span data-el="label">High</span><span data-el="state">Off</span></p></div>
+</div>
+</div>
+<p>Tap one: it turns on beat 1. A second tap before that takes it back.</p>
+<p id="count"></p>
+
+<script type="module">
+import { bar } from './lib/instruments/queued-switch.js';
+import { mount } from './lib/core.js';
+
+const voices = document.querySelector('[data-part="queued-switch"]'), count = document.querySelector('#count'), playing = new Map();
+let sound, clock, beat;
+function tone(pitch, loud) {
+  const wave = new OscillatorNode(sound, { type: 'triangle', frequency: pitch }), level = new GainNode(sound, { gain: loud });
+  wave.connect(level).connect(sound.destination);
+  wave.start();
+  return { wave, level };
+}
+function tick() {
+  if (beat % 4 === 0) bar(voices); // the bar line: all that wait turn now
+  if (!playing.size && !voices.querySelector('[data-waiting]')) { // nobody plays: the clock stands still
+    clearInterval(clock);
+    clock = 0;
+    count.textContent = '';
+    return;
+  }
+  count.textContent = `Beat ${beat % 4 + 1}`;
+  const { wave, level } = tone(beat % 4 ? 880 : 1320, 0.15);
+  level.gain.exponentialRampToValueAtTime(0.0001, sound.currentTime + 0.06);
+  wave.stop(sound.currentTime + 0.06);
+  beat += 1;
+}
+voices.addEventListener('partchange', e => {
+  const { phase, on, value } = e.detail;
+  sound ??= new AudioContext();
+  sound.resume();
+  // the first tap starts the clock, and a click counts: 3, 4, and the bar
+  if (!clock) { beat = 2; clock = setInterval(tick, 500); }
+  if (phase !== 'turn') return;
+  if (on) return playing.set(value, tone(+value, 0.15));
+  const { wave, level } = playing.get(value);
+  level.gain.setTargetAtTime(0, sound.currentTime, 0.02);
+  wave.stop(sound.currentTime + 0.2);
+  playing.delete(value);
+});
+mount(document);
+</script>

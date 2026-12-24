@@ -21,6 +21,9 @@ import { openSound } from '../engines/sound-start.js';
 {%- if 'stage' in engines %}
 import { stage } from '../engines/stage.js';
 {%- endif %}
+{%- if 'storage' in engines %}
+import { done, openDb } from '../engines/storage.js';
+{%- endif %}
 {%- if 'wake-lock' in engines %}
 import { awake } from '../engines/wake-lock{% if 'android' in targets %}-native{% endif %}.js';
 {%- endif %}
@@ -38,6 +41,9 @@ level.addEventListener('change', () => localStorage.setItem(KEEP, JSON.stringify
 {%- endif %}
 {%- if 'clock' in engines or 'pitch' in engines %}
 const say = (words: string) => { el('say').textContent = words; };
+{%- endif %}
+{%- if 'storage' in engines %}
+const base = openDb(KEEP, 1, db => { db.createObjectStore('kept'); });
 {%- endif %}
 {%- if 'random' in engines %}
 const dice = rng(Date.now());
@@ -91,6 +97,9 @@ el('go').addEventListener('partchange', e => {
 {%- endif %}
 {%- if 'pitch' in engines %}
   say(on ? `${Math.round(tone())} Hz` : '');
+{%- endif %}
+{%- if 'storage' in engines %}
+  if (on) void base.then(b => b.run('kept', 'readwrite', async tx => { await done(tx.objectStore('kept').put(level.valueAsNumber, 'level')); }));
 {%- endif %}
 {%- if 'wake-lock' in engines %}
   void awake(on);
