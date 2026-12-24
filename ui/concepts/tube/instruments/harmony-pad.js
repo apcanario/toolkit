@@ -5,7 +5,7 @@ export const look = {
     const canvas = part.querySelector('canvas'), W = canvas.clientWidth, H = canvas.clientHeight, k = Math.min(2, devicePixelRatio || 1), g = canvas.getContext('2d'), top = canvas.getBoundingClientRect().top;
     if (!W) return;
     const lanes = [...part.querySelectorAll('[data-el="lane"]')].map(el => { const r = el.getBoundingClientRect(); return { el, y: r.top + r.height / 2 - top, wide: el.hasAttribute('data-wide'), xs: fingers.filter(f => f.lane === el).map(f => f.x * W) }; });
-    const s = getComputedStyle(part), [beam, far, hot, glow, signal] = ['beam', 'far', 'hot', 'glow', 'signal'].map(n => s.getPropertyValue(`--${n}`).trim()), mine = all.get(part) ?? all.set(part, new WeakMap()).get(part);
+    const s = getComputedStyle(part), [beam, far, hot, glow, signal] = ['beam', 'far', 'hot', 'glow', 'signal'].map(n => s.getPropertyValue(`--${n}`).trim()), thick = parseFloat(s.getPropertyValue('--thick')) || 2, mine = all.get(part) ?? all.set(part, new WeakMap()).get(part);
     if (canvas.width !== Math.round(W * k)) canvas.width = Math.round(W * k);
     if (canvas.height !== Math.round(H * k)) canvas.height = Math.round(H * k);
     g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, W, H); g.lineJoin = 'round';
@@ -19,7 +19,7 @@ export const look = {
       const swing = big * Math.min(1, long / 60) * Math.sin(now / 1000 * TURN * (5 + 9 * (1 - long / W)));
       for (let n = 1; n <= 48; n++) if (from + long * n / 48 > first) g.lineTo(from + long * n / 48, y + swing * Math.sin(Math.PI * n / 48) * Math.cos(n * .8));
       if (wide || b.held) { g.strokeStyle = glow; g.lineWidth = 8; g.stroke(); }
-      g.strokeStyle = b.held ? signal : wide ? beam : far; g.lineWidth = b.held ? 3 : wide ? 2 : 1; g.stroke();
+      g.strokeStyle = b.held ? signal : wide ? beam : far; g.lineWidth = b.held ? 3 : wide ? thick : 1; g.stroke();
       if (wide) { g.fillStyle = hot; for (const x of [2, W - 2]) { g.beginPath(); g.arc(x, y, 2.6, 0, 7); g.fill(); } }
     }
     return swings;

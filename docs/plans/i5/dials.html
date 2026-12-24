@@ -4521,7 +4521,7 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 [data-part="meter"] > [data-el="peak"] { height: 3px; opacity: clamp(0, calc(var(--peak, 0) * 1000), 1); translate: 0 calc(var(--peak, 0) * (3px - 100cqh)); }
 :host {
 --glass: #f0d188;
---haze: #f7e0a0;
+--haze: #f4da97;
 --back: #f6dfa0;
 --plate: #fbecb8;
 --words: #33170a;
@@ -4531,7 +4531,7 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 --far: rgba(125, 53, 16, 0.6);
 --deep: rgba(125, 53, 16, 0.34);
 --lit: rgba(186, 84, 20, 0.27);
---glow: rgba(255, 251, 222, 0.8);
+--glow: rgba(255, 252, 226, 0.55);
 --signal: #a81408;
 --alert: rgba(168, 20, 8, 0.16);
 --main: #8c3d12;
@@ -4539,6 +4539,7 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 --edge: rgba(240, 209, 136, 0);
 --rim: #e3bd68;
 --shade: rgba(222, 186, 106, 0.9);
+--thick: 2.7px;
 --face: "tube/Beam", "Segoe UI", sans-serif;
 --t-m: 14px;
 --t-l: 18px;
@@ -4569,6 +4570,7 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 --edge: rgba(0, 0, 0, 0.72);
 --rim: #24140a;
 --shade: rgba(6, 3, 1, 0.84);
+--thick: 2px;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; -webkit-tap-highlight-color: transparent; }
 i { display: block; font-style: normal; pointer-events: none; }
@@ -4580,7 +4582,7 @@ h2, h3 { font: inherit; }
 svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 path { fill: none; stroke: var(--far); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .off { stroke: var(--deep); } .thin { stroke: var(--beam); stroke-width: 1.250; } .mid { stroke: var(--beam); stroke-width: 1.1; opacity: .75; }
-.near { stroke: var(--beam); stroke-width: 2; } .halo { stroke: var(--glow); stroke-width: 7; } .tip { stroke: var(--hot); stroke-width: 4; } .now.near { stroke: var(--signal); } .now.tip { stroke: var(--signal); }
+.near { stroke: var(--beam); stroke-width: var(--thick); } .halo { stroke: var(--glow); stroke-width: 8; } .tip { stroke: var(--hot); stroke-width: 4; } .now.near { stroke: var(--signal); } .now.tip { stroke: var(--signal); }
 .solid { fill: var(--back); stroke: none; } .core, .fill { fill: var(--beam); stroke: none; }
 .cut { position: absolute; inset: 0; overflow: hidden; }
 .face { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; }

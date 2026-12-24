@@ -18,7 +18,7 @@ h2, h3 { font: inherit; }
 svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 path { fill: none; stroke: var(--far); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .off { stroke: var(--deep); } .thin { stroke: var(--beam); stroke-width: 1.250; } .mid { stroke: var(--beam); stroke-width: 1.1; opacity: .75; }
-.near { stroke: var(--beam); stroke-width: 2; } .halo { stroke: var(--glow); stroke-width: 7; } .tip { stroke: var(--hot); stroke-width: 4; } .now.near { stroke: var(--signal); } .now.tip { stroke: var(--signal); }
+.near { stroke: var(--beam); stroke-width: var(--thick); } .halo { stroke: var(--glow); stroke-width: 8; } .tip { stroke: var(--hot); stroke-width: 4; } .now.near { stroke: var(--signal); } .now.tip { stroke: var(--signal); }
 .solid { fill: var(--back); stroke: none; } .core, .fill { fill: var(--beam); stroke: none; }
 .cut { position: absolute; inset: 0; overflow: hidden; }
 /* a plate. Far, it is small, with one thin line; chosen, it stands near: large, lit, with a thick line and a thick foot. What one can take is as large as the near one, always */

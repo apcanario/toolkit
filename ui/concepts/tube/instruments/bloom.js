@@ -10,6 +10,7 @@ function pen(part, { w, h }) {
   g.setTransform(k, 0, 0, k, 0, 0);
   g.clearRect(0, 0, w, h);
   Object.assign(g, { globalAlpha: 1, lineWidth: 1, lineCap: 'butt', lineJoin: 'round' });
+  c.thick = parseFloat(style.getPropertyValue('--thick')) / 2 || 1; // by day a near line is thicker
   return [g, c];
 }
 /** A line of the bloom: voice k through the points. */
@@ -18,7 +19,7 @@ export const look = {
   frame(part, view) {
     const [g, c] = pen(part, view);
     if (!g) return;
-    const { h, w, head, y, lines, heights, stages, past, next, chosen } = view, line = (ink, wide) => { g.strokeStyle = ink; g.lineWidth = wide; g.stroke(); }, point = (x, v, r) => { g.beginPath(); g.arc(x, v, r, 0, 7); g.fill(); };
+    const { h, w, head, y, lines, heights, stages, past, next, chosen } = view, line = (ink, wide) => { g.strokeStyle = ink; g.lineWidth = ink === c.beam ? wide * c.thick : wide; g.stroke(); }, point = (x, v, r) => { g.beginPath(); g.arc(x, v, r, 0, 7); g.fill(); };
     // a stage begins at each post; the one that is picked is a plate
     for (const s of stages) {
       if (s.stage === chosen?.stage) { g.fillStyle = c.lit; g.fillRect(s.from + 2, 9, s.to - s.from - 4, h - 18); g.beginPath(); g.rect(s.from + 2, 9, s.to - s.from - 4, h - 18); line(c.beam, 2.5); g.fillStyle = c.beam; g.fillRect(s.from + 2, h - 15, s.to - s.from - 4, 6); }

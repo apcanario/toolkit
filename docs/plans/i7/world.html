@@ -8914,7 +8914,7 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 [data-part="thread"] [data-role="1"] { --sign: circle(50%); } [data-part="thread"] [data-role="2"] { --sign: inset(6%); } [data-part="thread"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="thread"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="thread"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="thread"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 :host {
 --glass: #f0d188;
---haze: #f7e0a0;
+--haze: #f4da97;
 --back: #f6dfa0;
 --plate: #fbecb8;
 --words: #33170a;
@@ -8924,7 +8924,7 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 --far: rgba(125, 53, 16, 0.6);
 --deep: rgba(125, 53, 16, 0.34);
 --lit: rgba(186, 84, 20, 0.27);
---glow: rgba(255, 251, 222, 0.8);
+--glow: rgba(255, 252, 226, 0.55);
 --signal: #a81408;
 --alert: rgba(168, 20, 8, 0.16);
 --main: #8c3d12;
@@ -8932,6 +8932,7 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 --edge: rgba(240, 209, 136, 0);
 --rim: #e3bd68;
 --shade: rgba(222, 186, 106, 0.9);
+--thick: 2.7px;
 --face: "tube/Beam", "Segoe UI", sans-serif;
 --t-m: 14px;
 --t-l: 18px;
@@ -8962,6 +8963,7 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 --edge: rgba(0, 0, 0, 0.72);
 --rim: #24140a;
 --shade: rgba(6, 3, 1, 0.84);
+--thick: 2px;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; -webkit-tap-highlight-color: transparent; }
 i { display: block; font-style: normal; pointer-events: none; }
@@ -8973,7 +8975,7 @@ h2, h3 { font: inherit; }
 svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 path { fill: none; stroke: var(--far); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .off { stroke: var(--deep); } .thin { stroke: var(--beam); stroke-width: 1.250; } .mid { stroke: var(--beam); stroke-width: 1.1; opacity: .75; }
-.near { stroke: var(--beam); stroke-width: 2; } .halo { stroke: var(--glow); stroke-width: 7; } .tip { stroke: var(--hot); stroke-width: 4; } .now.near { stroke: var(--signal); } .now.tip { stroke: var(--signal); }
+.near { stroke: var(--beam); stroke-width: var(--thick); } .halo { stroke: var(--glow); stroke-width: 8; } .tip { stroke: var(--hot); stroke-width: 4; } .now.near { stroke: var(--signal); } .now.tip { stroke: var(--signal); }
 .solid { fill: var(--back); stroke: none; } .core, .fill { fill: var(--beam); stroke: none; }
 .cut { position: absolute; inset: 0; overflow: hidden; }
 .face { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; }
@@ -9127,7 +9129,7 @@ i.leaf { --go: calc(var(--n) - var(--now, 1)); --deep-by: max(var(--go), -1 * va
 [data-part="thread"] [data-role="1"] { --sign: circle(50%); } [data-part="thread"] [data-role="2"] { --sign: inset(6%); } [data-part="thread"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="thread"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="thread"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="thread"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 :host {
 --glass: #f0d188;
---haze: #f7e0a0;
+--haze: #f4da97;
 --back: #f6dfa0;
 --plate: #fbecb8;
 --words: #33170a;
@@ -9137,7 +9139,7 @@ i.leaf { --go: calc(var(--n) - var(--now, 1)); --deep-by: max(var(--go), -1 * va
 --far: rgba(125, 53, 16, 0.6);
 --deep: rgba(125, 53, 16, 0.34);
 --lit: rgba(186, 84, 20, 0.27);
---glow: rgba(255, 251, 222, 0.8);
+--glow: rgba(255, 252, 226, 0.55);
 --signal: #a81408;
 --alert: rgba(168, 20, 8, 0.16);
 --main: #8c3d12;
@@ -9145,6 +9147,7 @@ i.leaf { --go: calc(var(--n) - var(--now, 1)); --deep-by: max(var(--go), -1 * va
 --edge: rgba(240, 209, 136, 0);
 --rim: #e3bd68;
 --shade: rgba(222, 186, 106, 0.9);
+--thick: 2.7px;
 --face: "tube/Beam", "Segoe UI", sans-serif;
 --t-m: 14px;
 --t-l: 18px;
@@ -9175,6 +9178,7 @@ i.leaf { --go: calc(var(--n) - var(--now, 1)); --deep-by: max(var(--go), -1 * va
 --edge: rgba(0, 0, 0, 0.72);
 --rim: #24140a;
 --shade: rgba(6, 3, 1, 0.84);
+--thick: 2px;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; -webkit-tap-highlight-color: transparent; }
 i { display: block; font-style: normal; pointer-events: none; }
@@ -9186,7 +9190,7 @@ h2, h3 { font: inherit; }
 svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 path { fill: none; stroke: var(--far); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .off { stroke: var(--deep); } .thin { stroke: var(--beam); stroke-width: 1.250; } .mid { stroke: var(--beam); stroke-width: 1.1; opacity: .75; }
-.near { stroke: var(--beam); stroke-width: 2; } .halo { stroke: var(--glow); stroke-width: 7; } .tip { stroke: var(--hot); stroke-width: 4; } .now.near { stroke: var(--signal); } .now.tip { stroke: var(--signal); }
+.near { stroke: var(--beam); stroke-width: var(--thick); } .halo { stroke: var(--glow); stroke-width: 8; } .tip { stroke: var(--hot); stroke-width: 4; } .now.near { stroke: var(--signal); } .now.tip { stroke: var(--signal); }
 .solid { fill: var(--back); stroke: none; } .core, .fill { fill: var(--beam); stroke: none; }
 .cut { position: absolute; inset: 0; overflow: hidden; }
 .face { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; }
@@ -10910,7 +10914,7 @@ const look = {
     if (b.links.length) line(far, 1, .4, () => { for (const l of b.links) b.bow(g, l, false); });
     b.dots(g, { front: false, pick: i => b.named[i], shape: (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * 1.4), paint(g, q, alpha) { g.globalAlpha = Math.min(.45, alpha * 1.3); g.fillStyle = beam; g.fill(); } });
     line(far, 1.2, 1, () => { for (const e of NET) b.line(g, e, true); });
-    line(b.ink('--glow'), 9, 1, () => g.arc(0, 0, R, 0, TAU)); line(beam, 2.2, 1, () => g.arc(0, 0, R, 0, TAU));
+    line(b.ink('--glow'), 9, 1, () => g.arc(0, 0, R, 0, TAU)); line(beam, parseFloat(getComputedStyle(part).getPropertyValue('--thick')) || 2, 1, () => g.arc(0, 0, R, 0, TAU));
     b.dust(g, { colour: () => beam });
     if (b.links.length) line(beam, 1.6, 1, () => { for (const l of b.links) b.bow(g, l, true); });
     const own = i => b.named[i] && i !== b.chosen, sign = (k, more) => (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * k + more), faint = a => b.dim > .4 && a < .34 ? .3 : 1;

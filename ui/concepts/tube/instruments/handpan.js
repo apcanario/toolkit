@@ -14,7 +14,7 @@ export const look = {
     if (one?.key !== key) {
       one = { key, on: Object.assign(document.createElement('canvas'), { width: w, height: h }) }; kept.set(canvas, one);
       const p = one.on.getContext('2d'); p.setTransform(k, 0, 0, k, M * k, M * k); p.lineJoin = 'round';
-      const line = (ink, wide) => { p.strokeStyle = ink; p.lineWidth = wide; p.stroke(); }, R = M * .965, up = M * .035, ribs = Math.max(1, fields.length - 1) * 4;
+      const thick = parseFloat(style.getPropertyValue('--thick')) / 2 || 1, line = (ink, wide) => { p.strokeStyle = ink; p.lineWidth = ink === c.beam ? wide * thick : wide; p.stroke(); }, R = M * .965, up = M * .035, ribs = Math.max(1, fields.length - 1) * 4;
       // the hull: its ribs go from the rim to the plate in the middle
       p.beginPath(); for (let i = 0; i < ribs; i++) { const a = (i + .5) / ribs * TAU, from = M * .3; p.moveTo(Math.cos(a) * from, Math.sin(a) * from - up * .2); p.quadraticCurveTo(Math.cos(a) * M * .7, Math.sin(a) * M * .7 - up * .9, Math.cos(a) * R, Math.sin(a) * R - up * .4); } line(c.far, 1);
       ring(p, 0, -up * .4, R); line(c.glow, 8); line(c.beam, 2.2);

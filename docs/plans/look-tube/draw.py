@@ -16,12 +16,13 @@ LOOK = Path(__file__).resolve().parents[3] / "ui/concepts/tube"
 # ---- colours and sizes: (day, night), or one for both ----
 TOKENS = {
     "colour": {
-        "glass": ("#f0d188", "#0a0603"), "haze": ("#f7e0a0", "#241206"), "back": ("#f6dfa0", "#120a04"), "plate": ("#fbecb8", "#160b04"),
+        "glass": ("#f0d188", "#0a0603"), "haze": ("#f4da97", "#241206"), "back": ("#f6dfa0", "#120a04"), "plate": ("#fbecb8", "#160b04"),
         "words": ("#33170a", "#ffe3a8"), "faint": ("#5f3717", "#e0a654"), "beam": ("#7d3510", "#ffb52e"), "hot": ("#2c1206", "#fff3d0"),
         "far": ("rgba(125, 53, 16, 0.6)", "rgba(230, 146, 52, 0.56)"), "deep": ("rgba(125, 53, 16, 0.34)", "rgba(214, 120, 44, 0.32)"), "lit": ("rgba(186, 84, 20, 0.27)", "rgba(204, 96, 28, 0.32)"),
-        "glow": ("rgba(255, 251, 222, 0.8)", "rgba(255, 150, 30, 0.36)"), "signal": ("#a81408", "#ff7350"), "alert": ("rgba(168, 20, 8, 0.16)", "rgba(255, 115, 80, 0.2)"),
+        "glow": ("rgba(255, 252, 226, 0.55)", "rgba(255, 150, 30, 0.36)"), "signal": ("#a81408", "#ff7350"), "alert": ("rgba(168, 20, 8, 0.16)", "rgba(255, 115, 80, 0.2)"),
         "main": ("#8c3d12", "#ffb52e"), "on-main": ("#fff2cf", "#1a0d00"), "edge": ("rgba(240, 209, 136, 0)", "rgba(0, 0, 0, 0.72)"), "rim": ("#e3bd68", "#24140a"), "shade": ("rgba(222, 186, 106, 0.9)", "rgba(6, 3, 1, 0.84)"),
     },
+    "line": {"thick": ("2.7px", "2px")},  # what is near: a dark line on a light ground looks thinner than a light one on a dark ground
     "type": {"face": '"tube/Beam", "Segoe UI", sans-serif', "t-m": "14px", "t-l": "18px"},
     "size": {"side": "12px"},
     "motion": {"near": "0.14s", "turn": "0.5s", "fold": "0.3s", "glide": "cubic-bezier(.2, .7, .2, 1)", "seat": "cubic-bezier(.2, 1.2, .4, 1)"},
@@ -43,7 +44,7 @@ def token(css):
 
 
 def tokens():
-    pick = lambda i: {n: token(v[i] if isinstance(v, tuple) else v) for n, v in TOKENS["colour"].items()}
+    pick = lambda i: {n: token(v[i] if isinstance(v, tuple) else v) for n, v in (TOKENS["colour"] | TOKENS["line"]).items()}
     rest = {n: token(v) for group in ("type", "size", "motion") for n, v in TOKENS[group].items()}
     doc = {"$extensions": {"com.apcanario.toolkit": {"format": "2025.10 subset", "targets": [{"set": "light", "at": [], "selector": ":host"}, {"set": "dark", "at": [], "selector": ':host([data-mode="dark"])'}],
                                                       "pairs": [dict(zip(("fg", "bg", "min"), p)) for p in PAIRS]}},
@@ -84,7 +85,7 @@ def tile(part, css, inside, after=""):
 
 def button():
     tri, bars = [(24, 10), (62, 32), (24, 54), (24, 10)], [[(22, 12), (35, 12), (35, 52), (22, 52), (22, 12)], [(47, 12), (60, 12), (60, 52), (47, 52), (47, 12)]]
-    sign = svg("".join(f'<g class="{css}"><path class="fill" d="{d(l)}"/>{near(l)}</g>' for css, l, p in (("go", [tri], tri), ("rest", bars, [p for b in bars for p in b[:4]]))), "sign", "0 0 80 64", False)
+    sign = svg("".join(f'<g class="{css}">{path(l, "halo")}<path class="fill" d="{d(l)}"/>{path(l, "near")}</g>' for css, l, p in (("go", [tri], tri), ("rest", bars, [p for b in bars for p in b[:4]]))), "sign", "0 0 80 64", False)
     tile("button", "keys", f'<button data-el="button" class="at start"></button>\n  <button data-el="button" class="at face repeat"></button><button data-el="button" class="at face later"></button>\n  <button data-el="button" class="play">{sign}</button>')
 
 

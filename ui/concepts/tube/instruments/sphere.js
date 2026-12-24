@@ -14,7 +14,7 @@ export const look = {
     if (b.links.length) line(far, 1, .4, () => { for (const l of b.links) b.bow(g, l, false); });
     b.dots(g, { front: false, pick: i => b.named[i], shape: (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * 1.4), paint(g, q, alpha) { g.globalAlpha = Math.min(.45, alpha * 1.3); g.fillStyle = beam; g.fill(); } });
     line(far, 1.2, 1, () => { for (const e of NET) b.line(g, e, true); });
-    line(b.ink('--glow'), 9, 1, () => g.arc(0, 0, R, 0, TAU)); line(beam, 2.2, 1, () => g.arc(0, 0, R, 0, TAU));
+    line(b.ink('--glow'), 9, 1, () => g.arc(0, 0, R, 0, TAU)); line(beam, parseFloat(getComputedStyle(part).getPropertyValue('--thick')) || 2, 1, () => g.arc(0, 0, R, 0, TAU));
     b.dust(g, { colour: () => beam });
     if (b.links.length) line(beam, 1.6, 1, () => { for (const l of b.links) b.bow(g, l, true); });
     const own = i => b.named[i] && i !== b.chosen, sign = (k, more) => (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * k + more), faint = a => b.dim > .4 && a < .34 ? .3 : 1;

@@ -10,6 +10,7 @@ function pen(part, { w, h }) {
   g.setTransform(k, 0, 0, k, 0, 0);
   g.clearRect(0, 0, w, h);
   Object.assign(g, { globalAlpha: 1, lineWidth: 1, lineCap: 'butt', lineJoin: 'round' });
+  c.thick = parseFloat(style.getPropertyValue('--thick')) / 2 || 1; // by day a near line is thicker
   return [g, c];
 }
 /** What stands still is drawn one time for each size and each set of inks. */
@@ -27,7 +28,7 @@ export const look = {
     if (!g) return;
     const { w, h, radius: R, rings, marks } = view, x0 = view.left + view.centre, y0 = view.top + view.centre, A = t => t * TAU - TAU / 4, at = (t, r) => [x0 + Math.cos(A(t)) * r, y0 + Math.sin(A(t)) * r];
     stands(g, `${w} ${h} ${rings.length} ${marks.length} ${c.beam}`, p => {
-      const line = (ink, wide) => { p.strokeStyle = ink; p.lineWidth = wide; p.stroke(); };
+      const line = (ink, wide) => { p.strokeStyle = ink; p.lineWidth = ink === c.beam ? wide * c.thick : wide; p.stroke(); };
       for (const [i, { radius: r }] of rings.entries()) { p.beginPath(); p.arc(x0, y0, r, 0, TAU); if (i === rings.length - 1) line(c.glow, 8); line(i === rings.length - 1 ? c.beam : c.far, i === rings.length - 1 ? 2 : 1.25); }
       p.beginPath(); for (let k = 0; k < marks.length; k++) { p.moveTo(...at(marks[k].at, R)); p.lineTo(...at(marks[k].at, R * 1.1)); } line(c.far, 1.25);
     });
