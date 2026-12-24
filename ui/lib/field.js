@@ -1,5 +1,6 @@
 // Field: a native text input or textarea. The library ties the label, the hint and the error to it, and shows the error when the browser says
 // that the value is not valid. The rule is a native one (required, pattern, type) or the app's own, given with setCustomValidity().
+// select.js takes the same behaviour for a native select: entry('select').
 import { all, define, give, idOf, isControlled, named, partOf, send, set } from './core.js';
 
 const judge = (el, late) => {
@@ -10,7 +11,8 @@ const judge = (el, late) => {
   if (valid !== error.hidden && (valid || late) && send(el, { valid })) error.hidden = valid;
 };
 
-define('field', {
+/** What a part with one entry does: its label, its hint, its error. `name`: the data-part. */
+export const entry = name => ({
   sync(el, root) {
     const input = named(el, 'input'), label = named(el, 'label'), error = named(el, 'error');
     if (!input) return;
@@ -24,9 +26,11 @@ define('field', {
     if (error) set(input, 'aria-invalid', wrong);
   },
   on: {
-    input(e) { judge(partOf(e, 'field'), false); },
-    change(e) { judge(partOf(e, 'field'), true); },
-    invalid(e) { judge(partOf(e, 'field'), true); },
-    reset({ target }) { setTimeout(() => { for (const el of all(target, '[data-part="field"]')) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
+    input(e) { judge(partOf(e, name), false); },
+    change(e) { judge(partOf(e, name), true); },
+    invalid(e) { judge(partOf(e, name), true); },
+    reset({ target }) { setTimeout(() => { for (const el of all(target, `[data-part="${name}"]`)) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
   },
 });
+
+define('field', entry('field'));
