@@ -177,6 +177,46 @@
    }
   },
   {
+   "part": "edit-list",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-beside.spec.ts",
+     "test": "list to edit: rename, move, remove, undo, add; the focus stays with the hand",
+     "say": "not pressed by a test: Tab from field to button"
+    },
+    "wcag": {
+     "state": "none",
+     "say": "axe does not look at the page of these parts"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "field",
    "kind": "part",
    "cells": {
@@ -208,6 +248,163 @@
      "state": "held",
      "by": "ui/tests/swap-layout.spec.ts",
      "test": "axe finds no fault in any look and mode, with the sheet, the toast and an error open too"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "fit",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "not needed",
+     "say": "the contract names no key"
+    },
+    "wcag": {
+     "state": "none",
+     "say": "axe does not look at the page of these parts"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "grouped-list",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-beside.spec.ts",
+     "test": "grouped list: the rest of one group, with the focus on the first row that comes; rows that come later count",
+     "say": "not pressed by a test: Space"
+    },
+    "wcag": {
+     "state": "none",
+     "say": "axe does not look at the page of these parts"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "hidden-controls",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-beside.spec.ts",
+     "test": "hidden controls: a touch on a free place hides, a touch brings back and does nothing else, the seconds hide, a no is asked again, a key brings back with the focus",
+     "say": "one key of all is pressed: Enter"
+    },
+    "wcag": {
+     "state": "none",
+     "say": "axe does not look at the page of these parts"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "long-press",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-beside.spec.ts",
+     "test": "long press: a hold, a key, and what is no hold; also on a tick row, which does not tick then"
+    },
+    "wcag": {
+     "state": "none",
+     "say": "axe does not look at the page of these parts"
     },
     "person": {
      "state": "none",
@@ -454,6 +651,44 @@
    }
   },
   {
+   "part": "tick-row",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "not needed",
+     "say": "a native button: Enter and Space are a tap"
+    },
+    "wcag": {
+     "state": "none",
+     "say": "axe does not look at the page of these parts"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "toast",
    "kind": "part",
    "cells": {
@@ -486,6 +721,46 @@
      "state": "held",
      "by": "ui/tests/swap-layout.spec.ts",
      "test": "axe finds no fault in any look and mode, with the sheet, the toast and an error open too"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "bands",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-beside.spec.ts",
+     "test": "bands: keys, the click of a screen reader, a note of the app, a part that the app draws",
+     "say": "not pressed by a test: Tab, that it is one stop; ArrowRight; ArrowLeft; Space"
+    },
+    "wcag": {
+     "state": "none",
+     "say": "axe does not look at the page of these parts"
     },
     "person": {
      "state": "none",
@@ -528,6 +803,44 @@
      "state": "held",
      "by": "ui/tests/board-instruments.spec.ts",
      "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "breath-ring",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "not needed",
+     "say": "the contract names no key"
+    },
+    "wcag": {
+     "state": "none",
+     "say": "axe does not look at the page of these parts"
     },
     "person": {
      "state": "none",
@@ -582,6 +895,51 @@
    }
   },
   {
+   "part": "facets",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/lib-handbook.spec.ts",
+     "test": "each word has 4.5 to 1 against what is behind it, 3 to 1 when it is large, also on a choice that is on and on one that leads to nothing",
+     "say": "the words are measured in each look; the marks and the edges differ with no colour, and their 3:1 is not measured"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/tests/lib-handbook.spec.ts",
+     "test": "a choice that is on or leads to nothing, a card that is open, and the focus",
+     "say": "the mark on a choice is seen in each look; its 3:1, and the mark on a group, are not measured"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-handbook.spec.ts",
+     "test": "each target is 44 px or more and takes the finger, no word is cut or out of its place, and all looks have the same targets in the same columns"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-facets.spec.ts",
+     "test": [
+      "with keys: the arrows choose in a group that takes one and step over what leads to nothing; in a group of many each choice is a stop",
+      "a search is a group: it waits for the end of a word, needs all words, and knows no accents and no capitals; Enter shows the list"
+     ],
+     "say": "not pressed by a test: Escape in the sheet of the filter"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "handpan",
    "kind": "instrument",
    "cells": {
@@ -611,6 +969,46 @@
      "state": "held",
      "by": "ui/tests/lib-handpan.spec.ts",
      "test": "keys: one tab stop, arrows go up and down in pitch, Enter and Space hit once, digits hit their field"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "ladder",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/lib-handbook.spec.ts",
+     "test": "each word has 4.5 to 1 against what is behind it, 3 to 1 when it is large, also on a choice that is on and on one that leads to nothing",
+     "say": "the words are measured in each look; the marks and the edges differ with no colour, and their 3:1 is not measured"
+    },
+    "focus": {
+     "state": "none",
+     "say": "the mark on a stage is not looked at"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-handbook.spec.ts",
+     "test": "each target is 44 px or more and takes the finger, no word is cut or out of its place, and all looks have the same targets in the same columns"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-ladder.spec.ts",
+     "test": "keys: the arrows, Home and End go from stage to stage, Enter opens; the app can refuse",
+     "say": "not pressed by a test: Tab from stage to stage; Space"
     },
     "wcag": {
      "state": "held",
@@ -745,6 +1143,80 @@
    }
   },
   {
+   "part": "role-rows",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/lib-handbook.spec.ts",
+     "test": "each word has 4.5 to 1 against what is behind it, 3 to 1 when it is large, also on a choice that is on and on one that leads to nothing",
+     "say": "the words are measured in each look; the marks and the edges differ with no colour, and their 3:1 is not measured"
+    },
+    "focus": {
+     "state": "none",
+     "say": "the mark on the key is not looked at"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-handbook.spec.ts",
+     "test": "each target is 44 px or more and takes the finger, no word is cut or out of its place, and all looks have the same targets in the same columns"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "none",
+     "by": "ui/tests/lib-tasks.spec.ts",
+     "test": [],
+     "say": "not pressed by a test: Tab to the key; Enter and Space on the key: both are native"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "scenes",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "none",
+     "say": "a picture behind other things: nobody measured the words that lie on it"
+    },
+    "focus": {
+     "state": "not needed",
+     "say": "it takes no focus"
+    },
+    "size": {
+     "state": "not needed",
+     "say": "nobody taps it"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "not needed",
+     "say": "it has no key"
+    },
+    "wcag": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "sphere",
    "kind": "instrument",
    "cells": {
@@ -854,6 +1326,45 @@
     "keys": {
      "state": "not needed",
      "say": "it has no key"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "task-cards",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/lib-handbook.spec.ts",
+     "test": "each word has 4.5 to 1 against what is behind it, 3 to 1 when it is large, also on a choice that is on and on one that leads to nothing",
+     "say": "the words are measured in each look; the marks and the edges differ with no colour, and their 3:1 is not measured"
+    },
+    "focus": {
+     "state": "none",
+     "say": "the mark on the head of a card is not looked at"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-handbook.spec.ts",
+     "test": "each target is 44 px or more and takes the finger, no word is cut or out of its place, and all looks have the same targets in the same columns"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-tasks.spec.ts",
+     "test": "with keys: Tab goes from card to card, Enter and Space open and close; the app can refuse"
     },
     "wcag": {
      "state": "held",

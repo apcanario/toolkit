@@ -47,7 +47,7 @@ export const SCRIPTS = [
 ];
 
 // names of the library that a browser has for another thing
-const OWN = ['level', 'ink', 'to', 'hand', 'turn'];
+const OWN = ['level', 'ink', 'to', 'hand', 'turn', 'in', 'address'];
 const extraOf = key => Object.keys(EXTRA).find(e => key === e || key.startsWith(`${e}.`));
 const list = (folder, end) => existsSync(folder) ? readdirSync(folder).filter(n => n.endsWith(end)).sort().map(n => join(folder, n)) : [];
 /** What a person takes, and its files. The starter has no tokens.css: a new look begins from it, and nobody takes it. */
