@@ -2,7 +2,7 @@
    Danger: two dark lines round it. Each other control has one thin line, and the red is the main button. */
 .p-ground { position: relative; }
 .p-ground > .plain { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px; font: 400 16px/1.45 var(--sans); letter-spacing: 0; color: var(--text-primary); }
-.plain :where(p, fieldset, legend) { margin: 0; padding: 0; border: 0; min-width: 0; font: inherit; }
+.plain :where(p, fieldset) { margin: 0; padding: 0; border: 0; min-width: 0; font: inherit; } :where(.plain legend) { margin: 0; padding: 0; font: inherit; }
 
 .p-hint { font-size: 14px; line-height: 1.35; color: var(--text-secondary); }
 

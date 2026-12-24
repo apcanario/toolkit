@@ -41,7 +41,7 @@ const HANDLED = {
   slider: 'rest focus dragging disabled minimum maximum', tabs: 'rest hover focus pressed chosen disabled|panel off', disclosure: 'closed open hover focus pressed',
   pager: 'rest hover focus pressed|at an end', field: 'rest hover focus empty disabled|not valid|read only', row: 'rest current|when it holds an a or a button',
   card: 'rest|when it is an a or a button', sheet: 'closed open opening closing backdrop', toast: 'closed open opening closing',
-  select: 'rest hover focus disabled|nothing chosen|not valid', checkbox: 'rest on hover focus pressed disabled|some of them', radio: 'rest chosen hover focus pressed disabled',
+  select: 'rest hover focus disabled|nothing chosen|not valid|nothing chosen, not valid', checkbox: 'rest on hover focus pressed disabled|some of them', radio: 'rest chosen hover focus pressed disabled',
   link: 'rest hover focus pressed visited|leaves the site', danger: 'rest|of keep and act', search: 'rest hover focus empty disabled|with nothing to clear', alert: 'information success warning fault',
   table: 'rest hover focus pressed|sorted up|sorted down|focus of the box',
   'text-field': 'rest hover focus empty disabled|not valid|read only', 'typed-fields': 'rest hover focus', 'fixed-fields': 'rest focus', 'form-buttons': 'rest hover focus pressed disabled busy',

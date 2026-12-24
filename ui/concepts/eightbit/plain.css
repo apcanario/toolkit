@@ -2,7 +2,7 @@
    Danger: a door with no arch: a square frame, and a second one in it. Each other control here has the top of a window. Yellow is what is on, and the hue is the wall. */
 .p-ground { position: relative; }
 .p-ground > .plain { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px; font: var(--t-1)/20px var(--slim); letter-spacing: 0; color: var(--fg); inset: 4px; padding: 12px; background: var(--bg); }
-.plain :where(p, fieldset, legend) { margin: 0; padding: 0; border: 0; min-width: 0; font: inherit; }
+.plain :where(p, fieldset) { margin: 0; padding: 0; border: 0; min-width: 0; font: inherit; } :where(.plain legend) { margin: 0; padding: 0; font: inherit; }
 
 .p-hint { font-size: var(--t-1); line-height: 1.35; color: var(--fg); }
 
@@ -87,6 +87,7 @@
 
 .p-grid button:active { background: var(--bg); color: var(--fg); } .p-grid button:focus-visible { outline: 4px solid var(--fg); outline-offset: -5px; }
 @media (hover: hover) { .p-grid button:hover:not(:active) { text-decoration: underline; text-underline-offset: 4px; } }
+.p-pick[aria-invalid="true"]:has(option[value=""]:checked) { color: color-mix(in srgb, var(--bg) 78%, var(--fg)); }
 :host([data-mode="dark"]) .p-link:is(:visited, [data-visited]) { color: var(--lamp); }
 .p-grid button:focus-visible { outline-color: var(--bg); }
 .p-grid caption { padding-left: 12px; } .p-grid :is(td, button) { padding-inline: 9px; } .p-grid tr > :first-child button { padding-left: 12px; } .p-grid button { gap: 5px; }

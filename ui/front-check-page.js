@@ -114,7 +114,7 @@ const TAKES = {
   slider: { input: ['focus', 'dragging', 'disabled', 'minimum', 'maximum'] }, tabs: { tab: [...PRESS, 'chosen', 'disabled'] },
   disclosure: { summary: [...PRESS, 'open'] }, pager: { step: [...PRESS, 'at an end'] },
   field: { input: ['hover', 'focus', 'empty', 'not valid', 'disabled', 'read only'] }, row: { row: ['current'] }, card: {}, sheet: {}, toast: {},
-  select: { input: ['hover', 'focus', 'nothing chosen', 'not valid', 'disabled'] }, checkbox: { box: [...PRESS, 'on', 'some of them', 'disabled'] }, radio: { box: [...PRESS, 'chosen', 'disabled'] },
+  select: { input: ['hover', 'focus', 'nothing chosen', 'not valid', 'nothing chosen, not valid', 'disabled'] }, checkbox: { box: [...PRESS, 'on', 'some of them', 'disabled'] }, radio: { box: [...PRESS, 'chosen', 'disabled'] },
   link: { link: [...PRESS, 'visited'] }, danger: {}, search: { input: ['hover', 'focus', 'empty', 'disabled'], clear: PRESS }, alert: {}, table: { table: ['focus'], head: [...PRESS, 'sorted up', 'sorted down'] },
   'text-field': { input: ['hover', 'focus', 'empty', 'not valid', 'disabled', 'read only'] }, 'typed-fields': { input: ['hover', 'focus'] }, 'fixed-fields': { input: ['focus'] },
 };
@@ -134,7 +134,7 @@ const APPLY = {
   focus: el => el.focus(),
   disabled: el => { el.disabled = true; }, busy: el => put(el, 'aria-busy', true), 'at an end': el => put(el, 'aria-disabled', true),
   on: el => turn(el, true), chosen: el => turn(el, true), current: el => { for (const o of all('[aria-current]')) put(o, 'aria-current', null); put(el, 'aria-current', true); }, open: el => { el.parentElement.open = true; },
-  'nothing chosen': el => { el.value = ''; }, visited: el => put(el, 'data-visited', ''), 'some of them': el => { el.checked = false; el.indeterminate = true; },
+  'nothing chosen': el => { el.value = ''; }, 'nothing chosen, not valid': el => { el.value = ''; put(el, 'aria-invalid', true); }, visited: el => put(el, 'data-visited', ''), 'some of them': el => { el.checked = false; el.indeterminate = true; },
   'sorted up': el => put(el.closest('th'), 'aria-sort', 'ascending'), 'sorted down': el => put(el.closest('th'), 'aria-sort', 'descending'),
   minimum: el => value(el, el.min), maximum: el => value(el, el.max),
   empty: el => { el.placeholder = el.value; el.value = ''; }, 'read only': el => { el.readOnly = true; },

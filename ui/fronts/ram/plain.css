@@ -2,7 +2,7 @@
    Danger: a line of 5 px, where each other control has 2 or 3, and no hue: the red here is the name of a category. */
 .p-ground { position: relative; }
 .p-ground > .plain { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px; font: 400 17px/1.35 var(--body); letter-spacing: 0; color: var(--text); }
-.plain :where(p, fieldset, legend) { margin: 0; padding: 0; border: 0; min-width: 0; font: inherit; }
+.plain :where(p, fieldset) { margin: 0; padding: 0; border: 0; min-width: 0; font: inherit; } :where(.plain legend) { margin: 0; padding: 0; font: inherit; }
 .p-hint { margin-top: 4px; }
 .p-hint { font-size: 15px; line-height: 1.35; color: var(--text); }
 

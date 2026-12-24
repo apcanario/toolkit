@@ -2,7 +2,7 @@
    Danger: a line of 3 px, the one thick line in a look of hairlines. Red is the point that is picked, so it cannot say danger. */
 .p-ground { position: relative; }
 .p-ground > .plain { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px; font: 300 16px/1.45 var(--sans); letter-spacing: 0; color: var(--fg); }
-.plain :where(p, fieldset, legend) { margin: 0; padding: 0; border: 0; min-width: 0; font: inherit; }
+.plain :where(p, fieldset) { margin: 0; padding: 0; border: 0; min-width: 0; font: inherit; } :where(.plain legend) { margin: 0; padding: 0; font: inherit; }
 .p-set > legend { text-transform: uppercase; letter-spacing: .12em; }
 .p-hint { font-size: 14px; line-height: 1.35; color: var(--fg); }
 

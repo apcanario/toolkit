@@ -58,7 +58,7 @@ def page() -> str:
         css = look.css if ".p-ground" in look.css else look.css + board_build.small((look.folder / "plain.css").read_text("utf-8"))
         tiles = dict((p, tile(look, p, bare)) for p, bare in PARTS)
         lock = '<i class="lock"></i>' if name == "scifi" else '<i class="glow vein-after"></i>' if name == "fantasy" else ""
-        send = f'<div class="send p-ground"><div class="plain"><button type="submit" class="{MAIN[name]}">{lock}Book the room</button></div></div>'
+        send = f'<div class="send p-ground{" red" if name == "academy" else ""}"><div class="plain"><button type="submit" class="{MAIN[name]}">{lock}Book the room</button></div></div>'
         looks[name] = {"word": look.word, "css": css, "html": tiles["search"] + tiles["table"] + '<form id="book" novalidate>' + tiles["select"] + tiles["radio"] + tiles["checkbox"] + tiles["link"] + f'{send}<div id="said" role="status" tabindex="-1"></div></form>' + tiles["danger"],
                        "alerts": {k: alert(look, k) for k in ALERTS}}
     lib = board_build.joined([UI / "lib" / "core.js", *(UI / "lib" / f"{p}.js" for p in ("button", "select", "checkbox", "search", "table"))])
@@ -72,12 +72,14 @@ FRAME = """
 :host { all: initial; display: block; }
 [data-cell], .send { all: initial; display: block; }
 [data-cell] > .p-ground, #said > .p-ground { display: block; padding: 0; container-type: inline-size; height: auto; }
-[data-cell] > .p-ground > .plain { position: static !important; }
+[data-cell] > .p-ground :is(.plain, .form, .cells) { position: static !important; height: auto; }
+[data-cell] > .p-ground > .cells { width: auto; margin: 0; }
+[data-cell] > .p-ground.form, [data-cell] > .p-ground .form { padding: 16px; }
 [data-cell] > .p-ground > .plain { padding-bottom: 24px; }
 [data-cell="table"] > .p-ground > .p-table { position: static; max-height: 420px; }
 #book { display: grid; gap: 12px; } .all { display: grid; gap: 12px; }
 #said:empty { display: none; }
-.send > .plain { display: grid; padding: 0; background: none; border-radius: 0; } .send button { width: auto; min-height: 56px; }
+.send > .plain { display: grid; padding: 0; background: none; border-radius: 0; } .send button { width: auto; min-height: 56px; } .send .arch { padding-inline: 16px; } .send .block { font-size: 24px !important; line-height: 1 !important; }
 """
 PAGE = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A form of the plain set</title><link rel="icon" href="data:,">
 <style>
@@ -106,7 +108,7 @@ function show() {{
   stop();
   host.dataset.mode = document.body.dataset.mode = mode.getAttribute('aria-pressed') === 'true' ? 'dark' : 'light';
   const sheet = css => {{ const s = new CSSStyleSheet(); s.replaceSync(css); return s; }};
-  root.adoptedStyleSheets = [sheet(base), sheet(looks[look.value].css), sheet('.p-ground > .plain {{ position: static !important; }}')];
+  root.adoptedStyleSheets = [sheet(base), sheet(looks[look.value].css), sheet('.p-ground > :is(.plain, .form) {{ position: static !important; }}')];
   root.innerHTML = `<div class="all">${{looks[look.value].html}}</div>`;
   stop = $core.mount(root);
   say('info');
