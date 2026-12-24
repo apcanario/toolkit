@@ -253,6 +253,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** four rounds with eight art directors and three people who saw pictures only. The first drew "6.5, no" twice: the day was the night in another colour. The night got a yes and 7.5 from one of the two directors in each round after that; the day went from 5.5 to 6.5 and got one narrow yes at the end. A repair for one director was a fault for the next one two times: words that stop a line were "a box cut out", and lines that fade behind words were "a smudge". Then Pedro asked for one family of colour, and the day was drawn again: four new reviewers were asked first if the two are the same machine, and all said yes. The night got 8 from each, the day 6 to 7: the first ochre looked like old paper, because its edge and its halo were darker than the ground. Two classes had the same name in two parts, and the button of a sheet filled the whole sheet.
 - **Picture:** `docs/plans/look-tube/all.jpg`
 
+### LOOK-TUBE, the parts of the fourth train
+- **Changed:** 20 more parts in `ui/concepts/tube/`: the plain set of a form, four of a book, five for reading, the two globes, the picked card, the filter rail, and the arcs.
+- **Decision:** danger is a shaft of two frames and not red; the wire of the globe goes back when it has arcs. Lost: arcs and wire of one weight, a tangle; a filled row for each filter that is on, a brown wall; three low equal posts for "not in order", which read as an ellipsis.
+- **Numbers:** the front check has 0 faults on 34 parts and tiles, in 2 modes; 41 of 41 specs of contrast, of forms with no colour and of arcs, with `minimal` and `tube` alone.
+- **Went wrong:** the first drawing had an arc behind the ball that was stronger than one in front, a focus mark that the strip cut off, and a plate that was too dark by night. The first run in WebKit found four faults in parts that were ready before.
+- **Picture:** `docs/plans/look-tube/new-parts.jpg`
+
 ### DS-4: how somebody else makes a look
 - **Changed:** a starter look that is plain on purpose, a recipe in two levels (`ui/docs/pages/make-a-look.md`), and the front check for a folder from outside, with a page that shows each fault in a picture and says the repair.
 - **Decision:** a starter, a recipe and a check. Lost: a theme builder, which can make a tint and no look (part 3 of the plan). Pedro's rule of the signature is in the recipe: a look is loud on a few parts and speaks by small means on the others; a small control is never made large to show it.
