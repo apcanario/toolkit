@@ -2,8 +2,8 @@
   "part": "sphere",
   "is": "A ball of linked things in a few groups, that a person turns by hand to walk from one thing to the next.",
   "use_when": [
-    { "say": "a person looks round with no question in mind, and goes from a thing to what is linked to it", "seen": "docs/plans/s15/pairs.md, row card: the picked point with thin lines to other points" },
-    { "say": "the groups, and how full each is, must be seen at one look", "seen": "docs/plans/s15/pairs.md, row choice: the filter of the groups and the picked point of the sphere" }
+    { "say": "a person looks round with no question in mind, and goes from a thing to what is linked to it", "seen": "docs/plans/i7/cases.md, sphere 1: from a point to what is linked to it" },
+    { "say": "the groups, and how full each is, must be seen at one look", "seen": "docs/plans/i7/cases.md, sphere 2: the groups at one look, and one put away" }
   ],
   "not_when": [
     { "say": "a person looks for one thing by its name", "instead": "field", "why": "a search is faster; the ball shows ten names at a time" },

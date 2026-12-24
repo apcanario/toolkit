@@ -2,8 +2,8 @@
   "part": "thread",
   "is": "A line of years down the page: it shows which were full and which were empty, and each year opens in its place.",
   "use_when": [
-    { "say": "things have dates over many years, and a person goes down them in order", "seen": "docs/plans/2026-12-23-components.md, part 1, row timeline, era ribbon: learning kit/viz.py:741 at f81a4d8" },
-    { "say": "a year must open in its place, with the others still there", "seen": "docs/plans/s15/pairs.md, row disclosure: the disc that turns from full to a ring" }
+    { "say": "things have dates over many years, and a person goes down them in order", "seen": "docs/plans/i7/cases.md, thread 1: many years in order, full ones and empty ones" },
+    { "say": "a year must open in its place, with the others still there", "seen": "docs/plans/i7/cases.md, thread 2: one year opens between the others" }
   ],
   "not_when": [
     { "say": "all is in one month or one day", "instead": "row", "why": "one year is one disc: there is nothing to compare" },

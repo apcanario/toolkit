@@ -1,3 +1,8 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/instruments.css">
+<link rel="stylesheet" href="./lib/instruments/thread.css">
+
+<div style="height: 480px">
 <div data-part="thread" data-el="thread" aria-label="Garden diary" data-gaps>
 <div data-el="head"><p data-el="title">Diary</p><button data-el="turn" type="button">Oldest first</button></div>
 <ol data-el="years"></ol>
@@ -22,3 +27,11 @@
 }
 </script>
 </div>
+</div>
+
+<script type="module">
+import './lib/instruments/thread.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

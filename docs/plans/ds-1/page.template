@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Two guides</title>
+<style>
+{{css}}
+{{faces}}
+</style>
+</head>
+<body>
+<header><h1>Two guides</h1><button id="dark" type="button" aria-pressed="false">Dark</button></header>
+<main>
+<p class="how">Each guide beside its first example, live in two looks. The handpan sounds when you tap it.</p>
+{{body}}
+</main>
+<script>
+{{script}}
+</script>
+</body>
+</html>

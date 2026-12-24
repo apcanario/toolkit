@@ -2,9 +2,17 @@
 
 ## 2026-12-24 — Step I7: the data sphere and the timeline thread (no version)
 - `ui/lib/instruments/sphere.js` and `thread.js`, with layout, contract and bare markup, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. What the ball is in each look: part 10 of `docs/plans/2026-12-23-components.md`.
-- `ui/lib/instruments/<part>.guide.json`: when to use a part, when not and what instead, what the app must give, its limits, with examples that work when they are copied. These two have one; the older parts have none yet.
+- The guides of the two, with examples that start themselves when they are copied. The cases that they name: `docs/plans/i7/cases.md`.
 - On the switchboard: two more instruments, with the data of a garden (`ui/gallery/board_data.js`). A site that copies the board needs `board_data.js`, `board_build.py`, `board_instruments.js`, `board_compare.js` and `board.json` together.
 - `docs/plans/i7/world.html`: the page for the phone. `docs/plans/i7/faults.mjs`: planted faults, each found.
+
+## 2026-12-24 — Step DS-1: the guide of a part, its check, and the first two (no version)
+- `<part>.guide.json` beside the contract says when to take a part, when to take another one, and what the app must bring. The form: `ui/guide.schema.json`. How to write one: `ui/guide.md`.
+- `ui/guide-check.mjs`: seven rules, each with a planted fault; a message names the file, the key and the repair. `ui/guide-known.json` holds the 16 parts with no guide yet, and can only get shorter. Rule 5, each example mounts, is `ui/tests/lib-guides.spec.ts`.
+- The guides of tabs and handpan. Their examples start themselves; the first one of the handpan makes a sound when it is copied.
+- `docs/plans/ds-1/guides.html`: the two guides beside their live part in two looks. It is a test page, not the site.
+- `ui/front-check.mjs` and `design/front.py` do not take a guide for a contract.
+- `portfolio/notes.md`: the record of the library since 22 December. A step that changes `ui/` adds its block.
 
 ## 2026-12-24 — Step I6: the step grid and the queued switch (no version)
 - `ui/lib/instruments/step-grid.js` and `queued-switch.js`, with layout, contract and bare markup, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. The model of each look: part 9 of `docs/plans/2026-12-23-components.md`.

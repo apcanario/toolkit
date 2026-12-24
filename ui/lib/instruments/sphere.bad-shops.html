@@ -1,3 +1,8 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/instruments.css">
+<link rel="stylesheet" href="./lib/instruments/sphere.css">
+
+<div style="height: 480px">
 <div data-part="sphere" data-el="sphere" aria-label="Shops">
 <p data-el="title">Shops</p>
 <p data-el="note">Tap a shop</p>
@@ -25,3 +30,11 @@
 }
 </script>
 </div>
+</div>
+
+<script type="module">
+import './lib/instruments/sphere.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

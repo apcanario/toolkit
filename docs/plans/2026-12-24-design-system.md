@@ -326,11 +326,20 @@ Five steps. A session is one run with one pull request. "Top" is the strongest m
 
 | Step | What | Sessions, model | Touches | Beside what |
 |---|---|---|---|---|
-| **DS-1** | the guide form: schema, `ui/guide-check.mjs` with a list of known gaps, the two guides of part 2 with their example files | 1, standard | new files in `ui/lib/` and `ui/`; one test more; CI | starts when I6 (pull request 67) is merged; runs beside I7 |
+| **DS-1** (done, 2026-12-24) | the guide form: schema, `ui/guide-check.mjs` with a list of known gaps, the two guides of part 2 with their example files | 1, standard | new files in `ui/lib/` and `ui/`; one test more; CI | starts when I6 (pull request 67) is merged; runs beside I7 |
 | **DS-2** | the guides of the parts that exist: (a) the 12 standard parts, (b) the instruments. Each line has its source. A fresh reader checks each guide against its source, and tries to choose a part from `not_when` alone | 2: standard for (a), top for (b), where there is no other system to learn from | only new `*.guide.json` and example files | beside I8. No other session edits these files |
-| **DS-3** | the site: a page for each part (live in all looks, from the switchboard functions), "which part do I need?" from `not_when`, foundations, install, limits; and `llms.txt`, the `.md` twins, `parts.json`, the skill file | 2, standard | a new folder (`ui/docs/`), which calls `board_build`; a Pages workflow | beside I9. It reads the gallery and does not change it |
+| **DS-3** | the site, in the portfolio (`/systems/`), built here and taken by its pin: a page for each part (live in all looks, from the switchboard functions), "which part do I need?" from `not_when`, foundations, install, limits; and `llms.txt`, the `.md` twins, `parts.json`, the skill file | 2, standard | a new folder (`ui/docs/`), which calls `board_build`; no Pages workflow. The portfolio changes its pin and shows it | beside I9. It reads the gallery and does not change it |
 | **DS-4** | theming: the starter look, the recipe, the front check for one folder from outside with the seven additions of part 3 | 4, standard; top for the starter look | `ui/front-check*`, `ui/concepts/starter/` | **not beside** a batch that adds a rule to the front check: between two batches |
 | **DS-5** | the release as version 0: `take.py` brings contract and guide and fetches from a tag; `ui-v0.x.y` and `ui/CHANGELOG.md`; the breaking-change check; the browser table, with Firefox in the run or "not tested"; the access table; where each font subset comes from; the name | 2, standard, and your answers | `ui/take.py`, CI, the site | after DS-3; before or after DS-4 |
+
+**Pedro's answers, 24 December: go for all five steps.** DS-2 and DS-3 start when the first app runs completely on the library.
+
+**What DS-1 changed in the form** (part 2 is the plan; `ui/guide.schema.json` and `ui/guide.md` are the form now):
+- An example is a whole piece: its styles, its markup and the script that mounts it. So the first one works when it is copied. The bare markup of a part does nothing alone. The names are `<part>.<name>.html`.
+- Rule 7 (nobody can find the part) is a note while the list of known gaps has a name in it, and a fault when it is empty: with 16 guides missing, no part could pass.
+- `instead` can name a form only when the guide of that part has it. `native:` can say a type: `native:input[type=date]`.
+- Two `seen` lines of the examples were not true and are corrected: groovebox has a `nav` and no tabs with a role; in esc only the low note of the pan has a name.
+- A case that only an app shows that is not public: a line in a plan here, with no name of the app, is its source.
 
 **About 11 sessions.** It is an estimate. DS-4 is the least sure: seven additions to a check, one look and one page.
 
@@ -352,6 +361,12 @@ Five steps. A session is one run with one pull request. "Top" is the strongest m
 **Work with no owner in this plan:** the test with a screen reader by a person; the first person outside who takes a part. Both are conditions of 1.0 (part 6), not of version 0.
 
 ## 9. Questions for Pedro
+
+**Answered on 24 December.** Go for all five steps.
+1. The site lives in the portfolio (`/systems/`), built here and taken by its pin, as the switchboard is. Not at an address of its own.
+2. to 5. As recommended: the four playground looks and the starter are to take, the app looks are examples; the claim is "parts that no standard kit has, each in many looks", as version 0; the form is fixed now; the name comes at DS-5.
+
+Steps DS-2 and DS-3 start when the first app runs completely on the library. The questions, as they were asked:
 
 1. **Where does the site live?** I think at its own address, built from this repo (GitHub Pages of the toolkit), and the portfolio page of the systems links to it. A stranger looks for the docs where the code is. The text of the portfolio is your voice; the text of a part is not. A version of the docs then belongs to a tag of the code. The other way: pages inside the portfolio.
 2. **Which looks does a person take?** I think the four playground looks and the starter are offered to take; the ten app looks are shown as examples, with the line "the look of a real app". Your apps keep their face. Fourteen choices are too many for a first visit. They are MIT in any case, so this is about what we say, not about what is allowed. The other way: all fourteen.

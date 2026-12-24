@@ -1,4 +1,4 @@
-"""The page of the world is the one that its sources give; each look holds the files of the data sphere and of the timeline thread, with a place for each element and the lines of its model; and each of the two parts has a guide."""
+"""The page of the world is the one that its sources give; each look holds the files of the data sphere and of the timeline thread, with a place for each element and the lines of its model. The guides: guide-check.test.mjs and tests/lib-guides.spec.ts."""
 import json
 import re
 import subprocess
@@ -12,7 +12,6 @@ LIB = UI / "lib" / "instruments"
 ORDER = json.loads((UI / "gallery" / "board.json").read_text("utf-8"))
 OWN = ("rcl", "rlx")  # no public repo with a drawing of its own to name: the parts of the look are the model
 PARTS = ("sphere", "thread")
-FIELDS = {"part": str, "is": str, "use_when": list, "not_when": list, "app_gives": list, "words": list, "examples": list, "access": list, "limits": list, "related": list, "status": dict}  # docs/plans: the plan of the design system, part 2
 
 
 class World(unittest.TestCase):
@@ -43,37 +42,6 @@ class World(unittest.TestCase):
             said = json.loads((LIB / f"{part}.json").read_text("utf-8"))["elements"]
             for name in set(re.findall(r'data-el="([\w-]+)"', (LIB / f"{part}.html").read_text("utf-8"))):
                 self.assertIn(name, said, part)
-
-    def test_the_two_parts_have_a_guide_with_all_fields_and_the_older_ones_none_yet(self):
-        guides = {p.name.removesuffix(".guide.json") for p in LIB.glob("*.guide.json")}
-        self.assertLessEqual(set(PARTS), guides)
-        for part in PARTS:
-            text = (LIB / f"{part}.guide.json").read_text("utf-8")
-            guide = json.loads(text)
-            self.assertLessEqual(len(text.splitlines()), 60, part)
-            self.assertEqual({k: type(v) for k, v in guide.items()}, FIELDS, part)
-            self.assertEqual(guide["part"], part)
-            self.assertTrue(all(guide.values()), part)
-            self.assertLessEqual(len(guide["is"]), 140, part)
-            for one in guide["use_when"]:
-                self.assertEqual(set(one), {"say", "seen"}, part)
-                self.assertTrue((UI.parent / one["seen"].split(",")[0]).exists(), one["seen"])  # a line of a plan in this repo
-            there = {p.name.split(".")[0] for folder in ("instruments", "parts") for p in (UI / "lib" / folder).glob("*.json")}
-            for one in guide["not_when"]:
-                self.assertEqual(set(one), {"say", "instead", "why"}, part)
-                self.assertIn(one["instead"], there | {"none"}, part)
-            self.assertLessEqual(set(guide["related"]), there)
-            self.assertEqual([e["good"] for e in guide["examples"]][:1], [True], f"{part}: the first example is a good one")
-            for one in guide["examples"]:
-                self.assertEqual(set(one), {"name", "good", "markup", "why"}, part)
-                markup = (LIB / one["markup"]).read_text("utf-8")
-                for name in set(re.findall(r'data-el="([\w-]+)"', (LIB / f"{part}.html").read_text("utf-8"))):
-                    self.assertIn(f'data-el="{name}"', markup, one["markup"])
-            # what the contract owns is not said a second time
-            self.assertNotRegex(text, r"Arrow|Enter|Space|Tab\b|Home|End\b|\"(?:keys|states|events)\"", part)
-        # the list of what is still to write: a new part does not get on it
-        older = {p.stem for p in LIB.glob("*.json") if not p.name.endswith(".guide.json")} - guides
-        self.assertEqual(older, {"dial", "handpan", "meter", "queued-switch", "step-grid", "touch-pad"}, "none yet: these older parts, and the twelve in lib/parts/. A new part comes with its guide")
 
     def test_the_library_has_no_look_no_sound_and_no_chance(self):
         for part in PARTS:
