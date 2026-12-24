@@ -52,7 +52,7 @@
    "fonts_kB": 22.6
   },
   "fantasy": {
-   "kB": 46.1,
+   "kB": 48.0,
    "fonts_kB": 25.3
   },
   "scifi": {
@@ -70,8 +70,8 @@
   "width": 390,
   "runs": 98,
   "looks": 14,
-  "median": 199,
-  "worst": 448,
+  "median": 113,
+  "worst": 205,
   "limit": 200
  }
 }

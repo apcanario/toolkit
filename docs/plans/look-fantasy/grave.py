@@ -138,8 +138,8 @@ def brass(name, size, kind):
 ADDER = ([0, .25, .9, 2.0, 3.2, 4.4, 6.5, 9, 13], [.34, .56, .84, 1.12, 1.30, 1.18, .86, .84, 1])
 
 
-def serpent_map(s=340, half=.0195):
-    p, w, z, way, u = serpent(s, half=half, head=ADDER)
+def serpent_map(s=340, half=.0195, head=ADDER, **free):
+    p, w, z, way, u = serpent(s, half=half, head=head, **free)
     at, t, k, on = strand(p, w, z, way, s, .3, 32)
     ww = np.where(on, w[k], 1)
     return p, w, z, way, u, at, t, k, on, ww

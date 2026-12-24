@@ -157,13 +157,13 @@ def save(name, colour, alpha=None, q=80, size=None):
 HEAD = ([0, .35, 1.2, 2.4, 3.6, 5.2, 7.5, 12], [.42, .74, 1.02, 1.42, 1.46, .98, .88, 1])  # neck, cheeks and nose: how wide, from the nose on
 
 
-def serpent(size, R=.360, A=.106, half=.0235, node=.018, twist=1., head=HEAD):
+def serpent(size, R=.360, A=.106, half=.0235, node=.018, twist=1., head=HEAD, past=.13, tuck=False):
     """One serpent that makes eight loops, one round each field of the pan (the circle of ui/lib/instruments/handpan.css). It goes round two times. At the top it does
-    not cross itself: there the head comes to the tail. Gives the line, its half width and how high it lies (-1 to 1), in CSS px."""
+    not cross itself: there the head comes to the tail; with tuck the tail goes in under the body, and the head lies free. Gives the line, its half width and how high it lies (-1 to 1), in CSS px."""
     n = 5200
     k = np.linspace(0, 1, n)
-    past = .13  # the head goes a little past the top, over the tail
-    th = np.pi - .02 + (TAU * 2 + past + .02) * k  # from the top, 0 is the foot
+    lead = .10 if tuck else .02  # past: how far the head goes over the top
+    th = np.pi - lead + (TAU * 2 + past + lead) * k  # from the top, 0 is the foot
     first = th < np.pi + TAU
     s = np.sin(4 * th)
     r = np.where(first, R + A * np.where(th < np.pi, 0, s), R - A * s)
@@ -171,7 +171,7 @@ def serpent(size, R=.360, A=.106, half=.0235, node=.018, twist=1., head=HEAD):
     join = np.exp(-(near / .16) ** 2)
     r = r - join * node
     ends = np.minimum(np.abs(th - np.pi), np.abs(th - np.pi - 2 * TAU))
-    r = np.where(th > np.pi + 2 * TAU, R, r) + np.exp(-(ends / .16) ** 2) * node * np.where(k > .5, 2.5, 1.7)
+    r = np.where(th > np.pi + 2 * TAU, R, r) + np.exp(-(ends / .16) ** 2) * node * np.where(k > .5, 3.3 if tuck else 2.5, -4.6 if tuck else 1.7)
     r = nd.gaussian_filter1d(r, 26, mode="nearest")
     z = np.where(first, 1, -1) * np.cos(4 * th) * (1 - join) * (1 - np.exp(-(ends / .1) ** 2)) + np.exp(-(ends / .1) ** 2) * np.where(k > .5, 1.3, -.6)
     z = nd.gaussian_filter1d(z, 20, mode="nearest") * twist

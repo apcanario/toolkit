@@ -78,7 +78,7 @@ def moon():
     """The seas of the moon, as an engraver cuts them. Only the lines: the paper is of the CSS."""
     s = 112
     r, R, sea = seas(s)
-    return webp(np.broadcast_to(rgb(58, 44, 28), sea.shape + (3,)), np.clip(sea * .85, 0, 1) * (r < R), 224, 40, 60)
+    return webp(np.broadcast_to(rgb(58, 44, 28), sea.shape + (3,)), np.clip(sea * 1.0, 0, 1) * (r < R), 224, 40, 60)
 
 
 def phases(count=5, n=24):
@@ -93,10 +93,14 @@ def phases(count=5, n=24):
     return out
 
 
+# its tail goes in under its body and its head lies free: a serpent that bites its tail is the mark of others
+FREE = {'past': -.05, 'tuck': True, 'head': (ADDER[0], [v * 1.16 for v in ADDER[1][:7]] + [.9, 1])}
+
+
 def serpent_():
     """In the colour of the paper by day; by night the CSS makes it darker."""
     s = 340
-    p, w, z, way, u, at, t, k, on, ww = serpent_map(s)
+    p, w, z, way, u, at, t, k, on, ww = serpent_map(s, **FREE)
     r = np.clip(np.abs(t) / np.maximum(ww, .1), 0, 1)
     H = np.where(on, (1.5 + .75 * (z[k] + 1)) * step(ww - np.abs(t), 1.1) + 1.5 * np.sqrt(1 - r ** 2 * .98), 0) - .5 * scales(at, t, ww, way, 3.6) * on - 1.2 * eyes(p, w, u, s)
     out = matt(blur(H, .16), np.broadcast_to(rgb(221, 213, 195), H.shape + (3,)), sun=(-.62, -.66, .75), ambient=.30, k=.12)
@@ -110,7 +114,7 @@ START = "/* ---- Written by docs/plans/look-fantasy/ink.py ---- */"
 def serpent_line():
     """The two edges of the serpent as one path, broken where it goes under itself: the line with pigment that each form of this look has."""
     s = 340
-    p, w, z, way, u, at, t, k, on, ww = serpent_map(s)
+    p, w, z, way, u, at, t, k, on, ww = serpent_map(s, **FREE)
     d = np.gradient(p, axis=0)
     n = np.stack([-d[:, 1], d[:, 0]], 1) / np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-6)[:, None]
     seen, out = lambda q, a: 0 <= int(q[1] * RS) < at.shape[0] and 0 <= int(q[0] * RS) < at.shape[1] and on[int(q[1] * RS), int(q[0] * RS)] and abs(at[int(q[1] * RS), int(q[0] * RS)] - a) < 12, []
