@@ -35,9 +35,9 @@ button { font: inherit; color: inherit; padding: 0; border: 0; border-radius: 0;
 .pair > .plate { white-space: normal; overflow-wrap: anywhere; } /* a word that has no room breaks: a longer language */
 .plate + .plate { border-left: var(--row-rule) solid var(--ink); }
 .plate:is([aria-pressed="true"], .on) { background: var(--ink); color: var(--ground); }
-.picture { position: relative; flex: none; align-self: flex-start; display: grid; width: 64px; height: 52px; border-inline-end: var(--band-rule) solid var(--ink); background: var(--ground); }
+.picture { position: relative; flex: none; display: grid; width: 64px; height: 52px; border-inline-end: var(--band-rule) solid var(--ink); background: var(--ground); }
 /* the rest of its row is a hatched place, from wall to wall */
-.keys > .picture::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: calc(100% + var(--band-rule)); width: 100cqw; color: var(--ink); background: var(--hatch); pointer-events: none; }
+.reel { flex: none; display: flex; background: var(--hatch); }
 .inner { display: grid; place-items: center; }
 .tri, .bars { grid-area: 1 / 1; width: 24px; height: 26px; background: currentColor; }
 .tri { clip-path: polygon(0 0, 100% 50%, 0 100%); }
