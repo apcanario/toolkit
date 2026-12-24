@@ -79,7 +79,6 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .table { background: var(--sand); padding: 15px; box-shadow: inset 0 0 0 6px var(--sand-wall), inset 0 0 0 9px var(--wet-sand); }
 .pockets { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: center; } .pockets > * { grid-row: 1; } .pocket.low { grid-column: 1; } .pocket.mid { grid-column: 2; } .pocket.high { grid-column: 3; }
 .pocket { position: relative; min-width: 44px; display: flex; flex-direction: column-reverse; align-items: center; justify-content: flex-end; gap: 3px; padding: 0; font-size: var(--t15); line-height: 1; overflow-wrap: anywhere; background: none; border: 0; }
-.pocket, .roll { --u: 2px; }
 .pocket::before { content: ""; width: 30px; height: 3px; margin-top: -3px; }
 .pocket[aria-checked="true"]::before { background: var(--coral); }
 .pocket:active .f-sea2 { fill: var(--foam); } .pocket:disabled { opacity: .45; }
@@ -87,10 +86,10 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 @media (hover: hover) { .pocket:hover:not([aria-checked="true"]) .f-hole { fill: var(--sea-3); } }
 /* the dots of the aim, from pocket to pocket */
 .aim { position: absolute; height: 3px; background: repeating-linear-gradient(90deg, var(--ink) 0 3px, transparent 3px 9px); opacity: .55; }
-.pockets .aim { position: relative; grid-column: 1 / -1; align-self: start; margin: 13px calc(100% / 6) 0; }
+.pockets .aim { position: relative; grid-column: 1 / -1; align-self: start; margin: 15px calc(100% / 6) 0; }
 .pocket .pool { position: relative; }
-.roll { grid-column: 1; align-self: start; margin-top: 5px; display: grid; justify-content: center; pointer-events: none; transition: transform var(--time-step) steps(9); --way: 100%; transform: translate(1px, 0); } .roll:dir(rtl) { --way: -100%; }
-.pockets:has(.mid[aria-checked="true"]) .roll { transform: translate(calc(var(--way) + 1px), 0); } .pockets:has(.high[aria-checked="true"]) .roll { transform: translate(calc(2 * var(--way) + 1px), 0); }
+.roll { grid-column: 1; align-self: start; margin-top: 6px; display: grid; justify-content: center; pointer-events: none; transition: transform var(--time-step) steps(9); --way: 100%; transform: translate(1.5px, 0); } .roll:dir(rtl) { --way: -100%; }
+.pockets:has(.mid[aria-checked="true"]) .roll { transform: translate(calc(var(--way) + 1.5px), 0); } .pockets:has(.high[aria-checked="true"]) .roll { transform: translate(calc(2 * var(--way) + 1.5px), 0); }
 .wall { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0 -6px; }
 .wall .body { padding: 0 2px 2px; font-size: var(--t15); white-space: normal; overflow-wrap: anywhere; }
 .wall .body:not([aria-pressed="true"], :active) { color: var(--ink); background: none; box-shadow: none; }
@@ -102,8 +101,8 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 @container (max-width: 135px) { .wall { margin: 0 -12px; } }
 
 /* ---- Switch: a boat on its strip of sea. On, it has crossed, the sail is up, the tide is in and the sky is the evening ---- */
-.lanes { gap: 0; padding-block: 0; justify-content: center; background: var(--sky-bottom); }
-.lane { flex: none; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 9px; padding: 3px 0; font-size: var(--t15); line-height: .9; text-align: start; overflow-wrap: anywhere; background: none; border: 0; }
+.lanes { gap: 0; padding-block: 0; background: var(--sky-bottom); }
+.lane { flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 9px; padding: 3px 0; font-size: var(--t15); line-height: .9; text-align: start; overflow-wrap: anywhere; background: none; border: 0; }
 .lane + .lane { background: repeating-linear-gradient(90deg, var(--sand-wall) 0 3px, transparent 3px 9px) 0 0 / 100% 3px no-repeat; }
 .water { --tide: 6px; --u: 2px; position: relative; flex: none; width: 42px; height: 24px; margin-inline: 3px; background: linear-gradient(90deg, var(--sea-1) 50%, transparent 0) 0 calc(100% - var(--tide)) / 6px 3px repeat-x, linear-gradient(var(--sea-3), var(--sea-3)) 0 100% / 100% var(--tide) no-repeat, var(--sky-top); box-shadow: 0 -3px var(--keel), 0 3px var(--keel), -3px 0 var(--keel), 3px 0 var(--keel); }
 .water .boat { inset-inline-start: 2px; bottom: calc(var(--tide) - 3px); transition: inset-inline-start var(--time-step) steps(9), bottom var(--time-step) steps(3); }
@@ -219,13 +218,13 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .write > .small { padding-top: 6px; }
 /* WebKit gives a field at least the line height of its face: the ground cuts it */
 .ground { overflow: hidden; display: grid; grid-template: 51px / minmax(0, 1fr); }
-.big { width: calc(100% - 6px); height: 45px; min-height: 0; margin: 3px; padding: 0 12px 6px; font-size: var(--t2); line-height: .7; color: var(--ink); background: linear-gradient(var(--wet-sand), var(--wet-sand)) 50% 100% / 100% 6px no-repeat, linear-gradient(90deg, var(--wet-sand) 50%, transparent 0) 0 calc(100% - 6px) / 6px 3px repeat-x, var(--sand); --edge: var(--ink); box-shadow: 0 -3px var(--edge), 0 3px var(--edge), -3px 0 var(--edge), 3px 0 var(--edge); }
-.castle-of { position: relative; } .castle { display: block; position: absolute; inset-inline-end: 9px; bottom: 0; } .castle-of .crab { position: absolute; inset-inline-end: 0; bottom: 0; opacity: 0; transition: opacity .2s steps(2), inset-inline-end .4s steps(6); }
-.write:has([aria-invalid="true"]) .crab { opacity: 1; inset-inline-end: 27px; } .write:has([aria-invalid="true"]) .big { --edge: color-mix(in srgb, var(--coral) 78%, var(--on-body)); --wet-sand: color-mix(in srgb, var(--coral) 45%, var(--sand)); box-shadow: 0 -3px var(--edge), 0 3px var(--edge), -3px 0 var(--edge), 3px 0 var(--edge), inset 0 0 0 3px var(--edge); }
+.big { width: calc(100% - 6px); height: 45px; min-height: 0; margin: 3px; padding: 0 12px 6px; font-size: var(--t3); line-height: .7; color: var(--ink); background: linear-gradient(var(--wet-sand), var(--wet-sand)) 50% 100% / 100% 6px no-repeat, linear-gradient(90deg, var(--wet-sand) 50%, transparent 0) 0 calc(100% - 6px) / 6px 3px repeat-x, var(--sand); --edge: var(--ink); box-shadow: 0 -3px var(--edge), 0 3px var(--edge), -3px 0 var(--edge), 3px 0 var(--edge); }
+.castle-of { position: relative; } .castle { display: block; position: absolute; inset-inline-end: 30px; bottom: 0; } .castle-of .crab { position: absolute; inset-inline-end: -18px; bottom: 0; opacity: 0; transition: opacity .2s steps(2), inset-inline-end .4s steps(6); }
+.write:has([aria-invalid="true"]) .crab { opacity: 1; inset-inline-end: 3px; } .write:has([aria-invalid="true"]) .big { --edge: color-mix(in srgb, var(--coral) 78%, var(--on-body)); --wet-sand: color-mix(in srgb, var(--coral) 45%, var(--sand)); box-shadow: 0 -3px var(--edge), 0 3px var(--edge), -3px 0 var(--edge), 3px 0 var(--edge), inset 0 0 0 3px var(--edge); }
 .small:has(+ .wrong:not([hidden])) { display: none; } .wrong { }
 .wrong::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-inline-end: 6px; background: var(--coral); box-shadow: 0 0 0 3px var(--on-body); }
 .slot:disabled { opacity: .5; } .slot:read-only { background: transparent; } .slot::placeholder { color: var(--ink); opacity: .75; }
-.slot.big:focus-visible { outline-offset: -6px; }
+.slot.big:focus-visible { outline-offset: -3px; }
 @media (hover: hover) { .slot:hover:not(:disabled, :read-only) { box-shadow: 0 -3px var(--ink), 0 3px var(--ink), -3px 0 var(--ink), 3px 0 var(--ink), inset 0 0 0 3px var(--ink); } }
 
 /* ---- Card: a card of the hub, with its hour on the screen ---- */
