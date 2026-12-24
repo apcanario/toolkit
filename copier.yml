@@ -127,7 +127,7 @@ engines:
   type: str
   help: "Which engines does it take?"
   multiselect: true
-  choices: [clock, haptics, pitch, random, sound-start, stage, storage, wake-lock]
+  choices: [clock, file-out, haptics, pitch, random, sound-start, stage, storage, wake-lock]
   default: []
   when: "{{ kind == 'app' }}"
 

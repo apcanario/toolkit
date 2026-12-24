@@ -1,5 +1,12 @@
 # Next
 
+**File out, and the strips of `pixelStage` (2026-12-24, step EN5):** `engines/file-out/`, `engines/stage/`. No release, no tag.
+- groovebox (its item 149) and rstr, after the merge, from `main`: `docs/plans/en5/groovebox.patch` and `rstr.patch`, the first lines say how.
+- rlx (its item 29): `python3 <toolkit>/ui/take.py --into engines`, the version in `sw.js` up by one if the one of today is out already, then the record of its front again: tried on its branch `restructure/RLX-3` (9026796), 11 of 48 runs differ, all of them on the one screen that has strips (1082 by 2402).
+- rstr, not repaired: when the files take longer than about 5 seconds (the limit of Chrome after a tap), the browser refuses the share sheet, and the page says nothing. `share()` gives false there, so the page could say it.
+- When a second app has a plugin that takes a file out of the phone app (groovebox has `TakePlugin.java`): `file-out-native.js`.
+- Not seen: a real share sheet, a real phone, Safari, Firefox.
+
 **Radar, bloom and strip (2026-12-24, step LIB-R):** `ui/lib/instruments/{radar,bloom,strip}.js`, page `docs/plans/lib-r/parts.html`.
 - Pedro plays the page on a phone: is a hit quiet enough with all marks on, and which look is the weakest. The last director said eightbit, minimal and esc; they were drawn again after that, and no director saw it. scifi and fantasy have the same motif in all three parts: they wait for their new drawing.
 - rstr: `data-seed` on a part deals another poster. An app gives its own seed.
