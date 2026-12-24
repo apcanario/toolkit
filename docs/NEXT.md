@@ -5,6 +5,7 @@
 - The handbook can take all four: `ui/take.py task-cards role-rows facets ladder`. What it feels today: `docs/plans/i9/cases.md`.
 - Two limits, written in the contracts: a second tap on the same address does nothing; at the very top of a page a stage goes up when a longer one over it closes.
 - After the second round with a design director the looks were repaired, and no director saw that. eightbit, minimal and rdr were the weakest three.
+- WebKit: the one run of the CI, on `db54182`, stopped after six red tests of two causes, and 460 tests did not run. Both causes are repaired, and no WebKit has seen the repair: read `board (webkit)` in the next run first.
 - Not seen: a real phone, a screen reader in use, Firefox, paper (print is tested on the screen).
 
 **Data sphere and timeline thread (2026-12-24, step I7):** `ui/lib/instruments/sphere.js`, `thread.js`, page `docs/plans/i7/world.html`.

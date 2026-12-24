@@ -85,7 +85,12 @@ if (root && names.length) {
   /** One instrument in the look of now. */
   const put = one => {
     one.cell.style.contentVisibility = '';
-    if (one.on !== now.theme) { cut(one.box.shadowRoot, [...worn(now.theme, one.part), FULL]); dress(one, now.theme); one.on = now.theme; }
+    if (one.on !== now.theme) {
+      // Safari has no moveBefore: the node that has the focus moves to its new place and loses it (as in show() of board.js)
+      const at = one.box.shadowRoot, focus = at.activeElement;
+      cut(at, [...worn(now.theme, one.part), FULL]); dress(one, now.theme); one.on = now.theme;
+      if (focus && at.activeElement !== focus) focus.focus({ preventScroll: true });
+    }
     draw(one.cell, now.theme);
   };
   const show = () => {

@@ -41,6 +41,7 @@ export const FAULTS = [
   { name: 'the groups stay in the sheet in a wide place', file: FACETS, from: 'side.append(box);', to: '' },
   { name: 'the line does not say that the app counts', file: FACETS, from: "if (waits) set(line, 'aria-busy', true); else", to: 'if (!waits)' },
   { name: 'the app gets the state itself and can change it', file: FACETS, from: 'export const state = part => structuredClone(worldOf(part).state)', to: 'export const state = part => worldOf(part).state' },
+  { name: 'the groups move inside the call of the size watcher', file: FACETS, from: 'requestAnimationFrame(() => { for (const { target, contentRect }', to: '(run => run())(() => { for (const { target, contentRect }' },
   { name: 'the choice inside tells the app too', file: FACETS, from: "    e.stopPropagation(); e.preventDefault();\n    toggle(", to: '    e.preventDefault();\n    toggle(' },
   { name: 'where one stands is one too far', file: LADDER, from: "i === at ? 'now' : i === at + 1", to: "i === at + 1 ? 'now' : i === at" },
   { name: 'two stages are open', file: LADDER, from: 'other.firstElementChild.open = on && other === li;', to: 'if (other === li) other.firstElementChild.open = on;' },

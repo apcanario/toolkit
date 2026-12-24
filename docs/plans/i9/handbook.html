@@ -4900,12 +4900,17 @@ function lay(part, wide) {
   if (wide) { if (sheet.open) sheet.close(); side.append(box); } else sheet.insertBefore(box, named(sheet, 'foot'));
   if (kept) kept.focus({ preventScroll: true }); else if (wide && at && sheet.contains(at)) rest0(w)?.focus({ preventScroll: true });
 }
-const eyes = new ResizeObserver(all => { for (const { target, contentRect } of all) lay(target, contentRect.width >= (Number(target.dataset.wideFrom) || WIDE)); });
+const fits = (part, width) => lay(part, width >= (Number(part.dataset.wideFrom) || WIDE));
+// the change makes the part higher or lower: in the call itself a browser says "ResizeObserver loop" as an error of the page, so it comes in the next frame
+const eyes = new ResizeObserver(all => requestAnimationFrame(() => { for (const { target, contentRect } of all) if (target.isConnected) fits(target, contentRect.width); }));
 const wired = new WeakSet();
 /** What the part hears of the parts in it, one time for each part. */
 function wire(part) {
   if (wired.has(part)) return;
   wired.add(part);
+  // the first time at once: nobody sees the sheet jump to the side
+  const style = getComputedStyle(part), inner = part.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  if (inner > 0) fits(part, inner);
   eyes.observe(part);
   let hand = false;
   part.addEventListener('click', e => { hand = e.detail > 0; }, true);

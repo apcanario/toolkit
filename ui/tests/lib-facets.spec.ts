@@ -192,6 +192,17 @@ test(`300 cards and 8 groups on a phone, CPU 6x: from a tap to the new list unde
   expect(sorted[8]).toBeLessThan(2 * LIMIT);
 });
 
+test('the change from sheet to side comes in the frame after the size is told, so no browser says "ResizeObserver loop"; at the start it is there at once', async ({ page }) => {
+  await page.addInitScript(() => { const Own = ResizeObserver, wide = () => document.querySelectorAll('[data-wide]').length; (window as any).inside = 0; (window as any).calls = 0; window.ResizeObserver = class extends Own { constructor(call: ResizeObserverCallback) { super((...all) => { const was = wide(); call(...all); (window as any).calls++; if (wide() !== was) (window as any).inside++; }); } }; });
+  await page.setViewportSize(PHONE);
+  await open(page, 'facets');
+  for (const size of [WIDE, PHONE, WIDE]) { await page.setViewportSize(size); await expect(page.locator('[data-part="facets"][data-wide]')).toHaveCount(+(size === WIDE)); }
+  expect(await page.evaluate(() => [(window as any).calls > 2, (window as any).inside])).toEqual([true, 0]);
+  await page.setViewportSize(WIDE);
+  await open(page, 'facets', { script: 'queueMicrotask(() => { window.first = part.hasAttribute("data-wide"); });' });
+  expect(await page.evaluate(() => (window as any).first)).toBe(true);
+});
+
 test('what a person writes is never lost: a tap right after a word takes the word with it in one event, and a late count of the app writes nothing in the field', async ({ page }) => {
   await page.setViewportSize(WIDE);
   await open(page, 'facets');

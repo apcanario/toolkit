@@ -5,7 +5,7 @@
 - `ui/lib/instruments/place.js`: what the finger is on stays where it is when something opens or closes; an address opens a thing; print shows all that folds.
 - `ui/take.py` brings the parts that a part is made of. `"drawn_in"` in a contract: one drawing file of a look for more than one part.
 - On the switchboard: four more instruments, with invented tasks (`ui/gallery/board_tasks.js`). A site that copies the board needs `board_tasks.js` with the other files of the board.
-- The switchboard: a change of look leaves out the tiles that nobody sees until they have their look, and a tile behind the bar at the foot of a phone is one of them.
+- The switchboard: a change of look leaves out the tiles that nobody sees until they have their look, and a tile behind the bar at the foot of a phone is one of them. In Safari a tile of an instrument keeps the focus in a change of look.
 - The guides: lines in `which.md`, hands in `prove.mjs` and a place on `docs/plans/ds-2/guides.html` for the four and for sphere and thread. choice, disclosure and pager name the new parts.
 - `docs/plans/i9/handbook.html`: the page for the phone. `docs/plans/i9/faults.mjs`: planted faults, each found (`faults.txt`).
 

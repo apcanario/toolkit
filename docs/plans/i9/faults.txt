@@ -71,6 +71,8 @@ found  the line does not say that the app counts
        lib-facets: an app that counts itself: until it says how many, the line says that it counts; with the number in the listener there is no wait; the app can refuse
 found  the app gets the state itself and can change it
        lib-facets: the state goes into an address and back; what the groups do not have is left away
+found  the groups move inside the call of the size watcher
+       lib-facets: the change from sheet to side comes in the frame after the size is told, so no browser says "ResizeObserver loop"; at the start it is there at once
 found  the choice inside tells the app too
        lib-facets: in the document › several groups at once: the counts say what is left with each choice, one of a group is enough, in a group with `every` all are need
 found  where one stands is one too far
@@ -93,4 +95,4 @@ found  minimal: a full mark and an empty one are the same
        lib-handbook: light, the first seven looks: with no colour and no word one still sees a step of the scale, a stage that is done, now, next or later, a choice that i
 found  rcl: the next stage looks as the later ones
        lib-handbook: light, the other seven looks: with no colour and no word one still sees a step of the scale, a stage that is done, now, next or later, a choice that i
-47 of 47 found
+48 of 48 found

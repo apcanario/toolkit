@@ -368,7 +368,8 @@ for (const [part, name, first] of [['task-cards', 'Task cards', '[data-card] > d
   await expect(page.getByRole('button', { name: `${name} in all looks` })).toBeFocused();
 });
 
-test('a change of look costs only what one sees: a tile out of view or behind the bar waits, and is left out by the browser; its copies are seen; with the focus in it, it stays', async ({ page }) => {
+for (const safari of [false, true]) test(`${safari ? 'with no moveBefore, as in Safari: ' : ''}a change of look costs only what one sees: a tile out of view or behind the bar waits, and is left out by the browser; its copies are seen; with the focus in it, it stays`, async ({ page }) => {
+  if (safari) await page.addInitScript(() => { delete (Element.prototype as any).moveBefore; });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${FILE}?theme=esc&mode=dark`);
   await page.locator('#played [data-cell="thread"]').evaluate(e => e.scrollIntoView({ block: 'center' }));
