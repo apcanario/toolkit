@@ -2,7 +2,7 @@
 .wide { justify-content: flex-start; gap: 8px; padding: 14px; }
 .full { padding: 0; }
 .wide > :is(p, fieldset) { margin: 0; }
-.hold { position: relative; display: grid; align-items: center; } .hold > * { grid-area: 1 / 1; }
+.hold { position: relative; display: grid; align-items: center; margin-block: 7px; } .hold > * { grid-area: 1 / 1; }
 .list { -webkit-appearance: none; appearance: none; padding-right: 44px; }
 .list:has([value=""]:checked) { font-style: italic; }
 .down { justify-self: end; width: 10px; height: 10px; margin: -6px 16px 0 0; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; pointer-events: none; }
@@ -19,6 +19,7 @@
 .box:disabled { border-style: dotted; opacity: .5; }
 .link { color: var(--mark); text-decoration: underline 1px; } .link:hover { text-decoration-thickness: 3px; } .link:active { background: var(--soft); }
 .link:is(:visited, [data-visited]) { color: var(--ink); }
+:has(> .link):not(.wide > *) { margin-bottom: 6px; line-height: 1.9; } .link:not(.alone):focus-visible { outline-offset: 0 !important; }
 .alone { display: flex; align-items: center; gap: 6px; min-height: 44px; } .link[rel~="external"]::after { content: ""; width: 9px; height: 9px; border: solid currentColor; border-width: 2px 2px 0 0; }
 .empty:focus-visible, .box:focus-visible, .link:focus-visible, .scroll:focus-visible, .grid button:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
 .lose { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; } .lose > p { flex: 1 0 100%; }

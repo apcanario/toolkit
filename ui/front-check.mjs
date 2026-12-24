@@ -254,7 +254,7 @@ async function look(tab, job) {
     const bare = await tab.view('bare', area);
     for (const t of await tab.do('words')) {
       if (t.date) continue; // the browser puts a ground of its own behind the day, the month or the year that has the focus
-      if (t.rect.w < t.full.w - 1) continue; // the edge of the box that scrolls cuts it already, and the frame stands on that edge
+      if (t.rect.w < t.full.w - 1 || t.rect.h < t.full.h - 1) continue; // the edge of the box that scrolls cuts it already, and the frame stands on that edge
       const r = inClip({ ...t.ink, y: Math.max(t.ink.y, t.rect.y), h: Math.min(t.ink.y + t.ink.h, t.rect.y + t.rect.h) - Math.max(t.ink.y, t.rect.y) }, area);
       if (r.w > 2 && r.h > 2 && crossed(bare, was, r) >= CUT) say('focus', `the focus frame cuts through "${t.text}"`, { state, element });
     }
