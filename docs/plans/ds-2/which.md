@@ -29,6 +29,10 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | types words | field |
 | sees one thing, with a title and some words | card |
 | looks for one line in a list | row |
+| looks for what a word means | glossary |
+| saw a sign and looks for its name | picture-dictionary |
+| sees in a film what the text beside it says | film |
+| reads the page in another language | language |
 
 ## Two that look alike
 
@@ -52,6 +56,7 @@ Ask the question. The first answer is the part at the left.
 | disclosure, tabs | Can all of it be closed, or all of it be open? | disclosure | tabs: one panel always shows |
 | field, dial | Does a person know the value and write it? | field | dial (as `dial:number`): it is found by ear or by eye |
 | meter, slider | Does the app alone change it? | meter | slider: a person sets it |
+| glossary, picture-dictionary | Does the person have the word? | glossary: it says what the word means | picture-dictionary: the person has only what they saw |
 | handpan, touch-pad | Is each place one note with a name? | handpan | touch-pad: the pitch goes smoothly, or a finger holds two values |
 
 ## Nothing here for it

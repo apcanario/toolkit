@@ -23,10 +23,10 @@ pan, board, still, UI, LIB, text, lines = one.pan, one.board, one.board.board_st
 
 LOOKS = ["fronts/esc", "fronts/ram"]
 ORDER = {"parts": ["button", "switch", "choice", "slider", "field", "tabs", "pager", "disclosure", "sheet", "toast", "card", "row"],
-         "instruments": ["dial", "touch-pad", "handpan", "step-grid", "queued-switch", "meter"]}
+         "instruments": ["dial", "touch-pad", "handpan", "step-grid", "queued-switch", "meter", "glossary", "picture-dictionary", "film", "language"]}
 # what a look calls the drawing of a first example, when that is not the name of the part
 DRAWN = {"touch-pad": "harmony-pad", "meter": "fader"}
-SHEET = {"fader": "dial"}
+SHEET = {"fader": "dial", **dict.fromkeys(("glossary", "picture-dictionary", "film", "language"), "book")}
 key = lambda name: name.replace("-", "_")
 
 
@@ -85,6 +85,8 @@ def example(folder: str, guide: dict) -> tuple[str, str, list]:
     script = re.search(r'<script type="module">\n(.*)</script>', code, flags=re.S)
     markup = re.sub(r"<link [^>]*>\n|<style>.*?</style>|<script.*</script>", "", code, flags=re.S)
     markup = re.sub(r'<div style="height: \d+px">\n(.*?)\n</div>(?=\n(?:<|\n|$))', r"\1", markup, flags=re.S)  # the page gives the height
+    # a switch in the bar of a page: here the page is the place that the part has for one, or all of guides.html would change
+    markup = re.sub(r'<header>\n(<div data-part="language".*?)</div>\n</header>\s*<main>(.*?)</main>', r'\1<div data-el="page">\2</div>\n</div>', markup, flags=re.S)
     own = script[1] if script else ""
     own = re.sub(r"^import (\{[^}]*\}) from '\./lib/(?:instruments/)?([\w-]+)\.js';\n", lambda m: "" if m[2] == "core" else f"const {m[1]} = ${key(m[2])};\n", own, flags=re.M)
     return markup.strip(), re.sub(r"^import .*\n", "", own, flags=re.M).strip(), sheets

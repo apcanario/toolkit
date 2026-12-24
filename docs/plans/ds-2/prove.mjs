@@ -75,6 +75,10 @@ const DOES = {
   meter: async p => { await p.click(el('button')); if (!await heard(p)) return false; const at = await p.locator('[data-part="meter"]').evaluate(e => +e.style.getPropertyValue('--peak')); return at > 0.5; },
   'queued-switch': async p => { await p.click(el('switch')); const waits = await text(p, el('state')); await p.waitForFunction(() => document.querySelector('[data-el="switch"]').getAttribute('aria-checked') === 'true', null, { timeout: 4000 }); return waits === 'Next bar' && await text(p, el('state')) === 'On' && await heard(p); },
   'step-grid': async p => { await p.click(`${el('step')} >> nth=1`); const tap = await heard(p); await p.click(el('button')); await p.waitForFunction(() => document.querySelectorAll('[data-now]').length === 3); return tap && await heard(p); },
+  glossary: async p => { await p.fill('input', 'petrir'); await p.waitForFunction(() => document.querySelector('[data-el="left"]').textContent === '1 of 12 terms'); const one = await text(p, 'mark') === 'Pétrir'; await p.click(el('empty')); await p.click('[data-to="oven"]'); return one && await p.getAttribute('[data-to="oven"]', 'aria-current') === 'true'; },
+  'picture-dictionary': async p => { await p.click('[data-sign="left"]'); await p.click(el('after')); return await text(p, '[data-el="about"] [data-name]') === 'Turn right' && /3 of 6/.test(await text(p, el('about'))); },
+  film: async p => { const before = await text(p, el('said')); await p.click('[data-play]'); await p.waitForFunction(() => document.querySelector('[data-el="said"]').textContent === 'The film plays.'); return before === 'The film loads when you tap.' && await p.locator('iframe').count() === 1; },
+  language: async p => { await p.click('[data-to="pt-PT"]'); return await text(p, 'h1') === 'Pão branco' && await p.evaluate(() => document.documentElement.lang) === 'pt-PT'; },
   'touch-pad': async p => await drag(p, el('surface'), [0.3, 0.9], [0.7, 0.2], () => heard(p)),
 };
 const sound = engine === chromium; // a WebKit with no sound card does not run its clock

@@ -33,6 +33,7 @@ OUT = HERE / "out"
 MODES = ["light", "dark"]
 NEEDS = "needs JavaScript"
 FINGER, HANDS = '<i data-el="finger"></i>', 4  # how many fingers a pad of the board takes: the part leaves it to the app
+BOOK = "book"  # the glossary, the picture dictionary, the film and the language switch: a look draws all four in book.css
 PLAYGROUND = "Playground"  # the name of the second group of switches is this and " systems"; a phone shows this alone
 PUSHED = "A playground system: the same library, pushed further."  # under the grid of a concept
 
@@ -125,7 +126,7 @@ def read_played(front: Path, names: list) -> dict:
     """The instruments that a look draws. One that it does not draw stays away in that look. Its CSS has its name, or that of its part, when the look draws all layouts of the part in one file."""
     own, sheets, line = front / "instruments", {}, lambda path: re.sub(r"\s*\n\s*", "", path.read_text("utf-8"))
     for n in names:
-        sheets[n] = next((f for c in (n, parts_of(front.parents[1], n)[0]) if (f := own / f"{c}.css").exists() and (own / f"{n}.html").exists()), None)
+        sheets[n] = next((f for c in (n, parts_of(front.parents[1], n)[0], BOOK) if (f := own / f"{c}.css").exists() and (own / f"{n}.html").exists()), None)
     return {n: {"html": line(own / f"{n}.html"), "css": small(sheets[n].read_text("utf-8")), "js": (own / f"{n}.js").read_text("utf-8") if (own / f"{n}.js").exists() else ""}
             for n in names if sheets[n]}
 
@@ -160,7 +161,7 @@ def read(ui: Path = UI, check: bool = True) -> Board:
     if names := order.get("instruments"):
         lib = ui / "lib" / "instruments"
         board.played = {n: re.sub(r"\s*\n\s*", "", (lib / f"{n}.html").read_text("utf-8")).replace(FINGER, FINGER * HANDS) for n in names}
-        board.played_css = small("\n".join(p.read_text("utf-8") for p in [lib / "instruments.css", *(lib / f"{n}.css" for n in dict.fromkeys(m for name in names for m in (name, *parts_of(ui, name))))] if p.exists()))
+        board.played_css = small("\n".join(p.read_text("utf-8") for p in [lib / "instruments.css", lib / "finder.css", *(lib / f"{n}.css" for n in dict.fromkeys(m for name in names for m in (name, *parts_of(ui, name))))] if p.exists()))
     return board
 
 
@@ -268,12 +269,12 @@ def joined(paths: list) -> str:
     return "\n".join(out)
 
 
-def script(board: Board, own: tuple = ("board.js", "board_sound.js", "board_instruments.js", "board_compare.js")) -> str:
+def script(board: Board, own: tuple = ("board.js", "board_sound.js", "board_book.js", "board_instruments.js", "board_compare.js")) -> str:
     """The library and the board."""
     lib = [board.ui / "lib" / "core.js", *(f for p in board.bare if (f := board.ui / "lib" / f"{p}.js").exists())]
     if "board_instruments.js" in own:
         # an instrument can be another one with more in its markup: then it has no script of its own (the harmony pad is the touch pad with lanes)
-        lib += [f for n in dict.fromkeys(("frames", *(m for name in board.played for m in (*parts_of(board.ui, name), name)))) if (f := board.ui / "lib" / "instruments" / f"{n}.js").exists()]
+        lib += [f for n in dict.fromkeys(("frames", "finder", *(m for name in board.played for m in (*parts_of(board.ui, name), name)))) if (f := board.ui / "lib" / "instruments" / f"{n}.js").exists()]
     return "'use strict';\n{\n" + joined([*lib, *(board.ui / "gallery" / f for f in own)]) + "\n}"
 
 

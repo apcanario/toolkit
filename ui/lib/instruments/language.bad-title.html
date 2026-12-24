@@ -1,0 +1,27 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/language.css">
+<style>
+/* a look draws the switch. With no look these lines do */
+body { margin: 0; font: 18px/1.5 system-ui, sans-serif; } header { position: sticky; top: 0; padding: 8px; background: white; border-bottom: 1px solid; } main { padding: 0 16px 60vh; }
+[data-to] { border: 1px solid; } [data-to][aria-checked="true"] { background: black; color: white; } [data-to][aria-busy="true"] { border-style: dashed; }
+</style>
+
+<header>
+<div data-part="language" data-el="language">
+<div data-el="bar"><div data-el="choices"></div><p data-el="said" role="status"></p></div>
+</div>
+</header>
+
+<main>
+<h1 data-t="title">White bread</h1>
+<p data-t="lead">Five things to do, and a lot of waiting.</p>
+<p data-t="p1">Put the flour, the water and the yeast in a bowl. Stir until no dry flour is left.</p>
+</main>
+
+<script type="module">
+import { fill } from './lib/instruments/language.js';
+import { mount } from './lib/core.js';
+
+fill(document.querySelector('[data-part="language"]'), { languages: [{ id: 'en', name: 'English' }, { id: 'pt-PT', name: 'Português' }], at: 'en', words: { en: { title: 'White bread' }, 'pt-PT': { title: 'Pão branco' } } });
+mount(document);
+</script>

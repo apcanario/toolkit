@@ -1,0 +1,25 @@
+/* scifi, the four parts of a book: panes of glass with a hairline. What is on is a brighter pane with the beam at its foot, in both modes. No ring, no bracket and no tick: none of them would say a value here.
+   From the parts of this look: ../components.css, "A pane" (the glass), "Choice", "Field". This look gets a new direction soon, so this is the simplest honest drawing. */
+.bk { font: 500 14.5px/1.45 var(--face); color: var(--words); --finder-ground: transparent; --hair: inset 0 0 0 1px var(--trace); }
+/* The search and the strip */
+.bk [data-el="search"] { border: 0; border-radius: 0; background: var(--glass); box-shadow: inset 0 0 0 1px var(--faint), inset 0 -2px 0 var(--beam); color: inherit; font: 500 16px/1 var(--face); } .bk ::placeholder { color: var(--words); opacity: .8; font-weight: 400; } .bk :is([data-lens], [data-el="empty"]) { color: var(--beam); }
+.bk :is([data-by], [data-to], [data-stop], [data-el="before"], [data-el="close"]) { background: var(--glass); box-shadow: var(--hair); font: 500 14px/18px var(--face); } .bk [data-n] { color: var(--faint); font-size: 13px; }
+.bk :is([data-by][aria-checked="true"], [data-to][aria-current="true"], [data-to][aria-checked="true"]) { background: var(--lit); box-shadow: inset 0 0 0 1px var(--beam), inset 0 -5px 0 var(--beam); } .bk :is([data-to][aria-current="true"], [data-to][aria-checked="true"]) > [data-n] { color: inherit; }
+.bk [data-to][aria-disabled="true"] { background: none; box-shadow: none; outline: 1px dashed var(--faint); outline-offset: -1px; color: var(--faint); text-decoration: line-through; }
+/* The terms */
+.bk [data-heading] { font: 500 15px/20px var(--face); color: var(--beam); } .bk [data-term] { border-top: 1px solid var(--trace); } .bk dt { font: 500 18px/25px var(--face); } .bk [data-reading] { color: var(--beam); } .bk [data-meaning] { color: var(--words); }
+.bk mark { background: var(--signal); color: var(--solid); box-shadow: 0 0 0 1px var(--signal); }
+.bk :is([data-all], [data-el="after"], [data-play] > [data-sign], [data-play] > [data-word]) { background: var(--main); color: var(--on-main); font: 500 15px/1 var(--face); }
+/* The signs */
+.bk [data-plate] { background: #f3f8fa; box-shadow: 0 0 0 1px var(--beam); } .bk [data-sign] > [data-name] { font-size: 13px; line-height: 17px; }
+.bk > [data-el="large"] { border: 0; background: var(--solid); color: var(--words); } .bk > [data-el="large"]::backdrop { background: var(--shade); } @media (min-width: 700px) and (min-height: 560px) { .bk > [data-el="large"] { border: 1px solid var(--beam); } }
+.bk [data-number] { background: #0b2633; color: #e2f5fc; font: 500 14px/1 var(--face); } .bk [data-el="about"] > [data-name] { font: 200 31px/36px var(--face); } .bk [data-el="about"] > [data-meaning] { font-size: 16px; line-height: 24px; } .bk [data-place] { font-size: 13.5px; color: var(--faint); }
+.bk [data-el="before"] { font-size: 15px; } .bk [data-el="foot"] > [aria-disabled="true"] { background: none; box-shadow: none; outline: 1px dashed var(--faint); outline-offset: -1px; color: var(--faint); }
+/* The film */
+.bk [data-el="frame"] { background: var(--glass); box-shadow: var(--hair); } .bk [data-play] > [data-length] { min-height: 0; padding: 4px 9px; background: #0b2633; color: #e2f5fc; font-size: 13.5px; line-height: 18px; }
+.bk [data-el="beside"] > [data-el="name"] { font: 500 19px/25px var(--face); } .bk [data-el="said"] { font-size: 13.5px; color: var(--faint); } .bk [data-page] { color: var(--beam); text-underline-offset: 4px; } .bk [data-steps] > li::marker { color: var(--beam); }
+/* The language */
+.bk [data-el="choices"] { gap: 6px; } .bk [data-el="page"] h2 { padding: 4px 0 6px; font: 200 31px/37px var(--face); } .bk [data-el="page"] h3 { padding: 16px 0 2px; font: 500 15px/21px var(--face); color: var(--beam); } .bk [data-el="page"] p { font-size: 15.5px; line-height: 24px; } .bk [data-el="page"] a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: var(--beam); text-underline-offset: 4px; }
+/* A hand */
+.bk :is([data-by], [data-to], [data-stop], [data-el="before"], [data-el="close"]):active { background-color: var(--lit); } .bk [data-sign]:active > [data-plate] { box-shadow: 0 0 0 4px var(--beam); } .bk :is([data-all], [data-el="after"]):active, .bk [data-play]:active > :is([data-sign], [data-word]) { background: var(--signal); color: var(--solid); } .bk :is(button, a, input, [data-heading]):focus-visible { outline: 2.5px solid var(--words); outline-offset: -6px; } .bk :is([data-all], [data-el="after"]):not([aria-disabled="true"]):focus-visible { outline-color: var(--on-main); } .bk [data-play]:focus-visible { outline: 4px solid #0b2633; box-shadow: inset 0 0 0 7px #e2f5fc; }
+@media (prefers-reduced-motion: reduce) { .bk * { transition: none !important; } }

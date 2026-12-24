@@ -62,6 +62,14 @@ for (const own of [true, false]) test(`the whole page, ${own ? 'its words by the
   await to(page, 'en').click(); expect(Math.abs(await topOf(page, id) - top)).toBeLessThanOrEqual(2);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
+test('a switch in a shadow root with no `page`: all in that root changes and its host has the language; the document stays as it is', async ({ page }) => {
+  await open(page, 'language', { shadow: true, bare: `<div style="position: sticky; top: 0; background: white">${BAR}</div>`, box: 'display: contents', after: PAGE });
+  await page.evaluate(() => scrollTo(0, 500));
+  const [id, top] = await line(page);
+  await to(page, 'pt-PT').click();
+  await expect(page.locator('h1')).toHaveText('A loja'); await expect(page.locator('#host')).toHaveAttribute('lang', 'pt-PT'); await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  expect(Math.abs(await topOf(page, id) - top)).toBeLessThanOrEqual(2);
+});
 test('nodes with no id, drawn again: the same place in the structure is held', async ({ page }) => {
   await open(page, 'language', { bare: `<div style="position: sticky; top: 0; background: white">${BAR}</div>`, box: 'display: contents', after: '<div id="text"></div>', script: `const draw = lang => { document.getElementById('text').innerHTML = '<ol>' + Object.entries(DATA.words[lang]).filter(([k]) => /^p/.test(k)).map(([, t]) => '<li>' + t + '</li>').join('') + '</ol>'; }; draw('en'); part.addEventListener('partchange', e => { if (e.detail.phase === 'change') draw(e.detail.lang); });` });
   await page.evaluate(() => scrollTo(0, 200));

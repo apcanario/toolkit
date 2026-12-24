@@ -8,8 +8,12 @@ import { define, give, isOff, named, send, set } from '../core.js';
 const PART = 'language';
 const switches = new WeakMap(); // part -> { languages, words, at, turn }
 const RTL = /^(ar|arc|ckb|dv|fa|he|ku-arab|nqo|pa-arab|ps|sd|syr|ug|ur|yi)(-|$)/i;
-/** What changes: the element `page` in the part, or the whole page. */
-const scopeOf = part => named(part, 'page') ?? document.documentElement;
+/** What changes: `page` in the part; or the whole page; or, for a switch in a shadow root, all that is in it. el: what has the lang; all: where the words are. */
+function scopeOf(part) {
+  const page = named(part, 'page'), { host } = part.getRootNode();
+  if (page) return { el: page, all: page };
+  return host ? { el: host, all: part.getRootNode() } : { el: document.documentElement, all: document.documentElement };
+}
 
 /** The language of a person among those that a page has: best(['en', 'pt-PT'], navigator.languages). `kept` is what the app remembers. The first one when nothing fits. */
 export function best(ids, asked = [], kept = null) {
@@ -20,7 +24,7 @@ export function best(ids, asked = [], kept = null) {
 
 /** The languages, the one that is on, and the words when the part writes them. The same call again keeps the one that is on. */
 export function fill(part, { languages, at, words = null }) {
-  const was = switches.get(part), known = languages.map(l => l.id), on = at ?? (known.includes(was?.at) ? was.at : null) ?? best(known, [scopeOf(part).lang]);
+  const was = switches.get(part), known = languages.map(l => l.id), on = at ?? (known.includes(was?.at) ? was.at : null) ?? best(known, [scopeOf(part).el.lang]);
   if (languages.length < 2) throw new Error('language: a switch has two languages or more');
   if (!known.includes(on)) throw new Error(`language: "${on}" is not one of ${known.join(', ')}`);
   const w = { languages, words, at: on, turn: 0 }, box = named(part, 'choices');
@@ -50,7 +54,7 @@ function paint(part, w, waits = null) {
 // ---- the words ----
 /** The words of a language into the page, and `lang` and `dir` on it. A word that this language does not have stays in the language that has it, and says so. */
 function put(part, w, lang) {
-  const scope = scopeOf(part);
+  const { el: page, all: scope } = scopeOf(part);
   if (w.words) {
     const own = w.words[lang] ?? {}, first = w.languages.map(l => l.id).filter(id => id !== lang && w.words[id]), wordOf = key => { if (Object.hasOwn(own, key)) return [own[key], null]; for (const id of first) if (Object.hasOwn(w.words[id], key)) return [w.words[id][key], id]; return [null, null]; };
     for (const el of scope.querySelectorAll('[data-t]')) {
@@ -68,8 +72,8 @@ function put(part, w, lang) {
       if (text !== null) set(el, name, text);
     }
   }
-  set(scope, 'lang', lang);
-  if (RTL.test(lang)) set(scope, 'dir', 'rtl'); else if (scope.hasAttribute('dir')) set(scope, 'dir', 'ltr');
+  set(page, 'lang', lang);
+  if (RTL.test(lang)) set(page, 'dir', 'rtl'); else if (page.hasAttribute('dir')) set(page, 'dir', 'ltr');
 }
 
 // ---- the place ----
@@ -78,7 +82,7 @@ const isPage = el => el === document.body || el === document.documentElement;
 const scrolls = el => el.scrollHeight > el.clientHeight + 1 && /auto|scroll|hidden/.test(getComputedStyle(el).overflowY);
 const BLOCKS = 'h1, h2, h3, h4, h5, h6, p, li, dt, dd, figure, img, pre, blockquote, table, tr, section, article, details, summary, form, label, button, [id], [data-t]';
 /** The way from a box to an element in it: an app that draws the page again gives other nodes in the same places. */
-const pathOf = (el, box) => { const path = []; for (let e = el; e && e !== box; e = e.parentElement) path.unshift([...e.parentElement.children].indexOf(e)); return path; };
+const pathOf = (el, box) => { const path = []; for (let e = el; e && e !== box; e = e.parentNode) path.unshift([...e.parentNode.children].indexOf(e)); return path; };
 const follow = (path, box) => path.reduce((e, i) => e?.children[i] ?? null, box);
 /** Where a person reads in one box, as a function that brings the page back to it. */
 function place(part, box, scope, root) {
@@ -110,9 +114,10 @@ function place(part, box, scope, root) {
   };
 }
 /** All that scrolls round the text and in it. */
-function places(part, scope) {
+function places(part) {
+  const { el, all: scope } = scopeOf(part);
   const root = part.getRootNode(), boxes = new Set([document.scrollingElement]);
-  for (let e = scope; e; e = up(e)) if (!isPage(e) && scrolls(e)) boxes.add(e);
+  for (let e = el; e; e = up(e)) if (!isPage(e) && scrolls(e)) boxes.add(e);
   for (const e of scope.querySelectorAll('*')) if (e.scrollTop > 0 && scrolls(e)) boxes.add(e);
   const all = [...boxes].map(box => [box, place(part, box, box === scope || !scope.contains(box) ? scope : box, root), box.style.overflowAnchor]);
   // some browsers hold a place too, and choose another one: only one hand moves the page
@@ -130,7 +135,7 @@ export async function change(part, lang, by = 'app') {
   if (!w.languages.some(l => l.id === lang)) throw new Error(`language: "${lang}" is not one of ${w.languages.map(l => l.id).join(', ')}`);
   const turn = ++w.turn;
   if (lang === w.at) { paint(part, w); return true; }
-  const detail = { phase: 'change', lang, from: w.at, by }, from = w.at, live = () => switches.get(part) === w && turn === w.turn, back = places(part, scopeOf(part));
+  const detail = { phase: 'change', lang, from: w.at, by }, from = w.at, live = () => switches.get(part) === w && turn === w.turn, back = places(part);
   let late = null;
   // `until`: what the app has to get first, a file with the words. As long as it waits, the page is whole in the old language
   Object.defineProperty(detail, 'until', { set(v) { late = v; }, get() { return late; }, enumerable: false });
@@ -141,7 +146,7 @@ export async function change(part, lang, by = 'app') {
     let words;
     try { words = await late; } catch { if (live()) { paint(part, w); tell(part, w, w.at); send(part, { phase: 'fail', lang, from, by }); } return false; }
     if (!live()) return false;
-    const again = places(part, scopeOf(part));
+    const again = places(part);
     if (typeof words === 'function') words(); else if (words && typeof words === 'object') w.words = { ...w.words, [lang]: words };
     turnTo(part, w, lang, again);
   } else turnTo(part, w, lang, back);
