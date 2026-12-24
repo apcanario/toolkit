@@ -21,14 +21,18 @@ test('eightbit: the gull stands whole on its boxes, at each size of the window, 
   }
 });
 
-test('fantasy: the number of the slider is over the carving, not under it, at each size of the window', async ({ page }) => {
+test('fantasy: the number and the name of the slider are over the cut, and the grip and the scale are in the tile, at each size of the window', async ({ page }) => {
   for (const mode of ['light', 'dark']) {
     await page.goto(`${FILE}?theme=fantasy&mode=${mode}`);
     for (const [width, height] of WINDOWS) {
       await page.setViewportSize({ width, height });
-      const found = await page.locator('#grid [data-cell="slider"]').evaluate(cell => { const of = (s: string) => cell.querySelector(s)!.getBoundingClientRect(), shore = of('.shore'); return { gap: shore.top - of('.big').bottom, high: shore.height }; });
-      expect(found.gap, `${mode}, ${width} x ${height}: between the number and the carving`).toBeGreaterThanOrEqual(0);
-      expect(found.high, `${mode}, ${width} x ${height}: the carving is still a carving`).toBeGreaterThanOrEqual(48);
+      const found = await page.locator('#grid [data-cell="slider"]').evaluate(cell => {
+        const of = (s: string) => cell.querySelector(s)!.getBoundingClientRect(), tile = of('.block'), grip = of('.grip'), number = of('.big'), name = of('label');
+        return { number: grip.top - number.bottom, name: grip.top - name.bottom, head: Math.min(number.top, name.top) - tile.top, foot: tile.bottom - Math.max(grip.bottom, of('.scale').bottom), apart: Math.max(number.top - name.bottom, number.left - name.right) };
+      });
+      expect(Math.min(found.number, found.name), `${mode}, ${width} x ${height}: between the words and the grip`).toBeGreaterThanOrEqual(0);
+      expect(Math.min(found.head, found.foot), `${mode}, ${width} x ${height}: in the tile`).toBeGreaterThan(0);
+      expect(found.apart, `${mode}, ${width} x ${height}: the number does not lie over the name`).toBeGreaterThanOrEqual(0);
     }
   }
 });

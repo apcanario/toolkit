@@ -108,14 +108,14 @@ Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/li
 - The portfolio (its pinned copy of the board): nothing to change in its code, `instruments(board)` gives three tiles now. Its page check said that the tile of esc flashes: the cause is repaired here (`ui/tests/board-tiles.spec.ts`), so it goes away with the next copy.
 - At 768 to 1100 px the third instrument stands alone in its row.
 - On a phone the group is three tiles high, and a finger on a pad does not scroll the page: a person scrolls beside it.
-- What the design director said last and was left: the rope of fantasy shows where its picture repeats (each 110 px); the names and the numbers of a pad lie over the mark of a finger, by the rule of the part, so a value at the foot right is under its own numbers.
+- What the design director said last and was left: the names and the numbers of a pad lie over the mark of a finger, by the rule of the part, so a value at the foot right is under its own numbers.
 - Not seen: a real phone, a screen reader, a pen; the sound was counted, not heard.
 
 ## Open from I2 (the handpan in all 13 looks, on the switchboard)
 - Pedro plays `docs/plans/i2/handpans.html` on a phone: is each hit quiet enough, and which material is the weakest.
 - The next instrument: its name in `"instruments"` of `ui/gallery/board.json` and its file in `KINDS` of `ui/gallery/board_instruments.js`.
 - The portfolio (its pinned copy of the board): `instruments(board)` after the grid, `instruments.js` of each look comes from `write_files()`. Without it nothing changes there.
-- `docs/plans/i2/forms.py` writes the carving of fantasy; its eyes are on the circle of the layout. If the ring of `handpan.css` changes, the carving must too.
+- `docs/plans/look-fantasy/ink.py` writes the serpent of fantasy; its loops are on the circle of the layout. If the ring of `handpan.css` changes, the serpent must too.
 - `data-pan` holds a finger on the whole pan, so on a phone the page scrolls beside the pan and not on it. A person who only wants to scroll past it must know that: not seen on a phone.
 - Not seen: a real phone, a screen reader, a pen; the sound was counted, not heard.
 
@@ -138,11 +138,9 @@ Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/li
 - Not seen: a real iPhone (the tap on the scrim is tested with the rule of iOS put into the page), the back button of Android, a screen reader.
 
 ## Open from S16b (fantasy and eightbit, drawn again)
-- Pedro looks at `docs/plans/s16/fantasy-eightbit.html` (only these two looks, on a phone).
-- Change a drawing in `docs/plans/s16/`: `fantasy_forms.py` (what is carved), `fantasy_carve.py` (the chisel and the light), `fantasy.py` (colours, markup; `--no-pictures` when no carving changed), `eightbit_sprites.py`, `eightbit_letters.py`, `eightbit.py`. The rules above the carvings in `components.css` are written by hand.
-- fantasy: all directors like the night more than the day; the last two call the day "the plaster cast". "The menu of a fantasy role-playing game" and "iPhone apps of 2010" came up in each round. The sheet slides up; two of them want the serpent to uncoil into it.
+- The fantasy of this step is gone: ink and bone took its place (step LOOK-fantasy). Its pictures are still in `docs/plans/s16/`, and `fantasy_carve.py` stays, for `docs/plans/look-fantasy/` uses its chisel.
+- Pedro looks at eightbit in `docs/plans/s16/fantasy-eightbit.html`, on a phone. Change a drawing: `eightbit_sprites.py`, `eightbit_letters.py`, `eightbit.py`. The rules above the carvings in `components.css` are written by hand.
 - eightbit: the porter has one pose on the stairs and faces right when he goes left: CSS does not know the direction of a slider. The gull does not carry the note. The last directors ask for two faces, not three.
-- After the last directors one more pass: one night rule for the three walls, embers, a thinner rope, a bed under the knot. No director saw it.
 - WebKit gives an `svg` that only has `position: absolute` and `inset` its own size, and in a row of a grid the height of the whole box. Give it a width and a height, or put it in a box that has them. No test on Chromium sees it. `apt-get install webkit2gtk-driver` gives a WebKit on a machine that cannot get the one of Playwright.
 - `-webkit-text-stroke` spoils the contrast rule of `ui/front-check.mjs`: the stroke stays when the check takes the words away. Do not use it in a look.
 - Not seen: a real phone, a screen reader.
