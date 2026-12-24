@@ -25,20 +25,20 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await expect(page.getByRole('radio', { name: 'Groups' })).toBeChecked();
   });
   for (const [name, box] of [['a box that scrolls', BOX], ['a page that scrolls', '']] as const) test(`in ${name}: a tap on a group goes to its name and hides nothing; the strip says where one reads, also after a scroll by hand; the last group, which is short, comes to the top too, and its empty room goes when one scrolls away`, async ({ page }) => {
-    await open(page, 'glossary', { shadow, box });
-    expect(await current(page)).toBe('saw');
-    await to(page, 'plane').click();
-    expect(Math.abs(await under(page, '[data-section="plane"]'))).toBeLessThanOrEqual(2);
+    await open(page, 'glossary', { shadow, box, data: { ...TERMS, groups: [TERMS.groups[1], TERMS.groups[2], TERMS.groups[0]] } });
     expect(await current(page)).toBe('plane');
-    expect((await shown(page)).length).toBe(18);
-    expect(await focused(page), 'what one reads next begins at the name').toBe('Planes');
     await to(page, 'joint').click();
-    expect(await current(page)).toBe('joint');
     expect(Math.abs(await under(page, '[data-section="joint"]'))).toBeLessThanOrEqual(2);
+    expect(await current(page)).toBe('joint');
+    expect((await shown(page)).length).toBe(18);
+    expect(await focused(page), 'what one reads next begins at the name').toBe('Joints');
+    await to(page, 'saw').click();
+    expect(await current(page)).toBe('saw');
+    expect(Math.abs(await under(page, '[data-section="saw"]'))).toBeLessThanOrEqual(2);
     await page.evaluate(() => { const list = (window as any).root.querySelector('[data-el="list"]'); (list.scrollHeight > list.clientHeight + 1 ? list : document.scrollingElement!).scrollTop = 0; });
-    await expect.poll(() => current(page)).toBe('saw');
+    await expect.poll(() => current(page)).toBe('plane');
     expect(await page.locator('[data-el="list"]').evaluate(l => (l as HTMLElement).style.getPropertyValue('--finder-room'))).toBe('');
-    expect((await told(page)).map(t => t.phase + t.to)).toEqual(['goplane', 'gojoint']);
+    expect((await told(page)).map(t => t.phase + t.to)).toEqual(['gojoint', 'gosaw']);
   });
   test('a search hides what does not fit, marks what does, says how many, and turns off the groups with nothing; the cross gives all back', async ({ page }) => {
     await open(page, 'glossary', { shadow, box: BOX });
@@ -118,6 +118,8 @@ test('the app: it can refuse, it shows a term that a search hides, and new data 
   await run(page, "lib.fill(part, { ...DATA, lang: 'pt', groups: DATA.groups.map(g => ({ ...g, name: g.name + ' PT' })), terms: DATA.terms.map(t => ({ ...t, meaning: 'Uma palavra. '.repeat(1 + t.id.length * 4) })), words: { left: { one: '{n} termo', other: '{n} termos' }, group: 'Grupos' } })");
   expect(Math.abs(await under(page, '[data-term="t9"]') - was)).toBeLessThanOrEqual(2);
   await expect(left(page)).toHaveText('18 termos'); await expect(page.getByRole('radio', { name: 'Grupos' })).toBeChecked(); expect(await run(page, 'part.lang')).toBe('pt');
+  await search(page).fill('kanna'); await expect(left(page)).toHaveText('1 of 18 terms'); await run(page, 'lib.fill(part, DATA)'); await expect(left(page), 'the search counts for the new data').toHaveText('1 of 18 terms'); await expect(search(page)).toHaveValue('kanna'); await search(page).fill(''); await expect(left(page)).toHaveText('18 terms');
+  await run(page, 'lib.fill(part, { ...DATA, words: { group: "Grupos" } })');
   await run(page, "part.addEventListener('partchange', e => e.preventDefault())");
   await search(page).fill('x'); await expect(search(page)).toHaveValue('');
   await page.getByRole('radio', { name: 'A to Z' }).click(); await expect(page.getByRole('radio', { name: 'Grupos' })).toBeChecked();

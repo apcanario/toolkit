@@ -22,7 +22,7 @@ test(`${part} fill while search waits`, async ({ page }) => {
 test(`${part} listener fills on find`, async ({ page }) => {
   await open(page, part, { box: BOX, script: `part.addEventListener('partchange', e => { if (e.detail.phase === 'find') lib.fill(part, DATA); });` }); await page.focus('[data-el="search"]');
   await page.keyboard.type('water'); await page.waitForTimeout(300);
-  expect(await val(page)).toBe('water');
+  expect(await val(page)).toBe('water'); expect(await page.textContent('[data-el="left"]')).toMatch(/of|Nothing/);
 });
 test(`${part} removed and put back: strip follows page`, async ({ page }) => {
   await page.setViewportSize(PH); await open(page, part, { after: '<div style="height:2000px"></div>' });
@@ -124,7 +124,6 @@ test('mouse swipe released outside the window', async ({ page }) => {
 test('fill without the open sign: focus', async ({ page }) => {
   await open(page, P, { box: BOX }); await page.focus('[data-sign="way2"]'); await page.keyboard.press('Enter'); await page.waitForTimeout(50);
   await run(page, `lib.fill(part, { ...DATA, signs: DATA.signs.filter(s => s.id !== 'way2') })`); await page.waitForTimeout(100);
-  console.log(JSON.stringify((await told(page)).map(x => x.phase)));
   expect(await focused(page)).not.toBe('');
 });
 test('listener removes the part at open', async ({ page }) => {

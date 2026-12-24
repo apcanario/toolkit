@@ -49,7 +49,9 @@ function take(name, { css, markup, under, instruments: own }) {
   front.markup = Object.fromEntries(Object.entries(markup).map(([part, html]) => [part, template(html)]));
   front.under = under;
   front.worn = {};
-  for (const [part, { html, css }] of Object.entries(own ?? {})) if (instruments.bare[part]) { front.markup[part] = spread(html, instruments.bare[part]); front.worn[part] = sheetOf(css); }
+  // parts that a look draws in one file (the dials, the parts of a book) share one sheet
+  const made = new Map(), once = css => made.get(css) ?? made.set(css, sheetOf(css)).get(css);
+  for (const [part, { html, css }] of Object.entries(own ?? {})) if (instruments.bare[part]) { front.markup[part] = spread(html, instruments.bare[part]); front.worn[part] = once(css); }
   front.sheet = sheetOf(css);
 }
 for (const name of names) if (fronts[name].markup) take(name, { css: still.textContent, ...fronts[name] });
