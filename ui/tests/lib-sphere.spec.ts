@@ -477,8 +477,12 @@ test.describe('all looks', () => {
       expect(rest.ink, `${look}: something is drawn`).toBeGreaterThan(0.01);
       const r = (await q('stage').boundingBox())!, name = await q('names').locator('> *', { hasText: /^Apple$/i }).boundingBox();
       expect(name, `${look}: a name at rest`).not.toBeNull();
-      // the point is at the left of its name
-      await page.mouse.click(name!.x - 8, name!.y + name!.height / 2);
+      // where the point is, says the mark of the keys: a name can stand on each side of it
+      await q('list').focus();
+      for (let i = 0; i < 20 && !/^Apple,/.test(await q('list').evaluate((l: HTMLElement) => (l.getRootNode() as ShadowRoot).getElementById(l.getAttribute('aria-activedescendant')!)?.textContent ?? '')); i++) await page.keyboard.press('a');
+      await pause(page, 120);
+      const mark = (await q('mark').boundingBox())!;
+      await page.mouse.click(mark.x + mark.width / 2 - 5, mark.y + mark.height / 2 + 4);
       await expect(q('title'), look).toHaveText('Apple');
       await expect(q('names').locator('[data-chosen]'), look).toHaveCount(1); // the names come one frame after the look
       const one = await shot();
