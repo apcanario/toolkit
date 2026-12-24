@@ -10,6 +10,7 @@ jobs:
   tap:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy: { fail-fast: false, matrix: { load: [0, 4, 8] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,20 +32,17 @@ jobs:
             await page.getByRole('button', { name: 'Open sheet' }).nth(1).click();
             await page.keyboard.press('Escape');
             await page.goto(`${FILE}?part=toast`);
-            await page.evaluate(() => {
-              const w = window as any; w.log = [];
-              const say = (s: string) => w.log.push(`${performance.now().toFixed(0)} ${s}`);
-              const name = (e: Event) => { const p = e.composedPath() as Element[], host = p.find(x => x.classList?.contains('one')); return `${[...document.querySelectorAll('.one')].indexOf(host!)} ${p[0].localName ?? 'doc'}.${p[0].getAttribute?.('data-el') ?? ''}`; };
-              for (const t of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click', 'pointercancel']) addEventListener(t, e => say(`${t} ${name(e)} ${(e as MouseEvent).clientX},${(e as MouseEvent).clientY} trusted ${e.isTrusted}`), true);
-              document.querySelectorAll('.one').forEach((o, i) => { if (i < 3) { const note = o.shadowRoot!.querySelector('[data-el="note"]')!; for (const t of ['beforetoggle', 'toggle']) note.addEventListener(t, e => say(`${t} ${i} ${(e as any).newState}`)); o.shadowRoot!.addEventListener('partchange', e => say(`partchange ${i} ${JSON.stringify((e as CustomEvent).detail)}`)); } });
-            });
             for (const i of [0, 1, 2]) await page.locator('#compare-list [data-toasts]').nth(i).click();
-            const read = () => page.evaluate(() => { const ones = [...document.querySelectorAll('.one')].slice(0, 3).map(o => o.shadowRoot!); return { asked: ones.map(r => r.querySelectorAll(':popover-open').length).join(''), real: ones.map(r => +r.querySelector('[data-el="note"]')!.matches(':popover-open')).join(''), t: performance.now() }; });
-            const seen: any[] = [];
-            for (let k = 0; k < 12; k++) { seen.push(await read()); await page.waitForTimeout(k < 4 ? 20 : 100); }
-            const last = seen.at(-1);
-            if (last.asked !== '001' || last.real !== '001') { console.log(`LOST in ${n}: ${JSON.stringify(seen.map(s => `${s.t.toFixed(0)} ${s.asked}/${s.real}`))}\n  ${(await page.evaluate(() => (window as any).log)).join('\n  ')}`); }
-            else if (seen[0].real !== '001') console.log(`late in ${n}`);
+            const asked = () => page.evaluate(() => [...document.querySelectorAll('.one')].map(e => e.shadowRoot!.querySelectorAll(':popover-open').length).join('').slice(0, 3));
+            const seen: string[] = [];
+            for (let k = 0; k < 8 && seen.at(-1) !== '001'; k++) { seen.push(await asked()); if (seen.at(-1) !== '001') await page.waitForTimeout([100, 250, 500][k] ?? 500); }
+            if (seen.length > 1) {
+              const real = await page.evaluate(() => [...document.querySelectorAll('.one')].slice(0, 3).map(o => { const n = o.shadowRoot!.querySelector<HTMLElement>('[data-el="note"]')!, r = n.getBoundingClientRect(); return `${n.matches(':popover-open')} ${getComputedStyle(n).display} ${Math.round(r.y)} "${n.querySelector('[data-el="text"]')!.textContent}" fresh ${o.shadowRoot!.querySelectorAll('[data-el="note"]:popover-open').length}`; }));
+              const at = await page.evaluate(() => { const b = document.querySelectorAll('.one')[2].shadowRoot!.querySelector('[data-toasts]')!.getBoundingClientRect(), x = b.x + b.width / 2, y = b.y + b.height / 2, t = document.querySelectorAll('.one')[2].shadowRoot!.elementFromPoint(x, y); return `${Math.round(b.x)},${Math.round(b.y)} ${Math.round(b.width)}x${Math.round(b.height)} hit ${t?.localName}.${t?.getAttribute('data-el')} active ${document.querySelectorAll('.one')[2].shadowRoot!.querySelectorAll(':active').length}`; });
+              await page.locator('#compare-list [data-toasts]').nth(2).click(); await page.waitForTimeout(300);
+              console.log(`${seen.at(-1) === '001' ? 'LATE' : 'LOST'} in ${n}: ${JSON.stringify(seen)}\n  ${real.join('\n  ')}\n  button ${at}\n  after one more tap ${await asked()}`);
+            }
           });
           T
-          cd ui && UI_WEBKIT=1 npx playwright test board-tap --project webkit --workers 4 --reporter=dot
+          for i in $(seq ${{ matrix.load }}); do (while :; do :; done) & done
+          cd ui && UI_WEBKIT=1 npx playwright test board-tap --project webkit --workers 3 --timeout 60000 --reporter=dot
