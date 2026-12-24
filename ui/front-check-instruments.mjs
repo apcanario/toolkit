@@ -95,9 +95,10 @@ export async function instrument(tab, job) {
 
   // the states: what the drawing says alone, with no colour
   for (const [state, selector, name, value] of STATES[part] ?? []) {
-    const at = await play('Put', selector, 0, name, value);
+    // the picture of just before: a drawing by a script can be a little another one by now
+    const was = await tab.shot(clip), at = await play('Put', selector, 0, name, value);
     await wait(40);
-    if (changed(rest, await tab.shot(clip), whole(clip)) < DRAWN) say('state', 'the paint is the same as at rest', { state, element: at.name, box: at.box });
+    if (changed(was, await tab.shot(clip), whole(clip)) < SEEN) say('state', 'the paint is the same as at rest', { state, element: at.name, box: at.box });
     await snap();
     await play('Put', selector, 0, name, null);
   }

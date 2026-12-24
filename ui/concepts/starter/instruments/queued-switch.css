@@ -1,4 +1,5 @@
-/* The queued switch of the starter: the rail of the switch in ../components.css, in the box data-lamp. While it waits the dot stands in the middle and the line is broken. So the four states differ with no colour. */
+/* The queued switch of the starter: the rail of the switch in ../components.css, in the box data-lamp. While it waits the dot stands in the middle and the line is broken. So the four states differ with no colour.
+   Files: queued-switch.html, .css. You read: aria-checked (what is on now), data-waiting="on" or "off" on the channel (what comes at the next bar). data-lamp is the box for the drawing, 56 by 32 px. */
 .lamp::before { content: ""; box-sizing: border-box; position: absolute; inset-inline-end: 0; top: 6px; width: 36px; height: 20px; border: var(--weight) solid var(--line); border-radius: 10px; }
 .lamp::after { content: ""; position: absolute; inset-inline-end: 20px; top: 10px; width: 12px; height: 12px; border-radius: 50%; background: var(--line); }
 [aria-checked="true"] > .lamp::before { background: var(--accent); border-color: var(--accent); } [aria-checked="true"] > .lamp::after { inset-inline-end: 4px; background: var(--ground); }

@@ -61,7 +61,7 @@ dressed();
 mount(root);
 
 const box = el => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; };
-const seen = el => el.checkVisibility({ opacityProperty: true, visibilityProperty: true, contentVisibilityAuto: true });
+const seen = el => el.checkVisibility({ opacityProperty: true, checkOpacity: true, visibilityProperty: true, checkVisibilityCSS: true, contentVisibilityAuto: true }) && getComputedStyle(el).visibility !== 'hidden'; // two names for one question: WebKit knows the older one
 const nameOf = el => { const e = el.closest?.('[data-el]') ?? el, inner = e === el ? '' : ' '; return (e.dataset?.el ?? '') + inner + (el.getAttribute('class') ? '.' + el.getAttribute('class').trim().split(/\s+/).join('.') : ''); };
 const CONTROL = 'button, a[href], input, select, textarea, summary';
 const all = selector => [...cell.querySelectorAll(selector)];
@@ -273,6 +273,13 @@ async function around(on) {
   const now = sides(), stays = now.filter((s, i) => { const was = before.sides[i]; return was && Math.abs(was.off) > 8 && Math.sign(s.off) === Math.sign(was.off) && Math.abs(s.off - was.off) < Math.abs(s.off + was.off); });
   return { stays: stays.map(s => ({ name: s.name, box: s.box, side: s.off < 0 ? 'left' : 'right' })), fits: fit().filter(f => !before.fits.has(f.reason.replace(/\d+/g, '#'))) };
 }
+/** The typeface that is really there: the first name of the stack that the page brings or this machine has. Null: none of them, only a general one. */
+function face() {
+  const el = [...cell.querySelectorAll('*')].find(e => words(e).length) ?? cell, names = getComputedStyle(el).fontFamily.split(',').map(n => n.trim().replace(/^["']|["']$/g, '')), wide = font => { pen.font = `40px ${font}`; return pen.measureText('Slow water, 24 mm @ Ilg').width; };
+  const there = n => [...document.fonts].some(f => f.family.replace(/["']/g, '') === n && f.status === 'loaded') || ['serif', 'monospace'].every(g => wide(`"${n}", ${g}`) !== wide(g));
+  const own = names.filter(n => !/^(?:serif|sans-serif|monospace|cursive|fantasy|system-ui|ui-[\w-]+|-apple-system|BlinkMacSystemFont)$/.test(n));
+  return { asked: own, found: own.find(there) ?? null };
+}
 const kept = new Map();
 /** Each word 40 % longer, as other languages have it; a number stays. */
 function longer(on) {
@@ -320,12 +327,12 @@ const check = window.check = {
     long.remove();
     return faults;
   },
-  errorMoves: () => { const input = cell.querySelector('[data-el="input"]'), error = cell.querySelector('[data-el="error"]'), was = box(input); error.hidden = false; const now = box(input), f = fits(cell, cell); return { px: Math.max(Math.abs(was.y - now.y), Math.abs(was.x - now.x)), fits: f }; },
+  errorMoves: async () => { const input = cell.querySelector('[data-el="input"]'), error = cell.querySelector('[data-el="error"]'), was = box(input); error.hidden = false; await new Promise(done => requestAnimationFrame(() => setTimeout(done))); const now = box(input), f = fits(cell, cell); return { px: Math.max(Math.abs(was.y - now.y), Math.abs(was.x - now.x)), fits: f }; },
   openEach: () => all('details').flatMap(d => { d.open = true; return fits(cell, cell); }),
   range: () => { const el = cell.querySelector('[type="range"]'); value(el, el.max); return fits(cell, cell); },
   // back to how the part comes
   plain: () => { for (const el of all('[type="range"]')) value(el, el.defaultValue); const error = cell.querySelector('[data-el="error"]'); if (error) error.hidden = true; },
-  turn: around, longer, wrongFill, steps: () => all('[data-el="step"]').map(box),
+  face, turn: around, longer, wrongFill, steps: () => all('[data-el="step"]').map(box),
   // dressed(): an instrument with the layout of the library, and no look
   library, live, box, nameOf, all, dressed: () => { root.adoptedStyleSheets = [...LOOK.slice(0, 3), STILL, check.under]; }, root, holder: cell, host, asked: () => asked,
 };

@@ -23,10 +23,10 @@ const BLIND = 1.6;             // under this, words are not there
 export async function weak(tab, texts, clip) {
   const live = texts.filter(t => !t.off && t.rect.w > 2 && t.rect.h > 2), out = [];
   if (!live.length) return out;
-  // WebKit draws no line through the words of a button, so there is no bar to measure. Chromium measures them; here only words that nobody can read are told
+  // WebKit draws no line through the words of a button, so there is no bar to measure. Chromium measures them; here only a line that nobody can read is told
   if (!tab.cdp) {
     const now = await tab.view('look', clip), none = await tab.view('bare', clip), uncut = live.some(t => t.cut) && await tab.view('uncut', clip);
-    for (const t of live) { const r = cutInk(now, t.cut ? uncut : none, inClip(t.ink, clip), t.size); if (r < BLIND) out.push({ t, r, reason: `"${t.text}" cannot be read: ${said(r)}:1` }); }
+    for (const t of live) { const r = cutInk(now, t.cut ? uncut : none, inClip(t.ink, clip), Infinity); if (r < BLIND) out.push({ t, r, reason: `"${t.text}" cannot be read: ${said(r)}:1` }); }
     return out;
   }
   const bare = await tab.view('bare', clip), bars = await tab.view('bars', clip), cut = live.some(t => t.cut) && [await tab.view('look', clip), await tab.view('uncut', clip)];

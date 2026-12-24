@@ -142,9 +142,11 @@ function readFront(folder, parts, full = false) {
 /** The tokens as CSS, and what app.toml says is the same on purpose. */
 async function readTokens(front, tmp) {
   const { folder, look, faults } = front, tokens = join(folder, 'design/tokens.json'), out = join(tmp, `${look}-${Math.random().toString(36).slice(2)}.css`);
-  front.purpose = {}; front.tokens = ''; front.app = {};
+  front.purpose = {}; front.tokens = ''; front.app = {}; front.json = existsSync(tokens);
+  // a comma too many is told as that, and nothing more is said about colours that nobody could read
+  if (front.json) try { JSON.parse(readFileSync(tokens, 'utf8')); } catch (e) { front.json = false; faults.push({ look, rule: 'json', reason: `design/tokens.json cannot be read: ${e.message}` }); }
   await Promise.all([
-    existsSync(tokens) && run('node', [join(UI, '..', 'tokens', 'build.mjs'), tokens, out]).then(() => { front.tokens = readFileSync(out, 'utf8'); }, e => faults.push({ look, rule: 'missing', reason: `design/tokens.json does not build: ${String(e.stderr || e.message).trim().split('\n').at(-1)}` })),
+    front.json && run('node', [join(UI, '..', 'tokens', 'build.mjs'), tokens, out]).then(() => { front.tokens = readFileSync(out, 'utf8'); }, e => faults.push({ look, rule: 'missing', reason: `design/tokens.json does not build: ${String(e.stderr || e.message).trim().split('\n').at(-1)}` })),
     // Node reads no TOML; Python 3.11 does, and the board needs it too
     existsSync(join(folder, 'app.toml')) && run('python3', ['-c', 'import sys, tomllib, json; print(json.dumps(tomllib.load(open(sys.argv[1], "rb")), default=str))', join(folder, 'app.toml')]).then(({ stdout }) => { front.app = JSON.parse(stdout); front.purpose = front.app.same_on_purpose ?? {}; }, e => faults.push({ look, rule: 'missing', reason: `app.toml cannot be read: ${String(e.stderr).trim().split('\n').at(-1)}` })),
   ]);
@@ -295,7 +297,8 @@ async function look(tab, job) {
     if (at.entry) { const r = edge(img, box); if (r < SHAPE - ROUND && worse(`${target.name} edge`, state, r)) say('contrast', `the edge of the field has ${said(r)}:1, not ${SHAPE}:1`, { state, element: target.name, box: at.box }); }
   };
 
-  // each control and row, in each state
+  // each control and row, in each state. With a page, a picture of each: a person looks at all of them in one place
+  const seen = [], keep = async (name, state, clip) => { if (job.page && !seen.some(s => s.name === name && s.state === state)) seen.push({ name, state, png: (await tab.png(clip, 2)).toString('base64'), wide: clip.width }); };
   const states = async () => {
     for (const target of await tab.do('find')) {
       const { id, name } = target;
@@ -304,6 +307,7 @@ async function look(tab, job) {
       await contrast(rest.text, clip, 'rest');
       await shapes(rest, still, clip, target, 'rest');
       await snap();
+      await keep(name, 'rest', clip);
       for (const state of target.states) {
         if (!tab.cdp && ['hover', 'pressed', 'dragging'].includes(state)) continue;
         const base = state === 'empty' ? 'rest' : state, now = await tab.do('apply', id, base === 'rest' ? 'empty' : base);
@@ -315,6 +319,7 @@ async function look(tab, job) {
         } else if (changed(img, still, near(rest.box, clip, state === 'open' ? 0 : 3)) < DRAWN) say('state', state === 'empty' ? 'the words of a placeholder look like words that a person typed' : 'the paint is the same as at rest', { state, element: name, box: now.box });
         if (!['disabled', 'at an end'].includes(state)) { await contrast(at.text, own, state); await shapes(at, img, own, target, state); }
         await snap();
+        await keep(name, state, own);
         await tab.free();
         // the chosen one takes the focus and the pointer too
         if (['chosen', 'on', 'current'].includes(state) && target.states.includes('focus')) {
@@ -365,7 +370,7 @@ async function look(tab, job) {
       await states();
     }
   }
-  const styles = first ? await stylesOf(tab) : {};
+  const styles = first ? { ...await stylesOf(tab), face: await tab.do('face') } : {};
 
   // the boxes do not know a mode
   if (first) {
@@ -408,7 +413,7 @@ async function look(tab, job) {
   await tab.cdp.send('Animation.setPlaybackRate', { playbackRate: 1 });
   for (const n of tab.noise) say(n.rule, n.reason);
   await snap();
-  return { faults, pictures, portrait, ...styles };
+  return { faults, pictures, portrait, seen, ...styles };
 }
 
 // ---- two looks that are too alike ----------------------------------------------------------------------------------------------------------------
@@ -447,7 +452,7 @@ function merge(faults) {
   return [...lines.values()].map(({ modes, widths, at, ...f }) => ({ ...f, mode: modes.size ? [...modes].sort().reverse().join('+') : undefined, state: widths.length ? `${at ? `${at}, ` : ''}at ${widths.sort((a, b) => a - b).join(', ')} px` : f.state }));
 }
 
-/** `all`: what a look from outside needs that no test of this repo holds: the instruments, WebKit, the looks of this repo beside it. `page`: each fault gets its picture. `chrome: false`: WebKit alone, for a machine that has no other. */
+/** `all`: what a look from outside needs that no test of this repo holds: the instruments, WebKit, the looks of this repo beside it. `siblings`: compare with the looks beside it, or only with those of a list. `page`: each fault gets its picture. `chrome: false`: WebKit alone, for a machine that has no other. */
 export async function check(folders, { parts: only, jobs = Math.min(8, Math.max(2, cpus().length)), siblings = true, modes = MODES, browser: given, all = false, page = false, webkit: safari = all, chrome = true } = {}) {
   const began = Date.now(), { parts: standard, faults } = contract(), known = [...standard, ...INSTRUMENTS], notes = [], wanted = only?.length ? only : all ? known : standard;
   if (only?.some(p => !known.includes(p))) throw new Error(`no such part: ${only.filter(p => !known.includes(p)).join(', ')}`);
@@ -458,8 +463,8 @@ export async function check(folders, { parts: only, jobs = Math.min(8, Math.max(
   // a new look is compared with the looks that are there, also when they are not asked for; one from outside with those of this repo too
   const beside = new Set(fronts.map(f => dirname(f.folder)));
   if (all) for (const d of ['fronts', 'concepts']) if (existsSync(join(UI, d))) beside.add(join(UI, d));
-  const others = siblings && only === undefined ? [...beside].flatMap(lookFolders).filter(d => !names.has(d)).map(f => readFront(f, parts)) : [];
-  const tmp = mkdtempSync(join(tmpdir(), 'front-check-')), results = new Map(), launch = () => chromium.launch(process.env.VERIFY_CHROMIUM ? { executablePath: process.env.VERIFY_CHROMIUM } : {});
+  const others = siblings && only === undefined ? [...beside].flatMap(lookFolders).filter(d => !names.has(d) && (siblings === true || siblings.includes(basename(d)))).map(f => readFront(f, parts)) : [];
+  const tmp = mkdtempSync(join(tmpdir(), 'front-check-')), results = new Map(), launch = () => chromium.launch(process.env.VERIFY_CHROMIUM ? { executablePath: process.env.VERIFY_CHROMIUM } : {}).catch(e => { throw new Error(/Executable doesn't exist/.test(e.message) ? 'there is no Chromium here. `npx playwright install chromium` in the folder of the toolkit brings it. Is there one already? Then: export VERIFY_CHROMIUM=<its path>' : e.message); });
   let shares = [];
   try {
     await Promise.all([...fronts, ...others].map(f => readTokens(f, tmp)));
@@ -498,11 +503,16 @@ export async function check(folders, { parts: only, jobs = Math.min(8, Math.max(
 
     for (const front of fronts) {
       faults.push(...front.faults);
+      if (!front.tokens) continue;
       const get = (part, mode) => results.get(`${front.folder} ${part} ${mode}`)?.pictures;
       const ready = [...parts, ...played].filter(p => get(p, 'light') && get(p, 'dark'));
       const same = ready.filter(p => get(p, 'light').every((a, i) => changed(a, get(p, 'dark')[i], { x: 0, y: 0, w: a.w, h: a.h }) < DRAWN));
       if (same.length && same.length === ready.length) faults.push({ look: front.look, rule: 'mode', reason: 'light and dark are the same: one mode is missing' });
       else for (const part of same) faults.push({ look: front.look, part, rule: 'mode', state: 'mode', reason: 'light and dark are the same picture: one mode is not drawn' });
+    }
+    if (all) for (const front of fronts.filter(f => f.tokens)) {
+      const { asked, found } = parts.map(p => results.get(`${front.folder} ${p} ${modes[0]}`)?.face).find(Boolean) ?? { asked: [] };
+      if (asked.length && found !== asked[0]) notes.push(`${front.look}: the typeface "${asked[0]}" is not on this machine. The words were measured in ${found ? `"${found}"` : 'a general one of the browser'}: on another machine they can be wider`);
     }
     shares = compare(fronts, others, parts, results, faults, notes, all);
     if (page) {
@@ -526,7 +536,8 @@ export async function check(folders, { parts: only, jobs = Math.min(8, Math.max(
   const order = f => [fronts.findIndex(x => x.look === f.look), f.part ? known.indexOf(f.part) : -1];
   const out = merge(kept).sort((a, b) => order(a)[0] - order(b)[0] || order(a)[1] - order(b)[1]);
   const portraits = page ? fronts.flatMap(front => [...parts, ...played].flatMap(part => modes.map(mode => ({ look: front.look, part, mode, png: results.get(`${front.folder} ${part} ${mode}`)?.portrait })))).filter(p => p.png) : undefined;
-  return { looks: fronts.map(f => f.look), parts: [...parts, ...played.filter(p => fronts.some(f => f.played[p]))], faults: out, alike: shares, notes, ...page && { portraits, folders: Object.fromEntries(fronts.map(f => [f.look, f.folder])) }, seconds: (Date.now() - began) / 1000 };
+  const states = page ? fronts.flatMap(front => parts.map(part => ({ look: front.look, part, seen: results.get(`${front.folder} ${part} ${modes[0]}`)?.seen ?? [] }))) : undefined;
+  return { looks: fronts.map(f => f.look), parts: [...parts, ...played.filter(p => fronts.some(f => f.played[p]))], faults: out, alike: shares, notes, ...page && { portraits, states, folders: Object.fromEntries(fronts.map(f => [f.look, f.folder])) }, seconds: (Date.now() - began) / 1000 };
 }
 
 /** Each look beside each other one. Most parts are those of one other look: that is a tint of it, in other colours or another face, and it is said one time and in words. */
@@ -562,11 +573,11 @@ async function main(args) {
   const value = name => { const i = args.indexOf(name); return i < 0 ? undefined : args.splice(i, 2)[1]; }, flag = name => { const i = args.indexOf(name); return i >= 0 && !!args.splice(i, 1); };
   const json = flag('--json'), all = flag('--all'), list = value('--known'), only = value('--part')?.split(','), jobs = value('--jobs'), to = value('--page');
   if (!args.length || args.some(a => a.startsWith('--'))) { console.error('usage: node ui/front-check.mjs <folder of a look>... [--all] [--part button,row] [--page <file>.html] [--json] [--known <file>] [--jobs n]\n  --all: a look from outside this repo. The instruments, WebKit and the looks of this repo beside it, and a page with a picture of each fault'); return 2; }
-  const folders = args.map(a => a.replace(/\/$/, '')), page = to ?? (all && !json ? `${basename(resolve(folders[0]))}-check.html` : null), result = await check(folders, { parts: only, all, page: !!page, ...jobs && { jobs: +jobs } });
+  const folders = args.map(a => a.replace(/\/$/, '')), page = to ?? (all && !json ? `${basename(resolve(folders[0]))}-check${only ? '-part' : ''}.html` : null), result = await check(folders, { parts: only, all, page: !!page, ...jobs && { jobs: +jobs } });
   let known = 0;
   if (list) { const file = JSON.parse(readFileSync(list, 'utf8')); ({ fresh: result.faults, known } = sift(result.faults, file.faults, result.looks, result.parts)); result.known = known; }
   if (page) writeFileSync(page, report(result));
-  if (json) console.log(JSON.stringify(result, (key, v) => ['picture', 'portraits', 'folders', 'box', 'beside', 'face'].includes(key) ? undefined : v, 2));
+  if (json) console.log(JSON.stringify(result, (key, v) => ['picture', 'portraits', 'states', 'folders', 'box', 'beside', 'face'].includes(key) ? undefined : v, 2));
   else {
     for (const f of result.faults) console.log(lineFor(f));
     if (all && result.faults.length) console.log(`\nHow to repair\n${[...new Set(result.faults.map(f => f.rule))].map(r => `  ${r}: ${WORDS[r]?.[1] ?? ''}`).join('\n')}`);

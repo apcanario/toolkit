@@ -1,4 +1,6 @@
-/* The dial, the number and the fader of the starter, in one file: each is the slider of ../components.css in another form. A line in the accent says how far, a mark says where. The boxes data-turn, data-thumb, data-scale and data-mark have their places from the part. */
+/* The dial, the number and the fader of the starter, in one file: each is the slider of ../components.css in another form. A line in the accent says how far, a mark says where. The boxes data-turn, data-thumb, data-scale and data-mark have their places from the part.
+   Files: this one for all three, and dial.html, number-drag.html, fader.html. You read: --at, 0 to 1; --to, how high a fader or the scale of a number is full; data-down, data-focus and data-typing on the part.
+   data-turn turns with the value; data-thumb and data-mark stand at it; data-scale is the place beside a number. The meter: you paint level (all of it, the part cuts it) and peak. */
 .name { font-size: var(--small); color: var(--soft); } .value { font-weight: var(--strong); font-variant-numeric: tabular-nums; }
 /* the dial: an arc, and a short hand. .knob is there for the mark of the keys */
 .arc { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 225deg, var(--accent) calc(var(--at) * 270deg), transparent 0); } .arc::before { content: ""; position: absolute; inset: 1px; border-radius: 50%; background: conic-gradient(from 225deg, transparent calc(var(--at) * 270deg), var(--line) 0 270deg, transparent 0); --in: 2px; } .arc { --in: 4px; }

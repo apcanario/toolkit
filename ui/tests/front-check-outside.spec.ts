@@ -36,7 +36,7 @@ const PLANTED: [string, string, Change[], string[], RegExp][] = [
   ['a loud hit', 'handpan', [drawn('handpan.css', null, '.spot[data-down]::after { content: ""; position: absolute; inset: -90px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 60%, transparent); }')], ['quiet / handpan / down', 'quiet / handpan / five fingers'], /far from its field/],
   ['a hit that nobody sees', 'step-grid', [drawn('step-grid.css', /\.step\[data-down\].*\n/, '')], ['state / step-grid / down'], /does not see the finger/],
   ['a value that nobody sees', 'dial', [drawn('dial.css', null, '.arc, .hand { display: none; }')], ['state / dial / value', 'state / dial / down'], /does not see the value/],
-  ['on is a colour alone', 'step-grid', [drawn('step-grid.css', /\.step\[aria-pressed="true"\]::before \{[^}]*\}/, '.step[aria-pressed="true"]::before { border-color: var(--accent); }'), drawn('step-grid.css', '.step[aria-pressed="true"] { color: var(--ground); font-weight: var(--strong); }', ''), drawn('step-grid.css', '.step[aria-pressed="true"][data-now]::after { background: var(--ground); }', '')], ['state / step-grid / off and on'], /with no colour the two are the same/],
+  ['on is a colour alone', 'step-grid', [drawn('step-grid.css', /\.step\[aria-pressed="true"\]::before \{[^}]*\}/, '.step[aria-pressed="true"]::before { border-color: rgb(170 116 116); }'), drawn('step-grid.css', '.step[aria-pressed="true"] { color: var(--ground); font-weight: var(--strong); }', ''), drawn('step-grid.css', '.step[aria-pressed="true"][data-now]::after { background: var(--ground); }', '')], ['state / step-grid / off and on'], /with no colour the two are the same/],
   ['what waits looks like what is on', 'queued-switch', [drawn('queued-switch.css', /\[data-waiting\] \.lamp::before.*\n/, '')], ['state / queued-switch / off and waits for on', 'state / queued-switch / on and waits for off'], /off, and off but waiting/],
   ['an instrument that is off and does not say it', 'queued-switch', [drawn('queued-switch.css', /\.channel:has\(:disabled\).*\n/, '')], ['state / queued-switch / off'], /same as at rest/],
   ['no focus mark on an instrument', 'touch-pad', [drawn('touch-pad.css', /\[data-focus\] > \.plate.*\n/, ''), drawn('touch-pad.css', /\[data-focus="x"\].*\n/, '')], ['focus / touch-pad / focus'], /no focus mark/],
@@ -47,7 +47,7 @@ const PLANTED: [string, string, Change[], string[], RegExp][] = [
   ['a token with a name of the library', 'handpan', [['design/tokens.json', '"corner": {', '"size": { "$type": "string", "$value": "9px" }, "corner": {']], ['library name / handpan'], /token "size"/],
   ['a colour that is no token', 'dial', [drawn('dial.css', '.name {', '.name { text-decoration-color: #ff0000;')], ['colour / dial'], /dial\.css:\d+ #ff0000/],
   ['a place of the part that is missing', 'touch-pad', [drawn('touch-pad.html', '<span data-el="x-label" class="words"></span>', '')], ['missing / touch-pad'], /data-el="x-label"/],
-  ['an instrument that is the same by day and by night', 'fader,card', [drawn('dial.css', null, ':host([data-mode="dark"]) .one { --ground: white; --text: rgb(34 37 42); --accent: rgb(63 95 127); --line: rgb(125 130 138); --soft: rgb(91 93 97); --wash: rgb(235 235 236); --thin: rgb(196 199 202); background: white; color: rgb(34 37 42); }')], ['mode / fader / mode'], /one mode is not drawn/],
+  ['an instrument that is the same by day and by night', 'fader,card', [drawn('dial.css', null, ':host([data-mode="dark"]) .one { --ground: white; --text: rgb(36 36 36); --accent: rgb(29 87 196); --line: rgb(128 128 128); --soft: rgb(93 93 93); --wash: rgb(235 235 235); --thin: rgb(198 198 198); background: white; color: rgb(36 36 36); }')], ['mode / fader / mode'], /one mode is not drawn/],
   ['an instrument that does not start', 'handpan', [drawn('handpan.js', null, 'nothing.at.all();')], ['script / handpan'], /nothing is not defined/],
   // the other way of reading, and other languages
   ['a word that stays at the left', 'field', [css('.field { display: grid;', '.field { text-align: left; display: grid;')], ['right to left / field'], /"Day" stays at the left/],
@@ -59,7 +59,7 @@ const PLANTED: [string, string, Change[], string[], RegExp][] = [
   // the folder
   ['a typeface with no licence', 'card', [], ['licence'], /"Inter" .*no licence beside it/],
   ['a reserved name with no note', 'card', [css('font-family: "starter/Inter"; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2)', 'font-family: "starter/Marcellus"; font-weight: 600; src: url(fonts/marcellus-latin-400-normal.woff2)')], ['licence'], /keeps the name "Marcellus"/],
-  ['a colour whose spelling was changed and not its numbers', 'card', [['design/tokens.json', '"hex": "#3f5f7f"', '"hex": "#aa3300"']], ['token'], /accent says "#aa3300".*#3f5f7f/],
+  ['a colour whose spelling was changed and not its numbers', 'card', [['design/tokens.json', '"hex": "#1d57c4"', '"hex": "#aa3300"']], ['token'], /accent says "#aa3300".*#1d57c4/],
 ];
 
 for (const [name, parts, changes, faults, line] of PLANTED) {
@@ -85,9 +85,9 @@ for (const [name, parts, changes, faults, line] of PLANTED) {
 
 const FINE: [string, string, Change[]][] = [
   ['a picture beside the words stays where it is', 'card', [['markup/card.html', '<article', '<i class="sun"></i><article'], NOT('.sun', 'position: absolute; right: 12px; top: 12px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent);')]],
-  ['a sign that is the same in each direction', 'button', [css('.play { width: 12px;', '.play { width: 12px; flex: none;')]],
+  ['a sign that is the same in each direction', 'button', [css('.play { translate: 1px 0;', '.play { flex: none; translate: 1px 0;')]],
   ['a custom property of its own in a part, with a name of the library', 'button', [css('.key { position: relative;', '.key { --at: 1; position: relative;')]],
-  ['a colour in its short form', 'card', [['design/tokens.json', /"\$value": \{[^}]*"hex": "#3f5f7f" \}/, '"$value": "#3f5f7f"']]],
+  ['a colour in its short form', 'card', [['design/tokens.json', /"\$value": \{[^}]*"hex": "#1d57c4" \}/, '"$value": "#1d57c4"']]],
   ['a line round the tile moves the places by its width', 'handpan', [NOT('.tile', 'border: 3px solid var(--line);')]],
   ['a reserved name with its note', 'card', [css('font-family: "starter/Inter"; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2)', 'font-family: "starter/Marcellus"; font-weight: 600; src: url(fonts/marcellus-latin-400-normal.woff2)'), ['fonts/SOURCE.txt', null, 'Marcellus\nFrom https://fonts.example/marcellus, not changed.']]],
 ];
@@ -98,12 +98,12 @@ for (const [name, parts, changes] of FINE) test(`no false alarm: ${name}`, async
   expect(faults.map(lineFor)).toEqual([]);
 });
 
-const TINT: Change[] = [['design/tokens.json', /"\$value": \{[^}]*"hex": "#ffffff" \}/, '"$value": "#fdf3e3"'], ['design/tokens.json', /"\$value": \{[^}]*"hex": "#3f5f7f" \}/, '"$value": "#8a3b12"'], ['design/tokens.json', '\\"starter/Inter\\", system-ui, sans-serif', 'Georgia, serif'], css(/@font-face.*\n@font-face.*\n/, '')];
-test('a tint is named a tint, in words, against the looks of this repo; one that says so is no fault; a look of its own is none', async ({ browser }, info) => {
+const TINT: Change[] = [['design/tokens.json', /"\$value": \{[^}]*"hex": "#ffffff" \}/, '"$value": "#fdf3e3"'], ['design/tokens.json', /"\$value": \{[^}]*"hex": "#1d57c4" \}/, '"$value": "#8a3b12"'], ['design/tokens.json', '\\"starter/Inter\\", system-ui, sans-serif', 'Georgia, serif'], css(/@font-face.*\n@font-face.*\n/, '')];
+test('a tint is named a tint, in words, against the looks of this repo; one that says so is no fault', async ({ browser }, info) => {
   test.setTimeout(120_000);
   const dir = copy(info.outputDir, TINT, 'autumn');
   rmSync(join(dir, 'fonts'), { recursive: true });
-  const run = (folder: string) => check([folder], { browser, jobs: 4, modes: ['light'], all: true, webkit: false });
+  const run = (folder: string) => check([folder], { browser, jobs: 4, modes: ['light'], all: true, webkit: false, siblings: ['starter', 'minimal', 'esc'] });
   // the instruments have their own rules: without them the run is short
   rmSync(join(dir, 'instruments'), { recursive: true });
   const found = await run(dir), lines = found.faults.map(lineFor).join('\n');

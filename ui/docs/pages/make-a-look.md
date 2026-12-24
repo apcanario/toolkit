@@ -8,13 +8,13 @@ You need a clone of this repo (`<toolkit>` below; run `npm ci` in it one time), 
 
 ```
 cp -r <toolkit>/ui/concepts/starter my-look       # then change "starter" to the name of your folder: app.toml, the @font-face lines, "face" in tokens.json
-node <toolkit>/ui/front-check.mjs my-look --all   # half a minute to a minute: is it complete? The faults, and my-look-check.html with a picture of each
+node <toolkit>/ui/front-check.mjs my-look --all   # up to a minute: is it complete? The faults, how to repair them, and my-look-check.html: a picture of each fault, and of each control in each state
 python3 <toolkit>/ui/front-check-live.py my-look  # my-look-live.html: all parts live, to press, by day and by night
 ```
 
 ## Level 1: a tint
 
-Five decisions, all in `design/tokens.json`. Write a colour short: `"$value": "#1d3b2a"`. Each has two values: one in the set `light`, one in `dark`.
+Five decisions, all in `design/tokens.json`. Write a colour short: `"$value": "#1d3b2a"`, in place of the whole `{ … }`. A colour has two values: one in the set `light`, one in `dark`. The typeface has one.
 
 | | Decision | What it does | What the check says when it is wrong |
 |---|---|---|---|
@@ -24,7 +24,7 @@ Five decisions, all in `design/tokens.json`. Write a colour short: `"$value": "#
 | 4 | `line` | the edge of a field, a switch, a button | `contrast`: the edge of the field has 2.1:1, not 3:1 |
 | 5 | `face` | the typeface | `licence`, `fit` |
 
-**The typeface.** Put the file (`.woff2`) in `fonts/`, and its licence beside it as `OFL-<Name>.txt`. Take the old files out. Then write two lines in `components.css`, one for the normal weight and one for the strong one, with the name `"my-look/<Name>"`, and the same name first in `face`. A licence that says "with Reserved Font Name" wants a file `fonts/SOURCE.txt` more, with the line `From <address>, not changed`. A typeface of the system needs no file: `"face": "Georgia, serif"`.
+**The typeface.** Put the file (`.woff2`) in `fonts/`, and its licence beside it as `OFL-<Name>.txt`. Take the old files out. Then write two lines in `components.css`, one for the normal weight and one for the strong one, with the name `"my-look/<Name>"`, and the same name first in `face`. A licence that says "with Reserved Font Name" wants a file `fonts/SOURCE.txt` more, with the line `From <address>, not changed`. A typeface of the system needs no file: `"face": "Georgia, serif"`. The check says in a note when that face is not on your machine.
 
 **Then:**
 1. Write `tint_of = "starter"` at the top of `app.toml`. Without it the check says: "this is a tint of starter, not a look of its own". That is no insult. It asks what you want.
@@ -37,7 +37,7 @@ You can begin with another look of this repo in place of the starter. Then its n
 
 **First one sentence:** what is it made of, and what does that thing do when you press it? "The departures board of a harbour: a flap turns." Write it as `line` in `app.toml`. If two of your answers below do not follow from it, the sentence is wrong.
 
-**Then twelve decisions, in this order.** 1 to 9 are values in `design/tokens.json`. 10 to 12 are drawings. The examples are from looks of this repo: open them.
+**Then twelve decisions, in this order.** 1 to 9 are values in `design/tokens.json`; take tokens out and add your own as you like. 10 to 12 are drawings. The examples are folders in `<toolkit>/ui/fronts/` and `<toolkit>/ui/concepts/`.
 
 | | Decision | One look | Another look | The check |
 |---|---|---|---|---|
@@ -45,7 +45,7 @@ You can begin with another look of this repo in place of the starter. Then its n
 | 2 | text | minimal: black ink | scifi: dark blue on air | `contrast` 4.5:1; 3:1 from 24 px |
 | 3 | accent: name the one thing that it is for | minimal: only your hand has it | rcl: only the thing that is picked | `contrast` |
 | 4 | line | ram: the ink itself | esc: white, a third of it | `contrast` 3:1 at a field |
-| 5 | the faces, and the sizes: three or fewer | minimal: one face, two sizes, a jump between them | portfolio: tight capitals, and small typewriter labels | `licence`, `fit` |
+| 5 | the faces, and the sizes: three, and a smaller title for the smallest tile | minimal: one face, two sizes, a jump between them | portfolio: tight capitals, and small typewriter labels | `licence`, `fit` |
 | 6 | the unit of space | eightbit: a dot of 2 px, all stands on it | minimal: a bar of 6 px, and an edge of two of them | `fit`, `hit size` |
 | 7 | the corner | ram: square | rstr: 10 px, and 18 px at a sheet | |
 | 8 | the line: how thick, and where it stands | portfolio: 3 px over and under a band, none at its side | rcl: 1 px | `alike` |
@@ -54,16 +54,16 @@ You can begin with another look of this repo in place of the starter. Then its n
 | 11 | how a press shows, and what moves | eightbit: down or up, in whole dots | esc: it sinks and springs back | `state`, `motion` |
 | 12 | the material of the instruments | ram: a thing to do, with its box | scifi: glass with an arc of light | `place`, `quiet`, `state` |
 
-**Then draw.** Begin with `button`, for 10 and 11 are in it. Then choice, switch, slider, tabs, sheet, disclosure, pager, field, card, row, toast; the instruments last. While you draw: `front-check.mjs my-look --all --part button`, some seconds. Look at the live page after each three parts.
+**Then draw.** Begin with `button`, for 10 and 11 are in it. Then choice, switch, slider, tabs, sheet, disclosure, pager, field, card, row, toast; the instruments last. While you draw: `front-check.mjs my-look --all --part button`, some seconds; it writes `my-look-check-part.html`. Look at the live page after each three parts.
 
 **Four rules of the markup** (`markup/<part>.html`, `instruments/<name>.html`):
 - Each `data-el` of the starter stays, as often as it is there. Move it, wrap it, give it your classes. The live element takes the classes and stands in that place.
 - What has no `data-el` is your drawing: an `<i>`, an `<svg>`. It has no words.
-- A tile is from 158 by 174 px to 595 by 280 px. The tile grows, a control does not. No `:root`, `html` or `body`: tokens stand on `:host`.
-- A state is there already: `[aria-checked="true"]`, `[aria-selected="true"]`, `[open]`, `:disabled`, `[aria-busy="true"]`. You draw it and never write it.
+- A tile is from 158 by 174 px to 595 by 280 px. The tile grows, a control does not. The check also reads from right to left (write `start` and `end`, not left and right), and puts in words that are 40 % longer: let rows wrap. No `:root`, `html` or `body`: tokens stand on `:host`.
+- A state is there already, and you draw it and never write it: `:hover`, `:active`, `:focus-visible`, `:disabled`, `aria-busy`, `aria-pressed` (a button, any of many), `aria-checked` (one of many, a switch), `aria-selected` (a tab), `aria-current` (a row), `aria-disabled` (a pager at its end), `aria-invalid`, `[open]`, `:popover-open`; `--at`, 0 to 1, on a slider. What an instrument has stands at the top of its CSS file. A state that you want to leave as it is: `[same_on_purpose]` in `app.toml`, with your reason.
 
-**The rule of the instruments.** The places, the sizes and the gestures belong to the part, so a hand that knows one look knows all. Give a field, a surface or a step no width, no margin, no border and no transform: draw in it, with `::before`, `::after`, a background or an inner shadow. A hit is quiet: at its field, thin, and gone in half a second. On, off and waiting must differ with no colour. An app with no instruments? Take the folder out: that is no fault.
+**The rule of the instruments.** The places, the sizes and the gestures belong to the part, so a hand that knows one look knows all. Give a field, a surface or a step itself no width, no margin, no border and no transform. Draw in it: `::before` and `::after` (they may turn and move), a background, an inner shadow. A drawing that leaves its box needs `pointer-events: none`, or it takes the finger from its neighbour. A hit is quiet: at its field, thin, and gone in half a second. On, off and waiting must differ with no colour. An app has no use for one? Take its files out: that is no fault.
 
 **The rule of the signature.** Your strongest trait is loud on a few parts (three or four, the large ones: card, sheet, tabs, an instrument) and speaks by small means on the others: an edge, a corner, a texture, a letter, the way it moves. The same motif on each part is wallpaper. A small control is never made large to show it: a switch is as large as a switch needs, in a target of 44 px.
 
-**Done when:** the check says 0 faults, also in WebKit; it does not say `tint`; and a person who sees three parts with no words can tell your sentence.
+**Done when:** the check says 0 faults, also in WebKit; it does not say `tint`; and a person who sees three parts with no words can tell your sentence. The check does not see everything: look at the row of states in its page for a focus mark that your shadow covers, and for words that left their plate.

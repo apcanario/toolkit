@@ -28,6 +28,7 @@ export const WORDS = {
   place: ['Something of the instrument moved', 'The places, the sizes and the gestures belong to the part, so a hand that knows one look knows all. Take the size, the place and the transform out, and draw in the box: ::before, ::after, a background.'],
   quiet: ['The hit is too loud', 'A hit is at its field, thin, and gone soon. Draw a line and not a plane, and nothing far from the finger.'],
   'library name': ['A name that the library uses', 'Give your custom property another name.'],
+  json: ['The token file is broken', 'Look at the line that the message names: a comma too many or too few, or a quote. The colours are checked when the file can be read.'],
   script: ['The part does not start', 'Read the message: it is the first error of the script or of the markup.'],
   'k- name': ['A name of the old kit', 'Give it a name of your own.'],
   contract: ['The check does not know this part', 'This is not your fault: tell the people of the library.'], 'library style': ['The library has a look', 'This is not your fault: tell the people of the library.'], known: ['The list of known faults is old', 'Take the line out.'],
@@ -53,10 +54,11 @@ function picture(f, result, folder) {
 }
 
 export function report(result) {
-  const { faults, looks, portraits = [], folders = {}, notes, parts } = result, name = looks.join(', '), n = faults.length;
+  const { faults, looks, portraits = [], states = [], folders = {}, notes, parts } = result, name = looks.join(', '), n = faults.length;
   const card = f => { const [title, repair] = WORDS[f.rule] ?? [f.rule, '']; return `<article><h3>${safe(title)}</h3><p class="where">${[looks.length > 1 && f.look, f.part, f.state, f.mode].filter(Boolean).map(safe).join(' · ')}</p>${picture(f, result, folders[f.look] ?? '')}<p>${f.element ? `<code>${safe(f.element)}</code> ` : ''}${safe(f.reason)}</p><p class="repair"><b>Repair.</b> ${safe(repair)}</p></article>`; };
   const groups = [...new Set(faults.map(f => f.part))].map(part => `<section><h2>${part ? safe(part) : 'The folder'}</h2><div class="cards">${faults.filter(f => f.part === part).map(card).join('')}</div></section>`).join('');
   const shown = parts.filter(p => portraits.some(q => q.part === p)), self = looks.map(l => `<div class="self">${shown.map(p => `<figure>${portraits.filter(q => q.part === p && q.look === l).map(q => `<img alt="${safe(p)}, ${q.mode}" loading="lazy" src="data:image/png;base64,${q.png}">`).join('')}<figcaption>${safe(p)}</figcaption></figure>`).join('')}</div>`).join('');
+  const all = states.filter(s => s.seen.length).map(({ part, seen }) => `<h3>${safe(part)}</h3><div class="states">${seen.map(s => `<figure style="width:${s.wide}px"><img alt="${safe(s.name)}, ${safe(s.state)}" loading="lazy" src="data:image/png;base64,${s.png}"><figcaption>${safe(s.state)}</figcaption></figure>`).join('')}</div>`).join('');
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${safe(name)}: ${n ? `${n} faults` : 'no fault'}</title><link rel="icon" href="data:,">
 <style>
@@ -66,11 +68,12 @@ h1 { font-size: 26px; line-height: 1.2; } h2 { margin: 40px 0 12px; padding-top:
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 32px 24px; } article { display: grid; gap: 8px; align-content: start; min-width: 0; } .where, figcaption { color: var(--soft); font-size: 14px; } .repair { color: var(--soft); }
 img { display: block; width: 100%; height: auto; } .shot { position: relative; max-width: 100%; overflow: hidden; } .shot i { position: absolute; border: 2px solid var(--bad); outline: 1px solid #fff; border-radius: 3px; }
 code { font: 14px/1.4 ui-monospace, monospace; overflow-wrap: anywhere; } pre { overflow-x: auto; padding: 10px; border: 1px solid var(--rule); font: 13px/1.6 ui-monospace, monospace; } .bad { color: var(--bad); } .face { font-size: 34px; }
-.pair, .self { display: grid; gap: 12px; } .pair { grid-template-columns: 1fr 1fr; } .self { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); margin-top: 16px; } .self figure { align-self: end; } .self img { display: inline-block; width: 50%; }
+.pair, .self { display: grid; gap: 12px; } .pair { grid-template-columns: 1fr 1fr; } .states { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 6px 0 20px; } .states figure { max-width: 100%; } .self { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); margin-top: 16px; } .self figure { align-self: end; } .self img { display: inline-block; width: 50%; }
 </style></head><body>
 <header><h1>${safe(name)}: ${n ? `${n} ${n === 1 ? 'fault' : 'faults'} to repair` : 'no fault'}</h1><p>${parts.length} parts, light and dark, on screens from 320 to 1920 px, from left to right and from right to left, with short words and long ones.${n ? ' Begin at the top: one repair in the tokens can take many faults away.' : ' A check sees what can be measured. If the look is good, only a person can say.'}</p>${notes.length ? `<ul>${notes.map(t => `<li>${safe(t)}</li>`).join('')}</ul>` : ''}</header>
 ${groups}
 <section><h2>The look as it is</h2>${self}</section>
+${all ? `<section><h2>Each control in each state</h2>${all}</section>` : ''}
 </body></html>
 `;
 }
