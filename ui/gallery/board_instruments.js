@@ -7,7 +7,7 @@ import { level } from './instruments/meter.js';
 import * as grid from './instruments/step-grid.js';
 import * as queue from './instruments/queued-switch.js';
 import { mount } from './core.js';
-import { after, cellsOf, dress, instruments, now, worn } from './board.js';
+import { CUT, after, cellsOf, dress, instruments, now, worn } from './board.js';
 import { glide, sound, struck, tone, turned, wake } from './board_sound.js';
 
 const PAUSE = 300; // ms: how long what is out of view waits, as what is under the grid (board.js)
@@ -15,6 +15,11 @@ const section = document.getElementById('instruments'), host = document.getEleme
 const names = Object.keys(instruments.bare).filter(name => KINDS[name]), root = host?.attachShadow({ mode: 'open' }), boxes = {};
 /** What the look draws on the instrument of a cell, by the name of the cell: two instruments can be one part. It is asked again after a change of the mode: a canvas has the old colours. */
 export const draw = (cell, look) => { const name = cell.dataset.cell, own = globalThis.switchboardLooks?.[look]?.[name]; if (own) KINDS[name].wear(cell.querySelector('[data-part]'), own); };
+/** The sheets of a look on a root, with no way there: esc holds its colours back for 0.7 s when they change, and one would see it in black and white. */
+export function cut(root, sheets) {
+  root.adoptedStyleSheets = [...sheets, CUT];
+  requestAnimationFrame(() => setTimeout(() => { if (root.adoptedStyleSheets.includes(CUT)) root.adoptedStyleSheets = root.adoptedStyleSheets.filter(s => s !== CUT); }));
+}
 let roots = 0;
 // a fader is heard, and its meter shows what is heard: as long as a hand moves it, and a moment more
 const quiet = new WeakMap();
@@ -62,7 +67,7 @@ if (root && names.length) {
   const inView = new Set();
   /** One instrument in the look of now. */
   const put = one => {
-    if (one.on !== now.theme) { one.box.shadowRoot.adoptedStyleSheets = [...worn(now.theme, one.part), FULL]; dress(one, now.theme); one.on = now.theme; }
+    if (one.on !== now.theme) { cut(one.box.shadowRoot, [...worn(now.theme, one.part), FULL]); dress(one, now.theme); one.on = now.theme; }
     draw(one.cell, now.theme);
   };
   const show = () => {

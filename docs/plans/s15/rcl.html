@@ -2121,7 +2121,7 @@ const here = names.filter(name => fronts[name].sheet);
 Promise.all(here.map(faces)).then(() => warm(here));
 // the look that the page came with, as data: a swap back to it needs no network
 load(dressed).then(() => { if (now.theme === dressed) for (const follow of after) follow(false); }, () => {});
-return { asked, instruments, load, cellsOf, dress, sheets, worn, invented, lock, now, after, address, stay, want };
+return { asked, CUT, instruments, load, cellsOf, dress, sheets, worn, invented, lock, now, after, address, stay, want };
 })();
 const $board_sound = (() => {
 // The sound of the instruments on a page of the gallery: a struck field, five partials of steel with a short thump before them; and a voice for each finger on a pad. The library makes no sound
@@ -2206,7 +2206,7 @@ const { level } = $meter;
 const grid = $step_grid;
 const queue = $queued_switch;
 const { mount } = $core;
-const { after, cellsOf, dress, instruments, now, worn } = $board;
+const { CUT, after, cellsOf, dress, instruments, now, worn } = $board;
 const { glide, sound, struck, tone, turned, wake } = $board_sound;
 
 const PAUSE = 300; // ms: how long what is out of view waits, as what is under the grid (board.js)
@@ -2214,6 +2214,11 @@ const section = document.getElementById('instruments'), host = document.getEleme
 const names = Object.keys(instruments.bare).filter(name => KINDS[name]), root = host?.attachShadow({ mode: 'open' }), boxes = {};
 /** What the look draws on the instrument of a cell, by the name of the cell: two instruments can be one part. It is asked again after a change of the mode: a canvas has the old colours. */
 const draw = (cell, look) => { const name = cell.dataset.cell, own = globalThis.switchboardLooks?.[look]?.[name]; if (own) KINDS[name].wear(cell.querySelector('[data-part]'), own); };
+/** The sheets of a look on a root, with no way there: esc holds its colours back for 0.7 s when they change, and one would see it in black and white. */
+function cut(root, sheets) {
+  root.adoptedStyleSheets = [...sheets, CUT];
+  requestAnimationFrame(() => setTimeout(() => { if (root.adoptedStyleSheets.includes(CUT)) root.adoptedStyleSheets = root.adoptedStyleSheets.filter(s => s !== CUT); }));
+}
 let roots = 0;
 // a fader is heard, and its meter shows what is heard: as long as a hand moves it, and a moment more
 const quiet = new WeakMap();
@@ -2261,7 +2266,7 @@ if (root && names.length) {
   const inView = new Set();
   /** One instrument in the look of now. */
   const put = one => {
-    if (one.on !== now.theme) { one.box.shadowRoot.adoptedStyleSheets = [...worn(now.theme, one.part), FULL]; dress(one, now.theme); one.on = now.theme; }
+    if (one.on !== now.theme) { cut(one.box.shadowRoot, [...worn(now.theme, one.part), FULL]); dress(one, now.theme); one.on = now.theme; }
     draw(one.cell, now.theme);
   };
   const show = () => {
@@ -2291,14 +2296,14 @@ if (root && names.length) {
   button.addEventListener('click', () => button.setAttribute('aria-pressed', sound(!sound())));
   for (const type of ['pointerup', 'keydown']) addEventListener(type, wake, true);
 }
-return { draw, listen, cellOf, isPlayed, tileOf };
+return { draw, cut, listen, cellOf, isPlayed, tileOf };
 })();
 const $board_compare = (() => {
 // One part in all looks beside each other: a tap on the name of a part. The tiles are copies of the live part, each in a shadow root of its
 // own with the sheets of its look and the library on it, all in one mode. A tap on the name of a look opens the board in that look.
 const { mount } = $core;
 const { after, asked, cellsOf, dress, invented, load, lock, now, sheets, stay, want, worn } = $board;
-const { cellOf, draw, isPlayed, listen, tileOf } = $board_instruments;
+const { cellOf, cut, draw, isPlayed, listen, tileOf } = $board_instruments;
 
 const view = document.getElementById('compare');
 if (view) {
@@ -2332,7 +2337,7 @@ if (view) {
       if (played && !worn(look, part)) return one.item.remove();
       for (const sheet of copy.querySelectorAll('dialog')) sheet.removeAttribute('open');
       root.append(copy);
-      root.adoptedStyleSheets = [...played ? worn(look, part) : sheets(look), ONE];
+      cut(root, [...played ? worn(look, part) : sheets(look), ONE]);
       dress(cellsOf(root)[0], look);
       one.stop = mount(root);
       lock(root);

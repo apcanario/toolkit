@@ -24,7 +24,7 @@ const sheetOf = css => { const s = new CSSStyleSheet(); s.replaceSync(css); retu
 const template = html => { const t = document.createElement('template'); t.innerHTML = html; return t; };
 const ALWAYS = [lib, frame].map(sheetOf), PLAYED = sheetOf(played?.css ?? '');
 // while the look changes nothing moves: the grid cuts in one frame
-const CUT = sheetOf(':host, *, *::before, *::after, *::backdrop { transition: none !important; animation: none !important; }');
+export const CUT = sheetOf(':host, *, *::before, *::after, *::backdrop { transition: none !important; animation: none !important; }');
 
 // ---- the looks
 // the page comes dressed: this is the CSS of that look, and what the page has when there is no script

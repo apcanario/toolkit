@@ -354,6 +354,28 @@ test('in one look all instruments have a tile with the same corners', async ({ p
   }
 });
 
+test('esc has its colours in the first frame in which an instrument is seen, after a change of look and in the view of all looks too', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  // the colour of a word and the shadow of a field, from the frame in which the tile has its look and for a second
+  const watch = (where: string, start: string) => page.evaluate(async ([where, start]) => {
+    const find = () => where === 'board' ? [...document.getElementById('played')!.shadowRoot!.querySelectorAll('div')].map(d => d.shadowRoot?.querySelector('.lagoon')).find(Boolean) : document.querySelector('#compare-list .one')?.shadowRoot?.querySelector('.lagoon');
+    if (start === 'scroll') document.getElementById('played')!.scrollIntoView(); else if (start) (document.querySelector(start) as HTMLElement).click();
+    const seen = new Set<string>(), from = performance.now();
+    while (performance.now() - from < 1300) { await new Promise(requestAnimationFrame); const field = find()?.querySelector('[data-el="field"]:not([data-centre])'); if (field) { const s = getComputedStyle(field); seen.add(`${s.color} ${s.boxShadow}`); } }
+    return [...seen];
+  }, [where, start]);
+  await page.goto(`${FILE}?theme=esc`);
+  await page.waitForTimeout(400);
+  const first = await watch('board', 'scroll');
+  expect(first, 'it comes into view').toHaveLength(1);
+  expect(first[0]).toContain('rgb(255, 255, 255)');
+  await theme(page, 'ram').click();
+  await page.waitForTimeout(500);
+  expect(await watch('board', '#themes [value="esc"]'), 'from another look').toEqual(first);
+  await page.goto(`${FILE}?part=handpan&theme=ram&mode=dark`);
+  expect(await watch('list', ''), 'in the view of all looks').toEqual(first);
+});
+
 test('axe finds no fault in the group, in any look and mode', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(FILE);
