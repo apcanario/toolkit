@@ -19,6 +19,7 @@ APP = FILES / "{% if kind == 'app' %}.{% endif %}"      # what only an app gets
 SITE = FILES / "{% if kind == 'site' %}.{% endif %}"    # and a site
 ENGINE = FILES / "{% if kind == 'engine' %}.{% endif %}"
 OLD = "{% if kind in ['page', 'app'] %}"                # a file that only a page and an app get
+PRIVATE = re.compile(rb"personal-assistant|session_\w{8}|\b(opus|sonnet|haiku)\b", re.I)       # no product starts with one of these
 
 
 def load(name, path):
@@ -29,6 +30,27 @@ def load(name, path):
 
 
 class Files(unittest.TestCase):
+    def test_a_copy_runs_no_script(self):
+        """One entry under `_tasks`, and copier asks for --trust again: a session then waits for a person."""
+        text = (ROOT / "copier.yml").read_text(encoding="utf-8")
+        self.assertNotRegex(text, r"(?m)^_(tasks|jinja_extensions):")
+        self.assertRegex(text, r"(?m)^_migrations:")
+
+    def test_the_carried_files_are_equal_to_their_source(self):
+        got = subprocess.run([sys.executable, str(ROOT / "template" / "carry.py"), "--check"], capture_output=True, text=True)
+        self.assertEqual(got.returncode, 0, got.stdout + got.stderr)
+
+    def test_no_name_of_python_is_a_name_for_an_engine(self):
+        import keyword
+        names = set((ROOT / "template" / "python-names.txt").read_text(encoding="utf-8").split())
+        here = {n for n in {*sys.stdlib_module_names, *keyword.kwlist} if not n.startswith("_") and n == n.lower()}
+        self.assertEqual(here - names, set())
+
+    def test_nothing_private_is_in_the_starter_files(self):
+        for path in FILES.rglob("*"):
+            if path.is_file() and "__pycache__" not in path.parts and path.name != "board.py":
+                self.assertIsNone(PRIVATE.search(path.read_bytes()), path)
+
     def test_the_product_pins_the_commit_that_copier_renders(self):
         self.assertIn('"github:apcanario/toolkit#{{ _copier_conf.vcs_ref_hash }}"', (ROOT / "copier.yml").read_text(encoding="utf-8"))
 
@@ -220,18 +242,31 @@ class Files(unittest.TestCase):
             self.assertIn("[budget]", new)
             self.assertTrue((repo / ".github/workflows/full-nightly.yml").is_file())
 
-    def test_the_first_items_give_a_board_that_passes(self):
+    @unittest.skipUnless(importlib.util.find_spec("jinja2"), "jinja2 is not installed (it comes with copier)")
+    def test_the_first_items_give_a_board_that_passes_and_its_view(self):
         import datetime
+        import jinja2
         board = load("board", ROOT / "board" / "board.py")
-        with tempfile.TemporaryDirectory() as tmp:
-            (pathlib.Path(tmp) / "backlog").mkdir()
-            for f in (FILES / "backlog").iterdir():
-                name = re.sub(r"\{%.*?%\}", "", f.name)
-                shutil.copy(f, pathlib.Path(tmp) / "backlog" / name)
-            items = board.load(tmp)
-            now = datetime.datetime.now(datetime.timezone.utc)
-            self.assertEqual(board.check(tmp, items, now), [])
-            self.assertEqual(board.next_item(items, now)["id"], "02-plan")
+        env = jinja2.Environment(keep_trailing_newline=True)
+        now = datetime.datetime.now(datetime.timezone.utc)
+        for kind in ("page", "app", "site", "engine"):
+            for own in (False, True):
+                for targets in (["web"], ["web", "android"])[:2 if kind in ("page", "app") else 1]:
+                    with self.subTest(kind=kind, own=own, targets=targets), tempfile.TemporaryDirectory() as tmp:
+                        given = {"kind": kind, "own_slices": own, "targets": targets, "package": "x_y", "name": "x-y"}
+                        top = pathlib.Path(tmp)
+                        (top / "backlog").mkdir()
+                        (top / "docs").mkdir()
+                        for f in [*(FILES / "backlog").iterdir(), FILES / "docs/BACKLOG.md.jinja"]:
+                            name = env.from_string(f.name).render(given).removesuffix(".jinja")
+                            left_out = own and name in ("02-plan.md", "04-slice-1.md") or kind == "engine" and name == "03-design.md"       # copier.yml
+                            if name and not left_out:
+                                text = f.read_text(encoding="utf-8")
+                                (top / f.parent.name / name).write_text(env.from_string(text).render(given) if f.suffix == ".jinja" else text, encoding="utf-8")
+                        items = board.load(tmp)
+                        self.assertEqual(board.check(tmp, items, now), [])           # also: docs/BACKLOG.md is the view of the items
+                        first = board.next_item(items, now)
+                        self.assertEqual(first and first["id"], "02-plan" if not own else None if kind == "engine" else "03-design")
 
 
 class Scratch(unittest.TestCase):
@@ -257,7 +292,6 @@ class Scratch(unittest.TestCase):
         cls.commit_template("first")
         cls.repo = cls.top / "scratch"
         cls.copy(cls.repo, *(w for a in cls.answers for w in ("-d", a)))
-        cls.sh(cls.repo, "git", "commit", "-q", "--allow-empty", "-m", "init")
         cls.commit("first")
 
     @classmethod
@@ -280,8 +314,36 @@ class Scratch(unittest.TestCase):
 
     @classmethod
     def copy(cls, to, *args):
-        cls.sh(cls.top, "python3", "-m", "copier", "copy", "--trust", "--defaults", "--quiet",
-               "--vcs-ref", "HEAD", *args, str(cls.template), str(to))
+        """The commands of README.md, "From go to a green repo": no --trust, and each one is seen."""
+        to.mkdir(exist_ok=True)
+        cls.sh(to, "git", "init", "-q", "-b", "main")
+        cls.sh(to, "git", "commit", "-q", "--allow-empty", "-m", "Start")
+        cls.sh(to, "python3", "-m", "copier", "copy", "--defaults", "--quiet", "--vcs-ref", "HEAD", *args, str(cls.template), ".")
+        if (to / "package-lock.json").is_file():
+            cls.sh(to, "npm", "ci", "--no-fund", "--no-audit")
+        if (to / "capacitor.config.json").is_file():
+            cls.sh(to, "npx", "cap", "add", "android")
+
+    def whole(self):
+        """What each new product has: no script was run, and nothing is left to repair."""
+        self.assertIn("OK: the guard of toolkit", self.sh(self.top, "python3", str(self.template / "guard" / "install.py"), str(self.repo), "--check"))
+        self.sh(self.repo, "python3", ".agent/board.py", "check")                    # docs/BACKLOG.md is the view of the items too
+        flow = self.read(".github/workflows/gate.yml")
+        self.assertNotIn("needs:", flow)                                             # one job
+        gate = load("gate", ROOT / "gate" / "gate.py")
+        cfg = gate.load_config(str(self.repo / ".agent" / "gate.toml"))
+        lists = [*cfg["gate"]["docs"], *cfg["gate"]["force"], *cfg["smoke"]["map"]]
+        files = self.sh(self.repo, "git", "ls-files").splitlines()
+        self.assertEqual([f for f in files if not gate.matches(f, lists)], [], "in no list of .agent/gate.toml")
+        for name in files:
+            if name != ".agent/board.py":                                            # its table has the names of the models
+                self.assertIsNone(PRIVATE.search((self.repo / name).read_bytes()), name)
+        head = self.sh(self.template, "git", "rev-parse", "HEAD").strip()
+        locks = [f for f in files if f.endswith("lock.json") and f != "package-lock.json"]
+        for name in locks:
+            lock = json.loads(self.read(name))
+            self.assertEqual((lock["repo"], lock["commit"]), ("apcanario/toolkit", head), name)
+        return locks
 
     def fault(self, path, change, step, says):
         """The gate, at one step, is red and says why; then the file is as it was."""
@@ -317,6 +379,7 @@ class Product(Scratch):
     answers = ("name=scratch", "title=Scratch Product", "description=A scratch product.")
 
     def test_1_the_first_commit_passes_the_gate_and_the_tests(self):
+        self.assertEqual(self.whole(), [])
         tree = self.sh(self.repo, "git", "rev-list", "--max-parents=0", "HEAD").strip()
         out = self.sh(self.repo, "sh", "scripts/guard/verify.sh", "--base", tree)
         self.assertIn("verify: OK", out)
@@ -325,7 +388,7 @@ class Product(Scratch):
         for name in ("src", "public", "lib", "index.html", "vite.config.ts", "tsconfig.json", "tools/taken.mjs", ".gitattributes"):
             self.assertFalse((self.repo / name).exists(), name)       # what only an app has
         here = self.sh(self.repo, "sh", "scripts/guard/run.sh", "here")
-        for words in ("phase plan", "02-plan", "Paste: Attach the repo"):
+        for words in ("phase plan", "02-plan", "Paste: Attach the vault"):
             self.assertIn(words, here)
         self.assertIn("<h1>Scratch Product</h1>", self.read("www/index.html"))
         self.assertIn("__VERSION__", self.read("tools/sw.js"))
@@ -334,7 +397,7 @@ class Product(Scratch):
         self.assertFalse((self.repo / ".github/workflows/full-nightly.yml").exists())
         self.sh(self.repo, "npm", "run", "shot")
         for theme in ("light", "dark"):
-            self.assertTrue((self.repo / f"test-results/first-look-{theme}.png").is_file(), theme)
+            self.assertTrue((self.repo / f".media/first-look-{theme}.png").is_file(), theme)
         self.assertNotIn("assets", self.sh(self.repo, "git", "check-ignore", "-v", "www/assets/logo.svg", ok=False))
 
     def test_1b_the_release_path_is_in_the_product_and_in_its_gate(self):
@@ -401,6 +464,9 @@ class Product(Scratch):
             (old / name).parent.mkdir(parents=True, exist_ok=True)
             (old / name).write_text(body, encoding="utf-8")
         self.copy(old, "-d", "name=old", "-d", "adopt=true")
+        for name in ("scripts", ".claude", ".github/workflows/gate.yml", ".gitleaks.toml", "package-lock.json", "docs/BACKLOG.md"):
+            self.assertFalse((old / name).exists(), name)             # a repo with files of its own: guard/install.py merges (adopt.py)
+        self.sh(self.top, "python3", str(self.template / "guard" / "install.py"), str(old))
         for name, body in own.items():
             self.assertEqual((old / name).read_text(encoding="utf-8"), body, name)
         for name in ("www", "tests", "backlog", "playwright.config.mjs", ".agent/profile.toml"):
@@ -427,6 +493,7 @@ class App(Scratch):
     answers = ("kind=app", "name=scratch", "title=Scratch App", f"engines=[{', '.join(engines)}]", "look=rcl", "targets=[web, android]")
 
     def test_1_the_first_commit_passes_the_gate(self):
+        self.assertEqual(self.whole(), ["engines/lock.json", "lib/lock.json", "look/lock.json"])
         first = self.sh(self.repo, "git", "rev-list", "--max-parents=0", "HEAD").strip()
         self.assertIn("verify: OK", self.sh(self.repo, "sh", "scripts/guard/verify.sh", "--base", first))
         steps = {n: s["result"] for n, s in json.loads(self.read(".gate/ledger.json")).items()}
@@ -533,6 +600,7 @@ class Site(Scratch):
         return self.sh(root, "python3", "tools/build.py", *args, ok=ok)
 
     def test_1_the_first_commit_passes_the_gate(self):
+        self.assertEqual(self.whole(), ["lib/lock.json", "look/lock.json"])
         first = self.sh(self.repo, "git", "rev-list", "--max-parents=0", "HEAD").strip()
         self.assertIn("verify: OK", self.sh(self.repo, "sh", "scripts/guard/verify.sh", "--base", first))
         steps = {n: s["result"] for n, s in json.loads(self.read(".gate/ledger.json")).items()}
@@ -633,6 +701,7 @@ class Engine(Scratch):
     answers = ("kind=engine", "name=bar-maker", "title=Bar Maker", 'description=Draws "bars".')
 
     def test_1_the_first_commit_passes_the_gate(self):
+        self.assertEqual(self.whole(), [])
         first = self.sh(self.repo, "git", "rev-list", "--max-parents=0", "HEAD").strip()
         self.assertIn("verify: OK", self.sh(self.repo, "sh", "scripts/guard/verify.sh", "--base", first))
         self.assertEqual({n: s["result"] for n, s in json.loads(self.read(".gate/ledger.json")).items()}, {"unit": "pass"})
@@ -684,7 +753,7 @@ class Engine(Scratch):
             self.assertFalse((self.repo / name).exists(), name)
 
     def test_5_a_name_that_python_uses_is_refused_and_a_digit_gets_a_letter(self):
-        got = subprocess.run([sys.executable, "-m", "copier", "copy", "--trust", "--defaults", "--quiet", "--vcs-ref", "HEAD", "-d", "kind=engine", "-d", "name=json",
+        got = subprocess.run([sys.executable, "-m", "copier", "copy", "--defaults", "--quiet", "--vcs-ref", "HEAD", "-d", "kind=engine", "-d", "name=json",
                               str(self.template), str(self.top / "json")], env=self.env, capture_output=True, text=True)
         self.assertNotEqual(got.returncode, 0)
         self.assertIn("cannot have the name json", got.stderr + got.stdout)
@@ -694,7 +763,7 @@ class Engine(Scratch):
 
     def test_6_a_site_or_an_engine_with_android_is_refused(self):
         for kind in ("site", "engine"):
-            got = subprocess.run([sys.executable, "-m", "copier", "copy", "--trust", "--defaults", "--quiet", "--vcs-ref", "HEAD", "-d", f"kind={kind}", "-d", "name=x",
+            got = subprocess.run([sys.executable, "-m", "copier", "copy", "--defaults", "--quiet", "--vcs-ref", "HEAD", "-d", f"kind={kind}", "-d", "name=x",
                                   "-d", "targets=[web, android]", str(self.template), str(self.top / f"no-{kind}")], env=self.env, capture_output=True, text=True)
             self.assertNotEqual(got.returncode, 0, kind)
             self.assertIn("only a page or an app has Android", got.stderr + got.stdout)
