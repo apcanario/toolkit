@@ -1,7 +1,7 @@
 :host {
-  --glass: #a4dcb0;
-  --haze: #d3f6d2;
-  --back: #c3eec6;
+  --glass: #bdeebf;
+  --haze: #a6dfb0;
+  --back: #c0efc3;
   --words: #04241b;
   --faint: #1d5040;
   --beam: #08382a;
@@ -14,7 +14,8 @@
   --alert: rgba(141, 21, 3, 0.14);
   --main: #08382a;
   --on-main: #dcfadb;
-  --edge: rgba(6, 60, 40, 0.34);
+  --edge: rgba(244, 255, 226, 0.92);
+  --rim: #fbfff0;
   --shade: rgba(126, 190, 146, 0.86);
   --face: "tube/Beam", "Segoe UI", sans-serif;
   --t-m: 14px;
@@ -43,5 +44,6 @@
   --main: #ffb52e;
   --on-main: #1a0d00;
   --edge: rgba(0, 0, 0, 0.72);
+  --rim: #1c1207;
   --shade: rgba(6, 3, 1, 0.84);
 }

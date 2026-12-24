@@ -16,11 +16,11 @@ LOOK = Path(__file__).resolve().parents[3] / "ui/concepts/tube"
 # ---- colours and sizes: (day, night), or one for both ----
 TOKENS = {
     "colour": {
-        "glass": ("#a4dcb0", "#0a0603"), "haze": ("#d3f6d2", "#1f1206"), "back": ("#c3eec6", "#120a04"),
+        "glass": ("#bdeebf", "#0a0603"), "haze": ("#a6dfb0", "#1f1206"), "back": ("#c0efc3", "#120a04"),
         "words": ("#04241b", "#ffe3a8"), "faint": ("#1d5040", "#cf9440"), "beam": ("#08382a", "#ffb52e"), "hot": ("#021711", "#fff3d0"),
         "far": ("rgba(8, 56, 42, 0.56)", "rgba(255, 181, 46, 0.46)"), "deep": ("rgba(8, 56, 42, 0.3)", "rgba(255, 181, 46, 0.24)"), "lit": ("rgba(8, 56, 42, 0.16)", "rgba(255, 181, 46, 0.17)"),
         "glow": ("rgba(8, 56, 42, 0)", "rgba(255, 160, 30, 0.36)"), "signal": ("#8d1503", "#ff7350"), "alert": ("rgba(141, 21, 3, 0.14)", "rgba(255, 115, 80, 0.2)"),
-        "main": ("#08382a", "#ffb52e"), "on-main": ("#dcfadb", "#1a0d00"), "edge": ("rgba(6, 60, 40, 0.34)", "rgba(0, 0, 0, 0.72)"), "shade": ("rgba(126, 190, 146, 0.86)", "rgba(6, 3, 1, 0.84)"),
+        "main": ("#08382a", "#ffb52e"), "on-main": ("#dcfadb", "#1a0d00"), "edge": ("rgba(244, 255, 226, 0.92)", "rgba(0, 0, 0, 0.72)"), "rim": ("#fbfff0", "#1c1207"), "shade": ("rgba(126, 190, 146, 0.86)", "rgba(6, 3, 1, 0.84)"),
     },
     "type": {"face": '"tube/Beam", "Segoe UI", sans-serif', "t-m": "14px", "t-l": "18px"},
     "size": {"side": "12px"},
@@ -129,7 +129,7 @@ def slider():
     top = [(i / count * 100, 100 - high(i / count)) for i in range(count + 1)]
     off = svg(path([[(x, 100), (x, y)] for x, y in top], "off") + path([top, [(0, 100), (100, 100)]], "far"), "fence")
     on = svg(path([[(x, 100), (x, y)] for x, y in top], "post") + near([top]), "fence")
-    tile("slider", "bench", f'<div data-el="slider" class="gauge"><label data-el="label" class="what"></label><output data-el="output" class="figure"></output><i class="track">{off}<i class="done">{on}</i></i><i class="hand"></i><input data-el="input" class="pull"></div>')
+    tile("slider", "bench", f'<div data-el="slider" class="gauge"><label data-el="label" class="what"></label><output data-el="output" class="figure"></output><i class="track">{off}<i class="so-far">{on}</i></i><i class="hand"></i><input data-el="input" class="pull"></div>')
 
 
 def tabs():
@@ -142,7 +142,7 @@ def tabs():
         inside = path([l for i, l in enumerate(floor) if i % big], "off") + path([l for i, l in enumerate(floor) if not i % big] + frame, "far")
         for i, (a, b) in enumerate(marks):
             lo, hi, foot, head = 100 * a + .4, 100 * b - .4, 84, 44
-            q = [at(lo, foot), at(hi, foot), at(hi, foot - 14), at(lo, foot - 14)]
+            q = [at(lo, foot), at(hi, foot), at(hi, foot - 6), at(lo, foot - 6)]
             up = lambda p: (p[0], p[1] - head)
             inside += f'<path class="solid" d="{d([[q[0], q[1], up(q[1]), up(q[2]), up(q[3]), up(q[0]), q[0]]])}z"/>' + near([[q[0], q[1], up(q[1]), up(q[0]), q[0]], [up(q[0]), up(q[3]), up(q[2]), up(q[1])]], [up(q[0]), up(q[1])], "now" if i == now else "")
         return svg(inside, "plan")
@@ -188,7 +188,7 @@ def field():
     b = [go(p, eye, .62) for p in f]
     tray = svg(path([[f[0], b[0], b[1], f[1]]] + [[(x, 100), go((x, 100), eye, .62)] for x in (25, 50, 75)], "far"), "tray")
     trace = lambda: svg(near([[(0, 6), (38, 6), (42, 1), (47, 11), (52, 1), (57, 11), (61, 6), (100, 6)]], (), "bad"), "broken", "0 0 100 12")
-    tile("field", "asks", f'<div data-el="field" class="ask"><label data-el="label" class="what"></label>{tray}<input data-el="input" class="entry"><i class="line"></i>{trace()}<p data-el="hint" class="hint"></p><p data-el="error" class="wrong"></p></div>')
+    tile("field", "asks", f'<div data-el="field" class="ask"><label data-el="label" class="what"></label>{tray}<input data-el="input" class="entry"><i class="brim"></i>{trace()}<p data-el="hint" class="hint"></p><p data-el="error" class="wrong"></p></div>')
 
 
 def card():
@@ -206,25 +206,43 @@ def card():
 
 
 def row():
-    one = '<li data-el="row" class="line"><span data-el="name" class="name"></span><span data-el="meta" class="hour"></span></li>'
-    eye = (50, 50)
-    place = (5, 34, 90, 32)
-    space = svg(path([[p, go(p, eye, -.45)] for p in rect(*place)[:4]], "far"), "space")
-    tile("row", "agenda", f'{space}<ul data-el="list" class="lines">{one * 3}</ul>')
+    # the edges of the one that is on now come towards the eye, out of the tile
+    reach = svg(path([[(0, 0), (-9, -26)], [(100, 0), (109, -26)], [(0, 100), (-9, 126)], [(100, 100), (109, 126)]], "far"), "reach")
+    one = f'<li data-el="row" class="line">{reach}<span data-el="name" class="name"></span><span data-el="meta" class="hour"></span></li>'
+    tile("row", "agenda", f'<ul data-el="list" class="lines">{one * 3}</ul>')
 
 
 def toast():
-    # a plate that stands in its slot: a press pushes it in, and the note comes out of the page
-    lip = svg(path([[(4, 100), (96, 100), (90, 64), (10, 64), (4, 100)]], "far") + near([[(17, 82), (83, 82)]], [(17, 82), (83, 82)]), "slot")
-    tile("toast", "caster", f'<button data-el="opener" class="opener"><i class="cut hold"><i class="plate"></i></i>{lip}</button>')
+    # the note is far away at the foot, where it will come out of the page; the plate throws it
+    plate, eye = (13, 13, 74, 47), (50, 103)
+    r, note = rect(*plate), [go(p, (50, 103), .7) for p in rect(13, 34, 74, 26)]
+    way = svg(path([[r[3], note[3]], [r[2], note[2]], [r[0], note[0]], [r[1], note[1]]], "far") + path([[go(p, eye, .38) for p in r]], "off") + f'<g class="leaf"><path class="core" d="{d([note])}z"/>' + near([note], note[:4]) + "</g>", "space")
+    tile("toast", "caster", f'<button data-el="opener" class="opener">{way}<i class="plate"></i></button>')
     file = LOOK / "markup/toast.html"
     file.write_text('<div data-el="toast"><div data-el="note" class="note"><span data-el="text"></span><button data-el="action" class="undo"></button><button data-el="close" class="shut-it"><i class="cross"></i></button></div></div>\n' + file.read_text("utf-8"), "utf-8")
+
+
+def peak():
+    """The peak of the step grid as a cut (clip-path): a line of 2.5 px along a bell, and what is under it. Shares of the step, and the width of the line in px."""
+    from math import exp, hypot
+    pts = [(x, 90 - 80 * exp(-(((x - 50) / 17) ** 2))) for x in (0, 14, 20, 24, 27, 30, 33, 36, 39, 42, 45, 48, 50, 52, 55, 58, 61, 64, 67, 70, 73, 76, 80, 86, 100)]
+    sides = ([], [])
+    for i, (x, y) in enumerate(pts):
+        (ax, ay), (bx, by) = pts[max(0, i - 1)], pts[min(len(pts) - 1, i + 1)]
+        dx, dy = (bx - ax) * .7, (by - ay) * .52  # a step is about 70 by 52 px
+        l = hypot(dx, dy)
+        for side, k in zip(sides, (1.25, -1.25)):
+            side.append(f"calc({n(x)}% + {dy / l * k:.2f}px) calc({n(y)}% - {dx / l * k:.2f}px)")
+    line, under = ", ".join(sides[0] + sides[1][::-1]), ", ".join(f"{n(x)}% {n(y)}%" for x, y in pts[1:-1])
+    file = LOOK / "instruments/step-grid.css"
+    file.write_text(re.sub(r"--peak: [^;]*; --under: [^;]*;", f"--peak: polygon({line}); --under: polygon({under});", file.read_text("utf-8")), "utf-8")
 
 
 if __name__ == "__main__":
     for folder in ("design", "markup"):
         (LOOK / folder).mkdir(parents=True, exist_ok=True)
     tokens()
+    peak()
     for part in (button, choice, switch, slider, tabs, sheet, disclosure, pager, field, card, row, toast):
         part()
     print({f.name: f.stat().st_size for f in sorted((LOOK / "markup").iterdir())})
