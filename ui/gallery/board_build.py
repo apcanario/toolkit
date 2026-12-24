@@ -268,7 +268,7 @@ def joined(paths: list) -> str:
     return "\n".join(out)
 
 
-def script(board: Board, own: tuple = ("board.js", "board_sound.js", "board_instruments.js", "board_compare.js")) -> str:
+def script(board: Board, own: tuple = ("board.js", "board_sound.js", "board_data.js", "board_turns.js", "board_instruments.js", "board_compare.js")) -> str:
     """The library and the board."""
     lib = [board.ui / "lib" / "core.js", *(f for p in board.bare if (f := board.ui / "lib" / f"{p}.js").exists())]
     if "board_instruments.js" in own:

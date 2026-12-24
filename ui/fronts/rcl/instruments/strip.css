@@ -1,0 +1,4 @@
+/* rcl, the strip: points on a thread, large for what sounds and small for the steps. The steps of the chord have a hairline, and the bass is the moon with its ring.
+   From the parts of this look: ../components.css, "Slider" (a point on a thread), "Switch" (the moon on its thread), "The sphere" (near is large, and the ring). */
+.tile.strip-of { box-sizing: border-box; display: grid; align-content: center; height: 100%; padding: 0 12px; }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }

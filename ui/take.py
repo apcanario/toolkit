@@ -1,26 +1,49 @@
 #!/usr/bin/env python3
 """An app takes files of the behaviour library (ui/lib/) or engines (engines/) by copy, with a lock that says which commit they come from.
 
-    python3 <toolkit>/ui/take.py choice sheet slider --into <app>/lib     core.js, these parts and lib.css, and lock.json
-    python3 <toolkit>/ui/take.py handpan --into <app>/lib                 an instrument too: it comes in lib/instruments/, with its layout and instruments.css
-    python3 <toolkit>/ui/take.py --into <app>/lib                         the parts of the lock again, at the commit of the clone
-    python3 <toolkit>/ui/take.py --check <app>/lib                        exit 1, and the name of each file that is not the one of the lock
-    python3 <toolkit>/ui/take.py --engines random --into <app>/engines    an engine, in a folder of its own with its own lock.json. The engines that are there already come too, at the same commit
-    python3 <toolkit>/ui/take.py --into <app>/engines                     the engines of the lock again; --check works there too
+With no clone: this one file, a tag, and Python 3.9 or newer.
+    python3 take.py tabs slider --tag ui-v0.1.0 --into lib                    core.js, these parts, each with its contract and its guide, lib.css, LICENSE, and lock.json
+    python3 take.py tabs slider --look minimal --tag ui-v0.1.0 --into lib     and a look for these parts, in lib/look/: its CSS, its markup, its fonts with their licences
+    python3 take.py sheet --into lib                                          one more, at the tag of the lock
+    python3 take.py --tag ui-v0.2.0 --into lib                                an update: what the lock names, at another tag
+    python3 take.py --check lib                                               exit 1, and the name of each file that is not the one of the lock
 
-It takes the files of a commit (HEAD of the clone, or --at), not of the folder: what is not committed does not come. A file that was
-edited by hand is not written over, and the call says its name. --check reads only the app's folder: it needs no clone and no network.
+With a clone of the toolkit: the same words with no --tag. The files are those of a commit (HEAD of the clone, or --at), not of the folder.
+    python3 <toolkit>/ui/take.py choice sheet slider --into <app>/lib
+    python3 <toolkit>/ui/take.py handpan --into <app>/lib                     an instrument too: it comes in lib/instruments/, with its layout and instruments.css
+    python3 <toolkit>/ui/take.py --engines random --into <app>/engines        an engine, in a folder of its own with its own lock.json. The engines that are there already come too
+
+What it does on the network: it asks one host, over HTTPS, for ui/files.json of the tag, and then for the files that you named. That list has a sha256 for each file.
+All files are read and compared before the first one is written; when one is wrong, nothing is written. It follows no redirect and sends nothing about you.
+A file that was edited by hand is not written over, and the call says its name. --check reads only the folder: it needs no clone and no network.
 """
+from __future__ import annotations
+
 import argparse
+import copy
 import hashlib
+import html
+import html.parser
+import http.client
 import json
 import re
 import subprocess
 import sys
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-REPO, PATH, ENGINES = "apcanario/toolkit", "ui/lib", "engines"
+REPO, PATH, ENGINES, LIST = "apcanario/toolkit", "ui/lib", "engines", "ui/files.json"
+HOST = f"https://raw.githubusercontent.com/{REPO}"
+TAG = r"ui-v\d+\.\d+\.\d+"
+SAFE = re.compile(r"(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*")       # no "..", no "/" at the start, no "\", no ":"
+MOST = 5_000_000                                                                             # bytes: no file of the library is near it
 CLONE = Path(__file__).resolve().parent.parent
+
+
+def stop(why: str):
+    raise SystemExit(f"take.py: {why}")
 
 
 def sha(body: bytes) -> str:
@@ -43,63 +66,378 @@ def check(into: Path) -> list[str]:
         if not file.is_file():
             bad.append(f"{name}: missing")
         elif sha(file.read_bytes()) != want:
-            bad.append(f"{name}: edited by hand. Change it in {REPO} and take it again")
+            bad.append(f"{name}: edited by hand. To have it back, delete it and take again; a change for good is made in {REPO}")
     found = sorted(p.relative_to(into).as_posix() for p in into.rglob("*") if p.is_file())
     return bad + [f"{name}: not in the lock" for name in found if name not in {*lock["files"], "lock.json"}]
 
 
+# ---- Where the files come from: a clone, or a tag over HTTPS. Both have `commit`, `there` (the names of all files) and `read(name)`.
+
 def git(clone: Path, *args: str) -> bytes:
     got = subprocess.run(["git", "-C", str(clone), *args], capture_output=True)
     if got.returncode:
-        raise SystemExit(f"take.py: git {' '.join(args)}: {got.stderr.decode().strip()}")
+        stop(f"git {' '.join(args)}: {got.stderr.decode().strip()}")
     return got.stdout
 
 
-def files_of(parts: list[str], clone: Path, commit: str) -> list[str]:
-    """The files of the parts, by the folder that the commit has them in. An instrument is in instruments/, for its import is ../core.js."""
-    there = set(git(clone, "ls-tree", "-r", "--name-only", commit, "--", PATH).decode().splitlines())
-    played = [p for p in parts if f"{PATH}/{p}.js" not in there and f"{PATH}/instruments/{p}.js" in there]
-    return ["core.js", *(f"{p}.js" for p in parts if p not in played), "lib.css", *(f"instruments/{p}{end}" for p in played for end in (".js", ".css") if f"{PATH}/instruments/{p}{end}" in there), *([f"instruments/{n}" for n in ("frames.js", "instruments.css") if f"{PATH}/instruments/{n}" in there] if played else [])]
+class Clone:
+    def __init__(self, folder: Path, at: str):
+        self.folder, self.tag = folder, None
+        self.commit = git(folder, "rev-parse", "--verify", f"{at}^{{commit}}").decode().strip()
+        self.name = self.commit[:7]
+        self.there = set(git(folder, "ls-tree", "-r", "--name-only", self.commit).decode().splitlines())
+
+    def read(self, name: str) -> bytes:
+        return git(self.folder, "show", f"{self.commit}:{name}")
 
 
-def engines_of(names: list[str], clone: Path, commit: str) -> dict[str, str]:
-    """The files of the engines, each with its place in the commit. The interface file and the test stay in the toolkit."""
-    there = set(git(clone, "ls-tree", "-r", "--name-only", commit, "--", ENGINES).decode().splitlines())
-    lost = [n for n in names if f"{ENGINES}/{n}/{n}.js" not in there]
-    if lost:
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def http_error_302(self, req, fp, code, msg, headers):
+        stop(f"{req.full_url} sends on to {headers.get('Location')}. This file follows no redirect. Nothing was written")
+
+    http_error_301 = http_error_303 = http_error_307 = http_error_308 = http_error_302
+
+
+class Tag:
+    def __init__(self, tag: str, base: str):
+        if not re.fullmatch(TAG, tag):
+            stop(f"{tag} is not a tag of the library: it looks like ui-v0.1.0")
+        if not base.startswith("https://"):
+            stop(f"{base}: only https://")
+        self.tag = self.name = tag
+        self.base, self.host = f"{base.rstrip('/')}/{tag}/", base.split("/")[2]
+        self.open = urllib.request.build_opener(NoRedirect).open
+        try:
+            told = json.loads(self.get(LIST))
+            form, self.files, self.commit = told["form"], told["files"], told["commit"]
+            whole = told["tag"] == tag and re.fullmatch(r"[0-9a-f]{40}", self.commit) and all(re.fullmatch(r"[0-9a-f]{64}", h) for h in self.files.values())
+        except (ValueError, KeyError, TypeError, AttributeError):
+            stop(f"{self.base}{LIST} is not a list of files. Nothing was written")
+        if form != 1:
+            stop(f"the list of {tag} has another form: take the take.py of that tag, {self.base}ui/take.py")
+        if not whole:
+            stop(f"{self.base}{LIST} is not the list of {tag}. Nothing was written")
+        if out := [n for n in self.files if not SAFE.fullmatch(n)]:
+            stop(f"the list of {tag} names a file outside its folder: {out[0]!r}. Nothing was written")
+        self.there = set(self.files)
+
+    def get(self, name: str) -> bytes:
+        try:
+            with self.open(urllib.request.Request(self.base + name, headers={"User-Agent": "take.py"}), timeout=30) as got:
+                body = got.read(MOST + 1)
+                if len(body) <= MOST and got.length:                                       # what is still to come of the length that the server said
+                    raise http.client.IncompleteRead(body, got.length)
+        except urllib.error.HTTPError as e:
+            stop(f"no {name} at {self.base} ({e.code}). Is {self.tag} a tag of the library? Nothing was written")
+        except http.client.IncompleteRead:
+            stop(f"{name}: the download was cut. Nothing was written. Try again")
+        except (OSError, http.client.HTTPException) as e:            # no network, no such host, a certificate that is not right, too slow
+            why = getattr(e, "reason", e)
+            more = " On a Mac with the Python of python.org: run its \"Install Certificates.command\" one time." if "CERTIFICATE" in str(why) else ""
+            stop(f"no answer from {self.host} ({why}). Nothing was written. This needs the network; --check does not.{more}")
+        if len(body) > MOST:
+            stop(f"{name}: larger than any file of the library. Nothing was written")
+        return body
+
+    def read(self, name: str) -> bytes:
+        body = self.get(name)
+        if sha(body) != self.files[name]:
+            stop(f"{name}: not the file that the list of {self.tag} names (sha256). Nothing was written")
+        return body
+
+
+# ---- Which files.
+
+def files_of(parts: list[str], source) -> dict[str, str]:
+    """The files of the parts: name in the app -> name in the toolkit. An instrument is in instruments/, for its import is ../core.js."""
+    there, out = source.there, {}
+    has = lambda folder, end: {p[len(folder) + 1:-len(end)] for p in there if p.startswith(folder + "/") and p.endswith(end) and "/" not in p[len(folder) + 1:]}
+    plain = has(PATH, ".js") - {"core"} | {n for n in has(f"{PATH}/parts", ".json") if "." not in n}
+    played = has(f"{PATH}/instruments", ".js") - {"frames"}
+    if lost := [p for p in parts if p not in plain | played]:
+        stop(f"no part {', '.join(lost)} ({lost[0]}.js) at {source.name}. There: {', '.join(sorted(plain))}; instruments: {', '.join(sorted(played)) or 'none'}. A file that is not committed does not come")
+    more = (".json", ".guide.json")                                   # the contract and the guide
+    want = ["core.js", *(p + ".js" for p in parts if p in plain), "lib.css"]
+    out = {n: f"{PATH}/{n}" for n in want}
+    for p in parts:
+        ends = more if p in plain else (".js", ".css", *more)
+        out.update({(f"{p}{end}" if p in plain else f"instruments/{p}{end}"): f"{PATH}/{'parts' if p in plain else 'instruments'}/{p}{end}" for end in ends})
+    if not plain.issuperset(parts):
+        out.update({f"instruments/{n}": f"{PATH}/instruments/{n}" for n in ("frames.js", "instruments.css")})
+    out["LICENSE"] = "LICENSE"
+    return {n: p for n, p in out.items() if p in there}
+
+
+def engines_of(names: list[str], source) -> dict[str, str]:
+    """The files of the engines. The interface file and the test stay in the toolkit."""
+    there = source.there
+    if lost := [n for n in names if f"{ENGINES}/{n}/{n}.js" not in there]:
         has = sorted(p.split("/")[1] for p in there if re.fullmatch(rf"{ENGINES}/([^/]+)/\1\.js", p))
-        raise SystemExit(f"take.py: no engine {', '.join(lost)} at {commit[:7]}. There: {', '.join(has) or 'none'}. A file that is not committed does not come")
-    return {f"{n}{end}": f"{ENGINES}/{n}/{n}{end}" for n in names for end in (".js", "-native.js") if f"{ENGINES}/{n}/{n}{end}" in there}
+        stop(f"no engine {', '.join(lost)} at {source.name}. There: {', '.join(has) or 'none'}. A file that is not committed does not come")
+    out = {f"{n}{end}": f"{ENGINES}/{n}/{n}{end}" for n in names for end in (".js", "-native.js")} | {"LICENSE": "LICENSE"}
+    return {n: p for n, p in out.items() if p in there}
 
 
-def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", engines: bool = False) -> dict:
+# ---- A look, for the parts that were taken. The gallery shows a look in shadow roots (`:host`); here it stands in a page, on each element with `data-cell`.
+
+CELL = """/* The box of a part. Your own CSS says another height, and data-mode="dark" or "light" on <html>, or on any box round it, picks the mode. */
+:where([data-cell]) { all: initial; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); height: 230px; }
+:where([data-cell][data-played]) { height: 380px; }
+:where([data-cell]) > [data-part="toast"] { order: 1; }
+"""
+
+
+def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
+    homes = {p.split("/")[2]: "/".join(p.split("/")[:3]) for p in sorted(source.there) if re.fullmatch(r"ui/(concepts|fronts)/[^/]+/components\.css", p)}
+    if look not in homes:
+        stop(f"no look {look} at {source.name}. There: {', '.join(sorted(homes)) or 'none'}")
+    home, text = homes[look], lambda name: source.read(name).decode("utf-8").replace("\r\n", "\n")
+    out, sheets, words = {}, [], ""
+    for name in sorted(source.there):
+        kind = re.fullmatch(rf"{PATH}/(parts|instruments)/([\w-]+)\.html", name)
+        if not kind:
+            continue
+        played, form = kind[1] == "instruments", kind[2]
+        drawn = f"{home}/{'instruments' if played else 'markup'}/{form}.html"
+        if drawn not in source.there or not played and form not in parts:
+            continue
+        bare = text(name)
+        made_of = re.findall(r'data-part="([\w-]+)"', bare)            # a layout comes when all its parts were taken: a fader is a dial with a meter
+        if played and not set(made_of) <= set(parts):
+            continue
+        dressed = dress(bare.strip(), re.sub(r"\s*\n\s*", "", text(drawn)))
+        cell = f'<div data-cell="{form}"{" data-played" if played else ""}>{by_line(Tree(dressed).top)}\n</div>\n'
+        out[f"look/markup/{form}.html"] = cell.encode()
+        words += cell
+        if played:
+            sheet = next((s for s in (f"{home}/instruments/{form}.css", f"{home}/instruments/{made_of[0]}.css") if s in source.there), None)
+            sheets += [(form, text(sheet))] if sheet else []
+            if (script := f"{home}/instruments/{form}.js") in source.there:
+                out[f"look/{form}.js"] = source.read(script)
+                words += text(script)
+    if not out:
+        stop(f"{look} draws none of {', '.join(parts)}")
+    # each rule begins at a cell: the look touches nothing outside one, and a class of one instrument does not reach another.
+    # `div` gives each rule the weight of one element more, so `button { ... }` of the page does not win over the look
+    # what the look stands on comes with it: a page has one style sheet to link
+    under = ["lib.css", *(["instruments/instruments.css"] if any(f"{PATH}/instruments/{p}.js" in source.there for p in parts) else []), *(f"instruments/{p}.css" for p in parts)]
+    css = "".join(f'@import "../{n}";\n' for n in under if f"{PATH}/{n}" in source.there) + CELL + re.sub(r"(\[data-(?:cell|mode=\"\w+\")\])", r":where(\1)", in_page(text(f"{home}/design/tokens.css")))      # no weight: the page can give a colour another value
+    pages, rest = apart(in_page(text(f"{home}/components.css")))
+    css += pages + begun(rest, "div:where([data-cell])", set(re.findall(r"[\w-]+", words))).strip() + "\n"
+    for form, sheet in sheets:
+        pages, rest = apart(in_page(sheet))
+        css += pages + begun(rest, f'div:where([data-cell="{form}"])').strip() + "\n"
+    out["look/look.css"] = css.encode()
+    out.update({f"look/{n[len(home) + 1:]}": source.read(n) for n in sorted(source.there) if n.startswith((f"{home}/fonts/", f"{home}/LICENSE"))})
+    return out
+
+
+def in_page(css: str) -> str:
+    """`:host(X)` is the box round the cells that has X, `:host` is the cell. The weight of a selector stays."""
+    return re.sub(r":host\(((?:[^()]|\([^()]*\))*)\)", r"\1 [data-cell]", css).replace(":host", "[data-cell]")
+
+
+def apart(css: str) -> tuple[str, str]:
+    """(what is for the whole page: faces and registered properties, the rest)"""
+    rule = re.compile(r"@(?:font-face|property)\b[^{]*\{[^{}]*\}\s*")
+    return "".join(rule.findall(css)), rule.sub("", css)
+
+
+def rules(css: str):
+    """(what stands before the brace, what is in it) of each rule; None in it for a statement with no braces."""
+    start = depth = brace = 0
+    for m in re.finditer(r"""/\*.*?\*/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|url\([^"')][^)]*\)|[{};]""", css, re.S):
+        if m[0] == "{":
+            depth += 1
+            brace = m.start() if depth == 1 else brace
+        elif m[0] == "}":
+            depth -= 1
+            if not depth:
+                yield css[start:brace], css[brace + 1:m.start()]
+                start = m.end()
+        elif m[0] == ";" and not depth:
+            yield css[start:m.end()], None
+            start = m.end()
+
+
+def begun(css: str, cell: str, words: set[str] | None = None) -> str:
+    """The CSS with `cell` before each selector, the same weight for each, so the look stays as it was drawn. With `words`, the words of the markup: a rule that needs a class
+    which is not one of them is left out. A class in brackets, as in :is(.a, .b), is not looked at: then the rule stays."""
+    out = ""
+    for head, body in rules(css):
+        lead, name = re.fullmatch(r"((?:\s|/\*.*?\*/)*)(.*)", head, re.S).groups()
+        if body is not None and re.match(r"@(media|container|supports|starting-style|layer)\b", name):
+            body = begun(body, cell, words)
+            if not body.strip():
+                continue
+        elif body is not None and not name.startswith("@"):
+            each = [one.strip() for one in re.findall(r"(?:[^,()\[\]]|\[[^\]]*\]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))+", name)]
+            bare = name
+            while bare != (bare := re.sub(r"\([^()]*\)|\[[^\]]*\]", "", bare)):
+                pass
+            if words is not None and not any(set(re.findall(r"\.(-?[A-Za-z_][\w-]*)", one)) <= words for one in bare.split(",")):
+                continue
+            head = lead + ", ".join(one if "[data-cell]" in one else f"{cell} {one}" for one in each) + " "
+        out += head if body is None else f"{head}{{{body}}}"
+    return out
+
+
+class Tree(html.parser.HTMLParser):
+    """A piece of HTML as [tag, {attribute: value}, [children]]; text is a str."""
+    VOID = {"input", "br", "img", "hr"}
+
+    def __init__(self, text: str):
+        super().__init__(convert_charrefs=True)
+        self.top = ["", {}, []]
+        self.path = [self.top]
+        self.feed(text)
+        self.close()
+
+    def node(self, tag, attrs):
+        """Python writes all names in small letters: viewBox and clipPath get theirs back, for a page forgives it and JSX does not."""
+        names = {n.lower(): n for n in re.findall(r"[<\s]([A-Za-z][\w:-]*)", re.sub(r"=\s*(\"[^\"]*\"|'[^']*')", " ", self.get_starttag_text()))}
+        return [names.get(tag, tag), {names.get(k, k): v for k, v in attrs}, []]
+
+    def handle_starttag(self, tag, attrs):
+        self.path[-1][2].append(node := self.node(tag, attrs))
+        if tag not in self.VOID:
+            self.path.append(node)
+
+    def handle_startendtag(self, tag, attrs):
+        self.path[-1][2].append(self.node(tag, attrs))
+
+    def handle_endtag(self, tag):
+        if tag not in self.VOID:
+            self.path.pop()
+
+    def handle_data(self, data):
+        self.path[-1][2].append(data)
+
+
+def every(node: list):
+    for child in node[2]:
+        if not isinstance(child, str):
+            yield child
+            yield from every(child)
+
+
+def text_of(node) -> str:
+    if isinstance(node, str):
+        return html.escape(node, quote=False)
+    tag, attrs, children = node
+    inner = "".join(map(text_of, children))
+    head = tag + "".join(f" {k}" if v is None else f' {k}="{html.escape(v)}"' for k, v in attrs.items())
+    return inner if not tag else f"<{head}>" if tag in Tree.VOID else f"<{head}>{inner}</{tag}>"
+
+
+def spread(bare: list, stamp: list) -> None:
+    """A look has the place of a field one time, and the part has nine: the place is there as often as the part has it. The place of a step: for each step of a row, then the row for each row."""
+    named = lambda top, name: [n for n in every(top) if n[1].get("data-el") == name and "data-centre" not in n[1]]
+    names = [n[1]["data-el"] for n in every(bare) if n[1].get("data-el")]
+    for name in dict.fromkeys(reversed(names)):                        # what is inside comes first
+        first = next(iter(named(bare, name)), None)
+        boxes = [b for b in every(bare) if names.count(b[1].get("data-el")) > 1 and any(n is first for n in every(b))]
+        homes = named(stamp, boxes[-1][1]["data-el"]) if boxes else [stamp]
+        have = named(homes[0], name) if homes else []
+        for _ in range(len(named(boxes[-1] if boxes else bare, name)) - len(have) if have else 0):
+            row, at = next((up[2], i) for up in [stamp, *every(stamp)] for i, c in enumerate(up[2]) if c is have[-1])
+            row.insert(at, copy.deepcopy(have[-1]))
+    for n in every(stamp):
+        if n[1].get("data-el") not in names:
+            n[1].pop("data-el", None)                                  # the look's own: a canvas
+
+
+def by_line(node, deep: int = 1) -> str:
+    """One element on a line, so a person can read it and see what an update changed. Where words are, no space comes in: it could be seen."""
+    out = ""
+    for child in node[2]:
+        if isinstance(child, str):
+            out += html.escape(child, quote=False) if child.strip() else ""
+            continue
+        words = child[0] not in ("div", "dialog", "ul", "ol", "li", "svg", "g", "defs", "details") or any(isinstance(c, str) and c.strip() for c in child[2])
+        out += "\n" + "  " * deep
+        if words:
+            out += text_of(child)
+        else:
+            head = text_of([child[0], child[1], []]).rpartition("</")[0]
+            out += f"{head}{by_line(child, deep + 1)}" + ("\n" + "  " * deep if child[2] else "") + f"</{child[0]}>"
+    return out
+
+
+def dress(bare: str, markup: str) -> str:
+    """The markup of a part in the drawing of a look: each element with `data-el` takes the classes of its place and stands there; a dialog and a toast stay where they are.
+    The gallery does the same (ui/gallery/board_still.py); a test holds the two equal."""
+    top, stamp = Tree(bare).top, Tree(markup).top
+    spread(top, stamp)
+    live, used = {}, {}
+    for el in every(top):
+        if name := el[1].get("data-el"):
+            live.setdefault(name, []).append(el)
+    places = [n for n in every(stamp) if n[1].get("data-el")]
+    top[2].extend(stamp[2])
+    home = lambda node: next((up[2], i) for up in [top, *every(top)] for i, c in enumerate(up[2]) if c is node)
+    for place in places:
+        name = place[1]["data-el"]
+        used[name] = used.get(name, -1) + 1
+        el = live[name][used[name]]
+        el[1].pop("class", None)
+        if place[1].get("class"):
+            el[1]["class"] = place[1]["class"]
+        if not (el[0] == "dialog" or "popover" in el[1] or el[1].get("data-part") == "toast"):
+            old, at = home(el)
+            del old[at]
+            new, at = home(place)
+            new.insert(at, el)
+        new, at = home(place)
+        del new[at]
+        el[2].extend(place[2])
+    return text_of(top)
+
+
+# ---- Take.
+
+def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", engines: bool = False, look: str | None = None, drop: list[str] = (), tag: str | None = None, base: str = HOST) -> dict:
     lock = locked(into)
     old = lock["files"]
     if not parts and not old:
-        raise SystemExit(f"take.py: {into} has no lock.json: name the parts")
+        stop(f"{into} has no lock.json: name the parts")
     if engines and old and lock.get("path") != ENGINES:
-        raise SystemExit(f"take.py: {into} has files of {lock.get('path')}: the engines go to a folder of their own")
+        stop(f"{into} has files of {lock.get('path')}: the engines go to a folder of their own")
     path = ENGINES if engines else lock.get("path", PATH)
-    commit = git(clone, "rev-parse", "--verify", f"{at}^{{commit}}").decode().strip()
-    # with no name: the parts of the lock. A file that they need since then comes too (instruments/frames.js)
+    if path not in (PATH, ENGINES):
+        stop(f"{into} has files of {path}: this file did not write that lock")
+    if path == ENGINES and look:
+        stop("an engine has no look")
+    source = Tag(tag, base) if tag else Clone(clone, at)
+    # one more comes beside those of the lock, all at one commit; with no name: those of the lock. A file that they need since then comes too (instruments/frames.js)
     if path == ENGINES:
-        held = [Path(n).stem for n in old if not n.endswith("-native.js")]
-        places = engines_of(sorted({*held, *parts}), clone, commit)
+        held = {Path(n).stem for n in old if n.endswith(".js") and not n.endswith("-native.js")}
+        places, drawn = engines_of(sorted({*held, *parts} - {*drop}), source), {}
     else:
-        parts = parts or [Path(n).stem for n in old if n.endswith(".js") and Path(n).stem not in ("core", "frames")]
-        if parts and (named := git(clone, "ls-tree", "--name-only", commit, "--", *(f"{ENGINES}/{p}/{p}.js" for p in parts)).decode().split()):
-            raise SystemExit(f"take.py: {', '.join(Path(n).stem for n in named)}: an engine, not a part. Say --engines, and a folder of its own")
-        places = {n: f"{PATH}/{n}" for n in files_of(sorted(set(parts)), clone, commit)}
-    bodies = {n: git(clone, "show", f"{commit}:{place}") for n, place in places.items()}
+        look = None if look == "none" else look or lock.get("look")
+        held = {Path(n).name.split(".")[0] for n in old if n.endswith((".js", ".json")) and not n.startswith("look/")}
+        parts = sorted({*held, *parts} - {"core", "frames", *drop})
+        if named := [p for p in parts if f"{ENGINES}/{p}/{p}.js" in source.there]:
+            stop(f"{', '.join(named)}: an engine, not a part. Say --engines, and a folder of its own")
+        places, drawn = files_of(parts, source), look_of(look, parts, source) if look else {}
+    with ThreadPoolExecutor(8) as pool:
+        bodies = dict(zip(places, pool.map(source.read, places.values()))) | drawn
+    new = {n: sha(body) for n, body in bodies.items()}
     # all is read and looked at before one file is written
-    mine = [n for n, body in bodies.items() if (into / n).exists() and sha((into / n).read_bytes()) not in (old.get(n), sha(body))]
-    if mine:
-        raise SystemExit(f"take.py: edited by hand, nothing was written: {', '.join(mine)}. Delete or put back, then take again")
-    into.mkdir(parents=True, exist_ok=True)
+    if tag and tag == lock.get("tag") and (lock["commit"] != source.commit or any(old[n] != new[n] for n in places if n in old)):
+        stop(f"{tag} is not what it was when you took it: a tag must not move. Nothing was written. Ask at https://github.com/{REPO}/issues")
+    root = into.resolve()
+    if out := [n for n in {**old, **new} if not SAFE.fullmatch(n) or root not in (into / n).resolve().parents]:
+        stop(f"{out[0]!r} is outside {into}. Nothing was written")
+    gone = [n for n in old if n not in new and (into / n).is_file()]
+    if mine := [n for n in [*new, *gone] if (into / n).exists() and sha((into / n).read_bytes()) not in (old.get(n), new.get(n))]:
+        stop(f"edited by hand, nothing was written: {', '.join(mine)}. Delete {'it' if len(mine) == 1 else 'them'} and say this again, and you have the file of the library; keep your change in a file of your own")
     for name, body in bodies.items():
-        (into / name).parent.mkdir(exist_ok=True)
+        (into / name).parent.mkdir(parents=True, exist_ok=True)
         (into / name).write_bytes(body)
-    lock = {"repo": REPO, "path": path, "commit": commit, "files": {n: sha(body) for n, body in bodies.items()}}
+    for name in gone:
+        (into / name).unlink()
+    lock = {"repo": REPO, "path": path, **({"tag": tag} if tag else {}), "commit": source.commit, **({"look": look} if drawn else {}), "files": new}
     (into / "lock.json").write_bytes((json.dumps(lock, indent=2) + "\n").encode())
     return lock
 
@@ -110,12 +448,25 @@ def main(argv: list[str] | None = None) -> int:
     where = ap.add_mutually_exclusive_group(required=True)
     where.add_argument("--into", type=Path, metavar="FOLDER")
     where.add_argument("--check", type=Path, metavar="FOLDER")
+    ap.add_argument("--look", metavar="NAME", help="a look for the parts, in FOLDER/look/. It stays until you say another one, or none")
+    ap.add_argument("--drop", nargs="+", default=[], metavar="PART", help="these go away again")
+    ap.add_argument("--tag", help="from this tag, with no clone: ui-v0.1.0")
+    ap.add_argument("--from", dest="base", default=HOST, metavar="URL", help=f"a mirror that has the files of a tag at URL/<tag>/ (default: {HOST})")
     ap.add_argument("--engines", action="store_true", help="the names are engines (engines/), not parts of the library")
-    ap.add_argument("--at", default="HEAD", metavar="COMMIT")
+    ap.add_argument("--at", metavar="COMMIT", help="with a clone: this commit, and not HEAD")
     args = ap.parse_args(argv)
     if args.into:
-        lock = take(args.parts, args.into, at=args.at, engines=args.engines)
-        print(f"{args.into} is {lock['commit'][:7]}: {', '.join(lock['files'])}")
+        clone = (CLONE / "ui" / "front-check.mjs").is_file() and (CLONE / ".git").exists()
+        tag = args.tag or (None if clone or args.at else locked(args.into).get("tag"))
+        if args.tag and args.at:
+            stop("--tag is for a copy with no clone, --at for a clone: say one of them")
+        if not tag and not clone:
+            stop("say the version: --tag ui-v0.1.0")
+        before = locked(args.into)["files"]
+        lock = take(args.parts, args.into, at=args.at or "HEAD", engines=args.engines, look=args.look, drop=args.drop, tag=tag, base=args.base)
+        print(f"{args.into} is {lock.get('tag') or lock['commit'][:7]}: {', '.join(lock['files'])}")
+        if other := [n for n, h in lock["files"].items() if n.startswith("look/markup/") and before.get(n, h) != h]:
+            print(f"another markup now, so your page needs what is new in it: {', '.join(other)}")
     bad = check(args.into or args.check)
     print("\n".join(bad) or "each file is the one of the lock")
     return 1 if bad else 0
