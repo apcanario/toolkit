@@ -21,6 +21,8 @@ export const WORDS = {
   'state write': ['The look changes the state', 'A look reads aria-checked, hidden and value, and draws. The library writes them.'],
   alike: ['This part is that of another look', 'Colour does not count. Change the form: the plate, the line, the corner, the type, where the parts stand.'],
   tint: ['A tint, not a look', 'Both are good. Say which one you want: tint_of in app.toml, or go on with decision 6 of the recipe.'],
+  picture: ['A picture in the wrong place', 'Three pictures of a look can say nothing; the others show a value or a state. In a button stand a word and a mark of 52 px at the most. What nobody can touch looks like no key, no knob and no field.'],
+  order: ['It stands in another order', 'Low is left of high, back is left of next, the main button is the first one and close the last one. Where the group stands in the tile is yours.'],
   same_on_purpose: ['A line in app.toml is not right', 'The key is part and state, "field.read only", and the value is your reason in some words.'],
   licence: ['The typeface has no paper', 'Put its licence in fonts/, as OFL-<Name>.txt. A name that is reserved wants one more file, fonts/SOURCE.txt, with one line: "From <address>, not changed" (or what you changed; then the face needs another name).'],
   token: ['A colour that does not count', 'Write the colour short: "$value": "#rrggbb".'],
