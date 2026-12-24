@@ -33,7 +33,8 @@ from board_still import dress  # noqa: E402
 COMMIT = "{{ _copier_conf.vcs_ref_hash }}"
 APP, SITE = ("{% if kind == '" + k + "' %}.{% endif %}/" for k in ("app", "site"))
 LOOKED = "{%% if kind in ['app', 'site'] and look == '%s' %%}look{%% endif %%}/"          # the folder look/ of one look
-WHOLE = ("scripts", ".claude", APP + "lib", APP + "engines", SITE + "lib")              # all in these folders comes from here
+ENGINES = APP + "{% if engines %}engines{% endif %}/"
+WHOLE = ("scripts", ".claude", APP + "lib", ENGINES, SITE + "lib")                      # all in these folders comes from here
 LOCKS = {"page": (["kind=page"], "kind == 'page' and 'android' not in targets"),
          "page-android": (["kind=page", "targets=[web, android]"], "kind == 'page' and 'android' in targets"),
          "app": (["kind=app"], "kind == 'app' and 'android' not in targets"),
@@ -87,13 +88,13 @@ def engines():
     for at in sorted(p for p in folder.iterdir() if (p / f"{p.name}.js").is_file()):
         for name in (f"{at.name}.js", f"{at.name}-native.js"):
             if (at / name).is_file():
-                out[APP + "engines/" + only(f"'{at.name}' in engines", name)] = body(at / name)
+                out[ENGINES + only(f"'{at.name}' in engines", name)] = body(at / name)
                 table.append((at.name, name, take.sha(body(at / name))))
     rows = ",\n  ".join(json.dumps(row) for row in table)
-    out[APP + "engines/" + only("engines", "lock.json") + ".jinja"] = (
+    out[ENGINES + only("engines", "lock.json") + ".jinja"] = (
         "{%- set files = [\n  " + rows + "\n] -%}\n"
-        f'{{\n  "repo": "{take.REPO}",\n  "path": "{take.ENGINES}",\n  "commit": "{COMMIT}",\n  "files": {{'
-        '{% for engine, name, sha in files if engine in engines %}\n    "{{ name }}": "{{ sha }}"{{ "" if loop.last else "," }}{% endfor %}\n  }\n}\n').encode()
+        f'{{\n  "repo": "{take.REPO}",\n  "path": "{take.ENGINES}",\n  "commit": "{COMMIT}",\n  "files": {{\n'
+        '{%- for engine, name, sha in files if engine in engines %}\n    "{{ name }}": "{{ sha }}"{{ "" if loop.last else "," }}{% endfor %}\n  }\n}\n').encode()
     return out
 
 

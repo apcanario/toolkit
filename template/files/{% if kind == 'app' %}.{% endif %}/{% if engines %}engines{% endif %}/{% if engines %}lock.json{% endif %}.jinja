@@ -14,7 +14,8 @@
   "repo": "apcanario/toolkit",
   "path": "engines",
   "commit": "{{ _copier_conf.vcs_ref_hash }}",
-  "files": {{% for engine, name, sha in files if engine in engines %}
+  "files": {
+{%- for engine, name, sha in files if engine in engines %}
     "{{ name }}": "{{ sha }}"{{ "" if loop.last else "," }}{% endfor %}
   }
 }

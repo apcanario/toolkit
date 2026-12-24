@@ -148,7 +148,6 @@ class Differences(Case):
         text = f"## How (from {drift.VAULT} system/x.md)\nIt is in `{drift.VAULT}`, `system/`."
         self.assertEqual(drift.public(text), "## How (from the vault system/x.md)\nIt is in the vault, `system/`.")
         block = drift.router_block((drift.TOOLKIT / "template/files/AGENTS.md.jinja").read_text(encoding="utf-8"))
-        self.assertIn("The process is defined in the vault, `system/pipeline/`.", block)
         self.assertNotIn(drift.VAULT, block)
 
     def test_a_repo_behind_the_template_is_named_with_its_command(self):

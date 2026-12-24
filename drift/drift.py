@@ -198,7 +198,7 @@ TEMPLATE = ("copier.yml", "template/files", "template/tasks.py")
 # Of these, what template/carry.py wrote: a new product gets it, an update does not bring it (guard() and release() look at theirs).
 CARRIED = re.compile(r"template/files/(scripts/|\.claude/|\.gitleaks\.toml$|\{% if [^/]* %\}package-lock\.json|\.agent/(gate\.py|board\.py|guard\.lock)$"
                      r"|\.github/dependabot\.yml$|\.github/workflows/(\{% if kind != '\w+' %\})?(gate|guard|release|design-baselines)\.yml"
-                     r"|\{% if [^/]* %\}(look\{% endif %\}/|\.\{% endif %\}/(lib/|engines/|src/\{% if look == '\w+' %\}(tokens\.css\{% endif %\}$|fonts))))")
+                     r"|\{% if [^/]* %\}(look\{% endif %\}/|\.\{% endif %\}/(lib/|\{% if engines %\}engines|src/\{% if look == '(\w+' %\}fonts|(?!none)\w+' %\}tokens\.css))))")
 
 
 def template(files, toolkit):
