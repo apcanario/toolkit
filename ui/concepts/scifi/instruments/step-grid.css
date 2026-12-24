@@ -1,13 +1,13 @@
 /* scifi, the step grid: a wall of glass. A step that is off is cut in the last sheet; one that is on stands in the first one, with a sheet behind it. The first step of a beat has the light on its edge. What plays now is warm: a sheet that is on is all warm, a step that is off
-   has a warm edge.
+   has a small warm one in it.
    From the parts of this look: ../components.css, "A plate" (off, on, the finger), "Choice" (the plates side by side). */
 .sg-name { font-size: 14px; font-weight: 500; }
 .sg-step { background: none; color: var(--words); font: 500 14px/1 var(--face); isolation: isolate; }
 .sg-step::before { content: ""; position: absolute; z-index: -1; inset: 6px 5px 4px 3px; background: var(--back); transition: inset var(--jump) var(--glitch); }
 .sg-step[data-first]::before { box-shadow: inset var(--rim-at) 0 var(--rim); }
 .sg-step[aria-pressed="true"] { color: var(--on-cut); } .sg-step[aria-pressed="true"]::before { inset: 6px 6px 2px 1px; background: linear-gradient(0deg, var(--cut), var(--cut-far)); box-shadow: 3px -3px 0 var(--second), var(--cast-at) -2px var(--cast); }
-.sg-step[data-now]::before { box-shadow: inset 0 0 0 3px var(--warm); } .sg-step[data-now][aria-pressed="true"]::before { background: var(--sun); box-shadow: 3px -3px 0 var(--second); }
-.sg-step[data-down]::before { box-shadow: inset 0 0 0 4px var(--warm); } .sg-step[data-down][aria-pressed="true"]::before { box-shadow: inset 0 0 0 4px var(--here); }
+.sg-step[data-now]:not([aria-pressed="true"])::after { content: ""; position: absolute; z-index: -1; inset: 30%; background: var(--beat); } .sg-step[data-now]:not([aria-pressed="true"]) { color: var(--on-cut); } .sg-step[data-now][aria-pressed="true"]::before { background: var(--beat); box-shadow: 3px -3px 0 var(--second); }
+.sg-step[data-down]::before, .sg-step[data-down][aria-pressed="true"]::before { box-shadow: 0 0 0 3px var(--hand); }
 .sg-step:focus-visible { outline: 2px solid var(--words); outline-offset: -1px; }
 .sg-step:disabled, .sg[aria-disabled="true"] .sg-step { opacity: .4; cursor: default; }
 @media (prefers-reduced-motion: reduce) { .sg-step::before { transition: none; } }

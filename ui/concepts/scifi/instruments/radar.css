@@ -1,7 +1,8 @@
-/* scifi, the radar: rings of light in the air, with a scale at the rim. A diamond runs in each ring with its beam behind it, and the brackets in the colour of the signal lock on one that sounds. A mark is an open diamond, and one that is on is full, with its beam to the middle.
-   From the parts of this look: ../components.css, "Slider" (the ring, its ticks, the grip with its diamond), "Three panes" (the lock), "Switch" (the diamond on the key). */
+/* scifi, the radar: five round sheets of glass, one on the other, so the middle is the deepest. A dot runs on the edge of its sheet and stands in front; while it sounds it is warm, and larger. A mark that is off is small and
+   dim, one that is on is large and stands in the first sheet, and a bar goes from it to the middle: there a dot is heard.
+   From the parts of this look: ../components.css, "A plate" (off, on, the sheet behind it), "Switch" (the pin that goes to its place). */
 .ink { position: absolute; inset: 0; width: 100%; height: 100%; }
-.mk { border: 0; background: none; } .mk::before { content: ""; position: absolute; inset: 7px; rotate: 45deg; border: 1.5px solid var(--faint); background: var(--air); }
-.mk[aria-pressed="true"]::before { inset: 5px; border-color: var(--words); background: var(--words); }
-.mk:focus-visible { outline: 2px solid var(--words); outline-offset: 0; }
+.mk { border: 0; background: none; } .mk::before { content: ""; position: absolute; inset: 8px; background: var(--faint); }
+.mk[aria-pressed="true"]::before { inset: 4px; background: var(--cut); box-shadow: 0 0 0 2px var(--clear), 4px -4px 0 0 var(--second), var(--cast-at) var(--cast); }
+.mk:focus-visible { outline: 2px solid var(--words); outline-offset: 2px; }
 .air[aria-disabled="true"] { opacity: .45; }

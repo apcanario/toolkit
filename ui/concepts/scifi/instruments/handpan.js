@@ -5,7 +5,7 @@ export const look = {
   hit(field, note) {
     for (const move of moves.get(field) ?? []) move.cancel();
     const lit = field.querySelector('.lit-of'), hand = note.by !== 'app', high = hand ? 1 : 0.85, options = { duration: BACK * (0.6 + 0.5 * note.strength), easing: 'linear' };
-    const ring = { boxShadow: hand ? 'inset 0 0 0 4px var(--here), var(--one)' : 'var(--one)' }, off = { boxShadow: 'none' };
+    const ring = { boxShadow: hand ? '0 0 0 4px var(--hand)' : 'var(--one)' }, off = { boxShadow: 'none' };
     moves.set(field, [
       lit.animate([{ opacity: high, ...ring }, { opacity: high, offset: GONE, ...ring }, { opacity: 0.16, offset: GONE, ...off }, { opacity: 0, ...off }], options),
       field.animate([{ color: 'var(--on-cut)' }, { color: 'var(--on-cut)', offset: GONE }, { color: 'var(--words)', offset: GONE }, { color: 'var(--words)' }], options),

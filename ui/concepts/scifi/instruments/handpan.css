@@ -1,11 +1,10 @@
-/* scifi, the handpan: a round sheet of glass, and each note is a disc that is cut in the last sheet. A hit brings its disc to the first sheet: white, with a sheet behind it, and with the warm ring of a
-   finger. It stands there while the finger is down, then it goes back. A note of the app comes to the front with no ring.
+/* scifi, the handpan: a round sheet of glass, and each note is a disc that is cut in the last sheet. A hit brings its disc to the first sheet: white, with the warm ring of a finger round it. It stands there while the finger is down, then it goes back. A note of the app comes to the front with no ring, and with a sheet behind it.
    From the parts of this look: ../components.css, "A plate" (what is off, what is on, and the finger), "Pager" (the sheet that stands in front). */
 .deck-of > .call-of { left: var(--side); font-size: 25px; }
 .disc-of { background: radial-gradient(circle at var(--light-at), var(--back), transparent 80%), var(--back); }
 .node { display: grid; place-items: center; border: 0; background: none; isolation: isolate; }
 .node::before { content: ""; position: absolute; z-index: -2; inset: 3px; border-radius: 50%; background: var(--back); box-shadow: inset var(--rim-at) 0 var(--rim); }
-.lit-of { position: absolute; z-index: -1; inset: 0; border-radius: 50%; background: linear-gradient(0deg, var(--cut), var(--cut-far)); box-shadow: var(--two); opacity: 0; } .node[data-down] > .lit-of { opacity: 1; box-shadow: inset 0 0 0 4px var(--here), var(--one); } .node[data-down] { color: var(--on-cut); }
+.lit-of { position: absolute; z-index: -1; inset: 0; border-radius: 50%; background: linear-gradient(0deg, var(--cut), var(--cut-far)); box-shadow: var(--two); opacity: 0; } .node[data-down] > .lit-of { opacity: 1; box-shadow: 0 0 0 4px var(--hand); } .node[data-down] { color: var(--on-cut); }
 .id-of { position: relative; font-size: max(14px, var(--pan) * .055); font-weight: 500; line-height: 1; } .oct-of { font-size: .74em; } .node[data-centre] .id-of { font-size: max(18px, var(--pan) * .08); }
 .node:focus-visible { outline: 2px solid var(--words); outline-offset: 3px; }
 .node:disabled { cursor: default; color: var(--faint); } .node:disabled::before { background: none; box-shadow: inset 0 0 0 1px var(--trace); }

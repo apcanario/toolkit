@@ -1,5 +1,6 @@
-/* scifi, the bloom: beams that come through the scale of now. Before it they are bright, after it they are a thin trace, and a diamond is where each one is. The brackets in the colour of the signal lock on the pane that is picked, and on its beam.
-   From the parts of this look: ../components.css:27-37 ("A pane": the glass, its light and its lock), "Slider" (the scale and its hand, the diamond); ./harmony-pad.css (the beams). */
+/* scifi, the bloom: a stage is a sheet of glass, and the one that is picked is clear and stands in front. What was played is cut in the first sheet, what comes is still in the last one, and between them goes the warm bar of now.
+   Where each voice is stands a small plate; the voice that is picked is thick, and its plate has the warm mark.
+   From the parts of this look: ../components.css, "A plate" (off, on, clear), "Slider" (the bar in front up to the value, the grip and its mark); ./harmony-pad.css (a shelf of sheets). */
 .ink { position: absolute; inset: 0; width: 100%; height: 100%; }
 .air:focus-within { outline: 2px solid var(--words); outline-offset: -5px; }
 .air[aria-disabled="true"] { opacity: .45; }

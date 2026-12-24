@@ -18,9 +18,9 @@
   --trace: rgba(20, 70, 58, 0.5);
   --cast: rgba(10, 44, 36, 0.36);
   --dip: rgba(10, 44, 36, 0.36);
-  --here: #d64c00;
-  --warm: #8f2f00;
-  --sun: #ff9a4d;
+  --knob: #d64c00;
+  --hand: #8f2f00;
+  --beat: #ff9a4d;
   --wrong: #86063f;
   --solid: #d3dfda;
   --shade: rgba(93, 115, 106, 0.72);
@@ -59,9 +59,9 @@
   --trace: rgba(165, 240, 216, 0.36);
   --cast: rgba(150, 255, 220, 0.3);
   --dip: rgba(0, 0, 0, 0.6);
-  --here: #d64c00;
-  --warm: #ff9d4f;
-  --sun: #ff9a4d;
+  --knob: #d64c00;
+  --hand: #ff9d4f;
+  --beat: #ff9a4d;
   --wrong: #ff93b8;
   --solid: #0e1a17;
   --shade: rgba(1, 3, 3, 0.76);

@@ -1,5 +1,5 @@
-// scifi: beams, a scale and the lock.
-const INKS = ['beam', 'trace', 'glass', 'lit', 'words', 'signal', 'faint', 'breath', 'air'];
+// scifi: sheets, bars and plates.
+const INKS = ['cut', 'clear', 'second', 'third', 'back', 'sheet', 'rim', 'beat', 'knob'];
 /** The canvas in the size of the view, empty, and the inks of the look. Nothing while the tile is out of the page, or an ink is not there yet. */
 function pen(part, { w, h }) {
   const canvas = part.querySelector('canvas'), k = Math.min(2, devicePixelRatio || 1), W = Math.round(w * k), H = Math.round(h * k), style = getComputedStyle(part), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()]));
@@ -12,25 +12,28 @@ function pen(part, { w, h }) {
   Object.assign(g, { globalAlpha: 1, lineWidth: 1, lineCap: 'butt', lineJoin: 'round' });
   return [g, c];
 }
+/** A form in the first sheet: the sheet behind it stands over it at its right, then the glass round the cut, then the cut. shape(dx, dy, more) adds the form as a path. */
+function front(g, c, shape, { step = 4, rim = 1.5, ink = c.cut } = {}) {
+  const fill = (colour, ...at) => { g.fillStyle = colour; g.beginPath(); shape(...at); g.fill(); };
+  fill(c.second, step, -step, 0); fill(c.clear, 0, 0, rim); fill(ink, 0, 0, 0);
+}
 /** A line of the bloom: voice k through the points. */
-const way = (g, points, k, y) => { g.beginPath(); for (const [i, [x, values]] of points.entries()) g[i ? 'lineTo' : 'moveTo'](x, y(values[k])); };
+const way = (g, points, k, y, dx = 0, dy = 0) => { g.beginPath(); for (const [i, [x, values]] of points.entries()) g[i ? 'lineTo' : 'moveTo'](x + dx, y(values[k]) + dy); };
 export const look = {
   frame(part, view) {
     const [g, c] = pen(part, view);
     if (!g) return;
-    const { h, head, y, lines, heights, stages, past, next, chosen } = view, diamond = (v, d) => { g.beginPath(); g.moveTo(head, v - d); g.lineTo(head + d, v); g.lineTo(head, v + d); g.lineTo(head - d, v); g.closePath(); };
-    const lock = (x1, y1, x2, y2, arm) => { g.strokeStyle = c.signal; g.lineWidth = 2; g.beginPath(); for (const [x, v, a, b] of [[x1, y1, 1, 1], [x2, y1, -1, 1], [x2, y2, -1, -1], [x1, y2, 1, -1]]) { g.moveTo(x + a * arm, v); g.lineTo(x, v); g.lineTo(x, v + b * arm); } g.stroke(); };
+    const { h, head, y, lines, heights, stages, past, next, chosen } = view, plate = (x, v, half) => (dx, dy, more) => g.rect(x + dx - half - more, v + dy - half - more, 2 * (half + more), 2 * (half + more));
     for (const s of stages) {
-      const own = s.stage === chosen?.stage, wide = s.to - s.from - 6;
-      g.fillStyle = own ? c.lit : c.glass; g.fillRect(s.from + 3, 8, wide, h - 16); g.fillStyle = c.breath; g.fillRect(s.from + 3, h - 38, wide, 30); g.fillStyle = own ? c.words : c.beam; g.fillRect(s.from + 3, h - 9.5, wide, own ? 3 : 1.5);
-      if (own) lock(s.from + 3, 8, s.to - 3, h - 7, 12);
+      const own = s.stage === chosen?.stage, x = s.from + 5, wide = s.to - s.from - 14, top = 18, high = h - 28;
+      if (own) { g.fillStyle = c.third; g.fillRect(x + 10, top - 10, wide, high); g.fillStyle = c.second; g.fillRect(x + 5, top - 5, wide, high); g.fillStyle = c.sheet; g.fillRect(x, top, wide, high); g.fillStyle = c.rim; g.fillRect(x, top + high - 3, wide, 3); } else { g.fillStyle = c.back; g.fillRect(x, top, wide, high); }
     }
     for (let k = 0; k < lines; k++) {
-      const own = chosen?.line === k;
-      way(g, next, k, y); g.strokeStyle = own ? c.words : c.faint; g.lineWidth = own ? 2 : 1; g.stroke();
-      way(g, past, k, y); g.strokeStyle = c.lit; g.lineWidth = own ? 13 : 9; g.stroke(); g.strokeStyle = own ? c.words : c.beam; g.lineWidth = own ? 4 : 2.4; g.stroke();
+      const own = chosen?.line === k, wide = own ? 7 : 3.5;
+      way(g, next, k, y); g.strokeStyle = c.second; g.lineWidth = wide; g.stroke();
+      way(g, past, k, y, 3, -3); g.strokeStyle = c.second; g.stroke(); way(g, past, k, y); g.strokeStyle = c.cut; g.stroke();
     }
-    g.fillStyle = c.words; g.fillRect(head - 0.75, 0, 1.5, h); for (let v = 8, n = 0; v < h - 8; v += 8, n++) g.fillRect(head - (n % 5 ? 4 : 8), v, n % 5 ? 8 : 16, 1);
-    for (let k = 0; k < lines; k++) { const v = y(heights[k]), own = chosen?.line === k; diamond(v, 13); g.fillStyle = c.air; g.fill(); diamond(v, 9.5); g.fillStyle = own ? c.words : c.air; g.fill(); g.strokeStyle = c.words; g.lineWidth = 2; g.stroke(); if (own) lock(head - 17, v - 17, head + 17, v + 17, 8); }
+    g.fillStyle = c.second; g.fillRect(head - 3.5, 8, 7, h - 16); g.fillStyle = c.beat; g.fillRect(head - 2, 8, 4, h - 16);
+    for (let k = 0; k < lines; k++) { const v = y(heights[k]), own = chosen?.line === k; front(g, c, plate(head, v, own ? 11 : 7), { step: own ? 4 : 3 }); if (own) { g.fillStyle = c.knob; g.fillRect(head - 4, v - 4, 8, 8); } }
   },
 };

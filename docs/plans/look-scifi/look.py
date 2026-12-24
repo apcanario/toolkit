@@ -24,10 +24,10 @@ COLOURS = {
     "rim": ("#ffffff/.97", "#dffcf2/.62"),                                      # the light comes in here
     "beam": ("#0f4a3b", "#bdf0e0"), "trace": ("#14463a/.5", "#a5f0d8/.36"),     # a small mark; an edge that is quiet
     "cast": ("#0a2c24/.36", "#96ffdc/.3"), "dip": ("#0a2c24/.36", "#000000/.6"),                                       # by day a shadow, by night a glow
-    "here": ("#d64c00", "#d64c00"), "warm": ("#8f2f00", "#ff9d4f"), "sun": ("#ff9a4d", "#ff9a4d"),  # the warm light: on a sheet, on the ground, as a sheet
+    "knob": ("#d64c00", "#d64c00"), "hand": ("#8f2f00", "#ff9d4f"), "beat": ("#ff9a4d", "#ff9a4d"),  # the warm light: the mark on a grip, the ring of a hand, the sheet that sounds
     "wrong": ("#86063f", "#ff93b8"), "solid": ("#d3dfda", "#0e1a17"), "shade": ("#5d736a/.72", "#010303/.76"),
 }
-PAIRS = [("words", "air"), ("faint", "air"), ("words", "solid"), ("on-cut", "cut"), ("on-cut", "cut-far"), ("on-cut", "sun"), ("beam", "air", 3), ("warm", "air", 3), ("here", "cut", 3), ("wrong", "air")]
+PAIRS = [("words", "air"), ("faint", "air"), ("words", "solid"), ("on-cut", "cut"), ("on-cut", "cut-far"), ("on-cut", "beat"), ("beam", "air", 3), ("hand", "air", 3), ("knob", "cut", 3), ("wrong", "air")]
 STRINGS = {  # where the light stands, and how a sheet throws its shadow
     "light-at": ("30% -12%", "50% 112%"), "cast-at": ("5px 7px 7px", "0 0 13px"), "rim-at": ("0 2px", "0 -2px"), "pool-at": ("165deg", "0deg"),
 }

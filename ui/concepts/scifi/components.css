@@ -1,7 +1,8 @@
 /* Three sheets of clear glass stand one behind the other. What is off is in the last one: smaller and dim. What is on is cut in the first one: larger and white, and a sheet behind it is seen at its right and over it.
    What one presses to do a thing is a first sheet with no cut in it: clear, with both others behind it. So depth is the state, white is only for "on", and no outline has to say it. By night the light comes in at the foot of a sheet
    and leaves at the cut; by day the same glass stands at a window: the light is on its upper edge, and a cut throws a shadow. A mark on a control says a value or a state; three tiles have a picture: the rain, the sheets, what is kept.
-   Lines run at the foot of a sheet only while it works. Four brackets stand round the field of the board while one writes in it. The warm light says "here": the value, the beat and the one that is waited for, the finger, the key.
+   Lines run at the foot of a sheet only while it works. Four brackets stand round the field of the board while one writes in it. The warm light has three tones, and each one has one job and one form:
+   --knob is a small mark on what a hand moves (the value), --beat is a filled sheet (what sounds now, and the foot of what waits for the bar), --hand is a ring or brackets (your finger, your key).
    Where it comes from: docs/plans/look-scifi/page.html, direction 1. The tokens, the rain and the fins are drawn by docs/plans/look-scifi/look.py. */
 @font-face { font-family: "scifi/Encode Sans Semi Expanded"; font-weight: 200; font-display: swap; src: url(fonts/encode-sans-semi-expanded-latin-200-normal.woff2) format("woff2"); }
 @font-face { font-family: "scifi/Encode Sans Semi Expanded"; font-weight: 500; font-display: swap; src: url(fonts/encode-sans-semi-expanded-latin-500-normal.woff2) format("woff2"); }
@@ -10,7 +11,7 @@
 i { display: block; font-style: normal; pointer-events: none; }
 button, summary { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
 h2, h3 { font: inherit; }
-::selection { background: var(--here); color: var(--cut); }
+::selection { background: var(--on-cut); color: var(--cut); }
 svg { display: block; }
 .air { container-type: size; position: relative; overflow: hidden; background: radial-gradient(130% 80% at var(--light-at), var(--haze), transparent), var(--air); }
 .air, .panel, .note { font-family: var(--face); font-weight: 500; font-size: var(--t-m); line-height: 1.3; color: var(--words); -webkit-font-smoothing: antialiased; font-variant-numeric: lining-nums tabular-nums;
@@ -22,15 +23,15 @@ svg { display: block; }
 .plate { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; }
 .plate::before { content: ""; position: absolute; z-index: -1; inset: 3px; background: var(--back); box-shadow: inset var(--rim-at) 0 var(--rim); transition: inset var(--jump) var(--glitch), background-color var(--near), box-shadow var(--near); }
 .plate:is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"])::before { inset: 0; background: linear-gradient(0deg, var(--cut), var(--cut-far)); box-shadow: var(--one); }
-.plate { --hot: var(--warm); } .plate:is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]) { --hot: var(--here); color: var(--on-cut); }
+.plate:is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]) { color: var(--on-cut); }
 /* a clear first sheet: the edge of the second one is seen through it */
 .main::before { inset: 0; background: linear-gradient(var(--pool-at), var(--pool), transparent 62%), linear-gradient(color-mix(in srgb, var(--third) 45%, transparent) 0 100%) 6px -6px / 100% 100% no-repeat, var(--sheet); box-shadow: inset var(--rim-at) 0 var(--rim), 0 0 0 2px var(--clear), 6px -6px 0 0 var(--second), 11px -11px 0 -1px var(--third), var(--cast-at) var(--cast); }
 @media (hover: hover) { .plate:not([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"], .main):hover:not(:disabled, [aria-disabled="true"])::before { background: var(--well); } .main:hover:not(:disabled)::before { outline: 2px solid var(--rim); outline-offset: -2px; } .plate:is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]):hover::before { background: var(--cut); } }
-/* a finger pushes the plate to the sheet behind it, and its edge is warm */
-.plate:active:not(:disabled, [aria-disabled="true"])::before { inset: 3px; box-shadow: inset 0 0 0 3px var(--hot); transition-duration: 0s; }
-/* out of service: there is no sheet, only the place of its foot. What was on keeps a dim one */
+/* a finger pushes the plate to the sheet behind it, and a warm ring is round it */
+.plate:active:not(:disabled, [aria-disabled="true"])::before { inset: 3px; box-shadow: 0 0 0 3px var(--hand); transition-duration: 0s; }
+/* out of service: there is no sheet, only its empty place. What was on keeps a dim one */
 :is(button, summary):disabled, [aria-disabled="true"] { color: var(--faint); cursor: default; }
-.plate:is(:disabled, [aria-disabled="true"])::before { inset: 3px; background: none; box-shadow: inset 0 -1px 0 var(--trace); } .plate:is(:disabled, [aria-disabled="true"]) { color: var(--faint); } .plate:is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]):is(:disabled, [aria-disabled="true"])::before { background: var(--third); box-shadow: inset 0 -4px 0 var(--trace); }
+.plate:is(:disabled, [aria-disabled="true"])::before { inset: 3px; background: none; box-shadow: inset 0 0 0 1px var(--second); } .plate:is(:disabled, [aria-disabled="true"]) { color: var(--faint); } .plate:is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]):is(:disabled, [aria-disabled="true"])::before { background: var(--third); box-shadow: inset 0 -4px 0 var(--trace); }
 :is(button, summary):focus-visible { outline: 2px solid var(--words); outline-offset: 2px; }
 /* it works: lines run up at the foot of the sheet, under the word */
 [aria-busy="true"] { cursor: progress; }
@@ -60,7 +61,7 @@ svg { display: block; }
 .pin { position: absolute; z-index: 1; left: 3px; top: 11px; width: 14px; height: 6px; background: var(--faint); transform-origin: 0 50%; transition: width var(--jump) var(--glitch), background-color var(--near), box-shadow var(--near); } .pin::after { content: ""; position: absolute; right: -6px; top: -4px; width: 14px; height: 14px; border-radius: 50%; background: inherit; }
 [aria-checked="true"] > .slot > .pin { width: 42px; background: var(--cut); box-shadow: var(--one); } [aria-checked="true"] > .slot > .ring { border: 4px solid var(--cut); background: var(--well); box-shadow: var(--one); } [aria-checked="true"] > .slot > .pin::after { box-shadow: 0 0 0 2px var(--second); }
 @media (hover: hover) { .arm:hover:not(:disabled) .ring { border-color: var(--beam); } [aria-checked="true"].arm:hover:not(:disabled) .ring { border-color: var(--cut); border-width: 5px; } }
-.arm:active:not(:disabled) .ring { border-color: var(--warm); border-width: 5px; } .arm:active:not(:disabled) { background: linear-gradient(90deg, transparent 40%, var(--back)); }
+.arm:active:not(:disabled) .ring { border-color: var(--hand); border-width: 5px; } .arm:active:not(:disabled) { background: linear-gradient(90deg, transparent 40%, var(--back)); }
 .arm:focus-visible { outline-offset: -3px; }
 .arm:disabled > .slot > .pin { background: var(--trace); box-shadow: none; } .arm:disabled > .slot > .pin::after { box-shadow: none; } .arm:disabled > .slot > .ring { border-color: var(--trace); box-shadow: none; } .arm:disabled :is(.ring, .slot::before) { background: none; } .arm:disabled .slot::before { background: none; box-shadow: inset 0 -1px 0 var(--trace); }
 
@@ -70,7 +71,7 @@ svg { display: block; }
 .figure { position: absolute; left: var(--side); bottom: 70px; font-size: clamp(38px, 27cqmin, 60px); line-height: 1; white-space: nowrap; }
 .rest, .run { position: absolute; left: var(--side); bottom: 30px; height: 12px; } .rest { right: 20px; bottom: 32px; height: 8px; background: var(--back); }
 .run { width: calc((var(--long) - 26px) * var(--at) + 13px); background: var(--cut); box-shadow: var(--one); }
-.grip { position: absolute; left: calc(var(--side) + (var(--long) - 26px) * var(--at)); bottom: 14px; width: 26px; height: 44px; background: linear-gradient(var(--here), var(--here)) 50% 50% / 4px 22px no-repeat, linear-gradient(0deg, var(--cut), var(--cut-far)); box-shadow: var(--two); }
+.grip { position: absolute; left: calc(var(--side) + (var(--long) - 26px) * var(--at)); bottom: 14px; width: 26px; height: 44px; background: linear-gradient(var(--knob), var(--knob)) 50% 50% / 4px 22px no-repeat, linear-gradient(0deg, var(--cut), var(--cut-far)); box-shadow: var(--two); }
 .pull { position: absolute; left: var(--side); right: 20px; bottom: 12px; width: calc(var(--long)); height: 48px; -webkit-appearance: none; appearance: none; background: none; outline: 0; cursor: pointer; }
 .pull::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 48px; background: none; } .pull::-moz-range-thumb { width: 26px; height: 48px; border: 0; background: none; }
 .pull:focus-visible { outline: 2px solid var(--words); outline-offset: 3px; }
@@ -91,18 +92,19 @@ svg { display: block; }
 .l2 { left: 18%; } .l3 { left: 36%; } .l1 { background: linear-gradient(var(--pool-at), var(--pool), transparent 62%), var(--sheet); box-shadow: inset var(--rim-at) 0 var(--rim), 0 0 0 2px var(--clear), var(--cast-at) var(--cast); } .l1::after { content: ""; position: absolute; left: 14%; right: 14%; top: 18%; height: min(38%, 72px); background: linear-gradient(var(--cut), var(--cut)) 0 0 / 62% 7px no-repeat, linear-gradient(var(--cut), var(--cut)) 0 62% / 100% 4px no-repeat, linear-gradient(var(--cut), var(--cut)) 0 100% / 78% 4px no-repeat; }
 .store:has(.opener:active) .l1 { translate: 0 -12%; }
 .panel { position: fixed; inset: auto 0 0; margin: 0 auto; width: 100%; max-width: 560px; max-height: calc(100% - 56px); border: 0; padding: 20px 20px max(24px, env(safe-area-inset-bottom)); background: var(--solid); color: var(--words); overflow: visible; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto; gap: 14px 12px; box-shadow: 0 -20px 0 -10px var(--second), 0 -39px 0 -20px var(--third); } .panel[open] { display: grid; }
-.panel > .title { align-self: center; font-size: 32px; line-height: 1.100; } .panel > .done { width: 96px; height: 48px; margin-right: 8px; } .panel > .text { grid-column: 1 / 3; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 8px; padding: 0 12px 10px 3px; margin: 0 -8px 0 -3px; } .text > label { margin-top: 8px; } .panel .write { box-shadow: inset 0 -3px 0 var(--beam); } .panel .write:focus-visible { box-shadow: inset 0 -5px 0 var(--warm); } .text > .next { height: 48px; margin-top: 14px; }
+.panel > .title { align-self: center; font-size: 32px; line-height: 1.100; } .panel > .done { width: 96px; height: 48px; margin-right: 8px; } .panel > .text { grid-column: 1 / 3; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 8px; padding: 0 12px 10px 3px; margin: 0 -8px 0 -3px; } .text > label { margin-top: 8px; } .panel .write { box-shadow: inset 0 -3px 0 var(--beam); } .panel .write:focus-visible { box-shadow: inset 0 -5px 0 var(--hand); } .text > .next { height: 48px; margin-top: 14px; }
 .panel { opacity: 0; translate: 0 48px; transition: opacity var(--near), translate var(--fold) var(--glide), display var(--fold) allow-discrete, overlay var(--fold) allow-discrete; } .panel[open] { opacity: 1; translate: 0 0; }
 .panel::backdrop { background: var(--shade); opacity: 0; transition: opacity var(--fold), display var(--fold) allow-discrete, overlay var(--fold) allow-discrete; } .panel[open]::backdrop { opacity: 1; }
 @starting-style { .panel[open] { opacity: 0; translate: 0 48px; } .panel[open]::backdrop { opacity: 0; } }
 
 /* ---- Disclosure: a row that opens comes to the front, with its words ---- */
-.folds { display: grid; align-content: start; justify-content: center; grid-template-columns: minmax(0, 420px); gap: 10px; padding: 14px 18px 4px var(--side); }
+/* each row keeps the place of its words, so a head stays where it is when another one opens or closes */
+.folds { display: grid; align-content: start; align-items: start; justify-content: center; grid-template: repeat(2, min(50% - 4px, 100px)) / minmax(0, 420px); gap: 8px; padding: 13px 18px 3px var(--side); }
 .fold { position: relative; background: var(--back); box-shadow: inset var(--rim-at) 0 var(--rim); transition: background-color var(--near), box-shadow var(--near); } .fold[open] { background: linear-gradient(0deg, var(--cut), var(--cut-far)); box-shadow: var(--one); color: var(--on-cut); }
-.head { display: flex; align-items: center; justify-content: space-between; height: 46px; padding: 0 14px 0 var(--side); font-size: clamp(14px, 7.500cqw, 16px); list-style: none; } .head::-webkit-details-marker { display: none; }
+.head { display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 0 14px 0 var(--side); font-size: clamp(14px, 7.500cqw, 16px); list-style: none; } .head::-webkit-details-marker { display: none; }
 .cross { position: relative; flex: none; width: 16px; height: 16px; } .cross::before, .cross::after { content: ""; position: absolute; background: currentColor; left: 0; right: 0; top: 6.500px; height: 3px; } .cross::after { rotate: 90deg; transition: rotate var(--fold) var(--glide); } .fold[open] .cross::after { rotate: 0deg; }
-@media (hover: hover) { .head:hover .cross { scale: 1.250; } } .head:active { box-shadow: inset 0 0 0 3px var(--warm); }
-.told { padding: 0 var(--side) 9px; font-size: 13px; line-height: 1.250; }
+@media (hover: hover) { .head:hover .cross { scale: 1.250; } } .head:active { box-shadow: inset 0 0 0 3px var(--hand); }
+.told { padding: 0 8px 5px var(--side); font-size: clamp(11.500px, 7.300cqw, 14px); line-height: 1.200; }
 
 /* ---- Pager: five sheets on the rail; the one that you read stands in front and looks at you ---- */
 .pages { position: absolute; inset: 0; }
@@ -116,12 +118,12 @@ svg { display: block; }
 
 /* ---- Field: an opening in the first sheet. One writes on the sheet behind it ---- */
 .ask { position: absolute; left: max(var(--side), 50% - 150px); right: max(var(--side), 50% - 150px); top: 50%; translate: 0 -50%; display: grid; grid-template: auto 50px auto / minmax(0, 1fr); row-gap: 8px; }
-.entry { width: 100%; height: 50px; padding: 0 14px; border: 0; border-radius: 0; background: var(--well); box-shadow: inset 0 -2px 0 var(--rim), inset 0 5px 6px -4px var(--dip); color: var(--words); font: inherit; font-size: 20px; outline: 0; -webkit-appearance: none; appearance: none; caret-color: var(--warm); transition: box-shadow var(--near); } .entry::placeholder { color: inherit; font-weight: 200; opacity: 1; }
+.entry { width: 100%; height: 50px; padding: 0 14px; border: 0; border-radius: 0; background: var(--well); box-shadow: inset 0 -2px 0 var(--rim), inset 0 5px 6px -4px var(--dip); color: var(--words); font: inherit; font-size: 20px; outline: 0; -webkit-appearance: none; appearance: none; caret-color: var(--hand); transition: box-shadow var(--near); } .entry::placeholder { color: inherit; font-weight: 200; opacity: 1; }
 .ask > .entry { grid-area: 2 / 1; } .hint, .wrong { grid-area: 3 / 1; } .wrong { color: var(--wrong); } .ask:has(.wrong:not([hidden])) > .hint { visibility: hidden; }
 @media (hover: hover) { .entry:hover:not(:disabled, :read-only) { box-shadow: inset 0 -4px 0 var(--rim), inset 0 5px 6px -4px var(--dip); } }
-.entry:focus-visible { box-shadow: inset 0 -4px 0 var(--warm); outline: 2px solid var(--words); outline-offset: -1px; }
+.entry:focus-visible { box-shadow: inset 0 -4px 0 var(--hand); outline: 2px solid var(--words); outline-offset: -1px; }
 /* four brackets, one job: here you write */
-.lock { grid-area: 2 / 1; margin: -7px; --b: linear-gradient(var(--warm), var(--warm)); background: var(--b) 0 0 / 14px 3px, var(--b) 0 0 / 3px 14px, var(--b) 100% 0 / 14px 3px, var(--b) 100% 0 / 3px 14px, var(--b) 0 100% / 14px 3px, var(--b) 0 100% / 3px 14px, var(--b) 100% 100% / 14px 3px, var(--b) 100% 100% / 3px 14px; background-repeat: no-repeat; opacity: 0; transition: opacity var(--near); } .entry:focus-visible ~ .lock { opacity: 1; }
+.lock { grid-area: 2 / 1; margin: -7px; --b: linear-gradient(var(--hand), var(--hand)); background: var(--b) 0 0 / 14px 3px, var(--b) 0 0 / 3px 14px, var(--b) 100% 0 / 14px 3px, var(--b) 100% 0 / 3px 14px, var(--b) 0 100% / 14px 3px, var(--b) 0 100% / 3px 14px, var(--b) 100% 100% / 14px 3px, var(--b) 100% 100% / 3px 14px; background-repeat: no-repeat; opacity: 0; transition: opacity var(--near); } .entry:focus-visible ~ .lock { opacity: 1; }
 .entry[aria-invalid="true"] { box-shadow: inset 0 -5px 0 var(--wrong), inset 7px 0 0 var(--wrong); padding-left: 20px; }
 .entry:disabled { background: none; box-shadow: inset 0 -1px 0 var(--trace); color: var(--faint); -webkit-text-fill-color: var(--faint); opacity: 1; } .entry:read-only:not(:disabled) { background: none; box-shadow: inset 3px 0 0 var(--beam); }
 
@@ -145,7 +147,7 @@ svg { display: block; }
 .note { position: fixed; inset: auto 14px calc(var(--foot, 0px) + 18px); margin: 0 auto; max-width: 420px; border: 0; padding: 8px 8px 8px 16px; align-items: center; gap: 8px; background: var(--solid); color: var(--words); box-shadow: 0 0 0 1px var(--trace), var(--step) calc(var(--step) * -1) 0 var(--second), var(--cast-at) var(--cast); overflow: visible; } .note:popover-open { display: flex; }
 .note > span { flex: 1; } .undo { min-width: 72px; height: 48px; } .shut { width: 48px; height: 48px; display: grid; place-items: center; } .ex { width: 18px; height: 18px; background: currentColor; clip-path: polygon(0 12%, 12% 0, 50% 38%, 88% 0, 100% 12%, 62% 50%, 100% 88%, 88% 100%, 50% 62%, 12% 100%, 0 88%, 38% 50%); }
 .shut[aria-busy="true"] { background: repeating-linear-gradient(0deg, var(--beam) 0 2px, transparent 2px 5px) 0 100% / 100% 10px no-repeat; }
-@media (hover: hover) { .shut:hover { background: var(--back); } } .shut:active { box-shadow: inset 0 0 0 3px var(--warm); }
+@media (hover: hover) { .shut:hover { background: var(--back); } } .shut:active { box-shadow: inset 0 0 0 3px var(--hand); }
 .note { opacity: 0; translate: 0 24px; transition: opacity var(--near), translate var(--fold) var(--glide), display var(--fold) allow-discrete, overlay var(--fold) allow-discrete; } .note:popover-open { opacity: 1; translate: 0 0; } @starting-style { .note:popover-open { opacity: 0; translate: 0 24px; } }
 
 @container (max-width: 165px) { .line { padding: 0 8px; } .step { left: 8px; } .next-one { right: 10px; } .pages > .place { font-size: 14px; letter-spacing: -.04em; } }

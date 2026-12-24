@@ -4,13 +4,13 @@
 .v-name { font-size: 13px; font-weight: 500; } .v-val { font-size: 21px; font-weight: 200; letter-spacing: -.02em; }
 .v-fins { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: var(--second); opacity: .6; scale: .96; } .v-lit { fill: var(--cut); opacity: 1; scale: none; -webkit-mask: conic-gradient(from 225deg, #000 calc(var(--at) * 270deg), transparent 0); mask: conic-gradient(from 225deg, #000 calc(var(--at) * 270deg), transparent 0); }
 .v-disc { position: absolute; inset: 22cqh; border-radius: 50%; background: linear-gradient(0deg, var(--cut), var(--cut-far)); box-shadow: 0 0 0 1px var(--third), var(--two); }
-.v-hand::after { content: ""; position: absolute; left: calc(50% - 2.5cqh); top: 25cqh; width: 5cqh; height: 15cqh; background: var(--here);  }
+.v-hand::after { content: ""; position: absolute; left: calc(50% - 2.5cqh); top: 25cqh; width: 5cqh; height: 15cqh; background: var(--knob);  }
 .v-fader > .v-rest, .v-fader > .v-run { position: absolute; left: 21px; right: 21px; top: 0; bottom: 0; } .v-rest { background: var(--back); } .v-fader > .v-rest { left: 24px; right: 24px; } .v-fader > .v-run { clip-path: inset(calc(100cqh - var(--mid)) -9px -20px -9px); background: var(--cut); box-shadow: var(--one); }
-.v-thumb { background: linear-gradient(var(--here), var(--here)) 50% 50% / 28px 4px no-repeat, linear-gradient(0deg, var(--cut), var(--cut-far)); box-shadow: var(--two); }
-.v-meter { background: var(--well); box-shadow: inset 0 -2px 0 var(--rim); } .v-level { background: var(--cut); } .v-peak { background: var(--warm); }
-.v-number > .v-pane { position: absolute; inset: 0; background: var(--well); box-shadow: inset 0 -2px 0 var(--rim), inset 0 5px 6px -4px var(--dip); } .v-digits { color: var(--words); font: 200 50px/1 var(--face); letter-spacing: -.03em; caret-color: var(--warm); }
+.v-thumb { background: linear-gradient(var(--knob), var(--knob)) 50% 50% / 28px 4px no-repeat, linear-gradient(0deg, var(--cut), var(--cut-far)); box-shadow: var(--two); }
+.v-meter { background: var(--well); box-shadow: inset 0 -2px 0 var(--rim); } .v-level { background: var(--cut); } .v-peak { background: var(--rim); }
+.v-number > .v-pane { position: absolute; inset: 0; background: var(--well); box-shadow: inset 0 -2px 0 var(--rim), inset 0 5px 6px -4px var(--dip); } .v-digits { color: var(--words); font: 200 50px/1 var(--face); letter-spacing: -.03em; caret-color: var(--hand); }
 .v-scale > .v-rest, .v-scale > .v-run { position: absolute; right: 11px; bottom: 0; width: 10px; } .v-scale > .v-rest { top: 0; right: 13px; width: 6px; } .v-scale > .v-run { top: 0; clip-path: inset(calc(100% - var(--to)) -9px -20px -9px); background: var(--cut); box-shadow: var(--one); }
-.v-mark::before { content: ""; position: absolute; right: 5px; top: -5px; width: 22px; height: 10px; background: linear-gradient(var(--here), var(--here)) 50% 50% / 12px 3px no-repeat, var(--cut); box-shadow: var(--one); }
+.v-mark::before { content: ""; position: absolute; right: 5px; top: -5px; width: 22px; height: 10px; background: linear-gradient(var(--knob), var(--knob)) 50% 50% / 12px 3px no-repeat, var(--cut); box-shadow: var(--one); }
 [data-down] .v-hand::after { height: 24cqh; } [data-down] .v-thumb { background-size: 100% 10px, auto; } [data-down] .v-mark::before { background-size: 100% 6px, auto; }
 [data-focus] > :is(.v-dial, .v-fader), [data-typing] > .v-number { outline: 2px solid var(--words); outline-offset: 3px; }
 .v:is([aria-disabled="true"], :has(:disabled)) > * { opacity: .4; }
