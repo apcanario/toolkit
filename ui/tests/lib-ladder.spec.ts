@@ -14,7 +14,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     expect(await page.locator('summary').evaluateAll(all => all.map(s => s.getAttribute('aria-label')))).toEqual(['Clay, Done, Know the material', 'Pinch pot, Done', 'Coil, You are here, Build upwards', 'Wheel, Next, Centre and pull', 'Glaze, Later', 'Kiln, Later']);
     expect(await page.locator('[data-stage]').evaluateAll(all => all.map(l => [(l as HTMLElement).dataset.is, l.getAttribute('aria-current')]))).toEqual([['done', null], ['done', null], ['now', 'step'], ['next', null], ['later', null], ['later', null]]);
     const here = page.locator('[data-el="here"]');
-    await expect(here).toContainText('Coil 3 of 6'); await expect(here).toContainText('Wheel asks 1 of 3 done');
+    await expect(here).toContainText('Coil 3 of 6'); await expect(here).toContainText('To reach Wheel 1 of 3 done');
     expect(await here.locator('[data-ask]').evaluateAll(all => all.map(a => `${a.querySelector('[role="img"]')!.getAttribute('aria-label')}: ${a.querySelector('[data-text]')!.textContent}`))).toEqual(['done: Centre in a minute', 'still to do: A cylinder of 15 cm', 'still to do: Six equal cups']);
     await expect(here.getByRole('link')).toHaveAttribute('href', '#cylinder');
   });
@@ -90,4 +90,26 @@ test('at 320 px and with long words nothing is wider than the page, and each tar
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   expect(await page.locator('[data-part] :is(span, p, b, a, button)').evaluateAll(all => all.filter(e => e.checkVisibility() && (e.getBoundingClientRect().right > 320.5 || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline')).map(e => e.outerHTML.slice(0, 90)))).toEqual([]);
   expect(await page.locator('summary, a, button').evaluateAll(all => all.filter(e => e.checkVisibility()).map(e => e.getBoundingClientRect()).filter(r => r.height < 44 || r.width < 44).length)).toBe(0);
+});
+
+test('the app writes where one stands in its listener: the stage opens all the same, and the focus stays; two stages with one id are refused; a ladder with nothing says nothing', async ({ page }) => {
+  await open(page, 'ladder');
+  await run(page, "part.addEventListener('partchange', e => lib.stand(part, e.detail.id))");
+  await head(page, 'glaze').click();
+  expect(await opened(page)).toEqual(['glaze']);
+  await expect(page.locator('[data-stage="glaze"]')).toHaveAttribute('aria-current', 'step');
+  expect(await focused(page)).toMatch(/^Glaze, You are here/);
+  await page.getByRole('button', { name: 'After: Kiln' }).click();
+  expect(await opened(page)).toEqual(['kiln']);
+  expect(await run(page, "(() => { try { lib.fill(part, { stages: [{ id: 1, name: 'a' }, { id: '1', name: 'b' }] }); } catch (e) { return e.message; } })()")).toContain('two stages have one id');
+  await run(page, 'lib.fill(part, { stages: [] })');
+  await expect(page.locator('[data-el="here"]')).toBeEmpty();
+});
+test('an address at the start gives the focus to the head of the stage, in the document too', async ({ page }) => {
+  await open(page, 'ladder', { attrs: 'data-address="stage"', hash: '#stage-kiln' });
+  await expect.poll(() => focused(page)).toMatch(/^Kiln/);
+});
+test('from right to left: the line goes through the rungs', async ({ page }) => {
+  await open(page, 'ladder', { css: 'html { direction: rtl; }' });
+  expect(await page.locator('[data-stage="coil"]').evaluate(li => { const r = li.querySelector('[data-rung]')!.getBoundingClientRect(), box = li.getBoundingClientRect(); return Math.abs(box.right - parseFloat(getComputedStyle(li, '::before').insetInlineStart) - (r.left + r.width / 2)); })).toBeLessThan(1.5);
 });

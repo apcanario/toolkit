@@ -18,7 +18,7 @@
     { "name": "the days of a week", "good": false, "markup": "ladder.bad-week.html", "why": "nobody earns Tuesday: a day comes by itself and asks nothing" }
   ],
   "access": ["a stage says its name, its state in words, and if it is open", "where one stands is marked as the present step, too", "a box that is done is heard as such", "with the way to the next stage the focus goes along", "not tested: a person who uses it with a screen reader"],
-  "limits": ["3 to 15 stages: more do not stand in one look", "one way only: a ladder does not branch", "one stage is open at a time", "nobody can tick a thing here: the app says what is done"],
+  "limits": ["3 to 15 stages: more do not stand in one look", "one way only: a ladder does not branch", "one stage is open at a time", "nobody can tick a thing here: the app says what is done", "at the top of the page a stage goes up when a longer one over it closes: there is nothing that could come down"],
   "related": ["pager", "task-cards", "disclosure"],
   "status": { "state": "trial", "since": "143d9bb", "reviewed": null }
 }

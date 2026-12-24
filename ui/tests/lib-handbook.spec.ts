@@ -1,9 +1,9 @@
 // The four parts of step I9 in all looks, on the page docs/plans/i9/handbook.html: one behaviour, one place for each target, words that can be read, and states that differ with no colour.
-import { fileURLToPath } from 'node:url';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { LOOKS } from './looks';
+import { read } from './tasks-page';
 
-const PAGE = 'file://' + fileURLToPath(new URL('../../docs/plans/i9/handbook.html', import.meta.url));
+const PAGE = 'http://handbook.test/';
 const HALVES = [LOOKS.slice(0, 7), LOOKS.slice(7)];
 const host = (page: Page, look: string, kind: string) => page.locator(`.host[data-look="${look}"][data-kind="${kind}"]`);
 let errors: string[] = [];
@@ -13,6 +13,7 @@ async function open(page: Page, { width = 390, height = 844, mode = 'light' as '
   page.setDefaultTimeout(6000);
   await page.setViewportSize({ width, height });
   await page.emulateMedia({ colorScheme: mode, reducedMotion: 'reduce' });
+  await page.route(`${PAGE}**`, r => r.fulfill({ contentType: 'text/html', body: read('page') }));
   await page.goto(PAGE);
   await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
 }
@@ -24,7 +25,7 @@ const pixels = async (page: Page, at: Locator, clip?: { x: number; y: number; wi
 
 test('all 14 looks are there, and the page asks for nothing', async ({ page }) => {
   const asked: string[] = [];
-  page.on('request', r => { if (!/^(data|file):/.test(r.url())) asked.push(r.url()); });
+  page.on('request', r => { if (!r.url().startsWith('data:') && r.url() !== PAGE) asked.push(r.url()); });
   await open(page);
   for (const kind of ['facets', 'ladder', 'role-rows']) expect(await page.locator(`.host[data-kind="${kind}"]`).evaluateAll(all => all.map(h => (h as HTMLElement).dataset.look))).toEqual(LOOKS);
   expect(asked).toEqual([]);
@@ -47,7 +48,7 @@ for (const width of [320, 390, 1440]) for (const [n, looks] of HALVES.entries())
         const root = h.shadowRoot!, box = (sheet ? root.querySelector('dialog')! : h).getBoundingClientRect(), all = [...(sheet ? root.querySelector('dialog')! : root).querySelectorAll<HTMLElement>('summary, button, a, input')].filter(e => e.checkVisibility() && (sheet || !e.closest('dialog')));
         const small = all.filter(e => { const r = e.getBoundingClientRect(); return r.width < 43.9 || r.height < 43.9; }).map(e => e.textContent!.slice(0, 30));
         const missed = all.filter(e => { e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(), hit = root.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !hit || !(e === hit || e.contains(hit)); }).map(e => e.textContent!.slice(0, 30));
-        const cut = [...(sheet ? root.querySelector('dialog')! : root).querySelectorAll<HTMLElement>('span, p, b, a, h2, button')].filter(e => { const r = e.getBoundingClientRect(); return e.checkVisibility() && !e.matches('[data-picked]') && r.width > 0 && (r.right > box.right + 0.5 || r.left < box.left - 0.5 || getComputedStyle(e).display !== 'inline' && e.scrollWidth > e.clientWidth + 1); }).map(e => e.outerHTML.slice(0, 80));
+        const cut = [...(sheet ? root.querySelector('dialog')! : root).querySelectorAll<HTMLElement>('span, p, b, a, h2, button')].filter(e => { const r = e.getBoundingClientRect(); return e.checkVisibility() && !e.matches('[data-picked], [data-el="told"]') && r.width > 0 && (r.right > box.right + 0.5 || r.left < box.left - 0.5 || getComputedStyle(e).display !== 'inline' && e.scrollWidth > e.clientWidth + 1); }).map(e => e.outerHTML.slice(0, 80));
         return { small, missed, cut, left: all.map(e => Math.round(e.getBoundingClientRect().left - box.left)) };
       }, kind === 'sheet');
       expect({ look, kind, small: found.small, missed: found.missed, cut: found.cut }).toEqual({ look, kind, small: [], missed: [], cut: [] });
@@ -78,7 +79,7 @@ for (const mode of ['light', 'dark'] as const) for (const [n, looks] of HALVES.e
       const out: any[] = [], c = new OffscreenCanvas(1, 1).getContext('2d', { willReadFrequently: true })!;
       for (const e of scope.querySelectorAll<HTMLElement>(WORDS as string)) {
         const text = [...e.childNodes].filter(x => x.nodeType === 3 && x.textContent!.trim());
-        if (!text.length || !e.checkVisibility() || !sheet && e.closest('dialog') || e.matches(':disabled')) continue;
+        if (!text.length || !e.checkVisibility() || !sheet && e.closest('dialog') || e.matches(':disabled, [data-el="told"]')) continue;
         const range = document.createRange(); range.selectNodeContents(text[0]); const r = range.getClientRects()[0], inner = e.closest('[data-el="groups"], [data-el="cards"], [data-el="scroll"]') ? cut : sheet ? { top: 0, bottom: innerHeight } : box;
         if (!r || r.top < inner.top || r.bottom > Math.min(inner.bottom, innerHeight) || r.width < 3) continue;
         const s = getComputedStyle(e); let see = 1; for (let up: Element | null = e; up; up = up.parentElement) see *= Number(getComputedStyle(up).opacity);
@@ -122,7 +123,9 @@ for (const mode of ['light', 'dark'] as const) for (const [n, looks] of HALVES.e
     }
     const rows = host(page, look, 'role-rows');
     await rows.scrollIntoViewIfNeeded();
-    const full = await grey(rows.locator('[data-row]').first().locator('[data-pip]').first(), 16, 20), empty = await grey(rows.locator('[data-row]').first().locator('[data-pip]').last(), 16, 20);
+    const pip = rows.locator('[data-row]').first().locator('[data-pip]').nth(1), full = await grey(pip, 16, 20);
+    await pip.evaluate(e => e.removeAttribute('data-on'));
+    const empty = await grey(pip, 16, 20);
     if (differ(full, empty) < 12) same.push(`${look} pip: ${differ(full, empty)}`);
     const facets = host(page, look, 'facets');
     await facets.scrollIntoViewIfNeeded();

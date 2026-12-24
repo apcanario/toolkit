@@ -6,8 +6,9 @@ import { FAULTS } from '../../docs/plans/i9/faults.mjs';
 
 const UI = new URL('../', import.meta.url), TYPES: Record<string, string> = { js: 'text/javascript', css: 'text/css' };
 const fault = (FAULTS as { name: string; file: string; from: string; to: string }[])[Number(process.env.FAULT) - 1];
+/** A file of ui/, or `page`: docs/plans/i9/handbook.html. */
 export const read = (path: string) => {
-  const text = readFileSync(new URL(path, UI), 'utf8');
+  const text = readFileSync(new URL(path === 'page' ? '../docs/plans/i9/handbook.html' : path, UI), 'utf8');
   if (fault?.file !== path) return text;
   if (!text.includes(fault.from)) throw new Error(`the fault "${fault.name}" finds nothing to change in ${path}`);
   return text.replace(fault.from, () => fault.to);

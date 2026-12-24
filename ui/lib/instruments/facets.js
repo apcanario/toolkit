@@ -8,17 +8,17 @@ import { define, give, idOf, named, send, set, sync } from '../core.js';
 import '../choice.js';
 import '../disclosure.js';
 import '../sheet.js';
-import { folds, make, said } from './role-rows.js';
+import { dataOf, folds, keepFocus, make, said } from './role-rows.js';
 
 const PART = 'facets', WIDE = 680, OPEN = 4, TYPING = 120; // px of the part from which the groups stand beside the list; groups that are open at the start when there are more; ms after the last letter
 /** The English words. {n}, {all}, {group}, {name} and {on} are filled in; one and other are the plural of the language. */
 export const WORDS = {
-  lang: 'en', left: { one: '{n} of {all}', other: '{n} of {all}' }, none: 'Nothing fits. Take one of these away.', any: 'Any', item: '{name}, {n}', empty: '{name}, nothing left with it', off: 'Take away {group}: {name}', found: '“{name}”',
+  lang: 'en', left: { one: '{n} of {all}', other: '{n} of {all}' }, none: 'Nothing fits. Take one of these away.', blank: 'There is nothing here', any: 'Any', item: '{name}, {n}', empty: '{name}, nothing left with it', off: 'Take away {group}: {name}', found: '“{name}”',
   opener: { none: 'Filter', one: 'Filter, {on} on', other: 'Filter, {on} on' }, see: { zero: 'Nothing to show', one: 'Show {n}', other: 'Show {n}' }, clear: 'Clear all', count: 'Counting',
 };
 const worlds = new WeakMap(); // part -> { groups, items, all, state, left, counts, ids, words, … }
 const worldOf = part => { const w = worlds.get(part); if (!w) throw new Error('facets: fill() comes first'); return w; };
-const list = v => v === undefined || v === null ? [] : Array.isArray(v) ? v : [v];
+const listOf = v => v === undefined || v === null ? [] : Array.isArray(v) ? v : [v];
 // without its accents and in small letters: a search for "pure" finds "Purée"
 const plain = text => String(text).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
@@ -29,13 +29,13 @@ function clean(groups, state = {}) {
   for (const g of groups) {
     const given = state[g.id];
     if (g.search) { const text = typeof given === 'string' ? given.trim() : ''; if (text) out[g.id] = text; continue; }
-    const on = new Set(list(given).map(String)), own = g.choices.map(c => String(c.id)).filter(id => on.has(id));
+    const on = new Set(listOf(given).map(String)), own = g.choices.map(c => String(c.id)).filter(id => on.has(id));
     if (own.length) out[g.id] = g.one ? own.slice(0, 1) : own;
   }
   return out;
 }
 /** A state as the words of an address: level=easy&level=hard&q=soup. The same state gives the same words. */
-export const write = state => { const out = new URLSearchParams(); for (const [id, on] of Object.entries(state)) for (const v of list(on)) out.append(id, v); return out.toString(); };
+export const write = state => { const out = new URLSearchParams(); for (const [id, on] of Object.entries(state)) for (const v of listOf(on)) out.append(id, v); return out.toString(); };
 /** The state in the words of an address. What the groups do not have is left away. */
 export function read(groups, text) {
   const from = new URLSearchParams(text.replace(/^[?#]/, ''));
@@ -46,7 +46,7 @@ export const state = part => structuredClone(worldOf(part).state);
 // ---- the counts ----
 /** The things of a state, and for each choice how many are left with it: with all other groups as they are. In a group of which several can be on, one of them is enough; with `every` a thing has all of them. */
 function counted(w, now) {
-  const { groups, items } = w, ids = [], counts = Object.fromEntries(groups.filter(g => !g.search).map(g => [g.id, { '': 0 }])), asked = groups.map(g => g.search ? plain(now[g.id] ?? '').split(/\s+/).filter(Boolean) : list(now[g.id]));
+  const { groups, items } = w, ids = [], counts = Object.fromEntries(groups.filter(g => !g.search).map(g => [g.id, { '': 0 }])), asked = groups.map(g => g.search ? plain(now[g.id] ?? '').split(/\s+/).filter(Boolean) : listOf(now[g.id]));
   for (const c of groups) for (const { id } of c.choices ?? []) counts[c.id][id] = 0;
   for (const item of items) {
     let missed = 0, where = -1;
@@ -72,8 +72,10 @@ function counted(w, now) {
 
 // ---- what is in the page ----
 /** The groups and the things. The same call again with other data keeps what is on, when no `state` is given. */
-export function fill(part, { groups, items, state: first, words = {}, counts, left, all }) {
-  const was = worlds.get(part), w = { part, groups, words: { ...WORDS, ...words }, items: items?.map(item => ({ id: item.id, has: groups.map(g => list(item.in?.[g.id]).map(String)), text: plain([item.text ?? '', item.name ?? ''].join(' ')) })), wide: was?.wide ?? false, late: 0 };
+export function fill(part, { groups: given, items, state: first, words = {}, counts, left, all }) {
+  // an id can be a number: in the page and in the state it is a text
+  const groups = given.map(g => ({ ...g, id: String(g.id), choices: g.choices?.map(c => ({ ...c, id: String(c.id) })) }));
+  const was = worlds.get(part), w = { part, groups, words: { ...WORDS, ...words }, items: items?.map(item => ({ id: item.id, has: groups.map(g => [...new Set(listOf(item.in?.[g.id]).map(String))]), text: plain([item.text ?? '', item.name ?? ''].join(' ')) })), wide: was?.wide ?? false, late: 0, given: !!first };
   clearTimeout(was?.late);
   w.rule = new Intl.PluralRules(w.words.lang);
   w.state = clean(groups, first ?? was?.state);
@@ -81,7 +83,7 @@ export function fill(part, { groups, items, state: first, words = {}, counts, le
   worlds.set(part, w);
   wire(part);
   const box = named(part, 'groups'), many = groups.length > OPEN;
-  box.replaceChildren(...groups.map((g, i) => {
+  keepFocus(part, at => { const group = at.closest('[data-group]')?.dataset.group; return group && [group, at.value]; }, () => box.replaceChildren(...groups.map((g, i) => {
     if (g.search) {
       const input = make('input', { search: '' }), label = make('label', { group: g.id }, make('span', { name: '' }, g.name), input);
       Object.assign(input, { type: 'search', value: w.state[g.id] ?? '', enterKeyHint: 'search', autocomplete: 'off' });
@@ -92,18 +94,19 @@ export function fill(part, { groups, items, state: first, words = {}, counts, le
     choice.setAttribute('aria-label', g.name);
     fold.open = !many || i < OPEN - 1 || !!w.state[g.id];
     return fold;
-  }));
-  paint(w);
+  })), ([group, value]) => { const own = boxOf(w, group); return own?.querySelector('input') ?? [...own?.querySelectorAll('[data-el="item"]') ?? []].find(b => b.value === value) ?? own?.querySelector('summary'); });
+  paint(w, true);
 }
 const plural = (w, forms, n, by = {}) => said(forms[n ? w.rule.select(n) : 'zero'] ?? forms.other, { n: new Intl.NumberFormat(w.words.lang).format(n), ...by });
 const nameOf = (w, g, id) => g.choices.find(c => String(c.id) === id).name;
+const boxOf = (w, id) => named(w.part, 'groups').querySelector(`[data-group="${CSS.escape(id)}"]`);
 const say = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
-/** The page in line with the state. Only what is new is written: 60 choices change with each tap. */
-function paint(w) {
+/** The page in line with the state. Only what is new is written: 60 choices change with each tap. field: the text of a search too; else it is left alone, for a person can be writing in it. */
+function paint(w, field = false) {
   const { part, state: now, words } = w, on = [];
   for (const g of w.groups) {
-    const box = named(part, 'groups').querySelector(`[data-group="${CSS.escape(g.id)}"]`);
-    if (g.search) { const input = box.querySelector('input'), text = now[g.id] ?? ''; if (input.value.trim() !== text) input.value = text; if (text) on.push([g, null, said(words.found, { name: text })]); continue; }
+    const box = boxOf(w, g.id);
+    if (g.search) { const input = box.querySelector('input'), text = now[g.id] ?? ''; if (field && input.value.trim() !== text) input.value = text; if (text) on.push([g, null, said(words.found, { name: text })]); continue; }
     const own = now[g.id] ?? [], names = own.map(id => nameOf(w, g, id));
     own.forEach((id, i) => on.push([g, id, names[i]]));
     say(box.querySelector('[data-picked]'), names.join(', '));
@@ -119,15 +122,18 @@ function paint(w) {
   const { left } = w, waits = left === undefined, line = named(part, 'left'), close = named(part, 'close'), opener = named(part, 'opener'), clear = named(part, 'clear');
   part.toggleAttribute('data-none', left === 0);
   if (waits) set(line, 'aria-busy', true); else line.removeAttribute('aria-busy');
-  say(line, waits ? words.count : left ? plural(w, words.left, left, { all: new Intl.NumberFormat(words.lang).format(w.all ?? left) }) : words.none);
+  say(line, waits ? words.count : w.all === 0 ? words.blank : left ? plural(w, words.left, left, { all: new Intl.NumberFormat(words.lang).format(w.all ?? left) }) : words.none);
   if (close) say(close, waits ? words.count : plural(w, words.see, left));
+  // while the sheet is open a screen reader hears nothing of what is outside it
+  say(named(part, 'told'), line.textContent);
   if (opener) { say(opener, words.opener.none); set(opener, 'data-on', on.length); set(opener, 'aria-label', said(on.length ? words.opener[w.rule.select(on.length)] ?? words.opener.other : words.opener.none, { on: on.length })); }
   if (clear) { say(clear, words.clear); if (clear.disabled !== !on.length) clear.disabled = !on.length; }
 }
 function chips(w, on) {
-  const box = named(w.part, 'chips'), keyOf = ([g, id]) => `${g.id}\n${id ?? ''}`, there = new Map([...box.children].filter(li => li.dataset.chip).map(li => [li.dataset.chip, li]));
+  const box = named(w.part, 'chips'), keyOf = (...one) => JSON.stringify(one), there = new Map([...box.children].filter(li => 'chip' in li.dataset).map(li => [keyOf(li.dataset.chip, li.dataset.choice), li]));
+  give(box, 'role', 'list');
   const want = on.map(one => {
-    const li = there.get(keyOf(one)) ?? make('li', { chip: keyOf(one) }, make('button', { off: '' }, make('span'), make('i', { cross: '' }))), b = li.firstElementChild;
+    const [g, id] = one, li = there.get(keyOf(g.id, id ?? '')) ?? make('li', { chip: g.id, choice: id ?? '' }, make('button', { off: '' }, make('span'), make('i', { cross: '' }))), b = li.firstElementChild;
     b.type = 'button'; say(b.firstElementChild, one[2]); set(b, 'aria-label', said(w.words.off, { group: one[0].name, name: one[2] }));
     return li;
   });
@@ -139,31 +145,44 @@ function chips(w, on) {
 }
 
 // ---- a change ----
-function change(w, next, what) {
-  const { part } = w, now = clean(w.groups, next), sum = w.items ? counted(w, now) : { left: undefined, ids: undefined };
+/** What the state is with the words that a person wrote and that were not told yet. */
+const written = w => ({ ...w.state, ...Object.fromEntries(w.groups.filter(g => g.search).map(g => [g.id, boxOf(w, g.id).querySelector('input').value])) });
+/** What is known of a state before the app counts: nothing, when it is the app that counts. */
+const known = (w, state) => w.items ? counted(w, state) : { left: undefined, ids: undefined, counts: {} };
+function change(w, next, what, field = false) {
+  const { part } = w, now = clean(w.groups, next), sum = known(w, now);
   if (write(now) === write(w.state)) return false;
-  w.fresh = null;
-  if (!send(part, { phase: 'change', state: structuredClone(now), left: sum.left, ids: sum.ids, ...what }) || worlds.get(part) !== w) { if (worlds.get(part) === w) paint(w); return false; }
-  Object.assign(w, sum, w.fresh);
-  w.state = now;
-  paint(w);
+  Object.assign(w, { fresh: null, next: now, chosen: false });
+  const go = send(part, { phase: 'change', state: structuredClone(now), left: sum.left, ids: sum.ids && [...sum.ids], ...what }), on = worlds.get(part), { fresh, chosen } = w;
+  Object.assign(w, { fresh: null, next: null });
+  if (!go) { if (on === w) paint(w, field); return false; }
+  // the app can bring other data in its listener, or another state: that one is newer
+  if (on !== w ? on.given : chosen) return true;
+  clearTimeout(w.late);
+  on.state = clean(on.groups, now);
+  Object.assign(on, on === w ? sum : known(on, on.state), on === w ? fresh : null);
+  paint(on, field);
   return true;
 }
 /** The whole state, by the app itself, with no event: an address that changed. */
-export function choose(part, next) { const w = worldOf(part); w.state = clean(w.groups, next); if (w.items) Object.assign(w, counted(w, w.state)); paint(w); }
-/** What the app counted: { left, all, counts: { level: { easy: 3 } } }. In the listener of the event, or later: until then the line says that it counts. */
-export function count(part, { left, all, counts = {} }) { const w = worldOf(part); w.fresh = { left, all, counts }; Object.assign(w, w.fresh); paint(w); }
+export function choose(part, state) { const w = worldOf(part); clearTimeout(w.late); w.chosen = true; w.state = clean(w.groups, state); Object.assign(w, known(w, w.state)); paint(w, true); }
+/** What the app counted: { left, all, counts: { level: { easy: 3 } }, state }. In the listener of the event, or later: until then the line says that it counts. state: for which state it is; an answer for an old one is left away. */
+export function count(part, { left, all, counts = {}, state }) {
+  const w = worldOf(part), fresh = { left, all, counts };
+  if (state && write(clean(w.groups, state)) !== write(w.next ?? w.state)) return;
+  if (w.next) w.fresh = fresh; else { Object.assign(w, fresh); paint(w); }
+}
 /** The ids of what is left, when the part has the things. */
-export const ids = part => worldOf(part).ids;
+export const ids = part => worldOf(part).ids?.slice();
 
 function toggle(w, g, id, by) {
   const own = w.state[g.id] ?? [], on = id !== '' && !own.includes(id), next = !id ? [] : g.one ? [id] : on ? [...own, id] : own.filter(x => x !== id);
-  return change(w, { ...w.state, [g.id]: next }, { group: g.id, choice: id || null, on: on || !!g.one && id !== '', by });
+  return change(w, { ...written(w), [g.id]: next }, { group: g.id, choice: id || null, on: on || !!g.one && id !== '', by });
 }
 function typed(w, input, by) {
   clearTimeout(w.late);
   const id = input.closest('[data-group]').dataset.group;
-  change(w, { ...w.state, [id]: input.value }, { group: id, choice: null, on: !!input.value.trim(), by });
+  change(w, written(w), { group: id, choice: null, on: !!input.value.trim(), by }, true);
 }
 // ---- narrow: a sheet; wide: beside the list. The groups are the same elements in both ----
 function lay(part, wide) {
@@ -173,7 +192,7 @@ function lay(part, wide) {
   w.wide = wide;
   part.toggleAttribute('data-wide', wide);
   if (wide) { if (sheet.open) sheet.close(); side.append(box); } else sheet.insertBefore(box, named(sheet, 'foot'));
-  kept?.focus({ preventScroll: true });
+  if (kept) kept.focus({ preventScroll: true }); else if (wide && at && sheet.contains(at)) rest0(w)?.focus({ preventScroll: true });
 }
 const eyes = new ResizeObserver(all => { for (const { target, contentRect } of all) lay(target, contentRect.width >= (Number(target.dataset.wideFrom) || WIDE)); });
 const wired = new WeakSet();
@@ -182,7 +201,9 @@ function wire(part) {
   if (wired.has(part)) return;
   wired.add(part);
   eyes.observe(part);
-  part.addEventListener('click', e => { const w = worlds.get(part); if (w) w.hand = e.detail > 0; }, true);
+  let hand = false;
+  part.addEventListener('click', e => { hand = e.detail > 0; }, true);
+  part.addEventListener('keydown', () => { hand = false; }, true); // an arrow chooses with no click
   folds(part, 'details[data-group]', (el, on) => { el.open = on; });
   const sheet = named(part, 'sheet');
   // the choice inside asks first; the app hears only the event of the whole filter
@@ -191,16 +212,16 @@ function wire(part) {
     if (e.target === sheet) return e.stopPropagation();
     if (e.target === part || !box || e.target.dataset.part !== 'choice') return;
     e.stopPropagation(); e.preventDefault();
-    toggle(w, w.groups.find(g => g.id === box.dataset.group), e.detail.value, w.hand ? 'hand' : 'key');
+    toggle(w, w.groups.find(g => g.id === box.dataset.group), e.detail.value, hand ? 'hand' : 'key');
   }, true);
 }
 
 define(PART, {
   sync(part, root) {
     give(part, 'role', 'group');
-    const data = named(part, 'data'), opener = named(part, 'opener'), sheet = named(part, 'sheet');
+    const data = !worlds.has(part) && dataOf(part), opener = named(part, 'opener'), sheet = named(part, 'sheet');
     if (!named(part, 'groups')) return;
-    if (data && !worlds.has(part)) fill(part, JSON.parse(data.textContent));
+    if (data) fill(part, data);
     if (opener && sheet && !opener.dataset.opens) { opener.dataset.opens = idOf(sheet, root); sync(opener); }
   },
   on: {
@@ -209,13 +230,14 @@ define(PART, {
       if (!w || !button) return;
       const by = e.detail ? 'hand' : 'key';
       if (button.hasAttribute('data-off')) {
-        const li = button.parentElement, [group, id] = li.dataset.chip.split('\n'), g = w.groups.find(x => x.id === group), next = li.nextElementSibling?.dataset.chip ? li.nextElementSibling : li.previousElementSibling, had = part.getRootNode().activeElement === button;
-        if (g.search ? change(w, { ...w.state, [group]: '' }, { group, choice: null, on: false, by }) : toggle(w, g, id, by)) if (had) (next?.firstElementChild ?? rest0(w)).focus();
-      } else if (button.hasAttribute('data-clear') || button === named(part, 'clear')) { if (change(w, {}, { group: null, choice: null, on: false, by }) && !button.checkVisibility() || button.disabled) rest0(w).focus(); }
+        const li = button.parentElement, { chip: group, choice: id } = li.dataset, g = w.groups.find(x => x.id === group), next = 'chip' in (li.nextElementSibling?.dataset ?? {}) ? li.nextElementSibling : li.previousElementSibling, had = part.getRootNode().activeElement === button;
+        if (g.search ? change(w, { ...written(w), [group]: '' }, { group, choice: null, on: false, by }, true) : toggle(w, g, id, by)) if (had) (next?.firstElementChild ?? rest0(w)).focus();
+      } else if (button.hasAttribute('data-clear') || button === named(part, 'clear')) { if (change(w, {}, { group: null, choice: null, on: false, by }, true) && !button.checkVisibility() || button.disabled) rest0(w).focus(); }
     },
     input(e) {
       const part = e.target.closest?.(`[data-part="${PART}"]`), w = worlds.get(part);
-      if (!w || !e.target.hasAttribute('data-search') || e.isComposing) return;
+      if (!w || !e.target.hasAttribute('data-search')) return;
+      // a phone writes each word as one that is not finished: waiting for its end would be waiting for the next word
       clearTimeout(w.late);
       w.late = setTimeout(typed, TYPING, w, e.target, 'key');
     },
@@ -225,7 +247,7 @@ define(PART, {
       e.preventDefault();
       typed(w, e.target, 'key');
       const sheet = named(part, 'sheet');
-      if (sheet?.open && w.left) sheet.close();
+      if (sheet?.open && w.left !== 0) sheet.close();
     },
   },
 });

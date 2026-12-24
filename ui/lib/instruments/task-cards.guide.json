@@ -19,7 +19,7 @@
     { "name": "questions with one answer", "good": false, "markup": "task-cards.bad-questions.html", "why": "a question with one line of text has no length, no level and no steps: it is a disclosure with too much round it" }
   ],
   "access": ["a closed card is one line for a screen reader: its name, how long, its level in words, its tags", "a level and a role are heard as words: 2 of 3, medium", "a warning comes before the steps, and is a note of its own", "with less motion a card opens with no way down", "not tested: a person who uses it with a screen reader"],
-  "limits": ["3 to 300 tasks: with 300 and a filter, a tap shows the new list in a tenth of a second on a slow phone", "the browser finds a word only in a card that was open before: put the words in the search of the filter", "2 to 7 levels, 2 to 7 steps", "before the script runs there is no list"],
+  "limits": ["3 to 300 tasks: with 300 and a filter, a tap shows the new list in a tenth of a second on a slow phone", "the browser finds a word only in a card that was open before: put the words in the search of the filter", "2 to 7 levels, 2 to 7 steps", "before the script runs there is no list", "a second tap on the same address does nothing: the browser tells nobody"],
   "related": ["facets", "role-rows", "disclosure", "ladder"],
   "status": { "state": "trial", "since": "143d9bb", "reviewed": null }
 }

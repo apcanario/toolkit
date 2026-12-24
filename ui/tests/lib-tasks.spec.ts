@@ -164,3 +164,60 @@ test('role rows in a card: the key opens in the card, and the app of the cards h
   expect((await told(page)).map((t: any) => t.phase)).toEqual(['open']);
   expect(await opened(page)).toEqual(['soup']);
 });
+
+test('an address at the start, in the document: the head has the focus, under what the page keeps free at its top; in a box far down the page both scroll', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 640 });
+  const room = { before: '<div style="height:1500px"></div>', after: '<div style="height:900px"></div>', attrs: 'data-address="task"', hash: '#task-bread' };
+  await open(page, 'task-cards', { ...room, css: 'html { scroll-padding-top: 80px; }' });
+  await expect.poll(() => focused(page)).toMatch(/^Dark bread/);
+  await expect.poll(async () => Math.round(await top(page, 'bread'))).toBe(92);
+  await open(page, 'task-cards', { ...room, shadow: true, box: 'height: 300px' });
+  await expect.poll(() => focused(page)).toMatch(/^Dark bread/);
+  const at = await top(page, 'bread');
+  expect(at).toBeGreaterThanOrEqual(0); expect(at).toBeLessThan(560);
+});
+test('a card that comes with later data is opened by the address that waits for it, one time', async ({ page }) => {
+  await open(page, 'task-cards', { attrs: 'data-address="task"', hash: '#task-late' });
+  await run(page, "lib.fill(part, { ...DATA, tasks: [...DATA.tasks, { id: 'late', name: 'Late', steps: ['a'] }] })");
+  expect(await opened(page)).toEqual(['late']);
+  await run(page, "lib.close(part, 'late')"); await run(page, 'lib.fill(part, { ...DATA, tasks: [...DATA.tasks, { id: "late", name: "Late" }] })');
+  expect(await opened(page)).toEqual([]);
+});
+test('with data-controlled print and an address work too', async ({ page }) => {
+  await open(page, 'task-cards', { attrs: 'data-controlled data-address="task"', hash: '#task-oil' });
+  expect(await opened(page)).toEqual(['oil']);
+  await page.evaluate(() => dispatchEvent(new Event('beforeprint')));
+  expect((await opened(page)).length).toBe(4);
+  await page.evaluate(() => dispatchEvent(new Event('afterprint')));
+  expect(await opened(page)).toEqual(['oil']);
+});
+test('data with a fault leaves all as it was; an address that runs a script is no link; a listener that brings the data again does not lose the tap; the focus stays on its card', async ({ page }) => {
+  await open(page, 'task-cards');
+  expect(await run(page, `(() => { try { lib.fill(part, { ...DATA, tasks: [{ id: 'x', name: 'X', roles: [{ name: 'a', at: 9 }] }] }); } catch (e) { return e.message; } })()`)).toContain('9 is no step');
+  await run(page, "part.addEventListener('partchange', () => lib.fill(part, { ...DATA, tasks: DATA.tasks.map(t => ({ ...t, links: [{ name: 'Bad', href: 'javascript:window.bad = 1' }, { name: 'Good', href: '/a' }] })) }), { once: true })");
+  await head(page, 'soup').click();
+  expect(await opened(page)).toEqual(['soup']);
+  expect(await focused(page)).toMatch(/^Tomato soup/);
+  expect(await fold(page, 'soup').locator('[data-links] a').evaluateAll(all => all.map(a => a.getAttribute('href')))).toEqual([null, '/a']);
+});
+test('two changes in one moment leave nothing behind on the page; a page whose body scrolls keeps the place too', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 500 });
+  await open(page, 'task-cards', { css: 'html { height: 100%; overflow: hidden; } body { height: 100%; overflow: auto; }' });
+  await run(page, "lib.open(part, 'soup'); lib.open(part, 'bread')");
+  await page.waitForTimeout(100);
+  expect(await page.evaluate(() => [document.documentElement.style.overflowAnchor, document.body.style.overflowAnchor])).toEqual(['', '']);
+  await head(page, 'bread').evaluate(s => { document.body.scrollTop += s.getBoundingClientRect().top - 40; });
+  await head(page, 'bread').click();
+  await page.waitForTimeout(100);
+  expect(await top(page, 'bread')).toBeCloseTo(40, 0);
+});
+test('role rows with no roles, in markup that comes later, do not stop the page', async ({ page }) => {
+  await open(page, 'role-rows');
+  await page.evaluate(() => { const late = document.createElement('div'); late.innerHTML = '<div data-part="role-rows" id="late"><ul data-el="rows"></ul><div data-el="key"></div><script type="application/json" data-el="data">{ "roles": [], "scale": ["a", "b"] }</' + 'script></div>'; document.body.append(late); });
+  await expect(page.locator('#late [data-key]')).toHaveCount(1);
+});
+test('from right to left: the text begins at the right', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 640 });
+  await open(page, 'task-cards', { css: 'html { direction: rtl; }' });
+  expect(await head(page, 'belt').evaluate(s => { const n = s.querySelector('[data-name]')!, r = document.createRange(); r.selectNodeContents(n); return n.getBoundingClientRect().right - r.getBoundingClientRect().right; })).toBeLessThan(1);
+});

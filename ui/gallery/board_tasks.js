@@ -3,7 +3,7 @@ import * as cards from './instruments/task-cards.js';
 
 export const SCALE = [{ name: 'Light', about: 'You can talk and sing.' }, { name: 'Easy', about: 'You can talk.' }, { name: 'Steady', about: 'You talk in short sentences.' }, { name: 'Hard', about: 'One word at a time.' }, { name: 'All out', about: 'No word, and only for some seconds.' }];
 const GROUPS = [{ id: 'cook', name: 'Recipe', role: 1 }, { id: 'mend', name: 'Machine', role: 2 }, { id: 'grow', name: 'Garden', role: 3 }, { id: 'learn', name: 'Lesson', role: 4 }, { id: 'move', name: 'Training', role: 5 }];
-const LEVELS = ['Easy', 'Medium', 'Demanding'];
+const LEVELS = ['Beginner', 'Practised', 'Expert'];
 // id, name, group, level, minutes, people, place, tags, what it is for, warnings, steps (text | who | minutes), roles (name, step, what), a link
 const LIST = [
   ['soup', 'Tomato soup for four', 'cook', 1, 35, 2, 'in', ['Pot'], 'Red, thick and ready before the bread is out.', [], ['Cut the onion and the garlic', 'Cook them slowly in oil|Cook|10', 'Add the tomatoes and wait|Cook|20', 'Blend, salt, serve'], [['Cook', 2, 'Stirs, tastes, decides.'], ['Helper', 1, 'Cuts, and lays the table.']], 'The bread for it'],
@@ -24,7 +24,7 @@ const LIST = [
   ['pickle', 'Pickled beans', 'cook', 2, 50, 2, 'in', ['Jars'], 'Twelve jars for the winter.', ['A jar that hisses when it is opened goes in the bin.'], ['Boil the jars|Helper|10', 'Cook the beans for four minutes|Cook|4', 'Fill, close, turn over|Both'], [['Cook', 3, 'Has the hot pot.'], ['Helper', 2, 'Has the jars and the lids.']], ''],
 ];
 const tasks = LIST.map(([id, name, group, level, minutes, , , tags, text, warnings, steps, roles, link]) => ({
-  id, name, group, level, tags, text, warnings, length: minutes < 120 ? `${minutes} min` : `${minutes / 60} h`, steps: steps.map(s => { const [t, who, m] = s.split('|'); return { text: t, who, length: m && `${m} min` }; }), roles: roles.map(([role, at, does]) => ({ name: role, at, does })), links: link ? [{ name: link, href: '#' }] : [],
+  id, name, group, level, tags, text, warnings, length: minutes < 120 ? `${minutes} min` : `${minutes / 60} hours`, steps: steps.map(s => { const [t, who, m] = s.split('|'); return { text: t, who, length: m && `${m} min` }; }), roles: roles.map(([role, at, does]) => ({ name: role, at, does })), links: link ? [{ name: link, href: '#' }] : [],
 }));
 /** Five cards of five kinds; the second one is open. */
 export const week = () => ({ tasks: tasks.slice(0, 5), groups: GROUPS, levels: LEVELS, scale: SCALE, open: ['belt'] });

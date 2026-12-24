@@ -21,7 +21,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     expect([await counts(page, 'level'), await counts(page, 'place'), await counts(page, 'needs')]).toEqual(['Easy2 Medium2 Hard1', 'Any6 Kitchen4 Workshop2 Garden0', 'Water3 Fire2']);
     await item(page, 'level', 'easy').click(); await item(page, 'level', 'hard').click();
     expect(await ids(page)).toBe('1,5,6');
-    expect([await counts(page, 'level'), await counts(page, 'needs')]).toEqual(['Easy2 Medium2 Hard1', 'Water2 Fire2']);
+    expect([await counts(page, 'level'), await counts(page, 'needs'), await counts(page, 'place')], 'a thing that two groups send away is in no count').toEqual(['Easy2 Medium2 Hard1', 'Water2 Fire2', 'Any4 Kitchen3 Workshop1 Garden0']);
     await item(page, 'needs', 'water').click(); await item(page, 'needs', 'fire').click();
     expect(await ids(page)).toBe('1');
     await expect(line(page)).toHaveText('1 of 6');
@@ -96,13 +96,13 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await page.setViewportSize(PHONE);
     await open(page, 'facets', { shadow });
     await page.locator('[data-el="opener"]').click();
-    await page.locator('input').pressSequentially('BEANS pur', { delay: 10 });
+    await page.locator('input').pressSequentially('BEANS puree', { delay: 10 });
     await expect(page.locator('[data-el="close"]')).toHaveText('Show 1');
     expect((await told(page)).length, 'one event for the word, not one for each letter').toBeLessThanOrEqual(2);
     expect(await ids(page)).toBe('1');
     await page.keyboard.press('Enter');
     await expect(page.locator('dialog')).toBeHidden();
-    expect(await chips(page)).toEqual(['Take away Search: “BEANS pur”']);
+    expect(await chips(page)).toEqual(['Take away Search: “BEANS puree”']);
     await page.locator('[data-off]').click();
     await expect(page.locator('input')).toHaveValue('');
     await expect(line(page)).toHaveText('6 of 6');
@@ -163,7 +163,7 @@ test('at 320 px and with long words nothing is wider than the sheet, and each ta
   await open(page, 'facets', { data: { groups: GROUPS.map(g => ({ ...g, name: `${g.name} ${long}`, choices: g.choices?.map(c => ({ ...c, name: c.name + long })) })), items: ITEMS, state: { level: ['easy'] } } });
   await page.locator('[data-el="opener"]').click();
   for (let round = 0; round < 2; round++) {
-    expect(await page.locator('[data-part="facets"] :is(span, p, b, button, label)').evaluateAll(all => all.filter(e => e.checkVisibility() && !e.matches('[data-picked]') && (e.getBoundingClientRect().right > 320.5 || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline')).map(e => e.outerHTML.slice(0, 90)))).toEqual([]);
+    expect(await page.locator('[data-part="facets"] :is(span, p, b, button, label)').evaluateAll(all => all.filter(e => e.checkVisibility() && !e.matches('[data-picked], [data-el="told"]') && (e.getBoundingClientRect().right > 320.5 || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline')).map(e => e.outerHTML.slice(0, 90)))).toEqual([]);
     expect(await page.locator('summary, input, button').evaluateAll(all => all.filter(e => e.checkVisibility()).map(e => e.getBoundingClientRect()).filter(r => r.height < 44 || r.width < 44).length)).toBe(0);
     if (!round) await page.locator('[data-el="close"]').click();
   }
@@ -190,4 +190,84 @@ test(`300 cards and 8 groups on a phone, CPU 6x: from a tap to the new list unde
   expect(await page.locator('[data-card]:not([hidden])').count()).toBe(300);
   expect(sorted[4]).toBeLessThan(LIMIT);
   expect(sorted[8]).toBeLessThan(2 * LIMIT);
+});
+
+test('what a person writes is never lost: a tap right after a word takes the word with it in one event, and a late count of the app writes nothing in the field', async ({ page }) => {
+  await page.setViewportSize(WIDE);
+  await open(page, 'facets');
+  await page.locator('input').pressSequentially('beans', { delay: 5 });
+  await item(page, 'level', 'easy').click();
+  expect(await told(page)).toEqual([expect.objectContaining({ state: { level: ['easy'], q: 'beans' }, left: 1, group: 'level' })]);
+  await expect(page.locator('input')).toHaveValue('beans');
+  await page.waitForTimeout(200);
+  expect(await told(page), 'the word is not told a second time').toHaveLength(1);
+  await open(page, 'facets', { data: { groups: GROUPS, left: 9, all: 9 }, script: "part.addEventListener('partchange', e => setTimeout(() => lib.count(part, { left: 5, all: 9, state: e.detail.state }), 150));" });
+  await page.locator('input').pressSequentially('soup', { delay: 5 }); await page.waitForTimeout(160);
+  await page.locator('input').pressSequentially(' with bread', { delay: 25 });
+  await expect(page.locator('input')).toHaveValue('soup with bread');
+  await expect.poll(async () => (await told(page)).at(-1).state).toEqual({ q: 'soup with bread' });
+  await expect(line(page)).toHaveText('5 of 9');
+  await expect(page.locator('input')).toHaveValue('soup with bread');
+});
+test('a word that a phone writes as not finished yet is searched too', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'only Chromium lets a test write as such a keyboard does');
+  await page.setViewportSize(WIDE);
+  await open(page, 'facets');
+  await page.locator('input').focus();
+  const keys = await page.context().newCDPSession(page);
+  await keys.send('Input.imeSetComposition', { text: 'bean', selectionStart: 4, selectionEnd: 4 });
+  await expect(line(page)).toHaveText('2 of 6');
+  await keys.send('Input.insertText', { text: 'beans' });
+  await expect(page.locator('input')).toHaveValue('beans');
+  await item(page, 'level', 'easy').click();
+  await expect(page.locator('input')).toHaveValue('beans');
+  await expect(line(page)).toHaveText('1 of 6');
+});
+test('an app that counts itself: the old counts are not used for the new state, and an answer that comes too late is left away', async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await open(page, 'facets', { data: { groups: GROUPS, left: 10, all: 10, counts: { level: { easy: 5, medium: 5, hard: 0 } } } });
+  await page.locator('[data-el="opener"]').click();
+  await item(page, 'level', 'easy').click();
+  expect(await item(page, 'level', 'hard').getAttribute('aria-disabled'), 'nobody knows yet').toBeNull();
+  await item(page, 'level', 'medium').click();
+  await run(page, "lib.count(part, { left: 3, all: 10, state: { level: ['easy', 'medium'] } })");
+  await run(page, "lib.count(part, { left: 8, all: 10, state: { level: ['easy'] } })");
+  await expect(line(page)).toHaveText('3 of 10');
+  await expect(page.locator('dialog [role="status"]'), 'the sheet hides the line from a screen reader').toHaveText('3 of 10');
+  await run(page, "lib.choose(part, { level: ['hard'] })");
+  await expect(line(page)).toHaveText('Counting');
+  await page.locator('input').focus(); await page.keyboard.press('Enter');
+  await expect(page.locator('dialog'), 'Enter shows the list, also while the app counts').toBeHidden();
+});
+test('a listener that brings other data or another state: that one wins, the tap is not lost, and the focus stays', async ({ page }) => {
+  await page.setViewportSize(WIDE);
+  await open(page, 'facets');
+  await run(page, "part.addEventListener('partchange', () => lib.fill(part, { ...DATA, words: { clear: 'Away' } }), { once: true })");
+  await item(page, 'level', 'easy').click();
+  await expect(line(page)).toHaveText('3 of 6'); await expect(item(page, 'level', 'easy')).toBeFocused();
+  await run(page, "part.addEventListener('partchange', () => lib.choose(part, { place: 'garden' }), { once: true })");
+  await item(page, 'level', 'medium').click();
+  expect(await run(page, 'lib.state(part)')).toEqual({ place: ['garden'] });
+});
+test('task cards with their own data stand in the results, and ids are numbers, or have a line in them', async ({ page }) => {
+  await page.setViewportSize(WIDE);
+  const odd = [{ id: 7, name: 'A', choices: [{ id: 1, name: 'one' }, { id: 'a\nb', name: 'two' }] }];
+  await open(page, 'facets', { data: { groups: odd, items: [{ id: 'x', in: { 7: [1, 1] } }, { id: 'y', in: { 7: 'a\nb' } }] }, script: `const list = document.createElement('div'); list.dataset.part = 'task-cards'; list.innerHTML = '<ul data-el="cards"></ul><script type="application/json" data-el="data">{ "tasks": [{ "id": 1, "name": "Soup" }] }<\\/script>'; part.querySelector('[data-el="results"]').append(list);` });
+  await expect(page.locator('[data-card]')).toHaveCount(1);
+  expect(await counts(page, '7'), 'a value two times counts one time').toBe('one1 two1');
+  await page.locator('[data-el="item"]').nth(1).click();
+  await page.locator('[data-off]').click();
+  expect((await told(page)).map((t: any) => t.state)).toEqual([{ 7: ['a\nb'] }, {}]);
+  await run(page, 'lib.fill(part, { groups: DATA.groups, items: [], state: {} })');
+  await expect(line(page)).toHaveText('There is nothing here');
+});
+test('an arrow after a tap is told as a key; a sheet that goes because the place gets wide leaves the focus in the groups', async ({ page }) => {
+  await page.setViewportSize(WIDE);
+  await open(page, 'facets');
+  await item(page, 'place', 'kitchen').click(); await page.keyboard.press('ArrowRight');
+  expect((await told(page)).map((t: any) => t.by)).toEqual(['hand', 'key']);
+  await page.setViewportSize(PHONE);
+  await page.locator('[data-el="opener"]').click(); await page.locator('[data-el="close"]').focus();
+  await page.setViewportSize(WIDE);
+  await expect.poll(() => focused(page)).toContain('Level');
 });
