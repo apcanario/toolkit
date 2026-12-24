@@ -34,7 +34,7 @@ Follow `system/pipeline/router.md` in `apcanario/personal-assistant-vault` when 
 
 ## Checks and CI
 
-CI (`.github/workflows/ci.yml`) runs on every push and pull request:
+CI (`.github/workflows/ci.yml`) runs on every pull request and on `main`:
 1. Packaging checks: `npm pack --dry-run` and `pip install --no-deps .`.
 2. Per-folder unit tests across all folders with Python or Node tests (passes when a folder has no tests yet).
 

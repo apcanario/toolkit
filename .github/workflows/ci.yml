@@ -2,7 +2,13 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
+
+# A new version of a pull request stops the test of the old one. On main each version is tested to the end.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # The jobs run at the same time, each about 5 minutes or less. `check` is the one name to ask for: it is green when all of them are.
 jobs:

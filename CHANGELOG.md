@@ -8,6 +8,9 @@
 - **The offline shell of a page and of an app is new** (`tools/sw.js`, and one line of `tools/build.mjs`). All apps of one GitHub Pages account share one place for stores, and an app deleted the store of the next one. Now the folder of the app is in the name, and it deletes only its own. With no network a folder without its slash opens, and an address that is not there gives the first page. The install takes fresh files. A choice: `"shell": "cache"` in `package.json` starts with no wait for the network. `template/shell.test.mjs` has two apps on one address.
 - All other files of a page and an app are the same, byte for byte (`docs/plans/tpl-2/same.sh`). A repo that has the template: `copier update` changes only `.copier-answers.yml`.
 
+## 2026-12-24 — Each version is tested one time (no version)
+- `ci.yml`: a push starts the tests on `main` only, a pull request starts its own; before, each commit of a pull request ran two times. A newer commit stops the run of the older one. No test is out. A branch with no pull request has no run: open one, or run the tests on your machine.
+
 ## 2026-12-24 — Step DS-1: the guide of a part, its check, and the first two (no version)
 - `<part>.guide.json` beside the contract says when to take a part, when to take another one, and what the app must bring. The form: `ui/guide.schema.json`. How to write one: `ui/guide.md`.
 - `ui/guide-check.mjs`: seven rules, each with a planted fault; a message names the file, the key and the repair. `ui/guide-known.json` holds the 16 parts with no guide yet, and can only get shorter. Rule 5, each example mounts, is `ui/tests/lib-guides.spec.ts`.
