@@ -162,5 +162,5 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Changed:** `engines/storage/`: one database in IndexedDB, with its versions and whole transactions. No change in `ui/`.
 - **Decision:** the module comes as ram wrote it. Lost: a change of it for the toolkit, which was not necessary.
 - **Numbers:** module sha256 `9dd87032…`, equal in the source and the copy of ram (commit `95a79eb`). Two cases added to the test; four planted faults, each found.
-- **Went wrong:** the interface file named an app with no public code. The template does not offer the engine yet, and its test is red for that.
+- **Went wrong:** the interface file named an app with no public code. The first run of the CI was red: the template did not name the engine. The first form of its line was wrong for an app with `storage` alone, and the type test of the template found it.
 - **Picture:** none: an engine has no look.
