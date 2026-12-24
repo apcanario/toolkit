@@ -1,6 +1,7 @@
 # Next
 
 **Data sphere and timeline thread (2026-12-24, step I7):** `ui/lib/instruments/sphere.js`, `thread.js`, page `docs/plans/i7/world.html`.
+- **Open from I7, the ball in WebKit with less motion:** on the runner it stayed empty on the switchboard, dressed and filled, with a canvas that never got a size. Two repairs did not help (a size of 0 asked again; an answer of the observer that comes late). The third draws the still picture without the observer (`checkVisibility` in `sphere.js`). If `ui/tests/board-instruments.spec.ts`, "the ball and the thread have the garden", is red again, it prints where the tile stands and what an observer says of it. WebKitGTK never showed the fault after the first repair.
 - Pedro plays the page on a phone: does the ball feel like the one of rcl, is each ball a thing, and which look is the weakest.
 - rcl can take both with `ui/take.py sphere thread`. Its own code has no list for keys and a screen reader; these have one.
 - The portfolio takes the board again: all files of the board together, `board_data.js` is new.

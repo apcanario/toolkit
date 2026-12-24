@@ -9342,16 +9342,17 @@ const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   const w = worlds.get(part), stage = named(part, 'stage'), canvas = named(part, 'ball');
   if (!w || !stage || !canvas) return false;
   // out of view it is not even asked for its size: a page that leaves such a tile out would keep half of the old styles in it
-  const W = w.inView && stage.clientWidth, H = W && stage.clientHeight;
-  // Safari says 0 for a moment when a tile that was left out comes into view: asked again, for a second
-  if (!W || !H) { w.last = 0; return w.inView && ++w.asked < 60; }
+  // With less motion the ball is one still picture. It does not wait for the observer: it is drawn when it has its data, its look and its size, in view or not, but not in a tile that the page leaves out
+  const calm = still(part), W = (w.inView || (calm && part.checkVisibility?.({ contentVisibilityAuto: true }))) && stage.clientWidth, H = W && stage.clientHeight;
+  // Safari can say late that a tile came into view: when nothing moves on the page it makes no frame, and the answer waits for one. So it is asked again, for a second
+  if (!W || !H) { w.last = 0; if (++w.asked < 60) return true; w.asked = 0; return false; }
   w.asked = 0;
   const { spot } = w;
   // a small ball in a corner goes a hair in each frame: a few pictures in a second are enough
   if (spot?.q === 1 && !spot.moving && !w.fresh && w.last && now - w.last < SLOWLY) return true;
   // two balls on their way are drawn in each frame, and nobody reads a hair of them then
   const slow = spot?.moving ? Math.max(w.slow, 2) : w.slow;
-  const begun = performance.now(), calm = still(part), gap = w.last ? now - w.last : 0, b = w.ball;
+  const begun = performance.now(), gap = w.last ? now - w.last : 0, b = w.ball;
   w.opened ??= calm ? now - SHOW : now;
   const { moves, held } = step(w, now, Math.min(gap, 50) / 1000, calm);
   w.last = now; w.W = W; w.H = H;
@@ -9488,8 +9489,6 @@ define(PART, {
     pointermove(e) {
       const h = hands.get(e.pointerId);
       if (!h) { const part = e.pointerType === 'mouse' && !e.buttons && partOf(e, PART); if (part && worlds.get(part)?.arched) hover(part, !offPart(part) && named(part, 'stage')?.contains(e.target) ? under(worlds.get(part), e) : -1); return; }
-      // Safari sends a move of its own when the page has changed under a pointer that rests: no buttons, the same place
-      if (!e.buttons && e.clientX === h.x && e.clientY === h.y) return;
       if (!e.buttons || !h.part.isConnected || offPart(h.part)) return lift(e, false);
       const w = worlds.get(h.part), dx = e.clientX - h.x, dy = e.clientY - h.y, two = others(h);
       if (!h.moved && Math.hypot(e.clientX - h.fromX, e.clientY - h.fromY) < SLOP) return;
@@ -9504,8 +9503,7 @@ define(PART, {
     pointerout(e) { const part = partOf(e, PART); if (part && worlds.get(part)?.over >= 0 && !named(part, 'stage')?.contains(e.relatedTarget)) hover(part, -1); },
     pointerup: e => lift(e),
     pointercancel: e => lift(e, false),
-    // one that comes late belongs to the tap before
-    lostpointercapture: e => { if (!e.target.hasPointerCapture?.(e.pointerId)) lift(e, false); },
+    lostpointercapture: e => lift(e, false),
     // a tap gives the ball the keys, and no mark of the focus
     mousedown(e) {
       const part = partOf(e, PART);

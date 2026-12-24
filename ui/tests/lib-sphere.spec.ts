@@ -190,7 +190,8 @@ test('a point is hit within 22 px on each side, also a very small one, and only 
   // one point alone, so that no other is nearer
   await open(page, { still: true, data: "const DATA = { points: [{ id: 'a', name: 'Ash', group: 'one' }], links: [], groups: [] };" });
   await front(page, 'a');
-  const p = await at(page, 'a'), hit = async (dx: number, dy: number) => { await w(page, 'sphere.select(part, null)'); await page.mouse.click(p.x + dx, p.y + dy); return (await words(page))[2]; };
+  // whole pixels: WebKit cuts what is after the point, and 21 px to the left would be 22
+  const p = await at(page, 'a'), hit = async (dx: number, dy: number) => { await w(page, 'sphere.select(part, null)'); await page.mouse.click(Math.round(p.x) + dx, Math.round(p.y) + dy); return (await words(page))[2]; };
   expect(p.r).toBeLessThan(1.5);
   for (const [dx, dy] of [[21, 0], [-21, 0], [0, 21], [0, -21]]) expect(await hit(dx, dy), `${dx} ${dy}`).toBe('a');
   expect(await hit(30, 0)).toBe(null);
@@ -201,16 +202,6 @@ test('a point is hit within 22 px on each side, also a very small one, and only 
   await expect.poll(async () => (await at(page, 'a')).z).toBeLessThan(-0.5);
   const q = await at(page, 'a'); await page.mouse.click(q.x, q.y);
   expect((await words(page))[2]).toBe(null);
-});
-test('a late end of the tap before, and a move that the browser sends of its own, do not take the tap', async ({ page }) => {
-  await open(page, { still: true, data: "const DATA = { points: [{ id: 'a', name: 'Ash', group: 'one' }], links: [], groups: [] };" });
-  await front(page, 'a');
-  const p = await at(page, 'a');
-  await w(page, 'sphere.select(part, null)');
-  await page.mouse.move(p.x, p.y);
-  await page.evaluate(() => { const grip = (window as any).part.querySelector('[data-el="grip"]'); grip.addEventListener('pointerdown', (e: PointerEvent) => setTimeout(() => { for (const type of ['lostpointercapture', 'pointermove']) grip.dispatchEvent(new PointerEvent(type, { bubbles: true, composed: true, pointerId: e.pointerId, pointerType: 'mouse', buttons: 0, clientX: e.clientX, clientY: e.clientY })); (window as any).late = true; })); });
-  await page.mouse.down(); await page.waitForFunction(() => (window as any).late); await page.mouse.up();
-  expect((await words(page))[2]).toBe('a');
 });
 test('the same data gives the same ball each time, and one point more moves no other', async ({ page }) => {
   await open(page, { still: true });
@@ -314,6 +305,18 @@ test('out of view it sleeps, and it goes on when it comes back', async ({ page }
   expect(await w(page, 'frames')).toBe(frames);
   await w(page, 'scrollTo(0, 0)');
   await expect.poll(() => w(page, 'frames')).toBeGreaterThan(frames + 3);
+});
+test('with less motion the still picture is drawn out of view too, and then no frame more: nobody scrolls to an empty ball', async ({ page }) => {
+  await open(page, { still: true });
+  await w(page, 'scrollTo(0, 1500)'); await pause(page, 1500);
+  const frames = await w(page, 'frames');
+  await w(page, "sphere.select(part, 'a')");
+  await expect.poll(() => w(page, 'ball.chosen')).toBe(await w(page, "DATA.points.findIndex(p => p.id === 'a')"));
+  await pause(page, 300);
+  const drawn = await w(page, 'frames');
+  expect(drawn).toBeGreaterThan(frames);
+  await pause(page, 400);
+  expect(await w(page, 'frames')).toBe(drawn);
 });
 test('the first show: the points come out of the middle, each at its moment, in 3.4 s', async ({ page }) => {
   await open(page);

@@ -22,7 +22,7 @@ export const FAULTS = [
   { name: 'the wheel takes the page', file: S, from: "if (!w || isOff(part) || !(e.ctrlKey || part.getRootNode().activeElement === named(part, 'list'))) return;", to: 'if (!w || isOff(part)) return;' },
   { name: 'less motion still flies', file: S, from: 'const t = calm ? 1 : ', to: 'const t = ' },
   { name: 'less motion still turns by itself', file: S, from: 'w.turns = !calm && ', to: 'w.turns = ' },
-  { name: 'it runs out of view', file: S, from: 'const W = w.inView && stage.clientWidth', to: 'const W = stage.clientWidth' },
+  { name: 'it runs out of view', file: S, from: 'W = (w.inView || (calm && part.checkVisibility?.({ contentVisibilityAuto: true }))) && stage.clientWidth', to: 'W = stage.clientWidth' },
   { name: 'a choice before the first frame flies to nowhere', file: S, from: '  matrix(w); // a choice can come before the first frame\n', to: '' },
   { name: 'the links are not in the list', file: S, from: '[w.chosen, ...w.tied.map(t => t.to)]', to: '[w.chosen]' },
   { name: 'Escape does nothing', file: S, from: "e.key === 'Escape' && w.chosen >= 0", to: "e.key === 'Escapes'" },
@@ -42,8 +42,7 @@ export const FAULTS = [
   { name: 'the app cannot refuse', file: T, from: "if (send(part, { phase: 'open', year, on, by })) unfold(w, year, on); return; }", to: "send(part, { phase: 'open', year, on, by }); unfold(w, year, on); return; }" },
   { name: 'the days come all at once', file: TC, from: 'calc(var(--i) * 28ms)', to: '0ms' },
   { name: 'less motion still unfolds and goes round', file: T, from: "part.toggleAttribute('data-calm', still(part));", to: '' },
-  { name: 'the late end of a tap takes the next one', file: S, from: 'if (!e.target.hasPointerCapture?.(e.pointerId)) lift(e, false);', to: 'lift(e, false);' },
-  { name: 'a move that the browser sends of its own takes the tap', file: S, from: 'if (!e.buttons && e.clientX === h.x && e.clientY === h.y) return;', to: '' },
+  { name: 'with less motion the ball waits until it is in view', file: S, from: 'W = (w.inView || (calm && part.checkVisibility?.({ contentVisibilityAuto: true }))) && stage.clientWidth', to: 'W = w.inView && stage.clientWidth' },
 ];
 
 const run = n => new Promise(done => {
