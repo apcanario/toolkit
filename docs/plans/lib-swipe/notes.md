@@ -22,6 +22,8 @@
 | Names, 1800 pictures, four looks at 390 px | `names.mjs` | marks under a name in a picture: 5.4 to 8 before, 0 now; 8 names in both |
 | Names in all looks, light and dark | `lib-sphere.spec.ts`, "in each look at 390 px" | green |
 
+A change of look at CPU 6x with the sphere, the thread and the radar in view, in turn with the fourth train at 8eddeac on one machine: this branch 3 of 3 green, two times; the train 1 and 2 of 3, the others "runner too slow to judge". The swap of the 12 parts is red on this machine (4 second looks, the most is 3); the CI decides.
+
 ## Not verified
 - A real phone, Safari on a phone, a screen reader. Safari sends a click for a place that is no button only under conditions; `cursor: pointer` is there for that.
 - **The WebKit of Playwright has not run**: this machine does not have it. The new tests take the taps there and skip the strokes, for it has no door for them. Read `board (webkit)` first.
