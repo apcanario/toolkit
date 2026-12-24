@@ -2,6 +2,7 @@
   "part": "pager",
   "elements": {"pager": "any element; it is the part, named by aria-label. data-at, and data-count when there is a last place", "step": "a button with data-step=\"-1\" or \"1\", named by its words or aria-label", "output": "optional: the place in words"},
   "states": {"rest": "", "hover": "step:hover", "focus": "step:focus-visible", "pressed": "step:active", "at an end": "step[aria-disabled=\"true\"]"},
+  "order": {"step": "left to right: back is left of next, on one line"},
   "events": {"partchange": "{at}, before the change. preventDefault() leaves the state to the app"},
   "keys": {"Enter, Space": "a step (native)"},
   "sets": ["role group", "data-at", "aria-disabled on a step", "the text of the output, only when the part has data-text=\"{at} of {count}\""],

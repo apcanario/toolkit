@@ -13,7 +13,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { INSTRUMENTS, instrument, readInstruments } from './front-check-instruments.mjs';
 import { WORDS, report } from './front-check-report.mjs';
-import { at, change, changed, crossed, decode, edge, light, mark, turned } from './front-check-pixels.mjs';
+import { at, change, changed, crossed, decode, drawnAt, edge, light, mark, share, turned } from './front-check-pixels.mjs';
 import { AT, DRAWN, FOCUS_AREA, ROUND, SCREEN, SHAPE, WRITES, grow, inClip, lineOf, noComments, noWords, outside, places, read, said, snapper, weak, whole } from './front-check-shared.mjs';
 
 const run = promisify(execFile), UI = dirname(fileURLToPath(import.meta.url)), LIB = join(UI, 'lib');
@@ -25,10 +25,17 @@ const SEED = { now: '0C4F-2A19' };
 const CUT = 8;           // pixels of a focus frame in the letters of a word: less is the round of an edge
 const MOVED = 1;         // px that a press may move another target: the half pixel of a layout
 const ICON_AREA = 20, MARK_AREA = 24, SLIDER_AREA = 60;
+const PICTURE = 52;      // px: what is larger is no mark, it is a picture
+const LINE = 8;          // px: what is lower is a line
+const SAYS = .03;        // of the pixels of a picture that a value or a state must change, or it says nothing
+const TOLD = 400;        // or so many pixels, 20 by 20: a figure on a large picture
+const PICTURES = 3;      // the pictures of a look that may say nothing
+const OWN = ['switch', 'tab', 'summary']; // controls that a look draws the state of: a sky with a boat is a switch
 const TINT = .6;        // when more than this part of all parts is that of one other look, it is a tint of it
 const ALIKE = .8;       // plan, part 1: two looks that share more than this part of the styles of a part are one look
 // the tiles of the board (ui/gallery/frame.css): [screen, width, height of the tile]
 const TILES = [[320, 288, 184], [360, 158, 184], [390, 173, 184], [1000, 174, 222], [1920, 595, 221]];
+const TALL = [[1000, 174, 452], [1920, 283, 454]]; // the sheet, over two rows
 const TILE_HIGH = 200;  // the first row of the board, on a phone
 // the group "Form" of the board, tiles over the whole width of a phone, each with its own height (frame.css). PLAIN: the parts of a form, each with its contract. FORM: the fields and buttons of the library in the states
 // that an app has them in; such a tile is no part and has no contract, and its bare markup is in ui/gallery/board_form.html.
@@ -58,6 +65,10 @@ const HANDLED = {
   table: 'rest hover focus pressed|sorted up|sorted down|focus of the box',
   'text-field': 'rest hover focus empty disabled|not valid|read only', 'typed-fields': 'rest hover focus', 'fixed-fields': 'rest focus', 'form-buttons': 'rest hover focus pressed disabled busy',
 };
+/** The first words of each line of `order` in a contract: how the check reads it. */
+const WAYS = ['left to right', 'as one reads', 'low at the left'];
+const contractOf = (part, lib = LIB) => JSON.parse(readFileSync(join(lib, placeOf(part), `${partOf(part)}.json`), 'utf8'));
+const orderOf = part => part in FORM ? {} : contractOf(part).order ?? {};
 const bareOf = part => part in FORM ? readFileSync(join(UI, 'gallery/board_form.html'), 'utf8').split(`<template data-tile="${part}">`)[1].split('</template>')[0] : readFileSync(join(LIB, placeOf(part), `${part}.html`), 'utf8');
 const statesOf = part => (HANDLED[part] ?? '').split('|').flatMap((s, i) => i ? [s] : s.split(' '));
 
@@ -68,6 +79,13 @@ export function contract(lib = LIB) {
     const own = JSON.parse(readFileSync(join(lib, placeOf(part), `${partOf(part)}.json`), 'utf8')), states = Object.keys(own.states);
     if ((own.group === 'form') !== (part in PLAIN)) faults.push({ look: 'lib', part, rule: 'contract', reason: 'a part of a form has "group": "form" in its contract, and the height of its tile in PLAIN of front-check.mjs: one of the two is missing' });
     for (const s of states) if (!statesOf(part).includes(s)) faults.push({ look: 'lib', part, state: s, rule: 'contract', reason: 'front-check.mjs does not know this state: add it to HANDLED and to TAKES in front-check-page.js' });
+  }
+  for (const part of parts) {
+    const { elements, order = {} } = contractOf(part, lib);
+    for (const [names, words] of Object.entries(order)) {
+      if (!WAYS.some(w => words.startsWith(w))) faults.push({ look: 'lib', part, rule: 'contract', reason: `the order of ${names} begins with none of these: ${WAYS.join(', ')}` });
+      for (const name of names.split(', ')) if (!elements[name]) faults.push({ look: 'lib', part, rule: 'contract', reason: `order names ${name}, which is no element of the part` });
+    }
   }
   const css = noComments(readFileSync(join(lib, 'lib.css'), 'utf8')), found = [...css.matchAll(/([\w-]+)\s*:\s*[^;{}]+;/g)].map(m => m[1]);
   for (const name of found) if (!['display', 'overflow', 'font-size'].includes(name)) faults.push({ look: 'lib', rule: 'library style', reason: `lib.css sets ${name}: the library has no look` });
@@ -428,6 +446,7 @@ async function look(tab, job) {
       await states();
     }
   }
+  const touches = async state => { { const list = await tab.do('touches'); for (const [element, why, box] of list) say('picture', `it looks like a control and is none: ${why}`, { state, element, box }); if (list.length) await snap(); } };
   const styles = first ? { ...await stylesOf(tab), face: await tab.do('face'), dropped: (await Promise.all(Object.entries(front.sheets).filter(([, css]) => css).map(async ([file, css]) => (await tab.do('dropped', css)).map(d => ({ file, ...d }))))).flat() } : {};
 
   // the boxes do not know a mode
@@ -437,6 +456,12 @@ async function look(tab, job) {
       await tab.page.setViewportSize({ width: screen, height: 600 });
       await tab.do('size', w, h);
       const at = `at ${screen} px`;
+      if (!layer && !(part in BESIDE)) await touches(at);
+      const opened = layer ? `open, ${at}` : at;
+      for (const [names, words] of Object.entries(orderOf(part))) {
+        const way = WAYS.find(w => words.startsWith(w));
+        if (way === 'low at the left') { if (!await risesRight(tab)) say('order', `a tap at the right end gives no higher value than one at the left end: the contract says ${way}`, { state: at, element: names }); } else for (const f of await tab.do('order', names.split(', '), way, words.includes('on one line'))) say('order', f.reason, { state: opened, element: f.name, box: f.box });
+      }
       if (layer) { fit(await tab.do('layerFits'), `open, ${at}`); await snap(); continue; }
       fit(await tab.do('fits'), at);
       await snap();
@@ -458,6 +483,10 @@ async function look(tab, job) {
 
   // motion, for a person who asked for less of it: time nearly stands, so the shortest transition is still there when it is read
   if (layer || front.script) await tab.load(front, part, mode);
+  if (layer && first) { // the closed tile of a sheet or a note, before it opens again
+    for (const [screen, w, h] of part === 'sheet' ? [...TILES.slice(0, 3), ...TALL] : TILES) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, h); await touches(`at ${screen} px`); }
+    await tab.page.setViewportSize(SCREEN); await tab.do('size', ...sizeOf(part));
+  }
   await tab.page.emulateMedia({ reducedMotion: 'reduce' });
   await tab.cdp.send('Animation.setPlaybackRate', { playbackRate: .01 });
   await tab.do('still', false);
@@ -470,9 +499,71 @@ async function look(tab, job) {
   await walk();
   if (layer) { await tab.do('open'); await moves('open'); await walk(); }
   await tab.cdp.send('Animation.setPlaybackRate', { playbackRate: 1 });
+  const silent = await drawings(tab, job, say, snap);
   for (const n of tab.noise) say(n.rule, n.reason);
   await snap();
-  return { faults, pictures, portrait, seen, ...styles };
+  return { faults, pictures, portrait, seen, silent, ...styles };
+}
+
+/** A finger near the left end of a slider, then near its right end. */
+async function risesRight(tab) {
+  const at = [];
+  for (const side of [.15, .85]) { const { x, y, w, h } = await tab.do('thumb'); await tab.page.mouse.click(x + w * side, y + h / 2); at.push((await tab.do('thumb')).at); }
+  await tab.do('thumb', true);
+  return at[1] > at[0];
+}
+
+/** The share of a drawing that stands in the middle of its control, .6 of it each way. */
+const amid = ({ own }, { w, n }, r) => own.filter(i => { const at = i / n, x = at % w, y = Math.floor(at / w); return Math.abs(x - r.x - r.w / 2) < r.w * .3 && Math.abs(y - r.y - r.h / 2) < r.h * .3; }).length / own.length;
+
+/** The pictures of a part: which are in a control, which look like one, and which say nothing (these come back). On a phone in both modes; in the tile of a wide screen, which can show more, in the first mode. */
+async function drawings(tab, { front, part, mode, first }, say, snap) {
+  if (part in BESIDE) return []; // not on the board: a person never sees it beside the others
+  const silent = [], near = (a, b) => a.x - 6 <= b.x + b.w && b.x - 6 <= a.x + a.w && a.y - 6 <= b.y + b.h && b.y - 6 <= a.y + a.h;
+  const large = b => Math.max(b.w, b.h) > PICTURE && Math.min(b.w, b.h) > LINE, layer = ['sheet', 'toast'].includes(part), [wide, high] = sizeOf(part);
+  const passes = [{ screen: SCREEN.width, w: wide, h: high }, ...first && !(part in FORM) ? [{ screen: 1920, w: part === 'sheet' ? 283 : 595, h: part === 'sheet' ? 454 : 221 }] : [], ...layer ? [{ open: true }] : []];
+  for (const { open = false, screen, w, h } of passes) {
+    await tab.load(front, part, mode);
+    if (open) await tab.do('open'); else if (screen !== SCREEN.width) { await tab.page.setViewportSize({ width: screen, height: SCREEN.height }); await tab.do('size', w, h); }
+    const state = open ? 'open' : `at ${screen} px`, clip = open ? { x: 0, y: 0, ...SCREEN } : { ...AT, width: w, height: h }, list = await tab.do('drawings');
+    if (!list.length) continue;
+    if (open && first) { const list = await tab.do('touches'); for (const [element, why, box] of list) say('picture', `it looks like a control and is none: ${why}`, { state, element, box }); if (list.length) await snap(); }
+    await tab.do('without', null);
+    const bare = await tab.view('bare', clip), seen = [];
+    for (const d of list) {
+      await tab.do('without', d.id);
+      const paint = drawnAt(bare, await tab.view('bare', clip), inClip({ x: d.reach.x - 12, y: d.reach.y - 12, w: d.reach.w + 24, h: d.reach.h + 24 }, clip));
+      if (paint.box && !paint.faint) seen.push({ ...d, ...paint, says: false });
+    }
+    await tab.do('without', null);
+    const count = seen.length && await tab.do('readings');
+    for (let i = 0; i < count; i++) {
+      await tab.do('reading', i);
+      const now = await tab.view('bare', clip);
+      for (const d of seen) { const part = share(d.own, bare, now); if (part >= SAYS || part * d.own.length >= TOLD) d.says = true; }
+      await tab.do('reading', null);
+    }
+    // in a control. The same drawing in the next switch says what this one can say
+    const told = new Set(), tell = (d, reason) => { const element = `${d.control} ${d.name}`; if (!told.has(element)) say('picture', `a picture of ${d.box.w} by ${d.box.h} px is in a control${reason}`, { state, element, box: { ...d.box, x: d.box.x + clip.x, y: d.box.y + clip.y } }); told.add(element); };
+    for (const d of seen.filter(d => d.control && large(d.box))) {
+      // the key itself can be drawn: a solid thing as large as the control
+      if (d.own.length > d.box.w * d.box.h * .6 && d.box.w * d.box.h > d.home.w * d.home.h * .6) continue;
+      if (d.box.w > d.home.w * .8 && d.box.h > d.home.h * .8 && amid(d, bare, inClip(d.home, clip)) < .05) continue; // corners or ticks all round, and the middle is free: that is its frame
+      if (d.kind === 'item') { if (!silent.some(o => o.kind === 'item' && o.screen === screen)) silent.push({ part, name: d.name, kind: d.kind, screen }); } // low, mid, high: the one place for a picture in a control, and it is one of the three
+      else if (!OWN.includes(d.kind)) tell(d, `: a word and a mark of ${PICTURE} px at the most`);
+      else if (!seen.some(o => o.name === d.name && o.kind === d.kind && o.says)) tell(d, ', and says nothing about it');
+    }
+    // beside the controls: what touches is one picture
+    const groups = [];
+    for (const d of seen.filter(d => !d.control)) {
+      const touching = groups.filter(g => g.some(o => near(o.box, d.box)));
+      groups.push([...touching.flat(), d]);
+      for (const g of touching) groups.splice(groups.indexOf(g), 1);
+    }
+    for (const g of groups) if (g.some(d => large(d.box)) && !g.some(d => d.says)) silent.push({ part, name: g.reduce((a, d) => d.own.length > a.own.length ? d : a).name, open, screen });
+    await snap();
+  }
+  return silent;
 }
 
 /** What only the parts of a form have: a mark of its size, a sign for each kind, a danger that has a form of its own, a table that keeps its head and its names. */
@@ -549,7 +640,7 @@ export const lineFor = f => [f.look.padEnd(5), (f.part ?? '-').padEnd(10), (f.mo
 function merge(faults) {
   const lines = new Map();
   for (const f of faults) {
-    const wide = f.state?.match(/^(.*?)(?:, )?at (\d+) px$/), k = JSON.stringify([f.look, f.part, f.element, wide ? wide[1] : f.state, f.rule, f.reason.replace(/-?[\d.]+(?=:1,| px\b)/, '#')]), old = lines.get(k);
+    const wide = f.state?.match(/^(.*?)(?:, )?at (\d+) px$/), k = JSON.stringify([f.look, f.part, f.element, wide ? wide[1] : f.state, f.rule, f.reason.replace(/-?[\d.]+(?=:1,| px\b| by )/g, '#')]), old = lines.get(k);
     if (!old) { lines.set(k, { ...f, modes: new Set([f.mode].filter(Boolean)), widths: wide ? [+wide[2]] : [], at: wide?.[1] }); continue; }
     if (f.mode) old.modes.add(f.mode);
     if (wide && !old.widths.includes(+wide[2])) old.widths.push(+wide[2]);
@@ -623,6 +714,11 @@ export async function check(folders, { parts: only, jobs = Math.min(8, Math.max(
       const same = ready.filter(p => get(p, 'light').every((a, i) => changed(a, get(p, 'dark')[i], { x: 0, y: 0, w: a.w, h: a.h }) < DRAWN));
       if (same.length && same.length === ready.length) faults.push({ look: front.look, rule: 'mode', reason: 'light and dark are the same: one mode is missing' });
       else for (const part of same) faults.push({ look: front.look, part, rule: 'mode', state: 'mode', reason: 'light and dark are the same picture: one mode is not drawn' });
+    }
+    // an open sheet and an open note are measured on a phone, and a person meets them on each screen
+    for (const front of fronts) for (const mode of modes) for (const screen of mode === modes[0] ? [SCREEN.width, 1920] : [SCREEN.width]) {
+      const silent = parts.flatMap(p => results.get(`${front.folder} ${p} ${mode}`)?.silent ?? []).filter(d => d.open || d.screen === screen);
+      if (silent.length > PICTURES) faults.push({ look: front.look, mode, state: `at ${screen} px`, rule: 'picture', reason: `${silent.length} pictures say nothing about a value or a state, not ${PICTURES} at the most: ${silent.map(d => `${d.part}${d.open ? ' (open)' : ''} ${d.name}`).join(', ')}` });
     }
     // a rule that the browser does not know is dropped without a word
     for (const front of fronts.filter(f => f.full)) for (const { file, line, bad } of parts.map(p => results.get(`${front.folder} ${p} ${modes[0]}`)?.dropped).find(Boolean) ?? []) faults.push({ look: front.look, rule: 'dropped', reason: `${file}:${line} the browser does not know the selector "${bad}", and leaves the whole rule out` });

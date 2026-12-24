@@ -11,8 +11,8 @@
 .knob > .led { position: absolute; left: 50%; top: 17%; width: 6px; height: 6px; margin: 0 0 0 -3px; border-radius: 50%; }
 .ring-of, .dial-of { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .ring { fill: none; stroke: var(--c); stroke-width: 4; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; rotate: -90deg; transform-origin: 50% 50%; }
 .knob[data-centre] { background: none; box-shadow: none; --to: 0; } .knob[data-centre] .cap { font-size: calc(var(--size) * .22); } .dial-of { inset: -4%; width: 108%; height: 108%; }
-.dial-of .disc { fill: var(--key); } .dial-of .ring { stroke-width: 3; }
-.dial-of .point { stroke-width: 3.6; transform-origin: 39px 39px; transform: rotate(var(--to)); transition: transform var(--wipe) ease-out; } .dial-of .lit { stroke: var(--orange); stroke-width: 2.4; opacity: 0; }
+.dial-of .ticks { fill: none; stroke: var(--mut); stroke-width: 1.4; } .dial-of .disc { fill: var(--key); } .dial-of .ring { stroke-width: 3; }
+.dial-of .point { fill: none; stroke: var(--orange); stroke-width: 3.6; stroke-linecap: round; transform-origin: 39px 39px; transform: rotate(var(--to)); transition: transform var(--wipe) ease-out; } .dial-of .lit { stroke: var(--orange); stroke-width: 2.4; opacity: 0; }
 .knob[data-down]:not([data-centre]) { box-shadow: inset 0 2px 5px rgba(0, 0, 0, .45), inset 0 0 0 2px var(--c); } .knob[data-down] .disc { stroke: var(--c); stroke-width: 2.5; }
 @media (hover: hover) { .knob:hover:not(:disabled, [data-down], [data-centre]) { box-shadow: inset 0 0 0 2px var(--led); } }
 .knob:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 2px; }

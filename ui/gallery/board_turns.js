@@ -35,7 +35,7 @@ function pass(m, now) {
   // out of view the picture stands and the time of the hand goes on: a person who comes back later finds it at rest
   const passed = Math.max(0, now - (m.was ?? now)) / 1000, by = Math.min(0.1, passed);
   m.was = now;
-  m.lived += by;
+  m.lived += passed; // a hit fades in the time of the hand too: with `by` the hits of before went on for 1.5 s in front of a person who came back
   m.hits = m.hits.filter(h => m.lived - h.at < LIFE);
   m.left -= passed;
   if (m.left <= 0) return;
