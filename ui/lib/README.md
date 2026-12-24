@@ -148,6 +148,8 @@ Two more forms of `design/gallery.json`:
 - A note of a toast gets `display` on `:popover-open` only, and stays clear of `--foot`: what the page keeps free at its foot.
 - The board has tiles from 158 by 174 px to 595 by 280 px. A look fills its tile; a control keeps its size. Make the ground of the tile a size container: words take their size from it (`cqw`, `cqh`), and a wide or a high tile can show more. What an app does not have is drawn from its own rules and named in `app.toml`.
 - A class on a place is all that reaches a live element: a `style` or another attribute does not. A drawing that goes out of a control needs a box of its own that cuts it.
+- **Pictures** (`ui/front-check.md`, "Pictures"): at most three of a look say nothing about a value or a state, those in the open sheet and in the note too. In a control stand a word and a mark of 24 to 52 px (the check holds the 52). A drawing that nobody can touch does not look like a key, a knob or a field to hit. A ground (paper, a grid) is painted on a box of the look or on its `::before`; a picture does not hide there.
+- **Order**: the contract of a part has a line `order`, and the check holds it: low before high, back left of next, the main button first, close last. Where the group stands in the tile is the look's own: tabs can be over the panel or under it.
 - Classes: not `.cap`, which is the caption of the page in the board tests. A size in `cqw` or `cqh` on the container itself is measured on what is outside it: put it on a child.
 - The tile answers an open note with `[data-el="toast"]:has(:popover-open) ~ .tile`. A test asks each look for it.
 - WebKit gives a text field at least the line height of its face: a large number needs a box that cuts it.

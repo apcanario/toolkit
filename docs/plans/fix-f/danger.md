@@ -19,7 +19,7 @@ The third column is the first comment of `ui/{fronts,concepts}/<look>/plain.css`
 | portfolio | orange is all that is hot | a frame with a second line in it, in ink. Orange is all that is hot here, so it cannot say danger. |
 | rcl | red is the point that is picked | a line of 3 px, the one thick line in a look of hairlines. Red is the point that is picked, so it cannot say danger. |
 | minimal | red is the hand, on any control | the bar of 6 px goes all round it. Everywhere else it is under a thing or over it, and what is main is full. Red is the hand on any control, so it cannot say danger at rest. |
-| fantasy | amber is what is on | one line of 3 px in the ink of the letters: no slab that stands out, no brass, no light. Amber is what is on, so it cannot say danger. |
+| fantasy | amber is what is on, the old red is a wrong value, ink is the main button | four lines of 3 px that run over their corners, as a knife goes when a piece is cut out of the sheet. No plate, no ink and no light in it: ink is the main button, amber is what is on, and the old red is a wrong value. |
 | scifi | red is all that is on, held or playing | an edge cut in teeth, in the warning yellow, with the warning sign in front of the words. Each other control has two arcs or four corners, and what is on is a closed red ring. |
 | eightbit | yellow is what is on, rust is a wall | a door with no arch: a square frame, and a second one in it. Each other control here has the top of a window. Yellow is what is on, and the hue is the wall. |
 

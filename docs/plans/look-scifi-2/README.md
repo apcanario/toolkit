@@ -29,6 +29,8 @@ The look `scifi` is rings, in `ui/concepts/scifi/`. This file holds what the nex
 - What went wrong in an alert is yellow too, with stripes: red is never a fault here.
 - No state is only a colour. By day the dark glass (`lens`) gives the weight that the light gives by night.
 - All rings of a part lie in one plane: `--plane`, a flat 2D matrix. The handpan and the dial are not tilted, for their places belong to the library.
+- **The rules `picture` and `order` (FIX-CD) hold with no known line.** The outer arcs of a held word are the edge of the button, and the bars of the main one are the ground of its two halves (class `charge`): no element in a button. The three pictures that say nothing are the ring of the card, the plates of the sheet and its crest: a fourth one is a fault. The wide ring round the play button is red while it plays, so it says something. The glass of the button that calls the toast is the button itself, and its bars stay out of the middle.
+- WebKit: `:has(.x:state)` does not follow the change there, `:has(> .x:state)` does. A date stands at the top of its field if the input is no flex box.
 - What draws outside its box fails a test of the board (`scrollWidth`). So the outer arcs of a button are its edge, and a wide ground stands in `.cut`.
 
 ## To change something
@@ -45,7 +47,7 @@ The look `scifi` is rings, in `ui/concepts/scifi/`. This file holds what the nex
 
 ## Open
 - The danger button is a proposal that Pedro has not seen yet: the first tile of `new-parts.jpg`.
-- At `73855c76` two pages cannot be built, for `tube` is missing: i11 wants `ui/concepts/tube/instruments/reading.css`, and fix-f wants the class of its main button in `MAIN` of its `build.py`. When both are there, build those two pages, ds-4 and ds-5a; they still show the old drawing of `scifi`. The tests of i8, i10 and i11 stop at `tube` too, so they were run in a copy of the repo with no `tube`, `rstr` and `fantasy`.
+- At `c75cf798` two pages cannot be built, for `tube` is missing: i11 wants `ui/concepts/tube/instruments/reading.css`, and fix-f wants the class of its main button in `MAIN` of its `build.py`. When both are there, build those two pages, ds-4 and ds-5a; they still show the old drawing of `scifi`. The tests of i8, i10 and i11 stop at `tube` too, so they were run in a copy of the repo with no `tube`, `rstr` and `fantasy`.
 - The scale of the choice and the arcs of the tabs are drawn for three items, the ring of the pager for five pages.
 - With `--all` the front check names a mark of the radar 2 px outside its tile at 320 px, and the title of the thread. `minimal` has the same lines: they come from the library or the check.
 - The art director wanted the numbers of the scales and "On" and "Off" back. A look has no words of its own, so that is a question for the library.

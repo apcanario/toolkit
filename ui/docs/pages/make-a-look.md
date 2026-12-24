@@ -59,6 +59,7 @@ You can begin with another look of this repo in place of the starter. Then its n
 **Four rules of the markup** (`markup/<part>.html`, `instruments/<name>.html`):
 - Each `data-el` of the starter stays, as often as it is there. Move it, wrap it, give it your classes. The live element takes the classes and stands in that place.
 - What has no `data-el` is your drawing: an `<i>`, an `<svg>`. It has no words.
+- **Three drawings of a look can say nothing.** All others show a value or a state. In a button stand a word and a mark of 24 to 52 px, and what nobody can touch does not look like a key, a knob or a field. `front-check.mjs` counts them (`picture`), and it holds the order of the controls: low before high, back left of next (`order`).
 - A tile is from 158 by 174 px to 595 by 280 px. The tile grows, a control does not. The check also reads from right to left (write `start` and `end`, not left and right), and puts in words that are 40 % longer: let rows wrap. No `:root`, `html` or `body`: tokens stand on `:host`.
 - A state is there already, and you draw it and never write it: `:hover`, `:active`, `:focus-visible`, `:disabled`, `aria-busy`, `aria-pressed` (a button, any of many), `aria-checked` (one of many, a switch), `aria-selected` (a tab), `aria-current` (a row), `aria-disabled` (a pager at its end), `aria-invalid`, `[open]`, `:popover-open`; `--at`, 0 to 1, on a slider. What an instrument has stands at the top of its CSS file. A state that you want to leave as it is: `[same_on_purpose]` in `app.toml`, with your reason.
 

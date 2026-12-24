@@ -1,5 +1,20 @@
 # Next
 
+**The rule for pictures, and one order for each part (2026-12-24, step FIX-CD):** rows C and D of `docs/plans/ds-0/review.html`; the rules: `ui/front-check.md`, "Pictures"; before and after: `docs/plans/fix-cd/looks.jpg`.
+- Pedro looks at `looks.jpg`: is the choice of minimal right as a slope, does esc miss the colours in its sheet tile, and do the drawn pads in the sheet tile of grv look like its buttons (they have the same flat colour, and the check does not see that).
+- A new part gets a line `order` in its contract when its controls have one. The check reads the first words: "left to right", "as one reads" or "low at the left".
+- **The instruments are not in the rule for pictures.** By hand: each of their drawings answers a hit or a value, but the maps in the nine fields of the handpan of portfolio and the globe behind the bands of the harmony pad of rcl hide what one must read. A row for these two.
+- **Not found:** in WebKit on GitHub the third of three quick taps in the view of all looks did nothing in three runs (`ui/tests/board.spec.ts`, "one note at a time"). About 1,900 runs there in five settings did not show it, nor 200 rounds in WebKitGTK. The test taps now when the note before is open, and says which events came. If it is red again, start with that message.
+- Row E (the right sizes) is next: some buttons are emptier now, above all Save in portfolio and Play in portfolio and rdr, and they are as large as before.
+- An app does not get a new drawing by itself: portfolio, rcl, rdr, grv, ram and esc keep their own page. The board of the portfolio is taken again.
+- Not seen: a real phone, Safari, a screen reader.
+
+**The fourth train (2026-12-24, step TRAIN-4):** I8, I10, I11, FIX-F, the looks fantasy, rstr, scifi (rings) and tube, and two patches of groovebox and rdr, on TRAIN-3.
+- Read `board (webkit)` of its run first: no WebKit saw I10, I11, FIX-F or tube before. And "CPU 6x" for rstr and rings.
+- groovebox: `take.py choice sheet touch-pad step-grid dial`, then `docs/plans/grv-2/` in its own repo says what the app must still do. rdr: its touch pad comes from `main` with no patch now.
+- `scroller()` of `finder.js` and of `place.js` do the same thing: one of them can go.
+- In Safari before 26.2 a line under a word with a thickness in the short form (`text-decoration: underline 2px`) is not drawn, by the data of MDN: most looks have it. The long names repair it. Not tested in an old Safari.
+
 **The plain set of a form (2026-12-24, step FIX-F):** eight parts, `ui/lib/parts/{select,checkbox,radio,link,danger,search,alert,table}.*`, drawn in `<look>/plain.css`. To play: `docs/plans/fix-f/form.html`. No release, no tag.
 - Pedro plays the form on a phone: is the wheel of the select right, does one hit the marks with a thumb, and does he know the danger in each look?
 - rstr, scifi and fantasy have the simplest drawing. When a new direction is chosen, their `plain.css` and the eight files in `markup/` are drawn again with it. Until then a direction needs none of the eight.
@@ -23,7 +38,7 @@
 **The look scifi is rings (2026-12-24, step LOOK-SCIFI-2):** `ui/concepts/scifi/`, picture `docs/plans/look-scifi-2/all.jpg`. How Pedro came to it: `page.html` (three directions, he took 1 and 2) and `colours.html` (three balances, he took B, blue with live red) in the same folder.
 - Pedro approved the picture and took strength 2 of `glow.png`: a little light, only on red that is on, by night. It is one token, `halo` (clear by day), in shadows, gradients and wide strokes that stand still. No blur filter. The columns of `glow.png` were made at `d002e0a`.
 - Direction 2, Tube, becomes a look of its own with the id `tube`. Another session builds it from this branch: `docs/plans/look-scifi-2/src/core.js` and `src/tube.js`.
-- To change a drawing: the CSS and the scripts by hand; a colour, a ring or a tick in `docs/plans/look-scifi-2/rings.py`. `rings.py A` or `C` gives the other two balances: only the tokens change. Then build the board and the pages of i2, i3, i4, i5, i6, i7, i8, i9, i10, i11, fix-f, ds-4, ds-5a, lib-r and lib-em, and run `ui/front-check.mjs`. At `73855c76` i11 and fix-f cannot be built: `tube` has no `reading.css`, and no line in `MAIN` of the `build.py` of fix-f.
+- To change a drawing: the CSS and the scripts by hand; a colour, a ring or a tick in `docs/plans/look-scifi-2/rings.py`. `rings.py A` or `C` gives the other two balances: only the tokens change. Then build the board and the pages of i2, i3, i4, i5, i6, i7, i8, i9, i10, i11, fix-f, ds-4, ds-5a, lib-r and lib-em, and run `ui/front-check.mjs`. At `c75cf798` i11 and fix-f cannot be built: `tube` has no `reading.css`, and no line in `MAIN` of the `build.py` of fix-f.
 - **The parts of FIX-F, I8, I10 and I11 are in rings too:** picture `docs/plans/look-scifi-2/new-parts.jpg`. Danger is an edge cut in teeth, yellow, with its sign, for red says "on". Pedro has not seen that button yet.
 - The scale of the choice and the arcs of the tabs are drawn for three items, as in `minimal`. A fourth one breaks the row.
 - Said by the two reviewers and left: the numbers on the scales and "On" and "Off" of the first drawing are not here, for a look has no words of its own; the ring of the pager is drawn for five pages, with another count it is only a ring; at the least and the most of both axes the ring of the touch pad stands 42 px inside its edge, and the cross is right; a very long name on a round button breaks in two lines.
@@ -48,7 +63,7 @@
 - A new part that a finger drags calls `noThrow(part, what)` in its `sync`, or it takes the next tap away; the test "a throw" at the end of `ui/tests/lib-steps.spec.ts` gets its line. The picked card and the filter rail do not call it: nobody draws on them, a stroke there scrolls the page as on any words, and `noThrow()` would stop that scroll.
 - The native range has the same throw, and the library cannot stop it there: a tap that comes within a second of a quick drag on a slider can be lost in Chromium, on any page.
 - The portfolio takes the board again: all `board*` files (`board_form.js` and `board_form.html` are new), `frame.css`, `page.css`, `board.json`, and the looks.
-- Next rows of the review: C (pictures), D (order), E (the right sizes).
+- Next row of the review: E (the right sizes).
 - In ram and wado a pressed tab still has the ground or the bar of the chosen one. The review of row A does not name them; a reviewer of this step does. For row C or E.
 - The sheets keep the field of fantasy with a weak edge by day (2.3:1): the front check looks at a sheet's field in its focus only. The new direction of fantasy repairs it.
 - The time of a change of look with the radar or the thread in view is near its limit of 200 ms, and a slow runner is over it: 221 ms in esc and wado, and in WebKit, which is not corrected for the runner, 241 ms on the same page that had 97 ms one run before. `main` and this step are equal when they are measured in turn on one machine (163 and 162 ms, 252 changes each). A row for it: less work with the radar in view, or a correction for WebKit too. No limit is raised here.
@@ -190,8 +205,8 @@
 - pager: esc and ram draw five places, also when there are four pages.
 - ram: a wide, low tile cuts the title of a card ("Slow water") and lays the label of a field ("Locker") on its input.
 
-**The showcase, reviewed (2026-12-24, step DS-0):** `docs/plans/ds-0/review.html`. Rows A and B (step FIX-AB) and F (step FIX-F) are done, above.
-- Pedro said yes to the repairs. The order of what is left: C the rule for pictures, D one order and one axis, E the right sizes, G to I directions for rstr, scifi and fantasy (G may run beside B). He picks the directions; no look is drawn before.
+**The showcase, reviewed (2026-12-24, step DS-0):** `docs/plans/ds-0/review.html`. Rows A to D (steps FIX-AB and FIX-CD) and F (step FIX-F) are done, above; G, H and I are the new looks rstr, scifi and fantasy.
+- Pedro said yes to the repairs. What is left: E, the right sizes.
 - Two things for him to say: may a look put the tabs at the top or let the sheet come from the side (row D says yes), and does row F come before batch 4 of `docs/plans/2026-12-23-components.md` (the review says yes).
 - After a repair: `node docs/plans/ds-0/shots.mjs <folder> measure` and compare with `measure.csv`.
 - Not seen: a real phone, motion, Safari, a screen reader. rcl was not beside its app.

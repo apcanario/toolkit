@@ -111,3 +111,23 @@ export function crossed(img, was, r) {
   for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (line(img, x, y) && !line(was, x, y)) count++;
   return count;
 }
+
+/** What a drawing paints in `r`: the pixels that are other ones without it, and the box of all but the last hundredth at each side, which is only the round of an edge far away. `faint`: a person sees it as the ground. */
+export function drawnAt(img, without, r) {
+  const own = [], { w, h, n, px } = img, cols = new Uint32Array(w), rows = new Uint32Array(h), { x0, y0, x1, y1 } = span(img, r);
+  let clear = 0;
+  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+    const i = (y * w + x) * n;
+    if (!differs(px, without.px, i, 8)) continue;
+    own.push(i); cols[x]++; rows[y]++;
+    if (ratio([px[i], px[i + 1], px[i + 2]], [without.px[i], without.px[i + 1], without.px[i + 2]]) >= SEEN || differs(px, without.px, i, HUE)) clear++;
+  }
+  const ends = list => { const few = own.length / 100; let a = 0, b = list.length - 1; for (let sum = list[a]; sum <= few; sum += list[++a]); for (let sum = list[b]; sum <= few; sum += list[--b]); return [a, b - a + 1]; };
+  if (!own.length) return { own, box: null };
+  const [x, wide] = ends(cols), [y, high] = ends(rows);
+  return { own, box: { x, y, w: wide, h: high }, faint: clear < own.length / 10 };
+}
+const SEEN = 1.25, HUE = 72; // a purple on a blue that is as light is seen too
+const differs = (a, b, i, by) => Math.abs(a[i] - b[i]) > by || Math.abs(a[i + 1] - b[i + 1]) > by || Math.abs(a[i + 2] - b[i + 2]) > by;
+/** The share of these pixels that another picture has in another colour. */
+export const share = (own, img, now) => { let n = 0; for (const i of own) if (differs(img.px, now.px, i, 8)) n++; return n / own.length; };

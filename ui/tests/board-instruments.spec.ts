@@ -350,6 +350,8 @@ test('in a large tile the dial is 240 px and the number 144 px high, in each loo
   for (const look of LOOKS) {
     await page.goto(`${FILE}?theme=${look}&mode=dark`);
     await near(page);
+    // on the board the dial, the fader and the number share one large tile, so each has a small one there: here they get a tile as an app can give it
+    await page.locator('#played [data-cell="dial"], #played [data-cell="number-drag"]').evaluateAll(all => { for (const c of all as HTMLElement[]) Object.assign(c.style, { width: '360px', height: '380px' }); });
     for (const [part, high] of [['dial', 240], ['number-drag', 144]] as const) {
       const of = () => page.locator(`#played [data-cell="${part}"]`).evaluate(c => { const t = c.getBoundingClientRect(), of = (n: string) => c.querySelector(`[data-el="${n}"]`)!.getBoundingClientRect(), s = of('surface'), name = of('label'); return { high: Math.round(s.height), foot: t.bottom - s.bottom, head: name.top - t.top, apart: s.top - name.bottom }; });
       // the tile is there before its look is on it
@@ -473,21 +475,27 @@ for (const safari of [false, true]) test(`${safari ? 'with no moveBefore, as in 
   if (safari) await page.addInitScript(() => { delete (Element.prototype as any).moveBefore; });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${FILE}?theme=esc&mode=dark`);
-  await page.locator('#played [data-cell="thread"]').evaluate(e => e.scrollIntoView({ block: 'center' }));
+  await near(page);
   await expect.poll(() => dress(page)).toBe(dressOf('esc'));
   const cells = page.locator('#played [data-cell]'), waits = () => cells.evaluateAll(all => all.filter(c => getComputedStyle(c).contentVisibility === 'hidden').map(c => (c as HTMLElement).dataset.cell));
   // the tiles wait for 300 ms only, and a slow machine needs longer for one frame: the tap and the question are one task of the page, so nothing ends the wait between them
   const wear = (look: string) => cells.evaluateAll((all, look) => {
+    const bar = document.getElementById('bar')!.getBoundingClientRect().top, seen = all.filter(c => { const r = c.getBoundingClientRect(); return r.bottom > 0 && r.top < bar; });
     document.querySelector<HTMLElement>(`#themes [value="${look}"]`)!.click();
-    const next = all.find(c => (c as HTMLElement).dataset.cell === 'task-cards')!;
-    return { wait: all.filter(c => getComputedStyle(c).contentVisibility === 'hidden').map(c => (c as HTMLElement).dataset.cell), behind: next.getBoundingClientRect().top >= document.getElementById('bar')!.getBoundingClientRect().top };
+    return { wait: all.filter(c => getComputedStyle(c).contentVisibility === 'hidden').map(c => (c as HTMLElement).dataset.cell), seen: seen.map(c => (c as HTMLElement).dataset.cell) };
   }, look);
   // the browser tells the observers of a page in the order in which they were made: when a new one has its answer, the page knows which tiles are in view
   const told = () => page.locator('#played').evaluate(e => new Promise<void>(done => new IntersectionObserver((_, own) => { own.disconnect(); done(); }).observe(e)));
+  // the thread is the last tile that one sees: the next one, which is as wide, begins 24 px under the edge of the bar, so it is in the window and behind the bar. Over the thread the tiles go away at the top edge
+  const next = await cells.evaluateAll(all => { const i = all.findIndex(c => (c as HTMLElement).dataset.cell === 'thread'), top = all[i].getBoundingClientRect().bottom, under = all.find(c => c.getBoundingClientRect().top >= top)!, bar = document.getElementById('bar')!.getBoundingClientRect().top; scrollBy(0, under.getBoundingClientRect().top - bar - 24); return { name: (under as HTMLElement).dataset.cell, top: under.getBoundingClientRect().top < innerHeight }; });
+  expect(next.top, 'the next tile is in the window, behind the bar').toBe(true);
   await told();
   const first = await wear('ram');
-  expect(first.wait).toEqual(ALL.filter(name => !['sphere', 'thread'].includes(name)));
-  expect(first.behind, 'the next tile is behind the bar').toBe(true);
+  expect(first.seen).toContain('thread');
+  // a tile may be dressed a tenth of the window before it is seen, at the top; behind the bar none is
+  expect(first.wait).toContain(next.name);
+  expect(first.wait.filter(name => first.seen.includes(name)), 'what one sees does not wait').toEqual([]);
+  expect(first.wait.length).toBeGreaterThan(ALL.length - 6);
   await expect.poll(waits).toEqual([]);
   await expect.poll(() => dress(page)).toBe(dressOf('ram'));
   // the tile of the ladder keeps the focus of a person who changes the look with a key

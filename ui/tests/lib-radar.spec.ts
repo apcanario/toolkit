@@ -433,16 +433,24 @@ test('the page: silent and at rest until a hand comes; a mark is turned in all l
   await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('.host')].filter(h => { const r = h.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }).every(h => { const c = h.shadowRoot!.querySelector('canvas')!; return Math.abs(c.getBoundingClientRect().width - (c.parentElement as HTMLElement).clientWidth) < 3 && c.width === Math.round((c.parentElement as HTMLElement).clientWidth * Math.min(2, devicePixelRatio)); })), { message: 'a new size at rest' }).toBe(true);
 });
 test('the page: a person who goes away while it plays, and comes back later than it would have stood, finds it at rest', async ({ page }) => {
-  await page.addInitScript(() => { const ask = window.requestAnimationFrame; (window as any).later = 0; window.requestAnimationFrame = f => ask.call(window, t => f(t + (window as any).later)); });
+  await page.addInitScript(() => { const w = window as any, ask = window.requestAnimationFrame, clear = CanvasRenderingContext2D.prototype.clearRect; w.later = 0; w.drawn = 0; w.last = 0;
+    window.requestAnimationFrame = f => { w.last = performance.now(); return ask.call(window, t => f(t + w.later)); };
+    CanvasRenderingContext2D.prototype.clearRect = function (...a) { const host = (this.canvas.getRootNode() as ShadowRoot).host as HTMLElement | undefined; if (host?.dataset.look === 'esc' && host.dataset.kind === 'radar') w.drawn++; return clear.apply(this, a); }; });
   await page.setViewportSize({ width: 390, height: 844 });
   await songs(page);
-  const radar = page.locator(cell('esc', 'radar')), picture = () => radar.evaluate(h => h.shadowRoot!.querySelector('canvas')!.toDataURL()), box = (await radar.boundingBox())!;
-  await page.waitForTimeout(1000);
-  await page.mouse.click(box.x + box.width * 0.95, box.y + box.height / 2);
-  const was = await picture(); await expect.poll(picture, 'it goes').not.toBe(was);
-  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await page.waitForTimeout(200);
-  await page.evaluate(() => { (window as any).later = 20_000; scrollTo(0, 0); });
-  await page.waitForTimeout(400);
-  const back = await picture(); await page.waitForTimeout(400);
-  expect(await picture()).toBe(back);
+  const radar = page.locator(cell('esc', 'radar')), box = (await radar.boundingBox())!, drawn = () => page.evaluate(() => (window as any).drawn as number);
+  // the page is at rest when no frame was asked for since half a second
+  const rests = () => expect.poll(() => page.evaluate(() => performance.now() - (window as any).last > 500), { message: 'it stands', timeout: 15_000 }).toBe(true);
+  await rests();
+  // all marks but one are on, so a dot passes one some times in a second, and some hits are lit when the person goes
+  for (const i of [0, 1, 2, 3, 5, 6, 7]) await page.mouse.click(box.x + box.width * (0.5 + 0.45 * Math.sin(i / 4 * Math.PI)), box.y + box.height * (0.5 - 0.45 * Math.cos(i / 4 * Math.PI)));
+  const before = await drawn(); await expect.poll(drawn, 'it goes').toBeGreaterThan(before + 40);
+  // out of view it is not drawn, and the others go on
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  let last = -1; await expect.poll(async () => { const was = last; last = await drawn(); return last - was; }, { message: 'out of view', intervals: [250] }).toBe(0);
+  await page.evaluate(() => { (window as any).drawn = 0; (window as any).later = 20_000; scrollTo(0, 0); });
+  await expect.poll(drawn, 'it is drawn again').toBeGreaterThan(0);
+  await rests();
+  // one picture as it is now, with no hit in it. A hit that fades gives sixty to eighty
+  expect(await drawn()).toBeLessThan(3);
 });

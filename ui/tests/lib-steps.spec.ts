@@ -384,12 +384,14 @@ test.describe('a throw', () => {
     await page.route('http://throw.test/**', r => {
       const file = new URL(r.request().url()).pathname.slice(1);
       return file === 'page.html' ? r.fulfill({ contentType: 'text/html', body: `<!doctype html><meta name="viewport" content="width=device-width"><title>throw</title><style>${css} body { margin: 0; height: 3000px } #box { position: absolute; top: 0; left: 0; width: 360px; height: 360px } #tap { position: absolute; z-index: 9; top: 600px; left: 20px; width: 300px; height: 60px }</style><div id="box">${read(`lib/instruments/${path}.html`)}</div><button id="tap">Play</button>
-        <script type="module">import * as own from './lib/instruments/${part}.js'; import { mount } from './lib/core.js'; mount(document); own.fill?.(document.querySelector('[data-part]'), { points: Array.from({ length: 40 }, (_, i) => ({ id: 'p' + i, name: 'Plant ' + i, group: 'one' })), links: [['p0', 'p1']], groups: [{ id: 'one', name: 'Herbs' }] }); window.ups = window.clicks = 0; const b = document.getElementById('tap'); b.onpointerup = () => ups++; b.onclick = () => clicks++;
+        <script type="module">import * as own from './lib/instruments/${part}.js'; import { mount } from './lib/core.js'; mount(document); own.fill?.(document.querySelector('[data-part]'), { points: Array.from({ length: 40 }, (_, i) => ({ id: 'p' + i, name: 'Plant ' + i, group: 'one' })), links: [['p0', 'p1']], groups: [{ id: 'one', name: 'Herbs' }] }); ${path === 'sphere' ? "own.wear(document.querySelector('[data-part]'), { frame() {} }); " : ''}window.ups = window.clicks = 0; const b = document.getElementById('tap'); b.onpointerup = () => ups++; b.onclick = () => clicks++;
         setInterval(() => { const t = performance.now(); while (performance.now() - t < ${path === "sphere" ? 3 : 12}); }, 25); window.ready = true;</script>` }) : r.fulfill({ contentType: TYPES[file.split('.').pop()!] ?? 'text/plain', body: read(file) });
     });
     await page.goto('http://throw.test/page.html');
     await page.waitForFunction(() => (window as any).ready);
     const f = await hand(page), from = await page.locator(spot).first().evaluate(e => { const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
+    // a ball with no look has a grip with no size: then the stroke went to the page, and now and then the browser took it for "back"
+    await expect.poll(() => page.evaluate(([x, y, spot]) => !!document.elementFromPoint(x as number, y as number)?.closest(spot as string), [from.x, from.y, spot]), 'the stroke begins on the part').toBe(true);
     for (let i = 1; i <= 12; i++) {
       await f.down(1, from); await f.move(1, { x: from.x + 90, y: from.y - 10 }); await f.move(1, { x: from.x + 180, y: from.y - 30 }); await f.up(1);
       await f.down(1, { x: 150, y: 630 }); await f.up(1);

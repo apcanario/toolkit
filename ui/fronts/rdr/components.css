@@ -63,21 +63,13 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .free { stroke: var(--trigger); stroke-dasharray: 2 5; }
 .year { stroke: var(--c); stroke-width: 1.4; }
 
-/* ---- Button. Play has the eight trigger points of the rim, in a line: play it, and they light one after the other ---- */
-.play { display: flex; align-items: stretch; padding: 0; background: none; }
-.sign { flex: none; display: grid; place-items: center; width: 52px; color: var(--c); border-right: 1px solid var(--rule); }
-.play:active .sign { background: var(--c); color: var(--bg); }
-.sign i { grid-area: 1 / 1; }
-.tri { margin-left: 3px; border-left: 14px solid currentColor; border-block: 9px solid transparent; }
-.bars { width: 14px; height: 16px; border-inline: 4px solid currentColor; }
+/* ---- Button ---- */
+.play { display: grid; place-items: center; padding: 0; color: var(--c); background: none; }
+.play[aria-pressed="true"] { background: color-mix(in srgb, var(--c) var(--tint), var(--bg)); } .play:active:not(:disabled) { background: var(--c); color: var(--bg); }
+.sign { display: grid; place-items: center; } .sign i { grid-area: 1 / 1; }
+.tri { margin-left: 4px; border-left: 24px solid currentColor; border-block: 14px solid transparent; }
+.bars { width: 24px; height: 26px; border-inline: 8px solid currentColor; }
 .play:not([aria-pressed="true"]) .bars, .play[aria-pressed="true"] .tri { visibility: hidden; }
-.beats { flex: 1; display: grid; grid-template: 1fr 1fr / repeat(4, 1fr); place-items: center; padding: 0 4px; background: linear-gradient(var(--tick), var(--tick)) 0 25% / 100% 1px no-repeat, linear-gradient(var(--tick), var(--tick)) 0 75% / 100% 1px no-repeat; }
-.beats i { width: 11px; height: 11px; border: 1px solid var(--mut); background: var(--bg); transition: background-color .1s, border-color .1s, outline-color .1s; outline: 1px solid transparent; outline-offset: 3px; }
-.beats :nth-child(4n+1) { background: var(--mut); }
-.beats :nth-child(2) { transition-delay: 70ms; } .beats :nth-child(3) { transition-delay: .14s; } .beats :nth-child(4) { transition-delay: .21s; } .beats :nth-child(5) { transition-delay: .28s; } .beats :nth-child(6) { transition-delay: .35s; } .beats :nth-child(7) { transition-delay: .42s; } .beats :nth-child(8) { transition-delay: .49s; }
-.play[aria-pressed="true"] .beats i { background: var(--c); border-color: var(--c); }
-.play[aria-pressed="true"] .beats :nth-child(4n+1) { outline-color: var(--c); }
-@container (min-width: 230px) { .sign { width: 68px; scale: none; } .beats i { width: 15px; height: 15px; } .tri { border-left-width: 18px; border-block-width: 11px; } }
 
 /* ---- Choice. One of many: the touch pad. Up is high; the finger lands on a note and its bar says the pitch. Many: trigger points ---- */
 .notes { position: relative; flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--rule); overflow: hidden; }
@@ -162,20 +154,13 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
    does: from a line. On a wide screen it is the right column of the app ---- */
 .scope { position: relative; flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; overflow: hidden; border: 1px solid var(--rule); }
 /* cut at the line through its middle: the upper half of the dial */
-.scope .radar { width: calc((100cqh - 88px) * 2); align-self: end; translate: 0 50%; }
+.scope .radar { width: calc((100cqh - 60px) * 2); align-self: end; translate: 0 50%; }
 .scope .note { transition: transform calc(1.6 * var(--time-turn)) var(--turn); }
 dialog[open] ~ .tile .note { transform: rotate(calc(var(--a) + 180deg)); }
-.strip { position: relative; flex: none; height: 24px; border: 1px solid var(--rule); background: linear-gradient(90deg, var(--tick) 1px, transparent 1px) 4px 50% / 24px 14px repeat-x, linear-gradient(90deg, var(--tick) 1px, transparent 1px) 4px 50% / 6px 5px repeat-x; }
-.strip::before { content: ""; position: absolute; left: 7%; top: 2px; width: 7px; height: 18px; background: var(--tx); }
-.strip i { position: absolute; top: 7.5px; width: 7px; height: 7px; background: var(--c); }
-.held { display: none; }
 .open { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; color: var(--tx); font-size: clamp(11px, 7cqw, 13px); letter-spacing: .04em; border-color: var(--mut); }
 .open .arrow { rotate: 180deg; }
 @container (min-height: 340px) {
-  .tile .scope { flex: none; aspect-ratio: 1; }
-  .tile .scope .radar { width: min(100cqw - 18px, 330px); translate: none; }
-  .held { position: relative; flex: 1; min-height: 0; display: block; padding: 12px 0; border: 1px solid var(--rule); background: linear-gradient(var(--sweep), var(--sweep)) 46% 0 / 1px 100% no-repeat; }
-  .held svg { width: 100%; height: 100%; } .held path { stroke: var(--c); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+  .tile .scope .radar { width: min(100cqw - 18px, 330px); align-self: center; translate: none; }
   .open { min-height: 52px; }
 }
 .sheet {
@@ -278,24 +263,23 @@ dialog[open] ~ .tile .note { transform: rotate(calc(var(--a) + 180deg)); }
 .times li[aria-current="true"]::after { outline: 1px solid var(--tx); outline-offset: 3px; }
 
 /* ---- Toast, drawn for the gallery: the thump. A tap makes the flat line beat, and the note opens from its middle ---- */
-.hit { position: relative; flex: 1; display: grid; place-items: center; padding: 0; font-size: 15px; font-weight: 700; letter-spacing: .16em; color: var(--c); border-color: var(--c); background: none; }
-/* the word stands on a block of its own, and the beat begins at its edges */
-.hit::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(34%, 74px); height: 48px; translate: -50% -50%; background: var(--bg); border: 1px solid var(--c); z-index: -1; }
-.hit { isolation: isolate; } .hit .crop, .hit .thump { z-index: -2; }
+.thud { position: relative; overflow: hidden; justify-content: center; align-items: center; }
+/* the beat begins at the edges of the button */
+.hit { position: relative; flex: none; width: max(44%, 84px); min-height: 48px; padding: 0; font-size: 15px; font-weight: 700; letter-spacing: .16em; color: var(--c); border-color: var(--c); background: var(--bg); }
 .thump { position: absolute; inset: 14% 0; width: 100%; height: 72%; transform: scaleY(.42); transition: transform .5s var(--turn); }
 .thump path { stroke: var(--c); stroke-width: 1.8; vector-effect: non-scaling-stroke; }
-.hit:active .thump, [data-el="toast"]:has(:popover-open) ~ .tile .thump { transform: none; transition-duration: .08s; }
+.hit:disabled { opacity: 1; color: var(--mut); border-color: var(--rule); }
+.thud:has(.hit:active) .thump, [data-el="toast"]:has(:popover-open) ~ .tile .thump { transform: none; transition-duration: .08s; }
 .ripple { position: absolute; left: 50%; top: 50%; width: max(100%, 230px); aspect-ratio: 1; translate: -50% -50%; }
 .ripple circle { stroke: var(--range); }
 [data-el="toast"]:has(:popover-open) ~ .tile .ripple circle { stroke: var(--c); opacity: .5; }
 .toast {
-  position: fixed; inset: auto 0 calc(var(--foot, 0px) + 12px); width: min(400px, 100% - 24px); margin: 0 auto; padding: 32px 8px 8px 12px; align-items: center; gap: 8px; color: var(--tx); background: var(--bg); border: 1px solid var(--c);
+  position: fixed; inset: auto 0 calc(var(--foot, 0px) + 12px); width: min(400px, 100% - 24px); margin: 0 auto; padding: 8px 8px 8px 12px; align-items: center; gap: 8px; color: var(--tx); background: var(--bg); border: 1px solid var(--c);
   clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), display var(--time-scope) allow-discrete, overlay var(--time-scope) allow-discrete;
 }
 .toast:popover-open { display: flex; clip-path: inset(0); }
 @starting-style { .toast:popover-open { clip-path: inset(0 50%); } }
 @media (min-width: 720px) { .toast { margin-left: 24px; } }
-.toast .strip { position: absolute; inset: 0 0 auto; border-width: 0 0 1px; }
 .said { flex: 1; font-size: 13px; }
 .toast .btn { flex: none; color: var(--tx); border-color: var(--mut); padding: 0 14px; }
 .toast .shut { width: 44px; padding: 0; display: grid; place-items: center; }
