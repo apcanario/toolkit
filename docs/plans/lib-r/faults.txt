@@ -1,0 +1,68 @@
+ 1 found  a tap takes the mark after the nearest one
+     by: radar: a tap takes the nearest mark round the rim when the finger comes down, in its task; the middle, a drag and the click after it do nothing
+ 2 found  a tap in the middle turns a mark
+     by: radar: a tap takes the nearest mark round the rim when the finger comes down, in its task; the middle, a drag and the click after it do nothing
+ 3 found  the event leaves in a later task
+     by: radar: a tap takes the nearest mark round the rim when the finger comes down, in its task; the middle, a drag and the click after it do nothing
+ 4 found  the app cannot refuse a mark
+     by: off, refused, and drawn by the app
+ 5 found  a key that is held turns a mark many times
+     by: radar, keys: one tab stop, the arrows go round, Home and End, Enter and Space turn a mark, and a key that is held turns it one time
+ 6 found  the arrows stop at the last mark
+     by: radar, keys: one tab stop, the arrows go round, Home and End, Enter and Space turn a mark, and a key that is held turns it one time
+ 7 found  a mark that is off can be turned
+     by: off, refused, and drawn by the app
+ 8 NOT FOUND  a hit never ends
+ 9 found  the darkest hit counts
+     by: they draw when they are told to, and at no other time: one drawing for each draw(), with the places of the data
+10 found  a finger on the radar scrolls the page
+     by: five fingers turn five marks, each one time, and a finger on a radar or on a bloom does not scroll the page; on the strip it does
+11 found  a line is picked from far away
+     by: bloom: a tap picks the stage under the finger, and the line within 14 px, or none
+12 found  the stage under the finger is the next one
+     by: bloom: a tap picks the stage under the finger, and the line within 14 px, or none
+13 found  nobody hears what is picked
+     by: bloom, keys and words: left and right are the stage, up and down the line, the focus goes to the range that moves, and each range says its words
+14 found  a line can be picked with no stage
+     by: bloom, keys and words: left and right are the stage, up and down the line, the focus goes to the range that moves, and each range says its words
+15 found  the focus stays on the range that does not move
+     by: bloom, keys and words: left and right are the stage, up and down the line, the focus goes to the range that moves, and each range says its words
+16 found  a screen reader cannot pick
+     by: bloom, keys and words: left and right are the stage, up and down the line, the focus goes to the range that moves, and each range says its words
+17 found  the lines end before the playhead
+     by: they draw when they are told to, and at no other time: one drawing for each draw(), with the places of the data
+18 found  the words of the strip change in each picture
+     by: strip: the words of the notes at once, then one time in a second at the most, and they are no live region; a finger on it is not taken
+19 found  the last words of the strip never come
+     by: strip: the words of the notes at once, then one time in a second at the most, and they are no live region; a finger on it is not taken
+20 found  the strip has the place of a note wrong
+     by: they draw when they are told to, and at no other time: one drawing for each draw(), with the places of the data
+21 found  the loop runs out of view
+     by: loop(): one picture at the start, one for each go(), more as long as the drawing asks for them, and none out of view or at rest
+22 found  the loop never rests
+     by: loop(): one picture at the start, one for each go(), more as long as the drawing asks for them, and none out of view or at rest
+23 found  one look has its marks in another place
+     by: light, the radar: in each look a mark is on or off with no colour, a hit is seen, quiet and gone with its note, the focus and "off" have a mark, no target moves, and with less motion nothing goes by itself
+24 found  on is seen by its colour alone
+     by: light, the radar: in each look a mark is on or off with no colour, a hit is seen, quiet and gone with its note, the focus and "off" have a mark, no target moves, and with less motion nothing goes by itself
+25 found  a mark that is off is not to be seen
+     by: light, the radar: in each look a mark is on or off with no colour, a hit is seen, quiet and gone with its note, the focus and "off" have a mark, no target moves, and with less motion nothing goes by itself
+26 found  a hit covers the picture
+     by: light, the radar: in each look a mark is on or off with no colour, a hit is seen, quiet and gone with its note, the focus and "off" have a mark, no target moves, and with less motion nothing goes by itself
+27 found  a hit is not to be seen
+     by: light, the radar: in each look a mark is on or off with no colour, a hit is seen, quiet and gone with its note, the focus and "off" have a mark, no target moves, and with less motion nothing goes by itself
+28 found  with less motion the sweep goes on
+     by: light, the radar: in each look a mark is on or off with no colour, a hit is seen, quiet and gone with its note, the focus and "off" have a mark, no target moves, and with less motion nothing goes by itself
+29 found  a look has no mark of the focus
+     by: light, the bloom and the strip: what was and what comes, a stage, a line, a step of the chord and the bass differ with no colour; the focus and "off" have a mark
+30 found  what comes looks as what was
+     by: light, the bloom and the strip: what was and what comes, a stage, a line, a step of the chord and the bass differ with no colour; the focus and "off" have a mark
+31 NOT FOUND  the stage that is picked is a tint
+32 found  the bass looks as a voice
+     by: light, the bloom and the strip: what was and what comes, a stage, a line, a step of the chord and the bass differ with no colour; the focus and "off" have a mark
+33 found  the page goes by itself
+     by: the page: silent and at rest until a hand comes; a mark is turned in all looks; it goes, and what is out of view is not drawn; with the sound on it is heard; then it stands again
+34 found  the sound is on with the first tap
+     by: the page: silent and at rest until a hand comes; a mark is turned in all looks; it goes, and what is out of view is not drawn; with the sound on it is heard; then it stands again
+35 NOT FOUND  the page never stands again
+32 of 35 found

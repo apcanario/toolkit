@@ -375,10 +375,11 @@ for (const [width, height] of [[360, 740], [1440, 900]]) test(`the page at ${wid
 });
 test('the page: silent and at rest until a hand comes; a mark is turned in all looks; it goes, and what is out of view is not drawn; with the sound on it is heard; then it stands again', async ({ page }) => {
   await page.addInitScript(() => { const w = window as any; w.tones = 0; w.contexts = 0; const start = OscillatorNode.prototype.start; OscillatorNode.prototype.start = function (...a: []) { w.tones++; return start.apply(this, a); }; const Real = window.AudioContext; window.AudioContext = class extends Real { constructor(o?: AudioContextOptions) { super(o); w.contexts++; } } as any;
+    w.asked = 0; const ask = window.requestAnimationFrame; window.requestAnimationFrame = f => { w.asked++; return ask.call(window, f); };
     w.draws = {}; const clear = CanvasRenderingContext2D.prototype.clearRect; CanvasRenderingContext2D.prototype.clearRect = function (...a) { const host = (this.canvas.getRootNode() as ShadowRoot).host as HTMLElement | undefined; if (host) w.draws[`${host.dataset.look} ${host.dataset.kind}`] = (w.draws[`${host.dataset.look} ${host.dataset.kind}`] ?? 0) + 1; return clear.apply(this, a); }; });
   await page.setViewportSize({ width: 390, height: 844 });
   await songs(page);
-  const draws = async (ms = 400) => { await page.evaluate(() => { (window as any).draws = {}; }); await page.waitForTimeout(ms); return page.evaluate(() => (window as any).draws as Record<string, number>); };
+  const draws = async (ms = 400) => { await page.evaluate(() => { (window as any).draws = {}; (window as any).asked = 0; }); await page.waitForTimeout(ms); return page.evaluate(() => (window as any).draws as Record<string, number>); };
   await page.waitForTimeout(500);
   expect(await draws(), 'at rest').toEqual({});
   const box = (await page.locator(cell('esc', 'radar')).boundingBox())!;
@@ -394,4 +395,5 @@ test('the page: silent and at rest until a hand comes; a mark is turned in all l
   await page.click('#play'); await page.click('#play');
   await page.waitForTimeout(1800);
   expect(await draws(), 'it stands').toEqual({});
+  expect(await page.evaluate(() => (window as any).asked), 'and no frame is asked for').toBe(0);
 });

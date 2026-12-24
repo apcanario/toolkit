@@ -127,7 +127,7 @@ A session makes the behaviour, the contract, the tests, the look of the source a
 | 10 | flows, states, trees | two generators do the same: one must win |
 | 11 | charts, timeline, era ribbon | after 10, with its frame, words and widths |
 | 12 | large preview, screenshot strip, thumbnails | pinch, drag and swipe, one time, well |
-| 13 | breath ring, radar | small; the ring is of use far from music, the radar needs plain data first |
+| 13 | breath ring; radar, strip and the lane that rdr calls bloom | the three of rdr are done (step LIB-R), in all 14 looks and on the switchboard |
 | 14 | punch pads, focus point, questions to oneself, picture tile | each uses a part that is there by then: handpan, touch pad, disclosure, card |
 | 15 | speech capture | last: each browser hears in its own way, and it needs a real phone |
 
@@ -267,3 +267,34 @@ What is decided, and is the same in each look:
 | eightbit | the house in the evening; a sill of light is now | `ui/concepts/eightbit/components.css`, "The slot", "Slider" | who lives there, or the blind; a sign up or down | `ui/concepts/eightbit/components.css:68` |
 
 (The commit of each app is in the first comment of the CSS.) To play: `docs/plans/i6/steps.html`, one song in 14 looks with a sound, and one week plan in three. `phone-day.jpg` and `phone-night.jpg` have all of them with a step that plays and two switches that wait, `*-beside-*.jpg` looks beside their models, `faults.txt` the planted faults.
+
+## 10. The radar, the bloom and the strip in the 14 looks (step LIB-R)
+
+**Three parts, as rdr wrote them.** `ui/lib/instruments/radar.js`, `bloom.js` and `strip.js` have the bytes of rdr at `e4bb2af`. They draw only when they are told to, for an app with a clock has a frame already; the switchboard and the page take `loop()` of `frames.js`.
+
+What is decided, and is the same in each look:
+- The square of the radar, its rings and its marks; six stages across the bloom with now in the middle; low left and high right on the strip.
+- A hit is at its dot, gone with its note. Five at once change less than 7.5 % of the picture.
+- On and off, what was and what comes, the stage and the line that are picked, and the bass differ with no colour. rdr alone has the 4 % tint of its app for a stage.
+- Nothing goes by itself: the music goes for 16 s after a hand.
+
+The file and the line of the app, at the commit in the first comment of each CSS. rdr was opened at its commit; the lines of the other apps are those that steps I2 to I6 found and wrote down.
+
+| Look | Radar | Its model | Bloom and strip | Their model |
+|---|---|---|---|---|
+| esc | the pan of glass, a groove for each ring, pearls with their light behind them | `style.css:43-53`, `front/parts.css:14-28`, `engine/main.js:151` | troughs full of light up to the pearl; a trough with pearls | `front/parts.css:14-28`, `engine/scenes/tide.js:38` |
+| ram | five hues held by round rules, black boxes that get their tick | `www/css/app.css:452`, `:525` | bands with a hue, or empty; boxes on a rule | `www/css/app.css:88`, `:525` |
+| wado | the floor of a kata; a belt behind each place, the red sun on a mark | `index.html:2094`, `:4196`, `:2700` | belts, thin ways and knots; places on a way | `index.html:4196`, `:300` |
+| rdr | as it is in the app | `screen.js:100-135` | as they are in the app | `screen.js:45-70`, `:137-144` |
+| academy | an object as contour lines, bold behind a diamond | `kit/viz.py:3601`, `:2930` | a chart, dashed where it is planned; diamonds on an axis | `kit/viz.py:2632`, `:1353`, `:2930` |
+| rstr | a poster of heavy rings, a halftone behind a red disc | `src/engine/graphics/disc.ts:13`, `dots.ts:19`, `crosshairs.ts:33` | bands and dots, a screen over what is picked; discs on rules | `graphics/bars.ts:7`, `dots.ts:19` |
+| rlx | balls on the pool table, a pocket for each mark | `ui/fronts/rlx/components.css`, "Choice" | balls over the shore, and on a shelf | the same, "Choice", "A body" |
+| grv | a round window with flat caps, the lamps of the pads round it | `src/style.css:906`, `src/ui/tabs/DeskPads.tsx:66` | the window of the arranger; caps on a scale | `src/ui/lanes.tsx:50`, `src/style.css:4056` |
+| portfolio | one peak of the map; orange plates go round on its contours | `tools/topo.py:642`, `:600` | a section through the land; plates on the edge of the map | `tools/topo.py:642`, `design/theme.css:200` |
+| rcl | points of the sphere that get near and large; red sounds | `ui/fronts/rcl/components.css`, "The sphere" | points on threads; the moon is the bass | the same, "Slider", "Switch" |
+| minimal | thin circles, black discs, a bar cut off square | `ui/concepts/minimal/components.css:66` | a bar for what was, a line for what comes | the same, "Slider", "Tabs" |
+| fantasy | a wheel of stone, brass in its grooves, the flame behind it | `ui/concepts/fantasy/components.css`, "Button", "The flame" | grooves with a flame up to the rail; brass in a slot | the same, "Slider" |
+| scifi | rings of light, diamonds, the brackets lock on a hit | `ui/concepts/scifi/components.css`, "Slider", "Three panes" | beams through a scale; diamonds on a scale | the same, "A pane" |
+| eightbit | the big wheel of the fair, its cabins are lamps, a window for each mark | `ui/concepts/eightbit/components.css`, "The slot" | gulls on wires over the street, and on the roof | the same, "Slider" |
+
+To play: `docs/plans/lib-r/parts.html`, one music in 14 looks. `rdr-beside-app.jpg` has the app at the left and the look at the right; `equal.mjs` counts the difference.
