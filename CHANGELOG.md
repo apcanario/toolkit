@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-24 — Step DS-5a: how somebody else installs the library (no version)
+- `ui/take.py` brings the contract, the guide and `LICENSE` with each part. An app gets them at its next take: the locks of today stay right.
+- `take.py <parts> --tag ui-v0.1.0 --into lib` works with no clone: one file, Python 3.9, the standard library, HTTPS, no redirect. It asks for `ui/files.json` of the tag, compares each file with its sha256, and writes all or nothing. There is no tag yet. `ui/files.py` writes and checks that list; how to make a version is at its top. `--from` takes a mirror.
+- `--look <name>`: a look for the parts that were taken, in `lib/look/`: one style sheet, the dressed markup, the fonts with their licences. The CSS begins at a box with `data-cell`, so the rest of the page keeps its style. `--drop <part>` takes one away, and one more part comes beside those that are there, as an engine did.
+- `ui/breaking.mjs`: the contracts beside those of an older commit, one line for each change with what an app must do. The step for the CI waits in `docs/plans/ds-5a/ci.patch`.
+- `ui/docs/data/browsers.json` (the least version of each browser, from the data of MDN) and `access.json` (what a test holds for each part, and what none holds). `ui/docs/browsers.mjs` and `access.mjs` write them.
+- `ui/docs/pages/install.md`: the page for a person outside. `docs/plans/ds-5a/install.html`: the same for a phone, with the two tables.
+
 ## 2026-12-24 — Step DS-3: the documentation site, built and not published (no version)
 - `ui/docs/`: one page for each part, "Which part do I need?", the foundations, a search with no server, and the changes. Made from the contracts, the guides, the examples, the looks, the engines and this file: `python3 ui/docs/build.py`, half a second, no Node. A new part, look, engine or guide comes in with no change of code. A part with no guide says that it is in work.
 - The part on a page is live in each look, by day and by night, with the board of the switchboard as it is. Each example runs alone in a page of its own beside its code, byte for byte, with the real `lib/` beside it. One button copies a whole page that works.

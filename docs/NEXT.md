@@ -1,5 +1,14 @@
 # Next
 
+**How somebody else installs the library (2026-12-24, step DS-5a):** `ui/docs/pages/install.md`, page `docs/plans/ds-5a/install.html`. No tag, nothing released.
+- With Pedro's yes: `git apply docs/plans/ds-5a/ci.patch` (a note on a pull request that changes a contract).
+- A new part: its line in `HELD` of `ui/docs/access.mjs`, then `node ui/docs/access.mjs`; and the browser table again (the head of `ui/docs/browsers.mjs`). Until then its cells are empty, and no test is red.
+- The first version: the top of `ui/files.py`. The page says "There is no version yet" until then: take the note out. The changelog of the library alone, the name and the source of each font are open (rest of DS-5).
+- The template has a second way to put a look in a page (`take_look` in `template/tasks.py`). `take.py --look` could take its place.
+- A look is drawn for the number of items in its demo: a fourth tab breaks the row in `minimal` (three fixed columns, a mark for three). The page says so. For DS-4: a rule of the front check, or a line in the recipe.
+- Found, not repaired: the thin ring of the dial of scifi is broken at 380 px; no test presses Space on the pager, Tab and Enter on the queued switch, PageDown and Space on the touch pad.
+- Not seen: Firefox, Safari, a real phone, Windows, the real address on GitHub.
+
 **The documentation site (2026-12-24, step DS-3):** `ui/docs/`, how it works in `ui/docs/README.md`, pictures `docs/plans/ds-3/site.html`. Built, tested, not published.
 - The portfolio takes it by its pin, into a folder that nothing links to: `docs/plans/ds-3/README.md`. It was tried on a scratch copy of the pin, not in the portfolio.
 - Two pages wait for their text: `ui/docs/pages/install.md` (DS-5a) and `make-a-look.md` (DS-4). `ui/docs/README.md`, "A page by hand", has the form. No other file changes.
