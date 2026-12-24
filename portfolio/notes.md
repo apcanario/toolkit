@@ -157,3 +157,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 2 guides, 16 known gaps (`ui/guide-known.json`). A planted fault for each rule, all found (`ui/guide-check.test.mjs`, `ui/tests/lib-guides.spec.ts`).
 - **Went wrong:** two sources of the plan were not true when the apps were opened. groovebox has no tabs for a screen reader: its row is a `nav`. In esc only the low note of the pan has a name, not each field. Both lines are corrected. A fresh reader chose the right part in 5 of 5 cases from the two guides, and named six lines that it did not understand; those are written again. The first run of the CI was red: a tool of `design/` counted a guide as a part.
 - **Picture:** `docs/plans/ds-1/guides.jpg`
+
+### DS-2: a guide for each part
+- **Changed:** 16 guides with 35 example files, the table "which part do I need?", and a page with all 18 guides beside their live part in two looks. The list of known gaps is empty, so a part that no other guide names is a fault.
+- **Decision:** each case has a source: a file of a public app at a commit. A standard part is `stable` when an app runs on it or three public apps have its case; switch and toast have two and one, and stay `trial` with all instruments. Lost: more cases without a source.
+- **Numbers:** 18 guides, 0 known gaps (`ui/guide-check.mjs`), 52 cases with a source, 17 pairs that look alike, each in both guides (`docs/plans/ds-2/prove.mjs`).
+- **Went wrong:** a fresh reader opened each source: 10 of 52 were wrong or not exact, one of them from DS-1. After the repair two of nine were still not exact. A reader who saw only the short lines chose the right part in 10 of 12 invented cases, and a second one in 12 of 12 after the repair. A reader who copied five examples found that the first touch on a phone is silent, that no example showed the focus of the keyboard, and that a waiting switch did not show if it was on.
+- **Picture:** `docs/plans/ds-2/guides.jpg`

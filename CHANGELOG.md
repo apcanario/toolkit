@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24 — Step DS-2: a guide for each part (no version)
+- 16 more guides: each of the 18 contracts has one. The list of known gaps is empty and stays empty, so rule 7 of `ui/guide-check.mjs` (another guide names the part) is a fault now. A guide with no contract is no longer counted by rule 7 too.
+- 35 new example files beside the guides. The first one of each works when it is copied, and that of an instrument sounds.
+- `docs/plans/ds-2/which.md`: "which part do I need?", 17 pairs that look alike, and what the library does not have.
+- `docs/plans/ds-2/guides.html`: all guides beside their live first example in two looks. `docs/plans/ds-2/prove.mjs`: what the examples do, that a pair stands in both guides, and the page at 360 px.
+- `ui/guide.md`: when a part is `stable`, and one `mount()` for a page with two parts.
+
 ## 2026-12-24 — Step DS-1: the guide of a part, its check, and the first two (no version)
 - `<part>.guide.json` beside the contract says when to take a part, when to take another one, and what the app must bring. The form: `ui/guide.schema.json`. How to write one: `ui/guide.md`.
 - `ui/guide-check.mjs`: seven rules, each with a planted fault; a message names the file, the key and the repair. `ui/guide-known.json` holds the 16 parts with no guide yet, and can only get shorter. Rule 5, each example mounts, is `ui/tests/lib-guides.spec.ts`.
