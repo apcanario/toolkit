@@ -354,6 +354,7 @@ All four come from the handbook of karate (`wado-ryu`, public), and are for anyb
 | fantasy | a slab of stone | a boss of brass, or its hole | the rope with its bosses; now is the flame | its parts "Disclosure", "Slider", "Tabs" |
 | scifi | a pane, and the lock on the open one | a beam, each one higher | a beam with rings | its parts "Disclosure", "Three panes", "Slider", "Pager" |
 | eightbit | a sign on the wall | a window with its light | the storeys of a house; the door is where one stands | its parts "Disclosure", "The slot", "Choice", "Row" |
+| tube | a plate; open, it stands near, with a thick line and a thick head | a post, each one longer | the beam with a gate at each stage: full, half, shut, broken | its parts "a plate", "Slider", "Switch" |
 
 The signature of a look is at full strength on one part only, and small on the other three, so that four parts beside each other do not say the same thing four times. The commit of each app is in the first comment of `tasks.css`. To play: `docs/plans/i9/handbook.html`.
 
@@ -388,6 +389,7 @@ What is decided, and is the same in each look:
 | fantasy | a small carved ball; a slab that stands out, with a brass line round the first action; studs in a groove | its own parts: "Button", "Card", "Slider", "Sheet" |
 | scifi | a second shell over its lamp; a panel with the corners of the lock; signs of light in a pane | its own parts: "Three panes", "Sheet", "Choice" |
 | eightbit | a house at the end of the street; a window with a stepped top; lamps, and windows with the light on | its own parts: "The slot", "Button", "Sheet" |
+| tube | a globe far away; a plate that came near, with a thick head; a sign that is large when it is on, small when it is off | its own parts: "a plate", "Sheet", the globe of the sphere |
 
 The commit of each line is in the first comment of the CSS. No app was opened in this step: the lines are those that the plan and the drawings before have, and the forms are those of the parts of the look (`components.css`), which were drawn from the app. To play: `docs/plans/i8/world2.html`.
 
@@ -422,6 +424,7 @@ One CSS file for each look, `<look>/instruments/book.css`, no script. The rule o
 | fantasy | slabs of stone; no serpent, no rope | the fire behind it, and a point |
 | scifi | panes of glass; no ring, no bracket | a brighter pane with a beam at its foot |
 | eightbit | signs on the wall; nobody looks out of a window | the lamp and a square |
+| tube | the search stands on a plate that is near, the list goes away under it; a picture lies on a lamp plate | a lit plate with a thick line and a thick foot |
 
 rstr, scifi and fantasy get new directions soon, so there it is the simplest honest drawing. To use all of them: `docs/plans/i10/book.html`. `day.jpg`, `night.jpg` and `large.jpg` beside it show them; `faults.txt` has the planted faults.
 
@@ -449,5 +452,6 @@ All five come from an app that is not public; the descriptions that they were bu
 | fantasy | a boss of brass | a rope | a flame | its parts "Slider", "Tabs", "Row" |
 | scifi | a ring | a beam, in the brackets of the lock | a ring turns | its parts "Slider", "Three panes", "Pager" |
 | eightbit | a window with its light | the storeys of a house, with light behind it | the light in a window goes on and off | its parts "The slot", "Disclosure" |
+| tube | a small full plate | a lit plate that stands near, a bar at its side, and larger letters | a square comes out of the depth again and again | its parts "a plate", "Sheet", "Pager" |
 
 The commit of each app is in the first comment of `reading.css`. To play: `docs/plans/i11/library.html`.

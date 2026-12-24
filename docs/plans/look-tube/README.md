@@ -32,6 +32,8 @@ After new CSS: `node ui/docs/browsers.mjs --check`. When it is red, build the ta
 - **The globe with `data-arcs`:** wire and arcs of one weight were a tangle, so the wire goes back to .42 there. The globe without arcs did not change. Behind the ball an arc must have less than 75 % of the strength in front (`lib-world2`).
 - **The filter list:** what is on has a full sign, a bar and bright words, and no filled row: with all on it was a brown wall.
 - No colour is new. The blue in the film tile is the still of the library.
+- **The rule "picture" (FIX-CD):** no picture in a control. The button of the sheet is the band with its words now, no longer the whole tile, and the shaft stands free over it: a tap on the shaft does nothing. The button of the toast is the plate, no longer the whole tile. At rest both tiles are the approved ones to the pixel (360, 390 and 1440 px, night and day). Two pictures of the look say nothing: the swell of the card and the shaft; three are allowed.
+- At `db4d7cbd` the check counts the head and the rows of the table as two pictures more. `0f730bfb` of the train repairs that, and with it the look has 0 faults.
 - Not shown to a reviewer.
 
 ## What the reviewers said (models, pictures only)

@@ -142,7 +142,7 @@ def sheet():
     x0, y0, x1, y1 = leaf[0][0], leaf[0][1], leaf[2][0], leaf[2][1]
     rows = [[(x0 + 4, y0 + (y1 - y0) * f), (x0 + (x1 - x0) * w, y0 + (y1 - y0) * f)] for f, w in ((.2, .6), (.42, .82), (.6, .82), (.78, .5))]
     shaft = svg(near([r], r[:4]) + path([[p, go(p, eye, .68)] for p in r[:4]] + frames, "off") + f'<g class="leaf"><path class="core" d="{d([leaf])}z"/>' + path([leaf], "thin") + path(rows, "thin") + "</g>", "shaft")
-    tile("sheet", "store", f'<button data-el="opener" class="opener">{shaft}</button>',
+    tile("sheet", "store", f'<button data-el="opener" class="opener"></button>{shaft}',
          '<dialog data-el="sheet" class="panel"><h2 data-el="heading" class="title"></h2><div data-el="body" class="text"><p data-el="text"></p><label data-el="label"></label><input data-el="field" class="write"><button data-el="next" class="face key"></button></div><button data-el="close" class="face key done"></button></dialog>')
 
 
@@ -192,7 +192,7 @@ def toast():
     r, eye = rect(13, 20, 74, 36), (50, 104)
     note = [go(p, eye, .62) for p in rect(5, 34, 90, 22)]
     way = svg(path([[r[3], note[0]], [r[2], note[1]]], "off") + f'<g class="leaf"><path class="core" d="{d([note])}z"/>' + path([note, [(note[0][0] + 3, (note[0][1] + note[3][1]) / 2), (note[0][0] + 19, (note[0][1] + note[3][1]) / 2)]], "thin") + "</g>", "space")
-    tile("toast", "caster", f'<button data-el="opener" class="opener">{way}<i class="plate"></i></button>')
+    tile("toast", "caster", f'<button data-el="opener" class="opener"><i class="plate"></i></button>{way}')
     file = LOOK / "markup/toast.html"
     file.write_text('<div data-el="toast"><div data-el="note" class="note"><span data-el="text"></span><button data-el="action" class="undo"></button><button data-el="close" class="shut-it"><i class="cross"></i></button></div></div>\n' + file.read_text("utf-8"), "utf-8")
 
