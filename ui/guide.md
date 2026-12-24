@@ -9,7 +9,7 @@ cd ui && npx playwright test lib-guides      # each example mounts; the handpan 
 
 1. Open the apps that use the part, and write down the file and the commit. With no source there is no case.
 2. Write the keys below. `guide.schema.json` is the form.
-3. Take the name of the part out of `guide-known.json`. A new part never goes into that list.
+3. Name the part in the guide where a person looks first, in `instead` or `related` (rule 7), and put the pair into `docs/plans/ds-2/which.md` when the two look alike. The list of known gaps in `guide-known.json` is empty and stays empty.
 4. Give the guide alone to a reader who does not know the part, with five cases. Repair each line that it did not understand.
 
 ## The keys
@@ -31,7 +31,7 @@ cd ui && npx playwright test lib-guides      # each example mounts; the handpan 
 | `related` | `["choice", "pager"]` | the part itself, or all parts |
 | `status` | `{ "state": "trial", "since": "b9ce488", "reviewed": null }` | a date in `reviewed` for a test by a machine: it is for a person with a screen reader |
 
-`state` is `trial`, `stable` or `leaving`.
+`state` is `trial`, `stable` or `leaving`. A standard part is `stable` when a public app runs on it, or when three public apps have its case; else it stays `trial`, and the first line of `limits` says why. An instrument is `trial` until version 1 (part 6 of the plan).
 
 ## What `seen` can be
 
@@ -51,10 +51,10 @@ One file beside the guide, `<part>.<name>.html`: the styles that it needs, the m
 
 ## The seven rules
 
-1. Each contract has a guide, or is in the list of known gaps; a part in the list that has a guide is a fault.
+1. Each contract has a guide. (The list of known gaps is empty; a part in it that has a guide is a fault.)
 2. `instead` and `related` name something that is there.
 3. Each case has a source of the right form. That it is true, only a reader can say.
 4. No key of the contract, and no key of the keyboard in the text.
 5. Each example mounts, with all its elements.
 6. `is` is short, and the first example is a good one.
-7. Another guide names the part. This is a note while the list of known gaps has a name in it.
+7. Another guide names the part, or nobody finds it. (With a name in the list of known gaps it is a note.)

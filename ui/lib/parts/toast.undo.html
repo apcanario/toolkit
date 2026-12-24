@@ -8,14 +8,14 @@
 <button type="button" data-part="button" data-el="close" aria-label="Close">×</button>
 </div>
 </div>
-<p>Milk, bread, tea</p>
+<p id="list">Milk, bread, tea</p>
 
 <script type="module">
 import './lib/button.js';
 import './lib/toast.js';
 import { mount } from './lib/core.js';
 
-const list = document.querySelector('[data-part="toast"] ~ p');
+const list = document.querySelector('#list');
 document.querySelector('[data-toasts]').addEventListener('click', () => { list.textContent = 'Bread, tea'; });
 // why: "action" is the button of the note, "close" and "time" leave it as it is
 document.querySelector('[data-part="toast"]').addEventListener('partchange', e => { if (e.detail.why === 'action') list.textContent = 'Milk, bread, tea'; });

@@ -1,5 +1,5 @@
 {
-  "about": "gaps: the parts that have a contract and no guide yet. The list can only get shorter: a part in it that has a guide is a fault, and no new part comes in. Step DS-2 empties it. repos: the public repos that a line of `seen` can name.",
-  "gaps": ["card", "meter", "queued-switch", "row", "step-grid", "touch-pad"],
+  "about": "gaps: the parts that have a contract and no guide yet. It is empty since step DS-2 and stays empty, so rule 7 is a fault: a new part brings its guide. repos: the public repos that a line of `seen` can name.",
+  "gaps": [],
   "repos": ["4rk4d3", "esc", "groovebox", "learning", "portfolio", "ram", "rdr", "rstr", "wado-ryu"]
 }

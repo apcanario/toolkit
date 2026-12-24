@@ -10,14 +10,14 @@
 <input data-el="field" id="name" type="text" value="Saturday market" autocomplete="off">
 </div>
 </dialog>
-<p>The list is “Saturday market”.</p>
+<p id="said">The list is “Saturday market”.</p>
 
 <script type="module">
 import './lib/button.js';
 import './lib/sheet.js';
 import { mount } from './lib/core.js';
 
-const sheet = document.querySelector('[data-part="sheet"]'), said = document.querySelector('[data-part="sheet"] ~ p');
+const sheet = document.querySelector('[data-part="sheet"]'), said = document.querySelector('#said');
 // Done, a tap beside it and the way back: each of them ends in `close`, so what was typed is kept
 sheet.addEventListener('close', () => { said.textContent = `The list is “${document.querySelector('[data-el="field"]').value.trim() || 'No name'}”.`; });
 mount(document);

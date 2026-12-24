@@ -13,6 +13,7 @@
     { "say": "there are two to five steps, and each has a name", "instead": "choice", "why": "then all names are in sight, and one tap is enough" },
     { "say": "one finger sets two amounts at the same time", "instead": "touch-pad", "why": "two lines need two drags" },
     { "say": "the app changes the value, and nobody else", "instead": "meter", "why": "a line with a thumb asks for a finger" },
+    { "say": "a person goes one on or one back, and looks at each", "instead": "pager", "why": "a drag passes over ten of them before one sees the first" },
     { "say": "a person picks a least and a most on one line", "instead": "none", "why": "there is one thumb. Take two sliders with a name each, \"From\" and \"To\"" }
   ],
   "app_gives": [
@@ -43,6 +44,6 @@
     "the keys and the fill turn from right to left with the native range; the drawing of the looks is not tested so",
     "no person has tested it with a screen reader"
   ],
-  "related": ["dial", "choice", "meter"],
+  "related": ["dial", "choice", "meter", "pager"],
   "status": { "state": "stable", "since": "034ebda", "reviewed": null }
 }

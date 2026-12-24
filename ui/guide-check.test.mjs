@@ -5,16 +5,14 @@ import assert from 'node:assert/strict';
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { check, guides, KNOWN, LIB, line, needed } from './guide-check.mjs';
 
 const known = () => JSON.parse(readFileSync(KNOWN, 'utf8'));
-// the parts that had no guide on the day of the check. A new part is not among them: it brings its guide
-const FIRST = ['button', 'card', 'choice', 'dial', 'disclosure', 'field', 'meter', 'pager', 'queued-switch', 'row', 'sheet', 'slider', 'step-grid', 'switch', 'toast', 'touch-pad'];
 
 test('the guides are clean', () => assert.deepEqual(check().faults.map(line), []));
-test('the list of known gaps only gets shorter', () => assert.deepEqual(known().gaps.filter(p => !FIRST.includes(p)), [], 'write its guide: ui/guide.md'));
+test('the list of known gaps is empty and stays empty: a new part brings its guide', () => assert.deepEqual(known().gaps, [], 'write its guide: ui/guide.md'));
 
 const TABS = 'parts/tabs.guide.json', PAN = 'instruments/handpan.guide.json';
 /** The faults of a copy of the library in which `plant` changed something. */
@@ -46,7 +44,7 @@ planted('1, a known gap that has a guide', ({ list }) => list.gaps.push('tabs'),
 planted('1, a known gap that is no part', ({ list }) => list.gaps.push('menu'), ['ui/guide-known.json', 'gaps: "menu"', 'rule 1', 'take it out']);
 planted('1, a guide with no contract', ({ write }) => write('parts/tab.guide.json', '{}'), ['ui/lib/parts/tab.guide.json', 'rule 1', 'the name of a contract']);
 planted('2, instead names nothing', tabs(g => { g.not_when[1].instead = 'choise'; }), ['ui/lib/parts/tabs.guide.json', 'not_when[1].instead', 'rule 2', '"choise" is no part', 'choice']);
-planted('2, instead names a form that nobody has written', tabs(g => { g.not_when[1].instead = 'dial:fader'; }), [TABS, 'not_when[1].instead', 'rule 2', 'write "dial"']);
+planted('2, instead names a form that nobody has written', ({ list, drop, edit }) => { drop('parts/pager.guide.json'); list.gaps.push('pager'); edit(TABS, g => { g.not_when[1].instead = 'pager:dots'; }); }, [TABS, 'not_when[1].instead', 'rule 2', 'write "pager"']);
 planted('2, instead names a form that is not there', ({ edit }) => { edit(PAN, g => { g.forms = [{ name: 'slide', is: 'Bands to slide over.' }]; }); edit(TABS, g => { g.related.push('handpan:bands'); }); }, [TABS, 'related[3]', 'rule 2', 'handpan:slide']);
 planted('2, a native element that does nothing', tabs(g => { g.not_when[0].instead = 'native:div'; }), [TABS, 'not_when[0].instead', 'rule 2', 'select']);
 planted('2, related names nothing', tabs(g => { g.related[0] = 'menu'; }), [TABS, 'related[0]', 'rule 2', '"menu" is no part']);
@@ -61,13 +59,10 @@ planted('4, a key of the keyboard in the text', tabs(g => { g.access[0] = 'Enter
 planted('5, a file that is not there', ({ drop }) => drop('parts/tabs.bad-menu.html'), [TABS, 'examples[1].markup', 'rule 5', 'write ui/lib/parts/tabs.bad-menu.html']);
 planted('6, a sentence that is too long', tabs(g => { g.is = `${'Views '.repeat(24)}.`; }), [TABS, 'is', 'rule 6', '145 letters', '140']);
 planted('6, the first example is a bad one', tabs(g => { g.examples.reverse(); }), [TABS, 'examples[0].good', 'rule 6', 'put a good one first']);
-planted('7, a part that nobody finds, when the list of gaps is empty', ({ list, edit, drop, write }) => {
-  // a library of three parts that all have a guide, and nothing sends a person to the pager
-  for (const part of list.gaps) if (part !== 'pager') drop(`${['dial', 'meter', 'queued-switch', 'step-grid', 'touch-pad'].includes(part) ? 'instruments' : 'parts'}/${part}.json`);
-  list.gaps = [];
-  edit(TABS, g => { g.not_when = [{ say: 'a person plays', instead: 'handpan', why: 'it sounds' }]; g.related = []; write('parts/pager.guide.json', JSON.stringify({ ...g, part: 'pager' })); });
-  edit(PAN, g => { g.not_when = [{ say: 'a person looks', instead: 'tabs', why: 'it shows' }]; g.related = []; });
-}, ['ui/lib/parts/pager.guide.json', 'the file', 'rule 7', 'no other guide names pager', 'related']);
+/** No guide sends a person to the pager any more. */
+const hide = edit => { for (const { part, folder } of guides()) if (part !== 'pager') edit(`${basename(folder)}/${part}.guide.json`, g => { const other = to => to.split(':')[0] !== 'pager'; g.related = g.related.filter(other); g.not_when = g.not_when.filter(n => other(n.instead)); }); };
+planted('7, a part that nobody finds', ({ edit }) => hide(edit), ['ui/lib/parts/pager.guide.json', 'the file', 'rule 7', 'no other guide names pager', 'related']);
+test('7 is no fault while a guide is missing: it could be the one that names the part', () => assert.deepEqual(faults(({ list, edit, drop }) => { hide(edit); drop('parts/card.guide.json'); list.gaps.push('card'); }).map(line), []));
 
 planted('form, a key that is not there', tabs(g => { delete g.limits; }), [TABS, 'limits', 'form', 'the known holes']);
 planted('form, a key that no guide has', tabs(g => { g.not_when[0].case = 'x'; }), [TABS, 'not_when[0].case', 'form', 'say, instead, why']);
