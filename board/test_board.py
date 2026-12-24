@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import board  # noqa: E402
@@ -127,6 +128,22 @@ class Check(Base):
         code, out = run("--repo", self.repo, "claim", "02", "--session", "s2")
         self.assertEqual(code, 1)
         self.assertIn("one at a time", out)
+
+    def test_a_claim_names_the_branch_and_never_a_session(self):
+        subprocess.run(["git", "init", "-q", "-b", "row/7", str(self.repo)], check=True)
+        self.add("a", size="S", done_when="x", state="ready")
+        self.add("b", size="S", done_when="x", state="ready")
+        planted = "0a1b2c3d-1111-2222-3333-444455556666"
+        with unittest.mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": planted}):
+            self.assertEqual(run("--repo", self.repo, "claim", "01")[0], 0)
+        text = (self.repo / "backlog" / "01-a.md").read_text()
+        self.assertIn("claim: row/7 2027-", text)
+        self.assertNotIn(planted, text)
+        for bad in (planted, "session_01AbCdEfGhIjKl"):
+            code, out = run("--repo", self.repo, "claim", "02", "--session", bad)
+            self.assertEqual(code, 1)
+            self.assertIn("looks like a session id", out)
+        self.assertEqual(self.items()[1]["state"], "ready")
 
     def test_old_claim_fails_and_goes_back_to_ready(self):
         self.add("a", state="doing", claim="s1 2027-01-09T11:59:00Z")

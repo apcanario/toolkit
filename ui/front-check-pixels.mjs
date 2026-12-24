@@ -35,11 +35,28 @@ const span = (img, r, inset = 0) => ({ x0: Math.max(0, Math.round(r.x + inset)),
 const inside = (r, x, y) => x >= r.x - 1 && x <= r.x + r.w && y >= r.y - 1 && y <= r.y + r.h;
 
 /** How many pixels of `r` have another colour in the two pictures: more than 8 of 255 in one channel. */
-export function changed(a, b, r) {
+export function changed(a, b, r, steps = 8) {
   const { x0, y0, x1, y1 } = span(a, r);
   let count = 0;
-  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const p = at(a, x, y), q = at(b, x, y); if (Math.max(Math.abs(p[0] - q[0]), Math.abs(p[1] - q[1]), Math.abs(p[2] - q[2])) > 8) count++; }
+  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const p = at(a, x, y), q = at(b, x, y); if (Math.max(Math.abs(p[0] - q[0]), Math.abs(p[1] - q[1]), Math.abs(p[2] - q[2])) > steps) count++; }
   return count;
+}
+/** How many pixels differ with no colour: the light of the two is 40 of 255 apart. */
+export function greyed(a, b) {
+  let count = 0;
+  const grey = ([r, g, b]) => .2126 * r + .7152 * g + .0722 * b, w = Math.min(a.w, b.w), h = Math.min(a.h, b.h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (Math.abs(grey(at(a, x, y)) - grey(at(b, x, y))) > 40) count++;
+  return count;
+}
+/** Which way a small drawing points beside another picture of it: 'mirrored', 'same', or null when it looks the same from both sides. A pixel or two to the side do not count. */
+export function turned(a, b) {
+  const w = Math.min(a.w, b.w), h = Math.min(a.h, b.h), least = to => Math.min(...[-2, -1, 0, 1, 2].map(by => {
+    let count = 0;
+    for (let y = 0; y < h; y++) for (let x = 3; x < w - 3; x++) { const p = at(a, x, y), q = at(b, to(x) + by, y); if (Math.max(Math.abs(p[0] - q[0]), Math.abs(p[1] - q[1]), Math.abs(p[2] - q[2])) > 60) count++; }
+    return count;
+  }));
+  const same = least(x => x), mirrored = least(x => b.w - 1 - x);
+  return Math.abs(same - mirrored) < 6 ? null : same < mirrored ? 'same' : 'mirrored';
 }
 /** The contrast that `area` pixels of the change have or pass: a mark that came. */
 export function change(a, b, r, area) {

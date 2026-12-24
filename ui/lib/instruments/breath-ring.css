@@ -1,0 +1,13 @@
+/* Where all of a breath ring is, the same in each look. The part fills a box that is a size container (a stage of the app, a tile of a look): the ring is as wide
+   as the smaller side of it and stands in its middle; it is drawn from half its size (--at: 0) to its whole size (--at: 1), with a transform and no new layout.
+   The word is in the middle, the line under it. A look draws the ring (line, material, light) and sets the type.
+   From esc (github.com/apcanario/esc at 070c8f4, style.css:93-101). */
+[data-part="breath-ring"]:not([data-form]) { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--breath-ring-gap, 6px); pointer-events: none; }
+[data-part="breath-ring"] > [data-el="ring"] { position: absolute; left: 50%; top: 50%; width: min(100cqw, 100cqh); aspect-ratio: 1; margin: calc(min(100cqw, 100cqh) / -2) 0 0 calc(min(100cqw, 100cqh) / -2); border-radius: 50%;
+  transform: scale(calc(.5 + .5 * var(--at, 0))); will-change: transform;
+  /* the ring alone takes a touch: a tap on it is the app's (stop) */
+  pointer-events: auto; touch-action: manipulation; }
+[data-part="breath-ring"] > :is([data-el="word"], [data-el="text"]) { position: relative; pointer-events: none; }
+[data-part="breath-ring"] > [data-el="word"]:empty { display: none; }
+/* the small form: the ring itself, round a thing of the app, which gives it its place and its size. It takes no touch */
+[data-part="breath-ring"][data-form="halo"] { border-radius: 50%; pointer-events: none; }

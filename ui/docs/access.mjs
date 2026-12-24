@@ -29,6 +29,9 @@ const front = { contrast: FRONT('contrast'), focus: FRONT('focus'), size: FRONT(
 const still = { focus: away('it takes no focus'), size: away('nobody taps it'), keys: away('it has no key') };
 const group = { wcag: held(T('board-instruments'), 'axe finds no fault in the group, in any look and mode') };
 const AXE_ONLY = partly(T('board-instruments'), 'axe finds no fault in the group, in any look and mode', 'the words by axe, which does not measure words on a gradient or a picture. Marks and lines are not measured');
+const beside = { contrast: FRONT('contrast'), focus: FRONT('focus'), size: FRONT('hit size'), motion: FRONT('motion'), wcag: none('axe does not look at the page of these parts') };
+const HANDBOOK_WORDS = partly(T('lib-handbook'), 'each word has 4.5 to 1 against what is behind it, 3 to 1 when it is large, also on a choice that is on and on one that leads to nothing', 'the words are measured in each look; the marks and the edges differ with no colour, and their 3:1 is not measured');
+const HANDBOOK_SIZE = held(T('lib-handbook'), 'each target is 44 px or more and takes the finger, no word is cut or out of its place, and all looks have the same targets in the same columns');
 const SEEN = (f, test) => partly(T(f), test, 'a mark is seen in each look; its 3:1 is not measured');
 
 /** For each part: its cells, and for each key of its contract the test that presses it, or what no test presses. */
@@ -65,6 +68,26 @@ export const HELD = {
   bloom: { ...group, contrast: AXE_ONLY, focus: SEEN('lib-radar', 'the bloom and the strip: what was and what comes, a stage, a line, a step of the chord and the bass differ with no colour; the focus and "off" have a mark'), size: held(T('lib-radar'), 'three parts in each look, one layout to 2 %, each target takes a finger 22 px to each side, and it asks for nothing'), motion: none(),
     keys: { ...Object.fromEntries(['ArrowLeft, ArrowRight', 'ArrowUp, ArrowDown', 'Home, End'].map(k => [k, 'bloom, keys and words: left and right are the stage, up and down the line, the focus goes to the range that moves, and each range says its words'])), Tab: ['', 'Tab, that it is one stop'] }, file: 'lib-radar' },
   strip: { ...group, ...still, contrast: AXE_ONLY, motion: none() },
+
+  // the parts of the handbook (step I9): the page of docs/plans/i9/ has them in each look
+  'task-cards': { ...group, contrast: HANDBOOK_WORDS, focus: none('the mark on the head of a card is not looked at'), size: HANDBOOK_SIZE, motion: none(),
+    keys: { Tab: 'with keys: Tab goes from card to card, Enter and Space open and close; the app can refuse', 'Enter, Space': 'with keys: Tab goes from card to card, Enter and Space open and close; the app can refuse' }, file: 'lib-tasks' },
+  'role-rows': { ...group, contrast: HANDBOOK_WORDS, focus: none('the mark on the key is not looked at'), size: HANDBOOK_SIZE, motion: none(), keys: none('no test presses Tab, Enter or Space on the key: all are native') },
+  facets: { ...group, contrast: HANDBOOK_WORDS, focus: partly(T('lib-handbook'), 'a choice that is on or leads to nothing, a card that is open, and the focus', 'the mark on a choice is seen in each look; its 3:1, and the mark on a group, are not measured'), size: HANDBOOK_SIZE, motion: none(),
+    keys: { ...Object.fromEntries(['Tab', 'ArrowRight, ArrowLeft, ArrowDown, ArrowUp'].map(k => [k, 'with keys: the arrows choose in a group that takes one and step over what leads to nothing; in a group of many each choice is a stop'])), 'Enter, Space': 'a search is a group: it waits for the end of a word, needs all words, and knows no accents and no capitals; Enter shows the list', Escape: ['', 'Escape in the sheet of the filter'] }, file: 'lib-facets' },
+  ladder: { ...group, contrast: HANDBOOK_WORDS, focus: none('the mark on a stage is not looked at'), size: HANDBOOK_SIZE, motion: none(),
+    keys: { ...Object.fromEntries(['ArrowDown, ArrowUp', 'Home, End'].map(k => [k, 'keys: the arrows, Home and End go from stage to stage, Enter opens; the app can refuse'])), Tab: ['', 'Tab from stage to stage'], 'Enter, Space': ['keys: the arrows, Home and End go from stage to stage, Enter opens; the app can refuse', 'Space'] }, file: 'lib-ladder' },
+
+  // the parts beside the switchboard (step LIB-EM): the front check opens them in each look too, and axe has not seen them
+  'tick-row': { ...beside, keys: away('a native button: Enter and Space are a tap') },
+  'edit-list': { ...beside, keys: { Enter: 'list to edit: rename, move, remove, undo, add; the focus stays with the hand', Tab: ['', 'Tab from field to button'] }, file: 'lib-beside' },
+  'grouped-list': { ...beside, keys: { 'Enter, Space': ['grouped list: the rest of one group, with the focus on the first row that comes; rows that come later count', 'Space'] }, file: 'lib-beside' },
+  'long-press': { ...beside, keys: { 'ContextMenu, Shift+F10': 'long press: a hold, a key, and what is no hold; also on a tick row, which does not tick then' }, file: 'lib-beside' },
+  fit: { ...beside, keys: away('the contract names no key') },
+  'hidden-controls': { ...beside, keys: partly(T('lib-beside'), 'hidden controls: a touch on a free place hides, a touch brings back and does nothing else, the seconds hide, a no is asked again, a key brings back with the focus', 'one key of all is pressed: Enter') },
+  bands: { ...beside, keys: { ...Object.fromEntries(['ArrowUp, ArrowRight', 'ArrowDown, ArrowLeft', 'Home, End', 'Enter, Space'].map((k, i) => [k, ['bands: keys, the click of a screen reader, a note of the app, a part that the app draws', ['ArrowRight', 'ArrowLeft', '', 'Space'][i]]])), 'Home, End': 'bands: keys, the click of a screen reader, a note of the app, a part that the app draws', Tab: ['', 'Tab, that it is one stop'] }, file: 'lib-beside' },
+  'breath-ring': { ...beside, keys: away('the contract names no key') },
+  scenes: { ...still, contrast: none('a picture behind other things: nobody measured the words that lie on it'), motion: none(), wcag: none() },
 };
 
 /** The contracts, {part: {contract, reviewed}}. */

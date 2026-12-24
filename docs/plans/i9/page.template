@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Handbook</title>
+<style>
+{{css}}
+{{faces}}
+</style>
+{{lib}}
+{{sheets}}
+</head>
+<body>
+<header><h1>Handbook</h1><div role="group" aria-label="Page"><select id="jump" aria-label="Go to a look">{{jumps}}</select><button id="dark" type="button" aria-pressed="false">Dark</button></div></header>
+<p class="how">Tap Filter and choose: each choice says how many tasks are left with it. Tap a task to open it, and as many as you like. On the ladder, tap a stage, and go to the next one from there.</p>
+<main>
+{{body}}
+</main>
+<script>
+{{script}}
+</script>
+</body>
+</html>

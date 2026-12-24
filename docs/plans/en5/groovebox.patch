@@ -1,0 +1,115 @@
+groovebox (apcanario/groovebox) on the engine file-out of step EN5: a proof, made on 52dfc4d. In a clone of groovebox:
+    python3 <toolkit>/ui/take.py --engines file-out --into src/engines     from main of the toolkit, after the merge: file-out.js, the other engines (the same bytes), lock.json
+    git apply --index <toolkit>/docs/plans/en5/groovebox.patch             the rest: the copy src/ui/file-out.js and its test go, App.tsx and two plants follow
+    npm run front && npm run front -- plant
+It is item 149 of the board of groovebox. The session writes the changelog and the board; they are not in this patch.
+
+diff --git a/src/ui/App.tsx b/src/ui/App.tsx
+index f769a13..cd5a7b3 100644
+--- a/src/ui/App.tsx
++++ b/src/ui/App.tsx
+@@ -11,7 +11,7 @@ import type { Keeper } from "../store/keeper.ts";
+ import { Sheet, useLongPress, useVerticalDrag } from "./components.tsx";
+ import { startFit } from "./fit.ts";
+ import { holdAwake } from "./awake.ts";
+-import { canShare as canShareFiles, save as saveFile, share as shareFiles } from "./file-out.js";
++import { canShare as canShareFiles, save as saveFile, share as shareFiles } from "../engines/file-out.js";
+ import { stopInBackground } from "./background.ts";
+ import { nativeSave, nativeShare, takeBridge } from "./takeOut.ts";
+ import { DrawnIcon, Icon } from "./icons.tsx";
+@@ -164,7 +164,7 @@ function TakeSheet({ take, onClose }: { take: NamedTake; onClose: () => void })
+       void native(() => nativeSave(bridge, file, take.name), "Saving…");
+       return;
+     }
+-    // GRV-1: the download and the share sheet are the engine file-out (src/ui/file-out.js).
++    // GRV-1: the download and the share sheet are the engine file-out (src/engines/file-out.js).
+     saveFile(file);
+     setMsg("Saved to Downloads.");
+   };
+diff --git a/src/ui/file-out.js b/src/ui/file-out.js
+deleted file mode 100644
+index d5b1013..0000000
+--- a/src/ui/file-out.js
++++ /dev/null
+@@ -1,45 +0,0 @@
+-// File out: a file that the app made leaves the app. Shared with the share sheet of the phone, or saved as a download.
+-
+-/**
+- * Can the phone share these files? Ask it before you show a share button.
+- * @param {File[]} files the files themselves, or one of the same kind: the browser looks at their type
+- * @returns {boolean} true when share() can open the share sheet with them
+- */
+-export function canShare(files) {
+-  try {
+-    const nav = globalThis.navigator;
+-    return typeof nav?.canShare === 'function' && typeof nav.share === 'function' && nav.canShare({ files }) === true;
+-  } catch { return false; }
+-}
+-
+-/**
+- * Opens the share sheet of the phone with the files. Call it in a tap: a browser refuses it elsewhere.
+- * @param {File[]} files
+- * @param {{ title?: string, text?: string }} [about] what the share sheet may show beside the files
+- * @returns {Promise<boolean>} true when the person shared; false when they left the sheet, the browser refused, or there is no share
+- */
+-export async function share(files, about) {
+-  try {
+-    await globalThis.navigator.share({ ...about, files });
+-    return true;
+-  } catch { return false; }
+-}
+-
+-/**
+- * Saves one file as a download, with the name of the file. Call it in a tap.
+- * @param {File} file
+- * @param {number} [keep] milliseconds until the address of the file is given back: a slow phone needs it for that long to copy the file
+- * @returns {boolean} true when the download was started; false where there is no page to start it from
+- */
+-export function save(file, keep = 60000) {
+-  const doc = globalThis.document, urls = globalThis.URL;
+-  if (!doc?.createElement || !doc.body || typeof urls?.createObjectURL !== 'function') return false;
+-  const url = urls.createObjectURL(file), a = doc.createElement('a');
+-  a.href = url;
+-  a.download = file.name;
+-  doc.body.appendChild(a); // some browsers start no download from a link that is not in the page
+-  a.click();
+-  a.remove();
+-  setTimeout(() => urls.revokeObjectURL(url), keep);
+-  return true;
+-}
+diff --git a/src/ui/file-out.test.ts b/src/ui/file-out.test.ts
+deleted file mode 100644
+index ca81ee3..0000000
+--- a/src/ui/file-out.test.ts
++++ /dev/null
+@@ -1,14 +0,0 @@
+-/**
+- * GRV-1: src/ui/file-out.js is the engine `file-out`, written in the form of the toolkit's engines in
+- * docs/plans/grv-1/engines/file-out/ (its interface file and its interface test are there). The toolkit does not hold it
+- * yet, so it has no lock: this test holds the copy of the app equal to that file, byte for byte. When the toolkit has
+- * the engine: take it into src/engines/ with take.py, and delete this copy and this test.
+- */
+-import { readFileSync } from "node:fs";
+-import { expect, it } from "vitest";
+-
+-it("the app's file-out.js is the engine of docs/plans/grv-1/engines/file-out/, byte for byte", () => {
+-  const here = readFileSync(new URL("./file-out.js", import.meta.url));
+-  const there = readFileSync(new URL("../../docs/plans/grv-1/engines/file-out/file-out.js", import.meta.url));
+-  expect(here.equals(there)).toBe(true);
+-});
+diff --git a/tests/front/plants.mjs b/tests/front/plants.mjs
+index 2d18320..08a8e32 100644
+--- a/tests/front/plants.mjs
++++ b/tests/front/plants.mjs
+@@ -33,9 +33,9 @@ export const PLANTS = [
+   { name: 'a sheet has no name', files: parts('el.setAttribute("aria-label", name);', 'void name;'), feel: ['take: Save MP3'] },
+   { name: 'the newest sheet lies on top', files: parts('if (!(el.compareDocumentPosition(d) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;', 'if (el !== null) continue;'), see: ['p390 sheet section over a sheet of a take'] },
+   { name: 'the dialog keeps the edge that the browser gives it', files: edit('src/style.css', '  border: 0;\n  color: inherit;', '  color: inherit;'), see: ['p390 sheet songs'] },
+-  { name: 'the saved file has another name', files: edit('src/ui/file-out.js', 'a.download = file.name;', "a.download = 'take.mp3';"), feel: ['take: Save MP3'] },
++  { name: 'the saved file has another name', files: edit('src/engines/file-out.js', 'a.download = file.name;', "a.download = 'take.mp3';"), feel: ['take: Save MP3'] },
+   { name: 'the share has no title', files: app('{ title: take.name }', '{ title: "" }'), feel: ['take: Save MP3'] },
+-  { name: 'the address of a saved file is kept for 6 s', files: edit('src/ui/file-out.js', 'setTimeout(() => urls.revokeObjectURL(url), keep);', "setTimeout(() => { urls.revokeObjectURL(url); console.error('gone'); }, keep / 10);"), feel: ['take: Save MP3'] },
++  { name: 'the address of a saved file is kept for 6 s', files: edit('src/engines/file-out.js', 'setTimeout(() => urls.revokeObjectURL(url), keep);', "setTimeout(() => { urls.revokeObjectURL(url); console.error('gone'); }, keep / 10);"), feel: ['take: Save MP3'] },
+   { name: 'the mode is not stored', files: edit('src/ui/mode.ts', 'storage?.setItem(KEY, mode);', 'void storage;'), feel: ['mode:'] },
+   { name: 'the screen lock is not given back at stop', files: edit('src/engines/wake-lock.js', 'try { await had?.release(); }', 'try { void had; }'), feel: ['wake lock:'] },
+   { name: 'the tempo moves faster under the finger', files: app('(v) => (engine.bpm = v), 1, 400)', '(v) => (engine.bpm = v), 1, 300)'), feel: ['tempo:'] },

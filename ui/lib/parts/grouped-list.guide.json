@@ -1,0 +1,24 @@
+{
+  "part": "grouped-list",
+  "is": "Rows under their headings, the first few of each group in view, and one button for each group that brings the older ones.",
+  "use_when": [
+    {"say": "things wait in some groups, and the newest are what a person looks for", "seen": "ram www/js/app.js: parkedGroup(), five rows and \"+N older\", at 95a79eb"},
+    {"say": "one list in a sheet must stay short", "seen": "ram www/js/app.js: lookInParked(), at 95a79eb"}
+  ],
+  "not_when": [
+    {"say": "each group must open and close", "instead": "disclosure", "why": "here a heading is no button, and the first rows are always in view"},
+    {"say": "a person looks for one row by its words", "instead": "native:input", "why": "a search finds it; a button that shows more does not"},
+    {"say": "all rows have the same weight", "instead": "row", "why": "steps or an index must not hide their end"},
+    {"say": "the rows come from a server, page after page", "instead": "pager", "why": "the button shows all that is left, one time"}
+  ],
+  "app_gives": ["the groups and the rows in their order", "the words of the button, with {n} for the number", "with data-controlled: the rows, after partchange, and a promise in e.detail.until"],
+  "words": ["the button says how many and what they are: \"+2 older\"", "a heading is a noun"],
+  "examples": [
+    {"name": "two groups that wait", "good": true, "markup": "grouped-list.waiting.html", "why": "the newest two of each are enough on most days"},
+    {"name": "the steps of a recipe", "good": false, "markup": "grouped-list.bad-steps.html", "why": "a person needs each step: nothing may be hidden"}
+  ],
+  "access": ["the button goes away when it is used, and the focus goes to the first row that came", "a hidden row is hidden for a screen reader too", "headings are real headings, so a person can jump from group to group"],
+  "limits": ["there is no way back to the short list in the part", "rows that nobody can focus take no focus: then it is lost with the button"],
+  "related": ["row", "disclosure", "tick-row"],
+  "status": {"state": "trial", "since": "014954e", "reviewed": null}
+}

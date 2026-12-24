@@ -1,0 +1,15 @@
+/* The touch pad is a scale with two arms on a checked cloth: a mark at each tenth along the foot and the side, a pointer on each, and an orange where they meet.
+   You read: --x and --y, 0 to 1, on the part (the value) and on each finger (its place); data-down on a finger; data-focus="x" or "y" on the part. */
+.plate { --mark: color-mix(in srgb, var(--line) 80%, var(--plate)); border-radius: calc(2 * var(--corner)); background: var(--plate); }
+.plate::before { --check: color-mix(in srgb, var(--check-cloth) 8%, transparent); content: ""; position: absolute; inset: 0; border-radius: inherit; background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), var(--mark) 0 10%) 0 100% / 100% 9px no-repeat, repeating-linear-gradient(0deg, transparent 0 calc(10% - 1px), var(--mark) 0 10%) 0 0 / 9px 100% no-repeat, repeating-linear-gradient(90deg, var(--check) 0 10%, transparent 0 20%), repeating-linear-gradient(0deg, var(--check) 0 10%, transparent 0 20%); }
+.plate::after { content: ""; position: absolute; inset: 0; border: var(--weight) solid var(--line); border-radius: inherit; }
+.over { position: absolute; background: var(--thin); } .over.wide { left: 0; right: 0; bottom: calc(var(--y) * 100%); height: 1px; } .over.high { top: 0; bottom: 0; left: calc(var(--x) * 100%); width: 1px; }
+.over::before { content: ""; position: absolute; background: var(--pointer); } .over.wide::before { left: 2px; top: -8px; width: 15px; height: 17px; clip-path: polygon(0 0, 100% 50%, 0 100%); } .over.high::before { bottom: 2px; left: -8px; width: 17px; height: 15px; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.dot { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 30px; height: 30px; translate: -50% 50%; border: 2px solid var(--text); border-radius: 50%; background: radial-gradient(circle at 34% 30%, rgb(255 255 255 / .75) 2px, transparent 3px) var(--fruit); }
+.dot::before { content: ""; position: absolute; left: 11px; top: -8px; width: 14px; height: 9px; border: 2px solid var(--text); border-radius: 0 100% 0 100%; background: var(--leaf); }
+.finger { position: absolute; display: none; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 68px; height: 68px; translate: -50% 50%; border: 3px solid var(--accent); border-radius: 50%; } .finger[data-down] { display: block; }
+.plate > .words { padding: 0 var(--unit); background: var(--plate); border-radius: 4px; font-size: var(--small); }
+.plate > .numbers { font-weight: var(--strong); font-variant-numeric: tabular-nums; } .numbers > output + output { margin-inline-start: 12px; }
+[data-focus] > .plate { outline: 3px solid var(--text); outline-offset: 2px; }
+[data-focus="x"] [data-el="x-label"], [data-focus="y"] [data-el="y-label"] { color: var(--ground); background: var(--text); }
+[aria-disabled="true"] > .plate { opacity: .5; } [aria-disabled="true"] .dot { background: none; border-style: dashed; } [aria-disabled="true"] .dot::before { display: none; }

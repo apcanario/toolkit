@@ -8,6 +8,67 @@
 - **A tap was lost after a quick stroke, and it can happen to a person.** The browser takes a stroke that ends while it moves for a throw, also with `touch-action: none`: the next tap, on any button of the page, only stops the throw and gives no `click`. On an overloaded machine 29 of 1680 taps on the queued switch were lost; with no stroke before the tap 0 of 1998. On a page with no library and one button it was 189 of 326, and still a half after 0.8 s. `noThrow()` in `ui/lib/core.js` stops it for step grid, pads, dial, number, fader and handpan: 0 of 1950. Radar, bloom and sphere have it too: **radar.js and bloom.js are one line more than those of rdr, which takes them again.** An app gets it when it takes its parts again (`ui/take.py`).
 - `board.json`: `form`, and the fader comes before the number.
 
+## 2026-12-24 — Steps EN5, DS-4, I9, LIB-EM and TPL-3 together: what one had to know of the other (no version)
+- `ui/front-check.mjs`: the check for a look from outside (DS-4) and the parts beside the switchboard (LIB-EM) are one. These parts are read from right to left and with long words too. What that found is repaired in all 14 looks: the slider with ticks filled from the wrong side, the groups and the numbers of the bands stayed at their side. No line came into `ui/front-known.json`.
+- **A fault of the check, repaired:** it emptied the number of a step and did not give it back, so "the first step of a beat" could not be told from the others. The starter was red with it.
+- `ui/concepts/starter/` draws the six new standard parts and the slider with ticks (`extra.css`); a test asks for each standard part. The starter is no look to take: the site, the browser table and `take.py --look` leave it out.
+- `ui/take.py`: a part brings the parts that it is made of also with a tag and with a look; a look brings `extra.css` with a part that needs it, and the form with ticks comes with the slider.
+- The switchboard has 17 instruments: radar, bloom, strip, then sphere and thread, then the four of the handbook. The contrast test opens a window for as many as there are.
+- `ui/docs/`: the table of access has a line for each of the 13 new parts, and the table of browsers is built again. **The instruments want Safari 17.4 now, before 16.4:** the full filter asks `checkVisibility()`.
+- The template carries the new parts and the engine `file-out` (`template/carry.py`).
+- **What the WebKit of the first run showed, repaired:** what a finger is on could stand up to one pixel away after a card or a stage opened, for Safari scrolls by whole pixels (`place.js`). In rlx the frame of the focus went through the first word of a group and of the key, in each browser.
+- Words that are 40 % longer: some cases in ten looks stood less than 4 px beside the limit and were red in one version of Chromium and green in another. They have room now (a word that has no room breaks), and five lines are out of `ui/front-known.json`.
+- With FIX-AB from `main`: `bands` calls `noThrow()` too, for a quick stroke on it took the next tap away; the test "a throw" has its line. The two new rules of the front check found, and the looks have repaired: the focus frame of the slider with ticks cut its label in 11 looks and in the starter, and that of a row cut the name of its group in rlx and eightbit. The group "Form" is read with longer words and from right to left: five looks give it room.
+- On the site two tables of a page have two names for a screen reader: axe found it on "Make a look". Two tests that opened all pages, or all parts in both modes, are one test for each now: they ran out of their time.
+
+## 2026-12-24 — v0.30.0 (Step TPL-3: a start that waits for nobody, and one job for a small repo)
+**Files that the guard locks changed: each repo with the guard is behind after this.** The paste in `guard/README.md`. What the first product from the template (fnt) found, repaired.
+- **`copier copy` needs no `--trust`:** `copier.yml` has no `_tasks`. What `tasks.py` made is in `template/files/` now, written by the new `template/carry.py` from its one source (guard, gate, board, release path, `lib/`, `engines/`, the ten looks, the lock files of npm); a test is red when a copy is old. The commands that run something (`npm ci`, `npx cap add android`, `git commit`) are visible, and the copy prints them. 27 products (each kind, look and target) are the same as before, apart from what this entry names.
+- `copier update` still needs `--trust`: its script writes the release path, the changelog line and the lock file. It never brings the guard or the copies with a lock, as before.
+- **`npm ci` with a carried lock file** in the place of `npm install`: 7.8 s against 21.6 s, both with an empty cache.
+- **One job for a small repo:** `guard/gate-one.yml`. `guard/install.py` chooses it when no change of the repo is worth a split. A split needs **300 measured** seconds of gain (before: 120, and a step with no number counted as 60). Why: `gate/README.md`.
+- **A stopped run holds nothing:** in the `gate.yml` with three jobs the plan and each machine have a group of their own, and the whole run has none.
+- **`board.py claim`** writes the name of the branch, not the session id, and refuses a session id in `--session`.
+- **Starter files:** no name of a private repo, no name of a model (`model:` is empty; only the table in `board.py` has the names). New question `own_slices`: the board then starts without "plan the slices" and without the example slice, and has an item for the nightly run. `npm run shot` writes in `.media/`, which no test empties. `.gitleaks.toml` is in the lists of the gate, also for `adopt.py`.
+- `drift/`: the router text of a repo says "the vault" where the standard names the private repo; `--fix` writes it so. A change of a carried file alone makes no product "behind".
+- `template/README.md`: "From go to a green repo", one path for an empty public repo.
+
+## 2026-12-24 — Step LIB-EM: ten parts of esc and ram, in all 14 looks (no version)
+- New in `ui/lib/`: `tick-row`, `edit-list`, `grouped-list`, `long-press`, `fit`, `hidden-controls`, and the instruments `bands`, `breath-ring` (with its small form `halo`) and `scenes`. Each has its contract, bare markup, guide and a bad example. The behaviour is that of the apps byte for byte, but for `fit`.
+- **`slider.js` has ticks as an option**, `data-ticks="10"`: `partchange` with `tick`, `from`, `value`, and `data-held` while a finger is on it. A slider with no `data-ticks` sends nothing and gets no new attribute.
+- **`fit.js` repaired:** `scrollWidth` is a whole number, so words that were a part of a pixel too wide "fitted", and the browser cut them with three dots: in 26 of 240 cases in the look of ram (two names, 120 widths).
+- `handpan.css`: `data-room="none"` on the part gives a pan as large as its box, for an app with a stage of its own. Without it nothing changes.
+- Each look draws them in `extra.css`, `markup/<part>.html` and `instruments/`. They are not on the switchboard: its twelve tiles have a fixed layout. To play: `docs/plans/lib-em/ten.html`.
+- `ui/front-check.mjs` looks at them too, as at the others; a look can leave them out. The design tools ask a new product for the twelve parts of the switchboard only, as before.
+- What esc and ram do to take them, tried on copies of both: `docs/plans/lib-em/apps.md`.
+
+## 2026-12-24 — Step I9: the task cards, the role rows, the full filter and the ladder (no version)
+- `ui/lib/instruments/task-cards.js`, `role-rows.js`, `facets.js` and `ladder.js`, with layout, contract, bare markup and guide, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. What each look draws, and from which line: part 12 of `docs/plans/2026-12-23-components.md`.
+- `ui/lib/instruments/place.js`: what the finger is on stays where it is when something opens or closes; an address opens a thing; print shows all that folds.
+- `ui/take.py` brings the parts that a part is made of. `"drawn_in"` in a contract: one drawing file of a look for more than one part.
+- On the switchboard: four more instruments, with invented tasks (`ui/gallery/board_tasks.js`). A site that copies the board needs `board_tasks.js` with the other files of the board.
+- The switchboard: a change of look leaves out the tiles that nobody sees until they have their look, and a tile behind the bar at the foot of a phone is one of them. In Safari a tile of an instrument keeps the focus in a change of look.
+- The guides: lines in `which.md`, hands in `prove.mjs` and a place on `docs/plans/ds-2/guides.html` for the four. choice, disclosure and pager name the new parts.
+- `docs/plans/i9/handbook.html`: the page for the phone. `docs/plans/i9/faults.mjs`: planted faults, each found (`faults.txt`).
+
+## 2026-12-24 — Step DS-4: how somebody else makes a look (no version)
+- `ui/concepts/starter/`: a plain look with all 12 parts and all eight instruments, light and dark, also from right to left. It is what a new look starts from, and it is on no switch: `"starters"` in `ui/gallery/board.json`.
+- `ui/docs/pages/make-a-look.md`: the recipe. Level 1, a tint: five decisions. Level 2, a look: twelve decisions, the rule of the instruments, the rule of the signature.
+- `ui/front-check.mjs <folder> --all`, for a folder anywhere on the disk: the instruments with the bare part as the model, "a tint, not a look" against the looks of this repo, one run in WebKit, the licence of each typeface, right to left, words 40 % longer, and `<name>-check.html` with a picture of each fault, its repair in words, and each control in each state. `--part` takes an instrument too. `--page <file>`.
+- `ui/front-check-live.py <folder>`: all parts of a look live, in one file.
+- For the looks of this repo `right to left`, `long words`, `licence`, `token`, `json` and `dropped` run in CI too. `ui/front-known.json` has the 128 lines of the day: 57 right to left, 39 long words, 32 others. A folder outside the repo gets the new rules only with `--all` (`design/` calls it without).
+- Two holes of the old check, repaired for all: words that one can see through (`rgb(… / .3)`) were measured in the full ink of their parent, and an empty `components.css` passed.
+- The page of the check says its charset: "♭" was measured as three other letters before.
+- `docs/plans/ds-4/`: `theming.html`, two looks that fresh makers invented with the recipe alone, and `webkitgtk.mjs`, the check in the WebKit of Ubuntu.
+
+## 2026-12-24 — Step EN5: file out, and the strips of `pixelStage` in line (no version)
+- **`engines/file-out/`**, from `docs/plans/grv-1/engines/` of groovebox at `52dfc4d`: `canShare(files)`, `share(files, about?)`, `save(file, keep?)`. The module and its test keep their bytes. No file for the phone app: a WebView has no download and no share.
+- `docs/plans/en5/groovebox.patch` and `rstr.patch`: the two apps on it, after `take.py`. The front proof of each app is equal: 97 states and 73 cases in groovebox; 96 states, 99 cases and 43 exported files in rstr.
+- One thing in the notes of groovebox is not so: in rstr the `try` of Share cannot go. The files are made inside it, and one that fails would leave the sheet busy.
+- **`pixelStage`, a fault:** the strips above and under the picture were stretched over the whole width of the canvas, so they stood beside the picture where pixels are left at its sides (at 393 by 873 with a ratio of 3: 3,198 wrong pixels of the screen, now 0). They go from `x` over `w * k`, and each corner has the pixel in it. Found in the game Pool of rlx, its item 29. No call has changed, `interface` stays 1.
+- `docs/plans/en5/page.mjs`: both in a real Chromium, by hand.
+- The template offers `file-out`. Its tests take 512 sets of engines.
+
 ## 2026-12-24 — The browser tests on more machines (no version)
 - `ci.yml`, job `board`: the tests of Chromium run in two parts and those of WebKit in four, each on a machine of its own. WebKit was stopped at its limit of 20 minutes with 480 tests, none of them red. No test is dropped: the parts together are all of them, and the time of a swap is still measured with no other test beside it.
 

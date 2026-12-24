@@ -1,0 +1,99 @@
+found  a card moves away from the finger when the page gets shorter
+       lib-tasks: in the document › what the finger is on does not move: it opens, and it closes at the end of the page, where the page gets shorter; the empty room goe
+found  what closes over the finger moves it
+       lib-ladder: in the document › a stage opens in its place, one at a time, and what the finger is on does not move, also when a longer one over it closes
+found  in Safari a head stays a pixel away
+       lib-ladder: in the document › in a browser that scrolls by whole pixels, as Safari, the head stays too: it is never a pixel away
+found  a head that is stuck to the top jumps when its card closes
+       lib-tasks: an address opens one card, at the start and when it changes: it is at the top and has the focus; an address of something else opens nothing
+found  two changes in one moment leave the page without its own hold
+       lib-tasks: two changes in one moment leave nothing behind on the page; a page whose body scrolls keeps the place too
+found  a box that is not full gets too little room
+       lib-tasks: in a box of its own that scrolls, the card stays too, and the page does not move
+found  the empty room stays for ever
+       lib-tasks: in the document › what the finger is on does not move: it opens, and it closes at the end of the page, where the page gets shorter; the empty room goe
+found  only the page can scroll
+       lib-tasks: in a box of its own that scrolls, the card stays too, and the page does not move
+found  an address opens nothing at the start
+       lib-ladder: an address opens a stage, and print shows all of them open
+found  a new address is not heard
+       lib-tasks: an address opens one card, at the start and when it changes: it is at the top and has the focus; an address of something else opens nothing
+found  print leaves the cards closed
+       lib-ladder: an address opens a stage, and print shows all of them open
+found  after the print all stay open
+       lib-ladder: an address opens a stage, and print shows all of them open
+found  a step of the scale is one too high
+       lib-tasks: role rows: each role has its step in marks and in a word, and a screen reader hears it in words; the key says what each step means, and folds
+found  a screen reader hears no step
+       lib-tasks: in the document › closed, a card says its name, how long, its level and its tags; a tap opens it with what is in it, in order; many are open at the sa
+found  a step that the scale does not have is taken
+       lib-tasks: the app opens, closes and shows some; a card that comes back is as it was; new data keeps what is open; what is in a card comes into the page when it 
+found  the event of the disclosure goes on to the app
+       lib-tasks: role rows: each role has its step in marks and in a word, and a screen reader hears it in words; the key says what each step means, and folds
+found  a key is told as a hand
+       lib-tasks: in the document › with keys: Tab goes from card to card, Enter and Space open and close; the app can refuse
+found  a card that opens closes the others
+       lib-tasks: in the document › closed, a card says its name, how long, its level and its tags; a tap opens it with what is in it, in order; many are open at the sa
+found  the app cannot refuse a card
+       lib-tasks: in the document › with keys: Tab goes from card to card, Enter and Space open and close; the app can refuse
+found  the warning is not a note for a screen reader
+       lib-tasks: in the document › closed, a card says its name, how long, its level and its tags; a tap opens it with what is in it, in order; many are open at the sa
+found  the steps stand in the wrong order
+       lib-tasks: in the document › closed, a card says its name, how long, its level and its tags; a tap opens it with what is in it, in order; many are open at the sa
+found  a closed card does not say its level
+       lib-tasks: in the document › closed, a card says its name, how long, its level and its tags; a tap opens it with what is in it, in order; many are open at the sa
+found  new data closes what was open
+       lib-tasks: the app opens, closes and shows some; a card that comes back is as it was; new data keeps what is open; what is in a card comes into the page when it 
+found  the roles in a card tell the app of the cards
+       lib-tasks: role rows in a card: the key opens in the card, and the app of the cards hears no other event
+found  show() leaves all in the list
+       lib-tasks: print shows all cards that are in the list open, with all that is in them, and after it each is as it was
+found  a count does not know the other groups
+       lib-facets: in the document › several groups at once: the counts say what is left with each choice, one of a group is enough, in a group with `every` all are need
+found  a group with `every` takes one of them
+       lib-facets: in the document › several groups at once: the counts say what is left with each choice, one of a group is enough, in a group with `every` all are need
+found  a choice that leads to nothing looks like the others
+       lib-facets: in the document › a choice that leads to nothing says so and does nothing; one that is on can always go
+found  a choice that is on and leads to nothing cannot go
+       lib-facets: in the document › a choice that leads to nothing says so and does nothing; one that is on can always go
+found  a chip that goes takes the focus with it
+       lib-facets: in the document › what is on stands as chips: a tap takes one away and the focus goes to the next; "clear all" takes all away
+found  the chips stand in the order of the taps
+       lib-facets: in the document › what is on stands as chips: a tap takes one away and the focus goes to the next; "clear all" takes all away
+found  an address can bring a choice that is not there
+       lib-facets: in the document › what is on stands as chips: a tap takes one away and the focus goes to the next; "clear all" takes all away
+found  each letter is an event
+       lib-facets: in the document › a search is a group: it waits for the end of a word, needs all words, and knows no accents and no capitals; Enter shows the list
+found  a search knows accents
+       lib-facets: in the document › a search is a group: it waits for the end of a word, needs all words, and knows no accents and no capitals; Enter shows the list
+found  the groups stay in the sheet in a wide place
+       lib-facets: in the document › several groups at once: the counts say what is left with each choice, one of a group is enough, in a group with `every` all are need
+found  the line does not say that the app counts
+       lib-facets: an app that counts itself: until it says how many, the line says that it counts; with the number in the listener there is no wait; the app can refuse
+found  the app gets the state itself and can change it
+       lib-facets: the state goes into an address and back; what the groups do not have is left away
+found  the groups move inside the call of the size watcher
+       lib-facets: the change from sheet to side comes in the frame after the size is told, so no browser says "ResizeObserver loop"; at the start it is there at once
+found  the choice inside tells the app too
+       lib-facets: in the document › several groups at once: the counts say what is left with each choice, one of a group is enough, in a group with `every` all are need
+found  where one stands is one too far
+       lib-ladder: in the document › one sees all stages, where one stands and what the next one asks; each stage says in words if it is done, now, next or later
+found  two stages are open
+       lib-ladder: in the document › a stage opens in its place, one at a time, and what the finger is on does not move, also when a longer one over it closes
+found  the way to the next leaves the focus behind
+       lib-ladder: in the document › from an open stage to the one after and before: it opens where the old one was, and has the focus; the first has none before and the
+found  the next stage does not open where the old one was
+       lib-ladder: in the document › from an open stage to the one after and before: it opens where the old one was, and has the focus; the first has none before and the
+found  the arrows do nothing
+       lib-ladder: in the document › keys: the arrows, Home and End go from stage to stage, Enter opens; the app can refuse
+found  a thing that is done is not heard as done
+       lib-ladder: in the document › one sees all stages, where one stands and what the next one asks; each stage says in words if it is done, now, next or later
+found  the way to the next stage is a small target
+       lib-handbook: at 320 px, the first seven looks: each target is 44 px or more and takes the finger, no word is cut or out of its place, and all looks have the same t
+found  wado: quiet words are too pale
+       lib-handbook: light, the first seven looks: each word has 4.5 to 1 against what is behind it, 3 to 1 when it is large, also on a choice that is on and on one that l
+found  minimal: a full mark and an empty one are the same
+       lib-handbook: light, the first seven looks: with no colour and no word one still sees a step of the scale, a stage that is done, now, next or later, a choice that i
+found  rcl: the next stage looks as the later ones
+       lib-handbook: light, the other seven looks: with no colour and no word one still sees a step of the scale, a stage that is done, now, next or later, a choice that i
+49 of 49 found

@@ -1,0 +1,12 @@
+/* The harmony pad of the starter: the plate of the touch pad with lanes. A lane that fits the chord has a wash and a strong name; one between is empty. Where a finger is, the lane has a line of 4 px in the accent at both ends. The frame is that of the card in ../components.css.
+   Files: harmony-pad.html, .css, .js. You read, beside what the touch pad has: data-wide (the lane fits the chord), data-hit (a finger is in it), data-chosen (the keys are on it). */
+.plate { border-radius: var(--corner); background: var(--ground); } .plate::after { content: ""; position: absolute; inset: 0; border: var(--weight) solid var(--line); border-radius: inherit; } /* the frame is a box of the look, over the drawing: the plate itself has its size from the part */
+.chord { display: flex; align-items: baseline; justify-content: space-between; } .now { font-size: var(--large); font-weight: var(--strong); } .then { font-size: var(--small); color: var(--soft); }
+.lane { display: flex; align-items: center; padding-inline: calc(3 * var(--unit)); font-size: var(--small); line-height: 1; color: var(--soft); border-bottom: 1px solid var(--thin); }
+.lane[data-wide] { color: var(--text); background: var(--wash); font-weight: var(--strong); }
+.lane[data-hit] { box-shadow: inset 4px 0 0 var(--accent), inset -4px 0 0 var(--accent); }
+.lane[data-chosen] { box-shadow: inset 0 0 0 2px var(--text); }
+.finger { position: absolute; display: none; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 64px; height: 64px; translate: -50% 50%; border: 2px solid var(--accent); border-radius: 50%; } .finger[data-down] { display: block; }
+[data-focus] > .plate { outline: 2px solid var(--text); outline-offset: 2px; }
+[data-focus="x"] > .plate::before { content: ""; position: absolute; z-index: 1; left: calc(var(--x) * 100%); bottom: 0; width: 4px; height: 24px; margin-left: -2px; background: var(--text); }
+[aria-disabled="true"] > .plate { opacity: .5; }

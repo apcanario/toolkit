@@ -1,0 +1,24 @@
+{
+  "part": "edit-list",
+  "is": "A short list that a person keeps: each row is renamed in its place, moved, removed, and a new one is added at the end.",
+  "use_when": [
+    {"say": "a person sets up names that the app shows somewhere else, some to about twenty", "seen": "ram www/js/app.js: labelList(), for the daily habits and for the fixed items of a category, at 95a79eb"},
+    {"say": "the order of the rows matters", "seen": "docs/plans/2026-12-23-components.md, part 1, \"list to edit\": ram and grv have one"}
+  ],
+  "not_when": [
+    {"say": "a person does the rows and does not change them", "instead": "tick-row", "why": "a tick is one tap; a row of fields and buttons is in its way"},
+    {"say": "the list is long and only the newest rows matter", "instead": "grouped-list", "why": "this part shows all rows, each with its buttons"},
+    {"say": "each row has more than one value", "instead": "native:table", "why": "a row has one name; more columns want a head that names them"},
+    {"say": "the rows are there to be read", "instead": "row", "why": "a field says that the words can change"}
+  ],
+  "app_gives": ["the rows, each with an id in data-value", "a name for each field and button that says which row it is of", "the row that was added: the library asks for it with partchange and does not make it", "the write, as a promise in e.detail.until", "a message with a way back after a remove, which calls undo()"],
+  "words": ["a name is one to three words", "the button says what it does and to which row: \"Move Stretch up\", not \"Up\""],
+  "examples": [
+    {"name": "three habits", "good": true, "markup": "edit-list.habits.html", "why": "one kind of thing, one name each, the order is the order of the day"},
+    {"name": "prices with no names", "good": false, "markup": "edit-list.bad-prices.html", "why": "a row says what it costs and not what it is: two values want a table"}
+  ],
+  "access": ["the focus stays on the button or the field that was used, also when its row moves", "after a remove the focus is in the next row, so the next one can go too", "the ends are off and keep the focus", "the app says in a live region that a row went, with the way back"],
+  "limits": ["no drag", "the names of the fields and buttons are the app's: after a move or a rename it writes them again", "only the last removed row can come back with undo()"],
+  "related": ["field", "row", "tick-row"],
+  "status": {"state": "trial", "since": "014954e", "reviewed": null}
+}

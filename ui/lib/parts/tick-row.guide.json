@@ -1,0 +1,24 @@
+{
+  "part": "tick-row",
+  "is": "One thing to do: a tap crosses it out at once, and it goes back by itself when the app cannot write it.",
+  "use_when": [
+    {"say": "a person ticks things off through the day and must never wait", "seen": "ram www/js/app.js: ticker(), for the items and the daily chips, at 95a79eb"},
+    {"say": "the list is the work and not a setting", "seen": "docs/plans/2026-12-23-components.md, part 1, \"tick row, habit chips\""}
+  ],
+  "not_when": [
+    {"say": "it turns something on that works from then on", "instead": "switch", "why": "a switch says on and off; a line through the words says that it is over"},
+    {"say": "it picks some things for a next step", "instead": "choice", "why": "many of a set that a button then uses are choices"},
+    {"say": "the write needs a yes first", "instead": "sheet", "why": "this row changes before the write"},
+    {"say": "a person changes the words or the order of the rows", "instead": "edit-list", "why": "a tick is the only thing that a tap can do here"}
+  ],
+  "app_gives": ["the words", "the write, as a promise in e.detail.until", "what is drawn in the box, when it is not CSS", "a message when a write is refused: the row goes back in silence"],
+  "words": ["begin with the verb: \"Water the plants\"", "no count and no date in the words"],
+  "examples": [
+    {"name": "three things of a day", "good": true, "markup": "tick-row.day.html", "why": "each is done one time, and a tap says so"},
+    {"name": "a setting", "good": false, "markup": "tick-row.bad-setting.html", "why": "messages are on or off and never done: a switch"}
+  ],
+  "access": ["a screen reader hears a button that is pressed or not", "the line through the words is not the only sign: the state is told", "a row that goes back is not told by itself: the app says why in a live region"],
+  "limits": ["the way back has no motion of its own", "a tap during a write counts: the last one decides, and the writes of the app must end in their order"],
+  "related": ["button", "switch", "choice", "long-press", "edit-list", "fit"],
+  "status": {"state": "trial", "since": "014954e", "reviewed": null}
+}

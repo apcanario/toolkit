@@ -1,0 +1,65 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/role-rows.css">
+<style>body { margin: 0; font: 16px/1.45 system-ui, sans-serif; } [data-pip] { border: 1.5px solid; } [data-pip][data-on] { background: currentColor; } [data-turn]::before { content: "+"; } details[open] > summary > [data-turn]::before { content: "\2212"; }</style>
+
+<div data-part="role-rows" data-el="role-rows" aria-label="Who does what with the piano">
+<div data-el="scroll">
+<ul data-el="rows"></ul>
+<div data-el="key"></div>
+</div>
+<script type="application/json" data-el="data">
+{
+ "scale": [
+  {
+   "name": "Light",
+   "about": "You can talk and sing."
+  },
+  {
+   "name": "Easy",
+   "about": "You can talk."
+  },
+  {
+   "name": "Steady",
+   "about": "You talk in short sentences."
+  },
+  {
+   "name": "Hard",
+   "about": "One word at a time."
+  },
+  {
+   "name": "All out",
+   "about": "No word, and only for some seconds."
+  }
+ ],
+ "roles": [
+  {
+   "name": "Lead",
+   "does": "Walks in front and calls each step of the stairs.",
+   "at": 2
+  },
+  {
+   "name": "Top end",
+   "does": "Holds the strap short and goes up backwards.",
+   "at": 4
+  },
+  {
+   "name": "Bottom end",
+   "does": "Carries most of the weight. Never lets go first.",
+   "at": 5
+  },
+  {
+   "name": "Doors",
+   "does": "Opens doors and keeps the way free.",
+   "at": 1
+  }
+ ]
+}
+</script>
+</div>
+
+<script type="module">
+import './lib/instruments/role-rows.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

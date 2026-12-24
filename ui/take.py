@@ -10,7 +10,7 @@ With no clone: this one file, a tag, and Python 3.9 or newer.
 
 With a clone of the toolkit: the same words with no --tag. The files are those of a commit (HEAD of the clone, or --at), not of the folder.
     python3 <toolkit>/ui/take.py choice sheet slider --into <app>/lib
-    python3 <toolkit>/ui/take.py handpan --into <app>/lib                     an instrument too: it comes in lib/instruments/, with its layout and instruments.css
+    python3 <toolkit>/ui/take.py handpan --into <app>/lib                     an instrument too: it comes in lib/instruments/, with its layout, instruments.css and the parts that it is made of
     python3 <toolkit>/ui/take.py --engines random --into <app>/engines        an engine, in a folder of its own with its own lock.json. The engines that are there already come too
 
 What it does on the network: it asks one host, over HTTPS, for ui/files.json of the tag, and then for the files that you named. That list has a sha256 for each file.
@@ -148,6 +148,18 @@ class Tag:
 
 # ---- Which files.
 
+def made_of(parts: list[str], source) -> list[str]:
+    """The parts, and those that they import: the task cards are made of the disclosure and of the role rows."""
+    found, ask = [], list(parts)
+    while ask:
+        if (name := ask.pop(0)) in found:
+            continue
+        found.append(name)
+        if at := next((f for f in (f"{PATH}/{name}.js", f"{PATH}/instruments/{name}.js") if f in source.there), None):
+            ask += [n for n in re.findall(r"""^import (?:[^'"]* from )?['"]\.{1,2}/([\w-]+)\.js['"];""", source.read(at).decode("utf-8"), re.M) if n not in ("core", "frames")]
+    return sorted(found)
+
+
 def files_of(parts: list[str], source) -> dict[str, str]:
     """The files of the parts: name in the app -> name in the toolkit. An instrument is in instruments/, for its import is ../core.js."""
     there, out = source.there, {}
@@ -155,7 +167,7 @@ def files_of(parts: list[str], source) -> dict[str, str]:
     plain = has(PATH, ".js") - {"core"} | {n for n in has(f"{PATH}/parts", ".json") if "." not in n}
     played = has(f"{PATH}/instruments", ".js") - {"frames"}
     if lost := [p for p in parts if p not in plain | played]:
-        stop(f"no part {', '.join(lost)} ({lost[0]}.js) at {source.name}. There: {', '.join(sorted(plain))}; instruments: {', '.join(sorted(played)) or 'none'}. A file that is not committed does not come")
+        stop(f"no part {', '.join(lost)} ({lost[0]}.js) at {source.name}. There: {', '.join(sorted(plain))}; instruments: {', '.join(sorted(played - {'place'})) or 'none'}. A file that is not committed does not come")
     more = (".json", ".guide.json")                                   # the contract and the guide
     want = ["core.js", *(p + ".js" for p in parts if p in plain), "lib.css"]
     out = {n: f"{PATH}/{n}" for n in want}
@@ -188,7 +200,7 @@ CELL = """/* The box of a part. Your own CSS says another height, and data-mode=
 
 
 def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
-    homes = {p.split("/")[2]: "/".join(p.split("/")[:3]) for p in sorted(source.there) if re.fullmatch(r"ui/(concepts|fronts)/[^/]+/components\.css", p)}
+    homes = {p.split("/")[2]: "/".join(p.split("/")[:3]) for p in sorted(source.there) if re.fullmatch(r"ui/(concepts|fronts)/[^/]+/design/tokens\.css", p)}      # a folder with no tokens.css is a starter: a new look begins from it
     if look not in homes:
         stop(f"no look {look} at {source.name}. There: {', '.join(sorted(homes)) or 'none'}")
     home, text = homes[look], lambda name: source.read(name).decode("utf-8").replace("\r\n", "\n")
@@ -199,18 +211,23 @@ def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
             continue
         played, form = kind[1] == "instruments", kind[2]
         drawn = f"{home}/{'instruments' if played else 'markup'}/{form}.html"
-        if drawn not in source.there or not played and form not in parts:
+        if drawn not in source.there:
             continue
         bare = text(name)
-        made_of = re.findall(r'data-part="([\w-]+)"', bare)            # a layout comes when all its parts were taken: a fader is a dial with a meter
-        if played and not set(made_of) <= set(parts):
+        own = re.findall(r'data-part="([\w-]+)"', bare)                # a layout comes when all its parts were taken: a fader is a dial with a meter
+        if played and not set(own) <= set(parts):
+            continue
+        # a form of a part has no contract of its own: the slider with ticks comes with the slider
+        if not played and form not in parts and (f"{PATH}/parts/{form}.json" in source.there or not set(own[:1]) & set(parts)):
             continue
         dressed = dress(bare.strip(), re.sub(r"\s*\n\s*", "", text(drawn)))
         cell = f'<div data-cell="{form}"{" data-played" if played else ""}>{by_line(Tree(dressed).top)}\n</div>\n'
         out[f"look/markup/{form}.html"] = cell.encode()
         words += cell
         if played:
-            sheet = next((s for s in (f"{home}/instruments/{form}.css", f"{home}/instruments/{made_of[0]}.css") if s in source.there), None)
+            contract = f"{PATH}/instruments/{form}.json"
+            shared = json.loads(text(contract)).get("drawn_in", form) if contract in source.there else form      # four parts that stand together in an app have one file in a look
+            sheet = next((s for s in (f"{home}/instruments/{n}.css" for n in (form, own[0], shared)) if s in source.there), None)
             sheets += [(form, text(sheet))] if sheet else []
             if (script := f"{home}/instruments/{form}.js") in source.there:
                 out[f"look/{form}.js"] = source.read(script)
@@ -222,8 +239,12 @@ def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
     # what the look stands on comes with it: a page has one style sheet to link
     under = ["lib.css", *(["instruments/instruments.css"] if any(f"{PATH}/instruments/{p}.js" in source.there for p in parts) else []), *(f"instruments/{p}.css" for p in parts)]
     css = "".join(f'@import "../{n}";\n' for n in under if f"{PATH}/{n}" in source.there) + CELL + re.sub(r"(\[data-(?:cell|mode=\"\w+\")\])", r":where(\1)", in_page(text(f"{home}/design/tokens.css")))      # no weight: the page can give a colour another value
-    pages, rest = apart(in_page(text(f"{home}/components.css")))
-    css += pages + begun(rest, "div:where([data-cell])", set(re.findall(r"[\w-]+", words))).strip() + "\n"
+    known = set(re.findall(r"[\w-]+", words))
+    for sheet in ("components.css", "extra.css"):                      # extra.css: the parts beside the switchboard. It comes only with one of them
+        if f"{home}/{sheet}" not in source.there or sheet == "extra.css" and not known & set(re.findall(r"\.(-?[A-Za-z_][\w-]*)", re.sub(r"/\*.*?\*/|url\([^)]*\)", "", text(f"{home}/{sheet}"), flags=re.S))):
+            continue
+        pages, rest = apart(in_page(text(f"{home}/{sheet}")))
+        css += pages + begun(rest, "div:where([data-cell])", known).strip() + "\n"
     for form, sheet in sheets:
         pages, rest = apart(in_page(sheet))
         css += pages + begun(rest, f'div:where([data-cell="{form}"])').strip() + "\n"
@@ -419,6 +440,7 @@ def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", en
         parts = sorted({*held, *parts} - {"core", "frames", *drop})
         if named := [p for p in parts if f"{ENGINES}/{p}/{p}.js" in source.there]:
             stop(f"{', '.join(named)}: an engine, not a part. Say --engines, and a folder of its own")
+        parts = made_of(parts, source)
         places, drawn = files_of(parts, source), look_of(look, parts, source) if look else {}
     with ThreadPoolExecutor(8) as pool:
         bodies = dict(zip(places, pool.map(source.read, places.values()))) | drawn

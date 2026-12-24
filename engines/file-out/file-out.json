@@ -1,0 +1,38 @@
+{
+  "name": "file-out",
+  "what": "A file that the app made leaves the app: to the share sheet of the phone, or as a download.",
+  "interface": 1,
+  "apps": {
+    "groovebox": "src/ui/App.tsx:168, src/ui/file-out.js:11",
+    "rstr": "src/app/App.tsx:414"
+  },
+  "exports": {
+    "canShare": {
+      "params": ["files"],
+      "does": "Asks the browser if it can share these files. The app asks before it shows a share button.",
+      "gives": "true when share() can open the share sheet with them; false where there is no share, where it takes no files, and when the browser throws"
+    },
+    "share": {
+      "params": ["files", "about?"],
+      "does": "Opens the share sheet of the phone with the files. about is { title, text }, each can be left out. Call it in a tap, or a few seconds after one: when it takes the app longer to make the files, the browser refuses.",
+      "gives": "a promise of true when the person shared; false when they left the sheet, the browser refused, or there is no share. It does not reject"
+    },
+    "save": {
+      "params": ["file", "keep?"],
+      "does": "Starts a download of one file, with the name of the file. keep is how long the address of the file lives, in ms: 60000 when it is not given. More than one file: the app calls it for each, and waits between them as it likes.",
+      "gives": "true when the download was started; false where there is no page. The browser does not say if the file arrived"
+    }
+  },
+  "never": [
+    "It makes no file and no name: the app gives a File with its name and its type.",
+    "It shows nothing and has no words: the app says that it saved, or that it could not.",
+    "It does not decide when, and it does not wait between two files.",
+    "It does not throw where there is no share and no page.",
+    "It has no file for the phone app: a WebView has no download and no share, and each app that has a shell has a plugin of its own for it (groovebox: src/ui/takeOut.ts)."
+  ],
+  "phone": [
+    "Does the share sheet open with the file, and does the app that takes it get the whole file?",
+    "Is the saved file in Downloads, with its name, and does it play or open?",
+    "Does a file of 11 MB still arrive when the phone is slow (the address lives 60 s)?"
+  ]
+}

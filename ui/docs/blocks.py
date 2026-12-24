@@ -181,7 +181,7 @@ def html(blocks: list, ids: dict | None = None) -> str:
             out.append("<dl>" + "".join(f"<div><dt>{inline(a)}</dt><dd>{inline(d)}</dd></div>" for a, d in b.rows) + "</dl>")
         elif isinstance(b, Table):
             row = lambda cells, tag: "<tr>" + "".join(f"<{tag if c else 'td'}>{inline(c)}</{tag if c else 'td'}>" for c in cells) + "</tr>"
-            out.append(f'<div class="table{" pairs" if len(b.head) == 2 else ""}" tabindex="0" role="region" aria-label="{escape(next(filter(None, map(plain, b.head)), "Table"))}"><table><thead>{row(b.head, "th")}</thead><tbody>{"".join(row(r, "td") for r in b.rows)}</tbody></table></div>')
+            out.append(f'<div class="table{" pairs" if len(b.head) == 2 else ""}" tabindex="0" role="region" aria-label="{escape(", ".join(filter(None, map(plain, b.head))) or "Table")}"><table><thead>{row(b.head, "th")}</thead><tbody>{"".join(row(r, "td") for r in b.rows)}</tbody></table></div>')
         elif isinstance(b, Pre):
             key = f"code {b.label}"
             ids[key] = ids.get(key, 0) + 1
