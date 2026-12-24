@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24 — Step DS-2: a guide for each part (no version)
+- 16 more guides: each of the 18 contracts has one. The list of known gaps is empty and stays empty, so rule 7 of `ui/guide-check.mjs` (another guide names the part) is a fault now. A guide with no contract is no longer counted by rule 7 too.
+- 35 new example files beside the guides. The first one of each works when it is copied, and that of an instrument sounds.
+- `docs/plans/ds-2/which.md`: "which part do I need?", 17 pairs that look alike, and what the library does not have.
+- `docs/plans/ds-2/guides.html`: all guides beside their live first example in two looks. `docs/plans/ds-2/prove.mjs`: what the examples do, that a pair stands in both guides, and the page at 360 px.
+- `ui/guide.md`: when a part is `stable`, and one `mount()` for a page with two parts.
+
 ## 2026-12-24 — Step DS-0: the showcase, reviewed (no version)
 - `docs/plans/ds-0/review.html`: ten findings with pictures, the matrix of 20 parts in 14 looks with two marks in each cell, a card for each look, the missing parts, the rulings, and nine rows that are proposed. One file, dark, no request. No part, no look and no test is changed.
 - `docs/plans/ds-0/measure.csv`: for 518 controls the box of the target, of the ink, and the share of the tile. `shots.mjs` beside it makes the pictures and the numbers again, to compare after a repair.

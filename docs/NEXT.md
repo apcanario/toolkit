@@ -1,5 +1,22 @@
 # Next
 
+**The guides (2026-12-24, steps DS-1 and DS-2):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-2/guides.html`, the table `docs/plans/ds-2/which.md`.
+- DS-3 (the site, in the portfolio) can start: it reads the guides, `which.md` and the first examples.
+- The list of known gaps is empty. A new part (I7, I8, I9) brings its guide, and another guide names it, or rule 7 is red. It also wants a line in `which.md` and a hand in `prove.mjs`. The branch of I7 has the guides of sphere and thread: the one that merges second does this.
+- After a change of a guide, or of the look of esc or ram: `python3 docs/plans/ds-2/build.py`, then `node docs/plans/ds-2/prove.mjs`. Neither is in the CI yet. For tabs and handpan also `python3 docs/plans/ds-1/build.py`, or `ui/test_guides.py` is red.
+- To repair in the guides of DS-1, with their page: `tabs`, second case: Sound and FX of rdr are no voices, write "one panel shows one group of settings at a time"; `handpan`, "the fields are choices of a form" sends to choice, and choice sends nothing with a form.
+- `ui/lib/README.md`, line 26, still says that only tabs and handpan have a guide.
+- Not seen: a real phone, a screen reader, the sound of the examples in Safari.
+
+**Faults of parts and looks, found while the guides were written (not repaired):**
+- `core.js`: a second `mount()` says "are two copies of the library in the page?", also when an app only called it two times.
+- slider and dial: on the way back a browser puts the old value into the input after the script, and the words and the thumb show the first one.
+- touch pad: a pad that goes out of the page while a finger holds it sends its "up" only at the next move of the finger.
+- `touch-pad.json`: `name` belongs to a lane and is not called optional, so a pad with no lanes cannot be an example alone.
+- meter: a screen reader gets the level of one moment in a second, so a pulse is often heard as silence.
+- pager: esc and ram draw five places, also when there are four pages.
+- ram: a wide, low tile cuts the title of a card ("Slow water") and lays the label of a field ("Locker") on its input.
+
 **The showcase, reviewed (2026-12-24, step DS-0):** `docs/plans/ds-0/review.html`. Nothing is repaired.
 - Pedro reads the page on a phone and says which rows go. The proposed order: A the states that lie, B the plain set that is there already, C the rule for pictures, D one order and one axis, E the right sizes, F select, checkbox, radio, link and danger button, G to I directions for rstr, scifi and fantasy (G may run beside B). He picks the directions; no look is drawn before.
 - Two things for him to say: may a look put the tabs at the top or let the sheet come from the side (row D says yes), and does row F come before batch 4 of `docs/plans/2026-12-23-components.md` (the review says yes).
@@ -30,12 +47,6 @@
 - learning and portfolio keep their own generators; the update writes `kind: page` in their answers, and nothing reads it there.
 - After a change of `copier.yml` or `template/files/`: `sh docs/plans/tpl-2/same.sh` says if a kind that you did not mean has changed.
 - Not seen: a site on a real phone or on GitHub Pages; a look that is right for long texts (the rule pack passes in all ten, nobody chose one).
-
-**The guides (2026-12-24, step DS-1):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-1/guides.html`.
-- DS-2 (16 guides) and DS-3 (the site, in the portfolio) start when the first app runs completely on the library. DS-2 takes each name out of `ui/guide-known.json`; when the list is empty rule 7 is a fault.
-- The guide of the sphere (step I7) has another form: on a branch with both steps `guide-check` is red until it is written in this one.
-- A change of a guide, or of esc or ram: `python3 docs/plans/ds-1/build.py`, or `ui/test_guides.py` is red.
-- Not seen: a real phone, a screen reader, the sound of the example in Safari.
 
 **Step grid and queued switch, batch 3 of the library (2026-12-24, step I6):** `ui/lib/instruments/step-grid.js`, `queued-switch.js`, page `docs/plans/i6/steps.html`.
 - Pedro plays the page on a phone: does a stroke with a thumb stay in its row, is a waiting switch clear, and which look is the weakest.

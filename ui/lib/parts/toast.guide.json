@@ -1,0 +1,48 @@
+{
+  "part": "toast",
+  "is": "A short note that something is done, over the page for some seconds, with one button that can take it back.",
+  "use_when": [
+    { "say": "something went away at one tap, and a person can take it back", "seen": "ram www/js/app.js: undoToast(), \"Deleted\" with Undo, which stays 6 s, at 95a79eb" },
+    { "say": "work that goes on by itself is done, and a person is somewhere else in the app by then", "seen": "ram www/js/filing.js: parkedToast(), which says into which group a note went, at 95a79eb" }
+  ],
+  "not_when": [
+    { "say": "a person must answer before anything goes on", "instead": "sheet", "why": "a toast goes away by itself, and no answer is an answer then" },
+    { "say": "a value is not right", "instead": "field", "why": "the error must stay, beside the value, until it is repaired" },
+    { "say": "it is always true, such as \"no network\"", "instead": "none", "why": "write a line in the page that stays as long as it is so" },
+    { "say": "one sees the result where the finger is, and nothing is lost", "instead": "none", "why": "a tick that turns on says it already: a note says it a second time" },
+    { "say": "it shows how far the work is", "instead": "native:progress", "why": "a note cannot be changed step by step: each new word is said again" }
+  ],
+  "app_gives": [
+    "the region, in the page from the start and empty of news: a screen reader hears only what comes into a region that it knows",
+    "the words: data-text on the opener, which takes the place of what stands in the note, or toast(part, words, opener) in code",
+    "one button for the action, and what it does: in the listener of partchange, when why is \"action\"",
+    "another way to the same action. The note goes away, and some people read slowly",
+    "aria-disabled=\"true\" on the opener when it has nothing more to do, or the same note comes again",
+    "--foot in the page, when something stands at its foot: the note stays clear of it"
+  ],
+  "words": [
+    "what is done, in up to six words: \"Milk is off the list\"",
+    "the action is one verb: \"Undo\"",
+    "no \"successfully\", and no thanks"
+  ],
+  "examples": [
+    { "name": "off the list, and back", "good": true, "markup": "toast.undo.html", "why": "nobody is asked before the tap, and the tap can be taken back" },
+    { "name": "an error that goes away", "good": false, "markup": "toast.bad-error.html", "why": "the person must do something, and after six seconds nothing on the page says what" }
+  ],
+  "access": [
+    "a screen reader says the words when it is free, and does not move there",
+    "the time stands still while the focus or a mouse is in the note, and in a page that is out of sight",
+    "the note does not take the focus. A person with a keyboard finds it at its place in the page: put the region soon after what opens it"
+  ],
+  "limits": [
+    "little use yet: one public app has the case, with code of its own. So it is a trial",
+    "one at a time: a new note takes the place of the old one, and its Undo with it",
+    "one region for a page",
+    "six seconds are short for some people: data-time=\"0\" lets it stay, and it needs its close button then",
+    "with no script it does not come",
+    "the looks are not tested from right to left",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["sheet", "field"],
+  "status": { "state": "trial", "since": "361cd11", "reviewed": null }
+}

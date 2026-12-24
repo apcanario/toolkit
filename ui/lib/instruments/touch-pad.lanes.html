@@ -1,0 +1,59 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/touch-pad.css">
+<style>
+/* a look draws the lanes and the fingers. With no look these lines do */
+[data-el="surface"] { box-shadow: inset 0 0 0 1px; }
+[data-focus] [data-el="surface"] { outline: 3px solid; }
+[data-el="lane"][data-chosen] { text-decoration: underline; }
+[data-el="lane"] { border-top: 1px solid; }
+[data-el="lane"][data-hit] { background: #ccc; }
+[data-el="finger"][data-down] { position: absolute; left: calc(var(--x) * 100% - 24px); bottom: calc(var(--y) * 100% - 24px); width: 48px; height: 48px; border: 2px solid; border-radius: 50%; }
+</style>
+
+<div style="height: 360px">
+<div data-part="touch-pad" data-el="touch-pad" data-release="none" aria-label="Five notes">
+<div data-el="surface">
+<span data-el="lane" data-value="57" data-wide><span data-el="name">A</span></span>
+<span data-el="lane" data-value="60"><span data-el="name">C</span></span>
+<span data-el="lane" data-value="62"><span data-el="name">D</span></span>
+<span data-el="lane" data-value="64" data-wide><span data-el="name">E</span></span>
+<span data-el="lane" data-value="67"><span data-el="name">G</span></span>
+<i data-el="finger"></i><i data-el="finger"></i>
+<input data-el="x" type="range" min="0" max="100" value="50" aria-label="Brightness">
+<input data-el="y" type="range" min="0" max="1" step="any" value="0.1" aria-label="Note">
+</div>
+</div>
+</div>
+<p>Up is the note, right is brighter. On a phone the first touch can be silent: it wakes the sound.</p>
+
+<script type="module">
+import './lib/instruments/touch-pad.js';
+import { mount } from './lib/core.js';
+
+// data-wide in the markup: the main notes, three times as high, so that a finger finds them. One <i data-el="finger"> for each finger: here two
+const pad = document.querySelector('[data-part="touch-pad"]');
+const voices = new Map(); // the number of a finger -> its tone
+let sound;
+function begin(finger) {
+  const tone = new OscillatorNode(sound, { type: 'sawtooth' }), dark = new BiquadFilterNode(sound), fade = new GainNode(sound, { gain: 0 });
+  tone.connect(dark).connect(fade).connect(sound.destination);
+  tone.start();
+  voices.set(finger, { tone, dark, fade });
+}
+pad.addEventListener('partchange', e => {
+  const { phase, finger, lane, at } = e.detail;
+  sound ??= new AudioContext();
+  sound.resume();
+  if (phase === 'down') begin(finger);
+  const voice = voices.get(finger), now = sound.currentTime;
+  if (!voice) return;
+  // up is the note, right is brighter
+  voice.tone.frequency.setTargetAtTime(440 * 2 ** ((lane - 69) / 12), now, phase === 'down' ? 0.001 : 0.03);
+  voice.dark.frequency.setTargetAtTime(300 * 2 ** (4 * at.x), now, 0.03);
+  voice.fade.gain.setTargetAtTime(phase === 'up' ? 0 : 0.15, now, phase === 'up' ? 0.1 : 0.01);
+  if (phase === 'up') { voice.tone.stop(now + 0.6); voices.delete(finger); }
+});
+// a phone lets a page sound when a finger goes up, not when it comes down
+addEventListener('pointerup', () => sound?.resume());
+mount(document);
+</script>

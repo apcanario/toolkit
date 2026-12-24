@@ -1,0 +1,53 @@
+{
+  "part": "touch-pad",
+  "is": "A surface on which a finger sets two amounts at the same time, or slides over lanes, one for each note.",
+  "forms": [
+    { "name": "pad", "is": "A free field for two amounts, such as the tone and the edge of a sound." },
+    { "name": "harmony-pad", "is": "The same field cut into lanes, one for each note: up is the note, right is how it sounds." }
+  ],
+  "use_when": [
+    { "say": "two amounts of one sound belong together, and the ear looks for the place where both are right (pad)", "seen": "groovebox src/ui/tabs/InstrumentTab.tsx: FilterXY(), cutoff and resonance under one finger, at 762b969" },
+    { "say": "some fingers play at the same time: the height is the note, the side is how bright it is (pad)", "seen": "rdr main.js: aim(), and up to four fingers in touches, at db0bd61" },
+    { "say": "a finger slides over notes that fit the song, and the main ones of the chord are easier to hit (harmony-pad)", "seen": "groovebox src/ui/harmony.tsx: HarmonyPad(), with wide lanes for the root, the third and the fifth of the chord and thin ones for the other notes, at 762b969" }
+  ],
+  "not_when": [
+    { "say": "it is one amount, or two that are set one after the other", "instead": "dial", "why": "on a pad nobody can hold one amount still while the other one moves" },
+    { "say": "each place is one note with a name, and a hit is short", "instead": "handpan", "why": "there each note is a button that a screen reader finds by its name" },
+    { "say": "the two amounts are exact numbers, such as a width and a height", "instead": "field", "why": "a finger is about 40 px wide" },
+    { "say": "the lanes are commands or answers", "instead": "choice", "why": "a lane hears a finger that slides through; a command wants one clear tap" },
+    { "say": "a person draws a line, or moves a picture", "instead": "none", "why": "the pad knows where a finger is, and keeps no line" }
+  ],
+  "app_gives": [
+    "the sound: the library makes none. In the listener of partchange: down starts it, move changes it, up ends it, for each finger by its number. Stop all of them when the pad leaves the page",
+    "two native ranges, x and y, each with a name and its limits",
+    "one element finger for each finger that the pad takes: one more finger is not heard",
+    "data-release: stay (the value stays), home (it goes back), none (a sound that ends with the finger)",
+    "a place with a height: the surface fills it",
+    "for lanes: the notes from low to high with data-value, and new lanes when the chord changes. A finger that is held stays where it is"
+  ],
+  "words": [
+    "each axis has one word: \"Tone\", \"Edge\"",
+    "a lane has the name of its note, and what it is in the chord when that helps: \"A · 5th\""
+  ],
+  "examples": [
+    { "name": "five notes to slide over", "good": true, "markup": "touch-pad.lanes.html", "why": "one finger plays, two make a chord, and no note is wrong: it sounds when it is copied" },
+    { "name": "a free pad beside the lanes", "good": true, "markup": "touch-pad.two.html", "why": "the upper pad keeps its values when the finger goes; the lower one ends its note. That is the whole of data-release" },
+    { "name": "a menu made of lanes", "good": false, "markup": "touch-pad.bad-menu.html", "why": "a finger that slides goes through \"Throw away\": a lane is not a button" }
+  ],
+  "access": [
+    "each axis is a native range: a screen reader says its name and its value, and can change it",
+    "the keyboard stops one time at the pad, moves both axes, and can hold a finger down",
+    "with lanes the name of the note is said, and not a number",
+    "what two fingers do at the same time, one key at a time cannot do: say it in the help"
+  ],
+  "limits": [
+    "little use yet: two public apps have it, each with code of its own. So it is a trial",
+    "a finger on the pad does not scroll the page: leave room beside it on a phone",
+    "on a phone the first touch is silent in a page that has not sounded yet: a browser lets it sound when the finger goes up",
+    "no pressure of a pen or a finger",
+    "the looks are not tested from right to left",
+    "no person has played it with a screen reader"
+  ],
+  "related": ["dial", "handpan"],
+  "status": { "state": "trial", "since": "7b3d78c", "reviewed": null }
+}
