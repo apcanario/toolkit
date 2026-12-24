@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The page of rcl alone: the 12 parts and the six instruments, live, both modes, one file and no request.
+"""The page of rcl alone: the 12 parts and all instruments, live, both modes, one file and no request.
 
     python3 docs/plans/s15/build.py            writes docs/plans/s15/rcl.html
     python3 docs/plans/s15/build.py --check    exit 1 when the file is not the one that the sources give
@@ -23,7 +23,7 @@ def page() -> str:
     whole = board_build.read()
     one = board_build.Board(whole.ui, {"rcl": whole.looks["rcl"]}, whole.bare, whole.lib, whole.frame, {**whole.records, "looks": 1}, whole.played, whole.played_css)
     one.records.pop("swap", None)  # a time of change is of a page with more than one look
-    text = board_build.one_file(one).replace("<title>Systems switchboard<", "<title>rcl<").replace("<h1>Systems<", "<h1>rcl<").replace("1 looks, 12 parts, 1 library", "12 parts, 6 instruments")
+    text = board_build.one_file(one).replace("<title>Systems switchboard<", "<title>rcl<").replace("<h1>Systems<", "<h1>rcl<").replace("1 looks, 12 parts, 1 library", f"12 parts, {len(whole.played)} instruments")
     return re.sub(r"</style>\n</head>", lambda _: OWN + "\n</style>\n</head>", text, count=1)
 
 

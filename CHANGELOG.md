@@ -2,11 +2,13 @@
 
 ## 2026-12-24 — Step LOOK-fantasy, the build: `fantasy` is ink and bone (no version)
 **An app that took `fantasy` gets another look with the next `take.py`: other tokens, other classes, other fonts.** The parts, their words and their places are the same.
-- `ui/concepts/fantasy/`: all 12 parts and 8 instruments are drawn again, after Pedro's pick ("Fantasy option A"). One heavy sheet of paper and a press. Each form has one line with pigment in it, ink by day and bone by night. What is on is a cut of 5 px with light in it, what is off is a line of 1 px. The alabaster, its carvings and the font Marcellus are gone; EB Garamond came, with its licence.
+- `ui/concepts/fantasy/`: all 12 parts and 13 instruments are drawn again, after Pedro's pick ("Fantasy option A"). One heavy sheet of paper and a press. Each form has one line with pigment in it, ink by day and bone by night. What is on is a cut of 5 px with light in it, what is off is a line of 1 px. The alabaster, its carvings and the font Marcellus are gone; EB Garamond came, with its licence.
 - The night: the edge of each control holds 3:1 and more with the relief taken away. `docs/plans/look-fantasy/edges.mjs` measures it: 4.71 or more by night and 3.24 by day, all round 17 kinds of controls; a field of the handpan, half under the serpent, 3.2 in the middle.
 - `docs/plans/look-fantasy/ink.py` writes the tokens and what a hand cannot draw: the fibres, the moon, the serpent and its line. The old generators are gone: `docs/plans/i2/forms.py`, `docs/plans/s16/fantasy.py`, `docs/plans/s16/fantasy_forms.py`.
 - The serpent does not bite its tail any more: that is the mark of others. Its tail goes in under its body, its head lies free.
-- `docs/plans/look-fantasy/five/`: sphere, thread, radar, bloom and strip in this look, until their parts are in `main`.
+- **In the library, for all looks:** in a tile of 320 x 340 px or more the dial is 240 px (it was 192) and the number is 144 px high (it was 96): `ui/lib/instruments/dial.css`. The fader keeps its 56 px: four looks are drawn for that width.
+- **Repaired in the library, all looks:** a day of the thread took the rule of the board for its own tiles, for both are `data-item`. It had two rows, its words stood at the top, and what a look draws outside it was cut (`ui/lib/instruments/thread.css`).
+- Three new tests, each red with its fault planted: a day of the thread is one row of 44 px and a choice moves nothing, in each look; the dial and the number in a large tile, in each look; the serpent lies over no word of a field.
 - Tests: the one of the slider in `board-tiles.spec.ts` and four planted faults (`i2` 9 and 14, `i4` 3 and 20) fit the new drawing, and each fault is found.
 
 ## 2026-12-24 — Step LOOK-fantasy: three directions for the look `fantasy` (no version)
@@ -15,6 +17,49 @@
 - `check.mjs` measures the page: sizes of the controls, the contrast of each word on the pixels behind it, three surfaces in grey, each part by touch, no request, 360 to 1280 px.
 - Fonts from files, all with the Open Font License: Grenze, Amarante, Alegreya.
 - **Second round:** Pedro took 3, cut paper, "but less cartoonish". `docs/plans/look-fantasy/paper.html` has three grave versions of it: A ink and bone (blind embossing, a slit of light), B boards and vellum (narrow windows, a lamp behind the skin), C bark and moss (windows cut in steps). `grave.py` draws the surfaces, 97 pictures; `check.mjs paper` and `shots.mjs <folder> paper` are for this page. Fonts, same licence: EB Garamond, Ibarra Real Nova, Libre Caslon Text.
+
+## 2026-12-24 — The browser tests on more machines (no version)
+- `ci.yml`, job `board`: the tests of Chromium run in two parts and those of WebKit in four, each on a machine of its own. WebKit was stopped at its limit of 20 minutes with 480 tests, none of them red. No test is dropped: the parts together are all of them, and the time of a swap is still measured with no other test beside it.
+
+## 2026-12-24 — Steps I7, DS-3, DS-5a and LIB-R together: what one had to know of the other (no version)
+- The page of all guides (`docs/plans/ds-2/`) shows the five new parts in one order.
+- `ui/docs/access.mjs`: a line for each of the five, with the tests that hold it. `ui/docs/data/browsers.json` is built again: the least versions stay, and a thing that a part works without is named.
+- `ui/docs/check.py`: two braces in a line of JSX on the page how to install are no place that nobody filled.
+- The test of the files of a part uses `take.py` as DS-5a made it, and compares scripts and styles.
+- The switchboard has 13 instruments, and its tests count them. Sphere and thread stand last: they cost the most in a change of look, and beside radar, bloom and strip a change took 218 ms on GitHub, with a limit of 200. No limit is raised.
+- The examples of bloom and strip start their voices when a finger or a key has let the page sound: before that a browser wrote a warning. The site gives a strip a low tile, and each code on a page a name of its own for a screen reader.
+
+## 2026-12-24 — Step LIB-R: radar, bloom and strip, from rdr, in all 14 looks (no version)
+- `ui/lib/instruments/{radar,bloom,strip}.js` and `.css`: the parts that rdr runs on, byte for byte from its `docs/plans/rdr-2/lib/` at `e4bb2af`, with contracts, guides and examples. They draw only when they are told to: `feed`, `wear`, `draw`.
+- `loop(part, draw)` in `frames.js`: the frames for a page that has no clock. It sleeps out of view and at rest. An app that takes any instrument gets the new `frames.js` with its next `take.py`; nothing else in it changed.
+- A drawing of each in all 14 looks, light and dark, on a canvas under the live elements. rdr is the drawing of its app: `docs/plans/lib-r/equal.mjs` finds no dot of the radar, the bloom or the strip more than 24 of 255 away. The model of each look: part 11 of `docs/plans/2026-12-23-components.md`. rstr deals its patterns from a seed, `data-seed` on the part gives another one.
+- The switchboard has the three after the queued switch, with one music (`board_turns.js`, new). A site that copies the board needs `board.js`, `board_turns.js`, `board_instruments.js`, `board_compare.js`, `board_build.py`, `board.json` and `page.css` together.
+- `strip.html` and `strip.json`: `data-el="entry"` on an item, so that a page can dress it, and `data-other` for a note of another kind.
+- `docs/plans/ds-2/`: the three stand in `which.md`, on the page of all guides, and `prove.mjs` plays their first examples. The guides of step grid and meter send to radar and strip.
+- `docs/plans/lib-r/`: `parts.html`, one music in 14 looks to play on a phone; `faults.mjs` plants 40 mistakes, and a test finds each; `rdr.patch`, what rdr changes to run on these files.
+
+## 2026-12-24 — Step DS-5a: how somebody else installs the library (no version)
+- `ui/take.py` brings the contract, the guide and `LICENSE` with each part. An app gets them at its next take: the locks of today stay right.
+- `take.py <parts> --tag ui-v0.1.0 --into lib` works with no clone: one file, Python 3.9, the standard library, HTTPS, no redirect. It asks for `ui/files.json` of the tag, compares each file with its sha256, and writes all or nothing. There is no tag yet. `ui/files.py` writes and checks that list; how to make a version is at its top. `--from` takes a mirror.
+- `--look <name>`: a look for the parts that were taken, in `lib/look/`: one style sheet, the dressed markup, the fonts with their licences. The CSS begins at a box with `data-cell`, so the rest of the page keeps its style. `--drop <part>` takes one away, and one more part comes beside those that are there, as an engine did.
+- `ui/breaking.mjs`: the contracts beside those of an older commit, one line for each change with what an app must do. The CI prints its lines as notes on a pull request.
+- `ui/docs/data/browsers.json` (the least version of each browser, from the data of MDN) and `access.json` (what a test holds for each part, and what none holds). `ui/docs/browsers.mjs` and `access.mjs` write them.
+- `ui/docs/pages/install.md`: the page for a person outside. `docs/plans/ds-5a/install.html`: the same for a phone, with the two tables.
+
+## 2026-12-24 — Step DS-3: the documentation site, built and not published (no version)
+- `ui/docs/`: one page for each part, "Which part do I need?", the foundations, a search with no server, and the changes. Made from the contracts, the guides, the examples, the looks, the engines and this file: `python3 ui/docs/build.py`, half a second, no Node. A new part, look, engine or guide comes in with no change of code. A part with no guide says that it is in work.
+- The part on a page is live in each look, by day and by night, with the board of the switchboard as it is. Each example runs alone in a page of its own beside its code, byte for byte, with the real `lib/` beside it. One button copies a whole page that works.
+- For agents: `llms.txt`, a Markdown twin of each page, `parts.json`, `parts/<part>.json` and `SKILL.md`, from the same blocks as the pages.
+- `ui/docs/check.py` reads a built site: links, places, twins, data, each line of each contract and guide. `ui/test_docs.py` plants 29 faults, and each is found. `ui/tests/lib-docs.spec.ts`: each part in each look, each example, no script, keys alone, four widths, axe, the weight.
+- Each page says `noindex, nofollow` until the build gets `--found`, and at its foot "Version 0, in work" with the commit. All addresses are relative.
+- `docs/plans/ds-3/README.md`: how the portfolio takes it by its pin. `docs/plans/ds-3/site.html`: pictures, for a phone.
+- "Install" and "Make a look" have their place and say "in work" until `ui/docs/pages/install.md` and `make-a-look.md` are there.
+
+## 2026-12-24 — Step I7: the data sphere and the timeline thread (no version)
+- `ui/lib/instruments/sphere.js` and `thread.js`, with layout, contract and bare markup, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. What the ball is in each look: part 10 of `docs/plans/2026-12-23-components.md`.
+- The guides of the two, with examples that start themselves when they are copied. The cases that they name: `docs/plans/i7/cases.md`. Both are in `docs/plans/ds-2/which.md` and on the page of all guides.
+- On the switchboard: two more instruments, with the data of a garden (`ui/gallery/board_data.js`). A site that copies the board needs `board_data.js`, `board_build.py`, `board_instruments.js`, `board_compare.js` and `board.json` together.
+- `docs/plans/i7/world.html`: the page for the phone. `docs/plans/i7/faults.mjs`: planted faults, each found.
 
 ## 2026-12-24 — Step DS-2: a guide for each part (no version)
 - 16 more guides: each of the 18 contracts has one. The list of known gaps is empty and stays empty, so rule 7 of `ui/guide-check.mjs` (another guide names the part) is a fault now. A guide with no contract is no longer counted by rule 7 too.

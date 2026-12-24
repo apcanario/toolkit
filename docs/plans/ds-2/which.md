@@ -21,6 +21,9 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | hits the notes of one scale | handpan |
 | draws what comes when, in rows of steps | step-grid |
 | sees how loud it is | meter |
+| turns places of a loop on and off, and sees what passes them | radar |
+| sees how some values go from one state to the next, and picks a state | bloom |
+| sees which notes are held now, side by side on one scale | strip |
 | goes between two to five named views | tabs |
 | goes one on or one back in an order | pager |
 | opens more in the place where it is | disclosure |
@@ -29,6 +32,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | types words | field |
 | sees one thing, with a title and some words | card |
 | looks for one line in a list | row |
+| goes from one thing to what is linked to it | sphere |
+| goes down many years in order | thread |
 
 ## Two that look alike
 
@@ -52,6 +57,10 @@ Ask the question. The first answer is the part at the left.
 | disclosure, tabs | Can all of it be closed, or all of it be open? | disclosure | tabs: one panel always shows |
 | field, dial | Does a person know the value and write it? | field | dial (as `dial:number`): it is found by ear or by eye |
 | meter, slider | Does the app alone change it? | meter | slider: a person sets it |
+| sphere, thread | Is it about what is linked to what? | sphere | thread: it is about when |
+| step-grid, radar | Does each row have its own steps? | step-grid | radar: one ring of marks for all, and each thing turns at its own speed |
+| meter, strip | Is it one level? | meter | strip: some values on one scale, and which steps of it are right now |
+| bloom, strip | Must one see where the values go next? | bloom | strip: only now counts |
 | handpan, touch-pad | Is each place one note with a name? | handpan | touch-pad: the pitch goes smoothly, or a finger holds two values |
 
 ## Nothing here for it

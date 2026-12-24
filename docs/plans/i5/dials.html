@@ -125,19 +125,21 @@ figure { width: 100%; max-width: 400px; } figcaption { padding-bottom: 6px; colo
 [data-part="dial"]:not([data-form]) > [data-el="label"] { top: calc(var(--inset) + var(--down)); } [data-part="dial"]:not([data-form]) > [data-el="value"] { top: calc(var(--inset) + 17px + var(--down)); }
 @container (min-width: 172px) and (min-height: 222px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 144px; } }
 @container (min-width: 220px) and (min-height: 270px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 192px; } }
+@container (min-width: 320px) and (min-height: 340px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 240px; } }
 [data-part="dial"] [data-turn] { position: absolute; inset: 0; rotate: var(--angle); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] { width: 56px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw - 28px); bottom: var(--inset); }
 [data-part="dial"][data-form="fader"]:has(> [data-el="meter"]) > [data-el="surface"] { left: calc(50cqw - 41px); }
 [data-part="dial"] > [data-el="meter"] { position: absolute; width: 16px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw + 25px); bottom: var(--inset); margin: 0; }
 [data-part="dial"] [data-thumb] { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 28px; translate: 0 calc(var(--at, 0) * (28px - 100cqh)); }
-[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(96px, 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
-[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
+[data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 96px; } @container (min-width: 320px) and (min-height: 340px) { [data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 144px; } }
+[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(var(--most), 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
+[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
 [data-part="dial"] [data-el="input"][type="number"] { position: absolute; z-index: 1; left: 0; top: 0; width: calc(100% - 64px); height: 100%; margin: 0; padding: 0 0 0 14px; border: 0; outline: 0; border-radius: 0; background: none; text-align: left; -webkit-appearance: none; appearance: none; -moz-appearance: textfield; user-select: text; -webkit-user-select: text; font-variant-numeric: tabular-nums; }
 [data-part="dial"] [data-el="input"][type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
 [data-part="dial"] [data-scale] { position: absolute; right: 12px; top: 10px; bottom: 10px; width: 40px; }
 [data-part="dial"][data-said]::after { content: attr(data-said); position: absolute; z-index: 3; right: calc(50cqw + 28px); top: calc(var(--inset) + 16px + var(--down, 0px)); padding: 0 8px; white-space: nowrap; line-height: 26px; pointer-events: none; }
 [data-part="dial"][data-said][data-right]::after { right: auto; left: calc(50cqw + 28px); }
-[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); }
+[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); }
 [data-part="dial"] [data-mark] { position: absolute; left: 0; right: 0; bottom: 0; height: 0; translate: 0 calc(var(--at, 0) * (20px - 100cqh)); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] > * { --mid: calc(14px + var(--at, 0) * (100cqh - 28px)); --to: calc(var(--mid) - 14px * max(0, 1 - 12 * var(--at, 0)) + 14px * max(0, 12 * var(--at, 0) - 11)); } [data-part="dial"][data-form="number"] > [data-el="surface"] > * { --to: calc(var(--at, 0) * (100cqh - 20px)); }
 [data-part="meter"] { position: relative; box-sizing: border-box; container-type: size; min-width: 0; padding: 0; overflow: hidden; pointer-events: none; }
@@ -529,19 +531,21 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 [data-part="dial"]:not([data-form]) > [data-el="label"] { top: calc(var(--inset) + var(--down)); } [data-part="dial"]:not([data-form]) > [data-el="value"] { top: calc(var(--inset) + 17px + var(--down)); }
 @container (min-width: 172px) and (min-height: 222px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 144px; } }
 @container (min-width: 220px) and (min-height: 270px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 192px; } }
+@container (min-width: 320px) and (min-height: 340px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 240px; } }
 [data-part="dial"] [data-turn] { position: absolute; inset: 0; rotate: var(--angle); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] { width: 56px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw - 28px); bottom: var(--inset); }
 [data-part="dial"][data-form="fader"]:has(> [data-el="meter"]) > [data-el="surface"] { left: calc(50cqw - 41px); }
 [data-part="dial"] > [data-el="meter"] { position: absolute; width: 16px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw + 25px); bottom: var(--inset); margin: 0; }
 [data-part="dial"] [data-thumb] { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 28px; translate: 0 calc(var(--at, 0) * (28px - 100cqh)); }
-[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(96px, 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
-[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
+[data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 96px; } @container (min-width: 320px) and (min-height: 340px) { [data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 144px; } }
+[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(var(--most), 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
+[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
 [data-part="dial"] [data-el="input"][type="number"] { position: absolute; z-index: 1; left: 0; top: 0; width: calc(100% - 64px); height: 100%; margin: 0; padding: 0 0 0 14px; border: 0; outline: 0; border-radius: 0; background: none; text-align: left; -webkit-appearance: none; appearance: none; -moz-appearance: textfield; user-select: text; -webkit-user-select: text; font-variant-numeric: tabular-nums; }
 [data-part="dial"] [data-el="input"][type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
 [data-part="dial"] [data-scale] { position: absolute; right: 12px; top: 10px; bottom: 10px; width: 40px; }
 [data-part="dial"][data-said]::after { content: attr(data-said); position: absolute; z-index: 3; right: calc(50cqw + 28px); top: calc(var(--inset) + 16px + var(--down, 0px)); padding: 0 8px; white-space: nowrap; line-height: 26px; pointer-events: none; }
 [data-part="dial"][data-said][data-right]::after { right: auto; left: calc(50cqw + 28px); }
-[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); }
+[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); }
 [data-part="dial"] [data-mark] { position: absolute; left: 0; right: 0; bottom: 0; height: 0; translate: 0 calc(var(--at, 0) * (20px - 100cqh)); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] > * { --mid: calc(14px + var(--at, 0) * (100cqh - 28px)); --to: calc(var(--mid) - 14px * max(0, 1 - 12 * var(--at, 0)) + 14px * max(0, 12 * var(--at, 0) - 11)); } [data-part="dial"][data-form="number"] > [data-el="surface"] > * { --to: calc(var(--at, 0) * (100cqh - 20px)); }
 [data-part="meter"] { position: relative; box-sizing: border-box; container-type: size; min-width: 0; padding: 0; overflow: hidden; pointer-events: none; }
@@ -814,19 +818,21 @@ background: var(--ground);
 [data-part="dial"]:not([data-form]) > [data-el="label"] { top: calc(var(--inset) + var(--down)); } [data-part="dial"]:not([data-form]) > [data-el="value"] { top: calc(var(--inset) + 17px + var(--down)); }
 @container (min-width: 172px) and (min-height: 222px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 144px; } }
 @container (min-width: 220px) and (min-height: 270px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 192px; } }
+@container (min-width: 320px) and (min-height: 340px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 240px; } }
 [data-part="dial"] [data-turn] { position: absolute; inset: 0; rotate: var(--angle); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] { width: 56px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw - 28px); bottom: var(--inset); }
 [data-part="dial"][data-form="fader"]:has(> [data-el="meter"]) > [data-el="surface"] { left: calc(50cqw - 41px); }
 [data-part="dial"] > [data-el="meter"] { position: absolute; width: 16px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw + 25px); bottom: var(--inset); margin: 0; }
 [data-part="dial"] [data-thumb] { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 28px; translate: 0 calc(var(--at, 0) * (28px - 100cqh)); }
-[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(96px, 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
-[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
+[data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 96px; } @container (min-width: 320px) and (min-height: 340px) { [data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 144px; } }
+[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(var(--most), 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
+[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
 [data-part="dial"] [data-el="input"][type="number"] { position: absolute; z-index: 1; left: 0; top: 0; width: calc(100% - 64px); height: 100%; margin: 0; padding: 0 0 0 14px; border: 0; outline: 0; border-radius: 0; background: none; text-align: left; -webkit-appearance: none; appearance: none; -moz-appearance: textfield; user-select: text; -webkit-user-select: text; font-variant-numeric: tabular-nums; }
 [data-part="dial"] [data-el="input"][type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
 [data-part="dial"] [data-scale] { position: absolute; right: 12px; top: 10px; bottom: 10px; width: 40px; }
 [data-part="dial"][data-said]::after { content: attr(data-said); position: absolute; z-index: 3; right: calc(50cqw + 28px); top: calc(var(--inset) + 16px + var(--down, 0px)); padding: 0 8px; white-space: nowrap; line-height: 26px; pointer-events: none; }
 [data-part="dial"][data-said][data-right]::after { right: auto; left: calc(50cqw + 28px); }
-[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); }
+[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); }
 [data-part="dial"] [data-mark] { position: absolute; left: 0; right: 0; bottom: 0; height: 0; translate: 0 calc(var(--at, 0) * (20px - 100cqh)); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] > * { --mid: calc(14px + var(--at, 0) * (100cqh - 28px)); --to: calc(var(--mid) - 14px * max(0, 1 - 12 * var(--at, 0)) + 14px * max(0, 12 * var(--at, 0) - 11)); } [data-part="dial"][data-form="number"] > [data-el="surface"] > * { --to: calc(var(--at, 0) * (100cqh - 20px)); }
 [data-part="meter"] { position: relative; box-sizing: border-box; container-type: size; min-width: 0; padding: 0; overflow: hidden; pointer-events: none; }
@@ -1179,19 +1185,21 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 [data-part="dial"]:not([data-form]) > [data-el="label"] { top: calc(var(--inset) + var(--down)); } [data-part="dial"]:not([data-form]) > [data-el="value"] { top: calc(var(--inset) + 17px + var(--down)); }
 @container (min-width: 172px) and (min-height: 222px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 144px; } }
 @container (min-width: 220px) and (min-height: 270px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 192px; } }
+@container (min-width: 320px) and (min-height: 340px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 240px; } }
 [data-part="dial"] [data-turn] { position: absolute; inset: 0; rotate: var(--angle); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] { width: 56px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw - 28px); bottom: var(--inset); }
 [data-part="dial"][data-form="fader"]:has(> [data-el="meter"]) > [data-el="surface"] { left: calc(50cqw - 41px); }
 [data-part="dial"] > [data-el="meter"] { position: absolute; width: 16px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw + 25px); bottom: var(--inset); margin: 0; }
 [data-part="dial"] [data-thumb] { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 28px; translate: 0 calc(var(--at, 0) * (28px - 100cqh)); }
-[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(96px, 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
-[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
+[data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 96px; } @container (min-width: 320px) and (min-height: 340px) { [data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 144px; } }
+[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(var(--most), 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
+[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
 [data-part="dial"] [data-el="input"][type="number"] { position: absolute; z-index: 1; left: 0; top: 0; width: calc(100% - 64px); height: 100%; margin: 0; padding: 0 0 0 14px; border: 0; outline: 0; border-radius: 0; background: none; text-align: left; -webkit-appearance: none; appearance: none; -moz-appearance: textfield; user-select: text; -webkit-user-select: text; font-variant-numeric: tabular-nums; }
 [data-part="dial"] [data-el="input"][type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
 [data-part="dial"] [data-scale] { position: absolute; right: 12px; top: 10px; bottom: 10px; width: 40px; }
 [data-part="dial"][data-said]::after { content: attr(data-said); position: absolute; z-index: 3; right: calc(50cqw + 28px); top: calc(var(--inset) + 16px + var(--down, 0px)); padding: 0 8px; white-space: nowrap; line-height: 26px; pointer-events: none; }
 [data-part="dial"][data-said][data-right]::after { right: auto; left: calc(50cqw + 28px); }
-[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); }
+[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); }
 [data-part="dial"] [data-mark] { position: absolute; left: 0; right: 0; bottom: 0; height: 0; translate: 0 calc(var(--at, 0) * (20px - 100cqh)); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] > * { --mid: calc(14px + var(--at, 0) * (100cqh - 28px)); --to: calc(var(--mid) - 14px * max(0, 1 - 12 * var(--at, 0)) + 14px * max(0, 12 * var(--at, 0) - 11)); } [data-part="dial"][data-form="number"] > [data-el="surface"] > * { --to: calc(var(--at, 0) * (100cqh - 20px)); }
 [data-part="meter"] { position: relative; box-sizing: border-box; container-type: size; min-width: 0; padding: 0; overflow: hidden; pointer-events: none; }
@@ -1554,19 +1562,21 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 [data-part="dial"]:not([data-form]) > [data-el="label"] { top: calc(var(--inset) + var(--down)); } [data-part="dial"]:not([data-form]) > [data-el="value"] { top: calc(var(--inset) + 17px + var(--down)); }
 @container (min-width: 172px) and (min-height: 222px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 144px; } }
 @container (min-width: 220px) and (min-height: 270px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 192px; } }
+@container (min-width: 320px) and (min-height: 340px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 240px; } }
 [data-part="dial"] [data-turn] { position: absolute; inset: 0; rotate: var(--angle); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] { width: 56px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw - 28px); bottom: var(--inset); }
 [data-part="dial"][data-form="fader"]:has(> [data-el="meter"]) > [data-el="surface"] { left: calc(50cqw - 41px); }
 [data-part="dial"] > [data-el="meter"] { position: absolute; width: 16px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw + 25px); bottom: var(--inset); margin: 0; }
 [data-part="dial"] [data-thumb] { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 28px; translate: 0 calc(var(--at, 0) * (28px - 100cqh)); }
-[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(96px, 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
-[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
+[data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 96px; } @container (min-width: 320px) and (min-height: 340px) { [data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 144px; } }
+[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(var(--most), 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
+[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
 [data-part="dial"] [data-el="input"][type="number"] { position: absolute; z-index: 1; left: 0; top: 0; width: calc(100% - 64px); height: 100%; margin: 0; padding: 0 0 0 14px; border: 0; outline: 0; border-radius: 0; background: none; text-align: left; -webkit-appearance: none; appearance: none; -moz-appearance: textfield; user-select: text; -webkit-user-select: text; font-variant-numeric: tabular-nums; }
 [data-part="dial"] [data-el="input"][type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
 [data-part="dial"] [data-scale] { position: absolute; right: 12px; top: 10px; bottom: 10px; width: 40px; }
 [data-part="dial"][data-said]::after { content: attr(data-said); position: absolute; z-index: 3; right: calc(50cqw + 28px); top: calc(var(--inset) + 16px + var(--down, 0px)); padding: 0 8px; white-space: nowrap; line-height: 26px; pointer-events: none; }
 [data-part="dial"][data-said][data-right]::after { right: auto; left: calc(50cqw + 28px); }
-[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); }
+[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); }
 [data-part="dial"] [data-mark] { position: absolute; left: 0; right: 0; bottom: 0; height: 0; translate: 0 calc(var(--at, 0) * (20px - 100cqh)); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] > * { --mid: calc(14px + var(--at, 0) * (100cqh - 28px)); --to: calc(var(--mid) - 14px * max(0, 1 - 12 * var(--at, 0)) + 14px * max(0, 12 * var(--at, 0) - 11)); } [data-part="dial"][data-form="number"] > [data-el="surface"] > * { --to: calc(var(--at, 0) * (100cqh - 20px)); }
 [data-part="meter"] { position: relative; box-sizing: border-box; container-type: size; min-width: 0; padding: 0; overflow: hidden; pointer-events: none; }
@@ -1906,19 +1916,21 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 [data-part="dial"]:not([data-form]) > [data-el="label"] { top: calc(var(--inset) + var(--down)); } [data-part="dial"]:not([data-form]) > [data-el="value"] { top: calc(var(--inset) + 17px + var(--down)); }
 @container (min-width: 172px) and (min-height: 222px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 144px; } }
 @container (min-width: 220px) and (min-height: 270px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 192px; } }
+@container (min-width: 320px) and (min-height: 340px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 240px; } }
 [data-part="dial"] [data-turn] { position: absolute; inset: 0; rotate: var(--angle); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] { width: 56px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw - 28px); bottom: var(--inset); }
 [data-part="dial"][data-form="fader"]:has(> [data-el="meter"]) > [data-el="surface"] { left: calc(50cqw - 41px); }
 [data-part="dial"] > [data-el="meter"] { position: absolute; width: 16px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw + 25px); bottom: var(--inset); margin: 0; }
 [data-part="dial"] [data-thumb] { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 28px; translate: 0 calc(var(--at, 0) * (28px - 100cqh)); }
-[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(96px, 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
-[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
+[data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 96px; } @container (min-width: 320px) and (min-height: 340px) { [data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 144px; } }
+[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(var(--most), 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
+[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
 [data-part="dial"] [data-el="input"][type="number"] { position: absolute; z-index: 1; left: 0; top: 0; width: calc(100% - 64px); height: 100%; margin: 0; padding: 0 0 0 14px; border: 0; outline: 0; border-radius: 0; background: none; text-align: left; -webkit-appearance: none; appearance: none; -moz-appearance: textfield; user-select: text; -webkit-user-select: text; font-variant-numeric: tabular-nums; }
 [data-part="dial"] [data-el="input"][type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
 [data-part="dial"] [data-scale] { position: absolute; right: 12px; top: 10px; bottom: 10px; width: 40px; }
 [data-part="dial"][data-said]::after { content: attr(data-said); position: absolute; z-index: 3; right: calc(50cqw + 28px); top: calc(var(--inset) + 16px + var(--down, 0px)); padding: 0 8px; white-space: nowrap; line-height: 26px; pointer-events: none; }
 [data-part="dial"][data-said][data-right]::after { right: auto; left: calc(50cqw + 28px); }
-[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); }
+[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); }
 [data-part="dial"] [data-mark] { position: absolute; left: 0; right: 0; bottom: 0; height: 0; translate: 0 calc(var(--at, 0) * (20px - 100cqh)); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] > * { --mid: calc(14px + var(--at, 0) * (100cqh - 28px)); --to: calc(var(--mid) - 14px * max(0, 1 - 12 * var(--at, 0)) + 14px * max(0, 12 * var(--at, 0) - 11)); } [data-part="dial"][data-form="number"] > [data-el="surface"] > * { --to: calc(var(--at, 0) * (100cqh - 20px)); }
 [data-part="meter"] { position: relative; box-sizing: border-box; container-type: size; min-width: 0; padding: 0; overflow: hidden; pointer-events: none; }
@@ -2278,19 +2290,21 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 [data-part="dial"]:not([data-form]) > [data-el="label"] { top: calc(var(--inset) + var(--down)); } [data-part="dial"]:not([data-form]) > [data-el="value"] { top: calc(var(--inset) + 17px + var(--down)); }
 @container (min-width: 172px) and (min-height: 222px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 144px; } }
 @container (min-width: 220px) and (min-height: 270px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 192px; } }
+@container (min-width: 320px) and (min-height: 340px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 240px; } }
 [data-part="dial"] [data-turn] { position: absolute; inset: 0; rotate: var(--angle); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] { width: 56px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw - 28px); bottom: var(--inset); }
 [data-part="dial"][data-form="fader"]:has(> [data-el="meter"]) > [data-el="surface"] { left: calc(50cqw - 41px); }
 [data-part="dial"] > [data-el="meter"] { position: absolute; width: 16px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw + 25px); bottom: var(--inset); margin: 0; }
 [data-part="dial"] [data-thumb] { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 28px; translate: 0 calc(var(--at, 0) * (28px - 100cqh)); }
-[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(96px, 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
-[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
+[data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 96px; } @container (min-width: 320px) and (min-height: 340px) { [data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 144px; } }
+[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(var(--most), 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
+[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
 [data-part="dial"] [data-el="input"][type="number"] { position: absolute; z-index: 1; left: 0; top: 0; width: calc(100% - 64px); height: 100%; margin: 0; padding: 0 0 0 14px; border: 0; outline: 0; border-radius: 0; background: none; text-align: left; -webkit-appearance: none; appearance: none; -moz-appearance: textfield; user-select: text; -webkit-user-select: text; font-variant-numeric: tabular-nums; }
 [data-part="dial"] [data-el="input"][type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
 [data-part="dial"] [data-scale] { position: absolute; right: 12px; top: 10px; bottom: 10px; width: 40px; }
 [data-part="dial"][data-said]::after { content: attr(data-said); position: absolute; z-index: 3; right: calc(50cqw + 28px); top: calc(var(--inset) + 16px + var(--down, 0px)); padding: 0 8px; white-space: nowrap; line-height: 26px; pointer-events: none; }
 [data-part="dial"][data-said][data-right]::after { right: auto; left: calc(50cqw + 28px); }
-[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); }
+[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); }
 [data-part="dial"] [data-mark] { position: absolute; left: 0; right: 0; bottom: 0; height: 0; translate: 0 calc(var(--at, 0) * (20px - 100cqh)); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] > * { --mid: calc(14px + var(--at, 0) * (100cqh - 28px)); --to: calc(var(--mid) - 14px * max(0, 1 - 12 * var(--at, 0)) + 14px * max(0, 12 * var(--at, 0) - 11)); } [data-part="dial"][data-form="number"] > [data-el="surface"] > * { --to: calc(var(--at, 0) * (100cqh - 20px)); }
 [data-part="meter"] { position: relative; box-sizing: border-box; container-type: size; min-width: 0; padding: 0; overflow: hidden; pointer-events: none; }
@@ -2673,19 +2687,21 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 [data-part="dial"]:not([data-form]) > [data-el="label"] { top: calc(var(--inset) + var(--down)); } [data-part="dial"]:not([data-form]) > [data-el="value"] { top: calc(var(--inset) + 17px + var(--down)); }
 @container (min-width: 172px) and (min-height: 222px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 144px; } }
 @container (min-width: 220px) and (min-height: 270px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 192px; } }
+@container (min-width: 320px) and (min-height: 340px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 240px; } }
 [data-part="dial"] [data-turn] { position: absolute; inset: 0; rotate: var(--angle); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] { width: 56px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw - 28px); bottom: var(--inset); }
 [data-part="dial"][data-form="fader"]:has(> [data-el="meter"]) > [data-el="surface"] { left: calc(50cqw - 41px); }
 [data-part="dial"] > [data-el="meter"] { position: absolute; width: 16px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw + 25px); bottom: var(--inset); margin: 0; }
 [data-part="dial"] [data-thumb] { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 28px; translate: 0 calc(var(--at, 0) * (28px - 100cqh)); }
-[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(96px, 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
-[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
+[data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 96px; } @container (min-width: 320px) and (min-height: 340px) { [data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 144px; } }
+[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(var(--most), 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
+[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
 [data-part="dial"] [data-el="input"][type="number"] { position: absolute; z-index: 1; left: 0; top: 0; width: calc(100% - 64px); height: 100%; margin: 0; padding: 0 0 0 14px; border: 0; outline: 0; border-radius: 0; background: none; text-align: left; -webkit-appearance: none; appearance: none; -moz-appearance: textfield; user-select: text; -webkit-user-select: text; font-variant-numeric: tabular-nums; }
 [data-part="dial"] [data-el="input"][type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
 [data-part="dial"] [data-scale] { position: absolute; right: 12px; top: 10px; bottom: 10px; width: 40px; }
 [data-part="dial"][data-said]::after { content: attr(data-said); position: absolute; z-index: 3; right: calc(50cqw + 28px); top: calc(var(--inset) + 16px + var(--down, 0px)); padding: 0 8px; white-space: nowrap; line-height: 26px; pointer-events: none; }
 [data-part="dial"][data-said][data-right]::after { right: auto; left: calc(50cqw + 28px); }
-[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); }
+[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); }
 [data-part="dial"] [data-mark] { position: absolute; left: 0; right: 0; bottom: 0; height: 0; translate: 0 calc(var(--at, 0) * (20px - 100cqh)); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] > * { --mid: calc(14px + var(--at, 0) * (100cqh - 28px)); --to: calc(var(--mid) - 14px * max(0, 1 - 12 * var(--at, 0)) + 14px * max(0, 12 * var(--at, 0) - 11)); } [data-part="dial"][data-form="number"] > [data-el="surface"] > * { --to: calc(var(--at, 0) * (100cqh - 20px)); }
 [data-part="meter"] { position: relative; box-sizing: border-box; container-type: size; min-width: 0; padding: 0; overflow: hidden; pointer-events: none; }
@@ -2957,19 +2973,21 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 [data-part="dial"]:not([data-form]) > [data-el="label"] { top: calc(var(--inset) + var(--down)); } [data-part="dial"]:not([data-form]) > [data-el="value"] { top: calc(var(--inset) + 17px + var(--down)); }
 @container (min-width: 172px) and (min-height: 222px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 144px; } }
 @container (min-width: 220px) and (min-height: 270px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 192px; } }
+@container (min-width: 320px) and (min-height: 340px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 240px; } }
 [data-part="dial"] [data-turn] { position: absolute; inset: 0; rotate: var(--angle); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] { width: 56px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw - 28px); bottom: var(--inset); }
 [data-part="dial"][data-form="fader"]:has(> [data-el="meter"]) > [data-el="surface"] { left: calc(50cqw - 41px); }
 [data-part="dial"] > [data-el="meter"] { position: absolute; width: 16px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw + 25px); bottom: var(--inset); margin: 0; }
 [data-part="dial"] [data-thumb] { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 28px; translate: 0 calc(var(--at, 0) * (28px - 100cqh)); }
-[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(96px, 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
-[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
+[data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 96px; } @container (min-width: 320px) and (min-height: 340px) { [data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 144px; } }
+[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(var(--most), 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
+[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
 [data-part="dial"] [data-el="input"][type="number"] { position: absolute; z-index: 1; left: 0; top: 0; width: calc(100% - 64px); height: 100%; margin: 0; padding: 0 0 0 14px; border: 0; outline: 0; border-radius: 0; background: none; text-align: left; -webkit-appearance: none; appearance: none; -moz-appearance: textfield; user-select: text; -webkit-user-select: text; font-variant-numeric: tabular-nums; }
 [data-part="dial"] [data-el="input"][type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
 [data-part="dial"] [data-scale] { position: absolute; right: 12px; top: 10px; bottom: 10px; width: 40px; }
 [data-part="dial"][data-said]::after { content: attr(data-said); position: absolute; z-index: 3; right: calc(50cqw + 28px); top: calc(var(--inset) + 16px + var(--down, 0px)); padding: 0 8px; white-space: nowrap; line-height: 26px; pointer-events: none; }
 [data-part="dial"][data-said][data-right]::after { right: auto; left: calc(50cqw + 28px); }
-[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); }
+[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); }
 [data-part="dial"] [data-mark] { position: absolute; left: 0; right: 0; bottom: 0; height: 0; translate: 0 calc(var(--at, 0) * (20px - 100cqh)); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] > * { --mid: calc(14px + var(--at, 0) * (100cqh - 28px)); --to: calc(var(--mid) - 14px * max(0, 1 - 12 * var(--at, 0)) + 14px * max(0, 12 * var(--at, 0) - 11)); } [data-part="dial"][data-form="number"] > [data-el="surface"] > * { --to: calc(var(--at, 0) * (100cqh - 20px)); }
 [data-part="meter"] { position: relative; box-sizing: border-box; container-type: size; min-width: 0; padding: 0; overflow: hidden; pointer-events: none; }
@@ -3283,19 +3301,21 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { width: 88px;
 [data-part="dial"]:not([data-form]) > [data-el="label"] { top: calc(var(--inset) + var(--down)); } [data-part="dial"]:not([data-form]) > [data-el="value"] { top: calc(var(--inset) + 17px + var(--down)); }
 @container (min-width: 172px) and (min-height: 222px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 144px; } }
 @container (min-width: 220px) and (min-height: 270px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 192px; } }
+@container (min-width: 320px) and (min-height: 340px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 240px; } }
 [data-part="dial"] [data-turn] { position: absolute; inset: 0; rotate: var(--angle); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] { width: 56px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw - 28px); bottom: var(--inset); }
 [data-part="dial"][data-form="fader"]:has(> [data-el="meter"]) > [data-el="surface"] { left: calc(50cqw - 41px); }
 [data-part="dial"] > [data-el="meter"] { position: absolute; width: 16px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw + 25px); bottom: var(--inset); margin: 0; }
 [data-part="dial"] [data-thumb] { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 28px; translate: 0 calc(var(--at, 0) * (28px - 100cqh)); }
-[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(96px, 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
-[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
+[data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 96px; } @container (min-width: 320px) and (min-height: 340px) { [data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 144px; } }
+[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(var(--most), 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
+[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
 [data-part="dial"] [data-el="input"][type="number"] { position: absolute; z-index: 1; left: 0; top: 0; width: calc(100% - 64px); height: 100%; margin: 0; padding: 0 0 0 14px; border: 0; outline: 0; border-radius: 0; background: none; text-align: left; -webkit-appearance: none; appearance: none; -moz-appearance: textfield; user-select: text; -webkit-user-select: text; font-variant-numeric: tabular-nums; }
 [data-part="dial"] [data-el="input"][type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
 [data-part="dial"] [data-scale] { position: absolute; right: 12px; top: 10px; bottom: 10px; width: 40px; }
 [data-part="dial"][data-said]::after { content: attr(data-said); position: absolute; z-index: 3; right: calc(50cqw + 28px); top: calc(var(--inset) + 16px + var(--down, 0px)); padding: 0 8px; white-space: nowrap; line-height: 26px; pointer-events: none; }
 [data-part="dial"][data-said][data-right]::after { right: auto; left: calc(50cqw + 28px); }
-[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); }
+[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); }
 [data-part="dial"] [data-mark] { position: absolute; left: 0; right: 0; bottom: 0; height: 0; translate: 0 calc(var(--at, 0) * (20px - 100cqh)); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] > * { --mid: calc(14px + var(--at, 0) * (100cqh - 28px)); --to: calc(var(--mid) - 14px * max(0, 1 - 12 * var(--at, 0)) + 14px * max(0, 12 * var(--at, 0) - 11)); } [data-part="dial"][data-form="number"] > [data-el="surface"] > * { --to: calc(var(--at, 0) * (100cqh - 20px)); }
 [data-part="meter"] { position: relative; box-sizing: border-box; container-type: size; min-width: 0; padding: 0; overflow: hidden; pointer-events: none; }
@@ -3503,19 +3523,21 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-part="dial"]:not([data-form]) > [data-el="label"] { top: calc(var(--inset) + var(--down)); } [data-part="dial"]:not([data-form]) > [data-el="value"] { top: calc(var(--inset) + 17px + var(--down)); }
 @container (min-width: 172px) and (min-height: 222px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 144px; } }
 @container (min-width: 220px) and (min-height: 270px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 192px; } }
+@container (min-width: 320px) and (min-height: 340px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 240px; } }
 [data-part="dial"] [data-turn] { position: absolute; inset: 0; rotate: var(--angle); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] { width: 56px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw - 28px); bottom: var(--inset); }
 [data-part="dial"][data-form="fader"]:has(> [data-el="meter"]) > [data-el="surface"] { left: calc(50cqw - 41px); }
 [data-part="dial"] > [data-el="meter"] { position: absolute; width: 16px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw + 25px); bottom: var(--inset); margin: 0; }
 [data-part="dial"] [data-thumb] { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 28px; translate: 0 calc(var(--at, 0) * (28px - 100cqh)); }
-[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(96px, 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
-[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
+[data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 96px; } @container (min-width: 320px) and (min-height: 340px) { [data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 144px; } }
+[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(var(--most), 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
+[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
 [data-part="dial"] [data-el="input"][type="number"] { position: absolute; z-index: 1; left: 0; top: 0; width: calc(100% - 64px); height: 100%; margin: 0; padding: 0 0 0 14px; border: 0; outline: 0; border-radius: 0; background: none; text-align: left; -webkit-appearance: none; appearance: none; -moz-appearance: textfield; user-select: text; -webkit-user-select: text; font-variant-numeric: tabular-nums; }
 [data-part="dial"] [data-el="input"][type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
 [data-part="dial"] [data-scale] { position: absolute; right: 12px; top: 10px; bottom: 10px; width: 40px; }
 [data-part="dial"][data-said]::after { content: attr(data-said); position: absolute; z-index: 3; right: calc(50cqw + 28px); top: calc(var(--inset) + 16px + var(--down, 0px)); padding: 0 8px; white-space: nowrap; line-height: 26px; pointer-events: none; }
 [data-part="dial"][data-said][data-right]::after { right: auto; left: calc(50cqw + 28px); }
-[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); }
+[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); }
 [data-part="dial"] [data-mark] { position: absolute; left: 0; right: 0; bottom: 0; height: 0; translate: 0 calc(var(--at, 0) * (20px - 100cqh)); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] > * { --mid: calc(14px + var(--at, 0) * (100cqh - 28px)); --to: calc(var(--mid) - 14px * max(0, 1 - 12 * var(--at, 0)) + 14px * max(0, 12 * var(--at, 0) - 11)); } [data-part="dial"][data-form="number"] > [data-el="surface"] > * { --to: calc(var(--at, 0) * (100cqh - 20px)); }
 [data-part="meter"] { position: relative; box-sizing: border-box; container-type: size; min-width: 0; padding: 0; overflow: hidden; pointer-events: none; }
@@ -3689,19 +3711,21 @@ h2, h3 { font: inherit; }
 [data-part="dial"]:not([data-form]) > [data-el="label"] { top: calc(var(--inset) + var(--down)); } [data-part="dial"]:not([data-form]) > [data-el="value"] { top: calc(var(--inset) + 17px + var(--down)); }
 @container (min-width: 172px) and (min-height: 222px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 144px; } }
 @container (min-width: 220px) and (min-height: 270px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 192px; } }
+@container (min-width: 320px) and (min-height: 340px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 240px; } }
 [data-part="dial"] [data-turn] { position: absolute; inset: 0; rotate: var(--angle); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] { width: 56px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw - 28px); bottom: var(--inset); }
 [data-part="dial"][data-form="fader"]:has(> [data-el="meter"]) > [data-el="surface"] { left: calc(50cqw - 41px); }
 [data-part="dial"] > [data-el="meter"] { position: absolute; width: 16px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw + 25px); bottom: var(--inset); margin: 0; }
 [data-part="dial"] [data-thumb] { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 28px; translate: 0 calc(var(--at, 0) * (28px - 100cqh)); }
-[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(96px, 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
-[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
+[data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 96px; } @container (min-width: 320px) and (min-height: 340px) { [data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 144px; } }
+[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(var(--most), 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
+[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
 [data-part="dial"] [data-el="input"][type="number"] { position: absolute; z-index: 1; left: 0; top: 0; width: calc(100% - 64px); height: 100%; margin: 0; padding: 0 0 0 14px; border: 0; outline: 0; border-radius: 0; background: none; text-align: left; -webkit-appearance: none; appearance: none; -moz-appearance: textfield; user-select: text; -webkit-user-select: text; font-variant-numeric: tabular-nums; }
 [data-part="dial"] [data-el="input"][type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
 [data-part="dial"] [data-scale] { position: absolute; right: 12px; top: 10px; bottom: 10px; width: 40px; }
 [data-part="dial"][data-said]::after { content: attr(data-said); position: absolute; z-index: 3; right: calc(50cqw + 28px); top: calc(var(--inset) + 16px + var(--down, 0px)); padding: 0 8px; white-space: nowrap; line-height: 26px; pointer-events: none; }
 [data-part="dial"][data-said][data-right]::after { right: auto; left: calc(50cqw + 28px); }
-[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); }
+[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); }
 [data-part="dial"] [data-mark] { position: absolute; left: 0; right: 0; bottom: 0; height: 0; translate: 0 calc(var(--at, 0) * (20px - 100cqh)); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] > * { --mid: calc(14px + var(--at, 0) * (100cqh - 28px)); --to: calc(var(--mid) - 14px * max(0, 1 - 12 * var(--at, 0)) + 14px * max(0, 12 * var(--at, 0) - 11)); } [data-part="dial"][data-form="number"] > [data-el="surface"] > * { --to: calc(var(--at, 0) * (100cqh - 20px)); }
 [data-part="meter"] { position: relative; box-sizing: border-box; container-type: size; min-width: 0; padding: 0; overflow: hidden; pointer-events: none; }
@@ -3859,6 +3883,8 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 .v-fader::before { content: ""; position: absolute; left: 6px; top: 14px; bottom: 14px; width: 8px; background: repeating-linear-gradient(0deg, var(--line) 0 1px, transparent 1px calc((100% - 1px) / 10)); } .v-fader > .v-run { position: absolute; left: calc(50% - 2.500px); top: 14px; bottom: 14px; width: 5px; background: linear-gradient(var(--line), var(--line)) 50% 0 / 1px 100% no-repeat; } .v-fader > .v-run::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--lit-high), var(--lit) 55%, var(--lit-low)); box-shadow: 0 0 0 1.500px var(--slot); clip-path: inset(calc((1 - var(--at)) * 100%) -2px -2px); }
 .v-thumb::before { content: ""; position: absolute; inset: 3px 6px; background: linear-gradient(var(--brass), var(--brass)) 50% 50% / calc(100% - 12px) 2px no-repeat, var(--raised); box-shadow: inset 0 0 0 1px var(--line), inset 2px 2px 0 -.500px var(--shine), 1px 2px 2px var(--shade); }
 .v-meter { background: var(--sunk); box-shadow: inset 0 0 0 1px var(--line), inset 1px 2px 3px var(--shade); } .v-level { inset-inline: 5px !important; background: linear-gradient(0deg, var(--lit-high), var(--lit) 55%, var(--lit-low)); } .v-peak { inset-inline: 3px !important; background: var(--text); }
+@container (min-height: 140px) { .v-number > .v-digits { font-size: 68px; } }
+@container (min-height: 260px) { .v-fader::before { left: -14px; width: 24px; } .v-fader > .v-run { left: calc(50% - 4.500px); width: 9px; } .v-fader > .v-thumb::before { inset: 0 -5px; } }
 [data-down] .v-thumb::before, [data-down] .v-mark::before { background-color: var(--sunk); box-shadow: inset 0 0 0 2px var(--line), inset 2px 2px 3px var(--shade); } [data-down] .v-ring { box-shadow: 0 1px 1px var(--shade), 0 0 0 2px var(--line); }
 [data-focus] > :is(.v-dial, .v-fader), [data-typing] > .v-number { outline: 2px solid var(--text); outline-offset: 3px; }
 .v:is([aria-disabled="true"], :has(:disabled)) > * { opacity: .4; }
@@ -3880,19 +3906,21 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 [data-part="dial"]:not([data-form]) > [data-el="label"] { top: calc(var(--inset) + var(--down)); } [data-part="dial"]:not([data-form]) > [data-el="value"] { top: calc(var(--inset) + 17px + var(--down)); }
 @container (min-width: 172px) and (min-height: 222px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 144px; } }
 @container (min-width: 220px) and (min-height: 270px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 192px; } }
+@container (min-width: 320px) and (min-height: 340px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 240px; } }
 [data-part="dial"] [data-turn] { position: absolute; inset: 0; rotate: var(--angle); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] { width: 56px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw - 28px); bottom: var(--inset); }
 [data-part="dial"][data-form="fader"]:has(> [data-el="meter"]) > [data-el="surface"] { left: calc(50cqw - 41px); }
 [data-part="dial"] > [data-el="meter"] { position: absolute; width: 16px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw + 25px); bottom: var(--inset); margin: 0; }
 [data-part="dial"] [data-thumb] { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 28px; translate: 0 calc(var(--at, 0) * (28px - 100cqh)); }
-[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(96px, 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
-[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
+[data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 96px; } @container (min-width: 320px) and (min-height: 340px) { [data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 144px; } }
+[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(var(--most), 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
+[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
 [data-part="dial"] [data-el="input"][type="number"] { position: absolute; z-index: 1; left: 0; top: 0; width: calc(100% - 64px); height: 100%; margin: 0; padding: 0 0 0 14px; border: 0; outline: 0; border-radius: 0; background: none; text-align: left; -webkit-appearance: none; appearance: none; -moz-appearance: textfield; user-select: text; -webkit-user-select: text; font-variant-numeric: tabular-nums; }
 [data-part="dial"] [data-el="input"][type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
 [data-part="dial"] [data-scale] { position: absolute; right: 12px; top: 10px; bottom: 10px; width: 40px; }
 [data-part="dial"][data-said]::after { content: attr(data-said); position: absolute; z-index: 3; right: calc(50cqw + 28px); top: calc(var(--inset) + 16px + var(--down, 0px)); padding: 0 8px; white-space: nowrap; line-height: 26px; pointer-events: none; }
 [data-part="dial"][data-said][data-right]::after { right: auto; left: calc(50cqw + 28px); }
-[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); }
+[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); }
 [data-part="dial"] [data-mark] { position: absolute; left: 0; right: 0; bottom: 0; height: 0; translate: 0 calc(var(--at, 0) * (20px - 100cqh)); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] > * { --mid: calc(14px + var(--at, 0) * (100cqh - 28px)); --to: calc(var(--mid) - 14px * max(0, 1 - 12 * var(--at, 0)) + 14px * max(0, 12 * var(--at, 0) - 11)); } [data-part="dial"][data-form="number"] > [data-el="surface"] > * { --to: calc(var(--at, 0) * (100cqh - 20px)); }
 [data-part="meter"] { position: relative; box-sizing: border-box; container-type: size; min-width: 0; padding: 0; overflow: hidden; pointer-events: none; }
@@ -4147,19 +4175,21 @@ path { vector-effect: non-scaling-stroke; }
 [data-part="dial"]:not([data-form]) > [data-el="label"] { top: calc(var(--inset) + var(--down)); } [data-part="dial"]:not([data-form]) > [data-el="value"] { top: calc(var(--inset) + 17px + var(--down)); }
 @container (min-width: 172px) and (min-height: 222px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 144px; } }
 @container (min-width: 220px) and (min-height: 270px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 192px; } }
+@container (min-width: 320px) and (min-height: 340px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 240px; } }
 [data-part="dial"] [data-turn] { position: absolute; inset: 0; rotate: var(--angle); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] { width: 56px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw - 28px); bottom: var(--inset); }
 [data-part="dial"][data-form="fader"]:has(> [data-el="meter"]) > [data-el="surface"] { left: calc(50cqw - 41px); }
 [data-part="dial"] > [data-el="meter"] { position: absolute; width: 16px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw + 25px); bottom: var(--inset); margin: 0; }
 [data-part="dial"] [data-thumb] { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 28px; translate: 0 calc(var(--at, 0) * (28px - 100cqh)); }
-[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(96px, 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
-[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
+[data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 96px; } @container (min-width: 320px) and (min-height: 340px) { [data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 144px; } }
+[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(var(--most), 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
+[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
 [data-part="dial"] [data-el="input"][type="number"] { position: absolute; z-index: 1; left: 0; top: 0; width: calc(100% - 64px); height: 100%; margin: 0; padding: 0 0 0 14px; border: 0; outline: 0; border-radius: 0; background: none; text-align: left; -webkit-appearance: none; appearance: none; -moz-appearance: textfield; user-select: text; -webkit-user-select: text; font-variant-numeric: tabular-nums; }
 [data-part="dial"] [data-el="input"][type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
 [data-part="dial"] [data-scale] { position: absolute; right: 12px; top: 10px; bottom: 10px; width: 40px; }
 [data-part="dial"][data-said]::after { content: attr(data-said); position: absolute; z-index: 3; right: calc(50cqw + 28px); top: calc(var(--inset) + 16px + var(--down, 0px)); padding: 0 8px; white-space: nowrap; line-height: 26px; pointer-events: none; }
 [data-part="dial"][data-said][data-right]::after { right: auto; left: calc(50cqw + 28px); }
-[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 116px) / 2)); }
+[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); }
 [data-part="dial"] [data-mark] { position: absolute; left: 0; right: 0; bottom: 0; height: 0; translate: 0 calc(var(--at, 0) * (20px - 100cqh)); }
 [data-part="dial"][data-form="fader"] > [data-el="surface"] > * { --mid: calc(14px + var(--at, 0) * (100cqh - 28px)); --to: calc(var(--mid) - 14px * max(0, 1 - 12 * var(--at, 0)) + 14px * max(0, 12 * var(--at, 0) - 11)); } [data-part="dial"][data-form="number"] > [data-el="surface"] > * { --to: calc(var(--at, 0) * (100cqh - 20px)); }
 [data-part="meter"] { position: relative; box-sizing: border-box; container-type: size; min-width: 0; padding: 0; overflow: hidden; pointer-events: none; }
@@ -4487,7 +4517,19 @@ function drawings(draw) {
   }
   return { paint, wear, lookOf: part => worn.get(part)?.look };
 }
-return { still, drawings };
+
+/** The frames of a part that draws only when it is told to (radar, bloom, strip), on a page with no clock of its own. draw(now) draws one picture, and gives back true when the next one is wanted too.
+    go() asks for a picture: after a change of the app, and to let it run. The start, a new size and the way back into view ask for one too. Out of view (less a fifth of the window) and at rest nothing runs. An app with a frame of its own does not need it. */
+function loop(part, draw) {
+  let raf = 0, seen = true; // until the browser says where it is
+  const run = now => { raf = 0; if (part.isConnected && draw(now) === true) go(); };
+  const go = () => { if (seen) raf ||= requestAnimationFrame(run); };
+  const size = new ResizeObserver(go), view = new IntersectionObserver(list => { seen = list.at(-1).isIntersecting; go(); }, { rootMargin: '20% 0px' });
+  size.observe(part);
+  view.observe(part);
+  return { go, stop() { seen = false; size.disconnect(); view.disconnect(); cancelAnimationFrame(raf); raf = 0; } };
+}
+return { still, drawings, loop };
 })();
 const $dial = (() => {
 // Dial: one value that a finger drags up and down. A native input has the value, its name, its limits and its steps, so keys and a screen reader have it; a look draws on --at.

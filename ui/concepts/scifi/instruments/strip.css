@@ -1,0 +1,5 @@
+/* scifi, the strip: a scale of light in a pane, with a diamond for each voice. The steps of the chord are beams, and the bass is a full pane.
+   From the parts of this look: ../components.css, "Slider" (the scale, the diamond), "A pane" (the glass with the light in its lower edge). */
+.strip-of { box-sizing: border-box; display: grid; align-content: center; height: 100%; padding: 0 12px; }
+.st { background: linear-gradient(transparent, var(--breath)), var(--glass); box-shadow: 0 1.5px 0 var(--beam); }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
