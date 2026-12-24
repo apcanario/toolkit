@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24 — Step TPL-2: the template makes a site of many pages, and an engine with no screen (no version)
+- `copier.yml`: two more kinds, `site` and `engine`. How to start one: `template/README.md`, "A new site" and "A new engine".
+- **A site:** Python 3.11+ and `markdown` 3.11.4, no framework. A module is a folder with `module.toml` and a `.md` or `.json` for each page: a new one needs no code. `catalog.toml` has the editions: builds with different modules from one tree. Each page is a file of its own and loads when a person opens it. An old address leads on (`was`). `tools/build.py` is the template's, `src/draw.py` (the HTML) is the product's. With no look: DM Sans from files; or one of the ten looks of `ui/fronts/`. The offline shell keeps the home, and each page that a person opened.
+- The gate of a site names the file of a broken link, a missing picture, a request to another host, an address that is there two times and an edition that is wrong; then the rule pack on 8 pages at most, and in the full run on each page.
+- **An engine:** a package, a command, an example that a test compares byte for byte, a release as a tag. No Node, no page, no Pages workflow.
+- A page and an app are the same, byte for byte (`docs/plans/tpl-2/same.sh`). A repo that has the template: `copier update` changes only `.copier-answers.yml`.
+
 ## 2026-12-24 — Step I6: the step grid and the queued switch (no version)
 - `ui/lib/instruments/step-grid.js` and `queued-switch.js`, with layout, contract and bare markup, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. The model of each look: part 9 of `docs/plans/2026-12-23-components.md`.
 - On the switchboard: two more instruments, and a clock that goes for two bars after a hand was there. A site that copies the board needs `board.js`, `board_instruments.js`, `board_compare.js`, `board.json` and `page.css` together.
