@@ -3,7 +3,7 @@
    The machine is the one of ../components.css: six colours, four in the tile, one dot of 2 px; the floors stand on whole dots (harmony-pad.js gives --up and --high). The windows: "Slider" there (--frames, --panes). Chosen is lit:
    its first comment. */
 .lilac.yard-of { background: var(--lilac); }
-.top-of { display: flex; align-items: center; justify-content: space-between; white-space: nowrap; color: var(--ink); } .top-of > .big-of { padding: 0 14px; background: var(--bone); box-shadow: inset 0 0 0 4px var(--ink); font: var(--t-1)/36px var(--block); } .top-of > .then-of { font: var(--t-1)/16px var(--block); } .then-of::before { content: "then "; }
+.top-of { display: flex; align-items: center; justify-content: space-between; white-space: nowrap; color: var(--ink); } .top-of > .big-of { padding: 0 14px; background: var(--bone); box-shadow: inset 0 0 0 4px var(--ink); font: var(--t-1)/36px var(--block); } .top-of > .then-of { padding: 2px 8px; background: var(--bone); font: var(--t-1)/16px var(--block); } .then-of::before { content: "then "; }
 .house-of { background: var(--ink); }
 .floor-in { display: flex; align-items: center; padding: 0 8px; font: var(--t-1)/16px var(--slim); color: var(--bone); white-space: nowrap; }
 .floor-in::before { content: ""; position: absolute; left: 0; right: 0; top: var(--up, 0px); height: var(--high, 100%); }

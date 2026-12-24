@@ -1,0 +1,14 @@
+/* ram, the step grid: a week on paper, ruled in ink. A thing that is on has the hue of its row and its tick; the one that plays now has a heavy frame.
+   From github.com/apcanario/ram at 3283251. The tiles of a day, hues held by rules: www/css/app.css:452 (.day-tile). The box and its tick: :525-535 (.frow .box). A chosen thing has the heavy line: ../design/tokens.css, line-width-strong.
+   Here: ../components.css:62-71 ("Switch"). */
+.sg-row { --c: var(--work); } .sg-row:nth-of-type(3n + 2) { --c: var(--coaching); } .sg-row:nth-of-type(3n) { --c: var(--sports); }
+.sg-name { font: 400 18px/1 var(--head); text-transform: uppercase; }
+.sg-step { background: var(--ground); color: var(--text); font: 400 17px/1 var(--head); box-shadow: inset 0 0 0 1px var(--line), 0 0 0 1px var(--line); align-items: start !important; justify-items: start !important; padding: 9px 0 0 10px !important; }
+.sg-step[aria-pressed="true"] { background: var(--c); color: var(--press); }
+.sg-step[aria-pressed="true"]::after { content: ""; position: absolute; right: 4px; bottom: 3px; width: 26px; height: 26px; background: var(--press); clip-path: polygon(18% 50%, 28% 40%, 43% 55%, 73% 24%, 83% 34%, 43% 75%); }
+/* a beat begins at a heavy rule */
+.sg-step[data-first]:not(:first-of-type) { box-shadow: inset 0 0 0 1px var(--line), 0 0 0 1px var(--line), inset 3px 0 0 var(--line); }
+.sg-step[data-now]::before { content: ""; position: absolute; inset: 0; border: 4px solid var(--line); } .sg-step[data-now][aria-pressed="true"]::before { box-shadow: inset 0 0 0 2px var(--ground); }
+.sg-step[data-down]:not([aria-pressed="true"]) { background: color-mix(in srgb, var(--line) 14%, var(--ground)); } .sg-step[data-down][aria-pressed="true"]::after { scale: 1.2; }
+.sg-step:focus-visible { z-index: 1; outline: var(--line-width-strong) solid var(--line); outline-offset: 2px; }
+.sg-step:disabled, .sg[aria-disabled="true"] .sg-step { opacity: var(--dim); cursor: default; }

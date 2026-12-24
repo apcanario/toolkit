@@ -4,24 +4,52 @@ import * as handpan from './instruments/handpan.js';
 import * as pad from './instruments/touch-pad.js';
 import * as dial from './instruments/dial.js';
 import { level } from './instruments/meter.js';
+import * as grid from './instruments/step-grid.js';
+import * as queue from './instruments/queued-switch.js';
 import { mount } from './core.js';
 import { after, cellsOf, dress, instruments, now, worn } from './board.js';
-import { glide, sound, struck, turned, wake } from './board_sound.js';
+import { glide, sound, struck, tone, turned, wake } from './board_sound.js';
 
 const PAUSE = 300; // ms: how long what is out of view waits, as what is under the grid (board.js)
-const section = document.getElementById('instruments'), host = document.getElementById('played'), KINDS = { handpan, 'touch-pad': pad, 'harmony-pad': pad, dial, 'number-drag': dial, fader: dial };
+const section = document.getElementById('instruments'), host = document.getElementById('played'), KINDS = { handpan, 'touch-pad': pad, 'harmony-pad': pad, dial, 'number-drag': dial, fader: dial, 'step-grid': grid, 'queued-switch': queue };
 const names = Object.keys(instruments.bare).filter(name => KINDS[name]), root = host?.attachShadow({ mode: 'open' }), boxes = {};
 /** What the look draws on the instrument of a cell, by the name of the cell: two instruments can be one part. It is asked again after a change of the mode: a canvas has the old colours. */
 export const draw = (cell, look) => { const name = cell.dataset.cell, own = globalThis.switchboardLooks?.[look]?.[name]; if (own) KINDS[name].wear(cell.querySelector('[data-part]'), own); };
+// the colours are properties of the host. A rule for all that is in the tile, as the one of the grid, would cost each change of look 2 ms of styles
+const AT_ONCE = new CSSStyleSheet();
+AT_ONCE.replaceSync(':host { transition: none !important; }');
+/** The sheets of a look on a root, with no way there: esc holds its colours back for 0.7 s when they change, and one would see it in black and white. */
+export function cut(root, sheets) {
+  root.adoptedStyleSheets = [...sheets, AT_ONCE];
+  requestAnimationFrame(() => setTimeout(() => { if (root.adoptedStyleSheets.includes(AT_ONCE)) root.adoptedStyleSheets = root.adoptedStyleSheets.filter(s => s !== AT_ONCE); }));
+}
 let roots = 0;
 // a fader is heard, and its meter shows what is heard: as long as a hand moves it, and a moment more
 const quiet = new WeakMap();
 function show(part, at) { const meter = part.querySelector('[data-part="meter"]'); if (!meter) return; clearTimeout(quiet.get(meter)); level(meter, at); quiet.set(meter, setTimeout(level, 400, meter, 0)); }
-/** The hits of a root, its fingers on a pad and what a dial says make the sound of the page. */
-export const listen = at => { const id = ++roots; at.addEventListener('partchange', e => { if (e.detail.strength) struck(e.detail); else if (e.detail.phase) glide(`${id} ${e.target.closest('[data-cell]').dataset.cell}`, e.detail); else if (KINDS[e.target.closest('[data-cell]').dataset.cell] === dial) { turned(e.target.dataset.form, e.detail); show(e.target, e.detail.at); } }); };
+// The clock of the page, for the grid and for the switch: a bar of eight steps. It goes while a hand is on one of them and for two bars more, and then it stands: at rest nothing moves on the page
+const STEP = 240, STEPS = 8, BARS = 2, VOICES = [38, 53, 74], going = new Map(); // ms; steps in a bar; the note of each row; root -> how many steps are left
+let at = 0, clock = 0;
+function tick() {
+  at = (at + 1) % STEPS;
+  for (const [root, left] of going) {
+    const part = root.querySelector('[data-part]');
+    if (!left || !part?.isConnected) { going.delete(root); continue; }
+    going.set(root, left - 1);
+    if (part.dataset.part === 'queued-switch') { if (!at) queue.bar(part); continue; }
+    grid.now(part, at);
+    part.querySelectorAll('[data-el="row"]').forEach((row, i) => { if (row.querySelectorAll('[data-el="step"]')[at].ariaPressed === 'true') tone(VOICES[i], 0.5); });
+  }
+  if (!going.size) { clearInterval(clock); clock = 0; }
+}
+function go(root) { going.set(root, STEPS * BARS); clock ||= setInterval(tick, STEP); }
+/** The hits of a root, its fingers on a pad and what a dial says make the sound of the page. A step and a switch let its clock go. */
+export const listen = at => { const id = ++roots; at.addEventListener('partchange', e => { if ([grid, queue].includes(KINDS[e.target.closest('[data-cell]').dataset.cell])) { if (e.detail.phase !== 'turn') go(at); } else if (e.detail.strength) struck(e.detail); else if (e.detail.phase) glide(`${id} ${e.target.closest('[data-cell]').dataset.cell}`, e.detail); else if (KINDS[e.target.closest('[data-cell]').dataset.cell] === dial) { turned(e.target.dataset.form, e.detail); show(e.target, e.detail.at); } }); };
 /** The cell of an instrument, for a copy. */
 export const cellOf = name => boxes[name]?.shadowRoot.querySelector('[data-cell]');
 export const isPlayed = name => names.includes(name);
+/** The tile of an instrument, with its name under it. */
+export const tileOf = name => boxes[name]?.parentElement;
 
 if (root && names.length) {
   // each has a shadow root of its own: a look has one style sheet for each, and a class of one must not change another
@@ -29,7 +57,8 @@ if (root && names.length) {
   FULL.replaceSync('[data-cell] { height: 100%; }');
   for (const name of names) {
     const item = document.createElement('div'), box = document.createElement('div'), cell = document.createElement('div'), slot = document.createElement('slot');
-    item.style.cssText = 'display:grid;grid-template:minmax(0,1fr) 24px/minmax(0,1fr);gap:6px;min-width:0;contain:strict';
+    // out of view a tile costs a change of look nothing: with eight of them the styles alone took 19 ms more each time. Its size is of the page, so nothing moves
+    item.style.cssText = 'scroll-margin-top:64px;display:grid;grid-template:minmax(0,1fr) 24px/minmax(0,1fr);gap:6px;min-width:0;contain:strict;content-visibility:auto';
     cell.dataset.cell = slot.name = name;
     cell.innerHTML = instruments.bare[name];
     box.attachShadow({ mode: 'open' }).append(cell);
@@ -42,7 +71,7 @@ if (root && names.length) {
   const inView = new Set();
   /** One instrument in the look of now. */
   const put = one => {
-    if (one.on !== now.theme) { one.box.shadowRoot.adoptedStyleSheets = [...worn(now.theme, one.part), FULL]; dress(one, now.theme); one.on = now.theme; }
+    if (one.on !== now.theme) { cut(one.box.shadowRoot, [...worn(now.theme, one.part), FULL]); dress(one, now.theme); one.on = now.theme; }
     draw(one.cell, now.theme);
   };
   const show = () => {

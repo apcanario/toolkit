@@ -1,0 +1,13 @@
+/* wado, the queued switch: the sun and the moon of the theme button. What waits has a line to the empty place where the sun will step, as a kata shows the next step.
+   From github.com/apcanario/wado-ryu at 9ac063a. The way from place to place: index.html:2094 (KATA_IMAGES, the diagrams of the kata). The cards with their thin edge: tokens.css, --surface-border. Here: ../components.css:85-95 ("Switch"). */
+.qs-key { border: 1px solid var(--border-active); border-radius: 12px; background: var(--surface-bg); } .qs-key[aria-checked="true"] { border-color: var(--accent-ink); }
+.qs-words { color: var(--text-primary); } .qs-name { font: 700 18px/1.2 var(--sans); } .qs-state { font: 700 13px/1.2 var(--mono); color: var(--text-secondary); }
+.qs-lamp { border: 1px solid var(--text-dim); border-radius: 8px; background: var(--bg); }
+.qs-lamp::before { content: ""; position: absolute; box-sizing: border-box; left: 6px; top: 6px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--text-secondary); }
+.qs-key[aria-checked="true"] > .qs-lamp { border-color: var(--accent-ink); background: color-mix(in srgb, var(--accent) 22%, var(--bg)); } .qs-key[aria-checked="true"] > .qs-lamp::before { left: 30px; border-color: var(--accent-ink); background: var(--accent-ink); }
+[data-waiting] > .qs-key > .qs-lamp::after { content: ""; position: absolute; box-sizing: border-box; left: 24px; top: 9px; width: 24px; height: 12px; background: linear-gradient(var(--accent-ink), var(--accent-ink)) 0 50% / 12px 2px no-repeat, radial-gradient(circle at 18px 6px, transparent 3px, var(--accent-ink) 3.500px 5.500px, transparent 6px); }
+[data-waiting="off"] > .qs-key > .qs-lamp::after { left: 6px; scale: -1 1; }
+[data-waiting] > .qs-key { border-style: dashed; border-color: var(--accent-ink); } [data-waiting] > .qs-key + .qs-words > .qs-state { color: var(--accent-ink); }
+.qs-key:active:not(:disabled) > .qs-lamp::before { scale: 1.25 .85; }
+.qs-key:focus-visible { outline: 2.5px solid var(--accent-ink); outline-offset: 2px; }
+.qs-item:has(:disabled), .qs[aria-disabled="true"] > .qs-item { opacity: .5; }

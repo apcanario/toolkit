@@ -1,0 +1,14 @@
+/* esc, the queued switch: a sheet of glass for each, and the pearl of its sliders in a groove. While it waits the pearl stays where it is, and the place where it will go is a ring of light at the other end.
+   From github.com/apcanario/esc at 167b026. The slider, its track, its fill and its pearl: front/parts.css:14-27. The glass: front/parts.css:5 (.raise). Here: ../components.css:93-103 ("Switch"). */
+.qs-key { border-radius: var(--radius); border: var(--border) solid var(--line-sunk); background: var(--surface-calm), color-mix(in srgb, var(--b1) 26%, transparent); }
+:host([data-mode="light"]) .qs-key { background: var(--surface-calm); }
+.qs-words { color: var(--fg); } .qs-name { font: 500 var(--text-l)/1.2 var(--font); } .qs-state { font: italic 400 17px/1.2 var(--font-display); }
+.qs-lamp { border-radius: var(--radius-pill); background: var(--slider-track); box-shadow: var(--slider-track-shadow); border: var(--border) solid var(--line-sunk); }
+.qs-lamp::before { content: ""; position: absolute; left: 2px; top: 2px; width: 26px; height: 26px; border-radius: 50%; border: var(--slider-thumb-border); background: var(--slider-thumb); box-shadow: var(--slider-thumb-shadow); box-sizing: border-box; }
+.qs-key[aria-checked="true"] > .qs-lamp { background: var(--lit); } .qs-key[aria-checked="true"] > .qs-lamp::before { left: 26px; }
+[data-waiting] > .qs-key { border: var(--border) dashed var(--fg); }
+[data-waiting] > .qs-key > .qs-lamp::after { content: ""; position: absolute; box-sizing: border-box; left: 28px; top: 4px; width: 22px; height: 22px; border-radius: 50%; border: 2px dashed var(--fg); }
+[data-waiting="off"] > .qs-key > .qs-lamp::after { left: 2px; border-color: var(--on-lit); }
+.qs-key:active:not(:disabled) > .qs-lamp::before { scale: 1.12; }
+.qs-key:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.qs-item:has(:disabled), .qs[aria-disabled="true"] > .qs-item { opacity: var(--disabled-opacity); }

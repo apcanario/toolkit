@@ -1,0 +1,14 @@
+/* grv, the queued switch: as it is in the app. On, the key is full of the colour of its instrument; off, it is a plain key; while it waits for the bar it has the hatched frame in that colour, round a plain centre;
+   the centre keeps a little of the colour when the instrument still plays.
+   From github.com/apcanario/groovebox at 762b969. Toggle: src/ui/components.tsx:398. On and off: src/style.css:89-105, :129-132. The hatched frame of 5 px: src/style.css:134-160, :3210-3221. The key in its window is that of this look:
+   ../components.css:62-74 ("Switch"). */
+.qs-item { --c: var(--coral); } .qs-item:nth-of-type(4n + 2) { --c: var(--teal); } .qs-item:nth-of-type(4n + 3) { --c: var(--purple); } .qs-item:nth-of-type(4n) { --c: var(--yellow); }
+.qs-key { border-radius: var(--r); background: var(--key); } .qs-key[aria-checked="true"] { background: var(--c); } [data-waiting="on"] > .qs-key { background: var(--key); } [data-waiting="off"] > .qs-key { background: color-mix(in srgb, var(--c) 22%, var(--key)); }
+.qs-words { color: var(--ink); } .qs-key[aria-checked="true"] + .qs-words { color: var(--on); } [data-waiting] > .qs-words.qs-words { color: var(--ink); } .qs-name { font-size: 17px; font-weight: 700; } .qs-state { font-size: 14px; font-weight: 500; }
+[data-waiting] > .qs-key::before { content: ""; position: absolute; inset: 0; padding: 5px; border-radius: var(--r); background: repeating-linear-gradient(-45deg, var(--c) 0 5px, transparent 5px 10px); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.qs-lamp { border-radius: 6px; background: linear-gradient(var(--wmut), var(--wmut)) 50% 50% / 36px 2px no-repeat, var(--win); } .qs-key[aria-checked="true"] > .qs-lamp { background: var(--win); }
+.qs-lamp::before { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 26px; border-radius: 4px; background: linear-gradient(90deg, var(--on) 1.500px, transparent 1.500px 4px, var(--on) 4px 5.500px, transparent 5.500px) 50% 50% / 5.500px 45% no-repeat, var(--cap); } .qs-key[aria-checked="true"] > .qs-lamp::before { left: 33px; }
+[data-waiting] > .qs-key > .qs-lamp::after { content: ""; position: absolute; box-sizing: border-box; left: 33px; top: 3px; width: 20px; height: 26px; border-radius: 4px; border: 2px dashed var(--wtx); } [data-waiting="off"] > .qs-key > .qs-lamp::after { left: 3px; }
+.qs-key:active:not(:disabled) > .qs-lamp::before { box-shadow: 0 0 0 2px var(--orange); }
+.qs-key:focus-visible { outline: 2.500px solid var(--ink); outline-offset: 2px; }
+.qs-item:has(:disabled), .qs[aria-disabled="true"] > .qs-item { opacity: .4; }

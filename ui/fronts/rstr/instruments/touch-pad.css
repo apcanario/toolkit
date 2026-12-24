@@ -2,7 +2,7 @@
    A finger is the same disc in the second ink, a little out of register, with one hairline round it.
    From github.com/apcanario/rstr at 96f2673. The dot screen with a focus: src/engine/graphics/dots.ts:19-37. The cross: graphics/crosshairs.ts:33-73. The poster on its stage: src/app/App.tsx, src/app/app.css. The two palettes are in
    design/: Cobalt, and Klein by night. */
-.bed { background: var(--plate); border-radius: var(--radius-plate); --sheet: var(--swiss-paper); --type: var(--swiss-ink); --disk: var(--swiss-blue); --second: var(--swiss-red); --on-disk: var(--swiss-paper); }
+.bed { background: var(--plate); --sheet: var(--swiss-paper); --type: var(--swiss-ink); --disk: var(--swiss-blue); --second: var(--swiss-red); --on-disk: var(--swiss-paper); }
 :host([data-mode="dark"]) .bed { --sheet: var(--klein); --type: var(--klein-ink); --disk: var(--klein-ink); --second: var(--klein-acid); --on-disk: var(--klein); }
 .print-of { background: var(--sheet); border-radius: var(--radius-poster); box-shadow: var(--lift); }
 .inks { position: absolute; inset: 0; width: 100%; height: 100%; }

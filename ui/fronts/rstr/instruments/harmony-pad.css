@@ -2,7 +2,7 @@
    the print slips: the second ink comes out along the foot of the bar, and one flat ring of it is round the finger.
    From github.com/apcanario/rstr at 96f2673. The bars, and the ink of each n-th: src/engine/graphics/bars.ts:7-31. The rules: graphics/rulings.ts. The ring: graphics/rings.ts. The second ink: graphics/overprint.ts. The poster on its stage:
    src/app/App.tsx, src/app/app.css. The two palettes are in design/: Cobalt, and Klein by night. */
-.bed { background: var(--plate); border-radius: var(--radius-plate); --sheet: var(--swiss-paper); --type: var(--swiss-ink); --disk: var(--swiss-blue); --second: var(--swiss-red); --on-disk: var(--swiss-paper); }
+.bed { background: var(--plate); --sheet: var(--swiss-paper); --type: var(--swiss-ink); --disk: var(--swiss-blue); --second: var(--swiss-red); --on-disk: var(--swiss-paper); }
 :host([data-mode="dark"]) .bed { --sheet: var(--klein); --type: var(--klein-ink); --disk: var(--klein-ink); --second: var(--klein-acid); --on-disk: var(--klein); }
 .words-of { display: flex; align-items: center; justify-content: space-between; padding: 0 2px; white-space: nowrap; } .word-is { font: 800 38px/40px var(--swiss); letter-spacing: -.045em; } .word-next { font: 400 13px/1 var(--caption); } .word-next::before { content: "Next "; }
 .print-of { background: var(--sheet); border-radius: var(--radius-poster); box-shadow: var(--lift); }

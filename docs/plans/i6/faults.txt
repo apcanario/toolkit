@@ -1,0 +1,75 @@
+ 1 found  a fast stroke leaves steps out
+     by: one stroke draws over many: the first step says on or off, a fast one leaves none out, it goes over rows, and the way back changes nothing
+ 2 found  a stroke turns each step the other way
+     by: one stroke draws over many: the first step says on or off, a fast one leaves none out, it goes over rows, and the way back changes nothing
+ 3 found  the way back takes away again
+     by: off, refused, and drawn by the app
+ 4 found  a finger that is up is still seen
+     by: a tap turns one step when the finger comes down, in its task; a second tap turns it back; the click after a touch is not a second tap
+ 5 found  the click after a touch is a second tap
+     by: a tap turns one step when the finger comes down, in its task; a second tap turns it back; the click after a touch is not a second tap
+ 6 found  a screen reader cannot turn a step
+     by: a click with no touch before it, as a screen reader sends it, turns a step and a switch
+ 7 found  the event leaves in a later task
+     by: a tap turns one step when the finger comes down, in its task; a second tap turns it back; the click after a touch is not a second tap
+ 8 found  the app cannot refuse a step
+     by: off, refused, and drawn by the app
+ 9 found  a step that is off is drawn over
+     by: off, refused, and drawn by the app
+10 found  the arrows go round at the end
+     by: keys: one tab stop, arrows go by step and by row and stop at the ends, Space and Enter turn, Shift with an arrow draws
+11 found  up and down go to the next step
+     by: keys: one tab stop, arrows go by step and by row and stop at the ends, Space and Enter turn, Shift with an arrow draws
+12 found  Shift draws nothing
+     by: keys: one tab stop, arrows go by step and by row and stop at the ends, Space and Enter turn, Shift with an arrow draws
+13 found  each step is a tab stop
+     by: keys: one tab stop, arrows go by step and by row and stop at the ends, Space and Enter turn, Shift with an arrow draws
+14 found  the name of the row is not heard
+     by: keys: one tab stop, arrows go by step and by row and stop at the ends, Space and Enter turn, Shift with an arrow draws
+15 found  a name of the app is written over
+     by: names: a row, a step and its state; a name of the app stays, and a new name of a row is heard; a switch says that it waits
+16 found  the old step of now stays marked
+     by: the step that plays now is the one that the app gives, in each row, and a clock of 16 steps in a second writes only what is new
+17 found  now is written again and again
+     by: the step that plays now is the one that the app gives, in each row, and a clock of 16 steps in a second writes only what is new
+18 found  an app that draws the state itself is written to
+     by: off, refused, and drawn by the app
+19 found  a stroke scrolls the page
+     by: two fingers draw two strokes, one on and one off; a stroke does not scroll the page
+20 found  a step is 40 px high
+     by: a row that does not fit has more lines of whole beats, and each step has 44 px or more with no hole beside it
+21 found  there is a hole between two steps
+     by: a week plan is the same grid with other words: seven days in one line on a phone, the names are heard, the weekend stands apart, and a stroke fills the days of work
+22 found  a row breaks in the middle of a beat
+     by: a row that does not fit has more lines of whole beats, and each step has 44 px or more with no hole beside it
+23 found  a week does not fit in one line
+     by: a week plan is the same grid with other words: seven days in one line on a phone, the names are heard, the weekend stands apart, and a stroke fills the days of work
+24 found  a tap turns before the bar
+     by: queued: a tap waits and changes nothing yet, a second tap takes it back, and at the bar all that wait turn
+25 found  a second tap does not take it back
+     by: queued: a tap waits and changes nothing yet, a second tap takes it back, and at the bar all that wait turn
+26 found  at the bar nothing turns
+     by: queued: a tap waits and changes nothing yet, a second tap takes it back, and at the bar all that wait turn
+27 found  a switch that the app turned waits on
+     by: one that comes later works; one that goes away under a finger is let go; a switch that the app turned does not wait for what is there
+28 found  nobody hears that it waits
+     by: names: a row, a step and its state; a name of the app stays, and a new name of a row is heard; a switch says that it waits
+29 found  the words of the wait are not said with the name
+     by: names: a row, a step and its state; a name of the app stays, and a new name of a row is heard; a switch says that it waits
+30 found  one look has a smaller step
+     by: one layout in all looks to 2 %, each target is 44 px or more and takes the finger to its edge, and the page asks for nothing, at 360 px
+31 found  one look has its names in another place
+     by: one layout in all looks to 2 %, each target is 44 px or more and takes the finger to its edge, and the page asks for nothing, at 360 px
+32 found  a step grows under the finger
+     by: the same stroke draws the same steps in each look, no target moves or changes its size, and the page stays where it is
+33 found  the show is loud
+     by: light: in each look a finger is seen and quiet; the beat, now, the focus and "off" have a mark; the four states of a switch differ with no colour; with less motion nothing goes by itself
+34 found  now is seen by its colour alone
+     by: light: in each look a finger is seen and quiet; the beat, now, the focus and "off" have a mark; the four states of a switch differ with no colour; with less motion nothing goes by itself
+35 found  waiting looks as it did before the tap
+     by: the same stroke draws the same steps in each look, no target moves or changes its size, and the page stays where it is
+36 found  a look has no mark of the focus
+     by: light: in each look a finger is seen and quiet; the beat, now, the focus and "off" have a mark; the four states of a switch differ with no colour; with less motion nothing goes by itself
+37 found  the first of a beat has no mark
+     by: light: in each look a finger is seen and quiet; the beat, now, the focus and "off" have a mark; the four states of a switch differ with no colour; with less motion nothing goes by itself
+37 of 37 found

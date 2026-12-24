@@ -1,0 +1,15 @@
+/* eightbit, the queued switch: a room with two windows. On, the lamp is lit and one sees who lives there; off, the blinds are down. What waits has one window, as it is now, and a
+   sign in dots beside it: up for the lamp that goes on, down for the blind.
+   From the parts of this look: ../components.css:68-78 ("Switch": the room, the window and its blind), "The slot" (the arch and the light). */
+.qs { --arch: polygon(0 100%, 0 8px, 2px 8px, 2px 4px, 4px 4px, 4px 2px, 8px 2px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 2px, calc(100% - 4px) 2px, calc(100% - 4px) 4px, calc(100% - 2px) 4px, calc(100% - 2px) 8px, 100% 8px, 100% 100%); }
+.qs-key { border: 4px solid var(--fg); background: var(--bg); } .qs-key[aria-checked="true"] { border-color: var(--ink); background: var(--lamp); } :host([data-mode="dark"]) .qs-key[aria-checked="true"] { border-color: var(--lamp); box-shadow: inset 0 0 0 2px var(--ink); }
+.qs-words { color: var(--fg); } .qs-key[aria-checked="true"] + .qs-words { color: var(--ink); } .qs-name { font: var(--t-1)/16px var(--block); } .qs-state { font: var(--t-1)/16px var(--slim); }
+.qs-win { position: absolute; top: -4px; bottom: -4px; width: 26px; overflow: hidden; clip-path: var(--arch); background: var(--fg); } .qs-win:first-child { left: 0; } .qs-win:last-child { right: 0; } .qs-key[aria-checked="true"] .qs-win { background: var(--ink); }
+.qs-win::before { content: ""; position: absolute; inset: 4px 4px 0; background: var(--bone); } .qs-win .dots { position: absolute; left: 5px; bottom: 0; --skin: var(--rust-of, var(--hue)); --coat: var(--ink); } .qs-win .cat .k { fill: var(--ink); }
+.qs-win::after { content: ""; position: absolute; inset: 4px 4px 0; background: repeating-linear-gradient(var(--hue) 0 6px, var(--ink) 6px 8px); } .qs-key[aria-checked="true"] .qs-win::after { display: none; }
+/* the sign, and the room has a rope of dashes */
+.qs [data-waiting] .qs-win:last-child { top: 2px; bottom: 2px; background: var(--fg); clip-path: polygon(11px 0, 15px 0, 15px 4px, 19px 4px, 19px 8px, 23px 8px, 23px 12px, 26px 12px, 26px 16px, 15px 16px, 15px 28px, 11px 28px, 11px 16px, 0 16px, 0 12px, 3px 12px, 3px 8px, 7px 8px, 7px 4px, 11px 4px); } .qs [data-waiting="off"] .qs-win:last-child { background: var(--ink); scale: 1 -1; } .qs [data-waiting] .qs-win:last-child > *, .qs [data-waiting] .qs-win:last-child::before, .qs [data-waiting] .qs-win:last-child::after { display: none; }
+[data-waiting] > .qs-key::before { content: ""; position: absolute; inset: 0; --p: var(--fg); background: repeating-linear-gradient(90deg, var(--p) 0 8px, transparent 8px 16px) 0 0 / 100% 4px no-repeat, repeating-linear-gradient(90deg, var(--p) 0 8px, transparent 8px 16px) 0 100% / 100% 4px no-repeat; } [data-waiting="off"] > .qs-key::before { --p: var(--ink); }
+.qs-key:active:not(:disabled) .qs-win::after { translate: 0 -4px; }
+.qs-key:focus-visible { outline: 4px solid var(--lamp); outline-offset: 0; box-shadow: 0 0 0 8px var(--ink); }
+.qs-item:has(:disabled), .qs[aria-disabled="true"] > .qs-item { opacity: .4; }

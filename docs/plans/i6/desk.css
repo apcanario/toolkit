@@ -1,0 +1,4 @@
+/* the desk of the page: the beat over its switches, on one ground of the look. The rule that some looks have round their tile takes nothing from the parts: the parts have the rest (ui/lib/instruments/) */
+.desk-of { position: relative; display: block !important; width: 100%; height: 100%; padding: 0 !important; }
+.desk-of > [data-part="step-grid"] { height: calc(100% - 216px) !important; } .desk-of > [data-part="queued-switch"] { height: 216px !important; }
+:host([data-kind="week"]) .desk-of > [data-part="step-grid"] { height: 100% !important; }

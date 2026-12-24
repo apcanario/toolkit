@@ -1,0 +1,38 @@
+/* Where all of a step grid is. The places, the sizes and the gestures belong to the part, and they are the same in each look: a hand that knows one knows all. A look draws in a step: material, colour, line, type, light,
+   and how "on", "now" and a finger show.
+   A step is 44 px wide and high or more, and there is no hole between two of them: a stroke leaves none out. When not all steps of a row fit in one line, the row has two lines of the same length, or four, each of whole beats. The name of a row is at its
+   left; data-names="over": over it, for more steps in a line (a week on a phone). --steps, --rows: how many, from the library. --step-wide, --step-high: the size of a step, for a drawing. Each name begins with --step: a look has a --line and a --head of its own. */
+[data-part="step-grid"][data-el="step-grid"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: hidden; --step-beat: 4; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+[data-part="step-grid"][data-beat="2"] { --step-beat: 2; } [data-part="step-grid"][data-beat="3"] { --step-beat: 3; } [data-part="step-grid"][data-beat="5"] { --step-beat: 5; }
+/* --step-fit: how many steps of 44 px one line has room for. --step-one, --step-two: 1 when that is all of them, or a half */
+[data-part="step-grid"] > * { --step-names: 56px; --step-side: 12px; --step-head: 0px; --step-between: 10px; --step-fit: 4;
+  --step-one: clamp(0, var(--step-fit) - var(--steps, 8) + 1, 1); --step-half: round(up, var(--steps, 8) / 2, var(--step-beat)); --step-two: clamp(0, var(--step-fit) - var(--step-half) + 1, 1); --step-line: calc(var(--step-one) * var(--steps, 8) + (1 - var(--step-one)) * (var(--step-two) * var(--step-half) + (1 - var(--step-two)) * round(up, var(--steps, 8) / 4, var(--step-beat)))); --step-lines: round(up, var(--steps, 8) / var(--step-line), 1);
+  --step-wide: calc((100cqw - 2 * var(--step-side) - var(--step-names)) / var(--step-line)); --step-high: clamp(44px, (100cqh - 24px - (var(--rows, 1) - 1) * var(--step-between) - var(--rows, 1) * var(--step-head)) / (var(--rows, 1) * var(--step-lines)), 88px);
+  --step-tall: calc(var(--rows, 1) * (var(--step-lines) * var(--step-high) + var(--step-head)) + (var(--rows, 1) - 1) * var(--step-between)); }
+[data-part="step-grid"][data-names="over"] > * { --step-names: 0px; --step-side: 8px; --step-head: 18px; --step-between: 8px; }
+[data-part="step-grid"] > [data-el="row"] { position: relative; box-sizing: border-box; display: flex; flex-wrap: wrap; align-content: flex-start; width: auto; min-width: 0; height: calc(var(--step-lines) * var(--step-high) + var(--step-head)); margin: 0 var(--step-side) var(--step-between); padding: var(--step-head) 0 0 var(--step-names); }
+[data-part="step-grid"] > [data-el="row"]:not([data-el="row"] ~ [data-el="row"]) { margin-top: max(12px, (100cqh - var(--step-tall)) / 2); }
+[data-part="step-grid"] [data-el="name"] { position: absolute; box-sizing: border-box; left: 0; top: 0; width: var(--step-names); height: 100%; margin: 0; padding: 0 6px 0 0; display: flex; align-items: center; overflow: hidden; white-space: nowrap; pointer-events: none; }
+[data-part="step-grid"][data-names="over"] [data-el="name"] { width: 100%; height: var(--step-head); }
+/* a target never moves, grows or shrinks: not at rest, not in a hit and not under a finger. No move of a look is stronger than this */
+[data-part="step-grid"] [data-el="step"] { position: relative; box-sizing: border-box; flex: none; display: grid; place-items: center; width: calc(var(--step-wide) - .02px); height: var(--step-high); min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; touch-action: none; cursor: pointer; transform: none !important; translate: none !important; scale: none !important; rotate: none !important; -webkit-tap-highlight-color: transparent; }
+[data-part="step-grid"] [data-el="step"] * { pointer-events: none; }
+/* the ladder: 44 px for each step, and what stands beside them */
+@container (min-width: 300px) { [data-part="step-grid"]:not([data-names="over"]) > * { --step-fit: 5; } }
+@container (min-width: 344px) { [data-part="step-grid"]:not([data-names="over"]) > * { --step-fit: 6; } }
+@container (min-width: 388px) { [data-part="step-grid"]:not([data-names="over"]) > * { --step-fit: 7; } }
+@container (min-width: 432px) { [data-part="step-grid"]:not([data-names="over"]) > * { --step-fit: 8; } }
+@container (min-width: 520px) { [data-part="step-grid"]:not([data-names="over"]) > * { --step-fit: 10; } }
+@container (min-width: 608px) { [data-part="step-grid"]:not([data-names="over"]) > * { --step-fit: 12; } }
+@container (min-width: 696px) { [data-part="step-grid"]:not([data-names="over"]) > * { --step-fit: 14; } }
+@container (min-width: 784px) { [data-part="step-grid"]:not([data-names="over"]) > * { --step-fit: 16; } }
+@container (min-width: 1136px) { [data-part="step-grid"]:not([data-names="over"]) > * { --step-fit: 24; } }
+@container (min-width: 1488px) { [data-part="step-grid"]:not([data-names="over"]) > * { --step-fit: 32; } }
+@container (min-width: 236px) { [data-part="step-grid"][data-names="over"] > * { --step-fit: 5; } }
+@container (min-width: 280px) { [data-part="step-grid"][data-names="over"] > * { --step-fit: 6; } }
+@container (min-width: 324px) { [data-part="step-grid"][data-names="over"] > * { --step-fit: 7; } }
+@container (min-width: 368px) { [data-part="step-grid"][data-names="over"] > * { --step-fit: 8; } }
+@container (min-width: 456px) { [data-part="step-grid"][data-names="over"] > * { --step-fit: 10; } }
+@container (min-width: 544px) { [data-part="step-grid"][data-names="over"] > * { --step-fit: 12; } }
+@container (min-width: 632px) { [data-part="step-grid"][data-names="over"] > * { --step-fit: 14; } }
+@container (min-width: 720px) { [data-part="step-grid"][data-names="over"] > * { --step-fit: 16; } }

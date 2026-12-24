@@ -1,0 +1,12 @@
+/* portfolio, the queued switch: a slot half hatched, and the half with the cross is the mark of a peak. What waits has an empty frame at the place that it goes to, orange for on and ink for off,
+   and its rules are in dashes, as the edge of a sheet that is not final.
+   From github.com/apcanario/portfolio at 5812129. The cross and the plate of a peak: tools/topo.py:600-625. The rows between rules: design/theme.css:200. Here: ../components.css:96-107 ("Switch"). */
+.qs-key { border-block: var(--row-rule) solid var(--ink); } .qs-key[aria-checked="true"] { border-block-width: var(--band-rule); }
+.qs-words { color: var(--ink); text-transform: uppercase;} .qs-name { font: 900 25px/1 var(--sans); font-stretch: 70%; letter-spacing: -.01em; } .qs-state { font: 700 13px/1 var(--mono); }
+.qs-lamp { border: var(--row-rule) solid var(--ink); background: var(--hatch); }
+.qs-lamp::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 50%; background: var(--ground); box-shadow: 1.500px 0 0 var(--ink); } .qs-key[aria-checked="true"] > .qs-lamp::before { --p: var(--on-orange); left: 50%; background: linear-gradient(var(--p), var(--p)) center / 14px 4px no-repeat, linear-gradient(var(--p), var(--p)) center / 4px 14px no-repeat, var(--orange); box-shadow: -1.500px 0 0 var(--ink); }
+[data-waiting] > .qs-key > .qs-lamp::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 50%; background: var(--ground); box-shadow: inset 0 0 0 3px var(--ground), inset 0 0 0 7px var(--orange); } [data-waiting="off"] > .qs-key > .qs-lamp::after { left: 0; box-shadow: inset 0 0 0 3px var(--ground), inset 0 0 0 5px var(--ink); }
+[data-waiting] > .qs-key { border-block: var(--band-rule) dashed var(--ink); }
+.qs-key:active:not(:disabled) > .qs-lamp { outline: 3px solid var(--ink); }
+.qs-key:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
+.qs-item:has(:disabled), .qs[aria-disabled="true"] > .qs-item { opacity: .4; }

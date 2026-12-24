@@ -1,5 +1,14 @@
 # Next
 
+**Step grid and queued switch, batch 3 of the library (2026-12-24, step I6):** `ui/lib/instruments/step-grid.js`, `queued-switch.js`, page `docs/plans/i6/steps.html`.
+- Pedro plays the page on a phone: does a stroke with a thumb stay in its row, is a waiting switch clear, and which look is the weakest.
+- Next: batch 4 of `docs/plans/2026-12-23-components.md`. The clock of the switchboard (`tick()` in `board_instruments.js`) is a model for "transport, beat lights".
+- The portfolio takes the board again: all files of the board together, also `board.json`.
+- Two rounds with a design director. After the second one eleven looks were repaired, and no director saw that. The stripes of grv while it waits are too loud for both directors; they stay, for they are the ones of the app.
+- groovebox itself still has its own grid and toggle.
+- The change of look with the instruments in view is near its limit of 200 ms in rlx and eightbit, on `main` too (up to 176 ms for rlx): look at that line of the CI before the next instrument. A tile out of view costs nothing now.
+- Not seen: a real phone, a screen reader, a pen, Firefox.
+
 **The template makes an app (2026-12-24, step TPL-1):** `copier copy ... -d kind=app`, `template/README.md`, "A new app". No release, no tag. Not started: the kinds "site of many pages" and "engine with no screen" (the second session: a value of `kind` in `copier.yml`, and a folder beside the one of the app in `template/files/`).
 - After the merge each repo with the template reads as behind in `drift/`: `copier.yml` changed. The update changes only its answers file.
 - A new engine in `engines/` needs its name in `copier.yml` and its line in `src/main.ts.jinja`; `template/test_template.py` is red until then.
@@ -315,3 +324,6 @@ Where a workflow changed, the check `gate` reads all of it with actionlint and z
 - Open in `tokens/capture.mjs`, from the G4 workers, not worked: `--diff` runs out of memory on 264 files; one failed state stops the run and there is no resume; blur layers give pixel noise.
 - `v0.26.1`: five gaps from rdr on v0.26.0 (`CHANGELOG.md`). Open after it: `adopt.py` pins only the actions that the toolkit's own workflows pin, and only the same major version; the secrets of rdr, esc and 4rk4d3 must be saved again under the four `ANDROID_*` names (Pedro: a value cannot be copied); a `versionName` with the run number is changed by hand in each app.
 - `.gitleaks.toml` comes with the next `install.py` in a repo (rdr, ram): then rdr's line in `.gitleaksignore` can go. `drift.py` does not ask for the file.
+
+## Plan: the library as a public design system (2026-12-24, step DS, documents only)
+- `docs/plans/2026-12-24-design-system.md`: the verdict on the proposal of five points, the guide form with two worked examples, theming, install, the holes, the rights, five steps (DS-1 to DS-5, about 11 sessions) and five questions for Pedro. Nothing is built. No step starts before his answers.

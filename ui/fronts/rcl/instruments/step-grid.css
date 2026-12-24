@@ -1,0 +1,11 @@
+/* rcl, the step grid: points on a thread, as the sphere has them. Off is far and small, on is near and large. The red point is what is now, and on a step that is off it is a ring.
+   From the parts of this look: ../components.css, "Choice" (near is large, the thread), "Slider" (the thread and its ends), "Field" (the row of points); ./harmony-pad.css (points in rows). The red of the app is its one signal: ../design/tokens.css. */
+.sg-name { font: 300 15px/1 var(--sans); }
+.sg-step { --d: min(var(--step-wide) - 16px, var(--step-high) - 24px, 34px); background: linear-gradient(var(--fg), var(--fg)) 0 calc(50% + 7px) / 100% 1px no-repeat; color: var(--fg); font: 400 var(--t-mono)/1 var(--mono); align-items: start !important; padding-top: 3px !important; }
+.sg-step::before { content: ""; position: absolute; left: calc(50% - 3.500px); top: calc(50% + 3.500px); width: 7px; height: 7px; border-radius: 50%; background: var(--fg); box-shadow: 0 0 0 3px var(--bg); }
+.sg-step[data-first]:not([aria-pressed="true"])::before { box-sizing: border-box; left: calc(50% - 5.500px); top: calc(50% + 1.500px); width: 11px; height: 11px; border: 1px solid var(--fg); background: var(--bg); }
+.sg-step[aria-pressed="true"]::before { left: calc(50% - var(--d) / 2); top: calc(50% + 7px - var(--d) / 2); width: var(--d); height: var(--d); }
+.sg-step[data-now]::after { content: ""; position: absolute; box-sizing: border-box; left: calc(50% - var(--d) / 2 - 3px); top: calc(50% + 4px - var(--d) / 2); width: calc(var(--d) + 6px); height: calc(var(--d) + 6px); border-radius: 50%; border: 2px solid var(--red); } .sg-step[data-now][aria-pressed="true"]::before { background: radial-gradient(circle, var(--red) 34%, var(--fg) 38%); }
+.sg-step[data-down]::before { outline: 1.500px solid var(--fg); outline-offset: 3px; }
+.sg-step:focus-visible { outline: 2px solid var(--red); outline-offset: -3px; }
+.sg-step:disabled, .sg[aria-disabled="true"] .sg-step { opacity: .36; cursor: default; }
