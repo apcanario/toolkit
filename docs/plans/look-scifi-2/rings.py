@@ -174,7 +174,7 @@ def markup():
   <div data-el="pager" class="pages">{svg("ring orbit", circle(56, "lens"), circle(56, "faint"), fifths, '<g class="hand"><path class="tri" d="M0 -72L5.500 -62H-5.500Z"/></g>')}<button data-el="step" class="step">{arrow}</button><output data-el="output" class="place"></output><button data-el="step" class="step next">{arrow}</button></div>
 </div>'''
     out["field"] = f'''<div class="air asks">
-  <div data-el="field" class="ask"><label data-el="label" class="what"></label>{svg("ring days", circle(99, "faint"), path(ticks(86, 93, 10, skip=3)), path(ticks(83, 93, 30), "mark"))}<i class="lock"></i><input data-el="input" class="entry"><p data-el="hint" class="hint"></p><p data-el="error" class="wrong"></p></div>
+  <div data-el="field" class="ask"><label data-el="label" class="what"></label>{svg("ring days", circle(99, "faint"), path(ticks(88, 94, 9, skip=5)), path(ticks(84, 94, 45), "mark"))}<i class="lock"></i><input data-el="input" class="entry"><p data-el="hint" class="hint"></p><p data-el="error" class="wrong"></p></div>
 </div>'''
     out["card"] = f'''<div class="air scene">
   <article data-el="card" class="story">{svg("ring min", circle(99, "faint"), path(ticks(90, 96, 9)), glow(arc(78, 0, 243)), bars(78, 15, 40, .3, 0, 243), path(arc(85, 243, 360) + arc(71, 243, 360)), circle(60), path(ticks(50, 55, 6)), path(arc(40, 0, 200), "mark"), circle(26, "faint"), path(f"M{at(26, 243)}L{at(88, 243)}", "mark"))}<h3 data-el="title" class="title"></h3><p data-el="text"></p><i class="lead"></i><p data-el="meta" class="time-of"></p></article>
