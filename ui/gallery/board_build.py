@@ -32,6 +32,7 @@ UI = HERE.parent
 OUT = HERE / "out"
 MODES = ["light", "dark"]
 NEEDS = "needs JavaScript"
+SHEETS = ("components.css", "plain.css")  # what a look draws: its parts, and the parts of a form
 FINGER, HANDS = '<i data-el="finger"></i>', 4  # how many fingers a pad of the board takes: the part leaves it to the app
 PLAYGROUND = "Playground"  # the name of the second group of switches is this and " systems"; a phone shows this alone
 PUSHED = "A playground system: the same library, pushed further."  # under the grid of a concept
@@ -132,7 +133,7 @@ def read_played(front: Path, names: list) -> dict:
 
 def read_look(front: Path, parts: list, check: bool = True, played: list = ()) -> Look:
     tokens, app = tokens_css(front, check), tomllib.loads((front / "app.toml").read_text("utf-8"))
-    faces, css = for_document((front / "components.css").read_text("utf-8"))
+    faces, css = for_document("\n".join(f.read_text("utf-8") for n in SHEETS if (f := front / n).exists()))
     markup = {p: re.sub(r"\s*\n\s*", "", (front / "markup" / f"{p}.html").read_text("utf-8")) for p in parts}
     return Look(front.name, app["name"], front, app, small(tokens + css), small(faces), markup, three(tokens, json.loads((front / "roles.json").read_text("utf-8"))), front.parent.name == "concepts", read_played(front, played))
 
@@ -173,7 +174,7 @@ def records(board: Board) -> dict:
     return {
         "looks": len(board.looks), "parts": len(board.bare), "libraries": 1,
         "library": {"lines": sum(len(p.read_text("utf-8").splitlines()) for p in lib), "kB": size(lib)},
-        "fronts": {n: {"kB": size([k.folder / "components.css", k.folder / "design" / "tokens.css", *(k.folder / "markup").glob("*.html")]),
+        "fronts": {n: {"kB": size([*(f for n in SHEETS if (f := k.folder / n).exists()), k.folder / "design" / "tokens.css", *(k.folder / "markup").glob("*.html")]),
                        "fonts_kB": size((k.folder / "fonts").glob("*.woff2"))} for n, k in board.looks.items() if (k.folder / "design" / "tokens.css").exists()},
         **({"swap": swap} if swap else {}),
     }

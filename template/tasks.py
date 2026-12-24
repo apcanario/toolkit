@@ -96,7 +96,7 @@ def take_look(repo, name):
     if into.exists() and (bad := take.check(into)):
         sys.exit("template: look/ was changed by hand, nothing was written: " + "; ".join(bad))
     body = {p[len(front) + 1:]: take.git(TOOLKIT, "show", f"HEAD:{p}") for p in there}
-    css = "".join(body[n].decode().replace("\r\n", "\n") for n in ("design/tokens.css", "components.css"))
+    css = "".join(body[n].decode().replace("\r\n", "\n") for n in ("design/tokens.css", "components.css", "plain.css") if n in body)
     css = re.sub(r":host\(((?:[^()]|\([^()]*\))*)\)", r":root\1", css).replace(":host", ":root")
     roles = json.loads(body["roles.json"])
     text = next(f for f in re.findall(r"[;{]\s*font:\s*([^;}]+)", css) if f.strip() != "inherit")      # the type of its ground

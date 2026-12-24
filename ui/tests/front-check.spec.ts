@@ -142,6 +142,16 @@ for (const [name, parts, changes] of FINE) test(`no false alarm: ${name}`, async
   expect(faults.map(lineFor)).toEqual([]);
 });
 
+test('the parts of a form: a direction can be without all of them, and not without one', async ({ browser }, info) => {
+  const dir = copy(info.outputDir, []), group = ['alert', 'checkbox', 'danger', 'link', 'radio', 'search', 'select', 'table'];
+  rmSync(join(dir, 'markup/table.html'));
+  const look = async () => (await check([dir], { parts: ['card', ...group], jobs: 2, browser, modes: ['light'] })).faults.map(short);
+  expect(await look()).toEqual(['missing / table']);
+  for (const part of group.slice(0, -1)) rmSync(join(dir, `markup/${part}.html`));
+  rmSync(join(dir, 'plain.css'));
+  expect(await look()).toEqual([]);
+});
+
 test('two looks: other colours, other class names and a rounder corner are one look', async ({ browser }, info) => {
   const same = copy(info.outputDir, [css('.b { min-height: 44px;', '.b { min-height: 46px;'), ['design/tokens.json', /"components":\s*\[[^\]]*\]/, '"components": [1, 0.95, 0.9]'], ['design/tokens.json', '"hex": "#f7f5ef"', '"hex": "#fff2e6"'], css(/\.r\b/g, '.entry'), ['markup/row.html', /class="r"/g, 'class="entry"']], 'twin');
   const other = copy(info.outputDir, [css('.c { display: grid; gap: 4px; padding: 8px;', '.c h3 { font: 700 26px/1 monospace; } .c p { font: 13px/1.6 monospace; } .c { display: flex; flex-direction: column; gap: 2px; padding: 3px; border-left: 6px solid;')], 'other');

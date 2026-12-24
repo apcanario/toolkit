@@ -1,5 +1,6 @@
 {
   "part": "search",
+  "group": "form",
   "elements": {"search": "a form with the role search, or a search element; it is the part", "input": "an input of the type search", "label": "a label", "clear": "a button with a name of its own: it empties the input", "found": "optional: how many there are, in words"},
   "states": {"rest": "", "hover": "input:hover", "focus": "input:focus-visible", "empty": "input:placeholder-shown", "disabled": "input:disabled", "with nothing to clear": "clear[hidden]"},
   "events": {"input": "native, also when the button empties it", "submit": "native", "partchange": "{value: ''}, before it is emptied. preventDefault() leaves the words"},

@@ -71,7 +71,7 @@ const near = name => { if (fronts[name]) load(name).then(() => warm([name]), () 
 export const cellsOf = root => [...root.querySelectorAll('[data-cell]')].map(cell => {
   const live = {};
   for (const el of cell.querySelectorAll('[data-el]')) (live[el.dataset.el] ??= []).push(el);
-  return { cell, part: cell.dataset.cell, live, stamped: [...cell.querySelectorAll(':not([data-el])')] };
+  return { cell, part: cell.dataset.cell, live, stamped: [...cell.querySelectorAll(':not([data-el], select *, table *)')] }; // the options and the rows are the app's: no look stamps them
 });
 const cells = cellsOf(grid);
 // moveBefore keeps the focus and the state of a node that moves; Safari does not have it

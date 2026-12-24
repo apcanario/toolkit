@@ -44,7 +44,8 @@ const statesOf = part => (HANDLED[part] ?? '').split('|').flatMap((s, i) => i ? 
 export function contract(lib = LIB) {
   const parts = readdirSync(join(lib, 'parts')).filter(f => f.endsWith('.json') && !f.endsWith('.guide.json')).map(f => basename(f, '.json')), faults = [];
   for (const part of parts) {
-    const states = Object.keys(JSON.parse(readFileSync(join(lib, 'parts', `${part}.json`), 'utf8')).states);
+    const own = JSON.parse(readFileSync(join(lib, 'parts', `${part}.json`), 'utf8')), states = Object.keys(own.states);
+    if ((own.group === 'form') !== (part in PLAIN)) faults.push({ look: 'lib', part, rule: 'contract', reason: 'a part of a form has "group": "form" in its contract, and the height of its tile in PLAIN of front-check.mjs: one of the two is missing' });
     for (const s of states) if (!statesOf(part).includes(s)) faults.push({ look: 'lib', part, state: s, rule: 'contract', reason: 'front-check.mjs does not know this state: add it to HANDLED and to TAKES in front-check-page.js' });
   }
   const css = noComments(readFileSync(join(lib, 'lib.css'), 'utf8')), found = [...css.matchAll(/([\w-]+)\s*:\s*[^;{}]+;/g)].map(m => m[1]);
@@ -74,6 +75,8 @@ function readFront(folder, parts) {
 
   for (const part of parts) {
     const html = read(join(folder, 'markup', `${part}.html`)), bare = places(readFileSync(join(LIB, 'parts', `${part}.html`), 'utf8'));
+    // a direction of a new look has the parts of a form only when it is chosen. One of them there: all of them
+    if (html === null && PLAIN[part] && !Object.keys(PLAIN).some(p => existsSync(join(folder, 'markup', `${p}.html`)))) { broken.add(part); continue; }
     if (html === null) { say('missing', `markup/${part}.html is not there`, { part }); broken.add(part); continue; }
     markup[part] = html.replace(/<!--[\s\S]*?-->/g, '').replace(/\s*\n\s*/g, '');
     const own = places(markup[part]);
