@@ -4134,6 +4134,7 @@ path { fill: none; stroke: var(--far); stroke-width: 1; stroke-linejoin: round; 
 @media (hover: hover) { .play:hover:not(:disabled) .near { stroke: var(--hot); } } .play:active:not(:disabled) svg { scale: .78; } .play:active:not(:disabled) .fill { opacity: .4; } .play:disabled path { stroke: var(--far); } .play:disabled .fill { opacity: 0; } .play[aria-busy="true"] .fill { opacity: 0; } .play[aria-busy="true"] .near { stroke-dasharray: 3 7; }
 .picks { font-size: clamp(12.5px, 7.600cqw, 18px); } .picks > [data-el="choice"] { position: static; } .picks .face { --in: 3px; }
 .low { --x: 3.5; --y: 7; --w: 30.5; --h: 53; } .mid { --x: 34.75; --y: 7; --w: 30.5; --h: 53; } .high { --x: 66; --y: 7; --w: 30.5; --h: 53; } .rain { --x: 3.5; --y: 66; --w: 30.5; --h: 27; } .wind { --x: 34.75; --y: 66; --w: 30.5; --h: 27; } .sea { --x: 66; --y: 66; --w: 30.5; --h: 27; }
+@container (max-width: 166px) { .picks .face { letter-spacing: -.035em; } }
 button.mid { opacity: 1; } .tall { align-items: flex-end; padding-bottom: 14px; } .floors { inset: 10% 14% 38%; width: 72%; height: 52%; } .floors .halo, .floors .tip { display: none; } .floors .near { stroke-width: 1.750; } .floors .off { stroke: var(--far); stroke-dasharray: none; }
 .arms { display: grid; grid-template-rows: repeat(3, minmax(44px, 1fr)); padding: 5px 0; }
 .arm { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-size: clamp(14px, 7cqw, 19px); }
