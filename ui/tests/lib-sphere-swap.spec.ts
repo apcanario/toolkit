@@ -241,3 +241,16 @@ test('the first change is said when the markup has the name of the other one; a 
     swap.large(part); setTimeout(() => mount(root), 150);` });
   await expect.poll(() => run(page, 'balls.map(b => { const m = b.g.getTransform(); return Math.round(b.R * m.a / b.k); })')).toEqual([Math.round(R), 26]);
 });
+// ---- the cost of a change of look ----
+test('a change of look: the large ball is drawn in the next frame, the small one in the one after it, and neither asks the browser for its size in its frame', async ({ page }) => {
+  await open(page);
+  const seen = await page.evaluate(async () => {
+    const { sphere, two } = window as any, out: string[] = [], next = () => new Promise(d => requestAnimationFrame(d)), stages = two.map((b: any) => b.querySelector('[data-el="stage"]'));
+    for (const [i, stage] of stages.entries()) Object.defineProperty(stage, 'clientWidth', { configurable: true, get() { out.push(`asked ${i}`); return Object.getOwnPropertyDescriptor(Element.prototype, 'clientWidth')!.get!.call(this); } });
+    two.forEach((b: any, i: number) => sphere.wear(b, { frame() { out.push(`drawn ${i}`); } }));
+    for (let k = 1; k < 4; k++) { await next(); await 0; out.push(`frame ${k}`); }
+    return out;
+  });
+  expect(seen.filter(s => s.startsWith('asked'))).toEqual([]);
+  expect(seen.indexOf('drawn 0'), 'the large one first').toBeLessThan(seen.indexOf('frame 1')); expect(seen.indexOf('drawn 1'), 'then the small one').toBeGreaterThan(seen.indexOf('frame 1')); expect(seen.indexOf('drawn 1')).toBeLessThan(seen.indexOf('frame 2'));
+});

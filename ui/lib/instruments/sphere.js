@@ -83,7 +83,7 @@ export function fill(part, { points, links = [], groups: list = [], words = {}, 
   const F = k => new Float32Array(n * k), w = {
     part, points, n, index, groups, words: { ...WORDS, ...words }, at: F(3), size: F(1), state: new Uint8Array(n), late: F(1), degree: F(1), wide: F(1), high: 16, near: new Uint8Array(n), group: Uint8Array.from(points, p => groups.findIndex(g => g.id === p.group)),
     ties: points.map(() => []), off: new Set(groups.flatMap((g, i) => was?.groups[[...was.off].find(o => was.groups[o].id === g.id)] ? [i] : [])),
-    q: was?.q ?? norm([0.12, -0.3, 0, 1]), v: [0, 0], zoom: was?.zoom ?? 1, goal: was?.goal ?? 1, back: 1, flight: null, chosen: -1, active: -1, since: 0, dim: 0, opened: was?.opened ?? null, last: 0, W: 0, H: 0, rest: was?.rest ?? false, inView: seen.get(part) ?? false, slow: 0, cost: 0, frames: 0, tied: [], tags: new Map(), sides: new Map(), shown: [], arcs: [], over: -1, tip: null, plates: new Map(), wides: new Map(), spot: spots.get(part) ?? null,
+    q: was?.q ?? norm([0.12, -0.3, 0, 1]), v: [0, 0], zoom: was?.zoom ?? 1, goal: was?.goal ?? 1, back: 1, flight: null, chosen: -1, active: -1, since: 0, dim: 0, opened: was?.opened ?? null, last: 0, W: 0, H: 0, rest: was?.rest ?? false, inView: seen.get(part) ?? false, most: was?.most ?? true, slow: 0, cost: 0, frames: 0, tied: [], tags: new Map(), sides: new Map(), shown: [], arcs: [], over: -1, tip: null, plates: new Map(), wides: new Map(), spot: spots.get(part) ?? null,
   };
   // two points have one link, as strong as the strongest that they were given, with the words of all: one place in the list, one arc, one plate
   const pairs = new Map();
@@ -516,13 +516,20 @@ function pace(w, gap, cost) {
   if (++w.frames < 14) return;
   if (w.cost > 13 && w.slow < 3) { w.slow++; w.frames = 0; w.cost = 9; } else if (w.cost < 4.5 && w.slow && w.frames > 240) { w.slow--; w.frames = 0; w.cost = 9; }
 }
+const rooms = new WeakMap(), measured = stage => { const room = { W: stage.clientWidth, H: stage.clientHeight }; if (room.W && room.H) { rooms.set(stage, room); resized.observe(stage); } return room; };
+const resized = new ResizeObserver(list => { for (const { target } of list) { const was = rooms.get(target), room = { W: target.clientWidth, H: target.clientHeight }; if (was?.W === room.W && was.H === room.H) continue; rooms.set(target, room); const part = target.closest(`[data-part="${PART}"]`); if (part) paint(part); } });
 const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   const w = worlds.get(part), stage = named(part, 'stage'), canvas = named(part, 'ball');
   if (!w || !stage || !canvas) return false;
   // out of view it is not even asked for its size: a page that leaves such a tile out would keep half of the old styles in it
   // With less motion the ball is one still picture. It does not wait for the observer: it is drawn when it has its data, its look and its size, in view or not, but not in a tile that the page leaves out
-  const calm = still(part), W = (w.inView || (calm && part.checkVisibility?.({ contentVisibilityAuto: true }))) && stage.clientWidth, H = W && stage.clientHeight;
-  if (!W || !H) { w.last = 0; return false; }
+  // The size is the one that the browser told last (rooms). A ball that asks for it in its frame makes the browser lay out the page there, and each ball in view does so again after the one before has written
+  const calm = still(part), seen = w.inView || (calm && part.checkVisibility?.({ contentVisibilityAuto: true })), room = seen ? rooms.get(stage) ?? measured(stage) : null, W = room?.W, H = W && room.H;
+  if (!W || !H) { w.last = 0; w.drawn = false; return false; }
+  // a change of look: the small ball of two, and one that is more than half out of view, come one frame after the others, so that the tap is answered sooner
+  if (w.fresh && w.drawn && !w.waited && (w.spot?.q === 1 || !w.most)) { w.waited = true; return true; }
+  w.waited = false;
+  w.drawn = true; // with less motion the browser can say late that it is in view: the picture is there already
   const { spot } = w;
   // a small ball in a corner goes a hair in each frame: a few pictures in a second are enough
   if (spot?.q === 1 && !spot.moving && !w.fresh && w.last && now - w.last < SLOWLY) return true;
@@ -589,7 +596,13 @@ function wayTo({ q, x, y, r, near = true }, W, H, big) {
 
 // ---- a hand ----
 // is a part in view: asked from its first data on, and kept, for the answer can come before the data does
-const seen = new WeakMap(), eyes = new IntersectionObserver(list => { for (const { target, isIntersecting } of list) { const w = worlds.get(target); seen.set(target, isIntersecting); if (w) { w.inView = isIntersecting; if (isIntersecting) paint(target); } } });
+const seen = new WeakMap(), eyes = new IntersectionObserver(list => { for (const { target, isIntersecting, intersectionRatio } of list) {
+  const w = worlds.get(target), was = w?.inView;
+  seen.set(target, isIntersecting);
+  if (!w) continue;
+  w.inView = isIntersecting; w.most = intersectionRatio >= 0.5;
+  if (isIntersecting && !was && !(still(target) && w.drawn)) paint(target);
+} }, { threshold: [0, 0.5] });
 const heard = new WeakSet(), offPart = part => isOff(part) || !worlds.has(part);
 const others = h => [...hands.values()].filter(o => o.part === h.part && o !== h);
 /** The point under a finger: the nearest one in front whose round takes the place, 44 px across or more. */

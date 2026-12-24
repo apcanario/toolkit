@@ -103,6 +103,11 @@ export const FAULTS = [
   { name: 'two links of the same two points are two', file: S, from: 'had = pairs.get(key);', to: 'had = null;' },
   { name: 'a mouse that rests keeps the arcs', file: S, from: 'hover(w.part, -1); w.active = i;', to: 'w.active = i;' },
   { name: 'the focus that comes back after a mouse brings the mark', file: S, from: "if (!e.target.matches(':focus-visible')) return paint(part);", to: '' },
+  // the cost of a change of look
+  { name: 'each ball asks for its size in its frame', file: S, from: 'rooms.get(stage) ?? measured(stage)', to: 'measured(stage)' },
+  { name: 'the small ball holds up the answer to a tap', file: S, from: "(w.spot?.q === 1 || !w.most)", to: 'false' },
+  { name: 'a ball does not hear that its place has another size', file: S, from: 'rooms.set(target, room); const part', to: 'const part' },
+  { name: 'a tag has a target of 34 px', file: PC, from: 'min-width: 44px; height: 44px; margin: 0; white-space: nowrap;', to: 'min-width: 44px; height: 34px; margin: 0; white-space: nowrap;' },
 ];
 
 /** The test file of a fault: a fault of the sphere is looked for where the swap is tested too. */

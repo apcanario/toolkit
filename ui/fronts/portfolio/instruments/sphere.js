@@ -41,9 +41,10 @@ export const look = {
     b.dots(g, { back: false, pick: own, shape: sign(1.6, 3.4), paint(g, q, alpha) { g.globalAlpha = faint(alpha) ? 0.5 : 1; g.fillStyle = ground; g.fill(); } });
     b.dots(g, { back: false, pick: own, shape: (g, x, y, r, i) => b.form(g, i, x, y, r * 1.6 + 1 + (b.state[i] ? 0.8 : 0), b.kindOf(i)), paint(g, q, alpha) { g.globalAlpha = faint(alpha) ? 0.3 : 1; g.fillStyle = ink; g.fill(); } });
     if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
-      const x = b.x[b.chosen], y = b.y[b.chosen], cross = () => { g.moveTo(x - 14, y); g.lineTo(x + 14, y); g.moveTo(x, y - 14); g.lineTo(x, y + 14); };
+      const x = b.x[b.chosen], y = b.y[b.chosen];
       g.lineCap = 'butt'; for (const r of b.rings) stroke(orange, 2, Math.min(1, r.alpha * 1.5), () => { for (let s = 0; s <= 40; s++) { const t = s / 40 * TAU, l = (r.r + 9) * (1 + 0.05 * Math.sin(2 * t + 1) + 0.03 * Math.sin(3 * t)); g.lineTo(x + Math.cos(t) * l, y + Math.sin(t) * l); } });
-      g.lineCap = 'square'; stroke(edge, 10, 1, cross); stroke(orange, 6, 1, cross);
+      // the sign of its group, larger and in the one colour: a cross would say that it is of the group with the cross
+      g.lineCap = 'butt'; g.globalAlpha = 1; for (const [colour, r] of [[edge, 13.5], [orange, 10.5]]) { g.fillStyle = colour; g.beginPath(); b.sign(g, b.group[b.chosen], x, y, r); g.fill(); }
     }
     g.globalAlpha = 1;
   },

@@ -58,13 +58,14 @@ for (const width of [360, 768, 1440]) test(`one layout in all looks at ${width} 
     const root = (k: string) => f.querySelector(`[data-kind="${k}"]`), of = (k: string, n: string) => { const h = root(k).getBoundingClientRect(), r = root(k).shadowRoot.querySelector(`[data-el="${n}"]`).getBoundingClientRect(); return [r.x + r.width / 2 - h.x, r.y - h.y, r.height].map(Math.round); }, part = root('picked-card').shadowRoot.querySelector('[data-part]');
     const buttons = ['filter-rail', 'sphere-swap', 'picked-card'].flatMap(k => [...root(k).shadowRoot.querySelectorAll('button')].filter((b: any) => b.checkVisibility() && !b.closest('[popover]'))) as HTMLElement[];
     const edge = parseFloat(getComputedStyle(part).borderTopWidth), card = part.querySelector('[data-el="card"]');
-    return { look: f.dataset.look, edge, rail: of('filter-rail', 'rail'), swap: of('sphere-swap', 'swap'), card: of('picked-card', 'card')[0], foot: Math.round(part.getBoundingClientRect().bottom - card.getBoundingClientRect().bottom), small: buttons.filter(b => { const r = b.getBoundingClientRect(); return Math.min(r.width, r.height) < 43.9; }).map(b => b.outerHTML.slice(0, 80)), cut: [...buttons, ...part.querySelectorAll('[data-el="kind"], [data-el="name"], [data-el="line"]')].filter((b: any) => b.scrollWidth > b.clientWidth + 1).map((b: any) => b.textContent), scrolls: card.scrollHeight - card.clientHeight };
+    return { look: f.dataset.look, edge, rail: of('filter-rail', 'rail'), swap: of('sphere-swap', 'swap'), card: of('picked-card', 'card')[0], foot: Math.round(part.getBoundingClientRect().bottom - card.getBoundingClientRect().bottom), small: buttons.filter(b => { const r = b.getBoundingClientRect(); return Math.min(r.width, r.height) < 43.9; }).map(b => b.outerHTML.slice(0, 80)), cut: [...buttons, ...part.querySelectorAll('[data-el="kind"], [data-el="name"], [data-el="line"]')].filter((b: any) => b.scrollWidth > b.clientWidth + 1).map((b: any) => b.textContent), scrolls: card.scrollHeight - card.clientHeight, ink: [...new Set([...part.querySelectorAll('[data-el="tag"]:not([hidden]) > i')].map((i: any) => Math.round(i.getBoundingClientRect().height)))] };
   }));
   expect(seen.map(s => s.look)).toEqual(LOOKS);
   for (const s of seen) {
     expect([s.small, s.cut], s.look).toEqual([[], []]);
     expect(s.scrolls, `${s.look}: the card has room`).toBeLessThanOrEqual(1);
     expect(s.rail[2], s.look).toBe(44);
+    expect(s.ink, `${s.look}: a small thing has small ink; in two looks a tag has no box`).toEqual(['portfolio', 'minimal'].includes(s.look) ? [] : [34]);
     const far = Math.max(...s.rail.map((v, i) => Math.abs(v - seen[0].rail[i])), ...s.swap.map((v, i) => Math.abs(v - seen[0].swap[i])), Math.abs(s.card - seen[0].card), Math.abs(s.foot - seen[0].foot));
     expect(far, `${s.look} ${JSON.stringify([s.rail, s.swap, s.card, s.foot])}`).toBeLessThanOrEqual(3 + 2 * s.edge);
   }

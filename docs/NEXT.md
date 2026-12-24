@@ -1,9 +1,10 @@
 # Next
 
 **Arcs, the swap, the picked card and the filter rail (2026-12-24, step I8):** `data-arcs` in `ui/lib/instruments/sphere.js`, `sphere-swap.js`, `picked-card.js`, `filter-rail.js`, page `docs/plans/i8/world2.html`.
-- Pedro plays the page on a phone: is the way of the two balls right, is the list of the rail too long, and which look is the weakest. A design director named eightbit, wado and fantasy; they were drawn again after that, and no director saw it.
+- Pedro plays the page on a phone: is the way of the two balls right, is the list of the rail too long, and which look is the weakest. Two design directors named eightbit two times, and once each wado, rlx and fantasy; they were drawn again after that, and no director saw it. Not done of what they said: the light card of rlx by night (the look has that panel in its own parts), and a lighter ground for eightbit.
 - An app takes them with `ui/take.py sphere sphere-swap picked-card filter-rail` and ties them by their events: 30 lines in `docs/plans/i8/page.js`.
 - A part is tried with four things that broke these: `fill()` in the listener of its own event, the part taken out of the page and put back, ids that are numbers, a mouse that closes and gives the focus back. The older instruments were not tried with them.
+- **The job "board (webkit)" of the CI is over its 20 minutes with these parts**: it was stopped at 613 of 617 tests. It must run in two halves (`--shard`), or each pull request with this row is red. The change: `git apply docs/plans/i8/ci.patch`; then delete the patch.
 - The portfolio takes the board again: all files of the board together.
 - Not seen: a real phone, above all the frames of the swap (14 to 33 a second here, with no graphics card and the CPU 6 times slower); a screen reader, a pen, Firefox. The way back of a phone closes the card and the list by itself only in Chromium; elsewhere the app calls `close()`.
 

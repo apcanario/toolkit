@@ -7,6 +7,8 @@
 /* the words of the one that goes are gone early, and those of the one that comes are there at the end. --sphere-in is of sphere.js */
 [data-part="sphere-swap"] > [data-part="sphere"] :is([data-el="title"], [data-el="note"], [data-el="groups"], [data-el="names"]) { opacity: var(--sphere-in, 1); }
 [data-part="sphere-swap"] > [data-part="sphere"][inert] { pointer-events: none; }
+/* nobody reads the list of a small ball: with none of it the browser has less to work out in a change of look */
+[data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
 /* the name under the small ball, from the right edge of the target to the left: a long one is cut */

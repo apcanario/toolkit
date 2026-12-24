@@ -25,7 +25,7 @@ export const look = {
     if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen];
       g.strokeStyle = hand; g.lineWidth = 3; for (const r of b.rings) { g.globalAlpha = r.alpha > 0.12 ? 1 : r.alpha * 8; g.lineWidth = Math.max(0.6, r.alpha * 4.5); g.beginPath(); g.arc(x, y, r.r + 9, 0, TAU); g.stroke(); }
-      g.globalAlpha = 1; g.fillStyle = hand; g.beginPath(); g.arc(x, y, 13, 0, TAU); g.fill();
+      g.globalAlpha = 1; g.fillStyle = hand; g.beginPath(); b.sign(g, b.group[b.chosen], x, y, 12); g.fill(); // its group keeps its sign
     }
     g.globalAlpha = 1;
   },

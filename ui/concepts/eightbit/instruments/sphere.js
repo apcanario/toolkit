@@ -8,10 +8,11 @@ const sprite = (g, rows, x, y, u) => rows.split('|').forEach((row, j) => { for (
 const wall = (x, y, z) => {
   const up = Math.asin(Math.max(-1, Math.min(1, y))) / FLOOR + 0.5, row = Math.floor(up), v = up - row; if (Math.abs(row * FLOOR) > 1.35) return 1;
   if (v < 0.055) return 1;
-  const many = Math.max(5, Math.round(15 * Math.cos(row * FLOOR))), a = (Math.atan2(z, x) / TAU + 1.5 + (row & 1) * 0.5 / many) * many, u = a - Math.floor(a);
-  if (v > 0.17 && v < 0.225 && u > 0.18 && u < 0.82) return 1; // the sill
-  if (u < 0.26 || u > 0.74 || v < 0.225 || v > 0.86) return 0;
-  if (v > 0.79 && (u < 0.33 || u > 0.67)) return 0;
+  const many = Math.max(4, Math.round(10 * Math.cos(row * FLOOR))), a = (Math.atan2(z, x) / TAU + 1.5 + (row & 1) * 0.5 / many) * many, u = a - Math.floor(a);
+  // few windows, and wall between them: the points and their names stand on it
+  if (v > 0.17 && v < 0.225 && u > 0.28 && u < 0.72) return 1; // the sill
+  if (u < 0.34 || u > 0.66 || v < 0.225 || v > 0.86) return 0;
+  if (v > 0.79 && (u < 0.39 || u > 0.61)) return 0;
   return Math.abs(u - 0.5) < 0.04 || Math.abs(v - 0.56) < 0.03 ? 4 : 3;
 };
 export const look = {
@@ -29,7 +30,7 @@ export const look = {
     b.skin((X, Y, Z, x, y, z) => {
       if (x * x + y * y > (1 - 2.2 * U / R) ** 2) return I;
       const t = list[at(X, Y, Z)], i = Math.round(x * R / U), j = Math.round(y * R / U), dark = 0.55 * z - 0.5 * x + 0.45 * y;
-      if (night) return t === 1 || t === 3 ? H : I; // one is chosen: the house is dark, and only the lamps of its links are lit
+      if (night) return t === 1 ? H : I; // one is chosen: the house is dark, and only the lamps of its links are lit. A dark window is as dark as the wall
       if (t === 1) return I; if (t === 3) return H; if (t === 4) return B;
       return dark < -0.02 ? (i + j & 1 ? H : B) : dark < 0.2 ? ((i & 1) + (j & 1) === 2 ? H : B) : B;
     }, { cell: U, smooth: false });

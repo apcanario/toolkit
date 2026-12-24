@@ -152,8 +152,8 @@ test('a state is a form, not a colour: the whole, a ring, a dashed ring, the who
     expect(hole.ink).toBeGreaterThan(ring.ink * 1.2); expect(full.ink).toBeGreaterThan(hole.ink * 1.1); expect(ring.ink).toBeGreaterThan(dashed.ink * 1.1);
   }
   // it needs room: a small amount with a state is no dot
-  await run(page, "sphere.fill(part, { ...DATA, scale: 'log' })"); await expect.poll(() => run(page, 'ball.r[1] > 0')).toBe(true);
-  expect(await run(page, '[ball.r[0] / (0.78 + 0.42 * ball.z[0]), ball.r[1] / (ball.z[1] < 0 ? 0.6 : 0.78 + 0.42 * ball.z[1])].map(v => +v.toFixed(1))')).toEqual([expect.any(Number), 4]);
+  await run(page, "sphere.fill(part, { ...DATA, scale: 'log' })"); // a frame can be late: until it comes the ball is the one of before
+  await expect.poll(() => run(page, '+(ball.r[1] / (ball.z[1] < 0 ? 0.6 : 0.78 + 0.42 * ball.z[1])).toFixed(1)')).toBe(4);
 });
 test('what a state says is in the list and in the line, in the words of the app', async ({ page }) => {
   await open(page, { still: true, more: ", words: { states: { full: 'grown', ring: 'planned', dashed: 'gone' } }" });

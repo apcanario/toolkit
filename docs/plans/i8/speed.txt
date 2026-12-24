@@ -17,3 +17,11 @@ minimal        51   49     26     17
 fantasy        30   39     23     14
 scifi          33   35     48     18
 eightbit       39   42     43     24
+
+After the print of rstr, the windows of eightbit and the size that a ball remembers (four looks again, eightbit three times):
+rstr           50   47     25     14
+eightbit       46   26     45     22
+eightbit       39   32     36     22
+eightbit       35   45     34     24
+portfolio      45   43     25     18
+esc            50   40     37     28

@@ -40,7 +40,7 @@ def dress(bare: str, look: str) -> str:
         tag, attrs, inside = node
         name, used = attrs.get("data-el"), {}
         if name:
-            tag, attrs, inside = scope[0], {**scope[1], "class": attrs.get("class", "")}, inside or [c for c in scope[2] if isinstance(c, str)]
+            tag, attrs, inside = scope[0], {**scope[1], "class": attrs.get("class", "")}, [*(c for c in scope[2] if isinstance(c, str) and (c.strip() or not inside)), *inside]
             if not attrs["class"]:
                 del attrs["class"]
         out = []
