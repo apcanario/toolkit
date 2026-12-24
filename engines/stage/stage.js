@@ -101,7 +101,7 @@ export function pixelStage(canvas, { draw, width, rows = 1, edges }) {
 
   return {
     render,
-    at(x, y) { const r = canvas.getBoundingClientRect(); return { x: ((x - r.left) * W / (r.width || 1) - size.x) / size.k, y: ((y - r.top) * H / (r.height || 1) - size.y) / size.k }; },
+    at(x, y) { const r = canvas.getBoundingClientRect(); return { x: ((x - r.left) * (W / (r.width || 1)) - size.x) / size.k, y: ((y - r.top) * (H / (r.height || 1)) - size.y) / size.k }; },
     size: () => size,
   };
 }
