@@ -1,0 +1,69 @@
+diff --git a/copier.yml b/copier.yml
+index 27e1292..97de052 100644
+--- a/copier.yml
++++ b/copier.yml
+@@ -104,7 +104,7 @@ engines:
+   type: str
+   help: "Which engines does it take?"
+   multiselect: true
+-  choices: [clock, haptics, pitch, random, sound-start, stage, wake-lock]
++  choices: [clock, haptics, pitch, random, sound-start, stage, storage, wake-lock]
+   default: []
+   when: "{{ kind == 'app' }}"
+ 
+diff --git a/template/files/{% if kind == 'app' %}.{% endif %}/src/main.ts.jinja b/template/files/{% if kind == 'app' %}.{% endif %}/src/main.ts.jinja
+index 3f68592..0dfd7c7 100644
+--- a/template/files/{% if kind == 'app' %}.{% endif %}/src/main.ts.jinja	
++++ b/template/files/{% if kind == 'app' %}.{% endif %}/src/main.ts.jinja	
+@@ -21,6 +21,9 @@ import { openSound } from '../engines/sound-start.js';
+ {%- if 'stage' in engines %}
+ import { stage } from '../engines/stage.js';
+ {%- endif %}
++{%- if 'storage' in engines %}
++import { done, openDb } from '../engines/storage.js';
++{%- endif %}
+ {%- if 'wake-lock' in engines %}
+ import { awake } from '../engines/wake-lock{% if 'android' in targets %}-native{% endif %}.js';
+ {%- endif %}
+@@ -39,6 +42,9 @@ level.addEventListener('change', () => localStorage.setItem(KEEP, JSON.stringify
+ {%- if 'clock' in engines or 'pitch' in engines %}
+ const say = (words: string) => { el('say').textContent = words; };
+ {%- endif %}
++{%- if 'storage' in engines %}
++const base = openDb(KEEP, 1, db => { db.createObjectStore('kept'); });
++{%- endif %}
+ {%- if 'random' in engines %}
+ const dice = rng(Date.now());
+ {%- endif %}
+@@ -92,6 +98,9 @@ el('go').addEventListener('partchange', e => {
+ {%- if 'pitch' in engines %}
+   say(on ? `${Math.round(tone())} Hz` : '');
+ {%- endif %}
++{%- if 'storage' in engines %}
++  if (on) void base.then(b => b.run('kept', 'readwrite', async tx => { await done(tx.objectStore('kept').put(level.valueAsNumber, 'level')); }));
++{%- endif %}
+ {%- if 'wake-lock' in engines %}
+   void awake(on);
+ {%- endif %}
+diff --git a/template/test_template.py b/template/test_template.py
+index 5fdad09..727bdad 100644
+--- a/template/test_template.py
++++ b/template/test_template.py
+@@ -389,7 +389,7 @@ class Product(Scratch):
+ @unittest.skipUnless(importlib.util.find_spec("copier"), "copier is not installed (pip install copier==9.19.1)")
+ class App(Scratch):
+     """One app with each engine, a look and Android. The tests run in the order of their names."""
+-    engines = ("clock", "haptics", "pitch", "random", "sound-start", "stage", "wake-lock")
++    engines = ("clock", "haptics", "pitch", "random", "sound-start", "stage", "storage", "wake-lock")
+     answers = ("kind=app", "name=scratch", "title=Scratch App", f"engines=[{', '.join(engines)}]", "look=rcl", "targets=[web, android]")
+ 
+     def test_1_the_first_commit_passes_the_gate(self):
+@@ -419,7 +419,7 @@ class App(Scratch):
+             for i, some in enumerate(sets):
+                 body = text.render(name="x", engines=some, targets=["web"] if i % 2 else ["web", "android"])
+                 (at / f"m{i}.ts").write_text(body.replace("'../", "'../../").replace("'./settings", "'../settings"), encoding="utf-8")
+-            self.assertEqual(len(sets), 128)
++            self.assertEqual(len(sets), 256)
+             self.sh(self.repo, "npx", "tsc")
+         finally:
+             shutil.rmtree(at)
