@@ -116,27 +116,28 @@ for (const [name, parts, changes] of FINE) test(`no false alarm: ${name}`, async
   expect(faults.map(lineFor)).toEqual([]);
 });
 
+/** The instruments have their own rules, and a look can be without the parts of a form too: without both a run over all parts is short. */
+const slim = (dir: string) => { for (const f of ['instruments', 'plain.css', ...['select', 'checkbox', 'radio', 'link', 'danger', 'search', 'alert', 'table', 'text-field', 'typed-fields', 'fixed-fields', 'form-buttons'].map(n => `markup/${n}.html`)]) rmSync(join(dir, f), { recursive: true }); return dir; };
 const TINT: Change[] = [['design/tokens.json', /"\$value": \{[^}]*"hex": "#ffffff" \}/, '"$value": "#fdf3e3"'], ['design/tokens.json', /"\$value": \{[^}]*"hex": "#1d57c4" \}/, '"$value": "#8a3b12"'], ['design/tokens.json', '\\"starter/Inter\\", system-ui, sans-serif', 'Georgia, serif'], css(/@font-face.*\n@font-face.*\n/, '')];
 test('a tint is named a tint, in words, against the looks of this repo; one that says so is no fault', async ({ browser }, info) => {
   test.setTimeout(120_000);
   const dir = copy(info.outputDir, TINT, 'autumn');
   rmSync(join(dir, 'fonts'), { recursive: true });
   const run = (folder: string) => check([folder], { browser, jobs: 4, modes: ['light'], all: true, webkit: false, siblings: ['starter', 'minimal', 'esc'] });
-  // the instruments have their own rules: without them the run is short
-  rmSync(join(dir, 'instruments'), { recursive: true });
+  slim(dir);
   const found = await run(dir), lines = found.faults.map(lineFor).join('\n');
   expect(found.faults.map(short), lines).toEqual(['tint']);
-  expect(lines).toMatch(/this is a tint of starter, not a look of its own: (29|3[01]) of 31 parts/);
+  expect(lines).toMatch(/this is a tint of starter, not a look of its own: 1[789] of 19 parts/);
   expect(found.notes.join()).toMatch(/does not draw handpan/);
   writeFileSync(join(dir, 'app.toml'), `tint_of = "starter"\n${readFileSync(join(dir, 'app.toml'), 'utf8')}`);
   const said = await run(dir);
   expect(said.faults.map(lineFor)).toEqual([]);
-  expect(said.notes.join()).toMatch(/autumn is a tint of starter: (29|3[01]) of 31 parts/);
+  expect(said.notes.join()).toMatch(/autumn is a tint of starter: 1[789] of 19 parts/);
 });
 
 test('an empty look is no look, two tints of one look stand beside each other, and part of a look is no tint', async ({ browser }, info) => {
   test.setTimeout(120_000);
-  const look = (name: string, changes: Change[]) => { const dir = copy(info.outputDir, changes, name); rmSync(join(dir, 'instruments'), { recursive: true }); return dir; }, says: Change = ['app.toml', /^/, 'tint_of = "starter"\n'];
+  const look = (name: string, changes: Change[]) => slim(copy(info.outputDir, changes, name)), says: Change = ['app.toml', /^/, 'tint_of = "starter"\n'];
   const empty = copy(info.outputDir, [css(/[\s\S]+/, '\n')], 'empty'), run = (folders: string[], more = {}) => check(folders, { browser, jobs: 4, modes: ['light'], all: true, webkit: false, siblings: ['starter'], ...more });
   expect((await run([empty])).faults.map(lineFor).join()).toMatch(/components\.css is empty/);
   rmSync(empty, { recursive: true });

@@ -10,9 +10,10 @@
 - Not seen: a real phone, Safari, a screen reader.
 
 **The fourth train (2026-12-24, step TRAIN-4):** I8, I10, I11, FIX-F, the looks fantasy, rstr, scifi (rings) and tube, and two patches of groovebox and rdr, on TRAIN-3.
-- Read `board (webkit)` of its run first: no WebKit saw I10, I11, FIX-F or tube before. And "CPU 6x" for rstr and rings.
+- **The jobs of WebKit are near their limit of 20 minutes:** 1400 tests in four shards. More parts: a fifth shard in `.github/workflows/ci.yml`, with Pedro's yes.
+- `design/directions.py` stood still for 27 minutes in one run on GitHub and took 3 in the next one. The cause is not known.
 - groovebox: `take.py choice sheet touch-pad step-grid dial`, then `docs/plans/grv-2/` in its own repo says what the app must still do. rdr: its touch pad comes from `main` with no patch now.
-- **The new parts of rstr and fantasy** (`docs/plans/train-4/`): Pedro has not seen them, and no reviewer has. Weak by eye: the arcs of the sphere of rstr are dense at its edge, and its plates are faint by night.
+- **The new parts of rstr and fantasy** (`docs/plans/train-4/`): Pedro saw the pictures on 24 December 2026 and said yes; no reviewer has seen them. Later: the filter rail of fantasy shows only a closed button in an empty frame. Weak by eye: the arcs of the sphere of rstr are dense at its edge, and its plates are faint by night.
 - **`node ui/front-check.mjs <look> --all` is red for each look of this repo, and no job runs it:** the tool does not know the sphere swap (it asks for the places of the two spheres inside), measures the thread and the film without their scripts in a tile that is too low, and takes the inks of a picture for colours with no token. The same lines come in each look. The starter has none.
 - `ui/take.py` does not look at a class in brackets, as in `:is(.a, .b)`: the rule comes along with each part. Write it without brackets in `extra.css`.
 - `scroller()` of `finder.js` and of `place.js` do the same thing: one of them can go.

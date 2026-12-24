@@ -4,7 +4,6 @@
 
 /* ---- The fields and the buttons as a form of an app has them ---- */
 .form { justify-content: flex-start; gap: calc(3 * var(--unit)); padding-block: calc(3 * var(--unit)); } .area { height: 88px; padding-block: calc(2.5 * var(--unit)); line-height: 1.4; resize: none; font-family: inherit; color: inherit; } .area:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-.text:read-only:not(:disabled, select) { border-style: dotted; border-color: var(--text); }
 .keys { display: grid; grid-template-columns: 1fr 1fr; gap: calc(2 * var(--unit)); margin-block: auto; } .keys > .key { overflow-wrap: anywhere; } .quiet::before { border-color: transparent; } .quiet { text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---- Select, search: the field of components.css with a sign in it ---- */
