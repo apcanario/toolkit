@@ -157,3 +157,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 2 guides, 16 known gaps (`ui/guide-known.json`). A planted fault for each rule, all found (`ui/guide-check.test.mjs`, `ui/tests/lib-guides.spec.ts`).
 - **Went wrong:** two sources of the plan were not true when the apps were opened. groovebox has no tabs for a screen reader: its row is a `nav`. In esc only the low note of the pan has a name, not each field. Both lines are corrected. A fresh reader chose the right part in 5 of 5 cases from the two guides, and named six lines that it did not understand; those are written again. The first run of the CI was red: a tool of `design/` counted a guide as a part.
 - **Picture:** `docs/plans/ds-1/guides.jpg`
+
+### LOOK-rstr: three directions for one look
+- **Changed:** nothing in `ui/`. `docs/plans/look-rstr/page.html` has three directions that work by touch: a poster of three strips from three posters, a machine that prints a ticket for each act, a wall of torn posters.
+- **Decision:** open. Pedro picks one before anything is built. The review of the showcase (step DS-0) had found that the look shows dots and not chance: three loads gave the same pictures. So each direction gets a seed first, and a drawing after that.
+- **Numbers:** in 300 seeds for each direction no poster comes two times, and at least 45 % of the posters are words, in four voices of type or more; two loads differ in 10 of 10 tiles (`docs/plans/look-rstr/check.mjs`).
+- **Went wrong:** the first check was green and two fresh reviewers still found faults that it did not test. Letters had the colour of the bar behind them, in a third of 1000 seeds of the wall. Two strips had nearly the same paper, so the cut was not seen, in about 15 %. A waiting switch looked like an error in two directions. Four lines of the page said more than the page did. All repaired, and the check has more lines now. The art director, who saw only pictures, chose another direction than the author.
+- **Picture:** `docs/plans/look-rstr/one.jpg`, `two.jpg`, `three.jpg`

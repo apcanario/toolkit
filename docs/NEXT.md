@@ -1,5 +1,12 @@
 # Next
 
+**Three directions for the look rstr (2026-12-24, step LOOK-rstr):** `docs/plans/look-rstr/page.html`. No release, no tag.
+- Pedro opens it on a phone and picks 1, 2 or 3. Until then nothing in `ui/fronts/rstr/` changes. The author would take 1; the art director, who saw only the pictures, 3.
+- After the pick: draw all 12 parts and the instruments in `ui/fronts/rstr/`. The board has no seed today: it needs one that it gives to each look, in the build too (a page with no script shows one throw), and a look must be able to draw from a script. The letters as outlines are 143 kB, 56 kB packed: take only the signs that are used.
+- Change the page in `docs/plans/look-rstr/src/`, then `python3 docs/plans/look-rstr/build.py`, then `node docs/plans/look-rstr/check.mjs` (30 s; `shots` writes the three pictures).
+- After the two reviewers the drawings were repaired. No reviewer saw that.
+- Not seen: a real phone, Safari, Firefox, a screen reader.
+
 **The template makes a site and an engine (2026-12-24, step TPL-2):** `copier copy ... -d kind=site` or `-d kind=engine`, `template/README.md`, "A new site" and "A new engine". The facts: `docs/plans/tpl-2/notes.md`. No release, no tag.
 - Next: the conductor rolls the template out to all repos, one time (`copier update --trust --defaults --vcs-ref main`). Tried on copies of five: only `.copier-answers.yml` changes. One repo after the other: runs at the same time share one cached clone of the toolkit, and stop. Until then `drift/` calls each repo behind.
 - learning and portfolio keep their own generators; the update writes `kind: page` in their answers, and nothing reads it there.

@@ -1,0 +1,29 @@
+/* The frame of the page: not a part of any direction */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; -webkit-tap-highlight-color: transparent; }
+html { background: #0a0a0c; color: #ece9e2; font: 400 16px/24px "DM Sans", sans-serif; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { max-width: 390px; margin: 0 auto; padding: 16px 0 48px; }
+button, input { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+svg { display: block; } input { border-radius: 0; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.frame { margin: 0 8px 16px; padding: 16px; background: #131316; border-radius: 14px; }
+.frame h1 { font-size: 26px; line-height: 30px; letter-spacing: -.02em; font-weight: 700; color: #ff6b6b; }
+.frame p + p, .frame h1 + p, .frame .goto, .goto + p { margin-top: 10px; }
+.goto { display: grid; gap: 6px; }
+.goto a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 12px; color: inherit; text-decoration: none; background: #1c1c21; border-radius: 10px; line-height: 20px; }
+.goto b, .num { font: 700 20px/1 "Space Mono", monospace; color: #ff6b6b; }
+.goto small { display: block; font-size: 13px; opacity: .8; }
+.frame h2 { display: flex; gap: 12px; align-items: baseline; font-size: 23px; line-height: 28px; letter-spacing: -.01em; }
+.frame h2 + p { margin-top: 6px; }
+.frame h3 { margin-top: 16px; font: 700 13px/18px "Space Mono", monospace; color: #ff6b6b; }
+.frame h3:first-child { margin-top: 0; }
+.frame dl { margin-top: 4px; font-size: 15px; line-height: 21px; }
+.frame dl div { margin-top: 6px; } .frame dt { display: inline; font-weight: 700; } .frame dt::after { content: "."; } .frame dd { display: inline; opacity: .88; }
+.frame a { color: #ff9b9b; } .goto a { color: inherit; }
+.mine { font-style: normal; padding: 1px 7px; border-radius: 5px; background: #ff6b6b; color: #0a0a0c; font: normal 700 12px/18px "Space Mono", monospace; white-space: nowrap; margin-left: auto; flex: none; }
+section.way { margin-top: 40px; scroll-margin-top: 8px; }
+.more { padding: 0 8px; margin: 0 0 16px; } .more p { font-size: 15px; margin: 4px 0 8px; opacity: .88; }
+.pair { display: flex; gap: 6px; } .pair > div { width: 184px; overflow: hidden; border-radius: 10px; }
+.pair .board { width: 390px; zoom: .472; margin: 0; }
+@media (max-width: 379px) { .pair .board { zoom: .433; } }
+:focus-visible { outline: 2px solid #ff6b6b; outline-offset: 2px; }
