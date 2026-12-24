@@ -1,0 +1,9 @@
+{
+  "title": "A page from data",
+  "line": "A page can be a JSON file: a list of blocks.",
+  "body": [
+    { "text": "Each block has one key. `text` is Markdown. `table` and `picture` are drawn in `src/draw.py`, and you can add more there." },
+    { "table": { "head": ["Block", "What it holds"], "rows": [["text", "Markdown"], ["table", "head and rows"], ["picture", "file, alt, caption"]] } },
+    { "picture": { "file": "hill.svg", "alt": "A hill with two lines of height", "caption": "The same picture, from data." } }
+  ]
+}

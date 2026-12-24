@@ -2,8 +2,8 @@
 
 **The guides (2026-12-24, steps DS-1 and DS-2):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-2/guides.html`, the table `docs/plans/ds-2/which.md`.
 - DS-3 (the site, in the portfolio) can start: it reads the guides, `which.md` and the first examples.
-- The list of known gaps is empty. A new part (I7, I8, I9) brings its guide, and another guide names it, or rule 7 is red.
-- After a change of a guide: `python3 docs/plans/ds-2/build.py`, then `node docs/plans/ds-2/prove.mjs`. Neither is in the CI yet. For tabs and handpan also `python3 docs/plans/ds-1/build.py`, or `ui/test_guides.py` is red.
+- The list of known gaps is empty. A new part (I7, I8, I9) brings its guide, and another guide names it, or rule 7 is red. It also wants a line in `which.md` and a hand in `prove.mjs`. The branch of I7 has the guides of sphere and thread: the one that merges second does this.
+- After a change of a guide, or of the look of esc or ram: `python3 docs/plans/ds-2/build.py`, then `node docs/plans/ds-2/prove.mjs`. Neither is in the CI yet. For tabs and handpan also `python3 docs/plans/ds-1/build.py`, or `ui/test_guides.py` is red.
 - To repair in the guides of DS-1, with their page: `tabs`, second case: Sound and FX of rdr are no voices, write "one panel shows one group of settings at a time"; `handpan`, "the fields are choices of a form" sends to choice, and choice sends nothing with a form.
 - `ui/lib/README.md`, line 26, still says that only tabs and handpan have a guide.
 - Not seen: a real phone, a screen reader, the sound of the examples in Safari.
@@ -17,6 +17,12 @@
 - pager: esc and ram draw five places, also when there are four pages.
 - ram: a wide, low tile cuts the title of a card ("Slow water") and lays the label of a field ("Locker") on its input.
 
+**The template makes a site and an engine (2026-12-24, step TPL-2):** `copier copy ... -d kind=site` or `-d kind=engine`, `template/README.md`, "A new site" and "A new engine". The facts: `docs/plans/tpl-2/notes.md`. No release, no tag.
+- Next: the conductor rolls the template out to all repos, one time (`copier update --trust --defaults --vcs-ref main`). Tried on copies of five: only `.copier-answers.yml` changes. One repo after the other: runs at the same time share one cached clone of the toolkit, and stop. Until then `drift/` calls each repo behind.
+- learning and portfolio keep their own generators; the update writes `kind: page` in their answers, and nothing reads it there.
+- After a change of `copier.yml` or `template/files/`: `sh docs/plans/tpl-2/same.sh` says if a kind that you did not mean has changed.
+- Not seen: a site on a real phone or on GitHub Pages; a look that is right for long texts (the rule pack passes in all ten, nobody chose one).
+
 **Step grid and queued switch, batch 3 of the library (2026-12-24, step I6):** `ui/lib/instruments/step-grid.js`, `queued-switch.js`, page `docs/plans/i6/steps.html`.
 - Pedro plays the page on a phone: does a stroke with a thumb stay in its row, is a waiting switch clear, and which look is the weakest.
 - Next: batch 4 of `docs/plans/2026-12-23-components.md`. The clock of the switchboard (`tick()` in `board_instruments.js`) is a model for "transport, beat lights".
@@ -26,7 +32,7 @@
 - The change of look with the instruments in view is near its limit of 200 ms in rlx and eightbit, on `main` too (up to 176 ms for rlx): look at that line of the CI before the next instrument. A tile out of view costs nothing now.
 - Not seen: a real phone, a screen reader, a pen, Firefox.
 
-**The template makes an app (2026-12-24, step TPL-1):** `copier copy ... -d kind=app`, `template/README.md`, "A new app". No release, no tag. Not started: the kinds "site of many pages" and "engine with no screen" (the second session: a value of `kind` in `copier.yml`, and a folder beside the one of the app in `template/files/`).
+**The template makes an app (2026-12-24, step TPL-1):** `copier copy ... -d kind=app`, `template/README.md`, "A new app". No release, no tag.
 - After the merge each repo with the template reads as behind in `drift/`: `copier.yml` changed. The update changes only its answers file.
 - A new engine in `engines/` needs its name in `copier.yml` and its line in `src/main.ts.jinja`; `template/test_template.py` is red until then.
 - Not seen: an app on a real phone, the Android build of an app.

@@ -1,0 +1,31 @@
+# Repo profile. Format: apcanario/personal-assistant-vault system/pipeline/profile.md.
+# The phase of the product, shown at each session start. Each stage hand-off sets it.
+phase = "plan"
+type = "code"
+skills = []
+modules = []
+
+[commands]
+check = "python3 -m unittest discover tests"
+gate = "python3 .agent/gate.py run --base origin/main"
+full = "python3 .agent/gate.py run --full"
+
+[paths]
+spec = "docs/idea.md"
+backlog = "backlog/"
+changelog = "docs/CHANGELOG.md"
+next = "docs/NEXT.md"
+
+# What drift/ may not call a difference.
+[on_purpose]
+nightly = "the gate runs each test: there is nothing more for a nightly run"
+
+[budget]
+full_minutes = 10
+code_lines = 0
+
+# The release path (toolkit release/README.md). A repo with no release: enabled = false.
+[release]
+enabled = true            # a release is a tag: scripts/release/release.py open --bump minor
+versions = ["{{ package }}/__init__.py"]
+build = "python3 -m unittest discover tests"

@@ -2,4 +2,12 @@
 
 {{ description or "TODO: one line that says what this is." }}
 
-Where it stands and what is next: `docs/NEXT.md`, or run `python3 .agent/board.py next`.
+{% if kind == 'engine' %}```
+python3 -m {{ package }} examples/first.toml --out out/first.svg
+```
+
+{% elif kind == 'site' %}```
+pip install -r requirements.txt && npm run serve    # http://localhost:8080
+```
+
+{% endif %}Where it stands and what is next: `docs/NEXT.md`, or run `python3 .agent/board.py next`.

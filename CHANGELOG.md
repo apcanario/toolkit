@@ -7,6 +7,14 @@
 - `docs/plans/ds-2/guides.html`: all guides beside their live first example in two looks. `docs/plans/ds-2/prove.mjs`: what the examples do, that a pair stands in both guides, and the page at 360 px.
 - `ui/guide.md`: when a part is `stable`, and one `mount()` for a page with two parts.
 
+## 2026-12-24 — Step TPL-2: the template makes a site of many pages, and an engine with no screen (no version)
+- `copier.yml`: two more kinds, `site` and `engine`. How to start one: `template/README.md`, "A new site" and "A new engine".
+- **A site:** Python 3.11+ and `markdown` 3.11.4, no framework. A module is a folder with `module.toml` and a `.md` or `.json` for each page: a new one needs no code. `catalog.toml` has the editions: builds with different modules from one tree. Each page is a file of its own and loads when a person opens it. An old address leads on (`was`). `tools/build.py` is the template's, `src/draw.py` (the HTML) is the product's. With no look: DM Sans from files; or one of the ten looks of `ui/fronts/`. The offline shell keeps the home, and each page that a person opened.
+- The gate of a site names the file of a broken link, a missing picture, a request to another host, an address that is there two times and an edition that is wrong; then the rule pack on 8 pages at most, and in the full run on each page.
+- **An engine:** a package, a command, an example that a test compares byte for byte, a release as a tag. No Node, no page, no Pages workflow.
+- **The offline shell of a page and of an app is new** (`tools/sw.js`, and one line of `tools/build.mjs`). All apps of one GitHub Pages account share one place for stores, and an app deleted the store of the next one. Now the folder of the app is in the name, and it deletes only its own. With no network a folder without its slash opens, and an address that is not there gives the first page. The install takes fresh files. A choice: `"shell": "cache"` in `package.json` starts with no wait for the network. `template/shell.test.mjs` has two apps on one address.
+- All other files of a page and an app are the same, byte for byte (`docs/plans/tpl-2/same.sh`). A repo that has the template: `copier update` changes only `.copier-answers.yml`.
+
 ## 2026-12-24 — Each version is tested one time (no version)
 - `ci.yml`: a push starts the tests on `main` only, a pull request starts its own; before, each commit of a pull request ran two times. A newer commit stops the run of the older one. No test is out. A branch with no pull request has no run: open one, or run the tests on your machine.
 

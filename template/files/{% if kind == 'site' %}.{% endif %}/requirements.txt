@@ -1,0 +1,2 @@
+# The one package of tools/build.py. The check `gate`, the nightly run and Pages install it.
+markdown==3.11.4
