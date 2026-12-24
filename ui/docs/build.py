@@ -639,6 +639,8 @@ def looks(lib: Library, out: Path) -> None:
     """looks/<look>/: its files as the board writes them; and for each page the markup of that page alone."""
     kit, board = lib.kit, lib.board
     kit.write_files(board, out / "looks")
+    for sheet in (out / "looks").glob("*/look.css"):      # no page shows the plain set of a form live, and it is a quarter of the CSS of a look
+        sheet.write_text(sheet.read_text("utf-8").split(kit.FORM_FROM)[0].rstrip() + "\n", "utf-8")
     (out / "looks" / "stage.css").write_text(f"{board.lib}\n{board.frame}\n{ONE_CELL}\n", "utf-8")
     for name in ("grid.css", "board.js", "parts.js", "files.js"):
         (out / "looks" / name).unlink()
