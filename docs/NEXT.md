@@ -6,7 +6,9 @@
 - To change a drawing: the CSS and the scripts by hand; a colour, a ring or a tick in `docs/plans/look-scifi-2/rings.py`. `rings.py A` or `C` gives the other two balances: only the tokens change. Then build the board and the pages of i2, i3, i4, i5, i6, i7 and lib-r, and run `ui/front-check.mjs`.
 - **For the danger button of FIX-F:** red says "on" in this look, so red alone cannot say "danger". The proposal: the warning colour with its sign, and an edge that is cut in teeth, not two arcs.
 - The scale of the choice and the arcs of the tabs are drawn for three items, as in `minimal`. A fourth one breaks the row.
-- Not seen: a real phone, Safari, a screen reader, a real finger.
+- Said by the two reviewers and left: the numbers on the scales and "On" and "Off" of the first drawing are not here, for a look has no words of its own; the ring of the pager is drawn for five pages, with another count it is only a ring; at the least and the most of both axes the ring of the touch pad stands 42 px inside its edge, and the cross is right; a very long name on a round button breaks in two lines.
+- Drawn once in the WebKit of the system packages (2.52), the same as in Chromium; its tests were not run here.
+- Not seen: a real phone, Safari itself, a screen reader, a real finger.
 
 **Radar, bloom and strip (2026-12-24, step LIB-R):** `ui/lib/instruments/{radar,bloom,strip}.js`, page `docs/plans/lib-r/parts.html`.
 - Pedro plays the page on a phone: is a hit quiet enough with all marks on, and which look is the weakest. The last director said eightbit, minimal and esc; they were drawn again after that, and no director saw it. fantasy has the same motif in all three parts: it waits for its new drawing.
