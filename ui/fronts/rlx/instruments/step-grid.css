@@ -1,0 +1,13 @@
+/* rlx, the step grid: a wall of bricks, a colour for each course. A brick that is off is gone, and one sees where it stood; the paddle is under the one that plays now. One dot is 3 px.
+   From the parts of this look: ../components.css:117 and after ("Slider": the wall, its lost bricks and the paddle), "Button" (the light and the shade of a body); ./harmony-pad.css (its courses). */
+.sg-row { --f: var(--brick-1); } .sg-row:nth-of-type(3n + 2) { --f: var(--brick-7); } .sg-row:nth-of-type(3n) { --f: var(--brick-8); }
+.sg-name { font: 400 var(--t1)/1 var(--font); }
+.sg-step { background: none; color: var(--ink); font: 400 var(--t1)/1 var(--font); isolation: isolate; padding-bottom: 6px !important; }
+.sg-step::before { content: ""; position: absolute; z-index: -1; inset: 5px 5px 11px; box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--f) 42%, var(--sand)); }
+.sg-step[aria-pressed="true"] { color: var(--on-body); } .sg-step[aria-pressed="true"]::before { background: linear-gradient(rgba(255, 255, 255, .5), rgba(255, 255, 255, .5)) 50% 3px / calc(100% - 12px) 3px no-repeat, var(--f); box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--f) var(--dark-line), var(--shade-target)), 0 0 0 3px color-mix(in srgb, var(--f) var(--rim), var(--edge-target)); clip-path: polygon(-3px 0, 0 0, 0 -3px, 100% -3px, 100% 0, calc(100% + 3px) 0, calc(100% + 3px) 100%, 100% 100%, 100% calc(100% + 3px), 0 calc(100% + 3px), 0 100%, -3px 100%); }
+/* the first of a beat: a brick that is gone has left its edge */
+.sg-step[data-first]:not([aria-pressed="true"])::before { box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--f) 62%, var(--ink)); }
+.sg-step[data-now]::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 2px; height: 6px; background: var(--ink); }
+.sg-step[data-down]::before { translate: 0 3px; }
+.sg-step:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+.sg-step:disabled, .sg[aria-disabled="true"] .sg-step { opacity: .45; cursor: default; }

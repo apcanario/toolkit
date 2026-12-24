@@ -117,7 +117,7 @@ A session makes the behaviour, the contract, the tests, the look of the source a
 | 0 | handpan | done: it proves the contract for a DOM look and a canvas look |
 | 1 | touch pad, harmony pad | done (steps I3 and I4), in all 13 looks and on the switchboard: one part, `touch-pad`; lanes are data of it |
 | 2 | dial, number to drag, fader and meter | done (step I5), in all 13 looks and on the switchboard: one part, `dial`, in three layouts, and `meter` |
-| 3 | step grid, queued switch | plain buttons in rows: names and keys are sure; a week plan is the same grid |
+| 3 | step grid, queued switch | done (step I6), in all 14 looks and on the switchboard; a week plan is the same grid with other words |
 | 4 | lane with a playhead, transport, beat lights, play button | they show what batches 0 to 3 play, and share one clock |
 | 5 | native select, stepper, lock chips, colour chips | the holes that a form meets first; small |
 | 6 | tick row, list to edit, filter panel with search | three apps have lists, each does the keys anew |
@@ -238,3 +238,32 @@ One CSS file for each look, `<look>/instruments/dial.css`, for all three and the
 | eightbit | its own windows and house, `ui/concepts/eightbit/components.css` "The slot", "Slider" | a clock with windows round it; a lift with a cat, and the floors under it are lit |
 
 To play: `docs/plans/i5/dials.html`, one mixer in 13 looks with a sound. `all-day.jpg` and `all-night.jpg` have a finger on three parts of each; `*-beside-*.jpg` each look beside its model.
+
+## 9. The step grid and the queued switch in the 14 looks (step I6)
+
+**Two parts.** `ui/lib/instruments/step-grid.js` and `queued-switch.js`. From groovebox: the tap that turns a step, the mark of the step that plays, rows with their names, and "Next bar". Of the library: the stroke over many, the keys, the names for a screen reader, and several switches that share one bar.
+
+What is decided, and is the same in each look:
+- A step turns when the finger comes down, and the first step says what the stroke does. A stroke goes over rows too, so a finger that shakes can touch the next row; a way back puts nothing right in the same stroke.
+- There is no hole between two steps. The number is on the first step of each beat, so one sees the beat also when a row has two lines, as on a phone.
+- A switch shows what is on now and what comes, both at once. Nothing blinks while it waits.
+- Neither part has a clock. On the switchboard the clock goes for two bars after a hand was there, and then nothing moves.
+
+| Look | Step grid | Its model | Queued switch | Its model |
+|---|---|---|---|---|
+| esc | wells in the glass, full of light | `front/parts.css:14`, `style.css:43` | the pearl, and a ring of light where it will go | `front/parts.css:14`, `:5` |
+| ram | a week ruled in ink; a hue and its tick | `www/css/app.css:452`, `:525` | a band with its box; dashes for a slot that is not taken | `www/css/app.css:452`, `:525` |
+| wado | a belt for each row; off is the thin line of its way | `index.html:4196`, `:272` | the sun, and a line to the empty place | `index.html:2094`; its "Switch", `ui/fronts/wado/components.css:85` |
+| rdr | a hollow or a full square on each lane | `screen.js:48`, `:134` | the square on its line, and a hollow one where it goes | `index.html:51`, `screen.js:48` |
+| academy | the heat matrix; the diamond is under now | `kit/viz.py:3039`, `:2930` | a range with its estimate; dashes are what is planned | `kit/viz.py:2930`, `:1353` |
+| rstr | a poster of dots, small or full; the mark of the printer is now | `src/engine/graphics/dots.ts:19`, `disc.ts:13`, `crosshairs.ts:33` | the knob, and a halftone where it goes | `src/app/app.css:80`, `graphics/dots.ts:19` |
+| rlx | a wall of bricks; the paddle is under now | `ui/fronts/rlx/components.css:117`, "Slider" | the boat on its sea, and its wake | `ui/fronts/rlx/components.css:103`, "Switch" |
+| grv | the keys of its own sequencer | `src/ui/tabs/InstrumentTab.tsx:193`, `src/style.css:1086` | its own hatched frame while it waits | `src/ui/components.tsx:398`, `src/style.css:134` |
+| portfolio | bars in orange on a ruled plan | `design/theme.css:200`; `ui/fronts/portfolio/components.css`, "Tabs" | the half with the cross; an empty frame where it goes | `tools/topo.py:600`; `ui/fronts/portfolio/components.css:96` |
+| rcl | far and near points on a thread; the red one is now | `ui/fronts/rcl/components.css`, "Choice", "Field" | the moon on its thread; the red point where it goes | `ui/fronts/rcl/components.css:67`, "Switch" |
+| minimal | an empty square, a full block, a bar for now | `ui/concepts/minimal/components.css:66`, "Tabs" | two sizes of the name; now, a line, next | `ui/concepts/minimal/components.css:66` |
+| fantasy | niches with a flame; a rim of brass is now | `ui/concepts/fantasy/components.css`, "Choice", "The flame" | the brass shutter, and a ring that glows | `ui/concepts/fantasy/components.css:66` |
+| scifi | panes with the beam in them; the lock is on now | `ui/concepts/scifi/components.css:25` | the key runs into the ring; dotted while it waits | `ui/concepts/scifi/components.css:73` |
+| eightbit | the house in the evening; a sill of light is now | `ui/concepts/eightbit/components.css`, "The slot", "Slider" | who lives there, or the blind; a sign up or down | `ui/concepts/eightbit/components.css:68` |
+
+(The commit of each app is in the first comment of the CSS.) To play: `docs/plans/i6/steps.html`, one song in 14 looks with a sound, and one week plan in three. `phone-day.jpg` and `phone-night.jpg` have all of them with a step that plays and two switches that wait, `*-beside-*.jpg` looks beside their models, `faults.txt` the planted faults.

@@ -1,0 +1,14 @@
+{
+  "part": "queued-switch",
+  "source": "https://github.com/apcanario/groovebox at 762b969: src/ui/components.tsx:398 (Toggle: on, off, and \"Next bar\" while it waits), src/ui/desk.ts:58 (padLabel: a screen reader hears the state and that it waits). Of the library: some switches that share one bar, the live words",
+  "elements": { "queued-switch": "any element; it is the part. aria-label: its name. data-words: \"Off|On|Next bar\", the three words", "channel": "one switch with its words; data-value, for the app. data-waiting=\"on\" or \"off\" in the markup: it waits from the start", "switch": "a native button. aria-checked is what is on now", "words": "holds label and state, beside the button: a button cannot hold a live region", "label": "the name", "state": "the word of the state" },
+  "layout": "queued-switch.css, the same in each look: the whole row is the target, 56 px high or more. A look draws in the switch and in its box data-lamp, 56 by 32 px",
+  "states": { "off": "aria-checked=\"false\"", "on": "aria-checked=\"true\"", "waiting for on": "data-waiting=\"on\" on the channel; aria-checked is still false", "waiting for off": "data-waiting=\"off\" on the channel; aria-checked is still true", "focus": ":focus-visible", "disabled": "button:disabled, or aria-disabled=\"true\" on the part" },
+  "events": { "partchange": "{ phase, on, value, item (the channel) } before each change; preventDefault() keeps it as it is. phase: wait (a tap chose), back (a second tap took it back), turn (the bar is here). on: what it will be, or what it stays. Only turn changes what is on" },
+  "calls": { "sync(part)": "of core.js: after the app wrote data-waiting", "bar(within)": "of the app, at each bar line: all that wait in this part, or in this element, turn in one task. When the clock of the app stands still, the app calls it after the event, in a microtask" },
+  "keys": { "Tab": "each switch is a stop", "Space, Enter": "as a tap: native" },
+  "sets": ["role=\"group\"", "role=\"switch\" and aria-checked", "aria-labelledby from label, aria-describedby from state while it waits", "role=\"status\" and aria-atomic on words: a screen reader hears \"Bass, Next bar\" and then \"Bass, On\"", "--items on the part"],
+  "controlled": "data-controlled: the library writes nothing; the app writes aria-checked, data-waiting, the words and --items",
+  "front_draws": ["on, off, waiting for on, waiting for off: four pictures that differ with no colour", "a finger that is down (:active), quiet", "a focus mark with 3:1", "disabled", "all of it with less motion"],
+  "library_never": ["makes a node", "has a clock", "turns before the bar", "knows what the switch is for"]
+}

@@ -1,0 +1,13 @@
+/* ram, the queued switch: a band of a hue with its box to tick. What waits has the dashed frame of a slot that nobody took yet, and a plus in its box, or its old tick in a dashed one.
+   From github.com/apcanario/ram at 3283251. The bands of hue: www/css/app.css:452 (.day-tile). The box and its tick: :525-535 (.frow .box). Here: ../components.css:62-71 ("Switch"), and the dashed slot with a plus: ../components.css, "Tabs". */
+.qs-item { --c: var(--work); } .qs-item:nth-of-type(4n + 2) { --c: var(--personal); } .qs-item:nth-of-type(4n + 3) { --c: var(--coaching); } .qs-item:nth-of-type(4n) { --c: var(--family); }
+.qs-key { border: var(--line-width) solid var(--line); background: var(--ground); } .qs-key[aria-checked="true"] { background: var(--c); }
+.qs-words { color: var(--text); text-transform: uppercase; } .qs-key[aria-checked="true"] + .qs-words { color: var(--press); } .qs-name { font: 400 24px/1 var(--head); } .qs-state { font: 400 16px/1 var(--head); }
+.qs-lamp { --k: var(--line); } .qs-lamp::before { content: ""; position: absolute; box-sizing: border-box; right: 0; top: 0; width: 32px; height: 32px; border: var(--line-width) solid var(--k); } .qs-key[aria-checked="true"] > .qs-lamp { --k: var(--press); } .qs-key[aria-checked="true"] > .qs-lamp::before { background: var(--press); }
+.qs-lamp::after { content: ""; position: absolute; right: 0; top: 0; width: 32px; height: 32px; } .qs-key[aria-checked="true"] > .qs-lamp::after { background: var(--stock); clip-path: polygon(18% 50%, 28% 40%, 43% 55%, 73% 24%, 83% 34%, 43% 75%); }
+/* the frame of what waits: inside the band, in dashes */
+[data-waiting] > .qs-key::before { content: ""; position: absolute; inset: 4px; border: var(--line-width-strong) dashed var(--line); } [data-waiting="off"] > .qs-key::before { border-color: var(--press); }
+[data-waiting="on"] > .qs-key > .qs-lamp::before { border: var(--line-width-strong) dashed var(--k); } [data-waiting="on"] > .qs-key > .qs-lamp::after { background: linear-gradient(var(--line), var(--line)) center / 14px 4px no-repeat, linear-gradient(var(--line), var(--line)) center / 4px 14px no-repeat; } [data-waiting="off"] > .qs-key > .qs-lamp::before { inset: 4px 4px 4px auto; width: 24px; height: 24px; outline: 2px dashed var(--press); outline-offset: 2px; }
+.qs-key:active:not(:disabled) > .qs-lamp::before { outline: var(--line-width-strong) solid var(--k); outline-offset: 2px; }
+.qs-key:focus-visible { outline: var(--line-width-strong) solid var(--line); outline-offset: 2px; }
+.qs-item:has(:disabled), .qs[aria-disabled="true"] > .qs-item { opacity: var(--dim); }

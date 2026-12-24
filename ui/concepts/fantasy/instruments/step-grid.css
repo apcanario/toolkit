@@ -1,0 +1,11 @@
+/* fantasy, the step grid: small niches cut in the stone. In one that is on a flame burns; the one that plays now has its rim of brass.
+   From the parts of this look: ../components.css, "Choice" (the niches, and the flame in the chosen one), "The flame", "Field" (the hollow), "Slider" (the brass). */
+.sg-name { font: 400 16px/1 var(--face); }
+.sg-step { background: none; color: var(--text); font: 400 17px/1 var(--face); isolation: isolate; }
+.sg-step::before { content: ""; position: absolute; z-index: -1; inset: 3px; border-radius: 22px 22px 4px 4px / 16px 16px 4px 4px; background: var(--stone-deep); box-shadow: inset 2px 3px 5px var(--shade), inset 0 0 0 1px var(--edge), 1px 1px 0 var(--shine); }
+.sg-step[data-first]::before { box-shadow: inset 2px 3px 5px var(--shade), inset 0 0 0 1px var(--scribe), 1px 1px 0 var(--shine), inset 0 -3px 0 var(--scribe); }
+.sg-step[aria-pressed="true"] { color: var(--on-ember); } .sg-step[aria-pressed="true"]::before { background: radial-gradient(90% 70% at 50% 78%, var(--heart), var(--flame) 62%, var(--ember)); box-shadow: inset 1px 2px 3px var(--shade), inset 0 0 0 1px var(--rim), 1px 1px 0 var(--shine); }
+.sg-step[data-now]::after { content: ""; position: absolute; inset: 1px; border-radius: 24px 24px 6px 6px / 18px 18px 6px 6px; border: 3px solid var(--brass); box-shadow: 0 0 0 1px var(--soot), inset 0 0 0 1px var(--soot); }
+.sg-step[data-down]::before { box-shadow: inset 0 0 0 2px var(--rim), 0 0 8px 1px var(--flame); }
+.sg-step:focus-visible { outline: 3px solid var(--hand); outline-offset: -2px; border-radius: 6px; }
+.sg-step:disabled, .sg[aria-disabled="true"] .sg-step { opacity: .45; cursor: default; }

@@ -1,0 +1,13 @@
+/* esc, the step grid: wells pressed in the glass, as the bands of a mix. A step that is on is full of light, and the one that plays now has a ring of white round it.
+   From github.com/apcanario/esc at 167b026. The well and its light: front/parts.css:14-27 (the track of a slider, its fill and its glow). The pressed fields of the pan: style.css:43-53. The numbers are in the face of the titles.
+   Here: ../components.css:241-242 ("Row": a sunk band, and the one that is lit). */
+.sg-name { font: italic 400 17px/1 var(--font-display); text-transform: lowercase; }
+.sg-step { background: none; color: var(--fg); font: 400 19px/1 var(--font-display); isolation: isolate; }
+.sg-step::before { content: ""; position: absolute; z-index: -1; inset: 3px; border-radius: 13px; background: var(--slider-track); box-shadow: var(--slider-track-shadow); border: var(--border) solid var(--line-sunk); }
+.sg-step[aria-pressed="true"] { color: var(--on-lit); } .sg-step[aria-pressed="true"]::before { background: var(--lit); box-shadow: 0 0 10px 1px var(--ring); border-color: transparent; }
+/* the first of a beat has a clearer edge: of light by night, of ink by day */
+.sg-step[data-first]::before { border-color: var(--line); } :host([data-mode="light"]) .sg-step[data-first]:not([aria-pressed="true"])::before { border-color: color-mix(in srgb, var(--fg) 62%, transparent); }
+.sg-step[data-now]::before { inset: 6px; border-radius: 10px; } .sg-step[data-now]::after { content: ""; position: absolute; inset: 1px; border-radius: 15px; border: 2px solid var(--fg); }
+.sg-step[data-down]::before { inset: 5px; }
+.sg-step:focus-visible { outline: 2px solid var(--focus); outline-offset: -1px; border-radius: 16px; }
+.sg-step:disabled, .sg[aria-disabled="true"] .sg-step { opacity: var(--disabled-opacity); cursor: default; }

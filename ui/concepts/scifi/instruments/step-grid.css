@@ -1,0 +1,10 @@
+/* scifi, the step grid: panes of glass with their light in the lower edge. On, the beam stands in the glass and its lower edge is bright; the brackets in the colour of the signal lock on what plays now.
+   From the parts of this look: ../components.css:27-37 ("A pane": the glass, its light and its lock), "Tabs" (a pane that is chosen), "Slider" (the ticks); ./harmony-pad.css (the brackets that close on what sounds). */
+.sg-name { font-size: 14px; font-weight: 500; }
+.sg-step { background: none; color: var(--words); font: 500 14px/1 var(--face); isolation: isolate; }
+.sg-step::before { content: ""; position: absolute; z-index: -1; inset: 3px; background: linear-gradient(var(--glass), var(--glass)); box-shadow: inset 0 0 0 1px var(--trace); } .sg-step[data-first]::before { box-shadow: inset 0 0 0 1px var(--trace), inset 0 2px 0 var(--beam); }
+.sg-step[aria-pressed="true"]::before { background: linear-gradient(0deg, var(--full), var(--lit) 90%), linear-gradient(var(--lit), var(--lit)); box-shadow: inset 0 0 0 1px var(--beam), inset 0 -4px 0 var(--beam), 0 3px 9px -2px var(--full); }
+.sg-step[data-now]::after { content: ""; position: absolute; inset: 0; border: 2.500px solid var(--signal); -webkit-mask: conic-gradient(at 12px 12px, transparent 75%, #000 0) 0 0 / calc(100% - 12px) calc(100% - 12px); mask: conic-gradient(at 12px 12px, transparent 75%, #000 0) 0 0 / calc(100% - 12px) calc(100% - 12px); }
+.sg-step[data-down]::before { box-shadow: inset 0 0 0 2px var(--beam); inset: 5px; }
+.sg-step:focus-visible { outline: 2px solid var(--words); outline-offset: -1px; }
+.sg-step:disabled, .sg[aria-disabled="true"] .sg-step { opacity: .4; cursor: default; }

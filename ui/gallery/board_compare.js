@@ -2,7 +2,7 @@
 // own with the sheets of its look and the library on it, all in one mode. A tap on the name of a look opens the board in that look.
 import { mount } from './core.js';
 import { after, asked, cellsOf, dress, invented, load, lock, now, sheets, stay, want, worn } from './board.js';
-import { cellOf, draw, isPlayed, listen } from './board_instruments.js';
+import { cellOf, cut, draw, isPlayed, listen, tileOf } from './board_instruments.js';
 
 const view = document.getElementById('compare');
 if (view) {
@@ -36,7 +36,7 @@ if (view) {
       if (played && !worn(look, part)) return one.item.remove();
       for (const sheet of copy.querySelectorAll('dialog')) sheet.removeAttribute('open');
       root.append(copy);
-      root.adoptedStyleSheets = [...played ? worn(look, part) : sheets(look), ONE];
+      cut(root, [...played ? worn(look, part) : sheets(look), ONE]);
       dress(cellsOf(root)[0], look);
       one.stop = mount(root);
       lock(root);
@@ -87,7 +87,7 @@ if (view) {
     delete page.dataset.compare;
     page.removeAttribute('data-compare-played');
     // after a reload the place is not known any more: then it is the tile
-    if (from === null) (isPlayed(part) ? document.getElementById('instruments') : host.shadowRoot.querySelector(`[data-item="${part}"]`)).scrollIntoView({ block: 'nearest' }); else scrollTo(0, from);
+    if (from === null) (tileOf(part) ?? host.shadowRoot.querySelector(`[data-item="${part}"]`)).scrollIntoView({ block: 'nearest' }); else scrollTo(0, from);
     captions[part].querySelector('button').focus({ preventScroll: true });
     stay();
   }

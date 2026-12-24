@@ -1,0 +1,12 @@
+/* rdr, the queued switch: a voice on its line. On, the square has gone to the end and has left its tail. What waits has its square still at the old end, and a hollow one on a dotted line shows where it goes at the trigger.
+   From github.com/apcanario/rdr at e6e7b6a. The notes that are to come, faint before the trigger: screen.js:48-72 (bloom; --future). The line with a square: index.html:51-55. Here: ../components.css:101-114 ("Switch"). */
+.qs-item { --c: var(--red); } .qs-item:nth-of-type(4n + 2) { --c: var(--orange); } .qs-item:nth-of-type(4n + 3) { --c: var(--green); } .qs-item:nth-of-type(4n) { --c: var(--purple); }
+.qs-key { border: 1px solid var(--rule); background: color-mix(in srgb, var(--bg) 70%, transparent); } .qs-key[aria-checked="true"] { border-color: var(--c); }
+.qs-words { color: var(--tx); text-transform: uppercase; } .qs-name { font: 400 14px/1 var(--mono); letter-spacing: .06em; } .qs-state { font: 400 12px/1 var(--mono); color: var(--tx); }
+.qs-lamp { --stop: var(--mut); background: linear-gradient(var(--stop), var(--stop)) 0 50% / 1px 16px no-repeat, linear-gradient(var(--stop), var(--stop)) 100% 50% / 1px 16px no-repeat, linear-gradient(var(--mut), var(--mut)) 0 50% / 100% 1px no-repeat; } .qs-key[aria-checked="true"] > .qs-lamp { --stop: var(--c); background: linear-gradient(var(--stop), var(--stop)) 0 50% / 1px 16px no-repeat, repeating-linear-gradient(90deg, var(--c) 0 3px, transparent 3px 5px) 0 50% / 100% 7px no-repeat; }
+.qs-lamp::before, .qs-lamp::after { position: absolute; box-sizing: border-box; top: 8px; width: 16px; height: 16px; border: 2px solid var(--mut); background: var(--bg); } .qs-lamp::before { content: ""; left: 0; } .qs-key[aria-checked="true"] > .qs-lamp::before { left: 40px; background: var(--c); border-color: var(--c); }
+[data-waiting] > .qs-key { border-style: dashed; border-color: var(--c); } [data-waiting] > .qs-key > .qs-lamp { background: repeating-linear-gradient(90deg, var(--tx) 0 2px, transparent 2px 6px) 0 50% / 100% 1.500px no-repeat; }
+[data-waiting] > .qs-key > .qs-lamp::after { content: ""; left: 40px; border: 1.500px dashed var(--tx); } [data-waiting="off"] > .qs-key > .qs-lamp::after { left: 0; }
+.qs-key:active:not(:disabled) > .qs-lamp::before { outline: 1px solid var(--tx); outline-offset: 3px; }
+.qs-key:focus-visible { outline: 1.500px solid var(--tx); outline-offset: 3px; }
+.qs-item:has(:disabled), .qs[aria-disabled="true"] > .qs-item { opacity: var(--dim); }

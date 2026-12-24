@@ -1,0 +1,11 @@
+/* rcl, the queued switch: the moon on its thread. It is full at the right and empty at the left. What waits has the red point at the other end of the thread, in a thin orbit.
+   From the parts of this look: ../components.css:67-73 ("Switch": the moon and its thread), "Choice" (the red point that is chosen), "Row" (hairlines and small capitals of the mono face). */
+.qs-key { border-top: var(--hair) solid var(--line); border-bottom: var(--hair) solid var(--line); }
+.qs-words { color: var(--fg);} .qs-name { font: 300 21px/1.2 var(--sans); letter-spacing: -.01em; } .qs-state { font: 400 13px/1.2 var(--mono); }
+.qs-lamp::before { content: ""; position: absolute; box-sizing: border-box; left: 0; top: 5px; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--fg); background: var(--bg); z-index: 1; } .qs-key[aria-checked="true"] > .qs-lamp::before { left: 34px; background: var(--fg); }
+.qs-lamp { background: linear-gradient(var(--fg), var(--fg)) 50% 50% / 100% 1px no-repeat; }
+[data-waiting] > .qs-key > .qs-lamp::after { content: ""; position: absolute; box-sizing: border-box; left: 34px; top: 5px; width: 22px; height: 22px; border-radius: 50%; border: 1.500px dotted var(--fg); background: radial-gradient(circle, var(--red) 4.500px, var(--bg) 5px); } [data-waiting="off"] > .qs-key > .qs-lamp::after { left: 0; }
+[data-waiting] > .qs-key { border-block: 1px dashed var(--fg); }
+.qs-key:active:not(:disabled) > .qs-lamp::before { outline: 1px solid var(--red); outline-offset: 3px; }
+.qs-key:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.qs-item:has(:disabled), .qs[aria-disabled="true"] > .qs-item { opacity: .36; }

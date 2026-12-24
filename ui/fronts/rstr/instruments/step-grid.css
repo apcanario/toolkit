@@ -1,0 +1,14 @@
+/* rstr, the step grid: a poster of dots. Off is the small dot of a light tone, on is the full disc, in two inks; what is now has the register mark of the printer round it. The numbers are its data line.
+   From github.com/apcanario/rstr at 96f2673. The dots that grow with the tone: src/engine/graphics/dots.ts:19. The disc: graphics/disc.ts:13. The mark of the printer: graphics/crosshairs.ts:33. The two inks: graphics/overprint.ts:35.
+   Here: ../components.css, "Field" (a month as dots on its sheet). The palettes are in design/: Cobalt, and by night the two inks of Klein on the plate of the app: three sheets of its blue were too loud. */
+.sg { --sheet: var(--swiss-paper); --type: var(--swiss-ink); --one-ink: var(--swiss-blue); --two-ink: var(--swiss-red); } :host([data-mode="dark"]) .sg { --sheet: var(--plate); --type: var(--klein-ink); --one-ink: var(--klein-ink); --two-ink: var(--klein-acid); }
+.sg-row { --c: var(--one-ink); } .sg-row:nth-of-type(even) { --c: var(--two-ink); }
+.sg-name { font: 700 14px/1 var(--sans); }
+.sg-step { --d: min(var(--step-wide) - 10px, var(--step-high) - 20px, 46px); background: var(--sheet); color: var(--type); font: 400 12px/1 var(--caption); align-items: start !important; justify-items: start !important; padding: 5px 0 0 6px !important; }
+.sg-step::before { content: ""; position: absolute; left: calc(50% - 4px); top: calc(50% + 2px); width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.sg-step[aria-pressed="true"]::before { left: calc(50% - var(--d) / 2); top: calc(50% + 6px - var(--d) / 2); width: var(--d); height: var(--d); }
+.sg-step[data-first] { box-shadow: inset 2px 0 0 var(--type); }
+.sg-step[data-now]::after { content: ""; position: absolute; left: calc(50% - var(--d) / 2 - 4px); top: calc(50% + 2px - var(--d) / 2); width: calc(var(--d) + 8px); height: calc(var(--d) + 8px); box-sizing: border-box; border: 2px solid var(--type); border-radius: 50%; --l: linear-gradient(var(--sheet), var(--sheet)); background: var(--l) 50% 0 / 2px 9px no-repeat, var(--l) 50% 100% / 2px 9px no-repeat, var(--l) 0 50% / 9px 2px no-repeat, var(--l) 100% 50% / 9px 2px no-repeat; }
+.sg-step[data-down]::before { border-radius: 25%; }
+.sg-step:focus-visible { outline: 2.500px solid var(--type); outline-offset: -4px; }
+.sg-step:disabled, .sg[aria-disabled="true"] .sg-step { opacity: .4; cursor: default; }

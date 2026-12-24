@@ -1,0 +1,11 @@
+/* fantasy, the queued switch: a slab with a brass shutter before the flame. What waits is an ember: the shutter stands on its side, and at the other end the place that it goes to is a ring that glows.
+   From the parts of this look: ../components.css:66-80 ("Switch": the slot, the hole with the flame, the shutter), "A slab", "The flame", "Slider" (the knob of brass). */
+.qs-key { border-radius: 6px; background: linear-gradient(var(--stone-lit), var(--stone)); box-shadow: 1px 3px 5px var(--shade), inset 0 0 0 1px var(--edge), inset 1px 1px 0 1px var(--shine); }
+.qs-words { color: var(--text); } .qs-name { font: 400 20px/1.1 var(--face); } .qs-state { font: 400 16px/1.1 var(--face); }
+.qs-lamp { border-radius: 16px; background: var(--stone-deep); box-shadow: inset 2px 3px 5px var(--shade), inset 0 0 0 1px var(--scribe); } .qs-key[aria-checked="true"] > .qs-lamp { background: radial-gradient(circle at 16px 50%, var(--heart), var(--flame) 14px, var(--rim) 40px); }
+.qs-lamp::before { content: ""; position: absolute; left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 38% 30%, color-mix(in srgb, var(--brass) 45%, var(--heart)), var(--brass) 60%); box-shadow: 1px 2px 4px var(--shade), 0 0 0 1px var(--shade), inset 0 0 0 4px color-mix(in srgb, var(--brass) 80%, var(--soot)); } .qs-key[aria-checked="true"] > .qs-lamp::before { left: 27px; }
+[data-waiting] > .qs-key::before { content: ""; position: absolute; inset: 4px; border-radius: 4px; border: 2px dashed var(--brass); }
+[data-waiting] > .qs-key > .qs-lamp::after { content: ""; position: absolute; box-sizing: border-box; left: 30px; top: 5px; width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--flame); box-shadow: 0 0 0 1px var(--soot), inset 0 0 0 1px var(--soot); } [data-waiting="off"] > .qs-key > .qs-lamp { background: linear-gradient(90deg, var(--stone-deep) 50%, var(--flame) 0); } [data-waiting="off"] > .qs-key > .qs-lamp::after { left: 4px; border-color: var(--scribe); }
+.qs-key:active:not(:disabled) > .qs-lamp::before { outline: 2px solid var(--rim); }
+.qs-key:focus-visible { outline: 3px solid var(--hand); outline-offset: 2px; }
+.qs-item:has(:disabled), .qs[aria-disabled="true"] > .qs-item { opacity: .45; }

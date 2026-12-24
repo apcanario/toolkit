@@ -5,12 +5,15 @@
   --glass-of: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .34), rgba(255, 255, 255, .08) 55%, rgba(3, 40, 55, .14));
   --glass-shadow: -10px -10px 26px rgba(190, 255, 245, .16), 16px 22px 44px rgba(3, 30, 45, .6), inset 0 2px 1px rgba(255, 255, 255, .6), inset 0 -18px 30px rgba(3, 40, 55, .2);
   --dome: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, .6), rgba(255, 255, 255, .12) 70%);
-  color: var(--fg);
+  color: var(--fg); border-radius: var(--card-radius);
 }
 /* the page of the app (tokens.css, --bg): on a child, for its sizes are those of the lagoon */
 .lagoon::before { content: ""; position: absolute; inset: 0;
   background: radial-gradient(110cqw 48cqh at 88% 6%, color-mix(in srgb, var(--c1) 80%, transparent), transparent 70%), radial-gradient(120cqw 52cqh at 2% 42%, color-mix(in srgb, var(--c2) 85%, transparent), transparent 70%), radial-gradient(130cqw 56cqh at 82% 80%, color-mix(in srgb, var(--c3) 80%, transparent), transparent 70%), radial-gradient(90cqw 40cqh at 8% 100%, color-mix(in srgb, var(--c4) 70%, transparent), transparent 70%), linear-gradient(170deg, var(--b1), color-mix(in srgb, var(--b1), var(--b2)) 55%, var(--b2));
 }
+/* by night a white name on white glass has too little contrast: the glass under a name is darker than in the app, and keeps its light at the upper edge */
+:host([data-mode="dark"]) .lagoon { --glass-of: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .2), rgba(255, 255, 255, .05) 55%, rgba(3, 40, 55, .2)); --dome: radial-gradient(circle at 35% 12%, rgba(255, 255, 255, .34), rgba(255, 255, 255, .04) 46%), color-mix(in srgb, var(--b1) 62%, transparent); }
+:host([data-mode="dark"]) .tone:not([data-centre]) { background: var(--surface-sunk), color-mix(in srgb, var(--b1) 38%, transparent); }
 :host([data-mode="light"]) .lagoon { --glass-of: var(--disc); --glass-shadow: var(--disc-shadow); --dome: radial-gradient(circle at 35% 28%, #fff, rgba(255, 255, 255, .3) 70%); }
 .shell-of { border: var(--border) solid var(--line); background: var(--glass-of); box-shadow: var(--glass-shadow); }
 .scale-of { font: italic var(--display-weight) 22px/1.15 var(--font-display); }
