@@ -20,9 +20,7 @@ import { mount } from './lib/core.js';
 // the canvas has the size of its box
 const canvas = document.querySelector('canvas'), g = canvas.getContext('2d');
 const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight, k = devicePixelRatio; if (canvas.width !== Math.round(w * k) || canvas.height !== Math.round(h * k)) { canvas.width = Math.round(w * k); canvas.height = Math.round(h * k); } g.setTransform(k, 0, 0, k, 0, 0); return { w, h }; };
-// a phone lets a page sound when a finger goes up
 const sound = new AudioContext();
-for (const input of ['pointerup', 'keydown']) addEventListener(input, () => sound.resume());
 const part = document.querySelector('[data-part="bloom"]'), CHORDS = [[57, 60, 64], [53, 60, 65], [55, 59, 67]], LONG = 3;
 // each voice holds its note, and glides to the next one in the first second of a chord
 function at(turn) {
@@ -31,7 +29,10 @@ function at(turn) {
 }
 const hz = note => 440 * 2 ** ((note - 69) / 12), loud = new GainNode(sound, { gain: 0.08 }), voices = at(0).map(note => new OscillatorNode(sound, { type: 'triangle', frequency: hz(note) }));
 loud.connect(sound.destination);
-for (const voice of voices) { voice.connect(loud); voice.start(); }
+for (const voice of voices) voice.connect(loud);
+// a phone lets a page sound when a finger goes up
+let begun = false;
+for (const input of ['pointerup', 'keydown']) addEventListener(input, () => { sound.resume(); if (!begun) voices.forEach(voice => voice.start()); begun = true; });
 feed(part, () => ({ ...size(), turn: sound.currentTime, length: LONG, stages: 3, lines: 3, low: 51, high: 69, at }));
 part.addEventListener('partchange', e => { const { stage, line } = e.detail; document.querySelector('output').value = stage < 0 ? 'nothing' : `chord ${stage + 1}, ${line < 0 ? 'all voices' : `voice ${line + 1}`}`; });
 wear(part, { frame(_, view) {

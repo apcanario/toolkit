@@ -1,6 +1,6 @@
 {
   "part": "dial",
-  "is": "One amount that a finger drags up and down while something sounds or moves: a knob, a number that one can type too, or a fader.",
+  "is": "One amount that a finger drags up and down while something sounds or moves: a knob, a number or a fader.",
   "forms": [
     { "name": "dial", "is": "A round knob with a pointer: some of them stand side by side." },
     { "name": "number", "is": "A large number that one drags up and down, or taps and types." },

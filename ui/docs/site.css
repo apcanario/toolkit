@@ -83,6 +83,7 @@ main :is(.ways, .parts) { padding: 0; list-style: none; max-width: none; }
 /* a name that stays, and beside it a switch */
 #sound::before { content: ""; width: 34px; height: 20px; border-radius: 10px; border: 2px solid var(--quiet); background: radial-gradient(circle at 8px 50%, var(--quiet) 5px, transparent 5.5px); } #sound[aria-pressed="true"]::before { border-color: var(--text); background: radial-gradient(circle at 22px 50%, var(--plate) 5px, var(--text) 5.5px); } #sound[aria-pressed="true"] { font-weight: 600; }
 #played { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); grid-auto-rows: 390px; gap: 12px; }
+[data-page="strip"] #played { grid-auto-rows: 130px; } /* a low part has a low tile */
 #live:not(.row) #played:not(:has(> :nth-child(2))) { grid-template-columns: minmax(0, 560px); justify-content: center; }
 /* a part with some forms: on a phone one at a time, so that the switch of the look stays under it */
 .forms { display: flex; gap: 8px; margin-bottom: 8px; overflow-x: auto; } .forms button { flex: none; min-height: 44px; padding: 0 14px; border: 1px solid transparent; border-radius: 3px; background: none; font-size: 15px; color: var(--quiet); } .forms [aria-checked="true"] { background: var(--plate); color: var(--text); font-weight: 600; }

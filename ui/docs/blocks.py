@@ -152,8 +152,9 @@ def inline(text) -> str:
 LONG = 24  # lines: a longer code shows its first ones, and a button for all
 
 
-def pre(b: Pre) -> str:
-    name, many = b.label or "The code", b.code.count("\n") + 1
+def pre(b: Pre, nth: int = 1) -> str:
+    """`nth`: how many of this name the page has now. Each one is a place with a name of its own for a screen reader."""
+    name, many = (b.label or "The code") + (f", {nth}" if nth > 1 else ""), b.code.count("\n") + 1
     more = f'<button type="button" class="more" aria-expanded="false">Show all, {many} lines</button>' if many > LONG else ""
     return (f'<figure class="code{" long" if more else ""}"><figcaption><span>{escape(b.label)}</span><button type="button" data-part="button" class="copy" aria-label="Copy: {escape(name)}">Copy</button></figcaption>'
             f'<pre tabindex="0" role="region" aria-label="{escape(name)}"><code>{escape(b.code, quote=False)}</code></pre>{more}</figure>')
@@ -182,7 +183,9 @@ def html(blocks: list, ids: dict | None = None) -> str:
             row = lambda cells, tag: "<tr>" + "".join(f"<{tag if c else 'td'}>{inline(c)}</{tag if c else 'td'}>" for c in cells) + "</tr>"
             out.append(f'<div class="table{" pairs" if len(b.head) == 2 else ""}" tabindex="0" role="region" aria-label="{escape(next(filter(None, map(plain, b.head)), "Table"))}"><table><thead>{row(b.head, "th")}</thead><tbody>{"".join(row(r, "td") for r in b.rows)}</tbody></table></div>')
         elif isinstance(b, Pre):
-            out.append(pre(b))
+            key = f"code {b.label}"
+            ids[key] = ids.get(key, 0) + 1
+            out.append(pre(b, ids[key]))
         elif isinstance(b, Box):
             out.append(f"<{b.tag}{kind}{b.more}>{html(b.blocks, ids)}</{b.tag}>")
         elif isinstance(b, Fold):

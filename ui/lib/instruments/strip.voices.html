@@ -25,8 +25,9 @@ const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'],
 const notes = () => [48, 60, 67].map((note, voice) => note + 2 * Math.sin(sound.currentTime / 3 + voice)), hz = note => 440 * 2 ** ((note - 69) / 12);
 const loud = new GainNode(sound, { gain: 0.08 }), voices = notes().map(note => new OscillatorNode(sound, { type: 'triangle', frequency: hz(note) }));
 loud.connect(sound.destination);
-for (const voice of voices) { voice.connect(loud); voice.start(); }
-document.querySelector('button').addEventListener('click', () => sound.resume());
+for (const voice of voices) voice.connect(loud);
+let begun = false;
+document.querySelector('button').addEventListener('click', () => { sound.resume(); if (!begun) voices.forEach(voice => voice.start()); begun = true; });
 feed(part, () => ({ ...size(), low: 45, high: 72, notes: notes(), on: step => CHORD.includes(step % 12), name }));
 wear(part, { frame(_, view) {
   g.clearRect(0, 0, view.w, view.h);

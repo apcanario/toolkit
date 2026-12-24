@@ -35,10 +35,10 @@ test.beforeEach(({ page }) => {
 });
 test.afterEach(() => { expect({ noise, hosts }).toEqual({ noise: [], hosts: [] }); });
 
-/** What stands on the page of a part: for each thing that is live, does it have its part, dressed by the look? */
+/** What stands on the page of a part: for each thing that is live, does it have its part, dressed by the look? A strip is a low part, and its tile is low. */
 const live = (page: Page) => page.evaluate(() => [...document.querySelectorAll('#grid:not([hidden]), #played')].flatMap(host => {
   const roots = host.id === 'grid' ? [host.shadowRoot!] : [...host.shadowRoot!.children].map(item => item.firstElementChild!.shadowRoot!);
-  return roots.map(root => { const cell = root.querySelector('[data-cell]')!, part = cell.querySelector('[data-part]'); return { cell: (cell as HTMLElement).dataset.cell, part: !!part, dressed: !!cell.querySelector('[data-el][class]:not([class=""])'), box: cell.getBoundingClientRect().height > 100 }; });
+  return roots.map(root => { const cell = root.querySelector('[data-cell]')!, part = cell.querySelector('[data-part]'); return { cell: (cell as HTMLElement).dataset.cell, part: !!part, dressed: !!cell.querySelector('[data-el][class]:not([class=""])'), box: cell.getBoundingClientRect().height > (part?.getAttribute('data-part') === 'strip' ? 60 : 100) }; });
 }));
 const mounted = (page: Page) => page.evaluate(() => (globalThis as any)[Symbol.for('toolkit.lib.roots')].size);
 const chip = (page: Page, look: string) => page.locator(`#themes [value="${look}"]`);
