@@ -310,3 +310,6 @@ Where a workflow changed, the check `gate` reads all of it with actionlint and z
 - Open in `tokens/capture.mjs`, from the G4 workers, not worked: `--diff` runs out of memory on 264 files; one failed state stops the run and there is no resume; blur layers give pixel noise.
 - `v0.26.1`: five gaps from rdr on v0.26.0 (`CHANGELOG.md`). Open after it: `adopt.py` pins only the actions that the toolkit's own workflows pin, and only the same major version; the secrets of rdr, esc and 4rk4d3 must be saved again under the four `ANDROID_*` names (Pedro: a value cannot be copied); a `versionName` with the run number is changed by hand in each app.
 - `.gitleaks.toml` comes with the next `install.py` in a repo (rdr, ram): then rdr's line in `.gitleaksignore` can go. `drift.py` does not ask for the file.
+
+## Plan: the library as a public design system (2026-12-24, step DS, documents only)
+- `docs/plans/2026-12-24-design-system.md`: the verdict on the proposal of five points, the guide form with two worked examples, theming, install, the holes, the rights, five steps (DS-1 to DS-5, about 11 sessions) and five questions for Pedro. Nothing is built. No step starts before his answers.
