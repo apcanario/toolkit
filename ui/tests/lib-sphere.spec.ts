@@ -1,7 +1,7 @@
 // The data sphere of ui/lib/instruments/: the behaviour on the bare markup, in the document and in a shadow root, then all looks on the page of docs/plans/i7/.
 // FAULT=<n> plants one fault of docs/plans/i7/faults.mjs in the files that the page gets: then a test here must be red.
 import { createRequire } from 'node:module';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { FAULTS } from '../../docs/plans/i7/faults.mjs';
 import { LOOKS } from './looks';
@@ -370,6 +370,49 @@ for (const width of [360, 768, 1440]) test(`names never lie over each other and 
   expect(seen.most).toBeGreaterThanOrEqual(6); expect(seen.most).toBeLessThanOrEqual(12);
 });
 
+/** Watches the names in each frame, after they are placed: which one covers a mark, reads as that of another mark, or stands at another place beside its point than one frame before. The marks are the points with a name, and
+ *  while one is chosen the ends of its links; `mark` is how large the largest look draws one. */
+const watchNames = (page: Page) => page.evaluate(() => {
+  const { part, DATA } = window as any, box = part.querySelector('[data-el="names"]'), stage = part.querySelector('[data-el="stage"]'), out: any = (window as any).seen = { frames: 0, names: 0, covers: [], other: [], jumps: [] }, index = new Map(DATA.points.map((p: any, i: number) => [p.name, i])), last = new Map();
+  let was = -2;
+  const look = () => {
+    requestAnimationFrame(look);
+    const { ball } = window as any; if (ball.born < 1 || (part.dataset.chosen ?? '') !== (ball.chosen < 0 ? '' : String(DATA.points[ball.chosen].id))) return; // a choice that is not drawn yet
+    const s = stage.getBoundingClientRect(), now = new Map(), midX = s.width / 2 + ball.cx, midY = s.height / 2 + ball.cy;
+    out.frames++;
+    for (const n of box.children) {
+      if (!n.dataset.id) continue;
+      const own: any = index.get(n.textContent), r = n.getBoundingClientRect(), far = (i: number) => { const X = s.x + midX + ball.x[i], Y = s.y + midY + ball.y[i]; return Math.hypot(Math.max(r.left - X, 0, X - r.right), Math.max(r.top - Y, 0, Y - r.bottom)); }, mark = (i: number) => ball.r[i] * 1.6 + 2;
+      out.names++; now.set(own, [r.left - s.x - midX - ball.x[own], r.top - s.y - midY - ball.y[own]]);
+      for (let i = 0; i < ball.n; i++) if (i !== own && ball.z[i] > 0 && (ball.named[i] || ball.near[i]) && ball.alpha[i] > 0.05) { const d = far(i); if (d < mark(i) - 1) out.covers.push(`${n.textContent} on ${DATA.points[i].name}`); else if (own !== ball.chosen && d < far(own)) out.other.push(`${n.textContent} at ${DATA.points[i].name}`); }
+    }
+    // the letters of what is chosen are larger: with the choice its name has another place
+    if (was === ball.chosen) for (const [i, [x, y]] of now) if (last.has(i)) { const [X, Y] = last.get(i), by = Math.hypot(x - X, y - Y); if (by > 4) out.jumps.push(`${DATA.points[i].name} ${by.toFixed(0)} px`); }
+    was = ball.chosen; last.clear(); for (const [i, at] of now) last.set(i, at);
+  };
+  requestAnimationFrame(look);
+});
+const good = async (page: Page, least: number, what: string) => {
+  const seen = await w(page, 'seen');
+  expect({ covers: [...new Set(seen.covers)], other: [...new Set(seen.other)], jumps: seen.jumps }, what).toEqual({ covers: [], other: [], jumps: [] });
+  expect(seen.frames, what).toBeGreaterThan(20); expect(seen.names / seen.frames, `${what}: names in a frame`).toBeGreaterThan(least);
+  await page.evaluate(() => Object.assign((window as any).seen, { frames: 0, names: 0, covers: [], other: [], jumps: [] }));
+};
+for (const [what, still] of [['', false], [', with less motion', true]] as const) test(`a name covers no mark, stands nearer to its own than to another one, and never jumps: turning, in a hand, chosen, and back${what}`, async ({ page }) => {
+  await open(page, { width: 390, height: 460, data: GARDEN, still });
+  await pause(page, still ? 100 : 3500);
+  await watchNames(page); await pause(page, still ? 500 : 5000);
+  await good(page, 6, 'at rest');
+  const m = await middle(page), h = await hand(page);
+  for (const [dx, dy] of [[90, 20], [-60, 70], [-90, -60]]) { await h.down(1, m); for (let i = 1; i <= 30; i++) { await h.move(1, { x: m.x + dx * i / 30, y: m.y + dy * i / 30 }); await pause(page, 16); } await h.up(1); await pause(page, 300); }
+  await good(page, 1, 'in a hand');
+  await expect.poll(() => w(page, `part.querySelectorAll('[data-el="names"] > *').length`), 'they come back').toBeGreaterThanOrEqual(6);
+  for (const id of ['rose', 'garlic', 'forget-me-not']) { await page.evaluate(id => (window as any).sphere.select((window as any).part, id), id); await pause(page, still ? 300 : 3000); await expect(page.locator('[data-el="names"] > [data-chosen]')).toHaveCount(1); }
+  await good(page, 2, 'chosen');
+  await w(page, 'sphere.select(part, null)'); await pause(page, 900);
+  await good(page, 3, 'back');
+});
+
 // ---- all looks, on the page ----
 const PAGE = new URL('../../docs/plans/i7/world.html', import.meta.url).href;
 const host = (page: Page, look: string) => page.locator(`.host[data-look="${look}"][data-kind="sphere"]`);
@@ -391,6 +434,35 @@ test.describe('all looks', () => {
       await page.evaluate(() => { for (const h of document.querySelectorAll('.host[data-kind="sphere"]')) { const part = (h as any).shadowRoot.querySelector('[data-part]'); part.querySelector('[role="option"]').click(); } });
       await pause(page, 100);
       expect(await places()).toEqual(first);
+    }
+  });
+  // the letters and the plate of a look decide how large a name is, so the places are asked in each look, with the ball beside it
+  for (const mode of ['light', 'dark'] as const) test(`${mode}: in each look at 390 px a name covers no mark and no other name, at rest and with one chosen`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 390, height: 500 });
+    await page.route('http://look.test/**', r => { const path = new URL(r.request().url()).pathname.slice(1); return path === 'page.html' ? r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>look</title><body style="margin:0">' }) : r.fulfill({ contentType: TYPES[path.split('.').pop()!] ?? 'text/plain', body: read(path) }); });
+    await page.goto('http://look.test/page.html');
+    for (const look of LOOKS) {
+      const dir = existsSync(new URL(`fronts/${look}/`, UI)) ? `fronts/${look}` : `concepts/${look}`;
+      const seen = await page.evaluate(async ([dir, mode, html]) => {
+        const css = async (f: string) => (await fetch(`/${f}`)).text(), host = document.createElement('div'), root = host.attachShadow({ mode: 'open' }), sheet = new CSSStyleSheet();
+        sheet.replaceSync((await Promise.all(['lib/lib.css', 'lib/instruments/sphere.css', `${dir}/design/tokens.css`, `${dir}/components.css`, `${dir}/instruments/sphere.css`].map(css))).join('\n').replace(/@font-face\s*\{[^}]*\}/g, ''));
+        root.adoptedStyleSheets = [sheet]; host.dataset.mode = mode; host.style.cssText = 'width:390px;height:460px'; root.innerHTML = `<div style="height:100%">${html.replace('data-el="sphere"', 'data-el="sphere" data-part="sphere" aria-label="Garden"')}</div>`; document.body.replaceChildren(host);
+        const load = (f: string) => import(f), [sphere, { look }, { mount }, { garden }] = await Promise.all(['/lib/instruments/sphere.js', `/${dir}/instruments/sphere.js`, '/lib/core.js', '/gallery/board_data.js'].map(load));
+        const part: any = root.querySelector('[data-part]'), data = garden(), stop = mount(root), found: any[] = []; let ball: any;
+        sphere.fill(part, data); sphere.wear(part, { ...look, frame(p: any, b: any, ...more: any[]) { ball = b; return look.frame(p, b, ...more); } });
+        for (const id of [null, 'rose', 'garlic']) {
+          sphere.select(part, id); await new Promise(r => setTimeout(r, 120));
+          const s = part.querySelector('[data-el="stage"]').getBoundingClientRect(), bad: string[] = [], all = [...part.querySelectorAll('[data-el="names"] > [data-id]')].map((n: any) => ({ text: n.textContent, i: data.points.findIndex((p: any) => p.name === n.textContent), r: n.getBoundingClientRect() }));
+          for (const [k, { text, i, r }] of all.entries()) {
+            for (const o of all.slice(k + 1)) if (r.left < o.r.right && o.r.left < r.right && r.top < o.r.bottom && o.r.top < r.bottom) bad.push(`${text} and ${o.text}`);
+            for (let j = 0; j < ball.n; j++) { if (j === i || ball.z[j] <= 0 || !ball.named[j] && !ball.near[j]) continue; if (i === ball.chosen && !ball.near[j]) continue; /* what is chosen may cover a mark that the choice made dim, when it has no other room */ const X = s.x + s.width / 2 + ball.x[j], Y = s.y + s.height / 2 + ball.y[j]; if (Math.hypot(Math.max(r.left - X, 0, X - r.right), Math.max(r.top - Y, 0, Y - r.bottom)) < ball.r[j] * 1.6 + 1) bad.push(`${text} on ${data.points[j].name}`); }
+          }
+          found.push({ bad, names: all.length, chosen: id === null || all.some(a => a.i === ball.chosen) });
+        }
+        stop(); return found;
+      }, [dir, mode, read(`${dir}/instruments/sphere.html`)] as const);
+      for (const [n, one] of seen.entries()) { expect(one.bad, `${look} ${n}`).toEqual([]); expect(one.chosen, `${look} ${n}: the name of what is chosen`).toBe(true); expect(one.names, `${look} ${n}: names`).toBeGreaterThanOrEqual(4); }
     }
   });
   test('each look: a tap chooses the same point, its links and names are there, a free place gives it back; the drawing fills the round, and it is another one with one chosen and with a group away', async ({ page }) => {

@@ -219,7 +219,7 @@ async function stroke(page: Page, from: { x: number; y: number }[], dx: number, 
 /** Does the page get a finger that moves on the surface: is its touchmove let through? Asked with an event of the test, for a WebKit that has no door for a stroke. */
 const letThrough = (page: Page, name: Part) => page.evaluate(name => {
   const s = (window as any).part(name).querySelector('[data-el="surface"]'), r = s.getBoundingClientRect();
-  const send = (type: string, y: number) => { const e: any = new Event(type, { bubbles: true, composed: true, cancelable: true }); e.changedTouches = [{ identifier: 1, clientX: r.x + 40, clientY: y }]; s.dispatchEvent(e); return !e.defaultPrevented; };
+  const send = (type: string, y: number) => { const e: any = new Event(type, { bubbles: true, composed: true, cancelable: true }); e.changedTouches = e.touches = [{ identifier: 1, clientX: r.x + 40, clientY: y }]; e.targetTouches = type === 'touchend' ? [] : e.touches; s.dispatchEvent(e); return !e.defaultPrevented; };
   send('touchstart', r.y + 200); const free = send('touchmove', r.y + 120); send('touchend', r.y + 120); return free;
 }, name);
 for (const shadow of [false, true]) test.describe(`in a page that scrolls, ${shadow ? 'in a shadow root' : 'in the document'}`, () => {

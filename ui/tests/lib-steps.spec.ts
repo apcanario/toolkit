@@ -384,11 +384,13 @@ test.describe('a throw', () => {
     await page.route('http://throw.test/**', r => {
       const file = new URL(r.request().url()).pathname.slice(1);
       return file === 'page.html' ? r.fulfill({ contentType: 'text/html', body: `<!doctype html><meta name="viewport" content="width=device-width"><title>throw</title><style>${css} body { margin: 0; height: 3000px } #box { position: absolute; top: 0; left: 0; width: 360px; height: 360px } #tap { position: absolute; z-index: 9; top: 600px; left: 20px; width: 300px; height: 60px }</style><div id="box">${read(`lib/instruments/${path}.html`)}</div><button id="tap">Play</button>
-        <script type="module">import * as own from './lib/instruments/${part}.js'; import { mount } from './lib/core.js'; mount(document); own.fill?.(document.querySelector('[data-part]'), { points: Array.from({ length: 40 }, (_, i) => ({ id: 'p' + i, name: 'Plant ' + i, group: 'one' })), links: [['p0', 'p1']], groups: [{ id: 'one', name: 'Herbs' }] }); window.ups = window.clicks = 0; const b = document.getElementById('tap'); b.onpointerup = () => ups++; b.onclick = () => clicks++;
+        <script type="module">import * as own from './lib/instruments/${part}.js'; import { mount } from './lib/core.js'; mount(document); own.fill?.(document.querySelector('[data-part]'), { points: Array.from({ length: 40 }, (_, i) => ({ id: 'p' + i, name: 'Plant ' + i, group: 'one' })), links: [['p0', 'p1']], groups: [{ id: 'one', name: 'Herbs' }] }); if (own.fill) own.wear(document.querySelector('[data-part]'), { frame() {} }); window.ups = window.clicks = 0; const b = document.getElementById('tap'); b.onpointerup = () => ups++; b.onclick = () => clicks++;
         setInterval(() => { const t = performance.now(); while (performance.now() - t < ${path === "sphere" ? 3 : 12}); }, 25); window.ready = true;</script>` }) : r.fulfill({ contentType: TYPES[file.split('.').pop()!] ?? 'text/plain', body: read(file) });
     });
     await page.goto('http://throw.test/page.html');
     await page.waitForFunction(() => (window as any).ready);
+    // a ball has its round place for a finger when it is drawn. Without a look it had none: the stroke was on the page, and there one to the right is the way back of the browser, by chance
+    await expect.poll(() => page.locator(spot).first().evaluate(e => { const r = e.getBoundingClientRect(); return e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }), 'the stroke begins on the part').toBe(true);
     const f = await hand(page), from = await page.locator(spot).first().evaluate(e => { const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
     for (let i = 1; i <= 12; i++) {
       await f.down(1, from); await f.move(1, { x: from.x + 90, y: from.y - 10 }); await f.move(1, { x: from.x + 180, y: from.y - 30 }); await f.up(1);
@@ -404,6 +406,8 @@ test.describe('a throw, with the time of the finger', () => {
   test.use({ hasTouch: true });
   const PLACES = { 'step-grid': '[data-el="step"]', 'touch-pad': '[data-el="surface"]', dial: '[data-el="surface"]', handpan: '[data-el="field"]', radar: '[data-el="surface"]', bloom: '[data-el="surface"]', sphere: '[data-el="grip"]', bands: '[data-el="field"]' };
   const CASES = [...Object.entries(PLACES).flatMap(([part, spot]) => [[part, spot, '', part], [`${part}, drawn by the app`, spot, 'data-controlled', part]]), ['the shell of a handpan', '[data-part]', 'style="touch-action: none"', 'handpan'], ['the shell of a handpan, drawn by the app', '[data-part]', 'data-controlled style="touch-action: none"', 'handpan']];
+  // an app that draws the part anew while the finger is on its way: the finger still belongs to the element that left the page
+  CASES.push(...['step-grid', 'bands', 'handpan', 'dial', 'radar'].map(part => [`${part}, drawn anew under the finger`, PLACES[part as keyof typeof PLACES], 'data-controlled data-anew', part]));
   for (const [name, spot, attrs, part] of CASES) test(`${name}: eight taps after eight throws are eight clicks`, async ({ page }) => {
     test.skip(page.context().browser()!.browserType().name() !== 'chromium', 'only Chromium takes real touches from a test');
     const css = ['instruments.css', `${part}.css`].map(f => read(`lib/instruments/${f}`)).join('');
@@ -411,7 +415,7 @@ test.describe('a throw, with the time of the finger', () => {
       const file = new URL(r.request().url()).pathname.slice(1);
       return file === 'page.html' ? r.fulfill({ contentType: 'text/html', body: `<!doctype html><meta name="viewport" content="width=device-width"><title>throw</title><style>${css} body { margin: 0; height: 3000px } #box { position: absolute; top: 0; left: 0; width: 360px; height: 480px } #tap { position: absolute; z-index: 9; top: 600px; left: 20px; width: 300px; height: 60px }</style><div id="box">${read(`lib/instruments/${part}.html`).replace('data-part=', `${attrs} data-part=`)}</div><button id="tap">Play</button>
         <script type="module">import * as own from './lib/instruments/${part}.js'; import { mount } from './lib/core.js'; const part = document.querySelector('[data-part]'); mount(document); own.fill?.(part, { points: Array.from({ length: 40 }, (_, i) => ({ id: 'p' + i, name: 'Plant ' + i, group: 'one' })), links: [['p0', 'p1']], groups: [{ id: 'one', name: 'Herbs' }] }); own.wear?.(part, { frame() {} });
-        window.clicks = 0; document.getElementById('tap').onclick = () => clicks++; setTimeout(() => { window.ready = true; }, 200);</script>` }) : r.fulfill({ contentType: TYPES[file.split('.').pop()!] ?? 'text/plain', body: read(file) });
+        window.clicks = 0; document.getElementById('tap').onclick = () => clicks++; if (part.hasAttribute('data-anew')) { const html = part.innerHTML; part.addEventListener('pointerdown', () => requestAnimationFrame(() => { part.innerHTML = html; window.anew = true; })); } setTimeout(() => { window.ready = true; }, 200);</script>` }) : r.fulfill({ contentType: TYPES[file.split('.').pop()!] ?? 'text/plain', body: read(file) });
     });
     await page.goto('http://throw.test/page.html');
     await page.waitForFunction(() => (window as any).ready);
@@ -421,7 +425,7 @@ test.describe('a throw, with the time of the finger', () => {
     let time = Date.now() / 1000;
     const send = (type: string, x?: number, y?: number) => cdp.send('Input.dispatchTouchEvent', { type: type as any, timestamp: time += 0.012, touchPoints: x === undefined ? [] : [{ x, y: y! }] });
     for (let i = 1; i <= 8; i++) {
-      await send('touchStart', from.x, from.y); for (const k of [1, 2, 3]) await send('touchMove', from.x + 50 * k, from.y - 5 * k); await send('touchEnd');
+      await send('touchStart', from.x, from.y); if (attrs.includes('data-anew')) { await page.waitForFunction(() => (window as any).anew); await page.evaluate(() => { (window as any).anew = false; }); } for (const k of [1, 2, 3]) await send('touchMove', from.x + 50 * k, from.y - 5 * k); await send('touchEnd');
       await send('touchStart', 150, 630); await send('touchEnd');
       await page.waitForTimeout(60);
     }

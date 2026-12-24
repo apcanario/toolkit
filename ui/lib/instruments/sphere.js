@@ -83,7 +83,7 @@ export function fill(part, { points, links = [], groups: list = [], words = {}, 
   const F = k => new Float32Array(n * k), w = {
     part, points, n, index, groups, words: { ...WORDS, ...words }, at: F(3), size: F(1), state: new Uint8Array(n), late: F(1), degree: F(1), wide: F(1), high: 16, near: new Uint8Array(n), group: Uint8Array.from(points, p => groups.findIndex(g => g.id === p.group)),
     ties: points.map(() => []), off: new Set(groups.flatMap((g, i) => was?.groups[[...was.off].find(o => was.groups[o].id === g.id)] ? [i] : [])),
-    q: was?.q ?? norm([0.12, -0.3, 0, 1]), v: [0, 0], zoom: was?.zoom ?? 1, goal: was?.goal ?? 1, back: 1, flight: null, chosen: -1, active: -1, since: 0, dim: 0, opened: was?.opened ?? null, last: 0, W: 0, H: 0, rest: was?.rest ?? false, inView: seen.get(part) ?? false, most: was?.most ?? true, slow: 0, cost: 0, frames: 0, tied: [], tags: new Map(), sides: new Map(), shown: [], arcs: [], over: -1, tip: null, plates: new Map(), wides: new Map(), spot: spots.get(part) ?? null,
+    q: was?.q ?? norm([0.12, -0.3, 0, 1]), v: [0, 0], zoom: was?.zoom ?? 1, goal: was?.goal ?? 1, back: 1, flight: null, chosen: -1, active: -1, since: 0, dim: 0, opened: was?.opened ?? null, last: 0, W: 0, H: 0, rest: was?.rest ?? false, inView: seen.get(part) ?? false, most: was?.most ?? true, slow: 0, cost: 0, frames: 0, tied: [], tags: new Map(), gone: new Map(), ends: new Map(), leapt: false, sides: new Map(), shown: [], arcs: [], over: -1, tip: null, plates: new Map(), wides: new Map(), spot: spots.get(part) ?? null,
   };
   // two points have one link, as strong as the strongest that they were given, with the words of all: one place in the list, one arc, one plate
   const pairs = new Map();
@@ -360,7 +360,7 @@ function step(w, now, dt, calm) {
     w.flight.at ??= now;
     const t = calm ? 1 : clamp((now - w.flight.at) / w.flight.long, 0, 1);
     w.q = slerp(w.flight.from, w.flight.to, ease(t));
-    if (t === 1) w.flight = null;
+    if (t === 1) { w.flight = null; w.leapt = calm; }
   } else if (!held && Math.hypot(...w.v) > 2e-5 && !calm) {
     w.q = norm(times(times(axis(0, 1, 0, w.v[0] * dt * 60), axis(1, 0, 0, w.v[1] * dt * 60)), w.q));
     w.v = w.v.map(v => v * 0.955 ** (dt * 60));
@@ -425,49 +425,84 @@ function measure(w, list) {
   tags.forEach((t, j) => { w.wide[fresh[j]] = t.offsetWidth || 1; w.high = t.offsetHeight || w.high; });
   for (const t of tags) t.remove();
 }
-function name(w) {
-  const { ball: b, part, spot } = w, box = named(part, 'names'), { W, H } = w, midX = W / 2 + b.cx, midY = H / 2 + b.cy, tip = w.tip?.i ?? -1, must = new Set([w.chosen, part.hasAttribute('data-focus') ? w.active : -1, tip]);
-  if (!box) return;
+// where a name can stand, seen from its point: to the right, to the left, over it, under it, and at the four corners
+const SIDES = [[1, 0], [-1, 0], [0, -1], [0, 1], [0.8, -0.8], [0.8, 0.8], [-0.8, -0.8], [-0.8, 0.8]], RINGS = 5, FURTHER = 13; // the name of what is chosen has a colour of its own, so it may stand further away too: that many times round, px more each time
+const REST = 500, SOON = 200; // ms that a name stays away before it comes back at another side, and the name of what is chosen: so it goes and comes, and never jumps
+/** The names beside their points. A name covers no other name and no mark: a point with a name, and while one is chosen the ends of its links. It keeps its side as long as there is room. When there is none it goes,
+    and the names come in the order of their importance, so it is the less important one that goes. Gives back true while a name waits to come back. */
+function name(w, held) {
+  const { ball: b, part, spot, last: now } = w, box = named(part, 'names'), { W, H } = w, midX = W / 2 + b.cx, midY = H / 2 + b.cy, tip = w.tip?.i ?? -1, must = new Set([w.chosen, part.hasAttribute('data-focus') ? w.active : -1, tip]);
+  if (!box) return false;
   // on its way to the corner the ball has no names
-  if (spot && spot.q >= SEEN) { if (box.firstChild) { box.replaceChildren(); w.tags.clear(); w.plates.clear(); } return; }
+  if (spot && spot.q >= SEEN) { if (box.firstChild) { box.replaceChildren(); w.tags.clear(); w.plates.clear(); } return false; }
+  // a still picture has no way from one place to the next
+  const rest = b.still && !held ? 0 : REST;
+  if (w.leapt) { w.sides.clear(); w.gone.clear(); w.leapt = false; }
   for (const i of must) if (i < 0 || b.z[i] < -0.05) must.delete(i);
   const list = [...must], most = w.chosen < 0 ? NAMES : (w.arched ? BESIDE : NEAR) + 1;
-  if (b.born === 1) for (const i of tip >= 0 ? new Set([...w.ties[tip].filter(t => t.word).map(t => t.to), ...w.chosen < 0 ? w.named : w.firsts]) : w.chosen < 0 ? w.named : w.firsts) { if (list.length >= most + 14) break; if (isIn(w, i) && b.z[i] > (w.chosen < 0 ? 0.3 : 0.05) && !must.has(i)) list.push(i); }
+  // one that is there goes a little later than another one comes
+  if (b.born === 1) for (const i of tip >= 0 ? new Set([...w.ties[tip].filter(t => t.word).map(t => t.to), ...w.chosen < 0 ? w.named : w.firsts]) : w.chosen < 0 ? w.named : w.firsts) { if (list.length >= most + 14) break; if (isIn(w, i) && b.z[i] > (w.chosen < 0 ? 0.3 : 0.05) - (w.tags.has(i) ? 0.03 : 0) && !must.has(i)) list.push(i); }
   measure(w, list);
+  // the marks that a name leaves free: X, Y and the room of each, as large as the largest look draws it. A name is nearer to its own mark than to any other, or one reads it there: `own` is how far it is from its own
+  const marks = [];
+  for (let i = 0; i < b.n; i++) if (b.z[i] > -0.03 && isIn(w, i) && (b.named[i] || b.near[i]) && b.r[i] > 0.05) marks.push(i, midX + b.x[i], midY + b.y[i], b.r[i] * 1.6 + 2);
+  // the ends of the links stand close together, so a little less is enough there
+  const clear = w.chosen < 0 ? 5 : 2, covers = (i, x, y, wide, tall, more, dim = true) => {
+    // how far a place is from the box of the name; compared as squares, for this is asked a few thousand times in a frame
+    const far = (X, Y) => { const u = X < x ? x - X : X > x + wide ? X - x - wide : 0, v = Y < y ? y - Y : Y > y + tall ? Y - y - tall : 0; return u * u + v * v; }, own = b.z[i] > 0 && i !== w.chosen ? Math.sqrt(far(midX + b.x[i], midY + b.y[i])) : 0;
+    for (let k = 0; k < marks.length; k += 4) if (marks[k] !== i && (dim || b.near[marks[k]]) && far(marks[k + 1], marks[k + 2]) < (Math.max(marks[k + 3], own + clear) + more) ** 2) return true;
+    return false;
+  };
   // the name of what is chosen stands on the side to which fewer of its arcs go: the arcs have words too
   const from = w.chosen >= 0 ? w.chosen : tip, sum = b.links.reduce((n, l) => l.of === from && l.line ? n + Math.sign(b.x[l.i] - b.x[from]) : n, 0), lean = Math.abs(sum) > 0 ? sum : 0;
   // what the app keeps free: no name goes there
-  const placed = [], high = w.high, meets = (x, y, wide, tall) => placed.some(p => x < p.x + p.wide + 6 && x + wide + 6 > p.x && y < p.y + Math.max(15, p.tall) && p.y < y + Math.max(15, tall));
+  const placed = [], high = w.high, meets = (x, y, wide, tall, all = placed) => all.some(p => x < p.x + p.wide + 6 && x + wide + 6 > p.x && y < p.y + Math.max(15, p.tall) && p.y < y + Math.max(15, tall));
   if (spot?.keep) placed.push({ i: -1, ...spot.keep });
   const words = new Set(), strong = b.links.filter(l => l.line), has = i => placed.some(p => p.i === i);
-  let count = 0;
-  /** A name beside its point: on the one side, or on the other, or not at all. */
+  let count = 0, waits = false;
+  const size = i => i === w.chosen && w.large ? [w.large.wide, w.large.high] : [w.wide[i], high];
+  const at = (i, side) => { const [wide, tall] = size(i), [a, c] = SIDES[side % 8], r = b.r[i] + (i === w.chosen ? 15 : 6) + (side >> 3) * FURTHER; return [midX + b.x[i] + a * r - (a ? a < 0 && wide : wide / 2), midY + b.y[i] + c * r - (c ? c < 0 && tall : tall / 2)]; };
+  const inside = (x, y, wide, tall) => x >= 4 && x + wide <= W - 4 && y >= 2 && y + tall <= H - 2;
+  const resting = (key, long = rest) => { const gone = w.gone.get(key); if (gone === undefined) return false; if (now - gone < long) return waits = true; w.gone.delete(key); return false; };
+  // where the names of the last picture are now: a new one takes a side beside them when it can
+  const old = [...w.tags.keys()].filter(i => w.sides.has(i)).map(i => { const [wide, tall] = size(i), [x, y] = at(i, w.sides.get(i)); return { i, x, y, wide, tall }; });
+  /** A name beside its point, on the side where it was, or on one that is free, or not at all. */
   const beside = i => {
-    const X = midX + b.x[i], Y = midY + b.y[i], r = b.r[i] + (i === w.chosen ? 15 : 6), own = i === w.chosen && w.large, wide = own ? own.wide : w.wide[i], tall = own ? own.high : high, sides = [X + r, X - r - wide];
-    if (w.arched && i === from) { if (lean) w.sides.set(i, +(lean > 0)); }
-    if (w.sides.get(i) === 1) sides.reverse();
-    let to = sides.find(x => x >= 4 && x + wide <= W - 4), y = Y - tall / 2;
-    if (must.has(i)) { to ??= clamp(sides[0], 4, W - 4 - wide); y = clamp(y, 2, H - tall - 2); } else if (y < 2 || y > H - tall - 2) to = undefined;
-    if (to === undefined || meets(to, y, wide, tall)) return;
-    w.sides.set(i, +(to < X));
-    placed.push({ i, x: to, y, wide, tall });
-    count++;
+    const [wide, tall] = size(i), last = w.sides.get(i), was = last > 7 && i !== w.chosen ? undefined : last, there = w.tags.has(i), put = (side, x, y) => { w.sides.set(i, side); placed.push({ i, x, y, wide, tall }); count++; };
+    const free = (side, more, dim) => { const [x, y] = at(i, side); return inside(x, y, wide, tall) && !meets(x, y, wide, tall) && !covers(i, x, y, wide, tall, more, dim); };
+    if (there && last !== undefined) { if (was !== undefined && free(was, 0)) return put(was, ...at(i, was)); if (rest && !must.has(i)) return; }
+    if (resting(i, must.has(i) ? Math.min(rest, SOON) : rest)) return;
+    const first = w.arched && i === from && lean ? +(lean > 0) : was ?? 0, sides = [first, ...Array(i === w.chosen ? 8 * RINGS : 8).keys()], others = old.filter(p => p.i !== i);
+    let open = sides.filter(side => free(side, 4));
+    // what must be there can wait while it flies to the front: there it has room. Then it covers a mark that the choice has made dim before it covers a bright one
+    if (!open.length && (!must.has(i) || w.flight)) return;
+    if (!open.length) { if (there && was !== undefined && free(was, 0, false)) return put(was, ...at(i, was)); open = sides.filter(side => free(side, 4, false)); }
+    let side = open.find(side => !meets(...at(i, side), wide, tall, others)) ?? open[0];
+    if (side !== undefined) { if (!rest || !there) put(side, ...at(i, side)); return; }
+    // it has no room: it stays in the stage, and over no other name
+    side = there && was !== undefined ? was : first;
+    const [x, y] = at(i, side), X = clamp(x, 4, W - 4 - wide), Y = clamp(y, 2, H - tall - 2);
+    if (!meets(X, Y, wide, tall)) put(side, X, Y);
   };
   /** An arc that goes over the edge has the name of its far end there, or it would go to nowhere. */
   const beyond = l => {
     if (l.grown < 1 || has(l.i)) return;
     let k = 0; while (k < PIECES && b.turn(l.line[3 * k + 3], l.line[3 * k + 4], l.line[3 * k + 5])[2] > 0) k++;
-    const [x, y] = b.turn(l.line[3 * k], l.line[3 * k + 1], l.line[3 * k + 2]), wide = w.wide[l.i], X = midX + x * b.R, Y = midY - y * b.R, to = [X - wide / 2, X + 8, X - 8 - wide].map(v => clamp(v, 4, W - 4 - wide)), at = [Y - high / 2 - y * (high / 2 + 7), Y - high / 2].map(v => clamp(v, 2, H - high - 2)), free = to.flatMap(u => at.map(v => [u, v])).find(([u, v]) => !meets(u, v, wide, high));
-    if (free) { placed.push({ i: l.i, x: free[0], y: free[1], wide, tall: high }); count++; }
+    const [x, y] = b.turn(l.line[3 * k], l.line[3 * k + 1], l.line[3 * k + 2]), wide = w.wide[l.i], X = midX + x * b.R, Y = midY - y * b.R, to = [X - wide / 2, X + 8, X - 8 - wide].map(v => clamp(v, 4, W - 4 - wide)), at = [Y - high / 2 - y * (high / 2 + 7), Y - high / 2].map(v => clamp(v, 2, H - high - 2)), all = to.flatMap(u => at.map(v => [u, v])), open = ([u, v], more) => !meets(u, v, wide, high) && !covers(l.i, u, v, wide, high, more), was = w.ends.get(l.i), there = was !== undefined && w.tags.has(l.i);
+    if (rest && there ? !open(all[was], 0) : resting(l.i)) return;
+    const k2 = rest && there ? was : all.findIndex(p => open(p, 4));
+    if (k2 < 0) return;
+    w.ends.set(l.i, k2); w.sides.delete(l.i);
+    placed.push({ i: l.i, x: all[k2][0], y: all[k2][1], wide, tall: high }); count++;
   };
   measure(w, strong.map(l => l.i));
   // what must be there; then where the strongest arcs go, and their words; then the other names, the other far ends, the other words
   for (const i of must) beside(i);
   for (const l of strong.slice(0, FIRST)) if (b.z[l.i] > 0.05) { if (!has(l.i)) beside(l.i); } else beyond(l);
-  if (w.arched) say(w, box, placed, meets, midX, midY, words, FIRST);
+  if (w.arched) say(w, box, placed, meets, { covers, resting, rest }, midX, midY, words, FIRST);
   for (const i of list) { if (count >= most) break; if (!has(i)) beside(i); }
   for (const l of strong) if (b.z[l.i] <= 0.05 && count < most + 3) beyond(l);
-  for (const [i, tag] of w.tags) if (!placed.some(p => p.i === i)) { tag.remove(); w.tags.delete(i); }
+  for (const [i, tag] of w.tags) if (!placed.some(p => p.i === i)) { tag.remove(); w.tags.delete(i); w.ends.delete(i); w.gone.set(i, now); }
   for (const { i, x, y } of placed) {
     if (i < 0) continue;
     let tag = w.tags.get(i);
@@ -475,14 +510,15 @@ function name(w) {
     tag.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
     tag.toggleAttribute('data-chosen', i === w.chosen);
   }
-  if (w.arched) { say(w, box, placed, meets, midX, midY, words, w.W < 600 ? 6 : 10); for (const [key, { el }] of w.plates) if (!words.has(key)) { el.remove(); w.plates.delete(key); } }
+  if (w.arched) { say(w, box, placed, meets, { covers, resting, rest }, midX, midY, words, w.W < 600 ? 6 : 10); for (const [key, { el }] of w.plates) if (!words.has(key)) { el.remove(); w.plates.delete(key); w.gone.set(key, now); } }
   const mark = named(part, 'mark'), on = part.hasAttribute('data-focus') && w.active >= 0;
   if (mark) { mark.toggleAttribute('data-on', on); if (on) mark.style.transform = `translate(${(midX + b.x[w.active]).toFixed(1)}px,${(midY + b.y[w.active]).toFixed(1)}px)`; }
+  return waits;
 }
 // the pieces of an arc from its middle out: near the edge of the ball the middle is seen beside the end, so what is seen as the middle is a few pieces further in
 const NEARLY = [8, 7, 9, 6, 10, 5, 11];
-/** The word of each strong arc on a small plate at its middle, when the arc has come so far. Where a name or another plate is, there is none. */
-function say(w, box, placed, meets, midX, midY, now, most) {
+/** The word of each strong arc on a small plate at its middle, when the arc has come so far. Where a name, another plate or a mark is, there is none; it goes and comes back as a name does. */
+function say(w, box, placed, meets, { covers, resting, rest }, midX, midY, now, most) {
   const { ball: b } = w, some = b.links.filter(l => l.line && l.grown > 0.5), fresh = [...new Set(some.map(l => l.word))].filter(t => !w.wides.has(t));
   if (fresh.length) {
     const all = fresh.map(t => { const el = Object.assign(document.createElement('span'), { textContent: t }); el.dataset.word = ''; return el; });
@@ -497,9 +533,10 @@ function say(w, box, placed, meets, midX, midY, now, most) {
     const key = `${l.of} ${l.i}`;
     if (now.has(key)) continue;
     const was = w.plates.get(key), [wide, tall] = w.wides.get(l.word);
-    for (const k of was ? [was.at, ...NEARLY] : NEARLY) {
+    if (!was && resting(key)) continue;
+    for (const k of was ? rest ? [was.at] : [was.at, ...NEARLY] : NEARLY) {
       const [X, Y, Z] = b.turn(l.line[3 * k], l.line[3 * k + 1], l.line[3 * k + 2]), x = midX + X * b.R - wide / 2, y = midY - Y * b.R - tall / 2;
-      if (Z < 0.05 || x < 4 || y < 2 || x + wide > w.W - 4 || y + tall > w.H - 2 || meets(x, y, wide, tall) || !free(l.of, x, y, wide, tall) || !free(l.i, x, y, wide, tall) || w.chosen >= 0 && !free(w.chosen, x, y, wide, tall)) continue;
+      if (Z < 0.05 || x < 4 || y < 2 || x + wide > w.W - 4 || y + tall > w.H - 2 || meets(x, y, wide, tall) || covers(-1, x, y, wide, tall, was ? 0 : 3) || !free(l.of, x, y, wide, tall) || !free(l.i, x, y, wide, tall) || w.chosen >= 0 && !free(w.chosen, x, y, wide, tall)) continue;
       let el = was?.el;
       if (!el) { el = Object.assign(document.createElement('span'), { textContent: l.word }); el.dataset.word = ''; el.dataset.role = b.role(l.group); box.append(el); }
       el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
@@ -559,9 +596,9 @@ const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   // the first frame of a look is a quick one, for a change of look waits for it: less is drawn, and the names come in the next one
   const quick = w.fresh; b.slow = quick ? 3 : slow; w.fresh = w.building = false;
   const more = on.look.frame?.(part, b, calm, now);
-  if (!quick) name(w);
+  const waits = !quick && name(w, held > 0);
   pace(w, gap, performance.now() - begun);
-  const goes = moves || spot?.moving || opening || (w.tip && !calm && now - w.tip.at < ARC + 50) || more || w.building || quick || (!calm && w.chosen >= 0);
+  const goes = moves || spot?.moving || opening || (w.tip && !calm && now - w.tip.at < ARC + 50) || more || w.building || quick || waits || (!calm && w.chosen >= 0);
   if (!goes) { w.last = 0; if (w.slow && !held) { w.slow = 0; w.frames = 0; return true; } }
   return goes;
 });

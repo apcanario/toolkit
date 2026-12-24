@@ -1293,6 +1293,7 @@ const write = (el, text) => {
   const node = [...el?.childNodes ?? []].find(n => n.nodeType === 3);
   if (node && node.data !== text) node.data = text;
 };
+const ENDS = ['touchend', 'touchcancel'];
 /** A finger that leaves the glass while it still moves is a throw for the browser, also where nothing scrolls. The next tap, on any button of the page, then only ends the throw: it gives no click, up to
  *  a second later and more. So a part that a finger draws on says that it uses the way of the finger itself. what: where a stroke begins, the elements with touch-action: none.
  *  side: only the way of one finger to the side counts, for elements with touch-action: pan-y; up and down, and two fingers, stay with the browser.
@@ -1303,14 +1304,29 @@ function noThrow(part, what, side = false) {
   if (own) { own.push({ what, side }); return; }
   const places = [{ what, side }];
   drawnOn.set(part, places);
-  const from = new Map(); // finger -> where it came down: one that only trembles still taps
-  part.addEventListener('touchstart', e => { for (const t of e.changedTouches) from.set(t.identifier, t); }, { passive: true });
-  for (const end of ['touchend', 'touchcancel']) part.addEventListener(end, e => { for (const t of e.changedTouches) from.delete(t.identifier); }, { passive: true });
-  part.addEventListener('touchmove', e => {
-    if (!e.cancelable) return;
-    const goes = side => !(side && e.touches.length > 1) && [...e.changedTouches].some(t => { const at = from.get(t.identifier), x = t.clientX - at?.clientX, y = t.clientY - at?.clientY; return !at || Math.hypot(x, y) > 5 && (!side || Math.abs(x) > Math.abs(y)); });
-    if (places.some(o => goes(o.side) && e.target.closest(o.what)) || goes(false) && isStuck(e.target)) e.preventDefault();
-  }, { passive: false });
+  const from = new Map(); // finger -> where it came down (one that only trembles still taps), and the places that it came down in
+  const placesAt = el => places.filter(o => el.closest(o.what)), OWN = { passive: false };
+  const move = e => {
+    if (!e.cancelable || e.defaultPrevented) return;
+    const goes = side => !(side && e.touches.length > 1) && [...e.changedTouches].some(t => { const at = from.get(t.identifier), x = t.clientX - at?.x, y = t.clientY - at?.y; return !at || Math.hypot(x, y) > 5 && (!side || Math.abs(x) > Math.abs(y)); });
+    if ((from.get(e.changedTouches[0].identifier)?.held ?? placesAt(e.target)).some(o => goes(o.side)) || goes(false) && isStuck(e.target.isConnected ? e.target : part)) e.preventDefault();
+  };
+  const leave = e => {
+    for (const t of e.changedTouches) from.delete(t.identifier);
+    if (e.target === part || e.targetTouches.length) return;
+    e.target.removeEventListener('touchmove', move, OWN);
+    for (const end of ENDS) e.target.removeEventListener(end, leave);
+  };
+  part.addEventListener('touchstart', e => {
+    const { target } = e, held = placesAt(target);
+    for (const t of e.changedTouches) from.set(t.identifier, { x: t.clientX, y: t.clientY, held });
+    // an app can draw the part anew under a finger: the way of the finger still goes to the element that it came down on, and that one is out of the page. So this one element listens too, as long as the finger is down
+    if (target === part) return;
+    target.addEventListener('touchmove', move, OWN);
+    for (const end of ENDS) target.addEventListener(end, leave, { passive: true });
+  }, { passive: true });
+  part.addEventListener('touchmove', move, OWN);
+  for (const end of ENDS) part.addEventListener(end, leave, { passive: true });
 }
 // the browser scrolls nothing from here: this element, or one round it, has touch-action: none
 const isStuck = el => { for (let up = el; up?.nodeType === 1; up = up.parentElement ?? up.getRootNode().host) if (getComputedStyle(up).touchAction === 'none') return true; return false; };
