@@ -68,11 +68,13 @@ test('sizes and places go by one curve; the names of the one that goes are gone 
   const log = page.evaluate(() => (window as any).log(2200)) as Promise<{ t: number; two: Ball[] }[]>;
   await run(page, "swap.to(part, 'kitchen')");
   const all = await log;
-  for (const { two: [a, b] } of all) {
+  // how much is shown is written one frame before the ball is drawn there: it fits the ball of this frame or of the next one
+  const fits = (i: number, of: 0 | 1, want: (R: number) => number) => Math.min(...all.slice(i, i + 2).map(l => Math.abs(all[i].two[of].shown - want(l.two[of].R))));
+  for (const [i, { two: [a, b] }] of all.entries()) {
     const way = (R - a.R) / (R - 26), back = (b.R - 26) / (R - 26);
     expect(Math.abs(way - back), 'one curve for both').toBeLessThan(0.03);
-    expect(Math.abs(a.shown - Math.max(0, 1 - way / 0.4))).toBeLessThan(0.08);
-    expect(Math.abs(b.shown - Math.max(0, (back - 0.6) / 0.4))).toBeLessThan(0.08);
+    expect(fits(i, 0, r => Math.max(0, 1 - (R - r) / (R - 26) / 0.4))).toBeLessThan(0.08);
+    expect(fits(i, 1, r => Math.max(0, ((r - 26) / (R - 26) - 0.6) / 0.4))).toBeLessThan(0.08);
     if (back < 0.55) expect(b.names).toBe(0);
     if (way > 0.45) expect(a.names).toBe(0);
     if (way > 0.03 && back < 0.97) expect([a.inert, b.inert], 'nothing in them is touched on the way').toEqual([true, true]);

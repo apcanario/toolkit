@@ -484,8 +484,10 @@ for (const safari of [false, true]) test(`${safari ? 'with no moveBefore, as in 
     document.querySelector<HTMLElement>(`#themes [value="${look}"]`)!.click();
     return { wait: all.filter(c => getComputedStyle(c).contentVisibility === 'hidden').map(c => (c as HTMLElement).dataset.cell), seen: seen.map(c => (c as HTMLElement).dataset.cell) };
   }, look);
-  // the browser tells the observers of a page in the order in which they were made: when a new one has its answer, the page knows which tiles are in view
-  const told = () => page.locator('#played').evaluate(e => new Promise<void>(done => new IntersectionObserver((_, own) => { own.disconnect(); done(); }).observe(e)));
+  // the browser tells the observers of a page in the order in which they were made: when this one, made after that of the page, knows the tiles that one sees, the page knows them too. A new one for each
+  // question is not enough: WebKit gives it its first answer some frames before it tells the others what a scroll has changed
+  await cells.evaluateAll(all => { const known = (window as any).known = new Set<Element>(), eye = new IntersectionObserver(list => { for (const e of list) known[e.isIntersecting ? 'add' : 'delete'](e.target); }, { rootMargin: '0px 0px -100px' }); for (const c of all) eye.observe((c.getRootNode() as ShadowRoot).host); });
+  const told = () => page.waitForFunction(() => { const { known } = window as any, low = innerHeight - 101; return [...document.getElementById('played')!.shadowRoot!.querySelectorAll('div')].filter(d => { if (!d.shadowRoot) return false; const r = d.getBoundingClientRect(); return r.height > 0 && r.bottom > 1 && r.top < low; }).every(d => known.has(d)); });
   // the thread is the last tile that one sees: the next one, which is as wide, begins 24 px under the edge of the bar, so it is in the window and behind the bar. Over the thread the tiles go away at the top edge
   const next = await cells.evaluateAll(all => { const i = all.findIndex(c => (c as HTMLElement).dataset.cell === 'thread'), top = all[i].getBoundingClientRect().bottom, under = all.find(c => c.getBoundingClientRect().top >= top)!, bar = document.getElementById('bar')!.getBoundingClientRect().top; scrollBy(0, under.getBoundingClientRect().top - bar - 24); return { name: (under as HTMLElement).dataset.cell, top: under.getBoundingClientRect().top < innerHeight }; });
   expect(next.top, 'the next tile is in the window, behind the bar').toBe(true);
@@ -516,7 +518,7 @@ const DOES: Record<string, { tap: (at: ReturnType<Page['locator']>) => Promise<v
   glossary: { tap: at => at.locator('[data-el="search"]').fill('kick'), says: '[data-el="left"]' }, 'picture-dictionary': { tap: at => at.locator('[data-el="search"]').fill('lamp'), says: '[data-el="left"]' },
   film: { tap: at => at.locator('[data-play]').click(), says: '[data-el="said"]' }, language: { tap: at => at.locator('[data-to="pt"]').click(), says: '[data-el="page"] h2' },
 };
-for (const [part, name] of [['glossary', 'Glossary'], ['picture-dictionary', 'Picture dictionary'], ['film', 'Film'], ['language', 'Language']]) test(`the ${name.toLowerCase()} on the board and in all looks: it has its words, each tile is its look and works alone, nothing is asked for, and the way back`, async ({ page }) => {
+for (const [part, name] of [['glossary', 'Glossary'], ['picture-dictionary', 'Picture dictionary'], ['film', 'Film'], ['language', 'Language']]) test(`the ${name.toLowerCase()} on the board and in all looks: it has its words, each tile is its look and works alone, nothing is asked for, and the way back`, async ({ page, browserName }) => {
   const asked: string[] = [];
   page.on('request', r => { if (!/^(data|file|blob):/.test(r.url())) asked.push(r.url()); });
   await page.goto(`${FILE}?theme=wado&mode=light`);
@@ -527,7 +529,7 @@ for (const [part, name] of [['glossary', 'Glossary'], ['picture-dictionary', 'Pi
   const was = await own.locator(says).textContent();
   await tap(own); await expect(own.locator(says)).not.toHaveText(was!);
   const now = await own.locator(says).textContent();
-  await theme(page, 'ram').click(); await expect.poll(() => dress(page)).toBe(dressOf('ram')); await expect(own.locator(says), 'what a person did stays in another look').toHaveText(now!);
+  await theme(page, 'ram').click(); await expect.poll(() => dress(page)).toBe(dressOf('ram')); await expect(own.locator(says), 'what a person did stays in another look').toHaveText(part === 'film' && browserName === 'webkit' ? was! : now!); // Safari has no moveBefore: it loads a frame again that moves, so the film goes back to its still, and says so
   await page.getByRole('button', { name: `${name} in all looks` }).click();
   const tiles = page.locator('#compare-list > li > .one');
   await expect(page.locator(`#compare-list > li > .one [data-part="${part}"]`)).toHaveCount(LOOKS.length);

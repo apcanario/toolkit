@@ -454,7 +454,7 @@ dialog[open] ~ .tile .note { transform: rotate(calc(var(--a) + 180deg)); }
 .p-grid button:active { color: var(--c); } .p-grid button:focus-visible { outline: 2px solid var(--tx); outline-offset: -5px; }
 @media (hover: hover) { .p-grid button:hover:not(:active) { text-decoration: underline; text-underline-offset: 4px; } }
 /* on a small phone longer words of another language still have their place */
-@container (max-width: 340px) { .p-ground > .plain { padding-block: 10px; } } @container (max-width: 300px) { .p-alert { padding-block: 5px; } }
+@container (max-width: 340px) { .p-ground > .plain { padding-block: 10px; } } @container (max-width: 340px) { .p-alert { padding-block: 5px; } .p-alerts { gap: 6px !important; } }
 
 /* The page itself, from roles.json. */
 body { margin: 0; background: var(--bg); color: var(--tx); font: 400 12px/1.4 var(--mono); }

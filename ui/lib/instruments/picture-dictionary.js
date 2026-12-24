@@ -121,10 +121,12 @@ function view(w, sign) {
   w.open = sign.id;
   stage.style.setProperty('--pictures', of);
   // some pictures stand side by side; on a high screen those that are not higher than wide stand one under the other, and are larger
-  const { naturalWidth: wide, naturalHeight: high } = sign.button.querySelector('img');
-  stage.toggleAttribute('data-stack', of > 1 && wide > 0 && high <= wide * 1.2);
   stage.style.removeProperty('--drag');
   stage.replaceChildren(...sign.pictures.map((src, i) => make('span', { plate: '' }, picture(src, of > 1 ? said(words.step, { at: i + 1, of }) + (i || !sign.looks ? '' : `. ${sign.looks}`) : sign.looks, true), of > 1 ? make('b', { number: '' }, w.number.format(i + 1)) : '')));
+  // the small picture knows the form at once, but not when it is far down and nobody has loaded it: then the large one says it
+  const stack = ({ naturalWidth: wide, naturalHeight: high }) => stage.toggleAttribute('data-stack', of > 1 && wide > 0 && high <= wide * 1.2), small = sign.button.querySelector('img'), first = stage.querySelector('img');
+  stack(small);
+  if (!small.naturalWidth) first?.addEventListener('load', () => { if (first.isConnected) stack(first); }, { once: true });
   for (const b of stage.querySelectorAll('[data-number]')) b.setAttribute('aria-hidden', 'true');
   // one live region: after "Next" a screen reader hears the name, what it means and where one is
   // it is written only when it says something else, or it would be said again

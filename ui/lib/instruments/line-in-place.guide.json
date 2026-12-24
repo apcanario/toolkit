@@ -1,6 +1,6 @@
 {
   "part": "line-in-place",
-  "is": "One found line of a long record with the lines round it, and a button that brings more on both sides while the line stays in view.",
+  "is": "One found line of a long record with its lines round it, and a button that brings more while it stays in view.",
   "use_when": [
     { "say": "a search finds one line of a log, minutes or a talk, and the line alone says too little", "seen": "docs/plans/i11/cases.md, line in place 1: one line that says too little" },
     { "say": "more must come over the line and under it, and the eye must not lose it", "seen": "docs/plans/i11/cases.md, line in place 2: the line that is pushed down" }

@@ -48,12 +48,13 @@ for (const look of LOOKS) for (const mode of ['light', 'dark']) test(`${look}, $
     const wrong = await page.evaluate(async ([one, mode, open]) => {
       const still = '<style>*, *::before, *::after, *::backdrop { transition: none !important; animation: none !important; }</style>', mine = '<h2>A heading</h2><button>A button</button><p>Words</p>';
       const styles = (el: Element, pseudo?: string) => { const s = getComputedStyle(el, pseudo); return Object.fromEntries([...s].map(n => [n, s.getPropertyValue(n)])); };
-      document.body.innerHTML = `<style>body { font: 17px serif; color: teal; margin: 0; } main { width: 330px; }</style>${still}<section>${mine}</section>`;
+      document.body.innerHTML = `<style>body { font: 17px serif; color: teal; margin: 0; } main, #host { position: absolute; top: 200px; left: 0; width: 330px; }</style>${still}<section>${mine}</section>`;
       const own = () => [...document.querySelectorAll('body > section, body > section *')].map(e => JSON.stringify(Object.entries(styles(e)).filter(([n]) => !n.startsWith('--')))); // a name that a look registers is on each element
       const before = own();
       document.head.insertAdjacentHTML('beforeend', `<style>${one.layout}</style><style>${one.css}</style>`);
       document.documentElement.dataset.mode = mode;
       document.body.insertAdjacentHTML('beforeend', `<main>${one.html}</main><div id="host" style="width:330px" data-mode="${mode}"></div>`);
+      // the two stand in one place: a popover that nobody has placed yet says where it stands in the page (WebKit)
       const host = document.getElementById('host')!, root = host.attachShadow({ mode: 'open' });
       const high = document.querySelector('main > [data-cell]')!.getBoundingClientRect().height;
       root.innerHTML = `<style>[data-cell] { all: initial; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); height: ${high}px; } [data-cell] > [data-part="toast"] { order: 1; }</style><style>${one.layout}</style><style>${one.gallery}</style>${still}${one.html}`;
