@@ -1,0 +1,68 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/touch-pad.css">
+<style>
+/* a look draws the lanes and the fingers. With no look these lines do */
+[data-el="surface"] { box-shadow: inset 0 0 0 1px; }
+[data-focus] [data-el="surface"] { outline: 3px solid; }
+[data-el="lane"][data-chosen] { text-decoration: underline; }
+[data-el="lane"] { border-top: 1px solid; }
+[data-el="lane"][data-hit] { background: #ccc; }
+[data-el="finger"][data-down] { position: absolute; left: calc(var(--x) * 100% - 24px); bottom: calc(var(--y) * 100% - 24px); width: 48px; height: 48px; border: 2px solid; border-radius: 50%; }
+.marker { position: absolute; left: calc(var(--x) * 100% - 6px); bottom: calc(var(--y) * 100% - 6px); width: 12px; height: 12px; background: currentColor; }
+</style>
+
+<div style="height: 220px">
+<div data-part="touch-pad" data-el="touch-pad" data-release="stay" aria-label="Filter">
+<div data-el="surface">
+<i class="marker"></i>
+<i data-el="finger"></i>
+<span data-el="x-label">Tone</span><span data-el="y-label">Edge</span>
+<span class="numbers"><output data-el="x-value">60</output> <output data-el="y-value">20</output></span>
+<input data-el="x" type="range" min="0" max="100" value="60">
+<input data-el="y" type="range" min="0" max="100" value="20">
+</div>
+</div>
+</div>
+<div style="height: 260px">
+<div data-part="touch-pad" data-el="touch-pad" data-release="none" aria-label="Five notes">
+<div data-el="surface">
+<span data-el="lane" data-value="57" data-wide><span data-el="name">A</span></span>
+<span data-el="lane" data-value="60"><span data-el="name">C</span></span>
+<span data-el="lane" data-value="62"><span data-el="name">D</span></span>
+<span data-el="lane" data-value="64" data-wide><span data-el="name">E</span></span>
+<span data-el="lane" data-value="67"><span data-el="name">G</span></span>
+<i data-el="finger"></i>
+<input data-el="x" type="range" min="0" max="100" value="50" aria-label="Loudness">
+<input data-el="y" type="range" min="0" max="1" step="any" value="0.1" aria-label="Note">
+</div>
+</div>
+</div>
+
+<script type="module">
+import './lib/instruments/touch-pad.js';
+import { mount } from './lib/core.js';
+
+const [filter, notes] = document.querySelectorAll('[data-part="touch-pad"]');
+let sound, tone, dark, fade, tune = { x: 0.6, y: 0.2 };
+const shape = () => { dark.frequency.setTargetAtTime(200 * 2 ** (5 * tune.x), sound.currentTime, 0.02); dark.Q.setTargetAtTime(18 * tune.y, sound.currentTime, 0.02); };
+function build() {
+  sound = new AudioContext();
+  tone = new OscillatorNode(sound, { type: 'sawtooth' });
+  dark = new BiquadFilterNode(sound);
+  fade = new GainNode(sound, { gain: 0 });
+  tone.connect(dark).connect(fade).connect(sound.destination);
+  tone.start();
+  shape();
+}
+// this pad keeps its values: the next note has them too
+filter.addEventListener('partchange', e => { tune = e.detail.at; if (sound) shape(); });
+notes.addEventListener('partchange', e => {
+  const { phase, lane, at } = e.detail;
+  if (!sound) build();
+  sound.resume();
+  tone.frequency.setTargetAtTime(440 * 2 ** ((lane - 69) / 12), sound.currentTime, 0.01);
+  fade.gain.setTargetAtTime(phase === 'up' ? 0 : 0.05 + 0.15 * at.x, sound.currentTime, phase === 'up' ? 0.15 : 0.01);
+});
+addEventListener('pointerup', () => sound?.resume());
+mount(document);
+</script>

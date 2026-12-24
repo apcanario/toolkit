@@ -1,0 +1,45 @@
+{
+  "part": "card",
+  "is": "One thing on a ground of its own: a title, some words, one small fact. It is looked at by itself.",
+  "use_when": [
+    { "say": "a person picks from a few things, and each needs a sentence before one knows it", "seen": "learning kit/build.py: card(), a course with its title, one sentence and three numbers, and the whole of it is the link, at 9daef92f" },
+    { "say": "a tap on it starts the thing", "seen": "esc engine/main.js: needs, the cards of Breathe, buttons with a name, a line and the minutes, at 070c8f4" },
+    { "say": "the first page of an app shows its places, each with a picture and some words", "seen": "wado-ryu site/index.html: NavTile(), at 5b5b03a" }
+  ],
+  "not_when": [
+    { "say": "there are many, and a person looks for one by its name or its number", "instead": "row", "why": "in lines the names stand under each other, and the eye goes down; cards make it jump" },
+    { "say": "one of them stays chosen", "instead": "choice", "why": "a card has no state that says which of them it is. The items of a choice can hold a picture" },
+    { "say": "more of it opens in the same place", "instead": "disclosure", "why": "a card has no part that is folded" },
+    { "say": "the numbers of some things are compared", "instead": "native:table", "why": "in cards no two numbers stand in one column" },
+    { "say": "it only holds a part of the page together, such as a form", "instead": "none", "why": "a heading and some space do that: a frame round each group makes all of them equally loud" }
+  ],
+  "app_gives": [
+    "a heading of the right level for the page (h2 to h4)",
+    "when a tap does something: one link or one button in it. The library has no code for a card",
+    "a list round some of them (ul and li), so that a person hears how many there are",
+    "where the cards stand: the part has no columns"
+  ],
+  "words": [
+    "the title is the name of the thing, and it is the link: no \"Read more\" under it",
+    "one sentence of up to fifteen words, or none",
+    "one small fact, of the same kind on each card: \"40 min\""
+  ],
+  "examples": [
+    { "name": "one thing, and a tap starts it", "good": true, "markup": "card.start.html", "why": "one title, one sentence, one fact, and one button that does one thing" },
+    { "name": "a tap on all of it, and buttons in it", "good": false, "markup": "card.bad-two.html", "why": "the finger wants the heart and gets the page: one tap has two answers, and a keyboard finds only the buttons" }
+  ],
+  "access": [
+    "a card has no role of its own: a screen reader hears its heading and its words",
+    "the name of the button in it says which card it is: \"Start Slow water\", and not five times \"Start\"",
+    "when the whole of a card is one link, all of its words are its name: keep them few"
+  ],
+  "limits": [
+    "no code: a tap on the whole card is the work of the app, or one link round it",
+    "no picture in the contract: a look draws one of its own, and the app has no place for its picture",
+    "the looks draw one card in a tile. A page with twelve of them is not tried",
+    "the looks are not tested from right to left",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["row", "choice", "disclosure"],
+  "status": { "state": "stable", "since": "361cd11", "reviewed": null }
+}

@@ -1,0 +1,47 @@
+{
+  "part": "disclosure",
+  "is": "A heading that opens more under it, in the place where it is, while the rest of the page stays in use.",
+  "use_when": [
+    { "say": "a list of things, each with its details, and a person opens the one that they want", "seen": "learning kit/build.py: unit_tile(), a details whose summary is the tile of a history unit and whose body is its list of modules, at 9daef92f" },
+    { "say": "the first line says enough for most people, and the rest is for a few", "seen": "portfolio tools/build.py: early_html(), each result a details with its title, and its number if it has one, in sight and the rest folded, but for one that is marked open, at 8f9a22a" },
+    { "say": "a line of a list opens in its place, and the one before it closes", "seen": "ram www/js/app.js: parkedRow(), where openRow is the one that is open, at 95a79eb" }
+  ],
+  "not_when": [
+    { "say": "the page must wait until a person is done with it", "instead": "sheet", "why": "a disclosure has no end: nobody has to finish or to close it" },
+    { "say": "one of some panels always shows", "instead": "tabs", "why": "here all can be closed, and an open one pushes the next heading down" },
+    { "say": "each person needs what is in it: a price, an error, the next step", "instead": "none", "why": "what is folded is not read. Write it on the page" },
+    { "say": "it turns a thing on", "instead": "switch", "why": "to open a place is not to turn a thing on" },
+    { "say": "a tap goes to a page with the details", "instead": "native:a", "why": "a page has an address and room for a long text" },
+    { "say": "it opens a menu of commands that closes after a tap", "instead": "none", "why": "a details stays open after a tap in it, and has no role of a menu. A sheet with buttons does it on a phone" }
+  ],
+  "app_gives": [
+    "a native details with a summary as its first child, and one element for the body",
+    "open, on one that is open at the start",
+    "the same name on all of a group, when one closes the other",
+    "when the body must load: do it in the listener of partchange, which comes before it opens",
+    "when the look folds the body with a script: e.detail.until, a promise that ends with the motion"
+  ],
+  "words": [
+    "the heading says what is in it, not that there is more: \"Shoes and bags\", and not \"More\"",
+    "the heading is the same when it is open: the mark of the look shows the state",
+    "a number or a date that decides if a person opens it stands in the heading"
+  ],
+  "examples": [
+    { "name": "two lists, one open at a time", "good": true, "markup": "disclosure.packing.html", "why": "each heading says what is in it, and the count in it changes with the ticks" },
+    { "name": "what each person must know, folded away", "good": false, "markup": "disclosure.bad-hidden.html", "why": "the closed day stands in a body that nobody opens: that line belongs on the page" }
+  ],
+  "access": [
+    "it is a native details: a screen reader says the heading and if it is open, and it works with no script",
+    "each heading is a stop of the keyboard. What is in a closed body is no stop",
+    "the browser finds words of a closed body with its search in some browsers only: put nothing there that a person must find"
+  ],
+  "limits": [
+    "one that the browser closes for its name sends no partchange: listen to the native toggle for that",
+    "while a body folds with a script, a screen reader still hears that it is open",
+    "a heading (h2, h3) in the summary is not heard as a heading by each screen reader",
+    "the looks are not tested from right to left",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["sheet", "tabs", "row"],
+  "status": { "state": "stable", "since": "361cd11", "reviewed": null }
+}
