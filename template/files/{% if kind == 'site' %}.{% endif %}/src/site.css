@@ -29,7 +29,7 @@ details { margin-top: 24px; }
 summary { padding: 14px 0; cursor: pointer; color: var(--quiet); }
 details .page-list { margin-top: 0; }
 .page-steps { display: flex; flex-wrap: wrap; gap: 16px 32px; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); }
-.page-steps a { display: grid; gap: 8px; padding: 8px 0; text-decoration: none; }
+.page-steps a { display: grid; gap: 8px; min-width: 44px; padding: 8px 0; text-decoration: none; }
 
 img { max-width: 100%; height: auto; }
 figure { margin: 24px 0 0; }
