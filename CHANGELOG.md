@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-24 — Step FIX-F: the plain set of a form, in all looks (no version)
+Row F of the review (`docs/plans/ds-0/review.html`): what a stranger looks for first and did not find.
+- **Eight parts on native elements**, each with its contract, guide, examples and a drawing in 14 looks, light and dark: `select`, `checkbox` (one that leads the others: "some of them"), `radio`, `link` (in a text, alone, visited, one that leaves the site), `danger`, `search` (a button that empties it), `alert` (information, success, warning, fault), `table` (a head and names that stay, numbers at the right, sorted by a head; at 360 px it scrolls to the side in its own box).
+- **Code only where the browser has none:** `select.js`, `checkbox.js`, `search.js`, `table.js`, and `table.css` for the layout. radio, link, danger and alert have no code. What a field does with its label, hint and error is in `core.js` now, for the select does the same; `field.js` behaves as before.
+- **`<look>/plain.css`** has the drawing, beside `components.css`. The board, the front check, the template and the page of the guides read both.
+- **Danger with no red:** in ten looks the red has another job. Form, words and place, for each look: `docs/plans/fix-f/danger.md`.
+- `ui/front-check.mjs`: the states of the eight parts, and new rules: the size of a mark, on / off / some in grey, four signs with four forms, the form and the place of a danger, a line under a link, a head and names with a ground, a whole focus mark round a table, no sign on the words of an input. 21 planted faults.
+- `ui/take.py`: a part brings its layout (`table.css`); a part with no code says so and names its contract.
+- A direction of a new look (`design/`) needs none of the eight; a look that has one has all.
+- 16 lines of other guides lead to the new parts and no longer to a native element. `docs/plans/ds-2/which.md`: 11 more pairs.
+- To play: `docs/plans/fix-f/form.html`, one form in each look.
+
 ## 2026-12-24 — Step DS-2: a guide for each part (no version)
 - 16 more guides: each of the 18 contracts has one. The list of known gaps is empty and stays empty, so rule 7 of `ui/guide-check.mjs` (another guide names the part) is a fault now. A guide with no contract is no longer counted by rule 7 too.
 - 35 new example files beside the guides. The first one of each works when it is copied, and that of an instrument sounds.

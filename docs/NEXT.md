@@ -1,11 +1,20 @@
 # Next
 
+**The plain set of a form (2026-12-24, step FIX-F):** eight parts, `ui/lib/parts/{select,checkbox,radio,link,danger,search,alert,table}.*`, drawn in `<look>/plain.css`. To play: `docs/plans/fix-f/form.html`. No release, no tag.
+- Pedro plays the form on a phone: is the wheel of the select right, does one hit the marks with a thumb, and does he know the danger in each look?
+- rstr, scifi and fantasy have the simplest drawing. When a new direction is chosen, their `plain.css` and the eight files in `markup/` are drawn again with it. Until then a direction needs none of the eight.
+- The class names of `plain.css` are the same in all looks (`p-row`, `p-mark` …), so one look is a good start for the next one. The markup of the eight differs only in the ground, the signs and the class of the input and of the second button.
+- Still missing from the 17 of the review: a link-like button is the quiet button; menu, spinner, progress, list of errors, breadcrumb, tooltip, empty state, file input, avatar.
+- The main button is red or coral in wado, rdr, rlx and minimal under a finger: a fresh reader took "Book the room" of rdr for the dangerous one. It is the look of the app, so it stays; Pedro can turn that round.
+- A table with many columns on a phone: nothing but the cut column says that it goes on.
+- `docs/plans/ds-2/prove.mjs`: the sound of the meter is not heard in one of about four runs, on `TRAIN-1` too.
+- Not seen: a real phone, Safari (WebKit could not be loaded where this was made), Firefox, a screen reader.
+
 **The guides (2026-12-24, steps DS-1 and DS-2):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-2/guides.html`, the table `docs/plans/ds-2/which.md`.
 - DS-3 (the site, in the portfolio) can start: it reads the guides, `which.md` and the first examples.
 - The list of known gaps is empty. A new part (I7, I8, I9) brings its guide, and another guide names it, or rule 7 is red. It also wants a line in `which.md` and a hand in `prove.mjs`. The branch of I7 has the guides of sphere and thread: the one that merges second does this.
 - After a change of a guide, or of the look of esc or ram: `python3 docs/plans/ds-2/build.py`, then `node docs/plans/ds-2/prove.mjs`. Neither is in the CI yet. For tabs and handpan also `python3 docs/plans/ds-1/build.py`, or `ui/test_guides.py` is red.
 - To repair in the guides of DS-1, with their page: `tabs`, second case: Sound and FX of rdr are no voices, write "one panel shows one group of settings at a time"; `handpan`, "the fields are choices of a form" sends to choice, and choice sends nothing with a form.
-- `ui/lib/README.md`, line 26, still says that only tabs and handpan have a guide.
 - Not seen: a real phone, a screen reader, the sound of the examples in Safari.
 
 **Faults of parts and looks, found while the guides were written (not repaired):**

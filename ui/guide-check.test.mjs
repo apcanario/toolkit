@@ -2,7 +2,7 @@
 // Rule 5 in a browser: tests/lib-guides.spec.ts.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
@@ -20,6 +20,9 @@ function faults(plant) {
   const repo = mkdtempSync(join(tmpdir(), 'guide-')), lib = join(repo, 'ui/lib'), list = known();
   try {
     cpSync(LIB, lib, { recursive: true });
+    // the plans that a case can name
+    const plans = fileURLToPath(new URL('../docs/plans', import.meta.url));
+    for (const f of readdirSync(plans)) if (f.endsWith('.md')) cpSync(join(plans, f), join(repo, 'docs/plans', f));
     plant({
       list,
       edit: (file, change) => { const at = join(lib, file), value = JSON.parse(readFileSync(at, 'utf8')); writeFileSync(at, JSON.stringify(change(value) ?? value)); },
