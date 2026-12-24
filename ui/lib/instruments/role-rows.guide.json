@@ -1,0 +1,24 @@
+{
+  "part": "role-rows",
+  "is": "Who does what in a thing that people do together, and how hard each one works, on one scale for all.",
+  "use_when": [
+    { "say": "two or more people do one thing, and one of them works harder than the other", "seen": "wado-ryu site/index.html: SKRoleRow, a role with a step of the scale and what to do, at 5b5b03a" },
+    { "say": "the steps of the scale need a word of their own that a person must learn", "seen": "wado-ryu site/index.html: RIScaleLegend, the four steps with what each one means, at 5b5b03a" }
+  ],
+  "not_when": [
+    { "say": "a person sets how hard it is", "instead": "slider", "why": "the rows are read: no step can be chosen" },
+    { "say": "the number changes while one looks", "instead": "native:meter", "why": "a step stands for the whole task and has a word" },
+    { "say": "the thing has steps in time and not people", "instead": "task-cards", "why": "a role is there from the start to the end; a step comes after another one" },
+    { "say": "each row has one value and no scale", "instead": "row", "why": "with no scale the marks and the key say nothing" }
+  ],
+  "app_gives": ["the roles, each with a name and a step", "the scale, from light to hard, each step with a name and what it means", "a name for the group (aria-label)", "the words, when they are not English"],
+  "words": ["a role is a noun: Cook, Front left", "what it does is one sentence with a verb, up to 90 letters", "a step has one or two words, and what it means is something that one can feel: You can talk and sing"],
+  "examples": [
+    { "name": "four people carry a piano", "good": true, "markup": "role-rows.piano.html", "why": "one task, four roles, a scale of five steps that says how it feels" },
+    { "name": "stars for a shop", "good": false, "markup": "role-rows.bad-stars.html", "why": "a shop is no role and its stars are no effort: nobody does something in this list" }
+  ],
+  "access": ["a step is heard as words: 4 of 5, hard. The marks alone are not read", "full and empty marks differ in form, so the scale works in grey", "the key is one stop for the keyboard, and stands under the rows", "not tested: a person who uses it with a screen reader"],
+  "limits": ["2 to 7 steps: more cannot be told apart at a glance", "2 to 8 roles; with more a person does not find their own", "one scale for all rows of a part", "nothing says that two roles change places"],
+  "related": ["task-cards", "row", "slider"],
+  "status": { "state": "trial", "since": "143d9bb", "reviewed": null }
+}

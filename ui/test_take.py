@@ -57,6 +57,13 @@ class Take(Clone):
             self.assertEqual((self.into / n).read_bytes(), (LIB / n).read_bytes())
         self.assertEqual(take.check(self.into), [])
 
+    def test_a_part_brings_the_parts_that_it_is_made_of(self):
+        own = [f"instruments/{n}" for n in ("facets.js", "facets.css", "role-rows.js", "role-rows.css", "place.js", "task-cards.js")]
+        self.save({n: (LIB / n).read_bytes() for n in ("disclosure.js", *own)})
+        names = ["choice.js", "disclosure.js", "sheet.js", "core.js", "lib.css", *own[:-1], "instruments/frames.js", "instruments/instruments.css"]
+        self.assertEqual(sorted(self.take("facets")["files"]), sorted(names))
+        self.assertEqual(sorted(self.take()["files"]), sorted(names), "the same with the names of the lock")
+
     def test_the_check_names_a_file_edited_missing_or_not_in_the_lock(self):
         self.take("choice", "sheet")
         (self.into / "sheet.js").write_bytes((self.into / "sheet.js").read_bytes() + b"\n")
@@ -126,7 +133,21 @@ class Take(Clone):
         for part in LIB.glob("*.js"):
             self.assertLessEqual(set(re.findall(r"from '(.+?)'", part.read_text("utf-8"))), {"./core.js"}, part.name)
         for part in LIB.glob("instruments/*.js"):
-            self.assertLessEqual(set(re.findall(r"^import .* from '(.+?)'", part.read_text("utf-8"), re.M)), {"../core.js", "./frames.js"}, part.name)  # the loop is no part: it comes with each instrument
+            if part.stem not in self.MADE:
+                self.assertLessEqual(set(re.findall(r"^import .* from '(.+?)'", part.read_text("utf-8"), re.M)), {"../core.js", "./frames.js"}, part.name)  # the loop is no part: it comes with each instrument
+
+    # the parts that are made of others: each brings all that it imports, and what those import
+    MADE = ("task-cards", "role-rows", "facets", "ladder", "place")
+
+    def test_a_part_that_is_made_of_others_comes_with_all_that_it_imports(self):
+        self.save({str(f.relative_to(LIB)): f.read_bytes() for f in LIB.glob("**/*") if f.suffix in (".js", ".css")})
+        for part in self.MADE:
+            with self.subTest(part):
+                into = self.into.parent / part
+                files = take.take([part], into, self.clone)["files"]
+                for name in files:
+                    for path in re.findall(r"""^import (?:[^'"]* from )?['"](.+?)['"];""", (into / name).read_text("utf-8"), re.M):
+                        self.assertTrue(((into / name).parent / path).resolve().is_file(), f"{part}: {name} wants {path}")
 
     def app(self, parts):
         """An app that took parts before there were engines: its lock is written here, in the form of that day, and not by take.py."""

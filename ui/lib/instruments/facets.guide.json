@@ -1,0 +1,25 @@
+{
+  "part": "facets",
+  "is": "A filter over a list: several groups at once, with how many things are left at each choice before one taps it.",
+  "use_when": [
+    { "say": "a list is too long to read, and its things differ in several ways at once", "seen": "wado-ryu site/index.html: KumiteDrillsLibrary, 88 drills by category, level and format, at 5b5b03a" },
+    { "say": "a person must see before the tap if a choice leads to something", "seen": "wado-ryu site/index.html: FilterPill, a count in each pill that knows the other groups, at 5b5b03a" },
+    { "say": "what is on must be seen, and taken away one by one, when the groups are out of view", "seen": "wado-ryu site/index.html: FilterSummaryPill, a chip for each choice under the closed panel, at 5b5b03a" }
+  ],
+  "not_when": [
+    { "say": "there is one group with two to five choices", "instead": "choice", "why": "a sheet, chips and a line with a number are too much for one tap" },
+    { "say": "each choice shows another view of the same thing", "instead": "tabs", "why": "a filter takes things away; it does not change what one sees of them" },
+    { "say": "a person knows the name of the thing", "instead": "field", "why": "one word is quicker than groups; a field can also be one of the groups here" },
+    { "say": "a person sets a range, as a price from and to", "instead": "none", "why": "a choice is on or off. A range with two ends is another part, and the library does not have it" }
+  ],
+  "app_gives": ["the groups with their choices, in the order in which a person thinks of them", "the things with their values, and the part counts; or its own counts after each event", "the list itself: the app shows what is left, in the listener", "a listener that writes the state into the address, when a person must be able to send it", "a name for the filter (aria-label), and the words with the name of the things: 12 of 300 recipes"],
+  "words": ["a group is one noun: Level, Time", "a choice is one to three words and says what is left, not what goes", "the line has the number first, then the noun"],
+  "examples": [
+    { "name": "evening classes", "good": true, "markup": "facets.classes.html", "why": "four groups and a list that the page filters itself in three lines; it works when it is copied" },
+    { "name": "three things and one group", "good": false, "markup": "facets.bad-three.html", "why": "one sees three things at one look: there is nothing to filter" }
+  ],
+  "access": ["how many are left is said each time that it changes, and not for each letter of a search", "a choice says its number, and one that leads to nothing says so and cannot be tapped", "a chip says what it takes away: Take away Level: Easy. The focus goes to the next one", "in a narrow place the groups are a dialog with its name; the focus goes in, and back to the button", "not tested: a person who uses it with a screen reader"],
+  "limits": ["2 to 8 groups, 2 to 20 choices in a group", "up to 5,000 things when the part counts; for more the app counts", "a group has no choices in choices", "the state is not in the address until the app writes it"],
+  "related": ["task-cards", "choice", "sheet", "field"],
+  "status": { "state": "trial", "since": "143d9bb", "reviewed": null }
+}

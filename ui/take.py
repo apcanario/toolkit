@@ -2,7 +2,7 @@
 """An app takes files of the behaviour library (ui/lib/) or engines (engines/) by copy, with a lock that says which commit they come from.
 
     python3 <toolkit>/ui/take.py choice sheet slider --into <app>/lib     core.js, these parts and lib.css, and lock.json
-    python3 <toolkit>/ui/take.py handpan --into <app>/lib                 an instrument too: it comes in lib/instruments/, with its layout and instruments.css
+    python3 <toolkit>/ui/take.py handpan --into <app>/lib                 an instrument too: it comes in lib/instruments/, with its layout, instruments.css and the parts that it is made of
     python3 <toolkit>/ui/take.py --into <app>/lib                         the parts of the lock again, at the commit of the clone
     python3 <toolkit>/ui/take.py --check <app>/lib                        exit 1, and the name of each file that is not the one of the lock
     python3 <toolkit>/ui/take.py --engines random --into <app>/engines    an engine, in a folder of its own with its own lock.json. The engines that are there already come too, at the same commit
@@ -55,9 +55,22 @@ def git(clone: Path, *args: str) -> bytes:
     return got.stdout
 
 
+def made_of(parts: list[str], there: set, clone: Path, commit: str) -> list[str]:
+    """The parts, and those that they import: the task cards are made of the disclosure and of the role rows."""
+    found, ask = [], list(parts)
+    while ask:
+        if (name := ask.pop(0)) in found:
+            continue
+        found.append(name)
+        if at := next((f for f in (f"{PATH}/{name}.js", f"{PATH}/instruments/{name}.js") if f in there), None):
+            ask += [n for n in re.findall(r"""^import (?:[^'"]* from )?['"]\.{1,2}/([\w-]+)\.js['"];""", git(clone, "show", f"{commit}:{at}").decode(), re.M) if n not in ("core", "frames")]
+    return sorted(found) if len(found) > len(parts) else parts
+
+
 def files_of(parts: list[str], clone: Path, commit: str) -> list[str]:
     """The files of the parts, by the folder that the commit has them in. An instrument is in instruments/, for its import is ../core.js."""
     there = set(git(clone, "ls-tree", "-r", "--name-only", commit, "--", PATH).decode().splitlines())
+    parts = made_of(parts, there, clone, commit)
     played = [p for p in parts if f"{PATH}/{p}.js" not in there and f"{PATH}/instruments/{p}.js" in there]
     return ["core.js", *(f"{p}.js" for p in parts if p not in played), "lib.css", *(f"instruments/{p}{end}" for p in played for end in (".js", ".css") if f"{PATH}/instruments/{p}{end}" in there), *([f"instruments/{n}" for n in ("frames.js", "instruments.css") if f"{PATH}/instruments/{n}" in there] if played else [])]
 
