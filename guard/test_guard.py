@@ -1,5 +1,6 @@
 """Tests for guard/: one planted case for each failure. Real git, sh, gitleaks, zizmor, actionlint; a fake `gh`."""
 import contextlib
+import hashlib
 import importlib.util
 import io
 import json
@@ -46,6 +47,10 @@ full = "%s check.py"
 """ % pathlib.Path(sys.executable).as_posix()
 # Fails when src/app.txt says "broken".
 CHECK = "import sys; sys.exit('broken' in open('src/app.txt').read())\n"
+
+
+def sha(body):
+    return hashlib.sha256(body).hexdigest()
 
 
 def need(tool):
@@ -273,6 +278,132 @@ class Verify(Repo):
         for path in (HERE / "files/.github/workflows").glob("*.yml"):
             for use in re.findall(r"uses: (.+)", path.read_text(encoding="utf-8")):
                 self.assertRegex(use, r"^[\w./-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+$")
+
+
+class Taken(Repo):
+    """Files that take.py brought, by the lock.json beside them. Each test starts green and plants its fault."""
+    def setUp(self):
+        super().setUp()
+        self.files = {"core.js": b"export const a = 1;\n// uses: x/y@" + b"a" * 40 + b"\n", "instruments/dial.css": b"a { b: c }\n",
+                      "fonts/one.woff2": bytes(range(256))}
+        self.take("lib")
+        self.commit("lib")
+
+    def take(self, folder, **change):
+        for name, body in self.files.items():
+            self.raw(f"{folder}/{name}", body)
+        lock = {"repo": "apcanario/toolkit", "path": "ui/lib", "commit": "a" * 40,
+                "files": {n: sha(b) for n, b in self.files.items()}}
+        self.put(f"{folder}/lock.json", json.dumps({**lock, **change}, indent=2) + "\n")
+
+    def raw(self, name, body):
+        (self.repo / name).parent.mkdir(parents=True, exist_ok=True)
+        (self.repo / name).write_bytes(body)
+
+    def faults(self, data=()):
+        with contextlib.chdir(self.repo):
+            return guard.taken_check(list(data))
+
+    def one(self, *words):
+        got = self.faults()
+        self.assertEqual(len(got), 1, got)
+        for word in (*words, "put it back from git", "ui/take.py"):
+            self.assertIn(word, got[0])
+
+    def test_verify_is_green_as_taken_and_red_after_an_edit(self):
+        self.records()
+        code, out = self.sh("verify.sh")
+        self.assertEqual(code, 0, out)
+        self.raw("lib/core.js", self.files["core.js"] + b"// mine\n")
+        code, out = self.sh("verify.sh")
+        self.assertEqual(code, 1, out)
+        self.assertIn("FAIL files: lib/core.js is edited by hand, says lib/lock.json: put it back from git", out)
+
+    def test_an_edited_file_in_each_place(self):
+        self.assertEqual(self.faults(), [])
+        for name, body in self.files.items():
+            with self.subTest(name):
+                self.raw(f"lib/{name}", body + b"x")
+                self.one(f"lib/{name} is edited by hand", "lib/lock.json")
+                self.raw(f"lib/{name}", body)
+        self.raw("lib/core.js", self.files["core.js"].replace(b"@aa", b"@ab"))       # a commit in a text is text here
+        self.one("lib/core.js is edited by hand")
+
+    def test_a_lock_at_the_root_and_one_that_is_not_in_git_yet(self):
+        self.take(".")
+        self.take("a b/engines é")
+        self.assertEqual(self.faults(), [])
+        self.raw("core.js", b"mine\n")
+        self.raw("a b/engines é/core.js", b"mine\n")
+        got = self.faults()
+        self.assertEqual([g.split(" is ")[0] for g in got], ["a b/engines é/core.js", "core.js"])
+
+    def test_a_missing_file(self):
+        (self.repo / "lib/instruments/dial.css").unlink()
+        self.one("lib/instruments/dial.css is missing", "lib/lock.json")
+
+    def test_no_lock_and_a_lock_of_another_tool_are_left_alone(self):
+        self.git("rm", "-rq", "lib")
+        self.assertEqual(self.faults(), [])
+        for text in ("", "[]", "[1", "null", "// not json", '{"files": {"gone.js": "1"}}', '{"repo": "x/y", "files": {"gone.js": "1"}}',
+                     '{"packages": [{"repo": "apcanario/toolkit"}], "files": {"gone.js": "1"}}', '{"repo": ["apcanario/toolkit"]}'):
+            with self.subTest(text):
+                self.put("other/lock.json", text)
+                self.assertEqual(self.faults(), [])
+
+    def test_a_broken_lock_of_the_toolkit_is_a_fault(self):
+        good = (self.repo / "lib/lock.json").read_text(encoding="utf-8")
+        self.raw("lib/core.js", b"mine\n")                    # a broken lock must not hide the edit
+        for text in ("<<<<<<< HEAD\n" + good, good[:-10], '{"repo": "apcanario/toolkit"}', '{"repo": "apcanario/toolkit", "files": {}}',
+                     '{"repo": "apcanario/toolkit", "files": ["core.js"]}'):
+            with self.subTest(text[:40]):
+                self.put("lib/lock.json", text)
+                self.one("lib/lock.json is broken or names no file")
+
+    def test_a_path_that_leaves_the_folder_is_a_fault_and_is_not_read(self):
+        outside = sha((self.repo / "src/app.txt").read_bytes())       # its hash is right, and it is a fault
+        for name in ("../src/app.txt", str(self.repo / "src/app.txt"), "x/../../src/app.txt"):
+            with self.subTest(name):
+                self.take("lib", files={name: outside})
+                with mock.patch.object(pathlib.Path, "read_bytes", side_effect=AssertionError("it was read")):
+                    self.one(f"lib/lock.json names {name}, outside its folder")
+
+    @unittest.skipIf(os.name == "nt", "links need a right on Windows")
+    def test_a_link_that_leaves_the_folder(self):
+        (self.repo / "lib/core.js").unlink()
+        (self.repo / "lib/core.js").symlink_to(self.repo / "src/app.txt")
+        self.one("lib/lock.json names core.js, outside its folder")
+
+    def test_windows_line_ends_are_no_edit(self):
+        body = self.files["core.js"].replace(b"\n", b"\r\n")
+        self.raw("lib/core.js", body)
+        self.raw("lib/lock.json", (self.repo / "lib/lock.json").read_bytes().replace(b"\n", b"\r\n"))
+        self.assertEqual(self.faults(), [])
+        self.raw("lib/core.js", body.replace(b"= 1", b"= 2"))
+        self.one("lib/core.js is edited by hand")
+        self.files = {"core.js": body}                         # taken with such line ends
+        self.take("lib")
+        self.assertEqual(self.faults(), [])
+
+    def test_a_data_folder_gives_no_name(self):
+        self.take("chats/one-name")
+        self.raw("chats/one-name/core.js", b"mine\n")
+        self.raw("lib/core.js", b"mine\n")
+        got = self.faults(["chats"])
+        self.assertEqual(len(got), 2, got)
+        self.assertIn("lib/core.js is edited", got[0])
+        self.assertIn("1 fault(s) in copies", got[1])
+        self.assertNotIn("one-name", "".join(got))
+
+    def test_a_large_repo_takes_under_two_seconds(self):
+        for i in range(5000):
+            self.raw(f"many/{i % 50}/{i}.txt", b"x\n")
+        self.commit("many")
+        start = time.time()
+        self.assertEqual(self.faults(), [])
+        self.assertLess(time.time() - start, 2)
+        self.raw("lib/core.js", b"mine\n")
+        self.one("lib/core.js is edited by hand")
 
 
 class Packages(Repo):

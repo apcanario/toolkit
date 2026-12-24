@@ -1,0 +1,21 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<style>
+/* a look draws the state. With no look this line does */
+[aria-pressed="true"] { font-weight: bold; box-shadow: inset 0 0 0 2px; }
+</style>
+
+<button type="button" data-part="button" data-el="button" value="water">Water the plant</button>
+<button type="button" data-part="button" data-el="button" value="remind" aria-pressed="false">Remind me</button>
+<p>Water today: 0.</p>
+
+<script type="module">
+import './lib/button.js';
+import { mount } from './lib/core.js';
+
+let times = 0, remind = false;
+const water = document.querySelector('[value="water"]'), say = () => { document.querySelector('p').textContent = `Water today: ${times}.${remind ? ' A reminder comes tomorrow.' : ''}`; };
+water.addEventListener('click', () => { times += 1; say(); });
+// a button with aria-pressed says its new state before it changes
+document.querySelector('[value="remind"]').addEventListener('partchange', e => { remind = e.detail.on; say(); });
+mount(document);
+</script>

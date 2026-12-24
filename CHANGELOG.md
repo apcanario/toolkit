@@ -8,6 +8,41 @@
 - `ui/docs/data/browsers.json` (the least version of each browser, from the data of MDN) and `access.json` (what a test holds for each part, and what none holds). `ui/docs/browsers.mjs` and `access.mjs` write them.
 - `ui/docs/pages/install.md`: the page for a person outside. `docs/plans/ds-5a/install.html`: the same for a phone, with the two tables.
 
+## 2026-12-24 — Step DS-2: a guide for each part (no version)
+- 16 more guides: each of the 18 contracts has one. The list of known gaps is empty and stays empty, so rule 7 of `ui/guide-check.mjs` (another guide names the part) is a fault now. A guide with no contract is no longer counted by rule 7 too.
+- 35 new example files beside the guides. The first one of each works when it is copied, and that of an instrument sounds.
+- `docs/plans/ds-2/which.md`: "which part do I need?", 17 pairs that look alike, and what the library does not have.
+- `docs/plans/ds-2/guides.html`: all guides beside their live first example in two looks. `docs/plans/ds-2/prove.mjs`: what the examples do, that a pair stands in both guides, and the page at 360 px.
+- `ui/guide.md`: when a part is `stable`, and one `mount()` for a page with two parts.
+
+## 2026-12-24 — Step DS-0: the showcase, reviewed (no version)
+- `docs/plans/ds-0/review.html`: ten findings with pictures, the matrix of 20 parts in 14 looks with two marks in each cell, a card for each look, the missing parts, the rulings, and nine rows that are proposed. One file, dark, no request. No part, no look and no test is changed.
+- `docs/plans/ds-0/measure.csv`: for 518 controls the box of the target, of the ink, and the share of the tile. `shots.mjs` beside it makes the pictures and the numbers again, to compare after a repair.
+
+## 2026-12-24 — v0.29.0 (Step GUARD-2: the guard finds an edited file from the toolkit)
+**A file that the guard locks: each repo with the guard is behind after this.** The paste in `guard/README.md`, "Who updates the guard in a repo". No check is dropped.
+- `guard.py`, step `files`: each file that `ui/take.py` brought is the one of the `lock.json` beside it. Red: edited, missing, a broken lock, a path that leaves its folder. Not a fault: no lock, a `lock.json` of another tool, Windows line ends.
+- The drafted patch had four gaps, repaired: a look has fonts, and the hash of the guard files stopped with a traceback on them; a broken lock was passed over, so it hid an edit; a file outside the folder was read; names in the folders of `paths.data` were shown.
+- 11 tests with a planted fault for each case. The newest `main` of 12 public repos is green with it; it adds 0.01 seconds at most.
+- `ci.yml`: `engines/` is in the list of the unit tests. Both patches of `docs/plans/en/` are in and gone.
+
+## 2026-12-24 — Step EN4: haptics for a phone app, small calls and whole pixels in `stage`, an old WebView (no version)
+- **`haptics-native.js`**: a plugin of the phone app vibrates, `buzz(pattern, gap?, plugin?)`. The app gives the plugin or its name. At most one call in 40 ms. With no bridge or no plugin it does what the web file does.
+- **`stage`**: `poke()` says if it asked for a frame; `drop()` takes one back and ends the loop; `draw()` draws at once, before the browser shows a canvas that a new size has cleared; `asked` is true while a frame is on its way.
+- **`pixelStage`**, a second function of `stage`: a small picture in whole steps of the true pixels of the screen, the rest at the sides, a place of the finger in its pixels, the safe edges. From rlx.
+- **Chrome 80**: `stage` and `clock` had syntax of Chrome 85. `engines/README.md` promises ES2020 now, and `engines/check.mjs` holds it for each engine, for the syntax and for the library of the language.
+- `docs/plans/en4/rlx.patch`: rlx on these versions, as a proof. How to use it: its first lines.
+- **When an app takes the new version:** no call has changed, `interface` stays 1.
+  - `take.py` brings one file more, `haptics-native.js`. An app that does not use it still has it in its folder. In esc, two tests of `test/engines.test.mjs` want each file of `engines/` on the page, and are red until they leave this one out. rdr needs nothing.
+  - A fake of `requestAnimationFrame` in a test needs `cancelAnimationFrame` only when the app calls `drop()`.
+  - rlx loses `shared/frames.js` and most of `createScreen`: the patch.
+
+## 2026-12-24 — Step EN3: the storage engine of ram (no version)
+- `engines/storage/`, from `docs/plans/ram-1/engines/storage/` of ram at `95a79eb`: `openDb(name, version, upgrade, idb?)` and `done(req)`. The module keeps its bytes.
+- Interface file: `apps` names ram, groovebox and rstr, each with the place of its code today. It takes the place of an app that has no public code yet.
+- The interface test has two cases more, from the tests of ram: a tab that lets go for a later version, and stores of key and value.
+- The template offers it: `copier.yml` names `storage`, and an app that takes it keeps its level in the database. Its tests take 256 sets of engines.
+
 ## 2026-12-24 — Step TPL-2: the template makes a site of many pages, and an engine with no screen (no version)
 - `copier.yml`: two more kinds, `site` and `engine`. How to start one: `template/README.md`, "A new site" and "A new engine".
 - **A site:** Python 3.11+ and `markdown` 3.11.4, no framework. A module is a folder with `module.toml` and a `.md` or `.json` for each page: a new one needs no code. `catalog.toml` has the editions: builds with different modules from one tree. Each page is a file of its own and loads when a person opens it. An old address leads on (`was`). `tools/build.py` is the template's, `src/draw.py` (the HTML) is the product's. With no look: DM Sans from files; or one of the ten looks of `ui/fronts/`. The offline shell keeps the home, and each page that a person opened.

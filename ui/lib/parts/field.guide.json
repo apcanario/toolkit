@@ -1,0 +1,53 @@
+{
+  "part": "field",
+  "is": "Words or a number that a person types, with its name, a hint, and an error that says how to repair it.",
+  "use_when": [
+    { "say": "a person gives a thing its name, or changes it", "seen": "groovebox src/ui/sheets.tsx: #section-name, with a button \"Rename\", at 762b969" },
+    { "say": "the words of the person are the content", "seen": "rstr src/app/App.tsx: Field(), a line of the poster, drawn while it is typed, at 652497f" },
+    { "say": "a few words are repaired in a small sheet", "seen": "ram www/index.html: #act-input, with the label \"The words\", at 95a79eb" },
+    { "say": "a list gets shorter while a person types", "seen": "wado-ryu site/index.html: GlossaryView(), the search in the glossary, at 5b5b03a" }
+  ],
+  "not_when": [
+    { "say": "all good answers are known, and there are up to about seven", "instead": "choice", "why": "to pick is faster than to type, and nobody can write it wrong" },
+    { "say": "all good answers are known, there are many, and one list with all of them is enough", "instead": "native:select", "why": "the browser shows the list, and goes to the letters that one types" },
+    { "say": "a person picks one of many from a list that gets shorter under the input", "instead": "none", "why": "the library has the input and not the list to pick from: no combobox. A field alone can make a list on the page shorter" },
+    { "say": "it is a date", "instead": "native:input[type=date]", "why": "the browser has the calendar and the order of day and month of the person" },
+    { "say": "a number is found by ear or by eye, and not known before", "instead": "dial:number", "why": "a drag tries many values in one move" },
+    { "say": "more or less of something, with no exact number", "instead": "slider", "why": "nobody knows that a sound is at 43" }
+  ],
+  "app_gives": [
+    "a label: always, and always in sight",
+    "the rule: required, pattern, type, or setCustomValidity() for a rule of your own",
+    "the words of the hint and of the error, with hidden on the error",
+    "type, inputmode and autocomplete: they decide which keyboard a phone shows and what it fills in",
+    "place under the input for the error, so that nothing moves: the look has it, a page of your own must"
+  ],
+  "words": [
+    "the label is a noun: \"Locker\"",
+    "the hint says what a good answer looks like, and it stays: \"Three digits, on the door\"",
+    "the error says what to write: \"Write three digits, as 042.\", and not \"Invalid value\"",
+    "the words in an empty input (placeholder) are no label and no hint: they go away at the first letter"
+  ],
+  "examples": [
+    { "name": "three digits", "good": true, "markup": "field.locker.html", "why": "the hint comes before the mistake, and the error says how to repair it. It comes when a person leaves the field, and goes while they type" },
+    { "name": "a rule of your own", "good": true, "markup": "field.own-rule.html", "why": "the browser cannot know which names are taken: the app says it with setCustomValidity(), and the rest is the same" },
+    { "name": "an error that does not help", "good": false, "markup": "field.bad-error.html", "why": "nothing says what a good code looks like, not before the mistake and not after it" }
+  ],
+  "access": [
+    "the label is the name of the input, and a tap on it goes there",
+    "the hint and the error are read with the input",
+    "the error is said when it comes, and the input is heard as not valid",
+    "the look shows an error in more than its colour: the front check asks for it"
+  ],
+  "limits": [
+    "none of the nine public apps has a rule in a field yet (required, pattern, setCustomValidity): the error is tried in tests only",
+    "one input with one label: no group of fields, and no error for the whole form",
+    "no search with a list under it, no mask, no button that shows a password",
+    "text of 16 px or more, or iOS zooms into the page: lib.css holds it",
+    "before the script runs the hint is not tied to the input",
+    "the looks are not tested from right to left",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["choice", "slider", "sheet"],
+  "status": { "state": "stable", "since": "361cd11", "reviewed": null }
+}
