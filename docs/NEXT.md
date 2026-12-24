@@ -1,5 +1,14 @@
 # Next
 
+**A start that waits for nobody, one job for a small repo (`v0.30.0`, 2026-12-24, step TPL-3):** `template/README.md`, "From go to a green repo"; `template/carry.py`; `guard/gate-one.yml`.
+- After each merge that touches `guard/`, `gate/`, `board/`, `release/`, `ui/lib/`, `ui/fronts/`, `engines/` or the version: `python3 template/carry.py`, and commit. Else `template/test_template.py` is red, and says so.
+- Roll-out by the conductor, after the merge: `copier update --trust --defaults --vcs-ref main` in each repo with the template, then the guard (`guard/README.md`, the paste). Try three real repos first: the update was tried on products made from older commits, not on a real repo.
+- The private name stays in `backlog/`, `docs/NEXT.md` and `docs/BACKLOG.md` of the repos that have it: an update never writes there. By hand, then `board.py view`.
+- The standard router text is in the vault and still has the name; `drift/` reads it as "the vault". Change it there when somebody is in it.
+- A repo with long tests and no `[split.seconds]` gets one job with this guard. Before the roll-out: does each repo that has a split now have its numbers in `.agent/gate.toml`?
+- Not seen: the two new workflows on GitHub (actionlint and zizmor pass, the tests play the jobs), a cancelled run there, Windows.
+- Seen, not repaired: `node_modules/toolkit` is 54 MB in each product, most of it pictures in `docs/`. A `files` list in `package.json` would cut it; first find who reads what.
+
 **The guides (2026-12-24, steps DS-1 and DS-2):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-2/guides.html`, the table `docs/plans/ds-2/which.md`.
 - DS-3 (the site, in the portfolio) can start: it reads the guides, `which.md` and the first examples.
 - The list of known gaps is empty. A new part (I7, I8, I9) brings its guide, and another guide names it, or rule 7 is red. It also wants a line in `which.md` and a hand in `prove.mjs`. The branch of I7 has the guides of sphere and thread: the one that merges second does this.

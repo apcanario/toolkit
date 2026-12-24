@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-24 — v0.30.0 (Step TPL-3: a start that waits for nobody, and one job for a small repo)
+**Files that the guard locks changed: each repo with the guard is behind after this.** The paste in `guard/README.md`. What the first product from the template (fnt) found, repaired.
+- **`copier copy` needs no `--trust`:** `copier.yml` has no `_tasks`. What `tasks.py` made is in `template/files/` now, written by the new `template/carry.py` from its one source (guard, gate, board, release path, `lib/`, `engines/`, the ten looks, the lock files of npm); a test is red when a copy is old. The commands that run something (`npm ci`, `npx cap add android`, `git commit`) are visible, and the copy prints them. 27 products (each kind, look and target) are the same as before, apart from what this entry names.
+- `copier update` still needs `--trust`: its script writes the release path, the changelog line and the lock file. It never brings the guard or the copies with a lock, as before.
+- **`npm ci` with a carried lock file** in the place of `npm install`: 7.8 s against 21.6 s, both with an empty cache.
+- **One job for a small repo:** `guard/gate-one.yml`. `guard/install.py` chooses it when no change of the repo is worth a split. A split needs **300 measured** seconds of gain (before: 120, and a step with no number counted as 60). Why: `gate/README.md`.
+- **A stopped run holds nothing:** in the `gate.yml` with three jobs the plan and each machine have a group of their own, and the whole run has none.
+- **`board.py claim`** writes the name of the branch, not the session id, and refuses a session id in `--session`.
+- **Starter files:** no name of a private repo, no name of a model (`model:` is empty; only the table in `board.py` has the names). New question `own_slices`: the board then starts without "plan the slices" and without the example slice. `npm run shot` writes in `.media/`, which no test empties. `.gitleaks.toml` is in the lists of the gate, also for `adopt.py`.
+- `drift/`: the router text of a repo says "the vault" where the standard names the private repo; `--fix` writes it so. A change of a carried file alone makes no product "behind".
+- `template/README.md`: "From go to a green repo", one path for an empty public repo.
+
 ## 2026-12-24 — Step DS-2: a guide for each part (no version)
 - 16 more guides: each of the 18 contracts has one. The list of known gaps is empty and stays empty, so rule 7 of `ui/guide-check.mjs` (another guide names the part) is a fault now. A guide with no contract is no longer counted by rule 7 too.
 - 35 new example files beside the guides. The first one of each works when it is copied, and that of an instrument sounds.

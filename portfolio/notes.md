@@ -178,3 +178,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 18 guides, 0 known gaps (`ui/guide-check.mjs`), 52 cases with a source, 17 pairs that look alike, each in both guides (`docs/plans/ds-2/prove.mjs`).
 - **Went wrong:** a fresh reader opened each source: 10 of 52 were wrong or not exact, one of them from DS-1. After the repair two of nine were still not exact. A reader who saw only the short lines chose the right part in 10 of 12 invented cases, and a second one in 12 of 12 after the repair. A reader who copied five examples found that the first touch on a phone is silent, that no example showed the focus of the keyboard, and that a waiting switch did not show if it was on. The next reader found that the meter told a screen reader "quiet" between two beats. The examples have the repairs.
 - **Picture:** `docs/plans/ds-2/guides.jpg`
+
+### TPL-3: the first product from the template sends its faults back
+- **Changed:** no part of the library. `copier copy` runs no script and waits for no person; a new app takes `lib/`, `engines/` and `look/` as files of the template (`template/carry.py`). A small repo has one job for its check.
+- **Decision:** copies in the template, held equal to their source by a test. Lost: a workflow that makes the start, a yes asked for earlier, and symlinks, which Git for Windows does not write.
+- **Numbers:** 27 products, each kind, look and target, equal to the ones of the old way apart from the named changes. From the command to a green check in 32 and 29 seconds (`docs/plans/tpl-3/notes.md`). fnt had six jobs on GitHub for 12 seconds of tests.
+- **Went wrong:** the old rule called a step with no number 60 seconds long, so the smallest repo got the most machines for its work. The first form of the carried engines did not render, and the comparison with the old way found it; it also found one empty line in the first page of an app.
+- **Picture:** none.
