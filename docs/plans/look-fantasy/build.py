@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""The page of the three directions, one file and no request.
+"""The two pages, each one file and no request: page.html (three directions) and paper.html (three grave versions of the third).
 
-    python3 docs/plans/look-fantasy/build.py            writes page.html
-    python3 docs/plans/look-fantasy/build.py --check    exit 1 when page.html is not the one that the sources give
+    python3 docs/plans/look-fantasy/build.py            writes page.html and paper.html
+    python3 docs/plans/look-fantasy/build.py --check    exit 1 when one of them is not the one that the sources give
 
-The surfaces in img/ come from forged.py, window.py and paper.py; the small pictures at the top from shots.mjs. Needs Python 3.11."""
+The surfaces in img/ come from forged.py, window.py, paper.py and grave.py; the small pictures at the top from shots.mjs. Needs Python 3.11."""
 import base64
 import re
 import sys
@@ -36,6 +36,34 @@ DIRECTIONS = [
     }),
 ]
 PICK = "3.</b> On is a hole with a lamp behind it, so the light is part of the material, and words stay the easiest to read."
+VERSIONS = [
+    ("A", "Ink and bone", "One heavy sheet, and a press with no ink: the forms are only relief, and what is on is a slit that a knife has cut.", {
+        "The rule": "What stands up you press. What lies deep you write in or read. Only the first button has ink.",
+        "The light": "Hardly any. A lamp far behind the sheet, seen through cuts of 3 px. What is off is only a line in the relief, with no ink.",
+        "The carving": "All of it is there, but blind: no colour, only shadow and shine.",
+        "What stays": "Moon: a pale sheet, its seas are fine lines, an inked sheet covers it. Dial: a ring of old brass on paper, one cut for each step. Serpent: in relief, with eight loops. Arches: one, two or three arches stand in each other, and their lines are the cuts.",
+        "Cost": "Small to medium. {n} pictures on this page, {kb} kB, and most are only edges.",
+        "Weak": "It is pressed more than it is cut. By night the relief is faint, and a hurried eye needs the slit.",
+    }),
+    ("B", "Boards and vellum", "Boards of an old binding, in slate and oxblood, with narrow windows cut in them: behind the windows is a skin of vellum, and behind the skin is the lamp.", {
+        "The rule": "Boards you press. Oxblood is only for the first button. On vellum you read and write. Brass you turn and slide.",
+        "The light": "Low, from the left, through the skin: one sees its clouds. It fades to the right.",
+        "The carving": "It becomes knife work: narrow windows, each with a job. In the slider and the dial one window is one step.",
+        "What stays": "Moon: vellum, and a board with rings goes before it. Dial: a whole disc of plain turned brass. Serpent: a strip of vellum with eight loops, its scales are drawn. Arches: one, two or three narrow windows, each of the same width, under one line.",
+        "Cost": "Medium. {n} pictures on this page, {kb} kB. A new part is mostly boards and windows that are there.",
+        "Weak": "One of two art directors saw the menu of a game in it, before the last repair. The leather look is flatter now, but the risk stays.",
+    }),
+    ("C", "Bark and moss", "Dark sheets of card, one on the other, and each window is cut in steps: one looks down through moss and bark to the light.", {
+        "The rule": "One flat card you press. A window that goes down in steps shows a state. Bark is first, moss is second.",
+        "The light": "It lies deep, at the lowest sheet. The edges of the steps that look to the lamp catch a little of it.",
+        "The carving": "It becomes depth: three sheets, exact edges, a real shadow at each step. A plant is there only where it counts: one pair of leaves in the slider, one needle in the dial.",
+        "What stays": "Moon: pale, a sheet of moss covers it. Dial: plain turned brass in a deep ring. Serpent: a strip of bark with eight loops. Arches: the window opens one third, two thirds, or all.",
+        "Cost": "Medium. {n} pictures on this page, {kb} kB. One script cuts each window, whatever its form.",
+        "Weak": "Dark in both modes. The frond in the slider is the last bit of illustration.",
+    }),
+]
+PICK_PAPER = "A.</b> It is the only one that two art directors both called grave, and it costs the least."
+FOOT_PAPER = "Fonts: EB Garamond, Ibarra Real Nova, Libre Caslon Text, DM Sans, Space Mono, all with the Open Font License. The handpan makes no sound here."
 FOOT = "Fonts: Grenze, Amarante, Alegreya, DM Sans, Space Mono, all with the Open Font License. The handpan makes no sound here."
 
 
@@ -54,7 +82,7 @@ def inline(css):
     return ".look { " + " ".join(f"{names[u]}: url({data(HERE / u)});" for u in many) + " }\n" + re.sub(r"\n\s*\n+", "\n", css)
 
 
-def look(n):
+def look(n, kind=""):
     notes = [("D", 3), ("A", 3), ("B♭", 3), ("C", 4), ("D", 4), ("E", 4), ("F", 4), ("G", 4), ("A", 4)]
     fields = "".join(
         f'<button class="f{" mid" if i == 0 else ""}" style="--turn:{0 if i == 0 else ((i - 1) // 2 + .5) / 8 * (1 if i % 2 == 0 else -1)}"><i class="off"></i><i class="spill"></i><i class="on"></i><span>{a}<sub>{b}</sub></span></button>' for i, (a, b) in enumerate(notes))
@@ -63,26 +91,43 @@ def look(n):
         f'<button class="q" role="switch" aria-checked="{on}"{extra}><span><b>{name}</b><small aria-live="polite">{word}</small></span>{lamp}</button>'
         for name, on, word, extra in (("Drums", "true", "On", ""), ("Bass", "false", "Off", ""), ("Keys", "false", "Next bar", ' data-wait data-next="true"')))
     parts = re.sub(r"<!--.*?-->\n", "", (HERE / "parts.html").read_text("utf-8")).replace("@FIELDS@", fields).replace("@QUEUE@", queue).replace("@", n)
-    return f'<div class="look d{n}"><div class="grid">\n{parts}</div></div>'
+    return f'<div class="look{kind} d{n}"><div class="grid">\n{parts}</div></div>'
 
 
-def page():
-    css = "\n".join((HERE / f).read_text("utf-8") for f in ("page.css", "base.css", "1-forged.css", "2-window.css", "3-paper.css"))
+def facts_of(css, facts):
+    used = {u for u in re.findall(r"url\((img/[^)]+)\)", (HERE / css).read_text("utf-8"))}
+    size = {"{n}": str(len(used)), "{kb}": str(round(sum((HERE / u).stat().st_size for u in used) / 1000))}
+    return "".join(f"<div><dt>{k}</dt><dd>{re.sub(r'{n}|{kb}', lambda m: size[m[0]], v)}</dd></div>" for k, v in facts.items())
+
+
+def make(template, sheets, items, pick, foot, kind=""):
+    css = "\n".join((HERE / f).read_text("utf-8") for f in ("page.css", "base.css", *sheets))
     body = ""
-    for n, name, idea, facts in DIRECTIONS:
-        used = {u for u in re.findall(r"url\((img/[^)]+)\)", (HERE / next(HERE.glob(f"{n}-*.css"))).read_text("utf-8"))}
-        size = {"{n}": str(len(used)), "{kb}": str(round(sum((HERE / u).stat().st_size for u in used) / 1000))}
-        dl = "".join(f"<div><dt>{k}</dt><dd>{re.sub(r'{n}|{kb}', lambda m: size[m[0]], v)}</dd></div>" for k, v in facts.items())
-        body += f'<section id="d{n}"><h2><b>{n}</b> {name}</h2><p class="idea">{idea}</p>\n{look(n)}\n<dl class="facts">{dl}</dl></section>\n'
-    out = (HERE / "page.template").read_text("utf-8")
-    for key, value in {"CSS": inline(css), "DIRECTIONS": body, "JS": (HERE / "look.js").read_text("utf-8"), "PICK": PICK, "FOOT": FOOT, **{f"SHOT{n}": data(p) if (p := HERE / f"pick-{n}.jpg").exists() else "data:," for n in "123"}}.items():
+    for n, name, idea, facts in items:
+        own = next(f for f in sheets if f.startswith(n.lower() + "-"))
+        body += f'<section id="d{n.lower()}"><h2><b>{n}</b> {name}</h2><p class="idea">{idea}</p>\n{look(n.lower(), kind)}\n<dl class="facts">{facts_of(own, facts)}</dl></section>\n'
+    out = (HERE / template).read_text("utf-8")
+    values = {"CSS": inline(css), "DIRECTIONS": body, "JS": (HERE / "look.js").read_text("utf-8"), "PICK": pick, "FOOT": foot}
+    for p in ("1", "2", "3", "a", "b", "c"):
+        values["SHOT" + p.upper()] = data(HERE / f"pick-{p}.jpg") if (HERE / f"pick-{p}.jpg").exists() else "data:,"
+    for key, value in values.items():
         out = out.replace(f"@@{key}@@", value)
     return out
 
 
+def pages():
+    return {
+        "page.html": make("page.template", ("1-forged.css", "2-window.css", "3-paper.css"), DIRECTIONS, PICK, FOOT),
+        "paper.html": make("paper.template", ("grave.css", "a-blind.css", "b-vellum.css", "c-bark.css"), VERSIONS, PICK_PAPER, FOOT_PAPER, " gr"),
+    }
+
+
 if __name__ == "__main__":
-    html, file = page(), HERE / "page.html"
-    if "--check" in sys.argv:
-        sys.exit(0 if file.exists() and file.read_text("utf-8") == html else "page.html is old: run build.py")
-    file.write_text(html, "utf-8")
-    print(f"page.html {len(html.encode()) / 1e6:.2f} MB")
+    for name, html in pages().items():
+        file = HERE / name
+        if "--check" in sys.argv:
+            if not file.exists() or file.read_text("utf-8") != html:
+                sys.exit(f"{name} is old: run build.py")
+            continue
+        file.write_text(html, "utf-8")
+        print(f"{name} {len(html.encode()) / 1e6:.2f} MB")

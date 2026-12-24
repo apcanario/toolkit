@@ -70,7 +70,10 @@ for (const look of document.querySelectorAll('.look')) {
   title.addEventListener('input', () => { head.textContent = title.value || 'No title'; });
 
   const pager = one('.t-pager');
-  const go = d => { const at = clamp(+pager.dataset.at + d, 1, 5); pager.dataset.at = at; pager.style.setProperty('--p', (at - 1) / 4); one('output', pager).textContent = `${at} of 5`; one('.back', pager).setAttribute('aria-disabled', at === 1); one('.next', pager).setAttribute('aria-disabled', at === 5); };
+  // the dark part of the moon: its right limb, and the line where the light ends
+  const phase = p => { const R = 56, c = .5523 * R, k = (2 * p - 1) * R, q = k * .5523; pager.style.setProperty('--phase', `path("M${R} 0C${R + c} 0 ${2 * R} ${R - c} ${2 * R} ${R}C${2 * R} ${R + c} ${R + c} ${2 * R} ${R} ${2 * R}C${R + q} ${2 * R} ${R + k} ${R + c} ${R + k} ${R}C${R + k} ${R - c} ${R + q} 0 ${R} 0Z")`); };
+  phase(.5);
+  const go = d => { const at = clamp(+pager.dataset.at + d, 1, 5); pager.dataset.at = at; pager.style.setProperty('--p', (at - 1) / 4); phase((at - 1) / 4); one('output', pager).textContent = `${at} of 5`; one('.back', pager).setAttribute('aria-disabled', at === 1); one('.next', pager).setAttribute('aria-disabled', at === 5); };
   one('.back', pager).addEventListener('click', () => go(-1)); one('.next', pager).addEventListener('click', () => go(1));
 
   // the pan: a hit at the touch, and at each field that a finger slides to

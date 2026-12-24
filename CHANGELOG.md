@@ -5,6 +5,7 @@
 - The surfaces are worked out by scripts from height fields (`light.py`, `forged.py`, `window.py`, `paper.py`), 82 pictures in `img/`. `build.py` makes the page, `build.py --check` says if it is old.
 - `check.mjs` measures the page: sizes of the controls, the contrast of each word on the pixels behind it, three surfaces in grey, each part by touch, no request, 360 to 1280 px.
 - Fonts from files, all with the Open Font License: Grenze, Amarante, Alegreya.
+- **Second round:** Pedro took 3, cut paper, "but less cartoonish". `docs/plans/look-fantasy/paper.html` has three grave versions of it: A ink and bone (blind embossing, a slit of light), B boards and vellum (narrow windows, a lamp behind the skin), C bark and moss (windows cut in steps). `grave.py` draws the surfaces, 97 pictures; `check.mjs paper` and `shots.mjs <folder> paper` are for this page. Fonts, same licence: EB Garamond, Ibarra Real Nova, Libre Caslon Text.
 
 ## 2026-12-24 — Step TPL-2: the template makes a site of many pages, and an engine with no screen (no version)
 - `copier.yml`: two more kinds, `site` and `engine`. How to start one: `template/README.md`, "A new site" and "A new engine".

@@ -154,7 +154,10 @@ def save(name, colour, alpha=None, q=80, size=None):
     print(f"{name:18} {im.size[0]:4} x {im.size[1]:<4} {p.stat().st_size / 1000:6.1f} kB")
 
 
-def serpent(size, R=.360, A=.106, half=.0235, node=.018, twist=1.):
+HEAD = ([0, .35, 1.2, 2.4, 3.6, 5.2, 7.5, 12], [.42, .74, 1.02, 1.42, 1.46, .98, .88, 1])  # neck, cheeks and nose: how wide, from the nose on
+
+
+def serpent(size, R=.360, A=.106, half=.0235, node=.018, twist=1., head=HEAD):
     """One serpent that makes eight loops, one round each field of the pan (the circle of ui/lib/instruments/handpan.css). It goes round two times. At the top it does
     not cross itself: there the head comes to the tail. Gives the line, its half width and how high it lies (-1 to 1), in CSS px."""
     n = 5200
@@ -175,10 +178,9 @@ def serpent(size, R=.360, A=.106, half=.0235, node=.018, twist=1.):
     p = np.c_[size / 2 + size * r * np.sin(th), size / 2 + size * r * np.cos(th)]
     p = nd.gaussian_filter1d(p, 75, axis=0, mode="nearest")
     w = size * half * (.30 + .70 * np.clip(k / .22, 0, 1) ** .7)
-    # neck, cheeks and nose
     way = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
     u = (way[-1] - way) / (size * half)
-    w = w * np.interp(u, [0, .35, 1.2, 2.4, 3.6, 5.2, 7.5, 12], [.42, .74, 1.02, 1.42, 1.46, .98, .88, 1])
+    w = w * np.interp(u, *head)
     return p, w, z, way, u
 
 

@@ -1,8 +1,9 @@
 # Next
 
 **Three directions for fantasy (2026-12-24, step LOOK-fantasy):** `docs/plans/look-fantasy/page.html`. Nothing is built.
-- Pedro picks 1 (worn iron), 2 (leaded glass) or 3 (cut paper). The proposal is 3. Then a new row builds that one in `ui/concepts/fantasy/`: 12 parts, 8 instruments.
-- To change a drawing: the CSS of the direction, or `python3 docs/plans/look-fantasy/forged.py <name>` (also `window.py`, `paper.py`) for a picture; then `build.py`, `check.mjs`, and `shots.mjs <folder> pick` for the small pictures at the top.
+- Pedro took 3, cut paper, "but less cartoonish". The second round is `docs/plans/look-fantasy/paper.html`: he picks A (ink and bone), B (boards and vellum) or C (bark and moss). The proposal is A. Then a new row builds that one in `ui/concepts/fantasy/`: 12 parts, 8 instruments.
+- Open in the second round: A is pressed more than cut, and its relief is faint by night; one of two art directors saw the menu of a game in B, before its last repair; nobody but the maker has seen the last repair.
+- To change a drawing: the CSS of the direction, or `python3 docs/plans/look-fantasy/forged.py <name>` (also `window.py`, `paper.py`, `grave.py`) for a picture; then `build.py`, `check.mjs`, and `shots.mjs <folder> pick` for the small pictures at the top.
 - Open in each direction: in 3 the brass of the dial is small and dull; 1 is the nearest to the menu of a game and costs the most; in 2 the plaster by day is busy behind small words. The serpent covers a part of each outer note, as it does today.
 - Not seen: a real phone, Safari, press and hold with a real finger, a screen reader.
 

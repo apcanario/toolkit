@@ -1,15 +1,16 @@
-// Measures the page: node docs/plans/look-fantasy/check.mjs   exit 1 when something is wrong
+// Measures the page: node docs/plans/look-fantasy/check.mjs [paper]   exit 1 when something is wrong
 // Sizes of the controls, the contrast of each word on the pixels behind it, the three surfaces in grey, the parts by touch, no request, no scroll to the side.
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
+const paper = process.argv.includes('paper'), names = paper ? ['a', 'b', 'c'] : [1, 2, 3];
 const here = dirname(fileURLToPath(import.meta.url)), bad = [], browser = await chromium.launch();
 const open = async (width, day) => {
   const page = await browser.newPage({ viewport: { width, height: 844 }, hasTouch: true, isMobile: true });
   page.on('request', r => { if (!/^(data|file|blob):/.test(r.url())) bad.push('request ' + r.url()); });
   page.on('pageerror', e => bad.push('error ' + e.message));
-  await page.goto('file://' + here + '/page.html'); await page.evaluate(() => document.fonts.ready);
+  await page.goto('file://' + here + (paper ? '/paper.html' : '/page.html')); await page.evaluate(() => document.fonts.ready);
   if (day) await page.tap('#mode');
   await page.addStyleTag({ content: '#bar { position: static !important } * { transition: none !important }' });
   return page;
@@ -45,7 +46,7 @@ async function measure(day) {
   }
   console.log(mode, 'least contrast', JSON.stringify(least));
   // the surfaces in grey, L* of their middle
-  const spots = { d1: { leather: ['.t-switch', .3, .05], iron: ['.t-buttons .second', .24, .5], parchment: ['.t-card', .5, .66] }, d2: { plaster: ['.t-switch', .4, .5], lead: ['.t-buttons .second', .5, .03], glass: ['.t-buttons .second', .16, .5] }, d3: { sheet: ['.t-switch', .4, .5], card: ['.t-buttons .second', .16, .5], tissue: ['.t-switch .sw:nth-child(2) .lamp', .82, .6] } };
+  const spots = paper ? { da: { paper: ['.t-switch', .4, .5], ink: ['.t-buttons .main', .2, .5] }, db: { ground: ['.t-switch', .4, .5], slate: ['.t-buttons .second', .2, .5], oxblood: ['.t-buttons .main', .2, .5] }, dc: { ground: ['.t-switch', .4, .5], bark: ['.t-buttons .main', .2, .5], moss: ['.t-buttons .second', .2, .5] } } : { d1: { leather: ['.t-switch', .3, .05], iron: ['.t-buttons .second', .24, .5], parchment: ['.t-card', .5, .66] }, d2: { plaster: ['.t-switch', .4, .5], lead: ['.t-buttons .second', .5, .03], glass: ['.t-buttons .second', .16, .5] }, d3: { sheet: ['.t-switch', .4, .5], card: ['.t-buttons .second', .16, .5], tissue: ['.t-switch .sw:nth-child(2) .lamp', .82, .6] } };
   for (const [d, s] of Object.entries(spots)) {
     const v = {};
     for (const [n, [q, fx, fy]] of Object.entries(s)) {
@@ -54,7 +55,7 @@ async function measure(day) {
       const y = L(c); v[n] = Math.round(y > .008856 ? 116 * Math.cbrt(y) - 16 : 903.3 * y);
     }
     const o = Object.values(v).sort((a, b) => a - b); console.log(mode, d, 'grey', JSON.stringify(v));
-    if (Math.min(o[1] - o[0], o[2] - o[1]) < 9) bad.push(`${mode} ${d}: two surfaces are nearly one grey ${JSON.stringify(v)}`);
+    if (o.some((g, i) => i && g - o[i - 1] < 9)) bad.push(`${mode} ${d}: two surfaces are nearly one grey ${JSON.stringify(v)}`);
   }
   await page.close();
 }
@@ -85,7 +86,7 @@ async function wide(width) {
   for (const c of cut) bad.push(`${width} px: words go out of ${c}`);
   await page.close();
 }
-await Promise.all([measure(false), measure(true), touch(1), touch(2), touch(3), wide(360), wide(390), wide(430), wide(1280)]);
+await Promise.all([measure(false), measure(true), ...names.map(touch), wide(360), wide(390), wide(430), wide(1280)]);
 await browser.close();
 console.log(bad.length ? bad.join('\n') : 'all right');
 process.exit(bad.length ? 1 : 0);

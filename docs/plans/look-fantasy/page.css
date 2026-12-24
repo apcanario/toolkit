@@ -15,3 +15,4 @@ main > section { margin-top: 34px; } main h2 { margin: 0 auto; font-size: 25px; 
 .card h2 { font-size: 21px; margin-bottom: 10px; } .wrap { overflow-x: auto; } table { border-collapse: collapse; min-width: 520px; background: #131316; border-radius: 8px; font-size: 15px; line-height: 1.35; } th, td { padding: 9px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid #2a2a30; } thead th { color: #ff6b6b; } tbody th { font-weight: 500; width: 132px; } footer { padding-block: 24px 48px; font-size: 14px; color: #cfcac2; }
 .grey .look { filter: grayscale(1); }
 @media (max-width: 380px) { #bar { gap: 4px; padding-inline: 4px; } #bar :is(a, button) { min-width: 44px; padding-inline: 5px; font-size: 14px; } }
+.four { grid-template-columns: 1fr 1fr 1fr .72fr; align-items: end; gap: 6px; } .four a { align-self: stretch; } .before { display: block; padding: 6px; font-size: 13px; color: #cfcac2; }
