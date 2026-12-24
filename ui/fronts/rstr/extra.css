@@ -1,50 +1,28 @@
-/* rstr, the parts beside the switchboard: the quiet machine alone, plates with round corners and no poster. A plate that is done is lit and has its edge, as a chosen one in components.css. */
-.x-g { position: relative; display: block; padding: 12px; }
-.x { position: relative; width: 100%; height: 100%; display: grid; align-content: center; gap: 6px; }
-/* the slider with ticks: ten steps, and those that the value has passed are full */
-.x-slide { display: grid; grid-template: auto 44px / minmax(0, 1fr) auto; align-items: baseline; }
-.x-way { --t: 26px; --way: 90deg; --from: 0%; grid-column: 1 / -1; position: relative; height: 44px; }
-.x-range { -webkit-appearance: none; appearance: none; position: relative; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; }
-.x-range::-webkit-slider-runnable-track { height: 44px; }
-.x-range:disabled { opacity: .4; cursor: default; }
-.x-ticks { --step: calc((100% - 2px) / 10); position: absolute; left: calc(var(--t) / 2 - 1px); right: calc(var(--t) / 2 - 1px); }
-.x-ticks, .x-ticks::before { background: repeating-linear-gradient(90deg, var(--mark) 0 2px, transparent 2px var(--step)); }
-.x-ticks::before { --mark: var(--past); content: ""; position: absolute; inset: 0; clip-path: inset(0 calc((1 - var(--at)) * 100% - 1px) 0 0); }
+/* rstr, the parts beside the switchboard: the quiet machine alone, plates on the tile and no poster. Most of it is in components.css already (.key, .main, .field, .slip, .mark, .range); here is where it stands, and what only these parts have:
+   the ticks of a slider, a hold that is inked in three pieces, and the words of a sheet that lies in its window. */
+.x-g { display: block; padding: 10px; } .x { width: 100%; height: 100%; display: grid; align-content: center; gap: 6px; }
+/* the slider with ticks: ten steps, and those that the value has passed have ink and are longer */
+.x-slide { padding: 0 6px; } .x-way { position: relative; margin-top: 2px; } .x-way > .x-range { margin: 0; }
+.x-ticks { --step: calc((100% - 2px) / 10); position: absolute; inset: 37px 10px auto; height: 5px; color: var(--ink-3); transition: height var(--time); } .x-ticks, .x-ticks::before { background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px var(--step)); }
+.x-ticks::before { content: ""; position: absolute; inset: 0 0 -5px; color: var(--ink); clip-path: inset(0 calc((1 - var(--at)) * 100% - 1px) 0 0); } .x-slide[data-held] .x-ticks { height: 8px; }
 /* from right to left: the finger drags from the right, so the fill and the steps that are passed begin there */
-.x-way:dir(rtl) { --way: -90deg; --from: 100%; } .x-way:dir(rtl) .x-ticks::before { clip-path: inset(0 0 0 calc((1 - var(--at)) * 100% - 1px)); }
-/* the rows */
-.x-tick, .x-hold { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; text-align: start; }
-.x-box { flex: none; position: relative; }
-.x-fill { align-content: stretch; } .x-groups { align-content: start; gap: 10px; } .x-rows { list-style: none; margin: 0; padding: 0; } .x-head { margin: 0; }
-.x-more::after { content: ""; display: inline-block; width: 12px; height: 12px; margin-inline-start: 9px; vertical-align: -1px; background: currentColor; clip-path: polygon(50% 18%, 100% 68%, 88% 80%, 50% 42%, 12% 80%, 0 68%); rotate: 180deg; }
-.x-row > button, .x-more { display: block; width: 100%; min-height: 44px; text-align: start; }
-.x-line { display: grid; grid-template-columns: minmax(0, 1fr) 44px 44px 44px; gap: 6px; } .x-new { grid-template-columns: minmax(0, 1fr) auto; }
-.x-field { width: 100%; height: 48px; margin: 0; }
-.x-sq { display: grid; place-items: center; min-height: 44px; padding: 0; }
-.x-sq::before { content: ""; width: 14px; height: 14px; background: currentColor; clip-path: polygon(50% 18%, 100% 68%, 88% 80%, 50% 42%, 12% 80%, 0 68%); } .x-down::before { rotate: 180deg; } .x-gone::before { clip-path: polygon(10% 0, 50% 40%, 90% 0, 100% 10%, 60% 50%, 100% 90%, 90% 100%, 50% 60%, 10% 100%, 0 90%, 40% 50%, 0 10%); }
-/* held: the line at the foot is as long as the hold has lasted, half a second or what data-hold says */
-.x-hold { background-repeat: no-repeat; background-position: 0 100%; } .x-hold:active { transition: background-size .5s linear !important; } .x-hold[data-hold="700"]:active { transition-duration: .7s !important; }
-.x-hold { -webkit-touch-callout: none; }
+.x-way:dir(rtl) { --way: -90deg; } .x-way:dir(rtl) .x-ticks::before { clip-path: inset(0 0 0 calc((1 - var(--at)) * 100% - 1px)); }
+/* rows to tick, and a list to edit */
+.x-list, .x-lines { gap: 3px; } .x-tick { min-height: 48px; } .x-hold { min-height: 48px; }
+.x-line { display: grid; grid-template-columns: minmax(0, 1fr) 44px 44px 44px; gap: 3px; } .x-new { grid-template-columns: minmax(0, 1fr) auto; padding-top: 6px; } .x-line > .x-sq { padding: 0; }
+.x-line > .x-add { width: auto; min-height: 48px; padding: 0 20px; letter-spacing: .08em; border-radius: var(--radius-seg); }
+/* groups: a caption, its plates, and the quiet button for the rest */
+.x-fill { align-content: stretch; } .x-groups { align-content: start; gap: 10px; } .x-head { padding-bottom: 5px; font-weight: 500; } .x-rows { display: grid; gap: 3px; list-style: none; }
+.x-row > button { display: block; width: 100%; min-height: 44px; padding: 4px 14px; font-size: 15px; line-height: 19px; text-align: start; background: var(--inner); border-radius: var(--radius-seg); transition: border-radius var(--time), background-color var(--time); }
+.x-row > button:active { border-radius: 24px; background: var(--on); box-shadow: inset 0 0 0 3px var(--ink); } .x-row > button:focus-visible { outline: 2.5px solid var(--ink); outline-offset: -4px; } @media (hover: hover) { .x-row > button:hover:not(:active) { background: var(--on); box-shadow: inset 0 0 0 var(--edge-width) var(--hair); } }
+.x-more { min-height: 44px; padding: 0 14px; font-size: 14px; }
+/* held: the three pieces at the foot get their ink one after the other, for as long as the hold lasts: half a second, or what data-hold says */
+.x-hold { position: relative; font-weight: 700; font-size: 15px; -webkit-touch-callout: none; }
+.x-hold::after { --cut: #000 0 calc((100% - 6px) / 3), #0000 0 calc((100% - 6px) / 3 + 3px); content: ""; position: absolute; inset: auto 26px 5px; height: 3px; background: linear-gradient(currentColor 0 0) 0 0 / 0 100% no-repeat, color-mix(in srgb, currentColor 34%, transparent); -webkit-mask: repeating-linear-gradient(90deg, var(--cut)); mask: repeating-linear-gradient(90deg, var(--cut)); }
+.x-hold:dir(rtl)::after { background-position: 100% 0; } .x-hold:active::after { background-size: 100% 100%; transition: background-size .5s linear; } .x-hold[data-hold="700"]:active::after { transition-duration: .7s; }
 /* fitted words: the size here is the largest one */
-.x-fits { grid-template-columns: 1.5fr 1fr; } .x-fit { min-height: 48px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
-/* hidden controls: a fade, and then no touch and no focus */
-.x-see { align-content: stretch; } .x-hide { display: grid; grid-template-rows: minmax(0, 1fr) auto; } .x-hide > [data-keep] { grid-row: 1; } .x-hide > button { grid-row: 2; justify-self: end; min-height: 44px; }
-.x-hide > button { transition: opacity .3s, visibility 0s; } .x-hide[data-hidden] > button { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
-/* the drawing */
-.x-name { font-weight: 700; font-size: 15px; } .x-value { font: 500 16px/1.2 var(--caption); }
-.x-g:has(.x-slide) { padding: 6px; } .x:has(> .x-slide) { padding: 12px 16px; background: var(--plate); border-radius: var(--radius-plate); }
-.x-range { background: linear-gradient(var(--way), var(--ink) calc(13px + var(--at) * (100% - 26px)), var(--ink-3) 0) 0 12px / 100% 4px no-repeat; } .x-range::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: 1px; border-radius: 50%; border: 4px solid var(--plate); background: var(--ink); } .x-range::-moz-range-thumb { box-sizing: border-box; width: 26px; height: 26px; border-radius: 50%; border: 4px solid var(--plate); background: var(--ink); }
-.x-ticks { --mark: var(--ink-3); --past: var(--ink); top: 34px; height: 6px; } .x-slide[data-held] .x-range::-webkit-slider-thumb { border-radius: 8px; border-width: 1px; } .x-slide[data-held] .x-range::-moz-range-thumb { border-radius: 8px; border-width: 1px; }
-.x-range:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 10px; }
-:is(.x-tick, .x-more, .x-sq, .x-add, .x-hold, .x-fit, :where(.x-row, .x-hide) > button) { padding: 0 14px; font: 500 15px/1.3 var(--sans); color: var(--ink); background-color: var(--plate); border: 0; border-radius: var(--radius); transition: border-radius var(--time), background-color var(--time); }
-:is(.x-tick, .x-more, .x-sq, .x-add, .x-hold, .x-fit, :where(.x-row, .x-hide) > button):hover { background-color: var(--on); box-shadow: inset 0 0 0 var(--edge-width) var(--hair); } :is(.x-tick, .x-more, .x-sq, .x-add, .x-hold, .x-fit, :where(.x-row, .x-hide) > button):active { border-radius: 24px; background-color: var(--on); box-shadow: inset 0 0 0 3px var(--ink); } :is(.x-tick, .x-more, .x-sq, .x-add, .x-hold, .x-fit, :where(.x-row, .x-hide) > button):is(:disabled, [aria-disabled="true"]) { color: var(--off); cursor: default; } :is(.x-tick, .x-more, .x-sq, .x-add, .x-hold, .x-fit, :where(.x-row, .x-hide) > button):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.x-box { width: 24px; height: 24px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px var(--ink-3); } .x-tick[aria-pressed="true"] { background-color: var(--on); font-weight: 700; box-shadow: inset 0 0 0 var(--edge-width) var(--edge); } .x-tick[aria-pressed="true"] .x-box { background: var(--ink); } .x-tick[aria-pressed="true"] .x-box::after { content: ""; position: absolute; left: 8.5px; top: 4px; width: 6px; height: 12px; border: solid var(--ground); border-width: 0 2.5px 2.5px 0; rotate: 42deg; }
-.x-head { padding-inline-start: 14px; font: 500 12px/2 var(--caption); color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; } .x-rows { display: grid; gap: 1px; border-radius: var(--radius); overflow: hidden; } .x-row > button { border-radius: 0; } .x-row > button:active { border-radius: 14px; } .x-row > button:focus-visible { outline-offset: -4px; } .x-more { width: auto; margin-top: 6px; background-color: var(--on); font-size: 13px; }
-.x-field { padding: 0 14px; font: 500 16px/1.35 var(--sans); color: var(--ink); background: var(--well); border: 1.5px solid var(--ink-3); border-radius: var(--radius); } .x-field:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
-.x-sq { padding: 0; } .x-add { background-color: var(--main); color: var(--on-main); font-weight: 700; padding: 0 22px; } .x-add:is(:hover, :active) { background-color: var(--main); color: var(--on-main); box-shadow: inset 0 0 0 3px var(--main), inset 0 0 0 4.5px var(--on-main); }
-.x-hold { background-image: linear-gradient(var(--ink), var(--ink)); background-size: 0 4px; } .x-hold:active { background-size: 100% 4px; border-radius: var(--radius); } .x-hold { padding: 0 16px; font-weight: 700; letter-spacing: -.01em; }
-.x-fit { font: 700 25px/1 var(--swiss); letter-spacing: -.03em; }
-.x-hide > [data-keep] { padding: 6px 8px; font: 700 34px/1 var(--swiss); letter-spacing: -.04em; text-wrap: balance; } .x-hide > button { padding: 0 28px; }
-/* a finger is on the slider: the marks grow */
-.x-slide[data-held] .x-ticks { height: 14px; }
-@media (prefers-reduced-motion: reduce) { .x-g *, .x-g *::before, .x-g *::after { transition-property: opacity, visibility, background-color, color !important; } .x-hold:active { transition: none !important; } }
+.x-fits { grid-template-columns: 1.5fr 1fr; } .x-fit { display: block; padding: 0 12px; overflow: hidden; text-overflow: ellipsis; font: 700 25px/1.2 var(--sans); letter-spacing: -.02em; }
+/* hidden controls: a fade, and then no touch and no focus. What stays is the sheet in its window */
+.x-see { align-content: stretch; } .x-hide { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; } .x-hide > [data-keep] { grid-row: 1; padding: 12px 14px; font: 700 28px/1.12 var(--sans); letter-spacing: -.02em; text-wrap: balance; background: var(--ground); box-shadow: 0 0 0 1px var(--hair); }
+.x-hide > button { grid-row: 2; justify-self: end; min-height: 48px; padding: 0 28px; font-size: 15px; background: var(--inner); border-radius: var(--radius-seg); transition: opacity .3s, visibility 0s; } .x-hide[data-hidden] > button { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+.x-hide > button:active { border-radius: 24px; background: var(--on); box-shadow: inset 0 0 0 3px var(--ink); } .x-hide > button:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 2px; } @media (hover: hover) { .x-hide > button:hover:not(:active) { background: var(--on); box-shadow: inset 0 0 0 var(--edge-width) var(--hair); } }
