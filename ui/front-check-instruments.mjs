@@ -127,7 +127,13 @@ export async function instrument(tab, job) {
 
   // the hand. Pictures say how much of it one sees; boxes say that nothing moves under it
   await play('Rest', 3000);
-  const still = await tab.shot(clip), hit = async many => { const at = await play('Down', many); await wait(60); const now = await tab.shot(clip); return { at, now, share: changed(still, now, whole(clip), 60) / area, seen: changed(still, now, whole(clip), 16) }; };
+  const still = await tab.shot(clip), hit = async many => {
+    const at = await play('Down', many);
+    let now, seen = 0;
+    // a light can be between two moments of its way when the picture is taken
+    for (let i = 0; i < 4 && seen < SEEN; i++) { await wait(50); now = await tab.shot(clip); seen = changed(still, now, whole(clip), 16); }
+    return { at, now, share: changed(still, now, whole(clip), 60) / area, seen };
+  };
   const one = await hit(false);
   if (one.seen < SEEN) say('state', 'one does not see the finger', { state: 'down', element: one.at[0].name, box: one.at[0] });
   await snap();

@@ -5,9 +5,9 @@
 .spot { border: var(--weight) solid var(--line); background: var(--ground); font-weight: var(--strong); }
 .spot[data-centre] { font-size: var(--large); }
 .octave { font-size: .75em; font-weight: 400; color: var(--soft); }
-.ring { position: absolute; inset: 0; border: 4px solid var(--accent); border-radius: 50%; opacity: 0; }
+.ring { position: absolute; inset: 0; border: 4px solid var(--accent); border-radius: 50%; opacity: 0; transition: opacity .4s ease-in; }
 .spot[data-hit="app"] > .ring { border-width: 2px; }
-.spot[data-down] > .ring { opacity: 1; }
+.spot[data-down] > .ring { opacity: 1; transition: none; } /* it stays as long as the finger, and then it goes */
 @media (hover: hover) { .spot:hover { background: var(--wash); } }
 .spot:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .pan[aria-disabled="true"] .spot { border-style: dashed; }
