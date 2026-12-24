@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24 — Step DS-0: the showcase, reviewed (no version)
+- `docs/plans/ds-0/review.html`: ten findings with pictures, the matrix of 20 parts in 14 looks with two marks in each cell, a card for each look, the missing parts, the rulings, and nine rows that are proposed. One file, dark, no request. No part, no look and no test is changed.
+- `docs/plans/ds-0/measure.csv`: for 518 controls the box of the target, of the ink, and the share of the tile. `shots.mjs` beside it makes the pictures and the numbers again, to compare after a repair.
+
 ## 2026-12-24 — v0.29.0 (Step GUARD-2: the guard finds an edited file from the toolkit)
 **A file that the guard locks: each repo with the guard is behind after this.** The paste in `guard/README.md`, "Who updates the guard in a repo". No check is dropped.
 - `guard.py`, step `files`: each file that `ui/take.py` brought is the one of the `lock.json` beside it. Red: edited, missing, a broken lock, a path that leaves its folder. Not a fault: no lock, a `lock.json` of another tool, Windows line ends.

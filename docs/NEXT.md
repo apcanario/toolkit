@@ -1,5 +1,12 @@
 # Next
 
+**The showcase, reviewed (2026-12-24, step DS-0):** `docs/plans/ds-0/review.html`. Nothing is repaired.
+- Pedro reads the page on a phone and says which rows go. The proposed order: A the states that lie, B the plain set that is there already, C the rule for pictures, D one order and one axis, E the right sizes, F select, checkbox, radio, link and danger button, G to I directions for rstr, scifi and fantasy (G may run beside B). He picks the directions; no look is drawn before.
+- Two things for him to say: may a look put the tabs at the top or let the sheet come from the side (row D says yes), and does row F come before batch 4 of `docs/plans/2026-12-23-components.md` (the review says yes).
+- After a repair: `node docs/plans/ds-0/shots.mjs <folder> measure` and compare with `measure.csv`.
+- The front check finds none of the eight states of finding 10. Row A has the two rules that it needs.
+- Not seen: a real phone, motion, Safari, a screen reader. rcl was not beside its app.
+
 **The guard finds an edited file from the toolkit (`v0.29.0`, 2026-12-24, step GUARD-2):** `guard/README.md`, "Files that `take.py` brought". After the merge the conductor rolls it out with the paste of that README; the tag comes from the same script.
 - The rest of step EN: delete `ui/engines.test.mjs`. The CI has `engines/` now, so these tests run two times (6 seconds). It was not done here because another step works in `ui/`.
 - `gate/adopt/taken.mjs` stays useful in an app: it also finds a file that the lock does not name, and a lock that is gone.
