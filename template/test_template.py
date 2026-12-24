@@ -647,7 +647,8 @@ class Engine(Scratch):
     def test_2_the_command_makes_its_file_and_the_gate_finds_a_change_of_it(self):
         self.sh(self.repo, "python3", "-m", "bar_maker", "examples/first.toml", "--out", "out/first.svg")
         self.assertEqual(self.read("out/first.svg"), self.read("examples/first.svg"))
-        self.fault("bar_maker/make.py", lambda b: b.replace(b"WIDE, HIGH, GAP = 320", b"WIDE, HIGH, GAP = 321"), "unit", "test_the_example_gives_its_file")
+        # not 321: Python takes its compiled file again when the size and the second of the change are the same
+        self.fault("bar_maker/make.py", lambda b: b.replace(b"WIDE, HIGH, GAP = 320", b"WIDE, HIGH, GAP = 1320"), "unit", "test_the_example_gives_its_file")
         self.fault("tests/test_make.py", lambda b: b + b"raise SystemExit(3)\n", "unit", '"passed": false')
 
     def test_2b_the_gate_sees_an_example_that_is_markdown(self):
