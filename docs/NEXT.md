@@ -1,5 +1,10 @@
 # Next
 
+**The six engines of esc (2026-12-24, step EN2):** `engines/` now has `clock`, `sound-start`, `stage`, `haptics`, `pitch`, `wake-lock` beside `random`. No release, no tag.
+- esc: its lock names `random.js` only, so `--check` there names the other seven files. After the merge, from `main`: `python3 ui/take.py --engines clock sound-start stage haptics pitch wake-lock --into <esc>/engines`. Tried on a copy: only `lock.json` changes, and `--check` is green.
+- rdr can take six of them (not `random`). The sketch of the whole app is in esc: `docs/plans/esc-1/rdr.mjs`. Here: `docs/plans/en2/rdr.test.mjs`, which the CI does not run.
+- Not seen: a real phone, above all the wake lock of the phone app and the sound after a call.
+
 **rcl, the tenth real look (2026-12-24, step S15):** `ui/fronts/rcl/`, page `docs/plans/s15/rcl.html`, sources of each part `docs/plans/s15/pairs.md`.
 - Pedro opens the page on a phone: is it his app, and are the two solid tones right where the app has many greys?
 - Change a drawing or a value in `docs/plans/s15/rcl.py`, not in the markup; the CSS is written by hand. Then `python3 docs/plans/s15/build.py`, and the pages of all looks (`docs/plans/i2`, `i4`, `i5`), or their tests are red.
