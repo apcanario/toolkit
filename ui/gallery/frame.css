@@ -6,7 +6,8 @@
    content-visibility: a tap pays for the tiles that one sees; on a phone that is half of them. */
 :host { all: initial; display: block; }
 [data-grid] { display: grid; height: 100%; gap: 4px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 230px 214px 214px 214px 214px 214px; }
-[data-item] { display: grid; grid-template: minmax(0, 1fr) 24px / minmax(0, 1fr); gap: 6px; min-width: 0; min-height: 0; contain: size; content-visibility: auto; }
+/* a tile of the board. A button is not one: the days of a thread have the same name */
+[data-item]:where(:not(button)) { display: grid; grid-template: minmax(0, 1fr) 24px / minmax(0, 1fr); gap: 6px; min-width: 0; min-height: 0; contain: size; content-visibility: auto; }
 /* a page rule on * reaches the host, and text values go down from there: each cell begins again. Custom properties (the tokens) still go in */
 /* the colours are what is shown: forced colours and a printer would take the chosen one, the thumb and the icons away */
 [data-cell] { all: initial; forced-color-adjust: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; }
@@ -24,7 +25,7 @@
 }
 @media (min-width: 1000px) {
   [data-grid] { grid-template-areas: "button choice switch slider slider" "tabs tabs sheet disclosure pager" "field card sheet row toast"; grid-template-rows: minmax(226px, 1.1fr) minmax(204px, 1fr) minmax(204px, 1fr); grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  [data-item] { grid-area: var(--item); }
+  [data-item]:where(:not(button)) { grid-area: var(--item); }
 }
 @media (min-width: 1700px) {
   [data-grid] { gap: 12px 20px; grid-template-areas: "button choice switch slider slider tabs" "sheet disclosure disclosure pager field field" "sheet card card row row toast"; grid-template-rows: minmax(226px, 1fr) minmax(214px, 1fr) minmax(214px, 1fr); grid-template-columns: repeat(6, minmax(0, 1fr)); }

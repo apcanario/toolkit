@@ -22,3 +22,5 @@ for (const sheet of grid.querySelectorAll('dialog')) new MutationObserver(() => 
 mount(grid);
 const form = document.getElementById('form')?.shadowRoot;
 if (form) mount(form);
+// a look that draws with a script: the throw of the markup stays, so each visit is the same page
+Object.values(globalThis.switchboardFronts ?? {})[0]?.start(grid);

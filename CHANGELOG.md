@@ -16,6 +16,21 @@ Row F of the review (`docs/plans/ds-0/review.html`): what a stranger looks for f
 - A script that filled in the form in five looks, light and dark, found one fault that no picture showed: in eightbit the input lay over the button that empties it while one typed. Repaired in all looks, with a test.
 - To play: `docs/plans/fix-f/form.html`, one form in each look.
 
+## 2026-12-24 — Step LOOK-rstr: the look rstr is new, "Three strips" (no version)
+- `ui/fronts/rstr/`: all 12 parts, the four tiles of the form and all 13 instruments, light and dark. A poster is cut in three, each strip is of another poster, and chance deals them. On is a sheet with ink, off is its outline. The slider is the one halftone. The old dots, icons and canvas drawings are gone.
+- **`front.js`, the first look with a script of its own**: `start(root)` draws by `data-seed`, `draw(piece, seed)` for markup that waits, `still(html)` for a page with no script (`node ui/gallery/front_still.mjs`). How a part takes a seed in an app: `ui/lib/README.md`, "A look that throws by chance".
+- **The board has one seed**: in the address (`&seed=0C4F-2A19`) and in view while such a look is on, with "New seed" and the way back. `board_build.seed(board)` gives the control.
+- A closed lock (Rain, Wind, Sea) keeps its strip through a new seed. It is not in the address: a page that loads has the strips of its own seed.
+- `node ui/front-check.mjs ui/fronts/rstr --seed 51`: the front check with another throw. `ui/rstr.test.mjs`: 500 seeds with no page. `ui/tests/board-rstr.spec.ts`: seed, locks, words, and that no pixel in the box of a word changes in 200 seeds.
+- Radar, bloom, strip, sphere and thread are drawn again too. What is on a canvas takes its colours from a hidden print beside it (`data-print="radar"` and so on), so it follows the seed.
+- `ui/gallery/frame.css`: the rule for a tile of the board (`[data-item]`) no longer reaches the days of a thread. In each look their words stood too high.
+- `template/tasks.py`: an app with such a look gets its scripts, and `src/main.ts` starts it.
+
+## 2026-12-24 — Step LOOK-rstr: three directions for the look rstr, to pick one (no version)
+- `docs/plans/look-rstr/page.html`: one file, no request, by touch. 1 Three strips, 2 The slot, 3 The wall: the same parts in each (two buttons, field, switch, slider, tabs, card, dial, number, queued switch), light and dark, from a seed. Pedro picks; nothing in `ui/` is changed.
+- A seed deals the whole board: the same seed gives the same pixels, no poster comes two times, and what a person keeps stays. `check.mjs` beside it holds the page to the lists of the review (step DS-0).
+- The letters of the posters are outlines from six free fonts (`glyphs.py`). One font is new, only in that folder: Unbounded, OFL.
+
 ## 2026-12-24 — Step FIX-AB: the states that lied, the group "Form", and the lost tap (no version)
 - **The states of finding 10 of the review (`docs/plans/ds-0/review.html`), repaired:** the letter B of portfolio is seen on a press by day; a wrong value in eightbit has the light out, it does not look "on"; the focus no longer cuts the words in the slider of fantasy and of minimal and in the field of rcl; a pressed one does not look chosen in fantasy (choice, tabs) and rdr (tabs, and the lower row of the choice). Start in minimal moves no other button.
 - **Two new rules in `ui/front-check.mjs`** (`ui/front-check.md`): a focus frame that cuts through a word, and a press that moves another target. The first one found six more frames that the review does not have: the switch of academy, rdr, rlx and wado, the choice of portfolio, the pager of scifi. All are repaired. It found two in the example looks of `design/fixtures/tern/` too.

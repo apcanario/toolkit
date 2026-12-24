@@ -25,7 +25,7 @@ import { mount } from './core.js';
 import { beds, cardOf, diary, garden, kitchen, sectionsOf } from './board_data.js';
 import { finder, listUnder, piano, pottery, week } from './board_tasks.js';
 import { reading } from './board_reading.js';
-import { after, cellsOf, dress, instruments, lock, now, worn } from './board.js';
+import { after, cellsOf, dress, hosts, instruments, lock, now, starts, worn } from './board.js';
 import * as book from './board_book.js';
 import { glide, sound, struck, tone, turned, wake } from './board_sound.js';
 
@@ -106,6 +106,7 @@ if (root && names.length) {
   // on the page the three are one music
   turns.begin(Object.values(boxes).flatMap(box => [...box.shadowRoot.querySelectorAll('[data-part="radar"], [data-part="bloom"], [data-part="strip"]')]));
   const all = Object.values(boxes), cells = all.flatMap(box => cellsOf(box.shadowRoot).map(one => ({ ...one, box })));
+  hosts.push(() => all);
   let near = false, stale = true, struckAt = -Infinity, rest;
   const inView = new Set();
   /** One instrument in the look of now. */
@@ -114,7 +115,7 @@ if (root && names.length) {
     if (one.on !== now.theme) {
       // Safari has no moveBefore: the node that has the focus moves to its new place and loses it (as in show() of board.js)
       const at = one.box.shadowRoot, focus = at.activeElement;
-      cut(at, [...worn(now.theme, one.part), FULL]); dress(one, now.theme); one.on = now.theme;
+      cut(at, [...worn(now.theme, one.part), FULL]); one.stop?.(); one.box.dataset.seed = now.seed; dress(one, now.theme); one.stop = starts(at, now.theme); one.on = now.theme;
       if (focus && at.activeElement !== focus) focus.focus({ preventScroll: true });
     }
     draw(one.cell, now.theme);

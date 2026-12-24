@@ -8,6 +8,7 @@ python3 ui/front-check-live.py <folder>                # <name>-live.html: all p
 node ui/front-check.mjs ui/fronts/<name>...            # exit 0: no fault, 1: faults, 2: it could not run
 node ui/front-check.mjs ui/fronts/rdr --part tabs,row  # while you draw: two parts, some seconds; the tiles of the form too: --part text-field
 node ui/front-check.mjs ui/fronts/* --json
+node ui/front-check.mjs ui/fronts/rstr --seed 51       # a look that throws by chance: another throw than the usual 0C4F-2A19
 cd ui && npx playwright test front-check               # the check itself: a planted fault for each rule
 ```
 

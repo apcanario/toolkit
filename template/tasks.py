@@ -86,7 +86,8 @@ def look_files(name, body):
     text = next(f for f in re.findall(r"[;{]\s*font:\s*([^;}]+)", css) if f.strip() != "inherit")      # the type of its ground
     css += (f"\n/* The page itself, from roles.json. */\nbody {{ margin: 0; background: var(--{GROUND.get(name, roles['ground'])}); color: var(--{roles['text']}); font: {text.strip()}; }}\n"
             f"canvas {{ color: var(--{roles['accent']}); }}\n")
-    return {"look.css": css.encode(), **{n: b for n, b in body.items() if n.startswith(("markup/", "fonts/", "LICENSE"))}}
+    # front.js and what it imports: a look that draws with a script (rstr). The app starts it
+    return {"look.css": css.encode(), **{n: b for n, b in body.items() if n.startswith(("markup/", "fonts/", "LICENSE")) or re.fullmatch(r"[\w-]+\.js", n)}}
 
 
 def take_look(repo, name):

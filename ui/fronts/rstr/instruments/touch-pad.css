@@ -1,13 +1,15 @@
-/* rstr, the touch pad: a poster of one dot screen. The dots stand on their grid and never leave it; where the value is they are large, so a disc comes out of the screen, and a registration cross of the printer stands on it.
-   A finger is the same disc in the second ink, a little out of register, with one hairline round it.
-   From github.com/apcanario/rstr at 96f2673. The dot screen with a focus: src/engine/graphics/dots.ts:19-37. The cross: graphics/crosshairs.ts:33-73. The poster on its stage: src/app/App.tsx, src/app/app.css. The two palettes are in
-   design/: Cobalt, and Klein by night. */
-.bed { background: var(--plate); --sheet: var(--swiss-paper); --type: var(--swiss-ink); --disk: var(--swiss-blue); --second: var(--swiss-red); --on-disk: var(--swiss-paper); }
-:host([data-mode="dark"]) .bed { --sheet: var(--klein); --type: var(--klein-ink); --disk: var(--klein-ink); --second: var(--klein-acid); --on-disk: var(--klein); }
-.print-of { background: var(--sheet); border-radius: var(--radius-poster); box-shadow: var(--lift); }
-.inks { position: absolute; inset: 0; width: 100%; height: 100%; }
-.set-of { padding: 1px 6px; background: var(--sheet); color: var(--type); font: 800 21px/1.1 var(--swiss); letter-spacing: -.045em; }
-.numbers.set-of { font: 400 13px/1.4 var(--caption); letter-spacing: 0; } .numbers > output + output::before { content: " / "; }
-[data-focus] .print-of { outline: 2.5px solid var(--ink); outline-offset: 3px; }
-[data-focus="x"] [data-el="x-label"], [data-focus="y"] [data-el="y-label"] { background: var(--type); color: var(--sheet); }
-.bed[aria-disabled="true"] .print-of { opacity: .5; }
+/* rstr, the touch pad: a poster with no ink. A bar of ink lies over it: it goes from the left side to the hand, and up and down with it, so the picture says both values.
+   A hairline goes on from the ink to the right, another one goes from the foot to the top, and a ring stands at the place. The words are on plates of the machine. The strips: ../front.js.
+   From github.com/apcanario/rstr at 652497f. The poster on its stage: src/app/app.css:20. What is under a finger of the full preview moves with it: src/app/gesture.ts:1. */
+.bed { background: var(--plate); } .glass { background: var(--ground); box-shadow: 0 0 0 1px var(--hair); }
+.base { position: absolute; inset: 0; } .base .dry { transform: none; stroke-width: 1.6; } .bed > .glass > .sheet { box-shadow: none; }
+.band { position: absolute; inset: 0; clip-path: inset(calc((1 - var(--y, .2)) * 100% - 7.5%) calc((1 - var(--x, .5)) * 100%) calc(var(--y, .2) * 100% - 7.5%) 0); } .band .sheet { position: absolute; inset: 0; }
+.hair-x, .hair-y { position: absolute; background: var(--main); box-shadow: 0 0 0 1px var(--on-main); } .hair-x { left: calc(var(--x, 0) * 100%); top: 0; bottom: 0; width: 1px; } .hair-y { bottom: calc(var(--y, 0) * 100%); left: calc(var(--x, 0) * 100%); right: 0; height: 1px; }
+.spot { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 30px; height: 30px; translate: -50% 50%; border-radius: 50%; border: 4px solid var(--main); box-shadow: 0 0 0 1.5px var(--on-main), inset 0 0 0 1.5px var(--on-main); } .spot.of { width: 56px; height: 56px; border-width: 4px; display: none; } .spot.of[data-down] { display: block; }
+.set-of { padding: 3px 9px; border-radius: 9px; background: var(--plate); color: var(--ink); font: 700 15px/20px var(--sans); }
+/* an arrow says the axis of a name */
+[data-el$="-label"].set-of::after { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 1px 2px 8px; border: solid currentColor; border-width: 2px 2px 0 0; rotate: 45deg; } [data-el="y-label"].set-of::after { rotate: -45deg; margin-bottom: -1px; }
+.numbers.set-of { font: 400 14px/20px var(--caption); } .numbers > output + output::before { content: " / "; }
+[data-focus] .glass { outline: 2.5px solid var(--ink); outline-offset: 3px; }
+[data-focus="x"] [data-el="x-label"], [data-focus="y"] [data-el="y-label"] { background: var(--main); color: var(--on-main); } [data-focus="x"] .hair-x { width: 4px; margin-left: -1.5px; } [data-focus="y"] .hair-y { height: 4px; margin-bottom: -1.5px; }
+.bed[aria-disabled="true"] .glass { opacity: .5; }

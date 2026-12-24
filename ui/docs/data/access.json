@@ -158,9 +158,7 @@
     },
     "keys": {
      "state": "none",
-     "by": "ui/tests/undefined.spec.ts",
-     "test": [],
-     "say": "not pressed by a test: Space: it is native"
+     "say": "no test presses Space: the box is native"
     },
     "wcag": {
      "state": "held",
@@ -516,9 +514,7 @@
     },
     "keys": {
      "state": "none",
-     "by": "ui/tests/undefined.spec.ts",
-     "test": [],
-     "say": "not pressed by a test: Enter: it is native"
+     "say": "no test presses Enter: the link is native"
     },
     "wcag": {
      "state": "held",
@@ -914,9 +910,7 @@
     },
     "keys": {
      "state": "none",
-     "by": "ui/tests/undefined.spec.ts",
-     "test": [],
-     "say": "not pressed by a test: the arrows that scroll the box; Enter and Space on a head"
+     "say": "no test presses the arrows in the box, or Enter and Space on a head: all are native"
     },
     "wcag": {
      "state": "held",
