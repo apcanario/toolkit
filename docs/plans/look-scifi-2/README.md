@@ -19,17 +19,23 @@ The look `scifi` is rings, in `ui/concepts/scifi/`. This file holds what the nex
 | an input | four corners and a line under it |
 | waiting | the edge is what it is now; a white dashed ring in it says that the other comes |
 | wrong | yellow stripes, a sign, the words |
+| danger | an edge cut in teeth, in the warning colour, with the warning sign in front of the words |
+| a checkbox | four corners; on: a closed heavy red square with a tick; some of them: red above and under, open at the two sides |
+| the one line that is on (a found line, an open card, a row of a filter) | a heavy red edge at its start |
+| a sign that stands for a group | blue, also when it is on: it is the colour of its points on the sphere |
 
 - Red never touches blue: a dark gap or white is between them, or the eye flickers.
+- **Danger cannot be mixed up with "on".** On is red, closed and smooth; danger is yellow (dark ochre by day) and has teeth. Nothing else in the look has teeth. The way back beside it has two arcs, as each other button. A finger on it fills it with yellow, not with red.
+- What went wrong in an alert is yellow too, with stripes: red is never a fault here.
 - No state is only a colour. By day the dark glass (`lens`) gives the weight that the light gives by night.
 - All rings of a part lie in one plane: `--plane`, a flat 2D matrix. The handpan and the dial are not tilted, for their places belong to the library.
 - What draws outside its box fails a test of the board (`scrollWidth`). So the outer arcs of a button are its edge, and a wide ground stands in `.cut`.
 
 ## To change something
-1. A colour, a ring, a tick, the markup: `python3 docs/plans/look-scifi-2/rings.py` (`A` or `C` for the other balances). It writes `design/`, `roles.json`, `markup/` of the board and Form, and seven files of `instruments/`. **Do not edit those by hand.** By hand: `components.css`, `extra.css`, all other files in `instruments/`, and the markup of the seven parts beside the board.
-2. `python3 ui/gallery/board_build.py --one-file --files`, then `build.py` in `docs/plans/` of i2, i3, i4, i5, i6, i7, i9, lib-r and lib-em. Two builds in a row, or a page can hold the old markup.
+1. A colour, a ring, a tick, the markup: `python3 docs/plans/look-scifi-2/rings.py` (`A` or `C` for the other balances). It writes `design/`, `roles.json`, `markup/` of the board and Form, and seven files of `instruments/`. **Do not edit those by hand.** By hand: `components.css`, `extra.css`, `plain.css`, all other files in `instruments/`, the markup of the seven parts beside the board and of the eight plain parts.
+2. `python3 ui/gallery/board_build.py --one-file --files`, then `build.py` in `docs/plans/` of i2, i3, i4, i5, i6, i7, i8, i9, i10, i11, fix-f, ds-4, ds-5a, lib-r and lib-em. Two builds in a row, or a page can hold the old markup.
 3. `node ui/front-check.mjs ui/concepts/scifi`, and `--all --part <instrument>` for the instruments.
-4. `node docs/plans/look-scifi-2/all.mjs` makes `all.jpg`.
+4. `node docs/plans/look-scifi-2/all.mjs` makes `all.jpg`; `new-parts.mjs` makes `new-parts.jpg`, the parts that came with TRAIN-4.
 - `ui/gallery/records.json` takes the times of the last speed test on the machine. A slow container writes wrong ones: keep those of `main`.
 
 ## The speed of a change of look
@@ -38,7 +44,8 @@ The look `scifi` is rings, in `ui/concepts/scifi/`. This file holds what the nex
 - What cost time and went: masks on each button, a canvas under the touch pad, light round blue things.
 
 ## Open
-- A danger button (FIX-F): red alone says "on" here. The proposal: the warning colour with its sign, and an edge cut in teeth, not two arcs.
+- The danger button is a proposal that Pedro has not seen yet: the first tile of `new-parts.jpg`.
+- At `73855c76` two pages cannot be built, for `tube` is missing: i11 wants `ui/concepts/tube/instruments/reading.css`, and fix-f wants the class of its main button in `MAIN` of its `build.py`. When both are there, build those two pages, ds-4 and ds-5a; they still show the old drawing of `scifi`. The tests of i8, i10 and i11 stop at `tube` too, so they were run in a copy of the repo with no `tube`, `rstr` and `fantasy`.
 - The scale of the choice and the arcs of the tabs are drawn for three items, the ring of the pager for five pages.
 - With `--all` the front check names a mark of the radar 2 px outside its tile at 320 px, and the title of the thread. `minimal` has the same lines: they come from the library or the check.
 - The art director wanted the numbers of the scales and "On" and "Off" back. A look has no words of its own, so that is a question for the library.

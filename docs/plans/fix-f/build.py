@@ -20,7 +20,7 @@ import board_still  # noqa: E402
 
 # the main button of each look, as its sheet or its board has it
 MAIN = {"esc": "raise pill light", "ram": "btn primary", "wado": "hajime", "rdr": "btn main", "academy": "fill", "rstr": "main", "rlx": "body coral", "grv": "key idea", "portfolio": "block",
-        "rcl": "btn pri", "minimal": "act", "fantasy": "slab great", "scifi": "pane start", "eightbit": "arch plate main"}
+        "rcl": "btn pri", "minimal": "act", "fantasy": "slab great", "scifi": "hold start", "eightbit": "arch plate main"}
 BOOKED = [("Bell and rain", "2026-12-28", "28 Dec", 20), ("Drum circle", "2027-01-09", "9 Jan", 90), ("Handpan solo", "2026-12-30", "30 Dec", 45), ("Rain on a roof", "2027-01-02", "2 Jan", 120), ("Sea at six", "2027-01-05", "5 Jan", 30)]
 
 box = lambda kind, name, value, words, more="": f'<label data-el="item"><input data-el="box" type="{kind}" name="{name}" value="{value}"{more}><span data-el="words">{words}</span></label>'
@@ -57,7 +57,7 @@ def page() -> str:
         look.markup = {**look.markup, **{p: re.sub(r"\s*\n\s*", "", (look.folder / "markup" / f"{p}.html").read_text("utf-8")) for p in [*(p for p, _ in PARTS), "alert"]}}
         css = look.css if ".p-ground" in look.css else look.css + board_build.small((look.folder / "plain.css").read_text("utf-8"))
         tiles = dict((p, tile(look, p, bare)) for p, bare in PARTS)
-        lock = '<i class="lock"></i>' if name == "scifi" else '<i class="glow vein-after"></i>' if name == "fantasy" else ""
+        lock = '<i class="echo"></i><i class="charge"></i>' if name == "scifi" else '<i class="glow vein-after"></i>' if name == "fantasy" else ""
         send = f'<div class="send p-ground{" red" if name == "academy" else ""}"><div class="plain"><button type="submit" class="{MAIN[name]}">{lock}Book the room</button></div></div>'
         looks[name] = {"word": look.word, "css": css, "html": tiles["search"] + tiles["table"] + '<form id="book" novalidate>' + tiles["select"] + tiles["radio"] + tiles["checkbox"] + tiles["link"] + f'{send}<div id="said" role="status" tabindex="-1"></div></form>' + tiles["danger"],
                        "alerts": {k: alert(look, k) for k in ALERTS}}
