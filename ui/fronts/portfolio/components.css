@@ -35,7 +35,9 @@ button { font: inherit; color: inherit; padding: 0; border: 0; border-radius: 0;
 .pair > .plate { white-space: normal; overflow-wrap: anywhere; } /* a word that has no room breaks: a longer language */
 .plate + .plate { border-left: var(--row-rule) solid var(--ink); }
 .plate:is([aria-pressed="true"], .on) { background: var(--ink); color: var(--ground); }
-.picture { position: relative; flex: none; align-self: center; display: grid; width: 64px; height: 48px; margin-block: 7px; border: var(--band-rule) solid var(--ink); background: var(--ground); }
+.picture { position: relative; flex: none; align-self: flex-start; display: grid; width: 64px; height: 52px; border-inline-end: var(--band-rule) solid var(--ink); background: var(--ground); }
+/* the rest of its row is a hatched place, from wall to wall */
+.keys > .picture::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: calc(100% + var(--band-rule)); width: 100cqw; color: var(--ink); background: var(--hatch); pointer-events: none; }
 .inner { display: grid; place-items: center; }
 .tri, .bars { grid-area: 1 / 1; width: 24px; height: 26px; background: currentColor; }
 .tri { clip-path: polygon(0 0, 100% 50%, 0 100%); }
@@ -97,8 +99,8 @@ button.picture[aria-busy="true"] { background: var(--hatch); }
 .mark:disabled { cursor: default; color: var(--quiet); }
 
 /* ---- Switch, drawn for the gallery: a slot half hatched. The half slides over the hatch, and there it is the mark of a peak ---- */
-.gate { flex: none; height: 48px; display: flex; align-items: center; justify-content: space-between; gap: var(--s2); min-height: var(--hit); padding: 0 var(--s3); font: 700 clamp(13px, 8.4cqw, 18px)/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; text-align: left; }
-.gate + .gate { border-top: var(--row-rule) solid var(--ink); } .gate:first-of-type { margin-top: auto; } .gate:last-of-type { margin-bottom: auto; }
+.gate { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: var(--s2); min-height: var(--hit); padding: 0 var(--s3); font: 700 clamp(13px, 8.4cqw, 18px)/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; text-align: left; }
+.gate + .gate { border-top: var(--row-rule) solid var(--ink); }
 .slot { flex: none; width: 48px; height: 26px; border: var(--row-rule) solid var(--ink); background: var(--hatch); }
 .half { display: block; width: 50%; height: 100%; background: var(--ground); border-right: var(--row-rule) solid var(--ink); transition: translate var(--press) ease-out; }
 .gate[aria-checked="true"] .half { translate: 100% 0; border-right: 0; border-left: var(--row-rule) solid var(--ink); background: linear-gradient(var(--on-orange), var(--on-orange)) center / 12px 3px no-repeat, linear-gradient(var(--on-orange), var(--on-orange)) center / 3px 12px no-repeat, var(--orange); }
@@ -112,7 +114,7 @@ button.picture[aria-busy="true"] { background: var(--hatch); }
 .veil { position: absolute; inset: 0; background: linear-gradient(90deg, transparent calc(var(--p) - 1.5px), var(--orange) 0 calc(var(--p) + 1.5px), color-mix(in srgb, var(--ground) 74%, transparent) 0); }
 .plaque { position: relative; display: grid; gap: 4px; padding: 7px var(--s3) 9px; background: var(--ground); border-right: var(--band-rule) solid var(--ink); border-bottom: var(--band-rule) solid var(--ink); }
 .survey .figure { word-spacing: -.05em; font-size: min(36cqw, 100cqh - 118px, 150px); background: linear-gradient(var(--hi-bg), var(--hi-bg)) 0 100% / 100% .09em no-repeat; }
-.cut { -webkit-appearance: none; appearance: none; position: relative; display: block; width: 100%; height: 44px; margin: auto 0 0; background: linear-gradient(var(--ink), var(--ink)) 0 0 / 100% var(--row-rule) no-repeat, repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 10%) 12px 100% / calc(100% - 24px) 12px no-repeat, linear-gradient(90deg, var(--ink) var(--p), transparent 0) 0 100% / 100% 5px no-repeat, var(--ground); cursor: pointer; }
+.cut { -webkit-appearance: none; appearance: none; position: relative; display: block; width: 100%; height: 44px; margin: auto 0 0; background: linear-gradient(90deg, transparent calc(var(--p) - 1.5px), var(--orange) 0 calc(var(--p) + 1.5px), transparent 0) 0 0 / 100% 8px no-repeat, linear-gradient(var(--ink), var(--ink)) 0 0 / 100% var(--row-rule) no-repeat, repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 10%) 12px 100% / calc(100% - 24px) 12px no-repeat, linear-gradient(90deg, var(--ink) var(--p), transparent 0) 0 100% / 100% 5px no-repeat, var(--ground); cursor: pointer; }
 .cut::-webkit-slider-runnable-track { height: 44px; }
 .cut::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 32px; margin-top: 6px; border: var(--band-rule) solid var(--x-edge); border-radius: 0; background: var(--orange); }
 .cut::-moz-range-thumb { box-sizing: border-box; width: 24px; height: 32px; border: var(--band-rule) solid var(--x-edge); border-radius: 0; background: var(--orange); }
@@ -202,14 +204,13 @@ button.picture[aria-busy="true"] { background: var(--hatch); }
 .step[aria-disabled="true"] .to { visibility: hidden; }
 
 /* ---- Field, drawn for the gallery: a line of the record: its label over, its limits under, both in mono, and between them a frame with a number as large as those of the home.
-   A value that is not valid turns the frame orange. The box is one line high, so the name has the room ---- */
-.record { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) 48px auto / minmax(0, 1fr); }
+   A value that is not valid turns the frame orange. The box is one line high, and the number fills it ---- */
+.record { flex: 1; min-height: 0; display: grid; grid-template: auto 52px auto / minmax(0, 1fr); align-content: center; }
 .record .label { padding: 6px var(--s3); white-space: nowrap; }
-.record label.label { align-self: center; padding: 0 var(--s3); font: 900 min(34cqw, 80px)/.9 var(--sans); font-stretch: 70%; letter-spacing: -.02em; }
 .quiet { color: var(--quiet); }
 .quiet:has(+ .wrong:not([hidden])) { display: none; }
 .record .wrong { grid-row: 3; background: var(--ink); color: var(--ground); letter-spacing: .02em; }
-.big { grid-row: 2; width: auto; height: 48px; min-height: 0; margin: 0 10px; padding: 0 var(--s2); font-weight: 900; font-stretch: 70%; font-size: 28px; letter-spacing: -.03em; line-height: 1; border-width: var(--band-rule); color: var(--hi-fg); text-decoration: underline .1em var(--hi-bg); text-underline-offset: .1em; text-decoration-skip-ink: none; }
+.big { grid-row: 2; width: auto; height: 52px; min-height: 0; margin: 0 10px; padding: 0 var(--s2); font-weight: 900; font-stretch: 70%; font-size: 42px; letter-spacing: -.03em; line-height: 1; border-width: var(--band-rule); color: var(--hi-fg); text-decoration: underline .1em var(--hi-bg); text-underline-offset: .1em; text-decoration-skip-ink: none; }
 .big[aria-invalid="true"] { text-decoration: none; color: var(--on-orange); background-color: var(--orange); }
 
 /* ---- Card: a large tile of the home: name, arrow, line, fact, and the place of its picture ---- */
@@ -229,11 +230,14 @@ button.picture[aria-busy="true"] { background: var(--hatch); }
 .entry-row[aria-current="true"] { background: var(--orange); color: var(--on-orange); }
 
 /* ---- Toast, drawn for the gallery: the caption plate of a figure, at the left foot. It comes out of the edge; while it is there the arrow in the tile stands on ink ---- */
-.tile:has(> .drop) { justify-content: flex-end; background-image: var(--hatch); }
-.drop { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--s2); min-height: 56px; padding: 0 var(--s3); font-size: 28px; line-height: 1; text-align: left; background: var(--ground); border-top: var(--band-rule) solid var(--ink); }
+.tile:has(> .drop) { justify-content: flex-end; } .tile:has(> .drop:is(:hover, :active, :focus-visible):not(:disabled)) > .land g { scale: 1.06; }
+.drop { position: relative; flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--s2); min-height: 56px; padding: 0 var(--s3); font-size: 28px; line-height: 1; text-align: left; background: var(--ground); border-top: var(--band-rule) solid var(--ink); }
 .drop .to { font-size: 24px; transition: translate var(--unroll) cubic-bezier(.2, .8, .2, 1); }
 .drop:hover:not(:disabled) .to { translate: 0 4px; }
 .drop:active:not(:disabled) { background: var(--ink); color: var(--ground); }
+/* when it is saved the land over it swells, as with a value, and the peak gets its mark */
+.tile:has(+ [data-el="toast"] :popover-open) > .land g, [data-el="toast"]:has(:popover-open) ~ .tile > .land g { scale: 1.35 !important; }
+.tile:has(> .drop) :is(.x, .xo) { visibility: hidden; } .tile:has(+ [data-el="toast"] :popover-open) > .land :is(.x, .xo), [data-el="toast"]:has(:popover-open) ~ .tile > .land :is(.x, .xo) { visibility: visible; }
 /* saved: the arrow turns its colours round. The tile is before the toast in the markup, and after it on the board, where the live region stays in its place */
 .tile:has(+ [data-el="toast"] :popover-open) .drop .to, [data-el="toast"]:has(:popover-open) ~ .tile .drop .to { translate: 0 4px; color: var(--ground); background: var(--ink); }
 .note { position: fixed; inset: auto auto var(--foot, 0px) 0; width: 100%; max-width: 100%; margin: 0; padding: 0; align-items: stretch; background: var(--ground); border: 0 solid var(--ink); border-top-width: var(--band-rule); clip-path: inset(0 0 0 0); }

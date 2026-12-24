@@ -20,9 +20,11 @@ h2, h3 { font: inherit; }
 :is([aria-pressed="true"], [aria-checked="true"]), .fold[open], .cover[open] { --minimal-hit: 1; }
 .page > * { --small: clamp(13.800px, 8.900cqmin, 17px); --large: min(23.300cqw, 25cqh, 64px); --foot-of: 15px; font-size: var(--small); }
 /* the two sizes. A word goes from one to the other in its place */
-.keys > .act, .cover > .title, .place, .value, .entry, .title, .line[aria-current="true"] > .name { font-size: var(--large); line-height: .92; letter-spacing: -.05em; }
+.keys > .act, .full, .cover > .title, .place, .value, .entry, .title, .line[aria-current="true"] > .name { font-size: var(--large); line-height: .92; letter-spacing: -.05em; }
+/* on or open: larger than the ones beside it, in a line that keeps its height */
+.say[aria-pressed="true"]:not(.play), .turn[aria-checked="true"], .fold[open] > .head { font-size: min(var(--large), 28px); letter-spacing: -.045em; }
 /* and it has more air at its left: the stems stand on one line with the small words */
-.keys > .act, .entry { padding-left: calc(var(--edge) - .028em) !important; } .title:not(.cover > *), .place { margin-left: -.028em; } .line[aria-current="true"] > .name { margin-left: -.03em; }
+.keys > .act, .full, .entry { padding-left: calc(var(--edge) - .028em) !important; } .title:not(.cover > *), .place { margin-left: -.028em; } .line[aria-current="true"] > .name { margin-left: -.03em; }
 .say, .item, .turn, .head, .act, .tab, .step { background: linear-gradient(var(--hand), var(--hand)) 100% 0 / 0 100% no-repeat; transition: --minimal-hit var(--move) var(--strike), font-size var(--move) var(--jump), letter-spacing var(--move) var(--jump), flex-grow var(--move) var(--jump), padding var(--move) var(--jump), text-indent var(--move) var(--jump), background-size var(--move) var(--way), translate var(--move) var(--strike), color 0s; }
 .name, .time, .story > * { transition: font-size var(--move) var(--jump), letter-spacing var(--move) var(--jump); } .line { transition: flex-grow var(--move) var(--jump); }
 
@@ -55,8 +57,8 @@ h2, h3 { font: inherit; }
 /* ---- Choice: high is high. One of three is large, and the others are pushed to the sides. Of many, a block falls into its square, and the square gives way one unit ---- */
 .picks { display: grid; grid-template-rows: minmax(0, 75fr) minmax(0, 25fr); }
 /* left to right, and up: Low stands low, High stands high. The chosen one has the bar */
-.rank { position: relative; display: grid; grid-template: repeat(3, 48px) / repeat(3, minmax(max-content, 1fr)); align-content: center; } .rank > .item { grid-area: 1 / 3; justify-content: start; min-width: 44px; padding: 0; padding-inline: calc(var(--edge) - var(--bar)) 4px; border-inline-start: var(--bar) solid transparent; text-align: start; } .rank > .item:nth-of-type(1) { grid-area: 3 / 1; } .rank > .item:nth-of-type(2) { grid-area: 2 / 2; }
-.rank > .item[aria-checked="true"] { border-color: var(--ink); }
+.rank { position: relative; display: grid; grid-template: repeat(3, 48px) / repeat(3, minmax(max-content, 1fr)); align-content: center; } .rank > .item { grid-area: 1 / 3; justify-content: start; min-width: 44px; padding: 0; padding-inline: var(--edge) 4px; text-align: start; } .rank > .item:nth-of-type(1) { grid-area: 3 / 1; } .rank > .item:nth-of-type(2) { grid-area: 2 / 2; }
+.rank > .item { position: relative; } .rank > .item[aria-checked="true"]::before { content: ""; position: absolute; inset-block: 7px; inset-inline-start: 0; width: var(--bar); background: currentColor; }
 .set { display: grid; grid-template-columns: repeat(3, minmax(max-content, 1fr)); } /* a longer word takes room from a short one */ @container (max-width: 180px) { .set > .item { font-size: 14px; letter-spacing: -.04em; } }
 .set > .item { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 4px; padding: 0 0 10px var(--edge); } .set > .item > .mark { order: -1; translate: 0 calc(var(--past) * -1); } .set .mark::after { clip-path: inset(0 0 calc((1 - var(--go)) * 100%)); }
 
@@ -98,7 +100,7 @@ h2, h3 { font: inherit; }
 
 /* ---- Sheet: a black page. It comes up one unit too far and sits; its words come four units after it, and the white block from the foot. It has the same four columns.
    On the tile it is a black bar at the foot, and the white over it is the page ---- */
-.full { position: absolute; inset: auto 0 0; width: 100%; height: 48px; padding-bottom: 0; align-items: center; }
+.full { position: absolute; inset: auto 0 0; width: 100%; min-height: 56px; padding-block: 6px; align-items: center; } .full { --large: min(40px, 21cqw); } .up { --large: min(32px, 17cqw); }
 .cover { --small: 17px; --large: clamp(40px, 11vw, 60px); position: fixed; inset: auto 0 0; margin: 0; width: 100%; max-width: none; max-height: 100%; overflow: clip; overflow-clip-margin: 12px; border: 0; background: var(--ink); color: var(--paper); font-size: var(--small); box-shadow: 0 12px 0 var(--ink); translate: 0 calc((1 - var(--go)) * 100% - var(--past)); transition: --minimal-hit var(--move) var(--strike), display var(--move) allow-discrete, overlay var(--move) allow-discrete; }
 .cover { flex-direction: column; } .cover[open] { display: flex; }
 .cover > * { transition: translate var(--move) var(--way); } .cover > .act { transition: translate var(--move) var(--way) calc(var(--quick) * 1.500), background-size var(--move) var(--way), text-indent var(--move) var(--jump); }
@@ -133,7 +135,7 @@ h2, h3 { font: inherit; }
 .wrong { transition: translate var(--move) var(--over); } @starting-style { .wrong { translate: calc(100% + var(--edge)) 0; } }
 .ask { position: absolute; inset: 0; } .ask > :is(label, p) { position: absolute; z-index: 1; top: 10px; pointer-events: none; } .ask > label { left: var(--edge); } .ask > p { right: var(--edge); } .ask:has(.wrong:not([hidden])) .hint { visibility: hidden; }
 
-.entry { position: absolute; left: 0; bottom: 0; width: 100%; height: 48px; padding: 0 var(--edge); border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: none; color: var(--ink); font-family: inherit; font-weight: inherit; outline: 0; -webkit-appearance: none; appearance: none; transition: border-width var(--move) var(--way), padding var(--move) var(--way), font-size var(--move) var(--way); }
+.entry { position: absolute; left: 0; bottom: 0; width: 100%; height: 54px; padding: 0 var(--edge); border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: none; color: var(--ink); font-family: inherit; font-weight: inherit; outline: 0; -webkit-appearance: none; appearance: none; transition: border-width var(--move) var(--way), padding var(--move) var(--way), font-size var(--move) var(--way); }
 .entry:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; border-bottom-width: var(--bar); }
 .entry::placeholder { color: color-mix(in srgb, var(--ink) 56%, var(--paper)); opacity: 1; }
 .entry[aria-invalid="true"] { text-decoration: line-through var(--bar); } .entry:read-only { border-bottom-style: dotted; } .entry:disabled { color: var(--thin); border-color: var(--thin); }
