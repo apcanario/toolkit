@@ -350,6 +350,8 @@ test('in a large tile the dial is 240 px and the number 144 px high, in each loo
   for (const look of LOOKS) {
     await page.goto(`${FILE}?theme=${look}&mode=dark`);
     await near(page);
+    // on the board the dial, the fader and the number share one large tile, so each has a small one there: here they get a tile as an app can give it
+    await page.locator('#played [data-cell="dial"], #played [data-cell="number-drag"]').evaluateAll(all => { for (const c of all as HTMLElement[]) Object.assign(c.style, { width: '360px', height: '380px' }); });
     for (const [part, high] of [['dial', 240], ['number-drag', 144]] as const) {
       const of = () => page.locator(`#played [data-cell="${part}"]`).evaluate(c => { const t = c.getBoundingClientRect(), of = (n: string) => c.querySelector(`[data-el="${n}"]`)!.getBoundingClientRect(), s = of('surface'), name = of('label'); return { high: Math.round(s.height), foot: t.bottom - s.bottom, head: name.top - t.top, apart: s.top - name.bottom }; });
       // the tile is there before its look is on it

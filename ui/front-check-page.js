@@ -314,6 +314,7 @@ function drawings() {
   const walk = from => {
     for (const el of from.children) {
       if (el.matches('dialog, [popover]') && el !== over()) continue;
+      if (el.matches('select, table')) continue; // the options and the rows are the app's: no look draws a picture there
       if (!el.dataset.el && !el.querySelector('[data-el]')) { add(el, 'all'); continue; }
       if (/url\(/.test(getComputedStyle(el).backgroundImage)) add(el, 'ground');
       for (const p of ['::before', '::after']) if (/url\(/.test(getComputedStyle(el, p).backgroundImage)) add(el, p);
