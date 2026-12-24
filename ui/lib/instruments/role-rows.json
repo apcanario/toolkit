@@ -2,7 +2,7 @@
   "part": "role-rows",
   "source": "wado-ryu site/index.html, SKRoleRow, SK_RI and RIScaleLegend at 5b5b03a: a role, a word for how hard, what to do, and the key of the scale. New here: the marks, so that it is no colour alone; the words for a screen reader; a layout that holds long names at 320 px; the key that folds",
   "drawn_in": "tasks",
-  "elements": { "role-rows": "any element with an aria-label; it is the part. data-inside: it stands in another part and has no edge of its own", "rows": "empty: the library writes the rows in it", "key": "optional, empty: the library writes the key of the scale in it", "data": "optional: script type=application/json with { roles, scale, words }" },
+  "elements": { "role-rows": "any element with an aria-label; it is the part. data-inside: it stands in another part and has no edge of its own", "scroll": "what scrolls when the part stands in a box with a height; in another part it is not there", "rows": "empty: the library writes the rows in it", "key": "optional, empty: the library writes the key of the scale in it", "data": "optional: script type=application/json with { roles, scale, words }" },
   "data": { "roles": "[{ id, name, does, at }]: at is a step of the scale, from 1", "scale": "[{ name, about }], 2 to 7 steps, the lightest first. about: what the step means, for the key", "words": "step (\"{at} of {of}, {name}\") and key. WORDS has the English ones" },
   "layout": "role-rows.css, the same in each look: the name at the left, the marks with their word at the right, what the role does under them. In a place of 250 px or less the marks go under the name",
   "states": { "a step": "data-scale=\"3\"; data-on on each mark up to it", "the key": "details[open]" },

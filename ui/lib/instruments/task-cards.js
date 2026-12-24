@@ -5,12 +5,13 @@
 //   part.addEventListener('partchange', e => { const { phase, id, on } = e.detail; … });   show(part, ids), open(part, 'soup'), close(part, 'soup'): the app itself
 import { define, give, named, send } from '../core.js';
 import '../disclosure.js';
-import { address, hold, printed, show as bring, unfold } from './place.js';
-import { build, folds, make, mark, WORDS as MARKS } from './role-rows.js';
+import { address, bring, hold, printed, unfold } from './place.js';
+import * as rows from './role-rows.js';
+import { build, folds, make, mark } from './role-rows.js';
 
 const PART = 'task-cards', CARD = '[data-card] > details';
 /** The English words. */
-export const WORDS = { ...MARKS, steps: 'Steps', roles: 'Who does what', warning: 'Careful', links: 'Read more' };
+export const WORDS = { ...rows.WORDS, steps: 'Steps', roles: 'Who does what', warning: 'Careful', links: 'Read more' };
 const worlds = new WeakMap(); // part -> { tasks: Map, groups: Map, levels, scale, words }
 const worldOf = part => { const w = worlds.get(part); if (!w) throw new Error('task-cards: fill() comes first'); return w; };
 const foldOf = (part, id) => { const li = [...named(part, 'cards').children].find(c => c.dataset.card === String(id)); if (!li) throw new Error(`task-cards: no card ${id}`); return li.firstElementChild; };

@@ -5,7 +5,7 @@
 //   part.addEventListener('partchange', e => { const { phase, id, on, from } = e.detail; … });   open(part, 'glaze'), close(part): the app itself
 import { all, define, give, named, send } from '../core.js';
 import '../disclosure.js';
-import { address, hold, inView, printed, show as bring, unfold } from './place.js';
+import { address, bring, hold, inView, printed, unfold } from './place.js';
 import { folds, make, said } from './role-rows.js';
 
 const PART = 'ladder';
@@ -45,7 +45,7 @@ function draw(w, on) {
     next?.asks?.length ? asked(w, next, 'next') : '');
   here?.querySelector('[data-way]').setAttribute('aria-hidden', 'true');
   named(part, 'stages').replaceChildren(...stages.map((s, i) => {
-    const state = stateOf(i, at), go = (to, way, text) => { if (!to) return ''; const b = make('button', { to: to.id, way }, make('i'), make('span', {}, to.name)); b.type = 'button'; b.setAttribute('aria-label', said(text, { name: to.name })); return b; };
+    const state = stateOf(i, at), go = (to, way, text) => { if (!to) return ''; const b = make('button', { to: to.id, go: way }, make('i'), make('span', {}, to.name)); b.type = 'button'; b.setAttribute('aria-label', said(text, { name: to.name })); return b; };
     const head = make('summary', {}, make('i', { rung: '' }), make('span', { name: '' }, s.name), make('span', { state: '' }, words[state]), s.about ? make('span', { about: '' }, s.about) : '', make('i', { turn: '' }));
     head.setAttribute('aria-label', [s.name, words[state], s.about].filter(Boolean).join(', '));
     const fold = make('details', { part: 'disclosure' }, head, make('div', { body: '' }, s.text ? make('p', { text: '' }, s.text) : '', s.asks?.length ? asked(w, s, state) : '', make('div', { ways: '' }, go(stages[i - 1], 'before', words.before), go(stages[i + 1], 'after', words.after)))), li = make('li', { stage: s.id, is: state, role: s.role }, fold);

@@ -39,7 +39,7 @@ export function hold(part, el, change, top = topOf(el)) {
   requestAnimationFrame(() => requestAnimationFrame(() => { anchor.style.overflowAnchor = was; }));
 }
 /** An element comes to the top of what scrolls round it, under `clear` px. */
-export function show(part, el, change = () => {}, clear = 12) {
+export function bring(part, el, change = () => {}, clear = 12) {
   hold(part, el, change, box => (isPage(box) ? 0 : topOf(box) + box.clientTop) + (parseFloat(getComputedStyle(el).scrollMarginTop) || clear));
 }
 /** An element is all in view: nothing moves. */
