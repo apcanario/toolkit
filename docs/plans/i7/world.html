@@ -6863,10 +6863,10 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after, .reader::backdrop { transition: none !important; animation: none !important; } .reader, .status { translate: none !important; } }.th { --r1: var(--a3); --r2: var(--a1); --r3: var(--a2); --r4: var(--a6); --r5: var(--a8); --r6: var(--a4); }
 .th [data-role="1"] { --c: var(--r1); } .th [data-role="2"] { --c: var(--r2); } .th [data-role="3"] { --c: var(--r3); } .th [data-role="4"] { --c: var(--r4); } .th [data-role="5"] { --c: var(--r5); } .th [data-role="6"] { --c: var(--r6); }
-.th [data-el="title"] { font: 200 26px/28px var(--sans); letter-spacing: -.03em; } .th [data-el="turn"] { padding: 0 12px; box-shadow: inset 0 0 0 1px var(--fg); font: 400 12px/1 var(--mono); } .th [data-el="turn"][aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.th [data-el="title"] { font: 200 26px/28px var(--sans); letter-spacing: -.03em; } .th [data-el="turn"] { padding: 0 12px; box-shadow: inset 0 0 0 1px var(--fg); font: 400 12.500px/1 var(--mono); } .th [data-el="turn"][aria-pressed="true"] { background: var(--fg); color: var(--bg); }
 .th [data-line] { border-left: 1px solid var(--fg); } .th [data-stem] { border-top: 1px solid var(--fg); }
 .th [data-disc] { border: 1px solid var(--fg); background: radial-gradient(circle at 36% 34%, transparent 62%, color-mix(in srgb, var(--fg) 62%, var(--bg)) 63%), var(--fg); transition: scale .6s var(--e) .35s, background 1.2s var(--e); } .th [aria-expanded="true"] [data-disc] { background: var(--bg); } .th [data-moon] > i { border-radius: 50%; background: var(--c); }
-.th [data-when] { font: 200 25px/26px var(--sans); letter-spacing: -.03em; } .th [data-top] { font: 400 14.500px/18px var(--sans); } .th [data-more], .th [data-gap] { font: 400 12px/17px var(--mono); color: var(--mut); }
+.th [data-when] { font: 200 25px/26px var(--sans); letter-spacing: -.03em; } .th [data-top] { font: 400 14.500px/18px var(--sans); } .th [data-more], .th [data-gap] { font: 400 12.500px/17px var(--mono); color: var(--mut); }
 .th [data-month] { font: 400 12.500px/18px var(--mono); color: var(--mut); } .th [data-item] { font: 300 15px/19px var(--sans); border-top: 1px solid var(--line); } .th [data-item] > i { background: var(--c); } .th [data-day] { font: 400 12.500px/18px var(--mono); }
 .th [aria-current="true"] { background: var(--fg); color: var(--bg); font-weight: 400; } .th [aria-current="true"] > i { width: 14px; height: 14px; border-radius: 50%; background: var(--red); }
 .th [data-gap] [data-line] { border-left-style: dotted; border-color: var(--mut); }
@@ -8843,6 +8843,7 @@ function matrix(w) { // of the ball as it lies now: m · point = where it is on 
 }
 /** The turn that brings a point of the ball to the front. */
 function facing(w, i) {
+  matrix(w); // a choice can come before the first frame
   const { m } = w.ball, [a, b, c] = [0, 1, 2].map(k => w.at[3 * i + k]), from = [0, 3, 6].map(k => m[k] * a + m[k + 1] * b + m[k + 2] * c), to = norm(FRONT);
   const turn = [from[1] * to[2] - from[2] * to[1], from[2] * to[0] - from[0] * to[2], from[0] * to[1] - from[1] * to[0], 1 + from[0] * to[0] + from[1] * to[1] + from[2] * to[2]];
   return norm(times(turn[3] < 1e-4 ? [0, 1, 0, 0] : norm(turn), w.q));
@@ -8926,7 +8927,7 @@ function here(w) {
 }
 
 // ---- what is chosen ----
-const flyTo = (w, i, long) => { w.v = [0, 0]; if (still(w.part)) { w.flight = null; w.q = facing(w, i); matrix(w); } else w.flight = { from: w.q, to: facing(w, i), long, at: null }; };
+const flyTo = (w, i, long) => { w.v = [0, 0]; w.flight = { from: w.q, to: facing(w, i), long, at: null }; };
 function choose(w, i, fly = true) {
   if (w.chosen < 0) { w.back = w.goal; w.title = named(w.part, 'title')?.textContent; w.note = named(w.part, 'note')?.textContent; }
   w.chosen = w.active = i; w.since = null; tied(w);

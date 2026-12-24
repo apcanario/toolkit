@@ -110,6 +110,8 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await h.down(1, { x: m.x - 30, y: m.y }); await h.down(2, { x: m.x + 30, y: m.y });
     for (let i = 1; i <= 5; i++) { await h.move(1, { x: m.x - 30 - 6 * i, y: m.y }); await h.move(2, { x: m.x + 30 + 6 * i, y: m.y }); }
     await expect.poll(zoom).toBeCloseTo(2, 1);
+    await h.move(1, { x: m.x - 125, y: m.y }); await h.move(2, { x: m.x + 125, y: m.y });
+    await expect.poll(zoom, 'no nearer than this').toBe(3.4);
     for (let i = 1; i <= 8; i++) { await h.move(1, { x: m.x - 60 + 7 * i, y: m.y }); await h.move(2, { x: m.x + 60 - 7 * i, y: m.y }); }
     await expect.poll(zoom).toBe(0.6);
     await h.up(1); await h.up(2); await pause(page, 100);
@@ -278,6 +280,12 @@ test('it turns by itself, slower with one chosen; a tap on a free place stops it
   expect(await speed()).toBeGreaterThan(0.03);
   await page.keyboard.press('Shift'); await page.keyboard.press('ArrowDown'); await pause(page, 1000);
   expect(Math.abs(await speed()), 'under the arrows').toBeLessThan(0.001);
+});
+test('a choice before the first frame, with the ball out of view, is at the front when one comes to it', async ({ page }) => {
+  await open(page, { still: true, attrs: 'data-late' });
+  await w(page, "(() => { const box = part.parentElement, late = part.cloneNode(true); late.removeAttribute('data-late'); late.style.marginTop = '1500px'; for (const n of ['names', 'list', 'groups']) late.querySelector(`[data-el=\"${n}\"]`).replaceChildren(); box.append(late); sphere.fill(late, DATA); sphere.wear(late, { frame(p, b) { window.other = b; } }); sphere.select(late, 'z'); window.late = late; })()");
+  await w(page, 'late.scrollIntoView()');
+  await expect.poll(() => w(page, 'window.other ? other.z[4] : 0')).toBeGreaterThan(0.99);
 });
 test('less motion: no turn, no flight, no first show, and the same information; then no frame at all', async ({ page }) => {
   await open(page, { still: true });

@@ -40,6 +40,7 @@ function matrix(w) { // of the ball as it lies now: m · point = where it is on 
 }
 /** The turn that brings a point of the ball to the front. */
 function facing(w, i) {
+  matrix(w); // a choice can come before the first frame
   const { m } = w.ball, [a, b, c] = [0, 1, 2].map(k => w.at[3 * i + k]), from = [0, 3, 6].map(k => m[k] * a + m[k + 1] * b + m[k + 2] * c), to = norm(FRONT);
   const turn = [from[1] * to[2] - from[2] * to[1], from[2] * to[0] - from[0] * to[2], from[0] * to[1] - from[1] * to[0], 1 + from[0] * to[0] + from[1] * to[1] + from[2] * to[2]];
   return norm(times(turn[3] < 1e-4 ? [0, 1, 0, 0] : norm(turn), w.q));
@@ -123,7 +124,7 @@ function here(w) {
 }
 
 // ---- what is chosen ----
-const flyTo = (w, i, long) => { w.v = [0, 0]; if (still(w.part)) { w.flight = null; w.q = facing(w, i); matrix(w); } else w.flight = { from: w.q, to: facing(w, i), long, at: null }; };
+const flyTo = (w, i, long) => { w.v = [0, 0]; w.flight = { from: w.q, to: facing(w, i), long, at: null }; };
 function choose(w, i, fly = true) {
   if (w.chosen < 0) { w.back = w.goal; w.title = named(w.part, 'title')?.textContent; w.note = named(w.part, 'note')?.textContent; }
   w.chosen = w.active = i; w.since = null; tied(w);

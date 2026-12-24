@@ -1,0 +1,70 @@
+ 1 found  the ball turns half as far as the finger
+     by: a finger turns the ball as far as it goes; let go in a move it runs on and slows down; held still before that, it stands
+ 2 found  it does not run on
+     by: a finger turns the ball as far as it goes; let go in a move it runs on and slows down; held still before that, it stands
+ 3 found  it never slows down
+     by: a finger turns the ball as far as it goes; let go in a move it runs on and slows down; held still before that, it stands
+ 4 found  a finger that rested still throws it
+     by: a finger turns the ball as far as it goes; let go in a move it runs on and slows down; held still before that, it stands
+ 5 found  a drag is a tap too
+     by: a finger turns the ball as far as it goes; let go in a move it runs on and slows down; held still before that, it stands
+ 6 NOT FOUND  a pinch has no end
+ 7 found  a pinch goes too far away
+     by: two fingers bring it near and far, from 0.6 to 3.4, and choose nothing
+ 8 found  a small point takes a tap only on itself
+     by: a tap on a point: the event comes before the choice, in the task of the hand; the point comes to the front, its links are drawn, and a tap on a free place gives all back
+ 9 found  a point at the back takes a tap
+     by: a point is hit within 22 px on each side, also a very small one, and only in front
+10 found  a group that is away takes a tap
+     by: a group that is put away: its points take no tap, are not in the list and have no name; the app can do it too, and a chosen point of it goes back
+11 found  the event comes after the choice
+     by: a tap on a point: the event comes before the choice, in the task of the hand; the point comes to the front, its links are drawn, and a tap on a free place gives all back
+12 found  the names lie over each other
+     by: names never lie over each other and stay in the stage, at 360 px, while it turns, flies and stands
+13 found  a name goes out at the edge
+     by: names never lie over each other and stay in the stage, at 360 px, while it turns, flies and stands
+14 found  the places are of chance
+     by: the same data gives the same ball each time, and one point more moves no other
+15 found  the wheel takes the page
+     by: the wheel comes near only when the ball has the focus; before that the page scrolls past
+16 NOT FOUND  less motion still flies
+17 found  less motion still turns by itself
+     by: less motion: no turn, no flight, no first show, and the same information; then no frame at all
+18 THE TESTS DID NOT RUN  it runs out of view
+19 found  the links are not in the list
+     by: the arrows go through the named points, the largest first, and the ball brings each to the front; Enter chooses, then the arrows go through its links; Escape goes back
+20 found  Escape does nothing
+     by: the arrows go through the named points, the largest first, and the ball brings each to the front; Enter chooses, then the arrows go through its links; Escape goes back
+21 found  the mark stands beside the point
+     by: the arrows go through the named points, the largest first, and the ball brings each to the front; Enter chooses, then the arrows go through its links; Escape goes back
+22 found  the plural is always the English one
+     by: the words are of the app: another language, with its own plural
+23 found  the whole stage holds the finger
+     by: a finger beside the round scrolls the page, on it not; the round is 44 px or more, and so is a group
+24 found  all links grow at once
+     by: the flight takes 2.2 s and ends at the front; with a finger it stops; the links grow one after the other
+25 found  the days of a closed year stay in the page
+     by: a year is a button that says what is in it; a tap opens it in its place with its months and days, a second one closes it; many can be open
+26 found  only one year can be open
+     by: a year is a button that says what is in it; a tap opens it in its place with its months and days, a second one closes it; many can be open
+27 found  a guess is written as if it were sure
+     by: a year is a button that says what is in it; a tap opens it in its place with its months and days, a second one closes it; many can be open
+28 found  all discs are as large
+     by: a full year has a larger disc, a longer stem and more small points, 16 at the most, only while it is in view; the targets have 44 px or more
+29 found  the order forgets what is open
+     by: the order turns round, and what is open and chosen stays
+30 found  the thing beside the year is the first one
+     by: a year is a button that says what is in it; a tap opens it in its place with its months and days, a second one closes it; many can be open
+31 found  a silence has one height
+     by: years with nothing are seen by a setting, as high as they are long, and they are no button
+32 found  each day is a tab stop
+     by: the arrows: from year to year, right opens and goes in, from day to day, left goes back and closes
+33 found  the small points stay out of view
+     by: a full year has a larger disc, a longer stem and more small points, 16 at the most, only while it is in view; the targets have 44 px or more
+34 found  the app cannot refuse
+     by: a day is chosen, one at a time; the app can choose too, and then its year is open; the app can refuse all
+35 found  the days come all at once
+     by: with motion: the year unfolds in 1.2 s, its days come in one after the other, 28 ms apart, and a year comes in when one scrolls to it
+36 found  less motion still unfolds and goes round
+     by: less motion: nothing goes round and nothing unfolds
+33 of 36 found
