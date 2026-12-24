@@ -1,0 +1,10 @@
+/* esc, the radar: the pan of glass with a groove for each ring, and in each groove the pearls of the sliders. A pearl draws its light behind it, as the slider is full of light up to its pearl. A mark is a small well at the rim, and one that is on is lit.
+   From github.com/apcanario/esc at 167b026: style.css:43-53 (the pan), front/parts.css:14-28 (the trough, its light, the pearl), engine/main.js:151 (the ring of light that leaves a hit). */
+.pool-of { --base: linear-gradient(170deg, var(--b1), color-mix(in srgb, var(--b1), var(--b2)) 55%, var(--b2)); border-radius: var(--card-radius); overflow: hidden; color: var(--fg); font: 400 var(--text-m)/1.4 var(--font); }
+.shell-of { position: absolute; left: 50%; top: 50%; width: calc(min(100cqw, 100cqh) * .86); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--disc); box-shadow: var(--disc-shadow); }
+.pool-of { --cut: rgba(3, 30, 45, .34); --edge-of: rgba(255, 255, 255, .26); --light-of: rgba(225, 255, 246, .95); --well-of: rgba(225, 255, 246, .7); --pearl-a: rgb(255, 255, 255); --pearl-b: rgb(214, 240, 236); --pearl-c: rgba(3, 40, 55, .5); } :host([data-mode="light"]) .pool-of { --cut: rgba(8, 66, 90, .2); --edge-of: rgba(255, 255, 255, .85); --light-of: var(--slider-fill); --well-of: rgb(12, 95, 108); --pearl-c: rgb(12, 95, 108); }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mk { border: 0; background: none; } .mk::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--surface-sunk); box-shadow: inset 2px 2px 4px var(--cut), inset 0 0 0 1.5px var(--well-of); }
+.mk[aria-pressed="true"]::before { inset: 3px; background: radial-gradient(circle, var(--on-lit) 0 3px, var(--lit) 3.8px); box-shadow: 0 0 10px 2px var(--ring); }
+.mk:focus-visible { outline: 2px solid var(--focus); outline-offset: -1px; border-radius: 50%; }
+.pool-of[aria-disabled="true"] { opacity: var(--disabled-opacity); }

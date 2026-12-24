@@ -125,9 +125,9 @@ A session makes the behaviour, the contract, the tests, the look of the source a
 | 8 | number band, comparison table, quote, dated list, callout, pill, copy box, menu tile | contract and look, nearly no behaviour: many in one session |
 | 9 | terrain map | the most its own of the portfolio; the sum comes out of Python first |
 | 10 | flows, states, trees | two generators do the same: one must win |
-| 11 | charts, timeline, era ribbon | after 10, with its frame, words and widths |
+| 11 | charts, era ribbon (the timeline thread is done, step I7) | after 10, with its frame, words and widths |
 | 12 | large preview, screenshot strip, thumbnails | pinch, drag and swipe, one time, well |
-| 13 | breath ring, radar | small; the ring is of use far from music, the radar needs plain data first |
+| 13 | breath ring; radar, strip and the lane that rdr calls bloom | the three of rdr are done (step LIB-R), in all 14 looks and on the switchboard |
 | 14 | punch pads, focus point, questions to oneself, picture tile | each uses a part that is there by then: handpan, touch pad, disclosure, card |
 | 15 | speech capture | last: each browser hears in its own way, and it needs a real phone |
 
@@ -267,3 +267,64 @@ What is decided, and is the same in each look:
 | eightbit | the house in the evening; a sill of light is now | `ui/concepts/eightbit/components.css`, "The slot", "Slider" | who lives there, or the blind; a sign up or down | `ui/concepts/eightbit/components.css:68` |
 
 (The commit of each app is in the first comment of the CSS.) To play: `docs/plans/i6/steps.html`, one song in 14 looks with a sound, and one week plan in three. `phone-day.jpg` and `phone-night.jpg` have all of them with a step that plays and two switches that wait, `*-beside-*.jpg` looks beside their models, `faults.txt` the planted faults.
+
+## 10. The data sphere and the timeline thread in the 14 looks (step I7)
+
+Both come from rcl, an app that is not public. Until now it had only the look of the sphere here, not the part. **`sphere`**: points of a few groups on a ball that a hand turns; what is chosen comes to the front and its links grow. **`thread`**: a line down the page, a disc for each year, and the year opens in its place. How to use them: `ui/lib/README.md`. When, and when not: `ui/lib/instruments/<part>.guide.json`.
+
+**The canvas of the ball is a rule of part 4 with a limit.** Fields that one can hit are native elements there; 3,000 points cannot be. So the ball has one map, that of the library: it works out each place, tests the tap, and gives the same places to the look, which only draws. What keys and a screen reader need are real elements: a list of the named points, and then of the links of the chosen one.
+
+| Look | The ball is | The thread is |
+|---|---|---|
+| esc | a ball of glass, half full of the lagoon; the water stays level. `style.css:43-69`, `front/parts.css:14-15` | a groove with pearls; open, an empty shell |
+| ram | a ball sewn from flat patches, a hue for each group. `www/css/app.css:452`, `:525-535` | flat discs on a thick rule; a box for each day |
+| wado | a ball wound of white cloth with the belts round it. `index.html:4196`, `:2094` | a hanging belt; the open year is the red sun |
+| rdr | a cage of lines in the scope; a point draws its tail. `screen.js:131-139`, `:163-168` | a ruler with small radars |
+| academy | a globe on its brass foot, a land for each group. `kit/viz.py:3601`, `:3530` | hills with their lines on the rule of a chronicle |
+| rstr | a printed ball: a dot screen that stands, with the tones going round under it. `src/engine/graphics/dots.ts:19-37`, `overprint.ts:35` | discs of the dot screen on a bar |
+| rlx | the striped ball of the pool table, in dots of 3 px. Its own parts, "Pager", "Choice" | a ball for each year; open, the pocket |
+| grv | a trackball in its well, with lamps; the ticks say how near it is. `src/ui/components.tsx:216`, `:259-311` | caps on a slot; open, a dark window |
+| portfolio | the land of the home, all the way round. `tools/topo.py:110`, `:280`, `:640` | hills on the scale of a map; open, the orange plate |
+| rcl | flat points, one hairline, one tilted ring: the source. Its own parts, "The sphere", "Card" | full discs on a hairline: the source |
+| minimal | a black ball with holes in it | black discs on a bar; open, a ring |
+| fantasy | a ball cut from the block with three ropes that go over and under | bosses of brass on a rope; open, the flame |
+| scifi | a shell of triangles over its lamp | rings of light on a beam; open, the lock |
+| eightbit | a round house with windows; one chosen, it is night | a lamp post with round windows |
+
+A look has groups in colours, or, when it has few colours, in signs: `--sign` of the library, six of them. The commit of each model is in the first comment of the CSS. To play: `docs/plans/i7/world.html`.
+
+**Speed.** Small points are written into one picture (`write()`, `dust()` in `sphere.js`), and a ball with a skin is worked out dot by dot (`skin()`). When frames come late, less is drawn in this order: small points at the back, fewer dots for a point of the screen, fewer links, half of the small points in front. At rest all is drawn again.
+
+**The guide** of each: `sphere.guide.json`, `thread.guide.json` (the form: `ui/guide.md`). An example holds its data in the markup, so it shows something when it is copied. How much data a part bears is in `limits`: the form has no key for it. The app is not public, so the cases are in `docs/plans/i7/cases.md`.
+
+## 11. The radar, the bloom and the strip in the 14 looks (step LIB-R)
+
+**Three parts, as rdr wrote them.** `ui/lib/instruments/radar.js`, `bloom.js` and `strip.js` have the bytes of rdr at `e4bb2af`. They draw only when they are told to, for an app with a clock has a frame already; the switchboard and the page take `loop()` of `frames.js`.
+
+What is decided, and is the same in each look:
+- The square of the radar, its rings and its marks; six stages across the bloom with now in the middle; low left and high right on the strip.
+- A hit is at its dot, gone with its note. Five at once change less than 6 % of the picture.
+- On and off, what was and what comes, the stage and the line that are picked, and the bass differ with no colour. rdr alone has the 4 % tint of its app for a stage.
+- Nothing goes by itself: the music goes for 16 s after a hand.
+- One hero for each look: its own idea stands at full strength on one part, the radar in most (the bloom in eightbit and minimal), and by small means on the two others. Marks have 44 px for the finger, and 14 to 21 px of ink. scifi and fantasy may be drawn again; they are simple.
+
+The file and the line of the app, at the commit in the first comment of each CSS. rdr was opened at its commit; the lines of the other apps are those that steps I2 to I6 found and wrote down.
+
+| Look | Radar | Its model | Bloom and strip | Their model |
+|---|---|---|---|---|
+| esc | the pan of glass, a groove for each ring, pearls with their light behind them | `style.css:43-53`, `front/parts.css:14-28`, `engine/main.js:151` | troughs full of light up to the pearl; slim lights in a trough, the bass is the pearl | `front/parts.css:14-28`, `engine/scenes/tide.js:38` |
+| ram | five hues held by round rules, black boxes that open when they sound | `www/css/app.css:452`, `:525` | bands with a hue, then thin rules; boxes under a rule | `www/css/app.css:88`, `:525` |
+| wado | the floor of a kata; a belt behind each place, the red sun on a mark, a red ring on a hit | `index.html:2094`, `:4196`, `:2700` | ways in the colours of the grades; places on a way, the knot is the bass | `index.html:1584`, `:300` |
+| rdr | as it is in the app | `screen.js:100-135` | as they are in the app | `screen.js:45-70`, `:137-144` |
+| academy | an object as contour lines, bold behind a diamond; a small relief is a hit | `kit/viz.py:3601`, `:2930` | a chart, dashed where it is planned, with points; small diamonds on an axis | `kit/viz.py:2632`, `:1353`, `:2930` |
+| rstr | a poster of rings, a seed deals each its pattern; red discs with a wedge | `src/engine/graphics/rings.ts`, `disc.ts:13`, `rulings.ts`, `crosshairs.ts:33` | bands, and a pattern from the seed for what comes; slips with a pattern of the seed | `graphics/bars.ts:7`, `rulings.ts`, `dots.ts:19` |
+| rlx | balls on the pool table, a button of the arcade for each mark | `ui/fronts/rlx/components.css`, "Choice" | lines over the shore, dots where they will go; pegs on a shelf | the same, "Choice", "A body" |
+| grv | a round window with the caps of the faders, the pads round it | `src/style.css:906`, `src/ui/tabs/DeskPads.tsx:66` | the window of the arranger; caps on a scale | `src/ui/lanes.tsx:50`, `src/style.css:4056` |
+| portfolio | one peak of the map; points go round on its contours, orange plates are the marks | `tools/topo.py:642`, `:600` | a section through the land at an orange rule; slips on the edge of the map | `tools/topo.py:642`, `design/theme.css:200` |
+| rcl | points of the sphere that get near and large; red sounds | `ui/fronts/rcl/components.css`, "The sphere" | threads, with points on the one that is picked; the moon is the bass | the same, "Slider", "Switch" |
+| minimal | thin circles, black discs, a bar cut off square; a hit is large and red | `ui/concepts/minimal/components.css:66` | bars of one unit to four, a line for what comes; discs on a scale | the same, "Slider", "Tabs" |
+| fantasy | a wheel of stone, brass in its grooves, the flame behind it | `ui/concepts/fantasy/components.css`, "Button", "The flame" | grooves with a flame up to the rail; brass in a slot | the same, "Slider" |
+| scifi | rings of light, diamonds, the brackets lock on a hit | `ui/concepts/scifi/components.css`, "Slider", "Three panes" | beams through a scale; diamonds on a scale | the same, "A pane" |
+| eightbit | the big wheel of the fair, its cabins are lamps, a window for each mark | `ui/concepts/eightbit/components.css`, "The slot" | gulls on wires over the street; chimneys on the roof | the same, "Slider" |
+
+To play: `docs/plans/lib-r/parts.html`, one music in 14 looks. `rdr-beside-app.jpg` has the app at the left and the look at the right; `equal.mjs` counts the difference.

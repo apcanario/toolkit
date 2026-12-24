@@ -1,0 +1,10 @@
+/* ram, the radar: the hues of a day, held by rules, and here the rules are round. A thing that turns is a small black box, and its rule is bold behind it; when it passes a mark that is on, the box is open and large. A mark is the box that one ticks.
+   From github.com/apcanario/ram at 3283251. The hues held by rules: www/css/app.css:452 (.day-tile). The box and its tick: www/css/app.css:525-535 (.frow .box), www/js/app.js:204. Colours and rules: ../design/tokens.css. */
+/* no padding: the places of the marks are shares of the box inside it */
+:host .tile { padding: 0; }
+.wheel-of { border: 0; }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mk { border: 0; background: none; } .mk::before { content: ""; position: absolute; inset: 3px; border: var(--line-width-strong) solid var(--line); background: var(--ground); }
+.mk[aria-pressed="true"]::before { background: var(--line); } .mk[aria-pressed="true"]::after { content: ""; position: absolute; left: 7px; top: 7.5px; width: 10px; height: 5px; border: solid var(--ground); border-width: 0 0 3px 3px; rotate: -45deg; }
+.mk:focus-visible { outline: var(--line-width-strong) solid var(--line); outline-offset: 2px; }
+.tile[aria-disabled="true"] { opacity: var(--dim); }

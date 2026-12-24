@@ -1,0 +1,15 @@
+{
+  "part": "strip",
+  "source": "https://github.com/apcanario/rdr at db0bd61: screen.js:141-147 (the ruler, the taller marks of the chord, a mark for each voice). Of the library: the words, and the data",
+  "elements": { "strip": "any element with an aria-label; it is the part", "notes": "a list, one item for each note, with a name of the app in it (\"Voice 1\")", "note": "in an item: the library writes the name of the note that it has now", "entry": "optional: the li of a note, for a page that dresses the part. data-other on it: a note of another kind, as the bass; a look draws it in another form" },
+  "layout": "strip.css, the same in each look: 28 px high, low is left, high is right, 10 px stay free at both ends, and the ruler goes 3 steps past the lowest and the highest. Nobody can touch it: a finger on it scrolls the page",
+  "data": { "w, h": "the size of the drawing", "low, high": "the ends of the ruler; it gets longer when a note is outside", "notes": "the height of each note now, in half steps; a part of a step is allowed", "on(step)": "a function: is this step marked, as the notes of a chord are", "name(step)": "a function: the words of a step (\"A2\"). None: the list is not written" },
+  "view": { "w, h": "the size", "ticks": "{ step, x, on } for each whole step", "notes": "{ value, i, x } for each note, in the order of the data" },
+  "states": { "one state": "a strip only shows" },
+  "events": {},
+  "calls": { "feed(part, ask)": "ask() gives the data. It is asked at each draw()", "wear(part, look)": "the drawing of a look: { frame(part, view, still, now) }; gives back off()", "draw(part, now)": "draws now, one time, and writes the words that are new. The app calls it in its own frame. Nothing runs by itself", "isStill(part)": "for a look" },
+  "sets": ["role=\"group\", when the app has no other", "the words of the notes: at once, then one time in a second at the most. It is no live region: nobody is told"],
+  "controlled": "data-controlled: the library writes no words",
+  "front_draws": ["the ruler, and the steps that are marked, with no colour alone", "each note, and one that is another kind than the others", "all of it with less motion: `still` is told to the look"],
+  "library_never": ["listens to a sound", "knows the name of a note", "makes a node", "runs a frame"]
+}

@@ -1,0 +1,4 @@
+/* portfolio, the strip: the edge of the map with its ticks, and a slip of orange for each voice. The bass is a plate of ink.
+   From github.com/apcanario/portfolio at 5812129. The rules: design/theme.css:200. The edge with its ticks in this look: ./touch-pad.css. Colours: ../design/tokens.css. */
+.tile.strip-of { box-sizing: border-box; display: grid; align-content: center; height: 100%; padding: 0 12px; border-block-width: 0; }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }

@@ -1,0 +1,4 @@
+/* academy, the strip: the axis of a figure with its ticks, long ones for the steps of the chord, and a diamond for each voice. The bass is a bar.
+   From github.com/apcanario/learning at d9a5085. The range with its estimate: kit/viz.py:2930 (range_). The axis and its ticks: design/theme.css:602, :645. Colours: ../design/tokens.css. */
+.strip-of { box-sizing: border-box; display: grid; align-content: center; height: 100%; padding: 0 12px; }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
