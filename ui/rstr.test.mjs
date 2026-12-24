@@ -10,6 +10,7 @@ const SEEDS = Array.from({ length: 500 }, (_, i) => Math.imul(i + 1, 0x9E3779B1)
 const each = (kind, many, more = {}) => Array.from({ length: many }, (_, at) => [kind, { at, ...more }]);
 /** What the board of the gallery shows: the twelve parts and the eight instruments, and the four other pages of the pager. */
 const BOARD = [...each('button', 1), ...each('choice', 1, { value: 50 }), ...each('switch', 3), ...each('sheet', 1), ...each('disclosure', 2), ...each('page', 6).slice(1), ...each('dial', 1, { value: 60 }), ...each('pad', 1), ...each('under', 1), ...each('fader', 1, { row: 1 }), ...each('queued', 4), ...each('field', 9),
+  ...each('band', 9, { of: 9 }), ...each('breath', 1), ...each('halo', 1), // beside the board
   ...['Day', 'Week', 'Year', 'field', 'card', 'save', 'sheet', 'number'].map(at => ['word', { at, text: { field: '24', card: 'Slow water', sheet: 'Slow water', number: '96' }[at] ?? at }]), ['tone', {}]];
 /** Only colours, for a canvas: no poster, but the same rule for the papers. */
 const COLOURS = ['radar', 'bloom', 'strip', 'sphere'].map(kind => [kind, { at: 0 }]);

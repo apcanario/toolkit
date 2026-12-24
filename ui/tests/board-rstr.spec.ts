@@ -49,7 +49,7 @@ test('New seed, and the way back: also the instruments, the same pictures; the l
   const two = await strips();
   expect([two[0] === one[0], two[1] === one[1], two[2] === one[2]], 'Rain and Sea are pressed: the head and the foot stay').toEqual([true, false, true]);
   // the middle is locked now, and the foot is open
-  await page.getByRole('button', { name: 'Wind' }).click(); await page.getByRole('button', { name: 'Sea' }).click();
+  await page.getByRole('button', { name: 'Wind', exact: true }).click(); await page.getByRole('button', { name: 'Sea', exact: true }).click();
   expect(await strips(), 'a lock alone changes nothing').toEqual(two);
   await page.locator('#seed [value="new"]').click();
   await expect.poll(async () => (await strips())[2]).not.toBe(two[2]);
@@ -59,7 +59,7 @@ test('New seed, and the way back: also the instruments, the same pictures; the l
   for (const look of ['ram', 'rstr']) await page.locator(`#themes [value="${look}"]`).click();
   await expect.poll(strips).toEqual(kept);
   // with all three locks open the way back gives the first board, the choice too
-  for (const name of ['Rain', 'Wind']) await page.getByRole('button', { name }).click();
+  for (const name of ['Rain', 'Wind']) await page.getByRole('button', { name, exact: true }).click();
   for (let i = 0; i < 2; i++) await page.locator('#seed [value="back"]').click();
   expect(await now(page)).toBe('#0000-0077');
   await expect.poll(async () => { const { tiles } = await board(page); return Object.keys(tiles).filter(k => tiles[k] !== was.tiles[k]); }).toEqual([]);
@@ -82,7 +82,10 @@ test('a print follows its part: what is typed, a page, the level, a turn of the 
 for (const mode of ['light', 'dark']) for (const part of ['board', 'instruments'] as const) test(`${mode}, ${part}: over 200 seeds no pixel changes in the box of a word`, async ({ page }) => {
   await page.setViewportSize({ width: 390, height: part === 'board' ? 1500 : 6200 });
   await open(page, '&seed=1', mode);
-  if (part === 'instruments') { await page.locator('#instruments').evaluate(e => e.scrollIntoView()); await expect(page.locator('#played [data-cell="queued-switch"] .qs-key').first()).toBeVisible(); await page.waitForTimeout(600); }
+  if (part === 'instruments') { await page.locator('#instruments').evaluate(e => e.scrollIntoView()); await expect(page.locator('#played [data-cell="queued-switch"] .qs-key').first()).toBeVisible(); await page.waitForTimeout(600);
+    // a tile with no print and no canvas is the same for each seed: without them all others are in one picture
+    const high = await page.locator('#played').evaluate(p => { const own = [...p.shadowRoot!.querySelectorAll('div')].filter(d => d.shadowRoot); for (const d of own) if (!d.shadowRoot!.querySelector('[data-print], canvas')) (d.parentElement as HTMLElement).style.display = 'none'; return p.getBoundingClientRect().height; });
+    await page.setViewportSize({ width: 390, height: Math.ceil(high) + 200 }); await page.locator('#instruments').evaluate(e => e.scrollIntoView()); await page.waitForTimeout(600); }
   await page.locator('#bar').evaluate(e => { e.style.visibility = 'hidden'; });
   const words = await page.evaluate(where => {
     const hosts = where === 'board' ? [document.getElementById('grid')!] : [...document.getElementById('played')!.shadowRoot!.querySelectorAll('div')].filter(d => d.shadowRoot), out: { name: string; x: number; y: number; w: number; h: number }[] = [];
@@ -113,9 +116,9 @@ test('after New seed in another place, the instruments and the view of one part 
   await page.locator('#seed [value="new"]').click();
   for (const look of ['ram', 'rstr']) await page.locator(`#themes [value="${look}"]`).click();
   await page.locator('#instruments').scrollIntoViewIfNeeded();
-  const seed = String(await now(page)).slice(1), seeds = (at: string) => page.locator(at).evaluateAll(all => [...new Set(all.map(e => (e as HTMLElement).dataset.seed))]);
+  const seed = String(await now(page)).slice(1), seeds = (at: string) => page.locator(at).evaluateAll(all => [...new Set(all.filter(e => e.shadowRoot).map(e => (e as HTMLElement).dataset.seed))]);
   await expect.poll(() => seeds('#played [data-seed]')).toEqual([seed]);
-  await page.getByRole('button', { name: 'Button in all looks' }).click();
+  await page.getByRole('button', { name: 'Button in all looks', exact: true }).click();
   await expect(page.locator('#compare-list .one').first()).toBeVisible();
   expect(await seeds('#compare-list [data-seed]')).toEqual([seed]);
 });
@@ -127,8 +130,9 @@ test('a closed lock holds its strip at each level, also when it is the only one'
     await page.getByRole('radio', { name: level }).click();
     for (const name of only) await lock(name).click();
     const was = await strips();
-    for (let i = 0; i < 4; i++) { await page.locator('#seed [value="new"]').click(); const is = await strips(); ['Rain', 'Wind', 'Sea'].forEach((name, k) => { if (only.includes(name)) expect(is[k], `${level}, ${only} closed: ${name}`).toBe(was[k]); }); }
-    if (only.length < 3) expect(await strips(), `${level}, ${only}`).not.toEqual(was);
+    let others = 0; // at Low all have one colour, and one throw in 121 deals the same two open strips again: so all four throws are asked
+    for (let i = 0; i < 4; i++) { await page.locator('#seed [value="new"]').click(); const is = await strips(); others += +is.some((s, k) => s !== was[k]); ['Rain', 'Wind', 'Sea'].forEach((name, k) => { if (only.includes(name)) expect(is[k], `${level}, ${only} closed: ${name}`).toBe(was[k]); }); }
+    if (only.length < 3) expect(others, `${level}, ${only}: the open strips are others`).toBeGreaterThan(0);
   }
 });
 test('with nothing typed the print has no ink, and no old word', async ({ page }) => {
