@@ -341,15 +341,19 @@ test('less motion: a hit and a finger on the board move nothing from place to pl
 
 /** The contrast of each word in the group: its colour against what is behind it, in the middle of all its points. The words are taken away for the picture: they can lie on glass, on a flame or on a drawing. */
 const words = async (page: Page) => {
+  // a tile out of view is not painted, also not in a picture of the full page: so the window is as high as all of them
+  await page.setViewportSize({ width: page.viewportSize()!.width, height: 4200 });
+  await page.waitForTimeout(1200); // each is dressed, and esc has its colours
   const list = await page.locator('#played').evaluate(host => [...host.shadowRoot!.querySelectorAll('div')].flatMap(d => d.shadowRoot ? [...d.shadowRoot.querySelectorAll('[data-el]')] : []).flatMap(e => {
     if (![...e.childNodes].some(n => n.nodeType === 3 && (n as Text).data.trim())) return [];
     const range = document.createRange(), s = getComputedStyle(e); range.selectNodeContents(e); const r = range.getBoundingClientRect(), size = parseFloat(s.fontSize);
     // letters that are cut out of a gradient have no colour of their own
-    return r.width < 2 || /, 0\)$/.test(s.color) ? [] : [{ name: `${e.closest('[data-cell]')!.getAttribute('data-cell')} "${e.textContent!.trim()}" ${size.toFixed(1)}px`, size, large: size >= 24 || (size >= 18.66 && +s.fontWeight >= 700), color: s.color, x: r.x, y: r.y + scrollY, w: r.width, h: r.height }];
+    return r.width < 2 || /, 0\)$/.test(s.color) ? [] : [{ name: `${e.closest('[data-cell]')!.getAttribute('data-cell')} "${e.textContent!.trim()}" ${size.toFixed(1)}px`, size, large: size >= 24 || (size >= 18.66 && +s.fontWeight >= 700), color: s.color, x: r.x, y: r.y, w: r.width, h: r.height }];
   }));
+  expect(list.filter(w => w.y < 0 || w.y + w.h > 4200), 'all of them are in the picture').toEqual([]);
   await page.locator('#played').evaluate(host => { for (const d of host.shadowRoot!.querySelectorAll('div')) if (d.shadowRoot) { const s = new CSSStyleSheet(); s.replaceSync('* { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; transition: none !important; }'); d.shadowRoot.adoptedStyleSheets = [...d.shadowRoot.adoptedStyleSheets, s]; } });
-  await page.locator('#bar').evaluate(bar => { bar.style.visibility = 'hidden'; }); // it stands over the page, also in a picture of all of it
-  const shot = (await page.screenshot({ fullPage: true, scale: 'css' })).toString('base64');
+  await page.locator('#bar').evaluate(bar => { bar.style.visibility = 'hidden'; }); // it stands over the page
+  const shot = (await page.screenshot({ scale: 'css' })).toString('base64');
   return page.evaluate(async ([shot, list]) => {
     const i = new Image(); i.src = `data:image/png;base64,${shot}`; await i.decode();
     const c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height }).getContext('2d', { willReadFrequently: true })!; c.drawImage(i, 0, 0);
