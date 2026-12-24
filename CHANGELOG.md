@@ -6,7 +6,7 @@ Row F of the review (`docs/plans/ds-0/review.html`): what a stranger looks for f
 - **Code only where the browser has none:** `select.js`, `checkbox.js`, `search.js`, `table.js`, and `table.css` for the layout. radio, link, danger and alert have no code. What a field does with its label, hint and error is in `core.js` now, for the select does the same; `field.js` behaves as before.
 - **`<look>/plain.css`** has the drawing, beside `components.css`. The board, the front check, the template and the page of the guides read both.
 - **Danger with no red:** in ten looks the red has another job. Form, words and place, for each look: `docs/plans/fix-f/danger.md`.
-- `ui/front-check.mjs`: the states of the eight parts, and new rules: the size of a mark, on / off / some in grey, four signs with four forms, the form and the place of a danger, a line under a link, a head and names with a ground, a whole focus mark round a table, no sign on the words of an input. 21 planted faults.
+- `ui/front-check.mjs`: the states of the eight parts, and new rules: the size of a mark, on / off / some in grey, four signs with four forms, the form and the place of a danger, a line under a link, a head and names with a ground, a whole focus mark round a table, no sign on the words of an input. 23 planted faults.
 - `ui/take.py`: a part brings its layout (`table.css`), and a look its `plain.css`. A part with no code comes as contract, guide and drawing.
 - A direction of a new look (`design/`) needs none of the eight; a look that has one has all.
 - 16 lines of other guides lead to the new parts and no longer to a native element. `docs/plans/ds-2/which.md`: 11 more pairs.
