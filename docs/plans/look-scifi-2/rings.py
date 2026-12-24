@@ -179,7 +179,7 @@ def markup():
     out["card"] = f'''<div class="air scene">
   <article data-el="card" class="story">{svg("ring min", circle(99, "faint"), path(ticks(90, 96, 9)), glow(arc(78, 0, 243)), bars(78, 15, 40, .3, 0, 243), path(arc(85, 243, 360) + arc(71, 243, 360)), circle(60), path(ticks(50, 55, 6)), path(arc(40, 0, 200), "mark"), circle(26, "faint"), path(f"M{at(26, 243)}L{at(88, 243)}", "mark"))}<h3 data-el="title" class="title"></h3><p data-el="text"></p><i class="lead"></i><p data-el="meta" class="time-of"></p></article>
 </div>'''
-    clock = lambda h: svg("ring hour", circle(92, "far"), path(arc(70, h * 30 + 14, h * 30 + 346), "apart"), path(arc(70, 5, 175) + arc(70, 185, 355), "shut"), path(f"M{at(18, h * 30)}L{at(96, h * 30)}", "mark"), circle(20, "core"))
+    clock = lambda h: svg("ring dawn", circle(92, "far"), path(arc(70, h * 30 + 14, h * 30 + 346), "apart"), path(arc(70, 5, 175) + arc(70, 185, 355), "shut"), path(f"M{at(18, h * 30)}L{at(96, h * 30)}", "mark"), circle(20, "core"))
     out["row"] = f'''<div class="air agenda">
   <ul data-el="list" class="lines">{"".join(f'<li data-el="row" class="line"><i class="lock"></i>{clock(h)}<span data-el="name" class="name"></span><i class="lead"></i><span data-el="meta" class="hour"></span></li>' for h in (7.5, 9, 18.5))}</ul>
 </div>'''
