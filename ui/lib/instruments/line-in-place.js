@@ -8,7 +8,7 @@ import { hold } from './place.js';
 
 const PART = 'line-in-place', FIRST = 3, MORE = 10; // lines on each side at the start, and how many come with a tap
 /** The English words. {n}, {before} and {after} are filled in. */
-export const WORDS = { each: '{n} more on each side.', sides: '{before} more before it, {after} more after it.', all: 'This is all of it.', gone: 'This line is not there any more.', failed: 'It did not load. Try again.' };
+export const WORDS = { each: '{n} more on each side.', sides: '{before} more before it, {after} more after it.', over: '{n} more before it.', under: '{n} more after it.', all: 'This is all of it.', gone: 'This line is not there any more.', failed: 'It did not load. Try again.' };
 const worlds = new WeakMap(); // part -> { id, lines, words, before, after, first, last, line, turn }
 
 /** The found line, with a few round it. The same call with another id shows that one. */
@@ -16,6 +16,7 @@ export function fill(part, { id, lines, words = {} }) {
   const w = { part, id, lines, words: { ...WORDS, ...words }, before: 0, after: 0, first: false, last: false, line: null, turn: (worlds.get(part)?.turn ?? 0) + 1 };
   worlds.set(part, w);
   named(part, 'lines').replaceChildren();
+  trouble(part, '');
   tell(named(part, 'told'), '');
   part.removeAttribute('aria-busy');
   ask(w, FIRST, FIRST);
@@ -27,14 +28,28 @@ const row = (line, found) => {
 };
 function ask(w, before, after) {
   const { part } = w, turn = ++w.turn, button = named(part, 'more');
-  const ok = got => { if (turn !== w.turn || worlds.get(part) !== w) return; free(); if (got) put(w, got); else gone(w, w.words.gone, true); };
-  const bad = () => { if (turn !== w.turn || worlds.get(part) !== w) return; free(); if (w.line) tell(named(part, 'told'), w.words.failed); else gone(w, w.words.failed, false); };
+  const ok = got => { if (turn !== w.turn || worlds.get(part) !== w) return; free(); if (got) return put(w, got); if (w.line) stays(w, w.words.gone, true); else gone(w, w.words.gone, true); };
+  const bad = () => { if (turn !== w.turn || worlds.get(part) !== w) return; free(); if (w.line) stays(w, w.words.failed, false); else gone(w, w.words.failed, false); };
   const free = () => { part.removeAttribute('aria-busy'); button?.removeAttribute('aria-disabled'); };
   let got;
   try { got = w.lines(w.id, before, after); } catch (e) { queueMicrotask(() => { throw e; }); return bad(); }
   if (typeof got?.then !== 'function') return ok(got);
   set(part, 'aria-busy', true); if (button) set(button, 'aria-disabled', true);
   got.then(ok, bad);
+}
+/** More did not come: the lines that a person reads stay, and the sentence stands over the button. over: there is nothing more to ask for. */
+function stays(w, text, over) {
+  const { part } = w, button = named(part, 'more');
+  trouble(part, text); tell(named(part, 'told'), text);
+  if (over) leave(w, button);
+}
+const trouble = (part, text) => { const line = named(part, 'trouble'); if (line && line.textContent !== text) line.textContent = text; };
+/** The button goes; when it has the focus the found line gets it. */
+function leave(w, button) {
+  if (!button) return;
+  const had = w.part.getRootNode().activeElement === button;
+  button.hidden = true;
+  if (had) { give(w.line, 'tabindex', -1); w.line.focus({ preventScroll: true }); }
 }
 function gone(w, text, over) {
   const { part } = w, button = named(part, 'more');
@@ -50,10 +65,10 @@ function put(w, { before = [], line, after = [], first = false, last = false }) 
   // the height is kept in one task, before the next picture: hold() reads the top of the line, lets the new lines in, reads it again and moves the scroll by the difference
   else hold(part, w.line, add);
   Object.assign(w, { before: w.before + up, after: w.after + down, first, last });
-  const all = first && last, had = button && part.getRootNode().activeElement === button;
-  if (!start) tell(named(part, 'told'), [up + down ? said(up === down ? words.each : words.sides, { n: up, before: up, after: down }) : '', all ? words.all : ''].filter(Boolean).join(' '));
-  if (button) button.hidden = all;
-  if (all && had) { give(w.line, 'tabindex', -1); w.line.focus({ preventScroll: true }); }
+  const all = first && last;
+  trouble(part, '');
+  tell(named(part, 'told'), start ? '' : [up + down ? said(up === down ? words.each : !up ? words.under : !down ? words.over : words.sides, { n: up || down, before: up, after: down }) : '', all ? words.all : ''].filter(Boolean).join(' '));
+  if (all) leave(w, button); else if (button) button.hidden = false;
 }
 // in a box of its own the found line begins in the middle; a page is not scrolled by the part. A box that has no size yet (a tile out of view) gets it with its first size
 const waits = new ResizeObserver(list => { for (const { target } of list) if (target.clientHeight) { waits.unobserve(target); const w = worlds.get(target.closest('[data-part]')); if (w?.line) middle(w); } });

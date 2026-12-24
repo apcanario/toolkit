@@ -373,13 +373,14 @@ test('the parts for reading: the page that is read, the words, the lines and the
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(`${FILE}?theme=wado&mode=light`);
   await near(page);
-  const cell = (name: string) => page.locator(`#played [data-cell="${name}"]`);
+  // Playwright's own scroll leaves a tile where it is that WebKit has left out of the page
+  const cell = (name: string) => page.locator(`#played [data-cell="${name}"]`), to = (name: string) => cell(name).evaluate(e => e.scrollIntoView({ block: 'center' }));
   await expect(cell('trail-reader').locator('aside')).toHaveAttribute('data-at', 'bread');
   expect(await page.evaluate(() => { let at: any = document.activeElement; while (at?.shadowRoot?.activeElement) at = at.shadowRoot.activeElement; return at?.tagName; }), 'a page that is open from the start takes no focus').toBe('BODY');
-  await cell('trail-reader').locator('[data-el="link"]').first().click();
-  await cell('find-all').locator('[data-el="input"]').fill('rui'); await expect(cell('find-all').locator('[data-el="row"]')).toHaveCount(1);
-  await cell('line-in-place').locator('[data-el="more"]').click();
-  await cell('cited-answer').locator('[data-el="mark"]').nth(1).click();
+  await to('trail-reader'); await cell('trail-reader').locator('[data-el="link"]').first().click();
+  await to('find-all'); await cell('find-all').locator('[data-el="input"]').fill('rui'); await expect(cell('find-all').locator('[data-el="row"]')).toHaveCount(1);
+  await to('line-in-place'); await cell('line-in-place').locator('[data-el="more"]').click();
+  await to('cited-answer'); await cell('cited-answer').locator('[data-el="mark"]').nth(1).click();
   await expect(page.locator('html')).toHaveAttribute('data-sheet-open', '');
   expect(await cell('cited-answer').locator('dialog').evaluate(d => { const r = d.getBoundingClientRect(); return [Math.round(r.bottom), r.width >= Math.min(560, innerWidth) - 1]; }), 'at the foot of the screen, and not of its tile').toEqual([844, true]);
   await page.keyboard.press('Escape'); await expect(cell('cited-answer').locator('dialog')).toBeHidden();

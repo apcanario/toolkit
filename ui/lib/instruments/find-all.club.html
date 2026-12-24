@@ -32,8 +32,7 @@ fill(part, {
   examples: ['iris', '"blue iris"'],
   find(words, filters, limit) {
     const fit = fits(words);
-    let room = limit; // the first rows, not more than `limit` in all groups
-    return { groups: CLUB.map(({ all, ...group }) => { const own = all.filter(row => fit(`${row.title} ${row.place}`)), rows = own.slice(0, room); room -= rows.length; return { ...group, total: own.length, rows }; }) };
+    return { groups: CLUB.map(({ all, ...group }) => { const own = all.filter(row => fit(`${row.title} ${row.place}`)), rows = own.slice(0, limit); return { ...group, total: own.length, rows }; }) };
   },
 });
 part.addEventListener('partchange', e => { if (e.detail.phase === 'open') document.querySelector('#said').textContent = `Open: ${e.detail.group}, ${e.detail.id}`; });

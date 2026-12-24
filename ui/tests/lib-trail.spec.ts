@@ -143,8 +143,11 @@ test('the way keeps 50 steps; Alt and the arrow in a field is of the field, and 
   await page.locator('[data-el="body"] input').focus(); await page.keyboard.press('Alt+ArrowLeft');
   expect(await run(page, 'lib.way(part).length')).toBe(50);
   await run(page, 'lib.close(part)'); await start(page);
-  await body(page).focus(); await page.keyboard.press('Alt+ArrowLeft');
-  await page.waitForTimeout(100);
+  await body(page).focus();
+  // a test browser has no way back on this key, so it is asked if the key was taken from it
+  await run(page, "window.taken = null; document.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') taken = e.defaultPrevented; })");
+  await page.keyboard.press('Alt+ArrowLeft');
+  expect(await run(page, 'taken')).toBe(true);
   expect(page.url()).toContain('page.html'); await expect(reader(page)).toHaveAttribute('data-at', 'bread');
 });
 test('a wide stage has it at the side, a narrow one at the foot; each target has 44 px, and nothing is wider than the reader', async ({ page }) => {
@@ -160,4 +163,38 @@ test('a wide stage has it at the side, a narrow one at the foot; each target has
   await page.setViewportSize({ width: 1000, height: 700 });
   box = (await reader(page).boundingBox())!;
   expect([box.x, box.width, box.height]).toEqual([560, 440, 600]);
+});
+
+const LATE = "{ draw(id, page) { return new Promise(ok => { (window.doors ??= {})[id] = () => { page.innerHTML = '<h2>Page ' + id + '</h2><p style=\"height: 900px\"><a data-el=\"link\" href=\"#c\">c</a></p>'; ok(); }; }); } }";
+test('an old page never comes over a new one, also when fill() was called again meanwhile; a page that never came is no step of the way', async ({ page }) => {
+  await open(page, 'trail-reader', { box: BOX, before: LIST, data: LATE });
+  await start(page, 'a'); await run(page, "lib.fill(part, DATA); lib.open(part, 'b'); doors.a()"); await page.waitForTimeout(30);
+  await expect(page.locator('h2')).toHaveCount(0);
+  await run(page, 'doors.b()'); await expect(page.locator('h2')).toHaveText('Page b'); await expect(reader(page)).toHaveAttribute('aria-label', 'Page b');
+  expect(await run(page, 'lib.way(part)'), 'a was never seen').toEqual([]);
+  const left = await body(page).evaluate(b => { b.scrollTop = 250; return b.scrollTop; });
+  await link(page).evaluate(a => (a as HTMLElement).click()); await run(page, "lib.open(part, 'd'); doors.d()"); await expect(page.locator('h2')).toHaveText('Page d');
+  expect(await run(page, 'lib.way(part)')).toEqual(['b']);
+  await run(page, 'lib.back(part); doors.b()'); await expect(page.locator('h2')).toHaveText('Page b'); expect(await top(page)).toBe(left);
+});
+test('Escape belongs to what is open in the page, and to a field with words in it, before it is of the reader', async ({ page }) => {
+  await open(page, 'trail-reader', { box: BOX, before: LIST });
+  await start(page);
+  await run(page, "$el('body').insertAdjacentHTML('afterbegin', '<input value=\"words\"><dialog><button>in it</button></dialog>'); $el('body').querySelector('dialog').showModal()");
+  await page.keyboard.press('Escape'); await expect(page.locator('dialog')).toBeHidden(); await expect(reader(page)).toBeVisible();
+  await page.locator('[data-el="body"] input').focus(); await page.keyboard.press('Escape'); await expect(reader(page)).toBeVisible();
+  await page.locator('[data-el="body"] input').fill(''); await page.keyboard.press('Escape'); await expect(reader(page)).toBeHidden();
+});
+test('with nothing that opened it the focus goes to what stays beside it; a listener that closes it wins', async ({ page }) => {
+  await open(page, 'trail-reader', { box: BOX, script: "root.querySelector('[data-el=beside]').innerHTML = '<button type=\"button\">list</button>';" });
+  await run(page, "lib.open(part, 'bread', { quiet: true })"); await link(page).click(); await page.keyboard.press('Escape');
+  expect(await focused(page)).toBe('list');
+  await run(page, "lib.open(part, 'bread'); part.addEventListener('partchange', e => { if (e.detail.by === 'link') lib.close(part); })");
+  await link(page).click(); await page.waitForTimeout(30); await expect(reader(page)).toBeHidden(); expect(await run(page, 'lib.at(part)')).toBeNull();
+});
+test('in a wide stage the reader covers no words of the list', async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 700 });
+  await open(page, 'trail-reader', { box: BOX, script: "root.querySelector('[data-el=beside]').innerHTML = '<p style=\"text-align: end; margin: 0\"><span>at the end</span></p>';" });
+  await run(page, "lib.open(part, 'bread')");
+  expect(await run(page, "root.querySelector('[data-el=beside] span').getBoundingClientRect().right <= part.offsetLeft + 0.5")).toBe(true);
 });

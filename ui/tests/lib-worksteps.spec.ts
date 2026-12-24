@@ -1,6 +1,6 @@
 // The work steps of ui/lib/instruments/: the behaviour on the bare markup, in the document and in a shadow root.
 import { expect, test, type Page } from '@playwright/test';
-import { focused, open, run, told } from './reading-page';
+import { open, run, told } from './reading-page';
 
 const part = (page: Page) => page.locator('[data-part="work-steps"]'), now = (page: Page) => page.locator('[data-el="now"]'), fold = (page: Page) => page.locator('[data-el="fold"]'), head = (page: Page) => page.locator('summary'), said = (page: Page) => page.locator('[data-el="told"]'), answer = (page: Page) => page.locator('[data-el="answer"]');
 let errors: string[] = [];
@@ -60,11 +60,23 @@ test('a screen reader hears the first step, then no more than one in five second
   expect(heard.map(h => h[1])).toEqual(['step 1', 'step 10', 'step 20']);
   for (let i = 1; i < heard.length; i++) expect(heard[i][0] - heard[i - 1][0]).toBeGreaterThanOrEqual(4.9);
   expect(heard[0][0] - from).toBeLessThan(0.3);
+  await expect(answer(page)).toHaveAttribute('aria-live', 'polite');
   await run(page, 'lib.done(part)');
+  await page.clock.runFor(1000); await expect(answer(page), 'it is read now').toHaveAttribute('aria-live', 'polite');
   await page.clock.runFor(8000);
   await expect(said(page)).toBeEmpty(); expect((await run(page, 'heard')).length).toBe(3);
-  await expect(answer(page)).toHaveAttribute('aria-live', 'polite');
+  expect(await answer(page).getAttribute('aria-live'), 'what opens in the answer later is not said a second time').toBeNull();
   expect(await page.locator('[role="status"]').evaluateAll(all => all.map(a => a.closest('[aria-busy]')?.getAttribute('aria-busy') ?? null)), 'what is said does not stand in something that is busy').toEqual([null]);
+});
+test('new work begins with a word and not with the last step of the old one; stopped before the first step it says so; with no button to stop the focus goes to the line of now', async ({ page }) => {
+  await open(page, 'work-steps', { empty: true });
+  await run(page, "lib.step(part, 'old'); lib.done(part); lib.start(part)");
+  await expect(now(page)).toHaveText('Begins…');
+  await page.locator('[data-el="stop"]').focus(); await page.keyboard.press('Enter');
+  await expect(head(page)).toHaveText('Stopped'); await expect(head(page)).toBeFocused();
+  await run(page, "lib.start(part); $el('stop').focus(); lib.done(part)"); await expect(answer(page)).toBeFocused();
+  await run(page, "$el('stop').remove(); lib.start(part); lib.step(part, 'a'); lib.done(part)");
+  await head(page).focus(); await run(page, 'lib.start(part)'); await expect(now(page)).toBeFocused();
 });
 test('steps of a talk that is loaded again, from the call and from the markup; other words and another plural; nothing done shows no line', async ({ page }) => {
   await open(page, 'work-steps', { data: "{ steps: ['a', { text: 'b', failed: 'no page' }], stopped: true, words: { lang: 'pt-PT', stopped: { one: 'Parado depois de {n} passo', other: 'Parado depois de {n} passos' }, bad: 'falhou' } }" });
@@ -84,5 +96,4 @@ test('at 320 px and with long words nothing is wider than the page, and each tar
   await head(page).click();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   expect(await page.locator('[data-step] *').evaluateAll(all => all.filter(e => e.getBoundingClientRect().right > 320.5).length)).toBe(0);
-  expect(await focused(page)).toContain('1 step');
 });

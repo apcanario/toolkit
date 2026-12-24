@@ -9,7 +9,7 @@ import { make, tell } from './make.js';
 const PART = 'trail-reader', STEPS = 50, HEAD = 'h1, h2, h3, h4, h5, h6'; // how many pages the way keeps
 /** The English words. */
 export const WORDS = { failed: 'This page did not load.' };
-const worlds = new WeakMap(); // part -> { draw, words, way: [{ id, top, link }], at, opener, turn }
+const worlds = new WeakMap(); // part -> { draw, words, way: [{ id, top, link }], at, opener, turn, here: is the page of `at` in view }
 const worldOf = part => { const w = worlds.get(part); if (!w) throw new Error('trail-reader: fill() comes first'); return w; };
 const say = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
 const linksIn = part => all(named(part, 'body'), 'a[data-el="link"]');
@@ -18,7 +18,9 @@ const goalOf = a => { if (a.dataset.to) return a.dataset.to; const hash = (a.get
 
 /** What the reader does: draw(id, body) puts a page in `body`, an element that is not in the page yet, and gives its name, or { name, kind }; now or later. */
 export function fill(part, { draw, words = {} }) {
-  worlds.set(part, { way: [], at: null, opener: null, turn: 0, ...worlds.get(part), part, draw, words: { ...WORDS, ...words } });
+  // the same world, also for a page that is on its way: else an old page would come over a new one
+  const w = worlds.get(part) ?? { part, way: [], at: null, opener: null, turn: 0, here: false };
+  worlds.set(part, Object.assign(w, { draw, words: { ...WORDS, ...words } }));
   look(part);
 }
 /** The id of the page that is read, or null; and the ids of the way that leads back, the last one last. */
@@ -42,6 +44,7 @@ function show(w, { top = 0, link = null, button = false, quiet = false } = {}) {
     const { name, kind = '' } = typeof given === 'string' ? { name: given } : given ?? {}, held = root.activeElement;
     // a page that comes late does not take the focus from a person who went on to something else
     const ours = held === from || !held || held === document.body || body.contains(held);
+    w.here = true;
     part.removeAttribute('aria-busy');
     body.replaceChildren(...page.childNodes);
     const head = body.querySelector(HEAD), title = name || head?.textContent.trim() || w.at;
@@ -56,6 +59,7 @@ function show(w, { top = 0, link = null, button = false, quiet = false } = {}) {
     goal.focus({ preventScroll: true });
   };
   const lost = () => { page.replaceChildren(make('p', { failed: '' }, w.words.failed)); put(w.words.failed); };
+  w.here = false;
   let given;
   try { given = w.draw(w.at, page); } catch (e) { queueMicrotask(() => { throw e; }); return lost(); }
   if (typeof given?.then !== 'function') return put(given);
@@ -63,11 +67,13 @@ function show(w, { top = 0, link = null, button = false, quiet = false } = {}) {
   given.then(put, () => { if (turn === w.turn) lost(); });
 }
 function go(w, id, by, from, { opener, quiet } = {}) {
-  const { part } = w, was = w.at, to = String(id);
+  const { part, turn } = w, was = w.at, to = String(id);
   if (!send(part, { id: to, from: was, by })) return false;
+  if (w.turn !== turn) return true; // the listener opened another page, or closed the reader: that is newer
   if (by === 'app') { const held = part.getRootNode().activeElement; w.opener = opener ?? (part.contains(held) ? w.opener : held); }
   if (was === null) { w.way = []; named(part, 'body').replaceChildren(); say(named(part, 'kind'), ''); }
-  else if (was !== to) { w.way.push({ id: was, top: named(part, 'body').scrollTop, link: from }); if (w.way.length > STEPS) w.way.shift(); }
+  // a page that never came is no step of the way
+  else if (was !== to && w.here) { w.way.push({ id: was, top: named(part, 'body').scrollTop, link: from }); if (w.way.length > STEPS) w.way.shift(); }
   w.at = to;
   look(part);
   show(w, { quiet });
@@ -77,9 +83,9 @@ function go(w, id, by, from, { opener, quiet } = {}) {
 export const open = (part, id, how) => go(worldOf(part), id, 'app', null, how);
 /** One page back. false: there is none, and the app closes the reader when it likes. */
 export function back(part) {
-  const w = worldOf(part), step = w.way.at(-1), button = part.getRootNode().activeElement === named(part, 'back');
+  const w = worldOf(part), { turn } = w, step = w.way.at(-1), button = part.getRootNode().activeElement === named(part, 'back');
   if (!step) return false;
-  if (!send(part, { id: step.id, from: w.at, by: 'back' })) return true;
+  if (!send(part, { id: step.id, from: w.at, by: 'back' }) || w.turn !== turn) return true;
   w.way.pop(); w.at = step.id;
   look(part);
   show(w, { ...step, button });
@@ -92,10 +98,10 @@ function shut(w, by) {
   if (w.at === null || !send(part, { id: null, from: w.at, by })) return;
   Object.assign(w, { way: [], at: null, turn: w.turn + 1 });
   part.removeAttribute('aria-busy');
-  const { opener } = w, to = opener?.isConnected ? opener : opener?.id && root.getElementById(opener.id);
+  const { opener } = w, there = opener?.isConnected && opener !== document.body ? opener : opener?.id && root.getElementById(opener.id), to = there || part.parentElement?.querySelector(':scope > [data-el="beside"]')?.querySelector('a[href], button, input, summary, [tabindex="0"]'); // none that opened it: what stays beside it
   w.opener = null;
   // first the focus, then the reader goes: with nothing that has it the browser would begin at the top of the page
-  if (ours && to && to !== document.body) to.focus({ preventScroll: true });
+  if (ours && to) to.focus({ preventScroll: true });
   look(part);
 }
 
@@ -122,6 +128,9 @@ define(PART, {
     keydown(e) {
       const part = e.target.closest?.(`[data-part="${PART}"]`), w = worlds.get(part);
       if (!w || e.defaultPrevented || e.isComposing || w.at === null) return;
+      const own = e.target.closest('dialog, [popover]');
+      if (own && part.contains(own)) return; // a source that is open over the page closes itself
+      if (e.key === 'Escape' && writes(e.target) && e.target.value) return; // the first one is of the field
       if (e.key === 'Escape' && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); shut(w, 'close'); }
       // also at the first page: else the browser would leave the whole page
       if (e.key === 'ArrowLeft' && e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && !writes(e.target)) { e.preventDefault(); back(part); }

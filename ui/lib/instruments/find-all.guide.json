@@ -19,7 +19,7 @@
     { "name": "plants, letters and dates of a club", "good": true, "markup": "find-all.club.html", "why": "three kinds in one list of the page, and a find that has five lines; it works when it is copied" },
     { "name": "four colours", "good": false, "markup": "find-all.bad-colours.html", "why": "there is one kind and all of it fits in one look: nobody has to type" }
   ],
-  "access": ["the counts are said one time, when a person rests, and not for each letter", "the arrows go from the field to the rows and back, and each row is a stop too", "what was opened last says so when a person comes back", "not tested: a person who uses it with a screen reader"],
+  "access": ["the counts are said one time, when a person rests, and not for each letter; after 30 more only that", "the arrows go from the field to the rows and back, and each row is a stop too", "what was opened last says so when a person comes back", "not tested: a person who uses it with a screen reader"],
   "limits": ["100 rows in the page at most, 30 at a time", "when nothing has all of the words, it asks the app again for each of them alone, up to six", "it asks for each word that a person rests on: an app with a server says when an answer is late, and an old one is left away", "the words are not in the address until the app writes them"],
   "related": ["facets", "field", "row", "trail-reader", "line-in-place"],
   "status": { "state": "trial", "since": "68a2c9f", "reviewed": null }

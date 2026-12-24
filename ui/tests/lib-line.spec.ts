@@ -38,9 +38,9 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await expect(said(page)).toHaveText('2 more before it, 10 more after it.');
     expect(await top(page)).toBeCloseTo(was, 0);
     await page.keyboard.press('Enter');
-    await expect(said(page)).toHaveText('0 more before it, 10 more after it.');
+    await expect(said(page)).toHaveText('10 more after it.');
     await page.keyboard.press('Enter');
-    await expect(said(page)).toHaveText('0 more before it, 1 more after it. This is all of it.');
+    await expect(said(page)).toHaveText('1 more after it. This is all of it.');
     await expect(more(page)).toBeHidden(); await expect(found(page)).toBeFocused();
     expect(await run(page, 'asked')).toEqual([[3, 3], [13, 13], [5, 23], [5, 33]]);
     await expect(lines(page)).toHaveCount(30);
@@ -65,12 +65,19 @@ test('lines that come late: a second tap waits, an answer for another line is le
   expect(await run(page, 'doors.length')).toBe(3);
   await run(page, 'doors[2].no()');
   await expect(said(page)).toHaveText('It did not load. Try again.'); await expect(lines(page)).toHaveCount(7);
+  await expect(page.locator('[data-el="trouble"]'), 'for the eye too').toHaveText('It did not load. Try again.');
   await more(page).click();
   await run(page, 'lib.fill(part, { ...DATA, id: 8 })'); await run(page, 'doors[4].ok()'); await run(page, 'doors[3].ok()');
   await page.waitForTimeout(30);
   await expect(lines(page)).toHaveCount(7); await expect(found(page)).toHaveText('line 8');
   await run(page, "part.addEventListener('partchange', e => e.preventDefault())");
   await more(page).click(); expect(await run(page, 'doors.length')).toBe(5);
+});
+test('more is asked for and the line is gone meanwhile: the lines that a person reads stay, the button goes and the found line has the focus', async ({ page }) => {
+  await open(page, 'line-in-place');
+  await run(page, 'LOG[30] = null');
+  await more(page).focus(); await page.keyboard.press('Enter');
+  await expect(lines(page)).toHaveCount(7); await expect(page.locator('[data-el="trouble"]')).toHaveText('This line is not there any more.'); await expect(more(page)).toBeHidden(); await expect(found(page)).toBeFocused();
 });
 test('at 320 px and with long words nothing is wider than the page, no line is cut, and the button has 44 px', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });

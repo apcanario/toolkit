@@ -6,13 +6,13 @@ import { define, give, named, send, set } from '../core.js';
 import '../disclosure.js';
 import { dataOf, make, said } from './make.js';
 
-const PART = 'work-steps', EACH = 5000; // ms between two steps that a screen reader hears
+const PART = 'work-steps', EACH = 5000, READ = 3000; // ms between two steps that a screen reader hears; ms that the answer stays a live region after the work
 /** The English words. {n} and {failed} are filled in; one and other are the plural of the language. */
-export const WORDS = { lang: 'en', steps: { one: '{n} step', other: '{n} steps' }, failed: { one: '{n} step, {failed} failed', other: '{n} steps, {failed} failed' }, stopped: { one: 'Stopped after {n} step', other: 'Stopped after {n} steps' }, bad: 'failed' };
+export const WORDS = { lang: 'en', steps: { one: '{n} step', other: '{n} steps' }, failed: { one: '{n} step, {failed} failed', other: '{n} steps, {failed} failed' }, begins: 'Begins…', stopped: { zero: 'Stopped', one: 'Stopped after {n} step', other: 'Stopped after {n} steps' }, bad: 'failed' };
 const worlds = new WeakMap(); // part -> { is, words, n, bad, last, told, late, now }
 const worldOf = part => { if (!worlds.has(part)) worlds.set(part, { part, words: WORDS, is: null, n: 0, bad: 0, last: null, told: -Infinity, late: 0, now: '' }); return worlds.get(part); };
 const say = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
-const plural = (w, forms, by) => said(forms[new Intl.PluralRules(w.words.lang).select(by.n)] ?? forms.other, by);
+const plural = (w, forms, by) => said((by.n ? null : forms.zero) ?? forms[new Intl.PluralRules(w.words.lang).select(by.n)] ?? forms.other, by);
 
 /** The words of the app, and steps that are done already, as in a talk that is loaded again: { steps: ['a', { text, failed: true or 'why' }], stopped, words }. */
 export function fill(part, { steps = [], stopped: broken = false, words = {} } = {}) {
@@ -27,16 +27,18 @@ function empty(w) { clearTimeout(w.late); Object.assign(w, { n: 0, bad: 0, last:
 export function start(part) {
   const w = worldOf(part), fold = part.querySelector('details'), at = part.getRootNode().activeElement;
   empty(w);
+  write(part, w.words.begins);
   w.is = 'work';
   set(part, 'data-is', 'work');
   // the answer says that it is not ready: then a screen reader waits, and reads it when it is whole
   const answer = named(part, 'answer'), stop = named(part, 'stop');
-  if (answer) { give(answer, 'aria-live', 'polite'); set(answer, 'aria-busy', true); }
+  clearTimeout(w.quiet);
+  if (answer) { if (!answer.hasAttribute('aria-live')) { w.live = true; set(answer, 'aria-live', 'polite'); } set(answer, 'aria-busy', true); }
   if (stop) stop.hidden = false;
   named(part, 'now').hidden = false;
   const had = fold.contains(at);
   fold.open = false; fold.hidden = true;
-  if (had && stop) stop.focus({ preventScroll: true });
+  if (had) { const now = named(part, 'now'); if (!stop) give(now, 'tabindex', -1); (stop ?? now).focus({ preventScroll: true }); }
 }
 function add(w, text) { w.n++; w.last = make('li', { step: '' }, make('span', { text: '' }, text)); named(w.part, 'steps').append(w.last); }
 function fail(w, why) { if (!w.last || w.last.hasAttribute('data-failed')) return; w.bad++; w.last.dataset.failed = ''; w.last.append(' ', make('b', { word: '' }, w.words.bad), ...why ? [' ', make('span', { why: '' }, why)] : []); }
@@ -48,10 +50,13 @@ export function step(part, text) {
   add(w, text);
   now(w, text);
 }
-function now(w, text) {
-  const line = named(w.part, 'now');
+function write(part, text) {
+  const line = named(part, 'now');
   if (!line.querySelector('[data-text]')) line.replaceChildren(make('i', { run: '' }), make('span', { text: '' }));
   say(line.querySelector('[data-text]'), text);
+}
+function now(w, text) {
+  write(w.part, text);
   // the first at once, then the newest one when five seconds are over
   w.now = text;
   clearTimeout(w.late);
@@ -79,10 +84,13 @@ function end(w, is) {
   if (!head.querySelector('[data-text]')) head.replaceChildren(make('span', { text: '' }), make('i', { turn: '' }));
   say(head.querySelector('[data-text]'), plural(w, words, by));
   named(part, 'now').hidden = true;
-  fold.hidden = !w.n;
+  fold.hidden = !w.n && is !== 'stopped';
   if (stop) stop.hidden = true;
-  if (had && w.n) head.focus({ preventScroll: true });
-  if (answer) set(answer, 'aria-busy', false);
+  if (had) { if (!fold.hidden) head.focus({ preventScroll: true }); else if (answer) { give(answer, 'tabindex', -1); answer.focus({ preventScroll: true }); } }
+  if (!answer) return;
+  set(answer, 'aria-busy', false);
+  // it has been read by then: a source that opens in it later is not said a second time
+  if (w.live) w.quiet = setTimeout(() => { w.live = false; answer.removeAttribute('aria-live'); }, READ);
 }
 
 define(PART, {

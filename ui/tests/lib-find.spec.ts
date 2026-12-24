@@ -79,7 +79,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await filters.getByRole('radio', { name: 'Old' }).click(); await expect(filters.locator('[data-on]')).toHaveText('2 on');
     await filters.getByRole('radio', { name: 'Any' }).click(); await filters.getByRole('button', { name: 'Plants' }).click(); await expect(filters.locator('[data-on]')).toHaveText('');
     await expect(rows(page)).toHaveCount(2);
-    await page.locator('[data-group="plants"] > summary').click(); await expect(rows(page).first()).toBeHidden();
+    await page.locator('[data-group="plants"] > summary').click(); await expect(page.locator('[data-group="plants"] [data-el="row"]')).toHaveCount(0);
     await type(page, 'the iris'); await type(page, 'iris'); await expect(page.locator('[data-group="plants"]')).not.toHaveAttribute('open', '');
     await field(page).focus(); await page.keyboard.press('ArrowDown'); expect(await focused(page), 'the arrows step over what is folded').toContain('About the iris');
     expect((await told(page)).every((t: any) => t.phase === 'look'), 'the app hears no fold and no choice of the parts inside').toBe(true);
@@ -161,4 +161,61 @@ test('at 320 px and with long words nothing is wider than the page, and each tar
     expect(await page.locator('[data-part="find-all"] *').evaluateAll(all => all.filter(e => e.checkVisibility() && !e.matches('[data-el="count"]') && e.getBoundingClientRect().right > 320.5).map(e => e.outerHTML.slice(0, 80)))).toEqual([]);
     expect(await page.locator('[data-part="find-all"] :is(button, summary, input)').evaluateAll(all => all.filter(e => e.checkVisibility()).map(e => e.getBoundingClientRect()).filter(r => r.height < 44 || r.width < 44).length)).toBe(0);
   }
+});
+
+const MANY = `(() => { window.asked = []; return { find(words, filters, limit) { asked.push(limit); const make = (id, n) => ({ id, name: id, total: n, rows: Array.from({ length: Math.min(n, limit) }, (_, i) => ({ id: id + i, title: id + ' ' + i })), ...id === 'c' && window.shut && { folded: true } }); return { groups: [make('a', 120), make('b', 40), make('c', 3)] }; } }; })()`;
+const each = (page: Page) => page.locator('[data-el="group"]').evaluateAll(all => all.map(g => g.querySelectorAll('[data-el="row"]').length));
+test('no group stands empty under a large one: each has its first rows at once, and more goes to them in their order', async ({ page }) => {
+  await open(page, 'find-all', { data: MANY });
+  await type(page, 'x');
+  expect(await each(page)).toEqual([22, 5, 3]);
+  await page.locator('[data-el="more"]').click(); expect(await each(page)).toEqual([52, 5, 3]);
+  await expect(said(page), 'how many came, and not the counts again').toHaveText('30 more');
+  for (const n of [90, 100]) { await page.locator('[data-el="more"]').click(); await expect(rows(page)).toHaveCount(n); }
+  expect(await each(page)).toEqual([92, 5, 3]);
+});
+test('a group that is folded takes no place of the others, and has its rows when it opens; that says no counts', async ({ page }) => {
+  await open(page, 'find-all', { data: MANY });
+  await type(page, 'x');
+  await page.locator('[data-group="a"] > summary').click(); expect(await each(page)).toEqual([0, 27, 3]);
+  await expect(page.locator('[data-el="more"]')).toHaveText('13 more');
+  await page.waitForTimeout(600); const was = await said(page).textContent();
+  await page.locator('[data-group="a"] > summary').click(); expect(await each(page)).toEqual([22, 5, 3]);
+  await page.waitForTimeout(600); expect(await said(page).textContent()).toBe(was);
+  await rows(page).nth(3).click(); await page.locator('[data-group="a"] > summary').click(); await run(page, 'lib.back(part)');
+  expect(await focused(page), 'the way back opens the group').toContain('a 3');
+});
+test('30 more that do not come: the rows, the scroll and the focus stay, the sentence stands beside the button, and a second tap brings them', async ({ page }) => {
+  await open(page, 'find-all', { box: 'height: 420px', data: `(() => { const d = ${MANY}, find = d.find; d.find = (w, f, limit) => window.broken ? Promise.reject(new Error()) : find(w, f, limit); return d; })()` });
+  await type(page, 'x');
+  const more = page.locator('[data-el="more"]'), list = page.locator('[data-el="list"]');
+  await run(page, 'window.broken = true'); await more.focus(); const top = await list.evaluate(l => l.scrollTop);
+  await page.keyboard.press('Enter');
+  await expect(page.locator('[data-el="trouble"]')).toHaveText('It did not load. Try again.'); await expect(rows(page)).toHaveCount(30); await expect(more).toBeFocused(); expect(await list.evaluate(l => l.scrollTop)).toBe(top);
+  await run(page, 'window.broken = false'); await page.keyboard.press('Enter');
+  await expect(rows(page)).toHaveCount(60); await expect(page.locator('[data-el="trouble"]')).toBeEmpty();
+});
+test('the arrow down while an answer is on its way waits for it, and does not go to a row of older words', async ({ page }) => {
+  await open(page, 'find-all', { data: "{ find(words) { return new Promise(ok => { (window.doors ??= {})[words] = () => ok({ groups: [{ id: 'g', name: 'G', total: 1, rows: [{ id: words, title: words }] }] }); }); } }" });
+  await type(page, 'ab'); await run(page, 'doors.ab()'); await expect(rows(page)).toHaveText(['ab']);
+  await field(page).fill('abd'); await field(page).focus(); await page.keyboard.press('ArrowDown');
+  await expect(field(page)).toBeFocused();
+  await run(page, 'doors.abd()'); await expect(rows(page).first()).toBeFocused(); expect(await focused(page)).toBe('abd');
+});
+test('new data while a row has the focus: it keeps it, also when a row over it went; one quote alone is nothing typed; an answer with nothing in it is no error', async ({ page }) => {
+  await open(page, 'find-all');
+  await type(page, 'iris'); await rows(page).nth(1).focus();
+  await run(page, "lib.fill(part, { ...DATA, find: (...a) => { const got = DATA.find(...a); got.groups[0].rows.shift(); return got; } })");
+  expect(await focused(page)).toContain('Yellow iris');
+  await type(page, '"'); await expect(line(page)).toContainText('Type a word');
+  await run(page, 'lib.fill(part, { find: () => ({}) })'); await type(page, 'x'); await expect(line(page)).toHaveText('Nothing here. Fewer words, or no filter, find more.');
+  await run(page, 'lib.fill(part, { find: async () => null })'); await type(page, 'y'); await expect(line(page)).toHaveText('It did not load. Try again.'); expect(await page.locator('[data-el="list"]').getAttribute('aria-busy')).toBeNull();
+  await run(page, "lib.fill(part, { find: () => ({ groups: [], lost: ['Letters'] }) })"); await type(page, 'z'); await expect(line(page)).toHaveText('Letters did not load. The rest has nothing.');
+});
+test('while the data loads a screen reader hears it one time, and then what was found', async ({ page }) => {
+  await open(page, 'find-all', { empty: true, script: "window.heard = []; new MutationObserver(() => { const t = $('count').textContent; if (t) heard.push(t); }).observe($('count'), { childList: true, characterData: true, subtree: true });" });
+  await run(page, 'lib.fill(part, { ...DATA, ready: 0.2 })'); await field(page).fill('iris');
+  for (const n of [0.3, 0.5, 0.8]) { await page.waitForTimeout(600); await run(page, `lib.ready(part, ${n})`); }
+  await run(page, 'lib.ready(part, 1)'); await expect(said(page)).toHaveText('2 plants, 1 Letters, 1 Days');
+  expect(await run(page, 'heard')).toHaveLength(2);
 });

@@ -19,7 +19,7 @@
     { "name": "a copy of forty photos", "good": false, "markup": "work-steps.bad-copy.html", "why": "the number is known: a bar says it, and forty steps say nothing to read" }
   ],
   "access": ["the first step is said, then no more than one in five seconds, and at the end the answer and not the steps", "the answer says that it is not ready until the work is done", "a step that failed has a word and not only a colour", "with less motion the mark stands still", "not tested: a person who uses it with a screen reader"],
-  "limits": ["one work at a time in one part", "2 to 20 steps are best; the list has no end", "the steps are gone when the page is loaded again, until the app gives them again", "the answer is read whole at the end: a long one takes long"],
+  "limits": ["one work at a time in one part", "2 to 20 steps are best; the list has no end", "the steps are gone when the page is loaded again, until the app gives them again", "the answer is read whole at the end: a long one takes long", "a step that comes after the end of the work begins new work"],
   "related": ["disclosure", "toast", "cited-answer"],
   "status": { "state": "trial", "since": "68a2c9f", "reviewed": null }
 }

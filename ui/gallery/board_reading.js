@@ -38,8 +38,7 @@ const club = part => {
     examples: ['iris', '"blue iris"'], filters: [{ id: 'where', name: 'Where', choices: [{ id: 'pond', name: 'Pond' }, { id: 'gate', name: 'Gate' }, { id: 'south wall', name: 'South wall' }] }],
     find(words, filters, limit) {
       const fits = finds.fits(words);
-      let room = limit;
-      return { groups: CLUB.map(({ rows, ...group }) => { const own = rows.filter(([, title, place]) => fits(`${title} ${place}`) && (!filters.where || filters.where.includes(place))), first = own.slice(0, room); room -= first.length; return { ...group, total: own.length, rows: first.map(([id, title, place, date]) => ({ id, title, place, date })) }; }) };
+      return { groups: CLUB.map(({ rows, ...group }) => { const own = rows.filter(([, title, place]) => fits(`${title} ${place}`) && (!filters.where || filters.where.includes(place))), first = own.slice(0, limit); return { ...group, total: own.length, rows: first.map(([id, title, place, date]) => ({ id, title, place, date })) }; }) };
     },
   });
   finds.seek(part, 'iris');

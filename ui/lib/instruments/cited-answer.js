@@ -5,20 +5,21 @@
 //   part.addEventListener('partchange', e => { const { id, mark, by } = e.detail; … });   before it opens; preventDefault() keeps it
 import { all, define, give, named, send, set } from '../core.js';
 import '../sheet.js';
-import { keepFocus, make, said } from './make.js';
+import { keepFocus, make, said, tell } from './make.js';
 
 const PART = 'cited-answer', LONG = 16, ROW = 3; // letters of a word that stays on the line with its marks; marks that stay on one line
 const MARKS = /\[(\d+(?:\s*,\s*\d+)*)\]/g, NOT_IN = 'pre, code, a, button, script, style, textarea, [data-marks]';
 /** The English words. {n} and {name} are filled in. */
-export const WORDS = { mark: 'source {n}, {name}', gone: 'source {n}, not there any more', failed: 'This source did not load.' };
+export const WORDS = { mark: 'source {n}, {name}', gone: 'source {n}, not there any more', failed: 'This source did not load.', here: 'The source is here.' };
 const worlds = new WeakMap(); // part -> { by: Map n -> source, show, words, turn, from }
 
 /** text: a text, in which an empty line begins a paragraph, or nodes. Left away: what stands in the element already, for the app can write safe HTML there itself. */
 export function fill(part, { text, sources = [], show, words = {} }) {
-  const w = { part, by: new Map(sources.map((s, i) => { const n = String(s.n ?? i + 1); return [n, { ...s, n, id: String(s.id ?? n) }]; })), show, words: { ...WORDS, ...words }, turn: 0, from: worlds.get(part)?.from ?? null }, box = named(part, 'text');
+  // the same world, also for a source that is on its way: else it would come under the name of another
+  const w = Object.assign(worlds.get(part) ?? { part, turn: 0, from: null }, { by: new Map(sources.map((s, i) => { const n = String(s.n ?? i + 1); return [n, { ...s, n, id: String(s.id ?? n) }]; })), show, words: { ...WORDS, ...words } }), box = named(part, 'text');
   worlds.set(part, w);
   keepFocus(part, at => at.matches('[data-el="mark"]') ? [at.value, marksIn(part).filter(m => m.value === at.value).indexOf(at)] : null, () => {
-    if (text === undefined) for (const group of all(box, '[data-marks]')) group.replaceWith(`[${[...group.children].map(m => m.dataset.n).join(', ')}]`);
+    if (text === undefined) for (const group of all(box, '[data-marks]')) group.replaceWith(`${group.hasAttribute('data-space') ? ' ' : ''}[${[...group.children].map(m => m.dataset.n).join(', ')}]`);
     else box.replaceChildren(...typeof text === 'string' ? text.trim().split(/\n\s*\n/).map(p => make('p', {}, p.trim())) : text instanceof Node ? [text] : text);
     for (const fact of all(box, '[data-fact]')) fact.replaceWith(...fact.childNodes);
     box.normalize();
@@ -27,6 +28,7 @@ export function fill(part, { text, sources = [], show, words = {} }) {
     for (const node of found) mark(w, node);
   }, ([value, i]) => marksIn(part).filter(m => m.value === value)[i]);
 }
+const say = (el, text) => { if (el) el.textContent = text; };
 const marksIn = part => all(part, '[data-el="mark"]');
 /** One mark: a button, or a plain number when its source is not there any more. */
 function one(w, source) {
@@ -52,7 +54,7 @@ function mark(w, node) {
   out.push(text.slice(from));
   const parts = [], prev = node.previousSibling;
   for (let i = 1; i < out.length; i += 2) {
-    const { known, other } = out[i], group = make('span', { marks: '' }, ...known.map(n => one(w, w.by.get(n)))), fact = make('span', { fact: '' });
+    const { known, other } = out[i], group = make('span', { marks: '', space: /\s$/.test(out[i - 1]) }, ...known.map(n => one(w, w.by.get(n)))), fact = make('span', { fact: '' });
     let before = out[i - 1], held = '';
     const word = /(\S+)\s*$/.exec(before)?.[1];
     if (word && word.length <= LONG) { before = before.slice(0, before.lastIndexOf(word)); held = word; }
@@ -88,7 +90,10 @@ function turn(w, at) {
     const place = page.querySelector('mark, [aria-current="true"]');
     page.scrollTop = 0;
     if (place) page.scrollTop = place.getBoundingClientRect().top - page.getBoundingClientRect().top - page.clientHeight / 3;
-  }, lost = () => { own.replaceChildren(make('p', { failed: '' }, w.words.failed)); put(); };
+    if (late) tell(named(part, 'told'), late);
+  }, lost = () => { own.replaceChildren(make('p', { failed: '' }, w.words.failed)); late = w.words.failed; put(); };
+  let late = ''; // what a person hears who waits in the sheet
+  say(named(part, 'told'), '');
   named(part, 'heading').textContent = source.name;
   page.replaceChildren(); set(page, 'aria-busy', true);
   w.from = [at.value, marksIn(part).filter(m => m.value === at.value).indexOf(at)];
@@ -97,7 +102,7 @@ function turn(w, at) {
   if (!sheet.open) sheet.showModal();
   let given;
   try { given = w.show(source.id, own); } catch (e) { queueMicrotask(() => { throw e; }); return lost(); }
-  if (typeof given?.then === 'function') given.then(put, lost); else put();
+  if (typeof given?.then === 'function') { late = w.words.here; given.then(put, lost); } else put();
 }
 
 define(PART, {

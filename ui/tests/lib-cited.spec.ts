@@ -49,7 +49,7 @@ test('a mark is 44 by 44 px, small for the eye, and moves no line: the lines are
     await page.setViewportSize({ width, height: 900 });
     const css = `[data-el="text"] { font-size: ${size}px; line-height: ${high}; }`, heights: number[] = [];
     await open(page, 'cited-answer', { css, data: data(words) });
-    const found = await run(page, `(() => { const p = $el('text').querySelector('p'), all = [...p.querySelectorAll('[data-el="mark"]')]; const line = r => Math.round(r.y + r.height / 2); return { high: p.getBoundingClientRect().height, line: parseFloat(getComputedStyle(p).lineHeight), boxes: all.map(m => [m.offsetWidth, m.offsetHeight].join()), ink: all.map(m => m.firstElementChild.getBoundingClientRect().height), off: all.map(m => { const r = document.createRange(); r.selectNodeContents(m.closest('[data-fact]').firstChild); const rs = r.getClientRects(); return Math.abs(line(rs[rs.length - 1]) - line(m.firstElementChild.getBoundingClientRect())); }) }; })()`);
+    const found = await run(page, `(() => { const p = $el('text').querySelector('p'), all = [...p.querySelectorAll('[data-el="mark"]')]; const line = r => Math.round(r.y + r.height / 2); return { high: p.getBoundingClientRect().height, line: (() => { const q = document.createElement('p'); q.innerHTML = 'x<br>x<br>x<br>x'; p.after(q); const h = q.getBoundingClientRect().height / 4; q.remove(); return h; })(), boxes: all.map(m => [m.offsetWidth, m.offsetHeight].join()), ink: all.map(m => m.firstElementChild.getBoundingClientRect().height), off: all.map(m => { const r = document.createRange(); r.selectNodeContents(m.closest('[data-fact]').firstChild); const rs = r.getClientRects(); return Math.abs(line(rs[rs.length - 1]) - line(m.firstElementChild.getBoundingClientRect())); }) }; })()`);
     expect(new Set(found.boxes)).toEqual(new Set(['44,44'])); expect(Math.max(...found.ink)).toBeLessThanOrEqual(20);
     expect(Math.max(...found.off), 'on the line of its word').toBeLessThanOrEqual(5);
     const lines = found.high / found.line;
@@ -71,6 +71,7 @@ test('the word before a mark and the sign after it are on its line at each width
     await open(page, 'cited-answer', { data: "(() => { const p = document.createElement('p'); p.innerHTML = 'The room was done in <b>1911</b> [2], and the ceiling some time later [2]. The floor (which is older) [3]; nobody knows [2, 3]!'; return { text: p, sources: [{ n: 2, name: 'a' }, { n: 3, name: 'b' }] }; })()" });
     expect(await page.locator('[data-fact]').evaluateAll(all => all.map(f => { const mid = [...f.childNodes].flatMap(n => { const r = document.createRange(); r.selectNodeContents(n); return [...r.getClientRects()].map(b => b.y + b.height / 2); }); return Math.max(...mid) - Math.min(...mid) < 14; })), `${width}`).toEqual([true, true, true, true]);
   }
+  expect(await page.locator('[data-fact]').allTextContents(), 'one piece, with the sign after it').toEqual(['19112,', 'later2.', 'older)3;', 'knows23!']);
   await expect(page.locator('[data-el="text"]')).toHaveText('The room was done in 19112, and the ceiling some time later2. The floor (which is older)3; nobody knows23!');
 });
 test('nodes keep their own elements; code, links and buttons are left alone; nothing of a text becomes HTML', async ({ page }) => {
@@ -95,14 +96,37 @@ test('a source that comes late, one that does not come, and one that the app sho
   await open(page, 'cited-answer', { data: "{ text: 'a [1] b [2]', sources: [{ name: 'x' }, { name: 'y' }], show: (id, page) => new Promise((ok, no) => { window.door = { ok: () => { page.textContent = 'late ' + id; ok(); }, no }; }) }" });
   await marks(page).nth(1).click();
   await expect(page.locator('[data-el="page"]')).toHaveAttribute('aria-busy', 'true');
-  await run(page, 'door.ok()'); await expect(page.locator('[data-el="page"]')).toHaveText('late 2');
+  await run(page, 'door.ok()'); await expect(page.locator('[data-el="page"]')).toHaveText('late 2'); await expect(page.locator('[data-el="told"]'), 'who waits hears that it came').toHaveText('The source is here.');
   await run(page, 'lib.fill(part, DATA)');
   await page.keyboard.press('Escape');
   await expect(marks(page).nth(1)).toBeFocused();
   await marks(page).nth(0).click(); await run(page, 'door.no(new Error())');
   await expect(page.locator('[data-el="page"]')).toHaveText('This source did not load.');
+  await expect(page.locator('[data-el="told"]')).toHaveText('This source did not load.');
   await page.keyboard.press('Escape');
   await run(page, "lib.fill(part, { text: 'a [1]', sources: [{ name: 'x' }] })");
   await marks(page).click();
   await expect(sheet(page)).toBeHidden(); expect((await told(page)).at(-1)).toEqual({ id: '1', mark: '1', by: 'hand' });
+});
+test('a source that comes late never stands under the name of another, also when the text was filled again meanwhile', async ({ page }) => {
+  await open(page, 'cited-answer', { data: "{ text: 'a [1] b [2]', sources: [{ name: 'of Ana' }, { name: 'of Bob' }], show: (id, page) => new Promise(ok => { (window.doors ??= {})[id] = () => { page.textContent = 'text ' + id; ok(); }; }) }" });
+  await marks(page).nth(0).click(); await run(page, 'lib.fill(part, DATA)'); await page.keyboard.press('Escape');
+  await expect(sheet(page)).toBeHidden(); await marks(page).nth(1).click();
+  await run(page, 'doors[1]()'); await page.waitForTimeout(30);
+  await expect(page.locator('[data-el="heading"]')).toHaveText('of Bob'); await expect(page.locator('[data-el="page"]')).toBeEmpty();
+  await run(page, 'doors[2]()'); await expect(page.locator('[data-el="page"]')).toHaveText('text 2');
+});
+test('a number whose source is taken out of the list gives back the text as it was, with its space', async ({ page }) => {
+  await open(page, 'cited-answer', { data: "{ text: 'It is done [2], and so[3].', sources: [{ n: 2, name: 'a' }, { n: 3, name: 'b' }] }" });
+  await expect(marks(page)).toHaveCount(2); await run(page, 'lib.fill(part, { sources: [] })');
+  await expect(page.locator('[data-el="text"]')).toHaveText('It is done [2], and so[3].');
+});
+test('all of the 44 px take the finger, also where the next words stand; a link beside a number keeps its own', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 600 });
+  await open(page, 'cited-answer', { data: "(() => { const p = document.createElement('p'); p.innerHTML = 'Some words before it [1], and many words that come after it on the same line and on the next one too. <br><br><br>A fact [1] <a href=\"#link\">link</a> here.'; return { text: p, sources: [{ name: 'a' }] }; })()" });
+  const r = (await marks(page).first().boundingBox())!;
+  let n = 0;
+  for (const [x, y] of [[2, 22], [42, 22], [22, 2], [22, 42], [4, 4], [40, 40]]) { await page.mouse.click(r.x + x, r.y + y); expect((await told(page)).length, `${x}, ${y}`).toBe(++n); }
+  const a = (await page.locator('a').boundingBox())!; await page.mouse.click(a.x + 3, a.y + a.height / 2);
+  expect(await run(page, 'location.hash')).toBe('#link'); expect(await told(page)).toHaveLength(n);
 });

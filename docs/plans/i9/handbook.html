@@ -4422,7 +4422,7 @@ const dataOf = part => { const el = all(part, '[data-el="data"]').find(d => d.cl
 function keepFocus(part, keyOf, draw, find) {
   const root = part.getRootNode(), at = root.activeElement, key = at && part.contains(at) ? keyOf(at) : null;
   draw();
-  if (key !== null && key !== undefined && !at.isConnected) find(key)?.focus({ preventScroll: true });
+  if (key !== null && key !== undefined && root.activeElement !== at) find(key)?.focus({ preventScroll: true });
 }
 /** What folds in a part: the library's own disclosure asks, and the part answers with its own event. fold(el, on, by) does it. The app hears one kind of event. */
 const heard = new WeakSet();

@@ -29,6 +29,7 @@ const SCENES: [string, typeof PARTS[number], (at: Locator, page: Page) => Promis
   ['nothing', 'find-all', async (at, page) => { await at.locator('[data-el="input"]').fill('zebra iris'); await page.waitForTimeout(200); await at.evaluate(h => { h.shadowRoot!.querySelector('[data-el="list"]')!.scrollTop = 0; }); }],
   ['an answer', 'cited-answer', async () => {}],
   ['the log', 'line-in-place', async () => {}],
+  ['what did not load', 'line-in-place', async at => { await at.evaluate(h => { h.shadowRoot!.querySelector('[data-el="trouble"]')!.textContent = 'It did not load. Try again.'; }); }],
   ['the steps', 'work-steps', async () => {}],
   ['at work', 'work-steps', async at => { await at.evaluate(h => (h.shadowRoot!.querySelector('[data-again]') as HTMLElement).click()); }],
 ];
@@ -67,7 +68,7 @@ for (const width of [320, 390, 1440]) for (const [n, looks] of HALVES.entries())
 
 test('the numbers in a text move no line, in each look: a paragraph with them is as many whole lines high as it has', async ({ page }) => {
   await open(page);
-  for (const look of LOOKS) expect(await host(page, look, 'cited-answer').evaluate(h => [...h.shadowRoot!.querySelectorAll('[data-el="text"] > p')].map(p => { const n = p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight); return Math.abs(n - Math.round(n)) < 0.03; })), look).toEqual([true, true, true]);
+  for (const look of LOOKS) expect(await host(page, look, 'cited-answer').evaluate(h => [...h.shadowRoot!.querySelectorAll('[data-el="text"] > p')].map(p => { const q = document.createElement('p'); q.innerHTML = 'x<br>x<br>x<br>x'; p.before(q); const line = q.getBoundingClientRect().height / 4; q.remove(); const n = p.getBoundingClientRect().height / line; return Math.abs(n - Math.round(n)) < 0.03; })), look).toEqual([true, true, true]);
 });
 
 const WORDS = 'span, p, b, a, h2, h3, button, em, small, mark, li, input';
@@ -146,6 +147,12 @@ for (const mode of ['light', 'dark'] as const) for (const [n, looks] of HALVES.e
     const item = find.locator('[data-el="item"]').nth(1), off = await grey(item, 110, 44);
     await item.click(); await page.mouse.move(1, 1); await item.evaluate(b => (b as HTMLElement).blur());
     differ('filter', off, await grey(item, 110, 44), 40);
+    // waiting: the list of older words, a button that was tapped, a source that is on its way
+    const list = find.locator('[data-el="list"]'), rest = await grey(list, 300, 40).then(() => list.evaluate(l => { l.scrollTop = 0; const r = l.getBoundingClientRect(); return { x: r.x, y: r.y, width: Math.floor(r.width), height: 12 }; }));
+    const strip = async () => { await pixels(page, rest); return page.evaluate(() => Array.from({ length: (window as any).shot.data.length / 4 }, (_, i) => Math.round((window as any).shot.data[i * 4] * 0.3 + (window as any).shot.data[i * 4 + 1] * 0.59 + (window as any).shot.data[i * 4 + 2] * 0.11))); };
+    const still = await strip(); await list.evaluate(l => l.setAttribute('aria-busy', 'true')); differ('a list that waits', still, await strip(), 200); await list.evaluate(l => l.removeAttribute('aria-busy'));
+    const more = line.locator('[data-el="more"]'), ready = await grey(more);
+    await more.evaluate(b => b.setAttribute('aria-disabled', 'true')); differ('a button that waits', ready, await grey(more), 200);
     const trail = host(page, look, 'trail-reader'), back = trail.locator('[data-el="back"]');
     await trail.scrollIntoViewIfNeeded();
     const none = await grey(back, 24, 24);
