@@ -7,7 +7,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const [, , out = 'out', what] = process.argv;
 const here = new URL('.', import.meta.url);
 mkdirSync(out, { recursive: true });
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.VERIFY_CHROMIUM });
 const open = async (url, width = 390) => { const page = await browser.newPage({ viewport: { width, height: 844 }, deviceScaleFactor: 2 }); await page.goto(url); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(300); return page; };
 if (what === 'rdr') {
   const board = fileURLToPath(new URL('../../../ui/gallery/out/switchboard.html', here));

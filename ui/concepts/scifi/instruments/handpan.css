@@ -1,10 +1,12 @@
-/* scifi, the handpan: a round instrument of light, seen from over it. Each note is a disc of glass on the ring, with its arc on the rim. A hit is answered: the disc and its arc are lit, and the brackets lock on it for a
-   moment in the signal colour. A note of the app lights the edge, with no lock.
-   From the parts of this look: ../components.css, "Pager" (the ring and its ticks), "Three panes" (the lock), "Sheet" (the glass and its beam). */
+/* scifi, the handpan: a round sheet of glass, and each note is a disc that is cut in the last sheet. A hit brings its disc to the first sheet: white, with a sheet behind it, and with the warm ring of a
+   finger. It stands there while the finger is down, then it goes back. A note of the app comes to the front with no ring.
+   From the parts of this look: ../components.css, "A plate" (what is off, what is on, and the finger), "Pager" (the sheet that stands in front). */
 .deck-of > .call-of { left: var(--side); font-size: 25px; }
-.node { display: grid; place-items: center; border: 0; background: none; }
-.id-of { position: relative; font-size: max(14px, var(--pan) * .055); font-weight: 500; line-height: 1; } .oct-of { font-size: .74em; color: var(--faint); } .node[data-centre] .id-of { font-size: max(18px, var(--pan) * .08); }
-.node[data-hit] .oct-of { color: inherit; }
+.disc-of { background: radial-gradient(circle at var(--light-at), var(--back), transparent 80%), var(--back); }
+.node { display: grid; place-items: center; border: 0; background: none; isolation: isolate; }
+.node::before { content: ""; position: absolute; z-index: -2; inset: 3px; border-radius: 50%; background: var(--back); box-shadow: inset var(--rim-at) 0 var(--rim); }
+.lit-of { position: absolute; z-index: -1; inset: 0; border-radius: 50%; background: linear-gradient(0deg, var(--cut), var(--cut-far)); box-shadow: var(--two); opacity: 0; } .node[data-down] > .lit-of { opacity: 1; box-shadow: inset 0 0 0 4px var(--here), var(--one); } .node[data-down] { color: var(--on-cut); }
+.id-of { position: relative; font-size: max(14px, var(--pan) * .055); font-weight: 500; line-height: 1; } .oct-of { font-size: .74em; } .node[data-centre] .id-of { font-size: max(18px, var(--pan) * .08); }
 .node:focus-visible { outline: 2px solid var(--words); outline-offset: 3px; }
-.node:disabled { cursor: default; color: var(--faint); }
-@media (hover: hover) { .node:hover:not(:disabled) .id-of { text-decoration: underline 1px; text-underline-offset: 4px; } }
+.node:disabled { cursor: default; color: var(--faint); } .node:disabled::before { background: none; box-shadow: inset 0 0 0 1px var(--trace); }
+@media (hover: hover) { .node:hover:not(:disabled)::before { inset: 0; } }

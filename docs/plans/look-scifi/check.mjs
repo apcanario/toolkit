@@ -2,7 +2,7 @@
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const url = new URL('page.html', import.meta.url).href, faults = [], say = (ok, what) => { if (!ok) faults.push(what); };
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.VERIFY_CHROMIUM });
 const LOOKS = ['glass', 'seam', 'metal'];
 const paint = await browser.newPage();
 // mean and worst light of a picture, in linear light (WCAG)

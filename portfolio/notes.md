@@ -185,3 +185,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** on against off, in mean light, by day 1.3 to 2.1 times, by night 5.8 to 69 times (`docs/plans/look-scifi/check.mjs`). One file, 325 KB, no request.
 - **Went wrong:** in the first round nine lines of text on the page said more than the drawing did, and a checker found them. The art director saw a frying pan, a spanner and a plumbing sign where a material and two switches were meant; those are drawn again.
 - **Picture:** `docs/plans/look-scifi/all.jpg`
+
+### LOOK-scifi, the build: three sheets of glass
+- **Changed:** `ui/concepts/scifi/`, all parts and instruments, both modes. Pedro picked the first of the three directions.
+- **Decision:** depth is the state: off in the last sheet, on in the first one, and a sheet is a filled shape, not an outline. White is only for "on"; what one presses to do a thing is clear glass. Lost: white main buttons as on the page of the directions, because an art director could not tell "press me" from "on"; scan lines and a small grid at rest, because they said nothing.
+- **Numbers:** 116 thin lines on a full board, before 1049; rdr has 830 (`docs/plans/look-scifi/lines.mjs`, 390 px, canvas not counted). A fresh agent sorted 16 pictures of dial, fader, number and pad with no names into scifi and rdr: 16 right, 2 of them "likely". Front check: 0 faults.
+- **Went wrong:** a checker found four real faults after all tests were green: words of a chosen thing out of service had 1.2 to 1 by night, a held note of the handpan went dark and jumped back, its name was not readable for 85 ms, and both heads of the disclosure moved under the finger. The first three are repaired and measured again; of the disclosure the first head stays, and the second still goes up when the row over it closes. No test holds these four. A merge with conflict marks in two records was committed, and found before the push.
+- **Picture:** `docs/plans/look-scifi/board.jpg`, `docs/plans/look-scifi/instruments.jpg`

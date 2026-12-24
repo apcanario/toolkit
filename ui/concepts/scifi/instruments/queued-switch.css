@@ -1,14 +1,15 @@
-/* scifi, the queued switch: a pane with a ring for its state. Off, the ring is open and empty; on, it is closed, its core is lit, and the key runs into it. What waits has the lock of the signal on it: the ring and the way of the key
-   are dotted, and the core is still as it is now.
-   From the parts of this look: ../components.css:73-90 ("Switch": the rings and their gaps), :25-37 (the lock and the pane), "Pager" (the brackets on what comes next). */
-.qs-key { background: linear-gradient(var(--glass), var(--glass)); box-shadow: inset 0 0 0 1px var(--trace); } .qs-key[aria-checked="true"] { background: linear-gradient(90deg, var(--breath), var(--lit)); box-shadow: inset 0 0 0 1px var(--trace), inset 0 -2px 0 var(--beam); }
-.qs-words { color: var(--words); } .qs-name { font: 300 19px/1.2 var(--face); } .qs-state { font: 500 14px/1.2 var(--face); }
-.qs-lamp::before { content: ""; position: absolute; box-sizing: border-box; right: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--faint); -webkit-mask: conic-gradient(from 135deg, transparent 90deg, #000 0); mask: conic-gradient(from 45deg, transparent 90deg, #000 0); }
-.qs-key[aria-checked="true"] > .qs-lamp { background: linear-gradient(var(--beam), var(--beam)) 0 50% / 40px 3px no-repeat; } [data-waiting] > .qs-key > .qs-lamp { background: repeating-linear-gradient(90deg, var(--signal) 0 4px, transparent 4px 8px) 0 50% / 20px 3px no-repeat; } [data-waiting="off"] > .qs-key > .qs-lamp { background: repeating-linear-gradient(90deg, var(--signal) 0 4px, transparent 4px 8px) 0 50% / 20px 3px no-repeat; }
-.qs-lamp::after { content: ""; position: absolute; box-sizing: border-box; right: 9px; top: 9px; width: 14px; height: 14px; border-radius: 50%; border: 1.500px solid var(--faint); }
-.qs-key[aria-checked="true"] > .qs-lamp::before { border: 3px solid var(--beam); -webkit-mask: none; mask: none; } .qs-key[aria-checked="true"] > .qs-lamp::after { background: var(--beam); border-color: var(--beam); }
-[data-waiting] > .qs-key::before { content: ""; position: absolute; inset: 4px; border: 2px solid var(--signal); -webkit-mask: conic-gradient(at 14px 14px, transparent 75%, #000 0) 0 0 / calc(100% - 14px) calc(100% - 14px); mask: conic-gradient(at 14px 14px, transparent 75%, #000 0) 0 0 / calc(100% - 14px) calc(100% - 14px); }
-[data-waiting] > .qs-key > .qs-lamp::before { border: 3px dotted var(--signal); -webkit-mask: none; mask: none; }
-.qs-key:active:not(:disabled) > .qs-lamp::after { scale: 1.4; }
+/* scifi, the queued switch. Off: the row is cut in the last sheet, and the pin lies away from its ring. On: the row stands in the first sheet, and the pin is in the ring. What waits is still in its sheet, for it still sounds so;
+   its pin stands half in, its ring is broken and warm, and so is its foot.
+   From the parts of this look: ../components.css:21-38 ("A plate"), :55-65 ("Switch": the slot, the pin and the ring). */
+.qs-key { background: none; isolation: isolate; } .qs-key::before { content: ""; position: absolute; z-index: -1; inset: 8px 11px 3px 3px; background: var(--back); box-shadow: inset var(--rim-at) 0 var(--rim); transition: inset var(--jump) var(--glitch); }
+.qs-key[aria-checked="true"]::before { inset: 8px 8px 0 0; background: linear-gradient(0deg, var(--cut), var(--cut-far)); box-shadow: var(--one); }
+[data-waiting] > .qs-key::before { box-shadow: inset 0 -5px 0 var(--warm); } [data-waiting] > .qs-key[aria-checked="true"]::before { box-shadow: inset 0 -5px 0 var(--here), var(--one); }
+.qs-words { color: var(--words); } .qs-name { font: 500 17px/1.2 var(--face); } .qs-state { font: 500 14px/1.2 var(--face); } .qs-key[aria-checked="true"] ~ .qs-words { color: var(--on-cut); }
+.qs-lamp { color: var(--faint); scale: .94; } [data-waiting] > .qs-key > .qs-lamp { color: var(--words); } .qs-key[aria-checked="true"] > .qs-lamp { color: var(--on-cut); } 
+.qs-lamp::before { content: ""; position: absolute; right: 6px; top: 2px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid currentColor; opacity: .7; } .qs-key[aria-checked="true"] > .qs-lamp::before { border-width: 4px; opacity: 1; } .qs-item[data-waiting] > .qs-key > .qs-lamp::before { border: 4px dotted var(--warm); opacity: 1; } .qs-item[data-waiting] > .qs-key[aria-checked="true"] > .qs-lamp::before { border-color: var(--here); }
+/* the pin is a bar with a head: one box, cut to its form */
+.qs-lamp::after { content: ""; position: absolute; left: -4px; top: 9px; width: 28px; height: 14px; background: currentColor; clip-path: path("M0 4H15A7 7 0 1 1 15 10H0Z"); } .qs-key[aria-checked="true"] > .qs-lamp::after { left: 15px; } .qs-lamp::after { transition: left var(--jump) var(--glitch); } .qs-item[data-waiting] > .qs-key > .qs-lamp::after { left: 5px; }
+.qs-key:active:not(:disabled)::before { box-shadow: inset 0 0 0 3px var(--warm); }
 .qs-key:focus-visible { outline: 2px solid var(--words); outline-offset: 2px; }
 .qs-item:has(:disabled), .qs[aria-disabled="true"] > .qs-item { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { .qs-key::before, .qs-lamp::after { transition: none; } }

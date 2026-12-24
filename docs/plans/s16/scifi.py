@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """The tokens and the markup of the look `scifi`: python3 docs/plans/s16/scifi.py   (needs Node, which prints tokens.css)
 
+NOT IN USE since 2026-12-24: the look is drawn again as three sheets of glass, by docs/plans/look-scifi/look.py and by hand. This file stays for the record, and it does not write.
+
 A console of light. Each tile is a volume of air: thin panes stand round the person, instruments lie in it at more than one distance,
 and each arc and tick is the state of its control. Change a drawing here, not in the markup.
 """
@@ -202,7 +204,4 @@ def toast():
     file.write_text(f'<div data-el="toast"><div data-el="note" class="note">{LOCK}<i class="from"></i><span data-el="text"></span><button data-el="action" class="undo"></button><button data-el="close" class="shut"><i class="cross"></i></button></div></div>\n' + file.read_text("utf-8"), "utf-8")
 
 
-tokens()
-for draw in (button, choice, switch, slider, tabs, sheet, disclosure, pager, field, card, row, toast):
-    draw()
-print("scifi:", sum(p.stat().st_size for p in (LOOK / "markup").iterdir()), "bytes of markup")
+raise SystemExit("not in use: the look is drawn by docs/plans/look-scifi/look.py")

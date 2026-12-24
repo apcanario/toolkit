@@ -114,14 +114,14 @@ test('a look draws on the tile again after a change of look and of mode: the pic
 
 test('near but not in view while the looks change fast: a look that draws on a canvas is all there when a person comes to it', async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 1024 });
-  for (const last of ['scifi', 'rdr', 'portfolio', 'rstr']) {
+  for (const last of ['rcl', 'rdr', 'portfolio', 'rstr']) {
     await page.goto(FILE);
     for (const look of [...LOOKS, last]) await theme(page, look).evaluate((el: HTMLElement) => el.click());
     await page.waitForTimeout(100);
     await near(page);
     await expect.poll(() => dress(page), last).toBe(dressOf(last));
     // the touch pads of rdr and of the portfolio draw on their canvas only under a finger
-    await expect.poll(async () => { const all = await inkOn(page); return [all.length > 0, all.filter(n => n > 400).length >= all.length - +['rdr', 'portfolio'].includes(last)]; }, { message: `${last}: a canvas is empty` }).toEqual([true, true]);
+    await expect.poll(async () => { const all = await inkOn(page); return [all.length > 0, all.filter(n => n > 400).length >= all.length - +['rdr', 'portfolio', 'rcl'].includes(last)]; }, { message: `${last}: a canvas is empty` }).toEqual([true, true]);
   }
 });
 

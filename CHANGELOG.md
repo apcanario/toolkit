@@ -1,11 +1,13 @@
 # Changelog
 
-<<<<<<< HEAD
-## 2026-12-24 — Step LOOK-scifi: three directions for the look scifi, to pick one (no version)
-- `docs/plans/look-scifi/page.html`: three new directions, each with the same eight parts and a step grid, by day and by night, live, with no request. One is a display with a material (three sheets of glass), one a cabin wall that opens a lit gap, one a liquid mirror in shallow dishes. Dial, fader, number and pad of each stand beside those of rdr. Nothing in `ui/` is changed.
-- The parts and words are written one time (`parts.html`, `four.html`, `set.css`); a direction is `<name>.html` and `<name>.css`. `build.py` makes the page, `check.mjs` measures the wishes (on is brighter than off, 44 to 56 px, 4.5 to 1, touch, no request), `shots.mjs` makes the pictures.
-- Two typefaces are new here, Rubik and Outfit, with their OFL texts in `docs/plans/look-scifi/fonts/`.
-=======
+## 2026-12-24 — Step LOOK-scifi: the look scifi drawn again, as three sheets of glass (no version)
+- `ui/concepts/scifi/`: all 12 parts and all 8 instruments, by day and by night, in place of the console of light. Three sheets of clear glass stand one behind the other: what is off is in the last one, what is on is cut in the first one and is white, and an action is a clear first sheet. By night the light comes in at the foot; by day the same glass stands at a window and throws a shadow. The warm light says "here": the value, the beat, the finger.
+- Depth is filled sheets, not outlines: 116 thin lines on a full board, before 1049 (`docs/plans/look-scifi/lines.mjs`; 55 of them are the rain of the card). No canvas, no blur, no filter; nothing runs at rest. The CSS and markup are 32 kB, before 59.
+- Changed for an app that takes the look: all names of its tokens but `air`, `haze`, `words`, `faint`, `beam`, `trace`, `solid`, `shade`, `side`, `near`, `fold`, `glide`, `t-m`, `t-l` and `face`; the classes in the markup; `touch-pad.js` and `harmony-pad.js` draw nothing now. The typeface is the same.
+- `docs/plans/look-scifi/look.py` writes the tokens, the rain and the fins of the dial. `docs/plans/s16/scifi.py`, which wrote the look before, does not write any more.
+- `ui/tests/board-instruments.spec.ts`: the test of a look that draws on a canvas takes rcl in the place of scifi, which has no canvas.
+- `docs/plans/look-scifi/page.html`: the three directions of which this is the first; the other two stay as drawings. `build.py` makes the page, `check.mjs` measures the wishes, `shots.mjs` makes the pictures. Rubik and Outfit, with their OFL texts, are for that page only.
+
 ## 2026-12-24 — Step DS-2: a guide for each part (no version)
 - 16 more guides: each of the 18 contracts has one. The list of known gaps is empty and stays empty, so rule 7 of `ui/guide-check.mjs` (another guide names the part) is a fault now. A guide with no contract is no longer counted by rule 7 too.
 - 35 new example files beside the guides. The first one of each works when it is copied, and that of an instrument sounds.
@@ -40,7 +42,6 @@
 - Interface file: `apps` names ram, groovebox and rstr, each with the place of its code today. It takes the place of an app that has no public code yet.
 - The interface test has two cases more, from the tests of ram: a tab that lets go for a later version, and stores of key and value.
 - The template offers it: `copier.yml` names `storage`, and an app that takes it keeps its level in the database. Its tests take 256 sets of engines.
->>>>>>> origin/main
 
 ## 2026-12-24 — Step TPL-2: the template makes a site of many pages, and an engine with no screen (no version)
 - `copier.yml`: two more kinds, `site` and `engine`. How to start one: `template/README.md`, "A new site" and "A new engine".

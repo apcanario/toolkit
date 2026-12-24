@@ -182,7 +182,7 @@ One instrument, `ui/lib/instruments/handpan.css`: the round pan of esc (`style.c
 | rlx | its own balls and table, `ui/fronts/rlx/markup/pager.html` | nine pixel balls on a round table | the rim of the ball in steps, and four dots of light |
 | wado | the diagram of a kata and the feet of a stance, `index.html:2094`, `:2080` | white places on thin lines, one red sun | the line to the place is red, and a pale foot stands behind the name |
 | fantasy | its own strand and flame, `ui/concepts/fantasy/components.css` | a carved wreath with eight eyes, and a knot | a flame in the eye, a little light on the strands beside it |
-| scifi | its own ring, glass and lock, `ui/concepts/scifi/components.css` | discs of glass on a ring of light, from over it | the disc and its arc of the rim are lit, and brackets lock on it for a moment |
+| scifi | its own plate, `ui/concepts/scifi/components.css` "A plate" | discs cut in the last of three sheets of glass | the disc comes to the first sheet: white, with a warm ring under a finger |
 | eightbit | its own windows and people, `ui/concepts/eightbit/components.css` | a house with nine round windows | the blind goes up in part for three pictures, and one sees who lives there |
 
 To play: `docs/plans/i2/handpans.html`, all 13. `docs/plans/i2/eight-notes-five-fingers.jpg` is the test of the quiet hit in all of them, and `*-beside-model*.jpg` has each beside its model. The pictures in `docs/plans/i1/` are of the first drawings of four looks and are not made again.
@@ -208,7 +208,7 @@ One layout, `ui/lib/instruments/touch-pad.css`. The first four are of step I3; t
 | portfolio | a sheet of the map with the cross of a peak, `tools/topo.py:642` | the rows between rules and the orange band, `design/theme.css:200` |
 | minimal | two bars and a square, "Slider" | black blocks in its two sizes, ".act" |
 | fantasy | a bowl with a rope round it, and a boss of brass, "Field", "Slider" | slabs and ropes, "A slab", "Row" |
-| scifi | a net of light | a harp of light |
+| scifi | a clear sheet with no line; the value stands in front, two bars at the edges | a shelf of glass sheets; the note that sounds comes to the front |
 | eightbit | the front of a house with one window lit, "Slider" | the house cut open, a floor for each note |
 
 To play: `docs/plans/i4/pads.html`. `docs/plans/i4/four-fingers.jpg` has four fingers on all 26, `*-beside-model.jpg` each new look beside its model.
@@ -234,7 +234,7 @@ One CSS file for each look, `<look>/instruments/dial.css`, for all three and the
 | portfolio | the land, `tools/topo.py:640`; the mark of a peak, `:600` | a hill and a slope: drawn in full as far as the orange square |
 | minimal | its own slider and its two sizes, `ui/concepts/minimal/components.css` "Slider" | a black disc, a black block, a large number; red only under a hand |
 | fantasy | its own oculus, flame, serpent and knob, `ui/concepts/fantasy/components.css` "Button", "Slider" | brass on stone, and the flame behind it |
-| scifi | its own ring, glass, grip and lock, `ui/concepts/scifi/components.css` "Slider", "Three panes" | a beam in a ring; brackets lock on what is held |
+| scifi | its own bar, grip and plate, `ui/concepts/scifi/components.css` "Slider", "A plate" | a solid disc in a ring of 20 fins; up to the value they are in the first sheet; a warm mark on what is held |
 | eightbit | its own windows and house, `ui/concepts/eightbit/components.css` "The slot", "Slider" | a clock with windows round it; a lift with a cat, and the floors under it are lit |
 
 To play: `docs/plans/i5/dials.html`, one mixer in 13 looks with a sound. `all-day.jpg` and `all-night.jpg` have a finger on three parts of each; `*-beside-*.jpg` each look beside its model.
@@ -263,7 +263,7 @@ What is decided, and is the same in each look:
 | rcl | far and near points on a thread; the red one is now | `ui/fronts/rcl/components.css`, "Choice", "Field" | the moon on its thread; the red point where it goes | `ui/fronts/rcl/components.css:67`, "Switch" |
 | minimal | an empty square, a full block, a bar for now | `ui/concepts/minimal/components.css:66`, "Tabs" | two sizes of the name; now, a line, next | `ui/concepts/minimal/components.css:66` |
 | fantasy | niches with a flame; a rim of brass is now | `ui/concepts/fantasy/components.css`, "Choice", "The flame" | the brass shutter, and a ring that glows | `ui/concepts/fantasy/components.css:66` |
-| scifi | panes with the beam in them; the lock is on now | `ui/concepts/scifi/components.css:25` | the key runs into the ring; dotted while it waits | `ui/concepts/scifi/components.css:73` |
+| scifi | plates in the last sheet or the first; warm is now | `ui/concepts/scifi/components.css:21` | the pin goes into its ring; half in, and dotted, while it waits | `ui/concepts/scifi/components.css:55` |
 | eightbit | the house in the evening; a sill of light is now | `ui/concepts/eightbit/components.css`, "The slot", "Slider" | who lives there, or the blind; a sign up or down | `ui/concepts/eightbit/components.css:68` |
 
 (The commit of each app is in the first comment of the CSS.) To play: `docs/plans/i6/steps.html`, one song in 14 looks with a sound, and one week plan in three. `phone-day.jpg` and `phone-night.jpg` have all of them with a step that plays and two switches that wait, `*-beside-*.jpg` looks beside their models, `faults.txt` the planted faults.

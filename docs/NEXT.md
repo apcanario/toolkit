@@ -1,13 +1,13 @@
 # Next
 
-<<<<<<< HEAD
-**Three directions for scifi (2026-12-24, step LOOK-scifi):** `docs/plans/look-scifi/page.html`. Nothing is built.
-- Pedro picks 1, 2 or 3. Then a new row builds all parts and instruments of that one in `ui/concepts/scifi/`, and the other two stay as drawings.
-- The drawings use no part of `ui/lib/`: sizes of the dial, the fader and its thumb are those of the library, the code of the page is not to be taken.
-- If it is 2: fantasy also shows on with light from behind. Look at the two together when fantasy gets its directions. If it is 3: try the SVG filter (`#pour`) in Safari and on a slow phone before any part is drawn, and measure the change of look against its 200 ms.
-- After a change of a file there: `python3 docs/plans/look-scifi/build.py`, then `node docs/plans/look-scifi/check.mjs`.
-- Not seen: a real phone, Safari, Firefox, a screen reader.
-=======
+**scifi is three sheets of glass (2026-12-24, step LOOK-scifi):** `ui/concepts/scifi/`, pictures `docs/plans/look-scifi/board.jpg` and `instruments.jpg`. Pedro picked direction 1 of `docs/plans/look-scifi/page.html`.
+- The portfolio takes the look with its next copy of the board: all files of `ui/concepts/scifi/` and `ui/gallery/records.json` together, nothing to change in its code. Its pictures of scifi, if it has any, are old then.
+- A new part (sphere, thread, radar, bloom, strip, glossary, select and others) needs its drawing here. The rules: first comment of `components.css`. White is only for "on"; an action is clear glass (`.main`); a value is a bar in front with a warm mark; no line that says nothing.
+- The tokens, the rain and the fins: `python3 docs/plans/look-scifi/look.py`; the rest is written by hand. Then the board and the pages of `docs/plans/i2`, `i3`, `i4`, `i5`, `i6`, or their tests are red.
+- Two wishes of the art director are of the library, for all looks: the meter beside the fader has no name, and the name and the value stand over the middle of the tile, not over the track.
+- Left in the look: the warm light says value, beat, finger and key, and one can see that as many jobs; "Later" and a chosen thing that is out of service are quiet; by day it is less science fiction than by night.
+- Not seen: a real phone, a screen reader, WebKit on this machine (the CI runs it).
+
 **The guides (2026-12-24, steps DS-1 and DS-2):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-2/guides.html`, the table `docs/plans/ds-2/which.md`.
 - DS-3 (the site, in the portfolio) can start: it reads the guides, `which.md` and the first examples.
 - The list of known gaps is empty. A new part (I7, I8, I9) brings its guide, and another guide names it, or rule 7 is red. It also wants a line in `which.md` and a hand in `prove.mjs`. The branch of I7 has the guides of sphere and thread: the one that merges second does this.
@@ -49,7 +49,6 @@
 - ram, after the merge, from `main`: `python3 ui/take.py --engines storage --into <ram>/www/engines`. The module is the same byte for byte; only `lock.json` is new. Its test that compares the copy with `docs/plans/ram-1/engines/` can then go.
 - groovebox and rstr keep their own storage (`docs/plans/2026-12-23-stacks.md`, part 3).
 - Not seen: a real phone, a phone with no room left.
->>>>>>> origin/main
 
 **The template makes a site and an engine (2026-12-24, step TPL-2):** `copier copy ... -d kind=site` or `-d kind=engine`, `template/README.md`, "A new site" and "A new engine". The facts: `docs/plans/tpl-2/notes.md`. No release, no tag.
 - Next: the conductor rolls the template out to all repos, one time (`copier update --trust --defaults --vcs-ref main`). Tried on copies of five: only `.copier-answers.yml` changes. One repo after the other: runs at the same time share one cached clone of the toolkit, and stop. Until then `drift/` calls each repo behind.
