@@ -48,6 +48,19 @@ test('500 seeds: a third of the posters are words, in four voices or more, and o
   const parts = ['button', 'choice', 'slider', 'tabs', 'sheet', 'pager', 'field', 'card', 'toast'], words = parts.filter(p => /<i class="sheet"[^>]*data-print="word"/.test(readFileSync(new URL(`./fronts/rstr/markup/${p}.html`, import.meta.url), 'utf8').split('<dialog')[0]));
   assert.deepEqual(words, ['tabs', 'field', 'card', 'toast']);
 });
+test('500 seeds: what the library writes from data has its prints too: eight cards, a pole for a ladder, the stub of a picked card and the sheet that runs', () => {
+  const pictures = (style, name) => [...style.matchAll(new RegExp(`--${name}: url\\("([^"]+)"\\)`, 'g'))].map(m => decodeURIComponent(m[1])), papers = (style, name = 'p') => [...style.matchAll(new RegExp(`--${name}\\d: (#\\w{6});`, 'g'))].map(m => m[1]);
+  const grounds = svg => [...svg.matchAll(/M-900 50H1100' stroke='(#\w{6})' stroke-width='100'\/>/g)].map(m => m[1]), clear = (a, b, what) => assert.ok(apart(a, b) >= 90, `${what}: ${a} on ${b}`);
+  for (const seed of SEEDS) {
+    const cards = print('cards', seed, { at: 0 }), way = print('way', seed, { at: 0 }), name = said(seed);
+    for (const kind of ['wet', 'dry']) assert.equal(new Set(pictures(cards, kind)).size, 8, `eight cards, seed ${name}`);
+    for (const svg of pictures(cards, 'wet')) { const all = grounds(svg); assert.equal(all.length, 3); clear(all[0], all[1], `a card, seed ${name}`); clear(all[1], all[2], `a card, seed ${name}`); }
+    const pole = pictures(way, 'wet').map(svg => grounds(svg)[0]); assert.equal(pole.length, 8); pole.forEach((p, i) => { if (i) clear(p, pole[i - 1], `the ladder, seed ${name}`); });
+    for (const kind of ['picked', 'work']) { const all = print(kind, seed, { at: 0 }), p = papers(all), q = papers(all, 'q'); assert.equal(p.length, 3); p.forEach((paper, i) => { if (i) clear(paper, p[i - 1], `${kind}, seed ${name}`); assert.ok(contrast(paper, q[i]) >= 4.5, `${kind}: ${q[i]} on ${paper}`); }); }
+    assert.deepEqual(papers(print('picked', seed, { at: 0 })), strips(print('sphere', seed, { at: 0 })).map(s => s.paper), 'the card has the papers of its ball');
+    for (const kind of ['cards', 'way', 'work', 'picked']) assert.notEqual(print(kind, seed, { at: 0 }), print(kind, seed + 1, { at: 0 }), kind);
+  }
+});
 test('0 is one whole poster in its own colours, and the higher the value the more it is cut', () => {
   for (const seed of SEEDS.slice(0, 100)) {
     const at = value => print('dial', seed, { at: 0, value }), papers = svg => new Set(strips(svg).map(s => s.paper)).size;

@@ -2848,10 +2848,18 @@ function tone(seed) {
   }).join('');
 }
 
+// ---- Prints for what the library writes from data. No element of such a part is a place for an svg, so its strips are pictures in properties: --wet with ink, --dry the lines of the same sheet before it has any (a mask, so the CSS gives it the ink of the machine).
+const picture = (high, inside) => `url("data:image/svg+xml,${`<svg xmlns='http:%2F%2Fwww.w3.org/2000/svg' viewBox='0 0 200 ${high}'>${inside}</svg>`.replace(/"/g, "'").replace(/</g, '%3C').replace(/>/g, '%3E').replace(/#/g, '%23')}")`;
+/** One picture of some strips, one under the other, with the line of the machine between two of them. */
+function stamp(set, draw) { return picture(set.length * 104 - 4, set.map((s, i) => i ? `<g transform='translate(0 ${i * 104})'>${draw(s)}</g>` : draw(s)).join('')); }
+const stamps = (list, where) => `<style>${list.map((set, i) => `${where(i)} { --wet: ${stamp(set, s => figure(s))}; --dry: ${stamp(set, s => `<path d="${s.shape.slice(0, 2).join('')}" fill="none" stroke="#000" stroke-width="7" stroke-linejoin="round"/>`)}; }`).join('\n')}</style>`;
+
 // ---- What stands where. Each kind has a block of numbers, and the number of a print is its place among those of its kind: `at` and, in a table, `row`.
 const BLOCK = Object.fromEntries(['button', 'choice', 'cut', 'switch', 'sheet', 'disclosure', 'row', 'spare', 'dial', 'again', 'pad', 'under', 'fader', 'queued', 'step', 'steps', 'field', 'fields', 'lane', 'lanes'].map((k, i) => [k, i * 40]));
 for (const [i, k] of ['radar', 'bloom', 'strip', 'sphere', 'thread'].entries()) BLOCK[k] = 1200 + i * 20;
 for (const [i, k] of ['band', 'breath', 'halo'].entries()) BLOCK[k] = 1400 + i * 40;
+// for the parts that the library writes from data (tasks.css, picked-card.css of instruments/): the kinds of `stamps` below
+Object.assign(BLOCK, { cards: 2000, way: 2040, work: 2060 });
 const PAGE = 800, PRESS = 900; // the pages of a pager, and the presses of Start
 /** The print of a kind, as text. of: { at, row, value, text, press, kept } */
 function print(kind, seed, { at = 0, row = 0, value = 0, text = '', press = 0, kept = [], of = 1 } = {}) {
@@ -2877,6 +2885,13 @@ function print(kind, seed, { at = 0, row = 0, value = 0, text = '', press = 0, k
     case 'radar': case 'bloom': case 'strip': case 'sphere': return round(whole()).map(s => paper(s, INKS[s.pal].slice(1).map(c => area('', c)).join(''))).join('');
     // and for what the library makes itself (the years of a thread): as properties of the rows after it, twelve posters
     case 'thread': return `<style>${Array.from({ length: 12 }, (_, i) => `.inks ~ ol > :nth-child(12n + ${i + 1}) { ${whole(n + i).map((s, k) => `--p${k}: ${INKS[s.pal][0]}; --q${k}: ${INKS[s.pal][2]};`).join(' ')} }`).join('\n')}</style>`;
+    // eight posters for the cards of the tasks: a card has one of them by its id, on each day the same one. And the way of a ladder: one pole, a strip for each stage
+    case 'cards': return stamps(Array.from({ length: 8 }, (_, i) => strips(seed, n + i)), i => `.tk [data-card][data-seed="${i}"]`);
+    case 'way': return stamps(pole(seed, n, 8).map(s => [s]), i => `.tk [data-way] > :nth-child(8n + ${i + 1})`);
+    // the card of a chosen thing is cut from the ball: its three papers and their inks (instruments/sphere.html)
+    case 'picked': return `<style>.pk-card { ${round(strips(seed, BLOCK.sphere + at)).map((s, k) => `--p${k}: ${INKS[s.pal][0]}; --q${k}: ${INKS[s.pal][1]};`).join(' ')} }</style>`;
+    // three papers and their inks, for the small sheet whose strips run while something is at work
+    case 'work': return `<style>.rd [data-run] { ${round(strips(seed, n)).map((s, k) => `--p${k}: ${INKS[s.pal][0]}; --q${k}: ${INKS[s.pal][1]};`).join(' ')} }</style>`;
     case 'tone': return tone(seed);
     case 'word': return word(text, seed, at);
     default: return poster(whole());
