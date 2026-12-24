@@ -1,5 +1,15 @@
 # Next
 
+**Radar, bloom and strip (2026-12-24, step LIB-R):** `ui/lib/instruments/{radar,bloom,strip}.js`, page `docs/plans/lib-r/parts.html`.
+- Pedro plays the page on a phone: is a hit quiet enough with all marks on, and which look is the weakest. The last director said eightbit, minimal and esc; they were drawn again after that, and no director saw it. scifi and fantasy have the same motif in all three parts: they wait for their new drawing.
+- rstr: `data-seed` on a part deals another poster. An app gives its own seed.
+- rdr: `python3 ui/take.py tabs touch-pad radar bloom strip --into <rdr>/lib` from `main`, `git rm -r parts tests/parts.test.mjs`, `git apply docs/plans/lib-r/rdr.patch`. Its `npm test` was green on a copy, its pictures the same; its record of the style addresses needs the new names.
+- The portfolio takes the board again: all files of the board together, `board_turns.js` is new.
+- No key lets a strip go in "Strip in all looks": there is no radar beside it. It shows only, so nobody loses a function.
+- After a zoom of the browser at rest the drawings are a little soft until the next touch.
+- In a browser with no round gradient (Safari under 16.1) the tails of esc, fantasy and scifi and two sweeps would stop the drawing. The marks need a newer one already (sin() in CSS).
+- Not seen: a real phone, a screen reader, a pen, Firefox; the sound was counted, not heard.
+
 **How somebody else installs the library (2026-12-24, step DS-5a):** `ui/docs/pages/install.md`, page `docs/plans/ds-5a/install.html`. No tag, nothing released.
 - With Pedro's yes: `git apply docs/plans/ds-5a/ci.patch` (a note on a pull request that changes a contract).
 - A new part: its line in `HELD` of `ui/docs/access.mjs`, then `node ui/docs/access.mjs`; and the browser table again (the head of `ui/docs/browsers.mjs`). Until then its cells are empty, and no test is red.

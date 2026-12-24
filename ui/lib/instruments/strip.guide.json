@@ -1,0 +1,37 @@
+{
+  "part": "strip",
+  "is": "A low ruler that shows which notes, or other values on one scale, are held now.",
+  "use_when": [
+    {"say": "more values on one scale move slowly, and one wants to see them side by side", "seen": "rdr screen.js: the pad strip at the end of draw(), eight voices and a bass on one ruler, at db0bd61"},
+    {"say": "some steps of the scale are the right ones at this moment", "seen": "rdr screen.js: the pad strip at the end of draw(), where the notes of the chord are taller, at db0bd61"}
+  ],
+  "not_when": [
+    {"say": "it is one level", "instead": "meter", "why": "a meter has a peak and a word for the level"},
+    {"say": "a person sets the values", "instead": "dial", "why": "nobody can touch a strip"},
+    {"say": "one must see where the values go next", "instead": "bloom", "why": "a strip has no time"}
+  ],
+  "app_gives": [
+    "the frame: call draw(part) in it, for the part never draws by itself",
+    "the height of each value now, and which steps are marked",
+    "a name for the strip and for each item, and the name of a step"
+  ],
+  "words": [
+    "an item says which one it is (\"Voice 1\", \"Bass\"), and the library writes the note after it",
+    "a note is short: a letter and its octave"
+  ],
+  "examples": [
+    {"name": "three voices that move", "good": true, "markup": "strip.voices.html", "why": "one sees and hears the same three notes, and a list has their names"},
+    {"name": "a strip that tells each change", "good": false, "markup": "strip.live.html", "why": "a live region talks over the music without an end"}
+  ],
+  "access": [
+    "a screen reader finds the notes in a list when it looks, and is never told of a change",
+    "the words are at most a second old",
+    "nothing on it can be touched or has the focus"
+  ],
+  "limits": [
+    "values that lie on one place cover each other",
+    "the ruler gets longer when a value goes outside, so the ticks can move"
+  ],
+  "related": ["radar", "bloom", "meter"],
+  "status": {"state": "trial", "since": "76e91f4", "reviewed": null}
+}

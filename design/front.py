@@ -171,7 +171,7 @@ def board_of(looks: dict[str, Path]) -> tuple[board_build.Board, dict[str, str],
         ui = Path(tmp) / "ui"
         shutil.copytree(UI / "lib", ui / "lib")
         (ui / "gallery").mkdir()
-        for name in ("board.json", "frame.css", "page.css", "board.js", "board_sound.js", "board_data.js", "board_instruments.js", "board_compare.js", "board_parts.js"):
+        for name in ("board.json", "frame.css", "page.css", "board.js", "board_sound.js", "board_data.js", "board_turns.js", "board_instruments.js", "board_compare.js", "board_parts.js"):
             shutil.copy(UI / "gallery" / name, ui / "gallery" / name)
         shutil.copytree(TOOLKIT / "tokens", Path(tmp) / "tokens", ignore=shutil.ignore_patterns("node_modules", "__pycache__", "fixtures", "trial"))
         for name, folder in looks.items():

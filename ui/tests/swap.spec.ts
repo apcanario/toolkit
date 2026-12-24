@@ -77,7 +77,7 @@ test(`a swap of the 12 parts at CPU 6x is under ${LIMIT} ms in ${RUNS} of ${RUNS
   expect(tooMany, `${again.length} swaps needed a second look, the most is ${MOST}. ${said}`).toBe(false);
 });
 
-for (const seen of ['instrument', 'sphere', 'thread']) test(`with the ${seen} in view a change of look at CPU 6x stays under ${LIMIT} ms too`, async ({ page, browserName }) => {
+for (const seen of ['instrument', 'sphere', 'thread', 'radar']) test(`with the ${seen} in view a change of look at CPU 6x stays under ${LIMIT} ms too`, async ({ page, browserName }) => {
   test.setTimeout(120_000);
   await page.goto(`${FILE}?theme=esc&mode=dark`);
   await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
@@ -87,7 +87,7 @@ for (const seen of ['instrument', 'sphere', 'thread']) test(`with the ${seen} in
   await page.waitForTimeout(1500); // the looks are drawn one time out of sight
   await slow(6); const before = await runner(); await slow(1);
   if (seen === 'instrument') { await page.locator('#instruments').evaluate(e => e.scrollIntoView()); await expect(page.locator('#played [data-part="handpan"]')).toHaveClass(/lagoon/); }
-  else { await page.locator(`#played [data-cell="${seen}"]`).evaluate(e => e.scrollIntoView({ block: 'center' })); await expect(page.locator(`#played [data-part="${seen}"]`)).toHaveClass(/pool-c/); await page.waitForTimeout(3500); } // the points of the ball come out first
+  else { await page.locator(`#played [data-cell="${seen}"]`).evaluate(e => e.scrollIntoView({ block: 'center' })); await expect(page.locator(`#played [data-part="${seen}"]`)).toHaveClass(seen === 'radar' ? /pool-b/ : /pool-c/); await page.waitForTimeout(3500); } // the points of the ball come out first
   await slow(6);
   const times = await page.evaluate(async names => {
     // the canvas of a look is drawn in the frame after the tap: two frames
