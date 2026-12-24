@@ -1,0 +1,35 @@
+{
+  "part": "tabs",
+  "is": "Two or more views of the same thing, one at a time, in one place of the page.",
+  "use_when": [
+    { "say": "groups of settings change one thing, and that thing stays in sight while a person goes from group to group", "seen": "rstr src/app/App.tsx: ADV_TABS, and the tablist under the panel and the poster, at 652497f" },
+    { "say": "one panel shows the settings of one voice at a time", "seen": "rdr index.html: #tabsL, five tabs with one #panel, at db0bd61" },
+    { "say": "a small app has two or three main views of equal weight, with no address of their own", "seen": "ram www/index.html: the tablist \"ram\" and its three tabpanels, at 88dd6d4" }
+  ],
+  "not_when": [
+    { "say": "each view is a page with its own address", "instead": "native:a", "why": "the library never changes the address; a row of links in a nav does" },
+    { "say": "it sets a value and shows no panel", "instead": "choice", "why": "one of many with no panel is a radio group" },
+    { "say": "the views are steps that come in an order", "instead": "pager", "why": "tabs say that any order is right" },
+    { "say": "one block opens and closes", "instead": "disclosure", "why": "tabs always show one panel" },
+    { "say": "the names do not fit in one row at 320 px", "instead": "native:select", "why": "the part has no way to scroll or fold a row, so words are cut" }
+  ],
+  "app_gives": [
+    "a name for the group (aria-label)",
+    "for each tab the id of its panel (aria-controls); tabs can share one panel",
+    "which tab is chosen at the start (aria-selected), and hidden on each panel that is not its own",
+    "what is in a panel: the library never loads it. An app that fills it late does so in its listener of partchange"
+  ],
+  "words": ["one or two words for a tab, a noun and no verb", "no number in the name: write the count in the panel"],
+  "examples": [
+    { "name": "three views", "good": true, "markup": "tabs.views.html", "why": "equal views of one plan, short names" },
+    { "name": "tabs as a menu", "good": false, "markup": "tabs.bad-menu.html", "why": "each tab opens another page: these are links" }
+  ],
+  "access": [
+    "the keyboard stops one time at the group, and a move to a tab shows its panel at once",
+    "the panel has the name of its tab",
+    "an app that draws the state itself (data-controlled) also writes the roles; the library still moves the focus"
+  ],
+  "limits": ["before the script runs the tabs are buttons with no role", "the looks are not tested from right to left", "no person has tested it with a screen reader"],
+  "related": ["choice", "pager", "disclosure"],
+  "status": { "state": "stable", "since": "361cd11", "reviewed": null }
+}
