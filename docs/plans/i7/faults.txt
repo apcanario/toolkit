@@ -72,4 +72,6 @@
      by: with motion: the year unfolds in 1.2 s, its days come in one after the other, 28 ms apart, and a year comes in when one scrolls to it
 37 found  less motion still unfolds and goes round
      by: less motion: nothing goes round and nothing unfolds
-37 of 37 found
+38 found  with less motion the ball waits until it is in view
+     by: with less motion the still picture is drawn out of view too, and then no frame more: nobody scrolls to an empty ball
+38 of 38 found

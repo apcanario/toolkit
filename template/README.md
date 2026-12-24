@@ -6,7 +6,7 @@ A new product, complete from the first commit. A `copier` template (`copier.yml`
 ```
 uvx --from copier==9.19.1 copier copy --trust --vcs-ref main gh:apcanario/toolkit <folder>
 ```
-It asks: name, title (default the name), one line, kind (**page**: one page of plain HTML; **app**: TypeScript and Vite, see "A new app"), targets (web, Android), app id (Android only), for an app its engines and its look, for a page "old repo?" (no). `--defaults -d name=x` asks nothing. `--vcs-ref main` takes the newest commit of `main`; the product pins that commit. Never run it without `--vcs-ref`: the old tags have no template. `--trust` lets the template run `tasks.py`: it installs the guard and the gate (`guard/install.py`), copies the picture workflow (slice 01 adds the nightly run), writes `docs/BACKLOG.md`, runs `npm install` and, for Android, `npx cap add android`.
+It asks: name, title (default the name), one line, kind (**page**: one page of plain HTML; **app**: TypeScript and Vite, see "A new app"; **site**: many pages from folders of Markdown and data, see "A new site"; **engine**: a Python package with no screen, see "A new engine"), for a page or an app its targets (web, Android) and its app id (Android only), for an app its engines, for an app or a site its look, for a page "old repo?" (no). `--defaults -d name=x` asks nothing. `--vcs-ref main` takes the newest commit of `main`; the product pins that commit. Never run it without `--vcs-ref`: the old tags have no template. `--trust` lets the template run `tasks.py`: it installs the guard and the gate (`guard/install.py`), copies the picture workflow (slice 01 adds the nightly run), writes `docs/BACKLOG.md`, runs `npm install` and, for Android, `npx cap add android`.
 
 You get, for a page: a first page on the component kit (installable, opens offline, passes the rule pack in both themes), `.agent/`, `AGENTS.md` with the router text, `backlog/` (idea as done, then plan, design, slice 1), `docs/`, `design/`, `marketing/product.md`, `portfolio/`, `media.toml`, the guard and the workflows. Pages publishes only when Pages is switched on. Android: `android/`, `fastlane/metadata/android/` and one backlog item for the key and the listing. Release: `release/README.md`. `npm run shot` draws the first page at 390 px, light and dark.
 
@@ -39,6 +39,8 @@ npm run check      # types, unit tests, the locks of the copies, the build, the 
 - No `enum`, no `namespace`, no `constructor(private x)`: Node and Vite only take the types away. An import of your own file says `.ts`.
 - A file that the page loads by a name in a text (`fetch('./x.json')`) must be in `public/`. Else it is not in the build: the page test finds it when it is loaded at the start; for one that comes after a tap, let a test tap.
 
+**The offline shell** (also of a page). It asks the network first and takes the kept file when there is none. A start that does not wait: `"shell": "cache"` at the top level of `package.json`. The app then opens from the phone, and a new build comes with the start after it.
+
 **One more engine, a newer one, another look.** From a clone of the toolkit on `main`, in the folder of the app:
 ```
 python3 <toolkit>/ui/take.py --engines pitch --into engines     # one more; those that are there come at the same commit
@@ -48,6 +50,105 @@ python3 <toolkit>/template/tasks.py look rcl                    # look/ again, o
 The first engine, or the first look, of an app: write the folder in `npm test` too (`node tools/taken.mjs lib engines look`); a test says so when you forget. A first look also needs its link in `index.html` (`/look/look.css`) and the four lines that set `<html data-mode>`; the easy way is to say the look at the start.
 
 **The look.** `look/look.css` is the CSS of `ui/fronts/<look>/` for a page: `:host` is `:root`, and the ground, the ink and the type of the page are at its end. The mode is `<html data-mode>`, set in `index.html` from the phone. `look/markup/<part>.html` is the drawing of each part: an element with `data-el` is a place for the live element, the rest is decoration, and the outer box needs a height (`.cell` in `src/app.css`). For a new product `design/README.md` says `www/`: in an app that is `src/`. The colours of the bar of the phone in `index.html` and the manifest are the plain ones: change them.
+
+## A new site
+For many pages to read: a course, a handbook, a set of notes. Needs Python 3.11+, git, Node 22 and npm (Node only for the page test). Run all of it in Linux, macOS or Git Bash.
+```
+uvx --from copier==9.19.1 copier copy --trust --defaults --vcs-ref main -d kind=site -d name=<name> -d "title=<Title>" -d "description=<One sentence.>" -d look=none gh:apcanario/toolkit <folder>
+cd <folder>
+python3 -m venv .venv && . .venv/bin/activate      # Windows: . .venv/Scripts/activate. In each new terminal: only the second part
+pip install -r requirements.txt                    # one package: markdown
+npx playwright install chromium                    # one time for each machine
+npm run serve                                      # builds, then http://localhost:8080. Ctrl+C, and again, after a change
+npm run check                                      # each edition, the unit tests, the pages in Chromium, a start with no network
+```
+- `look`: `none` (DM Sans and plain colours, in `src/tokens.css`), or a folder of `ui/fronts/`: academy, esc, grv, portfolio, ram, rcl, rdr, rlx, rstr, wado. All of them are light and dark, by the setting of the phone.
+- A browser is there already and may not be installed again: `export VERIFY_CHROMIUM=<path of chromium>`, and leave out the line with `playwright install`.
+- The gate. First commit what you got: `git add -A && git commit -m "First commit"`. Then, after a change and before its commit: `python3 .agent/gate.py run --base HEAD`. Green is `"passed": true`.
+
+**Where things are.**
+| Place | What | Whose |
+|---|---|---|
+| `catalog.toml` | the title, the language, the order of the modules, the editions | yours |
+| `modules/<module>/` | the content: `module.toml`, one `.md` or `.json` for each page, pictures and other files | yours |
+| `src/` | `draw.py` draws each page, `site.css`, `tokens.css` (colours, type), `site.js`, `fonts/` | yours |
+| `public/` | the manifest and the icons (`npm run icons` after a change of `icon.svg`) | yours |
+| `tests/` | `page.spec.mjs` (Chromium), `test_site.py` | yours |
+| `lib/`, `look/` | the part of `ui/lib/` that opens the list of a module; the look that you chose | a copy |
+| `tools/`, `requirements.txt` | the generator, the offline shell | the template's |
+
+**A module** is a folder. No code changes and no list needs a new line.
+```
+modules/knots/module.toml       title = "Knots"            the one key that must be there
+                                line = "Six that hold."    the sentence in the lists
+                                order = ["bowline"]        optional: these pages first, the others after them by name
+modules/knots/bowline.md        the page /knots/bowline/
+modules/knots/bowline.jpg       a picture. A sub-folder for pictures is possible, for pages not
+```
+Names have lower case letters, digits and `-`. A file or folder that begins with `_` is a draft: it is not built. The order of the modules is `order` in `catalog.toml`; one that is not named there comes after the others.
+
+**A page in Markdown.** The first line is `# The title`. Tables, footnotes, `{#id}` on a heading, `[TOC]` and fenced code work.
+```
++++
+line = "One sentence for the lists."
+was = ["old-name"]
++++
+# Bowline
+
+See [the reef knot](reef.md), [one part of it](reef.md#when-it-slips), [another module](../tides/spring.md) or [all of that module](../tides/module.toml).
+
+![The rope goes round the post](bowline.jpg)
+```
+- The part between the lines `+++` is TOML, and optional. Any key of your own goes in it too: in `src/draw.py` it is `p.data["key"]`.
+- **A link names the file**, seen from the file that you write. The build makes the address. A picture must have words in the `[ ]`.
+- **A page in JSON** has `title`, `line`, `was` and `body`, a list of blocks with one key each: `{"text": "Markdown"}`, `{"table": {"head": [...], "rows": [[...]]}}`, `{"picture": {"file": "a.svg", "alt": "...", "caption": "..."}}`. A block of your own, `{"steps": [...]}`: in `src/draw.py` a function that gets the value and gives HTML as text, with `escape()` round each text of the value, and its name in `BLOCKS` there. Its CSS goes in `src/site.css`; begin a class with `page-`, for a look has many names of its own.
+
+**An address that moves.** Give the page or the module its new name, change that name in `order`, in `modules` of an edition and in the links of your other pages, and write the old name in `was`: of a page `was = ["old-name"]` in its head, of a module `was = ["old-folder"]` in `module.toml` (then each page of it leads on too). An address from anywhere else begins with `/`: `was = ["/2024/knots.html"]`. The old address then opens the new one, with the part after `#`. Run `npm test` until it is green: it names a wrong `order` or `modules` first, then all broken links.
+
+**Editions.** One tree of files, more than one site. In `catalog.toml`:
+```
+[editions.all]                  # the first one is the site: npm run build, in dist/, and GitHub Pages
+modules = "all"
+
+[editions.sea]                  # python3 tools/build.py --edition sea, in out/sea/
+title = "Knots and tides"       # goes before the title at the top of the file
+modules = ["knots", "tides"]
+```
+A link to a module that an edition does not hold keeps its words and loses its link. `npm test` builds each edition.
+
+**What the gate finds**, with the name of the file: a broken link, a heading that a link names and that is not there, a missing picture, a picture with no words, a request to another host, two pages with one address, an edition or an `order` with a name that is not there, an edited copy. In Chromium: the rule pack at five widths in both themes, on 8 pages at most (the home, the page for no network, a module, the longest ones). The nightly full run looks at each page, about 4 seconds for one; the same here, after a new page of your own or a change of the CSS: `GATE_TIER=full npm run page`. What the pack asks most often: a line of text has 80 letters at most, and a link or a button that is not in a sentence is 44 px high and wide.
+
+**How it loads.** Each page is a file of its own and loads when a person opens it. A page has the list of its own module, never the text of another page. The first visit keeps the home and the style on the phone; each page that a person opens is kept too. Another one says, with no network, that it is not there yet.
+
+**The first change.** Make your module, delete `modules/first-steps` and `modules/builds`, and take their names out of `order` and `modules` in `catalog.toml`. Run `npm test` until it is green: it names a wrong name in `order` or `modules` first, then each broken link. Optional: `allowEmpty` in `tests/page.spec.mjs` names the rules that may find nothing to look at. When your longest pages have pictures, take `images` out, and the test is red if they all go.
+- Another look of the pages: `src/draw.py` (HTML) and `src/site.css`. A page that is no module (`/about/`), in `src/draw.py`: a line in `pages()`, `out["about/"] = lambda to: about(site, to)`; the function, `def about(site, to): return shell(site, to, "About", "One sentence.", head("About", "One sentence.") + "<p>Your text.</p>")`; and a link to it, for example in `home()`: `f'<p><a href="{to("about/")}">About</a></p>'`. No page links to it by itself.
+- One more part of the library: `python3 <toolkit>/ui/take.py disclosure tabs --into lib` (name all that you want to have) from a clone of the toolkit, then an import in `src/site.js` (`ui/lib/README.md`).
+- Another look later: `python3 <toolkit>/template/tasks.py look rcl` in the folder of the site. A site that began with `none` needs more by hand (the link in `src/draw.py`, the names in `src/tokens.css`): the easy way is to say the look at the start.
+- GitHub Pages: Settings, Pages, Source: GitHub Actions. Until then the workflow builds and publishes nothing. A site has no version and no release: each merge is published.
+
+## A new engine
+For work with no screen: a program that reads something and makes a file. Needs Python 3.11+ and git. No Node, nothing to install.
+```
+uvx --from copier==9.19.1 copier copy --trust --defaults --vcs-ref main -d kind=engine -d name=<name> -d "title=<Title>" -d "description=<One sentence.>" gh:apcanario/toolkit <folder>
+cd <folder>
+python3 -m <package> examples/first.toml --out out/first.svg     # <package> is the name with _ in the place of -
+python3 -m unittest discover tests
+```
+- The gate: `git add -A && git commit -m "First commit"`, then after a change `python3 .agent/gate.py run --base HEAD`. Green is `"passed": true`.
+- As a command of its own: `pip install -e .` in a virtual environment, then `<name> examples/first.toml --out out/first.svg`.
+- A name that Python has already (`json`, `types`) is refused. A name that begins with a digit gets an `e` before it (`4-bars` is `e4_bars`).
+
+| Place | What | Whose |
+|---|---|---|
+| `<package>/make.py` | the work: `read()` checks the input, `make()` gives the result; no file and no clock | yours |
+| `<package>/__main__.py` | the command: one file in, one file out, a fault is one sentence and exit 1 | yours |
+| `<package>/__init__.py` | what other programs import, and `VERSION` | yours |
+| `examples/` | an input, and the file that it makes | yours |
+| `tests/`, `pyproject.toml` | the tests; the package and its command | yours |
+
+**The first change.** Write `Spec`, `read()` and `make()` in `make.py` again, for your own input and result. Then `examples/first.toml`, and make its file: `python3 -m <package> examples/first.toml --out examples/first.<end>`. A test compares it byte for byte, so a change of the result is seen in the diff: when it is the change that you want, make the file again. In `tests/test_make.py` the first two tests are about the bars: write yours in their place. When your input or your result has another end than `.toml` and `.svg`, delete the old file in `examples/` and change the names in `tests/test_make.py`, `README.md` and `AGENTS.md`: `git grep -n "first\."` finds them. An input that is no TOML: `read()` gets the whole text of the file. A result that is no text: `make()` gives bytes, and `__main__.py` writes them with `write_bytes`.
+- A package from outside: `requirements.txt` (`<package>==<version>`; the check `gate` installs it) and `dependencies` in `pyproject.toml`.
+- A release is a tag: `release/README.md`. `release.py` raises `VERSION`.
 
 ## Change of the standard
 In the product, on a branch, with a clean tree:
@@ -60,14 +161,16 @@ An update that stops: `git restore . && git clean -fd`, then run it again. Files
 
 **In an app** an update brings the files of the template (`tools/`, `vite.config.ts`, `tsconfig.json`, `playwright.config.mjs`, `.gitattributes`, the workflows). It **never writes in `src/`, `public/`, `tests/` or `index.html`**, also when the template has new ones, and a file that you deleted there stays deleted. It does not touch `lib/`, `engines/` and `look/`: take them as above. The answers `engines` and `look` count on the first day only. An update of a page never makes an app of it.
 
+**In a site** it never writes in `catalog.toml`, `modules/`, `src/`, `public/` or `tests/`; it brings `tools/`, `requirements.txt` and the workflows. **In an engine** never in the package, `examples/`, `tests/` or `pyproject.toml`.
+
 ## Who owns a file after the first day
 | Owner | Files | What an update does |
 |---|---|---|
-| Template | `CLAUDE.md`, `.github/workflows/pages.yml`, `full-nightly.yml`, `design-baselines.yml`, `tools/build.mjs`, `tools/icons.mjs`, `tools/shot.mjs`, `tools/sw.js`, `playwright.config.mjs`, in an app `vite.config.ts`, `tsconfig.json`, `.gitattributes`, `tools/taken.mjs`, `design/README.md`, `.copier-answers.yml`, `scripts/release/`, `release.yml` (`release/README.md`) | Brings the change. Do not edit them in a product |
-| Both | `AGENTS.md`, `.agent/profile.toml`, `.agent/gate.toml`, `package.json`, `.gitignore` | Three-way merge: your lines stay |
+| Template | `CLAUDE.md`, `.github/workflows/pages.yml` (in a site `site.yml`), `full-nightly.yml`, `design-baselines.yml`, `tools/build.mjs`, `tools/icons.mjs`, `tools/shot.mjs`, `tools/sw.js`, `playwright.config.mjs`, in an app `vite.config.ts`, `tsconfig.json`, `.gitattributes`, `tools/taken.mjs`, in a site `tools/` whole and `.gitattributes`, `design/README.md`, `.copier-answers.yml`, `scripts/release/`, `release.yml` (`release/README.md`) | Brings the change. Do not edit them in a product |
+| Both | `AGENTS.md`, `.agent/profile.toml`, `.agent/gate.toml`, `package.json`, `.gitignore`, in a site `requirements.txt` | Three-way merge: your lines stay |
 | Guard | `scripts/guard/`, `gate.yml`, `guard.yml`, `.agent/gate.py`, `.agent/board.py`, `tools/tokens.mjs`, `.agent/guard.lock`, `.claude/settings.json` | Nothing. `guard/install.py`, with Pedro's yes |
-| Toolkit, by copy | in an app `lib/`, `engines/`, `look/`, each with `lock.json` | Nothing. `ui/take.py`, `tasks.py look`. Edited by hand: `npm test` is red |
-| Product | `README.md`, `backlog/`, `www/`, in an app `index.html`, `src/`, `public/`, `tests/`, `docs/`, `design/look.toml`, `marketing/`, `portfolio/`, `media.toml`, `capacitor.config.json`, `fastlane/`, `android/` | Never written over. A file you delete in `backlog/`, `www/`, `src/`, `public/` or `tests/` stays deleted |
+| Toolkit, by copy | in a site `lib/`, `look/`, in an app `lib/`, `engines/`, `look/`, each with `lock.json` | Nothing. `ui/take.py`, `tasks.py look`. Edited by hand: `npm test` is red |
+| Product | `README.md`, `backlog/`, `www/`, in an app `index.html`, `src/`, `public/`, `tests/`, in a site `catalog.toml`, `modules/`, `src/`, `public/`, `tests/`, in an engine its package, `examples/`, `tests/`, `pyproject.toml`; in each `docs/`, `design/look.toml`, `marketing/`, `portfolio/`, `media.toml`, `capacitor.config.json`, `fastlane/`, `android/` | Never written over. A file you delete in `backlog/`, `www/`, `src/`, `public/`, `tests/`, `modules/`, `examples/` or the package stays deleted |
 
 One line that an update adds to a product file: "Project template updated to vX", last under `[Unreleased]` in `docs/CHANGELOG.md` (the gate asks for it). An update that brings only the new commit in `.copier-answers.yml` writes none.
 
@@ -100,7 +203,7 @@ The copy also writes the release files (`release/README.md`) for a repo with a v
 No tag is needed. A product is behind when `copier.yml` or `template/` changed after its commit (`drift/`).
 
 ## Change the template
-What only an app gets is in the folder `template/files/{% if kind == 'app' %}.{% endif %}/` (its name becomes `.`, or nothing). A file that both kinds have, with small differences, is one `.jinja` file. A new engine in `engines/`: its name in `copier.yml` and its line in `src/main.ts.jinja`; a test asks for both. A new look: its name in `copier.yml`.
+What only an app gets is in the folder `template/files/{% if kind == 'app' %}.{% endif %}/` (its name becomes `.`, or nothing). The folders with `site` and `engine` in their name do the same. A file that more kinds have, with small differences, is one `.jinja` file; one with large differences has a condition in its own name. What a kind does not get is in `_exclude` of `copier.yml`. **A change for one kind keeps the bytes of the others**: `docs/plans/tpl-2/same.sh` compares each kind with `main`. A new engine in `engines/`: its name in `copier.yml` and its line in `src/main.ts.jinja`; a test asks for both. A new look: its name in `copier.yml`.
 
 ## Tests
-`python3 -m unittest` in `template/` (`test_template.py` and `test_adopt.py`; the parts with a real product need `copier==9.19.1`; CI installs it).
+`python3 -m unittest` in `template/` (`test_template.py` and `test_adopt.py`; the parts with a real product need `copier==9.19.1`; CI installs it; the test of a site installs `markdown` in its own folder). `node --test template/shell.test.mjs`: the offline shell of a page and an app.

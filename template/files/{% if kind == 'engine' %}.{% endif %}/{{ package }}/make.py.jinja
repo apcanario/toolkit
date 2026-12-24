@@ -1,0 +1,43 @@
+"""The work, with no file and no clock in it: read() checks the input, make() gives the result. The same input gives the same bytes.
+
+Here it draws a few numbers as bars, so that there is something to run. The first slice of the plan replaces it.
+"""
+import math
+import tomllib
+from dataclasses import dataclass
+from html import escape
+
+WIDE, HIGH, GAP = 320, 160, 8
+
+
+class Fault(Exception):
+    """One sentence for the person who wrote the input."""
+
+
+@dataclass(frozen=True)
+class Spec:
+    title: str
+    values: tuple
+
+
+def read(text):
+    """The input, in TOML: `title`, and `values`, a list of numbers from 0 up."""
+    try:
+        data = tomllib.loads(text)
+    except tomllib.TOMLDecodeError as e:
+        raise Fault(f"not valid TOML: {e}") from e
+    title, values = data.get("title"), data.get("values")
+    if not isinstance(title, str) or not title:
+        raise Fault("`title` is missing")
+    if not isinstance(values, list) or not values or not all(type(v) in (int, float) and math.isfinite(v) and v >= 0 for v in values):
+        raise Fault("`values` is a list of numbers from 0 up, as [3, 5, 2]")
+    return Spec(title, tuple(values))
+
+
+def make(spec):
+    """An SVG file, as text."""
+    top, wide = max(spec.values) or 1, (WIDE - GAP) / len(spec.values)
+    bars = "".join(f'  <rect x="{GAP + i * wide:.2f}" y="{HIGH - v / top * (HIGH - GAP):.2f}" width="{wide * .8:.2f}" height="{v / top * (HIGH - GAP):.2f}"/>\n'
+                   for i, v in enumerate(spec.values))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDE} {HIGH}" fill="#1d5bd6">\n'
+            f"  <title>{escape(spec.title)}</title>\n{bars}</svg>\n")

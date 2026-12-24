@@ -1,0 +1,13 @@
+/* The colours and the type of the site, light and dark. Yours: the design stage replaces them. site.css uses these names. */
+@font-face { font-family: "DM Sans"; font-weight: 400; font-display: swap; src: url(fonts/dm-sans-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "DM Sans"; font-weight: 600; font-display: swap; src: url(fonts/dm-sans-latin-600-normal.woff2) format("woff2"); }
+
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#f4f5f7, #111318);
+  --text: light-dark(#16181d, #eceef2);
+  --quiet: light-dark(#565b66, #a5abb8);
+  --accent: light-dark(#1d5bd6, #8ab0ff);
+  --line: light-dark(#8a909c, #6a7180);
+}
+body { margin: 0; background: var(--ground); color: var(--text); font: 1.0625rem/1.6 "DM Sans", system-ui, sans-serif; }
