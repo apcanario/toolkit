@@ -46,7 +46,7 @@
 .p-alone { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 .p-links { gap: 0 !important; } .p-links > p { margin-bottom: 8px !important; }
 .p-link[rel~="external"]::after { content: ""; flex: none; width: 12px; height: 12px; background: currentColor; clip-path: polygon(16% 0, 100% 0, 100% 84%, 82% 84%, 82% 31%, 13% 100%, 0 87%, 69% 18%, 16% 18%); }
-.p-link:active { color: var(--red); } .p-link:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.p-link:active { background: var(--soft); text-decoration-thickness: 3px; } .p-link:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 @media (hover: hover) { .p-link:hover:not(:active) { text-decoration-thickness: 2px; } }
 
 /* ---- Danger: what goes away, the way back, and the act at the other side ---- */
@@ -79,5 +79,5 @@
 .p-grid button::after { content: ""; flex: none; width: 9px; height: 13px; background: currentColor; clip-path: polygon(50% 0, 100% 38%, 0 38%, 0 62%, 100% 62%, 50% 100%, 0 62%, 0 38%); opacity: .6; }
 .p-grid [aria-sort] button::after { width: 12px; height: 11px; clip-path: polygon(50% 0, 100% 100%, 0 100%); opacity: 1; } .p-grid [aria-sort="descending"] button::after { rotate: 180deg; }
 .p-grid [aria-sort] button { text-decoration: underline 1px; text-underline-offset: 6px; }
-.p-grid button:active { color: var(--red); } .p-grid button:focus-visible { outline: 2px solid var(--red); outline-offset: -5px; }
+.p-grid button:active { background: var(--soft); } .p-grid button:focus-visible { outline: 2px solid var(--red); outline-offset: -5px; }
 @media (hover: hover) { .p-grid button:hover:not(:active) { text-decoration: underline; text-underline-offset: 4px; } }

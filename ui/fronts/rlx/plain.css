@@ -30,20 +30,19 @@
 .p-row { position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
 
 .p-row:has([data-all]) ~ .p-row { margin-left: 38px; }
-.p-mark { -webkit-appearance: none; appearance: none; flex: none; display: grid; place-items: center; width: 26px; height: 26px; margin: 0; cursor: inherit; width: 21px; height: 21px; margin: 3px; border: 0; border-radius: 0; background: var(--sky-top); box-shadow: 0 -3px var(--ink), 0 3px var(--ink), -3px 0 var(--ink), 3px 0 var(--ink); }
+.p-mark { -webkit-appearance: none; appearance: none; flex: none; display: grid; place-items: center; width: 26px; height: 26px; margin: 0; cursor: inherit; --in: var(--sky-top); --row: linear-gradient(var(--ink), var(--ink)); width: 27px; height: 27px; border: 0; border-radius: 0; background: var(--row) 50% 0 / 21px 3px, var(--row) 50% 100% / 21px 3px, var(--row) 0 50% / 3px 21px, var(--row) 100% 50% / 3px 21px, linear-gradient(var(--in), var(--in)) 50% / 21px 21px; background-repeat: no-repeat; }
 .p-mark::before { content: ""; width: 16px; height: 16px; background: currentColor; clip-path: polygon(0% 40%, 20% 40%, 20% 60%, 40% 60%, 40% 40%, 60% 40%, 60% 20%, 80% 20%, 80% 0%, 100% 0%, 100% 40%, 80% 40%, 80% 60%, 60% 60%, 60% 80%, 40% 80%, 40% 100%, 20% 100%, 20% 80%, 0% 80%); opacity: 0; }
-.p-mark:checked { background: var(--coral); color: var(--on-body); } .p-mark:checked::before { opacity: 1; }
-.p-mark[type="checkbox"]:indeterminate { background: var(--coral); color: var(--on-body); } .p-mark[type="checkbox"]:indeterminate::before { opacity: 1; clip-path: inset(6px 1px); }
-.p-mark[type="radio"] { width: 27px; height: 27px; margin: 0; background: none; box-shadow: none; color: var(--ink); }
+.p-mark:checked { --in: var(--coral); color: var(--on-body); } .p-mark:checked::before { opacity: 1; }
+.p-mark[type="checkbox"]:indeterminate { --in: var(--coral); color: var(--on-body); } .p-mark[type="checkbox"]:indeterminate::before { opacity: 1; clip-path: inset(6px 1px); }
+.p-mark[type="radio"] { background: none; color: var(--ink); }
 /* round, of whole dots: the ring, and in it the dot */
 .p-mark[type="radio"]::before { grid-area: 1 / 1; width: 27px; height: 27px; opacity: 1; clip-path: polygon(evenodd, 77.78% 0, 77.78% 11.11%, 88.89% 11.11%, 88.89% 22.22%, 100% 22.22%, 100% 77.78%, 88.89% 77.78%, 88.89% 88.89%, 77.78% 88.89%, 77.78% 100%, 22.22% 100%, 22.22% 88.89%, 11.11% 88.89%, 11.11% 77.78%, 0 77.78%, 0 22.22%, 11.11% 22.22%, 11.11% 11.11%, 22.22% 11.11%, 22.22% 0, 77.78% 0, 66.67% 11.11%, 66.67% 22.22%, 77.78% 22.22%, 77.78% 33.33%, 88.89% 33.33%, 88.89% 66.67%, 77.78% 66.67%, 77.78% 77.78%, 66.67% 77.78%, 66.67% 88.89%, 33.33% 88.89%, 33.33% 77.78%, 22.22% 77.78%, 22.22% 66.67%, 11.11% 66.67%, 11.11% 33.33%, 22.22% 33.33%, 22.22% 22.22%, 33.33% 22.22%, 33.33% 11.11%, 66.67% 11.11%); }
 .p-mark[type="radio"]::after { content: ""; grid-area: 1 / 1; width: 9px; height: 9px; background: currentColor; clip-path: polygon(100% 0, 100% 100%, 0 100%, 0 0); opacity: 0; } .p-mark[type="radio"]:checked::after { opacity: 1; }
 .p-mark::before { width: 15px; height: 15px; } .p-mark[type="checkbox"]:indeterminate::before { clip-path: inset(6px 0); }
-.p-mark:focus-visible { outline-offset: 6px; } .p-mark[type="radio"]:focus-visible { outline-offset: 3px; }
 .p-row:active:not(:has(:disabled)) .p-mark { translate: 0 3px; }
 .p-mark:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .p-row:has(:disabled) { cursor: default; opacity: .45; } .p-mark:disabled { border-style: dashed; }
-@media (hover: hover) { .p-row:hover:not(:active, :has(:disabled)) .p-mark { background-color: var(--body-blue); } .p-row:hover:not(:has(:disabled)) .p-words { text-decoration: underline; text-underline-offset: 4px; } }
+@media (hover: hover) { .p-row:hover:not(:active, :has(:disabled)) .p-mark { background-color: color-mix(in srgb, var(--ink) 30%, transparent); } .p-row:hover:not(:has(:disabled)) .p-words { text-decoration: underline; text-underline-offset: 4px; } }
 
 /* ---- Link ---- */
 .p-link { color: var(--ink); text-decoration: underline 3px; text-underline-offset: 4px; }

@@ -21,7 +21,7 @@
 
 .p-clear { justify-self: end; display: grid; place-items: center; width: 44px; height: 44px; margin-right: 2px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 .p-cross { width: 14px; height: 14px; background: currentColor; clip-path: polygon(12% 0, 50% 38%, 88% 0, 100% 12%, 62% 50%, 100% 88%, 88% 100%, 50% 62%, 12% 100%, 0 88%, 38% 50%, 0 12%); }
-.p-clear:active { opacity: .5; } .p-clear:focus-visible { outline: 3px solid var(--hand); outline-offset: -5px; }
+.p-clear:active { background: var(--flame); color: var(--soot); } .p-clear:focus-visible { outline: 3px solid var(--hand); outline-offset: -5px; }
 @media (hover: hover) { .p-clear:hover:not(:active) .p-cross { scale: 1.3; } }
 
 /* ---- Checkbox and radio: the mark, and the words that can be tapped with it ---- */

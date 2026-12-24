@@ -19,7 +19,7 @@
 .p-pick:has(option[value=""]:checked) { color: color-mix(in srgb, var(--ink) 62%, var(--paper)); }
 .p-open { justify-self: end; width: 14px; height: 14px; margin-right: 17px; pointer-events: none; background: currentColor; clip-path: polygon(0 26%, 12% 14%, 50% 54%, 88% 14%, 100% 26%, 50% 80%); } .p-pick:disabled + .p-open { opacity: .4; }
 .p-write::placeholder { color: color-mix(in srgb, var(--ink) 62%, var(--paper)); opacity: 1; } .p-write:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; } .p-write[aria-invalid="true"] { text-decoration: line-through 3px; } .p-pick[aria-invalid="true"] { text-decoration: none; border-bottom-width: 12px; } .p-write:disabled { color: var(--thin); border-color: var(--thin); }
-@media (hover: hover) { .p-write:hover:not(:focus, :disabled) { box-shadow: inset 6px 0 0 var(--hand); text-indent: 12px; } }
+@media (hover: hover) { .p-write:hover:not(:focus, :disabled) { box-shadow: inset 0 3px 0 var(--hand); } }
 .p-clear { justify-self: end; display: grid; place-items: center; width: 44px; height: 44px; margin-right: 2px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 .p-cross { width: 14px; height: 14px; background: currentColor; clip-path: polygon(12% 0, 50% 38%, 88% 0, 100% 12%, 62% 50%, 100% 88%, 88% 100%, 50% 62%, 12% 100%, 0 88%, 38% 50%, 0 12%); }
 .p-clear:active { background: var(--hand); color: var(--on-hand); } .p-clear:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; }

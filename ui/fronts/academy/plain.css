@@ -18,7 +18,7 @@
 .p-pick option { background: var(--card); color: var(--fg); }
 .p-pick:has(option[value=""]:checked) { font-style: italic; }
 .p-open { justify-self: end; width: 14px; height: 14px; margin-right: 17px; pointer-events: none; background: currentColor; clip-path: polygon(0 26%, 12% 14%, 50% 54%, 88% 14%, 100% 26%, 50% 80%); } .p-pick:disabled + .p-open { opacity: .4; }
-
+@media (hover: hover) { .p-hold > .p-pick:hover:not(:disabled, [aria-invalid="true"]) { border-color: var(--fg); } }
 .p-clear { justify-self: end; display: grid; place-items: center; width: 44px; height: 44px; margin-right: 2px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 .p-cross { width: 14px; height: 14px; background: currentColor; clip-path: polygon(12% 0, 50% 38%, 88% 0, 100% 12%, 62% 50%, 100% 88%, 88% 100%, 50% 62%, 12% 100%, 0 88%, 38% 50%, 0 12%); }
 .p-clear:active { color: var(--say); } .p-clear:focus-visible { outline: 2px solid var(--fg); outline-offset: -5px; }

@@ -10,7 +10,7 @@ import { cpus, tmpdir } from 'node:os';
 import { basename, dirname, extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
-import { change, changed, cutInk, decode, edge, ink, mark } from './front-check-pixels.mjs';
+import { at, change, changed, cutInk, decode, edge, ink, light, mark } from './front-check-pixels.mjs';
 
 const run = promisify(execFile), UI = dirname(fileURLToPath(import.meta.url)), LIB = join(UI, 'lib');
 export const MODES = ['light', 'dark'];
@@ -24,6 +24,8 @@ const ALIKE = .8;       // plan, part 1: two looks that share more than this par
 // the tiles of the board (ui/gallery/frame.css): [screen, width, height of the tile]
 const TILES = [[320, 288, 184], [360, 158, 184], [390, 173, 184], [1000, 174, 222], [1920, 595, 221]];
 const TILE_HIGH = 200;  // the first row of the board, on a phone
+// the parts of a form have a tile over the whole width of a phone, each with its own height (frame.css)
+const PLAIN = { select: 150, checkbox: 236, radio: 192, link: 236, danger: 206, search: 150, alert: 336, table: 290 }, PLAIN_WIDE = [[320, 288], [360, 328], [390, 358], [1000, 312], [1920, 595]];
 const AT = { x: 24, y: 24 }, SCREEN = { width: 390, height: 600 };
 
 // ---- the contract ------------------------------------------------------------------------------------------------------------------------
@@ -33,6 +35,9 @@ const HANDLED = {
   slider: 'rest focus dragging disabled minimum maximum', tabs: 'rest hover focus pressed chosen disabled|panel off', disclosure: 'closed open hover focus pressed',
   pager: 'rest hover focus pressed|at an end', field: 'rest hover focus empty disabled|not valid|read only', row: 'rest current|when it holds an a or a button',
   card: 'rest|when it is an a or a button', sheet: 'closed open opening closing backdrop', toast: 'closed open opening closing',
+  select: 'rest hover focus disabled|nothing chosen|not valid', checkbox: 'rest on hover focus pressed disabled|some of them', radio: 'rest chosen hover focus pressed disabled',
+  link: 'rest hover focus pressed visited|leaves the site', danger: 'rest|of keep and act', search: 'rest hover focus empty disabled|with nothing to clear', alert: 'information success warning fault',
+  table: 'rest hover focus pressed|sorted up|sorted down|focus of the box',
 };
 const statesOf = part => (HANDLED[part] ?? '').split('|').flatMap((s, i) => i ? [s] : s.split(' '));
 
@@ -64,7 +69,7 @@ const NAMES = /--ks?-[\w-]+|(?<=\.)k-[\w-]+|(?<=class="(?:[^"]*\s)?)k-[\w-]+/g;
 
 function readFront(folder, parts) {
   const look = basename(folder), faults = [], say = (rule, reason, more = {}) => faults.push({ look, rule, reason, ...more });
-  const css = read(join(folder, 'components.css')), script = read(join(folder, 'front.js')), markup = {}, broken = new Set();
+  const sheets = ['components.css', 'plain.css'].map(f => [f, read(join(folder, f))]), css = sheets[0][1] === null ? null : sheets.map(([, t]) => t ?? '').join('\n'), script = read(join(folder, 'front.js')), markup = {}, broken = new Set();
   for (const file of ['components.css', 'design/tokens.json', 'roles.json', 'app.toml']) if (!existsSync(join(folder, file))) say('missing', `${file} is not there`);
 
   for (const part of parts) {
@@ -81,7 +86,7 @@ function readFront(folder, parts) {
     if (/<script|\son\w+=/i.test(markup[part])) say('state write', `markup/${part}.html has a script`, { part });
   }
 
-  const texts = [['components.css', css && noComments(css)], ['front.js', script && noComments(script).replace(/(^|[^:'"`\w])\/\/.*$/gm, '$1')], ['design/tokens.json', read(join(folder, 'design/tokens.json'))], ...parts.map(p => [`markup/${p}.html`, markup[p]])].filter(([, t]) => t);
+  const texts = [...sheets.map(([f, t]) => [f, t && noComments(t)]), ['front.js', script && noComments(script).replace(/(^|[^:'"`\w])\/\/.*$/gm, '$1')], ['design/tokens.json', read(join(folder, 'design/tokens.json'))], ...parts.map(p => [`markup/${p}.html`, markup[p]])].filter(([, t]) => t);
   for (const [file, text] of texts) {
     const all = (pattern, rule, reason) => { for (const m of text.matchAll(pattern)) say(rule, `${file}:${lineOf(text, m.index)} ${reason(m[0].trim())}`); };
     all(file.endsWith('.json') ? /--ks?-[\w-]+|"ks?-[\w-]+"/g : NAMES, 'k- name', m => `"${m}" is a name of the old kit`);
@@ -90,15 +95,14 @@ function readFront(folder, parts) {
     all(/(?<!xmlns(?::\w+)?=["'])(?:https?:)?\/\/[\w-]+(?:\.[\w-]+)+[^\s"')]*/g, 'network', m => `asks the network for ${m}`);
     all(/url\(\s*["']?(?:\.\.\/|\/)[^)]*\)/g, 'import', m => `${m} is outside the folder of the look`);
   }
-  if (css) {
-    const text = texts[0][1];
-    for (const m of text.matchAll(/@import\b[^;]*;?/g)) say('import', `components.css:${lineOf(text, m.index)} @import: a look has no shared file`);
+  for (const [file, text] of texts.filter(([f]) => f.endsWith('.css'))) {
+    for (const m of text.matchAll(/@import\b[^;]*;?/g)) say('import', `${file}:${lineOf(text, m.index)} @import: a look has no shared file`);
     // what stands before a "{" and is no at-rule is a selector; words in quotes and in [attributes] are not names of elements
     for (const m of text.matchAll(/([^{};]+)\{/g)) {
       const selector = m[1].trim().replace(/"[^"]*"|'[^']*'|\[[^\]]*\]/g, s => ' '.repeat(s.length));
       if (selector.startsWith('@') && !selector.startsWith('@scope')) continue;
       const bad = selector.match(/:root\b|(?<![\w.#:-])(?:html|body)(?![\w-])/);
-      if (bad) say('root selector', `components.css:${lineOf(text, m.index + m[0].indexOf(m[1].trim()))} "${m[1].trim().replace(/\s+/g, ' ').slice(0, 60)}": a look lives in :host, it does not reach ${bad[0]}`);
+      if (bad) say('root selector', `${file}:${lineOf(text, m.index + m[0].indexOf(m[1].trim()))} "${m[1].trim().replace(/\s+/g, ' ').slice(0, 60)}": a look lives in :host, it does not reach ${bad[0]}`);
     }
   }
   if (script) {
@@ -135,7 +139,7 @@ const SITE = 'http://front.test';
 function pageOf(front, part) {
   const css = front.css ?? '', data = {
     part, bare: readFileSync(join(LIB, 'parts', `${part}.html`), 'utf8').trim(), markup: front.markup[part], front: front.tokens + css.replace(FACES, ''),
-    lib: readFileSync(join(LIB, 'lib.css'), 'utf8'), frame: readFileSync(join(UI, 'gallery', 'frame.css'), 'utf8'), start: front.script ? '/front/front.js' : null,
+    lib: ['lib.css', `${part}.css`].filter(f => existsSync(join(LIB, f))).map(f => readFileSync(join(LIB, f), 'utf8')).join('\n'), frame: readFileSync(join(UI, 'gallery', 'frame.css'), 'utf8'), start: front.script ? '/front/front.js' : null,
   };
   data.modules = [...new Set([...data.bare.matchAll(/data-part="([^"]+)"/g)].map(m => m[1]))].filter(p => existsSync(join(LIB, `${p}.js`)));
   // the ground of the page is a grey that no look has: a tile that is not drawn is seen
@@ -173,7 +177,7 @@ class Tab {
     await this.page.emulateMedia({ reducedMotion: front.script ? 'reduce' : 'no-preference' });
     await this.page.goto(`${SITE}/front/page.html`);
     await this.page.waitForFunction(() => window.ready, null, { timeout: 15000 }).catch(() => { throw new Error(this.noise.map(n => n.reason).join('; ') || 'the page did not start'); });
-    await this.do('size', 173, TILE_HIGH);
+    await this.do('size', PLAIN[part] ? 358 : 173, PLAIN[part] ?? TILE_HIGH);
   }
   do(name, ...args) { return this.page.evaluate(([n, a]) => window.check[n](...a), [name, args]); }
   async shot(clip) { return decode(Buffer.from((await this.cdp.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: true, clip: { ...clip, scale: 1 } })).data, 'base64')); }
@@ -204,7 +208,7 @@ async function look(tab, job) {
   const say = (rule, reason, more = {}) => faults.push({ look: front.look, part, mode, rule, reason, ...more });
   await tab.load(front, part, mode);
   if (job.stylesOnly) { const layer = ['sheet', 'toast'].includes(part); if (layer) await tab.do('open'); return { faults: [], styles: await tab.do('styles'), base: await tab.do('bareStyles') }; }
-  const tile = { x: AT.x, y: AT.y, w: 173, h: TILE_HIGH }, tileClip = grow(tile, 0);
+  const tile = { x: AT.x, y: AT.y, w: PLAIN[part] ? 358 : 173, h: PLAIN[part] ?? TILE_HIGH }, tileClip = grow(tile, 0);
   for (const w of new Set(await tab.page.evaluate(() => window.front.wrote))) say('state write', `front.js wrote ${w} when it started`);
   if (front.script) {
     const a = await tab.shot(tileClip);
@@ -245,7 +249,7 @@ async function look(tab, job) {
         if (state === 'focus') {
           const r = change(img, still, whole(clip), FOCUS_AREA);
           if (r < SHAPE - ROUND) say('focus', changed(img, still, whole(clip)) < DRAWN ? 'no focus mark' : `the focus mark has ${said(r)}:1, not ${SHAPE}:1, or is smaller than 8 by 8 px`, { state, element: name });
-        } else if (changed(img, still, near(rest.box, clip, state === 'open' ? 0 : 3)) < DRAWN) say('state', state === 'empty' ? 'the words of a placeholder look like words that a person typed' : 'the paint is the same as at rest', { state, element: name });
+        } else if (changed(img, still, near(rest.box, clip, state === 'open' ? 0 : part === 'link' ? 8 : 3)) < DRAWN) say('state', state === 'empty' ? 'the words of a placeholder look like words that a person typed' : 'the paint is the same as at rest', { state, element: name });
         if (!['disabled', 'at an end'].includes(state)) { await contrast(at.text, own, state); await shapes(at, img, own, target, state); }
         await tab.free();
         // the chosen one takes the focus and the pointer too
@@ -271,6 +275,7 @@ async function look(tab, job) {
   for (const f of await tab.do('hits')) say('hit size', f.reason, { element: f.name });
   await states();
 
+  if (PLAIN[part]) for (const f of await plain(tab, part, tileClip)) say(f.rule, f.reason, { state: f.state, element: f.name });
   const layer = ['sheet', 'toast'].includes(part), pictures = [picture];
   if (layer) {
     const all = { x: 0, y: 0, ...SCREEN }, before = await tab.shot(all);
@@ -298,7 +303,7 @@ async function look(tab, job) {
   // the boxes do not know a mode
   if (first) {
     const fit = (list, state) => { for (const f of list) say('fit', f.reason, { state, element: f.name }); };
-    for (const [screen, w, h] of layer ? [[320, 288, 184], [390, 173, 184]] : TILES) {
+    for (const [screen, w, h = PLAIN[part]] of PLAIN[part] ? PLAIN_WIDE : layer ? [[320, 288, 184], [390, 173, 184]] : TILES) {
       await tab.page.setViewportSize({ width: screen, height: 600 });
       await tab.do('size', w, screen < 700 && ['button', 'choice'].includes(part) ? TILE_HIGH : h);
       const at = `at ${screen} px`;
@@ -331,6 +336,46 @@ async function look(tab, job) {
   for (const n of tab.noise) say(n.rule, n.reason);
   return { faults, pictures, ...styles };
 }
+
+/** What only the parts of a form have: a mark of its size, a sign for each kind, a danger that has a form of its own, a table that keeps its head and its names. */
+async function plain(tab, part, clip) {
+  const faults = [], say = (rule, state, reason, name) => faults.push({ rule, state, reason, name });
+  if (part === 'checkbox' || part === 'radio') for (const m of await tab.do('marks')) if (m.w < 23.5 || m.w > 28.5 || m.h < 23.5 || m.h > 28.5) say('mark size', 'rest', `the mark is ${Math.round(m.w)} by ${Math.round(m.h)} px, not 24 to 28`, m.name);
+  if (part === 'checkbox') {
+    // on, off and some of them are three pictures with no colour
+    const grey = [];
+    for (const state of ['off', 'on', 'some']) { const box = await tab.do('leader', state); grey.push(grain(await tab.shot(grow(box, 0)))); }
+    for (const [i, j, what] of [[0, 1, 'on and off'], [1, 2, 'on and some of them'], [0, 2, 'off and some of them']]) if (differs(grey[i], grey[j]) < DRAWN) say('state', 'no colour', `${what} are one picture with no colour`, 'box');
+  }
+  if (part === 'alert') {
+    const kinds = await tab.do('kinds'), signs = [];
+    for (const k of kinds) { if (!k.sign) { say('missing', k.kind, 'it has no sign', 'alert'); signs.push(null); continue; } signs.push(shape(await tab.shot(grow(k.sign, 0)))); }
+    for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) if (signs[i] && signs[j] && differs(signs[i], signs[j]) < 40) say('state', kinds[j].kind, `its sign has the form of ${kinds[i].kind}: with no colour nobody can tell them apart`, 'alert');
+  }
+  if (part === 'danger') for (const f of await tab.do('danger')) say(f.rule, 'rest', f.reason, 'act');
+  if (part === 'link') for (const reason of await tab.do('links')) say('state', 'rest', reason, 'link');
+  if (part === 'table') {
+    for (const f of await tab.do('columns')) say('fit', 'rest', f, 'grid');
+    // the rows go under the head and under the names: what is there must not change when the box scrolls
+    await tab.page.setViewportSize(SCREEN); await tab.do('size', 260, 200);
+    for (const [name, x, y] of [['the head', 0, 60], ['the first column', 60, 0]]) {
+      await tab.do('scroll', x, y ? 1 : 0);
+      const at = await tab.do('stays', name === 'the head' ? 'head' : 'names');
+      if (!at) { say('fit', 'scrolled', `${name} is not there`, 'grid'); continue; }
+      const before = await tab.shot(grow(at, 0));
+      await tab.do('scroll', x, y);
+      const now = await tab.do('stays', name === 'the head' ? 'head' : 'names');
+      if (!now || Math.abs(now.x - at.x) > 1 || Math.abs(now.y - at.y) > 1) say('fit', 'scrolled', `${name} goes away with the rows`, 'grid');
+      else if (changed(before, await tab.shot(grow(at, 0)), whole(grow(at, 0))) >= DRAWN) say('fit', 'scrolled', `the rows show through ${name}: give it a ground`, 'grid');
+    }
+    await tab.do('scroll', 0, 0); await tab.do('size', 358, PLAIN.table);
+  }
+  return faults;
+}
+/** A picture as its light alone, in the size of 24 by 24; and as its form alone: what is ink and what is ground. */
+function grain(img) { const out = []; for (let y = 0; y < 24; y++) for (let x = 0; x < 24; x++) out.push(light(at(img, Math.floor((x + .5) * img.w / 24), Math.floor((y + .5) * img.h / 24)))); return out; }
+function shape(img) { const g = grain(img), low = Math.min(...g), high = Math.max(...g), ground = g[0], mid = (low + high) / 2; return g.map(v => (v > mid) === (ground > mid) ? 0 : 1); }
+const differs = (a, b) => a.filter((v, i) => Math.abs(v - b[i]) > .08).length;
 
 // ---- two looks that are too alike ----------------------------------------------------------------------------------------------------------------
 /** The share of the styles that are equal, of those that one of the two looks sets: what the browser gives to both says nothing. */
