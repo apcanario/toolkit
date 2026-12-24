@@ -23,10 +23,10 @@ FISH = ["..#..", "..#..", "#####", ".###.", ".#.#."]  # a starfish of the sand
 CROSS = ["#...#", ".#.#.", "..#..", ".#.#.", "#...#"]
 BARS = ["##.##"] * 7
 CASTLE = [
-    "..........#####.................", "..........####..................", "..........#.....................", "..........#.....................",
-    "........#.#.#.#.................", "........#######.................", "........#######.................", "#.#.#...#######..#.#.#.#........",
-    "#####...#######..#######........", "#####...#######..#######...#.#.#", "#####...#######..#######...#####", "#####.#.#######.##..####...#####",
-    "################..#..###.#.#####", "########.#..####..#..#####.#####", "########.....###.....###########", "################################", "################################"]
+    "..........#####.........", "..........####..........", "..........#.............", "..........#.............", "........#.#.#.#.........",
+    "........#######.........", "........#######.........", "#.#.#...#######..#.#.#.#", "#####...#######..#######", "#####...#######..#######",
+    "#####...#######..#######", "#####.#.#######.##..####", "################..#..###", "########.#..####..#..###", "########.....###.....###",
+    "########################", "########################"]
 PARASOL = ["............##............", "........##########........", ".....################.....", "...####################...", "..######################..", ".########################.", "##########################", "##..####..######..####..##"]
 STRIPES = ["", "..........######..........", ".......##..####..##.......", "......###..####..###......", ".....####..####..####.....", "....####...####...####....", "....####...####...####....", "....####...####...####...."]
 
@@ -122,7 +122,7 @@ BOAT = svg("boat", 9, 7, ("f-keel mast", dots(MAST)), ("f-coral sail", dots(SAIL
 
 def castle():
     flag, rest = [row if n < 3 else "" for n, row in enumerate(CASTLE)], CASTLE[3:]
-    return svg("castle", 32, 17, ("f-wall", dots(rest, 0, 3)), ("f-coral", dots(flag)), ("f-gate", "M12 11h1v-1h1v1h1v4h-3zM19 11h1v-1h1v1h1v4h-3z"), ("f-shade", "M0 16h32v1h-32zM4 8h1v8h-1zM14 5h1v5h-1zM23 8h1v7h-1zM31 10h1v6h-1z"))
+    return svg("castle", 24, 17, ("f-wall", dots(rest, 0, 3)), ("f-coral", dots(flag)), ("f-gate", "M12 11h1v-1h1v1h1v4h-3zM19 11h1v-1h1v1h1v4h-3z"), ("f-shade", "M0 16h24v1h-24zM4 8h1v8h-1zM14 5h1v5h-1zM23 8h1v8h-1z"))
 
 
 def parasol():
@@ -181,7 +181,7 @@ PARTS = {
   <button data-el="button" class="float">{ball("cue", 9, (("f-on go", dots(ARROW, 8, 6)), ("f-on hold", dots(BARS, 7, 6))))}</button>
 </div>''',
     "choice": f'''<div class="tile table">
-  <div data-el="choice" class="pockets"><i class="aim"></i><button data-el="item" class="pocket low">{pool("", 7)}</button><button data-el="item" class="pocket mid">{pool("", 7)}</button><button data-el="item" class="pocket high">{pool("", 7)}</button><i class="roll">{ball("cue", 4)}</i></div>
+  <div data-el="choice" class="pockets"><i class="aim"></i><button data-el="item" class="pocket low">{pool("", 5)}</button><button data-el="item" class="pocket mid">{pool("", 5)}</button><button data-el="item" class="pocket high">{pool("", 5)}</button><i class="roll">{ball("cue", 3)}</i></div>
   <div data-el="choice" class="wall"><button data-el="item" class="body b-7"></button><button data-el="item" class="body b-3"></button><button data-el="item" class="body b-8"></button></div>
 </div>''',
     "switch": f'''<div class="tile lanes">
@@ -220,8 +220,9 @@ PARTS = {
 </div>''',
     "field": f'''<div class="tile scene shore">{SKY}{SEA}
   <div data-el="field" class="write">
-    <label data-el="label" class="body tag b-5"></label><p data-el="hint" class="small"></p><p data-el="error" class="small wrong"></p>
-    <i class="ground"><input data-el="input" class="slot big">{sprite("crab", CRAB, "f-coral")}{sprite("fish", FISH, "f-fish")}{castle()}</i>
+    <i class="castle-of">{castle()}{sprite("crab", CRAB, "f-coral")}</i><label data-el="label" class="body tag b-5"></label>
+    <i class="ground"><input data-el="input" class="slot big"></i>
+    <p data-el="hint" class="small"></p><p data-el="error" class="small wrong"></p>
   </div>
 </div>''',
     "card": f'''<div class="tile cabinet"><i class="screen day-2 quiet">{SKY}{STARS}{SEA}{BOAT}<i class="mirror"></i></i>

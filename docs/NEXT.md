@@ -288,7 +288,7 @@ The design tools treat a direction as a whole front folder (step S11): `design/R
 - The tokens come from groovebox `design/tokens.json` (`bdc7257`, step S7c). `front_tokens.py --app grv <clone>` says if the app has moved on.
 - `ui/tests/board-text.spec.ts` measures the room for the words in all looks, with no exception. rlx "Repeat" has 6.7 px to the edge of its button at 360 px, but the white line inside it takes 3 of them.
 - The swap: the heavy looks are rlx, rdr and esc; grv is in the middle. On the slowest CI runners a single swap came near 200 ms before the repair in `board.js`.
-- `docs/plans/s7b/grv.py <clone of groovebox>` writes the markup. Change a drawing there, not in the markup.
+- `docs/plans/s7b/grv.py <clone of groovebox>` wrote the markup. Since FIX-CD and FIX-E the markup in `ui/fronts/grv/` is the source: do not run the script on it (choice, field, sheet and slider are changed).
 - The case of grv in the portfolio has the id `groovebox`, not `grv`.
 - The field of grv has a scale with no needle: a look does not see the value of a field, and a needle on 24 would be wrong after one key.
 
@@ -301,7 +301,7 @@ The design tools treat a direction as a whole front folder (step S11): `design/R
 ## Open from S8 (academy, rlx)
 - Pictures: `docs/plans/s8/`, each part beside the app. Pedro looks at them and at `docs/plans/s1-switchboard.html`, now with all eight looks.
 - The objects of academy are icons under CC BY 3.0 (`ui/fronts/academy/LICENSE-outlines.txt`). The credit is in the markup (`data-credit`) and in no visible words yet: the page needs one line for it, near the look.
-- `docs/plans/s8/academy.py <clone of learning>` and `docs/plans/s8/rlx.py` write the markup of the two looks. Change a drawing there, not in the markup.
+- `docs/plans/s8/rlx.py` writes the markup of rlx: change a drawing there, not in the markup. `docs/plans/s8/academy.py <clone of learning>` wrote the one of academy; since FIX-CD and FIX-E the markup is the source (button, field and sheet are changed).
 - rlx: the app has no word, so its face (Jersey 10) is a choice of the gallery. The crescent is whole here; in the app it stands half in the sea.
 - A cloud machine measures a swap two to five times slower than a CI runner, also on `main`: read the time from the job.
 
