@@ -13,7 +13,8 @@
     { "say": "it turns a thing on", "instead": "switch", "why": "to open a place is not to turn a thing on" },
     { "say": "a tap goes to a page with the details", "instead": "native:a", "why": "a page has an address and room for a long text" },
     { "say": "it opens a menu of commands that closes after a tap", "instead": "none", "why": "a details stays open after a tap in it, and has no role of a menu. A sheet with buttons does it on a phone" },
-    { "say": "what opens has steps, a length and a level, and there are many of them", "instead": "task-cards", "why": "a card says how long and how hard while it is closed" }
+    { "say": "what opens has steps, a length and a level, and there are many of them", "instead": "task-cards", "why": "a card says how long and how hard while it is closed" },
+    { "say": "it is what a machine did for an answer, and it says what it does now", "instead": "work-steps", "why": "the line of now stands where the fold comes after it, and nothing moves" }
   ],
   "app_gives": [
     "a native details with a summary as its first child, and one element for the body",
@@ -43,6 +44,6 @@
     "the looks are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["sheet", "tabs", "row"],
+  "related": ["sheet", "tabs", "row", "cited-answer"],
   "status": { "state": "stable", "since": "361cd11", "reviewed": null }
 }

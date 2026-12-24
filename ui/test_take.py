@@ -58,7 +58,7 @@ class Take(Clone):
         self.assertEqual(take.check(self.into), [])
 
     def test_a_part_brings_the_parts_that_it_is_made_of(self):
-        own = [f"instruments/{n}" for n in ("facets.js", "facets.css", "role-rows.js", "role-rows.css", "place.js", "task-cards.js")]
+        own = [f"instruments/{n}" for n in ("facets.js", "facets.css", "make.js", "role-rows.js")]  # the last one is no part of it
         self.save({n: (LIB / n).read_bytes() for n in ("disclosure.js", *own)})
         names = ["choice.js", "disclosure.js", "sheet.js", "core.js", "lib.css", *own[:-1], "instruments/frames.js", "instruments/instruments.css"]
         self.assertEqual(sorted(self.take("facets")["files"]), sorted(names))
@@ -137,7 +137,7 @@ class Take(Clone):
                 self.assertLessEqual(set(re.findall(r"^import .* from '(.+?)'", part.read_text("utf-8"), re.M)), {"../core.js", "./frames.js"}, part.name)  # the loop is no part: it comes with each instrument
 
     # the parts that are made of others: each brings all that it imports, and what those import
-    MADE = ("task-cards", "role-rows", "facets", "ladder", "place")
+    MADE = ("task-cards", "role-rows", "facets", "ladder", "place", "make", "trail-reader", "find-all", "cited-answer", "line-in-place", "work-steps")
 
     def test_a_part_that_is_made_of_others_comes_with_all_that_it_imports(self):
         self.save({str(f.relative_to(LIB)): f.read_bytes() for f in LIB.glob("**/*") if f.suffix in (".js", ".css")})

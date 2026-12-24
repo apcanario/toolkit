@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-24 — Step I11: the trail reader, find-all, the cited answer, the line in place and the work steps (no version)
+- `ui/lib/instruments/trail-reader.js`, `find-all.js`, `cited-answer.js`, `line-in-place.js` and `work-steps.js`, with layout, contract, bare markup and guide, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. What each look draws, and from which line: part 12 of `docs/plans/2026-12-23-components.md`.
+- `ui/lib/instruments/make.js`: the small functions that the parts with data share. They were in `role-rows.js`; `facets` and `ladder` do not bring the role rows any more.
+- `ui/lib/instruments/place.js` moves a scroll to the nearest dot of the screen: a line that is held was off by almost one before, and is now off by half of one.
+- On the switchboard: five more instruments, with invented data (`ui/gallery/board_reading.js`). A site that copies the board needs `board_reading.js` with the other files of the board.
+- The guides: lines in `which.md`, hands in `prove.mjs` and a place on `docs/plans/ds-2/guides.html` for the five. pager, sheet, field, disclosure and facets name the new parts.
+- `docs/plans/i11/library.html`: the page for the phone. `docs/plans/i11/faults.mjs`: planted faults, each found (`faults.txt`).
+
 ## 2026-12-24 — Step I9: the task cards, the role rows, the full filter and the ladder (no version)
 - `ui/lib/instruments/task-cards.js`, `role-rows.js`, `facets.js` and `ladder.js`, with layout, contract, bare markup and guide, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. What each look draws, and from which line: part 11 of `docs/plans/2026-12-23-components.md`.
 - `ui/lib/instruments/place.js`: what the finger is on stays where it is when something opens or closes; an address opens a thing; print shows all that folds.

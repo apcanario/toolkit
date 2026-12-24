@@ -324,3 +324,30 @@ All four come from the handbook of karate (`wado-ryu`, public), and are for anyb
 | eightbit | a sign on the wall | a window with its light | the storeys of a house; the door is where one stands | its parts "Disclosure", "The slot", "Choice", "Row" |
 
 The signature of a look is at full strength on one part only, and small on the other three, so that four parts beside each other do not say the same thing four times. The commit of each app is in the first comment of `tasks.css`. To play: `docs/plans/i9/handbook.html`.
+
+## 12. The trail reader, find-all, the cited answer, the line in place and the work steps in the 14 looks (step I11)
+
+All five come from an app that is not public; the descriptions that they were built from are in `docs/plans/i11/give/`, and what a person feels there in `docs/plans/i11/cases.md`. **`trail-reader`**: a page beside a list, on by its links and back to the place where it was left. **`find-all`**: one field over different kinds of things. **`cited-answer`**: a text with small numbers that open their source. **`line-in-place`**: a found line that stays while more comes round it. **`work-steps`**: what a machine does now, and after it the steps in a fold. How to use them: `ui/lib/README.md`. When, and when not: `ui/lib/instruments/<part>.guide.json`.
+
+- **They are made of the standard parts:** a group, the filters and the steps are a `disclosure`, a choice of a filter is `choice`, a source is a `sheet`. The place under the eye is `place.js`.
+- **Three things are not as in the descriptions.** `aria-busy` stands on the answer and not on the whole part: in something that is busy a screen reader can keep back what a live region says, and the steps would not be heard. What is said of the steps has a region of its own, for the line that one sees changes with each step. The reader stands in a `stage` with the list, so that the list can be scrolled free of it.
+- **One drawing for the five**, `<look>/instruments/reading.css`, as with the handbook.
+
+| Look | A number in a text is | The found line has | At work | Drawn from |
+|---|---|---|---|---|
+| esc | a pearl | a tube of light | a pearl breathes | `front/parts.css:14-15`, `:97-112`, `style.css:43-69` |
+| ram | a black box | a bar of its hue in a black frame | a box fills with ink | `www/css/app.css:525-535`, `:452` |
+| wado | the end of a belt | a belt with its stripes | the red sun rises | `index.html:272`, `:4196`, `:2094` |
+| rdr | a square of one line | the ruler where it was triggered | a square sounds | `screen.js:131-139`, `:155-168` |
+| academy | the number of a figure | the lines of a height | a lozenge turns | `design/theme.css:331-333`, `kit/viz.py:3601` |
+| rstr | a disc of ink | a strip of the dot screen | a disc is printed | `src/engine/graphics/disc.ts:1` |
+| rlx | a small brick | a wall of bricks | a ball jumps | its own parts, "Button", "Pager" |
+| grv | the cap of a key | a row of lamps | three lamps run | `src/style.css:1102-1138`, `src/ui/tabs/DeskPads.tsx:66` |
+| portfolio | a black plate | the bar of a map | the cross of a peak | `tools/topo.py:600-625`, `design/theme.css:359-373` |
+| rcl | a circle of one line | the thread with the red body | a disc goes along its line | its own parts, "Choice", "Tabs" |
+| minimal | a black square | the bar, and larger letters | a bar grows, in the colour of the hand | its parts "Slider", "What one presses" |
+| fantasy | a boss of brass | a rope | a flame | its parts "Slider", "Tabs", "Row" |
+| scifi | a ring | a beam, in the brackets of the lock | a ring turns | its parts "Slider", "Three panes", "Pager" |
+| eightbit | a window with its light | the storeys of a house, with light behind it | the light in a window goes on and off | its parts "The slot", "Disclosure" |
+
+The commit of each app is in the first comment of `reading.css`. To play: `docs/plans/i11/library.html`.

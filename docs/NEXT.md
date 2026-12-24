@@ -1,5 +1,11 @@
 # Next
 
+**Trail reader, find-all, cited answer, line in place and work steps (2026-12-24, step I11):** `ui/lib/instruments/{trail-reader,find-all,cited-answer,line-in-place,work-steps}.js`, page `docs/plans/i11/library.html`.
+- Pedro plays the page on a phone: does the reader leave enough of the list free, is a number in a text easy to hit, and which look is the weakest.
+- The app that they come from can take all five with `ui/take.py`. What a person feels there today: `docs/plans/i11/cases.md`.
+- The found line and a scroll that still rolls: iOS can drop a move of the scroll then. Nobody saw it on a phone.
+- Not seen: WebKit (it runs in the CI only: read `board (webkit)` first), a real phone, a screen reader in use, Firefox.
+
 **Task cards, role rows, full filter and ladder (2026-12-24, step I9):** `ui/lib/instruments/{task-cards,role-rows,facets,ladder}.js`, page `docs/plans/i9/handbook.html`.
 - Pedro plays the page on a phone: is the sheet quick for a thumb, does the head of a long open card help, and which look is the weakest.
 - The handbook can take all four: `ui/take.py task-cards role-rows facets ladder`. What it feels today: `docs/plans/i9/cases.md`.

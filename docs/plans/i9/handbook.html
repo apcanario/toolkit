@@ -4401,6 +4401,46 @@ define('sheet', {
 });
 return {  };
 })();
+const $make = (() => {
+// What the parts share that write their own elements from data: make an element, fill words into a sentence, a safe link, the data in the markup, the focus over a new drawing, one kind of event for what folds.
+// It has no part, no colour and no word. task-cards, role-rows, facets, ladder, trail-reader, find-all, cited-answer, line-in-place and work-steps use it.
+const { all } = $core;
+
+const make = (tag, data = {}, ...inside) => { const el = document.createElement(tag); for (const [k, v] of Object.entries(data)) if (v !== undefined && v !== false) el.dataset[k] = v === true ? '' : v; el.append(...inside.filter(x => x !== undefined && x !== null && x !== '')); return el; };
+const said = (text, by) => text.replace(/\{(\w+)\}/g, (_, k) => by[k] ?? '').trim();
+/** A link of the data. An address that runs a script is no address: then it is only text. */
+function link(text, href, data = {}) {
+  let to = null;
+  try { to = new URL(href, document.baseURI); } catch { /* no address */ }
+  const el = make('a', data, text);
+  if (to && (/^(https?|mailto|tel):$/.test(to.protocol) || to.protocol === location.protocol)) el.href = href;
+  return el;
+}
+/** The data that stands in the markup of a part, and not in that of a part in it. */
+const dataOf = part => { const el = all(part, '[data-el="data"]').find(d => d.closest('[data-part]') === part); return el && JSON.parse(el.textContent); };
+/** draw() writes the elements of a part again: what had the focus is found again by find(key), and has it after. */
+function keepFocus(part, keyOf, draw, find) {
+  const root = part.getRootNode(), at = root.activeElement, key = at && part.contains(at) ? keyOf(at) : null;
+  draw();
+  if (key !== null && key !== undefined && !at.isConnected) find(key)?.focus({ preventScroll: true });
+}
+/** What folds in a part: the library's own disclosure asks, and the part answers with its own event. fold(el, on, by) does it. The app hears one kind of event. */
+const heard = new WeakSet();
+function folds(part, which, fold) {
+  if (heard.has(part)) return;
+  heard.add(part);
+  let hand = false;
+  part.addEventListener('click', e => { hand = e.detail > 0; }, true);
+  part.addEventListener('partchange', e => {
+    if (e.target === part || !e.target.matches(which)) return;
+    e.stopPropagation(); e.preventDefault(); // the native turn would come before the place is measured
+    fold(e.target, e.detail.open, hand ? 'hand' : 'key');
+  }, true);
+}
+/** A live region says a text. The same text a second time is another one for it, or nobody hears it. */
+const tell = (el, text) => { if (el) el.textContent = text && el.textContent === text ? `${text}\u00A0` : text; };
+return { make, said, link, dataOf, keepFocus, folds, tell };
+})();
 const $place = (() => {
 // The place under a finger. Something opens or closes, and what the finger is on stays where it is: hold(). An address that names a thing opens it: address(). A page that is printed shows all that folds: printed().
 // It has no colour, no word and no node. The parts that fold use it: task-cards, role-rows, ladder.
@@ -4417,6 +4457,8 @@ function scroller(el) {
   return document.scrollingElement;
 }
 const topOf = el => el.getBoundingClientRect().top;
+// a browser cuts a scroll place to a dot of the screen, and would be off by almost one: the nearest dot is off by half of one
+const whole = px => Math.round(px * devicePixelRatio) / devicePixelRatio;
 
 // The empty room at the end of a part, --place-room: with it the page scrolls as far as before, when what is open became shorter. It goes as the person scrolls away from it, never in view
 const rooms = new WeakMap(); // part -> { px, box, less, off() }
@@ -4449,7 +4491,7 @@ function hold(part, el, change, top = topOf(el)) {
     change();
     // a box that had room for all of it scrolls only now
     const box = isPage(first) ? scroller(el) : first, goal = typeof top === 'function' ? top(box) : top;
-    const move = () => { const off = topOf(el) - goal; if (Math.abs(off) > 0.5) box.scrollTo({ top: box.scrollTop + off, behavior: 'instant' }); return topOf(el) - goal; };
+    const move = () => { const off = topOf(el) - goal; if (Math.abs(off) > 0.5) box.scrollTo({ top: whole(box.scrollTop + off), behavior: 'instant' }); return topOf(el) - goal; };
     const low = move();
     // a box that is not full takes some of the room before it scrolls: it gets more than enough, and less() takes back what is over
     if (low > 0.5) { give(part, box, low + box.clientHeight); move(); }
@@ -4505,44 +4547,12 @@ const $role_rows = (() => {
 //   import { fill } from './instruments/role-rows.js'; import { mount } from './core.js'; mount(document);
 //   fill(part, { roles: [{ id, name, does, at: 3 }], scale: [{ name: 'Light', about: 'You can talk and sing.' }, …], words });
 const { all, define, give, named, send } = $core;
+const { dataOf, folds, keepFocus, make, said } = $make;
 const { hold, printed, unfold } = $place;
 
 const PART = 'role-rows', LEAST = 2, MOST = 7; // steps of a scale: more cannot be told apart at a glance
 /** The English words. {at}, {of} and {name} are filled in. */
 const WORDS = { step: '{at} of {of}, {name}', key: 'What the marks mean' };
-
-// ---- what the parts of this family share ----
-const make = (tag, data = {}, ...inside) => { const el = document.createElement(tag); for (const [k, v] of Object.entries(data)) if (v !== undefined && v !== false) el.dataset[k] = v === true ? '' : v; el.append(...inside.filter(x => x !== undefined && x !== null && x !== '')); return el; };
-const said = (text, by) => text.replace(/\{(\w+)\}/g, (_, k) => by[k] ?? '').trim();
-/** A link of the data. An address that runs a script is no address: then it is only text. */
-function link(text, href, data = {}) {
-  let to = null;
-  try { to = new URL(href, document.baseURI); } catch { /* no address */ }
-  const el = make('a', data, text);
-  if (to && (/^(https?|mailto|tel):$/.test(to.protocol) || to.protocol === location.protocol)) el.href = href;
-  return el;
-}
-/** The data that stands in the markup of a part, and not in that of a part in it. */
-const dataOf = part => { const el = all(part, '[data-el="data"]').find(d => d.closest('[data-part]') === part); return el && JSON.parse(el.textContent); };
-/** draw() writes the elements of a part again: what had the focus is found again by find(key), and has it after. */
-function keepFocus(part, keyOf, draw, find) {
-  const root = part.getRootNode(), at = root.activeElement, key = at && part.contains(at) ? keyOf(at) : null;
-  draw();
-  if (key !== null && key !== undefined && !at.isConnected) find(key)?.focus({ preventScroll: true });
-}
-/** What folds in a part: the library's own disclosure asks, and the part answers with its own event. fold(el, on, by) does it. The app hears one kind of event. */
-const heard = new WeakSet();
-function folds(part, which, fold) {
-  if (heard.has(part)) return;
-  heard.add(part);
-  let hand = false;
-  part.addEventListener('click', e => { hand = e.detail > 0; }, true);
-  part.addEventListener('partchange', e => {
-    if (e.target === part || !e.target.matches(which)) return;
-    e.stopPropagation(); e.preventDefault(); // the native turn would come before the place is measured
-    fold(e.target, e.detail.open, hand ? 'hand' : 'key');
-  }, true);
-}
 
 /** Is it a step of this scale? If not, it throws. */
 function check(scale, at) {
@@ -4594,7 +4604,7 @@ define(PART, {
     if (data) fill(part, data);
   },
 });
-return { WORDS, make, said, link, dataOf, keepFocus, folds, check, mark, fill, build };
+return { WORDS, check, mark, fill, build };
 })();
 const $task_cards = (() => {
 // Task cards: a list of things to do. Closed, a card says its name, how long it takes, its level and its tags; open, it has its warnings, its steps in order, who does what, and links. Many can be open, and what the finger is on does not move.
@@ -4605,7 +4615,8 @@ const $task_cards = (() => {
 const { define, give, named, send } = $core;
 const { address, bring, hold, printed, unfold } = $place;
 const rows = $role_rows;
-const { build, check, dataOf, folds, keepFocus, link, make, mark } = $role_rows;
+const { dataOf, folds, keepFocus, link, make } = $make;
+const { build, check, mark } = $role_rows;
 
 const PART = 'task-cards', CARD = '[data-card] > details';
 /** The English words. */
@@ -4714,7 +4725,7 @@ const $facets = (() => {
 //   part.addEventListener('partchange', e => { const { phase, state, ids, left } = e.detail; … });
 // With `items` the part counts. An app that counts itself leaves them away and calls count(part, { left, all, counts }) in its listener, or later.
 const { define, give, idOf, named, send, set, sync } = $core;
-const { dataOf, folds, keepFocus, make, said } = $role_rows;
+const { dataOf, folds, keepFocus, make, said } = $make;
 
 const PART = 'facets', WIDE = 680, OPEN = 4, TYPING = 120; // px of the part from which the groups stand beside the list; groups that are open at the start when there are more; ms after the last letter
 /** The English words. {n}, {all}, {group}, {name} and {on} are filled in; one and other are the plural of the language. */
@@ -4976,7 +4987,7 @@ const $ladder = (() => {
 //   part.addEventListener('partchange', e => { const { phase, id, on, from } = e.detail; … });   open(part, 'glaze'), close(part): the app itself
 const { all, define, give, named, send } = $core;
 const { address, bring, hold, inView, printed, unfold } = $place;
-const { dataOf, folds, keepFocus, link, make, said } = $role_rows;
+const { dataOf, folds, keepFocus, link, make, said } = $make;
 
 const PART = 'ladder';
 /** The English words. {n}, {of} and {name} are filled in. */

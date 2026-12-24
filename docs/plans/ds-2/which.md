@@ -35,6 +35,11 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | sees who does what, and how hard it is for each | role-rows |
 | makes a long list short with several conditions at the same time | facets |
 | sees where they stand on a way of stages, and what the next one asks | ladder |
+| reads a page, goes on by a word in it, and comes back to where they were | trail-reader |
+| looks for a thing by a word, and does not know of which kind it is | find-all |
+| wants to see where a fact in a text comes from | cited-answer |
+| wants to read what stands round one line that was found | line-in-place |
+| waits for the answer of a machine, and wants to know what it does | work-steps |
 
 ## Two that look alike
 
@@ -64,6 +69,12 @@ Ask the question. The first answer is the part at the left.
 | task-cards, ladder | Is any order right? | task-cards | ladder: one comes after the other, and a person stands on one of them |
 | facets, choice | Are there several groups at the same time, over a long list? | facets: each choice says how many are left | choice: one group, with two to five values |
 | ladder, pager | Must all stages be in view, and the place where one stands? | ladder | pager: one page at a time, now |
+| trail-reader, pager | Do words in the page lead to the next one, in no order? | trail-reader | pager: one on, one back |
+| trail-reader, sheet | Does what is behind it stay in use? | trail-reader | sheet: the page waits until it closes |
+| find-all, facets | Does a person have a word, and there are several kinds of things? | find-all | facets: one long list, made short by what its things have |
+| find-all, field | Does something that was found stand under it, of more than one kind? | find-all | field: it only takes the words |
+| line-in-place, pager | Was one line found, and does it count more than the others? | line-in-place | pager: the pages come in an order |
+| work-steps, disclosure | Does a machine work for it now, or did it a moment ago? | work-steps | disclosure: one text that folds |
 
 ## Nothing here for it
 
