@@ -2952,14 +2952,13 @@ function name(w, held) {
   const beside = i => {
     const [wide, tall] = size(i), last = w.sides.get(i), was = last > 7 && !must.has(i) ? undefined : last, there = w.tags.has(i), put = (side, x, y) => { w.sides.set(i, side); placed.push({ i, x, y, wide, tall }); count++; };
     const free = (side, more, level) => { const [x, y] = at(i, side); return inside(x, y, wide, tall) && !meets(x, y, wide, tall) && !covers(i, x, y, wide, tall, more, level); };
-    if (there && last !== undefined) { if (was !== undefined && free(was, 0)) return put(was, ...at(i, was)); if (rest && !must.has(i)) return; }
+    if (there && last !== undefined) { if (was !== undefined && free(was, 0, rest && must.has(i) ? 2 : 0)) return put(was, ...at(i, was)); if (rest && !must.has(i)) return; }
     if (!there && (rest && w.flight && must.has(i) ? w.flight.part < ARRIVED : fast > FAST * (must.has(i) ? 2 : 1))) { waits = true; return; }
     if (resting(i, must.has(i) ? Math.min(rest, SOON) : rest)) return;
     const first = w.arched && i === from && lean ? +(lean > 0) : was ?? 0, sides = [first, ...Array(must.has(i) ? 8 * RINGS : 8).keys()], others = old.filter(p => p.i !== i);
-    // what must be there has more than one try: over a mark that the choice made dim, then nearer to another bright mark than to its own, but never over a bright one
+    // what must be there stays as long as it covers no bright mark (above). When it comes it has more than one try: over a mark that the choice made dim, then nearer to another bright mark than to its own, but never over a bright one
     let open = [];
     for (let level = 0; level < (must.has(i) ? 3 : 1) && !open.length; level++) {
-      if (level && there && was !== undefined && free(was, 0, level)) return put(was, ...at(i, was));
       open = sides.filter(side => free(side, 4, level));
     }
     if (!open.length && (!must.has(i) || w.flight)) return;
