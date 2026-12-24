@@ -1,0 +1,17 @@
+{
+  "part": "line-in-place",
+  "source": "An app of the same person that is not public; docs/plans/i11/cases.md. New here: the found line stays under the eye, a line at its side and not a colour alone, what a screen reader hears",
+  "drawn_in": "reading",
+  "elements": { "line-in-place": "a section with an aria-label; it is the part", "scroll": "what scrolls when the part stands in a box with a height", "lines": "empty: the library writes the lines in it", "told": "role=status: how many came", "trouble": "empty: more did not come, for the eye", "more": "the button for more, with the words of the app", "line": "optional: a line, written by the library" },
+  "data": { "id": "which line", "lines": "lines(id, before, after): gives { before: [], line, after: [], first, last } or a promise of it; null when the line is not there any more. before: the lines before it, the oldest first; first and last: true when that end of the record is in it. A line is { who, when, text }", "words": "each, sides, over, under, all, gone, failed. WORDS has the English ones" },
+  "layout": "line-in-place.css, the same in each look: the lines, the found one with a line in a place of 12 px at its side, and the button under them. In a box with a height the lines scroll and the found one begins in the middle; with none the page scrolls",
+  "states": { "the found line": "aria-current=\"true\"", "the lines are on their way": "aria-busy=\"true\" on the part, aria-disabled=\"true\" on more", "all of it": "more is hidden", "the line is gone, or did not load": "data-none on the sentence. When lines are there already they stay, and trouble says it" },
+  "events": { "partchange": "before more lines are asked for; preventDefault() keeps them away. { phase: \"more\", id, before, after, by }: how many there will be on each side; hand or key" },
+  "calls": { "fill(part, data)": "the found line with three on each side; again with another id: that one", "more(part)": "ten more on each side, by the app; no event" },
+  "gestures": { "tap": "on more: ten more on each side, and the found line stays where it is" },
+  "keys": { "Tab": "to the lines, which the arrows then scroll, and to more", "Enter, Space": "more (native); the focus stays on the button, and goes to the found line when the button goes" },
+  "sets": ["all that is in lines, told and trouble", "aria-busy on the part", "hidden and aria-disabled on more", "tabindex=\"0\" on scroll", "--place-room on the part"],
+  "controlled": "no",
+  "front_draws": ["the line at the side of the found line", "who and when, over the words", "the button, and that it waits", "what did not load", "a focus mark with 3:1", "words with 4.5:1"],
+  "library_never": ["reads the record itself", "cuts a line, or changes its line breaks", "reads the new lines aloud: it says how many came"]
+}

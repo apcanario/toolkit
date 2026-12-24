@@ -42,6 +42,15 @@
 - The front check takes longer: 155 seconds before, and 78 more for the parts beside the board, on four cores. If the CI job `ui` gets near its 20 minutes, look at the parts beside the board in one mode.
 - Not seen: a real phone, Safari and the WebKit of Playwright (it was not on the machine), a screen reader.
 
+**Trail reader, find-all, cited answer, line in place and work steps (2026-12-24, step I11):** `ui/lib/instruments/{trail-reader,find-all,cited-answer,line-in-place,work-steps}.js`, page `docs/plans/i11/library.html`.
+- Pedro plays the page on a phone: does the reader leave enough of the list free, is a number in a text easy to hit, and which look is the weakest.
+- The app that they come from can take all five with `ui/take.py`. What a person feels there today: `docs/plans/i11/cases.md`.
+- The found line and a scroll that still rolls: iOS can drop a move of the scroll then. Nobody saw it on a phone.
+- Not seen: WebKit (it runs in the CI only: read `board (webkit)` first), a real phone, a screen reader in use, Firefox.
+- After the review rlx, academy and esc were repaired, as the three weakest, and no reviewer saw that.
+- The tests with "CPU 6x" judge nothing on the machine of this step, with these parts or without: read them in the CI.
+- `swap-layout`: the board has five more tiles. The axe test went over its limit of 210 s here, with these parts and without, so its last looks were not judged; it is one test for each look now, and each width is two tests. All 33 pass here in 4.2 minutes.
+
 **Task cards, role rows, full filter and ladder (2026-12-24, step I9):** `ui/lib/instruments/{task-cards,role-rows,facets,ladder}.js`, page `docs/plans/i9/handbook.html`.
 - Pedro plays the page on a phone: is the sheet quick for a thumb, does the head of a long open card help, and which look is the weakest.
 - The handbook can take all four: `ui/take.py task-cards role-rows facets ladder`. What it feels today: `docs/plans/i9/cases.md`.

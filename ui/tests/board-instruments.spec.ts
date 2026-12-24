@@ -37,7 +37,7 @@ const see = async (page: Page, part: string) => {
   await expect.poll(() => page.locator(`#played [data-cell="${part}"]`).evaluate(cell => { const r = cell.getBoundingClientRect(); return r.height > 60 && r.top >= 0 && r.bottom <= innerHeight; }), { message: `${part}: the tile is in view` }).toBe(true);
 };
 const fields = (page: Page) => page.locator('#played [data-el="field"]');
-const ALL = ['handpan', 'touch-pad', 'harmony-pad', 'dial', 'fader', 'number-drag', 'step-grid', 'queued-switch', 'radar', 'bloom', 'strip', 'sphere', 'picked-card', 'thread', 'filter-rail', 'sphere-swap', 'task-cards', 'role-rows', 'facets', 'ladder', 'glossary', 'picture-dictionary', 'film', 'language'], PADS = ALL.slice(1, 3), DIALS = ALL.slice(3, 6);
+const ALL = ['handpan', 'touch-pad', 'harmony-pad', 'dial', 'fader', 'number-drag', 'step-grid', 'queued-switch', 'radar', 'bloom', 'strip', 'sphere', 'picked-card', 'thread', 'filter-rail', 'sphere-swap', 'task-cards', 'role-rows', 'facets', 'ladder', 'glossary', 'picture-dictionary', 'film', 'language', 'trail-reader', 'find-all', 'cited-answer', 'line-in-place', 'work-steps'], PADS = ALL.slice(1, 3), DIALS = ALL.slice(3, 6);
 /** What is dressed: the class of each instrument, in the order of the board. */
 const dress = (page: Page) => page.locator('#played [data-cell] > :first-child').evaluateAll(all => all.map(p => p.className).join(' | '));
 const classIn = (look: string, name: string) => JSON.parse(readFileSync(new URL(`site/${look}/look.json`, OUT), 'utf8')).instruments[name].html.match(/^<div (?:data-el="[\w-]+" )?class="([^"]*)"/)![1] as string;
@@ -55,7 +55,7 @@ for (const width of [390, 1440]) test(`a group after the standard parts; each lo
   expect(first.under[1]).toBeGreaterThanOrEqual(first.section[1] + first.section[3]);
   await expect(page.getByRole('heading', { name: 'Instruments' })).toHaveCount(1);
   await near(page);
-  await page.evaluate(() => { (window as any).live = () => [...document.getElementById('played')!.shadowRoot!.querySelectorAll('div')].flatMap(d => d.shadowRoot ? [...d.shadowRoot.querySelectorAll('[data-el]')].filter(e => !e.parentElement!.closest('[data-el="results"], [data-el="groups"], [data-el="key"], [data-el="cards"]')) : []); (window as any).nodes = (window as any).live(); });
+  await page.evaluate(() => { (window as any).live = () => [...document.getElementById('played')!.shadowRoot!.querySelectorAll('div')].flatMap(d => d.shadowRoot ? [...d.shadowRoot.querySelectorAll('[data-el]')].filter(e => !e.parentElement!.closest('[data-el="results"], [data-el="groups"], [data-el="key"], [data-el="cards"], [data-el="beside"], [data-el="body"], [data-el="list"], [data-el="text"], [data-el="page"], [data-el="lines"], [data-el="steps"], [data-el="answer"]')) : []); (window as any).nodes = (window as any).live(); });
   for (const look of LOOKS) {
     await theme(page, look).click();
     await expect.poll(() => dress(page), look).toBe(dressOf(look));
@@ -72,7 +72,7 @@ for (const width of [390, 1440]) test(`a group after the standard parts; each lo
     // each has its own root, and in it the styles of the look and of itself alone: a class of one pad is no rule for the other
     // (what is out of sight is dressed a moment later, and two looks can have one class for a tile: so it is asked again)
     const own = () => page.locator('#played [data-cell]').evaluateAll(all => { const own = all.map(c => (c.getRootNode() as ShadowRoot).adoptedStyleSheets.map(s => [...s.cssRules].map(r => r.cssText).join(''))); return [own.length, new Set(own.map(s => s.length)).size, new Set(own.flat()).size - own[0].length]; });
-    await expect.poll(own, `${look}: one sheet of each is its own, the three layouts of the dial have one, and so do the four parts of the handbook and the four of a book`).toEqual([24, 1, 15]);
+    await expect.poll(own, `${look}: one sheet of each is its own, the three layouts of the dial have one, and so do the four parts of the handbook, the four of a book and the five for reading`).toEqual([29, 1, 16]);
     for (const pad of PADS) {
       const found = await surface(page, pad).evaluate((s: HTMLElement) => {
         s.scrollIntoView({ block: 'center' }); // the bar of a phone lies over the foot of the page
@@ -387,6 +387,54 @@ for (const [part, name, first] of [['task-cards', 'Task cards', '[data-card] > d
   await expect(page.getByRole('button', { name: `${name} in all looks` })).toBeFocused();
 });
 
+test('the parts for reading: the page that is read, the words, the lines and the steps stay in a change of look, and the source is over the page', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${FILE}?theme=wado&mode=light`);
+  await near(page);
+  // Playwright's own scroll leaves a tile where it is that WebKit has left out of the page
+  const cell = (name: string) => page.locator(`#played [data-cell="${name}"]`), to = (name: string) => cell(name).evaluate(e => e.scrollIntoView({ block: 'center' }));
+  await expect(cell('trail-reader').locator('aside')).toHaveAttribute('data-at', 'bread');
+  expect(await page.evaluate(() => { let at: any = document.activeElement; while (at?.shadowRoot?.activeElement) at = at.shadowRoot.activeElement; return at?.tagName; }), 'a page that is open from the start takes no focus').toBe('BODY');
+  await to('trail-reader'); await cell('trail-reader').locator('[data-el="link"]').first().click();
+  await to('find-all'); await cell('find-all').locator('[data-el="input"]').fill('rui'); await expect(cell('find-all').locator('[data-el="row"]')).toHaveCount(1);
+  await to('line-in-place'); await cell('line-in-place').locator('[data-el="more"]').click();
+  await to('cited-answer'); await cell('cited-answer').locator('[data-el="mark"]').nth(1).click();
+  await expect(page.locator('html')).toHaveAttribute('data-sheet-open', '');
+  expect(await cell('cited-answer').locator('dialog').evaluate(d => { const r = d.getBoundingClientRect(); return [Math.round(r.bottom), r.width >= Math.min(560, innerWidth) - 1]; }), 'at the foot of the screen, and not of its tile').toEqual([844, true]);
+  await page.keyboard.press('Escape'); await expect(cell('cited-answer').locator('dialog')).toBeHidden();
+  for (const look of LOOKS) {
+    await theme(page, look).click();
+    await expect.poll(() => dress(page), look).toBe(dressOf(look));
+    await expect(cell('trail-reader').getByRole('heading'), look).toHaveText('Leaven');
+    await expect(cell('trail-reader').locator('[data-el="back"]'), look).toHaveAttribute('aria-disabled', 'false');
+    await expect(cell('find-all').locator('[data-el="input"]'), look).toHaveValue('rui'); await expect(cell('find-all').locator('[data-el="row"]'), look).toHaveCount(1);
+    await expect(cell('line-in-place').locator('[data-el="line"]'), look).toHaveCount(27);
+    await expect(cell('cited-answer').locator('[data-el="mark"]'), look).toHaveCount(5);
+    await expect(cell('work-steps').locator('[data-step]'), look).toHaveCount(4);
+  }
+});
+for (const [part, name, first, change] of [['trail-reader', 'Trail reader', '[data-page]', '[data-el="link"]'], ['find-all', 'Find all', '[data-el="input"]', '[data-el="row"]'], ['cited-answer', 'Cited answer', '[data-el="text"]', '[data-el="mark"]'], ['line-in-place', 'Line in place', '[data-el="more"]', '[data-el="more"]'], ['work-steps', 'Work steps', 'summary', 'summary']] as const) test(`${part} in all looks: each tile is its look, with its data, at one place, and works alone; one mode for all, and the way back`, async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${FILE}?theme=wado&mode=light`);
+  await near(page);
+  await page.getByRole('button', { name: `${name} in all looks` }).click();
+  await expect(page.locator(`#compare-list > li > .one [data-part="${part}"]`)).toHaveCount(LOOKS.length);
+  const tiles = await page.locator('#compare-list > li > .one').evaluateAll((all, first) => all.map(e => { const root = e.shadowRoot!, box = e.getBoundingClientRect(), at = [...root.querySelectorAll(first)].filter(x => x.checkVisibility()), r = at[0].getBoundingClientRect(); return { dress: root.querySelector('[data-cell]')!.firstElementChild!.className, count: at.length, place: [r.x - box.x, r.y - box.y] }; }), first);
+  expect(tiles.map(({ place, ...rest }) => rest)).toEqual(LOOKS.map(look => ({ dress: classIn(look, part), count: tiles[0].count })));
+  for (const [i, { place }] of tiles.entries()) expect(Math.max(...place.map((v, k) => Math.abs(v - tiles[0].place[k]))), LOOKS[i]).toBeLessThanOrEqual(8);
+  // what a tile says of itself, so that the one that changed is found
+  const now = () => page.locator('#compare-list > li').evaluateAll(all => all.map(li => { const r = li.querySelector('.one')!.shadowRoot!; return [r.querySelector('[data-at]')?.getAttribute('data-at'), r.querySelectorAll('[data-el="row"][aria-current]').length, r.querySelector('dialog')?.open, r.querySelectorAll('[data-el="line"]').length, r.querySelector('[data-el="fold"]')?.hasAttribute('open')].join(); }));
+  const was = await now();
+  expect(new Set(was).size).toBe(1);
+  await page.locator('#compare-list > li').nth(3).locator(change).first().click();
+  await expect.poll(async () => (await now()).flatMap((v, i) => v === was[i] ? [] : [i])).toEqual([3]);
+  if (part === 'cited-answer') await page.keyboard.press('Escape');
+  await page.locator('#mode').click();
+  expect(new Set(await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => (e as HTMLElement).dataset.mode)))).toEqual(new Set(['dark']));
+  await page.locator('#compare-close').focus(); await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: `${name} in all looks` })).toBeFocused();
+});
+
 for (const safari of [false, true]) test(`${safari ? 'with no moveBefore, as in Safari: ' : ''}a change of look costs only what one sees: a tile out of view or behind the bar waits, and is left out by the browser; its copies are seen; with the focus in it, it stays`, async ({ page }) => {
   if (safari) await page.addInitScript(() => { delete (Element.prototype as any).moveBefore; });
   await page.setViewportSize({ width: 390, height: 844 });
@@ -622,8 +670,10 @@ const words = async (page: Page) => {
     if (e.dataset.el === 'said') return []; // for a screen reader: nobody sees it
     if (![...e.childNodes].some(n => n.nodeType === 3 && (n as Text).data.trim())) return [];
     const range = document.createRange(), s = getComputedStyle(e); range.selectNodeContents(e); const r = range.getBoundingClientRect(), size = parseFloat(s.fontSize);
+    // what is scrolled out of its box is not seen: its place is that of another tile
+    const box = e.closest('[data-el="body"], [data-el="list"], [data-el="scroll"], [data-el="text"]')?.getBoundingClientRect(); if (box && (r.top < box.top || r.bottom > box.bottom)) return [];
     // letters that are cut out of a gradient have no colour of their own; the words of a strip are for a screen reader alone
-    return r.width < 2 || e.closest('[data-cell="strip"]') || /, 0\)$/.test(s.color) ? [] : [{ name: `${e.closest('[data-cell]')!.getAttribute('data-cell')} "${e.textContent!.trim()}" ${size.toFixed(1)}px`, size, large: size >= 24 || (size >= 18.66 && +s.fontWeight >= 700), color: s.color, x: r.x, y: r.y, w: r.width, h: r.height }];
+    return r.width < 2 || s.clipPath === 'inset(50%)' || e.closest('[data-cell="strip"]') || /, 0\)$/.test(s.color) ? [] : [{ name: `${e.closest('[data-cell]')!.getAttribute('data-cell')} "${e.textContent!.trim()}" ${size.toFixed(1)}px`, size, large: size >= 24 || (size >= 18.66 && +s.fontWeight >= 700), color: s.color, x: r.x, y: r.y, w: r.width, h: r.height }];
   }));
   expect(list.filter(w => w.y < 0 || w.y + w.h > HIGH), 'all of them are in the picture').toEqual([]);
   await page.locator('#played').evaluate(host => { for (const d of host.shadowRoot!.querySelectorAll('div')) if (d.shadowRoot) { const s = new CSSStyleSheet(); s.replaceSync('* { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; transition: none !important; }'); d.shadowRoot.adoptedStyleSheets = [...d.shadowRoot.adoptedStyleSheets, s]; } });

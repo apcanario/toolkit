@@ -1,0 +1,24 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/cited-answer.css">
+<style>body { margin: 0; font: 16px/1.5 system-ui, sans-serif; } button { border: 1px solid; border-radius: 6px; background: none; color: inherit; font: inherit; } :focus-visible { outline: 3px solid; outline-offset: 2px; } [data-el="mark"] { border: 0; } [data-ink] { border: 1px solid; border-radius: 4px; font-size: 12px; } [data-gone] > [data-ink] { border-style: dotted; } [data-el="mark"]:focus-visible { outline: 0; } [data-el="mark"]:focus-visible > [data-ink] { outline: 3px solid; } [data-el="close"]::before { content: "\00D7"; } [data-el="heading"] { font-size: 20px; }</style>
+
+<article data-part="cited-answer" data-el="cited-answer" aria-label="Answer">
+<div data-el="text" tabindex="0"></div>
+<dialog data-part="sheet" data-el="source">
+<div data-el="top"><h2 data-el="heading">Source</h2><button data-el="close" type="button" aria-label="Close"></button></div>
+<p data-el="told" role="status"></p>
+<div data-el="page" tabindex="0"></div>
+</dialog>
+</article>
+
+<script type="module">
+import { fill } from './lib/instruments/cited-answer.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+fill(document.querySelector('[data-part="cited-answer"]'), {
+  text: 'The house is red [1]. It has two floors [1]. The door is at the back [1], and it is locked [1].',
+  sources: [{ n: 1, id: 'leaflet', name: 'leaflet of the house' }],
+  show(id, page) { page.append('The leaflet of the house: it is red, it has two floors.'); },
+});
+</script>

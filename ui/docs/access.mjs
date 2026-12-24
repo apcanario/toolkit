@@ -25,7 +25,7 @@ const held = (by, test, say) => ({ state: 'held', by, test, ...say && { say } })
 
 // the front check opens each of the twelve parts in each look and both modes and measures pixels. `test` is the name of its rule
 const FRONT = rule => held('ui/front-check.mjs', rule);
-const front = { contrast: FRONT('contrast'), focus: FRONT('focus'), size: FRONT('hit size'), motion: FRONT('motion'), wcag: held(T('swap-layout'), 'axe finds no fault in any look and mode, with the sheet, the toast and an error open too') };
+const front = { contrast: FRONT('contrast'), focus: FRONT('focus'), size: FRONT('hit size'), motion: FRONT('motion'), wcag: held(T('swap-layout'), 'axe finds no fault in any mode, with the sheet, the toast and an error open too') };
 const still = { focus: away('it takes no focus'), size: away('nobody taps it'), keys: away('it has no key') };
 const group = { wcag: held(T('board-instruments'), 'axe finds no fault in the group, in any look and mode') };
 const AXE_ONLY = partly(T('board-instruments'), 'axe finds no fault in the group, in any look and mode', 'the words by axe, which does not measure words on a gradient or a picture. Marks and lines are not measured');
@@ -36,6 +36,9 @@ const BOOK_WORDS = partly(T('lib-book'), 'looks: each word has 4.5 to 1 against 
 const BOOK_FOCUS = partly(T('lib-book'), 'looks: with no colour one still sees where one reads, a group with nothing in it, a mark, the language that is on, an end of the way, the focus and a finger', 'a mark is seen in each look; its 3:1 is not measured');
 const BOOK_SIZE = held(T('lib-book'), 'looks: each target is 44 px or more and takes the finger, no control of a normal kind is higher than 56 px, no word is cut or out of its place, and all looks have the same targets in the same places');
 const book = { ...group, contrast: BOOK_WORDS, focus: BOOK_FOCUS, size: BOOK_SIZE, motion: none() }, GLOSSARY_KEYS = 'with keys: the strip is one stop, arrows go over what is off, Enter goes there; the first Escape empties the field, the second one is for what is round the part', SIGN_KEYS = 'with keys: arrows go over the pictures as one sees them, Enter opens, arrows go on in the large view, Escape closes', TONGUE_KEYS = 'with keys: one stop, the arrows choose; the app can refuse; a language that is not there is an error';
+const READING = 'seven looks: each target is 44 px or more and takes the finger, no word is cut or out of its place, and all looks have the same targets in the same columns';
+const reading = { ...group, contrast: partly(T('lib-reading'), 'seven looks: each word has 4.5 to 1 against what is behind it, 3 to 1 when it is large, in each scene and in the sheet of a source', 'the words are measured in each look; the 3:1 of a mark is not'), focus: partly(T('lib-reading'), 'seven looks: with no colour and no word one still sees the found line, a number and one whose source is gone, a filter that is on, the row that was opened, that there is no way back, and the focus', 'a mark is seen in each look; its 3:1 is not measured'), size: held(T('lib-reading'), READING), motion: none() };
+const FIND_KEYS = 'keys: down from the field to the first row, from row to row over the groups, up from the first row to the field, Enter opens, Escape empties the field and then closes', LINE_KEYS = 'more brings ten on each side, and the found line stays at the same height, in no frame anywhere else', STEP_KEYS = 'at work the line says the step of now and the answer waits; after it the count stands in the same place, folded, and opens to the list in order';
 const SEEN = (f, test) => partly(T(f), test, 'a mark is seen in each look; its 3:1 is not measured');
 
 const SWAP_KEYS = 'keys: Tab goes from the ball to its groups and the button, never into the small ball; Enter swaps, and the focus stays on the button', RAIL_KEYS = 'keys: Enter opens, Tab goes into the list, the arrows go from button to button, Space turns one';
@@ -88,6 +91,13 @@ export const HELD = {
   'picture-dictionary': { ...book, keys: { Tab: ['', 'Tab from the field to the pictures'], 'ArrowRight, ArrowLeft, ArrowDown, ArrowUp, Home, End': [SIGN_KEYS, 'an arrow in the strip'], Enter: [SIGN_KEYS, 'Enter in the field'], Escape: [SIGN_KEYS, 'Escape in the field'] }, file: 'lib-pictures' },
   film: { ...book, keys: none('no test presses a key: the still, Stop and the link are native') },
   language: { ...book, keys: { Tab: TONGUE_KEYS, 'ArrowRight, ArrowLeft, ArrowDown, ArrowUp, Home, End': [TONGUE_KEYS, 'ArrowLeft, ArrowDown, ArrowUp and End'] }, file: 'lib-language' },
+
+  // the parts for reading (step I11): the page of docs/plans/i11/ has them in each look
+  'trail-reader': { ...reading, keys: { Tab: ['', 'Tab through the head and the page: it is native'], 'Alt+ArrowLeft': 'the way keeps 50 steps; Alt and the arrow in a field is of the field, and at the first page the browser does not go back', Escape: 'Escape and the cross close it: the way is forgotten, and the focus goes back to what opened it' }, file: 'lib-trail' },
+  'find-all': { ...reading, keys: { ArrowDown: FIND_KEYS, ArrowUp: FIND_KEYS, 'Home, End': ['', 'Home and End'], Enter: FIND_KEYS, Escape: FIND_KEYS }, file: 'lib-find' },
+  'cited-answer': { ...reading, keys: { Tab: 'each mark is a stop of the Tab key, in the order of the text; the app can keep the source closed', 'Enter, Space': 'each mark is a stop of the Tab key, in the order of the text; the app can keep the source closed', Escape: 'a mark opens its source over the text, at the place, and Escape goes back to the same mark' }, file: 'lib-cited' },
+  'line-in-place': { ...reading, keys: { Tab: ['', 'Tab, and the arrows that scroll the lines'], 'Enter, Space': [LINE_KEYS, 'Space'] }, file: 'lib-line' },
+  'work-steps': { ...reading, keys: { 'Enter, Space': STEP_KEYS, Tab: ['', 'Tab from the button to the fold'] }, file: 'lib-worksteps' },
 
   // the parts beside the switchboard (step LIB-EM): the front check opens them in each look too, and axe has not seen them
   'tick-row': { ...beside, keys: away('a native button: Enter and Space are a tap') },

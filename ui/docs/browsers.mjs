@@ -34,6 +34,7 @@ export const EXTRA = {
   'css.properties.content-visibility': 'the years of a thread that are out of view are laid out too, so a very long one is slower',
   'css.properties.contain-intrinsic-size': 'nothing: it stands beside content-visibility',
   'css.properties.scrollbar-width': 'a scroll bar can stand under the groups of a sphere, or beside the years of a thread',
+  'css.properties.box-decoration-break': 'the name with -webkit- does the same',
   'css.properties.user-select': 'the name with -webkit- does the same',
   'api.CloseWatcher': 'the way back of a phone does not close a picked card by itself: the app calls close()',
   'api.HTMLDialogElement.closedBy': 'the library closes the sheet at a tap beside it by itself',
@@ -50,7 +51,7 @@ export const SCRIPTS = [
   ['modules', 'javascript.statements.import', /^import /m], ['??=', 'javascript.operators.nullish_coalescing_assignment', /\?\?=/], ['at()', 'javascript.builtins.Array.at', /\.at\(/],
   ['pointer events', 'api.Element.setPointerCapture', /setPointerCapture/], ['getCoalescedEvents()', 'api.PointerEvent.getCoalescedEvents', /getCoalescedEvents/],
   ['CloseWatcher', 'api.CloseWatcher', /CloseWatcher/], ['its end', 'api.CloseWatcher.destroy', /watch\??\.destroy\(/],
-  ['CSS.escape()', 'api.CSS.escape_static', /CSS\.escape/], ['touch events', 'api.TouchEvent.changedTouches', /changedTouches/], ['a listener with a signal', 'api.EventTarget.addEventListener.options_parameter.options_signal_parameter', /signal: /], ['prefers-reduced-motion', 'css.at-rules.media.prefers-reduced-motion', /prefers-reduced-motion/],
+  ['CSS.escape()', 'api.CSS.escape_static', /CSS\.escape/], ['touch events', 'api.TouchEvent.changedTouches', /changedTouches/], ['the fingers that are down', 'api.TouchEvent.touches', /\.touches\b/], ['a listener with a signal', 'api.EventTarget.addEventListener.options_parameter.options_signal_parameter', /signal: /], ['prefers-reduced-motion', 'css.at-rules.media.prefers-reduced-motion', /prefers-reduced-motion/],
 ];
 
 // names of the library that a browser has for another thing

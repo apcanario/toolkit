@@ -193,6 +193,8 @@ for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
     await page.locator('summary').nth(1).click();
     await page.getByRole('button', { name: 'Page after' }).click();
     await page.getByRole('textbox', { name: 'Day' }).fill('99');
+    // the note has no end here: on a slow machine 28 looks take longer than its time
+    await page.locator('#grid [data-part="toast"]').evaluate(e => { (e as HTMLElement).dataset.time = '0'; });
     await page.getByRole('button', { name: 'Save' }).click();
     await page.locator('#grid').evaluate(host => { (window as any).was = [...host.shadowRoot!.querySelectorAll('[data-el]')]; });
     for (const look of [...LOOKS.slice(1), ...LOOKS]) {

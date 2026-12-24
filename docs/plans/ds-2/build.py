@@ -23,7 +23,7 @@ pan, board, still, UI, LIB, text, lines = one.pan, one.board, one.board.board_st
 
 LOOKS = ["fronts/esc", "fronts/ram"]
 ORDER = {"parts": ["button", "switch", "choice", "slider", "field", "tabs", "pager", "disclosure", "sheet", "toast", "card", "row", "tick-row", "grouped-list", "edit-list", "long-press", "fit", "hidden-controls"],
-         "instruments": ["dial", "touch-pad", "handpan", "step-grid", "queued-switch", "meter", "sphere", "thread", "radar", "bloom", "strip", "task-cards", "role-rows", "facets", "ladder", "sphere-swap", "picked-card", "filter-rail", "glossary", "picture-dictionary", "film", "language", "bands", "breath-ring", "scenes"]}
+         "instruments": ["dial", "touch-pad", "handpan", "step-grid", "queued-switch", "meter", "sphere", "thread", "radar", "bloom", "strip", "task-cards", "role-rows", "facets", "ladder", "sphere-swap", "picked-card", "filter-rail", "glossary", "picture-dictionary", "film", "language", "trail-reader", "find-all", "cited-answer", "line-in-place", "work-steps", "bands", "breath-ring", "scenes"]}
 # what a look calls the drawing of a first example, when that is not the name of the part
 DRAWN = {"touch-pad": "harmony-pad", "meter": "fader"}
 SHEET = {"fader": "dial"}

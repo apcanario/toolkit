@@ -1,0 +1,21 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/work-steps.css">
+<style>body { margin: 0; font: 16px/1.5 system-ui, sans-serif; } button { border: 1px solid; border-radius: 6px; background: none; color: inherit; font: inherit; } :focus-visible { outline: 3px solid; outline-offset: 2px; } [data-turn]::before { content: "+"; } details[open] > summary > [data-turn]::before { content: "\2212"; } [data-run] { border: 3px dotted; border-radius: 50%; animation: turn 2s linear infinite; } @keyframes turn { to { rotate: 1turn; } } @media (prefers-reduced-motion: reduce) { [data-run] { animation: none; } }</style>
+
+<div data-part="work-steps" data-el="work-steps" role="group" aria-label="Copy of the photos">
+<details data-part="disclosure" data-el="fold" hidden><summary data-el="head"></summary><ol data-el="steps"></ol></details>
+<p data-el="now" hidden></p>
+<button data-el="stop" type="button" hidden>Stop</button>
+<p data-el="told" role="status"></p>
+<div data-el="answer"></div>
+</div>
+
+<script type="module">
+import { done, step } from './lib/instruments/work-steps.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const part = document.querySelector('[data-part="work-steps"]');
+for (let i = 1; i <= 40; i++) step(part, `copies photo ${i} of 40`);
+done(part);
+</script>

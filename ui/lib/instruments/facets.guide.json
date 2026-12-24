@@ -10,6 +10,7 @@
     { "say": "there is one group with two to five choices", "instead": "choice", "why": "a sheet, chips and a line with a number are too much for one tap" },
     { "say": "each choice shows another view of the same thing", "instead": "tabs", "why": "a filter takes things away; it does not change what one sees of them" },
     { "say": "a person knows the name of the thing", "instead": "field", "why": "one word is quicker than groups; a field can also be one of the groups here" },
+    { "say": "a person has a word and does not know of which kind the thing is", "instead": "find-all", "why": "it looks through all kinds at the same time, and shows each in a group" },
     { "say": "a person sets a range, as a price from and to", "instead": "none", "why": "a choice is on or off. A range with two ends is another part, and the library does not have it" }
   ],
   "app_gives": ["the groups with their choices, in the order in which a person thinks of them", "the things with their values, and the part counts; or its own counts after each event", "the list itself: the app shows what is left, in the listener", "a listener that writes the state into the address, when a person must be able to send it", "a name for the filter (aria-label), and the words with the name of the things: 12 of 300 recipes"],

@@ -16,16 +16,22 @@ import * as cards from './instruments/task-cards.js';
 import * as roles from './instruments/role-rows.js';
 import * as facets from './instruments/facets.js';
 import * as ladder from './instruments/ladder.js';
+import * as trail from './instruments/trail-reader.js';
+import * as finds from './instruments/find-all.js';
+import * as cited from './instruments/cited-answer.js';
+import * as lines from './instruments/line-in-place.js';
+import * as steps from './instruments/work-steps.js';
 import { mount } from './core.js';
 import { beds, cardOf, diary, garden, kitchen, sectionsOf } from './board_data.js';
 import { finder, listUnder, piano, pottery, week } from './board_tasks.js';
+import { reading } from './board_reading.js';
 import { after, cellsOf, dress, instruments, lock, now, worn } from './board.js';
 import * as book from './board_book.js';
 import { glide, sound, struck, tone, turned, wake } from './board_sound.js';
 
 const PAUSE = 300; // ms: how long what is out of view waits, as what is under the grid (board.js)
 const LOW = { strip: 100 }; // px: a part that is low has a low tile, as wide as the page
-const section = document.getElementById('instruments'), host = document.getElementById('played'), KINDS = { handpan, 'touch-pad': pad, 'harmony-pad': pad, dial, 'number-drag': dial, fader: dial, 'step-grid': grid, 'queued-switch': queue, sphere, thread, 'sphere-swap': swap, 'picked-card': card, 'filter-rail': rail, radar: turns, bloom: turns, strip: turns, 'task-cards': cards, 'role-rows': roles, facets, ladder }, FIRST = 'rose', DATA = new Map([[sphere, garden], [thread, diary], [swap, () => [beds(), kitchen()]], [card, () => cardOf(beds(), FIRST)], [rail, () => ({ sections: sectionsOf(beds()) })], [cards, week], [roles, piano], [facets, finder], [ladder, pottery]]), filled = new WeakSet();
+const section = document.getElementById('instruments'), host = document.getElementById('played'), KINDS = { handpan, 'touch-pad': pad, 'harmony-pad': pad, dial, 'number-drag': dial, fader: dial, 'step-grid': grid, 'queued-switch': queue, sphere, thread, 'sphere-swap': swap, 'picked-card': card, 'filter-rail': rail, radar: turns, bloom: turns, strip: turns, 'task-cards': cards, 'role-rows': roles, facets, ladder, 'trail-reader': trail, 'find-all': finds, 'cited-answer': cited, 'line-in-place': lines, 'work-steps': steps }, FIRST = 'rose', DATA = new Map([[sphere, garden], [thread, diary], [swap, () => [beds(), kitchen()]], [card, () => cardOf(beds(), FIRST)], [rail, () => ({ sections: sectionsOf(beds()) })], [cards, week], [roles, piano], [facets, finder], [ladder, pottery], ...[trail, finds, cited, lines, steps].map(kind => [kind, null])]), filled = new WeakSet();
 // the parts of a book show data and make no sound: the page gives each its words one time
 Object.assign(KINDS, book.KINDS);
 const reads = name => name in book.KINDS;
@@ -36,7 +42,7 @@ export const draw = (cell, look) => {
   if (reads(name)) { if (!filled.has(part)) { filled.add(part); book.show(part); } return; }
   // a part that shows data gets the garden of the page, one time. Beside each other, in the view of all looks, the balls turn only under a hand
   const inner = kind === swap ? [...part.querySelectorAll('[data-part="sphere"]')] : null;
-  if (DATA.has(kind) && !filled.has(part)) { filled.add(part); if (cell.closest('[data-copy]')) for (const ball of inner ?? [part]) ball.dataset.turn = 'off'; if (kind === facets) listUnder(part); if (kind === cards) part.dataset.scroll = ''; const data = DATA.get(kind)(); if (inner) inner.forEach((ball, i) => sphere.fill(ball, data[i])); else kind.fill(part, data); }
+  if (DATA.has(kind) && !filled.has(part)) { filled.add(part); if (cell.closest('[data-copy]')) for (const ball of inner ?? [part]) ball.dataset.turn = 'off'; if (kind === facets) listUnder(part); if (kind === cards) part.dataset.scroll = ''; const data = reading[name] ? null : DATA.get(kind)(); if (reading[name]) reading[name](part); else if (inner) inner.forEach((ball, i) => sphere.fill(ball, data[i])); else kind.fill(part, data); }
   if (own) for (const one of inner ?? [part]) (inner ? sphere : kind).wear(one, own);
 };
 // the colours are properties of the host. A rule for all that is in the tile, as the one of the grid, would cost each change of look 2 ms of styles

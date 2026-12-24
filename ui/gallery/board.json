@@ -4,5 +4,5 @@
   "starters": ["starter"],
   "parts": ["button", "choice", "switch", "slider", "tabs", "sheet", "disclosure", "pager", "field", "card", "row", "toast"],
   "form": {"text-field": "Text field", "typed-fields": "Password, date, text area", "fixed-fields": "Read only, disabled", "form-buttons": "Second, quiet, busy, disabled"},
-  "instruments": ["handpan", "touch-pad", "harmony-pad", "dial", "fader", "number-drag", "step-grid", "queued-switch", "radar", "bloom", "strip", "sphere", "picked-card", "thread", "filter-rail", "sphere-swap", "task-cards", "role-rows", "facets", "ladder", "glossary", "picture-dictionary", "film", "language"]
+  "instruments": ["handpan", "touch-pad", "harmony-pad", "dial", "fader", "number-drag", "step-grid", "queued-switch", "radar", "bloom", "strip", "sphere", "picked-card", "thread", "filter-rail", "sphere-swap", "task-cards", "role-rows", "facets", "ladder", "glossary", "picture-dictionary", "film", "language", "trail-reader", "find-all", "cited-answer", "line-in-place", "work-steps"]
 }
