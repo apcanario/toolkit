@@ -77,7 +77,7 @@ test(`a swap of the 12 parts at CPU 6x is under ${LIMIT} ms in ${RUNS} of ${RUNS
   expect(tooMany, `${again.length} swaps needed a second look, the most is ${MOST}. ${said}`).toBe(false);
 });
 
-for (const seen of ['instrument', 'sphere', 'thread', 'radar']) test(`with the ${seen} in view a change of look at CPU 6x stays under ${LIMIT} ms too`, async ({ page, browserName }) => {
+for (const seen of ['instrument', 'sphere', 'thread', 'radar', 'facets']) test(`with the ${seen} in view a change of look at CPU 6x stays under ${LIMIT} ms too`, async ({ page, browserName }) => {
   test.setTimeout(120_000);
   await page.goto(`${FILE}?theme=esc&mode=dark`);
   await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
@@ -317,7 +317,7 @@ test('reduced motion: no slide, no spring, no fade of the palette', async ({ pag
   for (const look of LOOKS) {
     await page.goto(`${FILE}?theme=${look}&mode=light`);
     for (const el of await page.locator('#grid :is([data-el="item"], [data-el="switch"], [data-el="tab"], summary, [data-toasts]):not([disabled])').all()) await el.click();
-    await page.locator('[data-opens]').click();
+    await page.locator('[data-opens="sheet"]').click();
     const moving = await page.locator('#grid').evaluate(host => host.shadowRoot!.getAnimations().map(a => (a as CSSTransition).transitionProperty).filter(p => !['opacity', 'display', 'overlay'].includes(p)));
     expect(moving, look).toEqual([]);
     await page.keyboard.press('Escape');

@@ -1,0 +1,17 @@
+{
+  "part": "ladder",
+  "source": "wado-ryu site/index.html, ExamListView and ExamDetailView at 5b5b03a: the grades in their order with the bar of the belts, and a page with what one grade asks. New here: where one stands, what the next one asks is seen at once, a stage opens in its place, the way to the one before and after, the state in form and word",
+  "drawn_in": "tasks",
+  "elements": { "ladder": "any element with an aria-label; it is the part. data-address: the first word of the address of a stage; the head of the stage has it as its id", "scroll": "what scrolls when the part stands in a box with a height", "here": "optional, empty: where one stands and what the next one asks", "stages": "empty: the library writes the stages in it", "data": "optional: script type=application/json with what fill() takes" },
+  "data": { "stages": "[{ id, name, about, text, asks, role }], the first one first. asks: a text, or { text, done, href }", "at": "the id of the stage where the person stands; null: before the first one", "open": "the id that is open at the start", "words": "done, now, next, later, here, start, end, asks, met, ready, open, before, after. WORDS has the English ones" },
+  "layout": "ladder.css, the same in each look: over it where one stands, the way as a row of marks, and what the next one asks; then one line with a rung of 26 px for each stage, 56 px high or more. In a box with a height it scrolls; with none the page scrolls",
+  "states": { "done, now, next, later": "data-is on a stage, and on its mark in the way; the same in words on the stage", "now": "aria-current=\"step\" too", "open": "details[open], one at a time", "asked, and done": "data-ask=\"done\" or \"open\"" },
+  "events": { "partchange": "before the change; preventDefault() keeps it. { phase: \"open\", id, on, by } for a tap on a stage, { phase: \"go\", id, from, by } for the way to the one before or after. by: hand, key" },
+  "calls": { "fill(part, data)": "the data; the same call again brings other data, and what is open stays", "stand(part, id)": "where the person stands now; null: before the first one. No event", "open(part, id), close(part)": "no event", "opened(part)": "the id that is open, or null" },
+  "gestures": { "tap": "on a stage: it opens in its place, the other one closes, and the stage stays under the finger. At the top of the page nothing can come down: then it goes up by what closed over it. On the way to the next: it opens where this one was" },
+  "keys": { "Tab": "from stage to stage, and into the open one", "ArrowDown, ArrowUp": "the stage after, the stage before", "Home, End": "the first, the last", "Enter, Space": "open and close (native)" },
+  "sets": ["role=\"group\" on the part, role=\"list\" on stages", "all that is in here and in stages", "--place-room on the part"],
+  "controlled": "data-controlled: a tap only sends partchange; the app calls open() and close()",
+  "front_draws": ["a rung for each of the four states: another form, not another colour alone", "the line between them, behind one and before one", "the way as a row of small marks", "a box that is empty and one that is done", "the mark that turns", "the two buttons with their arrows", "a focus mark with 3:1", "words with 4.5:1"],
+  "library_never": ["decides where a person stands", "lets a person tick what a stage asks", "says a state by its colour alone"]
+}

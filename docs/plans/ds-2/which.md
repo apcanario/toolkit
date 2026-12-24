@@ -34,6 +34,10 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | looks for one line in a list | row |
 | goes from one thing to what is linked to it | sphere |
 | goes down many years in order | thread |
+| does a thing from a list of recipes, repairs or lessons, step by step | task-cards |
+| sees who does what, and how hard it is for each | role-rows |
+| makes a long list short with several conditions at the same time | facets |
+| sees where they stand on a way of stages, and what the next one asks | ladder |
 
 ## Two that look alike
 
@@ -62,6 +66,10 @@ Ask the question. The first answer is the part at the left.
 | meter, strip | Is it one level? | meter | strip: some values on one scale, and which steps of it are right now |
 | bloom, strip | Must one see where the values go next? | bloom | strip: only now counts |
 | handpan, touch-pad | Is each place one note with a name? | handpan | touch-pad: the pitch goes smoothly, or a finger holds two values |
+| task-cards, disclosure | Does each one have steps, a length or a level? | task-cards: it says them while it is closed | disclosure: one text that folds |
+| task-cards, ladder | Is any order right? | task-cards | ladder: one comes after the other, and a person stands on one of them |
+| facets, choice | Are there several groups at the same time, over a long list? | facets: each choice says how many are left | choice: one group, with two to five values |
+| ladder, pager | Must all stages be in view, and the place where one stands? | ladder | pager: one page at a time, now |
 
 ## Nothing here for it
 

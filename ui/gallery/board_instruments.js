@@ -9,20 +9,25 @@ import * as queue from './instruments/queued-switch.js';
 import * as sphere from './instruments/sphere.js';
 import * as thread from './instruments/thread.js';
 import * as turns from './board_turns.js';
+import * as cards from './instruments/task-cards.js';
+import * as roles from './instruments/role-rows.js';
+import * as facets from './instruments/facets.js';
+import * as ladder from './instruments/ladder.js';
 import { mount } from './core.js';
 import { diary, garden } from './board_data.js';
-import { after, cellsOf, dress, instruments, now, worn } from './board.js';
+import { finder, listUnder, piano, pottery, week } from './board_tasks.js';
+import { after, cellsOf, dress, instruments, lock, now, worn } from './board.js';
 import { glide, sound, struck, tone, turned, wake } from './board_sound.js';
 
 const PAUSE = 300; // ms: how long what is out of view waits, as what is under the grid (board.js)
 const LOW = { strip: 100 }; // px: a part that is low has a low tile, as wide as the page
-const section = document.getElementById('instruments'), host = document.getElementById('played'), KINDS = { handpan, 'touch-pad': pad, 'harmony-pad': pad, dial, 'number-drag': dial, fader: dial, 'step-grid': grid, 'queued-switch': queue, sphere, thread, radar: turns, bloom: turns, strip: turns }, DATA = new Map([[sphere, garden], [thread, diary]]), filled = new WeakSet();
+const section = document.getElementById('instruments'), host = document.getElementById('played'), KINDS = { handpan, 'touch-pad': pad, 'harmony-pad': pad, dial, 'number-drag': dial, fader: dial, 'step-grid': grid, 'queued-switch': queue, sphere, thread, radar: turns, bloom: turns, strip: turns, 'task-cards': cards, 'role-rows': roles, facets, ladder }, DATA = new Map([[sphere, garden], [thread, diary], [cards, week], [roles, piano], [facets, finder], [ladder, pottery]]), filled = new WeakSet();
 const names = Object.keys(instruments.bare).filter(name => KINDS[name]), root = host?.attachShadow({ mode: 'open' }), boxes = {};
 /** What the look draws on the instrument of a cell, by the name of the cell: two instruments can be one part. It is asked again after a change of the mode: a canvas has the old colours. */
 export const draw = (cell, look) => {
   const name = cell.dataset.cell, own = globalThis.switchboardLooks?.[look]?.[name], part = cell.querySelector('[data-part]'), kind = KINDS[name];
   // a part that shows data gets the garden of the page, one time. Beside each other, in the view of all looks, the balls turn only under a hand
-  if (DATA.has(kind) && !filled.has(part)) { filled.add(part); if (cell.closest('[data-copy]')) part.dataset.turn = 'off'; kind.fill(part, DATA.get(kind)()); }
+  if (DATA.has(kind) && !filled.has(part)) { filled.add(part); if (cell.closest('[data-copy]')) part.dataset.turn = 'off'; if (kind === facets) listUnder(part); if (kind === cards) part.dataset.scroll = ''; kind.fill(part, DATA.get(kind)()); }
   if (own) kind.wear(part, own);
 };
 // the colours are properties of the host. A rule for all that is in the tile, as the one of the grid, would cost each change of look 2 ms of styles
@@ -83,7 +88,13 @@ if (root && names.length) {
   const inView = new Set();
   /** One instrument in the look of now. */
   const put = one => {
-    if (one.on !== now.theme) { cut(one.box.shadowRoot, [...worn(now.theme, one.part), FULL]); dress(one, now.theme); one.on = now.theme; }
+    one.cell.style.contentVisibility = '';
+    if (one.on !== now.theme) {
+      // Safari has no moveBefore: the node that has the focus moves to its new place and loses it (as in show() of board.js)
+      const at = one.box.shadowRoot, focus = at.activeElement;
+      cut(at, [...worn(now.theme, one.part), FULL]); dress(one, now.theme); one.on = now.theme;
+      if (focus && at.activeElement !== focus) focus.focus({ preventScroll: true });
+    }
     draw(one.cell, now.theme);
   };
   const show = () => {
@@ -96,18 +107,24 @@ if (root && names.length) {
     for (const one of cells) one.box.parentElement.style.display = drawn.includes(one) ? 'grid' : 'none';
     section.hidden = !drawn.length;
     // those that a person sees change in the frame of the page. The others cost as much again, so they wait until no other change comes, or until they come into view
-    for (const one of drawn) if (inView.has(one.box)) put(one);
+    // while they wait the browser leaves out what is in them: a new mode changes the greys of the page, and it would work out each node that inherits them, two screens far. Not the one that has the focus: it would lose it
+    for (const one of drawn) if (inView.has(one.box)) put(one); else if (!one.box.shadowRoot.activeElement) one.cell.style.contentVisibility = 'hidden';
     clearTimeout(rest);
-    rest = setTimeout(() => { if (!stale) for (const one of drawn) if (!inView.has(one.box)) put(one); }, PAUSE);
+    rest = setTimeout(() => { for (const one of cells) one.cell.style.contentVisibility = ''; if (!stale) for (const one of drawn) if (!inView.has(one.box)) put(one); }, PAUSE);
   };
-  const seen = new IntersectionObserver(list => { for (const { target, isIntersecting } of list) if (!isIntersecting) inView.delete(target); else { inView.add(target); const one = cells.find(c => c.box === target); if (!stale && one.on !== now.theme && worn(now.theme, one.part)) put(one); } }, { rootMargin: '10% 0px' });
-  for (const box of all) seen.observe(box);
+  const meet = list => { for (const { target, isIntersecting } of list) if (!isIntersecting) inView.delete(target); else { inView.add(target); const one = cells.find(c => c.box === target); one.cell.style.contentVisibility = ''; if (!stale && one.on !== now.theme && worn(now.theme, one.part)) put(one); } };
+  // what stands behind the bar at the foot of a phone is not seen: with it a change of look dressed one tile more
+  const bar = document.getElementById('bar'), covered = () => bar && getComputedStyle(bar).position === 'fixed' ? `${16 - bar.offsetHeight}px` : '10%';
+  let seen, foot;
+  const watch = () => { const now = covered(); if (now === foot) return; foot = now; seen?.disconnect(); seen = new IntersectionObserver(meet, { rootMargin: `10% 0px ${now}` }); for (const box of all) seen.observe(box); };
+  watch();
+  addEventListener('resize', watch);
   after.push(show);
   // one screen before it is seen
   new IntersectionObserver(list => { near = list.at(-1).isIntersecting || section.hidden; if (near && stale) show(); }, { rootMargin: '60% 0px' }).observe(section);
   // a canvas that had no colours while it was out of view is drawn when it comes in
   new IntersectionObserver(list => { if (list.at(-1).isIntersecting && !stale) for (const one of cells) if (one.on === now.theme) draw(one.cell, now.theme); }).observe(host);
-  for (const box of all) { mount(box.shadowRoot); listen(box.shadowRoot); }
+  for (const box of all) { mount(box.shadowRoot); listen(box.shadowRoot); lock(box.shadowRoot); }
   root.addEventListener('partchange', () => { struckAt = performance.now(); });
   const button = document.getElementById('sound');
   button.addEventListener('click', () => button.setAttribute('aria-pressed', sound(!sound())));

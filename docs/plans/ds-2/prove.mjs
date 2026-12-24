@@ -84,11 +84,15 @@ const DOES = {
   strip: async p => { const words = () => p.locator('li').evaluateAll(all => all.map(li => li.textContent).join(', ')), was = await words(); await p.click('button'); if (!await soon(p)) return false; await p.waitForFunction(was => [...document.querySelectorAll('li')].map(li => li.textContent).join(', ') !== was, was, { timeout: 5000 }); return /Voice 1 [A-G]#?\d/.test(was); },
   'step-grid': async p => { await p.click(`${el('step')} >> nth=1`); const tap = await heard(p); await p.click(el('button')); await p.waitForFunction(() => document.querySelectorAll('[data-now]').length === 3); return tap && await heard(p); },
   'touch-pad': async p => await drag(p, el('surface'), [0.3, 0.9], [0.7, 0.2], () => heard(p)),
+  'task-cards': async p => { await p.click('summary >> nth=0'); await p.click('summary >> nth=1'); return await p.locator('[data-card] > details[open]').count() === 2 && await p.locator('[data-card] ol li').count() > 2; },
+  'role-rows': async p => { const heard = await p.locator('[role="img"]').first().getAttribute('aria-label'); await p.click('summary'); return /^\d of \d, \w/.test(heard) && await p.locator('details[open]').count() === 1; },
+  facets: async p => { await p.click(el('opener')); await p.click('[data-group="level"] [value="easy"]'); const said = await text(p, el('left')); await p.click(el('close')); return said === '4 of 8 classes' && await p.locator(`${el('results')} li:visible`).count() === 4; },
+  ladder: async p => { await p.click('summary >> nth=0'); await p.click('[data-stage="clay"] [data-to="pinch"]'); return await p.locator('[data-stage] > details[open]').count() === 1 && await p.locator('[data-stage="pinch"] > details').getAttribute('open') !== null; },
 };
-const sound = engine === chromium; // a WebKit with no sound card does not run its clock
+const SOUND = new Set(['dial', 'touch-pad', 'handpan', 'step-grid', 'queued-switch', 'meter']), sound = engine === chromium; // a WebKit with no sound card does not run its clock
 for (const { part, folder, guide } of ALL) {
   if (!DOES[part]) { faults.push(`prove.mjs knows no hand for ${part}`); continue; }
-  if (!sound && folder.endsWith('instruments')) continue;
+  if (!sound && SOUND.has(part)) continue;
   const { page, errors } = await open(readFileSync(join(folder, guide.examples[0].markup), 'utf8'));
   let why = '';
   const does = await DOES[part](page).catch(e => { why = ` (${e.message.split('\n')[0]})`; return false; });
