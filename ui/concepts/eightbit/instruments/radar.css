@@ -1,0 +1,5 @@
+/* eightbit, the radar: the big wheel of the fair, with a cut line for each ring of cabins. A cabin is a lamp that is out, and it opens with its light when it sounds, with a line round it; behind it the ring is a heavy line. A mark is a window of the house, dark or lit.
+   The machine is the one of ../components.css: six colours, four in the tile, one dot of 2 px, and all on whole dots. From the parts there: "The slot" (a window, its arch and the light in it; what is lit is chosen), "Slider" (the windows of the front). */
+.lot > .ink { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
+.mk { border: 0; background: none; } .mk:focus-visible { outline: 4px solid var(--bone); outline-offset: 0; }
+.lot[aria-disabled="true"] { opacity: .4; }

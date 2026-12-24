@@ -1,0 +1,815 @@
+{
+ "about": "The least version of each browser for what the library uses. Written by ui/docs/browsers.mjs: change nothing here by hand.",
+ "source": {
+  "name": "@mdn/browser-compat-data",
+  "version": "8.1.14",
+  "date": "2026-12-17",
+  "licence": "CC0-1.0",
+  "url": "https://github.com/mdn/browser-compat-data"
+ },
+ "browsers": {
+  "chrome": "Chrome",
+  "edge": "Edge",
+  "firefox": "Firefox",
+  "safari": "Safari",
+  "safari_ios": "Safari on iOS",
+  "chrome_android": "Chrome on Android",
+  "firefox_android": "Firefox on Android",
+  "samsunginternet_android": "Samsung Internet"
+ },
+ "tested": {
+  "chromium": {
+   "version": "161.0.8219.4",
+   "say": "each run: the library, the switchboard with all looks, the front check"
+  },
+  "webkit": {
+   "version": "27.2",
+   "say": "each run: the library and the switchboard with all looks. Not the front check, and not Safari itself"
+  },
+  "firefox": {
+   "version": null,
+   "say": "not tested"
+  },
+  "phone": {
+   "version": null,
+   "say": "not tested: phones are only imitated in Chromium"
+  },
+  "least": {
+   "version": null,
+   "say": "not tested: a least version is what the data says, and no test ran in it"
+  }
+ },
+ "groups": [
+  {
+   "name": "standard parts",
+   "least": {
+    "chrome": {
+     "version": "114",
+     "date": "2023-05-30",
+     "for": [
+      "api.HTMLElement.showPopover",
+      "css.selectors.popover-open"
+     ]
+    },
+    "edge": {
+     "version": "114",
+     "date": "2023-06-02",
+     "for": [
+      "api.HTMLElement.showPopover",
+      "css.selectors.popover-open"
+     ]
+    },
+    "firefox": {
+     "version": "125",
+     "date": "2024-04-16",
+     "for": [
+      "api.HTMLElement.showPopover",
+      "css.selectors.popover-open"
+     ]
+    },
+    "safari": {
+     "version": "17.4",
+     "date": "2024-03-05",
+     "for": [
+      "api.Element.checkVisibility"
+     ]
+    },
+    "safari_ios": {
+     "version": "17.4",
+     "date": "2024-03-05",
+     "for": [
+      "api.Element.checkVisibility"
+     ]
+    },
+    "chrome_android": {
+     "version": "114",
+     "date": "2023-05-30",
+     "for": [
+      "api.HTMLElement.showPopover",
+      "css.selectors.popover-open"
+     ]
+    },
+    "firefox_android": {
+     "version": "125",
+     "date": "2024-04-16",
+     "for": [
+      "api.HTMLElement.showPopover",
+      "css.selectors.popover-open"
+     ]
+    },
+    "samsunginternet_android": {
+     "version": "23.0",
+     "date": "2023-10-18",
+     "for": [
+      "api.HTMLElement.showPopover",
+      "css.selectors.popover-open"
+     ]
+    }
+   },
+   "extra": [
+    {
+     "key": "api.HTMLDialogElement.closedBy",
+     "without": "the library closes the sheet at a tap beside it by itself",
+     "since": {
+      "chrome": "134",
+      "edge": "134",
+      "firefox": "141",
+      "safari": "27.3",
+      "safari_ios": "27.3",
+      "chrome_android": "134",
+      "firefox_android": "141",
+      "samsunginternet_android": "29.0"
+     }
+    },
+    {
+     "key": "api.HTMLDialogElement.requestClose",
+     "without": "the app cannot refuse that a tap beside the sheet closes it",
+     "since": {
+      "chrome": "134",
+      "edge": "134",
+      "firefox": "139",
+      "safari": "18.4",
+      "safari_ios": "18.4",
+      "chrome_android": "134",
+      "firefox_android": "139",
+      "samsunginternet_android": "29.0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "instruments",
+   "least": {
+    "chrome": {
+     "version": "125",
+     "date": "2024-05-14",
+     "for": [
+      "css.types.round"
+     ]
+    },
+    "edge": {
+     "version": "125",
+     "date": "2024-05-17",
+     "for": [
+      "css.types.round"
+     ]
+    },
+    "firefox": {
+     "version": "121",
+     "date": "2023-12-19",
+     "for": [
+      "css.selectors.has"
+     ]
+    },
+    "safari": {
+     "version": "16.4",
+     "date": "2023-03-27",
+     "for": [
+      "css.properties.outline"
+     ]
+    },
+    "safari_ios": {
+     "version": "16.4",
+     "date": "2023-03-27",
+     "for": [
+      "css.properties.outline"
+     ]
+    },
+    "chrome_android": {
+     "version": "125",
+     "date": "2024-05-14",
+     "for": [
+      "css.types.round"
+     ]
+    },
+    "firefox_android": {
+     "version": "121",
+     "date": "2023-12-19",
+     "for": [
+      "css.selectors.has"
+     ]
+    },
+    "samsunginternet_android": {
+     "version": "27.0",
+     "date": "2024-11-06",
+     "for": [
+      "css.types.round"
+     ]
+    }
+   },
+   "extra": [
+    {
+     "key": "api.PointerEvent.getCoalescedEvents",
+     "without": "a very fast slide can leave out a field",
+     "since": {
+      "chrome": "58",
+      "edge": "79",
+      "firefox": "59",
+      "safari": "18.2",
+      "safari_ios": "18.2",
+      "chrome_android": "58",
+      "firefox_android": "79",
+      "samsunginternet_android": "7.0"
+     }
+    },
+    {
+     "key": "css.properties.contain-intrinsic-size",
+     "without": "nothing: it stands beside content-visibility",
+     "since": {
+      "chrome": "83",
+      "edge": "83",
+      "firefox": "107",
+      "safari": "17",
+      "safari_ios": "17",
+      "chrome_android": "83",
+      "firefox_android": "107",
+      "samsunginternet_android": "13.0"
+     }
+    },
+    {
+     "key": "css.properties.content-visibility",
+     "without": "the years of a thread that are out of view are laid out too, so a very long one is slower",
+     "since": {
+      "chrome": "85",
+      "edge": "85",
+      "firefox": "125",
+      "safari": "18",
+      "safari_ios": "18",
+      "chrome_android": "85",
+      "firefox_android": "125",
+      "samsunginternet_android": "14.0"
+     }
+    },
+    {
+     "key": "css.properties.overscroll-behavior",
+     "without": "at the end of a long sheet the page behind it can scroll",
+     "since": {
+      "chrome": "144",
+      "edge": "18",
+      "firefox": "150",
+      "safari": "16",
+      "safari_ios": "16",
+      "chrome_android": "144",
+      "firefox_android": "150",
+      "samsunginternet_android": "31.0"
+     }
+    },
+    {
+     "key": "css.properties.scrollbar-width",
+     "without": "a scroll bar can stand under the groups of a sphere, or beside the years of a thread",
+     "since": {
+      "chrome": "121",
+      "edge": "121",
+      "firefox": "64",
+      "safari": "18.2",
+      "safari_ios": "18.2",
+      "chrome_android": "121",
+      "firefox_android": "64",
+      "samsunginternet_android": "25.0"
+     }
+    },
+    {
+     "key": "css.properties.user-select",
+     "without": "the name with -webkit- does the same",
+     "since": {
+      "chrome": "54",
+      "edge": "79",
+      "firefox": "69",
+      "safari": "27.3",
+      "safari_ios": "27.3",
+      "chrome_android": "54",
+      "firefox_android": "79",
+      "samsunginternet_android": "6.0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "look eightbit",
+   "look": "eightbit",
+   "least": {
+    "chrome": {
+     "version": "125",
+     "date": "2024-05-14",
+     "for": [
+      "css.types.mod",
+      "css.types.round"
+     ]
+    },
+    "edge": {
+     "version": "125",
+     "date": "2024-05-17",
+     "for": [
+      "css.types.mod",
+      "css.types.round"
+     ]
+    },
+    "firefox": {
+     "version": "125",
+     "date": "2024-04-16",
+     "for": [
+      "css.selectors.popover-open"
+     ]
+    },
+    "safari": {
+     "version": "17",
+     "date": "2023-09-18",
+     "for": [
+      "css.selectors.popover-open"
+     ]
+    },
+    "safari_ios": {
+     "version": "17",
+     "date": "2023-09-18",
+     "for": [
+      "css.selectors.popover-open"
+     ]
+    },
+    "chrome_android": {
+     "version": "125",
+     "date": "2024-05-14",
+     "for": [
+      "css.types.mod",
+      "css.types.round"
+     ]
+    },
+    "firefox_android": {
+     "version": "125",
+     "date": "2024-04-16",
+     "for": [
+      "css.selectors.popover-open"
+     ]
+    },
+    "samsunginternet_android": {
+     "version": "27.0",
+     "date": "2024-11-06",
+     "for": [
+      "css.types.mod",
+      "css.types.round"
+     ]
+    }
+   },
+   "extra": [
+    {
+     "key": "css.at-rules.starting-style",
+     "without": "a sheet or a note is there at once, with no way in",
+     "since": {
+      "chrome": "117",
+      "edge": "117",
+      "firefox": "129",
+      "safari": "17.5",
+      "safari_ios": "17.5",
+      "chrome_android": "117",
+      "firefox_android": "129",
+      "samsunginternet_android": "24.0"
+     }
+    },
+    {
+     "key": "css.properties.overscroll-behavior",
+     "without": "at the end of a long sheet the page behind it can scroll",
+     "since": {
+      "chrome": "144",
+      "edge": "18",
+      "firefox": "150",
+      "safari": "16",
+      "safari_ios": "16",
+      "chrome_android": "144",
+      "firefox_android": "150",
+      "samsunginternet_android": "31.0"
+     }
+    },
+    {
+     "key": "css.properties.text-wrap",
+     "without": "lines break at another word",
+     "since": {
+      "chrome": "114",
+      "edge": "114",
+      "firefox": "121",
+      "safari": "17.4",
+      "safari_ios": "17.4",
+      "chrome_android": "114",
+      "firefox_android": "121",
+      "samsunginternet_android": "23.0"
+     }
+    },
+    {
+     "key": "css.properties.user-select",
+     "without": "the name with -webkit- does the same",
+     "since": {
+      "chrome": "54",
+      "edge": "79",
+      "firefox": "69",
+      "safari": "27.3",
+      "safari_ios": "27.3",
+      "chrome_android": "54",
+      "firefox_android": "79",
+      "samsunginternet_android": "6.0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "look fantasy",
+   "look": "fantasy",
+   "least": {
+    "chrome": {
+     "version": "120",
+     "date": "2023-12-05",
+     "for": [
+      "css.properties.mask"
+     ]
+    },
+    "edge": {
+     "version": "120",
+     "date": "2023-12-07",
+     "for": [
+      "css.properties.mask"
+     ]
+    },
+    "firefox": {
+     "version": "125",
+     "date": "2024-04-16",
+     "for": [
+      "css.selectors.popover-open"
+     ]
+    },
+    "safari": {
+     "version": "17",
+     "date": "2023-09-18",
+     "for": [
+      "css.selectors.popover-open"
+     ]
+    },
+    "safari_ios": {
+     "version": "17",
+     "date": "2023-09-18",
+     "for": [
+      "css.selectors.popover-open"
+     ]
+    },
+    "chrome_android": {
+     "version": "120",
+     "date": "2023-12-05",
+     "for": [
+      "css.properties.mask"
+     ]
+    },
+    "firefox_android": {
+     "version": "125",
+     "date": "2024-04-16",
+     "for": [
+      "css.selectors.popover-open"
+     ]
+    },
+    "samsunginternet_android": {
+     "version": "25.0",
+     "date": "2024-04-24",
+     "for": [
+      "css.properties.mask"
+     ]
+    }
+   },
+   "extra": [
+    {
+     "key": "css.at-rules.starting-style",
+     "without": "a sheet or a note is there at once, with no way in",
+     "since": {
+      "chrome": "117",
+      "edge": "117",
+      "firefox": "129",
+      "safari": "17.5",
+      "safari_ios": "17.5",
+      "chrome_android": "117",
+      "firefox_android": "129",
+      "samsunginternet_android": "24.0"
+     }
+    },
+    {
+     "key": "css.properties.overscroll-behavior",
+     "without": "at the end of a long sheet the page behind it can scroll",
+     "since": {
+      "chrome": "144",
+      "edge": "18",
+      "firefox": "150",
+      "safari": "16",
+      "safari_ios": "16",
+      "chrome_android": "144",
+      "firefox_android": "150",
+      "samsunginternet_android": "31.0"
+     }
+    },
+    {
+     "key": "css.properties.text-wrap",
+     "without": "lines break at another word",
+     "since": {
+      "chrome": "114",
+      "edge": "114",
+      "firefox": "121",
+      "safari": "17.4",
+      "safari_ios": "17.4",
+      "chrome_android": "114",
+      "firefox_android": "121",
+      "samsunginternet_android": "23.0"
+     }
+    },
+    {
+     "key": "css.properties.user-select",
+     "without": "the name with -webkit- does the same",
+     "since": {
+      "chrome": "54",
+      "edge": "79",
+      "firefox": "69",
+      "safari": "27.3",
+      "safari_ios": "27.3",
+      "chrome_android": "54",
+      "firefox_android": "79",
+      "samsunginternet_android": "6.0"
+     }
+    },
+    {
+     "key": "css.selectors.details-content",
+     "without": "a disclosure opens with no motion",
+     "since": {
+      "chrome": "131",
+      "edge": "131",
+      "firefox": "143",
+      "safari": "18.4",
+      "safari_ios": "18.4",
+      "chrome_android": "131",
+      "firefox_android": "143",
+      "samsunginternet_android": "29.0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "look minimal",
+   "look": "minimal",
+   "least": {
+    "chrome": {
+     "version": "125",
+     "date": "2024-05-14",
+     "for": [
+      "css.types.mod"
+     ]
+    },
+    "edge": {
+     "version": "125",
+     "date": "2024-05-17",
+     "for": [
+      "css.types.mod"
+     ]
+    },
+    "firefox": {
+     "version": "128",
+     "date": "2024-07-09",
+     "for": [
+      "css.at-rules.property"
+     ]
+    },
+    "safari": {
+     "version": "17",
+     "date": "2023-09-18",
+     "for": [
+      "css.selectors.popover-open"
+     ]
+    },
+    "safari_ios": {
+     "version": "17",
+     "date": "2023-09-18",
+     "for": [
+      "css.selectors.popover-open"
+     ]
+    },
+    "chrome_android": {
+     "version": "125",
+     "date": "2024-05-14",
+     "for": [
+      "css.types.mod"
+     ]
+    },
+    "firefox_android": {
+     "version": "128",
+     "date": "2024-07-09",
+     "for": [
+      "css.at-rules.property"
+     ]
+    },
+    "samsunginternet_android": {
+     "version": "27.0",
+     "date": "2024-11-06",
+     "for": [
+      "css.types.mod"
+     ]
+    }
+   },
+   "extra": [
+    {
+     "key": "css.at-rules.starting-style",
+     "without": "a sheet or a note is there at once, with no way in",
+     "since": {
+      "chrome": "117",
+      "edge": "117",
+      "firefox": "129",
+      "safari": "17.5",
+      "safari_ios": "17.5",
+      "chrome_android": "117",
+      "firefox_android": "129",
+      "samsunginternet_android": "24.0"
+     }
+    },
+    {
+     "key": "css.properties.overflow-clip-margin",
+     "without": "the edge of a sheet is cut 12 px earlier",
+     "since": {
+      "chrome": "90",
+      "edge": "90",
+      "firefox": "102",
+      "safari": null,
+      "safari_ios": null,
+      "chrome_android": "90",
+      "firefox_android": "102",
+      "samsunginternet_android": "15.0"
+     }
+    },
+    {
+     "key": "css.properties.overscroll-behavior",
+     "without": "at the end of a long sheet the page behind it can scroll",
+     "since": {
+      "chrome": "144",
+      "edge": "18",
+      "firefox": "150",
+      "safari": "16",
+      "safari_ios": "16",
+      "chrome_android": "144",
+      "firefox_android": "150",
+      "samsunginternet_android": "31.0"
+     }
+    },
+    {
+     "key": "css.properties.text-wrap",
+     "without": "lines break at another word",
+     "since": {
+      "chrome": "114",
+      "edge": "114",
+      "firefox": "121",
+      "safari": "17.4",
+      "safari_ios": "17.4",
+      "chrome_android": "114",
+      "firefox_android": "121",
+      "samsunginternet_android": "23.0"
+     }
+    },
+    {
+     "key": "css.properties.user-select",
+     "without": "the name with -webkit- does the same",
+     "since": {
+      "chrome": "54",
+      "edge": "79",
+      "firefox": "69",
+      "safari": "27.3",
+      "safari_ios": "27.3",
+      "chrome_android": "54",
+      "firefox_android": "79",
+      "samsunginternet_android": "6.0"
+     }
+    },
+    {
+     "key": "css.types.easing-function.linear-function",
+     "without": "a move stops with no spring",
+     "since": {
+      "chrome": "113",
+      "edge": "113",
+      "firefox": "112",
+      "safari": "17.2",
+      "safari_ios": "17.2",
+      "chrome_android": "113",
+      "firefox_android": "112",
+      "samsunginternet_android": "23.0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "look scifi",
+   "look": "scifi",
+   "least": {
+    "chrome": {
+     "version": "120",
+     "date": "2023-12-05",
+     "for": [
+      "css.properties.mask"
+     ]
+    },
+    "edge": {
+     "version": "120",
+     "date": "2023-12-07",
+     "for": [
+      "css.properties.mask"
+     ]
+    },
+    "firefox": {
+     "version": "125",
+     "date": "2024-04-16",
+     "for": [
+      "css.selectors.popover-open"
+     ]
+    },
+    "safari": {
+     "version": "17",
+     "date": "2023-09-18",
+     "for": [
+      "css.selectors.popover-open"
+     ]
+    },
+    "safari_ios": {
+     "version": "17",
+     "date": "2023-09-18",
+     "for": [
+      "css.selectors.popover-open"
+     ]
+    },
+    "chrome_android": {
+     "version": "120",
+     "date": "2023-12-05",
+     "for": [
+      "css.properties.mask"
+     ]
+    },
+    "firefox_android": {
+     "version": "125",
+     "date": "2024-04-16",
+     "for": [
+      "css.selectors.popover-open"
+     ]
+    },
+    "samsunginternet_android": {
+     "version": "25.0",
+     "date": "2024-04-24",
+     "for": [
+      "css.properties.mask"
+     ]
+    }
+   },
+   "extra": [
+    {
+     "key": "css.at-rules.starting-style",
+     "without": "a sheet or a note is there at once, with no way in",
+     "since": {
+      "chrome": "117",
+      "edge": "117",
+      "firefox": "129",
+      "safari": "17.5",
+      "safari_ios": "17.5",
+      "chrome_android": "117",
+      "firefox_android": "129",
+      "samsunginternet_android": "24.0"
+     }
+    },
+    {
+     "key": "css.properties.overscroll-behavior",
+     "without": "at the end of a long sheet the page behind it can scroll",
+     "since": {
+      "chrome": "144",
+      "edge": "18",
+      "firefox": "150",
+      "safari": "16",
+      "safari_ios": "16",
+      "chrome_android": "144",
+      "firefox_android": "150",
+      "samsunginternet_android": "31.0"
+     }
+    },
+    {
+     "key": "css.properties.text-wrap",
+     "without": "lines break at another word",
+     "since": {
+      "chrome": "114",
+      "edge": "114",
+      "firefox": "121",
+      "safari": "17.4",
+      "safari_ios": "17.4",
+      "chrome_android": "114",
+      "firefox_android": "121",
+      "samsunginternet_android": "23.0"
+     }
+    },
+    {
+     "key": "css.properties.user-select",
+     "without": "the name with -webkit- does the same",
+     "since": {
+      "chrome": "54",
+      "edge": "79",
+      "firefox": "69",
+      "safari": "27.3",
+      "safari_ios": "27.3",
+      "chrome_android": "54",
+      "firefox_android": "79",
+      "samsunginternet_android": "6.0"
+     }
+    }
+   ]
+  }
+ ],
+ "words": "css.at-rules.container css.at-rules.font-face css.at-rules.keyframes css.at-rules.media css.at-rules.property css.at-rules.starting-style css.properties.align-content css.properties.align-content.center css.properties.align-content.end css.properties.align-content.flex-start css.properties.align-content.start css.properties.align-items css.properties.align-items.baseline css.properties.align-items.center css.properties.align-items.end css.properties.align-items.flex-end css.properties.align-items.flex-start css.properties.align-items.important css.properties.align-items.start css.properties.align-items.stretch css.properties.align-self css.properties.align-self.center css.properties.align-self.end css.properties.align-self.start css.properties.animation css.properties.animation-delay css.properties.animation-delay.ms css.properties.animation-timing-function css.properties.animation-timing-function.steps css.properties.animation.about css.properties.animation.alternate css.properties.animation.backwards css.properties.animation.calc css.properties.animation.columns css.properties.animation.cubic-bezier css.properties.animation.dance css.properties.animation.i css.properties.animation.important css.properties.animation.infinite css.properties.animation.jump-none css.properties.animation.linear css.properties.animation.ms css.properties.animation.none css.properties.animation.s css.properties.animation.steps css.properties.animation.thread-day css.properties.animation.thread-round css.properties.animation.turn css.properties.animation.var css.properties.appearance css.properties.appearance.none css.properties.ascent-override css.properties.aspect-ratio css.properties.background css.properties.background-color css.properties.background-color.bg css.properties.background-color.bone css.properties.background-color.brass css.properties.background-color.color-mix css.properties.background-color.hue css.properties.background-color.in css.properties.background-color.ink css.properties.background-color.lit css.properties.background-color.paper css.properties.background-color.srgb css.properties.background-color.var css.properties.background-image css.properties.background-image.beam css.properties.background-image.breath css.properties.background-image.deg css.properties.background-image.linear-gradient css.properties.background-image.px css.properties.background-image.repeating-linear-gradient css.properties.background-image.transparent css.properties.background-image.var css.properties.background-position css.properties.background-position.px css.properties.background-repeat css.properties.background-repeat.no-repeat css.properties.background-repeat.repeat-x css.properties.background-size css.properties.background-size.bar css.properties.background-size.contain css.properties.background-size.important css.properties.background-size.max css.properties.background-size.px css.properties.background-size.tall css.properties.background-size.var css.properties.background.air css.properties.background.arm css.properties.background.at css.properties.background.beam css.properties.background.bg css.properties.background.bone css.properties.background.brass css.properties.background.breath css.properties.background.c css.properties.background.calc css.properties.background.circle css.properties.background.closest-side css.properties.background.color-mix css.properties.background.conic-gradient css.properties.background.current css.properties.background.da css.properties.background.deg css.properties.background.edge css.properties.background.ember css.properties.background.faint css.properties.background.fff css.properties.background.fg css.properties.background.fill css.properties.background.flame css.properties.background.from css.properties.background.full css.properties.background.gap css.properties.background.glass css.properties.background.hand css.properties.background.haze css.properties.background.heart css.properties.background.hue css.properties.background.important css.properties.background.in css.properties.background.ink css.properties.background.l css.properties.background.lamp css.properties.background.lilac css.properties.background.line css.properties.background.linear-gradient css.properties.background.lit css.properties.background.main css.properties.background.min css.properties.background.no-repeat css.properties.background.none css.properties.background.olor css.properties.background.on-hand css.properties.background.p css.properties.background.pale css.properties.background.pane css.properties.background.paper css.properties.background.pit css.properties.background.px css.properties.background.radial-gradient css.properties.background.repeat-x css.properties.background.repeating-conic-gradient css.properties.background.repeating-linear-gradient css.properties.background.rim css.properties.background.ring css.properties.background.rust css.properties.background.scribe css.properties.background.shade css.properties.background.shine css.properties.background.signal css.properties.background.slat css.properties.background.solid css.properties.background.soot css.properties.background.srgb css.properties.background.stone css.properties.background.stone-deep css.properties.background.stone-lit css.properties.background.stud css.properties.background.thin css.properties.background.to css.properties.background.trace css.properties.background.transparent css.properties.background.turn css.properties.background.var css.properties.background.veil css.properties.background.verdigris css.properties.background.wall css.properties.background.wall-of css.properties.background.white css.properties.background.words css.properties.border css.properties.border-block css.properties.border-bottom css.properties.border-bottom-style css.properties.border-bottom-style.dotted css.properties.border-bottom-width css.properties.border-bottom-width.px css.properties.border-bottom.bar css.properties.border-bottom.beam css.properties.border-bottom.fg css.properties.border-bottom.ink css.properties.border-bottom.paper css.properties.border-bottom.px css.properties.border-bottom.rule css.properties.border-bottom.solid css.properties.border-bottom.var css.properties.border-color css.properties.border-color.beam css.properties.border-color.hand css.properties.border-color.ink css.properties.border-color.lamp css.properties.border-color.paper css.properties.border-color.scribe css.properties.border-color.signal css.properties.border-color.thin css.properties.border-color.transparent css.properties.border-color.var css.properties.border-color.words css.properties.border-inline css.properties.border-inline.fg css.properties.border-inline.px css.properties.border-inline.solid css.properties.border-inline.var css.properties.border-left css.properties.border-left.fg css.properties.border-left.px css.properties.border-left.solid css.properties.border-left.thin css.properties.border-left.var css.properties.border-radius css.properties.border-radius.corner css.properties.border-radius.important css.properties.border-radius.inherit css.properties.border-radius.px css.properties.border-radius.var css.properties.border-right css.properties.border-right.beam css.properties.border-right.px css.properties.border-right.solid css.properties.border-right.var css.properties.border-style css.properties.border-style.dotted css.properties.border-top css.properties.border-top-color css.properties.border-top-color.var css.properties.border-top-color.words css.properties.border-top.bar css.properties.border-top.beam css.properties.border-top.fg css.properties.border-top.ink css.properties.border-top.paper css.properties.border-top.px css.properties.border-top.scribe css.properties.border-top.solid css.properties.border-top.trace css.properties.border-top.var css.properties.border-width css.properties.border-width.px css.properties.border.bar css.properties.border.beam css.properties.border.brass css.properties.border.color-mix css.properties.border.current css.properties.border.dashed css.properties.border.dotted css.properties.border.faint css.properties.border.fg css.properties.border.flame css.properties.border.hand css.properties.border.in css.properties.border.ink css.properties.border.lamp css.properties.border.max css.properties.border.olor css.properties.border.px css.properties.border.scribe css.properties.border.signal css.properties.border.size css.properties.border.solid css.properties.border.srgb css.properties.border.tone css.properties.border.trace css.properties.border.transparent css.properties.border.var css.properties.border.words css.properties.bottom css.properties.bottom.auto css.properties.bottom.calc css.properties.bottom.clamp css.properties.bottom.cqh css.properties.bottom.d css.properties.bottom.edge css.properties.bottom.em css.properties.bottom.from css.properties.bottom.inset css.properties.bottom.pad css.properties.bottom.px css.properties.bottom.rise css.properties.bottom.round css.properties.bottom.step css.properties.bottom.up css.properties.bottom.var css.properties.bottom.wide css.properties.bottom.y css.properties.box-shadow css.properties.box-shadow.bar css.properties.box-shadow.beam css.properties.box-shadow.bg css.properties.box-shadow.brass css.properties.box-shadow.breath css.properties.box-shadow.calc css.properties.box-shadow.color-mix css.properties.box-shadow.current css.properties.box-shadow.edge css.properties.box-shadow.fg css.properties.box-shadow.flame css.properties.box-shadow.full css.properties.box-shadow.hand css.properties.box-shadow.heart css.properties.box-shadow.hue css.properties.box-shadow.important css.properties.box-shadow.in css.properties.box-shadow.ink css.properties.box-shadow.inset css.properties.box-shadow.lamp css.properties.box-shadow.line css.properties.box-shadow.none css.properties.box-shadow.olor css.properties.box-shadow.paper css.properties.box-shadow.px css.properties.box-shadow.rim css.properties.box-shadow.scribe css.properties.box-shadow.shade css.properties.box-shadow.shine css.properties.box-shadow.signal css.properties.box-shadow.soot css.properties.box-shadow.srgb css.properties.box-shadow.stone-lit css.properties.box-shadow.thin css.properties.box-shadow.trace css.properties.box-shadow.transparent css.properties.box-shadow.var css.properties.box-sizing css.properties.box-sizing.border-box css.properties.box-sizing.content-box css.properties.caret-color css.properties.caret-color.hand css.properties.caret-color.rim css.properties.caret-color.signal css.properties.caret-color.var css.properties.clip-path css.properties.clip-path.arch css.properties.clip-path.arched css.properties.clip-path.calc css.properties.clip-path.cqh css.properties.clip-path.cut css.properties.clip-path.go css.properties.clip-path.inset css.properties.clip-path.level css.properties.clip-path.mid css.properties.clip-path.none css.properties.clip-path.polygon css.properties.clip-path.px css.properties.clip-path.round css.properties.clip-path.round-hole css.properties.clip-path.round-in css.properties.clip-path.sign css.properties.clip-path.to css.properties.clip-path.var css.properties.color css.properties.color.beam css.properties.color.bg css.properties.color.bone css.properties.color.color-mix css.properties.color.faint css.properties.color.fg css.properties.color.hue css.properties.color.in css.properties.color.inherit css.properties.color.ink css.properties.color.lamp css.properties.color.on-ember css.properties.color.on-hand css.properties.color.on-main css.properties.color.paper css.properties.color.quiet css.properties.color.scribe css.properties.color.signal css.properties.color.soot css.properties.color.srgb css.properties.color.text css.properties.color.thin css.properties.color.var css.properties.color.words css.properties.column-gap css.properties.column-gap.px css.properties.contain css.properties.contain-intrinsic-size css.properties.contain-intrinsic-size.auto css.properties.contain-intrinsic-size.px css.properties.contain.strict css.properties.container-type css.properties.container-type.important css.properties.container-type.inline-size css.properties.container-type.size css.properties.content css.properties.content-visibility css.properties.content-visibility.auto css.properties.content.attr css.properties.content.data-said css.properties.content.none css.properties.cursor css.properties.cursor.default css.properties.cursor.grab css.properties.cursor.grabbing css.properties.cursor.ns-resize css.properties.cursor.pointer css.properties.cursor.progress css.properties.descent-override css.properties.display css.properties.display.block css.properties.display.flex css.properties.display.grid css.properties.display.important css.properties.display.inline-block css.properties.display.none css.properties.display.webkit-box css.properties.fill css.properties.fill.beam css.properties.fill.bg css.properties.fill.bone css.properties.fill.coat css.properties.fill.current css.properties.fill.fg css.properties.fill.full css.properties.fill.glass css.properties.fill.hue css.properties.fill.important css.properties.fill.ink css.properties.fill.lamp css.properties.fill.none css.properties.fill.olor css.properties.fill.scribe css.properties.fill.skin css.properties.fill.soot css.properties.fill.text css.properties.fill.transparent css.properties.fill.var css.properties.filter css.properties.filter.brightness css.properties.filter.drop-shadow css.properties.filter.none css.properties.filter.px css.properties.filter.saturate css.properties.filter.sepia css.properties.filter.shade css.properties.filter.shine css.properties.filter.var css.properties.flex css.properties.flex-direction css.properties.flex-direction.column css.properties.flex-direction.column-reverse css.properties.flex-direction.row css.properties.flex-grow css.properties.flex-wrap css.properties.flex-wrap.wrap css.properties.flex.auto css.properties.flex.none css.properties.flex.px css.properties.font css.properties.font-display css.properties.font-display.swap css.properties.font-family css.properties.font-family.block css.properties.font-family.face css.properties.font-family.inherit css.properties.font-family.slim css.properties.font-family.var css.properties.font-size css.properties.font-size.calc css.properties.font-size.clamp css.properties.font-size.cqh css.properties.font-size.cqmin css.properties.font-size.cqw css.properties.font-size.d css.properties.font-size.em css.properties.font-size.high css.properties.font-size.inherit css.properties.font-size.large css.properties.font-size.max css.properties.font-size.min css.properties.font-size.pan css.properties.font-size.px css.properties.font-size.small css.properties.font-size.t css.properties.font-size.t-l css.properties.font-size.t-m css.properties.font-size.t-s css.properties.font-size.var css.properties.font-style css.properties.font-style.normal css.properties.font-synthesis css.properties.font-synthesis.none css.properties.font-variant-numeric css.properties.font-variant-numeric.lining-nums css.properties.font-variant-numeric.tabular-nums css.properties.font-weight css.properties.font-weight.inherit css.properties.font-weight.var css.properties.font-weight.weight css.properties.font.block css.properties.font.face css.properties.font.great css.properties.font.inherit css.properties.font.max css.properties.font.pan css.properties.font.px css.properties.font.slim css.properties.font.t- css.properties.font.tall css.properties.font.var css.properties.font.weight css.properties.gap css.properties.gap.clamp css.properties.gap.cqw css.properties.gap.down css.properties.gap.gap css.properties.gap.important css.properties.gap.min css.properties.gap.px css.properties.gap.round css.properties.gap.var css.properties.gap.w css.properties.grid-area css.properties.grid-auto-rows css.properties.grid-auto-rows.fr css.properties.grid-auto-rows.minmax css.properties.grid-auto-rows.px css.properties.grid-column css.properties.grid-row css.properties.grid-template css.properties.grid-template-columns css.properties.grid-template-columns.auto css.properties.grid-template-columns.auto-fill css.properties.grid-template-columns.box css.properties.grid-template-columns.calc css.properties.grid-template-columns.cqw css.properties.grid-template-columns.down css.properties.grid-template-columns.fr css.properties.grid-template-columns.minmax css.properties.grid-template-columns.px css.properties.grid-template-columns.repeat css.properties.grid-template-columns.round css.properties.grid-template-columns.third css.properties.grid-template-columns.var css.properties.grid-template-columns.w css.properties.grid-template-rows css.properties.grid-template-rows.auto css.properties.grid-template-rows.floor css.properties.grid-template-rows.fr css.properties.grid-template-rows.minmax css.properties.grid-template-rows.px css.properties.grid-template-rows.repeat css.properties.grid-template-rows.var css.properties.grid-template.auto css.properties.grid-template.cqw css.properties.grid-template.down css.properties.grid-template.floor css.properties.grid-template.fr css.properties.grid-template.h css.properties.grid-template.minmax css.properties.grid-template.px css.properties.grid-template.repeat css.properties.grid-template.round css.properties.grid-template.var css.properties.height css.properties.height.auto css.properties.height.bar css.properties.height.calc css.properties.height.ch css.properties.height.clamp css.properties.height.cqh css.properties.height.d css.properties.height.dot css.properties.height.down css.properties.height.em css.properties.height.go css.properties.height.h css.properties.height.high css.properties.height.important css.properties.height.inset css.properties.height.item-high css.properties.height.max css.properties.height.min css.properties.height.minimal-hit css.properties.height.n css.properties.height.over-it css.properties.height.pan css.properties.height.px css.properties.height.rise css.properties.height.round css.properties.height.share css.properties.height.size css.properties.height.sphere-grip css.properties.height.step-head css.properties.height.step-high css.properties.height.step-lines css.properties.height.tall css.properties.height.tall-of css.properties.height.thread-r css.properties.height.var css.properties.height.wide css.properties.height.y css.properties.height.years css.properties.image-rendering css.properties.image-rendering.pixelated css.properties.inherits css.properties.inherits.true css.properties.initial-value css.properties.inset css.properties.inset-inline css.properties.inset-inline.important css.properties.inset-inline.px css.properties.inset.auto css.properties.inset.b css.properties.inset.calc css.properties.inset.cqh css.properties.inset.cqw css.properties.inset.env css.properties.inset.foot css.properties.inset.important css.properties.inset.in css.properties.inset.l css.properties.inset.max css.properties.inset.off css.properties.inset.px css.properties.inset.r css.properties.inset.round css.properties.inset.row css.properties.inset.safe-area-inset-bottom css.properties.inset.side css.properties.inset.up css.properties.inset.var css.properties.inset.y css.properties.isolation css.properties.isolation.isolate css.properties.justify-content css.properties.justify-content.center css.properties.justify-content.end css.properties.justify-content.flex-end css.properties.justify-content.flex-start css.properties.justify-content.space-between css.properties.justify-items css.properties.justify-items.center css.properties.justify-items.important css.properties.justify-items.start css.properties.justify-self css.properties.justify-self.center css.properties.justify-self.start css.properties.left css.properties.left.at css.properties.left.auto css.properties.left.calc css.properties.left.cl css.properties.left.clamp css.properties.left.cqw css.properties.left.cw css.properties.left.d css.properties.left.dot css.properties.left.down css.properties.left.edge css.properties.left.far css.properties.left.h css.properties.left.important css.properties.left.inset css.properties.left.l css.properties.left.left css.properties.left.min css.properties.left.minimal-count css.properties.left.n css.properties.left.one css.properties.left.pad css.properties.left.pan css.properties.left.px css.properties.left.round css.properties.left.side css.properties.left.sin css.properties.left.size css.properties.left.step css.properties.left.thread-long css.properties.left.thread-r css.properties.left.thread-side css.properties.left.thread-x css.properties.left.turn css.properties.left.var css.properties.left.wide css.properties.left.x css.properties.letter-spacing css.properties.letter-spacing.em css.properties.letter-spacing.inherit css.properties.letter-spacing.px css.properties.line-gap-override css.properties.line-height css.properties.line-height.px css.properties.list-style css.properties.list-style.none css.properties.margin css.properties.margin-bottom css.properties.margin-bottom.bar css.properties.margin-bottom.calc css.properties.margin-bottom.px css.properties.margin-bottom.var css.properties.margin-inline css.properties.margin-inline.auto css.properties.margin-inline.px css.properties.margin-left css.properties.margin-left.auto css.properties.margin-left.down css.properties.margin-left.em css.properties.margin-left.px css.properties.margin-left.round css.properties.margin-left.third css.properties.margin-left.var css.properties.margin-right css.properties.margin-right.auto css.properties.margin-right.px css.properties.margin-top css.properties.margin-top.auto css.properties.margin-top.cqh css.properties.margin-top.item-gap css.properties.margin-top.item-high css.properties.margin-top.items css.properties.margin-top.max css.properties.margin-top.px css.properties.margin-top.step-tall css.properties.margin-top.var css.properties.margin.auto css.properties.margin.clamp css.properties.margin.cqw css.properties.margin.item-gap css.properties.margin.max css.properties.margin.px css.properties.margin.step-between css.properties.margin.step-side css.properties.margin.var css.properties.mask css.properties.mask-image css.properties.mask-image.frames css.properties.mask-image.panes css.properties.mask-image.var css.properties.mask.at css.properties.mask.calc css.properties.mask.circle css.properties.mask.closest-side css.properties.mask.conic-gradient css.properties.mask.corner css.properties.mask.deg css.properties.mask.down css.properties.mask.frames css.properties.mask.from css.properties.mask.fx css.properties.mask.fy css.properties.mask.glaze css.properties.mask.linear-gradient css.properties.mask.min css.properties.mask.none css.properties.mask.panes css.properties.mask.px css.properties.mask.radial-gradient css.properties.mask.round css.properties.mask.transparent css.properties.mask.var css.properties.max-height css.properties.max-height.calc css.properties.max-height.px css.properties.max-width css.properties.max-width.calc css.properties.max-width.cqw css.properties.max-width.em css.properties.max-width.none css.properties.max-width.px css.properties.min-height css.properties.min-height.calc css.properties.min-height.large css.properties.min-height.px css.properties.min-height.var css.properties.min-width css.properties.min-width.min css.properties.min-width.px css.properties.opacity css.properties.opacity.calc css.properties.opacity.clamp css.properties.opacity.odd css.properties.opacity.peak css.properties.opacity.var css.properties.order css.properties.outline css.properties.outline-color css.properties.outline-color.bone css.properties.outline-color.ink css.properties.outline-color.paper css.properties.outline-color.stone-deep css.properties.outline-color.var css.properties.outline-offset css.properties.outline-offset.important css.properties.outline-offset.px css.properties.outline.bone css.properties.outline.color-mix css.properties.outline.fg css.properties.outline.hand css.properties.outline.in css.properties.outline.ink css.properties.outline.lamp css.properties.outline.paper css.properties.outline.px css.properties.outline.rim css.properties.outline.scribe css.properties.outline.solid css.properties.outline.srgb css.properties.outline.stone-deep css.properties.outline.stone-lit css.properties.outline.transparent css.properties.outline.var css.properties.outline.words css.properties.overflow css.properties.overflow-clip-margin css.properties.overflow-clip-margin.px css.properties.overflow-wrap css.properties.overflow-wrap.anywhere css.properties.overflow-y css.properties.overflow-y.auto css.properties.overflow.auto css.properties.overflow.clip css.properties.overflow.hidden css.properties.overflow.visible css.properties.overscroll-behavior css.properties.overscroll-behavior.auto css.properties.overscroll-behavior.contain css.properties.padding css.properties.padding-block css.properties.padding-block.px css.properties.padding-bottom css.properties.padding-bottom.bar css.properties.padding-bottom.calc css.properties.padding-bottom.cqh css.properties.padding-bottom.em css.properties.padding-bottom.foot-of css.properties.padding-bottom.important css.properties.padding-bottom.px css.properties.padding-bottom.var css.properties.padding-inline css.properties.padding-inline.px css.properties.padding-left css.properties.padding-left.calc css.properties.padding-left.cqw css.properties.padding-left.edge css.properties.padding-left.em css.properties.padding-left.important css.properties.padding-left.px css.properties.padding-left.round css.properties.padding-left.thread-x css.properties.padding-left.var css.properties.padding-left.w css.properties.padding-right css.properties.padding-right.px css.properties.padding-top css.properties.padding-top.bar css.properties.padding-top.calc css.properties.padding-top.cqh css.properties.padding-top.em css.properties.padding-top.large css.properties.padding-top.px css.properties.padding-top.var css.properties.padding.bar css.properties.padding.calc css.properties.padding.cqh css.properties.padding.down css.properties.padding.edge css.properties.padding.em css.properties.padding.floor css.properties.padding.foot-of css.properties.padding.h css.properties.padding.important css.properties.padding.large css.properties.padding.max css.properties.padding.pad css.properties.padding.px css.properties.padding.round css.properties.padding.side css.properties.padding.step-head css.properties.padding.step-names css.properties.padding.step-wide css.properties.padding.var css.properties.padding.w css.properties.perspective css.properties.perspective.cqw css.properties.perspective.max css.properties.perspective.px css.properties.place-content css.properties.place-content.stretch css.properties.place-items css.properties.place-items.center css.properties.place-items.stretch css.properties.place-self css.properties.place-self.center css.properties.pointer-events css.properties.pointer-events.auto css.properties.pointer-events.none css.properties.position css.properties.position.absolute css.properties.position.fixed css.properties.position.important css.properties.position.relative css.properties.right css.properties.right.auto css.properties.right.calc css.properties.right.cqh css.properties.right.cqw css.properties.right.d css.properties.right.edge css.properties.right.important css.properties.right.inset css.properties.right.min css.properties.right.pad css.properties.right.px css.properties.right.side css.properties.right.var css.properties.rotate css.properties.rotate.angle css.properties.rotate.at css.properties.rotate.calc css.properties.rotate.deg css.properties.rotate.go css.properties.rotate.important css.properties.rotate.none css.properties.rotate.past css.properties.rotate.px css.properties.rotate.var css.properties.scale css.properties.scale.go css.properties.scale.important css.properties.scale.none css.properties.scale.var css.properties.scrollbar-width css.properties.scrollbar-width.none css.properties.shape-rendering css.properties.shape-rendering.crisp css.properties.shape-rendering.dges css.properties.src css.properties.src.format css.properties.stroke css.properties.stroke-dasharray css.properties.stroke-dasharray.at css.properties.stroke-dasharray.calc css.properties.stroke-dasharray.var css.properties.stroke-width css.properties.stroke.beam css.properties.stroke.current css.properties.stroke.faint css.properties.stroke.none css.properties.stroke.olor css.properties.stroke.rim css.properties.stroke.signal css.properties.stroke.soot css.properties.stroke.stone-lit css.properties.stroke.trace css.properties.stroke.var css.properties.stroke.words css.properties.syntax css.properties.text-align css.properties.text-align.center css.properties.text-align.left css.properties.text-align.right css.properties.text-decoration css.properties.text-decoration.bar css.properties.text-decoration.line-through css.properties.text-decoration.px css.properties.text-decoration.signal css.properties.text-decoration.underline css.properties.text-decoration.var css.properties.text-indent css.properties.text-indent.bar css.properties.text-indent.calc css.properties.text-indent.px css.properties.text-indent.var css.properties.text-overflow css.properties.text-overflow.ellipsis css.properties.text-underline-offset css.properties.text-underline-offset.px css.properties.text-wrap css.properties.text-wrap.balance css.properties.text-wrap.pretty css.properties.top css.properties.top.calc css.properties.top.clamp css.properties.top.cos css.properties.top.cqh css.properties.top.cqmin css.properties.top.ct css.properties.top.d css.properties.top.dot css.properties.top.down css.properties.top.high css.properties.top.inset css.properties.top.max css.properties.top.min css.properties.top.over-it css.properties.top.pad css.properties.top.pan css.properties.top.px css.properties.top.row css.properties.top.side css.properties.top.size css.properties.top.t css.properties.top.tall-of css.properties.top.thread-r css.properties.top.top css.properties.top.turn css.properties.top.up css.properties.top.var css.properties.top.y css.properties.touch-action css.properties.touch-action.manipulation css.properties.touch-action.none css.properties.transform css.properties.transform-origin css.properties.transform-style css.properties.transform-style.d css.properties.transform-style.preserve- css.properties.transform.a css.properties.transform.at css.properties.transform.calc css.properties.transform.d css.properties.transform.deg css.properties.transform.gap css.properties.transform.go css.properties.transform.h css.properties.transform.important css.properties.transform.long css.properties.transform.none css.properties.transform.perspective css.properties.transform.px css.properties.transform.rotate css.properties.transform.scale css.properties.transform.translate css.properties.transform.turned css.properties.transform.var css.properties.transform.x css.properties.transform.z css.properties.transition css.properties.transition-delay css.properties.transition-delay.calc css.properties.transition-delay.near css.properties.transition-delay.quick css.properties.transition-delay.s css.properties.transition-delay.var css.properties.transition-duration css.properties.transition-duration.calc css.properties.transition-duration.move css.properties.transition-duration.ms css.properties.transition-duration.quick css.properties.transition-duration.s css.properties.transition-duration.var css.properties.transition-timing-function css.properties.transition-timing-function.seat css.properties.transition-timing-function.var css.properties.transition.allow-discrete css.properties.transition.background-color css.properties.transition.background-size css.properties.transition.border-color css.properties.transition.border-width css.properties.transition.bottom css.properties.transition.box-shadow css.properties.transition.burn css.properties.transition.calc css.properties.transition.clip-path css.properties.transition.color css.properties.transition.cubic-bezier css.properties.transition.display css.properties.transition.far css.properties.transition.fill css.properties.transition.flex-grow css.properties.transition.fold css.properties.transition.font-size css.properties.transition.glide css.properties.transition.grid-template-rows css.properties.transition.heavy css.properties.transition.height css.properties.transition.important css.properties.transition.inset css.properties.transition.jump css.properties.transition.kindle css.properties.transition.left css.properties.transition.letter-spacing css.properties.transition.minimal-count css.properties.transition.minimal-hit css.properties.transition.move css.properties.transition.near css.properties.transition.none css.properties.transition.opacity css.properties.transition.over css.properties.transition.overlay css.properties.transition.padding css.properties.transition.quick css.properties.transition.rotate css.properties.transition.s css.properties.transition.scale css.properties.transition.seat css.properties.transition.short css.properties.transition.step-end css.properties.transition.steps- css.properties.transition.strike css.properties.transition.stroke css.properties.transition.text-indent css.properties.transition.touch css.properties.transition.transform css.properties.transition.transform-origin css.properties.transition.translate css.properties.transition.turn css.properties.transition.var css.properties.transition.walk css.properties.transition.way css.properties.transition.width css.properties.translate css.properties.translate.angle css.properties.translate.at css.properties.translate.bar css.properties.translate.calc css.properties.translate.cos css.properties.translate.cqh css.properties.translate.cqw css.properties.translate.dot css.properties.translate.edge css.properties.translate.far-of css.properties.translate.go css.properties.translate.important css.properties.translate.minimal-count css.properties.translate.mod css.properties.translate.none css.properties.translate.off css.properties.translate.past css.properties.translate.peak css.properties.translate.px css.properties.translate.round css.properties.translate.side css.properties.translate.sin css.properties.translate.var css.properties.translate.vw css.properties.user-select css.properties.user-select.none css.properties.user-select.text css.properties.vector-effect css.properties.vector-effect.important css.properties.vector-effect.non-scaling-stroke css.properties.vector-effect.none css.properties.vertical-align css.properties.vertical-align.em css.properties.visibility css.properties.visibility.hidden css.properties.visibility.visible css.properties.white-space css.properties.white-space.normal css.properties.white-space.nowrap css.properties.width css.properties.width.at css.properties.width.auto css.properties.width.bar css.properties.width.calc css.properties.width.cqh css.properties.width.cqw css.properties.width.cw css.properties.width.d css.properties.width.dot css.properties.width.down css.properties.width.fit-content css.properties.width.gap css.properties.width.h css.properties.width.max css.properties.width.min css.properties.width.n css.properties.width.one css.properties.width.pan css.properties.width.px css.properties.width.round css.properties.width.size css.properties.width.sphere-grip css.properties.width.step-names css.properties.width.step-wide css.properties.width.thread-long css.properties.width.thread-r css.properties.width.thread-side css.properties.width.var css.properties.width.w css.properties.width.wide css.properties.width.x css.properties.will-change css.properties.will-change.transform css.properties.writing-mode css.properties.writing-mode.vertical-rl css.properties.z-index css.selectors.active css.selectors.after css.selectors.backdrop css.selectors.before css.selectors.details-content css.selectors.disabled css.selectors.empty css.selectors.first-child css.selectors.first-of-type css.selectors.focus css.selectors.focus-visible css.selectors.focus-within css.selectors.has css.selectors.host css.selectors.hover css.selectors.is css.selectors.last-child css.selectors.last-of-type css.selectors.modal css.selectors.not css.selectors.nth-child css.selectors.nth-of-type css.selectors.placeholder css.selectors.popover-open css.selectors.read-only css.selectors.where css.types.attr css.types.brightness css.types.calc css.types.circle css.types.clamp css.types.color-mix css.types.conic-gradient css.types.cos css.types.cubic-bezier css.types.drop-shadow css.types.env css.types.format css.types.inset css.types.linear css.types.linear-gradient css.types.max css.types.min css.types.minmax css.types.mod css.types.perspective css.types.polygon css.types.radial-gradient css.types.repeat css.types.repeating-conic-gradient css.types.repeating-linear-gradient css.types.rgba css.types.rotate css.types.round css.types.saturate css.types.scale css.types.sepia css.types.sin css.types.steps css.types.var"
+}

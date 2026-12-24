@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>World</title>
+<style>
+{{css}}
+{{faces}}
+</style>
+</head>
+<body>
+<header><h1>World</h1><div role="group" aria-label="Page"><button id="dark" type="button" aria-pressed="false">Dark</button></div></header>
+<p class="how">Turn the ball with a finger. Pinch to come near. Tap a plant to see what grows well beside it, and a free place to go back.</p>
+<main>
+{{body}}
+</main>
+<script>
+{{script}}
+</script>
+</body>
+</html>

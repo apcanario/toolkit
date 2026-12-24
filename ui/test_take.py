@@ -152,6 +152,27 @@ class Take(Clone):
                 self.assertEqual([b.split(". ")[0] for b in take.check(self.into)], [f"{parts[1]}: edited by hand"])
                 self.assertIn(parts[1], self.refused())
 
+    def test_the_contract_and_the_guide_come_at_the_next_take_and_not_before(self):
+        text = self.app(["core.js", "choice.js", "tabs.js", "lib.css"])
+        (self.clone / "ui/lib/parts").mkdir()
+        self.save({f"parts/{n}": (LIB / "parts" / n).read_bytes() for n in ("choice.json", "tabs.json", "tabs.guide.json", "card.json")} | {"../../LICENSE": b"MIT"} | {"instruments/handpan.json": b"{}"})
+        self.assertEqual((take.check(self.into), (self.into / "lock.json").read_text("utf-8")), ([], text), "the lock of an app is right until it takes again")
+        self.assertEqual(list(self.take()["files"]), ["core.js", "choice.js", "tabs.js", "lib.css", "choice.json", "tabs.json", "tabs.guide.json", "LICENSE"])
+        self.assertIn("card.json", self.take("card", "handpan")["files"], "a part with no code is its contract")
+        self.assertTrue((self.into / "instruments/handpan.json").is_file())
+        self.assertEqual(take.check(self.into), [])
+
+    def test_one_more_part_comes_beside_the_others_and_one_can_go(self):
+        self.take("tabs", "choice")
+        new = self.save({"tabs.js": b"new\n"})
+        self.assertEqual((self.take("slider")["commit"], (self.into / "tabs.js").read_bytes()), (new, b"new\n"), "all at one commit")
+        self.assertEqual(list(self.take(drop=["choice"])["files"]), ["core.js", "slider.js", "tabs.js", "lib.css"])
+        self.assertFalse((self.into / "choice.js").exists())
+        self.assertEqual(take.check(self.into), [])
+        (self.into / "slider.js").write_text("mine")
+        self.assertIn("slider.js", self.refused(drop=["slider"]))
+        self.assertEqual((self.into / "slider.js").read_text(), "mine")
+
 
 class Engines(Clone):
     """The same for engines/: one folder in the app, one lock, and the parts of the library beside it are not touched."""

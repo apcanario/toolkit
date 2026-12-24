@@ -1,0 +1,10 @@
+/* grv, the radar: a round window in the body of the box, and the pads of the desk round it. In the window each instrument has its line, and the cap of a fader goes round on it with a flat tail in its colour. A pad that is on is orange.
+   From github.com/apcanario/groovebox at 807c215. The dark window and what is flat in it: src/style.css:906-962 (.xy), src/tokens.css. The dial with its marks round it: src/ui/components.tsx:216. The pads: src/ui/tabs/DeskPads.tsx:66, src/style.css:2002. The cap of a fader: src/ui/components.tsx:360. */
+/* no padding: the places of the marks are shares of the box inside it */
+:host .tile { padding: 0; }
+.window-of { position: absolute; left: 50%; top: 50%; width: calc(min(100cqw, 100cqh) * .87); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--win); }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mk { border: 0; background: none; } .mk::before { content: ""; position: absolute; inset: 3px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px var(--ink); background: var(--track); } :host([data-mode="dark"]) .mk::before { background: var(--win); box-shadow: inset 0 0 0 1.5px var(--wmut); }
+.mk.mk[aria-pressed="true"]::before { background: var(--orange); box-shadow: 0 0 0 1.5px var(--ink), inset 0 -4px 0 var(--ink); }
+.mk:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 0; border-radius: 6px; }
+.tile[aria-disabled="true"] { opacity: .45; }

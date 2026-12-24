@@ -1,0 +1,6 @@
+/* portfolio, the bloom: a section through the land. The ridges that one has passed are heavy ink, those to come are thin. Small plates of ink stand on the orange rule of now, and the piece that is picked is in a pale orange light, with a hatched edge at its foot.
+   From github.com/apcanario/portfolio at 5812129. The lines of the land: tools/topo.py:642 (home_terrain). The plate and the cross: tools/topo.py:600-625. The rules and the orange band: design/theme.css:200-219 (.band, .block). Colours: ../design/tokens.css. */
+.sheet-is { border-block-width: 0; }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sheet-is:focus-within { outline: 3px solid var(--ink); outline-offset: -6px; }
+.tile[aria-disabled="true"] { opacity: .5; }
