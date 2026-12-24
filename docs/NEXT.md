@@ -6,6 +6,7 @@
 - The portfolio takes the board again: all files of the board together, also `board.json`.
 - Two rounds with a design director. After the second one eleven looks were repaired, and no director saw that. The stripes of grv while it waits are too loud for both directors; they stay, for they are the ones of the app.
 - groovebox itself still has its own grid and toggle.
+- The change of look with the instruments in view is near its limit of 200 ms in rlx and eightbit, on `main` too (up to 176 ms for rlx): look at that line of the CI before the next instrument. A tile out of view costs nothing now.
 - Not seen: a real phone, a screen reader, a pen, Firefox.
 
 **The template makes an app (2026-12-24, step TPL-1):** `copier copy ... -d kind=app`, `template/README.md`, "A new app". No release, no tag. Not started: the kinds "site of many pages" and "engine with no screen" (the second session: a value of `kind` in `copier.yml`, and a folder beside the one of the app in `template/files/`).
