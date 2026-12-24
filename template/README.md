@@ -17,10 +17,10 @@ cd <folder>
 npm run dev        # the page while you work: http://localhost:5173
 npm run check      # types, unit tests, the locks of the copies, the build, the page in Chromium, a reload with no network
 ```
-- `engines`: any of `clock`, `haptics`, `pitch`, `random`, `sound-start`, `stage`, `wake-lock`, or `[]`. What each one does and gives: the table in `engines/README.md`, and `engines/<name>/<name>.json`. In the app the types are in the file itself, `engines/<name>.js`.
-- `look`: `none`, or a folder of `ui/fronts/`. Android too: `-d "targets=[web, android]"`.
+- `engines`: `[]`, or any of `sound-start` (opens the audio, wakes it, lets it sleep), `clock` (windows of audio time, to put notes in), `pitch` (the frequency of a note), `stage` (a canvas with the size of its box, and its frames), `haptics` (a short vibration), `random` (the same numbers from a seed), `wake-lock` (keeps the screen on). In the app the head of `engines/<name>.js` says how to call it, and `src/main.ts` has a line that works.
+- `look`: `none` (a plain style of your own in `src/tokens.css` and `src/app.css`), or a folder of `ui/fronts/`. Android too: `-d "targets=[web, android]"`.
 - Chromium of Playwright: `npx playwright install chromium` one time. Where a browser is there already and may not be installed again: `export VERIFY_CHROMIUM=<path of chromium>`.
-- The gate, as GitHub runs it: `git add -A && git commit -m "First commit"`, then for a later change `python3 .agent/gate.py run --base HEAD` before you commit it.
+- The gate. First commit what you got: `git add -A && git commit -m "First commit"`. Then, after a change and before its commit: `python3 .agent/gate.py run --base HEAD`. Green is `"passed": true`. GitHub runs it inside `sh scripts/guard/verify.sh`, which looks at the changelog, the board and the secrets too.
 
 **Where things are.**
 | Folder | What | Whose |
@@ -32,9 +32,10 @@ npm run check      # types, unit tests, the locks of the copies, the build, the 
 | `engines/`, `look/` | the engines and the look that you chose | a copy |
 | `vite.config.ts`, `tsconfig.json`, `tools/` | the build, the type check, the offline shell with the list of the built files | the template's |
 
-**The first change.** Write markup in `index.html` and code in `src/main.ts`, and delete what you do not need there: an import, its line, its element. `src/main.ts` must keep the last two lines (the offline shell, `release: page ready`). A test in `tests/page.spec.mjs` that is about something you took out ("the level is kept") goes too, and yours comes in its place.
+**The first change.** Write markup in `index.html` and code in `src/main.ts`, and delete what you do not need there: an import, its line, its element. `src/main.ts` must keep its last two lines, the one with `serviceWorker` and the one with `release: page ready`. `mount(document)` goes with the last part, `src/settings.ts` and its test go when you keep nothing. The folder `lib/` and the link to `lib.css` stay. A test in `tests/page.spec.mjs` that is about something you took out ("the level is kept") goes too, and yours comes in its place. The check says `FAILED` after `7 passed`? Then a rule of the rule pack was red: `verify-report.json` names it. "Examined nothing" for a rule: the page has no such thing now, so name the rule in `allowEmpty` of `tests/page.spec.mjs`.
 - A control: native markup with `data-part` and `data-el`, `import '../lib/<part>.js'`, one `mount(document)`. An element with no `data-part` (a plain button with a click) needs no part.
-- Sound starts only in a touch or a click: call `openSound()` and `wake()` there. A canvas needs its size from CSS.
+- Sound starts only in a touch or a click. There: `sound ??= openSound('interactive'); void sound?.wake();`, and build the tone on `sound.ctx`. It is null where there is no audio. In a page test, count the tones: in `page.addInitScript` put a function of your own in the place of `OscillatorNode.prototype.start`.
+- A canvas needs its size from CSS. In `draw` call `size()` first and scale by its `k`. `start()` draws frame after frame; for a still picture call `poke()`, at the start and again when something changed: a value, the size of the window, light or dark.
 - No `enum`, no `namespace`, no `constructor(private x)`: Node and Vite only take the types away. An import of your own file says `.ts`.
 - A file that the page loads by a name in a text (`fetch('./x.json')`) must be in `public/`. Else it is not in the build: the page test finds it when it is loaded at the start; for one that comes after a tap, let a test tap.
 
@@ -46,7 +47,7 @@ python3 <toolkit>/template/tasks.py look rcl                    # look/ again, o
 ```
 The first engine, or the first look, of an app: write the folder in `npm test` too (`node tools/taken.mjs lib engines look`); a test says so when you forget. A first look also needs its link in `index.html` (`/look/look.css`) and the four lines that set `<html data-mode>`; the easy way is to say the look at the start.
 
-**The look.** `look/look.css` is the CSS of `ui/fronts/<look>/` for a page: `:host` is `:root`, and the ground, the ink and the type of the page are at its end. The mode is `<html data-mode>`, set in `index.html` from the phone. `look/markup/<part>.html` is the drawing of each part: an element with `data-el` is a place for the live element, the rest is decoration, and the outer box needs a height (`.cell` in `src/app.css`). The colours of the bar of the phone in `index.html` and the manifest are the plain ones: change them.
+**The look.** `look/look.css` is the CSS of `ui/fronts/<look>/` for a page: `:host` is `:root`, and the ground, the ink and the type of the page are at its end. The mode is `<html data-mode>`, set in `index.html` from the phone. `look/markup/<part>.html` is the drawing of each part: an element with `data-el` is a place for the live element, the rest is decoration, and the outer box needs a height (`.cell` in `src/app.css`). For a new product `design/README.md` says `www/`: in an app that is `src/`. The colours of the bar of the phone in `index.html` and the manifest are the plain ones: change them.
 
 ## Change of the standard
 In the product, on a branch, with a clean tree:

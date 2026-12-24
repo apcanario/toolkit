@@ -65,7 +65,7 @@ const time = { get currentTime() { return {% if 'sound-start' in engines %}sound
 const pulse = clock(time, { ahead: 0.1, every: 0.025 }, (from, to) => { for (let n = Math.ceil(from * 2); n < to * 2; n++) { {% if 'sound-start' in engines %}beep(n / 2); {% endif %}say(`${++beats} beats`); } });
 {%- endif %}
 {%- if 'stage' in engines %}
-const canvas = el<HTMLCanvasElement>('stage'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+const canvas = el<HTMLCanvasElement>('stage'), calm = matchMedia('(prefers-reduced-motion: reduce)'), dark = matchMedia('(prefers-color-scheme: dark)');
 const picture: ReturnType<typeof stage> = stage(canvas, { draw(g, t, still) {
   if (!picture) return;
   const { w, h, k } = picture.size(), beat = still ? 0 : Math.sin(t / 400) * 6;
@@ -76,7 +76,7 @@ const picture: ReturnType<typeof stage> = stage(canvas, { draw(g, t, still) {
   g.arc(w / 2, h / 2, 20 + level.valueAsNumber * 0.7 + beat, 0, 7);
   g.fill();
 } });
-for (const [target, type] of [[level, 'input'], [window, 'resize']] as const) target.addEventListener(type, () => picture?.poke());
+for (const [target, type] of [[level, 'input'], [window, 'resize'], [dark, 'change']] as const) target.addEventListener(type, () => picture?.poke());
 picture?.poke();
 {%- endif %}
 {%- if engines %}

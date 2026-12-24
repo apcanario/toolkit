@@ -2,12 +2,13 @@
 import { expect, test } from '@playwright/test';
 import { serve, verifySite } from 'toolkit/verify';
 
-// The rule pack, five widths in both themes. Take a rule out of `allowEmpty` when the app has what it reads.
+// The rule pack, five widths in both themes. A rule that finds nothing to read is red, unless `allowEmpty` names it: put it in
+// when the page has no such thing, take it out when it has. verify-report.json says which rule was red, and where.
 {%- if look == 'none' %}
-verifySite({ base: 'dist', allowEmpty: ['images', 'diagram', 'shots', 'cover', 'collide', 'rhythm'] });
+verifySite({ base: 'dist', allowEmpty: ['images', 'diagram', 'shots', 'cover', 'measure'] });
 {%- else %}
 // `rhythm` names the boxes whose lines may not touch. In a drawing of the look (`.cell`) the words stand as close as the look wants; name each box of your own.
-verifySite({ base: 'dist', rhythm: ['header'], allowEmpty: ['measure', 'images', 'diagram', 'shots', 'cover', 'collide', 'rhythm'] });
+verifySite({ base: 'dist', rhythm: ['header'], allowEmpty: ['images', 'diagram', 'shots', 'cover', 'measure'] });
 {%- endif %}
 
 const SCREENS = { phone: { width: 360, height: 740 }, desk: { width: 1280, height: 800 } };
