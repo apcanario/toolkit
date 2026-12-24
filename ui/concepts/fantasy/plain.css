@@ -5,7 +5,7 @@
 .plain :where(p, fieldset, legend) { margin: 0; padding: 0; border: 0; min-width: 0; font: inherit; }
 .plain .p-name { font: 400 17px/1.25 var(--face); letter-spacing: 0; text-transform: none; color: inherit; }
 .p-hint { font-size: 16px; line-height: 1.35; color: var(--text); }
-.plain .p-wrong { font-size: 16px; line-height: 1.35;  }
+.plain .p-wrong { font-size: 16px; line-height: 1.35; padding-left: 10px; border-left: 4px solid var(--text); }
 
 /* ---- Select and search: the input of the look, with a sign at its end ---- */
 .p-line { display: grid; gap: 6px; }

@@ -14,7 +14,7 @@
 .plain .p-in {  width: 100%; margin: 0; padding-inline: 14px 48px; text-align: start; text-overflow: ellipsis; -webkit-appearance: none; appearance: none; }
 .p-pick { cursor: pointer; } .p-pick:disabled { cursor: default; }
 /* for the browser a select is always read only: it is not drawn so */
-.p-hold > .p-pick:not(:disabled, [aria-invalid="true"]) { border-style: solid; }
+.p-hold > .p-pick:not(:disabled) { border-style: solid; }
 .p-pick option { background: var(--bg-card); color: var(--text-primary); }
 .p-pick:has(option[value=""]:checked) { font-style: italic; }
 .p-open { justify-self: end; width: 14px; height: 14px; margin-right: 17px; pointer-events: none; background: currentColor; clip-path: polygon(0 26%, 12% 14%, 50% 54%, 88% 14%, 100% 26%, 50% 80%); } .p-pick:disabled + .p-open { opacity: .4; }

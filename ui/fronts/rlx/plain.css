@@ -5,7 +5,7 @@
 .plain :where(p, fieldset, legend) { margin: 0; padding: 0; border: 0; min-width: 0; font: inherit; }
 .plain .p-name { font: 400 var(--t1)/1.2 var(--font); letter-spacing: 0; text-transform: none; color: inherit; }
 .p-hint { font-size: var(--t1); line-height: 1.35; color: var(--ink); }
-.plain .p-wrong { font-size: var(--t1); line-height: 1.35;  }
+.plain .p-wrong { font-size: var(--t1); line-height: 1.35; width: fit-content; padding: 2px 6px; background: var(--coral); color: var(--on-body); }
 
 /* ---- Select and search: the input of the look, with a sign at its end ---- */
 .p-line { display: grid; gap: 6px; }
@@ -14,9 +14,9 @@
 .plain .p-in {  width: 100%; margin: 0; padding-inline: 12px 48px; text-align: start; text-overflow: ellipsis; -webkit-appearance: none; appearance: none; }
 .p-pick { cursor: pointer; } .p-pick:disabled { cursor: default; }
 /* for the browser a select is always read only: it is not drawn so */
-.p-hold > .p-pick:not(:disabled, [aria-invalid="true"]) { background: var(--sky-top); }
+ .p-hold > .p-pick:not(:disabled, [aria-invalid="true"]) { background: var(--sky-top); }
 .p-pick option { background: var(--sky-top); color: var(--ink); }
-.p-pick:has(option[value=""]:checked) { font-style: italic; }
+.p-pick:has(option[value=""]:checked) { color: color-mix(in srgb, var(--ink) 82%, var(--sky-top)); }
 .p-open { justify-self: end; width: 14px; height: 14px; margin-right: 17px; pointer-events: none; background: currentColor; clip-path: polygon(0 25%, 25% 25%, 25% 37.5%, 37.5% 37.5%, 37.5% 50%, 62.5% 50%, 62.5% 37.5%, 75% 37.5%, 75% 25%, 100% 25%, 100% 50%, 87.5% 50%, 87.5% 62.5%, 75% 62.5%, 75% 75%, 25% 75%, 25% 62.5%, 12.5% 62.5%, 12.5% 50%, 0 50%); } .p-pick:disabled + .p-open { opacity: .4; }
 .plain .p-in { width: calc(100% - 6px); margin: 3px; }
 @media (hover: hover) { .p-pick:hover:not(:disabled) { box-shadow: 0 -3px var(--ink), 0 3px var(--ink), -3px 0 var(--ink), 3px 0 var(--ink), inset 0 0 0 3px var(--ink); } }

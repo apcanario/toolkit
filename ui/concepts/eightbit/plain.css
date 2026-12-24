@@ -16,7 +16,7 @@
 /* for the browser a select is always read only: it is not drawn so */
 
 .p-pick option { background: var(--bg); color: var(--fg); }
-.p-pick:has(option[value=""]:checked) { opacity: .8; }
+.p-pick:has(option[value=""]:checked) { color: color-mix(in srgb, var(--fg) 74%, var(--bg)); }
 .p-open { justify-self: end; width: 14px; height: 14px; margin-right: 17px; pointer-events: none; background: currentColor; clip-path: polygon(0 25%, 25% 25%, 25% 37.5%, 37.5% 37.5%, 37.5% 50%, 62.5% 50%, 62.5% 37.5%, 75% 37.5%, 75% 25%, 100% 25%, 100% 50%, 87.5% 50%, 87.5% 62.5%, 75% 62.5%, 75% 75%, 25% 75%, 25% 62.5%, 12.5% 62.5%, 12.5% 50%, 0 50%); } .p-pick:disabled + .p-open { opacity: .4; }
 
 .p-clear { justify-self: end; display: grid; place-items: center; width: 44px; height: 44px; margin-right: 2px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
