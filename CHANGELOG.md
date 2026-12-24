@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-24 — Step LOOK-SCIFI-2: the look `scifi` is rings (no version)
+**An app that took `scifi` gets another look with the next `take.py`: other tokens, other classes, another font.** The id, the parts, their words and their places are the same.
+- `ui/concepts/scifi/`: all 12 parts and all instruments are drawn again, after Pedro's pick (three directions in `docs/plans/look-scifi-2/page.html`, three balances of red and blue in `colours.html`). A thing at rest is two thin arcs that stand apart; a thing that is on is one heavy ring with a core. Blue is what rests and each value, red is what is on, held or playing, white is the pointer. A warning is yellow, with a sign and its word.
+- `docs/plans/look-scifi-2/rings.py` writes the tokens and the drawn rings of the markup. `rings.py A` or `C` gives the other two balances: only the tokens change. The old generator `docs/plans/s16/scifi.py` is gone.
+- Saira, one variable file of 32 kB with its licence, in place of two files of Encode Sans.
+- Right to left: the scale of the slider, the choice, the tabs, the pager and the card turn round. In forced colours an app gets the look in the colours of the person; on the board a cell keeps its own.
+- `docs/plans/look-scifi-2/all.mjs` makes one picture of all parts, night beside day: `all.jpg`.
+- One planted fault (`docs/plans/i2/faults.mjs` 1) fits the new markup.
+
 ## 2026-12-24 — The browser tests on more machines (no version)
 - `ci.yml`, job `board`: the tests of Chromium run in two parts and those of WebKit in four, each on a machine of its own. WebKit was stopped at its limit of 20 minutes with 480 tests, none of them red. No test is dropped: the parts together are all of them, and the time of a swap is still measured with no other test beside it.
 

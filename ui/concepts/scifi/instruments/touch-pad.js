@@ -21,7 +21,7 @@ export const look = {
     for (const { x, y, from } of own.values()) {
       const t = Math.max(0, now - from) / LONG;
       if (t >= 1) continue;
-      goes = true; g.globalAlpha = 1 - t; g.beginPath(); g.arc(x, y, 62 + 58 * t, 0, Math.PI * 2); g.stroke();
+      goes = true; g.globalAlpha = 1 - t; g.beginPath(); g.arc(x, y, 54 + 40 * t, 0, Math.PI * 2); g.stroke();
     }
     g.globalAlpha = 1;
     return goes;

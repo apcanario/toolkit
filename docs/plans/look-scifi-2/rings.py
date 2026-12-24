@@ -200,7 +200,7 @@ def instruments():
     hand = '<i class="v-hand" data-turn>' + svg("v-scope", '<path class="tri" d="M0 -64L7 -52H-7Z"/>', path("M0 -46V-22", "mark v-needle")) + "</i>"
     cross = "".join(arc(94, q * 90 + 14, q * 90 + 76) for q in range(4))
     # two rings round the finger: the outer one is as long as x, the inner one as y
-    aim = lambda k: svg(f"tp-ring {k}", circle(94, "void"), circle(94, "faint"), path(arc(84, -135, 135) + arc(56, -135, 135)), '<g class="tp-x">' + path(arc(84, -135, 135), "heavy", ' pathLength="100" stroke-width="13"') + '</g><g class="tp-y">' + path(arc(56, -135, 135), "heavy", ' pathLength="100" stroke-width="9"') + "</g>", path(ticks(18, 34, 90), "mark"), circle(6, "dot"))
+    aim = lambda k: svg(f"tp-ring {k}", circle(94, "void"), circle(94, "faint"), path(arc(84, -135, 135) + arc(56, -135, 135)), '<g class="tp-x">' + path(arc(84, -135, 135), "heavy", ' pathLength="100" stroke-width="11"') + '</g><g class="tp-y">' + path(arc(56, -135, 135), "heavy", ' pathLength="100" stroke-width="9"') + "</g>", path(ticks(18, 34, 90), "mark"), circle(6, "dot"))
     grip = svg("v-grip", circle(94, "void"), path(cross, "rim"), circle(20, "dot"))
     # the scale of a number is a piece of a large ring too, on its side: 76 high, as the box of the library
     S = 90
