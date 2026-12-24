@@ -13,7 +13,7 @@ const CHORDS = [[52, 57, 60, 65], [50, 58, 62, 65], [55, 58, 63, 70], [52, 55, 6
 // from the middle out: where the dots of a ring are at 0, and how many turns it makes in a second
 const RINGS = [[[0.1], 1 / 7], [[0.35, 0.85], 1 / 11], [[0.6], 1 / 9], [[0.05, 0.4], 1 / 15], [[0.24, 0.9], 1 / 21]];
 const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'], round = (n, of) => ((n % of) + of) % of, pitch = step => round(step, 12);
-const musics = new WeakMap();
+const HELD = 800, musics = new WeakMap(), late = new WeakMap(); // ms
 
 /** The value of voice k at a time, in stages. */
 function voice(k, t) {
@@ -69,8 +69,8 @@ export function begin(parts) {
   }
 }
 const all = m => { for (const go of m.loops) go(); };
-/** The drawing of a look on a part, now and from now on. */
-export function wear(part, look) { if (!musics.has(part)) begin([part]); KIND[part.dataset.part].wear(part, look); all(musics.get(part)); }
+/** The drawing of a look on a part, now and from now on. It is drawn a second time when a look that holds its colours back has them (esc: 0.7 s): a canvas does not change with them. */
+export function wear(part, look) { if (!musics.has(part)) begin([part]); KIND[part.dataset.part].wear(part, look); all(musics.get(part)); clearTimeout(late.get(part)); late.set(part, setTimeout(all, HELD, musics.get(part))); }
 /** Let the music of a part go, for some seconds or for as long as the page says (0: it stands). heard: what of it sounds, when the sound of the page is on. */
 export function go(part, seconds = GOES, heard = []) { const m = musics.get(part); if (!m) return; m.left = seconds; for (const name of heard) m.heard.add(name); all(m); }
 /** What a hand did, from partchange: the music goes, and what was picked sounds. */

@@ -1,9 +1,9 @@
 // rlx: lines, balls and a post, on whole dots.
 const DOT = 3, BALLS = ['coral', 'blue', 'brick-6', 'body-blue', 'brick-3'], INKS = [...BALLS, 'ink', 'keel', 'foam', 'on-body', 'light-on', 'sky-top', 'shade-target'];
-/** The canvas in whole dots, empty, and the inks of the look: a dot of it is DOT px of the page. Nothing while the tile is out of the page. */
+/** The canvas in whole dots, empty, and the inks of the look: a dot of it is DOT px of the page. Nothing while the tile is out of the page, or an ink is not there yet. */
 function pen(part, { w, h }) {
   const canvas = part.querySelector('canvas'), W = Math.ceil(w / DOT), H = Math.ceil(h / DOT), style = getComputedStyle(part), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()]));
-  if (W < 5 || H < 5 || !c[INKS[0]]) return [];
+  if (W < 5 || H < 5 || INKS.some(n => !c[n])) return [];
   if (canvas.width !== W) { canvas.width = W; canvas.style.width = `${W * DOT}px`; }
   if (canvas.height !== H) { canvas.height = H; canvas.style.height = `${H * DOT}px`; }
   const g = canvas.getContext('2d');

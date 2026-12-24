@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("page_i3", HERE.parent / "i3" / "build.py")
 pads = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(pads)
-pads.MANY |= {"mark", "item"}  # as many as the app has
+pads.MANY |= {"mark", "entry"}  # as many as the app has
 pan, board, UI, LIB = pads.pan, pads.board, pads.UI, pads.LIB
 
 ORDER = json.loads((UI / "gallery" / "board.json").read_text("utf-8"))

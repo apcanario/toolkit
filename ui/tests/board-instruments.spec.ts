@@ -322,13 +322,25 @@ for (const [part, name] of [['radar', 'Radar'], ['bloom', 'Bloom'], ['strip', 'S
   await expect(page.getByRole('button', { name: `${name} in all looks` })).toBeFocused();
 });
 
+test('a change of the mode in esc, which holds its colours back for 0.7 s: at rest the canvas has them too when they are there', async ({ page }) => {
+  await page.goto(`${FILE}?theme=esc&mode=dark`);
+  const c = page.locator('#played [data-cell="bloom"] canvas');
+  await page.locator('#played [data-cell="bloom"]').scrollIntoViewIfNeeded();
+  /** The light of the line that was played, 12 px before the playhead: white by night, a dark green by day. */
+  const light = () => c.evaluate((c: HTMLCanvasElement) => { const g = new OffscreenCanvas(c.width, c.height).getContext('2d', { willReadFrequently: true })!; g.drawImage(c, 0, 0); const d = g.getImageData(Math.round(c.width * 0.2), 0, 1, c.height).data; let dark = 0, white = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 220) { if (d[i] > 200) white++; else if (d[i] < 60 && d[i + 1] > 90) dark++; } return [dark > 6, white > 6]; });
+  await expect.poll(light, 'night').toEqual([false, true]);
+  await page.waitForTimeout(1000);
+  await page.locator('#mode').click();
+  await expect.poll(light, 'day').toEqual([true, false]);
+});
+
 test('the music of the radar, the bloom and the strip: they stand until a hand comes, go together, are silent until the sound is on, sleep out of view, and stand again', async ({ page }) => {
   await ear(page);
   await page.goto(`${FILE}?theme=ram`);
   await near(page);
   const radar = page.locator('#played [data-cell="radar"]'), picture = (part: string) => page.locator(`#played [data-cell="${part}"] canvas`).evaluate((c: HTMLCanvasElement) => c.toDataURL()), turn = async (x: number, y: number) => { const r = (await radar.boundingBox())!; await page.mouse.click(r.x + r.width * x, r.y + r.height * y); };
   await radar.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(500);
+  await page.waitForTimeout(1100);
   const rest = await picture('radar'), strip = await picture('strip');
   await page.waitForTimeout(400);
   expect(await picture('radar'), 'at rest').toBe(rest);

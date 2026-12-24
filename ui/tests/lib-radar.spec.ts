@@ -241,9 +241,9 @@ async function stand(page: Page, look: string, mode: string, part: Part) {
     host.dataset.mode = mode; host.style.cssText = `width:328px;height:${part === 'strip' ? 64 : 328}px`;
     const sheet = new CSSStyleSheet(); sheet.replaceSync([...await Promise.all(['lib/lib.css', `lib/instruments/${part}.css`, `${dir}/design/tokens.css`, `${dir}/components.css`, `${dir}/instruments/${part}.css`].map(css))].join('\n').replace(/@font-face\s*\{[^}]*\}/g, ''));
     root.adoptedStyleSheets = [sheet]; root.innerHTML = html.replace(/(data-el="(radar|bloom|strip)")/, '$1 data-part="$2" aria-label="It"');
-    for (const [name, many] of [['mark', 8], ['item', 5]] as const) { const one = root.querySelector(`[data-el="${name}"]`); for (let i = 1; one && i < many; i++) one.after(one.cloneNode(true)); }
+    for (const [name, many] of [['mark', 8], ['entry', 5]] as const) { const one = root.querySelector(`[data-el="${name}"]`); for (let i = 1; one && i < many; i++) one.after(one.cloneNode(true)); }
     root.querySelectorAll('[data-el="mark"]').forEach((m, i) => { m.setAttribute('aria-label', `Mark ${i + 1}`); m.setAttribute('type', 'button'); });
-    root.querySelectorAll('[data-el="item"]').forEach((m, i) => { m.prepend(notes[i] + ' '); m.toggleAttribute('data-other', i === 4); });
+    root.querySelectorAll('[data-el="entry"]').forEach((m, i) => { m.prepend(notes[i] + ' '); m.toggleAttribute('data-other', i === 4); });
     root.querySelectorAll('input').forEach(i => { i.type = 'range'; i.setAttribute('aria-label', i.dataset.el!); });
     document.body.append(host);
     const [kind, { look }, { mount }] = await Promise.all([import(`/lib/instruments/${part}.js`), import(`/${dir}/instruments/${part}.js`), import('/lib/core.js')]), own = root.querySelector('[data-part]') as HTMLElement;
@@ -327,7 +327,7 @@ test.describe('all looks', () => {
         const off = await share(page, rest, await shot(page));
         await stand(page, look, mode, 'strip');
         // the same note as a voice and as the bass, on a ruler with no chord
-        const strip = async (change: string) => { await page.evaluate(change => { const w = window as any; w.shadow.querySelectorAll('[data-el="item"]').forEach((e: Element, i: number) => e.toggleAttribute('data-other', change === 'bass' && i === 0)); w.own.dataset.on = change; }, change); await page.evaluate(change => { const w = window as any; w.drawn({ notes: [51], low: 40, high: 60, on: change === 'chord' ? (n: number) => n === 45 : () => false }); }, change); return shot(page); };
+        const strip = async (change: string) => { await page.evaluate(change => { const w = window as any; w.shadow.querySelectorAll('[data-el="entry"]').forEach((e: Element, i: number) => e.toggleAttribute('data-other', change === 'bass' && i === 0)); w.own.dataset.on = change; }, change); await page.evaluate(change => { const w = window as any; w.drawn({ notes: [51], low: 40, high: 60, on: change === 'chord' ? (n: number) => n === 45 : () => false }); }, change); return shot(page); };
         const plain = await strip('none'), chord = await share(page, plain, await strip('chord'), { grey: true, box: [80, 16, 50, 32] }), bass = await share(page, plain, await strip('bass'), { grey: true, box: [140, 14, 60, 36] });
         note(mode, look, { sides: +sides.toFixed(3), stage: +one.toFixed(3), line: +two.toFixed(4), focus: +focus.toFixed(3), off: +off.toFixed(3), chord: +chord.toFixed(3), bass: +bass.toFixed(3) });
         expect.soft(sides, `${look}: what was and what comes`).toBeGreaterThan(0.02);
@@ -380,7 +380,7 @@ test('the page: silent and at rest until a hand comes; a mark is turned in all l
   await page.setViewportSize({ width: 390, height: 844 });
   await songs(page);
   const draws = async (ms = 400) => { await page.evaluate(() => { (window as any).draws = {}; (window as any).asked = 0; }); await page.waitForTimeout(ms); return page.evaluate(() => (window as any).draws as Record<string, number>); };
-  await page.waitForTimeout(500);
+  await page.waitForTimeout(1200); // it is drawn again when a look that holds its colours back has them
   expect(await draws(), 'at rest').toEqual({});
   const box = (await page.locator(cell('esc', 'radar')).boundingBox())!;
   await page.mouse.click(box.x + box.width * 0.95, box.y + box.height / 2);
