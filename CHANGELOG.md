@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 — Step S15: rcl, the tenth real look (no version)
+- `ui/fronts/rcl/`: rcl, the app of the second brain. Flat dots, hairlines, thin Archivo beside Space Mono, one red point, and a sphere with a tilted ring. All 12 parts and all six instruments, light and dark. Which part comes from where, and each value that is not the one of the app: `docs/plans/s15/pairs.md`.
+- `docs/plans/s15/rcl.py` writes its tokens and markup, `docs/plans/s15/build.py` writes `rcl.html`, the page with this look alone, to play on a phone.
+- The switch bar holds ten apps. On a phone they fill two rows of five, so the mode switch stands at the end of the row of the playground systems (`--below` and `--few` in `dots()`). A site that has a `page.css` of its own needs the same rules.
+- Tests: `ui/test_rcl.py` is new. The tests that said "13 looks" or "nine apps" say "all looks" and count the folders.
+
 ## 2026-12-24 — Step EN: a place for engines (no version)
 - `engines/`: small modules that apps take by copy. `README.md` has the nine rules and how to add, take and change one. `check.mjs` holds them: the files, the interface file against the exports, no package, no colour, no font, no word for a person, no storage key of its own, a type for each argument. `each.mjs` runs one interface test against the web file and the native file, with a fake browser. `check.test.mjs` plants a fault for each rule.
 - `engines/random/`, the first one: `rng(seed)`, `pick`, `shuffle`. `docs/plans/en/four-originals.mjs` runs the code of esc, groovebox, rstr and 4rk4d3 beside it: 12 seeds, 100,000 numbers each, all equal.

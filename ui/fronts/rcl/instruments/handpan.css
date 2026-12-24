@@ -1,0 +1,10 @@
+/* rcl, the handpan: the sphere is the pan, and nine flat bodies stand in front of it. What is hit comes near: the body is full of a thin tone at once, and that goes away from the hand, smaller and smaller, until it is a point.
+   One small red point over the name says that a hand did it; a note of the app has none. Nothing leaves the body, so many notes at once are many quiet discs.
+   From the parts of this look: ../components.css, "The sphere", "Choice" (near is large) and "Card" (the red point is what is picked). */
+.name-of { font: 300 22px/1.1 var(--sans); letter-spacing: -.02em; }
+.sky-of > [data-pan] > .globe { width: 100%; height: 100%; overflow: hidden; border-radius: 50%; }
+.moon-of { display: grid; place-items: center; background: var(--bg); box-shadow: inset 0 0 0 1px var(--fg); font: 300 max(15px, var(--pan) * .056)/1 var(--sans); } .moon-of[data-centre] { font-weight: 200; font-size: calc(var(--pan) * .15); letter-spacing: -.04em; }
+.nm { position: relative; } .oct-of { margin-left: 2px; font: 400 max(12.500px, var(--pan) * .034)/1 var(--mono); letter-spacing: 0; color: var(--mut); }
+.fall { position: absolute; inset: 0; border-radius: 50%; background: color-mix(in srgb, var(--fg) 22%, var(--bg)); scale: 0; } .spark { position: absolute; left: calc(50% - 3.500px); top: 11%; width: 7px; height: 7px; border-radius: 50%; background: var(--red); scale: 0; }
+.moon-of[data-down] { box-shadow: inset 0 0 0 2px var(--fg); } .moon-of[data-down] > .fall { scale: .94; } .moon-of[data-down] > .spark { scale: 1; }
+.moon-of:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; } .moon-of:disabled { opacity: .36; cursor: default; } @media (hover: hover) { .moon-of:hover:not(:disabled, [data-down]) { box-shadow: inset 0 0 0 2px var(--fg); } }

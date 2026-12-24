@@ -1,0 +1,49 @@
+:host {
+  --bg: #efeee9;
+  --fg: #101014;
+  --red: #d8433f;
+  --dot: #d8433f;
+  --line: rgba(16, 16, 20, .15);
+  --mut: rgba(16, 16, 20, .59);
+  --soft: rgba(16, 16, 20, .05);
+  --a1: #e0457b;
+  --a2: #c98a00;
+  --a3: #0a9a6e;
+  --a4: #e8742c;
+  --a5: #e23d3d;
+  --a6: #7b3fe4;
+  --a7: #4a5f8a;
+  --a8: #1f6fa8;
+  --a9: #8a7a55;
+  --sans: "rcl/Archivo", system-ui, sans-serif;
+  --mono: "rcl/Space Mono", ui-monospace, monospace;
+  --t-mono: 12.5px;
+  --t-text: 15px;
+  --t-row: 16px;
+  --t-head: 26px;
+  --edge: 12px;
+  --hair: 1px;
+  --hit: 44px;
+  --touch: 120ms;
+  --ease: 600ms;
+  --slow: 1200ms;
+  --e: cubic-bezier(.22, .61, .36, 1);
+}
+:host([data-mode="dark"]) {
+  --bg: #0c0c11;
+  --fg: #eeede8;
+  --red: #ff6b6b;
+  --dot: #ff6b6b;
+  --line: rgba(238, 237, 232, .16);
+  --mut: rgba(238, 237, 232, .58);
+  --soft: rgba(238, 237, 232, .06);
+  --a1: #ff9fb2;
+  --a2: #e9c46a;
+  --a3: #2fc49a;
+  --a4: #f4a261;
+  --a5: #ff6b6b;
+  --a6: #aa75e9;
+  --a7: #8d9bb8;
+  --a8: #6ea8cc;
+  --a9: #d9c9a0;
+}

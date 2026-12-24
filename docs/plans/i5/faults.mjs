@@ -3,7 +3,7 @@
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const JS = 'lib/instruments/dial.js', CSS = 'lib/instruments/dial.css', METER = 'lib/instruments/meter.js', PAGE = 'page', LOOKS = 'the 13 looks';
+const JS = 'lib/instruments/dial.js', CSS = 'lib/instruments/dial.css', METER = 'lib/instruments/meter.js', PAGE = 'page', LOOKS = 'all looks';
 export const FAULTS = [
   { name: 'up is less', file: JS, from: '(f.last - e.clientY)', to: '(e.clientY - f.last)' },
   { name: 'all of it is 200 px', file: JS, from: 'const WAY = 220', to: 'const WAY = 200' },

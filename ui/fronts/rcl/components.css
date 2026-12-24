@@ -1,0 +1,162 @@
+/* rcl: flat dots with no shading, on one ground. What is near is large and full, what is far is small and faint, and what is in front covers what is behind: that is all the depth there is. Two tones for each mode and one red point,
+   the thing that is picked. Any other colour is only on a square of 7 px and on a large point. Hairlines, square corners, circles. Thin Archivo, Space Mono for what is counted. All moves are slow and go out softly (--e).
+   The signature is the sphere with its tilted ring. The drawings: docs/plans/s15/rcl.py; where each part comes from: docs/plans/s15/pairs.md. */
+@font-face { font-family: "rcl/Archivo"; font-weight: 200; font-display: swap; src: url(fonts/archivo-latin-200-normal.woff2) format("woff2"); }
+@font-face { font-family: "rcl/Archivo"; font-weight: 300; font-display: swap; src: url(fonts/archivo-latin-300-normal.woff2) format("woff2"); }
+@font-face { font-family: "rcl/Archivo"; font-weight: 400; font-display: swap; src: url(fonts/archivo-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "rcl/Space Mono"; font-weight: 400; font-display: swap; src: url(fonts/space-mono-latin-400-normal.woff2) format("woff2"); }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; -webkit-tap-highlight-color: transparent; }
+i { display: block; font-style: normal; pointer-events: none; }
+button, summary { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.tile, .reader, .status { font: 300 var(--t-text)/1.4 var(--sans); color: var(--fg); -webkit-font-smoothing: antialiased; }
+.tile { container-type: size; position: relative; overflow: hidden; background: var(--bg); }
+/* the edge of a tile is a hairline, over what is drawn: a sphere goes out of the picture and not out of the tile */
+.tile::before { content: ""; position: absolute; z-index: 4; inset: 0; border: var(--hair) solid var(--line); pointer-events: none; }
+.k { font: 400 var(--t-mono)/1.3 var(--mono); letter-spacing: .04em; color: var(--mut); }
+.h { font: 300 var(--t-head)/1.1 var(--sans); letter-spacing: -.02em; }
+.mu { color: var(--mut); line-height: 1.32; text-wrap: pretty; }
+:is(button, summary, input):focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+/* ---- The sphere. Two tones and no more: what is in front, and what is behind (--back) ---- */
+.tile, .reader { --back: color-mix(in srgb, var(--fg) 34%, var(--bg)); }
+.globe { display: block; overflow: visible; fill: none; stroke: var(--fg); }
+.globe .pt { stroke-linecap: round; }
+.rim, .ring, .tie { stroke-width: 1px; vector-effect: non-scaling-stroke; } .rim { opacity: .55; } .far { stroke: var(--back); }
+.tie { opacity: .5; } .now { fill: var(--dot); stroke: none; }
+.a1 { --c: var(--a1); } .a2 { --c: var(--a2); } .a3 { --c: var(--a3); } .a4 { --c: var(--a4); } .a6 { --c: var(--a6); } .a8 { --c: var(--a8); }
+.pt:is(.a1, .a2, .a3, .a4, .a6, .a8) { stroke: var(--c); }
+.sq { flex: none; width: 7px; height: 7px; background: var(--c); transition: scale var(--ease) var(--e), background var(--ease) var(--e); }
+
+/* ---- Button. A line round a mono word; the main one is full. Play is a body with its ring: when it plays the body is full and its moon is red ---- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: var(--hit); padding: 0 16px; border: var(--hair) solid var(--fg); font: 400 var(--t-mono)/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; transition: background var(--ease) var(--e), color var(--ease) var(--e), border-color var(--ease) var(--e); }
+.btn.pri { background: var(--fg); color: var(--bg); }
+@media (hover: hover) { .btn:hover:not(:disabled, [aria-disabled="true"]) { background: var(--fg); color: var(--bg); } .btn.pri:hover:not(:disabled, [aria-disabled="true"]) { background: none; color: var(--fg); } }
+.btn:active:not(:disabled, [aria-disabled="true"]) { background: var(--fg); color: var(--bg); transition-duration: var(--touch); } .btn.pri:active:not(:disabled, [aria-disabled="true"]) { background: none; color: var(--fg); }
+:is(.btn, .icon):is(:disabled, [aria-disabled="true"]) { cursor: default; opacity: .32; } .btn.pri:disabled { background: none; color: var(--fg); }
+/* the red point of what is on */
+.rep::before, .tab::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--dot); scale: 0; margin-right: -14px; transition: scale 900ms var(--e), margin 900ms var(--e); } .rep[aria-pressed="true"]::before { scale: 1; margin-right: 0; } .rep[aria-pressed="false"], .rep:not([aria-pressed]) { border-color: var(--line); }
+.btn[aria-busy="true"] { position: relative; cursor: progress; } .btn[aria-busy="true"]::after { content: ""; position: absolute; left: 0; bottom: 3px; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: var(--dot); animation: travel 2.4s var(--e) infinite alternate; }
+@keyframes travel { to { left: calc(100% - 19px); } }
+.keys { padding: var(--edge); display: grid; grid-template: minmax(0, 1fr) var(--hit) var(--hit) / 1.4fr 1fr; gap: 6px; }
+.keys > .btn { padding: 0 4px; letter-spacing: 0; } .keys > .pri { grid-area: 2 / 1 / 3 / 3; letter-spacing: .08em; }
+.planet { position: relative; grid-area: 1 / 1 / 2 / 3; place-self: center; width: min(100%, 210cqh); height: 100%; max-height: 116px; } .planet > svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--fg); }
+.body { stroke-width: 1px; vector-effect: non-scaling-stroke; fill: var(--bg); transition: fill var(--ease) var(--e); } .go, .hold { stroke: none; fill: var(--fg); transition: fill var(--ease) var(--e); } 
+.hold, .planet[aria-pressed="true"] .go { visibility: hidden; } .planet[aria-pressed="true"] .hold { visibility: visible; fill: var(--bg); } .planet[aria-pressed="true"] .body, .planet:active:not(:disabled) .body { fill: var(--fg); } .planet:active:not(:disabled) :is(.go, .hold) { fill: var(--bg); transition-duration: var(--touch); }
+.planet:active .body { transition-duration: var(--touch); } .planet:disabled { opacity: .32; cursor: default; }
+@media (hover: hover) { .planet:hover:not(:disabled) .body { fill: var(--soft); } .planet[aria-pressed="true"]:hover .body { fill: var(--fg); } .planet:hover:not(:disabled) .far { stroke: var(--fg); } }
+.planet[aria-busy="true"] .ring { stroke-dasharray: 2 5; }
+/* the ring goes round the body: where it is in front of a full one it is the ground */
+.planet .over { stroke: var(--bg); stroke-width: 1.500px; visibility: hidden; } .planet:is([aria-pressed="true"], :active:not(:disabled)) .over { visibility: visible; }
+
+/* ---- Choice. One of three: three bodies on one thread, far, nearer and near; the picked one is the red point. Of many: the filter, a square of its colour that is empty when it is off ---- */
+.picks { display: grid; grid-template-rows: minmax(0, 1fr) 62px; padding: 4px 5px 0; }
+.rank, .set { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rank::before { content: ""; position: absolute; left: 16.600%; right: 16.600%; top: calc(50% - 12px); height: 1px; background: var(--fg); }
+.size { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 6px; line-height: 18px; --r: min(9cqw, 7cqh); } .s2 { --r: min(15cqw, 14cqh); } .s3 { --r: min(23cqw, 25cqh); }
+.size > i { position: absolute; left: 50%; top: calc(50% - 12px); width: var(--r); height: var(--r); translate: -50% -50%; border-radius: 50%; border: 1px solid var(--fg); background: var(--bg); transition: background var(--ease) var(--e), border-color var(--ease) var(--e), scale var(--ease) var(--e); }
+.size[aria-checked="true"] { font-weight: 400; } .size[aria-checked="true"] > i { background: var(--dot); border-color: var(--dot); }
+.size:not([aria-checked="true"]) { color: var(--mut); }
+.size:active:not(:disabled) > i { background: var(--fg); border-color: var(--fg); transition-duration: var(--touch); } @media (hover: hover) { .size:hover:not(:disabled, [aria-checked="true"], :active) > i { scale: 1.18; } }
+.set { border-top: var(--hair) solid var(--line); margin: 0 -5px; padding: 0 5px; } .fl { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; line-height: 18px; transition: color var(--ease) var(--e); } .fl .sq { order: -1; width: 9px; height: 9px; }
+.fl:not([aria-pressed="true"]) { color: var(--mut); } .fl:not([aria-pressed="true"]) > .sq { background: transparent; box-shadow: inset 0 0 0 1.500px var(--c); } .fl:active:not(:disabled) { background: var(--soft); } .fl:active:not(:disabled) > .sq { scale: 1.5; transition-duration: var(--touch); }
+@media (hover: hover) { .fl:hover:not(:disabled) { background: var(--soft); } }
+:is(.size, .fl, .turn, .tab):disabled { opacity: .36; cursor: default; }
+:is(.size, .fl, .turn, .head, .tab):focus-visible { outline-offset: -4px; }
+
+/* ---- Switch. The half-filled circle of the app's mode switch: it rolls along its thread by half a turn, and it is full when it is on ---- */
+.turns { display: flex; flex-direction: column; } .turn { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 var(--edge); font-size: clamp(15px, 9.500cqw, 19px); text-align: left; } .turn + .turn { border-top: var(--hair) solid var(--line); }
+.way { position: relative; flex: none; width: 52px; height: 22px; } .way::before { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - .5px); height: 1px; background: var(--fg); }
+.moon { position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--fg); background: linear-gradient(90deg, var(--fg) 50%, var(--bg) 50%) 100% 0 / 200% 100%; transition: translate 900ms var(--e), rotate 900ms var(--e), background-position 900ms var(--e); }
+.turn[aria-checked="true"] .moon { translate: 30px 0; rotate: 180deg; background-position: 0 0; }
+.turn:active:not(:disabled) .moon { outline: 1px solid var(--red); outline-offset: 3px; } @media (hover: hover) { .turn:hover:not(:disabled) { background: var(--soft); } }
+
+/* ---- Slider. The value comes nearer: at the least it is a point far away, at the most a sphere in front. Its middle is the red point, and that is where the finger is ---- */
+.reach { position: absolute; inset: 0; --u: min(40cqh, 96px); --in: calc(var(--edge) + 14px); --x: calc(var(--in) + (100cqw - 2 * var(--in)) * var(--at)); --line-y: calc(var(--u) / 2 + 8px); }
+.reach > .k { position: absolute; left: var(--edge); top: var(--edge); } .n { font: 200 54px/.9 var(--sans); letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.reach > .n { position: absolute; left: calc(var(--edge) - 2px); top: 32px; font-size: min(33cqh, 32cqw); white-space: nowrap; }
+.thread { position: absolute; left: var(--in); right: var(--in); bottom: var(--line-y); height: 1px; background: linear-gradient(90deg, var(--fg) calc(var(--at) * 100%), var(--mut) 0); }
+.thread::before, .thread::after { content: ""; position: absolute; top: -2px; left: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--fg); } .thread::after { left: auto; right: -4px; top: -4px; width: 9px; height: 9px; border: 1px solid var(--fg); background: var(--bg); }
+.near { position: absolute; left: var(--x); bottom: var(--line-y); width: var(--u); height: var(--u); translate: -50% 50%; scale: calc(.26 + .74 * var(--at)); border-radius: 50%; } .near::before { content: ""; position: absolute; inset: 4%; border-radius: 50%; background: var(--bg); } .near .rim { opacity: 1; }
+/* what is far has no points: they would be one grey */
+.near .pts { opacity: clamp(0, (var(--at) - .22) * 8, 1); } .near > .globe { position: relative; width: 100%; height: 100%; }
+.core { position: absolute; left: var(--x); bottom: var(--line-y); width: 14px; height: 14px; translate: -50% 50%; border-radius: 50%; background: var(--red); transition: scale var(--ease) var(--e); }
+.pull { position: absolute; left: var(--edge); right: var(--edge); bottom: 0; width: calc(100% - 2 * var(--edge)); height: calc(var(--u) + 16px); -webkit-appearance: none; appearance: none; background: none; cursor: pointer; } .pull::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: calc(var(--u) + 16px); background: none; } .pull::-moz-range-thumb { width: 28px; height: 100%; border: 0; background: none; }
+.pull:focus-visible { outline-offset: -5px; } .reach:has(.pull:active:not(:disabled)) .core { scale: 1.6; transition-duration: var(--touch); } .reach:has(.pull:disabled) { opacity: .36; } .pull:disabled { cursor: default; }
+
+/* ---- Tabs. The bar of sections at the foot: the red point beats at the one where one is. Over it, that time as bodies: a day is one, a week is seven with three that are free, a year goes round ---- */
+.sections { display: flex; flex-direction: column-reverse; justify-content: flex-start; } .nav { flex: none; order: -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 48px; border-top: var(--hair) solid var(--line); }
+.tab { display: flex; align-items: center; justify-content: center; gap: 6px; font: 400 13px/1 var(--mono); color: var(--mut); transition: color 800ms var(--e); } .tab[aria-selected="true"] { color: var(--fg); } .tab[aria-selected="true"]::before { scale: 1; margin-right: 0; animation: beat 3.600s ease-in-out infinite; } .tab::before { outline: 1px solid transparent; width: 6px; height: 6px; margin-right: -12px; }
+@keyframes beat { 0%, 40% { outline-color: var(--dot); outline-offset: 0; } 85%, 100% { outline-color: transparent; outline-offset: 5px; } }
+.tab:active:not(:disabled) { background: var(--fg); color: var(--bg); transition-duration: var(--touch); } @media (hover: hover) { .tab:hover:not(:disabled, :active) { color: var(--fg); background: var(--soft); } }
+.view { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; padding: 8px var(--edge) 10px; } .view > .h { font-size: min(26px, 14.500cqw); white-space: nowrap; } .view > .mu { padding-top: 3px; font-size: 14px; }
+.art { width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--fg); stroke-width: 1px; padding-bottom: 6px; } .art * { vector-effect: non-scaling-stroke; } .art .orbit { opacity: .55; } .art .full { fill: var(--fg); } .art .free, .art .gap { fill: var(--bg); }
+
+.icon[aria-busy="true"] { cursor: progress; } .icon[aria-busy="true"] > * { opacity: 0; } .icon[aria-busy="true"]::after { content: ""; grid-area: 1 / 1; width: 9px; height: 9px; border-radius: 50%; background: var(--red); animation: breathe 2.400s ease-in-out infinite; }
+
+/* ---- Sheet. The reader: it comes from the right on a wide page, from the foot on a phone, and stands on a line. In the tile it stands in front of the sphere and covers half of it ---- */
+.door { display: grid; grid-template-rows: minmax(0, 1fr) var(--hit); gap: 10px; padding: 0 var(--edge) var(--edge); } .door > .btn { padding: 0 8px; }
+.sky { position: relative; margin: 0 calc(-1 * var(--edge)); overflow: hidden; border-bottom: var(--hair) solid var(--line); } .sun { position: absolute; left: 50%; top: 50%; width: min(66cqh, 92cqw); aspect-ratio: 1; translate: -50% -48%; }
+.leaf { position: absolute; inset: 14% 0 0 52%; padding: 16px 12px; border: solid var(--fg); border-width: 1px 0 0 1px; background: var(--bg); transition: translate 1100ms var(--e); } .leaf > i { height: 1px; margin-bottom: 11px; background: var(--mut); } .leaf > :first-child { width: 7px; height: 7px; border-radius: 50%; background: var(--dot); } .leaf > :last-child { width: 60%; }
+.door:has(.btn:active) .leaf { translate: -24% 0; } @media (hover: hover) { .door:has(.btn:hover) .leaf { translate: -24% 0; } }
+.reader { position: fixed; inset: 0 0 0 auto; width: min(520px, 44vw); max-width: none; height: 100%; max-height: none; padding: 0 0 env(safe-area-inset-bottom); border: 0; border-left: 1px solid var(--fg); background: var(--bg); overflow-y: auto; overscroll-behavior: contain; translate: 102% 0; transition: translate 1100ms var(--e), display 1100ms allow-discrete, overlay 1100ms allow-discrete; }
+.reader[open] { display: grid; grid-template: auto auto minmax(120px, 1fr) / minmax(0, 1fr) auto; translate: 0 0; } @starting-style { .reader[open] { translate: 102% 0; } }
+.reader::backdrop { background: color-mix(in srgb, var(--bg) 78%, transparent); opacity: 0; transition: opacity 1100ms var(--e), display 1100ms allow-discrete, overlay 1100ms allow-discrete; } .reader[open]::backdrop { opacity: 1; } @starting-style { .reader[open]::backdrop { opacity: 0; } }
+.reader > .h { padding: 22px 20px 18px; font-size: clamp(34px, 9vw, 44px); } .reader > .btn { align-self: center; margin: 0 20px 0 0; }
+.reader::after { content: none; } .read { grid-column: 1 / 3; display: grid; justify-items: start; gap: 10px; padding: 22px 20px 26px; border-top: var(--hair) solid var(--line); } .read > p { max-width: 32em; margin-bottom: 16px; font-size: 18px; } .read > .k { text-transform: uppercase; letter-spacing: .12em; }
+.q, .big { width: 100%; border: 0; border-bottom: 1px solid var(--fg); border-radius: 0; background: none; color: var(--fg); font: 200 30px/1.2 var(--sans); letter-spacing: -.02em; caret-color: var(--red); -webkit-appearance: none; appearance: none; transition: border-color var(--ease) var(--e), box-shadow var(--ease) var(--e); } .q { min-height: 52px; margin-bottom: 14px; }
+:is(.q, .big):focus-visible { border-color: var(--red); } :is(.q, .big):disabled { opacity: .36; }
+.rise-of { grid-column: 1 / 3; position: relative; overflow: hidden; } .rise-of > .globe { position: absolute; left: 50%; top: 10px; width: min(100% - 20px, 460px); translate: -50% 0; }
+@media (max-width: 899px) { .reader { inset: auto 0 0; width: 100%; height: 92vh; height: 92dvh; border-left: 0; border-top: 1px solid var(--fg); translate: 0 102%; } @starting-style { .reader[open] { translate: 0 102%; } } }
+
+/* ---- Disclosure. A line, a mono word, a plus. The full disc gets empty, and a ring opens round it ---- */
+.folds { display: flex; flex-direction: column; } .fold { flex: none; } .fold + .fold { border-top: var(--hair) solid var(--line); } .fold[open] { flex: 1; min-height: 0; } .fold:not([open]):has(+ .fold:not([open])), .fold:not([open]) + .fold:not([open]) { flex: 1; }
+.head { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 var(--edge); font: 400 13px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; list-style: none; } .fold:not([open]) > .head { height: 100%; } .head::-webkit-details-marker { display: none; }
+.head::after { content: "+" / ""; margin-left: auto; font-size: 17px; letter-spacing: 0; } .fold[open] > .head::after { content: "–" / ""; }
+.disc { order: -1; position: relative; flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); transition: background 1s var(--e), scale 1s var(--e); } .disc > i { position: absolute; inset: 4px -6px; border: 1px solid var(--fg); border-radius: 50%; rotate: -20deg; scale: 0; transition: scale 1s var(--e); }
+.fold[open] .disc { background: transparent; } .fold[open] .disc > i { scale: 1; }
+.head:active { background: var(--fg); color: var(--bg); } .head:active .disc { background: var(--bg); } @media (hover: hover) { .head:hover:not(:active) { background: var(--soft); } .head:hover .disc { scale: 1.2; } }
+.open-of { display: flex; gap: 16px; height: calc(100cqh - 93px); overflow: hidden; } .told { flex: 1; padding: 2px var(--edge) 8px; line-height: 1.32; text-wrap: pretty; transition: opacity 1200ms var(--e); } @starting-style { .fold[open] .told { opacity: 0; } } .side { display: none; }
+
+/* ---- Pager. Each page is a stop on the ring, in front of the sphere: one that is behind is full, one to come is empty, and the red point goes round to the one where one is ---- */
+.pages { position: absolute; inset: 0; display: grid; grid-template: minmax(0, 1fr) var(--hit) / 52px minmax(0, 1fr) 52px; }
+.system { --R: min(34cqw, 30cqh); grid-area: 1 / 1 / 2 / 4; position: relative; } .system > .globe { position: absolute; left: 50%; top: 53%; width: calc(var(--R) * 2.180); translate: -50% -50%; } .system .ring { stroke-width: 1px; }
+.system > i { --t: calc(166deg - 38deg * (var(--k) - 1)); --z: sin(var(--t)); position: absolute; left: calc(50% + var(--R) * (cos(var(--t)) * 1.034 + var(--z) * .144)); top: calc(53% + var(--R) * (var(--z) * .395 - cos(var(--t)) * .376)); width: 15px; height: 15px; border-radius: 50%; translate: -50% -50%; scale: calc(.6 + .4 * var(--z)); border: 1px solid var(--fg); background: var(--fg); }
+.p1 { --k: 1; } .p2 { --k: 2; } .p3 { --k: 3; } .p4 { --k: 4; } .p5 { --k: 5; } .pages[data-at="1"] :is(.p2, .p3, .p4, .p5), .pages[data-at="2"] :is(.p3, .p4, .p5), .pages[data-at="3"] :is(.p4, .p5), .pages[data-at="4"] .p5 { background: var(--bg); }
+.pages[data-at="1"] .here { --k: 1; } .pages[data-at="2"] .here { --k: 2; } .pages[data-at="3"] .here { --k: 3; } .pages[data-at="4"] .here { --k: 4; } .pages[data-at="5"] .here { --k: 5; }
+.system > .here { transition: left var(--slow) var(--e), top var(--slow) var(--e), scale var(--slow) var(--e); width: 21px; height: 21px; border-color: var(--dot); background: var(--dot); }
+.pages > .k { align-self: center; text-align: center; color: var(--fg); white-space: nowrap; font-size: 13px; } .icon { display: grid; place-items: center; min-width: var(--hit); min-height: var(--hit); } .pages > .icon { width: 100%; height: 100%; } .arrow { width: 24px; height: 12px; fill: none; stroke: currentColor; transition: translate var(--ease) var(--e); } .on-of > .arrow { rotate: 180deg; }
+.icon:active:not([aria-disabled="true"], :disabled) { background: var(--fg); color: var(--bg); } .icon:focus-visible { outline-offset: -4px; } @media (hover: hover) { .icon:hover:not([aria-disabled="true"], :active, :disabled) { background: var(--soft); } }
+
+/* ---- Field. The line of the search: thin letters on one hairline. What is wrong has the red line and the red point ---- */
+.ask { position: absolute; inset: var(--edge); display: grid; grid-template: auto minmax(0, 1fr) 24px / minmax(0, 1fr); align-items: end; } .ask > label { text-transform: uppercase; letter-spacing: .12em; } .big { align-self: stretch; min-height: 0; height: 100%; font-size: min(62cqh, 74cqw); line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums; } .ask > p { white-space: nowrap; }
+.big[aria-invalid="true"] { border-color: var(--red); box-shadow: 0 1px 0 var(--red); } .big:read-only:not(:disabled) { border-bottom-style: dashed; } .wrong { color: var(--fg); letter-spacing: 0; } .wrong::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: var(--red); } .ask:has(.wrong:not([hidden])) > p:not(.wrong) { display: none; }
+/* the thread has a point for each day that one can write */
+.big { background: radial-gradient(circle, var(--fg) 1.300px, transparent 1.800px) 0 100% / calc(100% / 31) 9px repeat-x; padding-bottom: 6px; }
+@media (hover: hover) { .big:hover:not(:focus-visible, :disabled) { box-shadow: 0 1px 0 var(--fg); } }
+
+/* ---- Card. The picked point and what is said of it. The sphere comes up behind the words, and thin lines go from the picked point to other points ---- */
+.peek { position: relative; padding: var(--edge) var(--edge) 0; } .peek > .k { display: flex; align-items: center; gap: 8px; } .peek > .k > .sq { order: -1; } .peek > .h { margin: 7px 0 5px; font-size: min(26px, 15.500cqw); white-space: nowrap; } .peek > .mu { font-size: 14px; }
+.in-view { position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); } .world { position: relative; overflow: hidden; margin-top: 8px; } .world > .globe { position: absolute; left: 50%; top: 2px; width: 104cqw; translate: -50% 0; }
+
+/* ---- Row. A square of its colour, a thin name, mono at the right. The one of now has the red point ---- */
+.ls { position: absolute; inset: 0; display: grid; grid-auto-rows: 1fr; list-style: none; } .line { display: flex; align-items: center; gap: 10px; padding: 0 var(--edge); font-size: var(--t-row); white-space: nowrap; transition: padding 700ms var(--e); } .line + .line { border-top: var(--hair) solid var(--line); } .line > .k { margin-left: auto; letter-spacing: 0; }
+.line[aria-current="true"] { font-weight: 400; } .line[aria-current="true"] > .k { color: var(--fg); } .line[aria-current="true"] > .sq { width: 11px; height: 11px; margin: 0 -2px; border-radius: 50%; background: var(--dot); }
+
+/* ---- Toast. The status line, with the point of the loading. In the tile the red point goes into the empty body, and the body is full: it is saved ---- */
+.flow { position: relative; } .flow::before { content: ""; position: absolute; left: 4px; right: 20px; top: 50%; height: 1px; background: var(--fg); } .stop { --d: min(56cqh, 44cqw); position: absolute; right: 8px; top: calc(50% - var(--d) / 2); width: var(--d); height: var(--d); border-radius: 50%; border: 1px solid var(--fg); background: var(--bg); transition: background var(--slow) var(--e); }
+.trip { position: absolute; left: 11px; top: 50%; width: 15px; height: 15px; border-radius: 50%; translate: -50% -50%; background: var(--dot); transition: left var(--slow) var(--e); } .tile:has(+ [data-el="toast"] :popover-open) .trip, [data-el="toast"]:has(:popover-open) ~ .tile .trip { left: calc(100% - 8px - min(56cqh, 44cqw) / 2); } .tile:has(+ [data-el="toast"] :popover-open) .stop, [data-el="toast"]:has(:popover-open) ~ .tile .stop { background: var(--fg); }
+.status { position: fixed; inset: auto auto var(--foot, 0px) 0; width: 100%; max-width: none; align-items: center; gap: 12px; min-height: 60px; padding: 8px 8px 8px 20px; border: 0; border-top: 1px solid var(--fg); background: var(--bg); color: var(--fg); opacity: 0; translate: 0 18px; transition: opacity 700ms var(--e), translate 900ms var(--e), display 900ms allow-discrete, overlay 900ms allow-discrete; }
+.status:popover-open { display: flex; opacity: 1; translate: 0 0; } @starting-style { .status:popover-open { opacity: 0; translate: 0 18px; } } .status > span { flex: 1; font: 400 13px/1.3 var(--mono); } .load { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--dot); animation: breathe 2.400s ease-in-out infinite; } @keyframes breathe { 50% { scale: 1.8; } } .shut { width: 14px; height: 14px; fill: none; stroke: currentColor; }
+@media (min-width: 720px) { .status { left: 32px; bottom: calc(var(--foot, 0px) + 24px); width: 460px; border: 1px solid var(--fg); } }
+
+/* ---- Tiles with more room ---- */
+@container (min-width: 200px) { .keys > .btn { letter-spacing: .08em; } .keys { --edge: 16px; gap: 8px; } .fl { flex-direction: row; } .size { font-size: 16px; } }
+@container (min-width: 270px) {
+  .view { grid-template: 1fr auto auto 1fr / 1.25fr 1fr; column-gap: 16px; padding: 14px 20px; } .view > .art { grid-area: 1 / 2 / 5 / 3; padding: 0; } .view > .h { grid-row: 2; font-size: min(9.400cqw, 25cqh, 52px); } .view > .mu { grid-row: 3; font-size: clamp(14px, 5cqw, 16px); }
+  .reach { --u: min(62cqh, 150px); }
+  .side { display: block; flex: none; height: 118%; } .told { padding-right: 0; font-size: 17px; }
+  .in-view { grid-template: 1fr / 1.1fr 1fr; } .peek { align-self: center; padding: 16px 0 16px 20px; } .peek > .h { font-size: min(10cqw, 25cqh, 52px); margin: 10px 0 8px; } .peek > .mu { font-size: 16px; } .world { margin: 0; } .world > .globe { left: 2%; top: 50%; width: auto; height: 108cqh; translate: 0 -50%; }
+  .big { font-size: min(66cqh, 40cqw); } .line { padding: 0 20px; font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after, .reader::backdrop { transition: none !important; animation: none !important; } .reader, .status { translate: none !important; } }

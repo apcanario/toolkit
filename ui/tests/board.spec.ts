@@ -368,13 +368,13 @@ test('one part in all looks: a list at 390 px and a grid at 1440 px, each tile i
   }
 });
 
-test('one part in all looks: the tiles of the nine apps are on one screen at 1440 px, and the playground systems come after them', async ({ page }) => {
+test('one part in all looks: the tiles of the apps are on one screen at 1440 px, and the playground systems come after them', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${FILE}?part=button`);
   await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);
   const names = page.locator('#compare-list .name');
   expect(await names.evaluateAll(all => all.map(e => (e as HTMLButtonElement).value))).toEqual(LOOKS);
-  for (let i = 0; i < 9; i++) await expect(names.nth(i)).toBeInViewport({ ratio: 1 });
+  for (let i = 0; i < APPS.length; i++) await expect(names.nth(i)).toBeInViewport({ ratio: 1 });
 });
 
 test('one part in all looks: the tiles are live, one mode for all, and the board is as before after it', async ({ page }) => {

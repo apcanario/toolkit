@@ -1,0 +1,11 @@
+/* rcl, the harmony pad: each note is a circle of the sphere, seen from the side: a note that fits the chord has large points, a note between has small ones. The hand turns it from side to side. Under a finger the points of the
+   note are red, and one thin ring is round the finger.
+   From the parts of this look: ../components.css, "The sphere" and "Card" (red is what is picked). */
+.chord-of { display: flex; align-items: center; justify-content: space-between; padding: 0 2px; white-space: nowrap; } .is-now { font: 200 38px/40px var(--sans); letter-spacing: -.04em; } .is-next { font-size: 13px; } .is-next::before { content: "next "; }
+.plane { background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); } .plane > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.round { display: flex; align-items: center; padding: 0 9px; font: 400 12.500px/1 var(--mono); color: var(--fg); white-space: nowrap; } .round > .nm { padding: 2px 4px; background: var(--bg); } .round[data-wide] { color: var(--fg); font: 300 19px/1 var(--sans); }
+.round[data-hit] > .nm { color: var(--fg); box-shadow: 0 1.500px 0 var(--red); } .round[data-chosen] > .nm { outline: 2px solid var(--red); outline-offset: 1px; }
+.hand { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 62px; height: 62px; translate: -50% 50%; border-radius: 50%; border: 1.500px solid var(--fg); display: none; } .hand[data-down] { display: block; }
+[data-focus] .plane { outline: 2px solid var(--red); outline-offset: 3px; } [data-focus] .plane::after { content: ""; position: absolute; background: var(--red); border-radius: 50%; width: 12px; height: 12px; }
+[data-focus="x"] .plane::after { left: calc(var(--x) * (100% - 12px)); bottom: 2px; } [data-focus="y"] .plane::after { right: 2px; bottom: calc(var(--y) * (100% - 12px)); }
+.sky-of[aria-disabled="true"] .plane { opacity: .4; }

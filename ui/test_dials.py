@@ -1,4 +1,4 @@
-"""The page of the dials is the one that its sources give, and each of the 13 looks holds the files of the dial, the number, the fader and the meter, with a place for each element."""
+"""The page of the dials is the one that its sources give, and each look holds the files of the dial, the number, the fader and the meter, with a place for each element."""
 import json
 import re
 import subprocess

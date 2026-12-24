@@ -235,11 +235,13 @@ def switches(board: Board, current: str = "", href=None) -> str:
 
 def dots(board: Board, dark: str = ':root[data-mode="dark"]') -> str:
     """The numbers of the switch bar, and the colours of the dots in both modes. On a phone the apps and the mode switch share two rows (--rows),
-    and the concepts come under them, beside their name (--more: the rows of it)."""
+    and the concepts come under them, beside their name (--few in a row, --more: the rows of it)."""
     m = sum(k.invented for k in board.looks.values())
     n = len(board.looks) - m
     cols = min(5, max(3, (n + 2) // 2))
-    return f":root{{--n:{n};--m:{m};--cols:{cols};--rows:{-(-(n + 1) // cols)};--more:{-(-m // (cols - 1))}}}\n" + "\n".join(
+    below = int(m > 0 and n % cols == 0)  # the apps fill their rows: the mode switch stands at the end of the row of the concepts
+    few = min(4, cols - 1)  # the concepts of one row: a name needs its width beside the name of the group
+    return f":root{{--n:{n};--m:{m};--cols:{cols};--rows:{-(-(n + 1 - below) // cols)};--below:{below};--few:{few};--more:{-(-m // few)}}}\n" + "\n".join(
         "".join(f'{at}[data-of="{k.name}"] i:nth-child({i}){{background:{c}}}' for i, c in enumerate(k.dots[mode], 1)) for k in board.looks.values() for mode, at in (("light", ""), ("dark", dark + " ")))
 
 
