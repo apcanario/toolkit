@@ -1,7 +1,7 @@
 /* tube, the dial, the number and the fader. The dial is the fence of the slider, bent round a hub. The fader is a ladder that stands on the near edge and goes away from it.
    From the parts of this look: ../components.css, "Slider" (posts that come nearer, the hand and its points), "a plate" (thick edge). */
 .v-name { font-size: 13.500px; font-weight: 500; } .v-val { font-size: 23px; font-weight: 300; }
-.v-scope { inset: 0; } .v-end { fill: var(--plate); stroke: var(--beam); stroke-width: 1.500; vector-effect: non-scaling-stroke; } .v-post { stroke: var(--beam); stroke-width: 2.500; stroke-linecap: butt; } .v-scope .far { stroke-dasharray: none; }
+.v-scope { inset: 0; } .v-end { fill: var(--plate); stroke: var(--beam); stroke-width: 1.500; vector-effect: non-scaling-stroke; } .v-post { stroke: var(--beam); stroke-width: 2.500; stroke-linecap: butt; }
 /* as many posts are lit as the value says */
 .v-on { -webkit-mask: conic-gradient(from -136deg, #000 calc(var(--at) * 270deg + 2deg), transparent 0); mask: conic-gradient(from -136deg, #000 calc(var(--at) * 270deg + 2deg), transparent 0); }
 .v-point { position: absolute; left: calc(50% - 1.750px); top: 1cqh; width: 3.500px; height: 35cqh; background: var(--hot); } .v-point::before { content: ""; position: absolute; left: -3px; top: -2px; width: 9.500px; height: 9.500px; border-radius: 50%; background: var(--hot); }

@@ -10,11 +10,11 @@ export const look = {
     const { g, R } = b, beam = b.ink('--beam'), hot = b.ink('--hot'), signal = b.ink('--signal'), far = b.ink('--far'), deep = b.ink('--deep'), back = b.ink('--back');
     if (!beam || !signal || !back) return true; // the colours come with the style sheet
     const line = (stroke, width, alpha, draw) => { g.strokeStyle = stroke; g.lineWidth = width; g.globalAlpha = alpha; g.beginPath(); draw(); g.stroke(); };
-    if (deep && getComputedStyle(part).getPropertyValue('--dash').includes(' ')) g.setLineDash([3, 5]); line(deep, 1, .7, () => { for (const e of NET) b.line(g, e, false); }); g.setLineDash([]);
+    line(deep, 1, .7, () => { for (const e of NET) b.line(g, e, false); });
     if (b.links.length) line(far, 1, .4, () => { for (const l of b.links) b.bow(g, l, false); });
     b.dots(g, { front: false, pick: i => b.named[i], shape: (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * 1.4), paint(g, q, alpha) { g.globalAlpha = Math.min(.45, alpha * 1.3); g.fillStyle = beam; g.fill(); } });
     line(far, 1.2, 1, () => { for (const e of NET) b.line(g, e, true); });
-    const lip = parseFloat(getComputedStyle(part).getPropertyValue('--lip')) || 0; line(b.ink('--glow'), lip ? 2.5 : 9, 1, () => g.arc(0, lip, R, 0, TAU)); line(beam, 2.2, 1, () => g.arc(0, 0, R, 0, TAU));
+    line(b.ink('--glow'), 9, 1, () => g.arc(0, 0, R, 0, TAU)); line(beam, 2.2, 1, () => g.arc(0, 0, R, 0, TAU));
     b.dust(g, { colour: () => beam });
     if (b.links.length) line(beam, 1.6, 1, () => { for (const l of b.links) b.bow(g, l, true); });
     const own = i => b.named[i] && i !== b.chosen, sign = (k, more) => (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * k + more), faint = a => b.dim > .4 && a < .34 ? .3 : 1;

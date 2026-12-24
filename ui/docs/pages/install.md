@@ -129,7 +129,7 @@ Looks to take: `eightbit`, `fantasy`, `minimal`, `scifi`, `tube`.
 - `eightbit`: drawings on a grid of large pixels.
 - `fantasy`: carved stone, bronze and amber.
 - `scifi`: thin lines and instruments of glass.
-- `tube`: wire in space, drawn by one beam; by day a pen on a green plate.
+- `tube`: wire in space, drawn by one beam, in amber and burnt sienna.
 
 A wrong name gets the list of that version as its answer.
 

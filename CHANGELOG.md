@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-24 — Step LOOK-TUBE: the 15th look, a tube with one beam (no version)
-- `ui/concepts/tube/`: all 12 parts, the group "Form" and all 13 instruments, by night and by day. Everything is wire in space: what counts is near, bright and thick, the rest is far, dim and thin. No raster, no dots, no frame. By day it is another device: a cut plate of green glass with its lamp at the foot, and a pen on it that breaks the lines that are far.
+- `ui/concepts/tube/`: all 12 parts, the group "Form" and all 13 instruments, by night and by day. Everything is wire in space: what counts is near, bright and thick, the rest is far, dim and thin. No raster, no dots, no frame. By day it is the same machine in a bright room: a ground of pale ochre, lines of burnt sienna and dark brown, the same forms and the same fills.
 - The letters are drawn for it, one line of one width with round ends: `docs/plans/look-tube/letters.py`, 283 letters, two weights, 28 kB. `draw.py` beside it writes the tokens, the markup and the drawings of the parts, `make.sh` builds all that follows, `shots.mjs` makes the pictures.
 - The bar of the switchboard holds five playground looks on a phone, still in three rows: the mode switch stands beside the apps now (`dots()` in `ui/gallery/board_build.py`, `page.css`).
 - `ui/docs/pages/install.md` and `ui/docs/data/browsers.json` know the look. It asks for Chrome 120, Firefox 125 and Safari 17.

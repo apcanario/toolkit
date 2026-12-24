@@ -16,18 +16,11 @@ LOOK = Path(__file__).resolve().parents[3] / "ui/concepts/tube"
 # ---- colours and sizes: (day, night), or one for both ----
 TOKENS = {
     "colour": {
-        "glass": ("#8fd39a", "#0a0603"), "haze": ("#d4f5c4", "#1f1206"), "back": ("#a3dba6", "#120a04"), "plate": ("#eafccb", "#120a04"),
-        "words": ("#071b36", "#ffe3a8"), "faint": ("#17395a", "#e0a654"), "beam": ("#0d2f57", "#ffb52e"), "hot": ("#04142b", "#fff3d0"),
-        "far": ("rgba(13, 47, 87, 0.6)", "rgba(255, 181, 46, 0.46)"), "deep": ("rgba(13, 47, 87, 0.36)", "rgba(255, 181, 46, 0.24)"), "lit": ("rgba(13, 47, 87, 0.13)", "rgba(255, 181, 46, 0.17)"),
-        "glow": ("rgba(255, 255, 236, 0.62)", "rgba(255, 160, 30, 0.36)"), "signal": ("#a3120a", "#ff7350"), "alert": ("rgba(163, 18, 10, 0.16)", "rgba(255, 115, 80, 0.2)"),
-        "main": ("#0d2f57", "#ffb52e"), "on-main": ("#dffbd8", "#1a0d00"), "edge": ("rgba(0, 0, 0, 0)", "rgba(0, 0, 0, 0.72)"), "rim": ("#f2ffe2", "#1c1207"), "shade": ("rgba(140, 200, 146, 0.86)", "rgba(6, 3, 1, 0.84)"),
-    },
-    # what makes two devices of it: the light of a tube is in its middle, that of a plate comes in at its foot; what is near lets the light through; a line cut into glass has a lit lip under it (--lip), a beam has a glow round it (--halo); lines that are far are broken; a tube is round, a plate is cut
-    "kind": {
-        "light": ("radial-gradient(130% 92% at 50% 112%, #f7ffe2, rgba(222, 248, 194, 0.85) 34%, rgba(143, 211, 154, 0) 84%)", "radial-gradient(90% 84% at 50% 46%, #1f1206, rgba(31, 18, 6, 0))"),
-        "fill": ("radial-gradient(90% 150% at 50% 110%, #fdffe9, #dcf6b2)", "linear-gradient(rgba(255, 181, 46, 0.17), rgba(255, 181, 46, 0.17))"),
-        "halo": ("2px", "7px"), "lip": ("1.4px", "0px"),
-        "dash": ("5 3", "none"), "bend": ("3px", "20px / 16px"),
+        "glass": ("#f0d188", "#0a0603"), "haze": ("#f7e0a0", "#241206"), "back": ("#f6dfa0", "#120a04"), "plate": ("#fbecb8", "#160b04"),
+        "words": ("#33170a", "#ffe3a8"), "faint": ("#5f3717", "#e0a654"), "beam": ("#7d3510", "#ffb52e"), "hot": ("#2c1206", "#fff3d0"),
+        "far": ("rgba(125, 53, 16, 0.6)", "rgba(230, 146, 52, 0.56)"), "deep": ("rgba(125, 53, 16, 0.34)", "rgba(214, 120, 44, 0.32)"), "lit": ("rgba(186, 84, 20, 0.27)", "rgba(204, 96, 28, 0.32)"),
+        "glow": ("rgba(255, 251, 222, 0.8)", "rgba(255, 150, 30, 0.36)"), "signal": ("#a81408", "#ff7350"), "alert": ("rgba(168, 20, 8, 0.16)", "rgba(255, 115, 80, 0.2)"),
+        "main": ("#8c3d12", "#ffb52e"), "on-main": ("#fff2cf", "#1a0d00"), "edge": ("rgba(240, 209, 136, 0)", "rgba(0, 0, 0, 0.72)"), "rim": ("#e3bd68", "#24140a"), "shade": ("rgba(222, 186, 106, 0.9)", "rgba(6, 3, 1, 0.84)"),
     },
     "type": {"face": '"tube/Beam", "Segoe UI", sans-serif', "t-m": "14px", "t-l": "18px"},
     "size": {"side": "12px"},
@@ -50,7 +43,7 @@ def token(css):
 
 
 def tokens():
-    pick = lambda i: {n: token(v[i] if isinstance(v, tuple) else v) for group in ("colour", "kind") for n, v in TOKENS[group].items()}
+    pick = lambda i: {n: token(v[i] if isinstance(v, tuple) else v) for n, v in TOKENS["colour"].items()}
     rest = {n: token(v) for group in ("type", "size", "motion") for n, v in TOKENS[group].items()}
     doc = {"$extensions": {"com.apcanario.toolkit": {"format": "2025.10 subset", "targets": [{"set": "light", "at": [], "selector": ":host"}, {"set": "dark", "at": [], "selector": ':host([data-mode="dark"])'}],
                                                       "pairs": [dict(zip(("fg", "bg", "min"), p)) for p in PAIRS]}},

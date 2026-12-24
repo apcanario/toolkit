@@ -10,7 +10,6 @@ function pen(part, { w, h }) {
   g.setTransform(k, 0, 0, k, 0, 0);
   g.clearRect(0, 0, w, h);
   Object.assign(g, { globalAlpha: 1, lineWidth: 1, lineCap: 'butt', lineJoin: 'round' });
-  c.lip = parseFloat(style.getPropertyValue('--lip')) || 0; // by day a line has a lit lip under it, by night a glow round it
   return [g, c];
 }
 /** What stands still is drawn one time for each size and each set of inks. */
@@ -27,11 +26,9 @@ export const look = {
     const [g, c] = pen(part, view);
     if (!g) return;
     const { w, h, radius: R, rings, marks } = view, x0 = view.left + view.centre, y0 = view.top + view.centre, A = t => t * TAU - TAU / 4, at = (t, r) => [x0 + Math.cos(A(t)) * r, y0 + Math.sin(A(t)) * r];
-    const style = getComputedStyle(part);
     stands(g, `${w} ${h} ${rings.length} ${marks.length} ${c.beam}`, p => {
-      const line = (ink, wide) => { p.strokeStyle = ink; p.lineWidth = wide; if (ink === c.glow && c.lip) { p.save(); p.translate(0, c.lip); p.lineWidth = 2; p.stroke(); p.restore(); } else p.stroke(); };
-      const dash = (style.getPropertyValue('--dash').match(/\d+/g) ?? []).map(Number); // by day a line that is far is broken
-      for (const [i, { radius: r }] of rings.entries()) { p.setLineDash(i === rings.length - 1 ? [] : dash); p.beginPath(); p.arc(x0, y0, r, 0, TAU); if (i === rings.length - 1) line(c.glow, 8); line(i === rings.length - 1 ? c.beam : c.far, i === rings.length - 1 ? 2 : 1.25); }
+      const line = (ink, wide) => { p.strokeStyle = ink; p.lineWidth = wide; p.stroke(); };
+      for (const [i, { radius: r }] of rings.entries()) { p.beginPath(); p.arc(x0, y0, r, 0, TAU); if (i === rings.length - 1) line(c.glow, 8); line(i === rings.length - 1 ? c.beam : c.far, i === rings.length - 1 ? 2 : 1.25); }
       p.beginPath(); for (let k = 0; k < marks.length; k++) { p.moveTo(...at(marks[k].at, R)); p.lineTo(...at(marks[k].at, R * 1.1)); } line(c.far, 1.25);
     });
     if (!still) {
@@ -45,7 +42,7 @@ export const look = {
       const long = Math.min(.36, 90 / (TAU * r)), [x, y] = at(t, r), tail = g.createConicGradient(A(t - long), x0, y0);
       tail.addColorStop(0, clear(g, c.beam)); tail.addColorStop(long * .96, c.beam); tail.addColorStop(1, c.beam);
       g.strokeStyle = tail; g.lineWidth = 4; g.beginPath(); g.arc(x0, y0, r, A(t - long + .004), A(t)); g.stroke(); // the two ends of a round gradient meet at its beginning
-      g.fillStyle = c.glow; g.beginPath(); g.arc(x, y + c.lip, c.lip ? 8.5 : 11, 0, TAU); g.fill(); g.fillStyle = c.back; g.beginPath(); g.arc(x, y, 8, 0, TAU); g.fill(); g.fillStyle = c.hot; g.beginPath(); g.arc(x, y, 6, 0, TAU); g.fill();
+      g.fillStyle = c.glow; g.beginPath(); g.arc(x, y, 11, 0, TAU); g.fill(); g.fillStyle = c.back; g.beginPath(); g.arc(x, y, 8, 0, TAU); g.fill(); g.fillStyle = c.hot; g.beginPath(); g.arc(x, y, 6, 0, TAU); g.fill();
       if (level) { g.globalAlpha = Math.min(1, level * 1.6); g.strokeStyle = c.signal; g.lineWidth = 2.25; g.beginPath(); g.arc(x, y, still ? 12 : 11 + 7 * (1 - level), 0, TAU); g.stroke(); g.globalAlpha = 1; }
     }
   },

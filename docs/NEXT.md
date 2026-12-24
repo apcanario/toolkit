@@ -3,7 +3,7 @@
 **The look tube, the 15th (2026-12-24, step LOOK-TUBE):** `ui/concepts/tube/`, picture `docs/plans/look-tube/all.jpg`. No release, no tag, no pull request.
 - Pedro sees the picture before it goes in. To play: `sh docs/plans/look-tube/make.sh`, then `ui/gallery/out/switchboard.html?theme=tube`.
 - To change it: drawings and tokens in `docs/plans/look-tube/draw.py`, the rest by hand in the CSS and the scripts of the look, then `make.sh`. After new CSS build `ui/docs/data/browsers.json` again.
-- **The day is weaker than the night.** The directors gave the night 7.5 and the day 6 to 6.5 of 10: dark lines on a green plate are always near to a small display. A ground of another colour would end that, and it is not what was asked for.
+- One family of colour in both modes, as Pedro asked: amber, ochre and burnt sienna. The first day was a green plate with blue ink; it is in commit `4b5372a`.
 - Said and left, because the library sets it: the names on the sphere run into marks, the points of the thread stand at uneven places, radar, bloom and strip have no title on the board.
 - The board has six switches in a row on a phone now. The portfolio takes `board_build.py` and `page.css` with `board.json`.
 - In a branch with another set of playground looks `ui/gallery/board.json` and `records.json` meet: keep both names, build again.

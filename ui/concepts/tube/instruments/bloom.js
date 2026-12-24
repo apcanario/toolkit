@@ -10,7 +10,6 @@ function pen(part, { w, h }) {
   g.setTransform(k, 0, 0, k, 0, 0);
   g.clearRect(0, 0, w, h);
   Object.assign(g, { globalAlpha: 1, lineWidth: 1, lineCap: 'butt', lineJoin: 'round' });
-  c.lip = parseFloat(style.getPropertyValue('--lip')) || 0; // by day a line has a lit lip under it, by night a glow round it
   return [g, c];
 }
 /** A line of the bloom: voice k through the points. */
@@ -19,8 +18,7 @@ export const look = {
   frame(part, view) {
     const [g, c] = pen(part, view);
     if (!g) return;
-    const { h, w, head, y, lines, heights, stages, past, next, chosen } = view, line = (ink, wide) => { g.strokeStyle = ink; g.lineWidth = wide; if (ink === c.glow && c.lip) { g.save(); g.translate(0, c.lip); g.lineWidth = 2.5; g.stroke(); g.restore(); } else g.stroke(); }, point = (x, v, r) => { g.beginPath(); g.arc(x, v, r, 0, 7); g.fill(); };
-    const dash = (getComputedStyle(part).getPropertyValue('--dash').match(/\d+/g) ?? []).map(Number); // the pen breaks a line that is still to come
+    const { h, w, head, y, lines, heights, stages, past, next, chosen } = view, line = (ink, wide) => { g.strokeStyle = ink; g.lineWidth = wide; g.stroke(); }, point = (x, v, r) => { g.beginPath(); g.arc(x, v, r, 0, 7); g.fill(); };
     // a stage begins at each post; the one that is picked is a plate
     for (const s of stages) {
       if (s.stage === chosen?.stage) { g.fillStyle = c.lit; g.fillRect(s.from + 2, 9, s.to - s.from - 4, h - 18); g.beginPath(); g.rect(s.from + 2, 9, s.to - s.from - 4, h - 18); line(c.beam, 2.5); g.fillStyle = c.beam; g.fillRect(s.from + 2, h - 15, s.to - s.from - 4, 6); }
@@ -28,7 +26,7 @@ export const look = {
     }
     for (let k = 0; k < lines; k++) {
       const own = chosen?.line === k;
-      way(g, next, k, y); g.setLineDash(dash); line(own ? c.beam : c.far, own ? 2 : 1.25); g.setLineDash([]);
+      way(g, next, k, y); line(own ? c.beam : c.far, own ? 2 : 1.25);
       way(g, past, k, y); line(c.glow, own ? 12 : 8); line(own ? c.signal : c.beam, own ? 4.5 : 2.25);
     }
     g.beginPath(); g.moveTo(head, 9); g.lineTo(head, h - 9); line(c.hot, 1.75);

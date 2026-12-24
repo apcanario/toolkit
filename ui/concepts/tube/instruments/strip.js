@@ -10,7 +10,6 @@ function pen(part, { w, h }) {
   g.setTransform(k, 0, 0, k, 0, 0);
   g.clearRect(0, 0, w, h);
   Object.assign(g, { globalAlpha: 1, lineWidth: 1, lineCap: 'butt', lineJoin: 'round' });
-  c.lip = parseFloat(style.getPropertyValue('--lip')) || 0; // by day a line has a lit lip under it, by night a glow round it
   return [g, c];
 }
 /** A note of another kind has data-other on its item. */
@@ -19,7 +18,7 @@ export const look = {
   frame(part, view) {
     const [g, c] = pen(part, view);
     if (!g) return;
-    const other = others(part), { w, ticks, notes } = view, low = 21, line = (ink, wide) => { g.strokeStyle = ink; g.lineWidth = wide; if (ink === c.glow && c.lip) { g.save(); g.translate(0, c.lip); g.lineWidth = 2.5; g.stroke(); g.restore(); } else g.stroke(); };
+    const other = others(part), { w, ticks, notes } = view, low = 21, line = (ink, wide) => { g.strokeStyle = ink; g.lineWidth = wide; g.stroke(); };
     for (const { x, on } of ticks) { g.fillStyle = on ? c.beam : c.far; g.fillRect(x - (on ? 1.25 : .5), low, on ? 2.5 : 1, on ? 7 : 4); }
     // the height of the trace is the highest of the peaks at each place, so two notes side by side make two heads
     const peaks = notes.filter(n => !other[n.i]).map(n => n.x);
