@@ -1,0 +1,16 @@
+/* A flat round of one hue in the black line of components.css. The dashed line is a place that is still free, as in a day of the app. */
+.x-stage { position: absolute; inset: 14px; container-type: size; }
+.x-breath { width: 100%; height: 100%; }
+/* where the breath goes to: the ring is there when a person has breathed in */
+.x-breath::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(100cqw, 100cqh); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none; }
+.x-ring { padding: 0; background: none; cursor: pointer; }
+/* the small form, round a thing of the app */
+.x-around { position: absolute; inset: 0; margin: auto; width: 132px; height: 132px; display: grid; place-items: center; }
+/* the two thin lines: where it comes from and where it goes to */
+.x-core, .x-around::after { width: 108px; height: 108px; border-radius: 50%; border: 2px dashed var(--line); } .x-around::after { content: ""; position: absolute; width: 162px; height: 162px; }
+.x-halo { position: absolute; inset: 6px; opacity: .3; transition: transform 6s ease-in-out, opacity 6s; }
+.x-halo:is([data-phase="in"], [data-phase="hold"]) { opacity: 1; transform: scale(1.3); transition: transform 4s ease-in-out, opacity 4s; }
+.x-breath::before { border: 2px dashed var(--line); } .x-ring { background: var(--sports); border: 3px solid var(--line); } .x-ring:active { background: var(--coaching); } .x-ring:focus-visible { outline: 4px solid var(--line); outline-offset: 6px; }
+.x-word { font: 400 44px/1 var(--head); text-transform: uppercase; color: var(--press); } .x-left { font: 400 15px/1.2 var(--body); color: var(--press); }
+.x-halo { border: 3px solid var(--line); }
+@media (prefers-reduced-motion: reduce) { .x-halo, .x-halo[data-phase] { transform: none; transition: opacity 4s; } }

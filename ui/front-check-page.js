@@ -251,7 +251,7 @@ window.check = {
   size: (w, h) => { Object.assign(host.style, { width: `${w}px`, height: `${h}px` }); refit(root); },
   fits: () => fits(cell, cell),
   cell: () => box(cell),
-  hiddenShown: () => all('[hidden], [data-el="note"]:not(:popover-open), dialog:not([open])').filter(el => el.getClientRects().length).map(nameOf),
+  hiddenShown: () => all(`[hidden], ${part === 'toast' ? '[data-el="note"]:not(:popover-open), ' : ''}dialog:not([open])`).filter(el => el.getClientRects().length).map(nameOf),
   // the opened thing of a sheet or a toast
   open: () => { all('[data-opens], [data-toasts]')[0].click(); root.activeElement?.blur(); },
   layer: () => { const el = cell.querySelector(part === 'sheet' ? 'dialog' : '[data-el="note"]'); return { name: nameOf(el), box: box(el), shown: !!el.getClientRects().length && seen(el) }; },

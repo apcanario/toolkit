@@ -4,11 +4,22 @@ import { define, within } from './core.js';
 
 const FLOOR = 12;
 
+/** Are the words wider than their place? scrollWidth is a whole number: words that are a part of a pixel too wide look right there, and the browser cuts them with three dots. */
+function over(el) {
+  if (el.scrollWidth > el.clientWidth) return true;
+  const words = document.createRange(), s = getComputedStyle(el), sum = sides => sides.reduce((all, side) => all + parseFloat(s[side]), 0);
+  const edge = sum(['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth']), own = parseFloat(s.width), place = s.boxSizing === 'border-box' ? own - edge : own;
+  words.selectNodeContents(el);
+  // how large it is seen: a parent can scale it
+  const scale = el.getBoundingClientRect().width / (place + edge);
+  return words.getBoundingClientRect().width > place * scale + 0.01;
+}
+
 export function fit(el, floor = +el.dataset.fit || FLOOR) {
   if (el.style.fontSize) el.style.fontSize = '';
   if (el.clientWidth === 0) return; // not in view: fitted when it is shown
   let size = parseFloat(getComputedStyle(el).fontSize);
-  while (el.scrollWidth > el.clientWidth && size > floor) el.style.fontSize = `${size -= 1}px`;
+  while (size > floor && over(el)) el.style.fontSize = `${size -= 1}px`;
 }
 /**
  * Each one in `root`, in the order of the page: a smaller one can give its neighbour room.
