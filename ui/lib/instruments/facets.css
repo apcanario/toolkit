@@ -1,9 +1,9 @@
 /* Where all of the full filter is, the same in each look. Narrow: a line with the button and how many are left, the chips, the list; the groups are in the sheet. Wide (data-wide): the groups stand beside the list. A look draws the choices, their numbers, the chips and the sheet.
    --facets-side: how wide the groups are beside the list. */
-[data-part="facets"][data-el="facets"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; gap: 0; place-content: stretch; place-items: stretch; padding: 0 !important; overflow-wrap: anywhere; display: grid; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); grid-template-areas: "bar" "chips" "results"; height: 100%; min-width: 0; text-align: left; }
+[data-part="facets"][data-el="facets"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; gap: 0; place-content: stretch; place-items: stretch; padding: 0 !important; white-space: normal; overflow-wrap: anywhere; display: grid; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); grid-template-areas: "bar" "chips" "results"; height: 100%; min-width: 0; text-align: left; }
 [data-part="facets"][data-el="facets"][data-wide] { --facets-side: 288px; grid-template: auto auto minmax(0, 1fr) / var(--facets-side) minmax(0, 1fr); grid-template-areas: "side bar" "side chips" "side results"; }
 :where([data-part="facets"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; }
-[data-part="facets"] :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
+[data-part="facets"] :is(summary, button) { white-space: normal; } [data-part="facets"] :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
 [data-part="facets"] > [data-el="bar"] { grid-area: bar; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; min-height: 44px; padding: 12px 12px 8px; }
 [data-part="facets"] [data-el="opener"] { box-sizing: border-box; flex: none; display: inline-flex; align-items: center; gap: 8px; min-width: 88px; min-height: 44px; cursor: pointer; touch-action: manipulation; } [data-part="facets"] [data-el="opener"]::after { display: inline-grid; place-items: center; }
 [data-part="facets"][data-wide] [data-el="opener"] { display: none; }

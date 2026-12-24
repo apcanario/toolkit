@@ -8,7 +8,7 @@
 /* The marks of a scale */
 .tk [data-pip] { width: 12px; height: 18px; border: 2px solid currentColor; background: linear-gradient(currentColor, currentColor) 50% / 2px 100% no-repeat, linear-gradient(currentColor, currentColor) 50% / 100% 2px no-repeat; } .tk [data-pip][data-on] { background: currentColor; }
 /* In a card */
-.tk [data-card] [data-body] { padding-top: 14px; } .tk [data-head] { font: 400 var(--t-1)/20px var(--block); } .tk [data-warning] { background: var(--rust); color: var(--bone); box-shadow: inset 0 0 0 4px var(--fg); padding: 12px 14px !important; }
+.tk [data-card] [data-body] { padding-top: 14px; } .tk [data-head] { font: 400 var(--t-1)/20px var(--block); } .tk [data-warning] { box-shadow: inset 0 0 0 4px var(--fg), inset 0 0 0 10px var(--rust); padding: 16px 18px !important; }
 .tk [data-warning] b { font: 400 var(--t-1)/20px var(--block); } .tk [data-step] + [data-step] { border-top: 2px solid var(--fg); } .tk [data-number] { background: var(--fg); color: var(--bg); font: 400 var(--t-1)/1 var(--block); }
 .tk [data-links] a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 /* Role rows */
@@ -33,5 +33,5 @@
 /* A hand */
 .tk :is(button, summary, a):active { translate: 0 2px; } .tk :is(button, summary, a, input):focus-visible { outline: 4px solid var(--fg); outline-offset: -8px; }
 .tk [data-stage] > details > summary, .tk [data-stage] [data-body] { background: linear-gradient(var(--bg), var(--bg)) 100% 0 / calc(100% - 40px) 100% no-repeat; } .tk [data-stage] > details { margin-bottom: 6px; } .tk [data-stage] > details > summary { padding-right: 12px; } .tk [data-stage] summary > :is([data-name], [data-about]) { padding-left: 8px; } .tk [data-stage] [data-body] { padding: 4px 12px 14px 48px; }
-.tk > [data-el="scroll"] > :is([data-el="rows"], [data-el="key"]) { padding: 0 12px; background: var(--bg); } .tk [data-tag] + [data-tag]::before { content: "\00B7  " / ""; }
+.tk > [data-el="scroll"] > :is([data-el="rows"], [data-el="key"]) { background: var(--bg); box-shadow: 0 0 0 10px var(--bg); } .tk [data-tag] + [data-tag]::before { content: "\00B7  " / ""; }
 @media (prefers-reduced-motion: reduce) { .tk * { transition: none !important; } }

@@ -9,7 +9,7 @@
 /* The marks of a scale */
 .tk [data-pip] { width: 6px; border: 1px solid var(--beam); } .tk [data-pip][data-on] { background: var(--beam); }
 /* In a card */
-.tk [data-head] { font: 500 13px/18px var(--face); letter-spacing: .04em; color: var(--beam); } .tk [data-warning] { background: var(--alert); box-shadow: inset 0 0 0 1px var(--signal), inset 4px 0 0 var(--signal); padding-left: 16px !important; } .tk [data-warning] b { font-weight: 500; color: var(--signal); }
+.tk [data-head] { font: 500 13px/18px var(--face); letter-spacing: .04em; color: var(--beam); } .tk [data-warning] { background: var(--alert); box-shadow: inset 0 0 0 1px var(--signal), inset 4px 0 0 var(--signal); padding-left: 16px !important; } .tk [data-warning] b { font-weight: 500; color: color-mix(in srgb, var(--signal) 74%, var(--words)); }
 .tk [data-step] + [data-step] { border-top: 1px solid var(--trace); } .tk [data-number] { border: 1px solid var(--beam); border-radius: 50%; font: 500 13px/1 var(--face); } .tk [data-by] { color: var(--faint); font-size: 13px; }
 .tk [data-links] a { color: var(--beam); text-underline-offset: 4px; }
 /* Role rows */
@@ -30,7 +30,7 @@
 .tk [data-ask="done"] > [data-box] { background: radial-gradient(circle closest-side, var(--beam) 0 58%, transparent 62%); } .tk [data-ask="done"] > [data-text] { color: var(--faint); } .tk [data-stage]::before { width: 2px; margin-left: -1px; background: var(--beam); box-shadow: 0 0 9px 1px var(--full); }
 .tk [data-stage]:is([data-is="now"], [data-is="next"], [data-is="later"])::before { background: repeating-linear-gradient(var(--beam) 0 2px, transparent 2px 8px); box-shadow: none; } .tk [data-rung] { border-radius: 50%; background: var(--solid); border: 1.5px solid var(--beam); } .tk [data-is="done"] [data-rung] { width: 18px; height: 18px; background: var(--beam); }
 .tk [data-is="now"] [data-rung] { position: relative; background: radial-gradient(circle closest-side, var(--signal) 0 38%, transparent 42%), var(--solid); border: 2px solid var(--signal); width: 22px; height: 22px; } .tk [data-is="next"] [data-rung] { background: radial-gradient(circle closest-side, transparent 52%, var(--beam) 56% 64%, transparent 68%), var(--solid); } .tk [data-is="later"] [data-rung] { width: 13px; height: 13px; border-style: dotted; }
-.tk [data-stage] > details > summary > [data-name] { font: 500 17px/22px var(--face); } .tk [data-state] { font-size: 13px; color: var(--faint); } .tk [data-is="now"] > details > summary > [data-state] { color: var(--signal); }
+.tk [data-stage] > details > summary > [data-name] { font: 500 17px/22px var(--face); } .tk [data-state] { font-size: 13px; color: var(--faint); } .tk [data-is="now"] > details > summary > [data-state] { color: color-mix(in srgb, var(--signal) 74%, var(--words)); }
 .tk [data-stage] [data-about] { font-size: 13.5px; line-height: 19px; color: var(--faint); } .tk [data-to] { background: var(--glass); box-shadow: inset 0 0 0 1px var(--trace); font: 500 14px/18px var(--face); } .tk [data-to] > i { background: currentColor; clip-path: polygon(70% 0, 84% 14%, 48% 50%, 84% 86%, 70% 100%, 20% 50%); color: var(--beam); }
 .tk [data-to][data-go="after"] > i { rotate: 180deg; }
 /* A hand */

@@ -51,8 +51,12 @@ function body(w, li) {
 }
 function turn(w, fold, on) {
   body(w, fold.parentElement);
-  if (on) { fold.dataset.opening = ''; fold.querySelector('[data-body]').addEventListener('animationend', () => { delete fold.dataset.opening; }, { once: true }); } else delete fold.dataset.opening;
   fold.open = on;
+  // the motion of the way in belongs to a tap: markup that a look moves does not run it again
+  delete fold.dataset.opening;
+  if (!on) return;
+  fold.dataset.opening = '';
+  Promise.allSettled(fold.querySelector('[data-body]').getAnimations().map(a => a.finished)).then(() => { delete fold.dataset.opening; });
 }
 /** Open a card, by the app itself, with no event. near: it comes to the top of the screen and has the focus, as when an address named it. */
 export function open(part, id, { near = false } = {}) {
