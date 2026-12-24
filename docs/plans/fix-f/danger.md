@@ -13,7 +13,7 @@ The third column is the first comment of `ui/{fronts,concepts}/<look>/plain.css`
 | wado | red is the main button | two dark lines round it. Each other control has one thin line, and the red is the main button. |
 | rdr | red is the first layer, and the main button | a box in a box, in the colour of the words and not in a hue: each hue is a layer, the red one too. |
 | academy | red is a course | a frame of 3 px in the ink of the words. Each other frame is a hairline, red is a course, and a broken line is what is still to come. |
-| rstr | the machine has no hue; the orange is a wrong value | a line of 3 px and no plate. Each other control is a plate, with no line or a thin one. |
+| rstr | the machine has no hue, and all colour is on the posters | a frame of 3 px with square corners, and no plate. Each other control of the machine is a plate with round corners. |
 | rlx | coral is the main button and a full brick | a frame of two dots and no body. Each other button is a body in full colour with a light on its top, and coral is the main one. |
 | grv | red is record, orange is the main key | a key with no plate, only a frame of 3 px. Orange is the main key, red is record, and a hatched frame waits for the next bar. |
 | portfolio | orange is all that is hot | a frame with a second line in it, in ink. Orange is all that is hot here, so it cannot say danger. |
