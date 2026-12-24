@@ -423,7 +423,7 @@ class Product(Scratch):
 @unittest.skipUnless(importlib.util.find_spec("copier"), "copier is not installed (pip install copier==9.19.1)")
 class App(Scratch):
     """One app with each engine, a look and Android. The tests run in the order of their names."""
-    engines = ("clock", "haptics", "pitch", "random", "sound-start", "stage", "storage", "wake-lock")
+    engines = ("clock", "file-out", "haptics", "pitch", "random", "sound-start", "stage", "storage", "wake-lock")
     answers = ("kind=app", "name=scratch", "title=Scratch App", f"engines=[{', '.join(engines)}]", "look=rcl", "targets=[web, android]")
 
     def test_1_the_first_commit_passes_the_gate(self):
@@ -458,7 +458,7 @@ class App(Scratch):
             for i, some in enumerate(sets):
                 body = text.render(name="x", engines=some, targets=["web"] if i % 2 else ["web", "android"])
                 (at / f"m{i}.ts").write_text(body.replace("'../", "'../../").replace("'./settings", "'../settings"), encoding="utf-8")
-            self.assertEqual(len(sets), 256)
+            self.assertEqual(len(sets), 512)
             self.sh(self.repo, "npx", "tsc")
         finally:
             shutil.rmtree(at)

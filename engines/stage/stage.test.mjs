@@ -126,9 +126,23 @@ each(import.meta.url, ({ test, load }) => {
       assert.ok(p.put.every(d => !d.from.g.imageSmoothingEnabled && !d.on.g.imageSmoothingEnabled && d.on === p.canvas));
     }
   });
+  test('each big pixel at an edge goes on in a straight line: a phone of 393 by 873 with a ratio of 3 has 49 pixels left at a side, 1 above and 2 under', async t => {
+    for (const [width, height, ratio, how, x, y] of [[393, 873, 3, { width: 135, rows: 240 }, 49, 1], [873, 393, 3, { width: 135, rows: 240 }, 1039, 1], [100, 53, 1, { width: 32 }, 2, 1], [100, 300, 1, { width: 135 }, -18, 0]]) {
+      const p = page({ width, height, ratio }), { pixelStage } = await load(t, p.browser), st = pixelStage(p.canvas, { ...how, draw() {} });
+      p.resize(); const W = p.canvas.width, H = p.canvas.height, s = st.size(); assert.deepEqual([s.x, s.y], [x, y]);
+      // the pixel of the small picture that a pixel of the canvas shows
+      const from = (X, Y) => { const d = p.put.findLast(d => X >= d.x && X < d.x + d.w && Y >= d.y && Y < d.y + d.h); return [d.sx + Math.floor((X - d.x) * d.sw / d.w), d.sy + Math.floor((Y - d.y) * d.sh / d.h)]; };
+      const near = (v, n) => Math.max(0, Math.min(n - 1, v)), want = (X, Y) => [near(Math.floor((X - s.x) / s.k), s.w), near(Math.floor((Y - s.y) / s.k), s.h)];
+      for (let X = 0; X < W; X++) for (const Y of [0, s.y, H >> 1, s.y + s.h * s.k - 1, H - 1]) assert.deepEqual(from(X, Y), want(X, Y), `${W}x${H}: ${X}, ${Y}`);
+      for (let Y = 0; Y < H; Y++) for (const X of [0, W - 1]) assert.deepEqual(from(X, Y), want(X, Y), `${W}x${H}: ${X}, ${Y}`);
+    }
+  });
   test('the rest at the sides goes on with the last column and row', async t => {
     const p = page({ width: 100, height: 53, ratio: 1 }), { pixelStage } = await load(t, p.browser); pixelStage(p.canvas, { width: 32, draw() {} });
-    p.resize(); assert.deepEqual(p.put.map(({ sx, sy, sw, sh, x, y, w, h }) => [sx, sy, sw, sh, x, y, w, h]), [[0, 0, 1, 17, 0, 1, 2, 51], [31, 0, 1, 17, 98, 1, 2, 51], [0, 0, 32, 1, 0, 0, 100, 1], [0, 16, 32, 1, 0, 52, 100, 1], [0, 0, 32, 17, 2, 1, 96, 51]]);
+    p.resize(); assert.deepEqual(p.put.map(({ sx, sy, sw, sh, x, y, w, h }) => [sx, sy, sw, sh, x, y, w, h]), [
+      [0, 0, 1, 1, 0, 0, 2, 1], [0, 0, 32, 1, 2, 0, 96, 1], [31, 0, 1, 1, 98, 0, 2, 1],
+      [0, 0, 1, 17, 0, 1, 2, 51], [0, 0, 32, 17, 2, 1, 96, 51], [31, 0, 1, 17, 98, 1, 2, 51],
+      [0, 16, 1, 1, 0, 52, 2, 1], [0, 16, 32, 1, 2, 52, 96, 1], [31, 16, 1, 1, 98, 52, 2, 1]]);
   });
   test('a place of a finger in pixels of the picture', async t => {
     const p = page({ width: 412, height: 915, ratio: 2.625, left: 10 }), { pixelStage } = await load(t, p.browser), st = pixelStage(p.canvas, { width: 135, rows: 240, draw() {} });

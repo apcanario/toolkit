@@ -6,6 +6,9 @@ import { mount{% if 'random' in engines %}, sync{% endif %} } from '../lib/core.
 {%- if 'clock' in engines %}
 import { clock } from '../engines/clock.js';
 {%- endif %}
+{%- if 'file-out' in engines %}
+import { save } from '../engines/file-out.js';
+{%- endif %}
 {%- if 'haptics' in engines %}
 import { buzz } from '../engines/haptics.js';
 {%- endif %}
@@ -91,6 +94,9 @@ el('go').addEventListener('partchange', e => {
   const { on } = (e as CustomEvent<{ on: boolean }>).detail;
 {%- if 'random' in engines %}
   if (on) { level.value = String(Math.floor(dice.next() * 101)); sync(level.closest('[data-part]')); }
+{%- endif %}
+{%- if 'file-out' in engines %}
+  if (on) save(new File([level.value], `${KEEP}.txt`, { type: 'text/plain' })); // a WebView has no download: the phone app needs a plugin
 {%- endif %}
 {%- if 'haptics' in engines %}
   buzz(on ? 12 : [6, 40, 6]);
