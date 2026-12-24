@@ -4,5 +4,5 @@
 .hn-field { display: grid; place-items: center; border: 0; background: none; }
 .hn-id { position: relative; font-size: max(16px, var(--pan) * .064); font-weight: 400; line-height: 1; color: var(--hi); } .hn-oct { font-size: .66em; font-weight: 550; color: var(--words); } .hn-field[data-centre] .hn-id { font-size: max(22px, var(--pan) * .1); font-weight: 350; }
 .hn-field:focus-visible { outline: 2px solid var(--hi); outline-offset: 3px; }
-.hn-field:disabled { cursor: default; opacity: .5; }
+.hn-field:is(:disabled, [aria-disabled="true"]) { cursor: default; opacity: .5; }
 @media (hover: hover) { .hn-field:hover:not(:disabled) .hn-id { text-decoration: underline 1px; text-underline-offset: 5px; } }

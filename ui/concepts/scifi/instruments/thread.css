@@ -10,3 +10,4 @@
 .th [aria-current="true"] { background: var(--ember); box-shadow: inset 4px 0 0 var(--live); } .th [aria-current="true"] > i { background: var(--live); }
 .th [data-gap] [data-line] { width: 2px; background: repeating-linear-gradient(var(--soft) 0 2px, transparent 2px 9px); }
 .th button:focus-visible { outline: 2px solid var(--hi); outline-offset: -4px; }
+.th[aria-disabled="true"] { opacity: .45; }

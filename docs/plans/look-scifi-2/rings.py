@@ -26,7 +26,7 @@ A = {**BASE, "air": ("#f6f9fd", "#04050a"), "haze": ("#dce6f2", "#090a12"), "glo
 C = {**BASE, "air": ("#fdf7f6", "#0b0204"), "haze": ("#f3e0e0", "#15040a"), "glow": ("#ffffff", "#2a060d"), "hi": ("#1a0408", "#fff5f5"), "words": ("#7c1020", "#ffc4c8"), "rest": ("#c20e27", "#ff4f5e"), "live": ("#0a50c8", "#429aff"), "val": ("#0a50c8", "#429aff"), "lens": ("#25060d", "#1a0509"), "lens-live": ("#a8cdff", "#429aff"), "solid": ("#fbefee", "#1b070c")}
 BALANCE = {"A": A, "B": BASE, "C": C}
 # made from the ones above: a line that is only drawing, a fill, the glow. By day light has no glow: it is the line that is stronger
-ALPHA = {"soft": ("rest", .62, .5), "faint": ("rest", .34, .24), "veil": ("rest", .09, .1), "ember": ("live", .1, .16), "lit": ("val", .16, .2), "halo-val": ("val", 0, .2), "halo-live": ("live", 0, .22)}
+ALPHA = {"soft": ("rest", .68, .68), "faint": ("rest", .34, .24), "veil": ("rest", .09, .1), "ember": ("live", .1, .16), "lit": ("val", .16, .2), "halo-val": ("val", 0, .2), "halo-live": ("live", 0, .22)}
 PAIRS = [(a, b) for a in ("hi", "words", "live", "warn") for b in ("air", "haze", "solid")] + [("on-lens", "lens"), ("on-sign", "sign")] + [(a, b, 3) for a in ("rest", "val") for b in ("air", "haze", "solid")] + [("lens-live", "lens", 3)]
 
 
@@ -200,7 +200,8 @@ def instruments():
     hand = '<i class="v-hand" data-turn>' + svg("v-scope", '<path class="tri" d="M0 -64L7 -52H-7Z"/>', path("M0 -46V-22", "mark v-needle")) + "</i>"
     cross = "".join(arc(94, q * 90 + 14, q * 90 + 76) for q in range(4))
     # two rings round the finger: the outer one is as long as x, the inner one as y
-    aim = lambda k: svg(f"tp-ring {k}", circle(94, "void"), circle(94, "faint"), path(arc(84, -135, 135) + arc(56, -135, 135)), '<g class="tp-x">' + path(arc(84, -135, 135), "heavy", ' pathLength="100" stroke-width="11"') + '</g><g class="tp-y">' + path(arc(56, -135, 135), "heavy", ' pathLength="100" stroke-width="9"') + "</g>", path(ticks(18, 34, 90), "mark"), circle(6, "dot"))
+    far = svg("tp-far", path("".join(f"M{r} 0A{r} {r} 0 1 1 {-r} 0A{r} {r} 0 1 1 {r} 0" for r in (30, 60, 90, 120)), "faint"), '<circle r="92.500" stroke-width="4" pathLength="720" stroke-dasharray="1 9"/>')
+    aim = lambda k: svg(f"tp-ring {k}", '<circle class="void edge-of" r="94"/>', path(arc(84, -135, 135) + arc(56, -135, 135)), '<g class="tp-x">' + path(arc(84, -135, 135), "heavy", ' pathLength="100" stroke-width="11"') + '</g><g class="tp-y">' + path(arc(56, -135, 135), "heavy", ' pathLength="100" stroke-width="9"') + "</g>", path(ticks(18, 34, 90), "mark"), circle(6, "dot"))
     grip = svg("v-grip", circle(94, "void"), path(cross, "rim"), circle(20, "dot"))
     # the scale of a number is a piece of a large ring too, on its side: 76 high, as the box of the library
     S = 90
@@ -224,7 +225,7 @@ def instruments():
   <div data-el="surface" class="v-number"><i class="lock"></i>{bow}<i class="v-fill">{full}</i><i class="v-scale" data-scale><i class="v-mark" data-mark></i></i><input data-el="input" class="v-digits"></div>
 </div>''',
         "touch-pad": f'''<div data-el="touch-pad" class="air">
-  <div data-el="surface" class="tp"><canvas class="ink" aria-hidden="true"></canvas><i class="tp-h"></i><i class="tp-v"></i>{aim("tp-rest")}<i data-el="finger" class="tp-aim">{aim("tp-held")}</i><i class="tp-foot"></i><i class="tp-edge"></i><span data-el="y-label" class="what tp-name"></span><span data-el="x-label" class="what tp-name"></span><span class="numbers tp-figure"><output data-el="x-value"></output><output data-el="y-value"></output></span><input data-el="x"><input data-el="y"></div>
+  <div data-el="surface" class="tp">{far}<i class="tp-h"></i><i class="tp-v"></i>{aim("tp-rest")}<i data-el="finger" class="tp-aim">{aim("tp-held")}</i><i class="tp-foot"></i><i class="tp-edge"></i><span data-el="y-label" class="what tp-name"></span><span data-el="x-label" class="what tp-name"></span><span class="numbers tp-figure"><output data-el="x-value"></output><output data-el="y-value"></output></span><input data-el="x"><input data-el="y"></div>
 </div>''',
         "harmony-pad": '''<div data-el="touch-pad" class="air">
   <p data-el="chord" class="hp-chord"><span data-el="now" class="hp-now"></span><span data-el="next" class="hp-next"></span></p>

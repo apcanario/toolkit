@@ -5,3 +5,4 @@
 .sp-mark { border: 2px solid var(--hi); border-radius: 50%; box-shadow: 0 0 0 2px var(--air); }
 .sp-groups { box-shadow: 0 -1px 0 var(--soft); } .sp-groups > button { font: 500 clamp(11.500px, 3.7cqw, 13px)/18px var(--face); color: var(--hi); gap: 4px; padding: 0 1px; } .sp-groups > button > i { flex: none; width: 11px; height: 11px; clip-path: var(--sign); background: var(--val); } .sp-groups > button[aria-pressed="false"] { color: var(--words); text-decoration: line-through 1px; } .sp-groups > button[aria-pressed="false"] > i { background: var(--faint); }
 .sp-groups > button:focus-visible { outline: 2px solid var(--hi); outline-offset: -4px; }
+.sp[aria-disabled="true"] { opacity: .45; }
