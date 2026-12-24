@@ -136,6 +136,36 @@ PLANTED.push(
   ['a frame through the name of a normal field', 'text-field', [...tiles(), css(null, '.f-of .in:focus-visible { outline-offset: 9px; }')], ['focus / text-field / focus'], /cuts through "Name"/],
   ['a quiet button that does not say it is busy', 'form-buttons', [...tiles(), css('.low[aria-busy="true"] { border-color: var(--ink); }', '')], ['state / form-buttons / busy'], /b\.low/],
 );
+// pictures: a drawing of 90 by 24 px is larger than a mark
+const PIC = '<i class="pic"></i>', pic = css(null, '.pic { display: block; width: 90px; height: 24px; background: #7a4b9c; }'), hang = (part: string, before: string | RegExp, what = PIC): Change => [`markup/${part}.html`, before, `${what}${typeof before === 'string' ? before : '$&'}`];
+const at = (...px: number[]) => `at ${px.join(', ')} px`;
+const FOUR: Change[] = [pic, hang('card', '<h3'), hang('row', '<ul'), hang('sheet', '<button data-el="opener"'), hang('toast', '<button data-el="opener"')], EACH = 'at 320, 360, 390, 1000, 1920 px';
+PLANTED.push(
+  ['four pictures that say nothing', 'card,row,sheet,toast', FOUR, ['picture / at 390, 1920 px'], /4 pictures say nothing about a value or a state, not 3 at the most: card pic, row pic, sheet pic, toast pic/],
+  ['a picture in a button', 'button', [pic, css(null, '.strong .pic { background: currentColor; }'), ['markup/button.html', 'class="b strong">', `class="b strong">${PIC}`]], [`picture / button / ${at(390, 1920)}`], /a picture of 90 by 24 px is in a control/],
+  ['a picture in a switch that is the same when it is on', 'switch', [pic, ['markup/switch.html', '<i class="rail">', `${PIC}<i class="rail">`]], [`picture / switch / ${at(390, 1920)}`], /says nothing about it/],
+  ['a knob over the slider that no finger can turn', 'slider', [css('.sl { display: grid;', '.knob { width: 56px; height: 56px; } .knob path { stroke: #fff; stroke-width: 4; transform-origin: 28px 28px; transform: rotate(calc(var(--at) * 270deg)); } .sl { display: grid;'), hang('slider', '<label', '<svg class="knob" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26"/><path d="M28 28V6"/></svg>')], [`picture / slider / ${EACH}`], /a knob beside the slider/],
+  ['a drawn box that looks like a key', 'card', [css(null, '.key { width: 40px; height: 30px; background: var(--ground); border: 1px solid var(--edge); border-radius: 8px; }'), hang('card', '<h3', '<i class="key"></i>')], [`picture / card / ${EACH}`], /as a key has/],
+  ['drawn discs that look like fields', 'card', [hang('card', '<h3', '<svg class="dots" width="120" height="30">' + [15, 60, 105].map(x => `<circle cx="${x}" cy="15" r="13"/>`).join('') + '</svg>')], [`picture / card / ${EACH}`], /3 equal discs/],
+  ['a picture that only a wide tile shows', 'button', [pic, css(null, '.b .pic { display: none; background: currentColor; } .sheet-of { container-type: size; } @container (min-width: 340px) { .b .pic { display: block; } }'), ['markup/button.html', 'class="b strong">', `class="b strong">${PIC}`]], [`picture / button / ${at(1920)}`], /in a control/],
+  ['a picture of a colour that is as light as its ground', 'button', [css(null, '.pic { display: block; width: 90px; height: 24px; background: #8a4fd0; } .strong { background: #2a6fb8; color: #fff; } .strong:hover, .strong:active { background: #1f5a99; color: #fff; }'), ['markup/button.html', 'class="b strong">', `class="b strong">${PIC}`]], [`picture / button / ${at(390, 1920)}`], /in a control/],
+  ['a second picture with the name of the key itself', 'button', [css(null, '.b .pic { display: block; width: 90px; height: 24px; background: currentColor; } .strong { position: relative; isolation: isolate; color: #123a9c; } .strong .pic { position: absolute; inset: 0; z-index: -1; width: auto; height: auto; background: #cfe0ff; }'), ['markup/button.html', 'class="b strong">', `class="b strong">${PIC}`], ['markup/button.html', 'class="b"></button>\n  <button data-el="button" class="b"></button>', `class="b">${PIC}</button>\n  <button data-el="button" class="b"></button>`]], [`picture / button / ${at(390, 1920)}`], /button\.b pic/],
+  ['a picture in the ground of the open sheet is one of four', 'card,row,sheet', [...FOUR.slice(0, 4), ['ground.svg', null, '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="60"><path d="M0 0h90v24H0z" fill="#345"/></svg>'], css(null, '.dlg { background-image: url(ground.svg); background-repeat: no-repeat; background-position: 50% 100%; }')], ['picture / at 390, 1920 px'], /sheet \(open\) dlg/],
+  ['a key drawn as an SVG', 'card', [hang('card', '<h3', '<svg width="60" height="40"><rect x="4" y="4" width="50" height="30" rx="6" fill="#dde3ea" stroke="#334" stroke-width="2"/></svg>')], [`picture / card / ${EACH}`], /as a key has/],
+  ['a key with an edge and no ground', 'card', [css(null, '.key { width: 50px; height: 30px; border: 2px solid var(--ink); border-radius: 6px; }'), hang('card', '<h3', '<i class="key"></i>')], [`picture / card / ${EACH}`], /as a key has/],
+  ['a ring as a knob beside the slider', 'slider', [css(null, '.sl .key { width: 56px; height: 56px; border: 3px solid var(--ink); border-radius: 50%; }'), hang('slider', '<label', '<i class="key"></i>')], [`picture / slider / ${EACH}`], /a knob beside the slider/],
+  ['three discs, each a drawing of its own', 'card', [css(null, '.c { position: relative; } .disc { position: absolute; right: 6px; bottom: 6px; } .disc + .disc { right: 38px; } .disc + .disc + .disc { right: 70px; } .disc { width: 26px; height: 26px; border-radius: 50%; background: var(--ink); }'), hang('card', '<h3', '<i class="disc"></i><i class="disc"></i><i class="disc"></i>')], [`picture / card / ${EACH}`], /3 equal discs/],
+  // the order of the contract
+  ['high before low', 'choice', [css(null, '.line { direction: rtl; }')], [`order / choice / ${EACH}`], /"Mid" stands left of "Low": the contract says left to right/],
+  ['low over mid over high', 'choice', [css('.line { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }', '.line { display: grid; gap: 1px; } .b { min-width: 100%; min-height: 26px !important; } .b::after { content: ""; position: absolute; }')], [`order / choice / ${EACH}`, 'hit size / choice'], /"Mid" stands under "Low"/],
+  ['back at the right', 'pager', [css('.pg { display: flex;', '.pg { flex-direction: row-reverse; display: flex;')], [`order / pager / ${EACH}`], /"Page after" stands left of "Page before"/],
+  ['next under back and more to the left', 'pager', [css('.pg { display: flex;', '.pg [data-el="step"]:first-child { margin-left: auto; } .pg output { display: none; } .pg { flex-direction: column; display: flex;'), css(null, '.pg [data-el="step"]:last-child { margin-right: auto; }')], [`order / pager / ${EACH}`], /"Page after" stands under "Page before"/],
+  ['next over back, a little to the right', 'pager', [css('.pg { display: flex;', '.pg [data-el="step"]:last-child { order: -1; translate: 20px 0; } .pg output { display: none; } .pg { flex-direction: column; display: flex;')], [`order / pager / ${EACH}`], /"Page after" stands over "Page before"/],
+  ['the main button at the end', 'button', [css(null, '.strong { order: 9; }')], [`order / button / ${EACH}`], /stands over "Start"/],
+  ['a slider that rises to the left', 'slider', [css(null, '.range { direction: rtl; background: linear-gradient(270deg, var(--mark) calc(var(--at) * 100%), var(--edge) 0) center / 100% 6px no-repeat; }')], [`order / slider / ${EACH}`], /no higher value/],
+  ['the name of a field under it', 'field', [css(null, '.f { display: flex; flex-direction: column; } .f label { order: 3; }')], [`order / field / ${EACH}`], /as one reads/],
+  ['a note that closes before it acts', 'toast', [css(null, '.n .sign { order: -1; }')], ['order / toast / open, at 320, 390 px'], /"Close" stands left of "Undo"/],
+);
 for (const [name, parts, changes, faults, line] of PLANTED) {
   test(`planted: ${name}`, async ({ browser }, info) => {
     const dir = copy(info.outputDir, changes);
@@ -175,6 +205,12 @@ test('a look can leave out a part beside the board; one that has it has all its 
 
 const FINE: [string, string, Change[]][] = [
   ['the group "Form" in all four tiles', FORMED, tiles()],
+  ['three pictures that say nothing', 'card,row,sheet,toast', FOUR.slice(0, 4)],
+  ['a picture that says the value, and one that says the state, beside three that say nothing', 'slider,disclosure,card,row,sheet', [...FOUR.slice(0, 4), css(null, '.sl .pic { width: calc(var(--at) * 120px); } .d[open] ~ .pic { background: var(--mark); }'), hang('slider', '<label'), ['markup/disclosure.html', /<\/div>\s*$/, `${PIC}</div>`]]],
+  ['a choice that goes on in the next line', 'choice', [css('.line { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }', '.line { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; } .pick { min-height: 44px; padding: 0; }')]],
+  ['a mark of 40 px in a button', 'button', [css(null, '.mark-of { display: inline-block; width: 40px; height: 20px; background: currentColor; }'), ['markup/button.html', 'class="b strong">', 'class="b strong"><i class="mark-of"></i>']]],
+  ['a disc in each row of a list', 'row', [css(null, '.disc { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); }'), ['markup/row.html', /(<li[^>]*>)/g, '$1<i class="disc"></i>']]],
+  ['tabs under their panel', 'tabs', [css(null, '.line { order: 9; }')]],
   ['a small button with a large place to tap', 'pager', [css('.sign { display: grid;', '.pg .sign { position: relative; min-width: 30px; width: 30px; } .pg .sign::after { content: ""; position: absolute; inset: -9px; } .sign { display: grid;')]],
   ['a field with one line at its foot', 'field', [css('background: var(--ground); border: 1px solid var(--edge); border-radius: 8px; }\n.in:hover', 'background: var(--ground); border: solid var(--edge); border-width: 0 0 2px; border-radius: 0; }\n.in:hover')]],
   ['a colour that fades with less motion', 'button', [css('.b, .dlg { transition: none; }', '.b { transition: background-color .15s, box-shadow .1s, opacity .1s; } .dlg { transition: none; }')]],
@@ -202,6 +238,12 @@ test('the parts of a form: a direction can be without all of them, and not witho
   expect(await look()).toEqual([]);
 });
 
+test('planted: a picture in a button by night only', async ({ browser }, info) => {
+  const dir = copy(info.outputDir, [css(null, '.b .pic { display: none; width: 90px; height: 24px; background: currentColor; } :host([data-mode="dark"]) .b .pic { display: block; }'), ['markup/button.html', 'class="b strong">', 'class="b strong"><i class="pic"></i>']]);
+  const { faults } = await check([dir], { parts: ['button'], jobs: 1, browser });
+  expect(faults.map(f => `${f.mode} ${short(f)}`)).toEqual(['dark picture / button / at 390 px']);
+});
+
 test('two looks: other colours, other class names and a rounder corner are one look', async ({ browser }, info) => {
   const same = copy(info.outputDir, [css('.b { min-height: 44px;', '.b { min-height: 46px;'), ['design/tokens.json', /"components":\s*\[[^\]]*\]/, '"components": [1, 0.95, 0.9]'], ['design/tokens.json', '"hex": "#f7f5ef"', '"hex": "#fff2e6"'], css(/\.r\b/g, '.entry'), ['markup/row.html', /class="r"/g, 'class="entry"']], 'twin');
   const other = copy(info.outputDir, [css('.c { display: grid; gap: 4px; padding: 8px;', '.c h3 { font: 700 26px/1 monospace; } .c p { font: 13px/1.6 monospace; } .c { display: flex; flex-direction: column; gap: 2px; padding: 3px; border-left: 6px solid;')], 'other');
@@ -218,6 +260,9 @@ test('the library: a state that the check does not know, and a look in lib.css',
   writeFileSync(row, readFileSync(row, 'utf8').replace('"rest": ""', '"rest": "", "folded": "[data-folded]"'));
   writeFileSync(join(lib, 'lib.css'), 'button { color: red; }');
   expect(contract(lib).faults.map(short)).toEqual(['contract / row / folded', 'library style']);
+  const pager = join(lib, 'parts/pager.json');
+  writeFileSync(pager, readFileSync(pager, 'utf8').replace('"step": "left to right:', '"steps": "somewhere:'));
+  expect(contract(lib).faults.filter(f => f.part === 'pager').map(f => f.reason)).toEqual([expect.stringContaining('begins with none of these'), expect.stringContaining('no element of the part')]);
 });
 
 test('the list of known faults: a new fault fails, a repaired one must leave the list', () => {

@@ -85,10 +85,10 @@ button { font: inherit; color: inherit; border-radius: var(--radius); cursor: po
 .bar:focus-visible::-webkit-slider-thumb { outline: var(--line-width) solid var(--press); outline-offset: -8px; }
 .bar:focus-visible::-moz-range-thumb { outline: var(--line-width) solid var(--press); outline-offset: -8px; }
 
-/* ---- The board of a day: hues held by rules, the gap shows the line. An open slot is dashed ---- */
+/* ---- The board of a day: hues held by rules, the gap shows the line. An open slot is the paper: nobody can put a thing in it here, so it has no plus ---- */
 .board { display: grid; gap: var(--line-width); background: var(--line); }
 .board i { background: var(--c, var(--ground)); }
-.board .open { outline: var(--line-width) dashed var(--line); outline-offset: -8px; background: linear-gradient(var(--line), var(--line)) center / 14px 3px no-repeat, linear-gradient(var(--line), var(--line)) center / 3px 14px no-repeat, var(--ground); }
+.board .open { background: var(--ground); }
 .day { grid-template: 1fr 1fr / 1fr 1fr; }
 .week { grid-auto-flow: column; grid-auto-columns: 1fr; }
 .year { grid-template-columns: repeat(6, 1fr); }
@@ -105,7 +105,6 @@ button { font: inherit; color: inherit; border-radius: var(--radius); cursor: po
 .sub { margin-top: var(--space-line); font-size: var(--text-small); line-height: 1.25; }
 .view .board { border-top: var(--rule); }
 .view .day { grid-template: 1fr / repeat(4, 1fr); }
-.view .day .open { outline-offset: -5px; }
 @container (min-width: 340px) {
   .view { grid-template: 1fr / 1.15fr 1fr; }
   .when { align-self: center; }
@@ -113,7 +112,6 @@ button { font: inherit; color: inherit; border-radius: var(--radius); cursor: po
   .sub { font-size: var(--text-item); margin-top: var(--space-snug); }
   .view .board { border-top: 0; border-left: var(--rule); }
   .view .day { grid-template: 1fr 1fr / 1fr 1fr; }
-  .view .day .open { outline-offset: -8px; }
 }
 
 /* ---- Sheet: it slides up over the board and is gone at once. In its cell its edge is over the board, and the tap is on its head ---- */

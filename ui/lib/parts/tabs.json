@@ -2,6 +2,7 @@
   "part": "tabs",
   "elements": {"tabs": "any element; it is the part, named by aria-label", "tab": "a button, 2 or more, with aria-controls=\"<id of a panel>\"", "panel": "any element with that id, in the same root, not in the part. Tabs can share one"},
   "states": {"rest": "", "hover": "tab:hover", "focus": "tab:focus-visible", "pressed": "tab:active", "chosen": "tab[aria-selected=\"true\"]", "disabled": "tab:disabled", "panel off": "panel[hidden]"},
+  "order": {"tab": "left to right. Over the panel or under it: that is the look's own"},
   "events": {"partchange": "{value, on, item}, before the change. preventDefault() leaves the state to the app"},
   "keys": {"Left, Right": "the next tab, round the end, and its panel", "Home, End": "the first and the last tab", "Tab": "one stop for all tabs"},
   "sets": ["role tablist, tab, tabpanel", "aria-selected", "tabindex on the tabs", "aria-labelledby and hidden on the panels"],

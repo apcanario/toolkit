@@ -108,7 +108,6 @@ button, summary { font: inherit; color: inherit; border: 0; background: none; cu
 
 /* ---- Slider: a strip of the day. The punch goes along it and leaves a hole for each step ---- */
 .gauge { position: relative; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); padding: 0 5px; }
-.gauge .seal { position: absolute; right: -34px; top: -34px; width: min(80cqh, 70cqw); }
 .huge { position: relative; align-self: center; font: 800 clamp(48px, min(38cqh, 34cqw), 104px)/.8 var(--face-print); letter-spacing: -.03em; white-space: nowrap; }
 .gauge .cap-of { position: relative; }
 .tape { position: relative; height: 58px; margin: 0 -5px; background: linear-gradient(var(--ink), var(--ink)) 0 0 / 100% 1.5px no-repeat, linear-gradient(var(--ink), var(--ink)) 0 44px / 100% 1.5px no-repeat, linear-gradient(var(--q), var(--q)) 0 0 / 100% 44px no-repeat; }
@@ -157,7 +156,7 @@ button, summary { font: inherit; color: inherit; border: 0; background: none; cu
 .sheet::backdrop { background: var(--scrim); opacity: 0; transition: opacity var(--time-print), display var(--time-print) allow-discrete, overlay var(--time-print) allow-discrete; }
 .sheet[open]::backdrop { opacity: 1; }
 @starting-style { .sheet[open] { transform: translateY(102%); } .sheet[open]::backdrop { opacity: 0; } }
-.body { grid-column: 1 / -1; display: grid; gap: 8px; } .body .typed { font-size: var(--text-m); margin-bottom: 10px; } .body .main { min-height: 58px; margin-top: 12px; font-size: 28px; justify-content: space-between; padding: 0 18px; } .body .bars { width: 72px; height: 30px; }
+.body { grid-column: 1 / -1; display: grid; gap: 8px; } .body .typed { font-size: var(--text-m); margin-bottom: 10px; } .body .main { min-height: 58px; margin-top: 12px; font-size: 28px; justify-content: space-between; padding: 0 18px; } .body .bars { width: 48px; height: 30px; }
 .plain { --f: var(--p); gap: 7px; padding: 0 14px; font-size: var(--text-m); } .plain .h { order: -1; width: 18px; height: 18px; }
 .box { display: block; width: 100%; min-height: 50px; padding: 0 14px; font: 700 17px/1.2 var(--face-typed); color: var(--ink); background: var(--shine); border: 2px solid var(--ink); border-radius: 0; }
 :host([data-mode="dark"]) .box { background: color-mix(in srgb, var(--paper) 86%, var(--hole)); background: var(--paper); }
@@ -239,7 +238,7 @@ button, summary { font: inherit; color: inherit; border: 0; background: none; cu
 /* ---- Larger tickets ---- */
 @container (min-width: 200px) { .strip .c, .stub, .head { font-size: var(--text-m); } .typed, .in { font-size: var(--text-m); } .sw { font-size: 24px; } .folder { --lid: 54px; padding: 12px 11px; } .lid { font-size: 25px; } .in { min-height: calc(100cqh - 2 * var(--lid) - 31px); padding-inline: 14px; } .leaves li { font-size: 25px; gap: 10px; } .leaves [data-el="meta"] { font-size: var(--text-m); } .leaf .big { font-size: 34px; } .price { font-size: 32px; } .hint, .cap-of { font-size: var(--text-m); } .stamp .main { font-size: 36px; } }
 @container (min-width: 340px) {
-  .gauge .seal { right: -20px; top: -60px; width: 210px; } .leaf { justify-content: center; padding: 10px 22px; } .leaf .big { font-size: min(48px, 9.2cqw); } .leaf .typed { max-width: 46cqw; font-size: 17px; } .art { position: absolute; right: 22px; top: 50%; translate: 0 -50%; width: 38cqw; max-width: 230px; margin: 0; }
+  .leaf { justify-content: center; padding: 10px 22px; } .leaf .big { font-size: min(48px, 9.2cqw); } .leaf .typed { max-width: 46cqw; font-size: 17px; } .art { position: absolute; right: 22px; top: 50%; translate: 0 -50%; width: 38cqw; max-width: 230px; margin: 0; }
   .huge { font-size: clamp(80px, 50cqh, 120px); } .leaves li { font-size: 30px; } .leaves [data-el="meta"] { font-size: 19px; }
 }
 @container (min-width: 440px) {
