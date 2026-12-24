@@ -10,7 +10,7 @@ fonts = (face("Look Saira", "saira.woff2", "font-weight: 250 600;") + face("Look
 page = read("page.html")
 js = "\n".join(read(n) for n in ("core.js", "ring.js", "tube.js", "rain.js"))
 for key, value in {"FONTS": fonts, "HULL": data("hull.webp", "image/webp"), "DUST": data("dust.webp", "image/webp"), 
-                   "CSS": read("page.css"), "ANSWER": read("answer.txt").strip(), "JS": js}.items():
+                   "CSS": read("page.css"), "ANSWER": read("answer.txt").strip(), "JS": js, **{f"PICK{i}": data(f"pick-{i}.webp", "image/webp") for i in (1, 2, 3)}}.items():
     page = page.replace(f"/*{key}*/", value, 1)
 (here.parent / "page.html").write_text(page)
 print(len(page) // 1024, "KB")

@@ -1,5 +1,13 @@
 # Next
 
+**The sci-fi look from zero (2026-12-24, step LOOK-SCIFI-2):** `docs/plans/look-scifi-2/page.html`, three directions that move. Nothing is built in `ui/`, nothing of the first round is in it.
+- Pedro opens the page on a phone and picks 1 Rings, 2 Tube or 3 Rain. The session and seven of seven art directors take 2.
+- Before he sees 3: every viewer names one film, and the directors would not hand it in. To take it out, delete its section in `src/page.html` and `'rain'` in the loop of the script, then `python3 docs/plans/look-scifi-2/src/build.py`.
+- A fourth direction, a wall of pictures, was drawn and thrown away: viewers said "just an app". It is in commit `e8ddead`.
+- The build is a step of its own. All parts are drawn on one canvas for each tile, over native buttons and inputs (`src/core.js` holds the model, one file for each look the drawing). In the library the drawing goes into the parts and instruments, and the words back into the page as text.
+- Open in 2: the directors want one quieter frame with uneven wear, and fewer rings in the tempo.
+- Not seen: a real phone, Safari, a screen reader. The art directors and viewers were models, not people, and the last small repairs were not shown to them.
+
 **The guides (2026-12-24, steps DS-1 and DS-2):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-2/guides.html`, the table `docs/plans/ds-2/which.md`.
 - DS-3 (the site, in the portfolio) can start: it reads the guides, `which.md` and the first examples.
 - The list of known gaps is empty. A new part (I7, I8, I9) brings its guide, and another guide names it, or rule 7 is red. It also wants a line in `which.md` and a hand in `prove.mjs`. The branch of I7 has the guides of sphere and thread: the one that merges second does this.

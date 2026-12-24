@@ -102,13 +102,11 @@ LOOKS.ring = (() => {
       for (let i = 0; i <= 54 * u; i += 12) { const x = X(i / 54), k = (x - cx) / R; word(c, String(i - 48).replace('-', '−'), x - k * 40, Y(x) + 42, 11, { al: 'center', sp: 0 }); }
       const a = mix(x0, x1, f * t.up(200, 900)), warm = S.level > 0; line(x0, mix(x0, x1, u), 6, 1, P.on, P.soft); line(x0, mix(x0, x1, u), -6, 1, P.on, P.soft); if (P.glow) for (const [m, k] of [[3, .15], [8, .08], [15, .04]]) line(x0, a, 0, 6 + m, P.on, k); for (let i = 0; i < f * 54; i++) line(X(i / 54) + .7, Math.min(a, X((i + 1) / 54) - .7), 0, 7, P.on, .5 + .5 * i / (f * 54)); const z0 = X(48 / 54); if (a > z0) line(z0, a, 0, 7, P.warm, 1);
       line(z0, x1, 11, 2, P.warm, .9 * u); // the last 6 dB are too loud
-      pen(c, P.on, .7, 1); c.beginPath(); const am = [1, 2, 5, 10, 20, 50, 100, 200].map(v => [v, X((20 * Math.log10(v / 100) + 48) / 54)]).filter(v => v[1] >= x0); for (const [v, x] of am) rad(x, -56, -66); c.stroke(); line(x0, mix(x0, x1, u), -56, 1, P.on, P.soft); line(x0, mix(x0, a, u), -56, 3.4, P.hi, 1); for (const [v, x] of am) if (v > 1) word(c, v + (v === 100 ? ' %' : ''), x - (x - cx) / R * 78, Y(x) + 83, 11.5, { al: 'center', sp: 0, keep: 1 });
-      word(c, 'Gain', 14, 186, 11.5, { sp: 1 });
       line(x0, mix(x0, x1, u), 14, 1, P.on, P.faint); line(x0, mix(x0, x1, u), 22, 1, P.on, P.faint * .7);
       const y = Y(a), r = 19 + pr * 5; c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.fillStyle = P.ink; c.beginPath(); c.arc(a, y, r - 1, 0, TAU); c.fill(); c.globalCompositeOperation = P.blend; pen(c, pr ? P.warm : P.hi, 1, 2); for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(a, y, r, i * TAU / 4 + .25 + pr * .8, (i + 1) * TAU / 4 - .25 + pr * .8); c.stroke(); } c.fillStyle = pr ? P.warm : P.hi; c.beginPath(); c.arc(a, y, 4, 0, TAU); c.fill();
       const right = a > W * .56, k = t.up(500, 1000), tx = right ? -1 : 1, by = 44, bx = a + tx * (y - r - by) * .7; pen(c, warm ? P.warm : P.on, .8, 1.1); c.beginPath(); c.moveTo(a, y - r); c.lineTo(bx, by); c.lineTo(mix(bx, bx + tx * 116, k), by); c.stroke();
       word(c, (S.level > 0 ? '+' : S.level < 0 ? '−' : '') + Math.abs(Math.round(t.a.level)) + ' dB', bx + tx * 8, by - 9, 28, { w: 300, al: right ? 'right' : 'left', col: warm ? P.warm : P.hi, a: k, keep: 1 }); word(c, 'Level', right ? 14 : W - 14, 30, 19, { col: P.hi, al: right ? 'left' : 'right', sp: .6 });
-      if (t.focus === 0) hold(c, 6, 56, W - 12, 132, 14);
+      if (t.focus === 0) hold(c, 6, 56, W - 12, 100, 14);
     },
     tabs(c, t, dt) {
       begin(c, t); const W = t.w, u = t.up(0, 700), s = clamp(t.since(t.turned) / .45), w = S.motion ? ease(s) : 1, R = 560, cx = W / 2, Y = (x, r) => 46 - R + Math.sqrt((R + r) ** 2 - (x - cx) ** 2);
@@ -128,9 +126,7 @@ LOOKS.ring = (() => {
     input(c, t, dt) {
       begin(c, t); const W = t.w, u = t.up(0, 700), f = document.activeElement === t.ctl[0], n = S.name.length, X = 40, Y = 66, le = lean(t, TX, TY, dt), q = eye(X, Y, ...le), full = n >= 14, col = full ? P.warm : P.on, x0 = 92, x1 = W - 14; t.foc = S.motion ? mix(t.foc ?? 0, +f, 1 - Math.exp(-dt * 18)) : +f;
       for (let i = 0; i < 14; i++) { const a = -Math.PI / 2 + TAU * i / 14, on = i < n, h = on && i === n - 1 ? clamp(1 - t.since(t.typed) * 3) : 0; pen(c, h > 0 ? P.hi : col, on ? 1 : P.soft, on ? 4.5 + h * 6 : 1.2); arc(c, q, 26, a + .06, a + (TAU / 14 - .06) * u, 0); } pen(c, f ? P.warm : P.on, .8, 1); c.beginPath(); for (let i = 0; i < 4; i++) spoke(c, q, i * TAU / 4, 32, 41); c.stroke(); c.fillStyle = f ? P.warm : P.hi; c.globalAlpha = 1; lie(c, [X, Y], le, () => { c.beginPath(); c.arc(0, 0, 5, 0, TAU); c.fill(); });
-      const k = t.up(250, 750), b = q(41, 0); word(c, 'Name', x0 + 2, 27, 13, { a: k }); word(c, n + ' of 14', x1, 27, 13, { al: 'right', a: k }); hold(c, x0 - 6 + t.foc * 2, 37 + t.foc * 2, x1 - x0 + 6 - t.foc * 4, 58 - t.foc * 4, 13, 1, f ? P.warm : P.on); lead(c, b.slice(0, 2), [x0 - 8, Y], x0 - 7, k, f ? P.warm : P.on);
-      // one tick under each letter that is there
-      c.font = `300 30px ${FACE}`; pen(c, P.on, P.soft, 1); c.beginPath(); for (let i = 0; i <= 14; i++) { const x = mix(x0 + 4, x1 - 6, i / 14); c.moveTo(x, 104); c.lineTo(x, i % 7 ? 108 : 112); } c.stroke(); pen(c, f ? P.warm : P.on, 1, 3.4); c.beginPath(); c.moveTo(x0 + 4, 104); c.lineTo(mix(x0 + 4, x1 - 6, n / 14 * u), 104); c.stroke();
+      const k = t.up(250, 750), b = q(41, 0); word(c, 'Name', x0 + 2, 27, 13, { a: k }); hold(c, x0 - 6 + t.foc * 2, 37 + t.foc * 2, x1 - x0 + 6 - t.foc * 4, 58 - t.foc * 4, 13, 1, f ? P.warm : P.on); lead(c, b.slice(0, 2), [x0 - 8, Y], x0 - 7, k, f ? P.warm : P.on);
     },
     card(c, t, dt) {
       begin(c, t); const W = t.w, pl = D.played(), u = t.up(0, 800), X = W - 92, Y = 100, le = lean(t, TX, TY, dt), p = eye(X, Y, ...le), A = -Math.PI / 2; pen(c, P.on, P.faint, 1); arc(c, p, 84, A, A + TAU * u, -12);
@@ -196,5 +192,5 @@ LOOKS.ring = (() => {
     pad: W => ({ zone: [16, 52, W - 52, 218], ctl: [[16, 52, W - 52, 218]] }),
     steps: (W, h) => { const G = STEPGEO(W), o = []; const p = eye(W / 2, h / 2, TX * .8, TY * .8); G.r.forEach(r => { for (let i = 0; i < 8; i++) { const g = (G.a(i) + G.a(i + 1)) / 2, m = p(r * Math.cos(g), r * Math.sin(g)); o.push([m[0] - 22, m[1] - 22, 44, 44]); } }); return { ctl: o }; },
   };
-  return { name: 'Rings', rest: 30, H: { slider: 200, input: 128 }, dpr: 3, draw, place, mode: m => { P = m === 'day' ? DAY : NIGHT; } };
+  return { name: 'Rings', rest: 30, H: { slider: 168, input: 116 }, dpr: 3, draw, place, mode: m => { P = m === 'day' ? DAY : NIGHT; } };
 })();
