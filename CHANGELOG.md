@@ -31,6 +31,17 @@ Row F of the review (`docs/plans/ds-0/review.html`): what a stranger looks for f
 - A seed deals the whole board: the same seed gives the same pixels, no poster comes two times, and what a person keeps stays. `check.mjs` beside it holds the page to the lists of the review (step DS-0).
 - The letters of the posters are outlines from six free fonts (`glyphs.py`). One font is new, only in that folder: Unbounded, OFL.
 
+## 2026-12-24 — Step LOOK-SCIFI-2: the look `scifi` is rings (no version)
+**An app that took `scifi` gets another look with the next `take.py`: other tokens, other classes, another font.** The id, the parts, their words and their places are the same.
+- `ui/concepts/scifi/`: all 12 parts and all instruments are drawn again, after Pedro's pick (three directions in `docs/plans/look-scifi-2/page.html`, three balances of red and blue in `colours.html`). A thing at rest is two thin arcs that stand apart; a thing that is on is one heavy ring with a core. Blue is what rests and each value, red is what is on, held or playing, white is the pointer. A warning is yellow, with a sign and its word. By night red that is on has a little light round it (the token `halo`); by day there is none, and there is no blur filter.
+- The group "Form" in rings: an input is four corners and a line, a wrong one has a yellow striped line with a sign and its words, one that is only read is dotted. The input of the sheet is the same.
+- The ten parts beside the switchboard (`extra.css`, bands, breath, scenes) and the four of the handbook (`instruments/tasks.css`) are drawn in rings too. The nine known faults of the old look are out of `ui/front-known.json`: from right to left, the contrast of the handpan, the licence of the font.
+- `docs/plans/look-scifi-2/rings.py` writes the tokens and the drawn rings of the markup. `rings.py A` or `C` gives the other two balances: only the tokens change. The old generator `docs/plans/s16/scifi.py` is gone.
+- Saira, one variable file of 32 kB with its licence, in place of two files of Encode Sans.
+- Right to left: the scale of the slider, the choice, the tabs, the pager and the card turn round. In forced colours an app gets the look in the colours of the person; on the board a cell keeps its own.
+- `docs/plans/look-scifi-2/all.mjs` makes one picture of all parts, night beside day: `all.jpg`.
+- One planted fault (`docs/plans/i2/faults.mjs` 1) fits the new markup.
+
 ## 2026-12-24 — Step FIX-AB: the states that lied, the group "Form", and the lost tap (no version)
 - **The states of finding 10 of the review (`docs/plans/ds-0/review.html`), repaired:** the letter B of portfolio is seen on a press by day; a wrong value in eightbit has the light out, it does not look "on"; the focus no longer cuts the words in the slider of fantasy and of minimal and in the field of rcl; a pressed one does not look chosen in fantasy (choice, tabs) and rdr (tabs, and the lower row of the choice). Start in minimal moves no other button.
 - **Two new rules in `ui/front-check.mjs`** (`ui/front-check.md`): a focus frame that cuts through a word, and a press that moves another target. The first one found six more frames that the review does not have: the switch of academy, rdr, rlx and wado, the choice of portfolio, the pager of scifi. All are repaired. It found two in the example looks of `design/fixtures/tern/` too.

@@ -20,6 +20,16 @@
 - The test `CPU 6x` could not judge on the machine of the build: too slow, and several looks were over 200 ms, rstr with the thread or the sphere too. In CI look at that line first. It always changes to rstr from academy, one of the slow looks to leave.
 - Not seen: a real phone, Safari, Firefox, a screen reader. Two living artists draw with arches, stripes and hot colours too; the cut and the outline are what is our own.
 
+**The look scifi is rings (2026-12-24, step LOOK-SCIFI-2):** `ui/concepts/scifi/`, picture `docs/plans/look-scifi-2/all.jpg`. How Pedro came to it: `page.html` (three directions, he took 1 and 2) and `colours.html` (three balances, he took B, blue with live red) in the same folder.
+- Pedro approved the picture and took strength 2 of `glow.png`: a little light, only on red that is on, by night. It is one token, `halo` (clear by day), in shadows, gradients and wide strokes that stand still. No blur filter. The columns of `glow.png` were made at `d002e0a`.
+- Direction 2, Tube, becomes a look of its own with the id `tube`. Another session builds it from this branch: `docs/plans/look-scifi-2/src/core.js` and `src/tube.js`.
+- To change a drawing: the CSS and the scripts by hand; a colour, a ring or a tick in `docs/plans/look-scifi-2/rings.py`. `rings.py A` or `C` gives the other two balances: only the tokens change. Then build the board and the pages of i2, i3, i4, i5, i6, i7, i9, lib-r and lib-em, and run `ui/front-check.mjs`.
+- **For the danger button of FIX-F:** red says "on" in this look, so red alone cannot say "danger". The proposal: the warning colour with its sign, and an edge that is cut in teeth, not two arcs.
+- The scale of the choice and the arcs of the tabs are drawn for three items, as in `minimal`. A fourth one breaks the row.
+- Said by the two reviewers and left: the numbers on the scales and "On" and "Off" of the first drawing are not here, for a look has no words of its own; the ring of the pager is drawn for five pages, with another count it is only a ring; at the least and the most of both axes the ring of the touch pad stands 42 px inside its edge, and the cross is right; a very long name on a round button breaks in two lines.
+- Drawn once in the WebKit of the system packages (2.52), the same as in Chromium; its tests were not run here.
+- Not seen: a real phone, Safari itself, a screen reader, a real finger.
+
 **The states that lied, the group "Form", the lost tap (2026-12-24, step FIX-AB):** rows A and B of `docs/plans/ds-0/review.html`; pictures `docs/plans/fix-ab/`.
 - Pedro looks at "Form" on a phone: which look has the weakest field, and is the quiet button (a line under the word, no box) right.
 - esc, groovebox and each app with an instrument of the library: take the parts again (`python3 ui/take.py --into lib`), then a quick stroke does not take the next tap away. `core.js` changed.
@@ -109,7 +119,7 @@
 - Not seen: a real phone, Safari, a screen reader, press and hold with a real finger.
 
 **Radar, bloom and strip (2026-12-24, step LIB-R):** `ui/lib/instruments/{radar,bloom,strip}.js`, page `docs/plans/lib-r/parts.html`.
-- Pedro plays the page on a phone: is a hit quiet enough with all marks on, and which look is the weakest. The last director said eightbit, minimal and esc; they were drawn again after that, and no director saw it. scifi and fantasy have the same motif in all three parts: they wait for their new drawing.
+- Pedro plays the page on a phone: is a hit quiet enough with all marks on, and which look is the weakest. The last director said eightbit, minimal and esc; they were drawn again after that, and no director saw it. 
 - rstr: `data-seed` on a part deals another pattern, and its colours when the app runs `front.js` of the look. After a change of the seed the app draws a canvas again.
 - rdr: `python3 ui/take.py tabs touch-pad radar bloom strip --into <rdr>/lib` from `main`, `git rm -r parts tests/parts.test.mjs`, `git apply docs/plans/lib-r/rdr.patch`. Its `npm test` was green on a copy, its pictures the same; its record of the style addresses needs the new names.
 - The portfolio takes the board again: all files of the board together, `board_turns.js` is new.
@@ -124,7 +134,7 @@
 - The first version: the top of `ui/files.py`. The page says "There is no version yet" until then: take the note out. The changelog of the library alone, the name and the source of each font are open (rest of DS-5).
 - The template has a second way to put a look in a page (`take_look` in `template/tasks.py`). `take.py --look` could take its place.
 - A look is drawn for the number of items in its demo: a fourth tab breaks the row in `minimal` (three fixed columns, a mark for three). The page says so. For DS-4: a rule of the front check, or a line in the recipe.
-- Found, not repaired: the thin ring of the dial of scifi is broken at 380 px; no test presses Space on the pager, Tab and Enter on the queued switch, PageDown and Space on the touch pad.
+- Found, not repaired: no test presses Space on the pager, Tab and Enter on the queued switch, PageDown and Space on the touch pad.
 - Not seen: Firefox, Safari, a real phone, Windows, the real address on GitHub.
 
 **The documentation site (2026-12-24, step DS-3):** `ui/docs/`, how it works in `ui/docs/README.md`, pictures `docs/plans/ds-3/site.html`. Built, tested, not published.
@@ -290,8 +300,8 @@ Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/li
 - Not seen: a real phone, a screen reader.
 
 ## Open from S16a (scifi drawn again, minimal with an edge)
-- Pedro looks at `docs/plans/s16/scifi-minimal.html` (only these two looks, on a phone) and says if scifi is the console of light that he meant, and if minimal has its edge.
-- Change a drawing of scifi in `docs/plans/s16/scifi.py`, not in the markup. The moves of minimal are one family: the first comment of its `components.css`.
+- The scifi of this step is gone: rings took its place (step LOOK-SCIFI-2). Its pictures are still in `docs/plans/s16/`.
+- Pedro looks at minimal in `docs/plans/s16/scifi-minimal.html`, on a phone, and says if it has its edge. The moves of minimal are one family: the first comment of its `components.css`.
 - Three fresh design directors saw only pictures. All three called scifi a film console or HUD; two of them named a game too, beside the films. No director said fire, neon or oil. Their last mark: minimal 8, scifi 7.
 - A registered property (`@property`) works for the whole page: `--hit` of minimal broke three looks that use this name for a size. The build finds a name that two looks register, not a name that another look only uses.
 - `ui/front-check.mjs` measures the contrast of words that lie. For the standing word of minimal the face has `ascent-override`, so that a line is as high as its letters.
