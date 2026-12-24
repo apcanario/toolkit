@@ -11,6 +11,7 @@
 - `scroller()` of `finder.js` and `place.js` of I9 do the same thing: make them one when both are in `main`.
 - Weak: the faces of eightbit have no accents (á, ç, ü), so those letters come from another face. Repair it in `docs/plans/s16/eightbit_letters.py`.
 - Open, from the agent that tried to break them: at 400 % in a place with a height the head still takes two thirds of the view; two groups with the same id are not refused; a search by the sound of a word.
+- A test that is not stable: `lib-pads.spec.ts`, "drags over each pad and out of it". One move of the hand can come late when the machine has much work (1 of 5 runs; alone 4 of 4, as on `main`).
 - Not seen: Safari and WebKit (not on the machine of this step), a real phone, a screen reader, a real player of a video host, right to left in the looks.
 
 **The guides (2026-12-24, steps DS-1 and DS-2):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-2/guides.html`, the table `docs/plans/ds-2/which.md`.
