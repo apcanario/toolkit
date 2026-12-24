@@ -58,6 +58,9 @@ const PLANTED: [string, string, Change[], string[], RegExp][] = [
   ['a small button', 'pager', [css('.sign { display: grid;', '.pg .sign { min-width: 30px; width: 30px; } .sign { display: grid;')], ['hit size / pager'], /30 by 44 px/],
   ['no focus mark', 'choice', [css('.b:focus-visible, ', '.b:focus-visible { outline: 0; } ')], ['focus / choice / focus', 'focus / choice / chosen, focus'], /no focus mark/],
   ['a weak focus mark', 'slider', [css('.range:focus-visible, ', ''), css(null, '.range:focus-visible { outline: 3px solid var(--soft); }')], ['focus / slider / focus'], /1\.\d:1, not 3:1/],
+  ['a focus frame through the name of the field', 'field', [css(null, '.in:focus-visible { outline-offset: 7px; }')], ['focus / field / focus'], /cuts through "Day"/],
+  ['a press that pushes the next buttons down', 'button', [css(null, '.b:active ~ .b { translate: 0 6px; }')], ['press / button / pressed'], /moves button\.b "Repeat" by 6 px/],
+  ['a press that makes its own button higher and so moves the others', 'button', [css(null, '.b:active { min-height: 60px; }')], ['press / button / pressed'], /a press moves no other target/],
   ['one mode for all', 'card,row', [['design/tokens.json', '"set": "dark"', '"set": "light"']], ['mode'], /one mode is missing/],
   ['one part with fixed colours', 'card,row', [css('.c { display: grid;', '.sheet-of:has(.c) { background: #fff; } .c { --soft: #eee; color: #111; display: grid;')], ['mode / card / mode'], /one mode is not drawn/],
   // motion
@@ -91,6 +94,20 @@ const PLANTED: [string, string, Change[], string[], RegExp][] = [
   ['words in the markup', 'row', [['markup/row.html', '<ul', 'Today<ul']], ['markup words / row'], /Today/],
 ];
 
+// the tiles of the group "Form", which the tidy look does not have
+const FORM: Record<string, string> = {
+  'text-field': 'FFE', 'typed-fields': 'FFA', 'fixed-fields': 'FF', 'form-buttons': 'B',
+}, line = (more = '', error = '') => `<div data-el="field" class="f-of"><label data-el="label"></label><input data-el="input" class="in${more}">${error}</div>`;
+const tiles = (names = Object.keys(FORM)): Change[] => [...names.map((n): Change => [`markup/${n}.html`, null, `<div class="sheet-of tight">${[...FORM[n]].map(k => k === 'B' ? '<div class="keys-of"><button data-el="button" class="b"></button><button data-el="button" class="b low"></button><button data-el="button" class="b strong"></button><button data-el="button" class="b strong"></button></div>' : k === 'E' ? line('', '<p data-el="error" class="wrong"></p>') : line(k === 'A' ? ' high' : '')).join('')}</div>`]),
+  css(null, '.sheet-of.tight { gap: 8px; } .f-of { display: grid; gap: 6px; } .high { height: 92px; padding-block: 10px; } .in:read-only { border-width: 3px; } .keys-of { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .low { border-color: transparent; text-decoration: underline; } .low[aria-busy="true"] { border-color: var(--ink); }')];
+const FORMED = [...Object.keys(FORM)].join(',');
+PLANTED.push(
+  ['the group "Form" with a tile that is missing', FORMED, tiles(Object.keys(FORM).slice(0, 3)), ['missing / form-buttons'], /form-buttons\.html is not there/],
+  ['a normal field with a weak edge', FORMED, [...tiles(), css(null, '.f-of .in { border-color: var(--soft); } .f-of .in[aria-invalid="true"] { border-color: var(--ink); }')], ['contrast / text-field / rest', 'contrast / typed-fields / rest', 'contrast / fixed-fields / rest'], /edge of the field/],
+  ['weak words in a date and a password', 'typed-fields', [...tiles(), css(null, '.f-of .in { color: #9aa0a8; }')], ['contrast / typed-fields / as it opens'], /"2026-12-24" has 2\.\d:1/],
+  ['a frame through the name of a normal field', 'text-field', [...tiles(), css(null, '.f-of .in:focus-visible { outline-offset: 9px; }')], ['focus / text-field / focus'], /cuts through "Name"/],
+  ['a quiet button that does not say it is busy', 'form-buttons', [...tiles(), css('.low[aria-busy="true"] { border-color: var(--ink); }', '')], ['state / form-buttons / busy'], /b\.low/],
+);
 for (const [name, parts, changes, faults, line] of PLANTED) {
   test(`planted: ${name}`, async ({ browser }, info) => {
     const dir = copy(info.outputDir, changes);
@@ -104,10 +121,13 @@ for (const [name, parts, changes, faults, line] of PLANTED) {
 }
 
 const FINE: [string, string, Change[]][] = [
+  ['the group "Form" in all four tiles', FORMED, tiles()],
   ['a small button with a large place to tap', 'pager', [css('.sign { display: grid;', '.pg .sign { position: relative; min-width: 30px; width: 30px; } .pg .sign::after { content: ""; position: absolute; inset: -9px; } .sign { display: grid;')]],
   ['a field with one line at its foot', 'field', [css('background: var(--ground); border: 1px solid var(--edge); border-radius: 8px; }\n.in:hover', 'background: var(--ground); border: solid var(--edge); border-width: 0 0 2px; border-radius: 0; }\n.in:hover')]],
   ['a colour that fades with less motion', 'button', [css('.b, .dlg { transition: none; }', '.b { transition: background-color .15s, box-shadow .1s, opacity .1s; } .dlg { transition: none; }')]],
   ['names that look like the forbidden ones', 'row', [css(null, '.body, .r.html-row, [data-x="body"] .r { gap: 2px; } /* :root body @import --k-x https://a.example */')]],
+  ['a focus that puts a ground behind the words, and no line', 'button', [css(null, '.b:focus-visible { background: linear-gradient(90deg, #ffe08a, #ffc23d); color: #111; }')]],
+  ['a press that moves its own button only', 'button', [css(null, '.b:active { translate: 0 6px; } @media (prefers-reduced-motion: reduce) { .b:active { translate: none; } }')]],
   ['front.js that reads and draws', 'row', [script('// row.hidden = true, and https://a.example, are words here\nfor (const r of root.querySelectorAll("li")) if (r.getAttribute("aria-current") === "true" && r.hidden === false) r.style.setProperty("--w", r.clientWidth);')]],
   ['a current row that changes the rows before it', 'row', [css(null, '.r:has(~ [aria-current="true"]) { color: var(--ground); background: var(--edge); }')]],
   ['words cut out of a background that carries them', 'card', [css('.c { display: grid;', '.c h3 { color: transparent; background: linear-gradient(90deg, var(--ink), var(--mark)); -webkit-background-clip: text; background-clip: text; } .c { display: grid;')]],

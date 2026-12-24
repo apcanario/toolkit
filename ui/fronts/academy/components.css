@@ -97,7 +97,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .range-of[aria-checked="true"] .span::after { left: calc(100% - 15px); background: var(--fg); border-color: var(--card); }
 .range-of:active:not(:disabled) .span { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 45%, transparent); }
 .range-of:disabled { color: var(--off); cursor: default; } .range-of:disabled .span { border-style: dashed; border-color: var(--dim); } .range-of:disabled .span::after { border-color: var(--dim); }
-.range-of:focus-visible { outline-offset: -3px; }
+.range-of:focus-visible { outline: 1px solid transparent; outline-offset: -1px; position: relative; } .range-of:focus-visible::before { content: ""; position: absolute; inset: 1px -6px; border: 2px solid var(--gold); } /* beside the word, not through it */
 @media (hover: hover) { .range-of:hover:not(:disabled) .span { border-color: var(--fg); } }
 
 /* ---- Slider, drawn for the gallery: the heat matrix. What is reached has its heat, the rest is empty cells; below, the line with its diamond ---- */
@@ -277,3 +277,12 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .cross { width: 14px; height: 14px; rotate: 45deg; background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after, .drawer::backdrop { transition: none !important; } .drawer, .toast { translate: none; clip-path: none; } .fill .arrow { translate: none !important; } }
+
+/* ---- Form: the input of the sheet at its normal size, in each state, and the other buttons. The quiet one has no box: its line under the word says that one can press it ---- */
+.form { gap: 13px; padding: 14px 16px 16px; }
+.form-line { display: grid; gap: 5px; } .form-wrong { font: 700 12.5px/1.35 var(--mono); color: var(--say); }
+.form-line .box:read-only:not(:disabled) { border-color: var(--muted); }
+.box:not(.big)[aria-invalid="true"] { padding: 0 10px; border: 3px double var(--red); }
+.form-area { height: 96px; padding-block: 11px; line-height: 1.4; resize: none; }
+.form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block: auto; } .form-keys > button { min-height: 48px; } .form-keys > .fill { justify-content: center; }
+.form-quiet:not(:active, :disabled, [aria-busy="true"]) { border-color: transparent; } .form-quiet { text-decoration: underline 1px; text-underline-offset: 5px; }

@@ -289,3 +289,12 @@ svg { display: block; pointer-events: none; }
   .sheet[open] { opacity: 1; }
   @starting-style { .sheet[open] { transform: none; opacity: 0; } .toast:popover-open, .more[open] .note { transform: none; } }
 }
+
+/* ---- Form: the input of the sheet at its normal size, in each state, and the other buttons. The quiet one has no box: its line under the word says that one can press it ---- */
+.form { align-items: stretch; justify-content: flex-start; gap: 10px; padding: 16px 18px; }
+.form-line { display: grid; gap: 7px; } .form-line > :is(.caption, .wrong) { padding-left: 8px; } .form-line > .wrong { color: inherit; } .form-line > .wrong::before { background: var(--alert); }
+.form-line .field[aria-invalid="true"] { padding: 0 15.5px; }
+.form-area { height: 96px; padding-block: 11px; line-height: 1.4; resize: none; }
+.form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block: auto; } .form-keys > .pill { padding: 0 6px; }
+.form-quiet:not(:active) { background: none; border-color: transparent; } .form-quiet:not(:active)::before { opacity: 0; } .form-quiet { text-decoration: underline 1px; text-underline-offset: 5px; } .form-quiet[aria-busy="true"] { text-decoration: underline 2px dashed; }
+@media (hover: hover) { .form-quiet:hover:not(:active, :disabled) { text-decoration-thickness: 2.5px; } }

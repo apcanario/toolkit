@@ -55,15 +55,19 @@ if (root && names.length) {
   // each has a shadow root of its own: a look has one style sheet for each, and a class of one must not change another
   const FULL = new CSSStyleSheet();
   FULL.replaceSync('[data-cell] { height: 100%; }');
+  // three small ones share the place of a large one: two beside each other, and the number over the whole width
+  const SMALL = ['dial', 'fader', 'number-drag'], trio = document.createElement('div');
+  trio.style.cssText = 'display:grid;grid-template:minmax(0,1fr) 174px/repeat(2,minmax(0,1fr));gap:16px 10px;height:470px;min-width:0';
   for (const name of names) {
-    const item = document.createElement('div'), box = document.createElement('div'), cell = document.createElement('div'), slot = document.createElement('slot');
+    const small = SMALL.includes(name), item = document.createElement('div'), box = document.createElement('div'), cell = document.createElement('div'), slot = document.createElement('slot');
     // out of view a tile costs a change of look nothing: with eight of them the styles alone took 19 ms more each time. Its size is of the page, so nothing moves
-    item.style.cssText = 'scroll-margin-top:64px;display:grid;grid-template:minmax(0,1fr) 24px/minmax(0,1fr);gap:6px;min-width:0;contain:strict;content-visibility:auto';
+    item.style.cssText = `${small ? name === 'number-drag' ? 'grid-column:1/3;' : '' : 'height:calc(var(--tile) + 30px);'}scroll-margin-top:64px;display:grid;grid-template:minmax(0,1fr) 24px/minmax(0,1fr);gap:6px;min-width:0;contain:strict;content-visibility:auto`;
     cell.dataset.cell = slot.name = name;
     cell.innerHTML = instruments.bare[name];
     box.attachShadow({ mode: 'open' }).append(cell);
     item.append(box, slot);
-    root.append(item);
+    if (small && !trio.isConnected) root.append(trio);
+    (small ? trio : root).append(item);
     boxes[name] = box;
   }
   const all = Object.values(boxes), cells = all.flatMap(box => cellsOf(box.shadowRoot).map(one => ({ ...one, box })));

@@ -65,6 +65,8 @@ function letters(el, s, r, text) {
   const m = pen.measureText(s.textTransform === 'uppercase' ? text.toUpperCase() : text), base = r.y + (r.h - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;
   return { y: base - m.actualBoundingBoxAscent, h: m.actualBoundingBoxAscent + m.actualBoundingBoxDescent };
 }
+/** What stands in the first line of a text area. */
+const firstLine = (el, text, room) => { if (el.localName !== 'textarea') return text; let line = ''; for (const word of text.split(' ')) { if (line && pen.measureText(`${line} ${word}`).width > room) break; line += `${line && ' '}${word}`; } return line; };
 /** The rectangles of the words of `from`, each cut by what clips it. */
 function words(from = cell) {
   const out = [], walk = document.createTreeWalker(from, NodeFilter.SHOW_TEXT);
@@ -76,7 +78,7 @@ function words(from = cell) {
       for (const c of clip) { l = Math.max(l, c.x); t = Math.max(t, c.y); right = Math.min(right, c.x + c.w); b = Math.min(b, c.y + c.h); }
       const ink = letters(el, s, r, text), cut = /text/.test(s.backgroundClip);
       if (cut) put(el, 'data-cut-words', '');
-      out.push({ text, name: nameOf(el), ink: { ...ink, x: l, w: right - l }, size, large: size >= 24 || (size >= 18.66 && +s.fontWeight >= 700), full: r, rect: { x: l, y: t, w: right - l, h: b - t }, off: !!el.closest(':disabled, [aria-disabled="true"]') || !!el.closest('label')?.control?.disabled, el, cut });
+      out.push({ text, name: nameOf(el), ink: { ...ink, x: l, w: right - l }, size, large: size >= 24 || (size >= 18.66 && +s.fontWeight >= 700), full: r, rect: { x: l, y: t, w: right - l, h: b - t }, off: !!el.closest(':disabled, [aria-disabled="true"]') || !!el.closest('label')?.control?.disabled, el, cut, dots: ['date', 'password'].includes(el.type), date: el.type === 'date' });
     }
   };
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {
@@ -87,14 +89,14 @@ function words(from = cell) {
   }
   const ENTRY = 'input:not([type="range"]), textarea';
   for (const el of [...from.matches(ENTRY) ? [from] : [], ...from.querySelectorAll(ENTRY)]) {
-    const text = el.value || el.placeholder;
+    const text = el.type === 'password' && el.value ? '•'.repeat(el.value.length) : el.value || el.placeholder;
     if (!text || !seen(el)) continue;
     const s = getComputedStyle(el), r = box(el), pad = side => parseFloat(s[`padding${side}`]) + parseFloat(s[`border${side}Width`]);
     pen.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
   pen.fontStretch = STRETCH.reduce((a, b) => Math.abs(b[0] - parseFloat(s.fontStretch)) < Math.abs(a[0] - parseFloat(s.fontStretch)) ? b : a)[1];
   pen.letterSpacing = s.letterSpacing === 'normal' ? '0px' : s.letterSpacing;
-    const room = r.w - pad('Left') - pad('Right'), wide = Math.min(room, pen.measureText(text).width), free = room - wide;
-    const at = { center: free / 2, right: free, end: free }[s.textAlign] ?? 0, high = parseFloat(s.fontSize) * 1.2, mid = r.y + pad('Top') + (r.h - pad('Top') - pad('Bottom')) / 2;
+    const room = r.w - pad('Left') - pad('Right'), wide = Math.min(room, el.type === 'date' ? pen.measureText(text).width * .8 : pen.measureText(firstLine(el, text, room)).width), free = room - wide;
+    const at = { center: free / 2, right: free, end: free }[s.textAlign] ?? 0, high = parseFloat(s.fontSize) * 1.2, mid = r.y + pad('Top') + (el.localName === 'textarea' ? parseFloat(s.lineHeight) : r.h - pad('Top') - pad('Bottom')) / 2; // a text area begins at its top
     add(el, [{ x: r.x + pad('Left') + at, y: mid - high / 2, w: wide, h: high }], text);
   }
   return out;
@@ -108,6 +110,7 @@ const TAKES = {
   slider: { input: ['focus', 'dragging', 'disabled', 'minimum', 'maximum'] }, tabs: { tab: [...PRESS, 'chosen', 'disabled'] },
   disclosure: { summary: [...PRESS, 'open'] }, pager: { step: [...PRESS, 'at an end'] },
   field: { input: ['hover', 'focus', 'empty', 'not valid', 'disabled', 'read only'] }, row: { row: ['current'] }, card: {}, sheet: {}, toast: {},
+  'text-field': { input: ['hover', 'focus', 'empty', 'not valid', 'disabled', 'read only'] }, 'typed-fields': { input: ['hover', 'focus'] }, 'fixed-fields': { input: ['focus'] },
 };
 const has = (el, name) => el.hasAttribute(name);
 const put = (el, name, value) => value === null ? el.removeAttribute(name) : el.setAttribute(name, value);
@@ -125,10 +128,14 @@ const APPLY = {
   on: el => turn(el, true), chosen: el => turn(el, true), current: el => { for (const o of all('[aria-current]')) put(o, 'aria-current', null); put(el, 'aria-current', true); }, open: el => { el.parentElement.open = true; },
   minimum: el => value(el, el.min), maximum: el => value(el, el.max),
   empty: el => { el.placeholder = el.value; el.value = ''; }, 'read only': el => { el.readOnly = true; },
-  'not valid': () => { cell.querySelector('[data-el="error"]').hidden = false; },
+  // the library writes aria-invalid from the error; an input of the form tile that has none is marked here
+  'not valid': el => { const error = errorOf(el); if (error) error.hidden = false; else put(el, 'aria-invalid', true); },
 };
+const errorOf = el => el.closest('[data-part="field"]')?.querySelector('[data-el="error"]');
+const FORM = /-(?:field|fields)$/.test(part), was = new Map(); // in the group "Form" a field is shown in its state, and goes back to it
 const clear = el => {
   if (root.activeElement) root.activeElement.blur();
+  if (FORM) { el.value = el.defaultValue; for (const [name, value] of was.get(el) ?? []) put(el, name, value); return; }
   if ('disabled' in el) el.disabled = false;
   put(el, 'aria-busy', null);
   if (el.dataset.el === 'row') for (const o of all('[aria-current]')) put(o, 'aria-current', null);
@@ -136,7 +143,7 @@ const clear = el => {
   if (el.dataset.el === 'summary') { for (const d of all('details')) d.open = false; }
   if (el.dataset.el === 'item' || el.dataset.el === 'tab' || el.dataset.el === 'switch' || has(el, 'aria-pressed')) turn(el, false);
   if (el.type === 'range') value(el, el.defaultValue);
-  if (el.type === 'text') { el.value = el.defaultValue; el.placeholder = ''; el.readOnly = false; const error = cell.querySelector('[data-el="error"]'); if (error) error.hidden = true; }
+  if (el.type === 'text') { el.value = el.defaultValue; el.placeholder = ''; el.readOnly = false; const error = errorOf(el); if (error) error.hidden = true; }
 };
 
 let targets = [];
@@ -147,13 +154,15 @@ function find() {
     const own = TAKES[part]?.[el.dataset.el], button = part !== 'button' && el.dataset.part === 'button', text = part === 'sheet' && el.localName === 'input';
     let states = own ?? (button ? BUTTON : text ? ['focus'] : null);
     if (!states || !el.getClientRects().length) continue;
+    if (FORM && el.ariaInvalid === 'true') states = ['focus'];
     // only an app that sets aria-pressed has a button that is on
     if (!own || part === 'button') states = states.filter(s => s !== 'on' || has(el, 'aria-pressed'));
-    const kind = [el.closest('[data-part]')?.className, el.className, el.dataset.el, el.textContent.trim() ? 'words' : '', ...[...el.children].map(c => c.className)].join('|');
+    const kind = [el.closest('[data-part]')?.className, el.className, el.dataset.el, FORM && ['date', 'password'].includes(el.type) ? el.type : '', FORM && el.ariaInvalid === 'true' ? 'wrong' : '', el.textContent.trim() ? 'words' : '', ...[...el.children].map(c => c.className)].join('|');
     const old = kinds.get(kind);
     if (!old || states.length > old.states.length) kinds.set(kind, { el, states });
   }
   targets = [...kinds.values()];
+  if (FORM) for (const { el } of targets) was.set(el, ['disabled', 'readonly', 'aria-invalid', 'placeholder'].map(name => [name, el.getAttribute(name)]));
   return targets.map(({ el, states }, id) => ({ id, states, name: nameOf(el), disabled: !!el.disabled, ...about(el) }));
 }
 const about = el => {
@@ -234,6 +243,8 @@ window.check = {
   apply: async (id, state) => { APPLY[state](targets[id].el); await new Promise(done => setTimeout(done)); return about(targets[id].el); },
   about: id => about(targets[id].el),
   clear: id => clear(targets[id].el),
+  // the places of all other targets, for a press that moves them
+  others: id => { const own = targets[id].el; return [...over().querySelectorAll(CONTROL)].filter(el => el !== own && !own.contains(el) && el.getClientRects().length && seen(el)).map(el => ({ name: nameOf(el), text: el.textContent.trim(), box: box(el) })); },
   view: name => { view = name; dressed(); },
   still: on => { still = on; dressed(); },
   words: () => words(over()).map(plain),
