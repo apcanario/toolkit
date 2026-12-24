@@ -74,9 +74,9 @@ function ctl(t, e) { const i = t.ctl.length; t.ctl.push(e); t.down[i] = false; t
 function btn(t, name, fn, parent = t.el) { const b = el('button', { type: 'button', 'aria-label': name }, parent); if (fn) b.onclick = () => { fn(); kick(t); }; return ctl(t, b); }
 function range(t, name, min, max, step, key, say) { const r = el('input', { type: 'range', min, max, step, 'aria-label': name }, t.el); r.dataset.sync = key; r.say = say; r.oninput = () => { S[key] = +r.value; wet(); sync(r); kick(t); }; return ctl(t, r); }
 function zone(t) { return t.zone = el('div', { class: 'zone' }, t.el); }
-function turn(t, z) { let last = null, raw = 0; const ang = e => { const r = z.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2); };
-  z.addEventListener('pointerdown', e => { z.setPointerCapture(e.pointerId); last = ang(e); raw = S.tempo; t.drag = true; t.down[0] = true; t.press[0] = 1; kick(t); });
-  z.addEventListener('pointermove', e => { if (last === null) return; const a = ang(e); let d = a - last; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; last = a; raw = clamp(raw + d / (TAU * .75) * 160, 40, 200); S.tempo = Math.round(raw); t.dir = d; sync(); kick(t); });
+function turn(t, z) { let last = null, raw = 0; const flat = LOOKS[t.look].flat; const ang = e => { const r = z.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2); };
+  z.addEventListener('pointerdown', e => { z.setPointerCapture(e.pointerId); last = flat ? e.clientX : ang(e); raw = S.tempo; t.drag = true; t.down[0] = true; t.press[0] = 1; kick(t); });
+  z.addEventListener('pointermove', e => { if (last === null) return; const a = flat ? e.clientX : ang(e); let d = a - last; if (flat) d = -d * .014; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; last = a; raw = clamp(raw + d / (TAU * .75) * 160, 40, 200); S.tempo = Math.round(raw); t.dir = d; sync(); kick(t); });
   for (const n of ['pointerup', 'pointercancel']) z.addEventListener(n, () => { last = null; t.drag = false; t.down[0] = false; t.locked = clock; }); }
 function sync(not) {
   for (const t of tiles) {
@@ -103,8 +103,9 @@ function beatSound(i) { if (!S.sound || !audio) return; if (S.steps[0][i]) ping(
 // ---------- the clock ----------
 class Tile {
   constructor(look, kind, host) { Object.assign(this, { look, kind, ctl: [], down: [], press: [], time: [], focus: -1, seen: false, born: null, next: 0, dirty: true, a: { tempo: 40, level: -48, x: .5, y: .5 }, sway: [0, 0], locked: -99, turned: -99, typed: -99 });
-    this.el = el('div', { class: 't t-' + kind, 'data-kind': kind }, host); this.cv = el('canvas', { 'aria-hidden': 'true' }, this.el); this.c = this.cv.getContext('2d'); BUILD[kind](this); }
-  size() { const w = this.el.clientWidth; if (!w) return; const d = Math.min(devicePixelRatio || 1, LOOKS[this.look].dpr || 3); this.w = w; this.h = H[this.kind]; this.el.style.height = this.h + this.el.offsetHeight - this.el.clientHeight + 'px'; this.cv.width = w * d; this.cv.height = this.h * d; this.d = d;
+    this.el = el('div', { class: 't t-' + kind, 'data-kind': kind }, host); this.cv = el('canvas', { 'aria-hidden': 'true' }, this.el); this.c = this.cv.getContext('2d'); BUILD[kind](this);
+    const tip = e => { const r = this.cv.getBoundingClientRect(); if (e.type === 'pointerdown' || this.held) { this.tip = [e.clientX - r.left, e.clientY - r.top]; this.tipAt = clock; this.held = true; kick(this); } }; this.el.addEventListener('pointerdown', tip); this.el.addEventListener('pointermove', tip); for (const n of ['pointerup', 'pointercancel']) this.el.addEventListener(n, () => { this.held = false; }); }
+  size() { const w = this.el.clientWidth; if (!w) return; const d = Math.min(devicePixelRatio || 1, LOOKS[this.look].dpr || 3); this.w = w; this.h = (LOOKS[this.look].H || H)[this.kind] || H[this.kind]; this.el.style.height = this.h + this.el.offsetHeight - this.el.clientHeight + 'px'; this.cv.width = w * d; this.cv.height = this.h * d; this.d = d;
     const p = LOOKS[this.look].place[this.kind](w, this.h); this.p = p; (p.ctl || []).forEach((r, i) => put(this.ctl[i], r)); if (p.zone) put(this.zone, p.zone); this.mem = null; this.dirty = true; }
   // progress of the wake, from a to b milliseconds after the tile came into view
   up(a, b) { return S.motion || this.dirtyWake ? ease(clamp(((clock - this.born) * 1000 - a) / (b - a))) : 1; }
