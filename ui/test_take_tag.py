@@ -24,7 +24,7 @@ import files  # noqa: E402
 import take  # noqa: E402
 
 ONE, TWO = "ui-v0.1.0", "ui-v0.2.0"
-LOOKS = sorted(p.parent for p in (HERE / "concepts").glob("*/components.css"))
+LOOKS = sorted(p.parents[1] for p in (HERE / "concepts").glob("*/design/tokens.css"))  # the starter has none: nobody takes it
 
 
 class Server(http.server.BaseHTTPRequestHandler):

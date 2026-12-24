@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const UI = fileURLToPath(new URL('..', import.meta.url)), LOOKS = readdirSync(`${UI}concepts`);
+const UI = fileURLToPath(new URL('..', import.meta.url)), LOOKS = readdirSync(`${UI}concepts`).filter(look => existsSync(`${UI}concepts/${look}/design/tokens.css`)); // the starter has none: nobody takes it
 /** For a look: each piece of markup that it draws, with the CSS that comes for its parts alone, and with what the gallery gives the same piece. */
 const pieces = (look: string) => JSON.parse(execFileSync('python3', ['-c', `
 import json, re, sys
@@ -26,7 +26,9 @@ for name in sorted(at.there):
     parts = sorted(set(re.findall(r'data-part="([\\w-]+)"', text(name)))) if kind[1] == "instruments" else [kind[2]]
     got = take.look_of(look, parts, at)
     layout = "".join(text(n) for n in ["ui/lib/lib.css", "ui/lib/instruments/instruments.css", *(f"ui/lib/instruments/{p}.css" for p in parts)] if n in at.there)
-    drawn = next((s for s in (f"ui/concepts/{look}/instruments/{n}.css" for n in (kind[2], parts[0])) if s in at.there), None) if kind[1] == "instruments" else None
+    contract = f"ui/lib/instruments/{kind[2]}.json"
+    shared = json.loads(text(contract)).get("drawn_in", kind[2]) if contract in at.there else kind[2]
+    drawn = next((s for s in (f"ui/concepts/{look}/instruments/{n}.css" for n in (kind[2], parts[0], shared)) if s in at.there), None) if kind[1] == "instruments" else None
     out[kind[2]] = {"html": got[f"look/markup/{kind[2]}.html"].decode(), "css": re.sub(r"@import [^;]*;", "", got["look/look.css"].decode()), "layout": layout, "gallery": whole + (take.apart(text(drawn))[1] if drawn else "")}
 print(json.dumps(out))
 `, look], { encoding: 'utf8', maxBuffer: 1e8 }));
