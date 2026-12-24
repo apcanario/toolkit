@@ -8,7 +8,7 @@
   ],
   "not_when": [
     { "say": "there are two to five views, each has a name, and any order is right", "instead": "tabs", "why": "then all names are in sight, and a person goes to the one that they want with one tap" },
-    { "say": "each page has its own address", "instead": "native:a", "why": "two links do it with no script, and can be opened in a new window" },
+    { "say": "each page has its own address", "instead": "link", "why": "two links do it with no script, and can be opened in a new window" },
     { "say": "there are more than about thirty, or a person goes to the middle at once", "instead": "slider", "why": "one tap is one step here" },
     { "say": "it sets a number: how many, how fast", "instead": "dial:number", "why": "a drag goes far, and after a tap one can type the number; a pager says at which one a person is" },
     { "say": "after the last one the first one comes again", "instead": "none", "why": "the pager stops at both ends. Two buttons and a line of words do it" }

@@ -58,8 +58,11 @@ def git(clone: Path, *args: str) -> bytes:
 def files_of(parts: list[str], clone: Path, commit: str) -> list[str]:
     """The files of the parts, by the folder that the commit has them in. An instrument is in instruments/, for its import is ../core.js."""
     there = set(git(clone, "ls-tree", "-r", "--name-only", commit, "--", PATH).decode().splitlines())
+    bare = [p for p in parts if f"{PATH}/{p}.js" not in there and f"{PATH}/parts/{p}.json" in there]
+    if bare:
+        raise SystemExit(f"take.py: {', '.join(bare)}: the browser does all of it, so there is no file to take. Its contract is {PATH}/parts/{bare[0]}.json")
     played = [p for p in parts if f"{PATH}/{p}.js" not in there and f"{PATH}/instruments/{p}.js" in there]
-    return ["core.js", *(f"{p}.js" for p in parts if p not in played), "lib.css", *(f"instruments/{p}{end}" for p in played for end in (".js", ".css") if f"{PATH}/instruments/{p}{end}" in there), *([f"instruments/{n}" for n in ("frames.js", "instruments.css") if f"{PATH}/instruments/{n}" in there] if played else [])]
+    return ["core.js", *(f"{p}.js" for p in parts if p not in played), "lib.css", *(f"{p}.css" for p in parts if p not in played and f"{PATH}/{p}.css" in there), *(f"instruments/{p}{end}" for p in played for end in (".js", ".css") if f"{PATH}/instruments/{p}{end}" in there), *([f"instruments/{n}" for n in ("frames.js", "instruments.css") if f"{PATH}/instruments/{n}" in there] if played else [])]
 
 
 def engines_of(names: list[str], clone: Path, commit: str) -> dict[str, str]:

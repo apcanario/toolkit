@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
 
 const LIB = new URL('../lib/', import.meta.url);
-export const PARTS = ['button', 'choice', 'switch', 'slider', 'tabs', 'sheet', 'disclosure', 'pager', 'field', 'card', 'row', 'toast'];
+export const PARTS = ['button', 'choice', 'switch', 'slider', 'tabs', 'sheet', 'disclosure', 'pager', 'field', 'card', 'row', 'toast', 'select', 'checkbox', 'radio', 'link', 'danger', 'search', 'alert', 'table'];
 export const read = (path: string) => readFileSync(new URL(path, LIB), 'utf8');
 const TYPES: Record<string, string> = { js: 'text/javascript', css: 'text/css', html: 'text/html' };
 const IMPORTS = PARTS.filter(p => existsSync(new URL(`${p}.js`, LIB))).map(p => `import './${p}.js';`).join(' ');
@@ -14,7 +14,7 @@ export async function open(page: Page, part: string, shadow: boolean, { html, la
   await page.route('http://lib.test/**', r => {
     const path = new URL(r.request().url()).pathname.slice(1);
     if (path !== 'page.html') return r.fulfill({ contentType: TYPES[path.split('.').pop()!], body: read(path) });
-    return r.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="en"><title>${part}</title><style>${read('lib.css')} body { min-height: 300vh }</style>
+    return r.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="en"><title>${part}</title><style>${read('lib.css')} ${read('table.css')} body { min-height: 300vh }</style>
       <main id="host">${shadow ? `<template shadowrootmode="open">${markup}</template>` : markup}</main>
       <script type="module">${IMPORTS} import { mount, sync } from './core.js'; import { toast } from './toast.js';
       const host = document.getElementById('host'); window.root = host.shadowRoot ?? document; window.box = host.shadowRoot ?? host; window.lib = { mount, sync, toast }; window.log = []; window.said = [];

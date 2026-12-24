@@ -11,7 +11,7 @@
     { "say": "one of some panels always shows", "instead": "tabs", "why": "here all can be closed, and an open one pushes the next heading down" },
     { "say": "each person needs what is in it: a price, an error, the next step", "instead": "none", "why": "what is folded is not read. Write it on the page" },
     { "say": "it turns a thing on", "instead": "switch", "why": "to open a place is not to turn a thing on" },
-    { "say": "a tap goes to a page with the details", "instead": "native:a", "why": "a page has an address and room for a long text" },
+    { "say": "a tap goes to a page with the details", "instead": "link", "why": "a page has an address and room for a long text" },
     { "say": "it opens a menu of commands that closes after a tap", "instead": "none", "why": "a details stays open after a tap in it, and has no role of a menu. A sheet with buttons does it on a phone" }
   ],
   "app_gives": [

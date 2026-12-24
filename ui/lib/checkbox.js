@@ -15,10 +15,10 @@ define('checkbox', {
   on: {
     change(e) {
       const el = partOf(e, 'checkbox');
-      if (!el || isControlled(el)) return;
+      if (!el) return;
       const on = e.target.checked;
       if (e.target.matches(LEADER) && send(el, { on })) for (const box of others(el)) box.checked = on;
-      follow(el);
+      if (!isControlled(el)) follow(el);
     },
     reset({ target }) { setTimeout(() => { for (const el of all(target, '[data-part="checkbox"]')) if (!isControlled(el)) follow(el); }); },
   },

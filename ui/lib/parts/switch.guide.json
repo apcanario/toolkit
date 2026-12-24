@@ -10,7 +10,7 @@
     { "say": "the two values have names of their own", "instead": "choice", "why": "\"Light\" and \"Dark\": nobody can say which of them is \"on\"" },
     { "say": "it changes at the next bar of the music and not now", "instead": "queued-switch", "why": "a switch that is on and does not sound yet is a lie; that part shows \"it waits\"" },
     { "say": "it is a tool in a row of tools, and a person puts it away after the work", "instead": "button", "why": "a button with aria-pressed is a tool in the hand; a switch is a setting that is still there tomorrow" },
-    { "say": "it counts only after a tap on Save, or a form sends it", "instead": "native:input[type=checkbox]", "why": "a switch acts at once and sends nothing with a form" },
+    { "say": "it counts only after a tap on Save, or a form sends it", "instead": "checkbox", "why": "a switch acts at once and sends nothing with a form" },
     { "say": "it only opens more settings under it", "instead": "disclosure", "why": "to open a place is not to turn a thing on. When it does both, take a switch and a disclosure" }
   ],
   "app_gives": [

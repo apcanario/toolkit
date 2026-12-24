@@ -16,8 +16,9 @@
     { "say": "a tap opens the thing or starts it", "instead": "card", "why": "nothing stays chosen then: it is a link or a button on a card" },
     { "say": "a person picks a place on a plan or in a picture: a seat, a point of a map", "instead": "none", "why": "the items stand in a row and have no place of their own" },
     { "say": "one of some named values waits for the next bar of the music", "instead": "none", "why": "the queued switch knows on and off only. The app shows what waits, and refuses the change of the choice until the bar is there" },
-    { "say": "there are more than about seven, or the list grows", "instead": "native:select", "why": "the part shows all of them and has no way to fold or scroll" },
-    { "say": "a form sends the value to a server", "instead": "native:input[type=radio]", "why": "the items are buttons, and a form does not send them" }
+    { "say": "there are more than about seven, or the list grows", "instead": "select", "why": "the part shows all of them and has no way to fold or scroll" },
+    { "say": "a form sends some of them, or each needs a line of words", "instead": "checkbox", "why": "a pressed button sends nothing" },
+    { "say": "a form sends the value to a server", "instead": "radio", "why": "the items are buttons, and a form does not send them" }
   ],
   "app_gives": [
     "a name for the group (aria-label, or aria-labelledby with the heading over it)",
