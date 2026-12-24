@@ -311,7 +311,8 @@ function touches() {
   for (const { el, r } of free) if (r.width > 24 && r.height > 24 && r.width <= 96 && r.height <= 96 && KEYED(el)) out.push([nameOfDrawing(el), 'a box with an edge of its own, as a key has', box(el)]);
   const discs = free.filter(({ el, r }) => Math.abs(r.width - r.height) < 2 && ROUND(el) && (PAINTED(el) || RIMMED(el)));
   if (over().querySelector('[type="range"]')) for (const { el, r } of discs) if (r.width >= 40 && r.width <= 96) out.push([nameOfDrawing(el), 'a knob beside the slider', box(el)]);
-  const full = discs.filter(({ el, r }) => PAINTED(el) && r.width > 24.5 && r.width <= 96), row = full.filter(a => full.filter(b => Math.abs(b.r.width - a.r.width) < 2).length >= 3);
+  // a disc in each row of a list is the mark of that row
+  const full = discs.filter(({ el, r }) => PAINTED(el) && !el.closest('[data-el="row"]') && r.width > 24.5 && r.width <= 96), row = full.filter(a => full.filter(b => Math.abs(b.r.width - a.r.width) < 2).length >= 3);
   if (row.length) out.push([nameOfDrawing(from.find(el => el === row[0].el || el.contains(row[0].el))), `${row.length} equal discs, as fields to hit`, box(row[0].el)]);
   return [...new Map(out.map(o => [o.slice(0, 2).join(), o])).values()];
 }

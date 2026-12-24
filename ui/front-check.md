@@ -85,7 +85,7 @@ An instrument that a look does not draw is a note and no fault.
 
 - **It says something** when a value or a state changes 3 % of it, or 400 pixels: each tab, item and switch, the ends of a slider, a step of a pager, an open row, a wrong value, the note of a toast. The hover, the focus and the press do not count. **Three pictures of a look can say nothing.** Those in an open sheet and in a note count too.
 - **In a control** stand a word and a mark. A switch, a tab and a summary can be a picture when it shows their state. In the items of a choice a picture can say low, mid and high: that place is one of the three. A solid drawing as large as its control is the control itself, and one that goes all round it and leaves its middle free is its frame.
-- **It looks like a control** when it stands free and is a box of 24 to 96 px with a soft shadow or with an edge all round (a thin ring with nothing in it is no box); a disc or a ring of 40 to 96 px beside a slider; or three equal discs of more than 24 px.
+- **It looks like a control** when it stands free and is a box of 24 to 96 px with a soft shadow or with an edge all round (a thin ring with nothing in it is no box); a disc or a ring of 40 to 96 px beside a slider; or three equal discs of more than 24 px (one disc in each row of a list is the mark of its row).
 - **It does not see**, and a person looks at it: a picture that a look paints with gradients or with `::before` and `::after` (that is the place of a ground: paper, a grid, the empty flaps of a board); a flat patch of colour with no edge that looks like a key; if what a picture says is true, or if words beside it only push it to another place; a mark that is smaller than 24 px; the pictures of the instruments.
 
 **Rulings.**
