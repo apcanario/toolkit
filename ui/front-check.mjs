@@ -81,7 +81,8 @@ function readFront(folder, parts) {
   for (const part of parts) {
     const where = PLAYED.includes(part) ? 'instruments' : 'markup', html = read(join(folder, where, `${part}.html`)), bare = places(readFileSync(join(LIB, placeOf(part), `${part}.html`), 'utf8'));
     if (html === null && part in BESIDE) { broken.add(part); continue; }
-    if (where === 'instruments' && !FORMS[part]) sheets.push([`instruments/${part}.css`, read(join(folder, `instruments/${part}.css`))]);
+    const sheet = `instruments/${partOf(part)}.css`;
+    if (where === 'instruments' && !sheets.some(([f]) => f === sheet)) sheets.push([sheet, read(join(folder, sheet))]);
     if (html === null) { say('missing', `markup/${part}.html is not there`, { part }); broken.add(part); continue; }
     markup[part] = html.replace(/<!--[\s\S]*?-->/g, '').replace(/\s*\n\s*/g, '');
     const own = places(markup[part]);
