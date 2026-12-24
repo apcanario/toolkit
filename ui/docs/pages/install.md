@@ -110,7 +110,7 @@ A part sends `partchange` before it changes. Read `e.detail`, not the element: t
 | `lib/core.js`, `lib/tabs.js` | what the part does |
 | `lib/lib.css` | the few rules without which a part does not work. `look.css` brings it: link it yourself only when you take no look |
 | `lib/tabs.json` | the contract: the elements, states, events and keys of the part |
-| `lib/tabs.guide.json` | when to take this part, when to take another one, and what your app must bring. Not each part has one yet |
+| `lib/tabs.guide.json` | when to take this part, when to take another one, and what your app must bring. |
 | `lib/look/look.css`, `lib/look/fonts/` | the look, for the parts that you took and for no other. Each typeface has its licence beside it |
 | `lib/look/markup/` | the markup of each part in this look |
 | `lib/LICENSE`, `lib/lock.json` | the licence, and the version with a sha256 for each file |
