@@ -44,6 +44,10 @@ class Board(unittest.TestCase):
             finally:
                 shutil.rmtree(self.ui / folder / "aaa")
 
+    def test_a_starter_is_no_look_of_the_board(self):
+        self.assertTrue((self.ui / "concepts" / "starter" / "app.toml").exists())
+        self.assertNotIn("starter", self.board.looks)
+
     def test_a_look_has_one_folder(self):
         shutil.copytree(self.ui / "fronts" / "ram", self.ui / "concepts" / "ram")
         try:

@@ -27,7 +27,7 @@ class Instruments(unittest.TestCase):
         self.assertNotRegex(re.sub(r"http://www\.w3\.org/2000/svg|https://github\.com\S*", "", page), r"""(?:src|href)=["']?(?:https?:)?//|url\(["']?(?:https?:)?//|\bfetch\(""")
 
     def test_each_look_has_its_files_and_the_places_of_the_part(self):
-        self.assertEqual([p.parent.name for p in LOOKS], sorted(ORDER["concepts"]) + sorted(ORDER["looks"]))
+        self.assertEqual([p.parent.name for p in LOOKS], sorted(ORDER["concepts"] + ORDER["starters"]) + sorted(ORDER["looks"]))
         for look in LOOKS:
             markup = (look / "handpan.html").read_text("utf-8")
             for place in json.loads((UI / "lib/instruments/handpan.json").read_text("utf-8"))["elements"]:

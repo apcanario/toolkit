@@ -1,6 +1,7 @@
 {
   "looks": ["esc", "ram", "wado", "rdr", "academy", "rstr", "rlx", "grv", "portfolio", "rcl"],
   "concepts": ["minimal", "fantasy", "scifi", "eightbit"],
+  "starters": ["starter"],
   "parts": ["button", "choice", "switch", "slider", "tabs", "sheet", "disclosure", "pager", "field", "card", "row", "toast"],
   "instruments": ["handpan", "touch-pad", "harmony-pad", "dial", "number-drag", "fader", "step-grid", "queued-switch"]
 }

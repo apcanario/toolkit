@@ -2,14 +2,20 @@
 // It judges geometry and styles here; paint is judged from pixels in front-check.mjs.
 import { mount } from '/lib/core.js';
 
-const { part, bare, markup, front, lib, frame, modules, start } = JSON.parse(document.getElementById('data').textContent);
-for (const name of modules) await import(`/lib/${name}.js`);
+const { part, bare, markup, front, lib, frame, modules, start, played } = JSON.parse(document.getElementById('data').textContent);
+// each frame that a drawing asks for is counted: at rest there are none
+let asked = 0;
+{ const raf = requestAnimationFrame.bind(window); window.requestAnimationFrame = f => { asked++; return raf(f); }; }
+const library = {};
+for (const name of modules) library[name] = await import(`/lib/${name}.js`);
 
 const sheetOf = css => { const s = new CSSStyleSheet(); s.replaceSync(css); return s; };
 const EVERY = '*, *::before, *::after, *::backdrop';
 const RANGE = [':-webkit-slider-thumb', ':-webkit-slider-runnable-track', ':placeholder', ':details-content'];
 const each = rule => [EVERY, ...RANGE.map(p => `*:${p}`)].map(s => `${s} { ${rule} }`).join('\n');
 const LOOK = [lib, frame, front].map(sheetOf);
+// an instrument: the layout of the library comes first, as on the switchboard
+if (played) LOOK.unshift(sheetOf(played.lib)), LOOK.push(sheetOf(played.css));
 const STILL = sheetOf(each('transition: none !important; animation-duration: 0s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; caret-color: transparent !important;') + ':host { transition: none !important; }');
 const PLAIN = 'text-shadow: none !important;', WORDS = `*, *::before, *::after, *::placeholder`;
 const VIEW = {
@@ -32,6 +38,15 @@ const live = {};
 for (const el of cell.querySelectorAll('[data-el]')) (live[el.dataset.el] ??= []).push(el);
 const stamp = document.createElement('template');
 stamp.innerHTML = markup;
+// the markup of an instrument has the place of a field, a lane, a step or a row one time; the part has many (spread() of gallery/board.js)
+if (played) {
+  for (const at of ['field', 'lane', 'finger', 'step', 'row', 'channel'].map(name => `[data-el="${name}"]:not([data-centre])`)) {
+    const one = stamp.content.querySelector(at), many = (at.includes('"step"') && cell.querySelector('[data-el="row"]') || cell).querySelectorAll(at).length;
+    for (let i = 1; one && i < many; i++) one.after(one.cloneNode(true));
+    if (!many) one?.remove();
+  }
+  for (const el of stamp.content.querySelectorAll('[data-el]')) if (!live[el.dataset.el]) el.removeAttribute('data-el');
+}
 const used = {}, places = [...stamp.content.querySelectorAll('[data-el]')];
 cell.append(stamp.content);
 for (const place of places) {
@@ -47,7 +62,7 @@ mount(root);
 
 const box = el => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; };
 const seen = el => el.checkVisibility({ opacityProperty: true, visibilityProperty: true, contentVisibilityAuto: true });
-const nameOf = el => { const e = el.closest?.('[data-el]') ?? el, inner = e === el ? '' : ' '; return (e.dataset?.el ?? '') + inner + (el.className ? '.' + String(el.className).trim().split(/\s+/).join('.') : ''); };
+const nameOf = el => { const e = el.closest?.('[data-el]') ?? el, inner = e === el ? '' : ' '; return (e.dataset?.el ?? '') + inner + (el.getAttribute('class') ? '.' + el.getAttribute('class').trim().split(/\s+/).join('.') : ''); };
 const CONTROL = 'button, a[href], input, select, textarea, summary';
 const all = selector => [...cell.querySelectorAll(selector)];
 // a sheet or a note that is open lies over the rest: what is under it is looked at while it is closed
@@ -64,6 +79,14 @@ function letters(el, s, r, text) {
   pen.letterSpacing = s.letterSpacing === 'normal' ? '0px' : s.letterSpacing;
   const m = pen.measureText(s.textTransform === 'uppercase' ? text.toUpperCase() : text), base = r.y + (r.h - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;
   return { y: base - m.actualBoundingBoxAscent, h: m.actualBoundingBoxAscent + m.actualBoundingBoxDescent };
+}
+/** The words of an input have no box. A canvas does not know digits of one width, so the browser sets the same words in a line that nobody sees. */
+const probe = document.createElement('span');
+function widthOf(s, text) {
+  probe.style.cssText = `all: initial; position: absolute; visibility: hidden; white-space: pre; ${['fontStyle', 'fontWeight', 'fontSize', 'fontFamily', 'fontStretch', 'fontVariantNumeric', 'fontFeatureSettings', 'letterSpacing', 'textTransform'].map(n => `${n.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`)}: ${s[n]} !important`).join('; ')}`;
+  probe.textContent = text;
+  if (!probe.isConnected) root.append(probe);
+  return probe.getBoundingClientRect().width;
 }
 /** The rectangles of the words of `from`, each cut by what clips it. */
 function words(from = cell) {
@@ -90,11 +113,8 @@ function words(from = cell) {
     const text = el.value || el.placeholder;
     if (!text || !seen(el)) continue;
     const s = getComputedStyle(el), r = box(el), pad = side => parseFloat(s[`padding${side}`]) + parseFloat(s[`border${side}Width`]);
-    pen.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
-  pen.fontStretch = STRETCH.reduce((a, b) => Math.abs(b[0] - parseFloat(s.fontStretch)) < Math.abs(a[0] - parseFloat(s.fontStretch)) ? b : a)[1];
-  pen.letterSpacing = s.letterSpacing === 'normal' ? '0px' : s.letterSpacing;
-    const room = r.w - pad('Left') - pad('Right'), wide = Math.min(room, pen.measureText(text).width), free = room - wide;
-    const at = { center: free / 2, right: free, end: free }[s.textAlign] ?? 0, high = parseFloat(s.fontSize) * 1.2, mid = r.y + pad('Top') + (r.h - pad('Top') - pad('Bottom')) / 2;
+    const room = r.w - pad('Left') - pad('Right'), wide = Math.min(room, widthOf(s, text)), free = room - wide;
+    const rtl = s.direction === 'rtl', at = { center: free / 2, right: free, end: rtl ? 0 : free, start: rtl ? free : 0 }[s.textAlign] ?? 0, high = parseFloat(s.fontSize) * 1.2, mid = r.y + pad('Top') + (r.h - pad('Top') - pad('Bottom')) / 2;
     add(el, [{ x: r.x + pad('Left') + at, y: mid - high / 2, w: wide, h: high }], text);
   }
   return out;
@@ -169,7 +189,9 @@ function moving() {
   for (const a of new Set([...document.getAnimations(), ...root.getAnimations()])) {
     const time = a.effect?.getComputedTiming(), el = a.effect?.target;
     if (!time || !el || time.activeDuration <= 20) continue;
-    for (const frame of a.effect.getKeyframes()) for (const [name, v] of Object.entries(frame)) {
+    const frames = a.effect.getKeyframes();
+    for (const frame of frames) for (const [name, v] of Object.entries(frame)) {
+      if (frames.length > 1 && frames.every(f => String(f[name]) === String(v))) continue; // it has a time and goes nowhere
       if (['offset', 'computedOffset', 'easing', 'composite'].includes(name) || isPaint(name, String(v))) continue;
       found.push({ name: nameOf(el) + (a.effect.pseudoElement ?? ''), property: name.replace(/^(?!--)[a-zA-Z]+$/, n => n.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`)), ms: Math.round(time.duration) });
     }
@@ -186,7 +208,7 @@ const styles = () => Object.fromEntries(all('[data-el]').map((el, i) => { const 
 
 const EDGE = 1.5; // half a pixel of layout and the round of a glyph
 function fits(limit, where) {
-  const out = [], bad = (el, reason) => out.push({ name: nameOf(el), reason });
+  const out = [], bad = (el, reason) => out.push({ name: nameOf(el), reason, box: box(el) });
   const past = (a, b) => Math.max(b.x - a.x, b.y - a.y, a.x + a.w - b.x - b.w, a.y + a.h - b.y - b.h);
   const list = words(where);
   for (const w of list) {
@@ -220,13 +242,49 @@ function hits() {
     const r = box(el), half = 21.5, cx = r.x + r.w / 2, cy = r.y + r.h / 2;
     const own = (x, y) => { const at = root.elementFromPoint(x, y); return !!at && (el.contains(at) || at.closest('label')?.control === el); };
     const w = r.w >= 43.5 || (own(cx - half, cy) && own(cx + half, cy)), h = r.h >= 43.5 || (own(cx, cy - half) && own(cx, cy + half));
-    if (!w || !h) out.push({ name: nameOf(el), reason: `${Math.round(r.w)} by ${Math.round(r.h)} px, not 44 by 44` });
+    if (!w || !h) out.push({ name: nameOf(el), reason: `${Math.round(r.w)} by ${Math.round(r.h)} px, not 44 by 44`, box: box(el) });
   }
   return out;
 }
 
-window.check = {
-  find, styles, moving, hits,
+// ---- the other way of reading, and longer words --------------------------------------------------------------------------------------------
+/** On which side of the middle each word and each control stands, from -1 to 1, and how far in px. In the order of the page, so two lists can be compared. */
+function sides() {
+  const top = over(), at = [];
+  const from = top === cell ? box(cell) : box(top), say = (name, r, frame = from) => at.push({ name, off: r.x + r.w / 2 - frame.x - frame.w / 2, box: r });
+  if (top !== cell) say(nameOf(top), box(top), { x: 0, w: innerWidth });
+  // one box for the first line of each text: in the other direction a full stop gets a box of its own
+  const lines = new Map();
+  for (const { el, text, full: r } of words(top)) { const k = lines.get(el)?.find(l => l.text === text); if (!k) lines.set(el, [...lines.get(el) ?? [], { text, r: { ...r } }]); else if (Math.abs(k.r.y - r.y) < 3) { const right = Math.max(k.r.x + k.r.w, r.x + r.w); k.r.x = Math.min(k.r.x, r.x); k.r.w = right - k.r.x; } }
+  for (const list of lines.values()) for (const { text, r } of list) say(`"${text}"`, r);
+  // a drawing in a control says what the control does. One beside it is a picture, and a picture may stay where it is
+  for (const el of top.querySelectorAll('button, summary, a, :is(button, summary, a) :is(i, svg, img)')) if (seen(el) && el.getClientRects().length && !el.textContent.trim() && !el.parentElement.closest('svg')) say(nameOf(el), box(el));
+  return at;
+}
+let before = null;
+/** The part from right to left, and back. What stays at its side does not turn; what is cut now and was not before does not fit. */
+async function around(on) {
+  const fit = () => over() === cell ? fits(cell, cell) : fits(over(), over());
+  if (!on) { host.removeAttribute('dir'); await new Promise(done => setTimeout(done)); return null; }
+  before = { sides: sides(), fits: new Set(fit().map(f => f.reason.replace(/\d+/g, '#'))) };
+  host.dir = 'rtl';
+  await new Promise(done => setTimeout(done));
+  const now = sides(), stays = now.filter((s, i) => { const was = before.sides[i]; return was && Math.abs(was.off) > 8 && Math.sign(s.off) === Math.sign(was.off) && Math.abs(s.off - was.off) < Math.abs(s.off + was.off); });
+  return { stays: stays.map(s => ({ name: s.name, box: s.box, side: s.off < 0 ? 'left' : 'right' })), fits: fit().filter(f => !before.fits.has(f.reason.replace(/\d+/g, '#'))) };
+}
+const kept = new Map();
+/** Each word 40 % longer, as other languages have it; a number stays. */
+function longer(on) {
+  if (!on) { for (const [n, text] of kept) n.data = text; kept.clear(); return []; }
+  const walk = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) if (/\p{L}{2}/u.test(n.data)) { kept.set(n, n.data); n.data = n.data.replace(/\p{L}{2,}/gu, w => w + (w + w).slice(1, 1 + Math.ceil(w.length * .4)).toLowerCase()); }
+  return over() === cell ? fits(cell, cell) : fits(over(), over());
+}
+/** A slider at its least, or a quarter up: the pictures say from which side it fills. */
+const wrongFill = part => { const el = cell.querySelector('[type="range"]'); value(el, +el.min + (el.max - el.min) * part); return box(cell); };
+
+const check = window.check = {
+  find, styles, moving, hits, names: () => STYLES,
   el: id => targets[id].el,
   up: (id, n) => up(targets[id].el)[n] ?? null,
   depth: id => up(targets[id].el).length,
@@ -241,7 +299,7 @@ window.check = {
   size: (w, h) => { Object.assign(host.style, { width: `${w}px`, height: `${h}px` }); },
   fits: () => fits(cell, cell),
   cell: () => box(cell),
-  hiddenShown: () => all('[hidden], [data-el="note"]:not(:popover-open), dialog:not([open])').filter(el => el.getClientRects().length).map(nameOf),
+  hiddenShown: () => all('[hidden], [data-el="note"]:not(:popover-open), dialog:not([open])').filter(el => el.getClientRects().length).map(el => ({ name: nameOf(el), box: box(el) })),
   // the opened thing of a sheet or a toast
   open: () => { all('[data-opens], [data-toasts]')[0].click(); root.activeElement?.blur(); },
   layer: () => { const el = cell.querySelector(part === 'sheet' ? 'dialog' : '[data-el="note"]'); return { name: nameOf(el), box: box(el), shown: !!el.getClientRects().length && seen(el) }; },
@@ -261,9 +319,14 @@ window.check = {
     long.remove();
     return faults;
   },
-  errorMoves: () => { const input = cell.querySelector('[data-el="input"]'), error = cell.querySelector('[data-el="error"]'), was = box(input); error.hidden = false; const now = box(input), f = fits(cell, cell); error.hidden = true; return { px: Math.max(Math.abs(was.y - now.y), Math.abs(was.x - now.x)), fits: f }; },
+  errorMoves: () => { const input = cell.querySelector('[data-el="input"]'), error = cell.querySelector('[data-el="error"]'), was = box(input); error.hidden = false; const now = box(input), f = fits(cell, cell); return { px: Math.max(Math.abs(was.y - now.y), Math.abs(was.x - now.x)), fits: f }; },
   openEach: () => all('details').flatMap(d => { d.open = true; return fits(cell, cell); }),
-  range: () => { const el = cell.querySelector('[type="range"]'); value(el, el.max); const f = fits(cell, cell); value(el, el.defaultValue); return f; },
+  range: () => { const el = cell.querySelector('[type="range"]'); value(el, el.max); return fits(cell, cell); },
+  // back to how the part comes
+  plain: () => { for (const el of all('[type="range"]')) value(el, el.defaultValue); const error = cell.querySelector('[data-el="error"]'); if (error) error.hidden = true; },
+  turn: around, longer, wrongFill, steps: () => all('[data-el="step"]').map(box),
+  // dressed(): an instrument with the layout of the library, and no look
+  library, live, box, nameOf, all, dressed: () => { root.adoptedStyleSheets = [...LOOK.slice(0, 3), STILL, check.under]; }, root, holder: cell, host, asked: () => asked,
 };
 
 // ---- front.js: it draws, and writes no state -------------------------------------------------------------------------------------------
@@ -280,5 +343,6 @@ if (start) {
   if (root.activeElement !== at) window.front.wrote.push('the focus');
   log.disconnect();
 }
+if (played) await import('/instruments.js');
 await Promise.allSettled([...document.fonts].map(f => f.load()));
 window.ready = true;

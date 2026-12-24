@@ -1,0 +1,121 @@
+// The browser half of front-check-instruments.mjs: what a hand and the keys do on one instrument, and where all of it is.
+const { check } = window, { root, holder: cell, host, library, box, nameOf, all } = check, part = cell.querySelector('[data-part]'), kind = part.dataset.part, form = cell.dataset.cell;
+const lib = library[`instruments/${kind}`], start = JSON.parse(document.getElementById('data').textContent).played.draws;
+if (start) { const { look } = await import(start); if (lib.wear && look) lib.wear(part, look); }
+if (kind === 'handpan') part.dataset.ring = '0.3'; // a hit shows for 1.4 s: the check waits for many
+
+// what a hand goes to, and what has its place from the part
+const TARGET = { handpan: 'field', 'touch-pad': 'surface', dial: 'surface', 'step-grid': 'step', 'queued-switch': 'switch' }[kind], targets = TARGET ? all(`[data-el="${TARGET}"]`) : [];
+const PLACED = '[data-el="field"], [data-el="surface"], [data-el="lane"], [data-el="step"], [data-el="switch"], [data-el="row"], [data-el="channel"], [data-el="meter"], [data-thumb], [data-scale], [data-lamp]';
+// of a word only its corner counts, for its letters are of the look
+const NAMED = '[data-el="tuning"], [data-el="x-label"], [data-el="y-label"], [data-el="label"], [data-el="value"], [data-el="unit"], [data-el="row"] > [data-el="name"]';
+const next = () => new Promise(done => requestAnimationFrame(() => setTimeout(done)));
+const send = (el, type, id, x, y) => el.dispatchEvent(new PointerEvent(type, { bubbles: true, composed: true, cancelable: true, pointerId: id, pointerType: 'touch', isPrimary: id === 71, button: type === 'pointermove' ? -1 : 0, buttons: type === 'pointerup' ? 0 : 1, clientX: x, clientY: y }));
+const share = (el, x, y) => { const r = el.getBoundingClientRect(); return [r.x + r.width * x, r.y + r.height * y]; };
+
+const BOX = '[data-el], [data-turn], [data-thumb], [data-scale], [data-mark], [data-lamp], [data-pan]', bare = new CSSStyleSheet();
+for (const el of all('*')) if (!el.matches(BOX) && !el.querySelector(BOX)) el.dataset.drawn = '';
+check.under = bare;
+/** Where each thing is, with the look and without it. What is farther away than `limit` % of the tile, or has another size. */
+check.playPlaces = async (dir, limit) => {
+  host.dir = dir;
+  const list = [...all(PLACED).map(el => [el, true]), ...all(NAMED).filter(el => !el.closest('[data-el="words"]')).map(el => [el, false])], at = () => list.map(([el]) => { const r = el.getBoundingClientRect(), c = host.getBoundingClientRect(); return [r.x - c.x, (el.dataset.el === 'x-label' ? r.bottom : r.y) - c.y, r.width, r.height]; });
+  await next();
+  const mine = at();
+  // the model is the part alone: what the look adds to it is not there
+  check.dressed(false);
+  bare.replaceSync('[data-drawn] { display: none !important; }');
+  await next();
+  const model = at();
+  bare.replaceSync('');
+  check.view('look');
+  await next();
+  const w = host.clientWidth, h = host.clientHeight, out = [];
+  list.forEach(([el, sized], i) => {
+    const off = [0, 1, 2, 3].map(n => mine[i][n] - model[i][n]), n = [0, 1, ...sized ? [2, 3] : []].find(n => Math.abs(off[n]) > Math.max(8, limit * (n % 2 ? h : w) / 100)); // a line round the tile is no other place
+    const name = `${nameOf(el)}${targets.length > 1 && targets.includes(el) ? ` ${targets.indexOf(el) + 1}` : ''}`;
+    if (n !== undefined) out.push({ name: nameOf(el), box: box(el), reason: n < 2 ? `${name} is ${Math.round(Math.abs(mine[i][n] - model[i][n]))} px ${[['left of', 'right of'], ['over', 'under']][n][+(off[n] > 0)]} its place` : `${name} is ${Math.round(mine[i][n])} px ${['wide', 'high'][n - 2]}, not ${Math.round(model[i][n])}` });
+    else if (kind === 'handpan' && el.dataset.el === 'field' && !/^(?:50%|9999px)/.test(getComputedStyle(el).borderTopLeftRadius) && parseFloat(getComputedStyle(el).borderTopLeftRadius) < mine[i][2] / 2 - 1) out.push({ name: nameOf(el), box: box(el), reason: `${name} is not round` });
+  });
+  if (dir === 'rtl') host.removeAttribute('dir');
+  return out;
+};
+/** A finger that comes down on a target gets the target, near its edge too. A step of 44 px is the least of the part itself. */
+check.playHits = () => targets.flatMap((el, i) => {
+  el.scrollIntoView({ block: 'nearest' });
+  const r = el.getBoundingClientRect(), round = kind === 'handpan', points = round ? [[.5, .5], [.2, .5], [.8, .5], [.5, .2], [.5, .8]] : [[.5, .5], [.06, .06], [.94, .06], [.06, .94], [.94, .94]];
+  const cover = points.map(p => root.elementFromPoint(...share(el, ...p))).find(at => !at || !(at === el || el.contains(at)));
+  return cover !== undefined ? [{ name: nameOf(el), box: box(el), reason: `${nameOf(el)} ${i + 1}: ${cover ? nameOf(cover) || cover.localName : 'something'} lies over it and takes the finger` }] : [];
+}).slice(0, 2);
+
+const running = () => root.getAnimations().filter(a => a.playState === 'running');
+/** Waits until nothing goes. Gives back what still does when the time is over. */
+check.playRest = async limit => {
+  for (const from = performance.now(); ;) {
+    const n = check.asked();
+    await new Promise(done => setTimeout(done, 70));
+    const goes = running(), frames = check.asked() !== n;
+    if (!goes.length && !frames && !part.querySelector('[data-hit]')) return null;
+    if (performance.now() - from > limit) return goes.length ? `an animation of ${nameOf(goes[0].effect.target)}` : frames ? 'the drawing of its script' : 'a hit';
+  }
+};
+check.playPut = (selector, i, name, value) => { const el = selector === '[data-part]' ? part : all(selector)[i]; if (value === null) el.removeAttribute(name); else el.setAttribute(name, value); return { name: nameOf(el), box: box(el) }; };
+
+// ---- two states that a person must tell from each other
+const KEEP = [];
+const set = (el, name, value) => { KEEP.push([el, name, el.getAttribute(name)]); if (value === null) el.removeAttribute(name); else el.setAttribute(name, value); };
+const step = (on, now) => () => { const s = targets[5]; set(s, 'aria-pressed', on); set(s, 'data-now', now ? '' : null); return s; };
+const queued = (on, waits) => () => { const c = all('[data-el="channel"]')[0]; set(c.querySelector('[data-el="switch"]'), 'aria-checked', on); set(c, 'data-waiting', waits); set(c.querySelector('[data-el="words"]'), 'style', 'visibility: hidden'); return c; };
+// the library writes the mark of a beat, so the same step is told of another beat. The number is of the app, and it says it too
+const beat = steps => async () => { const s = targets[4]; set(s, 'aria-pressed', false); if (steps) { set(part, 'data-beat', steps); s.textContent = ''; } else s.textContent ||= '3'; await new Promise(done => setTimeout(done, 40)); return s; };
+const SHOW = {
+  'step-grid': { off: step(false), on: step(true), 'off, now': step(false, true), 'on, now': step(true, true), 'first of a beat': beat(null), 'inside a beat': beat('8') },
+  'queued-switch': { off: queued(false, null), on: queued(true, null), 'waits for on': queued(false, 'on'), 'waits for off': queued(true, 'off') },
+}[kind] ?? {};
+check.playPairs = () => kind === 'step-grid' ? [['off', 'on', 'on and off'], ['off', 'off, now', 'the step that plays now, when it is off'], ['on', 'on, now', 'the step that plays now, when it is on'], ['inside a beat', 'first of a beat', 'the first step of a beat']]
+  : kind === 'queued-switch' ? [['off', 'on', 'on and off'], ['off', 'waits for on', 'off, and off but waiting'], ['on', 'waits for off', 'on, and on but waiting'], ['waits for on', 'waits for off', 'waiting for on, and for off']] : [];
+check.playShow = async state => { for (const [el, name, value] of KEEP.splice(0).reverse()) if (value === null) el.removeAttribute(name); else el.setAttribute(name, value); if (!state) return null; const el = await SHOW[state](); await next(); return { ...box(el), name: nameOf(el) }; };
+/** A value, as the library writes it for the drawing. */
+check.playValue = at => {
+  if (kind === 'dial') { if (at === null) part.style.setProperty('--at', check.was ?? ''); else { check.was ??= part.style.getPropertyValue('--at'); part.style.setProperty('--at', at); } return true; }
+  if (kind !== 'touch-pad' || form === 'harmony-pad') return false;
+  check.was ??= ['--x', '--y'].map(n => +part.style.getPropertyValue(n));
+  lib.place(part, at ?? check.was[0], at ?? check.was[1]);
+  return true;
+};
+
+// ---- the keys: a part with a range says it itself (data-focus), for a tap gives the keys too and shows no mark
+check.playAxes = () => kind === 'touch-pad' ? ['x', 'y'] : ['one'];
+check.playFocus = axis => {
+  const name = kind === 'dial' && form === 'number-drag' ? 'data-typing' : 'data-focus';
+  if (['touch-pad', 'dial'].includes(kind)) { if (axis) part.setAttribute(name, axis === 'one' ? '' : axis); else part.removeAttribute(name); return { name: nameOf(part), box: box(part) }; }
+  const el = targets[1] ?? targets[0];
+  if (axis) el.focus({ focusVisible: true }); else root.activeElement?.blur();
+  return el && { name: nameOf(el), box: box(el) };
+};
+
+// ---- the hand
+let down = [];
+const FINGERS = [.14, .38, .62, .86];
+check.playDown = async many => {
+  if (kind === 'handpan') { const list = (many ? [0, 1, 4, 5, 8] : [3]).map(i => targets[i]).filter(Boolean); down = list.map((el, i) => [el, 71 + i]); for (const [el, id] of down) send(el, 'pointerdown', id, ...share(el, .5, .5)); return list.map(el => ({ ...box(el), name: nameOf(el) })); }
+  if (kind === 'touch-pad') { const s = targets[0], fingers = Math.max(1, all('[data-el="finger"]').length); down = FINGERS.slice(0, many ? fingers : 1).map((x, i) => [s, 71 + i]); for (const [i, [el, id]] of down.entries()) { send(el, 'pointerdown', id, ...share(s, FINGERS[i], .3)); send(el, 'pointermove', id, ...share(s, FINGERS[i], .4)); } return [{ ...box(s), name: nameOf(s) }]; }
+  // a finger on a step, a dial or a switch would change its value: here only the mark of the finger is looked at
+  const list = kind === 'dial' ? [part] : (many ? [1, 4, 10, 13, 20] : [1]).map(i => targets[i]).filter(Boolean);
+  if (kind === 'queued-switch') { down = [[targets[0], 71]]; targets[0].setAttribute('aria-checked', targets[0].getAttribute('aria-checked') !== 'true'); return [{ ...box(targets[0]), name: nameOf(targets[0]) }]; }
+  for (const el of list) el.setAttribute('data-down', '');
+  down = list.map(el => [el, 0]);
+  return list.map(el => ({ ...box(el), name: nameOf(el) }));
+};
+check.playUp = async () => { for (const [el, id] of down.splice(0)) if (kind === 'queued-switch') el.setAttribute('aria-checked', el.getAttribute('aria-checked') !== 'true'); else if (id) send(el, 'pointerup', id, ...share(el, .5, .5)); else el.removeAttribute('data-down'); await next(); };
+/** Fingers come, slide and go for half a second. No box of a target, or of a name in it, is another one in any frame. */
+check.playMoves = async () => {
+  const list = [...new Set([...targets, ...all('[data-el="lane"], [data-el="note"]')])], at = () => list.map(el => { const r = el.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; }), rest = at(), out = new Map();
+  await check.playDown(true);
+  for (const from = performance.now(); performance.now() - from < 500;) {
+    if (kind === 'touch-pad') for (const [i, [el, id]] of down.entries()) send(el, 'pointermove', id, ...share(el, FINGERS[i], .4 + .3 * Math.sin((performance.now() - from) / 90)));
+    await new Promise(requestAnimationFrame);
+    at().forEach((r, i) => { const n = r.findIndex((v, k) => Math.abs(v - rest[i][k]) > .6); if (n >= 0 && !out.has(i)) out.set(i, { name: nameOf(list[i]), box: box(list[i]), reason: `${nameOf(list[i])} ${n < 2 ? `goes ${Math.round(Math.abs(r[n] - rest[i][n]) * 10) / 10} px away` : `is ${Math.round(r[n] * 10) / 10} px ${['wide', 'high'][n - 2]}, not ${Math.round(rest[i][n] * 10) / 10}`}` }); });
+  }
+  return [...out.values()];
+};
