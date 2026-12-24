@@ -235,7 +235,85 @@ function hits() {
   return out;
 }
 
+// ---- the pictures ------------------------------------------------------------------------------------------------------------------
+// what a look draws beside the elements of the library: an i or an svg that holds none of them, and a file in a background
+const GONE = sheetOf('[data-gone="all"], [data-gone="all"] *, [data-gone="all"]::before, [data-gone="all"]::after, [data-gone="all"] *::before, [data-gone="all"] *::after { visibility: hidden !important; }\n[data-gone="ground"], [data-gone="::before"]::before, [data-gone="::after"]::after { background-image: none !important; }');
+const ROUND = el => /^(?:circle|ellipse)$/.test(el.localName) || parseFloat(getComputedStyle(el).borderTopLeftRadius) >= (getComputedStyle(el).borderTopLeftRadius.endsWith('%') ? 50 : el.getBoundingClientRect().width / 2);
+const PAINTED = el => { const s = getComputedStyle(el); return el instanceof SVGElement ? s.fill !== 'none' && +s.fillOpacity > 0 : s.backgroundColor !== 'rgba(0, 0, 0, 0)' || s.backgroundImage !== 'none'; };
+const EDGED = el => { const s = getComputedStyle(el); return !(el instanceof SVGElement) && (s.boxShadow !== 'none' || s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0 || ['Top', 'Right', 'Bottom', 'Left'].every(k => s[`border${k}Style`] !== 'none' && parseFloat(s[`border${k}Width`]) > 0)); };
+let drawn = [];
+function drawings() {
+  drawn = [];
+  const home = el => el.closest(CONTROL), add = (el, how) => { if (el.getClientRects().length && seen(el)) drawn.push({ el, how }); };
+  const walk = from => {
+    for (const el of from.children) {
+      if (el.matches('dialog, [popover]') && el !== over()) continue;
+      if (!el.dataset.el && !el.querySelector('[data-el]')) { add(el, 'all'); continue; }
+      if (/url\(/.test(getComputedStyle(el).backgroundImage)) add(el, 'ground');
+      for (const p of ['::before', '::after']) if (/url\(/.test(getComputedStyle(el, p).backgroundImage)) add(el, p);
+      walk(el);
+    }
+  };
+  walk(over());
+  return drawn.map(({ el, how }, id) => ({ id, name: nameOfDrawing(el), control: home(el) && nameOf(home(el)), kind: home(el)?.dataset.el ?? null, reach: reachOf(el), area: home(el) ? box(home(el)).w * box(home(el)).h : 0, touch: how === 'all' && !home(el) ? touches(el) : [] }));
+}
+const nameOfDrawing = el => el.getAttribute('class')?.trim().replace(/\s+/g, '.') || (el.dataset?.el ?? el.localName);
+/** As far as a drawing goes: its box and those of all that is in it. What changes farther away is the round of a blur, not the drawing. */
+const reachOf = el => { const all = [el, ...el.querySelectorAll('*')].map(box).filter(r => r.w || r.h), x = Math.min(...all.map(r => r.x)), y = Math.min(...all.map(r => r.y)); return { x, y, w: Math.max(...all.map(r => r.x + r.w)) - x, h: Math.max(...all.map(r => r.y + r.h)) - y }; };
+/** What in a drawing asks for a finger, and is no control: [the name, why]. */
+function touches(from) {
+  const out = [], parts = [from, ...from.querySelectorAll('*')].filter(el => seen(el)), size = el => el.getBoundingClientRect(), controls = [...over().querySelectorAll(CONTROL)].filter(seen).map(size);
+  // the plate under the chosen tab and the thumb of a slider are drawn beside the control that they belong to
+  const own = r => controls.some(c => Math.min(c.right, r.right) - Math.max(c.x, r.x) > r.width / 2 && Math.min(c.bottom, r.bottom) - Math.max(c.y, r.y) > r.height / 2);
+  const free = parts.map(el => ({ el, r: size(el) })).filter(({ r }) => r.width && !own(r));
+  for (const { el, r } of free) if (r.width > 24 && r.height > 24 && r.width <= 96 && r.height <= 96 && EDGED(el)) out.push([nameOfDrawing(el), 'a box with an edge of its own, as a key has']);
+  const discs = free.filter(({ el, r }) => r.width >= 18 && Math.abs(r.width - r.height) < 2 && ROUND(el) && PAINTED(el) && size(el).width < 200);
+  if (over().querySelector('[type="range"]')) for (const { el, r } of discs) if (r.width >= 40) out.push([nameOfDrawing(el), 'a knob beside the slider']);
+  const row = discs.filter(a => discs.filter(b => Math.abs(b.r.width - a.r.width) < 2).length >= 3);
+  if (row.length) out.push([nameOfDrawing(from), `${row.length} equal discs, as fields to hit`]);
+  return [...new Map(out.map(o => [o.join(), o])).values()];
+}
+/** What a part can say: each value and each state that a tap or the app gives it, and the way back. Not the hover, the focus and the press. */
+const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-current', 'hidden', 'open'];
+function readings() {
+  const tap = sel => [...over().querySelectorAll(sel)].filter(el => !el.disabled), kept = () => all('*').flatMap(el => STATE.map(name => [el, name, el.getAttribute(name)]));
+  const list = [];
+  const say = (go, back) => list.push({ go: () => { const was = kept(); go(); return () => { back?.(); for (const [el, name, v] of was) if (el.getAttribute(name) !== v) put(el, name, v); }; } });
+  for (const el of all('[type="range"]')) for (const v of [el.min, el.max]) { const old = el.value; say(() => value(el, v), () => value(el, old)); }
+  for (const el of tap('[data-el="item"], [data-el="tab"], [data-el="switch"], [data-el="button"][aria-pressed], summary')) say(() => el.click());
+  const steps = tap('[data-el="step"]');
+  if (steps.length) steps.forEach((el, i) => say(() => el.click(), () => steps[1 - i].click()));
+  for (const el of all('[data-el="row"]')) say(() => APPLY.current(el));
+  for (const el of all('[data-el="error"]')) say(() => { el.hidden = false; });
+  for (const el of all('[data-toasts]')) if (over() === cell) say(() => el.click(), () => cell.querySelector(':popover-open')?.hidePopover());
+  return list;
+}
+let said = [], back = null;
+
+// ---- the order --------------------------------------------------------------------------------------------------------------------------
+/** `names`: the elements that have an order, `way`: the first words of the contract. A choice with its items is one group; buttons that are a part each are the group of the tile. */
+function order(names, way) {
+  const out = [], groups = new Map(), called = el => `"${el.textContent.trim() || el.ariaLabel || el.dataset.el}"`;
+  for (const el of over().querySelectorAll(names.map(n => `[data-el="${n}"]`).join())) {
+    if (!el.getClientRects().length || !seen(el)) continue;
+    const part = el.closest('[data-part]'), group = part && part !== el ? part.closest('[data-part="toast"]') ?? part : cell;
+    groups.set(group, [...groups.get(group) ?? [], el]);
+  }
+  for (const list of groups.values()) for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+    const a = box(list[i]), b = box(list[j]), inside = a.x >= b.x - EDGE && a.y >= b.y - EDGE && a.x + a.w <= b.x + b.w + EDGE && a.y + a.h <= b.y + b.h + EDGE, line = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > Math.min(a.h, b.h) / 2, before = line ? a.x + a.w <= b.x + EDGE : a.y + a.h <= b.y + EDGE;
+    if (inside) continue; // the name of a field stands in the field
+    if (!before) out.push({ name: nameOf(list[j]), reason: `${called(list[j])} stands ${line ? 'left of' : 'over'} ${called(list[i])}: the contract says ${way}` });
+    else if (way === 'left to right' && !line && j === i + 1 && b.x >= a.x - EDGE) out.push({ name: nameOf(list[j]), reason: `${called(list[j])} stands under ${called(list[i])}: the contract says ${way}` });
+  }
+  return out;
+}
+
 window.check = {
+  order,
+  drawings,
+  gone: id => { if (!LOOK.includes(GONE)) { LOOK.push(GONE); dressed(); } for (const { el } of drawn) if (el.dataset?.gone || el.hasAttribute('data-gone')) el.removeAttribute('data-gone'); if (id !== null) drawn[id].el.setAttribute('data-gone', drawn[id].how); },
+  readings: () => { said = readings(); return said.length; },
+  reading: async id => { if (id === null) { back?.(); back = null; } else back = said[id].go(); root.activeElement?.blur(); await new Promise(done => setTimeout(done)); },
   find, styles, moving, hits,
   el: id => targets[id].el,
   up: (id, n) => up(targets[id].el)[n] ?? null,
@@ -275,6 +353,7 @@ window.check = {
   },
   errorMoves: () => { const input = cell.querySelector('[data-el="input"]'), error = cell.querySelector('[data-el="error"]'), was = box(input); error.hidden = false; const now = box(input), f = fits(cell, cell); error.hidden = true; return { px: Math.max(Math.abs(was.y - now.y), Math.abs(was.x - now.x)), fits: f }; },
   openEach: () => all('details').flatMap(d => { d.open = true; return fits(cell, cell); }),
+  thumb: end => { const el = cell.querySelector('[type="range"]'); if (end) { value(el, el.defaultValue); el.blur(); } return { ...box(el), at: el.valueAsNumber }; },
   range: () => { const el = cell.querySelector('[type="range"]'); value(el, el.max); const f = fits(cell, cell); value(el, el.defaultValue); return f; },
 };
 

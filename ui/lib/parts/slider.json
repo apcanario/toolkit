@@ -2,6 +2,7 @@
   "part": "slider",
   "elements": { "slider": "any element; it is the part", "input": "input type=range, named by a label or by aria-label", "label": "optional when the input has aria-label", "output": "optional: the value in words. In the part, or anywhere in the page as <output for=\"the id of the input\">, with no other id in `for`. The one in the part comes first" },
   "states": { "rest": "", "focus": "input:focus-visible", "dragging": "input:active", "disabled": "input:disabled", "minimum": "--at: 0", "maximum": "--at: 1" },
+  "order": {"input": "low at the left, high at the right"},
   "events": { "input": "native", "change": "native" },
   "sets": ["--at on the part, 0 to 1: the one custom property of the library", "aria-valuetext from the words of the output, also when the app writes them later. With no output the app writes aria-valuetext itself, and it stays", "the text of the output, only when the part has data-text=\"{value} %\"", "aria-live=\"off\" on the output"],
   "controlled": "the app writes --at, the words and aria-valuetext",
