@@ -22,6 +22,7 @@
 - Next rows of the review: C (pictures), D (order), E (the right sizes).
 - In ram and wado a pressed tab still has the ground or the bar of the chosen one. The review of row A does not name them; a reviewer of this step does. For row C or E.
 - The sheets keep the field of fantasy with a weak edge by day (2.3:1): the front check looks at a sheet's field in its focus only. The new direction of fantasy repairs it.
+- The time of a change of look with the radar or the thread in view is near its limit of 200 ms, and a slow runner is over it: 221 ms in esc and wado, and in WebKit, which is not corrected for the runner, 241 ms on the same page that had 97 ms one run before. `main` and this step are equal when they are measured in turn on one machine (163 and 162 ms, 252 changes each). A row for it: less work with the radar in view, or a correction for WebKit too. No limit is raised here.
 - Not seen: a real phone, above all the lost tap on one; Safari's own date field; a screen reader.
 
 **Radar, bloom and strip (2026-12-24, step LIB-R):** `ui/lib/instruments/{radar,bloom,strip}.js`, page `docs/plans/lib-r/parts.html`.
