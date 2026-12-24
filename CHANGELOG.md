@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-24 — Step DS-4: how somebody else makes a look (no version)
+- `ui/concepts/starter/`: a plain look with all 12 parts and all eight instruments, light and dark, also from right to left. It is what a new look starts from, and it is on no switch: `"starters"` in `ui/gallery/board.json`.
+- `ui/docs/pages/make-a-look.md`: the recipe. Level 1, a tint: five decisions. Level 2, a look: twelve decisions, the rule of the instruments, the rule of the signature.
+- `ui/front-check.mjs <folder> --all`, for a folder anywhere on the disk: the instruments with the bare part as the model, "a tint, not a look" against the looks of this repo, one run in WebKit, the licence of each typeface, right to left, words 40 % longer, and `<name>-check.html` with a picture of each fault, its repair in words, and each control in each state. `--part` takes an instrument too. `--page <file>`.
+- `ui/front-check-live.py <folder>`: all parts of a look live, in one file.
+- For the looks of this repo `right to left`, `long words`, `licence`, `token`, `json` and `dropped` run in CI too. `ui/front-known.json` has the 118 faults of the day: 57 right to left, 39 long words, 22 others. Without `--all` nothing changes for a folder outside the repo (`design/`).
+- The page of the check says its charset: "♭" was measured as three other letters before.
+- `docs/plans/ds-4/`: `theming.html`, two looks that fresh makers invented with the recipe alone, and `webkitgtk.mjs`, the check in the WebKit of Ubuntu.
+
 ## 2026-12-24 — Step TPL-2: the template makes a site of many pages, and an engine with no screen (no version)
 - `copier.yml`: two more kinds, `site` and `engine`. How to start one: `template/README.md`, "A new site" and "A new engine".
 - **A site:** Python 3.11+ and `markdown` 3.11.4, no framework. A module is a folder with `module.toml` and a `.md` or `.json` for each page: a new one needs no code. `catalog.toml` has the editions: builds with different modules from one tree. Each page is a file of its own and loads when a person opens it. An old address leads on (`was`). `tools/build.py` is the template's, `src/draw.py` (the HTML) is the product's. With no look: DM Sans from files; or one of the ten looks of `ui/fronts/`. The offline shell keeps the home, and each page that a person opened.
