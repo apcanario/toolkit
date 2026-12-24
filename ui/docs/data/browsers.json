@@ -354,17 +354,17 @@
      ]
     },
     "safari": {
-     "version": "26.2",
-     "date": "2025-12-12",
+     "version": "17",
+     "date": "2023-09-18",
      "for": [
-      "css.properties.text-decoration.dashed"
+      "css.selectors.popover-open"
      ]
     },
     "safari_ios": {
-     "version": "26.2",
-     "date": "2025-12-12",
+     "version": "17",
+     "date": "2023-09-18",
      "for": [
-      "css.properties.text-decoration.dashed"
+      "css.selectors.popover-open"
      ]
     },
     "chrome_android": {
@@ -435,6 +435,34 @@
      }
     },
     {
+     "key": "css.properties.text-decoration.dashed",
+     "without": "a quiet button of a form shows no dashed line while it works; aria-busy still says it",
+     "since": {
+      "chrome": "57",
+      "edge": "79",
+      "firefox": "50",
+      "safari": "26.2",
+      "safari_ios": "26.2",
+      "chrome_android": "57",
+      "firefox_android": "50",
+      "samsunginternet_android": "7.0"
+     }
+    },
+    {
+     "key": "css.properties.text-wrap",
+     "without": "lines break at another word",
+     "since": {
+      "chrome": "114",
+      "edge": "114",
+      "firefox": "121",
+      "safari": "17.4",
+      "safari_ios": "17.4",
+      "chrome_android": "114",
+      "firefox_android": "121",
+      "samsunginternet_android": "23.0"
+     }
+    },
+    {
      "key": "css.properties.user-select",
      "without": "the name with -webkit- does the same",
      "since": {
@@ -480,17 +508,17 @@
      ]
     },
     "safari": {
-     "version": "26.2",
-     "date": "2025-12-12",
+     "version": "17",
+     "date": "2023-09-18",
      "for": [
-      "css.properties.text-decoration.dashed"
+      "css.selectors.popover-open"
      ]
     },
     "safari_ios": {
-     "version": "26.2",
-     "date": "2025-12-12",
+     "version": "17",
+     "date": "2023-09-18",
      "for": [
-      "css.properties.text-decoration.dashed"
+      "css.selectors.popover-open"
      ]
     },
     "chrome_android": {
@@ -560,6 +588,34 @@
       "chrome_android": "18",
       "firefox_android": null,
       "samsunginternet_android": "1.0"
+     }
+    },
+    {
+     "key": "css.properties.text-decoration.dashed",
+     "without": "a quiet button of a form shows no dashed line while it works; aria-busy still says it",
+     "since": {
+      "chrome": "57",
+      "edge": "79",
+      "firefox": "50",
+      "safari": "26.2",
+      "safari_ios": "26.2",
+      "chrome_android": "57",
+      "firefox_android": "50",
+      "samsunginternet_android": "7.0"
+     }
+    },
+    {
+     "key": "css.properties.text-wrap",
+     "without": "lines break at another word",
+     "since": {
+      "chrome": "114",
+      "edge": "114",
+      "firefox": "121",
+      "safari": "17.4",
+      "safari_ios": "17.4",
+      "chrome_android": "114",
+      "firefox_android": "121",
+      "samsunginternet_android": "23.0"
      }
     },
     {

@@ -37,6 +37,7 @@ export const EXTRA = {
   'api.HTMLDialogElement.requestClose': 'the app cannot refuse that a tap beside the sheet closes it',
   'api.PointerEvent.getCoalescedEvents': 'a very fast slide can leave out a field',
   'css.properties.resize': 'nothing: a phone shows no handle at a text area',
+  'css.properties.text-decoration.dashed': 'a quiet button of a form shows no dashed line while it works; aria-busy still says it',
   'api.TouchEvent': 'nothing: a browser with no touch events has no finger that ends in a throw',
 };
 // the scripts and the markup: [what it is, its key in the data, the words in the code, the scripts it is in]
