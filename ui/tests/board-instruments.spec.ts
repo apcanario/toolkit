@@ -31,6 +31,11 @@ const ear = (page: Page) => page.addInitScript(() => {
 const tones = (page: Page) => page.evaluate(() => Math.round((window as any).tones));
 const theme = (page: Page, name: string) => page.locator(`#themes [value="${name}"]`);
 const near = (page: Page) => page.locator('#instruments').evaluate(e => e.scrollIntoView({ block: 'start' }));
+/** The tile of an instrument is in the middle of the window. What is in a tile out of view has no layout yet (content-visibility), so its cell is 18 to 25 px high there, and in WebKit scrollIntoViewIfNeeded of that cell does not bring the tile. The size of the tile itself is always true. */
+const see = async (page: Page, part: string) => {
+  await page.locator(`#played [data-cell="${part}"]`).evaluate(cell => (cell.getRootNode() as ShadowRoot).host.parentElement!.scrollIntoView({ block: 'center' }));
+  await expect.poll(() => page.locator(`#played [data-cell="${part}"]`).evaluate(cell => { const r = cell.getBoundingClientRect(); return r.height > 60 && r.top >= 0 && r.bottom <= innerHeight; }), { message: `${part}: the tile is in view` }).toBe(true);
+};
 const fields = (page: Page) => page.locator('#played [data-el="field"]');
 const ALL = ['handpan', 'touch-pad', 'harmony-pad', 'dial', 'number-drag', 'fader', 'step-grid', 'queued-switch', 'radar', 'bloom', 'strip'], PADS = ALL.slice(1, 3), DIALS = ALL.slice(3, 6);
 /** What is dressed: the class of each instrument, in the order of the board. */
@@ -122,7 +127,7 @@ test('near but not in view while the looks change fast: a look that draws on a c
     await expect.poll(() => dress(page), last).toBe(dressOf(last));
     // the touch pads of rdr and of the portfolio draw on their canvas only under a finger
     await expect.poll(async () => { const all = await inkOn(page); return [all.length > 0, all.filter(n => n > 400).length >= all.length - +['rdr', 'portfolio'].includes(last)]; }, { message: `${last}: a canvas is empty` }).toEqual([true, true]);
-    for (const part of ['radar', 'bloom', 'strip']) { await page.locator(`#played [data-cell="${part}"]`).scrollIntoViewIfNeeded(); await expect.poll(async () => (await inkOn(page, `#played [data-cell="${part}"] canvas`))[0], { message: `${last}: the ${part} is empty` }).toBeGreaterThan(300); }
+    for (const part of ['radar', 'bloom', 'strip']) { await see(page, part); await expect.poll(async () => (await inkOn(page, `#played [data-cell="${part}"] canvas`))[0], { message: `${last}: the ${part} is empty` }).toBeGreaterThan(300); }
   }
 });
 
@@ -325,7 +330,7 @@ for (const [part, name] of [['radar', 'Radar'], ['bloom', 'Bloom'], ['strip', 'S
 test('a change of the mode in esc, which holds its colours back for 0.7 s: at rest the canvas has them too when they are there', async ({ page }) => {
   await page.goto(`${FILE}?theme=esc&mode=dark`);
   const c = page.locator('#played [data-cell="bloom"] canvas');
-  await page.locator('#played [data-cell="bloom"]').scrollIntoViewIfNeeded();
+  await see(page, 'bloom');
   /** The light of the line that was played, 12 px before the playhead: white by night, a dark green by day. */
   const light = () => c.evaluate((c: HTMLCanvasElement) => { const g = new OffscreenCanvas(c.width, c.height).getContext('2d', { willReadFrequently: true })!; g.drawImage(c, 0, 0); const d = g.getImageData(Math.round(c.width * 0.2), 0, 1, c.height).data; let dark = 0, white = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 220) { if (d[i] > 200) white++; else if (d[i] < 60 && d[i + 1] > 90) dark++; } return [dark > 6, white > 6]; });
   await expect.poll(light, 'night').toEqual([false, true]);
@@ -339,7 +344,7 @@ test('the music of the radar, the bloom and the strip: they stand until a hand c
   await page.goto(`${FILE}?theme=ram`);
   await near(page);
   const radar = page.locator('#played [data-cell="radar"]'), picture = (part: string) => page.locator(`#played [data-cell="${part}"] canvas`).evaluate((c: HTMLCanvasElement) => c.toDataURL()), turn = async (x: number, y: number) => { const r = (await radar.boundingBox())!; await page.mouse.click(r.x + r.width * x, r.y + r.height * y); };
-  await radar.scrollIntoViewIfNeeded();
+  await see(page, 'radar');
   await page.waitForTimeout(1100);
   const rest = await picture('radar'), strip = await picture('strip');
   await page.waitForTimeout(400);
@@ -354,7 +359,7 @@ test('the music of the radar, the bloom and the strip: they stand until a hand c
   await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(200);
   const away = await picture('radar'); await page.waitForTimeout(300);
   expect(await picture('radar'), 'out of view').toBe(away);
-  await page.locator('#played [data-cell="strip"]').scrollIntoViewIfNeeded();
+  await see(page, 'strip');
   await expect.poll(() => picture('strip'), { message: 'one music' }).not.toBe(strip);
 });
 

@@ -551,7 +551,7 @@ const look = {
 };
 return look;
 })(), "bloom": (() => {
-// rcl: threads and points. A point has its place in time, so it goes with its thread.
+// rcl: threads, and points on the one that is picked. A point has its place in time, so it goes with its thread.
 const TAU = Math.PI * 2, INKS = ['fg', 'bg', 'red', 'line', 'soft', 'back'];
 /** The canvas in the size of the view, empty, and the inks of the look. Nothing while the tile is out of the page, or an ink is not there yet. */
 function pen(part, { w, h }) {
@@ -582,11 +582,12 @@ const look = {
     const height = (k, x) => { let i = 0; while (i < all.length - 2 && all[i + 1][0] < x) i++; const [[a, v], [b, u]] = [all[i], all[i + 1]], f = Math.min(1, Math.max(0, (x - a) / (b - a || 1))); return y(v[k] + (u[k] - v[k]) * f); }, step = stages.length ? (stages[0].to - stages[0].from) / 5 : 11;
     for (let k = 0; k < lines; k++) {
       const own = chosen?.line === k, ink = own ? c.red : c.fg;
-      g.strokeStyle = ink; g.lineWidth = own ? 2 : 1; way(g, past, k, y); g.stroke(); g.strokeStyle = own ? c.red : c.back; way(g, next, k, y); g.stroke();
-      g.fillStyle = ink; g.beginPath(); for (let x = stages[0].from; x < w + 6; x += step) if (Math.abs(x - head) > (own ? 17 : 14)) point(x, height(k, x), x < head ? (own ? 4.6 : 3.4) * (0.62 + 0.38 * Math.max(0, x / head)) : own ? 2.2 : 1.5); g.fill();
+      g.strokeStyle = ink; g.lineWidth = 2; way(g, past, k, y); g.stroke(); g.lineWidth = 1; g.strokeStyle = own ? c.red : c.back; way(g, next, k, y); g.stroke();
+      if (!own) continue;
+      g.fillStyle = ink; g.beginPath(); for (let x = stages[0].from; x < w + 6; x += step) if (Math.abs(x - head) > 17) point(x, height(k, x), x < head ? 4.6 * (0.62 + 0.38 * Math.max(0, x / head)) : 2.2); g.fill();
     }
     g.fillStyle = c.fg; g.fillRect(head - 0.5, 0, 1, h);
-    for (let k = 0; k < lines; k++) { const v = y(heights[k]), own = chosen?.line === k; g.fillStyle = c.bg; g.beginPath(); point(head, v, own ? 13 : 10); g.fill(); g.fillStyle = own ? c.red : c.fg; g.beginPath(); point(head, v, own ? 10 : 7.5); g.fill(); }
+    for (let k = 0; k < lines; k++) { const v = y(heights[k]), own = chosen?.line === k; g.fillStyle = c.bg; g.beginPath(); point(head, v, own ? 13 : 9); g.fill(); g.fillStyle = own ? c.red : c.fg; g.beginPath(); point(head, v, own ? 10 : 6.5); g.fill(); }
   },
 };
 return look;

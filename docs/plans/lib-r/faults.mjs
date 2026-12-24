@@ -35,7 +35,7 @@ export const FAULTS = [
   { name: 'a hit is not to be seen', file: 'fronts/ram/instruments/radar.js', in: LOOKS, from: 'lit = level > 0.15, s = level > 0.55 ? 9 : lit ? 8 : 6;', to: 'lit = false, s = 6;' },
   { name: 'with less motion the sweep goes on', file: 'concepts/scifi/instruments/radar.js', in: LOOKS, from: 'if (!still) {', to: 'if (true) {' },
   { name: 'a look has no mark of the focus', file: 'fronts/rcl/instruments/bloom.css', in: LOOKS, from: '.tile:focus-within { outline: 2px solid var(--red); outline-offset: -5px; }', to: '' },
-  { name: 'what comes looks as what was', file: 'fronts/rstr/instruments/bloom.js', in: LOOKS, from: 'way(g, past, k, y); g.strokeStyle = inkOf(k); g.lineWidth = 10; g.stroke();', to: 'for (const p of [past, next]) { way(g, p, k, y); g.strokeStyle = inkOf(k); g.lineWidth = 10; g.stroke(); }' },
+  { name: 'what comes looks as what was', file: 'fronts/rstr/instruments/bloom.js', in: LOOKS, from: '= patterns[k % 5];', to: '= [10, []];' },
   { name: 'the seed of the poster does nothing', file: 'fronts/rstr/instruments/strip.js', in: 'rstr: a seed', from: '+(part.dataset.seed ?? SEED)', to: 'SEED' },
   { name: 'one does not see which stage is picked', file: 'fronts/academy/instruments/bloom.js', in: LOOKS, from: 'if (s.stage === chosen?.stage) {', to: 'if (false) {' },
   { name: 'the bass looks as a voice', file: 'concepts/scifi/instruments/strip.js', in: LOOKS, from: 'if (other[i]) {', to: 'if (false) {' },
