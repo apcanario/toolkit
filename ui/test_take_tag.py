@@ -115,11 +115,11 @@ class Good(WithServer):
     def test_two_parts_then_one_more_then_an_update_then_one_less(self):
         self.ok("tabs", "slider", "--tag", ONE, "--into", "lib")
         lock = json.loads((self.app / "lib/lock.json").read_text())
-        names = ["core.js", "slider.js", "tabs.js", "lib.css", "slider.json", "tabs.json", "tabs.guide.json", "LICENSE"]
+        names = ["core.js", "slider.js", "tabs.js", "lib.css", "slider.json", "slider.guide.json", "tabs.json", "tabs.guide.json", "LICENSE"]
         self.assertEqual(sorted(lock["files"]), sorted(names))
         self.assertEqual((lock["tag"], lock["repo"], lock["path"]), (ONE, "apcanario/toolkit", "ui/lib"))
         self.assertRegex(lock["commit"], r"^[0-9a-f]{40}$")
-        self.assertEqual(sorted({p.split("/", 2)[2] for p in Server.asked}), sorted(["ui/files.json", "LICENSE", *(f"ui/lib/{n}" for n in names[:4]), *(f"ui/lib/parts/{n}" for n in names[4:7])]), "it asks for the list and for these files, and for nothing else")
+        self.assertEqual(sorted({p.split("/", 2)[2] for p in Server.asked}), sorted(["ui/files.json", "LICENSE", *(f"ui/lib/{n}" for n in names[:4]), *(f"ui/lib/parts/{n}" for n in names[4:8])]), "it asks for the list and for these files, and for nothing else")
         self.assertIn(ONE, self.ok("sheet", "--into", "lib"), "the tag of the lock")
         self.assertTrue((self.app / "lib/tabs.js").exists() and (self.app / "lib/sheet.js").exists())
         self.ok("--tag", TWO, "--into", "lib")

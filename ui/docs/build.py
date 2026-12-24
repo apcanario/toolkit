@@ -108,7 +108,7 @@ def taken(lib: Path, part) -> list:
 
 
 def files_of(lib: Path, names: list) -> list:
-    """The files that ui/take.py brings for these names: a test holds the two equal."""
+    """The scripts and the styles that ui/take.py brings for these names: a test holds the two equal. take.py adds the contract, the guide and the licence."""
     js = imported(lib, [script_of(lib, n) for n in names])
     if any(f.startswith("instruments/") for f in js):  # it brings this one with each instrument
         js += [f for f in ("instruments/frames.js",) if f not in js and (lib / f).exists()]

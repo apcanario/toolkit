@@ -4,6 +4,7 @@
 - `docs/plans/ds-2/`: the page of all guides, `which.md` and `prove.mjs` know sphere, thread, radar, bloom and strip. The builder keeps small data that stands in a part.
 - `ui/docs/access.mjs`: a line for each of the five, with the tests that hold it. `ui/docs/data/browsers.json` is built again: the least versions stay, and a thing that a part works without is named.
 - `ui/docs/check.py`: two braces in a line of JSX on the page how to install are no place that nobody filled.
+- The check of the site asks for the own line of a part in `SKILL.md`, for other parts name it there too. The test of the files of a part uses `take.py` as DS-5a made it, and compares scripts and styles.
 - The switchboard has 13 instruments, and its tests count them.
 
 ## 2026-12-24 — Step LIB-R: radar, bloom and strip, from rdr, in all 14 looks (no version)

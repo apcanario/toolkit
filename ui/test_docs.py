@@ -53,14 +53,13 @@ class Site(unittest.TestCase):
         self.assertEqual(files(again), files(self.out))
 
     def test_the_files_of_a_part_are_those_that_take_py_brings(self):
+        """The scripts and the styles: take.py adds the contract, the guide and the licence."""
         import take
-        lib = build.Library(UI)
+        lib, source = build.Library(UI), take.Clone(UI.parent, "HEAD")
         for part in lib.parts:
             names = build.taken(lib.lib, part)
             try:
-                want = sorted({f for n in names for f in take.files_of([n], UI.parent, "HEAD")})
-                for f in want:
-                    take.git(UI.parent, "cat-file", "-e", f"HEAD:ui/lib/{f}")
+                want = sorted({f for n in names for f in take.files_of([n], source) if f.endswith((".js", ".css"))})
             except SystemExit:
                 continue  # a part that is not committed yet
             self.assertEqual(sorted(build.files_of(lib.lib, names)), want or ["lib.css"], part.name)
