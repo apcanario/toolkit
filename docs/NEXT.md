@@ -5,6 +5,7 @@
 - A new part needs its drawing in rstr. A new kind of print gets its own block of numbers in `BLOCK` of `front.js` (after 1300), and a line in `BOARD` of `ui/rstr.test.mjs`. In `main` on that day and drawn: radar, bloom, strip, sphere, thread. Not in `main`: glossary, select and others.
 - The portfolio shows a pinned copy. To take this look it needs `ui/lib`, `ui/fronts` and `ui/gallery/board*` of one commit, `board_build.seed(board)` in its frame, and the CSS of `#seed` from `ui/gallery/page.css` (a place 44 px high that is kept free, so no look moves the page). With files, the three scripts of the look lie beside its CSS. A page of one look starts them itself (`board_parts.js`).
 - Open: what a lock keeps is not in the address. One strip alone (a step of the grid and a row) can be the same in some seeds: 8 cases in 200. Two art directors and a tester saw the look before its last repairs, none after them.
+- The test `CPU 6x` could not judge on the machine of the build: too slow, and several looks were over 200 ms, rstr with the thread or the sphere too. In CI look at that line first. It always changes to rstr from academy, one of the slow looks to leave.
 - Not seen: a real phone, Safari, Firefox, a screen reader. Two living artists draw with arches, stripes and hot colours too; the cut and the outline are what is our own.
 
 **Radar, bloom and strip (2026-12-24, step LIB-R):** `ui/lib/instruments/{radar,bloom,strip}.js`, page `docs/plans/lib-r/parts.html`.
