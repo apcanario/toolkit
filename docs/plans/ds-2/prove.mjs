@@ -72,7 +72,7 @@ const DOES = {
   toast: async p => { await p.click(el('opener')); const off = await text(p, '#list'), seen = await p.isVisible(el('note')); await p.click(el('action')); return seen && off === 'Bread, tea' && await text(p, '#list') === 'Bread, tea, milk'; },
   dial: async p => { const loud = await drag(p, el('surface'), [0.5, 0.8], [0.5, 0.2], () => heard(p)); return loud && +(await p.inputValue('input')) > 60; },
   handpan: async p => { await p.click('[value="69"]'); return await heard(p); },
-  meter: async p => { await p.click(el('button')); if (!await heard(p)) return false; const at = await p.locator('[data-part="meter"]').evaluate(e => +e.style.getPropertyValue('--peak')); return at > 0.5; },
+  meter: async p => { await p.click(el('button')); if (!await heard(p)) return false; return await p.waitForFunction(() => +document.querySelector('[data-part="meter"]').style.getPropertyValue('--peak') > 0.5, null, { timeout: 1000 }); }, // drawn some frames after the sound,
   'queued-switch': async p => { await p.click(el('switch')); const waits = await text(p, el('state')); await p.waitForFunction(() => document.querySelector('[data-el="switch"]').getAttribute('aria-checked') === 'true', null, { timeout: 4000 }); return waits === 'Next bar' && await text(p, el('state')) === 'On' && await heard(p); },
   'step-grid': async p => { await p.click(`${el('step')} >> nth=1`); const tap = await heard(p); await p.click(el('button')); await p.waitForFunction(() => document.querySelectorAll('[data-now]').length === 3); return tap && await heard(p); },
   'touch-pad': async p => await drag(p, el('surface'), [0.3, 0.9], [0.7, 0.2], () => heard(p)),
