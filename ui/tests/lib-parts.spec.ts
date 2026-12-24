@@ -303,11 +303,13 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     const range = page.getByRole('slider');
     if (part === 'slider') { await range.focus(); await page.keyboard.press('ArrowRight'); }
     if (part === 'field') { await page.locator('input').fill('99'); await page.locator('input').blur(); }
+    if (part === 'select') { await page.locator('select').selectOption(''); await page.locator('select').selectOption('Sea'); }
+    if (part === 'checkbox') await page.getByRole('checkbox').first().click();
     for (const el of await page.locator(':is(button, summary):not([disabled]):visible').all()) await el.click();
     if (part === 'choice' || part === 'tabs') { await page.locator('[data-part] > button').first().focus(); await page.keyboard.press('ArrowRight'); expect(await focused(page)).toBe(part === 'tabs' ? 'Week' : 'Mid'); }
     await page.waitForTimeout(30);
     expect(await own()).toEqual([]);
-    if (!['slider', 'card', 'row'].includes(part)) expect((await said(page)).length).toBeGreaterThan(0);
+    if (!['slider', 'card', 'row', 'radio', 'link', 'danger', 'alert'].includes(part)) expect((await said(page)).length).toBeGreaterThan(0);
   });
 
   for (const part of PARTS) test(`${part}: the library makes, moves and removes no node, sets no class and no style, and does not loop`, async ({ page }) => {
@@ -324,7 +326,8 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await page.waitForTimeout(50);
     const count = await page.evaluate(() => (window as any).count);
     await page.waitForTimeout(100);
-    expect(await page.evaluate(() => { const w = window as any, now = w.nodes(); return { same: now.length === w.before.length && now.every((n: Node, i: number) => n === w.before[i]), bad: w.bad, count: w.count }; })).toEqual({ same: true, bad: [], count });
+    // a table that is sorted has its rows in another order: the same ones
+    expect(await page.evaluate(rows => { const w = window as any, now = w.nodes(); return { same: now.length === w.before.length && now.every((n: Node, i: number) => rows ? w.before.includes(n) : n === w.before[i]), bad: w.bad, count: w.count }; }, part === 'table')).toEqual({ same: true, bad: [], count });
   });
 
   test('sheet, controlled: the app opens and closes it; Escape, the scrim and the close button ask', async ({ page }) => {

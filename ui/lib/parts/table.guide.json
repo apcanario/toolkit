@@ -1,0 +1,47 @@
+{
+  "part": "table",
+  "is": "Facts about some things in columns, so that a person can compare them.",
+  "use_when": [
+    { "say": "the same facts about some things stand under each other, and a person compares them", "seen": "docs/plans/2026-12-23-components.md, comparison table: portfolio compares in columns" }
+  ],
+  "not_when": [
+    { "say": "there is one fact for each thing", "instead": "row", "why": "a list is read faster, and it fits on a phone" },
+    { "say": "each thing needs a sentence or a picture", "instead": "card", "why": "a sentence makes a column that nobody can read" },
+    { "say": "a person changes the values in it", "instead": "none", "why": "no part is a sheet of cells to write in. A field in a row does it for one value" },
+    { "say": "it is only there to put things beside each other", "instead": "none", "why": "that is a layout: a screen reader counts its rows and columns" }
+  ],
+  "app_gives": [
+    "a native table with a caption, a head for each column, and th scope=\"row\" on the first cell of a row",
+    "data-number on the head and the cells of a column of numbers",
+    "a height for the box, when the head must stay in sight: max-height on the part",
+    "a button in each head that sorts, and aria-sort on the one that it is sorted by now",
+    "data-value on a cell that is sorted by something else than its words: a date, a day, \"1 h 20\"",
+    "the file table.css of the library: the layout is there"
+  ],
+  "words": [
+    "the caption says what it is: \"This week\"",
+    "the first column has the names: a person reads from there",
+    "the unit is in the head and not in each cell: \"Minutes\"",
+    "one or two words for a head"
+  ],
+  "examples": [
+    { "name": "a week in five lines", "good": true, "markup": "table.week.html", "why": "the names stay when it scrolls to the side, the numbers stand under each other, and each head sorts" },
+    { "name": "days in the order of their letters", "good": false, "markup": "table.bad-days.html", "why": "with no data-value Friday comes before Monday" }
+  ],
+  "access": [
+    "the caption is the name of the table and of the box that scrolls",
+    "a cell is heard with its head and the name of its row",
+    "the box can be scrolled with the keyboard",
+    "the order is heard on the head: up or down"
+  ],
+  "limits": [
+    "no public app runs on this part yet: so it is a trial",
+    "on a phone it scrolls to the side: with more than about five columns a person loses the place",
+    "one row of heads, and no cell over two rows or columns when it can be sorted",
+    "some hundred rows are not tried: it draws all of them",
+    "the looks are not tested from right to left",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["row", "card"],
+  "status": { "state": "trial", "since": "ffec0da", "reviewed": null }
+}

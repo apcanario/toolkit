@@ -1,0 +1,26 @@
+{
+  "part": "find-all",
+  "is": "One field that looks through different kinds of things, and shows what fits in groups by kind while a person types.",
+  "use_when": [
+    { "say": "a person does not know in which place a thing is", "seen": "docs/plans/i11/cases.md, find all 1: a word, and no place" },
+    { "say": "how many of each kind there are must be seen before one opens something", "seen": "docs/plans/i11/cases.md, find all 2: half of a word, and the counts" },
+    { "say": "a person opens some of them one after the other, and comes back to the list", "seen": "docs/plans/i11/cases.md, find all 3: the wrong one, and on from the same row" }
+  ],
+  "not_when": [
+    { "say": "the things are of one kind, and differ in several ways", "instead": "facets", "why": "a person who has no word can still choose; and each choice says how many are left" },
+    { "say": "it is one short list, under about 30 lines", "instead": "field", "why": "all of it is in view: a field over the list makes it shorter" },
+    { "say": "a person writes a value, and nothing is looked for", "instead": "field", "why": "nothing has to stand under it" },
+    { "say": "a person looks for a command, as in a menu", "instead": "none", "why": "a row says where a thing is. The library has no list of commands" },
+    { "say": "one of the found things becomes the value of a form", "instead": "none", "why": "a tap opens a row and does not choose it: no combobox" }
+  ],
+  "app_gives": ["what fits for the words: the first rows of each kind, and how many there are in all", "what opens when a person taps a row, and a call when they come back", "where a thing is in the row, and not what is in it when that is private", "two examples that find something", "the names of the kinds, with one and many: 1 plant, 2 plants"],
+  "words": ["the line in the field is a question or a thing: What am I looking for?", "a row has the name of the thing first, then the place and the date", "the line for nothing says what to do, not only that there is nothing"],
+  "examples": [
+    { "name": "plants, letters and dates of a club", "good": true, "markup": "find-all.club.html", "why": "three kinds in one list of the page, and a find that has five lines; it works when it is copied" },
+    { "name": "four colours", "good": false, "markup": "find-all.bad-colours.html", "why": "there is one kind and all of it fits in one look: nobody has to type" }
+  ],
+  "access": ["the counts are said one time, when a person rests, and not for each letter; after 30 more only that", "the arrows go from the field to the rows and back, and each row is a stop too", "what was opened last says so when a person comes back", "not tested: a person who uses it with a screen reader"],
+  "limits": ["100 rows in the page at most, 30 at a time", "when nothing has all of the words, it asks the app again for each of them alone, up to six", "it asks for each word that a person rests on: an app with a server says when an answer is late, and an old one is left away", "the words are not in the address until the app writes them"],
+  "related": ["facets", "field", "row", "trail-reader", "line-in-place"],
+  "status": { "state": "trial", "since": "68a2c9f", "reviewed": null }
+}

@@ -1,0 +1,40 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/finder.css">
+<link rel="stylesheet" href="./lib/instruments/picture-dictionary.css">
+<style>
+/* a look draws all of it. With no look these lines do: an edge for what one taps, black for what is on, dashes for what is off */
+body { margin: 0; font: 16px/1.45 system-ui, sans-serif; --finder-ground: white; }
+[data-finder] [data-el="search"], [data-finder] :is([data-to], [data-by], [data-all]) { border: 1px solid; font: inherit; }
+[data-finder] :is([aria-current="true"], [aria-checked="true"]) { background: black; color: white; }
+[data-finder] [data-to][aria-disabled="true"] { border-style: dashed; color: #595959; }
+[data-finder] mark { background: #ffe28a; }
+[data-plate] { background: #f4f2ec; border: 1px solid; } [data-steps] > i { border-radius: 50%; }
+[data-el="about"] > [data-name] { font-size: 24px; } [data-number] { background: black; color: white; }
+:is([data-el="before"], [data-el="after"], [data-el="close"]) { border: 1px solid; } [data-el="foot"] > [aria-disabled="true"] { border-style: dashed; color: #595959; }
+</style>
+
+<div data-part="picture-dictionary" data-finder data-el="picture-dictionary" aria-label="Letters">
+<div data-el="box">
+<div data-el="head">
+<div data-el="find"><i data-lens></i><input data-el="search" type="search"><button data-el="empty" type="button" hidden><i data-cross></i></button></div>
+<p data-el="left" role="status"></p>
+<div data-el="strip"></div>
+</div>
+<div data-el="list"></div>
+</div>
+<dialog data-el="large">
+<div data-el="top"><button data-el="close" type="button"><i data-cross></i></button></div>
+<div data-el="stage"></div>
+<div data-el="about" role="status"></div>
+<div data-el="foot"><button data-el="before" type="button"><i data-way></i></button><button data-el="after" type="button"><i data-way></i></button></div>
+</dialog>
+</div>
+
+<script type="module">
+import { fill } from './lib/instruments/picture-dictionary.js';
+import { mount } from './lib/core.js';
+
+const draw = letter => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><text x="48" y="70" font-size="64" text-anchor="middle">${letter}</text></svg>`)}`;
+fill(document.querySelector('[data-part="picture-dictionary"]'), { lang: 'en', signs: ['A', 'B', 'C', 'D', 'E', 'F'].map(name => ({ name, meaning: `The letter ${name}`, pictures: [draw(name)] })) });
+mount(document);
+</script>

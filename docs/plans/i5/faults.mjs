@@ -7,15 +7,15 @@ const JS = 'lib/instruments/dial.js', CSS = 'lib/instruments/dial.css', METER = 
 export const FAULTS = [
   { name: 'up is less', file: JS, from: '(f.last - e.clientY)', to: '(e.clientY - f.last)' },
   { name: 'all of it is 200 px', file: JS, from: 'const WAY = 220', to: 'const WAY = 200' },
-  { name: 'a touch alone moves the value', file: JS, from: "if (Math.hypot(e.clientX - f.x, e.clientY - f.y) <= SLOP) return;", to: '' },
+  { name: 'a touch alone moves the value', file: JS, from: "if (Math.hypot(e.clientX - f.x, e.clientY - f.y) <= slop) return;", to: '' },
   { name: 'the value jumps when the drag gets fine', file: JS, from: "f.raw += (f.last - e.clientY) / f.way * (fine ? FINE : 1);", to: "f.raw = placeOf(input) * 0 + 0.4 + (f.y - e.clientY) / f.way * (fine ? FINE : 1);" },
   { name: 'far to the side is not fine', file: JS, from: ' || Math.abs(e.clientX - f.x) > ASIDE', to: '' },
   { name: 'the event leaves in a later task', file: JS, from: "if (change(part, value, 'hand', fine)) f.told = true;", to: "setTimeout(() => { if (change(part, value, 'hand', fine)) f.told = true; });" },
   { name: 'two taps give the lowest value', file: JS, from: "once(part, homeOf(inputOf(part)), 'home')", to: "once(part, ends(inputOf(part))[0], 'home')" },
   { name: 'two slow taps are a double tap', file: JS, from: 'now.at - last.at < TWICE && ', to: '' },
   { name: 'a finger that is up still turns', file: JS, from: '  fingers.delete(e.pointerId);\n', to: '' },
-  { name: 'a second finger takes the dial over', file: JS, from: ' || [...fingers.values()].some(f => f.part === part)', to: '' },
-  { name: 'a finger on another dial is not heard', file: JS, from: 'some(f => f.part === part)', to: 'some(f => f)' },
+  { name: 'a second finger takes the dial over', file: JS, from: "if (others.length && !part.hasAttribute('data-last')) return;", to: '' },
+  { name: 'a finger on another dial is not heard', file: JS, from: '.filter(([, f]) => f.part === part)', to: '' },
   { name: 'the thumb runs away from the finger', file: JS, from: '.clientHeight - track.offsetHeight', to: '.clientHeight - 3 * track.offsetHeight' },
   { name: 'a typed number goes over the limit', file: JS, from: 'const [min, max] = ends(input), v = Math.min(max, Math.max(min, value));', to: 'const [min, max] = ends(input), v = value; if (input.type === "number") return v;' },
   { name: 'Escape keeps what is typed', file: JS, from: "if (number && e.key === 'Escape')", to: "if (number && e.key === 'Escapes')" },
@@ -41,6 +41,12 @@ export const FAULTS = [
   { name: 'a dial grows under the finger', file: PAGE, in: LOOKS, from: '.v-tail {', to: '[data-down] .v-radar.v-radar{inset:-3px;width:102px}.v-tail {' },
   { name: 'a look has no mark of the focus', file: PAGE, in: LOOKS, from: '.v-tail {', to: '[data-focus]>.v-dial.v-dial{outline:none!important}.v-tail {' },
   { name: 'the show is loud', file: PAGE, in: LOOKS, from: '.v-tail {', to: '[data-down]>.v-dial{background:red;box-shadow:0 0 0 20px red}.v-tail {' },
+  { name: 'data-plain has a dead way', file: JS, from: 'isPlain(part) ? 0 : SLOP', to: 'SLOP' },
+  { name: 'data-plain has a fine drag', file: JS, from: '!isPlain(part) && (e.shiftKey', to: '(e.shiftKey' },
+  { name: 'data-plain hears two taps', file: JS, from: 'if (isPlain(part)) return; // a tap', to: '// a tap' },
+  { name: 'the way is not the surface', file: JS, from: "part.dataset.way === 'surface'", to: "part.dataset.way === 'none'" },
+  { name: 'data-last: the second finger is not heard', file: JS, from: " && !part.hasAttribute('data-last')", to: '' },
+  { name: 'data-last: the first finger goes on too', file: JS, from: 'for (const [id, f] of others) { fingers.delete(id);', to: 'for (const [, f] of others) {' },
 ];
 
 const run = n => new Promise(done => {

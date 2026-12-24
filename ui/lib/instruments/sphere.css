@@ -9,7 +9,7 @@
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 /* where a finger holds the ball: a round place, so that beside it the page scrolls */
-[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; }
+[data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
 [data-part="sphere"] [data-el="names"] { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 [data-part="sphere"] [data-el="names"] > * { position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 172px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; will-change: transform; }
 /* the mark of the keys: a ring of 44 px round the point that the arrows are at */

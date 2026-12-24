@@ -1,0 +1,18 @@
+{
+  "part": "language",
+  "source": "wado-ryu site/index.html, LanguageToggle and setLang at 5b5b03a: one tap, and the page is in the other language with no new load. New here: each language by its own name, lang and dir of the page, the line that stays, the words for a screen reader, words that come later, keys",
+  "drawn_in": "book",
+  "elements": {"language": "any element; it is the part", "bar": "what holds the switch", "choices": "empty: a button for each language", "said": "role=status: heard and not seen", "page": "optional: only this changes, and it scrolls under the switch. Without it the whole page changes; for a switch in a shadow root, all that is in that root, and its host has the lang", "data": "optional: script type=application/json with what fill() takes"},
+  "data": {"languages": "[{ id: \"pt-PT\", name: \"Português\", group: \"Língua\", said: \"A página está em português.\" }]: two to five. name is in its own language; group is the name of the switch, said is what a screen reader hears after the change", "at": "the one that is on at the start; without it the one that lang of the page says", "words": "optional: { en: { title: \"Bread\" } }. In the page: data-t=\"title\" on an element, data-t-attr=\"placeholder:search aria-label:search\" for attributes that hold words. An app that draws the page itself leaves it away"},
+  "layout": "language.css, the same in each look: the buttons side by side, 44 px high; in a narrow place they break into two lines",
+  "states": {"the language that is on": "aria-checked=\"true\"", "words are on their way": "aria-busy=\"true\" on the button that was tapped; the page is whole in the old language", "a word that is not there in this language": "data-t-other and lang on its element: it stays in the language that has it"},
+  "events": {"partchange": "{ phase: \"change\", lang, from, by } before it; preventDefault() keeps the language. An app that draws the page does it in this listener, or sets e.detail.until to a promise; when that gives an object it is the words, when it gives a function it is called at the moment of the change. { phase: \"changed\", lang, from, by } after it. { phase: \"fail\", lang, from, by }: the promise did not hold, and the page is as it was"},
+  "calls": {"fill(part, data)": "the languages and the words; the same call again keeps the one that is on, a change that waits, and words that came later", "change(part, lang)": "as a tap does; a promise", "best(ids, asked, kept)": "the language for a person: what the app kept, else what navigator.languages says, else the first one", "at(part)": "the one that is on"},
+  "gestures": {"tap": "on a language: the page is in it"},
+  "keys": {"Tab": "one stop", "ArrowRight, ArrowLeft, ArrowDown, ArrowUp, Home, End": "to another language, and the page is in it"},
+  "more than one": "two switches for the same text, at the head and at the foot, say the same after each change",
+  "sets": ["the buttons in choices, their lang, role, aria-checked and tabindex", "role=\"radiogroup\" and aria-label on choices", "lang and dir of the page, or of page in the part", "the words of data-t and data-t-attr", "the text and lang of said"],
+  "controlled": "no: the library draws the state",
+  "front_draws": ["a language: free, on, on its way, each another form", "the text of page, when it is there: a title, a head, a line, a link", "a focus mark with 3:1"],
+  "library_never": ["keeps the choice: the app does, in the listener", "guesses a language from the place of a person", "writes markup from a word", "translates"]
+}

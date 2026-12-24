@@ -8,7 +8,7 @@ import { define, give, idOf, named, send, set, sync } from '../core.js';
 import '../choice.js';
 import '../disclosure.js';
 import '../sheet.js';
-import { dataOf, folds, keepFocus, make, said } from './role-rows.js';
+import { dataOf, folds, keepFocus, make, said } from './make.js';
 
 const PART = 'facets', WIDE = 680, OPEN = 4, TYPING = 120; // px of the part from which the groups stand beside the list; groups that are open at the start when there are more; ms after the last letter
 /** The English words. {n}, {all}, {group}, {name} and {on} are filled in; one and other are the plural of the language. */

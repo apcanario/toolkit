@@ -1,0 +1,26 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/find-all.css">
+<style>body { margin: 0; font: 16px/1.5 system-ui, sans-serif; } button { border: 1px solid; border-radius: 6px; background: none; color: inherit; font: inherit; } :focus-visible { outline: 3px solid; outline-offset: 2px; } [data-el="input"] { border: 2px solid; border-radius: 6px; padding: 0 12px; font: inherit; background: none; color: inherit; } [data-turn]::before { content: "+"; } details[open] > summary > [data-turn]::before { content: "\2212"; } [data-el="row"] { border: 0; border-top: 1px solid; border-radius: 0; } [data-el="row"][aria-current] { box-shadow: inset 5px 0 0; } [aria-pressed="true"], [aria-checked="true"] { outline: 3px solid; outline-offset: -3px; font-weight: 700; } [data-el="name"] { font-size: 18px; } [data-put] { padding: 0 12px; }</style>
+
+<div style="height: 380px">
+<div data-part="find-all" data-el="find-all" aria-label="Look for a colour">
+<input data-el="input" type="search" placeholder="A colour" autocomplete="off" enterkeyhint="search">
+<p data-el="count" role="status"></p>
+<div data-el="list">
+<div data-el="filters"></div>
+<div data-el="say"></div>
+<div data-el="groups"></div>
+<button data-el="more" type="button" hidden>30 more</button>
+<p data-el="trouble"></p>
+</div>
+</div>
+</div>
+
+<script type="module">
+import { fill, fits } from './lib/instruments/find-all.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const COLOURS = ['Red', 'Blue', 'Green', 'White'];
+fill(document.querySelector('[data-part="find-all"]'), { find(words) { const rows = COLOURS.filter(fits(words)).map(title => ({ id: title, title })); return { groups: [{ id: 'colours', name: 'Colours', total: rows.length, rows }] }; } });
+</script>

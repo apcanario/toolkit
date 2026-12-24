@@ -1,0 +1,44 @@
+{
+  "part": "select",
+  "is": "One of many known answers, from a list that the browser opens.",
+  "use_when": [
+    { "say": "a person picks one of many things that have names, in a form", "seen": "docs/plans/2026-12-23-components.md, native select: ram picks from the list of the phone, rdr too" }
+  ],
+  "not_when": [
+    { "say": "there are two to about seven answers, and they fit on the page", "instead": "choice", "why": "all of them are in sight, and one tap is enough" },
+    { "say": "each answer needs some words before one can pick it", "instead": "radio", "why": "an option has one short line, and it is out of sight until one opens the list" },
+    { "say": "a person knows the value and writes it faster than they find it", "instead": "field", "why": "a year of birth is four keys, and a list of a hundred lines" },
+    { "say": "a person picks some of them, not one", "instead": "checkbox", "why": "a list where one picks many needs a key that is held, and nobody finds it" },
+    { "say": "a person looks for one of hundreds by its letters", "instead": "none", "why": "no combobox: this list goes to the first letters and does not get shorter" }
+  ],
+  "app_gives": [
+    "a native select with its options, and a label that is always in sight",
+    "a first option with an empty value and a word that asks, when there is no good answer to begin with; then required does its work",
+    "the words of the hint and of the error, with hidden on the error",
+    "for a date the native date input, and not three lists"
+  ],
+  "words": [
+    "the label is a noun: \"Sound\"",
+    "the first option asks: \"Choose a sound\". It is no answer",
+    "the options have an order that a person knows: by letters, by size, or the most used one first",
+    "the error says what to do: \"Choose one of the sounds.\""
+  ],
+  "examples": [
+    { "name": "one sound of six", "good": true, "markup": "select.sound.html", "why": "nothing is chosen at the start, the first line asks for it, and the error comes only when a person leaves it empty" },
+    { "name": "yes or no in a list", "good": false, "markup": "select.bad-two.html", "why": "two taps for what one tap does, and the two answers are out of sight: that is a checkbox" }
+  ],
+  "access": [
+    "the label is its name, the hint and the error are read with it",
+    "the browser says how many options there are and which one is chosen",
+    "an error is said when it comes, and the list is heard as not valid"
+  ],
+  "limits": [
+    "no public app runs on this part yet: so it is a trial",
+    "the open list is the browser's: on a phone it is the wheel or the sheet of the phone, and no look reaches it",
+    "one line for an option: no picture and no second line",
+    "the looks are not tested from right to left",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["choice", "radio", "field"],
+  "status": { "state": "trial", "since": "ffec0da", "reviewed": null }
+}

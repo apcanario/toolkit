@@ -134,6 +134,19 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
   });
 });
 
+test('a key that is held has the note until it goes up, also when Control and an arrow move the range meanwhile, as the browser itself does it', async ({ page }) => {
+  await open(page, read(PAD));
+  await page.locator('[data-el="x"]').focus();
+  await page.keyboard.down('Enter');
+  expect((await state(page)).held).toBe(true);
+  // the pad leaves Control and an arrow to the browser: the range moves and says input, with no key of the pad
+  await page.locator('[data-el="x"]').evaluate((r: HTMLInputElement) => { r.value = String(+r.value + 5); r.dispatchEvent(new Event('input', { bubbles: true, composed: true })); });
+  await page.waitForTimeout(600);
+  expect((await state(page)).held, 'after the 400 ms that a change of a screen reader holds the pad').toBe(true);
+  await page.keyboard.up('Enter');
+  expect((await state(page)).held).toBe(false);
+});
+
 test('keys go from lane to lane, and say the name of the lane', async ({ page }) => {
   await open(page, read(LANES));
   await page.locator('[data-el="y"]').focus();

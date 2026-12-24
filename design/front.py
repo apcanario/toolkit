@@ -26,7 +26,7 @@ import contrast  # noqa: E402
 from extract import NS, base_of, flat, resolve, validate  # noqa: E402
 
 CONTRACT = json.loads((HERE / "contract.json").read_text(encoding="utf-8"))
-PARTS = sorted(json.loads((UI / "gallery/board.json").read_text(encoding="utf-8"))["parts"])  # those of the switchboard. The parts beside it (ui/lib/README.md) a product draws when it needs one
+PARTS = sorted(json.loads((UI / "gallery/board.json").read_text(encoding="utf-8"))["parts"])  # those of the switchboard. The parts beside it (ui/lib/README.md) a product draws when it needs one. Those of a form (select, checkbox, table ...) are drawn when the look is chosen, in plain.css
 FACE = re.compile(r"@font-face\s*\{([^{}]*)\}")
 GENERIC = {"serif", "sans-serif", "monospace", "system-ui", "ui-serif", "ui-sans-serif", "ui-monospace", "ui-rounded", "cursive", "fantasy", "math"}
 NAMES = set("""aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse chocolate coral cornflowerblue
@@ -171,7 +171,7 @@ def board_of(looks: dict[str, Path]) -> tuple[board_build.Board, dict[str, str],
         ui = Path(tmp) / "ui"
         shutil.copytree(UI / "lib", ui / "lib")
         (ui / "gallery").mkdir()
-        for name in ("board.json", "frame.css", "page.css", "board.js", "board_form.js", "board_form.html", "board_sound.js", "board_data.js", "board_turns.js", "board_tasks.js", "board_instruments.js", "board_compare.js", "board_parts.js"):
+        for name in ("board.json", "frame.css", "page.css", "board.js", "board_form.js", "board_form.html", "board_sound.js", "board_data.js", "board_turns.js", "board_tasks.js", "board_reading.js", "board_book.js", "board_instruments.js", "board_compare.js", "board_parts.js"):
             shutil.copy(UI / "gallery" / name, ui / "gallery" / name)
         shutil.copytree(TOOLKIT / "tokens", Path(tmp) / "tokens", ignore=shutil.ignore_patterns("node_modules", "__pycache__", "fixtures", "trial"))
         for name, folder in looks.items():

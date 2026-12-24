@@ -8,11 +8,13 @@
   ],
   "not_when": [
     { "say": "there are two to five views, each has a name, and any order is right", "instead": "tabs", "why": "then all names are in sight, and a person goes to the one that they want with one tap" },
-    { "say": "each page has its own address", "instead": "native:a", "why": "two links do it with no script, and can be opened in a new window" },
+    { "say": "each page has its own address", "instead": "link", "why": "two links do it with no script, and can be opened in a new window" },
     { "say": "there are more than about thirty, or a person goes to the middle at once", "instead": "slider", "why": "one tap is one step here" },
     { "say": "it sets a number: how many, how fast", "instead": "dial:number", "why": "a drag goes far, and after a tap one can type the number; a pager says at which one a person is" },
     { "say": "after the last one the first one comes again", "instead": "none", "why": "the pager stops at both ends. Two buttons and a line of words do it" },
-    { "say": "the pages are stages of a long way, and a person stands on one of them", "instead": "ladder", "why": "a ladder shows all stages, and what the next one asks" }
+    { "say": "the pages are stages of a long way, and a person stands on one of them", "instead": "ladder", "why": "a ladder shows all stages, and what the next one asks" },
+    { "say": "the pages point to each other, in no order", "instead": "trail-reader", "why": "it goes on by the links in a page, and back through what was read" },
+    { "say": "one line of a long text was found, and a person wants what stands round it", "instead": "line-in-place", "why": "the line stays in view and more comes on both sides; there are no pages" }
   ],
   "app_gives": [
     "a name for the group: what the pages are (aria-label)",

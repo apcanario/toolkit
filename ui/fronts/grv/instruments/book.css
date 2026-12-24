@@ -1,0 +1,32 @@
+/* grv, the four parts of a book: the display and the keys. The search is the dark window, where one types; the list is the plate; a name in the strip is a cream key, and the one where one reads is lit in teal. The film runs in the window.
+   From the parts of this look: ../components.css, "Field" (the window), "Choice" (the key in its colour), "Row", "Button". */
+.bk { font: 500 14.5px/1.45 var(--sans); color: var(--ink); --finder-ground: var(--body); }
+/* The search and the strip */
+.bk [data-el="search"] { border: 0; border-radius: var(--r); background: var(--win); color: var(--wtx); font: 500 16px/1 var(--sans); } .bk ::placeholder { color: var(--wmut); opacity: 1; } .bk :is([data-lens], [data-el="empty"]) { color: var(--wtx); }
+.bk [data-el="left"] { font-weight: 600; }
+.bk [data-by] { background: var(--key); font: 600 14px/1 var(--sans); } .bk [data-by="group"] { border-radius: var(--r) 0 0 var(--r); } .bk [data-by="letter"] { border-radius: 0 var(--r) var(--r) 0; }
+.bk [data-to] { border-radius: var(--r); background: var(--key); font: 600 14px/18px var(--sans); } .bk [data-n] { font-weight: 500; font-size: 13.5px; }
+.bk :is([data-by][aria-checked="true"], [data-to][aria-current="true"], [data-to][aria-checked="true"]) { background: var(--teal); color: var(--on); box-shadow: inset 0 0 0 2.5px var(--ink); }
+.bk [data-to][aria-disabled="true"] { background: none; outline: 1px dashed var(--mut); outline-offset: -1px; color: var(--mut); text-decoration: line-through; }
+/* what goes under the head goes under a line */
+.bk :is([data-el="head"], [data-el="bar"]) { box-shadow: 0 1px 0 color-mix(in srgb, currentColor 26%, transparent); } @container (min-width: 680px) { .bk [data-el="head"] { box-shadow: none; } }
+/* The terms */
+.bk [data-heading] { font: 700 16px/22px var(--sans); } .bk [data-section] > dl { padding: 0 12px; border-radius: var(--r); background: var(--key); } .bk [data-section]:not([hidden]) ~ [data-section] { margin-top: 6px; } .bk [data-term] + [data-term] { border-top: 1px solid color-mix(in srgb, var(--ink) 26%, var(--key)); }
+.bk dt { font-weight: 700; font-size: 18px; line-height: 24px; } .bk [data-reading] { font-weight: 600; } .bk [data-meaning] { color: color-mix(in srgb, var(--ink) 86%, var(--key)); }
+.bk mark { background: var(--yellow); color: var(--on); border-radius: 3px; box-shadow: 0 0 0 1px var(--yellow); }
+.bk :is([data-all], [data-el="after"], [data-play] > [data-sign], [data-play] > [data-word]) { background: var(--coral); color: var(--on); font: 700 15px/1 var(--sans); } .bk :is([data-all], [data-el="after"]) { border-radius: var(--r); }
+/* The signs */
+.bk [data-plate] { border-radius: var(--r); background: #f4f2ec; } .bk [data-steps] > i { border-radius: 50%; } .bk [data-sign] > [data-name] { font-weight: 600; font-size: 13.5px; line-height: 17px; }
+.bk > [data-el="large"] { border: 0; background: var(--body); color: var(--ink); } .bk > [data-el="large"]::backdrop { background: var(--shade); } @media (min-width: 700px) and (min-height: 560px) { .bk > [data-el="large"] { border-radius: 16px; } }
+.bk [data-el="close"] { border-radius: var(--r); background: var(--key); } .bk [data-number] { top: 8px; left: 8px; border-radius: 50%; background: #3c3b37; color: #e6e3da; font: 700 14px/1 var(--sans); }
+.bk [data-el="about"] > [data-name] { font: 700 24px/30px var(--sans); } .bk [data-el="about"] > [data-meaning] { font-size: 16px; line-height: 23px; } .bk [data-place] { font-weight: 600; font-size: 14px; }
+.bk [data-el="before"] { border-radius: var(--r); background: var(--key); font: 700 15px/1 var(--sans); } .bk [data-el="foot"] > [aria-disabled="true"] { background: none; box-shadow: inset 0 0 0 1px var(--mut); color: var(--mut); }
+/* The film */
+.bk [data-el="frame"] { background: linear-gradient(90deg, var(--wline) 1px, transparent 1px) 0 0 / 12.5% 100%, var(--win); } .bk [data-play] > [data-sign] { border-radius: var(--r) 0 0 var(--r); } .bk [data-play] > [data-word] { border-radius: 0 var(--r) var(--r) 0; } .bk [data-play] > [data-length] { min-height: 0; padding: 4px 9px; border-radius: 6px; background: #3c3b37; color: #e6e3da; font: 600 13.5px/18px var(--sans); }
+.bk [data-el="beside"] > [data-el="name"] { font: 700 19px/25px var(--sans); } .bk [data-el="said"] { font-size: 14px; color: var(--mut); } .bk [data-page] { color: inherit; font-weight: 600; text-underline-offset: 4px; } .bk [data-stop] { border-radius: var(--r); background: var(--key); font: 700 14px/1 var(--sans); } .bk [data-steps] > li::marker { font-weight: 700; }
+/* The language */
+.bk [data-el="choices"] { gap: 6px; } .bk [data-el="page"] h2 { padding: 4px 0 6px; font: 700 25px/31px var(--sans); letter-spacing: -.01em; } .bk [data-el="page"] h3 { padding: 16px 0 2px; font: 700 15.5px/21px var(--sans); } .bk [data-el="page"] p { font-size: 15.5px; line-height: 24px; } .bk [data-el="page"] a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: inherit; font-weight: 600; text-underline-offset: 4px; }
+/* A hand */
+.bk :is(button, a):active { filter: brightness(.92); } .bk :is(button, a, input, [data-heading]):focus-visible { outline: 2.5px solid var(--ink); outline-offset: -5px; } .bk :is([data-el="search"], [data-el="empty"]):focus-visible { outline-color: var(--wtx); } .bk :is([data-all], [data-el="after"]):not([aria-disabled="true"]):focus-visible { outline-color: var(--on); } .bk :is([data-to][aria-current="true"], [data-to][aria-checked="true"], [data-by][aria-checked="true"]):focus-visible { outline-color: var(--on); outline-offset: -7px; } .bk [data-play]:focus-visible { outline: 4px solid #2b2a27; box-shadow: inset 0 0 0 7px #eeebe4; }
+.bk [data-heading]:focus-visible { outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .bk * { transition: none !important; } }

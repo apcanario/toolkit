@@ -9,7 +9,7 @@
     { "say": "it can turn at once", "instead": "switch", "why": "a wait with no reason looks like a fault" },
     { "say": "it is one of some named values, and it can count at once", "instead": "choice", "why": "this part knows on and off only" },
     { "say": "it is one of some named values, and it waits for the bar", "instead": "none", "why": "no part has it. The app shows what waits beside a choice, refuses its change, and makes it at the bar" },
-    { "say": "it waits for a person who taps Save", "instead": "native:input[type=checkbox]", "why": "nobody knows when that is: a bar comes by itself, and soon" },
+    { "say": "it waits for a person who taps Save", "instead": "checkbox", "why": "nobody knows when that is: a bar comes by itself, and soon" },
     { "say": "it waits for a server", "instead": "button", "why": "a button has aria-busy for work that takes a time that nobody knows" },
     { "say": "an instrument sounds on some steps of the bar only", "instead": "step-grid", "why": "a switch is for the whole instrument" }
   ],

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rstr: three directions</title>
+<link rel="icon" href="data:,">
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<header class="frame">
+<h1>Pick 1, 2 or 3</h1>
+<p>Three directions for the look rstr. Everything here works: touch it, then touch New seed. The arrow brings the last board back, with the same pictures.</p>
+<nav class="goto" aria-label="The three directions">
+<a href="#one"><b>1</b><span>Three strips<small>Three parts of three posters</small></span><i class="mine">my pick</i></a>
+<a href="#two"><b>2</b><span>The slot<small>What you do comes out as a ticket</small></span></a>
+<a href="#three"><b>3</b><span>The wall<small>Posters pasted over posters</small></span></a>
+</nav>
+<p><b>I would pick 1:</b> one sees the chance in a still picture, and the lock has its job from the app again. An art director who saw only the pictures picked 3: it is the loudest.</p>
+</header>
+<main>
+<section class="way" id="one">
+<div class="frame"><h2><span class="num">1</span>Three strips</h2><p>Each poster is cut in three, and chance draws each strip from another poster.</p></div>
+<div data-board="one"></div>
+<div class="more"><p>Two other seeds, side by side, in the other mode (the sun changes both). No control moves.</p><div data-pair="one" class="pair"><div><div class="board"></div></div><div><div class="board"></div></div></div></div>
+<div class="frame"><h3>What stays, and how</h3><dl><div><dt>Machine and print</dt> <dd>The machine is a round housing with no colour. The sheet in its window has square corners and two cuts.</dd></div><div><dt>Calm to wild</dt> <dd>Energy: at 0 one whole poster in its own colours. Then each strip has other colours, they slip apart, and at the end they are cut again.</dd></div><div><dt>Lock</dt> <dd>It keeps one strip: head, middle or foot. All else changes.</dd></div><div><dt>Tickets</dt> <dd>The time on the card, with notches.</dd></div><div><dt>Crop marks</dt> <dd>Round the sheet on the card.</dd></div><div><dt>Halftone</dt> <dd>The slider only. Each strip runs out in its own way: dots, squares, lines.</dd></div><div><dt>A switch that waits</dt> <dd>The first strip has turned, the other two wait for the bar. Off is a sheet with no ink.</dd></div></dl><h3>Cost of all parts: medium</h3><p>33 strips and one way to cut a word serve all parts. The pads and the step grid need a drawing of their own.</p><h3>Weak point</h3><p>A word in three voices takes longer to read. So each control has its plain word too.</p></div>
+</section>
+<section class="way" id="two">
+<div class="frame"><h2><span class="num">2</span>The slot</h2><p>The machine has no picture: what you do comes out of a slot as a printed ticket, and chance sets the type.</p></div>
+<div data-board="two"></div>
+<div class="more"><p>Two other seeds, side by side, in the other mode (the sun changes both). No control moves.</p><div data-pair="two" class="pair"><div><div class="board"></div></div><div><div class="board"></div></div></div></div>
+<div class="frame"><h3>What stays, and how</h3><dl><div><dt>Machine and print</dt> <dd>The machine is round plates with a black slot. All colour is on the ticket.</dd></div><div><dt>Calm to wild</dt> <dd>Energy: at 0 the number is small and quiet, at 100 it runs across the stripes.</dd></div><div><dt>Lock</dt> <dd>It goes. The large tickets have a dotted ring: touch the ticket, a hole is punched there, and it stays.</dd></div><div><dt>Tickets</dt> <dd>They are the whole look. The three large ones have a tear line, bars and a number.</dd></div><div><dt>Crop marks</dt> <dd>In the corners of the card ticket.</dd></div><div><dt>Halftone</dt> <dd>The slider only. The tape is as long as the value, and its end runs out in dots.</dd></div><div><dt>A switch that waits</dt> <dd>A short ticket is out and says NEXT. Off is an empty slot.</dd></div></dl><h3>Cost of all parts: small</h3><p>12 ways to set a word, and no picture to draw. Each part needs room under it for its ticket.</p><h3>Weak point</h3><p>No pictures at all. It is the furthest from the posters of the app.</p></div>
+</section>
+<section class="way" id="three">
+<div class="frame"><h2><span class="num">3</span>The wall</h2><p>Posters are pasted over posters, and the parts stand on a wall of torn paper.</p></div>
+<div data-board="three"></div>
+<div class="more"><p>Two other seeds, side by side, in the other mode (the sun changes both). No control moves.</p><div data-pair="three" class="pair"><div><div class="board"></div></div><div><div class="board"></div></div></div></div>
+<div class="frame"><h3>What stays, and how</h3><dl><div><dt>Machine and print</dt> <dd>The posters go to the edge of each tile. The machine is a round plate that is fixed on them.</dd></div><div><dt>Calm to wild</dt> <dd>Energy: at 0 one clean sheet. Each step adds a torn one, and they lean more.</dd></div><div><dt>Lock</dt> <dd>It keeps the poster: the next seed does not touch it, and Start waits until it is open.</dd></div><div><dt>Tickets</dt> <dd>The time on the card is a ticket, stuck on the poster.</dd></div><div><dt>Crop marks</dt> <dd>On the one whole poster, the card.</dd></div><div><dt>Halftone</dt> <dd>The slider only. The tear is the value.</dd></div><div><dt>A switch that waits</dt> <dd>Two thirds of the sheet are pasted, the rest is rolled back. Off is the bare wall.</dd></div></dl><h3>Cost of all parts: large</h3><p>Each of the 20 parts needs its own place for the words over its plate, and torn paper is the most work to draw and to test.</p><h3>Weak point</h3><p>Loud everywhere. The plate covers a part of each poster.</p></div>
+</section>
+</main>
+<footer class="frame"><h3>For all three</h3><p>The parts and their words are the same. Nothing is built: the look on the site is as it was. All three need one new thing in the board, a seed that each look gets.</p></footer>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>

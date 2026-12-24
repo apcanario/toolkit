@@ -1,0 +1,4 @@
+/* wado, the two balls: the small one is wound of the same cloth and belts, and its name stands under it as a term of the handbook.
+   From github.com/apcanario/wado-ryu at b305f05. The belts in their order: index.html:4196. The tile and its two lights: ../components.css, .tile. */
+.swp-to { padding: 0 6px; border-radius: 6px; background: var(--bg-card); color: var(--text-primary); font: 700 12.500px/20px var(--sans); }
+.swp-go:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }

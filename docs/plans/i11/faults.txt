@@ -1,0 +1,113 @@
+found  Back begins at the top of the page
+       lib-trail: in the document › it opens with the focus on the head of the page, a link brings the next page at its top, Back goes to the page before at the place w
+found  Back forgets the link that led away
+       lib-trail: in the document › it opens with the focus on the head of the page, a link brings the next page at its top, Back goes to the page before at the place w
+found  Back loses the focus of its button
+       lib-trail: in the document › the button Back keeps the focus, also at the first page, where it is off and not disabled; then the name of the page is said
+found  the first page has a button that is disabled
+       lib-trail: in the document › it opens with the focus on the head of the page, a link brings the next page at its top, Back goes to the page before at the place w
+found  an old page comes over a new one
+       lib-trail: a page that comes late: the one before stays until then and the part says that it waits; an old page that comes after a new one is left away; the focu
+found  a late page takes the focus from a person who went on
+       lib-trail: a page that comes late: the one before stays until then and the part says that it waits; an old page that comes after a new one is left away; the focu
+found  the way is kept after the close
+       lib-trail: in the document › Escape and the cross close it: the way is forgotten, and the focus goes back to what opened it
+found  the close leaves the focus nowhere
+       lib-trail: in the document › Escape and the cross close it: the way is forgotten, and the focus goes back to what opened it
+found  at the first page the browser goes back
+       lib-trail: the way keeps 50 steps; Alt and the arrow in a field is of the field, and at the first page the browser does not go back
+found  the way has no end
+       lib-trail: the way keeps 50 steps; Alt and the arrow in a field is of the field, and at the first page the browser does not go back
+found  a tap for a new tab stays in the reader
+       lib-trail: the app can keep a page, and a close; a link that is not one of the reader, and a tap for a new tab, are the browser's
+found  Escape in a source over the page closes the reader
+       lib-trail: Escape belongs to what is open in the page, and to a field with words in it, before it is of the reader
+found  a page that never came is a step of the way
+       lib-trail: an old page never comes over a new one, also when fill() was called again meanwhile; a page that never came is no step of the way
+found  each letter is looked for
+       lib-find: in the document › the list follows after the last letter, in groups with their count, and the field keeps the focus and its letters; a group with noth
+found  words in quotes are single words
+       lib-find: nothing typed says what can be typed, and a tap on an example types it; words in quotes stand together, also in the quotes of a phone
+found  an answer for older words is shown
+       lib-find: answers that come late: the old rows stay, one for older words is left away, and one that does not come can be asked again
+found  the counts are said at once
+       lib-find: a screen reader hears the counts one time, half a second after the last letter, in a region that is always there
+found  the arrow up from the first row goes nowhere
+       lib-find: in the document › keys: down from the field to the first row, from row to row over the groups, up from the first row to the field, Enter opens, Escape
+found  Escape closes at once
+       lib-find: in the document › keys: down from the field to the first row, from row to row over the groups, up from the first row to the field, Enter opens, Escape
+found  the way back is to the top of the list
+       lib-find: in the document › the way back from a thing: the same row has the focus, at the same height, also when the list was away meanwhile
+found  there are more than 100 rows
+       lib-find: in the document › 30 more at the end of the list: the rows that are there stay the same, the scroll stays, and there are never more than 100
+found  more draws all rows again
+       lib-find: in the document › 30 more at the end of the list: the rows that are there stay the same, the scroll stays, and there are never more than 100
+found  the first group takes all places
+       lib-find: no group stands empty under a large one: each has its first rows at once, and more goes to them in their order
+found  more that does not come takes the rows away
+       lib-find: 30 more that do not come: the rows, the scroll and the focus stay, the sentence stands beside the button, and a second tap brings them
+found  the arrow goes to a row of older words
+       lib-find: the arrow down while an answer is on its way waits for it, and does not go to a row of older words
+found  the filters go when the words change
+       lib-find: in the document › the filters: they stay when the words change, and the fold says how many are on; a group that is folded stays folded
+found  nothing says what one word alone finds
+       lib-find: nothing found: the line says what to do, and when one word alone finds something it says how much; a tap looks for it
+found  a part that did not load is not named
+       lib-find: the data is not there yet: how far it is, and then what was typed is looked for; a part that did not load is named, and the rest works
+found  a number that the app does not know becomes a mark
+       lib-cited: in the document › [2] and [2, 5] become marks with the name of their source; an unknown number stays text, and one whose source is gone is no button
+found  a screen reader hears only the number
+       lib-cited: in the document › [2] and [2, 5] become marks with the name of their source; an unknown number stays text, and one whose source is gone is no button
+found  a source that is gone has a button
+       lib-cited: in the document › [2] and [2, 5] become marks with the name of their source; an unknown number stays text, and one whose source is gone is no button
+found  the source opens at its top and not at the place
+       lib-cited: in the document › a mark opens its source over the text, at the place, and Escape goes back to the same mark
+found  a late source comes under the name of another
+       lib-cited: a source that comes late, one that does not come, and one that the app shows itself; a new text while it is open gives the focus back to the same mark
+found  the last mark takes the finger, not the nearest
+       lib-cited: marks that follow each other never lie over each other, and where a finger comes to two of them the nearest number opens
+found  a comma begins a line
+       lib-cited: the word before a mark and the sign after it are on its line at each width, also when the word is in bold
+found  numbers in code become marks
+       lib-cited: nodes keep their own elements; code, links and buttons are left alone; nothing of a text becomes HTML
+found  the box of 44 px pushes the lines apart
+       lib-cited: a mark is 44 by 44 px, small for the eye, and moves no line: the lines are as far from each other as with no mark, and it stands on the line of its wo
+found  the words after a number take the finger
+       lib-cited: all of the 44 px take the finger, also where the next words stand; a link beside a number keeps its own
+found  two marks of one fact lie over each other
+       lib-cited: marks that follow each other never lie over each other, and where a finger comes to two of them the nearest number opens
+found  the found line is pushed down
+       lib-line: in the document › more brings ten on each side, and the found line stays at the same height, in no frame anywhere else, in the page; the focus stays o
+found  the place is moved to a part of a dot
+       lib-line: in the document › more brings ten on each side, and the found line stays at the same height, in no frame anywhere else, in a box; the focus stays on t
+found  the side that is at its end asks for more
+       lib-line: in the document › at an end of the record that side does not grow, and with all of it there the button goes and the found line has the focus
+found  the button that goes takes the focus with it
+       lib-line: in the document › at an end of the record that side does not grow, and with all of it there the button goes and the found line has the focus
+found  two taps ask two times
+       lib-line: lines that come late: a second tap waits, an answer for another line is left away; what did not load can be asked again; the app can refuse
+found  nobody hears how many lines came
+       lib-line: in the document › more brings ten on each side, and the found line stays at the same height, in no frame anywhere else, in a box; the focus stays on t
+found  a screen reader hears each step
+       lib-worksteps: a screen reader hears the first step, then no more than one in five seconds, the newest one, and at the end nothing of the steps
+found  the last step is said after the answer
+       lib-worksteps: a screen reader hears the first step, then no more than one in five seconds, the newest one, and at the end nothing of the steps
+found  a late step begins the work again after a stop
+       lib-worksteps: in the document › a person stops it: the button tells the app, the focus goes to the fold, and a step that was on its way does not begin it again
+found  a step that failed has no word
+       lib-worksteps: in the document › a step that failed has a word in the list, the count says it, and the work goes on; one step has its own plural
+found  new work begins with the last step of the old one
+       lib-worksteps: new work begins with a word and not with the last step of the old one; stopped before the first step it says so; with no button to stop the focus goes
+found  the answer does not say that it waits
+       lib-worksteps: in the document › at work the line says the step of now and the answer waits; after it the count stands in the same place, folded, and opens to the li
+found  the button to stop leaves the focus nowhere
+       lib-worksteps: in the document › a person stops it: the button tells the app, the focus goes to the fold, and a step that was on its way does not begin it again
+found  the last row of the list stays behind the reader
+       lib-reading: at 320 px, the first seven looks: each target is 44 px or more and takes the finger, no word is cut or out of its place, and all looks have the same t
+found  the cross of the reader is a small target
+       lib-reading: at 320 px, the first seven looks: each target is 44 px or more and takes the finger, no word is cut or out of its place, and all looks have the same t
+found  minimal: the found line has no line at its side
+       lib-reading: light, the other seven looks: with no colour and no word one still sees the found line, a number and one whose source is gone, a filter that is on, th
+found  rdr: where a thing is, is too pale to read
+       lib-reading: light, the first seven looks: each word has 4.5 to 1 against what is behind it, 3 to 1 when it is large, in each scene and in the sheet of a source
+56 of 56 found

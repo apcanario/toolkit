@@ -1,0 +1,4 @@
+/* scifi, the two balls: the small one is a second shell over its own small lamp, far behind the first one, with its name under it.
+   From the parts of this look: ../components.css, "Three panes" (.pane, .lock); the shell: sphere.css. */
+.swp-to { padding: 0 5px; background: color-mix(in srgb, var(--air) 86%, transparent); color: var(--words); font: 500 12.500px/20px var(--face); }
+.swp-go { border-radius: 0; } .swp-go:focus-visible { outline: 2px solid var(--words); outline-offset: 2px; }

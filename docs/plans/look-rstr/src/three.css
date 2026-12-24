@@ -1,0 +1,15 @@
+/* 3, The wall: the posters go to the edge of each tile, and the machine is a plate that is fixed on them */
+.three .grid { gap: 4px; margin-top: 4px; } .three { --wall: #1d1d21; --scrap: #34343a; } .three[data-mode="light"] { --wall: #c9c4b7; --scrap: #e4e0d5; }
+.three .tile { gap: 0; } .three .print { height: 100%; }
+.three .plate { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 8px 10px; background: var(--plate); border-radius: 16px; box-shadow: 0 2px 0 #0006, 0 6px 16px #0007; }
+.three .bare { padding: 0; background: none; } .three .second { background: var(--plate); height: 52px; } .three .second[aria-pressed="true"] { background: var(--on); }
+.half { position: relative; flex: 1; } .three [data-tile="switch"] { gap: 4px; } .three .half .plate { padding: 0 8px 0 12px; }
+.three .tabs { margin: -4px -6px; } .three .words p { margin-bottom: 0; } .three .words { padding: 10px 12px; }
+.three .duo .plate { left: auto; width: 176px; padding: 0; bottom: 22px; } .three .number { box-shadow: none; background: none; }
+.three .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; } .three .trio .plate { left: 5px; right: 5px; bottom: 5px; padding: 2px 5px 2px 7px; border-radius: 13px; }
+.pin { flex: none; width: 56px; height: 56px; display: grid; place-items: center; background: var(--plate); border-radius: 16px; } .pin .ic + .ic { display: none; }
+.pin[aria-pressed="true"] { background: var(--on); box-shadow: inset 0 0 0 1.5px var(--edge); } .pin[aria-pressed="true"] .ic { display: none; } .pin[aria-pressed="true"] .ic + .ic { display: block; }
+.three [data-tile="start"] .plate { display: flex; gap: 4px; padding: 6px; border-radius: 20px; } .three .words .pin { float: right; width: 44px; height: 44px; margin: -11px -11px -13px 0; background: none; box-shadow: none; }
+.plaster { fill: var(--wall); } .scrap { fill: var(--scrap); } .paste { fill: none; stroke: var(--scrap); stroke-width: 5; stroke-linecap: round; opacity: .6; }
+.three .trio small { white-space: nowrap; } .three .trio .switch { gap: 2px; }
+@media (max-width: 379px) { .three .number { padding: 0 8px; } }

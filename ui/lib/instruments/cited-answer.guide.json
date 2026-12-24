@@ -1,0 +1,24 @@
+{
+  "part": "cited-answer",
+  "is": "A text with small numbers after its facts: a tap on one opens the source that the fact comes from, over the text.",
+  "use_when": [
+    { "say": "a text sums up other texts, and the reader must be able to check it", "seen": "docs/plans/i11/cases.md, cited answer 1: the text that one fact stands on" },
+    { "say": "a mark must say which source it is, also to a person who does not see it", "seen": "docs/plans/i11/cases.md, cited answer 2: a mark that says only a letter and a number" }
+  ],
+  "not_when": [
+    { "say": "all of the text has one source", "instead": "none", "why": "write it one time under the text" },
+    { "say": "the mark leads to another site", "instead": "native:a", "why": "a link says that one leaves, and opens in a new window" },
+    { "say": "a person goes on from the source to others, page after page", "instead": "trail-reader", "why": "here each source opens and closes, and there is no way through them" },
+    { "say": "it is a note of the writer, and no source", "instead": "disclosure", "why": "a note opens in its place and is read with the text" }
+  ],
+  "app_gives": ["the text with its numbers in square brackets; as a text, as nodes, or as HTML that the app made safe", "the name of each source: letter of the painter", "the source itself, with the place marked on which the fact stands", "which sources are not there any more"],
+  "words": ["the name of a source says what it is and whose, without the word source: letter of the painter", "one number for one source in the whole text", "up to three numbers for one fact"],
+  "examples": [
+    { "name": "two facts of a museum", "good": true, "markup": "cited-answer.museum.html", "why": "a source is a template in the markup; one number has lost its source, and nothing opens there" },
+    { "name": "one leaflet for all", "good": false, "markup": "cited-answer.bad-one.html", "why": "four numbers say the same: the leaflet belongs under the text, one time" }
+  ],
+  "access": ["a number is heard with the name of its source, and that it opens something", "after the source closes the focus is on the same number", "a number whose source is gone says so, and is no button", "not tested: a person who uses it with a screen reader"],
+  "limits": ["a number takes 44 px for a finger, so two facts close beside each other share some of it: the nearest number opens", "a number that the app does not know stays in the text as it was written", "in code and in links nothing is marked", "each time that the text is filled again a selection in it is gone, so nobody copies from an answer that still grows", "a word of more than 16 letters does not hold its number on its line"],
+  "related": ["trail-reader", "sheet", "work-steps"],
+  "status": { "state": "trial", "since": "68a2c9f", "reviewed": null }
+}

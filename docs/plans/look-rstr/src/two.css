@@ -1,0 +1,19 @@
+/* 2, The slot: the machine is a row of round plates with a slot in the lower edge; the ticket hangs out of it */
+.two { --rim: #f1efe940; --slot: #000; } .two[data-mode="light"] { --rim: #14141726; --slot: #38352e; }
+.two .grid { row-gap: 12px; } .two .tile { gap: 0; background: var(--inner); border-radius: 22px; padding-bottom: 8px; } .two [data-tile="slider"] { padding: 0; }
+.two .plate { position: relative; padding: 8px 8px 20px; background: var(--plate); border-radius: 22px; }
+.two .plate :is(.main, .second, .field, .number, .tabs button) { border-radius: 26px; } .two .second, .two .tabs button { background: var(--inner); }
+.two .second[aria-pressed="true"], .two .tabs [aria-selected="true"] { background: var(--on); }
+.two .field { padding: 0 18px; } .two .entry label { margin-left: 12px; } .two .switch { padding: 0 4px 0 10px; }
+/* the slot is a dark line in the plate; the ticket comes out of it and is in its shadow at the top */
+.two .tile > .plate::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 7px; height: 5px; border-radius: 3px; background: var(--slot); box-shadow: 0 1px 0 var(--hair); }
+.slot { display: block; position: relative; margin: -9px 16px 0; overflow: hidden; text-align: left; }
+.slot:has(.slip)::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 9px; background: linear-gradient(#000a, #0000); pointer-events: none; }
+.two [data-tile="switch"] .plate + .slot + .plate { margin-top: 4px; }
+/* the slider has its slot at the left, and the tape comes out sideways */
+.two [data-tile="slider"] .plate { flex: 1; padding-bottom: 8px; display: flex; flex-direction: column; justify-content: space-between; } .two [data-tile="slider"] .plate::after { display: none; }
+.side { position: relative; padding: 8px 0; border-left: 5px solid var(--slot); border-radius: 3px; }
+.two .words { padding: 12px 16px 22px; } .two .words p { margin-bottom: 0; }
+.two .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 7px; } .two .plate.trio { padding-left: 8px; } .two .trio .switch { padding: 0 6px; }
+.two .trio .slot { margin: -9px 4px 0; } .two div.trio:not(.plate) { padding: 0 9px; }
+.two .plate.trio::after { background: linear-gradient(90deg, var(--slot) calc(33.33% - 5px), #0000 0 calc(33.33% + 3px), var(--slot) 0 calc(66.67% - 3px), #0000 0 calc(66.67% + 5px), var(--slot) 0) !important; box-shadow: none !important; }

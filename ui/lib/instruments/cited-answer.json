@@ -1,0 +1,17 @@
+{
+  "part": "cited-answer",
+  "source": "An app of the same person that is not public; docs/plans/i11/cases.md. New here: the name of a source for a screen reader, a target of 44 px that moves no line, the nearest mark for a finger, a mark that stays with its word",
+  "drawn_in": "reading",
+  "elements": { "cited-answer": "an article with an aria-label; it is the part", "text": "the text; the library writes it, or the app has it there", "mark": "optional: a number in the text, a button that the library writes; its value is the id of the source", "source": "optional: a dialog, the part sheet, in which a source opens; with none the app opens it in a way of its own", "top": "optional: its head", "heading": "optional: the name of the source", "close": "optional: closes it", "told": "optional: role=status in the sheet: that a late source is here, or did not load", "page": "optional, empty: the source" },
+  "data": { "text": "a text with [2] or [2, 5] in it, in which an empty line begins a paragraph; or nodes. With none the library takes what is in the element, so an app can write HTML there that it made safe", "sources": "[{ n, id, name, gone }]. n: the number in the text; name: what it is, \"letter of the painter\"; gone: true when it is not there any more", "show": "show(id, page): the app puts the source into page, or gives a promise. A <mark> in it comes into view", "words": "mark, gone, here, failed. WORDS has the English ones" },
+  "layout": "cited-answer.css, the same in each look: a number of 20 px in a box of 44 by 44 px whose margins take back the rest; two numbers of one fact stand beside each other. The source comes from the foot of the screen, 560 px wide at most",
+  "states": { "a mark": "a button with aria-haspopup=\"dialog\"", "its source is gone": "data-gone: a number, and no button", "open": "open on source", "the source is on its way": "aria-busy=\"true\" on page" },
+  "events": { "partchange": "before the source opens; preventDefault() keeps it closed. { id, mark, by }: the id of the source, the number, and hand or key" },
+  "calls": { "fill(part, data)": "writes the text and the marks. Again with no text: other sources for the text that is there", "open(part, id)": "opens a source, by the app; no event" },
+  "gestures": { "tap": "on a number, or near it: where the boxes of two numbers lie over each other, the nearest one opens" },
+  "keys": { "Tab": "from mark to mark, in the order of the text", "Enter, Space": "open the source (native)", "Escape": "closes it, and the focus is on the mark again" },
+  "sets": ["the marks in text, each with aria-label", "all that is in heading, told and page", "tabindex=\"0\" on text and page"],
+  "controlled": "no. preventDefault() keeps the source closed, and the app shows it itself",
+  "front_draws": ["the number: small, and clear against the words round it", "a number whose source is gone, as another form", "the sheet with its cross, and that a source is on its way", "a place that is marked in a source", "a focus mark with 3:1 round the number", "words with 4.5:1"],
+  "library_never": ["makes HTML of a text", "makes a mark for a number that the app does not know", "looks for [2] in code, in a link or in a button"]
+}

@@ -11,9 +11,10 @@
     { "say": "it only says that something is done", "instead": "toast", "why": "a person who has to close each message stops to read them" },
     { "say": "a person needs to see or use the page meanwhile", "instead": "disclosure", "why": "the sheet covers the page and holds the focus; a disclosure opens beside the rest" },
     { "say": "it has some groups, and a person goes back and forth between them and the page", "instead": "tabs", "why": "a panel that stays in the page needs no opening and closing" },
-    { "say": "it is long, or somebody sends its address to another person", "instead": "native:a", "why": "a page has an address, and the way back of the browser goes to the place before" },
+    { "say": "it is long, or somebody sends its address to another person", "instead": "link", "why": "a page has an address, and the way back of the browser goes to the place before" },
     { "say": "a small thing goes away, and it can come back", "instead": "toast", "why": "do it, and give a button that takes it back: no question before each tap" },
-    { "say": "the controls lie over a picture, and go away while nobody touches them", "instead": "hidden-controls", "why": "a sheet lies over the page for one task, and waits until it is closed" }
+    { "say": "the controls lie over a picture, and go away while nobody touches them", "instead": "hidden-controls", "why": "a sheet lies over the page for one task, and waits until it is closed" },
+    { "say": "a person reads page after page, and the list behind it must stay in use", "instead": "trail-reader", "why": "the reader holds nobody, and knows the way back" }
   ],
   "app_gives": [
     "a native dialog with an id, a heading in it, and one button or more with data-el=\"close\"",

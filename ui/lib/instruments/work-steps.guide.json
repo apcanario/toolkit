@@ -1,0 +1,25 @@
+{
+  "part": "work-steps",
+  "is": "One line that says what a machine does now for an answer, and after it a fold with the steps that it took.",
+  "use_when": [
+    { "say": "an answer takes more than two seconds, and is made of steps that a person understands", "seen": "docs/plans/i11/cases.md, work steps 1: what is done now" },
+    { "say": "a person may want to see how an answer was made, and what did not work", "seen": "docs/plans/i11/cases.md, work steps 2: how it was made" },
+    { "say": "a screen reader must not hear each step", "seen": "docs/plans/i11/cases.md, work steps 3: the whole talk again at each step" }
+  ],
+  "not_when": [
+    { "say": "it is known how long it takes, or how many there are", "instead": "native:progress", "why": "a bar says how far it is; a line of words does not" },
+    { "say": "it is a text that a person opens, and nothing works", "instead": "disclosure", "why": "the line of now and the count would never be used" },
+    { "say": "something is done, and there is no answer", "instead": "toast", "why": "it says so one time and goes away" },
+    { "say": "it is a list of errors for the people who repair the machine", "instead": "none", "why": "a step is one short line for the person who asked" }
+  ],
+  "app_gives": ["the words of each step, when it begins: no more than the person may see on this screen", "a word when a step failed, and the end of the work", "the answer, under the line", "what stops the work, when a person can stop it"],
+  "words": ["a step begins with what is done: looks for, reads, compares", "one line of up to 40 letters on a phone; a longer one is whole only in the list", "why a step failed is a fact: it is being repaired"],
+  "examples": [
+    { "name": "a map of the river", "good": true, "markup": "work-steps.maps.html", "why": "a clock gives the steps, one fails and the answer comes all the same; it can be stopped" },
+    { "name": "a copy of forty photos", "good": false, "markup": "work-steps.bad-copy.html", "why": "the number is known: a bar says it, and forty steps say nothing to read" }
+  ],
+  "access": ["the first step is said, then no more than one in five seconds, and at the end the answer and not the steps", "the answer says that it is not ready until the work is done", "a step that failed has a word and not only a colour", "with less motion the mark stands still", "not tested: a person who uses it with a screen reader"],
+  "limits": ["one work at a time in one part", "2 to 20 steps are best; the list has no end", "the steps are gone when the page is loaded again, until the app gives them again", "the answer is read whole at the end: a long one takes long", "a step that comes after the end of the work begins new work"],
+  "related": ["disclosure", "toast", "cited-answer"],
+  "status": { "state": "trial", "since": "68a2c9f", "reviewed": null }
+}

@@ -1,0 +1,45 @@
+{
+  "part": "checkbox",
+  "is": "A thing in a form that is on or off, or some of a few things. It counts when the form is sent.",
+  "use_when": [
+    { "say": "a person picks some of a few things, and a form sends them", "seen": "WAI-ARIA pattern checkbox" },
+    { "say": "a person ticks what is done in a list", "seen": "docs/plans/2026-12-23-components.md, tick row: ram ticks a task and a line goes through it" }
+  ],
+  "not_when": [
+    { "say": "it acts at once, with no form to send", "instead": "switch", "why": "a person who ticks a box looks for the button that saves it" },
+    { "say": "only one of them can be on", "instead": "radio", "why": "two boxes that turn each other off do what nobody expects of a box" },
+    { "say": "a few short values stand beside each other, and each acts at once", "instead": "choice", "why": "a box and its words need a line of their own" },
+    { "say": "there are more than about ten", "instead": "none", "why": "no part has a list where one looks for many and picks them. Put them in groups first" }
+  ],
+  "app_gives": [
+    "a native input in a label, with its words: a tap on the words counts too",
+    "a fieldset with a legend, for two boxes or more",
+    "name and value on each box: a form sends no box that is off",
+    "data-all on a box that leads the others, when there are four or more of them"
+  ],
+  "words": [
+    "say what is so when it is on: \"Send me news\", and not \"Do not send me news\"",
+    "one line for each, and all of one set in the same form",
+    "the legend asks or names them: \"Remind me of\"",
+    "the leader says what it takes: \"All four\""
+  ],
+  "examples": [
+    { "name": "some of four days", "good": true, "markup": "checkbox.days.html", "why": "all are in sight, a tap on the words counts, and the first box shows when only some are on" },
+    { "name": "a box that says no", "good": false, "markup": "checkbox.bad-not.html", "why": "to be off means yes here: nobody knows what they agree to" }
+  ],
+  "access": [
+    "it is heard as a checkbox with its words, on, off, or partly",
+    "the legend is read with the first box that a person comes to",
+    "each box is a stop of the keyboard"
+  ],
+  "limits": [
+    "no public app runs on this part yet: so it is a trial",
+    "the leader is off until the script runs: the page cannot say \"some of them\" in its markup",
+    "no error of its own: with required the browser shows one, in its own words",
+    "one level: a leader does not lead another one",
+    "the looks are not tested from right to left",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["radio", "switch", "choice"],
+  "status": { "state": "trial", "since": "ffec0da", "reviewed": null }
+}

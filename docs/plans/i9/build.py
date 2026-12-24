@@ -58,7 +58,7 @@ def page() -> str:
             sections.append(f'<section aria-label="{group}"><h2>{group}</h2>{"".join(cells)}</section>')
     if wide := [p for p in WIDE if (UI / p / "instruments" / "tasks.css").exists()]:
         sections.append(f'<section class="wide" aria-label="In a wide place"><h2>In a wide place</h2>{"".join(f"<article><h3>{WORDS.get(Path(p).name, Path(p).name)}</h3>{host(UI / p, "facets", lib, "wide", "Filter beside the list")}</article>" for p in wide)}</section>')
-    files = [UI / "lib" / f"{n}.js" for n in ("core", "disclosure", "choice", "sheet")] + [LIB / f"{n}.js" for n in ("place", *PARTS)] + [UI / "gallery" / "board_tasks.js"]
+    files = [UI / "lib" / f"{n}.js" for n in ("core", "disclosure", "choice", "sheet")] + [LIB / f"{n}.js" for n in ("make", "place", *PARTS)] + [UI / "gallery" / "board_tasks.js"]
     script = board.joined(files) + "\n" + (HERE / "page.js").read_text("utf-8")
     fill = {"css": (HERE / "page.css").read_text("utf-8").strip(), "faces": "\n".join(head), "lib": f'<style media="not all" id="lib">{lib}</style>', "sheets": "\n".join(sheets), "jumps": "".join(jumps), "body": "\n".join(sections), "script": "'use strict';\n{\n" + script + "\n}"}
     return re.sub(r"\{\{(\w+)\}\}", lambda m: fill[m[1]], (HERE / "page.template").read_text("utf-8"))

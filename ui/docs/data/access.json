@@ -18,6 +18,43 @@
  ],
  "parts": [
   {
+   "part": "alert",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "not needed",
+     "say": "it takes no focus"
+    },
+    "size": {
+     "state": "not needed",
+     "say": "nobody taps it"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "not needed",
+     "say": "it has no key"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/swap-layout.spec.ts",
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "button",
    "kind": "part",
    "cells": {
@@ -50,7 +87,7 @@
     "wcag": {
      "state": "held",
      "by": "ui/tests/swap-layout.spec.ts",
-     "test": "axe finds no fault in any look and mode, with the sheet, the toast and an error open too"
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
     },
     "person": {
      "state": "none",
@@ -87,7 +124,46 @@
     "wcag": {
      "state": "held",
      "by": "ui/tests/swap-layout.spec.ts",
-     "test": "axe finds no fault in any look and mode, with the sheet, the toast and an error open too"
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "checkbox",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "none",
+     "say": "no test presses Space: the box is native"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/swap-layout.spec.ts",
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
     },
     "person": {
      "state": "none",
@@ -128,7 +204,46 @@
     "wcag": {
      "state": "held",
      "by": "ui/tests/swap-layout.spec.ts",
-     "test": "axe finds no fault in any look and mode, with the sheet, the toast and an error open too"
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "danger",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "not needed",
+     "say": "two native buttons: the contract names no key"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/swap-layout.spec.ts",
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
     },
     "person": {
      "state": "none",
@@ -168,7 +283,7 @@
     "wcag": {
      "state": "held",
      "by": "ui/tests/swap-layout.spec.ts",
-     "test": "axe finds no fault in any look and mode, with the sheet, the toast and an error open too"
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
     },
     "person": {
      "state": "none",
@@ -247,7 +362,7 @@
     "wcag": {
      "state": "held",
      "by": "ui/tests/swap-layout.spec.ts",
-     "test": "axe finds no fault in any look and mode, with the sheet, the toast and an error open too"
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
     },
     "person": {
      "state": "none",
@@ -374,6 +489,45 @@
    }
   },
   {
+   "part": "link",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "none",
+     "say": "no test presses Enter: the link is native"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/swap-layout.spec.ts",
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "long-press",
    "kind": "part",
    "cells": {
@@ -445,7 +599,47 @@
     "wcag": {
      "state": "held",
      "by": "ui/tests/swap-layout.spec.ts",
-     "test": "axe finds no fault in any look and mode, with the sheet, the toast and an error open too"
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "radio",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-form.spec.ts",
+     "test": "radio: one stop of the keyboard, the arrows go and choose, a tap on the words counts"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/swap-layout.spec.ts",
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
     },
     "person": {
      "state": "none",
@@ -482,7 +676,87 @@
     "wcag": {
      "state": "held",
      "by": "ui/tests/swap-layout.spec.ts",
-     "test": "axe finds no fault in any look and mode, with the sheet, the toast and an error open too"
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "search",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-form.spec.ts",
+     "test": "search in a sheet: the way out of the keyboard empties the words first, and closes the sheet the second time",
+     "say": "not pressed by a test: Enter: it is native"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/swap-layout.spec.ts",
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "select",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "not needed",
+     "say": "the list and its keys are of the browser"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/swap-layout.spec.ts",
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
     },
     "person": {
      "state": "none",
@@ -523,7 +797,7 @@
     "wcag": {
      "state": "held",
      "by": "ui/tests/swap-layout.spec.ts",
-     "test": "axe finds no fault in any look and mode, with the sheet, the toast and an error open too"
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
     },
     "person": {
      "state": "none",
@@ -562,7 +836,7 @@
     "wcag": {
      "state": "held",
      "by": "ui/tests/swap-layout.spec.ts",
-     "test": "axe finds no fault in any look and mode, with the sheet, the toast and an error open too"
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
     },
     "person": {
      "state": "none",
@@ -602,7 +876,46 @@
     "wcag": {
      "state": "held",
      "by": "ui/tests/swap-layout.spec.ts",
-     "test": "axe finds no fault in any look and mode, with the sheet, the toast and an error open too"
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "table",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
+    },
+    "focus": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
+    },
+    "keys": {
+     "state": "none",
+     "say": "no test presses the arrows in the box, or Enter and Space on a head: all are native"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/swap-layout.spec.ts",
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
     },
     "person": {
      "state": "none",
@@ -642,7 +955,7 @@
     "wcag": {
      "state": "held",
      "by": "ui/tests/swap-layout.spec.ts",
-     "test": "axe finds no fault in any look and mode, with the sheet, the toast and an error open too"
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
     },
     "person": {
      "state": "none",
@@ -720,7 +1033,7 @@
     "wcag": {
      "state": "held",
      "by": "ui/tests/swap-layout.spec.ts",
-     "test": "axe finds no fault in any look and mode, with the sheet, the toast and an error open too"
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
     },
     "person": {
      "state": "none",
@@ -849,6 +1162,50 @@
    }
   },
   {
+   "part": "cited-answer",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/lib-reading.spec.ts",
+     "test": "seven looks: each word has 4.5 to 1 against what is behind it, 3 to 1 when it is large, in each scene and in the sheet of a source",
+     "say": "the words are measured in each look; the 3:1 of a mark is not"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/tests/lib-reading.spec.ts",
+     "test": "seven looks: with no colour and no word one still sees the found line, a number and one whose source is gone, a filter that is on, the row that was opened, that there is no way back, and the focus",
+     "say": "a mark is seen in each look; its 3:1 is not measured"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-reading.spec.ts",
+     "test": "seven looks: each target is 44 px or more and takes the finger, no word is cut or out of its place, and all looks have the same targets in the same columns"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-cited.spec.ts",
+     "test": [
+      "each mark is a stop of the Tab key, in the order of the text; the app can keep the source closed",
+      "a mark opens its source over the text, at the place, and Escape goes back to the same mark"
+     ]
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "dial",
    "kind": "instrument",
    "cells": {
@@ -927,6 +1284,173 @@
       "a search is a group: it waits for the end of a word, needs all words, and knows no accents and no capitals; Enter shows the list"
      ],
      "say": "not pressed by a test: Escape in the sheet of the filter"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "film",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/lib-book.spec.ts",
+     "test": "looks: each word has 4.5 to 1 against what is behind it, 3 to 1 when it is large, also a word that is marked, a group with nothing in it and the words in the empty field",
+     "say": "the words are measured in each look; the 3:1 of a mark is not"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/tests/lib-book.spec.ts",
+     "test": "looks: with no colour one still sees where one reads, a group with nothing in it, a mark, the language that is on, an end of the way, the focus and a finger",
+     "say": "a mark is seen in each look; its 3:1 is not measured"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-book.spec.ts",
+     "test": "looks: each target is 44 px or more and takes the finger, no control of a normal kind is higher than 56 px, no word is cut or out of its place, and all looks have the same targets in the same places"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "none",
+     "say": "no test presses a key: the still, Stop and the link are native"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "filter-rail",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/lib-world2.spec.ts",
+     "test": "under the small ball, and in the list on and off",
+     "say": "the words are measured in each look; that a mark is on or off is seen in grey, and its 3:1 is not measured"
+    },
+    "focus": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-filter-rail.spec.ts",
+     "test": "its targets have 44 px"
+    },
+    "motion": {
+     "state": "none",
+     "say": "nothing goes by itself; in some looks a button gets a little smaller under a finger, and no test holds less motion"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-filter-rail.spec.ts",
+     "test": [
+      "keys: Enter opens, Tab goes into the list, the arrows go from button to button, Space turns one",
+      "a tap outside, Escape and the rail itself close it; after Escape the focus is on the rail"
+     ],
+     "say": "not pressed by a test: ArrowUp, Home, End"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "find-all",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/lib-reading.spec.ts",
+     "test": "seven looks: each word has 4.5 to 1 against what is behind it, 3 to 1 when it is large, in each scene and in the sheet of a source",
+     "say": "the words are measured in each look; the 3:1 of a mark is not"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/tests/lib-reading.spec.ts",
+     "test": "seven looks: with no colour and no word one still sees the found line, a number and one whose source is gone, a filter that is on, the row that was opened, that there is no way back, and the focus",
+     "say": "a mark is seen in each look; its 3:1 is not measured"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-reading.spec.ts",
+     "test": "seven looks: each target is 44 px or more and takes the finger, no word is cut or out of its place, and all looks have the same targets in the same columns"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-find.spec.ts",
+     "test": "keys: down from the field to the first row, from row to row over the groups, up from the first row to the field, Enter opens, Escape empties the field and then closes",
+     "say": "not pressed by a test: Home and End"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "glossary",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/lib-book.spec.ts",
+     "test": "looks: each word has 4.5 to 1 against what is behind it, 3 to 1 when it is large, also a word that is marked, a group with nothing in it and the words in the empty field",
+     "say": "the words are measured in each look; the 3:1 of a mark is not"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/tests/lib-book.spec.ts",
+     "test": "looks: with no colour one still sees where one reads, a group with nothing in it, a mark, the language that is on, an end of the way, the focus and a finger",
+     "say": "a mark is seen in each look; its 3:1 is not measured"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-book.spec.ts",
+     "test": "looks: each target is 44 px or more and takes the finger, no control of a normal kind is higher than 56 px, no word is cut or out of its place, and all looks have the same targets in the same places"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-glossary.spec.ts",
+     "test": "with keys: the strip is one stop, arrows go over what is off, Enter goes there; the first Escape empties the field, the second one is for what is round the part",
+     "say": "not pressed by a test: Tab to the button of the field; ArrowDown, ArrowUp and Home; Enter in the field"
     },
     "wcag": {
      "state": "held",
@@ -1022,6 +1546,90 @@
    }
   },
   {
+   "part": "language",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/lib-book.spec.ts",
+     "test": "looks: each word has 4.5 to 1 against what is behind it, 3 to 1 when it is large, also a word that is marked, a group with nothing in it and the words in the empty field",
+     "say": "the words are measured in each look; the 3:1 of a mark is not"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/tests/lib-book.spec.ts",
+     "test": "looks: with no colour one still sees where one reads, a group with nothing in it, a mark, the language that is on, an end of the way, the focus and a finger",
+     "say": "a mark is seen in each look; its 3:1 is not measured"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-book.spec.ts",
+     "test": "looks: each target is 44 px or more and takes the finger, no control of a normal kind is higher than 56 px, no word is cut or out of its place, and all looks have the same targets in the same places"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-language.spec.ts",
+     "test": "with keys: one stop, the arrows choose; the app can refuse; a language that is not there is an error",
+     "say": "not pressed by a test: ArrowLeft, ArrowDown, ArrowUp and End"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "line-in-place",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/lib-reading.spec.ts",
+     "test": "seven looks: each word has 4.5 to 1 against what is behind it, 3 to 1 when it is large, in each scene and in the sheet of a source",
+     "say": "the words are measured in each look; the 3:1 of a mark is not"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/tests/lib-reading.spec.ts",
+     "test": "seven looks: with no colour and no word one still sees the found line, a number and one whose source is gone, a filter that is on, the row that was opened, that there is no way back, and the focus",
+     "say": "a mark is seen in each look; its 3:1 is not measured"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-reading.spec.ts",
+     "test": "seven looks: each target is 44 px or more and takes the finger, no word is cut or out of its place, and all looks have the same targets in the same columns"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-line.spec.ts",
+     "test": "more brings ten on each side, and the found line stays at the same height, in no frame anywhere else",
+     "say": "not pressed by a test: Tab, and the arrows that scroll the lines; Space"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "meter",
    "kind": "instrument",
    "cells": {
@@ -1047,6 +1655,88 @@
     "keys": {
      "state": "not needed",
      "say": "it has no key"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "picked-card",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/lib-world2.spec.ts",
+     "test": "under the small ball, and in the list on and off",
+     "say": "the words are measured in each look; the edge of a button is not"
+    },
+    "focus": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-world2.spec.ts",
+     "test": "targets have 44 px, and no word is cut"
+    },
+    "motion": {
+     "state": "none",
+     "say": "nothing goes by itself; in some looks a button gets a little smaller under a finger, and no test holds less motion"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-picked-card.spec.ts",
+     "test": "a choice gives the focus to the card, with its name and its words, and the page does not move; the way back closes it and gives the focus to where it came from",
+     "say": "not pressed by a test: Tab from tag to tag"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "picture-dictionary",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/lib-book.spec.ts",
+     "test": "looks: each word has 4.5 to 1 against what is behind it, 3 to 1 when it is large, also a word that is marked, a group with nothing in it and the words in the empty field",
+     "say": "the words are measured in each look; the 3:1 of a mark is not"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/tests/lib-book.spec.ts",
+     "test": "looks: with no colour one still sees where one reads, a group with nothing in it, a mark, the language that is on, an end of the way, the focus and a finger",
+     "say": "a mark is seen in each look; its 3:1 is not measured"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-book.spec.ts",
+     "test": "looks: each target is 44 px or more and takes the finger, no control of a normal kind is higher than 56 px, no word is cut or out of its place, and all looks have the same targets in the same places"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-pictures.spec.ts",
+     "test": "with keys: arrows go over the pictures as one sees them, Enter opens, arrows go on in the large view, Escape closes",
+     "say": "not pressed by a test: Tab from the field to the pictures; an arrow in the strip; Enter in the field; Escape in the field"
     },
     "wcag": {
      "state": "held",
@@ -1207,6 +1897,47 @@
     "wcag": {
      "state": "none",
      "say": "not tested"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "sphere-swap",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/lib-world2.spec.ts",
+     "test": "under the small ball, and in the list on and off",
+     "say": "the words are measured in each look; the points and the lines of the balls are not"
+    },
+    "focus": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-world2.spec.ts",
+     "test": "targets have 44 px, and no word is cut"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/tests/lib-sphere-swap.spec.ts",
+     "test": "less motion: at once, and then nothing moves"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-sphere-swap.spec.ts",
+     "test": "keys: Tab goes from the ball to its groups and the button, never into the small ball; Enter swaps, and the focus stays on the button",
+     "say": "not pressed by a test: Space"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
     },
     "person": {
      "state": "none",
@@ -1450,6 +2181,93 @@
      "by": "ui/tests/lib-pads.spec.ts",
      "test": "keys: one tab stop, arrows on both axes, the focus goes to the axis that moves, the ends, ten steps, and a finger as long as a key is down",
      "say": "not pressed by a test: PageDown; Space"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "trail-reader",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/lib-reading.spec.ts",
+     "test": "seven looks: each word has 4.5 to 1 against what is behind it, 3 to 1 when it is large, in each scene and in the sheet of a source",
+     "say": "the words are measured in each look; the 3:1 of a mark is not"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/tests/lib-reading.spec.ts",
+     "test": "seven looks: with no colour and no word one still sees the found line, a number and one whose source is gone, a filter that is on, the row that was opened, that there is no way back, and the focus",
+     "say": "a mark is seen in each look; its 3:1 is not measured"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-reading.spec.ts",
+     "test": "seven looks: each target is 44 px or more and takes the finger, no word is cut or out of its place, and all looks have the same targets in the same columns"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-trail.spec.ts",
+     "test": [
+      "the way keeps 50 steps; Alt and the arrow in a field is of the field, and at the first page the browser does not go back",
+      "Escape and the cross close it: the way is forgotten, and the focus goes back to what opened it"
+     ],
+     "say": "not pressed by a test: Tab through the head and the page: it is native"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "work-steps",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/lib-reading.spec.ts",
+     "test": "seven looks: each word has 4.5 to 1 against what is behind it, 3 to 1 when it is large, in each scene and in the sheet of a source",
+     "say": "the words are measured in each look; the 3:1 of a mark is not"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/tests/lib-reading.spec.ts",
+     "test": "seven looks: with no colour and no word one still sees the found line, a number and one whose source is gone, a filter that is on, the row that was opened, that there is no way back, and the focus",
+     "say": "a mark is seen in each look; its 3:1 is not measured"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-reading.spec.ts",
+     "test": "seven looks: each target is 44 px or more and takes the finger, no word is cut or out of its place, and all looks have the same targets in the same columns"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-worksteps.spec.ts",
+     "test": "at work the line says the step of now and the answer waits; after it the count stands in the same place, folded, and opens to the list in order",
+     "say": "not pressed by a test: Tab from the button to the fold"
     },
     "wcag": {
      "state": "held",
