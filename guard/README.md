@@ -5,7 +5,7 @@ The same rules in every repo, in three layers. GitHub is the only layer that an 
 | Layer | What it does |
 |---|---|
 | GitHub | `gate.yml`, job `gate`: `verify.sh` on each pull request; long tests go over more machines first (below). `guard.yml`, job `guard`: a change to `.github/`, `.claude/`, `.agent/`, `scripts/guard/` or the gitleaks files needs the label `guard-change`; a new commit or an edit of the pull request removes it. `ruleset.sh`: both are required on `main`; no force push, no deletion |
-| Repo | `scripts/guard/verify.sh`: docs, guard files, board, secrets (gitleaks), changed workflows (actionlint, zizmor), tests. `docs-check.sh`: source changed, so the changelog must change too, and the hand-off file when the repo has no `backlog/` |
+| Repo | `scripts/guard/verify.sh`: docs, guard files, files that the toolkit gave (below), board, secrets (gitleaks), changed workflows (actionlint, zizmor), tests. `docs-check.sh`: source changed, so the changelog must change too, and the hand-off file when the repo has no `backlog/` |
 | Session | Start: "you are here" in 12 lines at most, then `docs/NEXT.md` for the agent. Stop: `verify.sh`, 3 tries, then it lets go and says so. Before a compaction: branch, commits, open files and item are kept. Deny rules: force push, edits to the rules, reads of `.env` and key files |
 
 ## Adopt it
@@ -66,6 +66,13 @@ The verdict is green only when all of this is true (`split_verdict` in `guard.py
 - "Re-run failed jobs" works: the machines that passed keep their result.
 - A test on any machine gets no token and none of the files that speak to the runner. On GitHub no ledger is read.
 - `.github/workflows/gate-selftest.yml` of the toolkit is this file, run in a made-up repo at each change of `guard/` or `gate/`. After a change of `gate.yml`: `python3 guard/selftest.py write`.
+
+## Files that `take.py` brought
+The step `files` looks for each `lock.json` of `ui/take.py` (or of a look, `template/tasks.py`) and compares each file that it names, by the lock beside it: no clone, no network, about 0.01 seconds. A line for each fault, with the file, the lock and the repair.
+- Red: a file that was edited, one that is missing, a lock that is broken or names no file, a lock that names a path outside its folder (that path is not read).
+- Not a fault: a repo with no such lock, a `lock.json` of another tool, Windows line ends. In a folder of `paths.data` it says only how many.
+- The repair: put the file back from git. A change goes in the toolkit; then take the file again.
+- Not seen: a file in the folder that the lock does not name, a lock that somebody deleted, and an edit of the file and its lock together. `gate/adopt/taken.mjs` in the tests of the app finds the first two; `ui/take.py` again shows the third.
 
 ## Times
 - `verify.sh` has 60 seconds on a machine. Tests that need more are stopped, with a note; CI runs them in full.

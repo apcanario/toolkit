@@ -1,0 +1,47 @@
+{
+  "part": "meter",
+  "is": "How loud it is now, and how loud it was a moment ago: a column that only the app moves.",
+  "use_when": [
+    { "say": "a person sets a level and must see what comes through", "seen": "groovebox src/ui/components.tsx: Fader(), with .fmeter beside the fill of the track, at 762b969" },
+    { "say": "all voices together must stay under the most", "seen": "groovebox src/ui/components.tsx: Meter(), \"Master level\", with a line at the peak, at 762b969" }
+  ],
+  "not_when": [
+    { "say": "a person sets it and sees it sound", "instead": "dial:fader", "why": "the fader has a place for this meter beside its track" },
+    { "say": "a person sets the value", "instead": "slider", "why": "a meter takes no finger and no key" },
+    { "say": "it shows how far the work is", "instead": "native:progress", "why": "work goes one way, to its end; a meter goes up and falls many times in a second" },
+    { "say": "it is a fact that seldom changes: how full a disk is", "instead": "native:meter", "why": "the element of the browser needs no script, and it is said when a person comes there" },
+    { "say": "a person reads the exact number", "instead": "none", "why": "write the number in words: nobody reads a number from a column that moves" },
+    { "say": "it is some notes on one scale", "instead": "strip", "why": "a meter has one level, and a strip has a place for each note" }
+  ],
+  "app_gives": [
+    "the number: level(part, value, words), 0 to 1, as often as the sound is measured. The part listens to no sound",
+    "a value that the ear agrees with: decibels put on 0 to 1, and not the sample itself. From -48 dB to 0 dB is a good start",
+    "words that fall slowly, the loudest of the last second: a screen reader gets those of one moment, and between two beats that is silence",
+    "a last level(part, 0) when the sound stops, or the column stays up",
+    "a name (aria-label), and the words of the value: \"-6 dB\"",
+    "a size: alone it has none. Beside a fader the layout gives it one"
+  ],
+  "words": [
+    "the name says what sounds: \"Level of the bass\"",
+    "the words of the value have the unit"
+  ],
+  "examples": [
+    { "name": "a voice, its fader and its meter", "good": true, "markup": "meter.channel.html", "why": "the fader changes what sounds, and the meter shows what is left of it: one sees both ends of the same thing" },
+    { "name": "a file that loads", "good": false, "markup": "meter.bad-load.html", "why": "the peak falls behind the column and nobody hears that the file is there: progress is made for it" }
+  ],
+  "access": [
+    "a screen reader finds the level and its words when a person goes there. It is never told of a change: it would never stop",
+    "with less motion the column moves five times in a second, and the peak does not fall slowly",
+    "too loud must be said in words too: the part has no state for it"
+  ],
+  "limits": [
+    "little use yet: one public app has it, with code of its own. So it is a trial",
+    "it stands up: there is no layout for one that lies flat",
+    "no scale with numbers, and no mark for \"too loud\"",
+    "one column: for left and right take two",
+    "the looks draw it beside a fader. Alone it has the drawing, and the app gives the size",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["dial", "slider"],
+  "status": { "state": "trial", "since": "f35c960", "reviewed": null }
+}

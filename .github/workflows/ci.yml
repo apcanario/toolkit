@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        folders: [gate narrative media tokens lean workflows board guard, ui design drift release template]
+        folders: [gate narrative media tokens lean workflows board guard engines, ui design drift release template]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

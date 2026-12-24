@@ -1,0 +1,50 @@
+{
+  "part": "step-grid",
+  "is": "Rows of the same steps in the order of time: a person taps or draws what comes when. A clock of the app can play them.",
+  "use_when": [
+    { "say": "a person makes a beat: on which steps of the bar a voice sounds", "seen": "groovebox src/ui/tabs/InstrumentTab.tsx: DrumBeat(), eight cells for one voice, with a mark on the one that plays, at 762b969" },
+    { "say": "some voices over the parts of a song: who plays when", "seen": "groovebox src/ui/tabs/DeskPads.tsx: DeskGrid(), a row for each instrument and a column for each section, at 762b969" }
+  ],
+  "not_when": [
+    { "say": "it is one group of things with no order in time", "instead": "choice", "why": "a grid of one row says that the third one comes after the second" },
+    { "say": "it must sound when the hand comes, and nothing stays", "instead": "handpan", "why": "a step stays on, and it sounds when the clock comes there" },
+    { "say": "one wrong step does harm, as in a plan of medicines", "instead": "native:input[type=checkbox]", "why": "one stroke turns many steps, and nothing asks" },
+    { "say": "a step has more than on and off: soft, loud, long", "instead": "none", "why": "a step knows two states" },
+    { "say": "an instrument is on or off as a whole, from the next bar on", "instead": "queued-switch", "why": "one switch for it, and not eight steps" },
+    { "say": "a cell holds words or a number", "instead": "native:table", "why": "a step has place for one short sign" },
+    { "say": "things turn at their own speeds, and one set of places counts for all of them", "instead": "radar", "why": "in a grid all rows go at one speed" }
+  ],
+  "app_gives": [
+    "the sound and the clock: the library has none. The clock calls now(part, step) at each step, and now(part, null) when it stands still",
+    "the rows, each with a name and the same number of buttons, and aria-pressed=\"true\" on those that are on",
+    "data-beat: how many steps are one beat",
+    "data-text, the name of a step for a screen reader: \"{row}, step {step}\"",
+    "a place with a height: 44 px and more for each line, and on a phone eight steps take two lines for a row",
+    "an end: stop the clock when the part leaves the page",
+    "a sound at the tap itself, when the clock stands still: a person wants to hear what they turned on"
+  ],
+  "words": [
+    "the name of a row is one short word: there are 56 px for it",
+    "a step shows the number of its beat, one letter of its day, or nothing"
+  ],
+  "examples": [
+    { "name": "a beat of three voices", "good": true, "markup": "step-grid.beat.html", "why": "each tap sounds, a stroke draws a row, and with Play one sees and hears the clock go over it" },
+    { "name": "what goes on a pizza", "good": false, "markup": "step-grid.bad-list.html", "why": "nothing comes after another here, and a finger that slips turns three on: a choice with data-many" }
+  ],
+  "access": [
+    "each step is a native button with the name of its row and its place, pressed or not",
+    "the keyboard stops one time at the grid and goes over it in both directions; it can draw too",
+    "a screen reader is not told which step plays now: it would never stop. For a mark that stays, such as today, write aria-current=\"date\" too"
+  ],
+  "limits": [
+    "little use yet: one public app has it, with code of its own. A plan of a week is drawn in this repo only. So it is a trial",
+    "a step turns when the finger comes down, so a finger on the grid does not scroll the page: leave room beside it on a phone",
+    "a stroke goes over into the next row when the finger shakes, and the way back repairs nothing in the same stroke",
+    "sixteen steps and more take two or four lines on a phone",
+    "the setInterval of the example is not a clock for music: it waits when the page is busy. engines/clock looks ahead",
+    "the looks are not tested from right to left",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["choice", "queued-switch", "handpan"],
+  "status": { "state": "trial", "since": "0390c7e", "reviewed": null }
+}
