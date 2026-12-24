@@ -5109,8 +5109,8 @@ const LIST = [
 const tasks = LIST.map(([id, name, group, level, minutes, , , tags, text, warnings, steps, roles, link]) => ({
   id, name, group, level, tags, text, warnings, length: minutes < 120 ? `${minutes} min` : `${minutes / 60} hours`, steps: steps.map(s => { const [t, who, m] = s.split('|'); return { text: t, who, length: m && `${m} min` }; }), roles: roles.map(([role, at, does]) => ({ name: role, at, does })), links: link ? [{ name: link, href: '#' }] : [],
 }));
-/** Five cards of five kinds; the second one is open. */
-const week = () => ({ tasks: tasks.slice(0, 5), groups: GROUPS, levels: LEVELS, scale: SCALE, open: ['belt'] });
+/** Five cards of five kinds; the second one is open. It has no roles here: the tile beside it shows them, and a change of look pays for each node in view. */
+const week = () => ({ tasks: tasks.slice(0, 5).map(t => t.id === 'belt' ? { ...t, roles: [] } : t), groups: GROUPS, levels: LEVELS, scale: SCALE, open: ['belt'] });
 /** All of them, for the list under the filter. */
 const house = () => ({ tasks, groups: GROUPS, levels: LEVELS, scale: SCALE });
 /** The groups of the filter and what it looks at. */

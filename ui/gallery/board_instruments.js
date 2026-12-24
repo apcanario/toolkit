@@ -84,6 +84,7 @@ if (root && names.length) {
   const inView = new Set();
   /** One instrument in the look of now. */
   const put = one => {
+    one.box.style.contentVisibility = '';
     if (one.on !== now.theme) { cut(one.box.shadowRoot, [...worn(now.theme, one.part), FULL]); dress(one, now.theme); one.on = now.theme; }
     draw(one.cell, now.theme);
   };
@@ -97,12 +98,18 @@ if (root && names.length) {
     for (const one of cells) one.box.parentElement.style.display = drawn.includes(one) ? 'grid' : 'none';
     section.hidden = !drawn.length;
     // those that a person sees change in the frame of the page. The others cost as much again, so they wait until no other change comes, or until they come into view
-    for (const one of drawn) if (inView.has(one.box)) put(one);
+    // while they wait the browser leaves out what is in them: a new mode changes the greys of the page, and it would work out each node that inherits them, two screens far. Not the one that has the focus: it would lose it
+    for (const one of drawn) if (inView.has(one.box)) put(one); else if (!one.box.shadowRoot.activeElement) one.box.style.contentVisibility = 'hidden';
     clearTimeout(rest);
-    rest = setTimeout(() => { if (!stale) for (const one of drawn) if (!inView.has(one.box)) put(one); }, PAUSE);
+    rest = setTimeout(() => { for (const box of all) box.style.contentVisibility = ''; if (!stale) for (const one of drawn) if (!inView.has(one.box)) put(one); }, PAUSE);
   };
-  const seen = new IntersectionObserver(list => { for (const { target, isIntersecting } of list) if (!isIntersecting) inView.delete(target); else { inView.add(target); const one = cells.find(c => c.box === target); if (!stale && one.on !== now.theme && worn(now.theme, one.part)) put(one); } }, { rootMargin: '10% 0px' });
-  for (const box of all) seen.observe(box);
+  const meet = list => { for (const { target, isIntersecting } of list) if (!isIntersecting) inView.delete(target); else { inView.add(target); target.style.contentVisibility = ''; const one = cells.find(c => c.box === target); if (!stale && one.on !== now.theme && worn(now.theme, one.part)) put(one); } };
+  // what stands behind the bar at the foot of a phone is not seen: with it a change of look dressed one tile more
+  const bar = document.getElementById('bar'), covered = () => bar && getComputedStyle(bar).position === 'fixed' ? `${16 - bar.offsetHeight}px` : '10%';
+  let seen, foot;
+  const watch = () => { const now = covered(); if (now === foot) return; foot = now; seen?.disconnect(); seen = new IntersectionObserver(meet, { rootMargin: `10% 0px ${now}` }); for (const box of all) seen.observe(box); };
+  watch();
+  addEventListener('resize', watch);
   after.push(show);
   // one screen before it is seen
   new IntersectionObserver(list => { near = list.at(-1).isIntersecting || section.hidden; if (near && stale) show(); }, { rootMargin: '60% 0px' }).observe(section);

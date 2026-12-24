@@ -79,8 +79,8 @@ test('every control shows the focus, and the controls of the page show a hover',
   for (const look of LOOKS) {
     await page.goto(`${FILE}?theme=${look}`);
     for (const inside of ['', 'toast', 'dialog']) {
-      if (inside) await page.locator(inside === 'toast' ? '[data-toasts]' : '[data-opens]').click();
-      const at = page.locator(inside === 'dialog' ? 'dialog :is(button, input)' : inside ? '#grid [data-el="note"] button' : '#grid [data-cell] > :not(dialog, [data-part="toast"]) :is(button, input, summary)');
+      if (inside) await page.locator(inside === 'toast' ? '[data-toasts]' : '[data-opens="sheet"]').click();
+      const at = page.locator(inside === 'dialog' ? 'dialog[open] :is(button, input)' : inside ? '#grid [data-el="note"] button' : '#grid [data-cell] > :not(dialog, [data-part="toast"]) :is(button, input, summary)');
       await page.waitForTimeout(400);
       // a note or a sheet can open by growing: its controls have their size when it is at rest, and a busy browser begins late
       if (inside) await expect.poll(() => page.locator(inside === 'toast' ? '#grid [data-el="note"]' : 'dialog').evaluate(e => e.getAnimations({ subtree: true }).filter(a => 'transitionProperty' in a).length), { message: `${look}: the ${inside} is at rest` }).toBe(0);
@@ -120,9 +120,9 @@ test('axe finds no fault in any look and mode, with the sheet, the toast and an 
     if (open) {
       await page.getByRole('textbox', { name: 'Day' }).fill('99');
       await page.locator('[data-toasts]').click();
-      await page.locator('[data-opens]').click();
+      await page.locator('[data-opens="sheet"]').click();
       // axe reads the colours of a sheet that is all there: a fade begins late in a browser that is busy, so a fixed time is not enough
-      await expect.poll(() => page.locator('dialog').evaluate(e => [getComputedStyle(e).opacity, e.getAnimations({ subtree: true }).length].join()), { message: `${look} ${mode}: the sheet is open and at rest` }).toBe('1,0');
+      await expect.poll(() => page.locator('dialog[open]').evaluate(e => [getComputedStyle(e).opacity, e.getAnimations({ subtree: true }).length].join()), { message: `${look} ${mode}: the sheet is open and at rest` }).toBe('1,0');
       await page.waitForTimeout(400);
     }
     await page.addScriptTag({ path: createRequire(import.meta.url).resolve('axe-core') });

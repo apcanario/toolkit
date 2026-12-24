@@ -7,7 +7,7 @@
   ],
   "not_when": [
     { "say": "a person goes through pages one by one, now", "instead": "pager", "why": "the ladder shows a way of months; a pager turns a page" },
-    { "say": "the things have dates and no order that one climbs", "instead": "none", "why": "a stage has no date. A line of years does it" },
+    { "say": "the things have dates and no order that one climbs", "instead": "thread", "why": "a stage has no date, and nobody climbs a year" },
     { "say": "any order is right", "instead": "task-cards", "why": "the ladder says that one comes after the other" },
     { "say": "it is a form with some parts, done in five minutes", "instead": "none", "why": "a form with steps holds what one types and says what is wrong; the library has no part for it" }
   ],

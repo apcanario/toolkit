@@ -317,7 +317,7 @@ test('reduced motion: no slide, no spring, no fade of the palette', async ({ pag
   for (const look of LOOKS) {
     await page.goto(`${FILE}?theme=${look}&mode=light`);
     for (const el of await page.locator('#grid :is([data-el="item"], [data-el="switch"], [data-el="tab"], summary, [data-toasts]):not([disabled])').all()) await el.click();
-    await page.locator('[data-opens]').click();
+    await page.locator('[data-opens="sheet"]').click();
     const moving = await page.locator('#grid').evaluate(host => host.shadowRoot!.getAnimations().map(a => (a as CSSTransition).transitionProperty).filter(p => !['opacity', 'display', 'overlay'].includes(p)));
     expect(moving, look).toEqual([]);
     await page.keyboard.press('Escape');

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24 — Step I9: the task cards, the role rows, the full filter and the ladder (no version)
+- `ui/lib/instruments/task-cards.js`, `role-rows.js`, `facets.js` and `ladder.js`, with layout, contract, bare markup and guide, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. What each look draws, and from which line: part 11 of `docs/plans/2026-12-23-components.md`.
+- `ui/lib/instruments/place.js`: what the finger is on stays where it is when something opens or closes; an address opens a thing; print shows all that folds.
+- `ui/take.py` brings the parts that a part is made of. `"drawn_in"` in a contract: one drawing file of a look for more than one part.
+- On the switchboard: four more instruments, with invented tasks (`ui/gallery/board_tasks.js`). A site that copies the board needs `board_tasks.js` with the other files of the board.
+- `docs/plans/i9/handbook.html`: the page for the phone. `docs/plans/i9/faults.mjs`: planted faults, each found (`faults.txt`).
+
 ## 2026-12-24 — Step I7: the data sphere and the timeline thread (no version)
 - `ui/lib/instruments/sphere.js` and `thread.js`, with layout, contract and bare markup, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. What the ball is in each look: part 10 of `docs/plans/2026-12-23-components.md`.
 - The guides of the two, with examples that start themselves when they are copied. The cases that they name: `docs/plans/i7/cases.md`.
