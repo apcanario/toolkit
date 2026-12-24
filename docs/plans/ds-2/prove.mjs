@@ -65,7 +65,7 @@ const DOES = {
   field: async p => { await p.fill('input', '4'); const early = await p.isVisible(el('error')); await p.press('input', 'Tab'); const late = await p.isVisible(el('error')); await p.fill('input', '042'); return !early && late && !await p.isVisible(el('error')); },
   pager: async p => { await p.click('[data-step="1"]'); return await text(p, 'p') === 'Fry them for ten minutes, slowly.' && await text(p, 'output') === '2 of 4'; },
   row: async p => await p.locator('li').count() === 3 && await p.locator('[aria-current]').count() === 1,
-  sheet: async p => { await p.click(el('opener')); await p.fill('#name', 'Sunday'); await p.click(el('close')); return await text(p, '#said') === 'The list is “Sunday”.'; },
+  sheet: async p => { await p.click(el('opener')); await p.fill('#name', 'Sunday'); await p.click(el('close')); return await p.waitForFunction(() => document.querySelector('#said').textContent === 'The list is “Sunday”.', null, { timeout: 1000 }); }, // the browser sends `close` in a task after the tap
   slider: async p => { await p.locator('input').fill('30'); return await text(p, 'output') === '30 px' && await p.locator('p').evaluate(e => e.style.fontSize) === '30px'; },
   switch: async p => { await p.click('[value="buzz"]'); await p.click('[value="weekend"]'); return await text(p, 'p') === 'A reminder at nine, and the phone shakes.'; },
   tabs: async p => { await p.click('[value="week"]'); return await p.isVisible('#plan-week') && !await p.isVisible('#plan-day'); },

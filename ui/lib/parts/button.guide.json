@@ -1,6 +1,6 @@
 {
   "part": "button",
-  "is": "Something to do here and now, or a tool that stays on until a person taps it again.",
+  "is": "Something to do here and now, or a tool that stays on while a person works with it.",
   "use_when": [
     { "say": "a tap starts something on this page", "seen": "rstr src/app/App.tsx: the button data-testid=\"shuffle\", which makes a new design, at 652497f" },
     { "say": "a tool stays on while a person works, and its word does not change", "seen": "rstr src/app/App.tsx: the row \"Locks\", four buttons with aria-pressed that hold a part of the design, at 652497f" },

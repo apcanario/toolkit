@@ -8,7 +8,7 @@
   "use_when": [
     { "say": "two amounts of one sound belong together, and the ear looks for the place where both are right (pad)", "seen": "groovebox src/ui/tabs/InstrumentTab.tsx: FilterXY(), cutoff and resonance under one finger, at 762b969" },
     { "say": "some fingers play at the same time: the height is the note, the side is how bright it is (pad)", "seen": "rdr main.js: aim(), and up to four fingers in touches, at db0bd61" },
-    { "say": "no note out of the scale can come, and those of the chord are easier to hit (harmony-pad)", "seen": "groovebox src/ui/harmony.tsx: HarmonyPad(), with wide lanes for the notes of the chord and thin ones for the rest of the scale, at 762b969" }
+    { "say": "a finger slides over notes that fit the song, and the main ones of the chord are easier to hit (harmony-pad)", "seen": "groovebox src/ui/harmony.tsx: HarmonyPad(), with wide lanes for the root, the third and the fifth of the chord and thin ones for the other notes, at 762b969" }
   ],
   "not_when": [
     { "say": "it is one amount, or two that are set one after the other", "instead": "dial", "why": "on a pad nobody can hold one amount still while the other one moves" },

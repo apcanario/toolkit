@@ -1,6 +1,6 @@
 {
   "part": "sheet",
-  "is": "One task over the page, which waits under it until a person closes the sheet.",
+  "is": "One task or one question over the page, which waits under it until a person is done.",
   "use_when": [
     { "say": "all settings of a one-page app, which a person opens, changes and leaves", "seen": "esc index.html: #sheet, \"Settings\", with data-part=\"sheet\", at 070c8f4" },
     { "say": "some choices that belong together come before one action", "seen": "rstr src/app/App.tsx: data-testid=\"export-sheet\", formats, size and file, then Save, at 652497f" },

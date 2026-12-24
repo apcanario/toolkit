@@ -6,8 +6,8 @@
     { "say": "all voices together must stay under the most", "seen": "groovebox src/ui/components.tsx: Meter(), \"Master level\", with a line at the peak, at 762b969" }
   ],
   "not_when": [
-    { "say": "a person sets the value", "instead": "slider", "why": "a meter takes no finger and no key" },
     { "say": "a person sets it and sees it sound", "instead": "dial:fader", "why": "the fader has a place for this meter beside its track" },
+    { "say": "a person sets the value", "instead": "slider", "why": "a meter takes no finger and no key" },
     { "say": "it shows how far the work is", "instead": "native:progress", "why": "work goes one way, to its end; a meter goes up and falls many times in a second" },
     { "say": "it is a fact that seldom changes: how full a disk is", "instead": "native:meter", "why": "the element of the browser needs no script, and it is said when a person comes there" },
     { "say": "a person reads the exact number", "instead": "none", "why": "write the number in words: nobody reads a number from a column that moves" }
