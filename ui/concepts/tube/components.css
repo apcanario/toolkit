@@ -1,6 +1,6 @@
 /* A small tube with one beam. All is wire in space: what counts is near, bright and thick, the rest is far, dim and thin. Each tile has one point far away, and each line into the depth goes to it.
    The beam is brightest where it stands still, so a line that counts has bright ends, and its light fades beside it. There are no dots and no raster: a beam draws lines, not pixels.
-   By day it is another device: a green glass plate with a lamp behind it, and a pen. The pen has no glow, and its ink is thicker where it stands still.
+   By day it is another device: a cut plate of green glass that is lit from its sides, and a pen on it. A pen has no glow: it hatches what is chosen, breaks the lines that are far, and leaves a blot where it stands still.
    The signal colour is for what is on now, or wrong. The drawings and the tokens: docs/plans/look-tube/draw.py; the letters: letters.py beside it. */
 @font-face { font-family: "tube/Beam"; font-weight: 500; font-display: swap; src: url(fonts/beam-500.woff2) format("woff2"); }
 @font-face { font-family: "tube/Beam"; font-weight: 300; font-display: swap; src: url(fonts/beam-300.woff2) format("woff2"); }
@@ -10,52 +10,49 @@ i { display: block; font-style: normal; pointer-events: none; }
 button, summary { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; user-select: none; }
 h2, h3 { font: inherit; }
 /* the glass, with no frame. By night its light is in the middle and falls off to a round edge; by day the lamp shines into the plate from its sides, so the edge is the brightest */
-.tube { container-type: size; position: relative; overflow: hidden; border-radius: 20px / 16px; background: radial-gradient(90% 84% at 50% 46%, var(--haze), transparent), var(--glass); box-shadow: inset 0 0 26px var(--edge), inset 0 0 0 1px var(--rim); }
+.tube { container-type: size; position: relative; overflow: hidden; border-radius: var(--bend); background: radial-gradient(90% 84% at 50% 46%, var(--haze), transparent), var(--glass); box-shadow: inset 0 0 26px var(--edge), inset 0 0 0 1px var(--rim); }
 .tube, .panel, .note { font-family: var(--face); font-weight: 500; font-size: var(--t-m); line-height: 1.3; color: var(--words); font-variant-numeric: tabular-nums; }
 .title, .figure, .place, .entry { font-weight: 300; }
 
 /* ---- the beam ---- */
 svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 path { fill: none; stroke: var(--far); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.off { stroke: var(--deep); } .mid { stroke: var(--beam); stroke-width: 1.1; opacity: .75; }
+.far, .off { stroke-dasharray: var(--dash); } .off { stroke: var(--deep); } .thin { stroke: var(--beam); stroke-width: 1.250; } .mid { stroke: var(--beam); stroke-width: 1.1; opacity: .75; }
 .near { stroke: var(--beam); stroke-width: 2; } .halo { stroke: var(--glow); stroke-width: 7; } .tip { stroke: var(--hot); stroke-width: 4; } .now.near { stroke: var(--signal); } .now.tip { stroke: var(--signal); }
 .solid { fill: var(--back); stroke: none; } .core, .fill { fill: var(--beam); stroke: none; }
 .cut { position: absolute; inset: 0; overflow: hidden; }
-/* a plate: far, it is one thin line. Chosen, it stands near: a thick line, its corners bright, and it is lit */
-.face { position: relative; display: flex; align-items: center; justify-content: center; background: var(--back); box-shadow: inset 0 0 0 1px var(--far); transition: box-shadow var(--near), background-color var(--near), scale var(--near) var(--seat); }
-.face::after { --dot: radial-gradient(circle closest-side, var(--hot) 70%, transparent); content: ""; position: absolute; inset: -1.5px; pointer-events: none; opacity: 0; background: var(--dot) 0 0 / 5px 5px, var(--dot) 100% 0 / 5px 5px, var(--dot) 0 100% / 5px 5px, var(--dot) 100% 100% / 5px 5px; background-repeat: no-repeat; }
-:is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]).face { background: linear-gradient(var(--lit), var(--lit)), var(--back); box-shadow: inset 0 0 0 2px var(--beam), inset 0 -5px 0 var(--beam), 0 0 12px var(--glow); }
-:is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]).face::after { opacity: 1; }
-@media (hover: hover) { .face:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--beam); } :is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]).face:hover { box-shadow: inset 0 0 0 3px var(--beam), inset 0 -6px 0 var(--beam); } }
-.face:active:not(:disabled) { scale: .92; background: var(--lit); box-shadow: inset 0 0 0 2px var(--signal); }
-:is(button, summary):disabled, [aria-disabled="true"] { color: var(--faint); cursor: default; } .face:disabled { background: none; box-shadow: none; border: 1px dashed var(--far); }
+/* a plate. Far, it is small, with one thin line; chosen, it stands near: large, lit, with a thick line and a thick foot. What one can take is as large as the near one, always */
+.face { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; }
+.face::before { content: ""; position: absolute; z-index: -1; inset: var(--in, 4px); background: var(--back); box-shadow: inset 0 0 0 1px var(--far); transition: inset var(--near) var(--seat), box-shadow var(--near); }
+:is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]).face::before { inset: 0; background: var(--fill), var(--back); box-shadow: inset 0 0 0 2.250px var(--beam), inset 0 -6px 0 var(--beam), 0 0 13px var(--glow); }
+@media (hover: hover) { .face:hover:not(:disabled)::before { box-shadow: inset 0 0 0 2px var(--beam); } :is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]).face:hover::before { box-shadow: inset 0 0 0 3px var(--beam), inset 0 -7px 0 var(--beam); } }
+.face:active:not(:disabled)::before { inset: 7px; background: var(--fill), var(--back); box-shadow: inset 0 0 0 2.250px var(--signal); }
+:is(button, summary):disabled, [aria-disabled="true"] { color: var(--faint); cursor: default; } .face:disabled::before { background: none; box-shadow: none; border: 1px dashed var(--far); }
 :is(button, summary):focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; z-index: 2; }
-[aria-busy="true"] { cursor: progress; } .face[aria-busy="true"] { background: repeating-linear-gradient(90deg, var(--lit) 0 3px, transparent 3px 9px), var(--back); }
-/* a control that stands in the space of its tile: its place is in hundredths, and a press moves it to the far point */
-.at { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); height: calc(var(--h) * 1%); transform-origin: calc((50 - var(--x)) / var(--w) * 100%) calc((var(--eye) - var(--y)) / var(--h) * 100%); }
+[aria-busy="true"] { cursor: progress; } .face[aria-busy="true"]::before { background: repeating-linear-gradient(90deg, var(--lit) 0 3px, transparent 3px 9px), var(--back); }
+/* the place of a control in its tile, in hundredths */
+.at { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); height: calc(var(--h) * 1%); }
 
 /* ---- Button ---- */
-.keys { --eye: 56; } .start { --x: 8; --y: 7; --w: 84; --h: 28; } .repeat { --x: 8; --y: 41; --w: 40; --h: 25.5; } .later { --x: 52; --y: 41; --w: 40; --h: 25.5; }
+.start { --x: 8; --y: 8; --w: 84; --h: 28; } .repeat { --x: 8; --y: 42; --w: 40.5; --h: 26; } .later { --x: 51.5; --y: 42; --w: 40.5; --h: 26; }
 .start { background: var(--main); color: var(--on-main); font-size: clamp(22px, 13cqmin, 34px); font-weight: 500; box-shadow: 0 0 16px var(--glow); transition: scale var(--near) var(--seat), box-shadow var(--near); }
 .keys > .face { font-size: clamp(12.5px, 7.600cqw, 17px); }
-@media (hover: hover) { .start:hover:not(:disabled) { box-shadow: 0 0 0 2px var(--hot), 0 0 20px var(--glow); } } .start:active:not(:disabled) { scale: .9; background: var(--hot); } .start:disabled { background: none; box-shadow: inset 0 0 0 1px var(--far); color: var(--faint); } .start[aria-busy="true"] { background: repeating-linear-gradient(90deg, transparent 0 3px, var(--back) 3px 6px) 50% 100% / 100% 6px no-repeat, var(--main); }
-.deep-start { stroke: var(--beam); stroke-width: 1.250; } .deep-repeat { opacity: 0; transition: opacity var(--near); } .keys:has(.repeat[aria-pressed="true"]) .deep-repeat { opacity: 1; stroke: var(--beam); }
-.play { position: absolute; left: 50%; bottom: 2.500cqh; width: max(44px, 34cqh); height: max(44px, 28cqh); translate: -50% 0; }
-.play .rest { opacity: 0; } .play[aria-pressed="true"] .rest { opacity: 1; } .play[aria-pressed="true"] .go { opacity: 0; } .play .fill { opacity: .3; } .play .near { stroke-width: 2.500; } .play svg { transition: scale var(--near) var(--seat); transform-origin: 50% 30%; }
-@media (hover: hover) { .play:hover:not(:disabled) .fill { opacity: .6; } } .play:active:not(:disabled) svg { scale: .8; } .play:active:not(:disabled) .fill { opacity: 1; } .play:disabled path { stroke: var(--far); } .play:disabled .fill { opacity: 0; } .play[aria-busy="true"] .fill { opacity: 0; } .play[aria-busy="true"] .near { stroke-dasharray: 3 7; }
+@media (hover: hover) { .start:hover:not(:disabled) { box-shadow: 0 0 0 2px var(--hot), 0 0 20px var(--glow); } } .start:active:not(:disabled) { scale: .92; background: var(--hot); } .start:disabled { background: none; box-shadow: inset 0 0 0 1px var(--far); color: var(--faint); } .start[aria-busy="true"] { background: repeating-linear-gradient(90deg, transparent 0 3px, var(--back) 3px 6px) 50% 100% / 100% 6px no-repeat, var(--main); }
+.play { position: absolute; left: 50%; bottom: 2.500cqh; width: max(44px, 34cqh); height: max(44px, 27cqh); translate: -50% 0; }
+.play .rest { opacity: 0; } .play[aria-pressed="true"] .rest { opacity: 1; } .play[aria-pressed="true"] .go { opacity: 0; } .play .tip { stroke-width: 3; } .play svg { transition: scale var(--near) var(--seat); }
+@media (hover: hover) { .play:hover:not(:disabled) .near { stroke: var(--hot); } } .play:active:not(:disabled) svg { scale: .78; } .play:active:not(:disabled) .fill { opacity: .4; } .play:disabled path { stroke: var(--far); } .play:disabled .fill { opacity: 0; } .play[aria-busy="true"] .fill { opacity: 0; } .play[aria-busy="true"] .near { stroke-dasharray: 3 7; }
 
 /* ---- Choice ---- */
-.picks { --eye: 62; font-size: clamp(12.5px, 7.600cqw, 18px); } .picks > [data-el="choice"] { position: static; }
-.low { --x: 6; --y: 7; --w: 27.5; --h: 52; } .mid { --x: 36.25; --y: 7; --w: 27.5; --h: 52; } .high { --x: 66.5; --y: 7; --w: 27.5; --h: 52; } .rain { --x: 6; --y: 67; --w: 27.5; --h: 26; } .wind { --x: 36.25; --y: 67; --w: 27.5; --h: 26; } .sea { --x: 66.5; --y: 67; --w: 27.5; --h: 26; }
-button.mid { opacity: 1; } .tall { align-items: flex-end; padding-bottom: 12px; } .floors { inset: 8% 12% 38%; width: 76%; height: 54%; } .floors .halo { display: none; } .floors .near { stroke-width: 1.500; } .floors .tip { display: none; } .floors .off { stroke: var(--far); }
-.picks .far { opacity: 0; stroke: var(--beam); transition: opacity var(--near); } .picks:has(.low[aria-checked="true"]) .deep-low, .picks:has(.mid[aria-checked="true"]) .deep-mid, .picks:has(.high[aria-checked="true"]) .deep-high, .picks:has(.rain[aria-pressed="true"]) .deep-rain, .picks:has(.wind[aria-pressed="true"]) .deep-wind, .picks:has(.sea[aria-pressed="true"]) .deep-sea { opacity: .85; }
+.picks { font-size: clamp(12.5px, 7.600cqw, 18px); } .picks > [data-el="choice"] { position: static; }
+.low { --x: 3.5; --y: 7; --w: 30.5; --h: 53; } .mid { --x: 34.75; --y: 7; --w: 30.5; --h: 53; } .high { --x: 66; --y: 7; --w: 30.5; --h: 53; } .rain { --x: 3.5; --y: 66; --w: 30.5; --h: 27; } .wind { --x: 34.75; --y: 66; --w: 30.5; --h: 27; } .sea { --x: 66; --y: 66; --w: 30.5; --h: 27; }
+button.mid { opacity: 1; } .tall { align-items: flex-end; padding-bottom: 14px; } .floors { inset: 10% 14% 38%; width: 72%; height: 52%; } .floors .halo, .floors .tip { display: none; } .floors .near { stroke-width: 1.750; } .floors .off { stroke: var(--far); stroke-dasharray: none; }
 
 /* ---- Switch: a gate. Shut, its blind is down; open, one sees through it to the light ---- */
 .arms { display: grid; grid-template-rows: repeat(3, minmax(44px, 1fr)); padding: 5px 0; }
 .arm { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-size: clamp(14px, 7cqw, 19px); }
 .gate { position: relative; inset: auto; order: 2; flex: none; width: min(72px, 30cqh); height: auto; aspect-ratio: 72 / 44; }
-.gate .slat { stroke: var(--beam); stroke-width: 1.500; } .gate .cover { fill: var(--back); stroke: none; } .blind { transform-origin: 0 3px; transition: transform var(--fold) var(--glide); } .gate .core { opacity: 0; transition: opacity var(--fold); } .gate .way { opacity: 0; } .gate .frame { stroke-width: 1.500; } .gate .halo, .gate .tip { opacity: 0; }
-[aria-checked="true"] > .gate .blind { transform: scaleY(.18); } [aria-checked="true"] > .gate :is(.core, .way, .halo, .tip) { opacity: 1; } [aria-checked="true"] > .gate .frame.near { stroke-width: 2.250; }
+.gate .slat { stroke: var(--far); stroke-width: 1.250; } .gate .cover { fill: var(--back); stroke: none; } .blind { transform-origin: 0 3px; transition: transform var(--fold) var(--glide); } .gate .core { opacity: 0; transition: opacity var(--fold); } .gate .way { opacity: 0; } .gate .frame { stroke-width: 1.500; } .gate .halo, .gate .tip { opacity: 0; }
+[aria-checked="true"] > .gate .blind { transform: scaleY(.18); } [aria-checked="true"] > .gate .slat { stroke: var(--beam); stroke-width: 1.500; } [aria-checked="true"] > .gate :is(.core, .way, .halo, .tip) { opacity: 1; } [aria-checked="true"] > .gate .frame.near { stroke-width: 2.250; }
 @media (hover: hover) { .arm:hover:not(:disabled) .frame.near { stroke: var(--hot); } } .arm:active:not(:disabled) { background: linear-gradient(90deg, transparent, var(--lit)); } .arm:active:not(:disabled) .gate { scale: .88; } .arm:focus-visible { outline-offset: -4px; border-radius: 12px; }
 .arm:disabled .gate { opacity: .45; } .arm:disabled .frame.near { stroke-dasharray: 3 5; }
 
@@ -81,33 +78,29 @@ button.mid { opacity: 1; } .tall { align-items: flex-end; padding-bottom: 12px; 
 /* ---- Sheet and toast ---- */
 .opener { position: absolute; inset: 0; width: 100%; outline-offset: -5px !important; border-radius: 18px; }
 .store > .opener { display: flex; align-items: flex-end; justify-content: center; padding-bottom: 13px; font-size: var(--t-l); }
-.shaft { --high: min(100cqh - 60px, 116cqw); --wide: min(76cqw, 72cqh); inset: auto; left: calc(50% - var(--wide) / 2); width: var(--wide); height: var(--high); top: calc((100cqh - 46px - var(--high)) / 2 + 5px); } .store .leaf { transform-origin: 50px 46px; transition: transform var(--fold) var(--glide); } .shaft .core { fill: var(--back); } .shaft .leaf .near { stroke-width: 1.750; } .shaft .off { stroke: var(--far); } .shaft > .far { stroke: var(--beam); }
-@media (hover: hover) { .store > .opener:hover:not(:disabled) .leaf { transform: scale(1.250); } } .store > .opener:active:not(:disabled) .leaf { transform: scale(1.900); }
-.opener[aria-busy="true"] .near { stroke-dasharray: 3 7; } .opener:disabled > * { opacity: .4; }
+.shaft { --high: min(100cqh - 60px, 116cqw); --wide: min(76cqw, 72cqh); inset: auto; left: calc(50% - var(--wide) / 2); width: var(--wide); height: var(--high); top: calc((100cqh - 46px - var(--high)) / 2 + 5px); } .store .leaf { transform-origin: 50px 46px; transition: transform var(--fold) var(--glide); } .shaft .core { fill: var(--back); } .shaft .off { stroke: var(--far); }
+@media (hover: hover) { .store > .opener:hover:not(:disabled) .leaf { transform: scale(1.500); } } .store > .opener:active:not(:disabled) .leaf { transform: scale(2.300); } .store > .opener:active:not(:disabled) .thin { stroke-width: 2.250; }
+.opener[aria-busy="true"] :is(.near, .thin) { stroke-dasharray: 3 7; } .opener:disabled > * { opacity: .4; }
 .panel { position: fixed; inset: auto 14px max(18px, env(safe-area-inset-bottom)); margin: 0 auto; width: auto; max-width: 540px; max-height: calc(100% - 44px); border: 0; border-radius: 0; padding: 20px 20px 18px; background: radial-gradient(90% 90% at 50% 40%, var(--haze), transparent), var(--glass); color: var(--words); box-shadow: 0 0 0 2.250px var(--beam), 0 0 26px var(--glow); overflow: visible; }
 .panel { flex-direction: column; gap: 4px; } .panel[open] { display: flex; } .panel > .title { font-size: 34px; line-height: 1.150; } .panel > .text { overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 8px; padding: 6px 4px; margin: 0 -4px; font-size: 16px; } .text > label { margin-top: 8px; }
 .write { width: 100%; height: 48px; padding: 0 12px; border: 0; border-bottom: 2px solid var(--beam); border-radius: 0; background: var(--lit); color: inherit; font: inherit; font-size: 18px; outline: 0; -webkit-appearance: none; appearance: none; } .write:focus-visible { outline: 2px solid var(--hot); outline-offset: 1px; }
-.key { min-height: 48px; padding: 0 14px; font-size: 16px; } .done.key { margin-top: 8px; background: var(--main); color: var(--on-main); font-size: var(--t-l); box-shadow: none; flex: none; } @media (hover: hover) { .done.key:hover:not(:disabled) { box-shadow: 0 0 0 2px var(--back), 0 0 0 4px var(--beam); } } .done.key:active:not(:disabled) { background: var(--hot); } .done.key:disabled { background: none; color: var(--faint); } .done.key[aria-busy="true"] { background: repeating-linear-gradient(90deg, transparent 0 3px, var(--back) 3px 6px) 50% 100% / 100% 8px no-repeat, var(--main); }
+.key { --in: 0px; min-height: 48px; padding: 0 14px; font-size: 16px; } .done::before { content: none; } .done.key { margin-top: 8px; background: var(--main); color: var(--on-main); font-size: var(--t-l); flex: none; } @media (hover: hover) { .done.key:hover:not(:disabled) { box-shadow: 0 0 0 2px var(--back), 0 0 0 4px var(--beam); } } .done.key:active:not(:disabled) { background: var(--hot); } .done.key:disabled { background: none; color: var(--faint); } .done.key[aria-busy="true"] { background: repeating-linear-gradient(90deg, transparent 0 3px, var(--back) 3px 6px) 50% 100% / 100% 8px no-repeat, var(--main); }
 /* it was far away in the middle, and comes near; the page behind it is the shaft that it came through */
 .panel { scale: .34; opacity: 0; transform-origin: 50% 0; transition: scale var(--fold) var(--glide), opacity var(--near), display var(--fold) allow-discrete, overlay var(--fold) allow-discrete; } .panel[open] { scale: 1; opacity: 1; }
 .panel::backdrop { background: linear-gradient(to top right, transparent calc(50% - .8px), var(--far) 0 calc(50% + .8px), transparent 0), linear-gradient(to top left, transparent calc(50% - .8px), var(--far) 0 calc(50% + .8px), transparent 0), var(--shade); opacity: 0; transition: opacity var(--fold), display var(--fold) allow-discrete, overlay var(--fold) allow-discrete; } .panel[open]::backdrop { opacity: 1; }
 @starting-style { .panel[open] { scale: .34; opacity: 0; } .panel[open]::backdrop { opacity: 0; } }
 
-/* ---- Disclosure: a hatch ---- */
+/* ---- Disclosure ---- */
 .folds { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 6px 14px; } .fold { flex: 0 0 auto; }
 .head { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-size: clamp(16px, 8cqw, 21px); list-style: none; } .head::-webkit-details-marker { display: none; }
-.hatch { position: relative; inset: auto; flex: none; width: 48px; height: 38px; } .hatch .wide { opacity: 0; } .fold[open] .wide { opacity: 1; } .fold[open] .shut { opacity: 0; } .hatch .core { opacity: .5; }
+.hatch { position: relative; inset: auto; flex: none; width: 48px; height: 38px; } .hatch .wide { opacity: 0; } .fold[open] .wide { opacity: 1; } .fold[open] .shut { opacity: 0; }
 @media (hover: hover) { .head:hover .near { stroke: var(--hot); } } .head:active { background: linear-gradient(90deg, transparent, var(--lit)); } .head:active > .hatch { scale: .86; } .head:focus-visible { outline-offset: -1px; border-radius: 8px; }
-/* the light from the hatch falls on what it says */
-.told { position: relative; margin-top: -2px; padding: 10px 10px 10px 12px; line-height: 1.300; text-wrap: pretty; overflow: hidden; background: linear-gradient(var(--lit), transparent); box-shadow: inset 0 2px 0 var(--beam); transition: clip-path var(--fold) var(--glide); clip-path: inset(0); min-height: calc(100cqh - 124px); } @starting-style { .fold[open] > .told { clip-path: inset(0 0 100%); } }
+.told { position: relative; margin-top: -2px; padding: 10px 10px 10px 12px; line-height: 1.300; text-wrap: pretty; overflow: hidden; box-shadow: inset 0 2px 0 var(--beam), inset 2px 0 0 var(--far); transition: clip-path var(--fold) var(--glide); clip-path: inset(0); min-height: calc(100cqh - 124px); } @starting-style { .fold[open] > .told { clip-path: inset(0 0 100%); } }
 
-/* ---- Pager: a drawer of cards ---- */
-.pages { position: absolute; inset: 0; } .drawer { position: absolute; left: 50%; top: calc(100cqh - 86px); width: 0; height: 0; perspective: 380px; perspective-origin: 0 -120px; transform-style: preserve-3d; }
-i.leaf { --go: calc(var(--n) - var(--now, 1)); position: absolute; --wide: min(52cqw, 96cqh); width: var(--wide); height: calc(100cqh - 122px); left: calc(var(--wide) / -2); bottom: 0; transform-origin: 50% 100%; background: var(--back); box-shadow: inset 0 0 0 1px var(--far); transform: translateZ(calc(var(--go) * -52px)) rotateX(calc(max(0, min(1, var(--go) * -1)) * -80deg)) scaleY(calc(1 - .72 * max(0, min(1, var(--go) * -1)))); transition: transform var(--turn) var(--glide), background-color var(--turn), box-shadow var(--turn); }
-.pages[data-at="2"] { --now: 2; } .pages[data-at="3"] { --now: 3; } .pages[data-at="4"] { --now: 4; } .pages[data-at="5"] { --now: 5; }
-/* as many lines as its number */
-i.leaf::before { content: ""; position: absolute; left: 12%; top: 14%; width: 56%; height: calc(var(--n) * 10px - 8px); background: repeating-linear-gradient(var(--far) 0 2px, transparent 2px 10px); }
-.pages[data-at="1"] [style="--n:1"], .pages[data-at="2"] [style="--n:2"], .pages[data-at="3"] [style="--n:3"], .pages[data-at="4"] [style="--n:4"], .pages[data-at="5"] [style="--n:5"] { background: linear-gradient(var(--lit), var(--lit)), var(--back); box-shadow: inset 0 0 0 2px var(--beam), 0 0 14px var(--glow); }
+/* ---- Pager: five cards, one behind the other. The one that is read is pulled up ---- */
+.pages { position: absolute; inset: 0; } .drawer { position: absolute; inset: 0; } .drawer:dir(rtl) { scale: -1 1; }
+i.leaf { --back-by: calc(var(--n) - 1); position: absolute; left: calc(9cqw + var(--back-by) * 10.500cqw); bottom: calc(68px + var(--back-by) * 2.400cqh); width: 41cqw; height: calc((100cqh - 112px) * (1 - var(--back-by) * .04)); transform-origin: 0 100%; background: var(--back); box-shadow: inset 0 0 0 1px var(--far); transition: translate var(--turn) var(--glide), box-shadow var(--near); }
+.pages[data-at="1"] [style="--n:1"], .pages[data-at="2"] [style="--n:2"], .pages[data-at="3"] [style="--n:3"], .pages[data-at="4"] [style="--n:4"], .pages[data-at="5"] [style="--n:5"] { translate: 0 -24px; background: var(--fill), var(--back); box-shadow: inset 0 0 0 2.250px var(--beam), inset 0 7px 0 var(--beam), 0 0 14px var(--glow); }
 .place { position: absolute; left: 48px; right: 48px; bottom: 11px; text-align: center; font-size: clamp(23px, 13cqh, 30px); line-height: 40px; pointer-events: none; white-space: nowrap; }
 .step { position: absolute; left: 5px; bottom: 7px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; } .step.next { left: auto; right: 5px; }
 .arrow { width: 15px; height: 15px; border: solid var(--words); border-width: 0 0 2.500px 2.500px; rotate: 45deg; translate: 3px 0; transition: translate var(--near) var(--seat); } .next > .arrow { rotate: 225deg; translate: -3px 0; } .step[aria-disabled="true"] > .arrow { border-color: var(--far); border-style: dashed; }
@@ -124,20 +117,20 @@ i.leaf::before { content: ""; position: absolute; left: 12%; top: 14%; width: 56
 
 /* ---- Card ---- */
 .story { position: absolute; inset: 0; padding: 11px 14px; } .story > .title { font-size: clamp(25px, 15cqw, 36px); line-height: 1.150; } .story > p { max-width: 26em; text-wrap: pretty; }
-.swell { inset: auto 0 0; height: 62%; } .swell .off { stroke-width: .8; }
-.time-of { position: absolute; right: 12px; bottom: 11px; padding: 1px 6px; background: var(--back); box-shadow: 0 0 0 1px var(--far); }
+.swell { inset: auto 0 0; height: 52%; } .swell .off { stroke-width: .8; }
+.time-of { margin-top: 2px; color: var(--faint); }
 
 /* ---- Row: the one that is on now stands near ---- */
 .lines { position: absolute; inset: 8px 10px; display: flex; flex-direction: column; gap: 4px; list-style: none; }
-.line { position: relative; flex: 1 1 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 14px 0 16px; white-space: nowrap; font-size: 13px; } .reach { opacity: 0; }
-.line[aria-current="true"] { flex-grow: 1.350; padding-right: 10px; font-size: clamp(16px, 9cqw, 24px); background: linear-gradient(var(--lit), var(--lit)), var(--back); box-shadow: inset 0 0 0 2px var(--beam), inset 6px 0 0 var(--signal), 0 0 14px var(--glow); } .line[aria-current="true"] > .reach { opacity: 1; }
+.line { position: relative; isolation: isolate; flex: 1 1 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 16px 0 18px; white-space: nowrap; font-size: 13px; } .line::before { content: ""; position: absolute; z-index: -1; inset: 1px 8px; box-shadow: inset 0 0 0 1px var(--deep); }
+.line[aria-current="true"] { flex-grow: 1.350; padding: 0 10px 0 16px; font-size: clamp(16px, 9cqw, 24px); } .line[aria-current="true"]::before { inset: 0; background: var(--fill), var(--back); box-shadow: inset 0 0 0 2.250px var(--beam), inset 7px 0 0 var(--signal), 0 0 14px var(--glow); }
 
 /* ---- Toast: a plate, and far away at the foot the note that it calls ---- */
-.caster > .opener { isolation: isolate; display: block; padding-bottom: 27cqh; font-size: clamp(26px, 17cqmin, 40px); font-weight: 300; }
-.plate { position: absolute; z-index: -1; left: 13%; top: 13%; width: 74%; height: 47%; transform-origin: 50% 190%; background: linear-gradient(var(--lit), var(--lit)), var(--back); box-shadow: inset 0 0 0 2.250px var(--beam), inset 0 -6px 0 var(--beam), 0 0 14px var(--glow); transition: scale var(--fold) var(--glide), opacity var(--fold); }
+.caster > .opener { isolation: isolate; display: grid; place-items: center; padding-bottom: 24cqh; font-size: clamp(24px, 15cqmin, 38px); font-weight: 300; }
+.plate { position: absolute; z-index: -1; left: 13%; top: 20%; width: 74%; height: 36%; background: var(--fill), var(--back); box-shadow: inset 0 0 0 2.250px var(--beam), inset 0 -6px 0 var(--beam), 0 0 14px var(--glow); transition: scale var(--near) var(--seat); }
 .caster .space { z-index: -2; } .caster .core { fill: var(--back); } .caster .leaf { transition: transform var(--fold) var(--glide), opacity var(--near); }
 @media (hover: hover) { .opener:hover:not(:disabled) .plate { box-shadow: inset 0 0 0 3px var(--hot), inset 0 -7px 0 var(--hot); } } .opener:active:not(:disabled) .plate { scale: .86; } .opener:active:not(:disabled) { color: var(--hot); }
-[data-el="toast"]:has(:popover-open) ~ .tube .leaf { transform: translateY(14px); opacity: 0; } [data-el="toast"]:has(:popover-open) ~ .tube .plate { scale: .9; }
+[data-el="toast"]:has(:popover-open) ~ .tube .leaf { transform: translateY(14px); opacity: 0; } [data-el="toast"]:has(:popover-open) ~ .tube .plate { background: var(--back); }
 .note { position: fixed; inset: auto 14px calc(var(--foot, 0px) + 14px); margin: 0 auto; width: auto; max-width: 440px; min-height: 60px; border: 0; padding: 0 5px 0 0; align-items: center; background: var(--back); font-size: 16px; box-shadow: 0 0 0 2.250px var(--beam), 0 0 22px var(--glow); overflow: visible; }
 .note:popover-open { display: flex; opacity: 1; translate: 0 0; scale: 1; } .note { opacity: 0; translate: 0 26px; scale: .7; transition: translate var(--fold) var(--glide), scale var(--fold) var(--glide), opacity var(--near), display var(--fold) allow-discrete, overlay var(--fold) allow-discrete; } @starting-style { .note:popover-open { opacity: 0; translate: 0 26px; scale: .7; } }
 @media (min-width: 720px) { .note { inset: auto auto calc(var(--foot, 0px) + 24px) 24px; width: 420px; } }

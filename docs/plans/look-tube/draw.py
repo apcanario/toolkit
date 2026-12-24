@@ -4,7 +4,7 @@
     python3 docs/plans/look-tube/draw.py      writes ui/concepts/tube/{design,markup,roles.json}
 
 One rule for all of it: a tile has one point far away, and each line that goes into the depth goes to it. So a tile may be wide or high: a drawing with one far point stays right when it is stretched.
-The CSS (components.css) and the instruments are written by hand. The places of the controls stand in both: here in PLACE, there as --x, --y, --w and --h.
+The CSS (components.css) and the instruments are written by hand.
 """
 import json
 import re
@@ -16,11 +16,16 @@ LOOK = Path(__file__).resolve().parents[3] / "ui/concepts/tube"
 # ---- colours and sizes: (day, night), or one for both ----
 TOKENS = {
     "colour": {
-        "glass": ("#bdeebf", "#0a0603"), "haze": ("#a6dfb0", "#1f1206"), "back": ("#c0efc3", "#120a04"),
-        "words": ("#04241b", "#ffe3a8"), "faint": ("#1d5040", "#cf9440"), "beam": ("#08382a", "#ffb52e"), "hot": ("#021711", "#fff3d0"),
-        "far": ("rgba(8, 56, 42, 0.56)", "rgba(255, 181, 46, 0.46)"), "deep": ("rgba(8, 56, 42, 0.3)", "rgba(255, 181, 46, 0.24)"), "lit": ("rgba(8, 56, 42, 0.16)", "rgba(255, 181, 46, 0.17)"),
-        "glow": ("rgba(8, 56, 42, 0)", "rgba(255, 160, 30, 0.36)"), "signal": ("#8d1503", "#ff7350"), "alert": ("rgba(141, 21, 3, 0.14)", "rgba(255, 115, 80, 0.2)"),
-        "main": ("#08382a", "#ffb52e"), "on-main": ("#dcfadb", "#1a0d00"), "edge": ("rgba(244, 255, 226, 0.92)", "rgba(0, 0, 0, 0.72)"), "rim": ("#fbfff0", "#1c1207"), "shade": ("rgba(126, 190, 146, 0.86)", "rgba(6, 3, 1, 0.84)"),
+        "glass": ("#b9ecb4", "#0a0603"), "haze": ("#a9e2ab", "#1f1206"), "back": ("#c2f0bd", "#120a04"),
+        "words": ("#071b36", "#ffe3a8"), "faint": ("#1f4662", "#e0a654"), "beam": ("#0d2f57", "#ffb52e"), "hot": ("#04142b", "#fff3d0"),
+        "far": ("rgba(13, 47, 87, 0.6)", "rgba(255, 181, 46, 0.46)"), "deep": ("rgba(13, 47, 87, 0.36)", "rgba(255, 181, 46, 0.24)"), "lit": ("rgba(13, 47, 87, 0.13)", "rgba(255, 181, 46, 0.17)"),
+        "glow": ("rgba(13, 47, 87, 0)", "rgba(255, 160, 30, 0.36)"), "signal": ("#a3120a", "#ff7350"), "alert": ("rgba(163, 18, 10, 0.16)", "rgba(255, 115, 80, 0.2)"),
+        "main": ("#0d2f57", "#ffb52e"), "on-main": ("#dffbd8", "#1a0d00"), "edge": ("rgba(247, 255, 226, 0.9)", "rgba(0, 0, 0, 0.72)"), "rim": ("#fbfff0", "#1c1207"), "shade": ("rgba(140, 200, 146, 0.86)", "rgba(6, 3, 1, 0.84)"),
+    },
+    # what makes two devices of it: a pen fills by hatching and breaks the lines that are far; a tube is round, a plate of glass is cut
+    "kind": {
+        "fill": ("repeating-linear-gradient(-45deg, rgba(13, 47, 87, 0.34) 0 1px, transparent 1px 5px)", "linear-gradient(rgba(255, 181, 46, 0.17), rgba(255, 181, 46, 0.17))"),
+        "dash": ("5 3", "none"), "bend": ("3px", "20px / 16px"),
     },
     "type": {"face": '"tube/Beam", "Segoe UI", sans-serif', "t-m": "14px", "t-l": "18px"},
     "size": {"side": "12px"},
@@ -43,7 +48,7 @@ def token(css):
 
 
 def tokens():
-    pick = lambda i: {n: token(v[i] if isinstance(v, tuple) else v) for n, v in TOKENS["colour"].items()}
+    pick = lambda i: {n: token(v[i] if isinstance(v, tuple) else v) for group in ("colour", "kind") for n, v in TOKENS[group].items()}
     rest = {n: token(v) for group in ("type", "size", "motion") for n, v in TOKENS[group].items()}
     doc = {"$extensions": {"com.apcanario.toolkit": {"format": "2025.10 subset", "targets": [{"set": "light", "at": [], "selector": ":host"}, {"set": "dark", "at": [], "selector": ':host([data-mode="dark"])'}],
                                                       "pairs": [dict(zip(("fg", "bg", "min"), p)) for p in PAIRS]}},
@@ -78,42 +83,22 @@ def go(p, eye, k):
     return p[0] + (eye[0] - p[0]) * k, p[1] + (eye[1] - p[1]) * k
 
 
-def block(place, eye, k=.3, floors=()):
-    """The depth of a plate: its four edges to the back, the back, and what lies between."""
-    r = rect(*place)
-    return [[p, go(p, eye, k)] for p in r[:4]] + [[go(p, eye, f) for p in r] for f in (*floors, k)]
-
-
 def tile(part, css, inside, after=""):
     (LOOK / "markup" / f"{part}.html").write_text(f'<div class="tube {css}">\n  {inside}\n</div>{after}\n', "utf-8")
 
 
-# ---- where the controls are, in hundredths of the tile: x, y, width, height ----
-EYE = (50, 56)
-PLACE = {
-    "start": (8, 7, 84, 28), "repeat": (8, 41, 40, 25.5), "later": (52, 41, 40, 25.5),
-    "low": (6, 7, 27.5, 52), "mid": (36.25, 7, 27.5, 52), "high": (66.5, 7, 27.5, 52), "rain": (6, 67, 27.5, 26), "wind": (36.25, 67, 27.5, 26), "sea": (66.5, 67, 27.5, 26),
-}
-
-
 def button():
-    space = svg(path(block(PLACE["start"], EYE, .34), "far deep-start") + path(block(PLACE["repeat"], EYE, .34), "far deep-repeat"), "space")
-    # a wedge that stands on its point, and behind it the way that it goes
-    tri, bars = [(24, 12), (62, 32), (24, 52), (24, 12)], [[(24, 13), (36, 13), (36, 51), (24, 51), (24, 13)], [(46, 13), (58, 13), (58, 51), (46, 51), (46, 13)]]
-    back = lambda l: [(x + (40 - x) * .3, y - 9 + (22 - y) * .2) for x, y in l]
-    sign = svg('<g class="go">' + path([back(tri)] + [[p, back([p])[0]] for p in tri[:3]], "far") + f'<path class="fill" d="{d([tri])}z"/>' + near([tri], tri) + "</g>"
-               + '<g class="rest">' + path([back(b) for b in bars] + [[p, back([p])[0]] for b in bars for p in b[:4]], "far") + f'<path class="fill" d="{d(bars)}"/>' + near(bars, [p for b in bars for p in b[:4]]) + "</g>", "sign", "0 0 80 64", False)
-    tile("button", "keys", f'{space}\n  <button data-el="button" class="at start"></button>\n  <button data-el="button" class="at face repeat"></button><button data-el="button" class="at face later"></button>\n  <button data-el="button" class="play">{sign}</button>')
+    tri, bars = [(24, 10), (62, 32), (24, 54), (24, 10)], [[(22, 12), (35, 12), (35, 52), (22, 52), (22, 12)], [(47, 12), (60, 12), (60, 52), (47, 52), (47, 12)]]
+    sign = svg("".join(f'<g class="{css}"><path class="fill" d="{d(l)}"/>{near(l, p)}</g>' for css, l, p in (("go", [tri], tri), ("rest", bars, [p for b in bars for p in b[:4]]))), "sign", "0 0 80 64", False)
+    tile("button", "keys", f'<button data-el="button" class="at start"></button>\n  <button data-el="button" class="at face repeat"></button><button data-el="button" class="at face later"></button>\n  <button data-el="button" class="play">{sign}</button>')
 
 
 def choice():
-    eye = (50, 62)
-    space = svg("".join(path(block(PLACE[p], eye, .3), f"far deep-{p}") for p in ("low", "mid", "high", "rain", "wind", "sea")), "space")
     # the level: as many floors as it has, each further up is further away
     floors = lambda k: svg("".join((near if i < k else lambda l, *_: path(l, "off"))([[(8 + i * 5, 62 - i * 15), (56 - i * 5, 62 - i * 15), (50 - i * 5, 53 - i * 15), (14 + i * 5, 53 - i * 15), (8 + i * 5, 62 - i * 15)]]) for i in range(3)), "floors", "0 0 64 66", False)
     one = "".join(f'<button data-el="item" class="at face tall {p}">{floors(i + 1)}</button>' for i, p in enumerate(("low", "mid", "high")))
     many = "".join(f'<button data-el="item" class="at face {p}"></button>' for p in ("rain", "wind", "sea"))
-    tile("choice", "picks", f'{space}\n  <div data-el="choice">{one}</div>\n  <div data-el="choice">{many}</div>')
+    tile("choice", "picks", f'<div data-el="choice">{one}</div>\n  <div data-el="choice">{many}</div>')
 
 
 def switch():
@@ -160,33 +145,34 @@ def sheet():
     leaf = [go(p, eye, .68) for p in r]
     x0, y0, x1, y1 = leaf[0][0], leaf[0][1], leaf[2][0], leaf[2][1]
     rows = [[(x0 + 4, y0 + (y1 - y0) * f), (x0 + (x1 - x0) * w, y0 + (y1 - y0) * f)] for f, w in ((.2, .6), (.42, .82), (.6, .82), (.78, .5))]
-    shaft = svg(path([r], "far") + path([[p, go(p, eye, .68)] for p in r[:4]] + frames, "off") + f'<g class="leaf"><path class="core" d="{d([leaf])}z"/>' + near([leaf], leaf[:4]) + path(rows, "near") + "</g>", "shaft")
+    shaft = svg(near([r], r[:4]) + path([[p, go(p, eye, .68)] for p in r[:4]] + frames, "off") + f'<g class="leaf"><path class="core" d="{d([leaf])}z"/>' + path([leaf], "thin") + path(rows, "thin") + "</g>", "shaft")
     tile("sheet", "store", f'<button data-el="opener" class="opener">{shaft}</button>',
          '<dialog data-el="sheet" class="panel"><h2 data-el="heading" class="title"></h2><div data-el="body" class="text"><p data-el="text"></p><label data-el="label"></label><input data-el="field" class="write"><button data-el="next" class="face key"></button></div><button data-el="close" class="face key done"></button></dialog>')
 
 
 def disclosure():
-    # a hatch in the floor: shut it is a plate with its grip, open the lid stands up and the light comes out
-    hole = [(3, 34), (45, 34), (37, 19), (11, 19), (3, 34)]
-    lid = [(11, 19), (37, 19), (41, 3), (7, 3), (11, 19)]
-    hatch = svg(f'<g class="shut"><path class="solid" d="{d([hole])}z"/>' + near([hole], hole[:4]) + near([[(19, 28), (29, 28)]]) + "</g>" + f'<g class="wide"><path class="core" d="{d([hole])}z"/>' + near([hole, lid], [*hole[:2], *lid[2:4]]) + "</g>", "hatch", "0 0 48 38", False)
-    one = f'<details data-el="disclosure" class="fold"><summary data-el="summary" class="head">{hatch}</summary><div data-el="body" class="told"></div></details>'
+    # an arrow with its way: shut it goes down into the depth, open it comes up
+    down = lambda y, w, h: [(24 - w, y), (24, y + h), (24 + w, y)]
+    up = lambda y, w, h: [(24 - w, y + h), (24, y), (24 + w, y + h)]
+    arrow = lambda f, far, thick: path([f(*far)], "far") + near([f(*thick)], f(*thick))
+    mark = svg('<g class="shut">' + arrow(down, (21, 9, 7), (8, 15, 12)) + '</g><g class="wide">' + arrow(up, (8, 9, 7), (18, 15, 12)) + "</g>", "hatch", "0 0 48 38", False)
+    one = f'<details data-el="disclosure" class="fold"><summary data-el="summary" class="head">{mark}</summary><div data-el="body" class="told"></div></details>'
     tile("disclosure", "folds", f"{one}\n  {one}")
 
 
 def pager():
-    # five cards in a drawer: what is read lies in front, what comes stands behind
+    # five cards that stand one behind the other; the one that is read is pulled up
     cards = "".join(f'<i class="leaf" style="--n:{i}"></i>' for i in range(5, 0, -1))
     arrow = '<i class="arrow"></i>'
     tile("pager", "file", f'<div data-el="pager" class="pages"><i class="cut"><i class="drawer">{cards}</i></i>\n  <button data-el="step" class="step">{arrow}</button><output data-el="output" class="place"></output><button data-el="step" class="step next">{arrow}</button></div>')
 
 
 def field():
-    # a tray: the front edge is the line that is written on
+    # a ledge: its front edge is the line that is written on, and its two sides go away beside the figures
     eye = (50, 18)
     f = [(0, 100), (100, 100)]
-    b = [go(p, eye, .62) for p in f]
-    tray = svg(path([[f[0], b[0], b[1], f[1]]] + [[(x, 100), go((x, 100), eye, .62)] for x in (25, 50, 75)], "far"), "tray")
+    b = [go(p, eye, .3) for p in f]
+    tray = svg(path([[f[0], b[0]], [f[1], b[1]]], "far"), "tray")
     trace = lambda: svg(near([[(0, 6), (38, 6), (42, 1), (47, 11), (52, 1), (57, 11), (61, 6), (100, 6)]], (), "bad"), "broken", "0 0 100 12")
     tile("field", "asks", f'<div data-el="field" class="ask"><label data-el="label" class="what"></label>{tray}<input data-el="input" class="entry"><i class="brim"></i>{trace()}<p data-el="hint" class="hint"></p><p data-el="error" class="wrong"></p></div>')
 
@@ -206,17 +192,15 @@ def card():
 
 
 def row():
-    # the edges of the one that is on now come towards the eye, out of the tile
-    reach = svg(path([[(0, 0), (-9, -26)], [(100, 0), (109, -26)], [(0, 100), (-9, 126)], [(100, 100), (109, 126)]], "far"), "reach")
-    one = f'<li data-el="row" class="line">{reach}<span data-el="name" class="name"></span><span data-el="meta" class="hour"></span></li>'
+    one = '<li data-el="row" class="line"><span data-el="name" class="name"></span><span data-el="meta" class="hour"></span></li>'
     tile("row", "agenda", f'<ul data-el="list" class="lines">{one * 3}</ul>')
 
 
 def toast():
-    # the note is far away at the foot, where it will come out of the page; the plate throws it
-    plate, eye = (13, 13, 74, 47), (50, 103)
-    r, note = rect(*plate), [go(p, (50, 103), .7) for p in rect(13, 34, 74, 26)]
-    way = svg(path([[r[3], note[3]], [r[2], note[2]], [r[0], note[0]], [r[1], note[1]]], "far") + path([[go(p, eye, .38) for p in r]], "off") + f'<g class="leaf"><path class="core" d="{d([note])}z"/>' + near([note], note[:4]) + "</g>", "space")
+    # the note is far away at the foot, where it will come out of the page
+    r, eye = rect(13, 20, 74, 36), (50, 104)
+    note = [go(p, eye, .62) for p in rect(5, 34, 90, 22)]
+    way = svg(path([[r[3], note[0]], [r[2], note[1]]], "off") + f'<g class="leaf"><path class="core" d="{d([note])}z"/>' + path([note, [(note[0][0] + 3, (note[0][1] + note[3][1]) / 2), (note[0][0] + 19, (note[0][1] + note[3][1]) / 2)]], "thin") + "</g>", "space")
     tile("toast", "caster", f'<button data-el="opener" class="opener">{way}<i class="plate"></i></button>')
     file = LOOK / "markup/toast.html"
     file.write_text('<div data-el="toast"><div data-el="note" class="note"><span data-el="text"></span><button data-el="action" class="undo"></button><button data-el="close" class="shut-it"><i class="cross"></i></button></div></div>\n' + file.read_text("utf-8"), "utf-8")

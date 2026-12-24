@@ -1,5 +1,5 @@
-// tube: traces, their floor and the hand of now.
-const INKS = ['beam', 'far', 'deep', 'back', 'lit', 'hot', 'signal', 'glow'], FOOT = 30;
+// tube: traces, the posts of the stages and the hand of now.
+const INKS = ['beam', 'far', 'deep', 'back', 'lit', 'hot', 'signal', 'glow'];
 /** The canvas in the size of the view, empty, and the inks of the look. Nothing while the tile is out of the page, or an ink is not there yet. */
 function pen(part, { w, h }) {
   const canvas = part.querySelector('canvas'), k = Math.min(2, devicePixelRatio || 1), W = Math.round(w * k), H = Math.round(h * k), style = getComputedStyle(part), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()]));
@@ -19,16 +19,15 @@ export const look = {
     const [g, c] = pen(part, view);
     if (!g) return;
     const { h, w, head, y, lines, heights, stages, past, next, chosen } = view, line = (ink, wide) => { g.strokeStyle = ink; g.lineWidth = wide; g.stroke(); }, point = (x, v, r) => { g.beginPath(); g.arc(x, v, r, 0, 7); g.fill(); };
-    // the floor: each stage is a plate that goes away to the point over the hand
-    const back = x => head + (x - head) * .72;
+    const dash = (getComputedStyle(part).getPropertyValue('--dash').match(/\d+/g) ?? []).map(Number); // the pen breaks a line that is still to come
+    // a stage begins at each post; the one that is picked is a plate
     for (const s of stages) {
-      const own = s.stage === chosen?.stage, a = s.from + 3, b = s.to - 3, low = h - 9, up = low - FOOT;
-      g.beginPath(); g.moveTo(a, low); g.lineTo(b, low); g.lineTo(back(b), up); g.lineTo(back(a), up); g.closePath();
-      if (own) { g.fillStyle = c.lit; g.fill(); line(c.beam, 2.5); g.fillStyle = c.lit; g.fillRect(s.from + 3, 10, s.to - s.from - 6, up - 10); g.beginPath(); for (const x of [a, b]) { g.moveTo(x, 10); g.lineTo(x, low); } line(c.beam, 1.5); g.fillStyle = c.hot; for (const x of [a, b]) for (const v of [10, low]) point(x, v, 3); } else line(c.far, 1.25);
+      if (s.stage === chosen?.stage) { g.fillStyle = c.lit; g.fillRect(s.from + 2, 9, s.to - s.from - 4, h - 18); g.beginPath(); g.rect(s.from + 2, 9, s.to - s.from - 4, h - 18); line(c.beam, 2.5); g.fillStyle = c.beam; g.fillRect(s.from + 2, h - 15, s.to - s.from - 4, 6); }
+      g.beginPath(); g.moveTo(s.from, h - 9); g.lineTo(s.from, h - 26); line(c.beam, 1.75); g.beginPath(); g.moveTo(s.from, h - 26); g.lineTo(s.from, 9); line(c.deep, 1);
     }
     for (let k = 0; k < lines; k++) {
       const own = chosen?.line === k;
-      way(g, next, k, y); line(own ? c.beam : c.far, own ? 2 : 1.25);
+      way(g, next, k, y); g.setLineDash(dash); line(own ? c.beam : c.far, own ? 2 : 1.25); g.setLineDash([]);
       way(g, past, k, y); line(c.glow, own ? 12 : 8); line(own ? c.signal : c.beam, own ? 4.5 : 2.25);
     }
     g.beginPath(); g.moveTo(head, 9); g.lineTo(head, h - 9); line(c.hot, 1.75);

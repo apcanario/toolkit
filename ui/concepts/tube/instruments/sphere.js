@@ -18,8 +18,8 @@ export const look = {
     b.dust(g, { colour: () => beam });
     if (b.links.length) line(beam, 1.6, 1, () => { for (const l of b.links) b.bow(g, l, true); });
     const own = i => b.named[i] && i !== b.chosen, sign = (k, more) => (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * k + more), faint = a => b.dim > .4 && a < .34 ? .3 : 1;
-    b.dots(g, { back: false, pick: own, shape: sign(1.7, 3.2), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = back; g.fill(); } });
-    b.dots(g, { back: false, pick: own, shape: sign(1.7, .8), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = hot; g.fill(); } });
+    b.dots(g, { back: false, pick: own, shape: sign(1.2, 2.6), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = back; g.fill(); } });
+    b.dots(g, { back: false, pick: own, shape: sign(1.2, .6), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = hot; g.fill(); } });
     if (b.chosen >= 0 && b.z[b.chosen] > -.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen], s = 17 + 9 * (1 - b.dim);
       for (const r of b.rings) line(beam, 1.3, Math.min(1, r.alpha * 1.4), () => g.arc(x, y, r.r + 7, 0, TAU));

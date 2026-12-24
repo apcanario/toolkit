@@ -238,9 +238,9 @@ def dots(board: Board, dark: str = ':root[data-mode="dark"]') -> str:
     and the concepts come under them, beside their name (--few in a row, --more: the rows of it)."""
     m = sum(k.invented for k in board.looks.values())
     n = len(board.looks) - m
-    cols = min(5, max(3, (n + 2) // 2))
+    cols = 6 if m > 4 else min(5, max(3, (n + 2) // 2))  # with a fifth concept the mode switch stands beside the apps, so that three rows still hold all
     below = int(m > 0 and n % cols == 0)  # the apps fill their rows: the mode switch stands at the end of the row of the concepts
-    few = min(4, cols - 1)  # the concepts of one row: a name needs its width beside the name of the group
+    few = cols - 1  # the concepts of one row: a name needs its width beside the name of the group
     return f":root{{--n:{n};--m:{m};--cols:{cols};--rows:{-(-(n + 1 - below) // cols)};--below:{below};--few:{few};--more:{-(-m // few)}}}\n" + "\n".join(
         "".join(f'{at}[data-of="{k.name}"] i:nth-child({i}){{background:{c}}}' for i, c in enumerate(k.dots[mode], 1)) for k in board.looks.values() for mode, at in (("light", ""), ("dark", dark + " ")))
 
