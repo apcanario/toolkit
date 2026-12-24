@@ -1,0 +1,21 @@
+<!-- The bare markup of the group "Form" on the switchboard: the fields and the buttons of ui/lib/parts/ in the states that an app has them in. Nothing here is a new part. The other tiles of the group are parts (select, checkbox ...): their bare markup is ui/lib/parts/<part>.html. Its order and names: board.json. -->
+<template data-tile="text-field">
+<div data-part="field" data-el="field"><label data-el="label" for="name">Name</label><input data-el="input" id="name" type="text" value="Slow water" autocomplete="off"></div>
+<div data-part="field" data-el="field"><label data-el="label" for="place">Place</label><input data-el="input" id="place" type="text" placeholder="Town or beach" autocomplete="off"></div>
+<div data-part="field" data-el="field"><label data-el="label" for="mail">Email</label><input data-el="input" id="mail" type="email" value="slow water" aria-invalid="true" autocomplete="off"><p data-el="error">Write an address with an @.</p></div>
+</template>
+<template data-tile="typed-fields">
+<div data-part="field" data-el="field"><label data-el="label" for="secret">Password</label><input data-el="input" id="secret" type="password" value="slow water" autocomplete="off"></div>
+<div data-part="field" data-el="field"><label data-el="label" for="date">Date</label><input data-el="input" id="date" type="date" value="2026-12-24"></div>
+<div data-part="field" data-el="field"><label data-el="label" for="notes">Notes</label><textarea data-el="input" id="notes" rows="3">The sea was flat. We went at six.</textarea></div>
+</template>
+<template data-tile="fixed-fields">
+<div data-part="field" data-el="field"><label data-el="label" for="number">Number, read only</label><input data-el="input" id="number" type="text" value="2026-118" readonly></div>
+<div data-part="field" data-el="field"><label data-el="label" for="code">Code, disabled</label><input data-el="input" id="code" type="text" value="None" disabled></div>
+</template>
+<template data-tile="form-buttons">
+<button type="button" data-part="button" data-el="button">Cancel</button>
+<button type="button" data-part="button" data-el="button">Skip</button>
+<button type="button" data-part="button" data-el="button" aria-busy="true">Saving</button>
+<button type="button" data-part="button" data-el="button" disabled>Send</button>
+</template>

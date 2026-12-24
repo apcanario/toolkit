@@ -124,7 +124,7 @@ button, input { font: inherit; color: inherit; border: 0; background: none; bord
 .panel[open] { transform: none; }
 .panel::backdrop { background: color-mix(in srgb, var(--shade) 62%, transparent); opacity: 0; transition: opacity var(--time-fold), display var(--time-fold) allow-discrete, overlay var(--time-fold) allow-discrete; } .panel[open]::backdrop { opacity: 1; }
 @starting-style { .panel[open] { transform: perspective(900px) rotateX(-90deg); } .panel[open]::backdrop { opacity: 0; } }
-.top { display: flex; align-items: stretch; justify-content: space-between; gap: var(--gap); } .top .letters { --c: 26px; width: 208px; } .top .flap { flex: 1; }
+.top { display: flex; align-items: stretch; justify-content: space-between; gap: var(--gap); } .top .letters { --c: 26px; width: 208px; } .top .flap { flex: 1; } .top .flap:focus-visible { outline-offset: -3px; }
 .body { display: grid; gap: var(--gap); padding-top: var(--gap); } .body .plate { padding: 10px 12px 12px; font-size: 19px; } .body .word { margin-top: 8px; height: 26px; line-height: 25px; padding: 0 12px; }
 .slot { display: block; width: 100%; min-height: 50px; padding: 0 12px; border: 2px solid var(--rail); border-radius: var(--radius-flap); background: linear-gradient(var(--board), var(--board-low) 50%, var(--leaf) 0, var(--leaf-low)); font: 600 var(--text-main)/1.2 var(--font-words); color: var(--ink); -webkit-appearance: none; appearance: none; }
 .body .flap { min-height: 60px; margin-top: 8px; font-size: var(--text-main); }

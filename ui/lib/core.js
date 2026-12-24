@@ -5,6 +5,7 @@
 const PARTS = new Map(), KEY = Symbol.for('toolkit.lib.roots');
 const EACH = '[data-part]';
 const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls', 'disabled', 'hidden', 'min', 'max', 'data-text', 'data-at', 'data-count', 'data-controlled'];
+const drawnOn = new WeakSet();
 let ids = 0;
 
 /** A part file calls this one time. sync(el, root): bring one part in line with its markup. on: {event: handler(e, root)}; opens(el, root): more to sync in el. */
@@ -29,6 +30,19 @@ export const write = (el, text) => {
   const node = [...el?.childNodes ?? []].find(n => n.nodeType === 3);
   if (node && node.data !== text) node.data = text;
 };
+/** A finger that leaves the glass while it still moves is a throw for the browser, also where nothing scrolls. The next tap, on any button of the page, then only ends the throw: it gives no click, up to
+ *  a second later and more. So a part that a finger draws on says that it uses the way of the finger itself. what: where a stroke begins, the elements with touch-action: none. */
+export function noThrow(part, what) {
+  if (drawnOn.has(part)) return;
+  drawnOn.add(part);
+  const from = new Map(); // finger -> where it came down: one that only trembles still taps
+  part.addEventListener('touchstart', e => { for (const t of e.changedTouches) from.set(t.identifier, t); }, { passive: true });
+  for (const end of ['touchend', 'touchcancel']) part.addEventListener(end, e => { for (const t of e.changedTouches) from.delete(t.identifier); }, { passive: true });
+  part.addEventListener('touchmove', e => {
+    const goes = [...e.changedTouches].some(t => { const at = from.get(t.identifier); return !at || Math.hypot(t.clientX - at.clientX, t.clientY - at.clientY) > 5; });
+    if (goes && e.cancelable && e.target.closest(what)) e.preventDefault();
+  }, { passive: false });
+}
 /** A tap on a button that is on or off. */
 export function turn(el, state) {
   if (!el || isOff(el)) return;

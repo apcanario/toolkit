@@ -171,7 +171,7 @@ path { vector-effect: non-scaling-stroke; }
 .step { position: absolute; left: 6px; bottom: 5px; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; transition: background-color var(--near); } .step.next { left: auto; right: 6px; }
 .arrow { width: 14px; height: 14px; border: solid currentColor; border-width: 0 0 2px 2px; rotate: 45deg; translate: 3px 0; transition: translate var(--near) var(--seat); } .next > .arrow { rotate: 225deg; translate: -3px 0; }
 .step::before { content: ""; position: absolute; inset: 3px; border-radius: 50%; border: 1px solid var(--trace); transition: scale var(--near) var(--seat); }
-@media (hover: hover) { .step:hover:not([aria-disabled="true"]) { background: var(--breath); } } .step:active:not([aria-disabled="true"]) { background: var(--lit); } .step:active:not([aria-disabled="true"])::before { scale: .84; border-color: var(--beam); } 
+@media (hover: hover) { .step:hover:not([aria-disabled="true"]) { background: var(--breath); } } .step:focus-visible { outline-offset: -2px; } .step:active:not([aria-disabled="true"]) { background: var(--lit); } .step:active:not([aria-disabled="true"])::before { scale: .84; border-color: var(--beam); } 
 
 /* ---- Field ---- */
 .ask { --d: min(100cqw - 28px, (100cqh - 40px) * 1.080); position: absolute; inset: 0; } .hint, .wrong { position: absolute; left: var(--side); right: var(--side); bottom: 9px; text-align: center; } .ask:has(.wrong:not([hidden])) .hint { visibility: hidden; }
@@ -212,3 +212,12 @@ path { vector-effect: non-scaling-stroke; }
 .cross { width: 16px; height: 16px; margin: auto; rotate: 45deg; background: linear-gradient(currentColor, currentColor) 50% / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) 50% / 2px 100% no-repeat; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } .spin { transform: rotateY(-34deg); } .panel, .note, .panel::backdrop { clip-path: none; transition: opacity var(--near), display var(--near) allow-discrete, overlay var(--near) allow-discrete !important; } }
+
+/* ---- Form: the input of the sheet at its normal size, in each state, and the other buttons. The quiet one has no box: its line under the word says that one can press it ---- */
+.air > .form { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 13px; padding: 15px 16px; font-size: 15px; }
+.form-line { display: grid; gap: 5px; } .form-wrong { color: var(--signal); }
+.write::placeholder { color: var(--faint); opacity: 1; } .write:read-only:not(:disabled) { border-style: dashed; } .write:disabled { color: var(--faint); border-color: var(--trace); background: none; } .write[aria-invalid="true"] { padding: 0 10px; border: 3px solid var(--signal); }
+@media (hover: hover) { .write:hover:not(:focus, :disabled, [aria-invalid="true"]) { box-shadow: inset 0 0 0 2px var(--beam); } }
+.form .write { font-size: 16px; } .form .form-area { height: 96px; padding-block: 11px; line-height: 1.4; resize: none; }
+.form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block: auto; } .form-keys > .pane { min-height: 48px; } .form-keys > .start { grid-column: auto; font-size: 16px; font-weight: 500; }
+.form-quiet:not(:active, :hover, [aria-busy="true"]) { background: none; box-shadow: none; } .form-quiet { text-decoration: underline 1px; text-underline-offset: 5px; }

@@ -9,6 +9,16 @@
 - A table with many columns on a phone: nothing but the cut column says that it goes on.
 - `docs/plans/ds-2/prove.mjs`: the sound of the meter is not heard in one of about four runs, on `TRAIN-1` too.
 - Not seen: a real phone, Safari (WebKit could not be loaded where this was made), Firefox, a screen reader.
+**The states that lied, the group "Form", the lost tap (2026-12-24, step FIX-AB):** rows A and B of `docs/plans/ds-0/review.html`; pictures `docs/plans/fix-ab/`.
+- Pedro looks at "Form" on a phone: which look has the weakest field, and is the quiet button (a line under the word, no box) right.
+- esc, groovebox and each app with an instrument of the library: take the parts again (`python3 ui/take.py --into lib`), then a quick stroke does not take the next tap away. `core.js` changed.
+- A new part that a finger drags (sphere, timeline, picked card, radar) calls `noThrow(part, what)` in its `sync`, or it takes the next tap away; the test "a throw" at the end of `ui/tests/lib-steps.spec.ts` gets its line.
+- The native range has the same throw, and the library cannot stop it there: a tap that comes within a second of a quick drag on a slider can be lost in Chromium, on any page.
+- The portfolio takes the board again: all `board*` files (`board_form.js` and `board_form.html` are new), `frame.css`, `page.css`, `board.json`, and the looks.
+- Next rows of the review: C (pictures), D (order), then F (select, checkbox, radio, link, danger button): F has its place in "Form".
+- In ram and wado a pressed tab still has the ground or the bar of the chosen one. The review of row A does not name them; a reviewer of this step does. For row C or E.
+- The sheets keep the field of fantasy with a weak edge by day (2.3:1): the front check looks at a sheet's field in its focus only. The new direction of fantasy repairs it.
+- Not seen: a real phone, above all the lost tap on one; Safari's own date field; a screen reader.
 
 **The guides (2026-12-24, steps DS-1 and DS-2):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-2/guides.html`, the table `docs/plans/ds-2/which.md`.
 - DS-3 (the site, in the portfolio) can start: it reads the guides, `which.md` and the first examples.
@@ -26,11 +36,10 @@
 - pager: esc and ram draw five places, also when there are four pages.
 - ram: a wide, low tile cuts the title of a card ("Slow water") and lays the label of a field ("Locker") on its input.
 
-**The showcase, reviewed (2026-12-24, step DS-0):** `docs/plans/ds-0/review.html`. Nothing is repaired.
-- Pedro reads the page on a phone and says which rows go. The proposed order: A the states that lie, B the plain set that is there already, C the rule for pictures, D one order and one axis, E the right sizes, F select, checkbox, radio, link and danger button, G to I directions for rstr, scifi and fantasy (G may run beside B). He picks the directions; no look is drawn before.
+**The showcase, reviewed (2026-12-24, step DS-0):** `docs/plans/ds-0/review.html`. Rows A and B are done (step FIX-AB, above); the others are not started.
+- Pedro said yes to the repairs. The order of what is left: C the rule for pictures, D one order and one axis, E the right sizes, F select, checkbox, radio, link and danger button, G to I directions for rstr, scifi and fantasy (G may run beside B). He picks the directions; no look is drawn before.
 - Two things for him to say: may a look put the tabs at the top or let the sheet come from the side (row D says yes), and does row F come before batch 4 of `docs/plans/2026-12-23-components.md` (the review says yes).
 - After a repair: `node docs/plans/ds-0/shots.mjs <folder> measure` and compare with `measure.csv`.
-- The front check finds none of the eight states of finding 10. Row A has the two rules that it needs.
 - Not seen: a real phone, motion, Safari, a screen reader. rcl was not beside its app.
 
 **The guard finds an edited file from the toolkit (`v0.29.0`, 2026-12-24, step GUARD-2):** `guard/README.md`, "Files that `take.py` brought". After the merge the conductor rolls it out with the paste of that README; the tag comes from the same script.

@@ -69,8 +69,8 @@ button, summary { font: inherit; letter-spacing: inherit; text-transform: inheri
 .fan:has(.low[aria-checked="true"]) .s1, .fan:has(.mid[aria-checked="true"]) .s2, .fan:has(.high[aria-checked="true"]) .s3 { fill: var(--ink); } .slot[aria-checked="true"] { color: var(--enamel); }
 .fan:has(.low:active) .s1, .fan:has(.mid:active) .s2, .fan:has(.high:active) .s3 { fill: var(--lamp); } .slot:active:not(:disabled) { color: var(--on-lamp); }
 .fan:has(.low:disabled) .s1, .fan:has(.mid:disabled) .s2, .fan:has(.high:disabled) .s3 { fill: var(--bulkhead); stroke-dasharray: 4 4; } .slot:disabled { color: var(--quiet); cursor: default; }
-.fan:has(.low:focus-visible) .s1, .fan:has(.mid:focus-visible) .s2, .fan:has(.high:focus-visible) .s3 { stroke: var(--focus); stroke-width: 6; }
-.slot:focus-visible { outline: 3px solid var(--focus); outline-offset: -5px; border-radius: 40%; }
+.fan:has(.low:focus-visible) .s1, .fan:has(.mid:focus-visible) .s2, .fan:has(.high:focus-visible) .s3 { stroke: var(--focus); stroke-width: 4.5; }
+.slot:focus-visible { outline: 1px solid transparent; outline-offset: -1px; }
 @media (hover: hover) { .fan:has(.low:hover:not(:active, :disabled, [aria-checked="true"])) .s1, .fan:has(.mid:hover:not(:active, :disabled, [aria-checked="true"])) .s2, .fan:has(.high:hover:not(:active, :disabled, [aria-checked="true"])) .s3 { fill: color-mix(in srgb, var(--lamp) 45%, var(--enamel)); } }
 .lamps { position: relative; display: flex; justify-content: space-evenly; width: 100%; }
 .cover { width: var(--l); height: var(--l); border-radius: 50%; border: 3px solid var(--brass); background: var(--dial); box-shadow: 0 0 0 1.5px var(--ink), inset 0 0 0 1.5px var(--ink); font-size: calc(var(--l) * .265); letter-spacing: -.01em; transition: background-color var(--turn), box-shadow var(--turn); }

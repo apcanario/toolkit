@@ -6,7 +6,7 @@ import { extname } from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
-import { APPS, CONCEPTS, LOOKS, PARTS } from './looks';
+import { APPS, CONCEPTS, COUNT, LOOKS, PARTS } from './looks';
 
 const OUT = new URL('../gallery/out/', import.meta.url), FILE = new URL('switchboard.html', OUT).href;
 const RECORDS = JSON.parse(readFileSync(new URL('../gallery/records.json', import.meta.url), 'utf8'));
@@ -105,7 +105,7 @@ test('two named groups and one choice; what no app has is called a playground sy
   await expect(choice.getByRole('group')).toHaveCount(2);
   for (const [name, looks] of [['Apps', APPS], ['Playground systems', CONCEPTS]] as const) expect(await choice.getByRole('group', { name }).getByRole('radio').evaluateAll(all => all.map(e => (e as HTMLButtonElement).value)), name).toEqual(looks);
   await expect(choice.locator('[tabindex="0"]')).toHaveCount(1);
-  await expect(page.locator('body > header p')).toHaveText(`${LOOKS.length} looks, ${PARTS.length} parts, 1 library`);
+  await expect(page.locator('body > header p')).toHaveText(`${LOOKS.length} looks, ${COUNT} parts, 1 library`);
   const line = page.getByText('A playground system: the same library, pushed further.', { exact: true });
   for (const look of LOOKS) {
     await theme(page, look).click();
@@ -265,7 +265,7 @@ test('files: the last look that a person asks for wins', async ({ page }) => {
   free();
   await page.waitForTimeout(400);
   await expect(theme(page, third)).toBeChecked();
-  await expect(page.locator('[aria-busy]')).toHaveCount(0);
+  await expect(page.locator('#bar [aria-busy]')).toHaveCount(0); // the group "Form" has a busy button of its own
 });
 
 test('files: a look that does not come leaves the board, says so, and can be asked for again', async ({ page }) => {
@@ -305,7 +305,7 @@ test('the page shows no number that is not in records.json', async ({ page }) =>
   const known = new Set((JSON.stringify(RECORDS).match(/\d+(\.\d+)?/g) ?? []).map(Number));
   await page.goto(FILE);
   expect(RECORDS.looks).toBe(LOOKS.length);
-  expect(RECORDS.parts).toBe(PARTS.length);
+  expect(RECORDS.parts).toBe(COUNT);
   for (const look of LOOKS) {
     await theme(page, look).click();
     await expect(page.locator('#under h2').first()).toContainText(look);
