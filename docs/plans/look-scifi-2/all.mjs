@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const HERE = dirname(fileURLToPath(import.meta.url)), FILE = 'file://' + join(HERE, '../../../ui/gallery/out/switchboard.html'), browser = await chromium.launch({ executablePath: process.env.VERIFY_CHROMIUM });
+// these came later and have a picture of their own: new-parts.mjs
+const LATER = ['select', 'checkbox', 'radio', 'link', 'danger', 'search', 'alert', 'table', 'sphere-swap', 'picked-card', 'filter-rail', 'glossary', 'picture-dictionary', 'film', 'language', 'trail-reader', 'find-all', 'cited-answer', 'line-in-place', 'work-steps'];
 const sides = await Promise.all(['dark', 'light'].map(async mode => {
   const page = await browser.newPage({ viewport: { width: 390, height: 1000 }, deviceScaleFactor: 2 }), out = []; // the parts, the group Form, the instruments
   await page.goto(`${FILE}?theme=scifi&mode=${mode}`);
@@ -13,7 +15,7 @@ const sides = await Promise.all(['dark', 'light'].map(async mode => {
   // the instruments are put in by a script: wait for the last one
   await page.waitForSelector('#played [data-cell="thread"]', { state: 'attached' });
   await page.waitForTimeout(800);
-  const cells = await page.evaluateHandle(() => { const o = [], walk = r => { for (const e of r.querySelectorAll('*')) { if (e.shadowRoot) walk(e.shadowRoot); if (e.matches('[data-cell]')) o.push(e); } }; walk(document); return o; });
+  const cells = await page.evaluateHandle(later => { const o = [], walk = r => { for (const e of r.querySelectorAll('*')) { if (e.shadowRoot) walk(e.shadowRoot); if (e.matches('[data-cell]')) o.push(e); } }; walk(document); return o.filter(e => !later.includes(e.dataset.cell)); }, LATER);
   const count = await cells.evaluate(c => c.length);
   for (let i = 0; i < count; i++) {
     const host = (await cells.evaluateHandle((c, i) => c[i], i)).asElement();

@@ -20,7 +20,7 @@ The third column is the first comment of `ui/{fronts,concepts}/<look>/plain.css`
 | rcl | red is the point that is picked | a line of 3 px, the one thick line in a look of hairlines. Red is the point that is picked, so it cannot say danger. |
 | minimal | red is the hand, on any control | the bar of 6 px goes all round it. Everywhere else it is under a thing or over it, and what is main is full. Red is the hand on any control, so it cannot say danger at rest. |
 | fantasy | amber is what is on, the old red is a wrong value, ink is the main button | four lines of 3 px that run over their corners, as a knife goes when a piece is cut out of the sheet. No plate, no ink and no light in it: ink is the main button, amber is what is on, and the old red is a wrong value. |
-| scifi | orange is what is taken or wrong | a whole frame of 3 px in the colour of the words. Each other control has a hairline or four brackets, and the signal colour is for what is taken or wrong. |
+| scifi | red is all that is on, held or playing | an edge cut in teeth, in the warning yellow, with the warning sign in front of the words. Each other control has two arcs or four corners, and what is on is a closed red ring. |
 | eightbit | yellow is what is on, rust is a wall | a door with no arch: a square frame, and a second one in it. Each other control here has the top of a window. Yellow is what is on, and the hue is the wall. |
 | tube | the signal is what is wrong, held or on now | a shaft: two frames, one in the other, and a line from each corner to the next: what one gives to it falls into the depth. No other control has two frames. |
 

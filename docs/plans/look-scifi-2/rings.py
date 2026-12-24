@@ -102,8 +102,6 @@ def svg(cls, *inside, box="-100 -100 200 200", more=""):
     return f"<svg class=\"{cls}\" viewBox=\"{box}\"{more} aria-hidden=\"true\">{''.join(inside)}</svg>"
 
 
-CHARGE = '<i class="charge"></i>'
-HOLD = '<i class="echo"></i>'  # the second, thin pair of arcs of a held word
 
 
 def lamp():
@@ -117,8 +115,8 @@ def markup():
     out = {
         "button": f'''<div class="air keys">
   <i class="cut">{big}</i>
-  <button data-el="button" class="hold start">{HOLD}<i class="charge"></i></button>
-  <button data-el="button" class="hold left">{HOLD}</button><button data-el="button" class="hold right">{HOLD}</button>
+  <button data-el="button" class="hold charge start"></button>
+  <button data-el="button" class="hold left"></button><button data-el="button" class="hold right"></button>
   <button data-el="button" class="play">{play}</button>
 </div>''',
     }
@@ -129,7 +127,7 @@ def markup():
     item = lambda c: f'<button data-el="item" class="{c}"></button>'
     out["choice"] = f'''<div class="air picks">
   <div data-el="choice" class="one">{fan}{item("way w1")}{item("way w2")}{item("way w3")}</div>
-  <div data-el="choice" class="set">{"".join(f'<button data-el="item" class="hold">{HOLD}</button>' for _ in range(3))}</div>
+  <div data-el="choice" class="set">{"".join(f'<button data-el="item" class="hold"></button>' for _ in range(3))}</div>
 </div>'''
     out["switch"] = '<div class="air arms">\n' + "\n".join(f'  <button data-el="switch" class="arm">{lamp()}<i class="lead"></i></button>' for _ in range(3)) + "\n</div>"
     # a slider is a piece of a very large ring: 200 wide, radius 230
@@ -163,8 +161,8 @@ def markup():
     # a stack of rings on one axis, seen from the side: they go apart for the hand
     stack = [svg("plate p1", circle(98, "faint"), path(ticks(88, 95, 7.500)), circle(84)), svg("plate p2", bars(78, 14, 40, .35), circle(66), circle(96, "faint")), svg("plate p3", path(arc(88, 14, 166) + arc(88, 194, 346), "mark"), circle(74), path(ticks(60, 70, 30))), svg("plate p4", circle(58, "lens"), circle(58), bars(44, 9, 24, .4), circle(22, "tri"))]
     out["sheet"] = f'''<div class="air store">
-  <button data-el="opener" class="opener hold">{HOLD}</button><i class="stack">{"".join(stack)}<i class="axis"></i></i>
-</div><dialog data-el="sheet" class="panel">{svg("ring crest", circle(99), path(ticks(88, 95, 6)), bars(78, 11, 60, .35, 180, 268), circle(66, "faint"))}<i class="lock"></i><h2 data-el="heading" class="title"></h2><div data-el="body" class="text"><p data-el="text"></p><label data-el="label"></label><input data-el="field" class="write"><button data-el="next" class="hold next">{HOLD}</button></div><button data-el="close" class="hold done">{HOLD}<i class="charge"></i></button></dialog>'''
+  <button data-el="opener" class="opener hold"></button><i class="stack">{"".join(stack)}<i class="axis"></i></i>
+</div><dialog data-el="sheet" class="panel">{svg("ring crest", circle(99), path(ticks(88, 95, 6)), bars(78, 11, 60, .35, 180, 268), circle(66, "faint"))}<i class="lock"></i><h2 data-el="heading" class="title"></h2><div data-el="body" class="text"><p data-el="text"></p><label data-el="label"></label><input data-el="field" class="write"><button data-el="next" class="hold next"></button></div><button data-el="close" class="hold charge done"></button></dialog>'''
     knob = svg("knob", circle(92, "far"), path(arc(66, 18, 162) + arc(66, 198, 342), "apart"), path(arc(66, 4, 176) + arc(66, 184, 356), "shut"), path("M-24 0H24", "mark"), path("M0 -24V24", "mark post"))
     told = svg("ring mix", circle(98, "faint"), path(ticks(86, 93, 7.500)), bars(74, 12, 48, .35, 0, 235), circle(60), bars(48, 12, 32, .35, 0, 150), circle(34, "faint"))
     fold = lambda more: f'<details data-el="disclosure" class="fold"><summary data-el="summary" class="head">{knob}<i class="lead"></i></summary><div data-el="body" class="told"><i class="stem"></i>{more}</div></details>'
@@ -187,16 +185,16 @@ def markup():
     cross = '<i class="cross"></i>'
     out["toast"] = f'''<div data-el="toast"><div data-el="note" class="note">{svg("lamp said", circle(92, "far"), path(arc(64, 5, 175) + arc(64, 185, 355), "shut"), circle(22, "core"))}<span data-el="text"></span><button data-el="action" class="undo"></button><button data-el="close" class="shut-of">{cross}</button></div></div>
 <div class="air caster">
-  <button data-el="opener" class="opener">{svg("ring wave", circle(99, "faint"), path(ticks(88, 94, 7.500)), bars(78, 13, 48, .3, 8, 172), bars(78, 13, 48, .3, 188, 352), circle(62, "lens"), circle(62))}</button>
+  <button data-el="opener" class="opener">{svg("ring wave", circle(99, "faint"), path(ticks(94, 97, 7.500)), bars(88.5, 7, 48, .3, 8, 172), bars(88.5, 7, 48, .3, 188, 352))}</button>
 </div>'''
     # the group "Form" of the board: the input of the sheet and the held word, in the states of an app
     line = lambda more="", cls="": f'  <div data-el="field" class="form-line"><label data-el="label"></label><input data-el="input" class="write{cls}">{more}</div>\n'
     form = lambda *lines: f'<div class="air"><div class="form">\n{"".join(lines)}</div></div>'
-    key = lambda cls="", more=HOLD: f'<button data-el="button" class="hold{cls}">{more}</button>'
+    key = lambda cls="": f'<button data-el="button" class="hold{cls}"></button>'
     out["text-field"] = form(line(), line(), line('<p data-el="error" class="form-wrong"></p>'))
     out["typed-fields"] = form(line(), line(), line(cls=" form-area"))
     out["fixed-fields"] = form(line(), line())
-    out["form-buttons"] = form(f'  <div class="form-keys">{key()}{key(" form-quiet", "")}{key(more=HOLD + CHARGE)}{key(more=HOLD + CHARGE)}</div>\n')
+    out["form-buttons"] = form(f'  <div class="form-keys">{key()}{key(" form-quiet")}{key(" charge")}{key(" charge")}</div>\n')
     for part, text in out.items():
         (LOOK / "markup" / f"{part}.html").write_text(text + "\n", "utf-8")
     print(sum(len(t) for t in out.values()), "bytes of markup")
