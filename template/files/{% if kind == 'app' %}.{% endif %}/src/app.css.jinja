@@ -1,0 +1,33 @@
+{% if look == 'none' -%}
+/* The first page: native elements, and the values of tokens.css. Yours. */
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--ks-bg); color: var(--ks-fg); font: 1rem/1.5 var(--ks-font-text); accent-color: var(--ks-accent); }
+main, header { display: grid; gap: 16px; }
+main { max-width: 34rem; margin: 0 auto; padding: 32px 16px calc(32px + env(safe-area-inset-bottom)); }
+h1 { font: 700 2rem/1.15 var(--ks-font); overflow-wrap: anywhere; }
+.lead, output { color: var(--ks-muted); }
+:focus-visible { outline: 3px solid var(--ks-accent); outline-offset: 2px; }
+
+button { min-height: 48px; padding: 0 24px; border: var(--ks-border) solid var(--ks-line); border-radius: var(--ks-radius); background: var(--ks-surface); color: inherit; font: inherit; touch-action: manipulation; }
+button[aria-pressed="true"] { border-color: transparent; background: var(--ks-accent); color: var(--ks-on-accent); }
+[data-part="slider"], details { padding: 0 16px; border: var(--ks-border) solid var(--ks-line); border-radius: var(--ks-radius); background: var(--ks-surface); }
+[data-part="slider"] { display: grid; grid-template-columns: 1fr auto; padding-top: 12px; }
+[data-part="slider"] input { grid-column: 1 / -1; width: 100%; height: 48px; margin: 0; }
+summary { padding: 12px 0; cursor: pointer; }
+details > div { padding-bottom: 14px; }
+{%- else -%}
+/* The first page: the ground and the type come from look/look.css. Yours. */
+main, header { display: grid; gap: 16px; }
+main { max-width: 34rem; margin: 0 auto; padding: 32px 16px calc(32px + env(safe-area-inset-bottom)); }
+h1 { font: inherit; font-size: 2rem; line-height: 1.15; overflow-wrap: anywhere; }
+.lead { font-size: 1rem; line-height: 1.5; }
+/* A drawing of the look fills its tile, so the tile has the size. */
+.cell { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); height: 226px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+{%- endif %}
+{%- if 'stage' in engines %}
+canvas { width: 100%; height: 200px;{% if look == 'none' %} color: var(--ks-accent);{% endif %} }
+{%- endif %}
+{%- if 'clock' in engines or 'pitch' in engines %}
+#say { min-height: 1.5em; }
+{%- endif %}

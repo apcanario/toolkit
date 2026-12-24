@@ -1,4 +1,4 @@
-"""The template: fast checks of its files, then one real product (copy, verify, update, adopt).
+"""The template: fast checks of its files, then one real page (copy, verify, update, adopt) and one real app.
 
 The second part needs copier==9.19.1, git, npm and Chromium; it is skipped where copier is not installed.
 """
@@ -9,11 +9,13 @@ import pathlib
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FILES = ROOT / "template" / "files"
+APP = FILES / "{% if kind == 'app' %}.{% endif %}"      # what only an app gets
 
 
 def load(name, path):
@@ -77,9 +79,59 @@ class Files(unittest.TestCase):
         for pattern in skip:
             self.assertTrue(pattern.startswith("/") or "/" in pattern, pattern)
 
+    def page_gate(self):
+        """.agent/gate.toml as a page gets it."""
+        text = (FILES / ".agent" / "gate.toml.jinja").read_text(encoding="utf-8")
+        text = re.sub(r"(?s)\{% if kind == 'app' %\}(.*?)(?:\{% else %\}(.*?))?\{% endif %\}", lambda m: m[2] or "", text)
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        path = pathlib.Path(tmp.name) / "gate.toml"
+        path.write_text(text, encoding="utf-8")
+        return str(path)
+
+    def test_the_questions_name_each_engine_and_each_look(self):
+        """An engine that is new in engines/ goes in copier.yml and gets its line in src/main.ts."""
+        text = (ROOT / "copier.yml").read_text(encoding="utf-8")
+        asked = lambda name: re.search(rf"(?m)^{name}:\n(?:  .*\n)*?  choices: \[(.*)\]", text)[1].split(", ")
+        engines = sorted(p.name for p in (ROOT / "engines").iterdir() if (p / f"{p.name}.js").is_file())
+        self.assertEqual(asked("engines"), engines)
+        self.assertEqual(asked("look"), ["none", *sorted(p.parent.name for p in (ROOT / "ui" / "fronts").glob("*/app.toml"))])
+        main = (APP / "src" / "main.ts.jinja").read_text(encoding="utf-8")
+        for name in engines:
+            self.assertRegex(main, rf"from '\.\./engines/{name}[.{{]")
+
+    def test_a_look_becomes_the_css_of_a_page_and_its_words_can_be_read(self):
+        sys.path[:0] = [str(ROOT / "tokens"), str(ROOT / "ui")]
+        import contrast
+        import take
+        tasks = load("tasks", ROOT / "template" / "tasks.py")
+        for front in sorted((ROOT / "ui" / "fronts").glob("*/app.toml")):
+            name = front.parent.name
+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
+                repo = pathlib.Path(tmp)
+                tasks.take_look(repo, name)
+                self.assertEqual(take.check(repo / "look"), [])
+                css = (repo / "look" / "look.css").read_text(encoding="utf-8")
+                self.assertNotIn(":host", css)
+                for font in re.findall(r"url\((fonts/[^)]+)\)", css):
+                    self.assertTrue((repo / "look" / font).is_file(), font)
+                self.assertTrue(list((repo / "look").glob("fonts/*.txt")), "the licence of the fonts")
+                ground, text = re.search(r"body \{ margin: 0; background: var\(--([\w-]+)\); color: var\(--([\w-]+)\)", css).groups()
+                base, mode = re.findall(r"(?s):root(?:\[data-mode=\"\w+\"\])? \{\n(.*?)\n\}", css)[:2]
+                for block in (base, mode + "\n" + base):
+                    rgb = [[int(re.search(rf"--{n}: #(\w{{6}});", block)[1][i:i + 2], 16) / 255 for i in (0, 2, 4)] for n in (ground, text)]
+                    self.assertGreaterEqual(contrast.ratio(*rgb), 4.5, f"{ground} and {text}")
+                (repo / "look" / "look.css").write_text("mine", encoding="utf-8")
+                with self.assertRaises(SystemExit):      # a file that was edited is not written over
+                    tasks.take_look(repo, name)
+
+    def test_the_icons_of_a_page_and_of_an_app_are_the_same(self):
+        for icon in (FILES / "www").glob("icon*"):
+            self.assertEqual(icon.read_bytes(), (APP / "public" / icon.name).read_bytes(), icon.name)
+
     def test_a_change_of_the_token_file_alone_runs_the_checks(self):
         gate = load("gate", ROOT / "gate" / "gate.py")
-        cfg = gate.load_config(str(FILES / ".agent" / "gate.toml"))
+        cfg = gate.load_config(self.page_gate())
         self.assertEqual(gate.make_plan(cfg, ["design/tokens.json"])["kind"], "force")
         for docs in (["design/README.md"], ["design/look.toml"], ["design/DESIGN.md", "backlog/03-design.md"]):
             self.assertEqual(gate.make_plan(cfg, docs)["kind"], "nothing", docs)
@@ -167,12 +219,14 @@ class Files(unittest.TestCase):
             self.assertEqual(board.next_item(items, now)["id"], "02-plan")
 
 
-@unittest.skipUnless(importlib.util.find_spec("copier"), "copier is not installed (pip install copier==9.19.1)")
-class Product(unittest.TestCase):
-    """One scratch product, made once. The tests run in the order of their names."""
+class Scratch(unittest.TestCase):
+    """A scratch product, made once from the whole toolkit as it is here. A class of tests says which one (`answers`)."""
+    answers = None
 
     @classmethod
     def setUpClass(cls):
+        if not cls.answers:
+            raise unittest.SkipTest("no product of its own")
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
         cls.top = pathlib.Path(tmp.name)
@@ -187,7 +241,7 @@ class Product(unittest.TestCase):
         cls.sh(cls.template, "git", "init", "-q", "-b", "main")
         cls.commit_template("first")
         cls.repo = cls.top / "scratch"
-        cls.copy(cls.repo, "-d", "name=scratch", "-d", "title=Scratch Product", "-d", "description=A scratch product.")
+        cls.copy(cls.repo, *(w for a in cls.answers for w in ("-d", a)))
         cls.sh(cls.repo, "git", "commit", "-q", "--allow-empty", "-m", "init")
         cls.commit("first")
 
@@ -223,11 +277,20 @@ class Product(unittest.TestCase):
         self.assertIn(old, text)
         path.write_text(text.replace(old, new, 1), encoding="utf-8")
 
+
+@unittest.skipUnless(importlib.util.find_spec("copier"), "copier is not installed (pip install copier==9.19.1)")
+class Product(Scratch):
+    """One page. The tests run in the order of their names."""
+    answers = ("name=scratch", "title=Scratch Product", "description=A scratch product.")
+
     def test_1_the_first_commit_passes_the_gate_and_the_tests(self):
         tree = self.sh(self.repo, "git", "rev-list", "--max-parents=0", "HEAD").strip()
         out = self.sh(self.repo, "sh", "scripts/guard/verify.sh", "--base", tree)
         self.assertIn("verify: OK", out)
         self.assertIn("2 passed", self.sh(self.repo, "npm", "run", "page"))
+        self.assertIn("kind: page", self.read(".copier-answers.yml"))
+        for name in ("src", "public", "lib", "index.html", "vite.config.ts", "tsconfig.json", "tools/taken.mjs", ".gitattributes"):
+            self.assertFalse((self.repo / name).exists(), name)       # what only an app has
         here = self.sh(self.repo, "sh", "scripts/guard/run.sh", "here")
         for words in ("phase plan", "02-plan", "Paste: Attach the repo"):
             self.assertIn(words, here)
@@ -321,6 +384,88 @@ class Product(unittest.TestCase):
         self.assertIn("PLANTED AGAIN.", (old / "design/README.md").read_text(encoding="utf-8"))
         self.assertEqual((old / "docs/CHANGELOG.md").read_text(encoding="utf-8").count("Project template updated to"), 1)
         self.assertIn("docs: OK", self.sh(old, "sh", "scripts/guard/docs-check.sh", "--base", "HEAD"))
+
+
+@unittest.skipUnless(importlib.util.find_spec("copier"), "copier is not installed (pip install copier==9.19.1)")
+class App(Scratch):
+    """One app with each engine, a look and Android. The tests run in the order of their names."""
+    engines = ("clock", "haptics", "pitch", "random", "sound-start", "stage", "wake-lock")
+    answers = ("kind=app", "name=scratch", "title=Scratch App", f"engines=[{', '.join(engines)}]", "look=rcl", "targets=[web, android]")
+
+    def test_1_the_first_commit_passes_the_gate(self):
+        first = self.sh(self.repo, "git", "rev-list", "--max-parents=0", "HEAD").strip()
+        self.assertIn("verify: OK", self.sh(self.repo, "sh", "scripts/guard/verify.sh", "--base", first))
+        steps = {n: s["result"] for n, s in json.loads(self.read(".gate/ledger.json")).items()}
+        self.assertEqual(steps, dict.fromkeys(("typecheck", "unit", "page", "release"), "pass"))
+        for name in self.engines:
+            self.assertTrue((self.repo / "engines" / f"{name}.js").is_file(), name)
+        self.assertFalse((self.repo / "www").exists())
+        self.assertTrue((self.repo / "android").is_dir())
+        self.assertNotIn("dress:", self.read("index.html"))
+        self.assertIn('class="planet"', self.read("index.html"))          # the drawing of rcl
+        self.assertNotIn("www/", self.read("backlog/04-slice-1.md") + self.read("tools/icons.mjs") + self.read("AGENTS.md"))
+        kept = json.loads(re.search(r"const FILES = (\[.*?\]);", self.read("dist/sw.js"))[1])
+        built = {"./" + p.relative_to(self.repo / "dist").as_posix() for p in (self.repo / "dist").rglob("*") if p.is_file()}
+        self.assertEqual({*kept, "./sw.js"}, {*built, "./"})
+
+    def test_2_the_first_script_has_no_type_error_with_any_engines(self):
+        import itertools
+        import jinja2
+        text = jinja2.Environment(keep_trailing_newline=True).from_string((APP / "src/main.ts.jinja").read_text(encoding="utf-8"))
+        at = self.repo / "src" / "each"
+        at.mkdir()
+        try:
+            sets = [c for n in range(len(self.engines) + 1) for c in itertools.combinations(self.engines, n)]
+            for i, some in enumerate(sets):
+                body = text.render(name="x", engines=some, targets=["web"] if i % 2 else ["web", "android"])
+                (at / f"m{i}.ts").write_text(body.replace("'../", "'../../").replace("'./settings", "'../settings"), encoding="utf-8")
+            self.assertEqual(len(sets), 128)
+            self.sh(self.repo, "npx", "tsc")
+        finally:
+            shutil.rmtree(at)
+
+    def test_3_the_gate_finds_each_fault(self):
+        main = "src/main.ts"
+        faults = {                                             # the step of the gate, a file, what it gets, what the gate says
+            "a type error": ("typecheck", main, "level.value = 5;\n", "error TS2322"),
+            "an enum": ("typecheck", main, "enum Way { Up }\nconsole.log(Way.Up);\n", "error TS1294"),
+            "an engine that was edited": ("unit", "engines/pitch.js", "// mine\n", "engines/pitch.js: edited by hand"),
+            "a look that was edited": ("unit", "look/look.css", "/* mine */\n", "look/look.css: edited by hand"),
+            "a file that is not in the build": ("page", main, "void fetch('./notes.json');\n", "/notes.json: 404, not in the build"),
+        }
+        (self.repo / "src" / "notes.json").write_text("{}", encoding="utf-8")       # it is there, and the build does not see it
+        for name, (step, path, more, says) in faults.items():
+            with self.subTest(name):
+                before = (self.repo / path).read_bytes()
+                (self.repo / path).write_bytes(before + more.encode())
+                try:
+                    out = self.sh(self.repo, "python3", ".agent/gate.py", "run", "--base", "HEAD", "--only", step, "--report", ".gate/report.json", ok=False)
+                finally:
+                    (self.repo / path).write_bytes(before)
+                self.assertIn(says, out)
+                self.assertIn('"passed": false', out)
+                self.assertEqual(self.sh(self.repo, "git", "status", "--porcelain"), "?? src/notes.json\n")
+        (self.repo / "src" / "notes.json").unlink()
+
+    def test_4_an_update_brings_the_tools_and_never_writes_in_src(self):
+        own = ("index.html", "src/main.ts", "src/app.css", "public/icon.svg", "tests/page.spec.mjs")
+        for name in own:
+            (self.repo / name).write_text("OURS", encoding="utf-8")
+        (self.repo / "src" / "settings.ts").unlink()
+        self.commit("ours")
+        copies = {p: p.read_bytes() for f in ("lib", "engines", "look") for p in (self.repo / f).rglob("*") if p.is_file()}
+        for name in own:
+            path = next(p for p in (APP / name, APP / f"{name}.jinja") if p.is_file())
+            path = self.template / path.relative_to(ROOT)
+            path.write_text("PLANTED", encoding="utf-8")
+        self.change(self.template / APP.relative_to(ROOT), "tools/build.mjs", "// Writes dist/", "// PLANTED TOOL. Writes dist/")
+        self.commit_template("planted")
+        self.sh(self.repo, "python3", "-m", "copier", "update", "--trust", "--defaults", "--quiet", "--vcs-ref", "HEAD")
+        for name in own:
+            self.assertEqual(self.read(name), "OURS", name)
+        self.assertFalse((self.repo / "src" / "settings.ts").exists())       # a file that you delete stays deleted
+        self.assertIn("PLANTED TOOL", self.read("tools/build.mjs"))
+        self.assertEqual({p: p.read_bytes() for p in copies}, copies)
 
 
 if __name__ == "__main__":

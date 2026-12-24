@@ -68,6 +68,69 @@ def release(repo):
         (repo / name).write_bytes((TOOLKIT / "release" / src).read_bytes().replace(b"\r\n", b"\n"))
 
 
+# The ground of a page, where the role `ground` is not the colour that the words stand on: in esc it is a pool of light on the gradient of --b1.
+GROUND = {"esc": "b1"}
+
+
+def copies(repo, engines, look):
+    """An app takes lib/, engines/ and look/ from the commit of this toolkit, each with its lock."""
+    sys.path.insert(0, str(TOOLKIT / "ui"))
+    import take
+    parts = sorted(p.stem for p in (TOOLKIT / "ui" / "lib").glob("*.js") if p.stem != "core")
+    take.take(parts, repo / "lib")
+    if engines:
+        take.take(engines, repo / "engines", engines=True)
+    if look != "none":
+        take_look(repo, look)
+
+
+def take_look(repo, name):
+    """look/: one look of ui/fronts/ for a page. Its CSS was written for a shadow root (`:host`): here the root is <html>."""
+    import json
+    sys.path.insert(0, str(TOOLKIT / "ui"))
+    import take
+    front, into = f"ui/fronts/{name}", repo / "look"
+    there = take.git(TOOLKIT, "ls-tree", "-r", "--name-only", "HEAD", "--", front + "/").decode().splitlines()
+    if not there:
+        sys.exit(f"template: no look {name} in ui/fronts/")
+    if into.exists() and (bad := take.check(into)):
+        sys.exit("template: look/ was changed by hand, nothing was written: " + "; ".join(bad))
+    body = {p[len(front) + 1:]: take.git(TOOLKIT, "show", f"HEAD:{p}") for p in there}
+    css = "".join(body[n].decode().replace("\r\n", "\n") for n in ("design/tokens.css", "components.css"))
+    css = re.sub(r":host\(((?:[^()]|\([^()]*\))*)\)", r":root\1", css).replace(":host", ":root")
+    roles = json.loads(body["roles.json"])
+    text = next(f for f in re.findall(r"[;{]\s*font:\s*([^;}]+)", css) if f.strip() != "inherit")      # the type of its ground
+    css += (f"\n/* The page itself, from roles.json. */\nbody {{ margin: 0; background: var(--{GROUND.get(name, roles['ground'])}); color: var(--{roles['text']}); font: {text.strip()}; }}\n"
+            f"canvas {{ color: var(--{roles['accent']}); }}\n")
+    files = {"look.css": css.encode(), **{n: b for n, b in body.items() if n.startswith(("markup/", "fonts/", "LICENSE"))}}
+    if into.exists():
+        for old in take.locked(into)["files"]:                    # another look: the files of the last one go
+            (into / old).unlink()
+    for n, b in files.items():
+        (into / n).parent.mkdir(parents=True, exist_ok=True)
+        (into / n).write_bytes(b)
+    commit = take.git(TOOLKIT, "rev-parse", "HEAD").decode().strip()
+    lock = {"repo": take.REPO, "path": front, "commit": commit, "files": {n: take.sha(b) for n, b in sorted(files.items())}}
+    (into / "lock.json").write_bytes((json.dumps(lock, indent=2) + "\n").encode())
+
+
+def first_page(repo, look):
+    """Day one of an app: each part of index.html stands in the drawing of the look, and the board names the folders of an app."""
+    sys.path.insert(0, str(TOOLKIT / "ui" / "gallery"))
+    from board_still import dress
+    page = repo / "index.html"
+
+    def cell(m):
+        bare, drawn = (re.sub(r"\s*\n\s*", "", s) for s in (m[2], (repo / "look" / "markup" / f"{m[1]}.html").read_text(encoding="utf-8")))
+        return f'    <div class="cell">{dress(bare, drawn)}</div>\n'
+    if look != "none":
+        text = re.sub(r"(?s) *<!--dress:([\w-]+)-->\n(.*?) *<!--/dress-->\n", cell, page.read_text(encoding="utf-8"))
+        page.write_text(text, encoding="utf-8", newline="\n")
+    for name, old, new in (("03-design.md", "www/tokens.css", "src/"), ("04-slice-1.md", "www/, tests/", "src/, index.html, tests/")):
+        item = repo / "backlog" / name
+        item.write_text(item.read_text(encoding="utf-8").replace(old, new), encoding="utf-8", newline="\n")
+
+
 def changelog(repo):
     """`paths.changelog` of the profile, else docs/CHANGELOG.md."""
     try:
@@ -123,11 +186,14 @@ def after(repo, adopt):
 
 
 def main(argv):
-    operation, options = argv[0], dict(a.lstrip("-").split("=", 1) for a in argv[1:])
+    operation, options = argv[0], dict(a.lstrip("-").split("=", 1) for a in argv[1:] if "=" in a)
     adopt, android = options.get("adopt") == "True", options.get("android") == "True"
     repo = pathlib.Path.cwd()
     if operation == "after":
         return after(repo, adopt)
+    if operation == "look":                     # in the folder of an app: the same look at the commit of this clone, or another one
+        take_look(repo, argv[1])
+        return 0
     if operation == "nightly":
         flows(repo, add=LATER, only=LATER)      # an old repo has no picture workflow, and does not get one here
         profile = repo / ".agent" / "profile.toml"      # the reason for "no nightly run" goes with it
@@ -151,6 +217,9 @@ def main(argv):
         if adopt:
             return 0
         flows(repo)
+        if options.get("kind") == "app":
+            copies(repo, [e for e in options["engines"].split(",") if e], options["look"])
+            first_page(repo, options["look"])
         run(sys.executable, ".agent/board.py", "view")
         run("npm", "install", "--no-fund", "--no-audit")
         if android:
