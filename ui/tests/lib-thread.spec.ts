@@ -164,6 +164,14 @@ test('other data: what is open stays open when the year is still there; a wrong 
   await expect(page.locator('[data-item="a"]')).toHaveAttribute('aria-current', 'true');
   expect(await w(page, "(() => { try { thread.fill(part, { items: [{ id: 1, date: 'May', name: 'x' }] }); } catch (e) { return e.message; } })()")).toContain('May is no date');
 });
+test('the examples of the guide work when they are copied: the data stands in the markup', async ({ page }) => {
+  for (const [file, count] of Object.entries({ 'thread.diary.html': 5, 'thread.bad-day.html': 1 })) {
+    await page.unrouteAll();
+    await page.route('http://example.test/**', r => { const path = new URL(r.request().url()).pathname.slice(1); return path === 'page.html' ? r.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="en"><title>x</title><style>${read('lib/instruments/thread.css')} .box { width: 360px; height: 480px }</style><div class="box">${read(`lib/instruments/${file}`)}</div><script type="module">import './lib/instruments/thread.js'; import { mount } from './lib/core.js'; mount(document);</script></html>` }) : r.fulfill({ contentType: TYPES[path.split('.').pop()!], body: read(path) }); });
+    await page.goto('http://example.test/page.html');
+    await expect(page.locator('[data-open]'), file).toHaveCount(count);
+  }
+});
 test('data-controlled: a tap only says it', async ({ page }) => {
   await open(page, { attrs: 'data-controlled' });
   await year(page, 2019).click();

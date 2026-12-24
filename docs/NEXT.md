@@ -3,7 +3,7 @@
 **Data sphere and timeline thread (2026-12-24, step I7):** `ui/lib/instruments/sphere.js`, `thread.js`, page `docs/plans/i7/world.html`.
 - Pedro plays the page on a phone: does the ball feel like the one of rcl, is each ball a thing, and which look is the weakest.
 - rcl can take both with `ui/take.py sphere thread`. Its own code has no list for keys and a screen reader; these have one.
-- The guides (`<part>.guide.json`) of the older parts are not written: `ui/test_world.py` has their names. The plan for the public documentation decides the fields.
+- The guides (`<part>.guide.json`) of the older parts are not written: `ui/test_world.py` has their names. The form is part 2 of the plan of the design system; its check (`ui/guide-check.mjs`) is another row.
 - The portfolio takes the board again: all files of the board together, `board_data.js` is new.
 - Not seen: a real phone, above all the frames of the ball with 3,000 points (here the browser paints with no graphics card); a screen reader, a pen, Firefox.
 

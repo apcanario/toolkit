@@ -321,6 +321,14 @@ test('the words are of the app: another language, with its own plural', async ({
   expect(await words(page)).toEqual(['Ash', 'Trees, 3 ligações', 'a']);
   await expect(page.getByRole('listbox', { name: 'Ligado a Ash' })).toHaveCount(1);
 });
+test('the examples of the guide work when they are copied: the data stands in the markup', async ({ page }) => {
+  for (const [file, count] of Object.entries({ 'sphere.garden.html': 36, 'sphere.bad-shops.html': 3 })) {
+    await page.unrouteAll();
+    await page.route('http://example.test/**', r => { const path = new URL(r.request().url()).pathname.slice(1); return path === 'page.html' ? r.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="en"><title>x</title><style>${read('lib/instruments/sphere.css')} .box { width: 360px; height: 480px }</style><div class="box">${read(`lib/instruments/${file}`)}</div><script type="module">import './lib/instruments/sphere.js'; import { mount } from './lib/core.js'; mount(document);</script></html>` }) : r.fulfill({ contentType: TYPES[path.split('.').pop()!], body: read(path) }); });
+    await page.goto('http://example.test/page.html');
+    await expect(page.locator('[role="option"]'), file).toHaveCount(count);
+  }
+});
 test('data-controlled: a tap and a key only say it, and the app chooses', async ({ page }) => {
   await open(page, { still: true, attrs: 'data-controlled' });
   await front(page, 'a');

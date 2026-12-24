@@ -2,7 +2,7 @@
 
 ## 2026-12-24 — Step I7: the data sphere and the timeline thread (no version)
 - `ui/lib/instruments/sphere.js` and `thread.js`, with layout, contract and bare markup, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. What the ball is in each look: part 10 of `docs/plans/2026-12-23-components.md`.
-- `ui/lib/instruments/<part>.guide.json`: when to use a part, when not, how much data it bears, its words, what goes wrong. These two have one; the older parts have none yet.
+- `ui/lib/instruments/<part>.guide.json`: when to use a part, when not and what instead, what the app must give, its limits, with examples that work when they are copied. These two have one; the older parts have none yet.
 - On the switchboard: two more instruments, with the data of a garden (`ui/gallery/board_data.js`). A site that copies the board needs `board_data.js`, `board_build.py`, `board_instruments.js`, `board_compare.js` and `board.json` together.
 - `docs/plans/i7/world.html`: the page for the phone. `docs/plans/i7/faults.mjs`: planted faults, each found.
 
