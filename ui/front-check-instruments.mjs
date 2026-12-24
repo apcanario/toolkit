@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DRAWN, FOCUS_AREA, ROUND, SHAPE, grow, inClip, lineOf, noComments, places, read, said, snapper, weak, whole } from './front-check-shared.mjs';
+import { DRAWN, FOCUS_AREA, ROUND, SHAPE, WRITES, grow, inClip, lineOf, noComments, noWords, outside, places, read, said, snapper, weak, whole } from './front-check-shared.mjs';
 import { change, changed, greyed } from './front-check-pixels.mjs';
 
 const UI = dirname(fileURLToPath(import.meta.url)), LIB = join(UI, 'lib', 'instruments');
@@ -46,8 +46,12 @@ export function readInstruments(front, names, notes) {
     if (words) say('markup words', `instruments/${part}.html has words of its own: "${words.slice(0, 40)}"`);
     if (/<script|\son\w+=/i.test(markup)) say('state write', `instruments/${part}.html has a script`);
     if (js !== null && !/export const look\b/.test(js)) { say('script', `instruments/${part}.js does not export look`); continue; }
+    if (js) for (const [pattern, what] of WRITES) for (const m of noWords(js).matchAll(pattern)) say('state write', `instruments/${part}.js:${lineOf(noWords(js), m.index)} "${m[0].trim()}": ${what}; a look reads the state and never writes it`);
     if (part === one || names.find(n => partOf(bareOf(n)) === one) === part) {
-      for (const m of text.replace(/(?:-webkit-)?mask[\w-]*\s*:[^;}]*/g, s => ' '.repeat(s.length)).matchAll(/:[^;{}]*?(#[0-9a-f]{3,8})\b/gi)) if (!/^#(?:0{3,8}|f{3,8})$/i.test(m[1])) say('colour', `${short}:${lineOf(text, m.index)} ${m[1]} is no token of the look: it stays the same in the other mode`);
+      // black and white are a shade and a light, also when one sees through them
+      const plain = text.replace(/(?:-webkit-)?mask[\w-]*\s*:[^;}]*/g, s => ' '.repeat(s.length));
+      for (const m of plain.matchAll(/(?<=:[^;{}]*)(?:#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\([^)]*\))/gi)) if (!/^(?:#(?:000|fff)[0-9a-f]?|#(?:0{6}|f{6})(?:[0-9a-f]{2})?|rgba?\(\s*(?:0[\s,]+0[\s,]+0|255[\s,]+255[\s,]+255)\b.*)$/i.test(m[0])) say('colour', `${short}:${lineOf(text, m.index)} ${m[0]} is no token of the look: it stays the same in the other mode`);
+      for (const [line, selector, bad] of outside(text)) say('root selector', `${short}:${line} "${selector}": a look lives in :host, it does not reach ${bad}`);
       for (const m of text.matchAll(/url\(\s*["']?(?!data:|#)([^"')]+)/g)) say('import', `${short}:${lineOf(text, m.index)} ${m[1]}: an instrument draws with no file of its own`);
     }
     // a name of the library that this instrument gets from the look: in its own CSS, from a class of its markup, or from a token
@@ -92,8 +96,8 @@ export async function instrument(tab, job) {
   const box = await tab.do('cell'), clip = grow(box, 0), area = clip.width * clip.height, portrait = job.page ? (await tab.png(clip, 2)).toString('base64') : null, rest = await tab.shot(clip);
 
   // the words, on what is behind them
-  const told = new Set();
-  for (const { t, reason } of await weak(tab, await tab.do('words'), clip)) if (!told.has(t.name + t.large)) { told.add(t.name + t.large); say('contrast', reason, { state: 'rest', element: t.name, box: t.rect }); }
+  const told = new Set(), readable = async state => { for (const { t, reason } of await weak(tab, await tab.do('words'), clip)) if (!told.has(t.name + t.large + t.on)) { told.add(t.name + t.large + t.on); say('contrast', reason, { state, element: t.name, box: t.rect }); } };
+  await readable('rest');
   await snap();
 
   // an instrument that came after this file: what is above holds for each; its states and its hand are not known here
@@ -110,7 +114,7 @@ export async function instrument(tab, job) {
     await play('Put', selector, 0, name, null);
   }
   for (const [a, b, what] of await play('Pairs')) {
-    const one = async state => { const r = await play('Show', state); await wait(40); const c = grow(r, 0); if (!seen.some(s => s.state === state)) await keep(state, r); return [await tab.shot(c), r]; }, [p, r] = await one(a), [q] = await one(b);
+    const one = async state => { const r = await play('Show', state); await wait(40); const c = grow(r, 0); if (!seen.some(s => s.state === state)) { await keep(state, r); await readable(state); } return [await tab.shot(c), r]; }, [p, r] = await one(a), [q] = await one(b);
     if (greyed(p, q) < Math.max(DRAWN, p.w * p.h * .005)) { say('state', `${what}: with no colour the two are the same drawing`, { state: `${a} and ${b}`, element: r.name, box: r }); await snap(); }
     await play('Show', null);
   }
@@ -134,21 +138,31 @@ export async function instrument(tab, job) {
     await play('Focus', null);
   }
 
-  // the hand. Pictures say how much of it one sees; boxes say that nothing moves under it
+  // the hand. Pictures say how much of it one sees; boxes say that nothing moves under it. The words of what is hit are read first, while nothing goes
+  await play('Rest', 3000);
+  await play('Down', false);
+  await wait(50);
+  await readable('down');
+  await play('Up');
+  // from here all that moves does so in its own time
+  await tab.do('still', false);
   await play('Rest', 3000);
   const still = await tab.shot(clip), hit = async many => {
-    const at = await play('Down', many);
-    let now, seen = 0;
-    // a light can be between two moments of its way when the picture is taken
-    for (let i = 0; i < 4 && seen < SEEN; i++) { await wait(50); now = await tab.shot(clip); seen = changed(still, now, whole(clip), 16); }
-    return { at, now, share: changed(still, now, whole(clip), 60) / area, seen };
+    const at = await play('Down', many), out = { at, share: 0, seen: 0, far: 0 };
+    // a light is between two moments of its way in each picture: the most of some counts
+    for (const pause of [40, 60, 120, 200]) {
+      await wait(pause);
+      const now = await tab.shot(clip);
+      out.share = Math.max(out.share, changed(still, now, whole(clip), 60) / area); out.seen = Math.max(out.seen, changed(still, now, whole(clip), 16));
+      if (part === 'handpan') out.far = Math.max(out.far, away(still, now, at.map(r => inClip(r, clip))) / area);
+    }
+    return out;
   };
   const one = await hit(false);
   if (one.seen < SEEN) say('state', 'one does not see the finger', { state: 'down', element: one.at[0].name, box: one.at[0] });
   await snap();
   if (part === 'handpan') {
-    const far = away(still, one.now, one.at.map(r => inClip(r, clip))) / area;
-    if (far > FAR) say('quiet', `one hit changes ${said(far * 100)} % of the tile far from its field, not less than ${FAR * 100} %: a hit is at its field, thin, and gone soon`, { state: 'down', element: one.at[0].name, box: one.at[0] });
+    if (one.far > FAR) say('quiet', `one hit changes ${said(one.far * 100)} % of the tile far from its field, not less than ${FAR * 100} %: a hit is at its field, thin, and gone soon`, { state: 'down', element: one.at[0].name, box: one.at[0] });
     await snap();
   }
   await play('Up');
@@ -170,7 +184,6 @@ export async function instrument(tab, job) {
   // less motion: nothing goes from place to place
   if (tab.cdp && first) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await tab.do('still', false);
     await play('Down', true);
     await wait(30);
     for (const m of (await tab.do('moving')).filter((m, i, list) => GOES.test(m.property) && list.findIndex(n => n.name === m.name && n.property === m.property) === i)) say('motion', `${m.property} moves for ${m.ms} ms with prefers-reduced-motion`, { state: 'down', element: m.name });

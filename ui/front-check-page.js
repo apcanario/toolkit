@@ -18,12 +18,15 @@ const LOOK = [lib, frame, front].map(sheetOf);
 if (played) LOOK.unshift(sheetOf(played.lib)), LOOK.push(sheetOf(played.css));
 const STILL = sheetOf(each('transition: none !important; animation-duration: 0s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; caret-color: transparent !important;') + ':host { transition: none !important; }');
 const PLAIN = 'text-shadow: none !important;', WORDS = `*, *::before, *::after, *::placeholder`;
+const BAR = 'text-decoration: line-through solid currentcolor 1em !important; text-decoration-skip-ink: none !important;';
 const VIEW = {
   look: null,
   // the words are gone: what is behind them
   bare: sheetOf(`${WORDS} { ${PLAIN} -webkit-text-fill-color: transparent !important; text-decoration-color: transparent !important; } *::placeholder { color: transparent !important; }`),
   // a bar in the colour of the words, with each opacity that is on them: what the ink of the words is at each point
-  bars: sheetOf(`${WORDS} { ${PLAIN} } * { text-decoration: line-through solid currentcolor 1em !important; text-decoration-skip-ink: none !important; } *::placeholder { text-decoration: line-through solid currentcolor 1em !important; }`),
+  // only on the element that holds the words: the bar of a parent would lie under that of its child, and a child that one can see through would look strong. "inner": words in an element that has words itself
+  bars: sheetOf(`${WORDS} { ${PLAIN} text-decoration: none !important; } [data-words="outer"] { ${BAR} } input::placeholder, textarea::placeholder { ${BAR} }`),
+  inner: sheetOf(`${WORDS} { ${PLAIN} text-decoration: none !important; } [data-words="inner"] { ${BAR} }`),
   // words that are cut out of a background: the same place with no background
   uncut: sheetOf(`${WORDS} { ${PLAIN} } [data-cut-words] { background: none !important; -webkit-text-fill-color: transparent !important; }`),
 };
@@ -99,7 +102,9 @@ function words(from = cell) {
       for (const c of clip) { l = Math.max(l, c.x); t = Math.max(t, c.y); right = Math.min(right, c.x + c.w); b = Math.min(b, c.y + c.h); }
       const ink = letters(el, s, r, text), cut = /text/.test(s.backgroundClip);
       if (cut) put(el, 'data-cut-words', '');
-      out.push({ text, name: nameOf(el), ink: { ...ink, x: l, w: right - l }, size, large: size >= 24 || (size >= 18.66 && +s.fontWeight >= 700), full: r, on: ['[data-now]', '[aria-pressed="true"], [aria-checked="true"], [aria-selected="true"], [aria-current="true"]'].map((s, i) => el.closest(s) && ['now', 'on'][i]).filter(Boolean).join(', '), rect: { x: l, y: t, w: right - l, h: b - t }, off: !!el.closest(':disabled, [aria-disabled="true"]') || !!el.closest('label')?.control?.disabled, el, cut });
+      const inner = !!el.parentElement?.closest('[data-words]') && cell.contains(el.parentElement.closest('[data-words]'));
+      put(el, 'data-words', inner ? 'inner' : 'outer');
+      out.push({ text, name: nameOf(el), ink: { ...ink, x: l, w: right - l }, size, large: size >= 24 || (size >= 18.66 && +s.fontWeight >= 700), full: r, inner, on: ['[data-now]', '[aria-pressed="true"], [aria-checked="true"], [aria-selected="true"], [aria-current="true"]'].map((s, i) => el.closest(s) && ['now', 'on'][i]).filter(Boolean).join(', '), rect: { x: l, y: t, w: right - l, h: b - t }, off: !!el.closest(':disabled, [aria-disabled="true"]') || !!el.closest('label')?.control?.disabled, el, cut });
     }
   };
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {
@@ -273,6 +278,8 @@ async function around(on) {
   const now = sides(), stays = now.filter((s, i) => { const was = before.sides[i]; return was && Math.abs(was.off) > 8 && Math.sign(s.off) === Math.sign(was.off) && Math.abs(s.off - was.off) < Math.abs(s.off + was.off); });
   return { stays: stays.map(s => ({ name: s.name, box: s.box, side: s.off < 0 ? 'left' : 'right' })), fits: fit().filter(f => !before.fits.has(f.reason.replace(/\d+/g, '#'))) };
 }
+/** Words of the part that nobody sees while the part is there: a look moves words, and takes none away. */
+const gone = () => all('[data-el]').filter(el => [...el.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && !el.closest('[hidden], dialog:not([open]), [popover]:not(:popover-open), details:not([open]) > :not(summary)') && !words(el).some(w => w.el === el && w.rect.w > 2 && w.rect.h > 2)).map(el => ({ name: nameOf(el), text: el.textContent.trim().slice(0, 40), box: box(el) }));
 /** Selectors that this browser does not know: it drops the whole rule and says nothing. A prefix of another browser is no mistake. */
 function dropped(css) {
   const out = [], text = css.replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' ')).replace(/@(?:font-face|property)[^{]*\{[^{}]*\}/g, m => m.replace(/[^\n]/g, ' ')).replace(/@(?:-webkit-)?keyframes[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, m => m.replace(/[^\n]/g, ' '));
@@ -344,9 +351,9 @@ const check = window.check = {
   range: () => { const el = cell.querySelector('[type="range"]'); value(el, el.max); return fits(cell, cell); },
   // back to how the part comes
   plain: () => { for (const el of all('[type="range"]')) value(el, el.defaultValue); const error = cell.querySelector('[data-el="error"]'); if (error) error.hidden = true; },
-  face, dropped, turn: around, longer, wrongFill, steps: () => all('[data-el="step"]').map(box),
-  // dressed(): an instrument with the layout of the library, and no look
-  library, live, box, nameOf, all, dressed: () => { root.adoptedStyleSheets = [...LOOK.slice(0, 3), STILL, check.under]; }, root, holder: cell, host, asked: () => asked,
+  face, dropped, gone, turn: around, longer, wrongFill, steps: () => all('[data-el="step"]').map(box),
+  // bare: an instrument with the layout of the library, and no look
+  library, live, box, nameOf, all, bare: { html: bare, sheets: [...LOOK.slice(0, 3), STILL], mount }, root, holder: cell, host, asked: () => asked,
 };
 
 // ---- front.js: it draws, and writes no state -------------------------------------------------------------------------------------------

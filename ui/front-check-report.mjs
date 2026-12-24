@@ -28,7 +28,7 @@ export const WORDS = {
   place: ['Something of the instrument moved', 'The places, the sizes and the gestures belong to the part, so a hand that knows one look knows all. Take the size, the place and the transform out, and draw in the box: ::before, ::after, a background.'],
   quiet: ['The hit is too loud', 'A hit is at its field, thin, and gone soon. Draw a line and not a plane, and nothing far from the finger.'],
   'library name': ['A name that the library uses', 'Give your custom property another name.'],
-  json: ['The token file is broken', 'Look at the line that the message names: a comma too many or too few, or a quote. The colours are checked when the file can be read.'],
+  json: ['A file cannot be read', 'Look at the line that the message names: a comma too many or too few, or a quote. What depends on the file is checked when it can be read.'],
   dropped: ['A rule that does nothing', 'Write the selector in another way. ::before and ::after do not stand inside :is(), :where(), :not() or :has(): write one selector for each.'],
   script: ['The part does not start', 'Read the message: it is the first error of the script or of the markup.'],
   'k- name': ['A name of the old kit', 'Give it a name of your own.'],
@@ -71,7 +71,7 @@ img { display: block; width: 100%; height: auto; } .shot { position: relative; m
 code { font: 14px/1.4 ui-monospace, monospace; overflow-wrap: anywhere; } pre { overflow-x: auto; padding: 10px; border: 1px solid var(--rule); font: 13px/1.6 ui-monospace, monospace; } .bad { color: var(--bad); } .face { font-size: 34px; }
 .pair, .self { display: grid; gap: 12px; } .pair { grid-template-columns: 1fr 1fr; } .states { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 6px 0 20px; } .states figure { max-width: 100%; } .self { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); margin-top: 16px; } .self figure { align-self: end; } .self img { display: inline-block; width: 50%; }
 </style></head><body>
-<header><h1>${safe(name)}: ${n ? `${n} ${n === 1 ? 'fault' : 'faults'} to repair` : 'no fault'}</h1><p>${parts.length} parts, light and dark, on screens from 320 to 1920 px, from left to right and from right to left, with short words and long ones.${n ? ' Begin at the top: one repair in the tokens can take many faults away.' : ' A check sees what can be measured. If the look is good, only a person can say.'}</p>${notes.length ? `<ul>${notes.map(t => `<li>${safe(t)}</li>`).join('')}</ul>` : ''}</header>
+<header><h1>${safe(name)}: ${n ? `${n} ${n === 1 ? 'fault' : 'faults'} to repair` : 'no fault'}</h1><p>${parts.length} parts, light and dark, on screens from 320 to 1920 px${result.full ? ', from left to right and from right to left, with short words and long ones' : ''}.${n ? ' Begin at the top: one repair in the tokens can take many faults away.' : ' A check sees what can be measured. If the look is good, only a person can say.'}</p>${notes.length ? `<ul>${notes.map(t => `<li>${safe(t)}</li>`).join('')}</ul>` : ''}</header>
 ${groups}
 <section><h2>The look as it is</h2>${self}</section>
 ${all ? `<section><h2>Each control in each state</h2>${all}</section>` : ''}

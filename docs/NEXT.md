@@ -1,7 +1,7 @@
 # Next
 
 **A look by somebody else (2026-12-24, step DS-4):** `ui/docs/pages/make-a-look.md`, `ui/concepts/starter/`, `ui/front-check.md`, page `docs/plans/ds-4/theming.html`.
-- `ui/front-known.json` has 118 lines. 57 are right to left, one for a part of a look: most are the slider (its fill begins at the wrong end) and the pager (its arrows). Who repairs a look takes its lines out.
+- `ui/front-known.json` has 128 lines. 57 are right to left, one for a part of a look: most are the slider (its fill begins at the wrong end) and the pager (its arrows). Who repairs a look takes its lines out.
 - A new drawing in one of the 14 looks must turn round and hold long words, or the CI is red: the rules hold for new parts too. A new standard part needs its drawing in `ui/concepts/starter/` too, or `missing` is red. A new instrument is a note there, and no fault.
 - A new instrument in `ui/lib/instruments/`: its states go into `STATES` of `ui/front-check-instruments.mjs`, and its hand into the file beside it. Until then the check says that it does not know them.
 - For the review of the looks (DS-0), from WebKitGTK 2.52: in minimal, fantasy and scifi the hint and the error of the field lie on each other (`:has(.wrong:not([hidden]))` does not follow the change there, `:has(> .wrong:not([hidden]))` does); in scifi and eightbit a slider that is off looks as at rest. These are in no list, for CI does not run it.

@@ -5,7 +5,8 @@
 - `ui/docs/pages/make-a-look.md`: the recipe. Level 1, a tint: five decisions. Level 2, a look: twelve decisions, the rule of the instruments, the rule of the signature.
 - `ui/front-check.mjs <folder> --all`, for a folder anywhere on the disk: the instruments with the bare part as the model, "a tint, not a look" against the looks of this repo, one run in WebKit, the licence of each typeface, right to left, words 40 % longer, and `<name>-check.html` with a picture of each fault, its repair in words, and each control in each state. `--part` takes an instrument too. `--page <file>`.
 - `ui/front-check-live.py <folder>`: all parts of a look live, in one file.
-- For the looks of this repo `right to left`, `long words`, `licence`, `token`, `json` and `dropped` run in CI too. `ui/front-known.json` has the 118 faults of the day: 57 right to left, 39 long words, 22 others. Without `--all` nothing changes for a folder outside the repo (`design/`).
+- For the looks of this repo `right to left`, `long words`, `licence`, `token`, `json` and `dropped` run in CI too. `ui/front-known.json` has the 128 lines of the day: 57 right to left, 39 long words, 32 others. A folder outside the repo gets the new rules only with `--all` (`design/` calls it without).
+- Two holes of the old check, repaired for all: words that one can see through (`rgb(… / .3)`) were measured in the full ink of their parent, and an empty `components.css` passed.
 - The page of the check says its charset: "♭" was measured as three other letters before.
 - `docs/plans/ds-4/`: `theming.html`, two looks that fresh makers invented with the recipe alone, and `webkitgtk.mjs`, the check in the WebKit of Ubuntu.
 

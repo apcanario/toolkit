@@ -36,7 +36,7 @@ A line is: look, part, mode, state, rule, element, reason. Your look is also com
 | `mode` | light and dark are the same picture | pixels of the tile, and of the open sheet or note |
 | `motion` | with reduced motion something moves: all but opacity, colours and shadows | the transitions and animations that the browser starts in each state |
 | `fit` | words are cut or lie on each other, a control leaves its tile, a long sheet does not scroll, a note covers `--foot`, the field moves when its error shows | boxes at screens of 320, 360, 390, 1000 and 1920 px, in the tiles of the board |
-| `missing` | a file, a part, or an element of a part is not there | the markup against `lib/parts/<part>.html` |
+| `missing` | a file, a part, or an element of a part is not there, `components.css` is empty, or nobody sees the words of the part | the markup against `lib/parts/<part>.html`; the last one not for a folder from outside without `--all` |
 | `markup words` | the markup has words of its own | |
 | `root selector`, `import`, `k- name`, `network` | `:root`, `html`, `body`; `@import` or a file outside the folder; a name of the old kit; a request | the files, and each request of the page |
 | `state write` | `front.js` writes ARIA, `value`, `hidden`, `open`, the focus | its text, and what changes when it starts |
@@ -46,8 +46,8 @@ A line is: look, part, mode, state, rule, element, reason. Your look is also com
 | `long words` | words that are 40 % longer are cut or lie on each other | as `fit`, at 360 and 1000 px |
 | `licence` | a face has no licence beside it; a reserved name has no note where the file is from (a file in `fonts/` with the name and a line `From <address>`); a font file that nothing uses | the files |
 | `dropped` | the browser does not know a selector, so it leaves the whole rule out | each selector of `components.css` |
-| `json` | the token file cannot be read | |
-| `token` | `hex` and the three numbers of a colour differ: only the numbers count | the file |
+| `json` | `design/tokens.json`, `roles.json` or `app.toml` cannot be read | |
+| `token` | `hex` and the three numbers of a colour differ: only the numbers count; a colour is written as something else than `#rrggbb`; `roles.json` names a token that is not there | the files |
 | `contract`, `library style` | the check does not know a state of `lib/parts/*.json`; `lib.css` has a look | |
 
 **The instruments.** The model is the part with the layout of the library and with no look, so the rules hold for a look that nobody knows.
@@ -58,10 +58,11 @@ A line is: look, part, mode, state, rule, element, reason. Your look is also com
 | `hit size` | something lies over a target and takes the finger |
 | `quiet` | one hit changes more than 1 % of the tile far from its field, or a hand more than 20 % (touch pad 12 %, harmony pad 50 %) |
 | `state` | one does not see the finger, the value, or "off"; two states differ in colour alone: on, off, now, waiting, the first of a beat |
-| `focus`, `contrast`, `mode`, `fit`, `missing`, `markup words` | as for a part |
+| `contrast` | as for a part: at rest, on, now, waiting, and under a finger |
+| `focus`, `mode`, `fit`, `missing`, `markup words`, `root selector`, `state write` | as for a part |
 | `motion` | it does not come to rest 4 s after the hand; with less motion something goes from place to place |
 | `library name` | the look gives a value to a custom property that the library writes for this instrument (`--size`, `--at`) |
-| `colour` | a colour in the CSS that is no token, but for black and white |
+| `colour` | a colour in the CSS that is no token (`#…`, `rgb()`, `hsl()`), but for black and white |
 
 An instrument that a look does not draw is a note and no fault.
 
@@ -82,4 +83,4 @@ An instrument that a look does not draw is a note and no fault.
 
 **Known faults.** `ui/front-known.json` holds the faults that were there on the day that a rule came, so CI stops new ones. A line that is repaired fails until it is out of the list. A run says nothing about a line whose part it did not look at. `right to left` and `long words` have one line for each part. A look from outside begins with no list.
 
-**It does not see:** Firefox; if a look is good; if an icon that means a direction turns, but for the pager; if opening is smooth; if "chosen" differs in more than its colour; a card or a row that holds a control; what `front.js` writes later through words that it builds.
+**It does not see:** Firefox; a colour by its name (`crimson`); a focus line that a shadow covers; words that left their plate; a rule with a wrong value; if a look is good; if an icon that means a direction turns, but for the pager; if opening is smooth; if "chosen" differs in more than its colour; a card or a row that holds a control; what `front.js` writes later through words that it builds.

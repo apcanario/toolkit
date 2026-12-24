@@ -6,7 +6,7 @@
 // One line per fault, then a summary. Exit 0: no fault. 1: faults. 2: it could not run.
 import { chromium, webkit } from '@playwright/test';
 import { execFile } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { cpus, tmpdir } from 'node:os';
 import { basename, dirname, extname, join, normalize, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -14,7 +14,7 @@ import { promisify } from 'node:util';
 import { INSTRUMENTS, instrument, readInstruments } from './front-check-instruments.mjs';
 import { WORDS, report } from './front-check-report.mjs';
 import { change, changed, decode, edge, mark, turned } from './front-check-pixels.mjs';
-import { AT, DRAWN, FOCUS_AREA, ROUND, SCREEN, SHAPE, grow, inClip, lineOf, noComments, places, read, said, snapper, weak, whole } from './front-check-shared.mjs';
+import { AT, DRAWN, FOCUS_AREA, ROUND, SCREEN, SHAPE, WRITES, grow, inClip, lineOf, noComments, noWords, outside, places, read, said, snapper, weak, whole } from './front-check-shared.mjs';
 
 const run = promisify(execFile), UI = dirname(fileURLToPath(import.meta.url)), LIB = join(UI, 'lib');
 export const MODES = ['light', 'dark'];
@@ -50,22 +50,15 @@ export function contract(lib = LIB) {
 
 // ---- rules that read the files -----------------------------------------------------------------------------------------------------------------
 
-const STATE_NAME = 'aria-[\\w-]+|role|tabindex|hidden|open|disabled|value|checked|selected|data-(?:at|count|mode|el|part|value|many|controlled)';
-const WRITES = [
-  [new RegExp(`\\b(?:set|remove|toggle)Attribute(?:NS)?\\(\\s*(?:null\\s*,\\s*)?['"\`](?:${STATE_NAME})['"\`]`, 'g'), 'an attribute of state'],
-  [/\.(?:aria[A-Z]\w*|role|tabIndex|hidden|open|disabled|value|valueAsNumber|checked|selected|indeterminate|readOnly)\s*(?:[-+*/|&?]{0,2}=(?!=)|\+\+|--)/g, 'a property of state'],
-  [/\.dataset\.(?:at|count|mode|el|part|value|many|controlled)\s*(?:[-+*/|&?]{0,2}=(?!=)|\+\+|--)/g, 'data of a part'],
-  [/\.(?:focus|blur|click|showModal|show|close|requestClose|showPopover|hidePopover|togglePopover|dispatchEvent|setCustomValidity|setRangeText|stepUp|stepDown|reset)\s*\(/g, 'a call that changes the state or the focus'],
-];
 const NAMES = /--ks?-[\w-]+|(?<=\.)k-[\w-]+|(?<=class="(?:[^"]*\s)?)k-[\w-]+/g;
 
 /** Each face that the look brings has its licence beside it. A licence that keeps a name for itself wants a note that says where the file comes from: a changed font may not have that name. */
 const plainName = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 function licences(folder, css, say) {
-  const dir = join(folder, 'fonts'), files = existsSync(dir) ? readdirSync(dir) : [], texts = files.filter(f => /\.(?:txt|md)$|^(?:OFL|LICEN[CS]E|COPYING)/i.test(f)).map(f => ({ f, text: readFileSync(join(dir, f), 'utf8') }));
+  const dir = join(folder, 'fonts'), files = existsSync(dir) ? readdirSync(dir, { recursive: true, withFileTypes: true }).filter(f => f.isFile()).map(f => relative(dir, join(f.parentPath, f.name))) : [], texts = files.filter(f => /\.(?:txt|md)$|^(?:OFL|LICEN[CS]E|COPYING)/i.test(f)).map(f => ({ f, text: readFileSync(join(dir, f), 'utf8') }));
   const papers = texts.filter(t => /licen[cs]e/i.test(t.text)), told = new Set(), used = new Set();
   for (const [, body] of css.matchAll(/@font-face\s*\{([^}]*)\}/g)) {
-    const family = body.match(/font-family:\s*["']?([^"';]+)/)?.[1].split('/').at(-1).trim() ?? '', sources = [...body.matchAll(/url\(\s*["']?([^"')]+)/g)].map(m => m[1]);
+    const family = body.match(/font-family:\s*["']?([^"';]+)/)?.[1].split('/').at(-1).trim() ?? '', sources = [...body.matchAll(/url\(\s*["']?([^"')]+)/g)].map(m => { try { return decodeURIComponent(m[1]); } catch { return m[1]; } });
     for (const url of sources) used.add(basename(url));
     if (told.has(family) || !sources.length) continue;
     told.add(family);
@@ -74,25 +67,36 @@ function licences(folder, css, say) {
     if (!paper) { say('licence', `the typeface "${family}" (${sources[0].slice(0, 60)}) has no licence beside it: no text file in fonts/ names it`, { face: sources[0] }); continue; }
     const kept = paper.text.match(/with Reserved Font Name[s:]*\s*["'“]?([^"'”.,\n(]+)/i)?.[1].trim();
     // the paper itself is no note: a note has a line that begins with "From" or "Source"
-    if (kept && plainName(family).startsWith(plainName(kept)) && !texts.some(t => /^\W*(?:from|source)\b.*(?:https?:|@|npm)/im.test(t.text) && plainName(t.text).includes(plainName(kept)))) say('licence', `the licence of "${family}" keeps the name "${kept}" for itself: fonts/ has no note that says where the file comes from and if it was changed`, { face: sources[0] });
+    if (kept && plainName(family).startsWith(plainName(kept)) && !texts.some(t => /^\W*(?:from|source)\b.*(?:https?:|@|npm|\w\.[a-z]{2,}\b)/im.test(t.text))) say('licence', `the licence of "${family}" keeps the name "${kept}" for itself: fonts/ has no note that says where the file comes from and if it was changed`, { face: sources[0] });
   }
-  for (const f of files) if (/\.(?:woff2?|ttf|otf)$/i.test(f) && !used.has(f)) say('licence', `fonts/${f} is a font that no @font-face uses: take it out`, {});
+  for (const f of files) if (/\.(?:woff2?|ttf|otf)$/i.test(f) && !used.has(basename(f))) say('licence', `fonts/${f} is a font that no @font-face uses: take it out`, {});
 }
 /** The build reads the three numbers of a colour. A hand changes "hex", and nothing happens. */
 function spelling(json, say) {
-  let doc; try { doc = JSON.parse(json); } catch { return; } // the build says what is wrong
-  for (const [set, tiers] of Object.entries(doc?.sets ?? {})) for (const group of Object.values(tiers)) for (const [name, token] of Object.entries(group)) {
+  let doc; try { doc = JSON.parse(json); } catch { return; } // it is told as a broken file
+  for (const [set, tiers] of Object.entries(doc?.sets ?? {})) for (const group of Object.values(tiers ?? {})) for (const [name, token] of Object.entries(group ?? {})) {
     const v = token?.$value;
+    if (token?.$type === 'color' && typeof v === 'string' && !/^(?:#(?:[0-9a-f]{3}){1,2}|\{.*\})$/i.test(v)) say('token', `design/tokens.json: ${set}, ${name} is "${v}": write a colour as "#rrggbb"`);
     if (token?.$type !== 'color' || !v?.hex || !v.components) continue;
     const is = `#${v.components.map(c => Math.round(c * 255).toString(16).padStart(2, '0')).join('')}`;
     if (is !== v.hex.toLowerCase()) say('token', `design/tokens.json: ${set}, ${name} says "${v.hex}", but its three numbers are ${is}, and those count. Write only "$value": "${v.hex}"`);
   }
 }
 
+/** The four roles are names of tokens: the live page and the switchboard read them. */
+function roles(folder, say) {
+  const text = read(join(folder, 'roles.json')), tokens = read(join(folder, 'design/tokens.json')) ?? '';
+  if (text === null) return;
+  let own; try { own = JSON.parse(text); } catch (e) { return say('json', `roles.json cannot be read: ${e.message}`); }
+  for (const role of ['ground', 'text', 'accent', 'line']) if (!own?.[role]) say('token', `roles.json does not say which token is the "${role}"`); else if (!new RegExp(`"${String(own[role]).replace(/\W/g, '\\$&')}"\\s*:`).test(tokens)) say('token', `roles.json: the "${role}" is "${own[role]}", and design/tokens.json has no such token`);
+}
+
 function readFront(folder, parts, full = false) {
   const look = basename(folder), faults = [], say = (rule, reason, more = {}) => faults.push({ look, rule, reason, ...more });
-  const css = read(join(folder, 'components.css')), script = read(join(folder, 'front.js')), markup = {}, broken = new Set();
+  const raw = read(join(folder, 'components.css')), css = raw && noComments(raw), script = read(join(folder, 'front.js')), markup = {}, broken = new Set();
   for (const file of ['components.css', 'design/tokens.json', 'roles.json', 'app.toml']) if (!existsSync(join(folder, file))) say('missing', `${file} is not there`);
+  if (raw !== null && !css.trim()) say('missing', 'components.css is empty: nothing is drawn');
+  if (full) roles(folder, say);
 
   for (const part of parts) {
     const html = read(join(folder, 'markup', `${part}.html`)), bare = places(readFileSync(join(LIB, 'parts', `${part}.html`), 'utf8'));
@@ -108,7 +112,7 @@ function readFront(folder, parts, full = false) {
     if (/<script|\son\w+=/i.test(markup[part])) say('state write', `markup/${part}.html has a script`, { part });
   }
 
-  const texts = [['components.css', css && noComments(css)], ['front.js', script && noComments(script).replace(/(^|[^:'"`\w])\/\/.*$/gm, '$1')], ['design/tokens.json', read(join(folder, 'design/tokens.json'))], ...parts.map(p => [`markup/${p}.html`, markup[p]])].filter(([, t]) => t);
+  const texts = [['components.css', css], ['front.js', script && noWords(script)], ['design/tokens.json', read(join(folder, 'design/tokens.json'))], ...parts.map(p => [`markup/${p}.html`, markup[p]])].filter(([, t]) => t);
   for (const [file, text] of texts) {
     const all = (pattern, rule, reason) => { for (const m of text.matchAll(pattern)) say(rule, `${file}:${lineOf(text, m.index)} ${reason(m[0].trim())}`); };
     all(file.endsWith('.json') ? /--ks?-[\w-]+|"ks?-[\w-]+"/g : NAMES, 'k- name', m => `"${m}" is a name of the old kit`);
@@ -120,13 +124,7 @@ function readFront(folder, parts, full = false) {
   if (css) {
     const text = texts[0][1];
     for (const m of text.matchAll(/@import\b[^;]*;?/g)) say('import', `components.css:${lineOf(text, m.index)} @import: a look has no shared file`);
-    // what stands before a "{" and is no at-rule is a selector; words in quotes and in [attributes] are not names of elements
-    for (const m of text.matchAll(/([^{};]+)\{/g)) {
-      const selector = m[1].trim().replace(/"[^"]*"|'[^']*'|\[[^\]]*\]/g, s => ' '.repeat(s.length));
-      if (selector.startsWith('@') && !selector.startsWith('@scope')) continue;
-      const bad = selector.match(/:root\b|(?<![\w.#:-])(?:html|body)(?![\w-])/);
-      if (bad) say('root selector', `components.css:${lineOf(text, m.index + m[0].indexOf(m[1].trim()))} "${m[1].trim().replace(/\s+/g, ' ').slice(0, 60)}": a look lives in :host, it does not reach ${bad[0]}`);
-    }
+    for (const [line, selector, bad] of outside(text)) say('root selector', `components.css:${line} "${selector}": a look lives in :host, it does not reach ${bad}`);
   }
   if (css && full) licences(folder, css, say);
   if (full) spelling(read(join(folder, 'design/tokens.json')), say);
@@ -148,7 +146,7 @@ async function readTokens(front, tmp) {
   await Promise.all([
     front.json && run('node', [join(UI, '..', 'tokens', 'build.mjs'), tokens, out]).then(() => { front.tokens = readFileSync(out, 'utf8'); }, e => faults.push({ look, rule: 'missing', reason: `design/tokens.json does not build: ${String(e.stderr || e.message).trim().split('\n').at(-1)}` })),
     // Node reads no TOML; Python 3.11 does, and the board needs it too
-    existsSync(join(folder, 'app.toml')) && run('python3', ['-c', 'import sys, tomllib, json; print(json.dumps(tomllib.load(open(sys.argv[1], "rb")), default=str))', join(folder, 'app.toml')]).then(({ stdout }) => { front.app = JSON.parse(stdout); front.purpose = front.app.same_on_purpose ?? {}; }, e => faults.push({ look, rule: 'missing', reason: `app.toml cannot be read: ${String(e.stderr).trim().split('\n').at(-1)}` })),
+    existsSync(join(folder, 'app.toml')) && run('python3', ['-c', 'import sys, tomllib, json; print(json.dumps(tomllib.load(open(sys.argv[1], "rb")), default=str))', join(folder, 'app.toml')]).then(({ stdout }) => { front.app = JSON.parse(stdout); front.purpose = front.app.same_on_purpose ?? {}; }, e => faults.push({ look, rule: front.full ? 'json' : 'missing', reason: `app.toml cannot be read: ${String(e.stderr).trim().split('\n').at(-1)}` })),
   ]);
   for (const [key, why] of Object.entries(front.purpose)) {
     const [part, ...rest] = key.split('.'), state = rest.join('.');
@@ -211,7 +209,9 @@ class Tab {
     if (!await this.page.evaluate(() => window.ready)) throw new Error(this.noise.map(n => n.reason).join('; ') || 'the page did not start');
     await this.do('size', 173, TILE_HIGH);
   }
-  async png(clip, scale = 1) { return this.cdp ? Buffer.from((await this.cdp.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: scale === 1, clip: { ...clip, scale } })).data, 'base64') : this.page.screenshot({ clip }); }
+  async png(clip, scale = 1) {
+    if (!(clip.width > 0 && clip.height > 0)) throw new Error('what should be in the picture has no size');
+    return this.cdp ? Buffer.from((await this.cdp.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: scale === 1, clip: { ...clip, scale } })).data, 'base64') : this.page.screenshot({ clip }); }
   do(name, ...args) { return this.page.evaluate(([n, a]) => window.check[n](...a), [name, args]); }
   async shot(clip) { return decode(await this.png(clip)); }
   /** The look, or the page with no words, or with bars for words. */
@@ -344,6 +344,7 @@ async function look(tab, job) {
   for (const { name, box } of await tab.do('hiddenShown')) say('state', 'it is hidden, and it has a box: the look shows it', { state: 'hidden', element: name, box });
   await contrast(await tab.do('words'), tileClip, 'as it opens');
   for (const f of await tab.do('hits')) say('hit size', f.reason, { element: f.name, box: f.box });
+  if (front.full) for (const g of await tab.do('gone')) say('missing', `nobody sees the words "${g.text}"`, { state: 'rest', element: g.name, box: g.box });
   await snap();
   await states();
 
@@ -458,6 +459,8 @@ export async function check(folders, { parts: only, jobs = Math.min(8, Math.max(
   if (only?.some(p => !known.includes(p))) throw new Error(`no such part: ${only.filter(p => !known.includes(p)).join(', ')}`);
   const parts = standard.filter(p => wanted.includes(p)), played = INSTRUMENTS.filter(p => wanted.includes(p));
   for (const f of folders) if (!existsSync(f)) throw new Error(`no such folder: ${f}`);
+  const twice = folders.map(f => basename(resolve(f))).find((n, i, list) => list.indexOf(n) !== i);
+  if (twice) throw new Error(`two folders have the name ${twice}: look at one after the other`);
   const fronts = folders.map(f => readFront(resolve(f), parts, all || inside(resolve(f)))), names = new Set(fronts.map(f => f.folder));
   for (const front of fronts) readInstruments(front, played, notes);
   // a new look is compared with the looks that are there, also when they are not asked for; one from outside with those of this repo too
@@ -470,12 +473,12 @@ export async function check(folders, { parts: only, jobs = Math.min(8, Math.max(
     await Promise.all([...fronts, ...others].map(f => readTokens(f, tmp)));
     const list = [], second = [];
     for (const front of [...fronts, ...others]) for (const part of parts) {
-      if (front.broken.has(part) || !front.css) continue;
+      if (front.broken.has(part) || !front.css?.trim()) continue;
       if (others.includes(front)) chrome && list.push({ front, part, mode: MODES[0], stylesOnly: true });
       else if (chrome) for (const mode of modes) list.push({ front, part, mode, first: mode === MODES[0], page });
       if (!others.includes(front) && safari) second.push({ front, part, mode: MODES[0], first: true, page, engine: 'WebKit' });
     }
-    for (const front of fronts) for (const part of played) if (front.played[part] && front.css) {
+    for (const front of fronts) for (const part of played) if (front.played[part] && front.css?.trim()) {
       if (chrome) for (const mode of modes) list.push({ front, part, mode, first: mode === MODES[0], page, does: instrument });
       if (safari) second.push({ front, part, mode: MODES[0], first: true, page, engine: 'WebKit', does: instrument });
     }
@@ -485,11 +488,16 @@ export async function check(folders, { parts: only, jobs = Math.min(8, Math.max(
     const inOrder = [...list, ...second];
     const work = async (list, browser, close) => {
       try {
-        const tab = await Tab.open(browser);
+        let tab = await Tab.open(browser);
         for (let job = list.shift(); job; job = list.shift()) {
           const { look: name } = job.front;
-          try { const r = await (job.does ?? look)(tab, job); job.faults = r.faults; if (!job.engine) results.set(`${job.front.folder} ${job.part} ${job.mode}`, r); }
-          catch (e) { job.faults = [{ look: name, part: job.part, mode: job.mode, rule: 'script', reason: `the part could not be checked: ${String(e.message).split('\n')[0]}` }]; await tab.page.goto('about:blank').catch(() => {}); }
+          // one that hangs costs its own time and not that of all
+          let late; const limit = new Promise((_, no) => { late = setTimeout(no, 90_000, new Error('it was not ready after 90 s')); });
+          try { const r = await Promise.race([(job.does ?? look)(tab, job), limit]); job.faults = r.faults; if (!job.engine) results.set(`${job.front.folder} ${job.part} ${job.mode}`, r); }
+          catch (e) { job.faults = [{ look: name, part: job.part, mode: job.mode, rule: 'script', reason: `the part could not be checked: ${String(e.message).split('\n')[0]}` }]; if (/90 s/.test(e.message)) { await tab.page.context().close().catch(() => {}); tab = await Tab.open(browser); } else await tab.page.goto('about:blank').catch(() => {}); }
+          clearTimeout(late);
+          // a look that is only here to be compared has no faults in this run
+          if (job.stylesOnly && job.faults.length) { notes.push(`${name}, ${job.part}: not compared, for it does not start`); job.faults = []; }
         }
         await tab.page.context().close();
       } finally { if (close) await browser.close(); }
@@ -516,7 +524,7 @@ export async function check(folders, { parts: only, jobs = Math.min(8, Math.max(
       const { asked, found } = parts.map(p => results.get(`${front.folder} ${p} ${modes[0]}`)?.face).find(Boolean) ?? { asked: [] };
       if (asked.length && found !== asked[0]) notes.push(`${front.look}: the typeface "${asked[0]}" is not on this machine. The words were measured in ${found ? `"${found}"` : 'a general one of the browser'}: on another machine they can be wider`);
     }
-    shares = compare(fronts, others, parts, results, faults, notes, all);
+    shares = compare(fronts, others, parts, results, faults, notes, all, only === undefined);
     if (page) {
       const browser = given ?? await launch(), tab = await Tab.open(browser);
       for (const f of faults) if (f.twin) { await tab.load(f.twin, f.part, MODES[0]); f.beside = { look: f.twin.look, png: (await tab.png(grow(await tab.do('cell'), 0), 2)).toString('base64') }; }
@@ -539,11 +547,12 @@ export async function check(folders, { parts: only, jobs = Math.min(8, Math.max(
   const out = merge(kept).sort((a, b) => order(a)[0] - order(b)[0] || order(a)[1] - order(b)[1]);
   const portraits = page ? fronts.flatMap(front => [...parts, ...played].flatMap(part => modes.map(mode => ({ look: front.look, part, mode, png: results.get(`${front.folder} ${part} ${mode}`)?.portrait })))).filter(p => p.png) : undefined;
   const states = page ? fronts.flatMap(front => [...parts, ...played].map(part => ({ look: front.look, part, seen: results.get(`${front.folder} ${part} ${modes[0]}`)?.seen ?? [] }))) : undefined;
-  return { looks: fronts.map(f => f.look), parts: [...parts, ...played.filter(p => fronts.some(f => f.played[p]))], faults: out, alike: shares, notes, ...page && { portraits, states, folders: Object.fromEntries(fronts.map(f => [f.look, f.folder])) }, seconds: (Date.now() - began) / 1000 };
+  return { looks: fronts.map(f => f.look), parts: [...parts, ...played.filter(p => fronts.some(f => f.played[p]))], faults: out, alike: shares, notes, full: fronts.every(f => f.full), ...page && { portraits, states, folders: Object.fromEntries(fronts.map(f => [f.look, f.folder])) }, seconds: (Date.now() - began) / 1000 };
 }
 
 /** Each look beside each other one. Most parts are those of one other look: that is a tint of it, in other colours or another face, and it is said one time and in words. */
-function compare(fronts, others, parts, results, faults, notes, all) {
+function compare(fronts, others, parts, results, faults, notes, all, whole) {
+  // whole: all parts were looked at. From two of them nobody can say that a look is a tint
   const shares = [], every = [...fronts, ...others], of = (front, part) => results.get(`${front.folder} ${part} ${MODES[0]}`);
   for (const [i, front] of fronts.entries()) {
     const near = [];
@@ -553,11 +562,11 @@ function compare(fronts, others, parts, results, faults, notes, all) {
       near.push({ other, found, same: found.filter(f => f.drawn > ALIKE).length });
     }
     // a look of this repo is no tint: there each part that is alike is a fault of its own
-    const of_one = near.filter(n => n.found.length && n.same / n.found.length >= TINT).sort((a, b) => b.same - a.same)[0], tint = all && !inside(front.folder) && of_one, says = front.app.tint_of;
+    const says = front.app.tint_of, twins = all && whole && !inside(front.folder) ? near.filter(n => n.found.length && n.same / n.found.length >= TINT).sort((a, b) => (b.other.look === says) - (a.other.look === says) || b.same - a.same) : [], tint = twins[0];
     if (tint && says === tint.other.look) notes.push(`${front.look} is a tint of ${says}: ${tint.same} of ${tint.found.length} parts have its drawing. It says so in app.toml`);
     else if (tint) faults.push({ look: front.look, rule: 'tint', reason: `this is a tint of ${tint.other.look}, not a look of its own: ${tint.same} of ${tint.found.length} parts have its drawing, in other colours or another face. A tint is all you want? Write tint_of = "${tint.other.look}" at the top of app.toml. You want a look? Go on with decision 6 of the recipe`, part: undefined });
-    else if (all && says) faults.push({ look: front.look, rule: 'tint', reason: `app.toml says tint_of = "${says}", and that is not so: take the line out` });
-    for (const { other, found } of near) if (other !== tint?.other) for (const { part, share } of found) if (share > ALIKE) faults.push({ look: front.look, part, rule: 'alike', reason: `${Math.round(share * 100)} % of the styles are those of ${other.look}: more than ${ALIKE * 100} % is one look, not two`, twin: other });
+    else if (all && whole && says) faults.push({ look: front.look, rule: 'tint', reason: `app.toml says tint_of = "${says}", and that is not so: take the line out` });
+    for (const { other, found } of near) if (!twins.some(n => n.other === other)) for (const { part, share } of found) if (share > ALIKE) faults.push({ look: front.look, part, rule: 'alike', reason: `${Math.round(share * 100)} % of the styles are those of ${other.look}: more than ${ALIKE * 100} % is one look, not two`, twin: other });
   }
   return shares;
 }
@@ -574,12 +583,12 @@ export function sift(faults, known, looks, parts) {
 async function main(args) {
   const value = name => { const i = args.indexOf(name); return i < 0 ? undefined : args.splice(i, 2)[1]; }, flag = name => { const i = args.indexOf(name); return i >= 0 && !!args.splice(i, 1); };
   const json = flag('--json'), all = flag('--all'), list = value('--known'), only = value('--part')?.split(','), jobs = value('--jobs'), to = value('--page');
-  if (!args.length || args.some(a => a.startsWith('--'))) { console.error('usage: node ui/front-check.mjs <folder of a look>... [--all] [--part button,row] [--page <file>.html] [--json] [--known <file>] [--jobs n]\n  --all: a look from outside this repo. The instruments, WebKit and the looks of this repo beside it, and a page with a picture of each fault'); return 2; }
+  if (!args.length || args.some(a => a.startsWith('--')) || jobs !== undefined && !(+jobs >= 1)) { console.error('usage: node ui/front-check.mjs <folder of a look>... [--all] [--part button,row] [--page <file>.html] [--json] [--known <file>] [--jobs n]\n  --all: a look from outside this repo. The instruments, WebKit and the looks of this repo beside it, and a page with a picture of each fault'); return 2; }
   const folders = args.map(a => a.replace(/\/$/, '')), page = to ?? (all && !json ? `${basename(resolve(folders[0]))}-check${only ? '-part' : ''}.html` : null), result = await check(folders, { parts: only, all, page: !!page, ...jobs && { jobs: +jobs } });
   let known = 0;
   if (list) { const file = JSON.parse(readFileSync(list, 'utf8')); ({ fresh: result.faults, known } = sift(result.faults, file.faults, result.looks, result.parts)); result.known = known; }
   if (page) writeFileSync(page, report(result));
-  if (json) console.log(JSON.stringify(result, (key, v) => ['picture', 'portraits', 'states', 'folders', 'box', 'beside', 'face'].includes(key) ? undefined : v, 2));
+  if (json) console.log(JSON.stringify(result, (key, v) => ['picture', 'portraits', 'states', 'folders', 'full', 'box', 'beside', 'face'].includes(key) ? undefined : v, 2));
   else {
     for (const f of result.faults) console.log(lineFor(f));
     if (all && result.faults.length) console.log(`\nHow to repair\n${[...new Set(result.faults.map(f => f.rule))].map(r => `  ${r}: ${WORDS[r]?.[1] ?? ''}`).join('\n')}`);
@@ -591,4 +600,4 @@ async function main(args) {
   return result.faults.length ? 1 : 0;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) process.exitCode = await main(process.argv.slice(2)).catch(e => { console.error(`front check: ${e.message}`); return 2; });
+if (process.argv[1] && existsSync(process.argv[1]) && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) process.exitCode = await main(process.argv.slice(2)).catch(e => { console.error(`front check: ${e.message}`); return 2; });

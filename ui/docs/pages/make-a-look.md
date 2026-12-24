@@ -14,7 +14,7 @@ python3 <toolkit>/ui/front-check-live.py my-look  # my-look-live.html: all parts
 
 ## Level 1: a tint
 
-Five decisions, all in `design/tokens.json`. Write a colour short: `"$value": "#1d3b2a"`, in place of the whole `{ … }`. A colour has two values: one in the set `light`, one in `dark`. The typeface has one.
+Five decisions, all in `design/tokens.json`. Write a colour short, as `#rrggbb`: `"$value": "#1d3b2a"`, in place of the whole `{ … }`. A colour has two values: one in the set `light`, one in `dark`. The typeface has one.
 
 | | Decision | What it does | What the check says when it is wrong |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Five decisions, all in `design/tokens.json`. Write a colour short: `"$value": "#
 2. Run the check until it says 0 faults. One colour repairs many lines: begin with `text` and `accent`.
 3. Open the live page, by day and by night. Done.
 
-You can begin with another look of this repo in place of the starter. Then its names are other ones: `roles.json` says which token is the ground, the text, the accent and the line.
+You can begin with another look of this repo in place of the starter. Then its names are other ones: `roles.json` says which token is the ground, the text, the accent and the line. And it brings its own open faults with it (`ui/front-known.json`); the starter has none.
 
 ## Level 2: a look
 

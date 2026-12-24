@@ -29,10 +29,31 @@ export async function weak(tab, texts, clip) {
     for (const t of live) { const r = cutInk(now, t.cut ? uncut : none, inClip(t.ink, clip), Infinity); if (r < BLIND) out.push({ t, r, reason: `"${t.text}" cannot be read: ${said(r)}:1` }); }
     return out;
   }
-  const bare = await tab.view('bare', clip), bars = await tab.view('bars', clip), cut = live.some(t => t.cut) && [await tab.view('look', clip), await tab.view('uncut', clip)];
+  const bare = await tab.view('bare', clip), bars = await tab.view('bars', clip), inner = live.some(t => t.inner) && await tab.view('inner', clip), cut = live.some(t => t.cut) && [await tab.view('look', clip), await tab.view('uncut', clip)];
   for (const t of live) {
-    const r = t.cut ? cutInk(...cut, inClip(t.ink, clip), t.size) : ink(bars, bare, inClip(t.ink, clip)), need = t.large ? LARGE : TEXT;
+    const r = t.cut ? cutInk(...cut, inClip(t.ink, clip), t.size) : ink(t.inner ? inner : bars, bare, inClip(t.ink, clip)), need = t.large ? LARGE : TEXT;
     if (r !== null && r < need - ROUND) out.push({ t, r, reason: `"${t.text}"${t.on ? ` (${t.on})` : ''} has ${said(r)}:1, not ${need}:1` });
+  }
+  return out;
+}
+
+/** What a script of a look must not do: the library writes the state. */
+const STATE_NAME = 'aria-[\\w-]+|role|tabindex|hidden|open|disabled|value|checked|selected|data-(?:at|count|mode|el|part|value|many|controlled)';
+export const WRITES = [
+  [new RegExp(`\\b(?:set|remove|toggle)Attribute(?:NS)?\\(\\s*(?:null\\s*,\\s*)?['"\`](?:${STATE_NAME})['"\`]`, 'g'), 'an attribute of state'],
+  [/\.(?:aria[A-Z]\w*|role|tabIndex|hidden|open|disabled|value|valueAsNumber|checked|selected|indeterminate|readOnly)\s*(?:[-+*/|&?]{0,2}=(?!=)|\+\+|--)/g, 'a property of state'],
+  [/\.dataset\.(?:at|count|mode|el|part|value|many|controlled)\s*(?:[-+*/|&?]{0,2}=(?!=)|\+\+|--)/g, 'data of a part'],
+  [/\.(?:focus|blur|click|showModal|show|close|requestClose|showPopover|hidePopover|togglePopover|dispatchEvent|setCustomValidity|setRangeText|stepUp|stepDown|reset)\s*\(/g, 'a call that changes the state or the focus'],
+];
+export const noWords = script => noComments(script).replace(/(^|[^:'"`\w])\/\/.*$/gm, '$1');
+/** The selectors that reach out of the look: [line, selector, name]. What stands before a "{" and is no at-rule is a selector; words in quotes and in [attributes] are not names of elements. */
+export function outside(text) {
+  const out = [];
+  for (const m of text.matchAll(/([^{};]+)\{/g)) {
+    const selector = m[1].trim().replace(/"[^"]*"|'[^']*'|\[[^\]]*\]/g, s => ' '.repeat(s.length));
+    if (selector.startsWith('@') && !selector.startsWith('@scope')) continue;
+    const bad = selector.match(/:root\b|(?<![\w.#:-])(?:html|body)(?![\w-])/);
+    if (bad) out.push([lineOf(text, m.index + m[0].indexOf(m[1].trim())), m[1].trim().replace(/\s+/g, ' ').slice(0, 60), bad[0]]);
   }
   return out;
 }

@@ -6,37 +6,47 @@ if (kind === 'handpan') part.dataset.ring = '0.3'; // a hit shows for 1.4 s: the
 
 // what a hand goes to, and what has its place from the part
 const TARGET = { handpan: 'field', 'touch-pad': 'surface', dial: 'surface', 'step-grid': 'step', 'queued-switch': 'switch' }[kind], targets = TARGET ? all(`[data-el="${TARGET}"]`) : [];
-const PLACED = '[data-el="field"], [data-el="surface"], [data-el="lane"], [data-el="step"], [data-el="switch"], [data-el="row"], [data-el="channel"], [data-el="meter"], [data-thumb], [data-scale], [data-lamp]';
+const PLACED = '[data-el="field"], [data-el="surface"], [data-el="lane"], [data-el="step"], [data-el="switch"], [data-el="row"], [data-el="channel"], [data-el="meter"], [data-thumb], [data-lamp]';
 // of a word only its corner counts, for its letters are of the look
 const NAMED = '[data-el="tuning"], [data-el="x-label"], [data-el="y-label"], [data-el="label"], [data-el="value"], [data-el="unit"], [data-el="row"] > [data-el="name"]';
 const next = () => new Promise(done => requestAnimationFrame(() => setTimeout(done)));
 const send = (el, type, id, x, y) => el.dispatchEvent(new PointerEvent(type, { bubbles: true, composed: true, cancelable: true, pointerId: id, pointerType: 'touch', isPrimary: id === 71, button: type === 'pointermove' ? -1 : 0, buttons: type === 'pointerup' ? 0 : 1, clientX: x, clientY: y }));
 const share = (el, x, y) => { const r = el.getBoundingClientRect(); return [r.x + r.width * x, r.y + r.height * y]; };
 
-const BOX = '[data-el], [data-turn], [data-thumb], [data-scale], [data-mark], [data-lamp], [data-pan]', bare = new CSSStyleSheet();
-for (const el of all('*')) if (!el.matches(BOX) && !el.querySelector(BOX)) el.dataset.drawn = '';
-check.under = bare;
+/** The part alone in a tile of the same size: the layout of the library, no look, and no wrapper of a look. */
+function modelOf(dir) {
+  const host2 = host.cloneNode(false), root2 = host2.attachShadow({ mode: 'open' });
+  host2.removeAttribute('id'); host2.dir = dir;
+  Object.assign(host2.style, { position: 'absolute', left: `${host.offsetLeft}px`, top: `${host.offsetTop}px`, visibility: 'hidden' });
+  root2.adoptedStyleSheets = check.bare.sheets;
+  root2.innerHTML = `<div style="display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); height: 100%"><div data-cell="${form}">${check.bare.html}</div></div>`;
+  document.body.append(host2);
+  const stop = check.bare.mount(root2);
+  return { host: host2, root: root2, end() { stop?.(); host2.remove(); } };
+}
 /** Where each thing is, with the look and without it. What is farther away than `limit` % of the tile, or has another size. */
 check.playPlaces = async (dir, limit) => {
   host.dir = dir;
-  const list = [...all(PLACED).map(el => [el, true]), ...all(NAMED).filter(el => !el.closest('[data-el="words"]')).map(el => [el, false])], at = () => list.map(([el]) => { const r = el.getBoundingClientRect(), c = host.getBoundingClientRect(); return [r.x - c.x, (el.dataset.el === 'x-label' ? r.bottom : r.y) - c.y, r.width, r.height]; });
-  await next();
-  const mine = at();
-  // the model is the part alone: what the look adds to it is not there
-  bare.replaceSync('[data-drawn] { display: none !important; }');
-  check.dressed();
-  await next();
-  const model = at();
-  bare.replaceSync('');
-  check.view('look');
-  await next();
+  const model = modelOf(dir), at = (el, of) => { const r = el.getBoundingClientRect(), c = of.getBoundingClientRect(); return [r.x - c.x, (el.dataset.el === 'x-label' ? r.bottom : r.y) - c.y, r.width, r.height]; };
+  await next(); await next();
+  // the same thing in both: its name, and which one of that name
+  const nth = (el, name) => [...model.root.querySelectorAll(name)].indexOf(el), list = [];
+  const pair = (selector, sized) => { for (const el of model.root.querySelectorAll(selector)) {
+    if (!sized && el.closest('[data-el="words"]')) continue;
+    const thing = el.closest('[data-el]'), name = `[data-el="${thing.dataset.el}"]`, own = all(name)[nth(thing, name)];
+    // a box for a drawing has no name: it is found in its thing, and the one of the look is the last
+    const box = el === thing ? own : own && [...own.querySelectorAll('thumb' in el.dataset ? '[data-thumb]' : '[data-lamp]')].at(-1);
+    if (box) list.push([box, sized, at(box, host), at(el, model.host)]);
+  } };
+  pair(PLACED, true); pair(NAMED, false);
+  model.end();
   const w = host.clientWidth, h = host.clientHeight, out = [];
-  list.forEach(([el, sized], i) => {
-    const off = [0, 1, 2, 3].map(n => mine[i][n] - model[i][n]), n = [0, 1, ...sized ? [2, 3] : []].find(n => Math.abs(off[n]) > Math.max(8, limit * (n % 2 ? h : w) / 100)); // a line round the tile is no other place
+  for (const [el, sized, mine, real] of list) {
+    const off = [0, 1, 2, 3].map(n => mine[n] - real[n]), n = [0, 1, ...sized ? [2, 3] : []].find(n => Math.abs(off[n]) > Math.max(8, limit * (n % 2 ? h : w) / 100)); // a line round the tile is no other place
     const name = `${nameOf(el)}${targets.length > 1 && targets.includes(el) ? ` ${targets.indexOf(el) + 1}` : ''}`;
-    if (n !== undefined) out.push({ name: nameOf(el), box: box(el), reason: n < 2 ? `${name} is ${Math.round(Math.abs(mine[i][n] - model[i][n]))} px ${[['left of', 'right of'], ['over', 'under']][n][+(off[n] > 0)]} its place` : `${name} is ${Math.round(mine[i][n])} px ${['wide', 'high'][n - 2]}, not ${Math.round(model[i][n])}` });
-    else if (kind === 'handpan' && el.dataset.el === 'field' && !/^(?:50%|9999px)/.test(getComputedStyle(el).borderTopLeftRadius) && parseFloat(getComputedStyle(el).borderTopLeftRadius) < mine[i][2] / 2 - 1) out.push({ name: nameOf(el), box: box(el), reason: `${name} is not round` });
-  });
+    if (n !== undefined) out.push({ name: nameOf(el), box: box(el), reason: n < 2 ? `${name} is ${Math.round(Math.abs(mine[n] - real[n]))} px ${[['left of', 'right of'], ['over', 'under']][n][+(off[n] > 0)]} its place` : `${name} is ${Math.round(mine[n])} px ${['wide', 'high'][n - 2]}, not ${Math.round(real[n])}` });
+    else if (kind === 'handpan' && el.dataset.el === 'field' && !/^(?:50%|9999px)/.test(getComputedStyle(el).borderTopLeftRadius) && parseFloat(getComputedStyle(el).borderTopLeftRadius) < mine[2] / 2 - 1) out.push({ name: nameOf(el), box: box(el), reason: `${name} is not round` });
+  }
   if (dir === 'rtl') host.removeAttribute('dir');
   return out;
 };
