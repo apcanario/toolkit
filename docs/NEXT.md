@@ -8,11 +8,16 @@
 - Not seen: a real phone, above all the frames of the swap (14 to 33 a second here, with no graphics card and the CPU 6 times slower); a screen reader, a pen, Firefox. The way back of a phone closes the card and the list by itself only in Chromium; elsewhere the app calls `close()`.
 
 **Data sphere and timeline thread (2026-12-24, step I7):** `ui/lib/instruments/sphere.js`, `thread.js`, page `docs/plans/i7/world.html`.
-- **Open from I7, the ball in WebKit with less motion:** on the runner it stayed empty on the switchboard, dressed and filled, with a canvas that never got a size. Two repairs did not help (a size of 0 asked again; an answer of the observer that comes late). The third draws the still picture without the observer (`checkVisibility` in `sphere.js`). If `ui/tests/board-instruments.spec.ts`, "the ball and the thread have the garden", is red again, it prints where the tile stands and what an observer says of it. WebKitGTK never showed the fault after the first repair.
 - Pedro plays the page on a phone: does the ball feel like the one of rcl, is each ball a thing, and which look is the weakest.
 - rcl can take both with `ui/take.py sphere thread`. Its own code has no list for keys and a screen reader; these have one.
 - The portfolio takes the board again: all files of the board together, `board_data.js` is new.
 - Not seen: a real phone, above all the frames of the ball with 3,000 points (here the browser paints with no graphics card); a screen reader, a pen, Firefox.
+
+**The template makes a site and an engine (2026-12-24, step TPL-2):** `copier copy ... -d kind=site` or `-d kind=engine`, `template/README.md`, "A new site" and "A new engine". The facts: `docs/plans/tpl-2/notes.md`. No release, no tag.
+- Next: the conductor rolls the template out to all repos, one time (`copier update --trust --defaults --vcs-ref main`). Tried on copies of five: only `.copier-answers.yml` changes. One repo after the other: runs at the same time share one cached clone of the toolkit, and stop. Until then `drift/` calls each repo behind.
+- learning and portfolio keep their own generators; the update writes `kind: page` in their answers, and nothing reads it there.
+- After a change of `copier.yml` or `template/files/`: `sh docs/plans/tpl-2/same.sh` says if a kind that you did not mean has changed.
+- Not seen: a site on a real phone or on GitHub Pages; a look that is right for long texts (the rule pack passes in all ten, nobody chose one).
 
 **The guides (2026-12-24, step DS-1):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-1/guides.html`.
 - DS-2 (16 guides) and DS-3 (the site, in the portfolio) start when the first app runs completely on the library. DS-2 takes each name out of `ui/guide-known.json`; when the list is empty rule 7 is a fault.
@@ -28,7 +33,7 @@
 - The change of look with the instruments in view is near its limit of 200 ms in rlx and eightbit, on `main` too (up to 176 ms for rlx): look at that line of the CI before the next instrument. A tile out of view costs nothing now.
 - Not seen: a real phone, a screen reader, a pen, Firefox.
 
-**The template makes an app (2026-12-24, step TPL-1):** `copier copy ... -d kind=app`, `template/README.md`, "A new app". No release, no tag. Not started: the kinds "site of many pages" and "engine with no screen" (the second session: a value of `kind` in `copier.yml`, and a folder beside the one of the app in `template/files/`).
+**The template makes an app (2026-12-24, step TPL-1):** `copier copy ... -d kind=app`, `template/README.md`, "A new app". No release, no tag.
 - After the merge each repo with the template reads as behind in `drift/`: `copier.yml` changed. The update changes only its answers file.
 - A new engine in `engines/` needs its name in `copier.yml` and its line in `src/main.ts.jinja`; `template/test_template.py` is red until then.
 - Not seen: an app on a real phone, the Android build of an app.

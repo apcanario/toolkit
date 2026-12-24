@@ -83,7 +83,7 @@ export function fill(part, { points, links = [], groups: list = [], words = {}, 
   const F = k => new Float32Array(n * k), w = {
     part, points, n, index, groups, words: { ...WORDS, ...words }, at: F(3), size: F(1), state: new Uint8Array(n), late: F(1), degree: F(1), wide: F(1), high: 16, near: new Uint8Array(n), group: Uint8Array.from(points, p => groups.findIndex(g => g.id === p.group)),
     ties: points.map(() => []), off: new Set(groups.flatMap((g, i) => was?.groups[[...was.off].find(o => was.groups[o].id === g.id)] ? [i] : [])),
-    q: was?.q ?? norm([0.12, -0.3, 0, 1]), v: [0, 0], zoom: was?.zoom ?? 1, goal: was?.goal ?? 1, back: 1, flight: null, chosen: -1, active: -1, since: 0, dim: 0, opened: was?.opened ?? null, last: 0, W: 0, H: 0, rest: was?.rest ?? false, inView: seen.get(part) ?? false, asked: 0, slow: 0, cost: 0, frames: 0, tied: [], tags: new Map(), sides: new Map(), shown: [], arcs: [], over: -1, tip: null, plates: new Map(), wides: new Map(), spot: spots.get(part) ?? null,
+    q: was?.q ?? norm([0.12, -0.3, 0, 1]), v: [0, 0], zoom: was?.zoom ?? 1, goal: was?.goal ?? 1, back: 1, flight: null, chosen: -1, active: -1, since: 0, dim: 0, opened: was?.opened ?? null, last: 0, W: 0, H: 0, rest: was?.rest ?? false, inView: seen.get(part) ?? false, slow: 0, cost: 0, frames: 0, tied: [], tags: new Map(), sides: new Map(), shown: [], arcs: [], over: -1, tip: null, plates: new Map(), wides: new Map(), spot: spots.get(part) ?? null,
   };
   // two points have one link, as strong as the strongest that they were given, with the words of all: one place in the list, one arc, one plate
   const pairs = new Map();
@@ -522,9 +522,7 @@ const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   // out of view it is not even asked for its size: a page that leaves such a tile out would keep half of the old styles in it
   // With less motion the ball is one still picture. It does not wait for the observer: it is drawn when it has its data, its look and its size, in view or not, but not in a tile that the page leaves out
   const calm = still(part), W = (w.inView || (calm && part.checkVisibility?.({ contentVisibilityAuto: true }))) && stage.clientWidth, H = W && stage.clientHeight;
-  // Safari can say late that a tile came into view: when nothing moves on the page it makes no frame, and the answer waits for one. So it is asked again, for a second
-  if (!W || !H) { w.last = 0; if (++w.asked < 60) return true; w.asked = 0; return false; }
-  w.asked = 0;
+  if (!W || !H) { w.last = 0; return false; }
   const { spot } = w;
   // a small ball in a corner goes a hair in each frame: a few pictures in a second are enough
   if (spot?.q === 1 && !spot.moving && !w.fresh && w.last && now - w.last < SLOWLY) return true;

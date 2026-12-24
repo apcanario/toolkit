@@ -21,15 +21,31 @@ The text above this heading belongs to the shared process (toolkit `template/`).
 - `lib/` (what a control does){% if engines %}, `engines/`{% endif %}{% if look != 'none' %}, `look/` (how it looks){% endif %}: copies from `apcanario/toolkit` with a lock. Never edit them: `npm test` finds it. How to take one more or a newer one: `template/README.md` there, "A new app".
 - A file that the page loads by its address goes in `public/`. All else is imported. What is in neither way is not in the build.
 - Logic goes in files with no page in them, with a test beside it: `src/<name>.test.ts`.
+{% elif kind == 'site' %}Python 3.11+ with `markdown`, no framework. `tools/build.py` makes the pages; Node is here only for the page test.
+- `modules/<name>/` holds the content: `module.toml`, one `.md` or `.json` for each page, and its pictures. `catalog.toml` has the order and the editions. A new module needs no code.
+- `src/draw.py` draws each page, `src/site.css` and `src/site.js` go with it. `tools/` is the template's: do not edit it.
+- A link in a text names the file (`[knots](../knots/bowline.md)`). A page that gets a new name keeps its old address with `was`.
+- No request to another host: a font or a picture is a file here.
+- `lib/`{% if look != 'none' %} and `look/`{% endif %}: copies from `apcanario/toolkit` with a lock. Never edit them: `npm test` finds it.
+- The whole guide: `template/README.md` there, "A new site".
+{% elif kind == 'engine' %}Python 3.11+, the standard library, no screen. The package is `{{ package }}/`: the work is in functions that get values and give a result; only `__main__.py` reads and writes files.
+- The same input gives the same bytes: no clock and no random number without a seed.
+- A package from outside: pinned in `requirements.txt` (the check `gate` installs it) and named in `dependencies` of `pyproject.toml`. Say why in `docs/decisions/`.
+- `examples/` has one input and the file that it makes. A test compares them.
 {% else %}Plain HTML, CSS and ES modules in `www/`. No framework. The controls are the kit of `apcanario/toolkit` (`ui/README.md`), a pinned dependency: never copy it into `www/`.
 {% endif %}
 ## Commands
-{% if kind == 'app' %}- `npm run dev`: the page while you work, with no build.
+{% if kind == 'engine' %}- `python3 -m unittest discover tests`: the tests. Nothing to install.
+- `python3 -m {{ package }} examples/first.toml --out out/first.svg`: the example.
+- `python3 .agent/gate.py run --base origin/main`: the tests, when a changed file can break them.
+{% else %}{% if kind == 'app' %}- `npm run dev`: the page while you work, with no build.
 - `npm run types`: the type check.
-{% endif %}- `npm test`: the unit tests{% if kind == 'app' %}, and the locks of the copies{% endif %}.
-- `npm run build`: writes `dist/`.
+{% endif %}{% if kind == 'site' %}- `pip install -r requirements.txt`, one time.
+- `npm test`: each edition builds (links, pictures, addresses), the unit tests, the locks of the copies.
+{% else %}- `npm test`: the unit tests{% if kind == 'app' %}, and the locks of the copies{% endif %}.
+{% endif %}- `npm run build`: writes `dist/`{% if kind == 'site' %}, the first edition. Another one: `python3 tools/build.py --edition <name>`, in `out/<name>/`{% endif %}.
 - `npm run check`: {% if kind == 'app' %}types, {% endif %}tests, build, and the rule pack on the built page (both themes, five widths){% if kind == 'app' %}, then a reload with no network{% endif %}.
-- `sh scripts/guard/verify.sh`: what the check `gate` runs on a pull request.
+{% endif %}- `sh scripts/guard/verify.sh`: what the check `gate` runs on a pull request.
 
 ## Product rules
 - The files that the template owns are named in `toolkit/template/README.md`. Do not edit them here.
