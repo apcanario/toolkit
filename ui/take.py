@@ -217,14 +217,13 @@ def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
                 words += text(script)
     if not out:
         stop(f"{look} draws none of {', '.join(parts)}")
-    # each sheet in a scope of its own: the look touches nothing outside a cell, and a class of one instrument does not reach another
+    # each rule begins at a cell: the look touches nothing outside one, and a class of one instrument does not reach another
     css = CELL + in_page(text(f"{home}/design/tokens.css"))
     pages, rest = apart(in_page(text(f"{home}/components.css")))
-    rest = only(rest, set(re.findall(r"[\w-]+", words))).strip()
-    css += pages + f"@scope ([data-cell]) {{\n{rest}\n}}\n"
+    css += pages + begun(rest, ":where([data-cell])", set(re.findall(r"[\w-]+", words))).strip() + "\n"
     for form, sheet in sheets:
         pages, rest = apart(in_page(sheet))
-        css += pages + f'@scope ([data-cell="{form}"]) {{\n{rest.strip()}\n}}\n'
+        css += pages + begun(rest, f':where([data-cell="{form}"])').strip() + "\n"
     out["look/look.css"] = css.encode()
     out.update({f"look/{n[len(home) + 1:]}": source.read(n) for n in sorted(source.there) if n.startswith((f"{home}/fonts/", f"{home}/LICENSE"))})
     return out
@@ -258,22 +257,25 @@ def rules(css: str):
             start = m.end()
 
 
-def only(css: str, words: set[str]) -> str:
-    """The CSS with no rule that needs a class which is not in the markup. A class in brackets, as in :is(.a, .b), is not looked at: then the rule stays."""
+def begun(css: str, cell: str, words: set[str] | None = None) -> str:
+    """The CSS with `cell` before each selector; it has no weight, so the look stays as it was drawn. With `words`, the words of the markup: a rule that needs a class
+    which is not one of them is left out. A class in brackets, as in :is(.a, .b), is not looked at: then the rule stays."""
     out = ""
     for head, body in rules(css):
-        name = re.sub(r"/\*.*?\*/", "", head, flags=re.S).strip()
+        lead, name = re.fullmatch(r"((?:\s|/\*.*?\*/)*)(.*)", head, re.S).groups()
         if body is not None and re.match(r"@(media|container|supports|starting-style|layer)\b", name):
-            body = only(body, words)
-            keep = bool(body.strip())
-        elif body is None or name.startswith("@"):
-            keep = True
-        else:
-            while name != (name := re.sub(r"\([^()]*\)|\[[^\]]*\]", "", name)):
+            body = begun(body, cell, words)
+            if not body.strip():
+                continue
+        elif body is not None and not name.startswith("@"):
+            each = [one.strip() for one in re.findall(r"(?:[^,()\[\]]|\[[^\]]*\]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))+", name)]
+            bare = name
+            while bare != (bare := re.sub(r"\([^()]*\)|\[[^\]]*\]", "", bare)):
                 pass
-            keep = any(set(re.findall(r"\.(-?[A-Za-z_][\w-]*)", one)) <= words for one in name.split(","))
-        if keep:
-            out += head if body is None else f"{head}{{{body}}}"
+            if words is not None and not any(set(re.findall(r"\.(-?[A-Za-z_][\w-]*)", one)) <= words for one in bare.split(",")):
+                continue
+            head = lead + ", ".join(one if "[data-cell]" in one else f"{cell} {one}" for one in each) + " "
+        out += head if body is None else f"{head}{{{body}}}"
     return out
 
 

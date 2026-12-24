@@ -266,14 +266,16 @@ class Look(unittest.TestCase):
                     if name and all(p[1].get("class") for p in take.every(take.Tree(one).top) if p[1].get("data-el") == name) and f'data-el="{name}"' in one:
                         self.assertTrue(attrs.get("class"), f"{look.name} {drawn.name}: a {name} has no drawing")
 
-    def test_no_rule_that_can_meet_an_element_is_left_out(self):
-        css = "/* a */ .a, .b { x: 1 } /* c */ .c .d { x: 2 } @media (min-width: 1px) { .d { y: 'a}' } } @media print { .a { y: 2 } } :is(.d, .e) { x: 3 } .a:not(.d)::before { content: \"{;\" } @keyframes k { to { x: 1 } } p[title='.z'] { x: 4 }"
-        got = take.only(css, {"a"})
-        self.assertEqual(re.sub(r"\s+", " ", got).strip(), "/* a */ .a, .b { x: 1 } @media print { .a { y: 2 }} :is(.d, .e) { x: 3 } .a:not(.d)::before { content: \"{;\" } @keyframes k { to { x: 1 } } p[title='.z'] { x: 4 }")
-        for look in LOOKS:                                           # with all words nothing goes away
-            css = take.apart(take.in_page((look / "components.css").read_text("utf-8")))[1]
-            plain = lambda text: re.sub(r"/\*.*?\*/|\s", "", text, flags=re.S)
-            self.assertTrue(plain(take.only(css, set(re.findall(r"[\w-]+", css)))) == plain(css), look.name)
+    def test_the_css_begins_at_a_cell_and_no_rule_that_can_meet_an_element_is_left_out(self):
+        css = "/* a */ .a, .b { x: 1 } /* c */ .c .d { x: 2 } @media (min-width: 1px) { .d { y: 'a}' } } @media print { .a { y: 2 } } :is(.d, .e:not(.f, :has(.g, .h))) > i, u { x: 3 } .a:not(.d)::before { content: \"{;\" } @keyframes k { to { x: 1 } } p[title='.z,('] { x: 4 }"
+        got = take.begun(css, "C", {"a"})
+        self.assertEqual(re.sub(r"\s+", " ", got).strip(), "/* a */ C .a, C .b { x: 1 } @media print { C .a { y: 2 }} C :is(.d, .e:not(.f, :has(.g, .h))) > i, C u { x: 3 } C .a:not(.d)::before { content: \"{;\" } @keyframes k { to { x: 1 } } C p[title='.z,('] { x: 4 }")
+        self.assertEqual(take.in_page(':host { a: b } :host([data-mode="dark"]) .x { c: d }'), '[data-cell] { a: b } [data-mode="dark"] [data-cell] .x { c: d }')
+        plain = lambda text: re.sub(r"/\*.*?\*/|\s|:where\(\[data-cell\]\)", "", text, flags=re.S)
+        for look in LOOKS:                                           # with all words nothing goes away, and nothing else changes
+            for sheet in [look / "components.css", *(look / "instruments").glob("*.css")]:
+                css = take.apart(take.in_page(sheet.read_text("utf-8")))[1]
+                self.assertTrue(plain(take.begun(css, ":where([data-cell])", set(re.findall(r"[\w-]+", css)))) == plain(css), sheet)
 
 
 class List(unittest.TestCase):
