@@ -9,6 +9,6 @@
 .th [data-moon] > i, .th [data-item] > i { background: var(--text); clip-path: var(--sign); } .th [data-moon] > i { scale: 1.300; } .th [data-item] > i { width: 10px; height: 10px; }
 .th [data-when] { font-size: 26px; line-height: 27px; } .th [data-top] { font-size: 17px; line-height: 20px; } .th :is([data-more], [data-gap]) { font-size: 16px; line-height: 18px; color: var(--quiet); }
 .th [data-month] { font: 500 20px/24px var(--face); } .th [data-item] { font: 500 17px/20px var(--face); box-shadow: 0 -1px 0 color-mix(in srgb, var(--line) 50%, transparent); }
-.th [aria-current="true"] > [data-name] { justify-self: start; padding: 10px 1px 10px; background: linear-gradient(90deg, var(--lit-low), var(--lit) 45%, var(--lit-high)) 50% calc(100% - 1.500px) / calc(100% - 3px) 5px no-repeat, linear-gradient(var(--slot), var(--slot)) 0 100% / 100% 8px no-repeat; } .th [aria-current="true"] { background: var(--raised); }
+.th [aria-current="true"] > [data-name] { justify-self: start; padding: 8px 1px; background: linear-gradient(90deg, var(--lit-low), var(--lit) 45%, var(--lit-high)) 50% calc(100% - 1.500px) / calc(100% - 3px) 5px no-repeat, linear-gradient(var(--slot), var(--slot)) 0 100% / 100% 8px no-repeat; } .th [aria-current="true"] { background: var(--raised); }
 .th [data-gap] [data-line] { width: 0; margin-left: -.500px; border: 0; border-left: 1px dashed var(--line); }
 .th button:focus-visible { outline: 2px solid var(--text); outline-offset: -3px; }

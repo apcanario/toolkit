@@ -1,11 +1,10 @@
 # Next
 
-**Three directions for fantasy (2026-12-24, step LOOK-fantasy):** `docs/plans/look-fantasy/page.html`. Nothing is built.
-- Pedro took 3, cut paper, "but less cartoonish". The second round is `docs/plans/look-fantasy/paper.html`: he picks A (ink and bone), B (boards and vellum) or C (bark and moss). The proposal is A. Then a new row builds that one in `ui/concepts/fantasy/`: 12 parts, 8 instruments.
-- Open in the second round: A is pressed more than cut, and its relief is faint by night; one of two art directors saw the menu of a game in B, before its last repair; nobody but the maker has seen the last repair.
-- To change a drawing: the CSS of the direction, or `python3 docs/plans/look-fantasy/forged.py <name>` (also `window.py`, `paper.py`, `grave.py`) for a picture; then `build.py`, `check.mjs`, and `shots.mjs <folder> pick` for the small pictures at the top.
-- Open in each direction: in 3 the brass of the dial is small and dull; 1 is the nearest to the menu of a game and costs the most; in 2 the plaster by day is busy behind small words. The serpent covers a part of each outer note, as it does today.
-- Not seen: a real phone, Safari, press and hold with a real finger, a screen reader.
+**The look fantasy is ink and bone (2026-12-24, step LOOK-fantasy):** `ui/concepts/fantasy/`, picture `docs/plans/look-fantasy/ink-and-bone.jpg`. How Pedro came to it: `page.html` and `paper.html` in the same folder.
+- When I7 and LIB-R are in `main`: take `main`, put the files of `docs/plans/look-fantasy/five/` over those of `ui/concepts/fantasy/instruments/`, delete the folder `five`, and repair the days of the thread on the board (its rule `[data-item]` for the tiles meets them; the repair is `grid-template-rows: none; contain: none; content-visibility: visible` in `ui/lib/instruments/thread.css`), with a test.
+- To change a drawing: the CSS by hand; a colour, the paper, the moon or the serpent in `docs/plans/look-fantasy/ink.py`. Then build the board and the pages of i2, i4, i5, i6, and run `ui/front-check.mjs` and `docs/plans/look-fantasy/edges.mjs`.
+- Said by the last two reviewers and left: "Next bar" of the queued switch does not say on or off (a word of the app; the drawing says it now); the meter of the fader at rest looks like a second control; the serpent covers a part of each outer note; dial, number and fader are small in a wide tile; dark, gold and an old serif are near to the menu of a game.
+- Not seen: a real phone, Safari, a screen reader, press and hold with a real finger.
 
 **The guides (2026-12-24, steps DS-1 and DS-2):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-2/guides.html`, the table `docs/plans/ds-2/which.md`.
 - DS-3 (the site, in the portfolio) can start: it reads the guides, `which.md` and the first examples.

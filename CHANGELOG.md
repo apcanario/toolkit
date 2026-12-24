@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-24 — Step LOOK-fantasy, the build: `fantasy` is ink and bone (no version)
+**An app that took `fantasy` gets another look with the next `take.py`: other tokens, other classes, other fonts.** The parts, their words and their places are the same.
+- `ui/concepts/fantasy/`: all 12 parts and 8 instruments are drawn again, after Pedro's pick ("Fantasy option A"). One heavy sheet of paper and a press. Each form has one line with pigment in it, ink by day and bone by night. What is on is a cut of 5 px with light in it, what is off is a line of 1 px. The alabaster, its carvings and the font Marcellus are gone; EB Garamond came, with its licence.
+- The night: the edge of each control holds 3:1 and more with the relief taken away. `docs/plans/look-fantasy/edges.mjs` measures it: 4.71 or more by night and 3.24 by day, all round 17 kinds of controls; a field of the handpan, half under the serpent, 3.2 in the middle.
+- `docs/plans/look-fantasy/ink.py` writes the tokens and what a hand cannot draw: the fibres, the moon, the serpent and its line. The old generators are gone: `docs/plans/i2/forms.py`, `docs/plans/s16/fantasy.py`, `docs/plans/s16/fantasy_forms.py`.
+- The serpent does not bite its tail any more: that is the mark of others. Its tail goes in under its body, its head lies free.
+- `docs/plans/look-fantasy/five/`: sphere, thread, radar, bloom and strip in this look, until their parts are in `main`.
+- Tests: the one of the slider in `board-tiles.spec.ts` and four planted faults (`i2` 9 and 14, `i4` 3 and 20) fit the new drawing, and each fault is found.
+
 ## 2026-12-24 — Step LOOK-fantasy: three directions for the look `fantasy` (no version)
 - `docs/plans/look-fantasy/page.html`: one file, no request, for a phone. Three directions drawn in HTML and CSS: 1 worn iron, 2 leaded glass, 3 cut paper. Each has the eight parts, a handpan with one serpent of eight loops, number, queued switch, rows, touch pad, the moon and the arches, by day and by night, and all parts work by touch. Pedro picks one. Nothing in `ui/` is changed.
 - The surfaces are worked out by scripts from height fields (`light.py`, `forged.py`, `window.py`, `paper.py`), 82 pictures in `img/`. `build.py` makes the page, `build.py --check` says if it is old.
