@@ -72,4 +72,8 @@
      by: with motion: the year unfolds in 1.2 s, its days come in one after the other, 28 ms apart, and a year comes in when one scrolls to it
 37 found  less motion still unfolds and goes round
      by: less motion: nothing goes round and nothing unfolds
-37 of 37 found
+38 found  the late end of a tap takes the next one
+     by: a late end of the tap before, and a move that the browser sends of its own, do not take the tap
+39 found  a move that the browser sends of its own takes the tap
+     by: a late end of the tap before, and a move that the browser sends of its own, do not take the tap
+39 of 39 found

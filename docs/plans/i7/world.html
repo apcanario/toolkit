@@ -8875,7 +8875,7 @@ function fill(part, { points, links = [], groups: list = [], words = {} }) {
   const F = k => new Float32Array(n * k), w = {
     part, points, n, index, groups, words: { ...WORDS, ...words }, at: F(3), size: F(1), late: F(1), degree: F(1), wide: F(1), high: 16, near: new Uint8Array(n), group: Uint8Array.from(points, p => groups.findIndex(g => g.id === p.group)),
     ties: points.map(() => []), off: new Set(groups.flatMap((g, i) => was?.groups[[...was.off].find(o => was.groups[o].id === g.id)] ? [i] : [])),
-    q: was?.q ?? norm([0.12, -0.3, 0, 1]), v: [0, 0], zoom: was?.zoom ?? 1, goal: was?.goal ?? 1, back: 1, flight: null, chosen: -1, active: -1, since: 0, dim: 0, opened: was?.opened ?? null, last: 0, W: 0, H: 0, rest: was?.rest ?? false, inView: seen.get(part) ?? false, slow: 0, cost: 0, frames: 0, tied: [], tags: new Map(), sides: new Map(), shown: [],
+    q: was?.q ?? norm([0.12, -0.3, 0, 1]), v: [0, 0], zoom: was?.zoom ?? 1, goal: was?.goal ?? 1, back: 1, flight: null, chosen: -1, active: -1, since: 0, dim: 0, opened: was?.opened ?? null, last: 0, W: 0, H: 0, rest: was?.rest ?? false, inView: seen.get(part) ?? false, asked: 0, slow: 0, cost: 0, frames: 0, tied: [], tags: new Map(), sides: new Map(), shown: [],
   };
   for (const [a, b, weight = 1, word = ''] of links) { const i = index.get(a), j = index.get(b); if (i === undefined || j === undefined || i === j) continue; w.ties[i].push({ to: j, weight, word }); w.ties[j].push({ to: i, weight, word }); }
   for (const [i, t] of w.ties.entries()) { t.sort((a, b) => b.weight - a.weight || a.to - b.to); w.degree[i] = t.length; }
@@ -9207,7 +9207,9 @@ const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   if (!w || !stage || !canvas) return false;
   // out of view it is not even asked for its size: a page that leaves such a tile out would keep half of the old styles in it
   const W = w.inView && stage.clientWidth, H = W && stage.clientHeight;
-  if (!W || !H) { w.last = 0; return false; }
+  // Safari says 0 for a moment when a tile that was left out comes into view: asked again, for a second
+  if (!W || !H) { w.last = 0; return w.inView && ++w.asked < 60; }
+  w.asked = 0;
   const begun = performance.now(), calm = still(part), gap = w.last ? now - w.last : 0, b = w.ball;
   w.opened ??= calm ? now - SHOW : now;
   const { moves, held } = step(w, now, Math.min(gap, 50) / 1000, calm);
@@ -9312,6 +9314,8 @@ define(PART, {
     pointermove(e) {
       const h = hands.get(e.pointerId);
       if (!h) return;
+      // Safari sends a move of its own when the page has changed under a pointer that rests: no buttons, the same place
+      if (!e.buttons && e.clientX === h.x && e.clientY === h.y) return;
       if (!e.buttons || !h.part.isConnected || offPart(h.part)) return lift(e, false);
       const w = worlds.get(h.part), dx = e.clientX - h.x, dy = e.clientY - h.y, two = others(h);
       if (!h.moved && Math.hypot(e.clientX - h.fromX, e.clientY - h.fromY) < SLOP) return;
@@ -9325,7 +9329,8 @@ define(PART, {
     },
     pointerup: e => lift(e),
     pointercancel: e => lift(e, false),
-    lostpointercapture: e => lift(e, false),
+    // one that comes late belongs to the tap before
+    lostpointercapture: e => { if (!e.target.hasPointerCapture?.(e.pointerId)) lift(e, false); },
     // a tap gives the ball the keys, and no mark of the focus
     mousedown(e) {
       const part = partOf(e, PART);

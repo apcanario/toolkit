@@ -202,6 +202,16 @@ test('a point is hit within 22 px on each side, also a very small one, and only 
   const q = await at(page, 'a'); await page.mouse.click(q.x, q.y);
   expect((await words(page))[2]).toBe(null);
 });
+test('a late end of the tap before, and a move that the browser sends of its own, do not take the tap', async ({ page }) => {
+  await open(page, { still: true, data: "const DATA = { points: [{ id: 'a', name: 'Ash', group: 'one' }], links: [], groups: [] };" });
+  await front(page, 'a');
+  const p = await at(page, 'a');
+  await w(page, 'sphere.select(part, null)');
+  await page.mouse.move(p.x, p.y);
+  await page.evaluate(() => { const grip = (window as any).part.querySelector('[data-el="grip"]'); grip.addEventListener('pointerdown', (e: PointerEvent) => setTimeout(() => { for (const type of ['lostpointercapture', 'pointermove']) grip.dispatchEvent(new PointerEvent(type, { bubbles: true, composed: true, pointerId: e.pointerId, pointerType: 'mouse', buttons: 0, clientX: e.clientX, clientY: e.clientY })); (window as any).late = true; })); });
+  await page.mouse.down(); await page.waitForFunction(() => (window as any).late); await page.mouse.up();
+  expect((await words(page))[2]).toBe('a');
+});
 test('the same data gives the same ball each time, and one point more moves no other', async ({ page }) => {
   await open(page, { still: true });
   const places = () => page.evaluate(() => { const { ball, DATA } = window as any; return DATA.points.map((_: any, i: number) => [...ball.placeOf(i)].map((v: number) => v.toFixed(4)).join()); });
@@ -395,7 +405,7 @@ test.describe('all looks', () => {
       // the point is at the left of its name
       await page.mouse.click(name!.x - 8, name!.y + name!.height / 2);
       await expect(q('title'), look).toHaveText('Apple');
-      expect(await q('names').locator('[data-chosen]').count(), look).toBe(1);
+      await expect(q('names').locator('[data-chosen]'), look).toHaveCount(1); // the names come one frame after the look
       const one = await shot();
       expect(one.sum, `${look}: chosen is seen`).not.toBe(rest.sum);
       await page.mouse.click(r.x + 14, r.y + 14);

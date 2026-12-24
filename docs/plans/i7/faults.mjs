@@ -42,6 +42,8 @@ export const FAULTS = [
   { name: 'the app cannot refuse', file: T, from: "if (send(part, { phase: 'open', year, on, by })) unfold(w, year, on); return; }", to: "send(part, { phase: 'open', year, on, by }); unfold(w, year, on); return; }" },
   { name: 'the days come all at once', file: TC, from: 'calc(var(--i) * 28ms)', to: '0ms' },
   { name: 'less motion still unfolds and goes round', file: T, from: "part.toggleAttribute('data-calm', still(part));", to: '' },
+  { name: 'the late end of a tap takes the next one', file: S, from: 'if (!e.target.hasPointerCapture?.(e.pointerId)) lift(e, false);', to: 'lift(e, false);' },
+  { name: 'a move that the browser sends of its own takes the tap', file: S, from: 'if (!e.buttons && e.clientX === h.x && e.clientY === h.y) return;', to: '' },
 ];
 
 const run = n => new Promise(done => {
