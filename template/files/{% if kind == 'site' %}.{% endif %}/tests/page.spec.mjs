@@ -11,7 +11,7 @@ const moved = files.filter(f => read(f).includes('http-equiv="refresh"')), real 
 // The rule pack looks at 8 pages at most in the row gate: the home, the page for no network, the first module and the
 // longest pages. The full run (GATE_TIER=full, the nightly one) looks at each page.
 const MOST = 8, long = [...real].sort((a, b) => read(b).length - read(a).length);
-const first = ['index.html', 'offline/index.html', real.find(f => f.split('/').length === 2 && !f.startsWith('offline/')), ...long];
+const first = ['index.html', 'offline/index.html', real.find(f => f.split('/').length === 2 && real.some(g => g !== f && g.startsWith(f.replace('index.html', '')))), ...long];
 const some = process.env.GATE_TIER === 'full' ? real : [...new Set(first)].filter(Boolean).slice(0, MOST);
 
 // Five widths in both themes. A rule that finds nothing to read is red, unless `allowEmpty` names it: put it in when no page

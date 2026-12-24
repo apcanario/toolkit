@@ -3,7 +3,7 @@
 body { padding: 0 16px calc(48px + env(safe-area-inset-bottom)); }
 /* 50ch is about 75 letters on a line: the rule pack wants 80 at most. */
 .page-top, main { max-width: 50ch; margin: 0 auto; }
-.page-top { display: flex; flex-wrap: wrap; gap: 0 20px; padding: 8px 0 24px; }
+.page-top { display: flex; flex-wrap: wrap; gap: 0 20px; min-height: 76px; padding: 8px 0 24px; }
 .page-top a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
 a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: .2em; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -34,7 +34,9 @@ details .page-list { margin-top: 0; }
 img { max-width: 100%; height: auto; }
 figure { margin: 24px 0 0; }
 figcaption { margin-top: 8px; color: var(--quiet); }
-.page-table { overflow-x: auto; }
+/* A wide table takes the room at its right, then it scrolls: site.js puts the arrow there. */
+.page-table { width: max-content; max-width: max(100%, calc(50% + 50vw - 32px)); overflow-x: auto; }
+.page-table[data-wide]::after { content: "\2192"; position: sticky; left: 0; display: block; text-align: right; color: var(--quiet); }
 table { border-collapse: collapse; }
 th, td { padding: 8px 20px 8px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 pre { overflow-x: auto; padding: 14px 0; border-block: 1px solid var(--line); }

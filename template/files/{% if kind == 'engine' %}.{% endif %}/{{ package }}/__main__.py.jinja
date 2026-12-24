@@ -8,7 +8,7 @@ from . import VERSION, Fault, make, read
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="{{ name }}", description={{ (description or title) | tojson }})
-    ap.add_argument("input", type=pathlib.Path, help="a TOML file, as examples/first.toml")
+    ap.add_argument("input", type=pathlib.Path, help="the file to read; examples/ has one")
     ap.add_argument("--out", type=pathlib.Path, required=True, metavar="FILE", help="the file to write; its folder is made")
     ap.add_argument("--version", action="version", version=VERSION)
     args = ap.parse_args(argv)

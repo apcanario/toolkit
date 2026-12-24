@@ -116,6 +116,8 @@ def read_page(module, path, root):
                 data = tomllib.loads(head[1])
             except tomllib.TOMLDecodeError as e:
                 raise Faults(f"{source}: between the lines +++: {e}") from None
+        elif re.match(r"\+\+\+[ \t]*\n", text):
+            raise Faults(f"{source}: the first line is +++, and there is no second line +++ to end the head")
         first = re.match(r"\s*# +(.+?)[ \t#]*(?:\n|\Z)", text)
         if first:
             data.setdefault("title", first[1])
@@ -189,7 +191,7 @@ class Text:
     """Markdown and blocks to HTML, each link of a file to its address."""
 
     def __init__(self, root, site, modules, draw):
-        self.root, self.draw = root, draw
+        self.root, self.draw, self.bad = root, draw, []
         self.pages = {p.source: p for m in modules for p in m.pages}
         self.held = {m.slug for m in site.modules}
         self.reader = markdown.Markdown(extensions=["extra", "sane_lists", "toc"], output_format="html")
@@ -203,7 +205,7 @@ class Text:
             out = self.markdown(page.text)
         else:
             out = "\n".join(self.block(page, i, b) for i, b in enumerate(page.text, 1))
-        out = TAG.sub(lambda m: self.tag(page, m[0]), out)
+        out = TAG.sub(lambda m: self.look(page, m[0]), out)
         return re.sub(r"(?s)<a data-gone>(.*?)</a>", r"\1", out)
 
     def block(self, page, at, block):
@@ -213,8 +215,18 @@ class Text:
         (kind, value), = block.items()
         try:
             return kinds[kind](value)
-        except (KeyError, TypeError, AttributeError, ValueError) as e:
+        except KeyError as e:
+            raise Faults(f"{page.source}: block {at} of `body` ({kind}): the key {e} is missing") from None
+        except (TypeError, AttributeError, ValueError) as e:
             raise Faults(f"{page.source}: block {at} of `body` ({kind}): {type(e).__name__}: {e}") from None
+
+    def look(self, page, tag):
+        """Each fault of a page is named in one run."""
+        try:
+            return self.tag(page, tag)
+        except Faults as e:
+            self.bad.append(str(e))
+            return tag
 
     def tag(self, page, tag):
         if tag.startswith("<img") and not re.search(r'\balt="\s*[^"\s]', tag):
@@ -257,8 +269,8 @@ class Text:
                 return None
             if to:
                 raise Faults(f"{page.source}: {url} is in the module {slug}, which this edition does not hold. Put the file in this module")
-        what = "broken link" if link else "missing picture or file"
-        raise Faults(f"{page.source}: {what}: {url}. A link names the file, seen from this one: ../<module>/<page>.md")
+        raise Faults(f"{page.source}: " + (f"broken link: {url}. A link names the file, seen from this one: <page>.md, or ../<module>/<page>.md" if link else
+                                            f"missing picture or file: {url}. It stands in the folder of the module, modules/{page.module.slug}/"))
 
 
 # ---------- the built files ----------
@@ -352,6 +364,7 @@ def build(root, name=None):
                 p.body = text.body(p)
             except Faults as e:
                 bad.append(str(e))
+    bad += text.bad
     if bad:
         raise Faults("\n".join(bad))
     drawn = draw.pages(site)
