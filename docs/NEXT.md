@@ -53,6 +53,7 @@
 - The board has six switches in a row on a phone now. The portfolio takes `board_build.py` and `page.css` with `board.json`.
 - In a branch with another set of playground looks `ui/gallery/board.json` and `records.json` meet: keep both names, build again.
 - Not seen: a real phone, Safari, Firefox, a screen reader.
+- The parts of the fourth train are drawn: `docs/plans/look-tube/new-parts.jpg`. No reviewer has seen them, and Pedro has not either. In the joined state `ui/test_world2.py` (fantasy) and `ui/test_beside.py` (rstr) are red, and so are 20 specs of the book, the handbook, reading and the second world, for drawings of fantasy, scifi and rstr. With `minimal` and `tube` alone they pass.
 
 **The sci-fi look from zero (2026-12-24, step LOOK-SCIFI-2):** `docs/plans/look-scifi-2/page.html`, three directions that move. Number 2 is `ui/concepts/tube/`, number 1 is built by a step of its own, number 3 is not built.
 

@@ -22,5 +22,6 @@ The third column is the first comment of `ui/{fronts,concepts}/<look>/plain.css`
 | fantasy | amber is what is on, the old red is a wrong value, ink is the main button | four lines of 3 px that run over their corners, as a knife goes when a piece is cut out of the sheet. No plate, no ink and no light in it: ink is the main button, amber is what is on, and the old red is a wrong value. |
 | scifi | orange is what is taken or wrong | a whole frame of 3 px in the colour of the words. Each other control has a hairline or four brackets, and the signal colour is for what is taken or wrong. |
 | eightbit | yellow is what is on, rust is a wall | a door with no arch: a square frame, and a second one in it. Each other control here has the top of a window. Yellow is what is on, and the hue is the wall. |
+| tube | the signal is what is wrong, held or on now | a shaft: two frames, one in the other, and a line from each corner to the next: what one gives to it falls into the depth. No other control has two frames. |
 
 The front check holds two of it: another edge, corner or shadow than the way back (`state`), and 12 px or more after it (`fit`). That no other control of a look has the same form, only an eye can say.
