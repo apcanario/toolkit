@@ -1,6 +1,6 @@
 rlx (apcanario/4rk4d3) on the engines of step EN4: a proof, made on 08ea394. In a clone of rlx:
     python3 <toolkit>/ui/take.py --into engines        from main of the toolkit, after the merge: haptics.js, haptics-native.js, stage.js, lock.json
-    git apply <toolkit>/docs/plans/en4/rlx.patch       the rest: shared/frames.js goes, createScreen is thin, and the plants of the front follow the code
+    git apply --index <toolkit>/docs/plans/en4/rlx.patch    the rest: shared/frames.js goes, createScreen is thin, and the plants of the front follow the code
     npm run front && npm run front -- plant            48 runs, 286 pictures, 1,701 vibrations, and 33 faults, on the record of today
 The version in sw.js goes from 37 to 38: set it again when rlx has had another one since.
 
@@ -576,7 +576,7 @@ index 6c20560..8fe4810 100644
  const RAMP_S = S.SESSION.rampMin * 60;
  const END_S = RAMP_S + S.SESSION.slowdownMin * 60; // minute 12
 diff --git a/tests/front/plants.mjs b/tests/front/plants.mjs
-index 52f14c0..51bbc35 100644
+index 52f14c0..7ba68c8 100644
 --- a/tests/front/plants.mjs
 +++ b/tests/front/plants.mjs
 @@ -4,12 +4,12 @@ const file = (name) => (from, to) => ({ [name]: (t) => t.replace(from, to) });
@@ -592,7 +592,7 @@ index 52f14c0..51bbc35 100644
 +  { name: 'the scale is one step smaller', files: engine('stage')('Math.floor(W / width)', 'Math.floor(W / width) - 1'), runs: ['hub: big'] },
 +  { name: 'the picture is 1 pixel to the right', files: engine('stage')('x: Math.floor((W', 'x: 1 + Math.floor((W'), runs: ['hub: small'] },
 +  { name: 'the last column at the right is not drawn', files: engine('stage')('if (right < W)', 'if (right + 1 < W)'), runs: ['hub: big'] },
-+  { name: 'the width of a real phone is read from the page and not from the screen', files: engine('stage')('W = sure ? exact.inlineSize : Math.max(1, Math.round(w)); H = sure ? exact.blockSize : Math.max(1, Math.round(h));', 'W = Math.round(canvas.clientWidth * ratio); H = Math.round(canvas.clientHeight * ratio);'), runs: ['sizes: a real phone'] },
++  { name: 'the width of a real phone is read from the page and not from the screen', files: engine('stage')('toW = sure ? exact.inlineSize', 'toW = sure ? Math.round(canvas.clientWidth * ratio)'), runs: ['sizes: a real phone'] },
 +  { name: 'after a turn the canvas is empty until the next frame', files: engine('stage')('    render();   ', '    requestAnimationFrame(render);   '), runs: ['bricks: the phone is turned'] },
 +  { name: 'a finger is read half a pixel to the side', files: engine('stage')('- size.x)', '- size.x + size.k / 2)'), runs: ['pool: pulls'] },
    // ---- the hub ----

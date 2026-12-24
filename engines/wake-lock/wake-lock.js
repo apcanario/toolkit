@@ -10,7 +10,7 @@ async function ask() {
   try {
     const got = await navigator.wakeLock.request('screen');
     if (!wanted) { got.release().catch(() => {}); return false; }        // off came before the browser's answer
-    lock?.release().catch(() => {});                                     // on, off, on: two answers, one lock. Before Chrome 87 a lock does not say if it is released
+    if (lock?.released !== true) lock?.release().catch(() => {});         // on, off, on: two answers, one lock. An old browser does not say if it is released
     lock = got;
     return true;
   } catch { return false; }                                              // no wake lock here, a low battery, a hidden page

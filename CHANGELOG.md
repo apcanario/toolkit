@@ -9,7 +9,7 @@
 - **When an app takes the new version:** no call has changed, `interface` stays 1.
   - `take.py` brings one file more, `haptics-native.js`. An app that does not use it still has it in its folder. In esc, two tests of `test/engines.test.mjs` want each file of `engines/` on the page, and are red until they leave this one out. rdr needs nothing.
   - A fake of `requestAnimationFrame` in a test needs `cancelAnimationFrame` only when the app calls `drop()`.
-  - `wake-lock` gives back a lock also where the browser does not say that it is released (Chrome 84 to 86): one lock too many stayed there.
+  - `wake-lock` gives back a lock also where the browser does not say if it is released: one lock too many stayed there.
   - rlx loses `shared/frames.js` and most of `createScreen`: the patch.
 
 ## 2026-12-24 — Each version is tested one time (no version)
