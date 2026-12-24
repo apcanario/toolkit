@@ -1,0 +1,15 @@
+<link rel="stylesheet" href="./lib/lib.css">
+
+<p id="wind">Sound of the wind</p>
+<div data-part="choice" data-el="choice" aria-labelledby="wind">
+<button type="button" data-el="item" value="on">On</button>
+<button type="button" data-el="item" value="off" aria-checked="true">Off</button>
+</div>
+
+<script type="module">
+import './lib/choice.js';
+import { mount } from './lib/core.js';
+
+// one switch with the name "Sound of the wind" says the same
+mount(document);
+</script>
