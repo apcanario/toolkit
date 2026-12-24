@@ -4833,6 +4833,11 @@ const strip = (inside, box = '0 0 200 100', more = '') => `<svg viewBox="${box}"
 /** A strip whose paper is its `color`: the CSS paints it as the background, so a poster has one path less in each strip. */
 const paper = (s, inside, pal = s.pal) => strip(inside, undefined, ` color="${INKS[pal][0]}"`);
 const poster = set => set.map(s => paper(s, figure(s, { ground: false }))).join('');
+/** Three strips for a round thing. A red or a blue bar across a disc is the sign of a railway, so the middle one has another paper then. */
+function round([a, b, c]) {
+  const pal = !['signal', 'alarm', 'klein'].includes(b.pal) ? b.pal : ['yellow', 'lilac', 'pine', 'hazard'].find(p => ![a, c].some(s => near(INKS[s.pal][0], INKS[p][0])));
+  return [a, { ...b, pal }, c];
+}
 /** With ink, and before it has any: the parts of a state. The CSS rolls from one to the other. */
 const line = s => `<path class="dry" d="${s.shape.slice(0, 2).join('')}"/>`, both = set => set.map(s => strip(`<g class="wet">${figure(s)}</g>${line(s)}`, undefined, ' class="two"')).join('');
 /** Only the sheet before it has ink. */
@@ -4894,7 +4899,7 @@ function print(kind, seed, { at = 0, row = 0, value = 0, text = '', press = 0, k
     case 'under': return dry(whole(BLOCK.pad + at));                      // the same poster as `pad`, with no ink: the window of the hand gives it
     case 'page': return at < 1 ? '' : poster(whole(PAGE + at % 100));
     // only the colours of a poster, for what is drawn on a canvas: the paper is the `color` of a strip, and its three inks are the `fill` of three empty paths
-    case 'radar': case 'bloom': case 'strip': case 'sphere': return whole().map(s => paper(s, INKS[s.pal].slice(1).map(c => area('', c)).join(''))).join('');
+    case 'radar': case 'bloom': case 'strip': case 'sphere': return round(whole()).map(s => paper(s, INKS[s.pal].slice(1).map(c => area('', c)).join(''))).join('');
     // and for what the library makes itself (the years of a thread): as properties of the rows after it, twelve posters
     case 'thread': return `<style>${Array.from({ length: 12 }, (_, i) => `.inks ~ ol > :nth-child(12n + ${i + 1}) { ${whole(n + i).map((s, k) => `--p${k}: ${INKS[s.pal][0]}; --q${k}: ${INKS[s.pal][2]};`).join(' ')} }`).join('\n')}</style>`;
     case 'tone': return tone(seed);

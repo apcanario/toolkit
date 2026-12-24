@@ -28,19 +28,21 @@ export const look = {
   frame(part, view) {
     const [g, c, strips] = pen(part, view);
     if (!g) return;
-    const { w, h, head, y, lines, heights, stages, past, next, chosen } = view, thick = Math.max(4, Math.min(11, h / 5 / Math.max(1, lines))), patterns = deal(part, [[], [14, 5], [3, 3], [], [26, 4]]);
+    const { w, h, head, y, lines, heights, stages, past, next, chosen } = view, thick = Math.max(4, Math.min(11, h / 5 / Math.max(1, lines))), patterns = deal(part, [[], [14, 5], [3, 3], [26, 4], [8, 3, 2, 3]]);
     const stroke = (points, k, colour, wide, on = g) => { way(on, points, k, y); on.strokeStyle = colour; on.lineWidth = wide; on.stroke(); };
     cut(g, 0, 0, head, h, i => {
-      const [paper, ink, second] = strips[i];
+      const [paper, ink] = strips[i], open = chosen && chosen.line >= 0;
       g.fillStyle = paper; g.fillRect(0, 0, head, h);
-      for (let k = 0; k < lines; k++) { const own = chosen?.line === k; if (own) { stroke(past, k, ink, thick + 14); stroke(past, k, paper, thick + 9); } g.setLineDash(patterns[k % 5]); stroke(past, k, k % 2 && !own ? second : ink, thick + (k % 2 ? 0 : 2)); g.setLineDash([]); }
+      // one ink in a strip: a voice is known by its pattern, and that goes on through the cuts. With one picked the others get thin
+      for (let k = 0; k < lines; k++) { const own = chosen?.line === k; if (own) { stroke(past, k, ink, thick + 13); stroke(past, k, paper, thick + 8); } g.setLineDash(own ? [] : patterns[k % 5]); stroke(past, k, ink, own ? thick + 2 : open ? thick * .5 : thick + 1); g.setLineDash([]); }
     });
     for (let k = 0; k < lines; k++) { const own = chosen?.line === k; if (own) stroke(next, k, c.main, thick + 5); else { stroke(next, k, c.main, thick + 3); stroke(next, k, c.inner, thick); } }
     for (const s of stages) {
-      // the perforation, on ink and on the blank sheet
-      for (const [colour, wide] of [[c.plate, 4], [c.main, 1.5]]) { g.strokeStyle = colour; g.lineWidth = wide; g.setLineDash([3, 4]); g.beginPath(); g.moveTo(s.from, 0); g.lineTo(s.from, h); g.stroke(); g.setLineDash([]); }
-      if (s.stage === chosen?.stage) for (const [colour, wide] of [[c.plate, 9], [c.main, 5]]) { g.strokeStyle = colour; g.lineWidth = wide; g.strokeRect(s.from, 4, s.to - s.from, h - 8); }
+      const picked = s.stage === chosen?.stage;
+      // the perforation, on ink and on the blank sheet. Not where the frame of the picked stage stands
+      if (!picked && s.stage !== chosen?.stage + 1) for (const [colour, wide] of [[c.plate, 4], [c.main, 1.5]]) { g.strokeStyle = colour; g.lineWidth = wide; g.setLineDash([3, 4]); g.beginPath(); g.moveTo(s.from, 0); g.lineTo(s.from, h); g.stroke(); g.setLineDash([]); }
     }
+    for (const s of stages) if (s.stage === chosen?.stage) for (const [colour, wide] of [[c.plate, 9], [c.main, 5]]) { g.strokeStyle = colour; g.lineWidth = wide; g.strokeRect(s.from, 4, s.to - s.from, h - 8); }
     g.fillStyle = c.plate; g.fillRect(head - 5, 0, 10, h); g.fillStyle = c.main; g.fillRect(head - 3, 0, 6, h);
     for (let k = 0; k < lines; k++) { const v = y(heights[k]), [a, b] = chosen?.line === k ? [13, 10] : [9, 6]; g.fillStyle = c.plate; g.fillRect(head - a - 2, v - b - 2, 2 * a + 4, 2 * b + 4); g.fillStyle = c.main; g.fillRect(head - a, v - b, 2 * a, 2 * b); }
   },

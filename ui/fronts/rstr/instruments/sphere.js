@@ -22,14 +22,19 @@ export const look = {
     // two leaves of the second ink, a sixth of the ball each. A leaf is drawn as the many quarters of its two sides that are in front
     inked(2, s => { s.save(); s.beginPath(); s.arc(0, 0, R, 0, TAU); s.clip(); for (const at of [0, LINES / 2]) for (let q = 0; q < 8; q++) { const [m, n] = [q, q + 1].map(v => pole((at + v / 4) / LINES * TAU)); s.beginPath(); for (let j = 0; j < STEPS; j++) { const p = [[m, j], [m, j + 1], [n, j + 1], [n, j]].map(([l, i]) => { const [x, y, z] = b.turn(l[3 * i], l[3 * i + 1], l[3 * i + 2]); return [x * R, -y * R, z]; }); if (p.some(v => v[2] < 0)) continue; p.forEach(([x, y], i) => s[i ? 'lineTo' : 'moveTo'](x, y)); s.closePath(); } s.fill(); s.lineWidth = .6; s.stroke(); } s.restore(); });
     inked(1, s => { s.lineWidth = 1; s.globalAlpha = .55; s.beginPath(); for (const line of WAYS) b.line(s, line, true); s.stroke(); });
-    const own = i => b.named[i] && i !== b.chosen, sign = (by, more) => (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * by + more), faint = a => b.dim > .4 && a < .34 ? .3 : 1;
-    // the points: a line of the paper round each, then the ink
-    inked(0, s => b.dots(s, { back: false, pick: own, shape: sign(1.7, 4.4), paint(s, q, a) { if (faint(a) < 1) return; s.globalAlpha = 1; s.fill(); } }));
-    inked(1, s => { b.dust(s, { colour: () => main, size: 1.5, alpha: a => a < .1 ? 0 : faint(a) }); b.dots(s, { back: false, pick: own, shape: (s, x, y, r, i) => sign(b.bright(i) ? 1.7 : 1, 2)(s, x, y, r, i), paint(s, q, a) { s.globalAlpha = faint(a); s.fill(); } }); });
+    const sign = (by, more) => (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * by + more), faint = a => b.dim > .4 && a < .34 ? .3 : 1;
+    inked(1, s => b.dust(s, { colour: () => main, size: 1.5, alpha: a => a < .1 ? 0 : faint(a) }));
     // the two cuts, and the line round the ball
     g.globalAlpha = 1; g.fillStyle = plate; for (const y of [-high / 2, high / 2]) { const x = Math.sqrt(R * R - y * y) + 1; g.fillRect(-x, y - 1, 2 * x, 2); }
     g.strokeStyle = b.ink('--edge'); g.lineWidth = 1.5; ball(); g.stroke();
-    if (b.links.length) for (const [colour, wide] of [[plate, 5], [main, 2.2]]) { if (colour === plate && b.slow > 1) continue; g.strokeStyle = colour; g.lineWidth = wide; g.beginPath(); for (const l of b.links) b.bow(g, l, true); g.stroke(); }
+    // a point with a name: its sign is whole, in the ink of the strip that its middle is in, with a line of that paper round it
+    for (let n = 0; n < 3; n++) {
+      const pick = i => b.named[i] && i !== b.chosen && Math.max(0, Math.min(2, Math.floor((b.y[i] + R) / high))) === n;
+      b.dots(g, { back: false, pick, shape: sign(1.7, 4.4), paint(g, q, a) { if (faint(a) < 1) return; g.globalAlpha = 1; g.fillStyle = strips[n][0]; g.fill(); } });
+      b.dots(g, { back: false, pick, shape: (g, x, y, r, i) => sign(b.bright(i) ? 1.7 : 1, 2)(g, x, y, r, i), paint(g, q, a) { g.globalAlpha = faint(a); g.fillStyle = strips[n][1]; g.fill(); } });
+    }
+    g.globalAlpha = 1;
+    if (b.links.length) for (const [colour, wide] of [[plate, 3.6], [main, 1.3]]) { if (colour === plate && b.slow > 1) continue; g.strokeStyle = colour; g.lineWidth = wide; g.beginPath(); for (const l of b.links) b.bow(g, l, true); g.stroke(); }
     if (b.chosen >= 0 && b.z[b.chosen] > -.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen];
       for (const [colour, r] of [[plate, 19], [main, 16]]) { g.fillStyle = colour; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }

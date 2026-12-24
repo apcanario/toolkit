@@ -80,13 +80,13 @@ test('a print follows its part: what is typed, a page, the level, a turn of the 
 });
 // Each word lies on the machine. So its contrast, that the front check measures, is the one of each seed: in the box of a word no pixel changes with the seed.
 for (const mode of ['light', 'dark']) for (const part of ['board', 'instruments'] as const) test(`${mode}, ${part}: over 200 seeds no pixel changes in the box of a word`, async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: part === 'board' ? 1500 : 3700 });
+  await page.setViewportSize({ width: 390, height: part === 'board' ? 1500 : 6200 });
   await open(page, '&seed=1', mode);
   if (part === 'instruments') { await page.locator('#instruments').evaluate(e => e.scrollIntoView()); await expect(page.locator('#played [data-cell="queued-switch"] .qs-key').first()).toBeVisible(); await page.waitForTimeout(600); }
   await page.locator('#bar').evaluate(e => { e.style.visibility = 'hidden'; });
   const words = await page.evaluate(where => {
     const hosts = where === 'board' ? [document.getElementById('grid')!] : [...document.getElementById('played')!.shadowRoot!.querySelectorAll('div')].filter(d => d.shadowRoot), out: { name: string; x: number; y: number; w: number; h: number }[] = [];
-    for (const host of hosts) for (const e of host.shadowRoot!.querySelectorAll('[data-el]')) { if (e.closest('dialog, [popover]') || ![...e.childNodes].some(n => n.nodeType === 3 && (n as Text).data.trim()) || !e.checkVisibility()) continue; const g = document.createRange(); for (const n of e.childNodes) if (n.nodeType === 3 && (n as Text).data.trim()) { g.selectNodeContents(n); const r = g.getBoundingClientRect(); out.push({ name: `${e.closest('[data-cell]')!.getAttribute('data-cell')} "${(n as Text).data.trim()}"`, x: Math.ceil(r.x), y: Math.ceil(r.y + r.height * .15), w: Math.floor(r.width) - 1, h: Math.floor(r.height * .7) }); } }
+    for (const host of hosts) for (const e of host.shadowRoot!.querySelectorAll('[data-el]')) { if (e.closest('dialog, [popover]') || ![...e.childNodes].some(n => n.nodeType === 3 && (n as Text).data.trim()) || !e.checkVisibility({ opacityProperty: true })) continue; const g = document.createRange(); for (const n of e.childNodes) if (n.nodeType === 3 && (n as Text).data.trim()) { g.selectNodeContents(n); const r = g.getBoundingClientRect(); out.push({ name: `${e.closest('[data-cell]')!.getAttribute('data-cell')} "${(n as Text).data.trim()}"`, x: Math.ceil(r.x), y: Math.ceil(r.y + r.height * .15), w: Math.floor(r.width) - 1, h: Math.floor(r.height * .7) }); } }
     return out;
   }, part);
   expect(words.length).toBeGreaterThan(25);

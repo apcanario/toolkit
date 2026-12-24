@@ -3904,10 +3904,10 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 @starting-style { .drawer[open] { transform: none; } }
 }.sp { background: var(--plate); }
 .sp-title { font: 700 22px/28px var(--sans); color: var(--ink); } .sp-note { font: 400 13px/18px var(--caption); color: var(--ink-2); }
-.sp-names > * { padding: 1px 7px 2px; border-radius: 7px; background: var(--plate); color: var(--ink); font: 700 13px/17px var(--sans); } .sp-names > [data-chosen] { background: var(--main); color: var(--on-main); font-size: 17px; line-height: 22px; }
+.sp-names > * { padding: 1px 7px 2px; border-radius: 7px; background: var(--plate); color: var(--ink); font: 700 13px/17px var(--sans); box-shadow: 0 0 0 1.5px var(--edge); } .sp-names > [data-chosen] { background: var(--main); color: var(--on-main); font-size: 17px; line-height: 22px; }
 .sp-mark { border: 3px solid var(--main); outline: 2.5px solid var(--on-main); border-radius: 50%; }
-.sp-groups { gap: 3px; } .sp-groups > button { border-radius: var(--radius-seg); font: 500 13px/18px var(--sans); color: var(--ink-2); } .sp-groups > button > i { flex: none; width: 11px; height: 11px; clip-path: var(--sign); background: currentColor; }
-.sp-groups > button[aria-pressed="true"] { color: var(--ink); font-weight: 700; } .sp-groups > button[aria-pressed="false"] { text-decoration: line-through 1.5px; } .sp-groups > button[aria-pressed="false"] > i { opacity: .4; }
+.sp-groups > button { border-radius: var(--radius-seg); font: 500 13px/18px var(--sans); letter-spacing: -.01em; color: var(--ink-2); } .sp-groups > button > i { flex: none; width: 11px; height: 11px; clip-path: var(--sign); background: currentColor; }
+.sp-groups > button[aria-pressed="true"] { color: var(--ink); } .sp-groups > button[aria-pressed="false"] { text-decoration: line-through 1.5px; } .sp-groups > button[aria-pressed="false"] > i { opacity: .4; }
 @media (hover: hover) { .sp-groups > button:hover { background: var(--on); } }
 .sp-groups > button:focus-visible { outline: 2.5px solid var(--ink); outline-offset: -4px; }</style><div data-part="sphere" data-el="sphere" aria-label="Garden" class="tile sp"><i data-print="sphere" hidden data-drawn="206514713|sphere|0||0||||"><svg viewBox="0 0 200 100" color="#0B4650" aria-hidden="true"><path d="" fill="#F1EEE6"></path><path d="" fill="#FF6B1A"></path><path d="" fill="#3FB6C2"></path></svg><svg viewBox="0 0 200 100" color="#FFD23F" aria-hidden="true"><path d="" fill="#141414"></path><path d="" fill="#3A36DB"></path><path d="" fill="#FF4F4F"></path></svg><svg viewBox="0 0 200 100" color="#D9C7A3" aria-hidden="true"><path d="" fill="#1A1714"></path><path d="" fill="#B92A1A"></path><path d="" fill="#2B4C7E"></path></svg></i><p data-el="title" class="sp-title">Garden</p><p data-el="note" class="sp-note">Tap a plant</p><div data-el="stage" class="sp-stage"><canvas data-el="ball" aria-hidden="true"></canvas><div data-el="grip"></div><div data-el="names" aria-hidden="true" class="sp-names"></div><i data-el="mark" class="sp-mark"></i><ul data-el="list"></ul></div><div data-el="groups" class="sp-groups"></div></div></template></div></figure><figure><figcaption>rstr</figcaption><div class="host" data-look="rstr" data-kind="thread"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
 [hidden] { display: none !important; }
@@ -4146,7 +4146,7 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 @starting-style { .drawer[open] { transform: none; } }
 }.th { background: var(--plate); color: var(--ink); } .th > ol > li { --p0: #F2EFE8; --q0: #1B3FAB; --p1: #E4002B; --q1: #161616; --p2: #F6C700; --q2: #141414; }
 .th [data-el="title"] { font: 700 22px/28px var(--sans); } .th [data-el="turn"] { padding: 0 14px; background: var(--inner); border-radius: var(--radius-seg); font: 500 14px/1 var(--sans); } .th [data-el="turn"][aria-pressed="true"] { background: var(--main); color: var(--on-main); font-weight: 700; }
-.th [data-line] { width: 2px; margin-left: -1px; background: repeating-linear-gradient(var(--edge) 0 4px, transparent 4px 8px); } .th [data-stem] { border-top: 1.5px solid var(--edge); }
+.th [data-line] { width: 2px; margin-left: -1px; background: var(--edge); } .th [data-gap] [data-line] { background: repeating-linear-gradient(var(--edge) 0 4px, transparent 4px 9px); } .th [data-stem] { border-top: 1.5px solid var(--edge); }
 .th [data-disc] { --c: circle calc(var(--thread-r) * .56); box-shadow: 0 0 0 1.5px var(--edge); background: radial-gradient(var(--c) at 50% 150%, var(--q0) 97%, var(--p0) 100%) 0 0 / 100% calc(33.4% - 1px) no-repeat, radial-gradient(var(--c) at 50% 50%, var(--q1) 97%, var(--p1) 100%) 0 50% / 100% calc(33.4% - 1px) no-repeat, radial-gradient(var(--c) at 50% -50%, var(--q2) 97%, var(--p2) 100%) 0 100% / 100% calc(33.4% - 1px) no-repeat, var(--plate); }
 .th [aria-expanded="true"] [data-disc] { box-shadow: 0 0 0 3px var(--plate), 0 0 0 7px var(--main); }
 .th [data-moon] > i { width: 7px; height: 7px; top: -3.5px; background: var(--main); clip-path: var(--sign); }
@@ -9606,14 +9606,19 @@ const look = {
     // two leaves of the second ink, a sixth of the ball each. A leaf is drawn as the many quarters of its two sides that are in front
     inked(2, s => { s.save(); s.beginPath(); s.arc(0, 0, R, 0, TAU); s.clip(); for (const at of [0, LINES / 2]) for (let q = 0; q < 8; q++) { const [m, n] = [q, q + 1].map(v => pole((at + v / 4) / LINES * TAU)); s.beginPath(); for (let j = 0; j < STEPS; j++) { const p = [[m, j], [m, j + 1], [n, j + 1], [n, j]].map(([l, i]) => { const [x, y, z] = b.turn(l[3 * i], l[3 * i + 1], l[3 * i + 2]); return [x * R, -y * R, z]; }); if (p.some(v => v[2] < 0)) continue; p.forEach(([x, y], i) => s[i ? 'lineTo' : 'moveTo'](x, y)); s.closePath(); } s.fill(); s.lineWidth = .6; s.stroke(); } s.restore(); });
     inked(1, s => { s.lineWidth = 1; s.globalAlpha = .55; s.beginPath(); for (const line of WAYS) b.line(s, line, true); s.stroke(); });
-    const own = i => b.named[i] && i !== b.chosen, sign = (by, more) => (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * by + more), faint = a => b.dim > .4 && a < .34 ? .3 : 1;
-    // the points: a line of the paper round each, then the ink
-    inked(0, s => b.dots(s, { back: false, pick: own, shape: sign(1.7, 4.4), paint(s, q, a) { if (faint(a) < 1) return; s.globalAlpha = 1; s.fill(); } }));
-    inked(1, s => { b.dust(s, { colour: () => main, size: 1.5, alpha: a => a < .1 ? 0 : faint(a) }); b.dots(s, { back: false, pick: own, shape: (s, x, y, r, i) => sign(b.bright(i) ? 1.7 : 1, 2)(s, x, y, r, i), paint(s, q, a) { s.globalAlpha = faint(a); s.fill(); } }); });
+    const sign = (by, more) => (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * by + more), faint = a => b.dim > .4 && a < .34 ? .3 : 1;
+    inked(1, s => b.dust(s, { colour: () => main, size: 1.5, alpha: a => a < .1 ? 0 : faint(a) }));
     // the two cuts, and the line round the ball
     g.globalAlpha = 1; g.fillStyle = plate; for (const y of [-high / 2, high / 2]) { const x = Math.sqrt(R * R - y * y) + 1; g.fillRect(-x, y - 1, 2 * x, 2); }
     g.strokeStyle = b.ink('--edge'); g.lineWidth = 1.5; ball(); g.stroke();
-    if (b.links.length) for (const [colour, wide] of [[plate, 5], [main, 2.2]]) { if (colour === plate && b.slow > 1) continue; g.strokeStyle = colour; g.lineWidth = wide; g.beginPath(); for (const l of b.links) b.bow(g, l, true); g.stroke(); }
+    // a point with a name: its sign is whole, in the ink of the strip that its middle is in, with a line of that paper round it
+    for (let n = 0; n < 3; n++) {
+      const pick = i => b.named[i] && i !== b.chosen && Math.max(0, Math.min(2, Math.floor((b.y[i] + R) / high))) === n;
+      b.dots(g, { back: false, pick, shape: sign(1.7, 4.4), paint(g, q, a) { if (faint(a) < 1) return; g.globalAlpha = 1; g.fillStyle = strips[n][0]; g.fill(); } });
+      b.dots(g, { back: false, pick, shape: (g, x, y, r, i) => sign(b.bright(i) ? 1.7 : 1, 2)(g, x, y, r, i), paint(g, q, a) { g.globalAlpha = faint(a); g.fillStyle = strips[n][1]; g.fill(); } });
+    }
+    g.globalAlpha = 1;
+    if (b.links.length) for (const [colour, wide] of [[plate, 3.6], [main, 1.3]]) { if (colour === plate && b.slow > 1) continue; g.strokeStyle = colour; g.lineWidth = wide; g.beginPath(); for (const l of b.links) b.bow(g, l, true); g.stroke(); }
     if (b.chosen >= 0 && b.z[b.chosen] > -.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen];
       for (const [colour, r] of [[plate, 19], [main, 16]]) { g.fillStyle = colour; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
@@ -10119,6 +10124,11 @@ const strip = (inside, box = '0 0 200 100', more = '') => `<svg viewBox="${box}"
 /** A strip whose paper is its `color`: the CSS paints it as the background, so a poster has one path less in each strip. */
 const paper = (s, inside, pal = s.pal) => strip(inside, undefined, ` color="${INKS[pal][0]}"`);
 const poster = set => set.map(s => paper(s, figure(s, { ground: false }))).join('');
+/** Three strips for a round thing. A red or a blue bar across a disc is the sign of a railway, so the middle one has another paper then. */
+function round([a, b, c]) {
+  const pal = !['signal', 'alarm', 'klein'].includes(b.pal) ? b.pal : ['yellow', 'lilac', 'pine', 'hazard'].find(p => ![a, c].some(s => near(INKS[s.pal][0], INKS[p][0])));
+  return [a, { ...b, pal }, c];
+}
 /** With ink, and before it has any: the parts of a state. The CSS rolls from one to the other. */
 const line = s => `<path class="dry" d="${s.shape.slice(0, 2).join('')}"/>`, both = set => set.map(s => strip(`<g class="wet">${figure(s)}</g>${line(s)}`, undefined, ' class="two"')).join('');
 /** Only the sheet before it has ink. */
@@ -10180,7 +10190,7 @@ function print(kind, seed, { at = 0, row = 0, value = 0, text = '', press = 0, k
     case 'under': return dry(whole(BLOCK.pad + at));                      // the same poster as `pad`, with no ink: the window of the hand gives it
     case 'page': return at < 1 ? '' : poster(whole(PAGE + at % 100));
     // only the colours of a poster, for what is drawn on a canvas: the paper is the `color` of a strip, and its three inks are the `fill` of three empty paths
-    case 'radar': case 'bloom': case 'strip': case 'sphere': return whole().map(s => paper(s, INKS[s.pal].slice(1).map(c => area('', c)).join(''))).join('');
+    case 'radar': case 'bloom': case 'strip': case 'sphere': return round(whole()).map(s => paper(s, INKS[s.pal].slice(1).map(c => area('', c)).join(''))).join('');
     // and for what the library makes itself (the years of a thread): as properties of the rows after it, twelve posters
     case 'thread': return `<style>${Array.from({ length: 12 }, (_, i) => `.inks ~ ol > :nth-child(12n + ${i + 1}) { ${whole(n + i).map((s, k) => `--p${k}: ${INKS[s.pal][0]}; --q${k}: ${INKS[s.pal][2]};`).join(' ')} }`).join('\n')}</style>`;
     case 'tone': return tone(seed);
