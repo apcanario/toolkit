@@ -28,7 +28,7 @@ td b { display: block; color: var(--gold); font-weight: 700; font-size: 17px; } 
 .marks td { text-align: center; font-size: 17px; } .kind th { color: var(--sand); }
 .held { color: var(--teal); } .partly { color: var(--gold); } .none { color: var(--red); } .not-needed { color: var(--soft); }
 .marks i, .key i { display: inline-block; width: 13px; height: 13px; border: 2px solid currentColor; border-radius: 50%; vertical-align: -1px; } .held i { background: currentColor; } .partly i { background: linear-gradient(90deg, currentColor 50%, transparent 0); } .not-needed i { height: 0; border-width: 1px 0; border-radius: 0; vertical-align: 4px; }
-.least { table-layout: fixed; } .least thead td { width: 86px; } .least tbody th { font-size: 13px; } .least :is(td, small) { overflow-wrap: anywhere; }
+.least { table-layout: fixed; } .least thead td { width: 92px; } .least tbody th { padding-right: 4px; font-size: 13px; } .least :is(td, small) { overflow-wrap: anywhere; }
 .card h2 + p, .card > h3:first-child { padding-top: 0; }
 .key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; }
 .said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

@@ -466,7 +466,7 @@ def main(argv: list[str] | None = None) -> int:
         lock = take(args.parts, args.into, at=args.at or "HEAD", engines=args.engines, look=args.look, drop=args.drop, tag=tag, base=args.base)
         print(f"{args.into} is {lock.get('tag') or lock['commit'][:7]}: {', '.join(lock['files'])}")
         if other := [n for n, h in lock["files"].items() if n.startswith("look/markup/") and before.get(n, h) != h]:
-            print(f"another markup now, so copy it into your page again and write your words in it: {', '.join(other)}")
+            print(f"another markup now, so your page needs what is new in it: {', '.join(other)}")
     bad = check(args.into or args.check)
     print("\n".join(bad) or "each file is the one of the lock")
     return 1 if bad else 0

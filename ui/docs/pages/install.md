@@ -44,7 +44,7 @@ Copy all that is in `lib/look/markup/tabs.html` to the place of the comment. The
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000`. The tabs change with a tap and with the arrow keys, and the console says which one is chosen.
+Open `http://localhost:8000`. The tabs change with a tap and with the arrow keys, and the console says which one is chosen. A 404 for `favicon.ico` in the console is about an icon of your page, not about the part.
 
 ## Make it yours
 
@@ -52,7 +52,7 @@ The markup is a small demo. It is yours from the moment that you copy it:
 
 - **Words.** Change the text. What stands in `value="week"` is what your script gets as `e.detail.value`.
 - **Names that belong together.** `id` and `aria-controls`, `id` and `for`: change both. An `id` is on the page one time only.
-- **More or fewer.** Copy or delete a whole tab with its panel, an item, a row. Some demos show two groups (`choice`) or one part three times (`switch`). To take one out, delete from its `data-part` to its own closing tag, and leave what is round it. A look is drawn for the demo, so another number can leave a gap: look at it.
+- **Fewer, and not more.** The parts work with any number, but **a look is drawn for the number in its demo**: three tabs, three items of a `choice`, three rows, a pager of five. A fourth tab stands in a second line, and the mark does not find it: then you write the CSS for it. Fewer leaves a gap. Some demos show two groups (`choice`) or one part three times (`switch`). To take one out, delete from its `data-part` to its own closing tag, and leave what is round it.
 - **A slider or a dial.** `min`, `max`, `step` and `value` on the input, `data-text="{value} %"` on the part for the words, and the same words in the `<output>`.
 - **Drawing.** `<i>` and `<svg>` with no words are the drawing. Leave them, and leave each `class` and `data-el`. A picture beside the words, such as a clock for a day, you can delete.
 - **A second part.** Take it, copy its markup, and give it its own line in the script: `import './lib/slider.js';`. `mount(document)` stays one time, for all parts, also those that come later.
@@ -65,10 +65,11 @@ The markup is a small demo. It is yours from the moment that you copy it:
 
 **Your own CSS reaches into the box too.** A rule of yours for each `p`, `h3`, `label` or `button` meets the words of the part too, with its colour and its typeface. So write your rules on classes, and put your style sheet before `look.css`.
 
-**Colours.** A part paints its own ground, and your page round it keeps yours. The colours have names at the top of `look.css`, other ones in each look, and your CSS can give them another value. The contrast is then yours to check:
+**Colours.** A part paints its own ground, and your page round it keeps yours. The colours have names at the top of `look.css`, other ones in each look, and your CSS can give them another value, one for each mode. The contrast is then yours to check. The ground of `minimal`:
 
 ```css
-[data-cell] { --hand: #0057d9 }
+[data-cell] { --paper: #fff4e0 }
+[data-mode="dark"] [data-cell] { --paper: #201a10 }
 ```
 
 **Light and dark.** Each look has both, and does not follow the system by itself. `data-mode="dark"` or `"light"` on `<html>`, or on a box round the part, picks one. To follow the system:
@@ -175,7 +176,9 @@ tabs.addEventListener('partchange', e => {
 
 ## In an app that draws its own state: React, Preact
 
-Take the files into the source, `--into src/lib`, and have a `<div id="app">` in `index.html`. Write `data-controlled` on the part. Then the library writes nothing in it: it moves the focus and sends `partchange`, and your app draws the rest.
+JSX needs a project that knows it: `npm create vite@latest my-app -- --template preact`, or `react`. Take the files into its source, `--into src/lib`. Its `index.html` has a `<div id="app">` (React: `root`) and the line that starts `src/main.jsx`.
+
+Write `data-controlled` on the part. Then the library writes nothing in it: it moves the focus and sends `partchange`, and your app draws the rest.
 
 Start the library one time, in the file that starts your app, and not in a file with a component: a hot reload would run it again, and a second `mount` stops with an error.
 

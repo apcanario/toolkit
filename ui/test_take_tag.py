@@ -259,6 +259,14 @@ class Look(unittest.TestCase):
                 for name in re.findall(r"[<\s]([a-z]+[A-Z]\w*)", re.sub(r'"[^"]*"', "", one)):          # viewBox, clipPath
                     self.assertIn(name, got, f"{look.name} {drawn.name}")
 
+    def test_the_markup_has_one_element_on_a_line_and_the_same_elements_and_words(self):
+        bare, one = (HERE / "lib/parts/tabs.html").read_text("utf-8").strip(), (LOOKS[0] / "markup/tabs.html").read_text("utf-8")
+        got = take.dress(bare, re.sub(r"\s*\n\s*", "", one))
+        lines = take.by_line(take.Tree(got).top)
+        flat = lambda text: re.sub(r"\s+", "", text)
+        self.assertEqual(flat(lines), flat(got))
+        self.assertTrue(all(line.count("data-el=") <= 1 for line in lines.splitlines()), lines)
+
     def test_each_element_of_an_instrument_has_its_place(self):
         """A look has the place of a field one time, and the part has nine of them."""
         for look in LOOKS:
