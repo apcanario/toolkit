@@ -34,6 +34,7 @@ const HANDBOOK_WORDS = partly(T('lib-handbook'), 'each word has 4.5 to 1 against
 const HANDBOOK_SIZE = held(T('lib-handbook'), 'each target is 44 px or more and takes the finger, no word is cut or out of its place, and all looks have the same targets in the same columns');
 const SEEN = (f, test) => partly(T(f), test, 'a mark is seen in each look; its 3:1 is not measured');
 
+const SWAP_KEYS = 'keys: Tab goes from the ball to its groups and the button, never into the small ball; Enter swaps, and the focus stays on the button', RAIL_KEYS = 'keys: Enter opens, Tab goes into the list, the arrows go from button to button, Space turns one';
 /** For each part: its cells, and for each key of its contract the test that presses it, or what no test presses. */
 export const HELD = {
   button: { ...front, keys: held(T('lib'), 'button: aria-pressed turns by a tap, Enter and Space; the app can keep the state', 'native: the contract names no key') },
@@ -88,6 +89,13 @@ export const HELD = {
   bands: { ...beside, keys: { ...Object.fromEntries(['ArrowUp, ArrowRight', 'ArrowDown, ArrowLeft', 'Home, End', 'Enter, Space'].map((k, i) => [k, ['bands: keys, the click of a screen reader, a note of the app, a part that the app draws', ['ArrowRight', 'ArrowLeft', '', 'Space'][i]]])), 'Home, End': 'bands: keys, the click of a screen reader, a note of the app, a part that the app draws', Tab: ['', 'Tab, that it is one stop'] }, file: 'lib-beside' },
   'breath-ring': { ...beside, keys: away('the contract names no key') },
   scenes: { ...still, contrast: none('a picture behind other things: nobody measured the words that lie on it'), motion: none(), wcag: none() },
+
+  'sphere-swap': { ...group, contrast: partly(T('lib-world2'), 'under the small ball, and in the list on and off', 'the words are measured in each look; the points and the lines of the balls are not'), focus: none(), size: held(T('lib-world2'), 'targets have 44 px, and no word is cut'), motion: held(T('lib-sphere-swap'), 'less motion: at once, and then nothing moves'),
+    keys: { Tab: SWAP_KEYS, 'Enter, Space': [SWAP_KEYS, 'Space'] }, file: 'lib-sphere-swap' },
+  'picked-card': { ...group, contrast: partly(T('lib-world2'), 'under the small ball, and in the list on and off', 'the words are measured in each look; the edge of a button is not'), focus: none(), size: held(T('lib-world2'), 'targets have 44 px, and no word is cut'), motion: none('nothing goes by itself; in some looks a button gets a little smaller under a finger, and no test holds less motion'),
+    keys: { Tab: ['', 'Tab from tag to tag'], Escape: 'a choice gives the focus to the card, with its name and its words, and the page does not move; the way back closes it and gives the focus to where it came from' }, file: 'lib-picked-card' },
+  'filter-rail': { ...group, contrast: partly(T('lib-world2'), 'under the small ball, and in the list on and off', 'the words are measured in each look; that a mark is on or off is seen in grey, and its 3:1 is not measured'), focus: none(), size: held(T('lib-filter-rail'), 'its targets have 44 px'), motion: none('nothing goes by itself; in some looks a button gets a little smaller under a finger, and no test holds less motion'),
+    keys: { 'Enter, Space': RAIL_KEYS, Tab: RAIL_KEYS, 'ArrowDown, ArrowUp, Home, End': [RAIL_KEYS, 'ArrowUp, Home, End'], Escape: 'a tap outside, Escape and the rail itself close it; after Escape the focus is on the rail' }, file: 'lib-filter-rail' },
 };
 
 /** The contracts, {part: {contract, reviewed}}. */

@@ -4,7 +4,7 @@
 - Pedro looks at "Form" on a phone: which look has the weakest field, and is the quiet button (a line under the word, no box) right.
 - esc, groovebox and each app with an instrument of the library: take the parts again (`python3 ui/take.py --into lib`), then a quick stroke does not take the next tap away. `core.js` changed.
 - Radar and bloom have one line more than the files of rdr, `noThrow()`: rdr takes them from `main` (its `rdr.patch` stays right), and its own touch pad needs the new `core.js` too.
-- A new part that a finger drags (the picked card, the filter rail) calls `noThrow(part, what)` in its `sync`, or it takes the next tap away; the test "a throw" at the end of `ui/tests/lib-steps.spec.ts` gets its line.
+- A new part that a finger drags calls `noThrow(part, what)` in its `sync`, or it takes the next tap away; the test "a throw" at the end of `ui/tests/lib-steps.spec.ts` gets its line. The picked card and the filter rail do not call it: nobody draws on them, a stroke there scrolls the page as on any words, and `noThrow()` would stop that scroll.
 - The native range has the same throw, and the library cannot stop it there: a tap that comes within a second of a quick drag on a slider can be lost in Chromium, on any page.
 - The portfolio takes the board again: all `board*` files (`board_form.js` and `board_form.html` are new), `frame.css`, `page.css`, `board.json`, and the looks.
 - Next rows of the review: C (pictures), D (order), then F (select, checkbox, radio, link, danger button): F has its place in "Form".
@@ -66,6 +66,13 @@
 - When a second app has a plugin that takes a file out of the phone app (groovebox has `TakePlugin.java`): `file-out-native.js`.
 - Not seen: a real share sheet, a real phone, Safari, Firefox.
 
+**Arcs, the swap, the picked card and the filter rail (2026-12-24, step I8):** `data-arcs` in `ui/lib/instruments/sphere.js`, `sphere-swap.js`, `picked-card.js`, `filter-rail.js`, page `docs/plans/i8/world2.html`.
+- Pedro plays the page on a phone: is the way of the two balls right, is the list of the rail too long, and which look is the weakest. Two design directors named eightbit two times, and once each wado, rlx and fantasy; they were drawn again after that, and no director saw it. Not done of what they said: the light card of rlx by night (the look has that panel in its own parts), and a lighter ground for eightbit.
+- An app takes them with `ui/take.py sphere sphere-swap picked-card filter-rail` and ties them by their events: 30 lines in `docs/plans/i8/page.js`.
+- A part is tried with four things that broke these: `fill()` in the listener of its own event, the part taken out of the page and put back, ids that are numbers, a mouse that closes and gives the focus back. The older instruments were not tried with them.
+- The portfolio takes the board again: all files of the board together.
+- Not seen: a real phone, above all the frames of the swap (14 to 33 a second here, with no graphics card and the CPU 6 times slower); a screen reader, a pen, Firefox. The way back of a phone closes the card by itself only where the browser has `CloseWatcher` (Chrome 126, Firefox 149, Safari 27.3, by the data of MDN); elsewhere the app calls `close()`. It was seen in Chromium only.
+
 **Radar, bloom and strip (2026-12-24, step LIB-R):** `ui/lib/instruments/{radar,bloom,strip}.js`, page `docs/plans/lib-r/parts.html`.
 - Pedro plays the page on a phone: is a hit quiet enough with all marks on, and which look is the weakest. The last director said eightbit, minimal and esc; they were drawn again after that, and no director saw it. scifi and fantasy have the same motif in all three parts: they wait for their new drawing.
 - rstr: `data-seed` on a part deals another poster. An app gives its own seed.
@@ -100,9 +107,7 @@
 
 **The guides (2026-12-24, steps DS-1 and DS-2):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-2/guides.html`, the table `docs/plans/ds-2/which.md`.
 - DS-3 (the site, in the portfolio) can start: it reads the guides, `which.md` and the first examples.
-- The list of known gaps is empty. A new part (I8) brings its guide, and another guide names it, or rule 7 is red. It also wants a line in `which.md` and a hand in `prove.mjs`. sphere, thread, task cards, role rows, facets and ladder have all of it (step I9).
-
-- The list of known gaps is empty. A new part (I7, I8, I9) brings its guide, and another guide names it, or rule 7 is red. It also wants a line in `which.md` and a hand in `prove.mjs`. sphere, thread, radar, bloom and strip have theirs.
+- The list of known gaps is empty. A new part brings its guide, and another guide names it, or rule 7 is red. It also wants a line in `which.md` and a hand in `prove.mjs`.
 - After a change of a guide, or of the look of esc or ram: `python3 docs/plans/ds-2/build.py`, then `node docs/plans/ds-2/prove.mjs`. Neither is in the CI yet. For tabs and handpan also `python3 docs/plans/ds-1/build.py`, or `ui/test_guides.py` is red.
 - To repair in the guides of DS-1, with their page: `tabs`, second case: Sound and FX of rdr are no voices, write "one panel shows one group of settings at a time"; `handpan`, "the fields are choices of a form" sends to choice, and choice sends nothing with a form.
 - `prove.mjs`: the hand of the meter reads the peak at one moment and is red now and then; a second run is green.

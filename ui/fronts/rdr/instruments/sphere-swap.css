@@ -1,0 +1,4 @@
+/* rdr, the two balls: the small one is a second scope that is far off, with its name under it.
+   From github.com/apcanario/rdr at 95e9adf. The rim and its ticks: screen.js:131-139. The ruler: screen.js:134. */
+.swp-to { padding: 0 4px; background: var(--bg); color: var(--tx); font: 700 12px/20px var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+.swp-go { border-radius: 0; } .swp-go:focus-visible { outline: 1.500px solid var(--tx); outline-offset: 2px; }

@@ -1,0 +1,18 @@
+/* What the two spheres in one place need to work, and where they are: the same in each look. Both lie over the whole of the part, and each draws its ball where the way is (place() of sphere.js); the button is over the small one. */
+[data-part="sphere-swap"][data-el="sphere-swap"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid !important; grid-template: minmax(0, 1fr) / minmax(0, 1fr); height: 100%; padding: 0 !important; overflow: hidden; }
+/* the ground is of the part that holds both: what lies under a ball is the other ball */
+[data-part="sphere-swap"] > [data-part="sphere"] { grid-area: 1 / 1; z-index: 0; min-width: 0; min-height: 0; margin: 0; border-color: transparent !important; background: none !important; box-shadow: none !important; } [data-part="sphere-swap"] > [data-part="sphere"][data-front] { z-index: 1; }
+[data-part="sphere-swap"] > [data-part="sphere"]::before, [data-part="sphere-swap"] > [data-part="sphere"]::after { content: none !important; }
+[data-part="sphere-swap"]:not([data-laid]) > * { visibility: hidden; }
+/* the words of the one that goes are gone early, and those of the one that comes are there at the end. --sphere-in is of sphere.js */
+[data-part="sphere-swap"] > [data-part="sphere"] :is([data-el="title"], [data-el="note"], [data-el="groups"], [data-el="names"]) { opacity: var(--sphere-in, 1); }
+[data-part="sphere-swap"] > [data-part="sphere"][inert] { pointer-events: none; }
+/* nobody reads the list of a small ball: with none of it the browser has less to work out in a change of look */
+[data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
+:where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
+[data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
+/* the name under the small ball, from the right edge of the target to the left: a long one is cut */
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+/* on the way nothing is in the corner yet: its name comes with it */
+[data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
+[data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

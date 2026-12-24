@@ -111,7 +111,7 @@ def faces(folder: Path, css: str) -> str:
 def module(path: Path, name: str) -> str:
     """A module as a function of its own in one classic script."""
     code = path.read_text("utf-8")
-    code = re.sub(r"^import (\{[^}]*\}) from '[./]+([\w-]+)\.js';", r"const \1 = $\2;", code, flags=re.M)
+    code = re.sub(r"^import (\{[^}]*\}) from '[./]+([\w-]+)\.js';", lambda m: f"const {m[1].replace(' as ', ': ')} = ${m[2]};", code, flags=re.M)
     names = re.findall(r"^export (?:const|let|function) (\w+)", code, flags=re.M)
     code = re.sub(r"^export ", "", code, flags=re.M)
     return f"const ${name} = (() => {{\n{code}return {{ {', '.join(names)} }};\n}})();"

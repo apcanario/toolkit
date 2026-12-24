@@ -22,6 +22,7 @@ export const look = {
     const glass = g.createRadialGradient(0, 0, R * 0.55, 0, 0, R); glass.addColorStop(0, 'rgba(0,0,0,0)'); glass.addColorStop(0.7, b.ink('--breath')); glass.addColorStop(1, b.ink('--full'));
     g.globalAlpha = 1; g.fillStyle = b.ink('--pale'); g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill(); g.fillStyle = glass; g.fill();
     line(trace, 1, 0.5, () => { for (const e of NET) b.line(g, e, false); });
+    line(beam, 1, 0.1 * b.hush, () => b.quiet(g, false));
     if (b.links.length) line(beam, 1, 0.28, () => { for (const l of b.links) b.bow(g, l, false); });
     b.dots(g, { front: false, pick: i => b.named[i], shape: (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * 1.5), paint(g, q, alpha) { g.globalAlpha = Math.min(0.5, alpha * 1.4); g.fillStyle = beam; g.fill(); } });
     // in front: what one sees from the side is bright, what looks at the eye is thin
@@ -29,10 +30,11 @@ export const look = {
     line(trace, 1, 0.75, () => { for (const e of sides[0]) b.line(g, e, true); }); line(beam, 1, 0.85, () => { for (const e of sides[1]) b.line(g, e, true); });
     line(beam, 1.6, 1, () => g.arc(0, 0, R, 0, TAU));
     b.dust(g, { colour: () => beam });
+    line(words, 1, 0.36 * b.hush, () => b.quiet(g, true));
     if (b.links.length) { if (b.slow < 2) line(b.ink('--full'), 4.5, 0.7, () => { for (const l of b.links) b.bow(g, l, true); }); line(words, 1.2, 0.95, () => { for (const l of b.links) b.bow(g, l, true); }); }
     const own = i => b.named[i] && i !== b.chosen, sign = (k, more) => (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * k + more), faint = a => b.dim > 0.4 && a < 0.34 ? 0.3 : 1;
     b.dots(g, { back: false, pick: own, shape: sign(1.7, 3), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = b.ink('--solid'); g.fill(); } });
-    b.dots(g, { back: false, pick: own, shape: sign(1.7, 0.9), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = beam; g.fill(); } });
+    b.dots(g, { back: false, pick: own, shape: (g, x, y, r, i) => b.form(g, i, x, y, r * 1.7 + 0.9 + (b.state[i] ? 0.8 : 0), b.kindOf(i)), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = beam; g.fill(); } });
     if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen];
       for (const r of b.rings) line(beam, 1.3, Math.min(1, r.alpha * 1.4), () => g.arc(x, y, r.r + 7, 0, TAU));

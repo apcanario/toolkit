@@ -1,0 +1,94 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/instruments.css">
+<link rel="stylesheet" href="./lib/instruments/sphere.css">
+<link rel="stylesheet" href="./lib/instruments/sphere-swap.css">
+
+<div style="height: 480px">
+<div data-part="sphere-swap" data-el="sphere-swap">
+<div data-part="sphere" data-arcs data-el="sphere" data-value="garden" aria-label="Garden">
+<p data-el="title">Garden</p>
+<p data-el="note">Tap a plant</p>
+<div data-el="stage">
+<canvas data-el="ball" aria-hidden="true"></canvas>
+<div data-el="grip"></div>
+<div data-el="names" aria-hidden="true"></div>
+<i data-el="mark"></i>
+<ul data-el="list"></ul>
+</div>
+<div data-el="groups" hidden></div>
+<script type="application/json" data-el="data">
+{
+ "points": [
+  {"id": "oak", "name": "Oak", "group": "trees", "named": true},
+  {"id": "apple", "name": "Apple", "group": "trees", "named": true},
+  {"id": "cherry", "name": "Cherry", "group": "trees", "named": true},
+  {"id": "hazel", "name": "Hazel", "group": "trees", "named": true},
+  {"id": "plum", "name": "Plum", "group": "trees", "named": true},
+  {"id": "linden", "name": "Linden", "group": "trees", "named": true},
+  {"id": "thyme", "name": "Thyme", "group": "herbs", "named": true},
+  {"id": "sage", "name": "Sage", "group": "herbs", "named": true, "state": "ring"},
+  {"id": "mint", "name": "Mint", "group": "herbs", "named": true},
+  {"id": "dill", "name": "Dill", "group": "herbs", "named": true, "state": "ring"},
+  {"id": "fennel", "name": "Fennel", "group": "herbs", "named": true},
+  {"id": "chive", "name": "Chive", "group": "herbs", "named": true},
+  {"id": "beet", "name": "Beet", "group": "roots", "named": true},
+  {"id": "carrot", "name": "Carrot", "group": "roots", "named": true},
+  {"id": "leek", "name": "Leek", "group": "roots", "named": true},
+  {"id": "garlic", "name": "Garlic", "group": "roots", "named": true},
+  {"id": "radish", "name": "Radish", "group": "roots", "named": true},
+  {"id": "onion", "name": "Onion", "group": "roots", "named": true}
+ ],
+ "links": [
+  ["oak", "thyme", 3, "shades"],
+  ["apple", "mint", 4, "shades"],
+  ["garlic", "apple", 5, "guards"],
+  ["chive", "carrot", 4, "guards"],
+  ["dill", "plum", 2, "feeds"],
+  ["hazel", "leek", 2, "shades"],
+  ["fennel", "cherry", 3, "feeds"],
+  ["onion", "beet", 3, "helps"],
+  ["sage", "carrot", 4, "guards"],
+  ["linden", "radish", 2, "shades"]
+ ],
+ "groups": [{"id": "trees", "name": "Trees", "role": 1}, {"id": "herbs", "name": "Herbs", "role": 2}, {"id": "roots", "name": "Roots", "role": 3}],
+ "words": {"states": {"full": "grown", "ring": "planned"}}
+}
+</script>
+</div>
+<div data-part="sphere" data-arcs data-el="sphere" data-value="help" aria-label="Help">
+<p data-el="title">Help</p>
+<p data-el="note">Tap a text</p>
+<div data-el="stage">
+<canvas data-el="ball" aria-hidden="true"></canvas>
+<div data-el="grip"></div>
+<div data-el="names" aria-hidden="true"></div>
+<i data-el="mark"></i>
+<ul data-el="list"></ul>
+</div>
+<div data-el="groups" hidden></div>
+<script type="application/json" data-el="data">
+{
+ "points": [
+  {"id": 0, "name": "How to plant", "group": "help", "named": true},
+  {"id": 1, "name": "How to water", "group": "help", "named": true},
+  {"id": 2, "name": "Who we are", "group": "help", "named": true}
+ ],
+ "links": [
+
+ ],
+ "groups": [{"id": "help", "name": "Help", "role": 1}]
+}
+</script>
+</div>
+<button data-el="swap" type="button"><span data-el="to">Help</span></button>
+<p data-el="said" role="status">Garden</p>
+</div>
+</div>
+
+<script type="module">
+import './lib/instruments/sphere.js';
+import './lib/instruments/sphere-swap.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

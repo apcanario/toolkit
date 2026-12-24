@@ -940,6 +940,49 @@
    }
   },
   {
+   "part": "filter-rail",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/lib-world2.spec.ts",
+     "test": "under the small ball, and in the list on and off",
+     "say": "the words are measured in each look; that a mark is on or off is seen in grey, and its 3:1 is not measured"
+    },
+    "focus": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-filter-rail.spec.ts",
+     "test": "its targets have 44 px"
+    },
+    "motion": {
+     "state": "none",
+     "say": "nothing goes by itself; in some looks a button gets a little smaller under a finger, and no test holds less motion"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-filter-rail.spec.ts",
+     "test": [
+      "keys: Enter opens, Tab goes into the list, the arrows go from button to button, Space turns one",
+      "a tap outside, Escape and the rail itself close it; after Escape the focus is on the rail"
+     ],
+     "say": "not pressed by a test: ArrowUp, Home, End"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "handpan",
    "kind": "instrument",
    "cells": {
@@ -1047,6 +1090,46 @@
     "keys": {
      "state": "not needed",
      "say": "it has no key"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "picked-card",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/lib-world2.spec.ts",
+     "test": "under the small ball, and in the list on and off",
+     "say": "the words are measured in each look; the edge of a button is not"
+    },
+    "focus": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-world2.spec.ts",
+     "test": "targets have 44 px, and no word is cut"
+    },
+    "motion": {
+     "state": "none",
+     "say": "nothing goes by itself; in some looks a button gets a little smaller under a finger, and no test holds less motion"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-picked-card.spec.ts",
+     "test": "a choice gives the focus to the card, with its name and its words, and the page does not move; the way back closes it and gives the focus to where it came from",
+     "say": "not pressed by a test: Tab from tag to tag"
     },
     "wcag": {
      "state": "held",
@@ -1207,6 +1290,47 @@
     "wcag": {
      "state": "none",
      "say": "not tested"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "sphere-swap",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/lib-world2.spec.ts",
+     "test": "under the small ball, and in the list on and off",
+     "say": "the words are measured in each look; the points and the lines of the balls are not"
+    },
+    "focus": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-world2.spec.ts",
+     "test": "targets have 44 px, and no word is cut"
+    },
+    "motion": {
+     "state": "held",
+     "by": "ui/tests/lib-sphere-swap.spec.ts",
+     "test": "less motion: at once, and then nothing moves"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-sphere-swap.spec.ts",
+     "test": "keys: Tab goes from the ball to its groups and the button, never into the small ball; Enter swaps, and the focus stays on the button",
+     "say": "not pressed by a test: Space"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
     },
     "person": {
      "state": "none",

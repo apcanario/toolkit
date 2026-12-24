@@ -1,0 +1,4 @@
+/* rstr, the two balls: the small one is printed on the same sheet with the same screen, as the small copy of a poster in its corner, with its data line under it.
+   From github.com/apcanario/rstr at 96f2673. The dot screen: src/engine/graphics/dots.ts:19-37. The data line of a poster: ../components.css, "Card" (.data). */
+.swp-to { padding: 0 6px; background: var(--type); color: var(--sheet); font: 400 12px/20px var(--caption); }
+.swp-go { border-radius: 0; } .swp-go:focus-visible { outline: 2.500px solid var(--type); outline-offset: 2px; }

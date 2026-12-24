@@ -26,15 +26,17 @@ export const look = {
     g.beginPath(); g.ellipse(0, foot - 4, R * 0.42, Math.max(4, R * 0.055), 0, 0, TAU); g.fill(); g.stroke();
     // each land in the tints of its colour, five steps
     const inks = b.groups.map((_, q) => { const c = b.rgb(`--r${b.role(q)}`); return STEPS.map((_, s) => { const k = 0.2 + s * 0.12; return sea.map((v, j) => v + (c[j] - v) * k); }); });
+    stroke(fg, 1, 0.06 * b.hush, () => b.quiet(g, false));
     b.skin((X, Y, Z, x, y, z) => { const v = list[at(X, Y, Z)], ink = v ? inks[(v >> 3) - 1][v & 7] : sea, l = 0.86 + 0.16 * Math.max(0, -0.4 * x + 0.5 * y + 0.77 * z); return (255 << 24 | Math.min(255, ink[2] * l) << 16 | Math.min(255, ink[1] * l) << 8 | Math.min(255, ink[0] * l)) >>> 0; }, { cell: 1.9 });
     stroke(fg, 0.8, 0.2, () => { for (const l of NET) b.line(g, l, true); });
     heights.forEach((own, q) => { stroke(b.hue(q), 1.6, 0.95, () => b.line(g, own[0], true)); stroke(b.hue(q), 0.9, 0.8, () => { for (const l of own.slice(1)) b.line(g, l, true); }); });
     stroke(dark, 1.4, 1, () => g.arc(0, 0, R, 0, TAU));
     b.dust(g, { colour: () => fg, alpha: a => a * 0.85 });
+    stroke(fg, 1, 0.26 * b.hush, () => b.quiet(g, true));
     if (b.links.length) { stroke(card, 3.4, 0.9, () => { for (const l of b.links) b.bow(g, l, true); }); stroke(fg, 1.3, 1, () => { for (const l of b.links) b.bow(g, l, true); }); }
     const diamond = more => (g, x, y, r) => { const s = r * 1.35 + more; g.moveTo(x, y - s); g.lineTo(x + s, y); g.lineTo(x, y + s); g.lineTo(x - s, y); g.closePath(); }, own = i => b.named[i] && i !== b.chosen, faint = a => b.dim > 0.4 && a < 0.34 ? 0.35 : 1;
     b.dots(g, { back: false, pick: own, shape: diamond(2.2), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = card; g.fill(); } });
-    b.dots(g, { back: false, pick: own, shape: diamond(0.4), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = b.hue(q); g.fill(); } });
+    b.dots(g, { back: false, pick: own, shape: (g, x, y, r, i) => b.form(g, i, x, y, (r * 1.35 + 0.4 + (b.state[i] ? 1 : 0)) / 1.25, 3), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = b.hue(q); g.fill(); } });
     // the ring goes in front of the edge, from end to end of the axis
     const from = -TAU / 4 + lean, X = Math.cos(from), Y = Math.sin(from);
     stroke(dark, 6.5, 1, () => g.arc(0, 0, r + 2, from - 0.06, from + TAU / 2 + 0.06)); stroke(brass, 4, 1, () => g.arc(0, 0, r + 2, from - 0.05, from + TAU / 2 + 0.05));

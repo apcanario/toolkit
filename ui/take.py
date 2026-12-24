@@ -220,7 +220,12 @@ def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
         # a form of a part has no contract of its own: the slider with ticks comes with the slider
         if not played and form not in parts and (f"{PATH}/parts/{form}.json" in source.there or not set(own[:1]) & set(parts)):
             continue
-        dressed = dress(bare.strip(), re.sub(r"\s*\n\s*", "", text(drawn)))
+        line = lambda name: re.sub(r"\s*\n\s*", "", text(name))
+        # a part that holds another one (the two spheres of sphere-swap) has an empty place for it: the drawing of that one goes there, and its CSS comes first
+        stamp, held = line(drawn), [p for p in dict.fromkeys(own[1:]) if f'<div data-el="{p}"></div>' in line(drawn) and f"{home}/instruments/{p}.html" in source.there]
+        for p in held:
+            stamp = stamp.replace(f'<div data-el="{p}"></div>', line(f"{home}/instruments/{p}.html"))
+        dressed = dress(bare.strip(), stamp)
         cell = f'<div data-cell="{form}"{" data-played" if played else ""}>{by_line(Tree(dressed).top)}\n</div>\n'
         out[f"look/markup/{form}.html"] = cell.encode()
         words += cell
@@ -228,7 +233,7 @@ def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
             contract = f"{PATH}/instruments/{form}.json"
             shared = json.loads(text(contract)).get("drawn_in", form) if contract in source.there else form      # four parts that stand together in an app have one file in a look
             sheet = next((s for s in (f"{home}/instruments/{n}.css" for n in (form, own[0], shared)) if s in source.there), None)
-            sheets += [(form, text(sheet))] if sheet else []
+            sheets += [(form, text(f"{home}/instruments/{p}.css")) for p in held] + ([(form, text(sheet))] if sheet else [])
             if (script := f"{home}/instruments/{form}.js") in source.there:
                 out[f"look/{form}.js"] = source.read(script)
                 words += text(script)

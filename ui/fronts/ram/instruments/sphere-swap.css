@@ -1,0 +1,4 @@
+/* ram, the two balls: the small one is sewn as the large one is, and its name stands under it on a black label.
+   From github.com/apcanario/ram at 2e309fa. The hues held by rules: www/css/app.css:452 (.day-tile). The label in capitals: www/css/app.css:488. */
+.swp-to { padding: 0 6px; background: var(--text); color: var(--ground); font: 400 14px/20px var(--head); text-transform: uppercase; letter-spacing: .02em; }
+.swp-go { border-radius: 0; } .swp-go:focus-visible { outline: 3px solid var(--line); outline-offset: 1px; }

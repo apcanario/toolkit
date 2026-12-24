@@ -5,6 +5,7 @@
 [data-role="1"] { --c: var(--r1); } [data-role="2"] { --c: var(--r2); } [data-role="3"] { --c: var(--r3); } [data-role="4"] { --c: var(--r4); } [data-role="5"] { --c: var(--r5); } [data-role="6"] { --c: var(--r6); }
 .sp-title { font: 600 22px/28px var(--sans); letter-spacing: -.02em; } .sp-note { font: 400 12.500px/18px var(--mono); color: color-mix(in srgb, var(--fg) 80%, var(--card)); }
 .sp-names > * { padding: 0 5px; background: var(--card); color: var(--fg); font: 600 12.500px/18px var(--sans); box-shadow: 0 0 0 1px var(--line-2); } .sp-names > [data-chosen] { background: var(--fg); color: var(--card); box-shadow: none; font-size: 15px; line-height: 21px; }
+.sp-names > [data-word] { padding: 0 4px; background: var(--card); color: var(--fg); font: 400 12px/17px var(--mono); box-shadow: none; }
 .sp-mark::before { content: ""; position: absolute; inset: 7px; rotate: 45deg; border: 2.500px solid var(--fg); outline: 2px solid var(--card); }
 .sp-groups > button { font: 600 12.500px/18px var(--sans); color: var(--fg); } .sp-groups > button > i { flex: none; width: 8px; height: 8px; rotate: 45deg; background: var(--c); } .sp-groups > button[aria-pressed="false"] { color: var(--muted); } .sp-groups > button[aria-pressed="false"] > i { background: none; box-shadow: inset 0 0 0 1.500px var(--c); }
 .sp-groups > button:focus-visible { outline: 2px solid var(--fg); outline-offset: -4px; }

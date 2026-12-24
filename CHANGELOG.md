@@ -69,6 +69,16 @@
 - `docs/plans/en5/page.mjs`: both in a real Chromium, by hand.
 - The template offers `file-out`. Its tests take 512 sets of engines.
 
+## 2026-12-24 — Step I8: arcs on the sphere, the swap, the picked card and the filter rail (no version)
+- `sphere`: `data-arcs` makes each link with a word an arc over the ball, quiet until its point is chosen or pointed at; a named point can have a `state` that is a form (a ring, a dashed ring, a hole); `scale: 'log'` for sizes that are amounts. Without them a sphere is drawn as before. New for a look: `ball.quiet`, `ball.form`, `ball.hush`, `ball.small`, `whole`.
+- `ui/lib/instruments/sphere-swap.js`, `picked-card.js` and `filter-rail.js`, with layout, contract, bare markup and guide, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. The model of each look: part 13 of `docs/plans/2026-12-23-components.md`. The cases that the guides name: `docs/plans/i8/cases.md`.
+- On the switchboard: three more tiles. A site that copies the board needs `board_build.py`, `board_data.js`, `board_instruments.js`, `board.js` and `board.json` together: a part that holds another one takes its drawing.
+- `docs/plans/i8/world2.html`: the page for the phone, the four parts tied in 30 lines of an app. `docs/plans/i8/faults.mjs`: 101 planted faults, each found. `docs/plans/i8/speed.mjs`: the frames on a phone profile.
+- `sphere` for an app that has it already: `fill()` can be called while an event is heard, and a flight goes on after it; two links between the same two points are one, with both words, so a point can have less links than before; the seventh group has the first colour again; the chosen point keeps the sign of its group in portfolio and minimal; the ball of rstr is another print for other groups; in a change of look a ball that is more than half out of view comes one frame later; after a mouse the focus brings no mark; after a finger the app can give the focus to something else, and the mouse events of the browser do not take it back.
+- The switchboard has 16 instruments: sphere, picked card, thread, filter rail and sphere swap stand last, a light one beside each heavy one.
+- `take.py --look` knows a part that holds another one: its markup and its CSS come with it. The least browsers of the instruments go up, for the filter rail is a native popover: Firefox 125 and Safari 17 (`ui/docs/data/browsers.json`).
+- The guides of the three are in `docs/plans/ds-2/which.md` and on the page of all guides. Its builder can show a part that holds another part.
+
 ## 2026-12-24 — The browser tests on more machines (no version)
 - `ci.yml`, job `board`: the tests of Chromium run in two parts and those of WebKit in four, each on a machine of its own. WebKit was stopped at its limit of 20 minutes with 480 tests, none of them red. No test is dropped: the parts together are all of them, and the time of a swap is still measured with no other test beside it.
 

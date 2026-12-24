@@ -48,6 +48,9 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | wants a second, rarer action on a thing that a tap already uses | long-press |
 | reads a name that another person wrote, in a place of a fixed width | fit |
 | sets a level and feels how far it went | slider:ticks |
+| goes between two balls of linked things, with both in sight | sphere-swap |
+| reads what the chosen thing is, while the rest stays in view | picked-card |
+| puts some of five to twelve groups away, and sees all the time which are on | filter-rail |
 
 ## Two that look alike
 
@@ -72,6 +75,8 @@ Ask the question. The first answer is the part at the left.
 | field, dial | Does a person know the value and write it? | field | dial (as `dial:number`): it is found by ear or by eye |
 | meter, slider | Does the app alone change it? | meter | slider: a person sets it |
 | sphere, thread | Is it about what is linked to what? | sphere | thread: it is about when |
+| picked-card, card | Is there one, and does it change with what a person chose? | picked-card | card: one of many, and nobody chose it |
+| filter-rail, choice | Are there more groups than one line has room for? | filter-rail: small marks, and the names in a list that opens | choice: all names are in sight |
 | step-grid, radar | Does each row have its own steps? | step-grid | radar: one ring of marks for all, and each thing turns at its own speed |
 | meter, strip | Is it one level? | meter | strip: some values on one scale, and which steps of it are right now |
 | bloom, strip | Must one see where the values go next? | bloom | strip: only now counts |

@@ -1,0 +1,4 @@
+/* academy, the two balls: the small one is another globe of the reading room, on its foot, with a typed label under it.
+   From github.com/apcanario/learning at f81a4d8. The lines round a core: kit/viz.py:3601. The small typed label: kit/build.py:680. */
+.swp-to { padding: 0 5px; background: var(--card); color: var(--fg); font: 400 12px/20px var(--mono); }
+.swp-go { border-radius: 2px; } .swp-go:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
