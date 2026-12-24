@@ -352,11 +352,14 @@ test.describe('all looks', () => {
       for (const i of [2, 10, 18]) await put(i, 'data-now', false);
       // off, on, and the first of a beat, with no colour
       expect.soft(await share(page, await one(8), await one(10), true), `${look}: on and off`).toBeGreaterThan(0.08);
-      // the same step with its mark and its number, and without them: another step lies on other parts of a pixel
+      // the same step as the first of a beat and as another one: a neighbour lies on other parts of a pixel. The library gives the mark, so it is told of another beat
+      const as = (beat: string, text: string) => host.evaluate(async (h: HTMLElement, [beat, text]) => { const s = h.shadowRoot!.querySelectorAll('[data-el="step"]')[12]; (s.closest('[data-part]') as HTMLElement).dataset.beat = beat; s.textContent = text; await new Promise(r => setTimeout(r, 30)); return s.hasAttribute('data-first'); }, [beat, text]);
       const first = await one(12);
-      await host.evaluate((h: HTMLElement) => { const s = h.shadowRoot!.querySelectorAll('[data-el="step"]')[12]; s.removeAttribute('data-first'); s.textContent = ''; });
+      expect(await as('8', ''), 'no first of a beat, and the row breaks at the same place').toBe(false);
       const beat = await share(page, first, await one(12), true);
-      expect.soft(beat, `${look}: the first of a beat`).toBeGreaterThan(0.008); // the ink of one digit; with no mark it is 0
+      expect(await as('2', '3'), 'and again').toBe(true);
+      if (process.env.SHOW) console.log(`${mode} ${look}: the mark of a beat is ${(beat * 100).toFixed(1)} % of a step`);
+      expect.soft(beat, `${look}: the first of a beat`).toBeGreaterThan(0.012);
       await host.locator('[data-el="step"]').first().focus();
       await page.keyboard.press('ArrowRight');
       expect.soft(await share(page, rest, await shot()), `${look}: the focus`).toBeGreaterThan(0.0006);

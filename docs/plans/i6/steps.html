@@ -500,7 +500,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 .sg-step { background: none; color: var(--fg); font: 400 19px/1 var(--font-display); isolation: isolate; }
 .sg-step::before { content: ""; position: absolute; z-index: -1; inset: 3px; border-radius: 13px; background: var(--slider-track); box-shadow: var(--slider-track-shadow); border: var(--border) solid var(--line-sunk); }
 .sg-step[aria-pressed="true"] { color: var(--on-lit); } .sg-step[aria-pressed="true"]::before { background: var(--lit); box-shadow: 0 0 10px 1px var(--ring); border-color: transparent; }
-.sg-step[data-first]::before { border-color: var(--line); }
+.sg-step[data-first]::before { border-color: var(--line); } :host([data-mode="light"]) .sg-step[data-first]:not([aria-pressed="true"])::before { border-color: color-mix(in srgb, var(--fg) 62%, transparent); }
 .sg-step[data-now]::before { inset: 6px; border-radius: 10px; } .sg-step[data-now]::after { content: ""; position: absolute; inset: 1px; border-radius: 15px; border: 2px solid var(--fg); }
 .sg-step[data-down]::before { inset: 5px; }
 .sg-step:focus-visible { outline: 2px solid var(--focus); outline-offset: -1px; border-radius: 16px; }
@@ -4505,6 +4505,7 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 .sg { --arch: polygon(0 100%, 0 8px, 2px 8px, 2px 4px, 4px 4px, 4px 2px, 8px 2px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 2px, calc(100% - 4px) 2px, calc(100% - 4px) 4px, calc(100% - 2px) 4px, calc(100% - 2px) 8px, 100% 8px, 100% 100%); }
 .sg-row::before { content: ""; position: absolute; inset: 0 -12px; background: var(--bg); } .sg-name { font: var(--t-1)/16px var(--slim); color: var(--fg); }
 .sg-step { background: linear-gradient(var(--fg), var(--fg)) 0 100% / 100% 4px no-repeat; color: var(--fg); font: var(--t-1)/16px var(--slim); align-items: end !important; justify-items: start !important; padding: 0 0 14px max(0px, var(--step-wide) / 2 - 23px) !important; }
+.sg-step[data-first] { background: linear-gradient(var(--fg), var(--fg)) 0 100% / 100% 4px no-repeat, linear-gradient(var(--fg), var(--fg)) 0 0 / 2px 100% no-repeat; }
 .sg-step::before { content: ""; position: absolute; left: round(down, 50% - 7px, 2px); width: 28px; top: 8px; bottom: 4px; clip-path: var(--arch); background: linear-gradient(var(--ink), var(--ink)) 12px 0 / 4px 100% no-repeat, linear-gradient(var(--bg), var(--bg)) 4px 4px / 20px 100% no-repeat, var(--ink); }
 .sg-step[aria-pressed="true"]::before { background: linear-gradient(var(--ink), var(--ink)) 12px 0 / 4px 100% no-repeat, linear-gradient(var(--lamp), var(--lamp)) 4px 4px / 20px 100% no-repeat, var(--ink); }
 :host([data-mode="dark"]) .sg-step::before { background: linear-gradient(var(--bone), var(--bone)) 12px 0 / 4px 100% no-repeat, linear-gradient(var(--ink), var(--ink)) 4px 4px / 20px 100% no-repeat, var(--bone); } :host([data-mode="dark"]) .sg-step[aria-pressed="true"]::before { background: linear-gradient(var(--ink), var(--ink)) 12px 0 / 4px 100% no-repeat, linear-gradient(var(--lamp), var(--lamp)) 4px 4px / 20px 100% no-repeat, var(--bone); }
