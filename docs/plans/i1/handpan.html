@@ -1257,6 +1257,7 @@ const $core = (() => {
 const PARTS = new Map(), KEY = Symbol.for('toolkit.lib.roots');
 const EACH = '[data-part]';
 const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls', 'disabled', 'hidden', 'min', 'max', 'data-text', 'data-at', 'data-count', 'data-controlled'];
+const drawnOn = new WeakSet();
 let ids = 0;
 
 /** A part file calls this one time. sync(el, root): bring one part in line with its markup. on: {event: handler(e, root)}; opens(el, root): more to sync in el. */
@@ -1281,6 +1282,13 @@ const write = (el, text) => {
   const node = [...el?.childNodes ?? []].find(n => n.nodeType === 3);
   if (node && node.data !== text) node.data = text;
 };
+/** A finger that leaves the glass while it still moves is a throw for the browser, also where nothing scrolls. The next tap, on any button of the page, then only ends the throw: it gives no click, up to
+ *  a second later and more. So a part that a finger draws on says that it uses the way of the finger itself. what: where a stroke begins, the elements with touch-action: none. */
+function noThrow(part, what) {
+  if (drawnOn.has(part)) return;
+  drawnOn.add(part);
+  part.addEventListener('touchmove', e => { if (e.cancelable && e.target.closest(what)) e.preventDefault(); }, { passive: false });
+}
 /** A tap on a button that is on or off. */
 function turn(el, state) {
   if (!el || isOff(el)) return;
@@ -1369,7 +1377,7 @@ function mount(root = document) {
   seen.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: STATE });
   return () => { off.abort(); seen.disconnect(); roots.delete(root); };
 }
-return { define, all, within, named, set, give, partOf, idOf, isOff, isControlled, send, write, turn, redrawn, chosen, rove, pick, arrows, sync, mount };
+return { define, all, within, named, set, give, partOf, idOf, isOff, isControlled, send, write, noThrow, turn, redrawn, chosen, rove, pick, arrows, sync, mount };
 })();
 const $frames = (() => {
 // What the instruments have in common: less motion, and the one loop of frames in which the drawing of a look runs. It has no colour, no sound and no node.
@@ -1409,7 +1417,7 @@ const $handpan = (() => {
 // way down, a finger that slides hits the next field at .75, and it does not hit one field two times in a row.
 //   import './instruments/handpan.js'; import { mount } from './core.js'; mount(document);
 //   part.addEventListener('partchange', e => sound(e.detail.value, e.detail.strength));   play(part, value, strength): a note of the app itself
-const { all, define, give, isOff, partOf, rove, send, set } = $core;
+const { all, define, give, isOff, noThrow, partOf, rove, send, set } = $core;
 const { drawings, still } = $frames;
 
 const FIELDS = '[data-el="field"]', HAND = 0.8, SLIDE = 0.75, RING = 1.4;
@@ -1482,6 +1490,7 @@ function letGo(code) { const field = keys.get(code); keys.delete(code); if (fiel
 
 define('handpan', {
   sync(part) {
+    noThrow(part, '[data-el="field"], [data-pan]');
     const fields = fieldsOf(part), ring = fields.filter(f => !f.hasAttribute('data-centre'));
     give(part, 'role', 'group');
     rove(fields, fields.find(f => f.getAttribute('tabindex') === '0'));

@@ -4,7 +4,7 @@
 // their names). The stroke, the keys and the names for a screen reader are of the library.
 //   import './instruments/step-grid.js'; import { mount } from './core.js'; mount(document);
 //   part.addEventListener('partchange', e => { const { row, step, on } = e.detail; … });   the clock of the app: now(part, 3), and now(part, null) when it stands
-import { all, define, give, isControlled, isOff, named, partOf, rove, send, set } from '../core.js';
+import { all, define, give, isControlled, isOff, named, noThrow, partOf, rove, send, set } from '../core.js';
 
 const PART = 'step-grid', STEP = '[data-el="step"]', ROW = '[data-el="row"]';
 const REACH = 12;      // px between two looks at the way of a finger: under a half of the smallest step, so a fast stroke leaves none out
@@ -59,6 +59,7 @@ function lift(e) {
 define(PART, {
   sync(part) {
     const rows = rowsOf(part), lists = rows.map(stepsOf), steps = lists.flat(), beat = +part.dataset.beat || 4, words = part.dataset.text ?? '{row} {step}';
+    noThrow(part, STEP);
     give(part, 'role', 'group');
     property(part, '--steps', Math.max(1, ...lists.map(l => l.length)));
     property(part, '--rows', rows.length || 1);

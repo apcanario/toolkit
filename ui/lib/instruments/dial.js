@@ -6,7 +6,7 @@
 // and the typing are of the library.
 //   import './instruments/dial.js'; import { mount } from './core.js'; mount(document);
 //   part.addEventListener('partchange', e => { const { value, at, by } = e.detail; … });   a value of the app: input.value = 40; sync(part)
-import { all, define, give, idOf, isControlled, isOff, named, partOf, send, set, sync, write } from '../core.js';
+import { all, define, give, idOf, isControlled, isOff, named, noThrow, partOf, send, set, sync, write } from '../core.js';
 
 const PART = 'dial', ROOTS = Symbol.for('toolkit.lib.roots');
 const WAY = 220, NUMBER_WAY = 400;     // px from one end to the other
@@ -131,6 +131,7 @@ function wheel(e) {
 
 define(PART, {
   sync(part) {
+    noThrow(part, '[data-el="surface"]');
     const input = inputOf(part), surface = named(part, 'surface'), label = named(part, 'label'), out = named(part, 'value');
     if (!input || !surface) return;
     if (label && !input.hasAttribute('aria-label') && !input.labels?.length) give(input, 'aria-labelledby', [label, named(part, 'unit')].filter(Boolean).map(el => idOf(el, part.getRootNode())).join(' '));

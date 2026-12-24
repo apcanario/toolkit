@@ -5505,6 +5505,7 @@ const $core = (() => {
 const PARTS = new Map(), KEY = Symbol.for('toolkit.lib.roots');
 const EACH = '[data-part]';
 const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls', 'disabled', 'hidden', 'min', 'max', 'data-text', 'data-at', 'data-count', 'data-controlled'];
+const drawnOn = new WeakSet();
 let ids = 0;
 
 /** A part file calls this one time. sync(el, root): bring one part in line with its markup. on: {event: handler(e, root)}; opens(el, root): more to sync in el. */
@@ -5529,6 +5530,13 @@ const write = (el, text) => {
   const node = [...el?.childNodes ?? []].find(n => n.nodeType === 3);
   if (node && node.data !== text) node.data = text;
 };
+/** A finger that leaves the glass while it still moves is a throw for the browser, also where nothing scrolls. The next tap, on any button of the page, then only ends the throw: it gives no click, up to
+ *  a second later and more. So a part that a finger draws on says that it uses the way of the finger itself. what: where a stroke begins, the elements with touch-action: none. */
+function noThrow(part, what) {
+  if (drawnOn.has(part)) return;
+  drawnOn.add(part);
+  part.addEventListener('touchmove', e => { if (e.cancelable && e.target.closest(what)) e.preventDefault(); }, { passive: false });
+}
 /** A tap on a button that is on or off. */
 function turn(el, state) {
   if (!el || isOff(el)) return;
@@ -5617,7 +5625,7 @@ function mount(root = document) {
   seen.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: STATE });
   return () => { off.abort(); seen.disconnect(); roots.delete(root); };
 }
-return { define, all, within, named, set, give, partOf, idOf, isOff, isControlled, send, write, turn, redrawn, chosen, rove, pick, arrows, sync, mount };
+return { define, all, within, named, set, give, partOf, idOf, isOff, isControlled, send, write, noThrow, turn, redrawn, chosen, rove, pick, arrows, sync, mount };
 })();
 const $grid = (() => {
 // Step grid: rows of steps that a person turns on and off. One stroke draws over many. The step that plays now is given by the app. Each step is a native button; a look draws on aria-pressed.
@@ -5626,7 +5634,7 @@ const $grid = (() => {
 // their names). The stroke, the keys and the names for a screen reader are of the library.
 //   import './instruments/step-grid.js'; import { mount } from './core.js'; mount(document);
 //   part.addEventListener('partchange', e => { const { row, step, on } = e.detail; … });   the clock of the app: now(part, 3), and now(part, null) when it stands
-const { all, define, give, isControlled, isOff, named, partOf, rove, send, set } = $core;
+const { all, define, give, isControlled, isOff, named, noThrow, partOf, rove, send, set } = $core;
 
 const PART = 'step-grid', STEP = '[data-el="step"]', ROW = '[data-el="row"]';
 const REACH = 12;      // px between two looks at the way of a finger: under a half of the smallest step, so a fast stroke leaves none out
@@ -5681,6 +5689,7 @@ function lift(e) {
 define(PART, {
   sync(part) {
     const rows = rowsOf(part), lists = rows.map(stepsOf), steps = lists.flat(), beat = +part.dataset.beat || 4, words = part.dataset.text ?? '{row} {step}';
+    noThrow(part, STEP);
     give(part, 'role', 'group');
     property(part, '--steps', Math.max(1, ...lists.map(l => l.length)));
     property(part, '--rows', rows.length || 1);
