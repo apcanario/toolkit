@@ -13,10 +13,11 @@ LIB = UI / "lib" / "instruments"
 ORDER = json.loads((UI / "gallery" / "board.json").read_text("utf-8"))
 PARTS = ("radar", "bloom", "strip")
 OWN = ("rcl", "rlx")  # no public repo with a drawing of its own to name: the parts of the look are the model
-# github.com/apcanario/rdr at e4bb2af, docs/plans/rdr-2/lib/instruments/. A change here is a change that rdr must take: then say so in the pull request
+# github.com/apcanario/rdr at e4bb2af, docs/plans/rdr-2/lib/instruments/. A change here is a change that rdr must take: then say so in the pull request.
+# radar.js and bloom.js have one line more than rdr: noThrow() (step FIX-AB), or a quick stroke takes the next tap away
 RDR = {
-    "radar.js": "9e3963bb0b25fb73c14a9385963eca1344d3bcbcb1e2f61cf19022c6d751c7a2", "radar.css": "b9c381457b8262f311bbd2a726c11453b65070fc38b85feb4a04831a1dad3405",
-    "bloom.js": "9c47f210928a8a8b53b189c1021706baa2057846328adb825ec6c81201e7fd52", "bloom.css": "b313be7ff11d60b92bec8498e520610fed4364de00c1561dd1ec13b9a4ec8ea6",
+    "radar.js": "617d7a2c4a3206ba097241b8e96526afc623291974a63c287b3e3b758e218a81", "radar.css": "b9c381457b8262f311bbd2a726c11453b65070fc38b85feb4a04831a1dad3405",
+    "bloom.js": "44ce735359a66c4c55f82568a950a282b54b9b1339355c9dccd2a2a5d83841f5", "bloom.css": "b313be7ff11d60b92bec8498e520610fed4364de00c1561dd1ec13b9a4ec8ea6",
     "strip.js": "11610fd994710df804b5fdcff16922d451292064139a1415edc4fb8556c34d76", "strip.css": "9297af8c1bf295bd0c1fb52bff083b76507e23eec7b6cbd30cf903a8fe7c5ebf",
 }
 

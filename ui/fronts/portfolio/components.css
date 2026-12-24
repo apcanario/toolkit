@@ -65,7 +65,8 @@ button.picture[aria-busy="true"] .inner { border-style: dashed; }
 :is(.plate[aria-pressed="true"], .plate.on, .tab[aria-selected="true"]):focus-visible { outline-color: var(--ground); }
 :is(.block, .note .plate:not(.sq)):focus-visible { outline-color: var(--on-orange); }
 
-.mark:focus-visible { outline-offset: -2px; outline-width: 2px; }
+/* a word can be as wide as its place: the frame stands beside it */
+.mark:focus-visible { outline: 1px solid transparent; outline-offset: -1px; position: relative; } .mark:focus-visible::after { content: ""; position: absolute; inset: 2px -4px; border: 2px solid var(--ink); }
 
 /* ---- The land ---- */
 .land { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -178,6 +179,8 @@ button.picture[aria-busy="true"] .inner { border-style: dashed; }
 .head::-webkit-details-marker { display: none; }
 .head::before { content: counter(letter, upper-alpha) / ""; font: 900 1.5em/1 var(--sans); font-stretch: 66%; padding: 0 .02em .04em; color: var(--hi-fg); background: linear-gradient(var(--hi-bg), var(--hi-bg)) 0 100% / 100% .11em no-repeat; }
 .head:active { background: var(--ink); color: var(--ground); }
+/* by day the letter is ink too: on the ink of a press it takes the colour of the ground */
+:host(:not([data-mode="dark"])) .head:active::before { color: var(--ground); }
 .more { flex: none; width: 20px; height: 20px; margin-left: auto; background: linear-gradient(currentColor, currentColor) center / 100% 4px no-repeat, linear-gradient(currentColor, currentColor) center / 4px 100% no-repeat; }
 .fold[open] .more { background-size: 100% 4px, 4px 0; }
 /* balance, not pretty: WebKit takes a third line for pretty. There is room for three */
@@ -266,3 +269,12 @@ button.picture[aria-busy="true"] .inner { border-style: dashed; }
 @container (min-height: 340px) { .legend { min-height: 60px; font-size: 16px; } }
 @media (max-width: 379px) { .at { letter-spacing: 0; } }
 @media (prefers-reduced-motion: reduce) { .to, .inner, .half, .land g, .sheet[open], .note:popover-open { transition: none !important; } .survey .land g { scale: 1; } .terrain .land g, .peak:hover .land g { scale: 1 !important; } }
+
+/* ---- Form: the input of the sheet at its normal size, in each state, and the other buttons. The quiet one has no box: its line under the word says that one can press it ---- */
+.form { gap: 12px; padding: 14px var(--pad); }
+.form-line .label { display: block; margin-bottom: var(--s1); } .form-line > .wrong { width: fit-content; margin: var(--s1) 0 0; padding: 0 6px; letter-spacing: 0; text-transform: none; background: var(--ink); color: var(--ground); }
+.blank:not(.big)::placeholder { color: var(--quiet); opacity: 1; font-style: italic; }
+.blank:not(.big)[aria-invalid="true"] { color: var(--on-orange); background: var(--orange); border-width: var(--band-rule); } .blank:not(.big)[aria-invalid="true"]:focus-visible { outline-color: var(--on-orange); }
+.form-area { height: 96px; padding-block: 11px; line-height: 1.4; resize: none; }
+.form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block: auto; } .form-keys > button { min-height: 48px; } .form-keys > .plate { border: var(--row-rule) solid var(--ink); } .form-keys > .block { justify-content: center; font-size: 26px; }
+.form-keys > .form-quiet { border-color: transparent; } .form-quiet { text-decoration: underline var(--row-rule); text-underline-offset: 5px; } @media (hover: hover) { .form-keys > .form-quiet:hover:not(:active, :disabled) { text-decoration-thickness: 3px; } }

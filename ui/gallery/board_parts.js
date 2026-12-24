@@ -16,3 +16,5 @@ const grid = document.getElementById('grid').shadowRoot;
 for (const next of grid.querySelectorAll('[data-el="next"]')) next.hidden = true;
 for (const sheet of grid.querySelectorAll('dialog')) new MutationObserver(() => document.documentElement.toggleAttribute('data-sheet-open', sheet.open)).observe(sheet, { attributeFilter: ['open'] });
 mount(grid);
+const form = document.getElementById('form')?.shadowRoot;
+if (form) mount(form);

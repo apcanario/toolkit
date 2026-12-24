@@ -37,7 +37,7 @@ const see = async (page: Page, part: string) => {
   await expect.poll(() => page.locator(`#played [data-cell="${part}"]`).evaluate(cell => { const r = cell.getBoundingClientRect(); return r.height > 60 && r.top >= 0 && r.bottom <= innerHeight; }), { message: `${part}: the tile is in view` }).toBe(true);
 };
 const fields = (page: Page) => page.locator('#played [data-el="field"]');
-const ALL = ['handpan', 'touch-pad', 'harmony-pad', 'dial', 'number-drag', 'fader', 'step-grid', 'queued-switch', 'radar', 'bloom', 'strip', 'sphere', 'thread'], PADS = ALL.slice(1, 3), DIALS = ALL.slice(3, 6);
+const ALL = ['handpan', 'touch-pad', 'harmony-pad', 'dial', 'fader', 'number-drag', 'step-grid', 'queued-switch', 'radar', 'bloom', 'strip', 'sphere', 'thread'], PADS = ALL.slice(1, 3), DIALS = ALL.slice(3, 6);
 /** What is dressed: the class of each instrument, in the order of the board. */
 const dress = (page: Page) => page.locator('#played [data-cell] > :first-child').evaluateAll(all => all.map(p => p.className).join(' | '));
 const classIn = (look: string, name: string) => JSON.parse(readFileSync(new URL(`site/${look}/look.json`, OUT), 'utf8')).instruments[name].html.match(/^<div (?:data-el="[\w-]+" )?class="([^"]*)"/)![1] as string;
@@ -208,6 +208,19 @@ test('the handpan in all looks: each tile is its look and plays, one mode for al
   await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);
   await page.getByRole('button', { name: 'All parts', exact: true }).click();
   await expect(page.locator('#played')).toBeInViewport();
+});
+
+for (const width of [390, 1440]) test(`dial, fader and number share the place of a large tile at ${width} px: two beside each other, the number under them`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 844 });
+  await page.goto(FILE);
+  await near(page);
+  const at = await page.evaluate(() => Object.fromEntries([...document.getElementById('played')!.shadowRoot!.querySelectorAll('div')].filter(d => d.shadowRoot).map(d => { const r = d.getBoundingClientRect(); return [d.shadowRoot!.querySelector<HTMLElement>('[data-cell]')!.dataset.cell, { x: r.x, right: r.right, y: r.y, low: r.bottom, wide: r.width }]; })));
+  const { dial, fader, 'number-drag': number, 'step-grid': large } = at;
+  expect([dial.y, dial.wide]).toEqual([fader.y, fader.wide]);
+  expect(fader.x).toBeGreaterThan(dial.right);
+  expect(number.y).toBeGreaterThan(dial.low);
+  expect([number.x, number.right]).toEqual([dial.x, fader.right]);
+  expect(number.wide).toBeCloseTo(large.wide, 0);
 });
 
 for (const width of [390, 1440]) test(`from an address with a part, the way back stops at its tile, also from the foot of the list, at ${width} px`, async ({ page }) => {

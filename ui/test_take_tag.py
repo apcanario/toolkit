@@ -251,9 +251,11 @@ class Look(unittest.TestCase):
     """What a person gets is what the gallery shows. The browser half: tests/lib-install.spec.ts."""
 
     def test_the_dressed_markup_is_that_of_the_gallery(self):
+        # the tiles of the group "Form" are no parts: their bare markup is of the board
+        form = dict(re.findall(r'<template data-tile="([\w-]+)">\n(.*?)\n</template>', (HERE / "gallery/board_form.html").read_text("utf-8"), re.S))
         for look in LOOKS:
             for drawn in (look / "markup").glob("*.html"):
-                bare, one = (HERE / "lib/parts" / drawn.name).read_text("utf-8").strip(), re.sub(r"\s*\n\s*", "", drawn.read_text("utf-8"))
+                bare, one = form.get(drawn.stem) or (HERE / "lib/parts" / drawn.name).read_text("utf-8").strip(), re.sub(r"\s*\n\s*", "", drawn.read_text("utf-8"))
                 got = take.dress(bare, one)
                 self.assertEqual(got.lower(), board_still.dress(bare, one).lower(), f"{look.name} {drawn.name}")
                 for name in re.findall(r"[<\s]([a-z]+[A-Z]\w*)", re.sub(r'"[^"]*"', "", one)):          # viewBox, clipPath

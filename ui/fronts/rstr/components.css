@@ -284,3 +284,10 @@ button, summary { font: inherit; color: inherit; border: 0; background: none; cu
   .range::-webkit-slider-thumb { transition: none; } .range::-moz-range-thumb { transition: none; }
   @starting-style { .sheet[open] { transform: none; } .view .poster, .sheet[open] .cell .mini, .toast:popover-open .mini, .keepsafe[open] .note { translate: none; rotate: none; } }
 }
+
+/* ---- Form: the input of the sheet at its normal size, in each state, and the other buttons. The quiet one has no box: its line under the word says that one can press it ---- */
+.form { gap: 13px; padding: 16px; }
+.form-line { display: grid; gap: 5px; } .form-line > .hint { padding-left: 4px; }
+.form-area { height: 96px; padding-block: 11px; line-height: 1.4; resize: none; }
+.form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-block: auto; } .form-keys > button { min-height: 48px; } .form-keys > .main { padding: 0 6px; letter-spacing: .08em; } .form-line .field:disabled { border-style: solid; border-color: var(--off); }
+.form-quiet { text-decoration: underline 1.5px; text-underline-offset: 4px; } .form-quiet:not(:active, :hover, [aria-busy="true"]) { background: none; }
