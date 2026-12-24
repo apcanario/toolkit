@@ -399,6 +399,9 @@ async function risesRight(tab) {
   return at[1] > at[0];
 }
 
+/** The share of a drawing that stands in the middle of its control, .6 of it each way. */
+const inside = ({ own }, { w, n }, r) => own.filter(i => { const at = i / n, x = at % w, y = Math.floor(at / w); return Math.abs(x - r.x - r.w / 2) < r.w * .3 && Math.abs(y - r.y - r.h / 2) < r.h * .3; }).length / own.length;
+
 /** The pictures of a part: which are in a control, which look like one, and which say nothing (these come back). */
 async function drawings(tab, { front, part, mode }, say) {
   const silent = [], near = (a, b) => a.x - 6 <= b.x + b.w && b.x - 6 <= a.x + a.w && a.y - 6 <= b.y + b.h && b.y - 6 <= a.y + a.h;
@@ -442,8 +445,8 @@ async function drawings(tab, { front, part, mode }, say) {
       told.add(d.name);
       const same = seen.filter(o => o.name === d.name && o.kind === d.kind), size = `${d.box.w} by ${d.box.h} px`;
       // the key itself can be drawn: a solid thing as large as the control
-      if (d.own.length > d.box.w * d.box.h * .6 && d.box.w * d.box.h > d.area * .6) continue;
-      if (d.own.length < d.area * .05) continue; // corners or ticks at its edge: that is its frame
+      if (d.own.length > d.box.w * d.box.h * .6 && d.box.w * d.box.h > d.home.w * d.home.h * .6) continue;
+      if (inside(d, bare, inClip(d.home, clip)) < .05) continue; // corners or ticks round the middle: that is its frame
       if (d.kind === 'item') { if (!silent.some(o => o.kind === 'item')) silent.push({ part, name: d.name, kind: d.kind }); } // low, mid, high: the one place for a picture in a control, and it is one of the three
       else if (!OWN.includes(d.kind)) say('picture', `a picture of ${size} is in a control: a word and a mark of ${PICTURE} px at the most`, { state, element: `${d.control} ${d.name}` });
       else if (!same.some(o => o.says >= SAYS)) say('picture', `a picture of ${size} is in a control, and says nothing about it`, { state, element: `${d.control} ${d.name}` });

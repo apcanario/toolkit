@@ -43,8 +43,8 @@ A line is: look, part, mode, state, rule, element, reason. Your look is also com
 **Pictures.** Each drawing of a look is taken away one time, and what is gone from the screen is the drawing. A drawing is an `<i>` or an `<svg>` that holds nothing of the library, or a file in a background. What is larger than 52 px one way and higher than 8 px is a picture; what is smaller is a mark. What stands 6 px apart or less is one picture. What a person hardly sees (under 1.25:1) is the ground.
 
 - **It says something** when a value or a state changes 3 % of it or more: each tab, item and switch, the ends of a slider, a step of a pager, an open row, a wrong value, the note of a toast. The hover, the focus and the press do not count. **Three pictures of a look can say nothing.** Those in an open sheet and in a note count too.
-- **In a control** stand a word and a mark. A switch, a tab and a summary can be a picture when it shows their state. In the items of a choice a picture can say low, mid and high: that place is one of the three. A solid drawing as large as its control is the control itself.
-- **It looks like a control** when it stands free and is a box of 24 to 96 px with a shadow, or with an edge and a ground; a disc of 40 px or more beside a slider; or three equal discs of 18 px or more.
+- **In a control** stand a word and a mark. A switch, a tab and a summary can be a picture when it shows their state. In the items of a choice a picture can say low, mid and high: that place is one of the three. A solid drawing as large as its control is the control itself, and one that leaves its middle free is its frame.
+- **It looks like a control** when it stands free and is a box of 24 to 96 px with a soft shadow, or with an edge and a ground; a disc of 40 px or more beside a slider; or three equal discs of 18 px or more.
 - It does not see: a picture that a look paints with gradients on an element of the library; if what the picture says is true; the pictures of the instruments, whose own tests ask that each hit shows. A person looks at those.
 
 **Rulings.**

@@ -256,7 +256,7 @@ function drawings() {
     }
   };
   walk(over());
-  return drawn.map(({ el, how }, id) => ({ id, name: nameOfDrawing(el), control: home(el) && nameOf(home(el)), kind: home(el)?.dataset.el ?? null, reach: reachOf(el), area: home(el) ? box(home(el)).w * box(home(el)).h : 0, touch: how === 'all' && !home(el) ? touches(el) : [] }));
+  return drawn.map(({ el, how }, id) => ({ id, name: nameOfDrawing(el), control: home(el) && nameOf(home(el)), kind: home(el)?.dataset.el ?? null, reach: reachOf(el), home: home(el) && box(home(el)), touch: how === 'all' && !home(el) ? touches(el) : [] }));
 }
 const nameOfDrawing = el => el.getAttribute('class')?.trim().replace(/\s+/g, '.') || (el.dataset?.el ?? el.localName);
 /** As far as a drawing goes: its box and those of all that is in it. What changes farther away is the round of a blur, not the drawing. */

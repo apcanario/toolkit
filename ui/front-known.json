@@ -6,8 +6,10 @@
     {"look": "fantasy", "fault": "fantasy | button | button.oculus collar |  | picture", "reason": "row I of docs/plans/ds-0/review.html draws this look again: a picture of 54 by 54 px is in a control: a word and a mark of 52 px at the most"},
     {"look": "fantasy", "fault": "fantasy | tabs | rose.vein-after | at 320, 360, 390, 1000 px | picture", "reason": "row I of docs/plans/ds-0/review.html draws this look again: it looks like a control and is none: a box with an edge of its own, as a key has"},
     {"look": "fantasy", "fault": "fantasy | toast | seal | at 320, 360, 390 px | picture", "reason": "row I of docs/plans/ds-0/review.html draws this look again: it looks like a control and is none: a box with an edge of its own, as a key has"},
-    {"look": "scifi", "fault": "scifi | sheet | opener.opener cone |  | picture", "reason": "row H of docs/plans/ds-0/review.html draws this look again: a picture of 95 by 39 px is in a control: a word and a mark of 52 px at the most"},
     {"look": "scifi", "fault": "scifi | sheet | opener.opener apart |  | picture", "reason": "row H of docs/plans/ds-0/review.html draws this look again: a picture of 56 by 98 px is in a control: a word and a mark of 52 px at the most"},
-    {"look": "scifi", "fault": "scifi | slider | whole | at 320, 360, 390, 1000, 1920 px | picture", "reason": "row H of docs/plans/ds-0/review.html draws this look again: it looks like a control and is none: a knob beside the slider"}
+    {"look": "scifi", "fault": "scifi | sheet | opener.opener base |  | picture", "reason": "row H of docs/plans/ds-0/review.html draws this look again: a picture of 120 by 38 px is in a control: a word and a mark of 52 px at the most"},
+    {"look": "scifi", "fault": "scifi | sheet | opener.opener cone |  | picture", "reason": "row H of docs/plans/ds-0/review.html draws this look again: a picture of 95 by 39 px is in a control: a word and a mark of 52 px at the most"},
+    {"look": "scifi", "fault": "scifi | slider | whole | at 320, 360, 390, 1000, 1920 px | picture", "reason": "row H of docs/plans/ds-0/review.html draws this look again: it looks like a control and is none: a knob beside the slider"},
+    {"look": "scifi", "fault": "scifi | toast | opener.opener base |  | picture", "reason": "row H of docs/plans/ds-0/review.html draws this look again: a picture of 120 by 38 px is in a control: a word and a mark of 52 px at the most"}
   ]
 }
