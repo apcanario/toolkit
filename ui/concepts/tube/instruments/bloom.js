@@ -10,6 +10,7 @@ function pen(part, { w, h }) {
   g.setTransform(k, 0, 0, k, 0, 0);
   g.clearRect(0, 0, w, h);
   Object.assign(g, { globalAlpha: 1, lineWidth: 1, lineCap: 'butt', lineJoin: 'round' });
+  c.lip = parseFloat(style.getPropertyValue('--lip')) || 0; // by day a line has a lit lip under it, by night a glow round it
   return [g, c];
 }
 /** A line of the bloom: voice k through the points. */
@@ -18,7 +19,7 @@ export const look = {
   frame(part, view) {
     const [g, c] = pen(part, view);
     if (!g) return;
-    const { h, w, head, y, lines, heights, stages, past, next, chosen } = view, line = (ink, wide) => { g.strokeStyle = ink; g.lineWidth = wide; g.stroke(); }, point = (x, v, r) => { g.beginPath(); g.arc(x, v, r, 0, 7); g.fill(); };
+    const { h, w, head, y, lines, heights, stages, past, next, chosen } = view, line = (ink, wide) => { g.strokeStyle = ink; g.lineWidth = wide; if (ink === c.glow && c.lip) { g.save(); g.translate(0, c.lip); g.lineWidth = 2.5; g.stroke(); g.restore(); } else g.stroke(); }, point = (x, v, r) => { g.beginPath(); g.arc(x, v, r, 0, 7); g.fill(); };
     const dash = (getComputedStyle(part).getPropertyValue('--dash').match(/\d+/g) ?? []).map(Number); // the pen breaks a line that is still to come
     // a stage begins at each post; the one that is picked is a plate
     for (const s of stages) {

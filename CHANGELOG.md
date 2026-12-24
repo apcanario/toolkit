@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 — Step LOOK-TUBE: the 15th look, a tube with one beam (no version)
+- `ui/concepts/tube/`: all 12 parts and all 13 instruments, by night and by day. Everything is wire in space: what counts is near, bright and thick, the rest is far, dim and thin. No raster, no dots, no frame. By day it is another device: a cut plate of green glass with its lamp at the foot, and a pen on it that breaks the lines that are far.
+- The letters are drawn for it, one line of one width with round ends: `docs/plans/look-tube/letters.py`, 283 letters, two weights, 28 kB. `draw.py` beside it writes the tokens, the markup and the drawings of the parts, `make.sh` builds all that follows, `shots.mjs` makes the pictures.
+- The bar of the switchboard holds five playground looks on a phone, still in three rows: the mode switch stands beside the apps now (`dots()` in `ui/gallery/board_build.py`, `page.css`).
+- `ui/docs/pages/install.md` and `ui/docs/data/browsers.json` know the look. It asks for Chrome 120, Firefox 125 and Safari 17.
+
 ## 2026-12-24 — The browser tests on more machines (no version)
 - `ci.yml`, job `board`: the tests of Chromium run in two parts and those of WebKit in four, each on a machine of its own. WebKit was stopped at its limit of 20 minutes with 480 tests, none of them red. No test is dropped: the parts together are all of them, and the time of a swap is still measured with no other test beside it.
 

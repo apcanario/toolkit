@@ -4043,7 +4043,8 @@ transform: none !important; translate: none !important; scale: none !important; 
 :host {
 --glass: #8fd39a;
 --haze: #d4f5c4;
---back: #a9e0ab;
+--back: #a3dba6;
+--plate: #eafccb;
 --words: #071b36;
 --faint: #17395a;
 --beam: #0d2f57;
@@ -4051,16 +4052,19 @@ transform: none !important; translate: none !important; scale: none !important; 
 --far: rgba(13, 47, 87, 0.6);
 --deep: rgba(13, 47, 87, 0.36);
 --lit: rgba(13, 47, 87, 0.13);
---glow: rgba(13, 47, 87, 0);
+--glow: rgba(255, 255, 236, 0.9);
 --signal: #a3120a;
+--lip-ink: rgba(255, 255, 236, 0.7);
 --alert: rgba(163, 18, 10, 0.16);
 --main: #0d2f57;
 --on-main: #dffbd8;
 --edge: rgba(0, 0, 0, 0);
 --rim: #f2ffe2;
 --shade: rgba(140, 200, 146, 0.86);
---light: linear-gradient(0deg, #e6fbd2, rgba(212, 245, 196, 0.5) 34%, rgba(143, 211, 154, 0) 84%);
---fill: linear-gradient(#f3ffe6, #f3ffe6);
+--light: radial-gradient(130% 92% at 50% 112%, #f7ffe2, rgba(222, 248, 194, 0.85) 34%, rgba(143, 211, 154, 0) 84%);
+--fill: radial-gradient(90% 150% at 50% 110%, #fdffe9, #dcf6b2);
+--halo: 2px;
+--lip: 1.4px;
 --dash: 5 3;
 --bend: 3px;
 --face: "tube/Beam", "Segoe UI", sans-serif;
@@ -4077,6 +4081,7 @@ transform: none !important; translate: none !important; scale: none !important; 
 --glass: #0a0603;
 --haze: #1f1206;
 --back: #120a04;
+--plate: #120a04;
 --words: #ffe3a8;
 --faint: #e0a654;
 --beam: #ffb52e;
@@ -4086,6 +4091,7 @@ transform: none !important; translate: none !important; scale: none !important; 
 --lit: rgba(255, 181, 46, 0.17);
 --glow: rgba(255, 160, 30, 0.36);
 --signal: #ff7350;
+--lip-ink: rgba(0, 0, 0, 0);
 --alert: rgba(255, 115, 80, 0.2);
 --main: #ffb52e;
 --on-main: #1a0d00;
@@ -4094,6 +4100,8 @@ transform: none !important; translate: none !important; scale: none !important; 
 --shade: rgba(6, 3, 1, 0.84);
 --light: radial-gradient(90% 84% at 50% 46%, #1f1206, rgba(31, 18, 6, 0));
 --fill: linear-gradient(rgba(255, 181, 46, 0.17), rgba(255, 181, 46, 0.17));
+--halo: 7px;
+--lip: 0px;
 --dash: none;
 --bend: 20px / 16px;
 }
@@ -4102,12 +4110,12 @@ i { display: block; font-style: normal; pointer-events: none; }
 button, summary { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; user-select: none; }
 h2, h3 { font: inherit; }
 .tube { container-type: size; position: relative; overflow: hidden; border-radius: var(--bend); background: var(--light), var(--glass); box-shadow: inset 0 0 26px var(--edge), inset 0 0 0 1.500px var(--rim); }
-.tube, .panel, .note { font-family: var(--face); font-weight: 500; font-size: var(--t-m); line-height: 1.3; color: var(--words); font-variant-numeric: tabular-nums; }
+.tube, .panel, .note { font-family: var(--face); font-weight: 500; font-size: var(--t-m); line-height: 1.3; color: var(--words); font-variant-numeric: tabular-nums; text-shadow: 0 var(--lip) 0 var(--lip-ink); }
 .title, .figure, .place, .entry { font-weight: 300; }
 svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 path { fill: none; stroke: var(--far); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .far, .off { stroke-dasharray: var(--dash); } .off { stroke: var(--deep); } .thin { stroke: var(--beam); stroke-width: 1.250; } .mid { stroke: var(--beam); stroke-width: 1.1; opacity: .75; }
-.near { stroke: var(--beam); stroke-width: 2; } .halo { stroke: var(--glow); stroke-width: 7; } .tip { stroke: var(--hot); stroke-width: 4; } .now.near { stroke: var(--signal); } .now.tip { stroke: var(--signal); }
+.near { stroke: var(--beam); stroke-width: 2; } .halo { stroke: var(--glow); stroke-width: var(--halo); translate: 0 var(--lip); } .tip { stroke: var(--hot); stroke-width: 4; } .now.near { stroke: var(--signal); } .now.tip { stroke: var(--signal); }
 .solid { fill: var(--back); stroke: none; } .core, .fill { fill: var(--beam); stroke: none; }
 .cut { position: absolute; inset: 0; overflow: hidden; }
 .face { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; }
@@ -5011,7 +5019,7 @@ return { look };
 })();
 const $tube = (() => {
 // tube: a hull of wire and the plates on it. What stands still is drawn one time for each size and each set of inks.
-const TAU = Math.PI * 2, INKS = ['beam', 'far', 'deep', 'back', 'lit', 'hot', 'signal', 'alert', 'glow'], LIT = 700, SIDES = 8, kept = new WeakMap();
+const TAU = Math.PI * 2, INKS = ['beam', 'far', 'deep', 'back', 'lit', 'hot', 'signal', 'alert', 'glow', 'plate'], LIT = 700, SIDES = 8, kept = new WeakMap();
 const ring = (g, x, y, r, n = 64, turn = 0) => { g.beginPath(); for (let i = 0; i <= n; i++) { const a = (i + turn) / n * TAU; g[i ? 'lineTo' : 'moveTo'](x + Math.cos(a) * r, y + Math.sin(a) * r); } };
 const look = {
   frame(part, fields, still, now) {
@@ -5026,12 +5034,13 @@ const look = {
     if (one?.key !== key) {
       one = { key, on: Object.assign(document.createElement('canvas'), { width: w, height: h }) }; kept.set(canvas, one);
       const p = one.on.getContext('2d'); p.setTransform(k, 0, 0, k, M * k, M * k); p.lineJoin = 'round';
-      const line = (ink, wide) => { p.strokeStyle = ink; p.lineWidth = wide; p.stroke(); }, R = M * .965, up = M * .035, ribs = Math.max(1, fields.length - 1) * 4;
+      const lip = parseFloat(style.getPropertyValue('--lip')) || 0; // by day a line has a lit lip under it, by night a glow round it
+      const line = (ink, wide) => { p.strokeStyle = ink; p.lineWidth = wide; if (ink === c.glow && lip) { p.save(); p.translate(0, lip); p.lineWidth = 2; p.stroke(); p.restore(); } else p.stroke(); }, R = M * .965, up = M * .035, ribs = Math.max(1, fields.length - 1) * 4;
       // the hull: its ribs go from the rim to the plate in the middle
       p.setLineDash((style.getPropertyValue('--dash').match(/\d+/g) ?? []).map(Number)); // the pen breaks a line that is far
       p.beginPath(); for (let i = 0; i < ribs; i++) { const a = (i + .5) / ribs * TAU, from = M * .3; p.moveTo(Math.cos(a) * from, Math.sin(a) * from - up * .2); p.quadraticCurveTo(Math.cos(a) * M * .7, Math.sin(a) * M * .7 - up * .9, Math.cos(a) * R, Math.sin(a) * R - up * .4); } line(c.far, 1); p.setLineDash([]);
       ring(p, 0, -up * .4, R); line(c.glow, 8); line(c.beam, 2.2);
-      for (const { x, y, r } of all) { ring(p, x, y, r, SIDES, .5); p.fillStyle = c.back; p.fill(); line(c.glow, 6); line(c.beam, 1.8); p.fillStyle = c.hot; for (let q = 0; q < SIDES; q++) { const a = (q + .5) / SIDES * TAU; p.beginPath(); p.arc(x + Math.cos(a) * r, y + Math.sin(a) * r, 1.8, 0, TAU); p.fill(); } }
+      for (const { x, y, r } of all) { ring(p, x, y, r, SIDES, .5); p.fillStyle = c.plate; p.fill(); line(c.glow, 6); line(c.beam, 1.8); p.fillStyle = c.hot; for (let q = 0; q < SIDES; q++) { const a = (q + .5) / SIDES * TAU; p.beginPath(); p.arc(x + Math.cos(a) * r, y + Math.sin(a) * r, 1.8, 0, TAU); p.fill(); } }
     }
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); g.drawImage(one.on, 0, 0);
     g.setTransform(k, 0, 0, k, M * k, M * k); g.lineJoin = 'round';

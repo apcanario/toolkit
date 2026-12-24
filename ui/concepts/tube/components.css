@@ -1,6 +1,6 @@
 /* A small tube with one beam. All is wire in space: what counts is near, bright and thick, the rest is far, dim and thin. Each tile has one point far away, and each line into the depth goes to it.
    The beam is brightest where it stands still, so a line that counts has bright ends, and its light fades beside it. There are no dots and no raster: a beam draws lines, not pixels.
-   By day it is another device: a cut plate of green glass with its lamp at the foot, and a pen on it. A pen has no glow: it breaks the lines that are far and leaves a blot where it stands still, and what is near lets the light through.
+   By day it is another device: a cut plate of green glass with its lamp at the foot. A line is cut into the glass and full of ink, so its lower lip catches the light; a line that is far is broken; and what is near lets the lamp through.
    The signal colour is for what is on now, or wrong. The drawings and the tokens: docs/plans/look-tube/draw.py; the letters: letters.py beside it. */
 @font-face { font-family: "tube/Beam"; font-weight: 500; font-display: swap; src: url(fonts/beam-500.woff2) format("woff2"); }
 @font-face { font-family: "tube/Beam"; font-weight: 300; font-display: swap; src: url(fonts/beam-300.woff2) format("woff2"); }
@@ -11,14 +11,14 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 h2, h3 { font: inherit; }
 /* the glass, with no frame. By night its light is in the middle and falls off to a round edge; by day the lamp stands at the foot of the plate */
 .tube { container-type: size; position: relative; overflow: hidden; border-radius: var(--bend); background: var(--light), var(--glass); box-shadow: inset 0 0 26px var(--edge), inset 0 0 0 1.500px var(--rim); }
-.tube, .panel, .note { font-family: var(--face); font-weight: 500; font-size: var(--t-m); line-height: 1.3; color: var(--words); font-variant-numeric: tabular-nums; }
+.tube, .panel, .note { font-family: var(--face); font-weight: 500; font-size: var(--t-m); line-height: 1.3; color: var(--words); font-variant-numeric: tabular-nums; text-shadow: 0 var(--lip) 0 var(--lip-ink); }
 .title, .figure, .place, .entry { font-weight: 300; }
 
 /* ---- the beam ---- */
 svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 path { fill: none; stroke: var(--far); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .far, .off { stroke-dasharray: var(--dash); } .off { stroke: var(--deep); } .thin { stroke: var(--beam); stroke-width: 1.250; } .mid { stroke: var(--beam); stroke-width: 1.1; opacity: .75; }
-.near { stroke: var(--beam); stroke-width: 2; } .halo { stroke: var(--glow); stroke-width: 7; } .tip { stroke: var(--hot); stroke-width: 4; } .now.near { stroke: var(--signal); } .now.tip { stroke: var(--signal); }
+.near { stroke: var(--beam); stroke-width: 2; } .halo { stroke: var(--glow); stroke-width: var(--halo); translate: 0 var(--lip); } .tip { stroke: var(--hot); stroke-width: 4; } .now.near { stroke: var(--signal); } .now.tip { stroke: var(--signal); }
 .solid { fill: var(--back); stroke: none; } .core, .fill { fill: var(--beam); stroke: none; }
 .cut { position: absolute; inset: 0; overflow: hidden; }
 /* a plate. Far, it is small, with one thin line; chosen, it stands near: large, lit, with a thick line and a thick foot. What one can take is as large as the near one, always */

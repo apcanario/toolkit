@@ -16,16 +16,17 @@ LOOK = Path(__file__).resolve().parents[3] / "ui/concepts/tube"
 # ---- colours and sizes: (day, night), or one for both ----
 TOKENS = {
     "colour": {
-        "glass": ("#8fd39a", "#0a0603"), "haze": ("#d4f5c4", "#1f1206"), "back": ("#a9e0ab", "#120a04"),
+        "glass": ("#8fd39a", "#0a0603"), "haze": ("#d4f5c4", "#1f1206"), "back": ("#a3dba6", "#120a04"), "plate": ("#eafccb", "#120a04"),
         "words": ("#071b36", "#ffe3a8"), "faint": ("#17395a", "#e0a654"), "beam": ("#0d2f57", "#ffb52e"), "hot": ("#04142b", "#fff3d0"),
         "far": ("rgba(13, 47, 87, 0.6)", "rgba(255, 181, 46, 0.46)"), "deep": ("rgba(13, 47, 87, 0.36)", "rgba(255, 181, 46, 0.24)"), "lit": ("rgba(13, 47, 87, 0.13)", "rgba(255, 181, 46, 0.17)"),
-        "glow": ("rgba(13, 47, 87, 0)", "rgba(255, 160, 30, 0.36)"), "signal": ("#a3120a", "#ff7350"), "alert": ("rgba(163, 18, 10, 0.16)", "rgba(255, 115, 80, 0.2)"),
+        "glow": ("rgba(255, 255, 236, 0.9)", "rgba(255, 160, 30, 0.36)"), "signal": ("#a3120a", "#ff7350"), "lip-ink": ("rgba(255, 255, 236, 0.7)", "rgba(0, 0, 0, 0)"), "alert": ("rgba(163, 18, 10, 0.16)", "rgba(255, 115, 80, 0.2)"),
         "main": ("#0d2f57", "#ffb52e"), "on-main": ("#dffbd8", "#1a0d00"), "edge": ("rgba(0, 0, 0, 0)", "rgba(0, 0, 0, 0.72)"), "rim": ("#f2ffe2", "#1c1207"), "shade": ("rgba(140, 200, 146, 0.86)", "rgba(6, 3, 1, 0.84)"),
     },
-    # what makes two devices of it: the light of a tube is in its middle, that of a plate comes in at its foot; what is near lets the light through; a pen breaks the lines that are far; a tube is round, a plate is cut
+    # what makes two devices of it: the light of a tube is in its middle, that of a plate comes in at its foot; what is near lets the light through; a line cut into glass has a lit lip under it (--lip), a beam has a glow round it (--halo); lines that are far are broken; a tube is round, a plate is cut
     "kind": {
-        "light": ("linear-gradient(0deg, #e6fbd2, rgba(212, 245, 196, 0.5) 34%, rgba(143, 211, 154, 0) 84%)", "radial-gradient(90% 84% at 50% 46%, #1f1206, rgba(31, 18, 6, 0))"),
-        "fill": ("linear-gradient(#f3ffe6, #f3ffe6)", "linear-gradient(rgba(255, 181, 46, 0.17), rgba(255, 181, 46, 0.17))"),
+        "light": ("radial-gradient(130% 92% at 50% 112%, #f7ffe2, rgba(222, 248, 194, 0.85) 34%, rgba(143, 211, 154, 0) 84%)", "radial-gradient(90% 84% at 50% 46%, #1f1206, rgba(31, 18, 6, 0))"),
+        "fill": ("radial-gradient(90% 150% at 50% 110%, #fdffe9, #dcf6b2)", "linear-gradient(rgba(255, 181, 46, 0.17), rgba(255, 181, 46, 0.17))"),
+        "halo": ("2px", "7px"), "lip": ("1.4px", "0px"),
         "dash": ("5 3", "none"), "bend": ("3px", "20px / 16px"),
     },
     "type": {"face": '"tube/Beam", "Segoe UI", sans-serif', "t-m": "14px", "t-l": "18px"},
@@ -204,22 +205,21 @@ def toast():
 
 
 def dial():
-    """The fence of the slider, bent round a hub: a post for each 1/40, longer where the value is more."""
+    """A round fence: a post for each 1/40, from the hub out."""
     at = lambda a, r: (r * sin(a * pi / 180), -r * cos(a * pi / 180))
-    turn, high = lambda k: -135 + 270 * k, lambda k: 32 + 3 + 12 * k ** 1.4
-    ks = [i / 40 for i in range(41)]
-    posts, top = [[at(turn(k), 30), at(turn(k), high(k))] for k in ks], [at(turn(i / 80), high(i / 80)) for i in range(81)]
+    ks = [-135 + 270 * i / 40 for i in range(41)]
+    posts, top = [[at(a, 36 if i % 10 else 32), at(a, 46)] for i, a in enumerate(ks)], [at(-135 + 270 * i / 80, 46) for i in range(81)]
     box = "-48 -48 96 96"
     off, on = svg(path(posts, "far") + path([top], "far"), "v-scope", box, False), svg(path(posts, "v-post") + near([top]), "v-scope v-on", box, False)
-    hub = svg('<circle class="v-end" r="13"/>', "v-scope", box, False)
+    hub = svg('<circle class="v-end" r="15"/>', "v-scope", box, False)
     (LOOK / "instruments/dial.html").write_text(f'''<div data-el="dial" class="tube v">
   <span data-el="label" class="v-name"></span><output data-el="value" class="v-val"></output>
   <div data-el="surface" class="v-dial">{off}{on}<i class="v-hand" data-turn><i class="v-point"></i></i>{hub}<input data-el="input"></div>
 </div>
 ''', "utf-8")
     # the fader: a ladder, wide and thick where it is near
-    n_, wide = 34, lambda y: 13 + 15 * (1 - y / 100)
-    bar = lambda i: (lambda y, h: [(28 - wide(y), y), (28 + wide(y), y), (28 + wide(y), y + h), (28 - wide(y), y + h)])(100 - (i + 1) * 100 / n_ + .6, .5 + .9 * i / n_)
+    n_, wide = 34, lambda y: 13 + 15 * y / 100
+    bar = lambda i: (lambda y, h: [(28 - wide(y), y), (28 + wide(y), y), (28 + wide(y), y + h), (28 - wide(y), y + h)])(100 - (i + 1) * 100 / n_ + .6, .5 + .9 * (1 - i / n_))
     ladder = f'<path class="v-bars" d="{d([bar(i) for i in range(n_)])}"/>'
     rails = [[(28 - wide(100), 100), (28 - wide(0), 0)], [(28 + wide(100), 100), (28 + wide(0), 0)]]
     way, run = svg(ladder + path(rails, "thin"), "v-way-up", "0 0 56 100"), svg(ladder, "v-run", "0 0 56 100")

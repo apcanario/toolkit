@@ -10,16 +10,16 @@ export const look = {
     const { g, R } = b, beam = b.ink('--beam'), hot = b.ink('--hot'), signal = b.ink('--signal'), far = b.ink('--far'), deep = b.ink('--deep'), back = b.ink('--back');
     if (!beam || !signal || !back) return true; // the colours come with the style sheet
     const line = (stroke, width, alpha, draw) => { g.strokeStyle = stroke; g.lineWidth = width; g.globalAlpha = alpha; g.beginPath(); draw(); g.stroke(); };
-    line(deep, 1, .7, () => { for (const e of NET) b.line(g, e, false); });
+    if (deep && getComputedStyle(part).getPropertyValue('--dash').includes(' ')) g.setLineDash([3, 5]); line(deep, 1, .7, () => { for (const e of NET) b.line(g, e, false); }); g.setLineDash([]);
     if (b.links.length) line(far, 1, .4, () => { for (const l of b.links) b.bow(g, l, false); });
     b.dots(g, { front: false, pick: i => b.named[i], shape: (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * 1.4), paint(g, q, alpha) { g.globalAlpha = Math.min(.45, alpha * 1.3); g.fillStyle = beam; g.fill(); } });
     line(far, 1.2, 1, () => { for (const e of NET) b.line(g, e, true); });
-    line(b.ink('--glow'), 9, 1, () => g.arc(0, 0, R, 0, TAU)); line(beam, 2.2, 1, () => g.arc(0, 0, R, 0, TAU));
+    const lip = parseFloat(getComputedStyle(part).getPropertyValue('--lip')) || 0; line(b.ink('--glow'), lip ? 2.5 : 9, 1, () => g.arc(0, lip, R, 0, TAU)); line(beam, 2.2, 1, () => g.arc(0, 0, R, 0, TAU));
     b.dust(g, { colour: () => beam });
     if (b.links.length) line(beam, 1.6, 1, () => { for (const l of b.links) b.bow(g, l, true); });
     const own = i => b.named[i] && i !== b.chosen, sign = (k, more) => (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * k + more), faint = a => b.dim > .4 && a < .34 ? .3 : 1;
-    b.dots(g, { back: false, pick: own, shape: sign(1.2, 2.6), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = back; g.fill(); } });
-    b.dots(g, { back: false, pick: own, shape: sign(1.2, .6), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = hot; g.fill(); } });
+    b.dots(g, { back: false, pick: own, shape: sign(1, 2.2), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = back; g.fill(); } });
+    b.dots(g, { back: false, pick: own, shape: sign(1, .5), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = hot; g.fill(); } });
     if (b.chosen >= 0 && b.z[b.chosen] > -.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen], s = 17 + 9 * (1 - b.dim);
       for (const r of b.rings) line(beam, 1.3, Math.min(1, r.alpha * 1.4), () => g.arc(x, y, r.r + 7, 0, TAU));
