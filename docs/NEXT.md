@@ -1,5 +1,12 @@
 # Next
 
+**Three directions for scifi (2026-12-24, step LOOK-scifi):** `docs/plans/look-scifi/page.html`. Nothing is built.
+- Pedro picks 1, 2 or 3. Then a new row builds all parts and instruments of that one in `ui/concepts/scifi/`, and the other two stay as drawings.
+- The drawings use no part of `ui/lib/`: sizes of the dial, the fader and its thumb are those of the library, the code of the page is not to be taken.
+- If it is 2: fantasy also shows on with light from behind. Look at the two together when fantasy gets its directions. If it is 3: try the SVG filter (`#pour`) in Safari and on a slow phone before any part is drawn, and measure the change of look against its 200 ms.
+- After a change of a file there: `python3 docs/plans/look-scifi/build.py`, then `node docs/plans/look-scifi/check.mjs`.
+- Not seen: a real phone, Safari, Firefox, a screen reader.
+
 **The template makes a site and an engine (2026-12-24, step TPL-2):** `copier copy ... -d kind=site` or `-d kind=engine`, `template/README.md`, "A new site" and "A new engine". The facts: `docs/plans/tpl-2/notes.md`. No release, no tag.
 - Next: the conductor rolls the template out to all repos, one time (`copier update --trust --defaults --vcs-ref main`). Tried on copies of five: only `.copier-answers.yml` changes. One repo after the other: runs at the same time share one cached clone of the toolkit, and stop. Until then `drift/` calls each repo behind.
 - learning and portfolio keep their own generators; the update writes `kind: page` in their answers, and nothing reads it there.

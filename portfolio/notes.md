@@ -157,3 +157,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 2 guides, 16 known gaps (`ui/guide-known.json`). A planted fault for each rule, all found (`ui/guide-check.test.mjs`, `ui/tests/lib-guides.spec.ts`).
 - **Went wrong:** two sources of the plan were not true when the apps were opened. groovebox has no tabs for a screen reader: its row is a `nav`. In esc only the low note of the pan has a name, not each field. Both lines are corrected. A fresh reader chose the right part in 5 of 5 cases from the two guides, and named six lines that it did not understand; those are written again. The first run of the CI was red: a tool of `design/` counted a guide as a part.
 - **Picture:** `docs/plans/ds-1/guides.jpg`
+
+### LOOK-scifi: three directions for a look with no material
+- **Changed:** nothing in `ui/`. Three directions on one page, to pick one: sheets of glass, a cabin wall with lit gaps, a liquid mirror.
+- **Decision:** each direction starts from a material and a light, and only then draws a part; the review of the showcase (row DS-0) had found that the present look has neither. The ground by day is a middle tone and not white, so that what is on can be the brightest thing in both modes. Lost: a display with more glow alone, for that is what the dark mode is today.
+- **Numbers:** on against off, in mean light, by day 1.3 to 2.1 times, by night 5.8 to 69 times (`docs/plans/look-scifi/check.mjs`). One file, 325 KB, no request.
+- **Went wrong:** in the first round nine lines of text on the page said more than the drawing did, and a checker found them. The art director saw a frying pan, a spanner and a plumbing sign where a material and two switches were meant; those are drawn again.
+- **Picture:** `docs/plans/look-scifi/all.jpg`

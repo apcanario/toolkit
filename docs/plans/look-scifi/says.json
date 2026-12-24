@@ -1,0 +1,89 @@
+{
+  "glass": {
+    "idea": "Three sheets of clear glass stand one behind the other: off is cut in the back sheet, on is cut in the front one.",
+    "rest": [
+      [
+        "Made of",
+        "Clear glass with cut marks. The light comes in at the foot of each sheet and leaves at the cut."
+      ],
+      [
+        "By day",
+        "The same glass at a window. The cut is white and throws a shadow on the sheet behind. No glow."
+      ],
+      [
+        "Your wish is in it",
+        "1 px lines, clear panels, scan lines (only on a back sheet), a small grid (each line is 10), corner brackets (only round a word field while you write), a short glitch when a mark goes from sheet to sheet. Less motion switches it off."
+      ],
+      [
+        "What stays",
+        "The pin goes into its ring. The tabs turn to you. The pads are lit by night. The cold light says on. The warm light says here: the value, the beat, your finger."
+      ],
+      [
+        "Cost of all parts",
+        "Medium. Mostly CSS, no pictures. Each part has two or three layers, and the space behind them must fit in each tile."
+      ],
+      [
+        "Weak",
+        "It is the nearest to a display, so the nearest to today and to rdr by night. With many parts on a page the lines add up."
+      ]
+    ]
+  },
+  "seam": {
+    "idea": "The wall of a cabin, shut and quiet: what is on opens a gap, and the light behind the wall comes out.",
+    "rest": [
+      [
+        "Made of",
+        "One moulded shell in one strong colour. The cold lamps are behind it, and you see them only through a gap. A small warm lamp sits in each thing that you move."
+      ],
+      [
+        "By day",
+        "The same wall in full colour. The gap is white and still the brightest thing. No glow."
+      ],
+      [
+        "How it shows a value",
+        "The wider the gap, the more. Slider, fader and dial are the same wedge of light. In the card the blind is open for 40 of 60 minutes."
+      ],
+      [
+        "What stays",
+        "The pin goes into its port and the ring of the port opens. The tabs are flaps that turn to you. The pads are lit from below by night. The cold light says on. The warm light says here: the value, the beat, your finger."
+      ],
+      [
+        "Cost of all parts",
+        "Medium. Mostly CSS, no pictures; the dial needs a few lines of code. The handpan and the pads need the most care."
+      ],
+      [
+        "Weak",
+        "Of your wish for a floating display nothing is left. By day it is nearer to an old space cabin than to a new one. And fantasy also says on with light from behind: there it is stone, here a gap."
+      ]
+    ]
+  },
+  "metal": {
+    "idea": "Shallow dishes and a liquid mirror: full is on, empty is off, and the metal runs to your finger.",
+    "rest": [
+      [
+        "Made of",
+        "A matt tray and a metal that is liquid. It has no lamp. It shows the room: a cold window above, a warm lamp below. By night the room is darker."
+      ],
+      [
+        "By day",
+        "The same tray in a light tone. The metal is brighter than its dish in both modes."
+      ],
+      [
+        "How it shows a value",
+        "The metal stands as far as the value. In the dial each full dent is 10."
+      ],
+      [
+        "What stays",
+        "A bead runs out to a pin and fills its ring. The mirror of a tab turns to you when you choose it. The cold and the warm light are in each drop, but they do not tell you anything. The pads shine by night, but they are not lit."
+      ],
+      [
+        "Cost of all parts",
+        "Large. The mirror is worked out live for each shape. It must be tried on old phones and in Safari before the build."
+      ],
+      [
+        "Weak",
+        "Chrome is loud and in fashion now. On a page with many parts it can tire."
+      ]
+    ]
+  }
+}

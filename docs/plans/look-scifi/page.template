@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>scifi: pick 1, 2 or 3</title>
+<link rel="icon" href="data:,">
+<style>
+{{css}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="pour" x="-12%" y="-25%" width="124%" height="160%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 16 -7" result="shape"/>
+<feGaussianBlur in="shape" stdDeviation="5" result="high"/><feDiffuseLighting in="high" surfaceScale="9" diffuseConstant="1" lighting-color="#fff"><feDistantLight azimuth="262" elevation="45"/></feDiffuseLighting>
+<feGaussianBlur stdDeviation=".5"/>
+<feComponentTransfer result="mirror"><feFuncR type="table" tableValues="1 1 .98 .5 .14 .3 .72 .9 1 .74 .5"/><feFuncG type="table" tableValues=".92 .72 .55 .24 .1 .3 .74 .91 1 .88 .66"/><feFuncB type="table" tableValues=".8 .45 .28 .2 .15 .38 .8 .95 1 1 .84"/></feComponentTransfer>
+<feComposite in="mirror" in2="shape" operator="in" result="metal"/>
+<feDropShadow in="metal" dx="0" dy="3" stdDeviation="2.5" flood-color="#10050e" flood-opacity=".55"/>
+</filter>
+<filter id="pour-thin" x="-15%" y="-40%" width="130%" height="190%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="1"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 12 -5" result="shape"/>
+<feGaussianBlur in="shape" stdDeviation="2" result="high"/><feDiffuseLighting in="high" surfaceScale="3.6" diffuseConstant="1" lighting-color="#fff"><feDistantLight azimuth="262" elevation="45"/></feDiffuseLighting>
+<feGaussianBlur stdDeviation=".35"/>
+<feComponentTransfer result="mirror"><feFuncR type="table" tableValues="1 1 .98 .5 .14 .3 .72 .9 1 .74 .5"/><feFuncG type="table" tableValues=".92 .72 .55 .24 .1 .3 .74 .91 1 .88 .66"/><feFuncB type="table" tableValues=".8 .45 .28 .2 .15 .38 .8 .95 1 1 .84"/></feComponentTransfer>
+<feComposite in="mirror" in2="shape" operator="in" result="metal"/>
+<feDropShadow in="metal" dx="0" dy="1.5" stdDeviation="1.2" flood-color="#10050e" flood-opacity=".55"/>
+</filter>
+{{night}}
+</defs></svg>
+<main>
+<div class="words"><h1 class="answer">Pick 1, 2 or 3</h1>
+<p>Three new directions for the look scifi. Nothing is built before you pick.</p>
+<p class="my"><strong>I would pick 2.</strong> One rule makes every part, on opens a gap, and it is clear by day and by night.</p></div>
+<div class="three">{{ideas}}</div>
+<div class="words" id="parts"><h2>The parts</h2><p>The same parts and words in each, at normal size. Touch them.</p></div>
+<div class="bar"><div><button type="button" data-pick="glass">1</button><button type="button" data-pick="seam">2</button><button type="button" data-pick="metal">3</button><i></i><button type="button" data-to-mode="light">Day</button><button type="button" data-to-mode="dark">Night</button></div></div>
+<div class="stage">{{stage}}</div>
+</main>
+<script>
+{{js}}
+</script>
+</body>
+</html>

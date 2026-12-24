@@ -1,0 +1,73 @@
+/* 1. Three sheets of clear glass stand one behind the other. Off is cut in the back sheet, on is cut in the front one.
+   The light comes in at the foot of each sheet and leaves where the glass is cut. By day the same cuts are white and throw a shadow on the sheet behind.
+   g3 is the back sheet, g2 the middle one, g1 the front one. */
+.glass { --face: "scifi1", "Segoe UI", sans-serif; --strong: 200; --ink: #eafbf5; --soft: #9db8b0; --edge: rgba(196, 240, 226, .5); --back: rgba(150, 208, 190, .34); --sheet: rgba(180, 235, 218, .06); --rule: rgba(170, 225, 208, .13); --cut: linear-gradient(0deg, #f6fffb, #c4efe2); --cutline: #eafff7; --on-cut: #06231b; --warm: #ff9d4f; --open: #040807; --body: rgba(170, 230, 212, .34); --throw: 0 0 18px rgba(150, 255, 220, .34); --well: rgba(0, 0, 0, .34);
+  --far: translate(calc(10px + var(--tx, 0) * 4px), calc(-10px + var(--ty, 0) * 5px)); --half: translate(calc(5px + var(--tx, 0) * 2px), calc(-5px + var(--ty, 0) * 2.5px));
+  background: radial-gradient(120% 60% at 50% 100%, #10231e, transparent 70%), #060a09; gap: 32px; }
+.glass[data-mode="light"] { --ink: #0c1f1a; --soft: #29423b; --edge: rgba(12, 52, 42, .62); --back: rgba(12, 52, 42, .42); --sheet: rgba(255, 255, 255, .13); --rule: rgba(12, 52, 42, .13); --cut: linear-gradient(160deg, #fff, #f3fbf8); --cutline: #fff; --on-cut: #0c1f1a; --warm: #ffb057; --open: #98aca4; --body: rgba(255, 255, 255, .5); --throw: 7px 9px 5px rgba(12, 46, 38, .3); --well: rgba(12, 46, 38, .14);
+  background: linear-gradient(200deg, #b9c9c3, #9fb3ac); }
+.glass :is(.g1, .g2, .g3) { inset: 0; border: 1px solid var(--back); background: var(--sheet); transition: transform .22s cubic-bezier(.3, 0, .1, 1), opacity .2s; }
+.glass .g3 { transform: var(--far); background: repeating-linear-gradient(0deg, var(--rule) 0 1px, transparent 1px 4px), var(--sheet); }
+.glass .g2 { transform: var(--half); }
+.glass .g1 { border-color: var(--edge); box-shadow: inset 0 -1px 0 var(--cutline); }
+.glass .lit { background: var(--cut); border-color: var(--cutline); box-shadow: var(--throw); }
+.glass .main b, .glass .disc { color: var(--on-cut); }
+/* the warm light: here the value stands. It is on what a finger moves, and on the beat */
+.glass { --here: #ff6a13; } .glass .chip.lit { background: linear-gradient(var(--here) 0 0) center / 10px 10px no-repeat, var(--cut); }
+section.glass { padding-right: 30px; }
+.glass :is(.second, .play) .g1 { background: linear-gradient(0deg, var(--body), var(--rule)); }
+/* a press pushes the front sheet back on the others */
+.glass button > b { display: block; transition: transform .12s; }
+.glass :is(.btn, .play):active :is(.g1, b, svg) { transform: translate(7px, -7px); }
+.glass :is(.btn, .play):active :is(.g2, .g3) { border-color: var(--warm); }
+.glass .play[aria-pressed="true"] { color: var(--on-cut); } .glass .play[aria-pressed="true"] .g1 { background: var(--cut); box-shadow: var(--throw); }
+/* material */
+.glass .mat { perspective: 640px; }
+.glass .rail { left: 6%; right: 6%; bottom: 8px; height: 10px; background: var(--well); border-bottom: 1px solid var(--back); }
+.glass .s { width: 56%; height: 128px; bottom: 14px; left: 10%; border: 1px solid var(--edge); border-bottom: 3px solid var(--cutline); background: linear-gradient(0deg, var(--rule), transparent 60%), var(--sheet); transform-origin: 50% 100%; transform: rotateY(-24deg); }
+.glass .s2 { left: 21%; bottom: 24px; scale: .94; opacity: .85; } .glass .s3 { left: 32%; bottom: 34px; scale: .88; opacity: .7; background: repeating-linear-gradient(0deg, var(--rule) 0 1px, transparent 1px 4px), var(--sheet); }
+.glass .s > i { left: 14%; top: 34px; width: 40px; height: 40px; border-radius: 50%; background: var(--cut); box-shadow: var(--throw); } .glass .s2 > i { left: 40%; opacity: .45; box-shadow: none; } .glass .s3 > i { left: 66%; background: none; border: 1px solid var(--edge); box-shadow: none; }
+.glass .box { margin-top: 18px; }
+/* input: an opening in the front sheet, one writes on the sheet behind it */
+.glass .field .cut { background: var(--open); box-shadow: inset 5px -5px 0 -4px var(--edge), inset 0 -1px 0 var(--cutline); }
+.glass .field .g3 { background: var(--sheet); } .glass .box input { padding-left: 18px; } .glass .box:focus-within .cut { box-shadow: inset 0 -3px 0 var(--warm); }
+/* the corner bracket has one job: here is your key or your finger */
+.glass .lock { inset: -7px; opacity: 0; transition: opacity .12s; background: linear-gradient(var(--warm) 0 0) 0 0 / 14px 2px, linear-gradient(var(--warm) 0 0) 0 0 / 2px 14px, linear-gradient(var(--warm) 0 0) 100% 0 / 14px 2px, linear-gradient(var(--warm) 0 0) 100% 0 / 2px 14px, linear-gradient(var(--warm) 0 0) 0 100% / 14px 2px, linear-gradient(var(--warm) 0 0) 0 100% / 2px 14px, linear-gradient(var(--warm) 0 0) 100% 100% / 14px 2px, linear-gradient(var(--warm) 0 0) 100% 100% / 2px 14px; background-repeat: no-repeat; }
+.glass .box:focus-within .lock { opacity: 1; }
+/* switch: the pin comes from the back sheet to the front one and goes into its ring */
+.glass .ring { inset: 2px 0 2px auto; width: 28px; height: 28px; border-radius: 50%; border-width: 1.5px; background: none !important; box-shadow: none; }
+.glass .track { inset: 6px 10px 6px 0; border: 1px solid var(--back); border-right: 0; }
+.glass .pin { left: 5px; top: 13px; width: 20px; height: 6px; background: var(--edge); transition: width .24s cubic-bezier(.3, 0, .1, 1); } .glass .pin::after { content: ""; position: absolute; right: -7px; top: -4px; width: 14px; height: 14px; border-radius: 50%; background: inherit; }
+.glass input:checked + .d .pin { width: 49px; background: var(--cutline); box-shadow: var(--throw); }
+.glass input:checked + .d .ring.g1 { border: 3px solid var(--cutline); box-shadow: var(--throw); }
+/* slider and fader: up to the value the bar is in the front sheet, after it in the back one */
+.glass .rest { left: 0; right: 0; top: 17px; height: 14px; border: 1px solid var(--back); transform: var(--far); background: repeating-linear-gradient(0deg, var(--rule) 0 1px, transparent 1px 4px); }
+.glass .full { left: 0; top: 17px; height: 14px; width: calc(var(--go) + 14px); background: var(--cut); box-shadow: var(--throw); }
+.glass .run .grip { left: var(--go); top: 2px; width: 28px; height: 44px; }
+.glass .grip .lit::after { content: ""; position: absolute; left: 50%; top: 22%; bottom: 22%; width: 4px; margin-left: -2px; background: var(--here); }
+.glass [data-held] .grip :is(.g2, .g3), .glass .run:active .grip :is(.g2, .g3) { border-color: var(--warm); }
+/* tabs: the sheets turn to you, the chosen one stands in front */
+.glass .list button { color: var(--soft); }
+.glass .list button:first-child { --lean: 20deg; } .glass .list button:last-child { --lean: -20deg; } .glass .list button:nth-child(2) { --lean: -10deg; }
+.glass .list :is(.g1, .g2) { opacity: 0; } .glass .list .g3 { transform: perspective(300px) translate(0, -4px) rotateY(var(--lean)) scale(.9, .94); opacity: 1; }
+.glass .list [aria-selected="true"] { color: var(--on-cut); } .glass .list [aria-selected="true"] .g1 { opacity: 1; background: var(--cut); box-shadow: var(--throw); } .glass .list [aria-selected="true"] .g2 { opacity: 1; } .glass .list [aria-selected="true"] .g3 { transform: var(--far); }
+/* card: rain, near and far */
+.glass .pic { overflow: visible; margin: 10px 10px 0 0; } .glass .pic svg { inset: 0; overflow: hidden; } .glass .pic path { fill: none; stroke: var(--back); stroke-width: 1; } .glass .pic .r2 { stroke: var(--edge); stroke-width: 1.5; } .glass .pic .r1 { stroke: var(--cutline); stroke-width: 3; } .glass .pic .r3 { transform: var(--far); } .glass[data-mode="light"] .pic .r1 { filter: drop-shadow(5px 7px 2px rgba(12, 46, 38, .4)); }
+.glass .tens { display: flex; gap: 6px; } .glass .tens > i { width: 7px; height: 22px; border: 1px solid var(--back); } .glass .tens > .in { background: var(--cut); border-color: var(--cutline); box-shadow: var(--throw); }
+/* dial: 20 fins of glass, each is 5. Up to the value they stand in front */
+.glass .dial > svg rect { fill: none; stroke: var(--back); transition: transform .18s; transform: translate(5px, -5px); } .glass .dial > svg .in { fill: var(--cutline); stroke: var(--cutline); transform: none; filter: drop-shadow(0 0 5px rgba(150, 255, 220, .5)); } .glass[data-mode="light"] .dial > svg .in { filter: drop-shadow(4px 5px 1.5px rgba(12, 46, 38, .35)); }
+.glass .disc { inset: 32px; border-radius: 50%; } .glass .hand { inset: 0; rotate: var(--angle); } .glass .hand::after { content: ""; position: absolute; left: 50%; top: 6px; width: 6px; height: 24px; margin-left: -3px; background: var(--here); }
+.glass [data-held] .disc:is(.g2, .g3) { border-color: var(--warm); }
+/* pads */
+.glass .grid { gap: 16px; --far: translate(6px, -6px); }
+.glass .grid button .lit { opacity: 0; transform: var(--far); } .glass .grid [aria-pressed="true"] .lit { opacity: 1; transform: none; }
+.glass .grid .now .g3 { border-color: var(--warm); } .glass .grid .now[aria-pressed="true"] .lit { background: var(--warm); border-color: var(--warm); box-shadow: none; }
+.glass .sheet { padding-top: 30px; } .glass .sheet > .g1 { background: #0c1614; } .glass[data-mode="light"] .sheet > .g1 { background: #c6d4cf; } .glass .sheet > .g3 { transform: translate(0, -16px) scaleX(.94); } .glass .sheet > .g2 { transform: translate(0, -8px) scaleX(.97); }
+/* fader, number, pad */
+.glass .fader { width: 48px; } .glass .fader .slot { left: 14px; width: 20px; top: 0; bottom: 0; border: 1px solid var(--back); transform: var(--far); background: repeating-linear-gradient(0deg, var(--rule) 0 1px, transparent 1px 4px); } .glass .fader .rise { left: 14px; width: 20px; bottom: 0; height: var(--mid); background: var(--cut); box-shadow: var(--throw); } .glass .fader .grip { left: 0; right: 0; bottom: var(--rise); height: 28px; } .glass .fader .grip .lit::after { left: 25%; right: 25%; top: 50%; bottom: auto; width: auto; height: 4px; margin: -2px 0 0; }
+.glass .num { overflow: visible; margin: 10px 10px 0 0; width: calc(100% - 20px); } .glass .num input { font-size: 54px; letter-spacing: -.03em; }
+.glass .scale .slot { right: 12px; top: 12px; bottom: 12px; width: 10px; border: 1px solid var(--back); transform: translate(5px, -5px); } .glass .scale .rise { right: 12px; bottom: 12px; width: 10px; height: calc(var(--up) - 12px); background: var(--cut); box-shadow: var(--throw); }
+.glass .pad { margin: 10px 10px 0 0; } .glass .pad > .g3 { background: var(--sheet); } .glass .grid10 { inset: 22px; outline: 1px solid var(--back); background: repeating-linear-gradient(0deg, var(--rule) 0 1px, transparent 1px calc((100% - 1px) / 10)), repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px calc((100% - 1px) / 10)); } .glass .chip { inset: -18px auto auto -18px; width: 36px; height: 36px; } .glass .wire { background: var(--edge); } .glass .wire.h { height: 1px; left: 0; right: 0; top: calc(22px + (1 - var(--y)) * (100% - 44px)); } .glass .wire.v { width: 1px; top: 0; bottom: 0; left: calc(22px + var(--x) * (100% - 44px)); } .glass .pad[data-held] .chip { border-color: var(--warm); }
+/* a change passes through the sheets: the mark is in two of them for a moment */
+@media (prefers-reduced-motion: no-preference) { .glass .jump :is(.lit, .full, .rise, .pin, .g1) { animation: glass-jump .2s steps(3) 1; } }
+@keyframes glass-jump { 0% { translate: 9px -9px; clip-path: inset(0 0 55% 0); } 40% { translate: -3px 0; clip-path: inset(38% 0 20% 0); } 70% { translate: 4px -4px; clip-path: inset(0); } }

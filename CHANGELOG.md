@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — Step LOOK-scifi: three directions for the look scifi, to pick one (no version)
+- `docs/plans/look-scifi/page.html`: three new directions, each with the same eight parts and a step grid, by day and by night, live, with no request. One is a display with a material (three sheets of glass), one a cabin wall that opens a lit gap, one a liquid mirror in shallow dishes. Dial, fader, number and pad of each stand beside those of rdr. Nothing in `ui/` is changed.
+- The parts and words are written one time (`parts.html`, `four.html`, `set.css`); a direction is `<name>.html` and `<name>.css`. `build.py` makes the page, `check.mjs` measures the wishes (on is brighter than off, 44 to 56 px, 4.5 to 1, touch, no request), `shots.mjs` makes the pictures.
+- Two typefaces are new here, Rubik and Outfit, with their OFL texts in `docs/plans/look-scifi/fonts/`.
+
 ## 2026-12-24 — Step TPL-2: the template makes a site of many pages, and an engine with no screen (no version)
 - `copier.yml`: two more kinds, `site` and `engine`. How to start one: `template/README.md`, "A new site" and "A new engine".
 - **A site:** Python 3.11+ and `markdown` 3.11.4, no framework. A module is a folder with `module.toml` and a `.md` or `.json` for each page: a new one needs no code. `catalog.toml` has the editions: builds with different modules from one tree. Each page is a file of its own and loads when a person opens it. An old address leads on (`was`). `tools/build.py` is the template's, `src/draw.py` (the HTML) is the product's. With no look: DM Sans from files; or one of the ten looks of `ui/fronts/`. The offline shell keeps the home, and each page that a person opened.

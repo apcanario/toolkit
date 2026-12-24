@@ -1,0 +1,44 @@
+/* What the three directions share: places, sizes, behaviour. A direction draws the material only. */
+.set { position: relative; isolation: isolate; box-sizing: border-box; width: 100%; max-width: 430px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; color: var(--ink); font: 500 16px/1.35 var(--face); -webkit-tap-highlight-color: transparent; overflow: hidden; }
+.set *, .set *::before, .set *::after { box-sizing: border-box; }
+.set i { font-style: normal; display: block; position: absolute; pointer-events: none; }
+.set svg { display: block; position: absolute; overflow: visible; pointer-events: none; }
+.set b { font-weight: 500; }
+.set h3, .set p { margin: 0; }
+.set button { appearance: none; border: 0; padding: 0; margin: 0; background: none; color: inherit; font: inherit; position: relative; cursor: pointer; touch-action: manipulation; }
+.set button > b { position: relative; z-index: 2; }
+.part { position: relative; min-width: 0; }
+.mat { position: relative; height: 168px; }
+.lab { display: block; font-size: 14px; color: var(--soft); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.btn { height: 48px; width: 100%; }
+.box { display: block; position: relative; height: 48px; margin-top: 8px; }
+.box input { position: relative; z-index: 2; width: 100%; height: 100%; border: 0; border-radius: 0; background: none; padding: 0 16px; margin: 0; color: var(--ink); font: 400 17px/1.3 var(--face); outline: 0; appearance: none; }
+.sw { display: flex; align-items: center; justify-content: space-between; height: 48px; position: relative; cursor: pointer; }
+.sw input, .run input, .dial input, .fader input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 5; }
+.sw .d { position: relative; width: 68px; height: 32px; }
+.sl { display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
+.sl output, .dialp output { font: var(--strong, 500) 22px/1.2 var(--face); font-variant-numeric: tabular-nums; }
+.run { grid-column: 1 / -1; position: relative; height: 48px; display: block; margin-top: 4px; }
+.run input { touch-action: pan-y; appearance: none; } .run input::-webkit-slider-thumb { appearance: none; width: 28px; height: 48px; } .run input::-moz-range-thumb { width: 28px; height: 48px; border: 0; }
+.run { --go: calc(var(--at) * (100% - 28px)); }
+.list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .list button { height: 48px; }
+.panel { padding-top: 16px; display: grid; gap: 2px; } .panel strong { font: var(--strong, 500) 22px/1.2 var(--face); }
+.card h3 { font: var(--strong, 500) 22px/1.2 var(--face); margin-top: 14px; } .card p { margin-top: 4px; font-weight: 400; } .pic { position: relative; height: 150px; overflow: hidden; }
+.mins { position: relative; display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 14px; min-height: 24px; } .mins i { position: relative; }
+.dialp { display: grid; justify-items: center; text-align: center; } .dialp output { margin-bottom: 14px; }
+.dial { position: relative; display: block; width: 144px; height: 144px; touch-action: none; cursor: ns-resize; --angle: calc(-135deg + 270deg * var(--at)); }
+.dial > svg { inset: 0; width: 100%; height: 100%; }
+.top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; } .play { width: 48px; height: 48px; } .play > svg { position: relative; z-index: 2; width: 24px; height: 24px; margin: auto; fill: currentColor; } .play .stop, .play[aria-pressed="true"] .tri { display: none; } .play[aria-pressed="true"] .stop { display: block; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; } .grid button { height: 44px; touch-action: none; }
+.sheet { position: fixed; inset: auto 0 0; margin: 0 auto; width: 100%; max-width: 430px; border: 0; padding: 26px 24px 34px; color: var(--ink); font: 500 16px/1.35 var(--face); background: none; overflow: visible; } .sheet::backdrop { background: rgba(0, 0, 0, .5); } .sheet h3 { font: var(--strong, 500) 22px/1.2 var(--face); position: relative; z-index: 2; } .sheet p { margin: 6px 0 20px; position: relative; z-index: 2; font-weight: 400; }
+/* the four beside rdr */
+.cell { position: relative; height: 220px; display: grid; place-items: center; overflow: hidden; isolation: isolate; }
+.fader { position: relative; display: block; width: 56px; height: 184px; touch-action: none; cursor: ns-resize; --rise: calc(var(--at) * (100% - 28px)); --mid: calc(14px + var(--at) * (184px - 28px)); }
+.num { position: relative; display: block; width: 100%; max-width: 160px; height: 96px; touch-action: none; }
+.num input { position: absolute; z-index: 3; left: 0; top: 0; width: calc(100% - 44px); height: 100%; border: 0; background: none; border-radius: 0; margin: 0; padding: 0 0 0 14px; color: var(--ink); font: var(--strong, 500) 46px/1 var(--face); font-variant-numeric: tabular-nums; outline: 0; appearance: textfield; -moz-appearance: textfield; } .num input::-webkit-inner-spin-button { appearance: none; }
+.scale { right: 0; top: 0; bottom: 0; width: 44px; pointer-events: auto !important; cursor: ns-resize; touch-action: none; } .scale > * { --up: calc(12px + var(--at) * 72px); }
+.pad { position: relative; display: block; width: 156px; height: 156px; touch-action: none; cursor: crosshair; outline-offset: 4px; }
+.pad .fin { left: calc(22px + var(--x) * (100% - 44px)); top: calc(22px + (1 - var(--y)) * (100% - 44px)); width: 0; height: 0; }
+:is(.btn, .play, .list button, .grid button):focus-visible, .pad:focus-visible, :is(.d, .run, .dial, .fader):has(input:focus-visible), .sw:has(input:focus-visible), .num:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 5px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { .set *, .set *::before, .set *::after { transition: none !important; animation: none !important; } }

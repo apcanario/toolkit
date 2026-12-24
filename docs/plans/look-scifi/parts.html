@@ -1,0 +1,24 @@
+<section class="set {{look}}" data-look="{{look}}" aria-label="{{title}}">
+<div class="mat" role="img" aria-label="The material and its light">{{mat}}</div>
+<div class="part two">
+<button type="button" class="btn main" data-save>{{main}}<b>Save</b></button>
+<button type="button" class="btn second" data-sheet>{{second}}<b>Open sheet</b></button>
+</div>
+<label class="part field"><span class="lab">Name</span><span class="box">{{field}}<input type="text" value="Slow water" autocomplete="off" spellcheck="false"></span></label>
+<div class="part sws">
+<label class="sw"><b>Haptics</b><input type="checkbox" role="switch" checked><span class="d">{{switch}}</span></label>
+<label class="sw"><b>Motion</b><input type="checkbox" role="switch"><span class="d">{{switch}}</span></label>
+</div>
+<div class="part sl" data-v><span class="lab">Background</span><output>70 %</output><span class="run">{{slider}}<input type="range" min="0" max="100" value="70" aria-label="Background"></span></div>
+<div class="part tabs">
+<div class="list" role="tablist" aria-label="Plan">
+<button type="button" role="tab" aria-selected="true">{{tab}}<b>Day</b></button><button type="button" role="tab" aria-selected="false" tabindex="-1">{{tab}}<b>Week</b></button><button type="button" role="tab" aria-selected="false" tabindex="-1">{{tab}}<b>Year</b></button>
+</div>
+<div class="panel" role="tabpanel" aria-label="Plan"><strong>Thu 24 Dec</strong><span>Stretch, write, run.</span></div>
+</div>
+<article class="part card"><div class="pic" aria-hidden="true">{{card}}</div><h3>Slow water</h3><p>Rain and a handpan, for a long evening.</p><span class="mins">{{mins}}<b>40 min</b></span></article>
+<div class="part dialp" data-v><span class="lab">Tone</span><output>40 %</output><span class="dial" data-drag="turn">{{dial}}<input type="range" min="0" max="100" value="40" aria-label="Tone"></span></div>
+<div class="part gridp"><div class="top"><span class="lab">Low, 16 steps</span><button type="button" class="play" aria-pressed="false" aria-label="Play">{{play}}<svg viewBox="0 0 24 24" aria-hidden="true"><path class="tri" d="M8 5.5v13l10.5-6.5z"/><path class="stop" d="M7 6h3.6v12H7zM13.4 6H17v12h-3.6z"/></svg></button></div>
+<div class="grid" role="group" aria-label="Low">{{pads}}</div></div>
+<dialog class="sheet" aria-label="Settings">{{sheet}}<h3>Settings</h3><p>This is the sheet. It is made of the same material.</p><button type="button" class="btn main" data-done>{{main}}<b>Done</b></button></dialog>
+</section>
