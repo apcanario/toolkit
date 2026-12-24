@@ -4235,7 +4235,7 @@ path, circle { fill: none; stroke: var(--soft); vector-effect: non-scaling-strok
 .qs-core { position: absolute; right: 13px; top: 9px; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--rest); }
 .qs-key[aria-checked="true"] .qs-half { border: 6px solid var(--live); rotate: 0deg; } .qs-key[aria-checked="true"] .qs-core { border: 0; background: var(--hi); }
 .qs-key > .echo { position: absolute; inset: 0; border: 1px solid transparent; border-inline-color: var(--faint); border-radius: 99px; } .qs-key[aria-checked="true"] > .echo { border-color: transparent; }
-[data-waiting] > .qs-key > .echo { inset: 9px; border: 1.6px dashed var(--hi); }
+[data-waiting] > .qs-key > .echo { inset: 9px; border: 1.6px dashed var(--hi); } [data-waiting] > .qs-key::before { background: none !important; }
 [data-waiting] > .qs-key .qs-half { rotate: 0deg; } [data-waiting="on"] > .qs-key .qs-next { border: 6px solid var(--live); } [data-waiting="off"] > .qs-key .qs-next, [data-waiting="on"] > .qs-key .qs-half:not(.qs-next) { border: 2px solid var(--hi); }
 .qs-half { transition: rotate var(--fold) var(--glide); }
 .qs-item:has(:disabled), .qs[aria-disabled="true"] > .qs-item { opacity: .4; }
