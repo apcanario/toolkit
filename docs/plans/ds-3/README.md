@@ -50,14 +50,14 @@ def write_library(out, vendor=VENDOR):
 
 ## The weight
 
-The whole folder is 3.9 MB in 478 files, 1.6 MB when it is packed. 2.8 MB of it are the 14 looks with their fonts, 0.5 MB the pages of the parts with their twins and data, 0.25 MB the scripts. A person loads a small part of that:
+With all 18 guides the whole folder is 4.5 MB in 513 files, 1.8 MB when it is packed. 2.8 MB of it are the 14 looks with their fonts, 0.9 MB the pages of the parts with their twins and data, 0.25 MB the scripts. A person loads a small part of that:
 
 | Page, on a phone | Sent before a scroll | First picture | The part, live |
 |---|---|---|---|
-| the first page | 90 kB | 0.5 s | 1.4 s |
-| "Which part do I need?" | 20 kB | 0.5 s | |
-| a standard part (tabs) | 76 kB | 0.5 s | 0.6 s |
-| an instrument (handpan) | 113 kB | 0.5 s | 1.5 s |
+| the first page | 92 kB | 0.5 s | 1.4 s |
+| "Which part do I need?" | 26 kB | 0.6 s | |
+| a standard part (tabs) | 78 kB | 0.5 s | 0.6 s |
+| an instrument (handpan) | 114 kB | 0.5 s | 1.5 s |
 
 Measured in Chromium with 1.6 Mbit/s, 150 ms to the server and a processor four times slower, the middle of five loads, files packed with gzip. It is not a real phone. An instrument comes later than a standard part: its drawing needs the script, and the picture of a standard part is in the page.
 

@@ -1,0 +1,44 @@
+{
+  "part": "button",
+  "is": "Something to do here and now, or a tool that stays on while a person works with it.",
+  "use_when": [
+    { "say": "a tap starts something on this page", "seen": "rstr src/app/App.tsx: the button data-testid=\"shuffle\", which makes a new design, at 652497f" },
+    { "say": "a tool stays on while a person works, and its word does not change", "seen": "rstr src/app/App.tsx: the row \"Locks\", four buttons with aria-pressed that hold a part of the design, at 652497f" },
+    { "say": "an action that each person knows by its picture, in a row that has no room for its word", "seen": "esc index.html: #go, a round button with the name \"Play or pause\" and no word in it, at 070c8f4" }
+  ],
+  "not_when": [
+    { "say": "a tap goes to another page or another address", "instead": "native:a", "why": "a link can be opened in a new window, copied and sent; a button cannot" },
+    { "say": "it is a setting that has a name and is on or off", "instead": "switch", "why": "a switch shows both states and says \"on\" or \"off\"; a pressed button looks like a tool in the hand" },
+    { "say": "one of some buttons stays chosen", "instead": "choice", "why": "a person must hear how many there are and which one it is" },
+    { "say": "a tap changes the panel under it", "instead": "tabs", "why": "the panel then has the name of its tab, and the keyboard stops one time at the row" },
+    { "say": "it turns a thing on or off, and that waits for the next bar of the music", "instead": "queued-switch", "why": "a button has no picture for \"it waits\"" }
+  ],
+  "app_gives": [
+    "type=\"button\", or in a form it sends the form",
+    "aria-pressed=\"false\" or \"true\" in the markup, when it stays on. With no aria-pressed the library does nothing, and it is a plain button",
+    "aria-label, when there is only a picture in it",
+    "aria-busy=\"true\" while its work goes on, and what happens to a second tap then: the library lets it through"
+  ],
+  "words": [
+    "a verb, or a verb and a noun, in one to three words: \"Save day\"",
+    "a button that stays on keeps its word: \"Repeat\", and not \"Repeat on\" and \"Repeat off\"",
+    "no \"OK\": say what it does"
+  ],
+  "examples": [
+    { "name": "one to start, one that stays on", "good": true, "markup": "button.start.html", "why": "the first does something at each tap; the second is a tool, and its word is the same in both states" },
+    { "name": "a button that is a link", "good": false, "markup": "button.bad-link.html", "why": "it leaves the page: nobody can open it in a new window, and with no script it is dead" }
+  ],
+  "access": [
+    "it is a native button: a keyboard, a switch and a screen reader reach it with no more work",
+    "one that stays on is heard as a toggle button, pressed or not pressed",
+    "a button that is off is passed over. When a person must hear why it is off, write aria-disabled=\"true\" with the reason beside it, and let your own click listener do nothing: the browser still sends the click"
+  ],
+  "limits": [
+    "main, quiet and round are classes of a look, so a button changes its weight with the look: the library has no word for it",
+    "with no script a button that stays on does not turn",
+    "the looks are not tested from right to left",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["switch", "choice", "sheet"],
+  "status": { "state": "stable", "since": "034ebda", "reviewed": null }
+}

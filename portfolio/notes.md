@@ -161,6 +161,27 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### DS-3: the documentation site, built and not published
 - **Changed:** `ui/docs/`. A page for each part, a way in from a need to a part, and the same for agents. All of it is made from the contracts, the guides, the examples, the looks and the changelog.
 - **Decision:** a page is a list of blocks with two printers, one for HTML and one for Markdown, so a page and its twin cannot differ. An example runs in a page of its own, byte for byte as it is copied. Lost: the examples in a look, for then the picture is not what a person gets; and a second drawing of the parts for the site, for the board can show one part too.
-- **Numbers:** 24 pages, 478 files, 3.9 MB; a page of an instrument sends 114 kB before a scroll, a standard part 77 kB; first picture after 0.5 s on a slow phone profile (`docs/plans/ds-3/README.md`). 29 planted faults, all found (`ui/test_docs.py`). On a scratch copy with 20 guides and 13 instruments of branches that were not merged, all 54 browser tests passed with no change of code.
+- **Numbers:** 24 pages, 513 files, 4.5 MB; a page of an instrument sends 114 kB before a scroll, a standard part 78 kB; first picture after 0.5 s on a slow phone profile (`docs/plans/ds-3/README.md`). 29 planted faults, all found (`ui/test_docs.py`). On a scratch copy with 20 guides and 13 instruments of branches that were not merged, all 54 browser tests passed with no change of code. Then the 16 guides of DS-2 came into `main`: the pages took them, and one line of four rows pushed the copy button under the foot of a phone. The test found it, and the first screen now holds for each part.
 - **Went wrong:** the page of the toast promised an example that works, and two readers copied it with the files that the page named, and it was dead: the example imports the button too, and the list had only the part. The list now comes from the imports of the examples as well, and a check holds it. A design director gave the first form 6.5 of 10: the switch of the look was three screens under the part. A second one gave the repaired form 6.5 too, for copy and the sections were out of reach of a thumb; both are in the first screen now, and no director saw that. The button that copies took a word out of a sentence instead of the example, and said "Copied": a test found it.
 - **Picture:** `docs/plans/ds-3/site.html`
+
+### EN3: the storage engine of ram
+- **Changed:** `engines/storage/`: one database in IndexedDB, with its versions and whole transactions. No change in `ui/`.
+- **Decision:** the module comes as ram wrote it. Lost: a change of it for the toolkit, which was not necessary.
+- **Numbers:** module sha256 `9dd87032…`, equal in the source and the copy of ram (commit `95a79eb`). Two cases added to the test; four planted faults, each found.
+- **Went wrong:** the interface file named an app with no public code. The first run of the CI was red: the template did not name the engine. The first form of its line was wrong for an app with `storage` alone, and the type test of the template found it.
+- **Picture:** none: an engine has no look.
+
+### DS-0: a review of the showcase, before the next part
+- **Changed:** nothing in the library. Four reviewers with one lens each (across the looks, scale, coverage, identity) read 1,568 pictures and 518 measured controls: `docs/plans/ds-0/review.html`.
+- **Decision:** the limit is on pictures that say nothing about a value or a state, three for a look. Lost: a limit on how strong the signature is, for ram has it at full strength on 14 of 20 parts and is one of the best three looks.
+- **Numbers:** 217 of 280 cells good on both marks; 60 of 168 standard tiles with a control too large for its job; of 37 plain parts 5 shown plain and 17 missing. The instruments keep each target in its place to 3 px in all looks, the standard parts do not (`docs/plans/ds-0/measure.csv` and the page).
+- **Went wrong:** the reviewers disagreed on seven points, and one claim fell when it was measured again. The front check has 0 faults on five looks whose states the review calls wrong. rstr, a look of an app built on chance, gives the same pictures at each load.
+- **Picture:** `docs/plans/ds-0/review.jpg`
+
+### DS-2: a guide for each part
+- **Changed:** 16 guides with 35 example files, the table "which part do I need?", and a page with all 18 guides beside their live part in two looks. The list of known gaps is empty, so a part that no other guide names is a fault.
+- **Decision:** each case has a source: a file of a public app at a commit. A standard part is `stable` when an app runs on it or three public apps have its case; switch and toast have two and one, and stay `trial` with all instruments. Lost: more cases without a source.
+- **Numbers:** 18 guides, 0 known gaps (`ui/guide-check.mjs`), 52 cases with a source, 17 pairs that look alike, each in both guides (`docs/plans/ds-2/prove.mjs`).
+- **Went wrong:** a fresh reader opened each source: 10 of 52 were wrong or not exact, one of them from DS-1. After the repair two of nine were still not exact. A reader who saw only the short lines chose the right part in 10 of 12 invented cases, and a second one in 12 of 12 after the repair. A reader who copied five examples found that the first touch on a phone is silent, that no example showed the focus of the keyboard, and that a waiting switch did not show if it was on. The next reader found that the meter told a screen reader "quiet" between two beats. The examples have the repairs.
+- **Picture:** `docs/plans/ds-2/guides.jpg`

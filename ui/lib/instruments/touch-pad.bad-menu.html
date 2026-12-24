@@ -1,0 +1,34 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/touch-pad.css">
+<style>
+/* a look draws the lanes and the fingers. With no look these lines do */
+[data-el="surface"] { box-shadow: inset 0 0 0 1px; }
+[data-focus] [data-el="surface"] { outline: 3px solid; }
+[data-el="lane"][data-chosen] { text-decoration: underline; }
+[data-el="lane"] { border-top: 1px solid; }
+[data-el="lane"][data-hit] { background: #ccc; }
+[data-el="finger"][data-down] { position: absolute; left: calc(var(--x) * 100% - 24px); bottom: calc(var(--y) * 100% - 24px); width: 48px; height: 48px; border: 2px solid; border-radius: 50%; }
+</style>
+
+<div style="height: 240px">
+<div data-part="touch-pad" data-el="touch-pad" aria-label="File">
+<div data-el="surface">
+<span data-el="lane" data-value="throw"><span data-el="name">Throw away</span></span>
+<span data-el="lane" data-value="copy"><span data-el="name">Copy</span></span>
+<span data-el="lane" data-value="open"><span data-el="name">Open</span></span>
+<i data-el="finger"></i>
+<input data-el="x" type="range" min="0" max="1" step="any" value="0.5" aria-label="Nothing">
+<input data-el="y" type="range" min="0" max="1" step="any" value="0.9" aria-label="Command">
+</div>
+</div>
+</div>
+<p></p>
+
+<script type="module">
+import './lib/instruments/touch-pad.js';
+import { mount } from './lib/core.js';
+
+// each lane that the finger touches on its way counts. Three buttons in a sheet are a menu
+document.querySelector('[data-part="touch-pad"]').addEventListener('partchange', e => { if (e.detail.crossed) document.querySelector('p').textContent += ` ${e.detail.lane}`; });
+mount(document);
+</script>

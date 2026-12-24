@@ -1,0 +1,45 @@
+{
+  "part": "row",
+  "is": "One line of a list: a name, and one small fact at the other side. The eye goes down the names to find one.",
+  "use_when": [
+    { "say": "a list of things of one kind, each with a time, an age or a count", "seen": "ram www/js/app.js: lookInParked(), a list of tasks with the age of each and a button \"+ add\", at 95a79eb" },
+    { "say": "the parts of a long thing, with a mark at the one where a person is", "seen": "learning kit/mdcourse.py: seclist, the sections of a unit; kit/shell.js writes aria-current=\"step\" there, at 9daef92f" },
+    { "say": "a word and what it means, in a long list", "seen": "wado-ryu site/index.html: GlossaryView(), a term over its meaning, at 5b5b03a" }
+  ],
+  "not_when": [
+    { "say": "there are a few things, and each needs a sentence", "instead": "card", "why": "a row has place for a name and one fact" },
+    { "say": "there are two facts or more for each, and a person compares them", "instead": "native:table", "why": "a table says which number is what, and a screen reader reads the head of the column" },
+    { "say": "a line opens and shows more under it", "instead": "disclosure", "why": "a row has no body and does not say that it is open" },
+    { "say": "a person drags the lines into another order", "instead": "none", "why": "no part moves a line. Two buttons in the line, up and down, do it for a finger and for a keyboard" },
+    { "say": "one of the lines is chosen, as a setting", "instead": "choice", "why": "aria-current says where a person is, and not what they picked" }
+  ],
+  "app_gives": [
+    "a native ul, or ol when the order counts, with li in it",
+    "one link or one button in a line that does something: the line itself hears no tap",
+    "aria-current=\"true\" on the one line that is now",
+    "a line of words in the place of the list, when it is empty"
+  ],
+  "words": [
+    "the name comes first, and its first word is the one that a person looks for",
+    "the fact is short, and in the same form in each line: \"07:30\", \"2 d\"",
+    "no full stop"
+  ],
+  "examples": [
+    { "name": "a day, and where one is in it", "good": true, "markup": "row.day.html", "why": "names under each other, times under each other, and one line is now" },
+    { "name": "three numbers in one line", "good": false, "markup": "row.bad-table.html", "why": "nobody knows what 12, 3 and 40 are: that is a table with a head" }
+  ],
+  "access": [
+    "it is a native list: a screen reader says how many lines it has",
+    "the line that is now is heard as current",
+    "Safari does not say that a ul is a list when a look takes its bullets away: write role=\"list\" on it if the number of lines counts"
+  ],
+  "limits": [
+    "no code: no line that is chosen, moved or swiped",
+    "a long name breaks or is cut as the look says; two long words at both sides are not tried in each look",
+    "a list of some hundred lines is not tried: nothing here draws only the part that one sees",
+    "the looks are not tested from right to left",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["card", "disclosure"],
+  "status": { "state": "stable", "since": "361cd11", "reviewed": null }
+}

@@ -1,0 +1,40 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<style>
+/* a look draws the note and says where it stands. With no look these lines do */
+[aria-disabled="true"] { opacity: 0.5; }
+[data-el="note"] { inset: auto 16px 16px; margin: 0; }
+</style>
+
+<button type="button" data-part="button" data-el="opener" data-toasts="said" data-text="Milk is off the list">Take milk off</button>
+<div data-part="toast" data-el="toast" id="said">
+<div data-el="note" popover="manual">
+<span data-el="text">Milk is off the list</span>
+<button type="button" data-part="button" data-el="action">Undo</button>
+<button type="button" data-part="button" data-el="close" aria-label="Close">×</button>
+</div>
+</div>
+<p id="list">Bread, tea, milk</p>
+
+<script type="module">
+import './lib/button.js';
+import './lib/toast.js';
+import { mount } from './lib/core.js';
+
+const list = document.querySelector('#list'), take = document.querySelector('[data-toasts]');
+let before;
+document.querySelector('[data-part="toast"]').addEventListener('partchange', e => {
+  const { open, why } = e.detail;
+  // the note comes: the milk goes, and the button has nothing more to do
+  if (open) {
+    before = list.textContent;
+    list.textContent = before.replace(', milk', '');
+    take.setAttribute('aria-disabled', 'true');
+  }
+  // why it closes: "action" is the button of the note. "close" and "time" leave the list as it is
+  if (why === 'action') {
+    list.textContent = before;
+    take.removeAttribute('aria-disabled');
+  }
+});
+mount(document);
+</script>

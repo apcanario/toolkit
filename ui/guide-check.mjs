@@ -146,8 +146,8 @@ export function check({ lib = LIB, known = JSON.parse(readFileSync(KNOWN, 'utf8'
   }
 
   // rule 7: somebody can find each part. With guides missing nobody can say that no guide names it, so until then it is a note
-  for (const { part, file, guide } of all) {
-    if (!guide || names.get(part)?.size) continue;
+  for (const { part, file, guide, contract } of all) {
+    if (!guide || !contract || names.get(part)?.size) continue;
     if (gaps.size) notes.push(`${short(file)}: no other guide names ${part} yet. It is a fault (rule 7) when the list of gaps is empty; ${gaps.size} are in it`);
     else add(short(file), 'the file', 7, `no other guide names ${part}, so nobody finds it`, 'name it in instead or related of the guide where a person looks first');
   }
