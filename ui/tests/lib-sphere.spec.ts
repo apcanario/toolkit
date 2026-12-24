@@ -416,14 +416,17 @@ for (const [what, still] of [['', false], [', with less motion', true]] as const
 
 test('the name of what is chosen goes one time at the most while its point flies to the front, and stands close to it then', async ({ page }) => {
   await open(page, { width: 358, height: 360, data: GARDEN }); await pause(page, 3500);
-  await page.evaluate(() => { const { part } = window as any, box = part.querySelector('[data-el="names"]'); (window as any).seen = []; let was = false; const look = () => { requestAnimationFrame(look); const is = !!box.querySelector('[data-chosen]'); if (was && !is) (window as any).seen.push(part.dataset.chosen); was = is; }; requestAnimationFrame(look); });
-  for (const id of ['carrot', 'marjoram', 'apple', 'celeriac', 'larch', 'thyme', 'radish']) {
+  await page.evaluate(() => { const { part } = window as any, box = part.querySelector('[data-el="names"]'); (window as any).seen = []; let was = false; const look = () => { requestAnimationFrame(look); const is = !!box.querySelector('[data-chosen]'); if (was && !is && part.dataset.chosen) (window as any).seen.push(part.dataset.chosen); was = is; }; requestAnimationFrame(look); });
+  // a way back takes the name away too: that is no blink
+  for (const id of ['hollyhock', 'apple', 'celeriac', 'carrot', 'marjoram', 'radish']) {
     await page.evaluate(id => (window as any).sphere.select((window as any).part, id), id); await pause(page, 2600);
     const far = await page.evaluate(id => { const { part, ball, DATA } = window as any, n = part.querySelector('[data-el="names"] > [data-chosen]'), r = n?.getBoundingClientRect(), s = part.querySelector('[data-el="stage"]').getBoundingClientRect(), i = DATA.points.findIndex((p: any) => p.id === id), X = s.x + s.width / 2 + ball.cx + ball.x[i], Y = s.y + s.height / 2 + ball.cy + ball.y[i]; return n?.textContent.toLowerCase() === id ? Math.hypot(Math.max(r.left - X, 0, X - r.right), Math.max(r.top - Y, 0, Y - r.bottom)) - ball.r[i] : 999; }, id);
     expect(far, `${id}: px from its point`).toBeLessThan(30);
+    await w(page, 'sphere.select(part, null)'); await pause(page, 400);
   }
   const gone = await w(page, 'seen') as string[];
-  for (const id of new Set(gone)) expect(gone.filter(g => g === id).length, id).toBe(1);
+  // without the rule that it comes when its point is nearly there, one choice in three has it come and go
+  expect(gone.length, gone.join()).toBeLessThanOrEqual(1);
 });
 
 // ---- all looks, on the page ----
