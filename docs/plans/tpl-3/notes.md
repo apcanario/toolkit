@@ -23,6 +23,8 @@ Kind `app`, engine `stage`, look `esc`, an empty repo with one commit:
 
 Packages alone, empty cache: `npm install` 21.6 s, `npm ci` with the lock 7.8 s. With a warm cache: 14.6 s and 6.9 s. The toolkit as a tarball address, with no lock: 11.5 s.
 
+A fresh agent with only the guide (an app, its own two slices, look `esc`): green in 29 seconds of commands, no stop, no `--trust`. It named eight places where it had to guess; the guide is written again for all of them, and nobody new has read it since. What it saw in the product: `docs/NEXT.md`.
+
 ## The check `gate` of fnt on GitHub (one run, 24 December 2026)
 | Job | Wait | Run | Tests in it |
 |---|---|---|---|

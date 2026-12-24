@@ -7,6 +7,7 @@
 - The standard router text is in the vault and still has the name; `drift/` reads it as "the vault". Change it there when somebody is in it.
 - A repo with long tests and no `[split.seconds]` gets one job with this guard. Before the roll-out: does each repo that has a split now have its numbers in `.agent/gate.toml`?
 - Not seen: the two new workflows on GitHub (actionlint and zizmor pass, the tests play the jobs), a cancelled run there, Windows.
+- Seen by a fresh agent, not repaired: with a look from `ui/fronts/` the board still says "Choose the look" and `design/look.toml` is still the plain one; `design/README.md` says `www/` also in an app.
 - Seen, not repaired: `node_modules/toolkit` is 54 MB in each product, most of it pictures in `docs/`. A `files` list in `package.json` would cut it; first find who reads what.
 
 **The guides (2026-12-24, steps DS-1 and DS-2):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-2/guides.html`, the table `docs/plans/ds-2/which.md`.

@@ -8,7 +8,7 @@
 - **One job for a small repo:** `guard/gate-one.yml`. `guard/install.py` chooses it when no change of the repo is worth a split. A split needs **300 measured** seconds of gain (before: 120, and a step with no number counted as 60). Why: `gate/README.md`.
 - **A stopped run holds nothing:** in the `gate.yml` with three jobs the plan and each machine have a group of their own, and the whole run has none.
 - **`board.py claim`** writes the name of the branch, not the session id, and refuses a session id in `--session`.
-- **Starter files:** no name of a private repo, no name of a model (`model:` is empty; only the table in `board.py` has the names). New question `own_slices`: the board then starts without "plan the slices" and without the example slice. `npm run shot` writes in `.media/`, which no test empties. `.gitleaks.toml` is in the lists of the gate, also for `adopt.py`.
+- **Starter files:** no name of a private repo, no name of a model (`model:` is empty; only the table in `board.py` has the names). New question `own_slices`: the board then starts without "plan the slices" and without the example slice, and has an item for the nightly run. `npm run shot` writes in `.media/`, which no test empties. `.gitleaks.toml` is in the lists of the gate, also for `adopt.py`.
 - `drift/`: the router text of a repo says "the vault" where the standard names the private repo; `--fix` writes it so. A change of a carried file alone makes no product "behind".
 - `template/README.md`: "From go to a green repo", one path for an empty public repo.
 

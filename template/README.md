@@ -3,25 +3,29 @@
 A new product, complete from the first commit. A `copier` template (`copier.yml` at the root of the toolkit, files in `template/files/`). Needs Python 3.11+, git, Node 22, npm. Built in step P2.
 
 ## From go to a green repo
-For a public repo that a person made and that is empty. An agent can do all of it, apart from the last step. About 30 seconds of machine time up to `verify.sh`.
+For a public repo that a person made and that is empty. An agent can do all of it, apart from the last step. About 30 seconds of machine time up to `verify.sh`. A browser for the page test, first, one time for each machine: point 3.
 ```
 git clone https://github.com/<owner>/<name> && cd <name>
 git commit --allow-empty -m "Start" && git push -u origin main      # only when the repo has no commit: a pull request needs a main
 git switch -c start
 uvx --from copier==9.19.1 copier copy --defaults --vcs-ref main -d name=<name> -d "title=<Title>" -d "description=<One sentence.>" -d kind=<page, app, site or engine> gh:apcanario/toolkit .
 npm ci                                                              # not for an engine
+                                                                    # your own slices: here (point 5)
 npx cap add android                                                 # only with the target android
 git add -A && git commit -m "First commit"
 sh scripts/guard/verify.sh                                          # its last line begins with: verify: OK
 git push -u origin start                                            # then open the pull request; merge it when the check `gate` is green
 ```
+- **For an app or a site, in the same `copier` line:** `-d look=<none, or a folder of ui/fronts/>`; an app also `-d "engines=[sound-start, stage]"`; a page or an app for the phone `-d "targets=[web, android]"`. What they are: "A new app", "A new site".
+
 1. **No `--trust`, and nobody has to say yes.** The copy runs no script: it only writes files. Each command that runs something is a line above. (`copier update` still asks for `--trust`: see "Change of the standard".)
 2. **Tools:** Python 3.11+, git, `uvx`, and Node 22 with npm (not for an engine). A site also needs `pip install -r requirements.txt` in a virtual environment before `verify.sh`.
 3. **The browser of the page test:** `npx playwright install chromium`, one time for each machine. Where one is there already and may not be installed again: `export VERIFY_CHROMIUM=<path of chromium>` (in a cloud session of Claude: `/opt/pw-browsers/chromium`).
-4. **`verify.sh` compares with `main`**, so that empty first commit is why it looks at each file. `not run here: gitleaks, zizmor` in its last line is no fault: GitHub runs them. To have them here: `sh scripts/guard/tools.sh`.
-5. **You bring your own slices?** Say `-d own_slices=true`: the board then has no item "plan the slices" and no example slice. Put a file for each slice in `backlog/`, with `python3 .agent/board.py add "<title>" --size S --done-when "<line>"`, then `board.py view` and `board.py check`. Without it: fill `04-slice-1`, or delete it when your own slices are there.
+4. **`verify.sh` compares with `main`**, so that empty first commit is why it looks at each file. `not run here: gitleaks, actionlint, zizmor` in its last line is no fault: GitHub runs them. To have them here: `sh scripts/guard/tools.sh`.
+5. **You bring your own slices?** Say `-d own_slices=true`: the board then has no item "plan the slices" and no example slice. Before the first commit, put a file for each slice in `backlog/`, with `python3 .agent/board.py add "<title>" --size S --done-when "<line>"`, then `board.py view` and `board.py check`, and write the first one in `docs/NEXT.md`. Without it: fill `04-slice-1`, or delete it when your own slices are there.
 6. **Not on GitHub yet?** `mkdir <name> && cd <name> && git init -b main` in the place of the first line, and no `git push`.
 7. **After the merge, the owner, one time:** `sh guard/ruleset.sh --apply <name>` from a clone of the toolkit makes `gate` and `guard` required (`guard/README.md`, step 6). Pages: Settings, Pages, Source: GitHub Actions.
+8. **The first change** comes after that merge, on a new branch from `main`, with a line in `docs/CHANGELOG.md` under `[Unreleased]`: the check is red without it when source changed. While you work: `python3 .agent/gate.py run --base HEAD`. `"kind": "nothing"` with `"passed": true` means that only docs or the board changed, so no test had to run. Before the push: `sh scripts/guard/verify.sh`.
 
 ## New product
 What the command above can ask, with no `--defaults`: name, title (default the name), one line, kind (**page**: one page of plain HTML; **app**: TypeScript and Vite, see "A new app"; **site**: many pages from folders of Markdown and data, see "A new site"; **engine**: a Python package with no screen, see "A new engine"), for a page or an app its targets (web, Android) and its app id (Android only), for an app its engines, for an app or a site its look, for a page "old repo?" (no), and "your own slices?" (no). `--vcs-ref main` takes the newest commit of `main`; the product pins that commit. Never run it without `--vcs-ref`: the old tags have no template. Slice 01 adds the nightly run.

@@ -14,6 +14,10 @@ Button: Code, new session on this repo
 Paste: Attach the vault (the private repo with the process). Read system/pipeline/stages/plan.md in it and run it for this repo. You may merge your own pull request where the merge deploys nothing.
 You see: a list of slices and one question
 Minutes: about 10
+{% elif kind != 'engine' %}
+### 02-nightly · Add the nightly full run (S · blocked by 01-idea)
+
+A product with its own slices has no item that carries this. In the repo: `python3 node_modules/toolkit/template/tasks.py nightly`. It writes `.github/workflows/full-nightly.yml` and takes its reason out of the profile. The pull request needs the label `guard-change`.
 {% endif %}{% if kind != 'engine' %}
 ### 03-design · Choose the look (M · needs Pedro · blocked by {{ '01-idea' if own_slices else '02-plan' }})
 
