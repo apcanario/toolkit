@@ -97,7 +97,8 @@ for (const [width, height, r] of [[360, 480, 26], [360, 700, 26], [768, 520, 46]
   // the one that is in front changes only where they do not touch
   const change = all.findIndex((l, i) => i > 0 && l.two[0].over !== all[i - 1].two[0].over);
   expect(change).toBeGreaterThan(0);
-  for (const { two: [a, b] } of [all[change - 1], all[change]]) expect(Math.hypot(a.x - b.x, a.y - b.y), 'they stand beside each other').toBeGreaterThan((a.R + b.R) * 0.9);
+  // of the two pictures beside the change the one that is nearer to the middle of the way: with few frames in a second the other one can be far from it
+  const [{ two: [a, b] }] = [all[change - 1], all[change]].sort((l, m) => Math.abs(l.two[0].R - l.two[1].R) - Math.abs(m.two[0].R - m.two[1].R)); expect(Math.hypot(a.x - b.x, a.y - b.y), 'they stand beside each other').toBeGreaterThan((a.R + b.R) * 0.9);
   expect(Math.round(first.R)).toBeGreaterThan(2 * r);
 });
 test('turned back at any moment, many times: no ball jumps, and the end is the right one', async ({ page }) => {

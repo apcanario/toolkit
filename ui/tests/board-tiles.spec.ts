@@ -37,26 +37,24 @@ test('fantasy: the number and the name of the slider are over the cut, and the g
   }
 });
 
-test('fantasy: the serpent of the handpan lies over no word of a field, on a phone and on a wide screen', async ({ page }) => {
+for (const mode of ['dark', 'light'] as const) for (const [width, height] of [[360, 780], [390, 844], [1440, 900]]) test(`fantasy: the serpent of the handpan lies over no word of a field, ${mode}, ${width} px`, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const mode of ['dark', 'light'] as const) for (const [width, height] of [[360, 780], [390, 844], [1440, 900]]) {
-    await page.setViewportSize({ width, height });
-    await page.goto(`${FILE}?theme=fantasy&mode=${mode}`);
-    const pan = page.locator('#played [data-cell="handpan"]');
-    await pan.evaluate(e => e.scrollIntoView({ block: 'center' }));
-    await expect(pan.locator('.adder')).toBeAttached();
-    await page.evaluate(() => { document.getElementById('bar')!.style.visibility = 'hidden'; return document.fonts.ready; });
-    // where the letters are: the range of the text and not its line, which is higher than they are. Then the ground at that place with the serpent and with none
-    const words = await pan.locator('.name-of').evaluateAll(all => all.map(e => { const o = [...e.querySelectorAll('[data-el]')].map(s => { const r = s.getBoundingClientRect(), k = r.height * 0.2; return { x: r.x, y: r.y + k, right: r.right, foot: r.bottom - k }; }), x = Math.min(...o.map(r => r.x)), y = Math.min(...o.map(r => r.y)); return { name: e.textContent, x, y, width: Math.max(...o.map(r => r.right)) - x, height: Math.max(...o.map(r => r.foot)) - y }; }));
-    expect(words.length).toBe(9);
-    await pan.locator('.name-of').evaluateAll(all => { for (const e of all) (e as HTMLElement).style.visibility = 'hidden'; });
-    const shots = async () => { const out: string[] = []; for (const { x, y, width, height } of words) out.push((await page.screenshot({ clip: { x, y, width, height }, scale: 'css' })).toString('base64')); return out; };
-    const over = await shots();
-    await pan.locator('.adder').evaluate(e => { (e as HTMLElement).style.visibility = 'hidden'; });
-    const bare = await shots();
-    const share = await page.evaluate(async pairs => { const of = async (s: string) => { const i = new Image(); i.src = `data:image/png;base64,${s}`; await i.decode(); const g = new OffscreenCanvas(i.width, i.height).getContext('2d')!; g.drawImage(i, 0, 0); return g.getImageData(0, 0, i.width, i.height).data; }; const out: number[] = []; for (const [a, b] of pairs) { const p = await of(a), q = await of(b); let n = 0; for (let k = 0; k < p.length; k += 4) if (Math.abs(p[k] - q[k]) + Math.abs(p[k + 1] - q[k + 1]) + Math.abs(p[k + 2] - q[k + 2]) > 48) n++; out.push(n / (p.length / 4)); } return out; }, over.map((s, i) => [s, bare[i]]));
-    expect(words.flatMap((w, i) => share[i] > 0 ? [`${w.name} ${(share[i] * 100).toFixed(1)} %`] : []), `${mode}, ${width} px`).toEqual([]);
-  }
+  await page.setViewportSize({ width, height });
+  await page.goto(`${FILE}?theme=fantasy&mode=${mode}`);
+  const pan = page.locator('#played [data-cell="handpan"]');
+  await pan.evaluate(e => e.scrollIntoView({ block: 'center' }));
+  await expect(pan.locator('.adder')).toBeAttached();
+  await page.evaluate(() => { document.getElementById('bar')!.style.visibility = 'hidden'; return document.fonts.ready; });
+  // where the letters are: the range of the text and not its line, which is higher than they are. Then the ground at that place with the serpent and with none
+  const words = await pan.locator('.name-of').evaluateAll(all => all.map(e => { const o = [...e.querySelectorAll('[data-el]')].map(s => { const r = s.getBoundingClientRect(), k = r.height * 0.2; return { x: r.x, y: r.y + k, right: r.right, foot: r.bottom - k }; }), x = Math.min(...o.map(r => r.x)), y = Math.min(...o.map(r => r.y)); return { name: e.textContent, x, y, width: Math.max(...o.map(r => r.right)) - x, height: Math.max(...o.map(r => r.foot)) - y }; }));
+  expect(words.length).toBe(9);
+  await pan.locator('.name-of').evaluateAll(all => { for (const e of all) (e as HTMLElement).style.visibility = 'hidden'; });
+  const shots = async () => { const out: string[] = []; for (const { x, y, width, height } of words) out.push((await page.screenshot({ clip: { x, y, width, height }, scale: 'css' })).toString('base64')); return out; };
+  const over = await shots();
+  await pan.locator('.adder').evaluate(e => { (e as HTMLElement).style.visibility = 'hidden'; });
+  const bare = await shots();
+  const share = await page.evaluate(async pairs => { const of = async (s: string) => { const i = new Image(); i.src = `data:image/png;base64,${s}`; await i.decode(); const g = new OffscreenCanvas(i.width, i.height).getContext('2d')!; g.drawImage(i, 0, 0); return g.getImageData(0, 0, i.width, i.height).data; }; const out: number[] = []; for (const [a, b] of pairs) { const p = await of(a), q = await of(b); let n = 0; for (let k = 0; k < p.length; k += 4) if (Math.abs(p[k] - q[k]) + Math.abs(p[k + 1] - q[k + 1]) + Math.abs(p[k + 2] - q[k + 2]) > 48) n++; out.push(n / (p.length / 4)); } return out; }, over.map((s, i) => [s, bare[i]]));
+  expect(words.flatMap((w, i) => share[i] > 0 ? [`${w.name} ${(share[i] * 100).toFixed(1)} %`] : []), `${mode}, ${width} px`).toEqual([]);
 });
 
 // The rule `motion` of verify/ takes two pictures 600 ms apart of a page that asks for less motion, and they must be the same to the last pixel.

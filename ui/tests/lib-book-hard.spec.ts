@@ -6,10 +6,11 @@ const PH = { width: 390, height: 844 }, BOX = 'height: 500px', P = 'picture-dict
 const BAR = '<div data-part="language" data-el="language" aria-label="x"><div data-el="bar"><div data-el="choices"></div><p data-el="said" role="status"></p></div></div>', lines = Array.from({ length: 30 }, (_, i) => `<p id="p${i}" data-t="p${i}">Line ${i}. Short.</p>`).join('');
 const val = (p: any) => run(p, `part.querySelector('[data-el="search"]').value`);
 for (const part of ['glossary', 'picture-dictionary'] as const) {
-test(`${part} android composition`, async ({ page }) => {
+test(`${part} android composition`, async ({ page, browserName }) => {
   await open(page, part, { box: BOX }); await page.focus('[data-el="search"]');
-  const c = await page.context().newCDPSession(page);
-  for (const t of ['w', 'wa', 'wat', 'wate', 'water']) await c.send('Input.imeSetComposition', { text: t, selectionStart: t.length, selectionEnd: t.length });
+  // in Chromium the keyboard of a phone itself; elsewhere the events that it makes
+  const c = browserName === 'chromium' ? await page.context().newCDPSession(page) : null;
+  for (const t of ['w', 'wa', 'wat', 'wate', 'water']) if (c) await c.send('Input.imeSetComposition', { text: t, selectionStart: t.length, selectionEnd: t.length }); else await run(page, `(() => { const at = part.querySelector('[data-el="search"]'); if (${t.length} === 1) at.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true, composed: true })); at.dispatchEvent(new CompositionEvent('compositionupdate', { bubbles: true, composed: true, data: '${t}' })); at.value = '${t}'; at.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true, isComposing: true, inputType: 'insertCompositionText', data: '${t}' })); })()`);
   await page.waitForTimeout(600);
   expect(await val(page)).toBe('water');
   expect(await page.textContent('[data-el="left"]')).toMatch(/of|Nothing/);
@@ -140,12 +141,14 @@ test('320x256 picture in the large view', async ({ page }) => {
   const b = await run(page, `(() => { const r = part.querySelector('[data-el="stage"] img').getBoundingClientRect(), f = part.querySelector('[data-el="foot"]').getBoundingClientRect(); return [r.height, f.bottom]; })()`);
   expect(b[0]).toBeGreaterThan(48);
 });
-test('swipe while zoomed', async ({ page, browser }) => {
+test('swipe while zoomed', async ({ page, browser, browserName }) => {
   const ctx = await browser.newContext({ viewport: PH, hasTouch: true, isMobile: true }); page = await ctx.newPage();
-  await open(page, P, { box: BOX }); await page.tap('[data-sign="way2"]'); const c = await ctx.newCDPSession(page);
-  await c.send('Emulation.setPageScaleFactor', { pageScaleFactor: 2 }); await page.waitForTimeout(100);
-  const z = await run(page, 'visualViewport.scale');
-  const t = (type: string, x: number) => c.send('Input.dispatchTouchEvent', { type: type as any, touchPoints: type === 'touchEnd' ? [] : [{ x, y: 400 }] });
+  await open(page, P, { box: BOX }); await page.tap('[data-sign="way2"]'); const c = browserName === 'chromium' ? await ctx.newCDPSession(page) : null;
+  // in Chromium a real page made larger and a real finger; elsewhere the page says so, and the events of a finger
+  if (c) await c.send('Emulation.setPageScaleFactor', { pageScaleFactor: 2 }); else await run(page, `Object.defineProperty(visualViewport, 'scale', { get: () => 2 }), 0`);
+  await page.waitForTimeout(100);
+  expect(await run(page, 'visualViewport.scale')).toBeGreaterThan(1.5);
+  const t = (type: string, x: number) => c ? c.send('Input.dispatchTouchEvent', { type: type as any, touchPoints: type === 'touchEnd' ? [] : [{ x, y: 400 }] }) : run(page, `part.querySelector('[data-el="stage"]').dispatchEvent(new PointerEvent('${{ touchStart: 'pointerdown', touchMove: 'pointermove', touchEnd: 'pointerup' }[type]}', { bubbles: true, composed: true, cancelable: true, isPrimary: true, pointerId: 7, pointerType: 'touch', clientX: ${x || 100}, clientY: 400 })), 0`);
   await t('touchStart', 300); for (let x = 290; x >= 100; x -= 20) await t('touchMove', x); await t('touchEnd', 0); await page.waitForTimeout(150);
   expect(await run(page, `part.querySelector('[data-el="about"] [data-name]').textContent`)).toBe('Way 3'); await ctx.close();
 });
@@ -168,9 +171,10 @@ test('search pending when sign opened; close focus', async ({ page }) => {
 });
 
 const hosts = async (page: any, handler?: any) => { const seen: string[] = []; page.on('request', (r: any) => { if (!r.url().startsWith('http://book.test')) seen.push(r.url()); }); await page.route('http://films.test/**', handler ?? ((r: any) => r.fulfill({ contentType: 'text/html', body: '<button>p</button>' }))); return seen; };
-test('host refuses', async ({ page }) => {
-  await hosts(page, (r: any) => r.abort('connectionrefused')); await open(page, F); await page.click('[data-play]'); await page.waitForTimeout(500);
-  expect(await page.textContent('[data-el="said"]')).toMatch(/If nothing shows/);
+test('host refuses', async ({ page, browserName }) => {
+  await hosts(page, (r: any) => r.abort('connectionrefused')); await open(page, F); await page.click('[data-play]');
+  // Chromium tells the page that a frame has loaded also when the host refuses; WebKit says nothing, so the part waits its 15 s and says that the film does not come
+  await expect(page.locator('[data-el="said"]')).toHaveText(browserName === 'webkit' ? /The film does not come/ : /If nothing shows/, { timeout: 20_000 });
 });
 test('base href', async ({ page }) => {
   const seen = await hosts(page, (r: any) => r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg"/>' })); 

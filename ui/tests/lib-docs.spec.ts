@@ -30,7 +30,7 @@ test.use({ viewport: { width: 390, height: 844 }, colorScheme: 'light' });
 test.beforeEach(({ page }) => {
   noise = []; hosts = [];
   page.on('console', m => { if (['error', 'warning'].includes(m.type())) noise.push(m.text()); });
-  page.on('pageerror', e => noise.push(String(e)));
+  page.on('pageerror', e => noise.push(`${new URL(page.url()).pathname.split('/').at(-1)}: ${e}`)); // with the page, for a test goes over all of them
   page.on('request', r => { if (!r.url().startsWith(SITE) && !/^(data|blob|about):/.test(r.url())) hosts.push(r.url()); });
 });
 test.afterEach(() => { expect({ noise, hosts }).toEqual({ noise: [], hosts: [] }); });

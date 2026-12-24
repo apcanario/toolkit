@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { check, lineFor, sift } from '../front-check.mjs';
 import { WORDS, report } from '../front-check-report.mjs';
 
-const STARTER = fileURLToPath(new URL('../concepts/starter', import.meta.url)), TOOL = fileURLToPath(new URL('../front-check.mjs', import.meta.url)), LIVE = fileURLToPath(new URL('../front-check-live.py', import.meta.url)), FONTS = fileURLToPath(new URL('../concepts/fantasy/fonts', import.meta.url));
+const STARTER = fileURLToPath(new URL('../concepts/starter', import.meta.url)), TOOL = fileURLToPath(new URL('../front-check.mjs', import.meta.url)), LIVE = fileURLToPath(new URL('../front-check-live.py', import.meta.url)), FONTS = fileURLToPath(new URL('front-check/reserved', import.meta.url));
 type Change = [file: string, from: string | RegExp | null, to: string]; // from null: a line more, or a new file
 const css = (from: string | RegExp | null, to: string): Change => ['components.css', from, to];
 const drawn = (name: string, from: string | RegExp | null, to: string): Change => [`instruments/${name}`, from, to];
@@ -126,12 +126,12 @@ test('a tint is named a tint, in words, against the looks of this repo; one that
   rmSync(join(dir, 'instruments'), { recursive: true });
   const found = await run(dir), lines = found.faults.map(lineFor).join('\n');
   expect(found.faults.map(short), lines).toEqual(['tint']);
-  expect(lines).toMatch(/this is a tint of starter, not a look of its own: 1[789] of 19 parts/);
+  expect(lines).toMatch(/this is a tint of starter, not a look of its own: (29|3[01]) of 31 parts/);
   expect(found.notes.join()).toMatch(/does not draw handpan/);
   writeFileSync(join(dir, 'app.toml'), `tint_of = "starter"\n${readFileSync(join(dir, 'app.toml'), 'utf8')}`);
   const said = await run(dir);
   expect(said.faults.map(lineFor)).toEqual([]);
-  expect(said.notes.join()).toMatch(/autumn is a tint of starter: 1[789] of 19 parts/);
+  expect(said.notes.join()).toMatch(/autumn is a tint of starter: (29|3[01]) of 31 parts/);
 });
 
 test('an empty look is no look, two tints of one look stand beside each other, and part of a look is no tint', async ({ browser }, info) => {
@@ -154,12 +154,16 @@ test('through a link to the toolkit the command does the same, and a wrong numbe
   expect((await run('--jobs', '0')).code).toBe(2);
 });
 
-test('the starter: each part and each instrument that the board has, with no fault', async ({}, info) => {
-  test.setTimeout(120_000);
+test('the starter has a drawing for each standard part', () => {
   // a standard part that came later has its drawing here too, also when it is not on the board: a new look begins from this folder
   const bare = readdirSync(new URL('../lib/parts', import.meta.url)).filter(f => /^[\w-]+\.html$/.test(f));
   expect(bare.filter(f => !existsSync(join(STARTER, 'markup', f)))).toEqual([]);
-  const { faults, notes } = await check([STARTER], { all: true, webkit: false });
+});
+// two tests, for all of it in one was near its time
+const PLAYED = JSON.parse(readFileSync(new URL('../gallery/board.json', import.meta.url), 'utf8')).instruments as string[], DRAWN = readdirSync(join(STARTER, 'markup')).map(f => f.replace(/\.html$/, ''));
+for (const [what, parts] of [['part', DRAWN], ['instrument that the board has', PLAYED]] as const) test(`the starter: each ${what}, with no fault`, async () => {
+  test.setTimeout(120_000);
+  const { faults, notes } = await check([STARTER], { all: true, parts: [...parts], webkit: false });
   expect(faults.map(lineFor)).toEqual([]);
   // a part that came after the starter is told, and is no fault
   expect(notes.filter(n => !/does not draw/.test(n))).toEqual([]);
