@@ -83,7 +83,7 @@ kbd { display: none; }
 #sound { min-width: 84px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 2px; background: var(--bar); color: inherit; font: inherit; font-size: 14px; cursor: pointer; touch-action: manipulation; }
 #sound[aria-pressed="true"] { background: var(--text); color: var(--ground); font-weight: 600; } #sound[aria-pressed="false"] { text-decoration: line-through; }
 @media (hover: hover) { #sound:hover { box-shadow: inset 0 0 0 1px var(--quiet); } }
-#played { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: calc(var(--tile) + 30px); gap: 16px; }
+#played { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 @media (scripting: none) { #instruments { display: none; } }
 
 /* one part in all looks */
@@ -92,7 +92,7 @@ kbd { display: none; }
 [data-compare] #instruments { position: relative; z-index: 1; padding: 0; pointer-events: none; } #sound { pointer-events: auto; } [data-compare] #instruments > header { justify-content: flex-end; padding: 0; border: 0; } [data-compare] #instruments h2 { display: none; }
 [data-compare-played] #compare { margin-top: -44px; } [data-compare-played] #compare > header { padding-right: 96px; }
 /* an instrument has the size that nine fields need under a finger */
-[data-compare-played] #compare-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); } [data-compare-played] .one { height: 360px; }
+[data-compare-played] #compare-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); } [data-compare-played] .one { height: 360px; } [data-compare="strip"] .one { height: 100px; }
 #compare header { align-items: center; padding: 0 0 12px; }
 #compare h2 { font-size: 17px; font-weight: 600; outline: 0; }
 #compare-close { min-height: 44px; padding: 0 16px; border: 0; border-radius: 2px; background: var(--bar); color: inherit; font: inherit; font-size: 14px; cursor: pointer; touch-action: manipulation; }

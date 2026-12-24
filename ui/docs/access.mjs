@@ -1,0 +1,118 @@
+#!/usr/bin/env node
+// The access table: what a test holds for each part, and what no test holds. Written to ui/docs/data/access.json.
+//
+//   node ui/docs/access.mjs              writes the table
+//   node ui/docs/access.mjs --check      exit 1 when a test that the table names is gone, or a part that it knows has another contract, or the file is old
+//
+// A cell is `held` only when a test on GitHub fails without it, and it names that test. `partly` says what is missing. `none`: no test. A part that is new here has only empty cells,
+// until somebody writes its line in HELD: that is no fault. The column of a person with a screen reader is `status.reviewed` of the guide, a date that a person writes.
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const HERE = dirname(fileURLToPath(import.meta.url)), UI = join(HERE, '..'), OUT = join(HERE, 'data', 'access.json');
+export const COLUMNS = {
+  contrast: 'Words 4.5:1, or 3:1 when they are large; a mark, the edge of a field 3:1',
+  focus: 'A mark of the focus that is seen: 3:1',
+  size: 'A place for a finger of 44 by 44 px or more',
+  motion: 'With less motion nothing goes from place to place',
+  keys: 'Each key of the contract does what the contract says',
+  wcag: 'WCAG 2.2 A and AA, the rules that a machine can read (axe)',
+  person: 'A person with a screen reader has tried it',
+};
+const T = f => `ui/tests/${f}.spec.ts`;
+const held = (by, test, say) => ({ state: 'held', by, test, ...say && { say } }), partly = (by, test, say) => ({ state: 'partly', by, test, say }), none = say => ({ state: 'none', say: say ?? 'not tested' }), away = say => ({ state: 'not needed', say });
+
+// the front check opens each of the twelve parts in each look and both modes and measures pixels. `test` is the name of its rule
+const FRONT = rule => held('ui/front-check.mjs', rule);
+const front = { contrast: FRONT('contrast'), focus: FRONT('focus'), size: FRONT('hit size'), motion: FRONT('motion'), wcag: held(T('swap-layout'), 'axe finds no fault in any look and mode, with the sheet, the toast and an error open too') };
+const still = { focus: away('it takes no focus'), size: away('nobody taps it'), keys: away('it has no key') };
+const group = { wcag: held(T('board-instruments'), 'axe finds no fault in the group, in any look and mode') };
+const AXE_ONLY = partly(T('board-instruments'), 'axe finds no fault in the group, in any look and mode', 'the words by axe, which does not measure words on a gradient or a picture. Marks and lines are not measured');
+const SEEN = (f, test) => partly(T(f), test, 'a mark is seen in each look; its 3:1 is not measured');
+
+/** For each part: its cells, and for each key of its contract the test that presses it, or what no test presses. */
+export const HELD = {
+  button: { ...front, keys: held(T('lib'), 'button: aria-pressed turns by a tap, Enter and Space; the app can keep the state', 'native: the contract names no key') },
+  card: { ...front, ...still }, row: { ...front, ...still },
+  choice: { ...front, keys: { arrows: 'choice, one of many: radios with a state, one tab stop, arrows move and choose, the app can refuse', 'Home, End': 'choice, one of many: radios with a state, one tab stop, arrows move and choose, the app can refuse', Tab: ['choice, one of many: radios with a state, one tab stop, arrows move and choose, the app can refuse', 'Tab from item to item, in the form with many'] }, file: 'lib-parts' },
+  disclosure: { ...front, keys: { 'Enter, Space': 'disclosure: opens by a tap and by key, one of a name at a time, the app can refuse' }, file: 'lib-parts' },
+  field: { ...front, keys: away('a native text field: the contract names no key') },
+  pager: { ...front, keys: { 'Enter, Space': ['pager: names, words, and an end that is off but keeps the focus', 'Space'] }, file: 'lib-parts' },
+  sheet: { ...front, keys: held(T('lib'), 'sheet: name, focus inside, Escape and the scrim take one path, the focus goes back', 'Tab and Escape: native, the contract names no key') },
+  slider: { ...front, keys: away('a native range: the contract names no key') },
+  switch: { ...front, keys: { 'Enter, Space': 'switch: role, state, a tap, Enter and Space, off, the app can refuse' }, file: 'lib-parts' },
+  tabs: { ...front, keys: { 'Left, Right': 'tabs: roles, one tab stop, arrows, and the panel of the tab', 'Home, End': 'tabs: roles, one tab stop, arrows, and the panel of the tab', Tab: 'tabs: roles, one tab stop, arrows, and the panel of the tab' }, file: 'lib-parts' },
+  toast: { ...front, keys: { Escape: 'toast: one at a time, Escape and the buttons close it, the focus goes back, the app can refuse' }, file: 'lib-parts' },
+
+  handpan: { ...group, contrast: AXE_ONLY, focus: SEEN('lib-handpan', 'a hit is seen, a note of the app too, and it comes to rest; the focus has a mark'), size: held(T('lib-handpan'), 'each field is in its look, has 48 px for a finger, and is the one under the hand'), motion: held(T('lib-handpan'), 'a hit is seen, a note of the app too, and it comes to rest; the focus has a mark'),
+    keys: Object.fromEntries(['Tab', 'ArrowRight, ArrowUp', 'ArrowLeft, ArrowDown', 'Home, End', 'Enter, Space'].map(k => [k, 'keys: one tab stop, arrows go up and down in pitch, Enter and Space hit once, digits hit their field'])), file: 'lib-handpan' },
+  'touch-pad': { ...group, contrast: AXE_ONLY, focus: SEEN('lib-pads', 'a finger is seen, its move too, it comes to rest, and each axis has its mark of the focus'), size: partly(T('lib-pads'), 'the surface is in its look, large, and has the hand; the page asks for nothing', 'the surface has 200 px or more; one thin lane of a harmony pad can be 16 px high'), motion: held(T('lib-pads'), 'a finger is seen, its move too, it comes to rest, and each axis has its mark of the focus'),
+    keys: { ...Object.fromEntries(['Tab', 'ArrowLeft, ArrowRight', 'ArrowUp, ArrowDown', 'Home, End'].map(k => [k, 'keys: one tab stop, arrows on both axes, the focus goes to the axis that moves, the ends, ten steps, and a finger as long as a key is down'])), 'PageUp, PageDown, Shift and an arrow': ['keys: one tab stop, arrows on both axes, the focus goes to the axis that moves, the ends, ten steps, and a finger as long as a key is down', 'PageDown'], 'Enter, Space': ['keys: one tab stop, arrows on both axes, the focus goes to the axis that moves, the ends, ten steps, and a finger as long as a key is down', 'Space'] }, file: 'lib-pads' },
+  dial: { ...group, contrast: AXE_ONLY, focus: SEEN('lib-dial', 'in each look the show of a finger is seen and quiet, the value is seen, the focus and "off" have a mark, and with less motion nothing goes by itself'), size: held(T('lib-dial'), 'one layout in all looks to 2 %, each target is 48 px or more, the value is over it, and the page asks for nothing'), motion: held(T('lib-dial'), 'in each look the show of a finger is seen and quiet, the value is seen, the focus and "off" have a mark, and with less motion nothing goes by itself'),
+    keys: { ...Object.fromEntries(['ArrowUp, ArrowRight', 'ArrowDown, ArrowLeft', 'Shift with an arrow, PageUp, PageDown', 'Home, End', 'Delete, Backspace'].map(k => [k, 'keys: steps, tenths, the ends, the standard value; the mark of the focus is there for a key and not for a tap'])), 'a number': ['a number: a tap types it, Enter takes it, the limits and the steps hold, Escape and no number put it back, and leaving it takes it', 'PageDown in a number'] }, file: 'lib-dial' },
+  meter: { ...group, ...still, contrast: AXE_ONLY, motion: held(T('lib-dial'), 'the meter with less motion: five pictures in a second, and the peak does not glide') },
+  'step-grid': { ...group, contrast: AXE_ONLY, focus: SEEN('lib-steps', 'in each look a finger is seen and quiet; the beat, now, the focus and "off" have a mark; the four states of a switch differ with no colour; with less motion nothing goes by itself'), size: held(T('lib-steps'), 'one layout in all looks to 2 %, each target is 44 px or more and takes the finger to its edge, and the page asks for nothing'), motion: held(T('lib-steps'), 'in each look a finger is seen and quiet; the beat, now, the focus and "off" have a mark; the four states of a switch differ with no colour; with less motion nothing goes by itself'),
+    keys: Object.fromEntries(['ArrowLeft, ArrowRight', 'ArrowUp, ArrowDown', 'Home, End', 'Space, Enter', 'Shift with an arrow'].map(k => [k, 'keys: one tab stop, arrows go by step and by row and stop at the ends, Space and Enter turn, Shift with an arrow draws'])), file: 'lib-steps' },
+  'queued-switch': { ...group, contrast: AXE_ONLY, focus: none(), size: held(T('lib-steps'), 'one layout in all looks to 2 %, each target is 44 px or more and takes the finger to its edge, and the page asks for nothing'), motion: held(T('lib-steps'), 'in each look a finger is seen and quiet; the beat, now, the focus and "off" have a mark; the four states of a switch differ with no colour; with less motion nothing goes by itself'),
+    keys: { Tab: ['', 'Tab from switch to switch'], 'Space, Enter': ['queued: a tap waits and changes nothing yet, a second tap takes it back, and at the bar all that wait turn', 'Enter'] }, file: 'lib-steps' },
+  sphere: { ...group, contrast: partly(T('lib-sphere'), 'each word on its plate has 4.5:1, a word of 24 px 3:1; and the mark of the keys has 3:1', 'the words are measured in each look; the points and the lines of the ball are not'), focus: partly(T('lib-sphere'), 'each word on its plate has 4.5:1, a word of 24 px 3:1; and the mark of the keys has 3:1', 'the ring round a point has 3:1 in each look; the mark on a group is not measured'), size: held(T('lib-sphere'), 'a finger beside the round scrolls the page, on it not; the round is 44 px or more, and so is a group'), motion: held(T('lib-sphere'), 'less motion: no turn, no flight, no first show, and the same information; then no frame at all'),
+    keys: { ...Object.fromEntries(['Home, End', 'a letter', 'Escape'].map(k => [k, 'the arrows go through the named points, the largest first, and the ball brings each to the front; Enter chooses, then the arrows go through its links; Escape goes back'])), ...Object.fromEntries([['Tab', 'Tab from the ball to the groups'], ['ArrowDown, ArrowRight', 'ArrowRight'], ['Enter, Space', 'Space']].map(([k, lost]) => [k, ['the arrows go through the named points, the largest first, and the ball brings each to the front; Enter chooses, then the arrows go through its links; Escape goes back', lost]])), ...Object.fromEntries(['ArrowUp, ArrowLeft', 'PageDown, PageUp', '+, -'].map(k => [k, ['', k]])) }, file: 'lib-sphere' },
+  thread: { ...group, contrast: partly(T('lib-thread'), 'each word has 4.5:1, one of 24 px 3:1, also in the chosen day; the mark of the focus is seen', 'the words are measured in each look; the discs and the line are not'), focus: partly(T('lib-thread'), 'each word has 4.5:1, one of 24 px 3:1, also in the chosen day; the mark of the focus is seen', 'the mark on a year has 3:1 in each look; that on a day is not measured'), size: held(T('lib-thread'), 'a full year has a larger disc, a longer stem and more small points, 16 at the most, only while it is in view; the targets have 44 px or more'), motion: held(T('lib-thread'), 'less motion: nothing goes round and nothing unfolds'),
+    keys: { ...Object.fromEntries(['Tab', 'ArrowDown, ArrowUp', 'ArrowRight', 'ArrowLeft', 'Home, End', 'Escape'].map(k => [k, 'the arrows: from year to year, right opens and goes in, from day to day, left goes back and closes'])), 'Enter, Space': ['the arrows: from year to year, right opens and goes in, from day to day, left goes back and closes', 'Space'], 'PageDown, PageUp': ['', 'PageDown, PageUp'] }, file: 'lib-thread' },
+  radar: { ...group, contrast: partly(T('lib-radar'), 'the radar: in each look a mark is on or off with no colour', 'a mark that is off has 3:1, in rdr alone 1.6:1 as in its app; rings and dots are not measured'), focus: SEEN('lib-radar', 'the radar: in each look a mark is on or off with no colour'), size: held(T('lib-radar'), 'three parts in each look, one layout to 2 %, each target takes a finger 22 px to each side, and it asks for nothing'), motion: held(T('lib-radar'), 'the radar: in each look a mark is on or off with no colour'),
+    keys: Object.fromEntries(['Tab', 'ArrowRight, ArrowDown', 'ArrowLeft, ArrowUp', 'Home, End', 'Enter, Space'].map(k => [k, 'radar, keys: one tab stop, the arrows go round, Home and End, Enter and Space turn a mark, and a key that is held turns it one time'])), file: 'lib-radar' },
+  bloom: { ...group, contrast: AXE_ONLY, focus: SEEN('lib-radar', 'the bloom and the strip: what was and what comes, a stage, a line, a step of the chord and the bass differ with no colour; the focus and "off" have a mark'), size: held(T('lib-radar'), 'three parts in each look, one layout to 2 %, each target takes a finger 22 px to each side, and it asks for nothing'), motion: none(),
+    keys: { ...Object.fromEntries(['ArrowLeft, ArrowRight', 'ArrowUp, ArrowDown', 'Home, End'].map(k => [k, 'bloom, keys and words: left and right are the stage, up and down the line, the focus goes to the range that moves, and each range says its words'])), Tab: ['', 'Tab, that it is one stop'] }, file: 'lib-radar' },
+  strip: { ...group, ...still, contrast: AXE_ONLY, motion: none() },
+};
+
+/** The contracts, {part: {contract, reviewed}}. */
+export function contracts() {
+  const out = {};
+  for (const folder of ['parts', 'instruments']) for (const n of readdirSync(join(UI, 'lib', folder)).sort()) if (n.endsWith('.json') && !n.endsWith('.guide.json')) {
+    const part = basename(n, '.json'), guide = join(UI, 'lib', folder, `${part}.guide.json`);
+    out[part] = { kind: folder === 'parts' ? 'part' : 'instrument', contract: JSON.parse(readFileSync(join(UI, 'lib', folder, n), 'utf8')), reviewed: existsSync(guide) ? JSON.parse(readFileSync(guide, 'utf8')).status.reviewed : null };
+  }
+  return out;
+}
+
+function keysOf(part, { keys, file }, contract) {
+  if (keys.state) return keys;
+  const asked = Object.keys(contract.keys ?? {}), lost = asked.flatMap(k => !(k in keys) ? [k] : Array.isArray(keys[k]) ? [keys[k][1]] : []), tests = [...new Set(Object.values(keys).map(k => [k].flat()[0]).filter(Boolean))];
+  if (!asked.length) return none();
+  return { state: !lost.length ? 'held' : tests.length ? 'partly' : 'none', by: T(file), test: tests.length === 1 ? tests[0] : tests, ...lost.length && { say: `not pressed by a test: ${lost.join('; ')}` } };
+}
+export function table(all = contracts(), from = HELD) {
+  const parts = Object.entries(all).map(([part, { kind, contract, reviewed }]) => {
+    const line = from[part], cells = Object.fromEntries(Object.keys(COLUMNS).map(c => [c, none()]));
+    if (line) for (const c of Object.keys(cells)) if (line[c]) cells[c] = c === 'keys' ? keysOf(part, line, contract) : line[c];
+    cells.person = reviewed ? { state: 'held', by: 'a person', say: reviewed } : none();
+    return { part, kind, cells };
+  });
+  return { about: 'What a test holds for each part, in all looks. Written by ui/docs/access.mjs: change nothing here by hand. `none` is an empty cell: nobody looked, or no test holds it.', columns: COLUMNS, not_seen: ['a real phone', 'right to left', 'Firefox', 'large text of the system', 'forced colours'], parts };
+}
+
+/** What is wrong: a test that is not there now, a key of the list that the contract does not have. */
+export function faults(all = contracts(), from = HELD, text = f => existsSync(join(UI, '..', f)) ? readFileSync(join(UI, '..', f), 'utf8') : '') {
+  const bad = [];
+  for (const { part, cells } of table(all, from).parts) for (const [column, cell] of Object.entries(cells)) for (const test of [cell.test ?? []].flat()) if (!text(cell.by).includes(test)) bad.push(`${part}, ${column}: ${cell.by} has no "${test}" now. Look what holds it, and change HELD in ui/docs/access.mjs`);
+  for (const [part, line] of Object.entries(from)) {
+    if (!all[part]) bad.push(`${part}: there is no such contract now`);
+    else if (!line.keys.state) for (const k of Object.keys(line.keys)) if (!(k in (all[part].contract.keys ?? {}))) bad.push(`${part}, keys: the contract has no "${k}" now`);
+  }
+  return bad;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const bad = faults(), now = `${JSON.stringify(table(), null, 1)}\n`;
+  if (process.argv.includes('--check') && !bad.length) {
+    // a part that came after the file was written is a note: the site writes the table again
+    const old = JSON.parse(readFileSync(OUT, 'utf8')), is = table(), line = (t, p) => JSON.stringify(t.parts.find(x => x.part === p));
+    for (const { part } of is.parts) if (part in HELD && line(old, part) !== line(is, part)) bad.push(`${part}: the table is old. Run node ui/docs/access.mjs`);
+    const fresh = is.parts.filter(p => !(p.part in HELD)).map(p => p.part);
+    if (fresh.length) console.log(`note: ${fresh.join(', ')} has only empty cells: write its line in HELD of ui/docs/access.mjs`);
+  } else if (!bad.length) writeFileSync(OUT, now);
+  console.log(bad.join('\n') || table().parts.map(({ part, cells }) => `${part.padEnd(14)} ${Object.entries(cells).map(([c, x]) => `${c} ${x.state}`).join(' · ')}`).join('\n'));
+  process.exitCode = bad.length ? 1 : 0;
+}

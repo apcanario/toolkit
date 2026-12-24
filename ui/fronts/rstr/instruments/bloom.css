@@ -1,0 +1,6 @@
+/* rstr, the bloom: the bar of now is the press. What was played is printed: three strips of paper, and at each cut a voice goes on in another ink. What comes has no ink yet: only its outline. The stages are torn off at a perforation.
+   The colours come from the hidden print: ../front.js, `bloom`.
+   From github.com/apcanario/rstr at 652497f. The bands: src/engine/graphics/bars.ts:7. The rules: graphics/rulings.ts. */
+.bed { background: var(--inner); } .ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bed:focus-within { outline: 3px solid var(--ink); outline-offset: -3px; }
+.tile[aria-disabled="true"] { opacity: .5; }

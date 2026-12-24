@@ -11,6 +11,8 @@ const each = (kind, many, more = {}) => Array.from({ length: many }, (_, at) => 
 /** What the board of the gallery shows: the twelve parts and the eight instruments, and the four other pages of the pager. */
 const BOARD = [...each('button', 1), ...each('choice', 1, { value: 50 }), ...each('switch', 3), ...each('sheet', 1), ...each('disclosure', 2), ...each('page', 6).slice(1), ...each('dial', 1, { value: 60 }), ...each('pad', 1), ...each('under', 1), ...each('fader', 1, { row: 1 }), ...each('queued', 4), ...each('field', 9),
   ...['Day', 'Week', 'Year', 'field', 'card', 'save', 'sheet', 'number'].map(at => ['word', { at, text: { field: '24', card: 'Slow water', sheet: 'Slow water', number: '96' }[at] ?? at }]), ['tone', {}]];
+/** Only colours, for a canvas: no poster, but the same rule for the papers. */
+const COLOURS = ['radar', 'bloom', 'strip', 'sphere'].map(kind => [kind, { at: 0 }]);
 const KEPT = seed => KEPT_OF(seed, 40);
 const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)), light = hex => { const v = rgb(hex).map(q => (q /= 255) <= .04045 ? q / 12.92 : ((q + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
 const contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); }, apart = (a, b) => { const p = rgb(a), q = rgb(b); return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); };
@@ -27,7 +29,7 @@ test('500 seeds: no poster two times on the board, also with 40 presses of Start
   for (const seed of SEEDS) { const all = more.map(([kind, of]) => print(kind, seed, of)); assert.equal(new Set(all).size, all.length, `seed ${said(seed)}`); }
 });
 test('500 seeds: two strips that meet never have nearly one paper, a kept strip is no exception, and the words have 4.5:1 on theirs', () => {
-  for (const seed of SEEDS) for (const [kind, of] of BOARD) {
+  for (const seed of SEEDS) for (const [kind, of] of [...BOARD, ...COLOURS]) {
     if (kind === 'tone' || kind === 'under') continue; // no paper: the halftone, and the sheet of the pad before it has ink
     const all = strips(print(kind, seed, of));
     all.forEach((s, i) => { if (i) assert.ok(apart(s.paper, all[i - 1].paper) >= 90, `${kind}, seed ${said(seed)}: ${s.paper} on ${all[i - 1].paper}`); if (kind === 'word') assert.ok(contrast(s.paper, s.ink) >= 4.5, `${kind}: ${s.ink} on ${s.paper}`); });

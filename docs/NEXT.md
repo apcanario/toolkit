@@ -2,17 +2,48 @@
 
 **The look rstr, "Three strips" (2026-12-24, step LOOK-rstr):** Pedro picked 1 of `docs/plans/look-rstr/page.html`, and it is built in `ui/fronts/rstr/`. No release, no tag.
 - After a change of `front.js`: `node ui/gallery/front_still.mjs`, then the build of the board and of the pages `docs/plans/i1` to `i6` and `s15`, for the tests of the instruments read those pages.
-- New parts (sphere, thread, radar, glossary, select and others) were not in `main` on that day. Each one needs its drawing in rstr. A new kind of print gets its own block of numbers at the end of `BLOCK` in `front.js`, and a line in `BOARD` of `ui/rstr.test.mjs`.
+- A new part needs its drawing in rstr. A new kind of print gets its own block of numbers in `BLOCK` of `front.js` (after 1300), and a line in `BOARD` of `ui/rstr.test.mjs`. In `main` on that day and drawn: radar, bloom, strip, sphere, thread. Not in `main`: glossary, select and others.
 - The portfolio shows a pinned copy. To take this look it needs `ui/lib`, `ui/fronts` and `ui/gallery/board*` of one commit, `board_build.seed(board)` in its frame, and the CSS of `#seed` from `ui/gallery/page.css` (a place 44 px high that is kept free, so no look moves the page). With files, the three scripts of the look lie beside its CSS. A page of one look starts them itself (`board_parts.js`).
 - Open: what a lock keeps is not in the address. One strip alone (a step of the grid and a row) can be the same in some seeds: 8 cases in 200. Two reviewers saw the look before its last repairs, none after them.
 - Not seen: a real phone, Safari, Firefox, a screen reader. Two living artists draw with arches, stripes and hot colours too; the cut and the outline are what is our own.
 
+**Radar, bloom and strip (2026-12-24, step LIB-R):** `ui/lib/instruments/{radar,bloom,strip}.js`, page `docs/plans/lib-r/parts.html`.
+- Pedro plays the page on a phone: is a hit quiet enough with all marks on, and which look is the weakest. The last director said eightbit, minimal and esc; they were drawn again after that, and no director saw it. scifi and fantasy have the same motif in all three parts: they wait for their new drawing.
+- rstr: `data-seed` on a part deals another poster. An app gives its own seed.
+- rdr: `python3 ui/take.py tabs touch-pad radar bloom strip --into <rdr>/lib` from `main`, `git rm -r parts tests/parts.test.mjs`, `git apply docs/plans/lib-r/rdr.patch`. Its `npm test` was green on a copy, its pictures the same; its record of the style addresses needs the new names.
+- The portfolio takes the board again: all files of the board together, `board_turns.js` is new.
+- No key lets a strip go in "Strip in all looks": there is no radar beside it. It shows only, so nobody loses a function.
+- After a zoom of the browser at rest the drawings are a little soft until the next touch.
+- In a browser with no round gradient (Safari under 16.1) the tails of esc, fantasy and scifi and two sweeps would stop the drawing. The marks need a newer one already (sin() in CSS).
+- Not seen: a real phone, a screen reader, a pen, Firefox; the sound was counted, not heard.
+
+**How somebody else installs the library (2026-12-24, step DS-5a):** `ui/docs/pages/install.md`, page `docs/plans/ds-5a/install.html`. No tag, nothing released.
+- A new part: its line in `HELD` of `ui/docs/access.mjs`, then `node ui/docs/access.mjs`; and the browser table again (the head of `ui/docs/browsers.mjs`). Until then its cells are empty, and no test is red. The five parts of I7 and LIB-R are in both; no test holds less motion for bloom and strip.
+- The first version: the top of `ui/files.py`. The page says "There is no version yet" until then: take the note out. The changelog of the library alone, the name and the source of each font are open (rest of DS-5).
+- The template has a second way to put a look in a page (`take_look` in `template/tasks.py`). `take.py --look` could take its place.
+- A look is drawn for the number of items in its demo: a fourth tab breaks the row in `minimal` (three fixed columns, a mark for three). The page says so. For DS-4: a rule of the front check, or a line in the recipe.
+- Found, not repaired: the thin ring of the dial of scifi is broken at 380 px; no test presses Space on the pager, Tab and Enter on the queued switch, PageDown and Space on the touch pad.
+- Not seen: Firefox, Safari, a real phone, Windows, the real address on GitHub.
+
+**The documentation site (2026-12-24, step DS-3):** `ui/docs/`, how it works in `ui/docs/README.md`, pictures `docs/plans/ds-3/site.html`. Built, tested, not published.
+- The portfolio takes it by its pin, into a folder that nothing links to: `docs/plans/ds-3/README.md`. It was tried on a scratch copy of the pin, not in the portfolio.
+- One page waits for its text: `ui/docs/pages/make-a-look.md` (DS-4). `ui/docs/README.md`, "A page by hand", has the form. No other file changes.
+- Words that people say and no guide has ("volume", "dropdown", "accordion", "snackbar") find nothing. An optional key `also` in a guide would repair it: the search reads `also` of a contract already.
+- For the library, found by a reader and not changed here: the meter tells a screen reader an old level (`say()` in `ui/lib/instruments/meter.js`); a sheet that asks a question keeps the `returnValue` of the time before when Escape closes it, and no page speaks of it.
+- For `ui/take.py`: a second call with another part drops the first one from the lock and ends with 1. The site says "name all parts in one call".
+- Not seen: a real phone, a screen reader, the sound; Firefox.
+
+**Data sphere and timeline thread (2026-12-24, step I7):** `ui/lib/instruments/sphere.js`, `thread.js`, page `docs/plans/i7/world.html`.
+- Pedro plays the page on a phone: does the ball feel like the one of rcl, is each ball a thing, and which look is the weakest.
+- rcl can take both with `ui/take.py sphere thread`. Its own code has no list for keys and a screen reader; these have one.
+- The portfolio takes the board again: all files of the board together, `board_data.js` is new.
+- Not seen: a real phone, above all the frames of the ball with 3,000 points (here the browser paints with no graphics card); a screen reader, a pen, Firefox.
+
 **The guides (2026-12-24, steps DS-1 and DS-2):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-2/guides.html`, the table `docs/plans/ds-2/which.md`.
-- DS-3 (the site, in the portfolio) can start: it reads the guides, `which.md` and the first examples.
-- The list of known gaps is empty. A new part (I7, I8, I9) brings its guide, and another guide names it, or rule 7 is red. It also wants a line in `which.md` and a hand in `prove.mjs`. The branch of I7 has the guides of sphere and thread: the one that merges second does this.
+- The list of known gaps is empty. A new part (I7, I8, I9) brings its guide, and another guide names it, or rule 7 is red. It also wants a line in `which.md` and a hand in `prove.mjs`. sphere, thread, radar, bloom and strip have theirs.
 - After a change of a guide, or of the look of esc or ram: `python3 docs/plans/ds-2/build.py`, then `node docs/plans/ds-2/prove.mjs`. Neither is in the CI yet. For tabs and handpan also `python3 docs/plans/ds-1/build.py`, or `ui/test_guides.py` is red.
 - To repair in the guides of DS-1, with their page: `tabs`, second case: Sound and FX of rdr are no voices, write "one panel shows one group of settings at a time"; `handpan`, "the fields are choices of a form" sends to choice, and choice sends nothing with a form.
-- `ui/lib/README.md`, line 26, still says that only tabs and handpan have a guide.
+- `prove.mjs`: the hand of the meter reads the peak at one moment and is red now and then; a second run is green.
 - Not seen: a real phone, a screen reader, the sound of the examples in Safari.
 
 **Faults of parts and looks, found while the guides were written (not repaired):**

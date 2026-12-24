@@ -43,6 +43,8 @@ function another(next, back = false) {
   later(() => { for (const front of Object.values(fronts)) if (front.markup && front.own?.draw) throwOf(front); });
   seedShown();
   stay();
+  // what is on a canvas takes its colours from the prints, and those are drawn when this task is over
+  queueMicrotask(() => { for (const follow of after) follow(false); });
 }
 /** Hosts of other groups that show the look too (the instruments, the tiles of one part). */
 export const hosts = [];
@@ -69,7 +71,7 @@ export const instruments = played ?? { css: '', bare: {} };
     What a look has of its own (a canvas) is no place. */
 function spread(html, bare) {
   const own = template(html), live = template(bare).content;
-  for (const at of ['field', 'lane', 'finger', 'step', 'row', 'channel'].map(name => `[data-el="${name}"]:not([data-centre])`)) {
+  for (const at of ['field', 'lane', 'finger', 'step', 'row', 'channel', 'mark', 'entry'].map(name => `[data-el="${name}"]:not([data-centre])`)) {
     const one = own.content.querySelector(at), many = (at.includes('"step"') && live.querySelector('[data-el="row"]') || live).querySelectorAll(at).length;
     for (let i = 1; one && i < many; i++) one.after(one.cloneNode(true));
     if (!many) one?.remove();

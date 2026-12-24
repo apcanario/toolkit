@@ -1,0 +1,5 @@
+/* fantasy, the strip: a slot in the stone with a boss of brass for each voice. The flame is seen through the cuts of the chord, and the bass is a bar of brass.
+   From the parts of this look: ../components.css, "Slider" (the slot, the knob), "The flame", "Field" (the hollow). */
+.strip-of { box-sizing: border-box; display: grid; align-content: center; height: 100%; padding: 0 12px; }
+.st { border-radius: 14px; background: var(--stone-deep); box-shadow: inset 1px 4px 7px var(--shade), inset 0 0 0 1px var(--edge), 1px 1px 0 var(--shine); }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }

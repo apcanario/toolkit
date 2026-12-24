@@ -321,22 +321,21 @@ test('the page shows no number that is not in records.json', async ({ page }) =>
   }
 });
 
-test('under the grid: the groups of each look, in its own faces, and no sideways scroll', async ({ page }) => {
+// one test for each width: 70 changes of look are too many for one clock on a slow machine
+for (const width of [320, 390, 768, 1440, 1920]) test(`under the grid at ${width} px: the groups of each look, in its own faces, and no sideways scroll`, async ({ page }) => {
   test.setTimeout(60_000);
-  for (const width of [320, 390, 768, 1440, 1920]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto(FILE);
-    for (const look of LOOKS) {
-      await theme(page, look).click();
-      await expect(page.locator('#under h2').first()).toContainText(look);
-      // a group with nothing in it is not there: what is there comes from the tokens of the look
-      const { colour, type, space, shape, motion } = JSON.parse(readFileSync(new URL(`site/${look}/foundations.json`, OUT), 'utf8'));
-      const has = { Colour: colour, Type: [...type.faces, ...type.sizes], Space: space, Shape: [...shape.radii, ...shape.shadows], Motion: [...motion.times, ...motion.curves] };
-      await expect(page.locator('.found h3'), look).toHaveText(Object.entries(has).filter(([, list]) => list.length).map(([name]) => name));
-      expect(await page.locator('.found:not(:has(li))').count(), `${look}: a heading with nothing under it`).toBe(0);
-      expect(await page.locator('.face').first().evaluate(e => getComputedStyle(e).fontFamily)).toContain(`${look}/`);
-      expect(await page.evaluate(() => [document.documentElement.scrollWidth, ...[...document.querySelectorAll('.found li')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent)]), `${look} ${width}`).toEqual([width]);
-    }
+  await page.setViewportSize({ width, height: 900 });
+  await page.goto(FILE);
+  for (const look of LOOKS) {
+    await theme(page, look).click();
+    await expect(page.locator('#under h2').first()).toContainText(look);
+    // a group with nothing in it is not there: what is there comes from the tokens of the look
+    const { colour, type, space, shape, motion } = JSON.parse(readFileSync(new URL(`site/${look}/foundations.json`, OUT), 'utf8'));
+    const has = { Colour: colour, Type: [...type.faces, ...type.sizes], Space: space, Shape: [...shape.radii, ...shape.shadows], Motion: [...motion.times, ...motion.curves] };
+    await expect(page.locator('.found h3'), look).toHaveText(Object.entries(has).filter(([, list]) => list.length).map(([name]) => name));
+    expect(await page.locator('.found:not(:has(li))').count(), `${look}: a heading with nothing under it`).toBe(0);
+    expect(await page.locator('.face').first().evaluate(e => getComputedStyle(e).fontFamily)).toContain(`${look}/`);
+    expect(await page.evaluate(() => [document.documentElement.scrollWidth, ...[...document.querySelectorAll('.found li')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent)]), `${look} ${width}`).toEqual([width]);
   }
 });
 

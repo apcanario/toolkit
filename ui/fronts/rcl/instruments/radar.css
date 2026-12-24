@@ -1,0 +1,9 @@
+/* rcl, the radar: circles of the sphere with their points. A point that comes is near and large, those behind it are farther and smaller until they are dust. The red one is what sounds now. A mark is a small circle on the rim, and one that is on is a full point.
+   From the parts of this look: ../components.css, "The sphere" (points in circles, near is large), "Card" (red is what is picked), "Choice" (a point that is on). */
+/* no padding: the places of the marks are shares of the box inside it */
+:host .tile { padding: 0; }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mk { border: 0; background: none; } .mk::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; border: 1.500px solid var(--fg); background: var(--bg); }
+.mk[aria-pressed="true"]::before { inset: 4.500px; background: var(--fg); }
+.mk:focus-visible { outline: 2px solid var(--red); outline-offset: 0; border-radius: 50%; }
+.tile[aria-disabled="true"] { opacity: .4; }

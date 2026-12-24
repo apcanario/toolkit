@@ -4045,7 +4045,19 @@ function drawings(draw) {
   }
   return { paint, wear, lookOf: part => worn.get(part)?.look };
 }
-return { still, drawings };
+
+/** The frames of a part that draws only when it is told to (radar, bloom, strip), on a page with no clock of its own. draw(now) draws one picture, and gives back true when the next one is wanted too.
+    go() asks for a picture: after a change of the app, and to let it run. The start, a new size and the way back into view ask for one too. Out of view (less a fifth of the window) and at rest nothing runs. An app with a frame of its own does not need it. */
+function loop(part, draw) {
+  let raf = 0, seen = true; // until the browser says where it is
+  const run = now => { raf = 0; if (part.isConnected && draw(now) === true) go(); };
+  const go = () => { if (seen) raf ||= requestAnimationFrame(run); };
+  const size = new ResizeObserver(go), view = new IntersectionObserver(list => { seen = list.at(-1).isIntersecting; go(); }, { rootMargin: '20% 0px' });
+  size.observe(part);
+  view.observe(part);
+  return { go, stop() { seen = false; size.disconnect(); view.disconnect(); cancelAnimationFrame(raf); raf = 0; } };
+}
+return { still, drawings, loop };
 })();
 const $handpan = (() => {
 // Handpan: struck fields. Each field is a native button; a look draws them, or draws on a canvas under them. The part sends partchange with
@@ -4862,6 +4874,7 @@ function tone(seed) {
 
 // ---- What stands where. Each kind has a block of numbers, and the number of a print is its place among those of its kind: `at` and, in a table, `row`.
 const BLOCK = Object.fromEntries(['button', 'choice', 'cut', 'switch', 'sheet', 'disclosure', 'row', 'spare', 'dial', 'again', 'pad', 'under', 'fader', 'queued', 'step', 'steps', 'field', 'fields', 'lane', 'lanes'].map((k, i) => [k, i * 40]));
+for (const [i, k] of ['radar', 'bloom', 'strip', 'sphere', 'thread'].entries()) BLOCK[k] = 1200 + i * 20;
 const PAGE = 800, PRESS = 900; // the pages of a pager, and the presses of Start
 /** The print of a kind, as text. of: { at, row, value, text, press, kept } */
 function print(kind, seed, { at = 0, row = 0, value = 0, text = '', press = 0, kept = [], of = 1 } = {}) {
@@ -4880,6 +4893,10 @@ function print(kind, seed, { at = 0, row = 0, value = 0, text = '', press = 0, k
     case 'step': return both(whole(BLOCK.step + at + 40 * Math.floor(row / 3)).map(s => ({ ...s, pal: LOUD[s.pal] ?? s.pal }))).split(/(?<=<\/svg>)(?=<svg)/)[row % 3];
     case 'under': return dry(whole(BLOCK.pad + at));                      // the same poster as `pad`, with no ink: the window of the hand gives it
     case 'page': return at < 1 ? '' : poster(whole(PAGE + at % 100));
+    // only the colours of a poster, for what is drawn on a canvas: the paper is the `color` of a strip, and its three inks are the `fill` of three empty paths
+    case 'radar': case 'bloom': case 'strip': case 'sphere': return whole().map(s => paper(s, INKS[s.pal].slice(1).map(c => area('', c)).join(''))).join('');
+    // and for what the library makes itself (the years of a thread): as properties of the rows after it, twelve posters
+    case 'thread': return `<style>${Array.from({ length: 12 }, (_, i) => `.inks ~ ol > :nth-child(12n + ${i + 1}) { ${whole(n + i).map((s, k) => `--p${k}: ${INKS[s.pal][0]}; --q${k}: ${INKS[s.pal][2]};`).join(' ')} }`).join('\n')}</style>`;
     case 'tone': return tone(seed);
     case 'word': return word(text, seed, at);
     default: return poster(whole());
@@ -4911,7 +4928,7 @@ const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** Puts the strips of a new print in the ones that are there. The boxes stay, so nothing round them moves in a drag. With `move` they roll as three drums: the old one goes out, the new one comes in, one after the other. */
 function put(el, text, move) {
   const next = el.cloneNode(false); next.innerHTML = text;
-  if (next.children.length !== el.children.length) return el.replaceChildren(...next.childNodes);
+  if (next.children.length !== el.children.length || !next.querySelector('svg')) return el.replaceChildren(...next.childNodes);
   [...el.children].forEach((now, i) => {
     const to = next.children[i], was = now.getAttribute('color'); if (now.innerHTML === to.innerHTML && was === to.getAttribute('color')) return;
     for (const { name } of [...now.attributes]) if (!to.hasAttribute(name)) now.removeAttribute(name);
@@ -4975,7 +4992,7 @@ function start(root) {
 /** The markup with the throw of a seed in each print: text to text, with no page. */
 function still(html, seed = STILL) {
   const count = {};
-  return html.replace(/(<i\b[^>]*\bdata-print="(\w+)"[^>]*>)(?:<svg[\s\S]*?<\/svg>)*(<\/i>)/g, (_, open, kind, end) => {
+  return html.replace(/(<i\b[^>]*\bdata-print="(\w+)"[^>]*>)(?:<(svg|style)[\s\S]*?<\/\3>)*(<\/i>)/g, (_, open, kind, tag, end) => {
     const i = count[kind] = (count[kind] ?? -1) + 1, has = name => open.match(new RegExp(`data-${name}="([^"]*)"`))?.[1];
     const of = { word: { at: has('word') ?? i, text: has('say') ?? '' }, page: { at: 2 + +(has('by') ?? 0) }, dial: { at: i, value: 40 }, fader: { at: Math.floor(i / 2), row: i % 2 }, lane: { at: 0, of: 1 }, choice: { at: i, value: 50, kept: [] }, button: { at: i, press: 0 }, step: { row: 0, at: 0 } }[kind] ?? { at: i };
     const key = [seed, kind, of.at, of.row, Math.round(of.value ?? 0), of.text, of.press, of.of, of.kept?.join()].join('|');

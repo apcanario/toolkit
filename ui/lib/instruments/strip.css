@@ -1,0 +1,4 @@
+/* Where all of a strip is, the same in each look: low is left, high is right, 10 px stay free at both ends. A look draws on it: the ruler and the notes. Nobody can touch it, so the page scrolls under a finger. */
+:where([data-part="strip"]) { position: relative; box-sizing: border-box; height: 28px; margin: 0; pointer-events: none; }
+/* the words are for a screen reader. They have the box of the strip, so that its mark is round the drawing; contain: a word that is written lays out nothing outside */
+[data-part="strip"] > [data-el="notes"] { position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; padding: 0; overflow: hidden; opacity: 0; list-style: none; contain: strict; }
