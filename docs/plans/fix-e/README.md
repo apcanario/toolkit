@@ -79,3 +79,14 @@ In px, on the board at 390 px: the first of the controls in question in each til
 - **The rows of a switch are as high as a third of their tile** (portfolio, rdr, academy, rlx), more than the 48 px of the review. The review asks for a small mark, and it is small; rows of 48 px left an uneven rest over and under them.
 - **More than 48 px:** the bars of minimal (56) and the number of rcl (64), because the large word and the thin number are what these looks are; the field of minimal (54), so that its number does not touch the frame of the focus; Save in portfolio and ram (56), as the review says.
 - **rcl:** the globe is 39 px and not 48, because a disc of 40 to 96 px beside a slider looks like its handle (`ui/front-check.md`, "Pictures").
+
+## The checks
+
+On commit `2bd112e`; after it only this section came.
+
+- Python (`ui`) 123 of 123 and Node 296 of 296. Python (`design`) all green on `bdc5135`; nothing that it reads changed after it.
+- Front check: 15 looks, 26 parts and tiles, two modes, 0 faults, 106 known.
+- All browser tests in Chromium but the speed: 1076 passed, 12 skipped, none red.
+- **Not proven here: the speed at CPU 6x.** The cloud machine was too slow to judge (1.55 to 2.2 times; the most is 1.5). In turns with `main` on that machine, three rounds of 98 changes of look: median 104, 106 and 107 ms on `main`, 109, 98 and 96 ms here, corrected for the machine. The worst single change was over 200 ms on both sides.
+- **Not proven here: WebKit.** CI must say it.
+- The row ends with the commit that adds this section.
