@@ -205,13 +205,18 @@ def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
         made_of = re.findall(r'data-part="([\w-]+)"', bare)            # a layout comes when all its parts were taken: a fader is a dial with a meter
         if played and not set(made_of) <= set(parts):
             continue
-        dressed = dress(bare.strip(), re.sub(r"\s*\n\s*", "", text(drawn)))
+        line = lambda name: re.sub(r"\s*\n\s*", "", text(name))
+        # a part that holds another one (the two spheres of sphere-swap) has an empty place for it: the drawing of that one goes there, and its CSS comes first
+        stamp, held = line(drawn), [p for p in dict.fromkeys(made_of[1:]) if f'<div data-el="{p}"></div>' in line(drawn) and f"{home}/instruments/{p}.html" in source.there]
+        for p in held:
+            stamp = stamp.replace(f'<div data-el="{p}"></div>', line(f"{home}/instruments/{p}.html"))
+        dressed = dress(bare.strip(), stamp)
         cell = f'<div data-cell="{form}"{" data-played" if played else ""}>{by_line(Tree(dressed).top)}\n</div>\n'
         out[f"look/markup/{form}.html"] = cell.encode()
         words += cell
         if played:
             sheet = next((s for s in (f"{home}/instruments/{form}.css", f"{home}/instruments/{made_of[0]}.css") if s in source.there), None)
-            sheets += [(form, text(sheet))] if sheet else []
+            sheets += [(form, text(f"{home}/instruments/{p}.css")) for p in held] + ([(form, text(sheet))] if sheet else [])
             if (script := f"{home}/instruments/{form}.js") in source.there:
                 out[f"look/{form}.js"] = source.read(script)
                 words += text(script)

@@ -27,7 +27,9 @@ for name in sorted(at.there):
     got = take.look_of(look, parts, at)
     layout = "".join(text(n) for n in ["ui/lib/lib.css", "ui/lib/instruments/instruments.css", *(f"ui/lib/instruments/{p}.css" for p in parts)] if n in at.there)
     drawn = next((s for s in (f"ui/concepts/{look}/instruments/{n}.css" for n in (kind[2], parts[0])) if s in at.there), None) if kind[1] == "instruments" else None
-    out[kind[2]] = {"html": got[f"look/markup/{kind[2]}.html"].decode(), "css": re.sub(r"@import [^;]*;", "", got["look/look.css"].decode()), "layout": layout, "gallery": whole + (take.apart(text(drawn))[1] if drawn else "")}
+    # a part that holds another one (two spheres) has the CSS of that one too, as ui/gallery/board_build.py gives it
+    held = [s for p in parts if p != kind[2] and f'<div data-el="{p}"></div>' in text(f"ui/concepts/{look}/instruments/{kind[2]}.html") and (s := f"ui/concepts/{look}/instruments/{p}.css") in at.there] if kind[1] == "instruments" else []
+    out[kind[2]] = {"html": got[f"look/markup/{kind[2]}.html"].decode(), "css": re.sub(r"@import [^;]*;", "", got["look/look.css"].decode()), "layout": layout, "gallery": whole + "".join(take.apart(text(s))[1] for s in [*held, drawn] if s)}
 print(json.dumps(out))
 `, look], { encoding: 'utf8', maxBuffer: 1e8 }));
 
@@ -52,7 +54,7 @@ for (const look of LOOKS) test(`${look}: each part alone has the styles of the g
       const high = document.querySelector('main > [data-cell]')!.getBoundingClientRect().height;
       root.innerHTML = `<style>[data-cell] { all: initial; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); height: ${high}px; } [data-cell] > [data-part="toast"] { order: 1; }</style><style>${one.layout}</style><style>${one.gallery}</style>${still}${one.html}`;
       // the note opens before any style of the copy is read: WebKit keeps an answer of :has(:popover-open) in a shadow root that was read before
-      if (open) for (const at of [document.querySelector('main')!, root]) at.querySelectorAll<HTMLElement>('[popover]').forEach(p => p.showPopover());
+      if (open) for (const at of [document.querySelector('main')!, root]) at.querySelectorAll<HTMLElement>('[popover]').forEach(p => { p.popover = 'manual'; p.showPopover(); }); // of two that are `auto` one closes the other
       await document.fonts.ready;
       const faults = own().join() === before.join() ? [] as string[] : ['the look reaches the rest of the page'];
       const compare = (a: Element[], b: Element[], when: string) => {

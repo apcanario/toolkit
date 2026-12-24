@@ -6,6 +6,8 @@
 - On the switchboard: three more tiles. A site that copies the board needs `board_build.py`, `board_data.js`, `board_instruments.js`, `board.js` and `board.json` together: a part that holds another one takes its drawing.
 - `docs/plans/i8/world2.html`: the page for the phone, the four parts tied in 30 lines of an app. `docs/plans/i8/faults.mjs`: 101 planted faults, each found. `docs/plans/i8/speed.mjs`: the frames on a phone profile.
 - `sphere` for an app that has it already: `fill()` can be called while an event is heard, and a flight goes on after it; two links between the same two points are one, with both words, so a point can have less links than before; the seventh group has the first colour again; the chosen point keeps the sign of its group in portfolio and minimal; the ball of rstr is another print for other groups; in a change of look a ball that is more than half out of view comes one frame later; after a mouse the focus brings no mark; after a finger the app can give the focus to something else, and the mouse events of the browser do not take it back.
+- The switchboard has 16 instruments: sphere, picked card, thread, filter rail and sphere swap stand last, a light one beside each heavy one.
+- `take.py --look` knows a part that holds another one: its markup and its CSS come with it. The least browsers of the instruments go up, for the filter rail is a native popover: Firefox 125 and Safari 17 (`ui/docs/data/browsers.json`).
 - The guides of the three are in `docs/plans/ds-2/which.md` and on the page of all guides. Its builder can show a part that holds another part.
 
 ## 2026-12-24 — The browser tests on more machines (no version)
