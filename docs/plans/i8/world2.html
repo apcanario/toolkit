@@ -158,7 +158,7 @@ figure { width: 100%; max-width: 448px; } figcaption { padding-bottom: 6px; colo
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -515,7 +515,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 .fr-list { border: var(--border) solid var(--line); border-radius: 22px; background: linear-gradient(150deg, rgba(255, 255, 255, .14), transparent 60%), linear-gradient(170deg, var(--b1), color-mix(in srgb, var(--b1), var(--b2)) 55%, var(--b2)); box-shadow: 0 18px 44px var(--scrim); color: var(--fg); font: 400 14px/1.4 var(--font); }
 .fr-list [data-name] { padding-left: 8px; font: 400 22px/28px var(--font-display); } .fr-list [data-all] { border-radius: var(--radius-pill); font: italic 400 17px/20px var(--font-display); }
 .fr-list [role="group"] > button { border-radius: var(--radius); font: 500 15px/20px var(--font); } .fr-list [role="group"] > [aria-pressed="true"] { background: var(--surface-sunk); box-shadow: var(--shadow-sunk); } .fr-list [role="group"] > button + button { margin-top: 3px; }
-.fr-list [role="group"] > button > i { border-radius: 50%; box-shadow: inset 0 0 0 1.500px var(--fg); } .fr-list [role="group"] > [aria-pressed="true"] > i { background: radial-gradient(circle at 35% 30%, white, var(--c) 62%); box-shadow: none; } .fr-list [data-order] > button > i { visibility: hidden; } .fr-list [data-order] > [aria-pressed="true"] > i { visibility: visible; background: var(--lit); box-shadow: 0 0 10px var(--ring); }
+.fr-list [role="group"] > button > i { border-radius: 50%; box-shadow: inset 0 0 0 1.500px var(--fg); } .fr-list [role="group"] > [aria-pressed="true"] > i { background: radial-gradient(circle at 35% 30%, white, var(--c) 62%); box-shadow: none; } .fr-list [data-items="order"] > button > i { visibility: hidden; } .fr-list [data-items="order"] > [aria-pressed="true"] > i { visibility: visible; background: var(--lit); box-shadow: 0 0 10px var(--ring); }
 .fr-list b { font-weight: 400; } .fr-list em { font: italic 400 16px/20px var(--font-display); } .fr-list button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }</style><div data-part="filter-rail" data-el="filter-rail" class="page pool-c fr"><button data-el="rail" type="button" aria-label="Filter" class="fr-rail"><span data-el="marks" class="fr-marks"></span><span data-el="count" class="fr-count">All</span></button><div data-el="list" popover="auto" aria-label="Filter" class="fr-list"></div></div></template></div><div class="host" data-look="esc" data-kind="sphere-swap"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
@@ -567,7 +567,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -978,7 +978,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -1387,7 +1387,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -1628,8 +1628,8 @@ background: var(--ground);
 .fr-marks { gap: 0; } .fr-marks > i { width: 15px; height: 20px; border: var(--line-width) solid currentColor; } .fr-marks > i + i { margin-left: calc(-1 * var(--line-width)); } .fr-marks > [data-on] { background: var(--c); }
 .fr-list { border: var(--rule); background: var(--ground); color: var(--text); font: 400 17px/1.3 var(--body); }
 .fr-list [data-name] { font: 400 22px/28px var(--head); text-transform: uppercase; } .fr-list [data-all] { font: 400 17px/20px var(--head); text-transform: uppercase; text-decoration: underline 2px; text-underline-offset: 4px; }
-.fr-list [role="group"] > button { padding: 4px 2px; border-top: var(--rule); font: 400 19px/22px var(--body); } .fr-list [data-order] > button { font: 400 17px/20px var(--head); text-transform: uppercase; }
-.fr-list [role="group"] > button > i { width: 22px; height: 22px; border: var(--rule); } .fr-list [role="group"] > [aria-pressed="true"] > i { background: var(--c); } .fr-list [data-order] > [aria-pressed="true"] > i { background: var(--fill); }
+.fr-list [role="group"] > button { padding: 4px 2px; border-top: var(--rule); font: 400 19px/22px var(--body); } .fr-list [data-items="order"] > button { font: 400 17px/20px var(--head); text-transform: uppercase; }
+.fr-list [role="group"] > button > i { width: 22px; height: 22px; border: var(--rule); } .fr-list [role="group"] > [aria-pressed="true"] > i { background: var(--c); } .fr-list [data-items="order"] > [aria-pressed="true"] > i { background: var(--fill); }
 .fr-list b { font: 400 17px/20px var(--head); } .fr-list em { font: 400 15px/20px var(--head); } .fr-list button:active { background: var(--fill); color: var(--on-fill); } .fr-list button:focus-visible { outline: 3px solid var(--line); outline-offset: -4px; }</style><div data-part="filter-rail" data-el="filter-rail" class="tile flush fr"><button data-el="rail" type="button" aria-label="Filter" class="fr-rail"><span data-el="marks" class="fr-marks"></span><span data-el="count" class="fr-count">All</span></button><div data-el="list" popover="auto" aria-label="Filter" class="fr-list"></div></div></template></div><div class="host" data-look="ram" data-kind="sphere-swap"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
@@ -1681,7 +1681,7 @@ background: var(--ground);
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -1976,7 +1976,7 @@ background: var(--ground);
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -2269,7 +2269,7 @@ background: var(--ground);
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -2592,7 +2592,7 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 .fr-list { border: 1px solid var(--border-active); border-radius: var(--tile-radius); background: var(--bg-card); box-shadow: 0 16px 40px rgba(0, 0, 0, .34); color: var(--text-primary); font: 400 15px/1.4 var(--sans); }
 .fr-list [data-name] { padding-left: 4px; font: 800 18px/24px var(--sans); letter-spacing: -.01em; } .fr-list [data-all] { font: 700 14px/18px var(--sans); color: color-mix(in srgb, var(--accent-teal) 60%, var(--text-primary)); }
 .fr-list [role="group"] > button { border: 1px solid transparent; border-radius: 10px; font: 600 15px/20px var(--sans); color: var(--text-secondary); } .fr-list [role="group"] > button + button { margin-top: 4px; } .fr-list [role="group"] > [aria-pressed="true"] { border-color: var(--border-active); background: linear-gradient(90deg, color-mix(in srgb, var(--c) 22%, transparent), transparent 80%), var(--surface-bg); color: var(--text-primary); }
-.fr-list [role="group"] > button > i { width: 18px; height: 14px; border-radius: 2px; background: linear-gradient(var(--text-dim), var(--text-dim)) 50% 50% / 100% 2px no-repeat; } .fr-list [role="group"] > [aria-pressed="true"] > i { background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0, 0, 0, .2) 3px 4px), var(--c); } .fr-list [data-order] > button { --c: var(--accent-red); }
+.fr-list [role="group"] > button > i { width: 18px; height: 14px; border-radius: 2px; background: linear-gradient(var(--text-dim), var(--text-dim)) 50% 50% / 100% 2px no-repeat; } .fr-list [role="group"] > [aria-pressed="true"] > i { background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0, 0, 0, .2) 3px 4px), var(--c); } .fr-list [data-items="order"] > button { --c: var(--accent-red); }
 .fr-list b { font: 400 14px/18px var(--sans); } .fr-list em { font: 400 13px/18px var(--sans); } .fr-list button:focus-visible { outline: 2px solid var(--text-primary); outline-offset: -3px; }</style><div data-part="filter-rail" data-el="filter-rail" class="tile red aqua fr"><button data-el="rail" type="button" aria-label="Filter" class="fr-rail"><span data-el="marks" class="fr-marks"></span><span data-el="count" class="fr-count">All</span></button><div data-el="list" popover="auto" aria-label="Filter" class="fr-list"></div></div></template></div><div class="host" data-look="wado" data-kind="sphere-swap"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
@@ -2644,7 +2644,7 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -3020,7 +3020,7 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -3394,7 +3394,7 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -3724,7 +3724,7 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 .fr-marks { gap: 6px; } .fr-marks > i { width: 9px; height: 9px; box-shadow: inset 0 0 0 1px var(--mut); } .fr-marks > [data-on] { background: var(--c); box-shadow: none; }
 .fr-list { border: 1px solid var(--mut); background: var(--bg); color: var(--tx); font: 400 13px/1.4 var(--mono); }
 .fr-list [data-name] { font: 700 12px/18px var(--mono); letter-spacing: .08em; text-transform: uppercase; } .fr-list [data-all] { font: 700 12px/18px var(--mono); letter-spacing: .04em; text-transform: uppercase; text-decoration: underline 1px; text-underline-offset: 4px; }
-.fr-list [role="group"] > button { border-top: 1px solid var(--rule); padding: 4px 8px; font: 400 14px/20px var(--mono); color: color-mix(in srgb, var(--tx) 78%, var(--bg)); } .fr-list [role="group"] > [aria-pressed="true"] { color: var(--tx); background: linear-gradient(var(--c), var(--c)) 0 0 / 2px 100% no-repeat, color-mix(in srgb, var(--c) var(--tint), var(--bg)); } .fr-list [data-order] > button { --c: var(--tx); }
+.fr-list [role="group"] > button { border-top: 1px solid var(--rule); padding: 4px 8px; font: 400 14px/20px var(--mono); color: color-mix(in srgb, var(--tx) 78%, var(--bg)); } .fr-list [role="group"] > [aria-pressed="true"] { color: var(--tx); background: linear-gradient(var(--c), var(--c)) 0 0 / 2px 100% no-repeat, color-mix(in srgb, var(--c) var(--tint), var(--bg)); } .fr-list [data-items="order"] > button { --c: var(--tx); }
 .fr-list [role="group"] > button > i { width: 9px; height: 9px; box-shadow: inset 0 0 0 1px var(--mut); } .fr-list [role="group"] > [aria-pressed="true"] > i { background: var(--c); box-shadow: none; }
 .fr-list b { font-weight: 400; } .fr-list em { font: 400 12px/18px var(--mono); } .fr-list button:focus-visible { outline: 1.500px solid var(--tx); outline-offset: -3px; }</style><div data-part="filter-rail" data-el="filter-rail" class="tile h4 fr"><button data-el="rail" type="button" aria-label="Filter" class="fr-rail"><span data-el="marks" class="fr-marks"></span><span data-el="count" class="fr-count">All</span></button><div data-el="list" popover="auto" aria-label="Filter" class="fr-list"></div></div></template></div><div class="host" data-look="rdr" data-kind="sphere-swap"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
 [hidden] { display: none !important; }
@@ -3777,7 +3777,7 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -4161,7 +4161,7 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -4543,7 +4543,7 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -4851,7 +4851,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .fr-list { border: 1px solid var(--line-2); border-top: var(--gap-line) solid var(--teal); border-radius: 2px; background: var(--card); box-shadow: 0 12px 34px var(--shadow); color: var(--fg); font: 400 14px/1.4 var(--sans); }
 .fr-list [data-name] { font: 600 17px/24px var(--sans); letter-spacing: -.01em; } .fr-list [data-all] { font: 400 13px/18px var(--mono); text-decoration: underline 1px; text-underline-offset: 4px; }
 .fr-list [role="group"] > button { border: 1px dashed var(--line-2); font: 400 15px/20px var(--sans); color: var(--muted); } .fr-list [role="group"] > button + button { margin-top: 3px; } .fr-list [role="group"] > [aria-pressed="true"] { border: 1px solid var(--c); background: color-mix(in srgb, var(--c) 16%, var(--card)); color: var(--fg); font-weight: 600; }
-.fr-list [role="group"] > button > i { width: 9px; height: 9px; margin: 0 3px; rotate: 45deg; box-shadow: inset 0 0 0 1.500px var(--dim); } .fr-list [role="group"] > [aria-pressed="true"] > i { background: var(--c); box-shadow: none; } .fr-list [data-order] > button { --c: var(--fg); } .fr-list [data-order] > [aria-pressed="true"] { background: color-mix(in srgb, var(--fg) 8%, var(--card)); }
+.fr-list [role="group"] > button > i { width: 9px; height: 9px; margin: 0 3px; rotate: 45deg; box-shadow: inset 0 0 0 1.500px var(--dim); } .fr-list [role="group"] > [aria-pressed="true"] > i { background: var(--c); box-shadow: none; } .fr-list [data-items="order"] > button { --c: var(--fg); } .fr-list [data-items="order"] > [aria-pressed="true"] { background: color-mix(in srgb, var(--fg) 8%, var(--card)); }
 .fr-list b, .fr-list em { font: 400 13px/18px var(--mono); } .fr-list button:focus-visible { outline: 2px solid var(--fg); outline-offset: -3px; }</style><div data-part="filter-rail" data-el="filter-rail" class="tile teal fr"><button data-el="rail" type="button" aria-label="Filter" class="fr-rail"><span data-el="marks" class="fr-marks"></span><span data-el="count" class="fr-count">All</span></button><div data-el="list" popover="auto" aria-label="Filter" class="fr-list"></div></div></template></div><div class="host" data-look="academy" data-kind="sphere-swap"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
@@ -4903,7 +4903,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -5264,7 +5264,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -5623,7 +5623,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -5948,7 +5948,7 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 .fr-list { border: 0; border-radius: var(--radius-sheet); background: var(--plate); box-shadow: 0 0 0 1px var(--hair), var(--lift); color: var(--ink); font: 500 14px/1.35 var(--sans); }
 .fr-list [data-name] { padding-left: 6px; font: 700 15px/20px var(--sans); } .fr-list [data-all] { font: 500 14px/18px var(--sans); }
 .fr-list [role="group"] > button { border-radius: var(--radius); font: 500 15px/20px var(--sans); color: var(--ink-2); transition: border-radius var(--time); } .fr-list [role="group"] > button + button { margin-top: 3px; } .fr-list [role="group"] > [aria-pressed="true"] { background: var(--on); box-shadow: inset 0 0 0 var(--edge-width) var(--edge); color: var(--ink); } .fr-list [role="group"] > button:active { border-radius: 22px; }
-.fr-list [role="group"] > button > i { clip-path: var(--sign); background: var(--off); scale: .62; } .fr-list [role="group"] > [aria-pressed="true"] > i { background: var(--ink); scale: 1; } .fr-list [data-order] > button > i { --sign: circle(50%); }
+.fr-list [role="group"] > button > i { clip-path: var(--sign); background: var(--off); scale: .62; } .fr-list [role="group"] > [aria-pressed="true"] > i { background: var(--ink); scale: 1; } .fr-list [data-items="order"] > button > i { --sign: circle(50%); }
 .fr-list b, .fr-list em { font: 400 13px/18px var(--caption); } .fr-list button:focus-visible { outline: 2.500px solid var(--ink); outline-offset: -4px; }</style><div data-part="filter-rail" data-el="filter-rail" class="tile fr"><button data-el="rail" type="button" aria-label="Filter" class="fr-rail"><span data-el="marks" class="fr-marks"></span><span data-el="count" class="fr-count">All</span></button><div data-el="list" popover="auto" aria-label="Filter" class="fr-list"></div></div></template></div><div class="host" data-look="rstr" data-kind="sphere-swap"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
@@ -6000,7 +6000,7 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -6380,7 +6380,7 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -6758,7 +6758,7 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -7111,7 +7111,7 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 .fr-list { padding: 18px !important; border: 0; background: linear-gradient(#FFFAF3, #FFFAF3) 50% 50% / calc(100% - 12px) calc(100% - 12px) no-repeat, var(--on-body); clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, calc(100% - 9px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 9px, 100% 9px, 100% calc(100% - 9px), calc(100% - 3px) calc(100% - 9px), calc(100% - 3px) calc(100% - 3px), calc(100% - 9px) calc(100% - 3px), calc(100% - 9px) 100%, 9px 100%, 9px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 9px), 0 calc(100% - 9px)); color: var(--on-body); font: 400 var(--t1)/18px var(--font); }
 .fr-list [data-name] { font: 400 var(--t15)/27px var(--font); } .fr-list [data-all] { font: 400 var(--t1)/18px var(--font); text-decoration: underline 3px; text-underline-offset: 3px; }
 .fr-list [role="group"] > button { padding: 4px 6px; font: 400 var(--t1)/18px var(--font); color: var(--on-body); } .fr-list [role="group"] > button + button { border-top: 3px dotted color-mix(in srgb, var(--on-body) 40%, transparent); }
-.fr-list [role="group"] > button > i { width: 30px; height: 18px; border: 3px dotted color-mix(in srgb, var(--on-body) 62%, transparent); } .fr-list [role="group"] > [aria-pressed="true"] > i { border: 3px solid var(--on-body); background: linear-gradient(rgba(255, 255, 255, .5), rgba(255, 255, 255, .5)) 50% 0 / 18px 3px no-repeat, var(--c); } .fr-list [data-order] > button { --c: var(--coral); }
+.fr-list [role="group"] > button > i { width: 30px; height: 18px; border: 3px dotted color-mix(in srgb, var(--on-body) 62%, transparent); } .fr-list [role="group"] > [aria-pressed="true"] > i { border: 3px solid var(--on-body); background: linear-gradient(rgba(255, 255, 255, .5), rgba(255, 255, 255, .5)) 50% 0 / 18px 3px no-repeat, var(--c); } .fr-list [data-items="order"] > button { --c: var(--coral); }
 .fr-list b, .fr-list em { font: 400 var(--t1)/18px var(--font); } .fr-list button:active { background: var(--sun); } .fr-list button:focus-visible { outline: 3px solid var(--on-body); outline-offset: -3px; }</style><div data-part="filter-rail" data-el="filter-rail" class="tile table fr"><button data-el="rail" type="button" aria-label="Filter" class="fr-rail body"><span data-el="marks" class="fr-marks"></span><span data-el="count" class="fr-count">All</span></button><div data-el="list" popover="auto" aria-label="Filter" class="fr-list"></div></div></template></div><div class="host" data-look="rlx" data-kind="sphere-swap"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
@@ -7163,7 +7163,7 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -7570,7 +7570,7 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -7974,7 +7974,7 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -8214,7 +8214,7 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 .fr-marks { gap: 4px; padding: 5px 6px; border-radius: 5px; background: var(--win); } .fr-marks > i { width: 9px; height: 9px; border-radius: 50%; background: var(--led); opacity: .4; scale: .7; } .fr-marks > [data-on] { background: var(--c); opacity: 1; scale: 1; }
 .fr-list { border: 0; border-radius: var(--r); background: var(--body); box-shadow: 0 0 0 1.500px var(--rim), 0 14px 40px var(--shade); color: var(--ink); font: 500 14px/1.3 var(--sans); text-transform: lowercase; }
 .fr-list [data-name] { padding-left: 4px; font: 600 16px/22px var(--sans); } .fr-list [data-all] { border-radius: var(--r); font: 600 14px/18px var(--sans); }
-.fr-list [role="group"] > button { border-radius: var(--r); background: var(--track); color: var(--mut); font: 600 15px/20px var(--sans); } .fr-list [role="group"] > button + button { margin-top: 4px; } .fr-list [role="group"] > [aria-pressed="true"] { background: linear-gradient(90deg, var(--c) 0 34px, var(--key) 34px); color: var(--ink); } .fr-list [data-order] > button { --c: var(--orange); }
+.fr-list [role="group"] > button { border-radius: var(--r); background: var(--track); color: var(--mut); font: 600 15px/20px var(--sans); } .fr-list [role="group"] > button + button { margin-top: 4px; } .fr-list [role="group"] > [aria-pressed="true"] { background: linear-gradient(90deg, var(--c) 0 34px, var(--key) 34px); color: var(--ink); } .fr-list [data-items="order"] > button { --c: var(--orange); }
 .fr-list [role="group"] > button > i { width: 9px; height: 9px; margin: 0 16px 0 -1px; border-radius: 50%; background: var(--led); } .fr-list [role="group"] > [aria-pressed="true"] > i { background: var(--on); }
 .fr-list b { font-weight: 500; } .fr-list em { font: 500 13px/18px var(--sans); } .fr-list button:focus-visible { outline: 2.500px solid var(--ink); outline-offset: -4px; }</style><div data-part="filter-rail" data-el="filter-rail" class="tile fr"><button data-el="rail" type="button" aria-label="Filter" class="fr-rail"><span data-el="marks" class="fr-marks"></span><span data-el="count" class="fr-count">All</span></button><div data-el="list" popover="auto" aria-label="Filter" class="fr-list"></div></div></template></div><div class="host" data-look="grv" data-kind="sphere-swap"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
 [hidden] { display: none !important; }
@@ -8267,7 +8267,7 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -8561,7 +8561,7 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -8852,7 +8852,7 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -9133,7 +9133,7 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { width: 88px;
 .fr-list { padding: 0 !important; border: 0; border-block: var(--band-rule) solid var(--ink); background: var(--ground); outline: var(--row-rule) solid var(--ink); color: var(--ink); font: 400 15px/1.4 var(--sans); }
 .fr-list [data-head] { padding: 0 4px 0 12px; } .fr-list [data-section] + [data-section] { margin-top: 0 !important; border-top: var(--band-rule) solid var(--ink); } .fr-list [data-name] { font: 900 24px/24px var(--sans); font-stretch: 70%; text-transform: uppercase; } .fr-list [data-all] { font: 700 13px/18px var(--mono); text-decoration: underline 2px var(--orange); text-underline-offset: 4px; }
 .fr-list [role="group"] > button { padding: 4px 12px; border-top: var(--row-rule) solid var(--ink); font: 700 14px/18px var(--mono); } .fr-list [role="group"] > [aria-pressed="true"] { background: var(--ink); color: var(--ground); }
-.fr-list [role="group"] > button > i { background: linear-gradient(currentColor, currentColor) 50% 50% / 100% 2px no-repeat; } .fr-list [role="group"] > [aria-pressed="true"] > i { clip-path: var(--sign); background: currentColor; } .fr-list [data-order] > [aria-pressed="true"] > i { clip-path: none; background: var(--orange); }
+.fr-list [role="group"] > button > i { background: linear-gradient(currentColor, currentColor) 50% 50% / 100% 2px no-repeat; } .fr-list [role="group"] > [aria-pressed="true"] > i { clip-path: var(--sign); background: currentColor; } .fr-list [data-items="order"] > [aria-pressed="true"] > i { clip-path: none; background: var(--orange); }
 .fr-list b, .fr-list em { font: 400 13px/18px var(--mono); } .fr-list button:active { background: var(--orange) !important; color: var(--on-orange) !important; } .fr-list button:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }</style><div data-part="filter-rail" data-el="filter-rail" class="tile fr"><button data-el="rail" type="button" aria-label="Filter" class="fr-rail"><span data-el="marks" class="fr-marks"></span><span data-el="count" class="fr-count">All</span></button><div data-el="list" popover="auto" aria-label="Filter" class="fr-list"></div></div></template></div><div class="host" data-look="portfolio" data-kind="sphere-swap"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
@@ -9185,7 +9185,7 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { width: 88px;
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -9519,7 +9519,7 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { width: 88px;
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -9851,7 +9851,7 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { width: 88px;
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -10029,7 +10029,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .fr-list { padding: 4px 12px 12px !important; border: var(--hair) solid var(--back); background: var(--bg); color: var(--fg); font: 300 15px/1.4 var(--sans); }
 .fr-list [data-name] { font: 300 20px/26px var(--sans); letter-spacing: -.02em; } .fr-list [data-all] { padding-right: 0 !important; font: 400 var(--t-mono)/18px var(--mono); }
 .fr-list [role="group"] > button { padding: 4px 0; border-top: var(--hair) solid var(--line); font: 300 16px/20px var(--sans); color: color-mix(in srgb, var(--fg) 74%, var(--bg)); transition: color var(--ease) var(--e); } .fr-list [role="group"] > [aria-pressed="true"] { color: var(--fg); font-weight: 400; }
-.fr-list [role="group"] > button > i { width: 9px; height: 9px; margin: 0 2px; box-shadow: inset 0 0 0 1.500px var(--c); } .fr-list [role="group"] > [aria-pressed="true"] > i { background: var(--c); } .fr-list [data-order] > button > i { border-radius: 50%; box-shadow: none; } .fr-list [data-order] > [aria-pressed="true"] > i { background: var(--dot); }
+.fr-list [role="group"] > button > i { width: 9px; height: 9px; margin: 0 2px; box-shadow: inset 0 0 0 1.500px var(--c); } .fr-list [role="group"] > [aria-pressed="true"] > i { background: var(--c); } .fr-list [data-items="order"] > button > i { border-radius: 50%; box-shadow: none; } .fr-list [data-items="order"] > [aria-pressed="true"] > i { background: var(--dot); }
 .fr-list b, .fr-list em { font: 400 var(--t-mono)/18px var(--mono); } @media (hover: hover) { .fr-list button:hover { background: var(--soft); } } .fr-list button:focus-visible { outline: 2px solid var(--fg); outline-offset: -3px; }</style><div data-part="filter-rail" data-el="filter-rail" class="tile fr"><button data-el="rail" type="button" aria-label="Filter" class="fr-rail"><span data-el="marks" class="fr-marks"></span><span data-el="count" class="fr-count">All</span></button><div data-el="list" popover="auto" aria-label="Filter" class="fr-list"></div></div></template></div><div class="host" data-look="rcl" data-kind="sphere-swap"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
@@ -10081,7 +10081,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -10313,7 +10313,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -10543,7 +10543,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -10689,7 +10689,7 @@ h2, h3 { font: inherit; }
 .fr-list { padding: 8px 12px 0 !important; border: 0; background: var(--ink); color: var(--paper); font: 500 16px/20px var(--face); }
 .fr-list [data-name] { font: 500 28px/30px var(--face); letter-spacing: -.045em; } .fr-list [data-all] { padding-right: 0 !important; font: 500 16px/20px var(--face); }
 .fr-list [role="group"] { margin: 0 -12px; } .fr-list [role="group"] > button { padding: 4px 12px; font: 500 16px/20px var(--face); } .fr-list [role="group"] > [aria-pressed="true"] { background: var(--paper); color: var(--ink); } .fr-list [role="group"] > button:active { background: var(--hand); color: var(--on-hand); }
-.fr-list [role="group"] > button > i { width: 13px; height: 13px; border: 2px solid currentColor; } .fr-list [role="group"] > [aria-pressed="true"] > i { border: 0; clip-path: var(--sign); background: currentColor; } .fr-list [data-order] > button > i { --sign: inset(0); }
+.fr-list [role="group"] > button > i { width: 13px; height: 13px; border: 2px solid currentColor; } .fr-list [role="group"] > [aria-pressed="true"] > i { border: 0; clip-path: var(--sign); background: currentColor; } .fr-list [data-items="order"] > button > i { --sign: inset(0); }
 .fr-list b, .fr-list em { font: 500 16px/20px var(--face); } .fr-list button:focus-visible { outline: 3px solid var(--hand); outline-offset: -4px; }</style><div data-part="filter-rail" data-el="filter-rail" class="page fr"><button data-el="rail" type="button" aria-label="Filter" class="fr-rail"><span data-el="marks" class="fr-marks"></span><span data-el="count" class="fr-count">All</span></button><div data-el="list" popover="auto" aria-label="Filter" class="fr-list"></div></div></template></div><div class="host" data-look="minimal" data-kind="sphere-swap"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
@@ -10741,7 +10741,7 @@ h2, h3 { font: inherit; }
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -10940,7 +10940,7 @@ h2, h3 { font: inherit; }
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -11137,7 +11137,7 @@ h2, h3 { font: inherit; }
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -11322,7 +11322,7 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 .fr-list { border: 0; border-radius: 6px; background: radial-gradient(130% 90% at 18% 0%, var(--stone-lit), transparent 62%), var(--stone); box-shadow: inset 0 0 0 1px var(--edge), inset 1px 2px 0 1px var(--shine), 0 16px 40px var(--shade); color: var(--text); font: 400 17px/1.2 var(--face); }
 .fr-list [data-name] { padding-left: 4px; font: 400 22px/26px var(--face); } .fr-list [data-all] { font: 400 17px/20px var(--face); text-decoration: underline 1px; text-underline-offset: 4px; }
 .fr-list [role="group"] > button { border-radius: 4px; box-shadow: inset 1px 1px 3px var(--edge), inset 0 0 0 1px var(--edge); color: var(--quiet); font: 400 17px/20px var(--face); } .fr-list [role="group"] > button + button { margin-top: 5px; } .fr-list [role="group"] > [aria-pressed="true"] { background: linear-gradient(var(--flame), var(--flame)) 0 50% / 4px 26px no-repeat, linear-gradient(165deg, var(--stone-lit), var(--stone)); box-shadow: inset 1px 1px 0 var(--shine), 0 0 0 1px var(--edge), 1px 2px 3px var(--shade); color: var(--text); }
-.fr-list [role="group"] > button > i { width: 13px; height: 13px; border-radius: 50%; background: var(--stone-deep); box-shadow: inset 1px 1px 3px var(--shade), 0 0 0 1px var(--edge); } .fr-list [role="group"] > [aria-pressed="true"] > i { background: radial-gradient(circle at 34% 30%, white, transparent 46%), var(--c); box-shadow: 0 0 0 1px var(--soot); } .fr-list [data-order] > button { --c: var(--brass); }
+.fr-list [role="group"] > button > i { width: 13px; height: 13px; border-radius: 50%; background: var(--stone-deep); box-shadow: inset 1px 1px 3px var(--shade), 0 0 0 1px var(--edge); } .fr-list [role="group"] > [aria-pressed="true"] > i { background: radial-gradient(circle at 34% 30%, white, transparent 46%), var(--c); box-shadow: 0 0 0 1px var(--soot); } .fr-list [data-items="order"] > button { --c: var(--brass); }
 .fr-list b, .fr-list em { font: 400 16px/20px var(--face); } .fr-list button:active { background: var(--flame) !important; color: var(--soot); } .fr-list button:focus-visible { outline: 3px solid var(--hand); outline-offset: -4px; }</style><div data-part="filter-rail" data-el="filter-rail" class="block fr"><i class="skin vein"></i><button data-el="rail" type="button" aria-label="Filter" class="fr-rail"><span data-el="marks" class="fr-marks"></span><span data-el="count" class="fr-count">All</span></button><div data-el="list" popover="auto" aria-label="Filter" class="fr-list"></div></div></template></div><div class="host" data-look="fantasy" data-kind="sphere-swap"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
@@ -11374,7 +11374,7 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -11613,7 +11613,7 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -11849,7 +11849,7 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -12073,7 +12073,7 @@ path { vector-effect: non-scaling-stroke; }
 .fr-list { --arm: linear-gradient(var(--beam), var(--beam)); border: 0; background: var(--arm) 0 0 / 18px 2px, var(--arm) 0 0 / 2px 18px, var(--arm) 100% 0 / 18px 2px, var(--arm) 100% 0 / 2px 18px, var(--arm) 0 100% / 18px 2px, var(--arm) 0 100% / 2px 18px, var(--arm) 100% 100% / 18px 2px, var(--arm) 100% 100% / 2px 18px, var(--solid); background-repeat: no-repeat; box-shadow: 0 0 0 1px var(--trace), 0 10px 34px var(--shade); color: var(--words); font: 500 14px/1.3 var(--face); }
 .fr-list [data-name] { padding-left: 6px; font: 200 22px/28px var(--face); } .fr-list [data-all] { font: 500 14px/18px var(--face); color: var(--beam); }
 .fr-list [role="group"] > button { box-shadow: inset 0 -1px 0 var(--trace); font: 500 15px/20px var(--face); color: var(--faint); } .fr-list [role="group"] > [aria-pressed="true"] { background: var(--lit); box-shadow: inset 2px 0 0 var(--beam), inset 0 -1px 0 var(--trace); color: var(--words); }
-.fr-list [role="group"] > button > i { clip-path: var(--sign); background: var(--trace); scale: .6; } .fr-list [role="group"] > [aria-pressed="true"] > i { background: var(--beam); scale: 1; } .fr-list [data-order] > button > i { --sign: circle(50%); }
+.fr-list [role="group"] > button > i { clip-path: var(--sign); background: var(--trace); scale: .6; } .fr-list [role="group"] > [aria-pressed="true"] > i { background: var(--beam); scale: 1; } .fr-list [data-items="order"] > button > i { --sign: circle(50%); }
 .fr-list b { font-weight: 500; } .fr-list em { font: 500 13px/18px var(--face); } .fr-list button:focus-visible { outline: 2px solid var(--words); outline-offset: -3px; }</style><div data-part="filter-rail" data-el="filter-rail" class="air fr"><button data-el="rail" type="button" aria-label="Filter" class="fr-rail"><span data-el="marks" class="fr-marks"></span><span data-el="count" class="fr-count">All</span></button><div data-el="list" popover="auto" aria-label="Filter" class="fr-list"></div></div></template></div><div class="host" data-look="scifi" data-kind="sphere-swap"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
@@ -12125,7 +12125,7 @@ path { vector-effect: non-scaling-stroke; }
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -12402,7 +12402,7 @@ path { vector-effect: non-scaling-stroke; }
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -12677,7 +12677,7 @@ path { vector-effect: non-scaling-stroke; }
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -12830,7 +12830,7 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 .fr-list { padding: 12px 16px 16px !important; border: 0; background: linear-gradient(var(--bg), var(--bg)) 50% 50% / calc(100% - 8px) calc(100% - 8px) no-repeat, var(--fg); color: var(--fg); font: 400 var(--t-1)/18px var(--slim); }
 .fr-list [data-name] { font: 400 var(--t-2)/32px var(--slim); } .fr-list [data-all] { font: 400 var(--t-1)/18px var(--slim); text-decoration: underline 2px; text-underline-offset: 4px; }
 .fr-list [role="group"] > button { padding: 4px 8px; border: 2px solid var(--fg); font: 400 var(--t-1)/18px var(--slim); } .fr-list [role="group"] > button + button { margin-top: -2px; } .fr-list [role="group"] > [aria-pressed="true"] { background: var(--lamp); color: var(--ink); } .fr-list [role="group"] > button:active { background: var(--fg); color: var(--bg); }
-.fr-list [role="group"] > button > i { background: linear-gradient(currentColor, currentColor) 50% 50% / 4px 4px no-repeat; } .fr-list [role="group"] > [aria-pressed="true"] > i { clip-path: var(--sign); background: currentColor; } .fr-list [data-order] > button > i { --sign: inset(6%); }
+.fr-list [role="group"] > button > i { background: linear-gradient(currentColor, currentColor) 50% 50% / 4px 4px no-repeat; } .fr-list [role="group"] > [aria-pressed="true"] > i { clip-path: var(--sign); background: currentColor; } .fr-list [data-items="order"] > button > i { --sign: inset(6%); }
 .fr-list b, .fr-list em { font: 400 var(--t-1)/18px var(--slim); } .fr-list button:focus-visible { outline: 4px solid var(--rust); outline-offset: -4px; }</style><div data-part="filter-rail" data-el="filter-rail" class="lot verdigris fr"><button data-el="rail" type="button" aria-label="Filter" class="fr-rail"><span data-el="marks" class="fr-marks"></span><span data-el="count" class="fr-count">All</span></button><div data-el="list" popover="auto" aria-label="Filter" class="fr-list"></div></div></template></div><div class="host" data-look="eightbit" data-kind="sphere-swap"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
@@ -12882,7 +12882,7 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -13088,7 +13088,7 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 [data-part="filter-rail"] [data-all] { box-sizing: border-box; min-width: 60px; height: 44px; margin: 0; padding: 0 10px; text-align: right; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 4px 10px; text-align: left; touch-action: manipulation; cursor: pointer; }
 [data-part="filter-rail"] [role="group"] > button > i { flex: none; box-sizing: border-box; width: 14px; height: 14px; } [data-part="filter-rail"] [role="group"] > button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-order] > [aria-pressed="false"] > em { visibility: hidden; }
+[data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
 [data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
 :host {
@@ -13367,28 +13367,6 @@ function mount(root = document) {
   return () => { off.abort(); seen.disconnect(); roots.delete(root); };
 }
 return { define, all, within, named, set, give, partOf, idOf, isOff, isControlled, send, write, turn, redrawn, chosen, rove, pick, arrows, sync, mount };
-})();
-const $choice = (() => {
-// Choice: native buttons, one of many (radios) or many (data-many: pressed buttons).
-// One of many has one tab stop, and an arrow key selects. With many, each item is a tab stop, and an arrow key only moves.
-const { all, arrows, chosen, define, give, partOf, pick, rove } = $core;
-
-const ITEMS = '[data-el="item"]';
-const kind = el => { const many = el.hasAttribute('data-many'); return { items: ITEMS, state: many ? 'aria-pressed' : 'aria-checked', many, upDown: true }; };
-
-define('choice', {
-  sync(el) {
-    const { state, many } = kind(el), items = all(el, ITEMS);
-    give(el, 'role', many ? 'group' : 'radiogroup');
-    for (const item of items) { if (!many) give(item, 'role', 'radio'); give(item, state, false); }
-    if (!many) rove(items, chosen(items, state));
-  },
-  on: {
-    click(e, root) { const el = partOf(e, 'choice'), item = el && e.target.closest(ITEMS); if (item) pick(el, item, root, kind(el)); },
-    keydown(e, root) { const el = partOf(e, 'choice'); if (el) arrows(e, el, root, kind(el)); },
-  },
-});
-return {  };
 })();
 const $frames = (() => {
 // What the instruments have in common: less motion, and the one loop of frames in which the drawing of a look runs. It has no colour, no sound and no node.
@@ -13804,7 +13782,7 @@ function project(w, now, calm) {
   return opening;
 }
 /** The point that a mouse or the arrows are at: its arcs are strong too. */
-const pointed = w => !w.arched ? -1 : w.over >= 0 && isIn(w, w.over) ? w.over : w.part.hasAttribute('data-focus') && w.active !== w.chosen ? w.active : -1;
+const pointed = w => !w.arched ? -1 : w.over >= 0 && w.over !== w.chosen && isIn(w, w.over) ? w.over : w.part.hasAttribute('data-focus') && w.active !== w.chosen ? w.active : -1;
 function tie(w, now, calm) {
   const { ball: b } = w, c = w.chosen, p = pointed(w);
   b.links.length = 0; b.rings.length = 0;
@@ -13925,7 +13903,7 @@ const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   w.opened ??= calm ? now - SHOW : now;
   const { moves, held } = step(w, now, Math.min(gap, 50) / 1000, calm);
   w.last = now; w.W = W; w.H = H;
-  const R1 = radius(W, H), R0 = spot ? R1 + (spot.r - R1) * spot.q : R1, cx = spot?.x ?? 0, cy = spot?.y ?? 0, beat = w.turns ? 1 + 0.012 * Math.sin(now * 0.0007) : 1;
+  const R1 = Math.min(W * 0.4, H * 0.43, 330), R0 = spot ? R1 + (spot.r - R1) * spot.q : R1, [cx, cy] = spot ? wayTo(spot, W, H, R1) : [0, 0], beat = w.turns ? 1 + 0.012 * Math.sin(now * 0.0007) : 1;
   // how near a hand has brought it is gone before the ball is half on its way: there the two pass each other
   const real = spot ? R0 + R1 * (w.zoom * beat - 1) * Math.max(0, 1 - 2 * spot.q) : R0 * w.zoom * beat;
   // a ball that is far off is a large one, seen small: its lines get thin with it. A look that stands on whole dots says `whole`, and gets b.small instead
@@ -13960,16 +13938,24 @@ function wear(part, look) {
   return dress(part, look);
 }
 
-// ---- a place that another part gives the ball: two balls in one stage (sphere-swap.js) ----
+// ---- a place that another part gives the ball: two balls in one stage (sphere-swap.js, which says it with the event `sphereplace`) ----
 const spots = new WeakMap(), SEEN = 0.4, FAR = 2.3; // the way to the corner on which the names are gone; how much larger a small ball is drawn, before it is made small
-/** How large the ball is in a stage of this size, when nobody has brought it near. */
-const radius = (W, H) => Math.min(W * 0.4, H * 0.43, 330);
-/** Where the ball is: null, or { q, x, y, r, keep, moving }. q: 0 is the ball of the stage, 1 the small one of radius r; x, y: its middle, from the middle of the stage; keep: { x, y, wide, tall } of the stage, where no name goes. No event. */
+/** The ball in a corner, or on its way there: { q, x, y, r, near, keep, moving }; null: it has the stage for itself. No event.
+    q: how far it is on the way, 0 to 1; x, y: the middle of the corner, from the middle of the stage; r: how large it is there; keep: { x, y, wide, tall } of the stage, where no name goes.
+    near: which of two ways it takes. Two balls that change their places take one each, and stand beside each other in the middle of it. */
 function place(part, spot) {
   const w = worlds.get(part);
   if (spot) spots.set(part, spot); else spots.delete(part);
   part.style.setProperty('--sphere-in', spot ? clamp((SEEN - spot.q) / SEEN, 0, 1).toFixed(3) : 1);
   if (w) { w.spot = spot; paint(part); }
+}
+/** Where a ball on its way is, from the middle of the stage: a line to the corner that is bent to one side, and on all of it the ball is inside the stage. */
+function wayTo({ q, x, y, r, near = true }, W, H, big) {
+  const half = (big + r) / 2 + 4, tall = H > W * 0.9, [long, short, a, c] = tall ? [H, W, y, x] : [W, H, x, y], own = big + (r - big) * q + 2, s = Math.sin(Math.PI * q);
+  // in the middle of the way: on the longer side one ball is where the corner is, and the other one beside it
+  const first = clamp(a / 2 + half, 0, Math.max(0, long / 2 - half + 4)), goal = near ? first : Math.max(first - 2 * half, half - 4 - long / 2), wide = clamp(c / 2, 0, Math.max(0, short / 2 - half));
+  const inside = (v, side) => { const free = Math.max(0, side / 2 - own); return clamp(v, -free, free); }, along = inside(a * q + (goal - a / 2) * s, long), across = inside(c * q + (wide - c / 2) * s, short);
+  return tall ? [across, along] : [along, across];
 }
 
 // ---- a hand ----
@@ -14007,6 +13993,7 @@ function touch(w, e) {
   // after a finger the browser sends a mousedown of its own, when the app may have given the focus to something else: so it is given here, before the event
   if (e.pointerType && e.pointerType !== 'mouse') { keys(w.part); w.keyed = e.timeStamp; }
   const i = under(w, e);
+  hover(w.part, -1); // what is chosen flies away from under the mouse
   w.v = [0, 0];
   if (i >= 0) { if (i !== w.chosen) ask(w, i, 'hand'); } else if (w.chosen >= 0) back(w, 'hand'); else { w.rest = !w.rest; w.part.toggleAttribute('data-rest', w.rest); paint(w.part); }
 }
@@ -14033,6 +14020,7 @@ define(PART, {
     if (data && !worlds.has(part)) fill(part, JSON.parse(data.textContent));
   },
   on: {
+    sphereplace(e) { const part = partOf(e, PART); if (part) place(part, e.detail); },
     pointerdown(e) {
       const part = partOf(e, PART), grip = part && named(part, 'grip');
       if (!grip || e.target !== grip || e.button || offPart(part)) return;
@@ -14102,16 +14090,15 @@ define(PART, {
     focusout(e) { const part = partOf(e, PART); if (part && e.target === named(part, 'list')) { part.removeAttribute('data-focus'); paint(part); } },
   },
 });
-return { WORDS, fill, select, focus, groups, chosen, wear, radius, place };
+return { WORDS, fill, select, focus, groups, chosen, wear, place };
 })();
 const $sphere_swap = (() => {
 // Two data spheres in one place: one is large, the other is a small ball in a corner. A tap on the small one changes the two: they pass each other, and the names of the one that comes are there at the end.
-// Both are the part `sphere` with nothing taken away: each keeps its turn, its nearness and its choice. This file has the way, its pace, and the button that says where it goes.
-//   import { fill, wear, to } from './instruments/sphere-swap.js'; import { mount } from './core.js'; mount(document);
-//   fill(part, [garden, kitchen]);      the data of each, as fill() of sphere.js takes it
+// Both are the part `sphere` with nothing taken away: each keeps its turn, its nearness and its choice. This file has the pace of the way and the button that says where it goes. It tells each sphere where it is with the event `sphereplace`; the sphere draws itself there.
+//   import * as sphere from './instruments/sphere.js'; import { to } from './instruments/sphere-swap.js'; import { mount } from './core.js'; mount(document);
+//   sphere.fill(garden, …); sphere.fill(kitchen, …);      each of the two as if it were alone
 //   part.addEventListener('partchange', e => { if (e.detail.phase === 'swap') … });      to(part, 'kitchen'): the app itself, with no event
-const { all, define, named, partOf, send, set, write } = $core;
-const { fill: fillOne, place, radius, wear: wearOne } = $sphere;
+const { all, define, named, partOf, send, set, within, write } = $core;
 const { still } = $frames;
 
 const PART = 'sphere-swap', LONG = 1800, STALL = 100; // ms: the whole way; the longest step of one picture, so that a page that stood still does not jump
@@ -14120,26 +14107,18 @@ const ways = new WeakMap(); // part -> { at: the one that is large or on its way
 const ease = t => t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const balls = part => all(part, '[data-part="sphere"]').slice(0, 2), nameOf = ball => ball.getAttribute('aria-label') ?? '', valueOf = (ball, i) => ball.dataset.value ?? String(i);
 
-/** Where all of it is, asked one time for each size. The two ways are bent to two sides, so that in the middle the balls stand beside each other. */
+/** Where the corner is, for each of the two stages: asked one time for each size. */
 function measure(part) {
-  const box = part.getBoundingClientRect(), two = balls(part), stages = two.map(b => named(b, 'stage')?.getBoundingClientRect());
-  if (two.length < 2 || !stages.every(s => s?.width && s.height)) return null;
+  const box = part.getBoundingClientRect(), stages = balls(part).map(b => named(b, 'stage')?.getBoundingClientRect());
+  if (stages.length < 2 || !stages.every(s => s?.width && s.height)) return null;
   const r = box.width < PHONE ? SMALL : WIDE, size = Math.max(44, 2 * r + 8), X = box.width - EDGE - size / 2, Y = Math.min(...stages.map(s => s.bottom)) - box.top - LABEL - 4 - size / 2;
-  part.style.setProperty('--swap-x', `${X}px`); part.style.setProperty('--swap-y', `${Y}px`); part.style.setProperty('--swap-size', `${size}px`);
-  return stages.map((s, i) => {
-    const w = s.width, h = s.height, x = X - (s.left - box.left + w / 2), y = Y - (s.top - box.top + h / 2), half = (radius(w, h) + r) / 2 + 4, tall = h > w * 0.9;
-    // the middle of the way: along the longer side one ball goes on the side of the corner, the other one on the far side
-    const long = tall ? h : w, near = clamp((tall ? y : x) / 2 + half, 0, long / 2 - half + 4), goal = i ? Math.max(near - 2 * half, half - 4 - long / 2) : near, wide = clamp((tall ? x : y) / 2, 0, Math.max(0, (tall ? w : h) / 2 - half));
-    const bend = tall ? [wide - x / 2, goal - y / 2] : [goal - x / 2, wide - y / 2];
-    return { x, y, r, bend, w, h, big: radius(w, h), keep: { x: X - size / 2 - 4 - (s.left - box.left), y: Y - size / 2 - 4 - (s.top - box.top), wide: size + 8, tall: size + LABEL + 8 } };
-  });
+  for (const [name, value] of [['x', X], ['y', Y], ['size', size]]) part.style.setProperty(`--swap-${name}`, `${value}px`);
+  return stages.map(s => { const left = s.left - box.left, top = s.top - box.top; return { x: X - left - s.width / 2, y: Y - top - s.height / 2, r, keep: { x: X - size / 2 - 4 - left, y: Y - size / 2 - 4 - top, wide: size + 8, tall: size + LABEL + 8 } }; });
 }
 function draw(part, way) {
   const { room, p } = way, on = p !== way.at, first = ease(p); // how far the first one is on its way to the corner
   balls(part).forEach((ball, i) => {
-    const q = i ? 1 - first : first, { x, y, r, bend, w, h, big, keep } = room[i], s = Math.sin(Math.PI * q), own = big + (r - big) * q + 2, inside = (v, side) => { const free = Math.max(0, side / 2 - own); return clamp(v, -free, free); };
-    // on the whole way the ball is inside the stage
-    place(ball, { q, r, keep, moving: on, x: inside(x * q + bend[0] * s, w), y: inside(y * q + bend[1] * s, h) });
+    ball.dispatchEvent(new CustomEvent('sphereplace', { bubbles: true, detail: { ...room[i], q: i ? 1 - first : first, near: !i, moving: on } }));
     ball.toggleAttribute('data-over', i ? p < 0.5 : p >= 0.5);
     // the ball in the corner is a picture on a button: nothing in it can be touched or read
     ball.toggleAttribute('inert', on || i !== way.at);
@@ -14165,10 +14144,23 @@ function label(part) {
   set(button, 'aria-label', (part.dataset.text ?? 'Go to {name}').replace('{name}', nameOf(other)));
   write(named(part, 'to'), nameOf(other));
 }
+// the stage too: a row of groups that comes later makes it lower
+const sizes = new ResizeObserver(list => { for (const part of new Set(list.map(({ target }) => target.closest(`[data-part="${PART}"]`)))) { const way = ways.get(part); if (!way) continue; way.room = measure(part) ?? way.room; if (way.room) draw(part, way); } });
+/** The first time that a part is seen: which one is large. */
+function begin(part) {
+  const two = balls(part);
+  if (two.length < 2 || ways.has(part)) return ways.get(part);
+  const at = Math.max(0, two.findIndex((b, i) => valueOf(b, i) === part.dataset.at)), way = { at, p: at, room: null, raf: 0, last: 0 };
+  ways.set(part, way);
+  two[1 - at].inert = true;
+  for (const el of [part, ...two.map(b => named(b, 'stage'))]) if (el) sizes.observe(el);
+  label(part);
+  return way;
+}
 /** This one gets large, by its data-value or its place (0, 1). Also in the middle of a way: then the two turn round where they are. No event. */
 function to(part, value) {
-  const way = ways.get(part), two = balls(part), at = two.findIndex((b, i) => valueOf(b, i) === String(value));
-  if (!way || at < 0) throw new Error(way ? `sphere-swap: no sphere ${value}` : 'sphere-swap: mount() comes first');
+  const way = begin(part), two = balls(part), at = two.findIndex((b, i) => valueOf(b, i) === String(value));
+  if (!way || at < 0) throw new Error(way ? `sphere-swap: no sphere ${value}` : 'sphere-swap: it needs two spheres');
   if (at === way.at) return;
   // the focus does not stay in what gets small
   const root = part.getRootNode(), held = two[way.at].contains(root.activeElement);
@@ -14179,36 +14171,22 @@ function to(part, value) {
   if (still(part) || !way.room) { way.p = at; cancelAnimationFrame(way.raf); way.raf = 0; if (way.room) { draw(part, way); write(named(part, 'said'), nameOf(two[at])); } } else way.raf ||= requestAnimationFrame(t => tick(part, t));
 }
 /** Which one is large, or on its way to be: its data-value, or its place. */
-const large = part => { const { at } = ways.get(part); return valueOf(balls(part)[at], at); };
-/** The data of the two, in their order: what fill() of sphere.js takes. */
-function fill(part, worlds) { balls(part).forEach((ball, i) => { if (worlds[i]) fillOne(ball, worlds[i]); }); }
-/** The drawing of a look, on both. Gives back off(). */
-function wear(part, look) { const off = balls(part).map(ball => wearOne(ball, look)); return () => { for (const one of off) one(); }; }
+const large = part => { const { at } = begin(part); return valueOf(balls(part)[at], at); };
 
-// the stage too: a row of groups that comes later makes it lower
-const sizes = new ResizeObserver(list => { for (const part of new Set(list.map(({ target }) => target.closest(`[data-part="${PART}"]`)))) { const way = ways.get(part); if (!way) continue; way.room = measure(part) ?? way.room; if (way.room) draw(part, way); } });
 define(PART, {
-  sync(part) {
-    const two = balls(part);
-    if (two.length < 2) return;
-    if (!ways.has(part)) {
-      const at = Math.max(0, two.findIndex((b, i) => valueOf(b, i) === part.dataset.at));
-      ways.set(part, { at, p: at, room: null, raf: 0, last: 0 });
-      two[1 - at].inert = true;
-      for (const el of [part, ...two.map(b => named(b, 'stage'))]) if (el) sizes.observe(el);
-    }
-    label(part);
-  },
+  sync(part) { if (begin(part)) label(part); },
+  // where the app draws the state itself (data-controlled) there is no sync, and the two have their places all the same
+  opens(el) { for (const part of within(el, `[data-part="${PART}"]`)) begin(part); },
   on: {
     click(e) {
-      const part = partOf(e, PART), button = part && e.target.closest('[data-el="swap"]'), way = ways.get(part);
-      if (!button || !way || button.disabled) return;
+      const part = partOf(e, PART), button = part && e.target.closest('[data-el="swap"]'), way = button && begin(part);
+      if (!way || button.disabled) return;
       const other = 1 - way.at, value = valueOf(balls(part)[other], other);
       if (send(part, { phase: 'swap', to: value, by: e.detail ? 'hand' : 'key' })) to(part, value);
     },
   },
 });
-return { to, large, fill, wear };
+return { to, large };
 })();
 const $picked_card = (() => {
 // The card of what is chosen, on a ball, in a list or on a map: its kind, its name, one line, up to six near things that go on to the next one, and up to three actions.
@@ -14258,6 +14236,7 @@ const ask = (part, by) => { const { id } = stateOf(part); if (id !== null && sen
 /** Show what is chosen: with no event. The focus goes to the card and the page stays where it is; from: what gets it back, else what has it now.
     focus: false: the focus stays, and a live region says the thing. A screen reader hears it one time in both. */
 function show(part, thing, { focus = true, from } = {}) {
+  begin(part);
   const s = stateOf(part), card = named(part, 'card'), empty = named(part, 'empty'), at = focused(), inside = !!at && card.contains(at), { near = [], actions = [] } = thing;
   if (from) s.from = from; else if (at && !inside) s.from = at;
   s.id = thing.id;
@@ -14283,15 +14262,17 @@ const shown = part => stateOf(part).id;
 /** An example that is there from the first: nobody chose it, so the focus stays. */
 const fill = (part, thing) => show(part, thing, { focus: false });
 
+/** The card has a name, and can take the focus. */
+function begin(part) {
+  const card = named(part, 'card'), root = part.getRootNode();
+  if (!card) return;
+  give(card, 'role', 'group'); give(card, 'tabindex', -1);
+  const name = named(card, 'name'), more = ['kind', 'line'].map(n => named(card, n)).filter(Boolean);
+  if (name) give(card, 'aria-labelledby', idOf(name, root));
+  if (more.length) give(card, 'aria-describedby', more.map(el => idOf(el, root)).join(' '));
+}
 define(PART, {
-  sync(part) {
-    const card = named(part, 'card'), root = part.getRootNode();
-    if (!card) return;
-    give(card, 'role', 'group'); give(card, 'tabindex', -1);
-    const name = named(card, 'name'), more = ['kind', 'line'].map(n => named(card, n)).filter(Boolean);
-    if (name) give(card, 'aria-labelledby', idOf(name, root));
-    if (more.length) give(card, 'aria-describedby', more.map(el => idOf(el, root)).join(' '));
-  },
+  sync: begin,
   on: {
     click(e) {
       const part = partOf(e, PART), el = part && e.target.closest('[data-el="tag"], [data-el="action"], [data-el="back"]'), by = e.detail ? 'hand' : 'key';
@@ -14314,11 +14295,11 @@ return { show, close, shown, fill };
 const $filter_rail = (() => {
 // The filter rail: a row of small marks, one for each group, on or off. A tap opens a list: a pressed button for each group with its count, one for all of them that turns into none, and more sections under it.
 // What is chosen is told by one event with the full set, whatever was tapped. The app puts it on its data and stores it.
-// The list is a native popover: a tap outside, Escape and the way back of the phone close it, and the browser says that it is open. The buttons of a section are the part `choice` with data-many.
+// The list is a native popover: a tap outside, Escape and the way back of the phone close it, and the browser says that it is open. A section works as the part `choice` with data-many does, with the same code of core.js: each button is a tab stop, and the arrows go from one to the next.
 //   import { fill, set } from './instruments/filter-rail.js'; import { mount } from './core.js'; mount(document);
 //   fill(part, { sections: [{ id: 'groups', name: 'Beds', items: [{ id, name, role, count }] }, { id: 'order', name: 'Order', kind: 'order', items: [{ id, name, ways: ['A to Z', 'Z to A'] }] }], set, words });
 //   part.addEventListener('partchange', e => store(e.detail.set));      { groups: ['trees', …], order: { id: 'name', way: 0 } }
-const { all, define, give, isOff, named, partOf, send, set: put, write } = $core;
+const { all, arrows, define, give, isOff, named, partOf, send, set: put, write } = $core;
 
 const PART = 'filter-rail', GAP = 6, EDGE = 12; // px from the rail to its list, and from the list to the edge of the window
 /** The English words. {on} and {all} are numbers, {name} is that of the section. */
@@ -14340,6 +14321,7 @@ function whole(w, some = {}) {
 }
 /** The sections, their items and their first set. The same call again brings other data, and what is chosen stays where the app says no other set. */
 function fill(part, { sections, set: some, words = {} }) {
+  begin(part);
   const list = named(part, 'list'), marks = named(part, 'marks'), was = rails.get(part), w = { sections, words: { ...WORDS, ...words }, set: {} };
   // what a person put away stays away; what was not there before is on
   for (const s of sections) { const old = was?.sections.find(o => o.id === s.id), had = old && new Set(old.items.map(i => i.id)); if (old) w.set[s.id] = isOrder(s) ? was.set[s.id] : s.items.filter(i => !had.has(i.id) || was.set[s.id].includes(i.id)).map(i => i.id); }
@@ -14350,7 +14332,7 @@ function fill(part, { sections, set: some, words = {} }) {
     const box = make('div', { section: s.id }), head = make('div', { head: '' }), name = make('p', { name: '' }, s.name);
     head.append(name);
     if (!isOrder(s)) head.append(make('button', { all: s.id }, w.words.all));
-    const items = make('div', isOrder(s) ? { order: s.id } : { part: 'choice', many: '' });
+    const items = make('div', { items: isOrder(s) ? 'order' : 'many' });
     items.setAttribute('role', 'group'); items.setAttribute('aria-label', s.name);
     items.append(...s.items.map((item, i) => {
       // a colour is of a group: an item of another section has one only when the app gives it
@@ -14397,46 +14379,48 @@ const chosen = part => structuredClone(railOf(part).set);
 /** Close the list: for an app whose way back is its own. */
 function close(part) { const list = named(part, 'list'); if (list.matches(':popover-open')) list.hidePopover(); }
 
-/** The list stands at the rail, under it or over it, and in the window. It is over the page, so its place is that of the window. */
-function stand(part) {
-  const list = named(part, 'list'), r = named(part, 'rail').getBoundingClientRect(), high = innerHeight, wide = document.documentElement.clientWidth, low = high - r.bottom, under = low >= Math.min(320, r.top), own = Math.min(320, wide - 2 * EDGE);
+/** The list stands at the rail, under it or over it, and in the window. It is over the page, so its place is that of the window. While it is open it keeps its side. */
+function stand(part, first) {
+  const list = named(part, 'list'), r = named(part, 'rail').getBoundingClientRect(), high = innerHeight, wide = document.documentElement.clientWidth, low = high - r.bottom, under = first ? low >= Math.min(320, r.top) : list.style.bottom === 'auto', own = Math.min(320, wide - 2 * EDGE);
   Object.assign(list.style, { left: `${Math.max(EDGE, Math.min(r.left, wide - EDGE - own))}px`, width: `${own}px`, maxHeight: `${Math.max(120, (under ? low : r.top) - GAP - EDGE)}px`, top: under ? `${r.bottom + GAP}px` : 'auto', bottom: under ? 'auto' : `${high - r.top + GAP}px` });
 }
 const open = new Set(), follow = () => { for (const part of open) if (part.isConnected) stand(part); else open.delete(part); };
 
+/** The list hangs on the rail. mount() does it, and fill() where the app draws the state itself (data-controlled). */
+function begin(part) {
+  const rail = named(part, 'rail'), list = named(part, 'list');
+  if (!rail || !list) return;
+  give(list, 'popover', 'auto'); give(list, 'role', 'group');
+  if (rail.popoverTargetElement !== list) rail.popoverTargetElement = list;
+  if (heard.has(part)) return;
+  heard.add(part);
+  list.addEventListener('beforetoggle', e => {
+    const on = e.newState === 'open';
+    part.toggleAttribute('data-open', on);
+    if (on) { stand(part, true); open.add(part); } else open.delete(part);
+    // in a shadow root the browser does not give the focus back itself
+    if (!on && list.contains(part.getRootNode().activeElement)) rail.focus({ preventScroll: true });
+    for (const type of ['scroll', 'resize']) open.size ? addEventListener(type, follow, { passive: true, capture: true }) : removeEventListener(type, follow, { capture: true });
+  });
+}
 define(PART, {
   sync(part) {
-    const rail = named(part, 'rail'), list = named(part, 'list');
-    if (!rail || !list) return;
-    give(list, 'popover', 'auto'); give(list, 'role', 'group');
-    if (rail.popoverTargetElement !== list) rail.popoverTargetElement = list;
-    if (heard.has(part)) return;
-    heard.add(part);
-    list.addEventListener('beforetoggle', e => {
-      const on = e.newState === 'open';
-      part.toggleAttribute('data-open', on);
-      if (on) { stand(part); open.add(part); } else open.delete(part);
-      for (const type of ['scroll', 'resize']) open.size ? addEventListener(type, follow, { passive: true, capture: true }) : removeEventListener(type, follow, { capture: true });
-    });
-    // the choice says one item; the app hears the set, and one event
-    list.addEventListener('partchange', e => {
-      const w = rails.get(part), s = w?.sections.find(s => s.id === e.target.closest('[data-section]')?.dataset.section);
-      e.stopPropagation(); e.preventDefault();
-      if (!s) return;
-      const { value, on } = e.detail, now = new Set(w.set[s.id].map(String));
-      if (on) now.add(value); else now.delete(value);
-      ask(part, w, s.id, s.items.filter(i => now.has(String(i.id))).map(i => i.id));
-    });
+    begin(part);
+    // small data can stand in the markup
     const data = named(part, 'data');
     if (data && !rails.has(part)) fill(part, JSON.parse(data.textContent));
   },
   on: {
     click(e) {
-      const part = partOf(e, PART), w = rails.get(part), every = w && e.target.closest('[data-all]'), one = w && e.target.closest('[data-order] > button');
+      const part = partOf(e, PART), w = rails.get(part), every = w && e.target.closest('[data-all]'), one = w && e.target.closest('[data-el="item"]'), id = one?.closest('[data-section]').dataset.section;
       if (every) { const s = w.sections.find(s => s.id === every.dataset.all); ask(part, w, s.id, w.set[s.id].length === s.items.length ? [] : s.items.map(i => i.id)); }
+      if (!one || isOff(one)) return;
+      const s = w.sections.find(s => s.id === id), item = s.items.find(i => String(i.id) === one.value), now = w.set[id];
       // the order that is on already turns round
-      if (one && !isOff(one)) { const id = one.parentElement.dataset.order, now = w.set[id], s = w.sections.find(s => s.id === id), item = s.items.find(i => String(i.id) === one.value); ask(part, w, id, { id: item.id, way: now.id === item.id && item.ways?.length > 1 ? 1 - now.way : 0 }); }
+      if (isOrder(s)) ask(part, w, id, { id: item.id, way: now.id === item.id && item.ways?.length > 1 ? 1 - now.way : 0 });
+      else ask(part, w, id, s.items.map(i => i.id).filter(i => i === item.id ? !now.includes(i) : now.includes(i)));
     },
+    keydown(e, root) { const group = partOf(e, PART) && e.target.closest?.('[data-items]'); if (group) arrows(e, group, root, { items: '[data-el="item"]', state: 'aria-pressed', many: true, upDown: true }); },
   },
 });
 return { WORDS, fill, set, chosen, close };
@@ -15169,7 +15153,7 @@ return { look };
 })();
 const LOOKS = { esc: $esc_sphere.look, ram: $ram_sphere.look, wado: $wado_sphere.look, rdr: $rdr_sphere.look, academy: $academy_sphere.look, rstr: $rstr_sphere.look, rlx: $rlx_sphere.look, grv: $grv_sphere.look, portfolio: $portfolio_sphere.look, rcl: $rcl_sphere.look, minimal: $minimal_sphere.look, fantasy: $fantasy_sphere.look, scifi: $scifi_sphere.look, eightbit: $eightbit_sphere.look };
 // The page: in each look the same two worlds. The parts do not know each other; what follows is all that an app writes to tie them: it hears an event, and says it to the others.
-const { mount } = $core, { groups: only, select, fill: fillOne, wear } = $sphere, swap = $sphere_swap, card = $picked_card, rail = $filter_rail, { beds, kitchen, cardOf, sectionsOf } = $data, root = document.documentElement;
+const { mount } = $core, { groups: only, select, fill: fillOne, wear } = $sphere, card = $picked_card, rail = $filter_rail, { beds, kitchen, cardOf, sectionsOf } = $data, root = document.documentElement;
 const WORLDS = { garden: beds(), kitchen: kitchen() }, START = { garden: 'rose', kitchen: 'fig-bread' };
 const scenes = [...document.querySelectorAll('figure')].map(figure => {
   const look = figure.dataset.look, hosts = [...figure.querySelectorAll('.host')], [railPart, swapPart, cardPart] = hosts.map(h => h.shadowRoot.querySelector('[data-part]')), balls = Object.fromEntries([...swapPart.querySelectorAll('[data-part="sphere"]')].map(b => [b.dataset.value, b])), sets = {};
@@ -15200,9 +15184,9 @@ const scenes = [...document.querySelectorAll('figure')].map(figure => {
     const kept = $sphere.chosen(ball);
     if (kept === null) card.close(cardPart); else show(kept, { focus: false });
   });
-  return { look, hosts, swapPart };
+  return { look, hosts, balls: Object.values(balls) };
 });
-const button = document.getElementById('dark'), dark = on => { button.setAttribute('aria-pressed', on); root.dataset.mode = on ? 'dark' : 'light'; for (const { look, hosts, swapPart } of scenes) { for (const h of hosts) h.dataset.mode = root.dataset.mode; swap.wear(swapPart, LOOKS[look]); } };
+const button = document.getElementById('dark'), dark = on => { button.setAttribute('aria-pressed', on); root.dataset.mode = on ? 'dark' : 'light'; for (const { look, hosts, balls } of scenes) { for (const h of hosts) h.dataset.mode = root.dataset.mode; for (const ball of balls) wear(ball, LOOKS[look]); } };
 button.addEventListener('click', () => dark(button.getAttribute('aria-pressed') !== 'true'));
 dark(matchMedia('(prefers-color-scheme: dark)').matches);
 

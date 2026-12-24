@@ -1,11 +1,10 @@
 // The filter rail: a row of small marks, one for each group, on or off. A tap opens a list: a pressed button for each group with its count, one for all of them that turns into none, and more sections under it.
 // What is chosen is told by one event with the full set, whatever was tapped. The app puts it on its data and stores it.
-// The list is a native popover: a tap outside, Escape and the way back of the phone close it, and the browser says that it is open. The buttons of a section are the part `choice` with data-many.
+// The list is a native popover: a tap outside, Escape and the way back of the phone close it, and the browser says that it is open. A section works as the part `choice` with data-many does, with the same code of core.js: each button is a tab stop, and the arrows go from one to the next.
 //   import { fill, set } from './instruments/filter-rail.js'; import { mount } from './core.js'; mount(document);
 //   fill(part, { sections: [{ id: 'groups', name: 'Beds', items: [{ id, name, role, count }] }, { id: 'order', name: 'Order', kind: 'order', items: [{ id, name, ways: ['A to Z', 'Z to A'] }] }], set, words });
 //   part.addEventListener('partchange', e => store(e.detail.set));      { groups: ['trees', …], order: { id: 'name', way: 0 } }
-import '../choice.js';
-import { all, define, give, isOff, named, partOf, send, set as put, write } from '../core.js';
+import { all, arrows, define, give, isOff, named, partOf, send, set as put, write } from '../core.js';
 
 const PART = 'filter-rail', GAP = 6, EDGE = 12; // px from the rail to its list, and from the list to the edge of the window
 /** The English words. {on} and {all} are numbers, {name} is that of the section. */
@@ -27,6 +26,7 @@ function whole(w, some = {}) {
 }
 /** The sections, their items and their first set. The same call again brings other data, and what is chosen stays where the app says no other set. */
 export function fill(part, { sections, set: some, words = {} }) {
+  begin(part);
   const list = named(part, 'list'), marks = named(part, 'marks'), was = rails.get(part), w = { sections, words: { ...WORDS, ...words }, set: {} };
   // what a person put away stays away; what was not there before is on
   for (const s of sections) { const old = was?.sections.find(o => o.id === s.id), had = old && new Set(old.items.map(i => i.id)); if (old) w.set[s.id] = isOrder(s) ? was.set[s.id] : s.items.filter(i => !had.has(i.id) || was.set[s.id].includes(i.id)).map(i => i.id); }
@@ -37,7 +37,7 @@ export function fill(part, { sections, set: some, words = {} }) {
     const box = make('div', { section: s.id }), head = make('div', { head: '' }), name = make('p', { name: '' }, s.name);
     head.append(name);
     if (!isOrder(s)) head.append(make('button', { all: s.id }, w.words.all));
-    const items = make('div', isOrder(s) ? { order: s.id } : { part: 'choice', many: '' });
+    const items = make('div', { items: isOrder(s) ? 'order' : 'many' });
     items.setAttribute('role', 'group'); items.setAttribute('aria-label', s.name);
     items.append(...s.items.map((item, i) => {
       // a colour is of a group: an item of another section has one only when the app gives it
@@ -84,45 +84,47 @@ export const chosen = part => structuredClone(railOf(part).set);
 /** Close the list: for an app whose way back is its own. */
 export function close(part) { const list = named(part, 'list'); if (list.matches(':popover-open')) list.hidePopover(); }
 
-/** The list stands at the rail, under it or over it, and in the window. It is over the page, so its place is that of the window. */
-function stand(part) {
-  const list = named(part, 'list'), r = named(part, 'rail').getBoundingClientRect(), high = innerHeight, wide = document.documentElement.clientWidth, low = high - r.bottom, under = low >= Math.min(320, r.top), own = Math.min(320, wide - 2 * EDGE);
+/** The list stands at the rail, under it or over it, and in the window. It is over the page, so its place is that of the window. While it is open it keeps its side. */
+function stand(part, first) {
+  const list = named(part, 'list'), r = named(part, 'rail').getBoundingClientRect(), high = innerHeight, wide = document.documentElement.clientWidth, low = high - r.bottom, under = first ? low >= Math.min(320, r.top) : list.style.bottom === 'auto', own = Math.min(320, wide - 2 * EDGE);
   Object.assign(list.style, { left: `${Math.max(EDGE, Math.min(r.left, wide - EDGE - own))}px`, width: `${own}px`, maxHeight: `${Math.max(120, (under ? low : r.top) - GAP - EDGE)}px`, top: under ? `${r.bottom + GAP}px` : 'auto', bottom: under ? 'auto' : `${high - r.top + GAP}px` });
 }
 const open = new Set(), follow = () => { for (const part of open) if (part.isConnected) stand(part); else open.delete(part); };
 
+/** The list hangs on the rail. mount() does it, and fill() where the app draws the state itself (data-controlled). */
+function begin(part) {
+  const rail = named(part, 'rail'), list = named(part, 'list');
+  if (!rail || !list) return;
+  give(list, 'popover', 'auto'); give(list, 'role', 'group');
+  if (rail.popoverTargetElement !== list) rail.popoverTargetElement = list;
+  if (heard.has(part)) return;
+  heard.add(part);
+  list.addEventListener('beforetoggle', e => {
+    const on = e.newState === 'open';
+    part.toggleAttribute('data-open', on);
+    if (on) { stand(part, true); open.add(part); } else open.delete(part);
+    // in a shadow root the browser does not give the focus back itself
+    if (!on && list.contains(part.getRootNode().activeElement)) rail.focus({ preventScroll: true });
+    for (const type of ['scroll', 'resize']) open.size ? addEventListener(type, follow, { passive: true, capture: true }) : removeEventListener(type, follow, { capture: true });
+  });
+}
 define(PART, {
   sync(part) {
-    const rail = named(part, 'rail'), list = named(part, 'list');
-    if (!rail || !list) return;
-    give(list, 'popover', 'auto'); give(list, 'role', 'group');
-    if (rail.popoverTargetElement !== list) rail.popoverTargetElement = list;
-    if (heard.has(part)) return;
-    heard.add(part);
-    list.addEventListener('beforetoggle', e => {
-      const on = e.newState === 'open';
-      part.toggleAttribute('data-open', on);
-      if (on) { stand(part); open.add(part); } else open.delete(part);
-      for (const type of ['scroll', 'resize']) open.size ? addEventListener(type, follow, { passive: true, capture: true }) : removeEventListener(type, follow, { capture: true });
-    });
-    // the choice says one item; the app hears the set, and one event
-    list.addEventListener('partchange', e => {
-      const w = rails.get(part), s = w?.sections.find(s => s.id === e.target.closest('[data-section]')?.dataset.section);
-      e.stopPropagation(); e.preventDefault();
-      if (!s) return;
-      const { value, on } = e.detail, now = new Set(w.set[s.id].map(String));
-      if (on) now.add(value); else now.delete(value);
-      ask(part, w, s.id, s.items.filter(i => now.has(String(i.id))).map(i => i.id));
-    });
+    begin(part);
+    // small data can stand in the markup
     const data = named(part, 'data');
     if (data && !rails.has(part)) fill(part, JSON.parse(data.textContent));
   },
   on: {
     click(e) {
-      const part = partOf(e, PART), w = rails.get(part), every = w && e.target.closest('[data-all]'), one = w && e.target.closest('[data-order] > button');
+      const part = partOf(e, PART), w = rails.get(part), every = w && e.target.closest('[data-all]'), one = w && e.target.closest('[data-el="item"]'), id = one?.closest('[data-section]').dataset.section;
       if (every) { const s = w.sections.find(s => s.id === every.dataset.all); ask(part, w, s.id, w.set[s.id].length === s.items.length ? [] : s.items.map(i => i.id)); }
+      if (!one || isOff(one)) return;
+      const s = w.sections.find(s => s.id === id), item = s.items.find(i => String(i.id) === one.value), now = w.set[id];
       // the order that is on already turns round
-      if (one && !isOff(one)) { const id = one.parentElement.dataset.order, now = w.set[id], s = w.sections.find(s => s.id === id), item = s.items.find(i => String(i.id) === one.value); ask(part, w, id, { id: item.id, way: now.id === item.id && item.ways?.length > 1 ? 1 - now.way : 0 }); }
+      if (isOrder(s)) ask(part, w, id, { id: item.id, way: now.id === item.id && item.ways?.length > 1 ? 1 - now.way : 0 });
+      else ask(part, w, id, s.items.map(i => i.id).filter(i => i === item.id ? !now.includes(i) : now.includes(i)));
     },
+    keydown(e, root) { const group = partOf(e, PART) && e.target.closest?.('[data-items]'); if (group) arrows(e, group, root, { items: '[data-el="item"]', state: 'aria-pressed', many: true, upDown: true }); },
   },
 });

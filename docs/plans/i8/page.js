@@ -1,5 +1,5 @@
 // The page: in each look the same two worlds. The parts do not know each other; what follows is all that an app writes to tie them: it hears an event, and says it to the others.
-const { mount } = $core, { groups: only, select, fill: fillOne, wear } = $sphere, swap = $sphere_swap, card = $picked_card, rail = $filter_rail, { beds, kitchen, cardOf, sectionsOf } = $data, root = document.documentElement;
+const { mount } = $core, { groups: only, select, fill: fillOne, wear } = $sphere, card = $picked_card, rail = $filter_rail, { beds, kitchen, cardOf, sectionsOf } = $data, root = document.documentElement;
 const WORLDS = { garden: beds(), kitchen: kitchen() }, START = { garden: 'rose', kitchen: 'fig-bread' };
 const scenes = [...document.querySelectorAll('figure')].map(figure => {
   const look = figure.dataset.look, hosts = [...figure.querySelectorAll('.host')], [railPart, swapPart, cardPart] = hosts.map(h => h.shadowRoot.querySelector('[data-part]')), balls = Object.fromEntries([...swapPart.querySelectorAll('[data-part="sphere"]')].map(b => [b.dataset.value, b])), sets = {};
@@ -30,8 +30,8 @@ const scenes = [...document.querySelectorAll('figure')].map(figure => {
     const kept = $sphere.chosen(ball);
     if (kept === null) card.close(cardPart); else show(kept, { focus: false });
   });
-  return { look, hosts, swapPart };
+  return { look, hosts, balls: Object.values(balls) };
 });
-const button = document.getElementById('dark'), dark = on => { button.setAttribute('aria-pressed', on); root.dataset.mode = on ? 'dark' : 'light'; for (const { look, hosts, swapPart } of scenes) { for (const h of hosts) h.dataset.mode = root.dataset.mode; swap.wear(swapPart, LOOKS[look]); } };
+const button = document.getElementById('dark'), dark = on => { button.setAttribute('aria-pressed', on); root.dataset.mode = on ? 'dark' : 'light'; for (const { look, hosts, balls } of scenes) { for (const h of hosts) h.dataset.mode = root.dataset.mode; for (const ball of balls) wear(ball, LOOKS[look]); } };
 button.addEventListener('click', () => dark(button.getAttribute('aria-pressed') !== 'true'));
 dark(matchMedia('(prefers-color-scheme: dark)').matches);

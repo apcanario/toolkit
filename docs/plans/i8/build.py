@@ -74,7 +74,7 @@ def cell(name: str, part: str, drawn: dict, lib: str, tokens: str) -> str:
 def page() -> str:
     lib = board.small("".join((UI / "lib" / f).read_text("utf-8") for f in ("lib.css", *(f"instruments/{p}.css" for p in MODULES))))
     head, sections, names = [], [], []
-    script = [module(UI / "lib" / "core.js", "core"), module(UI / "lib" / "choice.js", "choice"), module(LIB / "frames.js", "frames"), *(module(LIB / f"{p}.js", key(p)) for p in MODULES), module(UI / "gallery" / "board_data.js", "data")]
+    script = [module(UI / "lib" / "core.js", "core"), module(LIB / "frames.js", "frames"), *(module(LIB / f"{p}.js", key(p)) for p in MODULES), module(UI / "gallery" / "board_data.js", "data")]
     for group, folders in LOOKS:
         cells = []
         for path in folders:

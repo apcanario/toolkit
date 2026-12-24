@@ -5,5 +5,5 @@
 .fr-list { padding: 8px 12px 0 !important; border: 0; background: var(--ink); color: var(--paper); font: 500 16px/20px var(--face); }
 .fr-list [data-name] { font: 500 28px/30px var(--face); letter-spacing: -.045em; } .fr-list [data-all] { padding-right: 0 !important; font: 500 16px/20px var(--face); }
 .fr-list [role="group"] { margin: 0 -12px; } .fr-list [role="group"] > button { padding: 4px 12px; font: 500 16px/20px var(--face); } .fr-list [role="group"] > [aria-pressed="true"] { background: var(--paper); color: var(--ink); } .fr-list [role="group"] > button:active { background: var(--hand); color: var(--on-hand); }
-.fr-list [role="group"] > button > i { width: 13px; height: 13px; border: 2px solid currentColor; } .fr-list [role="group"] > [aria-pressed="true"] > i { border: 0; clip-path: var(--sign); background: currentColor; } .fr-list [data-order] > button > i { --sign: inset(0); }
+.fr-list [role="group"] > button > i { width: 13px; height: 13px; border: 2px solid currentColor; } .fr-list [role="group"] > [aria-pressed="true"] > i { border: 0; clip-path: var(--sign); background: currentColor; } .fr-list [data-items="order"] > button > i { --sign: inset(0); }
 .fr-list b, .fr-list em { font: 500 16px/20px var(--face); } .fr-list button:focus-visible { outline: 3px solid var(--hand); outline-offset: -4px; }

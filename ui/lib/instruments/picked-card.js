@@ -45,6 +45,7 @@ const ask = (part, by) => { const { id } = stateOf(part); if (id !== null && sen
 /** Show what is chosen: with no event. The focus goes to the card and the page stays where it is; from: what gets it back, else what has it now.
     focus: false: the focus stays, and a live region says the thing. A screen reader hears it one time in both. */
 export function show(part, thing, { focus = true, from } = {}) {
+  begin(part);
   const s = stateOf(part), card = named(part, 'card'), empty = named(part, 'empty'), at = focused(), inside = !!at && card.contains(at), { near = [], actions = [] } = thing;
   if (from) s.from = from; else if (at && !inside) s.from = at;
   s.id = thing.id;
@@ -70,15 +71,17 @@ export const shown = part => stateOf(part).id;
 /** An example that is there from the first: nobody chose it, so the focus stays. */
 export const fill = (part, thing) => show(part, thing, { focus: false });
 
+/** The card has a name, and can take the focus. */
+function begin(part) {
+  const card = named(part, 'card'), root = part.getRootNode();
+  if (!card) return;
+  give(card, 'role', 'group'); give(card, 'tabindex', -1);
+  const name = named(card, 'name'), more = ['kind', 'line'].map(n => named(card, n)).filter(Boolean);
+  if (name) give(card, 'aria-labelledby', idOf(name, root));
+  if (more.length) give(card, 'aria-describedby', more.map(el => idOf(el, root)).join(' '));
+}
 define(PART, {
-  sync(part) {
-    const card = named(part, 'card'), root = part.getRootNode();
-    if (!card) return;
-    give(card, 'role', 'group'); give(card, 'tabindex', -1);
-    const name = named(card, 'name'), more = ['kind', 'line'].map(n => named(card, n)).filter(Boolean);
-    if (name) give(card, 'aria-labelledby', idOf(name, root));
-    if (more.length) give(card, 'aria-describedby', more.map(el => idOf(el, root)).join(' '));
-  },
+  sync: begin,
   on: {
     click(e) {
       const part = partOf(e, PART), el = part && e.target.closest('[data-el="tag"], [data-el="action"], [data-el="back"]'), by = e.detail ? 'hand' : 'key';

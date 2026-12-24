@@ -9197,7 +9197,7 @@ function project(w, now, calm) {
   return opening;
 }
 /** The point that a mouse or the arrows are at: its arcs are strong too. */
-const pointed = w => !w.arched ? -1 : w.over >= 0 && isIn(w, w.over) ? w.over : w.part.hasAttribute('data-focus') && w.active !== w.chosen ? w.active : -1;
+const pointed = w => !w.arched ? -1 : w.over >= 0 && w.over !== w.chosen && isIn(w, w.over) ? w.over : w.part.hasAttribute('data-focus') && w.active !== w.chosen ? w.active : -1;
 function tie(w, now, calm) {
   const { ball: b } = w, c = w.chosen, p = pointed(w);
   b.links.length = 0; b.rings.length = 0;
@@ -9400,6 +9400,7 @@ function touch(w, e) {
   // after a finger the browser sends a mousedown of its own, when the app may have given the focus to something else: so it is given here, before the event
   if (e.pointerType && e.pointerType !== 'mouse') { keys(w.part); w.keyed = e.timeStamp; }
   const i = under(w, e);
+  hover(w.part, -1); // what is chosen flies away from under the mouse
   w.v = [0, 0];
   if (i >= 0) { if (i !== w.chosen) ask(w, i, 'hand'); } else if (w.chosen >= 0) back(w, 'hand'); else { w.rest = !w.rest; w.part.toggleAttribute('data-rest', w.rest); paint(w.part); }
 }

@@ -380,7 +380,7 @@ function project(w, now, calm) {
   return opening;
 }
 /** The point that a mouse or the arrows are at: its arcs are strong too. */
-const pointed = w => !w.arched ? -1 : w.over >= 0 && isIn(w, w.over) ? w.over : w.part.hasAttribute('data-focus') && w.active !== w.chosen ? w.active : -1;
+const pointed = w => !w.arched ? -1 : w.over >= 0 && w.over !== w.chosen && isIn(w, w.over) ? w.over : w.part.hasAttribute('data-focus') && w.active !== w.chosen ? w.active : -1;
 function tie(w, now, calm) {
   const { ball: b } = w, c = w.chosen, p = pointed(w);
   b.links.length = 0; b.rings.length = 0;
@@ -501,7 +501,7 @@ const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   w.opened ??= calm ? now - SHOW : now;
   const { moves, held } = step(w, now, Math.min(gap, 50) / 1000, calm);
   w.last = now; w.W = W; w.H = H;
-  const R1 = radius(W, H), R0 = spot ? R1 + (spot.r - R1) * spot.q : R1, cx = spot?.x ?? 0, cy = spot?.y ?? 0, beat = w.turns ? 1 + 0.012 * Math.sin(now * 0.0007) : 1;
+  const R1 = Math.min(W * 0.4, H * 0.43, 330), R0 = spot ? R1 + (spot.r - R1) * spot.q : R1, [cx, cy] = spot ? wayTo(spot, W, H, R1) : [0, 0], beat = w.turns ? 1 + 0.012 * Math.sin(now * 0.0007) : 1;
   // how near a hand has brought it is gone before the ball is half on its way: there the two pass each other
   const real = spot ? R0 + R1 * (w.zoom * beat - 1) * Math.max(0, 1 - 2 * spot.q) : R0 * w.zoom * beat;
   // a ball that is far off is a large one, seen small: its lines get thin with it. A look that stands on whole dots says `whole`, and gets b.small instead
@@ -536,16 +536,24 @@ export function wear(part, look) {
   return dress(part, look);
 }
 
-// ---- a place that another part gives the ball: two balls in one stage (sphere-swap.js) ----
+// ---- a place that another part gives the ball: two balls in one stage (sphere-swap.js, which says it with the event `sphereplace`) ----
 const spots = new WeakMap(), SEEN = 0.4, FAR = 2.3; // the way to the corner on which the names are gone; how much larger a small ball is drawn, before it is made small
-/** How large the ball is in a stage of this size, when nobody has brought it near. */
-export const radius = (W, H) => Math.min(W * 0.4, H * 0.43, 330);
-/** Where the ball is: null, or { q, x, y, r, keep, moving }. q: 0 is the ball of the stage, 1 the small one of radius r; x, y: its middle, from the middle of the stage; keep: { x, y, wide, tall } of the stage, where no name goes. No event. */
+/** The ball in a corner, or on its way there: { q, x, y, r, near, keep, moving }; null: it has the stage for itself. No event.
+    q: how far it is on the way, 0 to 1; x, y: the middle of the corner, from the middle of the stage; r: how large it is there; keep: { x, y, wide, tall } of the stage, where no name goes.
+    near: which of two ways it takes. Two balls that change their places take one each, and stand beside each other in the middle of it. */
 export function place(part, spot) {
   const w = worlds.get(part);
   if (spot) spots.set(part, spot); else spots.delete(part);
   part.style.setProperty('--sphere-in', spot ? clamp((SEEN - spot.q) / SEEN, 0, 1).toFixed(3) : 1);
   if (w) { w.spot = spot; paint(part); }
+}
+/** Where a ball on its way is, from the middle of the stage: a line to the corner that is bent to one side, and on all of it the ball is inside the stage. */
+function wayTo({ q, x, y, r, near = true }, W, H, big) {
+  const half = (big + r) / 2 + 4, tall = H > W * 0.9, [long, short, a, c] = tall ? [H, W, y, x] : [W, H, x, y], own = big + (r - big) * q + 2, s = Math.sin(Math.PI * q);
+  // in the middle of the way: on the longer side one ball is where the corner is, and the other one beside it
+  const first = clamp(a / 2 + half, 0, Math.max(0, long / 2 - half + 4)), goal = near ? first : Math.max(first - 2 * half, half - 4 - long / 2), wide = clamp(c / 2, 0, Math.max(0, short / 2 - half));
+  const inside = (v, side) => { const free = Math.max(0, side / 2 - own); return clamp(v, -free, free); }, along = inside(a * q + (goal - a / 2) * s, long), across = inside(c * q + (wide - c / 2) * s, short);
+  return tall ? [across, along] : [along, across];
 }
 
 // ---- a hand ----
@@ -583,6 +591,7 @@ function touch(w, e) {
   // after a finger the browser sends a mousedown of its own, when the app may have given the focus to something else: so it is given here, before the event
   if (e.pointerType && e.pointerType !== 'mouse') { keys(w.part); w.keyed = e.timeStamp; }
   const i = under(w, e);
+  hover(w.part, -1); // what is chosen flies away from under the mouse
   w.v = [0, 0];
   if (i >= 0) { if (i !== w.chosen) ask(w, i, 'hand'); } else if (w.chosen >= 0) back(w, 'hand'); else { w.rest = !w.rest; w.part.toggleAttribute('data-rest', w.rest); paint(w.part); }
 }
@@ -609,6 +618,7 @@ define(PART, {
     if (data && !worlds.has(part)) fill(part, JSON.parse(data.textContent));
   },
   on: {
+    sphereplace(e) { const part = partOf(e, PART); if (part) place(part, e.detail); },
     pointerdown(e) {
       const part = partOf(e, PART), grip = part && named(part, 'grip');
       if (!grip || e.target !== grip || e.button || offPart(part)) return;

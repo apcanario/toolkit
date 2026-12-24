@@ -23,8 +23,9 @@ const names = Object.keys(instruments.bare).filter(name => KINDS[name]), root = 
 export const draw = (cell, look) => {
   const name = cell.dataset.cell, own = globalThis.switchboardLooks?.[look]?.[name], part = cell.querySelector('[data-part]'), kind = KINDS[name];
   // a part that shows data gets the garden of the page, one time. Beside each other, in the view of all looks, the balls turn only under a hand
-  if (DATA.has(kind) && !filled.has(part)) { filled.add(part); if (cell.closest('[data-copy]')) for (const ball of [part, ...part.querySelectorAll('[data-part="sphere"]')]) ball.dataset.turn = 'off'; kind.fill(part, DATA.get(kind)()); }
-  if (own) kind.wear(part, own);
+  const inner = kind === swap ? [...part.querySelectorAll('[data-part="sphere"]')] : null;
+  if (DATA.has(kind) && !filled.has(part)) { filled.add(part); if (cell.closest('[data-copy]')) for (const ball of inner ?? [part]) ball.dataset.turn = 'off'; const data = DATA.get(kind)(); if (inner) inner.forEach((ball, i) => sphere.fill(ball, data[i])); else kind.fill(part, data); }
+  if (own) for (const one of inner ?? [part]) (inner ? sphere : kind).wear(one, own);
 };
 // the colours are properties of the host. A rule for all that is in the tile, as the one of the grid, would cost each change of look 2 ms of styles
 const AT_ONCE = new CSSStyleSheet();
