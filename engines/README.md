@@ -7,7 +7,7 @@ Small modules that more than one app needs: behaviour with no look and no data o
 | `random` | the same numbers from the same seed | `rng(seed)` gives `{ next, clone }`; `pick(r, items)`; `shuffle(r, items)` |
 | `clock` | windows of audio time, ahead of the ear | `clock(ctx, { ahead, every }, tick)` gives `{ start, fill, stop }` |
 | `sound-start` | opens the audio of the page, wakes it, lets it sleep | `openSound(hint)` gives `{ ctx, wake, sleep }`, or null |
-| `stage` | a canvas with the size of its box, and its frames | `stage(canvas, { draw, scale?, fps?, box? })` gives `{ start, stop, poke, size }`, or null |
+| `stage` | a canvas with the size of its box, and its frames | `stage(canvas, { draw, scale?, fps?, box? })` gives `{ start, stop, poke, drop, draw, asked, size }`, or null |
 | `haptics` | one short vibration, where the phone can; with a native file | `buzz(pattern, gap?, plugin?)` |
 | `pitch` | the frequency of a note | `hz(midi)` |
 | `wake-lock` | keeps the screen on; with a native file | `awake(on, plugin?)` |

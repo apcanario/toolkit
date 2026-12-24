@@ -4,7 +4,8 @@
   "interface": 1,
   "apps": {
     "esc": "engines/stage.js:15",
-    "rdr": "screen.js:89"
+    "rdr": "screen.js:86",
+    "4rk4d3": "shared/frames.js:27"
   },
   "exports": {
     "stage": {
@@ -13,7 +14,10 @@
       "gives": {
         "start": "start() draws frame after frame. A second start adds no second loop",
         "stop": "stop() ends it. A frame that was already asked for still comes, with still true",
-        "poke": "poke() asks for one frame: after a change while it stands. A frame sooner after the last one than fps allows is left out",
+        "poke": "poke() asks for one frame: after a change while it stands. True when it asked, false when one was on its way already. A frame sooner after the last one than fps allows is left out",
+        "drop": "drop() takes back the frame that was asked for, and ends the loop: nothing comes until start or poke. For a page that goes behind another app",
+        "draw": "draw() draws one frame at once, before it comes back: for a canvas that a new size has cleared, which the page would show empty until the next frame. It does not count for fps, and a frame that is on its way still comes. t never goes back. An error of the drawing goes to the caller. Not from inside draw",
+        "asked": "true while a frame is on its way",
         "size": "size() fits the canvas to its box and gives { w, h, k }: the box in CSS pixels, and the pixels of the canvas for each. A canvas that is not shown gives w and h 0: draw nothing then. Call it first in draw. A new size clears the canvas"
       }
     }

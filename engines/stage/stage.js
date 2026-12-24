@@ -3,7 +3,7 @@
 
 /**
  * `size` fits the canvas to its box and gives the box, w by h in CSS pixels, and k: pixels of the canvas for each CSS pixel. Call it first in `draw`.
- * @typedef {{ start: () => void, stop: () => void, poke: () => void, size: () => { w: number, h: number, k: number } }} Stage
+ * @typedef {{ start: () => void, stop: () => void, poke: () => boolean, drop: () => void, draw: () => void, readonly asked: boolean, size: () => { w: number, h: number, k: number } }} Stage
  */
 
 /**
@@ -15,17 +15,22 @@
 export function stage(canvas, { draw, scale = 1, fps = 0, box = () => [canvas.clientWidth, canvas.clientHeight] }) {
   const g = canvas?.getContext('2d');
   if (!g) return null;
-  let on = false, asked = 0, last = -Infinity;
-  const poke = () => { asked ||= requestAnimationFrame(frame); };
+  let on = false, asked = 0, last = -Infinity, time = -Infinity;
+  const poke = () => { if (asked) return false; asked = requestAnimationFrame(frame); return true; };
+  /** @param {number} t */
+  const paint = t => { time = Math.max(time, t); draw(/** @type {CanvasRenderingContext2D} */ (g), time, !on); }; // a frame has the time at which the screen began it: that can be before a draw() of the same moment
   /** @param {number} t */
   function frame(t) {
     asked = 0;
-    try { if (!fps || t - last >= 1000 / fps - 2) { last = t; draw(/** @type {CanvasRenderingContext2D} */ (g), t, !on); } } finally { if (on) poke(); } // 2 ms: the frames of a screen are not even
+    try { if (!fps || t - last >= 1000 / fps - 2) { last = t; paint(t); } } finally { if (on) poke(); } // 2 ms: the frames of a screen are not even
   }
   return {
     start() { on = true; poke(); },
     stop() { on = false; },
     poke,
+    drop() { on = false; if (asked) cancelAnimationFrame(asked); asked = 0; },
+    draw() { paint(performance.now()); },
+    get asked() { return asked > 0; },
     size() {
       const [w, h] = box(), k = (globalThis.devicePixelRatio || 1) * scale, W = Math.max(1, Math.round(w * k)), H = Math.max(1, Math.round(h * k));
       if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; } // a new size clears the canvas and its settings
