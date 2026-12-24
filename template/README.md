@@ -164,7 +164,7 @@ An update that stops: `git restore . && git clean -fd`, then run it again. Files
 ## Who owns a file after the first day
 | Owner | Files | What an update does |
 |---|---|---|
-| Template | `CLAUDE.md`, `.github/workflows/pages.yml`, `full-nightly.yml`, `design-baselines.yml`, `tools/build.mjs`, `tools/icons.mjs`, `tools/shot.mjs`, `tools/sw.js`, `playwright.config.mjs`, in an app `vite.config.ts`, `tsconfig.json`, `.gitattributes`, `tools/taken.mjs`, in a site `tools/` whole and `.gitattributes`, `design/README.md`, `.copier-answers.yml`, `scripts/release/`, `release.yml` (`release/README.md`) | Brings the change. Do not edit them in a product |
+| Template | `CLAUDE.md`, `.github/workflows/pages.yml` (in a site `site.yml`), `full-nightly.yml`, `design-baselines.yml`, `tools/build.mjs`, `tools/icons.mjs`, `tools/shot.mjs`, `tools/sw.js`, `playwright.config.mjs`, in an app `vite.config.ts`, `tsconfig.json`, `.gitattributes`, `tools/taken.mjs`, in a site `tools/` whole and `.gitattributes`, `design/README.md`, `.copier-answers.yml`, `scripts/release/`, `release.yml` (`release/README.md`) | Brings the change. Do not edit them in a product |
 | Both | `AGENTS.md`, `.agent/profile.toml`, `.agent/gate.toml`, `package.json`, `.gitignore`, in a site `requirements.txt` | Three-way merge: your lines stay |
 | Guard | `scripts/guard/`, `gate.yml`, `guard.yml`, `.agent/gate.py`, `.agent/board.py`, `tools/tokens.mjs`, `.agent/guard.lock`, `.claude/settings.json` | Nothing. `guard/install.py`, with Pedro's yes |
 | Toolkit, by copy | in a site `lib/`, `look/`, in an app `lib/`, `engines/`, `look/`, each with `lock.json` | Nothing. `ui/take.py`, `tasks.py look`. Edited by hand: `npm test` is red |

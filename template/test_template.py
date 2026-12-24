@@ -33,7 +33,7 @@ class Files(unittest.TestCase):
         self.assertIn('"github:apcanario/toolkit#{{ _copier_conf.vcs_ref_hash }}"', (ROOT / "copier.yml").read_text(encoding="utf-8"))
 
     def test_each_action_is_pinned_by_commit(self):
-        for path in (FILES / ".github/workflows" / f"{OLD}pages.yml{{% endif %}}", SITE / ".github/workflows/pages.yml"):
+        for path in (FILES / ".github/workflows/pages.yml", SITE / ".github/workflows/site.yml"):
             uses = re.findall(r"uses:\s*(\S+)", path.read_text(encoding="utf-8"))
             self.assertGreaterEqual(len(uses), 4)
             for line in uses:
@@ -41,7 +41,7 @@ class Files(unittest.TestCase):
 
     def test_the_two_deploy_workflows_differ_only_where_a_site_needs_it(self):
         import difflib
-        old, new = (p.read_text(encoding="utf-8").splitlines() for p in (FILES / ".github/workflows" / f"{OLD}pages.yml{{% endif %}}", SITE / ".github/workflows/pages.yml"))
+        old, new = (p.read_text(encoding="utf-8").splitlines() for p in (FILES / ".github/workflows/pages.yml", SITE / ".github/workflows/site.yml"))
         lines = [l for l in difflib.unified_diff(old, new, lineterm="", n=0) if l[0] in "+-" and l[:3] not in ("+++", "---")]
         self.assertEqual([l for l in lines if l[0] == "-"], ["-      - '**/*.md'"])
         self.assertTrue(all(re.search(r"\.md'|setup-python|with:|python-version|pip install", l) for l in lines), lines)
@@ -531,9 +531,9 @@ class Site(Scratch):
         self.assertIn("verify: OK", self.sh(self.repo, "sh", "scripts/guard/verify.sh", "--base", first))
         steps = {n: s["result"] for n, s in json.loads(self.read(".gate/ledger.json")).items()}
         self.assertEqual(steps, dict.fromkeys(("unit", "page"), "pass"))
-        for name in ("www", "index.html", "vite.config.ts", "tools/sw.js", "tools/build.mjs", "scripts/release", ".github/workflows/release.yml", "pyproject.toml", "capacitor.config.json"):
+        for name in ("www", "index.html", "vite.config.ts", "tools/sw.js", "tools/build.mjs", "scripts/release", ".github/workflows/release.yml", ".github/workflows/pages.yml", "pyproject.toml", "capacitor.config.json"):
             self.assertFalse((self.repo / name).exists(), name)
-        self.assertIn("pip install -r requirements.txt", self.read(".github/workflows/pages.yml"))
+        self.assertIn("pip install -r requirements.txt", self.read(".github/workflows/site.yml"))
         self.assertNotIn("www/", self.read("backlog/03-design.md") + self.read("backlog/04-slice-1.md") + self.read("tools/icons.mjs") + self.read("AGENTS.md"))
         kept = json.loads(re.search(r"const FILES = (\[.*?\]);", self.read("dist/sw.js"))[1])
         self.assertFalse([k for k in kept if "first-steps" in k or "builds" in k])          # a module is kept when it is opened
@@ -631,7 +631,7 @@ class Engine(Scratch):
         self.assertIn("verify: OK", self.sh(self.repo, "sh", "scripts/guard/verify.sh", "--base", first))
         self.assertEqual({n: s["result"] for n, s in json.loads(self.read(".gate/ledger.json")).items()}, {"unit": "pass"})
         for name in ("www", "src", "public", "design", "tools", "media.toml", "package.json", "node_modules", "playwright.config.mjs", "backlog/03-design.md",
-                     ".github/workflows/pages.yml", ".github/workflows/design-baselines.yml"):
+                     ".github/workflows/pages.yml", ".github/workflows/site.yml", ".github/workflows/design-baselines.yml"):
             self.assertFalse((self.repo / name).exists(), name)
         item = self.read("backlog/04-slice-1.md")
         for word in ("www/", "phone", "03-design", "node_modules"):

@@ -50,7 +50,8 @@ _exclude:
   - "{% if _copier_operation == 'update' %}/pyproject.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/examples{% endif %}"
   - "{% if _copier_operation == 'update' and kind == 'engine' %}/{{ package }}{% endif %}"
-  # An engine has no screen: no look, no pictures, no Node. A site has an offline shell of its own.
+  # An engine has no screen: no look, no pictures, no Node. A site has a deploy workflow (site.yml) and an offline shell of its own.
+  - "{% if kind in ['site', 'engine'] %}/.github/workflows/pages.yml{% endif %}"
   - "{% if kind == 'engine' %}/design{% endif %}"
   - "{% if kind == 'engine' %}/backlog/03-design.md{% endif %}"
   - "{% if kind == 'engine' %}/media.toml{% endif %}"
