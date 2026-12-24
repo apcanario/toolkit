@@ -306,6 +306,18 @@ test('out of view it sleeps, and it goes on when it comes back', async ({ page }
   await w(page, 'scrollTo(0, 0)');
   await expect.poll(() => w(page, 'frames')).toBeGreaterThan(frames + 3);
 });
+test('with less motion the still picture is drawn out of view too, and then no frame more: nobody scrolls to an empty ball', async ({ page }) => {
+  await open(page, { still: true });
+  await w(page, 'scrollTo(0, 1500)'); await pause(page, 1500);
+  const frames = await w(page, 'frames');
+  await w(page, "sphere.select(part, 'a')");
+  await expect.poll(() => w(page, 'ball.chosen')).toBe(await w(page, "DATA.points.findIndex(p => p.id === 'a')"));
+  await pause(page, 300);
+  const drawn = await w(page, 'frames');
+  expect(drawn).toBeGreaterThan(frames);
+  await pause(page, 400);
+  expect(await w(page, 'frames')).toBe(drawn);
+});
 test('the first show: the points come out of the middle, each at its moment, in 3.4 s', async ({ page }) => {
   await open(page);
   await pause(page, 500);
