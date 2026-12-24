@@ -21,6 +21,8 @@ const TEXT_ATTR = /^(?:title|placeholder|alt|aria-(?:label|description|valuetext
 const LETTERS = /\p{L}/u, SENTENCE = /\p{L}{2,}[,.!?]?\s+\p{L}{2,}/u;
 const KEYED = /^(?:getItem|setItem|removeItem|createObjectStore|deleteDatabase)$/, STORE = /^(?:localStorage|sessionStorage)$/;
 
+const BROWSER = /^(?:navigator|window|document|screen|location|localStorage|sessionStorage|indexedDB|caches|matchMedia|AudioContext|Capacitor)$/;
+
 const isNode = v => v && typeof v.type === 'string';
 const kids = n => Object.values(n).flat().filter(isNode);
 /** Each node with those round it, the nearest first. */
@@ -61,6 +63,10 @@ export function checkCode(code, web) {
       if (/^font(?:Family)?$/.test(to)) say(n, 'sets a font');
       if (to === 'cookie') say(n, 'writes a cookie');
     }
+    // Node has a navigator of its own, so a load in Node does not find this one
+    const isName = n.type === 'Identifier' && !(up[0]?.type === 'Property' && up[0].key === n && !up[0].computed && !up[0].shorthand);
+    const ofPage = up[0]?.type !== 'MemberExpression' || up[0].object === n || up[0].computed || nameOf(up[0].object) === 'globalThis';
+    if (isName && ofPage && BROWSER.test(n.name) && !up.some(u => /Function/.test(u.type)) && up[0]?.operator !== 'typeof') say(n, `touches ${n.name} while the file loads: do it in a function`);
     if (n.type === 'Identifier' && n.name === 'FontFace') say(n, 'loads a font');
     if (n.type === 'MemberExpression' && STORE.test(nameOf(n.object))) {
       if (n.computed) key(n.property, n);
@@ -75,6 +81,19 @@ export function checkCode(code, web) {
     }
   }
   return [...new Set(bad)];
+}
+
+/** The arguments of each exported function: its names, and if one can be left out (a default value, or [ ] or = in the JSDoc). A pattern has no name. */
+export function paramsOf(code) {
+  const tree = parse(code, { ecmaVersion: 'latest', sourceType: 'module' }), found = {}, fns = new Map();
+  for (const top of tree.body) for (const d of [top.declaration ?? top].flatMap(x => x?.type === 'VariableDeclaration' ? x.declarations.map(v => [v.id.name, v.init]) : [[x?.id?.name, x]])) if (/Function/.test(d[1]?.type)) fns.set(d[0], d[1]);
+  const out = Object.fromEntries(tree.body.filter(n => n.type === 'ExportNamedDeclaration').flatMap(n => n.declaration ? (n.declaration.declarations ?? [n.declaration]).map(d => [d.id.name, d.id.name]) : n.specifiers.map(s => [s.exported.name, s.local.name])));
+  for (const [as, name] of Object.entries(out)) if (fns.has(name)) found[as] = fns.get(name).params.map(p => {
+    const rest = p.type === 'RestElement', to = p.type === 'AssignmentPattern' ? p.left : rest ? p.argument : p, id = to.type === 'Identifier' ? to.name : null;
+    const said = id && new RegExp(`@param\\s*(?:\\{.*=\\}\\s*${id.replace('$', '\\$')}\\b|\\{.*\\}\\s*\\[\\s*${id.replace('$', '\\$')}\\b)`).test(code);
+    return { id, rest, free: p.type === 'AssignmentPattern' || Boolean(said) };
+  });
+  return found;
 }
 
 /** The interface file, and if a loaded module has what it says. */
@@ -95,8 +114,8 @@ export function checkFace(face, name) {
   return bad;
 }
 
-export function agree(face, module) {
-  const said = Object.keys(face.exports ?? {}), bad = [];
+export function agree(face, module, code = '') {
+  const said = Object.keys(face.exports ?? {}), bad = [], read = paramsOf(code);
   for (const fn of Object.keys(module)) if (!said.includes(fn)) bad.push(`exports ${fn}, which the interface file does not name`);
   for (const fn of said) {
     const { params } = face.exports[fn], real = module[fn];
@@ -105,6 +124,11 @@ export function agree(face, module) {
     if (!Array.isArray(params)) { bad.push(`${fn} is a function: the interface file needs \`params\` ([] for none)`); continue; }
     const must = params.findIndex(p => /\?$|^\.\.\./.test(p)), least = must < 0 ? params.length : must;
     if (real.length < least || real.length > params.length) bad.push(`${fn} takes ${real.length} arguments, the interface file says ${params.join(', ') || 'none'}`);
+    else read[fn]?.forEach(({ id, rest, free }, i) => {
+      const [, dots, name, q] = params[i]?.match(/^(\.\.\.)?(.*?)(\?)?$/) ?? [];
+      if (id && name !== id) bad.push(`${fn}: argument ${i + 1} is ${id}, the interface file says ${params[i]}`);
+      if (rest !== Boolean(dots) || (!rest && id && free !== Boolean(q))) bad.push(`${fn}: ${id} ${rest ? 'is a rest (write "...' + id + '")' : free ? 'can be left out (write "' + id + '?")' : 'has no default value and no [ ] in the JSDoc'}, the interface file says ${params[i]}`);
+    });
   }
   return bad;
 }
@@ -122,7 +146,7 @@ export async function checkEngine(dir, name) {
     const found = checkCode(read(f), f === native ? web : undefined);
     bad.push(...found.map(b => `${name}/${f}:${b}`));
     if (!face || found.some(b => /imports |does not parse/.test(b))) continue;
-    try { bad.push(...agree(face, await import(pathToFileURL(join(dir, f)))).map(b => `${name}/${f}: ${b}`)); } catch (e) { bad.push(`${name}/${f}: does not load where there is no browser (${e.message}): touch the browser in a function, not while the file loads`); }
+    try { bad.push(...agree(face, await import(pathToFileURL(join(dir, f))), read(f)).map(b => `${name}/${f}: ${b}`)); } catch (e) { bad.push(`${name}/${f}: does not load where there is no browser (${e.message}): touch the browser in a function, not while the file loads`); }
   }
   if (there.includes(`${name}.test.mjs`)) {
     const test = read(`${name}.test.mjs`);
@@ -146,13 +170,15 @@ export function runTests(files) {
   if (!files.length) return [];
   const { NODE_TEST_CONTEXT, ...env } = process.env;       // a test may call this
   const got = spawnSync(process.execPath, ['--test', '--test-reporter=spec', ...files], { encoding: 'utf8', env });
-  return got.status === 0 ? [] : [`the interface tests failed:\n${(got.stdout + got.stderr).trim()}`];
+  const said = (got.stdout + got.stderr).split('\n').filter(line => !/^\s*✔/.test(line)).join('\n').trim();
+  return got.status === 0 ? [] : [`the interface tests failed:\n${said}`];
 }
 
 export async function checkAll(folder = HERE, { rules = false } = {}) {
   const names = readdirSync(folder, { withFileTypes: true }).filter(d => d.isDirectory() && d.name !== 'node_modules').map(d => d.name).sort(), bad = [];
   if (!names.length) return [`${folder}: no engine in it`];
   for (const name of names) bad.push(...await checkEngine(join(folder, name), name));
+  if (resolve(folder) === resolve(HERE)) { const guide = readFileSync(join(HERE, 'README.md'), 'utf8'); for (const n of names) if (!guide.includes(`\n| \`${n}\` |`)) bad.push(`README.md: no line for ${n} in the table`); }
   if (rules) return bad;
   const files = ends => names.flatMap(n => ends.map(end => join(folder, n, n + end))).filter(f => existsSync(f));
   return [...bad, ...checkTypes(files(['.js', '-native.js'])), ...runTests(files(['.test.mjs']))];

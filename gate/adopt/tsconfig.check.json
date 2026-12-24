@@ -11,6 +11,6 @@
     "lib": ["es2024", "dom", "dom.iterable"],
     "types": []
   },
-  // what these import is read too, so the copies in lib/ and engines/ are; tests and tools need the types of Node and stay out
-  "include": ["*.js", "src/**/*.js", "engine/**/*.js", "engines/**/*.js"]
+  // the copies in lib/ and engines/ are named too: a script in an HTML file that imports them is not seen. Tests and tools need the types of Node and stay out
+  "include": ["*.js", "src/**/*.js", "engine/**/*.js", "engines/**/*.js", "lib/**/*.js"]
 }

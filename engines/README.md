@@ -36,7 +36,7 @@ In a clone of the toolkit, on a branch, after `npm ci`. Example: `engines/random
 - An engine imports no other engine. What it needs (an audio context, a canvas) is an argument.
 - Patterns, names of notes, scales, keys and words stay in the app.
 
-**2. The native file**, only if you need it. It exports the same functions. It may import `./<name>.js`, for the case that there is no bridge, and nothing else. It gets the plugin from the page: `/** @type {any} */ (globalThis).Capacitor?.Plugins?.Haptics`.
+**2. The native file**, only if you need it. It exports the same functions. It may import `./<name>.js`, for the case that there is no bridge, and nothing else. It gets the plugin from the page: `/** @type {any} */ (globalThis).Capacitor?.Plugins?.Haptics`, or `Capacitor.nativePromise(plugin, method, options)` for a plugin of the app itself.
 
 **3. The interface file.**
 ```json
@@ -52,7 +52,7 @@ In a clone of the toolkit, on a branch, after `npm ci`. Example: `engines/random
   "phone": ["Does the screen stay on for ten minutes?"]
 }
 ```
-- `interface`: a whole number, 1 at the start. `apps`: two or more, public ones only, with the place of their code or `needs it now`.
+- `interface`: a whole number, 1 at the start. `apps`: two or more, public ones only, with the place of their code today or `needs it now`. The places in part 3 of the plan are of 2026-12-23: look in the app.
 - `params`: the names in order; `"options?"` for one that can be left out (it has a default value in the code, or stands in `[ ]` in the JSDoc); `"...files"` for a rest.
 - `gives`: a sentence, or, when the function gives an object, each name of that object with a sentence. An export that is no function has no `params`.
 - `events`, only if it sends some: `{ "<name>": "<when, and what is in it>" }`. `phone`: `[]` when a phone proves nothing more.
@@ -77,7 +77,7 @@ each(import.meta.url, ({ test, load, native }) => {
 - Time: `t.mock.timers`, or a fake `performance`.
 - The code came from an app: prove that it does the same there (`docs/plans/en/four-originals.mjs` does it for `random`).
 
-**5. The check.** `node engines/check.mjs` looks at the rules, the types and the interface tests. `node engines/check.mjs <folder>` does it for engines in another folder; their tests import `../each.mjs`, so copy `each.mjs` into it. A line of the table above, a line in `CHANGELOG.md`, a pull request.
+**5. The check.** `node engines/check.mjs` looks at the rules, the types and the interface tests. `node engines/check.mjs <folder>` does it for engines in another folder; their tests import `../each.mjs`, so copy `each.mjs` into it. Then a line in the table above (the check asks for it), an entry at the top of `CHANGELOG.md` (`## <date> — <what> (no version)`, and a few lines), a pull request.
 
 ## Take one into an app
 ```
@@ -89,7 +89,7 @@ python3 <toolkit>/ui/take.py --check <app>/engines                     # names a
 - It takes the files of a commit (`HEAD`, or `--at <commit>`), so commit the engine first. In an app, take from `main`: a commit of a branch can go away.
 - The engines have a folder of their own, not `lib/`: that is the library, with its own lock.
 - `import { rng } from './engines/random.js';` An app with both files picks one at its start: `Capacitor` in the page, or not.
-- In the gate of the app: `gate/README.md`, "Files from the toolkit in an app" and "The loose type check". The file list of a build or a service worker of the app needs the new files too.
+- In the gate of the app: `gate/README.md`, "Files from the toolkit in an app" and "The loose type check". The file list of a build or a service worker of the app needs the new files too: nothing finds it when you forget.
 - The app tests with a fake that has the names of the interface file.
 - Not needed any more: delete the file and its line in `lock.json`.
 - Windows: `engines/* -text` in `.gitattributes`, or git changes the bytes. TypeScript: `allowJs` in `tsconfig.json`.

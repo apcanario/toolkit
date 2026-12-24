@@ -79,6 +79,10 @@ for (const [what, files, want] of [
   ['one argument more', { 'hum.js': 'export function hum(ms, options, more) {}' }, /takes 3 arguments/],
   ['one argument less', { 'hum.js': 'export function hum() {}' }, /takes 0 arguments/],
   ['a function with no arguments in the interface', { 'hum.json': fn({ params: undefined }) }, /needs `params`/],
+  ['an argument with another name', { 'hum.json': fn({ params: ['time', 'options?'] }) }, /argument 1 is ms/],
+  ['an argument that cannot be left out', { 'hum.json': fn({ params: ['ms?', 'options?'] }) }, /ms has no default value/],
+  ['an argument that can be left out', { 'hum.js': swap(WEB, '{ gap = 40 } = {}', 'options'), 'hum.json': fn({ params: ['ms', 'options'] }) }, /options can be left out/],
+  ['a rest', { 'hum.js': 'export const hum = (ms, ...options) => {};' }, /options is a rest/],
   ['the browser is touched while it loads', { 'hum.js': `const root = document.body;\n${WEB}` }, /does not load where there is no browser/],
   ['a test that runs on one file only', { 'hum.test.mjs': `import { hum } from './hum.js';` }, /does not call each[\s\S]*reads a file of the engine itself/],
 ]) test(`found: ${what}`, async t => assert.match((await checkEngine(join(make(t, files), 'hum'), 'hum')).join('\n'), want));
@@ -93,13 +97,14 @@ for (const [code, want] of [
   [`localStorage.setItem('esc', x);`, /a storage key/], [`localStorage.esc = x;`, /a storage key/], [`localStorage['esc'] = x;`, /a storage key/], [`const KEY = 'esc'; localStorage.getItem(KEY);`, /a storage key/],
   [`const A = 'esc', B = A + 1; localStorage.getItem(B);`, /a storage key/], [`export const read = (key = 'esc') => localStorage.getItem(key);`, /a storage key/], ['const read = key => sessionStorage.getItem(`v1-${key}`);', /a storage key/],
   [`const s = localStorage; s.setItem('esc', x);`, /a storage key/], [`localStorage.clear();`, /clears the whole storage/], [`indexedDB.open('esc', 1);`, /a storage key/], [`caches.open('v1');`, /a storage key/], [`document.cookie = x;`, /a cookie/],
+  [`const nav = navigator.wakeLock;`, /touches navigator while the file loads/], [`const s = globalThis.localStorage;`, /touches localStorage/], [`export const x = { a: document };`, /touches document/],
   [`export const = 1;`, /does not parse/],
 ]) test(`found: ${code}`, () => assert.match(checkCode(code).join('\n'), want));
 
 test('no false alarm', () => {
-  for (const code of [`const g = c.getContext('2d');`, `throw new TypeError('hum: ms is not a number');`, `console.warn('no sound here');`, `'use strict';`, `matchMedia('(prefers-reduced-motion: reduce)');`, `addEventListener('pointerdown', f);`,
+  for (const code of [`const g = c.getContext('2d');`, `throw new TypeError('hum: ms is not a number');`, `console.warn('no sound here');`, `'use strict';`, `const still = () => matchMedia('(prefers-reduced-motion: reduce)');`, `addEventListener('pointerdown', f);`,
     `export const read = key => localStorage.getItem(key);`, `export const openDb = (name, version) => indexedDB.open(name, version);`, `export const keep = (key, x) => localStorage.setItem(key, JSON.stringify(x));`, `x.open('GET', y);`,
-    `// a comment: color: red, font: Inter, 'The sound is off'\n`, 'const w = `${n}px`;', `el.textContent = words;`, `phone.isPluginAvailable('Haptics');`, `const type = 'text/plain';`, `const id = '#stage';`])
+    `// a comment: color: red, font: Inter, 'The sound is off'\n`, 'const w = `${n}px`;', `el.textContent = words;`, `phone.isPluginAvailable('Haptics');`, `const type = 'text/plain';`, `const id = '#stage';`, `const has = typeof navigator !== 'undefined';`, `const o = { screen: 1 }; o.location;`, `export const f = () => navigator.wakeLock;`])
     assert.deepEqual(checkCode(code), [], code);
   assert.deepEqual(checkCode(`import { hum } from './hum.js';`, 'hum.js'), []);
   assert.match(checkCode(`import { hum } from '@capacitor/haptics';`, 'hum.js').join(), /imports @capacitor/);

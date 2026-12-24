@@ -82,7 +82,7 @@ python3 <toolkit>/ui/take.py handpan --into lib                 # an instrument:
 python3 <toolkit>/ui/take.py --into lib                         # later: the same parts, at the commit of the clone
 python3 <toolkit>/ui/take.py --check lib                        # names a file that was edited by hand
 ```
-The gate of the app has no clone of the toolkit: a test of ten lines that reads the lock does the same there (`test/lib.test.mjs` of esc). On Windows `lib/* -text` in `.gitattributes`, or git changes the bytes.
+The gate of the app has no clone of the toolkit: a test of ten lines that reads the lock does the same there (`test/lib.test.mjs` of esc). The same for each app, and for `engines/` too: `gate/adopt/taken.mjs`. On Windows `lib/* -text` in `.gitattributes`, or git changes the bytes.
 
 **4. One part, one commit, the proof equal.** Each difference that is meant is a line in `known.json` with its reason.
 

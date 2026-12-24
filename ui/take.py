@@ -68,7 +68,7 @@ def engines_of(names: list[str], clone: Path, commit: str) -> dict[str, str]:
     lost = [n for n in names if f"{ENGINES}/{n}/{n}.js" not in there]
     if lost:
         has = sorted(p.split("/")[1] for p in there if re.fullmatch(rf"{ENGINES}/([^/]+)/\1\.js", p))
-        raise SystemExit(f"take.py: no engine {', '.join(lost)} at {commit[:7]}. There: {', '.join(has) or 'none'}")
+        raise SystemExit(f"take.py: no engine {', '.join(lost)} at {commit[:7]}. There: {', '.join(has) or 'none'}. A file that is not committed does not come")
     return {f"{n}{end}": f"{ENGINES}/{n}/{n}{end}" for n in names for end in (".js", "-native.js") if f"{ENGINES}/{n}/{n}{end}" in there}
 
 

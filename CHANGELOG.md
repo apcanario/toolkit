@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-24 — Step EN: a place for engines (no version)
+- `engines/`: small modules that apps take by copy. `README.md` has the nine rules and how to add, take and change one. `check.mjs` holds them: the files, the interface file against the exports, no package, no colour, no font, no word for a person, no storage key of its own, a type for each argument. `each.mjs` runs one interface test against the web file and the native file, with a fake browser. `check.test.mjs` plants a fault for each rule.
+- `engines/random/`, the first one: `rng(seed)`, `pick`, `shuffle`. `docs/plans/en/four-originals.mjs` runs the code of esc, groovebox, rstr and 4rk4d3 beside it: 12 seeds, 100,000 numbers each, all equal.
+- `ui/take.py --engines <name> --into <app>/engines`: the same lock, in a folder of its own. The commands and locks of `lib/` work as before.
+- For the gate of a plain app, off until it takes them (`gate/README.md`): a loose type check in one line with TypeScript 7.1.2 (`gate/adopt/tsconfig.check.json`), and `gate/adopt/taken.mjs`, which finds a file from the toolkit that was edited in the app.
+- `ui/lib/core.js`: two places that the type check named, and that an app cannot repair in its copy. It does the same as before.
+- New in `devDependencies`: `typescript` 7.1.2 and `acorn` 8.19.2, for the checks only.
+
 ## 2026-12-23 — Step I5: dial, number to drag, fader and meter in all 13 looks, on the switchboard (no version)
 - **Two parts for four things.** `ui/lib/instruments/dial.js` is one value that a finger drags up and down, in three layouts (a dial, a number, a fader), as it works in groovebox; `meter.js` shows a level, holds its peak and costs no layout. New beside groovebox: a fine drag, two taps for the standard value, the wheel on the one with the focus, keys, typing, and the value beside a finger that covers it. Contracts: `dial.json`, `meter.json`.
 - `<look>/instruments/{dial,number-drag,fader}.html` and one `dial.css` for all of them in each look, with no script. Each from the nearest thing that its app really draws (file and line: the first comment of the CSS, and part 8 of `docs/plans/2026-12-23-components.md`). The places, the sizes and the axis are of the part (`ui/lib/instruments/dial.css`), and equal in all looks.
