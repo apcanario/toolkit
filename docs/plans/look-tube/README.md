@@ -18,7 +18,7 @@ After new CSS: `node ui/docs/browsers.mjs --check`. When it is red, build the ta
 
 - Pedro chose direction 2 of `docs/plans/look-scifi-2/page.html`: "a small worn screen with one beam. All is wire in space: what counts is near, the rest is far."
 - The first day was a green plate with blue ink (commit `4b5372a`). Pedro: "Dark and light look drastically different. Should be shade of yellow, burnt sienna, ochre, etc in both". So: one family of colour, the same forms and the same fills in both.
-- He has not approved the new day yet.
+- He approved the look, night and day, on 2026-12-24 at 19:32 UTC. Change no colour without asking him.
 - One difference between the modes is on purpose: near lines are 2.7 px by day and 2 px by night (`--thick`), for a dark line on a light ground looks thinner.
 
 ## What the reviewers said (models, pictures only)
@@ -52,5 +52,16 @@ After new CSS: `node ui/docs/browsers.mjs --check`. When it is red, build the ta
 - The library sets it: the names on the sphere run into marks; the points of the diary stand at uneven places.
 - Very long words overflow the three small choice buttons.
 - The test "a throw, sphere" is red here by chance, on `main` at `26b329a` too (2 of 4 runs).
-- Time of a change of look: 105 ms at CPU 6x, corrected, measured before the ochre day and before the last merge. Not measured again.
+- Time of a change of look, CPU 6x, in turns beside `main` at `81103dd`, one browser, not corrected for a slow container (the middle, in ms). The old looks are not slower with a 15th one:
+
+  | In view | 14 looks on `main` | the same 14 here | `tube` |
+  |---|---|---|---|
+  | the 12 parts | 192 | 189 | 221 |
+  | handpan | 225 | 248 | 344 |
+  | radar | 168 | 153 | 132 |
+  | sphere | 324 | 346 | 561 |
+  | thread | 278 | 264 | 227 |
+  | facets | 147 | 152 | 118 |
+
+  Five samples for each look jump a lot. With 8 to 14 samples and four other looks beside it `tube` is among them: handpan by night 316 (others 279 to 341), by day 221 (179 to 221); sphere by night 267 (268 to 339), by day 314 (290 to 368). The limit of 200 ms is for a runner that is corrected: the CI says it.
 - Not seen: a real phone, Safari, Firefox, a screen reader.
