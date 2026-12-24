@@ -22,12 +22,19 @@ A line is: look, part, mode, state, rule, element, reason. Your look is also com
 | `mode` | light and dark are the same picture | pixels of the tile, and of the open sheet or note |
 | `motion` | with reduced motion something moves: all but opacity, colours and shadows | the transitions and animations that the browser starts in each state |
 | `fit` | words are cut or lie on each other, a control leaves its tile, a long sheet does not scroll, a note covers `--foot`, the field moves when its error shows | boxes at screens of 320, 360, 390, 1000 and 1920 px, in the tiles of the board |
+| `mark size` | the mark of a checkbox or a radio is not 24 to 28 px | its box |
 | `missing` | a file, a part, or an element of a part is not there | the markup against `lib/parts/<part>.html` |
 | `markup words` | the markup has words of its own | |
 | `root selector`, `import`, `k- name`, `network` | `:root`, `html`, `body`; `@import` or a file outside the folder; a name of the old kit; a request | the files, and each request of the page |
 | `state write` | `front.js` writes ARIA, `value`, `hidden`, `open`, the focus | its text, and what changes when it starts |
 | `alike` | more than 80 % of the styles of a part are those of another look | box, border, radius, shadow, font, spacing, display of each element of the contract. Colour does not count, nor what the browser gives to both |
 | `contract`, `library style` | the check does not know a state of `lib/parts/*.json`; `lib.css` has a look | |
+
+**The parts of a form** (select, checkbox, radio, link, danger, search, alert, table) stand in a tile over the whole width of a phone, and are drawn in `components.css` or in `plain.css` beside it. What the rules above ask of them more:
+- `state`: on, off and some of them are three pictures in grey. The four signs of an alert have four forms. The act of a danger has another edge, corner or shadow than the way back. A link in a text has a line under it, one that leaves the site has a sign, and there is a rule for `:visited`: a browser does not say if it is drawn, so the check looks at `[data-visited]`.
+- `fit`: the act of a danger stands 12 px or more after the way back. In a table the head and the first column stay when the box scrolls, no row shows through them, and numbers stand at the right.
+- `hit size`: the words of a checkbox count as its place, and a link in a text has the height of its line.
+- It does not see the open list of a select: that is the browser's.
 
 **Same on purpose.** A state that a look does not draw has a line in `app.toml`. The key is part and state, or part and `mode`. A focus mark cannot be left out. A line that nothing needs is a fault.
 

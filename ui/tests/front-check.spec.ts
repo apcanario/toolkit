@@ -10,6 +10,7 @@ import { alike, check, contract, lineFor, sift } from '../front-check.mjs';
 const TIDY = fileURLToPath(new URL('front-check/tidy', import.meta.url)), TOOL = fileURLToPath(new URL('../front-check.mjs', import.meta.url));
 type Change = [file: string, from: string | RegExp | null, to: string]; // from null: a line more, or a new file
 const css = (from: string | RegExp | null, to: string): Change => ['components.css', from, to];
+const plain = (from: string | RegExp | null, to: string): Change => ['plain.css', from, to];
 const script = (body: string, stop = ''): Change => ['front.js', null, `export function start(root) {\n${body}\nreturn () => { ${stop} };\n}\n`];
 
 function copy(dir: string, changes: Change[], name = 'planted') {
@@ -88,6 +89,26 @@ const PLANTED: [string, string, Change[], string[], RegExp][] = [
   // what is missing
   ['a part with no markup', 'row,card', [], ['missing / row'], /markup\/row\.html is not there/],
   ['an element of a part that is missing', 'row', [['markup/row.html', '<span data-el="meta"></span>', '']], ['missing / row'], /2 of data-el="meta", the part has 3/],
+  // the parts of a form
+  ['some of them like all of them', 'checkbox', [plain(/\.box\[type="checkbox"\]:indeterminate \{.*\n/, '.box[type="checkbox"]:indeterminate { background: var(--mark); } .box[type="checkbox"]:indeterminate::before { background: currentColor; clip-path: polygon(6% 54%, 20% 40%, 40% 60%, 80% 16%, 94% 30%, 40% 88%); }\n')], ['state / checkbox / no colour'], /on and some of them are one picture/],
+  ['some of them that nobody draws', 'checkbox', [plain(/\.box\[type="checkbox"\]:indeterminate \{.*\n/, '')], ['state / checkbox / some of them', 'state / checkbox / no colour'], /off and some of them are one picture/],
+  ['a mark of 16 px', 'radio', [plain('width: 24px; height: 24px; margin: 0; color: var(--on)', 'width: 16px; height: 16px; margin: 0; color: var(--on)')], ['mark size / radio / rest'], /16 by 16 px, not 24 to 28/],
+  ['a mark with a weak edge', 'radio', [plain('background: var(--ground); border: 2px solid var(--edge); border-radius: 6px;', 'background: var(--ground); border: 2px solid var(--soft); border-radius: 6px;')], ['contrast / radio / rest'], /edge of the field/],
+  ['words that are no place to tap', 'radio', [plain('min-height: 44px; }\n.box {', 'min-height: 30px; }\n.box {')], ['hit size / radio'], /30 px, not 44 by 44/],
+  ['chosen is not drawn on a radio', 'radio', [plain('.box:checked { background: var(--mark); } .box:checked::before {', '.box:none::before {')], ['state / radio / chosen'], /same as at rest/],
+  ['a link in a text with no line', 'link', [plain('text-decoration: underline 1px; }', 'text-decoration: none; }')], ['state / link / hover', 'state / link / rest'], /no line under it/],
+  ['a visited link like a new one', 'link', [plain('.link:is(:visited, [data-visited]) { color: var(--ink); }', '')], ['state / link / rest', 'state / link / visited'], /no rule for :visited/],
+  ['a link that leaves the site like the others', 'link', [plain(/ \.link\[rel~="external"\]::after \{.*\n/, '\n')], ['state / link / rest'], /leaves the site has no sign/],
+  ['a danger like the way back', 'danger', [plain('.act { border: 4px double var(--ink); border-radius: 0; }', '.act { color: var(--mark); }')], ['state / danger / rest'], /form of the way back/],
+  ['a danger beside the way back', 'danger', [plain('justify-content: space-between; gap: 14px; }', 'gap: 14px 6px; }')], ['fit / danger / rest'], /stands 6 px from the way back/],
+  ['a fault with the sign of a warning', 'alert', [['markup/alert.html', /(<path d="M12 1\.5[^"]*"\/>)([\s\S]*)<path d="M7\.4[^"]*"\/>/, '$1$2$1']], ['state / alert / fault'], /the form of warning/],
+  ['an alert with no sign', 'alert', [['markup/alert.html', /<svg[\s\S]*?<\/svg>/, '']], ['missing / alert / info'], /has no sign/],
+  ['a head with no ground', 'table', [plain('.grid thead th { padding: 0; background: var(--soft); }', '.grid thead th { padding: 0; background: rgb(0 0 0 / .08); }')], ['fit / table / scrolled'], /show through the head/],
+  ['a head that goes with the rows', 'table', [plain(null, '.grid thead th { position: static; }')], ['fit / table / scrolled'], /the head (goes away|is not there)/],
+  ['names with no ground', 'table', [plain(null, '.grid tbody th { background: none; }')], ['fit / table / scrolled'], /show through the first column/],
+  ['numbers at the left', 'table', [plain(null, '.grid td[data-number] { text-align: left; }')], ['fit / table / rest'], /does not stand at the right/],
+  ['a column that is sorted like the others', 'table', [plain(/\.grid \[aria-sort\] button::after.*\n/, '')], ['state / table / sorted up', 'state / table / sorted down'], /same as at rest/],
+  ['a clear button that is too small', 'search', [plain('width: 44px; height: 44px; padding: 0; color', 'width: 28px; height: 28px; padding: 0; color')], ['hit size / search'], /28 by 28 px/],
   ['words in the markup', 'row', [['markup/row.html', '<ul', 'Today<ul']], ['markup words / row'], /Today/],
 ];
 
@@ -145,14 +166,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 12 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 20 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 12]);
+  expect([said.faults, said.parts.length]).toEqual([[], 20]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

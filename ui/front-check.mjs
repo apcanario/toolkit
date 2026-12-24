@@ -359,7 +359,7 @@ async function plain(tab, part, clip) {
     // the rows go under the head and under the names: what is there must not change when the box scrolls
     await tab.page.setViewportSize(SCREEN); await tab.do('size', 260, 200);
     for (const [name, x, y] of [['the head', 0, 60], ['the first column', 60, 0]]) {
-      await tab.do('scroll', x, y ? 1 : 0);
+      await tab.do('scroll', x ? 1 : 0, y ? 1 : 0);
       const at = await tab.do('stays', name === 'the head' ? 'head' : 'names');
       if (!at) { say('fit', 'scrolled', `${name} is not there`, 'grid'); continue; }
       const before = await tab.shot(grow(at, 0));

@@ -1,6 +1,6 @@
 # ui/lib, ui/fronts, ui/concepts and the switchboard
 
-One library that knows what a part does, one folder per app that knows how it looks, one page that shows both. The plan: `docs/plans/2026-12-22-ui-library.md`. Twelve parts, and one look for each folder in `ui/fronts/` (a real app) and in `ui/concepts/` (a playground system: no app has it); `ui/gallery/board.json` has the order of the looks, of the concepts and of the parts.
+One library that knows what a part does, one folder per app that knows how it looks, one page that shows both. The plan: `docs/plans/2026-12-22-ui-library.md`. Twenty parts, and one look for each folder in `ui/fronts/` (a real app) and in `ui/concepts/` (a playground system: no app has it); `ui/gallery/board.json` has the order of the looks, of the concepts and of the parts.
 
 ```
 python3 ui/gallery/front_tokens.py                        # the tokens of each look, from its app
@@ -21,11 +21,22 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 | pager | counts, words, an end that keeps the focus | `data-at` |
 | field | ties label, hint and error; shows the error when the person leaves the field | the browser's validity |
 | toast | live region, one at a time, a time that stops on focus | native popover |
+| select | the label, the hint and the error, as the field | the browser's validity |
+| checkbox | the one that leads the others (`data-all`): some of them | native `checked`, `indeterminate` |
+| search | the button that empties it; the number that is found is said | the native value, `hidden` |
+| table | sorts by a head; the box scrolls and has a name (`table.css`: its layout) | `aria-sort` |
+| radio, link, danger, alert | no code: native elements and a contract file | |
 | card, row | no code: a contract file only | |
 
-**Which part, and when not.** `<part>.guide.json` beside the contract: what the part is for, when to take another one, what the app must bring, and an example that works when it is copied. `node ui/guide-check.mjs` checks it. How to write one: `ui/guide.md`. tabs and handpan have theirs; the others are in `ui/guide-known.json`.
+**Which part, and when not.** `<part>.guide.json` beside the contract: what the part is for, when to take another one, what the app must bring, and an example that works when it is copied. `node ui/guide-check.mjs` checks it. How to write one: `ui/guide.md`. Each part has one.
 
 **What may come in.** A standard part: two apps need it, or one app and a WAI-ARIA pattern. An instrument (`instruments/`, a part that no form has: the first is `handpan`): one app is enough, and it worked in that app first. Its contract and the list: `docs/plans/2026-12-23-components.md`.
+
+**The parts of a form** are native elements, and the library has code only for what the browser does not do. `lib/` of an app gets `select.js`, `checkbox.js`, `search.js` and `table.js` with `table.css`; for a radio, a link, a danger or an alert there is nothing to take, and `take.py` says so.
+- **What a browser owns stays its own:** the open list of a select, the arrows in a set of radios, what was visited. A select is always read only for the browser (`:read-only`), so a rule for read-only fields hits it too: each look puts it right.
+- **What is in a select or in a table is the app's:** options, rows, heads. In the markup of a look both are one empty place, and the board leaves their insides alone. A look draws a table by its elements (`th`, `td`, `thead button`).
+- **A danger says it with its form, its words and its place, not with red:** in ten looks the red has another job. It has a form that no other control of the look has, the verb and the thing in its words, and stands last and apart. The first lines of `plain.css` say how, for each look: `docs/plans/fix-f/danger.md`.
+- To play: `docs/plans/fix-f/form.html`, one form in each look.
 
 **The instruments.** `ui/lib/instruments/` is the behaviour, `<look>/instruments/<part>.{html,css,js}` the drawing: all looks have the handpan, the touch pad, the harmony pad, the dial, the number, the fader with its meter, the step grid and the queued switch. On the switchboard they are a group of their own after the parts (`"instruments"` in `ui/gallery/board.json`), with one switch for the sound of the page, off at the start. To play all of them: `docs/plans/i2/handpans.html` and `docs/plans/i4/pads.html` (the `build.py` beside each writes it). `frames.js` has the one loop in which a drawing runs, and says if a person wants less motion.
 - **The places and the gestures belong to the part, and a look never changes them.** The layout is a file of the part, `ui/lib/instruments/handpan.css`, one for all looks: the round pan of esc. A field never moves, grows or shrinks, not at rest and not in a hit. A look decides the material, the colour, the line, the type, the light, what is drawn in a field and round the pan, and how a hit shows. A hit is quiet: at its field, thin, and gone soon.
