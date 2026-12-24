@@ -32,7 +32,7 @@ const tones = (page: Page) => page.evaluate(() => Math.round((window as any).ton
 const theme = (page: Page, name: string) => page.locator(`#themes [value="${name}"]`);
 const near = (page: Page) => page.locator('#instruments').evaluate(e => e.scrollIntoView({ block: 'start' }));
 const fields = (page: Page) => page.locator('#played [data-el="field"]');
-const ALL = ['handpan', 'touch-pad', 'harmony-pad', 'dial', 'number-drag', 'fader'], PADS = ALL.slice(1, 3), DIALS = ALL.slice(3);
+const ALL = ['handpan', 'touch-pad', 'harmony-pad', 'dial', 'number-drag', 'fader', 'step-grid', 'queued-switch'], PADS = ALL.slice(1, 3), DIALS = ALL.slice(3, 6);
 /** What is dressed: the class of each instrument, in the order of the board. */
 const dress = (page: Page) => page.locator('#played [data-cell] > [data-part]').evaluateAll(all => all.map(p => p.className).join(' | '));
 const classIn = (look: string, name: string) => JSON.parse(readFileSync(new URL(`site/${look}/look.json`, OUT), 'utf8')).instruments[name].html.match(/^<div data-el="[\w-]+" class="([^"]*)"/)![1] as string;
@@ -63,8 +63,9 @@ for (const width of [390, 1440]) test(`a group after the standard parts; each lo
     await fields(page).nth(4).click();
     await expect(fields(page).nth(4), look).toHaveAttribute('data-hit', 'hand');
     // each has its own root, and in it the styles of the look and of itself alone: a class of one pad is no rule for the other
-    const own = await page.locator('#played [data-cell]').evaluateAll(all => all.map(c => (c.getRootNode() as ShadowRoot).adoptedStyleSheets.map(s => [...s.cssRules].map(r => r.cssText).join(''))));
-    expect([own.length, new Set(own.map(s => s.length)).size, new Set(own.flat()).size - own[0].length], `${look}: one sheet of each is its own, and the three layouts of the dial have one`).toEqual([6, 1, 3]);
+    // (what is out of sight is dressed a moment later, and two looks can have one class for a tile: so it is asked again)
+    const own = () => page.locator('#played [data-cell]').evaluateAll(all => { const own = all.map(c => (c.getRootNode() as ShadowRoot).adoptedStyleSheets.map(s => [...s.cssRules].map(r => r.cssText).join(''))); return [own.length, new Set(own.map(s => s.length)).size, new Set(own.flat()).size - own[0].length]; });
+    await expect.poll(own, `${look}: one sheet of each is its own, and the three layouts of the dial have one`).toEqual([8, 1, 5]);
     for (const pad of PADS) {
       const found = await surface(page, pad).evaluate((s: HTMLElement) => {
         s.scrollIntoView({ block: 'center' }); // the bar of a phone lies over the foot of the page
@@ -201,6 +202,19 @@ test('the handpan in all looks: each tile is its look and plays, one mode for al
   await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);
   await page.getByRole('button', { name: 'All parts', exact: true }).click();
   await expect(page.locator('#played')).toBeInViewport();
+});
+
+for (const width of [390, 1440]) test(`from an address with a part, the way back stops at its tile, also from the foot of the list, at ${width} px`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 844 });
+  for (const part of ['handpan', 'number-drag', 'queued-switch']) {
+    await page.goto(`${FILE}?part=${part}`);
+    await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#played')).toBeVisible();
+    const seen = await page.locator(`#played [data-cell="${part}"]`).evaluate(cell => { const r = cell.getBoundingClientRect(), bar = document.getElementById('bar')!.getBoundingClientRect(), low = bar.top > 100; return { top: r.top >= (low ? 0 : bar.bottom - 1), foot: r.bottom <= (low ? bar.top : innerHeight) + 1 }; });
+    expect(seen, part).toEqual({ top: true, foot: true });
+  }
 });
 
 for (const [pad, name] of [['touch-pad', 'Touch pad'], ['harmony-pad', 'Harmony pad']]) test(`the ${name.toLowerCase()} in all looks: each tile is its look, with all its words, and plays alone; one mode for all, and the way back`, async ({ page }) => {

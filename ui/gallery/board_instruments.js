@@ -40,6 +40,8 @@ export const listen = at => { const id = ++roots; at.addEventListener('partchang
 /** The cell of an instrument, for a copy. */
 export const cellOf = name => boxes[name]?.shadowRoot.querySelector('[data-cell]');
 export const isPlayed = name => names.includes(name);
+/** The tile of an instrument, with its name under it. */
+export const tileOf = name => boxes[name]?.parentElement;
 
 if (root && names.length) {
   // each has a shadow root of its own: a look has one style sheet for each, and a class of one must not change another
@@ -47,7 +49,7 @@ if (root && names.length) {
   FULL.replaceSync('[data-cell] { height: 100%; }');
   for (const name of names) {
     const item = document.createElement('div'), box = document.createElement('div'), cell = document.createElement('div'), slot = document.createElement('slot');
-    item.style.cssText = 'display:grid;grid-template:minmax(0,1fr) 24px/minmax(0,1fr);gap:6px;min-width:0;contain:strict';
+    item.style.cssText = 'scroll-margin-top:64px;display:grid;grid-template:minmax(0,1fr) 24px/minmax(0,1fr);gap:6px;min-width:0;contain:strict';
     cell.dataset.cell = slot.name = name;
     cell.innerHTML = instruments.bare[name];
     box.attachShadow({ mode: 'open' }).append(cell);

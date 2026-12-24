@@ -2238,6 +2238,8 @@ const listen = at => { const id = ++roots; at.addEventListener('partchange', e =
 /** The cell of an instrument, for a copy. */
 const cellOf = name => boxes[name]?.shadowRoot.querySelector('[data-cell]');
 const isPlayed = name => names.includes(name);
+/** The tile of an instrument, with its name under it. */
+const tileOf = name => boxes[name]?.parentElement;
 
 if (root && names.length) {
   // each has a shadow root of its own: a look has one style sheet for each, and a class of one must not change another
@@ -2245,7 +2247,7 @@ if (root && names.length) {
   FULL.replaceSync('[data-cell] { height: 100%; }');
   for (const name of names) {
     const item = document.createElement('div'), box = document.createElement('div'), cell = document.createElement('div'), slot = document.createElement('slot');
-    item.style.cssText = 'display:grid;grid-template:minmax(0,1fr) 24px/minmax(0,1fr);gap:6px;min-width:0;contain:strict';
+    item.style.cssText = 'scroll-margin-top:64px;display:grid;grid-template:minmax(0,1fr) 24px/minmax(0,1fr);gap:6px;min-width:0;contain:strict';
     cell.dataset.cell = slot.name = name;
     cell.innerHTML = instruments.bare[name];
     box.attachShadow({ mode: 'open' }).append(cell);
@@ -2288,14 +2290,14 @@ if (root && names.length) {
   button.addEventListener('click', () => button.setAttribute('aria-pressed', sound(!sound())));
   for (const type of ['pointerup', 'keydown']) addEventListener(type, wake, true);
 }
-return { draw, listen, cellOf, isPlayed };
+return { draw, listen, cellOf, isPlayed, tileOf };
 })();
 const $board_compare = (() => {
 // One part in all looks beside each other: a tap on the name of a part. The tiles are copies of the live part, each in a shadow root of its
 // own with the sheets of its look and the library on it, all in one mode. A tap on the name of a look opens the board in that look.
 const { mount } = $core;
 const { after, asked, cellsOf, dress, invented, load, lock, now, sheets, stay, want, worn } = $board;
-const { cellOf, draw, isPlayed, listen } = $board_instruments;
+const { cellOf, draw, isPlayed, listen, tileOf } = $board_instruments;
 
 const view = document.getElementById('compare');
 if (view) {
@@ -2380,7 +2382,7 @@ if (view) {
     delete page.dataset.compare;
     page.removeAttribute('data-compare-played');
     // after a reload the place is not known any more: then it is the tile
-    if (from === null) (isPlayed(part) ? document.getElementById('instruments') : host.shadowRoot.querySelector(`[data-item="${part}"]`)).scrollIntoView({ block: 'nearest' }); else scrollTo(0, from);
+    if (from === null) (tileOf(part) ?? host.shadowRoot.querySelector(`[data-item="${part}"]`)).scrollIntoView({ block: 'nearest' }); else scrollTo(0, from);
     captions[part].querySelector('button').focus({ preventScroll: true });
     stay();
   }
