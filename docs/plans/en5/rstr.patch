@@ -1,6 +1,6 @@
 rstr (apcanario/rstr) on the engine file-out of step EN5: a proof, made on a8109bb. In a clone of rstr:
     python3 <toolkit>/ui/take.py --engines file-out --into src/engines     from main of the toolkit, after the merge: file-out.js, random.js (the same bytes), lock.json
-    git apply --index <toolkit>/docs/plans/en5/rstr.patch                  the rest: Save, Share and the question in App.tsx, and one plant that follows the code
+    git apply --index <toolkit>/docs/plans/en5/rstr.patch                  the rest: Save, Share and the question in App.tsx, one plant that follows the code, and the import that makes the gate see a hand edit
     npm run front && npm run front -- plant
 The `try` of Share stays: files() throws when a file cannot be made, and without it the sheet would stay busy.
 The session writes the changelog and the board of rstr; they are not in this patch.
@@ -58,3 +58,15 @@ index 851bfae..cbc01c3 100644
    { name: 'a second tap on Save makes the files again', files: app('data-testid="save" disabled={busy}', 'data-testid="save"'), feel: ['export: Save, two files'] },
    // ---- the parts of the library ----
    { name: 'Escape leaves a sheet open', files: sheet("e.key === 'Escape'", "e.key === 'Esc'"), feel: ['sheet: Escape'] },
+diff --git a/tests/taken.test.ts b/tests/taken.test.ts
+index 2d9e55c..695e542 100644
+--- a/tests/taken.test.ts
++++ b/tests/taken.test.ts
+@@ -3,6 +3,7 @@ import { expect, test } from 'vitest';
+ // named here so that a change of a taken file or of a lock runs this test (the gate follows imports)
+ import engines from '../src/engines/lock.json';
+ import lib from '../src/lib/lock.json';
++import '../src/engines/file-out.js';
+ import '../src/engines/random.js';
+ import '../src/lib/core.js';
+ import '../src/lib/sheet.js';
