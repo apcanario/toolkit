@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-mode="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sci-fi, three new directions</title>
+<link rel="icon" href="data:,">
+<style>/*FONTS*/ :root { --hull: url(/*HULL*/); --dust: url(/*DUST*/); }
+/*CSS*/</style>
+</head>
+<body>
+<header>
+  <h1>Pick 1, 2 or 3</h1>
+  <p id="mine">/*ANSWER*/</p>
+  <p>All parts work: press, turn, slide, type. One model drives the three. Every small number is computed from a control.</p>
+</header>
+<div id="bar" role="toolbar" aria-label="View">
+  <a href="#ring" aria-label="Direction 1, rings">1</a><a href="#tube" aria-label="Direction 2, tube">2</a><a href="#rain" aria-label="Direction 3, rain">3</a>
+  <button id="mode" aria-pressed="false">Day</button><button id="again">Wake up</button>
+</div>
+<main>
+  <section id="ring"><div class="say"><h2><b>1</b> Rings</h2><p>One centre. Each ring is one number, and what turns, turns at your tempo.</p></div><div class="look ring"></div></section>
+  <section id="tube"><div class="say"><h2><b>2</b> Tube</h2><p>A small worn screen with one beam. All is wire in space: what counts is near, the rest is far.</p></div><div class="look tube"></div></section>
+  <section id="rain"><div class="say"><h2><b>3</b> Rain</h2><p>The light falls through signs that stand still. A control is where the light stops.</p></div><div class="look rain"></div></section>
+</main>
+<footer><p>Nothing is built before you pick. Day is its own drawing in each: lines on the sky, ink on a lit plate, dark rain on white.</p></footer>
+<script>/*JS*/
+for (const look of ['ring', 'tube', 'rain']) { const host = document.querySelector('.look.' + look); for (const k of KINDS) tiles.push(new Tile(look, k, host)); }
+document.fonts.load('300 20px "Look Saira"').then(() => document.fonts.load('400 20px "Look Plus"')).finally(() => { for (const t of tiles) { t.size(); eye.observe(t.el); } sync(); setMode('night'); setTimeout(LOOKS.rain.ready, 600); });
+let wide = innerWidth; addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; for (const t of tiles) t.size(); ask(); } });
+const $ = id => document.getElementById(id);
+$('mode').onclick = () => { const d = mode !== 'day'; setMode(d ? 'day' : 'night'); $('mode').setAttribute('aria-pressed', d); };
+$('again').onclick = () => again();
+calm.onchange = () => { S.motion = !calm.matches; sync(); ask(); };
+</script>
+</body>
+</html>
