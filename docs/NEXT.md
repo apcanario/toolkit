@@ -1,7 +1,7 @@
 # Next
 
 **The six engines of esc (2026-12-24, step EN2):** `engines/` now has `clock`, `sound-start`, `stage`, `haptics`, `pitch`, `wake-lock` beside `random`. No release, no tag.
-- esc: after the merge, `python3 ui/take.py --into <esc>/engines` from `main` moves its lock to a commit that has all seven. Only `lock.json` changes.
+- esc: after the merge, `python3 ui/take.py --into <esc>/engines` from `main` moves its lock to a commit that has all seven. Only `lock.json` changes. Today that lock names `random.js` only, so `--check` in esc names the other seven files.
 - rdr can take six of them (not `random`). The sketch of the whole app is in esc: `docs/plans/esc-1/rdr.mjs`. Here: `docs/plans/en2/rdr.test.mjs`, which the CI does not run.
 - Not seen: a real phone, above all the wake lock of the phone app and the sound after a call.
 
