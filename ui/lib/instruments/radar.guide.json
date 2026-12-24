@@ -1,0 +1,41 @@
+{
+  "part": "radar",
+  "is": "A round loop with dots that turn on rings, and marks on the rim that a person turns on and off to say where a dot sounds.",
+  "use_when": [
+    {"say": "a loop repeats, and a person decides at which places of it something happens", "seen": "rdr main.js: a tap on the rim turns one of eight trigger bars on or off, line 153, at db0bd61"},
+    {"say": "more things turn at the same time, each at its own speed, and one wants to see how they meet", "seen": "rdr screen.js: draw(), rings with dots that turn at their own speeds, at db0bd61"}
+  ],
+  "not_when": [
+    {"say": "each row has its own steps", "instead": "step-grid", "why": "a mark is for all rings; a grid has a step for each row"},
+    {"say": "a person hits a thing and it sounds", "instead": "handpan", "why": "a mark is on or off and makes no sound itself"},
+    {"say": "a person sets one value on a round scale", "instead": "dial", "why": "a radar holds a set of marks and no value"},
+    {"say": "the places are answers of a form", "instead": "choice", "why": "a ring round a list of answers says that they repeat, and they do not"}
+  ],
+  "app_gives": [
+    "the clock and the frame: call draw(part) in it, for the part never draws by itself",
+    "where each dot is now, and which dot was struck when",
+    "a name for the radar and one for each mark",
+    "what a mark does, in the listener of partchange"
+  ],
+  "words": [
+    "a mark has a number or a time in its name: it is all that a screen reader has to tell one from the other",
+    "no word on the rings: the drawing is the reading"
+  ],
+  "examples": [
+    {"name": "four rings and eight marks", "good": true, "markup": "radar.loop.html", "why": "it turns, and after the first touch each dot that passes a mark that is on makes a tone"},
+    {"name": "marks with no name", "good": false, "markup": "radar.nameless.html", "why": "a screen reader says \"button\" for each mark, and nobody knows which one is on"}
+  ],
+  "access": [
+    "each mark is a native button, so the keyboard, a switch and a screen reader can turn it",
+    "a finger needs no aim: the nearest mark counts, so the marks can be drawn small",
+    "the dots and the hits are for the eye alone. An app that needs them for all must say them in words",
+    "not tested: a person with a screen reader on a phone, who searches the rim with a finger. The marks take no touch, so they can be found by a swipe and perhaps not by the place"
+  ],
+  "limits": [
+    "no sound and no clock of its own",
+    "the marks are at equal distances",
+    "where the browser has no container units (Chromium under 105) or no sin() in CSS (under 111) the focus mark is not at its place; a tap still is"
+  ],
+  "related": ["bloom", "strip", "step-grid", "handpan"],
+  "status": {"state": "trial", "since": "74218b8", "reviewed": null}
+}

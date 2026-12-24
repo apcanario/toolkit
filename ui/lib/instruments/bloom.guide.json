@@ -1,0 +1,41 @@
+{
+  "part": "bloom",
+  "is": "Lines that move through stages of time, past a playhead in the middle; a tap picks a stage, and a line when one is near.",
+  "use_when": [
+    {"say": "more values go together from one state to the next, and a person wants to see where each one goes", "seen": "rdr screen.js: drawBloom(), eight voices that glide from chord to chord, at db0bd61"},
+    {"say": "a person picks one state, or one line in it, to change it with controls beside the drawing", "seen": "rdr main.js: edit() and editUI(), the editor of the stage that was tapped, at db0bd61"}
+  ],
+  "not_when": [
+    {"say": "a person draws or drags the lines", "instead": "touch-pad", "why": "a tap here only picks; it moves nothing"},
+    {"say": "things are on or off at a time, with nothing between", "instead": "step-grid", "why": "a line says that there is a way from one value to the next"},
+    {"say": "only the values of this moment count", "instead": "strip", "why": "a strip has no time"},
+    {"say": "the lines are numbers of the past that a person reads", "instead": "none", "why": "a chart has axes with words, and the library does not have it yet"}
+  ],
+  "app_gives": [
+    "the clock and the frame: call draw(part) in it, for the part never draws by itself",
+    "the value of each line at any time, as a function",
+    "a name for the part, for a stage and for a line, and the word for none",
+    "what can be done with the stage that is picked: the part changes nothing"
+  ],
+  "words": [
+    "the name of the first range is what a stage is (\"Stage\", \"Chord\", \"Day\"), one word",
+    "the word for no line says what is picked then: \"all\" of the stage, not \"0\""
+  ],
+  "examples": [
+    {"name": "three chords and three voices", "good": true, "markup": "bloom.glide.html", "why": "the lines move and sound after the first touch, and both ranges have a name and words"},
+    {"name": "ranges with no words", "good": false, "markup": "bloom.wordless.html", "why": "a screen reader says \"0\" when nothing is picked, and never how many there are"}
+  ],
+  "access": [
+    "what a tap picks is in two native ranges, so the keyboard and a screen reader pick the same things",
+    "the ranges are not to be seen: the look must draw what is picked, and the focus on the part",
+    "the way of a line is for the eye alone. An app that needs it for all must say the values in words beside it",
+    "not tested: a person with a screen reader on a phone"
+  ],
+  "limits": [
+    "six stages are in view, no more and no fewer",
+    "all stages have one length",
+    "lines nearer than 14 px to each other: the nearest one is picked, and a thumb cannot always say which; the keyboard can"
+  ],
+  "related": ["radar", "strip", "touch-pad", "step-grid"],
+  "status": {"state": "trial", "since": "74218b8", "reviewed": null}
+}
