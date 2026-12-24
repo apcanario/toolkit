@@ -16,7 +16,9 @@ import take  # noqa: E402
 LIB = Path(__file__).resolve().parent / "lib"
 
 
-class Take(unittest.TestCase):
+class Clone(unittest.TestCase):
+    """A toolkit with a few parts in one commit, and an app with nothing."""
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -43,6 +45,8 @@ class Take(unittest.TestCase):
             self.take(*parts, **more)
         return str(stop.exception)
 
+
+class Take(Clone):
     def test_the_files_of_the_commit_and_the_form_of_the_lock(self):
         (self.clone / "ui" / "lib" / "core.js").write_text("not committed")
         self.take("slider", "choice", "sheet")
@@ -123,6 +127,81 @@ class Take(unittest.TestCase):
             self.assertLessEqual(set(re.findall(r"from '(.+?)'", part.read_text("utf-8"))), {"./core.js"}, part.name)
         for part in LIB.glob("instruments/*.js"):
             self.assertLessEqual(set(re.findall(r"^import .* from '(.+?)'", part.read_text("utf-8"), re.M)), {"../core.js", "./frames.js"}, part.name)  # the loop is no part: it comes with each instrument
+
+    def app(self, parts):
+        """An app that took parts before there were engines: its lock is written here, in the form of that day, and not by take.py."""
+        self.into.mkdir(parents=True)
+        for n in parts:
+            (self.into / n).write_bytes((LIB / n).read_bytes())
+        lines = ",\n".join(f'    "{n}": "{hashlib.sha256((LIB / n).read_bytes()).hexdigest()}"' for n in parts)
+        text = f'{{\n  "repo": "apcanario/toolkit",\n  "path": "ui/lib",\n  "commit": "{self.commit}",\n  "files": {{\n{lines}\n  }}\n}}\n'
+        (self.into / "lock.json").write_bytes(text.encode())
+        return text
+
+    def test_a_lock_from_before_the_engines_works_with_each_command(self):
+        for parts in (["core.js", "choice.js", "sheet.js", "slider.js", "lib.css"], ["core.js", "tabs.js", "lib.css"]):       # those of esc and of rdr
+            with self.subTest(parts=parts):
+                self.into = self.into.parent / f"lib{len(parts)}"
+                text = self.app(parts)
+                self.assertEqual(take.check(self.into), [])
+                self.take()
+                self.assertEqual((self.into / "lock.json").read_text("utf-8"), text, "the same commit: not a byte is new")
+                self.take(*(Path(n).stem for n in parts if n not in ("core.js", "lib.css")))
+                self.assertEqual((self.into / "lock.json").read_text("utf-8"), text)
+                (self.into / parts[1]).write_text("mine")
+                self.assertEqual([b.split(". ")[0] for b in take.check(self.into)], [f"{parts[1]}: edited by hand"])
+                self.assertIn(parts[1], self.refused())
+
+
+class Engines(Clone):
+    """The same for engines/: one folder in the app, one lock, and the parts of the library beside it are not touched."""
+
+    def setUp(self):
+        super().setUp()
+        self.into = self.into.parent / "engines"
+        self.commit = self.engine({"random/random.js": b"r1\n", "random/random.json": b"{}", "random/random.test.mjs": b"", "wake-lock/wake-lock.js": b"w1\n", "wake-lock/wake-lock-native.js": b"n1\n", "check.mjs": b""})
+
+    def engine(self, files):
+        for name, body in files.items():
+            (self.clone / "engines" / name).parent.mkdir(parents=True, exist_ok=True)
+            (self.clone / "engines" / name).write_bytes(body)
+        return self.save({})
+
+    def names(self):
+        return sorted(p.name for p in self.into.iterdir())
+
+    def test_the_files_and_the_lock(self):
+        self.take("random", engines=True)
+        want = {"repo": "apcanario/toolkit", "path": "engines", "commit": self.commit, "files": {"random.js": hashlib.sha256(b"r1\n").hexdigest()}}
+        self.assertEqual((self.into / "lock.json").read_text("utf-8"), json.dumps(want, indent=2) + "\n")
+        self.assertEqual(self.names(), ["lock.json", "random.js"])
+        self.assertEqual(take.check(self.into), [])
+
+    def test_one_more_engine_comes_beside_those_that_are_there_with_its_native_file(self):
+        self.take("random", engines=True)
+        new = self.engine({"random/random.js": b"r2\n"})
+        lock = self.take("wake-lock")                    # the lock says that it is a folder of engines
+        self.assertEqual((lock["commit"], list(lock["files"])), (new, ["random.js", "wake-lock.js", "wake-lock-native.js"]))
+        self.assertEqual((self.into / "random.js").read_bytes(), b"r2\n")
+        self.assertEqual(take.check(self.into), [])
+        self.assertEqual(self.take()["files"], lock["files"], "again, from the lock")
+
+    def test_an_edit_by_hand_is_found_and_not_written_over(self):
+        self.take("random", "wake-lock", engines=True)
+        (self.into / "wake-lock-native.js").write_text("mine")
+        (self.into / "own.js").write_text("")
+        self.assertEqual([b.split(". ")[0] for b in take.check(self.into)], ["wake-lock-native.js: edited by hand", "own.js: not in the lock"])
+        self.engine({"random/random.js": b"r2\n"})
+        self.assertIn("wake-lock-native.js", self.refused())
+        self.assertEqual((self.into / "random.js").read_bytes(), b"r1\n")
+
+    def test_the_wrong_name_and_the_wrong_folder(self):
+        self.assertIn("no engine clock", self.refused("clock", engines=True))
+        self.assertIn("There: random, wake-lock", self.refused("clock", engines=True))
+        self.assertIn("Say --engines", self.refused("random"))
+        self.assertFalse(self.into.exists())
+        self.take("tabs")
+        self.assertIn("a folder of their own", self.refused("random", engines=True))
 
 
 if __name__ == "__main__":

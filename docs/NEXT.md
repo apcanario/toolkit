@@ -6,6 +6,11 @@
 - The portfolio takes it with its next copy of `ui/`: `rcl` has no `live` and no `source`, its case is `brain`, and the switch bar has ten apps (`--below`, `--few`).
 - Not seen: a real phone, a screen reader. The tenth app has no digit key.
 
+**Engines (2026-12-24, step EN):** `engines/README.md` is the guide, `random` the first engine. Next: esc, in one run (part 7 of `docs/plans/2026-12-23-stacks.md`): pictures, the loose type check (`gate/README.md`), seven engines (`random` is there: clock, sound start, stage, haptics, pitch and wake lock are not), library parts. Then rdr takes six of them with no change.
+- Two changes wait for Pedro's yes: `docs/plans/en/ci.patch` (engines/ in the list of the CI; then delete `ui/engines.test.mjs`, which brings its tests in until that day) and `docs/plans/en/guard-copies.patch` (the guard finds an edited file from the toolkit in each repo; until then `gate/adopt/taken.mjs` in the tests of the app does it).
+- esc takes `lib/` again before its type check: `core.js` had an error that an app cannot repair. In its proof nothing may change.
+- Not seen: an engine in a real app; the native file of an engine on a phone.
+
 **Stacks and engines (2026-12-23, step T1, a plan):** `docs/plans/2026-12-23-stacks.md`, page `docs/plans/t1/stacks.html`. Pedro answers its five questions (part 8). Then: one toolkit session for `engines/` and `take.py` for a second folder; then esc, in one run (pictures, loose type check, engines, library parts); then rdr.
 - Not verified: no stack was installed or run; no phone. The error counts of the type check are of TypeScript 6.0.2.
 

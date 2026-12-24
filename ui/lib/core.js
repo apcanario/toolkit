@@ -57,7 +57,7 @@ export function rove(items, on) {
   for (const item of items) set(item, 'tabindex', item === stop ? 0 : -1);
 }
 const valueOf = item => item.getAttribute('value') ?? item.dataset.value ?? (item.id || item.textContent.trim());
-export function pick(group, item, root, { items, state, many }) {
+export function pick(group, item, root, { items, state, many = false }) {
   if (isOff(item) || (!many && is(item, state))) return;
   const value = valueOf(item), on = !many || !is(item, state), focused = item === root.activeElement, id = group.id, go = send(group, { value, on, item });
   if (redrawn(group, item, id, root, focused, now => all(now, items).find(i => valueOf(i) === value)) || !go) return;
@@ -104,7 +104,7 @@ export function mount(root = document) {
     // an output outside the part: its words are of the part that has its `for`
     const spoken = out => { if (out) round(root.getElementById(out.getAttribute('for'))); };
     for (const r of records) {
-      const at = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+      const at = /** @type {any} */ (r.target.nodeType === 1 ? r.target : r.target.parentElement);
       round(at);
       spoken(at?.closest('output[for]'));
       for (const node of r.addedNodes) if (node.nodeType === 1) { added.add(node); within(node, 'output[for]').forEach(spoken); }
