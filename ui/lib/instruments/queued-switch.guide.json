@@ -1,0 +1,50 @@
+{
+  "part": "queued-switch",
+  "is": "On or off, but not yet: a tap chooses, one sees that it waits, and it turns at the next bar (measure) of the music.",
+  "use_when": [
+    { "say": "a voice comes in or goes out on the beat, and the tap can come early", "seen": "groovebox src/ui/tabs/InstrumentTab.tsx: InstToggle(), a Toggle that says \"Next bar\" while it waits, at 762b969" },
+    { "say": "some voices wait for the same bar, and each says so", "seen": "groovebox src/ui/desk.ts: padLabel(), \"switching on the next bar\", for each instrument of a section, at 762b969" }
+  ],
+  "not_when": [
+    { "say": "it can turn at once", "instead": "switch", "why": "a wait with no reason looks like a fault" },
+    { "say": "it is one of some named values, and it can count at once", "instead": "choice", "why": "this part knows on and off only" },
+    { "say": "it is one of some named values, and it waits for the bar", "instead": "none", "why": "no part has it. The app shows what waits beside a choice, refuses its change, and makes it at the bar" },
+    { "say": "it waits for a person who taps Save", "instead": "native:input[type=checkbox]", "why": "nobody knows when that is: a bar comes by itself, and soon" },
+    { "say": "it waits for a server", "instead": "button", "why": "a button has aria-busy for work that takes a time that nobody knows" },
+    { "say": "an instrument sounds on some steps of the bar only", "instead": "step-grid", "why": "a switch is for the whole instrument" }
+  ],
+  "app_gives": [
+    "the clock: call bar(part) at each bar line. All that wait turn together",
+    "what is heard: in the listener of partchange, only when phase is \"turn\"",
+    "the clock stands still: then call bar(part) after the event, in a microtask, or the switch waits for ever",
+    "the three words, data-words=\"Off|On|Next bar\", and a name for each switch",
+    "a place with a height: 56 px and more for each switch",
+    "an end: stop the clock and the sound when the part leaves the page",
+    "a sign of the clock near it, a light or a count, so that a person sees how long it takes"
+  ],
+  "words": [
+    "the word for the wait says for what: \"Next bar\", and not \"Pending\"",
+    "the name is the voice: \"Bass\""
+  ],
+  "examples": [
+    { "name": "two voices that come in on the bar", "good": true, "markup": "queued-switch.voices.html", "why": "a click counts to the bar, and one hears that the voice comes on beat 1" },
+    { "name": "settings that wait for Save", "good": false, "markup": "queued-switch.bad-save.html", "why": "the wait has no end that a person can see: these are boxes to tick in a form" }
+  ],
+  "access": [
+    "each is a switch: a screen reader says what is on now, and that it waits",
+    "a second tap before the bar takes the wait back",
+    "when it turns, the name and the new word are said, also when the focus is somewhere else",
+    "waiting looks different from on and from off with no colour"
+  ],
+  "limits": [
+    "little use yet: one public app has it, with code of its own. So it is a trial",
+    "on and off only: no named values",
+    "it does not say how long it waits",
+    "with many that turn at the same bar a screen reader says each of them",
+    "the setInterval of the example is not a clock for music: engines/clock looks ahead",
+    "the looks are not tested from right to left",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["switch", "step-grid", "choice"],
+  "status": { "state": "trial", "since": "0390c7e", "reviewed": null }
+}

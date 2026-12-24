@@ -15,6 +15,7 @@ const NAMED = new Set(`aliceblue antiquewhite aqua aquamarine azure beige bisque
   orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver
   skyblue slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen currentcolor canvastext`.split(/\s+/));
 const COLOUR = /#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)\(/i;
+export const SYNTAX = 2020; // the newest syntax and library of an engine: README.md says it, with the Chrome that has it
 const FONT = /\bfont(?:-family)?\s*:|\b(?:sans-serif|serif|monospace|system-ui|cursive)\b|\d(?:px|em|rem|pt)\s+["']?[a-z]/i;
 const TEXT = /^(?:textContent|innerText|innerHTML|outerHTML|title|placeholder|alt|ariaLabel|ariaDescription|ariaValueText|ariaRoleDescription)$/;
 const TEXT_ATTR = /^(?:title|placeholder|alt|aria-(?:label|description|valuetext|roledescription))$/;
@@ -35,6 +36,7 @@ const holds = (n, yes) => { for (const [k] of walk(n)) if (yes(k)) return true; 
 export function checkCode(code, web) {
   let tree;
   try { tree = parse(code, { ecmaVersion: 'latest', sourceType: 'module', locations: true }); } catch (e) { return [`does not parse: ${e.message}`]; }
+  try { parse(code, { ecmaVersion: SYNTAX, sourceType: 'module' }); } catch (e) { return [`newer than ES${SYNTAX}, so an old WebView does not load it: ${e.message}`]; }
   const bad = [], say = (n, what) => bad.push(`${n.loc.start.line}: ${what}`), nodes = [...walk(tree)];
 
   // a name that holds text of the engine itself: const KEY = 'x', or a default value
@@ -156,12 +158,12 @@ export async function checkEngine(dir, name) {
   return bad;
 }
 
-/** Strict: each argument has its JSDoc type. Loose: what a plain app runs (gate/adopt/tsconfig.check.json) finds nothing in its copy. */
+/** Strict: each argument has its JSDoc type, and nothing of the language is newer than SYNTAX. Loose: what a plain app runs (gate/adopt/tsconfig.check.json) finds nothing in its copy. */
 export function checkTypes(files) {
   if (!files.length) return [];
   if (!existsSync(TSC)) return ['TypeScript is not installed: run npm ci in the toolkit'];
   return [true, false].flatMap(strict => {
-    const got = spawnSync(process.execPath, [TSC, '--ignoreConfig', '--allowJs', '--checkJs', '--noEmit', '--strict', String(strict), '--target', 'es2024', '--module', 'esnext', '--moduleResolution', 'bundler', '--lib', 'es2024,dom,dom.iterable', '--types', '', '--pretty', 'false', ...files], { encoding: 'utf8' });
+    const got = spawnSync(process.execPath, [TSC, '--ignoreConfig', '--allowJs', '--checkJs', '--noEmit', '--strict', String(strict), '--target', 'es2024', '--module', 'esnext', '--moduleResolution', 'bundler', '--lib', `es${strict ? SYNTAX : 2024},dom,dom.iterable`, '--types', '', '--pretty', 'false', ...files], { encoding: 'utf8' });
     return got.status === 0 ? [] : [`types (${strict ? 'strict' : 'loose'}):\n${(got.stdout + got.stderr + (got.error ?? '')).trim()}`];
   });
 }

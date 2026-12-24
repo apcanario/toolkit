@@ -247,6 +247,34 @@ def files_check():
     return bad
 
 
+def taken_check(data):
+    """The files that the toolkit's take.py brought: each is still the one of the lock.json beside it."""
+    bad, again = [], "put it back from git. A change goes in apcanario/toolkit, then take it again (ui/take.py; a look: template/tasks.py)"
+    for lock in sorted(set(git("ls-files", "-z", "-co", "--exclude-standard", "--", "lock.json", "**/lock.json").split("\0")) - {""}):
+        text, folder = read(lock), pathlib.Path(lock).parent
+        try:
+            got = json.loads(text)
+        except ValueError:                            # broken, as after a merge: only its text says whose it is
+            got = {"repo": "apcanario/toolkit"} if re.search(r'"repo"\s*:\s*"apcanario/toolkit"', text) else {}
+        if not isinstance(got, dict) or got.get("repo") != "apcanario/toolkit":        # of another tool
+            continue
+        files = got.get("files")
+        if not files or not isinstance(files, dict):
+            bad.append((lock, f"{lock} is broken or names no file: {again}"))
+            continue
+        for name, want in files.items():
+            path = folder / name
+            if not path.resolve().is_relative_to(folder.resolve()):                    # it is not read
+                bad.append((lock, f"{lock} names {name}, outside its folder: {again}"))
+                continue
+            body = path.read_bytes() if path.is_file() else None                       # bytes: a look has fonts
+            if body is None or want not in [hashlib.sha256(b).hexdigest() for b in (body, body.replace(b"\r\n", b"\n"))]:
+                bad.append((path.as_posix(), f"{path.as_posix()} is {'missing' if body is None else 'edited by hand'}, says {lock}: {again}"))
+    hidden = sum(in_data(where, data) for where, _ in bad)
+    return [said for where, said in bad if not in_data(where, data)] + \
+        [f"{hidden} fault(s) in copies from the toolkit in the data folders (paths.data): the names are not shown"] * bool(hidden)
+
+
 def job_names(text):
     """The names that GitHub reports: `name:` of the job, else its key."""
     jobs = re.split(r"(?m)^jobs:.*$", text, maxsplit=1)
@@ -373,7 +401,7 @@ def verify(base, ci, skipped=None):
 
     check = prof.get("commands", {}).get("check")
     step("docs", lambda: docs_check(files, prof))
-    step("files", files_check)
+    step("files", lambda: files_check() + taken_check(data))
     if os.path.isdir("backlog"):
         def board():
             out, proc = command([sys.executable, ".agent/board.py", "check"])

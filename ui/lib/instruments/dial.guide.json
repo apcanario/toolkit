@@ -1,0 +1,58 @@
+{
+  "part": "dial",
+  "is": "One amount that a finger drags up and down while something sounds or moves: a knob, a number that one can type too, or a fader.",
+  "forms": [
+    { "name": "dial", "is": "A round knob with a pointer: some of them stand side by side." },
+    { "name": "number", "is": "A large number that one drags up and down, or taps and types." },
+    { "name": "fader", "is": "A level that stands up, with a thumb, and with the meter of its sound beside it." }
+  ],
+  "use_when": [
+    { "say": "some amounts of one sound stand side by side, and a person turns them while it plays", "seen": "groovebox src/ui/tabs/MixTab.tsx: MasterDials(), Filter, Pump and Saturate in one row, at 762b969" },
+    { "say": "a number is found by ear and not known before, and it is always in sight (number)", "seen": "groovebox src/ui/App.tsx: #bpm, the tempo, with useVerticalDrag over 400 px, at 762b969" },
+    { "say": "the levels of some voices stand side by side, each with what sounds now (fader)", "seen": "groovebox src/ui/tabs/MixTab.tsx: WholeMix(), a Fader for each instrument, at 762b969" }
+  ],
+  "not_when": [
+    { "say": "it stands in a list of settings, one to a line", "instead": "slider", "why": "a line shows both its ends, a tap goes there, and each person knows it" },
+    { "say": "a person knows the number and writes it, in a form", "instead": "field", "why": "a field has a hint and an error, and nobody has to find out that one can drag" },
+    { "say": "there are two to five steps, and each has a name", "instead": "choice", "why": "a knob hides the names of the places that it is not on" },
+    { "say": "one finger sets two amounts at the same time", "instead": "touch-pad", "why": "two dials need two fingers" },
+    { "say": "it shows how loud something is, and nobody sets it", "instead": "meter", "why": "a dial asks for a finger" },
+    { "say": "a hit makes a note, and nothing stays", "instead": "handpan", "why": "a dial keeps its value" }
+  ],
+  "app_gives": [
+    "a native input in the surface: a range, or a number for data-form=\"number\", with min, max, step and value. The value in the markup is the standard value, and two taps go back to it",
+    "a name (label), and a unit for a number",
+    "a place with a height: the part fills it. 124 by 174 px is enough for a dial, and with 172 by 222 px it is larger",
+    "a drawing: with no look the surface is an empty box. The boxes data-turn, data-thumb and data-mark move with the value",
+    "what it does, in the listener of partchange, at each step of the drag. The native change comes one time, when the finger is up: save the value there",
+    "the way back: a browser puts old values in after your script. Write autocomplete=\"off\" on the input, or call sync(part) of core.js in pageshow",
+    "for a fader with a meter: the call level() of the meter, as often as the sound changes"
+  ],
+  "words": [
+    "the name is one short word, for it stands on one line over a knob: \"Tone\"",
+    "the value is short too, \"40 %\" or \"Open\": there is place for about eight letters",
+    "the unit of a number is what a person says: \"bpm\""
+  ],
+  "examples": [
+    { "name": "a knob that one hears", "good": true, "markup": "dial.tone.html", "why": "it sounds as long as one turns it, so the ear finds the place" },
+    { "name": "a tempo to drag or to type", "good": true, "markup": "dial.tempo.html", "why": "the number is large, the drag is long, and a tap types it" },
+    { "name": "a knob for three names", "good": false, "markup": "dial.bad-steps.html", "why": "nobody sees that \"Medium\" is there before the knob is on it: three buttons show all of them" }
+  ],
+  "access": [
+    "in it is a native range or a number input: a screen reader says its name and its words, and can change it",
+    "a dial and a fader are heard as a slider that stands up",
+    "the drag is not the only way: the keys go by a step or by a tenth, and they have the standard value too",
+    "a finger that covers the value sees it beside the finger"
+  ],
+  "limits": [
+    "little use yet: one public app has it, with code of its own. So it is a trial",
+    "it does not turn with a circle: up is more, and a person who draws a circle gets nothing useful. Say it in the first help",
+    "a finger on it does not scroll the page: leave room beside it on a phone",
+    "one finger for each dial; a second one on the same dial is not heard",
+    "on a phone the first drag is silent in a page that has not sounded yet: a browser lets it sound when the finger goes up",
+    "the looks are not tested from right to left",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["slider", "touch-pad", "meter"],
+  "status": { "state": "trial", "since": "f35c960", "reviewed": null }
+}
