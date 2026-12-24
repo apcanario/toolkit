@@ -1,7 +1,7 @@
 // The page: one beat and its switches in all looks, and one week plan. A step that one turns in one look is turned in all of them, for it is one song. The clock and the sound are of this page alone.
 const { mount } = $core, { now } = $grid, { bar } = $queue, root = document.documentElement;
 const hosts = [...document.querySelectorAll('.host')], seen = new Set(), parts = new Map(), SONG = { beat: null, switches: null, week: null }, STEPS = 8, TEMPO = 104, LENGTH = 30 / TEMPO;
-const all = (el, selector) => [...el.querySelectorAll(selector)], stepsOf = part => all(part, '[data-el="row"]').map(row => all(row, '[data-el="step"]')), itemsOf = part => all(part, '[data-el="item"]'), is = (el, state) => el.getAttribute(state) === 'true';
+const all = (el, selector) => [...el.querySelectorAll(selector)], stepsOf = part => all(part, '[data-el="row"]').map(row => all(row, '[data-el="step"]')), itemsOf = part => all(part, '[data-el="channel"]'), is = (el, state) => el.getAttribute(state) === 'true';
 const readSteps = part => stepsOf(part).map(row => row.map(s => is(s, 'aria-pressed'))), readItems = part => itemsOf(part).map(i => ({ on: is(i.querySelector('button'), 'aria-checked'), waiting: i.dataset.waiting }));
 for (const host of hosts) {
   const at = host.shadowRoot, grid = at.querySelector('[data-part="step-grid"]'), queue = at.querySelector('[data-part="queued-switch"]'), song = host.dataset.kind;

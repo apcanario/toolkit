@@ -13,7 +13,7 @@ const played = async (width, mode) => {
   const page = await (await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 2, colorScheme: mode })).newPage();
   await page.addInitScript(() => { window.IntersectionObserver = class { observe() {} disconnect() {} }; });
   await page.goto(PAGE); await page.waitForTimeout(700);
-  await page.evaluate(() => { for (const h of document.querySelectorAll('.host[data-kind="beat"]')) { const at = h.shadowRoot; for (const row of at.querySelectorAll('[data-el="row"]')) row.querySelectorAll('[data-el="step"]')[4].setAttribute('data-now', ''); const [, bass, keys] = at.querySelectorAll('[data-el="item"]'); bass.dataset.waiting = 'on'; keys.dataset.waiting = 'off'; keys.querySelector('button').setAttribute('aria-checked', 'true'); for (const i of [bass, keys]) i.querySelector('[data-el="state"]').textContent = 'Next bar'; } });
+  await page.evaluate(() => { for (const h of document.querySelectorAll('.host[data-kind="beat"]')) { const at = h.shadowRoot; for (const row of at.querySelectorAll('[data-el="row"]')) row.querySelectorAll('[data-el="step"]')[4].setAttribute('data-now', ''); const [, bass, keys] = at.querySelectorAll('[data-el="channel"]'); bass.dataset.waiting = 'on'; keys.dataset.waiting = 'off'; keys.querySelector('button').setAttribute('aria-checked', 'true'); for (const i of [bass, keys]) i.querySelector('[data-el="state"]').textContent = 'Next bar'; } });
   await page.waitForTimeout(400);
   return page;
 };

@@ -118,7 +118,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
   });
   test('queued: a tap waits and changes nothing yet, a second tap takes it back, and at the bar all that wait turn', async ({ page }) => {
     await open(page, [SWITCH.replace(/ data-waiting="\w+"/g, '')], { shadow });
-    const state = () => page.evaluate(() => [...(window as any).root.querySelectorAll('[data-el="item"]')].map((i: any) => [i.querySelector('button').getAttribute('aria-checked') === 'true' ? 'on' : 'off', i.dataset.waiting ?? '', i.querySelector('[data-el="state"]').textContent].join(' ')));
+    const state = () => page.evaluate(() => [...(window as any).root.querySelectorAll('[data-el="channel"]')].map((i: any) => [i.querySelector('button').getAttribute('aria-checked') === 'true' ? 'on' : 'off', i.dataset.waiting ?? '', i.querySelector('[data-el="state"]').textContent].join(' ')));
     const tap = (i: number) => page.locator('[data-el="switch"]').nth(i).click(), bar = () => page.evaluate(() => (window as any).bar((window as any).root));
     expect(await state()).toEqual(['on  On', 'off  Off', 'off  Off', 'on  On']);
     await tap(0); await tap(1); await tap(2);
@@ -200,7 +200,7 @@ test('one that comes later works; one that goes away under a finger is let go; a
   await page.mouse.move(b.x, b.y); await page.mouse.up();
   expect((await told(page)).length).toBe(1);
   await page.getByRole('switch', { name: 'Keys' }).evaluate(b => b.setAttribute('aria-checked', 'true'));
-  await expect(page.locator('[data-el="item"]').nth(2).locator('[data-el="state"]')).toHaveText('On');
+  await expect(page.locator('[data-el="channel"]').nth(2).locator('[data-el="state"]')).toHaveText('On');
 });
 test('a row that does not fit has more lines of whole beats, and each step has 44 px or more with no hole beside it', async ({ page }) => {
   const long = (n: number) => `<div data-part="step-grid" data-el="step-grid" data-text="{row} {step}"><div data-el="row"><span data-el="name">Kick</span>${'<button data-el="step"></button>'.repeat(n)}</div></div>`;
@@ -312,7 +312,7 @@ test.describe('all looks', () => {
         await f.move(1, spots[13]);
         expect(await page.evaluate(() => { const w = window as any; return w.boxes() === w.before; }), `${look}: held`).toBe(true);
         await f.up(1);
-        const waits = () => host.locator('[data-el="item"]').nth(1).getAttribute('data-waiting'), was = LOOKS.indexOf(look) % 2 ? 'on' : null;
+        const waits = () => host.locator('[data-el="channel"]').nth(1).getAttribute('data-waiting'), was = LOOKS.indexOf(look) % 2 ? 'on' : null;
         // it is one song: what waits in the look before waits here too, as soon as this one is in view
         await expect.poll(waits, look).toBe(was);
         const tap = await host.evaluate((h: HTMLElement) => { const b = h.shadowRoot!.querySelectorAll('[data-el="switch"]')[1], r = b.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
@@ -365,7 +365,7 @@ test.describe('all looks', () => {
       expect.soft(await share(page, rest, await shot()), `${look}: off`).toBeGreaterThan(0.01);
       await put('[data-part="step-grid"]', 'aria-disabled', false);
       // the four states of one switch, the words taken away: the drawing alone must say it
-      const states: string[] = [], item = host.locator('[data-el="item"]').first();
+      const states: string[] = [], item = host.locator('[data-el="channel"]').first();
       for (const [on, waiting] of [['false', ''], ['true', ''], ['false', 'on'], ['true', 'off']]) { await item.evaluate((i: HTMLElement, [on, waiting]) => { (i.querySelector('[data-el="words"]') as HTMLElement).style.visibility = 'hidden'; if (waiting) i.dataset.waiting = waiting; else delete i.dataset.waiting; i.querySelector('button')!.setAttribute('aria-checked', on); }, [on, waiting]); states.push((await item.screenshot({ scale: 'css' })).toString('base64')); }
       for (let a = 0; a < 4; a++) for (let b = a + 1; b < 4; b++) expect.soft(await share(page, states[a], states[b], true), `${look}: states ${a} and ${b} of a switch`).toBeGreaterThan(0.006);
     }

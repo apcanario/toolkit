@@ -32,7 +32,7 @@ class Steps(unittest.TestCase):
                 # the colours of a look are those of its tokens, but for the black and the white of a light or a shade
                 self.assertNotRegex(css, r":[^;{}]*#[0-9a-fA-F]{3,8}\b(?<!#000)|url\(", look)
                 # the places and the sizes of what a finger holds are of the part
-                self.assertNotRegex(css, r'--step-\w+:|--item-\w+:|data-el="(?:step|switch|row|item)"', look)
+                self.assertNotRegex(css, r'--step-\w+:|--item-\w+:|data-el="(?:step|switch|row|channel)"', look)
                 # what the drawing is made of: a file with a line of the app, or a part of this look by its name
                 first = re.match(r"(?s)/\*.*?\*/", text)[0]
                 self.assertRegex(first, r"github\.com/apcanario/[\w-]+ at [0-9a-f]{7}[\s\S]*:\d+" if look.parent.name in ORDER["looks"] and look.parent.name not in OWN else r"components\.css", look)

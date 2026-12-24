@@ -5,7 +5,7 @@
 //   part.addEventListener('partchange', e => { if (e.detail.phase === 'turn') mute(e.detail.value, !e.detail.on); });   at each bar line of the clock: bar(part)
 import { all, define, give, idOf, isControlled, isOff, named, partOf, send, set, write } from '../core.js';
 
-const PART = 'queued-switch', ITEM = '[data-el="item"]';
+const PART = 'queued-switch', ITEM = '[data-el="channel"]';
 const switchOf = item => named(item, 'switch'), isOn = item => switchOf(item)?.getAttribute('aria-checked') === 'true';
 const valueOf = item => item.dataset.value ?? named(item, 'label')?.textContent.trim();
 const waits = item => item.hasAttribute('data-waiting');

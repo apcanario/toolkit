@@ -25,7 +25,7 @@ def other(step: str):
 
 pads = other("i3")
 pan, board, UI, LIB = pads.pan, pads.board, pads.UI, pads.LIB
-pads.MANY |= {"row", "step", "item"}  # as many as the app has
+pads.MANY |= {"row", "step", "channel"}  # as many as the app has
 ORDER = json.loads((UI / "gallery" / "board.json").read_text("utf-8"))
 LOOKS = [("Apps", [f"fronts/{n}" for n in ORDER["looks"]]), ("Playground systems", [f"concepts/{n}" for n in ORDER["concepts"]])]
 WEEK = ["fronts/ram", "fronts/portfolio", "concepts/minimal"]  # the looks that show the same grid as a week plan
@@ -53,7 +53,7 @@ def week() -> str:
 
 
 def switches() -> str:
-    items = "".join(f'<div data-el="item"><button data-el="switch" type="button" aria-checked="{str(on).lower()}"><i data-lamp></i></button><p data-el="words"><span data-el="label">{n}</span><span data-el="state">{"On" if on else "Off"}</span></p></div>' for n, on in SWITCHES)
+    items = "".join(f'<div data-el="channel"><button data-el="switch" type="button" aria-checked="{str(on).lower()}"><i data-lamp></i></button><p data-el="words"><span data-el="label">{n}</span><span data-el="state">{"On" if on else "Off"}</span></p></div>' for n, on in SWITCHES)
     return f'<div data-part="queued-switch" data-el="queued-switch" data-words="Off|On|Next bar" aria-label="Instruments" style="--items:3">{items}</div>'
 
 
