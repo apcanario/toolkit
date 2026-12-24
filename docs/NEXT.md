@@ -1,6 +1,7 @@
 # Next
 
 **Data sphere and timeline thread (2026-12-24, step I7):** `ui/lib/instruments/sphere.js`, `thread.js`, page `docs/plans/i7/world.html`.
+- **Open from I7, a red test:** on the runner, in Playwright's WebKit with less motion, the ball on the switchboard stays empty after one scrolls to it (`ui/tests/board-instruments.spec.ts`, "the ball and the thread have the garden"). The tile is dressed and filled, and its canvas never gets a size. Not the cause, for it did not help: a size of 0 that is asked again, and an answer of the observer that comes late. WebKitGTK draws it in 15 of 15 cold runs. The red test prints what an observer says of the part, its box and its item. First thing to look at: `eyes` in `sphere.js` watches a part inside a tile with `content-visibility: auto`.
 - Pedro plays the page on a phone: does the ball feel like the one of rcl, is each ball a thing, and which look is the weakest.
 - rcl can take both with `ui/take.py sphere thread`. Its own code has no list for keys and a screen reader; these have one.
 - The portfolio takes the board again: all files of the board together, `board_data.js` is new.
