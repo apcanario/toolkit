@@ -10,6 +10,7 @@ The picture: `all.jpg` (night left, day right). The hand-off: `docs/NEXT.md`. Th
 | `letters.py` | the typeface "Beam", two weights. Needs `fonttools brotli shapely` |
 | `make.sh` | after each change: draw, tokens, board, and the pages of all instruments |
 | `shots.mjs` | the pictures. In a container with its own Chromium: `VERIFY_CHROMIUM=<path>` |
+| `ten.mjs`, `ten.jpg` | the ten parts beside the switchboard, night and day |
 | by hand | `ui/concepts/tube/components.css`, `extra.css`, `instruments/*.css` and `*.js` |
 
 After new CSS: `node ui/docs/browsers.mjs --check`. When it is red, build the table with the data of MDN (its head says how), version 8.1.14.
