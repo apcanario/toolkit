@@ -12,14 +12,14 @@ function sewn(b) {
     for (let s = 0; s <= 120; s++) { const t = s / 120 * TAU, p = [ux * Math.cos(t) + vx * Math.sin(t), uy * Math.cos(t) + vy * Math.sin(t), uz * Math.cos(t) + vz * Math.sin(t)], own = p.reduce((q, v, k) => q + v * mid[i][k], 0); if (mid.every((m, k) => k === i || k === j || m[0] * p[0] + m[1] * p[1] + m[2] * p[2] <= own + 0.015)) run.push(...p); else { if (run.length > 3) seams.push(Float32Array.from(run)); run = []; } }
     if (run.length > 3) seams.push(Float32Array.from(run));
   }
-  balls.set(G, { seams, patch: b.wrap(128, near, Uint8Array) });
+  balls.set(G, { seams, near });
   return balls.get(G);
 }
 export const look = {
   frame(part, b) {
     const { g, R } = b, dark = b.ink('--dark'), pale = b.ink('--pale'), line = b.ink('--line');
     if (!dark) return true; // the colours come with the style sheet
-    const { seams, patch } = sewn(b), off = b.groups.map((_, q) => part.querySelectorAll('button[data-group]')[q]?.getAttribute('aria-pressed') === 'false'), word = ([r, q, s]) => (255 << 24 | s << 16 | q << 8 | r) >>> 0, stock = b.rgb('--pale'), hues = b.groups.map((_, q) => word(off[q] ? stock : b.rgb(`--r${b.role(q)}`))), { list, at } = patch;
+    const { seams, near } = sewn(b), patch = b.map(`ram ${b.groups.length}`, 128, near, Uint8Array), off = b.groups.map((_, q) => part.querySelectorAll('button[data-group]')[q]?.getAttribute('aria-pressed') === 'false'), word = ([r, q, s]) => (255 << 24 | s << 16 | q << 8 | r) >>> 0, stock = b.rgb('--pale'), hues = b.groups.map((_, q) => word(off[q] ? stock : b.rgb(`--r${b.role(q)}`))), { list, at } = patch;
     b.skin((x, y, z) => hues[list[at(x, y, z)]], { cell: 2.5, smooth: false, round: true });
     const seam = (w, colour) => { g.lineCap = g.lineJoin = 'round'; g.lineWidth = w; g.strokeStyle = colour; g.stroke(); };
     g.beginPath(); for (const s of seams) b.line(g, s, true); seam(5, dark);

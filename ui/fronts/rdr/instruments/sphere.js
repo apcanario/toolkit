@@ -12,11 +12,12 @@ export const look = {
     // the furniture: the rim, its ticks, and the line of the hour. It stands
     line(b.ink('--range'), 1, 1, () => { g.arc(0, 0, R * 1.05, 0, TAU); });
     line(b.ink('--tick'), 1, 1, () => { for (let q = 0; q < 72; q++) { const a = q / 72 * TAU, r = R * (q % 6 ? 1.075 : 1.11); g.moveTo(Math.cos(a) * R * 1.05, Math.sin(a) * R * 1.05); g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } });
-    line(b.ink('--range'), 1, 0.8, () => { for (const l of CAGE) b.line(g, l, false); });
+    line(b.ink('--range'), 1, 0.55, () => { for (const l of CAGE) b.line(g, l, false); });
     if (b.links.length) line(tx, 1, 0.2, () => { for (const l of b.links) b.bow(g, l, false); });
     const square = k => (g, x, y, r) => { const s = r * k; g.rect(x - s, y - s, 2 * s, 2 * s); };
     b.dots(g, { front: false, pick: i => b.named[i], shape: square(0.9), paint(g, q, alpha) { g.globalAlpha = Math.min(1, alpha * 1.5); g.fillStyle = tx; g.fill(); } });
-    line(b.ink('--sweep'), 1, 1, () => { for (const l of CAGE) b.line(g, l, true); });
+    line(b.ink('--trigger'), 1, 1, () => { for (const l of CAGE) b.line(g, l, true); });
+    line(tx, 1.6, 0.9, () => g.arc(0, 0, R, 0, TAU)); // the edge of the ball itself
     line(b.ink('--trigger'), 1, 0.9, () => { g.moveTo(0, -R * 1.11); g.lineTo(0, -R * 0.97); g.moveTo(0, R * 1.11); g.lineTo(0, R * 0.97); g.moveTo(-R * 1.11, 0); g.lineTo(-R * 0.97, 0); g.moveTo(R * 1.11, 0); g.lineTo(R * 0.97, 0); });
     b.dust(g, { sides: 'both', colour: () => tx, alpha: (a, i) => b.z[i] < 0 ? Math.min(1, a * 1.5) : a * 0.8 });
     // the tails, a piece of all of one group at a time

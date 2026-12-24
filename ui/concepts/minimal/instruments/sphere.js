@@ -5,6 +5,8 @@ export const look = {
     const { g, R } = b, ink = b.ink('--ink'), paper = b.ink('--paper'), hand = b.ink('--hand');
     if (!ink || !hand) return true; // the colours come with the style sheet
     g.globalAlpha = 1; g.fillStyle = ink; g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill();
+    // the one step of shade, with a hard edge
+    g.globalAlpha = 0.42; g.fillStyle = b.ink('--thin'); g.beginPath(); g.arc(0, 0, R, 0, TAU); g.arc(-R * 0.24, -R * 0.26, R * 1.06, 0, TAU, true); g.save(); g.clip('evenodd'); g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill(); g.restore(); g.globalAlpha = 1;
     // a sign that lies on the ball: narrow to the edge, along the way to the middle
     const narrow = (more, k) => (g, x, y, r, i) => {
       const a = Math.atan2(y, x), l = Math.max(0.42, b.z[i]), c = Math.cos(a), s = Math.sin(a), put = (u, w) => { const p = (u * c + w * s) * l, q = -u * s + w * c; return [x + p * c - q * s, y + p * s + q * c]; };

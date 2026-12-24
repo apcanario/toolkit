@@ -10,7 +10,7 @@ function globe(b) {
   const wide = WIDE * Math.min(1, Math.sqrt(5 / G)), core = b.groups.map((_, i) => { const y = 1 - 2 * (i + 0.5) / G, r = Math.sqrt(1 - y * y), t = i * 2.39996, m = [Math.cos(t) * r, y, Math.sin(t) * r], l = Math.hypot(m[0], m[2]) || 1, u = [m[2] / l, 0, -m[0] / l], v = [m[1] * u[2], m[2] * u[0] - m[0] * u[2], -m[1] * u[0]]; return { m, u, v }; });
   const heights = core.map(({ m, u, v }, i) => STEPS.map(s => line(56, t => { const a = wide * s * coast(i, t) * (1 + (1 - s) * 0.1 * Math.sin(t * 2 + i)), c = Math.cos(a), w = Math.sin(a), p = Math.cos(t) * w, q = Math.sin(t) * w; return m.map((n, k) => n * c + u[k] * p + v[k] * q); })));
   // the tint of a place: the number of the land, and how high it is there
-  const tint = b.wrap(150, (x, y, z) => { let best = 0; core.forEach(({ m, u, v }, i) => { const d = Math.acos(Math.min(1, x * m[0] + y * m[1] + z * m[2])); if (d > wide * 1.4) return; const t = Math.atan2(x * v[0] + y * v[1] + z * v[2], x * u[0] + y * u[1] + z * u[2]), h = 1 - d / (wide * coast(i, t)); if (h > 0 && h * 8 > best % 8) best = (i + 1) * 8 + Math.min(4, h * 5 | 0); }); return best; }, Uint16Array);
+  const tint = ((x, y, z) => { let best = 0; core.forEach(({ m, u, v }, i) => { const d = Math.acos(Math.min(1, x * m[0] + y * m[1] + z * m[2])); if (d > wide * 1.4) return; const t = Math.atan2(x * v[0] + y * v[1] + z * v[2], x * u[0] + y * u[1] + z * u[2]), h = 1 - d / (wide * coast(i, t)); if (h > 0 && h * 8 > best % 8) best = (i + 1) * 8 + Math.min(4, h * 5 | 0); }); return best; });
   lands.set(G, { heights, tint });
   return lands.get(G);
 }
@@ -18,7 +18,7 @@ export const look = {
   frame(part, b) {
     const { g, R } = b, fg = b.ink('--fg'), card = b.ink('--card'), brass = b.ink('--brass');
     if (!fg || !brass) return true; // the colours come with the style sheet
-    const { heights, tint: { list, at } } = globe(b), sea = b.rgb('--sea'), stroke = (colour, width, alpha, draw) => { g.strokeStyle = colour; g.lineWidth = width; g.globalAlpha = alpha; g.beginPath(); draw(); g.stroke(); };
+    const { heights, tint } = globe(b), { list, at } = b.map(`academy ${b.groups.length}`, 150, tint, Uint16Array), sea = b.rgb('--sea'), stroke = (colour, width, alpha, draw) => { g.strokeStyle = colour; g.lineWidth = width; g.globalAlpha = alpha; g.beginPath(); draw(); g.stroke(); };
     // the foot, and the half ring that holds the globe at both ends of its axis
     const lean = 0.41, r = R * 1.075, foot = Math.min(b.H / 2 - 6, r + Math.max(10, R * 0.34)), dark = b.ink('--brass-dark');
     g.lineCap = 'butt'; g.globalAlpha = 1; g.fillStyle = brass; g.strokeStyle = dark; g.lineWidth = 1.2;

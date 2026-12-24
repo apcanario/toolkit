@@ -23,7 +23,7 @@ async function open(page: Page, { shadow = false, attrs = '', width = 360, heigh
   await page.route('http://sphere.test/**', r => {
     const path = new URL(r.request().url()).pathname.slice(1);
     if (path !== 'page.html') return r.fulfill({ contentType: TYPES[path.split('.').pop()!] ?? 'text/plain', body: read(path) });
-    const styles = `<style>${read('lib/instruments/sphere.css')} body { margin: 0; min-height: 300vh } .box { width: ${width}px; height: ${height}px } [data-el="names"] > * { font: 13px/16px sans-serif }</style>`, html = `<div class="box">${BARE.replace('data-part="sphere"', `data-part="sphere" ${attrs}`)}</div>`;
+    const styles = `<style>${read('lib/instruments/sphere.css')} body { margin: 0; min-height: 300vh } .box { width: ${width}px; height: ${height}px } [data-el="names"] > * { font: 13px/16px sans-serif } [data-el="names"] > [data-chosen] { font: 700 19px/25px sans-serif }</style>`, html = `<div class="box">${BARE.replace('data-part="sphere"', `data-part="sphere" ${attrs}`)}</div>`;
     return r.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="en"><meta charset="utf-8"><title>sphere</title>${styles}<main id="host">${shadow ? `<template shadowrootmode="open">${styles}${html}</template>` : html}</main>
       <script type="module">import * as sphere from './lib/instruments/sphere.js'; import { mount } from './lib/core.js'; ${data}
       const host = document.getElementById('host'), root = host.shadowRoot ?? document, part = root.querySelector('[data-part]'); Object.assign(window, { sphere, root, part, DATA, told: [], frames: 0, ball: null });

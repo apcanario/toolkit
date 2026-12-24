@@ -1,7 +1,7 @@
 // rstr: a ball as a dot screen. The grid stands still; what goes round under it makes the dots large and small. The points are the second ink.
-const TAU = Math.PI * 2, GRID = 6.4, tones = new Map();
+const TAU = Math.PI * 2, GRID = 6.4;
 /** How thick the groups are at a place of the ball, 0 to 1. */
-function tone(b) { const G = b.groups.length; if (!tones.has(G)) { const mid = b.groups.map((_, i) => { const y = 1 - 2 * (i + 0.5) / G, r = Math.sqrt(1 - y * y), t = i * 2.39996; return [Math.cos(t) * r, y, Math.sin(t) * r]; }); tones.set(G, b.wrap(96, (x, y, z) => { let far = -1; for (const m of mid) far = Math.max(far, x * m[0] + y * m[1] + z * m[2]); return Math.max(0, Math.min(1, (far - 0.62) / 0.34)); })); } return tones.get(G); }
+function tone(b) { const G = b.groups.length, mid = b.groups.map((_, i) => { const y = 1 - 2 * (i + 0.5) / G, r = Math.sqrt(1 - y * y), t = i * 2.39996; return [Math.cos(t) * r, y, Math.sin(t) * r]; }); return b.map(`rstr ${G}`, 96, (x, y, z) => { let far = -1; for (const m of mid) far = Math.max(far, x * m[0] + y * m[1] + z * m[2]); return Math.max(0, Math.min(1, (far - 0.62) / 0.34)); }); }
 export const look = {
   frame(part, b) {
     const { g, R, m } = b, first = b.ink('--first'), second = b.ink('--second'), type = b.ink('--type'), sheet = b.ink('--sheet');

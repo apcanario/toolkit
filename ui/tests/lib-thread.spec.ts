@@ -86,9 +86,9 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
   test('the order turns round, and what is open and chosen stays', async ({ page }) => {
     await open(page, { shadow });
     await w(page, "thread.select(part, 'a')");
-    await page.getByRole('button', { name: 'From the start' }).click();
+    await page.getByRole('button', { name: 'Oldest first' }).click();
     expect(await rows(page)).toEqual(['2015', '2018', '2019']);
-    await expect(page.getByRole('button', { name: 'From the start' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('button', { name: 'Oldest first' })).toHaveAttribute('aria-pressed', 'true');
     await expect(year(page, 2019)).toHaveAttribute('aria-expanded', 'true');
     await expect(page.locator('[data-item="a"]')).toHaveAttribute('aria-current', 'true');
     expect((await told(page)).at(-1)).toEqual({ phase: 'order', order: 'start', by: 'hand', was: '2019' });
@@ -188,7 +188,8 @@ test.describe('all looks', () => {
       const was = await grey(); await h.locator('[data-open]').nth(1).click(); await page.mouse.move(1, 1); await pause(page, 80); const now = await grey();
       expect.soft(was.filter((v, i) => Math.abs(v - now[i]) > 24).length / was.length, `${look}: open is seen`).toBeGreaterThan(0.08);
     }
-    same(await places());
+    // what stands under the open year is as far down as the letters of the look are high: the two rows over it and the year itself are compared
+    same((await places()).map(p => ({ ...p, at: p.at.slice(0, 8) })));
   });
   for (const mode of ['light', 'dark'] as const) test(`${mode}: each word has 4.5:1, one of 24 px 3:1, also in the chosen day; the mark of the focus is seen`, async ({ page }) => {
     test.setTimeout(90_000);

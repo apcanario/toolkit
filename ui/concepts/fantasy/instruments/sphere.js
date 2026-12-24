@@ -25,14 +25,11 @@ function carve(x, y, z) {
   const n = [x - u[0] * a - v[0] * b, y - v[1] * b, z - u[2] * a - v[2] * b], m = Math.hypot(...n), byte = t => Math.max(0, Math.min(255, Math.round((t / m + 1) * 127.5)));
   return byte(n[0]) << 24 | byte(n[1]) << 16 | byte(n[2]) << 8 | Math.min(255, h * 255);
 }
-let rough, fine, asked = 0;
 export const look = {
-  frame(part, b, still) {
+  frame(part, b) {
     const { g, R, m } = b, flame = b.ink('--flame'), heart = b.ink('--heart'), rim = b.ink('--rim'), soot = b.ink('--soot');
     if (!flame || !soot) return true; // the colours come with the style sheet
-    // a rough carving first, and the fine one some frames later: the first picture does not wait for it
-    if (!fine) { if (rough && ++asked > 3) fine = b.wrap(200, carve, Int32Array); else rough ??= b.wrap(72, carve, Int32Array); }
-    const { list, at } = fine ?? rough, lit = b.rgb('--stone-lit'), deep = b.rgb('--stone-deep'), black = b.rgb('--soot'), night = part.getRootNode().host?.dataset.mode === 'dark';
+    const { list, at } = b.map('fantasy', 200, carve, Int32Array), lit = b.rgb('--stone-lit'), deep = b.rgb('--stone-deep'), black = b.rgb('--soot'), night = part.getRootNode().host?.dataset.mode === 'dark';
     // its shade on the block
     const shade = g.createRadialGradient(R * 0.16, R * 0.2, R * 0.7, R * 0.16, R * 0.2, R * 1.22); shade.addColorStop(0, b.ink('--shade')); shade.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = 1; g.fillStyle = shade; g.beginPath(); g.arc(R * 0.16, R * 0.2, R * 1.22, 0, TAU); g.fill();
     // the light, seen from the ball: it stands still, and the ball turns under it
@@ -58,6 +55,5 @@ export const look = {
       g.globalAlpha = 1; g.fillStyle = soot; g.beginPath(); g.arc(x, y, 13.5, 0, TAU); g.fill(); g.fillStyle = eye; g.beginPath(); g.arc(x, y, 11.5, 0, TAU); g.fill();
     }
     g.globalAlpha = 1;
-    return !fine;
   },
 };

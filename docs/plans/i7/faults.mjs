@@ -16,7 +16,7 @@ export const FAULTS = [
   { name: 'a point at the back takes a tap', file: S, from: 'if (b.z[i] < -0.15 || !isIn(w, i)) continue;', to: 'if (!isIn(w, i)) continue;' },
   { name: 'a group that is away takes a tap', file: S, from: 'if (b.z[i] < -0.15 || !isIn(w, i)) continue;', to: 'if (b.z[i] < -0.15) continue;' },
   { name: 'the event comes after the choice', file: S, from: "if (send(w.part, { phase: 'choose', id: w.points[i].id, point: w.points[i], by })) choose(w, i); };", to: "choose(w, i); send(w.part, { phase: 'choose', id: w.points[i].id, point: w.points[i], by }); };" },
-  { name: 'the names lie over each other', file: S, from: 'to < p.x + p.wide + 6 && to + wide + 6 > p.x && Math.abs(y - p.y) < Math.max(15, high)', to: 'to < p.x + p.wide + 6 && to + wide + 6 > p.x && Math.abs(y - p.y) < 8' },
+  { name: 'the names lie over each other', file: S, from: 'y < p.y + Math.max(15, p.tall) && p.y < y + Math.max(15, tall)', to: 'y < p.y + 8 && p.y < y + 8' },
   { name: 'a name goes out at the edge', file: S, from: 'sides.find(x => x >= 4 && x + wide <= W - 4)', to: 'sides[0]' },
   { name: 'the places are of chance', file: S, from: 'rnd = chance(String(w.points[i].id))', to: 'rnd = Math.random' },
   { name: 'the wheel takes the page', file: S, from: "if (!w || isOff(part) || !(e.ctrlKey || part.getRootNode().activeElement === named(part, 'list'))) return;", to: 'if (!w || isOff(part)) return;' },

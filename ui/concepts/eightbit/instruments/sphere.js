@@ -11,13 +11,11 @@ const wall = (x, y, z) => {
   if (v > 0.79 && (u < 0.33 || u > 0.67)) return 0;
   return Math.abs(u - 0.5) < 0.04 || Math.abs(v - 0.56) < 0.03 ? 4 : 3;
 };
-let house;
 export const look = {
   frame(part, b) {
     const { g, R } = b, ink = b.ink('--ink'), bone = b.ink('--bone'), lamp = b.ink('--lamp');
     if (!ink || !lamp) return true; // the colours come with the style sheet
-    house ??= b.wrap(256, wall, Uint8Array);
-    const word = n => { const [r, q, s] = b.rgb(n); return (255 << 24 | s << 16 | q << 8 | r) >>> 0; }, I = word('--ink'), B = word('--bone'), H = word('--verdigris'), { list, at } = house, r = Math.round(R / U) * U, night = b.dim > 0.5;
+    const word = n => { const [r, q, s] = b.rgb(n); return (255 << 24 | s << 16 | q << 8 | r) >>> 0; }, I = word('--ink'), B = word('--bone'), H = word('--verdigris'), { list, at } = b.map('eightbit', 256, wall, Uint8Array), r = Math.round(R / U) * U, night = b.dim > 0.5;
     // the shade side of the wall is a row of every second dot, in the colour of the street
     g.globalAlpha = 1; g.fillStyle = ink; for (let k = 0; k < 6; k++) { const w = on(R * (0.86 - k * k * 0.012)); g.fillRect(-w + 8, r + 6 + k * U, 2 * w, U); }
     b.skin((X, Y, Z, x, y, z) => {

@@ -164,7 +164,7 @@ function ball(w) {
   const { n } = w, F = () => new Float32Array(n), v = new Float32Array(3), o = {
     g: null, W: 0, H: 0, k: 1, R: 0, zoom: 1, dim: 0, born: 1, slow: 0, still: false, held: false, m: new Float32Array(9), n, x: F(), y: F(), z: F(), r: F(), alpha: F(), group: w.group, groups: w.groups, near: w.near, order: new Uint32Array(n), count: 0, first: 0, chosen: -1, active: -1, links: [], rings: [], sheets: {}, named: Uint8Array.from(w.points, p => +!!p.named), v,
     /** The colours of the look: a custom property as it is on the canvas; the number of the colour of a group, and that colour (--r1 and on); a colour as three numbers. */
-    ink: name => o.inks[name] ??= o.style.getPropertyValue(name).trim(), role: g => w.groups[g].role ?? g + 1, hue: g => o.ink(`--r${o.role(g)}`), rgb: name => parts(o.ink(name)), word: colour => { const [a, b, c] = parts(colour); return c << 16 | b << 8 | a; }, wrap,
+    ink: name => o.inks[name] ??= o.style.getPropertyValue(name).trim(), role: g => w.groups[g].role ?? g + 1, hue: g => o.ink(`--r${o.role(g)}`), rgb: name => parts(o.ink(name)), word: colour => { const [a, b, c] = parts(colour); return c << 16 | b << 8 | a; }, map: (...a) => map(w, ...a), make: (id, work) => make(w, id, work),
     /** Where a point lies on the ball: x, y, z of the ball itself, that never change. */
     placeOf: i => w.at.subarray(3 * i, 3 * i + 3),
     /** Is a point one that the choice leaves bright: the chosen one, one of its links, or any when nothing is chosen. */
@@ -280,11 +280,23 @@ function parts(text) {
   return read.get(text);
 }
 const bins = new Uint8Array(1280), lists = [], bin = at => lists[at] ??= [];
-/** A picture that lies on the ball, for skin(): make(x, y, z) for each place, size x size of them. Its at(x, y, z) is the number of a place in the list. */
-function wrap(size, make, List = Float32Array) {
+/** What a look works out one time: a generator that rests after each piece. It gets 4 ms of a frame, so that a change of look never waits for it. Its result, or undefined until then. */
+const made = new Map(), PIECE = 4;
+function make(w, id, work) {
+  let one = made.get(id);
+  if (!one) made.set(id, one = { steps: work() });
+  if (one.steps) { const from = performance.now(); let next; do next = one.steps.next(); while (!next.done && performance.now() - from < PIECE); if (next.done) { one.result = next.value; one.steps = null; } else w.building = true; }
+  return one.result;
+}
+/** A picture that lies on the ball, for skin(): value(x, y, z) for each place, size x size of them. at(x, y, z) is the number of a place in the list. A coarse one stands in until the fine one is done. */
+function map(w, id, size, value, List = Float32Array) {
+  return make(w, id, () => wrap(size, value, List)) ?? make(w, `${id}, coarse`, () => wrap(40, value, List)) ?? wrapped(40, value, List);
+}
+const wrapped = (...a) => { const steps = wrap(...a); for (;;) { const { done, value } = steps.next(); if (done) return value; } };
+function* wrap(size, value, List) {
   const half = size / 2, at = (x, y, z) => { const l = Math.abs(x) + Math.abs(y) + Math.abs(z); let u = x / l, v = y / l; if (z < 0) { const t = u; u = (1 - Math.abs(v)) * (u < 0 ? -1 : 1); v = (1 - Math.abs(t)) * (v < 0 ? -1 : 1); } return (((v + 1) * half | 0) > size - 1 ? size - 1 : (v + 1) * half | 0) * size + ((u + 1) * half > size - 1 ? size - 1 : (u + 1) * half | 0); };
   const list = new List(size * size);
-  for (let j = 0; j < size; j++) for (let i = 0; i < size; i++) { let u = (i + 0.5) / half - 1, v = (j + 0.5) / half - 1; const z = 1 - Math.abs(u) - Math.abs(v); if (z < 0) { const t = u; u = (1 - Math.abs(v)) * (u < 0 ? -1 : 1); v = (1 - Math.abs(t)) * (v < 0 ? -1 : 1); } const l = Math.hypot(u, v, z); list[j * size + i] = make(u / l, v / l, z / l); }
+  for (let j = 0; j < size; j++) { for (let i = 0; i < size; i++) { let u = (i + 0.5) / half - 1, v = (j + 0.5) / half - 1; const z = 1 - Math.abs(u) - Math.abs(v); if (z < 0) { const t = u; u = (1 - Math.abs(v)) * (u < 0 ? -1 : 1); v = (1 - Math.abs(t)) * (v < 0 ? -1 : 1); } const l = Math.hypot(u, v, z); list[j * size + i] = value(u / l, v / l, z / l); } yield; }
   return { list, at, size };
 }
 
@@ -309,11 +321,12 @@ function step(w, now, dt, calm) {
   return { held, moves: !!w.flight || Math.hypot(...w.v) > 2e-5 || w.turns || w.zoom !== w.goal || w.dim !== dim };
 }
 function project(w, now, calm) {
-  const { ball: b, n, at, size, late, group, off } = w, { m, x, y, z, r, alpha, near } = b, { R } = b, scale = Math.sqrt(w.zoom), shown = calm ? 1 : (now - w.opened) / SHOW, opening = shown < 1, dim = 1 - 0.86 * w.dim;
+  const { ball: b, n, at, size, late, group, off } = w, { m, x, y, z, r, alpha, near, named } = b, { R } = b, scale = Math.sqrt(w.zoom), shown = calm ? 1 : (now - w.opened) / SHOW, opening = shown < 1, dim = 1 - 0.86 * w.dim;
   for (let i = 0, j = 0; i < n; i++, j += 3) {
     const a = at[j], c = at[j + 1], d = at[j + 2], Z = m[6] * a + m[7] * c + m[8] * d, born = opening ? out(clamp((shown - late[i] * 0.55) / 0.45, 0, 1)) : 1;
     x[i] = (m[0] * a + m[1] * c + m[2] * d) * R * born; y[i] = -(m[3] * a + m[4] * c + m[5] * d) * R * born; z[i] = Z;
-    r[i] = size[i] * (Z < 0 ? 0.6 : 0.78 + 0.42 * Z) * scale * born;
+    // a small point at the end of a link is a little larger while one is chosen: a link goes to something
+    r[i] = size[i] * (Z < 0 ? 0.6 : 0.78 + 0.42 * Z) * scale * born * (near[i] && !named[i] ? 1 + 1.1 * w.dim : 1);
     let v = Z < 0 ? 0.2 + 0.12 * (Z + 1) : 0.5 + 0.5 * Z;
     if (!near[i]) v *= dim;
     alpha[i] = off.has(group[i]) ? v * 0.06 : v;
@@ -341,9 +354,11 @@ function tie(w, now, calm) {
 }
 /** How wide a name is, asked for all new ones at once. */
 function measure(w, list) {
-  const fresh = list.filter(i => !w.wide[i]);
+  const fresh = list.filter(i => !w.wide[i]), box = named(w.part, 'names'), c = w.chosen;
+  // the chosen one has letters of its own
+  if (c >= 0 && list.includes(c) && w.large?.i !== c) { const t = Object.assign(document.createElement('span'), { textContent: w.points[c].name }); t.dataset.chosen = ''; box.append(t); w.large = { i: c, wide: t.offsetWidth || 1, high: t.offsetHeight || 16 }; t.remove(); }
   if (!fresh.length) return;
-  const box = named(w.part, 'names'), tags = fresh.map(i => Object.assign(document.createElement('span'), { textContent: w.points[i].name }));
+  const tags = fresh.map(i => Object.assign(document.createElement('span'), { textContent: w.points[i].name }));
   box.append(...tags);
   tags.forEach((t, j) => { w.wide[fresh[j]] = t.offsetWidth || 1; w.high = t.offsetHeight || w.high; });
   for (const t of tags) t.remove();
@@ -358,13 +373,13 @@ function name(w) {
   const placed = [], high = w.high;
   for (const i of list) {
     if (placed.length >= most && !must.has(i)) break;
-    const X = W / 2 + b.x[i], Y = H / 2 + b.y[i], r = b.r[i] + (i === w.chosen ? 15 : 6), wide = w.wide[i], sides = [X + r, X - r - wide];
+    const X = W / 2 + b.x[i], Y = H / 2 + b.y[i], r = b.r[i] + (i === w.chosen ? 15 : 6), own = i === w.chosen && w.large, wide = own ? own.wide : w.wide[i], tall = own ? own.high : high, sides = [X + r, X - r - wide];
     if (w.sides.get(i) === 1) sides.reverse();
-    let to = sides.find(x => x >= 4 && x + wide <= W - 4), y = Y - high / 2;
-    if (must.has(i)) { to ??= clamp(sides[0], 4, W - 4 - wide); y = clamp(y, 2, H - high - 2); } else if (y < 2 || y > H - high - 2) to = undefined;
-    if (to === undefined || placed.some(p => to < p.x + p.wide + 6 && to + wide + 6 > p.x && Math.abs(y - p.y) < Math.max(15, high))) continue;
+    let to = sides.find(x => x >= 4 && x + wide <= W - 4), y = Y - tall / 2;
+    if (must.has(i)) { to ??= clamp(sides[0], 4, W - 4 - wide); y = clamp(y, 2, H - tall - 2); } else if (y < 2 || y > H - tall - 2) to = undefined;
+    if (to === undefined || placed.some(p => to < p.x + p.wide + 6 && to + wide + 6 > p.x && y < p.y + Math.max(15, p.tall) && p.y < y + Math.max(15, tall))) continue;
     w.sides.set(i, +(to < X));
-    placed.push({ i, x: to, y, wide });
+    placed.push({ i, x: to, y, wide, tall });
   }
   for (const [i, tag] of w.tags) if (!placed.some(p => p.i === i)) { tag.remove(); w.tags.delete(i); }
   for (const { i, x, y } of placed) {
@@ -395,7 +410,7 @@ const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   w.last = now; w.W = W;
   const R0 = Math.min(W * 0.4, H * 0.43, 330), beat = w.turns ? 1 + 0.012 * Math.sin(now * 0.0007) : 1;
   if (w.grip !== R0) { w.grip = R0; part.style.setProperty('--sphere-grip', `${Math.round(R0 * 2.2)}px`); }
-  Object.assign(b, { W, H, k: Math.min([2, 1.5, 1.25, 1][w.slow], devicePixelRatio || 1), R: R0 * w.zoom * beat, R0, zoom: w.zoom, dim: w.dim, chosen: w.chosen, active: w.active, still: calm, held: held > 0, slow: w.slow });
+  Object.assign(b, { W, H, k: Math.min([2, 1.5, 1.25, 1][w.fresh ? 3 : w.slow], devicePixelRatio || 1), R: R0 * w.zoom * beat, R0, zoom: w.zoom, dim: w.dim, chosen: w.chosen, active: w.active, still: calm, held: held > 0, slow: w.slow });
   matrix(w);
   const opening = project(w, now, calm);
   tie(w, now, calm);
@@ -405,18 +420,21 @@ const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   const g = b.g ??= canvas.getContext('2d');
   b.style ??= getComputedStyle(canvas); b.inks = {};
   g.setTransform(b.k, 0, 0, b.k, px / 2, py / 2); g.clearRect(-W, -H, 2 * W, 2 * H); g.globalAlpha = 1;
+  // the first frame of a look is a quick one, for a change of look waits for it: less is drawn, and the names come in the next one
+  const quick = w.fresh; b.slow = quick ? 3 : w.slow; w.fresh = w.building = false;
   const more = on.look.frame?.(part, b, calm, now);
-  name(w);
+  if (!quick) name(w);
   pace(w, gap, performance.now() - begun);
-  const goes = moves || opening || more || (!calm && w.chosen >= 0);
+  const goes = moves || opening || more || w.building || quick || (!calm && w.chosen >= 0);
   if (!goes) { w.last = 0; if (w.slow && !held) { w.slow = 0; w.frames = 0; return true; } }
   return goes;
 });
 /** Put the drawing of a look on a part: { frame(part, ball, still, now) }. Gives back off(). */
 export function wear(part, look) {
-  const w = worlds.get(part), fresh = () => { if (w) { w.wide.fill(0); w.tags.clear(); named(part, 'names')?.replaceChildren(); paint(part); } };
+  const w = worlds.get(part), fresh = () => { if (w) { w.wide.fill(0); w.large = null; w.fresh = true; w.tags.clear(); named(part, 'names')?.replaceChildren(); paint(part); } };
   fresh();
-  part.ownerDocument.fonts?.ready.then(fresh);
+  // a face can still be on its way: then the names are measured again. The question alone makes the browser work out the page, so it waits until the change is over
+  setTimeout(() => { const { fonts } = part.ownerDocument; if (part.isConnected && fonts?.status === 'loading') fonts.ready.then(fresh); }, 200);
   return dress(part, look);
 }
 

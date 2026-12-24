@@ -1,6 +1,5 @@
 // wado: a ball wound of cloth. Each belt is a band round the ball; one lies over the other, with a shade at its edge and the rows of its stitches.
 const TAU = Math.PI * 2, BELTS = ['belt-blue', 'belt-brown', 'accent-teal', 'accent-gold', 'belt-black'], TILT = [[0.18, 0.96, 0.2], [0.82, -0.3, 0.5], [-0.42, 0.35, 0.84], [0.62, 0.62, -0.48], [-0.75, 0.6, 0.28]].map(v => { const l = Math.hypot(...v); return v.map(c => c / l); }), WIDE = 0.1;
-let wound;
 // what lies on top at a place: the belt, 0 is the cloth, and how light it is, 0 to 31
 const winding = (x, y, z) => {
   for (let k = 0; k < BELTS.length; k++) { const [a, b, c] = TILT[k], d = a * x + b * y + c * z; if (Math.abs(d) < WIDE) { const row = Math.abs(d) / WIDE; return (k + 1) * 32 + Math.round(26 * (row > 0.86 ? 0.72 : 1) * (Math.abs((row * 4) % 1 - 0.5) < 0.12 ? 0.84 : 1)); } if (Math.abs(d) < WIDE + 0.035) return 17; }
@@ -13,8 +12,7 @@ export const look = {
   frame(part, b) {
     const { g, R } = b, red = b.ink('--accent-red'), white = b.ink('--cloth'), knot = b.ink('--knot');
     if (!red || !white) return true; // the colours come with the style sheet
-    wound ??= b.wrap(200, winding, Uint8Array);
-    const { list, at } = wound, inks = [b.rgb('--cloth'), ...BELTS.map(n => b.rgb(`--${n}`))], round = (x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, TAU); };
+    const { list, at } = b.map('wado', 200, winding, Uint8Array), inks = [b.rgb('--cloth'), ...BELTS.map(n => b.rgb(`--${n}`))], round = (x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, TAU); };
     // it lies on the floor: its shade
     g.save(); g.scale(1, 0.14); const shade = g.createRadialGradient(0, R * 7.7, 0, 0, R * 7.7, R * 0.9); shade.addColorStop(0, 'rgba(0,0,0,.42)'); shade.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = shade; g.fillRect(-R, R * 6.7, 2 * R, R * 2); g.restore();
     b.skin((X, Y, Z, x, y, z) => { const v = list[at(X, Y, Z)], ink = inks[v >> 5], l = (v & 31) / 31 * Math.min(1.04, 0.5 + 0.6 * Math.max(0, -0.42 * x + 0.55 * y + 0.72 * z)); return (255 << 24 | Math.min(255, ink[2] * l) << 16 | Math.min(255, ink[1] * l) << 8 | Math.min(255, ink[0] * l)) >>> 0; }, { cell: 1.8 });
