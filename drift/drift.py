@@ -26,6 +26,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(TOOLKIT / "gate"))
 from gate import glob_re  # noqa: E402  the same globs as the gate
 
+VAULT = "apcanario/personal-assistant-vault"
 ROOT_FILES = ("AGENTS.md", "CLAUDE.md", ".copier-answers.yml", "design/tokens.json", "tools/tokens.mjs", "package.json")
 FOLDERS = (".agent/", ".agents/", ".claude/", ".github/", "scripts/guard/", "scripts/release/", "backlog/")
 HEAD = "## How work runs here"
@@ -142,6 +143,11 @@ def digest(block):
     return hashlib.sha256(block.encode()).hexdigest()[:8]
 
 
+def public(router_text):
+    """The router text as a repo has it: a public repo does not name the private one that holds the process."""
+    return router_text.replace(f"`{VAULT}`", "the vault").replace(VAULT, "the vault")
+
+
 def router_block(agents):
     """The router section of AGENTS.md: from its heading to the next empty line or heading."""
     lines = agents.splitlines()
@@ -189,6 +195,10 @@ def version_of(toolkit):
 
 # what `copier update` renders or runs. The rest of template/ (README, adopt.py, the tests) never reaches a product.
 TEMPLATE = ("copier.yml", "template/files", "template/tasks.py")
+# Of these, what template/carry.py wrote: a new product gets it, an update does not bring it (guard() and release() look at theirs).
+CARRIED = re.compile(r"template/files/(scripts/|\.claude/|\.gitleaks\.toml$|\{% if [^/]* %\}package-lock\.json|\.agent/(gate\.py|board\.py|guard\.lock)$"
+                     r"|\.github/dependabot\.yml$|\.github/workflows/(\{% if kind != '\w+' %\})?(gate|guard|release|design-baselines)\.yml"
+                     r"|\{% if [^/]* %\}(look\{% endif %\}/|\.\{% endif %\}/(lib/|engines/|src/\{% if look == '\w+' %\}(tokens\.css\{% endif %\}$|fonts))))")
 
 
 def template(files, toolkit):
@@ -197,11 +207,11 @@ def template(files, toolkit):
     if not hit:
         return [("template", "template", ".copier-answers.yml names no template commit", "template")]
     have = hit.group(1)
-    got = subprocess.run(["git", "-C", str(toolkit), "diff", "--quiet", have, "HEAD", "--", *TEMPLATE],
+    got = subprocess.run(["git", "-C", str(toolkit), "diff", "--name-only", "-z", "--no-renames", have, "HEAD", "--", *TEMPLATE],
                          capture_output=True, text=True)
-    if got.returncode == 0:
+    if got.returncode == 0 and all(CARRIED.match(n) for n in got.stdout.split("\0") if n):
         return []
-    if got.returncode != 1:
+    if got.returncode:
         raise NotChecked(f"template: the toolkit at {toolkit} does not have commit {have} (clone it with its full history)")
     return [("template", "template", f"template {have} is behind the toolkit's commit", "template")]
 
@@ -695,7 +705,7 @@ def load(path):
     path = pathlib.Path(path).resolve()
     cfg = tomllib.loads(path.read_text(encoding="utf-8"))
     root = (path.parent / cfg.get("root", ".")).resolve()
-    cfg["router_text"] = (root / cfg["router"]).read_text(encoding="utf-8")
+    cfg["router_text"] = public((root / cfg["router"]).read_text(encoding="utf-8"))
     cfg["skills_name"], cfg["skills_tool"] = cfg["skills_tool"], root / cfg["skills_tool"]
     cfg["config_name"] = path.relative_to(root).as_posix() if path.is_relative_to(root) else path.name
     cfg["page_path"] = root / cfg["page"]

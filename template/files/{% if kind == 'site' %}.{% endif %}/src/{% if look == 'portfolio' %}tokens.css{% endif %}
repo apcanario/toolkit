@@ -1,0 +1,9 @@
+/* The names that site.css uses, from look/look.css (the look `portfolio`: colours, ground, type, light and dark). Yours. */
+:root {
+  --text: var(--ink);
+  --quiet: var(--ink);
+  --accent: var(--orange);
+  --line: var(--ink);
+}
+/* A look has the size of its app: a page to read is larger. */
+body { font-size: 1.0625rem; line-height: 1.6; }

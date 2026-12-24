@@ -1,0 +1,20 @@
+{%- set files = [
+  ["clock", "clock.js", "650883821c854419a3a88c4e55d439782729c8d88632157484db77200a12955b"],
+  ["haptics", "haptics.js", "ca24d886bc900e884403dc5b447230298e15c4558d4e665664ba553604c6c444"],
+  ["haptics", "haptics-native.js", "ea609728729f5ba39cb99a3efa6881c7f888b37a045aacfb6acf6bd7081b7cd9"],
+  ["pitch", "pitch.js", "81aa3d2c3ecb39f1fc419c9de654366453246097162fd9eac4ca9f4b3526a6b6"],
+  ["random", "random.js", "3c8560b0b21916527965d204ef01eb06a7a7620f3c9eb3ad3dd9522603cb106d"],
+  ["sound-start", "sound-start.js", "bf8dadfa00c56a12170d766f52c8dbcfd6a5a5363a2be9d8383044f2147c8990"],
+  ["stage", "stage.js", "6da83c50f1043559be7a3f57e2e511fdf4263b7785cc41ca7f4265547d4be4b3"],
+  ["storage", "storage.js", "9dd87032857554fce7a7b27ea9296ef8d6079e1e6a1c27efa85e32fcf6480662"],
+  ["wake-lock", "wake-lock.js", "2e69d591c8a58254f78cafac5f52a55d521d2f8f4500793bfe0f1169fa11f9fa"],
+  ["wake-lock", "wake-lock-native.js", "b5e7979d0632fd5edfe615a78817858bf40779839c0f5ed080839086afd8e2a0"]
+] -%}
+{
+  "repo": "apcanario/toolkit",
+  "path": "engines",
+  "commit": "{{ _copier_conf.vcs_ref_hash }}",
+  "files": {{% for engine, name, sha in files if engine in engines %}
+    "{{ name }}": "{{ sha }}"{{ "" if loop.last else "," }}{% endfor %}
+  }
+}

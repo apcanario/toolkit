@@ -1,0 +1,416 @@
+:root {
+  --c1: #2a7fd0; /** The page's four light slots and two base slots. Here: Lagoon, before the script runs. main.js sets them from the palette the user picks (engine/theme.js). */
+  --c2: #19b3b0;
+  --c3: #35c48e;
+  --c4: #2a7fd0;
+  --b1: #0b3558;
+  --b2: #0f5a4c;
+  --fg: #ffffff;
+  --muted-opacity: 0.82; /** Kit: muted. esc makes quiet text with opacity, not with a colour. */
+  --accent: #c6ffee;
+  --line: rgba(255, 255, 255, 0.34);
+  --line-sunk: rgba(255, 255, 255, 0.14); /** Not in the kit: the edge of a sunk surface is weaker than that of a raised one. */
+  --surface: linear-gradient(145deg, rgba(255, 255, 255, .30), rgba(255, 255, 255, .07));
+  --surface-sunk: linear-gradient(145deg, rgba(3, 35, 50, .36), rgba(255, 255, 255, .10)); /** Not in the kit: the second glass layer, pressed into the page (track, card badge). */
+  --shadow: -6px -6px 16px rgba(190, 255, 245, .14), 9px 13px 26px rgba(3, 30, 45, .48), inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -10px 18px rgba(3, 40, 55, .16);
+  --shadow-sunk: inset 5px 6px 12px rgba(3, 30, 45, .5), inset -4px -4px 10px rgba(200, 255, 245, .16); /** Not in the kit: relief shadow and light of a sunk surface at rest. */
+  --shadow-pressed: inset 5px 6px 12px rgba(3, 30, 45, .55), inset -4px -4px 10px rgba(200, 255, 245, .16); /** Kit: chip-on-shadow. Here also each raised button under a finger. */
+  --scrim: rgba(2, 22, 34, 0.55);
+  --font: "esc/Inter", system-ui, sans-serif;
+  --font-display: "esc/Instrument Serif", serif;
+  --text-s: 12px; /** Three text sizes that repeat; the kit has one, control-size. */
+  --text-m: 13px;
+  --text-l: 15px;
+  --control-weight: 500;
+  --display-weight: 400; /** Not in the kit: the one weight of font-display. */
+  --radius: 16px;
+  --radius-pill: 99px; /** Kit: button-radius, choice-track-radius, tab-radius. */
+  --border: 1px;
+  --gap: 6px;
+  --gap-wide: 12px; /** Not in the kit as a global: the gap between unlike parts of one row. */
+  --page-gap: clamp(8px, 1.7vh, 16px); /** Not in the kit: the gap between the parts of the page, less on a low screen. */
+  --page-width: 440px; /** Kit: sheet-width. The page column has the same width. */
+  --press-scale: 0.96;
+  --disabled-opacity: 0.42;
+  --ease-slide: cubic-bezier(.3, .8, .3, 1); /** Not in the kit: the curve of what slides to a new place. */
+  --time-press: 0.12s; /** SPEC section 8. The kit has motion-release and motion-sheet only. */
+  --time-release: 0.26s;
+  --time-morph: 0.22s; /** Play and pause change into each other. */
+  --time-slide: 0.28s; /** The thumb of the mode bar, the chevron. */
+  --time-state: 0.32s; /** A state or layout change. */
+  --time-palette: 2.5s; /** The cross-fade between palettes; FADE in engine/visual.js is the same. */
+  --focus: #ffffff;
+  --chip-glow: 0 0 12px rgba(160, 255, 230, .7);
+  --slider-glow: 0 0 14px 3px rgba(170, 255, 232, .75), 0 0 4px rgba(255, 255, 255, .9);
+  --surface-calm: linear-gradient(145deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .01));
+  --sheet-light: linear-gradient(145deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .02));
+  --disc: radial-gradient(circle at 34% 26%, rgba(255, 255, 255, .24), rgba(255, 255, 255, .05) 58%, rgba(3, 40, 55, .16));
+  --disc-shadow: -8px -8px 22px rgba(190, 255, 245, .14), 12px 18px 36px rgba(3, 30, 45, .5), inset 0 2px 1px rgba(255, 255, 255, .5);
+  --ring: rgba(220, 255, 245, .8);
+  --lit: rgba(225, 255, 246, .95);
+  --lit-glow: 0 0 30px 6px rgba(180, 255, 235, .45);
+  --on-lit: #07303f;
+  --switch-on: linear-gradient(90deg, #19b3b0, #35c48e);
+  --alert: #ffc49a;
+  --sweep: rgba(220, 255, 245, .5);
+  --time-sweep: 0.4s;
+  --time-step: 0.7s;
+  --chip-on-bg: linear-gradient(145deg, rgba(3, 35, 50, .42), rgba(255, 255, 255, .12));
+  --seg-on-bg: linear-gradient(145deg, rgba(255, 255, 255, .24), rgba(255, 255, 255, .09));
+  --seg-on-shadow: 4px 6px 12px rgba(3, 30, 45, .5), inset 0 1px 0 rgba(255, 255, 255, .55); /** Kit: chip-on-shadow inside .k-seg. */
+  --button-pad: 11px 26px;
+  --card-radius: 24px;
+  --sheet-radius: 30px 30px 0 0;
+  --sheet-height: 92%;
+  --more-radius: 18px;
+  --more-pad: 13px 18px;
+  --slider-fill: rgba(255, 255, 255, 0.85);
+  --slider-track: rgba(3, 35, 50, 0.4);
+  --slider-track-size: 12px;
+  --slider-track-radius: 9px;
+  --slider-track-shadow: inset 3px 4px 8px rgba(3, 30, 45, .5), inset -2px -2px 6px rgba(200, 255, 245, .16);
+  --slider-thumb: radial-gradient(circle at 35% 30%, #fff, #cfeee9);
+  --slider-thumb-size: 30px;
+  --slider-thumb-shadow: 5px 7px 14px rgba(3, 30, 45, .55), -3px -3px 8px rgba(190, 255, 245, .2);
+  --motion-release: var(--time-release) cubic-bezier(.2, .9, .3, 1.2);
+  --motion-sheet: var(--time-state) var(--ease-slide);
+  --chip-on-border: var(--border) solid rgba(255, 255, 255, .18);
+  --slider-thumb-border: var(--border) solid rgba(255, 255, 255, .7);
+}
+:root[data-mode="light"] {
+  --c1: #8cc4f2;
+  --c2: #7fdcd8;
+  --c3: #9fe6c4;
+  --c4: #8cc4f2;
+  --b1: #cfe8f6;
+  --b2: #d2f0e4;
+  --fg: #07303f;
+  --accent: #00594c;
+  --line: rgba(255, 255, 255, 0.9);
+  --line-sunk: rgba(255, 255, 255, 0.55);
+  --surface: linear-gradient(145deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .3));
+  --surface-sunk: linear-gradient(145deg, rgba(6, 74, 96, .13), rgba(255, 255, 255, .4));
+  --shadow: -6px -6px 16px rgba(255, 255, 255, .6), 9px 13px 26px rgba(8, 72, 98, .3), inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -10px 18px rgba(8, 90, 110, .09);
+  --shadow-sunk: inset 5px 6px 12px rgba(8, 66, 90, .28), inset -4px -4px 10px rgba(255, 255, 255, .65);
+  --shadow-pressed: inset 5px 6px 12px rgba(8, 66, 90, .34), inset -4px -4px 10px rgba(255, 255, 255, .65);
+  --scrim: rgba(8, 52, 72, 0.34);
+  --focus: #07303f;
+  --chip-glow: none;
+  --slider-glow: 0 0 14px 3px rgba(20, 160, 150, .5), 0 0 4px rgba(12, 122, 128, .7);
+  --surface-calm: linear-gradient(145deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .3));
+  --sheet-light: linear-gradient(145deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, .2));
+  --disc: radial-gradient(circle at 34% 26%, rgba(255, 255, 255, .85), rgba(255, 255, 255, .3) 58%, rgba(8, 90, 110, .1));
+  --disc-shadow: -8px -8px 22px rgba(255, 255, 255, .7), 12px 18px 36px rgba(8, 72, 98, .28), inset 0 2px 1px rgba(255, 255, 255, .95);
+  --ring: rgba(12, 122, 128, 0.7);
+  --lit: rgba(9, 112, 112, 0.96);
+  --lit-glow: 0 0 26px 4px rgba(20, 160, 150, .4);
+  --on-lit: #ffffff;
+  --switch-on: #0c7a80;
+  --alert: #96281b;
+  --sweep: rgba(255, 255, 255, 0.95);
+  --chip-on-bg: linear-gradient(145deg, rgba(6, 74, 96, .17), rgba(255, 255, 255, .4));
+  --chip-on-border: 1px solid rgba(255, 255, 255, .6);
+  --seg-on-bg: linear-gradient(145deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .55));
+  --seg-on-shadow: 4px 6px 12px rgba(8, 66, 90, .3), inset 0 1px 0 rgba(255, 255, 255, .95);
+  --slider-fill: #0c7a80;
+  --slider-track: rgba(6, 74, 96, 0.2);
+  --slider-track-shadow: inset 3px 4px 8px rgba(8, 66, 90, .3), inset -2px -2px 6px rgba(255, 255, 255, .6);
+  --slider-thumb: radial-gradient(circle at 35% 30%, #fff, #dff3f0);
+  --slider-thumb-border: 2px solid #0c5f6c;
+  --slider-thumb-shadow: 5px 7px 14px rgba(8, 66, 90, .4), -3px -3px 8px rgba(255, 255, 255, .7);
+}
+/* esc: lagoon glass (colour, translucency) with soft relief (depth, shadows). Two materials: raised and sunk. What is chosen
+   sinks and its words glow. A press sinks to .96 and springs back. No backdrop blur. From the app's style.css; the class
+   names are the app's own where it has the part. The tokens: design/ (front_tokens.py). */
+@font-face { font-family: "esc/Inter"; font-weight: 400; font-display: swap; src: url(fonts/inter-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "esc/Inter"; font-weight: 500; font-display: swap; src: url(fonts/inter-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "esc/Instrument Serif"; font-weight: 400; font-display: swap; src: url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "esc/Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2"); }
+
+/* The palette slots are registered, so that one palette fades into the other as in the app (2.5 s) */
+@property --c1 { syntax: "<color>"; inherits: true; initial-value: #2a7fd0; }
+@property --c2 { syntax: "<color>"; inherits: true; initial-value: #19b3b0; }
+@property --c3 { syntax: "<color>"; inherits: true; initial-value: #35c48e; }
+@property --c4 { syntax: "<color>"; inherits: true; initial-value: #2a7fd0; }
+@property --b1 { syntax: "<color>"; inherits: true; initial-value: #0b3558; }
+@property --b2 { syntax: "<color>"; inherits: true; initial-value: #0f5a4c; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+/* the words and the glass change in one step, at the moment when both palettes carry them */
+:root { transition: --fg 0s var(--time-step) allow-discrete, --accent 0s var(--time-step) allow-discrete, --focus 0s var(--time-step) allow-discrete, --surface 0s var(--time-step) allow-discrete, --surface-calm 0s var(--time-step) allow-discrete, --surface-sunk 0s var(--time-step) allow-discrete, --chip-on-bg 0s var(--time-step) allow-discrete, --chip-on-border 0s var(--time-step) allow-discrete, --chip-glow 0s var(--time-step) allow-discrete, --seg-on-bg 0s var(--time-step) allow-discrete, --seg-on-shadow 0s var(--time-step) allow-discrete, --line 0s var(--time-step) allow-discrete, --line-sunk 0s var(--time-step) allow-discrete, --shadow 0s var(--time-step) allow-discrete, --shadow-sunk 0s var(--time-step) allow-discrete, --shadow-pressed 0s var(--time-step) allow-discrete, --sheet-light 0s var(--time-step) allow-discrete, --slider-fill 0s var(--time-step) allow-discrete, --slider-track 0s var(--time-step) allow-discrete, --slider-track-shadow 0s var(--time-step) allow-discrete, --switch-on 0s var(--time-step) allow-discrete, --disc 0s var(--time-step) allow-discrete, --disc-shadow 0s var(--time-step) allow-discrete, --ring 0s var(--time-step) allow-discrete, --lit 0s var(--time-step) allow-discrete, --lit-glow 0s var(--time-step) allow-discrete, --on-lit 0s var(--time-step) allow-discrete,
+    --c1 var(--time-palette), --c2 var(--time-palette), --c3 var(--time-palette), --c4 var(--time-palette), --b1 var(--time-palette), --b2 var(--time-palette); }
+.page, .sheet, .toast { font: 400 var(--text-m)/1.4 var(--font); color: var(--fg); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; user-select: none; }
+i { display: block; pointer-events: none; }
+svg { display: block; pointer-events: none; }
+
+/* A tile is a piece of the lagoon: pools of light over a deep gradient, in another place in each tile. What the app has in
+   its sheet stands on the sheet's glass (calm): the same colours, darker */
+.page {
+  container-type: size; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-width: 0; padding: var(--gap-wide); border-radius: var(--card-radius); overflow: hidden;
+  --base: linear-gradient(170deg, var(--b1), color-mix(in srgb, var(--b1), var(--b2)) 55%, var(--b2));
+}
+.pool-a { background: radial-gradient(90% 60% at 92% 4%, color-mix(in srgb, var(--c1) 80%, transparent), transparent 70%), radial-gradient(80% 60% at 0% 60%, color-mix(in srgb, var(--c2) 62%, transparent), transparent 70%), radial-gradient(90% 50% at 90% 104%, color-mix(in srgb, var(--c3) 74%, transparent), transparent 70%), var(--base); }
+.pool-b { background: radial-gradient(70% 90% at 100% 30%, color-mix(in srgb, var(--c2) 80%, transparent), transparent 72%), radial-gradient(70% 70% at 4% 108%, color-mix(in srgb, var(--c3) 66%, transparent), transparent 70%), radial-gradient(60% 60% at 8% -14%, color-mix(in srgb, var(--c1) 66%, transparent), transparent 70%), var(--base); }
+.pool-c { background: radial-gradient(90% 60% at 10% 0%, color-mix(in srgb, var(--c1) 85%, transparent), transparent 70%), radial-gradient(90% 70% at 100% 50%, color-mix(in srgb, var(--c2) 60%, transparent), transparent 70%), radial-gradient(90% 60% at 10% 104%, color-mix(in srgb, var(--c3) 74%, transparent), transparent 70%), var(--base); }
+.calm, .glass, .sheet, .toast {
+  background: var(--sheet-light), linear-gradient(165deg, color-mix(in srgb, var(--c1) 37%, var(--b1)), color-mix(in srgb, var(--c2) 28%, color-mix(in srgb, var(--b1), var(--b2))) 60%, color-mix(in srgb, var(--c3) 20%, var(--b2)));
+}
+
+/* ---- The two materials. The shadow of a raised one is on ::before and the pressed shadow on ::after: a press fades from one to the other ---- */
+.sink { background: var(--surface-sunk); border: var(--border) solid var(--line-sunk); box-shadow: var(--shadow-sunk); }
+.raise { position: relative; isolation: isolate; scale: 1; background: var(--surface-calm); border: var(--border) solid var(--line); font-weight: var(--control-weight); transition: scale var(--motion-release); }
+.raise::before, .raise::after { content: ""; position: absolute; inset: calc(-1 * var(--border)); border-radius: inherit; z-index: -1; pointer-events: none; transition: opacity var(--time-release) ease; }
+.raise::before { box-shadow: var(--shadow); }
+.raise::after { box-shadow: var(--shadow-pressed); opacity: 0; }
+.raise:active:not(:disabled, [aria-disabled="true"]) { scale: var(--press-scale); transition: scale var(--time-press) ease-out; }
+.raise:active:not(:disabled, [aria-disabled="true"])::before { opacity: .25; transition-duration: var(--time-press); }
+.raise:active:not(:disabled, [aria-disabled="true"])::after { opacity: 1; transition-duration: var(--time-press); }
+.raise:disabled, .raise[aria-disabled="true"] { opacity: var(--disabled-opacity); cursor: default; }
+/* at work: it lies flat, with a bright edge */
+.raise[aria-busy="true"] { cursor: progress; border-color: var(--fg); } .raise[aria-busy="true"]::before { opacity: 0; }
+@media (hover: hover) { .raise:hover:not(:disabled, [aria-disabled="true"]) { border-color: color-mix(in srgb, var(--fg) 70%, transparent); } }
+:is(.raise, .field, .seg button, .switch):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* one light goes over a chip that a tap has chosen: it waits at the left while the finger is down */
+.sweep { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; }
+.sweep::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 60%; background: linear-gradient(100deg, transparent, var(--sweep), transparent); transform: translateX(170%); }
+:is([aria-pressed="true"], [aria-checked="true"]) > .sweep::before { transition: transform var(--time-sweep) ease-in-out; }
+:active > .sweep::before { transform: translateX(-101%); transition: none; }
+/* one ring of light leaves a round button */
+.ring { position: absolute; inset: calc(-1 * var(--border)); border-radius: 50%; outline: 2px solid var(--ring); outline-offset: 18px; opacity: 0; transition: opacity var(--time-state) ease-out, outline-offset var(--time-state) ease-out; }
+:active > .ring { opacity: .8; outline-offset: -2px; transition: none; }
+
+.title { font: 400 28px/1.02 var(--font-display); letter-spacing: -.01em; }
+.caption { font: italic 400 17px/1.2 var(--font-display); text-transform: lowercase; }
+.pill { min-height: 46px; padding: 0 24px; white-space: nowrap; border-radius: var(--radius-pill); font-size: var(--text-l); }
+.pill.small { min-height: 44px; padding: 0 18px; font-size: var(--text-m); text-transform: lowercase; }
+.wide { width: 100%; max-width: 320px; }
+/* the main one is a band of light: the app has no main button, and there play has the place of it */
+.raise.light:not(:disabled) { background: var(--lit); color: var(--on-lit); }
+.chips { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); width: 100%; max-width: 320px; }
+.two { grid-template-columns: 1fr 1fr; }
+.chip { min-width: 0; min-height: 44px; border-radius: var(--radius); font-size: var(--text-m); }
+.chip:is([aria-pressed="true"], [aria-checked="true"]) { background: var(--chip-on-bg); border: var(--chip-on-border); color: var(--accent); text-shadow: var(--chip-glow); }
+.chip:is([aria-pressed="true"], [aria-checked="true"])::before { opacity: 0; }
+.chip:is([aria-pressed="true"], [aria-checked="true"])::after { opacity: 1; }
+
+/* ---- Button. Play: the triangle and the bars change into each other ---- */
+.go { flex: none; width: clamp(66px, 38cqh, 92px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; }
+.go > .tri, .go > .bars { grid-area: 1 / 1; transition: opacity var(--time-morph) ease, transform var(--time-morph) ease; }
+.tri { margin-left: 5px; border-left: 20px solid currentColor; border-block: 12px solid transparent; }
+.bars { width: 20px; height: 22px; border-inline: 6px solid var(--accent); opacity: 0; transform: scaleY(.3) rotate(-90deg); }
+.go[aria-pressed="true"] .tri { opacity: 0; transform: scaleX(.3) rotate(90deg); }
+.go[aria-pressed="true"] .bars { opacity: 1; transform: none; }
+.page > .go { margin-block: auto; }
+
+/* ---- Choice. One of many: the swatches of Colour, here with water at three heights; the chosen one sinks and gets a ring.
+   Many: the chips of Sounds ---- */
+.cell { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 9px; height: clamp(76px, 100cqh - 60px, 156px); padding: 7px 7px 9px; text-align: center; line-height: 1.2; }
+.sw { order: -1; flex: 1; border-radius: 11px; box-shadow: inset 0 0 0 1px var(--line); background: linear-gradient(0deg, var(--c3), var(--c2) var(--h), color-mix(in srgb, var(--fg) 70%, var(--c2)) var(--h), var(--b1) calc(var(--h) + 2px), color-mix(in srgb, var(--c1) 50%, var(--b1))); }
+.low { --h: 24%; } .mid { --h: 52%; } .high { --h: 80%; }
+[aria-checked="true"] > .sw { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+/* ---- Switch, drawn for the gallery: the slider's track, short, and its pearl. On, the track is full of light ---- */
+.even { justify-content: space-evenly; }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; max-width: 340px; min-height: 46px; padding: 0 2px 0 4px; border-radius: var(--radius); font-size: var(--text-l); font-weight: var(--control-weight); }
+.rail { position: relative; flex: none; width: 64px; height: 34px; border: var(--border) solid var(--line-sunk); border-radius: var(--radius-pill); background: var(--slider-track); box-shadow: var(--slider-track-shadow); }
+.rail::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--switch-on); box-shadow: var(--slider-glow); opacity: 0; transition: opacity var(--time-release) ease; }
+.rail::after { content: ""; position: absolute; inset: 1px auto 1px 1px; width: var(--slider-thumb-size); border-radius: 50%; border: var(--slider-thumb-border); background: var(--slider-thumb); box-shadow: var(--slider-thumb-shadow); transition: transform var(--motion-release), scale var(--motion-release); }
+.switch[aria-checked="true"] .rail::before { opacity: 1; }
+.switch[aria-checked="true"] .rail::after { transform: translateX(30px); }
+.switch:active:not(:disabled) .rail::after { scale: 1.15; transition-duration: var(--time-press); }
+.switch:disabled { opacity: var(--disabled-opacity); cursor: default; }
+@media (hover: hover) { .switch:hover:not(:disabled) .rail { border-color: var(--fg); } .seg button:hover:not(:disabled, [aria-selected="true"]) { background: var(--line-sunk); } .field:hover:not(:disabled, [aria-invalid="true"]) { border-color: var(--fg); } }
+
+/* ---- Slider: a sunk track, a light fill, a pearl. Held: the pearl grows and the fill glows. Behind it the water is as high as the level ---- */
+.slider { align-self: stretch; flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 2px 4px 0; }
+.slider .title { font-size: clamp(52px, 42cqh, 112px); line-height: .95; font-variant-numeric: tabular-nums; }
+.tide { position: absolute; inset: auto 0 0; width: 100%; height: 58%; transform-origin: bottom; transform: scaleY(calc(.24 + .76 * var(--at))); }
+.tide path { fill: color-mix(in srgb, var(--c2) 34%, transparent); stroke: var(--ring); stroke-width: 1; stroke-opacity: .5; vector-effect: non-scaling-stroke; }
+.tide path:nth-child(3) { fill: color-mix(in srgb, var(--c3) 34%, transparent); }
+.track { position: relative; width: 100%; margin-top: auto; }
+.track input {
+  --p: calc(var(--at) * (100% - 30px) + 15px); --fill: linear-gradient(90deg, var(--slider-fill) var(--p), var(--slider-track) var(--p));
+  -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; background: none; outline: 0; cursor: pointer;
+}
+.track input::-webkit-slider-runnable-track { height: var(--slider-track-size); border-radius: var(--slider-track-radius); background: var(--fill); box-shadow: var(--slider-track-shadow); }
+.track input::-moz-range-track { height: var(--slider-track-size); border-radius: var(--slider-track-radius); background: var(--fill); box-shadow: var(--slider-track-shadow); }
+.track input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--slider-thumb-size); height: var(--slider-thumb-size); margin-top: -9px; border-radius: 50%; border: var(--slider-thumb-border); background: var(--slider-thumb); box-shadow: var(--slider-thumb-shadow); transition: transform var(--motion-release); }
+.track input::-moz-range-thumb { box-sizing: border-box; width: var(--slider-thumb-size); height: var(--slider-thumb-size); border-radius: 50%; border: var(--slider-thumb-border); background: var(--slider-thumb); box-shadow: var(--slider-thumb-shadow); transition: transform var(--motion-release); }
+.track input:active:not(:disabled)::-webkit-slider-thumb { transform: scale(1.15); transition: transform var(--time-press) ease-out; }
+.track input:active:not(:disabled)::-moz-range-thumb { transform: scale(1.15); transition: transform var(--time-press) ease-out; }
+.track input:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--focus); outline-offset: 3px; }
+.track input:focus-visible::-moz-range-thumb { outline: 2px solid var(--focus); outline-offset: 3px; }
+.track input:disabled { opacity: var(--disabled-opacity); cursor: default; }
+.glow { position: absolute; left: 0; top: 16px; height: var(--slider-track-size); width: calc(var(--at) * (100% - 30px) + 15px); border-radius: var(--slider-track-radius); opacity: 0; box-shadow: var(--slider-glow); transition: opacity var(--time-release) ease; }
+.track input:active:not(:disabled) + .glow { opacity: 1; transition-duration: var(--time-press); }
+
+/* ---- The pan: a disc of glass, its tone fields sunk; one that sounds is light ---- */
+.pan { aspect-ratio: 1; border-radius: 50%; background: var(--disc); box-shadow: var(--disc-shadow); overflow: visible; }
+.pan circle { fill: var(--slider-track); stroke: var(--line); stroke-opacity: .7; }
+.pan .dome { fill: color-mix(in srgb, var(--fg) 16%, transparent); stroke: var(--line); }
+.pan .on { fill: var(--lit); stroke: var(--ring); stroke-width: 14; stroke-opacity: .3; paint-order: stroke; }
+
+/* ---- Tabs: the mode bar. A sunk pill, and one raised thumb that slides under the words; over it the title of the view ---- */
+.seg { position: relative; flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; max-width: 400px; padding: 4px; border-radius: var(--radius-pill); }
+.seg button { position: relative; min-height: 44px; border-radius: var(--radius-pill); font-size: var(--text-m); font-weight: var(--control-weight); }
+.seg button:active { scale: var(--press-scale); }
+.seg button:disabled { opacity: var(--disabled-opacity); cursor: default; }
+.thumb { position: absolute; inset: 4px auto 4px 4px; width: calc((100% - 8px) / 3); border: var(--border) solid var(--line); border-radius: var(--radius-pill); background: var(--seg-on-bg); box-shadow: var(--seg-on-shadow); transition: transform var(--time-slide) var(--ease-slide); }
+.seg:has(button:nth-of-type(2)[aria-selected="true"]) .thumb { transform: translateX(100%); }
+.seg:has(button:nth-of-type(3)[aria-selected="true"]) .thumb { transform: translateX(200%); }
+.view { align-self: stretch; flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 6px; transition: opacity var(--time-state) ease; }
+@starting-style { .view { opacity: 0; } }
+.view .title { font-size: 32px; }
+.sub { margin-top: 6px; }
+.view .pan { display: none; }
+@container (min-width: 190px) { .view .pan { display: block; position: absolute; right: 12px; top: 12px; width: 72px; } .view { justify-content: flex-end; padding-bottom: 8px; } }
+@container (min-width: 240px) { .view .pan { width: 104px; } }
+@container (min-width: 340px) {
+  .tide { height: 68%; }
+  .view { justify-content: center; padding: 0 0 0 10px; }
+  .view .title { font-size: 48px; }
+  .sub { font-size: var(--text-l); }
+  .view .pan { display: block; position: absolute; right: 24px; top: 50%; width: min(100cqh - 36px, 38cqw); translate: 0 -50%; }
+  .page > .seg { align-self: flex-start; width: calc(62cqw - 48px); }
+}
+
+/* ---- Sheet: it comes from the foot over a scrim; in its cell a piece of it shows, with the swatches of the palettes ---- */
+.peek { padding: 0; justify-content: flex-end; gap: 0; }
+.peek .pan { display: none; position: absolute; left: 50%; top: -12px; width: min(86cqw, 60cqh); translate: -50% 0; }
+.scrim { position: absolute; inset: 0; background: var(--scrim); }
+.glass { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: var(--gap-wide); width: 100%; min-height: 62%; padding: 16px 14px; border-top: var(--border) solid var(--line); border-radius: var(--sheet-radius); box-shadow: var(--shadow); }
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; width: 100%; max-width: 240px; padding: 0 6px; }
+.swatches i { height: 28px; border-radius: 11px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); background: linear-gradient(135deg, var(--c1), var(--c2), var(--c3)); }
+.swatches i:first-child { outline: 2px solid var(--fg); outline-offset: 2px; }
+/* the app's own palettes: Sunset, Reef, Aurora */
+.swatches i:nth-child(2) { background: linear-gradient(135deg, #6a2c91, #e8457a, #ff9a4a, #ffd27a); }
+.swatches i:nth-child(3) { background: linear-gradient(135deg, #2f6fe0, #27c4c9, #f07fb0, #ff9e80); }
+.swatches i:nth-child(4) { background: linear-gradient(135deg, #1f9c8f, #5ad17a, #8a5fd6); }
+/* where the tile is high, more of the sheet shows: its two sliders */
+.mini { display: none; position: relative; width: 100%; height: var(--slider-track-size); border-radius: var(--slider-track-radius); --p: 72%; background: linear-gradient(90deg, var(--slider-fill) var(--p), var(--slider-track) var(--p)); box-shadow: var(--slider-track-shadow); }
+.mini + .mini { --p: 34%; }
+.mini::after { content: ""; position: absolute; left: calc(var(--p) - 15px); top: -9px; width: 30px; height: 30px; border-radius: 50%; border: var(--slider-thumb-border); background: var(--slider-thumb); box-shadow: var(--slider-thumb-shadow); }
+@container (min-height: 340px) { .peek .pan { display: block; } .mini { display: block; } .swatches i { height: 40px; } .glass { padding-top: 24px; } }
+.sheet {
+  position: fixed; inset: auto 0 0; width: 100%; max-width: var(--page-width); max-height: var(--sheet-height); margin: 0 auto; padding: 16px 18px max(22px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain;
+  border: var(--border) solid var(--line); border-bottom: 0; border-radius: var(--sheet-radius); box-shadow: var(--shadow);
+  transform: translateY(104%); transition: transform var(--motion-sheet), display var(--time-state) allow-discrete, overlay var(--time-state) allow-discrete;
+}
+.sheet[open] { transform: none; }
+.sheet::backdrop { background: var(--scrim); opacity: 0; transition: opacity var(--time-state) ease, display var(--time-state) allow-discrete, overlay var(--time-state) allow-discrete; }
+.sheet[open]::backdrop { opacity: 1; }
+@starting-style { .sheet[open] { transform: translateY(104%); } .sheet[open]::backdrop { opacity: 0; } }
+.row { display: flex; align-items: center; justify-content: space-between; }
+.head { font: 500 var(--text-l)/1.3 var(--font); }
+.body { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 10px; }
+.note { line-height: 1.45; }
+.body > :is(.note, .caption) { align-self: stretch; }
+.body > .pill { max-width: none; margin-top: 4px; }
+.field { width: 100%; min-height: 48px; padding: 0 16px; border-radius: var(--radius); font: 400 16px/1.2 var(--font); color: inherit; border: 1.5px solid color-mix(in srgb, var(--fg) 72%, transparent); }
+.field::placeholder { color: inherit; font-style: italic; opacity: .8; }
+.field:disabled { opacity: var(--disabled-opacity); }
+.field:read-only:not(:disabled) { background: none; box-shadow: none; border-style: dashed; }
+.body .field { margin-bottom: 10px; }
+
+/* ---- Disclosure: "More". One raised row; open, it stays sunk, the chevron turns, and the words slide down and fade in ---- */
+.more { width: 100%; max-width: 360px; }
+.more summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 18px; border-radius: var(--more-radius); font-size: var(--text-l); cursor: pointer; list-style: none; user-select: none; }
+.more summary::-webkit-details-marker { display: none; }
+.more[open] summary::before { opacity: .25; } .more[open] summary::after { opacity: 1; }
+.more .note { padding: 10px 6px 0; text-wrap: balance; font-size: clamp(var(--text-m), 6.2cqw, var(--text-l)); }
+.more[open] .note { transition: opacity var(--time-state) ease, transform var(--time-state) ease; }
+@starting-style { .more[open] .note { opacity: 0; transform: translateY(-10px); } }
+.chev { flex: none; width: 11px; height: 11px; border: solid currentColor; border-width: 0 2.4px 2.4px 0; transform: rotate(-45deg); transition: transform var(--time-slide) var(--ease-slide); }
+.more[open] .chev { transform: rotate(45deg); }
+
+/* ---- Pager, drawn for the gallery: the breath ring. It is larger at each page; under it a light for each page, between two round buttons ---- */
+.pager { position: relative; align-self: stretch; flex: 1; display: grid; grid-template-columns: auto 1fr auto; align-items: end; --size: min(100cqw, 100cqh - 42px); --at: .66; }
+.pager[data-at="2"] { --at: .74; } .pager[data-at="3"] { --at: .82; } .pager[data-at="4"] { --at: .91; } .pager[data-at="5"] { --at: 1; }
+.breath, .breath i { position: absolute; left: 50%; top: 0; width: var(--size); aspect-ratio: 1; border-radius: 50%; }
+.breath { translate: -50% 0; } .breath i { left: 0; }
+.breath i:first-child { border: var(--border) solid var(--line-sunk); }
+.breath i:last-child { border: 2px solid var(--ring); background: var(--disc); box-shadow: var(--disc-shadow); transform: scale(var(--at)); transition: transform var(--motion-sheet); }
+.pager output { position: absolute; inset: 0 0 42px; display: grid; place-items: center; font: italic 400 clamp(25px, 15cqh, 38px)/1 var(--font-display); white-space: nowrap; pointer-events: none; }
+.lights { display: flex; justify-content: center; align-items: center; gap: 4px; height: 46px; }
+.lights i { width: 5px; height: 5px; border-radius: 50%; background: var(--slider-track); box-shadow: 0 0 0 1px var(--line-sunk); transition: background-color var(--time-release) ease; }
+.pager[data-at="1"] .lights :nth-child(1), .pager[data-at="2"] .lights :nth-child(2), .pager[data-at="3"] .lights :nth-child(3), .pager[data-at="4"] .lights :nth-child(4), .pager[data-at="5"] .lights :nth-child(5) { background: var(--lit); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 35%, transparent); }
+.round { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; }
+.round .chev { translate: -2px 0; }
+.round .back { transform: rotate(135deg); translate: 2px 0; }
+
+/* ---- Field, drawn for the gallery: the sunk glass, and the number as the title of a screen ---- */
+.entry { align-self: stretch; flex: 1; display: flex; flex-direction: column; max-width: 360px; width: 100%; margin: 0 auto; }
+.entry .caption { margin: 0 0 6px 8px; }
+/* a layer of its own: when the text caret comes or goes the browser paints the glass again, and without this only a part of it, 3 steps of colour beside the rest */
+.entry .field { will-change: transform; flex: 1; min-height: 60px; padding: 0 18px; border-radius: var(--card-radius); font: 400 clamp(56px, 46cqh, 104px)/1 var(--font-display); text-align: center; }
+.hint { flex: none; margin: 8px 0 0 8px; font-size: var(--text-m); line-height: 18px; }
+.hint:has(+ .wrong:not([hidden])) { display: none; }
+.wrong { font-weight: 500; color: var(--alert); }
+.wrong::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: currentColor; }
+.field[aria-invalid="true"] { border: 2px solid var(--alert); padding: 0 17px; }
+
+/* ---- Card: a need of Breathe: raised glass, the name in the title face, a line, and the time in a sunk pill ---- */
+.need { align-self: stretch; flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 12px 14px; border-radius: 18px; background: var(--surface-calm); border: var(--border) solid var(--line); box-shadow: var(--shadow); }
+.need .title { font-size: clamp(26px, 17cqw, 44px); }
+.need p:not(.badge) { margin-top: 4px; text-wrap: balance; font-size: clamp(var(--text-m), 6.4cqw, 17px); line-height: 1.35; }
+.badge { margin-top: auto; padding: 4px 12px; border-radius: var(--radius-pill); font-weight: var(--control-weight); background: var(--surface-sunk); border: var(--border) solid var(--line-sunk); box-shadow: var(--slider-track-shadow); }
+
+/* ---- Row, drawn for the gallery: the pad of Slide, with its sunk bands. The band of now is the one that sounds ---- */
+.bands { align-self: stretch; flex: 1; display: grid; grid-auto-rows: 1fr; gap: var(--gap); padding: 0; list-style: none; }
+.bands li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 14px; font-size: var(--text-l); font-variant-numeric: tabular-nums; background: var(--slider-track); box-shadow: var(--slider-track-shadow); }
+.bands li[aria-current="true"] { background: var(--lit); box-shadow: var(--lit-glow); color: var(--on-lit); font-weight: 500; }
+
+/* ---- Toast, drawn for the gallery: a small sheet that floats up from the foot, and one light goes over it. Its button is the middle of the pan ---- */
+.stage { position: relative; flex: none; display: grid; place-items: center; width: min(100cqw - 24px, 100cqh - 20px, 270px); aspect-ratio: 1; }
+.stage .pan { position: absolute; inset: 0; width: 100%; }
+.stage circle { transition: fill var(--time-release) ease; }
+/* the pan answers: a field sounds while the toast is there */
+[data-el="toast"]:has(:popover-open) ~ .page .pan circle:nth-child(1) { fill: var(--lit); stroke: var(--ring); stroke-width: 14; stroke-opacity: .3; paint-order: stroke; }
+.ding { width: 46%; min-width: 66px; aspect-ratio: 1; border-radius: 50%; font: italic 400 clamp(24px, 13cqh, 32px)/1 var(--font-display); }
+.toast {
+  position: fixed; inset: auto 0 calc(var(--foot, 0px) + 16px); width: fit-content; min-width: min(340px, 100% - 24px); max-width: calc(100% - 24px); margin: 0 auto; padding: 10px 10px 10px 22px; align-items: center; gap: 8px;
+  border: var(--border) solid var(--line); border-radius: 34px; box-shadow: var(--shadow); opacity: 0; transform: translateY(16px);
+  transition: opacity var(--time-state) ease, transform var(--motion-sheet), display var(--time-state) allow-discrete, overlay var(--time-state) allow-discrete;
+}
+.toast:popover-open { display: flex; opacity: 1; transform: none; }
+.toast:popover-open .sweep::before { transition: transform calc(2 * var(--time-sweep)) var(--time-morph) ease-in-out; }
+@starting-style { .toast:popover-open { opacity: 0; transform: translateY(16px); } .toast:popover-open .sweep::before { transform: translateX(-101%); } }
+.said { flex: 1; font-size: var(--text-l); }
+.cross { width: 16px; height: 16px; background: linear-gradient(currentColor, currentColor) center / 100% 1.6px no-repeat, linear-gradient(currentColor, currentColor) center / 1.6px 100% no-repeat; rotate: 45deg; }
+
+/* ---- A tile of two tracks: the words are larger, and a field has its caption beside it ---- */
+@container (min-width: 440px) {
+  .more { max-width: none; }
+  .more .note { font: italic 400 clamp(26px, 14cqh, 32px)/1.15 var(--font-display); }
+  .need .title { font-size: clamp(56px, 36cqh, 88px); }
+  .need p:not(.badge) { font-size: 20px; }
+  .badge { font-size: var(--text-l); }
+  .entry { display: grid; grid-template: 1fr auto / 1fr 1.4fr; column-gap: 20px; max-width: none; }
+  .entry .caption { font-size: 44px; }
+  .entry .field { grid-area: 1 / 2 / 3 / 3; height: 100%; font-size: min(70cqh, 150px); }
+  .hint { margin-bottom: 8px; font-size: var(--text-l); }
+}
+
+@media (max-width: 379px) { .page:not(.peek) { padding-inline: 8px; } .chips { gap: 4px; } .cell { padding-inline: 5px; } }
+
+/* no spring, no slide, no sweep: fades only, as in the app */
+@media (prefers-reduced-motion: reduce) {
+  :root, .chev, .rail::after, .thumb, .breath i:last-child, .lights i, .stage circle, .sweep::before { transition: none !important; }
+  .raise, .raise:active:not(:disabled), .seg button:active { scale: 1; transition: none; }
+  .ring, .sweep { display: none; }
+  .go > .tri, .go > .bars, .go[aria-pressed="true"] .tri { transform: none; transition: opacity var(--time-morph) ease; }
+  .track input::-webkit-slider-thumb, .track input:active:not(:disabled)::-webkit-slider-thumb { transform: none; transition: none; }
+  .track input::-moz-range-thumb, .track input:active:not(:disabled)::-moz-range-thumb { transform: none; transition: none; }
+  .switch:active:not(:disabled) .rail::after { scale: 1; }
+  .more[open] .note { transition: opacity var(--time-state) ease; }
+  .toast { transform: none; transition: opacity var(--time-state) ease, display var(--time-state) allow-discrete, overlay var(--time-state) allow-discrete; }
+  .sheet { transform: none; opacity: 0; transition: opacity var(--time-state) ease, display var(--time-state) allow-discrete, overlay var(--time-state) allow-discrete; }
+  .sheet[open] { opacity: 1; }
+  @starting-style { .sheet[open] { transform: none; opacity: 0; } .toast:popover-open, .more[open] .note { transform: none; } }
+}
+
+/* The page itself, from roles.json. */
+body { margin: 0; background: var(--b1); color: var(--fg); font: 400 var(--text-m)/1.4 var(--font); }
+canvas { color: var(--accent); }

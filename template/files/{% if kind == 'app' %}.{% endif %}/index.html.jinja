@@ -36,39 +36,14 @@
     <button type="button" id="go" data-part="button" data-el="button" aria-pressed="false">Start</button>
 {%- else %}
     <!-- Each part below is drawn as look/markup/ has it. The other parts: look/markup/<part>.html, and node_modules/toolkit/ui/lib/parts/ -->
-    <!--dress:button-->
-    <button type="button" data-part="button" data-el="button">Save</button>
-    <button type="button" data-part="button" data-el="button" aria-pressed="true">Repeat</button>
-    <button type="button" data-part="button" data-el="button" disabled>Later</button>
-    <button type="button" id="go" data-part="button" data-el="button" aria-pressed="false" aria-label="Start"></button>
-    <!--/dress-->
+{% include 'template/html/' ~ look ~ '/button.html' %}
 {%- endif %}
 {%- if 'clock' in engines or 'pitch' in engines %}
     <p id="say" role="status"></p>
 {%- endif %}
-{%- if look != 'none' %}
-    <!--dress:slider-->
-{%- endif %}
-    <div data-part="slider" data-el="slider" data-text="{value} %">
-      <label data-el="label" for="level">Level</label>
-      <output data-el="output" for="level">50 %</output>
-      <input data-el="input" id="level" type="range" min="0" max="100" value="50">
-    </div>
-{%- if look != 'none' %}
-    <!--/dress-->
-    <!--dress:disclosure-->
-{%- endif %}
-    <details data-part="disclosure" data-el="disclosure" name="install">
-      <summary data-el="summary">Android</summary>
-      <div data-el="body">Open the browser menu, then Add to Home screen.</div>
-    </details>
-    <details data-part="disclosure" data-el="disclosure" name="install">
-      <summary data-el="summary">iPhone</summary>
-      <div data-el="body">Press Share, then Add to Home Screen.</div>
-    </details>
-{%- if look != 'none' %}
-    <!--/dress-->
-{%- endif %}
+{%- set drawn = 'bare' if look == 'none' else look %}
+{% include 'template/html/' ~ drawn ~ '/slider.html' %}
+{%- include 'template/html/' ~ drawn ~ '/disclosure.html' %}
   </main>
 </body>
 </html>

@@ -1,0 +1,274 @@
+:root {
+  --coral: #e27a5e;
+  --teal: #66ad97;
+  --blue: #7aa2cc;
+  --purple: #a48fd0;
+  --yellow: #e2b04a;
+  --orange: #e67d45;
+  --red: #c9503f;
+  --body: #d0cdc5;
+  --key: #eeebe4;
+  --win: #3c3b37;
+  --track: #c2bfb7;
+  --ink: #2b2a27;
+  --mut: #524f49;
+  --wtx: #e6e3da;
+  --wmut: #b3b0a6;
+  --wline: #4a4944;
+  --led: #b3b0a8;
+  --r: 8px; /** The one radius (spec 8.12, Shapes). */
+  --pad: 14px;
+  --gap: 6px;
+  --group: 12px;
+  --key-gap: 6px;
+  --area-gap: 12px;
+  --hit: 48px; /** smallest touch target */
+  --rowhead: 76px; /** the Play grid's row labels, and the strip's indent under them */
+  --p16: -1; /** Motion (src/ui/motion.ts): playhead in steps, fraction of the bar, fraction of the beat. */
+  --p: 0;
+  --beat: 0;
+  --shade: rgba(0, 0, 0, 0.6);
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-heavy: 800;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-3: 3px;
+  --space-4: 4px;
+  --space-5: 5px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --type-11: 11px;
+  --type-11-5: 11.5px;
+  --type-12: 12px;
+  --type-12-5: 12.5px;
+  --type-13: 13px;
+  --type-14: 14px;
+  --type-15: 15px;
+  --type-16: 16px;
+  --type-17: 17px;
+  --type-19: 19px;
+  --type-20: 20px;
+  --type-22: 22px;
+  --type-24: 24px;
+  --stroke-hair: 1px;
+  --stroke-line: 2px;
+  --stroke-edge: 4px;
+  --sans: "grv/DM Sans", sans-serif;
+  --on: #2b2a27;
+  --amount: #3c3b37;
+  --rim: #3c3b37;
+  --cap: #eeebe4;
+  --wipe: 0.14s;
+  --step: 0.5s;
+}
+:root[data-mode="dark"] {
+  --red: #d65a48;
+  --body: #2f2e2a;
+  --key: #4e4c45;
+  --win: #151411;
+  --track: #1e1d1a;
+  --ink: #eeebe4;
+  --mut: #c9c5ba;
+  --wline: #34332e;
+  --led: #858176;
+  --amount: #b3b0a8;
+  --rim: #97938a;
+}
+/* grv: the faceplate of a groovebox. Three grounds, each with one meaning: the body is empty, a key can be pressed, a window shows something.
+   One radius, no shadow, no gradient but the hatch. A pattern of notes and a playhead are in each window. A key that is held has the hatched
+   frame of "next bar"; let it go and its colour runs in from the left. From look 6 of the app (docs/SPEC.md 8.13). The tokens: design/. */
+@font-face { font-family: "grv/DM Sans"; font-weight: 100 1000; font-display: swap; src: url(fonts/dm-sans-latin-wght.woff2) format("woff2"); }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; -webkit-tap-highlight-color: transparent; }
+i { display: block; font-style: normal; }
+svg { display: block; pointer-events: none; }
+button, summary { font: inherit; text-transform: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.ic { flex: none; width: 21px; height: 21px; fill: currentColor; }
+.coral { --c: var(--coral); } .teal { --c: var(--teal); } .blue { --c: var(--blue); } .purple { --c: var(--purple); } .yellow { --c: var(--yellow); }
+
+.tile, .sheet, .note { font: 500 14px/1.3 var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; text-transform: lowercase; --c: var(--teal); --in: 10px; }
+.tile { container-type: size; position: relative; display: flex; flex-direction: column; gap: var(--gap); padding: var(--in); overflow: hidden; background: var(--body); border-radius: var(--r); }
+
+/* ---- Window: notes on beat lines, and the playhead ---- */
+.win { position: relative; overflow: hidden; background: var(--win); color: var(--wtx); border-radius: var(--r); }
+.run { position: absolute; inset: 7px 9px; background: linear-gradient(90deg, var(--wline) 1px, transparent 1px) 0 0 / 25% 100%; }
+.notes { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--c); }
+.head { position: absolute; inset: 0 auto; left: 71%; width: 1.5px; background: var(--wtx); }
+.beats { display: flex; gap: 5px; } .beats i { width: 8px; height: 8px; border-radius: 50%; background: var(--wtx); } .beats i:first-child { background: var(--orange); }
+
+/* ---- Key. On: its colour runs in from the left. Held: the hatched frame. Off: a hole in the plate ---- */
+.key { position: relative; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: var(--hit); padding: 0 8px; white-space: nowrap; border-radius: var(--r); background: linear-gradient(var(--c), var(--c)) 0 0 / 0 100% no-repeat, var(--key); transition: background-size var(--wipe) linear; }
+.key .ic { order: -1; }
+/* the frame is made only while it shows: a mask on each key costs time in a swap */
+:is(.key, .lid, .track):active:not(:disabled, [aria-disabled="true"])::before, .key[aria-busy="true"]::before { content: ""; position: absolute; inset: 0; padding: 5px; border-radius: inherit; background: repeating-linear-gradient(-45deg, var(--h, var(--ink)) 0 5px, transparent 5px 10px) 0 0 / 14.142px 14.142px; -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; }
+.key[aria-busy="true"]::before { animation: march var(--step) linear infinite; } .key[aria-busy="true"] { cursor: progress; }
+@keyframes march { to { background-position: 14.142px 0; } }
+.key:is([aria-pressed="true"], [aria-checked="true"]) { background-size: 100% 100%; color: var(--on); --h: var(--on); font-weight: 700; }
+.key:is(:disabled, [aria-disabled="true"]) { background: var(--body); box-shadow: inset 0 0 0 1.5px var(--track); color: var(--mut); cursor: default; } .key[aria-disabled="true"] .ic { opacity: .4; }
+.led { position: absolute; top: 7px; right: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--led); } :is([aria-pressed="true"], [aria-checked="true"]) > .led { background: var(--on); }
+@media (hover: hover) {
+  :is(.key, .lid, .track):hover:not(:disabled, [aria-disabled="true"], :active) { box-shadow: inset 0 0 0 2px var(--led); } .key:is([aria-pressed="true"], [aria-checked="true"]):hover:not(:active) { box-shadow: inset 0 0 0 2px var(--on); }
+  .drop:hover:not(:active, :disabled) { box-shadow: inset 0 0 0 2.5px var(--on); } .tab:hover { color: var(--ink); background: linear-gradient(var(--track), var(--track)) 50% 0 / 32px 3px no-repeat; } .number:hover { box-shadow: inset 0 0 0 1.5px var(--mut); }
+}
+:is(.key, .drop, .lid, .track, .tab, .fader, .number, .write):focus-visible { outline: 2.5px solid var(--ink); outline-offset: 1.5px; }
+
+/* ---- Button: DROP, two keys, and the transport. Play runs the head over the pattern and counts the beats ---- */
+.drop { flex: 1.3; position: relative; display: flex; align-items: center; gap: clamp(4px, 3cqw, 12px); min-height: var(--hit); padding: 0 clamp(8px, 5cqw, 16px); border-radius: var(--r); background: var(--orange); color: var(--on); font-size: clamp(20px, 11cqw, 30px); font-weight: 700; letter-spacing: -.02em; }
+.drop .ic { order: -1; width: 1.35em; height: 1.35em; margin-left: -.2em; }
+.drop .leds { width: clamp(30px, 21cqw, 62px); height: clamp(6px, 4.2cqw, 11px); margin-left: auto; background: radial-gradient(circle closest-side, color-mix(in srgb, var(--orange), var(--on) 55%) 92%, transparent) 0 0 / 25% 100%; }
+.drop:active:not(:disabled), .drop[aria-busy="true"] { background: repeating-linear-gradient(-45deg, var(--orange) 0 8px, var(--cap) 8px 16px) 0 0 / 22.627px 22.627px; } .drop:active .leds { background-image: radial-gradient(circle closest-side, var(--on) 92%, transparent); }
+.drop[aria-busy="true"] { cursor: progress; animation: build var(--step) linear infinite; } @keyframes build { to { background-position: 22.627px 0; } }
+.drop:disabled { background: var(--body); box-shadow: inset 0 0 0 1.5px var(--track); color: var(--mut); } .drop:disabled .leds { opacity: .3; }
+.pair { flex: none; display: grid; grid-template-columns: 1.25fr 1fr; gap: var(--gap); }
+.deck { flex: 1; min-height: var(--hit); display: grid; grid-template-columns: minmax(48px, 30%) 1fr; gap: var(--gap); }
+.play { --c: var(--red); } .play i { grid-area: 1 / 1; } .tri { margin-left: 4px; border-left: 17px solid var(--ink); border-block: 10px solid transparent; } .stop { display: none; width: 18px; height: 18px; background: var(--wtx); } .play[aria-pressed="true"] :is(.stop) { display: block; } .play[aria-pressed="true"] .tri { display: none; }
+.play:disabled .tri { opacity: .4; }
+.deck .run { bottom: 20px; } .deck .beats { position: absolute; right: 9px; bottom: 7px; } .deck .head { left: 0; }
+.deck .key:not([aria-pressed="true"]) + .win .beats i { background: var(--wline); }
+.deck [aria-pressed="true"] + .win .head { animation: bar calc(4 * var(--step)) steps(16) infinite; } @keyframes bar { to { left: 100%; } }
+.deck [aria-pressed="true"] + .win .beats i { animation: beat calc(4 * var(--step)) steps(1) infinite; } @keyframes beat { 25% { background: var(--wline); } }
+.beats :nth-child(2) { animation-delay: calc(-3 * var(--step)) !important; } .beats :nth-child(3) { animation-delay: calc(-2 * var(--step)) !important; } .beats :nth-child(4) { animation-delay: calc(-1 * var(--step)) !important; }
+
+/* ---- Choice. One of many: the sections; the one that plays shows its notes in ink. Many: the keys of an instrument, each with its colour ---- */
+.sections { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.pad { align-items: flex-end; padding: 0 0 8px; font-size: clamp(13px, 8cqw, 21px); font-weight: 600; } .pad .run { inset: 24px 8px 38px; background: none; } .pad .notes { fill: var(--led); } .pad .head { display: none; }
+.pad[aria-checked="true"] .notes { fill: var(--on); } .pad[aria-checked="true"] .head { display: block; width: 2px; background: var(--cap); inset: -6px auto 3px; left: 58%; }
+.three { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+
+/* ---- Switch: an instrument of the Play screen. Its lane is the way of the key: slide it over and the notes play ---- */
+.track { flex: 1; position: relative; display: flex; align-items: center; min-height: var(--hit); padding: 0 6px 0 18px; border-radius: var(--r); background: var(--key); font-size: clamp(14px, 8.4cqw, 18px); font-weight: 600; }
+.track::after { content: ""; position: absolute; inset: 8px auto 8px 6px; width: 4px; border-radius: 2px; background: var(--led); transition: background-color var(--wipe); }
+.track .win { flex: none; width: 42%; height: calc(100% - 12px); max-height: 64px; margin-left: auto; border-radius: 5px; }
+.track .run { inset: 6px 7px; background: none; opacity: 0; transition: opacity var(--wipe); } .track .win::before { content: ""; position: absolute; inset: calc(50% - 1px) 7px auto; height: 2px; background: var(--wmut); opacity: .55; } .track[aria-checked="true"] .win::before { opacity: 0; }
+.slug { z-index: 1; position: absolute; inset: 3px auto 3px 3px; width: clamp(20px, 34%, 34px); border-radius: 4px; background: linear-gradient(90deg, var(--on) 1.5px, transparent 1.5px 4px, var(--on) 4px 5.5px, transparent 5.5px) 50% 50% / 5.5px 45% no-repeat, var(--cap); transition: left var(--wipe) steps(4); }
+.track[aria-checked="true"]::after { background: var(--c); width: 6px; } .track[aria-checked="true"] .run { opacity: 1; } .track[aria-checked="true"] .slug { left: calc(100% - 3px - clamp(20px, 34%, 34px)); }
+.track:disabled { background: var(--body); box-shadow: inset 0 0 0 1.5px var(--track); color: var(--mut); cursor: default; } .track:disabled :is(.win) { background: var(--track); } .track:disabled .slug { background-color: color-mix(in srgb, var(--led), var(--body) 55%); } .track:disabled::after { background: var(--track); }
+
+/* ---- Slider: a dial, its value and its name, and the send under it. The pointer turns with the hand ---- */
+.send { flex: 1; min-height: 0; display: grid; grid-template: auto minmax(0, 1fr) 44px / minmax(0, 58cqw) minmax(0, 1fr); column-gap: 4px; align-items: center; }
+.dial { grid-area: 2 / 1; width: 100%; height: 100%; } .ticks { fill: none; stroke: var(--mut); stroke-width: 1.4; } .disc { fill: var(--cap); } .point { fill: none; stroke: var(--orange); stroke-width: 3.6; stroke-linecap: round; transform-origin: 39px 39px; transform: rotate(calc(-135deg + var(--at) * 270deg)); }
+.name { color: var(--mut); font-size: 13px; font-weight: 400; } .send .name { grid-area: 1 / 1 / 2 / 3; }
+.val { grid-area: 2 / 2; font-size: clamp(19px, 12.6cqw, 44px); font-weight: 500; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: center; }
+.send .win { display: none; }
+.fader { --p: calc(var(--at) * (100% - 18px) + 9px); grid-area: 3 / 1 / 4 / 3; -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; background: none; border-radius: var(--r); cursor: pointer; }
+.fader::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--amount) var(--p), var(--track) var(--p)); }
+.fader::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--amount) var(--p), var(--track) var(--p)); }
+.fader::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 28px; margin-top: -10px; border-radius: 6px; background: var(--cap); border: 1.5px solid var(--on); }
+.fader::-moz-range-thumb { width: 18px; height: 28px; border-radius: 6px; background: var(--cap); border: 1.5px solid var(--on); }
+.fader:active:not(:disabled)::-webkit-slider-thumb { background: var(--orange); } .fader:active:not(:disabled)::-moz-range-thumb { background: var(--orange); }
+.fader:disabled { opacity: .35; cursor: default; }
+.dim, .loud { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--wline); } .loud { fill: var(--purple); clip-path: inset(0 calc(100.8% - round(var(--at) * 16, 1) * 6.3492%) 0 -1px); }
+
+/* ---- Tabs: the bar of the app: line icons over words, on one hairline; the orange mark sits on it. Each view is a pattern of its own ---- */
+.low { padding-bottom: 0; }
+.view { flex: 1; min-height: 0; padding: 9px 12px; } .view .run { inset: 60px 12px 10px; }
+.vibe { font-size: clamp(17px, 11.4cqw, 26px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; white-space: nowrap; } .sub { font-size: clamp(12px, 7.4cqw, 14px); font-weight: 400; color: var(--wmut); }
+.vweek .run { background-size: calc(100% / 7) 100%; } .vyear .run { background-size: calc(100% / 6) 100%; } .vday .head { left: 37%; } .vweek .head { left: 43%; } .vyear .head { left: 2%; }
+.bar { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 calc(-1 * var(--in)); border-top: 1px solid var(--led); }
+.tab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 52px; font-size: 12px; font-weight: 400; color: var(--mut); }
+.tab .ic { order: -1; width: 22px; height: 22px; } .tab::before { content: ""; position: absolute; top: -2px; left: calc(50% - 16px); width: 32px; height: 3px; border-radius: 2px; background: var(--orange); transform: scaleX(0); transition: transform var(--wipe); }
+.tab[aria-selected="true"] { color: var(--ink); font-weight: 700; } .tab[aria-selected="true"]::before { transform: none; }
+.tab:active .ic { translate: 0 3px; } .tab:active { color: var(--ink); } .tab:disabled { opacity: .45; } .tab:focus-visible { outline-offset: -5px; }
+
+/* ---- Sheet: the jam: five instruments by four sections. Its sheet comes up from the foot, on the beat ---- */
+.jam { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 4px; }
+.cells { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / 24px repeat(4, minmax(0, 1fr)); gap: 4px; align-items: stretch; } .cells .ic { align-self: center; width: 19px; height: 19px; }
+.cells i { position: relative; border-radius: 6px; background: var(--key); } .cells .on { background: var(--c); }
+.now::before { content: ""; position: absolute; inset: 22% 12%; background: repeating-linear-gradient(90deg, var(--on) 0 14%, transparent 14% 28.6%); opacity: .55; } .teal .now::before, .yellow .now::before { background: linear-gradient(var(--on) 0 30%, transparent 30% 70%, var(--on) 70%); } .now::after { content: ""; position: absolute; inset: 0 auto; left: 62%; width: 2px; background: var(--cap); }
+.jam { margin-bottom: -20px; }
+.rise { flex: none; position: relative; margin: 0 calc(-1 * var(--in)) calc(-1 * var(--in)); padding: 14px var(--in) var(--in); background: var(--body); border-top: 1.5px solid var(--mut); border-radius: var(--r) var(--r) 0 0; } .rise::before { content: ""; position: absolute; top: 5px; left: calc(50% - 16px); width: 32px; height: 3px; border-radius: 2px; background: var(--mut); }
+.open { width: 100%; font-size: 15px; } .sends { display: none; } .sends svg { float: left; margin: -2px 10px 0 0; } .sends i { height: 8px; margin: 14px 0 22px 34px; border-radius: 4px; position: relative; background: linear-gradient(90deg, var(--amount) 66%, var(--track) 66%); } .sends i:last-child { background: linear-gradient(90deg, var(--amount) 38%, var(--track) 38%); } .sends i::after { content: ""; position: absolute; left: calc(66% - 9px); top: -10px; width: 18px; height: 28px; border-radius: 6px; background: var(--cap); border: 1.5px solid var(--on); } .sends i:last-child::after { left: calc(38% - 9px); }
+@container (max-height: 299px) { .cells:nth-child(n+4) { display: none; } } @container (min-height: 300px) { .sends { display: block; } }
+.sheet {
+  position: fixed; inset: auto 0 0; width: 100%; max-width: 480px; max-height: 90vh; max-height: 90dvh; margin: 0 auto; padding: 12px 14px max(18px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain;
+  color: var(--ink); background: var(--body); border: 0; border-radius: var(--r) var(--r) 0 0; transform: translateY(100%); transition: transform calc(2 * var(--wipe)) steps(8), display calc(2 * var(--wipe)) allow-discrete, overlay calc(2 * var(--wipe)) allow-discrete;
+}
+.sheet[open] { transform: none; }
+.sheet::backdrop { background: var(--shade); opacity: 0; transition: opacity calc(2 * var(--wipe)), display calc(2 * var(--wipe)) allow-discrete, overlay calc(2 * var(--wipe)) allow-discrete; } .sheet[open]::backdrop { opacity: 1; }
+@starting-style { .sheet[open] { transform: translateY(100%); } .sheet[open]::backdrop { opacity: 0; } .sheet[open] .head { left: 0; } }
+.top { display: flex; align-items: center; justify-content: space-between; } .top .key { padding: 0 20px; } .title { font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+.sheet .win { height: 92px; margin: 12px 0; } .sheet .head { transition: left calc(4 * var(--step)) steps(16); }
+.body { display: grid; gap: 6px; } .words { padding-bottom: 6px; font-size: 14px; font-weight: 400; line-height: 1.45; color: var(--mut); text-transform: none; }
+.idea { --c: var(--purple); --h: var(--on); margin-top: 6px; background-size: 100% 100%; color: var(--on); font-size: 15px; font-weight: 700; }
+
+/* ---- Disclosure, drawn for the gallery: an instrument with a knob. The knob turns down, and the window under it says what it does ---- */
+.part { flex: none; }
+.lid { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: var(--hit); padding: 0 10px 0 20px; font-size: clamp(15px, 8.6cqw, 19px); font-weight: 600; border-radius: var(--r); background: var(--key); list-style: none; } .lid::-webkit-details-marker { display: none; }
+.lid::after { content: ""; position: absolute; inset: 8px auto 8px 6px; width: 4px; border-radius: 2px; background: var(--led); transition: background-color var(--wipe), width var(--wipe); } .part[open] .lid::after { width: 8px; background: var(--c); }
+.turn { order: 1; width: 30px; height: 30px; transition: transform calc(1.5 * var(--wipe)); } .turn circle { fill: var(--win); stroke: var(--rim); stroke-width: 1.6; } .turn path { fill: none; stroke: var(--wtx); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } .part[open] .turn { transform: rotate(90deg); } .part[open] .turn path { stroke: var(--orange); }
+.says { min-height: calc(100cqh - 2 * var(--hit) - 2 * var(--gap)); margin-top: var(--gap); padding: 7px 11px; font-size: clamp(12.5px, 7.4cqw, 17px); font-weight: 400; line-height: 1.28; text-transform: none; }
+/* its three sounds, or its three moves: a track each, under the words; on a wide tile they are the right half */
+.says::after { content: ""; display: none; position: absolute; inset: auto 12px 10px; height: 17px; --r: linear-gradient(90deg, var(--blue) 45%, transparent 45%); --w: linear-gradient(90deg, var(--purple) 86%, transparent 86%); --s: linear-gradient(90deg, var(--teal) 70%, transparent 70%); background: var(--r) 0 0 / 6.25% 22% repeat-x, var(--w) 0 50% / 50% 22% repeat-x, var(--s) 0 100% / 25% 22% repeat-x; }
+.part + .part .says::after { background: var(--w) 0 0 / 25% 22% repeat-x, var(--s) 0 50% / 12.5% 22% repeat-x, var(--r) 0 100% / 50% 22% repeat-x; }
+@container (min-width: 230px) and (min-height: 190px) { .says { padding: 9px 12px; } .says::after { display: block; } }
+.part:not([open]):has(+ .part:not([open])) .lid, .part:not([open]) + .part:not([open]) .lid { min-height: calc(50cqh - 3px); }
+
+/* ---- Pager: the vibe of the app: a window between two keys. The song in five parts; the one of now has its colour ---- */
+.vibes { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) var(--hit) / 1fr 1fr; gap: var(--gap); }
+.song { grid-area: 1 / 1 / 2 / 3; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; padding: 46px 10px 10px; } .song i { position: relative; border-top: 3px solid var(--wline); transition: border-color var(--wipe); } .song .notes { inset: 6px 0 0; height: calc(100% - 6px); opacity: .45; transition: opacity var(--wipe); }
+.vibes[data-at="1"] :nth-child(1 of .song i), .vibes[data-at="2"] :nth-child(2 of .song i), .vibes[data-at="3"] :nth-child(3 of .song i), .vibes[data-at="4"] :nth-child(4 of .song i), .vibes[data-at="5"] :nth-child(5 of .song i) { border-color: var(--c); .notes { opacity: 1; } }
+.vibes .read { grid-area: 1 / 1 / 2 / 3; align-self: start; position: relative; padding: 9px 12px; font-size: clamp(20px, 12.6cqw, 30px); font-weight: 600; line-height: 1.1; letter-spacing: -.02em; color: var(--wtx); font-variant-numeric: tabular-nums; } .vibes .key .ic { width: 28px; height: 28px; stroke: currentColor; stroke-width: 26; }
+
+/* ---- Field: a key that one writes in, and under it the scale of a tuner, which says what is right. Not valid: the hatched frame, in red ---- */
+.entry { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) 46px / minmax(0, 1fr); gap: var(--gap); }
+.entry .name { grid-area: 1 / 1; position: relative; z-index: 1; justify-self: start; align-self: start; padding: 10px 0 0 14px; pointer-events: none; }
+.number, .write { display: block; width: 100%; color: var(--ink); background: var(--key); border: 1.5px solid var(--mut); border-radius: var(--r); -webkit-appearance: none; appearance: none; caret-color: var(--orange); }
+.number { grid-area: 1 / 1; height: 100%; padding: 16px 12px 0; font: 400 clamp(40px, min(44cqw, 40cqh), 130px)/1 var(--sans); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.write { min-height: var(--hit); padding: 0 14px; font: 500 16px/1.2 var(--sans); }
+.scale { grid-area: 2 / 1; } .scale::before { content: ""; position: absolute; inset: 0 12px auto; height: 16px; background: linear-gradient(90deg, var(--wtx) 1.5px, transparent 1.5px) 0 0 / calc((100% - 1.5px) / 6) 100% repeat-x, linear-gradient(90deg, var(--wmut) 1px, transparent 1px) 0 0 / calc((100% - 1px) / 30) 55% repeat-x; }
+.hint { grid-area: 2 / 1; position: relative; align-self: end; padding: 0 12px 6px; font-size: 13px; line-height: 16px; font-weight: 400; color: var(--wmut); white-space: nowrap; } .hint:has(+ .bad:not([hidden])) { display: none; } .bad { color: var(--wtx); font-weight: 600; text-transform: none; } .bad::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--red); }
+.number[aria-invalid="true"] { border: 5px solid transparent; padding: 12.5px 8.5px 0; background: linear-gradient(var(--key), var(--key)) padding-box, repeating-linear-gradient(-45deg, var(--red) 0 5px, var(--cap) 5px 10px) border-box; }
+.number:disabled { background: var(--body); color: var(--mut); } .number:read-only { background: var(--track); } .number::placeholder { color: var(--mut); opacity: 1; }
+
+/* ---- Card: a progression of the Chords screen: a key with the bar of its instrument, its words, and what it plays ---- */
+.slow { flex: 1; min-height: 0; position: relative; display: grid; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); padding: 9px 8px 8px 20px; border-radius: var(--r); background: var(--key); --c: var(--blue); } .slow::before { content: ""; position: absolute; inset: 8px auto 8px 6px; width: 6px; border-radius: 3px; background: var(--c); }
+.slow .sub { color: var(--mut); line-height: 1.28; text-transform: none; } .slow .win { grid-area: 3 / 1; margin-top: 7px; } .slow .run { bottom: 25px; } .slow .read { grid-area: 3 / 1; position: relative; justify-self: end; align-self: end; margin: 0 5px 4px 0; padding: 1px 5px; border-radius: 4px; background: var(--win); color: var(--wtx); font-size: 14px; font-weight: 500; }
+
+/* ---- Row, drawn for the gallery: the lanes of the harmony pad. A note lies at its hour, and the lane of now is lit ---- */
+.lanes { flex: 1; display: grid; grid-auto-rows: minmax(0, 1fr); list-style: none; }
+.lanes li { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 11px 11px; font-size: clamp(14px, 8.2cqw, 18px); white-space: nowrap; } .lanes li + li { border-top: 1px solid var(--wline); }
+.lanes li::before { content: ""; position: absolute; inset: auto 11px 7px; height: 8px; border-radius: 2px; background: linear-gradient(90deg, var(--win) 1.5px, transparent 1.5px) 0 0 / 12.5% 100%, var(--wline); } .lanes li[aria-current="true"]::before { background: linear-gradient(90deg, var(--teal) 1.5px, transparent 1.5px) 0 0 / 12.5% 100%, color-mix(in srgb, var(--teal), var(--on) 28%); }
+.lanes li::after { content: ""; position: absolute; left: calc(11px + var(--t) * (100% - 22px)); bottom: 7px; width: 16%; height: 8px; border-radius: 2px; background: var(--c); } .lanes :nth-child(1) { --t: .31; } .lanes :nth-child(2) { --t: .38; } .lanes :nth-child(3) { --t: .77; }
+.lanes span + span { font-size: .86em; font-weight: 400; color: var(--wmut); font-variant-numeric: tabular-nums; }
+.lanes li[aria-current="true"] { background: var(--teal); color: var(--on); font-weight: 700; } .lanes li[aria-current="true"]::after { background: var(--on); } .lanes li[aria-current="true"] span + span { color: var(--on); font-weight: 700; }
+
+/* ---- Toast, drawn for the gallery: record. The ring fills and the level comes up; the note is a readout with its beats ---- */
+.rec > .win { flex: 1.15; } .rec .run { background: none; } .rec .win > .beats { display: none; } .rec .head { left: 0; opacity: 0; transition: left calc(4 * var(--step)) steps(16); } .rec .loud { fill: var(--teal); clip-path: inset(0 100% 0 0); transition: clip-path calc(4 * var(--step)) steps(16); } .rec .dim { fill: var(--coral); }
+.save { flex: 1; gap: 12px; font-size: clamp(20px, 12cqw, 30px); font-weight: 600; letter-spacing: -.02em; } .ring { order: -1; flex: none; width: 1.25em; height: 1.25em; border: 3px solid var(--red); border-radius: 50%; background: linear-gradient(var(--red), var(--red)) 50% / 0 0 no-repeat; }
+:is([data-el="toast"]:has(:popover-open) ~ .rec, .rec:has(+ [data-el="toast"] :popover-open)) { .ring { background: var(--teal); border-color: var(--teal); } .loud { clip-path: inset(0); } .head { left: 100%; opacity: 1; } }
+.note {
+  position: fixed; inset: auto 0 calc(var(--foot, 0px) + 12px); width: fit-content; min-width: min(380px, 100% - 24px); max-width: calc(100% - 24px); margin: 0 auto; padding: 6px; align-items: center; gap: var(--gap); color: var(--wtx); background: var(--win); border: 1.5px solid var(--rim); border-radius: var(--r);
+  transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--wipe)) steps(8), display calc(2 * var(--wipe)) allow-discrete, overlay calc(2 * var(--wipe)) allow-discrete;
+}
+.note:popover-open { display: flex; transform: none; } @starting-style { .note:popover-open { transform: translateY(calc(100% + 40px)); } }
+.note .ring { width: 14px; height: 14px; margin-left: 10px; border: 0; background: var(--teal); } .said { flex: 1; padding: 0 4px; font-size: 15px; font-weight: 500; text-transform: none; } .note .beats { display: none; } .note .key { color: var(--ink); padding: 0 12px; }
+.note .shut { width: 48px; padding: 0; } .cross { width: 16px; height: 16px; background: linear-gradient(currentColor 0 0) 50% / 100% 2px no-repeat, linear-gradient(currentColor 0 0) 50% / 2px 100% no-repeat; rotate: 45deg; } .note .key:focus-visible { outline-color: var(--wtx); }
+
+/* ---- More room: the desk ---- */
+@container (max-width: 229px) { .lit { padding: 0 4px; } .pair { grid-template-columns: 1.45fr 1fr; } .pair .key { gap: 4px; font-size: 13px; } .pair .ic { width: 16px; height: 16px; } .three .key { font-size: 12.5px; align-items: flex-end; padding-bottom: 8px; } }
+@container (min-width: 230px) { .cells { grid-template-columns: 34px repeat(4, minmax(0, 1fr)); gap: 5px; } .jam { gap: 5px; } .cells .ic { width: 24px; height: 24px; } .key:not(.save, .pad) { font-size: 15px; } .deck { grid-template-columns: 84px 1fr; } .song { padding-top: 54px; gap: 8px; } .view .run { inset: 68px 14px 12px; } }
+@container (min-width: 340px) and (min-aspect-ratio: 3 / 2) {
+  .send { grid-template: minmax(0, 1fr) auto auto / clamp(110px, 58cqh, 190px) minmax(0, 1fr); column-gap: 18px; justify-items: center; } .send .dial { grid-area: 1 / 1; } .send .val { grid-area: 2 / 1; font-size: 30px; line-height: 1.1; } .send .name { grid-area: 3 / 1; font-size: 15px; } .send .win { display: block; grid-area: 1 / 2; width: 100%; height: 100%; } .send .fader { grid-area: 2 / 2 / 4 / 3; }
+}
+@container (min-width: 440px) {
+  .view { padding: 14px 16px; } .view .run { inset: 12px 14px 12px 42%; } .vday .run { background-size: 12.5% 100%; } .view .vibe { font-size: 34px; } .view .sub { font-size: 17px; } .tab { flex-direction: row; gap: 8px; font-size: 14px; } .tab::before { left: calc(50% - 44px); width: 88px; }
+  .entry { grid-template: minmax(0, 1fr) / minmax(0, .8fr) minmax(0, 1fr); } .entry :is(.scale, .hint) { grid-area: 1 / 2; } .entry .name { font-size: 15px; padding: 10px 0 0 17px; } .number { font-size: min(64cqh, 150px); padding-left: 16px; } .number[aria-invalid="true"] { padding-left: 12.5px; } .scale::before { inset: 0 18px auto; height: 44%; } .hint { font-size: 20px; line-height: 24px; padding: 0 18px 14px; } .says { padding: 14px 52% 14px 18px; font-size: 24px; } .says::after { display: block; inset: 20px 18px 20px 52%; height: auto; }
+  .slow { grid-template: auto minmax(0, 1fr) / minmax(0, .8fr) minmax(0, 1fr); column-gap: 20px; padding: 12px 10px 10px 30px; } .slow::before { width: 8px; inset: 10px auto 10px 10px; } .slow .vibe { padding-top: 6px; font-size: min(26cqh, 46px); } .slow .sub { font-size: 21px; } .slow .win { grid-area: 1 / 2 / 3 / 3; margin: 0; } .slow .run { bottom: 34px; } .slow .read { grid-area: 1 / 2 / 3 / 3; font-size: 18px; margin: 0 8px 7px 0; }
+  .lanes li { font-size: 22px; padding: 0 18px; } .lanes li::before { inset: 14px 100px 14px 26%; height: auto; } .lanes li::after { left: calc(26% + var(--t) * (74% - 100px)); inset-block: 14px; width: 11%; height: auto; border-radius: 4px; }
+}
+@media (max-width: 379px) { .tile { --in: 6px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .sheet, .note { opacity: 0; transform: none; transition: opacity var(--wipe), display var(--wipe) allow-discrete, overlay var(--wipe) allow-discrete !important; } .sheet[open], .note:popover-open { opacity: 1; }
+  @starting-style { .sheet[open], .note:popover-open { opacity: 0; transform: none; } }
+}
+
+/* The page itself, from roles.json. */
+body { margin: 0; background: var(--body); color: var(--ink); font: 500 14px/1.3 var(--sans); }
+canvas { color: var(--orange); }
