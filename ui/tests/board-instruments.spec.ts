@@ -37,7 +37,7 @@ const see = async (page: Page, part: string) => {
   await expect.poll(() => page.locator(`#played [data-cell="${part}"]`).evaluate(cell => { const r = cell.getBoundingClientRect(); return r.height > 60 && r.top >= 0 && r.bottom <= innerHeight; }), { message: `${part}: the tile is in view` }).toBe(true);
 };
 const fields = (page: Page) => page.locator('#played [data-el="field"]');
-const ALL = ['handpan', 'touch-pad', 'harmony-pad', 'dial', 'number-drag', 'fader', 'step-grid', 'queued-switch', 'sphere', 'thread', 'radar', 'bloom', 'strip'], PADS = ALL.slice(1, 3), DIALS = ALL.slice(3, 6);
+const ALL = ['handpan', 'touch-pad', 'harmony-pad', 'dial', 'number-drag', 'fader', 'step-grid', 'queued-switch', 'radar', 'bloom', 'strip', 'sphere', 'thread'], PADS = ALL.slice(1, 3), DIALS = ALL.slice(3, 6);
 /** What is dressed: the class of each instrument, in the order of the board. */
 const dress = (page: Page) => page.locator('#played [data-cell] > :first-child').evaluateAll(all => all.map(p => p.className).join(' | '));
 const classIn = (look: string, name: string) => JSON.parse(readFileSync(new URL(`site/${look}/look.json`, OUT), 'utf8')).instruments[name].html.match(/^<div (?:data-el="[\w-]+" )?class="([^"]*)"/)![1] as string;
@@ -452,7 +452,7 @@ test('less motion: a hit and a finger on the board move nothing from place to pl
 /** The contrast of each word in the group: its colour against what is behind it, in the middle of all its points. The words are taken away for the picture: they can lie on glass, on a flame or on a drawing. */
 const words = async (page: Page) => {
   // a tile out of view is not painted, also not in a picture of the full page: so the window is as high as all of them
-  await page.setViewportSize({ width: page.viewportSize()!.width, height: 4200 });
+  await page.setViewportSize({ width: page.viewportSize()!.width, height: 5000 });
   await page.waitForTimeout(1200); // each is dressed, and esc has its colours
   const list = await page.locator('#played').evaluate(host => [...host.shadowRoot!.querySelectorAll('div')].flatMap(d => d.shadowRoot ? [...d.shadowRoot.querySelectorAll('[data-el]')] : []).flatMap(e => {
     if (![...e.childNodes].some(n => n.nodeType === 3 && (n as Text).data.trim())) return [];
@@ -460,7 +460,7 @@ const words = async (page: Page) => {
     // letters that are cut out of a gradient have no colour of their own; the words of a strip are for a screen reader alone
     return r.width < 2 || e.closest('[data-cell="strip"]') || /, 0\)$/.test(s.color) ? [] : [{ name: `${e.closest('[data-cell]')!.getAttribute('data-cell')} "${e.textContent!.trim()}" ${size.toFixed(1)}px`, size, large: size >= 24 || (size >= 18.66 && +s.fontWeight >= 700), color: s.color, x: r.x, y: r.y, w: r.width, h: r.height }];
   }));
-  expect(list.filter(w => w.y < 0 || w.y + w.h > 4200), 'all of them are in the picture').toEqual([]);
+  expect(list.filter(w => w.y < 0 || w.y + w.h > 5000), 'all of them are in the picture').toEqual([]);
   await page.locator('#played').evaluate(host => { for (const d of host.shadowRoot!.querySelectorAll('div')) if (d.shadowRoot) { const s = new CSSStyleSheet(); s.replaceSync('* { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; transition: none !important; }'); d.shadowRoot.adoptedStyleSheets = [...d.shadowRoot.adoptedStyleSheets, s]; } });
   await page.locator('#bar').evaluate(bar => { bar.style.visibility = 'hidden'; }); // it stands over the page
   const shot = (await page.screenshot({ scale: 'css' })).toString('base64');
