@@ -58,6 +58,8 @@ for (const width of [390, 1440]) test(`a group after the standard parts; each lo
       if ((await page.locator('#mode').getAttribute('aria-pressed') === 'true') !== (mode === 'dark')) await page.locator('#mode').click();
       await expect(page.locator('#played')).toHaveAttribute('data-mode', mode);
     }
+    // what is out of view waits for a moment, and the browser leaves it out: a place in it has no size until then
+    await expect(page.locator('#played [data-cell][style*="hidden"]')).toHaveCount(0);
     const seen = await page.locator('#played [data-cell="handpan"]').evaluate(cell => { const root = cell.getRootNode() as ShadowRoot, box = root.querySelector('[data-cell]')!.getBoundingClientRect(); return [...root.querySelectorAll('[data-el="field"]')].map(f => { const r = f.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2; return { name: f.textContent, inside: r.x >= box.x - 1 && r.right <= box.right + 1 && r.y >= box.y - 1 && r.bottom <= box.bottom + 1, finger: [[0, 0], [23, 0], [-23, 0], [0, 23], [0, -23]].every(([a, b]) => root.elementFromPoint(x + a, y + b)?.closest('[data-el="field"]') === f) }; }); });
     expect(seen, look).toEqual(NAMES.map(name => ({ name, inside: true, finger: true })));
     await fields(page).nth(4).click();
@@ -364,6 +366,29 @@ for (const [part, name, first] of [['task-cards', 'Task cards', '[data-card] > d
   expect(new Set(await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => (e as HTMLElement).dataset.mode)))).toEqual(new Set(['dark']));
   await page.keyboard.press('Escape');
   await expect(page.getByRole('button', { name: `${name} in all looks` })).toBeFocused();
+});
+
+test('a change of look costs only what one sees: a tile out of view or behind the bar waits, and is left out by the browser; its copies are seen; with the focus in it, it stays', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${FILE}?theme=esc&mode=dark`);
+  await page.locator('#played [data-cell="thread"]').evaluate(e => e.scrollIntoView({ block: 'center' }));
+  await expect.poll(() => dress(page)).toBe(dressOf('esc'));
+  const waits = () => page.locator('#played [data-cell]').evaluateAll(all => all.filter(c => getComputedStyle(c).contentVisibility === 'hidden').map(c => (c as HTMLElement).dataset.cell));
+  await theme(page, 'ram').evaluate((e: HTMLElement) => e.click());
+  expect(await waits()).toEqual(ALL.filter(name => !['sphere', 'thread'].includes(name)));
+  expect(await page.locator('#played [data-cell="task-cards"]').evaluate(e => e.getBoundingClientRect().top >= document.getElementById('bar')!.getBoundingClientRect().top), 'the next tile is behind the bar').toBe(true);
+  await expect.poll(waits).toEqual([]);
+  await expect.poll(() => dress(page)).toBe(dressOf('ram'));
+  // the tile of the ladder keeps the focus of a person who changes the look with a key
+  await page.locator('#played [data-cell="ladder"] summary').first().evaluate((e: HTMLElement) => e.focus({ preventScroll: true }));
+  await theme(page, 'rcl').evaluate((e: HTMLElement) => e.click());
+  expect(await waits()).not.toContain('ladder');
+  await expect.poll(waits).toEqual([]);
+  expect(await page.locator('#played [data-cell="ladder"]').evaluate(e => (e.getRootNode() as ShadowRoot).activeElement?.tagName)).toBe('SUMMARY');
+  // in one moment a change of look, and a tile that waits in all looks
+  await page.evaluate(() => { document.querySelector<HTMLElement>('#themes [value="wado"]')!.click(); [...document.querySelectorAll<HTMLElement>('button')].find(b => /^Dial in all looks/.test(b.getAttribute('aria-label') ?? b.textContent!))!.click(); });
+  await expect(page.locator('#compare-list > li > .one [data-part="dial"]')).toHaveCount(LOOKS.length);
+  expect(await page.locator('#compare-list > li > .one').evaluateAll(all => all.filter(e => getComputedStyle(e.shadowRoot!.querySelector('[data-cell]')!).contentVisibility === 'hidden').length)).toBe(0);
 });
 
 test('the clock of the page: it stands until a hand is on the grid or on a switch, gives the bar to what waits, plays the steps when the sound is on, and stands again after two bars', async ({ page }) => {
