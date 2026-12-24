@@ -21,7 +21,7 @@ export const look = {
     line(soft, 1, 1, () => { for (const r of [...ROUND, ...POLES]) b.line(g, r, true); }); line(rest, 1.6, 1, () => b.line(g, EVEN, true));
     line(rest, 1.8, 1, () => { for (const from of [0.35, 0.35 + Math.PI]) { g.moveTo(Math.cos(from) * R, Math.sin(from) * R); g.arc(0, 0, R, from, from + 2.45); } }); line(soft, 1, 1, () => { g.moveTo(R + 5, 0); g.arc(0, 0, R + 5, 0, TAU); });
     b.dust(g, { colour: () => val });
-    if (b.links.length) { if (b.slow < 2) line(b.ink('--halo-live'), 6, 1, () => { for (const l of b.links) b.bow(g, l, true); }); line(live, 1.6, 1, () => { for (const l of b.links) b.bow(g, l, true); }); }
+    if (b.links.length) { if (b.slow < 2) line(b.ink('--halo'), 6, 0.35, () => { for (const l of b.links) b.bow(g, l, true); }); line(live, 1.6, 1, () => { for (const l of b.links) b.bow(g, l, true); }); }
     const own = i => b.named[i] && i !== b.chosen, sign = (k, more) => (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * k + more), quiet = a => b.dim > 0.4 && a < 0.34 ? 0.3 : 1;
     b.dots(g, { back: false, pick: own, shape: sign(1.7, 3.4), paint(g, q, alpha) { g.globalAlpha = quiet(alpha); g.fillStyle = air; g.fill(); } });
     b.dots(g, { back: false, pick: own, shape: sign(1.7, 1.2), paint(g, q, alpha) { g.globalAlpha = quiet(alpha); g.fillStyle = val; g.fill(); } });
@@ -30,7 +30,7 @@ export const look = {
       const x = b.x[b.chosen], y = b.y[b.chosen];
       for (const r of b.rings) line(live, 1.4, Math.min(1, r.alpha * 1.4), () => { g.moveTo(x + r.r + 9, y); g.arc(x, y, r.r + 9, 0, TAU); });
       g.globalAlpha = 1; g.fillStyle = air; g.beginPath(); g.arc(x, y, 20, 0, TAU); g.fill(); g.fillStyle = hi; g.beginPath(); b.sign(g, b.group[b.chosen], x, y, 7); g.fill();
-      const s = 15 + 8 * (1 - b.dim); line(live, 4, 1, () => { g.moveTo(x + s, y); g.arc(x, y, s, 0, TAU); });
+      const s = 15 + 8 * (1 - b.dim); for (const [wide, a] of [[18, 0.16], [11, 0.3]]) line(b.ink('--halo'), wide, a, () => { g.moveTo(x + s, y); g.arc(x, y, s, 0, TAU); }); line(live, 4, 1, () => { g.moveTo(x + s, y); g.arc(x, y, s, 0, TAU); });
     }
     g.globalAlpha = 1;
   },

@@ -9,7 +9,7 @@
 .sg-step[aria-pressed="true"]::before { --free: linear-gradient(transparent, transparent); border: 0; mask: none; background: var(--free) 50% calc(50% + 4px) / 24px 20px no-repeat, linear-gradient(var(--val), var(--val)) 0 0 / 100% 5px no-repeat, repeating-linear-gradient(90deg, var(--soft) 0 4px, transparent 4px 8px) 0 100% / 100% calc(100% - 9px) no-repeat, linear-gradient(var(--lit), var(--lit)) 0 100% / 100% calc(100% - 9px) no-repeat; }
 .sg-step[aria-pressed="true"]:not(:empty) { padding-top: 8px; } .sg-step[aria-pressed="true"]:not(:empty)::before { --free: linear-gradient(var(--air), var(--air)); }
 /* on and now: full */
-.sg-step[aria-pressed="true"][data-now] { color: var(--air); } .sg-step[aria-pressed="true"][data-now]::before { background: var(--live); }
+.sg-step[aria-pressed="true"][data-now] { color: var(--air); } .sg-step[aria-pressed="true"][data-now]::before { background: var(--live); box-shadow: 0 0 10px 1px var(--halo); }
 .sg-step[data-now]::after { content: ""; position: absolute; left: calc(50% - 6px); top: 0; border: 6px solid transparent; border-top: 9px solid var(--hi); border-bottom: 0; }
 .sg-step[data-down]::before { inset: 8px 5px; border-color: var(--live); }
 .sg-step:focus-visible { outline: 2px solid var(--hi); outline-offset: -1px; }

@@ -1,5 +1,5 @@
 // scifi: rings, a hand and the ring that closes on what sounds.
-const TAU = Math.PI * 2, INKS = ['rest', 'soft', 'faint', 'val', 'hi', 'live', 'ember', 'air', 'halo-live', 'halo-val'];
+const TAU = Math.PI * 2, INKS = ['rest', 'soft', 'faint', 'val', 'hi', 'live', 'ember', 'air', 'halo'];
 /** The canvas in the size of the view, empty, and the inks of the look. Nothing while the tile is out of the page, or an ink is not there yet. */
 function pen(part, { w, h }) {
   const canvas = part.querySelector('canvas'), k = Math.min(2, devicePixelRatio || 1), W = Math.round(w * k), H = Math.round(h * k), style = getComputedStyle(part), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()]));
@@ -32,9 +32,11 @@ export const look = {
       const tick = (each, from, to, ink, wide) => { p.strokeStyle = ink; p.lineWidth = wide; p.beginPath(); for (let k = 0; k < 96; k++) if (each(k)) { p.moveTo(...at(k / 96, R * from)); p.lineTo(...at(k / 96, R * to)); } p.stroke(); };
       tick(k => k % 6, 1.045, 1.065, c.soft, 1); tick(k => k % 6 === 0, 1.04, 1.075, c.hi, 1.6);
     });
+    // the light of what is on, round the line that is there: wide strokes, and by day they are clear
+    const shine = strong => { g.strokeStyle = c.halo; for (const [wide, a] of [[16, 0.14], [11, 0.22], [7, 0.34]]) { g.lineWidth = wide; g.globalAlpha = a * strong; g.stroke(); } g.globalAlpha = strong; };
     if (!still) { // the hand of the clock, and the light that it leaves
       const t = now / 6000 % 1, a = A(t), cone = g.createConicGradient(a - 1.1, x0, y0); for (const [stop, ink] of [[0, clear(g, c.live)], [0.175, c.ember], [0.1755, clear(g, c.live)], [1, clear(g, c.live)]]) cone.addColorStop(stop, ink);
-      g.fillStyle = cone; g.beginPath(); g.arc(x0, y0, R, 0, TAU); g.fill(); g.strokeStyle = c.live; g.lineWidth = 2; g.beginPath(); g.moveTo(...at(t, R * 0.07)); g.lineTo(...at(t, R * 1.03)); g.stroke();
+      g.fillStyle = cone; g.beginPath(); g.arc(x0, y0, R, 0, TAU); g.fill(); g.strokeStyle = c.live; g.lineWidth = 2; g.beginPath(); g.moveTo(...at(t, R * 0.07)); g.lineTo(...at(t, R * 1.03)); g.stroke(); shine(1);
     }
     g.setLineDash([3, 4]); g.strokeStyle = c.hi; g.lineWidth = 1.6; for (const { at: t, on } of marks) if (on) { g.beginPath(); g.moveTo(...at(t, R * 0.09)); g.lineTo(...at(t, R * 1.1)); g.stroke(); } g.setLineDash([]);
     g.strokeStyle = c.rest; g.lineWidth = 1.5; g.beginPath(); g.arc(x0, y0, R * 0.06, 0, TAU); g.stroke();
@@ -45,7 +47,7 @@ export const look = {
       g.fillStyle = c.air; g.beginPath(); g.arc(x, y, 12, 0, TAU); g.fill(); g.fillStyle = c.hi; g.beginPath(); g.arc(x, y, 4.5, 0, TAU); g.fill();
       if (level) {
         const off = still ? 9.5 : 9.5 + 7 * Math.max(0, (level - 0.85) / 0.15);
-        g.globalAlpha = Math.min(1, level * 1.8); g.strokeStyle = c['halo-live']; g.lineWidth = 11; g.beginPath(); g.arc(x, y, off, 0, TAU); g.stroke(); g.strokeStyle = c.live; g.lineWidth = 3.5; g.stroke(); g.globalAlpha = 1;
+        g.globalAlpha = Math.min(1, level * 1.8); g.beginPath(); g.arc(x, y, off, 0, TAU); shine(g.globalAlpha); g.strokeStyle = c.live; g.lineWidth = 3.5; g.stroke(); g.globalAlpha = 1;
       } else { g.strokeStyle = c.hi; g.lineWidth = 1.8; for (const from of [0.4, 0.4 + Math.PI]) { g.beginPath(); g.arc(x, y, 9.5, A(t) + from, A(t) + from + 2.3); g.stroke(); } }
     }
   },

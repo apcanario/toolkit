@@ -20,8 +20,7 @@
   --veil: rgba(10, 80, 200, 0.09);
   --ember: rgba(194, 14, 39, 0.1);
   --lit: rgba(10, 80, 200, 0.16);
-  --halo-val: rgba(10, 80, 200, 0);
-  --halo-live: rgba(194, 14, 39, 0);
+  --halo: rgba(194, 14, 39, 0);
   --face: "scifi/Saira", "DIN Alternate", sans-serif;
   --t-s: 12px;
   --t-m: 15px;
@@ -55,6 +54,5 @@
   --veil: rgba(61, 143, 255, 0.1);
   --ember: rgba(255, 70, 85, 0.16);
   --lit: rgba(61, 143, 255, 0.2);
-  --halo-val: rgba(61, 143, 255, 0.2);
-  --halo-live: rgba(255, 70, 85, 0.22);
+  --halo: rgba(255, 70, 85, 0.6);
 }

@@ -1,5 +1,5 @@
 // scifi: the rim, the lines and the rings on a canvas. All of a hit is at its note and on its piece of the rim.
-const TAU = Math.PI * 2, INKS = ['rest', 'soft', 'faint', 'hi', 'live', 'ember', 'veil', 'val', 'halo-live'], LIT = 760;
+const TAU = Math.PI * 2, INKS = ['rest', 'soft', 'faint', 'hi', 'live', 'ember', 'veil', 'val', 'halo'], LIT = 760;
 export const look = {
   frame(part, fields, still, now) {
     const canvas = part.querySelector('canvas'), box = canvas.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1), W = box.width, H = box.height, w = Math.round(W * k), h = Math.round(H * k);
@@ -29,7 +29,7 @@ export const look = {
       }
       g.beginPath(); g.arc(x, y, r, 0, TAU); g.fillStyle = e && !app ? c.ember : c.veil; g.fill();
       if (e || f.down) { // closed: one heavy ring
-        arc(x, y, r, 0, TAU, c['halo-live'], 12, Math.min(1, e + (f.down ? 0.5 : 0))); arc(x, y, r - 1, 0, TAU, c.live, 2 + 3 * Math.max(e, f.down ? 0.7 : 0));
+        for (const [w, a] of [[22, 0.14], [15, 0.22], [9, 0.34]]) arc(x, y, r, 0, TAU, c.halo, w, a * Math.min(1, e + (f.down ? 0.5 : 0))); arc(x, y, r - 1, 0, TAU, c.live, 2 + 3 * Math.max(e, f.down ? 0.7 : 0));
         if (e && !app) for (let q = 0; q < 3; q++) { const from = -TAU / 4 + q * TAU / 3 + 0.12; arc(x, y, r - 7, from, from + (TAU / 3 - 0.24) * e ** (1 + q * 0.5), c.live, 1.5, e); }
         if (e && !still && !app) for (const back of [0, 90]) { const out = Math.max(0, age - back) / 1000 * 46; if (out > 1 && out < 16) arc(x, y, r + out, 0, TAU, c.live, 1.4, (1 - out / 16) * 0.8); }
       } else for (const from of [a - 1.25, a + Math.PI - 1.25]) { arc(x, y, r, from, from + 2.5, c.rest, centre ? 2.2 : 1.7); }

@@ -1,5 +1,5 @@
 // scifi: voices that go through the scale of now.
-const TAU = Math.PI * 2, INKS = ['rest', 'soft', 'faint', 'val', 'hi', 'live', 'ember', 'air', 'veil', 'halo-live', 'halo-val'];
+const TAU = Math.PI * 2, INKS = ['rest', 'soft', 'faint', 'val', 'hi', 'live', 'ember', 'air', 'veil', 'halo'];
 /** The canvas in the size of the view, empty, and the inks of the look. Nothing while the tile is out of the page, or an ink is not there yet. */
 function pen(part, { w, h }) {
   const canvas = part.querySelector('canvas'), k = Math.min(2, devicePixelRatio || 1), W = Math.round(w * k), H = Math.round(h * k), style = getComputedStyle(part), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()]));
@@ -28,7 +28,7 @@ export const look = {
     for (let k = 0; k < lines; k++) {
       const own = chosen?.line === k;
       way(g, next, k, y); g.strokeStyle = own ? c.live : c.rest; g.lineWidth = own ? 2 : 1.2; g.setLineDash([2, 4]); g.stroke(); g.setLineDash([]);
-      way(g, past, k, y); g.strokeStyle = own ? c['halo-live'] : c['halo-val']; g.lineWidth = own ? 15 : 10; g.stroke(); g.strokeStyle = own ? c.live : c.val; g.lineWidth = own ? 5 : 2.8; g.stroke();
+      way(g, past, k, y); if (own) { g.strokeStyle = c.halo; for (const [w, a] of [[20, 0.14], [14, 0.22], [9, 0.34]]) { g.lineWidth = w; g.globalAlpha = a; g.stroke(); } g.globalAlpha = 1; } g.strokeStyle = own ? c.live : c.val; g.lineWidth = own ? 5 : 2.8; g.stroke();
     }
     g.fillStyle = c.hi; g.fillRect(head - 0.75, 0, 1.5, h - 28); for (let v = 8, n = 0; v < h - 30; v += 8, n++) g.fillRect(head - (n % 5 ? 4 : 8), v, n % 5 ? 8 : 16, n % 5 ? 1 : 1.5);
     for (let k = 0; k < lines; k++) {

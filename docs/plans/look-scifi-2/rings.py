@@ -25,8 +25,8 @@ BASE = {
 A = {**BASE, "air": ("#f6f9fd", "#04050a"), "haze": ("#dce6f2", "#090a12"), "glow": ("#ffffff", "#0a1c3c"), "words": ("#2a3c58", "#cfdcee"), "rest": ("#41587a", "#a9bfdd"), "val": ("#0a50c8", "#358aff"), "solid": ("#eef3f9", "#0d111c")}
 C = {**BASE, "air": ("#fdf7f6", "#0b0204"), "haze": ("#f3e0e0", "#15040a"), "glow": ("#ffffff", "#2a060d"), "hi": ("#1a0408", "#fff5f5"), "words": ("#7c1020", "#ffc4c8"), "rest": ("#c20e27", "#ff4f5e"), "live": ("#0a50c8", "#429aff"), "val": ("#0a50c8", "#429aff"), "lens": ("#25060d", "#1a0509"), "lens-live": ("#a8cdff", "#429aff"), "solid": ("#fbefee", "#1b070c")}
 BALANCE = {"A": A, "B": BASE, "C": C}
-# made from the ones above: a line that is only drawing, a fill, the glow. By day light has no glow: it is the line that is stronger
-ALPHA = {"soft": ("rest", .68, .68), "faint": ("rest", .34, .24), "veil": ("rest", .09, .1), "ember": ("live", .1, .16), "lit": ("val", .16, .2), "halo-val": ("val", 0, .2), "halo-live": ("live", 0, .22)}
+# made from the ones above: a line that is only drawing, a fill, and the light of what is on, by night only
+ALPHA = {"soft": ("rest", .68, .68), "faint": ("rest", .34, .24), "veil": ("rest", .09, .1), "ember": ("live", .1, .16), "lit": ("val", .16, .2), "halo": ("live", 0, .6)}
 PAIRS = [(a, b) for a in ("hi", "words", "live", "warn") for b in ("air", "haze", "solid")] + [("on-lens", "lens"), ("on-sign", "sign")] + [(a, b, 3) for a in ("rest", "val") for b in ("air", "haze", "solid")] + [("lens-live", "lens", 3)]
 
 
@@ -94,8 +94,8 @@ def circle(r, cls=""):
 
 
 def glow(d):
-    """Light in two passes: wide and thin, near and stronger. No blur."""
-    return path(d, "glow") + path(d, "glow near")
+    """The light of what is on: three wide strokes with round ends, one in the other. No blur."""
+    return "".join(path(d, f"glow g{i}") for i in (1, 2, 3))
 
 
 def svg(cls, *inside, box="-100 -100 200 200", more=""):
@@ -107,7 +107,7 @@ HOLD = '<i class="echo"></i>'  # the second, thin pair of arcs of a held word
 
 def lamp():
     """The ring of a switch: two halves, apart and thin, or closed and heavy round a core."""
-    return svg("lamp", circle(92, "far"), path(arc(64, 22, 122) + arc(64, 202, 302), "apart"), glow(arc(64, 5, 175) + arc(64, 185, 355)), path(arc(64, 5, 175) + arc(64, 185, 355), "shut"), circle(33, "eye"), circle(22, "core"))
+    return svg("lamp", circle(92, "far"), path(arc(64, 22, 122) + arc(64, 202, 302), "apart"), path(arc(64, 5, 175) + arc(64, 185, 355), "shut"), circle(33, "eye"), circle(22, "core"))
 
 
 def markup():
@@ -124,7 +124,7 @@ def markup():
     # one of three: a scale of three pieces, and a hand that stands on the one that is chosen
     seg = [(-78, -28), (-25, 25), (28, 78)]
     fan = svg("fan", path(ticks(91, 95, 5.2, -78, 78, 5)), path(ticks(91, 99, 26, -78, 78), "mark"), "".join(path(arc(86, a, b) + arc(73, a, b)) for a, b in seg),
-              "".join(f'<g class="s{i + 1}">{glow(arc(79.5, a, b))}{bars(79.5, 9, 100, .3, a, b)}</g>' for i, (a, b) in enumerate(seg)), '<g class="hand"><path class="tri" d="M0 -69L6 -59H-6Z"/><path class="mark" d="M0 -32V-17"/></g>', circle(12), circle(4, "dot"), box="-100 -100 200 104")
+              "".join(f'<g class="s{i + 1}">{bars(79.5, 9, 100, .3, a, b)}</g>' for i, (a, b) in enumerate(seg)), '<g class="hand">' + glow(arc(79.5, -23, 23)) + '<path class="tri" d="M0 -69L6 -59H-6Z"/><path class="mark" d="M0 -32V-17"/></g>', circle(12), circle(4, "dot"), box="-100 -100 200 104")
     item = lambda c: f'<button data-el="item" class="{c}"></button>'
     out["choice"] = f'''<div class="air picks">
   <div data-el="choice" class="one">{fan}{item("way w1")}{item("way w2")}{item("way w3")}</div>
@@ -137,7 +137,7 @@ def markup():
     way = lambda r: f"M-100 {n(y(-100, r))}A{R + r} {R + r} 0 0 1 100 {n(y(100, r))}"
     rad = lambda x, r0, r1: f"M{n(x * (1 + r0 / R))} {n(y(x) - r0 * (1 - (x / R) ** 2) ** .5)}L{n(x * (1 + r1 / R))} {n(y(x) - r1 * (1 - (x / R) ** 2) ** .5)}"
     rule = svg("rule", path(way(9), "faint") + path(way(5) + way(-5)), path("".join(rad(-100 + 4 * i, -9, -12.500) for i in range(51) if i % 5)), path("".join(rad(-100 + 20 * i, -9, -15) for i in range(11)), "mark"), box="-100 0 200 40")
-    run = svg("run", glow(way(0)), f'<path class="heavy" stroke-width="6" pathLength="500" stroke-dasharray="7 3" d="{way(0)}"/>', box="-100 0 200 40")
+    run = svg("run", f'<path class="heavy" stroke-width="6" pathLength="500" stroke-dasharray="7 3" d="{way(0)}"/>', box="-100 0 200 40")
     grip = svg("grip", circle(94, "void"), path("".join(arc(94, q * 90 + 14, q * 90 + 76) for q in range(4)), "rim"), circle(20, "dot"))
     out["slider"] = f'''<div class="air bench">
   <div data-el="slider" class="gauge"><label data-el="label" class="what"></label>{rule}<i class="fill">{run}</i><i class="level"></i><i class="drop"></i><output data-el="output" class="figure"></output>{grip}<input data-el="input" class="pull"></div>
@@ -150,7 +150,7 @@ def markup():
     edge = svg("edge", "".join(path(piece(a, b, 0) + piece(a, b, 13)) for a, b in spans), "".join(f'<g class="s{i + 1}">{glow(piece(a, b, 6.500))}<path class="heavy" stroke-width="6.500" pathLength="200" stroke-dasharray="7 3" d="{piece(a, b, 6.500)}"/></g>' for i, (a, b) in enumerate(spans)), box="-150 -28 300 42", more=" preserveAspectRatio=\"none\"")
 
     def period(parts, strong, now, marks):
-        return svg("ring clock", path(ticks(90, 97, 360 / parts, skip=strong)), path(ticks(86, 97, 360 / parts * strong), "mark"), circle(82), glow(arc(70, 0, now)), bars(70, 13, 60, .35, 0, now), circle(54, "faint"), "".join(f'<circle class="node" r="4.500" transform="translate({at(82, m).replace(" ", ",")})"/>' for m in marks), path(f"M{at(48, now)}L{at(90, now)}", "mark"), circle(8, "eye"))
+        return svg("ring clock", path(ticks(90, 97, 360 / parts, skip=strong)), path(ticks(86, 97, 360 / parts * strong), "mark"), circle(82), bars(70, 13, 60, .35, 0, now), circle(54, "faint"), "".join(f'<circle class="node" r="4.500" transform="translate({at(82, m).replace(" ", ",")})"/>' for m in marks), path(f"M{at(48, now)}L{at(90, now)}", "mark"), circle(8, "eye"))
     view = lambda ring: f'<div data-el="panel" class="view">{ring}<h3 data-el="title" class="title"></h3><p data-el="text"></p></div>'
     tab = "".join(f'<button data-el="tab" class="way w{i}"></button>' for i in (1, 2, 3))
     out["tabs"] = f'''<div class="air times">
@@ -168,16 +168,16 @@ def markup():
     told = svg("ring mix", circle(98, "faint"), path(ticks(86, 93, 7.500)), bars(74, 12, 48, .35, 0, 235), circle(60), bars(48, 12, 32, .35, 0, 150), circle(34, "faint"))
     fold = lambda more: f'<details data-el="disclosure" class="fold"><summary data-el="summary" class="head">{knob}<i class="lead"></i></summary><div data-el="body" class="told"><i class="stem"></i>{more}</div></details>'
     out["disclosure"] = f'<div class="air folds">\n  {fold(told)}\n  {fold(svg("ring mix", circle(98, "faint"), path(ticks(86, 93, 15)), bars(74, 12, 48, .35, 180, 330), circle(52)))}\n</div>'
-    fifths = "".join(f'<g class="s{i + 1}">{path(arc(94, i * 72 + 2, i * 72 + 70) + arc(74, i * 72 + 3, i * 72 + 69))}{glow(arc(84, i * 72 + 4, i * 72 + 68))}{bars(84, 13, 80, .35, i * 72 + 4, i * 72 + 68)}</g>' for i in range(5))
+    fifths = "".join(f'<g class="s{i + 1}">{path(arc(94, i * 72 + 2, i * 72 + 70) + arc(74, i * 72 + 3, i * 72 + 69))}{bars(84, 13, 80, .35, i * 72 + 4, i * 72 + 68)}</g>' for i in range(5))
     arrow = svg("arrow", circle(92, "far"), path(arc(70, 20, 160) + arc(70, 200, 340), "apart"), path("M12 -26L-15 0L12 26", "mark"))
     out["pager"] = f'''<div class="air sky">
-  <div data-el="pager" class="pages">{svg("ring orbit", circle(56, "lens"), circle(56, "faint"), fifths, '<g class="hand"><path class="tri" d="M0 -72L5.500 -62H-5.500Z"/></g>')}<button data-el="step" class="step">{arrow}</button><output data-el="output" class="place"></output><button data-el="step" class="step next">{arrow}</button></div>
+  <div data-el="pager" class="pages">{svg("ring orbit", circle(56, "lens"), circle(56, "faint"), '<g class="hand">' + glow(arc(84, -29, 29)) + '</g>', fifths, '<g class="hand"><path class="tri" d="M0 -72L5.500 -62H-5.500Z"/></g>')}<button data-el="step" class="step">{arrow}</button><output data-el="output" class="place"></output><button data-el="step" class="step next">{arrow}</button></div>
 </div>'''
     out["field"] = f'''<div class="air asks">
   <div data-el="field" class="ask"><label data-el="label" class="what"></label>{svg("ring days", circle(99, "faint"), path(ticks(88, 94, 9, skip=5)), path(ticks(84, 94, 45), "mark"))}<i class="lock"></i><input data-el="input" class="entry"><p data-el="hint" class="hint"></p><p data-el="error" class="wrong"></p></div>
 </div>'''
     out["card"] = f'''<div class="air scene">
-  <article data-el="card" class="story">{svg("ring min", circle(99, "faint"), path(ticks(90, 96, 9)), glow(arc(78, 0, 243)), bars(78, 15, 40, .3, 0, 243), path(arc(85, 243, 360) + arc(71, 243, 360)), circle(60), path(ticks(50, 55, 6)), path(arc(40, 0, 200), "mark"), circle(26, "faint"), path(f"M{at(26, 243)}L{at(88, 243)}", "mark"))}<h3 data-el="title" class="title"></h3><p data-el="text"></p><i class="lead"></i><p data-el="meta" class="time-of"></p></article>
+  <article data-el="card" class="story">{svg("ring min", circle(99, "faint"), path(ticks(90, 96, 9)), bars(78, 15, 40, .3, 0, 243), path(arc(85, 243, 360) + arc(71, 243, 360)), circle(60), path(ticks(50, 55, 6)), path(arc(40, 0, 200), "mark"), circle(26, "faint"), path(f"M{at(26, 243)}L{at(88, 243)}", "mark"))}<h3 data-el="title" class="title"></h3><p data-el="text"></p><i class="lead"></i><p data-el="meta" class="time-of"></p></article>
 </div>'''
     clock = lambda h: svg("ring dawn", circle(92, "far"), path(arc(70, h * 30 + 14, h * 30 + 346), "apart"), path(arc(70, 5, 175) + arc(70, 185, 355), "shut"), path(f"M{at(18, h * 30)}L{at(96, h * 30)}", "mark"), circle(20, "core"))
     out["row"] = f'''<div class="air agenda">
@@ -186,7 +186,7 @@ def markup():
     cross = '<i class="cross"></i>'
     out["toast"] = f'''<div data-el="toast"><div data-el="note" class="note">{svg("lamp said", circle(92, "far"), path(arc(64, 5, 175) + arc(64, 185, 355), "shut"), circle(22, "core"))}<span data-el="text"></span><button data-el="action" class="undo"></button><button data-el="close" class="shut-of">{cross}</button></div></div>
 <div class="air caster">
-  <button data-el="opener" class="opener">{svg("ring wave", circle(99, "faint"), path(ticks(88, 94, 7.500)), glow(arc(78, 8, 172) + arc(78, 188, 352)), bars(78, 13, 48, .3, 8, 172), bars(78, 13, 48, .3, 188, 352), circle(62, "lens"), circle(62))}</button>
+  <button data-el="opener" class="opener">{svg("ring wave", circle(99, "faint"), path(ticks(88, 94, 7.500)), bars(78, 13, 48, .3, 8, 172), bars(78, 13, 48, .3, 188, 352), circle(62, "lens"), circle(62))}</button>
 </div>'''
     for part, text in out.items():
         (LOOK / "markup" / f"{part}.html").write_text(text + "\n", "utf-8")
@@ -196,7 +196,7 @@ def markup():
 def instruments():
     """What an instrument shows without a script. The place of each box is of the library."""
     scale = svg("v-scope", path(ticks(91, 97, 5.4, -135, 135, 5)), path(ticks(88, 98, 27, -135, 135), "mark"), path(arc(83, -135, 135) + arc(65, -135, 135)), circle(50, "lens"), circle(50))
-    run = svg("v-scope v-arc", glow(arc(74, -135, 135)), bars(74, 12, 60, .3, -135, 135))
+    run = svg("v-scope v-arc", bars(74, 12, 60, .3, -135, 135))
     hand = '<i class="v-hand" data-turn>' + svg("v-scope", '<path class="tri" d="M0 -64L7 -52H-7Z"/>', path("M0 -46V-22", "mark v-needle")) + "</i>"
     cross = "".join(arc(94, q * 90 + 14, q * 90 + 76) for q in range(4))
     # two rings round the finger: the outer one is as long as x, the inner one as y
