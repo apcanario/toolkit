@@ -384,7 +384,7 @@ const watchNames = (page: Page) => page.evaluate(() => {
       if (!n.dataset.id) continue;
       const own: any = index.get(n.textContent), r = n.getBoundingClientRect(), far = (i: number) => { const X = s.x + midX + ball.x[i], Y = s.y + midY + ball.y[i]; return Math.hypot(Math.max(r.left - X, 0, X - r.right), Math.max(r.top - Y, 0, Y - r.bottom)); }, mark = (i: number) => ball.r[i] * 1.6 + 2;
       out.names++; now.set(own, [r.left - s.x - midX - ball.x[own], r.top - s.y - midY - ball.y[own]]);
-      for (let i = 0; i < ball.n; i++) if (i !== own && ball.z[i] > 0 && (ball.named[i] || ball.near[i]) && ball.alpha[i] > 0.05) { const d = far(i); if (d < mark(i) - 1) out.covers.push(`${n.textContent} on ${DATA.points[i].name}`); else if (own !== ball.chosen && d < far(own)) out.other.push(`${n.textContent} at ${DATA.points[i].name}`); }
+      for (let i = 0; i < ball.n; i++) if (i !== own && ball.z[i] > 0 && (ball.named[i] || ball.near[i]) && ball.alpha[i] > 0.05) { const d = far(i); if (d < mark(i) - 1) out.covers.push(`${n.textContent} on ${DATA.points[i].name}`); else if (own !== ball.chosen && (ball.chosen < 0 || ball.near[i]) && d < far(own)) out.other.push(`${n.textContent} at ${DATA.points[i].name}`); }
     }
     // the letters of what is chosen are larger: with the choice its name has another place
     if (was === ball.chosen) for (const [i, [x, y]] of now) if (last.has(i)) { const [X, Y] = last.get(i), by = Math.hypot(x - X, y - Y); if (by > 4) out.jumps.push(`${DATA.points[i].name} ${by.toFixed(0)} px`); }

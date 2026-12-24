@@ -43,7 +43,7 @@ define(PART, {
     pointerdown(e, root) {
       const part = partOf(e, PART);
       if (!part || !armed(part)) return;
-      fingers.set(e.pointerId, part);
+      if (!e.button) fingers.set(e.pointerId, part); // a menu of the browser keeps the end of the other button for itself
       // the touch that brings them back does nothing else: no focus, no mouse event after it, no click
       if (hidden(part)) { if (ask(part, false, 'touch')) { e.preventDefault(); noClick(root); } }
       else if (!e.target.closest(KEEPS)) ask(part, true, 'touch');

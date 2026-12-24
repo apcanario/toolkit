@@ -231,6 +231,8 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
       await expect(part, `${where}: the seconds after it left`).toHaveAttribute('data-hidden', '');
       await page.evaluate(() => (window as any).one('[data-part]').removeAttribute('data-hidden'));
     }
+    // the other button of a mouse opens a menu, and its end never comes: it holds nothing
+    await page.mouse.move(keep.x, keep.y); await page.mouse.down({ button: 'right' }); await expect(part).toHaveAttribute('data-hidden', ''); await page.mouse.up({ button: 'right' });
   });
 
   test('breath ring: --at in steps, a word and an event for each new phase but the first, no frame at rest, a clock that fails, the halo', async ({ page }) => {

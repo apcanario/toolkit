@@ -9556,11 +9556,11 @@ function name(w, held) {
   // the marks that a name leaves free: X, Y and the room of each, as large as the largest look draws it. A name is nearer to its own mark than to any other, or one reads it there: `own` is how far it is from its own
   const marks = [];
   for (let i = 0; i < b.n; i++) if (b.z[i] > -0.03 && isIn(w, i) && (b.named[i] || b.near[i]) && b.r[i] > 0.05) marks.push(i, midX + b.x[i], midY + b.y[i], b.r[i] * 1.6 + 2);
-  // the ends of the links stand close together, so a little less is enough there
+  // the ends of the links stand close together, so a little less is enough there; and nobody reads a name at a mark that the choice made dim
   const clear = w.chosen < 0 ? 5 : 2, covers = (i, x, y, wide, tall, more, dim = true) => {
     // how far a place is from the box of the name; compared as squares, for this is asked a few thousand times in a frame
     const far = (X, Y) => { const u = X < x ? x - X : X > x + wide ? X - x - wide : 0, v = Y < y ? y - Y : Y > y + tall ? Y - y - tall : 0; return u * u + v * v; }, own = b.z[i] > 0 && i !== w.chosen ? Math.sqrt(far(midX + b.x[i], midY + b.y[i])) : 0;
-    for (let k = 0; k < marks.length; k += 4) if (marks[k] !== i && (dim || b.near[marks[k]]) && far(marks[k + 1], marks[k + 2]) < (Math.max(marks[k + 3], own + clear) + more) ** 2) return true;
+    for (let k = 0; k < marks.length; k += 4) if (marks[k] !== i && (dim || b.near[marks[k]]) && far(marks[k + 1], marks[k + 2]) < (w.chosen < 0 || b.near[marks[k]] ? Math.max(marks[k + 3], own + clear) + more : marks[k + 3] + more / 2) ** 2) return true;
     return false;
   };
   // the name of what is chosen stands on the side to which fewer of its arcs go: the arcs have words too
