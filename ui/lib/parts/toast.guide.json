@@ -17,7 +17,7 @@
     "the words: data-text on the opener, which takes the place of what stands in the note, or toast(part, words, opener) in code",
     "one button for the action, and what it does: in the listener of partchange, when why is \"action\"",
     "another way to the same action. The note goes away, and some people read slowly",
-    "a tap on the opener that has nothing to do any more: the note comes again, for the library does not know your list",
+    "aria-disabled=\"true\" on the opener when it has nothing more to do, or the same note comes again",
     "--foot in the page, when something stands at its foot: the note stays clear of it"
   ],
   "words": [

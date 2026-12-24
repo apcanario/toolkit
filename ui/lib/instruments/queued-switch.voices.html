@@ -15,7 +15,8 @@
 <div data-el="channel" data-value="277"><button data-el="switch" type="button" aria-checked="false"><i data-lamp></i></button><p data-el="words"><span data-el="label">High</span><span data-el="state">Off</span></p></div>
 </div>
 </div>
-<p id="count">Tap one: it comes in on beat 1. Tap again: it stays.</p>
+<p>Tap one: it turns on beat 1. A second tap before that takes it back.</p>
+<p id="count"></p>
 
 <script type="module">
 import { bar } from './lib/instruments/queued-switch.js';
@@ -34,7 +35,7 @@ function tick() {
   if (!playing.size && !voices.querySelector('[data-waiting]')) { // nobody plays: the clock stands still
     clearInterval(clock);
     clock = 0;
-    count.textContent = 'Tap one: it comes in on beat 1. Tap again: it stays.';
+    count.textContent = '';
     return;
   }
   count.textContent = `Beat ${beat % 4 + 1}`;
