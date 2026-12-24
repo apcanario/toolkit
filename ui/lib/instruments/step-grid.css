@@ -1,0 +1,38 @@
+/* Where all of a step grid is. The places, the sizes and the gestures belong to the part, and they are the same in each look: a hand that knows one knows all. A look draws in a step: material, colour, line, type, light,
+   and how "on", "now" and a finger show.
+   A step is 44 px wide and high or more, and there is no hole between two of them: a stroke leaves none out. When not all steps of a row fit in one line, the row has more lines, each of whole beats. The name of a row is at its
+   left; data-names="over": over it, for more steps in a line (a week on a phone). --steps, --rows: how many, from the library. --wide, --high: the size of a step, for a drawing. */
+[data-part="step-grid"][data-el="step-grid"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: hidden; --beat-of: 4; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+[data-part="step-grid"][data-beat="2"] { --beat-of: 2; } [data-part="step-grid"][data-beat="3"] { --beat-of: 3; } [data-part="step-grid"][data-beat="5"] { --beat-of: 5; }
+/* --fit: how many steps of 44 px one line has room for. --one: 1 when that is all of them */
+[data-part="step-grid"] > * { --names: 56px; --side: 12px; --head: 0px; --between: 10px; --fit: 4;
+  --one: clamp(0, var(--fit) - var(--steps, 8) + 1, 1); --whole: round(down, var(--fit), var(--beat-of)); --line: calc(var(--one) * var(--steps, 8) + (1 - var(--one)) * max(var(--whole), 4 * (1 - min(1, var(--whole))))); --lines: round(up, var(--steps, 8) / var(--line), 1);
+  --wide: calc((100cqw - 2 * var(--side) - var(--names)) / var(--line)); --high: clamp(44px, (100cqh - 24px - (var(--rows, 1) - 1) * var(--between) - var(--rows, 1) * var(--head)) / (var(--rows, 1) * var(--lines)), 88px);
+  --tall: calc(var(--rows, 1) * (var(--lines) * var(--high) + var(--head)) + (var(--rows, 1) - 1) * var(--between)); }
+[data-part="step-grid"][data-names="over"] > * { --names: 0px; --side: 8px; --head: 18px; --between: 8px; }
+[data-part="step-grid"] > [data-el="row"] { position: relative; box-sizing: border-box; display: flex; flex-wrap: wrap; align-content: flex-start; width: auto; min-width: 0; height: calc(var(--lines) * var(--high) + var(--head)); margin: 0 var(--side) var(--between); padding: var(--head) 0 0 var(--names); }
+[data-part="step-grid"] > [data-el="row"]:not([data-el="row"] ~ [data-el="row"]) { margin-top: max(12px, (100cqh - var(--tall)) / 2); }
+[data-part="step-grid"] [data-el="name"] { position: absolute; box-sizing: border-box; left: 0; top: 0; width: var(--names); height: 100%; margin: 0; padding: 0 6px 0 0; display: flex; align-items: center; overflow: hidden; white-space: nowrap; pointer-events: none; }
+[data-part="step-grid"][data-names="over"] [data-el="name"] { width: 100%; height: var(--head); }
+/* a target never moves, grows or shrinks: not at rest, not in a hit and not under a finger. No move of a look is stronger than this */
+[data-part="step-grid"] [data-el="step"] { position: relative; box-sizing: border-box; flex: none; display: grid; place-items: center; width: calc(var(--wide) - .02px); height: var(--high); min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; touch-action: none; cursor: pointer; transform: none !important; translate: none !important; scale: none !important; rotate: none !important; -webkit-tap-highlight-color: transparent; }
+[data-part="step-grid"] [data-el="step"] * { pointer-events: none; }
+/* the ladder: 44 px for each step, and what stands beside them */
+@container (min-width: 300px) { [data-part="step-grid"]:not([data-names="over"]) > * { --fit: 5; } }
+@container (min-width: 344px) { [data-part="step-grid"]:not([data-names="over"]) > * { --fit: 6; } }
+@container (min-width: 388px) { [data-part="step-grid"]:not([data-names="over"]) > * { --fit: 7; } }
+@container (min-width: 432px) { [data-part="step-grid"]:not([data-names="over"]) > * { --fit: 8; } }
+@container (min-width: 520px) { [data-part="step-grid"]:not([data-names="over"]) > * { --fit: 10; } }
+@container (min-width: 608px) { [data-part="step-grid"]:not([data-names="over"]) > * { --fit: 12; } }
+@container (min-width: 696px) { [data-part="step-grid"]:not([data-names="over"]) > * { --fit: 14; } }
+@container (min-width: 784px) { [data-part="step-grid"]:not([data-names="over"]) > * { --fit: 16; } }
+@container (min-width: 1136px) { [data-part="step-grid"]:not([data-names="over"]) > * { --fit: 24; } }
+@container (min-width: 1488px) { [data-part="step-grid"]:not([data-names="over"]) > * { --fit: 32; } }
+@container (min-width: 236px) { [data-part="step-grid"][data-names="over"] > * { --fit: 5; } }
+@container (min-width: 280px) { [data-part="step-grid"][data-names="over"] > * { --fit: 6; } }
+@container (min-width: 324px) { [data-part="step-grid"][data-names="over"] > * { --fit: 7; } }
+@container (min-width: 368px) { [data-part="step-grid"][data-names="over"] > * { --fit: 8; } }
+@container (min-width: 456px) { [data-part="step-grid"][data-names="over"] > * { --fit: 10; } }
+@container (min-width: 544px) { [data-part="step-grid"][data-names="over"] > * { --fit: 12; } }
+@container (min-width: 632px) { [data-part="step-grid"][data-names="over"] > * { --fit: 14; } }
+@container (min-width: 720px) { [data-part="step-grid"][data-names="over"] > * { --fit: 16; } }
