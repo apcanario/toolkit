@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-24 — Steps I8, I10, I11, FIX-F, four looks, GRV-2 and RDR-4 together: what one had to know of the other (no version)
+- **29 instruments and 12 tiles of "Form" on the switchboard, 15 looks.** The order: the pads, the dials, the steps, radar, bloom, strip, the sphere with the picked card, the thread, the filter rail and the swap, the handbook, the book, the parts for reading. An instrument can hold another one (I8), share one drawing file with others (`drawn_in`, I9 to I11) and have a typeface of its own in that file (I10).
+- **The plain set of a form met the checks for right to left and for longer words for the first time: 49 faults in 14 looks**, all repaired. Signs, rows and the names of a table stand by the start and the end of a line. Two causes were in the check: it read the room of a search field from left to right only, and it judged the side of a link that stands in a sentence.
+- **After a quick swipe over the large picture of the picture dictionary the next tap was lost.** `noThrow(part, what, true)` in `core.js` is new: only the way to the side counts, so the page still scrolls up and down. The picked card and the filter rail do not call it: nobody draws on them.
+- `dial`: `data-plain` (the first px counts, no fine drag, a tap changes nothing), `data-last` (a second finger takes it), `data-way="surface"`. From groovebox, so that its dial, tempo and fader can come from here. Nothing changes without these words.
+- `touch-pad`: a key that is held keeps its note when Control and an arrow move the range meanwhile. From rdr.
+- **A look can have a script** (`front.js`, rstr): the front check gives it a fixed seed (`--seed`), the group "Form" and each instrument get the seed of the board, and a new app from the template starts it.
+- **The test "a throw, sphere" was red by chance, on `main` too:** a ball with no look has a grip with no size, so the stroke went to the page, and the browser took it for the way back. It touches the ball now.
+- `ui/docs/`: the table of access has a line for each of the 20 new parts, the table of browsers is built again.
+
 ## 2026-12-24 — Step FIX-F: the plain set of a form, in all looks (no version)
 Row F of the review (`docs/plans/ds-0/review.html`): what a stranger looks for first and did not find.
 - **Eight parts on native elements**, each with its contract, guide, examples and a drawing in 14 looks, light and dark: `select`, `checkbox` (one that leads the others: "some of them"), `radio`, `link` (in a text, alone, visited, one that leaves the site), `danger`, `search` (a button that empties it), `alert` (information, success, warning, fault), `table` (a head and names that stay, numbers at the right, sorted by a head; at 360 px it scrolls to the side in its own box).

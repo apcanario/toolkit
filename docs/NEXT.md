@@ -1,5 +1,11 @@
 # Next
 
+**The fourth train (2026-12-24, step TRAIN-4):** I8, I10, I11, FIX-F, the looks fantasy, rstr, scifi (rings) and tube, and two patches of groovebox and rdr, on TRAIN-3.
+- Read `board (webkit)` of its run first: no WebKit saw I10, I11, FIX-F or tube before. And "CPU 6x" for rstr and rings.
+- groovebox: `take.py choice sheet touch-pad step-grid dial`, then `docs/plans/grv-2/` in its own repo says what the app must still do. rdr: its touch pad comes from `main` with no patch now.
+- `scroller()` of `finder.js` and of `place.js` do the same thing: one of them can go.
+- In Safari before 26.2 a line under a word with a thickness in the short form (`text-decoration: underline 2px`) is not drawn, by the data of MDN: most looks have it. The long names repair it. Not tested in an old Safari.
+
 **The plain set of a form (2026-12-24, step FIX-F):** eight parts, `ui/lib/parts/{select,checkbox,radio,link,danger,search,alert,table}.*`, drawn in `<look>/plain.css`. To play: `docs/plans/fix-f/form.html`. No release, no tag.
 - Pedro plays the form on a phone: is the wheel of the select right, does one hit the marks with a thumb, and does he know the danger in each look?
 - rstr, scifi and fantasy have the simplest drawing. When a new direction is chosen, their `plain.css` and the eight files in `markup/` are drawn again with it. Until then a direction needs none of the eight.

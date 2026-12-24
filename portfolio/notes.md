@@ -311,6 +311,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** a reader with fresh eyes used the parts and found 35 points, five of them serious, and all of them came from things that arrive late or are many: the source of one fact stood under the name of another, a page came over a newer one, three letters under a hundred plants could never be reached, and "30 more" that failed took away the 60 rows that were there. The tests before that knew one late answer, and not two of them with new data between. The first copy of an example showed what no test had: the words after a number lay over half of its 44 px and took the finger. On the board the size of a small mark went to a whole reader, for both had an attribute of the same name. The axe test of the board stopped at its time limit, before this step too, on the machine used here: a test that stops judges nothing for the looks after that, so it is one test for each look now.
 - **Picture:** `docs/plans/i11/lines-day.jpg`
 
+### TRAIN-4: twenty new parts, four new looks and two apps meet
+- **Changed:** 29 instruments, 12 tiles of "Form" and 15 looks on the switchboard; a form of `noThrow()` for a way to the side; a plain drag for the dial, from groovebox.
+- **Decision:** when parts and checks were made beside each other, the check wins and the parts are repaired. Lost: a list of known faults for the new parts.
+- **Numbers:** 49 faults of right to left and of longer words in the plain set, in 14 looks, all repaired (`CHANGELOG.md`, the fourth train).
+- **Went wrong:** a test was red by chance for a day and was called "known". It never touched the ball: the page went back in the history of the browser, and with it the test. The picture dictionary lost the tap after a swipe in 3 of 3 runs, and 75 planted faults of its own row had not shown it.
+- **Picture:** none yet.
+
 ### FIX-F: what a stranger looks for first
 - **Changed:** select, checkbox, radio, link, danger button, search, alert and table, on native elements, drawn in 14 looks. Four of the eight have no code at all: the browser does it.
 - **Decision:** danger is a form, a word and a place, not a colour, because in ten looks the red is taken. Each look has one form that no other control of it has: the thick line in a look of hairlines, the frame with no body among bodies. Lost: a red for danger in each look (it would mean two things), and a second tap that confirms (a sheet does that). A radio is round in each look, also in those that have nothing round: a stranger reads round as "one of many". Lost: a square in the looks with square corners.
