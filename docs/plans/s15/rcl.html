@@ -57,9 +57,9 @@ kbd { display: none; }
 :is(#grid, #form, #played) .name:focus-visible { outline-offset: -2px; margin-right: -5px; padding-right: 5px; } :is(#grid, #form, #played) .name:focus-visible::before { margin: 0 0 0 5px; }
 #said { align-self: start; justify-self: center; translate: 0 calc(-100% - 16px); max-width: 100%; }
 #said:not(:empty) { padding: 12px 16px; border-radius: 2px; background: var(--text); color: var(--ground); font-size: 14px; }
-@media (max-width: 359px) { #bar { --label: 68px; padding-inline: 4px; } #playground { padding-left: 0; } :is(.switch, #playground) { font-size: 12.5px; letter-spacing: -.06em; } }
-@media (min-width: 360px) and (max-width: 389px) { .looks + .looks > .switch { letter-spacing: -.05em; } }
-@media (min-width: 640px) and (max-width: 719px) { :root { --foot: calc((1 + var(--more)) * 44px + 35px); } #bar { --c: calc(var(--n) + 1 - var(--b)); --r: 1; --k: max(var(--m), 6 * var(--b), (var(--n) - 1) * (1 - var(--b))); --label: 140px; } }
+@media (max-width: 359px) { #bar { --label: 68px; padding-inline: 4px; } #playground { padding-left: 0; } :is(.switch, #playground) { font-size: 12.5px; letter-spacing: -.075em; } }
+@media (min-width: 360px) and (max-width: 389px) { .switch { letter-spacing: -.06em; } }
+@media (min-width: 640px) and (max-width: 719px) { :root { --foot: calc((1 + var(--more)) * 44px + 35px); } #bar { --c: calc(var(--n) + 1 - var(--b)); --r: 1; --k: max(var(--m), 6 * var(--b), (var(--n) - 1) * (1 - var(--b))); --label: 140px; } .switch { letter-spacing: -.02em; } }
 #seed { display: flex; align-items: center; gap: 4px; align-self: center; margin: -12px 0; } #seed output { font: 400 13px/16px ui-monospace, Menlo, Consolas, monospace; white-space: nowrap; }
 @media (max-width: 719px) { [data-throws] header > p { display: none; } }
 #seed button { height: 44px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 2px; background: var(--bar); color: inherit; font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }

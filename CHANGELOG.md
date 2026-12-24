@@ -42,6 +42,12 @@ Row F of the review (`docs/plans/ds-0/review.html`): what a stranger looks for f
 - `docs/plans/look-scifi-2/all.mjs` makes one picture of all parts, night beside day: `all.jpg`.
 - One planted fault (`docs/plans/i2/faults.mjs` 1) fits the new markup.
 
+## 2026-12-24 — Step LOOK-TUBE: the 15th look, a tube with one beam (no version)
+- `ui/concepts/tube/`: all 12 parts, the group "Form", all 17 instruments of the switchboard and the ten drawings beside it (`extra.css`, bands, breath ring, scenes), by night and by day. Everything is wire in space: what counts is near, bright and thick, the rest is far, dim and thin. No raster, no dots, no frame. By day it is the same machine in a bright room: a ground of pale ochre, lines of burnt sienna and dark brown, the same forms and the same fills.
+- The letters are drawn for it, one line of one width with round ends: `docs/plans/look-tube/letters.py`, 283 letters, two weights, 28 kB. `draw.py` beside it writes the tokens, the markup and the drawings of the parts, `make.sh` builds all that follows, `shots.mjs` makes the pictures.
+- The bar of the switchboard holds five playground looks on a phone, still in three rows: the mode switch stands beside the apps now (`dots()` in `ui/gallery/board_build.py`, `page.css`).
+- `ui/docs/pages/install.md` and `ui/docs/data/browsers.json` know the look. It asks for Chrome 120, Firefox 125 and Safari 17.
+
 ## 2026-12-24 — Step FIX-AB: the states that lied, the group "Form", and the lost tap (no version)
 - **The states of finding 10 of the review (`docs/plans/ds-0/review.html`), repaired:** the letter B of portfolio is seen on a press by day; a wrong value in eightbit has the light out, it does not look "on"; the focus no longer cuts the words in the slider of fantasy and of minimal and in the field of rcl; a pressed one does not look chosen in fantasy (choice, tabs) and rdr (tabs, and the lower row of the choice). Start in minimal moves no other button.
 - **Two new rules in `ui/front-check.mjs`** (`ui/front-check.md`): a focus frame that cuts through a word, and a press that moves another target. The first one found six more frames that the review does not have: the switch of academy, rdr, rlx and wado, the choice of portfolio, the pager of scifi. All are repaired. It found two in the example looks of `design/fixtures/tern/` too.

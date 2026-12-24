@@ -1,0 +1,7 @@
+/* tube, the radar: the beam goes round, and its light fades behind it. A point runs on each ring with its tail; one that sounds gets a second line round it, in the colour of the signal. A mark is a post at the rim: far and open, or near and full.
+   From the parts of this look: ../components.css, "a plate" (far and near), "Slider" (posts); ./dial.css (the scale at the edge). */
+.wire { position: absolute; inset: 0; width: 100%; height: 100%; }
+.post-of { border: 0; background: none; } .post-of::before { content: ""; position: absolute; inset: 7px; border: 1.500px solid var(--beam); background: var(--back); }
+.post-of[aria-pressed="true"]::before { inset: 4px; border-color: var(--hot); background: var(--hot); }
+.post-of:focus-visible { outline: 2px solid var(--hot); outline-offset: 1px; }
+.tube[aria-disabled="true"] { opacity: .45; }

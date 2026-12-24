@@ -30,6 +30,17 @@
 - Drawn once in the WebKit of the system packages (2.52), the same as in Chromium; its tests were not run here.
 - Not seen: a real phone, Safari itself, a screen reader, a real finger.
 
+**The look tube, the 15th (2026-12-24, step LOOK-TUBE):** `ui/concepts/tube/`, picture `docs/plans/look-tube/all.jpg`. No release, no tag, no pull request.
+- Pedro approved it, night and day (2026-12-24): change no colour without asking him. To play: `sh docs/plans/look-tube/make.sh`, then `ui/gallery/out/switchboard.html?theme=tube`.
+- To change it: drawings and tokens in `docs/plans/look-tube/draw.py`, the rest by hand in the CSS and the scripts of the look, then `make.sh`. After new CSS build `ui/docs/data/browsers.json` again.
+- One family of colour in both modes, as Pedro asked: amber, ochre and burnt sienna. The first day was a green plate with blue ink; it is in commit `4b5372a`.
+- Said and left, because the library sets it: the names on the sphere run into marks (a row of its own), the points of the thread stand at uneven places, radar, bloom and strip have no title on the board.
+- The board has six switches in a row on a phone now. The portfolio takes `board_build.py` and `page.css` with `board.json`.
+- In a branch with another set of playground looks `ui/gallery/board.json` and `records.json` meet: keep both names, build again.
+- Not seen: a real phone, Safari, Firefox, a screen reader.
+
+**The sci-fi look from zero (2026-12-24, step LOOK-SCIFI-2):** `docs/plans/look-scifi-2/page.html`, three directions that move. Number 2 is `ui/concepts/tube/`, number 1 is built by a step of its own, number 3 is not built.
+
 **The states that lied, the group "Form", the lost tap (2026-12-24, step FIX-AB):** rows A and B of `docs/plans/ds-0/review.html`; pictures `docs/plans/fix-ab/`.
 - Pedro looks at "Form" on a phone: which look has the weakest field, and is the quiet button (a line under the word, no box) right.
 - esc, groovebox and each app with an instrument of the library: take the parts again (`python3 ui/take.py --into lib`), then a quick stroke does not take the next tap away. `core.js` changed.
