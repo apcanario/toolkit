@@ -73,12 +73,13 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .turn[aria-checked="true"] .moon { translate: 30px 0; rotate: 180deg; background-position: 0 0; }
 .turn:active:not(:disabled) .moon { outline: 1px solid var(--red); outline-offset: 3px; } @media (hover: hover) { .turn:hover:not(:disabled) { background: var(--soft); } }
 
-/* ---- Slider. The red point is taken along the thread, from the small stop to the large one; while it is held it has its ring. Its size is the same at each value ---- */
+/* ---- Slider. The red point is taken along the thread, from the small stop to the large one; while it is held it has its ring. Its size is the same at each value. The sphere at the end of the first line gets its points with the value: a picture, and no handle ---- */
 .reach { position: absolute; inset: var(--edge) var(--edge) 4px; display: grid; grid-template: auto minmax(0, 1fr) var(--hit) / minmax(0, 1fr); --in: 12px; } .reach > :is(.thread, .core, .pull) { grid-area: 3 / 1; align-self: center; }
-.n { font: 200 54px/.9 var(--sans); letter-spacing: -.045em; font-variant-numeric: tabular-nums; } .reach > .k { overflow-wrap: anywhere; } .reach > .n { align-self: center; font-size: min(40cqh, 34cqw); white-space: nowrap; }
+.n { font: 200 54px/.9 var(--sans); letter-spacing: -.045em; font-variant-numeric: tabular-nums; } .reach > .k { margin-inline-end: 50px; overflow-wrap: anywhere; } .reach > .n { align-self: center; padding-top: 16px; font-size: min(40cqh, 34cqw); white-space: nowrap; }
+.full-of { position: absolute; top: 0; inset-inline-end: 0; width: 42px; height: 42px; } .full-of > .globe { width: 100%; height: 100%; } .full-of .rim { opacity: 1; } .full-of .pts { opacity: clamp(0, var(--at) * 8 - var(--n) + 1, 1); }
 .thread { position: relative; margin-inline: var(--in); height: 1px; background: linear-gradient(90deg, var(--fg) calc(var(--at) * 100%), var(--mut) 0); } .thread:dir(rtl) { background: linear-gradient(-90deg, var(--fg) calc(var(--at) * 100%), var(--mut) 0); }
 .thread::before, .thread::after { content: ""; position: absolute; top: -2px; inset-inline-start: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--fg); } .thread::after { inset-inline: auto -4px; top: -4px; width: 9px; height: 9px; border: 1px solid var(--fg); background: var(--bg); }
-.core { position: relative; width: 24px; height: 24px; margin-inline-start: calc((100% - 24px) * var(--at)); border-radius: 50%; background: var(--red); } .core > .globe { position: absolute; inset: -4px -23px; width: 70px; height: 32px; opacity: 0; transition: opacity var(--ease) var(--e); } .reach:has(.pull:active:not(:disabled)) .globe { opacity: 1; transition-duration: var(--touch); }
+.core { position: relative; width: 24px; height: 24px; margin-inline-start: calc((100% - 24px) * var(--at)); border-radius: 50%; background: var(--red); } .core > .globe { position: absolute; inset: -4px -23px; width: 70px; height: 32px; opacity: 0; transition: opacity var(--ease) var(--e); } .reach:has(.pull:active:not(:disabled)) .core > .globe { opacity: 1; transition-duration: var(--touch); }
 .pull { position: relative; width: 100%; height: var(--hit); -webkit-appearance: none; appearance: none; background: none; cursor: pointer; } .pull::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: var(--hit); background: none; } .pull::-moz-range-thumb { width: 24px; height: 100%; border: 0; background: none; }
 .pull:focus-visible { outline-offset: 0; } .reach:has(.pull:disabled) { opacity: .36; } .pull:disabled { cursor: default; }
 
@@ -127,7 +128,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .icon:active:not([aria-disabled="true"], :disabled) { background: var(--fg); color: var(--bg); } .icon:focus-visible { outline-offset: -4px; } @media (hover: hover) { .icon:hover:not([aria-disabled="true"], :active, :disabled) { background: var(--soft); } }
 
 /* ---- Field. The line of the search: thin letters on one hairline. What is wrong has the red line and the red point ---- */
-.ask { position: absolute; inset: var(--edge); display: grid; grid-template: minmax(0, 1fr) 48px 24px / minmax(0, 1fr); align-items: end; } .ask > label { align-self: start; font: 200 min(24cqh, 27cqw, 60px)/1 var(--sans); letter-spacing: -.045em; color: var(--fg); overflow-wrap: anywhere; } .ask > label:dir(ltr) { margin-left: -.05em; } .big { height: 48px; font-size: 34px; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.ask { position: absolute; inset: var(--edge); display: grid; grid-template: minmax(0, 1fr) 64px 24px / minmax(0, 1fr); align-items: end; } .ask > label { align-self: start; text-transform: uppercase; letter-spacing: .12em; overflow-wrap: anywhere; } .big { height: 64px; font-size: 56px; line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
 .big[aria-invalid="true"] { border-color: var(--red); box-shadow: 0 1px 0 var(--red); } .big:read-only:not(:disabled) { border-bottom-style: dashed; } .wrong { color: var(--fg); letter-spacing: 0; } .wrong::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: var(--red); } .ask:has(.wrong:not([hidden])) > p:not(.wrong) { display: none; }
 /* the thread has a point for each day that one can write */
 .big { background: radial-gradient(circle, var(--fg) 1.300px, transparent 1.800px) 0 100% / calc(100% / 31) 9px repeat-x; padding-bottom: 9px; }
@@ -156,6 +157,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
   .in-view { grid-template: 1fr / 1.1fr 1fr; } .peek { align-self: center; padding: 16px 0 16px 20px; } .peek > .h { font-size: min(10cqw, 25cqh, 52px); margin: 10px 0 8px; } .peek > .mu { font-size: 16px; } .world { margin: 0; } .world > .globe { left: 2%; top: 50%; width: auto; height: 108cqh; translate: 0 -50%; }
   .line { padding: 0 20px; font-size: 20px; }
 }
+@container (min-width: 440px) { .full-of { width: 112px; height: 112px; } .full-of .pt { stroke-width: 12.500px; } .full-of .pt.far { stroke-width: 8.500px; } .reach > .k { margin-inline-end: 124px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after, .reader::backdrop { transition: none !important; animation: none !important; } .reader, .status { translate: none !important; } }
 
 /* ---- Form: the input of the sheet at its normal size, in each state, and the other buttons. The quiet one has no box: its line under the word says that one can press it ---- */

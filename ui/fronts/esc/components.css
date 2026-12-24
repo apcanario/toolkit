@@ -90,17 +90,17 @@ svg { display: block; pointer-events: none; }
 .go[aria-pressed="true"]:not(:active) > .ring { animation: breathe 4s ease-in-out infinite alternate; }
 @keyframes breathe { from { opacity: .9; outline-offset: 0; } to { opacity: .35; outline-offset: 7px; } }
 
-/* ---- Choice. One of many: three small glasses, with water at a quarter, a half and four fifths; the chosen one sinks and gets a ring. The words
+/* ---- Choice. One of many: three small glasses, with water at a sixth, a half and four fifths; the chosen one sinks and gets a ring. The words
    stand on one line, between the surface of Low and that of Mid, so no surface cuts a word: Low is over the water, the others are dark ink in it.
    Many: the chips of Sounds ---- */
 .page:has(> .cells) { gap: 26%; }
-.cell { display: flex; align-items: flex-end; justify-content: center; height: auto; min-height: 56px; padding: 6px 6px 15px; text-align: center; line-height: 1.1; --ink: var(--on-lit); }
+.cell { display: flex; align-items: flex-end; justify-content: center; height: auto; min-height: 56px; padding: 6px 6px 16px; text-align: center; line-height: 1.1; --ink: var(--on-lit); }
 :host([data-mode="light"]) .cell { --ink: var(--fg); }
 /* a longer word has two lines: a soft edge in the colour behind it keeps it clear where it goes through the surface */
 .cell.cell { color: var(--ink); --halo: var(--c2); text-shadow: 0 0 2px var(--halo), 0 0 2px var(--halo), 0 0 3px var(--halo), 0 0 3px var(--halo); } .cell.cell:has(> .low) { color: var(--fg); --halo: var(--b1); }
 .sw { position: absolute; inset: 4px; z-index: -1; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); background: linear-gradient(0deg, var(--c3), var(--c2) var(--h), color-mix(in srgb, var(--fg) 70%, var(--c2)) var(--h), var(--b1) calc(var(--h) + 2px), color-mix(in srgb, var(--c1) 50%, var(--b1))); }
 .cell::after { z-index: -2; } /* under the water: the ring stays clear */
-.low { --h: 22%; } .mid { --h: 58%; } .high { --h: 84%; }
+.low { --h: 15%; } .mid { --h: 58%; } .high { --h: 84%; }
 [aria-checked="true"] > .sw { outline: 2px solid var(--fg); outline-offset: 1px; }
 
 /* ---- Switch, drawn for the gallery: the slider's track, short, and its pearl. On, the track is full of light ---- */

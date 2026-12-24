@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-24 — Step FIX-E: the right size of the controls (no version)
+- **47 tiles in 11 looks have controls as large as their job** (row E of `docs/plans/ds-0/review.html`; not rstr, scifi and fantasy, which get a new drawing). A row of three is 44 to 57 px high and was up to 143, a number field 45 to 64 px and was 92 to 142, Save is a bar or a box and no longer the whole tile, the marks of the switches and the handles of the sliders are smaller. No target is under 44 px. All numbers: `docs/plans/fix-e/README.md`.
+- **The character of the looks stays; two fresh art directors judged it.** Four looks had lost something serious in the first round and were drawn again: minimal has its large word in the bar, rcl its globe beside the slider, where it has more stars when the value rises, eightbit its windows over the field, esc its bright water in smaller glasses.
+- In the field the value is louder than its label, in each look. The rows of the switches are of one height.
+- **A press does not look like "on"** in the tabs of ram, wado and esc and on Play of wado.
+- Ten lines are out of `ui/front-known.json`: long words in rdr, academy and rlx, right to left in rdr, academy, rlx, grv, rcl and eightbit.
+- An app does not change by itself: it takes a look again when it wants the new sizes.
+
 ## 2026-12-24 — Step FIX-CD: the rule for pictures, and one order for each part (no version)
 - **Two new rules in `ui/front-check.mjs`** (`ui/front-check.md`). `picture`: at most three pictures of a look say nothing about a value or a state, none is in a control, none looks like a control. The check takes each drawing away and looks what is gone, then gives the part each value and state and looks if the drawing answers. `order`: low before high, back left of next, the main button first, close last, a slider rises to the right.
 - **The contracts have a line `order`**: button, choice, tabs, pager, slider, field, toast. An app draws the same parts as before; one whose own look has another order hears it from the check.

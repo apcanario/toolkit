@@ -108,7 +108,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .water .boat { inset-inline-start: 2px; bottom: calc(var(--tide) - 3px); transition: inset-inline-start var(--time-step) steps(9), bottom var(--time-step) steps(3); }
 .water .sail { transform: scaleY(0); transform-origin: 0 100%; transform-box: fill-box; transition: transform .15s steps(4); }
 .lane[aria-checked="true"] .water { --tide: 9px; background-color: var(--coral); } .lane[aria-checked="true"] .boat { inset-inline-start: calc(100% - 20px); } .lane[aria-checked="true"] .sail { transform: none; fill: var(--foam); }
-:host([data-mode="dark"]) .lane .water { box-shadow: 0 -3px #cdd6ff, 0 3px #cdd6ff, -3px 0 #cdd6ff, 3px 0 #cdd6ff; } :host([data-mode="dark"]) .lane .boat { --keel: #cdd6ff; } :host([data-mode="dark"]) .lane[aria-checked="true"] .boat { --keel: var(--on-body); }
+:host([data-mode="dark"]) .lane .water { box-shadow: 0 -3px #cdd6ff, 0 3px #cdd6ff, -3px 0 #cdd6ff, 3px 0 #cdd6ff; } :host([data-mode="dark"]) .lane .boat { --keel: #cdd6ff; }
 .lane:active:not(:disabled) .boat { translate: 0 2px; } .lane:active:not(:disabled) .water { --sea-1: var(--foam); --sea-3: var(--foam); }
 .lane:disabled { opacity: .5; cursor: default; } .lane:focus-visible { outline: 1px solid transparent; outline-offset: -1px; position: relative; } .lane:focus-visible::before { content: ""; position: absolute; inset: 3px -7px; border: 3px solid var(--ink); } /* beside the word, not through it */
 @media (hover: hover) { .lane:hover:not(:disabled) .water { --sea-1: var(--foam); } }

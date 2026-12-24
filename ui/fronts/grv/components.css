@@ -136,9 +136,12 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 
 /* ---- Field: a key that one writes in, and over it a window that says what it wants. Not valid: the hatched frame, in red ---- */
 .entry { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--gap); }
-.says-what > .vibe { font-size: clamp(26px, 17cqw, 40px); line-height: 1.05; white-space: normal; overflow-wrap: anywhere; } .says-what { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 9px 12px; }
+.asks { font-size: 16px; line-height: 1.2; font-weight: 600; overflow-wrap: anywhere; } .says-what { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 9px 12px 10px; }
+/* a bar of sixteen steps: it is filled while one writes, and red when the value is wrong */
+.steps, .steps::after { height: 10px; background: linear-gradient(90deg, var(--s, var(--wline)) 75%, transparent 0) 0 0 / 6.25% 100%; } .steps { position: relative; } .steps::after { --s: var(--c); content: ""; position: absolute; inset: 0; clip-path: inset(0 100% 0 0); transition: clip-path calc(2 * var(--step)) steps(16); } .steps:dir(rtl)::after { clip-path: inset(0 0 0 100%); }
+.says-what:has(+ .number:focus) > .steps::after, .says-what:has(+ .number[aria-invalid="true"]) > .steps::after { clip-path: inset(0); } .says-what:has(+ .number[aria-invalid="true"]) > .steps { --c: var(--red); }
 .number, .write { display: block; width: 100%; color: var(--ink); background: var(--key); border: 1.5px solid var(--mut); border-radius: var(--r); -webkit-appearance: none; appearance: none; caret-color: var(--orange); }
-.number { flex: none; height: 52px; padding: 0 12px; font: 500 28px/1 var(--sans); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.number { flex: none; height: 52px; padding: 0 12px; font: 500 34px/1 var(--sans); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .write { min-height: var(--hit); padding: 0 14px; font: 500 16px/1.2 var(--sans); }
 .hint { font-size: 13px; line-height: 16px; font-weight: 400; color: var(--wmut); } .hint:has(+ .bad:not([hidden])) { display: none; } .bad { color: var(--wtx); font-weight: 600; text-transform: none; } .bad::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-inline-end: 6px; border-radius: 50%; background: var(--red); }
 .number[aria-invalid="true"] { border: 5px solid transparent; padding: 0 8.5px; background: linear-gradient(var(--key), var(--key)) padding-box, repeating-linear-gradient(-45deg, var(--red) 0 5px, var(--cap) 5px 10px) border-box; }

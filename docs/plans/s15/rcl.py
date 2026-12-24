@@ -87,6 +87,14 @@ def sphere(cls: str = "", count: int = 64, unit: float = 2.6, named: tuple = (),
     return f'<svg class="{f"globe {cls}".strip()}" viewBox="-120 -120 240 240" aria-hidden="true"><circle class="rim" r="110"/>{far}<g class="pts">{dots(rest, unit)}</g>{own}{near}{more}</svg>'
 
 
+def filling(count: int = 54, steps: int = 9) -> str:
+    """The sphere of the slider: a step of the value brings a few points more, spread over all of it. --n: the number of the step."""
+    points = cloud(count)
+    group = lambda n: "".join(f'<path class="pt{"" if near else " far"}" stroke-width="{17 if near else 12}" d="{"".join(f"M{x:.0f} {y:.0f}h0" for x, y in at)}"/>' for near in (False, True) if (at := [(x * .9, y * .9) for i, (x, y, z, _) in enumerate(points) if i * 5 % steps == n and (z > 0) == near]))
+    groups = "".join(f'<g class="pts" style="--n:{n}">{group(n)}</g>' for n in range(steps))
+    return f'<svg class="globe" viewBox="-120 -120 240 240" aria-hidden="true"><circle class="rim" r="110"/><g transform="rotate(-20)">{BACK}</g>{groups}<g transform="rotate(-20)">{FRONT}</g></svg>'
+
+
 def orbit() -> str:
     """The ring of the sphere alone: it goes round what is there already."""
     return f'<svg class="globe" viewBox="-120 -120 240 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="rotate(-20)">{BACK}{FRONT}</g></svg>'
@@ -132,7 +140,7 @@ def markup() -> dict:
                   f'<i class="way-round">{orbit()}</i></div>',
         "choice": f'<div class="tile picks"><div data-el="choice" class="rank">{item("size s1", "<i></i>")}{item("size s2", "<i></i>")}{item("size s3", "<i></i>")}</div><div data-el="choice" class="set">{item("fl", SQ(8))}{item("fl", SQ(2))}{item("fl", SQ(3))}</div></div>',
         "switch": f'<div class="tile turns">{moon * 3}</div>',
-        "slider": f'<div class="tile"><div data-el="slider" class="reach"><label data-el="label" class="k"></label><output data-el="output" class="n"></output><i class="thread"></i><i class="core">{orbit()}</i><input data-el="input" class="pull"></div></div>',
+        "slider": f'<div class="tile"><div data-el="slider" class="reach"><label data-el="label" class="k"></label><output data-el="output" class="n"></output><i class="full-of">{filling()}</i><i class="thread"></i><i class="core">{orbit()}</i><input data-el="input" class="pull"></div></div>',
         "tabs": '<div class="tile sections">' + view("day", '<circle class="full" cx="130" cy="50" r="40"/><path class="orbit" d="M10 50H178"/><circle class="gap" cx="46" cy="50" r="7"/>') + view("week", f'<path class="orbit" d="M0 50H180"/>{week}')
                 + view("year", f'{year(False)}<ellipse class="orbit" cx="90" cy="50" rx="80" ry="34"/>{year(True)}') + '<div data-el="tabs" class="nav"><button data-el="tab" class="tab"></button><button data-el="tab" class="tab"></button><button data-el="tab" class="tab"></button></div></div>',
         "sheet": f'<div class="tile door"><i class="sky"><i class="sun">{sphere("", 90, 2.3)}</i><i class="leaf"><i></i><i></i><i></i></i></i><button data-el="opener" class="btn"></button></div>'

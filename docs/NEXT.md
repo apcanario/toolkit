@@ -1,12 +1,21 @@
 # Next
 
+**The right size of the controls (2026-12-24, step FIX-E):** row E of `docs/plans/ds-0/review.html`; one picture for each look, the numbers and the two reviews: `docs/plans/fix-e/README.md`.
+- Pedro looks at `minimal.jpg` and `rcl.jpg` first: these two looks gave up most.
+- **The rows of a switch** are a third of the tile high in portfolio, rdr, academy and rlx, not 48 px: the mark is small, and the row is even. If Pedro wants 48 px, the tile needs something for the rest.
+- An app does not get the new sizes by itself: portfolio, rcl, rdr, grv, ram, esc, wado, rlx and academy keep their own page. The board of the portfolio is taken again.
+- The markup of grv and academy is the source now, not their old scripts (`docs/plans/s7b/grv.py`, `docs/plans/s8/academy.py`); the ones of rlx, rcl and eightbit are in step.
+- In wado a pill whose word is two times as long still runs over the next one (`ui/front-known.json`).
+- **The speed with the sphere in view** is at its limit of 200 ms at CPU 6x: on one quiet cloud machine 224 ms (rdr), and `main` is over it in some runs too. No limit is raised. A row for it: less work with the sphere in view.
+- The next rows of the review: F (select, checkbox, radio, link, danger button), then G, H, I (new directions of rstr, scifi, fantasy).
+- Not seen: a real phone, Safari, a screen reader.
+
 **The rule for pictures, and one order for each part (2026-12-24, step FIX-CD):** rows C and D of `docs/plans/ds-0/review.html`; the rules: `ui/front-check.md`, "Pictures"; before and after: `docs/plans/fix-cd/looks.jpg`.
 - Pedro looks at `looks.jpg`: is the choice of minimal right as a slope, does esc miss the colours in its sheet tile, and do the drawn pads in the sheet tile of grv look like its buttons (they have the same flat colour, and the check does not see that).
 - The new drawings of rstr, scifi and fantasy (rows G, H, I): take their lines out of `ui/front-known.json`; the check says which are repaired.
 - A new part gets a line `order` in its contract when its controls have one. The check reads the first words: "left to right", "as one reads" or "low at the left".
 - **The instruments are not in the rule for pictures.** By hand: each of their drawings answers a hit or a value, but the maps in the nine fields of the handpan of portfolio and the globe behind the bands of the harmony pad of rcl hide what one must read. A row for these two.
 - **Not found:** in WebKit on GitHub the third of three quick taps in the view of all looks did nothing in three runs (`ui/tests/board.spec.ts`, "one note at a time"). About 1,900 runs there in five settings did not show it, nor 200 rounds in WebKitGTK. The test taps now when the note before is open, and says which events came. If it is red again, start with that message.
-- Row E (the right sizes) is next: some buttons are emptier now, above all Save in portfolio and Play in portfolio and rdr, and they are as large as before.
 - An app does not get a new drawing by itself: portfolio, rcl, rdr, grv, ram and esc keep their own page. The board of the portfolio is taken again.
 - Not seen: a real phone, Safari, a screen reader.
 

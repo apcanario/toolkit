@@ -8,23 +8,23 @@
  },
  "fronts": {
   "esc": {
-   "kB": 49.5,
+   "kB": 50.5,
    "fonts_kB": 91.1
   },
   "ram": {
-   "kB": 33.5,
+   "kB": 33.7,
    "fonts_kB": 41.1
   },
   "wado": {
-   "kB": 54.0,
+   "kB": 55.2,
    "fonts_kB": 79.5
   },
   "rdr": {
-   "kB": 74.1,
+   "kB": 76.3,
    "fonts_kB": 33.2
   },
   "academy": {
-   "kB": 73.3,
+   "kB": 73.1,
    "fonts_kB": 61.6
   },
   "rstr": {
@@ -32,23 +32,23 @@
    "fonts_kB": 84.8
   },
   "rlx": {
-   "kB": 85.6,
+   "kB": 84.7,
    "fonts_kB": 13.3
   },
   "grv": {
-   "kB": 56.2,
+   "kB": 57.3,
    "fonts_kB": 36.9
   },
   "portfolio": {
-   "kB": 64.0,
+   "kB": 66.6,
    "fonts_kB": 123.3
   },
   "rcl": {
-   "kB": 48.7,
+   "kB": 51.3,
    "fonts_kB": 60.1
   },
   "minimal": {
-   "kB": 36.1,
+   "kB": 35.9,
    "fonts_kB": 22.6
   },
   "fantasy": {
@@ -60,7 +60,7 @@
    "fonts_kB": 46.7
   },
   "eightbit": {
-   "kB": 79.3,
+   "kB": 82.0,
    "fonts_kB": 5.5
   }
  },
