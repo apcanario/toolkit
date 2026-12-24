@@ -293,13 +293,18 @@ class Tree(html.parser.HTMLParser):
         self.feed(text)
         self.close()
 
+    def node(self, tag, attrs):
+        """Python writes all names in small letters: viewBox and clipPath get theirs back, for a page forgives it and JSX does not."""
+        names = {n.lower(): n for n in re.findall(r"[<\s]([A-Za-z][\w:-]*)", re.sub(r"=\s*(\"[^\"]*\"|'[^']*')", " ", self.get_starttag_text()))}
+        return [names.get(tag, tag), {names.get(k, k): v for k, v in attrs}, []]
+
     def handle_starttag(self, tag, attrs):
-        self.path[-1][2].append(node := [tag, dict(attrs), []])
+        self.path[-1][2].append(node := self.node(tag, attrs))
         if tag not in self.VOID:
             self.path.append(node)
 
     def handle_startendtag(self, tag, attrs):
-        self.path[-1][2].append([tag, dict(attrs), []])
+        self.path[-1][2].append(self.node(tag, attrs))
 
     def handle_endtag(self, tag):
         if tag not in self.VOID:

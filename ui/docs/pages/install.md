@@ -56,7 +56,7 @@ The markup is a small demo. It is yours from the moment that you copy it:
 - **Drawing.** `<i>` and `<svg>` with no words are the drawing. Leave them, and leave each `class` and `data-el`.
 - **A second part.** Take it, copy its markup, and give it its own line in the script: `import './lib/slider.js';`. `mount(document)` stays one time, for all parts, also those that come later.
 
-**The box.** Each piece begins with `<div data-cell="tabs">`. The look touches nothing outside it. A part fills its box: as wide as its place, 230 px high, an instrument 380 px. The box does not grow with what is in it. Another height is a line in your CSS:
+**The box.** Each piece begins with `<div data-cell="tabs">`. The look touches nothing outside it. A part fills its box: as wide as its place, 230 px high, an instrument 380 px. The box does not grow with what is in it, so a part that stands in another one needs an outer box with the height of both. Your own text stands outside a box: inside, it loses its style. Another height is a line in your CSS:
 
 ```css
 [data-cell="tabs"] { height: 300px }
@@ -86,7 +86,7 @@ A part sends `partchange` before it changes. Read `e.detail`, not the element: t
 | `field` | `{ valid: boolean }`. For the text listen for `input` |
 | `toast` | `{ open: boolean, text?: string, why?: 'time', 'close' or 'action' }` |
 | `slider` | sends none: it is a native range, listen for `input` |
-| `sheet` | sends none: it is a native `dialog`, listen for `close` |
+| `sheet` | sends none: it is a native `dialog`, listen for `cancel` and `close` |
 | `dial` | `{ value: number, at: number, by: string, fine: boolean, item }`. `at` is 0 to 1 |
 | `handpan` | `{ value: string, strength: number, at: { x, y }, by: string, item }` |
 | `touch-pad`, `step-grid`, `queued-switch` | in the contract, under `events` |
@@ -167,15 +167,27 @@ tabs.addEventListener('partchange', e => {
 
 ## In an app that draws its own state: React, Preact
 
-Write `data-controlled` on the part. Then the library writes nothing in it: it moves the focus and sends `partchange`, and your app draws the rest. The line `controlled` of the contract says what your app must write. With Preact:
+Write `data-controlled` on the part. Then the library writes nothing in it: it moves the focus and sends `partchange`, and your app draws the rest.
+
+Start the library one time, in the file that starts your app, and not in a file with a component: a hot reload would run it again, and a second `mount` stops with an error.
 
 ```jsx
-import { useEffect, useRef, useState } from 'preact/hooks';
+// main.jsx
+import { render } from 'preact';
 import './lib/look/look.css';
 import './lib/tabs.js';
 import { mount } from './lib/core.js';
+import { Plan } from './plan.jsx';
 
-mount(document); // one time, not in a component
+mount(document);
+render(<Plan />, document.querySelector('#app'));
+```
+
+This is the drawing of the look `minimal`. For another one take the elements, their order and their classes from its `lib/look/markup/tabs.html`:
+
+```jsx
+// plan.jsx
+import { useEffect, useRef, useState } from 'preact/hooks';
 
 const VIEWS = [['day', 'Day', 'Stretch, write, run.'], ['week', 'Week', 'Three days are free.'], ['year', 'Year', 'Two trips.']];
 
@@ -208,7 +220,12 @@ export function Plan() {
 }
 ```
 
-React is the same, with `react` in the place of `preact/hooks`. The classes are those of `lib/look/markup/tabs.html`: another look has other ones. A `slider` needs none of this: it is a native range, so give it `value` and `onInput` as any input.
+- **React** is the same, with `react` in the place of `preact/hooks`, and `createRoot` of `react-dom/client`.
+- **Another part.** In its contract `controlled` names what your app must write, and `sets` has the roles, for example `radiogroup` and `radio` for a `choice`.
+- **From the markup to JSX.** `class` is `className`, `for` is `htmlFor`, `tabindex` is `tabIndex`, and a `style` is an object.
+- **To refuse a change**, do not set the state. After an arrow key the focus is then on the item that was refused, and the next arrow goes on from there.
+- **A listener that reads other state** needs it in the list at the end of `useEffect`, or it reads the first one for ever.
+- **`slider`, `field` and `sheet`** need no `data-controlled`: they are native. Give the range `value` and `onInput`. Leave the `dialog` to the library, open it with `data-opens`, and listen for `close`.
 
 ## An instrument
 
@@ -299,7 +316,7 @@ Your words, your colours and the names that you give (`aria-label`) are yours to
 
 ## What the licence asks
 
-MIT: use it, change it, sell what you make with it. One thing is asked: the text of the licence stays with the copy. `lib/LICENSE` is that text, so leave it there. A typeface has a licence of its own, in `lib/look/fonts/`: the same rule. Your app needs no line about the library on its screen.
+MIT: use it, change it, sell what you make with it. One thing is asked: the text of the licence stays with the copy. `lib/LICENSE` is that text. A typeface has a licence of its own, in `lib/look/fonts/`: the same rule. A built file holds the parts too, so publish the two texts beside it: Vite takes what is in `public/` as it is. Your app needs no line about the library on its screen.
 
 ## Who maintains it
 

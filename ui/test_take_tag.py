@@ -254,7 +254,10 @@ class Look(unittest.TestCase):
         for look in LOOKS:
             for drawn in (look / "markup").glob("*.html"):
                 bare, one = (HERE / "lib/parts" / drawn.name).read_text("utf-8").strip(), re.sub(r"\s*\n\s*", "", drawn.read_text("utf-8"))
-                self.assertEqual(take.dress(bare, one), board_still.dress(bare, one), f"{look.name} {drawn.name}")
+                got = take.dress(bare, one)
+                self.assertEqual(got.lower(), board_still.dress(bare, one).lower(), f"{look.name} {drawn.name}")
+                for name in re.findall(r"[<\s]([a-z]+[A-Z]\w*)", re.sub(r'"[^"]*"', "", one)):          # viewBox, clipPath
+                    self.assertIn(name, got, f"{look.name} {drawn.name}")
 
     def test_each_element_of_an_instrument_has_its_place(self):
         """A look has the place of a field one time, and the part has nine of them."""
