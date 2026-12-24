@@ -1,0 +1,12 @@
+name = "rcl"
+case = "brain"
+line = "The app of the second brain: flat dots, thin lines and one red point."
+
+# Drawn for the gallery, each from the nearest control that the app has: docs/plans/s15/pairs.md. For us and the checks; the page does not show it.
+[new]
+modes = []
+parts = ["slider", "toast"]
+
+# What the gallery does not show of this look.
+[not_shown]
+traits = ["the sphere that turns by itself: here it answers a hand", "the two rings that leave the picked point"]

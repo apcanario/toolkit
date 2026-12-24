@@ -34,7 +34,7 @@ class Board(unittest.TestCase):
     def test_the_order_is_the_one_of_board_json_and_a_new_folder_is_last(self):
         order = json.loads((UI / "gallery" / "board.json").read_text("utf-8"))["looks"]
         concepts = json.loads((UI / "gallery" / "board.json").read_text("utf-8"))["concepts"]
-        self.assertEqual(len(set(order)), 9)
+        self.assertEqual(len(set(order)), 10)
         self.assertEqual(list(self.board.looks), order + concepts, "the apps come first")
         self.assertEqual([n for n, k in self.board.looks.items() if k.invented], concepts)
         for folder, last in (("fronts", order), ("concepts", order + concepts)):

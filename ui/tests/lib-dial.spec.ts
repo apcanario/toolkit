@@ -1,4 +1,4 @@
-// The dial, the number to drag, the fader and the meter of ui/lib/instruments/: the behaviour on the bare markup, in the document and in a shadow root, then the 13 looks on the page of docs/plans/i5/.
+// The dial, the number to drag, the fader and the meter of ui/lib/instruments/: the behaviour on the bare markup, in the document and in a shadow root, then all looks on the page of docs/plans/i5/.
 // FAULT=<n> plants one fault of docs/plans/i5/faults.mjs in the files that the page gets: then a test here must be red.
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
@@ -360,7 +360,7 @@ test('the meter with less motion: five pictures in a second, and the peak does n
   expect(seen).toBeLessThanOrEqual(8);
 });
 
-// ---- the page of the 13 looks ----
+// ---- the page of all looks ----
 const PAGE = plant(readFileSync(new URL('../docs/plans/i5/dials.html', UI), 'utf8'), 'page'), NAMES = ['tempo', 'tone', 'echo', 'space', 'drums', 'bass', 'keys'], FIRST = [96, 62, 30, 18, 74, 66, 48];
 async function mixers(page: Page) {
   await page.route('http://dials.test/**', r => r.fulfill({ contentType: 'text/html', body: PAGE }));
@@ -371,7 +371,7 @@ const inLook = (page: Page, look: string) => page.locator(cell(look)).evaluate((
 const valuesOf = (page: Page, look: string) => page.locator(cell(look)).evaluate((h: HTMLElement) => [...h.shadowRoot!.querySelectorAll('[data-el="input"]')].map((i: any) => +i.value));
 /** The first values again, as a screen reader and a keyboard give them. */
 const first = (page: Page, look: string) => page.locator(cell(look)).evaluate((h: HTMLElement, first: number[]) => { h.shadowRoot!.querySelectorAll<HTMLInputElement>('[data-el="input"]').forEach((i, n) => { i.focus(); i.value = String(first[n]); i.dispatchEvent(new Event(i.type === 'number' ? 'change' : 'input', { bubbles: true })); i.blur(); }); }, FIRST);
-test.describe('the 13 looks', () => {
+test.describe('all looks', () => {
   // Pedro's rule: the UX is the same in each look, the UI adapts. All that a hand goes to, and all that one reads, has one place in all of them
   for (const [width, height] of [[360, 740], [1440, 900]]) test(`one layout in all looks to 2 %, each target is 48 px or more, the value is over it, and the page asks for nothing, at ${width} px`, async ({ page }) => {
     const asked: string[] = [];
@@ -435,13 +435,13 @@ test.describe('the 13 looks', () => {
     await mixers(page);
     const cdp = browserName === 'chromium' ? await page.context().newCDPSession(page) : null, layouts = async () => { if (!cdp) return 0; const { metrics } = await cdp.send('Performance.getMetrics'); return metrics.find(m => m.name === 'LayoutCount')!.value; };
     await cdp?.send('Performance.enable');
-    // what the library writes, --level and --peak, in all 13 looks at once: the library itself is in the test before this one
+    // what the library writes, --level and --peak, in all looks at once: the library itself is in the test before this one
     await page.getByRole('button', { name: 'Mute' }).click();
     await page.evaluate(() => { const w = window as any; w.columns = [...document.querySelectorAll('.host')].flatMap(h => [...h.shadowRoot!.querySelectorAll('[data-part="meter"]')]) as HTMLElement[]; w.sizes = () => w.columns.flatMap((m: HTMLElement) => [...m.children].map(c => { const s = getComputedStyle(c); return `${s.width} ${s.height}`; })).join(); w.size = w.sizes(); });
     await page.waitForTimeout(300);
     const before = await layouts();
     await page.evaluate(() => new Promise<void>(done => { let n = 0; const w = window as any, run = () => { for (const m of w.columns) { m.style.setProperty('--level', String(Math.abs(Math.sin(n / 5)).toFixed(3))); m.style.setProperty('--peak', String((0.5 + 0.5 * Math.abs(Math.sin(n / 9))).toFixed(3))); } if (n++ < 60) requestAnimationFrame(run); else done(); }; run(); }));
-    expect(await layouts() - before, 'layouts in 60 frames, 39 meters').toBe(0);
+    expect(await layouts() - before, 'layouts in 60 frames, three meters in each look').toBe(0);
     expect(await page.evaluate(() => (window as any).sizes() === (window as any).size)).toBe(true);
   });
   for (const mode of ['light', 'dark'] as const) test(`${mode}: in each look the show of a finger is seen and quiet, the value is seen, the focus and "off" have a mark, and with less motion nothing goes by itself`, async ({ page }) => {

@@ -371,7 +371,7 @@ test.describe('all looks', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(asked).toEqual([]);
   });
-  // Pedro's rule: the UX is the same in each look, the UI adapts. All that a hand goes to has one place in all 13, and nothing of it moves under the fingers
+  // Pedro's rule: the UX is the same in each look, the UI adapts. All that a hand goes to has one place in all of them, and nothing of it moves under the fingers
   for (const [width, height] of [[360, 740], [1440, 900]]) test(`one layout in all looks, and no target moves or changes under four fingers, at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto(PAGE);

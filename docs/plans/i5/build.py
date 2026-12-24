@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The page of the dials: one small mixer (a number, three dials, three faders with their meters) in all 13 looks, each in a shadow root, one file and no request.
+"""The page of the dials: one small mixer (a number, three dials, three faders with their meters) in all looks, each in a shadow root, one file and no request.
 
     python3 docs/plans/i5/build.py            writes docs/plans/i5/dials.html
     python3 docs/plans/i5/build.py --check    exit 1 when the file is not the one that the sources give

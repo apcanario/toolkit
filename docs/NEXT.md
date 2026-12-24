@@ -1,5 +1,11 @@
 # Next
 
+**rcl, the tenth real look (2026-12-24, step S15):** `ui/fronts/rcl/`, page `docs/plans/s15/rcl.html`, sources of each part `docs/plans/s15/pairs.md`.
+- Pedro opens the page on a phone: is it his app, and are the two solid tones right where the app has many greys?
+- Change a drawing or a value in `docs/plans/s15/rcl.py`, not in the markup; the CSS is written by hand. Then `python3 docs/plans/s15/build.py`, and the pages of all looks (`docs/plans/i2`, `i4`, `i5`), or their tests are red.
+- The portfolio takes it with its next copy of `ui/`: `rcl` has no `live` and no `source`, its case is `brain`, and the switch bar has ten apps (`--below`, `--few`).
+- Not seen: a real phone, a screen reader. The tenth app has no digit key.
+
 **Stacks and engines (2026-12-23, step T1, a plan):** `docs/plans/2026-12-23-stacks.md`, page `docs/plans/t1/stacks.html`. Pedro answers its five questions (part 8). Then: one toolkit session for `engines/` and `take.py` for a second folder; then esc, in one run (pictures, loose type check, engines, library parts); then rdr.
 - Not verified: no stack was installed or run; no phone. The error counts of the type check are of TypeScript 6.0.2.
 

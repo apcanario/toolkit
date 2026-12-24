@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 — Step S15: rcl, the tenth real look (no version)
+- `ui/fronts/rcl/`: rcl, the app of the second brain. Flat dots, hairlines, thin Archivo beside Space Mono, one red point, and a sphere with a tilted ring. All 12 parts and all six instruments, light and dark. Which part comes from where, and each value that is not the one of the app: `docs/plans/s15/pairs.md`.
+- `docs/plans/s15/rcl.py` writes its tokens and markup, `docs/plans/s15/build.py` writes `rcl.html`, the page with this look alone, to play on a phone.
+- The switch bar holds ten apps. On a phone they fill two rows of five, so the mode switch stands at the end of the row of the playground systems (`--below` and `--few` in `dots()`). A site that has a `page.css` of its own needs the same rules.
+- Tests: `ui/test_rcl.py` is new. The tests that said "13 looks" or "nine apps" say "all looks" and count the folders.
+
 ## 2026-12-23 — Step I5: dial, number to drag, fader and meter in all 13 looks, on the switchboard (no version)
 - **Two parts for four things.** `ui/lib/instruments/dial.js` is one value that a finger drags up and down, in three layouts (a dial, a number, a fader), as it works in groovebox; `meter.js` shows a level, holds its peak and costs no layout. New beside groovebox: a fine drag, two taps for the standard value, the wheel on the one with the focus, keys, typing, and the value beside a finger that covers it. Contracts: `dial.json`, `meter.json`.
 - `<look>/instruments/{dial,number-drag,fader}.html` and one `dial.css` for all of them in each look, with no script. Each from the nearest thing that its app really draws (file and line: the first comment of the CSS, and part 8 of `docs/plans/2026-12-23-components.md`). The places, the sizes and the axis are of the part (`ui/lib/instruments/dial.css`), and equal in all looks.
