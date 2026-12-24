@@ -1,0 +1,8 @@
+/* fantasy, the radar: a wheel of stone with a groove for each ring. A boss of brass goes in a groove, and the flame behind the stone follows it; when it sounds the flame stands up round it. A mark is a small niche, and in one that is on a flame burns.
+   From the parts of this look: ../components.css, "Button" (the round window and its collar of cuts), "The flame", "Slider" (.knob: what moves is brass), "Choice" (the niches). */
+.wheel-of { position: absolute; left: 50%; top: 50%; width: calc(min(100cqw, 100cqh) * .865); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle at 34% 26%, var(--stone-lit), var(--stone) 60%); box-shadow: inset 1px 2px 0 var(--shine), inset -1px -2px 1px var(--edge), 0 0 0 1px var(--edge), 2px 5px 10px var(--shade); }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mk { border: 0; background: none; } .mk::before { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--stone-deep); box-shadow: inset 1px 3px 4px var(--shade), inset 0 0 0 1px var(--edge), 0 0 0 1.5px var(--scribe), 2px 2px 0 var(--shine); }
+.mk[aria-pressed="true"]::before { background: radial-gradient(circle at 50% 58%, var(--heart) 18%, var(--flame) 52%, var(--rim) 88%); box-shadow: 0 0 0 2px var(--brass), 1px 2px 4px 1px var(--shade), inset 0 1px 2px var(--shade); }
+.mk:focus-visible { outline: 3px solid var(--hand); outline-offset: 0; border-radius: 50%; }
+.block[aria-disabled="true"] { opacity: .5; }

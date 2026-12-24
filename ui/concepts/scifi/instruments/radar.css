@@ -1,0 +1,7 @@
+/* scifi, the radar: rings of light in the air, with a scale at the rim. A diamond runs in each ring with its beam behind it, and the brackets in the colour of the signal lock on one that sounds. A mark is an open diamond, and one that is on is full, with its beam to the middle.
+   From the parts of this look: ../components.css, "Slider" (the ring, its ticks, the grip with its diamond), "Three panes" (the lock), "Switch" (the diamond on the key). */
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mk { border: 0; background: none; } .mk::before { content: ""; position: absolute; inset: 7px; rotate: 45deg; border: 1.5px solid var(--faint); background: var(--air); }
+.mk[aria-pressed="true"]::before { inset: 5px; border-color: var(--words); background: var(--words); }
+.mk:focus-visible { outline: 2px solid var(--words); outline-offset: 0; }
+.air[aria-disabled="true"] { opacity: .45; }

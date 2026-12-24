@@ -1,0 +1,24 @@
+{
+  "part": "thread",
+  "is": "A line of years down the page: it shows which were full and which were empty, and each year opens in its place.",
+  "use_when": [
+    { "say": "things have dates over many years, and a person goes down them in order", "seen": "docs/plans/i7/cases.md, thread 1: many years in order, full ones and empty ones" },
+    { "say": "a year must open in its place, with the others still there", "seen": "docs/plans/i7/cases.md, thread 2: one year opens between the others" }
+  ],
+  "not_when": [
+    { "say": "all is in one month or one day", "instead": "row", "why": "one year is one disc: there is nothing to compare" },
+    { "say": "what is linked to what is the point", "instead": "sphere", "why": "the thread knows an order and no links" },
+    { "say": "a person looks for one thing by its name", "instead": "field", "why": "a closed year does not show what is in it" },
+    { "say": "how long a thing went on is the point", "instead": "none", "why": "a thing has one date and no end. A chart with bars does it, and the library has none yet" }
+  ],
+  "app_gives": ["the things as plain data, each with a date and a name", "a weight for the most important thing of a year", "~ before a year that is a guess", "data-gaps, when a silence must be seen", "the words, when they are not English", "a listener that shows the thing that was chosen"],
+  "words": ["the title has up to 14 letters on a phone, for it stands beside the button", "the name of a thing has up to 34 letters: two lines beside its year", "the button says the other order in two words: Oldest first"],
+  "examples": [
+    { "name": "the diary of a garden", "good": true, "markup": "thread.diary.html", "why": "the data stands in the markup, so it works when it is copied; it has a guess, a date with no day, and a silence that is seen" },
+    { "name": "the plan of one day", "good": false, "markup": "thread.bad-day.html", "why": "all things have one date: the line has one disc, and what matters is the hour, which the thread does not know" }
+  ],
+  "access": ["a year says how many things it has, the most important one, and if it is open", "a date that is not exact is said as such: about 1987, some time in 2019", "the keyboard stops one time at the years and one time at the days of each open year", "with less motion the years stand still and open at once", "not tested: a person who uses it with a screen reader"],
+  "limits": ["5 to 100 years, 20 to 5,000 things", "1 to 150 things in a year are best: all of them come into the page when it opens", "in a low place on a phone it scrolls in itself, and not the page", "no hours, no spans of time"],
+  "related": ["sphere", "disclosure", "row"],
+  "status": { "state": "trial", "since": "cc1dbce", "reviewed": null }
+}

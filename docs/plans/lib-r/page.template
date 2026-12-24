@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Radar, strip and bloom</title>
+<style>
+{{css}}
+{{faces}}
+</style>
+</head>
+<body>
+<header><h1>Radar</h1><div role="group" aria-label="Page"><button id="play" type="button" aria-pressed="false">Play</button><button id="sound" type="button" aria-pressed="false">Sound</button><button id="dark" type="button" aria-pressed="false">Dark</button></div></header>
+<main>
+<p class="how">Tap the rim of a radar: a dot that passes a mark sounds. Tap a bloom: it picks a chord, and a voice when a line is near. The strip shows the notes of now.</p>
+{{body}}
+</main>
+<script type="application/json" id="sheets">{{sheets}}</script>
+<script>
+{{script}}
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+/* scifi, the bloom: beams that come through the scale of now. Before it they are bright, after it they are a thin trace, and a diamond is where each one is. The brackets in the colour of the signal lock on the pane that is picked, and on its beam.
+   From the parts of this look: ../components.css:27-37 ("A pane": the glass, its light and its lock), "Slider" (the scale and its hand, the diamond); ./harmony-pad.css (the beams). */
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.air:focus-within { outline: 2px solid var(--words); outline-offset: -5px; }
+.air[aria-disabled="true"] { opacity: .45; }

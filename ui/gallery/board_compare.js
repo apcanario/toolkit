@@ -35,6 +35,7 @@ if (view) {
       const played = isPlayed(part), copy = (played ? cellOf(part) : host.shadowRoot.querySelector(`[data-cell="${part}"]`)).cloneNode(true);
       if (played && !worn(look, part)) return one.item.remove();
       for (const sheet of copy.querySelectorAll('dialog')) sheet.removeAttribute('open');
+      copy.dataset.copy = '';
       root.append(copy);
       cut(root, [...played ? worn(look, part) : sheets(look), ONE]);
       dress(cellsOf(root)[0], look);
