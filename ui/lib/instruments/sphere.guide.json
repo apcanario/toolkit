@@ -1,0 +1,21 @@
+{
+  "part": "sphere",
+  "for": "To walk through a few hundred things that belong together, from one to the next.",
+  "use_when": ["What is linked to what matters more than how much there is of it.", "People like to look round, with no question in mind.", "There are 100 to 3,000 things in 2 to 6 groups."],
+  "not_when": [
+    { "case": "Somebody looks for one thing by its name.", "instead": "a list with a search" },
+    { "case": "Dates or amounts are the point.", "instead": "a timeline or a chart" },
+    { "case": "There are less than 30 things.", "instead": "cards or rows" },
+    { "case": "It must be read on paper.", "instead": "a table" }
+  ],
+  "data": { "points": "100 to 1,000 is best, 3,000 is the most", "named": "20 to 150: those are the ones that keys and a screen reader can reach at once", "links": "9,000 at the most; 90 of one point are drawn", "groups": "2 to 6" },
+  "words": { "title": "up to 20 letters", "note": "up to 36 letters, what one can do", "name of a point": "up to 18 letters; a longer one ends with …", "name of a group": "up to 8 letters with 5 groups on a phone" },
+  "keys": "Tab to the ball. Arrows go from point to point, Enter chooses, then the arrows go through its links, Escape goes back.",
+  "screen_reader": "It is a list of the named points: name, group, number of links. After a choice it is the list of the links, each with its word.",
+  "examples": [
+    { "name": "A garden", "points": "plants and beds", "groups": "trees, flowers, herbs, fruit, roots", "links": "what grows well beside what" },
+    { "name": "A library of films", "points": "films and people", "groups": "one for each decade", "links": "who worked in both" },
+    { "name": "The trees of a city", "points": "streets and kinds of tree", "groups": "parts of the city", "links": "which tree stands in which street" }
+  ],
+  "goes_wrong": ["All points are named: then no name is important.", "One group has nearly all points: the ball has one full side.", "The page has no other way to the same things. Give it a list or a search too.", "The ball fills a phone from edge to edge, and nobody can scroll past it."]
+}
