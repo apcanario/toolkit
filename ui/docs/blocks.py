@@ -78,9 +78,10 @@ class Box:
 
 @dataclass
 class Fold:
-    """A disclosure of the library. The twin has all of it, open."""
+    """A disclosure of the library. The twin has all of it, open; `heard`: with the name over it."""
     name: object
     blocks: list
+    heard: bool = True
 
 
 @dataclass
@@ -112,7 +113,7 @@ def plain(text) -> str:
 
 # what is code in a line of a guide or a contract, also when nobody wrote ` round it: an attribute, a selector, a property, an element, a call, a file
 STATES = "hover|active|focus-visible|focus|disabled|read-only|placeholder-shown|popover-open|modal|checked"
-CODE = re.compile(rf"""`([^`]+)`|((?:[a-z][\w-]*)?\[[a-z][\w-]*(?:="[^"]*")?\]|(?<![\w-])(?:aria|data)-[a-z][a-z-]*(?:="[^"]*")?|(?<![\w-])[a-z]+(?:-[a-z]+)*="[^"]*"|(?:(?<![\w-])[a-z][\w-]*)?:(?:{STATES})\b|(?<![\w-])--[a-z][\w-]*
+CODE = re.compile(rf"""`([^`]+)`|((?:[a-z][\w-]*)?\[[a-z][\w-]*(?:="[^"]*")?\]|(?<![\w-])(?:aria|data)-[a-z][a-z-]*(?:="[^"]*")?|(?<![\w-])[a-z]+(?:-[a-z]+)*="[^"]*"|(?:(?<![\w-])[a-z][\w-]*)?:(?:(?:{STATES})\b|(?:not|is|has)\((?:[^()]|\([^()]*\))*\))|(?<![\w-])--[a-z][\w-]*
     |</?[a-z][^<>]*>|(?<![\w./])[A-Za-z_][\w.]*\([^()\s]*\)|(?<![\w.])e\.detail(?:\.\w+)*|(?<![\w./-])[\w./-]+\.(?:js|mjs|css|json|html|py)\b|(?<![\w-])partchange\b)""", re.X)
 
 
@@ -148,13 +149,13 @@ def inline(text) -> str:
     return out
 
 
-LONG = 14  # lines: a longer code shows its first ones, and a button for all
+LONG = 24  # lines: a longer code shows its first ones, and a button for all
 
 
 def pre(b: Pre) -> str:
     name, many = b.label or "The code", b.code.count("\n") + 1
     more = f'<button type="button" class="more" aria-expanded="false">Show all, {many} lines</button>' if many > LONG else ""
-    return (f'<figure class="code"><figcaption><span>{escape(b.label)}</span><button type="button" data-part="button" class="copy" aria-label="Copy: {escape(name)}">Copy</button></figcaption>'
+    return (f'<figure class="code{" long" if more else ""}"><figcaption><span>{escape(b.label)}</span><button type="button" data-part="button" class="copy" aria-label="Copy: {escape(name)}">Copy</button></figcaption>'
             f'<pre tabindex="0" role="region" aria-label="{escape(name)}"><code>{escape(b.code, quote=False)}</code></pre>{more}</figure>')
 
 
@@ -179,7 +180,7 @@ def html(blocks: list, ids: dict | None = None) -> str:
             out.append("<dl>" + "".join(f"<div><dt>{inline(a)}</dt><dd>{inline(d)}</dd></div>" for a, d in b.rows) + "</dl>")
         elif isinstance(b, Table):
             row = lambda cells, tag: "<tr>" + "".join(f"<{tag if c else 'td'}>{inline(c)}</{tag if c else 'td'}>" for c in cells) + "</tr>"
-            out.append(f'<div class="table" tabindex="0" role="region" aria-label="{escape(next(filter(None, map(plain, b.head)), "Table"))}"><table><thead>{row(b.head, "th")}</thead><tbody>{"".join(row(r, "td") for r in b.rows)}</tbody></table></div>')
+            out.append(f'<div class="table{" pairs" if len(b.head) == 2 else ""}" tabindex="0" role="region" aria-label="{escape(next(filter(None, map(plain, b.head)), "Table"))}"><table><thead>{row(b.head, "th")}</thead><tbody>{"".join(row(r, "td") for r in b.rows)}</tbody></table></div>')
         elif isinstance(b, Pre):
             out.append(pre(b))
         elif isinstance(b, Box):
@@ -253,7 +254,7 @@ def markdown(blocks: list) -> str:
         elif isinstance(b, Box):
             out.append(markdown(b.blocks).strip())
         elif isinstance(b, Fold):
-            out.append(f"**{words(b.name)}**\n\n{markdown(b.blocks).strip()}")
+            out.append((f"**{words(b.name)}**\n\n" if b.heard else "") + markdown(b.blocks).strip())
         elif isinstance(b, Views):
             out.append("\n\n".join(f"{'#' * b.level} {name}\n\n{markdown(inside).strip()}" for name, inside in b.views))
         elif isinstance(b, Live):

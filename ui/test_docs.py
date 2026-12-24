@@ -195,7 +195,7 @@ class Markdown(unittest.TestCase):
 
     def test_code_in_a_line(self):
         code = lambda t: [c.text for c in blocks.said(t) if isinstance(c, blocks.Code)]
-        self.assertEqual(code('a name (aria-label), data-release="stay", tab[aria-selected="true"], input:disabled, --at and <output for="x">'), ["aria-label", 'data-release="stay"', 'tab[aria-selected="true"]', "input:disabled", "--at", '<output for="x">'])
+        self.assertEqual(code('a name (aria-label), data-release="stay", tab[aria-selected="true"], input:disabled, closed: :not([open]), --at and <output for="x">'), ["aria-label", 'data-release="stay"', 'tab[aria-selected="true"]', "input:disabled", ":not([open])", "--at", '<output for="x">'])
         self.assertEqual(code("a well-known word, 12:30 and rest: nothing"), [])
         self.assertEqual("".join(map(blocks.plain, blocks.said("in e.detail.value of partchange"))), "in e.detail.value of partchange")
 

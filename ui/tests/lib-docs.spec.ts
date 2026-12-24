@@ -1,6 +1,6 @@
 // The documentation site (ui/docs/) in a browser: what check.py cannot read. Each worker builds the site for itself (half a second).
 import { execFileSync } from 'node:child_process';
-import { readdirSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, join } from 'node:path';
@@ -61,6 +61,14 @@ for (const one of PARTS) {
       const name = await form.getAttribute('value');
       await expect.poll(() => page.evaluate(n => { const cell = [...document.getElementById('played')!.shadowRoot!.children].map(i => i.firstElementChild!.shadowRoot!.querySelector<HTMLElement>('[data-cell]')!).find(c => c.dataset.cell === n)!, b = cell.getBoundingClientRect(); return b.left >= 0 && b.right <= innerWidth; }, name)).toBe(true);
       await expect(form).toHaveAttribute('aria-checked', 'true');
+      // the button copies the example of this form, or it is away
+      const of = await form.getAttribute('data-of');
+      if (!of) await expect(page.locator('.copy.first:visible')).toHaveCount(0);
+      else {
+        await page.evaluate(() => { (window as any).copied = ''; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (t: string) => { (window as any).copied = t; } } }); });
+        await page.locator('.copy.first').click();
+        await expect.poll(() => page.evaluate(() => (window as any).copied)).toContain(readFileSync(['instruments', 'parts'].map(f => join(LIB, f, of)).find(f => existsSync(f))!, 'utf8').trim());
+      }
     }
     const place = () => page.evaluate(() => { const r = (s: string) => { const b = document.querySelector(s)!.getBoundingClientRect(); return [b.left, b.top + scrollY, b.width, b.height].map(Math.round); }; return [r('#bar'), r('h1'), r('#use-it-when, #the-markup')]; });
     let was: number[][] | undefined;
@@ -109,7 +117,7 @@ test('an example that leaves its page does not take the reader with it, and says
 
 test('a look that a person picks changes the part and not the page, keeps the state, and goes with them', async ({ page }) => {
   await page.goto(`${SITE}parts/slider.html`);
-  const frame = () => page.evaluate(() => ['body', 'h1', '.top', '.thumb', '#bar', 'main p', '.here summary'].map(s => { const c = getComputedStyle(document.querySelector(s)!); return [s, c.color, c.backgroundColor, c.fontFamily, c.fontSize].join(' '); }));
+  const frame = () => page.evaluate(() => ['body', 'h1', '.top', '.thumb', '#bar', 'main p', '.here > summary'].map(s => { const c = getComputedStyle(document.querySelector(s)!); return [s, c.color, c.backgroundColor, c.fontFamily, c.fontSize].join(' '); }));
   const was = await frame(), range = page.locator('#grid input[type="range"]');
   await range.fill('30');
   await chip(page, 'fantasy').click();
@@ -131,7 +139,7 @@ test('on the first screen of a phone: the part, its switches, and a copy of the 
     await page.goto(`${SITE}parts/${part}.html`);
     await expect(chip(page, 'minimal')).toHaveAttribute('aria-checked', 'true');
     const foot = await page.locator('.thumb').evaluate(e => e.getBoundingClientRect().top);
-    expect(await page.locator('#bar').evaluate(e => e.getBoundingClientRect().bottom), `${part}: the switch of the look is over the foot`).toBeLessThanOrEqual(foot);
+    for (const what of ['#bar', ...height > 600 && guideOf(PARTS.find(p => p.part === part)!) ? ['.copy.first'] : []]) expect(await page.locator(what).evaluate(e => e.getBoundingClientRect().bottom), `${part}: ${what} is over the foot`).toBeLessThanOrEqual(foot);
   }
   await page.locator('.copy.first').click();
   await expect(page.locator('.copy.first')).toHaveText('Copied');
@@ -139,10 +147,11 @@ test('on the first screen of a phone: the part, its switches, and a copy of the 
   await expect(page.locator('.copy.first')).toHaveText('Copy a whole page');
   await page.locator('#all-looks').click();
   expect(await page.locator('#themes').evaluate(e => e.scrollWidth - e.clientWidth), 'all looks at once').toBe(0);
-  await page.locator('.here summary').click();
+  await page.locator('.here > summary').click();
   await page.locator('.here').getByText('Limits').click();
   await expect(page.getByRole('heading', { name: 'Limits' })).toBeInViewport();
-  await expect(page.locator('.here details')).not.toHaveAttribute('open');
+  await expect(page.locator('.here')).not.toHaveAttribute('open');
+  await expect(page.locator('.here a[data-now]')).toHaveText('Limits');
 });
 
 // ---- from a need to a part ---------------------------------------------------------------------------------------------------------------
@@ -177,7 +186,7 @@ test('the list of needs gets shorter with the words of a person', async ({ page 
   expect((await seen()).length).toBeLessThan(all.length);
   await page.locator('#need').fill('scale zzzz');
   await expect(page.locator('#found')).toContainText('come near');
-  expect(await seen()).toContain('Handpan');
+  await expect(page.locator('main .results a').first(), 'the best first').toHaveText('Handpan');
   await page.locator('#need').fill('zzzz');
   await expect(page.locator('#found')).toContainText('the whole list');
   expect(await seen()).toEqual(all);

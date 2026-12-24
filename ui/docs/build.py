@@ -69,6 +69,7 @@ class Part:
         # what the page shows live: the part itself, or each instrument that is made of it; a meter is seen in the fader
         played = {n: kit.parts_of(board.ui, n) for n in board.played}
         self.played = [n for n, of in played.items() if of[0] == name] or [n for n, of in played.items() if name in of]
+        self.elsewhere = []  # the examples of its forms that stand on the page of another part (Library)
         self.on_board = name in board.bare
         self.place = order.index(name) if name in order else len(order)
 
@@ -101,8 +102,8 @@ def script_of(lib: Path, name: str) -> str:
 
 
 def taken(lib: Path, part) -> list:
-    """The names for ui/take.py: the part, and the parts that its good examples have beside it."""
-    also = [m for e in part.examples if e["good"] for m in re.findall(r"^import\b[^'\n]*'\./lib/(?:instruments/)?([\w-]+)\.js'", e["code"], flags=re.M)]
+    """The names for ui/take.py: the part, and the parts that its examples have beside it, those too that show a form of it on another page."""
+    also = [m for e in [*part.examples, *part.elsewhere] for m in re.findall(r"^import\b[^'\n]*'\./lib/(?:instruments/)?([\w-]+)\.js'", e["code"], flags=re.M)]
     return [n for n in dict.fromkeys([part.name, *also]) if n != "core" and script_of(lib, n)]
 
 
@@ -178,6 +179,10 @@ class Library:
             for line in (p.guide or {}).get("not_when", []):
                 self.sent.setdefault(line["instead"].split(":")[0], []).append((p, line))
 
+        for p in self.parts:
+            if len(p.played) > 1:
+                p.elsewhere = [found[1] for n in p.played if (found := example_of(self, p, n)) and found[0] is not p]
+
     def stand(self, twin: bool = False) -> str:
         """The line at the foot of each page and of its twin: how far this is, and which commit it shows."""
         if not self.commit:
@@ -246,14 +251,18 @@ def lines(title: str, items: list, name: str = "", kind: str = "") -> list:
     return [H(2, title, name), List([said(begin(i)) for i in items], kind=kind)] if items else []
 
 
+def example_id(e: dict) -> str:
+    return f"example-{e['markup'][:-5].replace('.', '-')}"
+
+
 def example(part: Part, e: dict, up: str) -> list:
     tall = 380 if part.group == "instruments" else 170  # until the example says how high it is (try.js)
     live = (f'<figure class="live"><figcaption><span>Live</span><a href="{up}try/{e["markup"]}">Open it alone</a></figcaption>'
             f'<iframe src="{up}try/{e["markup"]}" title="Live: {escape(e["name"])}" loading="lazy" height="{tall}"></iframe><p class="left" role="status"></p></figure>')
     code = Pre(e["code"], e["markup"], "html")
     mark = [Strong("Good. " if e["good"] else "Not so. "), *said(begin(e["why"])), "."]
-    return [Box("example" if e["good"] else "example bad", [H(3, said(begin(e["name"])), f"example-{e['markup'][:-5].replace('.', '-')}"), P(mark, "mark"),
-                Box("beside", [Live(live), code if e["good"] else Fold("Show the code", [code])])], "section")]
+    return [Box("example" if e["good"] else "example bad", [H(3, said(begin(e["name"])), example_id(e)), P(mark, "mark"),
+                Box("beside", [Live(live), code if e["good"] else Fold("Show the code", [code], False)])], "section")]
 
 
 # an empty page for an example. The pages of try/ are this one too
@@ -278,15 +287,36 @@ def take_line(lib: Library, part: Part | None = None) -> list:
     also = [lib.by[n].word if n in lib.by else pretty(n) for n in names if part and n != part.name]
     out = [P(["In the folder of your app, with Git and Python 3.11. The files come into ", Code("lib/"), " with a lock that names their commit."]
              + ([f" {' and '.join(also)} {'comes' if len(also) == 1 else 'come'} too: the examples have {'it' if len(also) == 1 else 'them'}."] if also else []) + [" Name all parts of your app in one call."]),
-           Pre(f"git clone {REPO}\npython3 toolkit/ui/take.py {' '.join(names)} --into lib", "Take it", "sh")]
+           Pre(f"git clone {REPO} ../toolkit\npython3 ../toolkit/ui/take.py {' '.join(names)} --into lib", "Take it", "sh")]
     if part is None:
         return [*out, P(["Or copy the files by hand from ", Code("try/lib/"), " beside this file. The page of the part names them, under “Take it”."])]
-    return [*out, P(["Or copy these files by hand into ", Code("lib/"), ", in the same folders. Then you have no lock."]), List([[Link(Code(f), f"../try/lib/{f}")] for f in files_of(lib.lib, names)], kind="files"),
-            P(["Then put an example into an empty page beside ", Code("lib/"), ", and serve the folder: ", Code("python3 -m http.server"), ". A browser loads no module from a file that is opened by itself."]), Pre(EMPTY, "index.html", "html")]
+    return [*out, P(["Or copy these files by hand into ", Code("lib/"), ", those of instruments/ into ", Code("lib/instruments/"), ". Then you have no lock."]), List([[Link(Code(f), f"../try/lib/{f}")] for f in files_of(lib.lib, names)], kind="files"),
+            P(["Then put an example into an empty page beside ", Code("lib/"), ", and serve the folder: ", Code("python3 -m http.server"), ". A browser loads no module from a file that is opened by itself. “Copy a whole page”, under the live part, has this page round the example already."]), Pre(EMPTY, "index.html", "html")]
 
 
-def switch_bar(lib: Library) -> str:
-    return f'<div id="bar">{lib.kit.switches(lib.board)}</div><div class="look-foot"><p id="look-line"></p><button type="button" id="all-looks" aria-expanded="false" aria-controls="themes">All {len(lib.board.looks)} looks</button></div>'
+def shape(markup: str, name: str) -> tuple:
+    """(data-form, the elements) of a part in some markup: two of one form have the first, and most of the others."""
+    root = re.search(rf'<[^>]*data-part="{re.escape(name)}"[^>]*>', markup)
+    form = root and re.search(r'data-form="([\w-]+)"', root[0])
+    return form[1] if form else "", set(re.findall(r'data-el="([\w-]+)"', markup))
+
+
+def example_of(lib: Library, part: Part, played: str):
+    """(part, example): the good example that has this form of the part, on its own page or on that of another part; or None."""
+    form, els = shape(lib.board.played[played], part.name)
+    best = (0.5, None)
+    for p in [part, *(p for p in lib.parts if p is not part)]:
+        for e in p.examples:
+            own = shape(e["code"], part.name)
+            if e["good"] and f'data-part="{part.name}"' in e["code"] and own[0] == form and (near := len(els & own[1]) / len(els | own[1])) > best[0]:
+                best = (near, (p, e))
+    return best[1]
+
+
+def switch_bar(lib: Library, part: Part | None = None) -> str:
+    good = next((e for e in part.examples if e["good"]), None) if part else None
+    copy = f'<button type="button" data-part="button" class="copy first" data-of="{good["markup"]}">Copy a whole page</button>' if good else ""
+    return f'<div id="bar">{lib.kit.switches(lib.board)}</div><div class="look-foot">{copy}<p id="look-line"></p><button type="button" id="all-looks" aria-expanded="false" aria-controls="themes">All {len(lib.board.looks)} looks</button></div>'
 
 
 def stage(lib: Library, part: Part, first) -> str:
@@ -298,12 +328,13 @@ def stage(lib: Library, part: Part, first) -> str:
     grid = re.sub(r'<h2 class="cap".*?</h2>', "", kit.grid(one, first, link("../looks/stage.css") + link(look, f' data-look="{first.name}"'), "div"), flags=re.S)
     if not part.on_board:
         grid = grid.replace('<div id="grid"', '<div id="grid" hidden', 1)
-    forms = "" if len(part.played) < 2 else (f'<div class="forms" data-part="choice" data-el="choice" aria-label="Form">' + "".join(f'<button type="button" data-el="item" value="{n}"{" aria-checked=true" if not i else ""}>{pretty(n)}</button>' for i, n in enumerate(part.played)) + "</div>")
+    of = lambda n: f' data-of="{found[1]["markup"]}" data-from="{found[0].name}"' if (found := example_of(lib, part, n)) else ""
+    forms = "" if len(part.played) < 2 else (f'<div class="forms" data-part="choice" data-el="choice" aria-label="Form">' + "".join(f'<button type="button" data-el="item" value="{n}"{" aria-checked=true" if not i else ""}{of(n)}>{pretty(n)}</button>' for i, n in enumerate(part.played)) + "</div>")
     play = "" if part.on_board else re.sub(r'(<h2 id="instruments-name">).*?(</h2>)', r"\1Live\2", kit.instruments(one))
     alone = ' class="alone"' if len(part.played) < 2 and part.name in (*part.played, *one.bare) else ""  # one tile needs no name, but for a part that is seen in another one
     return (f'<section id="live"{alone} data-page="{part.name}" aria-label="{escape(part.word)}, live">{grid}{play.replace("</header>", f"</header>{forms}", 1)}<p class="note no-script">'
             f'{"With no script it is a picture: it does not move." if part.on_board else "This part plays with JavaScript only. All words of this page are here without it."}</p>'
-            f'{switch_bar(lib)}</section>')
+            f'{switch_bar(lib, part)}</section>')
 
 
 def part_page(lib: Library, part: Part, first) -> list:
@@ -313,11 +344,11 @@ def part_page(lib: Library, part: Part, first) -> list:
     out = [Box("title", [H(1, part.word), P(part.state.capitalize(), f"state {slug(part.state)}")]), P(said(part.one) if g else NOT_WRITTEN, "is" if g else "note")]
     if shown:
         out.append(Live(stage(lib, part, first), []))
-    if good := next((e for e in part.examples if e["good"]), None):
-        out.append(Live(f'<p class="at-once"><button type="button" data-part="button" class="copy first" data-of="{good["markup"]}">Copy a whole page</button><a href="#take-it">Take it</a></p>', []))
-    menu = len(out)
     if forms := g.get("forms"):
+        # an example of another page can be the one that has a form
+        there = {n: found for n in part.played if (found := example_of(lib, part, n)) and found[0] is not part}
         out += [H(2, "Forms"), Terms([(f["name"], said(f["is"])) for f in forms])]
+        out += [P([f"{pretty(n)}, with its code: ", Link(e["name"], f"../{p.page}#{example_id(e)}"), f", on the page of {p.word}."]) for n, (p, e) in there.items()]
     use, no = g.get("use_when", []), g.get("not_when", [])
     if g:
         out.append(Box("two", [
@@ -352,7 +383,6 @@ def part_page(lib: Library, part: Part, first) -> list:
         out.append(Fold("In the changelog", [List([[*said(e["title"]), " ", Quiet(e["date"])] for e in news])]))
     if c.get("source"):
         out.append(Fold("Where it comes from", [P(said(c["source"]))]))
-    out.insert(menu, here(out))
     return out
 
 
@@ -362,10 +392,10 @@ def heads(blocks: list) -> list:
     return [(h.id or slug(h.text), plain(h.text)) for h in found]
 
 
-def here(blocks: list) -> Live:
-    """The headings of the page, on a phone: one row that stays at the top and opens. On a wide screen they are in the list of parts."""
-    return Live('<nav class="here" aria-label="On this page"><details data-part="disclosure" data-el="disclosure"><summary data-el="summary">On this page</summary><div data-el="body">'
-                + "".join(f'<a href="#{i}">{escape(name)}</a>' for i, name in heads(blocks)) + "</div></details></nav>", [])
+def sections(blocks: list) -> str:
+    """The headings of the page, in the foot of a phone. On a wide screen they are in the list of parts."""
+    return ('<details class="here" data-part="disclosure" data-el="disclosure"><summary data-el="summary">Sections</summary><div data-el="body">'
+            + "".join(f'<a href="#{i}">{escape(name)}</a>' for i, name in heads(blocks)) + "</div></details>")
 
 
 def tag(p: Part) -> list:
@@ -392,7 +422,7 @@ def home(lib: Library, first) -> list:
             [P([Link("Make a look", "make-a-look.html")], "name"), P("Draw all parts your way.")], [P([Link("Foundations", "foundations.html")], "name"), P("How the library, a look and an app fit together.")]]
     looks = len(board.looks)
     return [H(1, TITLE), P(CLAIM, "is"), Live(live, []), P(f"Version 0: {len(lib.of('instruments'))} instruments and {len(lib.of('parts'))} standard parts, {looks} looks, light and dark. Behaviour on native HTML, for a finger, a key and a screen reader.", "about"),
-            List(ways, kind="ways"), Box("lists", listed(lib), "div", ' id="parts"'),
+            Box("lists", listed(lib), "div", ' id="parts"'), H(2, "Begin"), List(ways, kind="ways"),
             H(2, "Looks"), P("A playground look is drawn for the library, and yours to take. The look of an app is an example."),
             List([[P([k.word, " ", Quiet("playground" if k.invented else "an app")], "name"), P(k.app.get("line", ""))] for k in sorted(board.looks.values(), key=lambda k: not k.invented)], kind="parts looks-list"),
             H(2, "For agents"), List([[Link("llms.txt", "llms.txt"), ": the list of all pages"], [Link("parts.json", "parts.json"), ": each contract and guide"], [Link("SKILL.md", "SKILL.md"), ": how to choose, take, draw and check"], ["Each page as Markdown: the same address with ", Code(".md")]])]
@@ -409,7 +439,7 @@ def elsewhere(lib: Library) -> list:
 
 
 def which(lib: Library) -> list:
-    out = [H(1, "Which part do I need?"), P("Say what the person does. The part comes from that.", "is"),
+    out = [H(1, "Which part do I need?"),
            Live('<div class="ask" data-part="field" data-el="field" hidden><label data-el="label" for="need">What does the person do?</label><input data-el="input" id="need" type="search" autocomplete="off" enterkeyhint="search"><p data-el="hint" id="found" role="status">Some words, such as: notes, settings, one value</p></div>', [])]
     for g, name in FOLDERS.items():
         out.append(H(2, name))
@@ -523,10 +553,10 @@ def frame(lib: Library, path: str, title: str, blocks: list, script: str, head: 
 </main>
 </div>
 <footer><nav aria-label="Foot">{"".join(link(to, name) for to, name in site)}</nav><p>{lib.stand()}</p><p>MIT licence. <a href="{REPO}">The code</a>. <a href="{path.split('/')[-1][:-5]}.md">This page as Markdown</a>.</p></footer>
-<nav class="thumb" aria-label="Site, short">{link("index.html#parts", "Parts")}{link("which.html", "Which part?")}{link("which.html", "Search", ' data-opens="find"').replace(' aria-current="page"', "")}</nav>
+<nav class="thumb" aria-label="Site, short">{link("index.html#parts", "Parts")}{link("which.html", "Which part?")}{link("which.html", "Search", ' data-opens="find"').replace(' aria-current="page"', "")}{sections(blocks) if path.startswith("parts/") else ""}</nav>
 <dialog id="find" data-part="sheet" data-el="sheet" data-from="{up}">
 <header><h2 data-el="heading">Search</h2><button type="button" data-part="button" data-el="close">Done</button></header>
-<div data-el="body"><div data-part="field" data-el="field"><label data-el="label" for="query">A name, a need or a word</label><input data-el="input" id="query" type="search" autocomplete="off" enterkeyhint="go" autofocus></div><p id="count" role="status"></p><ul id="results"></ul></div>
+<div data-el="body"><div data-part="field" data-el="field"><label data-el="label" for="query">A name, a need or a word</label><input data-el="input" id="query" type="search" autocomplete="off" enterkeyhint="go" autofocus></div><p id="count" role="status"></p><ul id="results" class="results"></ul></div>
 </dialog>
 </body>
 </html>
@@ -550,7 +580,7 @@ def parts_json(lib: Library) -> dict:
 
 
 def llms(lib: Library, titles: dict) -> str:
-    row = lambda p: [Link(p.word, p.page), ": ", *(said(p.one) if p.guide else ["its guide is in work; its contract is there"])]
+    row = lambda p: [Link(p.word, p.page), ": ", *(said(p.one) if p.guide else ["its guide is in work; its contract is there"]), *([" Forms: ", ", ".join(f["name"] for f in p.guide["forms"]), "."] if p.guide and p.guide.get("forms") else [])]
     blocks = [H(1, TITLE), P([CLAIM, " Behaviour on native HTML, with no look: a look draws it, and your app gives the words, the values and the sound."], "note"),
               P(["Begin with the need: “Which part do I need?”. Then open the page of the part. Its first good example works in an empty page when the files under “Take it” are beside it, in ", Code("lib/"), "."]),
               H(2, "Start"), List([[Link("Which part do I need?", "which.html"), ": from what a person does to the part, with the cases where a part is wrong"], *([Link(t, n), ": ", about] for n, (t, about) in titles.items()),

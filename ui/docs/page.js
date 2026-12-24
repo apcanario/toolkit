@@ -23,20 +23,23 @@ document.addEventListener('click', async e => {
   const button = e.target.closest('.copy');
   if (!button) return;
   // the button under the part copies the first example, which is further down
-  const source = (button.dataset.of ? document.querySelector(`.example iframe[src$="/${button.dataset.of}"]`).closest('.example') : button.closest('figure')).querySelector('code');
+  const { of } = button.dataset, here = (of ? document.querySelector(`.example iframe[src$="/${of}"]`)?.closest('.example') : button.closest('figure'))?.querySelector('pre code');
+  // the example of a form can stand on the page of another part
+  const code = here?.textContent ?? await fetch(`${button.dataset.from}.json`).then(r => r.json()).then(part => part.examples.find(e => e.page.endsWith(`/${of}`)).code, () => '');
   // with the empty page round it: what is copied there works when it is pasted into a new file
-  const text = button.dataset.of ? [...document.querySelectorAll('.code code')].find(c => c.textContent.includes('<!-- the example -->')).textContent.replace('<!-- the example -->', () => source.textContent) : source.textContent;
-  const done = await copy(text), word = button.dataset.word ??= button.textContent;
+  const text = of ? [...document.querySelectorAll('.code code')].find(c => c.textContent.includes('<!-- the example -->')).textContent.replace('<!-- the example -->', () => code) : code;
+  const done = !!code && await copy(text), word = button.dataset.word ??= button.textContent;
   button.focus();
   button.textContent = heard.textContent = done ? 'Copied' : 'Select it';
-  if (!done) getSelection().selectAllChildren(source);
+  if (!done && here) getSelection().selectAllChildren(here);
   setTimeout(() => { button.textContent = word; heard.textContent = ''; }, 2000);
 });
 document.addEventListener('click', e => {
   const more = e.target.closest('.more');
   if (more) { const open = more.getAttribute('aria-expanded') !== 'true'; more.setAttribute('aria-expanded', open); more.dataset.word ??= more.textContent; more.textContent = open ? 'Show less' : more.dataset.word; }
-  // the row "On this page" closes when it was used
-  if (e.target.closest('.here a')) e.target.closest('details').open = false;
+  // the list of sections closes when it was used, or left
+  const sections = document.querySelector('.here[open]');
+  if (sections && (e.target.closest('.here a') || !e.target.closest('.here'))) sections.open = false;
 });
 
 // ---- the live part: all looks at once, and one form of the part at a time on a phone
@@ -45,7 +48,11 @@ allLooks?.addEventListener('click', () => { const open = allLooks.getAttribute('
 if (themes) { const edges = () => { themes.toggleAttribute('data-before', themes.scrollLeft > 2); themes.toggleAttribute('data-after', themes.scrollLeft + themes.clientWidth < themes.scrollWidth - 2); }; themes.addEventListener('scroll', edges, { passive: true }); new ResizeObserver(edges).observe(themes); }
 const forms = document.querySelector('.forms'), tiles = document.getElementById('played');
 if (forms) {
-  const names = [...forms.children].map(item => item.value);
+  const names = [...forms.children].map(item => item.value), first = document.querySelector('.copy.first');
+  // the button copies what is on the screen
+  const follow = () => { const on = forms.querySelector('[aria-checked="true"]'); if (!first) return; first.hidden = !on?.dataset.of; if (on?.dataset.of) Object.assign(first.dataset, { of: on.dataset.of, from: on.dataset.from }); };
+  new MutationObserver(follow).observe(forms, { subtree: true, attributeFilter: ['aria-checked'] });
+  follow();
   forms.addEventListener('partchange', e => tiles.scrollTo({ left: names.indexOf(e.detail.value) * (tiles.clientWidth + 12), behavior: 'instant' }));
   // the focus can go to another form with a key: then its name is on
   tiles.addEventListener('scroll', () => { const at = Math.round(tiles.scrollLeft / (tiles.clientWidth + 12)); [...forms.children].forEach((item, i) => { if (item.getAttribute('aria-checked') !== String(i === at)) item.setAttribute('aria-checked', i === at); }); }, { passive: true });
@@ -84,6 +91,10 @@ function rank(list, text) {
     return { page, need: needs[0]?.[1] ? needs[0][0] : '', score: score * (hit / want.length) ** 2 + (needs[0]?.[1] ?? 0) * 3 + (page.name.toLowerCase() === text.trim().toLowerCase() ? 100 : 0) };
   }).filter(r => r.score > 0).sort((a, b) => b.score - a.score).slice(0, 6);
 }
+const rows = (list, text) => {
+  const want = asked(text).filter(w => w.length > 3), marked = line => line.split(/([\p{L}\p{N}]+)/u).map(w => want.some(one => wordsOf(w).length && has(setOf(w), one)) ? make('mark', { textContent: w }) : w);
+  return list.map(({ page, need }) => make('li', {}, make('a', { href: find.dataset.from + page.to, textContent: page.name }), ...page.is ? [make('p', {}, ...marked(page.is))] : [], ...need ? [make('p', { className: 'need' }, 'When ', ...marked(need))] : []));
+};
 async function answer() {
   const text = query.value;
   let list;
@@ -91,8 +102,7 @@ async function answer() {
   if (text !== query.value) return;
   // with no word yet: all parts
   if (!text.trim()) list = (await read()).filter(page => page.to.startsWith('parts/')).map(page => ({ page: { ...page, is: '' }, need: '' }));
-  const want = asked(text), marked = line => line.split(/([\p{L}\p{N}]+)/u).map(w => want.some(one => wordsOf(w).length && has(setOf(w), one)) ? make('mark', { textContent: w }) : w);
-  results.replaceChildren(...list.map(({ page, need }) => make('li', {}, make('a', { href: find.dataset.from + page.to, textContent: page.name }), ...page.is ? [make('p', {}, ...marked(page.is))] : [], ...need ? [make('p', { className: 'need' }, 'When ', ...marked(need))] : [])));
+  results.replaceChildren(...rows(list, text));
   count.textContent = !text.trim() ? 'All parts' : list.length ? `${list.length} found` : 'Nothing has these words. Say it in another way, or ';
   if (!list.length) count.append(make('a', { href: `${find.dataset.from}which.html`, textContent: 'see all needs' }));
 }
@@ -102,6 +112,17 @@ query.addEventListener('input', answer);
 query.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); results.querySelector('a')?.click(); } });
 results.addEventListener('click', e => { if (e.target.closest('a')) find.close(); });
 
+// ---- which section a person reads: in the foot of a phone, and in the list of parts
+const marks = [...document.querySelectorAll(':is(.here, .side) a[href^="#"]')];
+if (marks.length) {
+  const at = [...new Set(marks.map(a => a.hash.slice(1)))].map(id => document.getElementById(id));
+  let wait = 0;
+  const look = () => { wait = 0; const now = at.findLast(h => h.getBoundingClientRect().top < innerHeight / 3); for (const a of marks) a.toggleAttribute('data-now', !!now && a.hash === `#${now.id}`); };
+  addEventListener('scroll', () => { wait ||= requestAnimationFrame(look); }, { passive: true });
+  const own = document.querySelector('.side [aria-current="page"]'), side = own?.closest('.side');
+  if (side) side.scrollTop = own.offsetTop - 120;
+}
+
 // the files of the library are to be kept, and not to be read
 for (const a of document.querySelectorAll('.files a')) a.download = '';
 
@@ -110,26 +131,29 @@ const need = document.getElementById('need');
 if (need) {
   need.closest('[data-part]').hidden = false;
   const found = document.getElementById('found'), hint = found.textContent, groups = [...document.querySelectorAll('.needs')].map(box => ({ box, own: setOf(box.querySelector('h3').textContent + ' ' + (box.querySelector(':scope > p')?.textContent ?? '')), items: [...box.querySelectorAll('li')].map(li => [li, setOf(li.textContent)]) }));
-  const heads = [...document.querySelectorAll('main > h2')];
+  const heads = [...document.querySelectorAll('main > h2')], near = make('ul', { className: 'results' });
+  need.closest('[data-part]').after(near);
   const filter = async () => {
     const text = need.value, want = asked(text);
-    let shown = 0;
+    near.replaceChildren();
+    let shown = 0, lines = 0;
     for (const { box, own, items } of groups) {
       const whole = want.every(w => has(own, w));
       let some = whole;
-      for (const [li, set] of items) { li.hidden = !whole && !want.every(w => has(set, w) || has(own, w)); some ||= !li.hidden; }
+      for (const [li, set] of items) { li.hidden = !whole && !want.every(w => has(set, w) || has(own, w)); some ||= !li.hidden; lines += !li.hidden; }
       box.hidden = !some;
       shown += some;
     }
     // no line has all the words: the parts that come near, as the search has them
     if (!shown) {
-      const near = await read().then(list => rank(list, text).map(r => r.page.to.split('#')[0] === 'which.html' ? r.page.to.split('#')[1] : r.page.to.match(/^parts\/(.+)\.html/)?.[1]), () => []);
+      const list = await read().then(all => rank(all, text), () => []);
       if (text !== need.value) return;
-      for (const { box, items } of groups) { box.hidden = near.length > 0 && !near.includes(box.querySelector('h3').id); for (const [li] of items) li.hidden = false; }
-      found.textContent = near.length ? 'No line has all these words. These come near' : 'Nothing has these words. This is the whole list';
+      near.replaceChildren(...rows(list, text));
+      for (const { box, items } of groups) { box.hidden = list.length > 0; for (const [li] of items) li.hidden = false; }
+      found.textContent = list.length ? 'No line has all these words. These come near' : 'Nothing has these words. This is the whole list';
     }
     for (const head of heads) { let el = head.nextElementSibling, any = false; while (el && el.localName !== 'h2') { any ||= !el.hidden; el = el.nextElementSibling; } head.hidden = !any; }
-    if (shown) found.textContent = want.length ? `${shown} of ${groups.length} fit` : hint;
+    if (shown) found.textContent = want.length ? `${lines} ${lines === 1 ? 'need' : 'needs'}, ${shown} ${shown === 1 ? 'answer' : 'answers'}` : hint;
   };
   need.addEventListener('input', filter);
   filter();

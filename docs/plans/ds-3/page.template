@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The documentation site, in pictures</title>
+<link rel="icon" href="data:,">
+<style>
+{{fonts}}
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px 16px 48px; background: #0a0a0c; color: #f3f1ee; font: 400 16px/1.5 "DM Sans", sans-serif; }
+h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.1; letter-spacing: -.02em; }
+h2 { margin: 0; font-size: 22px; line-height: 1.2; } section { margin-top: 40px; padding-top: 16px; border-top: 2px solid #ff6b6b; }
+section:nth-of-type(2) { border-color: #f4a261; } section:nth-of-type(3) { border-color: #2a9d8f; } section:nth-of-type(4) { border-color: #9b5de5; }
+p { margin: 4px 0 16px; max-width: 60ch; color: #cfc9c4; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; align-items: start; }
+figure { margin: 0; padding: 10px; border-radius: 10px; background: #131316; } .wide { grid-column: 1 / -1; }
+img { display: block; width: 100%; height: auto; border-radius: 4px; } .phone img { max-width: 390px; margin: 0 auto; }
+figcaption { padding: 10px 2px 2px; font: 400 13px/1.4 "Space Mono", monospace; color: #e9c46a; }
+</style>
+</head>
+<body>
+<h1>The documentation site</h1>
+<p>Pictures only. It is built and not published. On this branch two parts have their guide, handpan and tabs. The other sixteen show their contract, and say that the guide is in work.</p>
+{{body}}
+</body>
+</html>

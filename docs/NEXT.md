@@ -1,5 +1,13 @@
 # Next
 
+**The documentation site (2026-12-24, step DS-3):** `ui/docs/`, how it works in `ui/docs/README.md`, pictures `docs/plans/ds-3/site.html`. Built, tested, not published.
+- The portfolio takes it by its pin, into a folder that nothing links to: `docs/plans/ds-3/README.md`. It was tried on a scratch copy of the pin, not in the portfolio.
+- Two pages wait for their text: `ui/docs/pages/install.md` (DS-5a) and `make-a-look.md` (DS-4). `ui/docs/README.md`, "A page by hand", has the form. No other file changes.
+- Words that people say and no guide has ("volume", "dropdown", "accordion", "snackbar") find nothing. An optional key `also` in a guide would repair it: the search reads `also` of a contract already.
+- For the library, found by a reader and not changed here: the meter tells a screen reader an old level (`say()` in `ui/lib/instruments/meter.js`); a sheet that asks a question keeps the `returnValue` of the time before when Escape closes it, and no page speaks of it.
+- For `ui/take.py`: a second call with another part drops the first one from the lock and ends with 1. The site says "name all parts in one call".
+- Not seen: a real phone, a screen reader, the sound; Firefox.
+
 **The guides (2026-12-24, step DS-1):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-1/guides.html`.
 - DS-2 (16 guides) and DS-3 (the site, in the portfolio) start when the first app runs completely on the library. DS-2 takes each name out of `ui/guide-known.json`; when the list is empty rule 7 is a fault.
 - The guide of the sphere (step I7) has another form: on a branch with both steps `guide-check` is red until it is written in this one.

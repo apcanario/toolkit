@@ -135,7 +135,7 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False) -> list:
             say(name, "has no twin in Markdown")
         if len(re.findall(r"<h1\b", text[name])) != 1:
             say(name, "a page has one h1")
-        if text[name].count("<figure class=\"code\">") != text[name].count('class="copy"'):
+        if len(re.findall(r'<figure class="code(?: long)?">', text[name])) != text[name].count('class="copy" aria-label'):
             say(name, "a code with no button to copy it")
         if not re.search(r'<link rel="alternate" type="text/markdown"', text[name]):
             say(name, "does not name its twin")
@@ -182,7 +182,7 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False) -> list:
                 say(f"try/{e['markup']}", "is not the example, byte for byte")
             if code not in [c.rstrip("\n") for c in ours[page].codes] or code not in text[twin] or code not in [x["code"] for x in listed.get(part, {}).get("examples", [])]:
                 say(page, f"the code of {e['markup']} is another one")
-            if e["good"] and (lost := set(re.findall(r"""["'](\./lib/[^"']+)["']""", code)) - have):
+            if (lost := set(re.findall(r"""["'](\./lib/[^"']+)["']""", code)) - have):
                 say(page, f"“Take it” does not bring {', '.join(sorted(lost))}, and {e['markup']} needs it")
             box = re.search(rf'<section class="example( bad)?">(?:(?!<section).)*?try/{re.escape(e["markup"])}"', text[page], flags=re.S)
             if not box or bool(box[1]) == e["good"] or f"<strong>{'Good.' if e['good'] else 'Not so.'}" not in box[0]:
