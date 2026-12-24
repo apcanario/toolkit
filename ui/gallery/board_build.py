@@ -33,6 +33,7 @@ OUT = HERE / "out"
 MODES = ["light", "dark"]
 NEEDS = "needs JavaScript"
 SHEETS = ("components.css", "plain.css")  # what a look draws: its parts, and the parts of a form
+FORM_FROM = "/*form*/"  # in the CSS of a look: from here on only the group "Form" needs it, and board.js gives it to no other root
 FINGER, HANDS = '<i data-el="finger"></i>', 4  # how many fingers a pad of the board takes: the part leaves it to the app
 PLAYGROUND = "Playground"  # the name of the second group of switches is this and " systems"; a phone shows this alone
 PUSHED = "A playground system: the same library, pushed further."  # under the grid of a concept
@@ -134,11 +135,11 @@ def read_played(front: Path, names: list) -> dict:
 
 def read_look(front: Path, parts: list, check: bool = True, played: list = (), form: list = ()) -> Look:
     tokens, app = tokens_css(front, check), tomllib.loads((front / "app.toml").read_text("utf-8"))
-    faces, css = for_document("\n".join(f.read_text("utf-8") for n in SHEETS if (f := front / n).exists()))
+    faces, css = zip(*(for_document(f.read_text("utf-8")) for n in SHEETS if (f := front / n).exists()))
     # a look that draws no tile of the group "Form" has no group; one that draws a tile draws all
     tiles = form if any((front / "markup" / f"{n}.html").exists() for n in form) else []
     markup = {p: re.sub(r"\s*\n\s*", "", (front / "markup" / f"{p}.html").read_text("utf-8")) for p in [*parts, *tiles]}
-    return Look(front.name, app["name"], front, app, small(tokens + css), small(faces), markup, three(tokens, json.loads((front / "roles.json").read_text("utf-8"))), front.parent.name == "concepts", read_played(front, played))
+    return Look(front.name, app["name"], front, app, f"\n{FORM_FROM}\n".join([small(tokens + css[0]), *map(small, css[1:])]), small("".join(faces)), markup, three(tokens, json.loads((front / "roles.json").read_text("utf-8"))), front.parent.name == "concepts", read_played(front, played))
 
 
 def read(ui: Path = UI, check: bool = True) -> Board:

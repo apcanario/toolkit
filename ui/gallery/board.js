@@ -54,7 +54,8 @@ function take(name, { css, markup, under, instruments: own }) {
   front.under = under;
   front.worn = {};
   for (const [part, { html, css }] of Object.entries(own ?? {})) if (instruments.bare[part]) { front.markup[part] = spread(html, instruments.bare[part]); front.worn[part] = sheetOf(css); }
-  front.sheet = sheetOf(css);
+  // the plain set of a form is a third of the CSS of a look: a grid without it changes its look about a tenth sooner
+  [front.sheet, front.form] = css.split('/*form*/').map(sheetOf);
 }
 for (const name of names) if (fronts[name].markup) take(name, { css: still.textContent, ...fronts[name] });
 
@@ -95,21 +96,22 @@ export function dress(one, name) {
   }
   for (const old of stamped) old.remove();
 }
-export const sheets = name => [...ALWAYS, fronts[name].sheet];
+/** `form`: with the sheet of the plain set (the group "Form"). */
+export const sheets = (name, form) => [...ALWAYS, fronts[name].sheet, ...form && fronts[name].form ? [fronts[name].form] : []];
 /** The sheets of an instrument in a look, or nothing when the look does not draw it. */
 export const worn = (name, part) => fronts[name].worn?.[part] && [PLAYED, ...sheets(name), fronts[name].worn[part]];
 /** Does a look draw this part, or this tile of the group "Form"? A look that is not here yet: nobody knows, so yes. */
 export const draws = (name, part) => !fronts[name].markup || !!fronts[name].markup[part];
 export const invented = name => !!fronts[name].invented;
 /** A root in another look. The live elements move to their new places; the focus and the caret stay. Nothing moves in the frame of the change: settled() ends that. */
-export function wear(root, cells, name) {
+export function wear(root, cells, name, form) {
   const focus = root.activeElement, caret = focus?.matches('input[type="text"], input[type="password"], input[type="search"], textarea') && [focus.selectionStart, focus.selectionEnd, focus.selectionDirection];
-  root.adoptedStyleSheets = [...sheets(name), CUT];
+  root.adoptedStyleSheets = [...sheets(name, form), CUT];
   for (const el of [...root.children]) if (el.matches('style, link')) el.remove();
   for (const one of cells) dress(one, name);
   if (focus && root.activeElement !== focus) { focus.focus({ preventScroll: true }); if (caret) focus.setSelectionRange(...caret); }
 }
-export const settled = (root, name) => { if (root.adoptedStyleSheets.includes(CUT)) root.adoptedStyleSheets = sheets(name); };
+export const settled = (root, name, form) => { if (root.adoptedStyleSheets.includes(CUT)) root.adoptedStyleSheets = sheets(name, form); };
 /** The page does not scroll behind an open sheet of this root. */
 export const lock = root => { for (const sheet of root.querySelectorAll('dialog')) new MutationObserver(() => page.toggleAttribute('data-sheet-open', sheet.open)).observe(sheet, { attributeFilter: ['open'] }); };
 
