@@ -102,6 +102,7 @@ def svg(cls, *inside, box="-100 -100 200 200", more=""):
     return f"<svg class=\"{cls}\" viewBox=\"{box}\"{more} aria-hidden=\"true\">{''.join(inside)}</svg>"
 
 
+CHARGE = '<i class="charge"></i>'
 HOLD = '<i class="echo"></i>'  # the second, thin pair of arcs of a held word
 
 
@@ -188,6 +189,14 @@ def markup():
 <div class="air caster">
   <button data-el="opener" class="opener">{svg("ring wave", circle(99, "faint"), path(ticks(88, 94, 7.500)), bars(78, 13, 48, .3, 8, 172), bars(78, 13, 48, .3, 188, 352), circle(62, "lens"), circle(62))}</button>
 </div>'''
+    # the group "Form" of the board: the input of the sheet and the held word, in the states of an app
+    line = lambda more="", cls="": f'  <div data-el="field" class="form-line"><label data-el="label"></label><input data-el="input" class="write{cls}">{more}</div>\n'
+    form = lambda *lines: f'<div class="air"><div class="form">\n{"".join(lines)}</div></div>'
+    key = lambda cls="", more=HOLD: f'<button data-el="button" class="hold{cls}">{more}</button>'
+    out["text-field"] = form(line(), line(), line('<p data-el="error" class="form-wrong"></p>'))
+    out["typed-fields"] = form(line(), line(), line(cls=" form-area"))
+    out["fixed-fields"] = form(line(), line())
+    out["form-buttons"] = form(f'  <div class="form-keys">{key()}{key(" form-quiet", "")}{key(more=HOLD + CHARGE)}{key(more=HOLD + CHARGE)}</div>\n')
     for part, text in out.items():
         (LOOK / "markup" / f"{part}.html").write_text(text + "\n", "utf-8")
     print(sum(len(t) for t in out.values()), "bytes of markup")

@@ -265,7 +265,7 @@ test('files: the last look that a person asks for wins', async ({ page }) => {
   free();
   await page.waitForTimeout(400);
   await expect(theme(page, third)).toBeChecked();
-  await expect(page.locator('[aria-busy]')).toHaveCount(0);
+  await expect(page.locator('#bar [aria-busy]')).toHaveCount(0); // the group "Form" has a busy button of its own
 });
 
 test('files: a look that does not come leaves the board, says so, and can be asked for again', async ({ page }) => {

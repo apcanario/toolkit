@@ -94,7 +94,18 @@ export function dress(one, name) {
 export const sheets = name => [...ALWAYS, fronts[name].sheet];
 /** The sheets of an instrument in a look, or nothing when the look does not draw it. */
 export const worn = (name, part) => fronts[name].worn?.[part] && [PLAYED, ...sheets(name), fronts[name].worn[part]];
+/** Does a look draw this part, or this tile of the group "Form"? A look that is not here yet: nobody knows, so yes. */
+export const draws = (name, part) => !fronts[name].markup || !!fronts[name].markup[part];
 export const invented = name => !!fronts[name].invented;
+/** A root in another look. The live elements move to their new places; the focus and the caret stay. Nothing moves in the frame of the change: settled() ends that. */
+export function wear(root, cells, name) {
+  const focus = root.activeElement, caret = focus?.matches('input[type="text"], input[type="password"], textarea') && [focus.selectionStart, focus.selectionEnd, focus.selectionDirection];
+  root.adoptedStyleSheets = [...sheets(name), CUT];
+  for (const el of [...root.children]) if (el.matches('style, link')) el.remove();
+  for (const one of cells) dress(one, name);
+  if (focus && root.activeElement !== focus) { focus.focus({ preventScroll: true }); if (caret) focus.setSelectionRange(...caret); }
+}
+export const settled = (root, name) => { if (root.adoptedStyleSheets.includes(CUT)) root.adoptedStyleSheets = sheets(name); };
 /** The page does not scroll behind an open sheet of this root. */
 export const lock = root => { for (const sheet of root.querySelectorAll('dialog')) new MutationObserver(() => page.toggleAttribute('data-sheet-open', sheet.open)).observe(sheet, { attributeFilter: ['open'] }); };
 
@@ -112,15 +123,8 @@ export const stay = () => { try { history.replaceState(history.state, '', addres
 let turn = 0, rest, below = dressed;
 function show(theme, mode = now.part ? now.mode : modeOf(theme)) {
   const front = fronts[theme], other = theme !== now.theme, swap = other || (still.isConnected && !!front.sheet);
-  if (swap) {
-    const focus = grid.activeElement, caret = focus?.matches('input[type="text"]') && [focus.selectionStart, focus.selectionEnd, focus.selectionDirection];
-    grid.adoptedStyleSheets = [...sheets(theme), CUT];
-    if (still.isConnected) for (const el of [...grid.children]) if (el.matches('style, link')) el.remove();
-    host.dataset.mode = mode;
-    for (const one of cells) dress(one, theme);
-    if (focus && grid.activeElement !== focus) { focus.focus({ preventScroll: true }); if (caret) focus.setSelectionRange(...caret); }
-  }
   host.dataset.mode = page.dataset.mode = mode;
+  if (swap) wear(grid, cells, theme);
   Object.assign(now, { theme, mode });
   for (const item of items) item.setAttribute('aria-checked', item.value === theme);
   // the place of the plate, in the group that has the look
@@ -135,7 +139,7 @@ function show(theme, mode = now.part ? now.mode : modeOf(theme)) {
     if (turn !== mine) return;
     // the colour is read first: after a change of the sheets the same read makes the browser work out all styles at once, 10 to 40 ms on a slow phone
     document.querySelector('meta[name="theme-color"]').content = getComputedStyle(page).getPropertyValue('--ground');
-    if (grid.adoptedStyleSheets.includes(CUT)) grid.adoptedStyleSheets = sheets(theme);
+    settled(grid, theme);
   }));
   // what is under the grid costs as much as half a swap, so it waits until no other swap comes
   clearTimeout(rest);
