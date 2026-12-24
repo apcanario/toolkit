@@ -187,3 +187,14 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
   .sheet, .note { opacity: 0; transform: none; transition: opacity var(--wipe), display var(--wipe) allow-discrete, overlay var(--wipe) allow-discrete !important; } .sheet[open], .note:popover-open { opacity: 1; }
   @starting-style { .sheet[open], .note:popover-open { opacity: 0; transform: none; } }
 }
+
+/* ---- Form: the input of the sheet at its normal size, in each state, and the other buttons. The quiet one has no box: its line under the word says that one can press it ---- */
+.form { gap: 13px; padding: 16px; }
+.form-line { display: grid; gap: 5px; } .form-line > .bad { grid-area: auto; padding: 0 2px; font-size: 13px; line-height: 16px; color: var(--ink); }
+.write { text-transform: none; } .write::placeholder { color: var(--mut); opacity: 1; font-weight: 400; }
+.write:disabled { background: var(--body); color: var(--mut); border-color: var(--track); } .write:read-only:not(:disabled) { background: var(--track); }
+@media (hover: hover) { .write:hover:not(:focus, :disabled) { border-color: var(--ink); } }
+.write[aria-invalid="true"] { padding: 0 10.5px; border: 5px solid transparent; background: linear-gradient(var(--key), var(--key)) padding-box, repeating-linear-gradient(-45deg, var(--red) 0 5px, var(--cap) 5px 10px) border-box; }
+.form-area { height: 96px; padding-block: 11px; line-height: 1.4; resize: none; }
+.form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block: auto; } .form-keys > .key { min-height: 48px; margin: 0; }
+.form-quiet { background: none; text-decoration: underline 1.5px; text-underline-offset: 5px; }

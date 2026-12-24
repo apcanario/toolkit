@@ -4,6 +4,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 UI = Path(__file__).resolve().parent
@@ -67,6 +68,17 @@ class Board(unittest.TestCase):
         few = board_build.Board(self.board.ui, {n: k for n, k in self.board.looks.items() if not k.invented}, self.board.bare, "", "")
         self.assertNotIn(board_build.PLAYGROUND, board_build.switches(few))
         self.assertIn("--m:0;", board_build.dots(few))
+
+    def test_the_group_form_stays_away_in_a_look_that_does_not_draw_it(self):
+        for name, look in self.board.looks.items():
+            for tile, form in self.board.form.items():
+                names = lambda text: sorted(board_build.re.findall(r'data-el="(\w+)"', text))
+                self.assertEqual(names(board_still.dress(form["bare"], look.markup[tile])), names(form["bare"]), f"{name} {tile}")
+        esc, ram = self.board.looks["esc"], self.board.looks["ram"]
+        self.assertNotIn(" hidden>", board_build.form(self.board, ram, ""))
+        plain = replace(ram, markup={p: m for p, m in ram.markup.items() if p not in self.board.form})
+        self.assertIn('aria-labelledby="forms-name" hidden>', board_build.form(replace(self.board, looks={"esc": esc, "ram": plain}), plain, ""))
+        self.assertEqual(board_build.form(replace(self.board, looks={"ram": plain}), plain, ""), "")
 
     def test_the_files_of_a_site(self):
         out = self.top / "site"

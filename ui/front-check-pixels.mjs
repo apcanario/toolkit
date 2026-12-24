@@ -102,3 +102,12 @@ export function edge(img, r) {
   }
   return Math.max(...sides);
 }
+/** The focus paints a line in the letters of a word: `img` and `was` are the page with no words, with the focus and without it. How many pixels of `r` stand out from what is 5 px beside them in `r`, and did not before.
+    A ground that comes behind the whole word, also one with a slow gradient, has no line in it: 0. */
+export function crossed(img, was, r) {
+  const { x0, y0, x1, y1 } = span(img, r);
+  const line = (of, x, y) => [[5, 0], [-5, 0], [0, 5], [0, -5]].some(([a, b]) => x + a >= x0 && x + a < x1 && y + b >= y0 && y + b < y1 && ratio(at(of, x, y), at(of, x + a, y + b)) >= 1.5);
+  let count = 0;
+  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (line(img, x, y) && !line(was, x, y)) count++;
+  return count;
+}

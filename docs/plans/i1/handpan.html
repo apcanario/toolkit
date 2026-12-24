@@ -426,6 +426,13 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 .sheet[open] { opacity: 1; }
 @starting-style { .sheet[open] { transform: none; opacity: 0; } .toast:popover-open, .more[open] .note { transform: none; } }
 }
+.form { align-items: stretch; justify-content: flex-start; gap: 10px; padding: 16px 18px; }
+.form-line { display: grid; gap: 7px; } .form-line > :is(.caption, .wrong) { padding-left: 8px; } .form-line > .wrong { color: inherit; } .form-line > .wrong::before { background: var(--alert); }
+.form-line .field[aria-invalid="true"] { padding: 0 15.5px; }
+.form-area { height: 96px; padding-block: 11px; line-height: 1.4; resize: none; }
+.form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block: auto; } .form-keys > .pill { padding: 0 6px; }
+.form-quiet:not(:active) { background: none; border-color: transparent; } .form-quiet:not(:active)::before { opacity: 0; } .form-quiet { text-decoration: underline 1px; text-underline-offset: 5px; } .form-keys > [aria-busy="true"] { text-decoration: underline 2px dashed; text-underline-offset: 5px; }
+@media (hover: hover) { .form-quiet:hover:not(:active, :disabled) { text-decoration-thickness: 2.5px; } }
 .lagoon {
 --glass-of: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .34), rgba(255, 255, 255, .08) 55%, rgba(3, 40, 55, .14));
 --glass-shadow: -10px -10px 26px rgba(190, 255, 245, .16), 16px 22px 44px rgba(3, 30, 45, .6), inset 0 2px 1px rgba(255, 255, 255, .6), inset 0 -18px 30px rgba(3, 40, 55, .2);
@@ -697,6 +704,15 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 .sheet, .note { opacity: 0; transform: none; transition: opacity var(--wipe), display var(--wipe) allow-discrete, overlay var(--wipe) allow-discrete !important; } .sheet[open], .note:popover-open { opacity: 1; }
 @starting-style { .sheet[open], .note:popover-open { opacity: 0; transform: none; } }
 }
+.form { gap: 13px; padding: 16px; }
+.form-line { display: grid; gap: 5px; } .form-line > .bad { grid-area: auto; padding: 0 2px; font-size: 13px; line-height: 16px; color: var(--ink); }
+.write { text-transform: none; } .write::placeholder { color: var(--mut); opacity: 1; font-weight: 400; }
+.write:disabled { background: var(--body); color: var(--mut); border-color: var(--track); } .write:read-only:not(:disabled) { background: var(--track); }
+@media (hover: hover) { .write:hover:not(:focus, :disabled) { border-color: var(--ink); } }
+.write[aria-invalid="true"] { padding: 0 10.5px; border: 5px solid transparent; background: linear-gradient(var(--key), var(--key)) padding-box, repeating-linear-gradient(-45deg, var(--red) 0 5px, var(--cap) 5px 10px) border-box; }
+.form-area { height: 96px; padding-block: 11px; line-height: 1.4; resize: none; }
+.form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block: auto; } .form-keys > .key { min-height: 48px; margin: 0; }
+.form-quiet { background: none; text-decoration: underline 1.5px; text-underline-offset: 5px; }
 .rig { --c: var(--purple); }
 .rig > .vibe { font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
 .bed { background: var(--body); box-shadow: inset 0 2px 5px rgba(0, 0, 0, .28), inset 0 0 0 1.5px var(--track); }
@@ -1048,6 +1064,11 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 .range::-webkit-slider-thumb { transition: none; } .range::-moz-range-thumb { transition: none; }
 @starting-style { .sheet[open] { transform: none; } .view .poster, .sheet[open] .cell .mini, .toast:popover-open .mini, .keepsafe[open] .note { translate: none; rotate: none; } }
 }
+.form { gap: 13px; padding: 16px; }
+.form-line { display: grid; gap: 5px; } .form-line > .hint { padding-left: 4px; }
+.form-area { height: 96px; padding-block: 11px; line-height: 1.4; resize: none; }
+.form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-block: auto; } .form-keys > button { min-height: 48px; } .form-keys > .main { padding: 0 6px; letter-spacing: .08em; } .form-line .field:disabled { border-style: solid; border-color: var(--off); }
+.form-quiet { text-decoration: underline 1.5px; text-underline-offset: 4px; } .form-quiet:not(:active, :hover, [aria-busy="true"]) { background: none; }
 .bed { background: var(--plate); --sheet: var(--swiss-paper); --type: var(--swiss-ink); --disk: var(--swiss-blue); --second: var(--swiss-red); --middle: var(--swiss-ink); --on-disk: var(--swiss-paper); --on-middle: var(--swiss-paper); }
 :host([data-mode="dark"]) .bed { --sheet: var(--klein); --type: var(--klein-ink); --disk: var(--klein-ink); --second: var(--klein-acid); --middle: var(--klein-acid); --on-disk: var(--klein); --on-middle: var(--klein); }
 .bed > .stage { position: absolute; inset: 0; border-radius: 0; padding: 0; }
@@ -1132,7 +1153,6 @@ h2, h3 { font: inherit; }
 .keys > .act, .keys > .say:nth-of-type(2) { grid-column: 1 / 3; } .keys > .say { justify-content: space-between; } .keys > .say[aria-pressed="true"]:not(.play) { padding-bottom: .1em; } .keys > .play { justify-content: flex-end; }
 .sign { margin-right: -1px; width: 17px; height: 20px; background: currentColor; clip-path: polygon(0 0, 50% 25%, 50% 75%, 50% 75%, 50% 25%, 100% 50%, 100% 50%, 0 100%); transition: clip-path var(--move) var(--way), width var(--move) var(--way), height var(--move) var(--way); }
 .keys > .mark, .keys .mark { rotate: calc(90deg * var(--go) + 2deg * var(--past) / 1px); } .keys .mark::after { scale: var(--go); }
-.keys:has(.act:active) > .say { translate: 0 var(--bar); } .keys > .act:active:not(:disabled) { z-index: 1; margin-bottom: calc(var(--bar) * -1); }
 [aria-pressed="true"] > .sign { width: 21px; height: 24px; clip-path: polygon(0 0, 36% 0, 36% 100%, 64% 100%, 64% 0, 100% 0, 100% 100%, 0 100%); }
 .picks { display: grid; grid-template-rows: minmax(0, 75fr) minmax(0, 25fr); }
 .rank { display: flex; flex-direction: column-reverse; } .rank > .item { flex: 1 0 44px; display: flex; align-items: center; padding: 0 var(--edge); }
@@ -1151,7 +1171,8 @@ h2, h3 { font: inherit; }
 .scale::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--ink); }
 .index { position: absolute; left: calc((100cqw - 8px) * var(--at)); bottom: 0; width: 8px; height: calc(34px + var(--go) * (100cqh - 34px) + min(var(--minimal-hit), 0) * 2 * var(--bar)); background: var(--ink); }
 .pull { position: absolute; left: 0; bottom: 0; width: 100%; height: max(56px, 40cqh); -webkit-appearance: none; appearance: none; background: none; outline: 0; cursor: pointer; overflow: hidden; }
-.pull:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+.pull:focus-visible { outline: 1px solid transparent; outline-offset: -1px; }
+.scale:has(.pull:focus-visible)::after { content: ""; position: absolute; inset: 0; border: 3px solid var(--ink); pointer-events: none; }
 .pull::-webkit-slider-thumb { -webkit-appearance: none; width: 8px; height: 100px; background: none; } .pull::-moz-range-thumb { width: 8px; height: 100%; border: 0; border-radius: 0; background: none; }
 .scale:has(.pull:active) .index { --minimal-hit: 1; background: var(--hand); } .scale:has(.pull:active) .run { background: var(--hand); } .value { transition: translate var(--move) var(--strike); } .scale:has(.pull:active) .value { translate: 0 calc(-2 * var(--bar)); }
 .scale:has(.pull:focus-visible) .index { width: 14px; margin-left: -3px; }
@@ -1216,6 +1237,16 @@ h2, h3 { font: inherit; }
 .strip > span { margin: auto auto auto 0; padding: 8px var(--edge); } .strip > .say { padding: 0 16px; } .strip > .say:focus-visible { outline-color: var(--paper); }
 .shut { width: 20px; height: 20px; background: currentColor; clip-path: polygon(10% 0, 50% 40%, 90% 0, 100% 10%, 60% 50%, 100% 90%, 90% 100%, 50% 60%, 10% 100%, 0 90%, 40% 50%, 0 10%); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } .cover, .strip, .cover::backdrop { translate: none; transition: opacity var(--quick), display var(--quick) allow-discrete, overlay var(--quick) allow-discrete !important; } .cover:not([open]), .strip:not(:popover-open) { opacity: 0; } }
+.page > .form { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px var(--edge); font-size: 16px; }
+.form-line { display: grid; gap: 2px; }
+.form .write { height: 48px; padding: 0; border-bottom: var(--bar) solid var(--ink); font-size: 17px; letter-spacing: inherit; } .form .write:focus-visible { box-shadow: inset 0 -5px 0 var(--ink); outline: 1px solid transparent; outline-offset: -1px; }
+.write::placeholder { color: color-mix(in srgb, currentColor 62%, var(--paper)); opacity: 1; }
+.form .write[aria-invalid="true"] { border-bottom: 10px double; } .write:read-only:not(:disabled) { border-bottom-width: 2px; } .write:disabled { color: var(--thin); border-color: var(--thin); }
+@media (hover: hover) { .form .write:hover:not(:focus, :disabled) { border-bottom-color: var(--hand); } }
+.form-wrong { justify-self: start; margin-top: 6px; padding: 5px 10px 6px; background: var(--ink); color: var(--paper); }
+.form .form-area { height: 88px; padding: 10px 0; line-height: 1.35; resize: none; }
+.form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: auto calc(-1 * var(--edge)); padding: 0 var(--edge); } .form-keys > button { min-height: 48px; padding: 0 12px !important; } .form-keys > .act { align-items: center; font-size: 16px; line-height: 1.22; letter-spacing: inherit; } .form-keys > .act:focus-visible { outline-offset: -6px; }
+.form-second { box-shadow: inset 0 0 0 2px var(--ink); } .form-keys > .say:not(.form-second) { text-decoration: underline 1.5px; text-underline-offset: 5px; }
 .plate-of > .title { left: 12px; font-size: 24px; letter-spacing: -.05em; }
 .spot-of { display: grid; place-items: center; background: var(--ink); color: var(--paper); }
 .spot-of > .name { font-size: calc(var(--pan) * .056); line-height: 1; letter-spacing: -.02em; transition: none; } .spot-of[data-centre] > .name { font-size: calc(var(--pan) * .15); letter-spacing: -.05em; }
@@ -1237,6 +1268,7 @@ const $core = (() => {
 const PARTS = new Map(), KEY = Symbol.for('toolkit.lib.roots');
 const EACH = '[data-part]';
 const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls', 'disabled', 'hidden', 'min', 'max', 'data-text', 'data-at', 'data-count', 'data-controlled'];
+const drawnOn = new WeakSet();
 let ids = 0;
 
 /** A part file calls this one time. sync(el, root): bring one part in line with its markup. on: {event: handler(e, root)}; opens(el, root): more to sync in el. */
@@ -1261,6 +1293,19 @@ const write = (el, text) => {
   const node = [...el?.childNodes ?? []].find(n => n.nodeType === 3);
   if (node && node.data !== text) node.data = text;
 };
+/** A finger that leaves the glass while it still moves is a throw for the browser, also where nothing scrolls. The next tap, on any button of the page, then only ends the throw: it gives no click, up to
+ *  a second later and more. So a part that a finger draws on says that it uses the way of the finger itself. what: where a stroke begins, the elements with touch-action: none. */
+function noThrow(part, what) {
+  if (drawnOn.has(part)) return;
+  drawnOn.add(part);
+  const from = new Map(); // finger -> where it came down: one that only trembles still taps
+  part.addEventListener('touchstart', e => { for (const t of e.changedTouches) from.set(t.identifier, t); }, { passive: true });
+  for (const end of ['touchend', 'touchcancel']) part.addEventListener(end, e => { for (const t of e.changedTouches) from.delete(t.identifier); }, { passive: true });
+  part.addEventListener('touchmove', e => {
+    const goes = [...e.changedTouches].some(t => { const at = from.get(t.identifier); return !at || Math.hypot(t.clientX - at.clientX, t.clientY - at.clientY) > 5; });
+    if (goes && e.cancelable && e.target.closest(what)) e.preventDefault();
+  }, { passive: false });
+}
 /** A tap on a button that is on or off. */
 function turn(el, state) {
   if (!el || isOff(el)) return;
@@ -1349,7 +1394,7 @@ function mount(root = document) {
   seen.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: STATE });
   return () => { off.abort(); seen.disconnect(); roots.delete(root); };
 }
-return { define, all, within, named, set, give, partOf, idOf, isOff, isControlled, send, write, turn, redrawn, chosen, rove, pick, arrows, sync, mount };
+return { define, all, within, named, set, give, partOf, idOf, isOff, isControlled, send, write, noThrow, turn, redrawn, chosen, rove, pick, arrows, sync, mount };
 })();
 const $frames = (() => {
 // What the instruments have in common: less motion, and the one loop of frames in which the drawing of a look runs. It has no colour, no sound and no node.
@@ -1401,7 +1446,7 @@ const $handpan = (() => {
 // way down, a finger that slides hits the next field at .75, and it does not hit one field two times in a row.
 //   import './instruments/handpan.js'; import { mount } from './core.js'; mount(document);
 //   part.addEventListener('partchange', e => sound(e.detail.value, e.detail.strength));   play(part, value, strength): a note of the app itself
-const { all, define, give, isOff, partOf, rove, send, set } = $core;
+const { all, define, give, isOff, noThrow, partOf, rove, send, set } = $core;
 const { drawings, still } = $frames;
 
 const FIELDS = '[data-el="field"]', HAND = 0.8, SLIDE = 0.75, RING = 1.4;
@@ -1474,6 +1519,7 @@ function letGo(code) { const field = keys.get(code); keys.delete(code); if (fiel
 
 define('handpan', {
   sync(part) {
+    noThrow(part, '[data-el="field"], [data-pan]');
     const fields = fieldsOf(part), ring = fields.filter(f => !f.hasAttribute('data-centre'));
     give(part, 'role', 'group');
     rove(fields, fields.find(f => f.getAttribute('tabindex') === '0'));

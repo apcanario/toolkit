@@ -9,7 +9,7 @@ and of ui/concepts/ (invented: no app has it).
 Needs Python 3.11 and Node (tokens/build.mjs prints the tokens). A new folder in one of the two appears with no change here;
 board.json says the order of the looks, of the concepts and of the parts. Both forms write records.json: the sizes of the files, and the last swap test (out/swap.json).
 
-A site with a frame of its own calls the functions: `read()`, then `write_files()`, `grid()`, `switches()`, `captions()`, `dots()`, `data()`.
+A site with a frame of its own calls the functions: `read()`, then `write_files()`, `grid()`, `form()`, `switches()`, `captions()`, `dots()`, `data()`.
 """
 import argparse
 import base64
@@ -72,6 +72,7 @@ class Board:
     records: dict = field(default_factory=dict)
     played: dict = field(default_factory=dict)  # instrument -> the markup of the library
     played_css: str = ""
+    form: dict = field(default_factory=dict)    # tile of the group "Form" -> { bare, word }: the library's fields and buttons as an app has them
 
 
 # ---- reading ---------------------------------------------------------------------------------------------------------------------------
@@ -143,10 +144,12 @@ def read_played(front: Path, names: list) -> dict:
             for n in names if sheets[n]}
 
 
-def read_look(front: Path, parts: list, check: bool = True, played: list = ()) -> Look:
+def read_look(front: Path, parts: list, check: bool = True, played: list = (), form: list = ()) -> Look:
     tokens, app = tokens_css(front, check), tomllib.loads((front / "app.toml").read_text("utf-8"))
     faces, css = for_document((front / "components.css").read_text("utf-8"))
-    markup = {p: re.sub(r"\s*\n\s*", "", (front / "markup" / f"{p}.html").read_text("utf-8")) for p in parts}
+    # a look that draws no tile of the group "Form" has no group; one that draws a tile draws all
+    tiles = form if any((front / "markup" / f"{n}.html").exists() for n in form) else []
+    markup = {p: re.sub(r"\s*\n\s*", "", (front / "markup" / f"{p}.html").read_text("utf-8")) for p in [*parts, *tiles]}
     return Look(front.name, app["name"], front, app, small(tokens + css), small(faces), markup, three(tokens, json.loads((front / "roles.json").read_text("utf-8"))), front.parent.name == "concepts", read_played(front, played))
 
 
@@ -159,7 +162,7 @@ def read(ui: Path = UI, check: bool = True) -> Board:
         if twice := set(folders) & set(looks):
             raise SystemExit(f"a look has one folder: {', '.join(sorted(twice))} is in ui/fronts/ and in ui/concepts/")
         for n in [n for n in places if n in folders] + sorted(set(folders) - set(places)):
-            looks[n] = read_look(folders[n], order["parts"], check, order.get("instruments", []))
+            looks[n] = read_look(folders[n], order["parts"], check, order.get("instruments", []), order.get("form", {}))
     registered = re.findall(r"@property (--[\w-]+)", "".join(k.faces for k in looks.values()))
     if twice := {n for n in registered if registered.count(n) > 1}:
         raise SystemExit(f"@property is for the whole page: two front ends register {', '.join(sorted(twice))}")
@@ -169,6 +172,9 @@ def read(ui: Path = UI, check: bool = True) -> Board:
         low, high, at = map(int, m.groups())
         frame += f':where([data-part="slider"]){{--at:{(at - low) / (high - low):g}}}'
     board = Board(ui, looks, bare, small((ui / "lib" / "lib.css").read_text("utf-8")), frame)
+    if words := order.get("form"):
+        tiles = dict(re.findall(r'<template data-tile="([\w-]+)">\n(.*?)\n</template>', (ui / "gallery" / "board_form.html").read_text("utf-8"), re.S))
+        board.form = {n: {"bare": tiles[n], "word": word} for n, word in words.items()}
     board.records = records(board)
     if names := order.get("instruments"):
         lib = ui / "lib" / "instruments"
@@ -207,6 +213,18 @@ def grid(board: Board, look: Look, styles: str, tag: str = "main") -> str:
     the CSS; the one with the look has data-look="<name>"."""
     cells = "".join(f'<div data-item="{p}"><div data-cell="{p}">{board_still.dress(bare, look.markup[p])}</div><slot name="{p}"></slot></div>' for p, bare in board.bare.items())
     return f'<{tag} id="grid" data-mode="{look.mode}"><template shadowrootmode="open">{styles}<div data-grid>{cells}</div></template>{captions(board)}</{tag}>'
+
+
+def form(board: Board, look: Look, styles: str) -> str:
+    """The group "Form", after the parts: a normal field in each state, and the other buttons. Nothing in it is a new part. Complete with no script, as the grid. `styles` as in grid().
+    With no look that draws it there is no group; in one that does not it is hidden."""
+    if not any(set(board.form) & set(k.markup) for k in board.looks.values()):
+        return ""
+    away = "" if set(board.form) <= set(look.markup) else " hidden"
+    cells = "".join(f'<div data-item="{n}"><div data-cell="{n}">{board_still.dress(f["bare"], look.markup.get(n, ""))}</div><slot name="{n}"></slot></div>' for n, f in board.form.items())
+    names = "".join(f'<h3 class="cap" slot="{n}">{escape(f["word"])}</h3>' for n, f in board.form.items())
+    return (f'<section id="forms" aria-labelledby="forms-name"{away}><header><h2 id="forms-name">Form</h2></header><div id="form" data-mode="{look.mode}">'
+            f'<template shadowrootmode="open">{styles}<div data-form>{cells}</div></template>{names}</div></section>')
 
 
 def instruments(board: Board) -> str:
@@ -281,7 +299,7 @@ def joined(paths: list) -> str:
     return "\n".join(out)
 
 
-def script(board: Board, own: tuple = ("board.js", "board_sound.js", "board_data.js", "board_turns.js", "board_tasks.js", "board_instruments.js", "board_compare.js")) -> str:
+def script(board: Board, own: tuple = ("board.js", "board_form.js", "board_sound.js", "board_data.js", "board_turns.js", "board_tasks.js", "board_instruments.js", "board_compare.js")) -> str:
     """The library and the board."""
     lib = [board.ui / "lib" / "core.js", *(f for p in board.bare if (f := board.ui / "lib" / f"{p}.js").exists())]
     if "board_instruments.js" in own:
@@ -325,11 +343,12 @@ def page_css(board: Board) -> str:
 
 def one_file(board: Board) -> str:
     first, below = next(iter(board.looks.values())), {n: under(board, k) for n, k in board.looks.items()}
+    styles = f'<style>{board.lib}\n{board.frame}</style><style data-look="{first.name}">{first.css}</style>'
     return filled(board, {
         "mode": first.mode, "title": "Systems switchboard", "back": "",
         "head": "<style>\n" + page_css(board) + "\n" + "\n".join(inside(k) for k in board.looks.values()) + "\n</style>",
         "bar": switches(board) + "<noscript>The switches need JavaScript.</noscript>",
-        "grid": grid(board, first, f'<style>{board.lib}\n{board.frame}</style><style data-look="{first.name}">{first.css}</style>'),
+        "grid": grid(board, first, styles), "form": form(board, first, styles),
         "under": below[first.name], "instruments": instruments(board),
         "script": "".join(f"<script>\n{drawings(k)}\n</script>\n" for k in board.looks.values() if k.played) + f'<script type="application/json" id="fronts">{data(board, True, below)}</script>\n<script>\n{script(board)}\n</script>',
     })
@@ -375,12 +394,13 @@ def write_site(board: Board, out: Path) -> None:
     link = lambda href, more="": f'<link rel="stylesheet" href="{href}"{more}>'
     for name, k in [("", next(iter(board.looks.values()))), *board.looks.items()]:
         up, own = ("../", "") if name else ("", f"{k.name}/")
+        styles = link(f"{up}grid.css") + link(f"{own}look.css", f' data-look="{k.name}"')
         (out / name / "index.html").write_text(filled(board, {
             "mode": k.mode, "title": f"{k.word} in the systems switchboard" if name else "Systems switchboard",
             "back": f'<a href="{up}?theme={name}">All looks</a>' if name else "",
             "head": link(f"{up}page.css") + link(f"{own}page.css"),
             "bar": switches(board, k.name if name else "", lambda n, up=up: f"{up}{n}/"),
-            "grid": grid(board, k, link(f"{up}grid.css") + link(f"{own}look.css", f' data-look="{k.name}"')),
+            "grid": grid(board, k, styles), "form": form(board, k, styles),
             "under": below[k.name], "instruments": "" if name else instruments(board),
             "script": f'<script src="{up}parts.js" defer></script>' if name else f'<script type="application/json" id="fronts">{data(board)}</script>\n<script src="files.js" defer></script>\n<script src="board.js" defer></script>',
         }), "utf-8")

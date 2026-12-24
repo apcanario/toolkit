@@ -3,64 +3,64 @@
  "parts": 12,
  "libraries": 1,
  "library": {
-  "lines": 441,
-  "kB": 27.0
+  "lines": 455,
+  "kB": 28.2
  },
  "fronts": {
   "esc": {
-   "kB": 48.8,
+   "kB": 51.5,
    "fonts_kB": 91.1
   },
   "ram": {
-   "kB": 31.4,
+   "kB": 33.7,
    "fonts_kB": 41.1
   },
   "wado": {
-   "kB": 51.3,
+   "kB": 54.0,
    "fonts_kB": 79.5
   },
   "rdr": {
-   "kB": 75.1,
+   "kB": 78.1,
    "fonts_kB": 33.2
   },
   "academy": {
-   "kB": 77.3,
+   "kB": 80.0,
    "fonts_kB": 61.6
   },
   "rstr": {
-   "kB": 51.2,
+   "kB": 53.4,
    "fonts_kB": 84.8
   },
   "rlx": {
-   "kB": 82.5,
+   "kB": 85.6,
    "fonts_kB": 13.3
   },
   "grv": {
-   "kB": 58.4,
+   "kB": 61.1,
    "fonts_kB": 36.9
   },
   "portfolio": {
-   "kB": 61.1,
+   "kB": 64.4,
    "fonts_kB": 123.3
   },
   "rcl": {
-   "kB": 46.7,
+   "kB": 49.4,
    "fonts_kB": 60.1
   },
   "minimal": {
-   "kB": 32.5,
+   "kB": 35.8,
    "fonts_kB": 22.6
   },
   "fantasy": {
-   "kB": 250.4,
+   "kB": 255.0,
    "fonts_kB": 14.6
   },
   "scifi": {
-   "kB": 61.9,
+   "kB": 64.8,
    "fonts_kB": 46.7
   },
   "eightbit": {
-   "kB": 74.8,
+   "kB": 79.3,
    "fonts_kB": 5.5
   }
  },

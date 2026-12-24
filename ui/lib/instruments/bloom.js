@@ -5,7 +5,7 @@
 //   import { wear, feed, draw, choose } from './instruments/bloom.js'; import { mount } from './core.js'; mount(document);
 //   part.addEventListener('partchange', e => { const { stage, line } = e.detail; … });   feed(part, () => data);   wear(part, look);   in each frame: draw(part)
 //   choose(part, 2, -1): the app itself picks the third stage, and no line
-import { define, give, isControlled, isOff, named, partOf, send, set } from '../core.js';
+import { define, give, isControlled, isOff, named, noThrow, partOf, send, set } from '../core.js';
 import { still } from './frames.js';
 
 const PART = 'bloom', AXES = ['stage', 'line'];
@@ -93,6 +93,7 @@ function tell(part, { stage, line }, by, item) {
 const axisOf = (e, part) => part && AXES.find(a => e.target === named(part, a));
 define(PART, {
   sync(part) {
+    noThrow(part, '[data-el="surface"]');
     give(part, 'role', 'group');
     if (!picked.has(part)) picked.set(part, chosenOf(part));
     show(part);

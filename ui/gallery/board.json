@@ -3,5 +3,6 @@
   "concepts": ["minimal", "fantasy", "scifi", "eightbit"],
   "starters": ["starter"],
   "parts": ["button", "choice", "switch", "slider", "tabs", "sheet", "disclosure", "pager", "field", "card", "row", "toast"],
-  "instruments": ["handpan", "touch-pad", "harmony-pad", "dial", "number-drag", "fader", "step-grid", "queued-switch", "radar", "bloom", "strip", "sphere", "thread", "task-cards", "role-rows", "facets", "ladder"]
+  "form": {"text-field": "Text field", "typed-fields": "Password, date, text area", "fixed-fields": "Read only, disabled", "form-buttons": "Second, quiet, busy, disabled"},
+  "instruments": ["handpan", "touch-pad", "harmony-pad", "dial", "fader", "number-drag", "step-grid", "queued-switch", "radar", "bloom", "strip", "sphere", "thread", "task-cards", "role-rows", "facets", "ladder"]
 }

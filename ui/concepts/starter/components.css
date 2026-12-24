@@ -41,7 +41,7 @@ i { font-style: normal; pointer-events: none; }
 /* The focus is one mark in all parts: a line of 2 px, 2 px away. */
 :is(button, summary, input):focus-visible { outline: none; }
 .key:focus-visible::before, .text:focus-visible, .range:focus-visible, .head:focus-visible, .turn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-.key:focus-visible { z-index: 1; }
+.key:focus-visible { z-index: 1; } .range:focus-visible { outline-offset: -2px; } /* the name stands right over the slider */
 /* Off: weak, the word and the line. */
 :is(button, input):disabled, .key[aria-disabled="true"] { color: color-mix(in srgb, var(--text) 45%, var(--ground)); cursor: default; }
 :is(.key:disabled, .key[aria-disabled="true"])::before { background: none; border: var(--weight) solid var(--thin); box-shadow: none; }

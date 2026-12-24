@@ -30,8 +30,10 @@ export async function weak(tab, texts, clip) {
     return out;
   }
   const bare = await tab.view('bare', clip), bars = await tab.view('bars', clip), inner = live.some(t => t.inner) && await tab.view('inner', clip), cut = live.some(t => t.cut) && [await tab.view('look', clip), await tab.view('uncut', clip)];
+  // a bar does not go through the pieces of a date, nor the dots of a password: there the words themselves are read
+  const plain = live.some(t => t.dots) && await tab.view('look', clip);
   for (const t of live) {
-    const r = t.cut ? cutInk(...cut, inClip(t.ink, clip), t.size) : ink(t.inner ? inner : bars, bare, inClip(t.ink, clip)), need = t.large ? LARGE : TEXT;
+    const r = t.dots ? cutInk(plain, bare, inClip(t.ink, clip), t.size) : t.cut ? cutInk(...cut, inClip(t.ink, clip), t.size) : ink(t.inner ? inner : bars, bare, inClip(t.ink, clip)), need = t.large ? LARGE : TEXT;
     if (r !== null && r < need - ROUND) out.push({ t, r, reason: `"${t.text}"${t.on ? ` (${t.on})` : ''} has ${said(r)}:1, not ${need}:1` });
   }
   return out;

@@ -6,7 +6,7 @@
 // between two fields plays nothing until it comes down again.
 //   import './instruments/bands.js'; import { mount } from './core.js'; mount(document);
 //   part.addEventListener('partchange', e => sound(e.detail.value, e.detail.strength));   play(part, value, strength): a note of the app itself
-import { all, define, give, isOff, partOf, rove, send, set } from '../core.js';
+import { all, define, give, isOff, noThrow, partOf, rove, send, set } from '../core.js';
 
 const PART = 'bands', FIELDS = '[data-el="field"]', SLIDE = 0.75, RING = 1.4;
 const fingers = new Map(), keys = new Map(); // what is down now: pointerId -> { part, last, over }, code -> field
@@ -59,6 +59,7 @@ function letGo(code) { const field = keys.get(code); keys.delete(code); if (fiel
 
 define(PART, {
   sync(part) {
+    noThrow(part, `[data-part="${PART}"]`);
     const fields = fieldsOf(part);
     give(part, 'role', 'group');
     rove(fields, fields.find(f => f.getAttribute('tabindex') === '0'));

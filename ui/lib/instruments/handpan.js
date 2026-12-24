@@ -4,7 +4,7 @@
 // way down, a finger that slides hits the next field at .75, and it does not hit one field two times in a row.
 //   import './instruments/handpan.js'; import { mount } from './core.js'; mount(document);
 //   part.addEventListener('partchange', e => sound(e.detail.value, e.detail.strength));   play(part, value, strength): a note of the app itself
-import { all, define, give, isOff, partOf, rove, send, set } from '../core.js';
+import { all, define, give, isOff, noThrow, partOf, rove, send, set } from '../core.js';
 import { drawings, still } from './frames.js';
 
 const FIELDS = '[data-el="field"]', HAND = 0.8, SLIDE = 0.75, RING = 1.4;
@@ -77,6 +77,7 @@ function letGo(code) { const field = keys.get(code); keys.delete(code); if (fiel
 
 define('handpan', {
   sync(part) {
+    noThrow(part, '[data-el="field"], [data-pan]');
     const fields = fieldsOf(part), ring = fields.filter(f => !f.hasAttribute('data-centre'));
     give(part, 'role', 'group');
     rove(fields, fields.find(f => f.getAttribute('tabindex') === '0'));
