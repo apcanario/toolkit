@@ -1,5 +1,5 @@
 /* academy, the queued switch: a range with its estimate. The diamond is where the thing is; a dashed bar and a hollow diamond say what is not there yet, as in its diagrams.
-   From github.com/apcanario/learning at d9a5085. The range and its diamond: kit/viz.py:2930 (range_). A node with a dashed edge is one that is to come: kit/viz.py:1115 (flow). Here: ../components.css:88-99 ("Switch"). */
+   From github.com/apcanario/learning at d9a5085. The range and its diamond: kit/viz.py:2930 (range_). A node with a dashed edge is one that is to come: kit/viz.py:1353 ("dashed", a planned page). Here: ../components.css:88-99 ("Switch"). */
 .qs-item { --c: var(--teal); } .qs-item:nth-of-type(4n + 2) { --c: var(--orange); } .qs-item:nth-of-type(4n + 3) { --c: var(--blue); } .qs-item:nth-of-type(4n) { --c: var(--purple); }
 .qs-key { border: 1.500px solid var(--line-2); border-radius: 2px; background: var(--card); } .qs-key[aria-checked="true"] { border-color: var(--c); background: color-mix(in srgb, var(--c) var(--node), var(--card)); }
 .qs-words { color: var(--fg); } .qs-name { font: 600 17px/1.2 var(--sans); } .qs-state { font: 400 13px/1.2 var(--mono); letter-spacing: -.02em; }

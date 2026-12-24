@@ -1,5 +1,5 @@
 /* rstr, the queued switch: a layer of the app with its knob. What waits is printed as a halftone: the place that the knob goes to is a screen of dots, not yet closed.
-   From github.com/apcanario/rstr at 96f2673. The rows and the knob: src/app/app.css:141, src/app/App.tsx:749. The dots of a tone that is not full: src/engine/graphics/dots.ts:19. Here: ../components.css:77-93 ("Switch"). */
+   From github.com/apcanario/rstr at 96f2673. The switch and its knob: src/app/app.css:80-84. The dots of a tone that is not full: src/engine/graphics/dots.ts:19. Here: ../components.css:77-93 ("Switch"). */
 .qs-key { border-radius: var(--radius); background: var(--plate); } .qs-key[aria-checked="true"] { background: var(--on); }
 .qs-words { color: var(--ink); } .qs-name { font: 700 17px/1.2 var(--sans); } .qs-state { font: 400 13px/1.2 var(--caption); }
 .qs-lamp { border-radius: 16px; background: var(--well); box-shadow: inset 0 0 0 var(--edge-width) var(--ink-3); } .qs-lamp::before { content: ""; position: absolute; left: 5px; top: 5px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink-3); }

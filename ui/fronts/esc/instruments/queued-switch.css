@@ -1,5 +1,5 @@
 /* esc, the queued switch: a sheet of glass for each, and the pearl of its sliders in a groove. While it waits the pearl stays where it is, and the place where it will go is a ring of light at the other end.
-   From github.com/apcanario/esc at 167b026. The slider, its track, its fill and its pearl: front/parts.css:14-27. The glass: front/parts.css:30. Here: ../components.css:93-103 ("Switch"). */
+   From github.com/apcanario/esc at 167b026. The slider, its track, its fill and its pearl: front/parts.css:14-27. The glass: front/parts.css:5 (.raise). Here: ../components.css:93-103 ("Switch"). */
 .qs-key { border-radius: var(--radius); border: var(--border) solid var(--line-sunk); background: var(--surface-calm), color-mix(in srgb, var(--b1) 26%, transparent); }
 :host([data-mode="light"]) .qs-key { background: var(--surface-calm); }
 .qs-words { color: var(--fg); } .qs-name { font: 500 var(--text-l)/1.2 var(--font); } .qs-state { font: italic 400 17px/1.2 var(--font-display); }

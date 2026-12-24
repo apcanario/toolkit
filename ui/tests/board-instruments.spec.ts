@@ -260,6 +260,45 @@ for (const [dial, name] of [['dial', 'Dial'], ['number-drag', 'Number drag'], ['
   await expect(page.getByRole('button', { name: `${name} in all looks` })).toBeFocused();
 });
 
+for (const [part, name, count] of [['step-grid', 'Step grid', 24], ['queued-switch', 'Queued switch', 4]] as const) test(`the ${name.toLowerCase()} in all looks: each tile is its look, in one place, with targets of 44 px, and plays alone; one mode for all, and the way back`, async ({ page }) => {
+  await page.goto(`${FILE}?theme=wado&mode=light`);
+  await near(page);
+  await page.getByRole('button', { name: `${name} in all looks` }).click();
+  await expect(page.locator(`#compare-list > li > .one [data-part="${part}"]`)).toHaveCount(LOOKS.length);
+  const tiles = await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => { const root = e.shadowRoot!, box = e.getBoundingClientRect(), hit = [...root.querySelectorAll('[data-el="step"], [data-el="switch"]')].map(s => s.getBoundingClientRect()); return { dress: root.querySelector('[data-part]')!.className, count: hit.length, large: hit.every(r => Math.min(r.width, r.height) >= 43.9), inside: hit.every(r => r.x >= box.x && r.right <= box.right && r.y >= box.y && r.bottom <= box.bottom), place: hit.map(r => [Math.round((r.x - box.x) * 25 / box.width), Math.round((r.y - box.y) * 25 / box.height)].join()).join(' ') }; }));
+  expect(tiles).toEqual(LOOKS.map(look => ({ dress: classIn(look, part), count, large: true, inside: true, place: tiles[0].place })));
+  const states = () => page.locator('#compare-list > li').evaluateAll(all => all.map(li => { const s = li.querySelector('.one')!.shadowRoot!.querySelectorAll('[data-el="step"], [data-el="switch"]')[1]; return `${s.getAttribute('aria-pressed')} ${s.parentElement!.getAttribute('data-waiting')}`; })), was = await states();
+  await page.locator('#compare-list > li').nth(3).locator('[data-el="step"], [data-el="switch"]').nth(1).click();
+  expect((await states()).flatMap((v, i) => v === was[i] ? [] : [i])).toEqual([3]);
+  await page.locator('#mode').click();
+  expect(new Set(await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => (e as HTMLElement).dataset.mode)))).toEqual(new Set(['dark']));
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: `${name} in all looks` })).toBeFocused();
+});
+
+test('the clock of the page: it stands until a hand is on the grid or on a switch, gives the bar to what waits, plays the steps when the sound is on, and stands again after two bars', async ({ page }) => {
+  await ear(page);
+  await page.goto(`${FILE}?theme=grv`);
+  await near(page);
+  const grid = page.locator('#played [data-cell="step-grid"]'), queue = page.locator('#played [data-cell="queued-switch"]'), now = () => grid.evaluate(g => [...g.querySelector('[data-el="row"]')!.querySelectorAll('[data-el="step"]')].findIndex(s => s.hasAttribute('data-now')));
+  await grid.scrollIntoViewIfNeeded();
+  const rest = await now();
+  await page.waitForTimeout(600);
+  expect(await now(), 'at rest').toBe(rest);
+  await page.getByRole('button', { name: 'Sound', exact: true }).evaluate((b: HTMLElement) => b.click());
+  await grid.locator('[data-el="step"]').nth(1).click();
+  await expect.poll(now).not.toBe(rest);
+  expect(await queue.locator('[data-waiting]').count(), 'what waited in another tile still waits').toBe(2);
+  await queue.locator('[data-el="switch"]').nth(1).click();
+  await expect(queue.locator('[data-el="switch"]').nth(1)).toHaveAttribute('aria-checked', 'false');
+  await expect(queue.locator('[data-waiting]')).toHaveCount(3);
+  await expect(queue.locator('[data-waiting]'), 'at the bar').toHaveCount(0, { timeout: 4000 });
+  await expect(queue.locator('[data-el="switch"]').nth(1)).toHaveAttribute('aria-checked', 'true');
+  expect(await tones(page)).toBeGreaterThan(3);
+  let last = -2;
+  await expect.poll(async () => { const was = last; last = await now(); await page.waitForTimeout(520); return was === last && last === await now(); }, { timeout: 12_000, message: 'it stands again' }).toBe(true);
+});
+
 test('files: the instrument of a look comes with its look and its script, one time, and a page of one look has none', async ({ page }) => {
   const asked: string[] = [];
   page.on('request', r => asked.push(new URL(r.url()).pathname));

@@ -1,6 +1,5 @@
 /* rlx, the step grid: a wall of bricks, a colour for each course. A brick that is off is gone, and one sees where it stood; the paddle is under the one that plays now. One dot is 3 px.
-   From the parts of this look: ../components.css:112 and after ("Slider": the wall, its lost bricks and the paddle), "Button" (the light and the shade of a body); ./harmony-pad.css (its courses). The bricks of the game:
-   github.com/apcanario/4rk4d3, games/bricks/bricks.js. */
+   From the parts of this look: ../components.css:117 and after ("Slider": the wall, its lost bricks and the paddle), "Button" (the light and the shade of a body); ./harmony-pad.css (its courses). */
 .sg-row { --f: var(--brick-1); } .sg-row:nth-of-type(3n + 2) { --f: var(--brick-7); } .sg-row:nth-of-type(3n) { --f: var(--brick-8); }
 .sg-name { font: 400 var(--t1)/1 var(--font); }
 .sg-step { background: none; color: var(--ink); font: 400 var(--t1)/1 var(--font); isolation: isolate; padding-bottom: 6px !important; }

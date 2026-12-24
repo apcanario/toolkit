@@ -1,5 +1,5 @@
 /* wado, the step grid: a belt for each row. What is on is a piece of the tied belt, what is off the thin line of its way; the beat has its number, and what plays now stands in red light.
-   From github.com/apcanario/wado-ryu at 9ac063a. The bar of the belts: index.html:4196, :272 (.beltbar). The colours of the grades: tokens.css. The red of what is active: index.html:2094.
+   From github.com/apcanario/wado-ryu at 9ac063a. The bar of the belts: index.html:4196, :272 (.beltbar). The colours of the grades: tokens.css.
    Here: ../components.css, "Slider" (the belt and the line), "Switch" (the red). */
 .sg-row { --c: var(--accent-gold); } .sg-row:nth-of-type(3n + 2) { --c: var(--accent-teal); } .sg-row:nth-of-type(3n) { --c: var(--belt-blue); }
 .sg-name { font: 700 14px/1 var(--sans); }

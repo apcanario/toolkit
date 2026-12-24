@@ -1,5 +1,13 @@
 # Next
 
+**Step grid and queued switch, batch 3 of the library (2026-12-24, step I6):** `ui/lib/instruments/step-grid.js`, `queued-switch.js`, page `docs/plans/i6/steps.html`.
+- Pedro plays the page on a phone: does a stroke with a thumb stay in its row, is a waiting switch clear, and which look is the weakest.
+- Next: batch 4 of `docs/plans/2026-12-23-components.md`. The clock of the switchboard (`tick()` in `board_instruments.js`) is a model for "transport, beat lights".
+- The portfolio takes the board again: all files of the board together, also `board.json`.
+- Two rounds with a design director. After the second one eleven looks were repaired, and no director saw that. The stripes of grv while it waits are too loud for both directors; they stay, for they are the ones of the app.
+- groovebox itself still has its own grid and toggle.
+- Not seen: a real phone, a screen reader, a pen, Firefox.
+
 **rcl, the tenth real look (2026-12-24, step S15):** `ui/fronts/rcl/`, page `docs/plans/s15/rcl.html`, sources of each part `docs/plans/s15/pairs.md`.
 - Pedro opens the page on a phone: is it his app, and are the two solid tones right where the app has many greys?
 - Change a drawing or a value in `docs/plans/s15/rcl.py`, not in the markup; the CSS is written by hand. Then `python3 docs/plans/s15/build.py`, and the pages of all looks (`docs/plans/i2`, `i4`, `i5`), or their tests are red.

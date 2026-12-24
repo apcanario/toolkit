@@ -211,6 +211,9 @@ test('a row that does not fit has more lines of whole beats, and each step has 4
     expect(Math.min(...all.flatMap(r => [r[2], r[3]])), `${n} steps in ${width} px`).toBeGreaterThanOrEqual(43.9);
     for (let i = 1; i < all.length; i++) if (Math.abs(all[i][1] - all[i - 1][1]) < 1) expect(all[i][0] - all[i - 1][4]).toBeLessThan(0.2);
   }
+  // in a low box too: then it is cut, and no step is small
+  await open(page, [GRID], { width: 328, height: 280 });
+  expect(await page.locator('[data-el="step"]').evaluateAll(all => Math.min(...all.map(s => s.getBoundingClientRect().height)))).toBeGreaterThanOrEqual(43.9);
 });
 
 test.describe('touch', () => {
@@ -349,7 +352,11 @@ test.describe('all looks', () => {
       for (const i of [2, 10, 18]) await put(i, 'data-now', false);
       // off, on, and the first of a beat, with no colour
       expect.soft(await share(page, await one(8), await one(10), true), `${look}: on and off`).toBeGreaterThan(0.08);
-      expect.soft(await share(page, await one(8), await one(9), true), `${look}: the first of a beat`).toBeGreaterThan(0.012);
+      // the same step with its mark and its number, and without them: another step lies on other parts of a pixel
+      const first = await one(12);
+      await host.evaluate((h: HTMLElement) => { const s = h.shadowRoot!.querySelectorAll('[data-el="step"]')[12]; s.removeAttribute('data-first'); s.textContent = ''; });
+      const beat = await share(page, first, await one(12), true);
+      expect.soft(beat, `${look}: the first of a beat`).toBeGreaterThan(0.008); // the ink of one digit; with no mark it is 0
       await host.locator('[data-el="step"]').first().focus();
       await page.keyboard.press('ArrowRight');
       expect.soft(await share(page, rest, await shot()), `${look}: the focus`).toBeGreaterThan(0.0006);
