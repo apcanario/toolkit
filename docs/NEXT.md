@@ -3,6 +3,7 @@
 **The states that lied, the group "Form", the lost tap (2026-12-24, step FIX-AB):** rows A and B of `docs/plans/ds-0/review.html`; pictures `docs/plans/fix-ab/`.
 - Pedro looks at "Form" on a phone: which look has the weakest field, and is the quiet button (a line under the word, no box) right.
 - esc, groovebox and each app with an instrument of the library: take the parts again (`python3 ui/take.py --into lib`), then a quick stroke does not take the next tap away. `core.js` changed.
+- A new part that a finger drags (sphere, timeline, picked card, radar) calls `noThrow(part, what)` in its `sync`, or it takes the next tap away; the test "a throw" at the end of `ui/tests/lib-steps.spec.ts` gets its line.
 - The native range has the same throw, and the library cannot stop it there: a tap that comes within a second of a quick drag on a slider can be lost in Chromium, on any page.
 - The portfolio takes the board again: all `board*` files (`board_form.js` and `board_form.html` are new), `frame.css`, `page.css`, `board.json`, and the looks.
 - Next rows of the review: C (pictures), D (order), then F (select, checkbox, radio, link, danger button): F has its place in "Form".
