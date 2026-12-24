@@ -281,27 +281,19 @@ test('the ball and the thread have the garden of the page in each look: the ball
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(`${FILE}?theme=rcl&mode=light`);
   await near(page);
+  // Playwright's own scroll leaves a tile where it is that WebKit has left out of the page: it stood 2,500 px under the screen
+  const to = (tile: typeof ball) => tile.evaluate(e => e.scrollIntoView({ block: 'center' }));
   const ball = page.locator('#played [data-cell="sphere"]'), thread = page.locator('#played [data-cell="thread"]'), light = () => ball.locator('canvas').evaluate((c: HTMLCanvasElement) => { if (!c.width) return { ink: 0, light: 0 }; const copy = new OffscreenCanvas(c.width, c.height).getContext('2d')!; copy.drawImage(c, 0, 0); const d = copy.getImageData(0, 0, c.width, c.height).data; let ink = 0, sum = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200) { ink++; sum += d[i] + d[i + 1] + d[i + 2]; } return { ink, light: ink && sum / ink / 3 }; });
-  await ball.scrollIntoViewIfNeeded();
+  await to(ball);
+  await expect.poll(() => ball.evaluate(e => { const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }), 'the tile is in view').toBe(true);
   // when it is red it says how far it came: dressed by the page, filled, measured, drawn
-  await expect.poll(async () => ({ ...await ball.evaluate(c => ({ dressed: !!c.querySelector('[data-part]')!.className, filled: c.querySelectorAll('[data-group]').length, measured: c.querySelector('canvas')!.width !== 300 })), drawn: (await light()).ink > 400 })).toEqual({ dressed: true, filled: 5, measured: true, drawn: true }).catch(async e => {
-    // where the tile stands, and what an observer of our own says of the part, of its box and of the item that the browser may leave out (docs/NEXT.md, "Open from I7")
-    const at = await ball.evaluate(async cell => {
-      const part = cell.querySelector('[data-part]')!, box = (cell.getRootNode() as ShadowRoot).host, all = { part, box, item: box.parentElement! }, said: Record<string, boolean[]> = { part: [], box: [], item: [] };
-      const eye = new IntersectionObserver(list => { for (const one of list) for (const [name, el] of Object.entries(all)) if (el === one.target) said[name].push(one.isIntersecting); });
-      for (const el of Object.values(all)) eye.observe(el);
-      await new Promise(done => setTimeout(done, 1000));
-      const place = (el: Element) => { const r = el.getBoundingClientRect(); return [r.top, r.bottom, r.width].map(Math.round); };
-      return { said, part: place(part), item: place(all.item), stage: part.querySelector('[data-el="stage"]')!.clientWidth, seen: part.checkVisibility?.({ contentVisibilityAuto: true } as any), high: innerHeight, down: Math.round(scrollY) };
-    });
-    throw new Error(`${e.message}\nthe tile: ${JSON.stringify(at)}`);
-  });
+  await expect.poll(async () => ({ ...await ball.evaluate(c => ({ dressed: !!c.querySelector('[data-part]')!.className, filled: c.querySelectorAll('[data-group]').length, measured: c.querySelector('canvas')!.width !== 300 })), drawn: (await light()).ink > 400 })).toEqual({ dressed: true, filled: 5, measured: true, drawn: true });
   const day = await light();
   await page.locator('#mode').click();
   await expect.poll(async () => (await light()).light).toBeLessThan(day.light - 100);
   await ball.locator('[data-el="list"]').evaluate((l: HTMLElement) => (l.children[3] as HTMLElement).click());
   const name = await ball.locator('[data-el="title"]').textContent();
-  await thread.scrollIntoViewIfNeeded();
+  await to(thread);
   await thread.locator('[data-open]').nth(1).click();
   for (const look of LOOKS) {
     await theme(page, look).click();
@@ -309,7 +301,7 @@ test('the ball and the thread have the garden of the page in each look: the ball
     expect(await ball.locator('[data-el="title"]').textContent(), look).toBe(name);
     expect(await ball.locator('[data-group]').count(), look).toBe(5);
     await expect(thread.locator('[data-open]').nth(1), look).toHaveAttribute('aria-expanded', 'true');
-    await ball.scrollIntoViewIfNeeded();
+    await to(ball);
     await expect.poll(async () => (await light()).ink, look).toBeGreaterThan(400);
   }
 });

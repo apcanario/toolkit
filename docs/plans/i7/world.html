@@ -9208,8 +9208,8 @@ const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   // out of view it is not even asked for its size: a page that leaves such a tile out would keep half of the old styles in it
   // With less motion the ball is one still picture. It does not wait for the observer: it is drawn when it has its data, its look and its size, in view or not, but not in a tile that the page leaves out
   const calm = still(part), W = (w.inView || (calm && part.checkVisibility?.({ contentVisibilityAuto: true }))) && stage.clientWidth, H = W && stage.clientHeight;
-  // Safari can say late that a tile came into view: when nothing moves on the page it makes no frame, and the answer waits for one. So it is asked again, for a second
-  if (!W || !H) { w.last = 0; if (++w.asked < 60) return true; w.asked = 0; return false; }
+  // Safari says 0 for a moment when a tile that was left out comes into view: asked again, for a second
+  if (!W || !H) { w.last = 0; if (w.inView && ++w.asked < 60) return true; w.asked = 0; return false; }
   w.asked = 0;
   const begun = performance.now(), gap = w.last ? now - w.last : 0, b = w.ball;
   w.opened ??= calm ? now - SHOW : now;
