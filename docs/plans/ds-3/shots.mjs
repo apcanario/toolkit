@@ -18,7 +18,7 @@ const GROUPS = [
     ['The first page', 'index.html', PHONE, 'light'], ['“Which part do I need?”, with two words', 'which.html', PHONE, 'light', p => p.fill('#need', 'notes scale')],
     ['The search, over each page', 'index.html', PHONE, 'dark', async p => { await p.click('.thumb [data-opens]'); await p.fill('#query', 'views of one thing'); }], ['The first page, wide', 'index.html', WIDE, 'light']]],
   ['Two part pages', 'Handpan, an instrument, and tabs, a standard part.', [
-    ['Handpan: live, then when', 'parts/handpan.html', PHONE, 'light'], ['An example beside its code, and the bad one', 'parts/tabs.html', PHONE, 'light', p => p.evaluate(() => document.getElementById('example-tabs-views').scrollIntoView())],
+    ['Handpan: live, then when', 'parts/handpan.html', PHONE, 'light'], ['An example beside its code, and the bad one', 'parts/tabs.html', PHONE, 'light', p => p.evaluate(() => document.getElementById('three-views').scrollIntoView())],
     ['Tabs, wide', 'parts/tabs.html?theme=portfolio&mode=light', WIDE, 'light'], ['Handpan, wide and dark', 'parts/handpan.html?theme=scifi&mode=dark', WIDE, 'dark']]],
   ['One part, another look', 'The switch under the part. The page round it stays as it is.', [
     ...['esc', 'fantasy', 'eightbit', 'rstr'].map(look => [look, `parts/handpan.html?theme=${look}&mode=light`, PHONE, 'light'])]],

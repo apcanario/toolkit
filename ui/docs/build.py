@@ -252,7 +252,8 @@ def lines(title: str, items: list, name: str = "", kind: str = "") -> list:
 
 
 def example_id(e: dict) -> str:
-    return f"example-{e['markup'][:-5].replace('.', '-')}"
+    """The place of an example: its heading, so that it is the same in the twin."""
+    return slug(said(begin(e["name"])))
 
 
 def example(part: Part, e: dict, up: str) -> list:
