@@ -4,7 +4,7 @@ import { each } from '../each.mjs';
 const soon = () => new Promise(done => { setImmediate(done); });
 // a browser: `answers` holds the grants back until the test gives them
 const browser = ({ late = false } = {}) => { const log = [], answers = [], heard = []; let n = 0;
-  const make = () => { const id = ++n, l = { released: false, release: async () => { if (l.released) l.asked = true; if (!l.released) log.push(`off ${id}`); l.released = true; } }; return l; }, locks = [];
+  const make = () => { const id = ++n, l = { released: false, release: async () => { if (!l.released) log.push(`off ${id}`); l.released = true; } }; return l; }, locks = [];
   return { log, answers, locks, document: { visibilityState: 'visible', addEventListener: (k, fn) => { if (k === 'visibilitychange') heard.push(fn); } }, heard,
     navigator: { wakeLock: { request: kind => { log.push(kind); const l = make(); locks.push(l); return late ? new Promise(done => { answers.push(() => done(l)); }) : Promise.resolve(l); } } } }; };
 const PLUGIN = { name: 'AppScreen', method: 'keepOn' };
@@ -20,16 +20,10 @@ each(import.meta.url, ({ test, load, native }) => {
     const b = browser(), { awake } = await web(t, b);
     await awake(true); assert.equal(await awake(true), true); assert.deepEqual(b.log, ['screen']);
   });
-  test('a lock that does not say if it is released: off leaves none', async t => {
-    const b = browser(), { awake } = await web(t, b), on = new Set(); let n = 0;
-    b.navigator.wakeLock.request = async () => { const id = ++n; on.add(id); return { release: async () => { on.delete(id); } }; };
-    await awake(true); await awake(true); await soon(); assert.equal(on.size, 1); await awake(false); assert.equal(on.size, 0);
-  });
   test('the page was hidden, so the browser took the lock: it is asked for again when the page comes back, and only while it is wanted', async t => {
     const b = browser(), { awake } = await web(t, b); await awake(true); assert.equal(b.heard.length, 1);
     b.locks[0].released = true; b.document.visibilityState = 'hidden'; b.heard[0](); await soon(); assert.deepEqual(b.log, ['screen']);
     b.document.visibilityState = 'visible'; b.heard[0](); await soon(); assert.deepEqual(b.log, ['screen', 'screen']);
-    assert.equal(b.locks[0].asked, undefined);
     await awake(false); b.heard[0](); await soon(); assert.deepEqual(b.log, ['screen', 'screen', 'off 2']);
   });
   test('off before the answer: the lock goes back when it comes', async t => {

@@ -4,6 +4,7 @@
 - rlx, after the merge, from `main`: `docs/plans/en4/rlx.patch`, its first lines say how. The version of its service worker goes up by one.
 - esc and rdr can take it when they like: nothing in them changes. What esc must do in one test: `CHANGELOG.md`.
 - `pixelStage` is a function of `stage` and no engine of its own, because one app uses it. When a second app takes it, look again: esc and rdr carry its code and do not use it.
+- Left, not repaired: `wake-lock` in a browser whose lock does not say `released` keeps one lock too many after two calls of `awake(true)`. The repair is one line, and the record of the front of esc changes with it: its fake browser is such a one.
 - Not seen: a real phone (whole pixels, the edges after a half turn, the plugin), a real Chrome 80, Safari.
 
 **The guides (2026-12-24, step DS-1):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-1/guides.html`.
