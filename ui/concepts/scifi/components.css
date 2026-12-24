@@ -150,4 +150,5 @@ svg { display: block; }
 
 @container (max-width: 165px) { .line { padding: 0 8px; } .step { left: 8px; } .next-one { right: 10px; } .pages > .place { font-size: 14px; letter-spacing: -.04em; } }
 
-@media (prefers-reduced-motion: reduce) { .plate::before, .leaf, .shelf > i, .pin, .kept, .cross::after, .sign, .view > .title { transition: background-color var(--near), box-shadow var(--near); } .plate[aria-busy="true"]::before { animation: none; } .panel { translate: 0 0; transition: opacity var(--near), display var(--near) allow-discrete, overlay var(--near) allow-discrete; } .note { translate: 0 0; transition: opacity var(--near), display var(--near) allow-discrete, overlay var(--near) allow-discrete; } @starting-style { .panel[open], .note:popover-open, .view > .title { translate: 0 0; } } }
+/* less motion: nothing goes, and no colour fades; what comes and what leaves does it by its opacity alone */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after, *::backdrop { transition-property: opacity, display, overlay !important; transition-behavior: allow-discrete !important; animation: none !important; } .panel, .note { translate: 0 0; } @starting-style { .panel[open], .note:popover-open, .view > .title { translate: 0 0; } } }
