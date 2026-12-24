@@ -393,16 +393,27 @@ for (const safari of [false, true]) test(`${safari ? 'with no moveBefore, as in 
   await page.goto(`${FILE}?theme=esc&mode=dark`);
   await page.locator('#played [data-cell="thread"]').evaluate(e => e.scrollIntoView({ block: 'center' }));
   await expect.poll(() => dress(page)).toBe(dressOf('esc'));
-  const waits = () => page.locator('#played [data-cell]').evaluateAll(all => all.filter(c => getComputedStyle(c).contentVisibility === 'hidden').map(c => (c as HTMLElement).dataset.cell));
-  await theme(page, 'ram').evaluate((e: HTMLElement) => e.click());
-  expect(await waits()).toEqual(ALL.filter(name => !['sphere', 'thread'].includes(name)));
-  expect(await page.locator('#played [data-cell="task-cards"]').evaluate(e => e.getBoundingClientRect().top >= document.getElementById('bar')!.getBoundingClientRect().top), 'the next tile is behind the bar').toBe(true);
+  const cells = page.locator('#played [data-cell]'), waits = () => cells.evaluateAll(all => all.filter(c => getComputedStyle(c).contentVisibility === 'hidden').map(c => (c as HTMLElement).dataset.cell));
+  // the tiles wait for 300 ms only, and a slow machine needs longer for one frame: the tap and the question are one task of the page, so nothing ends the wait between them
+  const wear = (look: string) => cells.evaluateAll((all, look) => {
+    document.querySelector<HTMLElement>(`#themes [value="${look}"]`)!.click();
+    const next = all.find(c => (c as HTMLElement).dataset.cell === 'task-cards')!;
+    return { wait: all.filter(c => getComputedStyle(c).contentVisibility === 'hidden').map(c => (c as HTMLElement).dataset.cell), behind: next.getBoundingClientRect().top >= document.getElementById('bar')!.getBoundingClientRect().top };
+  }, look);
+  // the browser tells the observers of a page in the order in which they were made: when a new one has its answer, the page knows which tiles are in view
+  const told = () => page.locator('#played').evaluate(e => new Promise<void>(done => new IntersectionObserver((_, own) => { own.disconnect(); done(); }).observe(e)));
+  await told();
+  const first = await wear('ram');
+  expect(first.wait).toEqual(ALL.filter(name => !['sphere', 'thread'].includes(name)));
+  expect(first.behind, 'the next tile is behind the bar').toBe(true);
   await expect.poll(waits).toEqual([]);
   await expect.poll(() => dress(page)).toBe(dressOf('ram'));
   // the tile of the ladder keeps the focus of a person who changes the look with a key
   await page.locator('#played [data-cell="ladder"] summary').first().evaluate((e: HTMLElement) => e.focus({ preventScroll: true }));
-  await theme(page, 'rcl').evaluate((e: HTMLElement) => e.click());
-  expect(await waits()).not.toContain('ladder');
+  await told();
+  const second = (await wear('rcl')).wait;
+  expect(second).not.toContain('ladder');
+  expect(second, 'the others wait').toContain('dial');
   await expect.poll(waits).toEqual([]);
   expect(await page.locator('#played [data-cell="ladder"]').evaluate(e => (e.getRootNode() as ShadowRoot).activeElement?.tagName)).toBe('SUMMARY');
   // in one moment a change of look, and a tile that waits in all looks
