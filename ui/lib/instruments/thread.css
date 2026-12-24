@@ -1,0 +1,36 @@
+/* Where all of a timeline thread is, the same in each look: one line at the left, for each year a stem and a disc at its end, the words at the right. The year opens in its place. A look draws the line, the stem, the disc, its small points and the days.
+   --thread-r: half of the disc; --thread-long: 0.5 to 1, how long the stem is; --thread-side: the width that the stems have. */
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
+[data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+:where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
+[data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
+/* a row that is not in view costs nothing. What lies out of view is cut, so a row has 8 px more on both sides, over its neighbours, for the small points */
+[data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+/* the line: a piece in each row, so that it is as long as the thread is */
+[data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
+/* a year: the whole row is the button */
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] * { pointer-events: none; }
+[data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
+[data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
+/* the small points: each on its own round, --far from the edge of the disc */
+[data-part="thread"] [data-moon] { position: absolute; left: 50%; top: 50%; width: 0; height: 0; rotate: var(--at); animation: thread-round var(--turn) linear infinite; } @keyframes thread-round { from { rotate: var(--at); } to { rotate: calc(var(--at) + 360deg); } }
+[data-part="thread"] [data-moon] > i { position: absolute; box-sizing: border-box; left: calc(var(--thread-r) + var(--far) - 2.500px); top: -2.500px; width: 5px; height: 5px; }
+[data-part="thread"] [data-words] { position: absolute; left: calc(var(--thread-x) + var(--thread-side) + 50px); right: 2px; top: 50%; translate: 0 -50%; display: grid; gap: 1px; }
+[data-part="thread"] [data-words] > * { min-width: 0; overflow: hidden; } [data-part="thread"] [data-top] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow-wrap: anywhere; }
+/* what is open: from nothing to its height */
+[data-part="thread"] [data-fold] { position: relative; z-index: 1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows 1.2s cubic-bezier(.3, .7, .2, 1); } [data-part="thread"] [data-unfolded] > [data-fold] { grid-template-rows: 1fr; }
+[data-part="thread"] [data-fold] > div { min-height: 0; overflow: hidden; padding-left: calc(var(--thread-x) + 18px); }
+[data-part="thread"] [data-month] { margin: 0; padding: 10px 0 2px; } [data-part="thread"] [data-month] + * { margin: 0; padding: 0; list-style: none; }
+[data-part="thread"] [data-item] { position: relative; box-sizing: border-box; display: grid; grid-template-columns: 14px auto minmax(0, 1fr); align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 4px !important; touch-action: manipulation; cursor: pointer; animation: thread-day .4s cubic-bezier(.2, .7, .2, 1) calc(var(--i) * 28ms) backwards; } @keyframes thread-day { from { opacity: 0; translate: -8px 0; } }
+[data-part="thread"] [data-item] > i { box-sizing: border-box; justify-self: center; width: 8px; height: 8px; } [data-part="thread"] [data-day] { min-width: 20px; }
+/* years with nothing in them: the silence is as high as it is long */
+[data-part="thread"] [data-gap] { box-sizing: border-box; display: flex; align-items: center; height: calc(50px + min(6, var(--years)) * 16px); } [data-part="thread"] [data-gap] > span { padding-left: calc(var(--thread-x) + 18px); }
+/* a year comes in when one scrolls to it: its stem grows, the disc and the words follow */
+[data-part="thread"] [data-stem] { transition: scale .7s cubic-bezier(.2, .7, .2, 1); } [data-part="thread"] [data-disc] { transition: scale .6s cubic-bezier(.2, .7, .2, 1) .35s; } [data-part="thread"] [data-words] { transition: opacity .5s .5s; }
+[data-part="thread"] [data-year]:not([data-seen]) :is([data-stem]) { scale: 0 1; } [data-part="thread"] [data-year]:not([data-seen]) [data-disc] { scale: 0; } [data-part="thread"] [data-year]:not([data-seen]) [data-words] { opacity: 0; }
+[data-part="thread"][data-calm] :is([data-stem], [data-disc], [data-words], [data-fold]) { transition: none; } [data-part="thread"][data-calm] :is([data-moon], [data-item]) { animation: none; }
+/* a sign for each number of a colour, for a look with few colours: clip-path: var(--sign) */
+[data-part="thread"] [data-role="1"] { --sign: circle(50%); } [data-part="thread"] [data-role="2"] { --sign: inset(6%); } [data-part="thread"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="thread"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="thread"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="thread"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }

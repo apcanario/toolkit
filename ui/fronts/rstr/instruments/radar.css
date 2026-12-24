@@ -1,0 +1,11 @@
+/* rstr, the radar: a poster of rings, and a seed deals each ring its pattern: full, double, ruled, cut or a hairline. The second ink goes round on them as flat discs, each with a wedge behind it. A mark is the cross of the printer, and one that is on is a full black block.
+   From github.com/apcanario/rstr at 96f2673. The rings: src/engine/graphics/rings.ts. The disc: graphics/disc.ts:13. The rules: graphics/rulings.ts. The bars: graphics/bars.ts:7-31. The two inks: graphics/overprint.ts:35. The cross: graphics/crosshairs.ts:33. The two palettes are in ../design/: Cobalt, and Klein by night. */
+/* no padding: the places of the marks are shares of the box inside it */
+:host .tile { padding: 0; }
+.bed { background: var(--plate); --sheet: var(--swiss-paper); --type: var(--swiss-ink); --disk: var(--swiss-blue); --second: var(--swiss-red); } :host([data-mode="dark"]) .bed { --sheet: var(--klein); --type: var(--klein-ink); --disk: var(--klein-ink); --second: var(--klein-acid); }
+.print-of { position: absolute; inset: 5px; background: var(--sheet); border-radius: var(--radius-poster); box-shadow: var(--lift); }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mk { border: 0; background: none; } .mk::before { content: ""; position: absolute; inset: 4px; background: linear-gradient(var(--type), var(--type)) 50% 50% / 1.5px 100% no-repeat, linear-gradient(var(--type), var(--type)) 50% 50% / 100% 1.5px no-repeat, radial-gradient(circle closest-side, transparent 62%, var(--type) 64% 78%, transparent 80%); }
+.mk[aria-pressed="true"]::before { inset: 3px; background: linear-gradient(var(--sheet), var(--sheet)) 50% 50% / 1.5px 8px no-repeat, linear-gradient(var(--sheet), var(--sheet)) 50% 50% / 8px 1.5px no-repeat, var(--type); }
+.mk:focus-visible { outline: 2.5px solid var(--type); outline-offset: 0; }
+.tile[aria-disabled="true"] { opacity: .5; }

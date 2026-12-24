@@ -1,0 +1,118 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/instruments.css">
+<link rel="stylesheet" href="./lib/instruments/sphere.css">
+
+<div style="height: 480px">
+<div data-part="sphere" data-el="sphere" aria-label="Garden">
+<p data-el="title">Garden</p>
+<p data-el="note">Tap a plant</p>
+<div data-el="stage">
+<canvas data-el="ball" aria-hidden="true"></canvas>
+<div data-el="grip"></div>
+<div data-el="names" aria-hidden="true"></div>
+<i data-el="mark"></i>
+<ul data-el="list"></ul>
+</div>
+<div data-el="groups"></div>
+<script type="application/json" data-el="data">
+{
+ "points": [
+  {"id": "oak", "name": "Oak", "group": "trees", "named": true},
+  {"id": "birch", "name": "Birch", "group": "trees", "named": true},
+  {"id": "hazel", "name": "Hazel", "group": "trees", "named": true},
+  {"id": "rowan", "name": "Rowan", "group": "trees", "named": true},
+  {"id": "willow", "name": "Willow", "group": "trees", "named": true},
+  {"id": "larch", "name": "Larch", "group": "trees", "named": true},
+  {"id": "elm", "name": "Elm", "group": "trees", "named": true},
+  {"id": "yew", "name": "Yew", "group": "trees", "named": true},
+  {"id": "maple", "name": "Maple", "group": "trees", "named": true},
+  {"id": "holly", "name": "Holly", "group": "trees", "named": true},
+  {"id": "alder", "name": "Alder", "group": "trees", "named": true},
+  {"id": "linden", "name": "Linden", "group": "trees", "named": true},
+  {"id": "rose", "name": "Rose", "group": "flowers", "named": true},
+  {"id": "iris", "name": "Iris", "group": "flowers", "named": true},
+  {"id": "tulip", "name": "Tulip", "group": "flowers", "named": true},
+  {"id": "aster", "name": "Aster", "group": "flowers", "named": true},
+  {"id": "lily", "name": "Lily", "group": "flowers", "named": true},
+  {"id": "poppy", "name": "Poppy", "group": "flowers", "named": true},
+  {"id": "peony", "name": "Peony", "group": "flowers", "named": true},
+  {"id": "dahlia", "name": "Dahlia", "group": "flowers", "named": true},
+  {"id": "violet", "name": "Violet", "group": "flowers", "named": true},
+  {"id": "lupin", "name": "Lupin", "group": "flowers", "named": true},
+  {"id": "crocus", "name": "Crocus", "group": "flowers", "named": true},
+  {"id": "foxglove", "name": "Foxglove", "group": "flowers", "named": true},
+  {"id": "sage", "name": "Sage", "group": "herbs", "named": true},
+  {"id": "thyme", "name": "Thyme", "group": "herbs", "named": true},
+  {"id": "mint", "name": "Mint", "group": "herbs", "named": true},
+  {"id": "dill", "name": "Dill", "group": "herbs", "named": true},
+  {"id": "basil", "name": "Basil", "group": "herbs", "named": true},
+  {"id": "fennel", "name": "Fennel", "group": "herbs", "named": true},
+  {"id": "chive", "name": "Chive", "group": "herbs", "named": true},
+  {"id": "tarragon", "name": "Tarragon", "group": "herbs", "named": true},
+  {"id": "lovage", "name": "Lovage", "group": "herbs", "named": true},
+  {"id": "hyssop", "name": "Hyssop", "group": "herbs", "named": true},
+  {"id": "oregano", "name": "Oregano", "group": "herbs", "named": true},
+  {"id": "parsley", "name": "Parsley", "group": "herbs", "named": true}
+ ],
+ "links": [
+  ["oak", "iris", 3, "grows well beside"],
+  ["rose", "mint", 2, "grows well beside"],
+  ["sage", "oak", 4, "likes the shade of"],
+  ["birch", "peony", 3, "grows well beside"],
+  ["iris", "hyssop", 2, "grows well beside"],
+  ["thyme", "oak", 4, "likes the shade of"],
+  ["hazel", "foxglove", 3, "grows well beside"],
+  ["tulip", "basil", 2, "grows well beside"],
+  ["mint", "oak", 4, "likes the shade of"],
+  ["rowan", "lily", 3, "grows well beside"],
+  ["aster", "parsley", 2, "grows well beside"],
+  ["dill", "birch", 4, "likes the shade of"],
+  ["willow", "lupin", 3, "grows well beside"],
+  ["lily", "chive", 2, "grows well beside"],
+  ["basil", "birch", 4, "likes the shade of"],
+  ["larch", "tulip", 3, "grows well beside"],
+  ["poppy", "thyme", 2, "grows well beside"],
+  ["fennel", "birch", 4, "likes the shade of"],
+  ["elm", "dahlia", 3, "grows well beside"],
+  ["peony", "lovage", 2, "grows well beside"],
+  ["chive", "hazel", 4, "likes the shade of"],
+  ["yew", "rose", 3, "grows well beside"],
+  ["dahlia", "dill", 2, "grows well beside"],
+  ["tarragon", "hazel", 4, "likes the shade of"],
+  ["maple", "poppy", 3, "grows well beside"],
+  ["violet", "oregano", 2, "grows well beside"],
+  ["lovage", "hazel", 4, "likes the shade of"],
+  ["holly", "crocus", 3, "grows well beside"],
+  ["lupin", "fennel", 2, "grows well beside"],
+  ["hyssop", "rowan", 4, "likes the shade of"],
+  ["alder", "aster", 3, "grows well beside"],
+  ["crocus", "sage", 2, "grows well beside"],
+  ["oregano", "rowan", 4, "likes the shade of"],
+  ["linden", "violet", 3, "grows well beside"],
+  ["foxglove", "tarragon", 2, "grows well beside"],
+  ["parsley", "rowan", 4, "likes the shade of"]
+ ],
+ "groups": [
+  {"id": "trees", "name": "Trees", "role": 1},
+  {"id": "flowers", "name": "Flowers", "role": 2},
+  {"id": "herbs", "name": "Herbs", "role": 3}
+ ]
+}
+</script>
+</div>
+</div>
+
+<script type="module">
+import { wear } from './lib/instruments/sphere.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+// the library says where each point is, and a look draws it: here an edge, the links and a dot for each point
+wear(document.querySelector('[data-part="sphere"]'), { frame(part, ball) {
+  const { g } = ball;
+  g.strokeStyle = g.fillStyle = getComputedStyle(part).color;
+  g.beginPath(); g.arc(0, 0, ball.R, 0, 7); g.stroke();
+  g.beginPath(); for (const link of ball.links) ball.bow(g, link, true); g.stroke();
+  ball.dots(g, { paint(g, group, alpha) { g.globalAlpha = alpha; g.fill(); } });
+} });
+</script>

@@ -85,7 +85,7 @@ kbd { display: none; }
 [data-compare] #instruments { position: relative; z-index: 1; padding: 0; pointer-events: none; } #sound { pointer-events: auto; } [data-compare] #instruments > header { justify-content: flex-end; padding: 0; border: 0; } [data-compare] #instruments h2 { display: none; }
 [data-compare-played] #compare { margin-top: -44px; } [data-compare-played] #compare > header { padding-right: 96px; }
 /* an instrument has the size that nine fields need under a finger */
-[data-compare-played] #compare-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); } [data-compare-played] .one { height: 360px; }
+[data-compare-played] #compare-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); } [data-compare-played] .one { height: 360px; } [data-compare="strip"] .one { height: 100px; }
 [data-compare]:is([data-compare="dial"], [data-compare="fader"]) .one { height: 240px; } [data-compare="number-drag"][data-compare] .one { height: 144px; }
 [data-compare]:is([data-compare="text-field"], [data-compare="typed-fields"]) .one { height: 336px; } [data-compare="fixed-fields"][data-compare] .one { height: 190px; } [data-compare="form-buttons"][data-compare] .one { height: 128px; }
 #compare header { align-items: center; padding: 0 0 12px; }

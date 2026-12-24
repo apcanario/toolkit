@@ -1,0 +1,8 @@
+/* rlx, the radar: the pool table. A ring is a line of dots on the sand, and balls roll on it with their colour behind them. A mark is a button of the arcade: an outline, and red with its light when it is on.
+   From the parts of this look: ../components.css, "Choice" (.table, its cushion; the aim), "A body" (the rim, the light and the dark line); ../markup/pager.html (the ball and its inks). One dot is 3 px. */
+/* no padding: the places of the marks are shares of the box inside it */
+:host .tile { padding: 0; }
+.table > .ink { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
+.mk { border: 0; background: none; } .mk:focus-visible { outline: 3px solid var(--ink); outline-offset: 0; }
+.tile { --rim-of: var(--on-body); } :host([data-mode="dark"]) .tile { --rim-of: var(--ink); }
+.tile[aria-disabled="true"] { opacity: .45; }

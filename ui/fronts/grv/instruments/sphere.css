@@ -1,0 +1,11 @@
+/* grv, the data sphere: a trackball of the rig. A dark ball with small dimples lies in a round well of the plate, and one rolls it with a finger. A point with a name is a lamp in the colour of its group; a small one is a lamp that is off. The ticks
+   round the well say how near the ball is, as the ticks of the dial say its value.
+   From github.com/apcanario/groovebox at 807c215. The ticks and the cap: src/ui/components.tsx:216 (DialFace), src/style.css:842. The dark window with its dots: src/ui/components.tsx:259-311, src/style.css:906-962. The lamps:
+   src/ui/tabs/DeskPads.tsx:66, src/style.css:2002. */
+.sp { --r1: var(--teal); --r2: var(--coral); --r3: var(--yellow); --r4: var(--purple); --r5: var(--blue); --r6: var(--orange); --soot: color-mix(in srgb, var(--win) 40%, black); --dimple: color-mix(in srgb, var(--win) 78%, black); }
+[data-role="1"] { --c: var(--r1); } [data-role="2"] { --c: var(--r2); } [data-role="3"] { --c: var(--r3); } [data-role="4"] { --c: var(--r4); } [data-role="5"] { --c: var(--r5); } [data-role="6"] { --c: var(--r6); }
+.sp-title { font: 600 var(--type-22)/28px var(--sans); letter-spacing: -.01em; } .sp-note { font: 500 var(--type-13)/18px var(--sans); color: var(--mut); }
+.sp-names > * { padding: 0 6px; border-radius: 5px; background: var(--win); color: var(--wtx); font: 500 12.500px/18px var(--sans); } .sp-names > [data-chosen] { background: var(--orange); color: var(--soot); font-weight: 700; font-size: 14.500px; line-height: 21px; }
+.sp-mark { border: 2.500px solid var(--wtx); outline: 2px solid var(--win); border-radius: 50%; }
+.sp-groups { gap: var(--space-4); } .sp-groups > button { flex: 1 1 auto; border-radius: var(--r); background: var(--key); color: var(--ink); font: 600 12.500px/18px var(--sans); text-transform: lowercase; } .sp-groups > button > i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--c); } .sp-groups > button[aria-pressed="false"] { background: var(--track); color: var(--mut); } .sp-groups > button[aria-pressed="false"] > i { background: var(--led); }
+.sp-groups > button:focus-visible { outline: 2.500px solid var(--ink); outline-offset: -4px; }

@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""Is a built site whole, and does each form of it say the same? Reads files only; what a browser must show is ui/tests/lib-docs.spec.ts.
+
+    python3 ui/docs/check.py [FOLDER]     exit 1, and a line for each fault
+
+The sources are read again here, and not through build.py: a fault of the build is not a fault of the check too.
+"""
+import json
+import re
+import sys
+from html import unescape
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote
+
+HERE = Path(__file__).resolve().parent
+VOID = {"area", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "wbr", "path", "circle"}
+
+
+class Page(HTMLParser):
+    """The addresses, the ids and the words of a page. What stands in a <template> is of a look, and has no words of ours."""
+
+    def __init__(self, text: str):
+        super().__init__(convert_charrefs=True)
+        self.links, self.loads, self.ids, self.words, self.codes, self.controls, self.open = [], [], [], [], [], [], []
+        self.feed(text)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag not in VOID:
+            self.open.append(tag)
+        if "id" in a and "template" not in self.open:
+            self.ids.append(a["id"])
+        if tag == "a" and "href" in a:
+            self.links.append(a["href"])
+        elif "href" in a or "src" in a:
+            self.loads.append(a.get("href") or a.get("src"))
+        if tag == "a" and self.open[:-1].count("a"):
+            self.controls.append("a link stands in a link")
+        if "code" == tag and "pre" in self.open:
+            self.codes.append("")
+
+    def handle_endtag(self, tag):
+        if tag in VOID:
+            return
+        if not self.open or self.open[-1] != tag:
+            self.controls.append(f"</{tag}> closes <{self.open[-1] if self.open else 'nothing'}>")
+        if tag in self.open:
+            while self.open.pop() != tag:
+                pass
+
+    def handle_data(self, data):
+        if self.open and self.open[-1] in ("script", "style"):
+            return
+        if "pre" in self.open:
+            self.codes[-1] += data
+        self.words.append(data)
+
+
+def flat(text: str) -> str:
+    """The letters alone: a page has code and links in a line, and a capital where the guide has none."""
+    return re.sub(r"[\W_]+", " ", text).strip().lower()
+
+
+def lines_of(value, skip=("examples", "status", "part", "seen", "instead", "related", "source")):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for k, v in value.items():
+            if k not in skip:
+                yield from lines_of(v)
+    elif isinstance(value, list):
+        for v in value:
+            yield from lines_of(v)
+
+
+def sources(ui: Path) -> dict:
+    """{ part: (folder, contract, guide or None) }"""
+    out = {}
+    for folder in ("instruments", "parts"):
+        for f in sorted((ui / "lib" / folder).glob("*.json")):
+            if not f.name.endswith(".guide.json"):
+                guide = f.with_name(f"{f.stem}.guide.json")
+                out[f.stem] = (f.parent, json.loads(f.read_text("utf-8")), json.loads(guide.read_text("utf-8")) if guide.exists() else None)
+    return out
+
+
+def faults(out: Path, ui: Path = HERE.parent, found: bool = False) -> list:
+    """found: the site was built for search engines too."""
+    bad, parts = [], sources(ui)
+    say = lambda file, what: bad.append(f"{file}: {what}")
+    text = {p.relative_to(out).as_posix(): p.read_text("utf-8") for p in out.rglob("*") if p.suffix in (".html", ".md", ".txt", ".json", ".css", ".js") and "/fonts/" not in p.as_posix()}
+    pages = {n: Page(t) for n, t in text.items() if n.endswith(".html")}
+    ours = {n: p for n, p in pages.items() if not n.startswith("try/")}
+    anchors = {n: {re.sub(r"[^a-z0-9]+", "-", h.lower()).strip("-") for h in re.findall(r"^#+ (.*)$", t, flags=re.M)} for n, t in text.items() if n.endswith(".md")}
+
+    def leads(file, to):
+        """null: it leads somewhere. Else what is wrong."""
+        if re.match(r"(?:https?|mailto):", to):
+            return None
+        if to.startswith("/") or to.startswith("//"):
+            return "begins at the root: the site can stand in any folder"
+        path, _, mark = unquote(to).partition("#")
+        there = (out / file).parent.joinpath(path.split("?")[0]).resolve() if path else out.resolve() / file
+        if not there.is_file():
+            return "is not there"
+        name = there.relative_to(out.resolve()).as_posix()
+        if mark and (mark not in pages[name].ids if name in pages else mark not in anchors.get(name, ()) and name.endswith(".md")):
+            return "names a place that the page does not have"
+        return None
+
+    for name, page in pages.items():
+        for to in page.links + page.loads:
+            if not to.startswith("data:") and (why := leads(name, to)) and not (name.startswith("try/") and to in page.links):  # the link of a bad example can be a bad one
+                say(name, f'"{to}" {why}')
+        for to in page.loads:
+            if re.match(r"(?:https?:)?//", to):
+                say(name, f'"{to}" is of another host')
+        for i in {i for i in page.ids if page.ids.count(i) > 1}:
+            say(name, f'the id "{i}" is there two times')
+    for name in pages:
+        if ('<meta name="robots" content="noindex, nofollow">' in text[name]) == found:
+            say(name, "says noindex, and the site is to be found" if found else "a search engine may list it: it has no noindex")
+    for name in ("robots.txt", *(n for n in text if "sitemap" in n)):
+        if (out / name).exists():
+            say(name, "names the address of a site that nothing links to")
+    for name in [*ours, *(n[:-5] + ".md" for n in ours)]:
+        if "Version 0, in work" not in text.get(name, "Version 0, in work"):
+            say(name, "does not say how far the site is")
+    for name, page in ours.items():
+        for what in page.controls:
+            say(name, what)
+        if name[:-5] + ".md" not in text:
+            say(name, "has no twin in Markdown")
+        if len(re.findall(r"<h1\b", text[name])) != 1:
+            say(name, "a page has one h1")
+        if len(re.findall(r'<figure class="code(?: long)?">', text[name])) != text[name].count('class="copy" aria-label'):
+            say(name, "a code with no button to copy it")
+        if not re.search(r'<link rel="alternate" type="text/markdown"', text[name]):
+            say(name, "does not name its twin")
+    for name, t in text.items():
+        if name.endswith((".css", ".js")) and not name.startswith("try/") and re.search(r"""(?:@import|url\()\s*["']?(?:https?:)?//|fetch\(\s*["'`]https?:""", t):
+            say(name, "asks another host")
+        if name.endswith(".md") or name == "llms.txt":
+            prose = re.sub(r"^(`{3,}).*?^\1$", "", t, flags=re.M | re.S)
+            for to in re.findall(r"(?<!`)\[[^\]]+\]\(([^)]+)\)", re.sub(r"`[^`\n]+`", "`", prose)):
+                if why := leads(name, to):
+                    say(name, f'"{to}" {why}')
+            if re.search(r"\{\{\w+\}\}", prose):  # as build.py fills it; an object in JSX has two braces too
+                say(name, "a place that nobody filled")
+
+    data = json.loads(text.get("parts.json", "{}") or "{}")
+    listed = {p["part"]: p for p in data.get("parts", [])}
+    search = json.loads(text.get("search.json", "[]"))
+    for part, (folder, contract, guide) in parts.items():
+        page, twin = f"parts/{part}.html", f"parts/{part}.md"
+        if page not in ours or twin not in text:
+            say(page, "is not there")
+            continue
+        for name, words in ((page, flat(" ".join(ours[page].words))), (twin, flat(re.sub(r"\]\([^)]*\)", "]", text[twin]).replace("\\", "")))):
+            for value, of in ((contract, "contract"), (guide, "guide")):
+                for line in lines_of(value) if value else []:
+                    if flat(line) not in words:
+                        say(name, f'the line of the {of} is not there: "{line}"')
+        if part not in listed or listed[part]["contract"] != contract or listed[part]["guide"] != guide:
+            say("parts.json", f"{part} is not what the contract and the guide say")
+        for file in ("index.html", "which.html", "index.md", "which.md", "llms.txt", "SKILL.md"):
+            if f"parts/{part}.{'html' if file.endswith('.html') else 'md'}" not in text.get(file, ""):
+                say(file, f"does not name {part}")
+        if not any(e["to"] == page for e in search):
+            say("search.json", f"does not find {part}")
+        if listed.get(part) != json.loads(text.get(f"parts/{part}.json", "null")):
+            say(f"parts/{part}.json", "is not what parts.json says of it")
+        for name in ours:
+            if f'parts/{part}.html"' not in text[name]:
+                say(name, f"its list of parts has no {part}")
+        have = {"./lib/" + f for f in listed.get(part, {}).get("files", [])}
+        for e in (guide or {}).get("examples", []):
+            code, alone = (folder / e["markup"]).read_text("utf-8").strip(), text.get(f"try/{e['markup']}", "")
+            if code not in alone:
+                say(f"try/{e['markup']}", "is not the example, byte for byte")
+            if code not in [c.rstrip("\n") for c in ours[page].codes] or code not in text[twin] or code not in [x["code"] for x in listed.get(part, {}).get("examples", [])]:
+                say(page, f"the code of {e['markup']} is another one")
+            if (lost := set(re.findall(r"""["'](\./lib/[^"']+)["']""", code)) - have):
+                say(page, f"“Take it” does not bring {', '.join(sorted(lost))}, and {e['markup']} needs it")
+            box = re.search(rf'<section class="example( bad)?">(?:(?!<section).)*?try/{re.escape(e["markup"])}"', text[page], flags=re.S)
+            if not box or bool(box[1]) == e["good"] or f"<strong>{'Good.' if e['good'] else 'Not so.'}" not in box[0]:
+                say(page, f"{e['markup']} is not marked as {'good' if e['good'] else 'bad'}")
+        if not all(f'../try/lib/{f}"' in text[page] for f in listed.get(part, {}).get("files", [])):
+            say(page, "“Take it” does not name all files")
+        for line in (guide or {}).get("not_when", []):
+            to = line["instead"].split(":")[0]
+            if to in parts and f'href="../parts/{to}.html' not in text[page]:
+                say(page, f"does not lead to {to}")
+    for f in sorted((ui / "lib").rglob("*")):
+        if f.suffix in (".js", ".css"):
+            copy = out / "try" / "lib" / f.relative_to(ui / "lib")
+            if not copy.is_file() or copy.read_bytes() != f.read_bytes():
+                say(f"try/lib/{f.relative_to(ui / 'lib').as_posix()}", "is not the file of the library")
+    for look in [p.parent for folder in ("fronts", "concepts") for p in (ui / folder).glob("*/app.toml")]:
+        for file in ("look.css", "page.css", "index.json"):
+            if not (out / "looks" / look.name / file).is_file():
+                say(f"looks/{look.name}/{file}", "is not there")
+        if f'data-value="{look.name}"' not in text.get("index.html", "") and f'value="{look.name}"' not in text.get("index.html", ""):
+            say("index.html", f"has no switch for the look {look.name}")
+    return bad
+
+
+if __name__ == "__main__":
+    bad = faults(Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "out" / "site")
+    print("\n".join(bad) or "each page is whole")
+    sys.exit(1 if bad else 0)
