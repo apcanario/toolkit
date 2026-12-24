@@ -15,14 +15,17 @@ export const look = {
     const { list, at } = b.map('wado', 200, winding, Uint8Array), inks = [b.rgb('--cloth'), ...BELTS.map(n => b.rgb(`--${n}`))], round = (x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, TAU); };
     // it lies on the floor: its shade
     g.save(); g.scale(1, 0.14); const shade = g.createRadialGradient(0, R * 7.7, 0, 0, R * 7.7, R * 0.9); shade.addColorStop(0, 'rgba(0,0,0,.42)'); shade.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = shade; g.fillRect(-R, R * 6.7, 2 * R, R * 2); g.restore();
+    const cord = (front, colour, alpha) => { g.beginPath(); b.quiet(g, front); g.lineWidth = 1.2; g.globalAlpha = alpha * b.hush; g.strokeStyle = colour; g.stroke(); g.globalAlpha = 1; };
+    cord(false, b.ink('--text-dim'), 0.22);
     b.skin((X, Y, Z, x, y, z) => { const v = list[at(X, Y, Z)], ink = inks[v >> 5], l = (v & 31) / 31 * Math.min(1.04, 0.5 + 0.6 * Math.max(0, -0.42 * x + 0.55 * y + 0.72 * z)); return (255 << 24 | Math.min(255, ink[2] * l) << 16 | Math.min(255, ink[1] * l) << 8 | Math.min(255, ink[0] * l)) >>> 0; }, { cell: 1.8 });
     const steps = i => { g.beginPath(); for (const l of b.links) b.bow(g, l, true); g.lineCap = 'round'; g.lineWidth = i ? 2 : 5; g.strokeStyle = i ? red : white; g.stroke(); };
     b.dust(g, { colour: () => knot, size: 1.1 });
     g.globalAlpha = 1;
+    cord(true, knot, 0.5);
     if (b.links.length) { steps(0); steps(1); }
     const places = i => b.named[i] && i !== b.chosen, disc = k => (g, x, y, r) => { const s = (r * 1.35 + 1.4) * k; g.moveTo(x + s, y); g.arc(x, y, s, 0, TAU); }, faint = alpha => b.dim > 0.4 && alpha < 0.34 ? 0.3 : 1;
     b.dots(g, { back: false, pick: places, shape: disc(1), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = white; g.fill(); g.lineWidth = 1.4; g.strokeStyle = knot; g.stroke(); } });
-    b.dots(g, { back: false, pick: places, shape: disc(0.58), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = b.hue(q); g.fill(); } });
+    b.dots(g, { back: false, pick: places, shape: (g, x, y, r, i) => b.form(g, i, x, y, (r * 1.35 + 1.4) * (b.state[i] ? 0.8 : 0.58)), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = b.hue(q); g.fill(); } });
     g.globalAlpha = 1;
     if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen];

@@ -1,0 +1,4 @@
+/* grv, the two balls: the small one is a second trackball in a well of its own, and its name stands under it as on the plate.
+   From github.com/apcanario/groovebox at 807c215. The cap in its well with the ticks: src/ui/components.tsx:216 (DialFace), src/style.css:842. The words on the plate: ../components.css, .tile. */
+.swp-to { color: var(--ink); font: 600 13px/20px var(--sans); text-transform: lowercase; }
+.swp-go:focus-visible { outline: 2.500px solid var(--ink); outline-offset: 2px; }

@@ -1,0 +1,4 @@
+/* esc, the two balls: the small one is a pearl of the same glass at the edge of the lagoon, and its name lies under it in the italic of the app.
+   From github.com/apcanario/esc at 93614ef. The glass: style.css:43-69 (#pan, --disc). The pearl: front/parts.css:14-15. */
+.swp-to { padding: 0 8px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--b1) 74%, transparent); color: var(--fg); font: italic 400 16px/20px var(--font-display); }
+.swp-go:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

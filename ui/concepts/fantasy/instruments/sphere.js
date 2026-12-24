@@ -32,6 +32,8 @@ export const look = {
     const { list, at } = b.map('fantasy', 200, carve, Int32Array), lit = b.rgb('--stone-lit'), deep = b.rgb('--stone-deep'), black = b.rgb('--soot'), night = part.getRootNode().host?.dataset.mode === 'dark';
     // its shade on the block
     const shade = g.createRadialGradient(R * 0.16, R * 0.2, R * 0.7, R * 0.16, R * 0.2, R * 1.22); shade.addColorStop(0, b.ink('--shade')); shade.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = 1; g.fillStyle = shade; g.beginPath(); g.arc(R * 0.16, R * 0.2, R * 1.22, 0, TAU); g.fill();
+    const vein = (front, w, colour, alpha) => { g.strokeStyle = colour; g.lineWidth = w; g.globalAlpha = alpha * b.hush; g.beginPath(); b.quiet(g, front); g.stroke(); g.globalAlpha = 1; };
+    vein(false, 1, b.ink('--scribe'), 0.3);
     // the light, seen from the ball: it stands still, and the ball turns under it
     const L = [-0.52, 0.6, 0.61], l0 = (m[0] * L[0] + m[3] * L[1] + m[6] * L[2]) / 127.5, l1 = (m[1] * L[0] + m[4] * L[1] + m[7] * L[2]) / 127.5, l2 = (m[2] * L[0] + m[5] * L[1] + m[8] * L[2]) / 127.5, less = l0 * 127.5 + l1 * 127.5 + l2 * 127.5;
     b.skin((X, Y, Z, x, y, z) => {
@@ -41,12 +43,14 @@ export const look = {
     }, { cell: 1.7 });
     const round = (k, dx = 0, dy = 0, more = 0) => (g, x, y, r) => { const s = r * k + more, X = x + dx, Y = y + dy; g.moveTo(X + s, Y); g.arc(X, Y, s, 0, TAU); }, faint = a => b.dim > 0.4 && a < 0.34 ? 0.35 : 1;
     b.dust(g, { colour: () => soot, size: 1.2 });
+    // the quiet ones are drawn with the scriber: a dark cut with a line of brass in it
+    vein(true, 2.4, soot, 0.2); vein(true, 1.1, b.ink('--brass'), 0.75);
     if (b.links.length) for (const [w, colour, a] of b.slow > 1 ? [[3.4, rim, 1], [1.4, flame, 1]] : [[7, rim, 0.34], [3.4, rim, 1], [2, flame, 1], [0.8, heart, 1]]) { g.beginPath(); for (const l of b.links) b.bow(g, l, true); g.lineCap = 'round'; g.lineWidth = w; g.globalAlpha = a; g.strokeStyle = colour; g.stroke(); }
     const own = i => b.named[i] && i !== b.chosen;
     b.dots(g, { back: false, pick: own, shape: round(1.6, 1.2, 1.8, 1.6), paint(g, q, alpha) { g.globalAlpha = 0.5 * faint(alpha); g.fillStyle = soot; g.fill(); } });
     b.dots(g, { back: false, pick: own, shape: round(1.6, 0, 0, 1.5), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = soot; g.fill(); } });
-    b.dots(g, { back: false, pick: own, shape: round(1.6, 0, 0, 0.5), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = b.hue(q); g.fill(); } });
-    b.dots(g, { back: false, pick: own, shape: (g, x, y, r) => round(0.55, -r * 0.5, -r * 0.55)(g, x, y, r), paint(g, q, alpha) { g.globalAlpha = 0.75 * faint(alpha); g.fillStyle = 'white'; g.fill(); } });
+    b.dots(g, { back: false, pick: own, shape: (g, x, y, r, i) => b.form(g, i, x, y, r * 1.6 + 0.5), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = b.hue(q); g.fill(); } });
+    b.dots(g, { back: false, pick: i => own(i) && !b.state[i], shape: (g, x, y, r) => round(0.55, -r * 0.5, -r * 0.55)(g, x, y, r), paint(g, q, alpha) { g.globalAlpha = 0.75 * faint(alpha); g.fillStyle = 'white'; g.fill(); } });
     if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen], glow = g.createRadialGradient(x, y, 0, x, y, 40);
       glow.addColorStop(0, flame); glow.addColorStop(1, 'rgba(242,161,58,0)'); g.globalAlpha = 0.6; g.fillStyle = glow; g.beginPath(); g.arc(x, y, 40, 0, TAU); g.fill();

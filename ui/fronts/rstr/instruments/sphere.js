@@ -7,6 +7,8 @@ export const look = {
     const { g, R, m } = b, first = b.ink('--first'), second = b.ink('--second'), type = b.ink('--type'), sheet = b.ink('--sheet');
     if (!first || !second) return true; // the colours come with the style sheet
     const { list, at } = tone(b), step = GRID * (b.slow > 1 ? 1.3 : 1), n = Math.ceil(Math.min(R, Math.hypot(b.W, b.H) / 2) * 1.5 / step), light = part.getRootNode().host?.dataset.mode !== 'dark';
+    const hair = (front, alpha) => { g.strokeStyle = type; g.lineWidth = 1.2; g.globalAlpha = alpha * b.hush; g.beginPath(); b.quiet(g, front); g.stroke(); g.globalAlpha = 1; };
+    hair(false, 0.1);
     // the screen is turned by 45 degrees, as a printer turns it
     const ink = b.word(first);
     b.write(g, 'screen', put => { for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) {
@@ -18,12 +20,14 @@ export const look = {
     const stroke = (colour, width, alpha, draw) => { g.strokeStyle = colour; g.lineWidth = width; g.globalAlpha = alpha; g.beginPath(); draw(); g.stroke(); };
     // the crosses of the printer
     const cx = b.W / 2 - 18, cy = b.H / 2 - 18;
-    stroke(type, 1, 1, () => { for (const [x, y] of [[-cx, -cy], [cx, -cy], [-cx, cy], [cx, cy]]) { g.moveTo(x - 7, y); g.lineTo(x + 7, y); g.moveTo(x, y - 7); g.lineTo(x, y + 7); g.moveTo(x + 4, y); g.arc(x, y, 4, 0, TAU); } });
+    // (they are of the sheet, so they stay away while the ball goes to another place)
+    if (!b.cx && !b.cy) stroke(type, 1, 1, () => { for (const [x, y] of [[-cx, -cy], [cx, -cy], [-cx, cy], [cx, cy]]) { g.moveTo(x - 7, y); g.lineTo(x + 7, y); g.moveTo(x, y - 7); g.lineTo(x, y + 7); g.moveTo(x + 4, y); g.arc(x, y, 4, 0, TAU); } });
     const over = light ? 'multiply' : 'source-over', own = i => b.named[i] && i !== b.chosen, sign = (k, more) => (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * k + more), faint = a => b.dim > 0.4 && a < 0.34 ? 0.26 : 1;
     b.dust(g, { colour: () => light ? type : second, size: 1.25, alpha: a => a < 0.1 ? 0 : faint(a) });
+    hair(true, 0.45);
     if (b.links.length) { if (b.slow < 2) stroke(sheet, 4, 1, () => { for (const l of b.links) b.bow(g, l, true); }); stroke(type, 1.6, 1, () => { for (const l of b.links) b.bow(g, l, true); }); }
     b.dots(g, { back: false, pick: own, shape: sign(1.7, 3.2), paint(g, q, alpha) { if (faint(alpha) < 1) return; g.globalAlpha = 1; g.fillStyle = sheet; g.fill(); } });
-    b.dots(g, { back: false, pick: own, shape: (g, x, y, r, i) => sign(b.bright(i) ? 1.7 : 1, 1.2)(g, x, y, r, i), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = second; g.fill(); } });
+    b.dots(g, { back: false, pick: own, shape: (g, x, y, r, i) => b.form(g, i, x, y, r * (b.bright(i) ? 1.7 : 1) + 1.2, b.kindOf(i)), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = second; g.fill(); } });
     if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen], r = 17;
       g.globalAlpha = 1; g.globalCompositeOperation = over; g.fillStyle = second; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.globalCompositeOperation = 'source-over';

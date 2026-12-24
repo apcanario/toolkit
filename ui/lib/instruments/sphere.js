@@ -4,6 +4,7 @@
 // How it plays comes from an app of the same person that is not public: the ball that runs on, the flight, the links that grow, the two rings. New here: the list, the arrows, the mark, the groups as buttons, a wheel that needs the focus.
 //   import { fill, wear, select } from './instruments/sphere.js'; import { mount } from './core.js'; mount(document);
 //   fill(part, { points: [{ id, name, group, size, named }], links: [[a, b, weight, word]], groups: [{ id, name, role }], words });
+//   data-arcs on the part: each link with a word is an arc over the ball, quiet until its point is chosen or pointed at. scale: 'log' and a state: 'ring' of a point: fill() below.
 //   part.addEventListener('partchange', e => { const { phase, id, point } = e.detail; … });   select(part, id), focus(part, id), groups(part, ids): the app itself
 import { all, define, give, idOf, isControlled, isOff, named, partOf, send, set, write } from '../core.js';
 import { drawings, still } from './frames.js';
@@ -12,9 +13,10 @@ const PART = 'sphere', TAU = Math.PI * 2, GOLD = 2.39996;
 const SLOP = 7, REACH = 22, HELD = 80; // px that a tap may move; px round a point that take a tap; ms after which a finger that rests throws nothing
 const NAMES = 8, NEAR = 9, LINKS = 90, STEPS = 14; // names at rest, and beside a chosen point; its links that are drawn; the pieces of one link
 const FLIGHT = 2200, HOP = 700, GROW = 1300, AFTER = 22, RING = 3600, SHOW = 3400; // ms: to a chosen point, to one of the arrows, a link, from link to link, a ring, the first show
+const ARC = 1100, PIECES = 16, LIFT = 0.14, ARCS = [400, 200, 120, 60], BESIDE = 6, FIRST = 3, SLOWLY = 80; // ms that an arc grows, its pieces, how high its middle is; how many quiet ones are drawn; names beside a point with arcs, and the words that come before them; ms from picture to picture of a ball in a corner
 const LOW = 0.6, HIGH = 3.4, FRONT = [0, 0.06, 1], BINS = 64;
-/** The English words, in one place. {name}, {group}, {links}, {word} and {n} are filled in; `links` has one form for each plural of the language. */
-export const WORDS = { lang: 'en', point: '{name}, {group}, {links}', link: '{name}, {group}, {word}', note: '{group}, {links}', links: { one: '1 link', other: '{n} links' }, linked: 'Linked to {name}', groups: 'Groups' };
+/** The English words, in one place. {name}, {group}, {links}, {word} and {n} are filled in; `links` has one form for each plural of the language. `states`: what a ring, dashed or hole says, when points have a state. */
+export const WORDS = { lang: 'en', point: '{name}, {group}, {links}', link: '{name}, {group}, {word}', note: '{group}, {links}', states: {}, links: { one: '1 link', other: '{n} links' }, linked: 'Linked to {name}', groups: 'Groups' };
 
 const worlds = new WeakMap(), hands = new Map(); // part -> its world; pointerId -> { part, x, y, … }
 let tapped = false, ids = 0;
@@ -64,23 +66,38 @@ function lay(w) {
   }
 }
 
+/** A link as an arc over the ball: 16 pieces of the great circle from one place to the other, highest in the middle. */
+function arcOf(w, i, j) {
+  const [ax, ay, az] = w.at.subarray(3 * i, 3 * i + 3), [bx, by, bz] = w.at.subarray(3 * j, 3 * j + 3), a = Math.acos(clamp(ax * bx + ay * by + az * bz, -1, 1)), s = Math.sin(a), line = new Float32Array(3 * PIECES + 3);
+  for (let k = 0; k <= PIECES; k++) { const t = k / PIECES, p = s < 1e-4 ? 1 - t : Math.sin((1 - t) * a) / s, q = s < 1e-4 ? t : Math.sin(t * a) / s, l = 1 + LIFT * Math.sin(Math.PI * t) * Math.min(1, a); line.set([(ax * p + bx * q) * l, (ay * p + by * q) * l, (az * p + bz * q) * l], 3 * k); }
+  return line;
+}
+
 // ---- data ----
-/** The points, their links and their groups. The same call again with other data: what is chosen stays, when it is still there. */
-export function fill(part, { points, links = [], groups: list = [], words = {} }) {
+const STATES = ['full', 'ring', 'dashed', 'hole'];
+/** The points, their links and their groups. The same call again with other data: what is chosen stays, when it is still there.
+    scale: 'log': the size of a named point is an amount, and ten times as much is always the same step. A named point can have a state: full, ring, dashed or hole. */
+export function fill(part, { points, links = [], groups: list = [], words = {}, scale = '' }) {
   const was = worlds.get(part), n = points.length, index = new Map(points.map((p, i) => [p.id, i])), groups = list.map(g => ({ ...g }));
   for (const { group } of points) if (!groups.some(g => g.id === group)) groups.push({ id: group, name: String(group) });
   const F = k => new Float32Array(n * k), w = {
-    part, points, n, index, groups, words: { ...WORDS, ...words }, at: F(3), size: F(1), late: F(1), degree: F(1), wide: F(1), high: 16, near: new Uint8Array(n), group: Uint8Array.from(points, p => groups.findIndex(g => g.id === p.group)),
+    part, points, n, index, groups, words: { ...WORDS, ...words }, at: F(3), size: F(1), state: new Uint8Array(n), late: F(1), degree: F(1), wide: F(1), high: 16, near: new Uint8Array(n), group: Uint8Array.from(points, p => groups.findIndex(g => g.id === p.group)),
     ties: points.map(() => []), off: new Set(groups.flatMap((g, i) => was?.groups[[...was.off].find(o => was.groups[o].id === g.id)] ? [i] : [])),
-    q: was?.q ?? norm([0.12, -0.3, 0, 1]), v: [0, 0], zoom: was?.zoom ?? 1, goal: was?.goal ?? 1, back: 1, flight: null, chosen: -1, active: -1, since: 0, dim: 0, opened: was?.opened ?? null, last: 0, W: 0, H: 0, rest: was?.rest ?? false, inView: seen.get(part) ?? false, asked: 0, slow: 0, cost: 0, frames: 0, tied: [], tags: new Map(), sides: new Map(), shown: [],
+    q: was?.q ?? norm([0.12, -0.3, 0, 1]), v: [0, 0], zoom: was?.zoom ?? 1, goal: was?.goal ?? 1, back: 1, flight: null, chosen: -1, active: -1, since: 0, dim: 0, opened: was?.opened ?? null, last: 0, W: 0, H: 0, rest: was?.rest ?? false, inView: seen.get(part) ?? false, asked: 0, slow: 0, cost: 0, frames: 0, tied: [], tags: new Map(), sides: new Map(), shown: [], arcs: [], over: -1, tip: null, plates: new Map(), wides: new Map(), spot: spots.get(part) ?? null,
   };
   for (const [a, b, weight = 1, word = ''] of links) { const i = index.get(a), j = index.get(b); if (i === undefined || j === undefined || i === j) continue; w.ties[i].push({ to: j, weight, word }); w.ties[j].push({ to: i, weight, word }); }
   for (const [i, t] of w.ties.entries()) { t.sort((a, b) => b.weight - a.weight || a.to - b.to); w.degree[i] = t.length; }
-  points.forEach((p, i) => { w.size[i] = p.named ? Math.min(6, 1.15 + Math.sqrt(p.size ?? w.degree[i]) * 0.4) : 0.95; });
+  const amounts = points.flatMap(p => p.named && p.size > 0 ? [Math.log(p.size)] : []), least = amounts.reduce((a, b) => Math.min(a, b), Infinity), most = amounts.reduce((a, b) => Math.max(a, b), -Infinity);
+  const large = (p, i) => scale === 'log' ? 1.5 + 4.5 * (p.size > 0 ? most > least ? (Math.log(p.size) - least) / (most - least) : 0.5 : 0) : Math.min(6, 1.15 + Math.sqrt(p.size ?? w.degree[i]) * 0.4);
+  // a form needs room: a point with a state is never the smallest
+  points.forEach((p, i) => { const state = p.named ? Math.max(0, STATES.indexOf(p.state)) : 0; w.state[i] = state; w.size[i] = p.named ? Math.max(large(p, i), state && 4) : 0.95; });
   w.named = points.flatMap((p, i) => p.named ? [i] : []).sort((a, b) => w.size[b] - w.size[a] || w.degree[b] - w.degree[a] || a - b);
   w.ball = ball(w);
   worlds.set(part, w);
   lay(w);
+  w.arched = part.hasAttribute('data-arcs');
+  if (w.arched) w.arcs = links.flatMap(([a, b, weight = 1, word]) => { const i = index.get(a), j = index.get(b); return word && i !== undefined && j !== undefined && i !== j ? [{ i, j, weight }] : []; }).sort((a, b) => b.weight - a.weight).slice(0, ARCS[0]).map(a => ({ ...a, line: arcOf(w, a.i, a.j), lit: false }));
+  part.removeAttribute('data-over');
   dressed(w, was);
   eyes.observe(part);
   if (!lookOf(part)) dress(part, {});
@@ -101,7 +118,7 @@ function dressed(w, was) {
 
 // ---- the list: the named points, or the chosen one and its links. It is what the ball shows, for the keys and a screen reader ----
 const linksOf = (w, i) => said(w.words.links[(w.plural ??= new Intl.PluralRules(w.words.lang)).select(w.degree[i])] ?? w.words.links.other, { n: w.degree[i] });
-const wordsOf = (w, i) => ({ name: w.points[i].name, group: w.groups[w.group[i]].name, links: linksOf(w, i) });
+const wordsOf = (w, i) => ({ name: w.points[i].name, group: w.groups[w.group[i]].name, links: linksOf(w, i) }), withState = (w, i, text) => { const state = w.words.states?.[STATES[w.state[i]]]; return state ? `${text}, ${state}` : text; };
 const isIn = (w, i) => !w.off.has(w.group[i]);
 /** The links of the chosen point that are drawn, the strongest first, and what they leave bright. */
 function tied(w) { w.near.fill(0); w.tied = w.chosen < 0 ? [] : w.ties[w.chosen].filter(t => isIn(w, t.to)).slice(0, LINKS); if (w.chosen >= 0) w.near[w.chosen] = 1; for (const t of w.tied) w.near[t.to] = 1; const to = w.tied.map(t => t.to); w.firsts = [...to.filter(i => w.ball.named[i]), ...to.filter(i => !w.ball.named[i])]; }
@@ -113,7 +130,7 @@ function listed(w) {
   set(list, 'aria-label', w.chosen < 0 ? w.part.getAttribute('aria-label') ?? '' : said(words.linked, wordsOf(w, w.chosen)));
   w.list = w.chosen < 0 ? w.named.filter(i => isIn(w, i)) : [w.chosen, ...w.tied.map(t => t.to)];
   const word = new Map(w.chosen < 0 ? [] : w.tied.map(t => [t.to, t.word]));
-  list.replaceChildren(...w.list.map(i => { const by = { ...wordsOf(w, i), word: word.get(i) }; return option(i, said(by.word ? words.link : words.point, by)); }));
+  list.replaceChildren(...w.list.map(i => { const by = { ...wordsOf(w, i), word: word.get(i) }; return option(i, withState(w, i, said(by.word ? words.link : words.point, by))); }));
   if (!w.list.includes(w.active)) w.active = w.chosen;
   here(w);
 }
@@ -129,7 +146,7 @@ function choose(w, i, fly = true) {
   if (w.chosen < 0) { w.back = w.goal; w.title = named(w.part, 'title')?.textContent; w.note = named(w.part, 'note')?.textContent; }
   w.chosen = w.active = i; w.since = null; tied(w);
   set(w.part, 'data-chosen', w.points[i].id);
-  write(named(w.part, 'title'), w.points[i].name); write(named(w.part, 'note'), said(w.words.note, wordsOf(w, i)));
+  write(named(w.part, 'title'), w.points[i].name); write(named(w.part, 'note'), withState(w, i, said(w.words.note, wordsOf(w, i))));
   if (fly) { flyTo(w, i, FLIGHT); w.goal = w.W < 600 ? clamp(w.goal, 1, 1.15) : Math.max(w.goal, 1.25); }
   listed(w); paint(w.part);
 }
@@ -163,7 +180,7 @@ export const chosen = part => { const w = worldOf(part); return w.chosen < 0 ? n
 // ---- what a look gets: the ball of this moment. x, y, r, alpha, z, group of each point; order: from the back to the front, `first` is the first one in front ----
 function ball(w) {
   const { n } = w, F = () => new Float32Array(n), v = new Float32Array(3), o = {
-    g: null, W: 0, H: 0, k: 1, R: 0, zoom: 1, dim: 0, born: 1, slow: 0, still: false, held: false, m: new Float32Array(9), n, x: F(), y: F(), z: F(), r: F(), alpha: F(), group: w.group, groups: w.groups, near: w.near, order: new Uint32Array(n), count: 0, first: 0, chosen: -1, active: -1, links: [], rings: [], sheets: {}, named: Uint8Array.from(w.points, p => +!!p.named), v,
+    g: null, W: 0, H: 0, k: 1, R: 0, zoom: 1, dim: 0, born: 1, slow: 0, still: false, held: false, m: new Float32Array(9), n, x: F(), y: F(), z: F(), r: F(), alpha: F(), group: w.group, groups: w.groups, near: w.near, state: w.state, cx: 0, cy: 0, small: 0, hush: 1, order: new Uint32Array(n), count: 0, first: 0, chosen: -1, active: -1, links: [], rings: [], sheets: {}, named: Uint8Array.from(w.points, p => +!!p.named), v,
     /** The colours of the look: a custom property as it is on the canvas; the number of the colour of a group, and that colour (--r1 and on); a colour as three numbers. */
     ink: name => o.inks[name] ??= o.style.getPropertyValue(name).trim(), role: g => w.groups[g].role ?? g + 1, hue: g => o.ink(`--r${o.role(g)}`), rgb: name => parts(o.ink(name)), word: colour => { const [a, b, c] = parts(colour); return c << 16 | b << 8 | a; }, map: (...a) => map(w, ...a), make: (id, work) => make(w, id, work),
     /** Where a point lies on the ball: x, y, z of the ball itself, that never change. */
@@ -211,6 +228,18 @@ function ball(w) {
         }
       });
     },
+    /** The state of a point as its form, a path that is filled: the whole form, a ring, a dashed ring, or the form with a hole. kind: 0 a disc, 1 to 5 the forms of sign(). */
+    form(g, i, x, y, r, kind = 0, state = w.state[i]) {
+      const line = EDGES[kind], put = (k, q, first) => { const [a, b] = line[(k + 24) % 24]; g[first ? 'moveTo' : 'lineTo'](x + a * r * q, y + b * r * q); }, inner = state === 3 ? Math.max(0.38, Math.min(0.5, 1.6 / r)) : Math.max(0.3, 1 - Math.max(1.6, r * 0.32) / r);
+      if (!state && !kind) { g.moveTo(x + r, y); g.arc(x, y, r, 0, TAU); return; }
+      if (state === 2) { for (let d = 0; d < 24; d += 6) { for (let k = -2; k <= 2; k++) put(d + k, 1, k === -2); for (let k = 2; k >= -2; k--) put(d + k, inner); g.closePath(); } return; }
+      for (let k = 0; k < 24; k++) put(k, 1, !k); g.closePath();
+      if (state) { for (let k = 24; k > 0; k--) put(k, inner, k === 24); g.closePath(); }
+    },
+    /** The number of the form of a point's group, for form(). */
+    kindOf: i => (o.role(w.group[i]) - 1) % 6,
+    /** The quiet arcs as one path: each link with a word whose ends are neither chosen nor pointed at. front: the parts of them before the ball, or behind it. Draw what is behind weaker, and both times b.hush. A ball in a corner has none. */
+    quiet(g, front) { let left = ARCS[o.slow]; if (o.small > 0.5) return; for (const a of w.arcs) { if (a.lit || !isIn(w, a.i) || !isIn(w, a.j)) continue; o.line(g, a.line, front); if (!--left) break; } },
     /** The sign of a group, as a path: a disc, a square, a triangle, a diamond, a cross, a hexagon. For a look with few colours; sphere.css has the same six as --sign. */
     sign(g, group, x, y, r) {
       const kind = (o.role(group) - 1) % 6;
@@ -231,6 +260,7 @@ function ball(w) {
     },
     /** A link as a path: a bow over the ball from the chosen point, as far as it has grown. It comes down to the ball at the edge, so that a link to the far side ends there and not in the air. front: the part that the ball does not hide. */
     bow(g, link, front) {
+      if (link.line) return o.line(g, link.grown < 1 ? piece(link.line, link.grown) : link.line, front);
       const { R } = o, [ax, ay, az] = link.from, [bx, by, bz] = link.to, d = clamp(ax * bx + ay * by + az * bz, -1, 1), a = Math.acos(d), s = Math.sin(a) || 1, high = 0.05 + 0.17 * a / Math.PI, steps = Math.max(3, Math.ceil(STEPS * Math.min(1, a / 1.6 + 0.2)));
       let on = false;
       for (let j = 0; j <= steps; j++) {
@@ -273,7 +303,11 @@ function stamp(size, fx, fy) {
   if (!own) { const l = size / 4, X = fx / 4 + 0.125, Y = fy / 4 + 0.125, n = Math.ceil(l + 1), list = []; for (let y = -n; y <= n; y++) for (let x = -n; x <= n; x++) { const near = Math.min(1, l + 0.5 - Math.hypot(x + 0.5 - X, y + 0.5 - Y)); if (near > 0.02) list.push(x, y, Math.round(near * 255)); } stamps.set(key, own = Int16Array.from(list)); }
   return own;
 }
+/** The first piece of a line: as far as it has grown. */
+function piece(line, grown) { const far = grown * (line.length / 3 - 1), whole = Math.floor(far), t = far - whole, some = Float32Array.from(line.subarray(0, 3 * whole + 6)); for (let k = 0; k < 3; k++) some[3 * whole + 3 + k] = line[3 * whole + k] + (line[3 * whole + 3 + k] - line[3 * whole + k]) * t; return some; }
 const SIGNS = [[], [[-0.88, -0.88], [0.88, -0.88], [0.88, 0.88], [-0.88, 0.88]], [[0, -1.1], [1.1, 0.8], [-1.1, 0.8]], [[0, -1.25], [1.25, 0], [0, 1.25], [-1.25, 0]], [[-0.4, -1.2], [0.4, -1.2], [0.4, -0.4], [1.2, -0.4], [1.2, 0.4], [0.4, 0.4], [0.4, 1.2], [-0.4, 1.2], [-0.4, 0.4], [-1.2, 0.4], [-1.2, -0.4], [-0.4, -0.4]], [[0.55, -0.95], [1.1, 0], [0.55, 0.95], [-0.55, 0.95], [-1.1, 0], [-0.55, -0.95]]];
+// the forms as 24 places on their edge, from corner to corner: so each can be a ring, and a dashed one
+const EDGES = SIGNS.map(form => form.length ? form.flatMap(([a, b], j) => { const [c, d] = form[(j + 1) % form.length], n = 24 / form.length; return Array.from({ length: n }, (_, k) => [a + (c - a) * k / n, b + (d - b) * k / n]); }) : Array.from({ length: 24 }, (_, k) => [Math.cos(k / 24 * TAU), Math.sin(k / 24 * TAU)]));
 const read = new Map();
 /** A colour as red, green and blue, 0 to 255. */
 function parts(text) {
@@ -314,7 +348,7 @@ function step(w, now, dt, calm) {
     w.v = w.v.map(v => v * 0.955 ** (dt * 60));
   } else if (!held) w.v = [0, 0];
   // it turns by itself: not under a hand, not while the arrows are on it, not after a tap that said so
-  w.turns = !calm && !w.rest && !held && !w.part.hasAttribute('data-focus') && w.part.dataset.turn !== 'off';
+  w.turns = !calm && !w.rest && !held && w.over < 0 && !w.part.hasAttribute('data-focus') && w.part.dataset.turn !== 'off';
   if (w.turns && !w.flight) w.q = norm(times(axis(0, 1, 0, (w.chosen < 0 ? 0.05 : 0.012) * dt), w.q));
   w.zoom = calm || Math.abs(w.goal - w.zoom) < 0.002 ? w.goal : w.zoom + (w.goal - w.zoom) * (1 - Math.exp(-dt * 3.2));
   const dim = +(w.chosen >= 0);
@@ -322,7 +356,7 @@ function step(w, now, dt, calm) {
   return { held, moves: !!w.flight || Math.hypot(...w.v) > 2e-5 || w.turns || w.zoom !== w.goal || w.dim !== dim };
 }
 function project(w, now, calm) {
-  const { ball: b, n, at, size, late, group, off } = w, { m, x, y, z, r, alpha, near, named } = b, { R } = b, scale = Math.sqrt(w.zoom), shown = calm ? 1 : (now - w.opened) / SHOW, opening = shown < 1, dim = 1 - 0.86 * w.dim;
+  const { ball: b, n, at, size, late, group, off } = w, { m, x, y, z, r, alpha, near, named } = b, { R } = b, scale = Math.sqrt(w.spot ? w.zoom + (R / b.R1 - w.zoom) * Math.min(1, w.spot.q * 2) : w.zoom), shown = calm ? 1 : (now - w.opened) / SHOW, opening = shown < 1, dim = 1 - 0.86 * w.dim;
   for (let i = 0, j = 0; i < n; i++, j += 3) {
     const a = at[j], c = at[j + 1], d = at[j + 2], Z = m[6] * a + m[7] * c + m[8] * d, born = opening ? out(clamp((shown - late[i] * 0.55) / 0.45, 0, 1)) : 1;
     x[i] = (m[0] * a + m[1] * c + m[2] * d) * R * born; y[i] = -(m[3] * a + m[4] * c + m[5] * d) * R * born; z[i] = Z;
@@ -342,15 +376,24 @@ function project(w, now, calm) {
   for (let d = 0; d < BINS; d++) { const c = fill[d]; if (d === BINS / 2) first = sum; fill[d] = sum; sum += c; }
   for (let i = 0; i < n; i++) if (!skip(i)) b.order[fill[drawer(z[i])]++] = i;
   b.count = count; b.first = first; b.born = clamp(shown, 0, 1);
+  b.hush = clamp((shown - 0.6) / 0.4, 0, 1) * (1 - 0.6 * w.dim) * Math.max(0, 1 - 2 * b.small); // the quiet arcs come when the points are there, and step back for a choice
   return opening;
 }
+/** The point that a mouse or the arrows are at: its arcs are strong too. */
+const pointed = w => !w.arched ? -1 : w.over >= 0 && isIn(w, w.over) ? w.over : w.part.hasAttribute('data-focus') && w.active !== w.chosen ? w.active : -1;
 function tie(w, now, calm) {
-  const { ball: b } = w, c = w.chosen;
+  const { ball: b } = w, c = w.chosen, p = pointed(w);
   b.links.length = 0; b.rings.length = 0;
+  if (w.tip?.i !== p) w.tip = p < 0 ? null : { i: p, at: now };
+  for (const a of w.arcs) a.lit = c >= 0 && (a.i === c || a.j === c) || p >= 0 && (a.i === p || a.j === p);
+  const place = i => [...b.turn(w.at[3 * i], w.at[3 * i + 1], w.at[3 * i + 2])];
+  /** The links of one point, each as far as it has grown. An arc grows from the point, all at the same time; a link with no word is a bow, one after the other. */
+  const grow = (i, ties, age) => { const from = place(i); ties.forEach((t, j) => { const arc = w.arched && !!t.word, grown = out(clamp(arc ? age / ARC : (age - j * AFTER) / GROW, 0, 1)); if (grown > 0) b.links.push({ i: t.to, of: i, weight: t.weight, word: t.word, group: w.group[t.to], grown, from, to: place(t.to), line: arc ? t.line ??= arcOf(w, i, t.to) : null }); }); };
+  if (p >= 0) grow(p, w.ties[p].filter(t => t.word && t.to !== c && isIn(w, t.to)).slice(0, LINKS), calm ? Infinity : now - w.tip.at);
   if (c < 0) return;
   w.since ??= now;
-  const age = calm ? Infinity : now - w.since, place = i => [...b.turn(w.at[3 * i], w.at[3 * i + 1], w.at[3 * i + 2])], from = place(c);
-  w.tied.slice(0, [LINKS, 60, 40, 28][w.slow]).forEach((t, j) => { const grown = out(clamp((age - j * AFTER) / GROW, 0, 1)); if (grown > 0) b.links.push({ i: t.to, weight: t.weight, group: w.group[t.to], grown, from, to: place(t.to) }); });
+  const age = calm ? Infinity : now - w.since;
+  grow(c, w.tied.slice(0, [LINKS, 60, 40, 28][w.slow]), age);
   for (const p of calm ? [0.35] : age < RING / 2 ? [age / RING] : [age / RING % 1, (age / RING + 0.5) % 1]) b.rings.push({ r: b.r[c] + 3 + p * 26, alpha: (1 - p) * 0.7 });
 }
 /** How wide a name is, asked for all new ones at once. */
@@ -365,32 +408,76 @@ function measure(w, list) {
   for (const t of tags) t.remove();
 }
 function name(w) {
-  const { ball: b, part } = w, box = named(part, 'names'), { W, H } = b, must = new Set([w.chosen, part.hasAttribute('data-focus') ? w.active : -1]);
+  const { ball: b, part, spot } = w, box = named(part, 'names'), { W, H } = w, midX = W / 2 + b.cx, midY = H / 2 + b.cy, tip = w.tip?.i ?? -1, must = new Set([w.chosen, part.hasAttribute('data-focus') ? w.active : -1, tip]);
   if (!box) return;
+  // on its way to the corner the ball has no names
+  if (spot && spot.q >= SEEN) { if (box.firstChild) { box.replaceChildren(); w.tags.clear(); w.plates.clear(); } return; }
   for (const i of must) if (i < 0 || b.z[i] < -0.05) must.delete(i);
-  const list = [...must], most = w.chosen < 0 ? NAMES : NEAR + 1;
-  if (b.born === 1) for (const i of w.chosen < 0 ? w.named : w.firsts) { if (list.length >= most + 14) break; if (isIn(w, i) && b.z[i] > (w.chosen < 0 ? 0.3 : 0.05) && !must.has(i)) list.push(i); }
+  const list = [...must], most = w.chosen < 0 ? NAMES : (w.arched ? BESIDE : NEAR) + 1;
+  if (b.born === 1) for (const i of tip >= 0 ? new Set([...w.ties[tip].filter(t => t.word).map(t => t.to), ...w.chosen < 0 ? w.named : w.firsts]) : w.chosen < 0 ? w.named : w.firsts) { if (list.length >= most + 14) break; if (isIn(w, i) && b.z[i] > (w.chosen < 0 ? 0.3 : 0.05) && !must.has(i)) list.push(i); }
   measure(w, list);
-  const placed = [], high = w.high;
+  // the name of what is chosen stands on the side to which fewer of its arcs go: the arcs have words too
+  const from = w.chosen >= 0 ? w.chosen : tip, sum = b.links.reduce((n, l) => l.of === from && l.line ? n + Math.sign(b.x[l.i] - b.x[from]) : n, 0), lean = Math.abs(sum) > 0 ? sum : 0;
+  // what the app keeps free: no name goes there
+  const placed = [], high = w.high, meets = (x, y, wide, tall) => placed.some(p => x < p.x + p.wide + 6 && x + wide + 6 > p.x && y < p.y + Math.max(15, p.tall) && p.y < y + Math.max(15, tall));
+  if (spot?.keep) placed.push({ i: -1, ...spot.keep });
+  // the strongest arcs have their words before the other names take the room; the rest of the words comes after the names
+  const words = new Set();
+  let count = 0, said = !w.arched;
   for (const i of list) {
-    if (placed.length >= most && !must.has(i)) break;
-    const X = W / 2 + b.x[i], Y = H / 2 + b.y[i], r = b.r[i] + (i === w.chosen ? 15 : 6), own = i === w.chosen && w.large, wide = own ? own.wide : w.wide[i], tall = own ? own.high : high, sides = [X + r, X - r - wide];
+    if (!said && !must.has(i)) { said = true; say(w, box, placed, meets, midX, midY, words, FIRST); }
+    if (count >= most && !must.has(i)) break;
+    const X = midX + b.x[i], Y = midY + b.y[i], r = b.r[i] + (i === w.chosen ? 15 : 6), own = i === w.chosen && w.large, wide = own ? own.wide : w.wide[i], tall = own ? own.high : high, sides = [X + r, X - r - wide];
+    if (w.arched && i === from) { if (lean) w.sides.set(i, +(lean > 0)); }
     if (w.sides.get(i) === 1) sides.reverse();
     let to = sides.find(x => x >= 4 && x + wide <= W - 4), y = Y - tall / 2;
     if (must.has(i)) { to ??= clamp(sides[0], 4, W - 4 - wide); y = clamp(y, 2, H - tall - 2); } else if (y < 2 || y > H - tall - 2) to = undefined;
-    if (to === undefined || placed.some(p => to < p.x + p.wide + 6 && to + wide + 6 > p.x && y < p.y + Math.max(15, p.tall) && p.y < y + Math.max(15, tall))) continue;
+    if (to === undefined || meets(to, y, wide, tall)) continue;
     w.sides.set(i, +(to < X));
     placed.push({ i, x: to, y, wide, tall });
+    count++;
   }
   for (const [i, tag] of w.tags) if (!placed.some(p => p.i === i)) { tag.remove(); w.tags.delete(i); }
   for (const { i, x, y } of placed) {
+    if (i < 0) continue;
     let tag = w.tags.get(i);
     if (!tag) { tag = document.createElement('span'); tag.textContent = w.points[i].name; tag.dataset.id = i; tag.dataset.role = b.role(w.group[i]); w.tags.set(i, tag); box.append(tag); }
     tag.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
     tag.toggleAttribute('data-chosen', i === w.chosen);
   }
+  if (w.arched) { say(w, box, placed, meets, midX, midY, words, w.W < 600 ? 6 : 10); for (const [key, { el }] of w.plates) if (!words.has(key)) { el.remove(); w.plates.delete(key); } }
   const mark = named(part, 'mark'), on = part.hasAttribute('data-focus') && w.active >= 0;
-  if (mark) { mark.toggleAttribute('data-on', on); if (on) mark.style.transform = `translate(${(W / 2 + b.x[w.active]).toFixed(1)}px,${(H / 2 + b.y[w.active]).toFixed(1)}px)`; }
+  if (mark) { mark.toggleAttribute('data-on', on); if (on) mark.style.transform = `translate(${(midX + b.x[w.active]).toFixed(1)}px,${(midY + b.y[w.active]).toFixed(1)}px)`; }
+}
+// the pieces of an arc from its middle out: near the edge of the ball the middle is seen beside the end, so what is seen as the middle is a few pieces further in
+const NEARLY = [8, 7, 9, 6, 10, 5, 11];
+/** The word of each strong arc on a small plate at its middle, when the arc has come so far. Where a name or another plate is, there is none. */
+function say(w, box, placed, meets, midX, midY, now, most) {
+  const { ball: b } = w, some = b.links.filter(l => l.line && l.grown > 0.5), fresh = [...new Set(some.map(l => l.word))].filter(t => !w.wides.has(t));
+  if (fresh.length) {
+    const all = fresh.map(t => { const el = Object.assign(document.createElement('span'), { textContent: t }); el.dataset.word = ''; return el; });
+    box.append(...all);
+    all.forEach((el, j) => w.wides.set(fresh[j], [el.offsetWidth || 1, el.offsetHeight || 16]));
+    for (const el of all) el.remove();
+  }
+  // the two ends of its arc are free too, and what is chosen
+  const free = (i, x, y, wide, tall) => { const X = midX + b.x[i], Y = midY + b.y[i], r = b.r[i] + (i === w.chosen ? 15 : 4); return b.z[i] < 0 || X + r < x || X - r > x + wide || Y + r < y || Y - r > y + tall; };
+  for (const l of some) {
+    if (now.size >= most) break;
+    const key = `${l.of} ${l.i}`;
+    if (now.has(key)) continue;
+    const was = w.plates.get(key), [wide, tall] = w.wides.get(l.word);
+    for (const k of was ? [was.at, ...NEARLY] : NEARLY) {
+      const [X, Y, Z] = b.turn(l.line[3 * k], l.line[3 * k + 1], l.line[3 * k + 2]), x = midX + X * b.R - wide / 2, y = midY - Y * b.R - tall / 2;
+      if (Z < 0.05 || x < 4 || y < 2 || x + wide > w.W - 4 || y + tall > w.H - 2 || meets(x, y, wide, tall) || !free(l.of, x, y, wide, tall) || !free(l.i, x, y, wide, tall) || w.chosen >= 0 && !free(w.chosen, x, y, wide, tall)) continue;
+      let el = was?.el;
+      if (!el) { el = Object.assign(document.createElement('span'), { textContent: l.word }); el.dataset.word = ''; el.dataset.role = b.role(l.group); box.append(el); }
+      el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+      w.plates.set(key, { el, at: k }); now.add(key);
+      placed.push({ i: -1, x, y, wide, tall });
+      break;
+    }
+  }
 }
 /** Less is drawn when frames come late, and all of it again when there is time or the ball is at rest. */
 function pace(w, gap, cost) {
@@ -407,13 +494,21 @@ const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   // Safari says 0 for a moment when a tile that was left out comes into view: asked again, for a second
   if (!W || !H) { w.last = 0; return w.inView && ++w.asked < 60; }
   w.asked = 0;
+  const { spot } = w;
+  // a small ball in a corner goes a hair in each frame: a few pictures in a second are enough
+  if (spot?.q === 1 && !spot.moving && !w.fresh && w.last && now - w.last < SLOWLY) return true;
   const begun = performance.now(), calm = still(part), gap = w.last ? now - w.last : 0, b = w.ball;
   w.opened ??= calm ? now - SHOW : now;
   const { moves, held } = step(w, now, Math.min(gap, 50) / 1000, calm);
-  w.last = now; w.W = W;
-  const R0 = Math.min(W * 0.4, H * 0.43, 330), beat = w.turns ? 1 + 0.012 * Math.sin(now * 0.0007) : 1;
-  if (w.grip !== R0) { w.grip = R0; part.style.setProperty('--sphere-grip', `${Math.round(R0 * 2.2)}px`); }
-  Object.assign(b, { W, H, k: Math.min([2, 1.5, 1.25, 1][w.fresh ? 3 : w.slow], devicePixelRatio || 1), R: R0 * w.zoom * beat, R0, zoom: w.zoom, dim: w.dim, chosen: w.chosen, active: w.active, still: calm, held: held > 0, slow: w.slow });
+  w.last = now; w.W = W; w.H = H;
+  const R1 = radius(W, H), R0 = spot ? R1 + (spot.r - R1) * spot.q : R1, cx = spot?.x ?? 0, cy = spot?.y ?? 0, beat = w.turns ? 1 + 0.012 * Math.sin(now * 0.0007) : 1;
+  // how near a hand has brought it is gone before the ball is half on its way: there the two pass each other
+  const real = spot ? R0 + R1 * (w.zoom * beat - 1) * Math.max(0, 1 - 2 * spot.q) : R0 * w.zoom * beat;
+  // a ball that is far off is a large one, seen small: its lines get thin with it. A look that stands on whole dots says `whole`, and gets b.small instead
+  const small = spot ? clamp((spot.q - SEEN) / (1 - SEEN), 0, 1) : 0, far = on.look.whole ? 1 : 1 + (FAR - 1) * small, R = real * far;
+  if (w.grip !== R1) { w.grip = R1; part.style.setProperty('--sphere-grip', `${Math.round(R1 * 2.2)}px`); }
+  // W and H are the room round the middle of the ball, to its farther sides
+  Object.assign(b, { W: (W + 2 * Math.abs(cx)) * far, H: (H + 2 * Math.abs(cy)) * far, cx, cy, R1, small, k: Math.min([2, 1.5, 1.25, 1][w.fresh ? 3 : w.slow], devicePixelRatio || 1), R, R0: R0 * far, zoom: w.zoom, dim: w.dim, chosen: w.chosen, active: w.active, still: calm, held: held > 0, slow: w.slow });
   matrix(w);
   const opening = project(w, now, calm);
   tie(w, now, calm);
@@ -422,23 +517,35 @@ const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   if (canvas.height !== py) canvas.height = py;
   const g = b.g ??= canvas.getContext('2d');
   b.style ??= getComputedStyle(canvas); b.inks = {};
-  g.setTransform(b.k, 0, 0, b.k, px / 2, py / 2); g.clearRect(-W, -H, 2 * W, 2 * H); g.globalAlpha = 1;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, px, py); g.setTransform(b.k / far, 0, 0, b.k / far, px / 2 + cx * b.k, py / 2 + cy * b.k); g.globalAlpha = 1;
   // the first frame of a look is a quick one, for a change of look waits for it: less is drawn, and the names come in the next one
   const quick = w.fresh; b.slow = quick ? 3 : w.slow; w.fresh = w.building = false;
   const more = on.look.frame?.(part, b, calm, now);
   if (!quick) name(w);
   pace(w, gap, performance.now() - begun);
-  const goes = moves || opening || more || w.building || quick || (!calm && w.chosen >= 0);
+  const goes = moves || spot?.moving || opening || (w.tip && !calm && now - w.tip.at < ARC + 50) || more || w.building || quick || (!calm && w.chosen >= 0);
   if (!goes) { w.last = 0; if (w.slow && !held) { w.slow = 0; w.frames = 0; return true; } }
   return goes;
 });
 /** Put the drawing of a look on a part: { frame(part, ball, still, now) }. Gives back off(). */
 export function wear(part, look) {
-  const w = worlds.get(part), fresh = () => { if (w) { w.wide.fill(0); w.large = null; w.fresh = true; w.tags.clear(); named(part, 'names')?.replaceChildren(); paint(part); } };
+  const w = worlds.get(part), fresh = () => { if (w) { w.wide.fill(0); w.large = null; w.fresh = true; w.tags.clear(); w.plates.clear(); w.wides.clear(); named(part, 'names')?.replaceChildren(); paint(part); } };
   fresh();
   // a face can still be on its way: then the names are measured again. The question alone makes the browser work out the page, so it waits until the change is over
   setTimeout(() => { const { fonts } = part.ownerDocument; if (part.isConnected && fonts?.status === 'loading') fonts.ready.then(fresh); }, 200);
   return dress(part, look);
+}
+
+// ---- a place that another part gives the ball: two balls in one stage (sphere-swap.js) ----
+const spots = new WeakMap(), SEEN = 0.4, FAR = 2.3; // the way to the corner on which the names are gone; how much larger a small ball is drawn, before it is made small
+/** How large the ball is in a stage of this size, when nobody has brought it near. */
+export const radius = (W, H) => Math.min(W * 0.4, H * 0.43, 330);
+/** Where the ball is: null, or { q, x, y, r, keep, moving }. q: 0 is the ball of the stage, 1 the small one of radius r; x, y: its middle, from the middle of the stage; keep: { x, y, wide, tall } of the stage, where no name goes. No event. */
+export function place(part, spot) {
+  const w = worlds.get(part);
+  if (spot) spots.set(part, spot); else spots.delete(part);
+  part.style.setProperty('--sphere-in', spot ? clamp((SEEN - spot.q) / SEEN, 0, 1).toFixed(3) : 1);
+  if (w) { w.spot = spot; paint(part); }
 }
 
 // ---- a hand ----
@@ -448,7 +555,7 @@ const heard = new WeakSet(), offPart = part => isOff(part) || !worlds.has(part);
 const others = h => [...hands.values()].filter(o => o.part === h.part && o !== h);
 /** The point under a finger: the nearest one in front whose round takes the place, 44 px across or more. */
 function under(w, e) {
-  const box = named(w.part, 'stage').getBoundingClientRect(), { ball: b } = w, X = e.clientX - box.left - box.width / 2, Y = e.clientY - box.top - box.height / 2;
+  const box = named(w.part, 'stage').getBoundingClientRect(), { ball: b } = w, X = e.clientX - box.left - box.width / 2 - b.cx, Y = e.clientY - box.top - box.height / 2 - b.cy;
   let best = -1, far = Infinity;
   for (let i = 0; i < w.n; i++) {
     if (b.z[i] < -0.15 || !isIn(w, i)) continue;
@@ -468,7 +575,13 @@ function lift(e, tap = true) {
   if (h.moved || left.length || h.many) { if (e.timeStamp - h.at > HELD || left.length || h.many) w.v = [0, 0]; } else if (tap) touch(w, e);
   paint(h.part);
 }
+/** The ball gets the keys, and no mark of the focus. */
+function keys(part) { part.removeAttribute('data-focus'); tapped = true; named(part, 'list').focus({ preventScroll: true }); tapped = false; }
+/** A mouse that goes over the ball, with no button: the point under it. */
+function hover(part, i) { const w = worlds.get(part); if (!w || w.over === i) return; w.over = i; part.toggleAttribute('data-over', i >= 0); paint(part); }
 function touch(w, e) {
+  // after a finger the browser sends a mousedown of its own, when the app may have given the focus to something else: so it is given here, before the event
+  if (e.pointerType && e.pointerType !== 'mouse') { keys(w.part); w.keyed = e.timeStamp; }
   const i = under(w, e);
   w.v = [0, 0];
   if (i >= 0) { if (i !== w.chosen) ask(w, i, 'hand'); } else if (w.chosen >= 0) back(w, 'hand'); else { w.rest = !w.rest; w.part.toggleAttribute('data-rest', w.rest); paint(w.part); }
@@ -510,7 +623,7 @@ define(PART, {
     },
     pointermove(e) {
       const h = hands.get(e.pointerId);
-      if (!h) return;
+      if (!h) { const part = e.pointerType === 'mouse' && !e.buttons && partOf(e, PART); if (part && worlds.get(part)?.arched) hover(part, !offPart(part) && named(part, 'stage')?.contains(e.target) ? under(worlds.get(part), e) : -1); return; }
       // Safari sends a move of its own when the page has changed under a pointer that rests: no buttons, the same place
       if (!e.buttons && e.clientX === h.x && e.clientY === h.y) return;
       if (!e.buttons || !h.part.isConnected || offPart(h.part)) return lift(e, false);
@@ -524,6 +637,7 @@ define(PART, {
       if (two.length && w.pinch) w.zoom = w.goal = clamp(w.pinch.goal * Math.hypot(two[0].x - h.x, two[0].y - h.y) / w.pinch.wide, LOW, HIGH);
       paint(h.part);
     },
+    pointerout(e) { const part = partOf(e, PART); if (part && worlds.get(part)?.over >= 0 && !named(part, 'stage')?.contains(e.relatedTarget)) hover(part, -1); },
     pointerup: e => lift(e),
     pointercancel: e => lift(e, false),
     // one that comes late belongs to the tap before
@@ -533,8 +647,7 @@ define(PART, {
       const part = partOf(e, PART);
       if (!part || e.button || offPart(part) || !named(part, 'stage')?.contains(e.target)) return;
       e.preventDefault();
-      part.removeAttribute('data-focus');
-      tapped = true; named(part, 'list').focus({ preventScroll: true }); tapped = false;
+      if (!(e.timeStamp - worlds.get(part).keyed < 900)) keys(part);
     },
     click(e) {
       const part = partOf(e, PART), w = worlds.get(part), group = e.target.closest?.('button[data-group]'), option = e.target.closest?.('[role="option"]');

@@ -122,12 +122,20 @@ def parts_of(ui: Path, name: str) -> list:
 
 
 def read_played(front: Path, names: list) -> dict:
-    """The instruments that a look draws. One that it does not draw stays away in that look. Its CSS has its name, or that of its part, when the look draws all layouts of the part in one file."""
+    """The instruments that a look draws. One that it does not draw stays away in that look. Its CSS has its name, or that of its part, when the look draws all layouts of the part in one file.
+    An instrument that holds another one (the two spheres of sphere-swap) takes the drawing of that one: its CSS comes first, its script when there is no other, and its markup where the look says <div data-el="sphere"></div>."""
     own, sheets, line = front / "instruments", {}, lambda path: re.sub(r"\s*\n\s*", "", path.read_text("utf-8"))
     for n in names:
         sheets[n] = next((f for c in (n, parts_of(front.parents[1], n)[0]) if (f := own / f"{c}.css").exists() and (own / f"{n}.html").exists()), None)
-    return {n: {"html": line(own / f"{n}.html"), "css": small(sheets[n].read_text("utf-8")), "js": (own / f"{n}.js").read_text("utf-8") if (own / f"{n}.js").exists() else ""}
-            for n in names if sheets[n]}
+    held = {n: [c for c in dict.fromkeys(parts_of(front.parents[1], n)[1:]) if c != n and (own / f"{c}.css").exists()] for n in names if sheets[n]}
+    def html(n):
+        text = line(own / f"{n}.html")
+        for c in held[n]:
+            text = text.replace(f'<div data-el="{c}"></div>', line(own / f"{c}.html"))
+        return text
+    def js(n):
+        return next((f.read_text("utf-8") for c in (n, *held[n]) if (f := own / f"{c}.js").exists()), "")
+    return {n: {"html": html(n), "css": small("\n".join([*((own / f"{c}.css").read_text("utf-8") for c in held[n]), sheets[n].read_text("utf-8")])), "js": js(n)} for n in held}
 
 
 def read_look(front: Path, parts: list, check: bool = True, played: list = ()) -> Look:
@@ -258,7 +266,7 @@ def joined(paths: list) -> str:
     for path in paths:
         code = path.read_text("utf-8")
         code = re.sub(r"^import '[./]+(?:[\w-]+/)*[\w-]+\.js';\n", "", code, flags=re.M)
-        code = re.sub(r"^import (\{[^}]*\}) from '[./]+(?:[\w-]+/)*([\w-]+)\.js';", lambda m: f"const {m[1]} = ${m[2].replace('-', '_')};", code, flags=re.M)
+        code = re.sub(r"^import (\{[^}]*\}) from '[./]+(?:[\w-]+/)*([\w-]+)\.js';", lambda m: f"const {m[1].replace(' as ', ': ')} = ${m[2].replace('-', '_')};", code, flags=re.M)
         code = re.sub(r"^import \* as (\w+) from '[./]+(?:[\w-]+/)*([\w-]+)\.js';", lambda m: f"const {m[1]} = ${m[2].replace('-', '_')};", code, flags=re.M)
         names = re.findall(r"^export (?:const|let|function|async function) (\w+)", code, flags=re.M)
         code = re.sub(r"^export ", "", code, flags=re.M)

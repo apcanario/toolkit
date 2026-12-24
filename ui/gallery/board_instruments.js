@@ -8,19 +8,22 @@ import * as grid from './instruments/step-grid.js';
 import * as queue from './instruments/queued-switch.js';
 import * as sphere from './instruments/sphere.js';
 import * as thread from './instruments/thread.js';
+import * as swap from './instruments/sphere-swap.js';
+import * as card from './instruments/picked-card.js';
+import * as rail from './instruments/filter-rail.js';
 import { mount } from './core.js';
-import { diary, garden } from './board_data.js';
+import { beds, cardOf, diary, garden, kitchen, sectionsOf } from './board_data.js';
 import { after, cellsOf, dress, instruments, now, worn } from './board.js';
 import { glide, sound, struck, tone, turned, wake } from './board_sound.js';
 
 const PAUSE = 300; // ms: how long what is out of view waits, as what is under the grid (board.js)
-const section = document.getElementById('instruments'), host = document.getElementById('played'), KINDS = { handpan, 'touch-pad': pad, 'harmony-pad': pad, dial, 'number-drag': dial, fader: dial, 'step-grid': grid, 'queued-switch': queue, sphere, thread }, DATA = new Map([[sphere, garden], [thread, diary]]), filled = new WeakSet();
+const section = document.getElementById('instruments'), host = document.getElementById('played'), KINDS = { handpan, 'touch-pad': pad, 'harmony-pad': pad, dial, 'number-drag': dial, fader: dial, 'step-grid': grid, 'queued-switch': queue, sphere, thread, 'sphere-swap': swap, 'picked-card': card, 'filter-rail': rail }, FIRST = 'rose', DATA = new Map([[sphere, garden], [thread, diary], [swap, () => [beds(), kitchen()]], [card, () => cardOf(beds(), FIRST)], [rail, () => ({ sections: sectionsOf(beds()) })]]), filled = new WeakSet();
 const names = Object.keys(instruments.bare).filter(name => KINDS[name]), root = host?.attachShadow({ mode: 'open' }), boxes = {};
 /** What the look draws on the instrument of a cell, by the name of the cell: two instruments can be one part. It is asked again after a change of the mode: a canvas has the old colours. */
 export const draw = (cell, look) => {
   const name = cell.dataset.cell, own = globalThis.switchboardLooks?.[look]?.[name], part = cell.querySelector('[data-part]'), kind = KINDS[name];
   // a part that shows data gets the garden of the page, one time. Beside each other, in the view of all looks, the balls turn only under a hand
-  if (DATA.has(kind) && !filled.has(part)) { filled.add(part); if (cell.closest('[data-copy]')) part.dataset.turn = 'off'; kind.fill(part, DATA.get(kind)()); }
+  if (DATA.has(kind) && !filled.has(part)) { filled.add(part); if (cell.closest('[data-copy]')) for (const ball of [part, ...part.querySelectorAll('[data-part="sphere"]')]) ball.dataset.turn = 'off'; kind.fill(part, DATA.get(kind)()); }
   if (own) kind.wear(part, own);
 };
 // the colours are properties of the host. A rule for all that is in the tile, as the one of the grid, would cost each change of look 2 ms of styles
@@ -51,8 +54,10 @@ function tick() {
   if (!going.size) { clearInterval(clock); clock = 0; }
 }
 function go(root) { going.set(root, STEPS * BARS); clock ||= setInterval(tick, STEP); }
+/** The card alone on its tile: a near thing is the next one, and a card that a person closed is there again a moment later. */
+function deal(part, { phase, id }) { if (phase === 'go') card.show(part, cardOf(beds(), id)); else if (phase === 'back') setTimeout(() => { if (part.isConnected && card.shown(part) === null) card.fill(part, cardOf(beds(), FIRST)); }, 1500); }
 /** The hits of a root, its fingers on a pad and what a dial says make the sound of the page. A step and a switch let its clock go. */
-export const listen = at => { const id = ++roots; at.addEventListener('partchange', e => { if (DATA.has(KINDS[e.target.closest('[data-cell]').dataset.cell])) return; if ([grid, queue].includes(KINDS[e.target.closest('[data-cell]').dataset.cell])) { if (e.detail.phase !== 'turn') go(at); } else if (e.detail.strength) struck(e.detail); else if (e.detail.phase) glide(`${id} ${e.target.closest('[data-cell]').dataset.cell}`, e.detail); else if (KINDS[e.target.closest('[data-cell]').dataset.cell] === dial) { turned(e.target.dataset.form, e.detail); show(e.target, e.detail.at); } }); };
+export const listen = at => { const id = ++roots; at.addEventListener('partchange', e => { if (e.target.dataset.part === 'picked-card') return deal(e.target, e.detail); if (DATA.has(KINDS[e.target.closest('[data-cell]').dataset.cell])) return; if ([grid, queue].includes(KINDS[e.target.closest('[data-cell]').dataset.cell])) { if (e.detail.phase !== 'turn') go(at); } else if (e.detail.strength) struck(e.detail); else if (e.detail.phase) glide(`${id} ${e.target.closest('[data-cell]').dataset.cell}`, e.detail); else if (KINDS[e.target.closest('[data-cell]').dataset.cell] === dial) { turned(e.target.dataset.form, e.detail); show(e.target, e.detail.at); } }); };
 /** The cell of an instrument, for a copy. */
 export const cellOf = name => boxes[name]?.shadowRoot.querySelector('[data-cell]');
 export const isPlayed = name => names.includes(name);
