@@ -2,7 +2,7 @@
 // `cd ui && npx playwright test front-check-outside`. WebKit: lib-outside.spec.ts, for the job that has that browser.
 import { expect, test } from '@playwright/test';
 import { execFile } from 'node:child_process';
-import { cpSync, existsSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { check, lineFor, sift } from '../front-check.mjs';
@@ -156,8 +156,9 @@ test('through a link to the toolkit the command does the same, and a wrong numbe
 
 test('the starter: each part and each instrument that the board has, with no fault', async ({}, info) => {
   test.setTimeout(120_000);
-  const order = JSON.parse(readFileSync(new URL('../gallery/board.json', import.meta.url), 'utf8'));
-  for (const name of order.instruments.filter((n: string) => existsSync(join(STARTER, 'instruments', `${n}.html`)))) expect(existsSync(join(STARTER, 'instruments', `${name}.html`))).toBe(true);
+  // a standard part that came later has its drawing here too, also when it is not on the board: a new look begins from this folder
+  const bare = readdirSync(new URL('../lib/parts', import.meta.url)).filter(f => /^[\w-]+\.html$/.test(f));
+  expect(bare.filter(f => !existsSync(join(STARTER, 'markup', f)))).toEqual([]);
   const { faults, notes } = await check([STARTER], { all: true, webkit: false });
   expect(faults.map(lineFor)).toEqual([]);
   // a part that came after the starter is told, and is no fault

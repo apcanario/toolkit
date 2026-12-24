@@ -54,7 +54,7 @@ const list = (folder, end) => existsSync(folder) ? readdirSync(folder).filter(n 
 export const groups = () => [
   { name: 'standard parts', files: [join(UI, 'lib', 'lib.css'), ...list(join(UI, 'lib'), '.js')] },
   { name: 'instruments', files: [...list(join(UI, 'lib', 'instruments'), '.css'), join(UI, 'lib', 'core.js'), ...list(join(UI, 'lib', 'instruments'), '.js')] },
-  ...readdirSync(join(UI, 'concepts')).filter(n => existsSync(join(UI, 'concepts', n, 'design', 'tokens.css'))).sort().map(n => ({ name: `look ${n}`, look: n, files: [join(UI, 'concepts', n, 'components.css'), join(UI, 'concepts', n, 'design', 'tokens.css'), ...list(join(UI, 'concepts', n, 'instruments'), '.css'), ...list(join(UI, 'concepts', n, 'instruments'), '.js')] })),
+  ...readdirSync(join(UI, 'concepts')).filter(n => existsSync(join(UI, 'concepts', n, 'design', 'tokens.css'))).sort().map(n => ({ name: `look ${n}`, look: n, files: [join(UI, 'concepts', n, 'components.css'), ...existsSync(join(UI, 'concepts', n, 'extra.css')) ? [join(UI, 'concepts', n, 'extra.css')] : [], join(UI, 'concepts', n, 'design', 'tokens.css'), ...list(join(UI, 'concepts', n, 'instruments'), '.css'), ...list(join(UI, 'concepts', n, 'instruments'), '.js')] })),
 ];
 const read = files => files.map(f => readFileSync(f, 'utf8')).join('\n');
 

@@ -287,9 +287,17 @@ class Look(unittest.TestCase):
         self.assertEqual(take.in_page(':host { a: b } :host([data-mode="dark"]) .x { c: d }'), '[data-cell] { a: b } [data-mode="dark"] [data-cell] .x { c: d }')
         plain = lambda text: re.sub(r"/\*.*?\*/|\s|div:where\(\[data-cell\]\)", "", text, flags=re.S)
         for look in LOOKS:                                           # with all words nothing goes away, and nothing else changes
-            for sheet in [look / "components.css", *(look / "instruments").glob("*.css")]:
+            for sheet in [look / "components.css", look / "extra.css", *(look / "instruments").glob("*.css")]:
                 css = take.apart(take.in_page(sheet.read_text("utf-8")))[1]
                 self.assertTrue(plain(take.begun(css, "div:where([data-cell])", set(re.findall(r"[\w-]+", css)))) == plain(css), sheet)
+
+    def test_a_part_beside_the_switchboard_brings_its_own_sheet_and_no_other_part_does(self):
+        source = take.Clone(take.CLONE, "HEAD")
+        for look in LOOKS:
+            sheet = lambda *parts: take.look_of(look.name, list(parts), source)
+            self.assertIn(".x-tick", sheet("tick-row")["look/look.css"].decode(), look.name)
+            self.assertNotRegex(sheet("button", "tabs")["look/look.css"].decode(), r"\.x-", look.name)
+            self.assertEqual({n for n in sheet("slider") if "markup" in n}, {"look/markup/slider.html", "look/markup/slider-ticks.html"}, look.name)
 
 
 class List(unittest.TestCase):
