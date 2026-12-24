@@ -1,5 +1,11 @@
 # Next
 
+**Data sphere and timeline thread (2026-12-24, step I7):** `ui/lib/instruments/sphere.js`, `thread.js`, page `docs/plans/i7/world.html`.
+- Pedro plays the page on a phone: does the ball feel like the one of rcl, is each ball a thing, and which look is the weakest.
+- rcl can take both with `ui/take.py sphere thread`. Its own code has no list for keys and a screen reader; these have one.
+- The portfolio takes the board again: all files of the board together, `board_data.js` is new.
+- Not seen: a real phone, above all the frames of the ball with 3,000 points (here the browser paints with no graphics card); a screen reader, a pen, Firefox.
+
 **The guides (2026-12-24, steps DS-1 and DS-2):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-2/guides.html`, the table `docs/plans/ds-2/which.md`.
 - DS-3 (the site, in the portfolio) can start: it reads the guides, `which.md` and the first examples.
 - The list of known gaps is empty. A new part (I7, I8, I9) brings its guide, and another guide names it, or rule 7 is red. It also wants a line in `which.md` and a hand in `prove.mjs`. The branch of I7 has the guides of sphere and thread: the one that merges second does this.

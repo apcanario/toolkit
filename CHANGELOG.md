@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 — Step I7: the data sphere and the timeline thread (no version)
+- `ui/lib/instruments/sphere.js` and `thread.js`, with layout, contract and bare markup, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. What the ball is in each look: part 10 of `docs/plans/2026-12-23-components.md`.
+- The guides of the two, with examples that start themselves when they are copied. The cases that they name: `docs/plans/i7/cases.md`.
+- On the switchboard: two more instruments, with the data of a garden (`ui/gallery/board_data.js`). A site that copies the board needs `board_data.js`, `board_build.py`, `board_instruments.js`, `board_compare.js` and `board.json` together.
+- `docs/plans/i7/world.html`: the page for the phone. `docs/plans/i7/faults.mjs`: planted faults, each found.
+
 ## 2026-12-24 — Step DS-2: a guide for each part (no version)
 - 16 more guides: each of the 18 contracts has one. The list of known gaps is empty and stays empty, so rule 7 of `ui/guide-check.mjs` (another guide names the part) is a fault now. A guide with no contract is no longer counted by rule 7 too.
 - 35 new example files beside the guides. The first one of each works when it is copied, and that of an instrument sounds.
