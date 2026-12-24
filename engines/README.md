@@ -15,7 +15,7 @@ Small modules that more than one app needs: behaviour with no look and no data o
 ## The rules
 1. **What it is.** One folder, `engines/<name>/`. A plain module: no build, no package, no look.
 2. **When it may enter.** Two apps have built it, or one app has it and a second needs it now. It worked in an app first. What one app needs stays in that app.
-3. **One form.** JavaScript with JSDoc types. An app with no build and an app with Vite take the same file.
+3. **One form.** JavaScript with JSDoc types. An app with no build and an app with Vite take the same file. The language is ES2020 at the newest, so Chrome 80 (an old WebView) loads each engine: no `||=`, no `.at()`. A newer part of the browser is asked for, never taken for granted.
 4. **Version.** No number for an engine. The lock of the app names one commit of the toolkit and the hash of each file.
 5. **Into an app** only with `ui/take.py`. A copy is never edited in the app.
 6. **An outside package** is never in an engine. An app that must have one keeps it behind one file of its own. What an engine needs from outside, the app gives it as an argument.

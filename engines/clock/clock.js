@@ -22,7 +22,7 @@ export function clock(ctx, { ahead, every }, tick) {
     tick(from, to);
   };
   return {
-    start(at = ctx.currentTime) { next = at; timer ??= setInterval(fill, Math.round(every * 1000)); },
+    start(at = ctx.currentTime) { next = at; if (timer === undefined) timer = setInterval(fill, Math.round(every * 1000)); },
     fill,
     stop() { clearInterval(timer); timer = undefined; },
   };
