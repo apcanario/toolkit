@@ -1,0 +1,16 @@
+# The catalog: the order of the modules, and the editions (the builds of this site, each with its own set of modules).
+title = {{ title | tojson }}
+line = {{ (description or "A new site.") | tojson }}
+language = "en"
+
+# The folders of modules/, in order. One that is not named here comes after them, by name: a new module needs no line.
+order = ["first-steps", "builds"]
+
+# The first edition is the site: `npm run build`, in dist/. Each other one: `python3 tools/build.py --edition short`, in out/short/.
+# A key of an edition goes before the same key above.
+[editions.all]
+modules = "all"
+
+[editions.short]
+title = {{ (title ~ ", short") | tojson }}
+modules = ["first-steps"]
