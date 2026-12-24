@@ -37,9 +37,9 @@ for (const look of LOOKS) test(`${look}: each part alone has the styles of the g
   await page.route('http://copy.test/**', r => r.fulfill({ contentType: 'text/html', body: '<!doctype html><html lang="en"><meta charset="utf-8"><title>x</title>' }));
   const all = Object.entries(pieces(look)) as [string, { html: string; css: string; layout: string; gallery: string }][];
   expect(all.length, '12 parts and the instruments').toBeGreaterThan(12);
-  for (const [form, one] of all) for (const mode of ['light', 'dark']) {
+  for (const [form, one] of all) for (const mode of ['light', 'dark']) for (const open of one.html.includes(' popover') ? [false, true] : [false]) {
     await page.goto('http://copy.test/');
-    const wrong = await page.evaluate(async ([form, one, mode]) => {
+    const wrong = await page.evaluate(async ([one, mode, open]) => {
       const still = '<style>*, *::before, *::after, *::backdrop { transition: none !important; animation: none !important; }</style>', mine = '<h2>A heading</h2><button>A button</button><p>Words</p>';
       const styles = (el: Element, pseudo?: string) => { const s = getComputedStyle(el, pseudo); return Object.fromEntries([...s].map(n => [n, s.getPropertyValue(n)])); };
       document.body.innerHTML = `<style>body { font: 17px serif; color: teal; margin: 0; } main { width: 330px; }</style>${still}<section>${mine}</section>`;
@@ -51,20 +51,20 @@ for (const look of LOOKS) test(`${look}: each part alone has the styles of the g
       const host = document.getElementById('host')!, root = host.attachShadow({ mode: 'open' });
       const high = document.querySelector('main > [data-cell]')!.getBoundingClientRect().height;
       root.innerHTML = `<style>[data-cell] { all: initial; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); height: ${high}px; } [data-cell] > [data-part="toast"] { order: 1; }</style><style>${one.layout}</style><style>${one.gallery}</style>${still}${one.html}`;
+      // the note opens before any style of the copy is read: WebKit keeps an answer of :has(:popover-open) in a shadow root that was read before
+      if (open) for (const at of [document.querySelector('main')!, root]) at.querySelectorAll<HTMLElement>('[popover]').forEach(p => p.showPopover());
       await document.fonts.ready;
       const faults = own().join() === before.join() ? [] as string[] : ['the look reaches the rest of the page'];
-      const open = (at: ParentNode) => { at.querySelectorAll<HTMLElement>('[popover]').forEach(p => p.showPopover()); return [...at.querySelectorAll('[data-cell], [data-cell] *')]; };
       const compare = (a: Element[], b: Element[], when: string) => {
         if (a.length !== b.length || !a.length) faults.push(`${when}: ${a.length} elements and ${b.length}`);
         a.forEach((el, i) => { for (const pseudo of [undefined, '::before', '::after', '::placeholder']) { const x = styles(el, pseudo), y = styles(b[i], pseudo); for (const n in y) if (x[n] !== y[n] && !n.startsWith('--')) faults.push(`${when} <${el.tagName.toLowerCase()} class="${el.getAttribute('class') ?? ''}">${pseudo ?? ''} ${n}: ${x[n]?.slice(0, 80)} and not ${y[n].slice(0, 80)}`); } });
       };
       const [here, there] = [document.querySelector('main')!, root].map(at => [...at.querySelectorAll('[data-cell], [data-cell] *')]);
       // the cell itself has no size of a box in the look: only what is in it is compared
-      compare(here.slice(1), there.slice(1), 'at rest');
-      if (root.querySelector('[popover]')) compare(open(document.querySelector('main')!).slice(1), open(root).slice(1), 'with a note open');
+      compare(here.slice(1), there.slice(1), open ? 'with a note open' : 'at rest');
       return faults;
-    }, [form, one, mode] as const);
-    expect(wrong.slice(0, 5), `${look} ${form} ${mode}`).toEqual([]);
+    }, [one, mode, open] as const);
+    expect(wrong.slice(0, 5), `${look} ${form} ${mode}${open ? ', a note open' : ''}`).toEqual([]);
   }
 });
 
