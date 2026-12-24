@@ -1,0 +1,7 @@
+/* minimal, the radar: thin circles and black discs. The way behind a disc is one unit wide and is cut off square. A mark is an empty square, and one that is on is a full block. A disc that sounds is large and in the one red.
+   From the parts of this look: ../components.css:66-71 ("Switch": the slot and the block), "Slider" (the block behind the index), the unit --bar; ./handpan.css (the black discs). */
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mk { border: 0; background: none; } .mk::before { content: ""; position: absolute; inset: 5px; border: 1.5px solid var(--ink); background: var(--paper); }
+.mk[aria-pressed="true"]::before { inset: 4px; background: var(--ink); }
+.mk:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.page[aria-disabled="true"] { opacity: .4; }

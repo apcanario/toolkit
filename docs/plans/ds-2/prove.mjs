@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The proof of step DS-2, which ui/guide-check.mjs and ui/tests/lib-guides.spec.ts do not have:
 //   1. which.md and the guides say the same: each part that it names is there, and a pair of two that look alike stands in both guides
-//   2. the first example of each part does what it says when it is copied; that of an instrument sounds (the meter: moves)
+//   2. the first example of each part does what it says when it is copied; that of an instrument sounds (the meter: moves; the ball and the thread have no sound)
 //   3. guides.html asks for nothing, is not wider than a phone of 360 px, and each part is live in both looks
 //   node docs/plans/ds-2/prove.mjs [--browser webkit]      VERIFY_CHROMIUM: another Chromium. exit 1: a fault
 import { existsSync, readFileSync } from 'node:fs';
@@ -47,6 +47,8 @@ async function open(markup) {
 }
 const text = (page, at) => page.locator(at).first().textContent();
 const heard = async page => { for (let i = 0; i < 40; i++) { if (await page.evaluate(() => window.loud()) > 0.005) return true; await page.waitForTimeout(25); } return false; };
+/** The same for a sound that comes with a clock: up to 4 s. */
+const soon = async page => { for (let i = 0; i < 4; i++) if (await heard(page)) return true; return false; };
 /** A press at a place of a box, 0 to 1, and a drag to another one. `meanwhile` runs before the finger is up. */
 async function drag(page, at, from, to, meanwhile = async () => {}) {
   const b = await page.locator(at).first().boundingBox(), p = ([x, y]) => [b.x + b.width * x, b.y + b.height * y];
@@ -82,6 +84,12 @@ const DOES = {
   handpan: async p => { await p.click('[value="69"]'); return await heard(p); },
   meter: async p => { await p.click(el('button')); if (!await heard(p)) return false; const at = await p.locator('[data-part="meter"]').evaluate(e => +e.style.getPropertyValue('--peak')); return at > 0.5; },
   'queued-switch': async p => { await p.click(el('switch')); const waits = await text(p, el('state')); await p.waitForFunction(() => document.querySelector('[data-el="switch"]').getAttribute('aria-checked') === 'true', null, { timeout: 4000 }); return waits === 'Next bar' && await text(p, el('state')) === 'On' && await heard(p); },
+  // a tap on the ball needs a point that a hand can find: the option of the list is the same choice
+  sphere: async p => { await p.locator('[role="option"]').first().evaluate(o => o.click()); const name = await text(p, el('title')), drawn = await p.waitForFunction(() => { const c = document.querySelector('canvas'); return c.width !== 300 && c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((v, i) => i % 4 === 3 && v > 0); }, null, { timeout: 2000 }).catch(() => false); return !!drawn && name !== 'Garden' && await p.locator('[data-part="sphere"]').getAttribute('data-chosen') === name.toLowerCase(); },
+  thread: async p => { const year = p.locator('[data-open]').nth(1); await year.click(); const day = p.locator('[data-item]').first(); await day.click(); return await year.getAttribute('aria-expanded') === 'true' && await day.getAttribute('aria-current') === 'true'; },
+  radar: async p => { const turn = () => p.locator(el('mark')).nth(2).getAttribute('aria-pressed'), was = await turn(); await drag(p, el('surface'), [0.96, 0.5], [0.96, 0.5]); return await turn() !== was && await soon(p); },
+  bloom: async p => { const was = await p.inputValue(el('stage')); await drag(p, el('surface'), [0.92, 0.5], [0.92, 0.5]); return await p.inputValue(el('stage')) !== was && await soon(p); },
+  strip: async p => { const words = () => p.locator('li').evaluateAll(all => all.map(li => li.textContent).join(', ')), was = await words(); await p.click('button'); if (!await soon(p)) return false; await p.waitForFunction(was => [...document.querySelectorAll('li')].map(li => li.textContent).join(', ') !== was, was, { timeout: 5000 }); return /Voice 1 [A-G]#?\d/.test(was); },
   'step-grid': async p => { await p.click(`${el('step')} >> nth=1`); const tap = await heard(p); await p.click(el('button')); await p.waitForFunction(() => document.querySelectorAll('[data-now]').length === 3); return tap && await heard(p); },
   'touch-pad': async p => await drag(p, el('surface'), [0.3, 0.9], [0.7, 0.2], () => heard(p)),
 };

@@ -1,0 +1,141 @@
+# What rdr changes to run on radar, bloom and strip of the library, after: python3 <toolkit>/ui/take.py tabs touch-pad radar bloom strip --into lib; git rm -r parts tests/parts.test.mjs
+diff --git a/index.html b/index.html
+index 6e20378..8943ba7 100644
+--- a/index.html
++++ b/index.html
+@@ -10,9 +10,9 @@
+ <meta name="description" content="rdr: rings that play themselves. A self-playing instrument of melody rings, blooming chords, effects and a soft thump.">
+ <!-- Colours and the font stack: tokens.css, built from design/tokens.json (npm run tokens). -->
+ <link rel="stylesheet" href="tokens.css">
+-<link rel="stylesheet" href="parts/instruments/radar.css">
+-<link rel="stylesheet" href="parts/instruments/bloom.css">
+-<link rel="stylesheet" href="parts/instruments/strip.css">
++<link rel="stylesheet" href="lib/instruments/radar.css">
++<link rel="stylesheet" href="lib/instruments/bloom.css">
++<link rel="stylesheet" href="lib/instruments/strip.css">
+ <style>
+ /* Space Mono is bundled (fonts/, SIL Open Font License) so the app needs no network, in the browser or the APK. */
+ @font-face{font-family:"Space Mono";font-weight:400;font-display:swap;src:url(fonts/space-mono-400.woff2) format("woff2")}
+diff --git a/main.js b/main.js
+index fcef71d..fc70dd3 100644
+--- a/main.js
++++ b/main.js
+@@ -8,8 +8,8 @@ import * as W from './saw.js';
+ import { C, PROG, bloomSide, bProgOf, change, derive, reset, start, stop, padNow, padRange, scalePcs, padPitch, hp, turnNow } from './clock.js';
+ import { NAMES, cv, draw, size } from './screen.js';
+ import { radar, pad, bloom, face, lay } from './plate.js';   // the parts that lie on the canvases
+-import { marksOf } from './parts/instruments/radar.js';
+-import { choose } from './parts/instruments/bloom.js';
++import { marksOf } from './lib/instruments/radar.js';
++import { choose } from './lib/instruments/bloom.js';
+ import { fingersOf } from './lib/instruments/touch-pad.js';
+ import './lib/tabs.js';   // the toolkit's behaviour library: arrow keys, one Tab stop, named panels (lib/lock.json)
+ import { mount, set } from './lib/core.js';
+diff --git a/package.json b/package.json
+index 3f326da..f1bd6a0 100644
+--- a/package.json
++++ b/package.json
+@@ -4,7 +4,7 @@
+   "version": "0.1.0",
+   "type": "module",
+   "scripts": {
+-    "test": "node tests/engines.test.mjs && node tests/page.test.mjs && node tests/taken.mjs lib engines && node tests/parts.test.mjs && node tests/types.test.mjs && node tools/tokens.mjs",
++    "test": "node tests/engines.test.mjs && node tests/page.test.mjs && node tests/taken.mjs lib engines && node tests/types.test.mjs && node tools/tokens.mjs",
+     "front": "node tests/front/front.mjs",
+     "gate": "python3 .agent/gate.py run --base origin/main",
+     "tokens": "node tools/tokens.mjs --write",
+diff --git a/plate.js b/plate.js
+index 0f471cb..852f1c2 100644
+--- a/plate.js
++++ b/plate.js
+@@ -1,10 +1,10 @@
+ // Plate. The parts that lie on the two canvases: the radar's marks, the touch pad, the bloom side's stages, the names of the held notes.
+-// A part has the touches, the keys and the words for a screen reader (parts/, lib/instruments/); screen.js draws it, main.js hears it.
++// A part has the touches, the keys and the words for a screen reader (lib/instruments/); screen.js draws it, main.js hears it.
+ // The script makes the elements, not the page: so a page that a cache still holds works with new scripts, and an old script with a new page.
+ import { DEFAULTS as PADS } from './harmony.js';
+ import * as B from './bloom.js';
+ import { C, bp, padNow, turnNow } from './clock.js';
+-import * as bloomPart from './parts/instruments/bloom.js';
++import * as bloomPart from './lib/instruments/bloom.js';
+ const make=html=>{const t=document.createElement('template');t.innerHTML=html;return /** @type {HTMLElement} */(t.content.firstElementChild);};
+ const many=(n,f)=>Array.from({length:n},(_,i)=>f(i+1)).join(''),SURFACE='<div data-el="surface"></div>';
+ const cv=/** @type {HTMLCanvasElement} */(document.getElementById('cv')),sc=document.getElementById('strip');
+@@ -28,6 +28,6 @@ export function face(){for(const [view,part] of /** @type {[string, HTMLElement]
+ export function lay(){
+   const put=()=>{const plate=document.createElement('div');plate.id='plate';cv.before(plate);plate.append(cv,radar,pad,bloom);sc.after(strip);
+     for(const c of [cv,sc]){c.removeAttribute('aria-label');c.setAttribute('aria-hidden','true');}};
+-  const late=['plate.css','parts/instruments/radar.css','parts/instruments/bloom.css','parts/instruments/strip.css'].filter(f=>!document.querySelector(`link[href="${f}"]`));
++  const late=['plate.css','lib/instruments/radar.css','lib/instruments/bloom.css','lib/instruments/strip.css'].filter(f=>!document.querySelector(`link[href="${f}"]`));
+   if(!late.length)return put();
+   Promise.all(late.map(f=>new Promise(done=>{const l=document.createElement('link');l.rel='stylesheet';l.href=f;l.onload=l.onerror=done;document.head.append(l);}))).then(put);}
+diff --git a/screen.js b/screen.js
+index 7866eb8..06d3e84 100644
+--- a/screen.js
++++ b/screen.js
+@@ -5,9 +5,9 @@ import * as H from './harmony.js';
+ import * as B from './bloom.js';
+ import * as S from './sound.js';
+ import { stage } from './engines/stage.js';
+-import * as Radar from './parts/instruments/radar.js';
+-import * as Bloom from './parts/instruments/bloom.js';
+-import * as Strip from './parts/instruments/strip.js';
++import * as Radar from './lib/instruments/radar.js';
++import * as Bloom from './lib/instruments/bloom.js';
++import * as Strip from './lib/instruments/strip.js';
+ import * as Plate from './plate.js';
+ import { C, hp, bp, padNow, turnNow, padRange, scalePcs, padPitch } from './clock.js';
+ export const NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+@@ -41,7 +41,7 @@ function lattice(){const st=W/16;g.strokeStyle='rgba(236,236,241,.035)';g.beginP
+ // A tap on the bloom side: the stage under the finger, and the voice whose line is within 14 px of it (or -1).
+ export function bloomHit(px,py){const {stage,line}=Bloom.hit(Plate.bloom,px,py);return {s:stage,v:line};}
+ // The bloom side: time left to right, pitch bottom to top, one line per voice. The past is bright, the future dim.
+-// The part says where all is (parts/instruments/bloom.js): six stages across, the playhead in the middle.
++// The part says where all is (lib/instruments/bloom.js): six stages across, the playhead in the middle.
+ function drawBloom(view){
+   const {head:x0,y:Y,heights:vs,stages,chosen:sel}=view,now=S.now(),Tn=turnNow(),b=bp(),L=b.stageLaps,n=Math.floor(Tn/L),lag=b.order==='together'?0:b.stagger,gl=B.glideLaps(b)*(1+lag),
+     x=gl>0?Math.min(1,Math.max(0,(Tn-n*L)/gl)):1,ge=x*x*(3-2*x);
+@@ -93,7 +93,7 @@ export function draw(){
+   if(C.view==='pad')drawPad(now);else if(C.view==='bloom')Bloom.draw(Plate.bloom);else Radar.draw(Plate.radar);
+   Strip.draw(Plate.strip);
+ }
+-// The radar: which ring, dot and mark is where and how bright a hit still is comes from the part (parts/instruments/radar.js). A hit lives as long as its note.
++// The radar: which ring, dot and mark is where and how bright a hit still is comes from the part (lib/instruments/radar.js). A hit lives as long as its note.
+ const lifeOf=P=>Math.min(4,Math.max(0.6,P.len));
+ Radar.feed(Plate.radar,()=>{const P=C.P,now=S.now(),Tn=turnNow(),life=lifeOf(P);C.flashes=C.flashes.filter(f=>now-f.at<life);
+   return {w:CW,h:CH,rings:layout(P).map((dots,i)=>dots.map(a=>angle(P,i,Tn,a))),marks:P.bars,hits:C.flashes,time:now,life};});
+diff --git a/tests/front/plants.mjs b/tests/front/plants.mjs
+index 345a134..711943f 100644
+--- a/tests/front/plants.mjs
++++ b/tests/front/plants.mjs
+@@ -118,7 +118,7 @@ export const PLANTS = [
+   { name: 'the ranges of the bloom side keep the old stage', files: main("choose(bloom,C.sel?C.sel.s:-1,C.sel?C.sel.v:-1);", ''), feel: ['bloom: the ranges'] },
+   { name: 'the radar stays for the keys on the bloom side', files: main('  face();', '  '), feel: ['bloom: the keys'] },
+   { name: 'Tab comes back to the first mark, not to the last one used', files: part('radar.js')("!== '0') rove(marksOf(part), mark)", "!== '0') return"), feel: ['radar: the keys'] },
+-  { name: 'the page has lost a style of a part', files: page('<link rel="stylesheet" href="parts/instruments/strip.css">', ''), feel: ['bloom: which line'] },
++  { name: 'the page has lost a style of a part', files: page('<link rel="stylesheet" href="lib/instruments/strip.css">', ''), feel: ['bloom: which line'] },
+   { name: 'a mark has no name', files: plate(' aria-label="Trigger point ${k}"', ''), feel: ['names: the page'] },
+   { name: 'the names of the held notes are old', files: part('strip.js')('was.timer = 0; const data', 'const data'), feel: ['strip:'] },
+   { name: 'Enter on a mark turns it two times', files: part('radar.js')("if (e.key === 'Enter' && e.repeat)", "if (e.key === 'Enter') turn(part, at, 'key'); if (e.key === 'Enter' && e.repeat)"), feel: ['radar: the keys'] },
+diff --git a/tools/build.mjs b/tools/build.mjs
+index fc6c5a8..09d5969 100644
+--- a/tools/build.mjs
++++ b/tools/build.mjs
+@@ -3,5 +3,5 @@
+ import { cpSync, mkdirSync, rmSync } from 'node:fs';
+ rmSync('dist', { recursive: true, force: true });
+ mkdirSync('dist');
+-for (const f of ['index.html', 'main.js', 'tokens.css', 'engine.js', 'harmony.js', 'pulse.js', 'bloom.js', 'clock.js', 'sound.js', 'saw.js', 'screen.js', 'plate.js', 'plate.css', 'parts', 'engines/clock.js', 'engines/haptics.js', 'engines/pitch.js', 'engines/sound-start.js', 'engines/stage.js', 'engines/wake-lock.js', 'lib/core.js', 'lib/tabs.js', 'lib/instruments/frames.js', 'lib/instruments/touch-pad.js', 'fonts', 'icons', 'manifest.webmanifest']) cpSync(f, `dist/${f}`, { recursive: true });
++for (const f of ['index.html', 'main.js', 'tokens.css', 'engine.js', 'harmony.js', 'pulse.js', 'bloom.js', 'clock.js', 'sound.js', 'saw.js', 'screen.js', 'plate.js', 'plate.css', 'engines/clock.js', 'engines/haptics.js', 'engines/pitch.js', 'engines/sound-start.js', 'engines/stage.js', 'engines/wake-lock.js', 'lib/core.js', 'lib/tabs.js', 'lib/instruments/frames.js', 'lib/instruments/touch-pad.js', 'lib/instruments/radar.js', 'lib/instruments/radar.css', 'lib/instruments/bloom.js', 'lib/instruments/bloom.css', 'lib/instruments/strip.js', 'lib/instruments/strip.css', 'fonts', 'icons', 'manifest.webmanifest']) cpSync(f, `dist/${f}`, { recursive: true });
+ console.log('dist/ ready');
+diff --git a/tsconfig.check.json b/tsconfig.check.json
+index 518cd2c..b92adce 100644
+--- a/tsconfig.check.json
++++ b/tsconfig.check.json
+@@ -12,5 +12,5 @@
+     "types": []
+   },
+   // the copies in lib/ and engines/ are named too: a script in an HTML file that imports them is not seen. Tests and tools need the types of Node and stay out
+-  "include": ["*.js", "engines/**/*.js", "lib/**/*.js", "parts/**/*.js"]
++  "include": ["*.js", "engines/**/*.js", "lib/**/*.js"]
+ }

@@ -23,10 +23,11 @@ pan, board, still, UI, LIB, text, lines = one.pan, one.board, one.board.board_st
 
 LOOKS = ["fronts/esc", "fronts/ram"]
 ORDER = {"parts": ["button", "switch", "choice", "slider", "field", "select", "radio", "checkbox", "search", "link", "danger", "tabs", "pager", "disclosure", "sheet", "toast", "alert", "card", "row", "table"],
-         "instruments": ["dial", "touch-pad", "handpan", "step-grid", "queued-switch", "meter"]}
+         "instruments": ["dial", "touch-pad", "handpan", "step-grid", "queued-switch", "meter", "sphere", "thread", "radar", "bloom", "strip"]}
 # what a look calls the drawing of a first example, when that is not the name of the part
 DRAWN = {"touch-pad": "harmony-pad", "meter": "fader"}
 SHEET = {"fader": "dial"}
+DATA = r'(?s)<script type="application/json" data-el="data">.*?</script>'
 key = lambda name: name.replace("-", "_")
 
 
@@ -83,7 +84,7 @@ def example(folder: str, guide: dict) -> tuple[str, str, list]:
     code = (LIB / folder / guide["examples"][0]["markup"]).read_text("utf-8")
     sheets = re.findall(r'<link rel="stylesheet" href="\./lib/([^"]+)">', code)
     script = re.search(r'<script type="module">\n(.*)</script>', code, flags=re.S)
-    markup = re.sub(r"<link [^>]*>\n|<style>.*?</style>|<script.*</script>", "", code, flags=re.S)
+    markup = re.sub(r"<link [^>]*>\n|<style>.*?</style>|<script type=\"module\">.*?</script>", "", code, flags=re.S)
     markup = re.sub(r'<div style="height: \d+px">\n(.*?)\n</div>(?=\n(?:<|\n|$))', r"\1", markup, flags=re.S)  # the page gives the height
     own = script[1] if script else ""
     own = re.sub(r"^import (\{[^}]*\}) from '\./lib/(?:instruments/)?([\w-]+)\.js';\n", lambda m: "" if m[2] == "core" else f"const {m[1]} = ${key(m[2])};\n", own, flags=re.M)
@@ -113,7 +114,11 @@ class Page:
                 self.modules.append(pan.module(own / f"{drawing}.js", f"{look.name}_{key(part)}"))
                 self.wear.append(f'"{look.name} {part}": [${key(part)}.wear, ${look.name}_{key(part)}.look]')
         # the handpan has a place for the middle and one for the ring: the page of I1 knows them
+        # small data stands in the part itself: a look has no place for it, so it goes back in as it is
+        markup, data = re.sub(DATA, "", markup), "".join(re.findall(DATA, markup))
         tile, rest = (pan.dress(markup, line), "") if part == "handpan" else dress(markup, line)
+        if data:
+            tile = re.sub(r'(<\w+[^>]*data-part="[^>]*>)', lambda m: m[1] + data, tile, count=1)
         return (f'<figure><figcaption>{look.name}</figcaption><div class="host" data-part-of="{part}" data-look="{look.name}" data-sheets="{" ".join(names)}"><template shadowrootmode="open">'
                 f'<div class="tile-of">{tile}</div>{f"""<div class="rest">{rest}</div>""" if rest else ""}</template></div></figure>')
 

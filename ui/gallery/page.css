@@ -64,7 +64,8 @@ kbd { display: none; }
 @media (min-width: 640px) and (max-width: 719px) { :root { --foot: calc((1 + var(--more)) * 44px + 35px); } #bar { --c: calc(var(--n) + 1 - var(--b)); --r: 1; --k: max(var(--m), 6 * var(--b), (var(--n) - 1) * (1 - var(--b))); --label: 140px; } }
 
 /* the plain fields and buttons, after the parts. The size of their tiles is in frame.css */
-#forms { padding-top: 22px; scroll-margin-top: 64px; }
+/* contain: a text area is a box that scrolls, and with it the browser painted a part of the grid again for one picture (board-tiles.spec.ts, "on a copy") */
+#forms { contain: layout paint; padding-top: 22px; scroll-margin-top: 64px; }
 #forms > header { padding: 14px 0; border-top: 1px solid var(--edge); }
 #forms h2 { font-size: 15px; font-weight: 600; }
 
@@ -84,7 +85,7 @@ kbd { display: none; }
 [data-compare] #instruments { position: relative; z-index: 1; padding: 0; pointer-events: none; } #sound { pointer-events: auto; } [data-compare] #instruments > header { justify-content: flex-end; padding: 0; border: 0; } [data-compare] #instruments h2 { display: none; }
 [data-compare-played] #compare { margin-top: -44px; } [data-compare-played] #compare > header { padding-right: 96px; }
 /* an instrument has the size that nine fields need under a finger */
-[data-compare-played] #compare-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); } [data-compare-played] .one { height: 360px; }
+[data-compare-played] #compare-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); } [data-compare-played] .one { height: 360px; } [data-compare="strip"] .one { height: 100px; }
 [data-compare]:is([data-compare="dial"], [data-compare="fader"]) .one { height: 240px; } [data-compare="number-drag"][data-compare] .one { height: 144px; }
 [data-compare]:is([data-compare="text-field"], [data-compare="typed-fields"]) .one { height: 336px; } [data-compare="fixed-fields"][data-compare] .one { height: 190px; } [data-compare="form-buttons"][data-compare] .one { height: 128px; }
 /* the parts of a form are not narrower than on the smallest phone */

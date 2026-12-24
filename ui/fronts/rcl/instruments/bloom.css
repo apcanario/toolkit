@@ -1,0 +1,5 @@
+/* rcl, the bloom: threads with points on them. The points that went by are near and full, those to come are far and small, and a large one is now. What is picked is red, the one signal of the app, on a field with a hairline at both sides.
+   From the parts of this look: ../components.css, "Slider" (a point on a thread), "The sphere" (near is large), "Card" (red is what is picked), "Field" (the hairline). */
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tile:focus-within { outline: 2px solid var(--red); outline-offset: -5px; }
+.tile[aria-disabled="true"] { opacity: .4; }

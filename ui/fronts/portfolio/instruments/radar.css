@@ -1,0 +1,10 @@
+/* portfolio, the radar: one peak of the map, seen from over it. Each ring is a contour, and a point of ink goes round on it, with its way in heavy ink. A place on the rim is a small cross, and one that is on is the orange plate with the cross.
+   From github.com/apcanario/portfolio at 5812129. The land and its lines: tools/topo.py:642 (home_terrain), :280 (_lines). The cross of a peak and its plate: tools/topo.py:600-625, :640 (_cross). The line that is orange when it is on: design/theme.css:319-363. Colours: ../design/tokens.css. */
+/* no padding: the places of the marks are shares of the box inside it */
+:host .tile { padding: 0; }
+.sheet-is { border-block-width: 0; }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mk { border: 0; background: none; } .mk::before { content: ""; position: absolute; inset: 5px; background: linear-gradient(var(--ink), var(--ink)) 50% 50% / 2.5px 100% no-repeat, linear-gradient(var(--ink), var(--ink)) 50% 50% / 100% 2.5px no-repeat; }
+.mk[aria-pressed="true"]::before { inset: 4px; background: linear-gradient(var(--on-orange), var(--on-orange)) 50% 50% / 2px 8px no-repeat, linear-gradient(var(--on-orange), var(--on-orange)) 50% 50% / 8px 2px no-repeat, var(--orange); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.mk:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
+.tile[aria-disabled="true"] { opacity: .5; }

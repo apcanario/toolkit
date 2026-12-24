@@ -1,0 +1,48 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/instruments.css">
+<link rel="stylesheet" href="./lib/instruments/sphere.css">
+
+<div style="height: 480px">
+<div data-part="sphere" data-el="sphere" aria-label="Shops">
+<p data-el="title">Shops</p>
+<p data-el="note">Tap a shop</p>
+<div data-el="stage">
+<canvas data-el="ball" aria-hidden="true"></canvas>
+<div data-el="grip"></div>
+<div data-el="names" aria-hidden="true"></div>
+<i data-el="mark"></i>
+<ul data-el="list"></ul>
+</div>
+<div data-el="groups"></div>
+<script type="application/json" data-el="data">
+{
+ "points": [
+  {"id": 0, "name": "North", "group": "shops", "named": true},
+  {"id": 1, "name": "Harbour", "group": "shops", "named": true},
+  {"id": 2, "name": "Station", "group": "shops", "named": true}
+ ],
+ "links": [
+  
+ ],
+ "groups": [
+  {"id": "shops", "name": "Shops", "role": 1}
+ ]
+}
+</script>
+</div>
+</div>
+
+<script type="module">
+import { wear } from './lib/instruments/sphere.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+// the library says where each point is, and a look draws it: here an edge, the links and a dot for each point
+wear(document.querySelector('[data-part="sphere"]'), { frame(part, ball) {
+  const { g } = ball;
+  g.strokeStyle = g.fillStyle = getComputedStyle(part).color;
+  g.beginPath(); g.arc(0, 0, ball.R, 0, 7); g.stroke();
+  g.beginPath(); for (const link of ball.links) ball.bow(g, link, true); g.stroke();
+  ball.dots(g, { paint(g, group, alpha) { g.globalAlpha = alpha; g.fill(); } });
+} });
+</script>

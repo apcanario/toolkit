@@ -40,7 +40,7 @@ export const instruments = played ?? { css: '', bare: {} };
     What a look has of its own (a canvas) is no place. */
 function spread(html, bare) {
   const own = template(html), live = template(bare).content;
-  for (const at of ['field', 'lane', 'finger', 'step', 'row', 'channel'].map(name => `[data-el="${name}"]:not([data-centre])`)) {
+  for (const at of ['field', 'lane', 'finger', 'step', 'row', 'channel', 'mark', 'entry'].map(name => `[data-el="${name}"]:not([data-centre])`)) {
     const one = own.content.querySelector(at), many = (at.includes('"step"') && live.querySelector('[data-el="row"]') || live).querySelectorAll(at).length;
     for (let i = 1; one && i < many; i++) one.after(one.cloneNode(true));
     if (!many) one?.remove();
