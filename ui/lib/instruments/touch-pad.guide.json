@@ -1,6 +1,6 @@
 {
   "part": "touch-pad",
-  "is": "A field on which one finger, or some, sets two amounts at the same time: from left to right, and from the foot up.",
+  "is": "A surface on which a finger sets two amounts at the same time, or slides over lanes, one for each note.",
   "forms": [
     { "name": "pad", "is": "A free field for two amounts, such as the tone and the edge of a sound." },
     { "name": "harmony-pad", "is": "The same field cut into lanes, one for each note: up is the note, right is how it sounds." }
@@ -8,7 +8,7 @@
   "use_when": [
     { "say": "two amounts of one sound belong together, and the ear looks for the place where both are right (pad)", "seen": "groovebox src/ui/tabs/InstrumentTab.tsx: FilterXY(), cutoff and resonance under one finger, at 762b969" },
     { "say": "some fingers play at the same time: the height is the note, the side is how bright it is (pad)", "seen": "rdr main.js: aim(), and up to four fingers in touches, at db0bd61" },
-    { "say": "no wrong note can come: the finger goes over the notes that fit the chord (harmony-pad)", "seen": "groovebox src/ui/harmony.tsx: HarmonyPad(), with wide lanes for the notes of the chord, at 762b969" }
+    { "say": "no note out of the scale can come, and those of the chord are easier to hit (harmony-pad)", "seen": "groovebox src/ui/harmony.tsx: HarmonyPad(), with wide lanes for the notes of the chord and thin ones for the rest of the scale, at 762b969" }
   ],
   "not_when": [
     { "say": "it is one amount, or two that are set one after the other", "instead": "dial", "why": "on a pad nobody can hold one amount still while the other one moves" },

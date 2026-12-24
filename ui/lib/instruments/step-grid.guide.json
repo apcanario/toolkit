@@ -1,6 +1,6 @@
 {
   "part": "step-grid",
-  "is": "Rows of the same steps in the order of time: a person taps or draws what comes when, and a clock plays it.",
+  "is": "Rows of the same steps in the order of time: a person taps or draws what comes when. A clock of the app can play them.",
   "use_when": [
     { "say": "a person makes a beat: on which steps of the bar a voice sounds", "seen": "groovebox src/ui/tabs/InstrumentTab.tsx: DrumBeat(), eight cells for one voice, with a mark on the one that plays, at 762b969" },
     { "say": "some voices over the parts of a song: who plays when", "seen": "groovebox src/ui/tabs/DeskPads.tsx: DeskGrid(), a row for each instrument and a column for each section, at 762b969" }
@@ -8,8 +8,9 @@
   "not_when": [
     { "say": "it is one group of things with no order in time", "instead": "choice", "why": "a grid of one row says that the third one comes after the second" },
     { "say": "it must sound when the hand comes, and nothing stays", "instead": "handpan", "why": "a step stays on, and it sounds when the clock comes there" },
+    { "say": "one wrong step does harm, as in a plan of medicines", "instead": "native:input[type=checkbox]", "why": "one stroke turns many steps, and nothing asks" },
     { "say": "a step has more than on and off: soft, loud, long", "instead": "none", "why": "a step knows two states" },
-    { "say": "it is on or off for the whole piece, from the next bar on", "instead": "queued-switch", "why": "one switch for a voice, and not eight steps" },
+    { "say": "an instrument is on or off as a whole, from the next bar on", "instead": "queued-switch", "why": "one switch for it, and not eight steps" },
     { "say": "a cell holds words or a number", "instead": "native:table", "why": "a step has place for one short sign" }
   ],
   "app_gives": [

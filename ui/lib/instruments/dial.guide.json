@@ -1,6 +1,6 @@
 {
   "part": "dial",
-  "is": "One amount that a finger drags up and down from where it is, while something sounds or moves.",
+  "is": "One amount that a finger drags up and down while something sounds or moves: a knob, a large number, or a fader.",
   "forms": [
     { "name": "dial", "is": "A round knob with a pointer: some of them stand side by side." },
     { "name": "number", "is": "A large number that one drags up and down, or taps and types." },
@@ -8,15 +8,15 @@
   ],
   "use_when": [
     { "say": "some amounts of one sound stand side by side, and a person turns them while it plays", "seen": "groovebox src/ui/tabs/MixTab.tsx: MasterDials(), Filter, Pump and Saturate in one row, at 762b969" },
-    { "say": "a number is found by ear and not known before, and it is large on the screen (number)", "seen": "groovebox src/ui/App.tsx: #bpm, the tempo, with useVerticalDrag over 400 px, at 762b969" },
+    { "say": "a number is found by ear and not known before, and it is always in sight (number)", "seen": "groovebox src/ui/App.tsx: #bpm, the tempo, with useVerticalDrag over 400 px, at 762b969" },
     { "say": "the levels of some voices stand side by side, each with what sounds now (fader)", "seen": "groovebox src/ui/tabs/MixTab.tsx: WholeMix(), a Fader for each instrument, at 762b969" }
   ],
   "not_when": [
     { "say": "it stands in a list of settings, one to a line", "instead": "slider", "why": "a line shows both its ends, a tap goes there, and each person knows it" },
     { "say": "a person knows the number and writes it, in a form", "instead": "field", "why": "a field has a hint and an error, and nobody has to find out that one can drag" },
-    { "say": "there are a few steps, and each has a name", "instead": "choice", "why": "a knob hides the names of the places that it is not on" },
+    { "say": "there are two to five steps, and each has a name", "instead": "choice", "why": "a knob hides the names of the places that it is not on" },
     { "say": "one finger sets two amounts at the same time", "instead": "touch-pad", "why": "two dials need two fingers" },
-    { "say": "the app changes the value, and nobody else", "instead": "meter", "why": "a dial asks for a finger" },
+    { "say": "it shows how loud something is, and nobody sets it", "instead": "meter", "why": "a dial asks for a finger" },
     { "say": "a hit makes a note, and nothing stays", "instead": "handpan", "why": "a dial keeps its value" }
   ],
   "app_gives": [

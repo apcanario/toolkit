@@ -3,8 +3,8 @@
   "is": "One amount between a least and a most, which a person sets on a line, in a list of settings.",
   "use_when": [
     { "say": "more or less of one thing, and the exact number does not matter", "seen": "esc index.html: #bgSlider, \"Background level\", with data-part=\"slider\", which says a word and no number, at 070c8f4" },
-    { "say": "a long list of amounts, one to a line, each with its name and its value", "seen": "rdr main.js: DEF, 43 ranges on five tabs, each with a label and an output, at db0bd61" },
-    { "say": "one sees or hears the change while the finger moves", "seen": "rstr src/app/App.tsx: ctlRow(), a range that draws the poster again at each step, at 652497f" }
+    { "say": "a long list of amounts, one to a line, each with its name and its value", "seen": "rdr main.js: DEF, 43 ranges on five tabs (Harmony and Bloom share one), each with a label and an output, at db0bd61" },
+    { "say": "one sees or hears the change while the finger moves", "seen": "rstr src/app/App.tsx: the range in ctlRow(), which draws the poster again at each step, at 652497f" }
   ],
   "not_when": [
     { "say": "some of them stand side by side and are turned while it sounds", "instead": "dial", "why": "a dial takes a drag from any place on it, and a touch alone changes nothing; a tap on a slider jumps" },
@@ -12,7 +12,7 @@
     { "say": "a person knows the number", "instead": "field", "why": "to hit 1987 on a line of 300 px takes luck" },
     { "say": "there are two to five steps, and each has a name", "instead": "choice", "why": "then all names are in sight, and one tap is enough" },
     { "say": "one finger sets two amounts at the same time", "instead": "touch-pad", "why": "two lines need two drags" },
-    { "say": "the app changes the value, and nobody else", "instead": "meter", "why": "a line with a thumb asks for a finger" },
+    { "say": "it shows how loud something is, and nobody sets it", "instead": "meter", "why": "a line with a thumb asks for a finger" },
     { "say": "a person goes one on or one back, and looks at each", "instead": "pager", "why": "a drag passes over ten of them before one sees the first" },
     { "say": "a person picks a least and a most on one line", "instead": "none", "why": "there is one thumb. Take two sliders with a name each, \"From\" and \"To\"" }
   ],

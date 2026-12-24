@@ -2,13 +2,13 @@
   "part": "switch",
   "is": "One setting with a name that is on or off, and that acts at once.",
   "use_when": [
-    { "say": "a setting of the page is on or off, and one sees at once what it does", "seen": "rstr src/app/App.tsx: anyRow, the switch \"Any style\", which changes the list under it, at 652497f" },
+    { "say": "a setting of the page is on or off, and one sees at once what it does", "seen": "rstr src/app/App.tsx: anyRow, the switch \"Any style\", which changes the palettes that the control over it offers, at 652497f" },
     { "say": "a thing in a list stays there and counts or does not count", "seen": "rstr src/app/App.tsx: textRow(), the switch of a line of text, which leaves the poster and keeps its words, at 652497f" },
-    { "say": "an effect is in the sound or not, beside the controls that set it", "seen": "groovebox src/ui/tabs/MixTab.tsx: SpaceDials(), the switch \"Lo-fi\" beside two dials, at 762b969" }
+    { "say": "an effect is in the sound or not, and it stands beside the dials of the other effects", "seen": "groovebox src/ui/tabs/MixTab.tsx: SpaceDials(), the switch \"Lo-fi\" beside two dials, at 762b969" }
   ],
   "not_when": [
     { "say": "the two values have names of their own", "instead": "choice", "why": "\"Light\" and \"Dark\": nobody can say which of them is \"on\"" },
-    { "say": "it changes at the next bar and not now", "instead": "queued-switch", "why": "a switch that is on and does not sound yet is a lie; that part shows \"it waits\"" },
+    { "say": "it changes at the next bar of the music and not now", "instead": "queued-switch", "why": "a switch that is on and does not sound yet is a lie; that part shows \"it waits\"" },
     { "say": "it is a tool that a person holds for a moment, in a row of tools", "instead": "button", "why": "a button with aria-pressed is a tool in the hand; a switch is a setting that is still there tomorrow" },
     { "say": "it counts only after a tap on Save, or a form sends it", "instead": "native:input[type=checkbox]", "why": "a switch acts at once and sends nothing with a form" },
     { "say": "it opens more settings under it", "instead": "disclosure", "why": "to open a place is not to turn a thing on" }

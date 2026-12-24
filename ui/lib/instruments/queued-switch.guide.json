@@ -1,6 +1,6 @@
 {
   "part": "queued-switch",
-  "is": "On or off, but not yet: a tap chooses, one sees that it waits, and it turns at the next bar of a clock.",
+  "is": "On or off, but not yet: a tap chooses, one sees that it waits, and it turns at the next bar (measure) of the music.",
   "use_when": [
     { "say": "a voice comes in or goes out on the beat, and the tap can come early", "seen": "groovebox src/ui/tabs/InstrumentTab.tsx: InstToggle(), a Toggle that says \"Next bar\" while it waits, at 762b969" },
     { "say": "some voices wait for the same bar, and each says so", "seen": "groovebox src/ui/desk.ts: padLabel(), \"switching on the next bar\", for each instrument of a section, at 762b969" }
@@ -10,7 +10,7 @@
     { "say": "it is one of some named values", "instead": "choice", "why": "this part knows on and off only. A choice counts at once: to let it wait, the app refuses the change and makes it at the bar" },
     { "say": "it waits for a person who taps Save", "instead": "native:input[type=checkbox]", "why": "nobody knows when that is: a bar comes by itself, and soon" },
     { "say": "it waits for a server", "instead": "button", "why": "a button has aria-busy for work that takes a time that nobody knows" },
-    { "say": "a voice is on for some steps of the bar", "instead": "step-grid", "why": "a switch is for the whole voice" }
+    { "say": "an instrument sounds on some steps of the bar only", "instead": "step-grid", "why": "a switch is for the whole instrument" }
   ],
   "app_gives": [
     "the clock: call bar(part) at each bar line. All that wait turn together",

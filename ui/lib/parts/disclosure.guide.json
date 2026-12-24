@@ -2,8 +2,8 @@
   "part": "disclosure",
   "is": "A heading that opens more under it, in the place where it is, while the rest of the page stays in use.",
   "use_when": [
-    { "say": "a list of things, each with its details, and a person opens the one that they want", "seen": "learning kit/build.py: tile(), a details whose summary is the tile of a unit and whose body is its list of modules, at 9daef92f" },
-    { "say": "the first line says enough for most people, and the rest is for a few", "seen": "portfolio tools/build.py: early_html(), each result with its title and its number in sight and its text folded, at 8f9a22a" },
+    { "say": "a list of things, each with its details, and a person opens the one that they want", "seen": "learning kit/build.py: unit_tile(), a details whose summary is the tile of a history unit and whose body is its list of modules, at 9daef92f" },
+    { "say": "the first line says enough for most people, and the rest is for a few", "seen": "portfolio tools/build.py: early_html(), each result a details with its title in sight and the rest folded, but for one that is marked open, at 8f9a22a" },
     { "say": "a line of a list opens in its place, and the one before it closes", "seen": "ram www/js/app.js: parkedRow(), where openRow is the one that is open, at 95a79eb" }
   ],
   "not_when": [

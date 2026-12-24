@@ -8,8 +8,9 @@
     { "say": "a list gets shorter while a person types", "seen": "wado-ryu site/index.html: GlossaryView(), the search in the glossary, at 5b5b03a" }
   ],
   "not_when": [
-    { "say": "all good answers are known, and there are a few", "instead": "choice", "why": "to pick is faster than to type, and nobody can write it wrong" },
-    { "say": "all good answers are known, and there are many", "instead": "native:select", "why": "the library has no list that gets shorter while one types" },
+    { "say": "all good answers are known, and there are up to about seven", "instead": "choice", "why": "to pick is faster than to type, and nobody can write it wrong" },
+    { "say": "all good answers are known, and there are many", "instead": "native:select", "why": "the browser shows the list, and goes to the letters that one types" },
+    { "say": "a person picks one of many from a list that gets shorter under the input", "instead": "none", "why": "the library has the input and not the list to pick from: no combobox. A field alone can make a list on the page shorter" },
     { "say": "it is a date", "instead": "native:input[type=date]", "why": "the browser has the calendar and the order of day and month of the person" },
     { "say": "a number is found by ear or by eye, and not known before", "instead": "dial:number", "why": "a drag tries many values in one move" },
     { "say": "more or less of something, with no exact number", "instead": "slider", "why": "nobody knows that a sound is at 43" }
