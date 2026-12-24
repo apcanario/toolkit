@@ -1,17 +1,31 @@
 # The front check
 
-Is a look (a folder of `ui/fronts/`) complete, correct, and not a copy of another one? No person checks 9 looks, 12 parts and 2 modes by eye.
+Is a look complete, correct, and not a copy of another one? No person checks 15 looks, 22 parts and 2 modes by eye. How to make a look: `docs/pages/make-a-look.md`.
 
 ```
+node ui/front-check.mjs <folder> --all                 # a look from outside, anywhere on the disk: all rules, and <name>-check.html with a picture of each fault
+python3 ui/front-check-live.py <folder>                # <name>-live.html: all parts live, to press
 node ui/front-check.mjs ui/fronts/<name>...            # exit 0: no fault, 1: faults, 2: it could not run
 node ui/front-check.mjs ui/fronts/rdr --part tabs,row  # while you draw: two parts, some seconds; the tiles of the form too: --part text-field
 node ui/front-check.mjs ui/fronts/* --json
-cd ui && npx playwright test front-check               # the check itself
+cd ui && npx playwright test front-check               # the check itself: a planted fault for each rule
 ```
 
 Needs Node 22, Python 3.11, and the Chromium of Playwright, or `VERIFY_CHROMIUM=<path>`.
 
 A line is: look, part, mode, state, rule, element, reason. Your look is also compared with the looks beside it in the same folder.
+
+**What runs when.**
+
+| | a look of this repo | a folder from outside | any folder with `--all` |
+|---|---|---|---|
+| the 12 parts of the board and the 10 beside it, the files, `alike` with the looks beside it | yes | yes | yes |
+| `right to left`, `long words`, `licence`, `token`, `dropped` | yes | no: `design/` calls it so | yes |
+| the instruments | no: `tests/lib-*.spec.ts` hold them | no | yes |
+| the looks of this repo beside it, `tint` | they are beside it | no | yes |
+| WebKit, the page of pictures | no | no | yes |
+
+`--part` takes the name of an instrument too. `--page <file>` writes the page without `--all`.
 
 | Rule | It fails when | How it is measured |
 |---|---|---|
@@ -25,12 +39,39 @@ A line is: look, part, mode, state, rule, element, reason. Your look is also com
 | `mode` | light and dark are the same picture | pixels of the tile, and of the open sheet or note |
 | `motion` | with reduced motion something moves: all but opacity, colours and shadows | the transitions and animations that the browser starts in each state |
 | `fit` | words are cut or lie on each other, a control leaves its tile, a long sheet does not scroll, a note covers `--foot`, the field moves when its error shows | boxes at screens of 320, 360, 390, 1000 and 1920 px, in the tiles of the board |
-| `missing` | a file, a part, or an element of a part is not there | the markup against `lib/parts/<part>.html` |
+| `missing` | a file, a part, or an element of a part is not there, `components.css` is empty, or nobody sees the words of the part | the markup against `lib/parts/<part>.html`; the last one not for a folder from outside without `--all` |
 | `markup words` | the markup has words of its own | |
 | `root selector`, `import`, `k- name`, `network` | `:root`, `html`, `body`; `@import` or a file outside the folder; a name of the old kit; a request | the files, and each request of the page |
 | `state write` | `front.js` writes ARIA, `value`, `hidden`, `open`, the focus | its text, and what changes when it starts |
 | `alike` | more than 80 % of the styles of a part are those of another look | box, border, radius, shadow, font, spacing, display of each element of the contract. Colour does not count, nor what the browser gives to both |
+| `tint` | 60 % or more of the parts have the drawing of one look of this repo | as `alike`, but the face and what follows from it (width, height, line, spacing) do not count. `tint_of = "<look>"` in `app.toml` says that it is meant |
+| `right to left` | with `dir="rtl"` a word or a control stays at its side, words are cut that were not, "page before" points the wrong way, or a slider fills from the other end than the finger | boxes, and pixels of the arrow and of the fill. A picture beside the words may stay |
+| `long words` | words that are 40 % longer are cut or lie on each other | as `fit`, at 360 and 1000 px |
+| `licence` | a face has no licence beside it; a reserved name has no note where the file is from (a file in `fonts/` with the name and a line `From <address>`); a font file that nothing uses | the files |
+| `dropped` | the browser does not know a selector, so it leaves the whole rule out | each selector of `components.css` |
+| `json` | `design/tokens.json`, `roles.json` or `app.toml` cannot be read | |
+| `token` | `hex` and the three numbers of a colour differ: only the numbers count; a colour is written as something else than `#rrggbb`; `roles.json` names a token that is not there | the files |
 | `contract`, `library style` | the check does not know a state of `lib/parts/*.json`; `lib.css` has a look | |
+
+**The instruments.** The model is the part with the layout of the library and with no look, so the rules hold for a look that nobody knows.
+
+| Rule | It fails when |
+|---|---|
+| `place` | something is more than 2 % of the tile (or 8 px) from its place in the bare part, or of another size, also from right to left; or a target moves under a finger |
+| `hit size` | something lies over a target and takes the finger |
+| `quiet` | one hit changes more than 1 % of the tile far from its field, or a hand more than 20 % (touch pad 12 %, harmony pad 50 %) |
+| `state` | one does not see the finger, the value, or "off"; two states differ in colour alone: on, off, now, waiting, the first of a beat |
+| `contrast` | as for a part: at rest, on, now, waiting, and under a finger |
+| `focus`, `mode`, `fit`, `missing`, `markup words`, `root selector`, `state write` | as for a part |
+| `motion` | it does not come to rest 4 s after the hand; with less motion something goes from place to place |
+| `library name` | the look gives a value to a custom property that the library writes for this instrument (`--size`, `--at`) |
+| `colour` | a colour in the CSS that is no token (`#…`, `rgb()`, `hsl()`), but for black and white |
+
+An instrument that a look does not draw is a note and no fault.
+
+**WebKit.** One run by day. A fault that Chromium has too is told one time; the others begin with "in WebKit". Not looked at there: hover and pressed, less motion, and the exact contrast of words (only words that nobody can read). What it found first, in WebKitGTK 2.52: a rule like `.box:has(.error:not([hidden])) .hint` does not follow the change there, so the hint and the error lie on each other. `.box:has(> .error:not([hidden])) .hint` and `.hint:has(+ .error:not([hidden]))` do. With no WebKit on the machine the check says so and goes on. `docs/plans/ds-4/webkitgtk.mjs` runs it in the WebKit of Ubuntu.
+
+**The parts beside the board** (`ui/lib/README.md`): tick-row, edit-list and so on, the forms `slider-ticks` and `halo`, and the instruments bands and breath-ring. A look can leave one out, and then it is not looked at. Their tiles are 288 to 595 px wide. The list and the heights: `BESIDE` in `front-check.mjs`. scenes is a canvas and is not here.
 
 **Same on purpose.** A state that a look does not draw has a line in `app.toml`. The key is part and state, or part and `mode`. A focus mark cannot be left out. A line that nothing needs is a fault.
 
@@ -54,6 +95,6 @@ A line is: look, part, mode, state, rule, element, reason. Your look is also com
 
 **The group "Form"** of the switchboard (a normal field in each state, and the second, quiet, busy and disabled button) is judged as four tiles more: `text-field`, `typed-fields`, `fixed-fields`, `form-buttons`. It is no part and has no contract; its bare markup is `ui/gallery/board_form.html`. A look that has one of the four has all; a look that is not on the board can be without them.
 
-**Known faults.** `ui/front-known.json` holds the faults that wait, so CI stops new ones. A line that is repaired fails until it is out of the list. Now it holds the pictures of rstr, fantasy and scifi, which get a new drawing (rows G, H and I of `docs/plans/ds-0/review.html`).
+**Known faults.** `ui/front-known.json` holds the faults that were there on the day that a rule came, so CI stops new ones. A line that is repaired fails until it is out of the list. The pictures of rstr, fantasy and scifi wait for the new drawing of these looks (rows G, H and I of `docs/plans/ds-0/review.html`). A run says nothing about a line whose part it did not look at. `right to left` and `long words` have one line for each part. A look from outside begins with no list.
 
-**It does not see:** WebKit; the instruments (their places are held by `ui/tests/lib-*.spec.ts`); a pressed control that looks like the chosen one, and a wrong value that looks like "on"; if opening is smooth; if "chosen" differs in more than its colour; a card or a row that holds a control; what `front.js` writes later through words that it builds.
+**It does not see:** Firefox; a pressed control that looks like the chosen one, and a wrong value that looks like "on"; a colour by its name (`crimson`); a focus line that a shadow covers; words that left their plate; a rule with a wrong value; if a look is good; if an icon that means a direction turns, but for the pager; if opening is smooth; if "chosen" differs in more than its colour; a card or a row that holds a control; what `front.js` writes later through words that it builds.

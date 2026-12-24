@@ -1,0 +1,85 @@
+{
+  "part": "scenes",
+  "is": "One canvas that shows one of many slow pictures of the app, fades from one set of colours to the next, and goes on when one picture fails.",
+  "use_when": [
+    {
+      "say": "a picture fills the screen behind or in place of the controls, and the app has more than one",
+      "seen": "esc engine/visual.js: Visual, at 070c8f4"
+    },
+    {
+      "say": "the colours change with a setting, and the change must not jump",
+      "seen": "esc engine/visual.js: colours(), at 070c8f4"
+    },
+    {
+      "say": "a fault in one picture must never stop what the app is for",
+      "seen": "esc engine/visual.js: draw(), the set `failed`, at 070c8f4"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "the picture shows data that a person must read",
+      "instead": "none",
+      "why": "a scene says nothing to a screen reader; a chart is a part with words and numbers in the page"
+    },
+    {
+      "say": "it is the drawing of an instrument under its fields",
+      "instead": "handpan",
+      "why": "an instrument has its own loop of frames, which sleeps with its part"
+    },
+    {
+      "say": "it is a level that moves with the sound",
+      "instead": "meter",
+      "why": "a meter costs no canvas and has a value that a screen reader finds"
+    },
+    {
+      "say": "one number of a breath is all that is shown",
+      "instead": "breath-ring",
+      "why": "a ring is one element and one custom property"
+    }
+  ],
+  "app_gives": [
+    "the engine `stage`",
+    "the drawings, each a function of one frame that keeps no memory",
+    "in each frame: which drawing, the colours as numbers, and what the drawings need",
+    "when it is shown and when it is live",
+    "a way to see it: the part hides nothing and shows nothing"
+  ],
+  "words": [
+    "none: a scene has no word"
+  ],
+  "examples": [
+    {
+      "name": "a canvas behind the page",
+      "good": true,
+      "markup": "scenes.behind.html",
+      "why": "a picture to look at, with nothing to read in it"
+    },
+    {
+      "name": "a chart as a scene",
+      "good": false,
+      "markup": "scenes.bad-chart.html",
+      "why": "its numbers are lost for a screen reader: aria-hidden and a name do not go together"
+    }
+  ],
+  "access": [
+    "a screen reader passes it: nothing in it may be needed",
+    "less motion is a number that the app gives to its drawings; the part has none",
+    "it never draws while it is not shown, so it costs nothing behind the controls"
+  ],
+  "limits": [
+    "esc alone has it",
+    "the fade is in sRGB numbers, each one on its own",
+    "one canvas, one drawing at a time: no fade from one drawing to the next",
+    "the object of read() is written into: the app must give a new one for each frame"
+  ],
+  "related": [
+    "breath-ring",
+    "hidden-controls",
+    "meter"
+  ],
+  "status": {
+    "state": "trial",
+    "since": "014954e",
+    "reviewed": null
+  }
+}

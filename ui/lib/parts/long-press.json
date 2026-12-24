@@ -1,0 +1,12 @@
+{
+  "part": "long-press",
+  "source": "https://github.com/apcanario/ram at 95a79eb: www/js/app.js:97 (longPress). Of the library: the key, and one press at a time",
+  "elements": { "held": "any element that can take the focus, with data-part=\"long-press\", or with data-hold when it is another part already, as a tick row. The number in data-hold is the time in ms; with none it is 500" },
+  "states": { "rest": "", "pressed": ":active", "focus": ":focus-visible", "disabled": ":disabled, [aria-disabled=\"true\"]: no hold" },
+  "events": { "partchange": "{ hold }: \"press\" when it was held, \"key\" when a key asked. It changes nothing: the app opens its menu or sheet. preventDefault() on a press: it was no hold, and the click at its end is a tap again" },
+  "keys": { "ContextMenu, Shift+F10": "the same as a hold: the keys that open the menu of a thing" },
+  "sets": ["nothing. It holds back the click at the end of a hold, and the menu of the browser on this element"],
+  "controlled": "no difference: there is no state",
+  "front_draws": ["-webkit-touch-callout: none and user-select: none on what is held, or the phone marks the words", "a focus mark with 3:1 against the ground", "a hit area of 44 by 44 px or more"],
+  "library_never": ["draws that a hold is near", "vibrates: engines/haptics does, in the listener", "opens anything", "stops a scroll: a finger that moves 10 px is no hold"]
+}

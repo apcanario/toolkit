@@ -1,0 +1,12 @@
+/* The queued switch of the starter: the rail of the switch in ../components.css, in the box data-lamp. While it waits the dot stands in the middle and the line is broken. So the four states differ with no colour.
+   Files: queued-switch.html, .css. You read: aria-checked (what is on now), data-waiting="on" or "off" on the channel (what comes at the next bar). data-lamp is the box for the drawing, 56 by 32 px. */
+.lamp::before { content: ""; box-sizing: border-box; position: absolute; inset-inline-end: 0; top: 6px; width: 36px; height: 20px; border: var(--weight) solid var(--line); border-radius: 10px; }
+.lamp::after { content: ""; position: absolute; inset-inline-end: 20px; top: 10px; width: 12px; height: 12px; border-radius: 50%; background: var(--line); }
+[aria-checked="true"] > .lamp::before { background: var(--accent); border-color: var(--accent); } [aria-checked="true"] > .lamp::after { inset-inline-end: 4px; background: var(--ground); }
+[data-waiting] .lamp::before { border: 2px dashed var(--text); } [data-waiting] [aria-checked="true"] > .lamp::before { padding: 1px; background-clip: content-box; } [data-waiting] .lamp::after { inset-inline-end: 12px; }
+.name { font-weight: var(--strong); } .state { font-size: var(--small); color: var(--soft); }
+.line { border: var(--weight) solid var(--thin); border-radius: var(--corner); }
+@media (hover: hover) { .line:hover { background: var(--wash); } }
+.line:active { border-color: var(--text); }
+.line:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.channel:has(:disabled), [aria-disabled="true"] > .channel { opacity: .5; }

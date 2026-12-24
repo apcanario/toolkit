@@ -44,6 +44,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 .drop[aria-busy="true"] { cursor: progress; animation: build var(--step) linear infinite; } @keyframes build { to { background-position: 22.627px 0; } }
 .drop:disabled { background: var(--body); box-shadow: inset 0 0 0 1.5px var(--track); color: var(--mut); } .drop:disabled .leds { opacity: .3; }
 .pair { flex: none; display: grid; grid-template-columns: 1.25fr 1fr; gap: var(--gap); }
+.pair > .key { white-space: normal; overflow-wrap: anywhere; } /* a word that has no room breaks: a longer language */
 .deck { flex: 1; min-height: var(--hit); display: grid; grid-template-columns: minmax(48px, 30%) 1fr; gap: var(--gap); }
 .play { --c: var(--red); } .play i { grid-area: 1 / 1; } .tri { margin-left: 4px; border-left: 17px solid var(--ink); border-block: 10px solid transparent; } .stop { display: none; width: 18px; height: 18px; background: var(--wtx); } .play[aria-pressed="true"] :is(.stop) { display: block; } .play[aria-pressed="true"] .tri { display: none; }
 .play:disabled .tri { opacity: .4; }

@@ -1,0 +1,82 @@
+{
+  "part": "bands",
+  "is": "The notes of one scale as a strip of wide fields, low at the foot, that a person plays with a finger that slides.",
+  "use_when": [
+    {
+      "say": "a person plays runs of notes with one finger, and need not aim",
+      "seen": "esc engine/main.js: buildPan(), the slide view, at 070c8f4"
+    },
+    {
+      "say": "the app plays too, and shows its notes on the same fields",
+      "seen": "esc engine/main.js: flash(), at 070c8f4"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "each note is hit on its own, as on the instrument",
+      "instead": "handpan",
+      "why": "the round pan has the places of the real one; the strip is for a slide"
+    },
+    {
+      "say": "the height of the finger sets a value with no steps",
+      "instead": "touch-pad",
+      "why": "a pad gives each place; the bands give nine notes"
+    },
+    {
+      "say": "the fields are choices that stay",
+      "instead": "choice",
+      "why": "a hit is not a choice: nothing stays chosen"
+    },
+    {
+      "say": "one value is set by a drag up and down",
+      "instead": "dial",
+      "why": "a fader keeps its value; a band sounds and is gone"
+    }
+  ],
+  "app_gives": [
+    "the sound: the library makes none. In the listener of partchange, play the note of e.detail.value at e.detail.strength",
+    "the notes, high to low, as buttons with a value and a name",
+    "a name for the instrument with its scale",
+    "a way to start the sound on the first touch (engines/sound-start)"
+  ],
+  "words": [
+    "a field has the name of its note and its octave: they are what a screen reader says",
+    "no word in a field other than its name"
+  ],
+  "examples": [
+    {
+      "name": "nine notes, low at the foot",
+      "good": true,
+      "markup": "bands.sound.html",
+      "why": "one scale, wide fields, the lowest note largest, and some lines that make a tone: it sounds when it is copied"
+    },
+    {
+      "name": "a menu made of bands",
+      "good": false,
+      "markup": "bands.bad-menu.html",
+      "why": "a finger that slides over a menu starts each entry on the way"
+    }
+  ],
+  "access": [
+    "each field is a native button with its note as its name, so a switch or a screen reader can play it",
+    "the keyboard stops one time at the strip, and plays all of it",
+    "with less motion nothing goes from place to place; a hit is light only"
+  ],
+  "limits": [
+    "esc alone has it, and there the fields are no buttons yet: no key and no screen reader reaches them (they wait with the round pan for one decision)",
+    "a finger that comes down between two fields plays nothing until it comes down again: as in esc; the handpan of the library holds such a finger",
+    "each button of a mouse plays",
+    "a look that gives a field a border or a padding up and down makes the last field a little less than one and a half times as high: the shares are of the room that is left",
+    "the strength is .75 always: a pen does not say how hard",
+    "the same notes are also a form of the handpan: one part with two layouts can be right, when the gestures of the two are made one"
+  ],
+  "related": [
+    "handpan",
+    "touch-pad"
+  ],
+  "status": {
+    "state": "trial",
+    "since": "014954e",
+    "reviewed": null
+  }
+}

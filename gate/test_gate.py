@@ -470,15 +470,14 @@ class SplitTest(unittest.TestCase):
         self.assertEqual([c["n"] for c in got["cells"]], list(range(1, len(got["cells"]) + 1)))
 
     def test_a_short_change_and_a_docs_change_stay_on_one_machine(self):
-        short = SPLIT.replace("unit = 300", "unit = 90")
-        self.assertFalse(self.split(["src/logo.ts"], short)["split"])        # 185 s, and 100 s at best: saves 85 s
-        self.assertTrue(self.split(["src/logo.ts"])["split"])
+        self.assertFalse(self.split(["src/logo.ts"])["split"])               # 395 s, and 100 s at best: saves 295 s
+        self.assertTrue(self.split(["src/logo.ts"], SPLIT.replace("unit = 300", "unit = 330"))["split"])
         self.assertEqual(self.split(["README.md"])["cells"], [])
         self.assertFalse(self.split(["README.md"])["split"])
 
     def test_the_rule_is_one_number(self):
         for app, want in ((gate.SAVES, False), (gate.SAVES + 1, True)):
-            text = CONFIG.replace("[seed]", f"[split.seconds]\nunit = 200\ntypecheck = 0\napp = {app}\n[seed]")
+            text = CONFIG.replace("[seed]", f"[split.seconds]\nunit = 1000\ntypecheck = 0\napp = {app}\n[seed]")
             self.assertIs(self.split(["src/app/App.tsx"], text)["split"], want, app)
 
     def test_public_is_on_private_is_off_and_the_repo_can_say_otherwise(self):
@@ -487,11 +486,20 @@ class SplitTest(unittest.TestCase):
         self.assertTrue(self.split(["package.json"], on, public=False)["split"])
         self.assertFalse(self.split(["package.json"], off)["split"])
 
-    def test_a_repo_that_says_nothing_splits_only_with_many_steps(self):
-        few = CONFIG.replace('parts = ["core", "logo", "app", "flaky"]', 'parts = ["core", "flaky"]') \
-            .replace('"src/logo.ts" = ["logo"]', "").replace('"src/app/**" = ["app"]', "")
-        self.assertFalse(self.split(["package.json"], few)["split"])          # 3 steps
-        self.assertTrue(self.split(["package.json"], CONFIG)["split"])        # 5 steps
+    def test_seconds_that_nobody_measured_are_no_reason_for_a_split(self):
+        """The first product of the template had 12 seconds of tests and got four machines, for 60 guessed seconds each."""
+        got = self.split(["package.json"], CONFIG)
+        self.assertFalse(got["split"])                                        # 5 steps, no number
+        self.assertIn("0 s of measured tests", got["why"])
+        one = CONFIG.replace("[seed]", "[split.seconds]\nunit = 900\n\n[seed]")
+        self.assertFalse(self.split(["package.json"], one)["split"])          # the rest is not known: nothing says that it pays
+
+    def test_can_split_says_if_any_change_would_go_over_more_machines(self):
+        self.assertFalse(gate.can_split(self.cfg(CONFIG)))
+        self.assertTrue(gate.can_split(self.cfg()))
+        self.assertFalse(gate.can_split(self.cfg(SPLIT.replace("[split.seconds]", "[split]\non = false\n[split.seconds]"))))
+        self.assertFalse(gate.can_split(self.cfg('[unit]\nfull = "npm test"\n')))
+        self.assertFalse(gate.can_split(self.cfg("[gate]\n")))                # no step at all
 
     def test_more_steps_than_machines(self):
         steps = [(f"s{i}", 10 + i * 7 % 50) for i in range(40)]

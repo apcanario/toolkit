@@ -1,0 +1,24 @@
+{
+  "part": "ladder",
+  "is": "Stages in a fixed order: one sees all of them, where one stands, and what the next one asks.",
+  "use_when": [
+    { "say": "a person goes up through grades or levels over months, and each one asks for something", "seen": "wado-ryu site/index.html: ExamListView, the grades in their order under the bar of the belts, at 5b5b03a" },
+    { "say": "a person reads what one stage asks, and goes to the one before or after", "seen": "wado-ryu site/index.html: ExamDetailView, the page of one grade with what it asks, at 5b5b03a" }
+  ],
+  "not_when": [
+    { "say": "a person goes through pages one by one, now", "instead": "pager", "why": "the ladder shows a way of months; a pager turns a page" },
+    { "say": "the things have dates and no order that one climbs", "instead": "thread", "why": "a stage has no date, and nobody climbs a year" },
+    { "say": "any order is right", "instead": "task-cards", "why": "the ladder says that one comes after the other" },
+    { "say": "it is a form with some parts, done in five minutes", "instead": "none", "why": "a form with steps holds what one types and says what is wrong; the library has no part for it" }
+  ],
+  "app_gives": ["the stages in their order, the first one first", "where the person stands: the part never decides it", "what each stage asks, and which of it is done", "a listener that shows more of a stage, when it has a page of its own", "the words, when they are not English"],
+  "words": ["a stage has one to three words: Wheel, Third grade", "what it asks can be seen by another person: Six equal cups, and not Get better at cups", "up to six things for a stage"],
+  "examples": [
+    { "name": "a course in pottery", "good": true, "markup": "ladder.pottery.html", "why": "six stages, one stands at the third, and the fourth says what it asks and what is done of it" },
+    { "name": "the days of a week", "good": false, "markup": "ladder.bad-week.html", "why": "nobody earns Tuesday: a day comes by itself and asks nothing" }
+  ],
+  "access": ["a stage says its name, its state in words, and if it is open", "where one stands is marked as the present step, too", "a box that is done is heard as such", "with the way to the next stage the focus goes along", "not tested: a person who uses it with a screen reader"],
+  "limits": ["3 to 15 stages: more do not stand in one look", "one way only: a ladder does not branch", "one stage is open at a time", "nobody can tick a thing here: the app says what is done", "at the top of the page a stage goes up when a longer one over it closes: there is nothing that could come down"],
+  "related": ["pager", "task-cards", "disclosure"],
+  "status": { "state": "trial", "since": "143d9bb", "reviewed": null }
+}

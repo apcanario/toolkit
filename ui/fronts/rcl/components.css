@@ -39,7 +39,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 .btn[aria-busy="true"] { position: relative; cursor: progress; } .btn[aria-busy="true"]::after { content: ""; position: absolute; left: 0; bottom: 3px; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: var(--dot); animation: travel 2.4s var(--e) infinite alternate; }
 @keyframes travel { to { left: calc(100% - 19px); } }
 .keys { padding: var(--edge); display: grid; grid-template: var(--hit) var(--hit) minmax(0, 1fr) / 1.4fr 1fr; gap: 6px; }
-.keys > .btn { padding: 0 4px; letter-spacing: 0; } .keys > .pri { grid-area: 1 / 1 / 2 / 3; letter-spacing: .08em; }
+.keys > .btn { padding: 0 4px; letter-spacing: 0; white-space: normal; overflow-wrap: anywhere; } .keys > .pri { grid-area: 1 / 1 / 2 / 3; letter-spacing: .08em; }
 .planet { grid-area: 3 / 1 / 4 / 3; place-self: center; display: grid; place-items: center; width: min(70px, 42cqh); aspect-ratio: 1; border: 1px solid var(--fg); border-radius: 50%; color: var(--fg); background: var(--bg); transition: background var(--ease) var(--e); }
 .planet > svg { width: 56px; height: 56px; stroke: none; fill: currentColor; }
 .hold, .planet[aria-pressed="true"] .go { visibility: hidden; } .planet[aria-pressed="true"] .hold { visibility: visible; }

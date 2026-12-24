@@ -1,0 +1,8 @@
+/* Words over lines, as in components.css. The hand is a red field; what still sounds keeps a block at the edge. */
+.x-strip { --bands-pad: 0px; --bands-gap: 0px; position: relative; width: 100%; height: 100%; }
+.x-band { isolation: isolate; display: flex; align-items: center; gap: 3px; width: 100%; text-align: start; }
+.x-band::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .9s; }
+.x-band[data-hit]::after { opacity: 1; transition: none; }
+.x-band:disabled { cursor: default; }
+.x-g:has(.x-strip) { padding: 0; } .x-band { padding: 0 var(--edge); border: 0; background: none; color: var(--ink); font: var(--weight) 24px/1 var(--face); letter-spacing: -.04em; cursor: pointer; } .x-band + .x-band { border-top: 1.5px solid var(--ink); } .x-band:last-child { font-size: 48px; border-top-width: var(--bar); } .x-oct { font-size: 13px; letter-spacing: 0; margin-bottom: 1em; }
+.x-band::after { inset-inline-start: auto; width: calc(3 * var(--bar)); background: var(--ink); } .x-band[data-hit="app"]::after { background: none; border: 2px solid var(--ink); } .x-band[data-down] { background: var(--hand); color: var(--on-hand); } .x-band:focus-visible { outline: 3px solid var(--ink); outline-offset: -4px; } .x-band:disabled { color: var(--thin); }

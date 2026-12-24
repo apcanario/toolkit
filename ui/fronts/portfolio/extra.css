@@ -1,0 +1,51 @@
+/* portfolio, the parts beside the switchboard: a printed list between thick rules, heavy capitals, mono for the small words. Done is an orange square and a thick rule through the words. */
+.x-g { position: relative; display: block; padding: 12px; }
+.x { position: relative; width: 100%; height: 100%; display: grid; align-content: center; gap: 0px; }
+/* the slider with ticks: ten steps, and those that the value has passed are full */
+.x-slide { display: grid; grid-template: auto 44px / minmax(0, 1fr) auto; align-items: baseline; }
+.x-way { --t: 18px; --way: 90deg; --from: 0%; grid-column: 1 / -1; position: relative; height: 44px; }
+.x-range { -webkit-appearance: none; appearance: none; position: relative; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; }
+.x-range::-webkit-slider-runnable-track { height: 44px; }
+.x-range:disabled { opacity: .4; cursor: default; }
+.x-ticks { --step: calc((100% - 2px) / 10); position: absolute; left: calc(var(--t) / 2 - 1px); right: calc(var(--t) / 2 - 1px); }
+.x-ticks, .x-ticks::before { background: repeating-linear-gradient(90deg, var(--mark) 0 2px, transparent 2px var(--step)); }
+.x-ticks::before { --mark: var(--past); content: ""; position: absolute; inset: 0; clip-path: inset(0 calc((1 - var(--at)) * 100% - 1px) 0 0); }
+/* from right to left: the finger drags from the right, so the fill and the steps that are passed begin there */
+.x-way:dir(rtl) { --way: -90deg; --from: 100%; } .x-way:dir(rtl) .x-ticks::before { clip-path: inset(0 0 0 calc((1 - var(--at)) * 100% - 1px)); }
+/* the rows */
+.x-tick, .x-hold { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; text-align: start; }
+.x-box { flex: none; position: relative; }
+.x-fill { align-content: stretch; } .x-groups { align-content: start; gap: 10px; } .x-rows { list-style: none; margin: 0; padding: 0; } .x-head { margin: 0; }
+.x-more::after { content: ""; display: inline-block; width: 12px; height: 12px; margin-inline-start: 9px; vertical-align: -1px; background: currentColor; clip-path: polygon(50% 18%, 100% 68%, 88% 80%, 50% 42%, 12% 80%, 0 68%); rotate: 180deg; }
+.x-row > button, .x-more { display: block; width: 100%; min-height: 44px; text-align: start; }
+.x-line { display: grid; grid-template-columns: minmax(0, 1fr) 44px 44px 44px; gap: 0px; } .x-new { grid-template-columns: minmax(0, 1fr) auto; }
+.x-field { width: 100%; height: 48px; margin: 0; }
+.x-sq { display: grid; place-items: center; min-height: 44px; padding: 0; }
+.x-sq::before { content: ""; width: 14px; height: 14px; background: currentColor; clip-path: polygon(50% 18%, 100% 68%, 88% 80%, 50% 42%, 12% 80%, 0 68%); } .x-down::before { rotate: 180deg; } .x-gone::before { clip-path: polygon(10% 0, 50% 40%, 90% 0, 100% 10%, 60% 50%, 100% 90%, 90% 100%, 50% 60%, 10% 100%, 0 90%, 40% 50%, 0 10%); }
+/* held: the line at the foot is as long as the hold has lasted, half a second or what data-hold says */
+.x-hold { background-repeat: no-repeat; background-position: 0 100%; } .x-hold:active { transition: background-size .5s linear !important; } .x-hold[data-hold="700"]:active { transition-duration: .7s !important; }
+.x-hold { -webkit-touch-callout: none; }
+/* fitted words: the size here is the largest one */
+.x-fits { grid-template-columns: 1.5fr 1fr; } .x-fit { min-height: 48px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+/* hidden controls: a fade, and then no touch and no focus */
+.x-see { align-content: stretch; } .x-hide { display: grid; grid-template-rows: minmax(0, 1fr) auto; } .x-hide > [data-keep] { grid-row: 1; } .x-hide > button { grid-row: 2; justify-self: end; min-height: 44px; }
+.x-hide > button { transition: opacity .3s, visibility 0s; } .x-hide[data-hidden] > button { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+/* the drawing */
+.x-g { padding: 0 12px; } .x-g:has(.x-list, .x-lines, .x-groups, .x-fits) { padding: 0; }
+.x-name { font: 700 13px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; } .x-value { font-weight: 900; font-stretch: 70%; font-size: 26px; line-height: 1; text-transform: uppercase; }
+.x-range { background: linear-gradient(var(--way), var(--ink) calc(9px + var(--at) * (100% - 18px)), transparent 0) 0 12px / 100% 8px no-repeat, linear-gradient(var(--ink), var(--ink)) 0 19px / 100% 1.5px no-repeat; } .x-range::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 28px; margin-top: 2px; border: var(--band-rule) solid var(--ink); border-radius: 0; background: var(--orange); } .x-range::-moz-range-thumb { box-sizing: border-box; width: 18px; height: 28px; border: var(--band-rule) solid var(--ink); border-radius: 0; background: var(--orange); }
+.x-ticks { --mark: var(--quiet); --past: var(--ink); top: 34px; height: 8px; } .x-slide[data-held] .x-range::-webkit-slider-thumb { background: var(--ink); } .x-slide[data-held] .x-range::-moz-range-thumb { background: var(--ink); } .x-slide[data-held] .x-ticks { height: 10px; --mark: var(--ink); }
+.x-range:focus-visible { outline: var(--band-rule) solid var(--ink); outline-offset: 0; }
+:is(.x-tick, .x-more, .x-sq, .x-add, .x-hold, .x-fit, :where(.x-row, .x-hide) > button) { padding: 0 12px; font-family: var(--sans); font-size: 21px; font-weight: 900; font-stretch: 70%; line-height: 1.05; letter-spacing: -.01em; text-transform: uppercase; color: var(--ink); background-color: var(--ground); border: 0; border-radius: 0; }
+:is(.x-tick, .x-more, .x-sq, .x-add, .x-hold, .x-fit, :where(.x-row, .x-hide) > button):hover { text-decoration: underline 2px; text-underline-offset: 3px; } :is(.x-tick, .x-more, .x-sq, .x-add, .x-hold, .x-fit, :where(.x-row, .x-hide) > button):active { background-color: var(--orange); color: var(--on-orange); } :is(.x-tick, .x-more, .x-sq, .x-add, .x-hold, .x-fit, :where(.x-row, .x-hide) > button):is(:disabled, [aria-disabled="true"]) { color: var(--quiet); cursor: default; } .x-sq:is(:disabled, [aria-disabled="true"]) { opacity: .4; } :is(.x-tick, .x-more, .x-sq, .x-add, .x-hold, .x-fit, :where(.x-row, .x-hide) > button):focus-visible { outline: var(--band-rule) solid var(--ink); outline-offset: -5px; }
+.x-sq:hover::before { scale: 1.3; } .x-list > * + * { border-top: var(--row-rule) solid var(--ink); } .x-list { height: calc(100% + 0px); } .x-tick { min-height: 56px; } .x-list { align-content: space-evenly; }
+.x-box { width: 22px; height: 22px; border: var(--band-rule) solid currentColor; } .x-tick[aria-pressed="true"] .x-box { background: var(--orange); } .x-tick[aria-pressed="true"] .x-what { text-decoration: line-through 2px; } .x-tick[aria-pressed="true"]:active .x-box { background: var(--on-orange); }
+.x-head { padding: 0 12px; font: 700 13px/2 var(--mono); letter-spacing: .06em; text-transform: uppercase; background: var(--ink); color: var(--ground); } .x-groups { gap: 0; } .x-row > button { font-stretch: 100%; font-weight: 500; font-size: 17px; text-transform: none; letter-spacing: 0; border-bottom: var(--row-rule) solid var(--ink); } .x-more { font: 700 13px/1 var(--mono); letter-spacing: .06em; }
+.x:has(> .x-lines), .x-lines { align-content: stretch; } .x-lines { grid-auto-rows: 56px; align-content: space-evenly; } .x-line { border-bottom: var(--row-rule) solid var(--ink); } .x-new { border-bottom: 0; } .x-field { height: 44px; margin: 0; margin-inline: 12px 6px; width: calc(100% - 18px); align-self: center; padding: 0 10px; font: 500 17px/1.35 var(--sans); color: var(--ink); background: var(--ground); border: 1.5px solid var(--ink); border-radius: 0; } .x-field:focus-visible { outline: var(--band-rule) solid var(--ink); outline-offset: -5px; } .x-sq { padding: 0; } .x-sq + .x-sq { border-inline-start: var(--row-rule) solid var(--ink); }
+.x-add { background-color: var(--orange); color: var(--on-orange); padding: 0 24px; } .x-add:active { background-color: var(--ink); color: var(--ground); } .x-add:focus-visible { outline-color: var(--on-orange); }
+.x-hold { min-height: 56px; background-image: linear-gradient(var(--ink), var(--ink)); background-size: 0 7px; } .x-hold:active { background-size: 100% 7px; }
+.x-fit { min-height: 56px; font-size: 31px; } .x-fit + .x-fit { border-inline-start: var(--band-rule) solid var(--ink); }
+.x-see { padding: 12px 0; } .x-hide > [data-keep] { font-weight: 900; font-stretch: 70%; font-size: 36px; line-height: .92; letter-spacing: -.02em; text-transform: uppercase; text-wrap: balance; } .x-hide > button { padding: 0 24px; background-color: var(--ink); color: var(--ground); } .x-hide > button:focus-visible { outline-color: var(--ground); }
+/* a finger is on the slider: the marks grow */
+.x-slide[data-held] .x-ticks { height: 14px; }
+@media (prefers-reduced-motion: reduce) { .x-g *, .x-g *::before, .x-g *::after { transition-property: opacity, visibility, background-color, color !important; } .x-hold:active { transition: none !important; } }

@@ -22,12 +22,20 @@ spec.loader.exec_module(one)
 pan, board, still, UI, LIB, text, lines = one.pan, one.board, one.board.board_still, one.UI, one.LIB, one.text, one.lines
 
 LOOKS = ["fronts/esc", "fronts/ram"]
-ORDER = {"parts": ["button", "switch", "choice", "slider", "field", "tabs", "pager", "disclosure", "sheet", "toast", "card", "row"],
-         "instruments": ["dial", "touch-pad", "handpan", "step-grid", "queued-switch", "meter", "sphere", "thread", "radar", "bloom", "strip"]}
+ORDER = {"parts": ["button", "switch", "choice", "slider", "field", "tabs", "pager", "disclosure", "sheet", "toast", "card", "row", "tick-row", "grouped-list", "edit-list", "long-press", "fit", "hidden-controls"],
+         "instruments": ["dial", "touch-pad", "handpan", "step-grid", "queued-switch", "meter", "sphere", "thread", "radar", "bloom", "strip", "task-cards", "role-rows", "facets", "ladder", "bands", "breath-ring", "scenes"]}
 # what a look calls the drawing of a first example, when that is not the name of the part
 DRAWN = {"touch-pad": "harmony-pad", "meter": "fader"}
 SHEET = {"fader": "dial"}
 DATA = r'(?s)<script type="application/json" data-el="data">.*?</script>'
+
+
+def sheet_of(drawing: str) -> str:
+    """One file of a look can draw more than one part: the contract says so with drawn_in."""
+    contract = LIB / "instruments" / f"{drawing}.json"
+    return SHEET.get(drawing) or (json.loads(contract.read_text("utf-8")).get("drawn_in") if contract.exists() else None) or drawing
+
+
 key = lambda name: name.replace("-", "_")
 
 
@@ -106,9 +114,9 @@ class Page:
         own = look / ("instruments" if folder == "instruments" else "markup")
         line = re.sub(r"\s*\n\s*", "", (own / f"{drawing}.html").read_text("utf-8"))
         names = [self.sheet(s, lambda s=s: (LIB / s).read_text("utf-8")) for s in lib]
-        names.append(self.sheet(look.name, lambda: board.tokens_css(look, True) + board.for_document((look / "components.css").read_text("utf-8"))[1]))
+        names.append(self.sheet(look.name, lambda: board.tokens_css(look, True) + board.for_document((look / "components.css").read_text("utf-8") + (look / "extra.css").read_text("utf-8"))[1]))
         if folder == "instruments":
-            css = own / f"{SHEET.get(drawing, drawing)}.css"
+            css = own / f"{sheet_of(drawing)}.css"
             names.append(self.sheet(f"{look.name}/{css.stem}", lambda: css.read_text("utf-8")))
             if (own / f"{drawing}.js").exists():
                 self.modules.append(pan.module(own / f"{drawing}.js", f"{look.name}_{key(part)}"))
@@ -159,6 +167,21 @@ def which() -> str:
             + f'<h3>Not in this library</h3><ul class="needs">{"".join(f"<li><span>{text(n)}</span> <span>{way(t)}{f"""<span class="then">{text(why)}</span>""" if why else ""}</span></li>" for n, t, why in none)}</ul></section>')
 
 
+def in_order(files: list) -> list:
+    """Each module after those that it takes from."""
+    out = []
+
+    def add(path):
+        if path not in out:
+            for name in re.findall(r"^import .*?'(\.[^']+)';", path.read_text("utf-8"), flags=re.M):
+                add((path.parent / name).resolve())
+            out.append(path)
+
+    for path in files:
+        add(path.resolve())
+    return out
+
+
 def page() -> str:
     p, body, runs = Page(), [which()], []
     for folder, parts in ORDER.items():
@@ -167,8 +190,7 @@ def page() -> str:
             html, run = p.section(folder, part)
             body.append(html)
             runs.append(run)
-    code = [pan.module(LIB / "core.js", "core"), pan.module(LIB / "instruments" / "frames.js", "frames")]
-    code += [pan.module(f, key(f.stem)) for f in (*sorted(LIB.glob("*.js")), *sorted((LIB / "instruments").glob("*.js"))) if f.stem not in ("core", "frames")]
+    code = [board.joined(in_order([LIB / "core.js", LIB / "instruments" / "frames.js", *sorted(LIB.glob("*.js")), *sorted((LIB / "instruments").glob("*.js"))]))]
     sheets = json.dumps(p.sheets, ensure_ascii=False).replace("</", "<\\/")
     code += [*p.modules, "const EXAMPLES = {};", *runs, f"const SHEETS = {sheets};\nconst WEAR = {{ {', '.join(p.wear)} }};", (HERE / "page.js").read_text("utf-8")]
     fill = {"css": (HERE / "page.css").read_text("utf-8").strip(), "faces": "\n".join(pan.faces(UI / x, (UI / x / "components.css").read_text("utf-8")) for x in LOOKS),

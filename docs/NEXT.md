@@ -5,6 +5,7 @@
 - The new drawings of rstr, scifi and fantasy (rows G, H, I): take their lines out of `ui/front-known.json`; the check says which are repaired.
 - A new part gets a line `order` in its contract when its controls have one. The check reads the first words: "left to right", "as one reads" or "low at the left".
 - **The instruments are not in the rule for pictures.** By hand: each of their drawings answers a hit or a value, but the maps in the nine fields of the handpan of portfolio and the globe behind the bands of the harmony pad of rcl hide what one must read. A row for these two.
+- **Not found:** in WebKit on GitHub the third of three quick taps in the view of all looks did nothing in three runs (`ui/tests/board.spec.ts`, "one note at a time"). 2,000 runs there in five settings did not show it, nor 200 rounds in WebKitGTK. The test taps now when the note before is open, and says which events came. If it is red again, start with that message.
 - Row E (the right sizes) is next: some buttons are emptier now, above all Save in portfolio and Play in portfolio and rdr, and they are as large as before.
 - An app does not get a new drawing by itself: portfolio, rcl, rdr, grv, ram and esc keep their own page. The board of the portfolio is taken again.
 - Not seen: a real phone, Safari, a screen reader.
@@ -22,6 +23,59 @@
 - The time of a change of look with the radar or the thread in view is near its limit of 200 ms, and a slow runner is over it: 221 ms in esc and wado, and in WebKit, which is not corrected for the runner, 241 ms on the same page that had 97 ms one run before. `main` and this step are equal when they are measured in turn on one machine (163 and 162 ms, 252 changes each). A row for it: less work with the radar in view, or a correction for WebKit too. No limit is raised here.
 - Not seen: a real phone, above all the lost tap on one; Safari's own date field; a screen reader.
 
+**The third train (2026-12-24, step TRAIN-3):** EN5, DS-4, I9, LIB-EM and TPL-3 together, on TRAIN-2.
+- Read `board (webkit)` of its run first: no WebKit saw the repairs of I9, `ui/tests/lib-outside.spec.ts` or the parts of LIB-EM before.
+- The Chromium of GitHub measures a word up to 3 px wider than an older one: a drawing that holds longer words by less than that is red there and green here. Break the word (`overflow-wrap: anywhere`) or leave 4 px.
+- A swipe that begins on radar or bloom does not scroll the page on a phone, and one on thread scrolls its years first. No edge on the board repairs it: radar and bloom act when the finger comes down, so with `touch-action: pan-y` a swipe would turn a mark. They must act when the finger goes up without a move, and rdr runs on these files byte for byte: a row of its own.
+- `ui/front-check-instruments.mjs` does not know the states of the nine newer instruments of the switchboard and says so as a note. The starter does not draw them.
+- The time of a change of look did not grow with the four merges (no brake, the container): 43, 41, 40 ms with the thread in view.
+
+**A start that waits for nobody, one job for a small repo (`v0.30.0`, 2026-12-24, step TPL-3):** `template/README.md`, "From go to a green repo"; `template/carry.py`; `guard/gate-one.yml`.
+- After each merge that touches `guard/`, `gate/`, `board/`, `release/`, `ui/lib/`, `ui/fronts/`, `engines/` or the version: `python3 template/carry.py`, and commit. Else `template/test_template.py` is red, and says so.
+- Roll-out by the conductor, after the merge: `copier update --trust --defaults --vcs-ref main` in each repo with the template, then the guard (`guard/README.md`, the paste). Try three real repos first: the update was tried on products made from older commits, not on a real repo.
+- The private name stays in `backlog/`, `docs/NEXT.md` and `docs/BACKLOG.md` of the repos that have it: an update never writes there. By hand, then `board.py view`.
+- The standard router text is in the vault and still has the name; `drift/` reads it as "the vault". Change it there when somebody is in it.
+- A repo with long tests and no `[split.seconds]` gets one job with this guard. Before the roll-out: does each repo that has a split now have its numbers in `.agent/gate.toml`?
+- Not seen: the two new workflows on GitHub (actionlint and zizmor pass, the tests play the jobs), a cancelled run there, Windows.
+- Seen by a fresh agent, not repaired: with a look from `ui/fronts/` the board still says "Choose the look" and `design/look.toml` is still the plain one; `design/README.md` says `www/` also in an app.
+- Seen, not repaired: `node_modules/toolkit` is 54 MB in each product, most of it pictures in `docs/`. A `files` list in `package.json` would cut it; first find who reads what.
+
+**Ten parts of esc and ram are in the library (2026-12-24, step LIB-EM):** `ui/lib/README.md`, "The parts beside the switchboard"; page `docs/plans/lib-em/ten.html`. No release, no tag.
+- Pedro plays the page on a phone: pick a look or a part at the top. Is the line of a long press clear, does a finger slide well over the bands, and which look is the weakest.
+- After the merge esc and ram take them: the commands are in `docs/plans/lib-em/apps.md`, tried on copies of both.
+- rstr, scifi and fantasy have the simplest drawing. Their new directions (rows G, H, I of the review) draw these parts again.
+- The first 35 lines of each `extra.css` are the same layout, 14 times: a look has no shared file. A change of the layout goes in all of them.
+- A look changes in its own files: `extra.css`, `instruments/{bands,breath-ring,scenes}.*`. Then `python3 docs/plans/lib-em/build.py`, and `docs/plans/ds-2/build.py` for esc and ram. Pictures: `node docs/plans/lib-em/shots.mjs <folder>`.
+- **Weak, not repaired:** the ring is a smooth circle beside the letters in dots of rlx and eightbit; the sign ♭ comes from another face in rlx, eightbit and ram; fitted words in eightbit have sizes between two dots; long press, fitted words and hidden controls are near to each other in wado and academy; off words are very pale in esc, ram, rstr and rcl.
+- They are not on the switchboard, so the public page does not show them. When row B of the review gives the board a second group, they can stand there.
+- The template gives a new app all the files of `ui/lib/`, so it has five more; `extra.css` of a look does not come with it.
+- The front check takes longer: 155 seconds before, and 78 more for the parts beside the board, on four cores. If the CI job `ui` gets near its 20 minutes, look at the parts beside the board in one mode.
+- Not seen: a real phone, Safari and the WebKit of Playwright (it was not on the machine), a screen reader.
+
+**Task cards, role rows, full filter and ladder (2026-12-24, step I9):** `ui/lib/instruments/{task-cards,role-rows,facets,ladder}.js`, page `docs/plans/i9/handbook.html`.
+- Pedro plays the page on a phone: is the sheet quick for a thumb, does the head of a long open card help, and which look is the weakest.
+- The handbook can take all four: `ui/take.py task-cards role-rows facets ladder`. What it feels today: `docs/plans/i9/cases.md`.
+- Two limits, written in the contracts: a second tap on the same address does nothing; at the very top of a page a stage goes up when a longer one over it closes.
+- After the second round with a design director the looks were repaired, and no director saw that. eightbit, minimal and rdr were the weakest three.
+- WebKit: the one run of the CI, on `db54182`, stopped after six red tests of two causes, and 460 tests did not run. Both causes are repaired, and no WebKit has seen the repair: read `board (webkit)` in the next run first.
+- Not seen: a real phone, a screen reader in use, Firefox, paper (print is tested on the screen).
+
+**A look by somebody else (2026-12-24, step DS-4):** `ui/docs/pages/make-a-look.md`, `ui/concepts/starter/`, `ui/front-check.md`, page `docs/plans/ds-4/theming.html`.
+- `ui/front-known.json` has 123 lines. 57 are right to left, one for a part of a look: most are the slider (its fill begins at the wrong end) and the pager (its arrows). Who repairs a look takes its lines out.
+- A new drawing in one of the 14 looks must turn round and hold long words, or the CI is red: the rules hold for new parts too. A new standard part needs its drawing in `ui/concepts/starter/` too, or `front-check-outside.spec.ts` is red. A new instrument is a note there, and no fault.
+- A new instrument in `ui/lib/instruments/`: its states go into `STATES` of `ui/front-check-instruments.mjs`, and its hand into the file beside it. Until then the check says that it does not know them.
+- For the review of the looks (DS-0), from WebKitGTK 2.52: in minimal, fantasy and scifi the hint and the error of the field lie on each other (`:has(.wrong:not([hidden]))` does not follow the change there, `:has(> .wrong:not([hidden]))` does); in scifi and eightbit a slider that is off looks as at rest. These are in no list, for CI does not run it.
+- 12 of 14 looks draw a handpan that is off only field by field: `aria-disabled` on the whole part shows nothing.
+- `theming.html` is the record of one day: no test asks if it is current.
+- Not seen: a real phone, Firefox, a person who is no agent and follows the recipe.
+
+**File out, and the strips of `pixelStage` (2026-12-24, step EN5):** `engines/file-out/`, `engines/stage/`. No release, no tag.
+- groovebox (its item 149) and rstr, after the merge, from `main`: `docs/plans/en5/groovebox.patch` and `rstr.patch`, the first lines say how.
+- rlx (its item 29): `python3 <toolkit>/ui/take.py --into engines`, the version in `sw.js` up by one if the one of today is out already, then the record of its front again: tried on its branch `restructure/RLX-3` (9026796), 11 of 48 runs differ, all of them on the one screen that has strips (1082 by 2402).
+- rstr, not repaired: when the files take longer than about 5 seconds (the limit of Chrome after a tap), the browser refuses the share sheet, and the page says nothing. `share()` gives false there, so the page could say it.
+- When a second app has a plugin that takes a file out of the phone app (groovebox has `TakePlugin.java`): `file-out-native.js`.
+- Not seen: a real share sheet, a real phone, Safari, Firefox.
+
 **Radar, bloom and strip (2026-12-24, step LIB-R):** `ui/lib/instruments/{radar,bloom,strip}.js`, page `docs/plans/lib-r/parts.html`.
 - Pedro plays the page on a phone: is a hit quiet enough with all marks on, and which look is the weakest. The last director said eightbit, minimal and esc; they were drawn again after that, and no director saw it. scifi and fantasy have the same motif in all three parts: they wait for their new drawing.
 - rstr: `data-seed` on a part deals another poster. An app gives its own seed.
@@ -33,6 +87,7 @@
 - Not seen: a real phone, a screen reader, a pen, Firefox; the sound was counted, not heard.
 
 **How somebody else installs the library (2026-12-24, step DS-5a):** `ui/docs/pages/install.md`, page `docs/plans/ds-5a/install.html`. No tag, nothing released.
+- No test holds less motion for the four parts of the handbook, and axe has not seen the ten parts of LIB-EM: the table says so.
 - A new part: its line in `HELD` of `ui/docs/access.mjs`, then `node ui/docs/access.mjs`; and the browser table again (the head of `ui/docs/browsers.mjs`). Until then its cells are empty, and no test is red. The five parts of I7 and LIB-R are in both; no test holds less motion for bloom and strip.
 - The first version: the top of `ui/files.py`. The page says "There is no version yet" until then: take the note out. The changelog of the library alone, the name and the source of each font are open (rest of DS-5).
 - The template has a second way to put a look in a page (`take_look` in `template/tasks.py`). `take.py --look` could take its place.
@@ -42,7 +97,6 @@
 
 **The documentation site (2026-12-24, step DS-3):** `ui/docs/`, how it works in `ui/docs/README.md`, pictures `docs/plans/ds-3/site.html`. Built, tested, not published.
 - The portfolio takes it by its pin, into a folder that nothing links to: `docs/plans/ds-3/README.md`. It was tried on a scratch copy of the pin, not in the portfolio.
-- One page waits for its text: `ui/docs/pages/make-a-look.md` (DS-4). `ui/docs/README.md`, "A page by hand", has the form. No other file changes.
 - Words that people say and no guide has ("volume", "dropdown", "accordion", "snackbar") find nothing. An optional key `also` in a guide would repair it: the search reads `also` of a contract already.
 - For the library, found by a reader and not changed here: the meter tells a screen reader an old level (`say()` in `ui/lib/instruments/meter.js`); a sheet that asks a question keeps the `returnValue` of the time before when Escape closes it, and no page speaks of it.
 - For `ui/take.py`: a second call with another part drops the first one from the lock and ends with 1. The site says "name all parts in one call".
@@ -55,6 +109,9 @@
 - Not seen: a real phone, above all the frames of the ball with 3,000 points (here the browser paints with no graphics card); a screen reader, a pen, Firefox.
 
 **The guides (2026-12-24, steps DS-1 and DS-2):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-2/guides.html`, the table `docs/plans/ds-2/which.md`.
+- DS-3 (the site, in the portfolio) can start: it reads the guides, `which.md` and the first examples.
+- The list of known gaps is empty. A new part (I8) brings its guide, and another guide names it, or rule 7 is red. It also wants a line in `which.md` and a hand in `prove.mjs`. sphere, thread, task cards, role rows, facets and ladder have all of it (step I9).
+
 - The list of known gaps is empty. A new part (I7, I8, I9) brings its guide, and another guide names it, or rule 7 is red. It also wants a line in `which.md` and a hand in `prove.mjs`. sphere, thread, radar, bloom and strip have theirs.
 - After a change of a guide, or of the look of esc or ram: `python3 docs/plans/ds-2/build.py`, then `node docs/plans/ds-2/prove.mjs`. Neither is in the CI yet. For tabs and handpan also `python3 docs/plans/ds-1/build.py`, or `ui/test_guides.py` is red.
 - To repair in the guides of DS-1, with their page: `tabs`, second case: Sound and FX of rdr are no voices, write "one panel shows one group of settings at a time"; `handpan`, "the fields are choices of a form" sends to choice, and choice sends nothing with a form.

@@ -1,0 +1,35 @@
+# From apcanario/toolkit design/: copy to .github/workflows/design-baselines.yml. It makes the pictures of design/approved/ again.
+# It commits nothing: a person or an agent takes the artifact, looks at it and commits it, so that the required checks run on that commit.
+# Start it by hand, or put the label new-baselines on a pull request.
+name: design-baselines
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+jobs:
+  pictures:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'new-baselines'
+    runs-on: ubuntu-26.04   # always the same as the job gate, which compares (README.md, "The runner")
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci
+      # If the app is built before it is compared, build it here too.
+      - run: npx playwright install --with-deps chromium
+      - run: python3 node_modules/toolkit/design/check.py screens --make
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: approved
+          path: design/approved/*.png
+          if-no-files-found: error

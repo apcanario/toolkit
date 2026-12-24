@@ -2,22 +2,32 @@
 // It judges geometry and styles here; paint is judged from pixels in front-check.mjs.
 import { mount } from '/lib/core.js';
 
-const { part, bare, markup, front, lib, frame, modules, start } = JSON.parse(document.getElementById('data').textContent);
-for (const name of modules) await import(`/lib/${name}.js`);
+const { part, bare, markup, front, lib, frame, modules, start, played } = JSON.parse(document.getElementById('data').textContent);
+// each frame that a drawing asks for is counted: at rest there are none
+let asked = 0;
+{ const raf = requestAnimationFrame.bind(window); window.requestAnimationFrame = f => { asked++; return raf(f); }; }
+const library = {};
+for (const name of modules) library[name] = await import(`/lib/${name}.js`);
+const refit = part === 'fit' ? (await import('/lib/fit.js')).fitAll : () => {};
 
 const sheetOf = css => { const s = new CSSStyleSheet(); s.replaceSync(css); return s; };
 const EVERY = '*, *::before, *::after, *::backdrop';
 const RANGE = [':-webkit-slider-thumb', ':-webkit-slider-runnable-track', ':placeholder', ':details-content'];
 const each = rule => [EVERY, ...RANGE.map(p => `*:${p}`)].map(s => `${s} { ${rule} }`).join('\n');
 const LOOK = [lib, frame, front].map(sheetOf);
+// an instrument: the layout of the library comes first, as on the switchboard
+if (played) LOOK.unshift(sheetOf(played.lib)), LOOK.push(sheetOf(played.css));
 const STILL = sheetOf(each('transition: none !important; animation-duration: 0s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; caret-color: transparent !important;') + ':host { transition: none !important; }');
 const PLAIN = 'text-shadow: none !important;', WORDS = `*, *::before, *::after, *::placeholder`;
+const BAR = 'text-decoration: line-through solid currentcolor 1em !important; text-decoration-skip-ink: none !important;';
 const VIEW = {
   look: null,
   // the words are gone: what is behind them
   bare: sheetOf(`${WORDS} { ${PLAIN} -webkit-text-fill-color: transparent !important; text-decoration-color: transparent !important; } *::placeholder { color: transparent !important; }`),
   // a bar in the colour of the words, with each opacity that is on them: what the ink of the words is at each point
-  bars: sheetOf(`${WORDS} { ${PLAIN} } * { text-decoration: line-through solid currentcolor 1em !important; text-decoration-skip-ink: none !important; } *::placeholder { text-decoration: line-through solid currentcolor 1em !important; }`),
+  // only on the element that holds the words: the bar of a parent would lie under that of its child, and a child that one can see through would look strong. "inner": words in an element that has words itself
+  bars: sheetOf(`${WORDS} { ${PLAIN} text-decoration: none !important; } [data-words="outer"] { ${BAR} } input::placeholder, textarea::placeholder { ${BAR} }`),
+  inner: sheetOf(`${WORDS} { ${PLAIN} text-decoration: none !important; } [data-words="inner"] { ${BAR} }`),
   // words that are cut out of a background: the same place with no background
   uncut: sheetOf(`${WORDS} { ${PLAIN} } [data-cut-words] { background: none !important; -webkit-text-fill-color: transparent !important; }`),
 };
@@ -32,6 +42,15 @@ const live = {};
 for (const el of cell.querySelectorAll('[data-el]')) (live[el.dataset.el] ??= []).push(el);
 const stamp = document.createElement('template');
 stamp.innerHTML = markup;
+// the markup of an instrument has the place of a field, a lane, a step or a row one time; the part has many (spread() of gallery/board.js)
+if (played) {
+  for (const at of ['field', 'lane', 'finger', 'step', 'row', 'channel'].map(name => `[data-el="${name}"]:not([data-centre])`)) {
+    const one = stamp.content.querySelector(at), many = (at.includes('"step"') && cell.querySelector('[data-el="row"]') || cell).querySelectorAll(at).length;
+    for (let i = 1; one && i < many; i++) one.after(one.cloneNode(true));
+    if (!many) one?.remove();
+  }
+  for (const el of stamp.content.querySelectorAll('[data-el]')) if (!live[el.dataset.el]) el.removeAttribute('data-el');
+}
 const used = {}, places = [...stamp.content.querySelectorAll('[data-el]')];
 cell.append(stamp.content);
 for (const place of places) {
@@ -46,8 +65,8 @@ dressed();
 mount(root);
 
 const box = el => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; };
-const seen = el => el.checkVisibility({ opacityProperty: true, visibilityProperty: true, contentVisibilityAuto: true });
-const nameOf = el => { const e = el.closest?.('[data-el]') ?? el, inner = e === el ? '' : ' '; return (e.dataset?.el ?? '') + inner + (el.className ? '.' + String(el.className).trim().split(/\s+/).join('.') : ''); };
+const seen = el => el.checkVisibility({ opacityProperty: true, checkOpacity: true, visibilityProperty: true, checkVisibilityCSS: true, contentVisibilityAuto: true }) && getComputedStyle(el).visibility !== 'hidden'; // two names for one question: WebKit knows the older one
+const nameOf = el => { const e = el.closest?.('[data-el]') ?? el, inner = e === el ? '' : ' '; return (e.dataset?.el ?? '') + inner + (el.getAttribute('class') ? '.' + el.getAttribute('class').trim().split(/\s+/).join('.') : ''); };
 const CONTROL = 'button, a[href], input, select, textarea, summary';
 const all = selector => [...cell.querySelectorAll(selector)];
 // a sheet or a note that is open lies over the rest: what is under it is looked at while it is closed
@@ -65,8 +84,16 @@ function letters(el, s, r, text) {
   const m = pen.measureText(s.textTransform === 'uppercase' ? text.toUpperCase() : text), base = r.y + (r.h - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;
   return { y: base - m.actualBoundingBoxAscent, h: m.actualBoundingBoxAscent + m.actualBoundingBoxDescent };
 }
+/** The words of an input have no box. A canvas does not know digits of one width, so the browser sets the same words in a line that nobody sees. */
+const probe = document.createElement('span');
+function widthOf(s, text) {
+  probe.style.cssText = `all: initial; position: absolute; visibility: hidden; white-space: pre; ${['fontStyle', 'fontWeight', 'fontSize', 'fontFamily', 'fontStretch', 'fontVariantNumeric', 'fontFeatureSettings', 'letterSpacing', 'textTransform'].map(n => `${n.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`)}: ${s[n]} !important`).join('; ')}`;
+  probe.textContent = text;
+  if (!probe.isConnected) root.append(probe);
+  return probe.getBoundingClientRect().width;
+}
 /** What stands in the first line of a text area. */
-const firstLine = (el, text, room) => { if (el.localName !== 'textarea') return text; let line = ''; for (const word of text.split(' ')) { if (line && pen.measureText(`${line} ${word}`).width > room) break; line += `${line && ' '}${word}`; } return line; };
+const firstLine = (el, text, room, s) => { if (el.localName !== 'textarea') return text; let line = ''; for (const word of text.split(' ')) { if (line && widthOf(s, `${line} ${word}`) > room) break; line += `${line && ' '}${word}`; } return line; };
 /** The rectangles of the words of `from`, each cut by what clips it. */
 function words(from = cell) {
   const out = [], walk = document.createTreeWalker(from, NodeFilter.SHOW_TEXT);
@@ -78,7 +105,9 @@ function words(from = cell) {
       for (const c of clip) { l = Math.max(l, c.x); t = Math.max(t, c.y); right = Math.min(right, c.x + c.w); b = Math.min(b, c.y + c.h); }
       const ink = letters(el, s, r, text), cut = /text/.test(s.backgroundClip);
       if (cut) put(el, 'data-cut-words', '');
-      out.push({ text, name: nameOf(el), ink: { ...ink, x: l, w: Math.max(0, right - l - (right === r.x + r.w && parseFloat(s.letterSpacing) > 0 ? parseFloat(s.letterSpacing) : 0)) } /* the space after the last letter has no ink */, size, large: size >= 24 || (size >= 18.66 && +s.fontWeight >= 700), full: r, rect: { x: l, y: t, w: right - l, h: b - t }, off: !!el.closest(':disabled, [aria-disabled="true"]') || !!el.closest('label')?.control?.disabled, el, cut, dots: ['date', 'password'].includes(el.type), date: el.type === 'date' });
+      const inner = !!el.parentElement?.closest('[data-words]') && cell.contains(el.parentElement.closest('[data-words]'));
+      put(el, 'data-words', inner ? 'inner' : 'outer');
+      out.push({ text, name: nameOf(el), ink: { ...ink, x: l, w: Math.max(0, right - l - (right === r.x + r.w && parseFloat(s.letterSpacing) > 0 ? parseFloat(s.letterSpacing) : 0)) } /* the space after the last letter has no ink */, size, large: size >= 24 || (size >= 18.66 && +s.fontWeight >= 700), full: r, inner, on: ['[data-now]', '[aria-pressed="true"], [aria-checked="true"], [aria-selected="true"], [aria-current="true"]'].map((s, i) => el.closest(s) && ['now', 'on'][i]).filter(Boolean).join(', '), rect: { x: l, y: t, w: right - l, h: b - t }, off: !!el.closest(':disabled, [aria-disabled="true"]') || !!el.closest('label')?.control?.disabled, el, cut, dots: ['date', 'password'].includes(el.type), date: el.type === 'date' });
     }
   };
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {
@@ -93,11 +122,8 @@ function words(from = cell) {
     if (!text || !seen(el)) continue;
     // a placeholder can have a face of its own
     const s = getComputedStyle(el, el.value ? null : '::placeholder'), r = box(el), inner = getComputedStyle(el), pad = side => parseFloat(inner[`padding${side}`]) + parseFloat(inner[`border${side}Width`]);
-    pen.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
-  pen.fontStretch = STRETCH.reduce((a, b) => Math.abs(b[0] - parseFloat(s.fontStretch)) < Math.abs(a[0] - parseFloat(s.fontStretch)) ? b : a)[1];
-  pen.letterSpacing = s.letterSpacing === 'normal' ? '0px' : s.letterSpacing;
-    const room = r.w - pad('Left') - pad('Right'), wide = Math.min(room, el.type === 'date' ? pen.measureText(text).width * .8 : pen.measureText(firstLine(el, text, room)).width), free = room - wide;
-    const at = { center: free / 2, right: free, end: free }[s.textAlign] ?? 0, high = parseFloat(s.fontSize) * 1.2, mid = r.y + pad('Top') + (el.localName === 'textarea' ? parseFloat(s.lineHeight) : r.h - pad('Top') - pad('Bottom')) / 2; // a text area begins at its top
+    const room = r.w - pad('Left') - pad('Right'), wide = Math.min(room, el.type === 'date' ? widthOf(s, text) * .8 : widthOf(s, firstLine(el, text, room, s))), free = room - wide;
+    const rtl = inner.direction === 'rtl', at = { center: free / 2, right: free, end: rtl ? 0 : free, start: rtl ? free : 0 }[s.textAlign] ?? 0, high = parseFloat(s.fontSize) * 1.2, mid = r.y + pad('Top') + (el.localName === 'textarea' ? parseFloat(s.lineHeight) : r.h - pad('Top') - pad('Bottom')) / 2; // a text area begins at its top
     add(el, [{ x: r.x + pad('Left') + at, y: mid - high / 2, w: wide, h: high }], text, s);
   }
   return out;
@@ -105,12 +131,16 @@ function words(from = cell) {
 const plain = ({ el, ...rest }) => rest;
 
 // ---- the states -----------------------------------------------------------------------------------------------------------------
-const PRESS = ['hover', 'focus', 'pressed'], BUTTON = [...PRESS, 'disabled', 'busy', 'on'];
+const PRESS = ['hover', 'focus', 'pressed'], BUTTON = [...PRESS, 'disabled', 'busy', 'on'], PLAIN_BUTTON = 'a button with no name';
 const TAKES = {
   button: { button: BUTTON }, choice: { item: [...PRESS, 'chosen', 'disabled'] }, switch: { switch: [...PRESS, 'on', 'disabled'] },
   slider: { input: ['focus', 'dragging', 'disabled', 'minimum', 'maximum'] }, tabs: { tab: [...PRESS, 'chosen', 'disabled'] },
   disclosure: { summary: [...PRESS, 'open'] }, pager: { step: [...PRESS, 'at an end'] },
-  field: { input: ['hover', 'focus', 'empty', 'not valid', 'disabled', 'read only'] }, row: { row: ['current'] }, card: {}, sheet: {}, toast: {},
+  field: { input: ['hover', 'focus', 'empty', 'not valid', 'disabled', 'read only'] }, row: { row: ['current'] }, card: {},
+  'slider-ticks': { input: ['focus', 'held', 'disabled', 'minimum', 'maximum'] }, 'tick-row': { 'tick-row': [...PRESS, 'done', 'disabled'] },
+  'edit-list': { name: ['focus'], up: [...PRESS, 'first'], down: [...PRESS, 'last'], remove: [...PRESS, 'disabled'], field: ['focus'], add: [...PRESS, 'disabled'] },
+  'grouped-list': { more: PRESS, [PLAIN_BUTTON]: PRESS }, 'long-press': { held: [...PRESS, 'disabled'] }, fit: { words: PRESS }, 'hidden-controls': { 'hidden-controls': ['hidden'], [PLAIN_BUTTON]: PRESS },
+  bands: { field: ['focus', 'hit', 'down', 'off'] }, 'breath-ring': { ring: ['runs', 'focus', 'pressed'] }, halo: { 'breath-ring': ['phase'] }, sheet: {}, toast: {},
   'text-field': { input: ['hover', 'focus', 'empty', 'not valid', 'disabled', 'read only'] }, 'typed-fields': { input: ['hover', 'focus'] }, 'fixed-fields': { input: ['focus'] },
 };
 const has = (el, name) => el.hasAttribute(name);
@@ -129,6 +159,8 @@ const APPLY = {
   on: el => turn(el, true), chosen: el => turn(el, true), current: el => { for (const o of all('[aria-current]')) put(o, 'aria-current', null); put(el, 'aria-current', true); }, open: el => { el.parentElement.open = true; },
   minimum: el => value(el, el.min), maximum: el => value(el, el.max),
   empty: el => { el.placeholder = el.value; el.value = ''; }, 'read only': el => { el.readOnly = true; },
+  held: el => put(el.closest('[data-part]'), 'data-held', ''), done: el => turn(el, true), first: el => put(el, 'aria-disabled', true), last: el => put(el, 'aria-disabled', true), hidden: el => put(el, 'data-hidden', ''),
+  hit: el => put(el, 'data-hit', 'hand'), down: el => put(el, 'data-down', ''), off: el => { el.disabled = true; }, runs: el => el.style.setProperty('--at', 1), phase: el => put(el, 'data-phase', 'in'),
   // the library writes aria-invalid from the error; an input of the form tile that has none is marked here
   'not valid': el => { const error = errorOf(el); if (error) error.hidden = false; else put(el, 'aria-invalid', true); },
 };
@@ -140,7 +172,10 @@ const clear = el => {
   if ('disabled' in el) el.disabled = false;
   put(el, 'aria-busy', null);
   if (el.dataset.el === 'row') for (const o of all('[aria-current]')) put(o, 'aria-current', null);
-  if (el.dataset.el === 'step') put(el, 'aria-disabled', false);
+  if (['step', 'up', 'down'].includes(el.dataset.el)) put(el, 'aria-disabled', false);
+  for (const name of ['data-hidden', 'data-hit', 'data-down', 'data-phase']) put(el, name, null);
+  put(el.closest('[data-part]'), 'data-held', null);
+  if (el.dataset.el === 'ring') el.style.removeProperty('--at');
   if (el.dataset.el === 'summary') { for (const d of all('details')) d.open = false; }
   if (el.dataset.el === 'item' || el.dataset.el === 'tab' || el.dataset.el === 'switch' || has(el, 'aria-pressed')) turn(el, false);
   if (el.type === 'range') value(el, el.defaultValue);
@@ -151,16 +186,16 @@ let targets = [];
 /** The controls and rows that are drawn in different ways: one of each kind, with the states that it takes. */
 function find() {
   const kinds = new Map();
-  for (const el of over().querySelectorAll('[data-el]')) {
-    const own = TAKES[part]?.[el.dataset.el], button = part !== 'button' && el.dataset.part === 'button', text = part === 'sheet' && el.localName === 'input';
+  for (const el of over().querySelectorAll('[data-el], button:not([data-el])')) {
+    const own = TAKES[part]?.[el.dataset.el ?? PLAIN_BUTTON], button = part !== 'button' && el.dataset.part === 'button', text = part === 'sheet' && el.localName === 'input';
     let states = own ?? (button ? BUTTON : text ? ['focus'] : null);
     if (!states || !el.getClientRects().length) continue;
     if (FORM && el.ariaInvalid === 'true') states = ['focus'];
     // only an app that sets aria-pressed has a button that is on
     if (!own || part === 'button') states = states.filter(s => s !== 'on' || has(el, 'aria-pressed'));
     const kind = [el.closest('[data-part]')?.className, el.className, el.dataset.el, FORM && ['date', 'password'].includes(el.type) ? el.type : '', FORM && el.ariaInvalid === 'true' ? 'wrong' : '', el.textContent.trim() ? 'words' : '', ...[...el.children].map(c => c.className)].join('|');
-    const old = kinds.get(kind);
-    if (!old || states.length > old.states.length) kinds.set(kind, { el, states });
+    const old = kinds.get(kind), ends = part === 'edit-list' && el.getAttribute('aria-disabled') === 'true'; // the first row has its button off: the one of the next row shows it at rest
+    if (!ends && (!old || states.length > old.states.length)) kinds.set(kind, { el, states });
   }
   targets = [...kinds.values()];
   if (FORM) for (const { el } of targets) was.set(el, ['disabled', 'readonly', 'aria-invalid', 'placeholder'].map(name => [name, el.getAttribute(name)]));
@@ -179,7 +214,9 @@ function moving() {
   for (const a of new Set([...document.getAnimations(), ...root.getAnimations()])) {
     const time = a.effect?.getComputedTiming(), el = a.effect?.target;
     if (!time || !el || time.activeDuration <= 20) continue;
-    for (const frame of a.effect.getKeyframes()) for (const [name, v] of Object.entries(frame)) {
+    const frames = a.effect.getKeyframes();
+    for (const frame of frames) for (const [name, v] of Object.entries(frame)) {
+      if (frames.length > 1 && frames.every(f => String(f[name]) === String(v))) continue; // it has a time and goes nowhere
       if (['offset', 'computedOffset', 'easing', 'composite'].includes(name) || isPaint(name, String(v))) continue;
       found.push({ name: nameOf(el) + (a.effect.pseudoElement ?? ''), property: name.replace(/^(?!--)[a-zA-Z]+$/, n => n.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`)), ms: Math.round(time.duration) });
     }
@@ -196,7 +233,7 @@ const styles = () => Object.fromEntries(all('[data-el]').map((el, i) => { const 
 
 const EDGE = 1.5; // half a pixel of layout and the round of a glyph
 function fits(limit, where) {
-  const out = [], bad = (el, reason) => out.push({ name: nameOf(el), reason });
+  const out = [], bad = (el, reason) => out.push({ name: nameOf(el), reason, box: box(el) });
   const past = (a, b) => Math.max(b.x - a.x, b.y - a.y, a.x + a.w - b.x - b.w, a.y + a.h - b.y - b.h);
   const list = words(where);
   for (const w of list) {
@@ -230,7 +267,7 @@ function hits() {
     const r = box(el), half = 21.5, cx = r.x + r.w / 2, cy = r.y + r.h / 2;
     const own = (x, y) => { const at = root.elementFromPoint(x, y); return !!at && (el.contains(at) || at.closest('label')?.control === el); };
     const w = r.w >= 43.5 || (own(cx - half, cy) && own(cx + half, cy)), h = r.h >= 43.5 || (own(cx, cy - half) && own(cx, cy + half));
-    if (!w || !h) out.push({ name: nameOf(el), reason: `${Math.round(r.w)} by ${Math.round(r.h)} px, not 44 by 44` });
+    if (!w || !h) out.push({ name: nameOf(el), reason: `${Math.round(r.w)} by ${Math.round(r.h)} px, not 44 by 44`, box: box(el) });
   }
   return out;
 }
@@ -271,12 +308,12 @@ function touches() {
   // the plate under the chosen tab and the thumb of a slider are drawn beside the control that they belong to
   const own = r => controls.some(c => Math.min(c.right, r.right) - Math.max(c.x, r.x) > r.width / 2 && Math.min(c.bottom, r.bottom) - Math.max(c.y, r.y) > r.height / 2);
   const free = parts.map(el => ({ el, r: size(el) })).filter(({ r }) => r.width && !own(r));
-  for (const { el, r } of free) if (r.width > 24 && r.height > 24 && r.width <= 96 && r.height <= 96 && KEYED(el)) out.push([nameOfDrawing(el), 'a box with an edge of its own, as a key has']);
+  for (const { el, r } of free) if (r.width > 24 && r.height > 24 && r.width <= 96 && r.height <= 96 && KEYED(el)) out.push([nameOfDrawing(el), 'a box with an edge of its own, as a key has', box(el)]);
   const discs = free.filter(({ el, r }) => Math.abs(r.width - r.height) < 2 && ROUND(el) && (PAINTED(el) || RIMMED(el)));
-  if (over().querySelector('[type="range"]')) for (const { el, r } of discs) if (r.width >= 40 && r.width <= 96) out.push([nameOfDrawing(el), 'a knob beside the slider']);
+  if (over().querySelector('[type="range"]')) for (const { el, r } of discs) if (r.width >= 40 && r.width <= 96) out.push([nameOfDrawing(el), 'a knob beside the slider', box(el)]);
   const full = discs.filter(({ el, r }) => PAINTED(el) && r.width > 24.5 && r.width <= 96), row = full.filter(a => full.filter(b => Math.abs(b.r.width - a.r.width) < 2).length >= 3);
-  if (row.length) out.push([nameOfDrawing(from.find(el => el === row[0].el || el.contains(row[0].el))), `${row.length} equal discs, as fields to hit`]);
-  return [...new Map(out.map(o => [o.join(), o])).values()];
+  if (row.length) out.push([nameOfDrawing(from.find(el => el === row[0].el || el.contains(row[0].el))), `${row.length} equal discs, as fields to hit`, box(row[0].el)]);
+  return [...new Map(out.map(o => [o.slice(0, 2).join(), o])).values()];
 }
 /** What a part can say: each value and each state that a tap or the app gives it, and the way back. Not the hover, the focus and the press. */
 const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-current', 'hidden', 'open'];
@@ -313,17 +350,79 @@ function order(names, way, flat) {
     // the next line of a long row: the one before it is not alone in its line
     const next = !flat && way === 'left to right' && under && list.slice(0, i - 1).some(o => beside(mid(o), a));
     if (way === 'as one reads' ? line ? right || a.x >= b.x && a.x + a.w <= b.x + b.w : under : right || next) return; // or its name stands in it
-    out.push({ name: nameOf(el), reason: `${called(el)} stands ${line ? 'left of' : under ? 'under' : 'over'} ${called(first)}: the contract says ${way}` });
+    out.push({ name: nameOf(el), box: box(el), reason: `${called(el)} stands ${line ? 'left of' : under ? 'under' : 'over'} ${called(first)}: the contract says ${way}` });
   });
   return out;
 }
 
-window.check = {
+// ---- the other way of reading, and longer words --------------------------------------------------------------------------------------------
+/** On which side of the middle each word and each control stands, from -1 to 1, and how far in px. In the order of the page, so two lists can be compared. */
+function sides() {
+  const top = over(), at = [];
+  const from = top === cell ? box(cell) : box(top), say = (name, r, frame = from) => at.push({ name, off: r.x + r.w / 2 - frame.x - frame.w / 2, box: r });
+  if (top !== cell) say(nameOf(top), box(top), { x: 0, w: innerWidth });
+  // the digits of a native date stand where the browser puts them in the language of the person.
+  // one box for the first line of each text: in the other direction a full stop gets a box of its own
+  const lines = new Map();
+  for (const { el, text, full: r } of words(top).filter(w => !w.date && w.rect.w > 2 && w.rect.h > 2)) { // not what a closed box cuts away
+    const k = lines.get(el)?.find(l => l.text === text); if (!k) lines.set(el, [...lines.get(el) ?? [], { text, r: { ...r } }]); else if (Math.abs(k.r.y - r.y) < 3) { const right = Math.max(k.r.x + k.r.w, r.x + r.w); k.r.x = Math.min(k.r.x, r.x); k.r.w = right - k.r.x; } }
+  for (const list of lines.values()) for (const { text, r } of list) say(`"${text}"`, r);
+  // a drawing in a control says what the control does. One beside it is a picture, and a picture may stay where it is
+  for (const el of top.querySelectorAll('button, summary, a, :is(button, summary, a) :is(i, svg, img)')) if (seen(el) && el.getClientRects().length && !el.textContent.trim() && !el.parentElement.closest('svg')) say(nameOf(el), box(el));
+  return at;
+}
+let before = null;
+/** The part from right to left, and back. What stays at its side does not turn; what is cut now and was not before does not fit. */
+async function around(on) {
+  const fit = () => over() === cell ? fits(cell, cell) : fits(over(), over());
+  if (!on) { host.removeAttribute('dir'); await new Promise(done => setTimeout(done)); return null; }
+  before = { sides: sides(), fits: new Set(fit().map(f => f.reason.replace(/\d+/g, '#'))) };
+  host.dir = 'rtl';
+  await new Promise(done => setTimeout(done));
+  const now = sides(), stays = now.filter((s, i) => { const was = before.sides[i]; return was && Math.abs(was.off) > 8 && Math.sign(s.off) === Math.sign(was.off) && Math.abs(s.off - was.off) < Math.abs(s.off + was.off); });
+  return { stays: stays.map(s => ({ name: s.name, box: s.box, side: s.off < 0 ? 'left' : 'right' })), fits: fit().filter(f => !before.fits.has(f.reason.replace(/\d+/g, '#'))) };
+}
+/** Words of the part that nobody sees while the part is there: a look moves words, and takes none away. */
+const gone = () => all('[data-el]').filter(el => [...el.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && !el.closest('[hidden], dialog:not([open]), [popover]:not(:popover-open), details:not([open]) > :not(summary)') && !words(el).some(w => w.el === el && w.rect.w > 2 && w.rect.h > 2)).map(el => ({ name: nameOf(el), text: el.textContent.trim().slice(0, 40), box: box(el) }));
+/** Selectors that this browser does not know: it drops the whole rule and says nothing. A prefix of another browser is no mistake. */
+function dropped(css) {
+  const out = [], text = css.replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' ')).replace(/@(?:font-face|property)[^{]*\{[^{}]*\}/g, m => m.replace(/[^\n]/g, ' ')).replace(/@(?:-webkit-)?keyframes[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, m => m.replace(/[^\n]/g, ' '));
+  for (const m of text.matchAll(/([^{};]+)\{/g)) {
+    const list = m[1].trim(), parts = []; let deep = 0, from = 0;
+    if (!list || list.startsWith('@') || list.startsWith('&')) continue;
+    for (let i = 0; i <= list.length; i++) { if ('([' .includes(list[i] ?? ' ')) deep++; else if (')]'.includes(list[i] ?? ' ')) deep--; else if ((list[i] === ',' || i === list.length) && !deep) { parts.push(list.slice(from, i).trim()); from = i + 1; } }
+    const bad = parts.find(s => !/::?-[a-z]+-/.test(s) && !CSS.supports(`selector(${s})`));
+    if (bad !== undefined) out.push({ line: text.slice(0, m.index + m[0].length - m[0].trimStart().length).split('\n').length, bad });
+  }
+  return out;
+}
+/** The typeface that is really there: the first name of the stack that the page brings or this machine has. Null: none of them, only a general one. */
+function face() {
+  const el = [...cell.querySelectorAll('*')].find(e => words(e).length) ?? cell, names = getComputedStyle(el).fontFamily.split(',').map(n => n.trim().replace(/^["']|["']$/g, '')), wide = font => { pen.font = `40px ${font}`; return pen.measureText('Slow water, 24 mm @ Ilg').width; };
+  const there = n => [...document.fonts].some(f => f.family.replace(/["']/g, '') === n && f.status === 'loaded') || ['serif', 'monospace'].every(g => wide(`"${n}", ${g}`) !== wide(g));
+  const own = names.filter(n => !/^(?:serif|sans-serif|monospace|cursive|fantasy|system-ui|ui-[\w-]+|-apple-system|BlinkMacSystemFont)$/.test(n));
+  return { asked: own, found: own.find(there) ?? null };
+}
+const kept = new Map();
+/** Fitted words that are at their smallest size are cut with three dots: the contract of `fit` calls that a state (cut). Only the longer words may come to it. */
+const atFloor = f => part === 'fit' && kept.size > 0 && all('[data-el="words"]').some(el => f.reason.startsWith(`"${el.textContent.trim()}" is cut`) && parseFloat(getComputedStyle(el).fontSize) <= (+el.dataset.fit || 12) && getComputedStyle(el).textOverflow === 'ellipsis');
+/** Each word 40 % longer, as other languages have it; a number stays. */
+function longer(on) {
+  if (!on) { for (const [n, text] of kept) n.data = text; kept.clear(); refit(root); return []; }
+  const walk = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) if (/\p{L}{2}/u.test(n.data)) { kept.set(n, n.data); n.data = n.data.replace(/\p{L}{2,}/gu, w => w + (w + w).slice(1, 1 + Math.ceil(w.length * .4)).toLowerCase()); }
+  refit(root);
+  return over() === cell ? fits(cell, cell).filter(f => !atFloor(f)) : fits(over(), over());
+}
+/** A slider at its least, or a quarter up: the pictures say from which side it fills. */
+const wrongFill = part => { const el = cell.querySelector('[type="range"]'); value(el, +el.min + (el.max - el.min) * part); return box(cell); };
+
+const check = window.check = {
   order, drawings, touches,
-  gone: id => { if (!LOOK.includes(GONE)) { LOOK.push(GONE); dressed(); } for (const { el } of drawn) if (el.dataset?.gone || el.hasAttribute('data-gone')) el.removeAttribute('data-gone'); if (id !== null) drawn[id].el.setAttribute('data-gone', drawn[id].how); },
+  without: id => { if (!LOOK.includes(GONE)) { LOOK.push(GONE); dressed(); } for (const { el } of drawn) if (el.dataset?.gone || el.hasAttribute('data-gone')) el.removeAttribute('data-gone'); if (id !== null) drawn[id].el.setAttribute('data-gone', drawn[id].how); },
   readings: () => { said = readings(); return said.length; },
   reading: async id => { if (id === null) { back?.(); back = null; } else back = said[id].go(); root.activeElement?.blur(); await new Promise(done => setTimeout(done)); },
-  find, styles, moving, hits,
+  find, styles, moving, hits, names: () => STYLES,
   el: id => targets[id].el,
   up: (id, n) => up(targets[id].el)[n] ?? null,
   depth: id => up(targets[id].el).length,
@@ -337,10 +436,10 @@ window.check = {
   still: on => { still = on; dressed(); },
   words: () => words(over()).map(plain),
   bareStyles: () => { root.adoptedStyleSheets = [LOOK[0], LOOK[1]]; const s = styles(); dressed(); return s; },
-  size: (w, h) => { Object.assign(host.style, { width: `${w}px`, height: `${h}px` }); },
+  size: (w, h) => { Object.assign(host.style, { width: `${w}px`, height: `${h}px` }); refit(root); },
   fits: () => fits(cell, cell),
   cell: () => box(cell),
-  hiddenShown: () => all('[hidden], [data-el="note"]:not(:popover-open), dialog:not([open])').filter(el => el.getClientRects().length).map(nameOf),
+  hiddenShown: () => all(`[hidden], ${part === 'toast' ? '[data-el="note"]:not(:popover-open), ' : ''}dialog:not([open])`).filter(el => el.getClientRects().length).map(el => ({ name: nameOf(el), box: box(el) })),
   // the opened thing of a sheet or a toast
   open: () => { all('[data-opens], [data-toasts]')[0].click(); root.activeElement?.blur(); },
   layer: () => { const el = cell.querySelector(part === 'sheet' ? 'dialog' : '[data-el="note"]'); return { name: nameOf(el), box: box(el), shown: !!el.getClientRects().length && seen(el) }; },
@@ -360,10 +459,16 @@ window.check = {
     long.remove();
     return faults;
   },
-  errorMoves: () => { const input = cell.querySelector('[data-el="input"]'), error = cell.querySelector('[data-el="error"]'), was = box(input); error.hidden = false; const now = box(input), f = fits(cell, cell); error.hidden = true; return { px: Math.max(Math.abs(was.y - now.y), Math.abs(was.x - now.x)), fits: f }; },
+  errorMoves: () => { const input = cell.querySelector('[data-el="input"]'), error = cell.querySelector('[data-el="error"]'), was = box(input); error.hidden = false; const now = box(input), f = fits(cell, cell); return { px: Math.max(Math.abs(was.y - now.y), Math.abs(was.x - now.x)), fits: f }; },
   openEach: () => all('details').flatMap(d => { d.open = true; return fits(cell, cell); }),
   thumb: end => { const el = cell.querySelector('[type="range"]'); if (end) { value(el, el.defaultValue); el.blur(); } return { ...box(el), at: el.valueAsNumber }; },
-  range: () => { const el = cell.querySelector('[type="range"]'); value(el, el.max); const f = fits(cell, cell); value(el, el.defaultValue); return f; },
+  openGroups: () => { const groups = all('[data-el="group"]'), turn = on => { for (const g of groups) { put(g, 'data-open', on ? '' : null); for (const r of g.querySelectorAll('[data-el="row"]')) { r.dataset.was ??= String(r.hidden); r.hidden = !on && r.dataset.was === 'true'; } const more = g.querySelector('[data-el="more"]'); more.dataset.was ??= String(more.hidden); more.hidden = on || more.dataset.was === 'true'; } }; turn(true); const f = fits(cell, cell); turn(false); return f; },
+  range: () => { const el = cell.querySelector('[type="range"]'); value(el, el.max); return fits(cell, cell); },
+  // back to how the part comes
+  plain: () => { for (const el of all('[type="range"]')) value(el, el.defaultValue); const error = cell.querySelector('[data-el="error"]'); if (error) error.hidden = true; },
+  face, dropped, gone, turn: around, longer, wrongFill, steps: () => all('[data-el="step"]').map(box),
+  // bare: an instrument with the layout of the library, and no look
+  library, live, box, nameOf, all, bare: { html: bare, sheets: [...LOOK.slice(0, 3), STILL], mount }, root, holder: cell, host, asked: () => asked,
 };
 
 // ---- front.js: it draws, and writes no state -------------------------------------------------------------------------------------------
@@ -380,5 +485,6 @@ if (start) {
   if (root.activeElement !== at) window.front.wrote.push('the focus');
   log.disconnect();
 }
+if (played) await import('/instruments.js');
 await Promise.allSettled([...document.fonts].map(f => f.load()));
 window.ready = true;

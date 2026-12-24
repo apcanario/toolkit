@@ -1,0 +1,25 @@
+{
+  "part": "task-cards",
+  "is": "A list of things to do: closed, a card says what it is and how long it takes; open, it says how to do it.",
+  "use_when": [
+    { "say": "a person looks through many things to do, and does one of them step by step", "seen": "wado-ryu site/index.html: KumiteDrillsLibrary, 88 drills as cards that open in the list, at 5b5b03a" },
+    { "say": "two or more people do it together, and each looks for their own part", "seen": "wado-ryu site/index.html: SKDrillCard, a box with who does what in the open card, at 5b5b03a" },
+    { "say": "a person compares two of them, so both must be open", "seen": "docs/plans/i9/cases.md, task cards 2: the first card closes, and the second one jumps out of view" }
+  ],
+  "not_when": [
+    { "say": "it is one text that folds, with no steps, no length and no level", "instead": "disclosure", "why": "the card has places that would stay empty" },
+    { "say": "the things come one after the other, and one stands at one of them", "instead": "ladder", "why": "the cards have no order that counts, and do not know where a person is" },
+    { "say": "a tap goes to a page of its own", "instead": "card", "why": "a task card opens in the list and stays there" },
+    { "say": "a person ticks what is done", "instead": "none", "why": "the steps are read and not ticked. A list with ticks is another part, and the library does not have it" }
+  ],
+  "app_gives": ["the tasks as plain data, each with an id and a name", "the names of the levels and of the steps of the scale, when the tasks have them", "data-address with a word, when an address must open a card", "a listener that writes the address, when a card that is open must be in it", "the words, when they are not English"],
+  "words": ["the name of a task says what comes out of it, up to 40 letters: two lines on a phone", "a step begins with what one does: Cut the onion", "up to four tags, each one or two words", "a warning says what can happen, and what to do: The oil is hot. Wear gloves"],
+  "examples": [
+    { "name": "a recipe, a machine and a lesson", "good": true, "markup": "task-cards.week.html", "why": "the data stands in the markup, so it works when it is copied; it has a warning, steps with who and how long, and two roles" },
+    { "name": "questions with one answer", "good": false, "markup": "task-cards.bad-questions.html", "why": "a question with one line of text has no length, no level and no steps: it is a disclosure with too much round it" }
+  ],
+  "access": ["a closed card is one line for a screen reader: its name, how long, its level in words, its tags", "a level and a role are heard as words: 2 of 3, medium", "a warning comes before the steps, and is a note of its own", "with less motion a card opens with no way down", "not tested: a person who uses it with a screen reader"],
+  "limits": ["3 to 300 tasks: with 300 and a filter, a tap shows the new list in a tenth of a second on a slow phone", "the browser finds a word only in a card that was open before: put the words in the search of the filter", "2 to 7 levels, 2 to 7 steps", "before the script runs there is no list", "a second tap on the same address does nothing: the browser tells nobody"],
+  "related": ["facets", "role-rows", "disclosure", "ladder"],
+  "status": { "state": "trial", "since": "143d9bb", "reviewed": null }
+}

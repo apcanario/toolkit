@@ -58,9 +58,12 @@ h2, h3 { font: inherit; }
 .picks { display: grid; grid-template-rows: minmax(0, 75fr) minmax(0, 25fr); }
 /* left to right, and up: Low stands low, High stands high */
 .rank { --large: min(15.500cqw, 25cqh, 64px); display: flex; } .rank > .item { flex: 1 0 44px; display: flex; align-items: center; padding: 12px 0 24px 8px; } .rank > .item:first-child { align-items: flex-end; padding-left: var(--edge); } .rank > .item:last-child { align-items: flex-start; }
-.set { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .set > .item { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 4px; padding: 0 0 10px var(--edge); } .set > .item > .mark { order: -1; translate: 0 calc(var(--past) * -1); } .set .mark::after { clip-path: inset(0 0 calc((1 - var(--go)) * 100%)); }
+.set { display: grid; grid-template-columns: repeat(3, minmax(max-content, 1fr)); } /* a longer word takes room from a short one */ @container (max-width: 180px) { .set > .item { font-size: 14px; letter-spacing: -.04em; } }
+.set > .item { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 4px; padding: 0 0 10px var(--edge); } .set > .item > .mark { order: -1; translate: 0 calc(var(--past) * -1); } .set .mark::after { clip-path: inset(0 0 calc((1 - var(--go)) * 100%)); }
 
 .rank > .item[aria-checked="true"] { flex-grow: 2.500; }
+/* a longer word takes room from a short one */
+.rank > .item { flex-basis: max-content; min-width: 44px; } @container (max-width: 180px) { .picks > .rank { --large: 21px; } .rank > .item:not([aria-checked="true"]) { font-size: 14px; letter-spacing: -.04em; } .rank > .item:not(:first-child) { padding-left: 6px; } }
 
 /* ---- Switch: a block comes in from the edge and strikes its slot, and the slot gives way one unit. Off: the block is out at the same edge ---- */
 .turn > .mark { translate: calc(var(--past) * -1) 0; } .turn .mark::after { translate: calc((1 - var(--go)) * var(--edge)) 0; clip-path: inset(0 calc((1 - var(--go)) * 100%) 0 0); }

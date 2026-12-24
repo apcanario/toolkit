@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<title>Make a look</title>
+<link rel="icon" href="data:,">
+<style>
+{faces}
+* { box-sizing: border-box; margin: 0; }
+html { background: #0a0a0c; color: #f2efe9; font: 17px/1.5 "DM Sans", sans-serif; -webkit-text-size-adjust: 100%; }
+body { max-width: 1120px; margin: auto; padding: 32px 16px 80px; }
+h1 { font-size: 40px; line-height: 1.05; letter-spacing: -.02em; } h2 { margin: 64px 0 8px; font-size: 26px; line-height: 1.15; } h3 { font-size: 18px; }
+p { max-width: 62ch; } h1 + p, h2 + p { margin-top: 10px; color: #c9c5bd; }
+.mono, th, dt, pre { font-family: "Space Mono", monospace; font-size: 13px; }
+iframe { display: block; width: 100%; height: min(82svh, 860px); margin-top: 20px; border: solid #f4a261; border-width: 2px 0; background: #ececec; }
+@media (max-width: 759px) { iframe { width: 100vw; margin-inline: -16px; } }
+.look { margin-top: 32px; } .look h3 { color: #f4a261; } .strip { display: flex; gap: 12px; margin: 12px -16px 0; padding: 0 16px; overflow-x: auto; scroll-snap-type: x proximity; } .strip img { flex: none; width: 300px; height: 1060px; object-fit: cover; object-position: 50% 0; border-radius: 6px; scroll-snap-align: center; }
+.two { display: grid; gap: 16px; margin-top: 20px; } .two > div, article { padding: 18px; background: #131316; border-radius: 10px; } .two > div:first-child { border-top: 3px solid #2a9d8f; } .two > div:last-child { border-top: 3px solid #9b5de5; } .two ol { padding-left: 22px; margin-top: 8px; } .two li { margin-top: 5px; } .two p { margin-top: 10px; }
+pre { margin-top: 20px; padding: 14px; overflow-x: auto; background: #131316; border-radius: 10px; line-height: 1.7; color: #e9c46a; }
+.faults { display: grid; gap: 16px; margin-top: 20px; } article { display: grid; gap: 10px; align-content: start; min-width: 0; } article .mono { color: #e9c46a; } .shot { position: relative; overflow: hidden; border-radius: 4px; } .shot img { display: block; width: 100%; } .shot i { position: absolute; border: 2px solid #ff6b6b; border-radius: 3px; box-shadow: 0 0 0 1px #0a0a0c; } article p { overflow-wrap: anywhere; } .repair { color: #c9c5bd; } .repair b { color: #2a9d8f; }
+table { width: 100%; margin-top: 20px; border-collapse: collapse; } th { text-align: left; color: #e9c46a; font-weight: 400; } td, th { padding: 10px 12px 10px 0; border-bottom: 1px solid #2a2a30; vertical-align: top; width: 50%; }
+dl { margin-top: 20px; display: grid; gap: 6px; max-width: 560px; } dl div { display: grid; grid-template-columns: 90px 1fr 24px; align-items: center; gap: 10px; } dl div::after { content: ""; order: 1; height: 10px; width: calc(var(--n) / 8 * 100%); background: #f4a261; border-radius: 2px; } dd { order: 2; margin: 0; }
+@media (min-width: 760px) { .two { grid-template-columns: 2fr 3fr; } .faults { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); } h1 { font-size: 56px; } }
+</style>
+</head>
+<body>
+<h1>Make a look</h1>
+<p>How somebody who has never seen this library draws it in their own way: a plain look to copy, a recipe of two pages, and a check that says what is not right yet. Two makers who knew nothing tried it.</p>
+
+<h2>Three looks, live</h2>
+<p>Change the look at the foot of the frame, press what you like. It is the same library each time.</p>
+<iframe title="The starter and two invented looks, live" srcdoc="{live}"></iframe>
+{looks}
+
+<h2>The recipe in short</h2>
+<div class="two">
+<div><h3>A tint: an hour</h3><p>The look stays, in your colours. Five decisions, by day and by night:</p><ol><li>ground</li><li>text</li><li>accent</li><li>line</li><li>a typeface, with its licence</li></ol><p>The check calls it a tint, and a tint may say so of itself.</p></div>
+<div><h3>A look: your own drawing</h3><p>One sentence first: what is it made of, and what does that thing do when you press it? Then the five, and</p><ol start="6"><li>the unit of space</li><li>the corner</li><li>the line, and where it stands</li><li>depth</li><li>how "chosen" shows beside its colour</li><li>how a press shows, and what moves</li><li>the material of the instruments</li></ol><p><b>The instruments:</b> their places and gestures belong to the part. A look draws in them and moves nothing.</p><p><b>The signature:</b> loud on three or four parts, by small means on the others. A small control is never made large to show it.</p></div>
+</div>
+<pre>cp -r &lt;toolkit&gt;/ui/concepts/starter my-look
+node &lt;toolkit&gt;/ui/front-check.mjs my-look --all
+python3 &lt;toolkit&gt;/ui/front-check-live.py my-look</pre>
+
+<h2>What the check shows</h2>
+<p>A copy of the starter with six mistakes put into it. This is how a person sees them: the place, what is wrong, the repair.</p>
+<div class="faults">{faults}</div>
+
+<h2>What the two makers could not do</h2>
+<table><tr><th>What went wrong</th><th>What is there now</th></tr>{learned}</table>
+
+<h2>From right to left</h2>
+<p>The new rule finds {turned} places in our own 14 looks where a page in Arabic or Hebrew is not right: one for each part of a look, counted and written down, not repaired in this step. The starter has none.</p>
+<dl>{turn}</dl>
+</body>
+</html>

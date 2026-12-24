@@ -488,9 +488,14 @@ test('one part in all looks: a sheet opens in its look and holds the page; one n
   await page.keyboard.press('Escape');
   await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);
   await page.goto(`${FILE}?part=toast`);
-  for (const i of [0, 1, 2]) await page.locator('#compare-list [data-toasts]').nth(i).click();
-  // WebKit gives the tap to the page a moment after click() is done
-  await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('.one')].map(e => e.shadowRoot!.querySelectorAll(':popover-open').length))).toEqual(LOOKS.map((_, i) => +(i === 2)));
+  // The next tap comes when the note of the one before is there, as from a person. With three taps in one go the last one did nothing now and then
+  // (three runs of WebKit on GitHub). Why is not known: 2,000 runs there to find it did not show it. If it happens again, the message says which tap, and which events came
+  await page.evaluate(() => { const came: string[] = (window as any).came = []; for (const type of ['pointerdown', 'pointerup', 'click']) addEventListener(type, e => came.push(`${type} on ${(e.composedPath()[0] as Element).getAttribute?.('data-el')}`), true); });
+  const open = () => page.evaluate(() => [...document.querySelectorAll('.one')].map(e => e.shadowRoot!.querySelectorAll(':popover-open').length));
+  for (const i of [0, 1, 2]) {
+    await page.locator('#compare-list [data-toasts]').nth(i).click();
+    await expect.poll(open, `the note of look ${i + 1} is open, and no other`).toEqual(LOOKS.map((_, n) => +(n === i))).catch(async e => { throw new Error(`${e.message}\nwhat came: ${(await page.evaluate(() => (window as any).came)).join(', ')}`); });
+  }
 });
 
 test('files: the view of a part brings each look, and says so when one does not come', async ({ page }) => {

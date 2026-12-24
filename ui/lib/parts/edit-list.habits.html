@@ -1,0 +1,33 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<style>
+[data-el="up"]::before { content: "↑" } [data-el="down"]::before { content: "↓" } [data-el="remove"]::before { content: "×" }
+[aria-disabled="true"] { opacity: .4 }
+</style>
+
+<div data-part="edit-list" data-el="edit-list" role="group" aria-label="Habits">
+<div data-el="row" data-value="a"><input data-el="name" type="text" aria-label="Habit 1" value="Stretch"><button type="button" data-el="up" aria-label="Move Stretch up"></button><button type="button" data-el="down" aria-label="Move Stretch down"></button><button type="button" data-el="remove" aria-label="Remove Stretch"></button></div>
+<div data-el="row" data-value="b"><input data-el="name" type="text" aria-label="Habit 2" value="Write"><button type="button" data-el="up" aria-label="Move Write up"></button><button type="button" data-el="down" aria-label="Move Write down"></button><button type="button" data-el="remove" aria-label="Remove Write"></button></div>
+<div data-el="row" data-value="c"><input data-el="name" type="text" aria-label="Habit 3" value="Long run"><button type="button" data-el="up" aria-label="Move Long run up"></button><button type="button" data-el="down" aria-label="Move Long run down"></button><button type="button" data-el="remove" aria-label="Remove Long run"></button></div>
+<div data-el="new"><input data-el="field" type="text" aria-label="Add a habit"><button type="button" data-el="add">Add</button></div>
+</div>
+<p role="status"></p>
+
+<script type="module">
+import { undo } from './lib/edit-list.js';
+import { mount } from './lib/core.js';
+
+const list = document.querySelector('[data-part="edit-list"]'), said = document.querySelector('[role="status"]');
+let ids = 0;
+list.addEventListener('partchange', e => {
+  const { what, text } = e.detail;
+  // the app makes the row that was added. Its write is a promise: e.detail.until = save(...)
+  if (what === 'add') {
+    const row = list.querySelector('[data-el="row"]').cloneNode(true), name = row.querySelector('[data-el="name"]');
+    row.dataset.value = `new-${++ids}`; name.value = text; name.setAttribute('aria-label', text);
+    for (const [el, does] of [['up', 'up'], ['down', 'down'], ['remove', '']]) row.querySelector(`[data-el="${el}"]`).setAttribute('aria-label', does ? `Move ${text} ${does}` : `Remove ${text}`);
+    list.querySelector('[data-el="new"]').before(row);
+  }
+  if (what === 'remove') { const back = document.createElement('button'); back.textContent = 'Undo'; back.onclick = () => { undo(list); said.replaceChildren(); }; said.replaceChildren('Removed ', back); }
+});
+mount(document);
+</script>

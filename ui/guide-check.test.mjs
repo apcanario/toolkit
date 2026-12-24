@@ -9,7 +9,7 @@ import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { check, guides, KNOWN, LIB, line, needed } from './guide-check.mjs';
 
-const known = () => JSON.parse(readFileSync(KNOWN, 'utf8'));
+const REPO = fileURLToPath(new URL('..', import.meta.url)), known = () => JSON.parse(readFileSync(KNOWN, 'utf8'));
 
 test('the guides are clean', () => assert.deepEqual(check().faults.map(line), []));
 test('the list of known gaps is empty and stays empty: a new part brings its guide', () => assert.deepEqual(known().gaps, [], 'write its guide: ui/guide.md'));
