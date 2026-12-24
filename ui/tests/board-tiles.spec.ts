@@ -69,3 +69,27 @@ test('while the board draws the other looks on a copy, the page does not change'
   const without = await page.screenshot();
   expect(over.equals(without), 'the copy is seen').toBe(true);
 });
+
+test('the ring of the focus is whole round the name of a tile and round a name in the bar, on all four sides', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [width, height] of [[390, 844], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto(`${FILE}?theme=esc`);
+    await page.keyboard.press('Tab');
+    for (const [where, off] of [['#grid .name', -1], ['#played .name', -1], ['#themes .switch', 3]] as const) {
+      const name = page.locator(where).first(), word = () => name.evaluate(n => { const r = document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect().x; });
+      await name.scrollIntoViewIfNeeded();
+      const was = await word();
+      await name.focus();
+      await page.keyboard.press('Shift');
+      expect(Math.abs(await word() - was), `${where}: the word does not move`).toBeLessThan(0.6);
+      const r = (await name.boundingBox())!, shot = (await page.screenshot()).toString('base64');
+      const ink = await name.evaluate(n => getComputedStyle(n).outlineColor.match(/\d+/g)!.map(Number)), ring = await page.evaluate(async ([shot, x, y, w, h, off, ink]) => {
+        const i = new Image(); i.src = `data:image/png;base64,${shot}`; await i.decode();
+        const c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height }).getContext('2d')!; c.drawImage(i, 0, 0);
+        return [[x - off, y + h / 2], [x + w + off, y + h / 2], [x + w / 2, y - off], [x + w / 2, y + h + off]].map(([a, b]) => { const d = c.getImageData(Math.floor(a), Math.floor(b), 1, 1).data; return ink.every((v, k) => Math.abs(v - d[k]) < 40); });
+      }, [shot, r.x, r.y, r.width, r.height, off, ink] as const);
+      expect(ring, `${where} at ${width} px: left, right, top, foot`).toEqual([true, true, true, true]);
+    }
+  }
+});
