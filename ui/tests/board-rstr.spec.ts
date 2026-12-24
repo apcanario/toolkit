@@ -79,12 +79,12 @@ test('a print follows its part: what is typed, a page, the level, a turn of the 
   await moves('number-drag', () => page.locator('#played [data-cell="number-drag"] input').press('ArrowUp'), '#played');
 });
 // Each word lies on the machine. So its contrast, that the front check measures, is the one of each seed: in the box of a word no pixel changes with the seed.
-for (const mode of ['light', 'dark']) for (const part of ['board', 'instruments'] as const) test(`${mode}, ${part}: over 200 seeds no pixel changes in the box of a word`, async ({ page }) => {
+for (const mode of ['light', 'dark']) for (const part of ['board', 'instruments, 1 of 3', 'instruments, 2 of 3', 'instruments, 3 of 3'] as const) test(`${mode}, ${part}: over 200 seeds no pixel changes in the box of a word`, async ({ page }) => {
   await page.setViewportSize({ width: 390, height: part === 'board' ? 1500 : 6200 });
   await open(page, '&seed=1', mode);
-  if (part === 'instruments') { await page.locator('#instruments').evaluate(e => e.scrollIntoView()); await expect(page.locator('#played [data-cell="queued-switch"] .qs-key').first()).toBeVisible(); await page.waitForTimeout(600);
-    // a tile with no print and no canvas is the same for each seed: without them all others are in one picture
-    const high = await page.locator('#played').evaluate(p => { const own = [...p.shadowRoot!.querySelectorAll('div')].filter(d => d.shadowRoot); for (const d of own) if (!d.shadowRoot!.querySelector('[data-print], canvas')) (d.parentElement as HTMLElement).style.display = 'none'; return p.getBoundingClientRect().height; });
+  if (part !== 'board') { await page.locator('#instruments').evaluate(e => e.scrollIntoView()); await expect(page.locator('#played [data-cell="queued-switch"] .qs-key').first()).toBeVisible(); await page.waitForTimeout(600);
+    // a tile with no print and no canvas is the same for each seed: without them the others are in one picture, a third of them in each test, for 200 pictures of all of them are too slow for one
+    const high = await page.locator('#played').evaluate((p, third) => { let n = 0; const own = [...p.shadowRoot!.querySelectorAll('div')].filter(d => d.shadowRoot); for (const d of own) if (!d.shadowRoot!.querySelector('[data-print], canvas') || n++ % 3 !== third) (d.parentElement as HTMLElement).style.display = 'none'; return p.getBoundingClientRect().height; }, +part[13] - 1);
     await page.setViewportSize({ width: 390, height: Math.ceil(high) + 200 }); await page.locator('#instruments').evaluate(e => e.scrollIntoView()); await page.waitForTimeout(600); }
   await page.locator('#bar').evaluate(e => { e.style.visibility = 'hidden'; });
   const words = await page.evaluate(where => {
@@ -92,7 +92,7 @@ for (const mode of ['light', 'dark']) for (const part of ['board', 'instruments'
     for (const host of hosts) for (const e of host.shadowRoot!.querySelectorAll('[data-el]')) { if (e.closest('dialog, [popover]') || ![...e.childNodes].some(n => n.nodeType === 3 && (n as Text).data.trim()) || !e.checkVisibility({ opacityProperty: true })) continue; const g = document.createRange(); for (const n of e.childNodes) if (n.nodeType === 3 && (n as Text).data.trim()) { g.selectNodeContents(n); const r = g.getBoundingClientRect(); out.push({ name: `${e.closest('[data-cell]')!.getAttribute('data-cell')} "${(n as Text).data.trim()}"`, x: Math.ceil(r.x), y: Math.ceil(r.y + r.height * .15), w: Math.floor(r.width) - 1, h: Math.floor(r.height * .7) }); } }
     return out;
   }, part);
-  expect(words.length).toBeGreaterThan(25);
+  expect(words.length).toBeGreaterThan(part === 'board' ? 25 : 8);
   expect(words.filter(w => w.y < 0 || w.y + w.h > page.viewportSize()!.height), 'all are in the picture').toEqual([]);
   let first: string | null = null; const found = new Set<string>();
   for (let i = 1; i <= 200; i++) {
