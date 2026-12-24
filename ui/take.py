@@ -221,7 +221,7 @@ def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
     # `div` gives each rule the weight of one element more, so `button { ... }` of the page does not win over the look
     # what the look stands on comes with it: a page has one style sheet to link
     under = ["lib.css", *(["instruments/instruments.css"] if any(f"{PATH}/instruments/{p}.js" in source.there for p in parts) else []), *(f"instruments/{p}.css" for p in parts)]
-    css = "".join(f'@import "../{n}";\n' for n in under if f"{PATH}/{n}" in source.there) + CELL + in_page(text(f"{home}/design/tokens.css"))
+    css = "".join(f'@import "../{n}";\n' for n in under if f"{PATH}/{n}" in source.there) + CELL + re.sub(r"(\[data-(?:cell|mode=\"\w+\")\])", r":where(\1)", in_page(text(f"{home}/design/tokens.css")))      # no weight: the page can give a colour another value
     pages, rest = apart(in_page(text(f"{home}/components.css")))
     css += pages + begun(rest, "div:where([data-cell])", set(re.findall(r"[\w-]+", words))).strip() + "\n"
     for form, sheet in sheets:

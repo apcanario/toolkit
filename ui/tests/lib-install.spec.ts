@@ -106,6 +106,9 @@ test('install.md, the first part: the tabs stand in their look, change with a ta
   const drawn = () => page.locator('[data-el="tab"], [data-el="text"]').evaluateAll(all => all.map(e => { const s = getComputedStyle(e); return [s.background, s.padding, s.margin, s.border, s.fontFamily].join(); })), before = await drawn();
   await page.evaluate(() => document.head.insertAdjacentHTML('afterbegin', '<style>button { background: red; border: 9px solid; padding: 30px; font: 40px serif; } p { margin: 50px; }</style>'));
   expect(await drawn()).toEqual(before);
+  // and a colour of the look is a line in the CSS of the page, in the dark mode too
+  await page.evaluate(() => document.head.insertAdjacentHTML('afterbegin', '<style>[data-cell] { --paper: rgb(1, 2, 3); }</style>'));
+  await expect(page.locator('.page')).toHaveCSS('background-color', 'rgb(1, 2, 3)');
   expect(lost).toEqual([]);
 });
 test('install.md, the instrument: a hit is heard and drawn', async ({ page }) => {
