@@ -65,11 +65,11 @@ if (root && names.length) {
   // each has a shadow root of its own: a look has one style sheet for each, and a class of one must not change another
   const FULL = new CSSStyleSheet();
   FULL.replaceSync('[data-cell] { height: 100%; }');
-  // three small ones share the place of a large one: two beside each other, and the number over the whole width
-  const SMALL = ['dial', 'fader', 'number-drag'], trio = document.createElement('div');
+  // three small ones share the place of a large one, when the page says --trio: 1 (page.css): two beside each other, and the number over the whole width. Another page (ui/docs/) has a tile for each
+  const SMALL = ['dial', 'fader', 'number-drag'], share = SMALL.every(name => names.includes(name)) && getComputedStyle(host).getPropertyValue('--trio').trim() === '1', trio = document.createElement('div');
   trio.style.cssText = 'display:grid;grid-template:minmax(0,1fr) 174px/repeat(2,minmax(0,1fr));gap:16px 10px;height:470px;min-width:0';
   for (const name of names) {
-    const small = SMALL.includes(name), item = document.createElement('div'), box = document.createElement('div'), cell = document.createElement('div'), slot = document.createElement('slot');
+    const small = share && SMALL.includes(name), item = document.createElement('div'), box = document.createElement('div'), cell = document.createElement('div'), slot = document.createElement('slot');
     // out of view a tile costs a change of look nothing: with eight of them the styles alone took 19 ms more each time. Its size is of the page, so nothing moves
     // the height is that of a large tile, of a low one, or of its row in the trio
     item.style.cssText = 'scroll-margin-top:64px;display:grid;grid-template:minmax(0,1fr) 24px/minmax(0,1fr);gap:6px;min-width:0;contain:strict;content-visibility:auto;' + (small ? name === 'number-drag' ? 'grid-column:1/-1' : '' : LOW[name] ? `height:${LOW[name] + 30}px;grid-column:1/-1` : 'height:calc(var(--tile) + 30px)');
