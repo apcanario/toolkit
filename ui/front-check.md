@@ -63,7 +63,7 @@ A line is: look, part, mode, state, rule, element, reason. Your look is also com
 
 An instrument that a look does not draw is a note and no fault.
 
-**WebKit.** One run by day. A fault that Chromium has too is told one time; the others begin with "in WebKit". Not looked at there: hover and pressed, less motion, and the exact contrast of words (only words that nobody can read). With no WebKit on the machine the check says so and goes on. `docs/plans/ds-4/webkitgtk.mjs` runs it in the WebKit of Ubuntu.
+**WebKit.** One run by day. A fault that Chromium has too is told one time; the others begin with "in WebKit". Not looked at there: hover and pressed, less motion, and the exact contrast of words (only words that nobody can read). What it found first, in WebKitGTK 2.52: a rule like `.box:has(.error:not([hidden])) .hint` does not follow the change there, so the hint and the error lie on each other. `.box:has(> .error:not([hidden])) .hint` and `.hint:has(+ .error:not([hidden]))` do. With no WebKit on the machine the check says so and goes on. `docs/plans/ds-4/webkitgtk.mjs` runs it in the WebKit of Ubuntu.
 
 **Same on purpose.** A state that a look does not draw has a line in `app.toml`. The key is part and state, or part and `mode`. A focus mark cannot be left out. A line that nothing needs is a fault.
 

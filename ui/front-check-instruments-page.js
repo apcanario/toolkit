@@ -23,8 +23,8 @@ check.playPlaces = async (dir, limit) => {
   await next();
   const mine = at();
   // the model is the part alone: what the look adds to it is not there
-  check.dressed(false);
   bare.replaceSync('[data-drawn] { display: none !important; }');
+  check.dressed();
   await next();
   const model = at();
   bare.replaceSync('');

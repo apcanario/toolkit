@@ -59,6 +59,7 @@ const PLANTED: [string, string, Change[], string[], RegExp][] = [
   // the folder
   ['a typeface with no licence', 'card', [], ['licence'], /"Inter" .*no licence beside it/],
   ['a reserved name with no note', 'card', [css('font-family: "starter/Inter"; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2)', 'font-family: "starter/Marcellus"; font-weight: 600; src: url(fonts/marcellus-latin-400-normal.woff2)')], ['licence'], /keeps the name "Marcellus"/],
+  ['a token file with a comma too many', 'card', [['design/tokens.json', '"dark": {', '"dark": {,']], ['json'], /cannot be read: .*line \d+/],
   ['a colour whose spelling was changed and not its numbers', 'card', [['design/tokens.json', '"hex": "#1d57c4"', '"hex": "#aa3300"']], ['token'], /accent says "#aa3300".*#1d57c4/],
 ];
 
@@ -133,10 +134,20 @@ test('the command on a folder far from this repo: a page beside the person, exit
   const [bad, live] = await Promise.all([run(process.execPath, TOOL, dir, '--all', '--part', 'pager,dial'), run('python3', LIVE, dir)]);
   expect(bad.code, bad.out).toBe(1);
   expect(bad.out).toMatch(/How to repair\n {2}right to left: Say start and end/);
-  const page = readFileSync(join(info.outputDir, 'far-check.html'), 'utf8');
+  const page = readFileSync(join(info.outputDir, 'far-check-part.html'), 'utf8');
   expect(page).toMatch(/<h1>far: 1 fault to repair<\/h1>/);
+  // each control in each state, for the eye
+  expect(page).toMatch(/<h2>Each control in each state<\/h2>[\s\S]*alt="[^"]*, pressed"/);
   expect(live.code, live.out).toBe(0);
   expect(readFileSync(join(info.outputDir, 'far-live.html'), 'utf8')).toMatch(/data-of="far"/);
+});
+
+test('a typeface that this machine does not have is a note, for the words were measured in another one', async ({ browser }, info) => {
+  const dir = copy(info.outputDir, [['design/tokens.json', '\\"starter/Inter\\", system-ui', '\\"Nowhere Sans\\", system-ui'], css(/@font-face.*\n@font-face.*\n/, '')]);
+  rmSync(join(dir, 'fonts'), { recursive: true });
+  const { faults, notes } = await check([dir], { parts: ['card'], jobs: 1, browser, all: true, webkit: false, modes: ['light'] });
+  expect(faults.map(lineFor)).toEqual([]);
+  expect(notes.join()).toMatch(/"Nowhere Sans" is not on this machine/);
 });
 
 test('the list of known faults says nothing about a part that the run did not look at', () => {

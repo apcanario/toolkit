@@ -327,7 +327,7 @@ const check = window.check = {
     long.remove();
     return faults;
   },
-  errorMoves: async () => { const input = cell.querySelector('[data-el="input"]'), error = cell.querySelector('[data-el="error"]'), was = box(input); error.hidden = false; await new Promise(done => requestAnimationFrame(() => setTimeout(done))); const now = box(input), f = fits(cell, cell); return { px: Math.max(Math.abs(was.y - now.y), Math.abs(was.x - now.x)), fits: f }; },
+  errorMoves: async () => { const input = cell.querySelector('[data-el="input"]'), error = cell.querySelector('[data-el="error"]'), was = box(input); error.hidden = false; await new Promise(done => setTimeout(done)); const now = box(input), f = fits(cell, cell); return { px: Math.max(Math.abs(was.y - now.y), Math.abs(was.x - now.x)), fits: f }; },
   openEach: () => all('details').flatMap(d => { d.open = true; return fits(cell, cell); }),
   range: () => { const el = cell.querySelector('[type="range"]'); value(el, el.max); return fits(cell, cell); },
   // back to how the part comes
