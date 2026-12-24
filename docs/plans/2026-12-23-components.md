@@ -125,7 +125,7 @@ A session makes the behaviour, the contract, the tests, the look of the source a
 | 8 | number band, comparison table, quote, dated list, callout, pill, copy box, menu tile | contract and look, nearly no behaviour: many in one session |
 | 9 | terrain map | the most its own of the portfolio; the sum comes out of Python first |
 | 10 | flows, states, trees | two generators do the same: one must win |
-| 11 | charts, timeline, era ribbon | after 10, with its frame, words and widths |
+| 11 | charts, era ribbon (the timeline thread is done, step I7) | after 10, with its frame, words and widths |
 | 12 | large preview, screenshot strip, thumbnails | pinch, drag and swipe, one time, well |
 | 13 | breath ring, radar | small; the ring is of use far from music, the radar needs plain data first |
 | 14 | punch pads, focus point, questions to oneself, picture tile | each uses a part that is there by then: handpan, touch pad, disclosure, card |
@@ -267,3 +267,32 @@ What is decided, and is the same in each look:
 | eightbit | the house in the evening; a sill of light is now | `ui/concepts/eightbit/components.css`, "The slot", "Slider" | who lives there, or the blind; a sign up or down | `ui/concepts/eightbit/components.css:68` |
 
 (The commit of each app is in the first comment of the CSS.) To play: `docs/plans/i6/steps.html`, one song in 14 looks with a sound, and one week plan in three. `phone-day.jpg` and `phone-night.jpg` have all of them with a step that plays and two switches that wait, `*-beside-*.jpg` looks beside their models, `faults.txt` the planted faults.
+
+## 10. The data sphere and the timeline thread in the 14 looks (step I7)
+
+Both come from rcl, an app that is not public. Until now it had only the look of the sphere here, not the part. **`sphere`**: points of a few groups on a ball that a hand turns; what is chosen comes to the front and its links grow. **`thread`**: a line down the page, a disc for each year, and the year opens in its place. How to use them: `ui/lib/README.md`. When, and when not: `ui/lib/instruments/<part>.guide.json`.
+
+**The canvas of the ball is a rule of part 4 with a limit.** Fields that one can hit are native elements there; 3,000 points cannot be. So the ball has one map, that of the library: it works out each place, tests the tap, and gives the same places to the look, which only draws. What keys and a screen reader need are real elements: a list of the named points, and then of the links of the chosen one.
+
+| Look | The ball is | The thread is |
+|---|---|---|
+| esc | a ball of glass, half full of the lagoon; the water stays level. `style.css:43-69`, `front/parts.css:14-15` | a groove with pearls; open, an empty shell |
+| ram | a ball sewn from flat patches, a hue for each group. `www/css/app.css:452`, `:525-535` | flat discs on a thick rule; a box for each day |
+| wado | a ball wound of white cloth with the belts round it. `index.html:4196`, `:2094` | a hanging belt; the open year is the red sun |
+| rdr | a cage of lines in the scope; a point draws its tail. `screen.js:131-139`, `:163-168` | a ruler with small radars |
+| academy | a globe on its brass foot, a land for each group. `kit/viz.py:3601`, `:3530` | hills with their lines on the rule of a chronicle |
+| rstr | a printed ball: a dot screen that stands, with the tones going round under it. `src/engine/graphics/dots.ts:19-37`, `overprint.ts:35` | discs of the dot screen on a bar |
+| rlx | the striped ball of the pool table, in dots of 3 px. Its own parts, "Pager", "Choice" | a ball for each year; open, the pocket |
+| grv | a trackball in its well, with lamps; the ticks say how near it is. `src/ui/components.tsx:216`, `:259-311` | caps on a slot; open, a dark window |
+| portfolio | the land of the home, all the way round. `tools/topo.py:110`, `:280`, `:640` | hills on the scale of a map; open, the orange plate |
+| rcl | flat points, one hairline, one tilted ring: the source. Its own parts, "The sphere", "Card" | full discs on a hairline: the source |
+| minimal | a black ball with holes in it | black discs on a bar; open, a ring |
+| fantasy | a ball cut from the block with three ropes that go over and under | bosses of brass on a rope; open, the flame |
+| scifi | a shell of triangles over its lamp | rings of light on a beam; open, the lock |
+| eightbit | a round house with windows; one chosen, it is night | a lamp post with round windows |
+
+A look has groups in colours, or, when it has few colours, in signs: `--sign` of the library, six of them. The commit of each model is in the first comment of the CSS. To play: `docs/plans/i7/world.html`.
+
+**Speed.** Small points are written into one picture (`write()`, `dust()` in `sphere.js`), and a ball with a skin is worked out dot by dot (`skin()`). When frames come late, less is drawn in this order: small points at the back, fewer dots for a point of the screen, fewer links, half of the small points in front. At rest all is drawn again.
+
+**The guide**, new from this step on: `<part>.guide.json` beside the contract, with the fields part, for, use_when, not_when (case, instead), data, words, keys, screen_reader, examples, goes_wrong. The older parts have none yet; `ui/test_world.py` has their names, and a new part does not get on that list.

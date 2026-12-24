@@ -1,6 +1,6 @@
 /* Where all of a timeline thread is, the same in each look: one line at the left, for each year a stem and a disc at its end, the words at the right. The year opens in its place. A look draws the line, the stem, the disc, its small points and the days.
    --thread-r: half of the disc; --thread-long: 0.5 to 1, how long the stem is; --thread-side: the width that the stems have. */
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }

@@ -1,7 +1,7 @@
 /* What the data sphere needs to work, and where all of it is: the layout is the same in each look, a look draws on it.
    From the top: one line for the name and one for the words of what is chosen, the stage with the ball in its middle, and one row with the groups. */
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 /* (the title is cut 6 px lower than its line, for the tails of its letters) */
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }

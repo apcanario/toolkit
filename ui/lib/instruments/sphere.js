@@ -71,7 +71,7 @@ export function fill(part, { points, links = [], groups: list = [], words = {} }
   const F = k => new Float32Array(n * k), w = {
     part, points, n, index, groups, words: { ...WORDS, ...words }, at: F(3), size: F(1), late: F(1), degree: F(1), wide: F(1), high: 16, near: new Uint8Array(n), group: Uint8Array.from(points, p => groups.findIndex(g => g.id === p.group)),
     ties: points.map(() => []), off: new Set(groups.flatMap((g, i) => was?.groups[[...was.off].find(o => was.groups[o].id === g.id)] ? [i] : [])),
-    q: was?.q ?? norm([0.12, -0.3, 0, 1]), v: [0, 0], zoom: was?.zoom ?? 1, goal: was?.goal ?? 1, back: 1, flight: null, chosen: -1, active: -1, since: 0, dim: 0, opened: was?.opened ?? null, last: 0, W: 0, H: 0, rest: was?.rest ?? false, inView: was?.inView ?? true, slow: 0, cost: 0, frames: 0, tied: [], tags: new Map(), sides: new Map(), shown: [],
+    q: was?.q ?? norm([0.12, -0.3, 0, 1]), v: [0, 0], zoom: was?.zoom ?? 1, goal: was?.goal ?? 1, back: 1, flight: null, chosen: -1, active: -1, since: 0, dim: 0, opened: was?.opened ?? null, last: 0, W: 0, H: 0, rest: was?.rest ?? false, inView: seen.get(part) ?? false, slow: 0, cost: 0, frames: 0, tied: [], tags: new Map(), sides: new Map(), shown: [],
   };
   for (const [a, b, weight = 1, word = ''] of links) { const i = index.get(a), j = index.get(b); if (i === undefined || j === undefined || i === j) continue; w.ties[i].push({ to: j, weight, word }); w.ties[j].push({ to: i, weight, word }); }
   for (const [i, t] of w.ties.entries()) { t.sort((a, b) => b.weight - a.weight || a.to - b.to); w.degree[i] = t.length; }
@@ -81,6 +81,7 @@ export function fill(part, { points, links = [], groups: list = [], words = {} }
   worlds.set(part, w);
   lay(w);
   dressed(w, was);
+  eyes.observe(part);
   if (!lookOf(part)) dress(part, {});
   const kept = was && was.chosen >= 0 ? index.get(was.points[was.chosen].id) : undefined;
   if (was?.chosen >= 0) { w.title = was.title; w.note = was.note; w.back = was.back; w.chosen = 0; if (kept === undefined) unchoose(w); }
@@ -385,8 +386,9 @@ function pace(w, gap, cost) {
 const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   const w = worlds.get(part), stage = named(part, 'stage'), canvas = named(part, 'ball');
   if (!w || !stage || !canvas) return false;
-  const W = stage.clientWidth, H = stage.clientHeight;
-  if (!w.inView || !W || !H) { w.last = 0; return false; }
+  // out of view it is not even asked for its size: a page that leaves such a tile out would keep half of the old styles in it
+  const W = w.inView && stage.clientWidth, H = W && stage.clientHeight;
+  if (!W || !H) { w.last = 0; return false; }
   const begun = performance.now(), calm = still(part), gap = w.last ? now - w.last : 0, b = w.ball;
   w.opened ??= calm ? now - SHOW : now;
   const { moves, held } = step(w, now, Math.min(gap, 50) / 1000, calm);
@@ -419,8 +421,9 @@ export function wear(part, look) {
 }
 
 // ---- a hand ----
-const seen = new WeakSet(), eyes = new IntersectionObserver(list => { for (const { target, isIntersecting } of list) { const w = worlds.get(target); if (w) { w.inView = isIntersecting; if (isIntersecting) paint(target); } } });
-const offPart = part => isOff(part) || !worlds.has(part);
+// is a part in view: asked from its first data on, and kept, for the answer can come before the data does
+const seen = new WeakMap(), eyes = new IntersectionObserver(list => { for (const { target, isIntersecting } of list) { const w = worlds.get(target); seen.set(target, isIntersecting); if (w) { w.inView = isIntersecting; if (isIntersecting) paint(target); } } });
+const heard = new WeakSet(), offPart = part => isOff(part) || !worlds.has(part);
 const others = h => [...hands.values()].filter(o => o.part === h.part && o !== h);
 /** The point under a finger: the nearest one in front whose round takes the place, 44 px across or more. */
 function under(w, e) {
@@ -464,9 +467,8 @@ define(PART, {
     if (!stage || !list) return;
     give(part, 'role', 'group');
     for (const n of ['title', 'note']) if (named(part, n)) give(named(part, n), 'aria-live', 'polite');
-    if (seen.has(part)) return;
-    seen.add(part);
-    eyes.observe(part);
+    if (heard.has(part)) return;
+    heard.add(part);
     stage.addEventListener('wheel', wheel, { passive: false });
     // small data can stand in the markup
     const data = named(part, 'data');

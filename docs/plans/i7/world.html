@@ -111,7 +111,7 @@ figure { width: 100%; max-width: 448px; } figcaption { padding-bottom: 6px; colo
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -126,7 +126,7 @@ figure { width: 100%; max-width: 448px; } figcaption { padding-bottom: 6px; colo
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -511,7 +511,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -526,7 +526,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -914,7 +914,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -929,7 +929,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -1198,7 +1198,7 @@ background: var(--ground);
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -1213,7 +1213,7 @@ background: var(--ground);
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -1486,7 +1486,7 @@ background: var(--ground);
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -1501,7 +1501,7 @@ background: var(--ground);
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -1851,7 +1851,7 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -1866,7 +1866,7 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -2220,7 +2220,7 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -2235,7 +2235,7 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -2593,7 +2593,7 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -2608,7 +2608,7 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -2970,7 +2970,7 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -2985,7 +2985,7 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -3320,7 +3320,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -3335,7 +3335,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -3674,7 +3674,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -3689,7 +3689,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -4043,7 +4043,7 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -4058,7 +4058,7 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -4415,7 +4415,7 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -4430,7 +4430,7 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -4811,7 +4811,7 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -4826,7 +4826,7 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -5211,7 +5211,7 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -5226,7 +5226,7 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -5494,7 +5494,7 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -5509,7 +5509,7 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -5781,7 +5781,7 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -5796,7 +5796,7 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -6104,7 +6104,7 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { width: 88px;
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -6119,7 +6119,7 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { width: 88px;
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -6431,7 +6431,7 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { width: 88px;
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -6446,7 +6446,7 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { width: 88px;
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -6652,7 +6652,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -6667,7 +6667,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -6876,7 +6876,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -6891,7 +6891,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -7064,7 +7064,7 @@ h2, h3 { font: inherit; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -7079,7 +7079,7 @@ h2, h3 { font: inherit; }
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -7255,7 +7255,7 @@ h2, h3 { font: inherit; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -7270,7 +7270,7 @@ h2, h3 { font: inherit; }
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -7483,7 +7483,7 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -7498,7 +7498,7 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -7715,7 +7715,7 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -7730,7 +7730,7 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -7981,7 +7981,7 @@ path { vector-effect: non-scaling-stroke; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -7996,7 +7996,7 @@ path { vector-effect: non-scaling-stroke; }
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -8252,7 +8252,7 @@ path { vector-effect: non-scaling-stroke; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -8267,7 +8267,7 @@ path { vector-effect: non-scaling-stroke; }
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -8447,7 +8447,7 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 [data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
@@ -8462,7 +8462,7 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 [data-part="sphere"] > [data-el="groups"] { position: relative; z-index: 1; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: none; } [data-part="sphere"] > [data-el="groups"]:empty { display: none; }
 [data-part="sphere"] [data-el="groups"] > button { box-sizing: border-box; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; margin: 0; padding: 0 3px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="sphere"] [data-role="1"] { --sign: circle(50%); } [data-part="sphere"] [data-role="2"] { --sign: inset(6%); } [data-part="sphere"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="sphere"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="sphere"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="sphere"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="thread"][data-el="thread"] { position: relative; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
+[data-part="thread"][data-el="thread"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; padding: 12px 0 0 !important; text-align: left; }
 [data-part="thread"] > [data-el="head"] { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 44px; margin: 0; padding: 0 12px 4px; }
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
@@ -8874,7 +8874,7 @@ function fill(part, { points, links = [], groups: list = [], words = {} }) {
   const F = k => new Float32Array(n * k), w = {
     part, points, n, index, groups, words: { ...WORDS, ...words }, at: F(3), size: F(1), late: F(1), degree: F(1), wide: F(1), high: 16, near: new Uint8Array(n), group: Uint8Array.from(points, p => groups.findIndex(g => g.id === p.group)),
     ties: points.map(() => []), off: new Set(groups.flatMap((g, i) => was?.groups[[...was.off].find(o => was.groups[o].id === g.id)] ? [i] : [])),
-    q: was?.q ?? norm([0.12, -0.3, 0, 1]), v: [0, 0], zoom: was?.zoom ?? 1, goal: was?.goal ?? 1, back: 1, flight: null, chosen: -1, active: -1, since: 0, dim: 0, opened: was?.opened ?? null, last: 0, W: 0, H: 0, rest: was?.rest ?? false, inView: was?.inView ?? true, slow: 0, cost: 0, frames: 0, tied: [], tags: new Map(), sides: new Map(), shown: [],
+    q: was?.q ?? norm([0.12, -0.3, 0, 1]), v: [0, 0], zoom: was?.zoom ?? 1, goal: was?.goal ?? 1, back: 1, flight: null, chosen: -1, active: -1, since: 0, dim: 0, opened: was?.opened ?? null, last: 0, W: 0, H: 0, rest: was?.rest ?? false, inView: seen.get(part) ?? false, slow: 0, cost: 0, frames: 0, tied: [], tags: new Map(), sides: new Map(), shown: [],
   };
   for (const [a, b, weight = 1, word = ''] of links) { const i = index.get(a), j = index.get(b); if (i === undefined || j === undefined || i === j) continue; w.ties[i].push({ to: j, weight, word }); w.ties[j].push({ to: i, weight, word }); }
   for (const [i, t] of w.ties.entries()) { t.sort((a, b) => b.weight - a.weight || a.to - b.to); w.degree[i] = t.length; }
@@ -8884,6 +8884,7 @@ function fill(part, { points, links = [], groups: list = [], words = {} }) {
   worlds.set(part, w);
   lay(w);
   dressed(w, was);
+  eyes.observe(part);
   if (!lookOf(part)) dress(part, {});
   const kept = was && was.chosen >= 0 ? index.get(was.points[was.chosen].id) : undefined;
   if (was?.chosen >= 0) { w.title = was.title; w.note = was.note; w.back = was.back; w.chosen = 0; if (kept === undefined) unchoose(w); }
@@ -9188,8 +9189,9 @@ function pace(w, gap, cost) {
 const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   const w = worlds.get(part), stage = named(part, 'stage'), canvas = named(part, 'ball');
   if (!w || !stage || !canvas) return false;
-  const W = stage.clientWidth, H = stage.clientHeight;
-  if (!w.inView || !W || !H) { w.last = 0; return false; }
+  // out of view it is not even asked for its size: a page that leaves such a tile out would keep half of the old styles in it
+  const W = w.inView && stage.clientWidth, H = W && stage.clientHeight;
+  if (!W || !H) { w.last = 0; return false; }
   const begun = performance.now(), calm = still(part), gap = w.last ? now - w.last : 0, b = w.ball;
   w.opened ??= calm ? now - SHOW : now;
   const { moves, held } = step(w, now, Math.min(gap, 50) / 1000, calm);
@@ -9222,8 +9224,9 @@ function wear(part, look) {
 }
 
 // ---- a hand ----
-const seen = new WeakSet(), eyes = new IntersectionObserver(list => { for (const { target, isIntersecting } of list) { const w = worlds.get(target); if (w) { w.inView = isIntersecting; if (isIntersecting) paint(target); } } });
-const offPart = part => isOff(part) || !worlds.has(part);
+// is a part in view: asked from its first data on, and kept, for the answer can come before the data does
+const seen = new WeakMap(), eyes = new IntersectionObserver(list => { for (const { target, isIntersecting } of list) { const w = worlds.get(target); seen.set(target, isIntersecting); if (w) { w.inView = isIntersecting; if (isIntersecting) paint(target); } } });
+const heard = new WeakSet(), offPart = part => isOff(part) || !worlds.has(part);
 const others = h => [...hands.values()].filter(o => o.part === h.part && o !== h);
 /** The point under a finger: the nearest one in front whose round takes the place, 44 px across or more. */
 function under(w, e) {
@@ -9267,9 +9270,8 @@ define(PART, {
     if (!stage || !list) return;
     give(part, 'role', 'group');
     for (const n of ['title', 'note']) if (named(part, n)) give(named(part, n), 'aria-live', 'polite');
-    if (seen.has(part)) return;
-    seen.add(part);
-    eyes.observe(part);
+    if (heard.has(part)) return;
+    heard.add(part);
     stage.addEventListener('wheel', wheel, { passive: false });
     // small data can stand in the markup
     const data = named(part, 'data');
