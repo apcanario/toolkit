@@ -1,0 +1,5 @@
+/* fantasy, the bloom: each voice is one line that is cut in the sheet. As far as the playhead the cut is open and the lamp is seen in it; what is to come is a line of 1 px. The stage that is picked is a plate that stands out, with an open cut at its foot; the voice that is picked is a line of ink.
+   From the parts of this look: ../components.css, "The cut", "A plate", "Slider" (open as far as the value); touch-pad.css (the plug). */
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.block:focus-within { outline: 2px solid var(--text); outline-offset: -5px; }
+.block[aria-disabled="true"] { opacity: .5; }
