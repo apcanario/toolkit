@@ -11,3 +11,10 @@ __pycache__/
 *.keystore
 .env
 /assets/
+{% if kind == 'site' %}/out/
+.venv/
+{% elif kind == 'engine' %}/out/
+/build/
+*.egg-info/
+.venv/
+{% endif %}
