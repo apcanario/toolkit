@@ -29,22 +29,22 @@ export const look = {
   frame(part, b) {
     const { g, R, m } = b, flame = b.ink('--flame'), heart = b.ink('--heart'), rim = b.ink('--rim'), soot = b.ink('--soot');
     if (!flame || !soot) return true; // the colours come with the style sheet
-    const { list, at } = b.map('fantasy', 200, carve, Int32Array), lit = b.rgb('--stone-lit'), deep = b.rgb('--stone-deep'), black = b.rgb('--soot'), night = part.getRootNode().host?.dataset.mode === 'dark';
+    const { list, at } = b.map('fantasy', 240, carve, Int32Array), lit = b.rgb('--high'), deep = b.rgb('--stone-deep'), black = b.rgb('--soot'), night = part.getRootNode().host?.dataset.mode === 'dark';
     // its shade on the block
     const shade = g.createRadialGradient(R * 0.16, R * 0.2, R * 0.7, R * 0.16, R * 0.2, R * 1.22); shade.addColorStop(0, b.ink('--shade')); shade.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = 1; g.fillStyle = shade; g.beginPath(); g.arc(R * 0.16, R * 0.2, R * 1.22, 0, TAU); g.fill();
     const vein = (front, w, colour, alpha) => { g.strokeStyle = colour; g.lineWidth = w; g.globalAlpha = alpha * b.hush; g.beginPath(); b.quiet(g, front); g.stroke(); g.globalAlpha = 1; };
-    vein(false, 1, b.ink('--scribe'), 0.3);
+    vein(false, 1, b.ink('--scribe'), 0.18);
     // the light, seen from the ball: it stands still, and the ball turns under it
     const L = [-0.52, 0.6, 0.61], l0 = (m[0] * L[0] + m[3] * L[1] + m[6] * L[2]) / 127.5, l1 = (m[1] * L[0] + m[4] * L[1] + m[7] * L[2]) / 127.5, l2 = (m[2] * L[0] + m[5] * L[1] + m[8] * L[2]) / 127.5, less = l0 * 127.5 + l1 * 127.5 + l2 * 127.5;
     b.skin((X, Y, Z, x, y, z) => {
-      const v = list[at(X, Y, Z)], h = (v & 255) / 255, d = (v >>> 24) * l0 + (v >>> 16 & 255) * l1 + (v >>> 8 & 255) * l2 - less, k = Math.max(0, d) * (0.62 + 0.38 * Math.min(1, h * 1.8)) * 1.12, dark = (1 - Math.min(1, h * 2.6)) * 0.42 + (d < 0 ? 0.3 : 0) + (1 - z) * 0.18;
-      const f = Math.min(1, dark), t = Math.min(1.12, k * (night ? 1.5 : 1.06) + (night ? 0.2 : 0.12));
+      const v = list[at(X, Y, Z)], h = (v & 255) / 255, d = (v >>> 24) * l0 + (v >>> 16 & 255) * l1 + (v >>> 8 & 255) * l2 - less, k = Math.max(0, d) * (0.62 + 0.38 * Math.min(1, h * 1.8)) * 1.12, dark = (1 - Math.min(1, h * 2.6)) * 0.42 + (d < 0 ? 0.3 : 0) + (1 - z) * (night ? 0.1 : 0.34);
+      const f = Math.min(1, dark), t = Math.min(night ? 1.9 : 1.12, k * (night ? 1.9 : 1.02) + (night ? 0.34 : 0.02) + (night && z < 0.34 ? 0.3 : 0));
       return (255 << 24 | Math.min(255, (deep[2] + (lit[2] - deep[2]) * t) * (1 - f) + black[2] * f) << 16 | Math.min(255, (deep[1] + (lit[1] - deep[1]) * t) * (1 - f) + black[1] * f) << 8 | Math.min(255, (deep[0] + (lit[0] - deep[0]) * t) * (1 - f) + black[0] * f)) >>> 0;
     }, { cell: 1.7 });
     const round = (k, dx = 0, dy = 0, more = 0) => (g, x, y, r) => { const s = r * k + more, X = x + dx, Y = y + dy; g.moveTo(X + s, Y); g.arc(X, Y, s, 0, TAU); }, faint = a => b.dim > 0.4 && a < 0.34 ? 0.35 : 1;
     b.dust(g, { colour: () => soot, size: 1.2 });
     // the quiet ones are drawn with the scriber: a dark cut with a line of brass in it
-    vein(true, 2.4, soot, 0.2); vein(true, 1.1, b.ink('--brass'), 0.75);
+    vein(true, 1, b.ink('--brass'), night ? 0.6 : 0.5);
     if (b.links.length) for (const [w, colour, a] of b.slow > 1 ? [[3.4, rim, 1], [1.4, flame, 1]] : [[7, rim, 0.34], [3.4, rim, 1], [2, flame, 1], [0.8, heart, 1]]) { g.beginPath(); for (const l of b.links) b.bow(g, l, true); g.lineCap = 'round'; g.lineWidth = w; g.globalAlpha = a; g.strokeStyle = colour; g.stroke(); }
     const own = i => b.named[i] && i !== b.chosen;
     b.dots(g, { back: false, pick: own, shape: round(1.6, 1.2, 1.8, 1.6), paint(g, q, alpha) { g.globalAlpha = 0.5 * faint(alpha); g.fillStyle = soot; g.fill(); } });

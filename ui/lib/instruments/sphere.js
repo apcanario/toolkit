@@ -13,7 +13,7 @@ const PART = 'sphere', TAU = Math.PI * 2, GOLD = 2.39996;
 const SLOP = 7, REACH = 22, HELD = 80; // px that a tap may move; px round a point that take a tap; ms after which a finger that rests throws nothing
 const NAMES = 8, NEAR = 9, LINKS = 90, STEPS = 14; // names at rest, and beside a chosen point; its links that are drawn; the pieces of one link
 const FLIGHT = 2200, HOP = 700, GROW = 1300, AFTER = 22, RING = 3600, SHOW = 3400; // ms: to a chosen point, to one of the arrows, a link, from link to link, a ring, the first show
-const ARC = 1100, PIECES = 16, LIFT = 0.14, ARCS = [400, 200, 120, 60], BESIDE = 6, FIRST = 3, SLOWLY = 80; // ms that an arc grows, its pieces, how high its middle is; how many quiet ones are drawn; names beside a point with arcs, and the words that come before them; ms from picture to picture of a ball in a corner
+const ARC = 1100, PIECES = 16, LIFT = 0.14, ARCS = [400, 200, 120, 60], BESIDE = 6, FIRST = 3, SLOWLY = 80; // ms that an arc grows, its pieces, how high its middle is; how many quiet ones are drawn; names beside a point with arcs; the arcs that have their names and words before all others; ms from picture to picture of a ball in a corner
 const LOW = 0.6, HIGH = 3.4, FRONT = [0, 0.06, 1], BINS = 64;
 /** The English words, in one place. {name}, {group}, {links}, {word} and {n} are filled in; `links` has one form for each plural of the language. `states`: what a ring, dashed or hole says, when points have a state. */
 export const WORDS = { lang: 'en', point: '{name}, {group}, {links}', link: '{name}, {group}, {word}', note: '{group}, {links}', states: {}, links: { one: '1 link', other: '{n} links' }, linked: 'Linked to {name}', groups: 'Groups' };
@@ -85,7 +85,16 @@ export function fill(part, { points, links = [], groups: list = [], words = {}, 
     ties: points.map(() => []), off: new Set(groups.flatMap((g, i) => was?.groups[[...was.off].find(o => was.groups[o].id === g.id)] ? [i] : [])),
     q: was?.q ?? norm([0.12, -0.3, 0, 1]), v: [0, 0], zoom: was?.zoom ?? 1, goal: was?.goal ?? 1, back: 1, flight: null, chosen: -1, active: -1, since: 0, dim: 0, opened: was?.opened ?? null, last: 0, W: 0, H: 0, rest: was?.rest ?? false, inView: seen.get(part) ?? false, asked: 0, slow: 0, cost: 0, frames: 0, tied: [], tags: new Map(), sides: new Map(), shown: [], arcs: [], over: -1, tip: null, plates: new Map(), wides: new Map(), spot: spots.get(part) ?? null,
   };
-  for (const [a, b, weight = 1, word = ''] of links) { const i = index.get(a), j = index.get(b); if (i === undefined || j === undefined || i === j) continue; w.ties[i].push({ to: j, weight, word }); w.ties[j].push({ to: i, weight, word }); }
+  // two points have one link, as strong as the strongest that they were given, with the words of all: one place in the list, one arc, one plate
+  const pairs = new Map();
+  for (const [a, b, weight = 1, word = ''] of links) {
+    const i = index.get(a), j = index.get(b), key = Math.min(i, j) * n + Math.max(i, j), had = pairs.get(key);
+    if (i === undefined || j === undefined || i === j) continue;
+    if (!had) pairs.set(key, { i, j, weight, words: word ? [word] : [] });
+    else { if (word && !had.words.includes(word)) had.words[weight > had.weight ? 'unshift' : 'push'](word); had.weight = Math.max(had.weight, weight); }
+  }
+  const linked = [...pairs.values()].map(p => ({ ...p, word: p.words.join(', ') }));
+  for (const { i, j, weight, word } of linked) { w.ties[i].push({ to: j, weight, word }); w.ties[j].push({ to: i, weight, word }); }
   for (const [i, t] of w.ties.entries()) { t.sort((a, b) => b.weight - a.weight || a.to - b.to); w.degree[i] = t.length; }
   const amounts = points.flatMap(p => p.named && p.size > 0 ? [Math.log(p.size)] : []), least = amounts.reduce((a, b) => Math.min(a, b), Infinity), most = amounts.reduce((a, b) => Math.max(a, b), -Infinity);
   const large = (p, i) => scale === 'log' ? 1.5 + 4.5 * (p.size > 0 ? most > least ? (Math.log(p.size) - least) / (most - least) : 0.5 : 0) : Math.min(6, 1.15 + Math.sqrt(p.size ?? w.degree[i]) * 0.4);
@@ -96,14 +105,16 @@ export function fill(part, { points, links = [], groups: list = [], words = {}, 
   worlds.set(part, w);
   lay(w);
   w.arched = part.hasAttribute('data-arcs');
-  if (w.arched) w.arcs = links.flatMap(([a, b, weight = 1, word]) => { const i = index.get(a), j = index.get(b); return word && i !== undefined && j !== undefined && i !== j ? [{ i, j, weight }] : []; }).sort((a, b) => b.weight - a.weight).slice(0, ARCS[0]).map(a => ({ ...a, line: arcOf(w, a.i, a.j), lit: false }));
+  if (w.arched) w.arcs = linked.filter(l => l.word).sort((a, b) => b.weight - a.weight).slice(0, ARCS[0]).map(({ i, j, weight }) => ({ i, j, weight, line: arcOf(w, i, j), lit: false }));
   part.removeAttribute('data-over');
   dressed(w, was);
   eyes.observe(part);
   if (!lookOf(part)) dress(part, {});
-  const kept = was && was.chosen >= 0 ? index.get(was.points[was.chosen].id) : undefined;
+  const again = i => i >= 0 ? index.get(was.points[i].id) : undefined, kept = again(was?.chosen), at = again(was?.active);
   if (was?.chosen >= 0) { w.title = was.title; w.note = was.note; w.back = was.back; w.chosen = 0; if (kept === undefined) unchoose(w); }
-  if (kept !== undefined) choose(w, kept, false); else listed(w);
+  // a flight goes on to where it went, and the arcs that have grown out stay
+  if (kept !== undefined) { choose(w, kept, !!was.flight && at === kept); w.since = was.since; } else listed(w);
+  if (at !== undefined && at !== kept && w.list?.includes(at)) { w.active = at; here(w); if (was.flight) flyTo(w, at, HOP); }
   paint(part);
 }
 /** The buttons of the groups, one for each. */
@@ -112,7 +123,7 @@ function dressed(w, was) {
   if (was) named(part, 'names').replaceChildren();
   if (box) {
     give(box, 'role', 'group'); set(box, 'aria-label', w.words.groups);
-    box.replaceChildren(...w.groups.map((g, i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.group = g.id; b.dataset.role = g.role ?? i + 1; b.setAttribute('aria-pressed', !w.off.has(i)); b.append(document.createElement('i'), Object.assign(document.createElement('span'), { textContent: g.name })); return b; }));
+    box.replaceChildren(...w.groups.map((g, i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.group = g.id; b.dataset.role = w.ball.role(i); b.setAttribute('aria-pressed', !w.off.has(i)); b.append(document.createElement('i'), Object.assign(document.createElement('span'), { textContent: g.name })); return b; }));
   }
 }
 
@@ -155,10 +166,17 @@ function unchoose(w) {
   w.chosen = -1; tied(w); w.goal = w.back; w.part.removeAttribute('data-chosen');
   listed(w); paint(w.part);
 }
-const ask = (w, i, by) => { if (i === w.chosen) return back(w, by); if (send(w.part, { phase: 'choose', id: w.points[i].id, point: w.points[i], by })) choose(w, i); };
-const back = (w, by) => { if (w.chosen >= 0 && send(w.part, { phase: 'back', id: null, point: w.points[w.chosen], by })) unchoose(w); };
+// the app may call fill() while it hears: then what was asked for is done on the new data
+const ask = (w, i, by) => {
+  if (i === w.chosen) return back(w, by);
+  const point = w.points[i];
+  if (!send(w.part, { phase: 'choose', id: point.id, point, by })) return;
+  const now = worlds.get(w.part), at = now.index.get(point.id);
+  if (at !== undefined) choose(now, at);
+};
+const back = (w, by) => { if (w.chosen < 0 || !send(w.part, { phase: 'back', id: null, point: w.points[w.chosen], by })) return; const now = worlds.get(w.part); if (now.chosen >= 0) unchoose(now); };
 /** The arrows go to a point: it comes to the front, and nothing is chosen. */
-function go(w, i, long = HOP) { w.active = i; here(w); if (i >= 0) flyTo(w, i, long); paint(w.part); }
+function go(w, i, long = HOP) { hover(w.part, -1); w.active = i; here(w); if (i >= 0) flyTo(w, i, long); paint(w.part); }
 const worldOf = part => { const w = worlds.get(part); if (!w) throw new Error('sphere: fill() comes first'); return w; };
 const of = (w, id) => { const i = w.index.get(id); if (i === undefined) throw new Error(`sphere: no point ${id}`); return i; };
 /** Chosen by the app itself, with no event. select(part, null): all go back. */
@@ -182,7 +200,7 @@ function ball(w) {
   const { n } = w, F = () => new Float32Array(n), v = new Float32Array(3), o = {
     g: null, W: 0, H: 0, k: 1, R: 0, zoom: 1, dim: 0, born: 1, slow: 0, still: false, held: false, m: new Float32Array(9), n, x: F(), y: F(), z: F(), r: F(), alpha: F(), group: w.group, groups: w.groups, near: w.near, state: w.state, cx: 0, cy: 0, small: 0, hush: 1, order: new Uint32Array(n), count: 0, first: 0, chosen: -1, active: -1, links: [], rings: [], sheets: {}, named: Uint8Array.from(w.points, p => +!!p.named), v,
     /** The colours of the look: a custom property as it is on the canvas; the number of the colour of a group, and that colour (--r1 and on); a colour as three numbers. */
-    ink: name => o.inks[name] ??= o.style.getPropertyValue(name).trim(), role: g => w.groups[g].role ?? g + 1, hue: g => o.ink(`--r${o.role(g)}`), rgb: name => parts(o.ink(name)), word: colour => { const [a, b, c] = parts(colour); return c << 16 | b << 8 | a; }, map: (...a) => map(w, ...a), make: (id, work) => make(w, id, work),
+    ink: name => o.inks[name] ??= o.style.getPropertyValue(name).trim(), role: g => w.groups[g].role ?? g % 6 + 1, hue: g => o.ink(`--r${o.role(g)}`), rgb: name => parts(o.ink(name)), word: colour => { const [a, b, c] = parts(colour); return c << 16 | b << 8 | a; }, map: (...a) => map(w, ...a), make: (id, work) => make(w, id, work),
     /** Where a point lies on the ball: x, y, z of the ball itself, that never change. */
     placeOf: i => w.at.subarray(3 * i, 3 * i + 3),
     /** Is a point one that the choice leaves bright: the chosen one, one of its links, or any when nothing is chosen. */
@@ -421,22 +439,34 @@ function name(w) {
   // what the app keeps free: no name goes there
   const placed = [], high = w.high, meets = (x, y, wide, tall) => placed.some(p => x < p.x + p.wide + 6 && x + wide + 6 > p.x && y < p.y + Math.max(15, p.tall) && p.y < y + Math.max(15, tall));
   if (spot?.keep) placed.push({ i: -1, ...spot.keep });
-  // the strongest arcs have their words before the other names take the room; the rest of the words comes after the names
-  const words = new Set();
-  let count = 0, said = !w.arched;
-  for (const i of list) {
-    if (!said && !must.has(i)) { said = true; say(w, box, placed, meets, midX, midY, words, FIRST); }
-    if (count >= most && !must.has(i)) break;
+  const words = new Set(), strong = b.links.filter(l => l.line), has = i => placed.some(p => p.i === i);
+  let count = 0;
+  /** A name beside its point: on the one side, or on the other, or not at all. */
+  const beside = i => {
     const X = midX + b.x[i], Y = midY + b.y[i], r = b.r[i] + (i === w.chosen ? 15 : 6), own = i === w.chosen && w.large, wide = own ? own.wide : w.wide[i], tall = own ? own.high : high, sides = [X + r, X - r - wide];
     if (w.arched && i === from) { if (lean) w.sides.set(i, +(lean > 0)); }
     if (w.sides.get(i) === 1) sides.reverse();
     let to = sides.find(x => x >= 4 && x + wide <= W - 4), y = Y - tall / 2;
     if (must.has(i)) { to ??= clamp(sides[0], 4, W - 4 - wide); y = clamp(y, 2, H - tall - 2); } else if (y < 2 || y > H - tall - 2) to = undefined;
-    if (to === undefined || meets(to, y, wide, tall)) continue;
+    if (to === undefined || meets(to, y, wide, tall)) return;
     w.sides.set(i, +(to < X));
     placed.push({ i, x: to, y, wide, tall });
     count++;
-  }
+  };
+  /** An arc that goes over the edge has the name of its far end there, or it would go to nowhere. */
+  const beyond = l => {
+    if (l.grown < 1 || has(l.i)) return;
+    let k = 0; while (k < PIECES && b.turn(l.line[3 * k + 3], l.line[3 * k + 4], l.line[3 * k + 5])[2] > 0) k++;
+    const [x, y] = b.turn(l.line[3 * k], l.line[3 * k + 1], l.line[3 * k + 2]), wide = w.wide[l.i], X = midX + x * b.R, Y = midY - y * b.R, to = [X - wide / 2, X + 8, X - 8 - wide].map(v => clamp(v, 4, W - 4 - wide)), at = [Y - high / 2 - y * (high / 2 + 7), Y - high / 2].map(v => clamp(v, 2, H - high - 2)), free = to.flatMap(u => at.map(v => [u, v])).find(([u, v]) => !meets(u, v, wide, high));
+    if (free) { placed.push({ i: l.i, x: free[0], y: free[1], wide, tall: high }); count++; }
+  };
+  measure(w, strong.map(l => l.i));
+  // what must be there; then where the strongest arcs go, and their words; then the other names, the other far ends, the other words
+  for (const i of must) beside(i);
+  for (const l of strong.slice(0, FIRST)) if (b.z[l.i] > 0.05) { if (!has(l.i)) beside(l.i); } else beyond(l);
+  if (w.arched) say(w, box, placed, meets, midX, midY, words, FIRST);
+  for (const i of list) { if (count >= most) break; if (!has(i)) beside(i); }
+  for (const l of strong) if (b.z[l.i] <= 0.05 && count < most + 3) beyond(l);
   for (const [i, tag] of w.tags) if (!placed.some(p => p.i === i)) { tag.remove(); w.tags.delete(i); }
   for (const { i, x, y } of placed) {
     if (i < 0) continue;
@@ -497,6 +527,8 @@ const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   const { spot } = w;
   // a small ball in a corner goes a hair in each frame: a few pictures in a second are enough
   if (spot?.q === 1 && !spot.moving && !w.fresh && w.last && now - w.last < SLOWLY) return true;
+  // two balls on their way are drawn in each frame, and nobody reads a hair of them then
+  const slow = spot?.moving ? Math.max(w.slow, 2) : w.slow;
   const begun = performance.now(), calm = still(part), gap = w.last ? now - w.last : 0, b = w.ball;
   w.opened ??= calm ? now - SHOW : now;
   const { moves, held } = step(w, now, Math.min(gap, 50) / 1000, calm);
@@ -508,7 +540,7 @@ const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   const small = spot ? clamp((spot.q - SEEN) / (1 - SEEN), 0, 1) : 0, far = on.look.whole ? 1 : 1 + (FAR - 1) * small, R = real * far;
   if (w.grip !== R1) { w.grip = R1; part.style.setProperty('--sphere-grip', `${Math.round(R1 * 2.2)}px`); }
   // W and H are the room round the middle of the ball, to its farther sides
-  Object.assign(b, { W: (W + 2 * Math.abs(cx)) * far, H: (H + 2 * Math.abs(cy)) * far, cx, cy, R1, small, k: Math.min([2, 1.5, 1.25, 1][w.fresh ? 3 : w.slow], devicePixelRatio || 1), R, R0: R0 * far, zoom: w.zoom, dim: w.dim, chosen: w.chosen, active: w.active, still: calm, held: held > 0, slow: w.slow });
+  Object.assign(b, { W: (W + 2 * Math.abs(cx)) * far, H: (H + 2 * Math.abs(cy)) * far, cx, cy, R1, small, k: Math.min([2, 1.5, 1.25, 1][w.fresh ? 3 : slow], devicePixelRatio || 1), R, R0: R0 * far, zoom: w.zoom, dim: w.dim, chosen: w.chosen, active: w.active, still: calm, held: held > 0, slow });
   matrix(w);
   const opening = project(w, now, calm);
   tie(w, now, calm);
@@ -519,7 +551,7 @@ const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   b.style ??= getComputedStyle(canvas); b.inks = {};
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, px, py); g.setTransform(b.k / far, 0, 0, b.k / far, px / 2 + cx * b.k, py / 2 + cy * b.k); g.globalAlpha = 1;
   // the first frame of a look is a quick one, for a change of look waits for it: less is drawn, and the names come in the next one
-  const quick = w.fresh; b.slow = quick ? 3 : w.slow; w.fresh = w.building = false;
+  const quick = w.fresh; b.slow = quick ? 3 : slow; w.fresh = w.building = false;
   const more = on.look.frame?.(part, b, calm, now);
   if (!quick) name(w);
   pace(w, gap, performance.now() - begun);
@@ -664,7 +696,7 @@ define(PART, {
       if (!w || isOff(part)) return;
       if (group && part.contains(group)) {
         const g = w.groups.findIndex(g => String(g.id) === group.dataset.group), on = w.off.has(g);
-        if (g >= 0 && send(part, { phase: 'group', group: w.groups[g].id, on, by: 'hand' })) groups(part, w.groups.flatMap((o, i) => (i === g ? on : !w.off.has(i)) ? [o.id] : []));
+        if (g >= 0 && send(part, { phase: 'group', group: w.groups[g].id, on, by: 'hand' })) { const now = worldOf(part); groups(part, now.groups.flatMap((o, i) => (o.id === w.groups[g].id ? on : !now.off.has(i)) ? [o.id] : [])); }
       } else if (option) ask(w, +option.dataset.id, 'click'); // a screen reader
       else if (e.target === named(part, 'stage')) touch(w, e); // beside the round: free, or a point that came near
     },
@@ -684,7 +716,8 @@ define(PART, {
       }
       if (!had) paint(part);
     },
-    focusin(e) { const part = partOf(e, PART), w = worlds.get(part); if (!w || e.target !== named(part, 'list') || tapped) return; set(part, 'data-focus', ''); if (w.active < 0 && w.list?.length) go(w, w.list[0]); else paint(part); },
+    // the focus that comes back after a mouse or a finger has no mark, and brings no point to the front
+    focusin(e) { const part = partOf(e, PART), w = worlds.get(part); if (!w || e.target !== named(part, 'list') || tapped) return; if (!e.target.matches(':focus-visible')) return paint(part); set(part, 'data-focus', ''); if (w.active < 0 && w.list?.length) go(w, w.list[0]); else paint(part); },
     focusout(e) { const part = partOf(e, PART); if (part && e.target === named(part, 'list')) { part.removeAttribute('data-focus'); paint(part); } },
   },
 });

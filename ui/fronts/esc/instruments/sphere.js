@@ -20,9 +20,9 @@ export const look = {
     const thread = (front, alpha) => { if (!b.links.length) return; g.strokeStyle = light ? 'white' : fg; g.lineCap = 'round'; g.beginPath(); for (const l of b.links) b.bow(g, l, front); if (b.slow < 2) { g.globalAlpha = alpha * (light ? 0.8 : 0.4); g.lineWidth = 4; g.stroke(); } g.strokeStyle = light ? lit : fg; g.globalAlpha = alpha * 0.85; g.lineWidth = 1.2; g.stroke(); };
     // the quiet arcs: hairs of light, drowned behind
     const hair = (front, alpha) => { g.strokeStyle = fg; g.lineWidth = 1; g.globalAlpha = alpha * b.hush; g.beginPath(); b.quiet(g, front); g.stroke(); };
-    hair(false, 0.1); thread(false, 0.24);
+    hair(false, 0.06); thread(false, 0.24);
     b.dots(g, { front: false, pick: i => b.named[i], paint(g, q, alpha) { g.globalAlpha = Math.min(0.5, alpha * 1.5); g.fillStyle = fg; g.fill(); } });
-    hair(true, light ? 0.34 : 0.32); thread(true, 0.85);
+    hair(true, light ? 0.2 : 0.24); thread(true, 0.85);
     b.dust(g, { sides: 'both', colour: () => fg, alpha: (a, i) => b.z[i] < 0 ? Math.min(0.5, a * 1.5) : a * 0.8 });
     // the pearls: the body, then the light on all of them
     const pearls = i => b.named[i] && i !== b.chosen, big = k => (g, x, y, r, i) => { const R = r * 1.5 + 0.8, X = x - k * R * 0.3, Y = y - k * R * 0.34; if (!k) b.form(g, i, X, Y, R); else if (!b.state[i]) { g.moveTo(X + R * 0.42, Y); g.arc(X, Y, R * 0.42, 0, TAU); } };

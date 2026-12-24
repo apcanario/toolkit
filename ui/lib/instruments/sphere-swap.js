@@ -3,7 +3,7 @@
 //   import * as sphere from './instruments/sphere.js'; import { to } from './instruments/sphere-swap.js'; import { mount } from './core.js'; mount(document);
 //   sphere.fill(garden, …); sphere.fill(kitchen, …);      each of the two as if it were alone
 //   part.addEventListener('partchange', e => { if (e.detail.phase === 'swap') … });      to(part, 'kitchen'): the app itself, with no event
-import { all, define, named, partOf, send, set, within, write } from '../core.js';
+import { all, define, isOff, named, partOf, send, set, within, write } from '../core.js';
 import { still } from './frames.js';
 
 const PART = 'sphere-swap', LONG = 1800, STALL = 100; // ms: the whole way; the longest step of one picture, so that a page that stood still does not jump
@@ -24,12 +24,14 @@ function draw(part, way) {
   const { room, p } = way, on = p !== way.at, first = ease(p); // how far the first one is on its way to the corner
   balls(part).forEach((ball, i) => {
     ball.dispatchEvent(new CustomEvent('sphereplace', { bubbles: true, detail: { ...room[i], q: i ? 1 - first : first, near: !i, moving: on } }));
-    ball.toggleAttribute('data-over', i ? p < 0.5 : p >= 0.5);
+    ball.toggleAttribute('data-front', i ? p < 0.5 : p >= 0.5);
     // the ball in the corner is a picture on a button: nothing in it can be touched or read
     ball.toggleAttribute('inert', on || i !== way.at);
   });
   part.toggleAttribute('data-moving', on);
   set(part, 'data-laid', '');
+  // a way that was cut off, for the part went out of the page, goes on when it is there again
+  if (on) way.raf ||= requestAnimationFrame(t => tick(part, t));
 }
 function tick(part, now) {
   const way = ways.get(part);
@@ -39,8 +41,7 @@ function tick(part, now) {
   way.last = now;
   way.p = still(part) ? way.at : clamp(way.p + (way.at ? 1 : -1) * gone / LONG, 0, 1);
   draw(part, way);
-  if (way.p !== way.at) way.raf = requestAnimationFrame(t => tick(part, t));
-  else { way.last = 0; write(named(part, 'said'), nameOf(balls(part)[way.at])); }
+  if (way.p === way.at) { way.last = 0; write(named(part, 'said'), nameOf(balls(part)[way.at])); }
 }
 /** The name of the other one, on the button. */
 function label(part) {
@@ -55,13 +56,16 @@ const sizes = new ResizeObserver(list => { for (const part of new Set(list.map((
 function begin(part) {
   const two = balls(part);
   if (two.length < 2 || ways.has(part)) return ways.get(part);
-  const at = Math.max(0, two.findIndex((b, i) => valueOf(b, i) === part.dataset.at)), way = { at, p: at, room: null, raf: 0, last: 0 };
+  const at = Math.max(0, two.findIndex((b, i) => valueOf(b, i) === part.dataset.at)), way = { at, p: at, room: null, raf: 0, last: 0, told: false };
   ways.set(part, way);
   two[1 - at].inert = true;
   for (const el of [part, ...two.map(b => named(b, 'stage'))]) if (el) sizes.observe(el);
   label(part);
+  write(named(part, 'said'), nameOf(two[at])); // so that the first change is one for a screen reader too
   return way;
 }
+/** large() and to() may come before mount(), when a sphere cannot hear yet where it is: it is told one time more. */
+function tell(part) { const way = begin(part); if (!way || way.told) return way; way.told = true; if (way.room) draw(part, way); return way; }
 /** This one gets large, by its data-value or its place (0, 1). Also in the middle of a way: then the two turn round where they are. No event. */
 export function to(part, value) {
   const way = begin(part), two = balls(part), at = two.findIndex((b, i) => valueOf(b, i) === String(value));
@@ -79,13 +83,13 @@ export function to(part, value) {
 export const large = part => { const { at } = begin(part); return valueOf(balls(part)[at], at); };
 
 define(PART, {
-  sync(part) { if (begin(part)) label(part); },
+  sync(part) { if (tell(part)) label(part); },
   // where the app draws the state itself (data-controlled) there is no sync, and the two have their places all the same
-  opens(el) { for (const part of within(el, `[data-part="${PART}"]`)) begin(part); },
+  opens(el) { for (const part of within(el, `[data-part="${PART}"]`)) tell(part); },
   on: {
     click(e) {
       const part = partOf(e, PART), button = part && e.target.closest('[data-el="swap"]'), way = button && begin(part);
-      if (!way || button.disabled) return;
+      if (!way || isOff(button)) return;
       const other = 1 - way.at, value = valueOf(balls(part)[other], other);
       if (send(part, { phase: 'swap', to: value, by: e.detail ? 'hand' : 'key' })) to(part, value);
     },

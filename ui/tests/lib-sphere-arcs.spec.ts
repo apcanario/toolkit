@@ -98,6 +98,18 @@ test('with no data-arcs nothing of it is there: no arc, no word, and the mouse p
   await expect.poll(() => strong(page)).toEqual(['a-c', 'a-d', 'a-b']);
   expect(await plates(page)).toEqual([]);
 });
+test('an arc that goes over the edge has the name of its far end there; no strong arc goes to nowhere', async ({ page }) => {
+  await open(page, { still: true, data: MANY });
+  let behind = 0;
+  for (const id of [3, 17, 30, 44]) {
+    await run(page, `sphere.select(part, ${id})`); await pause(page, 120);
+    const seen = await page.evaluate(() => { const { part, ball, DATA } = window as any, s = part.querySelector('[data-el="stage"]').getBoundingClientRect(), far = ball.links.filter((l: any) => l.line && ball.z[l.i] < 0), names = [...part.querySelectorAll('[data-el="names"] > [data-id]')].map((n: any) => ({ i: +n.dataset.id, r: n.getBoundingClientRect() })); return { count: far.length, named: names.filter(n => far.some((l: any) => l.i === n.i)).map(n => Math.hypot(n.r.x + n.r.width / 2 - s.x - s.width / 2, n.r.y + n.r.height / 2 - s.y - s.height / 2) / ball.R), all: DATA.points.length }; });
+    behind += +(seen.count > 0);
+    if (seen.count) expect(seen.named.length, `${id}: at least one of ${seen.count} has room`).toBeGreaterThan(0);
+    for (const at of seen.named) expect(at, 'at the edge, where the arc goes away').toBeGreaterThan(0.6);
+  }
+  expect(behind).toBeGreaterThan(1);
+});
 test('a group that is away takes its arcs with it', async ({ page }) => {
   await open(page, { still: true });
   await run(page, "sphere.groups(part, ['one'])");
@@ -181,4 +193,45 @@ test('place(): the ball goes where another part says, with its points, and has n
   await expect.poll(async () => +(await seen()).shown).toBe(0.5);
   await run(page, 'sphere.place(part, null)');
   await expect.poll(async () => { const s = await seen(); return [Math.round(s.R), s.x, s.names > 1, +s.shown]; }).toEqual([Math.round(home.R), 0, true, 1]);
+});
+
+// ---- what the review of step I8 broke ----
+test('fill() while the choice is heard: the new data has it, and the way back too', async ({ page }) => {
+  await open(page, { still: true });
+  await run(page, `part.addEventListener('partchange', () => sphere.fill(part, { ...DATA, points: [{ id: 'z', name: 'New', group: 'one', named: true }, ...DATA.points] }))`);
+  await page.locator('[data-el="list"]').focus();
+  await page.keyboard.press('c'); await page.keyboard.press('Enter');
+  expect(await run(page, "[sphere.chosen(part), part.dataset.chosen, part.querySelector('[data-el=\"title\"]').textContent]")).toEqual(['c', 'c', 'Clover']);
+  await expect.poll(() => run(page, 'ball.links.length')).toBe(2);
+  await page.keyboard.press('Escape');
+  expect(await run(page, "[sphere.chosen(part), part.dataset.chosen ?? null]")).toEqual([null, null]);
+});
+test('fill() in the middle of a flight: the flight goes on, and arcs that have grown out do not grow again', async ({ page }) => {
+  await open(page, { attrs: 'data-arcs data-turn="off"' });
+  await run(page, "sphere.focus(part, 'a')"); await pause(page, 1500);
+  const behind = await run(page, 'DATA.points[[...ball.z.keys()].sort((a, b) => ball.z[a] - ball.z[b])[0]].id');
+  await run(page, `sphere.select(part, '${behind}')`); await pause(page, 300); await run(page, 'sphere.fill(part, DATA)');
+  await expect.poll(async () => (await at(page, behind)).z, { timeout: 4000 }).toBeGreaterThan(0.99);
+  await pause(page, 1300);
+  const least = await page.evaluate(() => new Promise(done => { const { sphere, part, DATA } = window as any; sphere.fill(part, DATA); let low = 1, n = 0; const look = () => { const b = (window as any).ball; low = Math.min(low, ...b.links.map((l: any) => l.grown)); ++n < 10 ? requestAnimationFrame(look) : done(low); }; requestAnimationFrame(look); }));
+  expect(least).toBe(1);
+});
+test('two links between the same two points are one, with both words; the arrows go past it', async ({ page }) => {
+  await open(page, { still: true, more: ", links: [['a', 'b', 8, 'shades'], ['b', 'a', 9, 'feeds'], ['a', 'c', 5, 'feeds'], ['a', 'd', 2, 'helps'], ['d', 'a', 1]]" });
+  await run(page, "sphere.select(part, 'a')");
+  await expect.poll(() => strong(page)).toEqual(['a-b feeds, shades', 'a-c feeds', 'a-d helps']);
+  const options = page.locator('[role="option"]'); await expect(options).toHaveCount(4);
+  await page.locator('[data-el="list"]').focus(); const been = [];
+  for (let i = 0; i < 3; i++) { await page.keyboard.press('ArrowDown'); been.push(await run(page, "DATA.points[part.querySelector('#' + part.querySelector('[data-el=\"list\"]').getAttribute('aria-activedescendant')).dataset.id].id")); }
+  expect(been).toEqual(['b', 'c', 'd']);
+});
+test('the arrows take the arcs from a mouse that rests; the seventh group has the first colour again', async ({ page }) => {
+  await open(page, { attrs: 'data-arcs data-turn="off"', still: true });
+  await front(page, 'b'); const { x, y } = await at(page, 'b');
+  await page.mouse.move(x, y); await expect.poll(() => strong(page)).toEqual(['b-a shades', 'b-e guards']);
+  await page.locator('[data-el="list"]').focus(); await page.keyboard.press('c');
+  await expect.poll(async () => (await strong(page)).map((s: string) => s[0])).toEqual(['c', 'c']);
+  await run(page, "sphere.fill(part, { points: Array.from({ length: 8 }, (_, i) => ({ id: i, name: 'P' + i, group: i, named: true })) })");
+  expect(await run(page, "[...part.querySelectorAll('[data-group]')].map(b => +b.dataset.role)")).toEqual([1, 2, 3, 4, 5, 6, 1, 2]);
+  await expect.poll(() => run(page, 'ball.groups.length === 8 && ball.role(6)')).toBe(1);
 });

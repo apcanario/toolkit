@@ -20,7 +20,7 @@ export const look = {
     const { g, R } = b, dark = b.ink('--dark'), pale = b.ink('--pale'), line = b.ink('--line');
     if (!dark) return true; // the colours come with the style sheet
     const { seams, near } = sewn(b), patch = b.map(`ram ${b.groups.length}`, 128, near, Uint8Array), off = b.groups.map((_, q) => part.querySelectorAll('button[data-group]')[q]?.getAttribute('aria-pressed') === 'false'), word = ([r, q, s]) => (255 << 24 | s << 16 | q << 8 | r) >>> 0, stock = b.rgb('--pale'), hues = b.groups.map((_, q) => word(off[q] ? stock : b.rgb(`--r${b.role(q)}`))), { list, at } = patch;
-    g.strokeStyle = line; g.lineWidth = 1.5; g.globalAlpha = 0.14 * b.hush; g.beginPath(); b.quiet(g, false); g.stroke(); g.globalAlpha = 1;
+    g.strokeStyle = line; g.lineWidth = 1.5; g.globalAlpha = 0.1 * b.hush; g.beginPath(); b.quiet(g, false); g.stroke(); g.globalAlpha = 1;
     b.skin((x, y, z) => hues[list[at(x, y, z)]], { cell: 2.5, smooth: false, round: true });
     const seam = (w, colour) => { g.lineCap = g.lineJoin = 'round'; g.lineWidth = w; g.strokeStyle = colour; g.stroke(); };
     g.beginPath(); for (const s of seams) b.line(g, s, true); seam(5, dark);
@@ -29,7 +29,7 @@ export const look = {
     g.globalAlpha = 1; g.strokeStyle = pale; g.lineCap = 'butt'; g.lineWidth = R * 0.055; g.beginPath(); g.arc(0, 0, R * 0.84, TAU * 0.55, TAU * 0.63); g.moveTo(Math.cos(TAU * 0.645) * R * 0.84, Math.sin(TAU * 0.645) * R * 0.84); g.arc(0, 0, R * 0.84, TAU * 0.645, TAU * 0.665); g.stroke();
     b.dust(g, { colour: () => dark, size: 1.15, alpha: (a, i) => b.bright(i) && a > 0.1 ? 1 : 0.2 });
     g.globalAlpha = 1;
-    g.globalAlpha = 0.5 * b.hush; g.beginPath(); b.quiet(g, true); seam(1.5, dark); g.globalAlpha = 1;
+    g.globalAlpha = 0.36 * b.hush; g.beginPath(); b.quiet(g, true); seam(1.5, dark); g.globalAlpha = 1;
     if (b.links.length) { g.beginPath(); for (const l of b.links) b.bow(g, l, true); seam(4.5, pale); seam(2, dark); }
     // the boxes: ink round their hue. With one chosen, those it does not know are small
     const known = i => b.named[i] && i !== b.chosen, size = i => b.dim && !b.near[i] ? 1 - 0.55 * b.dim : 1;

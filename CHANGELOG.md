@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24 — Step I8: arcs on the sphere, the swap, the picked card and the filter rail (no version)
+- `sphere`: `data-arcs` makes each link with a word an arc over the ball, quiet until its point is chosen or pointed at; a named point can have a `state` that is a form (a ring, a dashed ring, a hole); `scale: 'log'` for sizes that are amounts. Without them a sphere is drawn as before. New for a look: `ball.quiet`, `ball.form`, `ball.hush`, `ball.small`, `whole`.
+- `ui/lib/instruments/sphere-swap.js`, `picked-card.js` and `filter-rail.js`, with layout, contract, bare markup and guide, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. The model of each look: part 11 of `docs/plans/2026-12-23-components.md`. The cases that the guides name: `docs/plans/i8/cases.md`.
+- On the switchboard: three more tiles. A site that copies the board needs `board_build.py`, `board_data.js`, `board_instruments.js`, `board.js` and `board.json` together: a part that holds another one takes its drawing.
+- `docs/plans/i8/world2.html`: the page for the phone, the four parts tied in 30 lines of an app. `docs/plans/i8/faults.mjs`: planted faults, each found. `docs/plans/i8/speed.mjs`: the frames on a phone profile.
+- One repair of a part that was there: after a finger on the ball the app can give the focus to something else, and the mouse events of the browser do not take it back.
+
 ## 2026-12-24 — Step I7: the data sphere and the timeline thread (no version)
 - `ui/lib/instruments/sphere.js` and `thread.js`, with layout, contract and bare markup, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. What the ball is in each look: part 10 of `docs/plans/2026-12-23-components.md`.
 - The guides of the two, with examples that start themselves when they are copied. The cases that they name: `docs/plans/i7/cases.md`.

@@ -21,7 +21,8 @@ export const look = {
     if (!ink || !lamp) return true; // the colours come with the style sheet
     const word = n => { const [r, q, s] = b.rgb(n); return (255 << 24 | s << 16 | q << 8 | r) >>> 0; }, I = word('--ink'), B = word('--bone'), H = word('--verdigris'), { list, at } = b.map('eightbit', 256, wall, Uint8Array), r = Math.round(R / U) * U, night = b.dim > 0.5;
     // the shade side of the wall is a row of every second dot, in the colour of the street
-    g.globalAlpha = 1; g.fillStyle = ink; for (let k = 0; k < 6; k++) { const w = on(R * (0.86 - k * k * 0.012)); g.fillRect(-w + 8, r + 6 + k * U, 2 * w, U); }
+    // the shadow is of the street: a house on its way has none
+    g.globalAlpha = 1; g.fillStyle = ink; if (!b.cx && !b.cy) for (let k = 0; k < 6; k++) { const w = on(R * (0.86 - k * k * 0.012)); g.fillRect(-w + 8, r + 6 + k * U, 2 * w, U); }
     // the quiet arcs: the washing lines of the street, a dot of 2 px and a gap
     const rope = (front, gap, colour) => { if (b.hush < 0.35) return; g.fillStyle = colour; let X = 0, Y = 0, left = 0; b.quiet({ moveTo(x, y) { X = x; Y = y; left = 0; }, lineTo(x, y) { const d = Math.hypot(x - X, y - Y); if (d) for (; left < d; left += gap) g.fillRect(on(X + (x - X) * left / d), on(Y + (y - Y) * left / d), U, U); left -= d; X = x; Y = y; } }, front); };
     rope(false, 20, ink);
@@ -33,7 +34,7 @@ export const look = {
       return dark < -0.02 ? (i + j & 1 ? H : B) : dark < 0.2 ? ((i & 1) + (j & 1) === 2 ? H : B) : B;
     }, { cell: U, smooth: false });
     b.dust(g, { colour: () => night ? lamp : b.ink('--verdigris'), cell: 2 * U, alpha: (a, i) => b.z[i] > 0.1 && a > 0.08 && (!night || b.near[i]) ? 1 : 0 });
-    rope(true, 10, night ? b.ink('--verdigris') : ink);
+    rope(true, 8, night ? b.ink('--verdigris') : ink);
     // the way from the open window: a dot of 4 px, then a gap
     if (b.links.length) for (const [s, colour] of [[2, lamp]]) {
       g.fillStyle = colour; let X = 0, Y = 0, left = 0;

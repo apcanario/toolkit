@@ -61,6 +61,6 @@ export function cardOf({ points, links, groups, words }, id, { order = { id: 'ne
 /** The sections of the rail for such a world. */
 export const sectionsOf = ({ points, groups, words }) => [
   { id: 'groups', name: 'Groups', items: groups.map(g => ({ ...g, count: points.filter(p => p.group === g.id).length })) },
-  { id: 'states', name: 'How far', items: Object.entries(words.states).map(([id, name]) => ({ id, name: `${name[0].toUpperCase()}${name.slice(1)}`, count: points.filter(p => p.state === id).length })) },
+  { id: 'states', name: 'State', items: Object.entries(words.states).map(([id, name]) => ({ id, name: `${name[0].toUpperCase()}${name.slice(1)}`, state: id, count: points.filter(p => p.state === id).length })) },
   { id: 'order', name: 'Order', kind: 'order', items: [{ id: 'near', name: 'Nearness', ways: ['near first', 'far first'] }, { id: 'name', name: 'Name', ways: ['A to Z', 'Z to A'] }] },
 ];

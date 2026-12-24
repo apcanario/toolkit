@@ -7,11 +7,11 @@ const WORLD = `const world = (key, n) => ({ points: Array.from({ length: n }, (_
 async function open(page: Page, { width = 360, height = 480, shadow = false, still = false, attrs = '', turn = 'data-turn="off"', many = 24 } = {}) {
   await openBare(page, { shadow, still, html: `<div class="box">${BARE.replace('data-part="sphere-swap"', `data-part="sphere-swap" ${attrs}`).replaceAll('data-part="sphere"', `data-part="sphere" ${turn}`)}</div>`, styles: ['sphere.css', 'sphere-swap.css'], css: `.box { width: ${width}px; height: ${height}px } [data-el="names"] > * { font: 13px/16px sans-serif } [data-el="to"] { font: 13px/20px sans-serif }`, script: `import * as swap from './lib/instruments/sphere-swap.js';
     import * as sphere from './lib/instruments/sphere.js';
-    ${WORLD} const part = root.querySelector('[data-part="sphere-swap"]'), two = [...root.querySelectorAll('[data-part="sphere"]')], balls = [null, null]; Object.assign(window, { swap, sphere, part, two, balls, frames: [0, 0] });
+    ${WORLD} const part = root.querySelector('[data-part="sphere-swap"]'), two = [...root.querySelectorAll('[data-part="sphere"]')], balls = [null, null]; Object.assign(window, { swap, sphere, world, part, two, balls, frames: [0, 0] });
     root.addEventListener('partchange', e => { told.push({ of: e.target.dataset.part, ...e.detail, point: undefined, same: inTask(), was: part.dataset.at ?? null }); });
     mount(root); two.forEach((ball, i) => { sphere.fill(ball, world(['Garden', 'Kitchen'][i], ${many})); sphere.wear(ball, { frame(p, b) { frames[i]++; balls[i] = b; } }); });
     /** Where both balls are drawn now, from the middle of the stage. */
-    window.now = () => balls.map((b, i) => { const c = two[i].querySelector('canvas'), m = b.g.getTransform(), k = b.k; return { R: b.R * m.a / k, x: m.e / k - c.clientWidth / 2, y: m.f / k - c.clientHeight / 2, shown: +(two[i].style.getPropertyValue('--sphere-in') || 1), names: two[i].querySelectorAll('[data-el="names"] > *').length, inert: two[i].inert, over: two[i].hasAttribute('data-over') }; });
+    window.now = () => balls.map((b, i) => { const c = two[i].querySelector('canvas'), m = b.g.getTransform(), k = b.k; return { R: b.R * m.a / k, x: m.e / k - c.clientWidth / 2, y: m.f / k - c.clientHeight / 2, shown: +(two[i].style.getPropertyValue('--sphere-in') || 1), names: two[i].querySelectorAll('[data-el="names"] > *').length, inert: two[i].inert, over: two[i].hasAttribute('data-front') }; });
     /** In each frame until it stands: where both are. */
     window.log = ms => new Promise(done => { const all = [], from = performance.now(); const look = () => { const t = performance.now() - from; all.push({ t, two: now() }); if (t < ms) requestAnimationFrame(look); else done(all); }; requestAnimationFrame(look); });` });
   await page.waitForFunction(() => (window as any).balls.every(Boolean) && (window as any).part.hasAttribute('data-laid'));
@@ -170,7 +170,7 @@ test('a small ball that turns by itself is drawn some times in a second, and not
   const away = await run(page, 'frames.join()'); await pause(page, 400);
   expect(await run(page, 'frames.join()')).toBe(away);
 });
-for (const width of [360, 768, 1440]) test(`no name of the large ball goes under the small one or its name, at ${width} px, before, on and after the way`, async ({ page }) => {
+for (const width of [360, 768, 1440]) test(`no name of the large ball goes under the small one or its name, at ${width} px, before and after the way`, async ({ page }) => {
   await page.setViewportSize({ width, height: 800 });
   await open(page, { width, height: 560, turn: '', many: 60 });
   await run(page, `window.keep = () => part.hasAttribute('data-moving') ? [] : [part.querySelector('[data-el="swap"]').getBoundingClientRect(), part.querySelector('[data-el="to"]').getBoundingClientRect()]`);
@@ -187,4 +187,43 @@ test('another size of the part: both balls are where they belong, at once', asyn
   await expect.poll(async () => (await now(page)).map(b => Math.round(b.R))).toEqual([Math.round(330 * 0.43), 46]);
   const target = await middleOf(page, '[data-el="swap"]'), stage = await middleOf(page, '[data-el="stage"]'), b = (await now(page))[1];
   expect(Math.hypot(target.x - stage.x - b.x, target.y - stage.y - b.y)).toBeLessThan(1);
+});
+
+// ---- what the review of step I8 broke ----
+test('taken out of the page in the middle of the way, and put back: the way goes on to its end; also when to() is called while it is out', async ({ page }) => {
+  await open(page);
+  const out = (ms: number, more = '') => page.evaluate(`(async () => { const box = part.parentElement; part.remove(); ${more} await new Promise(r => setTimeout(r, ${ms})); box.append(part); })()`);
+  await run(page, "swap.to(part, 'kitchen')"); await pause(page, 850); await out(100); await pause(page, 1900);
+  expect((await now(page)).map(b => [Math.round(b.R), b.inert])).toEqual([[26, true], [Math.round(R), false]]);
+  await out(60, "swap.to(part, 'garden');"); await pause(page, 2200);
+  expect((await now(page)).map(b => [Math.round(b.R), b.inert])).toEqual([[Math.round(R), false], [26, true]]);
+  expect(await run(page, "part.hasAttribute('data-moving')")).toBe(false);
+});
+test('another size in the middle of the way: it goes on to the new places', async ({ page }) => {
+  await open(page);
+  await run(page, "swap.to(part, 'kitchen')"); await pause(page, 700);
+  await run(page, "Object.assign(root.querySelector('.box').style, { width: '700px', height: '400px' })"); await pause(page, 1700);
+  expect((await now(page)).map(b => Math.round(b.R))).toEqual([46, Math.round(330 * 0.43)]);
+});
+test('the small ball stays in front of the large one when the large one gets new data, or has the mouse on a point', async ({ page }) => {
+  await open(page, { attrs: 'data-at="kitchen"', turn: 'data-turn="off" data-arcs' });
+  await run(page, "sphere.fill(two[0], world('Garden', 30))");
+  const layers = () => run(page, "two.map(b => +getComputedStyle(b).zIndex)");
+  expect(await layers()).toEqual([1, 0]);
+  const stage = await middleOf(page, '[data-value="kitchen"] [data-el="stage"]'), spot = await run(page, '(() => { const b = balls[1]; let i = 0; for (let j = 0; j < b.n; j++) if (b.z[j] > b.z[i]) i = j; return [b.x[i], b.y[i]]; })()');
+  await page.mouse.move(stage.x + spot[0], stage.y + spot[1]); await expect.poll(() => run(page, "two[1].hasAttribute('data-over')")).toBe(true);
+  expect(await layers()).toEqual([1, 0]);
+});
+test('the first change is said when the markup has the name of the other one; a button that is off does nothing; large() before mount() is no fault', async ({ page }) => {
+  await open(page, { attrs: 'data-at="kitchen"', still: true });
+  const said = page.locator('[data-el="said"]');
+  await expect(said).toHaveText('Kitchen'); await button(page).click(); await expect(said).toHaveText('Garden');
+  await button(page).evaluate(b => b.setAttribute('aria-disabled', 'true')); await button(page).click({ force: true });
+  expect(await run(page, 'swap.large(part)')).toBe('garden');
+  await openBare(page, { html: `<div class="box">${BARE}</div>`, styles: ['sphere.css', 'sphere-swap.css'], css: '.box { width: 360px; height: 480px }', script: `import * as swap from './lib/instruments/sphere-swap.js';
+    import * as sphere from './lib/instruments/sphere.js';
+    ${WORLD} const part = root.querySelector('[data-part="sphere-swap"]'), two = [...root.querySelectorAll('[data-part="sphere"]')]; window.balls = [];
+    two.forEach((ball, i) => { sphere.fill(ball, world(['Garden', 'Kitchen'][i], 9)); sphere.wear(ball, { frame(p, b) { balls[i] = b; } }); });
+    swap.large(part); setTimeout(() => mount(root), 150);` });
+  await expect.poll(() => run(page, 'balls.map(b => { const m = b.g.getTransform(); return Math.round(b.R * m.a / b.k); })')).toEqual([Math.round(R), 26]);
 });

@@ -27,7 +27,7 @@ export const look = {
     g.globalAlpha = 1;
     g.fillStyle = dark; chain(true, 12, U / 2, 0.5);
     // the aim: a dot at each 9 px
-    if (b.links.length) { const s = U / 2; g.fillStyle = dark; for (const l of b.links) { const p = walk(); b.bow(p, l, true); let left = 0; for (let i = 1; i < p.at.length; i++) { const [x0, y0] = p.at[i - 1], [x, y, up] = p.at[i], d = Math.hypot(x - x0, y - y0); if (up || !d) continue; for (; left < d; left += 6) square(x0 + (x - x0) * left / d, y0 + (y - y0) * left / d, s); left -= d; } } }
+    if (b.links.length) { const s = U; g.fillStyle = dark; for (const l of b.links) { const p = walk(); b.bow(p, l, true); let left = 0; for (let i = 1; i < p.at.length; i++) { const [x0, y0] = p.at[i - 1], [x, y, up] = p.at[i], d = Math.hypot(x - x0, y - y0); if (up || !d) continue; for (; left < d; left += 12) square(x0 + (x - x0) * left / d, y0 + (y - y0) * left / d, s); left -= d; } } }
     const far = b.small > 0.5; if (far) { g.globalAlpha = 1; for (let j = b.first; j < b.count; j++) { const i = b.order[j]; if (!b.named[i] || b.z[i] < 0.3 || i % 2) continue; g.fillStyle = b.hue(b.group[i]); square(b.x[i], b.y[i], U / 2); } }
     const own = i => !far && b.named[i] && i !== b.chosen, size = (i, r) => (b.dim > 0.5 && !b.near[i] ? 1 : r < 1.9 ? 1 : r < 3.6 ? 2 : 3) * U + U / 2, pip = more => (g, x, y, r, i) => { const s = size(i, r) - U / 2 + more, X = on(x), Y = on(y), state = b.state[i];
       // a state in dots: a frame, the four corners, a frame with its middle out

@@ -32,10 +32,10 @@ export const look = {
     const lines = b.make(`portfolio ${b.groups.length}`, () => land(b)) ?? [];
     lines.forEach((own, n) => { if (n % 4 !== 1) stroke(ink, 0.9, 0.5, () => { for (const l of own) b.line(g, l, true); }); });
     lines.forEach((own, n) => { if (n % 4 === 1) stroke(ink, 2, 0.95, () => { for (const l of own) b.line(g, l, true); }); });
-    stroke(orange, 1.2, 0.16 * b.hush, () => b.quiet(g, false));
+    stroke(ink, 1.2, 0.1 * b.hush, () => b.quiet(g, false));
     stroke(ink, 3, 1, () => g.arc(0, 0, R, 0, TAU));
     b.dust(g, { colour: () => ink, size: 1.15, alpha: a => a * 0.9 });
-    stroke(orange, 1.3, 0.6 * b.hush, () => b.quiet(g, true));
+    stroke(ink, 1.3, 0.3 * b.hush, () => b.quiet(g, true));
     if (b.links.length) { stroke(edge, 5, 1, () => { for (const l of b.links) b.bow(g, l, true); }); stroke(orange, 2.6, 1, () => { for (const l of b.links) b.bow(g, l, true); }); }
     const own = i => b.named[i] && i !== b.chosen, sign = (k, more) => (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * k + more), faint = a => b.dim > 0.4 && a < 0.34;
     b.dots(g, { back: false, pick: own, shape: sign(1.6, 3.4), paint(g, q, alpha) { g.globalAlpha = faint(alpha) ? 0.5 : 1; g.fillStyle = ground; g.fill(); } });

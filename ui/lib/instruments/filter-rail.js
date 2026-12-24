@@ -12,6 +12,8 @@ export const WORDS = { rail: 'Filter, {on} of {all}', count: '{on} of {all}', ev
 const rails = new WeakMap(), heard = new WeakSet(); // part -> { sections, set, words }
 const said = (text, by) => text.replace(/\{(\w+)\}/g, (_, k) => by[k] ?? '');
 const make = (tag, data = {}, text) => { const el = document.createElement(tag); if (tag === 'button') el.type = 'button'; Object.assign(el.dataset, data); if (text !== undefined) el.textContent = text; return el; };
+// a look has six colours and six signs: the seventh group has the first one again, and its name says which it is
+const colour = i => i % 6 + 1;
 const isOrder = section => section.kind === 'order';
 const railOf = part => { const w = rails.get(part); if (!w) throw new Error('filter-rail: fill() comes first'); return w; };
 
@@ -27,12 +29,12 @@ function whole(w, some = {}) {
 /** The sections, their items and their first set. The same call again brings other data, and what is chosen stays where the app says no other set. */
 export function fill(part, { sections, set: some, words = {} }) {
   begin(part);
-  const list = named(part, 'list'), marks = named(part, 'marks'), was = rails.get(part), w = { sections, words: { ...WORDS, ...words }, set: {} };
+  const held = holds(part), list = named(part, 'list'), marks = named(part, 'marks'), was = rails.get(part), w = { sections, words: { ...WORDS, ...words }, set: {} };
   // what a person put away stays away; what was not there before is on
   for (const s of sections) { const old = was?.sections.find(o => o.id === s.id), had = old && new Set(old.items.map(i => i.id)); if (old) w.set[s.id] = isOrder(s) ? was.set[s.id] : s.items.filter(i => !had.has(i.id) || was.set[s.id].includes(i.id)).map(i => i.id); }
   w.set = whole(w, some);
   rails.set(part, w);
-  marks.replaceChildren(...(sections[0]?.items ?? []).map((item, i) => make('i', { role: item.role ?? i + 1 })));
+  marks.replaceChildren(...(sections[0]?.items ?? []).map((item, i) => make('i', { role: item.role ?? colour(i) })));
   list.replaceChildren(...sections.map(s => {
     const box = make('div', { section: s.id }), head = make('div', { head: '' }), name = make('p', { name: '' }, s.name);
     head.append(name);
@@ -41,7 +43,7 @@ export function fill(part, { sections, set: some, words = {} }) {
     items.setAttribute('role', 'group'); items.setAttribute('aria-label', s.name);
     items.append(...s.items.map((item, i) => {
       // a colour is of a group: an item of another section has one only when the app gives it
-      const role = item.role ?? (s === sections[0] ? i + 1 : null), b = make('button', { item: '', ...role && { role } });
+      const role = item.role ?? (s === sections[0] ? colour(i) : null), b = make('button', { item: '', ...role && { role }, ...item.state && { state: item.state } });
       b.value = item.id;
       b.append(make('i', {}), make('span', {}, item.name));
       if (isOrder(s)) b.append(make('em', {}, item.ways?.[0] ?? '')); else if (item.count !== undefined) b.append(make('b', {}, String(item.count)));
@@ -51,7 +53,12 @@ export function fill(part, { sections, set: some, words = {} }) {
     return box;
   }));
   drawn(part, w);
+  // new counts while a person is in the list: the focus is on the same row again
+  if (held) (all(list, 'button').find(b => rowOf(b) === held) ?? list.querySelector('button') ?? named(part, 'rail')).focus({ preventScroll: true });
 }
+/** The row or the "all" that has the focus, as a word: its section and what it is there. */
+const rowOf = b => [b.closest('[data-section]').dataset.section, 'all' in b.dataset ? '' : `=${b.value}`].join();
+const holds = part => { const at = part.getRootNode().activeElement, b = at && named(part, 'list').contains(at) && at.closest('[data-section] button'); return b ? rowOf(b) : null; };
 /** What is on, in the markup. */
 function drawn(part, w) {
   const list = named(part, 'list'), first = w.sections[0], own = isOrder(first ?? {}) ? null : new Set(w.set[first?.id] ?? []), by = { on: own?.size ?? 0, all: first?.items.length ?? 0 };
@@ -75,8 +82,13 @@ function drawn(part, w) {
     put(every, 'aria-label', said(w.words.which, { word, name: s.name }));
   }
 }
-/** What a hand asks for: the app hears the full set, and can refuse it. */
-function ask(part, w, section, value) { const next = { ...w.set, [section]: value }; if (send(part, { phase: 'set', section, set: structuredClone(next) })) { w.set = next; drawn(part, w); } }
+/** What a hand asks for: the app hears the full set, and can refuse it. It may also bring other data while it hears: then the set goes on those, and what is new there stays on. */
+function ask(part, w, section, value) {
+  if (!send(part, { phase: 'set', section: section.id, set: structuredClone({ ...w.set, [section.id]: value }) })) return;
+  const now = rails.get(part), had = new Set(section.items.map(i => i.id));
+  now.set = whole(now, { [section.id]: now === w || isOrder(section) ? value : [...value, ...(now.set[section.id] ?? []).filter(id => !had.has(id))] });
+  drawn(part, now);
+}
 /** What is on, by the app itself: a part of a set is enough. No event. */
 export function set(part, some) { const w = railOf(part); w.set = whole(w, some); drawn(part, w); }
 /** The full set of now. */
@@ -87,9 +99,13 @@ export function close(part) { const list = named(part, 'list'); if (list.matches
 /** The list stands at the rail, under it or over it, and in the window. It is over the page, so its place is that of the window. While it is open it keeps its side. */
 function stand(part, first) {
   const list = named(part, 'list'), r = named(part, 'rail').getBoundingClientRect(), high = innerHeight, wide = document.documentElement.clientWidth, low = high - r.bottom, under = first ? low >= Math.min(320, r.top) : list.style.bottom === 'auto', own = Math.min(320, wide - 2 * EDGE);
-  Object.assign(list.style, { left: `${Math.max(EDGE, Math.min(r.left, wide - EDGE - own))}px`, width: `${own}px`, maxHeight: `${Math.max(120, (under ? low : r.top) - GAP - EDGE)}px`, top: under ? `${r.bottom + GAP}px` : 'auto', bottom: under ? 'auto' : `${high - r.top + GAP}px` });
+  Object.assign(list.style, { left: `${Math.max(EDGE, Math.min(r.left + r.width / 2 - own / 2, wide - EDGE - own))}px`, width: `${own}px`, maxHeight: `${Math.max(120, (under ? low : r.top) - GAP - EDGE)}px`, top: under ? `${r.bottom + GAP}px` : 'auto', bottom: under ? 'auto' : `${high - r.top + GAP}px` });
 }
-const open = new Set(), follow = () => { for (const part of open) if (part.isConnected) stand(part); else open.delete(part); };
+const open = new Set(), follow = () => { for (const part of open) stand(part); };
+const hear = () => { for (const type of ['scroll', 'resize']) open.size ? addEventListener(type, follow, { passive: true, capture: true }) : removeEventListener(type, follow, { capture: true }); };
+// a list that goes out of the page with its part is closed by the browser with no event
+const gone = new ResizeObserver(seen => { for (const { target } of seen) if (!target.matches(':popover-open')) shut(target.closest(`[data-part="${PART}"]`), target); });
+function shut(part, list) { gone.unobserve(list); part?.removeAttribute('data-open'); open.delete(part); hear(); }
 
 /** The list hangs on the rail. mount() does it, and fill() where the app draws the state itself (data-controlled). */
 function begin(part) {
@@ -101,11 +117,9 @@ function begin(part) {
   heard.add(part);
   list.addEventListener('beforetoggle', e => {
     const on = e.newState === 'open';
-    part.toggleAttribute('data-open', on);
-    if (on) { stand(part, true); open.add(part); } else open.delete(part);
+    if (on) { part.setAttribute('data-open', ''); stand(part, true); open.add(part); hear(); gone.observe(list); } else shut(part, list);
     // in a shadow root the browser does not give the focus back itself
     if (!on && list.contains(part.getRootNode().activeElement)) rail.focus({ preventScroll: true });
-    for (const type of ['scroll', 'resize']) open.size ? addEventListener(type, follow, { passive: true, capture: true }) : removeEventListener(type, follow, { capture: true });
   });
 }
 define(PART, {
@@ -117,13 +131,13 @@ define(PART, {
   },
   on: {
     click(e) {
-      const part = partOf(e, PART), w = rails.get(part), every = w && e.target.closest('[data-all]'), one = w && e.target.closest('[data-item]'), id = one?.closest('[data-section]').dataset.section;
-      if (every) { const s = w.sections.find(s => s.id === every.dataset.all); ask(part, w, s.id, w.set[s.id].length === s.items.length ? [] : s.items.map(i => i.id)); }
+      const part = partOf(e, PART), w = rails.get(part), every = w && e.target.closest('[data-all]'), one = w && e.target.closest('[data-item]'), own = (every ?? one)?.closest('[data-section]').dataset.section, s = own !== undefined && w.sections.find(s => String(s.id) === own);
+      if (every) ask(part, w, s, w.set[s.id].length === s.items.length ? [] : s.items.map(i => i.id));
       if (!one || isOff(one)) return;
-      const s = w.sections.find(s => s.id === id), item = s.items.find(i => String(i.id) === one.value), now = w.set[id];
+      const item = s.items.find(i => String(i.id) === one.value), now = w.set[s.id];
       // the order that is on already turns round
-      if (isOrder(s)) ask(part, w, id, { id: item.id, way: now.id === item.id && item.ways?.length > 1 ? 1 - now.way : 0 });
-      else ask(part, w, id, s.items.map(i => i.id).filter(i => i === item.id ? !now.includes(i) : now.includes(i)));
+      if (isOrder(s)) ask(part, w, s, { id: item.id, way: now.id === item.id && item.ways?.length > 1 ? 1 - now.way : 0 });
+      else ask(part, w, s, s.items.map(i => i.id).filter(i => i === item.id ? !now.includes(i) : now.includes(i)));
     },
     keydown(e, root) { const group = partOf(e, PART) && e.target.closest?.('[data-items]'); if (group) arrows(e, group, root, { items: '[data-item]', state: 'aria-pressed', many: true, upDown: true }); },
   },

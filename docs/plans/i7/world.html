@@ -1846,10 +1846,11 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 [data-role="1"] { --c: var(--r1); } [data-role="2"] { --c: var(--r2); } [data-role="3"] { --c: var(--r3); } [data-role="4"] { --c: var(--r4); } [data-role="5"] { --c: var(--r5); } [data-role="6"] { --c: var(--r6); }
 .sp-title { font: 800 24px/28px var(--sans); letter-spacing: -.02em; } .sp-note { font: 400 14px/18px var(--sans); color: var(--text-secondary); }
 .sp-names > * { padding: 0 6px; border-radius: 6px; background: var(--bg-card); color: var(--text-primary); font: 700 12.500px/18px var(--sans); box-shadow: 0 0 0 1px var(--border-active); } .sp-names > [data-chosen] { background: var(--accent-red); color: var(--on-accent); box-shadow: none; font-size: 15px; line-height: 21px; } :host([data-mode="dark"]) .sp-names > [data-chosen] { color: var(--belt-black); }
-.sp-names > [data-word] { padding: 0 5px; border-radius: 5px; background: var(--belt-black); color: var(--cloth); font: 400 12.500px/17px var(--sans); box-shadow: none; } :host([data-mode="dark"]) .sp-names > [data-word] { background: var(--cloth); color: var(--belt-black); }
+.sp-names > [data-word] { padding: 0 5px; border-radius: 5px; background: var(--bg-card); color: var(--text-secondary); font: 400 12.500px/17px var(--sans); box-shadow: none; }
 .sp-mark { border: 2.500px solid var(--text-primary); outline: 2px solid var(--bg-card); border-radius: 50%; }
 .sp-groups > button { font: 700 12.500px/18px var(--sans); color: var(--text-primary); } .sp-groups > button > i { flex: none; width: 12px; height: 5px; border-radius: 1px; background: var(--c); } .sp-groups > button[aria-pressed="false"] { color: var(--text-muted); } .sp-groups > button[aria-pressed="false"] > i { background: none; box-shadow: inset 0 0 0 1px currentColor; }
-.sp-groups > button:focus-visible { outline: 2px solid var(--text-primary); outline-offset: -4px; border-radius: 10px; }</style><div data-part="sphere" data-el="sphere" aria-label="Garden" class="tile red aqua sp"><p data-el="title" class="sp-title">Garden</p><p data-el="note" class="sp-note">Tap a plant</p><div data-el="stage" class="sp-stage"><canvas data-el="ball" aria-hidden="true"></canvas><div data-el="grip"></div><div data-el="names" aria-hidden="true" class="sp-names"></div><i data-el="mark" class="sp-mark"></i><ul data-el="list"></ul></div><div data-el="groups" class="sp-groups"></div></div></template></div></figure><figure><figcaption>wado-ryu</figcaption><div class="host" data-look="wado" data-kind="thread"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
+.sp-groups > button:focus-visible { outline: 2px solid var(--text-primary); outline-offset: -4px; border-radius: 10px; }
+.sp { --wound: color-mix(in srgb, #14181b 74%, var(--cloth)); }</style><div data-part="sphere" data-el="sphere" aria-label="Garden" class="tile red aqua sp"><p data-el="title" class="sp-title">Garden</p><p data-el="note" class="sp-note">Tap a plant</p><div data-el="stage" class="sp-stage"><canvas data-el="ball" aria-hidden="true"></canvas><div data-el="grip"></div><div data-el="names" aria-hidden="true" class="sp-names"></div><i data-el="mark" class="sp-mark"></i><ul data-el="list"></ul></div><div data-el="groups" class="sp-groups"></div></div></template></div></figure><figure><figcaption>wado-ryu</figcaption><div class="host" data-look="wado" data-kind="thread"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
@@ -4044,7 +4045,8 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 .sp-mark { border: 2.500px solid var(--type); outline: 2px solid var(--sheet); }
 .sp-groups { box-shadow: 0 -1.500px 0 var(--type); } .sp-groups > button { font: 800 13px/18px var(--swiss); letter-spacing: -.02em; color: var(--type); } .sp-groups > button > i { flex: none; width: 11px; height: 11px; clip-path: var(--sign); background: var(--second); } .sp-groups > button[aria-pressed="false"] { text-decoration: line-through 1.500px; } .sp-groups > button[aria-pressed="false"] > i { background: var(--type); opacity: .3; }
 :host([data-mode="light"]) .sp-groups > button[aria-pressed="true"] > i { background: var(--second); }
-.sp-groups > button:focus-visible { outline: 2.500px solid var(--type); outline-offset: -4px; }</style><div data-part="sphere" data-el="sphere" aria-label="Garden" class="tile sp"><p data-el="title" class="sp-title">Garden</p><p data-el="note" class="sp-note">Tap a plant</p><div data-el="stage" class="sp-stage"><canvas data-el="ball" aria-hidden="true"></canvas><div data-el="grip"></div><div data-el="names" aria-hidden="true" class="sp-names"></div><i data-el="mark" class="sp-mark"></i><ul data-el="list"></ul></div><div data-el="groups" class="sp-groups"></div></div></template></div></figure><figure><figcaption>rstr</figcaption><div class="host" data-look="rstr" data-kind="thread"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
+.sp-groups > button:focus-visible { outline: 2.500px solid var(--type); outline-offset: -4px; }
+:host([data-mode="dark"]) .sp-names > [data-word] { background: var(--swiss-ink); color: var(--klein-ink); }</style><div data-part="sphere" data-el="sphere" aria-label="Garden" class="tile sp"><p data-el="title" class="sp-title">Garden</p><p data-el="note" class="sp-note">Tap a plant</p><div data-el="stage" class="sp-stage"><canvas data-el="ball" aria-hidden="true"></canvas><div data-el="grip"></div><div data-el="names" aria-hidden="true" class="sp-names"></div><i data-el="mark" class="sp-mark"></i><ul data-el="list"></ul></div><div data-el="groups" class="sp-groups"></div></div></template></div></figure><figure><figcaption>rstr</figcaption><div class="host" data-look="rstr" data-kind="thread"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
@@ -7490,7 +7492,10 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 .sp-names > [data-word] { padding: 1px 7px 0; border-radius: 3px; background: var(--soot); color: var(--heart); box-shadow: none; font: 400 14.500px/18px var(--face); }
 .sp-mark { border: 3px solid var(--hand); outline: 2px solid var(--stone-lit); border-radius: 50%; } :host([data-mode="dark"]) .sp-mark { outline-color: var(--stone-deep); }
 .sp-groups { margin-inline: -6px; } .sp-groups > button { font: 400 14.500px/18px var(--face); color: var(--text); gap: 4px; padding: 0; } .sp-groups > button > i { flex: none; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, white, transparent 46%), var(--c); box-shadow: 1px 1px 2px var(--shade), 0 0 0 1px var(--shade); } .sp-groups > button[aria-pressed="false"] > i { background: var(--stone-deep); box-shadow: inset 1px 1px 2px var(--shade); } .sp-groups > button[aria-pressed="false"] { color: var(--quiet); text-decoration: line-through 1px; }
-.sp-groups > button:focus-visible { outline: 3px solid var(--hand); outline-offset: -5px; }</style><div data-part="sphere" data-el="sphere" aria-label="Garden" class="block sp"><i class="skin vein"></i><p data-el="title" class="sp-title">Garden</p><p data-el="note" class="sp-note">Tap a plant</p><div data-el="stage" class="sp-stage"><canvas data-el="ball" aria-hidden="true"></canvas><div data-el="grip"></div><div data-el="names" aria-hidden="true" class="sp-names"></div><i data-el="mark" class="sp-mark"></i><ul data-el="list"></ul></div><div data-el="groups" class="sp-groups"></div></div></template></div></figure><figure><figcaption>fantasy</figcaption><div class="host" data-look="fantasy" data-kind="thread"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
+.sp-groups > button:focus-visible { outline: 3px solid var(--hand); outline-offset: -5px; }
+.sp > .skin { opacity: .22; } :host([data-mode="dark"]) .sp > .skin { opacity: .14; }
+.sp { --high: var(--stone-lit); } :host([data-mode="dark"]) .sp { --high: color-mix(in srgb, var(--stone-lit) 48%, #b9c4e6); }
+:host([data-mode="light"]) .sp-names > :not([data-chosen], [data-word]) { background: var(--text); color: var(--stone-lit); } :host([data-mode="light"]) .sp-names > [data-word] { background: var(--stone-lit); color: var(--text); }</style><div data-part="sphere" data-el="sphere" aria-label="Garden" class="block sp"><i class="skin vein"></i><p data-el="title" class="sp-title">Garden</p><p data-el="note" class="sp-note">Tap a plant</p><div data-el="stage" class="sp-stage"><canvas data-el="ball" aria-hidden="true"></canvas><div data-el="grip"></div><div data-el="names" aria-hidden="true" class="sp-names"></div><i data-el="mark" class="sp-mark"></i><ul data-el="list"></ul></div><div data-el="groups" class="sp-groups"></div></div></template></div></figure><figure><figcaption>fantasy</figcaption><div class="host" data-look="fantasy" data-kind="thread"><template shadowrootmode="open"><style>:host{all:initial;display:block;height:100%;container-type:size}[hidden]{display:none!important}
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
@@ -8451,7 +8456,7 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 .note { position: fixed; inset: 16px 0 auto; margin: 0 auto; width: fit-content; min-width: min(344px, 100% - 16px); max-width: calc(100% - 16px); padding: 12px 12px 12px 12px; border: 0; background: none; color: var(--fg); overflow: visible; align-items: center; gap: 8px; --in: 4px 4px 4px; translate: 100vw 0; transition: translate var(--walk) var(--steps-6), display var(--walk) allow-discrete, overlay var(--walk) allow-discrete; }
 .note:popover-open { display: flex; translate: 0 0; } @starting-style { .note:popover-open { translate: 100vw 0; } } .said { flex: 1; font-family: var(--slim); } .note .plate { padding-inline: 10px; } .note .shut-it { width: 44px; padding-inline: 14px 0; } .note .plate .k { fill: currentColor; } .note > .fly .r { fill: var(--fg); } .note > .fly .o { fill: var(--hue); }
 @container (max-width: 165px) { .at-tabs .cells { width: calc(var(--w) + 12px); margin: 0 -6px; } .at-tabs .shops { grid-template-columns: 44px 58px minmax(0, 1fr); } .at-choice :is(.floor, .stacks) { --third: round(down, (var(--w) + 8px) / 3, 2px); margin-inline: -6px; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } .lodge-of, .note { translate: 0 0; } .street:has(:active) .walker { translate: 0 0; } .enamel:has([aria-invalid="true"]) { translate: 0 0; } }.sp > .sp-title, .sp > .sp-note { justify-self: start; padding: 0 8px; background: var(--bg); color: var(--fg); } .sp-title { font: 400 var(--t-2)/28px var(--slim); } .sp-note { font: 400 var(--t-1)/18px var(--slim); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } .lodge-of, .note { translate: 0 0; } .street:has(:active) .walker { translate: 0 0; } .enamel:has([aria-invalid="true"]) { translate: 0 0; } }.sp > .sp-title, .sp > .sp-note { justify-self: stretch; padding: 0 8px; background: var(--bg); color: var(--fg); } .sp-title { font: 400 var(--t-2)/28px var(--slim); } .sp-note { font: 400 var(--t-1)/18px var(--slim); }
 .sp-names > * { padding: 0 6px; border: 2px solid var(--ink); background: var(--bone); color: var(--ink); font: 400 var(--t-1)/16px var(--slim); } .sp-names > [data-chosen] { background: var(--ink); color: var(--lamp); border-color: var(--lamp); }
 .sp-names > [data-word] { padding: 0 5px; border: 0; background: var(--ink); color: var(--bone); font: 400 var(--t-1)/18px var(--slim); }
 .sp-mark { border: 4px solid var(--lamp); outline: 2px solid var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
@@ -8830,7 +8835,7 @@ const PART = 'sphere', TAU = Math.PI * 2, GOLD = 2.39996;
 const SLOP = 7, REACH = 22, HELD = 80; // px that a tap may move; px round a point that take a tap; ms after which a finger that rests throws nothing
 const NAMES = 8, NEAR = 9, LINKS = 90, STEPS = 14; // names at rest, and beside a chosen point; its links that are drawn; the pieces of one link
 const FLIGHT = 2200, HOP = 700, GROW = 1300, AFTER = 22, RING = 3600, SHOW = 3400; // ms: to a chosen point, to one of the arrows, a link, from link to link, a ring, the first show
-const ARC = 1100, PIECES = 16, LIFT = 0.14, ARCS = [400, 200, 120, 60], BESIDE = 6, FIRST = 3, SLOWLY = 80; // ms that an arc grows, its pieces, how high its middle is; how many quiet ones are drawn; names beside a point with arcs, and the words that come before them; ms from picture to picture of a ball in a corner
+const ARC = 1100, PIECES = 16, LIFT = 0.14, ARCS = [400, 200, 120, 60], BESIDE = 6, FIRST = 3, SLOWLY = 80; // ms that an arc grows, its pieces, how high its middle is; how many quiet ones are drawn; names beside a point with arcs; the arcs that have their names and words before all others; ms from picture to picture of a ball in a corner
 const LOW = 0.6, HIGH = 3.4, FRONT = [0, 0.06, 1], BINS = 64;
 /** The English words, in one place. {name}, {group}, {links}, {word} and {n} are filled in; `links` has one form for each plural of the language. `states`: what a ring, dashed or hole says, when points have a state. */
 const WORDS = { lang: 'en', point: '{name}, {group}, {links}', link: '{name}, {group}, {word}', note: '{group}, {links}', states: {}, links: { one: '1 link', other: '{n} links' }, linked: 'Linked to {name}', groups: 'Groups' };
@@ -8902,7 +8907,16 @@ function fill(part, { points, links = [], groups: list = [], words = {}, scale =
     ties: points.map(() => []), off: new Set(groups.flatMap((g, i) => was?.groups[[...was.off].find(o => was.groups[o].id === g.id)] ? [i] : [])),
     q: was?.q ?? norm([0.12, -0.3, 0, 1]), v: [0, 0], zoom: was?.zoom ?? 1, goal: was?.goal ?? 1, back: 1, flight: null, chosen: -1, active: -1, since: 0, dim: 0, opened: was?.opened ?? null, last: 0, W: 0, H: 0, rest: was?.rest ?? false, inView: seen.get(part) ?? false, asked: 0, slow: 0, cost: 0, frames: 0, tied: [], tags: new Map(), sides: new Map(), shown: [], arcs: [], over: -1, tip: null, plates: new Map(), wides: new Map(), spot: spots.get(part) ?? null,
   };
-  for (const [a, b, weight = 1, word = ''] of links) { const i = index.get(a), j = index.get(b); if (i === undefined || j === undefined || i === j) continue; w.ties[i].push({ to: j, weight, word }); w.ties[j].push({ to: i, weight, word }); }
+  // two points have one link, as strong as the strongest that they were given, with the words of all: one place in the list, one arc, one plate
+  const pairs = new Map();
+  for (const [a, b, weight = 1, word = ''] of links) {
+    const i = index.get(a), j = index.get(b), key = Math.min(i, j) * n + Math.max(i, j), had = pairs.get(key);
+    if (i === undefined || j === undefined || i === j) continue;
+    if (!had) pairs.set(key, { i, j, weight, words: word ? [word] : [] });
+    else { if (word && !had.words.includes(word)) had.words[weight > had.weight ? 'unshift' : 'push'](word); had.weight = Math.max(had.weight, weight); }
+  }
+  const linked = [...pairs.values()].map(p => ({ ...p, word: p.words.join(', ') }));
+  for (const { i, j, weight, word } of linked) { w.ties[i].push({ to: j, weight, word }); w.ties[j].push({ to: i, weight, word }); }
   for (const [i, t] of w.ties.entries()) { t.sort((a, b) => b.weight - a.weight || a.to - b.to); w.degree[i] = t.length; }
   const amounts = points.flatMap(p => p.named && p.size > 0 ? [Math.log(p.size)] : []), least = amounts.reduce((a, b) => Math.min(a, b), Infinity), most = amounts.reduce((a, b) => Math.max(a, b), -Infinity);
   const large = (p, i) => scale === 'log' ? 1.5 + 4.5 * (p.size > 0 ? most > least ? (Math.log(p.size) - least) / (most - least) : 0.5 : 0) : Math.min(6, 1.15 + Math.sqrt(p.size ?? w.degree[i]) * 0.4);
@@ -8913,14 +8927,16 @@ function fill(part, { points, links = [], groups: list = [], words = {}, scale =
   worlds.set(part, w);
   lay(w);
   w.arched = part.hasAttribute('data-arcs');
-  if (w.arched) w.arcs = links.flatMap(([a, b, weight = 1, word]) => { const i = index.get(a), j = index.get(b); return word && i !== undefined && j !== undefined && i !== j ? [{ i, j, weight }] : []; }).sort((a, b) => b.weight - a.weight).slice(0, ARCS[0]).map(a => ({ ...a, line: arcOf(w, a.i, a.j), lit: false }));
+  if (w.arched) w.arcs = linked.filter(l => l.word).sort((a, b) => b.weight - a.weight).slice(0, ARCS[0]).map(({ i, j, weight }) => ({ i, j, weight, line: arcOf(w, i, j), lit: false }));
   part.removeAttribute('data-over');
   dressed(w, was);
   eyes.observe(part);
   if (!lookOf(part)) dress(part, {});
-  const kept = was && was.chosen >= 0 ? index.get(was.points[was.chosen].id) : undefined;
+  const again = i => i >= 0 ? index.get(was.points[i].id) : undefined, kept = again(was?.chosen), at = again(was?.active);
   if (was?.chosen >= 0) { w.title = was.title; w.note = was.note; w.back = was.back; w.chosen = 0; if (kept === undefined) unchoose(w); }
-  if (kept !== undefined) choose(w, kept, false); else listed(w);
+  // a flight goes on to where it went, and the arcs that have grown out stay
+  if (kept !== undefined) { choose(w, kept, !!was.flight && at === kept); w.since = was.since; } else listed(w);
+  if (at !== undefined && at !== kept && w.list?.includes(at)) { w.active = at; here(w); if (was.flight) flyTo(w, at, HOP); }
   paint(part);
 }
 /** The buttons of the groups, one for each. */
@@ -8929,7 +8945,7 @@ function dressed(w, was) {
   if (was) named(part, 'names').replaceChildren();
   if (box) {
     give(box, 'role', 'group'); set(box, 'aria-label', w.words.groups);
-    box.replaceChildren(...w.groups.map((g, i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.group = g.id; b.dataset.role = g.role ?? i + 1; b.setAttribute('aria-pressed', !w.off.has(i)); b.append(document.createElement('i'), Object.assign(document.createElement('span'), { textContent: g.name })); return b; }));
+    box.replaceChildren(...w.groups.map((g, i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.group = g.id; b.dataset.role = w.ball.role(i); b.setAttribute('aria-pressed', !w.off.has(i)); b.append(document.createElement('i'), Object.assign(document.createElement('span'), { textContent: g.name })); return b; }));
   }
 }
 
@@ -8972,10 +8988,17 @@ function unchoose(w) {
   w.chosen = -1; tied(w); w.goal = w.back; w.part.removeAttribute('data-chosen');
   listed(w); paint(w.part);
 }
-const ask = (w, i, by) => { if (i === w.chosen) return back(w, by); if (send(w.part, { phase: 'choose', id: w.points[i].id, point: w.points[i], by })) choose(w, i); };
-const back = (w, by) => { if (w.chosen >= 0 && send(w.part, { phase: 'back', id: null, point: w.points[w.chosen], by })) unchoose(w); };
+// the app may call fill() while it hears: then what was asked for is done on the new data
+const ask = (w, i, by) => {
+  if (i === w.chosen) return back(w, by);
+  const point = w.points[i];
+  if (!send(w.part, { phase: 'choose', id: point.id, point, by })) return;
+  const now = worlds.get(w.part), at = now.index.get(point.id);
+  if (at !== undefined) choose(now, at);
+};
+const back = (w, by) => { if (w.chosen < 0 || !send(w.part, { phase: 'back', id: null, point: w.points[w.chosen], by })) return; const now = worlds.get(w.part); if (now.chosen >= 0) unchoose(now); };
 /** The arrows go to a point: it comes to the front, and nothing is chosen. */
-function go(w, i, long = HOP) { w.active = i; here(w); if (i >= 0) flyTo(w, i, long); paint(w.part); }
+function go(w, i, long = HOP) { hover(w.part, -1); w.active = i; here(w); if (i >= 0) flyTo(w, i, long); paint(w.part); }
 const worldOf = part => { const w = worlds.get(part); if (!w) throw new Error('sphere: fill() comes first'); return w; };
 const of = (w, id) => { const i = w.index.get(id); if (i === undefined) throw new Error(`sphere: no point ${id}`); return i; };
 /** Chosen by the app itself, with no event. select(part, null): all go back. */
@@ -8999,7 +9022,7 @@ function ball(w) {
   const { n } = w, F = () => new Float32Array(n), v = new Float32Array(3), o = {
     g: null, W: 0, H: 0, k: 1, R: 0, zoom: 1, dim: 0, born: 1, slow: 0, still: false, held: false, m: new Float32Array(9), n, x: F(), y: F(), z: F(), r: F(), alpha: F(), group: w.group, groups: w.groups, near: w.near, state: w.state, cx: 0, cy: 0, small: 0, hush: 1, order: new Uint32Array(n), count: 0, first: 0, chosen: -1, active: -1, links: [], rings: [], sheets: {}, named: Uint8Array.from(w.points, p => +!!p.named), v,
     /** The colours of the look: a custom property as it is on the canvas; the number of the colour of a group, and that colour (--r1 and on); a colour as three numbers. */
-    ink: name => o.inks[name] ??= o.style.getPropertyValue(name).trim(), role: g => w.groups[g].role ?? g + 1, hue: g => o.ink(`--r${o.role(g)}`), rgb: name => parts(o.ink(name)), word: colour => { const [a, b, c] = parts(colour); return c << 16 | b << 8 | a; }, map: (...a) => map(w, ...a), make: (id, work) => make(w, id, work),
+    ink: name => o.inks[name] ??= o.style.getPropertyValue(name).trim(), role: g => w.groups[g].role ?? g % 6 + 1, hue: g => o.ink(`--r${o.role(g)}`), rgb: name => parts(o.ink(name)), word: colour => { const [a, b, c] = parts(colour); return c << 16 | b << 8 | a; }, map: (...a) => map(w, ...a), make: (id, work) => make(w, id, work),
     /** Where a point lies on the ball: x, y, z of the ball itself, that never change. */
     placeOf: i => w.at.subarray(3 * i, 3 * i + 3),
     /** Is a point one that the choice leaves bright: the chosen one, one of its links, or any when nothing is chosen. */
@@ -9238,22 +9261,34 @@ function name(w) {
   // what the app keeps free: no name goes there
   const placed = [], high = w.high, meets = (x, y, wide, tall) => placed.some(p => x < p.x + p.wide + 6 && x + wide + 6 > p.x && y < p.y + Math.max(15, p.tall) && p.y < y + Math.max(15, tall));
   if (spot?.keep) placed.push({ i: -1, ...spot.keep });
-  // the strongest arcs have their words before the other names take the room; the rest of the words comes after the names
-  const words = new Set();
-  let count = 0, said = !w.arched;
-  for (const i of list) {
-    if (!said && !must.has(i)) { said = true; say(w, box, placed, meets, midX, midY, words, FIRST); }
-    if (count >= most && !must.has(i)) break;
+  const words = new Set(), strong = b.links.filter(l => l.line), has = i => placed.some(p => p.i === i);
+  let count = 0;
+  /** A name beside its point: on the one side, or on the other, or not at all. */
+  const beside = i => {
     const X = midX + b.x[i], Y = midY + b.y[i], r = b.r[i] + (i === w.chosen ? 15 : 6), own = i === w.chosen && w.large, wide = own ? own.wide : w.wide[i], tall = own ? own.high : high, sides = [X + r, X - r - wide];
     if (w.arched && i === from) { if (lean) w.sides.set(i, +(lean > 0)); }
     if (w.sides.get(i) === 1) sides.reverse();
     let to = sides.find(x => x >= 4 && x + wide <= W - 4), y = Y - tall / 2;
     if (must.has(i)) { to ??= clamp(sides[0], 4, W - 4 - wide); y = clamp(y, 2, H - tall - 2); } else if (y < 2 || y > H - tall - 2) to = undefined;
-    if (to === undefined || meets(to, y, wide, tall)) continue;
+    if (to === undefined || meets(to, y, wide, tall)) return;
     w.sides.set(i, +(to < X));
     placed.push({ i, x: to, y, wide, tall });
     count++;
-  }
+  };
+  /** An arc that goes over the edge has the name of its far end there, or it would go to nowhere. */
+  const beyond = l => {
+    if (l.grown < 1 || has(l.i)) return;
+    let k = 0; while (k < PIECES && b.turn(l.line[3 * k + 3], l.line[3 * k + 4], l.line[3 * k + 5])[2] > 0) k++;
+    const [x, y] = b.turn(l.line[3 * k], l.line[3 * k + 1], l.line[3 * k + 2]), wide = w.wide[l.i], X = midX + x * b.R, Y = midY - y * b.R, to = [X - wide / 2, X + 8, X - 8 - wide].map(v => clamp(v, 4, W - 4 - wide)), at = [Y - high / 2 - y * (high / 2 + 7), Y - high / 2].map(v => clamp(v, 2, H - high - 2)), free = to.flatMap(u => at.map(v => [u, v])).find(([u, v]) => !meets(u, v, wide, high));
+    if (free) { placed.push({ i: l.i, x: free[0], y: free[1], wide, tall: high }); count++; }
+  };
+  measure(w, strong.map(l => l.i));
+  // what must be there; then where the strongest arcs go, and their words; then the other names, the other far ends, the other words
+  for (const i of must) beside(i);
+  for (const l of strong.slice(0, FIRST)) if (b.z[l.i] > 0.05) { if (!has(l.i)) beside(l.i); } else beyond(l);
+  if (w.arched) say(w, box, placed, meets, midX, midY, words, FIRST);
+  for (const i of list) { if (count >= most) break; if (!has(i)) beside(i); }
+  for (const l of strong) if (b.z[l.i] <= 0.05 && count < most + 3) beyond(l);
   for (const [i, tag] of w.tags) if (!placed.some(p => p.i === i)) { tag.remove(); w.tags.delete(i); }
   for (const { i, x, y } of placed) {
     if (i < 0) continue;
@@ -9314,6 +9349,8 @@ const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   const { spot } = w;
   // a small ball in a corner goes a hair in each frame: a few pictures in a second are enough
   if (spot?.q === 1 && !spot.moving && !w.fresh && w.last && now - w.last < SLOWLY) return true;
+  // two balls on their way are drawn in each frame, and nobody reads a hair of them then
+  const slow = spot?.moving ? Math.max(w.slow, 2) : w.slow;
   const begun = performance.now(), calm = still(part), gap = w.last ? now - w.last : 0, b = w.ball;
   w.opened ??= calm ? now - SHOW : now;
   const { moves, held } = step(w, now, Math.min(gap, 50) / 1000, calm);
@@ -9325,7 +9362,7 @@ const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   const small = spot ? clamp((spot.q - SEEN) / (1 - SEEN), 0, 1) : 0, far = on.look.whole ? 1 : 1 + (FAR - 1) * small, R = real * far;
   if (w.grip !== R1) { w.grip = R1; part.style.setProperty('--sphere-grip', `${Math.round(R1 * 2.2)}px`); }
   // W and H are the room round the middle of the ball, to its farther sides
-  Object.assign(b, { W: (W + 2 * Math.abs(cx)) * far, H: (H + 2 * Math.abs(cy)) * far, cx, cy, R1, small, k: Math.min([2, 1.5, 1.25, 1][w.fresh ? 3 : w.slow], devicePixelRatio || 1), R, R0: R0 * far, zoom: w.zoom, dim: w.dim, chosen: w.chosen, active: w.active, still: calm, held: held > 0, slow: w.slow });
+  Object.assign(b, { W: (W + 2 * Math.abs(cx)) * far, H: (H + 2 * Math.abs(cy)) * far, cx, cy, R1, small, k: Math.min([2, 1.5, 1.25, 1][w.fresh ? 3 : slow], devicePixelRatio || 1), R, R0: R0 * far, zoom: w.zoom, dim: w.dim, chosen: w.chosen, active: w.active, still: calm, held: held > 0, slow });
   matrix(w);
   const opening = project(w, now, calm);
   tie(w, now, calm);
@@ -9336,7 +9373,7 @@ const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   b.style ??= getComputedStyle(canvas); b.inks = {};
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, px, py); g.setTransform(b.k / far, 0, 0, b.k / far, px / 2 + cx * b.k, py / 2 + cy * b.k); g.globalAlpha = 1;
   // the first frame of a look is a quick one, for a change of look waits for it: less is drawn, and the names come in the next one
-  const quick = w.fresh; b.slow = quick ? 3 : w.slow; w.fresh = w.building = false;
+  const quick = w.fresh; b.slow = quick ? 3 : slow; w.fresh = w.building = false;
   const more = on.look.frame?.(part, b, calm, now);
   if (!quick) name(w);
   pace(w, gap, performance.now() - begun);
@@ -9481,7 +9518,7 @@ define(PART, {
       if (!w || isOff(part)) return;
       if (group && part.contains(group)) {
         const g = w.groups.findIndex(g => String(g.id) === group.dataset.group), on = w.off.has(g);
-        if (g >= 0 && send(part, { phase: 'group', group: w.groups[g].id, on, by: 'hand' })) groups(part, w.groups.flatMap((o, i) => (i === g ? on : !w.off.has(i)) ? [o.id] : []));
+        if (g >= 0 && send(part, { phase: 'group', group: w.groups[g].id, on, by: 'hand' })) { const now = worldOf(part); groups(part, now.groups.flatMap((o, i) => (o.id === w.groups[g].id ? on : !now.off.has(i)) ? [o.id] : [])); }
       } else if (option) ask(w, +option.dataset.id, 'click'); // a screen reader
       else if (e.target === named(part, 'stage')) touch(w, e); // beside the round: free, or a point that came near
     },
@@ -9501,7 +9538,8 @@ define(PART, {
       }
       if (!had) paint(part);
     },
-    focusin(e) { const part = partOf(e, PART), w = worlds.get(part); if (!w || e.target !== named(part, 'list') || tapped) return; set(part, 'data-focus', ''); if (w.active < 0 && w.list?.length) go(w, w.list[0]); else paint(part); },
+    // the focus that comes back after a mouse or a finger has no mark, and brings no point to the front
+    focusin(e) { const part = partOf(e, PART), w = worlds.get(part); if (!w || e.target !== named(part, 'list') || tapped) return; if (!e.target.matches(':focus-visible')) return paint(part); set(part, 'data-focus', ''); if (w.active < 0 && w.list?.length) go(w, w.list[0]); else paint(part); },
     focusout(e) { const part = partOf(e, PART); if (part && e.target === named(part, 'list')) { part.removeAttribute('data-focus'); paint(part); } },
   },
 });
@@ -9769,7 +9807,7 @@ function cardOf({ points, links, groups, words }, id, { order = { id: 'near', wa
 /** The sections of the rail for such a world. */
 const sectionsOf = ({ points, groups, words }) => [
   { id: 'groups', name: 'Groups', items: groups.map(g => ({ ...g, count: points.filter(p => p.group === g.id).length })) },
-  { id: 'states', name: 'How far', items: Object.entries(words.states).map(([id, name]) => ({ id, name: `${name[0].toUpperCase()}${name.slice(1)}`, count: points.filter(p => p.state === id).length })) },
+  { id: 'states', name: 'State', items: Object.entries(words.states).map(([id, name]) => ({ id, name: `${name[0].toUpperCase()}${name.slice(1)}`, state: id, count: points.filter(p => p.state === id).length })) },
   { id: 'order', name: 'Order', kind: 'order', items: [{ id: 'near', name: 'Nearness', ways: ['near first', 'far first'] }, { id: 'name', name: 'Name', ways: ['A to Z', 'Z to A'] }] },
 ];
 return { garden, diary, beds, kitchen, cardOf, sectionsOf };
@@ -9797,9 +9835,9 @@ const look = {
     const thread = (front, alpha) => { if (!b.links.length) return; g.strokeStyle = light ? 'white' : fg; g.lineCap = 'round'; g.beginPath(); for (const l of b.links) b.bow(g, l, front); if (b.slow < 2) { g.globalAlpha = alpha * (light ? 0.8 : 0.4); g.lineWidth = 4; g.stroke(); } g.strokeStyle = light ? lit : fg; g.globalAlpha = alpha * 0.85; g.lineWidth = 1.2; g.stroke(); };
     // the quiet arcs: hairs of light, drowned behind
     const hair = (front, alpha) => { g.strokeStyle = fg; g.lineWidth = 1; g.globalAlpha = alpha * b.hush; g.beginPath(); b.quiet(g, front); g.stroke(); };
-    hair(false, 0.1); thread(false, 0.24);
+    hair(false, 0.06); thread(false, 0.24);
     b.dots(g, { front: false, pick: i => b.named[i], paint(g, q, alpha) { g.globalAlpha = Math.min(0.5, alpha * 1.5); g.fillStyle = fg; g.fill(); } });
-    hair(true, light ? 0.34 : 0.32); thread(true, 0.85);
+    hair(true, light ? 0.2 : 0.24); thread(true, 0.85);
     b.dust(g, { sides: 'both', colour: () => fg, alpha: (a, i) => b.z[i] < 0 ? Math.min(0.5, a * 1.5) : a * 0.8 });
     // the pearls: the body, then the light on all of them
     const pearls = i => b.named[i] && i !== b.chosen, big = k => (g, x, y, r, i) => { const R = r * 1.5 + 0.8, X = x - k * R * 0.3, Y = y - k * R * 0.34; if (!k) b.form(g, i, X, Y, R); else if (!b.state[i]) { g.moveTo(X + R * 0.42, Y); g.arc(X, Y, R * 0.42, 0, TAU); } };
@@ -9844,7 +9882,7 @@ const look = {
     const { g, R } = b, dark = b.ink('--dark'), pale = b.ink('--pale'), line = b.ink('--line');
     if (!dark) return true; // the colours come with the style sheet
     const { seams, near } = sewn(b), patch = b.map(`ram ${b.groups.length}`, 128, near, Uint8Array), off = b.groups.map((_, q) => part.querySelectorAll('button[data-group]')[q]?.getAttribute('aria-pressed') === 'false'), word = ([r, q, s]) => (255 << 24 | s << 16 | q << 8 | r) >>> 0, stock = b.rgb('--pale'), hues = b.groups.map((_, q) => word(off[q] ? stock : b.rgb(`--r${b.role(q)}`))), { list, at } = patch;
-    g.strokeStyle = line; g.lineWidth = 1.5; g.globalAlpha = 0.14 * b.hush; g.beginPath(); b.quiet(g, false); g.stroke(); g.globalAlpha = 1;
+    g.strokeStyle = line; g.lineWidth = 1.5; g.globalAlpha = 0.1 * b.hush; g.beginPath(); b.quiet(g, false); g.stroke(); g.globalAlpha = 1;
     b.skin((x, y, z) => hues[list[at(x, y, z)]], { cell: 2.5, smooth: false, round: true });
     const seam = (w, colour) => { g.lineCap = g.lineJoin = 'round'; g.lineWidth = w; g.strokeStyle = colour; g.stroke(); };
     g.beginPath(); for (const s of seams) b.line(g, s, true); seam(5, dark);
@@ -9853,7 +9891,7 @@ const look = {
     g.globalAlpha = 1; g.strokeStyle = pale; g.lineCap = 'butt'; g.lineWidth = R * 0.055; g.beginPath(); g.arc(0, 0, R * 0.84, TAU * 0.55, TAU * 0.63); g.moveTo(Math.cos(TAU * 0.645) * R * 0.84, Math.sin(TAU * 0.645) * R * 0.84); g.arc(0, 0, R * 0.84, TAU * 0.645, TAU * 0.665); g.stroke();
     b.dust(g, { colour: () => dark, size: 1.15, alpha: (a, i) => b.bright(i) && a > 0.1 ? 1 : 0.2 });
     g.globalAlpha = 1;
-    g.globalAlpha = 0.5 * b.hush; g.beginPath(); b.quiet(g, true); seam(1.5, dark); g.globalAlpha = 1;
+    g.globalAlpha = 0.36 * b.hush; g.beginPath(); b.quiet(g, true); seam(1.5, dark); g.globalAlpha = 1;
     if (b.links.length) { g.beginPath(); for (const l of b.links) b.bow(g, l, true); seam(4.5, pale); seam(2, dark); }
     // the boxes: ink round their hue. With one chosen, those it does not know are small
     const known = i => b.named[i] && i !== b.chosen, size = i => b.dim && !b.near[i] ? 1 - 0.55 * b.dim : 1;
@@ -9873,7 +9911,7 @@ return { look };
 })();
 const $wado_sphere = (() => {
 // wado: a ball wound of cloth. Each belt is a band round the ball; one lies over the other, with a shade at its edge and the rows of its stitches.
-const TAU = Math.PI * 2, BELTS = ['belt-blue', 'belt-brown', 'accent-teal', 'accent-gold', 'belt-black'], TILT = [[0.18, 0.96, 0.2], [0.82, -0.3, 0.5], [-0.42, 0.35, 0.84], [0.62, 0.62, -0.48], [-0.75, 0.6, 0.28]].map(v => { const l = Math.hypot(...v); return v.map(c => c / l); }), WIDE = 0.1;
+const TAU = Math.PI * 2, BELTS = ['belt-blue', 'belt-brown', 'accent-teal', 'accent-gold', 'wound'], TILT = [[0.18, 0.96, 0.2], [0.82, -0.3, 0.5], [-0.42, 0.35, 0.84], [0.62, 0.62, -0.48], [-0.75, 0.6, 0.28]].map(v => { const l = Math.hypot(...v); return v.map(c => c / l); }), WIDE = 0.1;
 // what lies on top at a place: the belt, 0 is the cloth, and how light it is, 0 to 31
 const winding = (x, y, z) => {
   for (let k = 0; k < BELTS.length; k++) { const [a, b, c] = TILT[k], d = a * x + b * y + c * z; if (Math.abs(d) < WIDE) { const row = Math.abs(d) / WIDE; return (k + 1) * 32 + Math.round(26 * (row > 0.86 ? 0.72 : 1) * (Math.abs((row * 4) % 1 - 0.5) < 0.12 ? 0.84 : 1)); } if (Math.abs(d) < WIDE + 0.035) return 17; }
@@ -9886,16 +9924,16 @@ const look = {
   frame(part, b) {
     const { g, R } = b, red = b.ink('--accent-red'), white = b.ink('--cloth'), knot = b.ink('--knot');
     if (!red || !white) return true; // the colours come with the style sheet
-    const { list, at } = b.map('wado', 200, winding, Uint8Array), inks = [b.rgb('--cloth'), ...BELTS.map(n => b.rgb(`--${n}`))], round = (x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, TAU); };
+    const { list, at } = b.map('wado', 340, winding, Uint8Array), inks = [b.rgb('--cloth'), ...BELTS.map(n => b.rgb(`--${n}`))], round = (x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, TAU); };
     // it lies on the floor: its shade
     g.save(); g.scale(1, 0.14); const shade = g.createRadialGradient(0, R * 7.7, 0, 0, R * 7.7, R * 0.9); shade.addColorStop(0, 'rgba(0,0,0,.42)'); shade.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = shade; g.fillRect(-R, R * 6.7, 2 * R, R * 2); g.restore();
     const cord = (front, colour, alpha) => { g.beginPath(); b.quiet(g, front); g.lineWidth = 1.2; g.globalAlpha = alpha * b.hush; g.strokeStyle = colour; g.stroke(); g.globalAlpha = 1; };
-    cord(false, b.ink('--text-dim'), 0.22);
+    cord(false, b.ink('--text-dim'), 0.12);
     b.skin((X, Y, Z, x, y, z) => { const v = list[at(X, Y, Z)], ink = inks[v >> 5], l = (v & 31) / 31 * Math.min(1.04, 0.5 + 0.6 * Math.max(0, -0.42 * x + 0.55 * y + 0.72 * z)); return (255 << 24 | Math.min(255, ink[2] * l) << 16 | Math.min(255, ink[1] * l) << 8 | Math.min(255, ink[0] * l)) >>> 0; }, { cell: 1.8 });
     const steps = i => { g.beginPath(); for (const l of b.links) b.bow(g, l, true); g.lineCap = 'round'; g.lineWidth = i ? 2 : 5; g.strokeStyle = i ? red : white; g.stroke(); };
     b.dust(g, { colour: () => knot, size: 1.1 });
     g.globalAlpha = 1;
-    cord(true, knot, 0.5);
+    cord(true, knot, 0.34);
     if (b.links.length) { steps(0); steps(1); }
     const places = i => b.named[i] && i !== b.chosen, disc = k => (g, x, y, r) => { const s = (r * 1.35 + 1.4) * k; g.moveTo(x + s, y); g.arc(x, y, s, 0, TAU); }, faint = alpha => b.dim > 0.4 && alpha < 0.34 ? 0.3 : 1;
     b.dots(g, { back: false, pick: places, shape: disc(1), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = white; g.fill(); g.lineWidth = 1.4; g.strokeStyle = knot; g.stroke(); } });
@@ -9982,13 +10020,13 @@ const look = {
     g.beginPath(); g.ellipse(0, foot - 4, R * 0.42, Math.max(4, R * 0.055), 0, 0, TAU); g.fill(); g.stroke();
     // each land in the tints of its colour, five steps
     const inks = b.groups.map((_, q) => { const c = b.rgb(`--r${b.role(q)}`); return STEPS.map((_, s) => { const k = 0.2 + s * 0.12; return sea.map((v, j) => v + (c[j] - v) * k); }); });
-    stroke(fg, 1, 0.09 * b.hush, () => b.quiet(g, false));
+    stroke(fg, 1, 0.06 * b.hush, () => b.quiet(g, false));
     b.skin((X, Y, Z, x, y, z) => { const v = list[at(X, Y, Z)], ink = v ? inks[(v >> 3) - 1][v & 7] : sea, l = 0.86 + 0.16 * Math.max(0, -0.4 * x + 0.5 * y + 0.77 * z); return (255 << 24 | Math.min(255, ink[2] * l) << 16 | Math.min(255, ink[1] * l) << 8 | Math.min(255, ink[0] * l)) >>> 0; }, { cell: 1.9 });
     stroke(fg, 0.8, 0.2, () => { for (const l of NET) b.line(g, l, true); });
     heights.forEach((own, q) => { stroke(b.hue(q), 1.6, 0.95, () => b.line(g, own[0], true)); stroke(b.hue(q), 0.9, 0.8, () => { for (const l of own.slice(1)) b.line(g, l, true); }); });
     stroke(dark, 1.4, 1, () => g.arc(0, 0, R, 0, TAU));
     b.dust(g, { colour: () => fg, alpha: a => a * 0.85 });
-    stroke(fg, 1, 0.38 * b.hush, () => b.quiet(g, true));
+    stroke(fg, 1, 0.26 * b.hush, () => b.quiet(g, true));
     if (b.links.length) { stroke(card, 3.4, 0.9, () => { for (const l of b.links) b.bow(g, l, true); }); stroke(fg, 1.3, 1, () => { for (const l of b.links) b.bow(g, l, true); }); }
     const diamond = more => (g, x, y, r) => { const s = r * 1.35 + more; g.moveTo(x, y - s); g.lineTo(x + s, y); g.lineTo(x, y + s); g.lineTo(x - s, y); g.closePath(); }, own = i => b.named[i] && i !== b.chosen, faint = a => b.dim > 0.4 && a < 0.34 ? 0.35 : 1;
     b.dots(g, { back: false, pick: own, shape: diamond(2.2), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = card; g.fill(); } });
@@ -10079,7 +10117,7 @@ const look = {
     g.globalAlpha = 1;
     g.fillStyle = dark; chain(true, 12, U / 2, 0.5);
     // the aim: a dot at each 9 px
-    if (b.links.length) { const s = U / 2; g.fillStyle = dark; for (const l of b.links) { const p = walk(); b.bow(p, l, true); let left = 0; for (let i = 1; i < p.at.length; i++) { const [x0, y0] = p.at[i - 1], [x, y, up] = p.at[i], d = Math.hypot(x - x0, y - y0); if (up || !d) continue; for (; left < d; left += 6) square(x0 + (x - x0) * left / d, y0 + (y - y0) * left / d, s); left -= d; } } }
+    if (b.links.length) { const s = U; g.fillStyle = dark; for (const l of b.links) { const p = walk(); b.bow(p, l, true); let left = 0; for (let i = 1; i < p.at.length; i++) { const [x0, y0] = p.at[i - 1], [x, y, up] = p.at[i], d = Math.hypot(x - x0, y - y0); if (up || !d) continue; for (; left < d; left += 12) square(x0 + (x - x0) * left / d, y0 + (y - y0) * left / d, s); left -= d; } } }
     const far = b.small > 0.5; if (far) { g.globalAlpha = 1; for (let j = b.first; j < b.count; j++) { const i = b.order[j]; if (!b.named[i] || b.z[i] < 0.3 || i % 2) continue; g.fillStyle = b.hue(b.group[i]); square(b.x[i], b.y[i], U / 2); } }
     const own = i => !far && b.named[i] && i !== b.chosen, size = (i, r) => (b.dim > 0.5 && !b.near[i] ? 1 : r < 1.9 ? 1 : r < 3.6 ? 2 : 3) * U + U / 2, pip = more => (g, x, y, r, i) => { const s = size(i, r) - U / 2 + more, X = on(x), Y = on(y), state = b.state[i];
       // a state in dots: a frame, the four corners, a frame with its middle out
@@ -10173,10 +10211,10 @@ const look = {
     const lines = b.make(`portfolio ${b.groups.length}`, () => land(b)) ?? [];
     lines.forEach((own, n) => { if (n % 4 !== 1) stroke(ink, 0.9, 0.5, () => { for (const l of own) b.line(g, l, true); }); });
     lines.forEach((own, n) => { if (n % 4 === 1) stroke(ink, 2, 0.95, () => { for (const l of own) b.line(g, l, true); }); });
-    stroke(orange, 1.2, 0.16 * b.hush, () => b.quiet(g, false));
+    stroke(ink, 1.2, 0.1 * b.hush, () => b.quiet(g, false));
     stroke(ink, 3, 1, () => g.arc(0, 0, R, 0, TAU));
     b.dust(g, { colour: () => ink, size: 1.15, alpha: a => a * 0.9 });
-    stroke(orange, 1.3, 0.6 * b.hush, () => b.quiet(g, true));
+    stroke(ink, 1.3, 0.3 * b.hush, () => b.quiet(g, true));
     if (b.links.length) { stroke(edge, 5, 1, () => { for (const l of b.links) b.bow(g, l, true); }); stroke(orange, 2.6, 1, () => { for (const l of b.links) b.bow(g, l, true); }); }
     const own = i => b.named[i] && i !== b.chosen, sign = (k, more) => (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * k + more), faint = a => b.dim > 0.4 && a < 0.34;
     b.dots(g, { back: false, pick: own, shape: sign(1.6, 3.4), paint(g, q, alpha) { g.globalAlpha = faint(alpha) ? 0.5 : 1; g.fillStyle = ground; g.fill(); } });
@@ -10291,22 +10329,22 @@ const look = {
   frame(part, b) {
     const { g, R, m } = b, flame = b.ink('--flame'), heart = b.ink('--heart'), rim = b.ink('--rim'), soot = b.ink('--soot');
     if (!flame || !soot) return true; // the colours come with the style sheet
-    const { list, at } = b.map('fantasy', 200, carve, Int32Array), lit = b.rgb('--stone-lit'), deep = b.rgb('--stone-deep'), black = b.rgb('--soot'), night = part.getRootNode().host?.dataset.mode === 'dark';
+    const { list, at } = b.map('fantasy', 240, carve, Int32Array), lit = b.rgb('--high'), deep = b.rgb('--stone-deep'), black = b.rgb('--soot'), night = part.getRootNode().host?.dataset.mode === 'dark';
     // its shade on the block
     const shade = g.createRadialGradient(R * 0.16, R * 0.2, R * 0.7, R * 0.16, R * 0.2, R * 1.22); shade.addColorStop(0, b.ink('--shade')); shade.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = 1; g.fillStyle = shade; g.beginPath(); g.arc(R * 0.16, R * 0.2, R * 1.22, 0, TAU); g.fill();
     const vein = (front, w, colour, alpha) => { g.strokeStyle = colour; g.lineWidth = w; g.globalAlpha = alpha * b.hush; g.beginPath(); b.quiet(g, front); g.stroke(); g.globalAlpha = 1; };
-    vein(false, 1, b.ink('--scribe'), 0.3);
+    vein(false, 1, b.ink('--scribe'), 0.18);
     // the light, seen from the ball: it stands still, and the ball turns under it
     const L = [-0.52, 0.6, 0.61], l0 = (m[0] * L[0] + m[3] * L[1] + m[6] * L[2]) / 127.5, l1 = (m[1] * L[0] + m[4] * L[1] + m[7] * L[2]) / 127.5, l2 = (m[2] * L[0] + m[5] * L[1] + m[8] * L[2]) / 127.5, less = l0 * 127.5 + l1 * 127.5 + l2 * 127.5;
     b.skin((X, Y, Z, x, y, z) => {
-      const v = list[at(X, Y, Z)], h = (v & 255) / 255, d = (v >>> 24) * l0 + (v >>> 16 & 255) * l1 + (v >>> 8 & 255) * l2 - less, k = Math.max(0, d) * (0.62 + 0.38 * Math.min(1, h * 1.8)) * 1.12, dark = (1 - Math.min(1, h * 2.6)) * 0.42 + (d < 0 ? 0.3 : 0) + (1 - z) * 0.18;
-      const f = Math.min(1, dark), t = Math.min(1.12, k * (night ? 1.5 : 1.06) + (night ? 0.2 : 0.12));
+      const v = list[at(X, Y, Z)], h = (v & 255) / 255, d = (v >>> 24) * l0 + (v >>> 16 & 255) * l1 + (v >>> 8 & 255) * l2 - less, k = Math.max(0, d) * (0.62 + 0.38 * Math.min(1, h * 1.8)) * 1.12, dark = (1 - Math.min(1, h * 2.6)) * 0.42 + (d < 0 ? 0.3 : 0) + (1 - z) * (night ? 0.1 : 0.34);
+      const f = Math.min(1, dark), t = Math.min(night ? 1.9 : 1.12, k * (night ? 1.9 : 1.02) + (night ? 0.34 : 0.02) + (night && z < 0.34 ? 0.3 : 0));
       return (255 << 24 | Math.min(255, (deep[2] + (lit[2] - deep[2]) * t) * (1 - f) + black[2] * f) << 16 | Math.min(255, (deep[1] + (lit[1] - deep[1]) * t) * (1 - f) + black[1] * f) << 8 | Math.min(255, (deep[0] + (lit[0] - deep[0]) * t) * (1 - f) + black[0] * f)) >>> 0;
     }, { cell: 1.7 });
     const round = (k, dx = 0, dy = 0, more = 0) => (g, x, y, r) => { const s = r * k + more, X = x + dx, Y = y + dy; g.moveTo(X + s, Y); g.arc(X, Y, s, 0, TAU); }, faint = a => b.dim > 0.4 && a < 0.34 ? 0.35 : 1;
     b.dust(g, { colour: () => soot, size: 1.2 });
     // the quiet ones are drawn with the scriber: a dark cut with a line of brass in it
-    vein(true, 2.4, soot, 0.2); vein(true, 1.1, b.ink('--brass'), 0.75);
+    vein(true, 1, b.ink('--brass'), night ? 0.6 : 0.5);
     if (b.links.length) for (const [w, colour, a] of b.slow > 1 ? [[3.4, rim, 1], [1.4, flame, 1]] : [[7, rim, 0.34], [3.4, rim, 1], [2, flame, 1], [0.8, heart, 1]]) { g.beginPath(); for (const l of b.links) b.bow(g, l, true); g.lineCap = 'round'; g.lineWidth = w; g.globalAlpha = a; g.strokeStyle = colour; g.stroke(); }
     const own = i => b.named[i] && i !== b.chosen;
     b.dots(g, { back: false, pick: own, shape: round(1.6, 1.2, 1.8, 1.6), paint(g, q, alpha) { g.globalAlpha = 0.5 * faint(alpha); g.fillStyle = soot; g.fill(); } });
@@ -10398,7 +10436,8 @@ const look = {
     if (!ink || !lamp) return true; // the colours come with the style sheet
     const word = n => { const [r, q, s] = b.rgb(n); return (255 << 24 | s << 16 | q << 8 | r) >>> 0; }, I = word('--ink'), B = word('--bone'), H = word('--verdigris'), { list, at } = b.map('eightbit', 256, wall, Uint8Array), r = Math.round(R / U) * U, night = b.dim > 0.5;
     // the shade side of the wall is a row of every second dot, in the colour of the street
-    g.globalAlpha = 1; g.fillStyle = ink; for (let k = 0; k < 6; k++) { const w = on(R * (0.86 - k * k * 0.012)); g.fillRect(-w + 8, r + 6 + k * U, 2 * w, U); }
+    // the shadow is of the street: a house on its way has none
+    g.globalAlpha = 1; g.fillStyle = ink; if (!b.cx && !b.cy) for (let k = 0; k < 6; k++) { const w = on(R * (0.86 - k * k * 0.012)); g.fillRect(-w + 8, r + 6 + k * U, 2 * w, U); }
     // the quiet arcs: the washing lines of the street, a dot of 2 px and a gap
     const rope = (front, gap, colour) => { if (b.hush < 0.35) return; g.fillStyle = colour; let X = 0, Y = 0, left = 0; b.quiet({ moveTo(x, y) { X = x; Y = y; left = 0; }, lineTo(x, y) { const d = Math.hypot(x - X, y - Y); if (d) for (; left < d; left += gap) g.fillRect(on(X + (x - X) * left / d), on(Y + (y - Y) * left / d), U, U); left -= d; X = x; Y = y; } }, front); };
     rope(false, 20, ink);
@@ -10410,7 +10449,7 @@ const look = {
       return dark < -0.02 ? (i + j & 1 ? H : B) : dark < 0.2 ? ((i & 1) + (j & 1) === 2 ? H : B) : B;
     }, { cell: U, smooth: false });
     b.dust(g, { colour: () => night ? lamp : b.ink('--verdigris'), cell: 2 * U, alpha: (a, i) => b.z[i] > 0.1 && a > 0.08 && (!night || b.near[i]) ? 1 : 0 });
-    rope(true, 10, night ? b.ink('--verdigris') : ink);
+    rope(true, 8, night ? b.ink('--verdigris') : ink);
     // the way from the open window: a dot of 4 px, then a gap
     if (b.links.length) for (const [s, colour] of [[2, lamp]]) {
       g.fillStyle = colour; let X = 0, Y = 0, left = 0;

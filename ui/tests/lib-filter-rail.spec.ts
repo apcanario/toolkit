@@ -125,7 +125,51 @@ for (const [width, height, at, over] of [[360, 640, 'margin: 10px 0 0 200px', fa
   const m = (await list(page).boundingBox())!, s = (await rail(page).boundingBox())!;
   expect(Math.abs(over ? (m.y + m.height) - s.y : m.y - (s.y + s.height))).toBeCloseTo(6, 0);
 });
+test('a row that stands for a state has its form on the mark while it is on: so the list says what a ring on the ball is', async ({ page }) => {
+  await open(page);
+  await run(page, "rail.fill(part, { sections: [SECTIONS[0], { id: 'state', name: 'State', items: ['full', 'ring', 'dashed', 'hole'].map(state => ({ id: state, name: state, state })) }] })");
+  await rail(page).click();
+  const masks = () => page.locator('[data-section="state"] [data-item] > i').evaluateAll(all => all.map(i => getComputedStyle(i).maskImage));
+  const on = await masks();
+  expect(on[0]).toBe('none'); expect(new Set(on).size, 'four forms').toBe(4);
+  expect(await page.locator('[data-section="state"] [data-item]').evaluateAll(all => all.map(b => (b as HTMLElement).dataset.role ?? null)), 'and no colour of a group').toEqual([null, null, null, null]);
+  await page.locator('[data-all="state"]').click();
+  expect(await masks()).toEqual(['none', 'none', 'none', 'none']);
+});
 test('small data stands in the markup', async ({ page }) => {
   await openBare(page, { html: BARE.replace('</div>\n</div>', '</div><script type="application/json" data-el="data">{"sections":[{"id":"a","name":"A","items":[{"id":"x","name":"X"}]}]}</script></div>'), styles: ['filter-rail.css'], script: "import './lib/instruments/filter-rail.js';\nwindow.part = root.querySelector('[data-part]'); mount(root);" });
   expect(await marks(page)).toEqual(['1 on']);
+});
+
+// ---- what the review of step I8 broke ----
+test('new data while the event is heard: the tap is put on the new data, the next tap goes on from it, and the focus stays on its row', async ({ page }) => {
+  await open(page);
+  await run(page, `(() => { let n = 0; part.addEventListener('partchange', () => { n++; rail.fill(part, { sections: SECTIONS.map(s => s.id !== 'groups' ? s : { ...s, items: [...s.items.map(i => ({ ...i, count: i.count + n })), { id: 'late', name: 'Late', count: n }] }) }); }); })()`);
+  await rail(page).click(); await item(page, 'Herbs').focus();
+  for (const [groups, on] of [[['trees', 'roots', 'late'], 'false'], [['trees', 'herbs', 'roots', 'late'], 'true'], [['trees', 'roots', 'late'], 'false']] as const) {
+    await page.keyboard.press('Space');
+    await expect(item(page, 'Herbs')).toHaveAttribute('aria-pressed', on);
+    expect((await run(page, 'rail.chosen(part)')).groups).toEqual(groups);
+    await expect(item(page, 'Herbs')).toBeFocused();
+  }
+  await page.locator('[data-all="kinds"]').focus(); await page.keyboard.press('Enter');
+  expect((await run(page, 'rail.chosen(part)')).kinds).toEqual([]); await expect(page.locator('[data-all="kinds"]')).toBeFocused();
+  await expect(list(page)).toBeVisible();
+});
+test('ids of sections that are numbers, and more than six groups: the colours and signs begin again', async ({ page }) => {
+  await open(page);
+  await run(page, `rail.fill(part, { sections: [{ id: 1, name: 'Many', items: Array.from({ length: 8 }, (_, id) => ({ id, name: 'Bed ' + id })) }, { id: 0, name: 'Order', kind: 'order', items: [{ id: 0, name: 'Up' }, { id: 1, name: 'Down' }] }] })`);
+  expect(await marks(page)).toEqual([1, 2, 3, 4, 5, 6, 1, 2].map(n => `${n} on`));
+  await rail(page).click();
+  await item(page, 'Bed 0').click(); await item(page, 'Down').click(); await page.locator('[data-all="1"]').click();
+  expect((await told(page)).map((t: any) => [t.section, t.set[1].length, t.set[0].id])).toEqual([[1, 7, 0], [0, 7, 1], [1, 8, 1]]);
+});
+test('taken out of the page while it is open, and put back: it is closed, says so, and opens again', async ({ page }) => {
+  await open(page);
+  await rail(page).click(); await expect(list(page)).toBeVisible(); await pause(page, 60);
+  await run(page, `(() => { window.box = part.parentElement; part.remove(); })()`); await pause(page, 100);
+  expect(await run(page, "part.hasAttribute('data-open')")).toBe(false);
+  await run(page, 'box.append(part)'); await expect(list(page)).toBeHidden();
+  await rail(page).click(); await expect(list(page)).toBeVisible();
+  expect(await run(page, "part.hasAttribute('data-open')")).toBe(true);
 });

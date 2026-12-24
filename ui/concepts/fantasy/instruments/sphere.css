@@ -10,3 +10,9 @@
 .sp-mark { border: 3px solid var(--hand); outline: 2px solid var(--stone-lit); border-radius: 50%; } :host([data-mode="dark"]) .sp-mark { outline-color: var(--stone-deep); }
 .sp-groups { margin-inline: -6px; } .sp-groups > button { font: 400 14.500px/18px var(--face); color: var(--text); gap: 4px; padding: 0; } .sp-groups > button > i { flex: none; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, white, transparent 46%), var(--c); box-shadow: 1px 1px 2px var(--shade), 0 0 0 1px var(--shade); } .sp-groups > button[aria-pressed="false"] > i { background: var(--stone-deep); box-shadow: inset 1px 1px 2px var(--shade); } .sp-groups > button[aria-pressed="false"] { color: var(--quiet); text-decoration: line-through 1px; }
 .sp-groups > button:focus-visible { outline: 3px solid var(--hand); outline-offset: -5px; }
+/* the veins of the block step back behind the ball */
+.sp > .skin { opacity: .22; } :host([data-mode="dark"]) .sp > .skin { opacity: .14; }
+/* what the light falls on: by night it is the moon, and the ball has more of it than the block */
+.sp { --high: var(--stone-lit); } :host([data-mode="dark"]) .sp { --high: color-mix(in srgb, var(--stone-lit) 48%, #b9c4e6); }
+/* by day the names are cut dark, and the words of the arcs are light: stone on stone is not read */
+:host([data-mode="light"]) .sp-names > :not([data-chosen], [data-word]) { background: var(--text); color: var(--stone-lit); } :host([data-mode="light"]) .sp-names > [data-word] { background: var(--stone-lit); color: var(--text); }

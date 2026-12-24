@@ -146,3 +146,54 @@ test('beside a data sphere, tied by events alone: a finger on a point gives the 
   await expect(q(page, 'card')).toBeHidden();
   expect(await run(page, 'sphere.chosen(ball)')).toBe(null);
 });
+
+// ---- what the review of step I8 broke ----
+test('ids that are numbers stay numbers, 0 too', async ({ page }) => {
+  await open(page);
+  await run(page, "card.show(part, { id: 0, name: 'Zero', near: [{ id: 1, name: 'One' }, { id: 0, name: 'Nought' }], actions: [{ id: 0, name: 'Keep' }] })");
+  await q(page, 'tag').nth(0).click(); await q(page, 'tag').nth(1).click(); await q(page, 'action').nth(0).click();
+  expect((await run(page, 'told')).map((t: any) => [t.phase, t.phase === 'go' ? t.id : t.act, t.phase === 'go' ? t.from : t.id])).toEqual([['go', 1, 0], ['go', 0, 0], ['act', 0, 0]]);
+});
+test('a card that is out of the page does not take the way back from what is there, and takes it again when it is back', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'CloseWatcher is of Chromium');
+  await open(page);
+  await run(page, "document.body.insertAdjacentHTML('beforeend', '<dialog><button>in</button></dialog>')");
+  await page.locator('#rose').click();
+  await run(page, `(() => { window.box = part.parentElement; part.remove(); })()`); await pause(page, 100);
+  await page.locator('#after').click(); await run(page, "document.querySelector('dialog').showModal()"); await page.keyboard.press('Escape');
+  await expect(page.locator('dialog')).toBeHidden();
+  expect(await run(page, 'told')).toEqual([]);
+  await page.locator('#after').click(); await run(page, 'box.append(part)'); await pause(page, 100); await page.locator('#after').focus();
+  await page.keyboard.press('Escape'); await expect(q(page, 'card')).toBeHidden();
+});
+test('focus: false while the focus is on a tag that goes: the card has it. A card in a box that is not seen says the thing by the live region', async ({ page }) => {
+  await open(page);
+  await page.locator('#rose').click(); await q(page, 'tag').nth(3).focus();
+  await run(page, 'card.show(part, OAK, { focus: false })');
+  expect(await focused(page)).toBe('card'); expect(await run(page, "part.querySelector('[data-el=\"said\"]').textContent")).toBe(' ');
+  await page.locator('#after').focus();
+  await run(page, "part.parentElement.style.display = 'none'"); await run(page, 'card.show(part, ROSE)');
+  expect(await run(page, "part.querySelector('[data-el=\"said\"]').textContent")).toBe('Flowers, Rose, Planted in May.');
+});
+test('it can be filled before it is in the page: its name comes with it', async ({ page }) => {
+  await open(page);
+  await run(page, `(() => { const fresh = part.cloneNode(true); for (const el of [fresh, ...fresh.querySelectorAll('*')]) for (const a of ['id', 'aria-labelledby', 'aria-describedby']) el.removeAttribute(a); card.fill(fresh, OAK); part.replaceWith(fresh); })()`);
+  await expect(page.getByRole('group', { name: 'Oak', exact: true })).toHaveCount(1);
+});
+test('beside a data sphere: a mouse that closes the card leaves the ball as it was, with no mark and no strong arc; a key brings the mark', async ({ page }) => {
+  await openBare(page, { html: `<div style="width:360px;height:420px">${read('lib/instruments/sphere.html').replace('data-part="sphere"', 'data-part="sphere" data-arcs data-turn="off"')}</div><div class="box">${BARE}</div>`, styles: ['sphere.css', 'picked-card.css'], css: '.box { width: 360px; height: 300px }', script: `import * as sphere from './lib/instruments/sphere.js';
+    import * as card from './lib/instruments/picked-card.js';
+    const ball = root.querySelector('[data-part="sphere"]'), part = root.querySelector('[data-part="picked-card"]'); Object.assign(window, { sphere, card, ball, part });
+    mount(root); sphere.fill(ball, { points: ['Ash', 'Birch', 'Clover', 'small'].map((name, i) => ({ id: i, name, group: 'one', named: i < 3 })), links: [[0, 1, 2, 'feeds'], [3, 1, 1, 'shades']] }); sphere.wear(ball, { frame(p, b) { window.world = b; } });
+    ball.addEventListener('partchange', e => { if (e.detail.phase === 'choose') card.show(part, { id: e.detail.id, name: e.detail.point.name }); });
+    part.addEventListener('partchange', e => { if (e.detail.phase === 'back') sphere.select(ball, null); });` });
+  await page.waitForFunction(() => (window as any).world);
+  await run(page, 'sphere.focus(ball, 3)'); await expect.poll(() => run(page, 'world.z[3]')).toBeGreaterThan(0.99);
+  const stage = await middleOf(page, '[data-el="stage"]'), [x, y] = await run(page, '[world.x[3], world.y[3]]');
+  await page.mouse.click(stage.x + x, stage.y + y); await expect(q(page, 'name')).toHaveText('small');
+  await pause(page, 1500); await q(page, 'back').click(); await pause(page, 900);
+  expect(await focused(page)).toBe('list');
+  expect(await run(page, "[ball.hasAttribute('data-focus'), world.links.length, world.z[3] > 0.99]")).toEqual([false, 0, true]);
+  await page.keyboard.press('ArrowDown');
+  expect(await run(page, "ball.hasAttribute('data-focus')")).toBe(true);
+});
