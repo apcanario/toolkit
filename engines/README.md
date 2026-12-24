@@ -11,6 +11,7 @@ Small modules that more than one app needs: behaviour with no look and no data o
 | `haptics` | one short vibration, where the phone can | `buzz(pattern, gap?)` |
 | `pitch` | the frequency of a note | `hz(midi)` |
 | `wake-lock` | keeps the screen on; with a native file | `awake(on, plugin?)` |
+| `storage` | one database in IndexedDB, with its versions, and whole transactions | `openDb(name, version, upgrade, idb?)` gives `{ db, run, exportAll, importAll, close }`; `done(req)` |
 
 ## The rules
 1. **What it is.** One folder, `engines/<name>/`. A plain module: no build, no package, no look.

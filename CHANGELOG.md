@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 — Step EN3: the storage engine of ram (no version)
+- `engines/storage/`, from `docs/plans/ram-1/engines/storage/` of ram at `95a79eb`: `openDb(name, version, upgrade, idb?)` and `done(req)`. The module keeps its bytes.
+- Interface file: `apps` names ram, groovebox and rstr, each with the place of its code today. It takes the place of an app that has no public code yet.
+- The interface test has two cases more, from the tests of ram: a tab that lets go for a later version, and stores of key and value.
+- The template offers it: `copier.yml` names `storage`, and an app that takes it keeps its level in the database. Its tests take 256 sets of engines.
+
 ## 2026-12-24 — Step TPL-2: the template makes a site of many pages, and an engine with no screen (no version)
 - `copier.yml`: two more kinds, `site` and `engine`. How to start one: `template/README.md`, "A new site" and "A new engine".
 - **A site:** Python 3.11+ and `markdown` 3.11.4, no framework. A module is a folder with `module.toml` and a `.md` or `.json` for each page: a new one needs no code. `catalog.toml` has the editions: builds with different modules from one tree. Each page is a file of its own and loads when a person opens it. An old address leads on (`was`). `tools/build.py` is the template's, `src/draw.py` (the HTML) is the product's. With no look: DM Sans from files; or one of the ten looks of `ui/fronts/`. The offline shell keeps the home, and each page that a person opened.

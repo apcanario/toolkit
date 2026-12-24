@@ -1,5 +1,11 @@
 # Next
 
+**The storage engine (2026-12-24, step EN3):** `engines/storage/`, from ram at `95a79eb`. No release, no tag.
+- The template offers it (`copier.yml`, a line in `src/main.ts.jinja`).
+- ram, after the merge, from `main`: `python3 ui/take.py --engines storage --into <ram>/www/engines`. The module is the same byte for byte; only `lock.json` is new. Its test that compares the copy with `docs/plans/ram-1/engines/` can then go.
+- groovebox and rstr keep their own storage (`docs/plans/2026-12-23-stacks.md`, part 3).
+- Not seen: a real phone, a phone with no room left.
+
 **The template makes a site and an engine (2026-12-24, step TPL-2):** `copier copy ... -d kind=site` or `-d kind=engine`, `template/README.md`, "A new site" and "A new engine". The facts: `docs/plans/tpl-2/notes.md`. No release, no tag.
 - Next: the conductor rolls the template out to all repos, one time (`copier update --trust --defaults --vcs-ref main`). Tried on copies of five: only `.copier-answers.yml` changes. One repo after the other: runs at the same time share one cached clone of the toolkit, and stop. Until then `drift/` calls each repo behind.
 - learning and portfolio keep their own generators; the update writes `kind: page` in their answers, and nothing reads it there.
