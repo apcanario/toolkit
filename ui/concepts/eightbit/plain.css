@@ -12,14 +12,16 @@
 .p-hold { position: relative; display: grid; align-items: center; }
 .p-hold > * { grid-area: 1 / 1; }
 .plain .p-in {  width: 100%; margin: 0; padding-inline: 10px 48px; text-align: start; text-overflow: ellipsis; -webkit-appearance: none; appearance: none; }
+.p-find { padding-inline-start: calc(10px + 26px) !important; }
+.p-lens { justify-self: start; width: 16px; height: 16px; margin: 0 0 0 10px; pointer-events: none; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h3v1h-3zM1 1h1v1h-1zM5 1h1v1h-1zM0 2h1v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM6 3h1v1h-1zM0 4h1v1h-1zM6 4h1v1h-1zM1 5h1v1h-1zM5 5h1v1h-1zM2 6h5v1h-5zM6 7h2v1h-2z'/%3E%3C/svg%3E") 50% / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h3v1h-3zM1 1h1v1h-1zM5 1h1v1h-1zM0 2h1v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM6 3h1v1h-1zM0 4h1v1h-1zM6 4h1v1h-1zM1 5h1v1h-1zM5 5h1v1h-1zM2 6h5v1h-5zM6 7h2v1h-2z'/%3E%3C/svg%3E") 50% / contain no-repeat; }
 .p-pick { cursor: pointer; } .p-pick:disabled { cursor: default; }
 /* for the browser a select is always read only: it is not drawn so */
 
 .p-pick option { background: var(--bg); color: var(--fg); }
 .p-pick:has(option[value=""]:checked) { color: color-mix(in srgb, var(--fg) 74%, var(--bg)); }
-.p-open { justify-self: end; width: 14px; height: 14px; margin-right: 17px; pointer-events: none; background: currentColor; clip-path: polygon(0 25%, 25% 25%, 25% 37.5%, 37.5% 37.5%, 37.5% 50%, 62.5% 50%, 62.5% 37.5%, 75% 37.5%, 75% 25%, 100% 25%, 100% 50%, 87.5% 50%, 87.5% 62.5%, 75% 62.5%, 75% 75%, 25% 75%, 25% 62.5%, 12.5% 62.5%, 12.5% 50%, 0 50%); } .p-pick:disabled + .p-open { opacity: .4; }
+.p-open { justify-self: end; width: 14px; height: 14px; margin: 0 17px 0 0; pointer-events: none; background: currentColor; clip-path: polygon(0% 0%, 14.2857% 0%, 14.2857% 20%, 28.5714% 20%, 28.5714% 40%, 42.8571% 40%, 42.8571% 60%, 57.1429% 60%, 57.1429% 40%, 71.4286% 40%, 71.4286% 20%, 85.7143% 20%, 85.7143% 0%, 100% 0%, 100% 40%, 85.7143% 40%, 85.7143% 60%, 71.4286% 60%, 71.4286% 80%, 57.1429% 80%, 57.1429% 100%, 42.8571% 100%, 42.8571% 80%, 28.5714% 80%, 28.5714% 60%, 14.2857% 60%, 14.2857% 40%, 0% 40%); width: 14px; height: 10px; } .p-pick:disabled + .p-open { opacity: .4; }
 
-.p-clear { justify-self: end; display: grid; place-items: center; width: 44px; height: 44px; margin-right: 2px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.p-clear { justify-self: end; display: grid; place-items: center; width: 44px; height: 44px; margin: 0 2px 0 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 .p-cross { width: 14px; height: 14px; background: currentColor; clip-path: polygon(0 0, 25% 0, 25% 12.5%, 37.5% 12.5%, 37.5% 25%, 62.5% 25%, 62.5% 12.5%, 75% 12.5%, 75% 0, 100% 0, 100% 25%, 87.5% 25%, 87.5% 37.5%, 75% 37.5%, 75% 62.5%, 87.5% 62.5%, 87.5% 75%, 100% 75%, 100% 100%, 75% 100%, 75% 87.5%, 62.5% 87.5%, 62.5% 75%, 37.5% 75%, 37.5% 87.5%, 25% 87.5%, 25% 100%, 0 100%, 0 75%, 12.5% 75%, 12.5% 62.5%, 25% 62.5%, 25% 37.5%, 12.5% 37.5%, 12.5% 25%, 0 25%); }
 .p-clear:active { background: var(--fg); color: var(--bg); } .p-clear:focus-visible { outline: 4px solid var(--fg); outline-offset: -5px; }
 @media (hover: hover) { .p-clear:hover:not(:active) .p-cross { scale: 1.3; } }
@@ -44,19 +46,20 @@
 
 /* ---- Link ---- */
 .p-link { color: var(--fg); text-decoration: underline 2px; text-underline-offset: 4px; }
-.p-link:is(:visited, [data-visited]) { color: color-mix(in srgb, var(--verdigris) 70%, var(--ink)); }
+.p-link:is(:visited, [data-visited]) { color: color-mix(in srgb, var(--verdigris) 70%, var(--ink)); } .p-link[data-visited] { text-decoration-style: dotted; text-decoration-thickness: 2px; }
 .p-alone { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 .p-links { gap: 0 !important; } .p-links > p { margin-bottom: 8px !important; }
 .p-link[rel~="external"]::after { content: ""; flex: none; width: 12px; height: 12px; background: currentColor; clip-path: polygon(25% 0, 100% 0, 100% 75%, 75% 75%, 75% 50%, 62.5% 50%, 62.5% 62.5%, 50% 62.5%, 50% 75%, 37.5% 75%, 37.5% 87.5%, 25% 87.5%, 25% 100%, 0 100%, 0 75%, 12.5% 75%, 12.5% 62.5%, 25% 62.5%, 25% 50%, 37.5% 50%, 37.5% 37.5%, 50% 37.5%, 50% 25%, 25% 25%); }
-.p-link:active { background: var(--fg); color: var(--bg); } .p-link:focus-visible { outline: 4px solid var(--fg); outline-offset: 3px; }
+.p-link:active { background: var(--fg); color: var(--bg); } .p-link:focus-visible { outline: 4px solid var(--fg); outline-offset: 3px; } .p-link:not(.p-alone):focus-visible { outline-offset: 0; }
 @media (hover: hover) { .p-link:hover:not(:active) { text-decoration-thickness: 4px; } }
 
 /* ---- Danger: what goes away, the way back, and the act at the other side ---- */
-.p-danger { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+.p-danger { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
 .p-danger > p { flex: 1 0 100%; text-wrap: pretty; }
-.p-danger > button { flex: none; width: auto; min-height: 48px; margin: 0; padding: 0 16px; }
+/* side by side they stand at the two ends; with no room for that they are under each other, equally wide */
+.p-danger > button { flex: 1 1 auto; justify-content: center; width: auto; max-width: 300px; white-space: nowrap; min-height: 48px; margin: 0; padding: 0 14px; text-align: center; }
 .p-keep { width: auto !important; font-family: var(--block); }
-.p-act { position: relative; margin-left: auto !important; font: var(--t-1)/16px var(--block); letter-spacing: 0; text-transform: none; cursor: pointer; padding: 0 10px !important; color: var(--fg); background: var(--bg); border: 4px solid var(--fg); border-radius: 0; box-shadow: inset 0 0 0 2px var(--bg), inset 0 0 0 4px var(--fg); }
+.p-act { position: relative; font: var(--t-1)/16px var(--block); letter-spacing: 0; text-transform: none; cursor: pointer; padding: 0 10px !important; color: var(--fg); background: var(--bg); border: 4px solid var(--fg); border-radius: 0; box-shadow: inset 0 0 0 2px var(--bg), inset 0 0 0 4px var(--fg); }
 .p-act:active:not(:disabled) { background: var(--fg); color: var(--bg); box-shadow: none; } .p-act:focus-visible { outline: 4px solid var(--fg); outline-offset: 3px; }
 .p-act:disabled { cursor: default; opacity: .45; border-style: dotted; } .p-act[aria-busy="true"] { cursor: progress; border-style: dashed; box-shadow: none; }
 @media (hover: hover) { .p-act:hover:not(:active, :disabled) { box-shadow: inset 0 0 0 2px var(--bg), inset 0 0 0 6px var(--fg); } }
@@ -70,20 +73,25 @@
 
 /* ---- Table: the box is the tile. The head and the names have a ground, and the rows go under them ---- */
 .p-ground > .p-table { position: absolute; inset: 0; font: var(--t-1)/20px var(--slim); letter-spacing: 0; color: var(--fg); overflow: auto; inset: 4px; background: var(--bg); }
-.p-table:focus-visible { outline: 4px solid var(--fg); outline-offset: -4px; }
+/* the head and the names lie over the edge of the box, so its focus mark is drawn over all of it */
+.p-table:focus-visible { outline: 0; }
+.p-ground:has(> .p-table:focus-visible)::after { content: ""; position: absolute; z-index: 5; inset: 6px; border: calc(4px + 1px) solid var(--fg); border-radius: inherit; pointer-events: none; }
 .p-grid caption { padding: 14px 16px 8px; font: var(--t-1)/20px var(--block); letter-spacing: 0; text-transform: none; }
 .p-grid :is(th, td) { height: 44px; padding: 0 14px; font-weight: inherit; background: var(--bg); border-bottom: 2px solid var(--fg); }
-.p-grid :is(tbody, tfoot) tr > :first-child { padding-left: 16px; font-family: var(--block); }
+.p-grid :is(tbody, tfoot) tr > :first-child { padding-left: 16px; padding-left: 12px !important; }
+.p-grid thead tr { background: var(--fg); }
 .p-grid thead th { padding: 0; background: var(--fg); color: var(--bg); }
 .p-grid button { display: flex; align-items: center; gap: 7px; width: 100%; min-height: 44px; margin: 0; padding: 0 14px; border: 0; border-radius: 0; background: none; color: inherit; font: var(--t-1)/16px var(--block); letter-spacing: 0; text-transform: none; text-align: start; cursor: pointer; }
 .p-grid tr > :first-child button { padding-left: 16px; } .p-grid [data-number] button { flex-direction: row-reverse; }
 /* two small signs: it can be sorted. One large sign: it is, and it points to where the numbers get larger */
-.p-grid button::after { content: ""; flex: none; width: 9px; height: 13px; background: currentColor; clip-path: polygon(50% 0, 100% 38%, 0 38%, 0 62%, 100% 62%, 50% 100%, 0 62%, 0 38%); opacity: .6; }
+.p-grid button::after { content: ""; flex: none; width: 9px; height: 13px; background: currentColor; clip-path: polygon(50% 0, 100% 38%, 0 38%, 0 62%, 100% 62%, 50% 100%, 0 62%, 0 38%); opacity: .9; }
 .p-grid [aria-sort] button::after { width: 12px; height: 11px; clip-path: polygon(50% 0, 100% 100%, 0 100%); opacity: 1; } .p-grid [aria-sort="descending"] button::after { rotate: 180deg; }
 
 .p-grid button:active { background: var(--bg); color: var(--fg); } .p-grid button:focus-visible { outline: 4px solid var(--fg); outline-offset: -5px; }
 @media (hover: hover) { .p-grid button:hover:not(:active) { text-decoration: underline; text-underline-offset: 4px; } }
 :host([data-mode="dark"]) .p-link:is(:visited, [data-visited]) { color: var(--lamp); }
 .p-grid button:focus-visible { outline-color: var(--bg); }
-.p-grid button::after { width: 6px; height: 12px; clip-path: polygon(33% 0, 67% 0, 67% 17%, 100% 17%, 100% 33%, 0 33%, 0 67%, 100% 67%, 100% 83%, 67% 83%, 67% 100%, 33% 100%, 33% 83%, 0 83%, 0 17%, 33% 17%); }
+.p-grid caption { padding-left: 12px; } .p-grid :is(td, button) { padding-inline: 9px; } .p-grid tr > :first-child button { padding-left: 12px; } .p-grid button { gap: 5px; }
+.p-mark[type="radio"]:checked { background: linear-gradient(var(--lamp), var(--lamp)) 50% / 18px 18px no-repeat; } .p-mark[type="radio"]:checked::after { background: var(--ink); }
+.p-grid button::after { width: 6px; height: 10px; clip-path: polygon(33% 0, 67% 0, 67% 20%, 100% 20%, 100% 40%, 0 40%, 0 60%, 100% 60%, 100% 80%, 67% 80%, 67% 100%, 33% 100%, 33% 80%, 0 80%, 0 60%, 0 40%, 0 20%, 33% 20%); }
 .p-grid [aria-sort] button::after { width: 14px; height: 8px; clip-path: polygon(43% 0, 57% 0, 57% 25%, 71.5% 25%, 71.5% 50%, 85.7% 50%, 85.7% 75%, 100% 75%, 100% 100%, 0 100%, 0 75%, 14.3% 75%, 14.3% 50%, 28.5% 50%, 28.5% 25%, 43% 25%); }

@@ -34,7 +34,8 @@ PARTS = [
     ("link", '<div data-el="group"><p data-el="text">Shoes stay at the door: see <a data-part="link" data-el="link" href="#rules">the rules of the house</a></p><a data-part="link" data-el="link" href="#way">The way to the studio</a><a data-part="link" data-el="link" href="#prices" data-visited>Prices</a><a data-part="link" data-el="link" href="https://www.w3.org/WAI/" rel="external">Help for all at w3.org</a></div>'),
     ("danger", '<div data-part="danger" data-el="danger"><p data-el="text">All 5 booked sessions go away, and nobody can bring them back.</p><button type="button" data-part="button" data-el="keep">Keep them</button><button type="button" data-part="button" data-el="act">Delete 5 sessions</button></div>'),
 ]
-ALERTS = {"success": ("Booked", "Hall, 1 hour. See you there."), "fault": ("Not booked", "A room is missing. Choose one."), "warning": ("All sessions are gone", "The list is empty now."), "info": ("Nothing changed", "All 5 sessions are still here.")}
+# the words of info, success and warning come from what a person did
+ALERTS = {"success": ("Booked", "-"), "fault": ("Not booked", "A room is missing. Choose one."), "warning": ("All sessions are gone", "The list is empty now."), "info": ("Not booked yet", "Choose a room, then book it.")}
 
 
 def tile(look, part: str, bare: str) -> str:
@@ -58,7 +59,7 @@ def page() -> str:
         tiles = dict((p, tile(look, p, bare)) for p, bare in PARTS)
         lock = '<i class="lock"></i>' if name == "scifi" else '<i class="glow vein-after"></i>' if name == "fantasy" else ""
         send = f'<div class="send p-ground"><div class="plain"><button type="submit" class="{MAIN[name]}">{lock}Book the room</button></div></div>'
-        looks[name] = {"word": look.word, "css": css, "html": tiles["search"] + tiles["table"] + '<form id="book" novalidate>' + tiles["select"] + tiles["radio"] + tiles["checkbox"] + tiles["link"] + f'<div id="said" role="status"></div>{send}</form>' + tiles["danger"],
+        looks[name] = {"word": look.word, "css": css, "html": tiles["search"] + tiles["table"] + '<form id="book" novalidate>' + tiles["select"] + tiles["radio"] + tiles["checkbox"] + tiles["link"] + f'{send}<div id="said" role="status" tabindex="-1"></div></form>' + tiles["danger"],
                        "alerts": {k: alert(look, k) for k in ALERTS}}
     lib = board_build.joined([UI / "lib" / "core.js", *(UI / "lib" / f"{p}.js" for p in ("button", "select", "checkbox", "search", "table"))])
     choose = "".join(f"<option value={n}>{escape(k['word'])}</option>" for n, k in looks.items())
@@ -72,7 +73,8 @@ FRAME = """
 [data-cell], .send { all: initial; display: block; }
 [data-cell] > .p-ground, #said > .p-ground { display: block; padding: 0; container-type: inline-size; height: auto; }
 [data-cell] > .p-ground > .plain { position: static !important; }
-[data-cell="table"] { display: grid; height: 290px; } [data-cell="table"] > .p-ground { height: 290px; }
+[data-cell] > .p-ground > .plain { padding-bottom: 24px; }
+[data-cell="table"] > .p-ground > .p-table { position: static; max-height: 420px; }
 #book { display: grid; gap: 12px; } .all { display: grid; gap: 12px; }
 #said:empty { display: none; }
 .send > .plain { display: grid; padding: 0; background: none; border-radius: 0; } .send button { width: auto; min-height: 56px; }
@@ -94,7 +96,12 @@ header {{ display: flex; gap: 12px; align-items: center; max-width: 440px; margi
 const {{ base, looks }} = JSON.parse(document.getElementById('data').textContent), host = document.getElementById('host'), root = host.attachShadow({{ mode: 'open' }}), $ = s => root.querySelector(s);
 const asked = new URLSearchParams(location.search), look = document.getElementById('look'), mode = document.getElementById('mode');
 let stop = () => {{}};
-const say = kind => {{ $('#said').innerHTML = looks[look.value].alerts[kind]; }};
+const say = (kind, title, words) => {{
+  $('#said').innerHTML = looks[look.value].alerts[kind];
+  if (title) {{ $('#said [data-el="title"]').textContent = title; $('#said [data-el="text"]').textContent = words; }}
+}};
+const count = () => root.querySelectorAll('tbody tr').length;
+const told = () => {{ $('[data-el="danger"] > [data-el="text"]').textContent = count() ? `All ${{count()}} booked sessions go away, and nobody can bring them back.` : 'No session is booked, so there is nothing to delete.'; $('[data-el="act"]').textContent = count() ? `Delete ${{count()}} sessions` : 'Delete sessions'; for (const b of root.querySelectorAll('[data-el="act"], [data-el="keep"]')) b.disabled = !count(); }};
 function show() {{
   stop();
   host.dataset.mode = document.body.dataset.mode = mode.getAttribute('aria-pressed') === 'true' ? 'dark' : 'light';
@@ -102,13 +109,20 @@ function show() {{
   root.adoptedStyleSheets = [sheet(base), sheet(looks[look.value].css), sheet('.p-ground > .plain {{ position: static !important; }}')];
   root.innerHTML = `<div class="all">${{looks[look.value].html}}</div>`;
   stop = $core.mount(root);
+  say('info');
 }}
 root.addEventListener('submit', e => {{
   e.preventDefault();
   if (e.target.id !== 'book') return;
   // the first one that is not valid takes the focus, and its error shows (checkValidity sends `invalid`)
-  if (e.target.checkValidity()) say('success'); else {{ say('fault'); $(':invalid:not(form, fieldset)').focus(); }}
+  if (!e.target.checkValidity()) {{ say('fault'); $(':invalid:not(form, fieldset)').focus(); return; }}
+  const room = $('#room').value, long = root.querySelector('[name="long"]:checked'), have = [...root.querySelectorAll('[name="have"]:checked')].map(b => b.value), row = document.createElement('tr');
+  row.innerHTML = `<th scope="row">${{room}}</th><td data-value="2027-01-12">12 Jan</td><td data-number>${{long.value}}</td>`;
+  $('tbody').prepend(row);
+  say('success', 'Booked', `${{room}}, ${{long.closest('label').textContent.toLowerCase()}}${{have.length ? `, with ${{have.join(' and ')}}` : ''}}.`);
+  $('[data-el="found"]').textContent = `${{count()}} sessions`; told();
 }});
+root.addEventListener('change', e => {{ if (e.target.id === 'room' && e.target.value && $('#said [data-kind="fault"]')) say('info', 'Not booked yet', `The room is there: ${{e.target.value}}. Now book it.`); }});
 root.addEventListener('input', e => {{
   if (e.target.id !== 'find') return;
   const rows = [...root.querySelectorAll('tbody tr')], word = e.target.value.trim().toLowerCase();
@@ -117,14 +131,17 @@ root.addEventListener('input', e => {{
   $('[data-el="found"]').textContent = !word ? `${{rows.length}} sessions` : left ? `${{left}} of ${{rows.length}} sessions` : 'No session has this word';
 }});
 root.addEventListener('click', e => {{
-  if (e.target.closest('[data-el="keep"]')) say('info');
-  if (e.target.closest('[data-el="act"]')) {{ $('tbody').replaceChildren(); $('[data-el="found"]').textContent = '0 sessions'; say('warning'); $('#find').focus(); }}
+  if (e.target.closest('[data-el="keep"]')) say('info', 'Nothing changed', `All ${{count()}} sessions are still here.`);
+  if (e.target.closest('[data-el="act"]')) {{ $('tbody').replaceChildren(); $('[data-el="found"]').textContent = 'No session is booked'; say('warning'); told(); $('#said').focus(); }}
   if (e.target.closest('a[href^="#"]')) e.preventDefault();
 }});
 look.value = asked.get('look') in looks ? asked.get('look') : 'esc';
 mode.setAttribute('aria-pressed', asked.get('mode') === 'dark');
 look.addEventListener('change', show);
-mode.addEventListener('click', () => {{ mode.setAttribute('aria-pressed', mode.getAttribute('aria-pressed') !== 'true'); show(); }});
+
+const turned = () => {{ mode.textContent = mode.getAttribute('aria-pressed') === 'true' ? 'Light' : 'Dark'; }};
+mode.addEventListener('click', () => {{ mode.setAttribute('aria-pressed', mode.getAttribute('aria-pressed') !== 'true'); turned(); show(); }});
+turned();
 show();
 }}
 </script></html>

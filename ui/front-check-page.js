@@ -211,6 +211,11 @@ function fits(limit, where) {
     const over = Math.max(...cut.map(c => past({ ...w.full, ...w.ink, x: w.full.x, w: w.full.w }, c)), !scrolls || limit !== cell ? 0 : past(w.full, box(scrolls)), home ? Math.max(box(home).x - w.full.x, w.full.x + w.full.w - box(home).x - box(home).w) : 0);
     if (over > EDGE) bad(w.el, `"${w.text}" is cut or goes ${Math.round(over)} px out of its box`);
   }
+  // a sign in an input stands beside its words
+  if (['select', 'search'].includes(part)) for (const w of list.filter(w => w.el.matches('select, input'))) for (const sign of w.el.parentElement.children) {
+    const s = box(sign), long = Math.max(w.full.w, w.el.localName === 'input' ? w.el.clientWidth - parseFloat(getComputedStyle(w.el).paddingLeft) - parseFloat(getComputedStyle(w.el).paddingRight) : 0);
+    if (sign !== w.el && seen(sign) && s.w && Math.min(s.x + s.w, w.full.x + long) - Math.max(s.x, w.full.x) > EDGE) bad(w.el, `a sign lies on the place of "${w.text}"`);
+  }
   const gone = [];
   for (const el of where.querySelectorAll('[data-el]')) {
     if (gone.some(g => g.contains(el)) || !el.getClientRects().length || !seen(el) || el.matches('dialog, [popover], [data-part="toast"]') || el.closest('dialog, [popover]') !== (where === cell ? null : where) || (part === 'table' && el.localName === 'table')) continue;
@@ -285,6 +290,7 @@ window.check = {
   },
   columns: () => all('[data-number]').filter(c => { const w = document.createRange(); w.selectNodeContents(c); const r = w.getBoundingClientRect(), b = box(c); return b.x + b.w - r.right > 24; }).slice(0, 1).map(c => `"${c.textContent}" is a number and does not stand at the right of its column`),
   scroll: (x, y) => { const el = cell.querySelector('[data-part="table"]'), head = el.querySelector('thead').getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop; el.scrollTop = y ? head + y : 0; el.scrollLeft = x; },
+  scroller: on => { const el = cell.querySelector('[data-part="table"]'); if (on) el.focus({ focusVisible: true }); else root.activeElement?.blur(); return box(el); },
   stays: what => { const b = box(cell.querySelector('[data-part="table"]')), r = box(cell.querySelector(what === 'head' ? 'thead th:nth-child(2)' : 'tbody tr:nth-child(2) > :first-child')); const x = Math.max(r.x, b.x), y = Math.max(r.y, b.y), w = Math.min(r.x + r.w, b.x + b.w) - x, h = Math.min(r.y + r.h, b.y + b.h) - y; return w > 8 && h > 8 ? { x, y, w, h } : null; },
   foot: px => host.style.setProperty('--foot', `${px}px`),
   // more content than the screen holds: something in the sheet scrolls, the end can be reached and so can the close control

@@ -106,8 +106,10 @@ const PLANTED: [string, string, Change[], string[], RegExp][] = [
   ['a head with no ground', 'table', [plain('.grid thead th { padding: 0; background: var(--soft); }', '.grid thead th { padding: 0; background: rgb(0 0 0 / .08); }')], ['fit / table / scrolled'], /show through the head/],
   ['a head that goes with the rows', 'table', [plain(null, '.grid thead th { position: static; }')], ['fit / table / scrolled'], /the head (goes away|is not there)/],
   ['names with no ground', 'table', [plain(null, '.grid tbody th { background: none; }')], ['fit / table / scrolled'], /show through the first column/],
+  ['a focus mark of the table that lies under its head', 'table', [plain(/\.scroll:focus-visible \{ outline: 0; \}\n.*\n/, '.scroll:focus-visible { outline-offset: -4px; }\n')], ['focus / table / focus of the box'], /its (top|left) side is under/],
   ['numbers at the left', 'table', [plain(null, '.grid td[data-number] { text-align: left; }')], ['fit / table / rest'], /does not stand at the right/],
   ['a column that is sorted like the others', 'table', [plain(/\.grid \[aria-sort\] button::after.*\n/, '')], ['state / table / sorted up', 'state / table / sorted down'], /same as at rest/],
+  ['a sign that lies on the words of a search', 'search', [plain('.list { -webkit-appearance: none; appearance: none; padding-right: 44px; }', '.list { -webkit-appearance: none; appearance: none; }')], ['fit / search / at 320, 360, 390, 1000, 1920 px'], /a sign lies on the place of "rain"/],
   ['a clear button that is too small', 'search', [plain('width: 44px; height: 44px; padding: 0; color', 'width: 28px; height: 28px; padding: 0; color')], ['hit size / search'], /28 by 28 px/],
   ['words in the markup', 'row', [['markup/row.html', '<ul', 'Today<ul']], ['markup words / row'], /Today/],
 ];

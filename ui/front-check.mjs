@@ -368,7 +368,15 @@ async function plain(tab, part, clip) {
       if (!now || Math.abs(now.x - at.x) > 1 || Math.abs(now.y - at.y) > 1) say('fit', 'scrolled', `${name} goes away with the rows`, 'grid');
       else if (changed(before, await tab.shot(grow(at, 0)), whole(grow(at, 0))) >= DRAWN) say('fit', 'scrolled', `the rows show through ${name}: give it a ground`, 'grid');
     }
-    await tab.do('scroll', 0, 0); await tab.do('size', 358, PLAIN.table);
+    // the focus mark of the box is whole: on each side, over the head and the names too
+    await tab.do('scroll', 0, 0);
+    const box = await tab.do('scroller', false), clip = grow(box, 6), rest = await tab.shot(clip);
+    await tab.do('scroller', true);
+    const ring = await tab.shot(clip), r = inClip(box, clip), band = 14;
+    for (const [side, part_, long] of [['top', { ...r, y: r.y - 6, h: band + 6 }, r.w], ['bottom', { ...r, y: r.y + r.h - band, h: band + 6 }, r.w], ['left', { ...r, x: r.x - 6, w: band + 6 }, r.h], ['right', { ...r, x: r.x + r.w - band, w: band + 6 }, r.h]])
+      if (changed(ring, rest, part_) < long * .8) say('focus', 'focus of the box', `the focus mark of the box is not whole: its ${side} side is under the head, the names or the rows`, 'table');
+    await tab.do('scroller', false);
+    await tab.do('size', 358, PLAIN.table);
   }
   return faults;
 }
