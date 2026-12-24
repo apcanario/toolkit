@@ -34,7 +34,7 @@ export const look = {
       // the light in the groove: as long as a finger is wide, on each ring
       const long = Math.min(0.36, 78 / (TAU * r)), light = g.createConicGradient(A(at - long), x0, y0);
       light.addColorStop(0, clear(g, c['light-of'])); light.addColorStop(long * 0.96, c['light-of']); light.addColorStop(1, c['light-of']);
-      g.strokeStyle = light; g.lineWidth = 4 + 1.5 * level; arc(g, r, A(at - long), A(at));
+      g.strokeStyle = light; g.lineWidth = 4 + 1.5 * level; arc(g, r, A(at - long + 0.004), A(at)); // the two ends of a round gradient meet at its beginning
       const x = x0 + Math.cos(A(at)) * r, y = y0 + Math.sin(A(at)) * r;
       if (level) { g.globalAlpha = level ** 1.5; g.strokeStyle = c.ring; g.lineWidth = 1.5 + 1.5 * level; g.beginPath(); g.arc(x, y, still ? 13 : 9 + 13 * (1 - level), 0, TAU); g.stroke(); }
       g.globalAlpha = 1;

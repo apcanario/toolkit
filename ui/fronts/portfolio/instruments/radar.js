@@ -1,4 +1,4 @@
-// portfolio: contours of one peak. No line of the land moves: the marks go round on it, and the line of a hit is orange until the note is over.
+// portfolio: contours of one peak. No line of the land moves: the marks go round on it, and round one that sounds its line is orange until the note is over.
 const TAU = Math.PI * 2, INKS = ['ink', 'orange', 'ground', 'quiet'];
 /** The canvas in the size of the view, empty, and the inks of the look. Nothing while the tile is out of the page. */
 function pen(part, { w, h }) {
@@ -33,9 +33,9 @@ export const look = {
       for (let r = gap * 0.34; r < Math.hypot(w, h) / 2 + gap; r += gap / 3) if (Math.abs(r / gap - Math.round(r / gap)) > 0.05 && (r < R || r > R * 1.24)) line(p, r);
       p.globalAlpha = 1; p.lineWidth = 2; for (const { radius: r } of rings) line(p, r);
     });
-    for (const { radius: r, level, dots } of rings) {
-      if (level) { g.strokeStyle = c.orange; g.lineWidth = 1 + 3.5 * level; line(g, r); }
+    for (const { radius: r, dots } of rings) {
       for (const { at: head, level: own } of dots) {
+        if (own) { const reach = Math.min(0.5, 120 / (TAU * r)); g.strokeStyle = c.orange; g.lineWidth = 1.5 + 2.5 * own; line(g, r, A(head - reach), A(head + reach)); }
         g.strokeStyle = c.ink; g.lineWidth = 6; line(g, r, A(head - Math.min(0.3, 62 / (TAU * r))), A(head));
         const [x, y] = at(r, A(head)), s = Math.round(8 + 3 * own);
         g.fillStyle = c.ground; g.fillRect(x - s - 3, y - s - 3, 2 * s + 6, 2 * s + 6); g.fillStyle = c.ink; g.fillRect(x - s - 1, y - s - 1, 2 * s + 2, 2 * s + 2); g.fillStyle = c.orange; g.fillRect(x - s + 1, y - s + 1, 2 * s - 2, 2 * s - 2);

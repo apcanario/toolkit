@@ -38,7 +38,7 @@ export const look = {
       for (const [wide, back, stops] of [[7.5, long, [[0, clear(g, c.rim)], [0.45, c.rim], [0.8, c.flame], [1, c.flame]]], [3, long * 0.55, [[0, clear(g, c.heart)], [1, c.heart]]]]) {
         const fire = g.createConicGradient(A(at - back), x0, y0);
         for (const [stop, ink] of stops) fire.addColorStop(stop * back * 0.98, ink);
-        g.strokeStyle = fire; g.lineWidth = wide; arc(g, x0, y0, r, A(at - back), A(at));
+        g.strokeStyle = fire; g.lineWidth = wide; arc(g, x0, y0, r, A(at - back + 0.004), A(at)); // the two ends of a round gradient meet at its beginning
       }
       if (level) { const fire = g.createRadialGradient(x, y, 7, x, y, 21); fire.addColorStop(0, c.heart); fire.addColorStop(0.35, c.flame); fire.addColorStop(1, clear(g, c.flame)); g.globalAlpha = Math.min(1, level * 1.3); g.fillStyle = fire; g.beginPath(); g.arc(x, y, 21, 0, TAU); g.fill(); g.globalAlpha = 1; }
       g.fillStyle = c.shade; g.beginPath(); g.arc(x + 1.5, y + 2.5, 10, 0, TAU); g.fill();

@@ -27,7 +27,7 @@ export const look = {
     const { lines, heights, stages, past, next, chosen } = view, d = v => Math.round(v / DOT), H = g.canvas.height, head = d(view.head), y = v => d(view.y(v));
     for (const s of stages) {
       const a = d(s.from), b = d(s.to);
-      if (s.stage === chosen?.stage) { g.fillStyle = c['light-on']; g.fillRect(a, 0, b - a, H); g.fillStyle = c.ink; g.fillRect(a, H - 6, b - a, 2); }
+      if (s.stage === chosen?.stage) { g.fillStyle = c['light-on']; g.fillRect(a, 0, b - a, H); g.fillStyle = c.ink; g.fillRect(a, H - 6, b - a, 2); g.fillRect(a, 0, b - a, 2); for (let v = 4; v < H - 8; v += 4) { g.fillRect(a, v, 1, 2); g.fillRect(b, v, 1, 2); } }
       g.fillStyle = `color-mix(in srgb, ${c.ink} 45%, ${c['sky-top']})`; for (let v = 3; v < H - 8; v += 4) g.fillRect(a, v, 1, 1);
       g.fillStyle = c.ink; g.fillRect(a - 1, H - 8, 3, 4);
     }

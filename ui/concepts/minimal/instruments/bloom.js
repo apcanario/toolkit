@@ -19,7 +19,7 @@ export const look = {
     const [g, c] = pen(part, view);
     if (!g) return;
     const { h, head, y, lines, heights, stages, past, next, chosen } = view;
-    for (const s of stages) { g.fillStyle = c.thin; g.fillRect(Math.round(s.from), h - 18, 1, 18); if (s.stage === chosen?.stage) { g.fillStyle = c.ink; g.fillRect(s.from, h - 12, s.to - s.from, 12); g.fillRect(s.from, 0, s.to - s.from, 6); } }
+    for (const s of stages) { g.fillStyle = c.thin; g.fillRect(Math.round(s.from), h - 18, 1, 18); if (s.stage === chosen?.stage) { g.fillStyle = c.ink; g.fillRect(s.from, h - 12, s.to - s.from, 12); g.fillRect(s.from, 0, s.to - s.from, 12); } }
     g.strokeStyle = c.ink;
     for (let k = 0; k < lines; k++) { const own = chosen?.line === k; way(g, next, k, y); g.lineWidth = own ? 3 : 1; g.stroke(); way(g, past, k, y); g.lineWidth = own ? 14 : 6; g.stroke(); }
     g.fillStyle = c.thin; g.fillRect(Math.round(head), 0, 1, h);

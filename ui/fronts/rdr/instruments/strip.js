@@ -1,4 +1,4 @@
-// rdr: the strip of the app, line for line (screen.js:140-143).
+// rdr: the strip of the app, line for line (screen.js:141-144).
 const HUES = ['red', 'orange', 'yellow', 'green', 'blue', 'purple'], INKS = [...HUES, 'tx', 'step-of', 'note-line'];
 /** The canvas in the size of the view, empty, and the inks of the look. Nothing while the tile is out of the page. */
 function pen(part, { w, h }) {

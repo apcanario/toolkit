@@ -1,5 +1,5 @@
-// rdr: the radar of the app, line for line (screen.js:94-134). Without its data of the chord: no cloud moves, and no ring bends. The rings breathe with a hit.
-const TAU = Math.PI * 2, HUES = ['red', 'orange', 'yellow', 'green', 'blue', 'purple'], INKS = [...HUES, 'lattice', 'tick', 'rim', 'cross', 'round', 'spoke', 'beam', 'glow-of', 'on-line', 'on', 'off'];
+// rdr: the radar of the app, line for line (screen.js:100-135). Without its data of the chord: no cloud moves, and no ring bends. The rings breathe with a hit.
+const TAU = Math.PI * 2, HUES = ['red', 'orange', 'yellow', 'green', 'blue', 'purple'], INKS = [...HUES, 'net', 'tick', 'rim', 'cross', 'round', 'spoke', 'beam', 'glow-of', 'on-line', 'on', 'off'];
 /** The canvas in the size of the view, empty, and the inks of the look. Nothing while the tile is out of the page. */
 function pen(part, { w, h }) {
   const canvas = part.querySelector('canvas'), k = Math.min(2, devicePixelRatio || 1), W = Math.round(w * k), H = Math.round(h * k), style = getComputedStyle(part), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()]));
@@ -25,11 +25,11 @@ export const look = {
     if (!g) return;
     const { w, h, side, radius: R, rings, marks } = view, x0 = view.left + view.centre, y0 = view.top + view.centre, A = t => t * TAU - TAU / 4, tt = still ? 0 : now / 1000 * 0.7;
     const line = (p, ink, ...points) => { p.strokeStyle = ink; p.beginPath(); for (let i = 0; i < points.length; i += 2) { p.moveTo(...points[i]); p.lineTo(...points[i + 1]); } p.stroke(); }, at = (a, r) => [x0 + Math.cos(a) * r, y0 + Math.sin(a) * r], ring = (p, r, ink) => { p.strokeStyle = ink; p.beginPath(); p.arc(x0, y0, r, 0, TAU); p.stroke(); };
-    stands(g, `${w} ${h} ${c.lattice}${c.rim}`, p => {
+    stands(g, `${w} ${h} ${c.net}${c.rim}`, p => {
       const st = side / 16, net = [];
       for (let x = (w / 2) % st; x < w; x += st) net.push([Math.round(x) + 0.5, 0], [Math.round(x) + 0.5, h]);
       for (let y = (h / 2) % st; y < h; y += st) net.push([0, Math.round(y) + 0.5], [w, Math.round(y) + 0.5]);
-      line(p, c.lattice, ...net);
+      line(p, c.net, ...net);
       for (let k = 0; k < 64; k++) { const a = A(k / 64), r = R + side * 0.022; line(p, k % 8 ? c.rim : c.tick, at(a, r), at(a, r + side * (k % 8 ? 0.008 : 0.02))); }
       line(p, c.cross, [x0 - R, y0], [x0 + R, y0], [x0, y0 - R], [x0, y0 + R]);
       p.setLineDash([2, 5]); for (let q = 1; q < 8; q += 2) ring(p, R * q / 8, c.round); p.setLineDash([]);

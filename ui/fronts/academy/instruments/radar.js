@@ -34,7 +34,7 @@ export const look = {
     g.setLineDash([5, 4]); g.strokeStyle = c.fg; g.lineWidth = 1.2; for (const { at: turn, on } of marks) if (on) { const a = A(turn); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + Math.cos(a) * R * 1.08, y0 + Math.sin(a) * R * 1.08); g.stroke(); } g.setLineDash([]);
     rings.forEach(({ radius: r, level, dots }, i) => {
       const tone = c[TONES[i % 6]];
-      g.strokeStyle = tone; g.lineWidth = 1.6 + 2.4 * level * level; line(g, r); g.stroke();
+      g.strokeStyle = tone; g.lineWidth = 1.6 + 1.6 * level * level; line(g, r); g.stroke();
       g.lineCap = 'round';
       for (const { at: head, level: own } of dots) {
         const long = Math.min(0.28, 64 / (TAU * r)), M = 10;

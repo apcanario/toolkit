@@ -37,7 +37,7 @@ export const look = {
     for (const { radius: r, dots } of rings) for (const { at: t, level } of dots) {
       const long = Math.min(0.36, 86 / (TAU * r)), [x, y] = at(t, r), light = g.createConicGradient(A(t - long), x0, y0);
       light.addColorStop(0, clear(g, c.beam)); light.addColorStop(long * 0.96, c.beam); light.addColorStop(1, c.beam);
-      g.strokeStyle = light; g.lineWidth = 3.5; g.beginPath(); g.arc(x0, y0, r, A(t - long), A(t)); g.stroke();
+      g.strokeStyle = light; g.lineWidth = 3.5; g.beginPath(); g.arc(x0, y0, r, A(t - long + 0.004), A(t)); g.stroke(); // the two ends of a round gradient meet at its beginning
       diamond(x, y, 9); g.fillStyle = level ? c.words : c.air; g.fill(); g.strokeStyle = c.words; g.lineWidth = 1.8; g.stroke();
       if (level) {
         const off = still ? 14 : 14 + 8 * Math.max(0, (level - 0.85) / 0.15), arm = 6;

@@ -20,7 +20,7 @@ export const look = {
     if (!g) return;
     const { h, head, y, lines, heights, stages, past, next, chosen } = view;
     for (const s of stages) {
-      if (s.stage === chosen?.stage) { g.fillStyle = c.pane; g.strokeStyle = c.line; g.lineWidth = 1; g.beginPath(); g.roundRect(s.from + 2, 9, s.to - s.from - 4, h - 18, 14); g.fill(); g.stroke(); }
+      if (s.stage === chosen?.stage) { g.fillStyle = c.pane; g.strokeStyle = c['light-of']; g.lineWidth = 1.5; g.beginPath(); g.roundRect(s.from + 2, 9, s.to - s.from - 4, h - 18, 14); g.fill(); g.stroke(); g.fillStyle = c['light-of']; for (const v of [15, h - 20]) { g.beginPath(); g.roundRect(s.from + 12, v, s.to - s.from - 24, 5, 2.5); g.fill(); } }
       g.fillStyle = c['edge-of']; g.beginPath(); g.roundRect(s.from - 1, h - 26, 2, 14, 1); g.fill();
     }
     g.lineCap = 'round';

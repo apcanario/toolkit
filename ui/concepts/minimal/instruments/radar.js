@@ -1,4 +1,4 @@
-// minimal: a hit goes in steps, as all that moves in this look: the circle is three wide, two, and thin again.
+// minimal: a hit goes in steps, as all that moves in this look: the circle is three wide, then two, and thin again.
 const TAU = Math.PI * 2, INKS = ['ink', 'paper', 'thin'];
 /** The canvas in the size of the view, empty, and the inks of the look. Nothing while the tile is out of the page. */
 function pen(part, { w, h }) {
@@ -18,7 +18,7 @@ export const look = {
     if (!g) return;
     const { rings } = view, x0 = view.left + view.centre, y0 = view.top + view.centre, A = t => t * TAU - TAU / 4;
     for (const { radius: r, level, dots } of rings) {
-      const wide = level > 0.6 ? 4 : level > 0.3 ? 2.5 : 1;
+      const wide = level > 0.6 ? 3 : level > 0.3 ? 2 : 1;
       g.strokeStyle = wide > 1 ? c.ink : c.thin; g.lineWidth = wide; g.beginPath(); g.arc(x0, y0, r, 0, TAU); g.stroke();
       for (const { at } of dots) {
         g.strokeStyle = c.ink; g.lineWidth = 6; g.beginPath(); g.arc(x0, y0, r, A(at - Math.min(0.3, 58 / (TAU * r))), A(at)); g.stroke();

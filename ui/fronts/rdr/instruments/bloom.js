@@ -1,5 +1,5 @@
-// rdr: the bloom side of the app, line for line (screen.js:40-68), without its clouds.
-const TAU = Math.PI * 2, HUES = ['red', 'orange', 'yellow', 'green', 'blue', 'purple'], INKS = [...HUES, 'tx', 'lattice', 'rule-of', 'foot-of', 'head-of', 'future', 'near', 'pick'];
+// rdr: the bloom side of the app, line for line (screen.js:45-70), without its clouds.
+const TAU = Math.PI * 2, HUES = ['red', 'orange', 'yellow', 'green', 'blue', 'purple'], INKS = [...HUES, 'tx', 'net', 'rule-of', 'foot-of', 'head-of', 'to-come', 'near', 'pick'];
 /** The canvas in the size of the view, empty, and the inks of the look. Nothing while the tile is out of the page. */
 function pen(part, { w, h }) {
   const canvas = part.querySelector('canvas'), k = Math.min(2, devicePixelRatio || 1), W = Math.round(w * k), H = Math.round(h * k), style = getComputedStyle(part), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()]));
@@ -21,14 +21,14 @@ export const look = {
     const [g, c] = pen(part, view);
     if (!g) return;
     const { w, h, head, y, lines, heights, stages, past, next, chosen } = view, st = Math.min(w, h) / 16, hair = (x1, y1, x2, y2) => { g.moveTo(x1, y1); g.lineTo(x2, y2); }, x0 = Math.round(head) + 0.5;
-    g.strokeStyle = c.lattice; g.beginPath();
+    g.strokeStyle = c.net; g.beginPath();
     for (let x = (w / 2) % st; x < w; x += st) hair(Math.round(x) + 0.5, 0, Math.round(x) + 0.5, h);
     for (let v = (h / 2) % st; v < h; v += st) hair(0, Math.round(v) + 0.5, w, Math.round(v) + 0.5);
     g.stroke();
     if (chosen) { g.fillStyle = c.orange; g.globalAlpha = +c.pick; for (const s of stages) if (s.stage === chosen.stage) g.fillRect(s.from, 0, s.to - s.from, h); g.globalAlpha = 1; }
     g.setLineDash([2, 5]); g.strokeStyle = c['rule-of']; g.beginPath(); for (const s of stages) hair(Math.round(s.from) + 0.5, 0, Math.round(s.from) + 0.5, h); g.stroke(); g.setLineDash([]);
     g.fillStyle = c['foot-of']; for (const s of stages) g.fillRect(Math.round(s.from) - 6, h - 16, 12, 3);
-    for (let k = 0; k < lines; k++) for (const [points, alpha, wide] of [[past, 0.9, 1.6], [next, +c.future, 1.2]]) { g.strokeStyle = c[HUES[k % 6]]; g.globalAlpha = alpha; g.lineWidth = chosen?.line === k ? wide + 1.4 : wide; way(g, points, k, y); g.stroke(); }
+    for (let k = 0; k < lines; k++) for (const [points, alpha, wide] of [[past, 0.9, 1.6], [next, +c['to-come'], 1.2]]) { g.strokeStyle = c[HUES[k % 6]]; g.globalAlpha = alpha; g.lineWidth = chosen?.line === k ? wide + 1.4 : wide; way(g, points, k, y); g.stroke(); }
     g.globalAlpha = 1; g.lineWidth = 1;
     g.strokeStyle = c['head-of']; g.beginPath(); hair(x0, 0, x0, h); g.stroke();
     for (let k = 0; k < lines; k++) {

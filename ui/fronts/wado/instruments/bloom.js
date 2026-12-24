@@ -20,7 +20,7 @@ export const look = {
     if (!g) return;
     const { h, head, y, lines, heights, stages, past, next, chosen } = view;
     for (const s of stages) {
-      if (s.stage === chosen?.stage) { g.globalAlpha = 0.13; g.fillStyle = c.accent; g.fillRect(s.from, 0, s.to - s.from, h); g.globalAlpha = 1; g.fillRect(s.from, h - 5, s.to - s.from, 5); }
+      if (s.stage === chosen?.stage) { g.globalAlpha = 0.13; g.fillStyle = c.accent; g.fillRect(s.from, 0, s.to - s.from, h); g.globalAlpha = 1; for (const [x, y, a, b] of [[s.from, h - 6, s.to - s.from, 6], [s.from, 0, 2.5, h], [s.to - 2.5, 0, 2.5, h]]) g.fillRect(x, y, a, b); }
       // a place on the floor where a stage begins
       g.strokeStyle = c['text-dim']; g.lineWidth = 1; g.globalAlpha = 0.55; g.beginPath(); g.moveTo(s.from, 14); g.lineTo(s.from, h - 24); g.stroke(); g.globalAlpha = 1;
       g.fillStyle = c['surface-bg']; g.lineWidth = 2; g.beginPath(); g.arc(s.from, h - 18, 4.5, 0, TAU); g.fill(); g.stroke();
