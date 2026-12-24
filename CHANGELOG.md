@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24 — v0.29.0 (Step GUARD-2: the guard finds an edited file from the toolkit)
+**A file that the guard locks: each repo with the guard is behind after this.** The paste in `guard/README.md`, "Who updates the guard in a repo". No check is dropped.
+- `guard.py`, step `files`: each file that `ui/take.py` brought is the one of the `lock.json` beside it. Red: edited, missing, a broken lock, a path that leaves its folder. Not a fault: no lock, a `lock.json` of another tool, Windows line ends.
+- The drafted patch had four gaps, repaired: a look has fonts, and the hash of the guard files stopped with a traceback on them; a broken lock was passed over, so it hid an edit; a file outside the folder was read; names in the folders of `paths.data` were shown.
+- 11 tests with a planted fault for each case. The newest `main` of 12 public repos is green with it; it adds 0.01 seconds at most.
+- `ci.yml`: `engines/` is in the list of the unit tests. Both patches of `docs/plans/en/` are in and gone.
+
 ## 2026-12-24 — Step EN4: haptics for a phone app, small calls and whole pixels in `stage`, an old WebView (no version)
 - **`haptics-native.js`**: a plugin of the phone app vibrates, `buzz(pattern, gap?, plugin?)`. The app gives the plugin or its name. At most one call in 40 ms. With no bridge or no plugin it does what the web file does.
 - **`stage`**: `poke()` says if it asked for a frame; `drop()` takes one back and ends the loop; `draw()` draws at once, before the browser shows a canvas that a new size has cleared; `asked` is true while a frame is on its way.
