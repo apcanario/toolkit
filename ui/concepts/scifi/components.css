@@ -60,8 +60,8 @@ path, circle { fill: none; stroke: var(--soft); vector-effect: non-scaling-strok
 
 /* ---- Choice ---- */
 .picks { display: grid; grid-template-rows: minmax(0, 1fr) 54px; gap: 10px; padding: 10px 6px 10px; }
-.one { --d: min(100cqw - 18px, (100cqh - 88px) * 1.7); position: relative; display: grid; grid-template-columns: 1fr minmax(44px, .84fr) 1fr; width: var(--d); height: calc(var(--d) * .58); place-self: center; }
-.fan { inset: 0; width: 100%; height: calc(var(--d) * .52); } .picks:dir(rtl) .fan { scale: -1 1; }
+.one { --d: min(100cqw - 18px, (100cqh - 88px) * 1.7); position: relative; display: grid; grid-template-columns: 1fr minmax(44px, .84fr) 1fr; width: max(var(--d), 138px); height: calc(var(--d) * .58); place-self: center; }
+.fan { top: 0; left: calc(50% - var(--d) / 2); width: var(--d); height: calc(var(--d) * .52); } .picks:dir(rtl) .fan { scale: -1 1; }
 .fan > g, .edge > g { opacity: 0; transition: opacity var(--near); } :is(.fan, .edge) .heavy { stroke: var(--live); } :is(.fan, .edge) .glow { stroke: var(--halo-live); } .fan .glow { stroke-width: 26; } .fan .near { stroke-width: 16; }
 .fan > .hand { opacity: 1; transform: rotate(-51.5deg); transition: transform var(--fold) var(--glide); }
 :is(.one, .tabs):has(> .w1:is([aria-checked="true"], [aria-selected="true"])) .s1, :is(.one, .tabs):has(> .w2:is([aria-checked="true"], [aria-selected="true"])) .s2, :is(.one, .tabs):has(> .w3:is([aria-checked="true"], [aria-selected="true"])) .s3 { opacity: 1; }

@@ -21,16 +21,16 @@ export const look = {
     const { h, head, y, lines, heights, stages, past, next, chosen } = view;
     for (const s of stages) {
       const own = s.stage === chosen?.stage, x = s.from + 3, wide = s.to - s.from - 6;
-      if (own) { g.fillStyle = c.ember; g.fillRect(x, 8, wide, h - 28); }
-      g.fillStyle = own ? c.live : c.soft; g.fillRect(x, 8, wide, own ? 3 : 1); g.fillRect(x, h - 9, wide, 1); g.fillRect(x, h - 20, wide, 1);
-      if (own) for (let v = x; v + 3.5 <= x + wide + 0.5; v += 5.5) g.fillRect(v, h - 18, 3.5, 8);
+      if (own) { g.fillStyle = c.ember; g.fillRect(x, 8, wide, h - 34); }
+      g.fillStyle = own ? c.live : c.soft; g.fillRect(x, 8, wide, own ? 9 : 1); g.fillRect(x, h - 9, wide, 1); g.fillRect(x, h - 26, wide, 1);
+      if (own) for (let v = x; v + 3.5 <= x + wide + 0.5; v += 5.5) g.fillRect(v, h - 23.5, 3.8, 13);
     }
     for (let k = 0; k < lines; k++) {
       const own = chosen?.line === k;
       way(g, next, k, y); g.strokeStyle = own ? c.live : c.rest; g.lineWidth = own ? 2 : 1.2; g.setLineDash([2, 4]); g.stroke(); g.setLineDash([]);
       way(g, past, k, y); g.strokeStyle = own ? c['halo-live'] : c['halo-val']; g.lineWidth = own ? 15 : 10; g.stroke(); g.strokeStyle = own ? c.live : c.val; g.lineWidth = own ? 5 : 2.8; g.stroke();
     }
-    g.fillStyle = c.hi; g.fillRect(head - 0.75, 0, 1.5, h - 22); for (let v = 8, n = 0; v < h - 24; v += 8, n++) g.fillRect(head - (n % 5 ? 4 : 8), v, n % 5 ? 8 : 16, n % 5 ? 1 : 1.5);
+    g.fillStyle = c.hi; g.fillRect(head - 0.75, 0, 1.5, h - 28); for (let v = 8, n = 0; v < h - 30; v += 8, n++) g.fillRect(head - (n % 5 ? 4 : 8), v, n % 5 ? 8 : 16, n % 5 ? 1 : 1.5);
     for (let k = 0; k < lines; k++) {
       const v = y(heights[k]), own = chosen?.line === k;
       g.fillStyle = c.air; g.beginPath(); g.arc(head, v, 13, 0, TAU); g.fill(); g.fillStyle = c.hi; g.beginPath(); g.arc(head, v, 3.2, 0, TAU); g.fill();
