@@ -12,7 +12,7 @@ Filled once, by the stage `system/pipeline/stages/market.md` of the vault. The f
 ## From the record
 6. **Name:** {{ title }}
 7. **Address:**
-8. **Targets:**{% if not adopt %} {{ targets | join(', ') }}{% endif %}
+8. **Targets:**{% if not adopt and kind != 'engine' %} {{ targets | join(', ') }}{% endif %}
 9. **Price:**
 10. **State:**
 11. **Proof:**
