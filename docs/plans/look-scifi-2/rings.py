@@ -163,7 +163,7 @@ def markup():
     stack = [svg("plate p1", circle(98, "faint"), path(ticks(88, 95, 7.500)), circle(84)), svg("plate p2", bars(78, 14, 40, .35), circle(66), circle(96, "faint")), svg("plate p3", path(arc(88, 14, 166) + arc(88, 194, 346), "mark"), circle(74), path(ticks(60, 70, 30))), svg("plate p4", circle(58, "lens"), circle(58), bars(44, 9, 24, .4), circle(22, "tri"))]
     out["sheet"] = f'''<div class="air store">
   <button data-el="opener" class="opener hold">{HOLD}</button><i class="stack">{"".join(stack)}<i class="axis"></i></i>
-</div><dialog data-el="sheet" class="panel">{svg("ring crest", circle(99), path(ticks(88, 95, 6)), bars(78, 9, 60, .35, 180, 262), circle(66, "faint"))}<i class="lock"></i><h2 data-el="heading" class="title"></h2><div data-el="body" class="text"><p data-el="text"></p><label data-el="label"></label><input data-el="field" class="write"><button data-el="next" class="hold next">{HOLD}</button></div><button data-el="close" class="hold done">{HOLD}<i class="charge"></i></button></dialog>'''
+</div><dialog data-el="sheet" class="panel">{svg("ring crest", circle(99), path(ticks(88, 95, 6)), bars(78, 11, 60, .35, 180, 268), circle(66, "faint"))}<i class="lock"></i><h2 data-el="heading" class="title"></h2><div data-el="body" class="text"><p data-el="text"></p><label data-el="label"></label><input data-el="field" class="write"><button data-el="next" class="hold next">{HOLD}</button></div><button data-el="close" class="hold done">{HOLD}<i class="charge"></i></button></dialog>'''
     knob = svg("knob", circle(92, "far"), path(arc(66, 18, 162) + arc(66, 198, 342), "apart"), path(arc(66, 4, 176) + arc(66, 184, 356), "shut"), path("M-24 0H24", "mark"), path("M0 -24V24", "mark post"))
     told = svg("ring mix", circle(98, "faint"), path(ticks(86, 93, 7.500)), bars(74, 12, 48, .35, 0, 235), circle(60), bars(48, 12, 32, .35, 0, 150), circle(34, "faint"))
     fold = lambda more: f'<details data-el="disclosure" class="fold"><summary data-el="summary" class="head">{knob}<i class="lead"></i></summary><div data-el="body" class="told"><i class="stem"></i>{more}</div></details>'
@@ -193,6 +193,49 @@ def markup():
     print(sum(len(t) for t in out.values()), "bytes of markup")
 
 
+def instruments():
+    """What an instrument shows without a script. The place of each box is of the library."""
+    scale = svg("v-scope", path(ticks(91, 97, 5.4, -135, 135, 5)), path(ticks(88, 98, 27, -135, 135), "mark"), path(arc(83, -135, 135) + arc(65, -135, 135)), circle(50, "lens"), circle(50))
+    run = svg("v-scope v-arc", glow(arc(74, -135, 135)), bars(74, 12, 60, .3, -135, 135))
+    hand = '<i class="v-hand" data-turn>' + svg("v-scope", '<path class="tri" d="M0 -64L7 -52H-7Z"/>', path("M0 -46V-22", "mark v-needle")) + "</i>"
+    cross = "".join(arc(94, q * 90 + 14, q * 90 + 76) for q in range(4))
+    # two rings round the finger: the outer one is as long as x, the inner one as y
+    aim = lambda k: svg(f"tp-ring {k}", circle(94, "void"), circle(94, "faint"), path(arc(84, -135, 135) + arc(56, -135, 135)), '<g class="tp-x">' + path(arc(84, -135, 135), "heavy", ' pathLength="100" stroke-width="13"') + '</g><g class="tp-y">' + path(arc(56, -135, 135), "heavy", ' pathLength="100" stroke-width="9"') + "</g>", path(ticks(18, 34, 90), "mark"), circle(6, "dot"))
+    grip = svg("v-grip", circle(94, "void"), path(cross, "rim"), circle(20, "dot"))
+    out = {
+        "dial": f'''<div data-el="dial" class="air v">
+  <span data-el="label" class="v-name"></span><output data-el="value" class="v-val"></output>
+  <div data-el="surface" class="v-dial">{scale}<i class="v-way">{run}</i>{hand}<input data-el="input"></div>
+</div>''',
+        "fader": f'''<div data-el="dial" class="air v">
+  <span data-el="label" class="v-name"></span><output data-el="value" class="v-val"></output>
+  <div data-el="surface" class="v-fader"><i class="v-track"></i><i class="v-run"></i><i class="v-thumb" data-thumb>{grip}</i><input data-el="input"></div>
+  <div data-part="meter" data-el="meter" class="v-meter"><i data-el="level" class="v-level"></i><i data-el="peak" class="v-peak"></i></div>
+</div>''',
+        "number-drag": '''<div data-el="dial" class="air v">
+  <span data-el="label" class="v-name"></span><span data-el="unit" class="v-name v-unit"></span>
+  <div data-el="surface" class="v-number"><i class="lock"></i><i class="v-scale" data-scale><i class="v-ruler"></i><i class="v-run"></i><i class="v-mark" data-mark></i></i><input data-el="input" class="v-digits"></div>
+</div>''',
+        "touch-pad": f'''<div data-el="touch-pad" class="air">
+  <div data-el="surface" class="tp"><i class="tp-far"></i><i class="tp-h"></i><i class="tp-v"></i>{aim("tp-rest")}<i data-el="finger" class="tp-aim">{aim("tp-held")}</i><i class="tp-foot"></i><i class="tp-edge"></i><span data-el="y-label" class="what tp-name"></span><span data-el="x-label" class="what tp-name"></span><span class="numbers tp-figure"><output data-el="x-value"></output><output data-el="y-value"></output></span><input data-el="x"><input data-el="y"></div>
+</div>''',
+        "harmony-pad": '''<div data-el="touch-pad" class="air">
+  <p data-el="chord" class="hp-chord"><span data-el="now" class="hp-now"></span><span data-el="next" class="hp-next"></span></p>
+  <div data-el="surface" class="hp"><span data-el="lane" class="hp-lane"><span data-el="name" class="hp-name"></span></span><canvas class="ink" aria-hidden="true"></canvas><i data-el="finger" class="hp-bead"></i><input data-el="x"><input data-el="y"></div>
+</div>''',
+        "handpan": '''<div data-el="handpan" class="air hn"><canvas data-pan aria-hidden="true"></canvas><p data-el="tuning" class="what hn-call"></p>''' + "".join(f'<button data-el="field"{c} class="hn-field"><span class="hn-id"><span data-el="note"></span><span data-el="octave" class="hn-oct"></span></span></button>' for c in (" data-centre", "")) + "</div>",
+        "queued-switch": '''<div data-el="queued-switch" class="air qs">
+  <div data-el="channel" class="qs-item">
+    <button data-el="switch" class="hold qs-key"><i data-lamp class="qs-lamp"><i class="qs-half"></i><i class="qs-half qs-next"></i><i class="qs-core"></i></i></button>
+    <p data-el="words" class="qs-words"><span data-el="label" class="qs-name"></span><span data-el="state" class="qs-state"></span></p>
+  </div>
+</div>''',
+    }
+    for part, text in out.items():
+        (LOOK / "instruments" / f"{part}.html").write_text(text + "\n", "utf-8")
+
+
 if __name__ == "__main__":
     tokens((sys.argv[1:] or ["B"])[0])
     markup()
+    instruments()
