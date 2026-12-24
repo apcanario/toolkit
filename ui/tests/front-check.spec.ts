@@ -170,14 +170,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 12 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 22 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 12]);
+  expect([said.faults, said.parts.length]).toEqual([[], 22]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);
