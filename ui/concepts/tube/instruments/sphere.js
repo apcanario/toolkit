@@ -10,7 +10,7 @@ export const look = {
     const { g, R } = b, beam = b.ink('--beam'), hot = b.ink('--hot'), signal = b.ink('--signal'), far = b.ink('--far'), deep = b.ink('--deep'), back = b.ink('--back');
     if (!beam || !signal || !back) return true; // the colours come with the style sheet
     const line = (stroke, width, alpha, draw) => { g.strokeStyle = stroke; g.lineWidth = width; g.globalAlpha = alpha; g.beginPath(); draw(); g.stroke(); };
-    line(deep, 1, .9, () => { for (const e of NET) b.line(g, e, false); });
+    line(deep, 1, .7, () => { for (const e of NET) b.line(g, e, false); });
     if (b.links.length) line(far, 1, .4, () => { for (const l of b.links) b.bow(g, l, false); });
     b.dots(g, { front: false, pick: i => b.named[i], shape: (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * 1.4), paint(g, q, alpha) { g.globalAlpha = Math.min(.45, alpha * 1.3); g.fillStyle = beam; g.fill(); } });
     line(far, 1.2, 1, () => { for (const e of NET) b.line(g, e, true); });

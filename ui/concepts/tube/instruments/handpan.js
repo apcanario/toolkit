@@ -15,13 +15,11 @@ export const look = {
       one = { key, on: Object.assign(document.createElement('canvas'), { width: w, height: h }) }; kept.set(canvas, one);
       const p = one.on.getContext('2d'); p.setTransform(k, 0, 0, k, M * k, M * k); p.lineJoin = 'round';
       const line = (ink, wide) => { p.strokeStyle = ink; p.lineWidth = wide; p.stroke(); }, R = M * .965, up = M * .035, ribs = Math.max(1, fields.length - 1) * 4;
-      // the skirt under the rim, then the hull: its ribs go to the plate in the middle
-      ring(p, 0, up, R - 1); line(c.deep, 1); p.beginPath(); for (let i = 0; i <= ribs / 2; i++) { const a = i / ribs * TAU, x = Math.cos(a) * R, y = Math.sin(a) * R; p.moveTo(x, y - up * .4); p.lineTo(x, y + up); } line(c.far, 1);
-      p.beginPath(); for (let i = 0; i < ribs; i++) { const a = (i + .5) / ribs * TAU, from = M * .3; p.moveTo(Math.cos(a) * from, Math.sin(a) * from - up * .2); p.quadraticCurveTo(Math.cos(a) * M * .7, Math.sin(a) * M * .7 - up * .9, Math.cos(a) * R, Math.sin(a) * R - up * .4); } line(c.far, 1);
-      ring(p, 0, -up * .5, M * .5); line(c.far, 1);
+      // the hull: its ribs go from the rim to the plate in the middle
+      p.setLineDash((style.getPropertyValue('--dash').match(/\d+/g) ?? []).map(Number)); // the pen breaks a line that is far
+      p.beginPath(); for (let i = 0; i < ribs; i++) { const a = (i + .5) / ribs * TAU, from = M * .3; p.moveTo(Math.cos(a) * from, Math.sin(a) * from - up * .2); p.quadraticCurveTo(Math.cos(a) * M * .7, Math.sin(a) * M * .7 - up * .9, Math.cos(a) * R, Math.sin(a) * R - up * .4); } line(c.far, 1); p.setLineDash([]);
       ring(p, 0, -up * .4, R); line(c.glow, 8); line(c.beam, 2.2);
-      // each plate stands on four posts
-      for (const { x, y, r } of all) { const s = r * .82; p.beginPath(); for (let q = 0; q < 4; q++) { const a = q / 4 * TAU + TAU / 8, away = 1.17; p.moveTo(x + Math.cos(a) * s, y + Math.sin(a) * s); p.lineTo((x + Math.cos(a) * s * away) * .985, (y + Math.sin(a) * s * away) * .985 + 3); } line(c.beam, 1.2); ring(p, x, y, r, SIDES, .5); p.fillStyle = c.back; p.fill(); line(c.glow, 6); line(c.beam, 1.8); p.fillStyle = c.hot; for (let q = 0; q < SIDES; q++) { const a = (q + .5) / SIDES * TAU; p.beginPath(); p.arc(x + Math.cos(a) * r, y + Math.sin(a) * r, 1.8, 0, TAU); p.fill(); } }
+      for (const { x, y, r } of all) { ring(p, x, y, r, SIDES, .5); p.fillStyle = c.back; p.fill(); line(c.glow, 6); line(c.beam, 1.8); p.fillStyle = c.hot; for (let q = 0; q < SIDES; q++) { const a = (q + .5) / SIDES * TAU; p.beginPath(); p.arc(x + Math.cos(a) * r, y + Math.sin(a) * r, 1.8, 0, TAU); p.fill(); } }
     }
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); g.drawImage(one.on, 0, 0);
     g.setTransform(k, 0, 0, k, M * k, M * k); g.lineJoin = 'round';

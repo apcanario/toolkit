@@ -1,9 +1,9 @@
 :host {
-  --glass: #b9ecb4;
-  --haze: #a9e2ab;
-  --back: #c2f0bd;
+  --glass: #8fd39a;
+  --haze: #d4f5c4;
+  --back: #a9e0ab;
   --words: #071b36;
-  --faint: #1f4662;
+  --faint: #17395a;
   --beam: #0d2f57;
   --hot: #04142b;
   --far: rgba(13, 47, 87, 0.6);
@@ -14,10 +14,11 @@
   --alert: rgba(163, 18, 10, 0.16);
   --main: #0d2f57;
   --on-main: #dffbd8;
-  --edge: rgba(247, 255, 226, 0.9);
-  --rim: #fbfff0;
+  --edge: rgba(0, 0, 0, 0);
+  --rim: #f2ffe2;
   --shade: rgba(140, 200, 146, 0.86);
-  --fill: repeating-linear-gradient(-45deg, rgba(13, 47, 87, 0.34) 0 1px, transparent 1px 5px);
+  --light: linear-gradient(0deg, #e6fbd2, rgba(212, 245, 196, 0.5) 34%, rgba(143, 211, 154, 0) 84%);
+  --fill: linear-gradient(#f3ffe6, #f3ffe6);
   --dash: 5 3;
   --bend: 3px;
   --face: "tube/Beam", "Segoe UI", sans-serif;
@@ -49,6 +50,7 @@
   --edge: rgba(0, 0, 0, 0.72);
   --rim: #1c1207;
   --shade: rgba(6, 3, 1, 0.84);
+  --light: radial-gradient(90% 84% at 50% 46%, #1f1206, rgba(31, 18, 6, 0));
   --fill: linear-gradient(rgba(255, 181, 46, 0.17), rgba(255, 181, 46, 0.17));
   --dash: none;
   --bend: 20px / 16px;

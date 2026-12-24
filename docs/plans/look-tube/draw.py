@@ -16,15 +16,16 @@ LOOK = Path(__file__).resolve().parents[3] / "ui/concepts/tube"
 # ---- colours and sizes: (day, night), or one for both ----
 TOKENS = {
     "colour": {
-        "glass": ("#b9ecb4", "#0a0603"), "haze": ("#a9e2ab", "#1f1206"), "back": ("#c2f0bd", "#120a04"),
-        "words": ("#071b36", "#ffe3a8"), "faint": ("#1f4662", "#e0a654"), "beam": ("#0d2f57", "#ffb52e"), "hot": ("#04142b", "#fff3d0"),
+        "glass": ("#8fd39a", "#0a0603"), "haze": ("#d4f5c4", "#1f1206"), "back": ("#a9e0ab", "#120a04"),
+        "words": ("#071b36", "#ffe3a8"), "faint": ("#17395a", "#e0a654"), "beam": ("#0d2f57", "#ffb52e"), "hot": ("#04142b", "#fff3d0"),
         "far": ("rgba(13, 47, 87, 0.6)", "rgba(255, 181, 46, 0.46)"), "deep": ("rgba(13, 47, 87, 0.36)", "rgba(255, 181, 46, 0.24)"), "lit": ("rgba(13, 47, 87, 0.13)", "rgba(255, 181, 46, 0.17)"),
         "glow": ("rgba(13, 47, 87, 0)", "rgba(255, 160, 30, 0.36)"), "signal": ("#a3120a", "#ff7350"), "alert": ("rgba(163, 18, 10, 0.16)", "rgba(255, 115, 80, 0.2)"),
-        "main": ("#0d2f57", "#ffb52e"), "on-main": ("#dffbd8", "#1a0d00"), "edge": ("rgba(247, 255, 226, 0.9)", "rgba(0, 0, 0, 0.72)"), "rim": ("#fbfff0", "#1c1207"), "shade": ("rgba(140, 200, 146, 0.86)", "rgba(6, 3, 1, 0.84)"),
+        "main": ("#0d2f57", "#ffb52e"), "on-main": ("#dffbd8", "#1a0d00"), "edge": ("rgba(0, 0, 0, 0)", "rgba(0, 0, 0, 0.72)"), "rim": ("#f2ffe2", "#1c1207"), "shade": ("rgba(140, 200, 146, 0.86)", "rgba(6, 3, 1, 0.84)"),
     },
-    # what makes two devices of it: a pen fills by hatching and breaks the lines that are far; a tube is round, a plate of glass is cut
+    # what makes two devices of it: the light of a tube is in its middle, that of a plate comes in at its foot; what is near lets the light through; a pen breaks the lines that are far; a tube is round, a plate is cut
     "kind": {
-        "fill": ("repeating-linear-gradient(-45deg, rgba(13, 47, 87, 0.34) 0 1px, transparent 1px 5px)", "linear-gradient(rgba(255, 181, 46, 0.17), rgba(255, 181, 46, 0.17))"),
+        "light": ("linear-gradient(0deg, #e6fbd2, rgba(212, 245, 196, 0.5) 34%, rgba(143, 211, 154, 0) 84%)", "radial-gradient(90% 84% at 50% 46%, #1f1206, rgba(31, 18, 6, 0))"),
+        "fill": ("linear-gradient(#f3ffe6, #f3ffe6)", "linear-gradient(rgba(255, 181, 46, 0.17), rgba(255, 181, 46, 0.17))"),
         "dash": ("5 3", "none"), "bend": ("3px", "20px / 16px"),
     },
     "type": {"face": '"tube/Beam", "Segoe UI", sans-serif', "t-m": "14px", "t-l": "18px"},
@@ -89,7 +90,7 @@ def tile(part, css, inside, after=""):
 
 def button():
     tri, bars = [(24, 10), (62, 32), (24, 54), (24, 10)], [[(22, 12), (35, 12), (35, 52), (22, 52), (22, 12)], [(47, 12), (60, 12), (60, 52), (47, 52), (47, 12)]]
-    sign = svg("".join(f'<g class="{css}"><path class="fill" d="{d(l)}"/>{near(l, p)}</g>' for css, l, p in (("go", [tri], tri), ("rest", bars, [p for b in bars for p in b[:4]]))), "sign", "0 0 80 64", False)
+    sign = svg("".join(f'<g class="{css}"><path class="fill" d="{d(l)}"/>{near(l)}</g>' for css, l, p in (("go", [tri], tri), ("rest", bars, [p for b in bars for p in b[:4]]))), "sign", "0 0 80 64", False)
     tile("button", "keys", f'<button data-el="button" class="at start"></button>\n  <button data-el="button" class="at face repeat"></button><button data-el="button" class="at face later"></button>\n  <button data-el="button" class="play">{sign}</button>')
 
 
@@ -102,10 +103,11 @@ def choice():
 
 
 def switch():
+    # a gate with two leaves: they meet when it is shut, and stand at its sides when it is open
     r = rect(3, 3, 66, 38)
     inner = [go(p, (36, 22), .62) for p in r]
-    gate = svg(path([[p, go(p, (36, 22), .62)] for p in r[:4]] + [[go(p, (36, 22), .34) for p in r]], "far way") + f'<path class="core" d="{d([inner])}z"/>' + path([inner], "near way")
-               + f'<g class="blind"><path class="cover" d="{d([r])}z"/>' + path([[(3, 3 + i * 6.33), (69, 3 + i * 6.33)] for i in range(1, 7)], "slat") + "</g>" + near([r], r[:4], "frame"), "gate", "0 0 72 44", False)
+    leaf = lambda x, grip, css: f'<g class="{css}"><path class="cover" d="{d([rect(x, 3, 33, 38)])}z"/>' + path([[(36, 3), (36, 41)]], "slat") + path([[(grip, 17), (grip, 27)]], "slat") + "</g>"
+    gate = svg(path([[p, go(p, (36, 22), .62)] for p in r[:4]] + [[go(p, (36, 22), .34) for p in r]], "far way") + f'<path class="core" d="{d([inner])}z"/>' + leaf(3, 31, "leaf-a") + leaf(36, 41, "leaf-b") + near([r], r[:4], "frame"), "gate", "0 0 72 44", False)
     tile("switch", "arms", "\n  ".join(f'<button data-el="switch" class="arm">{gate}</button>' for _ in range(3)))
 
 
@@ -154,27 +156,22 @@ def disclosure():
     # an arrow with its way: shut it goes down into the depth, open it comes up
     down = lambda y, w, h: [(24 - w, y), (24, y + h), (24 + w, y)]
     up = lambda y, w, h: [(24 - w, y + h), (24, y), (24 + w, y + h)]
-    arrow = lambda f, far, thick: path([f(*far)], "far") + near([f(*thick)], f(*thick))
-    mark = svg('<g class="shut">' + arrow(down, (21, 9, 7), (8, 15, 12)) + '</g><g class="wide">' + arrow(up, (8, 9, 7), (18, 15, 12)) + "</g>", "hatch", "0 0 48 38", False)
+    arrow = lambda f, far, thick: path([f(*far)], "far") + near([f(*thick)])
+    mark = svg('<g class="shut">' + arrow(down, (21, 9, 7), (8, 15, 12)) + '</g><g class="wide">' + arrow(up, (8, 9, 7), (18, 15, 12)) + "</g>", "mark-of", "0 0 48 38", False)
     one = f'<details data-el="disclosure" class="fold"><summary data-el="summary" class="head">{mark}</summary><div data-el="body" class="told"></div></details>'
     tile("disclosure", "folds", f"{one}\n  {one}")
 
 
 def pager():
-    # five cards that stand one behind the other; the one that is read is pulled up
+    # five cards: the one that is read stands in front, those before it go away to the left, those after it to the right
     cards = "".join(f'<i class="leaf" style="--n:{i}"></i>' for i in range(5, 0, -1))
     arrow = '<i class="arrow"></i>'
     tile("pager", "file", f'<div data-el="pager" class="pages"><i class="cut"><i class="drawer">{cards}</i></i>\n  <button data-el="step" class="step">{arrow}</button><output data-el="output" class="place"></output><button data-el="step" class="step next">{arrow}</button></div>')
 
 
 def field():
-    # a ledge: its front edge is the line that is written on, and its two sides go away beside the figures
-    eye = (50, 18)
-    f = [(0, 100), (100, 100)]
-    b = [go(p, eye, .3) for p in f]
-    tray = svg(path([[f[0], b[0]], [f[1], b[1]]], "far"), "tray")
-    trace = lambda: svg(near([[(0, 6), (38, 6), (42, 1), (47, 11), (52, 1), (57, 11), (61, 6), (100, 6)]], (), "bad"), "broken", "0 0 100 12")
-    tile("field", "asks", f'<div data-el="field" class="ask"><label data-el="label" class="what"></label>{tray}<input data-el="input" class="entry"><i class="brim"></i>{trace()}<p data-el="hint" class="hint"></p><p data-el="error" class="wrong"></p></div>')
+    trace = svg(near([[(0, 6), (38, 6), (42, 1), (47, 11), (52, 1), (57, 11), (61, 6), (100, 6)]], (), "bad"), "broken", "0 0 100 12")
+    tile("field", "asks", f'<div data-el="field" class="ask"><label data-el="label" class="what"></label><input data-el="input" class="entry"><i class="brim"></i>{trace}<p data-el="hint" class="hint"></p><p data-el="error" class="wrong"></p></div>')
 
 
 def card():
@@ -206,6 +203,34 @@ def toast():
     file.write_text('<div data-el="toast"><div data-el="note" class="note"><span data-el="text"></span><button data-el="action" class="undo"></button><button data-el="close" class="shut-it"><i class="cross"></i></button></div></div>\n' + file.read_text("utf-8"), "utf-8")
 
 
+def dial():
+    """The fence of the slider, bent round a hub: a post for each 1/40, longer where the value is more."""
+    at = lambda a, r: (r * sin(a * pi / 180), -r * cos(a * pi / 180))
+    turn, high = lambda k: -135 + 270 * k, lambda k: 32 + 3 + 12 * k ** 1.4
+    ks = [i / 40 for i in range(41)]
+    posts, top = [[at(turn(k), 30), at(turn(k), high(k))] for k in ks], [at(turn(i / 80), high(i / 80)) for i in range(81)]
+    box = "-48 -48 96 96"
+    off, on = svg(path(posts, "far") + path([top], "far"), "v-scope", box, False), svg(path(posts, "v-post") + near([top]), "v-scope v-on", box, False)
+    hub = svg('<circle class="v-end" r="13"/>', "v-scope", box, False)
+    (LOOK / "instruments/dial.html").write_text(f'''<div data-el="dial" class="tube v">
+  <span data-el="label" class="v-name"></span><output data-el="value" class="v-val"></output>
+  <div data-el="surface" class="v-dial">{off}{on}<i class="v-hand" data-turn><i class="v-point"></i></i>{hub}<input data-el="input"></div>
+</div>
+''', "utf-8")
+    # the fader: a ladder, wide and thick where it is near
+    n_, wide = 34, lambda y: 13 + 15 * (1 - y / 100)
+    bar = lambda i: (lambda y, h: [(28 - wide(y), y), (28 + wide(y), y), (28 + wide(y), y + h), (28 - wide(y), y + h)])(100 - (i + 1) * 100 / n_ + .6, .5 + .9 * i / n_)
+    ladder = f'<path class="v-bars" d="{d([bar(i) for i in range(n_)])}"/>'
+    rails = [[(28 - wide(100), 100), (28 - wide(0), 0)], [(28 + wide(100), 100), (28 + wide(0), 0)]]
+    way, run = svg(ladder + path(rails, "thin"), "v-way-up", "0 0 56 100"), svg(ladder, "v-run", "0 0 56 100")
+    (LOOK / "instruments/fader.html").write_text(f'''<div data-el="dial" class="tube v">
+  <span data-el="label" class="v-name"></span><output data-el="value" class="v-val"></output>
+  <div data-el="surface" class="v-fader">{way}{run}<i class="v-thumb" data-thumb></i><input data-el="input"></div>
+  <div data-part="meter" data-el="meter" class="v-meter"><i data-el="level" class="v-level"></i><i data-el="peak" class="v-peak"></i></div>
+</div>
+''', "utf-8")
+
+
 def peak():
     """The peak of the step grid as a cut (clip-path): a line of 2.5 px along a bell, and what is under it. Shares of the step, and the width of the line in px."""
     from math import exp, hypot
@@ -227,6 +252,7 @@ if __name__ == "__main__":
         (LOOK / folder).mkdir(parents=True, exist_ok=True)
     tokens()
     peak()
+    dial()
     for part in (button, choice, switch, slider, tabs, sheet, disclosure, pager, field, card, row, toast):
         part()
     print({f.name: f.stat().st_size for f in sorted((LOOK / "markup").iterdir())})
