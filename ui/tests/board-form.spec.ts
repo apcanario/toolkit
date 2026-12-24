@@ -16,6 +16,7 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 3]]) test(`
   await page.setViewportSize({ width, height: 900 });
   await page.goto(FILE);
   await page.locator('#forms').evaluate(e => e.scrollIntoView());
+  await expect(page.locator('#form')).toBeInViewport();
   let first: unknown;
   for (const look of LOOKS) for (const mode of MODES) {
     await theme(page, look).evaluate((e: HTMLElement) => e.click());
@@ -71,6 +72,7 @@ test('the states are native, and a screen reader hears them', async ({ page }) =
 test('a change of look keeps what a person typed, the focus and the caret; out of view the group waits, and it is dressed when it comes near', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(FILE);
+  const form = page.locator('#form');
   const [first, second, third] = LOOKS, own = await dress(page);
   await theme(page, second).click();
   await expect(page.locator('html')).toHaveAttribute('data-mode', /./);
@@ -78,10 +80,10 @@ test('a change of look keeps what a person typed, the focus and the caret; out o
   expect(await dress(page), 'far below').toBe(own);
   await page.locator('#forms').evaluate(e => e.scrollIntoView());
   await expect.poll(() => dress(page)).not.toBe(own);
-  const place = page.getByLabel('Place');
+  const place = form.getByLabel('Place');
   await place.fill('Aljezur and back');
   await place.evaluate((e: HTMLInputElement) => { e.focus(); e.setSelectionRange(3, 5); });
-  await page.getByLabel('Notes', { exact: true }).fill('Two lines\nof words');
+  await form.getByRole('textbox', { name: 'Notes' }).fill('Two lines\nof words');
   await place.focus();
   await place.evaluate((e: HTMLInputElement) => e.setSelectionRange(3, 5));
   for (const look of [third, first, ...LOOKS.slice(-2)]) {
@@ -90,7 +92,7 @@ test('a change of look keeps what a person typed, the focus and the caret; out o
     await expect.poll(() => dress(page), look).not.toBe(was);
     await expect(place).toBeFocused();
     expect(await place.evaluate((e: HTMLInputElement) => [e.value, e.selectionStart, e.selectionEnd]), look).toEqual(['Aljezur and back', 3, 5]);
-    await expect(page.getByLabel('Notes', { exact: true })).toHaveValue('Two lines\nof words');
+    await expect(form.getByRole('textbox', { name: 'Notes' })).toHaveValue('Two lines\nof words');
   }
 });
 
