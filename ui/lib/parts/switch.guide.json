@@ -1,0 +1,45 @@
+{
+  "part": "switch",
+  "is": "One setting with a name that is on or off, and that acts at once.",
+  "use_when": [
+    { "say": "a setting of the page is on or off, and one sees at once what it does", "seen": "rstr src/app/App.tsx: anyRow, the switch \"Any style\", which changes the palettes that the control over it offers, at 652497f" },
+    { "say": "a thing in a list stays there and counts or does not count", "seen": "rstr src/app/App.tsx: textRow(), the switch of a line of text, which leaves the poster and keeps its words, at 652497f" },
+    { "say": "an effect is in the sound or not, and it stands beside the dials of the other effects", "seen": "groovebox src/ui/tabs/MixTab.tsx: SpaceDials(), the switch \"Lo-fi\" beside two dials, at 762b969" }
+  ],
+  "not_when": [
+    { "say": "the two values have names of their own", "instead": "choice", "why": "\"Light\" and \"Dark\": nobody can say which of them is \"on\"" },
+    { "say": "it changes at the next bar of the music and not now", "instead": "queued-switch", "why": "a switch that is on and does not sound yet is a lie; that part shows \"it waits\"" },
+    { "say": "it is a tool in a row of tools, and a person puts it away after the work", "instead": "button", "why": "a button with aria-pressed is a tool in the hand; a switch is a setting that is still there tomorrow" },
+    { "say": "it counts only after a tap on Save, or a form sends it", "instead": "native:input[type=checkbox]", "why": "a switch acts at once and sends nothing with a form" },
+    { "say": "it only opens more settings under it", "instead": "disclosure", "why": "to open a place is not to turn a thing on. When it does both, take a switch and a disclosure" }
+  ],
+  "app_gives": [
+    "a button with the name of the setting in it, or in aria-label",
+    "aria-checked=\"true\" when it is on at the start",
+    "what it does, in the listener of partchange, and that it is still so at the next visit"
+  ],
+  "words": [
+    "the name of the thing, one to three words: \"Weekends too\"",
+    "the name is the same in both states: no \"on\" or \"off\" in it",
+    "say what is there when it is on: \"Sound\", and not \"Mute\""
+  ],
+  "examples": [
+    { "name": "three settings", "good": true, "markup": "switch.settings.html", "why": "each has a name, each acts at once, and the line under them says what one gets" },
+    { "name": "a name that says the state too", "good": false, "markup": "switch.bad-name.html", "why": "a screen reader says \"Reminders off, switch, off\", and after a tap a person hears two changes" }
+  ],
+  "access": [
+    "it is heard as a switch with its name, on or off",
+    "each one is a stop of the keyboard",
+    "the look shows on and off with no colour: the front check asks for it"
+  ],
+  "limits": [
+    "little use yet: two public apps have the case, and none of them runs on this part. So it is a trial",
+    "it sends nothing with a form",
+    "a drag of the thumb does nothing: it is a tap",
+    "before the script runs it is a plain button, and nobody hears that it is a switch",
+    "the looks are not tested from right to left",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["choice", "button", "queued-switch"],
+  "status": { "state": "trial", "since": "361cd11", "reviewed": null }
+}

@@ -1,0 +1,47 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/dial.css">
+<style>
+/* a look draws the knob. With no look these lines do: a frame, and a pointer that turns with the value */
+[data-el="surface"] { border: 2px solid; }
+[data-turn] { background: linear-gradient(currentColor, currentColor) 50% 8px / 4px 28px no-repeat; }
+[data-focus] [data-el="surface"] { outline: 3px solid; }
+</style>
+
+<div style="height: 240px">
+<div data-part="dial" data-el="dial" data-text="{value} %">
+<span data-el="label">Tone</span>
+<output data-el="value">40 %</output>
+<div data-el="surface"><i data-turn></i><input data-el="input" type="range" min="0" max="100" value="40" autocomplete="off"></div>
+</div>
+</div>
+<p>Drag it up and down. On a phone the first drag can be silent: it wakes the sound.</p>
+
+<script type="module">
+import './lib/instruments/dial.js';
+import { mount } from './lib/core.js';
+
+const dial = document.querySelector('[data-part="dial"]');
+let sound, filter, loud;
+function build() {
+  sound = new AudioContext();
+  const note = new OscillatorNode(sound, { type: 'sawtooth', frequency: 110 });
+  filter = new BiquadFilterNode(sound, { Q: 6 });
+  loud = new GainNode(sound, { gain: 0 });
+  note.connect(filter).connect(loud).connect(sound.destination);
+  note.start();
+}
+// a low note sounds while the knob turns, and the knob opens it from dark to bright
+dial.addEventListener('partchange', e => {
+  if (!sound) build();
+  sound.resume();
+  const now = sound.currentTime;
+  filter.frequency.setTargetAtTime(100 * 2 ** (6 * e.detail.at), now, 0.02);
+  loud.gain.cancelScheduledValues(now);
+  loud.gain.setTargetAtTime(0.25, now, 0.02);
+});
+// `change` is the end: the finger is up, or a key is done
+dial.addEventListener('change', () => loud?.gain.setTargetAtTime(0, sound.currentTime + 0.3, 0.15));
+// a phone lets a page sound when a finger goes up, not when it comes down
+addEventListener('pointerup', () => sound?.resume());
+mount(document);
+</script>
