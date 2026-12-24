@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-24 — Step LIB-EM: ten parts of esc and ram, in all 14 looks (no version)
+- New in `ui/lib/`: `tick-row`, `edit-list`, `grouped-list`, `long-press`, `fit`, `hidden-controls`, and the instruments `bands`, `breath-ring` (with its small form `halo`) and `scenes`. Each has its contract, bare markup, guide and a bad example. The behaviour is that of the apps byte for byte, but for `fit`.
+- **`slider.js` has ticks as an option**, `data-ticks="10"`: `partchange` with `tick`, `from`, `value`, and `data-held` while a finger is on it. A slider with no `data-ticks` sends nothing and gets no new attribute.
+- **`fit.js` repaired:** `scrollWidth` is a whole number, so words that were a part of a pixel too wide "fitted", and the browser cut them with three dots: in 26 of 240 cases in the look of ram (two names, 120 widths).
+- `handpan.css`: `data-room="none"` on the part gives a pan as large as its box, for an app with a stage of its own. Without it nothing changes.
+- Each look draws them in `extra.css`, `markup/<part>.html` and `instruments/`. They are not on the switchboard: its twelve tiles have a fixed layout. To play: `docs/plans/lib-em/ten.html`.
+- `ui/front-check.mjs` looks at them too, as at the others; a look can leave them out. The design tools ask a new product for the twelve parts of the switchboard only, as before.
+- What esc and ram do to take them, tried on copies of both: `docs/plans/lib-em/apps.md`.
+
 ## 2026-12-24 — Step DS-2: a guide for each part (no version)
 - 16 more guides: each of the 18 contracts has one. The list of known gaps is empty and stays empty, so rule 7 of `ui/guide-check.mjs` (another guide names the part) is a fault now. A guide with no contract is no longer counted by rule 7 too.
 - 35 new example files beside the guides. The first one of each works when it is copied, and that of an instrument sounds.

@@ -4,7 +4,7 @@ Tried on 24 December 2026 on copies of `main`: esc at `3494495`, ram at `43c04fc
 
 | App | Its proof before | With the lock | Its other tests |
 |---|---|---|---|
-| esc, `npm run front` | EQUAL: 388 states, 388 pictures, 93 cases, 14 long runs with 4,078 notes | ESC_RESULT | `npm test`: 101 of 101 |
+| esc, `npm run front` | EQUAL: 388 states, 388 pictures, 93 cases, 14 long runs with 4,078 notes | EQUAL: the same numbers | `npm test`: 101 of 101 |
 | ram, `npm run front` | EQUAL: 318 states, 318 pictures, 64 cases | EQUAL: the same numbers | `npm run check`: 173 of 173 (one test goes, below), `npm run parts`: 28 of 28 |
 
 ## esc
