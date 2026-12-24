@@ -22,28 +22,31 @@
    "kind": "part",
    "cells": {
     "contrast": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
     },
     "focus": {
-     "state": "none",
-     "say": "not tested"
+     "state": "not needed",
+     "say": "it takes no focus"
     },
     "size": {
-     "state": "none",
-     "say": "not tested"
+     "state": "not needed",
+     "say": "nobody taps it"
     },
     "motion": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
     },
     "keys": {
-     "state": "none",
-     "say": "not tested"
+     "state": "not needed",
+     "say": "it has no key"
     },
     "wcag": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/tests/swap-layout.spec.ts",
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
     },
     "person": {
      "state": "none",
@@ -134,28 +137,35 @@
    "kind": "part",
    "cells": {
     "contrast": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
     },
     "focus": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
     },
     "size": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
     },
     "motion": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
     },
     "keys": {
      "state": "none",
-     "say": "not tested"
+     "by": "ui/tests/undefined.spec.ts",
+     "test": [],
+     "say": "not pressed by a test: Space: it is native"
     },
     "wcag": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/tests/swap-layout.spec.ts",
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
     },
     "person": {
      "state": "none",
@@ -209,28 +219,33 @@
    "kind": "part",
    "cells": {
     "contrast": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
     },
     "focus": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
     },
     "size": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
     },
     "motion": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
     },
     "keys": {
-     "state": "none",
-     "say": "not tested"
+     "state": "not needed",
+     "say": "two native buttons: the contract names no key"
     },
     "wcag": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/tests/swap-layout.spec.ts",
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
     },
     "person": {
      "state": "none",
@@ -480,28 +495,35 @@
    "kind": "part",
    "cells": {
     "contrast": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
     },
     "focus": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
     },
     "size": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
     },
     "motion": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
     },
     "keys": {
      "state": "none",
-     "say": "not tested"
+     "by": "ui/tests/undefined.spec.ts",
+     "test": [],
+     "say": "not pressed by a test: Enter: it is native"
     },
     "wcag": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/tests/swap-layout.spec.ts",
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
     },
     "person": {
      "state": "none",
@@ -594,28 +616,34 @@
    "kind": "part",
    "cells": {
     "contrast": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
     },
     "focus": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
     },
     "size": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
     },
     "motion": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
     },
     "keys": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/tests/lib-form.spec.ts",
+     "test": "radio: one stop of the keyboard, the arrows go and choose, a tap on the words counts"
     },
     "wcag": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/tests/swap-layout.spec.ts",
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
     },
     "person": {
      "state": "none",
@@ -665,28 +693,35 @@
    "kind": "part",
    "cells": {
     "contrast": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
     },
     "focus": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
     },
     "size": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
     },
     "motion": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
     },
     "keys": {
-     "state": "none",
-     "say": "not tested"
+     "state": "partly",
+     "by": "ui/tests/lib-form.spec.ts",
+     "test": "search in a sheet: the way out of the keyboard empties the words first, and closes the sheet the second time",
+     "say": "not pressed by a test: Enter: it is native"
     },
     "wcag": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/tests/swap-layout.spec.ts",
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
     },
     "person": {
      "state": "none",
@@ -699,28 +734,33 @@
    "kind": "part",
    "cells": {
     "contrast": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
     },
     "focus": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
     },
     "size": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
     },
     "motion": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
     },
     "keys": {
-     "state": "none",
-     "say": "not tested"
+     "state": "not needed",
+     "say": "the list and its keys are of the browser"
     },
     "wcag": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/tests/swap-layout.spec.ts",
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
     },
     "person": {
      "state": "none",
@@ -853,28 +893,35 @@
    "kind": "part",
    "cells": {
     "contrast": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "contrast"
     },
     "focus": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "focus"
     },
     "size": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "hit size"
     },
     "motion": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/front-check.mjs",
+     "test": "motion"
     },
     "keys": {
      "state": "none",
-     "say": "not tested"
+     "by": "ui/tests/undefined.spec.ts",
+     "test": [],
+     "say": "not pressed by a test: the arrows that scroll the box; Enter and Space on a head"
     },
     "wcag": {
-     "state": "none",
-     "say": "not tested"
+     "state": "held",
+     "by": "ui/tests/swap-layout.spec.ts",
+     "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
     },
     "person": {
      "state": "none",
