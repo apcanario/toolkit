@@ -1,0 +1,4 @@
+/* tube, the two globes: one is near and one is far. The name of the far one is small, under it.
+   From the parts of this look: ../components.css, the first comment (near and far); ./sphere.css (a name on the glass). */
+.swp-to { padding: 0 4px; background: var(--back); color: var(--words); font: 500 13.500px/20px var(--face); text-decoration-line: underline; text-decoration-thickness: 1.500px; text-decoration-color: var(--beam); text-underline-offset: 3px; }
+@media (hover: hover) { .swp-go:hover { box-shadow: 0 0 0 2px var(--beam); } } .swp-go:active { box-shadow: 0 0 0 2.500px var(--signal); } .swp-go:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }

@@ -20,7 +20,7 @@ import board_still  # noqa: E402
 
 # the main button of each look, as its sheet or its board has it
 MAIN = {"esc": "raise pill light", "ram": "btn primary", "wado": "hajime", "rdr": "btn main", "academy": "fill", "rstr": "main", "rlx": "body coral", "grv": "key idea", "portfolio": "block",
-        "rcl": "btn pri", "minimal": "act", "fantasy": "slab great", "scifi": "pane start", "eightbit": "arch plate main"}
+        "rcl": "btn pri", "minimal": "act", "fantasy": "slab great", "scifi": "pane start", "eightbit": "arch plate main", "tube": "face key done"}
 BOOKED = [("Bell and rain", "2026-12-28", "28 Dec", 20), ("Drum circle", "2027-01-09", "9 Jan", 90), ("Handpan solo", "2026-12-30", "30 Dec", 45), ("Rain on a roof", "2027-01-02", "2 Jan", 120), ("Sea at six", "2027-01-05", "5 Jan", 30)]
 
 box = lambda kind, name, value, words, more="": f'<label data-el="item"><input data-el="box" type="{kind}" name="{name}" value="{value}"{more}><span data-el="words">{words}</span></label>'
