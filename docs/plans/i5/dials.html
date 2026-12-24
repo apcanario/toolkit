@@ -114,6 +114,7 @@ figure { width: 100%; max-width: 400px; } figcaption { padding-bottom: 6px; colo
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="dial"][data-el="dial"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: visible; --inset: 14px; --over-it: 50px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="dial"] > :is([data-el="label"], [data-el="value"], [data-el="unit"]) { position: absolute; z-index: 1; left: var(--inset); right: var(--inset); top: var(--inset); height: 16px; margin: 0; padding: 0; overflow: visible; line-height: 16px; text-align: center; white-space: nowrap; pointer-events: none; }
 [data-part="dial"] > [data-el="value"] { top: calc(var(--inset) + 17px); height: 24px; line-height: 24px; }
@@ -526,6 +527,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="dial"][data-el="dial"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: visible; --inset: 14px; --over-it: 50px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="dial"] > :is([data-el="label"], [data-el="value"], [data-el="unit"]) { position: absolute; z-index: 1; left: var(--inset); right: var(--inset); top: var(--inset); height: 16px; margin: 0; padding: 0; overflow: visible; line-height: 16px; text-align: center; white-space: nowrap; pointer-events: none; }
 [data-part="dial"] > [data-el="value"] { top: calc(var(--inset) + 17px); height: 24px; line-height: 24px; }
@@ -818,6 +820,7 @@ background: var(--ground);
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="dial"][data-el="dial"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: visible; --inset: 14px; --over-it: 50px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="dial"] > :is([data-el="label"], [data-el="value"], [data-el="unit"]) { position: absolute; z-index: 1; left: var(--inset); right: var(--inset); top: var(--inset); height: 16px; margin: 0; padding: 0; overflow: visible; line-height: 16px; text-align: center; white-space: nowrap; pointer-events: none; }
 [data-part="dial"] > [data-el="value"] { top: calc(var(--inset) + 17px); height: 24px; line-height: 24px; }
@@ -1192,6 +1195,7 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="dial"][data-el="dial"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: visible; --inset: 14px; --over-it: 50px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="dial"] > :is([data-el="label"], [data-el="value"], [data-el="unit"]) { position: absolute; z-index: 1; left: var(--inset); right: var(--inset); top: var(--inset); height: 16px; margin: 0; padding: 0; overflow: visible; line-height: 16px; text-align: center; white-space: nowrap; pointer-events: none; }
 [data-part="dial"] > [data-el="value"] { top: calc(var(--inset) + 17px); height: 24px; line-height: 24px; }
@@ -1576,6 +1580,7 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="dial"][data-el="dial"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: visible; --inset: 14px; --over-it: 50px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="dial"] > :is([data-el="label"], [data-el="value"], [data-el="unit"]) { position: absolute; z-index: 1; left: var(--inset); right: var(--inset); top: var(--inset); height: 16px; margin: 0; padding: 0; overflow: visible; line-height: 16px; text-align: center; white-space: nowrap; pointer-events: none; }
 [data-part="dial"] > [data-el="value"] { top: calc(var(--inset) + 17px); height: 24px; line-height: 24px; }
@@ -1935,6 +1940,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="dial"][data-el="dial"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: visible; --inset: 14px; --over-it: 50px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="dial"] > :is([data-el="label"], [data-el="value"], [data-el="unit"]) { position: absolute; z-index: 1; left: var(--inset); right: var(--inset); top: var(--inset); height: 16px; margin: 0; padding: 0; overflow: visible; line-height: 16px; text-align: center; white-space: nowrap; pointer-events: none; }
 [data-part="dial"] > [data-el="value"] { top: calc(var(--inset) + 17px); height: 24px; line-height: 24px; }
@@ -2312,6 +2318,7 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="dial"][data-el="dial"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: visible; --inset: 14px; --over-it: 50px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="dial"] > :is([data-el="label"], [data-el="value"], [data-el="unit"]) { position: absolute; z-index: 1; left: var(--inset); right: var(--inset); top: var(--inset); height: 16px; margin: 0; padding: 0; overflow: visible; line-height: 16px; text-align: center; white-space: nowrap; pointer-events: none; }
 [data-part="dial"] > [data-el="value"] { top: calc(var(--inset) + 17px); height: 24px; line-height: 24px; }
@@ -2716,6 +2723,7 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="dial"][data-el="dial"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: visible; --inset: 14px; --over-it: 50px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="dial"] > :is([data-el="label"], [data-el="value"], [data-el="unit"]) { position: absolute; z-index: 1; left: var(--inset); right: var(--inset); top: var(--inset); height: 16px; margin: 0; padding: 0; overflow: visible; line-height: 16px; text-align: center; white-space: nowrap; pointer-events: none; }
 [data-part="dial"] > [data-el="value"] { top: calc(var(--inset) + 17px); height: 24px; line-height: 24px; }
@@ -3010,6 +3018,7 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="dial"][data-el="dial"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: visible; --inset: 14px; --over-it: 50px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="dial"] > :is([data-el="label"], [data-el="value"], [data-el="unit"]) { position: absolute; z-index: 1; left: var(--inset); right: var(--inset); top: var(--inset); height: 16px; margin: 0; padding: 0; overflow: visible; line-height: 16px; text-align: center; white-space: nowrap; pointer-events: none; }
 [data-part="dial"] > [data-el="value"] { top: calc(var(--inset) + 17px); height: 24px; line-height: 24px; }
@@ -3346,6 +3355,7 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { width: 88px;
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="dial"][data-el="dial"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: visible; --inset: 14px; --over-it: 50px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="dial"] > :is([data-el="label"], [data-el="value"], [data-el="unit"]) { position: absolute; z-index: 1; left: var(--inset); right: var(--inset); top: var(--inset); height: 16px; margin: 0; padding: 0; overflow: visible; line-height: 16px; text-align: center; white-space: nowrap; pointer-events: none; }
 [data-part="dial"] > [data-el="value"] { top: calc(var(--inset) + 17px); height: 24px; line-height: 24px; }
@@ -3573,6 +3583,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="dial"][data-el="dial"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: visible; --inset: 14px; --over-it: 50px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="dial"] > :is([data-el="label"], [data-el="value"], [data-el="unit"]) { position: absolute; z-index: 1; left: var(--inset); right: var(--inset); top: var(--inset); height: 16px; margin: 0; padding: 0; overflow: visible; line-height: 16px; text-align: center; white-space: nowrap; pointer-events: none; }
 [data-part="dial"] > [data-el="value"] { top: calc(var(--inset) + 17px); height: 24px; line-height: 24px; }
@@ -3770,6 +3781,7 @@ h2, h3 { font: inherit; }
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="dial"][data-el="dial"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: visible; --inset: 14px; --over-it: 50px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="dial"] > :is([data-el="label"], [data-el="value"], [data-el="unit"]) { position: absolute; z-index: 1; left: var(--inset); right: var(--inset); top: var(--inset); height: 16px; margin: 0; padding: 0; overflow: visible; line-height: 16px; text-align: center; white-space: nowrap; pointer-events: none; }
 [data-part="dial"] > [data-el="value"] { top: calc(var(--inset) + 17px); height: 24px; line-height: 24px; }
@@ -4011,6 +4023,7 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="dial"][data-el="dial"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: visible; --inset: 14px; --over-it: 50px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="dial"] > :is([data-el="label"], [data-el="value"], [data-el="unit"]) { position: absolute; z-index: 1; left: var(--inset); right: var(--inset); top: var(--inset); height: 16px; margin: 0; padding: 0; overflow: visible; line-height: 16px; text-align: center; white-space: nowrap; pointer-events: none; }
 [data-part="dial"] > [data-el="value"] { top: calc(var(--inset) + 17px); height: 24px; line-height: 24px; }
@@ -4286,6 +4299,7 @@ path { vector-effect: non-scaling-stroke; }
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="dial"][data-el="dial"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: visible; --inset: 14px; --over-it: 50px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="dial"] > :is([data-el="label"], [data-el="value"], [data-el="unit"]) { position: absolute; z-index: 1; left: var(--inset); right: var(--inset); top: var(--inset); height: 16px; margin: 0; padding: 0; overflow: visible; line-height: 16px; text-align: center; white-space: nowrap; pointer-events: none; }
 [data-part="dial"] > [data-el="value"] { top: calc(var(--inset) + 17px); height: 24px; line-height: 24px; }
@@ -4590,6 +4604,37 @@ function arrows(e, group, root, kind) {
   if (!kind.many) pick(group, goal, root, kind);
 }
 
+// One input with a label, a hint and an error: field and select
+const judge = (el, late) => {
+  const input = el && named(el, 'input'), error = el && named(el, 'error');
+  if (!input || !error) return;
+  const valid = input.validity.valid;
+  // a person who still types is not told of an error; one that is there goes when it is repaired
+  if (valid !== error.hidden && (valid || late) && send(el, { valid })) error.hidden = valid;
+};
+
+/** `name`: the data-part. */
+const entry = name => ({
+  sync(el, root) {
+    const input = named(el, 'input'), label = named(el, 'label'), error = named(el, 'error');
+    if (!input) return;
+    if (label?.localName === 'label' && !label.contains(input)) give(label, 'for', idOf(input, root));
+    const wrong = !!error && !error.hidden && error.textContent.trim() !== '';
+    if (error) give(error, 'role', 'alert');
+    // words that the app tied to the input itself stay
+    const own = [named(el, 'hint'), error].filter(Boolean).map(x => idOf(x, root)), others = (input.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(id => id && !own.includes(id));
+    const ids = [...others, ...own.filter(id => { const x = root.getElementById(id); return x && !x.hidden && x.textContent.trim(); })].join(' ');
+    if (ids) set(input, 'aria-describedby', ids); else input.removeAttribute('aria-describedby');
+    if (error) set(input, 'aria-invalid', wrong);
+  },
+  on: {
+    input(e) { judge(partOf(e, name), false); },
+    change(e) { judge(partOf(e, name), true); },
+    invalid(e) { judge(partOf(e, name), true); },
+    reset({ target }) { setTimeout(() => { for (const el of all(target, `[data-part="${name}"]`)) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
+  },
+});
+
 const look = (el, root) => { if (!isControlled(el)) PARTS.get(el.dataset.part)?.sync?.(el, root); };
 /** Bring `el`, and every part in it, in line with its markup. An app calls it after it sets the value of a range in code. */
 function sync(el) {
@@ -4630,7 +4675,7 @@ function mount(root = document) {
   seen.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: STATE });
   return () => { off.abort(); seen.disconnect(); roots.delete(root); };
 }
-return { define, all, within, named, set, give, partOf, idOf, isOff, isControlled, send, write, noThrow, turn, redrawn, chosen, rove, pick, arrows, sync, mount };
+return { define, all, within, named, set, give, partOf, idOf, isOff, isControlled, send, write, noThrow, turn, redrawn, chosen, rove, pick, arrows, entry, sync, mount };
 })();
 const $frames = (() => {
 // What the instruments have in common: less motion, and the one loop of frames in which the drawing of a look runs. It has no colour, no sound and no node.

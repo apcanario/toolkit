@@ -88,6 +88,10 @@ kbd { display: none; }
 [data-compare-played] #compare-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); } [data-compare-played] .one { height: 360px; } [data-compare="strip"] .one { height: 100px; }
 [data-compare]:is([data-compare="dial"], [data-compare="fader"]) .one { height: 240px; } [data-compare="number-drag"][data-compare] .one { height: 144px; }
 [data-compare]:is([data-compare="text-field"], [data-compare="typed-fields"]) .one { height: 336px; } [data-compare="fixed-fields"][data-compare] .one { height: 190px; } [data-compare="form-buttons"][data-compare] .one { height: 128px; }
+/* the parts of a form are not narrower than on the smallest phone */
+[data-compare]:is([data-compare="select"], [data-compare="search"], [data-compare="checkbox"], [data-compare="radio"], [data-compare="link"], [data-compare="danger"], [data-compare="alert"], [data-compare="table"]) #compare-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 288px), 1fr)); }
+[data-compare]:is([data-compare="select"], [data-compare="search"]) .one { height: 150px; } [data-compare]:is([data-compare="checkbox"], [data-compare="link"]) .one { height: 236px; } [data-compare="radio"][data-compare] .one { height: 192px; }
+[data-compare="danger"][data-compare] .one { height: 206px; } [data-compare="alert"][data-compare] .one { height: 336px; } [data-compare="table"][data-compare] .one { height: 290px; }
 #compare header { align-items: center; padding: 0 0 12px; }
 #compare h2 { font-size: 17px; font-weight: 600; outline: 0; }
 #compare-close { min-height: 44px; padding: 0 16px; border: 0; border-radius: 2px; background: var(--bar); color: inherit; font: inherit; font-size: 14px; cursor: pointer; touch-action: manipulation; }

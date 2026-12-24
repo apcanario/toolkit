@@ -19,7 +19,7 @@ kept = {}
 at.read = (lambda read: lambda name: kept.setdefault(name) or kept.update({name: read(name)}) or kept[name])(at.read)
 look, out = sys.argv[1], {}
 text = lambda name: at.read(name).decode()
-whole = text(f"ui/concepts/{look}/design/tokens.css") + take.apart(text(f"ui/concepts/{look}/components.css"))[1]
+whole = text(f"ui/concepts/{look}/design/tokens.css") + "".join(take.apart(text(n))[1] for n in (f"ui/concepts/{look}/components.css", f"ui/concepts/{look}/plain.css") if n in at.there)
 extra = take.apart(text(f"ui/concepts/{look}/extra.css"))[1]
 for name in sorted(at.there):
     kind = re.fullmatch(r"ui/lib/(parts|instruments)/([\\w-]+)\\.html", name)
@@ -27,7 +27,7 @@ for name in sorted(at.there):
     parts = sorted(set(re.findall(r'data-part="([\\w-]+)"', text(name)))) if kind[1] == "instruments" else [kind[2]]
     got = take.look_of(look, parts, at)
     one = got[f"look/markup/{kind[2]}.html"].decode()
-    layout = "".join(text(n) for n in ["ui/lib/lib.css", "ui/lib/instruments/instruments.css", *(f"ui/lib/instruments/{p}.css" for p in parts)] if n in at.there)
+    layout = "".join(text(n) for n in ["ui/lib/lib.css", "ui/lib/instruments/instruments.css", *(f"ui/lib/{folder}{p}.css" for folder in ("", "instruments/") for p in parts)] if n in at.there)
     contract = f"ui/lib/instruments/{kind[2]}.json"
     shared = json.loads(text(contract)).get("drawn_in", kind[2]) if contract in at.there else kind[2]
     drawn = next((s for s in (f"ui/concepts/{look}/instruments/{n}.css" for n in (kind[2], parts[0], shared)) if s in at.there), None) if kind[1] == "instruments" else None

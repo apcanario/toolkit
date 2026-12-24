@@ -110,6 +110,7 @@ figure { width: 100%; max-width: 448px; } figcaption { padding-bottom: 6px; colo
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="step-grid"][data-el="step-grid"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: hidden; --step-beat: 4; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="step-grid"][data-beat="2"] { --step-beat: 2; } [data-part="step-grid"][data-beat="3"] { --step-beat: 3; } [data-part="step-grid"][data-beat="5"] { --step-beat: 5; }
 [data-part="step-grid"] > * { --step-names: 56px; --step-side: 12px; --step-head: 0px; --step-between: 10px; --step-fit: 4;
@@ -531,6 +532,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="step-grid"][data-el="step-grid"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: hidden; --step-beat: 4; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="step-grid"][data-beat="2"] { --step-beat: 2; } [data-part="step-grid"][data-beat="3"] { --step-beat: 3; } [data-part="step-grid"][data-beat="5"] { --step-beat: 5; }
 [data-part="step-grid"] > * { --step-names: 56px; --step-side: 12px; --step-head: 0px; --step-between: 10px; --step-fit: 4;
@@ -835,6 +837,7 @@ background: var(--ground);
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="step-grid"][data-el="step-grid"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: hidden; --step-beat: 4; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="step-grid"][data-beat="2"] { --step-beat: 2; } [data-part="step-grid"][data-beat="3"] { --step-beat: 3; } [data-part="step-grid"][data-beat="5"] { --step-beat: 5; }
 [data-part="step-grid"] > * { --step-names: 56px; --step-side: 12px; --step-head: 0px; --step-between: 10px; --step-fit: 4;
@@ -1224,6 +1227,7 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="step-grid"][data-el="step-grid"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: hidden; --step-beat: 4; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="step-grid"][data-beat="2"] { --step-beat: 2; } [data-part="step-grid"][data-beat="3"] { --step-beat: 3; } [data-part="step-grid"][data-beat="5"] { --step-beat: 5; }
 [data-part="step-grid"] > * { --step-names: 56px; --step-side: 12px; --step-head: 0px; --step-between: 10px; --step-fit: 4;
@@ -1619,6 +1623,7 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="step-grid"][data-el="step-grid"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: hidden; --step-beat: 4; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="step-grid"][data-beat="2"] { --step-beat: 2; } [data-part="step-grid"][data-beat="3"] { --step-beat: 3; } [data-part="step-grid"][data-beat="5"] { --step-beat: 5; }
 [data-part="step-grid"] > * { --step-names: 56px; --step-side: 12px; --step-head: 0px; --step-between: 10px; --step-fit: 4;
@@ -1989,6 +1994,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="step-grid"][data-el="step-grid"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: hidden; --step-beat: 4; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="step-grid"][data-beat="2"] { --step-beat: 2; } [data-part="step-grid"][data-beat="3"] { --step-beat: 3; } [data-part="step-grid"][data-beat="5"] { --step-beat: 5; }
 [data-part="step-grid"] > * { --step-names: 56px; --step-side: 12px; --step-head: 0px; --step-between: 10px; --step-fit: 4;
@@ -2377,6 +2383,7 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="step-grid"][data-el="step-grid"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: hidden; --step-beat: 4; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="step-grid"][data-beat="2"] { --step-beat: 2; } [data-part="step-grid"][data-beat="3"] { --step-beat: 3; } [data-part="step-grid"][data-beat="5"] { --step-beat: 5; }
 [data-part="step-grid"] > * { --step-names: 56px; --step-side: 12px; --step-head: 0px; --step-between: 10px; --step-fit: 4;
@@ -2793,6 +2800,7 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="step-grid"][data-el="step-grid"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: hidden; --step-beat: 4; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="step-grid"][data-beat="2"] { --step-beat: 2; } [data-part="step-grid"][data-beat="3"] { --step-beat: 3; } [data-part="step-grid"][data-beat="5"] { --step-beat: 5; }
 [data-part="step-grid"] > * { --step-names: 56px; --step-side: 12px; --step-head: 0px; --step-between: 10px; --step-fit: 4;
@@ -3098,6 +3106,7 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="step-grid"][data-el="step-grid"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: hidden; --step-beat: 4; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="step-grid"][data-beat="2"] { --step-beat: 2; } [data-part="step-grid"][data-beat="3"] { --step-beat: 3; } [data-part="step-grid"][data-beat="5"] { --step-beat: 5; }
 [data-part="step-grid"] > * { --step-names: 56px; --step-side: 12px; --step-head: 0px; --step-between: 10px; --step-fit: 4;
@@ -3444,6 +3453,7 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { width: 88px;
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="step-grid"][data-el="step-grid"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: hidden; --step-beat: 4; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="step-grid"][data-beat="2"] { --step-beat: 2; } [data-part="step-grid"][data-beat="3"] { --step-beat: 3; } [data-part="step-grid"][data-beat="5"] { --step-beat: 5; }
 [data-part="step-grid"] > * { --step-names: 56px; --step-side: 12px; --step-head: 0px; --step-between: 10px; --step-fit: 4;
@@ -3683,6 +3693,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="step-grid"][data-el="step-grid"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: hidden; --step-beat: 4; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="step-grid"][data-beat="2"] { --step-beat: 2; } [data-part="step-grid"][data-beat="3"] { --step-beat: 3; } [data-part="step-grid"][data-beat="5"] { --step-beat: 5; }
 [data-part="step-grid"] > * { --step-names: 56px; --step-side: 12px; --step-head: 0px; --step-between: 10px; --step-fit: 4;
@@ -3892,6 +3903,7 @@ h2, h3 { font: inherit; }
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="step-grid"][data-el="step-grid"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: hidden; --step-beat: 4; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="step-grid"][data-beat="2"] { --step-beat: 2; } [data-part="step-grid"][data-beat="3"] { --step-beat: 3; } [data-part="step-grid"][data-beat="5"] { --step-beat: 5; }
 [data-part="step-grid"] > * { --step-names: 56px; --step-side: 12px; --step-head: 0px; --step-between: 10px; --step-fit: 4;
@@ -4140,6 +4152,7 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="step-grid"][data-el="step-grid"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: hidden; --step-beat: 4; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="step-grid"][data-beat="2"] { --step-beat: 2; } [data-part="step-grid"][data-beat="3"] { --step-beat: 3; } [data-part="step-grid"][data-beat="5"] { --step-beat: 5; }
 [data-part="step-grid"] > * { --step-names: 56px; --step-side: 12px; --step-head: 0px; --step-between: 10px; --step-fit: 4;
@@ -4428,6 +4441,7 @@ path { vector-effect: non-scaling-stroke; }
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="step-grid"][data-el="step-grid"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: hidden; --step-beat: 4; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="step-grid"][data-beat="2"] { --step-beat: 2; } [data-part="step-grid"][data-beat="3"] { --step-beat: 3; } [data-part="step-grid"][data-beat="5"] { --step-beat: 5; }
 [data-part="step-grid"] > * { --step-names: 56px; --step-side: 12px; --step-head: 0px; --step-between: 10px; --step-fit: 4;
@@ -4650,6 +4664,7 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="step-grid"][data-el="step-grid"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: hidden; --step-beat: 4; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="step-grid"][data-beat="2"] { --step-beat: 2; } [data-part="step-grid"][data-beat="3"] { --step-beat: 3; } [data-part="step-grid"][data-beat="5"] { --step-beat: 5; }
 [data-part="step-grid"] > * { --step-names: 56px; --step-side: 12px; --step-head: 0px; --step-between: 10px; --step-fit: 4;
@@ -4954,6 +4969,7 @@ background: var(--ground);
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="step-grid"][data-el="step-grid"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: hidden; --step-beat: 4; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="step-grid"][data-beat="2"] { --step-beat: 2; } [data-part="step-grid"][data-beat="3"] { --step-beat: 3; } [data-part="step-grid"][data-beat="5"] { --step-beat: 5; }
 [data-part="step-grid"] > * { --step-names: 56px; --step-side: 12px; --step-head: 0px; --step-between: 10px; --step-fit: 4;
@@ -5300,6 +5316,7 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { width: 88px;
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="step-grid"][data-el="step-grid"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: hidden; --step-beat: 4; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="step-grid"][data-beat="2"] { --step-beat: 2; } [data-part="step-grid"][data-beat="3"] { --step-beat: 3; } [data-part="step-grid"][data-beat="5"] { --step-beat: 5; }
 [data-part="step-grid"] > * { --step-names: 56px; --step-side: 12px; --step-head: 0px; --step-between: 10px; --step-fit: 4;
@@ -5605,6 +5622,37 @@ function arrows(e, group, root, kind) {
   if (!kind.many) pick(group, goal, root, kind);
 }
 
+// One input with a label, a hint and an error: field and select
+const judge = (el, late) => {
+  const input = el && named(el, 'input'), error = el && named(el, 'error');
+  if (!input || !error) return;
+  const valid = input.validity.valid;
+  // a person who still types is not told of an error; one that is there goes when it is repaired
+  if (valid !== error.hidden && (valid || late) && send(el, { valid })) error.hidden = valid;
+};
+
+/** `name`: the data-part. */
+const entry = name => ({
+  sync(el, root) {
+    const input = named(el, 'input'), label = named(el, 'label'), error = named(el, 'error');
+    if (!input) return;
+    if (label?.localName === 'label' && !label.contains(input)) give(label, 'for', idOf(input, root));
+    const wrong = !!error && !error.hidden && error.textContent.trim() !== '';
+    if (error) give(error, 'role', 'alert');
+    // words that the app tied to the input itself stay
+    const own = [named(el, 'hint'), error].filter(Boolean).map(x => idOf(x, root)), others = (input.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(id => id && !own.includes(id));
+    const ids = [...others, ...own.filter(id => { const x = root.getElementById(id); return x && !x.hidden && x.textContent.trim(); })].join(' ');
+    if (ids) set(input, 'aria-describedby', ids); else input.removeAttribute('aria-describedby');
+    if (error) set(input, 'aria-invalid', wrong);
+  },
+  on: {
+    input(e) { judge(partOf(e, name), false); },
+    change(e) { judge(partOf(e, name), true); },
+    invalid(e) { judge(partOf(e, name), true); },
+    reset({ target }) { setTimeout(() => { for (const el of all(target, `[data-part="${name}"]`)) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
+  },
+});
+
 const look = (el, root) => { if (!isControlled(el)) PARTS.get(el.dataset.part)?.sync?.(el, root); };
 /** Bring `el`, and every part in it, in line with its markup. An app calls it after it sets the value of a range in code. */
 function sync(el) {
@@ -5645,7 +5693,7 @@ function mount(root = document) {
   seen.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: STATE });
   return () => { off.abort(); seen.disconnect(); roots.delete(root); };
 }
-return { define, all, within, named, set, give, partOf, idOf, isOff, isControlled, send, write, noThrow, turn, redrawn, chosen, rove, pick, arrows, sync, mount };
+return { define, all, within, named, set, give, partOf, idOf, isOff, isControlled, send, write, noThrow, turn, redrawn, chosen, rove, pick, arrows, entry, sync, mount };
 })();
 const $grid = (() => {
 // Step grid: rows of steps that a person turns on and off. One stroke draws over many. The step that plays now is given by the app. Each step is a native button; a look draws on aria-pressed.

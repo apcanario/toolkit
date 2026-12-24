@@ -18,6 +18,40 @@
  ],
  "parts": [
   {
+   "part": "alert",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "focus": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "size": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "wcag": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "button",
    "kind": "part",
    "cells": {
@@ -96,6 +130,40 @@
    }
   },
   {
+   "part": "checkbox",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "focus": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "size": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "wcag": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "choice",
    "kind": "part",
    "cells": {
@@ -129,6 +197,40 @@
      "state": "held",
      "by": "ui/tests/swap-layout.spec.ts",
      "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "danger",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "focus": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "size": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "wcag": {
+     "state": "none",
+     "say": "not tested"
     },
     "person": {
      "state": "none",
@@ -374,6 +476,40 @@
    }
   },
   {
+   "part": "link",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "focus": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "size": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "wcag": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "long-press",
    "kind": "part",
    "cells": {
@@ -454,6 +590,40 @@
    }
   },
   {
+   "part": "radio",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "focus": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "size": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "wcag": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "row",
    "kind": "part",
    "cells": {
@@ -483,6 +653,74 @@
      "state": "held",
      "by": "ui/tests/swap-layout.spec.ts",
      "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "search",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "focus": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "size": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "wcag": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "select",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "focus": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "size": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "wcag": {
+     "state": "none",
+     "say": "not tested"
     },
     "person": {
      "state": "none",
@@ -603,6 +841,40 @@
      "state": "held",
      "by": "ui/tests/swap-layout.spec.ts",
      "test": "axe finds no fault in any mode, with the sheet, the toast and an error open too"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "table",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "focus": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "size": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "wcag": {
+     "state": "none",
+     "say": "not tested"
     },
     "person": {
      "state": "none",

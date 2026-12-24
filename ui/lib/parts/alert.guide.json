@@ -1,0 +1,43 @@
+{
+  "part": "alert",
+  "is": "A short message that stays in the page: good to know, done, be careful, or it failed.",
+  "use_when": [
+    { "say": "a note stands beside a text, and a person can miss it with no harm", "seen": "docs/plans/2026-12-23-components.md, callout: learning and wado set a note beside the text" },
+    { "say": "a form was not sent, and the reason stays until it is repaired", "seen": "WAI-ARIA pattern alert" }
+  ],
+  "not_when": [
+    { "say": "it can go away by itself after some seconds", "instead": "toast", "why": "an alert keeps its place, and the page is longer for it" },
+    { "say": "one value is wrong", "instead": "field", "why": "the words belong to the input: there they are read with it" },
+    { "say": "the person must answer before anything goes on", "instead": "sheet", "why": "an alert can be passed by" },
+    { "say": "it is a thing in a list with a title and some words", "instead": "card", "why": "a sign says \"look here\", and after three of them nobody does" }
+  ],
+  "app_gives": [
+    "data-kind: info, success, warning or fault",
+    "a title that says it with no colour and no sign",
+    "for one that comes later: an element that is in the page before, with role=\"status\", or role=\"alert\" when a fault stops the person",
+    "what takes it away again"
+  ],
+  "words": [
+    "the title in two to four words: \"Not saved\"",
+    "the text says what to do now: \"No network. Try again.\"",
+    "not \"Error\" or \"Attention\": say what it is"
+  ],
+  "examples": [
+    { "name": "not saved", "good": true, "markup": "alert.not-saved.html", "why": "the title says what happened, the text what to do, and it is heard when it comes" },
+    { "name": "only a colour", "good": false, "markup": "alert.bad-colour.html", "why": "\"Attention\" says nothing, and without its colour nobody knows how bad it is" }
+  ],
+  "access": [
+    "the title carries the kind: the sign is drawn and is not heard",
+    "one that is in the page from the start is read in its place",
+    "one that comes later is heard only when the element that takes it was there before"
+  ],
+  "limits": [
+    "no public app runs on this part yet: so it is a trial",
+    "no button that closes it",
+    "four kinds and no more",
+    "the looks are not tested from right to left",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["toast", "field", "card"],
+  "status": { "state": "trial", "since": "ffec0da", "reviewed": null }
+}

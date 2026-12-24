@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-24 — Step FIX-F: the plain set of a form, in all looks (no version)
+Row F of the review (`docs/plans/ds-0/review.html`): what a stranger looks for first and did not find.
+- **Eight parts on native elements**, each with its contract, guide, examples and a drawing in 14 looks, light and dark: `select`, `checkbox` (one that leads the others: "some of them"), `radio`, `link` (in a text, alone, visited, one that leaves the site), `danger`, `search` (a button that empties it), `alert` (information, success, warning, fault), `table` (a head and names that stay, numbers at the right, sorted by a head; at 360 px it scrolls to the side in its own box).
+- **Code only where the browser has none:** `select.js`, `checkbox.js`, `search.js`, `table.js`, and `table.css` for the layout. radio, link, danger and alert have no code. What a field does with its label, hint and error is in `core.js` now, for the select does the same; `field.js` behaves as before.
+- **`<look>/plain.css`** has the drawing, beside `components.css`. The board, the front check, the template and the page of the guides read both.
+- **Danger with no red:** in ten looks the red has another job. Form, words and place, for each look: `docs/plans/fix-f/danger.md`.
+- `ui/front-check.mjs`: the states of the eight parts, and new rules: the size of a mark, on / off / some in grey, four signs with four forms, the form and the place of a danger, a line under a link, a head and names with a ground, a whole focus mark round a table, no sign on the words of an input. 23 planted faults.
+- `ui/take.py`: a part brings its layout (`table.css`), and a look its `plain.css`. A part with no code comes as contract, guide and drawing.
+- A direction of a new look (`design/`) needs none of the eight; a look that has one has all.
+- 16 lines of other guides lead to the new parts and no longer to a native element. `docs/plans/ds-2/which.md`: 11 more pairs.
+- **On the switchboard** the eight stand in the group "Form" of step FIX-AB, after its four tiles: twelve tiles, and the select and the search have the label, the error and the ground of the normal field of the look.
+- The two rules of FIX-AB found six faults in the new parts (a frame through the word beside a link, a neighbour that moved); repaired. The rule itself: the space between a word and a link is no word, and a word that the edge of a scrolled box cuts is not judged. New state: a select with nothing chosen that is not valid. The first look that failed on it by eye was eightbit.
+- The sheet of the eight is a quarter of the CSS of a look, and it cost a change of look about a tenth of its time. `board.js` gives it to the group "Form" only, so the grid costs what it did. A look has one `look.css` as before, with a mark (`/*form*/`) in it.
+- A script that filled in the form in five looks, light and dark, found one fault that no picture showed: in eightbit the input lay over the button that empties it while one typed. Repaired in all looks, with a test.
+- To play: `docs/plans/fix-f/form.html`, one form in each look.
+
 ## 2026-12-24 — Step FIX-AB: the states that lied, the group "Form", and the lost tap (no version)
 - **The states of finding 10 of the review (`docs/plans/ds-0/review.html`), repaired:** the letter B of portfolio is seen on a press by day; a wrong value in eightbit has the light out, it does not look "on"; the focus no longer cuts the words in the slider of fantasy and of minimal and in the field of rcl; a pressed one does not look chosen in fantasy (choice, tabs) and rdr (tabs, and the lower row of the choice). Start in minimal moves no other button.
 - **Two new rules in `ui/front-check.mjs`** (`ui/front-check.md`): a focus frame that cuts through a word, and a press that moves another target. The first one found six more frames that the review does not have: the switch of academy, rdr, rlx and wado, the choice of portfolio, the pager of scifi. All are repaired. It found two in the example looks of `design/fixtures/tern/` too.

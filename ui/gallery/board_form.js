@@ -16,8 +16,8 @@ if (root) {
     host.dataset.mode = now.mode;
     if (on === now.theme) return;
     const theme = on = now.theme;
-    wear(root, cells, theme);
-    requestAnimationFrame(() => setTimeout(() => { if (on === theme) settled(root, theme); }));
+    wear(root, cells, theme, true);
+    requestAnimationFrame(() => setTimeout(() => { if (on === theme) settled(root, theme, true); }));
   };
   const show = () => {
     section.hidden = !draws(now.theme, cells[0].part);

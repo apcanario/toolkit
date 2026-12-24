@@ -1,0 +1,42 @@
+{
+  "part": "radio",
+  "is": "One of a few answers, with all of them in sight and words beside each.",
+  "use_when": [
+    { "say": "a person picks one of a few answers in a form, and each needs some words", "seen": "WAI-ARIA pattern radio" }
+  ],
+  "not_when": [
+    { "say": "the values are short, stand beside each other and act at once", "instead": "choice", "why": "it is the same group with less place, and it acts now; radios are sent with a form" },
+    { "say": "there are more than about seven, or the list grows", "instead": "select", "why": "a long column of circles pushes the rest of the form away" },
+    { "say": "more than one can be on", "instead": "checkbox", "why": "a radio that is on goes off only when another one goes on" },
+    { "say": "it is one thing that is on or off", "instead": "checkbox", "why": "two radios with yes and no are one box" }
+  ],
+  "app_gives": [
+    "a native input in a label, with its words: a tap on the words counts too",
+    "a fieldset with a legend that asks the question",
+    "one name for all inputs of the set, and a value on each",
+    "one that is on at the start, when there is a good answer; if not, required and none"
+  ],
+  "words": [
+    "the legend is the question: \"Remind me\"",
+    "the answers have one form, and the usual one comes first",
+    "no answer needs another one to be understood"
+  ],
+  "examples": [
+    { "name": "when to say it", "good": true, "markup": "radio.remind.html", "why": "three answers in sight, one of them is on, and the words can be tapped" },
+    { "name": "no name for the set", "good": false, "markup": "radio.bad-name.html", "why": "each input has a name of its own: all three can be on, and nobody can turn one off" }
+  ],
+  "access": [
+    "it is heard as a radio button with its words, on or off, and how many there are",
+    "the legend is read with it",
+    "the set is one stop of the keyboard"
+  ],
+  "limits": [
+    "no public app runs on this part yet: so it is a trial",
+    "nobody can go back to none of them",
+    "no error of its own: with required the browser shows one, in its own words",
+    "the looks are not tested from right to left",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["choice", "checkbox", "select"],
+  "status": { "state": "trial", "since": "ffec0da", "reviewed": null }
+}

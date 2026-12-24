@@ -26,8 +26,10 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 3]]) test(`
       const root = host.shadowRoot!, box = (e: Element) => { const r = e.getBoundingClientRect(); return [r.x, r.y + scrollY, r.width, r.height].map(Math.round); }, bad: string[] = [];
       for (const cell of root.querySelectorAll('[data-cell]')) {
         const c = cell.getBoundingClientRect();
-        for (const e of cell.querySelectorAll('input, textarea, button')) {
-          const r = e.getBoundingClientRect();
+        for (const e of cell.querySelectorAll('input, textarea, button, select')) {
+          // the words of a checkbox are its place too; a table scrolls in its own box
+          const r = (e.closest('label') ?? e).getBoundingClientRect();
+          if (e.closest('table')) continue;
           if (r.height < 43.9 || r.width < 43.9) bad.push(`${(e as HTMLInputElement).id || e.textContent}: ${r.width} x ${r.height}`);
           if (r.left < c.left || r.right > c.right || r.top < c.top || r.bottom > c.bottom) bad.push(`${(e as HTMLInputElement).id || e.textContent}: out of its tile`);
         }
@@ -101,7 +103,7 @@ test('one tile in all looks: a tap on its name, the word of each look, and the w
     await page.getByRole('button', { name: `${word} in all looks` }).click();
     await expect(page).toHaveURL(new RegExp(`part=${name}`));
     await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);
-    expect(await page.locator('.one').evaluateAll(all => all.filter(b => { const c = b.shadowRoot!.querySelector('[data-cell]')!, r = c.getBoundingClientRect(); return [...c.querySelectorAll('input, textarea, button, p')].some(e => { const q = e.getBoundingClientRect(); return q.height && (q.bottom > r.bottom + 1 || q.right > r.right + 1); }); }).length), `${name}: out of its tile`).toBe(0);
+    expect(await page.locator('.one').evaluateAll(all => all.filter(b => { const c = b.shadowRoot!.querySelector('[data-cell]')!, r = c.getBoundingClientRect(); return [...c.querySelectorAll('input, textarea, button, p')].some(e => { const q = e.getBoundingClientRect(); return !e.closest('table') && q.height && (q.bottom > r.bottom + 1 || q.right > r.right + 1); }); }).length), `${name}: out of its tile`).toBe(0);
     await page.keyboard.press('Escape');
     await expect(page.getByRole('button', { name: `${word} in all looks` })).toBeFocused();
   }
@@ -115,4 +117,17 @@ test('with no script the group is there, in the look of its page', async ({ brow
     expect((await still.getByLabel('Name', { exact: true }).boundingBox())!.height).toBeGreaterThanOrEqual(44);
   }
   await plain.close();
+});
+
+test('the button that empties the search is over the input, also while the input has the focus: in each look', async ({ page }) => {
+  await page.goto(FILE);
+  await page.locator('#forms').evaluate(e => e.scrollIntoView());
+  for (const look of LOOKS) {
+    await theme(page, look).evaluate((e: HTMLElement) => e.click());
+    const search = page.locator('#form [data-part="search"]'), input = search.locator('[data-el="input"]');
+    await input.fill('rain');
+    await expect(input).toBeFocused();
+    await search.locator('[data-el="clear"]').click({ timeout: 3000 });
+    await expect(input, look).toHaveValue('');
+  }
 });

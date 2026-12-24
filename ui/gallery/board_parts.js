@@ -9,6 +9,10 @@ import './disclosure.js';
 import './pager.js';
 import './field.js';
 import './toast.js';
+import './select.js';
+import './checkbox.js';
+import './search.js';
+import './table.js';
 import { mount } from './core.js';
 
 const grid = document.getElementById('grid').shadowRoot;

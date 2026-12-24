@@ -1,5 +1,17 @@
 # Next
 
+**The plain set of a form (2026-12-24, step FIX-F):** eight parts, `ui/lib/parts/{select,checkbox,radio,link,danger,search,alert,table}.*`, drawn in `<look>/plain.css`. To play: `docs/plans/fix-f/form.html`. No release, no tag.
+- Pedro plays the form on a phone: is the wheel of the select right, does one hit the marks with a thumb, and does he know the danger in each look?
+- rstr, scifi and fantasy have the simplest drawing. When a new direction is chosen, their `plain.css` and the eight files in `markup/` are drawn again with it. Until then a direction needs none of the eight.
+- The class names of `plain.css` are the same in all looks (`p-row`, `p-mark` …), so one look is a good start for the next one. The markup of the eight differs only in the ground, the signs and the class of the input and of the second button.
+- Still missing from the 17 of the review: a link-like button is the quiet button; menu, spinner, progress, list of errors, breadcrumb, tooltip, empty state, file input, avatar.
+- The main button is red or coral in wado, rdr, rlx and minimal under a finger: a fresh reader took "Book the room" of rdr for the dangerous one. It is the look of the app, so it stays; Pedro can turn that round.
+- A table with many columns on a phone: nothing but the cut column says that it goes on.
+- The documentation site (`ui/docs/`) has a page for each of the eight, with its guide and its examples, and no live tile yet: it shows live what is in `parts` of `board.json`, and these are in `form`.
+- `docs/plans/ds-2/prove.mjs`: the sound of the meter is not heard in one of about four runs, on `TRAIN-1` too.
+- The board has 20 parts and 12 tiles in "Form" now. A site that copies it takes `<look>/plain.css`, `ui/lib/table.css`, `ui/lib/parts/` and the eight markups too.
+- Not seen: a real phone, Safari (WebKit could not be loaded where this was made: the board and the library must run there once before a merge), Firefox, a screen reader.
+
 **The states that lied, the group "Form", the lost tap (2026-12-24, step FIX-AB):** rows A and B of `docs/plans/ds-0/review.html`; pictures `docs/plans/fix-ab/`.
 - Pedro looks at "Form" on a phone: which look has the weakest field, and is the quiet button (a line under the word, no box) right.
 - esc, groovebox and each app with an instrument of the library: take the parts again (`python3 ui/take.py --into lib`), then a quick stroke does not take the next tap away. `core.js` changed.
@@ -7,7 +19,7 @@
 - A new part that a finger drags calls `noThrow(part, what)` in its `sync`, or it takes the next tap away; the test "a throw" at the end of `ui/tests/lib-steps.spec.ts` gets its line. The picked card and the filter rail do not call it: nobody draws on them, a stroke there scrolls the page as on any words, and `noThrow()` would stop that scroll.
 - The native range has the same throw, and the library cannot stop it there: a tap that comes within a second of a quick drag on a slider can be lost in Chromium, on any page.
 - The portfolio takes the board again: all `board*` files (`board_form.js` and `board_form.html` are new), `frame.css`, `page.css`, `board.json`, and the looks.
-- Next rows of the review: C (pictures), D (order), then F (select, checkbox, radio, link, danger button): F has its place in "Form".
+- Next rows of the review: C (pictures), D (order), E (the right sizes).
 - In ram and wado a pressed tab still has the ground or the bar of the chosen one. The review of row A does not name them; a reviewer of this step does. For row C or E.
 - The sheets keep the field of fantasy with a weak edge by day (2.3:1): the front check looks at a sheet's field in its focus only. The new direction of fantasy repairs it.
 - The time of a change of look with the radar or the thread in view is near its limit of 200 ms, and a slow runner is over it: 221 ms in esc and wado, and in WebKit, which is not corrected for the runner, 241 ms on the same page that had 97 ms one run before. `main` and this step are equal when they are measured in turn on one machine (163 and 162 ms, 252 changes each). A row for it: less work with the radar in view, or a correction for WebKit too. No limit is raised here.
@@ -132,7 +144,6 @@
 - The list of known gaps is empty. A new part brings its guide, and another guide names it, or rule 7 is red. It also wants a line in `which.md` and a hand in `prove.mjs`.
 - After a change of a guide, or of the look of esc or ram: `python3 docs/plans/ds-2/build.py`, then `node docs/plans/ds-2/prove.mjs`. Neither is in the CI yet. For tabs and handpan also `python3 docs/plans/ds-1/build.py`, or `ui/test_guides.py` is red.
 - To repair in the guides of DS-1, with their page: `tabs`, second case: Sound and FX of rdr are no voices, write "one panel shows one group of settings at a time"; `handpan`, "the fields are choices of a form" sends to choice, and choice sends nothing with a form.
-- `prove.mjs`: the hand of the meter reads the peak at one moment and is red now and then; a second run is green.
 - Not seen: a real phone, a screen reader, the sound of the examples in Safari.
 
 **Faults of parts and looks, found while the guides were written (not repaired):**
@@ -144,8 +155,8 @@
 - pager: esc and ram draw five places, also when there are four pages.
 - ram: a wide, low tile cuts the title of a card ("Slow water") and lays the label of a field ("Locker") on its input.
 
-**The showcase, reviewed (2026-12-24, step DS-0):** `docs/plans/ds-0/review.html`. Rows A and B are done (step FIX-AB, above); the others are not started.
-- Pedro said yes to the repairs. The order of what is left: C the rule for pictures, D one order and one axis, E the right sizes, F select, checkbox, radio, link and danger button, G to I directions for rstr, scifi and fantasy (G may run beside B). He picks the directions; no look is drawn before.
+**The showcase, reviewed (2026-12-24, step DS-0):** `docs/plans/ds-0/review.html`. Rows A and B (step FIX-AB) and F (step FIX-F) are done, above.
+- Pedro said yes to the repairs. The order of what is left: C the rule for pictures, D one order and one axis, E the right sizes, G to I directions for rstr, scifi and fantasy (G may run beside B). He picks the directions; no look is drawn before.
 - Two things for him to say: may a look put the tabs at the top or let the sheet come from the side (row D says yes), and does row F come before batch 4 of `docs/plans/2026-12-23-components.md` (the review says yes).
 - After a repair: `node docs/plans/ds-0/shots.mjs <folder> measure` and compare with `measure.csv`.
 - Not seen: a real phone, motion, Safari, a screen reader. rcl was not beside its app.

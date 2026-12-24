@@ -1,0 +1,18 @@
+<link rel="stylesheet" href="./lib/lib.css">
+
+<button type="button" id="save">Save</button>
+<div role="alert" id="place"></div>
+<template id="failed"><div data-part="alert" data-el="alert" data-kind="fault"><p data-el="title">Not saved</p><p data-el="text">No network. Try again.</p></div></template>
+
+<div data-el="group">
+<div data-part="alert" data-el="alert" data-kind="info">
+<p data-el="title">Good to know</p>
+<p data-el="text">Rain plays offline.</p>
+</div>
+</div>
+
+<script type="module">
+document.getElementById('save').addEventListener('click', () => {
+  document.getElementById('place').replaceChildren(document.getElementById('failed').content.cloneNode(true));
+});
+</script>

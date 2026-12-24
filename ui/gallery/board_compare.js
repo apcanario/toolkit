@@ -39,7 +39,7 @@ if (view) {
       for (const sheet of copy.querySelectorAll('dialog')) sheet.removeAttribute('open');
       copy.dataset.copy = '';
       root.append(copy);
-      cut(root, [...played ? worn(look, part) : sheets(look), ONE]);
+      cut(root, [...played ? worn(look, part) : sheets(look, !!formOf(part)), ONE]);
       dress(cellsOf(root)[0], look);
       one.stop = mount(root);
       lock(root);

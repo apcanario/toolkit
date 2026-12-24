@@ -80,7 +80,7 @@ def look_files(name, body):
 
     `body`: {file of ui/fronts/<name>/: bytes}."""
     import json
-    css = "".join(body[n].decode().replace("\r\n", "\n") for n in ("design/tokens.css", "components.css"))
+    css = "".join(body[n].decode().replace("\r\n", "\n") for n in ("design/tokens.css", "components.css", "plain.css") if n in body)
     css = re.sub(r":host\(((?:[^()]|\([^()]*\))*)\)", r":root\1", css).replace(":host", ":root")
     roles = json.loads(body["roles.json"])
     text = next(f for f in re.findall(r"[;{]\s*font:\s*([^;}]+)", css) if f.strip() != "inherit")      # the type of its ground

@@ -32,6 +32,8 @@ UI = HERE.parent
 OUT = HERE / "out"
 MODES = ["light", "dark"]
 NEEDS = "needs JavaScript"
+SHEETS = ("components.css", "plain.css")  # what a look draws: its parts, and the parts of a form
+FORM_FROM = "/*form*/"  # in the CSS of a look: from here on only the group "Form" needs it, and board.js gives it to no other root
 FINGER, HANDS = '<i data-el="finger"></i>', 4  # how many fingers a pad of the board takes: the part leaves it to the app
 BOOK = "book"  # the file in which a look draws the glossary, the picture dictionary, the film and the language switch: it can have a typeface of its own
 PLAYGROUND = "Playground"  # the name of the second group of switches is this and " systems"; a phone shows this alone
@@ -73,7 +75,7 @@ class Board:
     records: dict = field(default_factory=dict)
     played: dict = field(default_factory=dict)  # instrument -> the markup of the library
     played_css: str = ""
-    form: dict = field(default_factory=dict)    # tile of the group "Form" -> { bare, word }: the library's fields and buttons as an app has them
+    form: dict = field(default_factory=dict)    # tile of the group "Form" -> { bare, word, part }: the library's fields and buttons as an app has them, and the parts of a form (part: it has a contract)
 
 
 # ---- reading ---------------------------------------------------------------------------------------------------------------------------
@@ -155,13 +157,13 @@ def read_played(front: Path, names: list) -> dict:
 
 def read_look(front: Path, parts: list, check: bool = True, played: list = (), form: list = ()) -> Look:
     tokens, app = tokens_css(front, check), tomllib.loads((front / "app.toml").read_text("utf-8"))
-    faces, css = for_document((front / "components.css").read_text("utf-8"))
+    faces, css = map(list, zip(*(for_document(f.read_text("utf-8")) for n in SHEETS if (f := front / n).exists())))
     if (book := front / "instruments" / f"{BOOK}.css").exists() and any(played):  # a drawing can need a face of its own; it is of the document, as the others
-        faces += for_document(book.read_text("utf-8"))[0]
+        faces.append(for_document(book.read_text("utf-8"))[0])
     # a look that draws no tile of the group "Form" has no group; one that draws a tile draws all
     tiles = form if any((front / "markup" / f"{n}.html").exists() for n in form) else []
     markup = {p: re.sub(r"\s*\n\s*", "", (front / "markup" / f"{p}.html").read_text("utf-8")) for p in [*parts, *tiles]}
-    return Look(front.name, app["name"], front, app, small(tokens + css), small(faces), markup, three(tokens, json.loads((front / "roles.json").read_text("utf-8"))), front.parent.name == "concepts", read_played(front, played))
+    return Look(front.name, app["name"], front, app, f"\n{FORM_FROM}\n".join([small(tokens + css[0]), *map(small, css[1:])]), small("".join(faces)), markup, three(tokens, json.loads((front / "roles.json").read_text("utf-8"))), front.parent.name == "concepts", read_played(front, played))
 
 
 def read(ui: Path = UI, check: bool = True) -> Board:
@@ -185,7 +187,10 @@ def read(ui: Path = UI, check: bool = True) -> Board:
     board = Board(ui, looks, bare, small((ui / "lib" / "lib.css").read_text("utf-8")), frame)
     if words := order.get("form"):
         tiles = dict(re.findall(r'<template data-tile="([\w-]+)">\n(.*?)\n</template>', (ui / "gallery" / "board_form.html").read_text("utf-8"), re.S))
-        board.form = {n: {"bare": tiles[n], "word": word} for n, word in words.items()}
+        # a tile with no template there is a part of the library, with a contract
+        own = {n: ui / "lib" / "parts" / f"{n}.html" for n in words if n not in tiles}
+        board.form = {n: {"bare": tiles.get(n) or own[n].read_text("utf-8").strip(), "word": word, "part": n in own} for n, word in words.items()}
+        board.lib = small("\n".join([board.lib, *(f.read_text("utf-8") for n in own if (f := ui / "lib" / f"{n}.css").exists())]))
     board.records = records(board)
     if names := order.get("instruments"):
         lib = ui / "lib" / "instruments"
@@ -201,9 +206,9 @@ def records(board: Board) -> dict:
     kept, fresh = board.ui / "gallery" / "records.json", board.ui / "gallery" / "out" / "swap.json"
     swap = json.loads(fresh.read_text("utf-8")) if fresh.exists() else json.loads(kept.read_text("utf-8")).get("swap") if kept.exists() else None
     return {
-        "looks": len(board.looks), "parts": len(board.bare), "libraries": 1,
+        "looks": len(board.looks), "parts": len(board.bare) + sum(f["part"] for f in board.form.values()), "libraries": 1,
         "library": {"lines": sum(len(p.read_text("utf-8").splitlines()) for p in lib), "kB": size(lib)},
-        "fronts": {n: {"kB": size([k.folder / "components.css", k.folder / "design" / "tokens.css", *(k.folder / "markup").glob("*.html")]),
+        "fronts": {n: {"kB": size([*(f for n in SHEETS if (f := k.folder / n).exists()), k.folder / "design" / "tokens.css", *(k.folder / "markup").glob("*.html")]),
                        "fonts_kB": size((k.folder / "fonts").glob("*.woff2"))} for n, k in board.looks.items() if (k.folder / "design" / "tokens.css").exists()},
         **({"swap": swap} if swap else {}),
     }
@@ -227,7 +232,7 @@ def grid(board: Board, look: Look, styles: str, tag: str = "main") -> str:
 
 
 def form(board: Board, look: Look, styles: str) -> str:
-    """The group "Form", after the parts: a normal field in each state, and the other buttons. Nothing in it is a new part. Complete with no script, as the grid. `styles` as in grid().
+    """The group "Form", after the parts: a normal field in each state, the other buttons, and the parts of a form. Complete with no script, as the grid. `styles` as in grid().
     With no look that draws it there is no group; in one that does not it is hidden."""
     if not any(set(board.form) & set(k.markup) for k in board.looks.values()):
         return ""
@@ -312,7 +317,7 @@ def joined(paths: list) -> str:
 
 def script(board: Board, own: tuple = ("board.js", "board_form.js", "board_sound.js", "board_data.js", "board_turns.js", "board_tasks.js", "board_reading.js", "board_book.js", "board_instruments.js", "board_compare.js")) -> str:
     """The library and the board."""
-    lib = [board.ui / "lib" / "core.js", *(f for p in board.bare if (f := board.ui / "lib" / f"{p}.js").exists())]
+    lib = [board.ui / "lib" / "core.js", *(f for p in [*board.bare, *board.form] if (f := board.ui / "lib" / f"{p}.js").exists())]
     if "board_instruments.js" in own:
         # an instrument can be another one with more in its markup: then it has no script of its own (the harmony pad is the touch pad with lanes)
         lib += [f for n in dict.fromkeys(("frames", *(m for name in board.played for part in (*parts_of(board.ui, name), name) for m in made_of(board.ui, part)))) if (f := board.ui / "lib" / "instruments" / f"{n}.js").exists()]

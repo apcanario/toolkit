@@ -13,7 +13,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { INSTRUMENTS, instrument, readInstruments } from './front-check-instruments.mjs';
 import { WORDS, report } from './front-check-report.mjs';
-import { change, changed, crossed, decode, edge, mark, turned } from './front-check-pixels.mjs';
+import { at, change, changed, crossed, decode, edge, light, mark, turned } from './front-check-pixels.mjs';
 import { AT, DRAWN, FOCUS_AREA, ROUND, SCREEN, SHAPE, WRITES, grow, inClip, lineOf, noComments, noWords, outside, places, read, said, snapper, weak, whole } from './front-check-shared.mjs';
 
 const run = promisify(execFile), UI = dirname(fileURLToPath(import.meta.url)), LIB = join(UI, 'lib');
@@ -28,17 +28,19 @@ const ALIKE = .8;       // plan, part 1: two looks that share more than this par
 // the tiles of the board (ui/gallery/frame.css): [screen, width, height of the tile]
 const TILES = [[320, 288, 184], [360, 158, 184], [390, 173, 184], [1000, 174, 222], [1920, 595, 221]];
 const TILE_HIGH = 200;  // the first row of the board, on a phone
-// the group "Form" of the board: the fields and buttons of the library in the states that an app has them in. It is no part, so it has no contract: its bare markup is in ui/gallery/board_form.html. [height of its tile (frame.css)]
+// the group "Form" of the board, tiles over the whole width of a phone, each with its own height (frame.css). PLAIN: the parts of a form, each with its contract. FORM: the fields and buttons of the library in the states
+// that an app has them in; such a tile is no part and has no contract, and its bare markup is in ui/gallery/board_form.html.
+const PLAIN = { select: 150, checkbox: 236, radio: 192, link: 236, danger: 206, search: 150, alert: 336, table: 290 };
 const FORM = { 'text-field': 336, 'typed-fields': 336, 'fixed-fields': 190, 'form-buttons': 128 };
-const FORM_TILES = [[320, 288], [360, 328], [390, 358], [1000, 230], [1920, 595]];
+const GROUP = { ...FORM, ...PLAIN }, FORM_TILES = [[320, 288], [360, 328], [390, 358], [1000, 230], [1920, 595]]; // 230: in the view of one part; there a part of a form has 288 (page.css)
 // ---- the parts beside the board: they are not on the switchboard (ui/gallery/board.json), so each has a tile as wide as a phone, of this height. A look can leave one out.
 const BESIDE = { 'slider-ticks': 116, 'tick-row': 176, 'grouped-list': 344, 'edit-list': 244, 'long-press': 120, fit: 72, 'hidden-controls': 200, bands: 520, 'breath-ring': 320, halo: 220 };
-const WIDE = [[320, 288], [360, 328], [390, 358], [1000, 360], [1920, 595]], WIDTH = 342;
+const BESIDE_TILES = [[320, 288], [360, 328], [390, 358], [1000, 360], [1920, 595]], WIDTH = 342;
 // a layout of a part, with markup of its own; and what is an instrument: its drawing is in <look>/instruments/, with a style sheet of its own
 const FORMS = { 'slider-ticks': 'slider', halo: 'breath-ring' }, PLAYED = ['bands', 'breath-ring', 'halo'];
 const partOf = name => FORMS[name] ?? name, placeOf = name => PLAYED.includes(name) ? 'instruments' : 'parts';
-const sizeOf = part => part in FORM ? [358, FORM[part]] : part in BESIDE ? [WIDTH, BESIDE[part]] : [173, TILE_HIGH];
-const tilesOf = part => part in FORM ? FORM_TILES.map(([screen, w]) => [screen, w, FORM[part]]) : part in BESIDE ? WIDE.map(([screen, w]) => [screen, w, BESIDE[part]]) : TILES.map(([screen, w, h]) => [screen, w, screen < 700 && ['button', 'choice'].includes(part) ? TILE_HIGH : h]);
+const sizeOf = part => part in GROUP ? [358, GROUP[part]] : part in BESIDE ? [WIDTH, BESIDE[part]] : [173, TILE_HIGH];
+const tilesOf = part => part in GROUP ? FORM_TILES.map(([screen, w]) => [screen, part in PLAIN ? Math.max(w, 288) : w, GROUP[part]]) : part in BESIDE ? BESIDE_TILES.map(([screen, w]) => [screen, w, BESIDE[part]]) : TILES.map(([screen, w, h]) => [screen, w, screen < 700 && ['button', 'choice'].includes(part) ? TILE_HIGH : h]);
 
 // ---- the contract ------------------------------------------------------------------------------------------------------------------------
 /** What the check does with each state of a contract. A state that is not here is a fault, so a new part or a new state cannot be forgotten. */
@@ -49,6 +51,9 @@ const HANDLED = {
   'tick-row': 'done hover focus pressed disabled|to do', 'edit-list': 'rest first last focus pressed disabled', 'grouped-list': 'focus pressed|short|closed|open|row out of view', 'long-press': 'rest focus pressed disabled',
   fit: '|fits|smaller|cut', 'hidden-controls': 'hidden|off|shown', bands: 'rest hit down focus off', 'breath-ring': 'rest runs focus pressed|halo: phase', halo: 'rest phase|runs|focus|pressed|halo: phase',
   card: 'rest|when it is an a or a button', sheet: 'closed open opening closing backdrop', toast: 'closed open opening closing',
+  select: 'rest hover focus disabled|nothing chosen|not valid|nothing chosen, not valid', checkbox: 'rest on hover focus pressed disabled|some of them', radio: 'rest chosen hover focus pressed disabled',
+  link: 'rest hover focus pressed visited|leaves the site', danger: 'rest|of keep and act', search: 'rest hover focus empty disabled|with nothing to clear', alert: 'information success warning fault',
+  table: 'rest hover focus pressed|sorted up|sorted down|focus of the box',
   'text-field': 'rest hover focus empty disabled|not valid|read only', 'typed-fields': 'rest hover focus', 'fixed-fields': 'rest focus', 'form-buttons': 'rest hover focus pressed disabled busy',
 };
 const bareOf = part => part in FORM ? readFileSync(join(UI, 'gallery/board_form.html'), 'utf8').split(`<template data-tile="${part}">`)[1].split('</template>')[0] : readFileSync(join(LIB, placeOf(part), `${part}.html`), 'utf8');
@@ -58,7 +63,8 @@ export function contract(lib = LIB) {
   const parts = readdirSync(join(lib, 'parts')).filter(f => f.endsWith('.json') && !f.endsWith('.guide.json')).map(f => basename(f, '.json')), faults = [];
   parts.push(...Object.keys(BESIDE).filter(p => !parts.includes(p) && existsSync(join(lib, placeOf(p), `${p}.html`))));
   for (const part of parts) {
-    const states = Object.keys(JSON.parse(readFileSync(join(lib, placeOf(part), `${partOf(part)}.json`), 'utf8')).states);
+    const own = JSON.parse(readFileSync(join(lib, placeOf(part), `${partOf(part)}.json`), 'utf8')), states = Object.keys(own.states);
+    if ((own.group === 'form') !== (part in PLAIN)) faults.push({ look: 'lib', part, rule: 'contract', reason: 'a part of a form has "group": "form" in its contract, and the height of its tile in PLAIN of front-check.mjs: one of the two is missing' });
     for (const s of states) if (!statesOf(part).includes(s)) faults.push({ look: 'lib', part, state: s, rule: 'contract', reason: 'front-check.mjs does not know this state: add it to HANDLED and to TAKES in front-check-page.js' });
   }
   const css = noComments(readFileSync(join(lib, 'lib.css'), 'utf8')), found = [...css.matchAll(/([\w-]+)\s*:\s*[^;{}]+;/g)].map(m => m[1]);
@@ -111,7 +117,7 @@ function roles(folder, say) {
 
 function readFront(folder, parts, full = false) {
   const look = basename(folder), faults = [], say = (rule, reason, more = {}) => faults.push({ look, rule, reason, ...more });
-  const raw = read(join(folder, 'components.css')), css = raw && noComments(raw), script = read(join(folder, 'front.js')), markup = {}, broken = new Set(), sheets = [['components.css', css], ['extra.css', noComments(read(join(folder, 'extra.css')) ?? '')]];
+  const raw = read(join(folder, 'components.css')), css = raw && noComments(raw), script = read(join(folder, 'front.js')), markup = {}, broken = new Set(), sheets = [['components.css', css], ...['extra.css', 'plain.css'].map(f => [f, noComments(read(join(folder, f)) ?? '')])];
   for (const file of ['components.css', 'design/tokens.json', 'roles.json', 'app.toml']) if (!existsSync(join(folder, file))) say('missing', `${file} is not there`);
   if (raw !== null && !css.trim()) say('missing', 'components.css is empty: nothing is drawn');
   if (full) roles(folder, say);
@@ -119,8 +125,8 @@ function readFront(folder, parts, full = false) {
   for (const part of parts) {
     const where = PLAYED.includes(part) ? 'instruments' : 'markup', html = read(join(folder, where, `${part}.html`)), bare = places(bareOf(part));
     if (html === null && part in BESIDE) { broken.add(part); continue; }
-    // a look that is not on the board can be without the group; one that has a tile of it has all
-    if (html === null && part in FORM && !Object.keys(FORM).some(p => existsSync(join(folder, 'markup', `${p}.html`)))) { broken.add(part); continue; }
+    // a look that is not on the board, or a direction of a new one, can be without the group; one that has a tile of it has all
+    if (html === null && part in GROUP && !Object.keys(GROUP).some(p => existsSync(join(folder, 'markup', `${p}.html`)))) { broken.add(part); continue; }
     const sheet = `instruments/${partOf(part)}.css`;
     if (where === 'instruments' && !sheets.some(([f]) => f === sheet)) sheets.push([sheet, noComments(read(join(folder, sheet)) ?? '')]);
     if (html === null) { say('missing', `markup/${part}.html is not there`, { part }); broken.add(part); continue; }
@@ -186,9 +192,9 @@ const SITE = 'http://front.test';
 function pageOf(front, part) {
   const own = front.played?.[part];
   // an instrument of the board stands on components.css alone, as on the board; what is beside it has the files of its own look too, and a layout of the library
-  const css = (own ? [front.css] : [front.css, front.sheets['extra.css'], front.sheets[`instruments/${partOf(part)}.css`]]).filter(Boolean).join('\n'), layout = PLAYED.includes(part) ? ['instruments.css', `${partOf(part)}.css`].map(f => readFileSync(join(LIB, 'instruments', f), 'utf8')).join('\n') : '', data = {
+  const css = (own ? [front.css] : [front.css, front.sheets['extra.css'], front.sheets['plain.css'], front.sheets[`instruments/${partOf(part)}.css`]]).filter(Boolean).join('\n'), layout = PLAYED.includes(part) ? ['instruments.css', `${partOf(part)}.css`].map(f => readFileSync(join(LIB, 'instruments', f), 'utf8')).join('\n') : '', data = {
     part, bare: (own ? readFileSync(join(LIB, 'instruments', `${part}.html`), 'utf8') : bareOf(part)).trim(), markup: own ? own.html : front.markup[part], front: front.tokens + css.replace(FACES, ''),
-    lib: readFileSync(join(LIB, 'lib.css'), 'utf8') + layout, frame: readFileSync(join(UI, 'gallery', 'frame.css'), 'utf8'), start: front.script ? '/front/front.js' : null,
+    lib: ['lib.css', `${part}.css`].filter(f => existsSync(join(LIB, f))).map(f => readFileSync(join(LIB, f), 'utf8')).join('\n') + layout, frame: readFileSync(join(UI, 'gallery', 'frame.css'), 'utf8'), start: front.script ? '/front/front.js' : null,
   };
   data.modules = [...new Set([...data.bare.matchAll(/data-part="([^"]+)"/g)].map(m => m[1]))].flatMap(p => [p, `instruments/${p}`]).filter(p => existsSync(join(LIB, `${p}.js`)));
   if (own) data.played = { lib: own.lib, css: own.css, draws: own.js ? `/front/instruments/${part}.js` : null };
@@ -326,6 +332,7 @@ async function look(tab, job) {
     const bare = await tab.view('bare', area);
     for (const t of await tab.do('words')) {
       if (t.date) continue; // the browser puts a ground of its own behind the day, the month or the year that has the focus
+      if (t.rect.w < t.full.w - 1 || t.rect.h < t.full.h - 1) continue; // the edge of the box that scrolls cuts it already, and the frame stands on that edge
       const r = inClip({ ...t.ink, y: Math.max(t.ink.y, t.rect.y), h: Math.min(t.ink.y + t.ink.h, t.rect.y + t.rect.h) - Math.max(t.ink.y, t.rect.y) }, area);
       if (r.w > 2 && r.h > 2 && crossed(bare, was, r) >= CUT) say('focus', `the focus frame cuts through "${t.text}"`, { state, element });
     }
@@ -358,7 +365,7 @@ async function look(tab, job) {
           const r = change(img, still, whole(clip), FOCUS_AREA);
           if (r < SHAPE - ROUND) say('focus', changed(img, still, whole(clip)) < DRAWN ? 'no focus mark' : `the focus mark has ${said(r)}:1, not ${SHAPE}:1, or is smaller than 8 by 8 px`, { state, element: name, box: rest.box });
           await cuts(state, empty, name);
-        } else if (changed(img, still, near(rest.box, clip, state === 'open' ? 0 : 3)) < DRAWN) say('state', state === 'empty' ? 'the words of a placeholder look like words that a person typed' : 'the paint is the same as at rest', { state, element: name, box: now.box });
+        } else if (changed(img, still, near(rest.box, clip, state === 'open' ? 0 : part === 'link' ? 8 : 3)) < DRAWN) say('state', state === 'empty' ? 'the words of a placeholder look like words that a person typed' : 'the paint is the same as at rest', { state, element: name, box: now.box });
         if (['pressed', 'dragging'].includes(state)) await moved(id, places, state, name);
         if (!['disabled', 'at an end', 'first', 'last', 'off'].includes(state)) { await contrast(at.text, own, state); await shapes(at, img, own, target, state); }
         await snap();
@@ -394,6 +401,7 @@ async function look(tab, job) {
   await snap();
   await states();
 
+  if (PLAIN[part]) for (const f of await plain(tab, part, tileClip)) say(f.rule, f.reason, { state: f.state, element: f.name });
   const layer = ['sheet', 'toast'].includes(part), pictures = [picture];
   if (layer) {
     const all = { x: 0, y: 0, ...SCREEN }, before = await tab.shot(all);
@@ -464,6 +472,54 @@ async function look(tab, job) {
   await snap();
   return { faults, pictures, portrait, seen, ...styles };
 }
+
+/** What only the parts of a form have: a mark of its size, a sign for each kind, a danger that has a form of its own, a table that keeps its head and its names. */
+async function plain(tab, part, clip) {
+  const faults = [], say = (rule, state, reason, name) => faults.push({ rule, state, reason, name });
+  if (part === 'checkbox' || part === 'radio') for (const m of await tab.do('marks')) if (m.w < 23.5 || m.w > 28.5 || m.h < 23.5 || m.h > 28.5) say('mark size', 'rest', `the mark is ${Math.round(m.w)} by ${Math.round(m.h)} px, not 24 to 28`, m.name);
+  if (part === 'checkbox') {
+    // on, off and some of them are three pictures with no colour
+    const grey = [];
+    for (const state of ['off', 'on', 'some']) { const box = await tab.do('leader', state); grey.push(grain(await tab.shot(grow(box, 0)))); }
+    for (const [i, j, what] of [[0, 1, 'on and off'], [1, 2, 'on and some of them'], [0, 2, 'off and some of them']]) if (differs(grey[i], grey[j]) < DRAWN) say('state', 'no colour', `${what} are one picture with no colour`, 'box');
+  }
+  if (part === 'alert') {
+    const kinds = await tab.do('kinds'), signs = [];
+    for (const k of kinds) { if (!k.sign) { say('missing', k.kind, 'it has no sign', 'alert'); signs.push(null); continue; } signs.push(shape(await tab.shot(grow(k.sign, 0)))); }
+    for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) if (signs[i] && signs[j] && differs(signs[i], signs[j]) < 40) say('state', kinds[j].kind, `its sign has the form of ${kinds[i].kind}: with no colour nobody can tell them apart`, 'alert');
+  }
+  if (part === 'danger') for (const f of await tab.do('danger')) say(f.rule, 'rest', f.reason, 'act');
+  if (part === 'link') for (const reason of await tab.do('links')) say('state', 'rest', reason, 'link');
+  if (part === 'table') {
+    for (const f of await tab.do('columns')) say('fit', 'rest', f, 'grid');
+    // the rows go under the head and under the names: what is there must not change when the box scrolls
+    await tab.page.setViewportSize(SCREEN); await tab.do('size', 260, 200);
+    for (const [name, x, y] of [['the head', 0, 60], ['the first column', 60, 0]]) {
+      await tab.do('scroll', x ? 1 : 0, y ? 1 : 0);
+      const at = await tab.do('stays', name === 'the head' ? 'head' : 'names');
+      if (!at) { say('fit', 'scrolled', `${name} is not there`, 'grid'); continue; }
+      const before = await tab.shot(grow(at, 0));
+      await tab.do('scroll', x, y);
+      const now = await tab.do('stays', name === 'the head' ? 'head' : 'names');
+      if (!now || Math.abs(now.x - at.x) > 1 || Math.abs(now.y - at.y) > 1) say('fit', 'scrolled', `${name} goes away with the rows`, 'grid');
+      else if (changed(before, await tab.shot(grow(at, 0)), whole(grow(at, 0))) >= DRAWN) say('fit', 'scrolled', `the rows show through ${name}: give it a ground`, 'grid');
+    }
+    // the focus mark of the box is whole: on each side, over the head and the names too
+    await tab.do('scroll', 0, 0);
+    const box = await tab.do('scroller', false), clip = grow(box, 6), rest = await tab.shot(clip);
+    await tab.do('scroller', true);
+    const ring = await tab.shot(clip), r = inClip(box, clip), band = 14;
+    for (const [side, part_, long] of [['top', { ...r, y: r.y - 6, h: band + 6 }, r.w], ['bottom', { ...r, y: r.y + r.h - band, h: band + 6 }, r.w], ['left', { ...r, x: r.x - 6, w: band + 6 }, r.h], ['right', { ...r, x: r.x + r.w - band, w: band + 6 }, r.h]])
+      if (changed(ring, rest, part_) < long * .8) say('focus', 'focus of the box', `the focus mark of the box is not whole: its ${side} side is under the head, the names or the rows`, 'table');
+    await tab.do('scroller', false);
+    await tab.do('size', 358, PLAIN.table);
+  }
+  return faults;
+}
+/** A picture as its light alone, in the size of 24 by 24; and as its form alone: what is ink and what is ground. */
+function grain(img) { const out = []; for (let y = 0; y < 24; y++) for (let x = 0; x < 24; x++) out.push(light(at(img, Math.floor((x + .5) * img.w / 24), Math.floor((y + .5) * img.h / 24)))); return out; }
+function shape(img) { const g = grain(img), low = Math.min(...g), high = Math.max(...g), ground = g[0], mid = (low + high) / 2; return g.map(v => (v > mid) === (ground > mid) ? 0 : 1); }
+const differs = (a, b) => a.filter((v, i) => Math.abs(v - b[i]) > .08).length;
 
 // ---- two looks that are too alike ----------------------------------------------------------------------------------------------------------------
 /** The share of the styles that are equal, of those that one of the two looks sets: what the browser gives to both says nothing. */

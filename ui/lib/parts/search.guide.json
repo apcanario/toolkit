@@ -1,0 +1,41 @@
+{
+  "part": "search",
+  "is": "Words that a person looks for in a list or a site, with a button that takes them away again.",
+  "use_when": [
+    { "say": "a list gets shorter while a person types", "seen": "wado-ryu site/index.html: GlossaryView(), the search in the glossary, at 5b5b03a" }
+  ],
+  "not_when": [
+    { "say": "the words are the answer, and they are kept", "instead": "field", "why": "a sign that empties it stands too near to what a person wrote" },
+    { "say": "there are fewer than about ten things", "instead": "none", "why": "a person sees all of them at one look: show the list" },
+    { "say": "a person picks one of many known answers", "instead": "select", "why": "a search can find nothing, and a list cannot" }
+  ],
+  "app_gives": [
+    "the list, and what is found: listen to input",
+    "a label that says where it looks",
+    "the name of the button that empties it, in aria-label",
+    "how many there are, in the element found; and what to do when there are none"
+  ],
+  "words": [
+    "the label says what is looked for: \"Find a recording\"",
+    "the number says both: \"2 of 14 recordings\"",
+    "with none: \"No recording has this word\", and not an empty page"
+  ],
+  "examples": [
+    { "name": "a list that gets shorter", "good": true, "markup": "search.list.html", "why": "the number changes with the list and is heard, and one tap gives all of it back" },
+    { "name": "a sign with no name", "good": false, "markup": "search.bad-label.html", "why": "the button has no name and the input has no label: both are heard as nothing" }
+  ],
+  "access": [
+    "it is heard as a search with its label",
+    "the number is said when it changes",
+    "the button is out of the way when there is nothing to take away, and the focus goes back to the words after it"
+  ],
+  "limits": [
+    "no public app runs on this part yet: so it is a trial",
+    "no list under it to pick from: that is a combobox, and there is none",
+    "each letter changes the number: an app with a slow search waits a moment before it writes it",
+    "the looks are not tested from right to left",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["field", "select", "row"],
+  "status": { "state": "trial", "since": "ffec0da", "reviewed": null }
+}

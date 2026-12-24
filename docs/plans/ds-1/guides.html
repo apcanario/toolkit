@@ -60,6 +60,7 @@ pre { max-height: 420px; margin-bottom: 14px; padding: 12px; overflow: auto; bac
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :host {
 --c1: #2a7fd0; 
 --c2: #19b3b0;
@@ -426,6 +427,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :host {
 --cream: #F1E9DA;
 --ink: #0b0b0b;
@@ -672,7 +674,7 @@ background: var(--ground);
 
 
 
-<button type="button" data-el="tab" value="day" aria-controls="plan-day" aria-selected="true" class="tab">Day</button><button type="button" data-el="tab" value="week" aria-controls="plan-week" class="tab">Week</button><button type="button" data-el="tab" value="year" aria-controls="plan-year" class="tab">Year</button></div></div></template></div></figure></div><div class="guide"><div><h3>Use it when</h3><ul><li>groups of settings change one thing, and that thing stays in sight while a person goes from group to group<cite><a href="https://github.com/apcanario/rstr/blob/652497f/src/app/App.tsx">rstr src/app/App.tsx</a>: ADV_TABS, and the tablist under the panel and the poster</cite></li><li>one panel shows the settings of one voice at a time<cite><a href="https://github.com/apcanario/rdr/blob/db0bd61/index.html">rdr index.html</a>: #tabsL, five tabs with one #panel</cite></li><li>a small app has two or three main views of equal weight, with no address of their own<cite><a href="https://github.com/apcanario/ram/blob/88dd6d4/www/index.html">ram www/index.html</a>: the tablist &quot;ram&quot; and its three tabpanels</cite></li></ul><h3>Not when</h3><ul><li>each view is a page with its own address<p class="then">Then <b>native a</b>: the library never changes the address; a row of links in a nav does.</p></li><li>it sets a value and shows no panel<p class="then">Then <b>choice</b>: one of many with no panel is a radio group.</p></li><li>the views are steps that come in an order<p class="then">Then <b>pager</b>: tabs say that any order is right.</p></li><li>one block opens and closes<p class="then">Then <b>disclosure</b>: tabs always show one panel.</p></li><li>the names do not fit in one row at 320 px<p class="then">Then <b>native select</b>: the part has no way to scroll or fold a row, so words are cut.</p></li></ul></div><div><h3>Your app gives</h3><ul><li>a name for the group (aria-label)</li><li>for each tab the id of its panel (aria-controls); tabs can share one panel</li><li>which tab is chosen at the start (aria-selected), and hidden on each panel that is not its own</li><li>what is in a panel: the library never loads it. An app that fills it late does so in its listener of partchange</li></ul><h3>Words</h3><ul><li>one or two words for a tab, a noun and no verb</li><li>no number in the name: write the count in the panel</li></ul><h3>Access</h3><ul><li>the keyboard stops one time at the group, and a move to a tab shows its panel at once</li><li>the panel has the name of its tab</li><li>an app that draws the state itself (data-controlled) also writes the roles; the library still moves the focus</li></ul><h3>Limits</h3><ul><li>before the script runs the tabs are buttons with no role</li><li>the looks are not tested from right to left</li><li>no person has tested it with a screen reader</li></ul><p class="status">Stable, since 361cd11. Tested by a person with a screen reader: not yet. Related: choice, pager, disclosure.</p></div></div><h3>Examples</h3><details><summary>Good: three views</summary><p>equal views of one plan, short names.</p><pre tabindex="0" aria-label="tabs.views.html">&lt;link rel=&quot;stylesheet&quot; href=&quot;./lib/lib.css&quot;&gt;
+<button type="button" data-el="tab" value="day" aria-controls="plan-day" aria-selected="true" class="tab">Day</button><button type="button" data-el="tab" value="week" aria-controls="plan-week" class="tab">Week</button><button type="button" data-el="tab" value="year" aria-controls="plan-year" class="tab">Year</button></div></div></template></div></figure></div><div class="guide"><div><h3>Use it when</h3><ul><li>groups of settings change one thing, and that thing stays in sight while a person goes from group to group<cite><a href="https://github.com/apcanario/rstr/blob/652497f/src/app/App.tsx">rstr src/app/App.tsx</a>: ADV_TABS, and the tablist under the panel and the poster</cite></li><li>one panel shows the settings of one voice at a time<cite><a href="https://github.com/apcanario/rdr/blob/db0bd61/index.html">rdr index.html</a>: #tabsL, five tabs with one #panel</cite></li><li>a small app has two or three main views of equal weight, with no address of their own<cite><a href="https://github.com/apcanario/ram/blob/88dd6d4/www/index.html">ram www/index.html</a>: the tablist &quot;ram&quot; and its three tabpanels</cite></li></ul><h3>Not when</h3><ul><li>each view is a page with its own address<p class="then">Then <b>link</b>: the library never changes the address; a row of links in a nav does.</p></li><li>it sets a value and shows no panel<p class="then">Then <b>choice</b>: one of many with no panel is a radio group.</p></li><li>the views are steps that come in an order<p class="then">Then <b>pager</b>: tabs say that any order is right.</p></li><li>one block opens and closes<p class="then">Then <b>disclosure</b>: tabs always show one panel.</p></li><li>the names do not fit in one row at 320 px<p class="then">Then <b>select</b>: the part has no way to scroll or fold a row, so words are cut.</p></li></ul></div><div><h3>Your app gives</h3><ul><li>a name for the group (aria-label)</li><li>for each tab the id of its panel (aria-controls); tabs can share one panel</li><li>which tab is chosen at the start (aria-selected), and hidden on each panel that is not its own</li><li>what is in a panel: the library never loads it. An app that fills it late does so in its listener of partchange</li></ul><h3>Words</h3><ul><li>one or two words for a tab, a noun and no verb</li><li>no number in the name: write the count in the panel</li></ul><h3>Access</h3><ul><li>the keyboard stops one time at the group, and a move to a tab shows its panel at once</li><li>the panel has the name of its tab</li><li>an app that draws the state itself (data-controlled) also writes the roles; the library still moves the focus</li></ul><h3>Limits</h3><ul><li>before the script runs the tabs are buttons with no role</li><li>the looks are not tested from right to left</li><li>no person has tested it with a screen reader</li></ul><p class="status">Stable, since 361cd11. Tested by a person with a screen reader: not yet. Related: choice, pager, disclosure.</p></div></div><h3>Examples</h3><details><summary>Good: three views</summary><p>equal views of one plan, short names.</p><pre tabindex="0" aria-label="tabs.views.html">&lt;link rel=&quot;stylesheet&quot; href=&quot;./lib/lib.css&quot;&gt;
 
 &lt;div data-part=&quot;tabs&quot; data-el=&quot;tabs&quot; aria-label=&quot;Plan&quot;&gt;
 &lt;button type=&quot;button&quot; data-el=&quot;tab&quot; value=&quot;day&quot; aria-controls=&quot;plan-day&quot; aria-selected=&quot;true&quot;&gt;Day&lt;/button&gt;
@@ -707,6 +709,7 @@ mount(document);
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="handpan"], [data-part="bands"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="handpan"] [data-el="field"] { touch-action: none; }
 :where(:is([data-part="handpan"], [data-part="bands"]) :is(canvas, i, svg)) { pointer-events: none; }
@@ -1101,6 +1104,7 @@ background: radial-gradient(110cqw 48cqh at 88% 6%, color-mix(in srgb, var(--c1)
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="handpan"], [data-part="bands"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="handpan"] [data-el="field"] { touch-action: none; }
 :where(:is([data-part="handpan"], [data-part="bands"]) :is(canvas, i, svg)) { pointer-events: none; }
@@ -1535,6 +1539,37 @@ function arrows(e, group, root, kind) {
   if (!kind.many) pick(group, goal, root, kind);
 }
 
+// One input with a label, a hint and an error: field and select
+const judge = (el, late) => {
+  const input = el && named(el, 'input'), error = el && named(el, 'error');
+  if (!input || !error) return;
+  const valid = input.validity.valid;
+  // a person who still types is not told of an error; one that is there goes when it is repaired
+  if (valid !== error.hidden && (valid || late) && send(el, { valid })) error.hidden = valid;
+};
+
+/** `name`: the data-part. */
+const entry = name => ({
+  sync(el, root) {
+    const input = named(el, 'input'), label = named(el, 'label'), error = named(el, 'error');
+    if (!input) return;
+    if (label?.localName === 'label' && !label.contains(input)) give(label, 'for', idOf(input, root));
+    const wrong = !!error && !error.hidden && error.textContent.trim() !== '';
+    if (error) give(error, 'role', 'alert');
+    // words that the app tied to the input itself stay
+    const own = [named(el, 'hint'), error].filter(Boolean).map(x => idOf(x, root)), others = (input.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(id => id && !own.includes(id));
+    const ids = [...others, ...own.filter(id => { const x = root.getElementById(id); return x && !x.hidden && x.textContent.trim(); })].join(' ');
+    if (ids) set(input, 'aria-describedby', ids); else input.removeAttribute('aria-describedby');
+    if (error) set(input, 'aria-invalid', wrong);
+  },
+  on: {
+    input(e) { judge(partOf(e, name), false); },
+    change(e) { judge(partOf(e, name), true); },
+    invalid(e) { judge(partOf(e, name), true); },
+    reset({ target }) { setTimeout(() => { for (const el of all(target, `[data-part="${name}"]`)) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
+  },
+});
+
 const look = (el, root) => { if (!isControlled(el)) PARTS.get(el.dataset.part)?.sync?.(el, root); };
 /** Bring `el`, and every part in it, in line with its markup. An app calls it after it sets the value of a range in code. */
 function sync(el) {
@@ -1575,7 +1610,7 @@ function mount(root = document) {
   seen.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: STATE });
   return () => { off.abort(); seen.disconnect(); roots.delete(root); };
 }
-return { define, all, within, named, set, give, partOf, idOf, isOff, isControlled, send, write, noThrow, turn, redrawn, chosen, rove, pick, arrows, sync, mount };
+return { define, all, within, named, set, give, partOf, idOf, isOff, isControlled, send, write, noThrow, turn, redrawn, chosen, rove, pick, arrows, entry, sync, mount };
 })();
 const $tabs = (() => {
 // Tabs: native buttons in a tab list; aria-controls names the panel of each. An arrow key selects. Tabs can share one panel, and a panel can come later.

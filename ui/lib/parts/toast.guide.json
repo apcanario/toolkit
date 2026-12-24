@@ -8,7 +8,7 @@
   "not_when": [
     { "say": "a person must answer before anything goes on", "instead": "sheet", "why": "a toast goes away by itself, and no answer is an answer then" },
     { "say": "a value is not right", "instead": "field", "why": "the error must stay, beside the value, until it is repaired" },
-    { "say": "it is always true, such as \"no network\"", "instead": "none", "why": "write a line in the page that stays as long as it is so" },
+    { "say": "it is always true, such as \"no network\"", "instead": "alert", "why": "it stays in the page as long as it is so" },
     { "say": "one sees the result where the finger is, and nothing is lost", "instead": "none", "why": "a tick that turns on says it already: a note says it a second time" },
     { "say": "it shows how far the work is", "instead": "native:progress", "why": "a note cannot be changed step by step: each new word is said again" }
   ],
@@ -43,6 +43,6 @@
     "the looks are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["sheet", "field"],
+  "related": ["alert", "sheet", "field"],
   "status": { "state": "trial", "since": "361cd11", "reviewed": null }
 }
