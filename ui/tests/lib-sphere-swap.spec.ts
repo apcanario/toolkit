@@ -14,7 +14,7 @@ async function open(page: Page, { width = 360, height = 480, shadow = false, sti
     window.now = () => balls.map((b, i) => { const c = two[i].querySelector('canvas'), m = b.g.getTransform(), k = b.k; return { R: b.R * m.a / k, x: m.e / k - c.clientWidth / 2, y: m.f / k - c.clientHeight / 2, shown: +(two[i].style.getPropertyValue('--sphere-in') || 1), names: two[i].querySelectorAll('[data-el="names"] > *').length, inert: two[i].inert, over: two[i].hasAttribute('data-front') }; });
     /** In each frame until it stands: where both are. */
     window.log = ms => new Promise(done => { const all = [], from = performance.now(); const look = () => { const t = performance.now() - from; all.push({ t, two: now() }); if (t < ms) requestAnimationFrame(look); else done(all); }; requestAnimationFrame(look); });` });
-  await page.waitForFunction(() => (window as any).balls.every(Boolean) && (window as any).part.hasAttribute('data-laid'));
+  await expect.poll(() => run(page, "balls.every(Boolean) && part.hasAttribute('data-laid')"), 'both are drawn, in their places').toBe(true);
   await page.waitForTimeout(60);
 }
 type Ball = { R: number; x: number; y: number; shown: number; names: number; inert: boolean; over: boolean };
@@ -39,6 +39,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     const all = await log, start = all.findIndex(l => l.two[0].R < R - 0.05), end = all.findIndex(l => Math.abs(l.two[1].R - R) < 0.05);
     const told = await run(page, 'told');
     expect(told).toEqual([{ of: 'sphere-swap', phase: 'swap', to: 'kitchen', by: 'hand', same: true, was: null }]);
+    expect(end, 'it comes to its end').toBeGreaterThan(0);
     // the first pixels of the curve are slow: they are not seen as a start
     expect(all[end].t - all[start].t).toBeGreaterThan(1350); expect(all[end].t - all[start].t).toBeLessThan(2000);
     [a, b] = await now(page);
@@ -180,6 +181,19 @@ for (const width of [360, 768, 1440]) test(`no name of the large ball goes under
   await clean(page);
   await run(page, 'window.second = two[1]'); await run(page, "swap.to(part, 'kitchen')"); await pause(page, 1900); await watchNames(page, 'second'); await pause(page, 1500);
   await clean(page, 0);
+});
+test('no name of the large ball goes under the small one, whichever point is at the front', async ({ page }) => {
+  await open(page, { still: true, many: 40 });
+  const over = await page.evaluate(async () => {
+    const { sphere, two, part } = window as any, bad: string[] = []; let names = 0;
+    for (let i = 0; i < 40; i++) {
+      sphere.focus(two[0], 'Garden' + i); await new Promise(d => requestAnimationFrame(() => requestAnimationFrame(d)));
+      const s = part.querySelector('[data-el="swap"]').getBoundingClientRect();
+      for (const n of two[0].querySelectorAll('[data-el="names"] > *')) { const r = n.getBoundingClientRect(); names++; if (r.right > s.left && r.bottom > s.top) bad.push(n.textContent); }
+    }
+    return { bad, names };
+  });
+  expect(over.names).toBeGreaterThan(150); expect(over.bad).toEqual([]);
 });
 test('another size of the part: both balls are where they belong, at once', async ({ page }) => {
   await open(page, { still: true });

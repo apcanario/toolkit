@@ -147,6 +147,11 @@ test('beside a data sphere, tied by events alone: a finger on a point gives the 
   expect(await run(page, 'sphere.chosen(ball)')).toBe(null);
 });
 
+test('a card with no room is as high as its place, and scrolls in itself', async ({ page }) => {
+  await open(page, { height: 190 });
+  await page.locator('#rose').click();
+  expect(await page.evaluate(() => { const { part } = window as any, box = part.getBoundingClientRect(), card = part.querySelector('[data-el="card"]'), r = card.getBoundingClientRect(); return [r.top >= box.top, r.bottom <= box.bottom, card.scrollHeight > card.clientHeight + 20]; })).toEqual([true, true, true]);
+});
 // ---- what the review of step I8 broke ----
 test('ids that are numbers stay numbers, 0 too', async ({ page }) => {
   await open(page);
@@ -157,13 +162,13 @@ test('ids that are numbers stay numbers, 0 too', async ({ page }) => {
 test('a card that is out of the page does not take the way back from what is there, and takes it again when it is back', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'CloseWatcher is of Chromium');
   await open(page);
-  await run(page, "document.body.insertAdjacentHTML('beforeend', '<dialog><button>in</button></dialog>')");
-  await page.locator('#rose').click();
+  await run(page, `(() => { document.body.insertAdjacentHTML('beforeend', '<dialog><button id="in">in</button></dialog>'); document.getElementById('after').onclick = () => document.querySelector('dialog').showModal(); document.getElementById('in').onclick = () => card.show(part, ROSE); })()`);
+  await page.locator('#after').click(); await page.locator('#in').click(); expect(await run(page, 'card.shown(part)')).toBe('rose');
   await run(page, `(() => { window.box = part.parentElement; part.remove(); })()`); await pause(page, 100);
-  await page.locator('#after').click(); await run(page, "document.querySelector('dialog').showModal()"); await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
   await expect(page.locator('dialog')).toBeHidden();
   expect(await run(page, 'told')).toEqual([]);
-  await page.locator('#after').click(); await run(page, 'box.append(part)'); await pause(page, 100); await page.locator('#after').focus();
+  await run(page, 'box.append(part)'); await pause(page, 100); await page.locator('#after').focus();
   await page.keyboard.press('Escape'); await expect(q(page, 'card')).toBeHidden();
 });
 test('focus: false while the focus is on a tag that goes: the card has it. A card in a box that is not seen says the thing by the live region', async ({ page }) => {
@@ -177,7 +182,7 @@ test('focus: false while the focus is on a tag that goes: the card has it. A car
 });
 test('it can be filled before it is in the page: its name comes with it', async ({ page }) => {
   await open(page);
-  await run(page, `(() => { const fresh = part.cloneNode(true); for (const el of [fresh, ...fresh.querySelectorAll('*')]) for (const a of ['id', 'aria-labelledby', 'aria-describedby']) el.removeAttribute(a); card.fill(fresh, OAK); part.replaceWith(fresh); })()`);
+  expect(await run(page, `(() => { try { const fresh = part.cloneNode(true); for (const el of [fresh, ...fresh.querySelectorAll('*')]) for (const a of ['id', 'aria-labelledby', 'aria-describedby']) el.removeAttribute(a); card.fill(fresh, OAK); part.replaceWith(fresh); return 'no error'; } catch (e) { return String(e); } })()`)).toBe('no error');
   await expect(page.getByRole('group', { name: 'Oak', exact: true })).toHaveCount(1);
 });
 test('beside a data sphere: a mouse that closes the card leaves the ball as it was, with no mark and no strong arc; a key brings the mark', async ({ page }) => {

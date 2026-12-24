@@ -92,7 +92,7 @@ export const FAULTS = [
   { name: 'the focus goes with a tag', file: P, from: "if (!moved && inside && at.closest('[hidden]')) moved = take();", to: '' },
   { name: 'a card that is not seen says nothing', file: P, from: 'return focused() === card; };', to: 'return true; };' },
   { name: 'a card that is not in the page yet throws', file: P, from: 'if (!root.getElementById) return;', to: '' },
-  { name: 'a way that was cut off never ends', file: W, from: 'if (on) way.raf ||= requestAnimationFrame(t => tick(part, t));', to: '' },
+  { name: 'the way stops after one picture', file: W, from: 'if (on) way.raf ||= requestAnimationFrame(t => tick(part, t));', to: '' },
   { name: 'the first change is not said', file: W, from: "write(named(part, 'said'), nameOf(two[at])); // so", to: '// so' },
   { name: 'a button that is off swaps', file: W, from: '|| isOff(button)', to: '' },
   { name: 'a ball that could not hear stays large', file: W, from: 'if (way.room) draw(part, way); return way; }', to: 'return way; }' },

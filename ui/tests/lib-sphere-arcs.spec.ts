@@ -51,6 +51,11 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await expect.poll(() => strong(page)).toEqual([]);
     expect(await run(page, "part.hasAttribute('data-over')")).toBe(false);
     expect(await run(page, 'told')).toEqual([]);
+    // the mouse on the chosen point: its arcs are there one time
+    await run(page, "sphere.select(part, 'a')"); await front(page, 'a'); const q = await at(page, 'a'); await page.mouse.move(q.x + 6, q.y);
+    await expect.poll(() => run(page, "part.hasAttribute('data-over')")).toBe(true); await pause(page, 60);
+    expect(await strong(page)).toEqual(['a-c feeds', 'a-d', 'a-b shades']);
+    await page.mouse.move(q.x, 700); await run(page, 'sphere.select(part, null)');
     // the arrows point too
     await run(page, `part.querySelector('[data-el="list"]').focus()`); await page.keyboard.press('Home'); await page.keyboard.press('ArrowDown');
     await expect.poll(async () => (await strong(page)).length).toBeGreaterThan(0);
@@ -67,11 +72,11 @@ test('an arc lies on the great circle between its ends, in 16 pieces, and is hig
 });
 test('an arc grows out of the chosen point in 1.1 s, all of them at the same time; its word comes when it is past its middle', async ({ page }) => {
   await open(page, { attrs: 'data-arcs data-turn="off"' });
-  await pause(page, 3500);
+  await run(page, "sphere.focus(part, 'a')"); await pause(page, 3500); // it is at the front already: a word that came too early would have its place
   await run(page, `(() => { window.log = []; const from = performance.now(); sphere.select(part, 'a'); const look = () => { log.push({ t: performance.now() - from, grown: ball.links.filter(l => l.line).map(l => l.grown), words: part.querySelectorAll('[data-word]').length }); if (log.at(-1).t < 1700) requestAnimationFrame(look); }; requestAnimationFrame(look); })()`);
   await pause(page, 1900);
   const log = await run(page, 'log') as { t: number; grown: number[]; words: number }[], done = log.find(l => l.grown.length === 2 && l.grown.every(g => g === 1))!;
-  expect(done.t).toBeGreaterThan(950); expect(done.t).toBeLessThan(1350);
+  expect(done, 'they have grown out').toBeTruthy(); expect(done.t).toBeGreaterThan(950); expect(done.t).toBeLessThan(1350);
   for (const { grown } of log) if (grown.length === 2) expect(grown[0]).toBe(grown[1]);
   expect(log.every((l, i) => !i || (l.grown[0] ?? 0) >= (log[i - 1].grown[0] ?? 0)), 'it never goes back').toBe(true);
   expect(log.some(l => l.grown[0] > 0 && l.grown[0] < 0.4)).toBe(true);
