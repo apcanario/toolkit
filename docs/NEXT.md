@@ -1,7 +1,7 @@
 # Next
 
 **The rule for pictures, and one order for each part (2026-12-24, step FIX-CD):** rows C and D of `docs/plans/ds-0/review.html`; the rules: `ui/front-check.md`, "Pictures"; before and after: `docs/plans/fix-cd/looks.jpg`.
-- Pedro looks at `looks.jpg`: is the choice of minimal right as a slope, and does esc miss the colours in its sheet tile.
+- Pedro looks at `looks.jpg`: is the choice of minimal right as a slope, does esc miss the colours in its sheet tile, and do the drawn pads in the sheet tile of grv look like its buttons (they have the same flat colour, and the check does not see that).
 - The new drawings of rstr, scifi and fantasy (rows G, H, I): take their lines out of `ui/front-known.json`; the check says which are repaired.
 - A new part gets a line `order` in its contract when its controls have one. The check reads the first words: "left to right", "as one reads" or "low at the left".
 - **The instruments are not in the rule for pictures.** By hand: each of their drawings answers a hit or a value, but the maps in the nine fields of the handpan of portfolio and the globe behind the bands of the harmony pad of rcl hide what one must read. A row for these two.

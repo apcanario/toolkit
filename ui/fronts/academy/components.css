@@ -146,18 +146,14 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 
 /* ---- Sheet. In its cell a reading page: the object, the text, and the bar that says where one is. It opens the drawer, from the left ---- */
 .leaf-of > .relief { flex: none; align-self: center; height: calc(100% - 62px); margin: 5px 0; }
-.shelf { display: none; }
 .stepbar { flex: none; position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 14px; font-weight: 600; font-size: clamp(14px, 8.4cqw, 16px); background: var(--bg); border: 0; border-top: 1px solid var(--line-2); transition: background-color var(--time); }
 .stepbar::after { content: ""; position: absolute; inset: auto 0 0; height: var(--gap-line); background: linear-gradient(90deg, var(--c) 34%, var(--line-2) 0); }
 .stepbar:active { background: var(--field); } .stepbar:focus-visible { outline-offset: -4px; }
 .menu { width: 18px; height: 13px; background: linear-gradient(currentColor 2px, transparent 2px 5.5px, currentColor 5.5px 7.5px, transparent 7.5px 11px, currentColor 11px); }
 @media (hover: hover) { .stepbar:hover:not(:active) { background: var(--card); } .leaf-of:has(.stepbar:hover) .relief path { transform: scale(calc(1 + var(--d) * var(--grow) * .4)); } }
 @container (min-height: 340px) {
-  .leaf-of > .relief { height: auto; width: min(100% - 30px, 100cqh - 200px); margin: 14px 0 12px; }
-  /* the library of objects: one for each page of a course */
-  .shelf { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / repeat(3, 1fr); gap: 10px; margin: 0 14px 14px; padding-top: 14px; border-top: 1px solid var(--line-2); } .shelf .relief { width: 100%; height: 100%; margin: 0; } .shelf .relief:nth-of-type(n+4) { display: none; }
+  .leaf-of > .relief { height: auto; flex: 1; min-height: 0; width: calc(100% - 30px); margin: 14px 0 12px; }
 }
-@container (min-height: 520px) { .shelf { grid-template-rows: repeat(2, minmax(0, 1fr)); } .shelf .relief:nth-of-type(n+4) { display: block; } }
 .drawer { position: fixed; inset: 0 auto 0 0; width: min(88vw, 340px); max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0 0 max(12px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; color: var(--fg); background: var(--card); border: 0; border-right: 1px solid var(--line-2); translate: -100% 0; transition: translate var(--time-drawer) ease-out, display var(--time-drawer) allow-discrete, overlay var(--time-drawer) allow-discrete; }
 .drawer[open] { display: flex; flex-direction: column; translate: none; }
 .drawer::backdrop { background: var(--scrim); opacity: 0; transition: opacity var(--time-drawer), display var(--time-drawer) allow-discrete, overlay var(--time-drawer) allow-discrete; }

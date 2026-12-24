@@ -36,7 +36,7 @@ button { font: inherit; color: inherit; padding: 0; border: 0; border-radius: 0;
 .plate:is([aria-pressed="true"], .on) { background: var(--ink); color: var(--ground); }
 .picture { position: relative; flex: 1; min-height: var(--hit); display: grid; background: var(--ground); }
 .inner { display: grid; place-items: center; }
-.tri, .bars { grid-area: 1 / 1; width: 22px; height: 26px; background: currentColor; }
+.tri, .bars { grid-area: 1 / 1; width: 25px; height: 28px; background: currentColor; }
 .tri { clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .bars { clip-path: polygon(0 0, 34% 0, 34% 100%, 66% 100%, 66% 0, 100% 0, 100% 100%, 0 100%); }
 .picture:not([aria-pressed="true"]) .bars, .picture[aria-pressed="true"] .tri { visibility: hidden; }

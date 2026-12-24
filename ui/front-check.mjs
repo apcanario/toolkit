@@ -25,6 +25,7 @@ const ICON_AREA = 20, MARK_AREA = 24, SLIDER_AREA = 60;
 const PICTURE = 52;      // px: what is larger is no mark, it is a picture
 const LINE = 8;          // px: what is lower is a line
 const SAYS = .03;        // of the pixels of a picture that a value or a state must change, or it says nothing
+const TOLD = 400;        // or so many pixels, 20 by 20: a figure on a large picture
 const PICTURES = 3;      // the pictures of a look that may say nothing
 const OWN = ['switch', 'tab', 'summary']; // controls that a look draws the state of: a sky with a boat is a switch
 const ALIKE = .8;       // plan, part 1: two looks that share more than this part of the styles of a part are one look
@@ -346,6 +347,7 @@ async function look(tab, job) {
       await states();
     }
   }
+  const touches = async state => { for (const [element, why] of await tab.do('touches')) say('picture', `it looks like a control and is none: ${why}`, { state, element }); };
   const styles = first ? { styles: await tab.do('styles'), base: await tab.do('bareStyles') } : {};
 
   // the boxes do not know a mode
@@ -355,10 +357,11 @@ async function look(tab, job) {
       await tab.page.setViewportSize({ width: screen, height: 600 });
       await tab.do('size', w, screen < 700 && ['button', 'choice'].includes(part) ? TILE_HIGH : h);
       const at = `at ${screen} px`;
+      if (!layer) await touches(at);
       const said = open => open ? `open, ${at}` : at;
       for (const [names, words] of Object.entries(orderOf(part))) {
         const way = WAYS.find(w => words.startsWith(w));
-        if (way === 'low at the left') { if (!await risesRight(tab)) say('order', `a tap at the right end gives no higher value than one at the left end: the contract says ${way}`, { state: at, element: names }); } else for (const f of await tab.do('order', names.split(', '), way)) say('order', f.reason, { state: said(layer), element: f.name });
+        if (way === 'low at the left') { if (!await risesRight(tab)) say('order', `a tap at the right end gives no higher value than one at the left end: the contract says ${way}`, { state: at, element: names }); } else for (const f of await tab.do('order', names.split(', '), way, words.includes('on one line'))) say('order', f.reason, { state: said(layer), element: f.name });
       }
       if (layer) { fit(await tab.do('layerFits'), `open, ${at}`); continue; }
       fit(await tab.do('fits'), at);
@@ -374,6 +377,10 @@ async function look(tab, job) {
 
   // motion, for a person who asked for less of it: time nearly stands, so the shortest transition is still there when it is read
   if (layer || front.script) await tab.load(front, part, mode);
+  if (layer && first) { // the closed tile of a sheet or a note, before it opens again
+    for (const [screen, w, h] of part === 'sheet' ? [...TILES.slice(0, 3), ...TALL] : TILES) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, h); await touches(`at ${screen} px`); }
+    await tab.page.setViewportSize(SCREEN); await tab.do('size', ...Object.values(sizeOf(part)));
+  }
   await tab.page.emulateMedia({ reducedMotion: 'reduce' });
   await tab.cdp.send('Animation.setPlaybackRate', { playbackRate: .01 });
   await tab.do('still', false);
@@ -386,7 +393,7 @@ async function look(tab, job) {
   await walk();
   if (layer) { await tab.do('open'); await moves('open'); await walk(); }
   await tab.cdp.send('Animation.setPlaybackRate', { playbackRate: 1 });
-  const silent = first ? await drawings(tab, job, say) : [];
+  const silent = await drawings(tab, job, say);
   for (const n of tab.noise) say(n.rule, n.reason);
   return { faults, pictures, silent, ...styles };
 }
@@ -402,54 +409,41 @@ async function risesRight(tab) {
 /** The share of a drawing that stands in the middle of its control, .6 of it each way. */
 const inside = ({ own }, { w, n }, r) => own.filter(i => { const at = i / n, x = at % w, y = Math.floor(at / w); return Math.abs(x - r.x - r.w / 2) < r.w * .3 && Math.abs(y - r.y - r.h / 2) < r.h * .3; }).length / own.length;
 
-/** The pictures of a part: which are in a control, which look like one, and which say nothing (these come back). */
-async function drawings(tab, { front, part, mode }, say) {
+/** The pictures of a part: which are in a control, which look like one, and which say nothing (these come back). On a phone in both modes; in the tile of a wide screen, which can show more, in the first mode. */
+async function drawings(tab, { front, part, mode, first }, say) {
   const silent = [], near = (a, b) => a.x - 6 <= b.x + b.w && b.x - 6 <= a.x + a.w && a.y - 6 <= b.y + b.h && b.y - 6 <= a.y + a.h;
-  const large = b => Math.max(b.w, b.h) > PICTURE && Math.min(b.w, b.h) > LINE;
-  for (const open of ['sheet', 'toast'].includes(part) ? [false, true] : [false]) {
+  const large = b => Math.max(b.w, b.h) > PICTURE && Math.min(b.w, b.h) > LINE, layer = ['sheet', 'toast'].includes(part), phone = sizeOf(part);
+  const passes = [{ screen: SCREEN.width, w: phone.w, h: phone.h }, ...first && !(part in FORM) ? [{ screen: 1920, w: part === 'sheet' ? 283 : 595, h: part === 'sheet' ? 454 : 221 }] : [], ...layer ? [{ open: true }] : []];
+  for (const { open = false, screen, w, h } of passes) {
     await tab.load(front, part, mode);
-    if (open) await tab.do('open');
-    const state = open ? 'open' : undefined, clip = open ? { x: 0, y: 0, ...SCREEN } : grow({ x: AT.x, y: AT.y, ...sizeOf(part) }, 0), list = await tab.do('drawings');
+    if (open) await tab.do('open'); else if (screen !== SCREEN.width) { await tab.page.setViewportSize({ width: screen, height: SCREEN.height }); await tab.do('size', w, h); }
+    const state = open ? 'open' : `at ${screen} px`, clip = open ? { x: 0, y: 0, ...SCREEN } : { ...AT, width: w, height: h }, list = await tab.do('drawings');
     if (!list.length) continue;
-    // at each size of the tile: a wide one shows more
-    if (open) for (const d of list) for (const [element, why] of d.touch) say('picture', `it looks like a control and is none: ${why}`, { state, element });
-    if (!open) {
-      for (const [screen, w, h = FORM[part]] of part in FORM ? FORM_TILES : part === 'sheet' ? [...TILES.slice(0, 3), ...TALL] : TILES) {
-        await tab.page.setViewportSize({ width: screen, height: 600 });
-        await tab.do('size', w, h);
-        for (const d of await tab.do('drawings')) for (const [element, why] of d.touch) say('picture', `it looks like a control and is none: ${why}`, { state: `at ${screen} px`, element });
-      }
-      await tab.page.setViewportSize(SCREEN);
-      await tab.do('size', ...Object.values(sizeOf(part)));
-      await tab.do('drawings');
-    }
+    if (open && first) for (const [element, why] of await tab.do('touches')) say('picture', `it looks like a control and is none: ${why}`, { state, element });
     await tab.do('gone', null);
     const bare = await tab.view('bare', clip), seen = [];
     for (const d of list) {
       await tab.do('gone', d.id);
       const paint = drawnAt(bare, await tab.view('bare', clip), inClip({ x: d.reach.x - 12, y: d.reach.y - 12, w: d.reach.w + 24, h: d.reach.h + 24 }, clip));
-      if (paint.box && !paint.faint) seen.push({ ...d, ...paint, says: 0 });
+      if (paint.box && !paint.faint) seen.push({ ...d, ...paint, says: false });
     }
     await tab.do('gone', null);
     const count = seen.length && await tab.do('readings');
     for (let i = 0; i < count; i++) {
       await tab.do('reading', i);
       const now = await tab.view('bare', clip);
-      for (const d of seen) d.says = Math.max(d.says, share(d.own, bare, now));
+      for (const d of seen) { const part = share(d.own, bare, now); if (part >= SAYS || part * d.own.length >= TOLD) d.says = true; }
       await tab.do('reading', null);
     }
     // in a control. The same drawing in the next switch says what this one can say
-    const told = new Set();
+    const told = new Set(), tell = (d, reason) => { const element = `${d.control} ${d.name}`; if (!told.has(element)) say('picture', `a picture of ${d.box.w} by ${d.box.h} px is in a control${reason}`, { state, element }); told.add(element); };
     for (const d of seen.filter(d => d.control && large(d.box))) {
-      if (told.has(d.name)) continue;
-      told.add(d.name);
-      const same = seen.filter(o => o.name === d.name && o.kind === d.kind), size = `${d.box.w} by ${d.box.h} px`;
       // the key itself can be drawn: a solid thing as large as the control
       if (d.own.length > d.box.w * d.box.h * .6 && d.box.w * d.box.h > d.home.w * d.home.h * .6) continue;
-      if (inside(d, bare, inClip(d.home, clip)) < .05) continue; // corners or ticks round the middle: that is its frame
-      if (d.kind === 'item') { if (!silent.some(o => o.kind === 'item')) silent.push({ part, name: d.name, kind: d.kind }); } // low, mid, high: the one place for a picture in a control, and it is one of the three
-      else if (!OWN.includes(d.kind)) say('picture', `a picture of ${size} is in a control: a word and a mark of ${PICTURE} px at the most`, { state, element: `${d.control} ${d.name}` });
-      else if (!same.some(o => o.says >= SAYS)) say('picture', `a picture of ${size} is in a control, and says nothing about it`, { state, element: `${d.control} ${d.name}` });
+      if (d.box.w > d.home.w * .8 && d.box.h > d.home.h * .8 && inside(d, bare, inClip(d.home, clip)) < .05) continue; // corners or ticks all round, and the middle is free: that is its frame
+      if (d.kind === 'item') { if (!silent.some(o => o.kind === 'item' && o.screen === screen)) silent.push({ part, name: d.name, kind: d.kind, screen }); } // low, mid, high: the one place for a picture in a control, and it is one of the three
+      else if (!OWN.includes(d.kind)) tell(d, `: a word and a mark of ${PICTURE} px at the most`);
+      else if (!seen.some(o => o.name === d.name && o.kind === d.kind && o.says)) tell(d, ', and says nothing about it');
     }
     // beside the controls: what touches is one picture
     const groups = [];
@@ -458,7 +452,7 @@ async function drawings(tab, { front, part, mode }, say) {
       groups.push([...touching.flat(), d]);
       for (const g of touching) groups.splice(groups.indexOf(g), 1);
     }
-    for (const g of groups) if (g.some(d => large(d.box)) && !g.some(d => d.says >= SAYS)) silent.push({ part, name: g.reduce((a, d) => d.own.length > a.own.length ? d : a).name, open });
+    for (const g of groups) if (g.some(d => large(d.box)) && !g.some(d => d.says)) silent.push({ part, name: g.reduce((a, d) => d.own.length > a.own.length ? d : a).name, open, screen });
   }
   return silent;
 }
@@ -482,7 +476,7 @@ export const lineFor = f => [f.look.padEnd(5), (f.part ?? '-').padEnd(10), (f.mo
 function merge(faults) {
   const lines = new Map();
   for (const f of faults) {
-    const wide = f.state?.match(/^(.*?)(?:, )?at (\d+) px$/), k = JSON.stringify([f.look, f.part, f.element, wide ? wide[1] : f.state, f.rule, f.reason.replace(/-?[\d.]+(?=:1,| px\b)/, '#')]), old = lines.get(k);
+    const wide = f.state?.match(/^(.*?)(?:, )?at (\d+) px$/), k = JSON.stringify([f.look, f.part, f.element, wide ? wide[1] : f.state, f.rule, f.reason.replace(/-?[\d.]+(?=:1,| px\b| by )/g, '#')]), old = lines.get(k);
     if (!old) { lines.set(k, { ...f, modes: new Set([f.mode].filter(Boolean)), widths: wide ? [+wide[2]] : [], at: wide?.[1] }); continue; }
     if (f.mode) old.modes.add(f.mode);
     if (wide && !old.widths.includes(+wide[2])) old.widths.push(+wide[2]);
@@ -536,9 +530,10 @@ export async function check(folders, { parts: only, jobs = Math.min(8, Math.max(
     if (same.length && same.length === ready.length) faults.push({ look: front.look, rule: 'mode', reason: 'light and dark are the same: one mode is missing' });
     else for (const part of same) faults.push({ look: front.look, part, rule: 'mode', state: 'mode', reason: 'light and dark are the same picture: one mode is not drawn' });
   }
-  for (const front of fronts) {
-    const silent = parts.flatMap(p => results.get(`${front.folder} ${p} ${modes[0]}`)?.silent ?? []);
-    if (silent.length > PICTURES) faults.push({ look: front.look, rule: 'picture', reason: `${silent.length} pictures say nothing about a value or a state, not ${PICTURES} at the most: ${silent.map(d => `${d.part}${d.open ? ' (open)' : ''} ${d.name}`).join(', ')}` });
+  // an open sheet and an open note are measured on a phone, and a person meets them on each screen
+  for (const front of fronts) for (const mode of modes) for (const screen of mode === modes[0] ? [SCREEN.width, 1920] : [SCREEN.width]) {
+    const silent = parts.flatMap(p => results.get(`${front.folder} ${p} ${mode}`)?.silent ?? []).filter(d => d.open || d.screen === screen);
+    if (silent.length > PICTURES) faults.push({ look: front.look, mode, state: `at ${screen} px`, rule: 'picture', reason: `${silent.length} pictures say nothing about a value or a state, not ${PICTURES} at the most: ${silent.map(d => `${d.part}${d.open ? ' (open)' : ''} ${d.name}`).join(', ')}` });
   }
   const shares = [], every = [...fronts, ...others];
   for (let i = 0; i < fronts.length; i++) for (let j = i + 1; j < every.length; j++) for (const part of parts) {

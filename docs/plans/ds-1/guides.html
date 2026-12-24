@@ -299,6 +299,7 @@ background: var(--sheet-light), linear-gradient(165deg, color-mix(in srgb, var(-
 .peek { padding: 0; justify-content: flex-end; gap: 0; }
 .scrim { position: absolute; inset: 0; background: var(--scrim); }
 .glass { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: var(--gap-wide); width: 100%; min-height: 62%; padding: 16px 14px; border-top: var(--border) solid var(--line); border-radius: var(--sheet-radius); box-shadow: var(--shadow); }
+@container (min-height: 340px) { .glass { min-height: 40%; } }
 .grip { width: 40px; height: 4px; border-radius: 2px; background: var(--slider-track); }
 .sheet {
 position: fixed; inset: auto 0 0; width: 100%; max-width: var(--page-width); max-height: var(--sheet-height); margin: 0 auto; padding: 16px 18px max(22px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain;
@@ -944,6 +945,7 @@ background: var(--sheet-light), linear-gradient(165deg, color-mix(in srgb, var(-
 .peek { padding: 0; justify-content: flex-end; gap: 0; }
 .scrim { position: absolute; inset: 0; background: var(--scrim); }
 .glass { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: var(--gap-wide); width: 100%; min-height: 62%; padding: 16px 14px; border-top: var(--border) solid var(--line); border-radius: var(--sheet-radius); box-shadow: var(--shadow); }
+@container (min-height: 340px) { .glass { min-height: 40%; } }
 .grip { width: 40px; height: 4px; border-radius: 2px; background: var(--slider-track); }
 .sheet {
 position: fixed; inset: auto 0 0; width: 100%; max-width: var(--page-width); max-height: var(--sheet-height); margin: 0 auto; padding: 16px 18px max(22px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain;
