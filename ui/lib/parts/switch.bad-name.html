@@ -1,0 +1,17 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<style>
+/* a look draws the state. With no look this line does */
+[aria-checked="true"] { font-weight: bold; box-shadow: inset 0 0 0 2px; }
+</style>
+
+<button type="button" data-part="switch" data-el="switch" aria-checked="false">Reminders off</button>
+
+<script type="module">
+import './lib/switch.js';
+import { mount } from './lib/core.js';
+
+// the state is in aria-checked already: leave the name alone
+const one = document.querySelector('[data-part="switch"]');
+one.addEventListener('partchange', e => { one.textContent = `Reminders ${e.detail.on ? 'on' : 'off'}`; });
+mount(document);
+</script>

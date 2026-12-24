@@ -1,0 +1,58 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/step-grid.css">
+<style>
+/* a look draws the steps. With no look these lines do: on is full, and a line stands under the step that plays */
+[data-el="step"] { box-shadow: inset 0 0 0 1px #999; background: none; color: inherit; }
+[data-el="step"][aria-pressed="true"] { background: #555; color: #fff; }
+[data-el="step"][data-now] { box-shadow: inset 0 -8px #e07000; }
+[data-el="step"]:focus-visible { outline: 4px solid #e07000; outline-offset: -4px; }
+[data-el="button"][aria-pressed="true"] { font-weight: bold; box-shadow: inset 0 0 0 2px; }
+</style>
+
+<div style="height: 360px">
+<div data-part="step-grid" data-el="step-grid" data-beat="2" data-text="{row}, step {step}" aria-label="Beat">
+<div data-el="row"><span data-el="name">Kick</span><button data-el="step" type="button" aria-pressed="true">1</button><button data-el="step" type="button"></button><button data-el="step" type="button">2</button><button data-el="step" type="button"></button><button data-el="step" type="button" aria-pressed="true">3</button><button data-el="step" type="button"></button><button data-el="step" type="button">4</button><button data-el="step" type="button" aria-pressed="true"></button></div>
+<div data-el="row"><span data-el="name">Snare</span><button data-el="step" type="button">1</button><button data-el="step" type="button"></button><button data-el="step" type="button" aria-pressed="true">2</button><button data-el="step" type="button"></button><button data-el="step" type="button">3</button><button data-el="step" type="button"></button><button data-el="step" type="button" aria-pressed="true">4</button><button data-el="step" type="button"></button></div>
+<div data-el="row"><span data-el="name">Bell</span><button data-el="step" type="button">1</button><button data-el="step" type="button" aria-pressed="true"></button><button data-el="step" type="button">2</button><button data-el="step" type="button" aria-pressed="true"></button><button data-el="step" type="button">3</button><button data-el="step" type="button" aria-pressed="true"></button><button data-el="step" type="button">4</button><button data-el="step" type="button" aria-pressed="true"></button></div>
+</div>
+</div>
+<button type="button" data-part="button" data-el="button" id="play" aria-pressed="false">Play</button>
+<p>Tap a step, or draw over some of them.</p>
+
+<script type="module">
+import './lib/button.js';
+import { now } from './lib/instruments/step-grid.js';
+import { mount } from './lib/core.js';
+
+const grid = document.querySelector('[data-part="step-grid"]'), rows = [...grid.querySelectorAll('[data-el="row"]')];
+// one voice for each row: from this pitch down to that one, in so many seconds
+const VOICES = [[150, 45, 0.3], [330, 160, 0.12], [1800, 1700, 0.25]];
+let sound, clock, at = 0;
+function strike(row) {
+  sound ??= new AudioContext();
+  sound.resume();
+  const [from, to, seconds] = VOICES[row], start = sound.currentTime;
+  const tone = new OscillatorNode(sound, { type: 'triangle', frequency: from }), fade = new GainNode(sound, { gain: 0.4 });
+  tone.frequency.exponentialRampToValueAtTime(to, start + seconds);
+  fade.gain.exponentialRampToValueAtTime(0.0001, start + seconds);
+  tone.connect(fade).connect(sound.destination);
+  tone.start(start);
+  tone.stop(start + seconds);
+}
+// a step that is turned on sounds at once
+grid.addEventListener('partchange', e => { if (e.detail.on && !clock) strike(e.detail.row); });
+function step() {
+  now(grid, at);
+  rows.forEach((row, r) => { if (row.querySelectorAll('[data-el="step"]')[at].getAttribute('aria-pressed') === 'true') strike(r); });
+  at = (at + 1) % 8;
+}
+document.querySelector('#play').addEventListener('partchange', e => {
+  clearInterval(clock);
+  clock = e.detail.on ? setInterval(step, 280) : 0;
+  at = 0;
+  if (e.detail.on) step(); else now(grid, null);
+});
+// a phone lets a page sound when a finger goes up, not when it comes down
+addEventListener('pointerup', () => sound?.resume());
+mount(document);
+</script>

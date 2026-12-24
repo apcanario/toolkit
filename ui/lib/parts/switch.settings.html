@@ -1,0 +1,22 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<style>
+/* a look draws the state. With no look this line does */
+[aria-checked="true"] { font-weight: bold; box-shadow: inset 0 0 0 2px; }
+</style>
+
+<button type="button" data-part="switch" data-el="switch" value="remind" aria-checked="true">Reminders</button>
+<button type="button" data-part="switch" data-el="switch" value="buzz">Vibration</button>
+<button type="button" data-part="switch" data-el="switch" value="weekend">Weekends too</button>
+<p></p>
+
+<script type="module">
+import './lib/switch.js';
+import { mount } from './lib/core.js';
+
+const on = { remind: true, buzz: false, weekend: false };
+const say = () => { document.querySelector('p').textContent = on.remind ? `A reminder at nine${on.weekend ? '' : ', Monday to Friday'}${on.buzz ? ', and the phone shakes' : ''}.` : 'No reminder.'; };
+// it comes before the change: `on` is what the switch will be
+for (const one of document.querySelectorAll('[data-part="switch"]')) one.addEventListener('partchange', e => { on[one.value] = e.detail.on; say(); });
+say();
+mount(document);
+</script>

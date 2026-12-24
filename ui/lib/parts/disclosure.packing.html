@@ -1,0 +1,25 @@
+<link rel="stylesheet" href="./lib/lib.css">
+
+<details data-part="disclosure" data-el="disclosure" name="packing" data-name="Clothes" open>
+<summary data-el="summary">Clothes, 2 to pack</summary>
+<div data-el="body"><label><input type="checkbox"> Rain coat</label> <label><input type="checkbox"> Socks</label></div>
+</details>
+<details data-part="disclosure" data-el="disclosure" name="packing" data-name="Papers">
+<summary data-el="summary">Papers, 2 to pack</summary>
+<div data-el="body"><label><input type="checkbox"> Ticket</label> <label><input type="checkbox"> Map</label></div>
+</details>
+
+<script type="module">
+import './lib/disclosure.js';
+import { mount } from './lib/core.js';
+
+// the two have the same name, so one closes the other. Take the name away, and both can be open
+for (const list of document.querySelectorAll('[data-part="disclosure"]')) {
+  // only the words of the summary change: a look can have a mark beside them
+  const words = [...list.querySelector('summary').childNodes].find(node => node.nodeType === Node.TEXT_NODE && node.data.trim());
+  const count = () => { words.data = `${list.dataset.name}, ${list.querySelectorAll('[type="checkbox"]:not(:checked)').length || 'nothing'} to pack`; };
+  list.addEventListener('change', count);
+  addEventListener('pageshow', count); // the way back: the browser puts the ticks in again
+}
+mount(document);
+</script>
