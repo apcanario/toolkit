@@ -81,7 +81,7 @@ test('a change of look keeps what a person typed, the focus and the caret; out o
   const place = page.getByLabel('Place');
   await place.fill('Aljezur and back');
   await place.evaluate((e: HTMLInputElement) => { e.focus(); e.setSelectionRange(3, 5); });
-  await page.getByLabel('Notes').fill('Two lines\nof words');
+  await page.getByLabel('Notes', { exact: true }).fill('Two lines\nof words');
   await place.focus();
   await place.evaluate((e: HTMLInputElement) => e.setSelectionRange(3, 5));
   for (const look of [third, first, ...LOOKS.slice(-2)]) {
@@ -90,7 +90,7 @@ test('a change of look keeps what a person typed, the focus and the caret; out o
     await expect.poll(() => dress(page), look).not.toBe(was);
     await expect(place).toBeFocused();
     expect(await place.evaluate((e: HTMLInputElement) => [e.value, e.selectionStart, e.selectionEnd]), look).toEqual(['Aljezur and back', 3, 5]);
-    await expect(page.getByLabel('Notes')).toHaveValue('Two lines\nof words');
+    await expect(page.getByLabel('Notes', { exact: true })).toHaveValue('Two lines\nof words');
   }
 });
 
