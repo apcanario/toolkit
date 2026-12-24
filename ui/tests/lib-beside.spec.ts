@@ -36,7 +36,7 @@ const told = (page: Page) => page.evaluate(() => (window as any).told.splice(0) 
 const at = (page: Page) => page.evaluate(() => { const e = (window as any).root.activeElement; return e && e !== document.body ? e.ariaLabel ?? e.getAttribute('value') ?? e.textContent.trim() : ''; });
 const values = (page: Page) => page.locator('[data-el="name"]').evaluateAll(l => l.map(e => (e as HTMLInputElement).value));
 /** Each write waits until ended(), and then it is refused: by a promise that fails, or by false. */
-const refuse = (page: Page, how: 'fails' | 'false' | 'the second') => page.evaluate(how => { const w = window as any; let n = 0; w.answer.until = () => { const mine = n++; return new Promise<void>(ok => { w.ends.push(ok); }).then(() => { if (how === 'fails') throw new Error('full'); return how === 'the second' && mine === 0; }); }; }, how);
+const refuse = (page: Page, how: 'fails' | 'false' | 'the second' | 'the first') => page.evaluate(how => { const w = window as any; let n = 0; w.answer.until = () => { const mine = n++; return new Promise<void>(ok => { w.ends.push(ok); }).then(() => { if (how === 'fails') throw new Error('full'); return how === 'the second' ? mine === 0 : how === 'the first' && mine > 0; }); }; }, how);
 const ended = (page: Page) => page.evaluate(async () => { for (const end of (window as any).ends.splice(0)) end(); await new Promise(ok => setTimeout(ok)); });
 const middle = async (page: Page, s: string) => { const r = (await page.locator(s).first().boundingBox())!; return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; };
 /** Fingers: in Chromium those of the browser; elsewhere the events that a finger makes. */
@@ -99,7 +99,8 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await refuse(page, 'fails'); await row.click(); await on('false'); await ended(page); await on('true');
     expect(await told(page)).toEqual([{ on: false, phase: 'turn' }, { on: true, phase: 'back' }]);
     await refuse(page, 'the second'); await row.click(); await row.click(); await on('true'); await ended(page); await on('false'); // the first one was written, the second not
-    await page.evaluate(() => { const { answer } = window as any; answer.until = null; answer.no = () => true; }); await row.click(); await on('false');
+    await refuse(page, 'the first'); for (let i = 0; i < 3; i++) await row.click(); await on('true'); await ended(page); await on('true'); // three taps: the first is refused, and the last one stands
+    await page.evaluate(() => { const { answer } = window as any; answer.until = null; answer.no = () => true; }); await row.click(); await on('true');
     await expect(page.getByRole('button', { name: 'Buy' })).toBeDisabled();
   });
 

@@ -25,7 +25,7 @@ export const FAULTS = [
   { name: 'high and low change places for the keys', file: 'instruments/bands.js', from: 'ArrowUp: i - 1, ArrowRight: i - 1, ArrowDown: i + 1', to: 'ArrowUp: i + 1, ArrowRight: i + 1, ArrowDown: i - 1', test: 'bands: keys' },
   { name: 'the lowest field is as high as the others', file: 'instruments/bands.css', from: 'flex: 1.5;', to: 'flex: 1;', test: 'bands: a tap' },
   { name: 'a scene that throws is tried again in each frame', file: 'instruments/scenes.js', from: 'failed.add(f.name); ', to: '', test: 'scenes' },
-  { name: 'data-room="none" does nothing', file: 'instruments/handpan.css', from: '[data-room="none"]', to: '[data-room="nothing"]', test: 'handpan' },
+  { name: 'data-room="none" does nothing', file: 'instruments/handpan.css', from: '[data-room="none"] > *', to: '[data-room="nothing"] > *', test: 'handpan' },
 ];
 
 const UI = fileURLToPath(new URL('../../../ui/', import.meta.url));
