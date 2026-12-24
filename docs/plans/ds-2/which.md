@@ -21,8 +21,6 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | hits the notes of one scale | handpan |
 | draws what comes when, in rows of steps | step-grid |
 | sees how loud it is | meter |
-| walks from one thing to what is linked to it | sphere |
-| goes down the years and opens one | thread |
 | says at which places of a loop something sounds | radar |
 | sees where each of some values goes next, and picks a moment | bloom |
 | sees which values of one scale are held now | strip |
@@ -34,6 +32,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | types words | field |
 | sees one thing, with a title and some words | card |
 | looks for one line in a list | row |
+| goes from one thing to what is linked to it | sphere |
+| goes down many years in order | thread |
 
 ## Two that look alike
 
@@ -57,8 +57,8 @@ Ask the question. The first answer is the part at the left.
 | disclosure, tabs | Can all of it be closed, or all of it be open? | disclosure | tabs: one panel always shows |
 | field, dial | Does a person know the value and write it? | field | dial (as `dial:number`): it is found by ear or by eye |
 | meter, slider | Does the app alone change it? | meter | slider: a person sets it |
+| sphere, thread | Is it about what is linked to what? | sphere | thread: it is about when |
 | handpan, touch-pad | Is each place one note with a name? | handpan | touch-pad: the pitch goes smoothly, or a finger holds two values |
-| sphere, thread | Is it the point what is linked to what? | sphere | thread: the point is the order of the years |
 | bloom, strip | Must one see where the values go next? | bloom | strip: only the values of this moment |
 
 ## Nothing here for it
