@@ -1,0 +1,60 @@
+rstr (apcanario/rstr) on the engine file-out of step EN5: a proof, made on a8109bb. In a clone of rstr:
+    python3 <toolkit>/ui/take.py --engines file-out --into src/engines     from main of the toolkit, after the merge: file-out.js, random.js (the same bytes), lock.json
+    git apply --index <toolkit>/docs/plans/en5/rstr.patch                  the rest: Save, Share and the question in App.tsx, and one plant that follows the code
+    npm run front && npm run front -- plant
+The `try` of Share stays: files() throws when a file cannot be made, and without it the sheet would stay busy.
+The session writes the changelog and the board of rstr; they are not in this patch.
+
+diff --git a/src/app/App.tsx b/src/app/App.tsx
+index b168ea8..5123815 100644
+--- a/src/app/App.tsx
++++ b/src/app/App.tsx
+@@ -19,6 +19,7 @@ import { exportName, ExportError, KIND_LABEL, makeExport, logoNeed, photoNeeds,
+ import { STYLES } from '../engine/styles';
+ import type { Scene } from '../engine/scene';
+ import { FACETS, MODULE_MAX, migrate, newSeed, newSeeds, seedCode, STYLE_ORDER, type Energy, type Facet, type Finish, type Level, type Marks, type Mood, type Spec, type StyleId, type TextLayer, LEVELS, MAX_LAYERS, leadsOf, LEVEL_SLOT } from '../engine/spec';
++import { canShare as canShareFiles, save as saveFile, share as shareFiles } from '../engines/file-out.js';
+ import { fitAll } from './fit';
+ import { Icon, type IconName } from './icons';
+ import { FAMILY_ICON, optionIcon, TREAT_ICON } from './optionIcon';
+@@ -416,11 +417,7 @@ export function App({ ready }: { ready: Promise<void> }) {
+     await new Promise((r) => setTimeout(r, 30));
+     try {
+       for (const file of await files()) {
+-        const a = document.createElement('a');
+-        a.href = URL.createObjectURL(file);
+-        a.download = file.name;
+-        a.click();
+-        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
++        saveFile(file, 4000);
+         await new Promise((r) => setTimeout(r, 150));
+       }
+     } catch { /* said on the sheet */ } finally { setBusy(false); }
+@@ -428,12 +425,10 @@ export function App({ ready }: { ready: Promise<void> }) {
+   // Save and Share are off while they work, and an element that is off loses the focus: it comes back to Save, not to the page
+   const saveBtn = useRef<HTMLButtonElement>(null);
+   useEffect(() => { if (!busy && sheet === 'export' && document.activeElement === document.body) saveBtn.current?.focus(); }, [busy]);
+-  const canShare = (() => {
+-    try { return typeof navigator.canShare === 'function' && navigator.canShare({ files: [new File([new Blob(['x'])], 'x.jpg', { type: 'image/jpeg' })] }); } catch { return false; }
+-  })();
++  const canShare = canShareFiles([new File([new Blob(['x'])], 'x.jpg', { type: 'image/jpeg' })]);
+   const share = async () => {
+     setBusy(true);
+-    try { await navigator.share({ files: await files() }); } catch { /* cancelled, or said on the sheet */ } finally { setBusy(false); }
++    try { await shareFiles(await files()); } catch { /* no file: said on the sheet */ } finally { setBusy(false); }
+   };
+ 
+   useEffect(() => {
+diff --git a/tests/front/plants.mjs b/tests/front/plants.mjs
+index 851bfae..cbc01c3 100644
+--- a/tests/front/plants.mjs
++++ b/tests/front/plants.mjs
+@@ -28,7 +28,7 @@ export const PLANTS = [
+   { name: 'the photo is not kept on the phone', files: file('src/photos.ts')("await tx('readwrite', (s) => s.put({ id, blob, w, h, added: Date.now() }));", ''), feel: ['photo: it is there'] },
+   { name: 'the locks are not stored', files: state('locks[f] = r.locks?.[f] === true', 'locks[f] = false'), feel: ['start: a new start'] },
+   { name: 'a full storage says nothing', files: app("setSaveNote('Not saved on this phone: storage full')", "setSaveNote('')"), feel: ['start: the storage is full'] },
+-  { name: 'the address of a file is not given back', files: app('setTimeout(() => URL.revokeObjectURL(a.href), 4000);', ''), feel: ['export: Save, two files'] },
++  { name: 'the address of a file is not given back', files: file('src/engines/file-out.js')('setTimeout(() => urls.revokeObjectURL(url), keep);', ''), feel: ['export: Save, two files'] },
+   { name: 'a second tap on Save makes the files again', files: app('data-testid="save" disabled={busy}', 'data-testid="save"'), feel: ['export: Save, two files'] },
+   // ---- the parts of the library ----
+   { name: 'Escape leaves a sheet open', files: sheet("e.key === 'Escape'", "e.key === 'Esc'"), feel: ['sheet: Escape'] },

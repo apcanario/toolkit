@@ -1,5 +1,12 @@
 # Next
 
+**File out, and the strips of `pixelStage` (2026-12-24, step EN5):** `engines/file-out/`, `engines/stage/`. No release, no tag.
+- groovebox (its item 149) and rstr, after the merge, from `main`: `docs/plans/en5/groovebox.patch` and `rstr.patch`, the first lines say how.
+- rlx (its item 29): `python3 <toolkit>/ui/take.py --into engines`, then the record of its front again, for the strips are other pixels now.
+- rstr, not repaired: when the files take longer than about 5 seconds, the browser refuses the share sheet, and the page says nothing. `share()` gives false there, so the page could say it.
+- When a second app has a plugin that takes a file out of the phone app (groovebox has `TakePlugin.java`): `file-out-native.js`.
+- Not seen: a real share sheet, a real phone, Safari, Firefox.
+
 **The guides (2026-12-24, steps DS-1 and DS-2):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-2/guides.html`, the table `docs/plans/ds-2/which.md`.
 - DS-3 (the site, in the portfolio) can start: it reads the guides, `which.md` and the first examples.
 - The list of known gaps is empty. A new part (I7, I8, I9) brings its guide, and another guide names it, or rule 7 is red. It also wants a line in `which.md` and a hand in `prove.mjs`. The branch of I7 has the guides of sphere and thread: the one that merges second does this.

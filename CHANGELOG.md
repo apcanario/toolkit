@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-24 — Step EN5: file out, and the strips of `pixelStage` in line (no version)
+- **`engines/file-out/`**, from `docs/plans/grv-1/engines/` of groovebox at `52dfc4d`: `canShare(files)`, `share(files, about?)`, `save(file, keep?)`. The module and its test keep their bytes. No file for the phone app: a WebView has no download and no share.
+- `docs/plans/en5/groovebox.patch` and `rstr.patch`: the two apps on it, after `take.py`. The front proof of each app is equal: 97 states and 73 cases in groovebox; 96 states, 99 cases and 43 exported files in rstr.
+- One thing in the notes of groovebox is not so: in rstr the `try` of Share cannot go. The files are made inside it, and one that fails would leave the sheet busy.
+- **`pixelStage`, a fault:** the strips above and under the picture were stretched over the whole width of the canvas, so they stood beside the picture where pixels are left at its sides (at 393 by 873 with a ratio of 3: 3,198 wrong pixels of the screen, now 0). They go from `x` over `w * k`, and each corner has the pixel in it. Found in the game Pool of rlx, its item 29. No call has changed, `interface` stays 1.
+- `docs/plans/en5/page.mjs`: both in a real Chromium, by hand.
+- The template offers `file-out`. Its tests take 512 sets of engines.
+
 ## 2026-12-24 — Step DS-2: a guide for each part (no version)
 - 16 more guides: each of the 18 contracts has one. The list of known gaps is empty and stays empty, so rule 7 of `ui/guide-check.mjs` (another guide names the part) is a fault now. A guide with no contract is no longer counted by rule 7 too.
 - 35 new example files beside the guides. The first one of each works when it is copied, and that of an instrument sounds.
