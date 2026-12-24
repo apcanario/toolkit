@@ -5,7 +5,7 @@
   --glass-of: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .34), rgba(255, 255, 255, .08) 55%, rgba(3, 40, 55, .14));
   --glass-shadow: -10px -10px 26px rgba(190, 255, 245, .16), 16px 22px 44px rgba(3, 30, 45, .6), inset 0 2px 1px rgba(255, 255, 255, .6), inset 0 -18px 30px rgba(3, 40, 55, .2);
   --dome: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, .6), rgba(255, 255, 255, .12) 70%);
-  color: var(--fg);
+  color: var(--fg); border-radius: var(--card-radius);
 }
 /* the page of the app (tokens.css, --bg): on a child, for its sizes are those of the lagoon */
 .lagoon::before { content: ""; position: absolute; inset: 0;

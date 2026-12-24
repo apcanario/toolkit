@@ -343,6 +343,17 @@ for (const mode of ['light', 'dark']) test(`${mode}: esc, each word on its glass
   expect((await words(page)).filter(w => w.contrast < 4.5).map(w => `${w.name}: ${w.contrast.toFixed(2)}`)).toEqual([]);
 });
 
+test('in one look all instruments have a tile with the same corners', async ({ page }) => {
+  await page.goto(FILE);
+  await near(page);
+  for (const look of LOOKS) {
+    await theme(page, look).click();
+    await expect.poll(() => dress(page)).toBe(dressOf(look));
+    const corners = () => page.locator('#played [data-cell] > [data-part]').evaluateAll(all => [...new Set(all.map(p => getComputedStyle(p).borderRadius))]);
+    await expect.poll(async () => (await corners()).length, `${look}: ${await corners()}`).toBe(1);
+  }
+});
+
 test('axe finds no fault in the group, in any look and mode', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(FILE);
