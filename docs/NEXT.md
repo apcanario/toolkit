@@ -5,6 +5,9 @@
 - The app that they come from can take all five with `ui/take.py`. What a person feels there today: `docs/plans/i11/cases.md`.
 - The found line and a scroll that still rolls: iOS can drop a move of the scroll then. Nobody saw it on a phone.
 - Not seen: WebKit (it runs in the CI only: read `board (webkit)` first), a real phone, a screen reader in use, Firefox.
+- After the review rlx, academy and esc were repaired, as the three weakest, and no reviewer saw that.
+- The tests with "CPU 6x" judge nothing on the machine of this step, with these parts or without: read them in the CI.
+- `swap-layout`: the board has five more tiles, and the test of 1440 px takes 58 s of its 90 (54 before). With several at once it went over the limit here. If it does in the CI, split the test by look.
 
 **Task cards, role rows, full filter and ladder (2026-12-24, step I9):** `ui/lib/instruments/{task-cards,role-rows,facets,ladder}.js`, page `docs/plans/i9/handbook.html`.
 - Pedro plays the page on a phone: is the sheet quick for a thumb, does the head of a long open card help, and which look is the weakest.
