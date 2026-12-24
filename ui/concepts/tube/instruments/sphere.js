@@ -11,7 +11,7 @@ export const look = {
     if (!beam || !signal || !back) return true; // the colours come with the style sheet
     const arcs = part.hasAttribute('data-arcs'), line = (stroke, width, alpha, draw) => { g.strokeStyle = stroke; g.lineWidth = width; g.globalAlpha = alpha; g.beginPath(); draw(); g.stroke(); };
     line(deep, 1, arcs ? .4 : .7, () => { for (const e of NET) b.line(g, e, false); });
-    line(deep, 1, .5 * b.hush, () => b.quiet(g, false));
+    line(beam, 1, .17 * b.hush, () => b.quiet(g, false));
     if (b.links.length) line(far, 1, .4, () => { for (const l of b.links) b.bow(g, l, false); });
     b.dots(g, { front: false, pick: i => b.named[i], shape: (g, x, y, r, i) => b.form(g, i, x, y, r * 1.4, b.kindOf(i)), paint(g, q, alpha) { g.globalAlpha = Math.min(.45, alpha * 1.3); g.fillStyle = beam; g.fill(); } });
     line(far, 1.2, arcs ? .42 : 1, () => { for (const e of NET) b.line(g, e, true); });

@@ -27,7 +27,7 @@
 .p-mark:is(:checked, [type="checkbox"]:indeterminate)::before { inset: 0; background: var(--main); box-shadow: 0 0 11px var(--glow); } .p-mark:is(:checked, [type="checkbox"]:indeterminate)::after { opacity: 1; } .p-mark[type="checkbox"]:indeterminate::after { clip-path: inset(6px 1px); }
 .p-mark[type="radio"], .p-mark[type="radio"]::before, .p-mark[type="radio"]::after { border-radius: 50%; } .p-mark[type="radio"]::after { inset: 8px; background: var(--beam); clip-path: none; }
 .p-mark[type="radio"]:checked::before { background: var(--back); box-shadow: inset 0 0 0 2.500px var(--beam), 0 0 11px var(--glow); }
-.p-row:active:not(:has(:disabled)) .p-mark::before { inset: 5px; box-shadow: inset 0 0 0 2.500px var(--signal); } .p-mark:focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; }
+.p-row:active:not(:has(:disabled)) .p-mark::before { inset: 5px; box-shadow: inset 0 0 0 2.500px var(--signal); } .p-row:active:not(:has(:disabled)) .p-mark[type="radio"]::before { inset: 2px; box-shadow: inset 0 0 0 4px var(--signal); } .p-mark:focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; }
 .p-row:has(:disabled) { cursor: default; color: var(--faint); } .p-mark:disabled::before { background: none !important; box-shadow: none !important; border: 1px dashed var(--far); } .p-mark:disabled::after { background: var(--faint) !important; }
 @media (hover: hover) { .p-row:hover:not(:active, :has(:disabled)) .p-mark:not(:checked, [type="checkbox"]:indeterminate)::before { inset: 1px; box-shadow: inset 0 0 0 2.250px var(--beam); } .p-row:hover:not(:has(:disabled)) .p-words { text-decoration-line: underline; text-decoration-thickness: 1.500px; text-decoration-color: var(--beam); text-underline-offset: 4px; } }
 

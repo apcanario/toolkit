@@ -24,7 +24,6 @@ TOKENS = {
     },
     "line": {"thick": ("2.7px", "2px")},  # what is near: a dark line on a light ground looks thinner than a light one on a dark ground
     "type": {"face": '"tube/Beam", "Segoe UI", sans-serif', "t-m": "14px", "t-l": "18px"},
-    "size": {"side": "12px"},
     "motion": {"near": "0.14s", "turn": "0.5s", "fold": "0.3s", "glide": "cubic-bezier(.2, .7, .2, 1)", "seat": "cubic-bezier(.2, 1.2, .4, 1)"},
 }
 PAIRS = [("words", "glass"), ("words", "back"), ("faint", "glass"), ("beam", "glass", 3), ("signal", "back"), ("on-main", "main")]
@@ -45,7 +44,7 @@ def token(css):
 
 def tokens():
     pick = lambda i: {n: token(v[i] if isinstance(v, tuple) else v) for n, v in (TOKENS["colour"] | TOKENS["line"]).items()}
-    rest = {n: token(v) for group in ("type", "size", "motion") for n, v in TOKENS[group].items()}
+    rest = {n: token(v) for group in ("type", "motion") for n, v in TOKENS[group].items()}
     doc = {"$extensions": {"com.apcanario.toolkit": {"format": "2025.10 subset", "targets": [{"set": "light", "at": [], "selector": ":host"}, {"set": "dark", "at": [], "selector": ':host([data-mode="dark"])'}],
                                                       "pairs": [dict(zip(("fg", "bg", "min"), p)) for p in PAIRS]}},
            "sets": {"light": {"primitive": pick(0) | rest}, "dark": {"primitive": pick(1)}}}

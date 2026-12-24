@@ -1,6 +1,6 @@
 /* tube, the four parts of a book. The search and the names of the sections stand on a plate that is near, and the list goes away under it. Where one reads, the name comes near: lit, with a thick line and a thick foot. A picture lies on a lamp plate, pale by day and by night, for its ink is black.
    From the parts of this look: ../components.css, "a plate" (near and far), "Form" (.write), "Sheet" (.panel); ./tasks.css (the filter). */
-.bk { --sheet: var(--plate); --ink: var(--hot); --finder-ground: var(--back); font: 500 15px/1.4 var(--face); color: var(--words); } :host([data-mode="dark"]) .bk { --sheet: var(--words); --ink: var(--back); }
+.bk { --sheet: var(--plate); --ink: var(--hot); --finder-ground: var(--back); font: 500 15px/1.4 var(--face); color: var(--words); } :host([data-mode="dark"]) .bk { --sheet: var(--hot); --ink: var(--back); }
 /* The search and the strip */
 .bk [data-el="search"] { border: 0; border-bottom: 2px solid var(--beam); border-radius: 0; background: var(--lit); color: inherit; font: 500 17px/1.2 var(--face); } .bk [data-el="search"]::placeholder { color: var(--faint); opacity: 1; } .bk [data-lens] { background: var(--beam); } .bk [data-el="empty"]:active { color: var(--signal); }
 .bk [data-el="left"] { color: var(--faint); font-size: 14px; }
@@ -26,5 +26,5 @@
 /* A hand */
 @media (hover: hover) { .bk :is([data-by], [data-to], [data-el="before"], [data-stop]):hover:not([aria-disabled="true"], [aria-checked="true"], [aria-current="true"]) { box-shadow: inset 0 0 0 2px var(--beam); } .bk [data-sign]:hover > [data-plate] { box-shadow: inset 0 0 0 3px var(--beam); } }
 .bk :is([data-by], [data-to], [data-el="before"], [data-stop]):active:not([aria-disabled="true"]) { background: linear-gradient(var(--lit), var(--lit)), var(--back); box-shadow: inset 0 0 0 2.500px var(--signal); } .bk :is([data-all], [data-el="after"]):active:not([aria-disabled="true"]), .bk [data-play]:active > :is([data-sign], [data-word]) { background: var(--hot); } .bk [data-sign]:active > [data-plate] { box-shadow: inset 0 0 0 4px var(--signal); }
-.bk :is(button, a, input, [data-heading]):focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; } .bk [data-el="strip"] > :focus-visible { outline-offset: 0; } .bk [data-el="empty"]:focus-visible { outline-offset: -5px; } .bk [data-play]:focus-visible { outline: 4px solid var(--ink); outline-offset: -4px; box-shadow: inset 0 0 0 8px var(--sheet); }
+.bk :is(button, a, input, [data-heading]):focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; } .bk [data-el="strip"] > :focus-visible { outline-offset: -8px; } .bk [data-el="empty"]:focus-visible { outline-offset: -5px; } .bk [data-play]:focus-visible { outline: 4px solid var(--ink); outline-offset: -4px; box-shadow: inset 0 0 0 8px var(--sheet); }
 @media (prefers-reduced-motion: reduce) { .bk * { transition: none !important; } }
