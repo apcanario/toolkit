@@ -334,6 +334,15 @@ for (const mode of ['light', 'dark']) test(`${mode}: the small names of eightbit
   }
 });
 
+for (const mode of ['light', 'dark']) test(`${mode}: esc, each word on its glass has 4.5:1 on a phone, the middle note too`, async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto(`${FILE}?theme=esc&mode=${mode}`);
+  await near(page);
+  await expect.poll(() => dress(page)).toBe(dressOf('esc'));
+  await page.waitForTimeout(1200); // its colours change in one step after 0.7 s
+  expect((await words(page)).filter(w => w.contrast < 4.5).map(w => `${w.name}: ${w.contrast.toFixed(2)}`)).toEqual([]);
+});
+
 test('axe finds no fault in the group, in any look and mode', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(FILE);

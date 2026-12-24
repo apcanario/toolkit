@@ -9,6 +9,8 @@
 .step-of[data-wide] { font-size: var(--text-l); font-weight: var(--control-weight); }
 .step-of::before { content: ""; position: absolute; inset: 1px 5px; border-radius: var(--radius-pill); border: var(--border) solid transparent; }
 .step-of[data-wide]::before { inset: 3px 5px; border-radius: var(--radius); border-color: var(--line); background: var(--surface); box-shadow: 2px 3px 7px color-mix(in srgb, var(--b1) 60%, transparent), inset 0 1px 0 var(--line-sunk); }
+/* by night the glass under a name is a little darker than the chip of the app: its white word needs it */
+:host([data-mode="dark"]) .step-of[data-wide]:not([data-hit])::before { background: linear-gradient(145deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .05)), color-mix(in srgb, var(--b1) 46%, transparent); }
 .step-of[data-hit]::before { border: var(--chip-on-border); background: var(--chip-on-bg); box-shadow: var(--shadow-pressed); }
 .step-of[data-hit] { color: var(--accent); text-shadow: var(--chip-glow); }
 .step-of:not([data-wide]) > .nm { opacity: .92; }
