@@ -52,11 +52,12 @@ It runs when a file of `gate.force` or `gate.source`, or one in no list, changes
 `adopt/taken.mjs` finds a file of `ui/lib/` or `engines/` that was edited in the app. Copy it to the tests and put `node tests/taken.mjs lib engines` in `npm test`, in the place of a test of its own that reads `lib/lock.json` (keep what else that test looks at). No clone, no network.
 
 ## More than one machine (only the check `gate` on GitHub)
+**A small repo has one job and nothing to read here.** `guard/install.py` writes the `gate.yml` with three jobs only when `[split.seconds]` says that some change of the repo is worth a split; it looks again at each install, and `--check` says when the file is the wrong one.
 `gate.py split` shares the steps of a plan out; `gate.yml` starts a machine for each share. `gate.py run` on a person's machine never splits.
 ```toml
 [split]
 on = true                 # not there: on for a public repo, off for a private one
-[split.seconds]           # last known seconds of a step on GitHub; a step that is not here counts as 60
+[split.seconds]           # last known seconds of a step on GitHub. A step that is not here is no reason for a split
 unit = 311
 export = 136
 [unit]                    # only when the unit tests are long, and unit.full is the test runner itself
@@ -64,7 +65,10 @@ shards = 3
 shard = "--shard={n}/{of}"                 # goes at the end of unit.full
 list = "npx vitest list --filesOnly"       # prints each test file on its own line; with `shard` those of one shard
 ```
-- **The rule** is one number, `SAVES` in `gate.py`: split when it takes more than 120 seconds off the tests (all steps one after the other, less the longest machine). A split costs about 60 seconds.
+- **The rule** is one number, `SAVES` in `gate.py`: split when it takes more than 300 measured seconds off the tests (all steps one after the other, less the longest machine).
+- **Why 300.** With a split a person waits for a machine three times, one after the other: the plan, the slowest of the parts, the verdict. Measured in fnt on 24 December 2026: waits of 10, 262 and 37 seconds, and 28 seconds of work in the plan and the verdict: 337 seconds. One job has one of these waits (10) and the 25 seconds of the verdict too, so the split costs about 300. On a free day the waits are short and a split costs about 60 seconds: then the rule gives away 4 minutes at most, and only to a repo with more than 5 minutes of tests.
+- **What a machine costs:** 33 to 40 seconds before its first test (checkout, packages, browser). fnt had 12 seconds of tests on four machines: 157 seconds of work.
+- **Only measured seconds count.** Before, a step with no number counted as 60, so four steps of 12 seconds together were a split. A repo with long tests and no numbers stays on one machine: its check prints the numbers (`measured, for [split.seconds]`), and says so when a split would pay (`gate-split`).
 - At most 10 machines for the steps, so 12 for a pull request with the plan and the verdict. The longest step first, each to the machine with the least to do, on the fewest machines that end as early as 10 would.
 - With shards the unit step is `unit.full`, also where one machine would run `unit.related`: it holds the related tests, and only of the whole suite can the gate prove that each file ran in one shard. The proof is made in each run, from `unit.list`.
 - So with shards `unit.related` and `unit.full` must be the same runner, and each test that `unit.map` names must be in the list; else the config or the shard is red.

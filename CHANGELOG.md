@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-12-24 — Steps EN5, DS-4, I9, LIB-EM and TPL-3 together: what one had to know of the other (no version)
+- `ui/front-check.mjs`: the check for a look from outside (DS-4) and the parts beside the switchboard (LIB-EM) are one. These parts are read from right to left and with long words too. What that found is repaired in all 14 looks: the slider with ticks filled from the wrong side, the groups and the numbers of the bands stayed at their side. No line came into `ui/front-known.json`.
+- **A fault of the check, repaired:** it emptied the number of a step and did not give it back, so "the first step of a beat" could not be told from the others. The starter was red with it.
+- `ui/concepts/starter/` draws the six new standard parts and the slider with ticks (`extra.css`); a test asks for each standard part. The starter is no look to take: the site, the browser table and `take.py --look` leave it out.
+- `ui/take.py`: a part brings the parts that it is made of also with a tag and with a look; a look brings `extra.css` with a part that needs it, and the form with ticks comes with the slider.
+- The switchboard has 17 instruments: radar, bloom, strip, then sphere and thread, then the four of the handbook. The contrast test opens a window for as many as there are.
+- `ui/docs/`: the table of access has a line for each of the 13 new parts, and the table of browsers is built again. **The instruments want Safari 17.4 now, before 16.4:** the full filter asks `checkVisibility()`.
+- The template carries the new parts and the engine `file-out` (`template/carry.py`).
+
+## 2026-12-24 — v0.30.0 (Step TPL-3: a start that waits for nobody, and one job for a small repo)
+**Files that the guard locks changed: each repo with the guard is behind after this.** The paste in `guard/README.md`. What the first product from the template (fnt) found, repaired.
+- **`copier copy` needs no `--trust`:** `copier.yml` has no `_tasks`. What `tasks.py` made is in `template/files/` now, written by the new `template/carry.py` from its one source (guard, gate, board, release path, `lib/`, `engines/`, the ten looks, the lock files of npm); a test is red when a copy is old. The commands that run something (`npm ci`, `npx cap add android`, `git commit`) are visible, and the copy prints them. 27 products (each kind, look and target) are the same as before, apart from what this entry names.
+- `copier update` still needs `--trust`: its script writes the release path, the changelog line and the lock file. It never brings the guard or the copies with a lock, as before.
+- **`npm ci` with a carried lock file** in the place of `npm install`: 7.8 s against 21.6 s, both with an empty cache.
+- **One job for a small repo:** `guard/gate-one.yml`. `guard/install.py` chooses it when no change of the repo is worth a split. A split needs **300 measured** seconds of gain (before: 120, and a step with no number counted as 60). Why: `gate/README.md`.
+- **A stopped run holds nothing:** in the `gate.yml` with three jobs the plan and each machine have a group of their own, and the whole run has none.
+- **`board.py claim`** writes the name of the branch, not the session id, and refuses a session id in `--session`.
+- **Starter files:** no name of a private repo, no name of a model (`model:` is empty; only the table in `board.py` has the names). New question `own_slices`: the board then starts without "plan the slices" and without the example slice, and has an item for the nightly run. `npm run shot` writes in `.media/`, which no test empties. `.gitleaks.toml` is in the lists of the gate, also for `adopt.py`.
+- `drift/`: the router text of a repo says "the vault" where the standard names the private repo; `--fix` writes it so. A change of a carried file alone makes no product "behind".
+- `template/README.md`: "From go to a green repo", one path for an empty public repo.
+
 ## 2026-12-24 — Step LIB-EM: ten parts of esc and ram, in all 14 looks (no version)
 - New in `ui/lib/`: `tick-row`, `edit-list`, `grouped-list`, `long-press`, `fit`, `hidden-controls`, and the instruments `bands`, `breath-ring` (with its small form `halo`) and `scenes`. Each has its contract, bare markup, guide and a bad example. The behaviour is that of the apps byte for byte, but for `fit`.
 - **`slider.js` has ticks as an option**, `data-ticks="10"`: `partchange` with `tick`, `from`, `value`, and `data-held` while a finger is on it. A slider with no `data-ticks` sends nothing and gets no new attribute.
@@ -10,7 +31,7 @@
 - What esc and ram do to take them, tried on copies of both: `docs/plans/lib-em/apps.md`.
 
 ## 2026-12-24 — Step I9: the task cards, the role rows, the full filter and the ladder (no version)
-- `ui/lib/instruments/task-cards.js`, `role-rows.js`, `facets.js` and `ladder.js`, with layout, contract, bare markup and guide, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. What each look draws, and from which line: part 11 of `docs/plans/2026-12-23-components.md`.
+- `ui/lib/instruments/task-cards.js`, `role-rows.js`, `facets.js` and `ladder.js`, with layout, contract, bare markup and guide, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. What each look draws, and from which line: part 12 of `docs/plans/2026-12-23-components.md`.
 - `ui/lib/instruments/place.js`: what the finger is on stays where it is when something opens or closes; an address opens a thing; print shows all that folds.
 - `ui/take.py` brings the parts that a part is made of. `"drawn_in"` in a contract: one drawing file of a look for more than one part.
 - On the switchboard: four more instruments, with invented tasks (`ui/gallery/board_tasks.js`). A site that copies the board needs `board_tasks.js` with the other files of the board.

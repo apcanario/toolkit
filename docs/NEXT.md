@@ -1,5 +1,20 @@
 # Next
 
+**The third train (2026-12-24, step TRAIN-3):** EN5, DS-4, I9, LIB-EM and TPL-3 together, on TRAIN-2.
+- Read `board (webkit)` of its run first: no WebKit saw the repairs of I9, `ui/tests/lib-outside.spec.ts` or the parts of LIB-EM before.
+- `ui/front-check-instruments.mjs` does not know the states of the nine newer instruments of the switchboard and says so as a note. The starter does not draw them.
+- The time of a change of look did not grow with the four merges (no brake, the container): 43, 41, 40 ms with the thread in view.
+
+**A start that waits for nobody, one job for a small repo (`v0.30.0`, 2026-12-24, step TPL-3):** `template/README.md`, "From go to a green repo"; `template/carry.py`; `guard/gate-one.yml`.
+- After each merge that touches `guard/`, `gate/`, `board/`, `release/`, `ui/lib/`, `ui/fronts/`, `engines/` or the version: `python3 template/carry.py`, and commit. Else `template/test_template.py` is red, and says so.
+- Roll-out by the conductor, after the merge: `copier update --trust --defaults --vcs-ref main` in each repo with the template, then the guard (`guard/README.md`, the paste). Try three real repos first: the update was tried on products made from older commits, not on a real repo.
+- The private name stays in `backlog/`, `docs/NEXT.md` and `docs/BACKLOG.md` of the repos that have it: an update never writes there. By hand, then `board.py view`.
+- The standard router text is in the vault and still has the name; `drift/` reads it as "the vault". Change it there when somebody is in it.
+- A repo with long tests and no `[split.seconds]` gets one job with this guard. Before the roll-out: does each repo that has a split now have its numbers in `.agent/gate.toml`?
+- Not seen: the two new workflows on GitHub (actionlint and zizmor pass, the tests play the jobs), a cancelled run there, Windows.
+- Seen by a fresh agent, not repaired: with a look from `ui/fronts/` the board still says "Choose the look" and `design/look.toml` is still the plain one; `design/README.md` says `www/` also in an app.
+- Seen, not repaired: `node_modules/toolkit` is 54 MB in each product, most of it pictures in `docs/`. A `files` list in `package.json` would cut it; first find who reads what.
+
 **Ten parts of esc and ram are in the library (2026-12-24, step LIB-EM):** `ui/lib/README.md`, "The parts beside the switchboard"; page `docs/plans/lib-em/ten.html`. No release, no tag.
 - Pedro plays the page on a phone: pick a look or a part at the top. Is the line of a long press clear, does a finger slide well over the bands, and which look is the weakest.
 - After the merge esc and ram take them: the commands are in `docs/plans/lib-em/apps.md`, tried on copies of both.
@@ -22,7 +37,7 @@
 
 **A look by somebody else (2026-12-24, step DS-4):** `ui/docs/pages/make-a-look.md`, `ui/concepts/starter/`, `ui/front-check.md`, page `docs/plans/ds-4/theming.html`.
 - `ui/front-known.json` has 128 lines. 57 are right to left, one for a part of a look: most are the slider (its fill begins at the wrong end) and the pager (its arrows). Who repairs a look takes its lines out.
-- A new drawing in one of the 14 looks must turn round and hold long words, or the CI is red: the rules hold for new parts too. A new standard part needs its drawing in `ui/concepts/starter/` too, or `missing` is red. A new instrument is a note there, and no fault.
+- A new drawing in one of the 14 looks must turn round and hold long words, or the CI is red: the rules hold for new parts too. A new standard part needs its drawing in `ui/concepts/starter/` too, or `front-check-outside.spec.ts` is red. A new instrument is a note there, and no fault.
 - A new instrument in `ui/lib/instruments/`: its states go into `STATES` of `ui/front-check-instruments.mjs`, and its hand into the file beside it. Until then the check says that it does not know them.
 - For the review of the looks (DS-0), from WebKitGTK 2.52: in minimal, fantasy and scifi the hint and the error of the field lie on each other (`:has(.wrong:not([hidden]))` does not follow the change there, `:has(> .wrong:not([hidden]))` does); in scifi and eightbit a slider that is off looks as at rest. These are in no list, for CI does not run it.
 - 12 of 14 looks draw a handpan that is off only field by field: `aria-disabled` on the whole part shows nothing.
@@ -47,6 +62,7 @@
 - Not seen: a real phone, a screen reader, a pen, Firefox; the sound was counted, not heard.
 
 **How somebody else installs the library (2026-12-24, step DS-5a):** `ui/docs/pages/install.md`, page `docs/plans/ds-5a/install.html`. No tag, nothing released.
+- No test holds less motion for the four parts of the handbook, and axe has not seen the ten parts of LIB-EM: the table says so.
 - A new part: its line in `HELD` of `ui/docs/access.mjs`, then `node ui/docs/access.mjs`; and the browser table again (the head of `ui/docs/browsers.mjs`). Until then its cells are empty, and no test is red. The five parts of I7 and LIB-R are in both; no test holds less motion for bloom and strip.
 - The first version: the top of `ui/files.py`. The page says "There is no version yet" until then: take the note out. The changelog of the library alone, the name and the source of each font are open (rest of DS-5).
 - The template has a second way to put a look in a page (`take_look` in `template/tasks.py`). `take.py --look` could take its place.

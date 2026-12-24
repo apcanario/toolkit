@@ -1,7 +1,7 @@
 # Gate config. Format: toolkit gate/README.md. Add your own globs; an update keeps them.
 [gate]
 # design/ is not docs as a whole folder: a change of design/tokens.json must run the checks.
-docs = ["**/*.md", "docs/**", "portfolio/**", "backlog/**", "marketing/**", "fastlane/**", "design/look.toml", "design/directions/**", ".agent/**", ".agents/**", ".claude/**", "scripts/guard/**", ".copier-answers.yml", ".gitignore", "media.toml", "LICENSE"]
+docs = ["**/*.md", "docs/**", "portfolio/**", "backlog/**", "marketing/**", "fastlane/**", "design/look.toml", "design/directions/**", ".agent/**", ".agents/**", ".claude/**", "scripts/guard/**", ".copier-answers.yml", ".gitignore", ".gitleaks.toml", "media.toml", "LICENSE"]
 force = [{% if kind == 'app' %}"src/**", "public/**", "index.html", "lib/**", "engines/**", "look/**", "vite.config.ts", "tsconfig.json", ".gitattributes"{% else %}"www/**"{% endif %}, "tests/**", "tools/**", "package.json", "package-lock.json", "playwright.config.mjs", "scripts/release/**", "capacitor.config.json", "android/**", ".github/**", "design/tokens.json"]
 source = []
 shared = []

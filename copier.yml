@@ -50,10 +50,30 @@ _exclude:
   - "{% if _copier_operation == 'update' %}/pyproject.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/examples{% endif %}"
   - "{% if _copier_operation == 'update' and kind == 'engine' %}/{{ package }}{% endif %}"
+  # What an update takes from its source in the toolkit (tasks.py after), and what it leaves alone: the guard, the copies with a lock.
+  - "{% if _copier_operation == 'update' or adopt %}/scripts{% endif %}"
+  - "{% if _copier_operation == 'update' or adopt %}/.claude{% endif %}"
+  - "{% if _copier_operation == 'update' or adopt %}/.gitleaks.toml{% endif %}"
+  - "{% if _copier_operation == 'update' or adopt %}/package-lock.json{% endif %}"
+  - "{% if _copier_operation == 'update' or adopt %}/docs/BACKLOG.md{% endif %}"
+  - "{% if _copier_operation == 'update' %}/.agent/gate.py{% endif %}"
+  - "{% if _copier_operation == 'update' %}/.agent/board.py{% endif %}"
+  - "{% if _copier_operation == 'update' %}/.agent/guard.lock{% endif %}"
+  - "{% if _copier_operation == 'update' %}/.github/dependabot.yml{% endif %}"
+  - "{% if _copier_operation == 'update' %}/.github/workflows/gate.yml{% endif %}"
+  - "{% if _copier_operation == 'update' %}/.github/workflows/guard.yml{% endif %}"
+  - "{% if _copier_operation == 'update' %}/.github/workflows/release.yml{% endif %}"
+  - "{% if _copier_operation == 'update' %}/.github/workflows/design-baselines.yml{% endif %}"
+  - "{% if _copier_operation == 'update' %}/lib{% endif %}"
+  - "{% if _copier_operation == 'update' %}/engines{% endif %}"
+  - "{% if _copier_operation == 'update' %}/look{% endif %}"
+  # The items of the board that this product does not need.
+  - "{% if kind == 'engine' %}/backlog/03-design.md{% endif %}"
+  - "{% if own_slices %}/backlog/02-plan.md{% endif %}"
+  - "{% if own_slices %}/backlog/04-slice-1.md{% endif %}"
   # An engine has no screen: no look, no pictures, no Node. A site has a deploy workflow (site.yml) and an offline shell of its own.
   - "{% if kind in ['site', 'engine'] %}/.github/workflows/pages.yml{% endif %}"
   - "{% if kind == 'engine' %}/design{% endif %}"
-  - "{% if kind == 'engine' %}/backlog/03-design.md{% endif %}"
   - "{% if kind == 'engine' %}/media.toml{% endif %}"
   - "{% if kind == 'engine' %}/package.json{% endif %}"
   - "{% if kind == 'engine' %}/playwright.config.mjs{% endif %}"
@@ -104,6 +124,12 @@ kind:
     "Site of many pages: folders of Markdown and data, made by Python": site
     "Engine with no screen: a Python package and a command": engine
   default: page
+  validator: >-
+    {%- set package = name | replace('-', '_') -%}
+    {%- set taken %}{% include 'template/python-names.txt' %}{% endset -%}
+    {%- if kind == 'engine' and package in taken.split() -%}
+    an engine cannot have the name {{ package }}: Python or this repo uses it. Take another name
+    {%- endif -%}
 
 targets:
   type: str
@@ -157,23 +183,32 @@ package:
   default: "{{ 'e' if name[:1] in '0123456789' else '' }}{{ name | replace('-', '_') }}"
   when: false
 
-# After the product's own lines are back in the files: the lock file, and the list of conflicts.
+# A product that brings its own slices gets no item to plan them and no example of one.
+own_slices:
+  type: bool
+  help: "Do you bring your own slices (files for backlog/)?"
+  default: false
+  when: "{{ not adopt }}"
+
+# There is no `_tasks` here, on purpose: a copy runs no script, so `copier copy` needs no --trust (template/carry.py).
+_message_after_copy: |
+  {% if not adopt %}
+  The files are there, and no script was run. Next, in that folder:
+  {% if _copier_conf.dst_path | string != '.' %}  git init -b main && git commit --allow-empty -m "Start" && git switch -c start      # not in a clone
+  {% endif %}{% if kind != 'engine' %}  npm ci
+  {% endif %}{% if 'android' in targets and kind in ['page', 'app'] %}  npx cap add android
+  {% endif %}  git add -A && git commit -m "First commit"
+    sh scripts/guard/verify.sh
+  The whole way to a green repo on GitHub: template/README.md of apcanario/toolkit, "From go to a green repo".
+  {% endif %}
+
+# When an update has put the product's own lines back: the files that have their source elsewhere, the changelog line, the lock
+# file, and the list of conflicts. Only an update runs this, so only an update asks for --trust.
 _migrations:
   - command:
       - python3
       - "{{ _copier_conf.src_path }}/template/tasks.py"
       - after
       - "--adopt={{ adopt }}"
-    when: "{{ _stage == 'after' }}"
-
-_tasks:
-  - command:
-      - python3
-      - "{{ _copier_conf.src_path }}/template/tasks.py"
-      - "{{ _copier_operation }}"
-      - "--adopt={{ adopt }}"
-      - "--android={{ 'android' in targets }}"
       - "--kind={{ kind }}"
-      - "--engines={{ engines | join(',') }}"
-      - "--look={{ look }}"
-      - "--package={{ package }}"
+    when: "{{ _stage == 'after' }}"

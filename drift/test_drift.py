@@ -134,6 +134,22 @@ class Differences(Case):
         self.assertEqual(row["found"], [])
         self.assertEqual(row["purpose"], ["a Markdown file starts a deploy (pages.yml). On purpose: the site is Markdown"])
 
+    def test_the_carried_files_are_the_ones_that_carry_py_writes(self):
+        """They make no product "behind": an update does not bring them."""
+        sys.path.insert(0, str(drift.TOOLKIT / "template"))
+        import carry
+        mine = {f"template/{n}" for n in carry.wanted() if n.startswith("files/")}
+        for path in (drift.TOOLKIT / "template" / "files").rglob("*"):
+            name = path.relative_to(drift.TOOLKIT).as_posix()
+            if path.is_file() and "__pycache__" not in name:
+                self.assertEqual(bool(drift.CARRIED.match(name)), name in mine, name)
+
+    def test_the_router_text_does_not_name_the_private_repo(self):
+        text = f"## How (from {drift.VAULT} system/x.md)\nIt is in `{drift.VAULT}`, `system/`."
+        self.assertEqual(drift.public(text), "## How (from the vault system/x.md)\nIt is in the vault, `system/`.")
+        block = drift.router_block((drift.TOOLKIT / "template/files/AGENTS.md.jinja").read_text(encoding="utf-8"))
+        self.assertNotIn(drift.VAULT, block)
+
     def test_a_repo_behind_the_template_is_named_with_its_command(self):
         self.assertIn("template: not yet adopted (step P12)", self.row()["notes"])
         with tempfile.TemporaryDirectory() as tmp:

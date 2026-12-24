@@ -7,7 +7,7 @@ blocked_by:
 touches: docs/idea.md
 needs_pedro:
 place: C-cloud
-model: opus
+model:
 done_when: docs/idea.md has all 12 headings filled and a status of go
 claim:
 ---

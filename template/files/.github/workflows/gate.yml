@@ -1,0 +1,72 @@
+# From apcanario/toolkit guard/: change it there, not here. The job `gate` is a required check on main.
+# No path filter on purpose: a required check that never reports blocks the merge for ever. The job itself decides.
+# One job, because no change of this repo has tests that are long enough for more than one machine (gate/README.md of the
+# toolkit has the number). When [split.seconds] of .agent/gate.toml says something else, guard/install.py writes the
+# file with three jobs here. No job has to run after a stop, so a new push waits for nothing of the old one.
+name: gate
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-26.04 # the same as design-baselines.yml, which makes the pictures
+    timeout-minutes: 45
+    steps:
+      - name: Start the clock
+        id: clock
+        run: echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
+
+      # The merge commit of the pull request: its first parent is the tip of main.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: What does this change need?
+        id: kind
+        run: |
+          set -o pipefail
+          sh scripts/guard/run.sh kind --base HEAD^1 | tee -a "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.kind.outputs.code == 'true' && hashFiles('**/package-lock.json') != ''
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - name: Install what the row gate needs
+        if: steps.kind.outputs.code == 'true'
+        run: sh scripts/guard/run.sh install # npm (root and paths.npm), requirements.txt, Chromium for a Playwright in one
+
+      - name: Install the pinned tools
+        env:
+          WANT: ${{ steps.kind.outputs.workflows == 'true' && 'all' || 'secrets' }}
+        run: |
+          sh scripts/guard/tools.sh "$RUNNER_TEMP/guard-bin" "$WANT"
+          echo "$RUNNER_TEMP/guard-bin" >> "$GITHUB_PATH"
+
+      - name: Verify
+        id: verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: sh scripts/guard/verify.sh --ci --base HEAD^1
+
+      # Read by a person and by step P7: gh api repos/<repo>/check-runs/<id>/annotations
+      # A verify that did not end green, or that never ran, is red here too.
+      - name: Write the seconds
+        if: always()
+        env:
+          VERDICT: ${{ steps.verify.outcome }}
+          OWN: ${{ steps.clock.outputs.start }}
+          CODE: ${{ steps.kind.outputs.code }}
+        run: |
+          if [ -f scripts/guard/run.sh ]; then sh scripts/guard/run.sh time; fi
+          [ "$VERDICT" = success ]

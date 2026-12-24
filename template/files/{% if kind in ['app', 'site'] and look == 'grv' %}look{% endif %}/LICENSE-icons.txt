@@ -1,0 +1,3 @@
+The icons in markup/ are Material Symbols, outlined, weight 300, as the app ships them: from the npm package
+@material-symbols/svg-300 0.49.0 (Google), Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
+The dial and the patterns of notes are drawn after the app (src/ui/components.tsx, src/ui/lanes.tsx).

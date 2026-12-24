@@ -1,6 +1,6 @@
 # The front check
 
-Is a look complete, correct, and not a copy of another one? No person checks 15 looks, 12 parts and 2 modes by eye. How to make a look: `docs/pages/make-a-look.md`.
+Is a look complete, correct, and not a copy of another one? No person checks 15 looks, 22 parts and 2 modes by eye. How to make a look: `docs/pages/make-a-look.md`.
 
 ```
 node ui/front-check.mjs <folder> --all                 # a look from outside, anywhere on the disk: all rules, and <name>-check.html with a picture of each fault
@@ -19,7 +19,7 @@ A line is: look, part, mode, state, rule, element, reason. Your look is also com
 
 | | a look of this repo | a folder from outside | any folder with `--all` |
 |---|---|---|---|
-| the 12 parts, the files, `alike` with the looks beside it | yes | yes | yes |
+| the 12 parts of the board and the 10 beside it, the files, `alike` with the looks beside it | yes | yes | yes |
 | `right to left`, `long words`, `licence`, `token`, `dropped` | yes | no: `design/` calls it so | yes |
 | the instruments | no: `tests/lib-*.spec.ts` hold them | no | yes |
 | the looks of this repo beside it, `tint` | they are beside it | no | yes |

@@ -1,0 +1,7 @@
+/* The whole of the library's CSS. No look: a rule is here only when a part does not work without it. :where() has no weight, so one class of a front end wins. */
+/* hidden-is-hidden: a front end's `display` must not show what the app hid */
+[hidden] { display: none !important; }
+/* scroll-lock: the page stays where it is behind a modal sheet. A page whose sheets are in a shadow root writes this rule itself. */
+:where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
+/* no-zoom: iOS zooms the page into a text field under 16 px */
+:where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }

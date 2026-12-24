@@ -31,10 +31,31 @@ ALLOWED = r"^\.agent/guard\.lock$"                                        # the 
 SETTINGS = ".claude/settings.json"                                         # merged: a repo has its own keys
 OLD_HOOK = "print-next.sh"
 
-spec = importlib.util.spec_from_file_location("guard", HERE / "files" / "scripts" / "guard" / "guard.py")
-guard = importlib.util.module_from_spec(spec)
-sys.dont_write_bytecode = True
-spec.loader.exec_module(guard)
+GATE_FLOW, ONE_JOB = ".github/workflows/gate.yml", HERE / "gate-one.yml"    # one name in the repo, two files here
+
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    sys.dont_write_bytecode = True
+    spec.loader.exec_module(module)
+    return module
+
+
+guard = load("guard", HERE / "files" / "scripts" / "guard" / "guard.py")
+gate = load("gate_of_the_toolkit", ROOT / "gate" / "gate.py")
+
+
+def one_job(repo):
+    """Is one machine enough for each change of this repo? Then the check `gate` is one job: nobody waits for three machines
+    one after the other. The measured seconds in .agent/gate.toml say it (gate.py can_split)."""
+    path = repo / ".agent" / "gate.toml"
+    if not path.is_file():
+        return True
+    try:
+        return not gate.can_split(gate.load_config(str(path)))
+    except (SystemExit, tomllib.TOMLDecodeError):      # the gate itself refuses this file, with the reason
+        return True
 
 
 def by_hand(repo):
@@ -72,7 +93,7 @@ def locked(repo):
 def wanted(repo, check=False):
     """`check`: a copy that the lock names is compared also when the program that calls it is not seen (drift/)."""
     has = builds_css(repo) or (check and not by_hand(repo) and (repo / TOKEN_FILE).is_file() and any(n in locked(repo) for n in TOKENS))
-    return {**FILES, **(TOKENS if has else {})}
+    return {**FILES, **({GATE_FLOW: ONE_JOB} if one_job(repo) else {}), **(TOKENS if has else {})}
 
 
 def version():
