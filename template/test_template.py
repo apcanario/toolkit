@@ -1,4 +1,4 @@
-"""The template: fast checks of its files, then one real page (copy, verify, update, adopt) and one real app.
+"""The template: fast checks of its files, then one real page (copy, verify, update, adopt), one real app, one site and one engine.
 
 The second part needs copier==9.19.1, git, npm and Chromium; it is skipped where copier is not installed.
 """
@@ -16,6 +16,9 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FILES = ROOT / "template" / "files"
 APP = FILES / "{% if kind == 'app' %}.{% endif %}"      # what only an app gets
+SITE = FILES / "{% if kind == 'site' %}.{% endif %}"    # and a site
+ENGINE = FILES / "{% if kind == 'engine' %}.{% endif %}"
+OLD = "{% if kind in ['page', 'app'] %}"                # a file that only a page and an app get
 
 
 def load(name, path):
@@ -30,8 +33,18 @@ class Files(unittest.TestCase):
         self.assertIn('"github:apcanario/toolkit#{{ _copier_conf.vcs_ref_hash }}"', (ROOT / "copier.yml").read_text(encoding="utf-8"))
 
     def test_each_action_is_pinned_by_commit(self):
-        for line in re.findall(r"uses:\s*(\S+)", (FILES / ".github/workflows/pages.yml").read_text(encoding="utf-8")):
-            self.assertRegex(line, r"@[0-9a-f]{40}$")
+        for path in (FILES / ".github/workflows" / f"{OLD}pages.yml{{% endif %}}", SITE / ".github/workflows/pages.yml"):
+            uses = re.findall(r"uses:\s*(\S+)", path.read_text(encoding="utf-8"))
+            self.assertGreaterEqual(len(uses), 4)
+            for line in uses:
+                self.assertRegex(line, r"@[0-9a-f]{40}$")
+
+    def test_the_two_deploy_workflows_differ_only_where_a_site_needs_it(self):
+        import difflib
+        old, new = (p.read_text(encoding="utf-8").splitlines() for p in (FILES / ".github/workflows" / f"{OLD}pages.yml{{% endif %}}", SITE / ".github/workflows/pages.yml"))
+        lines = [l for l in difflib.unified_diff(old, new, lineterm="", n=0) if l[0] in "+-" and l[:3] not in ("+++", "---")]
+        self.assertEqual([l for l in lines if l[0] == "-"], ["-      - '**/*.md'"])
+        self.assertTrue(all(re.search(r"\.md'|setup-python|with:|python-version|pip install", l) for l in lines), lines)
 
     def test_the_nightly_run_takes_the_toolkit_that_the_product_pins(self):
         tasks = load("tasks", ROOT / "template" / "tasks.py")
@@ -81,7 +94,7 @@ class Files(unittest.TestCase):
 
     def page_gate(self):
         """.agent/gate.toml as a page gets it."""
-        text = (FILES / ".agent" / "gate.toml.jinja").read_text(encoding="utf-8")
+        text = (FILES / ".agent" / f"{OLD}gate.toml{{% endif %}}.jinja").read_text(encoding="utf-8")
         text = re.sub(r"(?s)\{% if kind == 'app' %\}(.*?)(?:\{% else %\}(.*?))?\{% endif %\}", lambda m: m[2] or "", text)
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -95,6 +108,7 @@ class Files(unittest.TestCase):
         asked = lambda name: re.search(rf"(?m)^{name}:\n(?:  .*\n)*?  choices: \[(.*)\]", text)[1].split(", ")
         engines = sorted(p.name for p in (ROOT / "engines").iterdir() if (p / f"{p.name}.js").is_file())
         self.assertEqual(asked("engines"), engines)
+        self.assertIn("  when: \"{{ kind in ['app', 'site'] }}\"", text)
         self.assertEqual(asked("look"), ["none", *sorted(p.parent.name for p in (ROOT / "ui" / "fronts").glob("*/app.toml"))])
         main = (APP / "src" / "main.ts.jinja").read_text(encoding="utf-8")
         for name in engines:
@@ -127,7 +141,8 @@ class Files(unittest.TestCase):
 
     def test_the_icons_of_a_page_and_of_an_app_are_the_same(self):
         for icon in (FILES / "www").glob("icon*"):
-            self.assertEqual(icon.read_bytes(), (APP / "public" / icon.name).read_bytes(), icon.name)
+            for kind in (APP, SITE):
+                self.assertEqual(icon.read_bytes(), (kind / "public" / icon.name).read_bytes(), icon.name)
 
     def test_a_change_of_the_token_file_alone_runs_the_checks(self):
         gate = load("gate", ROOT / "gate" / "gate.py")
@@ -248,9 +263,9 @@ class Scratch(unittest.TestCase):
     @classmethod
     def sh(cls, cwd, *args, ok=True):
         got = subprocess.run([shutil.which(args[0]) or args[0], *args[1:]], cwd=cwd, env=cls.env,
-                             capture_output=True, text=True, encoding="utf-8")
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8")
         if ok and got.returncode:
-            raise AssertionError(f"{' '.join(args)}\n{got.stdout[-3000:]}{got.stderr[-3000:]}")
+            raise AssertionError(f"{' '.join(args)}\n{got.stdout[-6000:]}")
         return got.stdout
 
     @classmethod
@@ -267,6 +282,23 @@ class Scratch(unittest.TestCase):
     def copy(cls, to, *args):
         cls.sh(cls.top, "python3", "-m", "copier", "copy", "--trust", "--defaults", "--quiet",
                "--vcs-ref", "HEAD", *args, str(cls.template), str(to))
+
+    def fault(self, path, change, step, says):
+        """The gate, at one step, is red and says why; then the file is as it was."""
+        file = self.repo / path
+        before = file.read_bytes() if file.exists() else None
+        file.parent.mkdir(parents=True, exist_ok=True)
+        if change is None:
+            file.unlink()
+        else:
+            file.write_bytes(change(before or b""))
+        try:
+            out = self.sh(self.repo, "python3", ".agent/gate.py", "run", "--base", "HEAD", "--only", step, "--report", ".gate/report.json", ok=False)
+        finally:
+            file.write_bytes(before) if before is not None else file.unlink()
+        self.assertIn(says, out)
+        self.assertIn('"passed": false', out)
+        self.assertEqual(self.sh(self.repo, "git", "status", "--porcelain"), "")
 
     def read(self, name):
         return (self.repo / name).read_text(encoding="utf-8")
@@ -466,6 +498,177 @@ class App(Scratch):
         self.assertFalse((self.repo / "src" / "settings.ts").exists())       # a file that you delete stays deleted
         self.assertIn("PLANTED TOOL", self.read("tools/build.mjs"))
         self.assertEqual({p: p.read_bytes() for p in copies}, copies)
+
+
+@unittest.skipUnless(importlib.util.find_spec("copier"), "copier is not installed (pip install copier==9.19.1)")
+class Site(Scratch):
+    """One site of many pages, with a look. The tests run in the order of their names."""
+    answers = ("kind=site", "name=scratch", "title=Scratch Site", "look=esc")
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.sh(cls.repo, sys.executable, "-m", "pip", "install", "-q", "--target", str(cls.top / "pip"), "-r", "requirements.txt")
+        cls.env["PYTHONPATH"] = str(cls.top / "pip")
+
+    def tree(self, name):
+        """A copy of the content and the code, to change as you like."""
+        to = self.top / name
+        shutil.copytree(self.repo, to, ignore=shutil.ignore_patterns(".git", "node_modules", "dist", "out", ".gate"))
+        return to
+
+    def write(self, root, files):
+        for name, body in files.items():
+            (root / name).parent.mkdir(parents=True, exist_ok=True)
+            (root / name).write_text(body, encoding="utf-8")
+
+    def build(self, root, *args, ok=True):
+        return self.sh(root, "python3", "tools/build.py", *args, ok=ok)
+
+    def test_1_the_first_commit_passes_the_gate(self):
+        first = self.sh(self.repo, "git", "rev-list", "--max-parents=0", "HEAD").strip()
+        self.assertIn("verify: OK", self.sh(self.repo, "sh", "scripts/guard/verify.sh", "--base", first))
+        steps = {n: s["result"] for n, s in json.loads(self.read(".gate/ledger.json")).items()}
+        self.assertEqual(steps, dict.fromkeys(("unit", "page"), "pass"))
+        for name in ("www", "index.html", "vite.config.ts", "tools/sw.js", "tools/build.mjs", "scripts/release", ".github/workflows/release.yml", "pyproject.toml", "capacitor.config.json"):
+            self.assertFalse((self.repo / name).exists(), name)
+        self.assertIn("pip install -r requirements.txt", self.read(".github/workflows/pages.yml"))
+        self.assertNotIn("www/", self.read("backlog/03-design.md") + self.read("backlog/04-slice-1.md") + self.read("tools/icons.mjs") + self.read("AGENTS.md"))
+        kept = json.loads(re.search(r"const FILES = (\[.*?\]);", self.read("dist/sw.js"))[1])
+        self.assertFalse([k for k in kept if "first-steps" in k or "builds" in k])          # a module is kept when it is opened
+        self.assertIn("./look/fonts/inter-latin-400-normal.woff2", kept)
+
+    def test_2_the_gate_finds_each_fault(self):
+        page = "modules/first-steps/write-a-page.md"
+        add = lambda text: lambda b: b + text.encode()
+        faults = {
+            "a broken link": (page, add("\n[x](no-such.md)\n"), "write-a-page.md: broken link: no-such.md"),
+            "a link to a heading that is not there": (page, add("\n[x](../builds/editions.md#nothing)\n"), "that page has no heading with this name"),
+            "a picture that is not there": ("modules/first-steps/hill.svg", None, "missing picture or file: hill.svg"),
+            "a picture with no words": (page, add("\n![](hill.svg)\n"), "a picture with no words"),
+            "a picture of another host": (page, add("\n![x](https://example.com/x.png)\n"), "a request to another host: https://example.com/x.png"),
+            "a font of another host": ("src/site.css", add("@import url(https://example.com/x.css);\n"), "src/site.css: a request to another host"),
+            "a link in the drawing": ("src/draw.py", lambda b: b.replace(b'to("site.css")', b'to("nothing.css")'), "src/draw.py: broken link: nothing.css"),
+            "an old address that is in use": (page, lambda b: b.replace(b'"a-page"', b'"numbers"'), "the address /first-steps/numbers/ is there already"),
+            "an edition with a module that is not there": ("catalog.toml", lambda b: b.replace(b'["first-steps"]', b'["first-step"]'), "Not there: first-step"),
+            "a page with no title": ("modules/builds/new.md", add("Words.\n"), "modules/builds/new.md: no title"),
+            "a block that nobody draws": ("modules/builds/new.json", add('{"title": "x", "body": [{"quiz": 1}]}'), "one of: text, table, picture"),
+            "a library that was edited": ("lib/core.js", add("// mine\n"), "lib/core.js: edited by hand"),
+        }
+        for name, (path, change, says) in faults.items():
+            with self.subTest(name):
+                self.fault(path, change, "unit", says)
+
+    def test_3_a_module_is_a_folder_and_an_edition_is_two_lines(self):
+        root = self.tree("more")
+        code = {p: p.read_bytes() for f in ("tools", "src") for p in (root / f).rglob("*") if p.is_file()}
+        self.write(root, {"modules/knots/module.toml": 'title = "Knots"\nwas = ["ropes"]\n', "modules/knots/bowline.md": "# Bowline\n\nSee [write](../first-steps/write-a-page.md#the-head) and [builds](../builds/module.toml).\n",
+                          "modules/knots/pictures/a.txt": "a", "modules/knots/_draft.md": "no title"})
+        out = self.build(root)
+        self.assertIn("all: 3 modules, 4 pages", out)
+        self.assertIn('href="knots/"', (root / "dist/index.html").read_text(encoding="utf-8"))
+        page = (root / "dist/knots/bowline/index.html").read_text(encoding="utf-8")
+        self.assertIn('<a href="../../first-steps/write-a-page/#the-head">write</a> and <a href="../../builds/">builds</a>', page)
+        self.assertTrue((root / "dist/knots/pictures/a.txt").is_file())
+        for old, to in (("ropes", "../knots/"), ("ropes/bowline", "../../knots/bowline/"), ("first-steps/a-page", "../write-a-page/")):
+            self.assertIn(f'<meta http-equiv="refresh" content="0; url={to}">', (root / "dist" / old / "index.html").read_text(encoding="utf-8"))
+        with (root / "catalog.toml").open("a", encoding="utf-8") as f:
+            f.write('\n[editions.rope]\ntitle = "Rope"\nmodules = ["knots"]\n')
+        self.assertIn("rope: 1 modules, 1 pages", self.build(root, "--edition", "rope"))
+        page = (root / "out/rope/knots/bowline/index.html").read_text(encoding="utf-8")
+        self.assertIn("See write and builds.", page)                      # the words of a link that this edition does not hold
+        self.assertFalse((root / "out/rope/first-steps").exists())
+        self.assertTrue((root / "dist/first-steps").exists())             # the other edition is as it was
+        self.assertEqual({p: p.read_bytes() for p in code}, code)
+
+    def test_4_two_hundred_pages_build_in_seconds_and_no_page_holds_another(self):
+        import time
+        root = self.tree("many")
+        words = "The rope goes round the post and under itself, and then it holds. " * 12
+        for m in range(10):
+            self.write(root, {f"modules/m{m}/module.toml": f'title = "Module {m}"\n'})
+            self.write(root, {f"modules/m{m}/p{p:02}.md": f"# Page {m}-{p}\n\nMark-{m}-{p}. [Next](p{(p + 1) % 20:02}.md)\n\n" + "".join(f"## Part {i}\n\n{words}\n\n" for i in range(8)) for p in range(20)})
+        start = time.monotonic()
+        out = self.build(root)
+        took = time.monotonic() - start
+        self.assertIn("12 modules, 203 pages", out)
+        self.assertLess(took, 20)
+        built = {p: p.read_text(encoding="utf-8") for p in (root / "dist").rglob("*.html")}
+        self.assertEqual({len(re.findall(r"Mark-\d-\d+", t)) for t in built.values()}, {0, 1})
+        self.assertLess(max(map(len, built.values())), 20000)
+        self.assertNotIn("m3/p", (root / "dist/sw.js").read_text(encoding="utf-8"))
+
+    def test_5_an_update_never_writes_in_the_product_files(self):
+        own = ("catalog.toml", "modules/first-steps/write-a-page.md", "src/draw.py", "src/site.css", "public/icon.svg", "tests/page.spec.mjs")
+        for name in own:
+            (self.repo / name).write_text("OURS", encoding="utf-8")
+        shutil.rmtree(self.repo / "modules" / "builds")
+        self.commit("ours")
+        for name in own:
+            path = next(p for p in (SITE / name, SITE / f"{name}.jinja") if p.is_file())
+            (self.template / path.relative_to(ROOT)).write_text("PLANTED", encoding="utf-8")
+        self.change(self.template / SITE.relative_to(ROOT), "tools/build.py", '"""Builds the site', '"""PLANTED TOOL. Builds the site')
+        self.commit_template("planted")
+        self.sh(self.repo, "python3", "-m", "copier", "update", "--trust", "--defaults", "--quiet", "--vcs-ref", "HEAD")
+        for name in own:
+            self.assertEqual(self.read(name), "OURS", name)
+        self.assertFalse((self.repo / "modules" / "builds").exists())
+        self.assertFalse((self.repo / "www").exists())
+        self.assertIn("PLANTED TOOL", self.read("tools/build.py"))
+
+
+@unittest.skipUnless(importlib.util.find_spec("copier"), "copier is not installed (pip install copier==9.19.1)")
+class Engine(Scratch):
+    """One engine with no screen. The tests run in the order of their names."""
+    answers = ("kind=engine", "name=bar-maker", "title=Bar Maker", 'description=Draws "bars".')
+
+    def test_1_the_first_commit_passes_the_gate(self):
+        first = self.sh(self.repo, "git", "rev-list", "--max-parents=0", "HEAD").strip()
+        self.assertIn("verify: OK", self.sh(self.repo, "sh", "scripts/guard/verify.sh", "--base", first))
+        self.assertEqual({n: s["result"] for n, s in json.loads(self.read(".gate/ledger.json")).items()}, {"unit": "pass"})
+        for name in ("www", "src", "public", "design", "tools", "media.toml", "package.json", "node_modules", "playwright.config.mjs", "backlog/03-design.md",
+                     ".github/workflows/pages.yml", ".github/workflows/design-baselines.yml"):
+            self.assertFalse((self.repo / name).exists(), name)
+        item = self.read("backlog/04-slice-1.md")
+        for word in ("www/", "phone", "03-design", "node_modules"):
+            self.assertNotIn(word, item)
+        self.assertIn("touches: bar_maker/, tests/", item)
+
+    def test_2_the_command_makes_its_file_and_the_gate_finds_a_change_of_it(self):
+        self.sh(self.repo, "python3", "-m", "bar_maker", "examples/first.toml", "--out", "out/first.svg")
+        self.assertEqual(self.read("out/first.svg"), self.read("examples/first.svg"))
+        self.fault("bar_maker/make.py", lambda b: b.replace(b"WIDE, HIGH, GAP = 320", b"WIDE, HIGH, GAP = 321"), "unit", "test_the_example_gives_its_file")
+        self.fault("tests/test_make.py", lambda b: b + b"raise SystemExit(3)\n", "unit", '"passed": false')
+
+    def test_3_it_installs_as_a_command_and_has_a_release(self):
+        self.sh(self.repo, sys.executable, "-m", "pip", "install", "-q", "--no-deps", "--target", str(self.top / "installed"), ".")
+        got = subprocess.run([str(self.top / "installed" / "bin" / "bar-maker"), "--version"], capture_output=True, text=True, env={**self.env, "PYTHONPATH": str(self.top / "installed")}, cwd=self.top)
+        self.assertEqual((got.returncode, got.stdout), (0, "0.1.0\n"), got.stderr)
+        self.assertEqual(self.sh(self.repo, "git", "status", "--porcelain"), "")
+        out = self.sh(self.repo, "python3", "scripts/release/release.py", "open", "--bump", "minor", "--dry-run")
+        self.assertIn("0.2.0", out)
+
+    def test_4_an_update_never_writes_in_the_package(self):
+        own = ("bar_maker/make.py", "tests/test_make.py", "examples/first.toml", "pyproject.toml")
+        for name in own:
+            (self.repo / name).write_text("OURS", encoding="utf-8")
+        self.commit("ours")
+        for name in ("{{ package }}/make.py.jinja", "tests/test_make.py.jinja", "examples/first.toml", "pyproject.toml.jinja"):
+            (self.template / ENGINE.relative_to(ROOT) / name).write_text("PLANTED", encoding="utf-8")
+        self.change(self.template / "template" / "files", "AGENTS.md.jinja", 'No "done" without', 'PLANTED: no "done" without')
+        self.commit_template("planted")
+        self.sh(self.repo, "python3", "-m", "copier", "update", "--trust", "--defaults", "--quiet", "--vcs-ref", "HEAD")
+        for name in own:
+            self.assertEqual(self.read(name), "OURS", name)
+        self.assertIn("PLANTED: no", self.read("AGENTS.md"))
+        for name in ("package.json", "design", ".github/workflows/design-baselines.yml", "backlog/03-design.md"):
+            self.assertFalse((self.repo / name).exists(), name)
+
+    def test_5_a_name_that_python_uses_is_refused_and_a_digit_gets_a_letter(self):
+        got = subprocess.run([sys.executable, "-m", "copier", "copy", "--trust", "--defaults", "--quiet", "--vcs-ref", "HEAD", "-d", "kind=engine", "-d", "name=json",
+                              str(self.template), str(self.top / "json")], env=self.env, capture_output=True, text=True)
+        self.assertNotEqual(got.returncode, 0)
+        self.assertIn("cannot have the name json", got.stderr + got.stdout)
 
 
 if __name__ == "__main__":

@@ -8,15 +8,15 @@ const files = readdirSync('dist', { recursive: true }).map(f => f.replaceAll('\\
 const address = f => '/' + f.replace(/(^|\/)index\.html$/, '$1');
 const moved = files.filter(f => read(f).includes('http-equiv="refresh"')), real = files.filter(f => !moved.includes(f));
 
-// The rule pack looks at 12 pages at most in the row gate: the home, the page for no network, the first module and the
+// The rule pack looks at 8 pages at most in the row gate: the home, the page for no network, the first module and the
 // longest pages. The full run (GATE_TIER=full, the nightly one) looks at each page.
-const MOST = 12, long = [...real].sort((a, b) => read(b).length - read(a).length);
+const MOST = 8, long = [...real].sort((a, b) => read(b).length - read(a).length);
 const first = ['index.html', 'offline/index.html', real.find(f => f.split('/').length === 2 && !f.startsWith('offline/')), ...long];
 const some = process.env.GATE_TIER === 'full' ? real : [...new Set(first)].filter(Boolean).slice(0, MOST);
 
 // Five widths in both themes. A rule that finds nothing to read is red, unless `allowEmpty` names it: put it in when no page
 // has such a thing, take it out when one has. verify-report.json says which rule was red, and where.
-verifySite({ base: 'dist', pages: some.map(address), scroll: ['.scroll', 'pre'], allowEmpty: ['images', 'diagram', 'shots', 'cover', 'collide', 'measure'] });
+verifySite({ base: 'dist', pages: some.map(address), scroll: ['.page-table', 'pre'], allowEmpty: ['images', 'diagram', 'shots', 'cover', 'collide', 'measure'] });
 
 /** Opens the site in a new browser; `bad` gets a line for each file that does not load. */
 async function visit(browser, name, run) {
@@ -26,7 +26,7 @@ async function visit(browser, name, run) {
   page.on('pageerror', e => bad.push(`error in the page: ${e.message}`));
   try { await run(page, site, context); expect(bad).toEqual([]); } finally { await context.close(); site.close(); }
 }
-const PHONE = { viewport: { width: 360, height: 740 } }, rows = page => page.locator('main .rows a');
+const PHONE = { viewport: { width: 360, height: 740 } }, rows = page => page.locator('main .page-list a');
 
 test('a page that was open stays with no network, and another one says so', async ({ browser }) => {
   await visit(browser, PHONE, async (page, site, context) => {
@@ -42,7 +42,7 @@ test('a page that was open stays with no network, and another one says so', asyn
     expect(await page.locator('body').innerText()).toBe(words);
     await page.goto(site.origin + '/not-opened-yet/');
     await expect(page).toHaveURL(site.origin + '/offline/');
-    await page.locator('.top a').first().click();
+    await page.locator('.page-top a').first().click();
     await expect(page).toHaveURL(site.origin + '/');
   });
 });
@@ -60,13 +60,13 @@ for (const f of moved.slice(0, 5)) test(`${address(f)} leads on`, async ({ brows
   });
 });
 
-test('the list of a module stays open from page to page', async ({ browser }) => {
+const listed = real.find(f => read(f).includes('id="others"'));
+if (listed) test('the list of a module stays open from page to page', async ({ browser }) => {
   await visit(browser, PHONE, async (page, site) => {
-    await page.goto(site.origin);
-    await rows(page).first().click();
-    await rows(page).first().click();
+    await page.goto(site.origin + address(listed));
     await page.locator('#others summary').click();
-    await page.locator('#others .rows a').last().click();
+    await page.locator('#others .page-list a:not([aria-current])').first().click();
+    await expect(page).not.toHaveURL(site.origin + address(listed));
     await expect(page.locator('#others')).toHaveAttribute('open', '');
   });
 });

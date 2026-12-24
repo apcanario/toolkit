@@ -148,7 +148,8 @@ def first_site(repo, look):
         names = {"ground": GROUND.get(look, roles["ground"]), "text": roles["text"], "quiet": roles["text"], "accent": roles["accent"], "line": roles["line"]}
         own = "".join(f"  --{mine}: var(--{its});\n" for mine, its in names.items() if mine != its)
         (repo / "src" / "tokens.css").write_text(
-            f"/* The names that site.css uses, from look/look.css (the look `{look}`: colours, ground, type, light and dark). Yours. */\n:root {{\n{own}}}\n",
+            f"/* The names that site.css uses, from look/look.css (the look `{look}`: colours, ground, type, light and dark). Yours. */\n:root {{\n{own}}}\n"
+            "/* A look has the size of its app: a page to read is larger. */\nbody { font-size: 1.0625rem; line-height: 1.6; }\n",
             encoding="utf-8", newline="\n")
     words(repo, SITE_WORDS)
 

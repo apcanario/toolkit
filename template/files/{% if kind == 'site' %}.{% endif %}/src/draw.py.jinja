@@ -41,7 +41,7 @@ def shell(site, to, title, line, main, trail=""):
   <script type="module" src="{to("site.js")}"></script>
 </head>
 <body>
-  <header class="top"><a href="{to("")}">{escape(site.title)}</a>{trail}</header>
+  <header class="page-top"><a href="{to("")}">{escape(site.title)}</a>{trail}</header>
   <main>
 {main}
   </main>
@@ -58,12 +58,12 @@ MODE = ("<script>{ const dark = matchMedia('(prefers-color-scheme: dark)'), show
 
 
 def head(title, line):
-    return f'<h1>{escape(title)}</h1>\n' + (f'<p class="lead">{escape(line)}</p>\n' if line else "")
+    return f'<h1>{escape(title)}</h1>\n' + (f'<p class="page-line">{escape(line)}</p>\n' if line else "")
 
 
 def rows(things, to, here=None):
     """A list of modules or pages, each with its sentence."""
-    return '<ul class="rows">\n' + "".join(
+    return '<ul class="page-list">\n' + "".join(
         f'<li><a href="{to(t.address)}"{" aria-current=page" if t is here else ""}><b>{escape(t.title)}</b>'
         + (f"<span>{escape(t.line)}</span>" if t.line else "") + "</a></li>\n" for t in things) + "</ul>"
 
@@ -80,11 +80,11 @@ def page(site, m, i, to):
     p = m.pages[i]
     # The one part that moves: site.js keeps the list open from page to page.
     others = (f'<details data-part="disclosure" data-el="disclosure" id="others"><summary data-el="summary">Page {i + 1} of {len(m.pages)}</summary>\n'
-              f'<div data-el="body">{rows(m.pages, to, p)}</div></details>\n')
+              f'<div data-el="body">{rows(m.pages, to, p)}</div></details>\n') if len(m.pages) > 1 else ""
     # A wide table scrolls in its own box, so the page does not.
-    body = p.body.replace("<table>", '<div class="scroll" tabindex="0"><table>').replace("</table>", "</table></div>")
+    body = p.body.replace("<table>", '<div class="page-table" tabindex="0"><table>').replace("</table>", "</table></div>")
     steps = [(name, m.pages[j]) for name, j in (("Before", i - 1), ("Next", i + 1)) if 0 <= j < len(m.pages)]
-    turn = '<nav class="turn">' + "".join(f'<a href="{to(q.address)}"><span>{name}</span><b>{escape(q.title)}</b></a>' for name, q in steps) + "</nav>"
+    turn = '<nav class="page-steps">' + "".join(f'<a href="{to(q.address)}"><span>{name}</span><b>{escape(q.title)}</b></a>' for name, q in steps) + "</nav>"
     return shell(site, to, p.title, p.line, f"{head(p.title, p.line)}{others}<article>\n{body}\n</article>\n{turn if steps else ''}",
                  f'<a href="{to(m.address)}">{escape(m.title)}</a>')
 

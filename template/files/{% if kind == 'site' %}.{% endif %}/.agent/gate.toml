@@ -14,7 +14,7 @@ slow = []
 command = "npm run page"
 parts_env = "GATE_PART"
 parts = ["page"]
-timeout_minutes = 10
+timeout_minutes = 40           # the full run looks at each page, about 4 seconds for one
 
 [seed]
 small = {}
