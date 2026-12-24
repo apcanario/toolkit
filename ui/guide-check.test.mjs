@@ -2,7 +2,7 @@
 // Rule 5 in a browser: tests/lib-guides.spec.ts.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -22,6 +22,8 @@ function faults(plant) {
   const repo = mkdtempSync(join(tmpdir(), 'guide-')), lib = join(repo, 'ui/lib'), list = known();
   try {
     cpSync(LIB, lib, { recursive: true });
+    // a line of `seen` can name a plan: the copy has their text, and not their pictures and pages
+    cpSync(join(LIB, '../../docs/plans'), join(repo, 'docs/plans'), { recursive: true, filter: f => statSync(f).isDirectory() || f.endsWith('.md') });
     plant({
       list,
       edit: (file, change) => { const at = join(lib, file), value = JSON.parse(readFileSync(at, 'utf8')); writeFileSync(at, JSON.stringify(change(value) ?? value)); },
@@ -64,6 +66,7 @@ planted('6, the first example is a bad one', tabs(g => { g.examples.reverse(); }
 planted('7, a part that nobody finds, when the list of gaps is empty', ({ list, edit, drop, write }) => {
   // a library of three parts that all have a guide, and nothing sends a person to the pager
   for (const part of list.gaps) if (part !== 'pager') drop(`${['dial', 'meter', 'queued-switch', 'step-grid', 'touch-pad'].includes(part) ? 'instruments' : 'parts'}/${part}.json`);
+  for (const { part, folder, guide } of guides()) if (guide && !['tabs', 'handpan'].includes(part)) for (const end of ['json', 'guide.json']) drop(`${folder.split('/').at(-1)}/${part}.${end}`);
   list.gaps = [];
   edit(TABS, g => { g.not_when = [{ say: 'a person plays', instead: 'handpan', why: 'it sounds' }]; g.related = []; write('parts/pager.guide.json', JSON.stringify({ ...g, part: 'pager' })); });
   edit(PAN, g => { g.not_when = [{ say: 'a person looks', instead: 'tabs', why: 'it shows' }]; g.related = []; });

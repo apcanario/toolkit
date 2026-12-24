@@ -1,8 +1,14 @@
 # Next
 
+**Data sphere and timeline thread (2026-12-24, step I7):** `ui/lib/instruments/sphere.js`, `thread.js`, page `docs/plans/i7/world.html`.
+- **Open from I7, a red test:** on the runner, in Playwright's WebKit with less motion, the ball on the switchboard stays empty after one scrolls to it (`ui/tests/board-instruments.spec.ts`, "the ball and the thread have the garden"). The tile is dressed and filled, and its canvas never gets a size. Not the cause, for it did not help: a size of 0 that is asked again, and an answer of the observer that comes late. WebKitGTK draws it in 15 of 15 cold runs. The red test prints what an observer says of the part, its box and its item. First thing to look at: `eyes` in `sphere.js` watches a part inside a tile with `content-visibility: auto`.
+- Pedro plays the page on a phone: does the ball feel like the one of rcl, is each ball a thing, and which look is the weakest.
+- rcl can take both with `ui/take.py sphere thread`. Its own code has no list for keys and a screen reader; these have one.
+- The portfolio takes the board again: all files of the board together, `board_data.js` is new.
+- Not seen: a real phone, above all the frames of the ball with 3,000 points (here the browser paints with no graphics card); a screen reader, a pen, Firefox.
+
 **The guides (2026-12-24, step DS-1):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-1/guides.html`.
 - DS-2 (16 guides) and DS-3 (the site, in the portfolio) start when the first app runs completely on the library. DS-2 takes each name out of `ui/guide-known.json`; when the list is empty rule 7 is a fault.
-- The guide of the sphere (step I7) has another form: on a branch with both steps `guide-check` is red until it is written in this one.
 - A change of a guide, or of esc or ram: `python3 docs/plans/ds-1/build.py`, or `ui/test_guides.py` is red.
 - Not seen: a real phone, a screen reader, the sound of the example in Safari.
 
