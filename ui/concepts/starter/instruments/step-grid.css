@@ -2,9 +2,8 @@
 .word { font-size: var(--small); color: var(--soft); }
 .step { z-index: 0; font-size: var(--small); color: var(--soft); }
 .step::before { content: ""; position: absolute; z-index: -1; inset: 3px; border: var(--weight) solid var(--line); border-radius: var(--corner); }
-.step[data-first]::before { border-width: 2px; border-color: var(--text); }
+/* the number says the first step of a beat. A look can say it with a line too: .step[data-first]::before */
 .step[aria-pressed="true"] { color: var(--ground); font-weight: var(--strong); } .step[aria-pressed="true"]::before { background: var(--accent); border-color: var(--accent); }
-.step[aria-pressed="true"][data-first]::before { border-color: var(--text); }
 .step[data-now]::after { content: ""; position: absolute; inset: auto 7px 7px; height: 4px; background: var(--text); } .step[aria-pressed="true"][data-now]::after { background: var(--ground); }
 .step[data-down]::before { box-shadow: 0 0 0 2px var(--accent); }
 .step:focus-visible { z-index: 1; } .step:focus-visible::before { outline: 2px solid var(--text); outline-offset: 1px; }

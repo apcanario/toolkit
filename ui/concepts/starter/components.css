@@ -23,24 +23,27 @@ i { font-style: normal; pointer-events: none; }
 /* ---- What one presses. The element is the target, 44 px. What one sees is its ::before, and that is as small as the job needs. ---- */
 .key { position: relative; z-index: 0; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 calc(3 * var(--unit)); }
 .key::before { content: ""; position: absolute; z-index: -1; inset: 4px 0; border: var(--weight) solid var(--line); border-radius: var(--corner); transition: background-color var(--quick), border-color var(--quick); }
-.icon { padding: 0; } .icon::before { inset: 4px; }
+.icon { margin-inline: -4px; padding: 0; } .icon::before { inset: 4px; } /* the target goes 4 px into the space beside it */
 /* 11. Near: a wash. Down: a darker wash and a second line. Nothing moves. */
 @media (hover: hover) { .key:hover::before { background: var(--wash); } }
 .key:active::before { background: color-mix(in srgb, var(--text) 20%, var(--ground)); box-shadow: inset 0 0 0 var(--weight) var(--line); }
 /* 10. What is chosen is full, in the accent, and its word is strong. What is not chosen is an outline. So one sees it with no colour.
-   What acts first is full too, in the colour of the words: it is no choice. */
+   What acts first is full too, in the colour of the words: it is no choice. A button that is on has a line and a tint in the accent, so that one full button leads. */
 .key { --full: var(--accent); } .first { --full: var(--text); }
-.first, .key[aria-pressed="true"], .key[aria-checked="true"] { color: var(--ground); font-weight: var(--strong); }
-:is(.first, .key[aria-pressed="true"], .key[aria-checked="true"])::before { background: var(--full); border-color: var(--full); }
-@media (hover: hover) { :is(.first, .key[aria-pressed="true"], .key[aria-checked="true"]):hover::before { background: color-mix(in srgb, var(--full) 86%, var(--line)); } }
-:is(.first, .key[aria-pressed="true"], .key[aria-checked="true"]):active::before { background: color-mix(in srgb, var(--full) 55%, var(--line)); }
+.on[aria-pressed="true"] { font-weight: var(--strong); } .on[aria-pressed="true"]::before { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--ground)); }
+.first, .pick:is([aria-checked="true"], [aria-pressed="true"]) { color: var(--ground); font-weight: var(--strong); }
+:is(.first, .pick[aria-checked="true"], .pick[aria-pressed="true"])::before { background: var(--full); border-color: var(--full); }
+@media (hover: hover) { :is(.first, .pick[aria-checked="true"], .pick[aria-pressed="true"]):hover::before { background: color-mix(in srgb, var(--full) 86%, var(--line)); } }
+:is(.first, .pick[aria-checked="true"], .pick[aria-pressed="true"]):active::before { background: color-mix(in srgb, var(--full) 55%, var(--line)); }
+@media (hover: hover) { .on[aria-pressed="true"]:hover::before { background: color-mix(in srgb, var(--accent) 24%, var(--ground)); } }
+.on[aria-pressed="true"]:active::before { background: color-mix(in srgb, var(--accent) 24%, var(--ground)); }
 /* The focus is one mark in all parts: a line of 2 px, 2 px away. */
 :is(button, summary, input):focus-visible { outline: none; }
 .key:focus-visible::before, .text:focus-visible, .range:focus-visible, .head:focus-visible, .turn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .key:focus-visible { z-index: 1; }
-/* Off: weak, and a broken line. */
+/* Off: weak, the word and the line. */
 :is(button, input):disabled, .key[aria-disabled="true"] { color: color-mix(in srgb, var(--text) 45%, var(--ground)); cursor: default; }
-:is(.key:disabled, .key[aria-disabled="true"])::before { background: none; border: var(--weight) dashed var(--thin); box-shadow: none; }
+:is(.key:disabled, .key[aria-disabled="true"])::before { background: none; border: var(--weight) solid var(--thin); box-shadow: none; }
 /* Busy: a line goes along the foot. */
 .key[aria-busy="true"] { cursor: progress; }
 .key[aria-busy="true"]::after { content: ""; position: absolute; inset-inline: 10px; bottom: 9px; height: 2px; background: linear-gradient(currentColor, currentColor) 0 0 / 40% 100% no-repeat; animation: along 1s linear infinite alternate; }
@@ -48,8 +51,10 @@ i { font-style: normal; pointer-events: none; }
 
 /* ---- Button, choice ---- */
 .wrap { display: flex; flex-wrap: wrap; gap: 0 calc(2 * var(--unit)); }
-.tight { gap: 0 var(--unit); } .tight > .key { flex: 1 1 auto; padding: 0 calc(1.5 * var(--unit)); }
-.play { width: 12px; height: 14px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.tight { gap: 0 calc(1.5 * var(--unit)); } .tight > .key { flex: 1 1 auto; padding: 0 calc(1.25 * var(--unit)); }
+/* one of many is one frame; any of many are plates of their own */
+.joined { gap: 0; } .joined > .key:not(:last-child) { margin-inline-end: calc(-1 * var(--weight)); } .joined > .key:not(:first-child)::before { border-start-start-radius: 0; border-end-start-radius: 0; } .joined > .key:not(:last-child)::before { border-start-end-radius: 0; border-end-end-radius: 0; } .joined > .key[aria-checked="true"] { z-index: 1; }
+.play { translate: 1px 0; width: 12px; height: 14px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 
 /* ---- Switch: the row is the target, the rail is 36 by 20 px ---- */
 .turn { display: flex; align-items: center; justify-content: space-between; gap: calc(2 * var(--unit)); min-height: 44px; text-align: start; border-radius: var(--corner); }
@@ -58,36 +63,36 @@ i { font-style: normal; pointer-events: none; }
 .turn[aria-checked="true"] > .rail { background: var(--accent); border-color: var(--accent); } .turn[aria-checked="true"] > .rail::before { margin-inline-start: 16px; background: var(--ground); }
 @media (hover: hover) { .turn:hover > .rail { box-shadow: 0 0 0 3px var(--wash); } }
 .turn:active > .rail { box-shadow: 0 0 0 3px var(--thin); }
-.turn:disabled > .rail { opacity: .5; border-style: dashed; }
+.turn:disabled > .rail { opacity: .5; }
 
-/* ---- Slider: the native range, 44 px high, with a line of 4 px and a thumb of 20 px. --at, 0 to 1, comes from the library. ---- */
+/* ---- Slider: the native range, 44 px high, with a line of 4 px up to the value, one of 2 px after it, and a thumb of 20 px. --at, 0 to 1, comes from the library. ---- */
 .level { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 calc(2 * var(--unit)); } .level > output { color: var(--soft); font-variant-numeric: tabular-nums; }
-.range { --way: to right; width: 100%; height: 44px; margin: 0; border-radius: var(--corner); -webkit-appearance: none; appearance: none; cursor: pointer; background: linear-gradient(var(--way), var(--accent) calc(var(--at) * 100%), var(--line) 0) 50% 50% / 100% 4px no-repeat; }
+.range { --way: to right; width: 100%; height: 44px; margin: 0; border-radius: var(--corner); -webkit-appearance: none; appearance: none; cursor: pointer; background: linear-gradient(var(--way), var(--accent) calc(var(--at) * 100%), transparent 0) 50% 50% / 100% 4px no-repeat, linear-gradient(var(--line), var(--line)) 50% 50% / 100% 2px no-repeat; }
 .range:dir(rtl) { --way: to left; }
 .range::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border: 2px solid var(--ground); border-radius: 50%; background: var(--accent); }
 .range::-moz-range-thumb { width: 16px; height: 16px; border: 2px solid var(--ground); border-radius: 50%; background: var(--accent); }
 .range:active::-webkit-slider-thumb { border-color: var(--accent); background: var(--ground); }
 .range:disabled { opacity: .4; cursor: default; }
 
-/* ---- Tabs: the chosen one has a line of 3 px at its foot ---- */
+/* ---- Tabs: the chosen one has a line at its foot, and a strong word ---- */
 /* long words go to a second row */
 .tabs { display: flex; flex-wrap: wrap; border-bottom: var(--weight) solid var(--thin); }
-.tab { flex: 1 1 auto; padding: 0 var(--unit); } .tab::before { inset: 4px 0 0; border: 0; border-bottom: 3px solid transparent; border-radius: var(--corner) var(--corner) 0 0; }
-.tab[aria-selected="true"] { font-weight: var(--strong); } .tab[aria-selected="true"]::before { border-color: var(--accent); }
-.panel { flex: 0 1 auto; min-height: 76px; padding-top: calc(2 * var(--unit)); }
+.tab { flex: 1 1 auto; padding: 0 var(--unit); } .tab::before { inset: 4px 0 0; border: 0; border-bottom: 2px solid transparent; border-radius: var(--corner) var(--corner) 0 0; }
+.tab[aria-selected="true"] { font-weight: var(--strong); } .tab[aria-selected="true"]::before { border-color: var(--text); }
+.panel { flex: 0 1 auto; min-height: 76px; padding-top: calc(2 * var(--unit)); } .panel > p { margin-top: var(--unit); }
 
 /* ---- Sheet: from the foot of a phone, in the middle of a desk ---- */
-.sheet { position: fixed; inset: auto 0 0; width: min(100%, 480px); max-width: none; max-height: calc(100% - 24px); margin: 0 auto; padding: calc(4 * var(--unit)); border: 0; border-radius: calc(2 * var(--corner)) calc(2 * var(--corner)) 0 0; box-shadow: var(--depth); overflow-y: auto; }
+.sheet { position: fixed; inset: auto 0 0; width: min(100%, 480px); max-width: none; max-height: calc(100% - 24px); margin: 0 auto; padding: calc(4 * var(--unit)); border: var(--weight) solid var(--line); border-width: var(--weight) 0 0; border-radius: var(--corner) var(--corner) 0 0; box-shadow: var(--depth); overflow-y: auto; }
 .sheet[open] { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: calc(2 * var(--unit)); animation: up var(--quick) ease-out; }
 .sheet::backdrop { background: rgb(0 0 0 / .5); }
 .sheet > .inside { grid-column: 1 / -1; display: grid; gap: calc(3 * var(--unit)); }
-@media (min-width: 640px) { .sheet { inset: 0; height: fit-content; margin: auto; border-radius: calc(2 * var(--corner)); } }
+@media (min-width: 640px) { .sheet { inset: 0; height: fit-content; margin: auto; border-width: var(--weight); border-radius: var(--corner); } }
 @keyframes up { from { translate: 0 24px; } }
 
 /* ---- Disclosure ---- */
 .fold + .fold { border-top: var(--weight) solid var(--thin); }
 .head { display: flex; align-items: center; justify-content: space-between; min-height: 44px; list-style: none; border-radius: var(--corner); } .head::-webkit-details-marker { display: none; }
-.head::after { content: ""; flex: none; width: 8px; height: 8px; margin-inline: 8px 5px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -2px; }
+.head::after { content: ""; flex: none; width: 8px; height: 8px; margin-inline: 8px 3px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -2px; }
 .fold[open] > .head { font-weight: var(--strong); } .fold[open] > .head::after { rotate: 225deg; translate: 0 2px; }
 @media (hover: hover) { .head:hover { background: var(--wash); } }
 .head:active { background: color-mix(in srgb, var(--text) 20%, var(--ground)); }
@@ -107,15 +112,18 @@ i { font-style: normal; pointer-events: none; }
 .below { display: grid; min-height: 36px; } .below > * { grid-area: 1 / 1; } .hint { color: var(--soft); } .wrong { font-weight: var(--strong); } .hint:has(+ .wrong:not([hidden])) { visibility: hidden; }
 
 /* ---- Card, row ---- */
-.card { display: grid; gap: var(--unit); } .card > :last-child { color: var(--soft); font-size: var(--small); }
+.card { display: grid; gap: var(--unit); padding: calc(3 * var(--unit)); border: var(--weight) solid var(--thin); border-radius: var(--corner); } .card > :last-child { color: var(--soft); font-size: var(--small); }
 .rows { padding: 0; list-style: none; }
-.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 calc(2 * var(--unit)); min-height: 44px; padding-inline-start: calc(2 * var(--unit)); border-inline-start: 3px solid transparent; } .row + .row { border-top: var(--weight) solid var(--thin); }
+.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 calc(2 * var(--unit)); min-height: 44px; } .row + .row { border-top: var(--weight) solid var(--thin); }
 .row > :last-child { color: var(--soft); font-size: var(--small); font-variant-numeric: tabular-nums; }
-.row[aria-current="true"] { border-inline-start-color: var(--accent); font-weight: var(--strong); }
+/* now: a surface that goes a little past the words, and a strong name. The words stay on their edge */
+.row[aria-current="true"], .row[aria-current="true"] + .row { border-top-color: transparent; }
+.row[aria-current="true"] { background: var(--wash); box-shadow: -8px 0 var(--wash), 8px 0 var(--wash); } .row[aria-current="true"] > :first-child { font-weight: var(--strong); }
 
 /* ---- Toast: over what the page keeps free at its foot (--foot). The tile answers while it is open. ---- */
-.note { position: fixed; inset: auto 0 calc(var(--foot, 0px) + 12px); width: fit-content; max-width: min(100% - 24px, 420px); margin: 0 auto; padding: var(--unit) var(--unit) var(--unit) calc(4 * var(--unit)); border: var(--weight) solid var(--line); border-radius: calc(2 * var(--corner)); box-shadow: var(--depth); }
-.note:dir(rtl) { padding: var(--unit) calc(4 * var(--unit)) var(--unit) var(--unit); }
+.note { position: fixed; inset: auto 0 calc(var(--foot, 0px) + 12px); width: fit-content; max-width: min(100% - 24px, 420px); margin: 0 auto; padding: var(--unit) calc(2 * var(--unit)) var(--unit) calc(4 * var(--unit)); border: var(--weight) solid var(--line); border-radius: var(--corner); box-shadow: var(--depth); }
+.note:dir(rtl) { padding: var(--unit) calc(4 * var(--unit)) var(--unit) calc(2 * var(--unit)); }
+.note > span { margin-inline-end: calc(2 * var(--unit)); }
 .note:popover-open { display: flex; align-items: center; gap: calc(2 * var(--unit)); animation: up var(--quick) ease-out; }
 .cross { width: 13px; height: 13px; background: currentColor; clip-path: polygon(0 12%, 12% 0, 50% 38%, 88% 0, 100% 12%, 62% 50%, 100% 88%, 88% 100%, 50% 62%, 12% 100%, 0 88%, 38% 50%); }
 [data-el="toast"]:has(:popover-open) ~ .tile .key::before { border-style: double; border-width: 3px; }

@@ -255,7 +255,8 @@ function sides() {
   if (top !== cell) say(nameOf(top), box(top), { x: 0, w: innerWidth });
   // one box for the first line of each text: in the other direction a full stop gets a box of its own
   const lines = new Map();
-  for (const { el, text, full: r } of words(top)) { const k = lines.get(el)?.find(l => l.text === text); if (!k) lines.set(el, [...lines.get(el) ?? [], { text, r: { ...r } }]); else if (Math.abs(k.r.y - r.y) < 3) { const right = Math.max(k.r.x + k.r.w, r.x + r.w); k.r.x = Math.min(k.r.x, r.x); k.r.w = right - k.r.x; } }
+  for (const { el, text, full: r } of words(top).filter(w => w.rect.w > 2 && w.rect.h > 2)) { // not what a closed box cuts away
+    const k = lines.get(el)?.find(l => l.text === text); if (!k) lines.set(el, [...lines.get(el) ?? [], { text, r: { ...r } }]); else if (Math.abs(k.r.y - r.y) < 3) { const right = Math.max(k.r.x + k.r.w, r.x + r.w); k.r.x = Math.min(k.r.x, r.x); k.r.w = right - k.r.x; } }
   for (const list of lines.values()) for (const { text, r } of list) say(`"${text}"`, r);
   // a drawing in a control says what the control does. One beside it is a picture, and a picture may stay where it is
   for (const el of top.querySelectorAll('button, summary, a, :is(button, summary, a) :is(i, svg, img)')) if (seen(el) && el.getClientRects().length && !el.textContent.trim() && !el.parentElement.closest('svg')) say(nameOf(el), box(el));

@@ -1,5 +1,5 @@
 /* The touch pad of the starter: a plate with a line, as the field in ../components.css. A cross of two thin lines and a dot stand where the values are. A finger is a ring that one sees round a thumb. */
-.plate { box-shadow: inset 0 0 0 var(--weight) var(--line); border-radius: var(--corner); background: var(--ground); } /* a shadow and no border: the box is of the part */
+.plate { border-radius: var(--corner); background: var(--ground); } .plate::after { content: ""; position: absolute; inset: 0; border: var(--weight) solid var(--line); border-radius: inherit; } /* the frame is a box of the look, over the drawing: the plate itself has its size from the part */
 .over { position: absolute; background: var(--thin); } .over.wide { left: 0; right: 0; bottom: calc(var(--y) * 100%); height: 1px; } .over.high { top: 0; bottom: 0; left: calc(var(--x) * 100%); width: 1px; }
 .dot { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 16px; height: 16px; translate: -50% 50%; border-radius: 50%; background: var(--accent); }
 .finger { position: absolute; display: none; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 64px; height: 64px; translate: -50% 50%; border: 2px solid var(--accent); border-radius: 50%; } .finger[data-down] { display: block; }
@@ -7,4 +7,4 @@
 .plate > .numbers { color: var(--text); font-weight: var(--strong); font-variant-numeric: tabular-nums; } .numbers > output + output { margin-inline-start: 12px; }
 [data-focus] > .plate { outline: 2px solid var(--text); outline-offset: 2px; }
 [data-focus="x"] [data-el="x-label"], [data-focus="y"] [data-el="y-label"] { color: var(--ground); background: var(--text); }
-[aria-disabled="true"] > .plate { box-shadow: inset 0 0 0 var(--weight) var(--thin); } [aria-disabled="true"] .dot { background: var(--thin); }
+[aria-disabled="true"] > .plate { opacity: .5; } [aria-disabled="true"] .dot { background: var(--thin); }
