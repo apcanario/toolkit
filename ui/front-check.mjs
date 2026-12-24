@@ -435,7 +435,6 @@ async function drawings(tab, { front, part, mode }, say) {
       for (const d of seen) d.says = Math.max(d.says, share(d.own, bare, now));
       await tab.do('reading', null);
     }
-    if (process.env.DRAWINGS) for (const d of seen) if (large(d.box) || d.touch.length) console.log(JSON.stringify({ look: front.look, part, open, name: d.name, in: d.control, box: `${d.box.x},${d.box.y} ${d.box.w}x${d.box.h}`, n: d.own.length, says: +d.says.toFixed(2), touch: d.touch }));
     // in a control. The same drawing in the next switch says what this one can say
     const told = new Set();
     for (const d of seen.filter(d => d.control && large(d.box))) {
@@ -444,7 +443,7 @@ async function drawings(tab, { front, part, mode }, say) {
       const same = seen.filter(o => o.name === d.name && o.kind === d.kind), size = `${d.box.w} by ${d.box.h} px`;
       // the key itself can be drawn: a solid thing as large as the control
       if (d.own.length > d.box.w * d.box.h * .6 && d.box.w * d.box.h > d.area * .6) continue;
-      if (d.own.length < d.area * .02) continue; // four corners at its edge: that is its frame
+      if (d.own.length < d.area * .05) continue; // corners or ticks at its edge: that is its frame
       if (d.kind === 'item') { if (!silent.some(o => o.kind === 'item')) silent.push({ part, name: d.name, kind: d.kind }); } // low, mid, high: the one place for a picture in a control, and it is one of the three
       else if (!OWN.includes(d.kind)) say('picture', `a picture of ${size} is in a control: a word and a mark of ${PICTURE} px at the most`, { state, element: `${d.control} ${d.name}` });
       else if (!same.some(o => o.says >= SAYS)) say('picture', `a picture of ${size} is in a control, and says nothing about it`, { state, element: `${d.control} ${d.name}` });

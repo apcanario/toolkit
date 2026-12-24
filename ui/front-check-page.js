@@ -240,7 +240,8 @@ function hits() {
 const GONE = sheetOf('[data-gone="all"], [data-gone="all"] *, [data-gone="all"]::before, [data-gone="all"]::after, [data-gone="all"] *::before, [data-gone="all"] *::after { visibility: hidden !important; }\n[data-gone="ground"], [data-gone="::before"]::before, [data-gone="::after"]::after { background-image: none !important; }');
 const ROUND = el => /^(?:circle|ellipse)$/.test(el.localName) || parseFloat(getComputedStyle(el).borderTopLeftRadius) >= (getComputedStyle(el).borderTopLeftRadius.endsWith('%') ? 50 : el.getBoundingClientRect().width / 2);
 const PAINTED = el => { const s = getComputedStyle(el); return el instanceof SVGElement ? s.fill !== 'none' && +s.fillOpacity > 0 : s.backgroundColor !== 'rgba(0, 0, 0, 0)' || s.backgroundImage !== 'none'; };
-const EDGED = el => { const s = getComputedStyle(el); return !(el instanceof SVGElement) && (s.boxShadow !== 'none' || PAINTED(el) && (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0 || ['Top', 'Right', 'Bottom', 'Left'].every(k => s[`border${k}Style`] !== 'none' && parseFloat(s[`border${k}Width`]) > 0))); };
+const RAISED = shadow => /\) (?:-?[\d.]+px ){2}(?!0px)/.test(shadow); // one that is soft: a hard one is a line
+const EDGED = el => { const s = getComputedStyle(el); return !(el instanceof SVGElement) && (RAISED(s.boxShadow) || PAINTED(el) && (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0 || ['Top', 'Right', 'Bottom', 'Left'].every(k => s[`border${k}Style`] !== 'none' && parseFloat(s[`border${k}Width`]) > 0))); };
 let drawn = [];
 function drawings() {
   drawn = [];
@@ -299,12 +300,15 @@ function order(names, way) {
     const part = el.closest('[data-part]'), group = part && part !== el ? part.closest('[data-part="toast"]') ?? part : cell;
     groups.set(group, [...groups.get(group) ?? [], el]);
   }
-  for (const list of groups.values()) for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
-    const a = box(list[i]), b = box(list[j]), inside = a.x >= b.x - EDGE && a.y >= b.y - EDGE && a.x + a.w <= b.x + b.w + EDGE && a.y + a.h <= b.y + b.h + EDGE, line = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > Math.min(a.h, b.h) / 2, before = line ? a.x + a.w <= b.x + EDGE : a.y + a.h <= b.y + EDGE;
-    if (inside) continue; // the name of a field stands in the field
-    if (!before) out.push({ name: nameOf(list[j]), reason: `${called(list[j])} stands ${line ? 'left of' : 'over'} ${called(list[i])}: the contract says ${way}` });
-    else if (way === 'left to right' && !line && j === i + 1 && b.x >= a.x - EDGE) out.push({ name: nameOf(list[j]), reason: `${called(list[j])} stands under ${called(list[i])}: the contract says ${way}` });
-  }
+  const mid = el => { const r = box(el); return { ...r, cx: r.x + r.w / 2, cy: r.y + r.h / 2 }; };
+  for (const list of groups.values()) list.forEach((el, i) => {
+    if (!i) return;
+    // as one reads: the first one before all others. Left to right: each one after the one before it, also on an arc or up a slope
+    const first = way === 'as one reads' ? list[0] : list[i - 1], a = mid(first), b = mid(el), line = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > Math.min(a.h, b.h) * .4;
+    const right = b.cx > a.cx + 8, under = !line && b.cy > a.cy, next = way === 'left to right' && under && b.cx < a.cx - 8;
+    if (way === 'as one reads' ? line ? right || a.x >= b.x && a.x + a.w <= b.x + b.w : under : right || next) return; // or its name stands in it
+    out.push({ name: nameOf(el), reason: `${called(el)} stands ${line ? 'left of' : under ? 'under' : 'over'} ${called(first)}: the contract says ${way}` });
+  });
   return out;
 }
 
