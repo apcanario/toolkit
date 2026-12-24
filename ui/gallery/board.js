@@ -54,7 +54,7 @@ function take(name, { css, markup, under, instruments: own }) {
   front.under = under;
   front.worn = {};
   for (const [part, { html, css }] of Object.entries(own ?? {})) if (instruments.bare[part]) { front.markup[part] = spread(html, instruments.bare[part]); front.worn[part] = sheetOf(css); }
-  // the plain set of a form is a third of the CSS of a look: a grid without it changes its look about a tenth sooner
+  // the plain set of a form is a quarter of the CSS of a look: a grid without it changes its look about a tenth sooner
   [front.sheet, front.form] = css.split('/*form*/').map(sheetOf);
 }
 for (const name of names) if (fronts[name].markup) take(name, { css: still.textContent, ...fronts[name] });

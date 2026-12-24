@@ -12,6 +12,8 @@ Row F of the review (`docs/plans/ds-0/review.html`): what a stranger looks for f
 - 16 lines of other guides lead to the new parts and no longer to a native element. `docs/plans/ds-2/which.md`: 11 more pairs.
 - **On the switchboard** the eight stand in the group "Form" of step FIX-AB, after its four tiles: twelve tiles, and the select and the search have the label, the error and the ground of the normal field of the look.
 - The two rules of FIX-AB found six faults in the new parts (a frame through the word beside a link, a neighbour that moved); repaired. The rule itself: the space between a word and a link is no word, and a word that the edge of a scrolled box cuts is not judged. New state: a select with nothing chosen that is not valid. The first look that failed on it by eye was eightbit.
+- The sheet of the eight is a quarter of the CSS of a look, and it cost a change of look about a tenth of its time. `board.js` gives it to the group "Form" only, so the grid costs what it did. A look has one `look.css` as before, with a mark (`/*form*/`) in it.
+- A script that filled in the form in five looks, light and dark, found one fault that no picture showed: in eightbit the input lay over the button that empties it while one typed. Repaired in all looks, with a test.
 - To play: `docs/plans/fix-f/form.html`, one form in each look.
 
 ## 2026-12-24 — Step FIX-AB: the states that lied, the group "Form", and the lost tap (no version)
