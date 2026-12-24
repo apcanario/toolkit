@@ -17,6 +17,8 @@
     async load(name) {
       const [css, look] = await Promise.all([get(`${name}/look.css`, 'text'), get(`${name}/look.json`, 'json'), linked(`${name}/page.css`)]);
       if (look.instruments && !globalThis.switchboardLooks?.[name]) await drawn(`${name}/instruments.js`);
+      // a look that CSS alone does not draw has a script of its own
+      if (look.front && !globalThis.switchboardFronts?.[name]) await drawn(`${name}/front.js`);
       return { css, ...look };
     },
   };

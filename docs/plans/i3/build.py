@@ -75,7 +75,7 @@ def page() -> str:
                 cells.append(f'<figure><figcaption>{WORDS.get(name, name)}</figcaption><div class="host" data-look="{name}" data-pad="{part}"><template shadowrootmode="open"><style>:host{{all:initial;display:block;height:100%}}[hidden]{{display:none!important}}\n{lib}\n{styles}</style>{markup}</template></div></figure>')
             groups.append(f'<div class="group" role="group" aria-label="{title}, {group}"><h3>{group}</h3><div class="row">{"".join(cells)}</div></div>')
         sections.append(f'<section class="{part}"><h2>{title}</h2><div class="groups">{"".join(groups)}</div></section>')
-    script.append(f"const LOOKS = {{ {', '.join(names)} }};\n" + (HERE / "page.js").read_text("utf-8"))
+    script.append(f"const LOOKS = {{ {', '.join(names)} }};\n" + (HERE / "page.js").read_text("utf-8") + board.page_fronts(UI))
     fill = {"css": (HERE / "page.css").read_text("utf-8").strip(), "faces": "\n".join(head), "body": "\n".join(sections), "script": "'use strict';\n{\n" + "\n".join(script) + "\n}"}
     return re.sub(r"\{\{(\w+)\}\}", lambda m: fill[m[1]], (HERE / "page.template").read_text("utf-8"))
 

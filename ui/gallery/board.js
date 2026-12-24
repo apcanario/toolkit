@@ -26,6 +26,39 @@ const ALWAYS = [lib, frame].map(sheetOf), PLAYED = sheetOf(played?.css ?? '');
 // while the look changes nothing moves: the grid cuts in one frame
 const CUT = sheetOf(':host, *, *::before, *::after, *::backdrop { transition: none !important; animation: none !important; }');
 
+// ---- chance: one seed for the page, in the address and in view (#seed) while a look throws by it. A new one, and the way back
+const read = text => /^[0-9a-f]{1,4}-?[0-9a-f]{0,4}$/i.test(text ?? '') ? parseInt(text.replace('-', ''), 16) >>> 0 : null, chance = () => crypto.getRandomValues(new Uint32Array(1))[0];
+const said = seed => seed.toString(16).toUpperCase().padStart(8, '0').replace(/^(....)/, '$1-'), seeds = [];
+/** The seed of now, as the address and `data-seed` have it. Other files read now.seed: in one file with all scripts an exported `let` is a copy of the first value. */
+let seed = said(read(asked.get('seed')) ?? chance());
+const throws = name => !!fronts[name].own?.draw, later = globalThis.requestIdleCallback ?? (f => setTimeout(f, 60));
+function throwOf(front) { for (const one of Object.values(front.markup)) front.own.draw(one.content, read(seed)); }
+host.dataset.seed = seed;
+/** Another throw: each look that throws draws what it has on, for `data-seed` is another one. */
+function another(next, back = false) {
+  if (!back) seeds.push(seed);
+  seed = now.seed = next;
+  // what is on first, and with it the frame of the tap; the markup that waits for the next change of look after it
+  for (const at of [host, ...marked()]) at.dataset.seed = seed;
+  later(() => { for (const front of Object.values(fronts)) if (front.markup && front.own?.draw) throwOf(front); });
+  seedShown();
+  stay();
+}
+/** Hosts of other groups that show the look too (the instruments, the tiles of one part). */
+export const hosts = [];
+const marked = () => hosts.flatMap(f => f());
+/** Starts the script of a look in a root that is dressed. Gives back what stops it. */
+export const starts = (root, name) => fronts[name].own?.start(root) ?? (() => {});
+function seedShown() {
+  const bar = document.getElementById('seed');
+  if (!bar) return;
+  const on = throws(now.theme);
+  page.toggleAttribute('data-throws', on);
+  bar.hidden = !on;
+  bar.querySelector('output').textContent = `#${seed}`;
+  bar.querySelector('[value="back"]').disabled = !seeds.length;
+}
+
 // ---- the looks
 // the page comes dressed: this is the CSS of that look, and what the page has when there is no script
 const still = grid.querySelector('[data-look]'), dressed = still.dataset.look;
@@ -51,6 +84,9 @@ function take(name, { css, markup, under, instruments: own }) {
   front.worn = {};
   for (const [part, { html, css }] of Object.entries(own ?? {})) if (instruments.bare[part]) { front.markup[part] = spread(html, instruments.bare[part]); front.worn[part] = sheetOf(css); }
   front.sheet = sheetOf(css);
+  // a look that draws with a script (front.js), and by chance: its markup gets the throw of the seed here, so a change of look has nothing to draw
+  front.own = globalThis.switchboardFronts?.[name];
+  if (front.own?.draw) later(() => throwOf(front));
 }
 for (const name of names) if (fronts[name].markup) take(name, { css: still.textContent, ...fronts[name] });
 
@@ -68,10 +104,12 @@ const near = name => { if (fronts[name]) load(name).then(() => warm([name]), () 
 
 // ---- the cells
 // the live elements of each cell, by name, in the order of the bare markup; and what a look put there
+// what a look put there and that stands in nothing else that it put there: with it goes all that is in it
+const outer = (root, places) => [root, ...places].flatMap(at => [...at.children]).filter(el => !el.dataset.el);
 export const cellsOf = root => [...root.querySelectorAll('[data-cell]')].map(cell => {
   const live = {};
   for (const el of cell.querySelectorAll('[data-el]')) (live[el.dataset.el] ??= []).push(el);
-  return { cell, part: cell.dataset.cell, live, stamped: [...cell.querySelectorAll(':not([data-el])')] };
+  return { cell, part: cell.dataset.cell, live, stamped: outer(cell, cell.querySelectorAll('[data-el]')) };
 });
 const cells = cellsOf(grid);
 // moveBefore keeps the focus and the state of a node that moves; Safari does not have it
@@ -79,7 +117,7 @@ const move = 'moveBefore' in Element.prototype ? (to, el, before) => to.moveBefo
 
 export function dress(one, name) {
   const { cell, live, stamped } = one, stamp = fronts[name].markup[one.part].content.cloneNode(true), places = [...stamp.querySelectorAll('[data-el]')], used = {};
-  one.stamped = [...stamp.querySelectorAll('*')].filter(el => !el.dataset.el);
+  one.stamped = outer(stamp, places);
   cell.append(stamp);
   for (const place of places) {
     const name = place.dataset.el, el = live[name][used[name] = (used[name] ?? -1) + 1];
@@ -101,15 +139,15 @@ export const lock = root => { for (const sheet of root.querySelectorAll('dialog'
 // ---- the swap
 const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light', picked = {};
 /** What is on: the look, the mode, and the part that is shown in all looks (board_compare.js). */
-export const now = { theme: dressed, mode: host.dataset.mode, part: null };
+export const now = { theme: dressed, mode: host.dataset.mode, part: null, seed };
 /** Called after each show(), with true when the look is another one. */
 export const after = [];
 // a look opens in the mode that its app has; with both, in the mode of the system. The mode that a person picks for a look stays with it
 const modeOf = name => { const has = ['light', 'dark'].filter(m => !fronts[name].new.modes.includes(m)); return picked[name] ?? (has.length === 1 ? has[0] : system); };
-export const address = () => `?${new URLSearchParams({ theme: now.theme, mode: now.mode, ...now.part && { part: now.part } })}${location.hash}`;
+export const address = () => `?${new URLSearchParams({ theme: now.theme, mode: now.mode, ...now.part && { part: now.part }, ...(throws(now.theme) || now.part && Object.keys(fronts).some(throws)) && { seed } })}${location.hash}`;
 export const stay = () => { try { history.replaceState(history.state, '', address()); } catch { /* a frame with no address of its own */ } };
 
-let turn = 0, rest, below = dressed;
+let turn = 0, rest, below = dressed, stopped = () => {};
 function show(theme, mode = now.part ? now.mode : modeOf(theme)) {
   const front = fronts[theme], other = theme !== now.theme, swap = other || (still.isConnected && !!front.sheet);
   if (swap) {
@@ -117,7 +155,9 @@ function show(theme, mode = now.part ? now.mode : modeOf(theme)) {
     grid.adoptedStyleSheets = [...sheets(theme), CUT];
     if (still.isConnected) for (const el of [...grid.children]) if (el.matches('style, link')) el.remove();
     host.dataset.mode = mode;
+    stopped();
     for (const one of cells) dress(one, theme);
+    stopped = starts(grid, theme);
     if (focus && grid.activeElement !== focus) { focus.focus({ preventScroll: true }); if (caret) focus.setSelectionRange(...caret); }
   }
   host.dataset.mode = page.dataset.mode = mode;
@@ -126,6 +166,7 @@ function show(theme, mode = now.part ? now.mode : modeOf(theme)) {
   // the place of the plate, in the group that has the look
   for (const group of bar.children) { const at = [...group.querySelectorAll('.switch')].findIndex(item => item.value === theme); group.toggleAttribute('data-on', at >= 0); if (at >= 0) group.style.setProperty('--i', at); }
   document.getElementById('mode').setAttribute('aria-pressed', mode === 'dark');
+  seedShown();
   stay();
   for (const follow of after) follow(other);
   hook.shown?.({ theme, mode });
@@ -192,6 +233,7 @@ bar.addEventListener('partchange', e => { e.preventDefault(); want(e.detail.valu
 // the look that is on sends no change: a tap on it takes back what was asked for before
 bar.addEventListener('click', e => { if (wanted && e.target.closest('.switch')?.value === now.theme) settle(); });
 for (const type of ['pointerover', 'pointerdown', 'focusin']) bar.addEventListener(type, e => near(e.target.closest('.switch')?.value));
+document.getElementById('seed')?.addEventListener('click', e => { const button = e.target.closest('button'); if (button?.value === 'new') another(said(chance())); else if (button && seeds.length) another(seeds.pop(), true); });
 document.getElementById('mode').addEventListener('partchange', e => { e.preventDefault(); picked[now.theme] = e.detail.on ? 'dark' : 'light'; show(now.theme, picked[now.theme]); });
 // the keys 1 to 9 are the first looks, but not while a person types
 document.addEventListener('keydown', e => {
@@ -234,4 +276,4 @@ async function warm(list) {
 const here = names.filter(name => fronts[name].sheet);
 Promise.all(here.map(faces)).then(() => warm(here));
 // the look that the page came with, as data: a swap back to it needs no network
-load(dressed).then(() => { if (now.theme === dressed) for (const follow of after) follow(false); }, () => {});
+load(dressed).then(() => { if (now.theme === dressed && still.isConnected && fronts[dressed].own) { stopped(); stopped = starts(grid, dressed); seedShown(); stay(); } if (now.theme === dressed) for (const follow of after) follow(false); }, () => {});

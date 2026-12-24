@@ -190,7 +190,7 @@ test('the build dresses the grid as the browser does', async ({ browser, page })
     return [...host.shadowRoot!.querySelectorAll('[data-cell]')].map(say);
   });
   const plain = await browser.newContext({ javaScriptEnabled: false }), still = await plain.newPage();
-  await page.goto(FILE);
+  await page.goto(`${FILE}?seed=0C4F-2A19`); // the throw of a look that draws by chance: the one that the build writes
   for (const look of LOOKS) {
     await still.goto(`${SITE}${look}/`);
     await theme(page, look).click();
@@ -313,7 +313,8 @@ test('the page shows no number that is not in records.json', async ({ page }) =>
     await page.locator('#under').evaluate(e => e.scrollIntoView());
     await page.locator('.records').scrollIntoViewIfNeeded();
     await expect.poll(() => page.locator('.records').innerText()).toContain('kB');
-    const said = `${await page.locator('body > header').innerText()} ${await page.locator('.records').innerText()}`, numbers = said.match(/\d+(\.\d+)?/g)!;
+    // a seed is a name, not a number
+    const said = `${(await page.locator('body > header').innerText()).replace(/#[0-9A-F]{4}-[0-9A-F]{4}/, '')} ${await page.locator('.records').innerText()}`, numbers = said.match(/\d+(\.\d+)?/g)!;
     expect(numbers.length).toBeGreaterThan(6);
     expect(numbers.filter(n => !known.has(Number(n))), said).toEqual([]);
     expect(said).toContain(`${RECORDS.fronts[look].kB.toFixed(1)} kB`);
@@ -381,7 +382,7 @@ test('one part in all looks: the tiles are live, one mode for all, and the board
   await page.goto(`${FILE}?theme=${second}&mode=light`);
   await page.locator('#level').fill('30');
   await compare(page, 'slider');
-  expect(query(page)).toEqual({ theme: second, mode: 'light', part: 'slider' });
+  expect(query(page)).toEqual({ theme: second, mode: 'light', part: 'slider', seed: expect.stringMatching(/^[0-9A-F]{4}-[0-9A-F]{4}$/) }); // rstr is in this view, and it draws by a seed
   await expect(page.getByRole('heading', { name: 'Slider', exact: true })).toBeFocused();
   await expect(page.locator('#grid')).toBeHidden();
   const ranges = page.locator('#compare-list input');

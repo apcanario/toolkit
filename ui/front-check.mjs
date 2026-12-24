@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The front check: is a look (a folder of ui/fronts/) complete, correct, and not a copy of another one? How to read it: ui/lib/README.md has the contract, this file has the rules.
-//   node ui/front-check.mjs ui/fronts/<name>... [--part button,row] [--json] [--known ui/front-known.json]
+//   node ui/front-check.mjs ui/fronts/<name>... [--part button,row] [--json] [--known ui/front-known.json] [--seed 0C4F-2A19]
 // It opens each part in each mode in Chromium, puts each control in each state of the contract, and judges the pixels.
 // One line per fault, then a summary. Exit 0: no fault. 1: faults. 2: it could not run.
 import { chromium } from '@playwright/test';
@@ -14,6 +14,8 @@ import { change, changed, cutInk, decode, edge, ink, mark } from './front-check-
 
 const run = promisify(execFile), UI = dirname(fileURLToPath(import.meta.url)), LIB = join(UI, 'lib');
 export const MODES = ['light', 'dark'];
+/** The seed of a look that throws by chance (front.js): one for a run, so that a run can be made again. */
+const SEED = { now: '0C4F-2A19' };
 
 // ---- the numbers -----------------------------------------------------------------------------------------------------------------------
 const TEXT = 4.5, LARGE = 3, SHAPE = 3, ROUND = .05; // contrast; a colour in 8 bits is off by up to .05
@@ -135,7 +137,7 @@ const SITE = 'http://front.test';
 function pageOf(front, part) {
   const css = front.css ?? '', data = {
     part, bare: readFileSync(join(LIB, 'parts', `${part}.html`), 'utf8').trim(), markup: front.markup[part], front: front.tokens + css.replace(FACES, ''),
-    lib: readFileSync(join(LIB, 'lib.css'), 'utf8'), frame: readFileSync(join(UI, 'gallery', 'frame.css'), 'utf8'), start: front.script ? '/front/front.js' : null,
+    lib: readFileSync(join(LIB, 'lib.css'), 'utf8'), frame: readFileSync(join(UI, 'gallery', 'frame.css'), 'utf8'), start: front.script ? '/front/front.js' : null, seed: SEED.now,
   };
   data.modules = [...new Set([...data.bare.matchAll(/data-part="([^"]+)"/g)].map(m => m[1]))].filter(p => existsSync(join(LIB, `${p}.js`)));
   // the ground of the page is a grey that no look has: a tile that is not drawn is seen
@@ -439,8 +441,8 @@ export function sift(faults, known, looks) {
 
 async function main(args) {
   const value = name => { const i = args.indexOf(name); return i < 0 ? undefined : args.splice(i, 2)[1]; }, flag = name => { const i = args.indexOf(name); return i >= 0 && !!args.splice(i, 1); };
-  const json = flag('--json'), list = value('--known'), only = value('--part')?.split(','), jobs = value('--jobs');
-  if (!args.length || args.some(a => a.startsWith('--'))) { console.error('usage: node ui/front-check.mjs ui/fronts/<name>... [--part button,row] [--json] [--known <file>] [--jobs n]'); return 2; }
+  const json = flag('--json'), list = value('--known'), only = value('--part')?.split(','), jobs = value('--jobs'); SEED.now = value('--seed') ?? SEED.now;
+  if (!args.length || args.some(a => a.startsWith('--'))) { console.error('usage: node ui/front-check.mjs ui/fronts/<name>... [--part button,row] [--json] [--known <file>] [--jobs n] [--seed 0C4F-2A19]'); return 2; }
   const result = await check(args.map(a => a.replace(/\/$/, '')), { parts: only, ...jobs && { jobs: +jobs } });
   let known = 0;
   if (list) { const file = JSON.parse(readFileSync(list, 'utf8')); ({ fresh: result.faults, known } = sift(result.faults, file.faults, result.looks)); result.known = known; }

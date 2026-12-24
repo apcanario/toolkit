@@ -63,6 +63,19 @@ kbd { display: none; }
 /* a phone on its side: the apps in one row */
 @media (min-width: 640px) and (max-width: 719px) { :root { --foot: calc((1 + var(--more)) * 44px + 35px); } #bar { --c: calc(var(--n) + 1 - var(--b)); --r: 1; --k: max(var(--m), 6 * var(--b), (var(--n) - 1) * (1 - var(--b))); --label: 140px; } }
 
+/* the seed of a look that throws by chance: it takes the place of the line at the right of the title on a phone, and on a desk that of the title, so no look moves the page */
+#seed { display: flex; align-items: center; gap: 4px; align-self: center; margin: -12px 0; } #seed output { font: 400 13px/16px ui-monospace, Menlo, Consolas, monospace; white-space: nowrap; }
+@media (max-width: 719px) { [data-throws] header > p { display: none; } }
+#seed button { height: 44px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 2px; background: var(--bar); color: inherit; font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#seed svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; } #seed button[value="back"] { display: grid; place-items: center; padding: 0; } #seed button:disabled { opacity: .4; cursor: default; }
+#seed button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; } @media (hover: hover) { #seed button:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--quiet); } }
+@media (min-width: 720px) {
+  body > header { position: relative; } [data-throws] h1 { visibility: hidden; }
+  #seed { position: absolute; left: 0; top: 50%; translate: 0 -50%; display: grid; grid-template: 20px 28px / 26px 64px; gap: 3px 4px; margin: 0; } #seed output { grid-area: 1 / 1 / 2 / 3; font-size: 15px; line-height: 20px; }
+  #seed button { position: relative; height: 28px; min-width: 0; padding: 0; font-size: 12.5px; } #seed button::after { content: ""; position: absolute; inset: -16px 0 0; } #seed button[value="back"]::after { left: -16px; right: -2px; } #seed svg { width: 17px; height: 17px; }
+}
+@media (scripting: none) { #seed { display: none; } }
+
 /* the instruments: a group of their own after the parts, with the one switch of the sound. The tile is a square of two tracks, and its size is here: no look moves the page */
 #instruments { --tile: max(340px, 100vw - 32px); padding-top: 22px; scroll-margin-top: 64px; }
 #instruments > header { align-items: center; padding: 14px 0; border-top: 1px solid var(--edge); }

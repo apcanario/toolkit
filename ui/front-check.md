@@ -6,6 +6,7 @@ Is a look (a folder of `ui/fronts/`) complete, correct, and not a copy of anothe
 node ui/front-check.mjs ui/fronts/<name>...            # exit 0: no fault, 1: faults, 2: it could not run
 node ui/front-check.mjs ui/fronts/rdr --part tabs,row  # while you draw: two parts, some seconds
 node ui/front-check.mjs ui/fronts/* --json
+node ui/front-check.mjs ui/fronts/rstr --seed 51       # a look that throws by chance: another throw than the usual 0C4F-2A19
 cd ui && npx playwright test front-check               # the check itself
 ```
 

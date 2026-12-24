@@ -102,7 +102,8 @@ def take_look(repo, name):
     text = next(f for f in re.findall(r"[;{]\s*font:\s*([^;}]+)", css) if f.strip() != "inherit")      # the type of its ground
     css += (f"\n/* The page itself, from roles.json. */\nbody {{ margin: 0; background: var(--{GROUND.get(name, roles['ground'])}); color: var(--{roles['text']}); font: {text.strip()}; }}\n"
             f"canvas {{ color: var(--{roles['accent']}); }}\n")
-    files = {"look.css": css.encode(), **{n: b for n, b in body.items() if n.startswith(("markup/", "fonts/", "LICENSE"))}}
+    # front.js and what it imports: a look that draws with a script (rstr). The app starts it
+    files = {"look.css": css.encode(), **{n: b for n, b in body.items() if n.startswith(("markup/", "fonts/", "LICENSE")) or re.fullmatch(r"[\w-]+\.js", n)}}
     if into.exists():
         for old in take.locked(into)["files"]:                    # another look: the files of the last one go
             (into / old).unlink()
@@ -126,6 +127,9 @@ def first_page(repo, look):
     if look != "none":
         text = re.sub(r"(?s) *<!--dress:([\w-]+)-->\n(.*?) *<!--/dress-->\n", cell, page.read_text(encoding="utf-8"))
         page.write_text(text, encoding="utf-8", newline="\n")
+        if (repo / "look" / "front.js").exists():
+            main = repo / "src" / "main.ts"
+            main.write_text(main.read_text(encoding="utf-8").rstrip("\n") + "\n\n// This look draws with a script, and by chance: data-seed=\"0C4F-2A19\" on <html> holds one throw.\nimport { start } from '../look/front.js';\nstart(document);\n", encoding="utf-8", newline="\n")
     for name, old, new in (("03-design.md", "www/tokens.css", "src/"), ("04-slice-1.md", "www/, tests/", "src/, index.html, tests/")):
         item = repo / "backlog" / name
         item.write_text(item.read_text(encoding="utf-8").replace(old, new), encoding="utf-8", newline="\n")

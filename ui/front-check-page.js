@@ -2,7 +2,7 @@
 // It judges geometry and styles here; paint is judged from pixels in front-check.mjs.
 import { mount } from '/lib/core.js';
 
-const { part, bare, markup, front, lib, frame, modules, start } = JSON.parse(document.getElementById('data').textContent);
+const { part, bare, markup, front, lib, frame, modules, start, seed } = JSON.parse(document.getElementById('data').textContent);
 for (const name of modules) await import(`/lib/${name}.js`);
 
 const sheetOf = css => { const s = new CSSStyleSheet(); s.replaceSync(css); return s; };
@@ -269,6 +269,7 @@ window.check = {
 // ---- front.js: it draws, and writes no state -------------------------------------------------------------------------------------------
 window.front = { wrote: [], stop: null };
 if (start) {
+  root.host.dataset.seed = seed; // a look that throws by chance: the same picture in each run, and another one with --seed
   const STATE = /^(?:aria-.+|role|tabindex|hidden|open|disabled|value|checked|selected|data-(?:at|count|mode|el|part|value|many|controlled))$/;
   const log = new MutationObserver(list => { for (const r of list) if (STATE.test(r.attributeName)) window.front.wrote.push(`${r.attributeName} on ${nameOf(r.target)}`); });
   await new Promise(done => setTimeout(done));

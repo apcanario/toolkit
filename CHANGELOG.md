@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-24 — Step LOOK-rstr: the look rstr is new, "Three strips" (no version)
+- `ui/fronts/rstr/`: all 12 parts and all 8 instruments, light and dark. A poster is cut in three, each strip is of another poster, and chance deals them. On is a sheet with ink, off is its outline. The slider is the one halftone. The old dots, icons and canvas drawings are gone.
+- **`front.js`, the first look with a script of its own**: `start(root)` draws by `data-seed`, `draw(piece, seed)` for markup that waits, `still(html)` for a page with no script (`node ui/gallery/front_still.mjs`). How a part takes a seed in an app: `ui/lib/README.md`, "A look that throws by chance".
+- **The board has one seed**: in the address (`&seed=0C4F-2A19`) and in view while such a look is on, with "New seed" and the way back. `board_build.seed(board)` gives the control.
+- A closed lock (Rain, Wind, Sea) keeps its strip through a new seed. It is not in the address: a page that loads has the strips of its own seed.
+- `node ui/front-check.mjs ui/fronts/rstr --seed 51`: the front check with another throw. `ui/rstr.test.mjs`: 500 seeds with no page. `ui/tests/board-rstr.spec.ts`: seed, locks, words, and that no pixel in the box of a word changes in 200 seeds.
+- `template/tasks.py`: an app with such a look gets its scripts, and `src/main.ts` starts it.
+
 ## 2026-12-24 — Step LOOK-rstr: three directions for the look rstr, to pick one (no version)
 - `docs/plans/look-rstr/page.html`: one file, no request, by touch. 1 Three strips, 2 The slot, 3 The wall: the same parts in each (two buttons, field, switch, slider, tabs, card, dial, number, queued switch), light and dark, from a seed. Pedro picks; nothing in `ui/` is changed.
 - A seed deals the whole board: the same seed gives the same pixels, no poster comes two times, and what a person keeps stays. `check.mjs` beside it holds the page to the lists of the review (step DS-0).

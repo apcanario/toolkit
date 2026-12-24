@@ -60,6 +60,17 @@ kbd { display: none; }
 @media (max-width: 359px) { #bar { --label: 68px; padding-inline: 4px; } #playground { padding-left: 0; } :is(.switch, #playground) { font-size: 12.5px; letter-spacing: -.06em; } }
 @media (min-width: 360px) and (max-width: 389px) { .looks + .looks > .switch { letter-spacing: -.05em; } }
 @media (min-width: 640px) and (max-width: 719px) { :root { --foot: calc((1 + var(--more)) * 44px + 35px); } #bar { --c: calc(var(--n) + 1 - var(--b)); --r: 1; --k: max(var(--m), 6 * var(--b), (var(--n) - 1) * (1 - var(--b))); --label: 140px; } }
+#seed { display: flex; align-items: center; gap: 4px; align-self: center; margin: -12px 0; } #seed output { font: 400 13px/16px ui-monospace, Menlo, Consolas, monospace; white-space: nowrap; }
+@media (max-width: 719px) { [data-throws] header > p { display: none; } }
+#seed button { height: 44px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 2px; background: var(--bar); color: inherit; font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#seed svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; } #seed button[value="back"] { display: grid; place-items: center; padding: 0; } #seed button:disabled { opacity: .4; cursor: default; }
+#seed button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; } @media (hover: hover) { #seed button:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--quiet); } }
+@media (min-width: 720px) {
+body > header { position: relative; } [data-throws] h1 { visibility: hidden; }
+#seed { position: absolute; left: 0; top: 50%; translate: 0 -50%; display: grid; grid-template: 20px 28px / 26px 64px; gap: 3px 4px; margin: 0; } #seed output { grid-area: 1 / 1 / 2 / 3; font-size: 15px; line-height: 20px; }
+#seed button { position: relative; height: 28px; min-width: 0; padding: 0; font-size: 12.5px; } #seed button::after { content: ""; position: absolute; inset: -16px 0 0; } #seed button[value="back"]::after { left: -16px; right: -2px; } #seed svg { width: 17px; height: 17px; }
+}
+@media (scripting: none) { #seed { display: none; } }
 #instruments { --tile: max(340px, 100vw - 32px); padding-top: 22px; scroll-margin-top: 64px; }
 #instruments > header { align-items: center; padding: 14px 0; border-top: 1px solid var(--edge); }
 #instruments h2 { font-size: 15px; font-weight: 600; }
@@ -1912,6 +1923,39 @@ const ALWAYS = [lib, frame].map(sheetOf), PLAYED = sheetOf(played?.css ?? '');
 // while the look changes nothing moves: the grid cuts in one frame
 const CUT = sheetOf(':host, *, *::before, *::after, *::backdrop { transition: none !important; animation: none !important; }');
 
+// ---- chance: one seed for the page, in the address and in view (#seed) while a look throws by it. A new one, and the way back
+const read = text => /^[0-9a-f]{1,4}-?[0-9a-f]{0,4}$/i.test(text ?? '') ? parseInt(text.replace('-', ''), 16) >>> 0 : null, chance = () => crypto.getRandomValues(new Uint32Array(1))[0];
+const said = seed => seed.toString(16).toUpperCase().padStart(8, '0').replace(/^(....)/, '$1-'), seeds = [];
+/** The seed of now, as the address and `data-seed` have it. Other files read now.seed: in one file with all scripts an exported `let` is a copy of the first value. */
+let seed = said(read(asked.get('seed')) ?? chance());
+const throws = name => !!fronts[name].own?.draw, later = globalThis.requestIdleCallback ?? (f => setTimeout(f, 60));
+function throwOf(front) { for (const one of Object.values(front.markup)) front.own.draw(one.content, read(seed)); }
+host.dataset.seed = seed;
+/** Another throw: each look that throws draws what it has on, for `data-seed` is another one. */
+function another(next, back = false) {
+  if (!back) seeds.push(seed);
+  seed = now.seed = next;
+  // what is on first, and with it the frame of the tap; the markup that waits for the next change of look after it
+  for (const at of [host, ...marked()]) at.dataset.seed = seed;
+  later(() => { for (const front of Object.values(fronts)) if (front.markup && front.own?.draw) throwOf(front); });
+  seedShown();
+  stay();
+}
+/** Hosts of other groups that show the look too (the instruments, the tiles of one part). */
+const hosts = [];
+const marked = () => hosts.flatMap(f => f());
+/** Starts the script of a look in a root that is dressed. Gives back what stops it. */
+const starts = (root, name) => fronts[name].own?.start(root) ?? (() => {});
+function seedShown() {
+  const bar = document.getElementById('seed');
+  if (!bar) return;
+  const on = throws(now.theme);
+  page.toggleAttribute('data-throws', on);
+  bar.hidden = !on;
+  bar.querySelector('output').textContent = `#${seed}`;
+  bar.querySelector('[value="back"]').disabled = !seeds.length;
+}
+
 // ---- the looks
 // the page comes dressed: this is the CSS of that look, and what the page has when there is no script
 const still = grid.querySelector('[data-look]'), dressed = still.dataset.look;
@@ -1937,6 +1981,9 @@ function take(name, { css, markup, under, instruments: own }) {
   front.worn = {};
   for (const [part, { html, css }] of Object.entries(own ?? {})) if (instruments.bare[part]) { front.markup[part] = spread(html, instruments.bare[part]); front.worn[part] = sheetOf(css); }
   front.sheet = sheetOf(css);
+  // a look that draws with a script (front.js), and by chance: its markup gets the throw of the seed here, so a change of look has nothing to draw
+  front.own = globalThis.switchboardFronts?.[name];
+  if (front.own?.draw) later(() => throwOf(front));
 }
 for (const name of names) if (fronts[name].markup) take(name, { css: still.textContent, ...fronts[name] });
 
@@ -1954,10 +2001,12 @@ const near = name => { if (fronts[name]) load(name).then(() => warm([name]), () 
 
 // ---- the cells
 // the live elements of each cell, by name, in the order of the bare markup; and what a look put there
+// what a look put there and that stands in nothing else that it put there: with it goes all that is in it
+const outer = (root, places) => [root, ...places].flatMap(at => [...at.children]).filter(el => !el.dataset.el);
 const cellsOf = root => [...root.querySelectorAll('[data-cell]')].map(cell => {
   const live = {};
   for (const el of cell.querySelectorAll('[data-el]')) (live[el.dataset.el] ??= []).push(el);
-  return { cell, part: cell.dataset.cell, live, stamped: [...cell.querySelectorAll(':not([data-el])')] };
+  return { cell, part: cell.dataset.cell, live, stamped: outer(cell, cell.querySelectorAll('[data-el]')) };
 });
 const cells = cellsOf(grid);
 // moveBefore keeps the focus and the state of a node that moves; Safari does not have it
@@ -1965,7 +2014,7 @@ const move = 'moveBefore' in Element.prototype ? (to, el, before) => to.moveBefo
 
 function dress(one, name) {
   const { cell, live, stamped } = one, stamp = fronts[name].markup[one.part].content.cloneNode(true), places = [...stamp.querySelectorAll('[data-el]')], used = {};
-  one.stamped = [...stamp.querySelectorAll('*')].filter(el => !el.dataset.el);
+  one.stamped = outer(stamp, places);
   cell.append(stamp);
   for (const place of places) {
     const name = place.dataset.el, el = live[name][used[name] = (used[name] ?? -1) + 1];
@@ -1987,15 +2036,15 @@ const lock = root => { for (const sheet of root.querySelectorAll('dialog')) new 
 // ---- the swap
 const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light', picked = {};
 /** What is on: the look, the mode, and the part that is shown in all looks (board_compare.js). */
-const now = { theme: dressed, mode: host.dataset.mode, part: null };
+const now = { theme: dressed, mode: host.dataset.mode, part: null, seed };
 /** Called after each show(), with true when the look is another one. */
 const after = [];
 // a look opens in the mode that its app has; with both, in the mode of the system. The mode that a person picks for a look stays with it
 const modeOf = name => { const has = ['light', 'dark'].filter(m => !fronts[name].new.modes.includes(m)); return picked[name] ?? (has.length === 1 ? has[0] : system); };
-const address = () => `?${new URLSearchParams({ theme: now.theme, mode: now.mode, ...now.part && { part: now.part } })}${location.hash}`;
+const address = () => `?${new URLSearchParams({ theme: now.theme, mode: now.mode, ...now.part && { part: now.part }, ...(throws(now.theme) || now.part && Object.keys(fronts).some(throws)) && { seed } })}${location.hash}`;
 const stay = () => { try { history.replaceState(history.state, '', address()); } catch { /* a frame with no address of its own */ } };
 
-let turn = 0, rest, below = dressed;
+let turn = 0, rest, below = dressed, stopped = () => {};
 function show(theme, mode = now.part ? now.mode : modeOf(theme)) {
   const front = fronts[theme], other = theme !== now.theme, swap = other || (still.isConnected && !!front.sheet);
   if (swap) {
@@ -2003,7 +2052,9 @@ function show(theme, mode = now.part ? now.mode : modeOf(theme)) {
     grid.adoptedStyleSheets = [...sheets(theme), CUT];
     if (still.isConnected) for (const el of [...grid.children]) if (el.matches('style, link')) el.remove();
     host.dataset.mode = mode;
+    stopped();
     for (const one of cells) dress(one, theme);
+    stopped = starts(grid, theme);
     if (focus && grid.activeElement !== focus) { focus.focus({ preventScroll: true }); if (caret) focus.setSelectionRange(...caret); }
   }
   host.dataset.mode = page.dataset.mode = mode;
@@ -2012,6 +2063,7 @@ function show(theme, mode = now.part ? now.mode : modeOf(theme)) {
   // the place of the plate, in the group that has the look
   for (const group of bar.children) { const at = [...group.querySelectorAll('.switch')].findIndex(item => item.value === theme); group.toggleAttribute('data-on', at >= 0); if (at >= 0) group.style.setProperty('--i', at); }
   document.getElementById('mode').setAttribute('aria-pressed', mode === 'dark');
+  seedShown();
   stay();
   for (const follow of after) follow(other);
   hook.shown?.({ theme, mode });
@@ -2078,6 +2130,7 @@ bar.addEventListener('partchange', e => { e.preventDefault(); want(e.detail.valu
 // the look that is on sends no change: a tap on it takes back what was asked for before
 bar.addEventListener('click', e => { if (wanted && e.target.closest('.switch')?.value === now.theme) settle(); });
 for (const type of ['pointerover', 'pointerdown', 'focusin']) bar.addEventListener(type, e => near(e.target.closest('.switch')?.value));
+document.getElementById('seed')?.addEventListener('click', e => { const button = e.target.closest('button'); if (button?.value === 'new') another(said(chance())); else if (button && seeds.length) another(seeds.pop(), true); });
 document.getElementById('mode').addEventListener('partchange', e => { e.preventDefault(); picked[now.theme] = e.detail.on ? 'dark' : 'light'; show(now.theme, picked[now.theme]); });
 // the keys 1 to 9 are the first looks, but not while a person types
 document.addEventListener('keydown', e => {
@@ -2120,8 +2173,8 @@ async function warm(list) {
 const here = names.filter(name => fronts[name].sheet);
 Promise.all(here.map(faces)).then(() => warm(here));
 // the look that the page came with, as data: a swap back to it needs no network
-load(dressed).then(() => { if (now.theme === dressed) for (const follow of after) follow(false); }, () => {});
-return { asked, instruments, load, cellsOf, dress, sheets, worn, invented, lock, now, after, address, stay, want };
+load(dressed).then(() => { if (now.theme === dressed && still.isConnected && fronts[dressed].own) { stopped(); stopped = starts(grid, dressed); seedShown(); stay(); } if (now.theme === dressed) for (const follow of after) follow(false); }, () => {});
+return { asked, hosts, starts, instruments, load, cellsOf, dress, sheets, worn, invented, lock, now, after, address, stay, want };
 })();
 const $board_sound = (() => {
 // The sound of the instruments on a page of the gallery: a struck field, five partials of steel with a short thump before them; and a voice for each finger on a pad. The library makes no sound
@@ -2206,7 +2259,7 @@ const { level } = $meter;
 const grid = $step_grid;
 const queue = $queued_switch;
 const { mount } = $core;
-const { after, cellsOf, dress, instruments, now, worn } = $board;
+const { after, cellsOf, dress, hosts, instruments, now, starts, worn } = $board;
 const { glide, sound, struck, tone, turned, wake } = $board_sound;
 
 const PAUSE = 300; // ms: how long what is out of view waits, as what is under the grid (board.js)
@@ -2266,11 +2319,12 @@ if (root && names.length) {
     boxes[name] = box;
   }
   const all = Object.values(boxes), cells = all.flatMap(box => cellsOf(box.shadowRoot).map(one => ({ ...one, box })));
+  hosts.push(() => all);
   let near = false, stale = true, struckAt = -Infinity, rest;
   const inView = new Set();
   /** One instrument in the look of now. */
   const put = one => {
-    if (one.on !== now.theme) { cut(one.box.shadowRoot, [...worn(now.theme, one.part), FULL]); dress(one, now.theme); one.on = now.theme; }
+    if (one.on !== now.theme) { cut(one.box.shadowRoot, [...worn(now.theme, one.part), FULL]); one.stop?.(); one.box.dataset.seed = now.seed; dress(one, now.theme); one.stop = starts(one.box.shadowRoot, now.theme); one.on = now.theme; }
     draw(one.cell, now.theme);
   };
   const show = () => {
@@ -2306,7 +2360,7 @@ const $board_compare = (() => {
 // One part in all looks beside each other: a tap on the name of a part. The tiles are copies of the live part, each in a shadow root of its
 // own with the sheets of its look and the library on it, all in one mode. A tap on the name of a look opens the board in that look.
 const { mount } = $core;
-const { after, asked, cellsOf, dress, invented, load, lock, now, sheets, stay, want, worn } = $board;
+const { after, asked, cellsOf, dress, hosts, invented, load, lock, now, sheets, starts, stay, want, worn } = $board;
 const { cellOf, cut, draw, isPlayed, listen, tileOf } = $board_instruments;
 
 const view = document.getElementById('compare');
@@ -2318,6 +2372,7 @@ if (view) {
   ONE.replaceSync('[data-cell] { height: 100%; } button[data-el="next"] { display: none !important; }');
   const captions = Object.fromEntries([...document.querySelectorAll('#grid > .cap, #played > .played-cap')].map(cap => [cap.slot, cap]));
   const words = Object.create(null); // an address can ask for any name
+  hosts.push(() => tiles.map(t => t.box));
   let tiles = [], from = null, own = !!history.state?.compare;
 
   const button = (value, text, label) => { const b = Object.assign(document.createElement('button'), { type: 'button', className: 'name', value, textContent: text }); b.setAttribute('aria-label', label); return b; };
@@ -2342,8 +2397,10 @@ if (view) {
       for (const sheet of copy.querySelectorAll('dialog')) sheet.removeAttribute('open');
       root.append(copy);
       cut(root, [...played ? worn(look, part) : sheets(look), ONE]);
+      box.dataset.seed = now.seed;
       dress(cellsOf(root)[0], look);
-      one.stop = mount(root);
+      const parts = mount(root), drawn = starts(root, look);
+      one.stop = () => { parts(); drawn(); };
       lock(root);
       if (played) { draw(copy, look); listen(root); }
     }, () => { one.failed = true; box.replaceChildren(Object.assign(document.createElement('p'), { textContent: `${word} did not load.` })); root.replaceChildren(document.createElement('slot')); }); }

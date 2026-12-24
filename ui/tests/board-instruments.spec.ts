@@ -114,7 +114,7 @@ test('a look draws on the tile again after a change of look and of mode: the pic
 
 test('near but not in view while the looks change fast: a look that draws on a canvas is all there when a person comes to it', async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 1024 });
-  for (const last of ['scifi', 'rdr', 'portfolio', 'rstr']) {
+  for (const last of ['scifi', 'rdr', 'portfolio', 'rcl']) { // looks that draw on a canvas
     await page.goto(FILE);
     for (const look of [...LOOKS, last]) await theme(page, look).evaluate((el: HTMLElement) => el.click());
     await page.waitForTimeout(100);

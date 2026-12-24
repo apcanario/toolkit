@@ -1,11 +1,11 @@
 # Next
 
-**Three directions for the look rstr (2026-12-24, step LOOK-rstr):** `docs/plans/look-rstr/page.html`. No release, no tag.
-- Pedro opens it on a phone and picks 1, 2 or 3. Until then nothing in `ui/fronts/rstr/` changes. The author would take 1; the art director, who saw only the pictures, 3.
-- After the pick: draw all 12 parts and the instruments in `ui/fronts/rstr/`. The board has no seed today: it needs one that it gives to each look, in the build too (a page with no script shows one throw), and a look must be able to draw from a script. The letters as outlines are 143 kB, 56 kB packed: take only the signs that are used.
-- Change the page in `docs/plans/look-rstr/src/`, then `python3 docs/plans/look-rstr/build.py`, then `node docs/plans/look-rstr/check.mjs` (30 s; `shots` writes the three pictures).
-- After the two reviewers the drawings were repaired. No reviewer saw that.
-- Not seen: a real phone, Safari, Firefox, a screen reader.
+**The look rstr, "Three strips" (2026-12-24, step LOOK-rstr):** Pedro picked 1 of `docs/plans/look-rstr/page.html`, and it is built in `ui/fronts/rstr/`. No release, no tag.
+- After a change of `front.js`: `node ui/gallery/front_still.mjs`, then the build of the board and of the pages `docs/plans/i1` to `i6` and `s15`, for the tests of the instruments read those pages.
+- New parts (sphere, thread, radar, glossary, select and others) were not in `main` on that day. Each one needs its drawing in rstr. A new kind of print gets its own block of numbers at the end of `BLOCK` in `front.js`, and a line in `BOARD` of `ui/rstr.test.mjs`.
+- The portfolio shows a pinned copy. To take this look it needs `ui/lib`, `ui/fronts` and `ui/gallery/board*` of one commit, `board_build.seed(board)` in its frame, and the CSS of `#seed` from `ui/gallery/page.css` (a place 44 px high that is kept free, so no look moves the page). With files, the three scripts of the look lie beside its CSS. A page of one look starts them itself (`board_parts.js`).
+- Open: what a lock keeps is not in the address. One strip alone (a step of the grid and a row) can be the same in some seeds: 8 cases in 200. Two reviewers saw the look before its last repairs, none after them.
+- Not seen: a real phone, Safari, Firefox, a screen reader. Two living artists draw with arches, stripes and hot colours too; the cut and the outline are what is our own.
 
 **The guides (2026-12-24, steps DS-1 and DS-2):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-2/guides.html`, the table `docs/plans/ds-2/which.md`.
 - DS-3 (the site, in the portfolio) can start: it reads the guides, `which.md` and the first examples.

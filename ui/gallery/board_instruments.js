@@ -7,7 +7,7 @@ import { level } from './instruments/meter.js';
 import * as grid from './instruments/step-grid.js';
 import * as queue from './instruments/queued-switch.js';
 import { mount } from './core.js';
-import { after, cellsOf, dress, instruments, now, worn } from './board.js';
+import { after, cellsOf, dress, hosts, instruments, now, starts, worn } from './board.js';
 import { glide, sound, struck, tone, turned, wake } from './board_sound.js';
 
 const PAUSE = 300; // ms: how long what is out of view waits, as what is under the grid (board.js)
@@ -67,11 +67,12 @@ if (root && names.length) {
     boxes[name] = box;
   }
   const all = Object.values(boxes), cells = all.flatMap(box => cellsOf(box.shadowRoot).map(one => ({ ...one, box })));
+  hosts.push(() => all);
   let near = false, stale = true, struckAt = -Infinity, rest;
   const inView = new Set();
   /** One instrument in the look of now. */
   const put = one => {
-    if (one.on !== now.theme) { cut(one.box.shadowRoot, [...worn(now.theme, one.part), FULL]); dress(one, now.theme); one.on = now.theme; }
+    if (one.on !== now.theme) { cut(one.box.shadowRoot, [...worn(now.theme, one.part), FULL]); one.stop?.(); one.box.dataset.seed = now.seed; dress(one, now.theme); one.stop = starts(one.box.shadowRoot, now.theme); one.on = now.theme; }
     draw(one.cell, now.theme);
   };
   const show = () => {

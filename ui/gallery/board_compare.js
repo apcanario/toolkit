@@ -1,7 +1,7 @@
 // One part in all looks beside each other: a tap on the name of a part. The tiles are copies of the live part, each in a shadow root of its
 // own with the sheets of its look and the library on it, all in one mode. A tap on the name of a look opens the board in that look.
 import { mount } from './core.js';
-import { after, asked, cellsOf, dress, invented, load, lock, now, sheets, stay, want, worn } from './board.js';
+import { after, asked, cellsOf, dress, hosts, invented, load, lock, now, sheets, starts, stay, want, worn } from './board.js';
 import { cellOf, cut, draw, isPlayed, listen, tileOf } from './board_instruments.js';
 
 const view = document.getElementById('compare');
@@ -13,6 +13,7 @@ if (view) {
   ONE.replaceSync('[data-cell] { height: 100%; } button[data-el="next"] { display: none !important; }');
   const captions = Object.fromEntries([...document.querySelectorAll('#grid > .cap, #played > .played-cap')].map(cap => [cap.slot, cap]));
   const words = Object.create(null); // an address can ask for any name
+  hosts.push(() => tiles.map(t => t.box));
   let tiles = [], from = null, own = !!history.state?.compare;
 
   const button = (value, text, label) => { const b = Object.assign(document.createElement('button'), { type: 'button', className: 'name', value, textContent: text }); b.setAttribute('aria-label', label); return b; };
@@ -37,8 +38,10 @@ if (view) {
       for (const sheet of copy.querySelectorAll('dialog')) sheet.removeAttribute('open');
       root.append(copy);
       cut(root, [...played ? worn(look, part) : sheets(look), ONE]);
+      box.dataset.seed = now.seed;
       dress(cellsOf(root)[0], look);
-      one.stop = mount(root);
+      const parts = mount(root), drawn = starts(root, look);
+      one.stop = () => { parts(); drawn(); };
       lock(root);
       if (played) { draw(copy, look); listen(root); }
     }, () => { one.failed = true; box.replaceChildren(Object.assign(document.createElement('p'), { textContent: `${word} did not load.` })); root.replaceChildren(document.createElement('slot')); }); }
