@@ -1,7 +1,7 @@
 # Gate config. Format: toolkit gate/README.md. Add your own globs; an update keeps them.
 [gate]
 # A page of modules/ is Markdown and is the site itself, so only the files here are docs. design/tokens.json must run the checks.
-docs = ["*.md", "docs/**", "portfolio/**", "backlog/**", "marketing/**", "design/*.md", "design/look.toml", "design/directions/**", ".agent/**", ".agents/**", ".claude/**", "scripts/guard/**", ".copier-answers.yml", ".gitignore", "media.toml", "LICENSE"]
+docs = ["*.md", "docs/**", "portfolio/**", "backlog/**", "marketing/**", "design/*.md", "design/look.toml", "design/directions/**", ".agent/**", ".agents/**", ".claude/**", "scripts/guard/**", ".copier-answers.yml", ".gitignore", ".gitleaks.toml", "media.toml", "LICENSE"]
 force = ["modules/**", "catalog.toml", "src/**", "public/**", "lib/**", "look/**", "tests/**", "tools/**", "requirements.txt", "package.json", "package-lock.json", "playwright.config.mjs", ".gitattributes", ".github/**", "design/tokens.json"]
 source = []
 shared = []

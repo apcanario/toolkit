@@ -201,7 +201,7 @@ class Files(unittest.TestCase):
 
     def test_the_nightly_run_takes_its_reason_out_of_the_profile(self):
         tasks = load("tasks", ROOT / "template" / "tasks.py")
-        text = (FILES / ".agent" / "profile.toml.jinja").read_text(encoding="utf-8")
+        text = (FILES / ".agent" / "{% if kind != 'engine' %}profile.toml{% endif %}.jinja").read_text(encoding="utf-8")
         self.assertIn('[on_purpose]\nnightly = "slice 01 adds the nightly run"', text)
         with tempfile.TemporaryDirectory() as tmp:
             repo = pathlib.Path(tmp)
@@ -648,7 +648,7 @@ class Engine(Scratch):
         out = self.sh(self.repo, "python3", "scripts/release/release.py", "open", "--bump", "minor", "--dry-run")
         self.assertIn("0.2.0", out)
 
-    def test_4_an_update_never_writes_in_the_package(self):
+    def test_9_an_update_never_writes_in_the_package(self):
         own = ("bar_maker/make.py", "tests/test_make.py", "examples/first.toml", "pyproject.toml")
         for name in own:
             (self.repo / name).write_text("OURS", encoding="utf-8")
@@ -669,6 +669,16 @@ class Engine(Scratch):
                               str(self.template), str(self.top / "json")], env=self.env, capture_output=True, text=True)
         self.assertNotEqual(got.returncode, 0)
         self.assertIn("cannot have the name json", got.stderr + got.stdout)
+        self.copy(self.top / "digit", "-d", "kind=engine", "-d", "name=4-bars")
+        self.assertIn("OK", self.sh(self.top / "digit", "python3", "-m", "unittest", "discover", "tests"))
+        self.assertTrue((self.top / "digit" / "e4_bars" / "make.py").is_file())
+
+    def test_6_a_site_or_an_engine_with_android_is_refused(self):
+        for kind in ("site", "engine"):
+            got = subprocess.run([sys.executable, "-m", "copier", "copy", "--trust", "--defaults", "--quiet", "--vcs-ref", "HEAD", "-d", f"kind={kind}", "-d", "name=x",
+                                  "-d", "targets=[web, android]", str(self.template), str(self.top / f"no-{kind}")], env=self.env, capture_output=True, text=True)
+            self.assertNotEqual(got.returncode, 0, kind)
+            self.assertIn("only a page or an app has Android", got.stderr + got.stdout)
 
 
 if __name__ == "__main__":

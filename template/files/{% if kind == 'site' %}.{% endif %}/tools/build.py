@@ -217,7 +217,7 @@ class Text:
             raise Faults(f"{page.source}: block {at} of `body` ({kind}): {type(e).__name__}: {e}") from None
 
     def tag(self, page, tag):
-        if tag.startswith("<img") and not re.search(r'\balt="[^"]*\S[^"]*"', tag):
+        if tag.startswith("<img") and not re.search(r'\balt="\s*[^"\s]', tag):
             raise Faults(f"{page.source}: a picture with no words for a person who cannot see it: {tag}")
         gone = False
 
@@ -395,7 +395,7 @@ def look(out, sources):
     read, bad = {n: Read(b.decode()) for n, b in out.items() if n.endswith(".html")}, []
     refs = [(n, url, loads) for n, r in read.items() for url, loads in r.urls]
     refs += [(n, url, True) for n, b in out.items() if n.endswith(".css")
-             for url in re.findall(r"""(?:url\(|@import\s+)\s*["']?([^"')\s]+)""", re.sub(rb"(?s)/\*.*?\*/", b"", b).decode())]
+             for pair in re.findall(r"""@import\s+["']([^"']+)|url\(\s*["']?([^"')]+)""", re.sub(rb"(?s)/\*.*?\*/", b"", b).decode()) for url in pair if url]
     for name, url, loads in refs:
         if OUTSIDE.match(url):
             if loads and not url.startswith("data:"):

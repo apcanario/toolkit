@@ -6,9 +6,9 @@ skills = []
 modules = []
 
 [commands]
-check = "{% if kind == 'engine' %}python3 -m unittest discover tests{% else %}npm run check{% endif %}"
+check = "npm run check"
 gate = "python3 .agent/gate.py run --base origin/main"
-full = "{% if kind != 'engine' %}npm test && {% endif %}python3 .agent/gate.py run --full"
+full = "npm test && python3 .agent/gate.py run --full"
 
 [paths]
 spec = "docs/idea.md"
@@ -16,13 +16,10 @@ backlog = "backlog/"
 changelog = "docs/CHANGELOG.md"
 next = "docs/NEXT.md"
 
-{% if kind == 'engine' %}# What drift/ may not call a difference.
-[on_purpose]
-nightly = "the gate runs each test: there is nothing more for a nightly run"
-{% else %}# What drift/ may not call a difference. `tasks.py nightly` (slice 01) deletes this line with the workflow that it adds.
+# What drift/ may not call a difference. `tasks.py nightly` (slice 01) deletes this line with the workflow that it adds.
 [on_purpose]
 nightly = "slice 01 adds the nightly run"
-{% endif %}
+
 [budget]
 full_minutes = 10
 code_lines = 0
@@ -30,9 +27,6 @@ code_lines = 0
 # The release path (toolkit release/README.md). A repo with no release: enabled = false.
 [release]
 {% if kind == 'site' %}enabled = false           # no versions: each merge to main is published
-{% elif kind == 'engine' %}enabled = true            # a release is a tag: scripts/release/release.py open --bump minor
-versions = ["{{ package }}/__init__.py"]
-build = "python3 -m unittest discover tests"
 {% else %}enabled = true
 versions = ["package.json"{% if 'android' in targets %}, "android/app/build.gradle"{% endif %}]
 android = "{% if 'android' in targets %}android{% endif %}"
