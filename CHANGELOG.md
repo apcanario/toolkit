@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-24 — Step DS-3: the documentation site, built and not published (no version)
+- `ui/docs/`: one page for each part, "Which part do I need?", the foundations, a search with no server, and the changes. Made from the contracts, the guides, the examples, the looks, the engines and this file: `python3 ui/docs/build.py`, half a second, no Node. A new part, look, engine or guide comes in with no change of code. A part with no guide says that it is in work.
+- The part on a page is live in each look, by day and by night, with the board of the switchboard as it is. Each example runs alone in a page of its own beside its code, byte for byte, with the real `lib/` beside it. One button copies a whole page that works.
+- For agents: `llms.txt`, a Markdown twin of each page, `parts.json`, `parts/<part>.json` and `SKILL.md`, from the same blocks as the pages.
+- `ui/docs/check.py` reads a built site: links, places, twins, data, each line of each contract and guide. `ui/test_docs.py` plants 29 faults, and each is found. `ui/tests/lib-docs.spec.ts`: each part in each look, each example, no script, keys alone, four widths, axe, the weight.
+- Each page says `noindex, nofollow` until the build gets `--found`, and at its foot "Version 0, in work" with the commit. All addresses are relative.
+- `docs/plans/ds-3/README.md`: how the portfolio takes it by its pin. `docs/plans/ds-3/site.html`: pictures, for a phone.
+- "Install" and "Make a look" have their place and say "in work" until `ui/docs/pages/install.md` and `make-a-look.md` are there.
+
 ## 2026-12-24 — Step I7: the data sphere and the timeline thread (no version)
 - `ui/lib/instruments/sphere.js` and `thread.js`, with layout, contract and bare markup, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. What the ball is in each look: part 10 of `docs/plans/2026-12-23-components.md`.
 - The guides of the two, with examples that start themselves when they are copied. The cases that they name: `docs/plans/i7/cases.md`.
