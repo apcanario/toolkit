@@ -12,7 +12,7 @@
 [data-down] .tp-rest { opacity: 0; }
 .tp-aim { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 0; height: 0; } .tp-held { width: 108px; height: 108px; left: -54px; top: -54px; opacity: 0; scale: .6; transition: scale var(--near) var(--glide), opacity var(--near); } .tp-held .heavy { stroke: var(--live); }
 .tp-aim[data-down] > .tp-held { opacity: 1; scale: 1; }
-.tp-name, .tp-figure { padding: 2px 6px; background: color-mix(in srgb, var(--air) 84%, transparent); } .tp-figure { direction: ltr; right: calc(18px + clamp(0px, (min(var(--x), var(--y)) - .72) * 9999px, 108px)) !important; top: 6px; bottom: auto !important; font-size: 28px; line-height: 1; font-weight: 300; color: var(--hi); } .tp-name[data-el="x-label"] { bottom: 18px !important; } .tp-figure > output + output { margin-left: 14px; }
+.tp-name, .tp-figure { padding: 2px 6px; background: color-mix(in srgb, var(--air) 84%, transparent); } .tp-figure { direction: ltr; right: 18px !important; top: 6px; bottom: auto !important; font-size: 28px; line-height: 1; font-weight: 300; color: var(--hi); } .tp-name[data-el="x-label"] { bottom: 18px !important; } .tp-figure > output + output { margin-left: 14px; }
 [data-focus] .tp { outline: 2px solid var(--hi); outline-offset: 3px; } [data-focus="x"] .tp-foot, [data-focus="y"] .tp-edge { box-shadow: 0 0 0 2px var(--live); }
 [data-focus="x"] [data-el="x-label"], [data-focus="y"] [data-el="y-label"] { text-decoration: underline 2px var(--live); text-underline-offset: 5px; }
 .air[aria-disabled="true"] { opacity: .45; }

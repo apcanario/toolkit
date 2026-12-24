@@ -21,7 +21,7 @@ export const look = {
     const { h, head, y, lines, heights, stages, past, next, chosen } = view;
     for (const s of stages) {
       const own = s.stage === chosen?.stage, x = s.from + 3, wide = s.to - s.from - 6;
-      if (own) { g.fillStyle = c.ember; g.fillRect(x, 8, wide, h - 34); }
+      if (own) { g.fillStyle = c.ember; g.fillRect(x, 8, wide, h - 34); g.fillStyle = c.live; g.fillRect(x, 8, 2.5, h - 34); g.fillRect(x + wide - 2.5, 8, 2.5, h - 34); }
       g.fillStyle = own ? c.live : c.soft; g.fillRect(x, 8, wide, own ? 9 : 1); g.fillRect(x, h - 9, wide, 1); g.fillRect(x, h - 26, wide, 1);
       if (own) for (let v = x; v + 3.5 <= x + wide + 0.5; v += 5.5) g.fillRect(v, h - 23.5, 3.8, 13);
     }

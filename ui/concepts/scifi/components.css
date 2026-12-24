@@ -97,7 +97,8 @@ path, circle { fill: none; stroke: var(--soft); vector-effect: non-scaling-strok
 .pull { position: absolute; inset-inline-end: 2px; top: calc(var(--y) - 24px); width: calc(var(--w) + 44px); height: calc(var(--w) * .12 + 48px); opacity: 0; cursor: pointer; appearance: none; -webkit-appearance: none; touch-action: pan-y; }
 .pull::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 48px; } .pull::-moz-range-thumb { width: 44px; height: 48px; border: 0; }
 .gauge:has(.pull:active) .grip { rotate: 45deg; scale: 1.24; } .gauge:has(.pull:active) .rim { stroke: var(--live); stroke-width: 3; } .gauge:has(.pull:active) .dot { fill: var(--live); }
-.gauge:has(.pull:focus-visible) .grip { outline: 2px solid var(--hi); outline-offset: 4px; border-radius: 50%; }
+/* the mark of the focus is on the grip; the range under it is not seen, and has the same outline */
+.pull:focus-visible { outline: 2px solid var(--hi); } .gauge:has(.pull:focus-visible) .grip { outline: 2px solid var(--hi); outline-offset: 4px; border-radius: 50%; }
 .gauge:has(.pull:disabled) { opacity: .5; } .gauge:has(.pull:disabled) .heavy { stroke: var(--faint); } .gauge:has(.pull:disabled) .rim { stroke-dasharray: 2 3; } .pull:disabled { cursor: default; }
 
 /* ---- Tabs ---- */
