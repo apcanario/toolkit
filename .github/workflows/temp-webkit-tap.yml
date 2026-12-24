@@ -1,0 +1,50 @@
+# Temporary: repeats one test of the switchboard in WebKit and records each event. It goes out again with the commit that has the repair.
+name: Temporary, the lost tap in WebKit
+on:
+  push:
+    branches: [restructure/FIX-AB]
+    paths: [.github/workflows/temp-webkit-tap.yml]
+permissions:
+  contents: read
+jobs:
+  tap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          npm ci
+          python3 guard/fetch_browser.py webkit
+          npx playwright install --with-deps webkit
+          python3 ui/gallery/board_build.py --one-file --files
+      - run: |
+          cat > ui/tests/board-tap.spec.ts <<'T'
+          import { test } from '@playwright/test';
+          import { fileURLToPath } from 'node:url';
+          const FILE = 'file://' + fileURLToPath(new URL('../gallery/out/switchboard.html', import.meta.url));
+          for (let n = 0; n < +(process.env.N ?? 400); n++) test(`tap ${n}`, async ({ page }) => {
+            await page.goto(`${FILE}?part=sheet`);
+            await page.getByRole('button', { name: 'Open sheet' }).nth(1).click();
+            await page.keyboard.press('Escape');
+            await page.goto(`${FILE}?part=toast`);
+            await page.evaluate(() => {
+              const w = window as any; w.log = [];
+              const say = (s: string) => w.log.push(`${performance.now().toFixed(0)} ${s}`);
+              const name = (e: Event) => { const p = e.composedPath() as Element[], host = p.find(x => x.classList?.contains('one')); return `${[...document.querySelectorAll('.one')].indexOf(host!)} ${p[0].localName ?? 'doc'}.${p[0].getAttribute?.('data-el') ?? ''}`; };
+              for (const t of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click', 'pointercancel']) addEventListener(t, e => say(`${t} ${name(e)} ${(e as MouseEvent).clientX},${(e as MouseEvent).clientY} trusted ${e.isTrusted}`), true);
+              document.querySelectorAll('.one').forEach((o, i) => { if (i < 3) { const note = o.shadowRoot!.querySelector('[data-el="note"]')!; for (const t of ['beforetoggle', 'toggle']) note.addEventListener(t, e => say(`${t} ${i} ${(e as any).newState}`)); o.shadowRoot!.addEventListener('partchange', e => say(`partchange ${i} ${JSON.stringify((e as CustomEvent).detail)}`)); } });
+            });
+            for (const i of [0, 1, 2]) await page.locator('#compare-list [data-toasts]').nth(i).click();
+            const read = () => page.evaluate(() => { const ones = [...document.querySelectorAll('.one')].slice(0, 3).map(o => o.shadowRoot!); return { asked: ones.map(r => r.querySelectorAll(':popover-open').length).join(''), real: ones.map(r => +r.querySelector('[data-el="note"]')!.matches(':popover-open')).join(''), t: performance.now() }; });
+            const seen: any[] = [];
+            for (let k = 0; k < 12; k++) { seen.push(await read()); await page.waitForTimeout(k < 4 ? 20 : 100); }
+            const last = seen.at(-1);
+            if (last.asked !== '001' || last.real !== '001') { console.log(`LOST in ${n}: ${JSON.stringify(seen.map(s => `${s.t.toFixed(0)} ${s.asked}/${s.real}`))}\n  ${(await page.evaluate(() => (window as any).log)).join('\n  ')}`); }
+            else if (seen[0].real !== '001') console.log(`late in ${n}`);
+          });
+          T
+          cd ui && UI_WEBKIT=1 npx playwright test board-tap --project webkit --workers 4 --reporter=dot
