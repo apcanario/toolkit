@@ -60,6 +60,8 @@ export function readInstruments(front, names, notes) {
     for (const m of tokens.matchAll(/"([\w-]+)"\s*:\s*\{\s*"\$type"/g)) if (held.has(`--${m[1]}`) && !told.has(m[1])) { told.add(m[1]); say('library name', `design/tokens.json: the token "${m[1]}" has the name of a size or a place that the library writes for this instrument: give it another name`); }
     front.played[part] = { html: markup, css, js, lib: ['instruments', ...new Set([part, ...[...bare.matchAll(/data-part="([\w-]+)"/g)].map(m => m[1])])].map(n => read(join(LIB, `${n}.css`)) ?? '').join('\n') };
   }
+  const strange = Object.keys(front.played).filter(p => !STATES[p]);
+  if (strange.length) notes.push(`${front.look} draws ${strange.join(', ')}, and this check does not know the states of ${strange.length > 1 ? 'them' : 'it'}: only the places, the words, and light and dark were looked at`);
   if (away.length) notes.push(`${front.look} does not draw ${away.join(', ')}. That is no fault: an app that has no use for one leaves it out`);
 }
 // ---- rules that need a browser ---------------------------------------------------------------------------------------------------------------
@@ -93,6 +95,9 @@ export async function instrument(tab, job) {
   const told = new Set();
   for (const { t, reason } of await weak(tab, await tab.do('words'), clip)) if (!told.has(t.name + t.large)) { told.add(t.name + t.large); say('contrast', reason, { state: 'rest', element: t.name, box: t.rect }); }
   await snap();
+
+  // an instrument that came after this file: what is above holds for each; its states and its hand are not known here
+  if (!STATES[part]) { for (const n of tab.noise) say(n.rule, n.reason); return { faults, pictures: [rest], portrait, seen }; }
 
   // the states: what the drawing says alone, with no colour
   for (const [state, selector, name, value] of STATES[part] ?? []) {
