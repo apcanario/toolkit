@@ -84,13 +84,17 @@ def switch():
     sheet("p-lid-night", 32, 38, BONE, box(*grid(32, 38), 32, 38, 8), 312, .2)
 
 
-def wedge():
-    """The cut of the slider: a hill that rises from low to high."""
+def leaves():
+    """The cuts of the slider: ten leaves, one for each ten, small at low and tall at high."""
     w, h = 153, 40
     x, y = grid(w, h)
-    top = h - 13 - (h - 18) * (np.clip(x / w, 0, 1) ** 1.15) - 1.2 * np.sin(x / 11)
-    d = np.minimum(np.minimum(y - top, h - 3 - y), np.minimum(x - 2, w - 2 - x))
-    hole("p-wedge", w, h, d * .9, 321, [(k * 15 + 8, h - 6, 30) for k in range(10)])
+    step = w / 10
+    i = np.clip(np.floor(x / step), 0, 9)
+    long = 5.5 + i * 1.35  # half of its height; all stand on one line
+    ly = (y - (h - 2.5 - long)) / long
+    half = 5.6 * np.sqrt(np.clip(1 - ly ** 2, 0, 1)) * (1 + .22 * ly)
+    d = np.where(np.abs(ly) < 1, half - np.abs(x - (i + .5) * step), -3)
+    hole("p-leaves", w, h, d, 321, [((k + .5) * step, h - 6 - k, 14 + 2 * k) for k in range(10)])
 
 
 def ring(size=148, n=20):
@@ -279,7 +283,7 @@ def band():
 JOBS = {
     "ground-day": lambda: ground("p-sheet-day", CREAM, 291), "ground-night": lambda: ground("p-sheet-night", NIGHT, 291, 1.5, 88),
     "back-day": lambda: ground("p-back-day", rgb(214, 202, 176), 295), "back-night": lambda: ground("p-back-night", rgb(18, 23, 44), 295, 1.5, 88),
-    "plates": plates, "switch": switch, "wedge": wedge, "ring": ring, "arches": arches, "pan": pan, "field": field, "serpent": snake, "moon": moon, "waves": waves, "pin": pin,
+    "plates": plates, "switch": switch, "leaves": leaves, "ring": ring, "arches": arches, "pan": pan, "field": field, "serpent": snake, "moon": moon, "waves": waves, "pin": pin,
     "tab": tab, "band": band,
 }
 

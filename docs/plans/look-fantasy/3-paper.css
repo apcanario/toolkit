@@ -28,7 +28,7 @@
 .d3 .lid::after, .d3 .sl .grip::after { content: ""; position: absolute; left: 50%; top: 50%; width: 3px; height: 14px; translate: -50% -50%; border-radius: 2px; background: var(--on-main); opacity: .8; box-shadow: -6px 0 0 var(--on-main), 6px 0 0 var(--on-main); }
 .d3 .lamp > .spill { inset: -14px 10px -14px -14px !important; }
 
-.d3 .sl { height: 48px; } .d3 .sl > :is(.off, .on) { inset: 2px 0 auto; height: 40px; background: url(img/p-wedge-off.webp) 0 0 / 100% 100%; } .d3 .sl > .on { background-image: url(img/p-wedge-on.webp); clip-path: inset(0 calc((1 - var(--at)) * 100%) 0 0); }
+.d3 .sl { height: 48px; } .d3 .sl > :is(.off, .on) { inset: 2px 0 auto; height: 40px; background: url(img/p-leaves-off.webp) 0 0 / 100% 100%; } .d3 .sl > .on { background-image: url(img/p-leaves-on.webp); clip-path: inset(0 calc((1 - var(--at)) * 100%) 0 0); }
 .d3 .sl > .grip { width: 28px; height: 46px; margin: 0; top: 1px; left: calc(var(--at) * 100% - 14px); background: url(img/p-lid-night.webp) 0 0 / 100% 100%; filter: drop-shadow(1px 1px .5px var(--cast)) drop-shadow(2px 4px 3px var(--cast)); } .day .d3 .sl > .grip { background-image: url(img/p-lid-day.webp); }
 .d3 .sl > .spill { inset: -4px auto -10px -10px !important; width: calc(var(--at) * 100% + 14px); background: linear-gradient(90deg, transparent, rgba(var(--glow), .5) 70%, transparent); -webkit-mask: linear-gradient(transparent, #000 40% 70%, transparent); mask: linear-gradient(transparent, #000 40% 70%, transparent); }
 
