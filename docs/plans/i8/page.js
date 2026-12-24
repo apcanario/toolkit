@@ -35,3 +35,5 @@ const scenes = [...document.querySelectorAll('figure')].map(figure => {
 const button = document.getElementById('dark'), dark = on => { button.setAttribute('aria-pressed', on); root.dataset.mode = on ? 'dark' : 'light'; for (const { look, hosts, balls } of scenes) { for (const h of hosts) h.dataset.mode = root.dataset.mode; for (const ball of balls) wear(ball, LOOKS[look]); } };
 button.addEventListener('click', () => dark(button.getAttribute('aria-pressed') !== 'true'));
 dark(matchMedia('(prefers-color-scheme: dark)').matches);
+// for the tests (ui/tests/lib-world2.spec.ts)
+globalThis.world2 = { scenes, sphere: $sphere, looks: LOOKS };

@@ -3,7 +3,9 @@
   "is": "A ball of linked things in a few groups, that a person turns by hand to walk from one thing to the next.",
   "use_when": [
     { "say": "a person looks round with no question in mind, and goes from a thing to what is linked to it", "seen": "docs/plans/i7/cases.md, sphere 1: from a point to what is linked to it" },
-    { "say": "the groups, and how full each is, must be seen at one look", "seen": "docs/plans/i7/cases.md, sphere 2: the groups at one look, and one put away" }
+    { "say": "the groups, and how full each is, must be seen at one look", "seen": "docs/plans/i7/cases.md, sphere 2: the groups at one look, and one put away" },
+    { "say": "what a link says matters, and not only that there is one: each has a word on its arc", "seen": "docs/plans/i8/cases.md, arcs 1: the words of the links of a chosen point" },
+    { "say": "some things are there and some are only planned, and one must see it with no colour", "seen": "docs/plans/i8/cases.md, arcs 2: a state is a form" }
   ],
   "not_when": [
     { "say": "a person looks for one thing by its name", "instead": "field", "why": "a search is faster; the ball shows ten names at a time" },
@@ -11,14 +13,14 @@
     { "say": "there are less than 30 things", "instead": "row", "why": "all of them can be read in a list" },
     { "say": "amounts must be compared", "instead": "none", "why": "what is far is drawn small: a size on a ball is no measure. A chart does it, and the library has none yet" }
   ],
-  "app_gives": ["the points, links and groups as plain data", "which points are the important ones (named)", "a name for the whole, and a line that says what one can do", "the words, when they are not English", "a place with a height", "another way to the same things: a list or a search"],
-  "words": ["the title has up to 20 letters, the line under it up to 36", "the name of a point has up to 18 letters; a longer one is cut at its end", "with five groups on a phone the name of a group has up to 8 letters", "the word of a link says what it is from the chosen point: grows well beside"],
+  "app_gives": ["the points, links and groups as plain data", "which points are the important ones (named)", "a name for the whole, and a line that says what one can do", "the words, when they are not English", "a place with a height", "another way to the same things: a list or a search", "with arcs: a word for each link, and at the most two or three links for a point"],
+  "words": ["the title has up to 20 letters, the line under it up to 36", "the name of a point has up to 18 letters; a longer one is cut at its end", "with five groups on a phone the name of a group has up to 8 letters", "the word of a link says what it is from the chosen point: grows well beside", "the word on an arc has up to 12 letters: a longer one finds no free place on a phone"],
   "examples": [
     { "name": "a small garden", "good": true, "markup": "sphere.garden.html", "why": "the data stands in the markup, so it works when it is copied; the groups have short names and each link has its word" },
     { "name": "three shops", "good": false, "markup": "sphere.bad-shops.html", "why": "three things with no link: a list says more, and all of it at once" }
   ],
-  "access": ["the named points are a real list, in step with the ball: name, group, number of links; after a choice it is the list of the links", "a small point with no name is not in that list until a point that is linked to it is chosen", "the ball turns by itself: a tap on a free place stops it, and so does the focus", "with less motion nothing turns or flies, and the same is shown", "not tested: a person who uses it with a screen reader"],
-  "limits": ["100 to 1,000 points are best, 3,000 with 9,000 links are the most", "20 to 150 named points; when all are named, no name is important", "90 links of one point are drawn, the strongest", "a finger on the ball does not scroll the page: leave a place beside it", "not measured on a real phone"],
-  "related": ["thread", "field", "row"],
+  "access": ["the named points are a real list, in step with the ball: name, group, number of links; after a choice it is the list of the links", "a small point with no name is not in that list until a point that is linked to it is chosen", "the ball turns by itself: a tap on a free place stops it, and so does the focus", "with less motion nothing turns or flies, and the same is shown", "not tested: a person who uses it with a screen reader", "a state has a word in the list, when the app gives the words of the states"],
+  "limits": ["100 to 1,000 points are best, 3,000 with 9,000 links are the most", "20 to 150 named points; when all are named, no name is important", "90 links of one point are drawn, the strongest", "a finger on the ball does not scroll the page: leave a place beside it", "not measured on a real phone", "60 points and 200 arcs are the most that one can still read; with more, 400 of the strongest arcs are drawn"],
+  "related": ["thread", "sphere-swap", "picked-card", "filter-rail", "field", "row"],
   "status": { "state": "trial", "since": "065276d", "reviewed": null }
 }

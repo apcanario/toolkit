@@ -1,7 +1,7 @@
 /* rlx, the filter rail: a wall of small bricks, one for each group; the brick of a group that is off is broken out. In the list each group is a row with its brick.
    From the parts of this look: ../components.css, "Choice" (.wall, a brick that is chosen), "Sheet" (the card with stepped corners). */
 .fr { --r1: var(--brick-8); --r2: var(--brick-1); --r3: var(--sun); --r4: var(--ink-cloud); --r5: var(--brick-3); --r6: var(--glint); }
-[data-role="1"] { --c: var(--r1); } [data-role="2"] { --c: var(--r2); } [data-role="3"] { --c: var(--r3); } [data-role="4"] { --c: var(--r4); } [data-role="5"] { --c: var(--r5); } [data-role="6"] { --c: var(--r6); } [data-el="item"]:not([data-role]) { --c: currentColor; }
+[data-role="1"] { --c: var(--r1); } [data-role="2"] { --c: var(--r2); } [data-role="3"] { --c: var(--r3); } [data-role="4"] { --c: var(--r4); } [data-role="5"] { --c: var(--r5); } [data-role="6"] { --c: var(--r6); } [data-item]:not([data-role]) { --c: currentColor; }
 /* the body of this look, with the light of its cards */
 .fr-rail { --f: #FFFAF3; padding: 0 12px 2px !important; font: 400 var(--t1)/18px var(--font); } .fr[data-open] > .fr-rail { --f: var(--sun); } .fr-rail:focus-visible { outline: 3px solid var(--on-body); outline-offset: -6px; }
 .fr-marks { gap: 3px; } .fr-marks > i { width: 15px; height: 15px; background: linear-gradient(var(--on-body), var(--on-body)) 50% 50% / 3px 3px no-repeat; } .fr-marks > [data-on] { border: 3px solid var(--on-body); background: var(--c); }

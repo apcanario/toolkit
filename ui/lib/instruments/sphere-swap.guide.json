@@ -1,0 +1,22 @@
+{
+  "part": "sphere-swap",
+  "is": "Two balls of linked things in one place: one is large, the other waits small in a corner, and a tap changes them.",
+  "use_when": [
+    { "say": "there are two worlds of one kind, and a person goes to and fro between them", "seen": "docs/plans/i8/cases.md, swap 1: two worlds, each found as it was left" }
+  ],
+  "not_when": [
+    { "say": "there are three worlds or more", "instead": "tabs", "why": "one corner holds one ball. Tabs name all of them" },
+    { "say": "the two are to be compared point for point", "instead": "none", "why": "one of them is always small. Two balls beside each other do it, on a wide page" },
+    { "say": "one of the two has no links and no groups", "instead": "tabs", "why": "only a ball can wait as a small ball" }
+  ],
+  "app_gives": ["two sets of data, and a call that fills each of the two spheres", "a name for each world (aria-label), and a data-value", "the words of the button, when they are not English", "a listener, when something beside the ball belongs to one world only"],
+  "words": ["the name of a world has up to 12 letters: it stands under a ball of 52 px"],
+  "examples": [
+    { "name": "a garden and a kitchen", "good": true, "markup": "sphere-swap.worlds.html", "why": "two worlds that have to do with each other: what grows, and what is cooked from it. The data stands in the markup, so it works when it is copied" },
+    { "name": "a garden and its help", "good": false, "markup": "sphere-swap.bad-help.html", "why": "the second ball holds three texts of help: nobody looks for help in a ball, and a link says it better" }
+  ],
+  "access": ["the small ball is one button that says where it goes", "nothing in the small ball is read or reached", "the new world is said one time, when it is there", "with less motion the two change at once", "not tested: a person who uses it with a screen reader"],
+  "limits": ["two worlds and no more", "both worlds are in the page all the time: together 3,000 points are the most", "while the two pass each other nothing in them can be tapped", "not measured on a real phone"],
+  "related": ["sphere", "tabs", "picked-card", "filter-rail"],
+  "status": { "state": "trial", "since": "0b616dc", "reviewed": null }
+}

@@ -41,7 +41,7 @@ export function fill(part, { sections, set: some, words = {} }) {
     items.setAttribute('role', 'group'); items.setAttribute('aria-label', s.name);
     items.append(...s.items.map((item, i) => {
       // a colour is of a group: an item of another section has one only when the app gives it
-      const role = item.role ?? (s === sections[0] ? i + 1 : null), b = make('button', { el: 'item', ...role && { role } });
+      const role = item.role ?? (s === sections[0] ? i + 1 : null), b = make('button', { item: '', ...role && { role } });
       b.value = item.id;
       b.append(make('i', {}), make('span', {}, item.name));
       if (isOrder(s)) b.append(make('em', {}, item.ways?.[0] ?? '')); else if (item.count !== undefined) b.append(make('b', {}, String(item.count)));
@@ -59,7 +59,7 @@ function drawn(part, w) {
   write(named(part, 'count'), said(by.on === by.all ? w.words.every : w.words.count, by));
   put(named(part, 'rail'), 'aria-label', said(w.words.rail, by));
   for (const s of w.sections) {
-    const box = list.querySelector(`[data-section="${CSS.escape(s.id)}"]`), now = w.set[s.id], buttons = all(box, '[data-el="item"]');
+    const box = list.querySelector(`[data-section="${CSS.escape(s.id)}"]`), now = w.set[s.id], buttons = all(box, '[data-item]');
     s.items.forEach((item, i) => {
       const on = isOrder(s) ? now.id === item.id : now.includes(item.id);
       put(buttons[i], 'aria-pressed', on);
@@ -117,7 +117,7 @@ define(PART, {
   },
   on: {
     click(e) {
-      const part = partOf(e, PART), w = rails.get(part), every = w && e.target.closest('[data-all]'), one = w && e.target.closest('[data-el="item"]'), id = one?.closest('[data-section]').dataset.section;
+      const part = partOf(e, PART), w = rails.get(part), every = w && e.target.closest('[data-all]'), one = w && e.target.closest('[data-item]'), id = one?.closest('[data-section]').dataset.section;
       if (every) { const s = w.sections.find(s => s.id === every.dataset.all); ask(part, w, s.id, w.set[s.id].length === s.items.length ? [] : s.items.map(i => i.id)); }
       if (!one || isOff(one)) return;
       const s = w.sections.find(s => s.id === id), item = s.items.find(i => String(i.id) === one.value), now = w.set[id];
@@ -125,6 +125,6 @@ define(PART, {
       if (isOrder(s)) ask(part, w, id, { id: item.id, way: now.id === item.id && item.ways?.length > 1 ? 1 - now.way : 0 });
       else ask(part, w, id, s.items.map(i => i.id).filter(i => i === item.id ? !now.includes(i) : now.includes(i)));
     },
-    keydown(e, root) { const group = partOf(e, PART) && e.target.closest?.('[data-items]'); if (group) arrows(e, group, root, { items: '[data-el="item"]', state: 'aria-pressed', many: true, upDown: true }); },
+    keydown(e, root) { const group = partOf(e, PART) && e.target.closest?.('[data-items]'); if (group) arrows(e, group, root, { items: '[data-item]', state: 'aria-pressed', many: true, upDown: true }); },
   },
 });

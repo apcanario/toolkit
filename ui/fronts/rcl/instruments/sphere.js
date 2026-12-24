@@ -12,7 +12,7 @@ export const look = {
     line(ink, 1.2, 1, () => g.arc(0, 0, R * 1.03, 0, TAU));
     const ring = 1 - 0.72 * b.dim; // with one chosen the ring steps back: the links are the lines now
     line(back, 1, ring, () => b.line(g, RING, false));
-    line(back, 1, 0.24 * b.hush, () => b.quiet(g, false));
+    line(back, 1, 0.16 * b.hush, () => b.quiet(g, false));
     if (b.links.length) line(back, 1, 0.7, () => { for (const l of b.links) b.bow(g, l, false); });
     b.dust(g, { size: 1.3, sides: 'both', colour: (q, front) => front ? ink : back, alpha: (a, i) => b.z[i] < 0 ? Math.min(1, a * 3.2) : Math.max(a, 0.24) });
     b.dots(g, { front: false, pick: i => b.named[i], paint(g, group, alpha) { g.globalAlpha = Math.min(1, alpha * 3.2); g.fillStyle = back; g.fill(); } });

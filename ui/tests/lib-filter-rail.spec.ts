@@ -26,7 +26,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await tap(page, await middleOf(page, '[data-el="rail"]'));
     await expect(list(page)).toBeVisible();
     expect(await list(page).getByRole('button', { pressed: true }).allTextContents()).toEqual(['Trees18', 'Herbs7', 'Roots0', 'Wild', 'Sown', 'NameA to Z']);
-    await tap(page, await middleOf(page, '[data-el="item"][value="herbs"]'));
+    await tap(page, await middleOf(page, '[data-item][value="herbs"]'));
     expect(await told(page)).toEqual([{ phase: 'set', section: 'groups', set: { ...ALL, groups: ['trees', 'roots'] }, of: 'filter-rail', same: true, was: ALL }]);
     await expect(item(page, 'Herbs')).toHaveAttribute('aria-pressed', 'false');
     expect(await marks(page)).toEqual(['2 on', '3', '4 on']);

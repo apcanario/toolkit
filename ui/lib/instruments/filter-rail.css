@@ -11,4 +11,4 @@
 [data-part="filter-rail"] [role="group"] > button > :is(b, em) { flex: none; font-variant-numeric: tabular-nums; } [data-part="filter-rail"] [data-items="order"] > [aria-pressed="false"] > em { visibility: hidden; }
 /* a sign for each number of a colour, for a look with few colours: clip-path: var(--sign). The same six as those of the data sphere */
 [data-part="filter-rail"] [data-role="1"] { --sign: circle(50%); } [data-part="filter-rail"] [data-role="2"] { --sign: inset(6%); } [data-part="filter-rail"] [data-role="3"] { --sign: polygon(50% 2%, 98% 90%, 2% 90%); } [data-part="filter-rail"] [data-role="4"] { --sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } [data-part="filter-rail"] [data-role="5"] { --sign: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); } [data-part="filter-rail"] [data-role="6"] { --sign: polygon(26% 4%, 74% 4%, 100% 50%, 74% 96%, 26% 96%, 0 50%); }
-[data-part="filter-rail"] [data-el="item"]:not([data-role]) { --sign: circle(50%); }
+[data-part="filter-rail"] [data-item]:not([data-role]) { --sign: circle(50%); }

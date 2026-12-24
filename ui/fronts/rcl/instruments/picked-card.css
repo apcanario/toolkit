@@ -1,4 +1,4 @@
-/* rcl, the picked card: the source of the part. A plate on the ground with one hairline round it; the square of its group stands before the typed kind, the name is thin and large, and the tags are typed.
+/* rcl, the picked card: a plate on the ground with one hairline round it; the square of its group stands before the typed kind, the name is thin and large, and the tags are typed.
    From the parts of this look: ../components.css, "Card" (.peek, .k, .h, .mu), .sq (the square of a colour), "Button" (.btn, .pri). */
 .pk { --r1: var(--a3); --r2: var(--a1); --r3: var(--a2); --r4: var(--a6); --r5: var(--a8); --r6: var(--a4); }
 [data-role="1"] { --c: var(--r1); } [data-role="2"] { --c: var(--r2); } [data-role="3"] { --c: var(--r3); } [data-role="4"] { --c: var(--r4); } [data-role="5"] { --c: var(--r5); } [data-role="6"] { --c: var(--r6); }

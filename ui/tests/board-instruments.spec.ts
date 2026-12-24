@@ -32,7 +32,7 @@ const tones = (page: Page) => page.evaluate(() => Math.round((window as any).ton
 const theme = (page: Page, name: string) => page.locator(`#themes [value="${name}"]`);
 const near = (page: Page) => page.locator('#instruments').evaluate(e => e.scrollIntoView({ block: 'start' }));
 const fields = (page: Page) => page.locator('#played [data-el="field"]');
-const ALL = ['handpan', 'touch-pad', 'harmony-pad', 'dial', 'number-drag', 'fader', 'step-grid', 'queued-switch', 'sphere', 'thread'], PADS = ALL.slice(1, 3), DIALS = ALL.slice(3, 6);
+const ALL = ['handpan', 'touch-pad', 'harmony-pad', 'dial', 'number-drag', 'fader', 'step-grid', 'queued-switch', 'sphere', 'thread', 'sphere-swap', 'picked-card', 'filter-rail'], PADS = ALL.slice(1, 3), DIALS = ALL.slice(3, 6);
 /** What is dressed: the class of each instrument, in the order of the board. */
 const dress = (page: Page) => page.locator('#played [data-cell] > [data-part]').evaluateAll(all => all.map(p => p.className).join(' | '));
 const classIn = (look: string, name: string) => JSON.parse(readFileSync(new URL(`site/${look}/look.json`, OUT), 'utf8')).instruments[name].html.match(/^<div data-el="[\w-]+" class="([^"]*)"/)![1] as string;
@@ -65,7 +65,7 @@ for (const width of [390, 1440]) test(`a group after the standard parts; each lo
     // each has its own root, and in it the styles of the look and of itself alone: a class of one pad is no rule for the other
     // (what is out of sight is dressed a moment later, and two looks can have one class for a tile: so it is asked again)
     const own = () => page.locator('#played [data-cell]').evaluateAll(all => { const own = all.map(c => (c.getRootNode() as ShadowRoot).adoptedStyleSheets.map(s => [...s.cssRules].map(r => r.cssText).join(''))); return [own.length, new Set(own.map(s => s.length)).size, new Set(own.flat()).size - own[0].length]; });
-    await expect.poll(own, `${look}: one sheet of each is its own, and the three layouts of the dial have one`).toEqual([10, 1, 7]);
+    await expect.poll(own, `${look}: one sheet of each is its own, and the three layouts of the dial have one`).toEqual([13, 1, 10]);
     for (const pad of PADS) {
       const found = await surface(page, pad).evaluate((s: HTMLElement) => {
         s.scrollIntoView({ block: 'center' }); // the bar of a phone lies over the foot of the page
@@ -382,18 +382,53 @@ test('less motion: a hit and a finger on the board move nothing from place to pl
   }
 });
 
+for (const [part, name] of [['sphere-swap', 'Sphere swap'], ['picked-card', 'Picked card'], ['filter-rail', 'Filter rail']] as const) test(`the ${name.toLowerCase()} in all looks: each tile is its look, and works alone; one mode for all, and the way back`, async ({ page }) => {
+  await page.goto(`${FILE}?theme=wado&mode=light`);
+  await near(page);
+  await page.getByRole('button', { name: `${name} in all looks` }).click();
+  await expect(page.locator(`#compare-list > li > .one [data-part="${part}"]`)).toHaveCount(LOOKS.length);
+  expect(await page.locator('#compare-list > li > .one').evaluateAll((all, part) => all.map(e => e.shadowRoot!.querySelector(`[data-part="${part}"]`)!.className), part)).toEqual(LOOKS.map(look => classIn(look, part)));
+  const third = page.locator('#compare-list > li').nth(3), others = (selector: string) => page.locator('#compare-list > li').evaluateAll((all, selector) => all.flatMap((li, i) => li.querySelector('.one')!.shadowRoot!.querySelector(selector) ? [i] : []), selector);
+  await third.scrollIntoViewIfNeeded();
+  if (part === 'sphere-swap') {
+    await expect(third.locator('[data-el="to"]')).toHaveText('Kitchen');
+    await third.locator('[data-el="swap"]').click();
+    await expect(third.locator('[data-el="to"]')).toHaveText('Garden');
+    expect(await others('[data-at="kitchen"]')).toEqual([3]);
+  } else if (part === 'picked-card') {
+    const first = await third.locator('[data-el="name"]').textContent();
+    await third.locator('[data-el="tag"]:visible').first().click();
+    await expect(third.locator('[data-el="name"]')).not.toHaveText(first!);
+    await third.locator('[data-el="back"]').click();
+    await expect(third.locator('[data-el="empty"]')).toBeVisible();
+    await expect(third.locator('[data-el="name"]'), 'a tile is not left empty').toHaveText(first!, { timeout: 4000 });
+  } else {
+    await third.locator('[data-el="rail"]').click();
+    await third.locator('[data-item][value="herbs"]').click();
+    expect(await others('[data-el="marks"] > :not([data-on])')).toEqual([3]);
+    await page.keyboard.press('Escape'); // the list first, then the view
+    await expect(third.locator('[data-el="list"]')).toBeHidden();
+    await expect(page.locator('#compare')).toBeVisible();
+  }
+  await page.locator('#mode').click();
+  expect(new Set(await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => (e as HTMLElement).dataset.mode)))).toEqual(new Set(['dark']));
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: `${name} in all looks` })).toBeFocused();
+});
+
 /** The contrast of each word in the group: its colour against what is behind it, in the middle of all its points. The words are taken away for the picture: they can lie on glass, on a flame or on a drawing. */
 const words = async (page: Page) => {
   // a tile out of view is not painted, also not in a picture of the full page: so the window is as high as all of them
-  await page.setViewportSize({ width: page.viewportSize()!.width, height: 4200 });
+  await page.setViewportSize({ width: page.viewportSize()!.width, height: 6000 });
   await page.waitForTimeout(1200); // each is dressed, and esc has its colours
   const list = await page.locator('#played').evaluate(host => [...host.shadowRoot!.querySelectorAll('div')].flatMap(d => d.shadowRoot ? [...d.shadowRoot.querySelectorAll('[data-el]')] : []).flatMap(e => {
+    if (e.dataset.el === 'said') return []; // for a screen reader: nobody sees it
     if (![...e.childNodes].some(n => n.nodeType === 3 && (n as Text).data.trim())) return [];
     const range = document.createRange(), s = getComputedStyle(e); range.selectNodeContents(e); const r = range.getBoundingClientRect(), size = parseFloat(s.fontSize);
     // letters that are cut out of a gradient have no colour of their own
     return r.width < 2 || /, 0\)$/.test(s.color) ? [] : [{ name: `${e.closest('[data-cell]')!.getAttribute('data-cell')} "${e.textContent!.trim()}" ${size.toFixed(1)}px`, size, large: size >= 24 || (size >= 18.66 && +s.fontWeight >= 700), color: s.color, x: r.x, y: r.y, w: r.width, h: r.height }];
   }));
-  expect(list.filter(w => w.y < 0 || w.y + w.h > 4200), 'all of them are in the picture').toEqual([]);
+  expect(list.filter(w => w.y < 0 || w.y + w.h > 6000), 'all of them are in the picture').toEqual([]);
   await page.locator('#played').evaluate(host => { for (const d of host.shadowRoot!.querySelectorAll('div')) if (d.shadowRoot) { const s = new CSSStyleSheet(); s.replaceSync('* { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; transition: none !important; }'); d.shadowRoot.adoptedStyleSheets = [...d.shadowRoot.adoptedStyleSheets, s]; } });
   await page.locator('#bar').evaluate(bar => { bar.style.visibility = 'hidden'; }); // it stands over the page
   const shot = (await page.screenshot({ scale: 'css' })).toString('base64');
