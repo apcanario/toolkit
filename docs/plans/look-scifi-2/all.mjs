@@ -6,17 +6,21 @@ import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const HERE = dirname(fileURLToPath(import.meta.url)), FILE = 'file://' + join(HERE, '../../../ui/gallery/out/switchboard.html'), browser = await chromium.launch({ executablePath: process.env.VERIFY_CHROMIUM });
 const sides = await Promise.all(['dark', 'light'].map(async mode => {
-  const page = await browser.newPage({ viewport: { width: 390, height: 1000 }, deviceScaleFactor: 2 }), out = [];
+  const page = await browser.newPage({ viewport: { width: 390, height: 1000 }, deviceScaleFactor: 2 }), out = []; // the parts, the group Form, the instruments
   await page.goto(`${FILE}?theme=scifi&mode=${mode}`);
   await page.evaluate(() => document.fonts.ready);
   await page.addStyleTag({ content: '#bar { visibility: hidden !important; }' });
+  // the instruments are put in by a script: wait for the last one
+  await page.waitForSelector('#played [data-cell="thread"]', { state: 'attached' });
   await page.waitForTimeout(800);
-  const cells = await page.evaluateHandle(() => { const o = [], walk = r => { for (const e of r.querySelectorAll('*')) { if (e.shadowRoot) walk(e.shadowRoot); if (e.matches('.air')) o.push(e); } }; walk(document); return o; });
+  const cells = await page.evaluateHandle(() => { const o = [], walk = r => { for (const e of r.querySelectorAll('*')) { if (e.shadowRoot) walk(e.shadowRoot); if (e.matches('[data-cell]')) o.push(e); } }; walk(document); return o; });
   const count = await cells.evaluate(c => c.length);
   for (let i = 0; i < count; i++) {
-    const cell = (await cells.evaluateHandle((c, i) => c[i], i)).asElement();
-    await cell.evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
-    await page.waitForTimeout(i < 12 ? 40 : 350);
+    const host = (await cells.evaluateHandle((c, i) => c[i], i)).asElement();
+    await host.evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.waitForFunction(e => e.querySelector('.air'), host); // an instrument is dressed when it comes near the window
+    const cell = await host.$('.air');
+    await page.waitForTimeout(i < 16 ? 60 : 350);
     const note = await cell.$('.hn-field:nth-of-type(4)');
     if (note) { await note.hover(); await page.mouse.down(); await page.waitForTimeout(90); }
     const box = await cell.boundingBox();
