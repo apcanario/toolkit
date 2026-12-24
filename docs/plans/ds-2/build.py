@@ -64,7 +64,7 @@ def dress(bare: str, look: str) -> tuple[str, str]:
         if place[1].get("class"):
             attrs["class"] = place[1]["class"]
         drawn = any(is_el(c) and not name_of(c) for c in place[2])
-        own = [c for c in el[2] if name_of(c) == "data" or (is_el(c) and not has_el(c) and c[0] != "i") or (not is_el(c) and c.strip() and not (drawn and "aria-label" in el[1] and len(c.strip()) == 1))]
+        own = [c for c in el[2] if (is_el(c) and not has_el(c) and c[0] != "i") or (not is_el(c) and c.strip() and not (drawn and "aria-label" in el[1] and len(c.strip()) == 1))]
         if any(map(is_el, own)):  # the space between two of them is a word space
             own = [c for c in el[2] if c in own or not is_el(c)]
         return [el[0], attrs, own + fill(place[2], el)]
@@ -121,7 +121,11 @@ class Page:
                 self.modules.append(pan.module(own / f"{drawing}.js", f"{look.name}_{key(part)}"))
                 self.wear.append(f'"{look.name} {part}": [${key(part)}.wear, ${look.name}_{key(part)}.look]')
         # the handpan has a place for the middle and one for the ring: the page of I1 knows them
+        # the data of a part that draws data stands in the example, and no look has a place for it: it goes in as it is
+        data = re.search(r'<script type="application/json" data-el="data">.*?</script>\n?', markup, flags=re.S)
+        markup = markup.replace(data[0], "") if data else markup
         tile, rest = (pan.dress(markup, line), "") if part == "handpan" else dress(markup, line)
+        tile = f"{tile[:tile.rindex('</div>')]}{data[0].strip()}</div>" if data else tile
         return (f'<figure><figcaption>{look.name}</figcaption><div class="host" data-part-of="{part}" data-look="{look.name}" data-sheets="{" ".join(names)}"><template shadowrootmode="open">'
                 f'<div class="tile-of">{tile}</div>{f"""<div class="rest">{rest}</div>""" if rest else ""}</template></div></figure>')
 

@@ -6,12 +6,12 @@
 - `ui/take.py` brings the parts that a part is made of. `"drawn_in"` in a contract: one drawing file of a look for more than one part.
 - On the switchboard: four more instruments, with invented tasks (`ui/gallery/board_tasks.js`). A site that copies the board needs `board_tasks.js` with the other files of the board.
 - The switchboard: a change of look leaves out the tiles that nobody sees until they have their look, and a tile behind the bar at the foot of a phone is one of them. In Safari a tile of an instrument keeps the focus in a change of look.
-- The guides: lines in `which.md`, hands in `prove.mjs` and a place on `docs/plans/ds-2/guides.html` for the four and for sphere and thread. choice, disclosure and pager name the new parts.
+- The guides: lines in `which.md`, hands in `prove.mjs` and a place on `docs/plans/ds-2/guides.html` for the four. choice, disclosure and pager name the new parts.
 - `docs/plans/i9/handbook.html`: the page for the phone. `docs/plans/i9/faults.mjs`: planted faults, each found (`faults.txt`).
 
 ## 2026-12-24 — Step I7: the data sphere and the timeline thread (no version)
 - `ui/lib/instruments/sphere.js` and `thread.js`, with layout, contract and bare markup, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. What the ball is in each look: part 10 of `docs/plans/2026-12-23-components.md`.
-- The guides of the two, with examples that start themselves when they are copied. The cases that they name: `docs/plans/i7/cases.md`.
+- The guides of the two, with examples that start themselves when they are copied. The cases that they name: `docs/plans/i7/cases.md`. Both are in `docs/plans/ds-2/which.md` and on the page of all guides.
 - On the switchboard: two more instruments, with the data of a garden (`ui/gallery/board_data.js`). A site that copies the board needs `board_data.js`, `board_build.py`, `board_instruments.js`, `board_compare.js` and `board.json` together.
 - `docs/plans/i7/world.html`: the page for the phone. `docs/plans/i7/faults.mjs`: planted faults, each found.
 

@@ -29,8 +29,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | types words | field |
 | sees one thing, with a title and some words | card |
 | looks for one line in a list | row |
-| looks round a cloud of linked things | sphere |
-| goes through what happened, year by year | thread |
+| goes from one thing to what is linked to it | sphere |
+| goes down many years in order | thread |
 | does a thing from a list of recipes, repairs or lessons, step by step | task-cards |
 | sees who does what, and how hard it is for each | role-rows |
 | makes a long list short with several conditions at the same time | facets |
@@ -58,12 +58,12 @@ Ask the question. The first answer is the part at the left.
 | disclosure, tabs | Can all of it be closed, or all of it be open? | disclosure | tabs: one panel always shows |
 | field, dial | Does a person know the value and write it? | field | dial (as `dial:number`): it is found by ear or by eye |
 | meter, slider | Does the app alone change it? | meter | slider: a person sets it |
+| sphere, thread | Is it about what is linked to what? | sphere | thread: it is about when |
 | handpan, touch-pad | Is each place one note with a name? | handpan | touch-pad: the pitch goes smoothly, or a finger holds two values |
 | task-cards, disclosure | Does each one have steps, a length or a level? | task-cards: it says them while it is closed | disclosure: one text that folds |
 | task-cards, ladder | Is any order right? | task-cards | ladder: one comes after the other, and a person stands on one of them |
 | facets, choice | Are there several groups at the same time, over a long list? | facets: each choice says how many are left | choice: one group, with two to five values |
 | ladder, pager | Must all stages be in view, and the place where one stands? | ladder | pager: one page at a time, now |
-| sphere, thread | Is it the point what is linked to what? | sphere | thread: the dates are the point |
 
 ## Nothing here for it
 
