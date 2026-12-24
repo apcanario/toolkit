@@ -11,7 +11,6 @@
 - Not seen: a real phone, a screen reader, a pen, Firefox; the sound was counted, not heard.
 
 **How somebody else installs the library (2026-12-24, step DS-5a):** `ui/docs/pages/install.md`, page `docs/plans/ds-5a/install.html`. No tag, nothing released.
-- With Pedro's yes: `git apply docs/plans/ds-5a/ci.patch` (a note on a pull request that changes a contract).
 - A new part: its line in `HELD` of `ui/docs/access.mjs`, then `node ui/docs/access.mjs`; and the browser table again (the head of `ui/docs/browsers.mjs`). Until then its cells are empty, and no test is red. The five parts of I7 and LIB-R are in both; no test holds less motion for bloom and strip.
 - The first version: the top of `ui/files.py`. The page says "There is no version yet" until then: take the note out. The changelog of the library alone, the name and the source of each font are open (rest of DS-5).
 - The template has a second way to put a look in a page (`take_look` in `template/tasks.py`). `take.py --look` could take its place.
