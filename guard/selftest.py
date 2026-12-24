@@ -64,9 +64,9 @@ print("\\n".join(f for f in files[n - 1::of] if not (flag and scenario == "shard
 def flow(scenario="green"):
     text = FLOW.read_text(encoding="utf-8")
     fixture = f"\n      - name: The checkout becomes a made-up repo\n        run: python3 guard/selftest.py fixture {scenario}\n"
-    assert text.count(CHECKOUT) == 3 and "\nname: gate\n" in text and "  group: gate-$" in text and "  pull_request:\n" in text
+    assert text.count(CHECKOUT) == 3 and "\nname: gate\n" in text and text.count("  group: gate-p") == 2 and "  pull_request:\n" in text
     text = text.replace(CHECKOUT, CHECKOUT + fixture).replace("\nname: gate\n", f"\nname: gate selftest {scenario}\n")
-    text = text.replace("  group: gate-$", f"  group: gate-selftest-{scenario}-$")
+    text = text.replace("  group: gate-p", f"  group: gate-selftest-{scenario}-p")
     text = text.replace("  pull_request:\n", "  pull_request:\n    paths: [\"guard/**\", \"gate/**\", \".github/workflows/gate-selftest*.yml\"]\n")
     if scenario == "slow":
         text = text.replace("timeout-minutes: 45\n    strategy", "timeout-minutes: 2\n    strategy")

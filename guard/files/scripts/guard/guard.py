@@ -27,6 +27,7 @@ LOCK = ".agent/guard.lock"
 LIMIT = 60          # seconds for one local verify; CI has the job's own time limit
 TRIES = 3           # Stop: verify runs before it lets go
 SLOW, TOO_SLOW = 600, 1200    # seconds from the start of `plan` to the end of `gate`: a warning, a failure
+SPLIT_PAYS = 300              # SAVES of gate.py
 NOT_SOURCE = ("docs/", "backlog/", "portfolio/", ".agent/", ".agents/", ".claude/", ".github/", "scripts/guard/",
               ".copier-answers.yml", ".gitleaks.toml", ".gitleaksignore")     # files that no build reads
 MISSING = "packages missing"
@@ -590,6 +591,9 @@ def timings(seconds):
             name = re.sub(r"^unit-\d+-of-\d+$", "unit", name.removeprefix("gate: "))
             last[name] = round(last.get(name, 0) + secs)
         print("guard: measured, for [split.seconds] of .agent/gate.toml: " + ", ".join(f'"{n}" = {s}' for n, s in last.items()))
+        if "GATE_PLAN" not in os.environ and sum(last.values()) - max(last.values()) > SPLIT_PAYS:       # the workflow with one job
+            print("::notice title=gate-split::These tests are long enough for more than one machine: write the numbers above in "
+                  "[split.seconds] of .agent/gate.toml, then run guard/install.py of the toolkit (gate/README.md)")
     data = {"total": seconds["total"] + work, "steps": {**steps, **parts}}
     (state_dir() / "seconds.json").write_text(json.dumps(data), encoding="utf-8")
 
@@ -608,7 +612,7 @@ def waited(now):
     fresh = start and os.environ.get("PLAN_ATTEMPT") == os.environ.get("GITHUB_RUN_ATTEMPT")
     work = (plan if fresh else 0) + max(parts, default=0) + own
     total = max(work, now - start) if fresh else work
-    return total, work, plan + sum(parts) + own, len(parts) + 2
+    return total, work, plan + sum(parts) + own, len(parts) + (2 if "PLAN_TOOK" in os.environ else 1)
 
 
 def time_job():
