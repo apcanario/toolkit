@@ -351,7 +351,7 @@ All four come from the handbook of karate (`wado-ryu`, public), and are for anyb
 | portfolio | a row of the index | the bar of a map | the scale of a map, and the orange plate of a peak | `design/theme.css:900-908`, `:397-459`, `tools/topo.py:600-625` |
 | rcl | a row between hairlines | a disc on the thread | bodies on a thread, the red one is now | its own parts, "Choice", "Row", "Disclosure", "Tabs" |
 | minimal | a rule and a name | a square | a bar and squares | its parts "Disclosure", "Choice", "Slider" |
-| fantasy | a slab of stone | a boss of brass, or its hole | the rope with its bosses; now is the flame | its parts "Disclosure", "Slider", "Tabs" |
+| fantasy | a lid with its cut; open, the text lies deep under it | a small arch, full of ink or one line | one long cut down the margin, open as far as one has come, with stamps on it; now is the round cut with the lamp | its parts "The cut", "Disclosure", "Choice", "Toast" |
 | scifi | a pane, and the lock on the open one | a beam, each one higher | a beam with rings | its parts "Disclosure", "Three panes", "Slider", "Pager" |
 | eightbit | a sign on the wall | a window with its light | the storeys of a house; the door is where one stands | its parts "Disclosure", "The slot", "Choice", "Row" |
 
@@ -385,7 +385,7 @@ What is decided, and is the same in each look:
 | portfolio | the key map in the corner; a band between two rules with the orange block; the legend of the map | `tools/topo.py:640`, `:600-625`, `design/theme.css:200-219`, `:359-373`, `tools/build.py:566` |
 | rcl | the same ball far off, with its ring; a plate with one hairline; a square for each group | its own parts: "The sphere", "Card", "Button", "Choice", "Row" |
 | minimal | small beside large; one word in the large size over a black block; a full or an empty sign | its own parts: "What one presses", "Card", "Choice" |
-| fantasy | a small carved ball; a slab that stands out, with a brass line round the first action; studs in a groove | its own parts: "Button", "Card", "Slider", "Sheet" |
+| fantasy | the same globe, far off, with fewer lines; a card of heavier paper with the line of the press, its first action in ink; the signs of the groups on a plate, a line for one that is away | its own parts: "The cut", "A plate", "Card", "Row", "Sheet" |
 | scifi | a second shell over its lamp; a panel with the corners of the lock; signs of light in a pane | its own parts: "Three panes", "Sheet", "Choice" |
 | eightbit | a house at the end of the street; a window with a stepped top; lamps, and windows with the light on | its own parts: "The slot", "Button", "Sheet" |
 
@@ -419,7 +419,7 @@ One CSS file for each look, `<look>/instruments/book.css`, no script. The rule o
 | portfolio | heavy capitals over black rules | orange with a thick foot |
 | rcl | thin letters on hairlines | the red point |
 | minimal | one face in two sizes | a black block |
-| fantasy | slabs of stone; no serpent, no rope | the fire behind it, and a point |
+| fantasy | prints: the edge of a plate pressed in bone paper; light under a word that was found | the cut of its plate is open |
 | scifi | panes of glass; no ring, no bracket | a brighter pane with a beam at its foot |
 | eightbit | signs on the wall; nobody looks out of a window | the lamp and a square |
 
@@ -446,7 +446,7 @@ All five come from an app that is not public; the descriptions that they were bu
 | portfolio | a black plate | the bar of a map | the cross of a peak | `tools/topo.py:600-625`, `design/theme.css:359-373` |
 | rcl | a circle of one line | the thread with the red body | a disc goes along its line | its own parts, "Choice", "Tabs" |
 | minimal | a black square | the bar, and larger letters | a bar grows, in the colour of the hand | its parts "Slider", "What one presses" |
-| fantasy | a boss of brass | a rope | a flame | its parts "Slider", "Tabs", "Row" |
+| fantasy | a small seal of paper | an open cut at its side, on a plate | a piece of the light goes along its cut | its parts "The cut", "A plate", "Row", "Sheet", "Toast" |
 | scifi | a ring | a beam, in the brackets of the lock | a ring turns | its parts "Slider", "Three panes", "Pager" |
 | eightbit | a window with its light | the storeys of a house, with light behind it | the light in a window goes on and off | its parts "The slot", "Disclosure" |
 
