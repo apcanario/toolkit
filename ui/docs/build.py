@@ -1,0 +1,586 @@
+#!/usr/bin/env python3
+"""The documentation site of the library, made from what is there: contracts, guides, examples, looks, engines and the changelog.
+
+    python3 ui/docs/build.py [FOLDER]        writes the site (ui/docs/out/site when no folder is named)
+    python3 ui/docs/build.py --ui <ui>       from another copy of ui/: a pinned one, or a test
+
+A new part, guide, look, engine or page in pages/ comes in with no change here. How it works, and the form of a page by hand: README.md.
+Python 3.11 and the standard library, no Node. A site with a frame of its own calls `write_site(ui, out)`: every address in it is relative.
+"""
+import argparse
+import importlib.util
+import inspect
+import json
+import re
+import shutil
+import sys
+from dataclasses import replace
+from html import escape
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from blocks import Box, Code, Fold, H, Link, List, Live, P, Pre, Quiet, Strong, Table, Terms, Views, begin, html, markdown, plain, read, said, slug, words  # noqa: E402
+
+REPO = "https://github.com/apcanario/toolkit"
+TITLE, CLAIM = "The library", "Parts that no standard kit has, each in many looks."
+FOLDERS = {"instruments": "Instruments", "parts": "Standard parts"}  # of ui/lib/, in the order of the site
+BY_HAND = {"foundations": "Foundations", "install": "Install", "make-a-look": "Make a look"}  # pages/<name>.md; one that is missing says so
+# the keys of a contract, and what the page calls them. One that is not here comes with its own name, under Elements
+NAMES = {"elements": "Elements", "opener": "What opens it", "layout": "Layout", "states": "States", "events": "Events", "calls": "Calls", "gestures": "Gestures", "release": "When a finger goes up", "rule": "The rule", "browser": "What the browser does",
+         "sets": "The library writes", "controlled": "When your app draws the state (data-controlled)", "front_draws": "A look draws", "library_never": "The library never", "also": "It is also"}
+TABS = [("Elements", None), ("States", ["states"]), ("Events", ["events", "calls"]), ("Rules", ["library_never", "sets", "controlled", "front_draws"])]
+ELSEWHERE = {"part", "source", "keys", "gestures"}  # shown in another place of the page
+NOT_WRITTEN = "The guide of this part is in work. What it does is complete below: it comes from its contract."
+
+
+def board_of(ui: Path):
+    """ui/gallery/board_build.py of that copy, with the two files that it loads by their names. It leaves no name behind, so another copy can be loaded after it."""
+    names, path = ("board_build", "board_still", "board_foundations"), list(sys.path)
+    was = {n: sys.modules.pop(n) for n in names if n in sys.modules}
+    try:
+        spec = importlib.util.spec_from_file_location(names[0], ui / "gallery" / "board_build.py")
+        module = sys.modules[names[0]] = importlib.util.module_from_spec(spec)
+        sys.path.insert(0, str(ui / "gallery"))
+        spec.loader.exec_module(module)
+    finally:
+        sys.path[:] = path
+        for n in names:
+            sys.modules.pop(n, None)
+        sys.modules.update(was)
+    return module
+
+
+def pretty(name: str) -> str:
+    return name.replace("-", " ").capitalize()
+
+
+# ---- reading ---------------------------------------------------------------------------------------------------------------------------
+
+class Part:
+    def __init__(self, name: str, folder: Path, kit, board, order: list):
+        self.name, self.word, self.group, self.folder = name, pretty(name), folder.name, folder
+        self.contract = json.loads((folder / f"{name}.json").read_text("utf-8"))
+        guide = folder / f"{name}.guide.json"
+        self.guide = json.loads(guide.read_text("utf-8")) if guide.exists() else None
+        self.bare = (folder / f"{name}.html").read_text("utf-8").strip() if (folder / f"{name}.html").exists() else ""
+        self.examples = [{**e, "code": (folder / e["markup"]).read_text("utf-8").strip()} for e in (self.guide or {}).get("examples", [])]
+        # what the page shows live: the part itself, or each instrument that is made of it; a meter is seen in the fader
+        played = {n: kit.parts_of(board.ui, n) for n in board.played}
+        self.played = [n for n, of in played.items() if of[0] == name] or [n for n, of in played.items() if name in of]
+        self.on_board = name in board.bare
+        self.place = order.index(name) if name in order else len(order)
+
+    @property
+    def page(self) -> str:
+        return f"parts/{self.name}.html"
+
+    @property
+    def one(self) -> str:
+        return (self.guide or {}).get("is", "")
+
+    @property
+    def state(self) -> str:
+        return self.guide["status"]["state"] if self.guide else "in work"
+
+
+def files_of(lib: Path, name: str) -> list:
+    """The files of ui/lib/ that a part needs: its script with all that it imports, and the CSS beside each. All of them are in what ui/take.py brings: a test holds that."""
+    found, wait = [], [f for f in (f"{name}.js", f"instruments/{name}.js") if (lib / f).exists()]
+    while wait:
+        file = wait.pop(0)
+        if file not in found:
+            found.append(file)
+            wait += [(lib / file).parent.joinpath(m).resolve().relative_to(lib.resolve()).as_posix() for m in re.findall(r"^(?:import|export)\b[^'\n]*'(\.[^']+\.js)'", (lib / file).read_text("utf-8"), flags=re.M)]
+    css = ["lib.css"] + (["instruments/instruments.css"] if any(f.startswith("instruments/") for f in found) else []) + [f[:-3] + ".css" for f in found if (lib / f"{f[:-3]}.css").exists()]
+    return sorted(found, key=lambda f: (f != "core.js", f)) + css
+
+
+def changelog(ui: Path) -> list:
+    """The entries that speak of the library: [{ date, title, lines }], the newest first. ui/CHANGELOG.md when the library has one of its own."""
+    file = next((f for f in (ui / "CHANGELOG.md", ui.parent / "CHANGELOG.md") if f.exists()), None)
+    out = []
+    for text in re.split(r"^## ", file.read_text("utf-8"), flags=re.M)[1:] if file else []:
+        head, _, body = text.partition("\n")
+        m = re.match(r"(?:\[?v?[\d.]+\]? *[—-] *)?(\d{4}-\d\d-\d\d)(?: *[—-] *(.*))?$", head.strip())
+        lines = [re.sub(r"\s*\n\s*", " ", x).strip() for x in re.split(r"^- ", body, flags=re.M)[1:]]
+        if m and (file.parent == ui or re.search(r"\bui/(?:lib|fronts|concepts|gallery|take|docs|guide)", body)):
+            title = re.sub(r"\s*\(no version\)$", "", m[2] or head.strip())
+            out.append({"date": m[1], "title": re.sub(r"^(?:Steps?|After step) [^:]*: *", "", title), "lines": lines})
+    return [{**e, "title": e["title"][:1].upper() + e["title"][1:]} for e in out]
+
+
+def named_in(entry: dict, part: Part) -> bool:
+    """A standard part has the name of a common word: then only its file, or its name as code, counts."""
+    text, name = " ".join([entry["title"], *entry["lines"]]), re.escape(part.name)
+    return bool(re.search(rf"`{name}`|\b{name}\.(?:js|json|html|css)\b", text) or part.group == "instruments" and re.search(rf"\b{name.replace(chr(92) + '-', '[ -]')}s?\b", text, flags=re.I))
+
+
+class Library:
+    """All that the pages are made of."""
+
+    def __init__(self, ui: Path):
+        self.ui, self.lib, self.kit = ui, ui / "lib", board_of(ui)
+        board = self.kit.read(ui, check=False)
+        # a look that a person can take comes first: the pages are dressed in it, and the board begins with the first one
+        self.first = next((k for k in board.looks.values() if k.invented), next(iter(board.looks.values())))
+        self.board = replace(board, looks={self.first.name: self.first, **board.looks})
+        order = [*dict.fromkeys(self.kit.parts_of(ui, n)[0] for n in self.board.played), *self.board.bare]
+        self.parts = sorted((Part(f.stem, self.lib / g, self.kit, self.board, order) for g in FOLDERS for f in sorted((self.lib / g).glob("*.json")) if not f.name.endswith(".guide.json")),
+                            key=lambda p: (list(FOLDERS).index(p.group), p.place, p.name))
+        self.by = {p.name: p for p in self.parts}
+        engines = next((f for f in (ui / "engines", ui.parent / "engines") if f.is_dir()), None)
+        self.engines = [json.loads(f.read_text("utf-8")) for f in sorted(engines.glob("*/*.json")) if f.stem == f.parent.name] if engines else []
+        self.changes = changelog(ui)
+        by_hand = next(f for f in (ui / "docs" / "pages", HERE / "pages") if f.is_dir())
+        pages = {f.stem: f.read_text("utf-8") for f in sorted(by_hand.glob("*.md"))}
+        self.skill = pages.pop("skill")
+        self.pages = {n: pages.pop(n, None) for n in BY_HAND} | pages
+        # who sends a person to a part: { part: [(from, the line of not_when)] }
+        self.sent = {}
+        for p in self.parts:
+            for line in (p.guide or {}).get("not_when", []):
+                self.sent.setdefault(line["instead"].split(":")[0], []).append((p, line))
+
+    def of(self, group: str) -> list:
+        return [p for p in self.parts if p.group == group]
+
+
+# ---- the pieces of a page ----------------------------------------------------------------------------------------------------------------
+
+def instead(lib: Library, name: str, up: str) -> list:
+    """Where `instead` sends a person: words, and a link when it is a part."""
+    if name == "none":
+        return ["Nothing here"]
+    if name.startswith("native:"):
+        return ["The native ", Code("<" + name[7:].replace("[", " ").rstrip("]") + ">")]
+    part, _, form = name.partition(":")
+    if part not in lib.by:
+        return [pretty(part)]
+    return [Link(f"{lib.by[part].word}: {form}" if form else lib.by[part].word, f"{up}parts/{part}.html" + ("#forms" if form else ""))]
+
+
+def seen(line: str) -> list:
+    """The source of a case. A file of an app is a link to it at that commit."""
+    app, plan, aria = re.fullmatch(r"([\w.-]+) (\S+): (.+), at ([0-9a-f]{7,40})", line), re.fullmatch(r"(docs/plans/\S+\.md), (.+)", line), re.fullmatch(r"WAI-ARIA pattern (\S+)", line)
+    if app:
+        return ["Seen in ", Link(f"{app[1]} {app[2]}", f"https://github.com/apcanario/{app[1]}/blob/{app[4]}/{app[2]}"), ": ", *said(app[3])]
+    if plan:
+        return ["Seen in ", Link(plan[1].split("/")[-1], f"{REPO}/blob/main/{plan[1]}"), ", ", *said(plan[2])]
+    if aria:
+        return ["A pattern of ", Link(f"WAI-ARIA: {aria[1]}", f"https://www.w3.org/WAI/ARIA/apg/patterns/{aria[1]}/")]
+    return ["Seen in ", *said(line)]
+
+
+def of_contract(value) -> list:
+    """A value of a contract as blocks, whatever its form is."""
+    if isinstance(value, dict):
+        return [Terms([(said(k), said(v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)) if v else "as it is") for k, v in value.items()])] if value else [P("None.")]
+    if isinstance(value, list):
+        return [List([said(v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)) for v in value])]
+    return [P(said(str(value)))]
+
+
+def contract(part: Part) -> Views:
+    c, views = part.contract, []
+    known = {k for _, keys in TABS if keys for k in keys} | ELSEWHERE
+    for name, keys in TABS:
+        blocks = []
+        for k in keys or ["elements", *(k for k in c if k not in known and k != "elements")]:
+            if k in c and (c[k] or k == "events"):
+                if NAMES.get(k) != name:
+                    blocks.append(H(4, NAMES.get(k, pretty(k.replace("_", "-")))))
+                blocks += of_contract(c[k])
+        if blocks:
+            views.append((name, blocks))
+    return Views("Contract", views)
+
+
+def lines(title: str, items: list, name: str = "", kind: str = "") -> list:
+    return [H(2, title, name), List([said(begin(i)) for i in items], kind=kind)] if items else []
+
+
+def example(part: Part, e: dict, up: str) -> list:
+    tall = 380 if part.group == "instruments" else 170  # until the example says how high it is (try.js)
+    live = (f'<figure class="live"><iframe src="{up}try/{e["markup"]}" title="Live: {escape(e["name"])}" loading="lazy" height="{tall}"></iframe>'
+            f'<figcaption><a href="{up}try/{e["markup"]}">Open it alone</a><span class="left" role="status"></span></figcaption></figure>')
+    mark = [Strong("Good. " if e["good"] else "Not so. "), *said(begin(e["why"])), "."]
+    return [Box("example" if e["good"] else "example bad", [H(3, said(begin(e["name"])), f"example-{e['markup'][:-5].replace('.', '-')}"), P(mark, "mark"),
+                Box("beside", [Live(live), Pre(e["code"], e["markup"], "html")])], "section")]
+
+
+def take_line(lib: Library, part: Part | None = None) -> list:
+    """How an app takes a part. The one place of these words: the pages and the skill have them from here."""
+    name = part.name if part else "<part> <part>"
+    clone = f"git clone {REPO}\n"
+    command = [P(["In the folder of your app, with Git and Python 3.11. The files come into ", Code("lib/"), " with a lock that names their commit."]), Pre(f"{clone}python3 toolkit/ui/take.py {name} --into lib", "Take it", "sh")]
+    if part is None:
+        return [*command, P(["Or copy the files by hand from ", Code("try/lib/"), " of this site. The page of the part names them, under \"Take it\"."])]
+    files = files_of(lib.lib, part.name)
+    if files == ["lib.css"]:
+        return [P(["This part has no script: it is markup, and a look draws it. It needs one file, ", Link("lib.css", "../try/lib/lib.css"), ", and not even that with a reset of your own."])]
+    return [*command, P("Or copy these files by hand, in the same folders. Then you have no lock."), List([[Link(Code(f), f"../try/lib/{f}")] for f in files], kind="files")]
+
+
+def stage(lib: Library, part: Part, first) -> str:
+    """The part, live in a look, with the switches of the board. The dressed markup of a standard part is in the page: it is there with no script."""
+    kit, board = lib.kit, lib.board
+    link = lambda href, more="": f'<link rel="stylesheet" href="{href}"{more}>'
+    look = f'../looks/{first.name}/look.css'
+    one = replace(board, bare={part.name: board.bare[part.name]} if part.on_board else {}, played={n: board.played[n] for n in part.played})
+    grid = re.sub(r'<h2 class="cap".*?</h2>', "", kit.grid(one, first, link("../looks/stage.css") + link(look, f' data-look="{first.name}"'), "div"), flags=re.S)
+    if not part.on_board:
+        grid = grid.replace('<div id="grid"', '<div id="grid" hidden', 1)
+    play = "" if part.on_board else re.sub(r'(<h2 id="instruments-name">).*?(</h2>)', r"\1Live\2", kit.instruments(one))
+    alone = ' class="alone"' if len(part.played) < 2 and part.name in (*part.played, *one.bare) else ""  # one tile needs no name, but for a part that is seen in another one
+    return (f'<section id="live"{alone} data-page="{part.name}" aria-label="{escape(part.word)}, live">{grid}{play}<p class="note no-script">'
+            f'{"With no script it is a picture: it does not move." if part.on_board else "This part plays with JavaScript only. All words of this page are here without it."}</p>'
+            f'<div id="bar">{kit.switches(one)}</div><p id="look-line"></p></section>')
+
+
+def part_page(lib: Library, part: Part, first) -> list:
+    g, c, up = part.guide or {}, part.contract, "../"
+    keys = c.get("keys", {})
+    shown = part.on_board or part.played
+    out = [Box("title", [H(1, part.word), P(part.state.capitalize(), f"state {slug(part.state)}")]), P(said(part.one) if g else NOT_WRITTEN, "is" if g else "note")]
+    if shown:
+        out.append(Live(stage(lib, part, first), []))
+    menu = len(out)
+    if forms := g.get("forms"):
+        out += [H(2, "Forms"), Terms([(f["name"], said(f["is"])) for f in forms])]
+    use, no = g.get("use_when", []), g.get("not_when", [])
+    if g:
+        out.append(Box("two", [
+            Box("use", [H(2, "Use it when"), List([[*said(begin(u["say"])), " ", Quiet(seen(u["seen"]))] for u in use])]),
+            Box("not", [H(2, "Not when"), List([[P(said(begin(n["say"]))), P([Strong([*(["Then: "]), *instead(lib, n["instead"], up)]), ". ", *said(begin(n["why"])), "."], "then")] for n in no])])]))
+    if sent := lib.sent.get(part.name):
+        out += [H(2, "Other parts send you here when"), List([[*said(begin(n["say"])), " ", Quiet(["Not ", Link(p.word, f"{p.name}.html"), ": ", *said(n["why"])])] for p, n in sent])]
+    if part.examples:
+        out += [H(2, "Examples"), P(["Each one runs as you copy it: alone in an empty page, with ", Code("lib/"), " beside it and no look."])]
+        for e in part.examples:
+            out += example(part, e, up)
+    if part.bare:
+        bare = Pre(part.bare, f"{part.name}.html", "html")
+        out += [Fold("The markup alone, with no script", [bare])] if part.examples else [H(2, "The markup"), P("The bare markup of the part. It does nothing until its script is there: see “Take it”."), bare]
+    out += [H(2, "Take it"), *take_line(lib, part)]
+    if g:
+        out.append(Box("two", [Box("", lines("Your app gives", g["app_gives"])), Box("", lines("Words", g["words"]))]))
+    if keys or g.get("access") or c.get("gestures"):
+        out.append(H(2, "Keys and access"))
+        if keys:
+            out.append(Table(["Key", "What it does"], [[[Code(k)], said(v)] for k, v in keys.items()]))
+        if c.get("gestures"):
+            out.append(Table(["Gesture", "What it does"], [[said(k), said(v)] for k, v in c["gestures"].items()]))
+        if g.get("access"):
+            out.append(List([said(begin(a)) for a in g["access"]]))
+    out += [H(2, "What it is made of", "contract"), contract(part)]
+    if g:
+        s, first_time = g["status"], next((e for e in reversed(lib.changes) if named_in(e, part)), None)
+        out.append(Box("two", [Box("", lines("Limits", g["limits"])), Box("", [H(2, "Status"), Terms([("State", s["state"]), ("Since", [Link(Code(s["since"]), f"{REPO}/commit/{s['since']}"), *([f", {first_time['date']}"] if first_time else [])]), ("Tested by a person with a screen reader", s["reviewed"] or "Not yet")]
+                   + ([("Beside it", [x for r in g["related"] for x in (*instead(lib, r, up), ", ")][:-1])] if g["related"] else []))])]))
+    if news := [e for e in lib.changes if named_in(e, part)]:
+        out.append(Fold("In the changelog", [List([[Strong(e["date"]), " ", *said(e["title"])] for e in news])]))
+    if c.get("source"):
+        out.append(Fold("Where it comes from", [P(said(c["source"]))]))
+    out.insert(menu, here(out))
+    return out
+
+
+def here(blocks: list) -> Live:
+    """The headings of the page, as links."""
+    found = [h for b in blocks for h in ([b] if isinstance(b, H) else [x for y in b.blocks if isinstance(y, Box) for x in y.blocks] if isinstance(b, Box) else []) if isinstance(h, H) and h.level == 2]
+    return Live('<nav class="here" aria-label="On this page">' + "".join(f'<a href="#{h.id or slug(h.text)}">{escape(plain(h.text))}</a>' for h in found) + "</nav>", [])
+
+
+def tag(p: Part) -> list:
+    return [Link(p.word, p.page)]
+
+
+def listed(lib: Library) -> list:
+    out = []
+    for g, name in FOLDERS.items():
+        rows = [[P([*tag(p), " ", Quiet(p.state)], "name"), P(said(p.one) if p.guide else "Its guide is in work.")] for p in lib.of(g)]
+        out.append(Box("listed", [H(2, name, f"all-{g}"), List(rows, kind="parts")], "section"))
+    return out
+
+
+def home(lib: Library, first) -> list:
+    kit, board = lib.kit, lib.board
+    names = {n: lib.kit.parts_of(lib.ui, n)[0] for n in board.played}
+    row = re.sub(r'(<h3 class="played-cap" slot="([\w-]+)">)(.*?)(</h3>)', lambda m: f'{m[1]}<a href="parts/{names[m[2]]}.html">{m[3]}</a>{m[4]}' if names[m[2]] in lib.by else m[0], kit.instruments(board))
+    row = re.sub(r'(<h2 id="instruments-name">).*?(</h2>)', r"\1Look at them\2", row).replace('<div id="played"', '<div id="played" data-links')
+    link = f'<link rel="stylesheet" href="looks/stage.css"><link rel="stylesheet" href="looks/{first.name}/look.css" data-look="{first.name}">'
+    grid = kit.grid(replace(board, bare={}, played={}), first, link, "div").replace('<div id="grid"', '<div id="grid" hidden', 1)
+    live = f'<section id="live" class="row" data-page="index" aria-label="The instruments, in a look">{grid}{row}<div id="bar">{kit.switches(board)}</div><p id="look-line"></p></section>'
+    ways = [[P([Link("Which part do I need?", "which.html")], "name"), P("Say what the person does, and get the part.")], [P([Link("Install", "install.html")], "name"), P("Take a part into your app.")],
+            [P([Link("Make a look", "make-a-look.html")], "name"), P("Draw all parts your way.")], [P([Link("Foundations", "foundations.html")], "name"), P("How the library, a look and an app fit together.")]]
+    looks = len(board.looks)
+    return [H(1, TITLE), P(CLAIM, "is"), P(f"Version 0: {len(lib.of('instruments'))} instruments and {len(lib.of('parts'))} standard parts, {looks} looks, light and dark. Behaviour on native HTML, for a finger, a key and a screen reader."),
+            List(ways, kind="ways"), Live(live, []), *listed(lib),
+            H(2, "Looks"), P("A playground look is drawn for the library, and yours to take. The look of an app is an example."),
+            List([[P([k.word, " ", Quiet("playground" if k.invented else "an app")], "name"), P(k.app.get("line", ""))] for k in sorted(board.looks.values(), key=lambda k: not k.invented)], kind="parts looks-list"),
+            H(2, "For agents"), List([[Link("llms.txt", "llms.txt"), ": the list of all pages"], [Link("parts.json", "parts.json"), ": each contract and guide"], [Link("SKILL.md", "SKILL.md"), ": how to choose, take, draw and check"], ["Each page as Markdown: the same address with ", Code(".md")]])]
+
+
+def which(lib: Library) -> list:
+    out = [H(1, "Which part do I need?"), P("Say what the person does. The part comes from that.", "is"),
+           Live('<div class="ask" data-part="field" data-el="field" hidden><label data-el="label" for="need">What does the person do?</label><input data-el="input" id="need" type="search" autocomplete="off" enterkeyhint="search"><p data-el="hint" id="found" role="status">Some words, such as: settings, sound, one of three</p></div>', [])]
+    for g, name in FOLDERS.items():
+        out.append(H(2, name))
+        for p in lib.of(g):
+            needs = [[*said(u["say"])] for u in (p.guide or {}).get("use_when", [])] + [[*said(begin(n["say"])), " ", Quiet(["Not ", Link(q.word, q.page), ": ", *said(n["why"])])] for q, n in lib.sent.get(p.name, [])]
+            out.append(Box("needs", [H(3, tag(p), p.name), P(said(p.one) if p.guide else NOT_WRITTEN)] + ([List(needs)] if needs else []), "section"))
+    native = {}
+    for p in lib.parts:
+        for n in (p.guide or {}).get("not_when", []):
+            if n["instead"].startswith("native:") or n["instead"] == "none":
+                native.setdefault(n["instead"], []).append((p, n))
+    if native:
+        out.append(H(2, "No part of the library"))
+        for name, all_ in sorted(native.items(), key=lambda x: (x[0] == "none", x[0])):
+            out.append(Box("needs", [H(3, instead(lib, name, "") if name != "none" else "The library has nothing for it", slug(name)), List([[*said(begin(n["say"])), " ", Quiet(["Not ", Link(p.word, p.page), ": ", *said(n["why"])])] for p, n in all_])], "section"))
+    return out
+
+
+def changes(lib: Library) -> list:
+    out = [H(1, "Changes"), P("What came into the library, the newest first.", "is")]
+    for e in lib.changes:
+        out += [Fold([Strong(e["date"]), " ", *said(e["title"])], [List([read(x)[0].text if read(x) else x for x in e["lines"]])])]
+    return out
+
+
+def by_hand(lib: Library, name: str, text: str | None) -> list:
+    if text is None:
+        return [H(1, BY_HAND[name]), P("This page is in work.", "is"), P(["Until it is here, the way that works today is in ", Link("ui/lib/README.md", f"{REPO}/blob/main/ui/lib/README.md"), ". Each part also has its own lines under “Take it”: see ", Link("all parts", "index.html"), "."], "note")]
+    blocks = read(filled(lib, text))
+    fix = lambda t: t if re.match(r"\w+:|#|//", t) else re.sub(r"\.md(?=$|#)", ".html", t) if re.fullmatch(r"(?:parts/)?[\w-]+\.(?:md|html)(?:#[\w-]*)?|(?:llms\.txt|parts\.json|SKILL\.md)", t) and t != "SKILL.md" else t if t == "SKILL.md" else f"{REPO}/blob/main/{place(t)}"
+    links(blocks, fix)
+    return blocks if any(isinstance(b, H) and b.level == 1 for b in blocks) else [H(1, BY_HAND.get(name, pretty(name))), *blocks]
+
+
+def place(to: str) -> str:
+    """A file of the repo that a page by hand names from its own folder, ui/docs/pages/."""
+    path = ["ui", "docs", "pages"]
+    for step in to.split("/"):
+        if step == "..":
+            path = path[:-1]
+        elif step != ".":
+            path.append(step)
+    return "/".join(path)
+
+
+def links(value, fix) -> None:
+    """Runs fix() on the address of each link in the blocks."""
+    if isinstance(value, Link):
+        value.to = fix(value.to)
+        links(value.text, fix)
+    elif isinstance(value, (list, tuple)):
+        for v in value:
+            links(v, fix)
+    elif hasattr(value, "__dict__"):
+        for v in vars(value).values():
+            links(v, fix)
+
+
+def filled(lib: Library, text: str) -> str:
+    """What a page by hand takes from the data: {{engines}}, {{choose}}, {{take}}."""
+    def choose():
+        rows = []
+        for p in lib.parts:
+            no = [[*said(begin(n["say"])), ": ", Strong([*instead(lib, n["instead"], "")]), ", ", *said(n["why"])] for n in (p.guide or {}).get("not_when", [])]
+            rows.append([P([Strong(tag(p)), ": ", *(said(p.one) if p.guide else ["its guide is in work"])]), *([P("Not when:"), List(no)] if no else [])])
+        return [List(rows)]
+    fill = {"engines": lambda: [List([[Link(e["name"], f"{REPO}/tree/main/engines/{e['name']}"), ": ", *said(e["what"])] for e in lib.engines])] if lib.engines else [P("None yet.")],
+            "choose": choose, "take": lambda: take_line(lib)}
+    return re.sub(r"\{\{(\w+)\}\}", lambda m: markdown(fill[m[1]]()).strip() if m[1] in fill else m[0], text)
+
+
+# ---- the frame of the site -----------------------------------------------------------------------------------------------------------------
+
+def frame(lib: Library, path: str, title: str, blocks: list, script: str, head: str = "", about: str = "") -> str:
+    up = "../" * path.count("/")
+    here = lambda to: ' aria-current="page"' if to == path else ""
+    site = [("index.html", "Parts"), ("which.html", "Which part?"), *((f"{n}.html", BY_HAND.get(n, pretty(n))) for n in lib.pages), ("changes.html", "Changes")]
+    side = "".join(f'<h2>{name}</h2><ul>{"".join(f"""<li><a href="{up}{p.page}"{here(p.page)}>{p.word}</a></li>""" for p in lib.of(g))}</ul>' for g, name in FOLDERS.items())
+    link = lambda to, name, more="": f'<a href="{up}{to}"{here(to)}{more}>{name}</a>'
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="{escape(about or CLAIM)}">
+<meta name="theme-color" content="#f4f4f4">
+<title>{escape(title)}</title>
+<link rel="icon" href="data:,">
+<link rel="alternate" type="text/markdown" href="{path.split('/')[-1][:-5]}.md">
+<link rel="stylesheet" href="{up}site.css">
+{head}<script src="{up}{script}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">To the text</a>
+<header class="top"><a class="home" href="{up}index.html">{TITLE}</a><nav aria-label="Site">{"".join(link(to, name) for to, name in site)}</nav>{link("which.html", "Search", ' class="find" data-opens="find"')}</header>
+<div class="page">
+<nav class="side" aria-label="Parts">{side}</nav>
+<main id="main" tabindex="-1">
+{html(blocks)}
+</main>
+</div>
+<footer><p>MIT licence. <a href="{REPO}">The code</a>. <a href="{path.split('/')[-1][:-5]}.md">This page as Markdown</a>.</p></footer>
+<nav class="thumb" aria-label="Site, short">{link("index.html", "Parts")}{link("which.html", "Which part?")}{link("which.html", "Search", ' data-opens="find"').replace(' aria-current="page"', "")}</nav>
+<dialog id="find" data-part="sheet" data-el="sheet" data-from="{up}">
+<header><h2 data-el="heading">Search</h2><button type="button" data-part="button" data-el="close">Done</button></header>
+<div data-el="body"><div data-part="field" data-el="field"><label data-el="label" for="query">A name, a need or a word</label><input data-el="input" id="query" type="search" autocomplete="off" enterkeyhint="go" autofocus></div><p id="count" role="status"></p><ul id="results"></ul></div>
+</dialog>
+</body>
+</html>
+"""
+
+
+def tried(e: dict, part: Part) -> str:
+    """An example alone in a page, byte for byte as a person copies it, with lib/ beside it."""
+    return (f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>{escape(part.word)}: {escape(e["name"])}</title>\n<link rel="icon" href="data:,">\n'
+            f'<style>:root {{ color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }} body {{ margin: 16px; }}</style>\n<script src="../js/try.js"></script>\n</head>\n<body>\n{e["code"]}\n</body>\n</html>\n')
+
+
+# ---- what an agent and the search read -----------------------------------------------------------------------------------------------------
+
+def parts_json(lib: Library) -> dict:
+    return {"about": f"{TITLE}. {CLAIM} Each part has its contract (what it does) and its guide (when to take it). Addresses are relative to this file.", "repo": REPO,
+            "looks": [{"name": n, "line": k.app.get("line", ""), "kind": "playground" if k.invented else "app"} for n, k in lib.board.looks.items()],
+            "parts": [{"part": p.name, "group": p.group, "page": p.page[:-5] + ".md", "files": [f"try/lib/{f}" for f in files_of(lib.lib, p.name)], "contract": p.contract, "guide": p.guide,
+                       "examples": [{"name": e["name"], "good": e["good"], "page": f"try/{e['markup']}", "code": e["code"]} for e in p.examples], "markup": p.bare} for p in lib.parts],
+            "engines": lib.engines}
+
+
+def llms(lib: Library, titles: dict) -> str:
+    row = lambda p: [Link(p.word, p.page), ": ", *(said(p.one) if p.guide else ["its guide is in work; its contract is there"])]
+    blocks = [H(1, TITLE), P([CLAIM, " Behaviour on native HTML, with no look: a look draws it, and your app gives the words, the values and the sound."], "note"),
+              P(["Begin with the need: “Which part do I need?”. Then open the page of the part. Its first good example works in an empty page when the files under “Take it” are beside it, in ", Code("lib/"), "."]),
+              H(2, "Start"), List([[Link("Which part do I need?", "which.html"), ": from what a person does to the part, with the cases where a part is wrong"], *([Link(t, n), ": ", about] for n, (t, about) in titles.items()),
+                                   [Link("SKILL.md", "SKILL.md"), ": how to choose, take, draw and check, in one file"], [Link("parts.json", "parts.json"), ": all contracts, guides and examples as data"]])]
+    for g, name in FOLDERS.items():
+        blocks += [H(2, name), List([row(p) for p in lib.of(g)])]
+    blocks += [H(2, "Optional"), List([[Link("Changes", "changes.html"), ": what came into the library, the newest first"], [Link("The code", REPO), ": the repository"]])]
+    return markdown(blocks).replace(f"\n{CLAIM}", f"\n> {CLAIM}", 1)
+
+
+def index_of(lib: Library, pages: dict) -> list:
+    """For the search: what a person can say of a page, the best first. js/page.js gives each list its weight."""
+    out = []
+    for p in lib.parts:
+        g, c = p.guide or {}, p.contract
+        needs = [plain(said(u["say"])) for u in g.get("use_when", [])] + [plain(said(n["say"])) for _, n in lib.sent.get(p.name, [])]
+        out.append({"name": p.word, "to": p.page, "is": p.one, "names": [f["name"] for f in g.get("forms", [])] + [pretty(n) for n in p.played if n != p.name] + [c.get("also", "")], "needs": needs,
+                    "words": " ".join([*c.get("elements", {}), *c.get("states", {}), *g.get("app_gives", []), *(e["name"] for e in p.examples), *g.get("words", []), *g.get("access", []), *g.get("limits", [])])})
+    for path, (title, blocks) in pages.items():
+        for b in blocks:
+            if isinstance(b, H) and b.level <= 2:
+                out.append({"name": plain(b.text), "to": path + (f"#{b.id or slug(b.text)}" if b.level == 2 else ""), "is": title if b.level == 2 else "", "names": [], "needs": [], "words": ""})
+    out += [{"name": f"Engine: {e['name']}", "to": "foundations.html#engines", "is": e["what"], "names": [e["name"]], "needs": [], "words": " ".join(e.get("exports", {}))} for e in lib.engines]
+    return out
+
+
+# ---- writing -------------------------------------------------------------------------------------------------------------------------------
+
+ONE_CELL = "[data-grid]{display:block!important}[data-item]{display:block!important;height:100%;contain:none!important;content-visibility:visible!important}[data-cell]{height:100%}"
+
+
+def scripts(lib: Library, out: Path) -> None:
+    """js/page.js: the library's own parts for the frame. js/part.js: with the board, for a standard part. js/play.js: with the instruments. try.js: in the page of an example."""
+    kit, board, small = lib.kit, lib.board, lib.kit.small
+    (out / "js").mkdir()
+    data = json.loads(kit.data(replace(board, frame=board.frame + ONE_CELL)))
+    for name, k in board.looks.items():
+        data["fronts"][name]["line"] = k.app.get("line", "")
+    hook = (HERE / "live.js").read_text("utf-8")
+    alone = json.dumps({k: v for k, v in data.items() if k != "played"}, ensure_ascii=False, separators=(",", ":"))
+    # the pieces of the board, as it is: board.py names them. The view of one part in all looks has no place here
+    own = tuple(n for n in inspect.signature(kit.script).parameters["own"].default if n != "board_compare.js")
+    page = "../docs/page.js"
+    (out / "js" / "page.js").write_text(kit.script(board, (page,)) + "\n", "utf-8")
+    (out / "js" / "part.js").write_text(hook.replace("{/* DATA */}", alone) + kit.script(board, ("board.js", page)) + "\n", "utf-8")
+    (out / "js" / "play.js").write_text(hook.replace("{/* DATA */}", json.dumps(data, ensure_ascii=False, separators=(",", ":"))) + kit.script(board, (*own, page)) + "\n", "utf-8")
+    shutil.copyfile(HERE / "try.js", out / "js" / "try.js")
+    (out / "site.css").write_text(small((HERE / "site.css").read_text("utf-8")) + "\n" + kit.dots(board).split("\n", 1)[1] + "\n", "utf-8")
+
+
+def looks(lib: Library, out: Path) -> None:
+    """looks/<look>/: its files as the board writes them; and for each page the markup of that page alone."""
+    kit, board = lib.kit, lib.board
+    kit.write_files(board, out / "looks")
+    (out / "looks" / "stage.css").write_text(f"{board.lib}\n{board.frame}\n{ONE_CELL}\n", "utf-8")
+    for name in ("grid.css", "board.js", "parts.js", "files.js"):
+        (out / "looks" / name).unlink()
+    dump = lambda file, value: file.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    for name, k in board.looks.items():
+        folder, drawn = out / "looks" / name, kit.drawn_as(k)
+        for old in ("look.json", "foundations.json"):
+            (folder / old).unlink()
+        dump(folder / "index.json", {"markup": {}, "instruments": drawn})
+        for p in lib.parts:
+            if p.on_board or p.played:
+                dump(folder / f"{p.name}.json", {"markup": {p.name: k.markup[p.name]} if p.on_board else {}, **({"instruments": {n: drawn[n] for n in p.played if n in drawn}} if p.played else {})})
+
+
+def write_site(ui: Path, out: Path) -> dict:
+    """The whole site in one folder. Gives back { path: blocks } of its pages."""
+    lib = Library(Path(ui).resolve())
+    if out.exists():
+        shutil.rmtree(out)
+    (out / "parts").mkdir(parents=True)
+    (out / "try").mkdir()
+    first = lib.first
+    scripts(lib, out)
+    looks(lib, out)
+    for f in sorted(lib.lib.rglob("*")):
+        if f.suffix in (".js", ".css"):
+            (out / "try" / "lib" / f.relative_to(lib.lib)).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(f, out / "try" / "lib" / f.relative_to(lib.lib))
+
+    pages = {"index.html": (TITLE, home(lib, first)), "which.html": ("Which part do I need?", which(lib))}
+    for name, text in lib.pages.items():
+        blocks = by_hand(lib, name, text)
+        pages[f"{name}.html"] = (plain(next(b.text for b in blocks if isinstance(b, H))), blocks)
+    pages["changes.html"] = ("Changes", changes(lib))
+    site = dict(pages)
+    for p in lib.parts:
+        pages[p.page] = (p.word, part_page(lib, p, first))
+        for e in p.examples:
+            (out / "try" / e["markup"]).write_text(tried(e, p), "utf-8")
+    for path, (title, blocks) in pages.items():
+        part = lib.by.get(path[6:-5]) if path.startswith("parts/") else None
+        live = path == "index.html" or part and (part.on_board or part.played)
+        head = f'<link rel="stylesheet" href="{"../" * path.count("/")}looks/{first.name}/page.css">\n' if live else ""
+        script = "js/page.js" if not live else "js/part.js" if part and part.on_board else "js/play.js"
+        (out / path).write_text(frame(lib, path, title if title == TITLE else f"{title} · {TITLE}", blocks, script, head, part.one if part else ""), "utf-8")
+        (out / path[:-5]).with_suffix(".md").write_text(markdown(blocks), "utf-8")
+    (out / "parts.json").write_text(json.dumps(parts_json(lib), ensure_ascii=False, indent=1) + "\n", "utf-8")
+    about = {n: next((plain(b.text) for b in blocks if isinstance(b, P)), "") for n, (_, blocks) in site.items()}
+    (out / "llms.txt").write_text(llms(lib, {f"{n}.html": (site[f"{n}.html"][0], "in work" if lib.pages[n] is None else first_line(site[f"{n}.html"][1])) for n in lib.pages}), "utf-8")
+    skill = by_skill(lib)
+    (out / "SKILL.md").write_text(skill, "utf-8")
+    (out / "search.json").write_text(json.dumps(index_of(lib, site), ensure_ascii=False, separators=(",", ":")), "utf-8")
+    return {path: blocks for path, (_, blocks) in pages.items()}
+
+
+def first_line(blocks: list) -> str:
+    """What a page by hand is about: its headings."""
+    return ", ".join(plain(b.text).lower() for b in blocks if isinstance(b, H) and b.level == 2) or "one page"
+
+
+def by_skill(lib: Library) -> str:
+    return filled(lib, lib.skill)
+
+
+def main() -> None:
+    args = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    args.add_argument("out", nargs="?", type=Path, default=HERE / "out" / "site")
+    args.add_argument("--ui", type=Path, default=HERE.parent, help="another copy of ui/")
+    a = args.parse_args()
+    pages = write_site(a.ui, a.out)
+    files = [p for p in a.out.rglob("*") if p.is_file()]
+    print(f"{a.out}: {len(pages)} pages, {len(files)} files, {sum(p.stat().st_size for p in files) / 1e6:.1f} MB")
+
+
+if __name__ == "__main__":
+    main()

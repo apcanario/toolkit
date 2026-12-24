@@ -1,0 +1,248 @@
+// The documentation site (ui/docs/) in a browser: what check.py cannot read. Each worker builds the site for itself (half a second).
+import { execFileSync } from 'node:child_process';
+import { readdirSync, readFileSync, rmSync } from 'node:fs';
+import { createServer, type Server } from 'node:http';
+import { createRequire } from 'node:module';
+import { extname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
+import { expect, test, type Page } from '@playwright/test';
+import { LOOKS } from './looks';
+
+const DOCS = fileURLToPath(new URL('../docs/', import.meta.url));
+const TYPES: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2', '.md': 'text/markdown', '.txt': 'text/plain' };
+const LIB = fileURLToPath(new URL('../lib/', import.meta.url));
+const json = (file: string) => JSON.parse(readFileSync(file, 'utf8'));
+const PARTS = ['instruments', 'parts'].flatMap(folder => readdirSync(join(LIB, folder)).filter(f => /^[\w-]+\.json$/.test(f)).map(f => ({ part: f.slice(0, -5), folder })));
+const guideOf = ({ part, folder }: { part: string; folder: string }) => { try { return json(join(LIB, folder, `${part}.guide.json`)); } catch { return null; } };
+const PAGES = ['index', 'which', 'foundations', 'install', 'make-a-look', 'changes'];
+
+let server: Server, OUT = '', SITE = '', noise: string[] = [], hosts: string[] = [];
+test.beforeAll(async ({}, info) => {
+  OUT = join(DOCS, 'out', `test-${info.project.name}-${info.parallelIndex}`);
+  execFileSync('python3', [join(DOCS, 'build.py'), OUT]);
+  server = createServer((q, r) => { const path = decodeURIComponent(q.url!.split('?')[0]).replace(/\/$/, '/index.html'); try { r.writeHead(200, { 'content-type': TYPES[extname(path)] ?? 'application/octet-stream' }).end(readFileSync(join(OUT, path))); } catch { r.writeHead(404).end(); } });
+  await new Promise<void>(done => server.listen(0, '127.0.0.1', done));
+  SITE = `http://127.0.0.1:${(server.address() as { port: number }).port}/`;
+});
+test.afterAll(() => { server.close(); rmSync(OUT, { recursive: true, force: true }); });
+test.use({ viewport: { width: 390, height: 844 }, colorScheme: 'light' });
+test.beforeEach(({ page }) => {
+  noise = []; hosts = [];
+  page.on('console', m => { if (['error', 'warning'].includes(m.type())) noise.push(m.text()); });
+  page.on('pageerror', e => noise.push(String(e)));
+  page.on('request', r => { if (!r.url().startsWith(SITE) && !/^(data|blob|about):/.test(r.url())) hosts.push(r.url()); });
+});
+test.afterEach(() => { expect({ noise, hosts }).toEqual({ noise: [], hosts: [] }); });
+
+/** What stands on the page of a part: for each thing that is live, does it have its part, dressed by the look? */
+const live = (page: Page) => page.evaluate(() => [...document.querySelectorAll('#grid:not([hidden]), #played')].flatMap(host => {
+  const roots = host.id === 'grid' ? [host.shadowRoot!] : [...host.shadowRoot!.children].map(item => item.firstElementChild!.shadowRoot!);
+  return roots.map(root => { const cell = root.querySelector('[data-cell]')!, part = cell.querySelector('[data-part]'); return { cell: (cell as HTMLElement).dataset.cell, part: !!part, dressed: !!cell.querySelector('[data-el][class]:not([class=""])'), box: cell.getBoundingClientRect().height > 100 }; });
+}));
+const mounted = (page: Page) => page.evaluate(() => (globalThis as any)[Symbol.for('toolkit.lib.roots')].size);
+const chip = (page: Page, look: string) => page.locator(`#themes [value="${look}"]`);
+const axe = async (page: Page) => {
+  await page.addScriptTag({ path: createRequire(import.meta.url).resolve('axe-core') });
+  return page.evaluate(async () => (await (window as any).axe.run({ exclude: [['#grid'], ['#played'], ['iframe']] }, { iframes: false, runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'] })).violations.map((v: any) => `${v.id}: ${v.nodes.map((n: any) => n.target.flat().join(' ')).join(' | ')}`));
+};
+
+// ---- each part ---------------------------------------------------------------------------------------------------------------------------
+for (const one of PARTS) {
+  const guide = guideOf(one);
+  test(`${one.part}: live in each look, by day and by night, and nothing of the page moves`, async ({ page }) => {
+    test.slow();
+    await page.goto(`${SITE}parts/${one.part}.html`);
+    if (!await page.locator('#live').count()) test.skip(true, 'no board has it yet');
+    await page.locator('#live').scrollIntoViewIfNeeded();
+    const place = () => page.evaluate(() => { const r = (s: string) => { const b = document.querySelector(s)!.getBoundingClientRect(); return [b.left, b.top + scrollY, b.width, b.height].map(Math.round); }; return [r('#bar'), r('.here'), r('h1'), r('#use-it-when, #the-markup')]; });
+    let was: number[][] | undefined;
+    for (const look of LOOKS) {
+      await chip(page, look).click();
+      await expect(chip(page, look)).toHaveAttribute('aria-checked', 'true');
+      for (let i = 0; i < 2; i++) {
+        await page.locator('#mode').click();
+        await expect.poll(() => live(page).then(all => all.length > 0 && all.every(c => c.part && c.dressed && c.box)), { message: `${one.part} in ${look}` }).toBe(true);
+        was ??= await place();
+        expect(await place(), `${look}: the frame stays where it is`).toEqual(was);
+      }
+    }
+    expect(await mounted(page), 'the library is on it').toBeGreaterThan(1);
+  });
+
+  if (guide) test(`${one.part}: each example runs beside its code, and the button copies it`, async ({ page, context, browserName }) => {
+    if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto(`${SITE}parts/${one.part}.html`);
+    for (const e of guide.examples) {
+      const box = page.locator('.example', { has: page.locator(`iframe[src$="/${e.markup}"]`) });
+      await box.scrollIntoViewIfNeeded();
+      const frame = page.frameLocator(`iframe[src$="/${e.markup}"]`);
+      await expect(frame.locator(`[data-part="${one.part}"]`).first()).toBeAttached();
+      await expect(box.locator('.mark')).toContainText(e.good ? 'Good.' : 'Not so.');
+      // the page gives it the height that it needs: nothing scrolls in it
+      await expect.poll(() => frame.locator('html').evaluate(html => html.scrollHeight - html.clientHeight), { message: `${e.markup} is seen whole` }).toBeLessThanOrEqual(0);
+      await box.locator('.copy').click();
+      await expect(box.locator('.copy')).toHaveText('Copied');
+      if (browserName === 'chromium') expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(readFileSync(join(LIB, one.folder, e.markup), 'utf8').trim());
+    }
+  });
+}
+
+test('an example that leaves its page does not take the reader with it, and says where it went', async ({ page }) => {
+  await page.goto(`${SITE}parts/tabs.html`);
+  const box = page.locator('.example.bad'), here = page.url();
+  await box.scrollIntoViewIfNeeded();
+  await page.frameLocator('.bad iframe').getByRole('tab', { name: 'About' }).click();
+  await expect(box.locator('.left')).toContainText('It left the page');
+  await expect(page.frameLocator('.bad iframe').getByRole('tab', { name: 'About' })).toBeVisible();
+  expect(page.url()).toBe(here);
+  noise = noise.filter(n => !n.includes('404')); // a browser with no navigation API asks for the page first
+});
+
+test('a look that a person picks changes the part and not the page, keeps the state, and goes with them', async ({ page }) => {
+  await page.goto(`${SITE}parts/slider.html`);
+  const frame = () => page.evaluate(() => ['body', 'h1', '.top', '.thumb', '#bar', 'main p', '.here a'].map(s => { const c = getComputedStyle(document.querySelector(s)!); return [s, c.color, c.backgroundColor, c.fontFamily, c.fontSize].join(' '); }));
+  const was = await frame(), range = page.locator('#grid input[type="range"]');
+  await range.fill('30');
+  await chip(page, 'fantasy').click();
+  await expect(page.locator('#look-line')).toContainText('fantasy');
+  await page.locator('#mode').click();
+  await expect(page.locator('#look-line')).toContainText('yours to take');
+  expect(await frame()).toEqual(was);
+  await expect(range).toHaveValue('30');
+  const mode = await page.locator('html').getAttribute('data-mode');
+  await page.goto(`${SITE}parts/switch.html`);
+  await expect(chip(page, 'fantasy')).toHaveAttribute('aria-checked', 'true');
+  await expect(page.locator('html')).toHaveAttribute('data-mode', mode!);
+});
+
+// ---- from a need to a part ---------------------------------------------------------------------------------------------------------------
+test('the search finds each part by its name and by each need of its guide', async ({ page }) => {
+  await page.goto(SITE);
+  await page.locator('.thumb').getByText('Search').click();
+  const query = page.locator('#query');
+  await expect(query).toBeFocused();
+  const missed: string[] = [];
+  const top = async (text: string, many: number) => { await query.fill(text); await expect(page.locator('#count')).not.toHaveText(''); return page.locator('#results a').evaluateAll((all, n) => all.slice(0, n).map(a => a.getAttribute('href')!), many); };
+  for (const one of PARTS) {
+    if (!(await top(one.part.replace('-', ' '), 1))[0]?.startsWith(`parts/${one.part}.html`)) missed.push(one.part);
+    for (const { say } of guideOf(one)?.use_when ?? []) if (!(await top(say, 3)).includes(`parts/${one.part}.html`)) missed.push(`${one.part}: ${say}`);
+  }
+  expect(missed).toEqual([]);
+  await query.fill('zzzz');
+  await expect(page.locator('#count')).toContainText('Nothing has these words');
+  await query.fill('scale');
+  await query.press('Enter');
+  await expect(page).toHaveURL(/parts\/handpan\.html/);
+});
+
+test('the list of needs gets shorter with the words of a person', async ({ page }) => {
+  await page.goto(`${SITE}which.html`);
+  const seen = () => page.locator('.needs:visible h3').allTextContents(), all = await seen();
+  expect(all.length).toBeGreaterThanOrEqual(PARTS.length);
+  await page.locator('#need').fill('notes of a scale');
+  expect(await seen()).toContain('Handpan');
+  expect((await seen()).length).toBeLessThan(all.length);
+  await page.locator('#need').fill('');
+  expect(await seen()).toEqual(all);
+});
+
+// ---- with no script, with keys, for all ----------------------------------------------------------------------------------------------------
+test.describe('with no script', () => {
+  test.use({ javaScriptEnabled: false });
+  test('all words, all needs, all ways, and a picture of a standard part', async ({ page }) => {
+    await page.goto(`${SITE}parts/tabs.html`);
+    await expect(page.locator('#grid [data-part="tabs"]')).toBeVisible();
+    for (const name of ['Elements', 'States', 'Events', 'Rules']) await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
+    await expect(page.getByText('loads the content of a panel')).toBeVisible();
+    await expect(page.locator('.copy').first()).toBeHidden();
+    await page.locator('.thumb').getByText('Search').click();
+    await expect(page).toHaveURL(/which\.html$/);
+    await expect(page.locator('#need')).toBeHidden();
+    expect(await page.locator('.needs:visible').count()).toBeGreaterThanOrEqual(PARTS.length);
+    await page.goto(`${SITE}parts/handpan.html`);
+    await expect(page.getByText('This part plays with JavaScript only')).toBeVisible();
+    await page.goto(SITE);
+    for (const { part } of PARTS) await expect(page.locator(`.listed a[href="parts/${part}.html"]`)).toBeVisible();
+  });
+});
+
+test('with keys alone: to the text, a part by the search, another look, a view, a copy', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'Safari goes from link to link only when a setting is on');
+  await page.goto(SITE);
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.skip')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#main')).toBeFocused();
+  const to = async (what: string) => { for (let i = 0; i < 90; i++) { await page.keyboard.press('Tab'); if (await page.evaluate(s => document.activeElement!.matches(s), what)) { expect(await page.evaluate(() => { const c = getComputedStyle(document.activeElement!); return c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) >= 2; }), `${what} shows the focus`).toBe(true); return; } } throw new Error(`no key goes to ${what}`); };
+  await to('.thumb [data-opens]');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#query')).toBeFocused();
+  await page.keyboard.type('tabs');
+  await expect(page.locator('#results a').first()).toHaveText('Tabs');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/tabs\.html/);
+  await page.locator('#main').focus();
+  await to('.switch');
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('.switch[aria-checked="true"]')).toBeFocused();
+  await to('[data-el="tab"]');
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('tabpanel', { name: 'States' })).toBeVisible();
+  await page.locator('.example .copy').first().focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.example .copy').first()).toHaveText('Copied');
+});
+
+for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1440, 900]]) test(`each page at ${width} px: nothing goes over the side, and a finger hits each control`, async ({ page }) => {
+  test.slow();
+  await page.setViewportSize({ width, height });
+  for (const path of [...PAGES, ...PARTS.map(p => `parts/${p.part}`)]) {
+    await page.goto(`${SITE}${path}.html`);
+    const at = await page.evaluate(() => {
+      const main = document.querySelector('main')!, wide = innerWidth;
+      const scrolls = (el: Element) => { for (let up = el.parentElement; up && up !== document.body; up = up.parentElement) if (/auto|scroll/.test(getComputedStyle(up).overflowX)) return true; return false; };
+      return {
+        page: document.documentElement.scrollWidth,
+        over: [...main.querySelectorAll('*')].filter(e => e.checkVisibility() && e.getBoundingClientRect().right > wide + 1 && !scrolls(e)).map(e => e.outerHTML.slice(0, 80)),
+        small: [...document.querySelectorAll('button, summary, .thumb a, input')].filter(e => e.checkVisibility() && Math.min(e.getBoundingClientRect().width, e.getBoundingClientRect().height) < 44).map(e => e.outerHTML.slice(0, 80)),
+        thumb: document.querySelector('.thumb')!.checkVisibility(), side: document.querySelector('.side')!.checkVisibility(),
+      };
+    });
+    expect(at, path).toEqual({ page: width, over: [], small: [], thumb: width < 1000, side: width >= 1000 });
+  }
+});
+
+for (const scheme of ['light', 'dark'] as const) test(`axe finds nothing, ${scheme}`, async ({ page }) => {
+  await page.emulateMedia({ colorScheme: scheme });
+  for (const path of [...PAGES, 'parts/tabs', 'parts/handpan', 'parts/button']) for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`${SITE}${path}.html`);
+    expect(await axe(page), `${path} at ${width}`).toEqual([]);
+  }
+  await page.getByRole('link', { name: 'Search' }).first().click();
+  await page.locator('#query').fill('tabs');
+  await expect(page.locator('#results a').first()).toBeVisible();
+  expect(await axe(page), 'the search').toEqual([]);
+});
+
+// ---- what it costs ---------------------------------------------------------------------------------------------------------------------------
+test('the weight of a page before a person scrolls', async ({ page }) => {
+  const kB = async (path: string) => {
+    let sum = 0;
+    const add = (r: any) => { if (r.url().startsWith(SITE)) { const file = new URL(r.url()).pathname.replace(/\/$/, '/index.html').slice(1), body = readFileSync(join(OUT, file)); sum += extname(file) === '.woff2' ? body.length : gzipSync(body).length; } };
+    page.on('request', add);
+    await page.goto(`${SITE}${path}`, { waitUntil: 'networkidle' });
+    page.off('request', add);
+    return Math.round(sum / 1000);
+  };
+  const cost = { words: await kB('foundations.html'), standard: await kB('parts/tabs.html'), instrument: await kB('parts/handpan.html'), first: await kB('') };
+  test.info().annotations.push({ type: 'kB', description: JSON.stringify(cost) });
+  console.log('kB with gzip', cost);
+  expect(cost.words).toBeLessThan(30);
+  expect(cost.standard).toBeLessThan(90);
+  // one script has all instruments of the board
+  const most = 90 + 8 * json(fileURLToPath(new URL('../gallery/board.json', import.meta.url))).instruments.length;
+  expect(cost.instrument).toBeLessThan(most);
+  expect(cost.first).toBeLessThan(most);
+});

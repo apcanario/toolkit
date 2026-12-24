@@ -1,0 +1,182 @@
+"""The documentation site (ui/docs/): it is whole, a new part comes in with no change of code, a pinned copy is enough, and each planted fault is found. The browser: tests/lib-docs.spec.ts."""
+import json
+import re
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+UI = Path(__file__).resolve().parent
+sys.path.insert(0, str(UI / "docs"))
+sys.path.insert(0, str(UI))
+import blocks  # noqa: E402
+import build  # noqa: E402
+import check  # noqa: E402
+
+
+def copy_of(ui: Path) -> Path:
+    """What README.md says that a pinned copy needs, and no more."""
+    for folder in ("lib", "fronts", "concepts", "docs"):
+        shutil.copytree(UI / folder, ui / folder, ignore=shutil.ignore_patterns("out", "__pycache__"))
+    (ui / "gallery").mkdir()
+    for f in [*(UI / "gallery").glob("board*"), UI / "gallery" / "frame.css"]:
+        shutil.copyfile(f, ui / "gallery" / f.name)
+    for f in (UI.parent / "engines").glob("*/*.json"):
+        (ui / "engines" / f.parent.name).mkdir(parents=True)
+        shutil.copyfile(f, ui / "engines" / f.parent.name / f.name)
+    shutil.copyfile(UI.parent / "CHANGELOG.md", ui / "CHANGELOG.md")
+    (ui.parent / "tokens").mkdir()
+    for name in ("showcase.py", "contrast.py", "extract.py"):
+        shutil.copyfile(UI.parent / "tokens" / name, ui.parent / "tokens" / name)
+    return ui
+
+
+class Site(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.top = Path(tmp.name)
+        cls.out = cls.top / "site"
+        build.write_site(UI, cls.out)
+
+    def test_each_page_is_whole(self):
+        self.assertEqual(check.faults(self.out, UI), [])
+
+    def test_each_contract_has_a_page_and_two_builds_are_equal(self):
+        parts = {f.stem for g in ("parts", "instruments") for f in (UI / "lib" / g).glob("*.json") if not f.name.endswith(".guide.json")}
+        self.assertEqual({f.stem for f in (self.out / "parts").glob("*.html")}, parts)
+        again = self.top / "again"
+        build.write_site(UI, again)
+        files = lambda at: {f.relative_to(at): f.read_bytes() for f in at.rglob("*") if f.is_file()}
+        self.assertEqual(files(again), files(self.out))
+
+    def test_the_files_of_a_part_are_those_that_take_py_brings(self):
+        import take
+        for part in check.sources(UI):
+            files = build.files_of(UI / "lib", part)
+            if files != ["lib.css"]:
+                try:
+                    want = take.files_of([part], UI.parent, "HEAD")
+                    take.git(UI.parent, "cat-file", "-e", f"HEAD:ui/lib/{want[1]}")
+                except SystemExit:
+                    continue  # a part that is not committed yet
+                self.assertLessEqual(set(files), set(want), part)
+                self.assertLessEqual(set(want) - set(files), {"instruments/frames.js"}, f"{part}: it brings that one with each instrument, also when nothing imports it")
+
+    def test_a_pinned_copy_is_enough_and_new_things_come_in(self):
+        """A part on the board, one that no board has, a look, an engine, a guide and a page by hand: files only."""
+        ui = copy_of(self.top / "pin" / "ui")
+        # two parts that are copies of parts with a guide, under names of their own
+        for folder, old, new in (("parts", "tabs", "leaves"), ("instruments", "handpan", "gong")):
+            at = ui / "lib" / folder
+            for f in [*at.glob(f"{old}.*"), *(ui / "lib").glob(f"{old}.js")]:
+                f.with_name(f.name.replace(old, new, 1)).write_text(f.read_text("utf-8").replace(old, new), "utf-8")
+        for look in [*(ui / "fronts").iterdir(), *(ui / "concepts").iterdir()]:
+            (look / "markup" / "leaves.html").write_text((look / "markup" / "tabs.html").read_text("utf-8").replace('"tabs"', '"leaves"'), "utf-8")
+        order = json.loads((ui / "gallery" / "board.json").read_text("utf-8"))
+        order["parts"].append("leaves")
+        (ui / "gallery" / "board.json").write_text(json.dumps(order), "utf-8")
+        shutil.copytree(ui / "fronts" / "ram", ui / "concepts" / "plainer")
+        (ui / "engines" / "echo").mkdir()
+        (ui / "engines" / "echo" / "echo.json").write_text(json.dumps({"name": "echo", "what": "Says it again."}), "utf-8")
+        (ui / "docs" / "pages" / "install.md").write_text("# Install it\n\nSee [tabs](parts/tabs.md#examples) and [the guide](../../guide.md).\n\n```sh\nls\n```\n", "utf-8")
+        out = self.top / "grown"
+        build.write_site(ui, out)
+        self.assertEqual(check.faults(out, ui), [])
+        read = lambda name: (out / name).read_text("utf-8")
+        for part in ("leaves", "gong"):  # the check looked for each of them in all lists, twins and data; here, that they were there to be looked for
+            self.assertIn(f"parts/{part}.md", read("llms.txt"))
+            self.assertIn(f'data-part="{part}"', read(f"parts/{part}.html"))
+        self.assertIn('id="live"', read("parts/leaves.html"))
+        self.assertTrue((out / "looks" / "esc" / "leaves.json").is_file())
+        self.assertNotIn('id="live"', read("parts/gong.html"), "no board has it: all words are there, and no picture")
+        self.assertTrue('value="plainer"' in read("index.html"))
+        self.assertIn("Says it again.", read("foundations.md"))
+        self.assertIn('href="parts/tabs.html#examples"', read("install.html"))
+        self.assertIn(f'href="{build.REPO}/blob/main/ui/guide.md"', read("install.html"))
+        self.assertIn("(parts/tabs.md#examples)", read("install.md"))
+
+    def test_a_page_that_is_missing_says_so(self):
+        ui = copy_of(self.top / "less" / "ui")
+        for name in ("install", "make-a-look"):
+            (ui / "docs" / "pages" / f"{name}.md").unlink(missing_ok=True)
+        guide = ui / "lib" / "parts" / "tabs.guide.json"
+        guide.unlink()
+        out = self.top / "missing"
+        build.write_site(ui, out)
+        self.assertEqual(check.faults(out, ui), [])
+        for page in ("install.html", "install.md", "make-a-look.html", "llms.txt"):
+            self.assertIn("in work", (out / page).read_text("utf-8"), page)
+        self.assertIn(build.NOT_WRITTEN, (out / "parts" / "tabs.html").read_text("utf-8"))
+
+    def test_each_planted_fault_is_found(self):
+        def text(name, old, new):
+            def plant(at):
+                was = (at / name).read_text("utf-8")
+                self.assertIn(old, was, f"{name}: the fault changes the file")
+                (at / name).write_text(was.replace(old, new, 1), "utf-8")
+            return plant
+
+        def data(change):
+            def plant(at):
+                value = json.loads((at / "parts.json").read_text("utf-8"))
+                change({p["part"]: p for p in value["parts"]})
+                (at / "parts.json").write_text(json.dumps(value), "utf-8")
+            return plant
+        for name, plant, want in [
+            ("a link to nowhere", text("index.html", 'href="which.html"', 'href="wich.html"'), "is not there"),
+            ("a place that is not in the page", text("parts/tabs.html", 'href="#examples"', 'href="#example"'), "names a place"),
+            ("an address from the root", text("index.html", 'href="site.css"', 'href="/site.css"'), "begins at the root"),
+            ("a script of another host", text("foundations.html", 'src="js/page.js"', 'src="https://cdn.test/page.js"'), "of another host"),
+            ("a style that asks another host", text("site.css", "body {", "@import 'https://cdn.test/a.css'; body {"), "asks another host"),
+            ("two times one id", text("parts/tabs.html", 'id="examples"', 'id="live"'), "two times"),
+            ("a tag that is not closed", text("which.html", "</section>", ""), "closes"),
+            ("no twin", lambda at: (at / "which.md").unlink(), "no twin"),
+            ("a line of the guide is lost in the twin", text("parts/tabs.md", "One block opens and closes", ""), "the line of the guide is not there"),
+            ("a line of the contract is lost on the page", text("parts/handpan.html", "makes a node", ""), "the line of the contract is not there"),
+            ("the data say another thing", data(lambda p: p["tabs"]["contract"]["library_never"].pop()), "tabs is not what the contract"),
+            ("a part is not in the data", data(lambda p: p["button"].update(part="knob")), "button is not what"),
+            ("a part is not in llms.txt", text("llms.txt", "parts/handpan.md", "parts/tabs.md"), "does not name handpan"),
+            ("a part is not in the skill", text("SKILL.md", "parts/handpan.md", "parts/tabs.md"), "does not name handpan"),
+            ("a part that the search does not find", text("search.json", "parts/handpan.html", "parts/tabs.html"), "does not find handpan"),
+            ("a menu with no part", text("parts/tabs.html", 'parts/handpan.html"', 'parts/tabs.html"'), "its list of parts has no handpan"),
+            ("the code of an example is another one", text("parts/tabs.html", "Three days are free.&lt;", "Two days are free.&lt;"), "is another one"),
+            ("the example that runs is another one", text("try/tabs.views.html", "Three days are free", "Two days are free"), "byte for byte"),
+            ("a bad example looks good", text("parts/tabs.html", 'class="example bad"', 'class="example"'), "is not marked as bad"),
+            ("a file of the library is another one", text("try/lib/core.js", "core 1", "core 2"), "is not the file of the library"),
+            ("a code with no copy", text("parts/tabs.html", 'class="copy"', 'class="cop"'), "no button to copy"),
+            ("a look is lost", lambda at: (at / "looks" / "esc" / "look.css").unlink(), "looks/esc/look.css"),
+            ("nobody filled a place", text("foundations.md", "## Engines", "## Engines\n\n{{engine}}"), "nobody filled"),
+        ]:
+            with self.subTest(name):
+                at = self.top / "planted"
+                shutil.copytree(self.out, at)
+                try:
+                    plant(at)
+                    self.assertIn(want, "\n".join(check.faults(at, UI)))
+                finally:
+                    shutil.rmtree(at)
+
+
+class Markdown(unittest.TestCase):
+    def test_a_page_by_hand(self):
+        page = blocks.html(blocks.read("# A <b>\n\nOne\ntwo **bold `x`** [a](b.md).\n\n- one\n- two\n  - deep\n\n  more\n\n1. first\n   ```sh\n   ls  -l\n   ```\n2. second\n\n| a | b |\n|---|---|\n| `x\\|y` | 2 |\n\n> a note\n> goes on\n"))
+        for want in ('<h1 id="a-b">A &lt;b&gt;</h1>', "<p>One two <strong>bold <code>x</code></strong> <a href=\"b.md\">a</a>.</p>", "<li>one</li>", "<li>deep</li>", "<p>more</p>", "ls  -l</code>", "<li>second</li>", "<td><code>x|y</code></td>", '<p class="note">a note goes on</p>'):
+            self.assertIn(want, page)
+        self.assertEqual(page.count("<ol>"), 1, "code in an item does not end the list")
+
+    def test_a_twin_reads_back_as_the_same_page(self):
+        text = (UI / "docs" / "pages" / "foundations.md").read_text("utf-8").replace("{{engines}}", "")
+        self.assertEqual(blocks.html(blocks.read(blocks.markdown(blocks.read(text)))), blocks.html(blocks.read(text)))
+
+    def test_code_in_a_line(self):
+        code = lambda t: [c.text for c in blocks.said(t) if isinstance(c, blocks.Code)]
+        self.assertEqual(code('a name (aria-label), data-release="stay", tab[aria-selected="true"], input:disabled, --at and <output for="x">'), ["aria-label", 'data-release="stay"', 'tab[aria-selected="true"]', "input:disabled", "--at", '<output for="x">'])
+        self.assertEqual(code("a well-known word, 12:30 and rest: nothing"), [])
+        self.assertEqual("".join(map(blocks.plain, blocks.said("in e.detail.value of partchange"))), "in e.detail.value of partchange")
+
+
+if __name__ == "__main__":
+    unittest.main()
