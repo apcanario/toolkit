@@ -78,7 +78,7 @@ function words(from = cell) {
       for (const c of clip) { l = Math.max(l, c.x); t = Math.max(t, c.y); right = Math.min(right, c.x + c.w); b = Math.min(b, c.y + c.h); }
       const ink = letters(el, s, r, text), cut = /text/.test(s.backgroundClip);
       if (cut) put(el, 'data-cut-words', '');
-      out.push({ text, name: nameOf(el), ink: { ...ink, x: l, w: right - l }, size, large: size >= 24 || (size >= 18.66 && +s.fontWeight >= 700), full: r, rect: { x: l, y: t, w: right - l, h: b - t }, off: !!el.closest(':disabled, [aria-disabled="true"]') || !!el.closest('label')?.control?.disabled, el, cut, dots: ['date', 'password'].includes(el.type), date: el.type === 'date' });
+      out.push({ text, name: nameOf(el), ink: { ...ink, x: l, w: Math.max(0, right - l - (right === r.x + r.w && parseFloat(s.letterSpacing) > 0 ? parseFloat(s.letterSpacing) : 0)) } /* the space after the last letter has no ink */, size, large: size >= 24 || (size >= 18.66 && +s.fontWeight >= 700), full: r, rect: { x: l, y: t, w: right - l, h: b - t }, off: !!el.closest(':disabled, [aria-disabled="true"]') || !!el.closest('label')?.control?.disabled, el, cut, dots: ['date', 'password'].includes(el.type), date: el.type === 'date' });
     }
   };
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {

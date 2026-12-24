@@ -64,7 +64,8 @@ kbd { display: none; }
 @media (min-width: 640px) and (max-width: 719px) { :root { --foot: calc((1 + var(--more)) * 44px + 35px); } #bar { --c: calc(var(--n) + 1 - var(--b)); --r: 1; --k: max(var(--m), 6 * var(--b), (var(--n) - 1) * (1 - var(--b))); --label: 140px; } }
 
 /* the plain fields and buttons, after the parts. The size of their tiles is in frame.css */
-#forms { padding-top: 22px; scroll-margin-top: 64px; }
+/* contain: a text area is a box that scrolls, and with it the browser painted a part of the grid again for one picture (board-tiles.spec.ts, "on a copy") */
+#forms { contain: layout paint; padding-top: 22px; scroll-margin-top: 64px; }
 #forms > header { padding: 14px 0; border-top: 1px solid var(--edge); }
 #forms h2 { font-size: 15px; font-weight: 600; }
 
