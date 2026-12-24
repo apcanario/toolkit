@@ -38,3 +38,70 @@ export function stage(canvas, { draw, scale = 1, fps = 0, box = () => [canvas.cl
     },
   };
 }
+
+/**
+ * w by h: the pixels of the small picture. k: the pixels of the screen for each of them, a whole number. x, y: where the picture begins on the canvas, in pixels of the screen. safe: how many pixels of the picture lie under a rounded corner, a camera or the bar of the phone.
+ * @typedef {{ w: number, h: number, k: number, x: number, y: number, safe: { top: number, right: number, bottom: number, left: number } }} Picture
+ */
+
+/**
+ * A small picture that fills the canvas in whole steps, so that each of its pixels is a square of the same size. It is drawn again when the canvas gets another size; for the frames, give the same canvas to stage() after this, and call render() in its draw.
+ * @param {HTMLCanvasElement} canvas it needs a width and a height from CSS
+ * @param {{ draw: (g: CanvasRenderingContext2D, size: Picture) => void, width: number, rows?: number, edges?: () => number[] }} how
+ *   draw: paints the small picture, all of it. width: how many pixels wide it is, always. rows: at least so many pixels high, if the screen can; the step gets smaller for it. edges: the safe edges [top, right, bottom, left] in CSS pixels; none: those that the browser says for this page
+ * @returns {{ render: () => void, at: (x: number, y: number) => { x: number, y: number }, size: () => Picture } | null} null where there is no canvas to draw on, or no ResizeObserver
+ */
+export function pixelStage(canvas, { draw, width, rows = 1, edges }) {
+  const view = canvas?.getContext('2d', { alpha: false });
+  if (!view || !globalThis.ResizeObserver) return null;
+  const small = document.createElement('canvas'), g = /** @type {CanvasRenderingContext2D} */ (small.getContext('2d', { alpha: false }));
+  /** @type {Picture} */
+  let size = { w: width, h: 0, k: 1, x: 0, y: 0, safe: { top: 0, right: 0, bottom: 0, left: 0 } };
+  let W = 0, H = 0, css = 1;                                               // the canvas: pixels of the screen, and its width in CSS pixels
+
+  const probe = edges ? null : document.createElement('div');
+  if (probe) { // the browser says the edges only to CSS. Left and top are its size, so that a half turn of the phone, which changes no other size, is heard too
+    probe.style.cssText = 'position:fixed;top:0;left:0;box-sizing:content-box;visibility:hidden;pointer-events:none;width:env(safe-area-inset-left,0px);height:env(safe-area-inset-top,0px);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) 0';
+    document.body.appendChild(probe);
+    edges = () => { const s = getComputedStyle(probe); return [s.height, s.paddingRight, s.paddingBottom, s.width].map(parseFloat); };
+  }
+
+  function layout() {
+    const k = Math.max(1, Math.min(Math.floor(W / width), Math.floor(H / rows))), h = Math.max(1, Math.floor(H / k));
+    const [top, right, bottom, left] = /** @type {() => number[]} */ (edges)().map(v => Math.max(0, Math.ceil((v || 0) * W / css / k - 0.01))); // 0.01: 84.0001 pixels are 12 steps of 7, not 13
+    canvas.width = W; canvas.height = H; small.width = width; small.height = h;
+    size = { w: width, h, k, x: Math.floor((W - width * k) / 2), y: Math.floor((H - h * k) / 2), safe: { top, right, bottom, left } };
+    render();                                                              // now: a new size has cleared the canvas, and the browser shows it before the next frame
+  }
+  function render() {
+    if (!W) return;
+    g.imageSmoothingEnabled = false;
+    draw(g, size);
+    const { w, h, k, x, y } = size, right = x + w * k, bottom = y + h * k, to = /** @type {CanvasRenderingContext2D} */ (view);
+    to.imageSmoothingEnabled = false;
+    // what is left over round the picture goes on with its last column and row
+    if (x > 0) to.drawImage(small, 0, 0, 1, h, 0, y, x, h * k);
+    if (right < W) to.drawImage(small, w - 1, 0, 1, h, right, y, W - right, h * k);
+    if (y > 0) to.drawImage(small, 0, 0, w, 1, 0, 0, W, y);
+    if (bottom < H) to.drawImage(small, 0, h - 1, w, 1, 0, bottom, W, H - bottom);
+    to.drawImage(small, 0, 0, w, h, x, y, w * k, h * k);
+  }
+
+  const watch = new ResizeObserver(list => {
+    for (const e of list) if (e.target === canvas) {
+      const ratio = globalThis.devicePixelRatio || 1, w = e.contentRect.width * ratio, h = e.contentRect.height * ratio, exact = e.devicePixelContentBoxSize?.[0];
+      if (!w || !h) return;                                                // not shown: the last picture stays
+      const sure = exact && Math.abs(exact.inlineSize - w) <= 1 && Math.abs(exact.blockSize - h) <= 1; // an emulated phone says CSS pixels here
+      W = sure ? exact.inlineSize : Math.max(1, Math.round(w)); H = sure ? exact.blockSize : Math.max(1, Math.round(h)); css = e.contentRect.width;
+    }
+    if (W) layout();
+  });
+  try { watch.observe(canvas, { box: 'device-pixel-content-box' }); } catch { watch.observe(canvas); } // Safari, and Chrome before 84
+  if (probe) watch.observe(probe);
+
+  return {
+    render,
+    at(x, y) { const r = canvas.getBoundingClientRect(); return { x: ((x - r.left) * W / (r.width || 1) - size.x) / size.k, y: ((y - r.top) * H / (r.height || 1) - size.y) / size.k }; },
+    size: () => size,
+  };
+}
