@@ -7,11 +7,14 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | A person | Take |
 |---|---|
 | starts something, now | button |
-| goes to another page or another address | native:a |
+| goes to another page or another address | link |
+| does what cannot be taken back | danger |
 | turns one thing on or off, and it acts at once | switch |
 | turns one thing on or off, and it acts at the next bar | queued-switch |
 | picks one of a few named values, or some of them | choice |
-| picks one of many named values, or of a list that grows | native:select |
+| picks one of many named values, or of a list that grows | select |
+| picks one of a few answers in a form, with words beside each | radio |
+| ticks a box, or some of a few, in a form that is sent later | checkbox |
 | sets a level in a list of settings | slider |
 | turns a level while it sounds, with others close beside it | dial |
 | sets the level of a voice and sees it sound | dial:fader |
@@ -34,8 +37,11 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | does one task over the page, then comes back | sheet |
 | hears that something is done, and can take it back | toast |
 | types words | field |
+| looks for words in a list or a site | search |
+| reads that it worked, or that it failed, and it stays there | alert |
 | sees one thing, with a title and some words | card |
 | looks for one line in a list | row |
+| compares numbers in columns | table |
 | goes from one thing to what is linked to it | sphere |
 | goes down many years in order | thread |
 | does a thing from a list of recipes, repairs or lessons, step by step | task-cards |
@@ -48,6 +54,18 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | wants a second, rarer action on a thing that a tap already uses | long-press |
 | reads a name that another person wrote, in a place of a fixed width | fit |
 | sets a level and feels how far it went | slider:ticks |
+| goes between two balls of linked things, with both in sight | sphere-swap |
+| reads what the chosen thing is, while the rest stays in view | picked-card |
+| puts some of five to twelve groups away, and sees all the time which are on | filter-rail |
+| looks for what a word means | glossary |
+| saw a sign and looks for its name | picture-dictionary |
+| sees in a film what the text beside it says | film |
+| reads the page in another language | language |
+| reads a page, goes on by a word in it, and comes back to where they were | trail-reader |
+| looks for a thing by a word, and does not know of which kind it is | find-all |
+| wants to see where a fact in a text comes from | cited-answer |
+| wants to read what stands round one line that was found | line-in-place |
+| waits for the answer of a machine, and wants to know what it does | work-steps |
 
 ## Two that look alike
 
@@ -66,12 +84,25 @@ Ask the question. The first answer is the part at the left.
 | step-grid, choice | Are there rows of the same steps, in the order of time? | step-grid: a stroke draws over many | choice: one group of things with no order |
 | touch-pad, dial | Does one finger change two values at the same time? | touch-pad | dial: one value, or two that are set one by one |
 | button, switch | Is it something to do, or a tool that stays in the hand? | button | switch: a setting that has a name and is on or off |
+| checkbox, switch | Does it count only when a form is sent? | checkbox | switch: at once |
+| checkbox, radio | Can more than one be on, or none? | checkbox | radio: always one of them |
+| choice, radio | Does it act at once, with short words? | choice: beside each other | radio: a form sends it, one to a line |
+| choice, select | Are there about seven or fewer? | choice: all in sight | select: the browser opens the list |
+| radio, select | Are there about seven or fewer in a form? | radio: all in sight | select |
+| button, link | Does the address stay the same? | button | link |
+| button, danger | Can it be taken back? | button | danger: another form, another place |
+| field, search | Are the words kept? | field | search: it is emptied with one tap |
+| alert, toast | Must it stay until it is no longer so? | alert | toast: it goes away by itself |
+| alert, field | Is it about more than one value? | alert | field: the error stands at its input |
+| row, table | Is there one fact for each thing? | row | table: two or more, with a head |
 | card, row | Is each one looked at by itself? | card | row: the lines are compared, and the eye goes down |
 | card, choice | Does a tap open it or start it? | card, as a link or a button | choice: one of them stays chosen |
 | disclosure, tabs | Can all of it be closed, or all of it be open? | disclosure | tabs: one panel always shows |
 | field, dial | Does a person know the value and write it? | field | dial (as `dial:number`): it is found by ear or by eye |
 | meter, slider | Does the app alone change it? | meter | slider: a person sets it |
 | sphere, thread | Is it about what is linked to what? | sphere | thread: it is about when |
+| picked-card, card | Is there one, and does it change with what a person chose? | picked-card | card: one of many, and nobody chose it |
+| filter-rail, choice | Are there more groups than one line has room for? | filter-rail: small marks, and the names in a list that opens | choice: all names are in sight |
 | step-grid, radar | Does each row have its own steps? | step-grid | radar: one ring of marks for all, and each thing turns at its own speed |
 | meter, strip | Is it one level? | meter | strip: some values on one scale, and which steps of it are right now |
 | bloom, strip | Must one see where the values go next? | bloom | strip: only now counts |
@@ -81,11 +112,18 @@ Ask the question. The first answer is the part at the left.
 | hidden-controls, sheet | Do the controls go away while nobody touches them? | hidden-controls: a touch anywhere brings them back | sheet: it waits until it is closed |
 | bands, handpan | Does the finger slide over the notes? | bands: wide fields, low at the foot | handpan: single hits, in the places of the real one |
 | breath-ring, meter | Does a person follow it? | breath-ring: it says "in" and "out" | meter: it shows how loud it is |
+| glossary, picture-dictionary | Does the person have the word? | glossary: it says what the word means | picture-dictionary: the person has only what they saw |
 | handpan, touch-pad | Is each place one note with a name? | handpan | touch-pad: the pitch goes smoothly, or a finger holds two values |
 | task-cards, disclosure | Does each one have steps, a length or a level? | task-cards: it says them while it is closed | disclosure: one text that folds |
 | task-cards, ladder | Is any order right? | task-cards | ladder: one comes after the other, and a person stands on one of them |
 | facets, choice | Are there several groups at the same time, over a long list? | facets: each choice says how many are left | choice: one group, with two to five values |
 | ladder, pager | Must all stages be in view, and the place where one stands? | ladder | pager: one page at a time, now |
+| trail-reader, pager | Do words in the page lead to the next one, in no order? | trail-reader | pager: one on, one back |
+| trail-reader, sheet | Does what is behind it stay in use? | trail-reader | sheet: the page waits until it closes |
+| find-all, facets | Does a person have a word, and there are several kinds of things? | find-all | facets: one long list, made short by what its things have |
+| find-all, field | Does something that was found stand under it, of more than one kind? | find-all | field: it only takes the words |
+| line-in-place, pager | Was one line found, and does it count more than the others? | line-in-place | pager: the pages come in an order |
+| work-steps, disclosure | Does a machine work for it now, or did it a moment ago? | work-steps | disclosure: one text that folds |
 
 ## Nothing here for it
 
@@ -93,10 +131,8 @@ Ask the question. The first answer is the part at the left.
 |---|---|---|
 | picks a date | native:input[type=date] | |
 | picks a colour | native:input[type=color] | |
-| ticks a box in a form that is sent later | native:input[type=checkbox] | choice and switch send nothing with a form |
 | waits for a file that loads | native:progress | |
 | picks one of some named values, and it waits for the bar | none | the queued switch knows only on and off |
-| compares numbers in columns | native:table | |
 | looks for a value in a long list by typing | none | no combobox |
 | opens a menu of commands | none | a sheet with buttons does it on a phone |
 | plays a keyboard of more than one octave | none | the handpan holds twelve notes |

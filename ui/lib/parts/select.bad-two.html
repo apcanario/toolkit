@@ -1,0 +1,16 @@
+<link rel="stylesheet" href="./lib/lib.css">
+
+<div data-part="select" data-el="select">
+<label data-el="label" for="news">Send me news</label>
+<select data-el="input" id="news">
+<option>Yes</option>
+<option>No</option>
+</select>
+</div>
+
+<script type="module">
+import './lib/select.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

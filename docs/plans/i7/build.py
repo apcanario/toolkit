@@ -56,7 +56,7 @@ def page() -> str:
             names.append(f'{folder.name}: ${folder.name}_sphere.look')
         if cells:
             sections.append(f'<section aria-label="{group}"><h2>{group}</h2><div class="row">{"".join(cells)}</div></section>')
-    script.append(f"const LOOKS = {{ {', '.join(names)} }};\n" + (HERE / "page.js").read_text("utf-8"))
+    script.append(f"const LOOKS = {{ {', '.join(names)} }};\n" + board.page_fronts(UI) + (HERE / "page.js").read_text("utf-8"))
     fill = {"css": (HERE / "page.css").read_text("utf-8").strip(), "faces": "\n".join(head), "body": "\n".join(sections), "script": "'use strict';\n{\n" + "\n".join(script) + "\n}"}
     return re.sub(r"\{\{(\w+)\}\}", lambda m: fill[m[1]], (HERE / "page.template").read_text("utf-8"))
 

@@ -1,0 +1,4 @@
+/* portfolio, the two balls: the small one is the key map in the corner of the sheet, and its name is the plate of a peak.
+   From github.com/apcanario/portfolio at e51b659. The land and its lines: tools/topo.py:640 (home_terrain). The plate of a peak: tools/topo.py:600-625. */
+.swp-to { padding: 0 5px; background: var(--ink); color: var(--ground); font: 700 12px/20px var(--mono); text-transform: uppercase; }
+.swp-go { border-radius: 0; } .swp-go:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }

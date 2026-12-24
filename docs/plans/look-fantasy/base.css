@@ -1,0 +1,89 @@
+/* What the three directions have in common: the places and the sizes. No colour, no material. */
+.look { --gap: 12px; overflow: clip; container-type: inline-size; padding: 16px; font-family: var(--face); font-variant-numeric: lining-nums; -webkit-tap-highlight-color: transparent; }
+.look *, .look *::before, .look *::after { box-sizing: border-box; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); max-width: 398px; margin: 0 auto; }
+.wide { grid-column: 1 / -1; }
+.look h3 { margin: 14px 2px 2px; font: 400 21px/1.2 var(--face); }
+.t { position: relative; min-width: 0; margin: 0; padding: 14px 12px; height: 176px; }
+.t > *, .look button > *, .look li > * { position: relative; }
+.look i { display: block; font-style: normal; pointer-events: none; }
+.look button { position: relative; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.look input { font: inherit; color: inherit; }
+.look :is(button, input, .pad):focus { outline: none; }
+.look input[type="range"] { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.look p, .look h4 { margin: 0; }
+.pl, .off, .on, .rim, .spill, .disc, .snake { position: absolute !important; inset: 0; }
+.look label, .look output, .name { font-size: 17px; line-height: 22px; white-space: nowrap; }
+
+.b { display: block; width: 100%; height: 52px; font-size: 21px !important; }
+.t-buttons { display: grid; align-content: center; gap: 16px; }
+.b.second { height: 48px; font-size: 19px !important; }
+
+.t-input { display: grid; align-content: center; gap: 5px; }
+.in { height: 48px; } .in input { position: absolute; inset: 0; width: 100%; padding: 0 14px; border: 0; background: none; font-size: 19px; border-radius: 0; }
+.hint { font-size: 15px; line-height: 20px; }
+
+.t-switch { display: grid; align-content: center; gap: 12px; }
+.sw { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 52px; font-size: 19px !important; }
+.lamp { position: relative; flex: none; width: 60px; height: 34px; }
+.lid { position: absolute; left: 0; top: 0; width: 34px; height: 34px; transition: translate .22s cubic-bezier(.4, 0, .1, 1); }
+[aria-checked="true"] .lid { translate: 26px 0; }
+.on, .spill { opacity: 0; transition: opacity .25s; }
+:is([aria-checked="true"], [aria-selected="true"], [aria-current]) :is(.on, .spill) { opacity: 1; }
+
+.t-slider { display: grid; column-gap: 8px; grid-template-columns: 1fr auto; align-content: center; row-gap: 12px; }
+.sl { grid-column: 1 / -1; height: 44px; margin: 0 4px; } .sl input { inset: 0 -8px; width: calc(100% + 16px); } /* so that the grip stands at its number: 70 is at 70 % */
+.sl .grip { position: absolute; top: 50%; left: calc(var(--at) * 100% - 15px); width: 30px; height: 30px; margin-top: -15px; }
+.sl :is(.on, .spill), .dial :is(.on, .spill) { opacity: 1; }
+
+.t-tabs { height: 158px; padding: 14px; }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tabs button { height: 52px; font-size: 20px; }
+.panel { margin-top: 14px; padding: 0 6px; font-size: 18px; line-height: 25px; } .panel b { font-weight: 400; font-size: 23px; line-height: 30px; }
+
+.t-card { height: 224px; padding: 18px 16px; } .t-card h4 { font: 400 23px/26px var(--face); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .t-card[data-on] :is(.on, .spill) { opacity: 1; } .t-card p { margin-top: 8px; font-size: 17px; line-height: 22px; } .t-card small { position: absolute; left: 16px; bottom: 14px; font-size: 17px; }
+.t-dial { height: 224px; display: grid; grid-template-columns: 1fr auto; padding-top: 12px; align-content: start; row-gap: 8px; }
+.dial { grid-column: 1 / -1; justify-self: center; width: 148px; height: 148px; zoom: .94; touch-action: none; cursor: grab; } .dial input { pointer-events: none; }
+.knob { position: absolute; inset: 28px; } .hand { position: absolute; inset: 0; rotate: calc((var(--at) - .5) * 270deg); }
+
+.t-pan { height: auto; padding: 10px 6px 12px; } .name { padding-left: 8px; }
+.pan { position: relative; width: 100%; aspect-ratio: 1; margin-top: 4px; container-type: inline-size; touch-action: none; }
+.f { --size: 19cqw; position: absolute !important; z-index: 1; width: var(--size); height: var(--size); border-radius: 50%; left: calc(50cqw + 35cqw * sin(var(--turn) * 1turn) - var(--size) / 2); top: calc(50cqw + 35cqw * cos(var(--turn) * 1turn) - var(--size) / 2); font-size: 19px !important; }
+.f.mid { --size: 30cqw; left: 35cqw; top: 35cqw; font-size: 24px !important; } .f sub { font-size: .66em; }
+.f .on, .f .spill { transition: opacity 1.1s ease-out; } .f[data-hit] :is(.on, .spill) { opacity: 1; transition-duration: .04s; }
+.snake { z-index: 2; pointer-events: none; }
+
+.t-states { height: 80px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-content: center; padding: 14px; } .b:disabled { cursor: default; }
+
+.t-number { height: 216px; display: grid; align-content: center; gap: 8px; }
+.num { height: 56px; touch-action: none; cursor: ns-resize; } .num output { position: absolute; inset: 0 auto 0 14px; font-size: 40px; line-height: 56px; } .num input { pointer-events: none; } .num .unit { position: absolute; right: 30px; bottom: 9px; font-size: 15px; line-height: 20px; }
+.sets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .b.set { height: 48px; font-size: 19px !important; }
+.t-queue { height: 216px; display: grid; align-content: center; }
+.q { display: grid !important; grid-template-columns: 1fr 60px; align-items: center; height: 60px; text-align: left; }
+.q b, .q small { display: block; font-weight: 400; font-size: 19px; line-height: 23px; } .q small { font-size: 15px; line-height: 18px; }
+.q[data-wait] .lid { translate: 13px 0; }
+.t-rows { height: 216px; display: grid; align-content: center; gap: 6px; list-style: none; padding: 12px 8px; }
+.t-rows li { position: relative; display: flex; align-items: center; gap: 7px; height: 52px; padding: 0 6px; font-size: 17px; white-space: nowrap; } .t-rows time { margin-left: auto; font-size: 16px; } .dot { flex: none; width: 12px; height: 12px; }
+.t-pad { height: 216px; padding: 10px; }
+.pad { width: 100%; height: 164px; touch-action: none; overflow: hidden; cursor: crosshair; } .pad .on { opacity: 1; }
+.pad .grip { position: absolute; width: 34px; height: 34px; left: calc(var(--x) * (100% - 34px)); top: calc(var(--y) * (100% - 34px)); }
+.axes { display: flex; justify-content: space-between; margin-top: 7px !important; font-size: 16px; line-height: 22px; } .axes output { font-size: 17px; }
+.t-pager { overflow: hidden; height: 216px; display: grid; justify-items: center; align-content: space-between; }
+.moon { width: 112px; height: 112px; border-radius: 50%; } .moon > i { border-radius: 50%; } .moon :is(.on, .spill) { opacity: 1; } .moon .spill { opacity: var(--p); }
+.moon .lid { width: 100%; height: 100%; translate: calc(var(--p) * 106%) 0; transition: translate .45s cubic-bezier(.4, 0, .1, 1); } .moon { overflow: hidden; z-index: 1; }
+.steps { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; width: 100%; text-align: center; } .steps .b { height: 48px; } .steps output { font-size: 17px; }
+.steps svg { display: block; width: 24px; height: 24px; margin: auto; fill: none; stroke: currentColor; stroke-width: 3; }
+.steps [aria-disabled="true"] { opacity: .5; }
+.t-arches { height: 216px; padding: 14px 10px; display: grid; grid-template-columns: repeat(3, 1fr); }
+.t-arches > :is(.off, .rim) { inset: 14px 10px auto; height: 112px; } .t-arches label { position: relative; z-index: 1; height: 100%; cursor: pointer; }
+.t-arches label > :is(.on, .fig, .spill) { position: absolute; inset: 0 0 auto; height: 112px; opacity: 0; transition: opacity .25s; } .t-arches :checked ~ .on { opacity: 1; } .t-arches :checked ~ .spill { opacity: 1; }
+.t-arches label span { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-size: 18px; line-height: 34px; } .t-arches input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .look * { transition-duration: .01s !important; } }
+.t[data-zero] :is(.on, .spill) { opacity: 0 !important; }
+.pan:has(.f:focus-visible) .snake { opacity: .3; } /* the serpent steps back, so that a person who uses keys sees where they are */
+.steps .b { --out: -3px !important; }
+.t-pager::after { z-index: 0; } .steps { z-index: 1; }
+.nopic :is(.snake, .moon, .t-card .foot, .t-arches .fig) { visibility: hidden; }
+/* the place of the focus edge; each look draws it */
+.look :is(button, .pad):focus-visible::after, .is-focus::after, .look :is(.in, .sl, .dial, .num, .t-arches label):has(:focus-visible)::after { content: ""; position: absolute; z-index: 6; inset: var(--out, -5px); pointer-events: none; }
+@container (max-width: 335px) { .t-slider { column-gap: 4px; } .look .t-slider :is(label, output) { font-size: 15px; } .look .num output { font-size: 30px; } .t-rows li { gap: 5px; padding: 0 2px; font-size: 15px; } .t-rows time { font-size: 14px; } }

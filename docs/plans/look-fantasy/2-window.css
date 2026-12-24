@@ -1,0 +1,91 @@
+/* Direction 2, glass and lead. Plaster is the wall, lead is each line and each edge, glass is what you press and slide, brass is what you turn. What is on has the light behind it, and its colour falls on the wall. */
+@font-face { font-family: "Look Amarante"; src: url(fonts/amarante-latin-400-normal.woff2) format("woff2"); }
+.d2 { --face: "Look Amarante", Georgia, serif; --text: #ece7dc; --quiet: #bfc3cf; --cast: rgba(0, 0, 0, .6); --smoke: #39424f; --amber: #e98a12; --blue: #1d4c9c; --sea: #82b8a9; --on-sea: #0d1f1d; --glow: 255, 168, 48; background: #171a28 url(img/w-plaster-night.webp) 0 0 / 220px; background-blend-mode: multiply; color: var(--text); }
+.day .d2 { --text: #20242e; --quiet: #474d5a; --cast: rgba(52, 48, 60, .38); --smoke: #5b6674; --amber: #f29c1c; --blue: #1f55ab; --sea: #86b7a8; --glow: 246, 150, 20; background: #b9b4a8 url(img/w-plaster-day.webp) 0 0 / 220px; background-blend-mode: multiply; }
+.d2 .t { background: url(img/w-plaster-night.webp) 0 0 / 220px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .4), inset 1px 1px 0 rgba(255, 255, 255, .10), 0 2px 5px var(--cast); }
+.day .d2 .t { background-image: url(img/w-plaster-day.webp); box-shadow: 0 0 0 1px rgba(80, 74, 66, .35), inset 1px 1px 0 #fff, 0 2px 5px var(--cast); }
+.d2 h3 { color: var(--text); } .d2 .hint, .d2 .unit { color: var(--quiet); }
+
+/* a pane, and the lead round it */
+.d2 .pl, .d2 .off, .d2 .on { --c: var(--smoke); background: linear-gradient(115deg, rgba(255, 255, 255, .20), transparent 30% 55%, rgba(255, 255, 255, .10) 62%, transparent 72%), url(img/w-glass.webp) 0 0 / 200px, var(--c); background-blend-mode: screen, hard-light, normal; }
+.d2 .pl { inset: 2px; border-radius: 6px; } .d2 .pl::before, .d2 .rim { border: 1px solid transparent; border-image: url(img/w-came.webp) 24 / 12px stretch; } .d2 .pl::before { content: ""; position: absolute; inset: -2px; filter: drop-shadow(1px 2px 1.5px var(--cast)); }
+.d2 .on { --lx: 50%; --ly: 60%; background: radial-gradient(circle at var(--lx) var(--ly), #fffbe6 6%, rgba(255, 236, 164, .92) 26%, rgba(255, 206, 92, .45) 58%, transparent 88%), url(img/w-glass.webp) 40px 60px / 200px, var(--amber); background-blend-mode: normal, hard-light, normal; }
+.d2 .spill { inset: 8px -12px -18px 6px !important; border-radius: 12px; background: radial-gradient(closest-side, rgba(var(--glow), .75), rgba(var(--glow), .3) 60%, transparent); mix-blend-mode: screen; }
+.day .d2 .spill { background: linear-gradient(100deg, rgba(255, 178, 62, .8), rgba(255, 206, 110, .6)); filter: blur(3px); mix-blend-mode: multiply; transform: skewX(-14deg); }
+
+.d2 .b > span { display: block; } .d2 .main .pl { --c: var(--blue); } .d2 .main > span { color: #fff8e4; font-size: 23px; text-shadow: 0 1px 2px rgba(4, 12, 40, .8); }
+.d2 .main .pl { background: linear-gradient(115deg, rgba(255, 255, 255, .22), transparent 30% 55%, rgba(255, 255, 255, .12) 62%, transparent 72%), url(img/w-glass.webp) 0 0 / 200px, linear-gradient(90deg, #4f93b8 18px, var(--blue) 0 calc(100% - 18px), #4f93b8 0); background-blend-mode: screen, hard-light, normal; } .d2 .main .pl::before { border-image: url(img/w-main.webp) 0 50 fill / 0 25px stretch; }
+.d2 :is(.second, .set, .steps .b) .pl { --c: var(--sea); } .d2 :is(.second, .set, .steps .b) > span { color: var(--on-sea); }
+/* pressed: the pane goes in, and the finger takes its light */
+.d2 .b:active .pl, .d2 .is-down .pl, .d2 .tabs button:active .pl { filter: brightness(.5) saturate(1.3); } .d2 .b:active > span, .d2 .is-down > span { translate: 1px 2px; } .d2 .b:active .pl::before, .d2 .is-down .pl::before { filter: none; box-shadow: inset 3px 5px 7px rgba(0, 0, 0, .6); border-radius: 8px; }
+.d2 .b.second.is-down > span, .d2 .b.b:active > span { color: #fff; }
+.d2 .b:disabled .pl { --c: #8b8f92; opacity: .55; } .d2 .b:disabled > span { color: var(--text); opacity: .75; }
+/* focus: a fillet of white glass round the lead */
+.d2 :is(button, .pad):focus-visible::after, .d2 .is-focus::after, .d2 :is(.in, .sl, .dial, .num, label):has(:focus-visible)::after { border: 4px solid #fffdf2; border-radius: 9px; box-shadow: 0 0 0 2px #2c3036, inset 0 0 0 1px #2c3036, 0 0 9px 3px rgba(var(--glow), .65); --out: -5px; }
+
+/* writing: a pane of white glass, the words are painted on it */
+.d2 .in > .pl { --c: #cfdad6; } .day .d2 .in > .pl { --c: #dfeae6; } .d2 .in input { color: #14181f; caret-color: #1f55ab; }
+.d2 .in { border-radius: 6px; }
+
+.d2 .lamp > :is(.off, .on) { inset: 2px; border-radius: 15px; } .d2 .lamp > .on { --lx: 15px; --ly: 50%; } .d2 .lamp > .rim { border-image: url(img/w-came-round.webp) 34 / 17px stretch; filter: drop-shadow(1px 2px 1px var(--cast)); }
+.d2 .lid, .d2 .grip { background: url(img/w-rondel.webp) 50% / 100% no-repeat; filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, .6)); }
+.d2 .lamp > .spill { inset: 14px 18px -16px -6px !important; }
+
+/* the slider: ten panes, and the light goes from one to the next */
+.d2 .sl > :is(.off, .on, .rim) { inset: 7px 0; } .d2 .sl > :is(.off, .on) { inset: 9px 2px; border-radius: 5px; }
+.d2 .sl > .on { --lx: calc(var(--at) * 100%); --ly: 50%; clip-path: inset(0 calc((1 - var(--at)) * 100%) 0 0); background: radial-gradient(circle 60px at var(--lx) 50%, #fffbe6, rgba(255, 232, 150, .8) 30%, transparent), url(img/w-glass.webp) 40px 60px / 200px, var(--amber); background-blend-mode: normal, hard-light, normal; }
+.d2 .sl > .rim::before { content: ""; position: absolute; inset: 1px 2px; background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 3px), #2f343b calc(10% - 3px), #a4abb0 calc(10% - 1.8px), #4b5158 calc(10% - .8px) 10%); -webkit-mask: linear-gradient(90deg, #000 calc(100% - 5px), transparent 0); mask: linear-gradient(90deg, #000 calc(100% - 5px), transparent 0); }
+.d2 .sl > .spill { inset: 20px auto -10px 4px !important; width: calc(var(--at) * 100% + 4px); }
+
+.d2 .tabs button { height: 56px; } .d2 .t-tabs { padding-top: 10px; } .d2 .tabs :is(.pl, .on) { inset: 0; border-radius: 0; clip-path: polygon(3px 100%, 3px 40%, 8px 25%, 24px 14%, 50% 6%, calc(100% - 24px) 14%, calc(100% - 8px) 25%, calc(100% - 3px) 40%, calc(100% - 3px) 100%); }
+.d2 .tabs .pl::before { display: none; } .d2 .tabs .rim { border: 0; background: url(img/w-tab.webp) 0 0 / 100% 100%; filter: drop-shadow(1px 2px 1px var(--cast)); }
+.d2 .tabs span { top: 5px; color: #f4f1e6; text-shadow: 0 1px 2px #000; } .d2 .tabs [aria-selected="true"] span { color: #1a0c02; text-shadow: none; }
+.d2 .tabs .spill { inset: 26px -10px -20px 8px !important; }
+
+.d2 .t-card > .pl { display: none; } .d2 .t-card { padding-top: 18px; }
+.d2 .t-card > .spill { inset: auto 6px 30px 18px !important; height: 44px; } .d2 .t-card .foot { position: absolute; top: auto !important; left: 12px; right: 12px; bottom: 40px; height: 46px; background: url(img/w-card.webp) 0 0 / 100% 100%; filter: brightness(.62) saturate(.8) drop-shadow(1px 3px 2px var(--cast)); } .d2 .t-card .foot.on { filter: none; } .d2 .t-card .foot.on::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle 74px at 73% 35%, rgba(255, 240, 180, .95) 10%, rgba(255, 190, 70, .5) 40%, transparent); mix-blend-mode: soft-light; }
+
+.d2 .dial > .off { inset: 4px; border-radius: 50%; } .d2 .dial > .rim { border: 0; background: url(img/w-rose.webp) 0 0 / 148px; filter: drop-shadow(1px 2px 2px var(--cast)); }
+.d2 .dial > .on { inset: 4px; border-radius: 50%; background: radial-gradient(closest-side, transparent 62%, #fff6cf 66%, #ffd672 78%, transparent 80%), url(img/w-glass.webp) 40px 60px / 200px, repeating-conic-gradient(from 225deg, #f0a01e 0 13.5deg, #e2770e 0 27deg); background-blend-mode: normal, hard-light, normal; -webkit-mask: conic-gradient(from 225deg, #000 calc(var(--at20, var(--at)) * 270deg), transparent 0); mask: conic-gradient(from 225deg, #000 calc(var(--at20, var(--at)) * 270deg), transparent 0); }
+.d2 .dial > .spill { inset: -20px !important; border-radius: 50%; filter: none; transform: none; background: radial-gradient(closest-side, transparent 60%, rgba(var(--glow), .7) 74%, transparent); --m: conic-gradient(from 198deg, transparent, #000 34deg calc(var(--at) * 270deg + 24deg), transparent calc(var(--at) * 270deg + 50deg)); -webkit-mask: var(--m); mask: var(--m); }
+.d2 .knob { inset: 29px; background: url(img/w-knob.webp) 0 0 / 100%; filter: drop-shadow(2px 4px 4px rgba(0, 0, 0, .6)); }
+.d2 .hand::before { content: ""; position: absolute; left: calc(50% - 4px); top: 31px; width: 8px; height: 24px; border-radius: 3px; background: linear-gradient(90deg, #23262b, #565c63 55%, #b4babd); box-shadow: 0 0 0 1px rgba(40, 24, 4, .7); }
+
+.d2 .disc { border-radius: 50%; background: url(img/w-pan.webp) 0 0 / 100%, linear-gradient(115deg, rgba(255, 255, 255, .20), transparent 30% 55%, rgba(255, 255, 255, .10) 62%, transparent 72%), url(img/w-glass.webp) 0 0 / 200px, repeating-conic-gradient(#28486f 0 45deg, #2d5580 0 90deg); background-blend-mode: normal, screen, hard-light, normal; filter: drop-shadow(2px 4px 4px var(--cast)); }
+.day .d2 .disc { background-color: transparent; }
+.d2 .snake { background: url(img/w-serpent.webp) 0 0 / 100%; }
+.d2 .f > span { color: #f6f2e6; z-index: 2; text-shadow: 0 1px 2px #000, 0 0 4px #000; transition: color .3s .7s; } .d2 .f[data-hit] > span { color: #1a0c02; text-shadow: none; transition: none; }
+.d2 .f .off { --c: #38414d; inset: 7%; border-radius: 50%; box-shadow: 0 0 0 2px #50565d, 0 0 0 3px #98a0a5, 1px 2px 3px 2px rgba(0, 0, 0, .5); } .d2 .f.mid .off { inset: 14%; }
+.d2 .f .on { inset: 0; border-radius: 50%; --ly: 50%; -webkit-mask: radial-gradient(closest-side, #000 70%, transparent); mask: radial-gradient(closest-side, #000 70%, transparent); } .d2 .f .spill { inset: -30% !important; border-radius: 50%; mix-blend-mode: screen !important; background: radial-gradient(closest-side, rgba(var(--glow), .8), transparent) !important; }
+.d2 .f:focus-visible::after { border-radius: 50%; inset: 0; }
+
+.d2 .num .pl { --c: var(--blue); } .d2 .num output { color: #fff8e4; text-shadow: 0 1px 2px rgba(4, 12, 40, .8); } .d2 .num .unit { color: #e6ecfa; }
+.d2 .num .grip { position: absolute; inset: 5px 5px 5px auto; width: 22px; margin: 0; filter: none; background: linear-gradient(#4b5158, #4b5158) 0 0 / 3px 100% no-repeat, linear-gradient(transparent calc(50% - 1.5px), #4b5158 0 calc(50% + 1.5px), transparent 0), url(img/w-glass.webp) 0 0 / 200px, linear-gradient(#8cc4b4, #6aa896); background-blend-mode: normal, normal, hard-light, normal; }
+.d2 .num .grip::before { content: ""; position: absolute; inset: 7px 5px 7px 8px; background: #0d1f1d; clip-path: polygon(50% 0, 100% 24%, 0 24%, 0 76%, 100% 76%, 50% 100%, 0 76%, 0 24%); }
+.d2 .set[aria-pressed="true"] .pl { background: radial-gradient(circle at 50% 60%, #fffbe6 6%, rgba(255, 236, 164, .92) 26%, rgba(255, 206, 92, .45) 62%, transparent 92%), url(img/w-glass.webp) 40px 60px / 200px, var(--amber); background-blend-mode: normal, hard-light, normal; }
+
+.d2 .q + .q::before { content: ""; position: absolute; inset: -2px -2px auto; height: 4px; border-radius: 2px; background: linear-gradient(#a4abb0, #3c4148); box-shadow: 0 1px 2px var(--cast); } .d2 .q small { color: var(--quiet); }
+.d2 .q[data-wait] .on { opacity: 1; clip-path: inset(52% 0 0 0); background: radial-gradient(34px 12px at 50% 100%, #fffbe6 20%, rgba(255, 220, 120, .8) 60%, transparent), url(img/w-glass.webp) 40px 60px / 200px, #b8640c; background-blend-mode: normal, hard-light, normal; }
+
+.d2 .t-rows li + li::before { content: ""; position: absolute; inset: -5px 0 auto; height: 4px; border-radius: 2px; background: linear-gradient(#a4abb0, #3c4148); box-shadow: 0 1px 2px var(--cast); }
+.d2 .t-rows :is(li[aria-current], li[aria-current] + li)::before { display: none; }
+.d2 .t-rows .pl { display: none; } .d2 .t-rows .on { inset: 1px 0; border-radius: 4px; --lx: 14px; --ly: 50%; background: radial-gradient(circle 170px at 14px 50%, #fffbe6, rgba(255, 236, 164, .9) 45%, rgba(255, 214, 110, .5) 100%), url(img/w-glass.webp) 40px 60px / 200px, var(--amber); background-blend-mode: normal, hard-light, normal; } .d2 .t-rows .rim { inset: -1px -2px; } .d2 .t-rows [aria-current] :is(span, time) { color: #1a0c02; }
+.d2 .t-rows .spill { inset: 26px -4px -16px 10px !important; }
+.d2 .dot { width: 13px; height: 17px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: linear-gradient(120deg, #93a2b4, #4a5768); } .d2 [aria-current] .dot { background: #1a0c02; }
+
+/* the pad: diamonds, and a light that goes behind them */
+.d2 .pad .off { inset: 2px; --c: #2b5a66; } .day .d2 .pad .off { --c: #4c7f8a; }
+.d2 .pad .on { inset: 2px; background: url(img/w-glass.webp) 40px 60px / 200px, radial-gradient(74px 74px at calc(17px + var(--x) * (100% - 34px)) calc(17px + var(--y) * (100% - 34px)), #fff9dc 10%, #ffd56a 30%, #f0921a 58%, #a8520c 80%, transparent); background-blend-mode: hard-light, normal; -webkit-mask: radial-gradient(86px 86px at calc(17px + var(--x) * (100% - 34px)) calc(17px + var(--y) * (100% - 34px)), #000 50%, transparent); mask: radial-gradient(86px 86px at calc(17px + var(--x) * (100% - 34px)) calc(17px + var(--y) * (100% - 34px)), #000 50%, transparent); }
+.d2 .pad .rim::before { content: ""; position: absolute; inset: 1px; background: url(img/w-quarry.webp) 50% 50% / 37.25px 40px; }
+
+.d2 .moon > .off { --c: #1c2c52; } .d2 .moon > .on { background: url(img/w-moon.webp) 0 0 / 100%; } .d2 .moon > .rim { border: 0; background: url(img/w-ringlead.webp) 0 0 / 100%; }
+.d2 .moon .lid { background: linear-gradient(115deg, rgba(255, 255, 255, .2), transparent 30% 55%, rgba(255, 255, 255, .1) 62%, transparent 72%), url(img/w-glass.webp) 0 0 / 200px, #234489; background-blend-mode: screen, hard-light, normal; box-shadow: 0 0 0 2.5px #5a6167, 0 0 0 3.5px #b4babd; } .d2 .moon .spill { display: none; }
+.d2 .t-pager::after { content: ""; position: absolute; left: calc(50% - 26px * (1 - var(--p))); top: 70px; width: 156px; height: 156px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 226, 150, .9) 60%, transparent); opacity: min(1, var(--p) * 1.6); mix-blend-mode: screen; pointer-events: none; }
+.day .d2 .t-pager::after { mix-blend-mode: multiply; background: radial-gradient(closest-side, rgba(255, 206, 110, .9) 72%, transparent); translate: -46% -44%; }
+
+.d2 .t-arches > .off { display: none; } .d2 .t-arches > .rim { border: 0; background: url(img/w-lancets.webp) 0 0 / 100% 100%; z-index: 2; pointer-events: none; filter: drop-shadow(1px 2px 1px var(--cast)); }
+.d2 .t-arches label::before, .d2 .t-arches label > .on { content: ""; position: absolute; inset: 0 3px auto; height: 108px; clip-path: polygon(50% 5%, 66% 12%, 82% 22%, 93% 35%, 96% 100%, 4% 100%, 7% 35%, 18% 22%, 34% 12%); }
+.d2 .t-arches label::before { background: linear-gradient(115deg, rgba(255, 255, 255, .20), transparent 30% 55%, rgba(255, 255, 255, .10) 62%, transparent 72%), url(img/w-glass.webp) 0 0 / 200px, var(--smoke); background-blend-mode: screen, hard-light, normal; }
+.d2 .t-arches label > .on { --ly: 66%; } .d2 .t-arches label > .spill { inset: 74px -6px auto 6px !important; height: 62px; }
+.d2 .t-arches label > .fig { display: none; }
+.d2 .t-rows li { padding: 0 9px; }

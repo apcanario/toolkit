@@ -1,0 +1,47 @@
+/* What the three boards share: the grid, the seed bar, and the machine in the tokens of the look (ui/fronts/rstr/design) */
+.board { --ground: #0a0a0c; --plate: #17171b; --inner: #0e0e10; --on: #2c2c33; --ink: #f1efe9; --ink2: #f1efe9bf; --edge: #f1efe999; --hair: #f1efe92e; --main: #f1efe9; --onmain: #0a0a0c; --lift: 0 3px 12px #0009;
+  position: relative; width: 100%; margin: 0 auto 16px; padding: 8px; background: var(--ground); color: var(--ink); font: 500 14px/18px "DM Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+.board[data-mode="light"] { --ground: #d9d5ca; --plate: #ebe8df; --inner: #f6f4ee; --on: #ffffff; --ink: #141417; --ink2: #141417c4; --edge: #141417cc; --hair: #14141742; --main: #141417; --onmain: #f1efe9; --lift: 0 3px 10px #14141738; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.wide { grid-column: 1 / -1; } .tall { grid-row: span 2; }
+.tile { position: relative; display: flex; flex-direction: column; gap: 8px; }
+.print { width: 100%; height: auto; flex: none; }
+.ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.board :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.bar { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; margin: -8px -8px 0; padding: 8px; background: var(--ground); }
+.seed { flex: none; display: grid; place-items: center; width: 116px; height: 48px; font: 400 15px/1 "DM Mono", monospace; background: var(--inner); border-radius: 12px; }
+.key { min-width: 48px; height: 48px; display: grid; place-items: center; background: var(--plate); border-radius: 12px; } .new { flex: 1; font-weight: 700; }
+.key:disabled { opacity: .35; } .key:active { background: var(--on); }
+.main { display: flex; align-items: center; justify-content: center; gap: 10px; height: 56px; width: 100%; background: var(--main); color: var(--onmain); font-weight: 700; font-size: 16px; letter-spacing: .14em; text-transform: uppercase; border-radius: 14px; }
+.second { display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; width: 100%; background: var(--plate); border-radius: 12px; font-size: 15px; }
+.second[aria-pressed="true"] { background: var(--on); box-shadow: inset 0 0 0 1.5px var(--edge); font-weight: 700; }
+.entry label { display: block; font-size: 13px; line-height: 17px; margin: 0 0 3px 2px; color: var(--ink2); }
+.field { width: 100%; height: 48px; padding: 0 12px; border: 1.5px solid var(--edge); border-radius: 12px; background: var(--inner); font-size: 17px; font-weight: 500; }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; min-height: 48px; text-align: left; }
+.track { position: relative; flex: none; width: 44px; height: 26px; border-radius: 13px; box-shadow: inset 0 0 0 1.5px var(--edge); }
+.track::after { content: ""; position: absolute; left: 4px; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--edge); transition: left .12s; }
+.switch[aria-checked="true"] .track { background: var(--main); box-shadow: none; } .switch[aria-checked="true"] .track::after { left: 22px; background: var(--onmain); }
+.switch[data-wait] .track { background: none; box-shadow: inset 0 0 0 1.5px var(--edge); } .switch[data-wait] .track::after { left: 13px; background: none; box-shadow: inset 0 0 0 3px var(--ink); }
+.switch small { display: block; font-size: 12px; line-height: 14px; color: var(--ink2); }
+.say { display: flex; justify-content: space-between; font-size: 14px; } .say output { font-weight: 700; }
+input[type="range"] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; background: none; cursor: pointer; border-radius: 8px; }
+.range input { --p: calc(var(--at) * (100% - 22px) + 11px); }
+.range input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--main) var(--p), var(--hair) var(--p)); }
+.range input::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--main) var(--p), var(--hair) var(--p)); }
+.range input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: var(--main); box-shadow: 0 0 0 3px var(--plate); }
+.range input::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: var(--main); box-shadow: 0 0 0 3px var(--plate); }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); } .tabs button { height: 48px; border-radius: 12px; color: var(--ink2); }
+.tabs [aria-selected="true"] { background: var(--on); color: var(--ink); font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--edge); }
+.dial { display: flex; align-items: center; gap: 10px; } .dial .say { display: grid; font-size: 14px; line-height: 17px; } .dial output { font-size: 22px; line-height: 25px; } .dial small { font-size: 12px; line-height: 15px; color: var(--ink2); }
+.knob { position: relative; flex: none; width: 56px; height: 56px; touch-action: none; cursor: grab; }
+.knob input, .number input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.arc { fill: none; stroke: var(--hair); stroke-width: 4; stroke-linecap: round; } .lit { stroke: var(--ink); stroke-dasharray: calc(var(--at) * 100) 200; } .knob[style*="--at: 0;"] .lit { stroke: none; }
+.cap { transform: rotate(calc(var(--at) * 270deg - 135deg)); transform-origin: 32px 32px; } .cap circle { fill: var(--on); stroke: var(--edge); stroke-width: 1.5; } .cap path { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+:is(.knob, .number):has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 12px; }
+.number { position: relative; display: flex; align-items: center; gap: 6px; height: 52px; padding: 0 12px; background: var(--inner); border-radius: 12px; box-shadow: inset 0 0 0 1.5px var(--hair); touch-action: none; cursor: ns-resize; }
+.number span { margin-right: auto; } .number output { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; } .number small { font-size: 12px; color: var(--ink2); }
+.words h3 { font-size: 17px; line-height: 21px; } .words p { font-size: 14px; line-height: 18px; color: var(--ink2); margin: 3px 0 8px; }
+.ticket { display: inline-block; font: 400 14px/28px "DM Mono", monospace; padding: 0 14px; }
+.blank { fill: var(--inner); } .line { fill: none; stroke: var(--edge); stroke-width: 5; stroke-linejoin: round; }
+.main:disabled { opacity: .35; cursor: default; }
+@media (max-width: 379px) { .trio .track { width: 38px; } .trio .switch[aria-checked="true"] .track::after { left: 16px; } .trio .switch[data-wait] .track::after { left: 10px; } .trio .switch { gap: 2px; } }

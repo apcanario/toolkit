@@ -1,0 +1,21 @@
+/* Where the film and its text are, the same in each look: the film over the text; from 640 px of its own width beside it, at the left. The place of the film has its size before the film comes, while it plays, and when it does not come. A look draws the place, the button, the words and the text. */
+[data-part="film"][data-el="film"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: block; height: 100%; min-width: 0; padding: 0 !important; white-space: normal; overflow-wrap: anywhere; text-align: start; }
+:where([data-part="film"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; }
+[data-part="film"] :is(p, h2, h3, h4, ol) { margin: 0; padding: 0; }
+[data-part="film"] > [data-el="box"] { box-sizing: border-box; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); height: 100%; min-width: 0; }
+/* a film that stands (9 / 16) is not higher than most of the screen */
+[data-part="film"] [data-el="frame"] { position: relative; box-sizing: border-box; justify-self: center; width: min(100%, 68dvh * var(--film-wide, 1.7778)); aspect-ratio: var(--film-ratio, 16 / 9); overflow: hidden; contain: strict; }
+[data-part="film"] [data-el="frame"] > :is([data-still], [data-film]) { position: absolute; inset: 0; box-sizing: border-box; display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
+[data-part="film"] [data-film] { z-index: 1; background: #000; }
+/* the whole picture is the target; the button that one sees stands in its lower left corner */
+[data-part="film"] [data-play] { position: absolute; inset: 0; z-index: 1; box-sizing: border-box; display: flex; align-items: flex-end; justify-content: flex-start; width: 100%; height: 100%; padding: 14px 16px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+[data-part="film"] [data-play] > * { box-sizing: border-box; min-height: 48px; display: flex; align-items: center; } [data-part="film"] [data-play] > [data-word] { padding: 0 16px 0 2px; } [data-part="film"] [data-play] > [data-length] { margin-inline-start: auto; padding: 0 12px; } [data-part="film"] [data-length]:empty { display: none; }
+[data-part="film"] [data-sign] { flex: none; justify-content: flex-end; width: 40px; padding-inline-end: 8px; } [data-part="film"] [data-sign]::before { content: ""; width: 16px; height: 18px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+[data-part="film"] [data-el="beside"] { min-width: 0; min-height: 0; overflow: hidden auto; padding: 12px 16px 16px; display: grid; align-content: start; gap: 4px; }
+/* the words change, the lines under them stay: room for two lines, and a row for the two ways out */
+[data-part="film"] [data-el="said"] { min-height: 2lh; }
+[data-part="film"] [data-el="ways"] { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; min-height: 48px; margin-block-end: 8px; }
+[data-part="film"] :is([data-stop], [data-page]) { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 48px; cursor: pointer; touch-action: manipulation; } [data-part="film"] [data-stop] { padding: 0 16px; }
+[data-part="film"] [data-el="text"] { display: grid; gap: 8px; } [data-part="film"] [data-steps] { padding-inline-start: 1.6em; display: grid; gap: 6px; }
+@container (min-width: 640px) { [data-part="film"] > [data-el="box"] { grid-template: minmax(0, 1fr) / minmax(0, 3fr) minmax(0, 2fr); } [data-part="film"] [data-el="frame"] { align-self: start; } [data-part="film"] [data-el="beside"] { padding: 4px 18px 16px; } }
+@media print { [data-part="film"][data-el="film"], [data-part="film"] > [data-el="box"], [data-part="film"] [data-el="beside"] { display: block; height: auto; overflow: visible; } [data-part="film"] :is([data-play], [data-stop], [data-film]) { display: none; } [data-part="film"] [data-page]::after { content: " (" attr(href) ")"; } }

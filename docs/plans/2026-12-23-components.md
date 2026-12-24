@@ -356,3 +356,98 @@ All four come from the handbook of karate (`wado-ryu`, public), and are for anyb
 | eightbit | a sign on the wall | a window with its light | the storeys of a house; the door is where one stands | its parts "Disclosure", "The slot", "Choice", "Row" |
 
 The signature of a look is at full strength on one part only, and small on the other three, so that four parts beside each other do not say the same thing four times. The commit of each app is in the first comment of `tasks.css`. To play: `docs/plans/i9/handbook.html`.
+
+## 13. Arcs, the swap, the picked card and the filter rail in the 14 looks (step I8)
+
+They come from an app that is not public. **Arcs** are an addition to `sphere` (`data-arcs`): a link with a word is an arc over the ball. **`sphere-swap`** holds two spheres in one place. **`picked-card`** says what is chosen. **`filter-rail`** says which groups are seen. How to use them: `ui/lib/README.md`. When, and when not: `ui/lib/instruments/<part>.guide.json`; the cases: `docs/plans/i8/cases.md`.
+
+What is decided, and is the same in each look:
+- A part needs no other part. The swap tells its two spheres their place with an event (`sphereplace`), and the sphere works out its own way. The card and the ball are tied by the app, which hears one and calls the other: 30 lines in `docs/plans/i8/page.js`.
+- A state is a form: whole, a ring, a dashed ring, whole with a hole. The colour or the sign stays the one of the group.
+- A quiet arc is a hair. It is strong when its point is chosen or pointed at, and then it has its word.
+- The two balls stand beside each other in the middle of their way. So the one that is in front changes where nobody can see it, also when it is turned back.
+- One voice: the card says the thing, and the words over the ball are silent (`aria-live="off"`, written by the app).
+- A mark and a row that are on and off differ in grey too.
+- A small thing is small: a tag of the card has a target of 44 px and ink of 34. Portfolio and minimal have none, for there a tag is a cell of a table or a word.
+- The look is at full strength on the ball. The card and the rail show it at an edge, in a corner or in the type.
+- rstr: the names of the groups are a seed, and it chooses the print of the ball (dots, bars, a disc) and its turn. The same world is always the same print.
+
+| Look | The small ball, the card, the rail | Where it is from |
+|---|---|---|
+| esc | a pearl of the same glass; a raised pane with chips that sink; pearls in a sunk groove | `style.css:43-69`, `front/parts.css:7`, `:14-15`, `:30`, `engine/main.js:334` |
+| ram | a small sewn ball with a black label; a tile of the day in the hue of its group; patches in a rule, rows with a box | `www/css/app.css:452`, `:525-535`, `www/js/app.js:200`, `:209`, `:215` |
+| wado | a ball of the same cloth; a tile with the belt of its group; knots that are tied or not | `index.html:4196`, `:3239`, `:2860`, `:3259` |
+| rdr | a scope that is far off; a held voice with a frame of one pixel; square lamps on a rail | `index.html:78`, `:250`, `:51-55`, `screen.js:131-139` |
+| academy | a second globe on its foot; an entry with a typed plate; diamonds, and cells of the heat matrix | `kit/viz.py:3601`, `:3039`, `kit/build.py:661`, `:680` |
+| rstr | the small copy in the corner of the sheet, in another print; a poster with its data line; the signs on a plate, the drawer of the desk | `src/engine/graphics/dots.ts:19-37`, `bars.ts:7-31`, `disc.ts:13`, `overprint.ts:35`, `src/app/App.tsx:687`, `:1123`, `:1137`, `:1144` |
+| rlx | another ball of the table; a card of the hub; a wall of small bricks | its own parts: "Pager", "Button", "Sheet", "Choice" |
+| grv | a second trackball in its well; a dark window with keys; a row of lamps in a key | `src/ui/components.tsx:216`, `:482`, `src/style.css:842`, `:906-962`, `src/ui/tabs/DeskPads.tsx:66`, `src/ui/sheets.tsx:113` |
+| portfolio | the key map in the corner; a band between two rules with the orange block; the legend of the map | `tools/topo.py:640`, `:600-625`, `design/theme.css:200-219`, `:359-373`, `tools/build.py:566` |
+| rcl | the same ball far off, with its ring; a plate with one hairline; a square for each group | its own parts: "The sphere", "Card", "Button", "Choice", "Row" |
+| minimal | small beside large; one word in the large size over a black block; a full or an empty sign | its own parts: "What one presses", "Card", "Choice" |
+| fantasy | a small carved ball; a slab that stands out, with a brass line round the first action; studs in a groove | its own parts: "Button", "Card", "Slider", "Sheet" |
+| scifi | a second shell over its lamp; a panel with the corners of the lock; signs of light in a pane | its own parts: "Three panes", "Sheet", "Choice" |
+| eightbit | a house at the end of the street; a window with a stepped top; lamps, and windows with the light on | its own parts: "The slot", "Button", "Sheet" |
+
+The commit of each line is in the first comment of the CSS. No app was opened in this step: the lines are those that the plan and the drawings before have, and the forms are those of the parts of the look (`components.css`), which were drawn from the app. To play: `docs/plans/i8/world2.html`.
+
+**What it costs.** `node docs/plans/i8/speed.mjs`, and the result in `docs/plans/i8/speed.txt`. `node docs/plans/i8/faults.mjs`: the planted faults, `faults.txt`.
+
+## 14. The book parts in the 14 looks (step I10)
+
+**Four parts from the handbook of karate**: `glossary`, `picture-dictionary`, `film`, `language`, in `ui/lib/instruments/`. What a person meets in the handbook today, measured: `docs/plans/i10/cases.md`.
+
+What is decided, and is the same in each look:
+- The strip goes to a group and hides nothing; only the search hides. A group with nothing in it stays in its place and is off, so no target moves while one types.
+- The glossary and the picture dictionary have one head: the search, how many there are, the strip. The search is in view at the start.
+- A sign with two or three pictures is one sign. Its pictures stand in their order, the first one left or on top.
+- A film is asked for by a tap and by nothing else, and the words under it say so before the tap. With no network the place stays and the words say that.
+- A language is written in itself, never as a flag. The line that begins highest in the view is what stays.
+
+One CSS file for each look, `<look>/instruments/book.css`, no script. The rule of the review: a picture says a value or a state, or it goes. So no look has a motif here; the pictures are the signs and the film.
+
+| Look | What is its own | Where one reads (with no colour) |
+|---|---|---|
+| esc | a groove for the search, raised chips, italic names | the chip is full of light |
+| ram | a slot with a band in its hue for each group | a black block |
+| wado | the term large, in its own writing | a red pill, bold |
+| rdr | hairlines on the lattice, a plate of the plotter | a full square and a thick edge |
+| academy | the index of an atlas, a coloured pencil on what is found | the diamond |
+| rstr | the round machine; only signs and stills are printed | a thick edge |
+| rlx | pixel keys on the sand | a dark key with a white edge |
+| grv | the search is the dark window, the list a plate | a key in teal with an edge |
+| portfolio | heavy capitals over black rules | orange with a thick foot |
+| rcl | thin letters on hairlines | the red point |
+| minimal | one face in two sizes | a black block |
+| fantasy | slabs of stone; no serpent, no rope | the fire behind it, and a point |
+| scifi | panes of glass; no ring, no bracket | a brighter pane with a beam at its foot |
+| eightbit | signs on the wall; nobody looks out of a window | the lamp and a square |
+
+rstr, scifi and fantasy get new directions soon, so there it is the simplest honest drawing. To use all of them: `docs/plans/i10/book.html`. `day.jpg`, `night.jpg` and `large.jpg` beside it show them; `faults.txt` has the planted faults.
+
+## 15. The trail reader, find-all, the cited answer, the line in place and the work steps in the 14 looks (step I11)
+
+All five come from an app that is not public; the descriptions that they were built from are in `docs/plans/i11/give/`, and what a person feels there in `docs/plans/i11/cases.md`. **`trail-reader`**: a page beside a list, on by its links and back to the place where it was left. **`find-all`**: one field over different kinds of things. **`cited-answer`**: a text with small numbers that open their source. **`line-in-place`**: a found line that stays while more comes round it. **`work-steps`**: what a machine does now, and after it the steps in a fold. How to use them: `ui/lib/README.md`. When, and when not: `ui/lib/instruments/<part>.guide.json`.
+
+- **They are made of the standard parts:** a group, the filters and the steps are a `disclosure`, a choice of a filter is `choice`, a source is a `sheet`. The place under the eye is `place.js`.
+- **Three things are not as in the descriptions.** `aria-busy` stands on the answer and not on the whole part: in something that is busy a screen reader can keep back what a live region says, and the steps would not be heard. What is said of the steps has a region of its own, for the line that one sees changes with each step. The reader stands in a `stage` with the list, so that the list can be scrolled free of it.
+- **One drawing for the five**, `<look>/instruments/reading.css`, as with the handbook.
+
+| Look | A number in a text is | The found line has | At work | Drawn from |
+|---|---|---|---|---|
+| esc | a pearl | a tube of light | a pearl breathes | `front/parts.css:14-15`, `:97-112`, `style.css:43-69` |
+| ram | a black box | a bar of its hue in a black frame | a box fills with ink | `www/css/app.css:525-535`, `:452` |
+| wado | the end of a belt | a belt with its stripes | the red sun rises | `index.html:272`, `:4196`, `:2094` |
+| rdr | a square of one line | the ruler where it was triggered | a square sounds | `screen.js:131-139`, `:155-168` |
+| academy | the number of a figure | the lines of a height | a lozenge turns | `design/theme.css:331-333`, `kit/viz.py:3601` |
+| rstr | a disc of ink | a strip of the dot screen | a disc is printed | `src/engine/graphics/disc.ts:1` |
+| rlx | a small brick | a wall of bricks | a ball jumps | its own parts, "Button", "Pager" |
+| grv | the cap of a key | a row of lamps | three lamps run | `src/style.css:1102-1138`, `src/ui/tabs/DeskPads.tsx:66` |
+| portfolio | a black plate | the bar of a map | the cross of a peak | `tools/topo.py:600-625`, `design/theme.css:359-373` |
+| rcl | a circle of one line | the thread with the red body | a disc goes along its line | its own parts, "Choice", "Tabs" |
+| minimal | a black square | the bar, and larger letters | a bar grows, in the colour of the hand | its parts "Slider", "What one presses" |
+| fantasy | a boss of brass | a rope | a flame | its parts "Slider", "Tabs", "Row" |
+| scifi | a ring | a beam, in the brackets of the lock | a ring turns | its parts "Slider", "Three panes", "Pager" |
+| eightbit | a window with its light | the storeys of a house, with light behind it | the light in a window goes on and off | its parts "The slot", "Disclosure" |
+
+The commit of each app is in the first comment of `reading.css`. To play: `docs/plans/i11/library.html`.

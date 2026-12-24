@@ -1,0 +1,4 @@
+/* eightbit, the two balls: the small one is a round house at the end of the street, and its name is on a sign under it.
+   From the parts of this look: ../components.css, the first comment (one dot of 2 px, four colours in a tile); the house: sphere.css. */
+.swp-to { padding: 0 6px; background: var(--ink); color: var(--bone); font: 400 var(--t-1)/20px var(--slim); }
+.swp-go { border-radius: 0; } .swp-go:focus-visible { outline: 4px solid var(--lamp); outline-offset: 2px; }

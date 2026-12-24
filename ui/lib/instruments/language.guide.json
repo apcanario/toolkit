@@ -1,0 +1,24 @@
+{
+  "part": "language",
+  "is": "Two to five languages of one page: a tap changes all words at once, and the line that a person reads stays where it is.",
+  "use_when": [
+    {"say": "a page has all its text in two languages, and a person goes from one to the other to compare or to learn", "seen": "wado-ryu site/index.html: LanguageToggle in the bar of each page, English and Portuguese, at 5b5b03a"},
+    {"say": "a person is in the middle of a long text when they see that the other language is better", "seen": "docs/plans/i10/cases.md, Language switch: the place in 15,270 px of text is held by the browser, or by nobody"},
+    {"say": "a page is read aloud, and the voice must change with the words", "seen": "docs/plans/i10/cases.md, Language switch: lang of the page stays en, and the text is Portuguese"}
+  ],
+  "not_when": [
+    {"say": "there are more than five languages", "instead": "native:select", "why": "a row of buttons becomes a wall. A list of the browser holds as many as one likes"},
+    {"say": "each language is a page of its own with its own address", "instead": "native:a", "why": "then it is a way to another page: a link with hreflang can be sent and opened alone"},
+    {"say": "it is about units, a currency or a country", "instead": "choice", "why": "the words stay in the same language, and nothing has to hold the place"}
+  ],
+  "app_gives": ["all words in each language, or a promise that brings them", "the name of each language in itself: Português, and not Portuguese or a flag", "the memory: the listener keeps the choice, and the next visit begins with it", "the page in the right language from the first moment, with lang in the markup: this part begins after the script", "data that do not depend on a word: a group has an id, and its name is only shown"],
+  "words": ["no flag: a flag is a country", "what is said after the change is one short sentence in the new language", "never the language that is on as the only word: a person cannot know what a tap brings"],
+  "examples": [
+    {"name": "a recipe in two languages", "good": true, "markup": "language.recipe.html", "why": "a switch in a bar that stays, a text that is longer in one language, and the line that one reads does not move. It works when it is copied"},
+    {"name": "a switch for a title", "good": false, "markup": "language.bad-title.html", "why": "only the title is there in the second language, so after the tap a person reads the first one, and the page says it is the second"}
+  ],
+  "access": ["each language is said in its own voice, and which one is on", "after the change one short sentence in the new language, with its voice", "lang of the page is the language of the page, and a word that stayed in another one has its own", "the focus stays on the switch", "not tested: a person who uses it with a screen reader"],
+  "limits": ["little use yet: one public app has the case, with code of its own. So it is a trial", "the place is held by the line that begins highest in the view, under the bars that stand there: with nodes that are drawn again it needs an id, or the same structure in both languages", "text in the shadow root of another part does not change: that part gets its words again from the app", "a page that is found by a search engine needs an address for each language: this part does not make one"],
+  "related": ["choice", "glossary"],
+  "status": {"state": "trial", "since": "0e99c2b", "reviewed": null}
+}

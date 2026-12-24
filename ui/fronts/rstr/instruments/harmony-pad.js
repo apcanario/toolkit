@@ -1,2 +1,2 @@
-// rstr: nothing moves by itself. The second ink is under the bar and the finger in its frame.
+// rstr: nothing moves by itself. The plate and the line of a lane are CSS on data-hit, and the figure is of ../front.js.
 export const look = {};

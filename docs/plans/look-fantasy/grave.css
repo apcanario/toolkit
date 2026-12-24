@@ -1,0 +1,38 @@
+/* What the three grave versions have in common. Edges are exact, there is no glow round a thing: the lamp is low at the left, and what falls on the sheet is weak and on one side. */
+.gr { --t-s: 16px; color: var(--text); font-weight: var(--weight, 400); }
+.gr :is(h3, h4, b) { font-weight: var(--weight, 400) !important; }
+.gr h3 { color: var(--text); font-size: 19px; }
+.gr .hint, .gr .unit, .gr .q small { color: var(--quiet); }
+.gr .b > span, .gr .tabs span { display: block; }
+.gr .pl { border: 1px solid transparent; }
+.gr .t { border-radius: 0; overflow: clip; } .gr { --rim: #0a0806; --lit-a: #efc684; --lit-b: #c08444; --wait: #e2ab66; } .day .gr { --much: .34; --rim: #2a2018; --lit-a: #e3a558; --lit-b: #b06f30; --wait: #dd9a4c; }
+.gr .spill { inset: 2px 8% -14px -16px !important; background: radial-gradient(closest-side, rgba(var(--fall), var(--much, .5)), transparent); mix-blend-mode: screen; }
+.day .gr .spill { mix-blend-mode: multiply; }
+.gr .rim, .gr .f .rim { display: none; }
+.gr :is(button, .pad):focus-visible::after, .gr .is-focus::after, .gr :is(.in, .sl, .dial, .num, label):has(:focus-visible)::after { border: 2px solid var(--focus); --out: -5px; }
+.gr .f:focus-visible::after { border-radius: 50%; inset: 0; }
+.gr .b:active > span, .gr .is-down > span { translate: 0 1px; }
+.gr .b:disabled { opacity: .5; }
+
+.gr .in input { padding: 0 12px; }
+.gr .lamp > :is(.off, .on) { inset: 0; background-size: 100% 100% !important; }
+.gr .lid { width: 30px; height: 30px; top: 2px; left: 1px; } .gr [aria-checked="true"] .lid { translate: 28px 0; } .gr .q[data-wait] .lid { translate: 14px 0; } /* it waits: the slide stands in the middle, and a line of light shows at each side of it */
+.gr .q[data-wait] .lid::before { content: ""; position: absolute; inset: 4px -5px; background: linear-gradient(90deg, var(--rim) 1px, var(--wait) 0 4px, var(--rim) 0 5px, transparent 0 calc(100% - 5px), var(--rim) 0 calc(100% - 4px), var(--wait) 0 calc(100% - 1px), var(--rim) 0); z-index: -1; }
+.gr .sl > .on { clip-path: inset(0 calc((1 - var(--at)) * 100%) 0 0); } .gr .sl .grip { width: 14px; height: 38px; margin: 0; top: 3px; left: calc(var(--at) * 100% - 7px); }
+.gr .sl > .spill { inset: 2px auto -12px -18px !important; width: calc(var(--at) * 100% + 22px); }
+.gr .dial > .on { --m: conic-gradient(from 225deg, #000 calc(var(--at20, var(--at)) * 270deg), transparent 0); -webkit-mask: var(--m); mask: var(--m); } .gr .dial > :is(.off, .on) { background-size: 100%; }
+.gr .dial > .spill { inset: -8px !important; background: radial-gradient(closest-side, transparent 60%, rgba(var(--fall), .34) 74%, transparent); --m: conic-gradient(from 200deg, transparent, #000 34deg calc(var(--at) * 270deg + 16deg), transparent calc(var(--at) * 270deg + 40deg)); -webkit-mask: var(--m); mask: var(--m); }
+.gr .hand::before { content: ""; position: absolute; left: calc(50% - 1.5px); top: 31px; width: 3px; height: 26px; background: var(--mark); }
+.gr .f > span { transition: color .3s .7s; z-index: 2; } .gr .f[data-hit] > span { transition: none; }
+.gr .f :is(.off, .on) { inset: 4%; border-radius: 50%; background-size: 100% !important; } .gr .f.mid :is(.off, .on) { inset: 11%; } .gr .f .spill { inset: -8% 4% -20% -20% !important; }
+.gr .num output { font-size: 36px; } .gr .num .unit { bottom: 10px; right: 26px; }
+.gr .num .grip { position: absolute; inset: 9px 9px 9px auto; width: 9px; margin: 0; background: repeating-linear-gradient(var(--rule) 0 1px, transparent 1px 4.6px); }
+.gr .q + .q::before, .gr .t-rows li + li::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: var(--rule-dark); box-shadow: 0 1px 0 var(--rule-light); } .gr .t-rows li + li::before { top: -4px; }
+.gr .t-rows :is(.pl, .on) { display: none; } .gr .t-rows .spill { inset: -2px 62% -6px -26px !important; } .gr .t-rows li { padding: 0 4px; gap: 10px; }
+.gr .pad .grip { width: 28px; height: 28px; left: calc(var(--x) * (100% - 34px) + 3px); top: calc(var(--y) * (100% - 34px) + 3px); }
+.gr .moon .lid { left: 0; top: 0; width: 100%; height: 100%; translate: none !important; background-size: 100%; filter: none; clip-path: var(--phase); transition: clip-path .5s cubic-bezier(.4, 0, .1, 1); } /* a true phase, not an eclipse */
+.gr .t-pager::before { content: ""; position: absolute; z-index: 1; left: 50%; top: 134px; width: 78px; height: 5px; translate: -50% 0; background: linear-gradient(var(--rim) 1px, transparent 0 calc(100% - 1px), var(--rim) 0) 0 0 / calc((var(--p) * 4 + 1) * 20%) 100% no-repeat, linear-gradient(90deg, var(--lit-a), var(--lit-b)) 0 0 / calc((var(--p) * 4 + 1) * 20%) 100% no-repeat, var(--unlit); --cut: repeating-linear-gradient(90deg, #000 0 12px, transparent 0 16.5px); -webkit-mask: var(--cut); mask: var(--cut); } /* five cuts, one for each page */ .gr .moon :is(.off, .on) { background-size: 100%; } .gr .moon .spill { display: none; }
+.gr .t-pager::after { content: ""; position: absolute; left: calc(50% - 10px); top: 76px; width: 150px; height: 146px; translate: -50% -50%; background: radial-gradient(closest-side, rgba(var(--fall), .55) 66%, transparent); opacity: calc(var(--p) * .8); mix-blend-mode: screen; pointer-events: none; } .day .gr .t-pager::after { mix-blend-mode: multiply; }
+.gr .steps svg { stroke-width: 1.6; }
+.gr .t-arches > .off { background-size: 100% 100%; } .gr .t-arches label > .on { background-size: 300% 100% !important; } .gr .t-arches label:nth-of-type(2) > .on { background-position: 50% 0 !important; } .gr .t-arches label:nth-of-type(3) > .on { background-position: 100% 0 !important; } .gr .t-arches label > .spill { inset: 6px -6px auto -10px !important; height: 122px; }
+.gr .t-card .foot { position: absolute; top: auto !important; pointer-events: none; }

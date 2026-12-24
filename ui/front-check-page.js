@@ -2,7 +2,7 @@
 // It judges geometry and styles here; paint is judged from pixels in front-check.mjs.
 import { mount } from '/lib/core.js';
 
-const { part, bare, markup, front, lib, frame, modules, start, played } = JSON.parse(document.getElementById('data').textContent);
+const { part, bare, markup, front, lib, frame, modules, start, played, seed } = JSON.parse(document.getElementById('data').textContent);
 // each frame that a drawing asks for is counted: at rest there are none
 let asked = 0;
 { const raf = requestAnimationFrame.bind(window); window.requestAnimationFrame = f => { asked++; return raf(f); }; }
@@ -104,6 +104,7 @@ function words(from = cell) {
       let [l, t, right, b] = [r.x, r.y, r.x + r.w, r.y + r.h];
       for (const c of clip) { l = Math.max(l, c.x); t = Math.max(t, c.y); right = Math.min(right, c.x + c.w); b = Math.min(b, c.y + c.h); }
       const ink = letters(el, s, r, text), cut = /text/.test(s.backgroundClip);
+      if (part === 'table' && (b - t < r.h * .8 || right - l < r.w * .8)) continue; // it is half under the edge of the box, which scrolls
       if (cut) put(el, 'data-cut-words', '');
       const inner = !!el.parentElement?.closest('[data-words]') && cell.contains(el.parentElement.closest('[data-words]'));
       put(el, 'data-words', inner ? 'inner' : 'outer');
@@ -111,14 +112,16 @@ function words(from = cell) {
     }
   };
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {
-    if (!n.data.trim() || !seen(n.parentElement)) continue;
+    // the words of an option are in the list of the browser; what is chosen is read below
+    if (!n.data.trim() || !seen(n.parentElement) || n.parentElement.closest('select')) continue;
     const range = document.createRange();
-    range.selectNodeContents(n);
+    // the space between the last word and a link is not a word: a focus frame may stand in it
+    range.setStart(n, n.data.search(/\S/)); range.setEnd(n, n.data.trimEnd().length);
     add(n.parentElement, [...range.getClientRects()].filter(r => r.width > 1).map(r => ({ x: r.x, y: r.y, w: r.width, h: r.height })), n.data.trim());
   }
-  const ENTRY = 'input:not([type="range"]), textarea';
+  const ENTRY = 'input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select';
   for (const el of [...from.matches(ENTRY) ? [from] : [], ...from.querySelectorAll(ENTRY)]) {
-    const text = el.type === 'password' && el.value ? '•'.repeat(el.value.length) : el.value || el.placeholder;
+    const text = el.localName === 'select' ? el.selectedOptions[0]?.text : el.type === 'password' && el.value ? '•'.repeat(el.value.length) : el.value || el.placeholder;
     if (!text || !seen(el)) continue;
     // a placeholder can have a face of its own
     const s = getComputedStyle(el, el.value ? null : '::placeholder'), r = box(el), inner = getComputedStyle(el), pad = side => parseFloat(inner[`padding${side}`]) + parseFloat(inner[`border${side}Width`]);
@@ -141,13 +144,17 @@ const TAKES = {
   'edit-list': { name: ['focus'], up: [...PRESS, 'first'], down: [...PRESS, 'last'], remove: [...PRESS, 'disabled'], field: ['focus'], add: [...PRESS, 'disabled'] },
   'grouped-list': { more: PRESS, [PLAIN_BUTTON]: PRESS }, 'long-press': { held: [...PRESS, 'disabled'] }, fit: { words: PRESS }, 'hidden-controls': { 'hidden-controls': ['hidden'], [PLAIN_BUTTON]: PRESS },
   bands: { field: ['focus', 'hit', 'down', 'off'] }, 'breath-ring': { ring: ['runs', 'focus', 'pressed'] }, halo: { 'breath-ring': ['phase'] }, sheet: {}, toast: {},
+  select: { input: ['hover', 'focus', 'nothing chosen', 'not valid', 'nothing chosen, not valid', 'disabled'] }, checkbox: { box: [...PRESS, 'on', 'some of them', 'disabled'] }, radio: { box: [...PRESS, 'chosen', 'disabled'] },
+  link: { link: [...PRESS, 'visited'] }, danger: {}, search: { input: ['hover', 'focus', 'empty', 'disabled'], clear: PRESS }, alert: {}, table: { table: ['focus'], head: [...PRESS, 'sorted up', 'sorted down'] },
   'text-field': { input: ['hover', 'focus', 'empty', 'not valid', 'disabled', 'read only'] }, 'typed-fields': { input: ['hover', 'focus'] }, 'fixed-fields': { input: ['focus'] },
 };
+const TICK = '[type="checkbox"], [type="radio"]';
 const has = (el, name) => el.hasAttribute(name);
 const put = (el, name, value) => value === null ? el.removeAttribute(name) : el.setAttribute(name, value);
 const stateOf = el => el.dataset.el === 'tab' ? 'aria-selected' : el.dataset.el === 'item' ? (el.closest('[data-many]') ? 'aria-pressed' : 'aria-checked') : el.dataset.el === 'switch' ? 'aria-checked' : 'aria-pressed';
 // one of many: the others go off
 const turn = (el, on) => {
+  if (el.matches(TICK)) { for (const o of el.type === 'radio' ? all('[type="radio"]') : [el]) { o.checked = o === el ? on : false; o.indeterminate = false; } return; }
   const state = stateOf(el), group = el.closest('[data-part="choice"]:not([data-many]), [data-part="tabs"]');
   if (group) { const items = [...group.querySelectorAll(`[${state}]`)], other = items.find(i => i !== el && !i.disabled); for (const i of items) put(i, state, i === (on ? el : other)); } else if (has(el, state)) put(el, state, on);
 };
@@ -157,6 +164,8 @@ const APPLY = {
   focus: el => el.focus(),
   disabled: el => { el.disabled = true; }, busy: el => put(el, 'aria-busy', true), 'at an end': el => put(el, 'aria-disabled', true),
   on: el => turn(el, true), chosen: el => turn(el, true), current: el => { for (const o of all('[aria-current]')) put(o, 'aria-current', null); put(el, 'aria-current', true); }, open: el => { el.parentElement.open = true; },
+  'nothing chosen': el => { el.value = ''; }, 'nothing chosen, not valid': el => { el.value = ''; put(el, 'aria-invalid', true); }, visited: el => put(el, 'data-visited', ''), 'some of them': el => { el.checked = false; el.indeterminate = true; },
+  'sorted up': el => put(el.closest('th'), 'aria-sort', 'ascending'), 'sorted down': el => put(el.closest('th'), 'aria-sort', 'descending'),
   minimum: el => value(el, el.min), maximum: el => value(el, el.max),
   empty: el => { el.placeholder = el.value; el.value = ''; }, 'read only': el => { el.readOnly = true; },
   held: el => put(el.closest('[data-part]'), 'data-held', ''), done: el => turn(el, true), first: el => put(el, 'aria-disabled', true), last: el => put(el, 'aria-disabled', true), hidden: el => put(el, 'data-hidden', ''),
@@ -170,6 +179,11 @@ const clear = el => {
   if (root.activeElement) root.activeElement.blur();
   if (FORM) { el.value = el.defaultValue; for (const [name, value] of was.get(el) ?? []) put(el, name, value); return; }
   if ('disabled' in el) el.disabled = false;
+  if (el.matches(TICK)) turn(el, false);
+  if (el.localName === 'select') { el.value = [...el.options].find(o => o.defaultSelected).value; cell.querySelector('[data-el="error"]').hidden = true; }
+  if (el.type === 'search') { el.value = el.defaultValue; el.placeholder = ''; }
+  if (el.dataset.el === 'link') put(el, 'data-visited', null);
+  if (el.matches('th button')) put(el.closest('th'), 'aria-sort', null);
   put(el, 'aria-busy', null);
   if (el.dataset.el === 'row') for (const o of all('[aria-current]')) put(o, 'aria-current', null);
   if (['step', 'up', 'down'].includes(el.dataset.el)) put(el, 'aria-disabled', false);
@@ -187,13 +201,13 @@ let targets = [];
 function find() {
   const kinds = new Map();
   for (const el of over().querySelectorAll('[data-el], button:not([data-el])')) {
-    const own = TAKES[part]?.[el.dataset.el ?? PLAIN_BUTTON], button = part !== 'button' && el.dataset.part === 'button', text = part === 'sheet' && el.localName === 'input';
+    const own = TAKES[part]?.[el.dataset.el ?? (el.matches('th button') ? 'head' : PLAIN_BUTTON)], button = part !== 'button' && el.dataset.part === 'button', text = part === 'sheet' && el.localName === 'input';
     let states = own ?? (button ? BUTTON : text ? ['focus'] : null);
     if (!states || !el.getClientRects().length) continue;
     if (FORM && el.ariaInvalid === 'true') states = ['focus'];
     // only an app that sets aria-pressed has a button that is on
     if (!own || part === 'button') states = states.filter(s => s !== 'on' || has(el, 'aria-pressed'));
-    const kind = [el.closest('[data-part]')?.className, el.className, el.dataset.el, FORM && ['date', 'password'].includes(el.type) ? el.type : '', FORM && el.ariaInvalid === 'true' ? 'wrong' : '', el.textContent.trim() ? 'words' : '', ...[...el.children].map(c => c.className)].join('|');
+    const kind = [el.closest('[data-part]')?.className, el.className, el.dataset.el, has(el, 'data-all'), has(el.closest('th') ?? el, 'data-number'), FORM && ['date', 'password'].includes(el.type) ? el.type : '', FORM && el.ariaInvalid === 'true' ? 'wrong' : '', el.textContent.trim() ? 'words' : '', ...[...el.children].map(c => c.className)].join('|');
     const old = kinds.get(kind), ends = part === 'edit-list' && el.getAttribute('aria-disabled') === 'true'; // the first row has its button off: the one of the next row shows it at rest
     if (!ends && (!old || states.length > old.states.length)) kinds.set(kind, { el, states });
   }
@@ -203,7 +217,7 @@ function find() {
 }
 const about = el => {
   const text = words(el).filter(w => !el.matches('input') || w.el === el);
-  return { box: box(el), text: text.map(plain), icon: !text.length && el.matches('button, a'), mark: el.matches('[data-el="switch"], summary, [type="range"]'), entry: el.matches('input:not([type="range"]), textarea') };
+  return { box: box(el), text: text.map(plain), icon: !text.length && el.matches('button, a'), mark: el.matches('[data-el="switch"], summary, [type="range"]') || (el.matches(TICK) && (el.checked || el.indeterminate)), entry: el.matches('input:not([type="range"]), textarea, select') };
 };
 
 /** What the browser moves now, but for what only fades or takes a colour. */
@@ -237,15 +251,23 @@ function fits(limit, where) {
   const past = (a, b) => Math.max(b.x - a.x, b.y - a.y, a.x + a.w - b.x - b.w, a.y + a.h - b.y - b.h);
   const list = words(where);
   for (const w of list) {
+    if (w.el.matches('select')) { if (w.full.w > w.el.clientWidth - 40) bad(w.el, `"${w.text}" is wider than its place`); continue; }
+    if (part === 'table' && w.el.closest('table')) { if (w.rect.w > 2 && !w.el.closest('caption') && w.el.scrollWidth > w.el.clientWidth + 1) bad(w.el, `"${w.text}" is wider than its column`); continue; } // the box of a table scrolls
     if (w.el.matches('input')) { if (w.el.scrollWidth > w.el.clientWidth + 1) bad(w.el, `"${w.text}" is wider than its field`); continue; }
     const scrolls = up(w.el).find(e => /auto|scroll/.test(getComputedStyle(e).overflowY)), home = w.el.closest(CONTROL);
     const cut = up(w.el).filter(e => !/visible|auto|scroll/.test(getComputedStyle(e).overflowX)).map(box);
     const over = Math.max(...cut.map(c => past({ ...w.full, ...w.ink, x: w.full.x, w: w.full.w }, c)), !scrolls || limit !== cell ? 0 : past(w.full, box(scrolls)), home ? Math.max(box(home).x - w.full.x, w.full.x + w.full.w - box(home).x - box(home).w) : 0);
     if (over > EDGE) bad(w.el, `"${w.text}" is cut or goes ${Math.round(over)} px out of its box`);
   }
+  // a sign in an input stands beside its words
+  if (['select', 'search'].includes(part)) for (const w of list.filter(w => w.el.matches('select, input'))) for (const sign of w.el.parentElement.children) {
+    const s = box(sign), long = Math.max(w.full.w, w.el.localName === 'input' ? w.el.clientWidth - parseFloat(getComputedStyle(w.el).paddingLeft) - parseFloat(getComputedStyle(w.el).paddingRight) : 0);
+    const from = getComputedStyle(w.el).direction === 'rtl' ? w.full.x + w.full.w - long : w.full.x; // the words grow away from the side where they begin
+    if (sign !== w.el && seen(sign) && s.w && Math.min(s.x + s.w, from + long) - Math.max(s.x, from) > EDGE) bad(w.el, `a sign lies on the place of "${w.text}"`);
+  }
   const gone = [];
   for (const el of where.querySelectorAll('[data-el]')) {
-    if (gone.some(g => g.contains(el)) || !el.getClientRects().length || !seen(el) || el.matches('dialog, [popover], [data-part="toast"]') || el.closest('dialog, [popover]') !== (where === cell ? null : where)) continue;
+    if (gone.some(g => g.contains(el)) || !el.getClientRects().length || !seen(el) || el.matches('dialog, [popover], [data-part="toast"]') || el.closest('dialog, [popover]') !== (where === cell ? null : where) || (part === 'table' && el.localName === 'table')) continue;
     const scrolls = up(el).find(e => /auto|scroll/.test(getComputedStyle(e).overflowY)), room = box(limit), a = box(el);
     if (scrolls && limit !== cell) { a.y = room.y; a.h = 0; }
     if (past(a, room) > EDGE) gone.push(el), bad(el, `goes ${Math.round(past(a, room))} px out of ${limit === cell ? 'its tile' : 'the sheet'}`);
@@ -262,13 +284,16 @@ function fits(limit, where) {
 function hits() {
   const out = [];
   for (const el of over().querySelectorAll(CONTROL)) {
-    if (!el.getClientRects().length || !seen(el)) continue;
+    // a link in a text has the height of its line
+    if (!el.getClientRects().length || !seen(el) || (el.localName === 'a' && getComputedStyle(el).display === 'inline')) continue;
     el.scrollIntoView({ block: 'nearest' });
-    const r = box(el), half = 21.5, cx = r.x + r.w / 2, cy = r.y + r.h / 2;
+    // the words of a checkbox are its place too
+    const label = el.closest('label'), r = box(label?.control === el ? label : el), half = 21.5, cx = r.x + r.w / 2, cy = r.y + r.h / 2;
     const own = (x, y) => { const at = root.elementFromPoint(x, y); return !!at && (el.contains(at) || at.closest('label')?.control === el); };
     const w = r.w >= 43.5 || (own(cx - half, cy) && own(cx + half, cy)), h = r.h >= 43.5 || (own(cx, cy - half) && own(cx, cy + half));
     if (!w || !h) out.push({ name: nameOf(el), reason: `${Math.round(r.w)} by ${Math.round(r.h)} px, not 44 by 44`, box: box(el) });
   }
+  for (const el of all('[data-part="table"]')) el.scrollTo(0, 0);
   return out;
 }
 
@@ -280,8 +305,8 @@ function sides() {
   if (top !== cell) say(nameOf(top), box(top), { x: 0, w: innerWidth });
   // the digits of a native date stand where the browser puts them in the language of the person.
   // one box for the first line of each text: in the other direction a full stop gets a box of its own
-  const lines = new Map();
-  for (const { el, text, full: r } of words(top).filter(w => !w.date && w.rect.w > 2 && w.rect.h > 2)) { // not what a closed box cuts away
+  const lines = new Map(), inline = el => getComputedStyle(el).display === 'inline' && !!el.textContent.trim(), inText = el => [...el.children].some(inline) || inline(el) && [...el.parentElement.childNodes].some(n => n.nodeType === 3 && n.data.trim()); // a sentence with a link in it: each stands where the sentence puts it
+  for (const { el, text, full: r } of words(top).filter(w => !w.date && w.rect.w > 2 && w.rect.h > 2 && !inText(w.el))) { // not what a closed box cuts away
     const k = lines.get(el)?.find(l => l.text === text); if (!k) lines.set(el, [...lines.get(el) ?? [], { text, r: { ...r } }]); else if (Math.abs(k.r.y - r.y) < 3) { const right = Math.max(k.r.x + k.r.w, r.x + r.w); k.r.x = Math.min(k.r.x, r.x); k.r.w = right - k.r.x; } }
   for (const list of lines.values()) for (const { text, r } of list) say(`"${text}"`, r);
   // a drawing in a control says what the control does. One beside it is a picture, and a picture may stay where it is
@@ -357,6 +382,29 @@ const check = window.check = {
   open: () => { all('[data-opens], [data-toasts]')[0].click(); root.activeElement?.blur(); },
   layer: () => { const el = cell.querySelector(part === 'sheet' ? 'dialog' : '[data-el="note"]'); return { name: nameOf(el), box: box(el), shown: !!el.getClientRects().length && seen(el) }; },
   layerFits: () => { const el = cell.querySelector(part === 'sheet' ? 'dialog' : '[data-el="note"]'); return fits(el, el); },
+  marks: () => all(TICK).map(el => ({ ...box(el), name: nameOf(el) })),
+  leader: state => { const el = cell.querySelector('[data-all]'); el.checked = state === 'on'; el.indeterminate = state === 'some'; return box(el); },
+  kinds: () => all('[data-kind]').map(el => { const sign = [...el.children].find(c => !has(c, 'data-el') && c.getClientRects().length); return { kind: el.dataset.kind, sign: sign ? box(sign) : null }; }),
+  links: () => {
+    const inText = all('[data-el="text"] a'), sheet = front.replace(/\s+/g, ' '), out = [];
+    if (inText.some(a => !/underline/.test(getComputedStyle(a).textDecorationLine) && getComputedStyle(a).borderBottomWidth === '0px')) out.push('a link in a text has no line under it: colour alone does not say it');
+    if (!/:visited/.test(sheet)) out.push('no rule for :visited');
+    const out_ = cell.querySelector('[rel~="external"]'), s = getComputedStyle(out_, '::after'), own = getComputedStyle(cell.querySelector('a:not([rel])'), '::after');
+    if (s.content === own.content && ![...out_.children].length) out.push('one that leaves the site has no sign');
+    return out;
+  },
+  danger: () => {
+    const act = cell.querySelector('[data-el="act"]'), keep = cell.querySelector('[data-el="keep"]'), out = [], a = box(act), k = box(keep), s = getComputedStyle(act), t = getComputedStyle(keep);
+    const form = c => [c.borderTopWidth, c.borderRightWidth, c.borderTopStyle, c.borderTopLeftRadius, shape('boxShadow', c.boxShadow)].join();
+    if (form(s) === form(t)) out.push({ rule: 'state', reason: 'the act has the form of the way back: only its words and its colour are others' });
+    const right = a.x - k.x - k.w, under = a.y - k.y - k.h;
+    if (Math.max(right, under) < 12) out.push({ rule: 'fit', reason: `the act stands ${Math.round(Math.max(right, under))} px from the way back, not 12 or more after it` });
+    return out;
+  },
+  columns: () => all('[data-number]').filter(c => { const w = document.createRange(); w.selectNodeContents(c); const r = w.getBoundingClientRect(), b = box(c); return b.x + b.w - r.right > 24; }).slice(0, 1).map(c => `"${c.textContent}" is a number and does not stand at the right of its column`),
+  scroll: (x, y) => { const el = cell.querySelector('[data-part="table"]'), head = el.querySelector('thead').getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop; el.scrollTop = y ? head + y : 0; el.scrollLeft = x; },
+  scroller: on => { const el = cell.querySelector('[data-part="table"]'); if (on) el.focus({ focusVisible: true }); else root.activeElement?.blur(); return box(el); },
+  stays: what => { const b = box(cell.querySelector('[data-part="table"]')), r = box(cell.querySelector(what === 'head' ? 'thead th:nth-child(2)' : 'tbody tr:nth-child(2) > :first-child')); const x = Math.max(r.x, b.x), y = Math.max(r.y, b.y), w = Math.min(r.x + r.w, b.x + b.w) - x, h = Math.min(r.y + r.h, b.y + b.h) - y; return w > 8 && h > 8 ? { x, y, w, h } : null; },
   foot: px => host.style.setProperty('--foot', `${px}px`),
   // more content than the screen holds: something in the sheet scrolls, the end can be reached and so can the close control
   scrolls: () => {
@@ -386,6 +434,7 @@ const check = window.check = {
 // ---- front.js: it draws, and writes no state -------------------------------------------------------------------------------------------
 window.front = { wrote: [], stop: null };
 if (start) {
+  root.host.dataset.seed = seed; // a look that throws by chance: the same picture in each run, and another one with --seed
   const STATE = /^(?:aria-.+|role|tabindex|hidden|open|disabled|value|checked|selected|data-(?:at|count|mode|el|part|value|many|controlled))$/;
   const log = new MutationObserver(list => { for (const r of list) if (STATE.test(r.attributeName)) window.front.wrote.push(`${r.attributeName} on ${nameOf(r.target)}`); });
   await new Promise(done => setTimeout(done));

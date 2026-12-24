@@ -1,0 +1,15 @@
+/* Where all of a line in place is, the same in each look: the lines, who and when over each, the found one with a line at its side, and under them the button for more. In a box with a height the lines scroll and the button stays; with none the page scrolls. A look draws the line at the side, the type and the button.
+   --line-side: how wide the place for the line at the side of the found line is; the line in it can be thinner. */
+[data-part="line-in-place"][data-el="line-in-place"] { --line-side: 12px; position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; min-width: 0; padding: 0 !important; white-space: normal; overflow-wrap: anywhere; text-align: start; }
+:where([data-part="line-in-place"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; }
+[data-part="line-in-place"] > [data-el="scroll"] { box-sizing: border-box; min-width: 0; min-height: 0; overflow: hidden auto; padding: 10px 12px calc(10px + var(--place-room, 0px)); }
+[data-part="line-in-place"] [data-el="lines"] { display: grid; }
+[data-part="line-in-place"] [data-el="lines"] > p { position: relative; box-sizing: border-box; min-width: 0; margin: 0; padding: 8px 10px; padding-inline-start: calc(var(--line-side) + 11px); }
+[data-part="line-in-place"] [data-el="line"] > em { display: block; }
+/* the words with their own line breaks */
+[data-part="line-in-place"] [data-el="line"] > [data-text] { white-space: pre-wrap; }
+[data-part="line-in-place"] [data-el="line"][aria-current="true"]::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: var(--line-side); pointer-events: none; }
+[data-part="line-in-place"] > [data-el="trouble"] { margin: 8px 14px 0; } [data-part="line-in-place"] > [data-el="trouble"]:empty { display: none; }
+[data-part="line-in-place"] > [data-el="more"] { grid-row: 3; box-sizing: border-box; display: grid; place-items: center; min-height: 48px; margin: 8px 14px 14px; padding: 4px 14px; cursor: pointer; touch-action: manipulation; }
+[data-part="line-in-place"] > [data-el="told"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media print { [data-part="line-in-place"][data-el="line-in-place"], [data-part="line-in-place"] > [data-el="scroll"] { display: block; height: auto; overflow: visible; } [data-part="line-in-place"] > [data-el="more"] { display: none; } [data-part="line-in-place"] [data-el="line"] { break-inside: avoid; } }

@@ -168,8 +168,8 @@ def files_of(parts: list[str], source) -> dict[str, str]:
     played = has(f"{PATH}/instruments", ".js") - {"frames"}
     if lost := [p for p in parts if p not in plain | played]:
         stop(f"no part {', '.join(lost)} ({lost[0]}.js) at {source.name}. There: {', '.join(sorted(plain))}; instruments: {', '.join(sorted(played - {'place'})) or 'none'}. A file that is not committed does not come")
-    more = (".json", ".guide.json")                                   # the contract and the guide
-    want = ["core.js", *(p + ".js" for p in parts if p in plain), "lib.css"]
+    more = (".json", ".guide.json")                                   # the contract and the guide: all there is of a part that the browser does alone, as a radio
+    want = ["core.js", *(p + ".js" for p in parts if p in plain), "lib.css", *(p + ".css" for p in parts if p in plain)]
     out = {n: f"{PATH}/{n}" for n in want}
     for p in parts:
         ends = more if p in plain else (".js", ".css", *more)
@@ -220,7 +220,12 @@ def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
         # a form of a part has no contract of its own: the slider with ticks comes with the slider
         if not played and form not in parts and (f"{PATH}/parts/{form}.json" in source.there or not set(own[:1]) & set(parts)):
             continue
-        dressed = dress(bare.strip(), re.sub(r"\s*\n\s*", "", text(drawn)))
+        line = lambda name: re.sub(r"\s*\n\s*", "", text(name))
+        # a part that holds another one (the two spheres of sphere-swap) has an empty place for it: the drawing of that one goes there, and its CSS comes first
+        stamp, held = line(drawn), [p for p in dict.fromkeys(own[1:]) if f'<div data-el="{p}"></div>' in line(drawn) and f"{home}/instruments/{p}.html" in source.there]
+        for p in held:
+            stamp = stamp.replace(f'<div data-el="{p}"></div>', line(f"{home}/instruments/{p}.html"))
+        dressed = dress(bare.strip(), stamp)
         cell = f'<div data-cell="{form}"{" data-played" if played else ""}>{by_line(Tree(dressed).top)}\n</div>\n'
         out[f"look/markup/{form}.html"] = cell.encode()
         words += cell
@@ -228,7 +233,7 @@ def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
             contract = f"{PATH}/instruments/{form}.json"
             shared = json.loads(text(contract)).get("drawn_in", form) if contract in source.there else form      # four parts that stand together in an app have one file in a look
             sheet = next((s for s in (f"{home}/instruments/{n}.css" for n in (form, own[0], shared)) if s in source.there), None)
-            sheets += [(form, text(sheet))] if sheet else []
+            sheets += [(form, text(f"{home}/instruments/{p}.css")) for p in held] + ([(form, text(sheet))] if sheet else [])
             if (script := f"{home}/instruments/{form}.js") in source.there:
                 out[f"look/{form}.js"] = source.read(script)
                 words += text(script)
@@ -237,11 +242,11 @@ def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
     # each rule begins at a cell: the look touches nothing outside one, and a class of one instrument does not reach another.
     # `div` gives each rule the weight of one element more, so `button { ... }` of the page does not win over the look
     # what the look stands on comes with it: a page has one style sheet to link
-    under = ["lib.css", *(["instruments/instruments.css"] if any(f"{PATH}/instruments/{p}.js" in source.there for p in parts) else []), *(f"instruments/{p}.css" for p in parts)]
+    under = ["lib.css", *(["instruments/instruments.css"] if any(f"{PATH}/instruments/{p}.js" in source.there for p in parts) else []), *(f"{folder}{p}.css" for folder in ("", "instruments/") for p in parts)]
     css = "".join(f'@import "../{n}";\n' for n in under if f"{PATH}/{n}" in source.there) + CELL + re.sub(r"(\[data-(?:cell|mode=\"\w+\")\])", r":where(\1)", in_page(text(f"{home}/design/tokens.css")))      # no weight: the page can give a colour another value
     known = set(re.findall(r"[\w-]+", words))
-    for sheet in ("components.css", "extra.css"):                      # extra.css: the parts beside the switchboard. It comes only with one of them
-        if f"{home}/{sheet}" not in source.there or sheet == "extra.css" and not known & set(re.findall(r"\.(-?[A-Za-z_][\w-]*)", re.sub(r"/\*.*?\*/|url\([^)]*\)", "", text(f"{home}/{sheet}"), flags=re.S))):
+    for sheet in ("components.css", "extra.css", "plain.css"):          # extra.css: the parts beside the switchboard; plain.css: the plain set of a form. They come only with one of their parts
+        if f"{home}/{sheet}" not in source.there or sheet != "components.css" and not known & set(re.findall(r"\.(-?[A-Za-z_][\w-]*)", re.sub(r"/\*.*?\*/|url\([^)]*\)", "", text(f"{home}/{sheet}"), flags=re.S))):
             continue
         pages, rest = apart(in_page(text(f"{home}/{sheet}")))
         css += pages + begun(rest, "div:where([data-cell])", known).strip() + "\n"

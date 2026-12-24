@@ -1,0 +1,52 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/finder.css">
+<link rel="stylesheet" href="./lib/instruments/picture-dictionary.css">
+<style>
+/* a look draws all of it. With no look these lines do: an edge for what one taps, black for what is on, dashes for what is off */
+body { margin: 0; font: 16px/1.45 system-ui, sans-serif; --finder-ground: white; }
+[data-finder] [data-el="search"], [data-finder] :is([data-to], [data-by], [data-all]) { border: 1px solid; font: inherit; }
+[data-finder] :is([aria-current="true"], [aria-checked="true"]) { background: black; color: white; }
+[data-finder] [data-to][aria-disabled="true"] { border-style: dashed; color: #595959; }
+[data-finder] mark { background: #ffe28a; }
+[data-plate] { background: #f4f2ec; border: 1px solid; } [data-steps] > i { border-radius: 50%; }
+[data-el="about"] > [data-name] { font-size: 24px; } [data-number] { background: black; color: white; }
+:is([data-el="before"], [data-el="after"], [data-el="close"]) { border: 1px solid; } [data-el="foot"] > [aria-disabled="true"] { border-style: dashed; color: #595959; }
+</style>
+
+<div data-part="picture-dictionary" data-finder data-el="picture-dictionary" aria-label="Marks on a trail">
+<div data-el="box">
+<div data-el="head">
+<div data-el="find"><i data-lens></i><input data-el="search" type="search"><button data-el="empty" type="button" hidden><i data-cross></i></button></div>
+<p data-el="left" role="status"></p>
+<div data-el="strip"></div>
+</div>
+<div data-el="list"></div>
+</div>
+<dialog data-el="large">
+<div data-el="top"><button data-el="close" type="button"><i data-cross></i></button></div>
+<div data-el="stage"></div>
+<div data-el="about" role="status"></div>
+<div data-el="foot"><button data-el="before" type="button"><i data-way></i></button><button data-el="after" type="button"><i data-way></i></button></div>
+</dialog>
+</div>
+
+<script type="module">
+import { fill } from './lib/instruments/picture-dictionary.js';
+import { mount } from './lib/core.js';
+
+// a file beside the page does the same: pictures: ['signs/cross.svg']
+const draw = path => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><path d="${path}" fill="none" stroke="#111" stroke-width="8"/></svg>`)}`;
+fill(document.querySelector('[data-part="picture-dictionary"]'), {
+  lang: 'en',
+  groups: [{ id: 'paint', name: 'Paint on a tree' }, { id: 'lamp', name: 'Lamp at night' }],
+  signs: [
+    { id: 'on', name: 'Straight on', meaning: 'You are on the trail.', looks: 'One bar', group: 'paint', pictures: [draw('M48 24v48')] },
+    { id: 'left', name: 'Turn left', meaning: 'At the next tree.', looks: 'Two bars, the upper one to the left', group: 'paint', pictures: [draw('M56 50v28M40 18v28')] },
+    { id: 'right', name: 'Turn right', meaning: 'At the next tree.', looks: 'Two bars, the upper one to the right', group: 'paint', pictures: [draw('M40 50v28M56 18v28')] },
+    { id: 'wrong', name: 'Wrong way', meaning: 'Go back to the last mark.', looks: 'A cross', group: 'paint', pictures: [draw('m26 26 44 44m0-44-44 44')] },
+    { id: 'stay', name: 'Stay there', meaning: 'Somebody comes to you.', looks: 'A lamp that does not move', group: 'lamp', pictures: [draw('M12 84h72M40 40h16v16H40z')] },
+    { id: 'come', name: 'Come here', meaning: 'Come to the lamp.', looks: 'A lamp goes from side to side', group: 'lamp', pictures: [draw('M12 84h72M18 40h16v16H18z'), draw('M12 84h72M62 40h16v16H62z')] },
+  ],
+});
+mount(document);
+</script>

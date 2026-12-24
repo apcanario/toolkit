@@ -1,17 +1,10 @@
-/* fantasy, the touch pad: a shallow bowl in the block, with a rope cut round it and the four quarters scribed in its floor. The value is a boss of brass, for what a hand moves is brass in this look. A finger is a ring of flame behind
-   the stone: it is lit where the finger is, and it is out when the finger goes.
-   From the parts of this look: ../components.css, "Field" (the hollow, the rope), "Slider" (.knob, .c-boss), "The flame", "Tabs" (.cord, .c-rope). The carvings: docs/plans/s16/fantasy_carve.py. */
-.bowl { container-type: size; border-radius: 6px; background: radial-gradient(90% 90% at 50% 55%, color-mix(in srgb, var(--stone) 45%, var(--stone-deep)), var(--stone-deep)); box-shadow: inset 2px 5px 12px var(--shade), inset 0 0 0 1px var(--edge), 1px 1px 0 var(--shine); isolation: isolate; }
-/* the quarters: a cut, and the light on its lower side */
-.bowl::before { content: ""; position: absolute; inset: 11px; background: linear-gradient(var(--scribe) 0 1px, var(--shine) 1px 2px) 0 50% / 100% 2px no-repeat, linear-gradient(90deg, var(--scribe) 0 1px, var(--shine) 1px 2px) 50% 0 / 2px 100% no-repeat; opacity: .75; }
-.rope-of { position: absolute; left: 0; width: 100%; height: 11px; background-size: 110px 11px; } .rope-of.r1 { top: 0; } .rope-of.r2 { bottom: 0; } .rope-of:is(.r3, .r4) { width: 100cqh; top: 0; transform-origin: 0 0; rotate: 90deg; } .rope-of.r3 { left: 11px; } .rope-of.r4 { left: 100cqw; }
-/* the corners of the rope are under four studs of stone */
-.bowl::after { content: ""; position: absolute; inset: 0; --stud: radial-gradient(circle closest-side, var(--stone-lit) 30%, var(--stone) 76%, var(--scribe) 80% 94%, transparent); background: var(--stud) 0 0, var(--stud) 100% 0, var(--stud) 0 100%, var(--stud) 100% 100%; background-size: 17px 17px; background-repeat: no-repeat; }
-.boss-of { position: absolute; left: clamp(29px, var(--x) * 100%, 100% - 29px); bottom: clamp(29px, var(--y) * 100%, 100% - 29px); width: 36px; height: 36px; translate: -50% 50%; border-radius: 50%; background-color: var(--brass); box-shadow: 1px 3px 5px var(--shade), 0 0 0 1px var(--shade); }
-.fire-at { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 60px; height: 60px; translate: -50% 50%; border-radius: 50%; background: radial-gradient(circle closest-side, transparent 50%, var(--rim) 52%, var(--flame) 62%, var(--heart) 74%, var(--flame) 88%, var(--rim) 98%); box-shadow: inset 1px 3px 6px var(--shade), 1px 1px 0 var(--shine); opacity: 0; transition: opacity var(--touch); } .fire-at[data-down] { opacity: 1; transition-duration: 0s; }
-.cut-in { padding: 2px 8px 0; border-radius: 4px; background: var(--stone-deep); font-size: 20px; line-height: 1.2; }
-.numbers.cut-in { font-size: 27px; line-height: 1; } .numbers > output + output { margin-left: .45em; }
-[data-focus] .bowl { outline: 3px solid var(--hand); outline-offset: 2px; }
-[data-focus="x"] [data-el="x-label"], [data-focus="y"] [data-el="y-label"] { background: var(--ember); color: var(--on-ember); }
-.carved[aria-disabled="true"] .bowl { opacity: .5; }
-@media (prefers-reduced-motion: reduce) { .fire-at { transition: none; } }
+/* fantasy, the touch pad: squared paper that lies deep, ten by ten. Two cuts, one for each value: they come from the two edges, and where they meet is a plug with a ring of brass.
+   From the parts of this look: ../components.css, "Slider" (the cut that is open as far as the value, the scale of ten), "What one writes in lies deep". */
+.plot { background: var(--sunk); box-shadow: inset 0 0 0 1px var(--line), inset 2px 3px 4px var(--shade); }
+.grid-of { position: absolute; inset: 1px; background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), var(--faint) 0 10%), repeating-linear-gradient(0deg, transparent 0 calc(10% - 1px), var(--faint) 0 10%); opacity: .5; }
+.cut-of { position: absolute; background: linear-gradient(90deg, var(--lit-low), var(--lit) 45%, var(--lit-high)); box-shadow: 0 0 0 1.500px var(--slot); } .on-x { left: 0; width: calc(var(--x) * 100%); bottom: calc(var(--y) * 100% - 2.500px); height: 5px; } .on-y { bottom: 0; height: calc(var(--y) * 100%); left: calc(var(--x) * 100% - 2.500px); width: 5px; background: linear-gradient(0deg, var(--lit-low), var(--lit) 45%, var(--lit-high)); }
+.plug-of { position: absolute; left: clamp(14px, var(--x) * 100%, 100% - 14px); bottom: clamp(14px, var(--y) * 100%, 100% - 14px); width: 24px; height: 24px; translate: -50% 50%; border-radius: 50%; background: var(--raised); box-shadow: inset 0 0 0 1px var(--slot), inset 0 0 0 4px var(--brass), inset 0 0 0 5px var(--slot), 1px 2px 3px var(--shade); }
+.ring-at { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 68px; height: 68px; translate: -50% 50%; border-radius: 50%; box-shadow: 0 0 0 1.500px var(--slot), 0 0 0 4.500px var(--lit), 0 0 0 6px var(--slot); opacity: 0; } .ring-at[data-down] { opacity: 1; }
+.mark-of { padding: 1px 6px; background: var(--sunk); color: var(--text); font: 500 16px/1.2 var(--face); } .numbers > output + output { margin-left: .5em; }
+[data-focus] .plot { outline: 2px solid var(--text); outline-offset: 3px; } [data-focus="x"] [data-el="x-label"], [data-focus="y"] [data-el="y-label"] { background: var(--ink); color: var(--on-ink); }
+.press-of[aria-disabled="true"] .plot { opacity: .4; }

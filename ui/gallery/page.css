@@ -58,10 +58,23 @@ kbd { display: none; }
 /* what did not load: over the bar, so nothing moves */
 #said { align-self: start; justify-self: center; translate: 0 calc(-100% - 16px); max-width: 100%; }
 #said:not(:empty) { padding: 12px 16px; border-radius: 2px; background: var(--text); color: var(--ground); font-size: 14px; }
-@media (max-width: 359px) { #bar { --label: 68px; padding-inline: 4px; } #playground { padding-left: 0; } :is(.switch, #playground) { font-size: 12.5px; letter-spacing: -.06em; } }
-@media (min-width: 360px) and (max-width: 389px) { .looks + .looks > .switch { letter-spacing: -.05em; } }
+@media (max-width: 359px) { #bar { --label: 68px; padding-inline: 4px; } #playground { padding-left: 0; } :is(.switch, #playground) { font-size: 12.5px; letter-spacing: -.075em; } }
+@media (min-width: 360px) and (max-width: 389px) { .switch { letter-spacing: -.06em; } }
 /* a phone on its side: the apps in one row */
-@media (min-width: 640px) and (max-width: 719px) { :root { --foot: calc((1 + var(--more)) * 44px + 35px); } #bar { --c: calc(var(--n) + 1 - var(--b)); --r: 1; --k: max(var(--m), 6 * var(--b), (var(--n) - 1) * (1 - var(--b))); --label: 140px; } }
+@media (min-width: 640px) and (max-width: 719px) { :root { --foot: calc((1 + var(--more)) * 44px + 35px); } #bar { --c: calc(var(--n) + 1 - var(--b)); --r: 1; --k: max(var(--m), 6 * var(--b), (var(--n) - 1) * (1 - var(--b))); --label: 140px; } .switch { letter-spacing: -.02em; } }
+
+/* the seed of a look that throws by chance: it takes the place of the line at the right of the title on a phone, and on a desk that of the title, so no look moves the page */
+#seed { display: flex; align-items: center; gap: 4px; align-self: center; margin: -12px 0; } #seed output { font: 400 13px/16px ui-monospace, Menlo, Consolas, monospace; white-space: nowrap; }
+@media (max-width: 719px) { [data-throws] header > p { display: none; } }
+#seed button { height: 44px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 2px; background: var(--bar); color: inherit; font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#seed svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; } #seed button[value="back"] { display: grid; place-items: center; padding: 0; } #seed button:disabled { opacity: .4; cursor: default; }
+#seed button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; } @media (hover: hover) { #seed button:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--quiet); } }
+@media (min-width: 720px) {
+  body > header { position: relative; } [data-throws] h1 { visibility: hidden; }
+  #seed { position: absolute; left: 0; top: 50%; translate: 0 -50%; display: grid; grid-template: 20px 28px / 26px 64px; gap: 3px 4px; margin: 0; } #seed output { grid-area: 1 / 1 / 2 / 3; font-size: 15px; line-height: 20px; }
+  #seed button { position: relative; height: 28px; min-width: 0; padding: 0; font-size: 12.5px; } #seed button::after { content: ""; position: absolute; inset: -16px 0 0; } #seed button[value="back"]::after { left: -16px; right: -2px; } #seed svg { width: 17px; height: 17px; }
+}
+@media (scripting: none) { #seed { display: none; } }
 
 /* the plain fields and buttons, after the parts. The size of their tiles is in frame.css */
 /* contain: a text area is a box that scrolls, and with it the browser painted a part of the grid again for one picture (board-tiles.spec.ts, "on a copy") */
@@ -88,6 +101,10 @@ kbd { display: none; }
 [data-compare-played] #compare-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); } [data-compare-played] .one { height: 360px; } [data-compare="strip"] .one { height: 100px; }
 [data-compare]:is([data-compare="dial"], [data-compare="fader"]) .one { height: 240px; } [data-compare="number-drag"][data-compare] .one { height: 144px; }
 [data-compare]:is([data-compare="text-field"], [data-compare="typed-fields"]) .one { height: 336px; } [data-compare="fixed-fields"][data-compare] .one { height: 190px; } [data-compare="form-buttons"][data-compare] .one { height: 128px; }
+/* the parts of a form are not narrower than on the smallest phone */
+[data-compare]:is([data-compare="select"], [data-compare="search"], [data-compare="checkbox"], [data-compare="radio"], [data-compare="link"], [data-compare="danger"], [data-compare="alert"], [data-compare="table"]) #compare-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 288px), 1fr)); }
+[data-compare]:is([data-compare="select"], [data-compare="search"]) .one { height: 150px; } [data-compare]:is([data-compare="checkbox"], [data-compare="link"]) .one { height: 236px; } [data-compare="radio"][data-compare] .one { height: 192px; }
+[data-compare="danger"][data-compare] .one { height: 206px; } [data-compare="alert"][data-compare] .one { height: 336px; } [data-compare="table"][data-compare] .one { height: 290px; }
 #compare header { align-items: center; padding: 0 0 12px; }
 #compare h2 { font-size: 17px; font-weight: 600; outline: 0; }
 #compare-close { min-height: 44px; padding: 0 16px; border: 0; border-radius: 2px; background: var(--bar); color: inherit; font: inherit; font-size: 14px; cursor: pointer; touch-action: manipulation; }

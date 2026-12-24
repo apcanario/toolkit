@@ -1,0 +1,5 @@
+/* tube, the bloom: lines that one beam draws. What it has drawn is bright and thick, what comes is a thin line, and a bright point is where each one is now. A post is where a stage begins; the one that is picked is a plate.
+   From the parts of this look: ../components.css, "a plate" (near and far), "Slider" (the hand); ./harmony-pad.css (the traces). */
+.wire { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tube:focus-within { outline: 2px solid var(--hot); outline-offset: -5px; }
+.tube[aria-disabled="true"] { opacity: .45; }
