@@ -6,7 +6,7 @@
 import { all, define, give, named, send } from '../core.js';
 import '../disclosure.js';
 import { address, bring, hold, inView, printed, unfold } from './place.js';
-import { dataOf, folds, keepFocus, link, make, said } from './role-rows.js';
+import { dataOf, folds, keepFocus, link, make, said } from './make.js';
 
 const PART = 'ladder';
 /** The English words. {n}, {of} and {name} are filled in. */

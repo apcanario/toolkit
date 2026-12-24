@@ -13,6 +13,8 @@ export function scroller(el) {
   return document.scrollingElement;
 }
 const topOf = el => el.getBoundingClientRect().top;
+// a browser cuts a scroll place to a dot of the screen, and would be off by almost one: the nearest dot is off by half of one
+const whole = px => Math.round(px * devicePixelRatio) / devicePixelRatio;
 
 // The empty room at the end of a part, --place-room: with it the page scrolls as far as before, when what is open became shorter. It goes as the person scrolls away from it, never in view
 const rooms = new WeakMap(); // part -> { px, box, less, off() }
@@ -45,7 +47,7 @@ export function hold(part, el, change, top = topOf(el)) {
     change();
     // a box that had room for all of it scrolls only now
     const box = isPage(first) ? scroller(el) : first, goal = typeof top === 'function' ? top(box) : top;
-    const move = () => { const off = topOf(el) - goal; if (Math.abs(off) > 0.5) box.scrollTo({ top: box.scrollTop + off, behavior: 'instant' }); return topOf(el) - goal; };
+    const move = () => { const off = topOf(el) - goal; if (Math.abs(off) > 0.5) box.scrollTo({ top: whole(box.scrollTop + off), behavior: 'instant' }); return topOf(el) - goal; };
     const low = move();
     // a box that is not full takes some of the room before it scrolls: it gets more than enough, and less() takes back what is over
     if (low > 0.5) { give(part, box, low + box.clientHeight); move(); }

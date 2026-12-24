@@ -12,20 +12,26 @@ import * as cards from './instruments/task-cards.js';
 import * as roles from './instruments/role-rows.js';
 import * as facets from './instruments/facets.js';
 import * as ladder from './instruments/ladder.js';
+import * as trail from './instruments/trail-reader.js';
+import * as finds from './instruments/find-all.js';
+import * as cited from './instruments/cited-answer.js';
+import * as lines from './instruments/line-in-place.js';
+import * as steps from './instruments/work-steps.js';
 import { mount } from './core.js';
 import { diary, garden } from './board_data.js';
 import { finder, listUnder, piano, pottery, week } from './board_tasks.js';
+import { reading } from './board_reading.js';
 import { after, cellsOf, dress, instruments, lock, now, worn } from './board.js';
 import { glide, sound, struck, tone, turned, wake } from './board_sound.js';
 
 const PAUSE = 300; // ms: how long what is out of view waits, as what is under the grid (board.js)
-const section = document.getElementById('instruments'), host = document.getElementById('played'), KINDS = { handpan, 'touch-pad': pad, 'harmony-pad': pad, dial, 'number-drag': dial, fader: dial, 'step-grid': grid, 'queued-switch': queue, sphere, thread, 'task-cards': cards, 'role-rows': roles, facets, ladder }, DATA = new Map([[sphere, garden], [thread, diary], [cards, week], [roles, piano], [facets, finder], [ladder, pottery]]), filled = new WeakSet();
+const section = document.getElementById('instruments'), host = document.getElementById('played'), KINDS = { handpan, 'touch-pad': pad, 'harmony-pad': pad, dial, 'number-drag': dial, fader: dial, 'step-grid': grid, 'queued-switch': queue, sphere, thread, 'task-cards': cards, 'role-rows': roles, facets, ladder, 'trail-reader': trail, 'find-all': finds, 'cited-answer': cited, 'line-in-place': lines, 'work-steps': steps }, DATA = new Map([[sphere, garden], [thread, diary], [cards, week], [roles, piano], [facets, finder], [ladder, pottery], ...[trail, finds, cited, lines, steps].map(kind => [kind, null])]), filled = new WeakSet();
 const names = Object.keys(instruments.bare).filter(name => KINDS[name]), root = host?.attachShadow({ mode: 'open' }), boxes = {};
 /** What the look draws on the instrument of a cell, by the name of the cell: two instruments can be one part. It is asked again after a change of the mode: a canvas has the old colours. */
 export const draw = (cell, look) => {
   const name = cell.dataset.cell, own = globalThis.switchboardLooks?.[look]?.[name], part = cell.querySelector('[data-part]'), kind = KINDS[name];
   // a part that shows data gets the garden of the page, one time. Beside each other, in the view of all looks, the balls turn only under a hand
-  if (DATA.has(kind) && !filled.has(part)) { filled.add(part); if (cell.closest('[data-copy]')) part.dataset.turn = 'off'; if (kind === facets) listUnder(part); if (kind === cards) part.dataset.scroll = ''; kind.fill(part, DATA.get(kind)()); }
+  if (DATA.has(kind) && !filled.has(part)) { filled.add(part); if (cell.closest('[data-copy]')) part.dataset.turn = 'off'; if (kind === facets) listUnder(part); if (kind === cards) part.dataset.scroll = ''; if (reading[name]) reading[name](part); else kind.fill(part, DATA.get(kind)()); }
   if (own) kind.wear(part, own);
 };
 // the colours are properties of the host. A rule for all that is in the tile, as the one of the grid, would cost each change of look 2 ms of styles
