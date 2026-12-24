@@ -2330,8 +2330,8 @@ const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   if (!w || !stage || !canvas) return false;
   // out of view it is not even asked for its size: a page that leaves such a tile out would keep half of the old styles in it
   const W = w.inView && stage.clientWidth, H = W && stage.clientHeight;
-  // Safari says 0 for a moment when a tile that was left out comes into view: asked again, for a second
-  if (!W || !H) { w.last = 0; return w.inView && ++w.asked < 60; }
+  // Safari can say late that a tile came into view: when nothing moves on the page it makes no frame, and the answer waits for one. So it is asked again, for a second
+  if (!W || !H) { w.last = 0; if (++w.asked < 60) return true; w.asked = 0; return false; }
   w.asked = 0;
   const begun = performance.now(), calm = still(part), gap = w.last ? now - w.last : 0, b = w.ball;
   w.opened ??= calm ? now - SHOW : now;
@@ -2437,8 +2437,6 @@ define(PART, {
     pointermove(e) {
       const h = hands.get(e.pointerId);
       if (!h) return;
-      // Safari sends a move of its own when the page has changed under a pointer that rests: no buttons, the same place
-      if (!e.buttons && e.clientX === h.x && e.clientY === h.y) return;
       if (!e.buttons || !h.part.isConnected || offPart(h.part)) return lift(e, false);
       const w = worlds.get(h.part), dx = e.clientX - h.x, dy = e.clientY - h.y, two = others(h);
       if (!h.moved && Math.hypot(e.clientX - h.fromX, e.clientY - h.fromY) < SLOP) return;
@@ -2452,8 +2450,7 @@ define(PART, {
     },
     pointerup: e => lift(e),
     pointercancel: e => lift(e, false),
-    // one that comes late belongs to the tap before
-    lostpointercapture: e => { if (!e.target.hasPointerCapture?.(e.pointerId)) lift(e, false); },
+    lostpointercapture: e => lift(e, false),
     // a tap gives the ball the keys, and no mark of the focus
     mousedown(e) {
       const part = partOf(e, PART);

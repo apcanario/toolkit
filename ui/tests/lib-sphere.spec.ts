@@ -190,7 +190,8 @@ test('a point is hit within 22 px on each side, also a very small one, and only 
   // one point alone, so that no other is nearer
   await open(page, { still: true, data: "const DATA = { points: [{ id: 'a', name: 'Ash', group: 'one' }], links: [], groups: [] };" });
   await front(page, 'a');
-  const p = await at(page, 'a'), hit = async (dx: number, dy: number) => { await w(page, 'sphere.select(part, null)'); await page.mouse.click(p.x + dx, p.y + dy); return (await words(page))[2]; };
+  // whole pixels: WebKit cuts what is after the point, and 21 px to the left would be 22
+  const p = await at(page, 'a'), hit = async (dx: number, dy: number) => { await w(page, 'sphere.select(part, null)'); await page.mouse.click(Math.round(p.x) + dx, Math.round(p.y) + dy); return (await words(page))[2]; };
   expect(p.r).toBeLessThan(1.5);
   for (const [dx, dy] of [[21, 0], [-21, 0], [0, 21], [0, -21]]) expect(await hit(dx, dy), `${dx} ${dy}`).toBe('a');
   expect(await hit(30, 0)).toBe(null);
@@ -201,16 +202,6 @@ test('a point is hit within 22 px on each side, also a very small one, and only 
   await expect.poll(async () => (await at(page, 'a')).z).toBeLessThan(-0.5);
   const q = await at(page, 'a'); await page.mouse.click(q.x, q.y);
   expect((await words(page))[2]).toBe(null);
-});
-test('a late end of the tap before, and a move that the browser sends of its own, do not take the tap', async ({ page }) => {
-  await open(page, { still: true, data: "const DATA = { points: [{ id: 'a', name: 'Ash', group: 'one' }], links: [], groups: [] };" });
-  await front(page, 'a');
-  const p = await at(page, 'a');
-  await w(page, 'sphere.select(part, null)');
-  await page.mouse.move(p.x, p.y);
-  await page.evaluate(() => { const grip = (window as any).part.querySelector('[data-el="grip"]'); grip.addEventListener('pointerdown', (e: PointerEvent) => setTimeout(() => { for (const type of ['lostpointercapture', 'pointermove']) grip.dispatchEvent(new PointerEvent(type, { bubbles: true, composed: true, pointerId: e.pointerId, pointerType: 'mouse', buttons: 0, clientX: e.clientX, clientY: e.clientY })); (window as any).late = true; })); });
-  await page.mouse.down(); await page.waitForFunction(() => (window as any).late); await page.mouse.up();
-  expect((await words(page))[2]).toBe('a');
 });
 test('the same data gives the same ball each time, and one point more moves no other', async ({ page }) => {
   await open(page, { still: true });

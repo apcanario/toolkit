@@ -283,7 +283,8 @@ test('the ball and the thread have the garden of the page in each look: the ball
   await near(page);
   const ball = page.locator('#played [data-cell="sphere"]'), thread = page.locator('#played [data-cell="thread"]'), light = () => ball.locator('canvas').evaluate((c: HTMLCanvasElement) => { if (!c.width) return { ink: 0, light: 0 }; const copy = new OffscreenCanvas(c.width, c.height).getContext('2d')!; copy.drawImage(c, 0, 0); const d = copy.getImageData(0, 0, c.width, c.height).data; let ink = 0, sum = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200) { ink++; sum += d[i] + d[i + 1] + d[i + 2]; } return { ink, light: ink && sum / ink / 3 }; });
   await ball.scrollIntoViewIfNeeded();
-  await expect.poll(async () => (await light()).ink).toBeGreaterThan(400);
+  // when it is red it says how far it came: dressed by the page, filled, measured, drawn
+  await expect.poll(async () => ({ ...await ball.evaluate(c => ({ dressed: !!c.querySelector('[data-part]')!.className, filled: c.querySelectorAll('[data-group]').length, measured: c.querySelector('canvas')!.width !== 300 })), drawn: (await light()).ink > 400 })).toEqual({ dressed: true, filled: 5, measured: true, drawn: true });
   const day = await light();
   await page.locator('#mode').click();
   await expect.poll(async () => (await light()).light).toBeLessThan(day.light - 100);
