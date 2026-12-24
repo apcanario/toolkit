@@ -22,8 +22,8 @@ export const look = {
     line(soft, 1, 1, () => { for (const r of [...ROUND, ...POLES]) b.line(g, r, true); }); line(rest, 1.6, 1, () => b.line(g, EVEN, true));
     line(rest, 1.8, 1, () => { for (const from of [0.35, 0.35 + Math.PI]) { g.moveTo(Math.cos(from) * R, Math.sin(from) * R); g.arc(0, 0, R, from, from + 2.45); } }); line(soft, 1, 1, () => { g.moveTo(R + 5, 0); g.arc(0, 0, R + 5, 0, TAU); });
     b.dust(g, { colour: () => val });
-    // a quiet arc has the colour of the words, not that of the rings of the ball and lies on a dark line, so it is not one of them
-    if (b.hush > 0) { line(air, 3.5, 0.8 * b.hush, () => b.quiet(g, true)); line(words, 1.1, 0.6 * b.hush, () => b.quiet(g, true)); }
+    // a quiet arc has the colour of the words, not of the rings of the ball, and it lies on a line of the ground, so it is not one of them
+    if (b.hush > 0) { line(air, 2.2, 0.65 * b.hush, () => b.quiet(g, true)); line(words, 1.1, 0.6 * b.hush, () => b.quiet(g, true)); }
     if (b.links.length) { if (b.slow < 2) line(b.ink('--halo'), 6, 0.35, () => { for (const l of b.links) b.bow(g, l, true); }); line(live, 1.6, 1, () => { for (const l of b.links) b.bow(g, l, true); }); }
     const own = i => b.named[i] && i !== b.chosen, sign = (k, more) => (g, x, y, r, i) => b.form(g, i, x, y, r * k + more, b.kindOf(i)), quiet = a => b.dim > 0.4 && a < 0.34 ? 0.3 : 1;
     b.dots(g, { back: false, pick: own, shape: sign(1.7, 3.4), paint(g, q, alpha) { g.globalAlpha = quiet(alpha); g.fillStyle = air; g.fill(); } });
