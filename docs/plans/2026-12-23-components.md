@@ -345,7 +345,7 @@ All four come from the handbook of karate (`wado-ryu`, public), and are for anyb
 | wado | a tile with the belt of its kind over it | a stripe on a belt | the way of the belts, and the red sun | `index.html:3271`, `:3251`, `:3154`, `:272`, `:4196` |
 | rdr | a plate of one hairline | a line of the level | the ruler, with notes: held, sounding, waiting | `index.html:33-41`, `screen.js:131-139`, `:155-168` |
 | academy | a course with its rule; open, its contour lines | a cell of the heat matrix | units: written is solid, planned is dashed | `design/theme.css:506-509`, `:331-333`, `:310-317` |
-| rstr | a ticket; its stub is one of eight graphics of the app, from the seed of the card | a plain bar | a bar of ink with printed discs | `src/app/app.css:26-32`, `:117-121`, `src/engine/graphics/{bars,checker,arcs,sun,barcode,quarter,blocks,disc}.ts` |
+| rstr | a ticket; at its stub a small poster in three strips, one of eight by the id of the card: only its lines while the card is closed, printed when it is open | a bar with ink, or only its line | a pole on its side, a strip for each stage: printed up to where one stands, then only the lines | `src/app/App.tsx:1135`; in the look "Row", "Disclosure", "Choice", the wrong field, and `front.js` (`cards`, `way`) |
 | rlx | a brick | a brick of the wall | the balls of the table, under a band of the sunset | its own parts, "Button", "Pager", "Choice" |
 | grv | a key; open, a dark window | a lamp of the meter | lamps; now is a full key, the next one has its outline | `src/style.css:633`, `:91-103`, `:1102-1138`, `:134-164` |
 | portfolio | a row of the index | the bar of a map | the scale of a map, and the orange plate of a peak | `design/theme.css:900-908`, `:397-459`, `tools/topo.py:600-625` |
@@ -370,7 +370,7 @@ What is decided, and is the same in each look:
 - A mark and a row that are on and off differ in grey too.
 - A small thing is small: a tag of the card has a target of 44 px and ink of 34. Portfolio and minimal have none, for there a tag is a cell of a table or a word.
 - The look is at full strength on the ball. The card and the rail show it at an edge, in a corner or in the type.
-- rstr: the names of the groups are a seed, and it chooses the print of the ball (dots, bars, a disc) and its turn. The same world is always the same print.
+- rstr: a ball in three strips of three papers. A ball with arcs has no lines of its own; its arcs have the ink of the strip that they are over. A group has a sign and no colour, on the ball, the card and the rail. The seed deals the papers.
 
 | Look | The small ball, the card, the rail | Where it is from |
 |---|---|---|
@@ -379,7 +379,7 @@ What is decided, and is the same in each look:
 | wado | a ball of the same cloth; a tile with the belt of its group; knots that are tied or not | `index.html:4196`, `:3239`, `:2860`, `:3259` |
 | rdr | a scope that is far off; a held voice with a frame of one pixel; square lamps on a rail | `index.html:78`, `:250`, `:51-55`, `screen.js:131-139` |
 | academy | a second globe on its foot; an entry with a typed plate; diamonds, and cells of the heat matrix | `kit/viz.py:3601`, `:3039`, `kit/build.py:661`, `:680` |
-| rstr | the small copy in the corner of the sheet, in another print; a poster with its data line; the signs on a plate, the drawer of the desk | `src/engine/graphics/dots.ts:19-37`, `bars.ts:7-31`, `disc.ts:13`, `overprint.ts:35`, `src/app/App.tsx:687`, `:1123`, `:1137`, `:1144` |
+| rstr | the same print, small, with its name on the plate of a name; a ticket cut from the ball, its stub in the three papers with the sign of the group through them; a key with the signs, with ink or only their line, and a drawer | `src/app/App.tsx:1123`, `:1135`; in the look "Card", "Row", "Switch", "Sheet", and `front.js` (`picked`) |
 | rlx | another ball of the table; a card of the hub; a wall of small bricks | its own parts: "Pager", "Button", "Sheet", "Choice" |
 | grv | a second trackball in its well; a dark window with keys; a row of lamps in a key | `src/ui/components.tsx:216`, `:482`, `src/style.css:842`, `:906-962`, `src/ui/tabs/DeskPads.tsx:66`, `src/ui/sheets.tsx:113` |
 | portfolio | the key map in the corner; a band between two rules with the orange block; the legend of the map | `tools/topo.py:640`, `:600-625`, `design/theme.css:200-219`, `:359-373`, `tools/build.py:566` |
@@ -413,7 +413,7 @@ One CSS file for each look, `<look>/instruments/book.css`, no script. The rule o
 | wado | the term large, in its own writing | a red pill, bold |
 | rdr | hairlines on the lattice, a plate of the plotter | a full square and a thick edge |
 | academy | the index of an atlas, a coloured pencil on what is found | the diamond |
-| rstr | the round machine; only signs and stills are printed | a thick edge |
+| rstr | keys and plates of the round machine; a picture is a sheet of paper in its window, in the large view between the marks of the printer. From "Choice", "Field", "Card" | the key has ink |
 | rlx | pixel keys on the sand | a dark key with a white edge |
 | grv | the search is the dark window, the list a plate | a key in teal with an edge |
 | portfolio | heavy capitals over black rules | orange with a thick foot |
@@ -440,7 +440,7 @@ All five come from an app that is not public; the descriptions that they were bu
 | wado | the end of a belt | a belt with its stripes | the red sun rises | `index.html:272`, `:4196`, `:2094` |
 | rdr | a square of one line | the ruler where it was triggered | a square sounds | `screen.js:131-139`, `:155-168` |
 | academy | the number of a figure | the lines of a height | a lozenge turns | `design/theme.css:331-333`, `kit/viz.py:3601` |
-| rstr | a disc of ink | a strip of the dot screen | a disc is printed | `src/engine/graphics/disc.ts:1` |
+| rstr | a small key with ink | the clamp that holds a locked strip | the three strips of a small sheet run, each its own way | `src/app/App.tsx:1135`, `src/engine/graphics/disc.ts:13`; in the look "Choice", "Sheet", "Field", and `front.js` (`work`) |
 | rlx | a small brick | a wall of bricks | a ball jumps | its own parts, "Button", "Pager" |
 | grv | the cap of a key | a row of lamps | three lamps run | `src/style.css:1102-1138`, `src/ui/tabs/DeskPads.tsx:66` |
 | portfolio | a black plate | the bar of a map | the cross of a peak | `tools/topo.py:600-625`, `design/theme.css:359-373` |

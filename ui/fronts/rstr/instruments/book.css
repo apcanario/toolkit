@@ -14,7 +14,7 @@
 /* ---- The terms: a plate for each section, and between two terms the line that one can tear ---- */
 .bk [data-heading] { font: 700 17px/22px var(--sans); } .bk [data-section] > dl { padding: 2px 14px; border-radius: var(--radius-seg); background: var(--inner); } .bk [data-section]:not([hidden]) ~ [data-section] { margin-top: 10px; }
 .bk [data-term]:not([hidden]) ~ [data-term] { background: repeating-linear-gradient(90deg, var(--edge) 0 3px, transparent 3px 6px) 0 0 / 100% 1.5px no-repeat; } .bk dt { font: 700 17px/23px var(--sans); } .bk [data-reading] { color: var(--ink-2); }
-.bk mark { border-radius: 3px; background: var(--main); color: var(--on-main); box-shadow: 0 0 0 1px var(--main); }
+.bk mark { border-radius: 3px; background: var(--main); color: var(--on-main); }
 .bk :is([data-all], [data-el="after"]) { background: var(--main); color: var(--on-main); font: 700 15px/18px var(--sans); }
 
 /* ---- The pictures: a sheet of paper is light by day and by night ---- */
