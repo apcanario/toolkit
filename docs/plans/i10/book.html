@@ -4223,10 +4223,11 @@ function noThrow(part, what, side = false) {
   const from = new Map(); // finger -> where it came down (one that only trembles still taps), and the places that it came down in
   const placesAt = el => places.filter(o => el.closest(o.what)), OWN = { passive: false };
   const move = e => {
-    // a finger that went is gone until it lifts, also when it comes back to where it was. far: it went anywhere; side: it went to the side, alone
+    // a finger that went is gone until it lifts, also when it comes back to where it was. far: it went anywhere; side: it went to the side, alone.
+    // One finger alone may tremble by 5 px in a tap. Where there was a second one there is no tap, and the first px counts: when that is let through, the browser asks no more
     for (const t of e.changedTouches) {
       const at = from.get(t.identifier), x = t.clientX - at?.x, y = t.clientY - at?.y;
-      if (!at || Math.hypot(x, y) <= 5) continue;
+      if (!at || Math.hypot(x, y) <= (at.many || e.touches.length > 1 ? 0 : 5)) continue;
       at.far = true;
       if (e.touches.length < 2 && Math.abs(x) > Math.abs(y)) at.side = true;
     }
@@ -4234,15 +4235,18 @@ function noThrow(part, what, side = false) {
     const goes = side => !(side && e.touches.length > 1) && [...e.changedTouches].some(t => { const at = from.get(t.identifier); return !at || (side ? at.side : at.far); });
     if ((from.get(e.changedTouches[0].identifier)?.held ?? placesAt(e.target)).some(o => goes(o.side)) || goes(false) && isStuck(e.target.isConnected ? e.target : part)) e.preventDefault();
   };
+  const second = e => { if (e.touches.length > 1) for (const at of from.values()) at.many = true; }; // anywhere on the page
   const leave = e => {
     for (const t of e.changedTouches) from.delete(t.identifier);
+    if (!from.size) part.ownerDocument.removeEventListener('touchstart', second, true);
     if (e.target === part || e.targetTouches.length) return;
     e.target.removeEventListener('touchmove', move, OWN);
     for (const end of ENDS) e.target.removeEventListener(end, leave);
   };
   part.addEventListener('touchstart', e => {
     const { target } = e, held = placesAt(target);
-    for (const t of e.changedTouches) from.set(t.identifier, { x: t.clientX, y: t.clientY, held });
+    for (const t of e.changedTouches) from.set(t.identifier, { x: t.clientX, y: t.clientY, held, many: e.touches.length > 1 });
+    part.ownerDocument.addEventListener('touchstart', second, { capture: true, passive: true });
     // an app can draw the part anew under a finger: the way of the finger still goes to the element that it came down on, and that one is out of the page. So this one element listens too, as long as the finger is down
     if (target === part) return;
     target.addEventListener('touchmove', move, OWN);

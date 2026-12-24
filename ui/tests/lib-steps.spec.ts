@@ -433,6 +433,24 @@ test.describe('a throw, with the time of the finger', () => {
     }
     expect(await page.evaluate(() => (window as any).clicks)).toBe(8);
   });
+  // with two fingers down Chromium sends the page each px, and when the first ones are let through it asks no more
+  for (const how of ['two fingers that begin slowly', 'one finger that rests while another one taps beside the part, and then goes slowly', 'one finger that trembles: it is a tap']) for (const side of [false, true]) test(`${how}${side ? ', in the form for a way to the side' : ''}`, async ({ page }) => {
+    test.skip(page.context().browser()!.browserType().name() !== 'chromium', 'only Chromium takes real touches from a test');
+    test.skip(side && how.startsWith('two'), 'there two fingers are of the browser');
+    await page.route('http://throw.test/**', r => { const file = new URL(r.request().url()).pathname.slice(1); return file === 'page.html' ? r.fulfill({ contentType: 'text/html', body: `<!doctype html><meta name="viewport" content="width=device-width"><title>slow</title><style>body { margin: 0; height: 3000px } #box { display: block; width: 360px; height: 300px; touch-action: ${side ? 'pan-y' : 'none'} } #tap { position: fixed; top: 500px; left: 20px; width: 300px; height: 60px }</style><button id="box">Draw</button><button id="tap">Play</button><script type="module">import { noThrow } from './lib/core.js'; noThrow(document.getElementById('box'), '#box', ${side}); window.clicks = window.own = 0; document.getElementById('tap').onclick = () => clicks++; document.getElementById('box').onclick = () => own++; window.ready = true;</script>` }) : r.fulfill({ contentType: 'text/javascript', body: read(file) }); });
+    await page.goto('http://throw.test/page.html'); await page.waitForFunction(() => (window as any).ready);
+    const cdp = await page.context().newCDPSession(page); let time = Date.now() / 1000;
+    type P = { id: number; x: number; y: number }; const send = (type: string, ...touchPoints: P[]) => cdp.send('Input.dispatchTouchEvent', { type: type as any, timestamp: time += 0.008, touchPoints });
+    const one = (x = 60): P => ({ id: 0, x, y: 80 }), two = (x = 60): P => ({ id: 1, x, y: 200 }), beside: P = { id: 1, x: 60, y: 420 };
+    for (let i = 1; i <= 6; i++) {
+      await send('touchStart', one());
+      if (how.includes('trembles')) { for (const dx of [1, 3, 4, 2]) await send('touchMove', one(60 + dx)); await send('touchEnd'); await expect.poll(() => page.evaluate(() => (window as any).own)).toBe(i); continue; }
+      if (how.startsWith('two')) await send('touchStart', one(), two()); else { await send('touchStart', one(), beside); await send('touchEnd', one()); }
+      for (const dx of [1, 4, 9, 20, 40, 70, 110]) await send('touchMove', one(60 + dx), ...how.startsWith('two') ? [two(60 + dx)] : []);
+      await send('touchEnd'); await send('touchStart', { id: 0, x: 150, y: 530 }); await send('touchEnd'); await page.waitForTimeout(80);
+      expect(await page.evaluate(() => (window as any).clicks), `tap ${i}`).toBe(i);
+    }
+  });
   test('the form for a way to the side: across, and across and back, take no tap away; up and down still scroll', async ({ page }) => {
     test.skip(page.context().browser()!.browserType().name() !== 'chromium', 'only Chromium takes real touches from a test');
     await page.route('http://throw.test/**', r => { const file = new URL(r.request().url()).pathname.slice(1); return file === 'page.html' ? r.fulfill({ contentType: 'text/html', body: `<!doctype html><meta name="viewport" content="width=device-width"><title>side</title><style>body { margin: 0; height: 3000px } #box { height: 400px; touch-action: pan-y } #tap { position: fixed; top: 500px; left: 20px; width: 300px; height: 60px }</style><div id="box"></div><button id="tap">Play</button><script type="module">import { noThrow } from './lib/core.js'; noThrow(document.getElementById('box'), '#box', true); window.clicks = 0; document.getElementById('tap').onclick = () => clicks++; window.ready = true;</script>` }) : r.fulfill({ contentType: 'text/javascript', body: read(file) }); });
