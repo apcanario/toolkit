@@ -11,6 +11,6 @@
 .aim { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 66px; height: 66px; margin: 0 0 -33px -33px; border: 2.500px solid var(--signal); opacity: 0; scale: .7; transition: scale var(--near) var(--seat), opacity var(--near); } .aim[data-down] { opacity: 1; scale: 1; }
 [data-focus] .well { outline: 2px solid var(--hot); outline-offset: 3px; }
 [data-focus="x"] .mark-x { border-bottom-color: var(--signal); } [data-focus="y"] .mark-y { border-left-color: var(--signal); }
-[data-focus="x"] [data-el="x-label"], [data-focus="y"] [data-el="y-label"] { text-decoration: underline 2px var(--signal); text-underline-offset: 5px; }
+[data-focus="x"] [data-el="x-label"], [data-focus="y"] [data-el="y-label"] { text-decoration-line: underline; text-decoration-thickness: 2px; text-decoration-color: var(--signal); text-underline-offset: 5px; }
 .tube[aria-disabled="true"] { opacity: .45; }
 @media (prefers-reduced-motion: reduce) { .aim { scale: 1; transition: none; } }

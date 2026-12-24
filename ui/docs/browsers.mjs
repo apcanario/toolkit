@@ -36,6 +36,7 @@ export const EXTRA = {
   'api.HTMLDialogElement.closedBy': 'the library closes the sheet at a tap beside it by itself',
   'api.HTMLDialogElement.requestClose': 'the app cannot refuse that a tap beside the sheet closes it',
   'api.PointerEvent.getCoalescedEvents': 'a very fast slide can leave out a field',
+  'css.properties.text-decoration.dashed': 'a quiet button that is busy keeps the line that it has at rest',
   'css.properties.resize': 'nothing: a text area on such a phone has no corner to pull',
   'api.TouchEvent.changedTouches': 'nothing: a browser with no touch has no throw to stop',
 };
