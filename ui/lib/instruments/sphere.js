@@ -5,7 +5,7 @@
 //   import { fill, wear, select } from './instruments/sphere.js'; import { mount } from './core.js'; mount(document);
 //   fill(part, { points: [{ id, name, group, size, named }], links: [[a, b, weight, word]], groups: [{ id, name, role }], words });
 //   part.addEventListener('partchange', e => { const { phase, id, point } = e.detail; … });   select(part, id), focus(part, id), groups(part, ids): the app itself
-import { all, define, give, idOf, isControlled, isOff, named, partOf, send, set, write } from '../core.js';
+import { all, define, give, idOf, isControlled, isOff, named, noThrow, partOf, send, set, write } from '../core.js';
 import { drawings, still } from './frames.js';
 
 const PART = 'sphere', TAU = Math.PI * 2, GOLD = 2.39996;
@@ -485,6 +485,7 @@ define(PART, {
   sync(part) {
     const stage = named(part, 'stage'), list = named(part, 'list');
     if (!stage || !list) return;
+    noThrow(part, '[data-el="grip"]');
     give(part, 'role', 'group');
     for (const n of ['title', 'note']) if (named(part, n)) give(named(part, n), 'aria-live', 'polite');
     if (heard.has(part)) return;

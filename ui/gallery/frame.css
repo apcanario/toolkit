@@ -13,6 +13,12 @@
 [data-cell] { all: initial; forced-color-adjust: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; }
 /* the live region of a toast has no box in the tile: the tile comes first */
 [data-cell] > [data-part="toast"] { order: 1; }
+/* the group "Form": three columns, two, or one. The tiles have the height that a normal field needs, in each look */
+[data-form] { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); grid-template-rows: 366px 366px 220px 158px; }
+/* the sign of the browser in a date is dark by day and light by night: an app says so for its whole page */
+:host([data-mode="dark"]) [data-cell] [type="date"] { color-scheme: dark; }
+@media (min-width: 720px) { [data-form] { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 394px 220px; } }
+@media (min-width: 1000px) { [data-form] { grid-template: "a b c" 220px "a b d" 158px / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); } [data-form] > [data-item] { grid-area: auto; } [data-form] > :nth-child(-n+2) { grid-row: 1 / 3; } }
 @media (max-width: 359px) { [data-grid] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 230px; grid-auto-rows: 214px; } }
 @media (min-width: 720px) {
   [data-grid] { gap: 8px 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 226px repeat(3, minmax(210px, 1fr)); }

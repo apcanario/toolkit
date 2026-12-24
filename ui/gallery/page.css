@@ -54,7 +54,7 @@ kbd { display: none; }
 @media (hover: hover) { .switch:hover { color: var(--text); } .switch:hover:not([aria-checked="true"]) { box-shadow: inset 0 0 0 1px var(--edge); } #mode:hover { box-shadow: inset 0 0 0 1px var(--quiet); } }
 :is(.switch, #mode, .name, #compare-close, #sound, header > a):focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 /* the name of a tile begins at the edge that cuts the tile, so its ring stands inside, and the sign beside it gives way. No word moves */
-:is(#grid, #played) .name:focus-visible { outline-offset: -2px; margin-right: -5px; padding-right: 5px; } :is(#grid, #played) .name:focus-visible::before { margin: 0 0 0 5px; }
+:is(#grid, #form, #played) .name:focus-visible { outline-offset: -2px; margin-right: -5px; padding-right: 5px; } :is(#grid, #form, #played) .name:focus-visible::before { margin: 0 0 0 5px; }
 /* what did not load: over the bar, so nothing moves */
 #said { align-self: start; justify-self: center; translate: 0 calc(-100% - 16px); max-width: 100%; }
 #said:not(:empty) { padding: 12px 16px; border-radius: 2px; background: var(--text); color: var(--ground); font-size: 14px; }
@@ -76,6 +76,12 @@ kbd { display: none; }
 }
 @media (scripting: none) { #seed { display: none; } }
 
+/* the plain fields and buttons, after the parts. The size of their tiles is in frame.css */
+/* contain: a text area is a box that scrolls, and with it the browser painted a part of the grid again for one picture (board-tiles.spec.ts, "on a copy") */
+#forms { contain: layout paint; padding-top: 22px; scroll-margin-top: 64px; }
+#forms > header { padding: 14px 0; border-top: 1px solid var(--edge); }
+#forms h2 { font-size: 15px; font-weight: 600; }
+
 /* the instruments: a group of their own after the parts, with the one switch of the sound. The tile is a square of two tracks, and its size is here: no look moves the page */
 #instruments { --tile: max(340px, 100vw - 32px); padding-top: 22px; scroll-margin-top: 64px; }
 #instruments > header { align-items: center; padding: 14px 0; border-top: 1px solid var(--edge); }
@@ -83,16 +89,18 @@ kbd { display: none; }
 #sound { min-width: 84px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 2px; background: var(--bar); color: inherit; font: inherit; font-size: 14px; cursor: pointer; touch-action: manipulation; }
 #sound[aria-pressed="true"] { background: var(--text); color: var(--ground); font-weight: 600; } #sound[aria-pressed="false"] { text-decoration: line-through; }
 @media (hover: hover) { #sound:hover { box-shadow: inset 0 0 0 1px var(--quiet); } }
-#played { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+#played { --trio: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 @media (scripting: none) { #instruments { display: none; } }
 
 /* one part in all looks */
-[data-compare] :is(#grid, #under, #played), [data-compare]:not([data-compare-played]) #instruments { display: none; }
+[data-compare] :is(#grid, #under, #played, #forms), [data-compare]:not([data-compare-played]) #instruments { display: none; }
 /* there the switch of the sound stands beside the way back */
 [data-compare] #instruments { position: relative; z-index: 1; padding: 0; pointer-events: none; } #sound { pointer-events: auto; } [data-compare] #instruments > header { justify-content: flex-end; padding: 0; border: 0; } [data-compare] #instruments h2 { display: none; }
 [data-compare-played] #compare { margin-top: -44px; } [data-compare-played] #compare > header { padding-right: 96px; }
 /* an instrument has the size that nine fields need under a finger */
 [data-compare-played] #compare-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); } [data-compare-played] .one { height: 360px; } [data-compare="strip"] .one { height: 100px; }
+[data-compare]:is([data-compare="dial"], [data-compare="fader"]) .one { height: 240px; } [data-compare="number-drag"][data-compare] .one { height: 144px; }
+[data-compare]:is([data-compare="text-field"], [data-compare="typed-fields"]) .one { height: 336px; } [data-compare="fixed-fields"][data-compare] .one { height: 190px; } [data-compare="form-buttons"][data-compare] .one { height: 128px; }
 #compare header { align-items: center; padding: 0 0 12px; }
 #compare h2 { font-size: 17px; font-weight: 600; outline: 0; }
 #compare-close { min-height: 44px; padding: 0 16px; border: 0; border-radius: 2px; background: var(--bar); color: inherit; font: inherit; font-size: 14px; cursor: pointer; touch-action: manipulation; }
@@ -144,7 +152,7 @@ kbd { display: none; }
   .dots i { width: 10px; height: 10px; }
   #bar > #mode { grid-area: 1 / 2; width: 52px; height: 52px; margin: 0; background: var(--bar); }
   #bar > #said { grid-column: 1 / -1; align-self: end; justify-self: end; translate: 0 calc(100% + 8px); }
-  #grid, #instruments, #compare, #under { grid-column: 1 / -1; }
+  #grid, #forms, #instruments, #compare, #under { grid-column: 1 / -1; } #forms { padding-top: 8px; }
   #instruments { --tile: 440px; padding-top: 8px; } [data-compare-played] #compare { margin-top: -60px; } #played { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
   /* on a very high screen the tiles stop: a part keeps its size, and a tile is not a hall */
   #grid { display: grid; min-height: min(100vh - 104px - var(--bars, 0px), var(--high)); min-height: min(100dvh - 104px - var(--bars, 0px), var(--high)); padding: 0; }

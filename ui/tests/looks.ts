@@ -1,11 +1,13 @@
 // The looks of the board, from their folders, in the order of the board: a new folder is in the tests with no change here.
 import { readFileSync, readdirSync } from 'node:fs';
 
-const ORDER = JSON.parse(readFileSync(new URL('../gallery/board.json', import.meta.url), 'utf8')) as { looks: string[]; concepts: string[]; parts: string[] };
+const ORDER = JSON.parse(readFileSync(new URL('../gallery/board.json', import.meta.url), 'utf8')) as { looks: string[]; concepts: string[]; parts: string[]; form: Record<string, string> };
 const folder = (name: string) => new URL(`../${name}/`, import.meta.url);
 const inside = (name: string, places: string[]) => { const found = readdirSync(folder(name), { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name).sort(); return [...places.filter(n => found.includes(n)), ...found.filter(n => !places.includes(n))]; };
 export const MODES = ['light', 'dark'];
 export const PARTS = ORDER.parts;
+/** The tiles of the group "Form", each with its words. */
+export const FORM = ORDER.form;
 /** The looks of real apps, the playground systems, and all of them as the switches have them. */
 export const APPS = inside('fronts', ORDER.looks), CONCEPTS = inside('concepts', ORDER.concepts);
 export const LOOKS = [...APPS, ...CONCEPTS];

@@ -1,7 +1,7 @@
 // The switchboard: `python3 ui/gallery/board_build.py --one-file` first, then `cd ui && npx playwright test swap`.
 import { writeFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
-import { LOOKS, MODES, PARTS, drawnNew } from './looks';
+import { FORM, LOOKS, MODES, PARTS, drawnNew } from './looks';
 import { CAP, LIMIT, MOST, NORMAL, fixedWork, judge, type Again } from './swap-judge';
 
 // eight looks in two modes: a test that opens each of them takes up to 30 s on a slow machine
@@ -291,7 +291,7 @@ test('the switches: one tab stop, arrow keys, then the mode, then the grid', asy
 
 test('what is drawn for the gallery is known to us (app.toml), and no word on the page says it', async ({ page }) => {
   expect(drawnNew('esc')).toEqual({ modes: ['light'], parts: ['switch', 'pager', 'field', 'row', 'toast'] });
-  const names = PARTS.map(p => p[0].toUpperCase() + p.slice(1));
+  const names = [...PARTS.map(p => p[0].toUpperCase() + p.slice(1)), ...Object.values(FORM)];
   for (const look of LOOKS) for (const mode of MODES) {
     await page.goto(`${FILE}?theme=${look}&mode=${mode}`);
     // not innerText: WebKit gives none for a caption that is not near the screen
