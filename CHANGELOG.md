@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24 — v0.29.0 (Step GUARD-2: the guard finds an edited file from the toolkit)
+**A file that the guard locks: each repo with the guard is behind after this.** The paste in `guard/README.md`, "Who updates the guard in a repo". No check is dropped.
+- `guard.py`, step `files`: each file that `ui/take.py` brought is the one of the `lock.json` beside it. Red: edited, missing, a broken lock, a path that leaves its folder. Not a fault: no lock, a `lock.json` of another tool, Windows line ends.
+- The drafted patch had four gaps, repaired: a look has fonts, and the hash of the guard files stopped with a traceback on them; a broken lock was passed over, so it hid an edit; a file outside the folder was read; names in the folders of `paths.data` were shown.
+- 11 tests with a planted fault for each case. The newest `main` of 12 public repos is green with it; it adds 0.01 seconds at most.
+- `ci.yml`: `engines/` is in the list of the unit tests. Both patches of `docs/plans/en/` are in and gone.
+
 ## 2026-12-24 — Each version is tested one time (no version)
 - `ci.yml`: a push starts the tests on `main` only, a pull request starts its own; before, each commit of a pull request ran two times. A newer commit stops the run of the older one. No test is out. A branch with no pull request has no run: open one, or run the tests on your machine.
 

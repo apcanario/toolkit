@@ -1,5 +1,10 @@
 # Next
 
+**The guard finds an edited file from the toolkit (`v0.29.0`, 2026-12-24, step GUARD-2):** `guard/README.md`, "Files that `take.py` brought". After the merge the conductor rolls it out with the paste of that README; the tag comes from the same script.
+- The rest of step EN: delete `ui/engines.test.mjs`. The CI has `engines/` now, so these tests run two times (6 seconds). It was not done here because another step works in `ui/`.
+- `gate/adopt/taken.mjs` stays useful in an app: it also finds a file that the lock does not name, and a lock that is gone.
+- Not seen: Windows itself (its line ends are tested), a private repo.
+
 **The guides (2026-12-24, step DS-1):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-1/guides.html`.
 - DS-2 (16 guides) and DS-3 (the site, in the portfolio) start when the first app runs completely on the library. DS-2 takes each name out of `ui/guide-known.json`; when the list is empty rule 7 is a fault.
 - The guide of the sphere (step I7) has another form: on a branch with both steps `guide-check` is red until it is written in this one.
@@ -32,7 +37,6 @@
 - Not seen: a real phone, a screen reader. The tenth app has no digit key.
 
 **Engines (2026-12-24, step EN):** `engines/README.md` is the guide, `random` the first engine. Next: esc, in one run (part 7 of `docs/plans/2026-12-23-stacks.md`): pictures, the loose type check (`gate/README.md`), seven engines (`random` is there: clock, sound start, stage, haptics, pitch and wake lock are not), library parts. Then rdr takes six of them with no change.
-- Two changes wait for Pedro's yes: `docs/plans/en/ci.patch` (engines/ in the list of the CI; then delete `ui/engines.test.mjs`, which brings its tests in until that day) and `docs/plans/en/guard-copies.patch` (the guard finds an edited file from the toolkit in each repo; until then `gate/adopt/taken.mjs` in the tests of the app does it).
 - esc takes `lib/` again before its type check: `core.js` had an error that an app cannot repair. In its proof nothing may change.
 - Not seen: an engine in a real app; the native file of an engine on a phone.
 
