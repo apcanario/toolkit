@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Steps</title>
+<style>
+{{css}}
+{{faces}}
+</style>
+</head>
+<body>
+<header><h1>Steps</h1><div role="group" aria-label="Page"><button id="play" type="button" aria-pressed="false">Play</button><button id="dark" type="button" aria-pressed="false">Dark</button></div></header>
+<p class="how">Tap a step, or draw over many. Tap a switch: it turns at the next bar. Tap it again: it stays.</p>
+<main>
+{{body}}
+</main>
+<script>
+{{script}}
+</script>
+</body>
+</html>

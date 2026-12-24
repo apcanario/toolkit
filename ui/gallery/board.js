@@ -32,11 +32,12 @@ const still = grid.querySelector('[data-look]'), dressed = still.dataset.look;
 /** The instruments of the library: their CSS, and the bare markup of each. */
 export const instruments = played ?? { css: '', bare: {} };
 /** The place of a field is for each field but the one in the centre, that of a lane for each lane and that of a finger for each finger, so the markup of a look has it as often as the part has them: also not at all.
+    The place of a step is for each step of a row, and then the place of the row, with its steps, for each row.
     What a look has of its own (a canvas) is no place. */
 function spread(html, bare) {
   const own = template(html), live = template(bare).content;
-  for (const at of ['field', 'lane', 'finger'].map(name => `[data-el="${name}"]:not([data-centre])`)) {
-    const one = own.content.querySelector(at), many = live.querySelectorAll(at).length;
+  for (const at of ['field', 'lane', 'finger', 'step', 'row', 'item'].map(name => `[data-el="${name}"]:not([data-centre])`)) {
+    const one = own.content.querySelector(at), many = (at.includes('"step"') && live.querySelector('[data-el="row"]') || live).querySelectorAll(at).length;
     for (let i = 1; one && i < many; i++) one.after(one.cloneNode(true));
     if (!many) one?.remove();
   }

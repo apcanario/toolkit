@@ -241,3 +241,126 @@ test.describe('touch', () => {
     expect(+mid(own)).toBeLessThan(2);
   });
 });
+
+// ---- the page of all looks ----
+const PAGE = plant(readFileSync(new URL('../docs/plans/i6/steps.html', UI), 'utf8'), 'page'), BEATS = '.host[data-kind="beat"]';
+async function songs(page: Page) {
+  await page.route('http://songs.test/**', r => r.fulfill({ contentType: 'text/html', body: PAGE }));
+  await page.goto('http://songs.test/');
+}
+const cell = (look: string) => `${BEATS}[data-look="${look}"]`;
+/** How much of the picture is another one. */
+const share = (page: Page, a: string, b: string, grey = false) => page.evaluate(async ([a, b, grey]) => {
+  const data = await Promise.all([a, b].map(async src => { const i = new Image(); i.src = `data:image/png;base64,${src}`; await i.decode(); const c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height }).getContext('2d')!; c.drawImage(i, 0, 0); return c.getImageData(0, 0, i.width, i.height).data; }));
+  const light = (d: Uint8ClampedArray, i: number) => 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+  let other = 0; for (let i = 0; i < data[0].length; i += 4) if (grey ? Math.abs(light(data[0], i) - light(data[1], i)) > 40 : Math.abs(data[0][i] - data[1][i]) + Math.abs(data[0][i + 1] - data[1][i + 1]) + Math.abs(data[0][i + 2] - data[1][i + 2]) > 50) other++;
+  return other / data[0].length * 4;
+}, [a, b, grey] as const);
+test.describe('all looks', () => {
+  // Pedro's rule: the UX is the same in each look, the UI adapts. All that a hand goes to has one place in all of them
+  for (const [width, height] of [[360, 740], [1440, 900]]) test(`one layout in all looks to 2 %, each target is 44 px or more and takes the finger to its edge, and the page asks for nothing, at ${width} px`, async ({ page }) => {
+    const asked: string[] = [];
+    page.on('request', r => { if (!r.url().startsWith('http://songs.test/') && !r.url().startsWith('data:')) asked.push(r.url()); });
+    await page.setViewportSize({ width, height });
+    await songs(page);
+    expect(await page.locator(BEATS).evaluateAll(all => all.map(h => (h as HTMLElement).dataset.look))).toEqual(LOOKS);
+    const places = (look: string) => page.locator(cell(look)).evaluate((host: HTMLElement) => {
+      const box = host.getBoundingClientRect(), of = (v: number, all: number) => v / all * 100;
+      return [...host.shadowRoot!.querySelectorAll('[data-el="step"], [data-el="row"], [data-el="row"] > [data-el="name"], [data-el="switch"], [data-lamp]:not(i[data-lamp] i), [data-el="words"]')].map(e => { const r = e.getBoundingClientRect(); return [of(r.x - box.x, box.width), of(r.y - box.y, box.height), of(r.width, box.width), of(r.height, box.height)]; });
+    });
+    const one = await places(LOOKS[0]);
+    expect(one.length).toBe(24 + 3 + 3 + 3 * 3);
+    for (const look of LOOKS) {
+      const mine = await places(look);
+      expect(Math.max(...mine.flatMap((r, i) => r.map((v, k) => Math.abs(v - one[i][k])))), look).toBeLessThan(2);
+      const found = await page.locator(cell(look)).evaluate((host: HTMLElement) => {
+        host.scrollIntoView({ block: 'center' });
+        const at = host.shadowRoot!;
+        return [...at.querySelectorAll<HTMLElement>('[data-el="step"], [data-el="switch"]')].map(s => { const r = s.getBoundingClientRect(); return Math.min(r.width, r.height) >= 43.9 && [[.5, .5], [.04, .04], [.96, .04], [.04, .96], [.96, .96]].every(([x, y]) => at.elementFromPoint(r.x + r.width * x, r.y + r.height * y)?.closest('[data-el]') === s); });
+      });
+      expect(found, look).toEqual(Array(27).fill(true));
+      const words = await page.locator(cell(look)).evaluate((host: HTMLElement) => [...host.shadowRoot!.querySelectorAll('[data-el="row"] > [data-el="name"], [data-el="words"]')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent));
+      expect(words, `${look}: a name is cut`).toEqual([]);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect(asked).toEqual([]);
+  });
+  test('the week plan has seven days in one line on a phone, in its three looks, and today is marked for the eye and for a screen reader', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await songs(page);
+    const weeks = await page.locator('.host[data-kind="week"]').evaluateAll(all => all.map(h => { const rows = [...h.shadowRoot!.querySelectorAll('[data-el="row"]')], days = [...rows[0].querySelectorAll('[data-el="step"]')], at = days.findIndex(d => d.hasAttribute('data-now')); return { lines: new Set(days.map(d => Math.round(d.getBoundingClientRect().top))).size, wide: Math.min(...days.map(d => d.getBoundingClientRect().width)) >= 43.9, today: at === (new Date().getDay() + 6) % 7 && days[at].getAttribute('aria-current') === 'date', name: days[1].getAttribute('aria-label') }; }));
+    expect(weeks).toEqual(Array(3).fill({ lines: 1, wide: true, today: true, name: 'Run on Tuesday' }));
+  });
+  test.describe('a finger', () => {
+    test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
+    test('the same stroke draws the same steps in each look, no target moves or changes its size, and the page stays where it is', async ({ page }) => {
+      test.slow();
+      await songs(page);
+      const f = await hand(page), results: Record<string, string> = {};
+      for (const look of LOOKS) {
+        const host = page.locator(cell(look));
+        const spots = await host.evaluate((h: HTMLElement) => { h.scrollIntoView({ block: 'center' }); const w = window as any; w.boxes = () => [...h.shadowRoot!.querySelectorAll('[data-el="step"], [data-el="switch"]')].map(e => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(v => v.toFixed(2)).join(); }).join(' '); w.before = w.boxes(); return [...h.shadowRoot!.querySelectorAll('[data-el="step"]')].map(e => { const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }); });
+        await page.waitForTimeout(60);
+        // the same start in each look: it is one song
+        await host.evaluate((h: HTMLElement) => { h.shadowRoot!.querySelectorAll('[data-el="step"]').forEach((s, i) => s.setAttribute('aria-pressed', String([0, 4, 7, 10, 14, 16, 17, 19, 20, 21, 23].includes(i)))); });
+        const top = await page.evaluate(() => scrollY);
+        await f.down(1, spots[8]);
+        await f.move(1, spots[11]);
+        await f.move(1, spots[13]);
+        expect(await page.evaluate(() => { const w = window as any; return w.boxes() === w.before; }), `${look}: held`).toBe(true);
+        await f.up(1);
+        const waits = () => host.locator('[data-el="item"]').nth(1).getAttribute('data-waiting'), was = LOOKS.indexOf(look) % 2 ? 'on' : null;
+        // it is one song: what waits in the look before waits here too, as soon as this one is in view
+        await expect.poll(waits, look).toBe(was);
+        const tap = await host.evaluate((h: HTMLElement) => { const b = h.shadowRoot!.querySelectorAll('[data-el="switch"]')[1], r = b.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
+        if (page.context().browser()!.browserType().name() === 'chromium') { await f.down(1, tap); await f.up(1); } else await host.locator('[data-el="switch"]').nth(1).click();
+        await expect.poll(waits, `${look}: a tap waits, and the next one takes it back`).toBe(was ? null : 'on');
+        results[look] = await host.evaluate((h: HTMLElement) => [...h.shadowRoot!.querySelectorAll('[data-el="step"]')].map(s => s.getAttribute('aria-pressed') === 'true' ? 'x' : '-').join(''));
+        expect(await page.evaluate(() => { const w = window as any; return [scrollY, w.boxes() === w.before]; }), look).toEqual([top, true]);
+      }
+      expect(results[LOOKS[0]]).toMatch(/^x---x--xxxxx.x..xx-xxx-x$/);
+      for (const look of LOOKS) expect(results[look], look).toBe(results[LOOKS[0]]);
+    });
+  });
+  for (const mode of ['light', 'dark'] as const) test(`${mode}: in each look a finger is seen and quiet; the beat, now, the focus and "off" have a mark; the four states of a switch differ with no colour; with less motion nothing goes by itself`, async ({ page }) => {
+    test.slow();
+    await page.setViewportSize({ width: 400, height: 844 });
+    await page.emulateMedia({ colorScheme: mode, reducedMotion: 'reduce' });
+    await songs(page);
+    await page.evaluate(async () => { await document.fonts.ready; });
+    for (const look of LOOKS) {
+      const host = page.locator(cell(look));
+      await host.evaluate((h: HTMLElement) => h.scrollIntoView({ block: 'center' }));
+      await page.waitForTimeout(50);
+      const shot = async () => (await host.screenshot({ scale: 'css' })).toString('base64'), put = (i: number | string, attribute: string, on: boolean) => host.evaluate((h: HTMLElement, [i, attribute, on]) => { const s = typeof i === 'number' ? h.shadowRoot!.querySelectorAll('[data-el="step"]')[i] : h.shadowRoot!.querySelector(i as string)!; if (attribute.includes('=')) { const [n, v] = attribute.split('='); s.setAttribute(n, v); } else s.toggleAttribute(attribute, on); }, [i, attribute, on] as const);
+      const one = async (i: number) => (await host.locator('[data-el="step"]').nth(i).screenshot({ scale: 'css' })).toString('base64');
+      const rest = await shot();
+      // five fingers, on steps that are on and off
+      for (const i of [1, 4, 10, 13, 20]) await put(i, 'data-down', true);
+      const down = await share(page, rest, await shot());
+      expect.soft(down, `${look}: five fingers are seen`).toBeGreaterThan(0.0003);
+      expect.soft(down, `${look}: and quiet`).toBeLessThan(0.04);
+      expect.soft(await host.evaluate((h: HTMLElement) => h.shadowRoot!.getAnimations().filter(a => a.playState === 'running').length), look).toBe(0);
+      for (const i of [1, 4, 10, 13, 20]) await put(i, 'data-down', false);
+      // now: seen on one that is off and on one that is on, also with no colour, and quiet in a clock of 16 in a second
+      for (const i of [1, 0]) { const was = await one(i); await put(i, 'data-now', true); expect.soft(await share(page, was, await one(i), true), `${look}: now, on a step that is ${i ? 'off' : 'on'}`).toBeGreaterThan(0.025); await put(i, 'data-now', false); }
+      for (const i of [2, 10, 18]) await put(i, 'data-now', true);
+      expect.soft(await share(page, rest, await shot()), `${look}: a column of now is quiet`).toBeLessThan(0.05);
+      for (const i of [2, 10, 18]) await put(i, 'data-now', false);
+      // off, on, and the first of a beat, with no colour
+      expect.soft(await share(page, await one(8), await one(10), true), `${look}: on and off`).toBeGreaterThan(0.08);
+      expect.soft(await share(page, await one(8), await one(9), true), `${look}: the first of a beat`).toBeGreaterThan(0.012);
+      await host.locator('[data-el="step"]').first().focus();
+      await page.keyboard.press('ArrowRight');
+      expect.soft(await share(page, rest, await shot()), `${look}: the focus`).toBeGreaterThan(0.0006);
+      await page.evaluate(() => { let at: any = document.activeElement; while (at?.shadowRoot?.activeElement) at = at.shadowRoot.activeElement; at?.blur(); });
+      await put('[data-part="step-grid"]', 'aria-disabled=true', true);
+      expect.soft(await share(page, rest, await shot()), `${look}: off`).toBeGreaterThan(0.01);
+      await put('[data-part="step-grid"]', 'aria-disabled', false);
+      // the four states of one switch, the words taken away: the drawing alone must say it
+      const states: string[] = [], item = host.locator('[data-el="item"]').first();
+      for (const [on, waiting] of [['false', ''], ['true', ''], ['false', 'on'], ['true', 'off']]) { await item.evaluate((i: HTMLElement, [on, waiting]) => { (i.querySelector('[data-el="words"]') as HTMLElement).style.visibility = 'hidden'; if (waiting) i.dataset.waiting = waiting; else delete i.dataset.waiting; i.querySelector('button')!.setAttribute('aria-checked', on); }, [on, waiting]); states.push((await item.screenshot({ scale: 'css' })).toString('base64')); }
+      for (let a = 0; a < 4; a++) for (let b = a + 1; b < 4; b++) expect.soft(await share(page, states[a], states[b], true), `${look}: states ${a} and ${b} of a switch`).toBeGreaterThan(0.006);
+    }
+  });
+});

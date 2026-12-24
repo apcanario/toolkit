@@ -4,12 +4,14 @@ import * as handpan from './instruments/handpan.js';
 import * as pad from './instruments/touch-pad.js';
 import * as dial from './instruments/dial.js';
 import { level } from './instruments/meter.js';
+import * as grid from './instruments/step-grid.js';
+import * as queue from './instruments/queued-switch.js';
 import { mount } from './core.js';
 import { after, cellsOf, dress, instruments, now, worn } from './board.js';
-import { glide, sound, struck, turned, wake } from './board_sound.js';
+import { glide, sound, struck, tone, turned, wake } from './board_sound.js';
 
 const PAUSE = 300; // ms: how long what is out of view waits, as what is under the grid (board.js)
-const section = document.getElementById('instruments'), host = document.getElementById('played'), KINDS = { handpan, 'touch-pad': pad, 'harmony-pad': pad, dial, 'number-drag': dial, fader: dial };
+const section = document.getElementById('instruments'), host = document.getElementById('played'), KINDS = { handpan, 'touch-pad': pad, 'harmony-pad': pad, dial, 'number-drag': dial, fader: dial, 'step-grid': grid, 'queued-switch': queue };
 const names = Object.keys(instruments.bare).filter(name => KINDS[name]), root = host?.attachShadow({ mode: 'open' }), boxes = {};
 /** What the look draws on the instrument of a cell, by the name of the cell: two instruments can be one part. It is asked again after a change of the mode: a canvas has the old colours. */
 export const draw = (cell, look) => { const name = cell.dataset.cell, own = globalThis.switchboardLooks?.[look]?.[name]; if (own) KINDS[name].wear(cell.querySelector('[data-part]'), own); };
@@ -17,8 +19,24 @@ let roots = 0;
 // a fader is heard, and its meter shows what is heard: as long as a hand moves it, and a moment more
 const quiet = new WeakMap();
 function show(part, at) { const meter = part.querySelector('[data-part="meter"]'); if (!meter) return; clearTimeout(quiet.get(meter)); level(meter, at); quiet.set(meter, setTimeout(level, 400, meter, 0)); }
-/** The hits of a root, its fingers on a pad and what a dial says make the sound of the page. */
-export const listen = at => { const id = ++roots; at.addEventListener('partchange', e => { if (e.detail.strength) struck(e.detail); else if (e.detail.phase) glide(`${id} ${e.target.closest('[data-cell]').dataset.cell}`, e.detail); else if (KINDS[e.target.closest('[data-cell]').dataset.cell] === dial) { turned(e.target.dataset.form, e.detail); show(e.target, e.detail.at); } }); };
+// The clock of the page, for the grid and for the switch: a bar of eight steps. It goes while a hand is on one of them and for two bars more, and then it stands: at rest nothing moves on the page
+const STEP = 240, STEPS = 8, BARS = 2, VOICES = [38, 53, 74], going = new Map(); // ms; steps in a bar; the note of each row; root -> how many steps are left
+let at = 0, clock = 0;
+function tick() {
+  at = (at + 1) % STEPS;
+  for (const [root, left] of going) {
+    const part = root.querySelector('[data-part]');
+    if (!left || !part?.isConnected) { going.delete(root); continue; }
+    going.set(root, left - 1);
+    if (part.dataset.part === 'queued-switch') { if (!at) queue.bar(part); continue; }
+    grid.now(part, at);
+    part.querySelectorAll('[data-el="row"]').forEach((row, i) => { if (row.querySelectorAll('[data-el="step"]')[at].ariaPressed === 'true') tone(VOICES[i], 0.5); });
+  }
+  if (!going.size) { clearInterval(clock); clock = 0; }
+}
+function go(root) { going.set(root, STEPS * BARS); clock ||= setInterval(tick, STEP); }
+/** The hits of a root, its fingers on a pad and what a dial says make the sound of the page. A step and a switch let its clock go. */
+export const listen = at => { const id = ++roots; at.addEventListener('partchange', e => { if ([grid, queue].includes(KINDS[e.target.closest('[data-cell]').dataset.cell])) { if (e.detail.phase !== 'turn') go(at); } else if (e.detail.strength) struck(e.detail); else if (e.detail.phase) glide(`${id} ${e.target.closest('[data-cell]').dataset.cell}`, e.detail); else if (KINDS[e.target.closest('[data-cell]').dataset.cell] === dial) { turned(e.target.dataset.form, e.detail); show(e.target, e.detail.at); } }); };
 /** The cell of an instrument, for a copy. */
 export const cellOf = name => boxes[name]?.shadowRoot.querySelector('[data-cell]');
 export const isPlayed = name => names.includes(name);
