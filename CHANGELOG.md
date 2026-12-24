@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 — Step LOOK-fantasy: three directions for the look `fantasy` (no version)
+- `docs/plans/look-fantasy/page.html`: one file, no request, for a phone. Three directions drawn in HTML and CSS: 1 worn iron, 2 leaded glass, 3 cut paper. Each has the eight parts, a handpan with one serpent of eight loops, number, queued switch, rows, touch pad, the moon and the arches, by day and by night, and all parts work by touch. Pedro picks one. Nothing in `ui/` is changed.
+- The surfaces are worked out by scripts from height fields (`light.py`, `forged.py`, `window.py`, `paper.py`), 82 pictures in `img/`. `build.py` makes the page, `build.py --check` says if it is old.
+- `check.mjs` measures the page: sizes of the controls, the contrast of each word on the pixels behind it, three surfaces in grey, each part by touch, no request, 360 to 1280 px.
+- Fonts from files, all with the Open Font License: Grenze, Amarante, Alegreya.
+
 ## 2026-12-24 — Step TPL-2: the template makes a site of many pages, and an engine with no screen (no version)
 - `copier.yml`: two more kinds, `site` and `engine`. How to start one: `template/README.md`, "A new site" and "A new engine".
 - **A site:** Python 3.11+ and `markdown` 3.11.4, no framework. A module is a folder with `module.toml` and a `.md` or `.json` for each page: a new one needs no code. `catalog.toml` has the editions: builds with different modules from one tree. Each page is a file of its own and loads when a person opens it. An old address leads on (`was`). `tools/build.py` is the template's, `src/draw.py` (the HTML) is the product's. With no look: DM Sans from files; or one of the ten looks of `ui/fronts/`. The offline shell keeps the home, and each page that a person opened.

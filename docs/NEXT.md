@@ -1,5 +1,11 @@
 # Next
 
+**Three directions for fantasy (2026-12-24, step LOOK-fantasy):** `docs/plans/look-fantasy/page.html`. Nothing is built.
+- Pedro picks 1 (worn iron), 2 (leaded glass) or 3 (cut paper). The proposal is 3. Then a new row builds that one in `ui/concepts/fantasy/`: 12 parts, 8 instruments.
+- To change a drawing: the CSS of the direction, or `python3 docs/plans/look-fantasy/forged.py <name>` (also `window.py`, `paper.py`) for a picture; then `build.py`, `check.mjs`, and `shots.mjs <folder> pick` for the small pictures at the top.
+- Open in each direction: in 3 the brass of the dial is small and dull; 1 is the nearest to the menu of a game and costs the most; in 2 the plaster by day is busy behind small words. The serpent covers a part of each outer note, as it does today.
+- Not seen: a real phone, Safari, press and hold with a real finger, a screen reader.
+
 **The template makes a site and an engine (2026-12-24, step TPL-2):** `copier copy ... -d kind=site` or `-d kind=engine`, `template/README.md`, "A new site" and "A new engine". The facts: `docs/plans/tpl-2/notes.md`. No release, no tag.
 - Next: the conductor rolls the template out to all repos, one time (`copier update --trust --defaults --vcs-ref main`). Tried on copies of five: only `.copier-answers.yml` changes. One repo after the other: runs at the same time share one cached clone of the toolkit, and stop. Until then `drift/` calls each repo behind.
 - learning and portfolio keep their own generators; the update writes `kind: page` in their answers, and nothing reads it there.

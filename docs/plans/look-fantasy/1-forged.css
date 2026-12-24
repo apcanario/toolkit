@@ -1,0 +1,107 @@
+/* Direction 1, worn metal. Leather is the ground, iron is what you press, bronze is what you turn or press first, parchment is what you read and write. A fire burns behind the iron. */
+@font-face { font-family: "Look Grenze"; src: url(fonts/grenze-latin-600-normal.woff2) format("woff2"); }
+.d1 { --face: "Look Grenze", Georgia, serif; --text: #fbe9cc; --quiet: #e3c9a0; --plate: #efe8dc; --spill: 255, 120, 24; --cast: rgba(0, 0, 0, .7); background: url(img/f-stone-night.webp) 0 0 / 220px; color: var(--text); }
+.day .d1 { --text: #24130a; --quiet: #3c2414; --spill: 255, 132, 20; --cast: rgba(38, 18, 6, .6); background-image: url(img/f-stone-day.webp); }
+.d1 h3 { color: #f0e3cd; } .day .d1 h3 { color: #22201e; }
+.d1 .t { background: url(img/f-leather-night.webp) 0 0 / 200px; border-radius: 4px; box-shadow: 0 3px 7px var(--cast); }
+.day .d1 .t { background-image: url(img/f-leather-day.webp); }
+.d1 .t::before { content: ""; position: absolute; inset: 0; pointer-events: none; border: 1px solid transparent; border-image: url(img/f-stitch.webp) 36 / 14px round; }
+.d1 .hint, .d1 .unit { color: var(--quiet); }
+
+/* iron and bronze */
+.d1 .pl { border: 1px solid transparent; border-image: url(img/f-iron.webp) 48 fill / 24px round; filter: drop-shadow(1px 3px 2px var(--cast)); }
+.d1 .b > span { display: block; color: var(--plate); text-shadow: 0 -1.5px 1px #0c0a0c, 0 1px 0 rgba(255, 255, 255, .16); }
+.d1 :is(.b:nth-child(even):not(.second), .tabs :nth-child(even), .t-states .b:nth-child(3)) .pl, .d1 .t-rows .pl { border-image-source: url(img/f-iron2.webp) !important; }
+.d1 .main .pl { border-image-source: url(img/f-bronze.webp); }
+.d1 .main > span { color: #231003; font-size: 23px; text-shadow: 0 1px 0 rgba(255, 230, 160, .75); }
+/* a rivet at each end: this is the thing that holds the plate */
+.d1 :is(.main, .second) .pl::before { content: ""; position: absolute; inset: 0 5px; background: url(img/f-rivet.webp) 0 50% / 16px no-repeat, url(img/f-rivet.webp) 100% 50% / 16px no-repeat; }
+.d1 .t-states .pl::before { display: none; }
+/* pressed: a dent where the finger is, and the plate lies flat */
+.d1 .b:active .pl, .d1 .is-down .pl { filter: brightness(.82); }
+.d1 .b .pl::after, .d1 .tabs .pl::after, .d1 .f::before { content: ""; position: absolute; inset: 3px; clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px); background: url(img/f-dent.webp) calc(var(--px, 50%) - 26px) calc(var(--py, 50%) - 26px) / 46px no-repeat; opacity: 0; transition: opacity .3s; }
+.d1 .is-down .pl::after { background-position: 96% 50%; }
+.d1 :is(.b, .tabs button):active .pl::after, .d1 .is-down .pl::after, .d1 .f[data-down]::before { opacity: 1; transition: none; }
+.d1 .b:active > span, .d1 .is-down > span { translate: 0 1px; }
+.d1 .b:disabled .pl { filter: brightness(.5) saturate(.3); } .d1 .b:disabled > span { color: #a49c92; }
+/* focus: the edge is gilded */
+.d1 :is(button, .pad):focus-visible::after, .d1 .is-focus::after, .d1 :is(.in, .sl, .dial, .num, label):has(:focus-visible)::after { border: 1px solid transparent; border-image: url(img/f-gilt.webp) 24 / 12px stretch; filter: drop-shadow(0 0 1px #160900) drop-shadow(0 0 1px #160900) drop-shadow(0 0 4px rgba(255, 190, 60, .8)); --out: -4px; }
+
+/* parchment */
+.d1 :is(.in, .t-card) > .pl { inset: -3px -4px; border-image: url(img/f-parchment.webp) 48 fill / 24px round; filter: drop-shadow(1px 3px 2px var(--cast)); }
+.d1 .in input { color: #2a1406; caret-color: #a43c06; }
+.d1 .in > .pl::after { content: ""; position: absolute; inset: 4px -2px; background: url(img/f-rivet.webp) 0 50% / 14px no-repeat, url(img/f-rivet.webp) 100% 50% / 14px no-repeat; }
+.d1 .t-card { background: none !important; box-shadow: none; color: #2a1406; } .d1 .t-card::before { display: none; }
+.d1 .t-card > .pl { inset: 0; }
+.d1 .t-card > .spill { inset: 8px !important; border-radius: 6px; background: none; box-shadow: 0 0 16px 7px rgba(var(--spill), .8); } .d1 .t-card .foot.on { inset: auto 0 0; height: 90px; background: radial-gradient(70% 100% at 50% 100%, rgba(255, 226, 140, .95), rgba(255, 150, 40, .55) 45%, transparent); mix-blend-mode: multiply; }
+.d1 .t-card .foot:not(.on) { position: absolute; inset: 8px 0 auto; height: 16px; background: url(img/f-rivet.webp) 50% 0 / 16px no-repeat; }
+:root:not(.day) .d1 :is(.in, .t-card) > .pl { filter: drop-shadow(1px 3px 2px var(--cast)) brightness(.8) sepia(.12); }
+
+/* the fire: hottest where it burns, and its light falls on the leather */
+.d1 .off { background: url(img/f-cold.webp) 0 0 / 160px; }
+.d1 .on { background: radial-gradient(60% 90% at 50% 70%, rgba(255, 246, 204, .95), rgba(255, 205, 100, .45) 45%, transparent 75%), url(img/f-fire.webp) 50% 50% / 240px; }
+.d1 .spill { inset: -22px !important; background: radial-gradient(closest-side, rgba(var(--spill), .75), rgba(var(--spill), .28) 55%, transparent); mix-blend-mode: screen; }
+.day .d1 .spill { mix-blend-mode: hard-light; }
+.d1 .rim { border: 1px solid transparent; border-image: url(img/f-slot.webp) 32 / 16px stretch; }
+
+.d1 .lamp > :is(.off, .on) { inset: 3px; border-radius: 14px; } .d1 .lamp > .on { background: radial-gradient(18px 17px at 14px 50%, #fff6cc, rgba(255, 205, 100, .7) 55%, transparent), url(img/f-fire.webp) 50% 40% / 180px; }
+.d1 .lamp > .spill { inset: -20px 0 -20px -26px !important; }
+.d1 .lid, .d1 .grip { background: url(img/f-stud.webp) 50% / 34px no-repeat; filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, .75)); }
+
+.d1 .sl > :is(.off, .on, .rim) { inset: 9px 0; } .d1 .sl > :is(.off, .on) { inset: 12px 3px; border-radius: 10px; }
+.d1 .sl > .on { clip-path: inset(0 calc((1 - var(--at)) * 100%) 0 0 round 10px); background: linear-gradient(rgba(60, 8, 0, .6), transparent 50%), linear-gradient(90deg, rgba(150, 34, 4, .6), transparent 60%), radial-gradient(70px 26px at calc(var(--at) * 100%) 50%, #fff3c4, rgba(255, 205, 100, .5) 60%, transparent), url(img/f-fire.webp) 50% 45% / 240px; }
+.d1 .sl > .spill { inset: -8px auto -14px -8px !important; width: calc(var(--at) * 100% + 30px); background: linear-gradient(90deg, transparent, rgba(var(--spill), .5) 60%, rgba(var(--spill), .6) 85%, transparent); -webkit-mask: linear-gradient(transparent, #000 40%, #000 60%, transparent); mask: linear-gradient(transparent, #000 40%, #000 60%, transparent); }
+
+/* a tab: the word is cut through the iron */
+.d1 .tabs .pl { border-image: url(img/f-iron.webp) 48 fill / 24px round; } .d1 .tabs span { color: var(--plate); text-shadow: 0 -1.5px 1px #0c0a0c, 0 1px 0 rgba(255, 255, 255, .16); }
+.d1 .tabs .on { inset: 5px; border-radius: 3px; background: linear-gradient(rgba(60, 8, 0, .75), transparent 60%), radial-gradient(50% 160% at 50% 100%, #fff3c0, transparent 80%), url(img/f-fire.webp) 50% 50% / 240px;  }
+/* three slots under the word: cold when it is off */
+.d1 :is(.tabs, .t-rows) .pl::before, .d1 :is(.tabs, .t-rows) .on { --m: linear-gradient(90deg, #000 calc((100% - 12px) / 3), transparent 0 calc((100% - 12px) / 3 + 6px), #000 0 calc((100% - 12px) * 2 / 3 + 6px), transparent 0 calc((100% - 12px) * 2 / 3 + 12px), #000 0); content: ""; position: absolute; inset: auto 12px 6px; height: 6px; border-radius: 3px; -webkit-mask: var(--m); mask: var(--m); }
+.d1 :is(.tabs, .t-rows) .pl::before { background: linear-gradient(#050405, #1c1717); box-shadow: 0 1px 0 rgba(255, 255, 255, .3); } .d1 .tabs span { top: -4px; }
+.d1 .t-rows .on { background: linear-gradient(rgba(60, 8, 0, .75), transparent 60%), radial-gradient(50% 200% at 30% 50%, #fff3c0, rgba(255, 205, 100, .4) 60%, transparent), url(img/f-fire.webp) 50% 50% / 240px; }
+.d1 .tabs .rim, .d1 .t-rows .rim { display: none; }
+.d1 .tabs [aria-selected="true"] span { color: #ffeeb8; text-shadow: 0 0 7px #ff8a1c, 0 0 16px #ff6a00, 0 -1.5px 0 #401400; }
+.d1 .tabs .spill { inset: 18px -14px -22px !important; }
+
+.d1 .dial > .off { inset: 4px; border-radius: 50%; } .d1 .dial > .rim { border: 0; background: url(img/f-ring.webp) 0 0 / 148px; filter: drop-shadow(1px 3px 3px var(--cast)); }
+.d1 .dial > .on { inset: 4px; border-radius: 50%; background: radial-gradient(closest-side, #ff4d00 70%, #ff9a24 78%, #ffc766 84%, #ff7a08 93%); -webkit-mask: conic-gradient(from 220deg, #000 calc(var(--at27, var(--at)) * 270deg + 10deg), transparent 0); mask: conic-gradient(from 220deg, #000 calc(var(--at27, var(--at)) * 270deg + 10deg), transparent 0); }
+.d1 .dial > .spill { inset: -26px !important; background: radial-gradient(closest-side, transparent 52%, rgba(var(--spill), .8) 66%, transparent); --m: conic-gradient(from 196deg, transparent, #000 34deg calc(var(--at) * 270deg + 24deg), transparent calc(var(--at) * 270deg + 52deg)); -webkit-mask: var(--m); mask: var(--m); }
+.d1 .knob { background: url(img/f-knob.webp) 0 0 / 100%; filter: drop-shadow(2px 5px 5px rgba(0, 0, 0, .75)); }
+.d1 .hand::before { content: ""; position: absolute; left: calc(50% - 4px); top: 33px; width: 8px; height: 22px; border-radius: 4px 4px 3px 3px; background: linear-gradient(90deg, #120602, #3a1c08 45%, #ffe6a4); box-shadow: 0 0 0 1px rgba(40, 16, 2, .6), 0 1px 0 1px rgba(255, 232, 160, .5); }
+
+.d1 .disc { background: url(img/f-pan.webp) 0 0 / 100%; border-radius: 50%; filter: drop-shadow(2px 5px 5px var(--cast)); }
+.d1 .snake { background: url(img/f-serpent.webp) 0 0 / 100%; }
+.d1 .f > span { color: var(--plate); text-shadow: 0 -1px 1px #000, 0 0 5px #000; z-index: 2; } .d1 .f::before { border-radius: 50%; inset: 0; background-position: 50% 50%; }
+.d1 .f .on { inset: 4%; border-radius: 50%; background: radial-gradient(closest-side, #fff3c0, #ffc558 35%, #f0801c 70%, rgba(190, 50, 0, 0)); } .d1 .f .spill { inset: -26% !important; } .d1 .f[data-hit] > span { color: #2a0e00; text-shadow: none; } .d1 .f > span { transition: color .3s .7s; } .d1 .f[data-hit] > span { transition: none; }
+.d1 .f:focus-visible::after { border-image: none; border: 4px solid #ffd05e; border-radius: 50%; inset: 0; box-shadow: 0 0 0 2px #160900, inset 0 0 0 2px #160900; }
+
+.d1 .num .pl { border-image-source: url(img/f-bronze.webp); } .d1 .num .pl::before { content: ""; position: absolute; inset: 3px; clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px); background: linear-gradient(rgba(20, 8, 0, .55), transparent 20%, rgba(255, 236, 170, .4) 46%, transparent 72%, rgba(20, 8, 0, .66)); }
+.d1 .num output { color: #140600; text-shadow: 0 1px 0 rgba(255, 232, 160, .8), 0 -1px 1px rgba(40, 10, 0, .5); } .d1 .num .unit { color: #1c0b02; }
+.d1 .num .grip { position: absolute; inset: 7px 8px 7px auto; width: 17px; margin: 0; border-radius: 5px; background: linear-gradient(#0e0601, rgba(20, 8, 0, .35) 24%, rgba(255, 240, 190, .45) 46%, transparent 62%, #0e0601), repeating-linear-gradient(#5a3812 0 1.5px, #c8923e 1.5px 4px); box-shadow: 0 0 0 2px #1c0e04, 0 0 0 3px rgba(255, 226, 150, .55); filter: none; }
+.d1 .set[aria-pressed="true"] > span, .d1 .q[aria-checked="true"] small, .d1 .t-rows [aria-current] :is(span, time) { color: #ffeeb8; text-shadow: 0 0 7px #ff8a1c, 0 0 14px #ff6a00, 0 -1.5px 0 #401400; }
+
+.d1 .set .pl::before { content: ""; position: absolute; inset: auto 13px 6px; height: 6px; border-radius: 3px; background: linear-gradient(#050405, #1c1717); box-shadow: 0 1px 0 rgba(255, 255, 255, .3); } .d1 .set > span { translate: 0 -4px; }
+.d1 .set[aria-pressed="true"] .pl::before { background: radial-gradient(60% 200% at 50% 50%, #fff3c0, rgba(255, 205, 100, .4) 60%, transparent), url(img/f-fire.webp) 50% 50% / 240px; box-shadow: 0 10px 12px 1px rgba(var(--spill), .6); }
+.d1 .set[aria-pressed="true"] > span { color: #fff5d6; }
+.d1 .q + .q::before { content: ""; position: absolute; inset: -1px -2px auto; height: 2px; background: rgba(0, 0, 0, .4); box-shadow: 0 1px 0 rgba(255, 225, 170, .3); }
+.d1 .q small { color: var(--quiet); } .d1 .q[aria-checked="true"] small { color: var(--text); text-shadow: none; }
+.d1 .q[data-wait] .on { opacity: 1; background: linear-gradient(90deg, #fff0b8, #ff9a2c 14px, transparent 15px calc(100% - 15px), #ff9a2c calc(100% - 14px), #fff0b8); }
+
+.d1 .f .off { inset: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .55), rgba(0, 0, 0, .35) 60%, transparent); }
+.d1 .t-rows .pl { border-image: url(img/f-iron.webp) 48 fill / 24px round; } .d1 .t-rows .spill { inset: 20px -8px -20px !important; }
+.d1 .dot { background: url(img/f-rivet.webp) 50% / 16px; } .d1 [aria-current] .dot { background: radial-gradient(circle, #fff6d0 30%, #ffb64a 60%, #a03800); border-radius: 50%; box-shadow: 0 0 8px 2px #ff7a10; }
+
+/* the pad: iron that a finger makes hot */
+.d1 .pad .off { background: url(img/f-iron.webp) 50% 50% / 336px 224px; border-radius: 6px; } .d1 .pad .off::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent calc(50% - 1px), rgba(0, 0, 0, .6) calc(50% - 1px) 50%, rgba(255, 240, 220, .3) 50% calc(50% + 1px), transparent calc(50% + 1px)), linear-gradient(transparent calc(50% - 1px), rgba(0, 0, 0, .6) calc(50% - 1px) 50%, rgba(255, 240, 220, .3) 50% calc(50% + 1px), transparent calc(50% + 1px)); }
+.d1 .pad .on { --cx: calc(17px + var(--x) * (100% - 34px)); --cy: calc(17px + var(--y) * (100% - 34px)); background: radial-gradient(78px 78px at var(--cx) var(--cy), #fff0b4 14%, #ffb340 32%, #f0640c 52%, rgba(150, 24, 0, .55) 74%, transparent); mix-blend-mode: hard-light; }
+.d1 .pad .rim { border-image-width: 12px; }
+
+.d1 .moon > .off { background: #120c0c; } .d1 .moon > .on { background: url(img/f-moon.webp) 0 0 / 100%; } .d1 .moon .lid { background: url(img/f-lid.webp) 0 0 / 100%; filter: drop-shadow(-3px 1px 4px #000); } .d1 .moon > .rim { border: 0; box-shadow: inset 0 0 0 2px #1a1416, inset 2px 4px 7px rgba(0, 0, 0, .7); } .d1 .moon .spill { display: none; }
+.d1 .t-pager::after { content: ""; position: absolute; left: calc(50% - 30px * (1 - var(--p))); top: 70px; width: 172px; height: 172px; translate: -50% -50%; background: radial-gradient(closest-side, rgba(var(--spill), .8) 55%, transparent); opacity: min(1, var(--p) * 1.6); mix-blend-mode: screen; pointer-events: none; }
+.day .d1 .t-pager::after { mix-blend-mode: hard-light; }
+
+.d1 .t-arches > .off { height: 104px; inset: 16px 13px auto; } .d1 .t-arches > .rim { inset: 14px 10px auto; height: 104px; border: 0; background: url(img/f-arches.webp) 0 0 / 100% 100%; filter: drop-shadow(1px 3px 2px var(--cast)); z-index: 2; pointer-events: none; }
+.d1 .t-arches label > .on { inset: 10px 7px auto; height: 84px; border-radius: 24px 24px 0 0; background: radial-gradient(70% 60% at 50% 72%, #fff3c0, rgba(255, 205, 100, .5) 55%, transparent), url(img/f-fire.webp) 50% 50% / 240px; }
+.d1 .t-arches label > .fig { opacity: 1; top: 14px; height: 78px; z-index: 1; background: url(img/f-link1.webp) 50% 0 / 32px 78px no-repeat; } .d1 .t-arches label:nth-of-type(2) .fig { background-image: url(img/f-link2.webp); } .d1 .t-arches label:nth-of-type(3) .fig { background-image: url(img/f-link3.webp); }
+.d1 .t-arches label > .spill { inset: 60px -8px auto !important; height: 90px; }
+.d1 .t-arches label:has(:active) .fig { translate: 0 2px; }

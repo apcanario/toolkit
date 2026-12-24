@@ -157,3 +157,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 2 guides, 16 known gaps (`ui/guide-known.json`). A planted fault for each rule, all found (`ui/guide-check.test.mjs`, `ui/tests/lib-guides.spec.ts`).
 - **Went wrong:** two sources of the plan were not true when the apps were opened. groovebox has no tabs for a screen reader: its row is a `nav`. In esc only the low note of the pan has a name, not each field. Both lines are corrected. A fresh reader chose the right part in 5 of 5 cases from the two guides, and named six lines that it did not understand; those are written again. The first run of the CI was red: a tool of `design/` counted a guide as a part.
 - **Picture:** `docs/plans/ds-1/guides.jpg`
+
+### LOOK-fantasy: three directions for a look that did not convince
+- **Changed:** nothing in `ui/`. Three directions as working HTML and CSS, `docs/plans/look-fantasy/page.html`: worn iron, leaded glass, cut paper. The review of the showcase (step DS-0) had called the look "a settings panel with carved trim".
+- **Decision:** one material has one job in each direction (iron to press, parchment to read), and light from behind still means on. The proposal is paper, for there "on" is a hole and not a colour. Pedro has not picked. Lost: glass as the first proposal; the art director, who saw only pictures without names, found that glass and iron shared their brass knobs and their switch.
+- **Numbers:** 15 parts in 3 directions and 2 modes; controls 44 to 56 px high; no word has less contrast than 4.5 in the middle of its ground (`docs/plans/look-fantasy/check.mjs`). In grey by day the three surfaces are 12 steps of lightness apart or more (the same file).
+- **Went wrong:** the first dent of the iron looked like a stain. At 0 % the slider still threw light. The costs on the page were guessed and wrong: now the build counts the pictures. The zero of the first paper typeface was too round, so the typeface was changed.
+- **Picture:** `docs/plans/look-fantasy/overview.jpg`

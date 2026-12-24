@@ -1,0 +1,71 @@
+/* Direction 3, cut paper. A sheet is the ground, a piece of card on it is what you press, thin tissue shows in each hole, brass is the pin that a wheel turns on. What is on has the lamp behind the tissue. */
+@font-face { font-family: "Look Alegreya"; src: url(fonts/alegreya-latin-700-normal.woff2) format("woff2"); }
+.d3 { --face: "Look Alegreya", Georgia, serif; --text: #f3e9d2; --quiet: #c3c8dc; --on-main: #2b2a3c; --on-card: #f3e9d2; --cast: rgba(3, 5, 18, .7); --glow: 255, 164, 62; --shade: .74; background: url(img/p-back-night.webp) 0 0 / 200px; color: var(--text); }
+.day .d3 { --text: #2a2622; --quiet: #5a5147; --on-main: #fbf4e4; --on-card: #0f211f; --cast: rgba(72, 54, 30, .5); --glow: 255, 170, 60; --shade: 1.12; background-image: url(img/p-back-day.webp); }
+.d3 .t { background: url(img/p-sheet-night.webp) 0 0 / 200px; border-radius: 2px; box-shadow: 0 0 0 .5px rgba(255, 255, 255, .22), 1px 2px 2px var(--cast), 3px 7px 12px var(--cast); }
+.day .d3 .t { background-image: url(img/p-sheet-day.webp); box-shadow: 0 0 0 .5px rgba(255, 255, 255, .9), 1px 2px 2px var(--cast), 3px 7px 12px rgba(72, 54, 30, .3); }
+.d3 h3 { color: var(--text); } .d3 .hint, .d3 .unit { color: var(--quiet); }
+
+/* a piece of card, a finger thick over the sheet */
+.d3 .pl { border: 1px solid transparent; border-image: url(img/p-card-night.webp) 24 fill / 12px stretch; filter: drop-shadow(.5px 1px .5px var(--cast)) drop-shadow(2px 5px 4px var(--cast)); transition: filter .12s, translate .12s; }
+.day .d3 .pl { border-image-source: url(img/p-card-day.webp); }
+.d3 :is(.set, .steps .b) .pl { border-image-source: url(img/p-chip-night.webp); } .day .d3 :is(.set, .steps .b) .pl { border-image-source: url(img/p-chip-day.webp); }
+.d3 .main .pl { border-image: url(img/p-main-night.webp) 0 40 fill / 0 20px stretch; } .day .d3 .main .pl { border-image-source: url(img/p-main-day.webp); }
+.d3 .b > span { display: block; color: var(--on-card); transition: translate .12s; } .d3 .main > span { color: var(--on-main); font-size: 22px; }
+/* pressed: the card lies on the sheet, its shadow is gone */
+.d3 .b:active .pl, .d3 .is-down .pl, .d3 .tabs button:active .pl { translate: 1.5px 3px; filter: drop-shadow(0 0 .5px var(--cast)) brightness(.85); } .d3 .b:active > span, .d3 .is-down > span { translate: 1.5px 3px; }
+.d3 .b:disabled .pl { filter: none; opacity: .4; } .d3 .b:disabled > span { opacity: .72; color: var(--text); }
+/* focus: a second sheet comes out from under it */
+.d3 :is(button, .pad):focus-visible::after, .d3 .is-focus::after, .d3 :is(.in, .sl, .dial, .num, label):has(:focus-visible)::after { border: 4px solid #ff8c5a; border-radius: 5px; box-shadow: 1px 3px 4px var(--cast), 0 0 0 1px rgba(255, 255, 255, .5); --out: -6px; } .day .d3 :is(button, .pad):focus-visible::after, .day .d3 .is-focus::after, .day .d3 :is(.in, .sl, .dial, .num, label):has(:focus-visible)::after { border-color: #b8371a; }
+
+/* a hole, the tissue in it, and the lamp */
+.d3 .off { filter: brightness(var(--shade)); }
+.d3 .spill { inset: -16px !important; background: radial-gradient(closest-side, rgba(var(--glow), .62), rgba(var(--glow), .2) 62%, transparent); mix-blend-mode: screen; } .day .d3 .spill { mix-blend-mode: multiply; }
+.d3 .in > .pl { border-image: url(img/p-band-off.webp) 24 fill / 12px stretch; filter: brightness(1.18) saturate(.8); } .d3 .in > .pl { transition: none; } .day .d3 .in > .pl { border-image: url(img/p-band-off.webp) 24 fill / 12px stretch; filter: brightness(1.24) saturate(.75); } .d3 .in input { color: #241f1c; caret-color: #b8371a; }
+
+.d3 .lamp > .off { background: url(img/p-slot-off.webp) 0 0 / 100%; } .d3 .lamp > .on { background: url(img/p-slot-on.webp) 0 0 / 100%; } .d3 .rim { display: none; }
+.d3 .lid { top: -2px; left: -1px; width: 32px; height: 38px; background: url(img/p-lid-night.webp) 0 0 / 100%; filter: drop-shadow(1px 1px .5px var(--cast)) drop-shadow(2px 4px 3px var(--cast)); } .day .d3 .lid { background-image: url(img/p-lid-day.webp); } .d3 [aria-checked="true"] .lid { translate: 30px 0; }
+.d3 .lid::after, .d3 .sl .grip::after { content: ""; position: absolute; left: 50%; top: 50%; width: 3px; height: 14px; translate: -50% -50%; border-radius: 2px; background: var(--on-main); opacity: .8; box-shadow: -6px 0 0 var(--on-main), 6px 0 0 var(--on-main); }
+.d3 .lamp > .spill { inset: -14px 10px -14px -14px !important; }
+
+.d3 .sl { height: 48px; } .d3 .sl > :is(.off, .on) { inset: 2px 0 auto; height: 40px; background: url(img/p-wedge-off.webp) 0 0 / 100% 100%; } .d3 .sl > .on { background-image: url(img/p-wedge-on.webp); clip-path: inset(0 calc((1 - var(--at)) * 100%) 0 0); }
+.d3 .sl > .grip { width: 28px; height: 46px; margin: 0; top: 1px; left: calc(var(--at) * 100% - 14px); background: url(img/p-lid-night.webp) 0 0 / 100% 100%; filter: drop-shadow(1px 1px .5px var(--cast)) drop-shadow(2px 4px 3px var(--cast)); } .day .d3 .sl > .grip { background-image: url(img/p-lid-day.webp); }
+.d3 .sl > .spill { inset: -4px auto -10px -10px !important; width: calc(var(--at) * 100% + 14px); background: linear-gradient(90deg, transparent, rgba(var(--glow), .5) 70%, transparent); -webkit-mask: linear-gradient(transparent, #000 40% 70%, transparent); mask: linear-gradient(transparent, #000 40% 70%, transparent); }
+
+.d3 .tabs .on { inset: 3px 1px 1px; background: url(img/p-tab-on.webp) 0 0 / 100% 100%; } .d3 .tabs span { color: var(--on-card); top: 3px; } .d3 .tabs [aria-selected="true"] span { color: #2a1206; } .d3 .tabs .spill { inset: -4px -14px -20px !important; }
+
+.d3 .t-card > .pl { display: none; } .d3 .t-card { overflow: hidden; } .d3 .t-card .foot { position: absolute; top: auto !important; left: 0; right: 0; bottom: 0; height: 62px; background: url(img/p-sea-night.webp) 0 0 / 100% 100%; } .day .d3 .t-card .foot { background-image: url(img/p-sea-day.webp); } .d3 .t-card .foot.on, .day .d3 .t-card .foot.on { background-image: url(img/p-sea-on.webp); } .d3 .t-card > .spill { inset: auto -10px 40px !important; height: 70px; }
+.d3 .t-card small { bottom: 9px; z-index: 1; color: #fdf3dc; } .nopic .d3 .t-card small { color: var(--text); }
+
+.d3 .dial > .off { background: url(img/p-ring-off.webp) 0 0 / 148px; } .d3 .dial > .on { background: url(img/p-ring-on.webp) 0 0 / 148px; -webkit-mask: conic-gradient(from 225deg, #000 calc(var(--at20, var(--at)) * 270deg), transparent 0); mask: conic-gradient(from 225deg, #000 calc(var(--at20, var(--at)) * 270deg), transparent 0); }
+.d3 .dial > .spill { inset: -18px !important; background: radial-gradient(closest-side, transparent 50%, rgba(var(--glow), .6) 72%, transparent); --m: conic-gradient(from 198deg, transparent, #000 34deg calc(var(--at) * 270deg + 24deg), transparent calc(var(--at) * 270deg + 50deg)); -webkit-mask: var(--m); mask: var(--m); }
+.d3 .hand { filter: drop-shadow(1px 1px .5px var(--cast)) drop-shadow(2px 5px 4px var(--cast)); } .d3 .hand::before { content: ""; position: absolute; inset: 0; background: url(img/p-wheel-night.webp) 0 0 / 100%; } .day .d3 .hand::before { background-image: url(img/p-wheel-day.webp); }
+.d3 .knob { inset: 48px; z-index: 2; background: url(img/p-pin.webp) 0 0 / 100%; filter: drop-shadow(1px 3px 2px rgba(0, 0, 0, .5)); }
+
+.d3 .disc { background: url(img/p-pan-night.webp) 0 0 / 100%; filter: drop-shadow(1px 1px 1px var(--cast)) drop-shadow(3px 7px 6px var(--cast)); z-index: 1; pointer-events: none; } .day .d3 .disc { background-image: url(img/p-pan-day.webp); }
+.d3 .pan::before { content: ""; position: absolute; inset: 3%; border-radius: 50%; background: radial-gradient(closest-side, rgba(120, 52, 14, .0) 30%, rgba(24, 20, 40, .55)), #8a7d74; } .day .d3 .pan::before { background: radial-gradient(closest-side, transparent 30%, rgba(74, 60, 40, .35)), #b7a98d; }
+.d3 .f { z-index: 2; } .d3 .f .off, .d3 .f .on { inset: 4%; border-radius: 50%; background: url(img/p-field-off.webp) 0 0 / 100%; } .d3 .f .off { filter: brightness(.56); } .day .d3 .f .off { filter: brightness(1.12); } .d3 .f .on { background-image: url(img/p-field-on.webp); } .d3 .f.mid :is(.off, .on) { inset: 11%; } .d3 .f .spill { inset: -30% !important; }
+.d3 .f > span { color: #fff6e2; } .day .d3 .f > span { color: #241c14; } .d3 .f > span { transition: color .3s .7s; } .d3 .f[data-hit] > span { color: #2a1206; transition: none; } .day .d3 .f[data-hit] > span { color: #2a1206; } .d3 .snake { z-index: 3; background: url(img/p-serpent-night.webp) 0 0 / 100%; } .day .d3 .snake { background-image: url(img/p-serpent-day.webp); }
+.d3 .f:focus-visible::after { border-radius: 50%; inset: 0; }
+
+.d3 .num .pl { border-image: url(img/p-main-night.webp) 24 40 fill / 12px 20px stretch; } .day .d3 .num .pl { border-image-source: url(img/p-main-day.webp); }
+.d3 .num output { left: 20px; font-size: 40px; color: var(--on-main); } .d3 .num .unit { color: var(--on-main); right: 22px; } .d3 .num .grip { position: absolute; right: 26px; top: 10px; left: auto; width: 20px; height: 18px; margin: 0; background: linear-gradient(var(--on-main), var(--on-main)) 0 0 / 100% 0; }
+.d3 .num .grip::before { content: ""; position: absolute; inset: 0; background: var(--on-main); clip-path: polygon(50% 0, 78% 40%, 22% 40%, 22% 60%, 78% 60%, 50% 100%, 22% 60%, 22% 40%); }
+.d3 .set[aria-pressed="true"] .pl { border-image: url(img/p-band-on.webp) 24 fill / 12px stretch !important; filter: drop-shadow(0 0 7px rgba(var(--glow), .9)); } .d3 .set[aria-pressed="true"] > span { color: #2a1206; }
+
+.d3 .q + .q::before, .d3 .t-rows li + li::before { content: ""; position: absolute; inset: 0 -2px auto; height: 1.5px; background: var(--cast); box-shadow: 0 1.5px 0 rgba(255, 255, 255, .55); } .d3 .t-rows li + li::before { top: -4px; } :root:not(.day) .d3 :is(.q + .q, .t-rows li + li)::before { box-shadow: 0 1.5px 0 rgba(255, 255, 255, .16); }
+.d3 .q small { color: var(--quiet); } .d3 .q[data-wait] .lid { translate: 14px 0; } .d3 .q[data-wait] .on { opacity: 1; filter: brightness(.86); }
+
+.d3 .t-rows .pl { display: none; } .d3 .t-rows .on { inset: 0 -3px; border: 1px solid transparent; border-image: url(img/p-band-on.webp) 24 fill / 12px stretch; } .d3 .t-rows .spill { inset: -8px -10px -14px !important; } .d3 .t-rows [aria-current] :is(span, time) { color: #2a1206; }
+.d3 .dot { border-radius: 50%; background: rgba(0, 0, 0, .34); box-shadow: inset 1px 2px 2px rgba(0, 0, 0, .5), 0 1px 0 rgba(255, 255, 255, .4); } .d3 [aria-current] .dot { background: #2a1206; box-shadow: none; }
+
+/* the pad: a lamp that a finger moves behind squared tissue */
+.d3 .pad { border-radius: 4px; } .d3 .pad .off { background: #c4b69a url(img/p-sheet-day.webp) 0 0 / 200px; background-blend-mode: multiply; }
+.d3 .pad .on { background: radial-gradient(96px 96px at calc(17px + var(--x) * (100% - 34px)) calc(17px + var(--y) * (100% - 34px)), #fffbe6 8%, #ffe09a 32%, rgba(252, 178, 80, .92) 54%, rgba(232, 132, 44, .5) 76%, transparent); } .d3 .pad .rim { display: block; border-radius: 4px; box-shadow: inset 3px 5px 7px rgba(40, 24, 8, .6), inset 0 0 0 1px rgba(40, 24, 8, .4); background: linear-gradient(90deg, transparent calc(50% - 1px), rgba(74, 40, 14, .5) 0 calc(50% + 1px), transparent 0), linear-gradient(transparent calc(50% - 1px), rgba(74, 40, 14, .5) 0 calc(50% + 1px), transparent 0), repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 1px), rgba(74, 40, 14, .2) 0 12.5%), repeating-linear-gradient(transparent 0 calc(12.5% - 1px), rgba(74, 40, 14, .2) 0 12.5%); }
+.d3 .pad .grip { background: url(img/p-pin.webp) 50% / 30px no-repeat; filter: drop-shadow(1px 3px 2px rgba(0, 0, 0, .5)); }
+
+.d3 .moon > .off { background: url(img/p-moon-off.webp) 0 0 / 100%; } .d3 .moon > .on { background: url(img/p-moon-on.webp) 0 0 / 100%; } .d3 .moon .lid { left: 0; top: 0; width: 100%; height: 100%; background: url(img/p-cover-night.webp) 0 0 / 100%; filter: drop-shadow(-3px 2px 3px rgba(40, 16, 0, .6)); } .day .d3 .moon .lid { background-image: url(img/p-cover-day.webp); } .d3 .moon .lid::after { display: none; } .d3 .moon .spill { display: none; }
+.d3 .t-pager::after { content: ""; position: absolute; left: calc(50% - 28px * (1 - var(--p))); top: 70px; width: 164px; height: 164px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--glow), .8) 60%, transparent); opacity: min(1, var(--p) * 1.6); mix-blend-mode: screen; pointer-events: none; } .day .d3 .t-pager::after { mix-blend-mode: multiply; }
+
+.d3 .t-arches > .off { background: url(img/p-arches-off.webp) 0 0 / 100% 100%; } .d3 .t-arches label > .on { background: url(img/p-arches-on.webp) 0 0 / 300% 100%; } .d3 .t-arches label:nth-of-type(2) > .on { background-position: 50% 0; } .d3 .t-arches label:nth-of-type(3) > .on { background-position: 100% 0; } .d3 .t-arches label > .spill { inset: -10px -12px auto !important; height: 134px; }
+.d3 :is(.b, .tabs button, .sw, .panel, .in input, label, output, .name, h4, p, li, .q b) { letter-spacing: .01em; } .d3 .main > span { font-size: 25px; } .d3 .second > span, .d3 .tabs span { font-size: 21px; }
