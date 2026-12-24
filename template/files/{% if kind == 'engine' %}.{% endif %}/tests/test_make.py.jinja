@@ -1,0 +1,54 @@
+"""The work, then the command. After a change of the result that you want, make examples/first.svg again and look at it."""
+import contextlib
+import io
+import pathlib
+import subprocess
+import sys
+import tempfile
+import tomllib
+import unittest
+import xml.etree.ElementTree as xml
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+import {{ package }}  # noqa: E402
+from {{ package }}.__main__ import main  # noqa: E402
+
+
+class Make(unittest.TestCase):
+    def test_one_bar_for_each_value(self):
+        picture = xml.fromstring({{ package }}.make({{ package }}.Spec("A < B", (1, 0, 4))))
+        self.assertEqual([r.get("height") for r in picture.iter("{http://www.w3.org/2000/svg}rect")], ["38.00", "0.00", "152.00"])
+        self.assertEqual(picture[0].text, "A < B")
+
+    def test_a_fault_in_the_input_is_one_sentence(self):
+        for text, says in (("title = ", "not valid TOML"), ("values = [1]", "`title`"), ('title = "x"\nvalues = [1, -1]', "`values`"),
+                           ('title = "x"\nvalues = [nan]', "`values`")):
+            with self.subTest(text), self.assertRaisesRegex({{ package }}.Fault, says):
+                {{ package }}.read(text)
+
+
+class Command(unittest.TestCase):
+    def test_the_example_gives_its_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = pathlib.Path(tmp) / "new" / "first.svg"
+            got = subprocess.run([sys.executable, "-m", "{{ package }}", "examples/first.toml", "--out", str(out)], cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual((got.returncode, got.stderr), (0, ""))
+            self.assertEqual(out.read_bytes(), (ROOT / "examples" / "first.svg").read_bytes())
+
+    def test_a_fault_ends_with_1_and_writes_nothing(self):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stderr(io.StringIO()) as said:
+            out = pathlib.Path(tmp) / "x.svg"
+            self.assertEqual(main([str(ROOT / "examples" / "not-there.toml"), "--out", str(out)]), 1)
+            self.assertFalse(out.exists())
+        self.assertIn("not-there.toml", said.getvalue())
+
+    def test_the_package_file_names_the_command(self):
+        project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+        self.assertEqual(project["project"]["scripts"], {"{{ name }}": "{{ package }}.__main__:main"})
+        self.assertEqual(project["tool"]["setuptools"]["packages"], ["{{ package }}"])
+
+
+if __name__ == "__main__":
+    unittest.main()
