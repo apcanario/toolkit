@@ -4,6 +4,8 @@
   const data = {/* DATA */}, base = new URL('../looks/', document.currentScript.src), live = document.getElementById('live');
   const names = [...live.querySelectorAll('.played-cap')].map(cap => cap.slot);
   if (names.length) data.played.bare = Object.fromEntries(names.map(name => [name, data.played.bare[name]])); else delete data.played;
+  // a page of the site scrolls: a swipe that begins on these two is of the page
+  for (const name of names.filter(name => ['radar', 'bloom'].includes(name))) data.played.bare[name] = data.played.bare[name].replace('data-part=', 'data-swipe="page" data-part=');
   document.head.append(Object.assign(document.createElement('script'), { type: 'application/json', id: 'fronts', textContent: JSON.stringify(data) }));
 
   // the look that a person picked goes with them from page to page; an address that names one is stronger

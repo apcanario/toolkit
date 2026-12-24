@@ -5,6 +5,7 @@
 [data-part="thread"] [data-el="title"] { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-part="thread"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
+/* at the first and at the last year the browser gives a swipe on to the page: overscroll-behavior stays auto */
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 /* a row that is not in view costs nothing. What lies out of view is cut, so a row has 8 px more on both sides, over its neighbours, for the small points */
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }

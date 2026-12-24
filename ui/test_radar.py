@@ -15,9 +15,10 @@ PARTS = ("radar", "bloom", "strip")
 OWN = ("rcl", "rlx")  # no public repo with a drawing of its own to name: the parts of the look are the model
 # github.com/apcanario/rdr at e4bb2af, docs/plans/rdr-2/lib/instruments/. A change here is a change that rdr must take: then say so in the pull request.
 # radar.js and bloom.js have one line more than rdr: noThrow() (step FIX-AB), or a quick stroke takes the next tap away
+# and all four have data-swipe="page" (step LIB-SWIPE). Without it they do what they did: docs/plans/lib-swipe/equal.mjs plays the same input to the files from before it and to these
 RDR = {
-    "radar.js": "617d7a2c4a3206ba097241b8e96526afc623291974a63c287b3e3b758e218a81", "radar.css": "b9c381457b8262f311bbd2a726c11453b65070fc38b85feb4a04831a1dad3405",
-    "bloom.js": "44ce735359a66c4c55f82568a950a282b54b9b1339355c9dccd2a2a5d83841f5", "bloom.css": "b313be7ff11d60b92bec8498e520610fed4364de00c1561dd1ec13b9a4ec8ea6",
+    "radar.js": "27f8407716de036340d9c0d79ac7e79f88ab0c156bd38fed6607a90175500b53", "radar.css": "1a1ea22bde96df3ca57a51e8ddc93c77e66fe67d1721f2fd65378d7d36006764",
+    "bloom.js": "38973b302c6edd73da213b3489a1c7a8701b4b3b26cf678ac4f3a6f6bbd7fd7b", "bloom.css": "a1ff3b0fb769483abdf89e916a2fb9f89520d854d31365ada6a5eaa10b1b4127",
     "strip.js": "11610fd994710df804b5fdcff16922d451292064139a1415edc4fb8556c34d76", "strip.css": "9297af8c1bf295bd0c1fb52bff083b76507e23eec7b6cbd30cf903a8fe7c5ebf",
 }
 

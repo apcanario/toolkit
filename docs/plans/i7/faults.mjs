@@ -43,6 +43,7 @@ export const FAULTS = [
   { name: 'the days come all at once', file: TC, from: 'calc(var(--i) * 28ms)', to: '0ms' },
   { name: 'less motion still unfolds and goes round', file: T, from: "part.toggleAttribute('data-calm', still(part));", to: '' },
   { name: 'with less motion the ball waits until it is in view', file: S, from: 'W = (w.inView || (calm && part.checkVisibility?.({ contentVisibilityAuto: true }))) && stage.clientWidth', to: 'W = w.inView && stage.clientWidth' },
+  { name: 'the last year holds the page', file: TC, from: 'overscroll-behavior: auto;', to: 'overscroll-behavior: contain;' },
 ];
 
 const run = n => new Promise(done => {

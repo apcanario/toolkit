@@ -47,6 +47,27 @@ const axe = async (page: Page) => {
   return page.evaluate(async () => (await (window as any).axe.run({ exclude: [['#grid'], ['#played'], ['iframe']] }, { iframes: false, runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'] })).violations.map((v: any) => `${v.id}: ${v.nodes.map((n: any) => n.target.flat().join(' ')).join(' | ')}`));
 };
 
+// ---- a finger on the live part: the page of a radar and of a bloom goes on under it ----
+test.describe('a phone', () => {
+  test.use({ hasTouch: true });
+  for (const part of ['radar', 'bloom']) test(`${part}: a swipe that begins on the live part scrolls the page, and a tap still acts`, async ({ page }) => {
+    await page.goto(`${SITE}parts/${part}.html`);
+    const at = () => page.evaluate(part => { const item = [...document.querySelector('#played')!.shadowRoot!.children][0], own = item.firstElementChild!.shadowRoot!.querySelector(`[data-part="${part}"]`)!, r = own.getBoundingClientRect(), s = own.querySelector('[data-el="surface"]')!; return { x: r.x + r.width / 2, y: r.y, wide: r.width, high: r.height, touch: getComputedStyle(s).touchAction, scroll: scrollY, state: [...own.querySelectorAll('button, input')].map((e: any) => e.ariaPressed ?? e.value).join() }; }, part);
+    await expect.poll(async () => (await at()).wide).toBeGreaterThan(200);
+    const from = await at();
+    expect(from.touch).toBe('manipulation');
+    if (page.context().browser()!.browserType().name() === 'chromium') {
+      const cdp = await page.context().newCDPSession(page), y = from.y + from.high * 0.93, send = (type: string, y?: number) => cdp.send('Input.dispatchTouchEvent', { type: type as any, touchPoints: y === undefined ? [] : [{ x: from.x, y }] });
+      await send('touchStart', y); for (let i = 1; i <= 8; i++) { await send('touchMove', y - 20 * i); await page.waitForTimeout(16); } await page.waitForTimeout(120); await send('touchEnd');
+      await expect.poll(async () => (await at()).scroll).toBeGreaterThan(from.scroll + 100);
+      expect((await at()).state, 'the swipe did nothing else').toBe(from.state);
+      await page.waitForTimeout(300);
+    }
+    const now = await at(); await page.touchscreen.tap(now.x, now.y + now.high * 0.93);
+    await expect.poll(async () => (await at()).state).not.toBe(from.state);
+  });
+});
+
 // ---- each part ---------------------------------------------------------------------------------------------------------------------------
 for (const one of PARTS) {
   const guide = guideOf(one);
