@@ -15,19 +15,18 @@
   <p>All parts work: press, turn, slide, type. One model drives the three. Every small number is computed from a control.</p>
 </header>
 <nav id="bar" aria-label="View">
-  <a href="#ring" aria-label="Direction 1, rings">1</a><a href="#tube" aria-label="Direction 2, tube">2</a><a href="#wall" aria-label="Direction 3, wall">3</a>
+  <a href="#ring" aria-label="Direction 1, rings">1</a><a href="#tube" aria-label="Direction 2, tube">2</a><a href="#rain" aria-label="Direction 3, rain">3</a>
   <button id="mode" aria-pressed="false">Day</button><button id="again">Wake up</button>
 </nav>
 <main>
   <section id="ring"><div class="say"><h2><b>1</b> Rings</h2><p>One centre. Each ring is one number, and what turns, turns at your tempo.</p></div><div class="look ring"></div></section>
   <section id="tube"><div class="say"><h2><b>2</b> Tube</h2><p>A small worn screen with one beam. All is wire in space: what counts is near, the rest is far.</p></div><div class="look tube"></div></section>
-  <section id="wall"><div class="say"><h2><b>3</b> Wall</h2><p>Clear glass with moving pictures. One drop falls on each beat, and what counts comes to the front.</p></div><div class="look wall"></div></section>
+  <section id="rain"><div class="say"><h2><b>3</b> Rain</h2><p>Light falls through signs that stand still. A control is where the light lands, piles up or passes.</p></div><div class="look rain"></div></section>
 </main>
-<footer><p>Nothing is built before you pick. Day is its own drawing in each: green light on a hazy sky, ink on a lit plate, film on a bright wall.</p></footer>
+<footer><p>Nothing is built before you pick. Day is its own drawing in each: green light on a hazy sky, ink on a lit plate, ink that runs down paper.</p></footer>
 <script>/*JS*/
-LOOKS.wall.sheet.src = '/*DROP*/';
-for (const look of ['ring', 'tube', 'wall']) { const host = document.querySelector('.look.' + look); for (const k of KINDS) tiles.push(new Tile(look, k, host)); }
-document.fonts.load('300 20px "Look Saira"').then(() => Promise.all([300, 500].map(w => document.fonts.load(w + ' 20px "Look Barlow"')))).finally(() => { for (const t of tiles) { t.size(); eye.observe(t.el); } sync(); setMode('night'); });
+for (const look of ['ring', 'tube', 'rain']) { const host = document.querySelector('.look.' + look); for (const k of KINDS) tiles.push(new Tile(look, k, host)); }
+document.fonts.load('300 20px "Look Saira"').then(() => document.fonts.load('400 20px "Look Plus"')).finally(() => { for (const t of tiles) { t.size(); eye.observe(t.el); } sync(); setMode('night'); setTimeout(LOOKS.rain.ready, 600); });
 let wide = innerWidth; addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; for (const t of tiles) t.size(); ask(); } });
 const $ = id => document.getElementById(id);
 $('mode').onclick = () => { const d = mode !== 'day'; setMode(d ? 'day' : 'night'); $('mode').setAttribute('aria-pressed', d); };

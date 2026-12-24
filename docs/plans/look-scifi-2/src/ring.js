@@ -3,7 +3,7 @@
 LOOKS.ring = (() => {
   const TX = .3, TY = -.27; // every ring lies in one plane
   const NIGHT = { ground: ['#02060b', '#061320'], hi: '#f2fdff', on: '#74dcff', text: '#a9def2', warm: '#ffb13d', soft: .42, faint: .17, glow: .2, blend: 'lighter', ink: '#02060b' };
-  const DAY = { ground: ['#1f4358', '#447283'], hi: '#f1fff4', on: '#93ffb9', text: '#d6ffe2', warm: '#ffd84d', soft: .6, faint: .3, glow: 0, blend: 'source-over', ink: '#10303f' };
+  const DAY = { ground: ['#1f4358', '#447283'], hi: '#f1fff4', on: '#93ffb9', text: '#d6ffe2', warm: '#ffe680', soft: .6, faint: .3, glow: 0, blend: 'source-over', ink: '#10303f' };
   let P = NIGHT;
   const FACE = '"Look Saira", "Saira", "DIN Alternate", sans-serif', A0 = Math.PI * .75, SW = Math.PI * 1.5;
   // ---- drawing ----
@@ -25,7 +25,8 @@ LOOKS.ring = (() => {
   function hold(c, x, y, w, h, n, u = 1, col = P.warm) { const g = (1 - u) * 14; x -= g; y -= g; w += g * 2; h += g * 2; pen(c, col, u, 2); c.beginPath(); for (const [a, b, dx, dy] of [[x, y, 1, 1], [x + w, y, -1, 1], [x, y + h, 1, -1], [x + w, y + h, -1, -1]]) { c.moveTo(a + dx * n, b); c.lineTo(a, b); c.lineTo(a, b + dy * n); } c.stroke(); }
   function begin(c, t) { c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.clearRect(0, 0, t.w, t.h); c.globalCompositeOperation = P.blend; c.lineCap = 'butt'; c.lineJoin = 'round'; }
   // the set of rings leans, and leans a little more to the finger
-  function lean(t, tx, ty, dt) { const s = S.motion ? 1 : 0, wx = tx + s * .035 * Math.sin(clock * .5 + 1), wy = ty + s * .06 * Math.sin(clock * .37) + (t.nudge || 0); return [wx, wy]; }
+  function lean(t, tx, ty, dt) { if ('buttons switches input'.includes(t.kind)) { tx *= .45; ty *= .45; } // a small ring stands nearly straight
+    const s = S.motion ? 1 : 0, wx = tx + s * .035 * Math.sin(clock * .5 + 1), wy = ty + s * .06 * Math.sin(clock * .37) + (t.nudge || 0); return [wx, wy]; }
   const beatUp = (n, at) => { const d = (S.beat * n - at) % 1; return S.motion ? Math.max(0, 1 - d * 1.6) : 0; };
   const spark = (c, x, y, r, a, col) => { if (!P.glow) { c.fillStyle = P.ink; c.globalAlpha = Math.min(.42, a + .12); c.beginPath(); c.arc(x, y, r > 100 ? r : r * .62, 0, TAU); c.fill(); return; } const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'transparent'); c.globalAlpha = a; c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); };
   const halo = (c, col, w, k, path) => { if (P.glow) for (const [m, a] of [[3, .15], [8, .08], [15, .04]]) { pen(c, col, a * k, w + m); path(); } };
@@ -102,6 +103,7 @@ LOOKS.ring = (() => {
       const a = mix(x0, x1, f * t.up(200, 900)), warm = S.level > 0; line(x0, mix(x0, x1, u), 6, 1, P.on, P.soft); line(x0, mix(x0, x1, u), -6, 1, P.on, P.soft); if (P.glow) for (const [m, k] of [[3, .15], [8, .08], [15, .04]]) line(x0, a, 0, 6 + m, P.on, k); for (let i = 0; i < f * 54; i++) line(X(i / 54) + .7, Math.min(a, X((i + 1) / 54) - .7), 0, 7, P.on, .5 + .5 * i / (f * 54)); const z0 = X(48 / 54); if (a > z0) line(z0, a, 0, 7, P.warm, 1);
       line(z0, x1, 11, 2, P.warm, .9 * u); // the last 6 dB are too loud
       pen(c, P.on, .7, 1); c.beginPath(); const am = [1, 2, 5, 10, 20, 50, 100, 200].map(v => [v, X((20 * Math.log10(v / 100) + 48) / 54)]).filter(v => v[1] >= x0); for (const [v, x] of am) rad(x, -56, -66); c.stroke(); line(x0, mix(x0, x1, u), -56, 1, P.on, P.soft); line(x0, mix(x0, a, u), -56, 3.4, P.hi, 1); for (const [v, x] of am) if (v > 1) word(c, v + (v === 100 ? ' %' : ''), x - (x - cx) / R * 78, Y(x) + 83, 11.5, { al: 'center', sp: 0, keep: 1 });
+      word(c, 'Gain', 14, 186, 11.5, { sp: 1 });
       line(x0, mix(x0, x1, u), 14, 1, P.on, P.faint); line(x0, mix(x0, x1, u), 22, 1, P.on, P.faint * .7);
       const y = Y(a), r = 19 + pr * 5; c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.fillStyle = P.ink; c.beginPath(); c.arc(a, y, r - 1, 0, TAU); c.fill(); c.globalCompositeOperation = P.blend; pen(c, pr ? P.warm : P.hi, 1, 2); for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(a, y, r, i * TAU / 4 + .25 + pr * .8, (i + 1) * TAU / 4 - .25 + pr * .8); c.stroke(); } c.fillStyle = pr ? P.warm : P.hi; c.beginPath(); c.arc(a, y, 4, 0, TAU); c.fill();
       const right = a > W * .56, k = t.up(500, 1000), tx = right ? -1 : 1, by = 44, bx = a + tx * (y - r - by) * .7; pen(c, warm ? P.warm : P.on, .8, 1.1); c.beginPath(); c.moveTo(a, y - r); c.lineTo(bx, by); c.lineTo(mix(bx, bx + tx * 116, k), by); c.stroke();
