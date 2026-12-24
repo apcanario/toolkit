@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "{{ name }}"
+description = {{ (description or title) | tojson }}
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+dynamic = ["version"]
+
+[project.scripts]
+{{ name }} = "{{ package }}.__main__:main"
+
+[tool.setuptools]
+packages = ["{{ package }}"]
+
+[tool.setuptools.dynamic]
+version = { attr = "{{ package }}.VERSION" }

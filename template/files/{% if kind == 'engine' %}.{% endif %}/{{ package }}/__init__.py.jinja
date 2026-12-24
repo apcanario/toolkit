@@ -1,0 +1,5 @@
+"""{{ title }}. From Python: `from {{ package }} import make, read`. As a command: `python3 -m {{ package }} --help`."""
+from .make import Fault, Spec, make, read
+
+VERSION = "0.1.0"  # release.py raises it
+__all__ = ["Fault", "Spec", "make", "read"]

@@ -16,5 +16,6 @@ const hash = createHash('sha256');
 for (const f of files) hash.update(relative(dist, f)).update(readFileSync(f));
 const list = ['./', ...files.map(f => './' + relative(dist, f).split(sep).join('/'))];
 writeFileSync(join(dist, 'sw.js'), readFileSync(join(root, 'tools', 'sw.js'), 'utf8')
-  .replace('__VERSION__', hash.digest('hex').slice(0, 12)).replace('__FILES__', JSON.stringify(list)));
+  .replace('__VERSION__', hash.digest('hex').slice(0, 12)).replace('__FILES__', JSON.stringify(list))
+  .replace('__FIRST__', JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).shell ?? 'network'));
 console.log(`build: dist/ (${files.length} files)`);

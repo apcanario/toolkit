@@ -1,0 +1,23 @@
+// What moves on the pages. Yours. lib/ is a copy of the toolkit's behaviour library: one part here, the list of a module.
+import './lib/disclosure.js';
+import { mount } from './lib/core.js';
+
+const list = document.getElementById('others'), KEEP = '{{ name }}:others';
+if (list) {
+  list.open = localStorage.getItem(KEEP) === 'open';
+  list.addEventListener('partchange', e => localStorage.setItem(KEEP, e.detail.open ? 'open' : ''));
+}
+mount(document);
+
+// A table that is wider than the screen says so.
+const wide = new ResizeObserver(all => { for (const { target } of all) target.toggleAttribute('data-wide', target.scrollWidth > target.clientWidth); });
+for (const box of document.querySelectorAll('.page-table')) wide.observe(box);
+
+// The offline shell. The first page came before it was there: that one is fetched again, with its pictures, so that it is kept too.
+if ('serviceWorker' in navigator) {
+  const { serviceWorker } = navigator, first = !serviceWorker.controller;
+  if (first) serviceWorker.addEventListener('controllerchange', () => {
+    for (const url of [location.href, ...[...document.images].map(i => i.src)]) fetch(url).catch(() => {});
+  }, { once: true });
+  serviceWorker.register(new URL('sw.js', import.meta.url)).catch(() => {});
+}
