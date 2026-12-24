@@ -2167,6 +2167,7 @@ const $board_form = (() => {
 const { after, cellsOf, draws, now, settled, wear } = $board;
 const { mount } = $core;
 
+const PAUSE = 300; // ms: how long what is out of view waits, as in board_instruments.js
 const host = document.getElementById('form'), root = host?.shadowRoot;
 /** The cell of a tile of this group, for a copy; and its tile. */
 const formOf = name => root?.querySelector(`[data-cell="${name}"]`);
@@ -2174,20 +2175,26 @@ const formTile = name => root?.querySelector(`[data-item="${name}"]`);
 
 if (root) {
   const cells = cellsOf(root);
-  let on = root.querySelector('[data-look]').dataset.look, near = false;
+  let on = root.querySelector('[data-look]').dataset.look, near = false, seen = false, rest;
   const section = document.getElementById('forms');
-  const show = () => {
-    section.hidden = !draws(now.theme, cells[0].part);
-    // behind the view of one part it follows too, so it is right when that view closes
-    if (!near && !now.part || section.hidden) return;
+  const put = () => {
     host.dataset.mode = now.mode;
     if (on === now.theme) return;
     const theme = on = now.theme;
     wear(root, cells, theme);
     requestAnimationFrame(() => setTimeout(() => { if (on === theme) settled(root, theme); }));
   };
+  const show = () => {
+    section.hidden = !draws(now.theme, cells[0].part);
+    clearTimeout(rest);
+    if (section.hidden) return;
+    if (seen) put();
+    // near, or behind the view of one part: not in the frame of the change, which would pay for it, but when no other change comes
+    else if (near || now.part) rest = setTimeout(put, PAUSE);
+  };
   after.push(show);
   new IntersectionObserver(list => { near = list.at(-1).isIntersecting; show(); }, { rootMargin: '60% 0px' }).observe(host);
+  new IntersectionObserver(list => { seen = list.at(-1).isIntersecting; if (seen) show(); }).observe(host);
   mount(root);
 }
 return { formOf, formTile };

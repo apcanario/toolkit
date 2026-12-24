@@ -6,6 +6,7 @@
 - The native range has the same throw, and the library cannot stop it there: a tap that comes within a second of a quick drag on a slider can be lost in Chromium, on any page.
 - The portfolio takes the board again: all `board*` files (`board_form.js` and `board_form.html` are new), `frame.css`, `page.css`, `board.json`, and the looks.
 - Next rows of the review: C (pictures), D (order), then F (select, checkbox, radio, link, danger button): F has its place in "Form".
+- In ram and wado a pressed tab still has the ground or the bar of the chosen one. The review of row A does not name them; a reviewer of this step does. For row C or E.
 - The sheets keep the field of fantasy with a weak edge by day (2.3:1): the front check looks at a sheet's field in its focus only. The new direction of fantasy repairs it.
 - Not seen: a real phone, above all the lost tap on one; Safari's own date field; a screen reader.
 

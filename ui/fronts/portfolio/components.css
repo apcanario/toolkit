@@ -273,7 +273,7 @@ button.picture[aria-busy="true"] .inner { border-style: dashed; }
 /* ---- Form: the input of the sheet at its normal size, in each state, and the other buttons. The quiet one has no box: its line under the word says that one can press it ---- */
 .form { gap: 12px; padding: 14px var(--pad); }
 .form-line .label { display: block; margin-bottom: var(--s1); } .form-line > .wrong { width: fit-content; margin: var(--s1) 0 0; padding: 0 6px; letter-spacing: 0; text-transform: none; background: var(--ink); color: var(--ground); }
-.blank::placeholder { color: var(--quiet); opacity: 1; font-style: italic; }
+.blank:not(.big)::placeholder { color: var(--quiet); opacity: 1; font-style: italic; }
 .blank:not(.big)[aria-invalid="true"] { color: var(--on-orange); background: var(--orange); border-width: var(--band-rule); } .blank:not(.big)[aria-invalid="true"]:focus-visible { outline-color: var(--on-orange); }
 .form-area { height: 96px; padding-block: 11px; line-height: 1.4; resize: none; }
 .form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block: auto; } .form-keys > button { min-height: 48px; } .form-keys > .plate { border: var(--row-rule) solid var(--ink); } .form-keys > .block { justify-content: center; font-size: 26px; }
