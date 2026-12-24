@@ -341,7 +341,7 @@ test('under the grid: the groups of each look, in its own faces, and no sideways
 
 // ---- one part in all looks ----------------------------------------------------------------------------------------------------------------------
 const compare = async (page: Page, part: string) => {
-  await page.getByRole('button', { name: `${part[0].toUpperCase()}${part.slice(1)} in all looks` }).click();
+  await page.getByRole('button', { name: `${part[0].toUpperCase()}${part.slice(1)} in all looks`, exact: true }).click();
   await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);
 };
 

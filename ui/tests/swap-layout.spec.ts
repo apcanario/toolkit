@@ -68,7 +68,8 @@ test('a wide screen: the slider is wide and low, the sheet is tall, a control do
     expect(cells.sheet[3]).toBeGreaterThan(cells.sheet[2] * 1.5);
     for (const look of LOOKS) {
       await page.goto(`${FILE}?theme=${look}`);
-      const wide = await page.locator('[data-el="button"], [data-el="item"], [data-el="step"], [data-el="opener"]').evaluateAll(all => all.map(e => e.getBoundingClientRect().width).filter(w => w > 330));
+      // the item of a checkbox or a radio is a label: the whole line is its place to tap, and the front check measures its mark
+      const wide = await page.locator('[data-el="button"], [data-el="item"]:not(label), [data-el="step"], [data-el="opener"]').evaluateAll(all => all.map(e => e.getBoundingClientRect().width).filter(w => w > 330));
       expect(wide, `${look} ${width}`).toEqual([]);
     }
   }
