@@ -1,0 +1,627 @@
+rlx (apcanario/4rk4d3) on the engines of step EN4: a proof, made on 08ea394. In a clone of rlx:
+    python3 <toolkit>/ui/take.py --into engines        from main of the toolkit, after the merge: haptics.js, haptics-native.js, stage.js, lock.json
+    git apply <toolkit>/docs/plans/en4/rlx.patch       the rest: shared/frames.js goes, createScreen is thin, and the plants of the front follow the code
+    npm run front && npm run front -- plant            48 runs, 286 pictures, 1,701 vibrations, and 33 faults, on the record of today
+The version in sw.js goes from 37 to 38: set it again when rlx has had another one since.
+
+diff --git a/README.md b/README.md
+index d95c8fb..03ab9c4 100644
+--- a/README.md
++++ b/README.md
+@@ -17,7 +17,7 @@ v1 (five games) is at branch `archive/v1` (commit `b8209ba`). The spec for v2 is
+ 
+ - `index.html`, `hub/main.js`, `hub/cards.js`, `hub/life.js`: the hub: two framed cards side by side (Bricks, Pool), low on the screen, under the sunset sky, alive (drifting clouds, gulls, a boat, a swell under the cards, a bouncing ball, a crab; still under reduced motion). A tap opens the game full screen in a frame over the hub; the back gesture returns.
+ - `design/tokens.json`: the colour values, light and dark. After a change run `npm run tokens` (Node alone) and commit the two built files.
+-- `shared/`: `tokens.css` and `tokens.values.js` (built, never edited), `tokens.js` and `theme.css` (colour sets and page style), `pixel.js` (canvas, integer scaling, scene, input values), `frames.js` (one frame at a time, on the engine `stage`), `haptics.js` (the shared `tick()`, 40 ms gate), `native.js` (Android plugin bridge), `session.js` (the in-memory session clock; Bricks reads it, Pool does not).
++- `shared/`: `tokens.css` and `tokens.values.js` (built, never edited), `tokens.js` and `theme.css` (colour sets and page style), `pixel.js` (the screen on the engine `stage`, scene, input values), `haptics.js` (the shared `tick()`, on the engine `haptics`), `native.js` (Android plugin bridge), `session.js` (the in-memory session clock; Bricks reads it, Pool does not).
+ - `engines/`: small modules of `apcanario/toolkit`, a copy with a lock (`engines/lock.json`), never edited here; a newer copy comes with `python3 <toolkit>/ui/take.py --into engines`.
+ - `games/bricks/`: Bricks (`bricks.js` drawing and thumb, `physics.js` simulation).
+ - `games/pool/`: Pool (`pool.js` drawing, thumb, haptics, `CONFIG`; `sim.js` simulation, no DOM).
+diff --git a/games/bricks/bricks.js b/games/bricks/bricks.js
+index 7f13fd5..c788715 100644
+--- a/games/bricks/bricks.js
++++ b/games/bricks/bricks.js
+@@ -28,7 +28,7 @@ import { COLORS, BRICK_ROWS, SEA_BANDS, highlight, edge, onThemeChange } from '.
+ import {
+   createScreen, drawScene, initPage, pixelBody, SEA_HEIGHT, reducedMotion, atSideEdge, thumbSensitivity,
+ } from '../../shared/pixel.js';
+-import { createFrames } from '../../shared/frames.js';
++import { stage } from '../../engines/stage.js';
+ import { tick } from '../../shared/haptics.js';
+ import {
+   sessionClock, watchReset, addPlay, phaseOf, sceneStep, slowdownOf,
+@@ -90,25 +90,25 @@ retheme();
+ 
+ function layout(s) {
+   // No HUD: the field takes the whole screen down from the top.
+-  const horizon = s.H - SEA_HEIGHT;
+-  const geo = P.geometry(s.W, TOP + s.safe.top, horizon);
++  const horizon = s.h - SEA_HEIGHT;
++  const geo = P.geometry(s.w, TOP + s.safe.top, horizon);
+   // Thumb travel (PLAN §6a, §6e): a drag across INPUT.thumbTravel of the screen
+   // width carries the paddle from one end of the field to the other. The finger
+   // is measured in logical px, so the screen width is too.
+-  sensitivity = thumbSensitivity(geo.W - P.PADDLE_W, canvas.width / s.scale);
++  sensitivity = thumbSensitivity(geo.W - P.PADDLE_W, canvas.width / s.k);
+   return { geo };
+ }
+ 
+ function paintBackground(s, phase) {
+   const c = document.createElement('canvas');
+-  c.width = s.W;
+-  c.height = s.H;
++  c.width = s.w;
++  c.height = s.h;
+   const g = c.getContext('2d', { alpha: false });
+   // Clouds in the open sky between the deepest possible row and the paddle.
+   const open0 = rects.geo.top + P.MAX_ROWS * P.ROW_H + 4;
+   const open1 = Math.max(open0, rects.geo.paddleY - 12);
+   const at = (f) => Math.round(open0 + (open1 - open0) * f);
+-  drawScene(g, s.W, s.H, {
++  drawScene(g, s.w, s.h, {
+     clouds: [[92, at(0.1)], [10, at(0.45)], [44, at(0.85)]], phase, stars: [open0, open1],
+   });
+   return c;
+@@ -148,7 +148,7 @@ function drawBricks(ctx) {
+ }
+ 
+ function draw(ctx, s) {
+-  const key = `${s.W}x${s.H}@${s.scale}:${s.safe.top},${s.safe.right},${s.safe.bottom},${s.safe.left}`;
++  const key = `${s.w}x${s.h}@${s.k}:${s.safe.top},${s.safe.right},${s.safe.bottom},${s.safe.left}`;
+   const phase = phaseOf(clock.active);
+   if (key !== layoutKey || !rects) {
+     rects = layout(s);
+@@ -277,7 +277,7 @@ function frame(now) {
+ 
+ /** Paint once on the next frame (used while paused: redraw only on change). */
+ function redraw() {
+-  if (!document.hidden) frames.ask();
++  if (!document.hidden) frames.poke();
+ }
+ 
+ function pause() {
+@@ -291,12 +291,12 @@ function pause() {
+ /* ---------- input: relative horizontal drag anywhere but the side edges ---------- */
+ 
+ const screen = createScreen(canvas, draw);
+-const frames = createFrames(canvas, frame);
++const frames = stage(canvas, { draw: (_, now) => { if (frame(now)) frames.poke(); } }); // after createScreen, which must be the first to open the canvas
+ 
+ canvas.addEventListener('pointerdown', (e) => {
+   e.preventDefault();
+   if (!rects || !game || atSideEdge(e)) return; // an edge swipe is the back gesture: it moves nothing
+-  const p = screen.toLogical(e.clientX, e.clientY);
++  const p = screen.at(e.clientX, e.clientY);
+   try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* capture is optional */ }
+   pointers.set(e.pointerId, p.x);
+   if (driver === null) driver = e.pointerId;
+@@ -309,7 +309,7 @@ canvas.addEventListener('pointerdown', (e) => {
+ 
+ canvas.addEventListener('pointermove', (e) => {
+   if (!pointers.has(e.pointerId)) return;
+-  const x = screen.toLogical(e.clientX, e.clientY).x;
++  const x = screen.at(e.clientX, e.clientY).x;
+   const dx = x - pointers.get(e.pointerId);
+   pointers.set(e.pointerId, x);
+   if (e.pointerId !== driver || !dx) return;
+@@ -368,7 +368,7 @@ Object.defineProperty(window, '__bricks', {
+       fingers: pointers.size,
+       sensitivity,
+       count: game ? P.brickCount(game) : 0,
+-      view: { W: screen.W, H: screen.H, scale: screen.scale, ox: screen.ox, oy: screen.oy },
++      view: (({ w, h, k, x, y }) => ({ W: w, H: h, scale: k, ox: x, oy: y }))(screen.size()),
+       clock: { ...clock },
+       step: bgStep,
+       particles: fx.particles.length,
+diff --git a/games/pool/pool.js b/games/pool/pool.js
+index 9274543..6f7f13c 100644
+--- a/games/pool/pool.js
++++ b/games/pool/pool.js
+@@ -49,7 +49,7 @@ export const CONFIG = Object.freeze({
+ 
+ import { LOGICAL_WIDTH, COLORS, BRICK_ROWS, mix, highlight, line, tokens, onThemeChange } from '../../shared/tokens.js';
+ import { createScreen, initPage, atSideEdge, reducedMotion } from '../../shared/pixel.js';
+-import { createFrames } from '../../shared/frames.js';
++import { stage } from '../../engines/stage.js';
+ import { tick } from '../../shared/haptics.js';
+ import { rng } from '../../engines/random.js';
+ import * as S from './sim.js';
+@@ -124,7 +124,7 @@ function drawBall(ctx, b, fill, rim, set, r = /** @type {number} */ (CONFIG.ball
+ function drawTable(ctx, s, set) {
+   const c = set.COLORS;
+   ctx.fillStyle = c.sandWall;
+-  ctx.fillRect(0, 0, s.W, s.H);
++  ctx.fillRect(0, 0, s.w, s.h);
+   ctx.fillStyle = c.sand;
+   ctx.fillRect(table.x0, table.y0, table.x1 - table.x0, table.y1 - table.y0);
+   ctx.fillStyle = c.wetSand; // the 1 px lip, innermost of the band
+@@ -230,10 +230,10 @@ function draw(ctx, s) {
+ /* ---------- the table for this screen ---------- */
+ 
+ function ensure(s) {
+-  const key = `${s.H}|${s.safe.top}|${s.safe.right}|${s.safe.bottom}|${s.safe.left}`;
++  const key = `${s.h}|${s.safe.top}|${s.safe.right}|${s.safe.bottom}|${s.safe.left}`;
+   if (world && key === layoutKey) return;
+   layoutKey = key;
+-  table = S.makeTable(LOGICAL_WIDTH, s.H, s.safe, CONFIG);
++  table = S.makeTable(LOGICAL_WIDTH, s.h, s.safe, CONFIG);
+   world = S.createWorld(table, CONFIG); // a new screen size starts a fresh rack
+   drawRefs();
+   pots = [];
+@@ -276,13 +276,13 @@ function frame(now) {
+ }
+ 
+ function redraw() {
+-  if (!document.hidden && frames.ask()) last = performance.now();
++  if (!document.hidden && frames.poke()) last = performance.now();
+ }
+ 
+ /* ---------- input: pull back anywhere, release to shoot ---------- */
+ 
+ const screen = createScreen(canvas, draw);
+-const frames = createFrames(canvas, frame);
++const frames = stage(canvas, { draw: (_, now) => { if (frame(now)) frames.poke(); } }); // after createScreen, which must be the first to open the canvas
+ 
+ canvas.addEventListener('pointerdown', (e) => {
+   e.preventDefault();
+@@ -290,14 +290,14 @@ canvas.addEventListener('pointerdown', (e) => {
+   const cue = world.balls[0];
+   if (cue.potted || S.anyMoving(world)) return; // a touch while any ball moves is ignored
+   try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* capture is optional */ }
+-  const p = screen.toLogical(e.clientX, e.clientY);
++  const p = screen.at(e.clientX, e.clientY);
+   aim = { id: e.pointerId, x0: p.x, y0: p.y, x: p.x, y: p.y };
+   redraw();
+ });
+ 
+ canvas.addEventListener('pointermove', (e) => {
+   if (!aim || e.pointerId !== aim.id) return;
+-  const p = screen.toLogical(e.clientX, e.clientY);
++  const p = screen.at(e.clientX, e.clientY);
+   aim.x = p.x;
+   aim.y = p.y;
+   redraw();
+@@ -306,7 +306,7 @@ canvas.addEventListener('pointermove', (e) => {
+ canvas.addEventListener('pointerup', (e) => {
+   e.preventDefault();
+   if (!aim || e.pointerId !== aim.id) return;
+-  const p = screen.toLogical(e.clientX, e.clientY);
++  const p = screen.at(e.clientX, e.clientY);
+   aim.x = p.x;
+   aim.y = p.y;
+   const shot = S.pullShot(aim.x0, aim.y0, aim.x, aim.y, CONFIG);
+@@ -346,7 +346,7 @@ Object.defineProperty(window, '__pool', {
+   value: Object.freeze({
+     snapshot: () => ({
+       config: { ...CONFIG },
+-      geo: { W: LOGICAL_WIDTH, H: screen.H, safe: { ...screen.safe }, scale: screen.scale },
++      geo: { W: LOGICAL_WIDTH, H: screen.size().h, safe: { ...screen.size().safe }, scale: screen.size().k },
+       table: table ? JSON.parse(JSON.stringify(table)) : null,
+       balls: world ? world.balls.map((b) => ({ ...b })) : [],
+       moving: world ? S.anyMoving(world) : false,
+@@ -360,7 +360,8 @@ Object.defineProperty(window, '__pool', {
+     toClient: (x, y) => {
+       const r = canvas.getBoundingClientRect();
+       const dpr = canvas.width / r.width;
+-      return { x: r.left + (x * screen.scale + screen.ox) / dpr, y: r.top + (y * screen.scale + screen.oy) / dpr };
++      const s = screen.size();
++      return { x: r.left + (x * s.k + s.x) / dpr, y: r.top + (y * s.k + s.y) / dpr };
+     },
+   }),
+ });
+diff --git a/hub/main.js b/hub/main.js
+index 2df114d..dbda48b 100644
+--- a/hub/main.js
++++ b/hub/main.js
+@@ -22,19 +22,19 @@ let tm = 0;
+ /** The side band where a touch is ignored (INPUT.edgeIgnoreCssPx), in logical px from the canvas's own edge. */
+ function edgeBand(s) {
+   const ratio = canvas.width / Math.max(1, canvas.clientWidth); // device px per CSS px
+-  return Math.max(0, Math.ceil((INPUT.edgeIgnoreCssPx * ratio - s.ox) / s.scale));
++  return Math.max(0, Math.ceil((INPUT.edgeIgnoreCssPx * ratio - s.x) / s.k));
+ }
+ 
+ function draw(ctx, s) {
+-  grid = gridLayout(s.W, s.H, s.safe, edgeBand(s));
++  grid = gridLayout(s.w, s.h, s.safe, edgeBand(s));
+   // The hub never advances the clock; it shows the phase it stands at.
+   const phase = phaseOf(clock.active);
+   // The sky above the low grid is the picture: the horizon sits just above the
+   // cards, the sun on it, clouds and (at the last steps) stars above (§5a).
+   const scene = hubScene(grid, s.safe);
+   const m = still.matches ? 0 : tm;
+-  drawScene(ctx, s.W, s.H, { ...scene, phase, clouds: driftClouds(scene.clouds, s.W, m), glints: shimmer(scene.glints, m) });
+-  drawSceneLife(ctx, s.W, grid.horizon, s.safe.top, m);
++  drawScene(ctx, s.w, s.h, { ...scene, phase, clouds: driftClouds(scene.clouds, s.w, m), glints: shimmer(scene.glints, m) });
++  drawSceneLife(ctx, s.w, grid.horizon, s.safe.top, m);
+   const step = sceneStep(phase);
+   canvas.dataset.scene = String(step);
+   canvas.dataset.tm = m.toFixed(2);
+@@ -97,7 +97,7 @@ addEventListener('popstate', () => {
+ if (history.state && history.state.rlx) history.back();
+ 
+ function targetAt(e) {
+-  const p = screen.toLogical(e.clientX, e.clientY);
++  const p = screen.at(e.clientX, e.clientY);
+   for (const c of CARDS) if (hitTest(p, grid.cards[c.id], 2)) return c.id;
+   return null;
+ }
+diff --git a/shared/frames.js b/shared/frames.js
+deleted file mode 100644
+index 41a53f2..0000000
+--- a/shared/frames.js
++++ /dev/null
+@@ -1,36 +0,0 @@
+-// The frames of a game, on the toolkit's engine `stage`: one frame at a time,
+-// asked for only while something moves. The engine asks the browser and draws;
+-// what it does not tell (is a frame on its way?) and cannot do (take one back)
+-// is here. The canvas keeps the size that createScreen (pixel.js) gives it:
+-// the engine's own size() counts from CSS pixels, not from whole screen pixels.
+-
+-import { stage } from '../engines/stage.js';
+-
+-/**
+- * Call it after createScreen, which must be the first to open the canvas.
+- * @param {HTMLCanvasElement} canvas
+- * @param {(now: number) => unknown} frame one frame at now, ms of the page; true when the next one must come
+- */
+-export function createFrames(canvas, frame) {
+-  let asked = false;
+-  const frames = {
+-    /** Ask for one frame. False when one was on its way already. */
+-    ask() {
+-      if (asked) return false;
+-      asked = true;
+-      screen.poke();
+-      return true;
+-    },
+-    /** Take the frame back that was asked for. */
+-    drop() { asked = false; },
+-    get asked() { return asked; },
+-  };
+-  const screen = stage(canvas, {
+-    draw(_, now) {
+-      if (!asked) return; // it was taken back
+-      asked = false;
+-      if (frame(now)) frames.ask();
+-    },
+-  });
+-  return frames;
+-}
+diff --git a/shared/haptics.js b/shared/haptics.js
+index 08fc3a7..3e04f2b 100644
+--- a/shared/haptics.js
++++ b/shared/haptics.js
+@@ -1,17 +1,12 @@
+ // RLX haptics (PLAN §2, §6): the only feedback besides pixels. No sound.
+ // Haptics are always on (there are no settings): tick() vibrates whenever the
+-// device can, at most once per 40 ms. On the web that is the toolkit's engine
+-// `haptics`. In the Android app (PLAN §6f) a tick goes to the app's native
+-// plugin (RlxHaptics.vibrate, no tap-before-vibrate gate): the engine has no
+-// file for a native bridge, so that way and its 40 ms stay here.
++// device can. It is the toolkit's engine `haptics`, at most once per 40 ms:
++// in the Android app (PLAN §6f) a tick goes to the app's native plugin
++// (RlxHaptics.vibrate, no tap-before-vibrate gate), on the web to the browser.
+ 
+-import { buzz } from '../engines/haptics.js';
++import { buzz } from '../engines/haptics-native.js';
+ import { nativeHaptics } from './native.js';
+ 
+-export const MIN_GAP_MS = 40;
+-
+-let last = -Infinity; // the last tick that went to the plugin
+-
+ /** True when a tick can be sent: the app's native plugin, or navigator.vibrate. */
+ export function canVibrate() {
+   if (nativeHaptics()) return true;
+@@ -19,16 +14,5 @@ export function canVibrate() {
+ }
+ 
+ export function tick(ms) {
+-  const plugin = nativeHaptics();
+-  if (!plugin) return buzz(ms, MIN_GAP_MS);
+-  const now = performance.now();
+-  if (now - last < MIN_GAP_MS) return false;
+-  last = now;
+-  try {
+-    const p = plugin.vibrate({ ms });
+-    if (p && typeof p.catch === 'function') p.catch(() => {});
+-    return true;
+-  } catch (err) {
+-    return false;
+-  }
++  return buzz(ms, 0, nativeHaptics());
+ }
+diff --git a/shared/pixel.js b/shared/pixel.js
+index e1d5daa..be382f2 100644
+--- a/shared/pixel.js
++++ b/shared/pixel.js
+@@ -1,10 +1,11 @@
+-// RLX pixel layer (PLAN §3, §4): canvas setup, integer scaling, stepped-corner
++// RLX pixel layer (PLAN §3, §4): the screen on the toolkit's engine, stepped-corner
+ // shapes, dither, the sunset scene, the shared input values, and page
+ // hygiene shared by every page.
+ 
+ import { LOGICAL_WIDTH, COLORS, SKY_BANDS, mix, shade, highlight, scenePalette, tokens } from './tokens.js';
+ import { SESSION, sceneStep } from './session.js';
+ import { inApp } from './native.js';
++import { pixelStage } from '../engines/stage.js';
+ 
+ export const SEA_HEIGHT = 42;
+ export const SUN_RADIUS = 24;
+@@ -36,137 +37,31 @@ export const reducedMotion = () => !!(motionQuery && motionQuery.matches);
+ 
+ /* ---------- screen: logical canvas, integer scale, centred ---------- */
+ 
+-/**
+- * Bind a full-screen display canvas. draw(ctx, screen) paints the logical
+- * 135 x H buffer; the buffer is then blitted at the largest integer scale that
+- * fits the screen width in device pixels, centred, nearest-neighbour.
+- */
+-export function createScreen(canvas, draw) {
+-  const view = canvas.getContext('2d', { alpha: false });
+-  const buffer = document.createElement('canvas');
+-  const ctx = buffer.getContext('2d', { alpha: false });
+-  const probe = document.createElement('div');
+-  probe.className = 'safe-probe';
+-  document.body.appendChild(probe);
+-
+-  const screen = {
+-    W: LOGICAL_WIDTH,
+-    H: 0,
+-    scale: 1,
+-    ox: 0,
+-    oy: 0,
+-    safe: { top: 0, right: 0, bottom: 0, left: 0 },
+-    ctx,
+-    render,
+-    toLogical,
+-  };
+-
+-  let devW = 0;
+-  let devH = 0;
+-
+-  function measureSafe() {
+-    // A game in the hub's frame reads the hub's insets: the frame fills the
+-    // screen, and the insets are only reported to the top page.
+-    let p = /** @type {Element} */ (probe);
+-    try {
+-      const hub = window.top !== window && window.top.document.querySelector('.safe-probe');
+-      if (hub) p = hub;
+-    } catch (err) {
+-      p = probe;
+-    }
+-    const cs = p.ownerDocument.defaultView.getComputedStyle(p);
+-    const ratio = devW / Math.max(1, canvas.clientWidth); // device px per CSS px
+-    const conv = (v) => Math.ceil((parseFloat(v) || 0) * ratio / screen.scale);
+-    screen.safe = {
+-      top: conv(cs.paddingTop),
+-      right: conv(cs.paddingRight),
+-      bottom: conv(cs.paddingBottom),
+-      left: conv(cs.paddingLeft),
+-    };
+-  }
+-
+-  function layout(w, h) {
+-    if (!w || !h) return;
+-    devW = w;
+-    devH = h;
+-    canvas.width = devW;
+-    canvas.height = devH;
+-    // Largest integer scale that fits the width; on a short or landscape
+-    // window, step down until the logical height reaches MIN_HEIGHT.
+-    let scale = Math.max(1, Math.floor(devW / LOGICAL_WIDTH));
+-    while (scale > 1 && Math.floor(devH / scale) < MIN_HEIGHT) scale--;
+-    screen.scale = scale;
+-    screen.H = Math.max(1, Math.floor(devH / scale));
+-    screen.ox = Math.floor((devW - LOGICAL_WIDTH * screen.scale) / 2);
+-    screen.oy = Math.floor((devH - screen.H * screen.scale) / 2);
+-    buffer.width = LOGICAL_WIDTH;
+-    buffer.height = screen.H;
+-    measureSafe();
+-    render();
+-  }
+-
+-  function render() {
+-    if (!devW) return;
+-    ctx.imageSmoothingEnabled = false;
+-    draw(ctx, screen);
+-    present();
+-  }
+-
+-  function present() {
+-    view.imageSmoothingEnabled = false;
+-    const { scale, ox, oy, H } = screen;
+-    const W = LOGICAL_WIDTH;
+-    const right = ox + W * scale;
+-    const bottom = oy + H * scale;
+-    // Device pixels left over around the centred image continue its edge
+-    // columns and rows, so the scene runs to the screen edges with no seams.
+-    if (ox > 0) view.drawImage(buffer, 0, 0, 1, H, 0, oy, ox, H * scale);
+-    if (right < devW) view.drawImage(buffer, W - 1, 0, 1, H, right, oy, devW - right, H * scale);
+-    if (oy > 0) view.drawImage(buffer, 0, 0, W, 1, 0, 0, devW, oy);
+-    if (bottom < devH) view.drawImage(buffer, 0, H - 1, W, 1, 0, bottom, devW, devH - bottom);
+-    view.drawImage(buffer, 0, 0, W, H, ox, oy, W * scale, H * scale);
++/** The safe edges of the phone in CSS px. A game in the hub's frame reads the hub's: the frame fills the screen, and they are only reported to the top page. */
++function safeEdges() {
++  let probe = document.querySelector('.safe-probe');
++  if (!probe) {
++    probe = document.createElement('div');
++    probe.className = 'safe-probe';
++    document.body.appendChild(probe);
+   }
+-
+-  function toLogical(clientX, clientY) {
+-    const rect = canvas.getBoundingClientRect();
+-    const dx = (clientX - rect.left) * (devW / rect.width);
+-    const dy = (clientY - rect.top) * (devH / rect.height);
+-    return { x: (dx - screen.ox) / screen.scale, y: (dy - screen.oy) / screen.scale };
+-  }
+-
+-  function fallbackSize() {
+-    const dpr = window.devicePixelRatio || 1;
+-    layout(Math.round(canvas.clientWidth * dpr), Math.round(canvas.clientHeight * dpr));
++  try {
++    probe = (window.top !== window && window.top.document.querySelector('.safe-probe')) || probe;
++  } catch (err) {
++    /* a page we may not read: our own */
+   }
++  const cs = probe.ownerDocument.defaultView.getComputedStyle(probe);
++  return [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft].map(parseFloat);
++}
+ 
+-  let observed = false;
+-  if (typeof ResizeObserver === 'function') {
+-    try {
+-      const ro = new ResizeObserver((entries) => {
+-        const e = entries[entries.length - 1];
+-        const box = e.devicePixelContentBoxSize && e.devicePixelContentBoxSize[0];
+-        const dpr = window.devicePixelRatio || 1;
+-        const cw = e.contentRect.width * dpr;
+-        const ch = e.contentRect.height * dpr;
+-        // Trust the exact device-pixel box when it agrees with the DPR (it
+-        // does on phones); emulators can report it in CSS px instead.
+-        if (box && Math.abs(box.inlineSize - cw) <= 1 && Math.abs(box.blockSize - ch) <= 1) {
+-          layout(box.inlineSize, box.blockSize);
+-        } else {
+-          layout(Math.round(cw), Math.round(ch));
+-        }
+-      });
+-      ro.observe(canvas, { box: 'device-pixel-content-box' });
+-      observed = true;
+-    } catch (err) {
+-      observed = false;
+-    }
+-  }
+-  if (!observed) {
+-    addEventListener('resize', fallbackSize);
+-    fallbackSize();
+-  }
+-  addEventListener('pageshow', () => render());
++/**
++ * The full-screen canvas: the toolkit's engine pixelStage, with a picture of
++ * 135 x H logical px in whole steps of screen pixels. draw(ctx, size) paints
++ * the picture; size is { w, h, k: the scale, x, y: the offset, safe }.
++ */
++export function createScreen(canvas, draw) {
++  const screen = pixelStage(canvas, { draw, width: LOGICAL_WIDTH, rows: MIN_HEIGHT, edges: safeEdges });
++  addEventListener('pageshow', () => screen.render());
+   return screen;
+ }
+ 
+@@ -416,19 +311,20 @@ export function hitTest(p, r, pad = 0) {
+   return p.x >= r.x - pad && p.x < r.x + r.w + pad && p.y >= r.y - pad && p.y < r.y + r.h + pad;
+ }
+ 
+-/** Publish hit rects in CSS px on the canvas, so automated tests can find them. */
+-export function publishHits(canvas, screen, rects) {
++/** Publish hit rects in CSS px on the canvas, so automated tests can find them. size: what createScreen gives to draw. */
++export function publishHits(canvas, size, rects) {
+   const rect = canvas.getBoundingClientRect();
+-  const k = rect.width / canvas.width; // CSS px per device px
++  const css = rect.width / canvas.width; // CSS px per device px
++  const { w, h, k, x, y } = size;
+   const out = {};
+   for (const [id, r] of Object.entries(rects)) {
+     out[id] = {
+-      x: rect.left + (screen.ox + (r.x + r.w / 2) * screen.scale) * k,
+-      y: rect.top + (screen.oy + (r.y + r.h / 2) * screen.scale) * k,
++      x: rect.left + (x + (r.x + r.w / 2) * k) * css,
++      y: rect.top + (y + (r.y + r.h / 2) * k) * css,
+     };
+   }
+   canvas.dataset.hits = JSON.stringify(out);
+-  canvas.dataset.layout = JSON.stringify({ W: screen.W, H: screen.H, scale: screen.scale, rects });
++  canvas.dataset.layout = JSON.stringify({ W: w, H: h, scale: k, rects });
+ }
+ 
+ /* ---------- page hygiene and install ---------- */
+diff --git a/sw.js b/sw.js
+index b19b7b9..d0fffa5 100644
+--- a/sw.js
++++ b/sw.js
+@@ -5,7 +5,7 @@
+ // file under the new name, takes over at once and deletes the old caches.
+ // The next launch runs the new files. Add any new shipped file to FILES.
+ 
+-const VERSION = 'rlx-v37';
++const VERSION = 'rlx-v38';
+ 
+ const FILES = [
+   './',
+@@ -16,11 +16,11 @@ const FILES = [
+   './shared/tokens.css',
+   './shared/theme.css',
+   './shared/pixel.js',
+-  './shared/frames.js',
+   './shared/haptics.js',
+   './shared/native.js',
+   './shared/session.js',
+   './engines/haptics.js',
++  './engines/haptics-native.js',
+   './engines/random.js',
+   './engines/stage.js',
+   './hub/main.js',
+diff --git a/tests/bricks-sim.mjs b/tests/bricks-sim.mjs
+index 6c20560..8fe4810 100644
+--- a/tests/bricks-sim.mjs
++++ b/tests/bricks-sim.mjs
+@@ -482,7 +482,7 @@ const PX = await import('../shared/pixel.js');
+     check(PX.INPUT.thumbTravel === 0.28 && Math.abs(q.paddleX - (135 - P.PADDLE_W)) < 1e-9,
+       `[${cssW} CSS px] a drag across 28 percent of the screen width moves the paddle exactly end to end (sensitivity ${sens.toFixed(3)})`);
+   }
+-  check(/thumbSensitivity\(geo\.W - P\.PADDLE_W, canvas\.width \/ s\.scale\)/.test(code), 'bricks.js sets the drag sensitivity from the shared thumb travel');
++  check(/thumbSensitivity\(geo\.W - P\.PADDLE_W, canvas\.width \/ s\.k\)/.test(code), 'bricks.js sets the drag sensitivity from the shared thumb travel');
+ }
+ const RAMP_S = S.SESSION.rampMin * 60;
+ const END_S = RAMP_S + S.SESSION.slowdownMin * 60; // minute 12
+diff --git a/tests/front/plants.mjs b/tests/front/plants.mjs
+index 52f14c0..51bbc35 100644
+--- a/tests/front/plants.mjs
++++ b/tests/front/plants.mjs
+@@ -4,12 +4,12 @@ const file = (name) => (from, to) => ({ [name]: (t) => t.replace(from, to) });
+ const pixel = file('shared/pixel.js'), bricks = file('games/bricks/bricks.js'), pool = file('games/pool/pool.js'), hub = file('hub/main.js'), css = file('shared/theme.css'), haptics = file('shared/haptics.js'), life = file('hub/life.js'), sw = file('sw.js'), engine = (name) => file(`engines/${name}.js`);
+ export const PLANTS = [
+   // ---- the pixel stage ----
+-  { name: 'the scale is one step smaller', files: pixel('Math.floor(devW / LOGICAL_WIDTH)', 'Math.floor(devW / LOGICAL_WIDTH) - 1'), runs: ['hub: big'] },
+-  { name: 'the picture is 1 pixel to the right', files: pixel('screen.ox = Math.floor(', 'screen.ox = 1 + Math.floor('), runs: ['hub: small'] },
+-  { name: 'the last column at the right is not drawn', files: pixel('if (right < devW)', 'if (right + 1 < devW)'), runs: ['hub: big'] },
+-  { name: 'the width of a real phone is read from the page and not from the screen', files: pixel('layout(box.inlineSize, box.blockSize)', 'fallbackSize()'), runs: ['sizes: a real phone'] },
+-  { name: 'after a turn the canvas is empty until the next frame', files: pixel('    measureSafe();\n    render();', '    measureSafe();\n    requestAnimationFrame(render);'), runs: ['bricks: the phone is turned'] },
+-  { name: 'a finger is read half a pixel to the side', files: pixel('(dx - screen.ox)', '(dx - screen.ox + screen.scale / 2)'), runs: ['pool: pulls'] },
++  { name: 'the scale is one step smaller', files: engine('stage')('Math.floor(W / width)', 'Math.floor(W / width) - 1'), runs: ['hub: big'] },
++  { name: 'the picture is 1 pixel to the right', files: engine('stage')('x: Math.floor((W', 'x: 1 + Math.floor((W'), runs: ['hub: small'] },
++  { name: 'the last column at the right is not drawn', files: engine('stage')('if (right < W)', 'if (right + 1 < W)'), runs: ['hub: big'] },
++  { name: 'the width of a real phone is read from the page and not from the screen', files: engine('stage')('W = sure ? exact.inlineSize : Math.max(1, Math.round(w)); H = sure ? exact.blockSize : Math.max(1, Math.round(h));', 'W = Math.round(canvas.clientWidth * ratio); H = Math.round(canvas.clientHeight * ratio);'), runs: ['sizes: a real phone'] },
++  { name: 'after a turn the canvas is empty until the next frame', files: engine('stage')('    render();   ', '    requestAnimationFrame(render);   '), runs: ['bricks: the phone is turned'] },
++  { name: 'a finger is read half a pixel to the side', files: engine('stage')('- size.x)', '- size.x + size.k / 2)'), runs: ['pool: pulls'] },
+   // ---- the hub ----
+   { name: 'the hub draws 25 frames in a second', files: life('fps: 20', 'fps: 25'), runs: ['hub: screens'] },
+   { name: 'the hub lets a frame come 2 ms early', files: hub('now - lastFrame < 1000 / LIFE.fps', 'now - lastFrame < 1000 / LIFE.fps - 2'), runs: ['hub: screens'] },
+@@ -24,20 +24,20 @@ export const PLANTS = [
+   { name: 'Bricks goes on after another app', files: bricks("if (document.visibilityState === 'hidden') sleep();", "if (document.visibilityState === 'hidden') { /* no */ }"), runs: ['bricks: behind'] },
+   { name: 'Bricks asks for frames while it is paused', files: bricks("return mode !== 'paused';", 'return true;'), runs: ['bricks: a finger'] },
+   { name: 'the paddle needs 1 percent more travel', files: pixel('thumbTravel: 0.28', 'thumbTravel: 0.2828'), runs: ['bricks: two fingers'] },
+-  { name: 'Pool forgets the time while it was behind', files: pool('frames.ask()) last = performance.now();', 'frames.ask()) { /* no */ }'), runs: ['pool: behind'] },
++  { name: 'Pool forgets the time while it was behind', files: pool('frames.poke()) last = performance.now();', 'frames.poke()) { /* no */ }'), runs: ['pool: behind'] },
+   { name: 'Pool stops one frame early', files: pool('return busy(now);', 'return busy(now) && world.sinceShot < 3;'), runs: ['pool: pulls'] },
+   { name: 'the sand of Pool lies in other places', files: engine('random')('0x6D2B79F5', '0x6D2B79F7'), runs: ['pool: pulls'] },
+   { name: 'the engine forgets the frame that was asked for while it draws', files: engine('stage')('asked = 0;\n    try', 'try'), runs: ['bricks: a finger'] },
+   { name: 'one error stops the hub for good', files: engine('stage')('finally { if (on) poke(); }', 'finally { /* no */ } if (on) poke();'), runs: ['hub: an error'] },
+   { name: 'Bricks does not hear a change of colours behind another app', files: bricks('  retheme();\n  bg = null;', '  if (document.hidden) return;\n  retheme();\n  bg = null;'), runs: ['bricks: turned'] },
+-  { name: 'a turn behind another app is lost', files: pixel('    if (!w || !h) return;', '    if (!w || !h || document.hidden) return;'), runs: ['hub: turned', 'bricks: turned', 'pool: turned'] },
++  { name: 'a turn behind another app is lost', files: engine('stage')('if (!w || !h) return;', 'if (!w || !h || document.hidden) return;'), runs: ['hub: turned', 'bricks: turned', 'pool: turned'] },
+   { name: 'Pool does not hear that the page is back from the memory', files: pool("addEventListener('pageshow', () => { aim", "addEventListener('pageshow', (e) => { if (e.persisted) return; aim"), runs: ['pool: behind'] },
+-  { name: 'a frame that was taken back asks again and again', files: file('shared/frames.js')('if (!asked) return;', 'if (!asked) { screen.poke(); return; }'), runs: ['bricks: behind'] },
+-  { name: 'a frame that was taken back is drawn', files: file('shared/frames.js')('drop() { asked = false; }', 'drop() { /* no */ }'), runs: ['bricks: behind', 'pool: behind'] },
++  { name: 'a frame that was taken back goes on in a loop', files: engine('stage')('drop() { on = false;', 'drop() { on = true;'), runs: ['bricks: behind'] },
++  { name: 'a frame that was taken back is drawn', files: engine('stage')('if (asked) cancelAnimationFrame(asked); asked = 0;', ''), runs: ['bricks: behind', 'pool: behind'] },
+   // ---- vibration ----
+   { name: 'a pot vibrates 23 ms and not 24', files: pool('hapticPotMs: 24', 'hapticPotMs: 23'), runs: ['pool: a played run, small'] },
+-  { name: 'two vibrations can be 30 ms apart', files: haptics('MIN_GAP_MS = 40', 'MIN_GAP_MS = 30'), runs: ['bricks: a played run', 'pool: a played run'] },
+-  { name: 'in the Android app the browser vibrates', files: haptics('if (!plugin) return buzz', 'return buzz'), runs: ['vibration: app'] },
++  { name: 'two vibrations can be 30 ms apart', files: engine('haptics-native')('LEAST = 40', 'LEAST = 30'), runs: ['bricks: a played run', 'pool: a played run'] },
++  { name: 'in the Android app the browser vibrates', files: haptics('0, nativeHaptics()', '0'), runs: ['vibration: app'] },
+   // ---- no network ----
+   { name: 'a folder without its slash is not found', files: sw('return Response.redirect(folder.href, 301)', 'return Response.error()'), runs: ['offline'] },
+   { name: 'one file is not in the cache', files: sw("  './games/pool/sim.js',\n", ''), runs: ['offline'] },
