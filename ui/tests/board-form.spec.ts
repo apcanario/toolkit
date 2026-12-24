@@ -116,3 +116,16 @@ test('with no script the group is there, in the look of its page', async ({ brow
   }
   await plain.close();
 });
+
+test('the button that empties the search is over the input, also while the input has the focus: in each look', async ({ page }) => {
+  await page.goto(FILE);
+  await page.locator('#forms').evaluate(e => e.scrollIntoView());
+  for (const look of LOOKS) {
+    await theme(page, look).evaluate((e: HTMLElement) => e.click());
+    const search = page.locator('#form [data-part="search"]'), input = search.locator('[data-el="input"]');
+    await input.fill('rain');
+    await expect(input).toBeFocused();
+    await search.locator('[data-el="clear"]').click({ timeout: 3000 });
+    await expect(input, look).toHaveValue('');
+  }
+});

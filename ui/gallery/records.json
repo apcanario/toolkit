@@ -8,70 +8,70 @@
  },
  "fronts": {
   "esc": {
-   "kB": 63.1,
+   "kB": 63.2,
    "fonts_kB": 91.1
   },
   "ram": {
-   "kB": 44.9,
+   "kB": 45.0,
    "fonts_kB": 41.1
   },
   "wado": {
-   "kB": 65.4,
+   "kB": 65.5,
    "fonts_kB": 79.5
   },
   "rdr": {
-   "kB": 89.3,
+   "kB": 89.4,
    "fonts_kB": 33.2
   },
   "academy": {
-   "kB": 91.6,
+   "kB": 91.7,
    "fonts_kB": 61.6
   },
   "rstr": {
-   "kB": 64.8,
+   "kB": 64.9,
    "fonts_kB": 84.8
   },
   "rlx": {
-   "kB": 100.3,
+   "kB": 100.4,
    "fonts_kB": 13.3
   },
   "grv": {
-   "kB": 72.6,
+   "kB": 72.7,
    "fonts_kB": 36.9
   },
   "portfolio": {
-   "kB": 75.4,
+   "kB": 75.5,
    "fonts_kB": 123.3
   },
   "rcl": {
-   "kB": 60.4,
+   "kB": 60.6,
    "fonts_kB": 60.1
   },
   "minimal": {
-   "kB": 47.0,
+   "kB": 47.1,
    "fonts_kB": 22.6
   },
   "fantasy": {
-   "kB": 266.5,
+   "kB": 266.6,
    "fonts_kB": 14.6
   },
   "scifi": {
-   "kB": 75.5,
+   "kB": 75.6,
    "fonts_kB": 46.7
   },
   "eightbit": {
-   "kB": 94.2,
+   "kB": 94.4,
    "fonts_kB": 5.5
   }
  },
  "swap": {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "cpu": 6,
   "width": 390,
-  "runs": 91,
-  "looks": 13,
-  "median": 129,
-  "worst": 198,
+  "runs": 98,
+  "looks": 14,
+  "median": 163,
+  "worst": 358,
   "limit": 200
  }
 }
