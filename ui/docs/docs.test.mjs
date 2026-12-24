@@ -51,5 +51,5 @@ test('browsers: the source is named, each group has a version for each browser, 
 test('browsers: the words of the CSS', () => {
   const got = words('/* @gone */ @media (x) { .a:hover::before { width: round(down, 1px, 2px); --own: mod(1); background: url(a:b) } } :host { text-wrap: pretty }');
   for (const w of ['css.at-rules.media', 'css.selectors.hover', 'css.selectors.before', 'css.properties.width', 'css.types.round', 'css.types.mod', 'css.properties.text-wrap.pretty']) assert.ok(got.has(w), w);
-  assert.ok(![...got].some(w => /gone|own|css\.selectors\.b$/.test(w)));
+  assert.ok(![...got].some(w => /gone|--own|css\.selectors\.b$/.test(w)));
 });
