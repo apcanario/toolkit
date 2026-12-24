@@ -6,6 +6,9 @@
 - The interface test has two cases more, from the tests of ram: a tab that lets go for a later version, and stores of key and value.
 - The template offers it: `copier.yml` names `storage`, and an app that takes it keeps its level in the database. Its tests take 256 sets of engines.
 
+## 2026-12-24 — Each version is tested one time (no version)
+- `ci.yml`: a push starts the tests on `main` only, a pull request starts its own; before, each commit of a pull request ran two times. A newer commit stops the run of the older one. No test is out. A branch with no pull request has no run: open one, or run the tests on your machine.
+
 ## 2026-12-24 — Step DS-1: the guide of a part, its check, and the first two (no version)
 - `<part>.guide.json` beside the contract says when to take a part, when to take another one, and what the app must bring. The form: `ui/guide.schema.json`. How to write one: `ui/guide.md`.
 - `ui/guide-check.mjs`: seven rules, each with a planted fault; a message names the file, the key and the repair. `ui/guide-known.json` holds the 16 parts with no guide yet, and can only get shorter. Rule 5, each example mounts, is `ui/tests/lib-guides.spec.ts`.
