@@ -19,7 +19,7 @@ const rooms = new WeakMap(); // part -> { px, box, less, off() }
 function give(part, box, px) {
   const from = isPage(box) ? document : box, on = rooms.get(part) ?? { px: 0, box, less, off() { from.removeEventListener('scroll', less); rooms.delete(part); part.style.removeProperty('--place-room'); } };
   function less() {
-    const needed = Math.max(0, Math.ceil(box.scrollTop - (box.scrollHeight - on.px - box.clientHeight)));
+    const needed = box.scrollTop <= 0 ? 0 : Math.max(0, Math.ceil(box.scrollTop - (box.scrollHeight - on.px - box.clientHeight)));
     if (needed < on.px) put(needed);
   }
   function put(value) { on.px = value; if (value) part.style.setProperty('--place-room', `${value}px`); else on.off(); }
@@ -39,15 +39,18 @@ function anchorOff(box) {
 /** change() opens or closes something in `part`. After it `el` is at `top` on the screen: where it was, when nothing else is asked for. top can be a function of what scrolls. At the top of the page nothing can come down: then `el` goes up by what closed over it. */
 export function hold(part, el, change, top = topOf(el)) {
   const first = scroller(el), again = anchorOff(first);
+  // a head that is stuck to the top does not say where it would stand: data-holding lets it go for the time of the measure
+  part.dataset.holding = '';
   try {
     change();
     // a box that had room for all of it scrolls only now
     const box = isPage(first) ? scroller(el) : first, goal = typeof top === 'function' ? top(box) : top;
     const move = () => { const off = topOf(el) - goal; if (Math.abs(off) > 0.5) box.scrollTo({ top: box.scrollTop + off, behavior: 'instant' }); return topOf(el) - goal; };
     const low = move();
-    if (low > 0.5) { give(part, box, low); move(); }
+    // a box that is not full takes some of the room before it scrolls: it gets more than enough, and less() takes back what is over
+    if (low > 0.5) { give(part, box, low + box.clientHeight); move(); }
     rooms.get(part)?.less();
-  } finally { again(); }
+  } finally { delete part.dataset.holding; again(); }
 }
 const px = value => parseFloat(value) || 0;
 /** Where an element stands at the top of a box: under its scroll-margin-top, and under the scroll-padding-top of the box, where a page says how high its head is. */

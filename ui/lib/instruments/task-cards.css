@@ -2,10 +2,14 @@
    --card-in: the space from the edge of a card to its words. */
 [data-part="task-cards"][data-el="task-cards"] { --card-in: 14px; position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; min-width: 0; padding: 0 !important; white-space: normal; overflow-wrap: anywhere; text-align: start; }
 [data-part="task-cards"] :is(summary, button) { white-space: normal; } [data-part="task-cards"] :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
-[data-part="task-cards"] > [data-el="cards"] { box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--cards-wide, 320px)), 1fr)); align-content: start; align-items: start; gap: 10px; min-height: 0; overflow: hidden auto; padding: 12px 12px calc(12px + var(--place-room, 0px)); } /* under the line of a filter: what scrolls away goes softly, and is not cut */
-[data-part="facets"] [data-part="task-cards"] > [data-el="cards"] { padding-top: 10px; mask-image: linear-gradient(transparent, #000 10px); }
+[data-part="task-cards"] > [data-el="cards"] { box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--cards-wide, 320px)), 1fr)); align-content: start; align-items: start; gap: 10px; min-height: 0; padding: 12px 12px calc(12px + var(--place-room, 0px)); } 
 [data-part="task-cards"] [data-card] { position: relative; min-width: 0; }
 [data-part="task-cards"] [data-card] > details > summary { position: relative; box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; min-height: 64px; padding: 11px var(--card-in); scroll-margin-top: 12px; list-style: none; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+/* the head of an open card stays in view as long as its card does: one sees what one reads, and closes it from there. --cards-head: what the page keeps free over it */
+[data-part="task-cards"] [data-card] > details[open] > summary { position: sticky; z-index: 1; top: var(--cards-head, 0px); }
+[data-part="task-cards"][data-holding] [data-card] > details > summary { position: relative; top: 0; }
+/* data-scroll: the part stands in a box with a height, and the cards scroll in it, under their own edge of 12 px */
+[data-part="task-cards"][data-scroll] > [data-el="cards"] { overflow: hidden auto; } [data-part="task-cards"][data-scroll]:not([data-holding]) [data-card] > details[open] > summary { top: calc(var(--cards-head, 0px) - 12px); }
 [data-part="task-cards"] summary::-webkit-details-marker { display: none; }
 [data-part="task-cards"] [data-sign] { grid-area: 1 / 1; box-sizing: border-box; width: 14px; height: 14px; }
 [data-part="task-cards"] summary > [data-name] { grid-area: 1 / 2; margin: 0; }
@@ -28,4 +32,4 @@
 /* what a person opened comes in, and what was open before does not move */
 [data-part="task-cards"] details[data-opening] > [data-body] { animation: task-cards-in .22s ease-out; } @keyframes task-cards-in { from { opacity: 0; translate: 0 -6px; } }
 @media (prefers-reduced-motion: reduce) { [data-part="task-cards"] details[data-opening] > [data-body] { animation-name: task-cards-calm; } @keyframes task-cards-calm { from { opacity: 0; } } }
-@media print { [data-part="task-cards"][data-el="task-cards"], [data-part="task-cards"] > [data-el="cards"] { display: block; height: auto; overflow: visible; } [data-part="task-cards"] [data-card] { margin-bottom: 10px; } [data-part="task-cards"] :is(summary, [data-step], [data-warning]) { break-inside: avoid; } [data-part="task-cards"] details::details-content { content-visibility: visible; } }
+@media print { [data-part="task-cards"][data-el="task-cards"], [data-part="task-cards"] > [data-el="cards"] { display: block; height: auto; overflow: visible; } [data-part="task-cards"] [data-card] { margin-bottom: 10px; } [data-part="task-cards"] :is(summary, [data-step], [data-warning]) { break-inside: avoid; } [data-part="task-cards"] [data-card] > details[open] > summary { position: static; } [data-part="task-cards"] details::details-content { content-visibility: visible; } }

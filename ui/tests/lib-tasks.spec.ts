@@ -57,7 +57,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
 });
 
 test('in a box of its own that scrolls, the card stays too, and the page does not move', async ({ page }) => {
-  await open(page, 'task-cards', { box: 'height: 420px; margin: 100px 0 900px' });
+  await open(page, 'task-cards', { attrs: 'data-scroll', box: 'height: 420px; margin: 100px 0 900px' });
   await head(page, 'bread').click();
   const list = page.locator('[data-el="cards"]');
   await list.evaluate(l => { l.scrollTop = l.scrollHeight; });
@@ -85,7 +85,7 @@ test('an address opens one card, at the start and when it changes: it is at the 
 });
 
 test('print shows all cards that are in the list open, with all that is in them, and after it each is as it was', async ({ page }) => {
-  await open(page, 'task-cards', { box: 'height: 300px' });
+  await open(page, 'task-cards', { attrs: 'data-scroll', box: 'height: 300px' });
   await head(page, 'oil').click();
   await run(page, "lib.show(part, ['soup', 'oil', 'bread'])");
   await page.evaluate(() => dispatchEvent(new Event('beforeprint')));
@@ -171,7 +171,7 @@ test('an address at the start, in the document: the head has the focus, under wh
   await open(page, 'task-cards', { ...room, css: 'html { scroll-padding-top: 80px; }' });
   await expect.poll(() => focused(page)).toMatch(/^Dark bread/);
   await expect.poll(async () => Math.round(await top(page, 'bread'))).toBe(92);
-  await open(page, 'task-cards', { ...room, shadow: true, box: 'height: 300px' });
+  await open(page, 'task-cards', { ...room, attrs: `${room.attrs} data-scroll`, shadow: true, box: 'height: 300px' });
   await expect.poll(() => focused(page)).toMatch(/^Dark bread/);
   const at = await top(page, 'bread');
   expect(at).toBeGreaterThanOrEqual(0); expect(at).toBeLessThan(560);
@@ -220,4 +220,17 @@ test('from right to left: the text begins at the right', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 640 });
   await open(page, 'task-cards', { css: 'html { direction: rtl; }' });
   expect(await head(page, 'belt').evaluate(s => { const n = s.querySelector('[data-name]')!, r = document.createRange(); r.selectNodeContents(n); return n.getBoundingClientRect().right - r.getBoundingClientRect().right; })).toBeLessThan(1);
+});
+
+for (const boxed of [false, true]) test(`the head of a long open card stays at the top ${boxed ? 'of its box' : 'of the page'} while one reads, and a tap there closes the card and does not move it`, async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 500 });
+  await open(page, 'task-cards', { ...boxed && { attrs: 'data-scroll', box: 'height: 420px' }, css: 'summary { background: white; }', after: '<div style="height:900px"></div>' });
+  await head(page, 'bread').click();
+  await head(page, 'bread').evaluate((s, boxed) => { const li = s.closest('li')!, by = li.getBoundingClientRect().top + 300; if (boxed) li.parentElement!.scrollTop += by; else scrollBy(0, by); }, boxed);
+  expect(await top(page, 'bread')).toBeCloseTo(0, 0);
+  await expect(fold(page, 'bread').locator('[data-step]').first()).not.toBeInViewport();
+  await head(page, 'bread').click();
+  await page.waitForTimeout(80);
+  expect(await opened(page)).toEqual([]);
+  expect(await top(page, 'bread')).toBeCloseTo(0, 0);
 });

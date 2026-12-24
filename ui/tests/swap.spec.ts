@@ -77,7 +77,7 @@ test(`a swap of the 12 parts at CPU 6x is under ${LIMIT} ms in ${RUNS} of ${RUNS
   expect(tooMany, `${again.length} swaps needed a second look, the most is ${MOST}. ${said}`).toBe(false);
 });
 
-for (const seen of ['instrument', 'sphere', 'thread']) test(`with the ${seen} in view a change of look at CPU 6x stays under ${LIMIT} ms too`, async ({ page, browserName }) => {
+for (const seen of ['instrument', 'sphere', 'thread', 'facets']) test(`with the ${seen} in view a change of look at CPU 6x stays under ${LIMIT} ms too`, async ({ page, browserName }) => {
   test.setTimeout(120_000);
   await page.goto(`${FILE}?theme=esc&mode=dark`);
   await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));

@@ -223,6 +223,8 @@ define(PART, {
     if (!named(part, 'groups')) return;
     if (data) fill(part, data);
     if (opener && sheet && !opener.dataset.opens) { opener.dataset.opens = idOf(sheet, root); sync(opener); }
+    // a page that moves the elements of the part does not know in which place the groups are now
+    if (worlds.has(part)) lay(part, worlds.get(part).wide);
   },
   on: {
     click(e) {

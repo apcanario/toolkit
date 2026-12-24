@@ -42,7 +42,7 @@ export const finder = () => ({
 /** The list that the filter stands over: the task cards, in the place that the app has for it. */
 export function listUnder(part) {
   const list = document.createElement('div'), box = document.createElement('ul');
-  list.dataset.part = list.dataset.el = 'task-cards'; box.dataset.el = 'cards';
+  list.dataset.part = list.dataset.el = 'task-cards'; list.dataset.scroll = ''; box.dataset.el = 'cards';
   list.setAttribute('aria-label', 'Tasks');
   list.append(box);
   part.querySelector('[data-el="results"]').replaceChildren(list);

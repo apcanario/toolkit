@@ -14,7 +14,7 @@
 [data-part="role-rows"] [data-key] > summary { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; list-style: none; cursor: pointer; touch-action: manipulation; }
 [data-part="role-rows"] [data-key] > summary::-webkit-details-marker { display: none; }
 /* the key is a small table: the marks, then what they mean */
-[data-part="role-rows"] [data-steps] { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 14px; } [data-part="role-rows"] [data-steps] > li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: baseline; padding: 6px 0; } [data-part="role-rows"] [data-steps] [data-scale] { align-items: center; }
+[data-part="role-rows"] [data-steps] { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 14px; } [data-part="role-rows"] [data-steps] > li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: baseline; padding: 6px 0; } [data-part="role-rows"] [data-steps] [data-scale] { align-items: baseline; } [data-part="role-rows"] [data-steps] [data-pips] { align-self: center; }
 [data-part="role-rows"] [data-turn] { flex: none; pointer-events: none; }
 /* a place for the name of 120 px or less: the marks go under it */
 @container (max-width: 250px) { [data-part="role-rows"] [data-row], [data-part="role-rows"] [data-steps] { grid-template-columns: minmax(0, 1fr); } }

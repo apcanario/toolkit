@@ -32,7 +32,7 @@ const tones = (page: Page) => page.evaluate(() => Math.round((window as any).ton
 const theme = (page: Page, name: string) => page.locator(`#themes [value="${name}"]`);
 const near = (page: Page) => page.locator('#instruments').evaluate(e => e.scrollIntoView({ block: 'start' }));
 const fields = (page: Page) => page.locator('#played [data-el="field"]');
-const ALL = ['handpan', 'touch-pad', 'harmony-pad', 'dial', 'number-drag', 'fader', 'step-grid', 'queued-switch', 'sphere', 'thread'], PADS = ALL.slice(1, 3), DIALS = ALL.slice(3, 6);
+const ALL = ['handpan', 'touch-pad', 'harmony-pad', 'dial', 'number-drag', 'fader', 'step-grid', 'queued-switch', 'sphere', 'thread', 'task-cards', 'role-rows', 'facets', 'ladder'], PADS = ALL.slice(1, 3), DIALS = ALL.slice(3, 6);
 /** What is dressed: the class of each instrument, in the order of the board. */
 const dress = (page: Page) => page.locator('#played [data-cell] > [data-part]').evaluateAll(all => all.map(p => p.className).join(' | '));
 const classIn = (look: string, name: string) => JSON.parse(readFileSync(new URL(`site/${look}/look.json`, OUT), 'utf8')).instruments[name].html.match(/^<div data-el="[\w-]+" class="([^"]*)"/)![1] as string;
@@ -50,7 +50,7 @@ for (const width of [390, 1440]) test(`a group after the standard parts; each lo
   expect(first.under[1]).toBeGreaterThanOrEqual(first.section[1] + first.section[3]);
   await expect(page.getByRole('heading', { name: 'Instruments' })).toHaveCount(1);
   await near(page);
-  await page.evaluate(() => { (window as any).live = () => [...document.getElementById('played')!.shadowRoot!.querySelectorAll('div')].flatMap(d => d.shadowRoot ? [...d.shadowRoot.querySelectorAll('[data-el]')] : []); (window as any).nodes = (window as any).live(); });
+  await page.evaluate(() => { (window as any).live = () => [...document.getElementById('played')!.shadowRoot!.querySelectorAll('div')].flatMap(d => d.shadowRoot ? [...d.shadowRoot.querySelectorAll('[data-el]')].filter(e => !e.parentElement!.closest('[data-el="results"], [data-el="groups"], [data-el="key"], [data-el="cards"]')) : []); (window as any).nodes = (window as any).live(); });
   for (const look of LOOKS) {
     await theme(page, look).click();
     await expect.poll(() => dress(page), look).toBe(dressOf(look));
@@ -65,7 +65,7 @@ for (const width of [390, 1440]) test(`a group after the standard parts; each lo
     // each has its own root, and in it the styles of the look and of itself alone: a class of one pad is no rule for the other
     // (what is out of sight is dressed a moment later, and two looks can have one class for a tile: so it is asked again)
     const own = () => page.locator('#played [data-cell]').evaluateAll(all => { const own = all.map(c => (c.getRootNode() as ShadowRoot).adoptedStyleSheets.map(s => [...s.cssRules].map(r => r.cssText).join(''))); return [own.length, new Set(own.map(s => s.length)).size, new Set(own.flat()).size - own[0].length]; });
-    await expect.poll(own, `${look}: one sheet of each is its own, and the three layouts of the dial have one`).toEqual([10, 1, 7]);
+    await expect.poll(own, `${look}: one sheet of each is its own, the three layouts of the dial have one, and so do the four parts of the handbook`).toEqual([14, 1, 8]);
     for (const pad of PADS) {
       const found = await surface(page, pad).evaluate((s: HTMLElement) => {
         s.scrollIntoView({ block: 'center' }); // the bar of a phone lies over the foot of the page
@@ -332,6 +332,48 @@ for (const [part, name] of [['sphere', 'Sphere'], ['thread', 'Thread']] as const
   await expect(page.getByRole('button', { name: `${name} in all looks` })).toBeFocused();
 });
 
+test('the parts of the handbook: a card, a stage and a choice stay in a change of look, the filter shows its tasks, and its sheet is over the page', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${FILE}?theme=wado&mode=light`);
+  await near(page);
+  const cell = (name: string) => page.locator(`#played [data-cell="${name}"]`), facets = cell('facets');
+  await cell('task-cards').locator('[data-card="soup"] > details > summary').click();
+  await cell('ladder').locator('[data-stage="wheel"] > details > summary').click();
+  await facets.locator('[data-el="opener"]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-sheet-open', '');
+  expect(await facets.locator('dialog').evaluate(d => { const r = d.getBoundingClientRect(); return [Math.round(r.bottom), r.width >= Math.min(560, innerWidth) - 1]; }), 'at the foot of the screen, and not of its tile').toEqual([844, true]);
+  await facets.locator('[data-group="kind"] [value="mend"]').click();
+  await facets.locator('[data-el="close"]').click();
+  await expect(facets.locator('dialog')).toBeHidden();
+  for (const look of LOOKS) {
+    await theme(page, look).click();
+    await expect.poll(() => dress(page), look).toBe(dressOf(look));
+    expect(await cell('task-cards').locator('details[data-part][open]').evaluateAll(all => all.map(d => (d.parentElement as HTMLElement).dataset.card).filter(Boolean)), look).toEqual(['soup', 'belt']);
+    await expect(cell('ladder').locator('[data-stage="wheel"] > details'), look).toHaveAttribute('open', '');
+    await expect(facets.locator('[data-card]:not([hidden])'), look).toHaveCount(3);
+    await expect(facets.locator('[data-el="left"]'), look).toHaveText('3 of 16 tasks');
+    expect(await facets.locator('dialog > [data-el="groups"] [value="mend"]').getAttribute('aria-pressed'), look).toBe('true');
+  }
+});
+for (const [part, name, first] of [['task-cards', 'Task cards', '[data-card] > details > summary'], ['role-rows', 'Role rows', '[data-row]'], ['facets', 'Facets', '[data-el="opener"]'], ['ladder', 'Ladder', '[data-stage] > details > summary']] as const) test(`${part} in all looks: each tile is its look, with its data, at one place, and works alone; one mode for all, and the way back`, async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${FILE}?theme=wado&mode=light`);
+  await near(page);
+  await page.getByRole('button', { name: `${name} in all looks` }).click();
+  await expect(page.locator(`#compare-list > li > .one [data-el="${part}"][data-part="${part}"]${part === 'task-cards' ? '.tk' : ''}`)).toHaveCount(LOOKS.length);
+  const tiles = await page.locator('#compare-list > li > .one').evaluateAll((all, first) => all.map(e => { const root = e.shadowRoot!, box = e.getBoundingClientRect(), at = [...root.querySelectorAll(first)].filter(x => x.checkVisibility()), r = at[0].getBoundingClientRect(); return { dress: root.querySelector('[data-part]')!.className, count: at.length, place: [r.x - box.x, r.y - box.y] }; }), first);
+  expect(tiles.map(({ place, ...rest }) => rest)).toEqual(LOOKS.map(look => ({ dress: classIn(look, part), count: tiles[0].count })));
+  for (const [i, { place }] of tiles.entries()) if (part !== 'ladder') expect(Math.max(...place.map((v, k) => Math.abs(v - tiles[0].place[k]))), LOOKS[i]).toBeLessThanOrEqual(8);
+  await page.locator('#compare-list > li').nth(3).locator(part === 'role-rows' ? '[data-key] > summary' : first).first().click();
+  const open = await page.locator('#compare-list > li').evaluateAll(all => all.map(li => li.querySelector('.one')!.shadowRoot!.querySelectorAll('[data-key][open], [data-stage] > [open], dialog[open], [data-card="soup"] > [open]').length));
+  expect(open.flatMap((n, i) => n ? [i] : [])).toEqual([3]);
+  if (part === 'facets') await page.keyboard.press('Escape');
+  await page.locator('#mode').click();
+  expect(new Set(await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => (e as HTMLElement).dataset.mode)))).toEqual(new Set(['dark']));
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: `${name} in all looks` })).toBeFocused();
+});
+
 test('the clock of the page: it stands until a hand is on the grid or on a switch, gives the bar to what waits, plays the steps when the sound is on, and stands again after two bars', async ({ page }) => {
   await ear(page);
   await page.goto(`${FILE}?theme=grv`);
@@ -397,7 +439,7 @@ test('less motion: a hit and a finger on the board move nothing from place to pl
 /** The contrast of each word in the group: its colour against what is behind it, in the middle of all its points. The words are taken away for the picture: they can lie on glass, on a flame or on a drawing. */
 const words = async (page: Page) => {
   // a tile out of view is not painted, also not in a picture of the full page: so the window is as high as all of them
-  await page.setViewportSize({ width: page.viewportSize()!.width, height: 4200 });
+  await page.setViewportSize({ width: page.viewportSize()!.width, height: 5600 });
   await page.waitForTimeout(1200); // each is dressed, and esc has its colours
   const list = await page.locator('#played').evaluate(host => [...host.shadowRoot!.querySelectorAll('div')].flatMap(d => d.shadowRoot ? [...d.shadowRoot.querySelectorAll('[data-el]')] : []).flatMap(e => {
     if (![...e.childNodes].some(n => n.nodeType === 3 && (n as Text).data.trim())) return [];
@@ -405,7 +447,7 @@ const words = async (page: Page) => {
     // letters that are cut out of a gradient have no colour of their own
     return r.width < 2 || /, 0\)$/.test(s.color) ? [] : [{ name: `${e.closest('[data-cell]')!.getAttribute('data-cell')} "${e.textContent!.trim()}" ${size.toFixed(1)}px`, size, large: size >= 24 || (size >= 18.66 && +s.fontWeight >= 700), color: s.color, x: r.x, y: r.y, w: r.width, h: r.height }];
   }));
-  expect(list.filter(w => w.y < 0 || w.y + w.h > 4200), 'all of them are in the picture').toEqual([]);
+  expect(list.filter(w => w.y < 0 || w.y + w.h > 5600), 'all of them are in the picture').toEqual([]);
   await page.locator('#played').evaluate(host => { for (const d of host.shadowRoot!.querySelectorAll('div')) if (d.shadowRoot) { const s = new CSSStyleSheet(); s.replaceSync('* { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; transition: none !important; }'); d.shadowRoot.adoptedStyleSheets = [...d.shadowRoot.adoptedStyleSheets, s]; } });
   await page.locator('#bar').evaluate(bar => { bar.style.visibility = 'hidden'; }); // it stands over the page
   const shot = (await page.screenshot({ scale: 'css' })).toString('base64');
