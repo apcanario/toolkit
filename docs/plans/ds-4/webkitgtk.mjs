@@ -23,7 +23,8 @@ export async function webkitgtk(port = 4500 + process.pid % 400) {
   const ask = async (method, path, body) => { const r = await fetch(`http://127.0.0.1:${port}${path}`, { method, ...body && { body: JSON.stringify(body) } }), { value } = await r.json(); if (value?.error) throw new Error(`${value.error}: ${value.message}`); return value; };
   for (let i = 0; i < 50; i++) try { await ask('GET', '/status'); break; } catch { await wait(100); }
   const { sessionId } = await ask('POST', '/session', { capabilities: { alwaysMatch: { 'webkitgtk:browserOptions': { binary: MINI, args: ['--automation'] } } } }), S = `/session/${sessionId}`;
-  await ask('POST', `${S}/window/rect`, { x: 0, y: 0, width: 2000, height: 900 });
+  // one size for all screens: a window that changes loses the focus, and with it each focus mark
+  await ask('POST', `${S}/window/rect`, { x: 0, y: 0, width: 2000, height: 760 });
   await ask('POST', `${S}/timeouts`, { script: 30_000 });
   let handler = null, size = { width: 390, height: 600 };
   const server = createServer(async (req, res) => {

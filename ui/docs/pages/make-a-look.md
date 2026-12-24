@@ -1,0 +1,69 @@
+# Make a look
+
+The library knows what each part does. A look says how it is drawn. A look is one folder, and it can be anywhere on your disk. You begin with a copy of the starter, which is plain on purpose: it is there to be left.
+
+There are two ways, and they are not the same thing. **A tint** is a look that exists, in your colours and your typeface: an hour. **A look** is your own drawing of each part: some days, or some hours for an agent.
+
+You need a clone of this repo (`<toolkit>` below; run `npm ci` in it one time), Node 22, Python 3.11, and Chromium: `npx playwright install chromium webkit` in the clone. You have a Chromium already? `export VERIFY_CHROMIUM=<its path>`.
+
+```
+cp -r <toolkit>/ui/concepts/starter my-look       # then change "starter" to the name of your folder: app.toml, the @font-face lines, "face" in tokens.json
+node <toolkit>/ui/front-check.mjs my-look --all   # half a minute to a minute: is it complete? The faults, and my-look-check.html with a picture of each
+python3 <toolkit>/ui/front-check-live.py my-look  # my-look-live.html: all parts live, to press, by day and by night
+```
+
+## Level 1: a tint
+
+Five decisions, all in `design/tokens.json`. Write a colour short: `"$value": "#1d3b2a"`. Each has two values: one in the set `light`, one in `dark`.
+
+| | Decision | What it does | What the check says when it is wrong |
+|---|---|---|---|
+| 1 | `ground` | the paper, and the words on a full button | `mode`: light and dark are one |
+| 2 | `text` | the words, and the soft ones that are made from it | `contrast`: "Day" has 3.9:1, not 4.5:1 |
+| 3 | `accent` | what is chosen | `contrast`: words in the ground colour stand on it, so 4.5:1 against the ground |
+| 4 | `line` | the edge of a field, a switch, a button | `contrast`: the edge of the field has 2.1:1, not 3:1 |
+| 5 | `face` | the typeface | `licence`, `fit` |
+
+**The typeface.** Put the file (`.woff2`) in `fonts/`, and its licence beside it as `OFL-<Name>.txt`. Take the old files out. Then write two lines in `components.css`, one for the normal weight and one for the strong one, with the name `"my-look/<Name>"`, and the same name first in `face`. A licence that says "with Reserved Font Name" wants a file `fonts/SOURCE.txt` more, with the line `From <address>, not changed`. A typeface of the system needs no file: `"face": "Georgia, serif"`.
+
+**Then:**
+1. Write `tint_of = "starter"` at the top of `app.toml`. Without it the check says: "this is a tint of starter, not a look of its own". That is no insult. It asks what you want.
+2. Run the check until it says 0 faults. One colour repairs many lines: begin with `text` and `accent`.
+3. Open the live page, by day and by night. Done.
+
+You can begin with another look of this repo in place of the starter. Then its names are other ones: `roles.json` says which token is the ground, the text, the accent and the line.
+
+## Level 2: a look
+
+**First one sentence:** what is it made of, and what does that thing do when you press it? "The departures board of a harbour: a flap turns." Write it as `line` in `app.toml`. If two of your answers below do not follow from it, the sentence is wrong.
+
+**Then twelve decisions, in this order.** 1 to 9 are values in `design/tokens.json`. 10 to 12 are drawings. The examples are from looks of this repo: open them.
+
+| | Decision | One look | Another look | The check |
+|---|---|---|---|---|
+| 1 | ground | ram: cream paper | esc: a lagoon of glass, no flat colour | `mode` |
+| 2 | text | minimal: black ink | scifi: dark blue on air | `contrast` 4.5:1; 3:1 from 24 px |
+| 3 | accent: name the one thing that it is for | minimal: only your hand has it | rcl: only the thing that is picked | `contrast` |
+| 4 | line | ram: the ink itself | esc: white, a third of it | `contrast` 3:1 at a field |
+| 5 | the faces, and the sizes: three or fewer | minimal: one face, two sizes, a jump between them | portfolio: tight capitals, and small typewriter labels | `licence`, `fit` |
+| 6 | the unit of space | eightbit: a dot of 2 px, all stands on it | minimal: a bar of 6 px, and an edge of two of them | `fit`, `hit size` |
+| 7 | the corner | ram: square | rstr: 10 px, and 18 px at a sheet | |
+| 8 | the line: how thick, and where it stands | portfolio: 3 px over and under a band, none at its side | rcl: 1 px | `alike` |
+| 9 | depth | rcl: none; what is near is large | esc: raised and sunk, with two shadows | |
+| 10 | how "chosen" shows beside its colour | minimal: it is large | fantasy: a flame stands behind it | `state` |
+| 11 | how a press shows, and what moves | eightbit: down or up, in whole dots | esc: it sinks and springs back | `state`, `motion` |
+| 12 | the material of the instruments | ram: a thing to do, with its box | scifi: glass with an arc of light | `place`, `quiet`, `state` |
+
+**Then draw.** Begin with `button`, for 10 and 11 are in it. Then choice, switch, slider, tabs, sheet, disclosure, pager, field, card, row, toast; the instruments last. While you draw: `front-check.mjs my-look --all --part button`, some seconds. Look at the live page after each three parts.
+
+**Four rules of the markup** (`markup/<part>.html`, `instruments/<name>.html`):
+- Each `data-el` of the starter stays, as often as it is there. Move it, wrap it, give it your classes. The live element takes the classes and stands in that place.
+- What has no `data-el` is your drawing: an `<i>`, an `<svg>`. It has no words.
+- A tile is from 158 by 174 px to 595 by 280 px. The tile grows, a control does not. No `:root`, `html` or `body`: tokens stand on `:host`.
+- A state is there already: `[aria-checked="true"]`, `[aria-selected="true"]`, `[open]`, `:disabled`, `[aria-busy="true"]`. You draw it and never write it.
+
+**The rule of the instruments.** The places, the sizes and the gestures belong to the part, so a hand that knows one look knows all. Give a field, a surface or a step no width, no margin, no border and no transform: draw in it, with `::before`, `::after`, a background or an inner shadow. A hit is quiet: at its field, thin, and gone in half a second. On, off and waiting must differ with no colour. An app with no instruments? Take the folder out: that is no fault.
+
+**The rule of the signature.** Your strongest trait is loud on a few parts (three or four, the large ones: card, sheet, tabs, an instrument) and speaks by small means on the others: an edge, a corner, a texture, a letter, the way it moves. The same motif on each part is wallpaper. A small control is never made large to show it: a switch is as large as a switch needs, in a target of 44 px.
+
+**Done when:** the check says 0 faults, also in WebKit; it does not say `tint`; and a person who sees three parts with no words can tell your sentence.

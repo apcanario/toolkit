@@ -6,20 +6,20 @@
 // One line per fault, then a summary. Exit 0: no fault. 1: faults. 2: it could not run.
 import { chromium, webkit } from '@playwright/test';
 import { execFile } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { cpus, tmpdir } from 'node:os';
 import { basename, dirname, extname, join, normalize, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { INSTRUMENTS, instrument, readInstruments } from './front-check-instruments.mjs';
-import { change, changed, cutInk, decode, edge, ink, mark, turned } from './front-check-pixels.mjs';
-import { AT, DRAWN, FOCUS_AREA, LARGE, ROUND, SCREEN, SHAPE, TEXT, grow, inClip, lineOf, noComments, places, read, said, snapper, whole } from './front-check-shared.mjs';
+import { WORDS, report } from './front-check-report.mjs';
+import { change, changed, decode, edge, mark, turned } from './front-check-pixels.mjs';
+import { AT, DRAWN, FOCUS_AREA, ROUND, SCREEN, SHAPE, grow, inClip, lineOf, noComments, places, read, said, snapper, weak, whole } from './front-check-shared.mjs';
 
 const run = promisify(execFile), UI = dirname(fileURLToPath(import.meta.url)), LIB = join(UI, 'lib');
 export const MODES = ['light', 'dark'];
 
 // ---- the numbers -----------------------------------------------------------------------------------------------------------------------
-const BLIND = 1.6;      // under this, words are not there
 const ICON_AREA = 20, MARK_AREA = 24, SLIDER_AREA = 60;
 const TINT = .6;        // when more than this part of all parts is that of one other look, it is a tint of it
 const ALIKE = .8;       // plan, part 1: two looks that share more than this part of the styles of a part are one look
@@ -286,19 +286,7 @@ async function look(tab, job) {
   const low = new Map();
   const worse = (what, state, r) => { const was = low.get(what) ?? Infinity; if (r > was * .75) return false; low.set(what, r); if (!/rest|opens|open$/.test(state)) low.set(what, was); return true; };
   const contrast = async (texts, clip, state) => {
-    const live = texts.filter(t => !t.off && t.rect.w > 2 && t.rect.h > 2);
-    if (!live.length) return;
-    // WebKit draws no line through the words of a button, so there is no bar to measure. Chromium measures them; here only words that nobody can read are told
-    if (!tab.cdp) {
-      const now = await tab.view('look', clip), none = await tab.view('bare', clip);
-      for (const t of live) { const r = cutInk(now, none, inClip(t.ink, clip), t.size); if (r < BLIND && worse(`${t.name} ${t.text}`, state, r)) say('contrast', `"${t.text}" cannot be read: ${said(r)}:1`, { state, element: t.name, box: t.rect }); }
-      return;
-    }
-    const bare = await tab.view('bare', clip), bars = await tab.view('bars', clip), cut = live.some(t => t.cut) && [await tab.view('look', clip), await tab.view('uncut', clip)];
-    for (const t of live) {
-      const r = t.cut ? cutInk(...cut, inClip(t.ink, clip), t.size) : ink(bars, bare, inClip(t.ink, clip)), need = t.large ? LARGE : TEXT;
-      if (r !== null && r < need - ROUND && worse(`${t.name} ${t.text}`, state, r)) say('contrast', `"${t.text}" has ${said(r)}:1, not ${need}:1`, { state, element: t.name, box: t.rect });
-    }
+    for (const { t, r, reason } of await weak(tab, texts, clip)) if (worse(`${t.name} ${t.text}`, state, r)) say('contrast', reason, { state, element: t.name, box: t.rect });
   };
   const shapes = async (at, img, clip, target, state) => {
     const box = inClip(at.box, clip), words = at.text.map(t => inClip(t.full, clip));
@@ -459,8 +447,8 @@ function merge(faults) {
   return [...lines.values()].map(({ modes, widths, at, ...f }) => ({ ...f, mode: modes.size ? [...modes].sort().reverse().join('+') : undefined, state: widths.length ? `${at ? `${at}, ` : ''}at ${widths.sort((a, b) => a - b).join(', ')} px` : f.state }));
 }
 
-/** `all`: what a look from outside needs that no test of this repo holds: the instruments, WebKit, the looks of this repo beside it. `page`: each fault gets its picture. */
-export async function check(folders, { parts: only, jobs = Math.min(8, Math.max(2, cpus().length)), siblings = true, modes = MODES, browser: given, all = false, page = false, webkit: safari = all } = {}) {
+/** `all`: what a look from outside needs that no test of this repo holds: the instruments, WebKit, the looks of this repo beside it. `page`: each fault gets its picture. `chrome: false`: WebKit alone, for a machine that has no other. */
+export async function check(folders, { parts: only, jobs = Math.min(8, Math.max(2, cpus().length)), siblings = true, modes = MODES, browser: given, all = false, page = false, webkit: safari = all, chrome = true } = {}) {
   const began = Date.now(), { parts: standard, faults } = contract(), known = [...standard, ...INSTRUMENTS], notes = [], wanted = only?.length ? only : all ? known : standard;
   if (only?.some(p => !known.includes(p))) throw new Error(`no such part: ${only.filter(p => !known.includes(p)).join(', ')}`);
   const parts = standard.filter(p => wanted.includes(p)), played = INSTRUMENTS.filter(p => wanted.includes(p));
@@ -478,12 +466,12 @@ export async function check(folders, { parts: only, jobs = Math.min(8, Math.max(
     const list = [], second = [];
     for (const front of [...fronts, ...others]) for (const part of parts) {
       if (front.broken.has(part) || !front.css) continue;
-      if (others.includes(front)) list.push({ front, part, mode: MODES[0], stylesOnly: true });
-      else for (const mode of modes) list.push({ front, part, mode, first: mode === MODES[0], page });
+      if (others.includes(front)) chrome && list.push({ front, part, mode: MODES[0], stylesOnly: true });
+      else if (chrome) for (const mode of modes) list.push({ front, part, mode, first: mode === MODES[0], page });
       if (!others.includes(front) && safari) second.push({ front, part, mode: MODES[0], first: true, page, engine: 'WebKit' });
     }
     for (const front of fronts) for (const part of played) if (front.played[part] && front.css) {
-      for (const mode of modes) list.push({ front, part, mode, first: mode === MODES[0], page, does: instrument });
+      if (chrome) for (const mode of modes) list.push({ front, part, mode, first: mode === MODES[0], page, does: instrument });
       if (safari) second.push({ front, part, mode: MODES[0], first: true, page, engine: 'WebKit', does: instrument });
     }
     // the long ones first, so that no worker ends alone
@@ -538,7 +526,7 @@ export async function check(folders, { parts: only, jobs = Math.min(8, Math.max(
   const order = f => [fronts.findIndex(x => x.look === f.look), f.part ? known.indexOf(f.part) : -1];
   const out = merge(kept).sort((a, b) => order(a)[0] - order(b)[0] || order(a)[1] - order(b)[1]);
   const portraits = page ? fronts.flatMap(front => [...parts, ...played].flatMap(part => modes.map(mode => ({ look: front.look, part, mode, png: results.get(`${front.folder} ${part} ${mode}`)?.portrait })))).filter(p => p.png) : undefined;
-  return { looks: fronts.map(f => f.look), parts: [...parts, ...played], faults: out, alike: shares, notes, ...page && { portraits, folders: Object.fromEntries(fronts.map(f => [f.look, f.folder])) }, seconds: (Date.now() - began) / 1000 };
+  return { looks: fronts.map(f => f.look), parts: [...parts, ...played.filter(p => fronts.some(f => f.played[p]))], faults: out, alike: shares, notes, ...page && { portraits, folders: Object.fromEntries(fronts.map(f => [f.look, f.folder])) }, seconds: (Date.now() - began) / 1000 };
 }
 
 /** Each look beside each other one. Most parts are those of one other look: that is a tint of it, in other colours or another face, and it is said one time and in words. */
@@ -561,19 +549,10 @@ function compare(fronts, others, parts, results, faults, notes, all) {
   return shares;
 }
 
-export async function peek(folder, part, does) {
-  const front = readFront(resolve(folder), [part].filter(p => !INSTRUMENTS.includes(p)), true), tmp = mkdtempSync(join(tmpdir(), 'front-check-')), browser = await chromium.launch(process.env.VERIFY_CHROMIUM ? { executablePath: process.env.VERIFY_CHROMIUM } : {});
-  readInstruments(front, INSTRUMENTS.filter(p => p === part), []);
-  await readTokens(front, tmp);
-  const tab = await Tab.open(browser);
-  await tab.load(front, part, 'light');
-  if (front.played[part]) await tab.do('size', 358, 374);
-  await does(tab); await browser.close();
-}
-
 /** Faults of today, each with a reason. A line that no longer comes is a fault too: so the list can only get shorter. */
-export function sift(faults, known, looks) {
-  const left = known.filter(k => looks.includes(k.look)), hit = new Set(), fresh = [];
+export function sift(faults, known, looks, parts) {
+  // a fault of a part that this run did not look at says nothing
+  const left = known.filter(k => looks.includes(k.look) && (!parts || !k.fault.split(' | ')[1] || parts.includes(k.fault.split(' | ')[1]))), hit = new Set(), fresh = [];
   for (const f of faults) { const k = left.find(k => k.fault === key(f)); if (k) hit.add(k); else fresh.push(f); }
   for (const k of left) if (!hit.has(k)) fresh.push({ look: k.look, rule: 'known', reason: `repaired: take "${k.fault}" out of the list` });
   return { fresh, known: faults.length - (fresh.length - left.filter(k => !hit.has(k)).length) };
@@ -581,16 +560,20 @@ export function sift(faults, known, looks) {
 
 async function main(args) {
   const value = name => { const i = args.indexOf(name); return i < 0 ? undefined : args.splice(i, 2)[1]; }, flag = name => { const i = args.indexOf(name); return i >= 0 && !!args.splice(i, 1); };
-  const json = flag('--json'), list = value('--known'), only = value('--part')?.split(','), jobs = value('--jobs');
-  if (!args.length || args.some(a => a.startsWith('--'))) { console.error('usage: node ui/front-check.mjs ui/fronts/<name>... [--part button,row] [--json] [--known <file>] [--jobs n]'); return 2; }
-  const result = await check(args.map(a => a.replace(/\/$/, '')), { parts: only, ...jobs && { jobs: +jobs } });
+  const json = flag('--json'), all = flag('--all'), list = value('--known'), only = value('--part')?.split(','), jobs = value('--jobs'), to = value('--page');
+  if (!args.length || args.some(a => a.startsWith('--'))) { console.error('usage: node ui/front-check.mjs <folder of a look>... [--all] [--part button,row] [--page <file>.html] [--json] [--known <file>] [--jobs n]\n  --all: a look from outside this repo. The instruments, WebKit and the looks of this repo beside it, and a page with a picture of each fault'); return 2; }
+  const folders = args.map(a => a.replace(/\/$/, '')), page = to ?? (all && !json ? `${basename(resolve(folders[0]))}-check.html` : null), result = await check(folders, { parts: only, all, page: !!page, ...jobs && { jobs: +jobs } });
   let known = 0;
-  if (list) { const file = JSON.parse(readFileSync(list, 'utf8')); ({ fresh: result.faults, known } = sift(result.faults, file.faults, result.looks)); result.known = known; }
-  if (json) console.log(JSON.stringify(result, null, 2));
+  if (list) { const file = JSON.parse(readFileSync(list, 'utf8')); ({ fresh: result.faults, known } = sift(result.faults, file.faults, result.looks, result.parts)); result.known = known; }
+  if (page) writeFileSync(page, report(result));
+  if (json) console.log(JSON.stringify(result, (key, v) => ['picture', 'portraits', 'folders', 'box', 'beside', 'face'].includes(key) ? undefined : v, 2));
   else {
     for (const f of result.faults) console.log(lineFor(f));
+    if (all && result.faults.length) console.log(`\nHow to repair\n${[...new Set(result.faults.map(f => f.rule))].map(r => `  ${r}: ${WORDS[r]?.[1] ?? ''}`).join('\n')}`);
+    for (const n of result.notes) console.log(`${result.faults.length ? '\n' : ''}note: ${n}`);
     const per = result.looks.map(l => `${l} ${result.faults.filter(f => f.look === l).length}`).join(', ');
     console.log(`${result.faults.length ? '\n' : ''}front check: ${result.looks.length} looks, ${result.parts.length} parts, 2 modes: ${result.faults.length} faults (${per})${list ? `, ${known} known` : ''}, ${result.seconds.toFixed(0)} s`);
+    if (page) console.log(`the pictures: ${resolve(page)}`);
   }
   return result.faults.length ? 1 : 0;
 }

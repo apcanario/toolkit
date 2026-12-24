@@ -1,0 +1,146 @@
+// front-check.mjs --all: a look from outside this repo. The starter passes; then one planted fault per rule, each with a picture and a repair in words, and no other fault beside it.
+// `cd ui && npx playwright test front-check-outside`. WebKit: lib-outside.spec.ts, for the job that has that browser.
+import { expect, test } from '@playwright/test';
+import { execFile } from 'node:child_process';
+import { cpSync, existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { check, lineFor, sift } from '../front-check.mjs';
+import { WORDS, report } from '../front-check-report.mjs';
+
+const STARTER = fileURLToPath(new URL('../concepts/starter', import.meta.url)), TOOL = fileURLToPath(new URL('../front-check.mjs', import.meta.url)), LIVE = fileURLToPath(new URL('../front-check-live.py', import.meta.url)), FONTS = fileURLToPath(new URL('../concepts/fantasy/fonts', import.meta.url));
+type Change = [file: string, from: string | RegExp | null, to: string]; // from null: a line more, or a new file
+const css = (from: string | RegExp | null, to: string): Change => ['components.css', from, to];
+const drawn = (name: string, from: string | RegExp | null, to: string): Change => [`instruments/${name}`, from, to];
+
+function copy(dir: string, changes: Change[], name = 'outside') {
+  const to = join(dir, name);
+  cpSync(STARTER, to, { recursive: true });
+  for (const [file, from, text] of changes) {
+    const path = join(to, file), was = existsSync(path) ? readFileSync(path, 'utf8') : '', now = from === null ? `${was}\n${text}\n` : was.replace(from, text);
+    expect(now, `the change of ${file} finds its place`).not.toBe(was);
+    writeFileSync(path, now);
+  }
+  return to;
+}
+const short = (f: any) => [f.rule, f.part, f.state].filter(Boolean).join(' / ');
+const NOT = (words: string, more = ''): Change => css(null, `${words} { ${more} }`);
+
+// [what is broken, the parts to look at, the changes, the faults that must come, one text that a line must have]
+const PLANTED: [string, string, Change[], string[], RegExp][] = [
+  // the instruments: the places and the gestures belong to the part
+  ['a field with a size of the look', 'handpan', [drawn('handpan.css', null, '.spot { width: 62px !important; height: 62px !important; }')], ['place / handpan / at 320 px', 'place / handpan / at 1000 px'], /is 62 px wide, not \d+/],
+  ['a surface in another place', 'touch-pad', [drawn('touch-pad.css', null, '.plate { margin: 24px 0 0 !important; }')], ['place / touch-pad / at 320, 1000 px'], /under its place/],
+  ['a field that moves under a finger', 'handpan', [drawn('handpan.css', null, '.spot[data-down] { margin-left: 5px !important; }')], ['place / handpan / down'], /under a finger .*px away/],
+  ['a drawing that takes the finger', 'queued-switch', [drawn('queued-switch.css', null, '.channel::after { content: ""; position: absolute; inset: 0 50% 0 0; z-index: 3; }')], ['hit size / queued-switch / at 320, 1000 px'], /lies over it and takes the finger/],
+  ['a loud hit', 'handpan', [drawn('handpan.css', null, '.spot[data-down]::after { content: ""; position: absolute; inset: -90px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 60%, transparent); }')], ['quiet / handpan / down', 'quiet / handpan / five fingers'], /far from its field/],
+  ['a hit that nobody sees', 'step-grid', [drawn('step-grid.css', /\.step\[data-down\].*\n/, '')], ['state / step-grid / down'], /does not see the finger/],
+  ['a value that nobody sees', 'dial', [drawn('dial.css', null, '.arc, .hand { display: none; }')], ['state / dial / value', 'state / dial / down'], /does not see the value/],
+  ['on is a colour alone', 'step-grid', [drawn('step-grid.css', /\.step\[aria-pressed="true"\]::before \{[^}]*\}/, '.step[aria-pressed="true"]::before { border-color: var(--accent); }'), drawn('step-grid.css', '.step[aria-pressed="true"] { color: var(--ground); font-weight: var(--strong); }', ''), drawn('step-grid.css', '.step[aria-pressed="true"][data-now]::after { background: var(--ground); }', '')], ['state / step-grid / off and on'], /with no colour the two are the same/],
+  ['what waits looks like what is on', 'queued-switch', [drawn('queued-switch.css', /\[data-waiting\] \.lamp::before.*\n/, '')], ['state / queued-switch / off and waits for on', 'state / queued-switch / on and waits for off'], /off, and off but waiting/],
+  ['an instrument that is off and does not say it', 'queued-switch', [drawn('queued-switch.css', /\.channel:has\(:disabled\).*\n/, '')], ['state / queued-switch / off'], /same as at rest/],
+  ['no focus mark on an instrument', 'touch-pad', [drawn('touch-pad.css', /\[data-focus\] > \.plate.*\n/, ''), drawn('touch-pad.css', /\[data-focus="x"\].*\n/, '')], ['focus / touch-pad / focus'], /no focus mark/],
+  ['a weak name on an instrument', 'handpan', [drawn('handpan.css', 'font-weight: 400; color: var(--soft);', 'font-weight: 400; color: var(--thin);')], ['contrast / handpan / rest'], /octave.*not 4\.5:1/],
+  ['a drawing that never rests', 'handpan', [drawn('handpan.js', 'duration: 400', 'iterations: Infinity, duration: 400')], ['motion / handpan / after a touch'], /does not come to rest/],
+  ['a hit that jumps, with less motion too', 'handpan', [drawn('handpan.js', '{ opacity: 1 }, { opacity: 0 }', "{ opacity: 1, transform: 'scale(.6)' }, { opacity: 0, transform: 'none' }")], ['motion / handpan / down'], /transform moves for 400 ms/],
+  ['a name of the library', 'dial', [drawn('dial.css', null, '.dial { --angle: 20deg; }')], ['library name / dial'], /--angle/],
+  ['a token with a name of the library', 'handpan', [['design/tokens.json', '"corner": {', '"size": { "$type": "string", "$value": "9px" }, "corner": {']], ['library name / handpan'], /token "size"/],
+  ['a colour that is no token', 'dial', [drawn('dial.css', '.name {', '.name { text-decoration-color: #ff0000;')], ['colour / dial'], /dial\.css:\d+ #ff0000/],
+  ['a place of the part that is missing', 'touch-pad', [drawn('touch-pad.html', '<span data-el="x-label" class="words"></span>', '')], ['missing / touch-pad'], /data-el="x-label"/],
+  ['an instrument that is the same by day and by night', 'fader,card', [drawn('dial.css', null, ':host([data-mode="dark"]) .one { --ground: white; --text: rgb(34 37 42); --accent: rgb(63 95 127); --line: rgb(125 130 138); --soft: rgb(91 93 97); --wash: rgb(235 235 236); --thin: rgb(196 199 202); background: white; color: rgb(34 37 42); }')], ['mode / fader / mode'], /one mode is not drawn/],
+  ['an instrument that does not start', 'handpan', [drawn('handpan.js', null, 'nothing.at.all();')], ['script / handpan'], /nothing is not defined/],
+  // the other way of reading, and other languages
+  ['a word that stays at the left', 'field', [css('.field { display: grid;', '.field { text-align: left; display: grid;')], ['right to left / field'], /"Day" stays at the left/],
+  ['an arrow that does not turn', 'pager', [css(/\.arrow:dir\(rtl\).*\n/, '')], ['right to left / pager'], /the way forward here/],
+  ['a slider that fills from the wrong side', 'slider', [css('.range:dir(rtl) { --way: to left; }', '')], ['right to left / slider'], /the finger drags it from the right/],
+  ['a mark in a control that stays at the right', 'switch', [css('.turn { display: flex;', '.turn { position: relative; } .rail { position: absolute; right: 0; } .turn { display: flex;')], ['right to left / switch'], /rail stays at the right/],
+  ['a sheet that stays at its side', 'sheet', [css('.sheet { position: fixed; inset: auto 0 0; width: min(100%, 480px);', '.sheet { position: fixed; left: 0; right: auto; bottom: 0; width: 320px;'), css('margin: 0 auto; padding: calc(4', 'margin: 0; padding: calc(4')], ['right to left / sheet'], /sheet\.sheet stays at the left/],
+  ['a row that has no room for long words', 'choice', [css('.wrap { display: flex; flex-wrap: wrap;', '.wrap { display: flex;')], ['long words / choice'], /is cut or goes/],
+  // the folder
+  ['a typeface with no licence', 'card', [], ['licence'], /"Inter" .*no licence beside it/],
+  ['a reserved name with no note', 'card', [css('font-family: "starter/Inter"; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2)', 'font-family: "starter/Marcellus"; font-weight: 600; src: url(fonts/marcellus-latin-400-normal.woff2)')], ['licence'], /keeps the name "Marcellus"/],
+  ['a colour whose spelling was changed and not its numbers', 'card', [['design/tokens.json', '"hex": "#3f5f7f"', '"hex": "#aa3300"']], ['token'], /accent says "#aa3300".*#3f5f7f/],
+];
+
+for (const [name, parts, changes, faults, line] of PLANTED) {
+  test(`planted: ${name}`, async ({ browser }, info) => {
+    const dir = copy(info.outputDir, changes);
+    if (name === 'a typeface with no licence') rmSync(join(dir, 'fonts/OFL-Inter.txt'));
+    if (name.startsWith('a reserved name')) { rmSync(join(dir, 'fonts/inter-latin-600-normal.woff2')); for (const f of ['marcellus-latin-400-normal.woff2', 'OFL-Marcellus.txt']) cpSync(join(FONTS, f), join(dir, 'fonts', f)); }
+    const found = await check([dir], { parts: parts.split(','), jobs: 1, browser, all: true, webkit: false, page: true, ...!faults.some(f => f.startsWith('mode')) && { modes: ['light'] } });
+    const lines = found.faults.map(lineFor).join('\n');
+    expect([...new Set(found.faults.map(short))].sort(), lines).toEqual([...new Set(faults)].sort());
+    expect(lines).toMatch(line);
+    // as a person sees it: a picture, what is wrong, and how to repair it
+    const page = report(found), cards = page.split('<article>').slice(1).map(c => c.split('</article>')[0]);
+    expect(cards).toHaveLength(found.faults.length);
+    for (const [i, f] of found.faults.entries()) {
+      if (f.rule !== 'script') expect(cards[i], `${lineFor(f)}: a picture, the lines of the file, or the face`).toMatch(/<img alt|<pre>|class="face"/);
+      expect(cards[i]).toContain(WORDS[f.rule][0]);
+      expect(WORDS[f.rule][1].length).toBeGreaterThan(20);
+    }
+    expect(page.replace(/data:[^"')]+/g, '')).not.toMatch(/(?:src|href)=["']?(?:https?:)?\/\//);
+  });
+}
+
+const FINE: [string, string, Change[]][] = [
+  ['a picture beside the words stays where it is', 'card', [['markup/card.html', '<article', '<i class="sun"></i><article'], NOT('.sun', 'position: absolute; right: 12px; top: 12px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent);')]],
+  ['a sign that is the same in each direction', 'button', [css('.play { width: 12px;', '.play { width: 12px; flex: none;')]],
+  ['a custom property of its own in a part, with a name of the library', 'button', [css('.key { position: relative;', '.key { --at: 1; position: relative;')]],
+  ['a colour in its short form', 'card', [['design/tokens.json', /"\$value": \{[^}]*"hex": "#3f5f7f" \}/, '"$value": "#3f5f7f"']]],
+  ['a line round the tile moves the places by its width', 'handpan', [NOT('.tile', 'border: 3px solid var(--line);')]],
+  ['a reserved name with its note', 'card', [css('font-family: "starter/Inter"; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2)', 'font-family: "starter/Marcellus"; font-weight: 600; src: url(fonts/marcellus-latin-400-normal.woff2)'), ['fonts/SOURCE.txt', null, 'Marcellus\nFrom https://fonts.example/marcellus, not changed.']]],
+];
+for (const [name, parts, changes] of FINE) test(`no false alarm: ${name}`, async ({ browser }, info) => {
+  const dir = copy(info.outputDir, changes);
+  if (name.startsWith('a reserved name')) { rmSync(join(dir, 'fonts/inter-latin-600-normal.woff2')); for (const f of ['marcellus-latin-400-normal.woff2', 'OFL-Marcellus.txt']) cpSync(join(FONTS, f), join(dir, 'fonts', f)); }
+  const { faults } = await check([dir], { parts: parts.split(','), jobs: 1, browser, all: true, webkit: false, modes: ['light'] });
+  expect(faults.map(lineFor)).toEqual([]);
+});
+
+const TINT: Change[] = [['design/tokens.json', /"\$value": \{[^}]*"hex": "#ffffff" \}/, '"$value": "#fdf3e3"'], ['design/tokens.json', /"\$value": \{[^}]*"hex": "#3f5f7f" \}/, '"$value": "#8a3b12"'], ['design/tokens.json', '\\"starter/Inter\\", system-ui, sans-serif', 'Georgia, serif'], css(/@font-face.*\n@font-face.*\n/, '')];
+test('a tint is named a tint, in words, against the looks of this repo; one that says so is no fault; a look of its own is none', async ({ browser }, info) => {
+  test.setTimeout(120_000);
+  const dir = copy(info.outputDir, TINT, 'autumn');
+  rmSync(join(dir, 'fonts'), { recursive: true });
+  const run = (folder: string) => check([folder], { browser, jobs: 4, modes: ['light'], all: true, webkit: false });
+  // the instruments have their own rules: without them the run is short
+  rmSync(join(dir, 'instruments'), { recursive: true });
+  const found = await run(dir), lines = found.faults.map(lineFor).join('\n');
+  expect(found.faults.map(short), lines).toEqual(['tint']);
+  expect(lines).toMatch(/this is a tint of starter, not a look of its own: 1[012] of 12 parts/);
+  expect(found.notes.join()).toMatch(/does not draw handpan/);
+  writeFileSync(join(dir, 'app.toml'), `tint_of = "starter"\n${readFileSync(join(dir, 'app.toml'), 'utf8')}`);
+  const said = await run(dir);
+  expect(said.faults.map(lineFor)).toEqual([]);
+  expect(said.notes.join()).toMatch(/autumn is a tint of starter: 1[012] of 12 parts/);
+});
+
+test('the starter: each part and each instrument that the board has, with no fault', async ({}, info) => {
+  test.setTimeout(120_000);
+  const order = JSON.parse(readFileSync(new URL('../gallery/board.json', import.meta.url), 'utf8'));
+  for (const name of order.instruments.filter((n: string) => existsSync(join(STARTER, 'instruments', `${n}.html`)))) expect(existsSync(join(STARTER, 'instruments', `${name}.html`))).toBe(true);
+  const { faults, notes } = await check([STARTER], { all: true, webkit: false });
+  expect(faults.map(lineFor)).toEqual([]);
+  // a part that came after the starter is told, and is no fault
+  expect(notes.filter(n => !/does not draw/.test(n))).toEqual([]);
+});
+
+test('the command on a folder far from this repo: a page beside the person, exit 1, the repairs in words; and the look live in one file', async ({}, info) => {
+  test.setTimeout(120_000);
+  const dir = copy(info.outputDir, [css(/\.arrow:dir\(rtl\).*\n/, '')], 'far');
+  const run = (file: string, ...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(file, args, { cwd: info.outputDir }, (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
+  const [bad, live] = await Promise.all([run(process.execPath, TOOL, dir, '--all', '--part', 'pager,dial'), run('python3', LIVE, dir)]);
+  expect(bad.code, bad.out).toBe(1);
+  expect(bad.out).toMatch(/How to repair\n {2}right to left: Say start and end/);
+  const page = readFileSync(join(info.outputDir, 'far-check.html'), 'utf8');
+  expect(page).toMatch(/<h1>far: 1 fault to repair<\/h1>/);
+  expect(live.code, live.out).toBe(0);
+  expect(readFileSync(join(info.outputDir, 'far-live.html'), 'utf8')).toMatch(/data-of="far"/);
+});
+
+test('the list of known faults says nothing about a part that the run did not look at', () => {
+  const line = { look: 'esc', fault: 'esc | handpan |  | off | state', reason: 'x' };
+  expect(sift([], [line], ['esc'], ['button']).fresh).toEqual([]);
+  expect(sift([], [line], ['esc'], ['button', 'handpan']).fresh).toHaveLength(1);
+});

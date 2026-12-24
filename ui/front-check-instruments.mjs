@@ -3,8 +3,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DRAWN, FOCUS_AREA, LARGE, ROUND, SHAPE, TEXT, grow, inClip, lineOf, noComments, places, read, said, snapper, whole } from './front-check-shared.mjs';
-import { change, changed, cutInk, greyed, ink } from './front-check-pixels.mjs';
+import { DRAWN, FOCUS_AREA, ROUND, SHAPE, grow, inClip, lineOf, noComments, places, read, said, snapper, weak, whole } from './front-check-shared.mjs';
+import { change, changed, greyed } from './front-check-pixels.mjs';
 
 const UI = dirname(fileURLToPath(import.meta.url)), LIB = join(UI, 'lib', 'instruments');
 /** The instruments that this repo has, in the order of the switchboard. */
@@ -89,11 +89,8 @@ export async function instrument(tab, job) {
   const box = await tab.do('cell'), clip = grow(box, 0), area = clip.width * clip.height, portrait = job.page ? (await tab.png(clip, 2)).toString('base64') : null, rest = await tab.shot(clip);
 
   // the words, on what is behind them
-  const live = (await tab.do('words')).filter(t => !t.off && t.rect.w > 2 && t.rect.h > 2), bare = await tab.view('bare', clip), bars = await tab.view('bars', clip), cut = live.some(t => t.cut) && [await tab.view('look', clip), await tab.view('uncut', clip)], told = new Set();
-  for (const t of live) {
-    const r = t.cut ? cutInk(...cut, inClip(t.ink, clip), t.size) : ink(bars, bare, inClip(t.ink, clip)), need = t.large ? LARGE : TEXT;
-    if (r !== null && r < need - ROUND && !told.has(t.name + need)) { told.add(t.name + need); say('contrast', `"${t.text}" has ${said(r)}:1, not ${need}:1`, { state: 'rest', element: t.name, box: t.rect }); }
-  }
+  const told = new Set();
+  for (const { t, reason } of await weak(tab, await tab.do('words'), clip)) if (!told.has(t.name + t.large)) { told.add(t.name + t.large); say('contrast', reason, { state: 'rest', element: t.name, box: t.rect }); }
   await snap();
 
   // the states: what the drawing says alone, with no colour
