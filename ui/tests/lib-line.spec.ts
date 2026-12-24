@@ -84,5 +84,5 @@ test('a box that gets its size later has the found line in the middle then, and 
   await open(page, 'line-in-place', { box: 'height: 300px; display: none', css: 'html { direction: rtl; } [data-el="line"][aria-current]::before { background: red; }' });
   await run(page, "part.parentElement.style.display = 'block'");
   await expect.poll(() => found(page).evaluate(l => { const b = l.closest('[data-el="scroll"]')!.getBoundingClientRect(), r = l.getBoundingClientRect(); return Math.round(Math.abs(r.top + r.height / 2 - b.top - b.height / 2)); })).toBeLessThan(2);
-  expect(await found(page).evaluate(l => [getComputedStyle(l, '::before').right, getComputedStyle(l, '::before').width, getComputedStyle(l).paddingRight])).toEqual(['0px', '5px', '16px']);
+  expect(await found(page).evaluate(l => [getComputedStyle(l, '::before').right, getComputedStyle(l, '::before').width, getComputedStyle(l).paddingRight])).toEqual(['0px', '12px', '23px']);
 });

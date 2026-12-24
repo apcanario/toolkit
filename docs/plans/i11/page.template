@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Library</title>
+<style>
+{{css}}
+{{faces}}
+</style>
+{{lib}}
+{{sheets}}
+</head>
+<body>
+<header><h1>Library</h1><div role="group" aria-label="Page"><select id="jump" aria-label="Go to a look">{{jumps}}</select><button id="dark" type="button" aria-pressed="false">Dark</button></div></header>
+<p class="how">Tap a link in the recipe and go back: you are where you left it. Type in the garden club, also words in quotes. Tap a small number in the answer. Ask for more of the log: the found line stays under your eye. Ask the helper again and stop it.</p>
+<main>
+{{body}}
+</main>
+<script>
+{{script}}
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 /* Where all of a line in place is, the same in each look: the lines, who and when over each, the found one with a line at its side, and under them the button for more. In a box with a height the lines scroll and the button stays; with none the page scrolls. A look draws the line at the side, the type and the button.
-   --line-side: how thick the line at the side of the found line is. */
-[data-part="line-in-place"][data-el="line-in-place"] { --line-side: 5px; position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; min-width: 0; padding: 0 !important; white-space: normal; overflow-wrap: anywhere; text-align: start; }
+   --line-side: how wide the place for the line at the side of the found line is; the line in it can be thinner. */
+[data-part="line-in-place"][data-el="line-in-place"] { --line-side: 12px; position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; min-width: 0; padding: 0 !important; white-space: normal; overflow-wrap: anywhere; text-align: start; }
 :where([data-part="line-in-place"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; }
 [data-part="line-in-place"] > [data-el="scroll"] { box-sizing: border-box; min-width: 0; min-height: 0; overflow: hidden auto; padding: 10px 12px calc(10px + var(--place-room, 0px)); }
 [data-part="line-in-place"] [data-el="lines"] { display: grid; }

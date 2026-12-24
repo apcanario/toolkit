@@ -3,7 +3,7 @@
 [data-el="stage"]:has(> [data-part="trail-reader"]) { --reader-high: 74%; --reader-wide: min(440px, 62%); position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; min-width: 0; padding: 0 !important; overflow: clip; white-space: normal; overflow-wrap: anywhere; text-align: start; }
 [data-el="stage"]:has(> [data-part="trail-reader"]) > [data-el="beside"] { box-sizing: border-box; min-width: 0; min-height: 0; height: 100%; overflow: hidden auto; }
 /* what the reader covers can be scrolled free of it */
-[data-el="stage"]:has(> [data-part="trail-reader"]:not([hidden])) > [data-el="beside"]::after { content: ""; display: block; height: var(--reader-high); }
+[data-el="stage"]:has(> [data-part="trail-reader"]:not([hidden])) > [data-el="beside"] { scroll-padding-block-end: var(--reader-high); &::after { content: ""; display: block; height: var(--reader-high); } }
 :where([data-part="trail-reader"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; }
 [data-part="trail-reader"][data-el="trail-reader"] { position: absolute; z-index: 1; inset: auto 0 0; box-sizing: border-box; height: var(--reader-high); min-width: 0; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); translate: 0 0; transition: translate .26s cubic-bezier(.2, .8, .2, 1), opacity .16s, display .26s allow-discrete; }
 [data-part="trail-reader"][data-el="trail-reader"][hidden] { translate: 0 100%; } @starting-style { [data-part="trail-reader"][data-el="trail-reader"]:not([hidden]) { translate: 0 100%; } }
@@ -19,7 +19,7 @@
   [data-part="trail-reader"][data-el="trail-reader"] { inset: 0 0 0 auto; inset-inline: auto 0; width: var(--reader-wide); height: 100%; }
   [data-part="trail-reader"][data-el="trail-reader"][hidden] { translate: 100% 0; } [data-part="trail-reader"][data-el="trail-reader"][hidden]:dir(rtl) { translate: -100% 0; }
   @starting-style { [data-part="trail-reader"][data-el="trail-reader"]:not([hidden]) { translate: 100% 0; } [data-part="trail-reader"][data-el="trail-reader"]:not([hidden]):dir(rtl) { translate: -100% 0; } }
-  [data-el="stage"] > [data-el="beside"]::after { display: none !important; }
+  [data-el="stage"]:has(> [data-part="trail-reader"]:not([hidden])) > [data-el="beside"] { scroll-padding-block-end: 0; &::after { display: none; } }
 }
 [data-part="trail-reader"]:dir(rtl) [data-el="back"] > * { scale: -1 1; }
 @media (prefers-reduced-motion: reduce) { [data-part="trail-reader"][data-el="trail-reader"] { translate: 0 0 !important; transition-property: opacity, display; } [data-part="trail-reader"][data-el="trail-reader"][hidden] { opacity: 0; } @starting-style { [data-part="trail-reader"][data-el="trail-reader"]:not([hidden]) { opacity: 0; } } }
