@@ -1,0 +1,20 @@
+diff --git a/guard/files/scripts/guard/guard.py b/guard/files/scripts/guard/guard.py
+index affbf31..c5624bc 100644
+--- a/guard/files/scripts/guard/guard.py
++++ b/guard/files/scripts/guard/guard.py
+@@ -240,6 +240,15 @@ def files_check():
+             bad.append(f"{name} is missing")
+         elif digest(path.read_bytes()) != want:
+             bad.append(f"{name} is not the toolkit's version")
++    for lock in map(pathlib.Path, git("ls-files", "lock.json", "**/lock.json").splitlines()):     # copies that take.py made
++        try:
++            taken = json.loads(read(lock) or "{}")
++        except ValueError:
++            continue
++        if isinstance(taken, dict) and taken.get("repo") == "apcanario/toolkit" and isinstance(taken.get("files"), dict):
++            bad += [f"{lock.parent.as_posix()}/{name} is not the file of its lock.json: change it in the toolkit and take it again"
++                    for name, want in taken["files"].items()
++                    if not (lock.parent / name).is_file() or digest((lock.parent / name).read_bytes()) != want]
+     for path in sorted(pathlib.Path(".github/workflows").glob("*.y*ml")):
+         if path.name not in ("gate.yml", "guard.yml"):
+             bad += [f"{path.as_posix()}: a job is also called '{n}'; give it another `name:`"

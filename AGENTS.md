@@ -19,6 +19,7 @@ Follow `system/pipeline/router.md` in `apcanario/personal-assistant-vault` when 
 - `media/` — stills (step F1) and motion capture (step F3)
 - `tokens/` — Design Tokens 2025.10 schema, extractor and builder (step G1)
 - `ui/` — component kit: components, token contract, token files, gallery (step G6)
+- `engines/` — small modules with no look that apps take by copy: the rules, the check, the engines (step EN)
 - `design/` — three drawn directions of a look, the lock of one, and the drift checks (steps P9, S11)
 - `lean/` — lean code report and budgets (step H1)
 - `workflows/` — reusable GitHub Actions templates (step B2)

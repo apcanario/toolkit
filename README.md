@@ -16,6 +16,7 @@ This repository is **public**. No private data, no content from the private vaul
 | `media/` | Media kit: stills (F1) and deterministic motion capture (F3) | Steps F1, F3 |
 | `tokens/` | Design Tokens 2025.10 subset, CSS extractor, contrast check and builder | Step G1 |
 | `ui/` | Component kit: ten components with no look, a contract of 93 tokens, token files, a gallery and a check | Step G6 |
+| `engines/` | Small modules with no look and no data that apps take by copy: the rules, their check, one interface test for the web and the phone file, `random` | Step EN |
 | `design/` | A design session from brief to locked look: three hand-drawn front folders beside each other, the lock of the winner, drift checks for the look, CSS, code and pictures, a Capacitor checklist | Steps P9, G7, S11 |
 | `lean/` | Lean code report tool and budgets for TypeScript and Python | Step H1 |
 | `workflows/` | Reusable GitHub Actions templates (deploy filter, nightly run, quarantine) | Step B2 |

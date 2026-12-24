@@ -1,0 +1,16 @@
+// The loose type check of an app of plain modules: copy to the root of the app and name the folders of its own code. How: gate/README.md, "The loose type check".
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "strict": false,
+    "noEmit": true,
+    "target": "es2024",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2024", "dom", "dom.iterable"],
+    "types": []
+  },
+  // the copies in lib/ and engines/ are named too: a script in an HTML file that imports them is not seen. Tests and tools need the types of Node and stay out
+  "include": ["*.js", "src/**/*.js", "engine/**/*.js", "engines/**/*.js", "lib/**/*.js"]
+}
