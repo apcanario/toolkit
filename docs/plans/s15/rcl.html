@@ -2919,7 +2919,7 @@ function tick(part, now) {
   if (!part.isConnected || !way.room) return void (way.last = 0);
   const gone = way.last ? Math.min(STALL, now - way.last) : 0;
   way.last = now;
-  way.p = still(part) ? way.at : clamp(way.p + (way.at ? 1 : -1) * gone / LONG, 0, 1);
+  way.p = clamp(way.p + (way.at ? 1 : -1) * gone / LONG, 0, 1);
   draw(part, way);
   if (way.p === way.at) { way.last = 0; write(named(part, 'said'), nameOf(balls(part)[way.at])); }
 }
