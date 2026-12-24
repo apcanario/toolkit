@@ -1,5 +1,5 @@
 {
-  "toolkit": "0.29.0",
+  "toolkit": "0.30.0",
   "files": {
     ".agent/board.py": "d338fe1815c4bf9aa896be0a6cd8f54bbd1b94ece3cfe295ea5bd1b3cb050535",
     ".agent/gate.py": "37e2568f35376b5b69b3fc79d05a7b3876cf8b13f2ad7d8d0e1436661150e3de",

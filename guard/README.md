@@ -47,8 +47,11 @@ The last line of `verify.sh` names it: `verify: OK, not run here: gitleaks, zizm
 - Packages: a new session has a clone and no packages. The session start says `packages missing: run ...`. When the tests then fail and their output names a missing package or program, `verify.sh` says the same and lets go, because the failure proves nothing. Each other failure is a failure.
 - zizmor asks GitHub only in Actions. In a session it runs with `--offline`: the token of a session gets a 401.
 
+## One machine
+Most repos have a `gate.yml` with one job, `gate` (`guard/gate-one.yml` here): one wait for a machine, one install. `install.py` chooses the file by the measured seconds in `.agent/gate.toml` (`gate/README.md`); no `gate.toml` or no numbers: one job. A new push stops it and starts at once. After a change of the job `gate` in one of the two files, change the other: a test compares their steps.
+
 ## The tests on more than one machine
-`gate.yml` has three jobs. The required check is `gate`, as before.
+For a repo whose tests are long enough, `gate.yml` has three jobs. The required check is `gate`, as before.
 | Job | What it does |
 |---|---|
 | `gate plan` | Asks `gate.py split` which steps this change needs, and if they are long enough for more than one machine (`gate/README.md`, with the settings of a repo) |
@@ -63,6 +66,7 @@ The verdict is green only when all of this is true (`split_verdict` in `guard.py
 `gate` has `if: always()`: GitHub counts a skipped required check as passed. Its last step is red when the verify step did not end green, for any reason.
 - Each machine makes the plan again after the install, too: a package script that writes a file which starts one more step makes it red.
 - GitHub makes the job `gate` only when the machines are done. "Re-run all jobs" on a commit that was green shows the old green until then, so that commit can be merged on its first result. A new push starts with no green.
+- A new push stops the plan and the machines of the old one: each has a group of its own. `gate` has none, and there is no group for the whole run: a stopped run still has to run `gate`, so it would hold the next run until that got a machine. The old `gate` may still use a machine for some seconds; nobody waits for it. When the new push needs no machines (only docs), the old ones run to their end.
 - "Re-run failed jobs" works: the machines that passed keep their result.
 - A test on any machine gets no token and none of the files that speak to the runner. On GitHub no ledger is read.
 - `.github/workflows/gate-selftest.yml` of the toolkit is this file, run in a made-up repo at each change of `guard/` or `gate/`. After a change of `gate.yml`: `python3 guard/selftest.py write`.
