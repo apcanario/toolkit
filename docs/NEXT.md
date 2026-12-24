@@ -6,6 +6,8 @@
 - The portfolio takes the board and the documentation again. rdr takes `radar.*` and `bloom.*` again, with no change of its own; esc takes `hidden-controls.js`, which has one line more than its own.
 - An app that calls `noThrow()` itself for a controlled part can take that call away; it does no harm.
 - In the middle of the thread a swipe still scrolls the years, 3,700 px in the diary of the documentation. Only at its two ends the page goes on.
+- Hidden controls: a swipe that begins on a free place scrolls the page and also sends the controls away. For an app of one screen, as esc, that is right; a page that scrolls wants the browser's click there, as radar and bloom have it now.
+- Two tests of the documentation ("the search finds each part", "with keys alone") and "a change of look costs only what one sees" of the switchboard are red on `restructure/TRAIN-3` at 8eddeac too.
 - The handpan holds a finger on its fields and between them, for it plays when the finger comes down. A page leaves a margin beside it.
 - In a WebKitGTK window a radar with no option hears a tap two times, for that browser sends the events of a mouse after a touch. It was so before.
 

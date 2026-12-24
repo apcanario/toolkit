@@ -50,6 +50,13 @@ const axe = async (page: Page) => {
 // ---- a finger on the live part: the page of a radar and of a bloom goes on under it ----
 test.describe('a phone', () => {
   test.use({ hasTouch: true });
+  test('thread: the day of an open year has its sign, its date and its name in one line, each beside the other', async ({ page }) => {
+    await page.goto(`${SITE}parts/thread.html`);
+    const year = page.locator('#played [data-year="2025"]'); await year.locator('[data-open]').click(); await expect(year.locator('[data-item]').nth(4)).toBeAttached(); await page.waitForTimeout(1500);
+    const rows = await year.locator('[data-item]').evaluateAll(all => all.map(row => { const r = row.getBoundingClientRect(), mid = (e: Element) => { const b = e.getBoundingClientRect(); return b.y + b.height / 2 - r.y - r.height / 2; }, [sign, day, name] = [...row.children], d = day.getBoundingClientRect(), n = name.getBoundingClientRect(); return { off: Math.max(...[sign, name].map(e => Math.abs(mid(e)))), apart: n.x - d.right, high: r.height }; }));
+    expect(rows.length).toBeGreaterThan(4);
+    for (const row of rows) { expect(row.off).toBeLessThanOrEqual(3); expect(row.apart).toBeGreaterThanOrEqual(4); expect(row.high).toBeGreaterThanOrEqual(44); }
+  });
   for (const part of ['radar', 'bloom']) test(`${part}: a swipe that begins on the live part scrolls the page, and a tap still acts`, async ({ page }) => {
     await page.goto(`${SITE}parts/${part}.html`);
     const at = () => page.evaluate(part => { const item = [...document.querySelector('#played')!.shadowRoot!.children][0], own = item.firstElementChild!.shadowRoot!.querySelector(`[data-part="${part}"]`)!, r = own.getBoundingClientRect(), s = own.querySelector('[data-el="surface"]')!; return { x: r.x + r.width / 2, y: r.y, wide: r.width, high: r.height, touch: getComputedStyle(s).touchAction, scroll: scrollY, state: [...own.querySelectorAll('button, input')].map((e: any) => e.ariaPressed ?? e.value).join() }; }, part);

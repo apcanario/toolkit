@@ -384,7 +384,8 @@ const watchNames = (page: Page) => page.evaluate(() => {
       if (!n.dataset.id) continue;
       const own: any = index.get(n.textContent), r = n.getBoundingClientRect(), far = (i: number) => { const X = s.x + midX + ball.x[i], Y = s.y + midY + ball.y[i]; return Math.hypot(Math.max(r.left - X, 0, X - r.right), Math.max(r.top - Y, 0, Y - r.bottom)); }, mark = (i: number) => ball.r[i] * 1.6 + 2;
       out.names++; now.set(own, [r.left - s.x - midX - ball.x[own], r.top - s.y - midY - ball.y[own]]);
-      for (let i = 0; i < ball.n; i++) if (i !== own && ball.z[i] > 0 && (ball.named[i] || ball.near[i]) && ball.alpha[i] > 0.05) { const d = far(i); if (d < mark(i) - 1) out.covers.push(`${n.textContent} on ${DATA.points[i].name}`); else if (own !== ball.chosen && (ball.chosen < 0 || ball.near[i]) && d < far(own)) out.other.push(`${n.textContent} at ${DATA.points[i].name}`); }
+      for (let i = 0; i < ball.n; i++) if (i !== own && ball.z[i] > 0 && (ball.named[i] || ball.near[i]) && ball.alpha[i] > 0.05 && (own !== ball.chosen || ball.near[i])) { const d = far(i); // what is chosen may cover a mark that the choice made dim
+        if (d < mark(i) - 1) out.covers.push(`${n.textContent} on ${DATA.points[i].name}`); else if (own !== ball.chosen && (ball.chosen < 0 || ball.near[i]) && d < far(own)) out.other.push(`${n.textContent} at ${DATA.points[i].name}`); }
     }
     // the letters of what is chosen are larger: with the choice its name has another place
     if (was === ball.chosen) for (const [i, [x, y]] of now) if (last.has(i)) { const [X, Y] = last.get(i), by = Math.hypot(x - X, y - Y); if (by > 4) out.jumps.push(`${DATA.points[i].name} ${by.toFixed(0)} px`); }
@@ -411,6 +412,18 @@ for (const [what, still] of [['', false], [', with less motion', true]] as const
   await good(page, 2, 'chosen');
   await w(page, 'sphere.select(part, null)'); await pause(page, 900);
   await good(page, 3, 'back');
+});
+
+test('the name of what is chosen goes one time at the most while its point flies to the front, and stands close to it then', async ({ page }) => {
+  await open(page, { width: 358, height: 360, data: GARDEN }); await pause(page, 3500);
+  await page.evaluate(() => { const { part } = window as any, box = part.querySelector('[data-el="names"]'); (window as any).seen = []; let was = false; const look = () => { requestAnimationFrame(look); const is = !!box.querySelector('[data-chosen]'); if (was && !is) (window as any).seen.push(part.dataset.chosen); was = is; }; requestAnimationFrame(look); });
+  for (const id of ['hazel', 'marjoram', 'fig', 'leek', 'oak', 'lily']) {
+    await page.evaluate(id => (window as any).sphere.select((window as any).part, id), id); await pause(page, 2600);
+    const far = await page.evaluate(id => { const { part, ball, DATA } = window as any, n = part.querySelector('[data-el="names"] > [data-chosen]'), r = n?.getBoundingClientRect(), s = part.querySelector('[data-el="stage"]').getBoundingClientRect(), i = DATA.points.findIndex((p: any) => p.id === id), X = s.x + s.width / 2 + ball.cx + ball.x[i], Y = s.y + s.height / 2 + ball.cy + ball.y[i]; return n?.textContent.toLowerCase() === id ? Math.hypot(Math.max(r.left - X, 0, X - r.right), Math.max(r.top - Y, 0, Y - r.bottom)) - ball.r[i] : 999; }, id);
+    expect(far, `${id}: px from its point`).toBeLessThan(30);
+  }
+  const gone = await w(page, 'seen') as string[];
+  for (const id of new Set(gone)) expect(gone.filter(g => g === id).length, id).toBe(1);
 });
 
 // ---- all looks, on the page ----

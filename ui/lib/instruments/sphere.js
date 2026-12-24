@@ -355,11 +355,12 @@ function* wrap(size, value, List) {
 
 // ---- one frame: the ball goes on, each point gets its place, the look draws, the names stand beside their points ----
 function step(w, now, dt, calm) {
+  const { q } = w;
   const held = [...hands.values()].filter(h => h.part === w.part).length;
   if (w.flight) {
     w.flight.at ??= now;
     const t = calm ? 1 : clamp((now - w.flight.at) / w.flight.long, 0, 1);
-    w.q = slerp(w.flight.from, w.flight.to, ease(t));
+    w.q = slerp(w.flight.from, w.flight.to, ease(t)); w.flight.part = t;
     if (t === 1) { w.flight = null; w.leapt = calm; }
   } else if (!held && Math.hypot(...w.v) > 2e-5 && !calm) {
     w.q = norm(times(times(axis(0, 1, 0, w.v[0] * dt * 60), axis(1, 0, 0, w.v[1] * dt * 60)), w.q));
@@ -368,6 +369,8 @@ function step(w, now, dt, calm) {
   // it turns by itself: not under a hand, not while the arrows are on it, not after a tap that said so
   w.turns = !calm && !w.rest && !held && w.over < 0 && !w.part.hasAttribute('data-focus') && w.part.dataset.turn !== 'off';
   if (w.turns && !w.flight) w.q = norm(times(axis(0, 1, 0, (w.chosen < 0 ? 0.05 : 0.012) * dt), w.q));
+  // how fast it goes, in radians in a second: in a fast ball no new name comes
+  w.pace = dt ? 2 * Math.acos(Math.min(1, Math.abs(q.reduce((n, v, i) => n + v * w.q[i], 0)))) / dt : 0;
   w.zoom = calm || Math.abs(w.goal - w.zoom) < 0.002 ? w.goal : w.zoom + (w.goal - w.zoom) * (1 - Math.exp(-dt * 3.2));
   const dim = +(w.chosen >= 0);
   w.dim = calm || Math.abs(dim - w.dim) < 0.01 ? dim : w.dim + (dim - w.dim) * (1 - Math.exp(-dt * 5));
@@ -426,7 +429,8 @@ function measure(w, list) {
   for (const t of tags) t.remove();
 }
 // where a name can stand, seen from its point: to the right, to the left, over it, under it, and at the four corners
-const SIDES = [[1, 0], [-1, 0], [0, -1], [0, 1], [0.8, -0.8], [0.8, 0.8], [-0.8, -0.8], [-0.8, 0.8]], RINGS = 5, FURTHER = 13; // the name of what is chosen has a colour of its own, so it may stand further away too: that many times round, px more each time
+const SIDES = [[1, 0], [-1, 0], [0, -1], [0, 1], [0.8, -0.8], [0.8, 0.8], [-0.8, -0.8], [-0.8, 0.8]], RINGS = 2, FURTHER = 13; // what must have a name can have it a little further away too: that many times round, px more each time
+const FAST = 0.6, ARRIVED = 0.8; // radians in a second: from there on no new name comes, for one that comes and goes in a moment is only unrest; the part of a flight after which the name of its point comes
 const REST = 500, SOON = 200; // ms that a name stays away before it comes back at another side, and the name of what is chosen: so it goes and comes, and never jumps
 /** The names beside their points. A name covers no other name and no mark: a point with a name, and while one is chosen the ends of its links. It keeps its side as long as there is room. When there is none it goes,
     and the names come in the order of their importance, so it is the less important one that goes. Gives back true while a name waits to come back. */
@@ -447,12 +451,15 @@ function name(w, held) {
   const marks = [];
   for (let i = 0; i < b.n; i++) if (b.z[i] > -0.03 && isIn(w, i) && (b.named[i] || b.near[i]) && b.r[i] > 0.05) marks.push(i, midX + b.x[i], midY + b.y[i], b.r[i] * 1.6 + 2);
   // the ends of the links stand close together, so a little less is enough there; and nobody reads a name at a mark that the choice made dim
-  const clear = w.chosen < 0 ? 5 : 2, covers = (i, x, y, wide, tall, more, dim = true) => {
-    // how far a place is from the box of the name; compared as squares, for this is asked a few thousand times in a frame
-    const far = (X, Y) => { const u = X < x ? x - X : X > x + wide ? X - x - wide : 0, v = Y < y ? y - Y : Y > y + tall ? Y - y - tall : 0; return u * u + v * v; }, own = b.z[i] > 0 && i !== w.chosen ? Math.sqrt(far(midX + b.x[i], midY + b.y[i])) : 0;
-    for (let k = 0; k < marks.length; k += 4) if (marks[k] !== i && (dim || b.near[marks[k]]) && far(marks[k + 1], marks[k + 2]) < (w.chosen < 0 || b.near[marks[k]] ? Math.max(marks[k + 3], own + clear) + more : marks[k + 3] + more / 2) ** 2) return true;
+  // how far a place is from the box of a name; as a square, for this is asked a few thousand times in a frame
+  const far2 = (X, Y, x, y, wide, tall) => { const u = X < x ? x - X : X > x + wide ? X - x - wide : 0, v = Y < y ? y - Y : Y > y + tall ? Y - y - tall : 0; return u * u + v * v; };
+  const clear = w.chosen < 0 ? 5 : 2, covers = (i, x, y, wide, tall, more, level = 0) => {
+    const far = (X, Y) => far2(X, Y, x, y, wide, tall), own = b.z[i] > 0 ? Math.sqrt(far(midX + b.x[i], midY + b.y[i])) : 0;
+    for (let k = 0; k < marks.length; k += 4) if (marks[k] !== i && (level === 0 || b.bright(marks[k])) && far(marks[k + 1], marks[k + 2]) < (level < 2 && b.bright(marks[k]) ? Math.max(marks[k + 3], own + clear) + more : marks[k + 3] + more / 2) ** 2) return true;
     return false;
   };
+  /** How much nearer a name stands to its own mark than to any other one, in px. */
+  const plain = (i, x, y, wide, tall) => { let other = Infinity; for (let k = 0; k < marks.length; k += 4) if (marks[k] !== i) other = Math.min(other, far2(marks[k + 1], marks[k + 2], x, y, wide, tall)); return Math.sqrt(other) - Math.sqrt(far2(midX + b.x[i], midY + b.y[i], x, y, wide, tall)); };
   // the name of what is chosen stands on the side to which fewer of its arcs go: the arcs have words too
   const from = w.chosen >= 0 ? w.chosen : tip, sum = b.links.reduce((n, l) => l.of === from && l.line ? n + Math.sign(b.x[l.i] - b.x[from]) : n, 0), lean = Math.abs(sum) > 0 ? sum : 0;
   // what the app keeps free: no name goes there
@@ -461,22 +468,30 @@ function name(w, held) {
   const words = new Set(), strong = b.links.filter(l => l.line), has = i => placed.some(p => p.i === i);
   let count = 0, waits = false;
   const size = i => i === w.chosen && w.large ? [w.large.wide, w.large.high] : [w.wide[i], high];
-  const at = (i, side) => { const [wide, tall] = size(i), [a, c] = SIDES[side % 8], r = b.r[i] + (i === w.chosen ? 15 : 6) + (side >> 3) * FURTHER; return [midX + b.x[i] + a * r - (a ? a < 0 && wide : wide / 2), midY + b.y[i] + c * r - (c ? c < 0 && tall : tall / 2)]; };
+  // the point that the arrows are at has a ring of 44 px round it
+  const ringed = part.hasAttribute('data-focus') ? w.active : -1, fast = rest ? w.pace : 0;
+  const at = (i, side) => { const [wide, tall] = size(i), [a, c] = SIDES[side % 8], r = Math.max(b.r[i] + (i === w.chosen ? 11 : 6), i === ringed ? 25 : 0) + (side >> 3) * FURTHER; return [midX + b.x[i] + a * r - (a ? a < 0 && wide : wide / 2), midY + b.y[i] + c * r - (c ? c < 0 && tall : tall / 2)]; };
   const inside = (x, y, wide, tall) => x >= 4 && x + wide <= W - 4 && y >= 2 && y + tall <= H - 2;
   const resting = (key, long = rest) => { const gone = w.gone.get(key); if (gone === undefined) return false; if (now - gone < long) return waits = true; w.gone.delete(key); return false; };
   // where the names of the last picture are now: a new one takes a side beside them when it can
   const old = [...w.tags.keys()].filter(i => w.sides.has(i)).map(i => { const [wide, tall] = size(i), [x, y] = at(i, w.sides.get(i)); return { i, x, y, wide, tall }; });
   /** A name beside its point, on the side where it was, or on one that is free, or not at all. */
   const beside = i => {
-    const [wide, tall] = size(i), last = w.sides.get(i), was = last > 7 && i !== w.chosen ? undefined : last, there = w.tags.has(i), put = (side, x, y) => { w.sides.set(i, side); placed.push({ i, x, y, wide, tall }); count++; };
-    const free = (side, more, dim) => { const [x, y] = at(i, side); return inside(x, y, wide, tall) && !meets(x, y, wide, tall) && !covers(i, x, y, wide, tall, more, dim); };
+    const [wide, tall] = size(i), last = w.sides.get(i), was = last > 7 && !must.has(i) ? undefined : last, there = w.tags.has(i), put = (side, x, y) => { w.sides.set(i, side); placed.push({ i, x, y, wide, tall }); count++; };
+    const free = (side, more, level) => { const [x, y] = at(i, side); return inside(x, y, wide, tall) && !meets(x, y, wide, tall) && !covers(i, x, y, wide, tall, more, level); };
     if (there && last !== undefined) { if (was !== undefined && free(was, 0)) return put(was, ...at(i, was)); if (rest && !must.has(i)) return; }
+    if (!there && (rest && w.flight && must.has(i) ? w.flight.part < ARRIVED : fast > FAST * (must.has(i) ? 2 : 1))) { waits = true; return; }
     if (resting(i, must.has(i) ? Math.min(rest, SOON) : rest)) return;
-    const first = w.arched && i === from && lean ? +(lean > 0) : was ?? 0, sides = [first, ...Array(i === w.chosen ? 8 * RINGS : 8).keys()], others = old.filter(p => p.i !== i);
-    let open = sides.filter(side => free(side, 4));
-    // what must be there can wait while it flies to the front: there it has room. Then it covers a mark that the choice has made dim before it covers a bright one
+    const first = w.arched && i === from && lean ? +(lean > 0) : was ?? 0, sides = [first, ...Array(must.has(i) ? 8 * RINGS : 8).keys()], others = old.filter(p => p.i !== i);
+    // what must be there has more than one try: over a mark that the choice made dim, then nearer to another bright mark than to its own, but never over a bright one
+    let open = [];
+    for (let level = 0; level < (must.has(i) ? 3 : 1) && !open.length; level++) {
+      if (level && there && was !== undefined && free(was, 0, level)) return put(was, ...at(i, was));
+      open = sides.filter(side => free(side, 4, level));
+    }
     if (!open.length && (!must.has(i) || w.flight)) return;
-    if (!open.length) { if (there && was !== undefined && free(was, 0, false)) return put(was, ...at(i, was)); open = sides.filter(side => free(side, 4, false)); }
+    // of more sides it takes the one that can be read best, but the one that the arcs leave free comes first
+    if (must.has(i) && !(w.arched && open[0] === first)) { const good = new Map(open.map(side => [side, plain(i, ...at(i, side), wide, tall)])); open.sort((a, c) => good.get(c) - good.get(a)); }
     let side = open.find(side => !meets(...at(i, side), wide, tall, others)) ?? open[0];
     if (side !== undefined) { if (!rest || !there) put(side, ...at(i, side)); return; }
     // it has no room: it stays in the stage, and over no other name
