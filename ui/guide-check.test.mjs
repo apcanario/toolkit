@@ -2,14 +2,14 @@
 // Rule 5 in a browser: tests/lib-guides.spec.ts.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { check, guides, KNOWN, LIB, line, needed } from './guide-check.mjs';
 
-const known = () => JSON.parse(readFileSync(KNOWN, 'utf8'));
+const REPO = fileURLToPath(new URL('..', import.meta.url)), known = () => JSON.parse(readFileSync(KNOWN, 'utf8'));
 
 test('the guides are clean', () => assert.deepEqual(check().faults.map(line), []));
 test('the list of known gaps is empty and stays empty: a new part brings its guide', () => assert.deepEqual(known().gaps, [], 'write its guide: ui/guide.md'));
@@ -20,6 +20,7 @@ function faults(plant) {
   const repo = mkdtempSync(join(tmpdir(), 'guide-')), lib = join(repo, 'ui/lib'), list = known();
   try {
     cpSync(LIB, lib, { recursive: true });
+    for (const { guide } of guides()) for (const { seen } of guide?.use_when ?? []) { const plan = seen.match(/^docs\/plans\/[^,]+/)?.[0]; if (plan) { mkdirSync(join(repo, 'docs/plans'), { recursive: true }); copyFileSync(join(REPO, plan), join(repo, plan)); } } // a guide can name a plan of this repo
     plant({
       list,
       edit: (file, change) => { const at = join(lib, file), value = JSON.parse(readFileSync(at, 'utf8')); writeFileSync(at, JSON.stringify(change(value) ?? value)); },

@@ -1,0 +1,14 @@
+{
+  "part": "bands",
+  "source": "https://github.com/apcanario/esc at 070c8f4, engine/main.js: buildPan() (the nine bands of the slide view and their listeners), flash(); style.css:55-57, :70",
+  "elements": { "bands": "any element with an aria-label; it is the part. data-still: less motion. data-ring: how long a hit is seen, in seconds", "field": "button, one for each note, high to low: the last one is the lowest and stands at the foot. value: what the app hears (data-value on an element that is no button). aria-keyshortcuts: a key that hits it while the focus is in the part", "note, octave": "optional: the words of a field: they are its name" },
+  "layout": "bands.css, the same in each look: the fields one over the other, as wide as the part, all of one height but the last, which is one and a half times as high. --bands-pad and --bands-gap: the edge and the gap, 10 px and 6 px. A field never moves, grows or shrinks",
+  "states": { "rest": "", "hit": "data-hit=\"hand\" on the field, or \"app\" for a note that the app plays, with --strength, 0 to 1. It goes after data-ring seconds of the part (1.4)", "down": "data-down on the field: a finger or a key is on it", "focus": "field:focus-visible", "off": "field:disabled, or aria-disabled=\"true\"" },
+  "events": { "partchange": "{ value, strength, by, item } in the task of the input, before the hit is shown; preventDefault() keeps it from the screen. by: hand (a finger comes down), slide (it comes into the next field), key or click (a screen reader). strength: .75 for all of them" },
+  "calls": { "play(part, value, strength)": "a note of the app itself: drawn, and no event", "wear(part, look)": "the drawing of a look: { hit(field, note, still) }; gives back off()", "fieldsOf(part), isStill(part)": "for a look" },
+  "keys": { "Tab": "one stop", "ArrowUp, ArrowRight": "the next note up", "ArrowDown, ArrowLeft": "the next note down", "Home, End": "the lowest, the highest", "Enter, Space": "hits; held it does not repeat" },
+  "sets": ["role=\"group\", when the app has no other", "tabindex of the fields", "--fields on the part", "data-hit and --strength, data-down"],
+  "controlled": "data-controlled: the library shows no hit and writes no role and no tabindex; the app calls play() in its listener, or later, at the time of its sound",
+  "front_draws": ["the material of the fields and of the strip, with no place and no size of its own", "a hit, quiet: at its field, thin, gone soon", "a note of the app, where it is another thing than a hand", "a finger that is down", "a focus mark with 3:1", "off", "all of it with less motion: nothing goes from place to place"],
+  "library_never": ["makes a sound or knows a note", "makes a node", "runs a frame", "hits one field two times in a row for one finger"]
+}

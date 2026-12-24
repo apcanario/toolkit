@@ -4,6 +4,7 @@ import { mount } from '/lib/core.js';
 
 const { part, bare, markup, front, lib, frame, modules, start } = JSON.parse(document.getElementById('data').textContent);
 for (const name of modules) await import(`/lib/${name}.js`);
+const refit = part === 'fit' ? (await import('/lib/fit.js')).fitAll : () => {};
 
 const sheetOf = css => { const s = new CSSStyleSheet(); s.replaceSync(css); return s; };
 const EVERY = '*, *::before, *::after, *::backdrop';
@@ -102,12 +103,16 @@ function words(from = cell) {
 const plain = ({ el, ...rest }) => rest;
 
 // ---- the states -----------------------------------------------------------------------------------------------------------------
-const PRESS = ['hover', 'focus', 'pressed'], BUTTON = [...PRESS, 'disabled', 'busy', 'on'];
+const PRESS = ['hover', 'focus', 'pressed'], BUTTON = [...PRESS, 'disabled', 'busy', 'on'], PLAIN_BUTTON = 'a button with no name';
 const TAKES = {
   button: { button: BUTTON }, choice: { item: [...PRESS, 'chosen', 'disabled'] }, switch: { switch: [...PRESS, 'on', 'disabled'] },
   slider: { input: ['focus', 'dragging', 'disabled', 'minimum', 'maximum'] }, tabs: { tab: [...PRESS, 'chosen', 'disabled'] },
   disclosure: { summary: [...PRESS, 'open'] }, pager: { step: [...PRESS, 'at an end'] },
-  field: { input: ['hover', 'focus', 'empty', 'not valid', 'disabled', 'read only'] }, row: { row: ['current'] }, card: {}, sheet: {}, toast: {},
+  field: { input: ['hover', 'focus', 'empty', 'not valid', 'disabled', 'read only'] }, row: { row: ['current'] }, card: {},
+  'slider-ticks': { input: ['focus', 'held', 'disabled', 'minimum', 'maximum'] }, 'tick-row': { 'tick-row': [...PRESS, 'done', 'disabled'] },
+  'edit-list': { name: ['focus'], up: [...PRESS, 'first'], down: [...PRESS, 'last'], remove: [...PRESS, 'disabled'], field: ['focus'], add: [...PRESS, 'disabled'] },
+  'grouped-list': { more: PRESS, [PLAIN_BUTTON]: PRESS }, 'long-press': { held: [...PRESS, 'disabled'] }, fit: { words: PRESS }, 'hidden-controls': { 'hidden-controls': ['hidden'], [PLAIN_BUTTON]: PRESS },
+  bands: { field: ['focus', 'hit', 'down', 'off'] }, 'breath-ring': { ring: ['runs', 'focus', 'pressed'] }, halo: { 'breath-ring': ['phase'] }, sheet: {}, toast: {},
 };
 const has = (el, name) => el.hasAttribute(name);
 const put = (el, name, value) => value === null ? el.removeAttribute(name) : el.setAttribute(name, value);
@@ -125,6 +130,8 @@ const APPLY = {
   on: el => turn(el, true), chosen: el => turn(el, true), current: el => { for (const o of all('[aria-current]')) put(o, 'aria-current', null); put(el, 'aria-current', true); }, open: el => { el.parentElement.open = true; },
   minimum: el => value(el, el.min), maximum: el => value(el, el.max),
   empty: el => { el.placeholder = el.value; el.value = ''; }, 'read only': el => { el.readOnly = true; },
+  held: el => put(el.closest('[data-part]'), 'data-held', ''), done: el => turn(el, true), first: el => put(el, 'aria-disabled', true), last: el => put(el, 'aria-disabled', true), hidden: el => put(el, 'data-hidden', ''),
+  hit: el => put(el, 'data-hit', 'hand'), down: el => put(el, 'data-down', ''), off: el => { el.disabled = true; }, runs: el => el.style.setProperty('--at', 1), phase: el => put(el, 'data-phase', 'in'),
   'not valid': () => { cell.querySelector('[data-el="error"]').hidden = false; },
 };
 const clear = el => {
@@ -132,7 +139,10 @@ const clear = el => {
   if ('disabled' in el) el.disabled = false;
   put(el, 'aria-busy', null);
   if (el.dataset.el === 'row') for (const o of all('[aria-current]')) put(o, 'aria-current', null);
-  if (el.dataset.el === 'step') put(el, 'aria-disabled', false);
+  if (['step', 'up', 'down'].includes(el.dataset.el)) put(el, 'aria-disabled', false);
+  for (const name of ['data-hidden', 'data-hit', 'data-down', 'data-phase']) put(el, name, null);
+  put(el.closest('[data-part]'), 'data-held', null);
+  if (el.dataset.el === 'ring') el.style.removeProperty('--at');
   if (el.dataset.el === 'summary') { for (const d of all('details')) d.open = false; }
   if (el.dataset.el === 'item' || el.dataset.el === 'tab' || el.dataset.el === 'switch' || has(el, 'aria-pressed')) turn(el, false);
   if (el.type === 'range') value(el, el.defaultValue);
@@ -143,15 +153,15 @@ let targets = [];
 /** The controls and rows that are drawn in different ways: one of each kind, with the states that it takes. */
 function find() {
   const kinds = new Map();
-  for (const el of over().querySelectorAll('[data-el]')) {
-    const own = TAKES[part]?.[el.dataset.el], button = part !== 'button' && el.dataset.part === 'button', text = part === 'sheet' && el.localName === 'input';
+  for (const el of over().querySelectorAll('[data-el], button:not([data-el])')) {
+    const own = TAKES[part]?.[el.dataset.el ?? PLAIN_BUTTON], button = part !== 'button' && el.dataset.part === 'button', text = part === 'sheet' && el.localName === 'input';
     let states = own ?? (button ? BUTTON : text ? ['focus'] : null);
     if (!states || !el.getClientRects().length) continue;
     // only an app that sets aria-pressed has a button that is on
     if (!own || part === 'button') states = states.filter(s => s !== 'on' || has(el, 'aria-pressed'));
     const kind = [el.closest('[data-part]')?.className, el.className, el.dataset.el, el.textContent.trim() ? 'words' : '', ...[...el.children].map(c => c.className)].join('|');
-    const old = kinds.get(kind);
-    if (!old || states.length > old.states.length) kinds.set(kind, { el, states });
+    const old = kinds.get(kind), ends = part === 'edit-list' && el.getAttribute('aria-disabled') === 'true'; // the first row has its button off: the one of the next row shows it at rest
+    if (!ends && (!old || states.length > old.states.length)) kinds.set(kind, { el, states });
   }
   targets = [...kinds.values()];
   return targets.map(({ el, states }, id) => ({ id, states, name: nameOf(el), disabled: !!el.disabled, ...about(el) }));
@@ -238,7 +248,7 @@ window.check = {
   still: on => { still = on; dressed(); },
   words: () => words(over()).map(plain),
   bareStyles: () => { root.adoptedStyleSheets = [LOOK[0], LOOK[1]]; const s = styles(); dressed(); return s; },
-  size: (w, h) => { Object.assign(host.style, { width: `${w}px`, height: `${h}px` }); },
+  size: (w, h) => { Object.assign(host.style, { width: `${w}px`, height: `${h}px` }); refit(root); },
   fits: () => fits(cell, cell),
   cell: () => box(cell),
   hiddenShown: () => all('[hidden], [data-el="note"]:not(:popover-open), dialog:not([open])').filter(el => el.getClientRects().length).map(nameOf),
@@ -263,6 +273,7 @@ window.check = {
   },
   errorMoves: () => { const input = cell.querySelector('[data-el="input"]'), error = cell.querySelector('[data-el="error"]'), was = box(input); error.hidden = false; const now = box(input), f = fits(cell, cell); error.hidden = true; return { px: Math.max(Math.abs(was.y - now.y), Math.abs(was.x - now.x)), fits: f }; },
   openEach: () => all('details').flatMap(d => { d.open = true; return fits(cell, cell); }),
+  openGroups: () => { const groups = all('[data-el="group"]'), turn = on => { for (const g of groups) { put(g, 'data-open', on ? '' : null); for (const r of g.querySelectorAll('[data-el="row"]')) { r.dataset.was ??= String(r.hidden); r.hidden = !on && r.dataset.was === 'true'; } const more = g.querySelector('[data-el="more"]'); more.dataset.was ??= String(more.hidden); more.hidden = on || more.dataset.was === 'true'; } }; turn(true); const f = fits(cell, cell); turn(false); return f; },
   range: () => { const el = cell.querySelector('[type="range"]'); value(el, el.max); const f = fits(cell, cell); value(el, el.defaultValue); return f; },
 };
 
