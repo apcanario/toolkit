@@ -1,0 +1,23 @@
+<link rel="stylesheet" href="./lib/lib.css">
+
+<button type="button" data-part="button" data-el="opener" data-toasts="said" data-text="Milk is off the list">Take milk off</button>
+<div data-part="toast" data-el="toast" id="said">
+<div data-el="note" popover="manual">
+<span data-el="text">Milk is off the list</span>
+<button type="button" data-part="button" data-el="action">Undo</button>
+<button type="button" data-part="button" data-el="close" aria-label="Close">×</button>
+</div>
+</div>
+<p>Milk, bread, tea</p>
+
+<script type="module">
+import './lib/button.js';
+import './lib/toast.js';
+import { mount } from './lib/core.js';
+
+const list = document.querySelector('[data-part="toast"] ~ p');
+document.querySelector('[data-toasts]').addEventListener('click', () => { list.textContent = 'Bread, tea'; });
+// why: "action" is the button of the note, "close" and "time" leave it as it is
+document.querySelector('[data-part="toast"]').addEventListener('partchange', e => { if (e.detail.why === 'action') list.textContent = 'Milk, bread, tea'; });
+mount(document);
+</script>

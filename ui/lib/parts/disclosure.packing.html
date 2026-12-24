@@ -1,0 +1,22 @@
+<link rel="stylesheet" href="./lib/lib.css">
+
+<details data-part="disclosure" data-el="disclosure" name="packing" open>
+<summary data-el="summary">Clothes, 2 to pack</summary>
+<div data-el="body"><label><input type="checkbox"> Rain coat</label> <label><input type="checkbox"> Socks</label></div>
+</details>
+<details data-part="disclosure" data-el="disclosure" name="packing">
+<summary data-el="summary">Papers, 2 to pack</summary>
+<div data-el="body"><label><input type="checkbox"> Ticket</label> <label><input type="checkbox"> Map</label></div>
+</details>
+
+<script type="module">
+import './lib/disclosure.js';
+import { mount } from './lib/core.js';
+
+for (const list of document.querySelectorAll('[data-part="disclosure"]')) {
+  // the first text of the summary: a look can have its own mark beside it
+  const words = [...list.querySelector('summary').childNodes].find(n => n.nodeType === 3 && n.data.trim()), name = words.data.split(',')[0];
+  list.addEventListener('change', () => { words.data = `${name}, ${list.querySelectorAll('input:not(:checked)').length || 'nothing'} to pack`; });
+}
+mount(document);
+</script>
