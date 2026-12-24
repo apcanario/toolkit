@@ -39,6 +39,8 @@ npm run check      # types, unit tests, the locks of the copies, the build, the 
 - No `enum`, no `namespace`, no `constructor(private x)`: Node and Vite only take the types away. An import of your own file says `.ts`.
 - A file that the page loads by a name in a text (`fetch('./x.json')`) must be in `public/`. Else it is not in the build: the page test finds it when it is loaded at the start; for one that comes after a tap, let a test tap.
 
+**The offline shell** (also of a page). It asks the network first and takes the kept file when there is none. A start that does not wait: `"shell": "cache"` at the top level of `package.json`. The app then opens from the phone, and a new build comes with the start after it.
+
 **One more engine, a newer one, another look.** From a clone of the toolkit on `main`, in the folder of the app:
 ```
 python3 <toolkit>/ui/take.py --engines pitch --into engines     # one more; those that are there come at the same commit
@@ -204,4 +206,4 @@ No tag is needed. A product is behind when `copier.yml` or `template/` changed a
 What only an app gets is in the folder `template/files/{% if kind == 'app' %}.{% endif %}/` (its name becomes `.`, or nothing). The folders with `site` and `engine` in their name do the same. A file that more kinds have, with small differences, is one `.jinja` file; one with large differences has a condition in its own name. What a kind does not get is in `_exclude` of `copier.yml`. **A change for one kind keeps the bytes of the others**: `docs/plans/tpl-2/same.sh` compares each kind with `main`. A new engine in `engines/`: its name in `copier.yml` and its line in `src/main.ts.jinja`; a test asks for both. A new look: its name in `copier.yml`.
 
 ## Tests
-`python3 -m unittest` in `template/` (`test_template.py` and `test_adopt.py`; the parts with a real product need `copier==9.19.1`; CI installs it; the test of a site installs `markdown` in its own folder).
+`python3 -m unittest` in `template/` (`test_template.py` and `test_adopt.py`), and `node --test template/shell.test.mjs` for the offline shell ( the parts with a real product need `copier==9.19.1`; CI installs it; the test of a site installs `markdown` in its own folder).

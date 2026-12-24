@@ -329,7 +329,8 @@ class Product(Scratch):
             self.assertIn(words, here)
         self.assertIn("<h1>Scratch Product</h1>", self.read("www/index.html"))
         self.assertIn("__VERSION__", self.read("tools/sw.js"))
-        self.assertNotIn("__VERSION__", self.read("dist/sw.js"))
+        self.assertNotRegex(self.read("dist/sw.js"), "__[A-Z]+__")
+        self.assertIn("'network' === 'cache'", self.read("dist/sw.js"))
         self.assertFalse((self.repo / ".github/workflows/full-nightly.yml").exists())
         self.sh(self.repo, "npm", "run", "shot")
         for theme in ("light", "dark"):
@@ -438,6 +439,11 @@ class App(Scratch):
         self.assertIn('class="planet"', self.read("index.html"))          # the drawing of rcl
         self.assertNotIn("www/", self.read("backlog/04-slice-1.md") + self.read("tools/icons.mjs") + self.read("AGENTS.md"))
         kept = json.loads(re.search(r"const FILES = (\[.*?\]);", self.read("dist/sw.js"))[1])
+        self.assertIn("'network' === 'cache'", self.read("dist/sw.js"))
+        self.change(self.repo, "package.json", '"private": true,', '"private": true,\n  "shell": "cache",')
+        self.sh(self.repo, "npm", "run", "build")
+        self.assertIn("'cache' === 'cache'", self.read("dist/sw.js"))
+        self.sh(self.repo, "git", "checkout", "package.json")
         built = {"./" + p.relative_to(self.repo / "dist").as_posix() for p in (self.repo / "dist").rglob("*") if p.is_file()}
         self.assertEqual({*kept, "./sw.js"}, {*built, "./"})
 

@@ -10,7 +10,7 @@ Date: 2026-12-24. The guide is `template/README.md`. This file has the facts of 
 | First visit of a site with no look | about 45 kB: page, CSS, scripts, two fonts, with no compression |
 | Rule pack | no finding in the plain style and in each of the ten looks: 7 pages, 5 widths, both themes |
 | Faults planted in a site, each found with its file | 15 |
-| Page and app, from `main` and from this step | the same bytes: 8 products, 275 files (`same.sh`) |
+| Page and app, from `main` and from this step | 8 products, 275 files: the same bytes, but for `tools/sw.js` and `tools/build.mjs` (`same.sh` names them) |
 | `copier update` on learning, portfolio, shomen-engine, esc, wado-ryu | one file changes, `.copier-answers.yml`: `_commit`, and `kind: page` is new |
 
 **The one new package:** `markdown` 3.11.4, BSD-3-Clause, 120 kB, no dependency. learning uses it too. Only the build needs it.
@@ -32,5 +32,5 @@ A real phone, GitHub Pages itself, a screen reader, Firefox, Windows. The full r
 ## The two readers
 Each made a site and an engine from the guide alone, in 5 and 6 minutes. The first was not stopped; it named seven gaps of the guide. The second was stopped one time: the line of the guide for a link to `/about/` was under 44 px. It also found that the gate of an engine did not see a changed Markdown example. All of it is repaired; no third reader tried it.
 
-## An idea, not done
-The offline shell of a page and of an app (`tools/sw.js`) deletes each store whose name begins with `shell-`. All sites of one account on GitHub Pages share one origin, so two apps delete each other's shell. The site has its folder in the name of its store. The old file kept its bytes in this step.
+## The offline shell of a page and of an app
+It deleted each store whose name begins with `shell-`, so two apps of one GitHub Pages account emptied each other (measured in step RLX-1). The new one is the one allowed exception from "the same bytes". The four tests of `template/shell.test.mjs` are red with the old file. A store with the old name goes only when it holds the first page of this app. An app that still has the old shell deletes only stores that begin with `shell-`, so the new names (`shell /<folder>/ <build>`) are safe from it. The network comes first, as before; `"shell": "cache"` is a choice.

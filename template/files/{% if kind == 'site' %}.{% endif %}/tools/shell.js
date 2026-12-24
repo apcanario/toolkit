@@ -5,7 +5,7 @@ const HOME = `site ${new URL(self.registration.scope).pathname} `;
 const SHELL = HOME + '__VERSION__', SEEN = HOME + 'seen';
 const FILES = __FILES__;
 
-self.addEventListener('install', e => e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
+self.addEventListener('install', e => e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith(HOME) && k !== SHELL && k !== SEEN).map(k => caches.delete(k))))
     .then(() => self.clients.claim())));
@@ -24,6 +24,8 @@ async function answer(e) {
   } catch {
     const kept = await caches.match(e.request, { ignoreSearch: true });
     if (kept) return kept;
-    return e.request.mode === 'navigate' ? Response.redirect(new URL('offline/', self.registration.scope)) : Response.error();
+    if (e.request.mode !== 'navigate') return Response.error();
+    const folder = e.request.url.split(/[?#]/)[0] + '/';                 // the address of a page without its slash
+    return Response.redirect(await caches.match(folder) ? folder : new URL('offline/', self.registration.scope));
   }
 }

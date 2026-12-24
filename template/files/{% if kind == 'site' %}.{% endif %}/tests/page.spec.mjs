@@ -40,6 +40,8 @@ test('a page that was open stays with no network, and another one says so', asyn
     await context.setOffline(true);
     await page.goto(here, { waitUntil: 'networkidle' });
     expect(await page.locator('body').innerText()).toBe(words);
+    await page.goto(here.replace(/\/$/, ''));
+    await expect(page).toHaveURL(here);
     await page.goto(site.origin + '/not-opened-yet/');
     await expect(page).toHaveURL(site.origin + '/offline/');
     await page.locator('.page-top a').first().click();
