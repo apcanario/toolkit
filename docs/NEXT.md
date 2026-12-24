@@ -1,5 +1,10 @@
 # Next
 
+**The template makes an app (2026-12-24, step TPL-1):** `copier copy ... -d kind=app`, `template/README.md`, "A new app". No release, no tag. Not started: the kinds "site of many pages" and "engine with no screen" (the second session: a value of `kind` in `copier.yml`, and a folder beside the one of the app in `template/files/`).
+- After the merge each repo with the template reads as behind in `drift/`: `copier.yml` changed. The update changes only its answers file.
+- A new engine in `engines/` needs its name in `copier.yml` and its line in `src/main.ts.jinja`; `template/test_template.py` is red until then.
+- Not seen: an app on a real phone, the Android build of an app.
+
 **The six engines of esc (2026-12-24, step EN2):** `engines/` now has `clock`, `sound-start`, `stage`, `haptics`, `pitch`, `wake-lock` beside `random`. No release, no tag.
 - esc: its lock names `random.js` only, so `--check` there names the other seven files. After the merge, from `main`: `python3 ui/take.py --engines clock sound-start stage haptics pitch wake-lock --into <esc>/engines`. Tried on a copy: only `lock.json` changes, and `--check` is green.
 - rdr can take six of them (not `random`). The sketch of the whole app is in esc: `docs/plans/esc-1/rdr.mjs`. Here: `docs/plans/en2/rdr.test.mjs`, which the CI does not run.
