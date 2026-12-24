@@ -1,0 +1,82 @@
+# From apcanario/toolkit template/. Publishes dist/ to GitHub Pages. Until Pages is switched on
+# (Settings > Pages > Source: GitHub Actions; a public repo on the free plan) it builds and stops there, green.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - 'design/**'
+      - 'portfolio/**'
+      - '.agent/**'
+      - '.agents/**'
+      - '.claude/**'
+      - 'backlog/**'
+      - 'scripts/guard/**'
+      - '.github/workflows/gate.yml'
+      - '.github/workflows/guard.yml'
+      - '.github/dependabot.yml'
+      - 'scripts/release/**'
+      - '.github/workflows/release.yml'
+      - '.copier-answers.yml'
+      # not '**/*.md': a page of modules/ is Markdown
+      - '*.md'
+      - 'src/**/*.md'
+      - 'tools/**/*.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      on: ${{ steps.pages.outputs.on }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Is Pages switched on?
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" > /dev/null 2>&1; then echo "on=true" >> "$GITHUB_OUTPUT"
+          else echo "on=false" >> "$GITHUB_OUTPUT"; echo "::notice::GitHub Pages is off: nothing is published"; fi
+      - run: npm ci
+      - run: pip install -r requirements.txt
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        if: steps.pages.outputs.on == 'true'
+        with:
+          path: dist
+  deploy:
+    needs: build
+    if: needs.build.outputs.on == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

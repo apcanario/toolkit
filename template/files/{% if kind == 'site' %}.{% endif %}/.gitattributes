@@ -1,0 +1,3 @@
+# The files from the toolkit keep their bytes on Windows too: their locks have a hash of each.
+lib/** -text
+look/** -text
