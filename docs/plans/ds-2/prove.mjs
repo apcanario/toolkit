@@ -69,7 +69,7 @@ const DOES = {
   slider: async p => { await p.locator('input').fill('30'); return await text(p, 'output') === '30 px' && await p.locator('p').evaluate(e => e.style.fontSize) === '30px'; },
   switch: async p => { await p.click('[value="buzz"]'); await p.click('[value="weekend"]'); return await text(p, 'p') === 'A reminder at nine, and the phone shakes.'; },
   tabs: async p => { await p.click('[value="week"]'); return await p.isVisible('#plan-week') && !await p.isVisible('#plan-day'); },
-  toast: async p => { await p.click(el('opener')); const off = await text(p, '#list'), seen = await p.isVisible(el('note')); await p.click(el('action')); return seen && off === 'Bread, tea' && await text(p, '#list') === 'Milk, bread, tea'; },
+  toast: async p => { await p.click(el('opener')); const off = await text(p, '#list'), seen = await p.isVisible(el('note')); await p.click(el('action')); return seen && off === 'Bread, tea' && await text(p, '#list') === 'Bread, tea, milk'; },
   dial: async p => { const loud = await drag(p, el('surface'), [0.5, 0.8], [0.5, 0.2], () => heard(p)); return loud && +(await p.inputValue('input')) > 60; },
   handpan: async p => { await p.click('[value="69"]'); return await heard(p); },
   meter: async p => { await p.click(el('button')); if (!await heard(p)) return false; const at = await p.locator('[data-part="meter"]').evaluate(e => +e.style.getPropertyValue('--peak')); return at > 0.5; },

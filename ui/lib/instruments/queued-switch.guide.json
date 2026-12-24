@@ -19,6 +19,7 @@
     "the clock stands still: then call bar(part) after the event, in a microtask, or the switch waits for ever",
     "the three words, data-words=\"Off|On|Next bar\", and a name for each switch",
     "a place with a height: 56 px and more for each switch",
+    "an end: stop the clock and the sound when the part leaves the page",
     "a sign of the clock near it, a light or a count, so that a person sees how long it takes"
   ],
   "words": [
@@ -26,11 +27,12 @@
     "the name is the voice: \"Bass\""
   ],
   "examples": [
-    { "name": "two voices that come in on the bar", "good": true, "markup": "queued-switch.voices.html", "why": "the first tap starts a count of four, and one hears that the voice comes on the one" },
+    { "name": "two voices that come in on the bar", "good": true, "markup": "queued-switch.voices.html", "why": "a click counts to the bar, and one hears that the voice comes on beat 1" },
     { "name": "settings that wait for Save", "good": false, "markup": "queued-switch.bad-save.html", "why": "the wait has no end that a person can see: these are boxes to tick in a form" }
   ],
   "access": [
     "each is a switch: a screen reader says what is on now, and that it waits",
+    "a second tap before the bar takes the wait back",
     "when it turns, the name and the new word are said, also when the focus is somewhere else",
     "waiting looks different from on and from off with no colour"
   ],

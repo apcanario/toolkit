@@ -5,6 +5,7 @@
 [data-el="step"] { box-shadow: inset 0 0 0 1px #999; background: none; color: inherit; }
 [data-el="step"][aria-pressed="true"] { background: #555; color: #fff; }
 [data-el="step"][data-now] { box-shadow: inset 0 -8px #e07000; }
+[data-el="button"][aria-pressed="true"] { font-weight: bold; outline: 2px solid; outline-offset: -2px; }
 </style>
 
 <div style="height: 360px">
@@ -14,7 +15,7 @@
 <div data-el="row"><span data-el="name">Bell</span><button data-el="step" type="button">1</button><button data-el="step" type="button" aria-pressed="true"></button><button data-el="step" type="button">2</button><button data-el="step" type="button" aria-pressed="true"></button><button data-el="step" type="button">3</button><button data-el="step" type="button" aria-pressed="true"></button><button data-el="step" type="button">4</button><button data-el="step" type="button" aria-pressed="true"></button></div>
 </div>
 </div>
-<button type="button" data-part="button" data-el="button" aria-pressed="false">Play</button>
+<button type="button" data-part="button" data-el="button" id="play" aria-pressed="false">Play</button>
 
 <script type="module">
 import './lib/button.js';
@@ -43,12 +44,13 @@ function step() {
   rows.forEach((row, r) => { if (row.querySelectorAll('[data-el="step"]')[at].getAttribute('aria-pressed') === 'true') strike(r); });
   at = (at + 1) % 8;
 }
-document.querySelector('[data-part="button"]').addEventListener('partchange', e => {
+document.querySelector('#play').addEventListener('partchange', e => {
   clearInterval(clock);
   clock = e.detail.on ? setInterval(step, 280) : 0;
   at = 0;
   if (e.detail.on) step(); else now(grid, null);
 });
+// a phone lets a page sound when a finger goes up, not when it comes down
 addEventListener('pointerup', () => sound?.resume());
 mount(document);
 </script>

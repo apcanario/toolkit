@@ -47,7 +47,7 @@ A part (`choice`), a form of a part that has its guide (`dial:fader`), a native 
 
 ## An example
 
-One file beside the guide, `<part>.<name>.html`: the styles that it needs, the markup, and one script that mounts it. It finds the library in `./lib/`, where `ui/take.py --into lib` puts it. It has each element that the contract does not call optional; a bad example too. An instrument needs a place with a height, and its first example makes a sound. Say why a bad example is bad in `why`, and let it be a mistake that people make.
+One file beside the guide, `<part>.<name>.html`: the styles that it needs, the markup, and one script that mounts it. It finds the library in `./lib/`, where `ui/take.py --into lib` puts it. It has each element that the contract does not call optional; a bad example too. An instrument needs a place with a height, and its first example makes a sound. It works on a page of its own. On a page with two parts one imports both and calls `mount(document)` one time: a second call throws. Say why a bad example is bad in `why`, and let it be a mistake that people make.
 
 ## The seven rules
 

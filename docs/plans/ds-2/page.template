@@ -12,7 +12,7 @@
 <body>
 <header><h1>The guides</h1><a href="#which">Which part?</a><button id="dark" type="button" aria-pressed="false">Dark</button></header>
 <main>
-<p class="how">Each part beside its first example, live in two looks. The instruments sound when you touch them.</p>
+<p class="how">Each part beside its first example, live in two looks. The instruments sound when you touch them. An example works on a page of its own; with two parts on a page, import both and call <code>mount(document)</code> one time.</p>
 {{body}}
 </main>
 <script>

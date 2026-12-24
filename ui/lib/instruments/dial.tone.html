@@ -4,15 +4,17 @@
 /* a look draws the knob. With no look these lines do: a frame, and a pointer that turns with the value */
 [data-el="surface"] { border: 2px solid; }
 [data-turn] { background: linear-gradient(currentColor, currentColor) 50% 8px / 4px 28px no-repeat; }
+[data-focus] [data-el="surface"] { outline: 3px solid; }
 </style>
 
 <div style="height: 240px">
 <div data-part="dial" data-el="dial" data-text="{value} %">
 <span data-el="label">Tone</span>
 <output data-el="value">40 %</output>
-<div data-el="surface"><i data-turn></i><input data-el="input" type="range" min="0" max="100" value="40"></div>
+<div data-el="surface"><i data-turn></i><input data-el="input" type="range" min="0" max="100" value="40" autocomplete="off"></div>
 </div>
 </div>
+<p>Drag it up and down. On a phone the first drag only wakes the sound.</p>
 
 <script type="module">
 import './lib/instruments/dial.js';

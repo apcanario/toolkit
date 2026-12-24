@@ -20,7 +20,7 @@
     "a native range with min, max, step and value",
     "its name: a label, or aria-label",
     "the words of the value: data-text=\"{value} %\", or the app writes the output",
-    "after a value that the app sets itself: sync(part) of core.js. The browser says nothing then"
+    "after a value that the app sets itself: sync(part) of core.js. The browser says nothing then, and it also puts old values in on the way back: call it in pageshow, or write autocomplete=\"off\""
   ],
   "words": [
     "the name is a noun: \"Background\", and not \"Set the background\"",

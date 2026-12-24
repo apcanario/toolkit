@@ -2,7 +2,9 @@
 <link rel="stylesheet" href="./lib/instruments/touch-pad.css">
 <style>
 /* a look draws the lanes and the fingers. With no look these lines do */
-[data-el="surface"] { border: 1px solid; }
+[data-el="surface"] { box-shadow: inset 0 0 0 1px; }
+[data-focus] [data-el="surface"] { outline: 3px solid; }
+[data-el="lane"][data-chosen] { text-decoration: underline; }
 [data-el="lane"] { border-top: 1px solid; }
 [data-el="lane"][data-hit] { background: #ccc; }
 [data-el="finger"][data-down] { position: absolute; left: calc(var(--x) * 100% - 24px); bottom: calc(var(--y) * 100% - 24px); width: 48px; height: 48px; border: 2px solid; border-radius: 50%; }

@@ -14,9 +14,10 @@
   ],
   "app_gives": [
     "the region, in the page from the start and empty of news: a screen reader hears only what comes into a region that it knows",
-    "the words: data-text on the opener, or toast(part, words, opener) in code",
+    "the words: data-text on the opener, which takes the place of what stands in the note, or toast(part, words, opener) in code",
     "one button for the action, and what it does: in the listener of partchange, when why is \"action\"",
     "another way to the same action. The note goes away, and some people read slowly",
+    "a tap on the opener that has nothing to do any more: the note comes again, for the library does not know your list",
     "--foot in the page, when something stands at its foot: the note stays clear of it"
   ],
   "words": [

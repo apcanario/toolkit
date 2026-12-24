@@ -18,9 +18,9 @@
     { "say": "a person draws a line, or moves a picture", "instead": "none", "why": "the pad knows where a finger is, and keeps no line" }
   ],
   "app_gives": [
-    "the sound: the library makes none. In the listener of partchange: down starts it, move changes it, up ends it, for each finger by its number",
+    "the sound: the library makes none. In the listener of partchange: down starts it, move changes it, up ends it, for each finger by its number. Stop all of them when the pad leaves the page",
     "two native ranges, x and y, each with a name and its limits",
-    "one element finger for each finger that the pad takes",
+    "one element finger for each finger that the pad takes: one more finger is not heard",
     "data-release: stay (the value stays), home (it goes back), none (a sound that ends with the finger)",
     "a place with a height: the surface fills it",
     "for lanes: the notes from low to high with data-value, and new lanes when the chord changes. A finger that is held stays where it is"

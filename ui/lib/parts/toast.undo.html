@@ -1,4 +1,8 @@
 <link rel="stylesheet" href="./lib/lib.css">
+<style>
+/* a look draws the note and says where it stands. With no look this line does */
+[data-el="note"] { inset: auto 16px 16px; margin: 0; }
+</style>
 
 <button type="button" data-part="button" data-el="opener" data-toasts="said" data-text="Milk is off the list">Take milk off</button>
 <div data-part="toast" data-el="toast" id="said">
@@ -8,7 +12,7 @@
 <button type="button" data-part="button" data-el="close" aria-label="Close">×</button>
 </div>
 </div>
-<p id="list">Milk, bread, tea</p>
+<p id="list">Bread, tea, milk</p>
 
 <script type="module">
 import './lib/button.js';
@@ -16,8 +20,13 @@ import './lib/toast.js';
 import { mount } from './lib/core.js';
 
 const list = document.querySelector('#list');
-document.querySelector('[data-toasts]').addEventListener('click', () => { list.textContent = 'Bread, tea'; });
+let before;
+document.querySelector('[data-toasts]').addEventListener('click', () => {
+  if (!list.textContent.includes(', milk')) return;
+  before = list.textContent;
+  list.textContent = before.replace(', milk', '');
+});
 // why: "action" is the button of the note, "close" and "time" leave it as it is
-document.querySelector('[data-part="toast"]').addEventListener('partchange', e => { if (e.detail.why === 'action') list.textContent = 'Milk, bread, tea'; });
+document.querySelector('[data-part="toast"]').addEventListener('partchange', e => { if (e.detail.why === 'action') list.textContent = before; });
 mount(document);
 </script>

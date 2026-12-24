@@ -19,6 +19,7 @@
     "data-beat: how many steps are one beat",
     "data-text, the name of a step for a screen reader: \"{row}, step {step}\"",
     "a place with a height: 44 px and more for each line, and on a phone eight steps take two lines for a row",
+    "an end: stop the clock when the part leaves the page",
     "a sound at the tap itself, when the clock stands still: a person wants to hear what they turned on"
   ],
   "words": [
