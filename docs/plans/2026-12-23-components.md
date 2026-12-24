@@ -267,3 +267,35 @@ What is decided, and is the same in each look:
 | eightbit | the house in the evening; a sill of light is now | `ui/concepts/eightbit/components.css`, "The slot", "Slider" | who lives there, or the blind; a sign up or down | `ui/concepts/eightbit/components.css:68` |
 
 (The commit of each app is in the first comment of the CSS.) To play: `docs/plans/i6/steps.html`, one song in 14 looks with a sound, and one week plan in three. `phone-day.jpg` and `phone-night.jpg` have all of them with a step that plays and two switches that wait, `*-beside-*.jpg` looks beside their models, `faults.txt` the planted faults.
+
+## The book parts in the 14 looks (step I10)
+
+**Four parts from the handbook of karate**: `glossary`, `picture-dictionary`, `film`, `language`, in `ui/lib/instruments/`. What a person meets in the handbook today, measured: `docs/plans/i10/cases.md`.
+
+What is decided, and is the same in each look:
+- The strip goes to a group and hides nothing; only the search hides. A group with nothing in it stays in its place and is off, so no target moves while one types.
+- The glossary and the picture dictionary have one head: the search, how many there are, the strip. The search is in view at the start.
+- A sign with two or three pictures is one sign. Its pictures stand in their order, the first one left or on top.
+- A film is asked for by a tap and by nothing else, and the words under it say so before the tap. With no network the place stays and the words say that.
+- A language is written in itself, never as a flag. The line that begins highest in the view is what stays.
+
+One CSS file for each look, `<look>/instruments/book.css`, no script. The rule of the review: a picture says a value or a state, or it goes. So no look has a motif here; the pictures are the signs and the film.
+
+| Look | What is its own | Where one reads (with no colour) |
+|---|---|---|
+| esc | a groove for the search, raised chips, italic names | the chip is full of light |
+| ram | a slot with a band in its hue for each group | a black block |
+| wado | the term large, in its own writing | a red pill, bold |
+| rdr | hairlines on the lattice, a plate of the plotter | a full square and a thick edge |
+| academy | the index of an atlas, a coloured pencil on what is found | the diamond |
+| rstr | the round machine; only signs and stills are printed | a thick edge |
+| rlx | pixel keys on the sand | a dark key with a white edge |
+| grv | the search is the dark window, the list a plate | a key in teal with an edge |
+| portfolio | heavy capitals over black rules | orange with a thick foot |
+| rcl | thin letters on hairlines | the red point |
+| minimal | one face in two sizes | a black block |
+| fantasy | slabs of stone; no serpent, no rope | the fire behind it, and a point |
+| scifi | panes of glass; no ring, no bracket | a brighter pane with a beam at its foot |
+| eightbit | signs on the wall; nobody looks out of a window | the lamp and a square |
+
+rstr, scifi and fantasy get new directions soon, so there it is the simplest honest drawing. To use all of them: `docs/plans/i10/book.html`. `day.jpg`, `night.jpg` and `large.jpg` beside it show them; `faults.txt` has the planted faults.

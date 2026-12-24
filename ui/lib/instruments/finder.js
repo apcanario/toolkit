@@ -101,6 +101,7 @@ export function spy(part) {
   const list = named(part, 'list'), items = itemsOf(part), s = strips.get(part);
   if (!items.length || !part.isConnected) return;
   const box = scroller(list, true), at = line(part) + 2, shown = [...list.children].filter(x => x.dataset.section && !x.hidden);
+  less(part, box);
   if (s.pinned && (Math.abs(box.scrollTop - s.pinned.top) > 2 || !shown.some(x => x.dataset.section === s.pinned.id))) s.pinned = null;
   let on = shown[0];
   for (const x of shown) if (topOf(x) <= at) on = x; else break;
@@ -113,11 +114,23 @@ function reveal(b) {
   const box = b.parentElement, r = b.getBoundingClientRect(), o = box.getBoundingClientRect(), x = r.left < o.left ? r.left - o.left - 24 : r.right > o.right ? r.right - o.right + 24 : 0, y = r.top < o.top ? r.top - o.top - 8 : r.bottom > o.bottom ? r.bottom - o.bottom + 8 : 0;
   if (x || y) box.scrollBy({ left: x, top: y, behavior: 'instant' });
 }
+const room = (part, px) => { const list = named(part, 'list'); if (px) list.style.setProperty('--finder-room', `${px}px`); else list.style.removeProperty('--finder-room'); };
+/** The room goes as a person scrolls away from it: never in view. */
+function less(part, box) {
+  const has = parseFloat(named(part, 'list').style.getPropertyValue('--finder-room')) || 0;
+  if (!has) return;
+  const needs = Math.max(0, Math.ceil(box.scrollTop + box.clientHeight - (box.scrollHeight - has)));
+  if (needs < has) room(part, needs);
+}
 /** Jump to a section: it comes to the line, and what one reads next begins at its name. */
 export function jump(part, id, focus = true) {
   const to = sectionOf(part, id);
   if (!to || to.hidden) return false;
+  // the last section is often shorter than the view: it gets the room under it that it needs to come to the line, and what stood over it does not stay in the picture
+  room(part, 0);
   bring(part, to);
+  const off = topOf(to) - line(part);
+  if (off > 1) { room(part, Math.ceil(off)); bring(part, to); }
   strips.get(part).pinned = { id, top: scroller(named(part, 'list'), true).scrollTop };
   if (focus) to.querySelector('[data-heading]')?.focus({ preventScroll: true });
   spy(part);

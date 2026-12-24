@@ -95,7 +95,7 @@ function start(part, by) {
     const url = new URL(w.url);
     // the tap was for the film, so the player begins at once
     if (url.protocol.startsWith('http') && !url.searchParams.has('autoplay')) url.searchParams.set('autoplay', '1');
-    Object.assign(film, { title: w.data.name, allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture', allowFullscreen: true, referrerPolicy: 'strict-origin-when-cross-origin', src: url.href });
+    Object.assign(film, { title: w.data.name, allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture', referrerPolicy: 'strict-origin-when-cross-origin', src: url.href });
     film.addEventListener('load', () => came(part, film), { once: true });
   }
   w.holds = film;

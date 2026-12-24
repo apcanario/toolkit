@@ -24,7 +24,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     expect(await page.locator('[data-to]').allTextContents()).toEqual(['Saws2', 'Planes6', 'Joints10']);
     await expect(page.getByRole('radio', { name: 'Groups' })).toBeChecked();
   });
-  for (const [name, box] of [['a box that scrolls', BOX], ['a page that scrolls', '']] as const) test(`in ${name}: a tap on a group goes to its name and hides nothing; the strip says where one reads, also after a scroll by hand and for the last group, which cannot reach the top`, async ({ page }) => {
+  for (const [name, box] of [['a box that scrolls', BOX], ['a page that scrolls', '']] as const) test(`in ${name}: a tap on a group goes to its name and hides nothing; the strip says where one reads, also after a scroll by hand; the last group, which is short, comes to the top too, and its empty room goes when one scrolls away`, async ({ page }) => {
     await open(page, 'glossary', { shadow, box });
     expect(await current(page)).toBe('saw');
     await to(page, 'plane').click();
@@ -34,8 +34,10 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     expect(await focused(page), 'what one reads next begins at the name').toBe('Planes');
     await to(page, 'joint').click();
     expect(await current(page)).toBe('joint');
+    expect(Math.abs(await under(page, '[data-section="joint"]'))).toBeLessThanOrEqual(2);
     await page.evaluate(() => { const list = (window as any).root.querySelector('[data-el="list"]'); (list.scrollHeight > list.clientHeight + 1 ? list : document.scrollingElement!).scrollTop = 0; });
     await expect.poll(() => current(page)).toBe('saw');
+    expect(await page.locator('[data-el="list"]').evaluate(l => (l as HTMLElement).style.getPropertyValue('--finder-room'))).toBe('');
     expect((await told(page)).map(t => t.phase + t.to)).toEqual(['goplane', 'gojoint']);
   });
   test('a search hides what does not fit, marks what does, says how many, and turns off the groups with nothing; the cross gives all back', async ({ page }) => {

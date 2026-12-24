@@ -127,13 +127,15 @@ def read_played(front: Path, names: list) -> dict:
     own, sheets, line = front / "instruments", {}, lambda path: re.sub(r"\s*\n\s*", "", path.read_text("utf-8"))
     for n in names:
         sheets[n] = next((f for c in (n, parts_of(front.parents[1], n)[0], BOOK) if (f := own / f"{c}.css").exists() and (own / f"{n}.html").exists()), None)
-    return {n: {"html": line(own / f"{n}.html"), "css": small(sheets[n].read_text("utf-8")), "js": (own / f"{n}.js").read_text("utf-8") if (own / f"{n}.js").exists() else ""}
+    return {n: {"html": line(own / f"{n}.html"), "css": small(for_document(sheets[n].read_text("utf-8"))[1]), "js": (own / f"{n}.js").read_text("utf-8") if (own / f"{n}.js").exists() else ""}
             for n in names if sheets[n]}
 
 
 def read_look(front: Path, parts: list, check: bool = True, played: list = ()) -> Look:
     tokens, app = tokens_css(front, check), tomllib.loads((front / "app.toml").read_text("utf-8"))
     faces, css = for_document((front / "components.css").read_text("utf-8"))
+    if (book := front / "instruments" / f"{BOOK}.css").exists() and any(played):  # a drawing can need a face of its own; it is of the document, as the others
+        faces += for_document(book.read_text("utf-8"))[0]
     markup = {p: re.sub(r"\s*\n\s*", "", (front / "markup" / f"{p}.html").read_text("utf-8")) for p in parts}
     return Look(front.name, app["name"], front, app, small(tokens + css), small(faces), markup, three(tokens, json.loads((front / "roles.json").read_text("utf-8"))), front.parent.name == "concepts", read_played(front, played))
 

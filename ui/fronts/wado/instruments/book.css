@@ -8,8 +8,10 @@
 .bk [data-to] { border: 1px solid var(--border-active); border-radius: 18px; background: color-mix(in srgb, var(--text-primary) 5%, transparent); font: 400 13.5px/18px var(--mono); } .bk [data-n] { font-size: 13px; }
 .bk :is([data-by][aria-checked="true"], [data-to][aria-current="true"], [data-to][aria-checked="true"]) { border-color: var(--lit); background: var(--lit); color: var(--on-accent); font-weight: 700; }
 .bk [data-to][aria-disabled="true"] { border-style: dashed; border-color: var(--text-dim); background: none; color: var(--text-secondary); text-decoration: line-through; }
+/* what goes under the head goes under a line */
+.bk :is([data-el="head"], [data-el="bar"]) { box-shadow: 0 1px 0 color-mix(in srgb, currentColor 26%, transparent); } @container (min-width: 680px) { .bk [data-el="head"] { box-shadow: none; } }
 /* The terms */
-.bk [data-heading] { font: 700 13px/20px var(--mono); color: var(--accent-ink); gap: 12px; } .bk [data-heading]::after { content: ""; flex: 1; height: 1px; background: var(--border-active); }
+.bk [data-heading] { font: 700 16px/22px var(--sans); gap: 12px; } .bk [data-heading]::after { content: ""; flex: 1; height: 1px; background: var(--border-active); }
 .bk [data-term] + [data-term] { border-top: 1px solid var(--border); } .bk dt { font: 400 23px/32px var(--kanji); } .bk [data-reading] { font-weight: 700; color: var(--accent-ink); } .bk [data-meaning] { color: var(--text-secondary); }
 .bk mark { background: #e9c46a; color: #111114; border-radius: 2px; }
 .bk :is([data-all], [data-el="after"], [data-play] > [data-sign], [data-play] > [data-word]) { background: var(--lit); color: var(--on-accent); font: 700 14px/1 var(--mono); } .bk :is([data-all], [data-el="after"]) { border-radius: 14px; }
@@ -26,4 +28,5 @@
 .bk [data-el="choices"] { gap: 6px; } .bk [data-el="page"] h2 { padding: 4px 0 6px; font: 700 25px/31px var(--sans); } .bk [data-el="page"] h3 { padding: 16px 0 2px; font: 700 13.5px/20px var(--mono); color: var(--accent-ink); } .bk [data-el="page"] p { font-size: 15.5px; line-height: 24px; color: var(--text-secondary); } .bk [data-el="page"] a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: var(--accent-ink); text-underline-offset: 4px; }
 /* A hand */
 .bk :is(button, a):active { filter: brightness(1.18); } .bk :is(button, a, input, [data-heading]):focus-visible { outline: 2.5px solid var(--accent-ink); outline-offset: -4px; } .bk :is([data-to][aria-current="true"], [data-to][aria-checked="true"], [data-by][aria-checked="true"], [data-all], [data-el="after"]):not([aria-disabled="true"]):focus-visible { outline-color: var(--on-accent); } .bk [data-play]:focus-visible { outline: 4px solid #f0eeeb; box-shadow: inset 0 0 0 7px #111114; }
+.bk [data-heading]:focus-visible { outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .bk * { transition: none !important; } }

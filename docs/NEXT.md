@@ -1,11 +1,22 @@
 # Next
 
+**The parts of a book (2026-12-24, step I10):** `ui/lib/instruments/{glossary,picture-dictionary,film,language}`, page `docs/plans/i10/book.html`. No pull request: the conductor brings the branch `restructure/I10` in a train.
+- Pedro opens the page on a phone: does he find a word, a sign and his place after a change of language, in each look?
+- **The handbook takes the four parts of a book** (`wado-ryu`, from the React source of its branch `restructure/W2`). `python3 <toolkit>/ui/take.py glossary picture-dictionary film language --into <its lib>`; each part is a `div` with the bare markup, made one time (`useRef`, `useEffect`), and `fill()` again when the language changes. React writes nothing in it.
+  - Glossary: `GLOSSARY` and `GLOSSARY_PT` become groups with an id and terms `{ id, term, meaning, group }` (`jp` is the term, `en` the meaning). The kanji can come later as `term`, then `jp` is the reading.
+  - Signs: `WKF_GESTURES` by sign and not by picture: `YAME (1/2)` and `(2/2)` are one sign with `pictures` in order. Write `looks` for each, in both languages. The pictures become files; they show a referee, so look at the rights of each.
+  - Film: `KATA_VIDEOS` and `KUMITE_VIDEOS` with `src` at youtube-nocookie.com, `page` at youtube.com, and a still as a file of the handbook, or none.
+  - Language: `setLang()` goes. In the listener of `change`: set `LANG` and draw with `flushSync`, so that the page is new before the listener ends; `changed` stores it. A group that is chosen is kept by its id.
+- Merge: with I7, I8 and I9 the lines `instruments` of `board.json`, `script()` and `read_played()` of `board_build.py`, `KINDS` of `board_instruments.js`, `ALL` and the count `[12, 1, 6]` of `board-instruments.spec.ts`, and `MADE` of `test_take.py` meet. Keep both sides, then build the pages again (`docs/plans/{s15,ds-2,i10}/build.py`, `board_build.py`).
+- `scroller()` of `finder.js` and `place.js` of I9 do the same thing: make them one when both are in `main`.
+- Weak: the faces of eightbit have no accents (á, ç, ü), so those letters come from another face. Repair it in `docs/plans/s16/eightbit_letters.py`.
+- Not seen: Safari and WebKit (not on the machine of this step), a real phone, a screen reader, a real player of a video host, right to left in the looks.
+
 **The guides (2026-12-24, steps DS-1 and DS-2):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-2/guides.html`, the table `docs/plans/ds-2/which.md`.
 - DS-3 (the site, in the portfolio) can start: it reads the guides, `which.md` and the first examples.
 - The list of known gaps is empty. A new part (I7, I8, I9) brings its guide, and another guide names it, or rule 7 is red. It also wants a line in `which.md` and a hand in `prove.mjs`. The branch of I7 has the guides of sphere and thread: the one that merges second does this.
 - After a change of a guide, or of the look of esc or ram: `python3 docs/plans/ds-2/build.py`, then `node docs/plans/ds-2/prove.mjs`. Neither is in the CI yet. For tabs and handpan also `python3 docs/plans/ds-1/build.py`, or `ui/test_guides.py` is red.
 - To repair in the guides of DS-1, with their page: `tabs`, second case: Sound and FX of rdr are no voices, write "one panel shows one group of settings at a time"; `handpan`, "the fields are choices of a form" sends to choice, and choice sends nothing with a form.
-- `ui/lib/README.md`, line 26, still says that only tabs and handpan have a guide.
 - Not seen: a real phone, a screen reader, the sound of the examples in Safari.
 
 **Faults of parts and looks, found while the guides were written (not repaired):**

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-24 — Step I10: glossary, picture dictionary, film in its place, language switch (no version)
+- Four parts from the handbook of karate, `ui/lib/instruments/{glossary,picture-dictionary,film,language}.js`, with layout, contract, bare markup, guide and examples, drawn in all 14 looks, light and dark: one file for each look, `<look>/instruments/book.css`. How to use them: `ui/lib/README.md`, "The parts of a book". What is decided: the last part of `docs/plans/2026-12-23-components.md`.
+- `finder.js` and `finder.css`: what the glossary and the picture dictionary share. `ui/take.py` brings the parts that a part imports (the change is the one of the branch of I9).
+- On the switchboard: four more tiles. A site that copies the board needs `board_book.js`, `board_build.py`, `board_instruments.js` and `board.json` together. A drawing can have an `@font-face` of its own in `book.css`.
+- `docs/plans/i10/book.html`: the page for the phone. `docs/plans/i10/cases.md`: what the handbook does today, measured. `docs/plans/i10/faults.mjs`: planted faults.
+- `docs/plans/ds-2/`: four needs and one pair more in `which.md`, and four hands in `prove.mjs`.
+- What an app does to take a part from this library in place of its own: `docs/NEXT.md`, "The handbook takes the four parts of a book".
+
 ## 2026-12-24 — Step DS-2: a guide for each part (no version)
 - 16 more guides: each of the 18 contracts has one. The list of known gaps is empty and stays empty, so rule 7 of `ui/guide-check.mjs` (another guide names the part) is a fault now. A guide with no contract is no longer counted by rule 7 too.
 - 35 new example files beside the guides. The first one of each works when it is copied, and that of an instrument sounds.

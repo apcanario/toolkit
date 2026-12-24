@@ -5,11 +5,13 @@
 .bk [data-el="search"] { border: var(--edge-width) solid var(--edge); border-radius: var(--radius); background: var(--well); color: inherit; font: 500 16px/1 var(--sans); } .bk ::placeholder { color: var(--ink-2); opacity: 1; font-weight: 400; }
 .bk [data-el="left"] { font: 400 13.5px/18px var(--caption); }
 .bk [data-by] { background: var(--inner); font: 500 14px/1 var(--sans); } .bk [data-by="group"] { border-radius: var(--radius) 0 0 var(--radius); } .bk [data-by="letter"] { border-radius: 0 var(--radius) var(--radius) 0; }
-.bk [data-to] { border-radius: var(--radius); background: var(--inner); font: 500 14.5px/18px var(--sans); } .bk [data-n] { font: 400 13px/18px var(--caption); }
+.bk [data-to] { border-radius: var(--radius); background: var(--inner); box-shadow: inset 0 0 0 1px var(--hair); font: 500 14.5px/18px var(--sans); } .bk [data-n] { font: 400 13px/18px var(--caption); }
 .bk :is([data-by][aria-checked="true"], [data-to][aria-current="true"], [data-to][aria-checked="true"]) { background: var(--on); box-shadow: inset 0 0 0 2.5px var(--ink); font-weight: 700; }
 .bk [data-to][aria-disabled="true"] { outline: 1.5px dashed var(--edge); outline-offset: -3px; color: var(--ink-2); text-decoration: line-through; }
+/* what goes under the head goes under a line */
+.bk :is([data-el="head"], [data-el="bar"]) { box-shadow: 0 1px 0 color-mix(in srgb, currentColor 26%, transparent); } @container (min-width: 680px) { .bk [data-el="head"] { box-shadow: none; } }
 /* The terms */
-.bk [data-heading] { font: 700 17px/22px var(--sans); } .bk [data-section] > dl { padding: 0 12px; border-radius: var(--radius-seg); background: var(--inner); } .bk [data-section] + [data-section] { margin-top: 8px; } .bk [data-term] + [data-term] { border-top: var(--edge-width) solid var(--hair); }
+.bk [data-heading] { font: 700 17px/22px var(--sans); } .bk [data-section] > dl { padding: 0 12px; border-radius: var(--radius-seg); background: var(--inner); } .bk [data-section]:not([hidden]) ~ [data-section] { margin-top: 8px; } .bk [data-term] + [data-term] { border-top: var(--edge-width) solid var(--hair); }
 .bk dt { font-weight: 700; font-size: 18px; line-height: 24px; } .bk [data-reading] { font: 400 14px/20px var(--caption); } .bk [data-meaning] { color: var(--ink-2); }
 .bk mark { background: var(--main); color: var(--on-main); border-radius: 3px; box-shadow: 0 0 0 1px var(--main); }
 .bk :is([data-all], [data-el="after"], [data-play] > [data-sign], [data-play] > [data-word]) { background: var(--main); color: var(--on-main); font: 700 15px/1 var(--sans); } .bk :is([data-all], [data-el="after"]) { border-radius: var(--radius-seg); }
@@ -26,4 +28,5 @@
 .bk [data-el="choices"] { gap: 6px; } .bk [data-el="page"] h2 { padding: 4px 0 6px; font: 700 25px/31px var(--sans); } .bk [data-el="page"] h3 { padding: 16px 0 2px; font: 700 15px/21px var(--sans); } .bk [data-el="page"] p { font-size: 15.5px; line-height: 24px; } .bk [data-el="page"] a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: inherit; text-underline-offset: 4px; }
 /* A hand */
 .bk :is(button, a):active { filter: brightness(.88); } .bk :is(button, a, input, [data-heading]):focus-visible { outline: 2.5px solid var(--ink); outline-offset: -5px; } .bk :is([data-all], [data-el="after"]):not([aria-disabled="true"]):focus-visible { outline-color: var(--on-main); } .bk :is([data-to][aria-current="true"], [data-to][aria-checked="true"], [data-by][aria-checked="true"]):focus-visible { outline-offset: -7px; } .bk [data-play]:focus-visible { outline: 4px solid #161616; box-shadow: inset 0 0 0 7px #F2EFE8; }
+.bk [data-heading]:focus-visible { outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .bk * { transition: none !important; } }

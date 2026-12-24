@@ -38,8 +38,9 @@ def page() -> str:
         cells = []
         for folder in (UI / f for f in folders if (UI / f / "instruments" / "book.css").exists()):
             name, css = WORDS.get(folder.name, folder.name), (folder / "components.css").read_text("utf-8")
-            head.append(pan.faces(folder, css))
-            sheets.append(f'<style media="not all" data-of="{folder.name}">{board.small(board.tokens_css(folder, True) + board.for_document(css)[1] + (folder / "instruments" / "book.css").read_text("utf-8"))}</style>')
+            drawn = (folder / "instruments" / "book.css").read_text("utf-8")
+            head.append(pan.faces(folder, css + board.for_document(drawn)[0]))
+            sheets.append(f'<style media="not all" data-of="{folder.name}">{board.small(board.tokens_css(folder, True) + board.for_document(css)[1] + board.for_document(drawn)[1])}</style>')
             cells.append(f'<article id="{folder.name}" aria-label="{name}"><h3>{name}</h3><div class="row">{"".join(host(folder, part, title) for part, title in PARTS)}</div></article>')
             jumps.append(f'<option value="{folder.name}">{name}</option>')
         if cells:

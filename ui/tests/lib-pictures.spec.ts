@@ -33,7 +33,10 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     expect(await after(page).boundingBox(), 'the button did not move').toEqual(a); expect(await page.locator('[data-el="stage"]').boundingBox()).toEqual(picture);
     expect(await page.locator('[data-el="stage"] img').evaluateAll(all => all.map(i => (i as HTMLImageElement).alt))).toEqual(['Picture 1 of 3. A lamp goes round', 'Picture 2 of 3', 'Picture 3 of 3']);
     expect(await page.locator('[data-el="stage"] [data-number]').allTextContents()).toEqual(['1', '2', '3']);
-    const seen = await page.locator('[data-el="stage"] img').evaluateAll(all => all.map(i => i.getBoundingClientRect().x)); expect(seen).toEqual([...seen].sort((x, y) => x - y));
+    const seen = () => page.locator('[data-el="stage"] img').evaluateAll(all => all.map(i => { const r = i.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y)]; })), high = await seen();
+    expect([new Set(high.map(p => p[0])).size, high.map(p => p[1])], 'square pictures on a phone: one under the other').toEqual([1, high.map(p => p[1]).sort((x, y) => x - y)]);
+    await page.setViewportSize({ width: 1000, height: 800 }); const wide = await seen(); expect([new Set(wide.map(p => p[1])).size, wide.map(p => p[0])], 'on a desk: side by side, the first at the left').toEqual([1, wide.map(p => p[0]).sort((x, y) => x - y)]);
+    await page.setViewportSize(PHONE);
     await after(page).click({ force: true }); await expect(name(page)).toHaveText('Help');
     await page.getByRole('button', { name: 'Close' }).click();
     await expect(large(page)).toBeHidden(); await expect.poll(() => focused(page)).toContain('Help'); await expect(sign(page, 'help')).toBeInViewport({ ratio: 0.9 });

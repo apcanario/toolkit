@@ -8,7 +8,7 @@ import { arrows, bring, button, escapes, fits, hay, jump, line, make, mark, read
 const PART = 'picture-dictionary', TYPING = 90, SWIPE = 48; // ms after the last letter; px that a finger goes to the side for the next one
 /** The English words. {n}, {all}, {text}, {name}, {at} and {of} are filled in; left, found and steps have the plural of the language. */
 export const WORDS = {
-  search: 'Name, meaning or what you see', left: { one: '{n} sign', other: '{n} signs' }, found: { one: '{n} of {all} signs', other: '{n} of {all} signs' }, none: 'Nothing for “{text}”', hint: 'Say what you see, in one word: circle, arm, line.', all: { one: 'Show the one sign', other: 'Show all {all} signs' },
+  search: 'Name or what you see', left: { one: '{n} sign', other: '{n} signs' }, found: { one: '{n} of {all} signs', other: '{n} of {all} signs' }, none: 'Nothing for “{text}”', hint: 'Say what you see, in one word: circle, arm, line.', all: { one: 'Show the one sign', other: 'Show all {all} signs' },
   empty: 'Empty the search', strip: 'Go to', to: '{name}, {n}', steps: { one: '{n} picture', other: '{n} pictures' }, step: 'Picture {at} of {of}', place: '{at} of {of}', close: 'Close', before: 'Back', after: 'Next',
 };
 const books = new WeakMap(); // part -> { signs, groups, words, text, open }
@@ -118,6 +118,9 @@ function view(w, sign) {
   const { part, words } = w, all = shown(w), list = all.includes(sign) ? all : w.signs, at = list.indexOf(sign), of = sign.pictures.length, stage = named(part, 'stage');
   w.open = sign.id;
   stage.style.setProperty('--pictures', of);
+  // some pictures stand side by side; on a high screen those that are not higher than wide stand one under the other, and are larger
+  const { naturalWidth: wide, naturalHeight: high } = sign.button.querySelector('img');
+  stage.toggleAttribute('data-stack', of > 1 && wide > 0 && high <= wide * 1.2);
   stage.style.removeProperty('--drag');
   stage.replaceChildren(...sign.pictures.map((src, i) => make('span', { plate: '' }, picture(src, of > 1 ? said(words.step, { at: i + 1, of }) + (i || !sign.looks ? '' : `. ${sign.looks}`) : sign.looks, true), of > 1 ? make('b', { number: '' }, w.number.format(i + 1)) : '')));
   for (const b of stage.querySelectorAll('[data-number]')) b.setAttribute('aria-hidden', 'true');
