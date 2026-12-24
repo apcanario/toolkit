@@ -68,6 +68,8 @@ An instrument that a look does not draw is a note and no fault.
 
 **WebKit.** One run by day. A fault that Chromium has too is told one time; the others begin with "in WebKit". Not looked at there: hover and pressed, less motion, and the exact contrast of words (only words that nobody can read). What it found first, in WebKitGTK 2.52: a rule like `.box:has(.error:not([hidden])) .hint` does not follow the change there, so the hint and the error lie on each other. `.box:has(> .error:not([hidden])) .hint` and `.hint:has(+ .error:not([hidden]))` do. With no WebKit on the machine the check says so and goes on. `docs/plans/ds-4/webkitgtk.mjs` runs it in the WebKit of Ubuntu.
 
+**The parts beside the board** (`ui/lib/README.md`): tick-row, edit-list and so on, the forms `slider-ticks` and `halo`, and the instruments bands and breath-ring. A look can leave one out, and then it is not looked at. Their tiles are 288 to 595 px wide. The list and the heights: `BESIDE` in `front-check.mjs`. scenes is a canvas and is not here.
+
 **Same on purpose.** A state that a look does not draw has a line in `app.toml`. The key is part and state, or part and `mode`. A focus mark cannot be left out. A line that nothing needs is a fault.
 
 ```toml

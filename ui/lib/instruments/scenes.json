@@ -1,0 +1,13 @@
+{
+  "part": "scenes",
+  "source": "https://github.com/apcanario/esc at 070c8f4, engine/visual.js: Visual (run, colours, draw). The six scenes and the bokeh there are drawings of esc, and stay in the app",
+  "elements": { "scenes": "a canvas with a size from CSS, or with a box that the app gives; it is the part" },
+  "layout": "none of the library: the place and the size of the canvas are the app's. Mostly it fills the screen behind the page",
+  "states": { "not shown": "it draws nothing; the last frame stays, and a look can fade it", "shown, live": "it draws as often as the stage allows", "shown, not live": "one still frame, and one more at each new size of the window", "a drawing was dropped": "its name is in `failed` of the result; what lies under the scenes is still drawn" },
+  "events": {},
+  "calls": { "scenes(canvas, how)": "how: { stage, read, drawings, under, fade, failed, scale, fps, box }. stage: the engine `stage` of the toolkit, which the app gives. read(): a new object for each frame, { name, colours, and what the drawings need }; colours are lists of numbers. drawings: { name: (g, frame) => … }. under: drawings that lie under each scene. fade: seconds from the old colours to the new, 2.5. failed(name, error): told one time. It gives back { run, draw, cut, stats, failed }, or null where there is no canvas to draw on", "run(shown, live)": "what the canvas does now", "draw(now)": "one frame at once: for a tool that records", "cut()": "the next colours come at once", "stats": "{ frames, ms, times }: the script time of the frames, for a measure" },
+  "sets": ["aria-hidden=\"true\", when the app wrote none", "w, h and c into the object of read(): the box in CSS pixels, and the colours of this frame"],
+  "controlled": "data-controlled changes nothing",
+  "front_draws": ["the drawings themselves: they are of one look, or of the app", "how the canvas comes and goes: a fade of its opacity"],
+  "library_never": ["has a drawing, a colour or a clock", "lets one drawing that throws stop the others, the page or the sound", "draws while it is not shown", "says anything to a screen reader"]
+}

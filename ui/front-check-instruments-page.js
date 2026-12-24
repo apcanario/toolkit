@@ -77,7 +77,7 @@ const set = (el, name, value) => { KEEP.push([el, name, el.getAttribute(name)]);
 const step = (on, now) => () => { const s = targets[5]; set(s, 'aria-pressed', on); set(s, 'data-now', now ? '' : null); return s; };
 const queued = (on, waits) => () => { const c = all('[data-el="channel"]')[0]; set(c.querySelector('[data-el="switch"]'), 'aria-checked', on); set(c, 'data-waiting', waits); set(c.querySelector('[data-el="words"]'), 'style', 'visibility: hidden'); return c; };
 // the library writes the mark of a beat, so the same step is told of another beat. The number is of the app, and it says it too
-const beat = steps => async () => { const s = targets[4], word = [...s.childNodes].find(n => n.nodeType === 3 && n.data.trim()) ?? beat.word; beat.word = word; set(s, 'aria-pressed', false); if (steps) set(part, 'data-beat', steps); if (word) word.data = steps ? '' : beat.text ??= word.data; await new Promise(done => setTimeout(done, 40)); return s; };
+const beat = steps => async () => { const s = targets[4], word = [...s.childNodes].find(n => n.nodeType === 3 && n.data.trim()) ?? beat.word; beat.word = word; set(s, 'aria-pressed', false); if (steps) set(part, 'data-beat', steps); if (word) { beat.text ??= word.data; word.data = steps ? '' : beat.text; } await new Promise(done => setTimeout(done, 40)); return s; };
 const SHOW = {
   'step-grid': { off: step(false), on: step(true), 'off, now': step(false, true), 'on, now': step(true, true), 'first of a beat': beat(null), 'inside a beat': beat('8') },
   'queued-switch': { off: queued(false, null), on: queued(true, null), 'waits for on': queued(false, 'on'), 'waits for off': queued(true, 'off') },

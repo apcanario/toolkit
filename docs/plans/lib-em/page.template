@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ten parts</title>
+<style>
+{{css}}
+{{faces}}
+</style>
+</head>
+<body>
+<header>
+<h1>Ten parts</h1>
+<div class="tools"><label>Look <select id="look">{{looks}}</select></label><label>Part <select id="part">{{parts}}</select></label><button id="dark" type="button" aria-pressed="false">Dark</button><button id="sound" type="button" aria-pressed="false">Sound</button></div>
+</header>
+<main id="list"><p>This page needs JavaScript.</p></main>
+<script type="application/json" id="data">{{data}}</script>
+<script>
+{{script}}
+</script>
+</body>
+</html>

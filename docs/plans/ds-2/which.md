@@ -19,6 +19,10 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | sets two levels with one finger | touch-pad |
 | plays notes of a chord by sliding over lanes | touch-pad:harmony-pad |
 | hits the notes of one scale | handpan |
+| plays runs of one scale with a finger that slides | bands |
+| follows a breath: in, hold, out | breath-ring |
+| looks at a slow picture that fills the screen | scenes |
+| looks at what is under the controls | hidden-controls |
 | draws what comes when, in rows of steps | step-grid |
 | sees how loud it is | meter |
 | turns places of a loop on and off, and sees what passes them | radar |
@@ -38,6 +42,12 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | sees who does what, and how hard it is for each | role-rows |
 | makes a long list short with several conditions at the same time | facets |
 | sees where they stand on a way of stages, and what the next one asks | ladder |
+| ticks off what is done | tick-row |
+| looks for the newest lines of some groups | grouped-list |
+| keeps a list of names: writes, moves, takes out | edit-list |
+| wants a second, rarer action on a thing that a tap already uses | long-press |
+| reads a name that another person wrote, in a place of a fixed width | fit |
+| sets a level and feels how far it went | slider:ticks |
 
 ## Two that look alike
 
@@ -65,6 +75,12 @@ Ask the question. The first answer is the part at the left.
 | step-grid, radar | Does each row have its own steps? | step-grid | radar: one ring of marks for all, and each thing turns at its own speed |
 | meter, strip | Is it one level? | meter | strip: some values on one scale, and which steps of it are right now |
 | bloom, strip | Must one see where the values go next? | bloom | strip: only now counts |
+| tick-row, switch | Is it a thing to do, and over then? | tick-row: "Send the letter" | switch: a setting that works from now on |
+| edit-list, tick-row | Does a person change the names or the order? | edit-list | tick-row: one tap says that it is done |
+| grouped-list, disclosure | Are the first lines always in sight? | grouped-list | disclosure: closed, it shows nothing of the list |
+| hidden-controls, sheet | Do the controls go away while nobody touches them? | hidden-controls: a touch anywhere brings them back | sheet: it waits until it is closed |
+| bands, handpan | Does the finger slide over the notes? | bands: wide fields, low at the foot | handpan: single hits, in the places of the real one |
+| breath-ring, meter | Does a person follow it? | breath-ring: it says "in" and "out" | meter: it shows how loud it is |
 | handpan, touch-pad | Is each place one note with a name? | handpan | touch-pad: the pitch goes smoothly, or a finger holds two values |
 | task-cards, disclosure | Does each one have steps, a length or a level? | task-cards: it says them while it is closed | disclosure: one text that folds |
 | task-cards, ladder | Is any order right? | task-cards | ladder: one comes after the other, and a person stands on one of them |

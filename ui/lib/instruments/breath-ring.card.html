@@ -1,0 +1,26 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/breath-ring.css">
+
+<style>[data-part="breath-ring"] [data-el="ring"] { border: 2px solid; background: none; } [data-part="breath-ring"] { font: 1.5rem/1.2 system-ui; }</style>
+<div style="height: 360px; container-type: size">
+<div data-part="breath-ring" data-el="breath-ring">
+<button type="button" data-el="ring" aria-label="Stop"></button>
+<b data-el="word" aria-live="polite">in</b>
+<span data-el="text">Unwind · 4:32 left</span>
+</div>
+</div>
+
+<script type="module">
+import { follow } from './lib/instruments/breath-ring.js';
+import { mount } from './lib/core.js';
+
+// the clock of the app: four seconds in, six out, for five minutes
+const part = document.querySelector('[data-part="breath-ring"]'), began = performance.now();
+follow(part, () => {
+  const t = (performance.now() - began) / 1000, at = t % 10, left = Math.max(0, 300 - t);
+  if (!left) return { text: 'Unwind' };
+  return { at: at < 4 ? at / 4 : 1 - (at - 4) / 6, key: `${Math.floor(t / 10)}:${at < 4 ? 0 : 1}`, word: at < 4 ? 'in' : 'out', text: `Unwind · ${Math.floor(left / 60)}:${String(Math.ceil(left % 60) % 60).padStart(2, '0')} left`, run: 1 };
+});
+part.addEventListener('partchange', () => navigator.vibrate?.(15));
+mount(document);
+</script>

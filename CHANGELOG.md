@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-24 — Step LIB-EM: ten parts of esc and ram, in all 14 looks (no version)
+- New in `ui/lib/`: `tick-row`, `edit-list`, `grouped-list`, `long-press`, `fit`, `hidden-controls`, and the instruments `bands`, `breath-ring` (with its small form `halo`) and `scenes`. Each has its contract, bare markup, guide and a bad example. The behaviour is that of the apps byte for byte, but for `fit`.
+- **`slider.js` has ticks as an option**, `data-ticks="10"`: `partchange` with `tick`, `from`, `value`, and `data-held` while a finger is on it. A slider with no `data-ticks` sends nothing and gets no new attribute.
+- **`fit.js` repaired:** `scrollWidth` is a whole number, so words that were a part of a pixel too wide "fitted", and the browser cut them with three dots: in 26 of 240 cases in the look of ram (two names, 120 widths).
+- `handpan.css`: `data-room="none"` on the part gives a pan as large as its box, for an app with a stage of its own. Without it nothing changes.
+- Each look draws them in `extra.css`, `markup/<part>.html` and `instruments/`. They are not on the switchboard: its twelve tiles have a fixed layout. To play: `docs/plans/lib-em/ten.html`.
+- `ui/front-check.mjs` looks at them too, as at the others; a look can leave them out. The design tools ask a new product for the twelve parts of the switchboard only, as before.
+- What esc and ram do to take them, tried on copies of both: `docs/plans/lib-em/apps.md`.
+
 ## 2026-12-24 — Step I9: the task cards, the role rows, the full filter and the ladder (no version)
 - `ui/lib/instruments/task-cards.js`, `role-rows.js`, `facets.js` and `ladder.js`, with layout, contract, bare markup and guide, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. What each look draws, and from which line: part 11 of `docs/plans/2026-12-23-components.md`.
 - `ui/lib/instruments/place.js`: what the finger is on stays where it is when something opens or closes; an address opens a thing; print shows all that folds.

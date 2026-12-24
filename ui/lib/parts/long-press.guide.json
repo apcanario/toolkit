@@ -1,0 +1,23 @@
+{
+  "part": "long-press",
+  "is": "Hold a thing for half a second to get what else can be done with it; a key does the same.",
+  "use_when": [
+    {"say": "a tap has its meaning already, and a second, rarer one is needed on the same thing", "seen": "ram www/js/app.js: longPress(), for Edit and Delete of an item that a tap ticks, at 95a79eb"},
+    {"say": "small screens with no room for a button in each row", "seen": "docs/plans/2026-12-23-components.md, part 1, \"Behaviour with no look of its own\": grv, ram and rstr have it"}
+  ],
+  "not_when": [
+    {"say": "it is the only way to something that a person needs", "instead": "button", "why": "nobody sees that a thing can be held"},
+    {"say": "there is room for a button in the row", "instead": "disclosure", "why": "a row that opens shows what can be done"},
+    {"say": "a sound or a move goes on while the finger is down", "instead": "none", "why": "a hold here is one moment, at its end nothing is sent"}
+  ],
+  "app_gives": ["what opens: a sheet or a menu with its own way out", "a second way to the same, that a person can see", "a vibration, if it has one"],
+  "words": ["say in a help text or a first use that a thing can be held", "the sheet that opens names the thing"],
+  "examples": [
+    {"name": "two rows that can be held", "good": true, "markup": "long-press.rows.html", "why": "a tap does the first thing, a hold the rare one"},
+    {"name": "the only way to delete", "good": false, "markup": "long-press.bad-only-way.html", "why": "no focus, no button and no other way: a person with keys cannot reach it"}
+  ],
+  "access": ["what is held must be able to take the focus, or no key reaches it", "a person who cannot hold still for half a second needs the second way"],
+  "limits": ["one finger at a time: a second finger is not heard", "the menu of the browser does not open on this element, so on a text field paste needs another way", "with a screen reader on a phone a hold is a gesture of the reader: not tested"],
+  "related": ["button", "sheet", "tick-row"],
+  "status": {"state": "trial", "since": "014954e", "reviewed": null}
+}

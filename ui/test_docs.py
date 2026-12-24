@@ -59,7 +59,7 @@ class Site(unittest.TestCase):
         for part in lib.parts:
             names = build.taken(lib.lib, part)
             try:
-                want = sorted({f for n in names for f in take.files_of([n], source) if f.endswith((".js", ".css"))})
+                want = sorted({f for n in names for f in take.files_of(take.made_of([n], source), source) if f.endswith((".js", ".css"))})
             except SystemExit:
                 continue  # a part that is not committed yet
             self.assertEqual(sorted(build.files_of(lib.lib, names)), want or ["lib.css"], part.name)

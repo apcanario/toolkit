@@ -1,0 +1,99 @@
+{
+  "part": "breath-ring",
+  "is": "A ring that grows and shrinks with a breath, with the word of the phase in its middle.",
+  "forms": [
+    {
+      "name": "halo",
+      "is": "A thin ring round another thing that is larger while a person breathes in and smaller while they breathe out, with no word."
+    }
+  ],
+  "use_when": [
+    {
+      "say": "a person follows a pace with the eyes: in, hold, out",
+      "seen": "esc engine/main.js: guide(), at 070c8f4"
+    },
+    {
+      "say": "the pace has an end, and the time left is said under the ring",
+      "seen": "esc engine/main.js: guide() and endSession(), at 070c8f4"
+    },
+    {
+      "say": "the breath is a quiet sign beside the main thing, and nobody must follow it",
+      "seen": "esc engine/main.js: breathe(), at 070c8f4"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "it shows how much of a task is done",
+      "instead": "none",
+      "why": "a ring that goes back and forth says a rhythm, not an amount; the native progress element says an amount"
+    },
+    {
+      "say": "it shows a level of sound",
+      "instead": "meter",
+      "why": "a meter holds a peak and is never said aloud"
+    },
+    {
+      "say": "a person sets a value by turning",
+      "instead": "dial",
+      "why": "nothing here is set: the ring is read"
+    },
+    {
+      "say": "the drawing of the breath is a picture on a canvas",
+      "instead": "scenes",
+      "why": "a scene takes the same number from the app, and draws what it likes"
+    }
+  ],
+  "app_gives": [
+    "the clock: where the breath is, from 0 to 1, and which phase",
+    "the words of the phases, in the form of a command: \"in\", \"hold\", \"out\"",
+    "the line under the ring",
+    "what a tap on the ring does, and its name",
+    "a vibration at a new phase, if it wants one"
+  ],
+  "words": [
+    "one or two words for a phase",
+    "the line under the ring says what runs and how long it still runs",
+    "no health claim in a word"
+  ],
+  "examples": [
+    {
+      "name": "a ring with a word and the time left",
+      "good": true,
+      "markup": "breath-ring.card.html",
+      "why": "one command at a time, and an end that a person can see"
+    },
+    {
+      "name": "a quiet ring round another thing",
+      "good": true,
+      "markup": "breath-ring.quiet.html",
+      "why": "no word and no touch: it is beside the main thing"
+    },
+    {
+      "name": "a ring as a loading sign",
+      "good": false,
+      "markup": "breath-ring.bad-progress.html",
+      "why": "it says that something comes and goes: a person cannot read 62 % from it"
+    }
+  ],
+  "access": [
+    "the word is a live region: a screen reader says each new phase, and waits for what it says now",
+    "the ring moves also for a person who wants less motion: the move is the message, it is slow, and it is one thing in one place",
+    "the halo says nothing to a screen reader"
+  ],
+  "limits": [
+    "esc alone has it",
+    "not tested: a screen reader over ten minutes of words",
+    "the halo of esc moves in 4 s and 6 s whatever the pattern is: the times are in its look, and the part gives no length of a phase yet",
+    "the box must be a size container: the layout reads its width and height"
+  ],
+  "related": [
+    "meter",
+    "scenes",
+    "dial"
+  ],
+  "status": {
+    "state": "trial",
+    "since": "014954e",
+    "reviewed": null
+  }
+}

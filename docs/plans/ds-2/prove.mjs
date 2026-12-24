@@ -74,7 +74,7 @@ const DOES = {
   toast: async p => { await p.click(el('opener')); const off = await text(p, '#list'), seen = await p.isVisible(el('note')); await p.click(el('action')); return seen && off === 'Bread, tea' && await text(p, '#list') === 'Bread, tea, milk'; },
   dial: async p => { const loud = await drag(p, el('surface'), [0.5, 0.8], [0.5, 0.2], () => heard(p)); return loud && +(await p.inputValue('input')) > 60; },
   handpan: async p => { await p.click('[value="69"]'); return await heard(p); },
-  meter: async p => { await p.click(el('button')); if (!await heard(p)) return false; const at = await p.locator('[data-part="meter"]').evaluate(e => +e.style.getPropertyValue('--peak')); return at > 0.5; },
+  meter: async p => { await p.click(el('button')); if (!await heard(p)) return false; return await p.waitForFunction(() => +document.querySelector('[data-part="meter"]').style.getPropertyValue('--peak') > 0.5, null, { timeout: 1000 }); }, // drawn some frames after the sound,
   'queued-switch': async p => { await p.click(el('switch')); const waits = await text(p, el('state')); await p.waitForFunction(() => document.querySelector('[data-el="switch"]').getAttribute('aria-checked') === 'true', null, { timeout: 4000 }); return waits === 'Next bar' && await text(p, el('state')) === 'On' && await heard(p); },
   // a tap on the ball needs a point that a hand can find: the option of the list is the same choice
   sphere: async p => { await p.locator('[role="option"]').first().evaluate(o => o.click()); const name = await text(p, el('title')), drawn = await p.waitForFunction(() => { const c = document.querySelector('canvas'); return c.width !== 300 && c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((v, i) => i % 4 === 3 && v > 0); }, null, { timeout: 2000 }).catch(() => false); return !!drawn && name !== 'Garden' && await p.locator('[data-part="sphere"]').getAttribute('data-chosen') === name.toLowerCase(); },
@@ -89,7 +89,19 @@ const DOES = {
   facets: async p => { await p.click(el('opener')); await p.click('[data-group="level"] [value="easy"]'); const said = await text(p, el('left')); await p.click(el('close')); return said === '4 of 8 classes' && await p.locator(`${el('results')} li:visible`).count() === 4; },
   ladder: async p => { await p.click('summary >> nth=0'); await p.click('[data-stage="clay"] [data-to="pinch"]'); return await p.locator('[data-stage] > details[open]').count() === 1 && await p.locator('[data-stage="pinch"] > details').getAttribute('open') !== null; },
 };
-const SOUND = new Set(['dial', 'touch-pad', 'handpan', 'step-grid', 'queued-switch', 'meter']), sound = engine === chromium; // a WebKit with no sound card does not run its clock
+// ---- those that came from esc and ram ----
+Object.assign(DOES, {
+  'tick-row': async p => { await p.click('text=Water'); await p.click('text=Buy', { timeout: 300 }).catch(() => {}); return await p.locator('[aria-pressed="true"]').count() === 2; },
+  'grouped-list': async p => { await p.click(el('more')); return await p.locator('li:visible').count() === 5; },
+  'edit-list': async p => { const n = await p.locator(el('row')).count(); await p.click('[data-el="down"]'); await p.click(`${el('remove')} >> nth=1`); return await p.locator(el('row')).count() === n - 1; },
+  'long-press': async p => { await p.click(el('held')); const tap = await text(p, 'p'); await p.click(el('held'), { delay: 620 }); return /^Open/.test(tap) && /^What to do/.test(await text(p, 'p')); },
+  fit: async p => { const size = i => p.locator(el('words')).nth(i).evaluate(e => parseFloat(getComputedStyle(e).fontSize)); return await size(0) < 24 && await size(1) === 24; },
+  'hidden-controls': async p => { const b = await p.locator('[data-part]').boundingBox(); await p.mouse.click(b.x + b.width - 5, b.y + b.height - 5); await p.waitForTimeout(700); const away = !await p.locator('button').isVisible(); await p.mouse.click(b.x + b.width - 5, b.y + b.height - 5); await p.waitForTimeout(400); return away && await p.locator('button').isVisible(); },
+  bands: async p => await drag(p, '[data-part="bands"]', [0.5, 0.05], [0.5, 0.6], () => heard(p)),
+  'breath-ring': async p => { const at = () => p.locator(el('ring')).evaluate(e => +e.style.getPropertyValue('--at')), a = await at(); await p.waitForTimeout(400); return await at() !== a && await text(p, el('word')) === 'in'; },
+  scenes: async p => p.locator('canvas').evaluate(c => new Promise(done => setTimeout(() => done(c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some(v => v)), 200))),
+});
+const SOUND = new Set(['dial', 'touch-pad', 'handpan', 'step-grid', 'queued-switch', 'meter', 'bands']), sound = engine === chromium; // a WebKit with no sound card does not run its clock
 for (const { part, folder, guide } of ALL) {
   if (!DOES[part]) { faults.push(`prove.mjs knows no hand for ${part}`); continue; }
   if (!sound && SOUND.has(part)) continue;

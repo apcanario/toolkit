@@ -63,11 +63,13 @@ figure { min-width: 0; } figcaption { padding-bottom: 6px; color: var(--quiet); 
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
-:where([data-part="handpan"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+:where([data-part="handpan"], [data-part="bands"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="handpan"] [data-el="field"] { touch-action: none; }
-:where([data-part="handpan"] :is(canvas, i, svg)) { pointer-events: none; }
+:where(:is([data-part="handpan"], [data-part="bands"]) :is(canvas, i, svg)) { pointer-events: none; }
 [data-part="handpan"][data-el="handpan"] { position: relative; box-sizing: border-box; container-type: size; display: block; height: 100%; margin: 0; padding: 0 !important; overflow: hidden; }
 [data-part="handpan"] > * { --pan: min(100cqw - 20px, 100cqh - 52px); --x: 50cqw; --y: calc(42px + (100cqh - 52px) / 2); }
+[data-part="handpan"][data-room="none"] { container-type: size; overflow: visible; }
+[data-part="handpan"][data-room="none"] > * { --pan: min(100cqw, 100cqh); --x: 50cqw; --y: 50cqh; }
 [data-part="handpan"] > [data-el="field"] { --size: calc(var(--pan) * .19); position: absolute; z-index: 1; box-sizing: border-box; width: var(--size); height: var(--size); min-width: 0; min-height: 0; margin: 0; padding: 0; border-radius: 50%;
 left: calc(var(--x) + var(--pan) * .35 * sin(var(--turn, 0) * 1turn) - var(--size) / 2); top: calc(var(--y) + var(--pan) * .35 * cos(var(--turn, 0) * 1turn) - var(--size) / 2);
 transform: none !important; translate: none !important; scale: none !important; rotate: none !important; }
@@ -447,11 +449,13 @@ background: radial-gradient(110cqw 48cqh at 88% 6%, color-mix(in srgb, var(--c1)
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
-:where([data-part="handpan"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+:where([data-part="handpan"], [data-part="bands"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="handpan"] [data-el="field"] { touch-action: none; }
-:where([data-part="handpan"] :is(canvas, i, svg)) { pointer-events: none; }
+:where(:is([data-part="handpan"], [data-part="bands"]) :is(canvas, i, svg)) { pointer-events: none; }
 [data-part="handpan"][data-el="handpan"] { position: relative; box-sizing: border-box; container-type: size; display: block; height: 100%; margin: 0; padding: 0 !important; overflow: hidden; }
 [data-part="handpan"] > * { --pan: min(100cqw - 20px, 100cqh - 52px); --x: 50cqw; --y: calc(42px + (100cqh - 52px) / 2); }
+[data-part="handpan"][data-room="none"] { container-type: size; overflow: visible; }
+[data-part="handpan"][data-room="none"] > * { --pan: min(100cqw, 100cqh); --x: 50cqw; --y: 50cqh; }
 [data-part="handpan"] > [data-el="field"] { --size: calc(var(--pan) * .19); position: absolute; z-index: 1; box-sizing: border-box; width: var(--size); height: var(--size); min-width: 0; min-height: 0; margin: 0; padding: 0; border-radius: 50%;
 left: calc(var(--x) + var(--pan) * .35 * sin(var(--turn, 0) * 1turn) - var(--size) / 2); top: calc(var(--y) + var(--pan) * .35 * cos(var(--turn, 0) * 1turn) - var(--size) / 2);
 transform: none !important; translate: none !important; scale: none !important; rotate: none !important; }
@@ -710,11 +714,13 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
-:where([data-part="handpan"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+:where([data-part="handpan"], [data-part="bands"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="handpan"] [data-el="field"] { touch-action: none; }
-:where([data-part="handpan"] :is(canvas, i, svg)) { pointer-events: none; }
+:where(:is([data-part="handpan"], [data-part="bands"]) :is(canvas, i, svg)) { pointer-events: none; }
 [data-part="handpan"][data-el="handpan"] { position: relative; box-sizing: border-box; container-type: size; display: block; height: 100%; margin: 0; padding: 0 !important; overflow: hidden; }
 [data-part="handpan"] > * { --pan: min(100cqw - 20px, 100cqh - 52px); --x: 50cqw; --y: calc(42px + (100cqh - 52px) / 2); }
+[data-part="handpan"][data-room="none"] { container-type: size; overflow: visible; }
+[data-part="handpan"][data-room="none"] > * { --pan: min(100cqw, 100cqh); --x: 50cqw; --y: 50cqh; }
 [data-part="handpan"] > [data-el="field"] { --size: calc(var(--pan) * .19); position: absolute; z-index: 1; box-sizing: border-box; width: var(--size); height: var(--size); min-width: 0; min-height: 0; margin: 0; padding: 0; border-radius: 50%;
 left: calc(var(--x) + var(--pan) * .35 * sin(var(--turn, 0) * 1turn) - var(--size) / 2); top: calc(var(--y) + var(--pan) * .35 * cos(var(--turn, 0) * 1turn) - var(--size) / 2);
 transform: none !important; translate: none !important; scale: none !important; rotate: none !important; }
@@ -1054,11 +1060,13 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 [hidden] { display: none !important; }
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
-:where([data-part="handpan"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+:where([data-part="handpan"], [data-part="bands"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 [data-part="handpan"] [data-el="field"] { touch-action: none; }
-:where([data-part="handpan"] :is(canvas, i, svg)) { pointer-events: none; }
+:where(:is([data-part="handpan"], [data-part="bands"]) :is(canvas, i, svg)) { pointer-events: none; }
 [data-part="handpan"][data-el="handpan"] { position: relative; box-sizing: border-box; container-type: size; display: block; height: 100%; margin: 0; padding: 0 !important; overflow: hidden; }
 [data-part="handpan"] > * { --pan: min(100cqw - 20px, 100cqh - 52px); --x: 50cqw; --y: calc(42px + (100cqh - 52px) / 2); }
+[data-part="handpan"][data-room="none"] { container-type: size; overflow: visible; }
+[data-part="handpan"][data-room="none"] > * { --pan: min(100cqw, 100cqh); --x: 50cqw; --y: 50cqh; }
 [data-part="handpan"] > [data-el="field"] { --size: calc(var(--pan) * .19); position: absolute; z-index: 1; box-sizing: border-box; width: var(--size); height: var(--size); min-width: 0; min-height: 0; margin: 0; padding: 0; border-radius: 50%;
 left: calc(var(--x) + var(--pan) * .35 * sin(var(--turn, 0) * 1turn) - var(--size) / 2); top: calc(var(--y) + var(--pan) * .35 * cos(var(--turn, 0) * 1turn) - var(--size) / 2);
 transform: none !important; translate: none !important; scale: none !important; rotate: none !important; }

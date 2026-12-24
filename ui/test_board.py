@@ -111,7 +111,7 @@ class Board(unittest.TestCase):
     def test_the_records_are_the_sizes_of_the_files(self):
         kept, now = json.loads((UI / "gallery" / "records.json").read_text("utf-8")), self.board.records
         self.assertEqual({k: v for k, v in kept.items()}, now, "run python3 ui/gallery/board_build.py --one-file")
-        self.assertEqual(now["library"]["lines"], sum(len(p.read_text("utf-8").splitlines()) for p in (UI / "lib").glob("*") if p.suffix in (".js", ".css")))
+        self.assertEqual(now["library"]["lines"], sum(len(p.read_text("utf-8").splitlines()) for p in (UI / "lib").glob("*") if p.suffix in (".js", ".css") and p.stem in ("core", "lib", *self.board.bare)))
 
 
 if __name__ == "__main__":

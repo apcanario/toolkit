@@ -211,11 +211,14 @@ def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
             continue
         played, form = kind[1] == "instruments", kind[2]
         drawn = f"{home}/{'instruments' if played else 'markup'}/{form}.html"
-        if drawn not in source.there or not played and form not in parts:
+        if drawn not in source.there:
             continue
         bare = text(name)
         own = re.findall(r'data-part="([\w-]+)"', bare)                # a layout comes when all its parts were taken: a fader is a dial with a meter
         if played and not set(own) <= set(parts):
+            continue
+        # a form of a part has no contract of its own: the slider with ticks comes with the slider
+        if not played and form not in parts and (f"{PATH}/parts/{form}.json" in source.there or not set(own[:1]) & set(parts)):
             continue
         dressed = dress(bare.strip(), re.sub(r"\s*\n\s*", "", text(drawn)))
         cell = f'<div data-cell="{form}"{" data-played" if played else ""}>{by_line(Tree(dressed).top)}\n</div>\n'
@@ -236,8 +239,12 @@ def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
     # what the look stands on comes with it: a page has one style sheet to link
     under = ["lib.css", *(["instruments/instruments.css"] if any(f"{PATH}/instruments/{p}.js" in source.there for p in parts) else []), *(f"instruments/{p}.css" for p in parts)]
     css = "".join(f'@import "../{n}";\n' for n in under if f"{PATH}/{n}" in source.there) + CELL + re.sub(r"(\[data-(?:cell|mode=\"\w+\")\])", r":where(\1)", in_page(text(f"{home}/design/tokens.css")))      # no weight: the page can give a colour another value
-    pages, rest = apart(in_page(text(f"{home}/components.css")))
-    css += pages + begun(rest, "div:where([data-cell])", set(re.findall(r"[\w-]+", words))).strip() + "\n"
+    known = set(re.findall(r"[\w-]+", words))
+    for sheet in ("components.css", "extra.css"):                      # extra.css: the parts beside the switchboard. It comes only with one of them
+        if f"{home}/{sheet}" not in source.there or sheet == "extra.css" and not known & set(re.findall(r"\.(-?[A-Za-z_][\w-]*)", re.sub(r"/\*.*?\*/|url\([^)]*\)", "", text(f"{home}/{sheet}"), flags=re.S))):
+            continue
+        pages, rest = apart(in_page(text(f"{home}/{sheet}")))
+        css += pages + begun(rest, "div:where([data-cell])", known).strip() + "\n"
     for form, sheet in sheets:
         pages, rest = apart(in_page(sheet))
         css += pages + begun(rest, f'div:where([data-cell="{form}"])').strip() + "\n"

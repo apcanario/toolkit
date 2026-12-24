@@ -1,5 +1,17 @@
 # Next
 
+**Ten parts of esc and ram are in the library (2026-12-24, step LIB-EM):** `ui/lib/README.md`, "The parts beside the switchboard"; page `docs/plans/lib-em/ten.html`. No release, no tag.
+- Pedro plays the page on a phone: pick a look or a part at the top. Is the line of a long press clear, does a finger slide well over the bands, and which look is the weakest.
+- After the merge esc and ram take them: the commands are in `docs/plans/lib-em/apps.md`, tried on copies of both.
+- rstr, scifi and fantasy have the simplest drawing. Their new directions (rows G, H, I of the review) draw these parts again.
+- The first 35 lines of each `extra.css` are the same layout, 14 times: a look has no shared file. A change of the layout goes in all of them.
+- A look changes in its own files: `extra.css`, `instruments/{bands,breath-ring,scenes}.*`. Then `python3 docs/plans/lib-em/build.py`, and `docs/plans/ds-2/build.py` for esc and ram. Pictures: `node docs/plans/lib-em/shots.mjs <folder>`.
+- **Weak, not repaired:** the ring is a smooth circle beside the letters in dots of rlx and eightbit; the sign ♭ comes from another face in rlx, eightbit and ram; fitted words in eightbit have sizes between two dots; long press, fitted words and hidden controls are near to each other in wado and academy; off words are very pale in esc, ram, rstr and rcl.
+- They are not on the switchboard, so the public page does not show them. When row B of the review gives the board a second group, they can stand there.
+- The template gives a new app all the files of `ui/lib/`, so it has five more; `extra.css` of a look does not come with it.
+- The front check takes longer: 155 seconds before, and 78 more for the parts beside the board, on four cores. If the CI job `ui` gets near its 20 minutes, look at the parts beside the board in one mode.
+- Not seen: a real phone, Safari and the WebKit of Playwright (it was not on the machine), a screen reader.
+
 **Task cards, role rows, full filter and ladder (2026-12-24, step I9):** `ui/lib/instruments/{task-cards,role-rows,facets,ladder}.js`, page `docs/plans/i9/handbook.html`.
 - Pedro plays the page on a phone: is the sheet quick for a thumb, does the head of a long open card help, and which look is the weakest.
 - The handbook can take all four: `ui/take.py task-cards role-rows facets ladder`. What it feels today: `docs/plans/i9/cases.md`.

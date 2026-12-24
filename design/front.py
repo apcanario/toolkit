@@ -26,7 +26,7 @@ import contrast  # noqa: E402
 from extract import NS, base_of, flat, resolve, validate  # noqa: E402
 
 CONTRACT = json.loads((HERE / "contract.json").read_text(encoding="utf-8"))
-PARTS = sorted(p.stem for p in (UI / "lib/parts").glob("*.json") if not p.name.endswith(".guide.json"))
+PARTS = sorted(json.loads((UI / "gallery/board.json").read_text(encoding="utf-8"))["parts"])  # those of the switchboard. The parts beside it (ui/lib/README.md) a product draws when it needs one
 FACE = re.compile(r"@font-face\s*\{([^{}]*)\}")
 GENERIC = {"serif", "sans-serif", "monospace", "system-ui", "ui-serif", "ui-sans-serif", "ui-monospace", "ui-rounded", "cursive", "fantasy", "math"}
 NAMES = set("""aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse chocolate coral cornflowerblue

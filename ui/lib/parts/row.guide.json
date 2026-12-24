@@ -10,8 +10,11 @@
     { "say": "there are a few things, and each needs a sentence", "instead": "card", "why": "a row has place for a name and one fact" },
     { "say": "there are two facts or more for each, and a person compares them", "instead": "native:table", "why": "a table says which number is what, and a screen reader reads the head of the column" },
     { "say": "a line opens and shows more under it", "instead": "disclosure", "why": "a row has no body and does not say that it is open" },
-    { "say": "a person drags the lines into another order", "instead": "none", "why": "no part moves a line. Two buttons in the line, up and down, do it for a finger and for a keyboard" },
-    { "say": "one of the lines is chosen, as a setting", "instead": "choice", "why": "aria-current says where a person is, and not what they picked" }
+    { "say": "a person drags the lines into another order", "instead": "edit-list", "why": "no part moves a line with a drag. That one has two buttons in the line, up and down, for a finger and for a keyboard" },
+    { "say": "one of the lines is chosen, as a setting", "instead": "choice", "why": "aria-current says where a person is, and not what they picked" },
+    { "say": "a tap on the line says that it is done", "instead": "tick-row", "why": "a row is read; that part is a button that changes at once, and goes back when the app cannot write it" },
+    { "say": "the list is long, and only the newest lines of each group matter", "instead": "grouped-list", "why": "rows alone are all in sight; that part shows the first of them and a button for the rest" },
+    { "say": "a person changes the names, the order or the number of the lines", "instead": "edit-list", "why": "a row is read, and nothing in it can be written" }
   ],
   "app_gives": [
     "a native ul, or ol when the order counts, with li in it",

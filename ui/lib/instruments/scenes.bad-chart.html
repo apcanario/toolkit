@@ -1,0 +1,19 @@
+<link rel="stylesheet" href="./lib/lib.css">
+
+<div style="height: 240px">
+<canvas data-part="scenes" data-el="scenes" aria-hidden="true" style="width: 100%; height: 100%"></canvas>
+</div>
+
+<script type="module">
+import { scenes } from './lib/instruments/scenes.js';
+import { mount } from './lib/core.js';
+
+// a stand-in with the interface of the engine `stage` of the toolkit (engines/stage/stage.js), which an app takes and gives to the part
+const stage = (canvas, { draw }) => { const g = canvas.getContext('2d'); let on = false, asked = 0; const poke = () => { asked ||= requestAnimationFrame(t => { asked = 0; draw(g, t, !on); if (on) poke(); }); };
+  return g && { start() { on = true; poke(); }, stop() { on = false; }, poke, size() { const w = canvas.clientWidth, h = canvas.clientHeight; if (canvas.width !== w) canvas.width = w; if (canvas.height !== h) canvas.height = h; return { w, h, k: 1 }; } }; };
+// the sales of four months as bars on a canvas: a screen reader gets no number of them
+const sales = [12, 30, 22, 41];
+const show = scenes(document.querySelector('[data-part="scenes"]'), { stage, drawings: { chart(g, f) { g.fillStyle = `rgb(${f.c[0]})`; sales.forEach((v, i) => g.fillRect(20 + i * 60, f.h - 20 - v * 4, 40, v * 4)); } }, read: () => ({ name: 'chart', colours: [[42, 127, 208]] }) });
+show?.run(true, false);
+mount(document);
+</script>

@@ -25,6 +25,25 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 
 **Which part, and when not.** `<part>.guide.json` beside the contract: what the part is for, when to take another one, what the app must bring, and an example that works when it is copied. `node ui/guide-check.mjs` checks it. How to write one: `ui/guide.md`. Each part has one, and a new part comes with one. Two that look alike: `docs/plans/ds-2/which.md`.
 
+**The parts beside the switchboard.** They came from esc and ram, and each look draws all of them; the twelve tiles of the board have a fixed layout, so these have a page of their own: `docs/plans/lib-em/ten.html`.
+
+| Part | The library does | State is in |
+|---|---|---|
+| slider, with `data-ticks="10"` | sends `partchange` with `tick`, `from`, `value` for each step that is crossed; says that a finger is on it. Without `data-ticks` nothing changes | `data-held` |
+| tick-row | a tap turns it at once; a write that is refused turns it back | `aria-pressed` |
+| edit-list | renames, moves, removes, adds; the focus stays with the hand; a refused write goes back; `undo()` | the rows |
+| grouped-list | the first `data-show` rows of each group, and the button for the rest | `data-open`, `hidden` |
+| long-press | a hold, or the key for a menu; the click at its end reaches nobody | none |
+| fit | words get smaller until they are in their box; `fitAll()` after a change of words or width | `font-size` |
+| hidden-controls | the controls go away and come back at a touch | `data-armed`, `data-hidden` |
+| instruments: bands, breath-ring (and `data-form="halo"`), scenes | a strip of notes for a finger that slides; a ring that follows the clock of the app; one canvas with the slow pictures of the app | `data-hit`, `data-down`; `--at`, `data-phase` |
+
+- The drawing of a look: `<look>/extra.css` with `markup/<part>.html`, and `instruments/{bands,breath-ring,halo,scenes}.*`. An app that takes one copies its rules; `take.py` brings the behaviour alone. A look can leave these parts out. The front check looks at all but scenes, with a tile as wide as a phone.
+- In the listener of a write, `e.detail.until` is the promise of it: when it fails or gives false, the library goes back.
+- `scenes.js` of a look: `colours`, the names of its tokens, and `scene(g, frame, ink)`. It draws `frame.level`, 0 to 1, and keeps nothing from one frame to the next.
+- In a strip of bands a hit of a hand and a note of the app are two forms (a full line and a broken one), not two strengths of one.
+- The handpan with `data-room="none"`: as large as its box, for an app with a stage of its own.
+
 **What may come in.** A standard part: two apps need it, or one app and a WAI-ARIA pattern. An instrument (`instruments/`, a part that no form has: the first is `handpan`): one app is enough, and it worked in that app first. Its contract and the list: `docs/plans/2026-12-23-components.md`.
 
 **The instruments.** `ui/lib/instruments/` is the behaviour, `<look>/instruments/<part>.{html,css,js}` the drawing: all looks have the handpan, the touch pad, the harmony pad, the dial, the number, the fader with its meter, the step grid, the queued switch, the data sphere, the timeline thread, the radar, the bloom, the strip, the task cards, the role rows, the full filter and the ladder. On the switchboard they are a group of their own after the parts (`"instruments"` in `ui/gallery/board.json`), with one switch for the sound of the page, off at the start. To play all of them: `docs/plans/i2/handpans.html` and `docs/plans/i4/pads.html` (the `build.py` beside each writes it). `frames.js` has the one loop in which a drawing runs, `loop()` for a part that draws only when it is told to, and says if a person wants less motion.

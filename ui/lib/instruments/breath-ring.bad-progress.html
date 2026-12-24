@@ -1,0 +1,21 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/breath-ring.css">
+
+<style>[data-part="breath-ring"] [data-el="ring"] { border: 2px solid; background: none; } [data-part="breath-ring"] { font: 1.5rem/1.2 system-ui; }</style>
+<div style="height: 360px; container-type: size">
+<div data-part="breath-ring" data-el="breath-ring">
+<button type="button" data-el="ring" aria-label="Cancel"></button>
+<b data-el="word" aria-live="polite">Loading</b>
+<span data-el="text">62 %</span>
+</div>
+</div>
+
+<script type="module">
+import { follow } from './lib/instruments/breath-ring.js';
+import { mount } from './lib/core.js';
+
+// a task that is 62 % done, shown as a ring that goes back and forth: nobody reads an amount from it
+const began = performance.now();
+follow(document.querySelector('[data-part="breath-ring"]'), () => ({ at: 0.5 + 0.5 * Math.sin((performance.now() - began) / 600), key: 'load', word: 'Loading', text: '62 %', run: 1 }));
+mount(document);
+</script>

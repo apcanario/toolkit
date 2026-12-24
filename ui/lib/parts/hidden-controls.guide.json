@@ -1,0 +1,82 @@
+{
+  "part": "hidden-controls",
+  "is": "A surface whose controls go away so that a person sees what is under them, and come back at a touch.",
+  "use_when": [
+    {
+      "say": "the thing to look at fills the screen and the controls lie over it: a scene, a video, a photo, a page to read",
+      "seen": "esc engine/main.js: see() and the listener of pointerdown in init(), at 070c8f4"
+    },
+    {
+      "say": "the controls go by themselves after some seconds with no touch, and the app can say not now",
+      "seen": "esc engine/main.js: arm(), at 070c8f4"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "one block opens and closes at its own button",
+      "instead": "disclosure",
+      "why": "there the button stays and says what it does; here a touch anywhere acts"
+    },
+    {
+      "say": "the controls lie over the page for one task and then leave",
+      "instead": "sheet",
+      "why": "a sheet holds the focus and has a way out that a person can see"
+    },
+    {
+      "say": "a note shows and goes after a time",
+      "instead": "toast",
+      "why": "a toast is read, not touched"
+    },
+    {
+      "say": "the page has a form or a thing that must be found at once",
+      "instead": "none",
+      "why": "what is away must be found by a touch that says nothing: only for a person who chose that mode"
+    }
+  ],
+  "app_gives": [
+    "a control that turns the mode on and off, in the surface, with its state in aria-pressed",
+    "data-armed while the mode is on",
+    "data-keep on each place that is played or read and is no native control",
+    "the seconds, or none",
+    "a no to `time` while something of its own is open"
+  ],
+  "words": [
+    "none of its own",
+    "the control that turns it on says what it does, not what it is: \"See\", \"Full screen\""
+  ],
+  "examples": [
+    {
+      "name": "controls over a place to read, away after five seconds",
+      "good": true,
+      "markup": "hidden-controls.reading.html",
+      "why": "one mode that the person chose; a touch brings all back"
+    },
+    {
+      "name": "a form whose fields go away",
+      "good": false,
+      "markup": "hidden-controls.bad-form.html",
+      "why": "a person who writes needs the fields: nothing here is looked at"
+    }
+  ],
+  "access": [
+    "the mode is a choice of the person, never the state at the start",
+    "a person with a keyboard gets out as one with a finger: a key brings the controls back, and the focus is where it was",
+    "while the controls are away they take no touch and no focus: the look must do that with visibility, not with opacity alone",
+    "a person who wants less motion gets a fade and no move"
+  ],
+  "limits": [
+    "esc alone has it: the entry rule of a standard part asks for two apps",
+    "a finger that stays on a control for longer than the seconds: the controls go under it"
+  ],
+  "related": [
+    "disclosure",
+    "sheet",
+    "toast",
+    "scenes"
+  ],
+  "status": {
+    "state": "trial",
+    "since": "014954e",
+    "reviewed": null
+  }
+}

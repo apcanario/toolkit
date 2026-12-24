@@ -1,0 +1,12 @@
+{
+  "part": "tick-row",
+  "source": "https://github.com/apcanario/ram at 95a79eb: www/js/app.js:188 (ticker), :201 (an item), :210 (a chip). Of the library: the way back when a write is refused",
+  "elements": { "tick-row": "a native button; it is the part, and the whole row is the target", "label": "the words", "box": "optional, aria-hidden: where the look draws the tick" },
+  "states": { "to do": "[aria-pressed=\"false\"]", "done": "[aria-pressed=\"true\"]", "hover": ":hover", "focus": ":focus-visible", "pressed": ":active", "disabled": ":disabled, [aria-disabled=\"true\"]" },
+  "events": { "partchange": "{ on, phase, until } before each change; preventDefault() keeps it as it is. phase: turn (a person did it), back (the write was refused, and the row goes back to what is written). The listener of a turn sets e.detail.until to the promise of its write: refused is one that fails, or that gives false" },
+  "keys": { "Enter, Space": "as a tap: native" },
+  "sets": ["aria-pressed"],
+  "controlled": "the app writes aria-pressed, also the way back",
+  "front_draws": ["to do and done, which differ in more than their colour: a line, a box", "the words when they are done: they can still be read", "a focus mark with 3:1 against the ground", "a hit area of 44 by 44 px or more", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
+  "library_never": ["waits for the write before it draws", "says why a write was refused", "counts", "moves a row that is done"]
+}

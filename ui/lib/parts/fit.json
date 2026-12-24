@@ -1,0 +1,13 @@
+{
+  "part": "fit",
+  "source": "https://github.com/apcanario/ram at 95a79eb: www/js/fit.js",
+  "elements": { "words": "any element with words in one line, with data-part=\"fit\", or with data-fit when it is another part already. The number in data-fit is the smallest size in px; with none it is 12" },
+  "states": { "fits": "", "smaller": "font-size in the style of the element", "cut": "at the smallest size, with text-overflow of the front end" },
+  "events": {},
+  "calls": { "fitAll(root, selector)": "each one in `root` again, also `root` itself. The app calls it when it wrote other words, when the width changes, when a hidden view is shown, and when document.fonts is ready. selector: another mark than [data-fit]", "fit(el, floor)": "one element" },
+  "keys": {},
+  "sets": ["font-size in the style of the element, in whole px under the size of the front end"],
+  "controlled": "no difference: there is no state",
+  "front_draws": ["white-space: nowrap, overflow: hidden, text-overflow: ellipsis and the full size, in a style sheet: the part takes a font-size in the style of the element away", "text that can be read at the smallest size"],
+  "library_never": ["makes words larger", "breaks a line", "goes under the smallest size", "listens to the size of the page"]
+}

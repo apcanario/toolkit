@@ -1,0 +1,9 @@
+/* Nine boards. The three walls of components.css say high, middle and low; the lamp is on in what sounds. */
+.x-strip { --bands-pad: 0px; --bands-gap: 4px; position: relative; width: 100%; height: 100%; }
+.x-band { isolation: isolate; display: flex; align-items: center; gap: 3px; width: 100%; text-align: start; }
+.x-band::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .9s; }
+.x-band[data-hit]::after { opacity: 1; transition: none; }
+.x-band:disabled { cursor: default; }
+.x-band { padding: 0 14px; border: 0; background: var(--w); color: var(--bone); font: var(--t-2)/32px var(--tall); cursor: pointer; box-shadow: inset 0 0 0 4px var(--fg); } .x-band { --w: color-mix(in srgb, var(--lilac) 62%, var(--ink)); } .x-band:nth-child(n+4) { --w: color-mix(in srgb, var(--rust) 80%, var(--ink)); } .x-band:nth-child(n+7) { --w: color-mix(in srgb, var(--verdigris) 72%, var(--ink)); }
+.x-oct { font: 16px/16px var(--block); margin-top: .6em; } .x-band::after { inset-inline-start: auto; width: 24px; background: var(--lamp); box-shadow: inset 0 0 0 4px var(--ink); } .x-band[data-hit="app"]::after { background: none; box-shadow: inset 0 0 0 4px var(--lamp); }
+.x-band[data-down] { background: var(--lamp); color: var(--ink); } .x-band:focus-visible { outline: 4px solid var(--lamp); box-shadow: 0 0 0 8px var(--ink); z-index: 1; } .x-band:disabled { background: repeating-linear-gradient(var(--bone) 0 6px, var(--ink) 6px 8px); color: transparent; }
