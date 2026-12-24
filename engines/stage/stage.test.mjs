@@ -140,9 +140,9 @@ each(import.meta.url, ({ test, load }) => {
   test('the rest at the sides goes on with the last column and row', async t => {
     const p = page({ width: 100, height: 53, ratio: 1 }), { pixelStage } = await load(t, p.browser); pixelStage(p.canvas, { width: 32, draw() {} });
     p.resize(); assert.deepEqual(p.put.map(({ sx, sy, sw, sh, x, y, w, h }) => [sx, sy, sw, sh, x, y, w, h]), [
-      [0, 0, 1, 1, 0, 0, 2, 1], [0, 0, 32, 1, 2, 0, 96, 1], [31, 0, 1, 1, 98, 0, 2, 1],
-      [0, 0, 1, 17, 0, 1, 2, 51], [0, 0, 32, 17, 2, 1, 96, 51], [31, 0, 1, 17, 98, 1, 2, 51],
-      [0, 16, 1, 1, 0, 52, 2, 1], [0, 16, 32, 1, 2, 52, 96, 1], [31, 16, 1, 1, 98, 52, 2, 1]]);
+      [0, 0, 1, 17, 0, 1, 2, 51], [31, 0, 1, 17, 98, 1, 2, 51], [0, 0, 32, 17, 2, 1, 96, 51],
+      [0, 0, 1, 1, 0, 0, 2, 1], [31, 0, 1, 1, 98, 0, 2, 1], [0, 0, 32, 1, 2, 0, 96, 1],
+      [0, 16, 1, 1, 0, 52, 2, 1], [31, 16, 1, 1, 98, 52, 2, 1], [0, 16, 32, 1, 2, 52, 96, 1]]);
   });
   test('a place of a finger in pixels of the picture', async t => {
     const p = page({ width: 412, height: 915, ratio: 2.625, left: 10 }), { pixelStage } = await load(t, p.browser), st = pixelStage(p.canvas, { width: 135, rows: 240, draw() {} });

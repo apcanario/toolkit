@@ -84,8 +84,8 @@ export function pixelStage(canvas, { draw, width, rows = 1, edges }) {
     const { w, h, k, x, y } = size, right = x + w * k, bottom = y + h * k, to = /** @type {CanvasRenderingContext2D} */ (view);
     to.imageSmoothingEnabled = false;
     // the picture, and what is left over round it: each side goes on with the last column or row beside it, each corner with the pixel in it
-    for (const [sy, sh, top, high] of [[0, 1, 0, y], [0, h, y, h * k], [h - 1, 1, bottom, H - bottom]])
-      for (const [sx, sw, left, wide] of [[0, 1, 0, x], [0, w, x, w * k], [w - 1, 1, right, W - right]])
+    for (const [sy, sh, top, high] of [[0, h, y, h * k], [0, 1, 0, y], [h - 1, 1, bottom, H - bottom]])
+      for (const [sx, sw, left, wide] of [[0, 1, 0, x], [w - 1, 1, right, W - right], [0, w, x, w * k]])
         if (wide > 0 && high > 0) to.drawImage(small, sx, sy, sw, sh, left, top, wide, high);
   }
 
