@@ -54,16 +54,16 @@ class Site(unittest.TestCase):
 
     def test_the_files_of_a_part_are_those_that_take_py_brings(self):
         import take
-        for part in check.sources(UI):
-            files = build.files_of(UI / "lib", part)
-            if files != ["lib.css"]:
-                try:
-                    want = take.files_of([part], UI.parent, "HEAD")
-                    take.git(UI.parent, "cat-file", "-e", f"HEAD:ui/lib/{want[1]}")
-                except SystemExit:
-                    continue  # a part that is not committed yet
-                self.assertLessEqual(set(files), set(want), part)
-                self.assertLessEqual(set(want) - set(files), {"instruments/frames.js"}, f"{part}: it brings that one with each instrument, also when nothing imports it")
+        lib = build.Library(UI)
+        for part in lib.parts:
+            names = build.taken(lib.lib, part)
+            try:
+                want = sorted({f for n in names for f in take.files_of([n], UI.parent, "HEAD")})
+                for f in want:
+                    take.git(UI.parent, "cat-file", "-e", f"HEAD:ui/lib/{f}")
+            except SystemExit:
+                continue  # a part that is not committed yet
+            self.assertEqual(sorted(build.files_of(lib.lib, names)), want or ["lib.css"], part.name)
 
     def test_a_pinned_copy_is_enough_and_new_things_come_in(self):
         """A part on the board, one that no board has, a look, an engine, a guide and a page by hand: files only."""
@@ -98,6 +98,22 @@ class Site(unittest.TestCase):
         self.assertIn(f'href="{build.REPO}/blob/main/ui/guide.md"', read("install.html"))
         self.assertIn("(parts/tabs.md#examples)", read("install.md"))
 
+    def test_the_line_at_the_foot_and_the_switch_for_search_engines(self):
+        ui = copy_of(self.top / "line" / "ui")
+        (ui / "PIN.toml").write_text('repo = "x/y"\ncommit = "0123456789abcdef0123456789abcdef01234567"\n', "utf-8")
+        out = self.top / "found"
+        build.write_site(ui, out, found=True)
+        self.assertEqual(check.faults(out, ui, found=True), [])
+        self.assertIn("Commit [0123456](", (out / "index.md").read_text("utf-8"))
+        self.assertIn(">0123456</a>", (out / "parts" / "tabs.html").read_text("utf-8"))
+        self.assertRegex((self.out / "index.html").read_text("utf-8"), r"Version 0, in work\. Commit <a [^>]*>[0-9a-f]{7}</a>")
+
+    def test_the_skill_can_be_read_by_a_strict_reader(self):
+        head = (self.out / "SKILL.md").read_text("utf-8").split("---\n")[1]
+        for line in head.strip().split("\n"):
+            value = line.partition(": ")[2]
+            self.assertTrue(json.loads(value) if value.startswith('"') else ": " not in value, line)
+
     def test_a_page_that_is_missing_says_so(self):
         ui = copy_of(self.top / "less" / "ui")
         for name in ("install", "make-a-look"):
@@ -126,6 +142,12 @@ class Site(unittest.TestCase):
                 (at / "parts.json").write_text(json.dumps(value), "utf-8")
             return plant
         for name, plant, want in [
+            ("a page that a search engine may list", text("parts/tabs.html", "noindex, nofollow", "all"), "no noindex"),
+            ("an example that a search engine may list", text("try/tabs.views.html", "noindex, nofollow", "all"), "no noindex"),
+            ("a file that names the address", lambda at: (at / "robots.txt").write_text("User-agent: *\nDisallow: /systems/\n"), "names the address"),
+            ("a page that does not say how far it is", text("which.html", "Version 0, in work", "Version 1"), "how far"),
+            ("a file that the example needs is not brought", data(lambda p: p["tabs"]["files"].remove("tabs.js")), "needs it"),
+            ("the data of one part are other ones", text("parts/tabs.json", "library_never", "library_seldom"), "is not what parts.json says"),
             ("a link to nowhere", text("index.html", 'href="which.html"', 'href="wich.html"'), "is not there"),
             ("a place that is not in the page", text("parts/tabs.html", 'href="#examples"', 'href="#example"'), "names a place"),
             ("an address from the root", text("index.html", 'href="site.css"', 'href="/site.css"'), "begins at the root"),

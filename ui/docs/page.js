@@ -22,27 +22,49 @@ async function copy(text) {
 document.addEventListener('click', async e => {
   const button = e.target.closest('.copy');
   if (!button) return;
-  const code = button.closest('figure').querySelector('code'), done = await copy(code.textContent);
+  // the button under the part copies the first example, which is further down
+  const source = (button.dataset.of ? document.querySelector(`.example iframe[src$="/${button.dataset.of}"]`).closest('.example') : button.closest('figure')).querySelector('code');
+  // with the empty page round it: what is copied there works when it is pasted into a new file
+  const text = button.dataset.of ? [...document.querySelectorAll('.code code')].find(c => c.textContent.includes('<!-- the example -->')).textContent.replace('<!-- the example -->', () => source.textContent) : source.textContent;
+  const done = await copy(text), word = button.dataset.word ??= button.textContent;
   button.focus();
   button.textContent = heard.textContent = done ? 'Copied' : 'Select it';
-  if (!done) getSelection().selectAllChildren(code);
-  setTimeout(() => { button.textContent = 'Copy'; heard.textContent = ''; }, 2000);
+  if (!done) getSelection().selectAllChildren(source);
+  setTimeout(() => { button.textContent = word; heard.textContent = ''; }, 2000);
+});
+document.addEventListener('click', e => {
+  const more = e.target.closest('.more');
+  if (more) { const open = more.getAttribute('aria-expanded') !== 'true'; more.setAttribute('aria-expanded', open); more.dataset.word ??= more.textContent; more.textContent = open ? 'Show less' : more.dataset.word; }
+  // the row "On this page" closes when it was used
+  if (e.target.closest('.here a')) e.target.closest('details').open = false;
 });
 
+// ---- the live part: all looks at once, and one form of the part at a time on a phone
+const allLooks = document.getElementById('all-looks'), themes = document.getElementById('themes');
+allLooks?.addEventListener('click', () => { const open = allLooks.getAttribute('aria-expanded') !== 'true'; allLooks.setAttribute('aria-expanded', open); allLooks.dataset.word ??= allLooks.textContent; allLooks.textContent = open ? 'One row' : allLooks.dataset.word; });
+if (themes) { const edges = () => { themes.toggleAttribute('data-before', themes.scrollLeft > 2); themes.toggleAttribute('data-after', themes.scrollLeft + themes.clientWidth < themes.scrollWidth - 2); }; themes.addEventListener('scroll', edges, { passive: true }); new ResizeObserver(edges).observe(themes); }
+const forms = document.querySelector('.forms'), tiles = document.getElementById('played');
+if (forms) {
+  const names = [...forms.children].map(item => item.value);
+  forms.addEventListener('partchange', e => tiles.scrollTo({ left: names.indexOf(e.detail.value) * (tiles.clientWidth + 12), behavior: 'instant' }));
+  // the focus can go to another form with a key: then its name is on
+  tiles.addEventListener('scroll', () => { const at = Math.round(tiles.scrollLeft / (tiles.clientWidth + 12)); [...forms.children].forEach((item, i) => { if (item.getAttribute('aria-checked') !== String(i === at)) item.setAttribute('aria-checked', i === at); }); }, { passive: true });
+}
+
 // ---- what a person says, against what a page says
-const EMPTY = new Set('a an and are as at be by can for from i in is it its me my need of on one or person so some something that the their then there they this to want what when which who will with you your'.split(' '));
+const EMPTY = new Set('a an and are as at be by can for from i in is it its me my need of on or person so something that the their then there they this to want what when which who will with you your'.split(' '));
 const wordsOf = text => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
 // "slides" and "sliding" are "slide": the ends of a word count for nothing
 const root = word => word.length > 4 ? word.replace(/(?:ings?|ed|es|s|e)$/, '') : word;
-const asked = text => { const all = wordsOf(text), some = all.filter(w => !EMPTY.has(w)); return [...new Set((some.length ? some : all).map(root))]; };
-/** How well a text has a word: 1, or a little less when it only begins so. */
-const has = (words, word) => words.has(word) ? 1 : word.length > 1 && [...words].some(w => w.startsWith(word)) ? 0.7 : 0;
-const setOf = text => new Set(wordsOf(text).map(root));
+const asked = text => { const all = wordsOf(text), some = all.filter(w => !EMPTY.has(w)); return [...new Set(some.length ? some : all)]; };
+const setOf = text => { const all = [...new Set(wordsOf(text))]; return { all, roots: new Set(all.map(root)) }; };
+/** How well a text has a word: 1, or a little less when one only begins so. */
+const has = (words, word) => words.roots.has(root(word)) ? 1 : word.length > 2 && words.all.some(w => w.startsWith(word)) ? 0.7 : 0;
 
 const find = document.getElementById('find'), query = document.getElementById('query'), results = document.getElementById('results'), count = document.getElementById('count');
 let pages;
 const read = () => pages ??= fetch(`${find.dataset.from}search.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(list => list.map(page => ({
-  ...page, sets: [[setOf(page.name), 8 / Math.sqrt(setOf(page.name).size || 1)], [setOf(page.names.join(' ')), 6], [setOf(page.is), 4], [setOf(page.words), 1]], said: page.needs.map(need => [need, setOf(need)]),
+  ...page, sets: [[setOf(page.name), 8 / Math.sqrt(setOf(page.name).all.length || 1)], [setOf(page.names.join(' ')), 6], [setOf(page.is), 4], [setOf(page.words), 1]], said: page.needs.map(need => [need, setOf(need)]),
 }))).catch(e => { pages = undefined; throw e; });
 function rank(list, text) {
   const want = asked(text);
@@ -57,24 +79,31 @@ function rank(list, text) {
       if (best) hit += 1;
       score += best * worth[i];
     });
-    return { page, need: needs[0]?.[1] ? needs[0][0] : '', score: score * (hit / want.length) ** 2 + (needs[0]?.[1] ?? 0) * 2 };
-  }).filter(r => r.score > 0).sort((a, b) => b.score - a.score).slice(0, 10);
+    // half of the words, or it is there by chance
+    if (hit * 2 < want.length) return { score: 0 };
+    return { page, need: needs[0]?.[1] ? needs[0][0] : '', score: score * (hit / want.length) ** 2 + (needs[0]?.[1] ?? 0) * 3 + (page.name.toLowerCase() === text.trim().toLowerCase() ? 100 : 0) };
+  }).filter(r => r.score > 0).sort((a, b) => b.score - a.score).slice(0, 6);
 }
 async function answer() {
   const text = query.value;
-  if (!text.trim()) { results.replaceChildren(); count.textContent = ''; return; }
   let list;
   try { list = rank(await read(), text); } catch { count.textContent = 'The list did not load. Try it again.'; return; }
   if (text !== query.value) return;
-  results.replaceChildren(...list.map(({ page, need }) => make('li', {}, make('a', { href: find.dataset.from + page.to, textContent: page.name }), ...page.is ? [make('p', { textContent: page.is })] : [], ...need ? [make('p', { className: 'need', textContent: `When ${need}` })] : [])));
-  count.textContent = list.length ? `${list.length} found` : 'Nothing has these words. ';
-  if (!list.length) count.append(make('a', { href: `${find.dataset.from}which.html`, textContent: 'See all needs' }));
+  // with no word yet: all parts
+  if (!text.trim()) list = (await read()).filter(page => page.to.startsWith('parts/')).map(page => ({ page: { ...page, is: '' }, need: '' }));
+  const want = asked(text), marked = line => line.split(/([\p{L}\p{N}]+)/u).map(w => want.some(one => wordsOf(w).length && has(setOf(w), one)) ? make('mark', { textContent: w }) : w);
+  results.replaceChildren(...list.map(({ page, need }) => make('li', {}, make('a', { href: find.dataset.from + page.to, textContent: page.name }), ...page.is ? [make('p', {}, ...marked(page.is))] : [], ...need ? [make('p', { className: 'need' }, 'When ', ...marked(need))] : [])));
+  count.textContent = !text.trim() ? 'All parts' : list.length ? `${list.length} found` : 'Nothing has these words. Say it in another way, or ';
+  if (!list.length) count.append(make('a', { href: `${find.dataset.from}which.html`, textContent: 'see all needs' }));
 }
 // the link goes to the list of needs when there is no script
-document.addEventListener('click', e => { if (e.target.closest('a[data-opens="find"]')) { e.preventDefault(); read().catch(() => {}); if (query.value) query.select(); } });
+document.addEventListener('click', e => { if (e.target.closest('a[data-opens="find"]')) { e.preventDefault(); answer(); if (query.value) query.select(); } });
 query.addEventListener('input', answer);
 query.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); results.querySelector('a')?.click(); } });
 results.addEventListener('click', e => { if (e.target.closest('a')) find.close(); });
+
+// the files of the library are to be kept, and not to be read
+for (const a of document.querySelectorAll('.files a')) a.download = '';
 
 // ---- the list of needs gets shorter while a person types
 const need = document.getElementById('need');
@@ -82,8 +111,8 @@ if (need) {
   need.closest('[data-part]').hidden = false;
   const found = document.getElementById('found'), hint = found.textContent, groups = [...document.querySelectorAll('.needs')].map(box => ({ box, own: setOf(box.querySelector('h3').textContent + ' ' + (box.querySelector(':scope > p')?.textContent ?? '')), items: [...box.querySelectorAll('li')].map(li => [li, setOf(li.textContent)]) }));
   const heads = [...document.querySelectorAll('main > h2')];
-  const filter = () => {
-    const want = asked(need.value);
+  const filter = async () => {
+    const text = need.value, want = asked(text);
     let shown = 0;
     for (const { box, own, items } of groups) {
       const whole = want.every(w => has(own, w));
@@ -92,8 +121,15 @@ if (need) {
       box.hidden = !some;
       shown += some;
     }
+    // no line has all the words: the parts that come near, as the search has them
+    if (!shown) {
+      const near = await read().then(list => rank(list, text).map(r => r.page.to.split('#')[0] === 'which.html' ? r.page.to.split('#')[1] : r.page.to.match(/^parts\/(.+)\.html/)?.[1]), () => []);
+      if (text !== need.value) return;
+      for (const { box, items } of groups) { box.hidden = near.length > 0 && !near.includes(box.querySelector('h3').id); for (const [li] of items) li.hidden = false; }
+      found.textContent = near.length ? 'No line has all these words. These come near' : 'Nothing has these words. This is the whole list';
+    }
     for (const head of heads) { let el = head.nextElementSibling, any = false; while (el && el.localName !== 'h2') { any ||= !el.hidden; el = el.nextElementSibling; } head.hidden = !any; }
-    found.textContent = !want.length ? hint : shown ? `${shown} of ${groups.length} answer to it` : 'Nothing has all these words. Take one away.';
+    if (shown) found.textContent = want.length ? `${shown} of ${groups.length} fit` : hint;
   };
   need.addEventListener('input', filter);
   filter();

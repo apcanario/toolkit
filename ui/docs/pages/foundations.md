@@ -10,7 +10,7 @@
 
 A part is native HTML. `data-part` names the part and `data-el` names each element in it. One call, `mount(document)`, makes all parts of the page live, also those that come later.
 
-A part sends `partchange` before it changes. Your listener reads `e.detail`. `e.preventDefault()` keeps the part as it is. The state is in ARIA and in native attributes, so your CSS and your code read it there.
+Most parts send `partchange` before they change. Your listener reads `e.detail`. `e.preventDefault()` keeps the part as it is. A part that is one native control sends its native event: a slider has `input`, a sheet has `close`. The page of the part says which. The state is in ARIA and in native attributes, so your CSS and your code read it there.
 
 ## The use is the same always, the drawing adapts
 

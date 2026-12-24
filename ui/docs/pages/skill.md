@@ -1,11 +1,11 @@
 ---
 name: component-library
-description: Choose, take, draw and check a part of the component library: standard parts (buttons, tabs, sheets) and instruments (pads, dials, step grids). Use it when a page needs a control, or when a look for the parts is drawn.
+description: "Choose, take, draw and check a part of the component library. It has standard parts (buttons, tabs, sheets) and instruments (pads, dials, step grids). Use it when a page needs a control, or when a look for the parts is drawn."
 ---
 
 # How to use the library
 
-The library is behaviour on native HTML, with no look. A look draws it. Your app gives the words, the values and the sound.
+The library is behaviour on native HTML, with no look. A look draws it. Your app gives the words, the values and the sound. A link in this file is relative to the place on the site that you have it from: keep that address when you copy the file.
 
 ## 1. Choose
 
@@ -13,7 +13,7 @@ Start from what the person does, not from the name of a control. Read the line o
 
 {{choose}}
 
-All needs in one list: [Which part do I need?](which.md). One page for each part is `parts/<part>.md`. All contracts and guides are in [parts.json](parts.json).
+All needs in one list: [Which part do I need?](which.md). One page for each part is `parts/<part>.md`. One part as data is `parts/<part>.json`; all of them are in [parts.json](parts.json), which is large.
 
 ## 2. Take
 
@@ -22,7 +22,7 @@ All needs in one list: [Which part do I need?](which.md). One page for each part
 1. Copy the first good example of the page. It has its styles, its markup and its script, and it works in an empty page.
 2. Keep each `data-part` and `data-el`. Change the words, the values and the ids.
 3. Give what stands under "Your app gives".
-4. Listen for `partchange`, not for the click. `e.detail` is on the page, under "Events".
+4. Listen for what stands on the page of the part under "Events". For most parts that is `partchange`, with its `e.detail`, and not the click. A slider has the native `input`, a sheet the native `close`.
 5. Serve the page. A browser loads no module from a file that is opened by itself.
 6. Never edit a file of the library in the app.
 

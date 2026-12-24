@@ -22,7 +22,7 @@
     },
     shown({ theme, mode }) {
       const look = data.fronts[theme], chip = bar.querySelector(`[value="${theme}"]`);
-      const text = `${look.name}, ${mode}. ${look.invented ? 'A playground look, yours to take' : 'The look of an app, an example'}.`;
+      const text = look.invented ? 'A playground look, yours to take' : 'The look of an app, an example';
       if (line.textContent !== text) line.textContent = text;
       try { sessionStorage.setItem(KEY, JSON.stringify({ theme, mode })); } catch { /* private: the look stays for this page */ }
       // the row moves, the page does not

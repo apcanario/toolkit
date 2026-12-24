@@ -148,10 +148,14 @@ def inline(text) -> str:
     return out
 
 
+LONG = 14  # lines: a longer code shows its first ones, and a button for all
+
+
 def pre(b: Pre) -> str:
-    name = b.label or "The code"
+    name, many = b.label or "The code", b.code.count("\n") + 1
+    more = f'<button type="button" class="more" aria-expanded="false">Show all, {many} lines</button>' if many > LONG else ""
     return (f'<figure class="code"><figcaption><span>{escape(b.label)}</span><button type="button" data-part="button" class="copy" aria-label="Copy: {escape(name)}">Copy</button></figcaption>'
-            f'<pre tabindex="0" role="region" aria-label="{escape(name)}"><code>{escape(b.code, quote=False)}</code></pre></figure>')
+            f'<pre tabindex="0" role="region" aria-label="{escape(name)}"><code>{escape(b.code, quote=False)}</code></pre>{more}</figure>')
 
 
 def html(blocks: list, ids: dict | None = None) -> str:

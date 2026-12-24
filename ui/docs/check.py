@@ -86,9 +86,10 @@ def sources(ui: Path) -> dict:
     return out
 
 
-def faults(out: Path, ui: Path = HERE.parent) -> list:
-    found, parts = [], sources(ui)
-    say = lambda file, what: found.append(f"{file}: {what}")
+def faults(out: Path, ui: Path = HERE.parent, found: bool = False) -> list:
+    """found: the site was built for search engines too."""
+    bad, parts = [], sources(ui)
+    say = lambda file, what: bad.append(f"{file}: {what}")
     text = {p.relative_to(out).as_posix(): p.read_text("utf-8") for p in out.rglob("*") if p.suffix in (".html", ".md", ".txt", ".json", ".css", ".js") and "/fonts/" not in p.as_posix()}
     pages = {n: Page(t) for n, t in text.items() if n.endswith(".html")}
     ours = {n: p for n, p in pages.items() if not n.startswith("try/")}
@@ -118,6 +119,15 @@ def faults(out: Path, ui: Path = HERE.parent) -> list:
                 say(name, f'"{to}" is of another host')
         for i in {i for i in page.ids if page.ids.count(i) > 1}:
             say(name, f'the id "{i}" is there two times')
+    for name in pages:
+        if ('<meta name="robots" content="noindex, nofollow">' in text[name]) == found:
+            say(name, "says noindex, and the site is to be found" if found else "a search engine may list it: it has no noindex")
+    for name in ("robots.txt", *(n for n in text if "sitemap" in n)):
+        if (out / name).exists():
+            say(name, "names the address of a site that nothing links to")
+    for name in [*ours, *(n[:-5] + ".md" for n in ours)]:
+        if "Version 0, in work" not in text.get(name, "Version 0, in work"):
+            say(name, "does not say how far the site is")
     for name, page in ours.items():
         for what in page.controls:
             say(name, what)
@@ -160,18 +170,25 @@ def faults(out: Path, ui: Path = HERE.parent) -> list:
                 say(file, f"does not name {part}")
         if not any(e["to"] == page for e in search):
             say("search.json", f"does not find {part}")
+        if listed.get(part) != json.loads(text.get(f"parts/{part}.json", "null")):
+            say(f"parts/{part}.json", "is not what parts.json says of it")
         for name in ours:
             if f'parts/{part}.html"' not in text[name]:
                 say(name, f"its list of parts has no {part}")
+        have = {"./lib/" + f for f in listed.get(part, {}).get("files", [])}
         for e in (guide or {}).get("examples", []):
             code, alone = (folder / e["markup"]).read_text("utf-8").strip(), text.get(f"try/{e['markup']}", "")
             if code not in alone:
                 say(f"try/{e['markup']}", "is not the example, byte for byte")
             if code not in [c.rstrip("\n") for c in ours[page].codes] or code not in text[twin] or code not in [x["code"] for x in listed.get(part, {}).get("examples", [])]:
                 say(page, f"the code of {e['markup']} is another one")
+            if e["good"] and (lost := set(re.findall(r"""["'](\./lib/[^"']+)["']""", code)) - have):
+                say(page, f"“Take it” does not bring {', '.join(sorted(lost))}, and {e['markup']} needs it")
             box = re.search(rf'<section class="example( bad)?">(?:(?!<section).)*?try/{re.escape(e["markup"])}"', text[page], flags=re.S)
             if not box or bool(box[1]) == e["good"] or f"<strong>{'Good.' if e['good'] else 'Not so.'}" not in box[0]:
                 say(page, f"{e['markup']} is not marked as {'good' if e['good'] else 'bad'}")
+        if not all(f'../try/lib/{f}"' in text[page] for f in listed.get(part, {}).get("files", [])):
+            say(page, "“Take it” does not name all files")
         for line in (guide or {}).get("not_when", []):
             to = line["instead"].split(":")[0]
             if to in parts and f'href="../parts/{to}.html' not in text[page]:
@@ -187,7 +204,7 @@ def faults(out: Path, ui: Path = HERE.parent) -> list:
                 say(f"looks/{look.name}/{file}", "is not there")
         if f'data-value="{look.name}"' not in text.get("index.html", "") and f'value="{look.name}"' not in text.get("index.html", ""):
             say("index.html", f"has no switch for the look {look.name}")
-    return found
+    return bad
 
 
 if __name__ == "__main__":
