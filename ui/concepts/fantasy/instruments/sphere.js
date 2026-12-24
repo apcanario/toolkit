@@ -50,7 +50,7 @@ export const look = {
     b.dots(g, { back: false, pick: own, shape: round(1.6, 0, 0, 1.5), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = soot; g.fill(); } });
     b.dots(g, { back: false, pick: own, shape: round(1.6, 0, 0, 0.5), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = b.hue(q); g.fill(); } });
     b.dots(g, { back: false, pick: own, shape: (g, x, y, r) => round(0.55, -r * 0.5, -r * 0.55)(g, x, y, r), paint(g, q, alpha) { g.globalAlpha = 0.75 * faint(alpha); g.fillStyle = 'white'; g.fill(); } });
-    if (b.chosen >= 0) {
+    if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen], glow = g.createRadialGradient(x, y, 0, x, y, 40);
       glow.addColorStop(0, flame); glow.addColorStop(1, 'rgba(242,161,58,0)'); g.globalAlpha = 0.6; g.fillStyle = glow; g.beginPath(); g.arc(x, y, 40, 0, TAU); g.fill();
       g.lineWidth = 2; g.strokeStyle = heart; for (const r of b.rings) { g.globalAlpha = Math.min(1, r.alpha * 1.3); g.beginPath(); g.arc(x, y, r.r + 9, 0, TAU); g.stroke(); }

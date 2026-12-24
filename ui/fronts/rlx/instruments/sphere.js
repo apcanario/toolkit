@@ -22,13 +22,13 @@ export const look = {
     b.dust(g, { colour: () => dark, cell: U, alpha: (a, i) => b.near[i] || (b.z[i] > 0.25 && a > 0.3) ? 1 : 0 });
     g.globalAlpha = 1;
     // the aim: a dot at each 9 px
-    if (b.links.length) { const s = U / 2; g.fillStyle = dark; for (const l of b.links) { const p = walk(); b.bow(p, l, true); let left = 0; for (let i = 1; i < p.at.length; i++) { const [x0, y0] = p.at[i - 1], [x, y, up] = p.at[i], d = Math.hypot(x - x0, y - y0); if (up || !d) continue; for (; left < d; left += 7.5) square(x0 + (x - x0) * left / d, y0 + (y - y0) * left / d, s); left -= d; } } }
+    if (b.links.length) { const s = U / 2; g.fillStyle = dark; for (const l of b.links) { const p = walk(); b.bow(p, l, true); let left = 0; for (let i = 1; i < p.at.length; i++) { const [x0, y0] = p.at[i - 1], [x, y, up] = p.at[i], d = Math.hypot(x - x0, y - y0); if (up || !d) continue; for (; left < d; left += 6) square(x0 + (x - x0) * left / d, y0 + (y - y0) * left / d, s); left -= d; } } }
     const own = i => b.named[i] && i !== b.chosen, size = (i, r) => (b.dim > 0.5 && !b.near[i] ? 1 : r < 1.9 ? 1 : r < 3.6 ? 2 : 3) * U + U / 2, pip = more => (g, x, y, r, i) => { const s = size(i, r) - U / 2 + more, X = on(x), Y = on(y); if (s > 4) { g.rect(X - s, Y - s + U, 2 * s, 2 * s - 2 * U); g.rect(X - s + U, Y - s, 2 * s - 2 * U, 2 * s); } else g.rect(X - s, Y - s, 2 * s, 2 * s); };
     b.dots(g, { back: false, pick: own, shape: pip(U), paint(g) { g.globalAlpha = 1; g.fillStyle = dark; g.fill(); } });
     b.dots(g, { back: false, pick: own, shape: pip(0), paint(g, q) { g.fillStyle = b.hue(q); g.fill(); } });
     // the light on the ball: two spots, as each ball of this look has them
     g.fillStyle = 'white'; const hx = on(-R * 0.46), hy = on(-R * 0.52); g.fillRect(hx, hy, 5 * U, 2 * U); g.fillRect(hx - U, hy + 2 * U, 4 * U, 2 * U); g.fillRect(hx - U, hy + 5 * U, U, U);
-    if (b.chosen >= 0) {
+    if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
       const x = on(b.x[b.chosen]), y = on(b.y[b.chosen]);
       g.fillStyle = dark; for (const ring of b.rings) { g.globalAlpha = ring.alpha > 0.15 ? 1 : 0; for (let i = 0; i < 16; i++) { const t = i / 16 * TAU; square(x + Math.cos(t) * (ring.r + 6), y + Math.sin(t) * (ring.r + 6), U / 2); } }
       g.globalAlpha = 1; for (const [s, colour] of [[13.5, dark], [10.5, b.ink('--coral')]]) { g.fillStyle = colour; g.fillRect(x - s, y - s + U, 2 * s, 2 * s - 2 * U); g.fillRect(x - s + U, y - s, 2 * s - 2 * U, 2 * s); }

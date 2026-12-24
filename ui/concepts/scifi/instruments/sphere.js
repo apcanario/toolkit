@@ -33,7 +33,7 @@ export const look = {
     const own = i => b.named[i] && i !== b.chosen, sign = (k, more) => (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * k + more), faint = a => b.dim > 0.4 && a < 0.34 ? 0.3 : 1;
     b.dots(g, { back: false, pick: own, shape: sign(1.7, 3), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = b.ink('--solid'); g.fill(); } });
     b.dots(g, { back: false, pick: own, shape: sign(1.7, 0.9), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = beam; g.fill(); } });
-    if (b.chosen >= 0) {
+    if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen];
       for (const r of b.rings) line(beam, 1.3, Math.min(1, r.alpha * 1.4), () => g.arc(x, y, r.r + 7, 0, TAU));
       g.globalAlpha = 1; g.fillStyle = b.ink('--solid'); g.beginPath(); b.sign(g, b.group[b.chosen], x, y, 12); g.fill(); g.fillStyle = signal; g.beginPath(); b.sign(g, b.group[b.chosen], x, y, 8.5); g.fill();

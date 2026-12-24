@@ -38,7 +38,7 @@ export const look = {
     const own = i => b.named[i] && i !== b.chosen, sign = (k, more) => (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * k + more), faint = a => b.dim > 0.4 && a < 0.34;
     b.dots(g, { back: false, pick: own, shape: sign(1.6, 3.4), paint(g, q, alpha) { g.globalAlpha = faint(alpha) ? 0.5 : 1; g.fillStyle = ground; g.fill(); } });
     b.dots(g, { back: false, pick: own, shape: sign(1.6, 1), paint(g, q, alpha) { g.globalAlpha = faint(alpha) ? 0.3 : 1; g.fillStyle = ink; g.fill(); } });
-    if (b.chosen >= 0) {
+    if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen], cross = () => { g.moveTo(x - 14, y); g.lineTo(x + 14, y); g.moveTo(x, y - 14); g.lineTo(x, y + 14); };
       g.lineCap = 'butt'; for (const r of b.rings) stroke(orange, 2, Math.min(1, r.alpha * 1.5), () => { for (let s = 0; s <= 40; s++) { const t = s / 40 * TAU, l = (r.r + 9) * (1 + 0.05 * Math.sin(2 * t + 1) + 0.03 * Math.sin(3 * t)); g.lineTo(x + Math.cos(t) * l, y + Math.sin(t) * l); } });
       g.lineCap = 'square'; stroke(edge, 10, 1, cross); stroke(orange, 6, 1, cross);

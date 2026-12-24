@@ -102,7 +102,7 @@ const linksOf = (w, i) => said(w.words.links[(w.plural ??= new Intl.PluralRules(
 const wordsOf = (w, i) => ({ name: w.points[i].name, group: w.groups[w.group[i]].name, links: linksOf(w, i) });
 const isIn = (w, i) => !w.off.has(w.group[i]);
 /** The links of the chosen point that are drawn, the strongest first, and what they leave bright. */
-function tied(w) { w.near.fill(0); w.tied = w.chosen < 0 ? [] : w.ties[w.chosen].filter(t => isIn(w, t.to)).slice(0, LINKS); if (w.chosen >= 0) w.near[w.chosen] = 1; for (const t of w.tied) w.near[t.to] = 1; }
+function tied(w) { w.near.fill(0); w.tied = w.chosen < 0 ? [] : w.ties[w.chosen].filter(t => isIn(w, t.to)).slice(0, LINKS); if (w.chosen >= 0) w.near[w.chosen] = 1; for (const t of w.tied) w.near[t.to] = 1; const to = w.tied.map(t => t.to); w.firsts = [...to.filter(i => w.ball.named[i]), ...to.filter(i => !w.ball.named[i])]; }
 function listed(w) {
   const list = named(w.part, 'list'), { words } = w;
   if (!list) return;
@@ -227,12 +227,12 @@ function ball(w) {
         on = here; X = x; Y = y; Z = z;
       }
     },
-    /** A link as a path: a bow over the ball from the chosen point, as far as it has grown. front: the part that the ball does not hide. */
+    /** A link as a path: a bow over the ball from the chosen point, as far as it has grown. It comes down to the ball at the edge, so that a link to the far side ends there and not in the air. front: the part that the ball does not hide. */
     bow(g, link, front) {
       const { R } = o, [ax, ay, az] = link.from, [bx, by, bz] = link.to, d = clamp(ax * bx + ay * by + az * bz, -1, 1), a = Math.acos(d), s = Math.sin(a) || 1, high = 0.05 + 0.17 * a / Math.PI, steps = Math.max(3, Math.ceil(STEPS * Math.min(1, a / 1.6 + 0.2)));
       let on = false;
       for (let j = 0; j <= steps; j++) {
-        const t = j / steps * link.grown, p = Math.sin((1 - t) * a) / s, q = Math.sin(t * a) / s, l = 1 + high * Math.sin(Math.PI * t), x = (ax * p + bx * q) * l, y = (ay * p + by * q) * l, z = az * p + bz * q, here = (z >= 0 || x * x + y * y > 1) === front;
+        const t = j / steps * link.grown, p = Math.sin((1 - t) * a) / s, q = Math.sin(t * a) / s, z = az * p + bz * q, l = 1 + high * Math.sin(Math.PI * t) * Math.min(1, Math.max(0, z * 2.5)), X = (ax * p + bx * q) * l, Y = (ay * p + by * q) * l, o1 = Math.max(1, Math.hypot(X, Y)), x = X / o1, y = Y / o1, here = z >= 0 === front;
         if (here) g[on ? 'lineTo' : 'moveTo'](x * R, -y * R); on = here;
       }
     },
@@ -350,14 +350,14 @@ function measure(w, list) {
 function name(w) {
   const { ball: b, part } = w, box = named(part, 'names'), { W, H } = b, must = new Set([w.chosen, part.hasAttribute('data-focus') ? w.active : -1]);
   if (!box) return;
-  for (const i of must) if (i < 0 || b.z[i] < -0.2) must.delete(i);
+  for (const i of must) if (i < 0 || b.z[i] < -0.05) must.delete(i);
   const list = [...must], most = w.chosen < 0 ? NAMES : NEAR + 1;
-  if (b.born === 1) for (const i of w.chosen < 0 ? w.named : w.tied.map(t => t.to)) { if (list.length >= most + 14) break; if (isIn(w, i) && b.z[i] > (w.chosen < 0 ? 0.3 : 0.05) && !must.has(i)) list.push(i); }
+  if (b.born === 1) for (const i of w.chosen < 0 ? w.named : w.firsts) { if (list.length >= most + 14) break; if (isIn(w, i) && b.z[i] > (w.chosen < 0 ? 0.3 : 0.05) && !must.has(i)) list.push(i); }
   measure(w, list);
   const placed = [], high = w.high;
   for (const i of list) {
     if (placed.length >= most && !must.has(i)) break;
-    const X = W / 2 + b.x[i], Y = H / 2 + b.y[i], r = b.r[i] + (i === w.chosen ? 9 : 6), wide = w.wide[i], sides = [X + r, X - r - wide];
+    const X = W / 2 + b.x[i], Y = H / 2 + b.y[i], r = b.r[i] + (i === w.chosen ? 15 : 6), wide = w.wide[i], sides = [X + r, X - r - wide];
     if (w.sides.get(i) === 1) sides.reverse();
     let to = sides.find(x => x >= 4 && x + wide <= W - 4), y = Y - high / 2;
     if (must.has(i)) { to ??= clamp(sides[0], 4, W - 4 - wide); y = clamp(y, 2, H - high - 2); } else if (y < 2 || y > H - high - 2) to = undefined;

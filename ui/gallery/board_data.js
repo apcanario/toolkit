@@ -22,3 +22,15 @@ export function garden() {
   for (const p of named) for (let i = 0; i < 2 + p.weight * 16; i++) { const o = pick(named); if (o !== p && next() < 0.35 + o.weight) links.push([p.id, o.id, 2 + next() * 5, 'grows well beside']); }
   return { points, links, groups };
 }
+/** The diary of the same garden, for the thread: what was planted, sown and picked, from 1987 on. Three years have nothing. */
+export function diary() {
+  const next = chance(23), { points, groups } = garden(), named = points.filter(p => p.named), items = [], two = n => String(n).padStart(2, '0'), DID = { trees: ['planted', 'cut back'], flowers: ['sown', 'in flower'], herbs: ['sown', 'dried'], fruit: ['planted', 'picked'], roots: ['sown', 'dug up'] };
+  for (let year = 1987; year <= 2026; year++) {
+    if (year > 2003 && year < 2007) continue;
+    for (let i = 0, n = 1 + Math.floor(next() ** 2 * 30 * (year - 1980) / 40); i < n; i++) {
+      const plant = named[next() * named.length | 0], sure = year < 1991 ? 0 : next(), month = 1 + Math.floor(next() * 12), date = year === 1987 ? '~1987' : sure > 0.18 ? `${year}-${two(month)}-${two(1 + Math.floor(next() * 28))}` : sure > 0.08 ? `${year}-${two(month)}` : String(year);
+      items.push({ id: `${year}-${i}`, date, name: `${plant.name} ${DID[plant.group][+(next() < 0.5)]}`, group: plant.group, weight: next() });
+    }
+  }
+  return { items, groups };
+}

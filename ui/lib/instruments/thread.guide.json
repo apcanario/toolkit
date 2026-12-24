@@ -1,0 +1,21 @@
+{
+  "part": "thread",
+  "for": "To see how years were full or empty, and to go into one of them.",
+  "use_when": ["Things have dates over 5 to 100 years.", "It matters which years were full, and which had nothing.", "People go down one page and open what they want."],
+  "not_when": [
+    { "case": "All is in one month or one day.", "instead": "a list with dates, or a calendar" },
+    { "case": "How long a thing went on is the point.", "instead": "a chart with bars" },
+    { "case": "Somebody looks for one thing by its name.", "instead": "a list with a search" },
+    { "case": "Two rows of time must be compared.", "instead": "a table" }
+  ],
+  "data": { "items": "20 to 5,000", "years": "5 to 100", "in one year": "1 to 150 is best: all of them come into the page when it opens", "groups": "1 to 6" },
+  "words": { "title": "up to 14 letters on a phone, beside the button", "name of a thing": "up to 34 letters: two lines beside the year", "turn": "up to 16 letters" },
+  "keys": "Tab to the years. Up and down go from year to year, right opens, right again goes to the days, left goes back and closes.",
+  "screen_reader": "A year says: 2019, 14 things, the most important one, closed. A day says its whole date, and a date that is not exact says so: about 1987, some time in 2019.",
+  "examples": [
+    { "name": "The diary of a garden", "items": "what was planted, sown and picked", "groups": "trees, flowers, herbs, fruit, roots", "gaps": "years with no garden" },
+    { "name": "A library of films", "items": "films by the day one saw them", "groups": "where one saw them", "gaps": "years with no film" },
+    { "name": "The trees of a city", "items": "trees by the day they were planted", "groups": "parts of the city", "gaps": "years in which nobody planted" }
+  ],
+  "goes_wrong": ["All things have the same weight: then the first one of the year stands beside it.", "The gaps are off, and nobody sees that years are missing.", "A date is a guess, and it is written as if it were sure. Write ~1987.", "The thread stands in a low box on a phone: it scrolls in the box, and the page does not."]
+}

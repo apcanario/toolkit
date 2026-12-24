@@ -19,12 +19,12 @@ export const look = {
     // the crosses of the printer
     const cx = b.W / 2 - 18, cy = b.H / 2 - 18;
     stroke(type, 1, 1, () => { for (const [x, y] of [[-cx, -cy], [cx, -cy], [-cx, cy], [cx, cy]]) { g.moveTo(x - 7, y); g.lineTo(x + 7, y); g.moveTo(x, y - 7); g.lineTo(x, y + 7); g.moveTo(x + 4, y); g.arc(x, y, 4, 0, TAU); } });
-    const over = light ? 'multiply' : 'source-over', own = i => b.named[i] && i !== b.chosen, sign = (k, more) => (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * k + more), faint = a => b.dim > 0.4 && a < 0.34 ? 0.3 : 1;
+    const over = light ? 'multiply' : 'source-over', own = i => b.named[i] && i !== b.chosen, sign = (k, more) => (g, x, y, r, i) => b.sign(g, b.group[i], x, y, r * k + more), faint = a => b.dim > 0.4 && a < 0.34 ? 0.26 : 1;
     b.dust(g, { colour: () => light ? type : second, size: 1.25, alpha: a => a < 0.1 ? 0 : faint(a) });
     if (b.links.length) { if (b.slow < 2) stroke(sheet, 4, 1, () => { for (const l of b.links) b.bow(g, l, true); }); stroke(type, 1.6, 1, () => { for (const l of b.links) b.bow(g, l, true); }); }
-    b.dots(g, { back: false, pick: own, shape: sign(1.7, 3.2), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = sheet; g.fill(); } });
-    b.dots(g, { back: false, pick: own, shape: sign(1.7, 1.2), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = second; g.fill(); } });
-    if (b.chosen >= 0) {
+    b.dots(g, { back: false, pick: own, shape: sign(1.7, 3.2), paint(g, q, alpha) { if (faint(alpha) < 1) return; g.globalAlpha = 1; g.fillStyle = sheet; g.fill(); } });
+    b.dots(g, { back: false, pick: own, shape: (g, x, y, r, i) => sign(b.bright(i) ? 1.7 : 1, 1.2)(g, x, y, r, i), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = second; g.fill(); } });
+    if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen], r = 17;
       g.globalAlpha = 1; g.globalCompositeOperation = over; g.fillStyle = second; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.globalCompositeOperation = 'source-over';
       for (const ring of b.rings) stroke(second, 1.4, Math.min(1, ring.alpha * 1.4), () => g.arc(x, y, ring.r + 11, 0, TAU));

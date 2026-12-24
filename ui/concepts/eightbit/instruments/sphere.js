@@ -24,7 +24,7 @@ export const look = {
       if (x * x + y * y > (1 - 2.2 * U / R) ** 2) return I;
       const t = list[at(X, Y, Z)], i = Math.round(x * R / U), j = Math.round(y * R / U), dark = 0.55 * z - 0.5 * x + 0.45 * y;
       if (night) return t === 1 || t === 3 ? H : I; // one is chosen: the house is dark, and only the lamps of its links are lit
-      if (t === 1 || t === 3) return I; if (t === 4) return B;
+      if (t === 1) return I; if (t === 3) return H; if (t === 4) return B;
       return dark < -0.02 ? (i + j & 1 ? H : B) : dark < 0.2 ? ((i & 1) + (j & 1) === 2 ? H : B) : B;
     }, { cell: U, smooth: false });
     b.dust(g, { colour: () => night ? lamp : b.ink('--verdigris'), cell: 2 * U, alpha: (a, i) => b.z[i] > 0.1 && a > 0.08 && (!night || b.near[i]) ? 1 : 0 });
@@ -37,7 +37,7 @@ export const look = {
     const own = i => b.named[i] && i !== b.chosen, far = i => b.dim > 0.5 && !b.near[i], unit = (i, r) => r > 3.4 ? 4 : 2, put = (dx, dy) => (g, x, y, r, i) => { const u = far(i) ? 2 : unit(i, r); sprite(g, SIGNS[(b.role(b.group[i]) - 1) % 6], on(x - 2.5 * u) + dx, on(y - 2.5 * u) + dy, u); };
     for (const [dx, dy] of [[-2, 0], [2, 0], [0, -2], [0, 2]]) b.dots(g, { back: false, pick: own, shape: put(dx, dy), paint(g) { g.globalAlpha = 1; g.fillStyle = ink; g.fill(); } });
     b.dots(g, { back: false, pick: own, shape: put(0, 0), paint(g, q, alpha) { g.globalAlpha = 1; g.fillStyle = b.dim > 0.4 && alpha < 0.34 ? b.ink('--verdigris') : lamp; g.fill(); } });
-    if (b.chosen >= 0) {
+    if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
       const x = on(b.x[b.chosen]), y = on(b.y[b.chosen]);
       g.fillStyle = lamp; for (const ring of b.rings) if (ring.alpha > 0.12) for (let i = 0; i < 20; i++) { const t = i / 20 * TAU, s = ring.r + 14; g.fillRect(on(x + Math.cos(t) * s) - 2, on(y + Math.sin(t) * s) - 2, 4, 4); }
       g.fillStyle = ink; g.fillRect(x - 14, y - 14, 28, 30); g.fillRect(x - 10, y - 18, 20, 4); g.fillStyle = lamp; g.fillRect(x - 10, y - 12, 20, 24); g.fillRect(x - 6, y - 14, 12, 2); g.fillStyle = bone; g.fillRect(x - 16, y + 12, 32, 4);

@@ -26,7 +26,7 @@ export const look = {
     for (let q = 0; q < G; q++) for (let k = BITS - 1; k >= 0; k--) if (own[q].length) line(b.hue(q), 2.6 - k * 0.4, 0.85 - k * 0.16, () => { for (const i of own[q]) b.line(g, tailOf(b, i, b.placeOf(i))[k], true); });
     for (const front of [0, 1]) if (b.links.length && front) for (let q = 0; q < G; q++) { const some = b.links.filter(l => l.group === q); if (some.length) line(b.hue(q), 1.1, 0.9, () => { for (const l of some) b.bow(g, l, true); }); }
     b.dots(g, { back: false, pick: i => b.named[i] && i !== b.chosen, shape: (g, x, y, r) => { const s = r * 1.15; g.moveTo(x + s, y); g.arc(x, y, s, 0, TAU); }, paint(g, q, alpha) { g.globalAlpha = Math.min(1, alpha * 1.2); g.fillStyle = b.hue(q); g.fill(); } });
-    if (b.chosen >= 0) {
+    if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen], hue = b.hue(b.group[b.chosen]);
       g.globalAlpha = 1; g.fillStyle = bg; g.beginPath(); g.arc(x, y, 11, 0, TAU); g.fill();
       line(hue, 2, 1, () => g.arc(x, y, 11, 0, TAU)); g.fillStyle = tx; g.beginPath(); g.arc(x, y, 5, 0, TAU); g.fill();

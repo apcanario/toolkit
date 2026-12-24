@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""The page of the world: the same garden on the data sphere in all looks, each in a shadow root, one file and no request.
+"""The page of the world: the same garden on the data sphere and its diary on the timeline thread in all looks, each in a shadow root, one file and no request.
 
     python3 docs/plans/i7/build.py            writes docs/plans/i7/world.html
     python3 docs/plans/i7/build.py --check    exit 1 when the file is not the one that the sources give
 
-It reads what the switchboard reads of a look (tokens, components.css, fonts) and <look>/instruments/sphere.{html,css,js}. The garden is that of the switchboard (ui/gallery/board_data.js). The small tree, the modules in one script and
+It reads what the switchboard reads of a look (tokens, components.css, fonts) and <look>/instruments/{sphere,thread}.{html,css} and sphere.js. The garden is that of the switchboard (ui/gallery/board_data.js). The small tree, the modules in one script and
 the dressing are those of the pages before (docs/plans/i1/build.py, i3/build.py). Needs Python 3.11, and Node for the tokens.
 """
 import importlib.util
@@ -28,7 +28,7 @@ pan, board, UI, LIB = pads.pan, pads.board, pads.UI, pads.LIB
 ORDER = json.loads((UI / "gallery" / "board.json").read_text("utf-8"))
 LOOKS = [("Apps", [f"fronts/{n}" for n in ORDER["looks"]]), ("Playground systems", [f"concepts/{n}" for n in ORDER["concepts"]])]
 WORDS = {"grv": "groovebox", "wado": "wado-ryu"}
-PARTS = ("sphere",)
+PARTS = ("sphere", "thread")
 
 
 def cell(folder: Path, part: str, lib: str, tokens: str) -> str:

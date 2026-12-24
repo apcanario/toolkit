@@ -5,18 +5,21 @@ export const look = {
     const { g, R } = b, ink = b.ink('--fg'), back = b.ink('--back'), red = b.ink('--red');
     if (!ink) return true; // the colours come with the style sheet
     const line = (stroke, width, alpha, draw) => { g.strokeStyle = stroke; g.lineWidth = width; g.globalAlpha = alpha; g.beginPath(); draw(); g.stroke(); };
-    line(ink, 1, 0.5, () => g.arc(0, 0, R * 1.03, 0, TAU));
-    line(back, 1, 1, () => b.line(g, RING, false));
-    if (b.links.length) line(ink, 1, 0.16, () => { for (const l of b.links) b.bow(g, l, false); });
-    b.dust(g, { sides: 'both', colour: (q, front) => front ? ink : back, alpha: (a, i) => b.z[i] < 0 ? Math.min(1, a * 3.2) : a });
+    // the body: one flat tone, so that it is a thing and not a hole
+    g.globalAlpha = 1; g.fillStyle = b.ink('--body'); g.beginPath(); g.arc(0, 0, R * 1.03, 0, TAU); g.fill();
+    line(ink, 1.2, 1, () => g.arc(0, 0, R * 1.03, 0, TAU));
+    const ring = 1 - 0.72 * b.dim; // with one chosen the ring steps back: the links are the lines now
+    line(back, 1, ring, () => b.line(g, RING, false));
+    if (b.links.length) line(back, 1, 0.7, () => { for (const l of b.links) b.bow(g, l, false); });
+    b.dust(g, { size: 1.3, sides: 'both', colour: (q, front) => front ? ink : back, alpha: (a, i) => b.z[i] < 0 ? Math.min(1, a * 3.2) : a });
     b.dots(g, { front: false, pick: i => b.named[i], paint(g, group, alpha) { g.globalAlpha = Math.min(1, alpha * 3.2); g.fillStyle = back; g.fill(); } });
-    if (b.links.length) line(ink, 1, 0.5, () => { for (const l of b.links) b.bow(g, l, true); });
-    b.dots(g, { back: false, pick: i => b.named[i] && i !== b.chosen, paint(g, group, alpha) { g.globalAlpha = alpha; g.fillStyle = b.hue(group); g.fill(); } });
-    line(ink, 1, 1, () => b.line(g, RING, true));
-    if (b.chosen >= 0) {
+    if (b.links.length) line(ink, 1.7, 0.85, () => { for (const l of b.links) b.bow(g, l, true); });
+    b.dots(g, { back: false, pick: i => b.named[i] && i !== b.chosen, shape: (g, x, y, r) => { const s = r * 1.3 + 0.4; g.moveTo(x + s, y); g.arc(x, y, s, 0, TAU); }, paint(g, group, alpha) { g.globalAlpha = Math.min(1, alpha * 1.3); g.fillStyle = b.hue(group); g.fill(); } });
+    line(ink, 1, ring, () => b.line(g, RING, true));
+    if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen];
       for (const r of b.rings) line(red, 1, r.alpha, () => g.arc(x, y, r.r, 0, TAU));
-      g.globalAlpha = 1; g.fillStyle = red; g.beginPath(); g.arc(x, y, b.r[b.chosen] + 1.5, 0, TAU); g.fill();
+      g.globalAlpha = 1; g.fillStyle = red; g.beginPath(); g.arc(x, y, b.r[b.chosen] * 1.3 + 4, 0, TAU); g.fill();
     }
     g.globalAlpha = 1;
   },

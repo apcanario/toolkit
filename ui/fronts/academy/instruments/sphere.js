@@ -39,7 +39,7 @@ export const look = {
     const from = -TAU / 4 + lean, X = Math.cos(from), Y = Math.sin(from);
     stroke(dark, 6.5, 1, () => g.arc(0, 0, r + 2, from - 0.06, from + TAU / 2 + 0.06)); stroke(brass, 4, 1, () => g.arc(0, 0, r + 2, from - 0.05, from + TAU / 2 + 0.05));
     for (const s of [1, -1]) { g.globalAlpha = 1; g.fillStyle = brass; g.strokeStyle = dark; g.lineWidth = 1.2; g.beginPath(); g.arc(X * s * (r + 3), Y * s * (r + 3), 5.5, 0, TAU); g.fill(); g.stroke(); }
-    if (b.chosen >= 0) {
+    if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen], hue = b.hue(b.group[b.chosen]);
       for (const ring of b.rings) stroke(fg, 1.2, Math.min(1, ring.alpha * 1.4), () => { const s = ring.r + 6; g.moveTo(x, y - s); g.lineTo(x + s, y); g.lineTo(x, y + s); g.lineTo(x - s, y); g.closePath(); });
       for (const [s, colour] of [[14, card], [11.5, fg], [7, hue]]) { g.globalAlpha = 1; g.fillStyle = colour; g.beginPath(); g.moveTo(x, y - s); g.lineTo(x + s, y); g.lineTo(x, y + s); g.lineTo(x - s, y); g.closePath(); g.fill(); }

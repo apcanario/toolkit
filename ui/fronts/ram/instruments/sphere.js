@@ -24,6 +24,8 @@ export const look = {
     const seam = (w, colour) => { g.lineCap = g.lineJoin = 'round'; g.lineWidth = w; g.strokeStyle = colour; g.stroke(); };
     g.beginPath(); for (const s of seams) b.line(g, s, true); seam(5, dark);
     const box = (k, less = 0) => (g, x, y, r) => { const s = r * k - less; g.rect(x - s, y - s, 2 * s, 2 * s); };
+    g.globalAlpha = 0.2; g.fillStyle = dark; g.beginPath(); g.arc(0, 0, R, 0, TAU); g.arc(-R * 0.2, -R * 0.22, R * 1.04, 0, TAU, true); g.save(); g.clip('evenodd'); g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill(); g.restore();
+    g.globalAlpha = 1; g.strokeStyle = pale; g.lineCap = 'butt'; g.lineWidth = R * 0.055; g.beginPath(); g.arc(0, 0, R * 0.84, TAU * 0.55, TAU * 0.63); g.moveTo(Math.cos(TAU * 0.645) * R * 0.84, Math.sin(TAU * 0.645) * R * 0.84); g.arc(0, 0, R * 0.84, TAU * 0.645, TAU * 0.665); g.stroke();
     b.dust(g, { colour: () => dark, size: 1.15, alpha: (a, i) => b.bright(i) && a > 0.1 ? 1 : 0.2 });
     g.globalAlpha = 1;
     if (b.links.length) { g.beginPath(); for (const l of b.links) b.bow(g, l, true); seam(4.5, pale); seam(2, dark); }
@@ -33,7 +35,7 @@ export const look = {
     b.dots(g, { back: false, pick: known, shape: (g, x, y, r, i) => box(1.5 * size(i), 0)(g, x, y, r), paint(g, q) { g.fillStyle = b.hue(q); g.fill(); } });
     g.beginPath(); g.arc(0, 0, R, 0, TAU); g.lineWidth = 6; g.strokeStyle = dark; g.stroke();
     g.beginPath(); g.arc(0, 0, R + 4, 0, TAU); g.lineWidth = 2; g.strokeStyle = line; g.stroke();
-    if (b.chosen >= 0) {
+    if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen], s = 11;
       for (const r of b.rings) { g.globalAlpha = Math.min(1, r.alpha * 1.4); g.strokeStyle = dark; g.lineWidth = 2; g.strokeRect(x - r.r - 3, y - r.r - 3, 2 * r.r + 6, 2 * r.r + 6); }
       g.globalAlpha = 1; g.fillStyle = pale; g.fillRect(x - s - 2, y - s - 2, 2 * s + 4, 2 * s + 4); g.fillStyle = dark; g.fillRect(x - s, y - s, 2 * s, 2 * s);

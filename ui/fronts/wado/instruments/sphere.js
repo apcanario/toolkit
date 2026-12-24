@@ -26,7 +26,7 @@ export const look = {
     b.dots(g, { back: false, pick: places, shape: disc(1), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = white; g.fill(); g.lineWidth = 1.4; g.strokeStyle = knot; g.stroke(); } });
     b.dots(g, { back: false, pick: places, shape: disc(0.58), paint(g, q, alpha) { g.globalAlpha = faint(alpha); g.fillStyle = b.hue(q); g.fill(); } });
     g.globalAlpha = 1;
-    if (b.chosen >= 0) {
+    if (b.chosen >= 0 && b.z[b.chosen] > -0.05) {
       const x = b.x[b.chosen], y = b.y[b.chosen];
       g.lineWidth = 1.6; g.strokeStyle = red; for (const r of b.rings) { g.globalAlpha = Math.min(1, r.alpha * 1.4); round(x, y, r.r + 5); g.stroke(); }
       g.globalAlpha = 1; round(x, y, 12); g.fillStyle = white; g.fill(); round(x, y, 9.5); g.fillStyle = red; g.fill();
