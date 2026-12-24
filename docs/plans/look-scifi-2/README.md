@@ -46,8 +46,7 @@ The look `scifi` is rings, in `ui/concepts/scifi/`. This file holds what the nex
 - What cost time and went: masks on each button, a canvas under the touch pad, light round blue things.
 
 ## Open
-- The danger button is a proposal that Pedro has not seen yet: the first tile of `new-parts.jpg`.
-- At `c75cf798` two pages cannot be built, for `tube` is missing: i11 wants `ui/concepts/tube/instruments/reading.css`, and fix-f wants the class of its main button in `MAIN` of its `build.py`. When both are there, build those two pages, ds-4 and ds-5a; they still show the old drawing of `scifi`. The tests of i8, i10 and i11 stop at `tube` too, so they were run in a copy of the repo with no `tube`, `rstr` and `fantasy`.
+- The danger button is the first tile of `new-parts.jpg`. Pedro saw the picture on 24 December 2026 and said yes.
 - The scale of the choice and the arcs of the tabs are drawn for three items, the ring of the pager for five pages.
 - With `--all` the front check names a mark of the radar 2 px outside its tile at 320 px, and the title of the thread. `minimal` has the same lines: they come from the library or the check.
 - The art director wanted the numbers of the scales and "On" and "Off" back. A look has no words of its own, so that is a question for the library.
