@@ -81,11 +81,15 @@ for (const seen of ['instrument', 'sphere', 'thread']) test(`with the ${seen} in
   test.setTimeout(120_000);
   await page.goto(`${FILE}?theme=esc&mode=dark`);
   await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
+  // the runner is measured at the top of the page: a ball that turns draws in each frame, and its cost would count as a slow runner
+  const cpu = browserName === 'chromium' ? await page.context().newCDPSession(page) : null, slow = (rate: number) => cpu?.send('Emulation.setCPUThrottlingRate', { rate });
+  const runner = async () => { await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(500); expect(await page.locator('#played [data-part="sphere"]').evaluate(e => e.getBoundingClientRect().top > innerHeight), 'no ball in view').toBe(true); return fixedWork(page); };
+  await page.waitForTimeout(1500); // the looks are drawn one time out of sight
+  await slow(6); const before = await runner(); await slow(1);
   if (seen === 'instrument') { await page.locator('#instruments').evaluate(e => e.scrollIntoView()); await expect(page.locator('#played [data-part="handpan"]')).toHaveClass(/lagoon/); }
   else { await page.locator(`#played [data-cell="${seen}"]`).evaluate(e => e.scrollIntoView({ block: 'center' })); await expect(page.locator(`#played [data-part="${seen}"]`)).toHaveClass(/pool-c/); await page.waitForTimeout(3500); } // the points of the ball come out first
-  await page.waitForTimeout(1500); // the looks are drawn one time out of sight
-  if (browserName === 'chromium') await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 6 });
-  const before = await fixedWork(page), times = await page.evaluate(async names => {
+  await slow(6);
+  const times = await page.evaluate(async names => {
     // the canvas of a look is drawn in the frame after the tap: two frames
     const frame = () => new Promise<void>(done => requestAnimationFrame(() => { const c = new MessageChannel(); c.port1.onmessage = () => done(); c.port2.postMessage(0); })), out: Record<string, number[]> = {};
     for (let round = 0; round < 4; round++) for (const name of [...names.slice(1), names[0]]) {
@@ -97,7 +101,7 @@ for (const seen of ['instrument', 'sphere', 'thread']) test(`with the ${seen} in
     }
     return out;
   }, LOOKS);
-  const by = browserName === 'chromium' ? Math.max(1, (before + await fixedWork(page)) / 2 / NORMAL) : 1, middle = LOOKS.map(look => [look, Math.round([...times[look]].sort((a, b) => a - b)[1] / by)] as const);
+  const by = browserName === 'chromium' ? Math.max(1, (before + await runner()) / 2 / NORMAL) : 1, middle = LOOKS.map(look => [look, Math.round([...times[look]].sort((a, b) => a - b)[1] / by)] as const);
   console.log(`swap with the ${seen} in view, the middle of three, ${by.toFixed(2)}x corrected: ${middle.map(([look, t]) => `${look} ${t}`).join(', ')}`);
   expect(by, 'runner too slow to judge').toBeLessThanOrEqual(CAP);
   expect(middle.filter(([, t]) => t >= LIMIT)).toEqual([]);
