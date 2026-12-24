@@ -1,10 +1,19 @@
 # Next
 
+**A swipe scrolls the page, names that can be read (2026-12-24, step LIB-SWIPE):** picture `docs/plans/lib-swipe/names.jpg`, before and after.
+- Pedro tries it on a phone: a swipe that begins on the radar, the bloom and the thread of the documentation, and a tap on each. No real phone has seen it, and Safari on a phone sends a click for a place that is no button only under conditions; `cursor: pointer` is there for that.
+- The switchboard does not use the option yet, only the documentation: `ui/gallery/board_instruments.js` belongs to another row. One line there puts `data-swipe="page"` on radar and bloom, as `ui/docs/live.js` does.
+- The portfolio takes the board and the documentation again. rdr takes `radar.*` and `bloom.*` again, with no change of its own; esc takes `hidden-controls.js`, which has one line more than its own.
+- An app that calls `noThrow()` itself for a controlled part can take that call away; it does no harm.
+- In the middle of the thread a swipe still scrolls the years, 3,700 px in the diary of the documentation. Only at its two ends the page goes on.
+- The handpan holds a finger on its fields and between them, for it plays when the finger comes down. A page leaves a margin beside it.
+- In a WebKitGTK window a radar with no option hears a tap two times, for that browser sends the events of a mouse after a touch. It was so before.
+
 **The states that lied, the group "Form", the lost tap (2026-12-24, step FIX-AB):** rows A and B of `docs/plans/ds-0/review.html`; pictures `docs/plans/fix-ab/`.
 - Pedro looks at "Form" on a phone: which look has the weakest field, and is the quiet button (a line under the word, no box) right.
 - esc, groovebox and each app with an instrument of the library: take the parts again (`python3 ui/take.py --into lib`), then a quick stroke does not take the next tap away. `core.js` changed.
 - Radar and bloom have one line more than the files of rdr, `noThrow()`: rdr takes them from `main` (its `rdr.patch` stays right), and its own touch pad needs the new `core.js` too.
-- A new part that a finger drags calls `noThrow(part, what)` in its `sync`, or it takes the next tap away; the test "a throw" at the end of `ui/tests/lib-steps.spec.ts` gets its line. The picked card and the filter rail do not call it: nobody draws on them, a stroke there scrolls the page as on any words, and `noThrow()` would stop that scroll.
+- A new part that a finger drags calls `noThrow(part, what)` in `strokes(part)` of its `define()`, or it takes the next tap away; the test "a throw" at the end of `ui/tests/lib-steps.spec.ts` gets its line. The picked card and the filter rail do not call it: nobody draws on them, a stroke there scrolls the page as on any words, and `noThrow()` would stop that scroll.
 - The native range has the same throw, and the library cannot stop it there: a tap that comes within a second of a quick drag on a slider can be lost in Chromium, on any page.
 - The portfolio takes the board again: all `board*` files (`board_form.js` and `board_form.html` are new), `frame.css`, `page.css`, `board.json`, and the looks.
 - Next rows of the review: C (pictures), D (order), then F (select, checkbox, radio, link, danger button): F has its place in "Form".
@@ -16,7 +25,6 @@
 **The third train (2026-12-24, step TRAIN-3):** EN5, DS-4, I9, LIB-EM and TPL-3 together, on TRAIN-2.
 - Read `board (webkit)` of its run first: no WebKit saw the repairs of I9, `ui/tests/lib-outside.spec.ts` or the parts of LIB-EM before.
 - The Chromium of GitHub measures a word up to 3 px wider than an older one: a drawing that holds longer words by less than that is red there and green here. Break the word (`overflow-wrap: anywhere`) or leave 4 px.
-- A swipe that begins on radar or bloom does not scroll the page on a phone, and one on thread scrolls its years first. No edge on the board repairs it: radar and bloom act when the finger comes down, so with `touch-action: pan-y` a swipe would turn a mark. They must act when the finger goes up without a move, and rdr runs on these files byte for byte: a row of its own.
 - `ui/front-check-instruments.mjs` does not know the states of the nine newer instruments of the switchboard and says so as a note. The starter does not draw them.
 - The time of a change of look did not grow with the four merges (no brake, the container): 43, 41, 40 ms with the thread in view.
 

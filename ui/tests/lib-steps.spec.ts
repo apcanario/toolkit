@@ -408,6 +408,8 @@ test.describe('a throw, with the time of the finger', () => {
   const CASES = [...Object.entries(PLACES).flatMap(([part, spot]) => [[part, spot, '', part], [`${part}, drawn by the app`, spot, 'data-controlled', part]]), ['the shell of a handpan', '[data-part]', 'style="touch-action: none"', 'handpan'], ['the shell of a handpan, drawn by the app', '[data-part]', 'data-controlled style="touch-action: none"', 'handpan']];
   // an app that draws the part anew while the finger is on its way: the finger still belongs to the element that left the page
   CASES.push(...['step-grid', 'bands', 'handpan', 'dial', 'radar'].map(part => [`${part}, drawn anew under the finger`, PLACES[part as keyof typeof PLACES], 'data-controlled data-anew', part]));
+  // a stroke that goes out and ends near its start, on a straight way and in a circle
+  CASES.push(...['step-grid', 'touch-pad', 'handpan', 'sphere', 'bands'].flatMap(part => [['back', 'out and back'], ['circle', 'in a circle']].map(([way, words]) => [`${part}, ${words}`, PLACES[part as keyof typeof PLACES], `data-way="${way}"`, part])));
   for (const [name, spot, attrs, part] of CASES) test(`${name}: eight taps after eight throws are eight clicks`, async ({ page }) => {
     test.skip(page.context().browser()!.browserType().name() !== 'chromium', 'only Chromium takes real touches from a test');
     const css = ['instruments.css', `${part}.css`].map(f => read(`lib/instruments/${f}`)).join('');
@@ -425,10 +427,25 @@ test.describe('a throw, with the time of the finger', () => {
     let time = Date.now() / 1000;
     const send = (type: string, x?: number, y?: number) => cdp.send('Input.dispatchTouchEvent', { type: type as any, timestamp: time += 0.012, touchPoints: x === undefined ? [] : [{ x, y: y! }] });
     for (let i = 1; i <= 8; i++) {
-      await send('touchStart', from.x, from.y); if (attrs.includes('data-anew')) { await page.waitForFunction(() => (window as any).anew); await page.evaluate(() => { (window as any).anew = false; }); } for (const k of [1, 2, 3]) await send('touchMove', from.x + 50 * k, from.y - 5 * k); await send('touchEnd');
+      await send('touchStart', from.x, from.y); if (attrs.includes('data-anew')) { await page.waitForFunction(() => (window as any).anew); await page.evaluate(() => { (window as any).anew = false; }); } for (const [dx, dy] of attrs.includes('back') ? [[40, 0], [20, 0], [4, 0], [-3, 0]] : attrs.includes('circle') ? Array.from({ length: 12 }, (_, k) => [20 - 20 * Math.cos((k + 1) * Math.PI / 6), 20 * Math.sin((k + 1) * Math.PI / 6)]) : [[50, -5], [100, -10], [150, -15]]) await send('touchMove', from.x + dx, from.y + dy); await send('touchEnd');
       await send('touchStart', 150, 630); await send('touchEnd');
       await page.waitForTimeout(60);
     }
     expect(await page.evaluate(() => (window as any).clicks)).toBe(8);
+  });
+  test('the form for a way to the side: across, and across and back, take no tap away; up and down still scroll', async ({ page }) => {
+    test.skip(page.context().browser()!.browserType().name() !== 'chromium', 'only Chromium takes real touches from a test');
+    await page.route('http://throw.test/**', r => { const file = new URL(r.request().url()).pathname.slice(1); return file === 'page.html' ? r.fulfill({ contentType: 'text/html', body: `<!doctype html><meta name="viewport" content="width=device-width"><title>side</title><style>body { margin: 0; height: 3000px } #box { height: 400px; touch-action: pan-y } #tap { position: fixed; top: 500px; left: 20px; width: 300px; height: 60px }</style><div id="box"></div><button id="tap">Play</button><script type="module">import { noThrow } from './lib/core.js'; noThrow(document.getElementById('box'), '#box', true); window.clicks = 0; document.getElementById('tap').onclick = () => clicks++; window.ready = true;</script>` }) : r.fulfill({ contentType: 'text/javascript', body: read(file) }); });
+    await page.goto('http://throw.test/page.html'); await page.waitForFunction(() => (window as any).ready);
+    const cdp = await page.context().newCDPSession(page); let time = Date.now() / 1000;
+    const send = (type: string, ...at: [number, number][]) => cdp.send('Input.dispatchTouchEvent', { type: type as any, timestamp: time += 0.012, touchPoints: at.map(([x, y], id) => ({ id, x, y })) });
+    let taps = 0;
+    for (const way of [[50, 100, 150], [40, 20, 4, -3]]) for (let i = 0; i < 4; i++) {
+      await send('touchStart', [100, 200]); for (const dx of way) await send('touchMove', [100 + dx, 200]); await send('touchEnd');
+      await send('touchStart', [150, 530]); await send('touchEnd'); await page.waitForTimeout(60);
+      expect(await page.evaluate(() => (window as any).clicks), `${way}`).toBe(++taps);
+    }
+    await send('touchStart', [100, 350]); for (let k = 1; k <= 10; k++) { await send('touchMove', [100, 350 - 20 * k]); await page.waitForTimeout(16); } await page.waitForTimeout(120); await send('touchEnd');
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100);
   });
 });
