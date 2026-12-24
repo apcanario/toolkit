@@ -1,9 +1,11 @@
 // What `ui/take.py --look` writes is the look that the gallery shows. The gallery puts a part in a shadow root with all the CSS of the look; a person has it in a plain page,
 // with the CSS of the parts that were taken and no other. Each part alone, in each look to take and in both modes: each computed style of each element is the same.
 // The files are those of HEAD, as take.py takes them.
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
-import { readdirSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const UI = fileURLToPath(new URL('..', import.meta.url)), LOOKS = readdirSync(`${UI}concepts`);
@@ -64,4 +66,55 @@ for (const look of LOOKS) test(`${look}: each part alone has the styles of the g
     }, [form, one, mode] as const);
     expect(wrong.slice(0, 5), `${look} ${form} ${mode}`).toEqual([]);
   }
+});
+
+// The page docs/pages/install.md: what it tells a person to write works as it stands.
+const PAGE = readFileSync(`${UI}docs/pages/install.md`, 'utf8'), blocks = (kind: string) => [...PAGE.matchAll(new RegExp(`^\`\`\`${kind}\\n([\\s\\S]*?)^\`\`\``, 'gm'))].map(m => m[1]);
+/** A folder as the page makes it: the parts and the look that the command names, and the page with the markup in the place of the comment. */
+async function follow(page: Page, parts: string[], html: string) {
+  const into = mkdtempSync(join(tmpdir(), 'install-'));
+  execFileSync('python3', [`${UI}take.py`, ...parts, '--look', 'minimal', '--into', join(into, 'lib')]);
+  const whole = html.replace(/<!-- here: all that is in (\S+) -->/, (_, file) => readFileSync(join(into, file), 'utf8'));
+  expect(whole, 'the page says where the markup goes').not.toBe(html);
+  const said: string[] = [], lost: string[] = [];
+  page.on('console', m => said.push(m.text()));
+  page.on('pageerror', e => lost.push(String(e)));
+  await page.route('http://my.page/**', r => {
+    const path = new URL(r.request().url()).pathname.slice(1);
+    if (!path) return r.fulfill({ contentType: 'text/html', body: whole });
+    if (path === 'favicon.ico') return r.fulfill({ status: 204 });
+    if (!existsSync(join(into, path))) { lost.push(path); return r.fulfill({ status: 404 }); }
+    return r.fulfill({ contentType: ({ js: 'text/javascript', css: 'text/css' } as Record<string, string>)[path.split('.').pop()!] ?? 'application/octet-stream', body: readFileSync(join(into, path)) });
+  });
+  await page.goto('http://my.page/');
+  return { said, lost };
+}
+test('install.md, the first part: the tabs stand in their look, change with a tap and with a key, and the console says which', async ({ page }) => {
+  const { said, lost } = await follow(page, ['tabs'], blocks('html')[0]);
+  await page.getByRole('tab', { name: 'Week' }).click();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('tab', { name: 'Year', selected: true })).toBeFocused();
+  await expect(page.getByRole('tabpanel', { name: 'Year' })).toBeVisible();
+  expect(said).toEqual(['week', 'year']);
+  expect(await page.locator('[data-cell]').evaluate(e => [Math.round(e.getBoundingClientRect().height), getComputedStyle(e.querySelector('.page')!).fontFamily.includes('Inter Tight')])).toEqual([230, true]);
+  await page.locator('html').evaluate(e => { e.dataset.mode = 'dark'; });
+  await expect(page.locator('.page')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+  expect(lost).toEqual([]);
+});
+test('install.md, the instrument: a hit is heard and drawn', async ({ page }) => {
+  const { said, lost } = await follow(page, ['handpan'], blocks('html')[1]);
+  await page.locator('[data-el="field"][value="69"]').click();
+  expect(said.join()).toMatch(/^69 0?\.?\d+/);
+  expect(lost).toEqual([]);
+});
+test('install.md: each name on the page is there, and the versions of the browsers are those of the table', () => {
+  const has = (folder: string, end: string) => readdirSync(`${UI}lib/${folder}`).filter(n => n.endsWith(end)).map(n => n.slice(0, -end.length)), names = (line: string) => [...PAGE.match(new RegExp(`^${line}: (.*)$`, 'm'))![1].matchAll(/`([\w-]+)`/g)].map(m => m[1]);
+  expect(names('Standard parts').filter(n => !has('parts', '.json').includes(n))).toEqual([]);
+  expect(names('Instruments').filter(n => !has('instruments', '.json').includes(n))).toEqual([]);
+  expect(names('Looks to take').sort()).toEqual(LOOKS.filter(l => PAGE.includes(`\`${l}\``)).sort());
+  const { groups } = JSON.parse(readFileSync(`${UI}docs/data/browsers.json`, 'utf8')), most = (rows: any[]) => ['chrome', 'firefox', 'safari'].map(b => String(Math.max(...rows.map(g => +g.least[b].version))));
+  const row = (start: string) => PAGE.split('\n').find(l => l.startsWith(`| ${start}`))!.split('|').slice(2, 5).map(c => c.trim()), of = (...n: string[]) => groups.filter((g: any) => n.some(x => g.name.startsWith(x)));
+  expect(row('the parts, with your own look')).toEqual(most(of('standard')));
+  expect(row('with an instrument')).toEqual(most(of('standard', 'instruments')));
+  expect(row('with a look to take')).toEqual(most(groups));
 });
