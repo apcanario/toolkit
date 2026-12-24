@@ -1,11 +1,10 @@
 # Changelog
 
-<<<<<<< HEAD
 ## 2026-12-24 — Step LOOK-rstr: three directions for the look rstr, to pick one (no version)
 - `docs/plans/look-rstr/page.html`: one file, no request, by touch. 1 Three strips, 2 The slot, 3 The wall: the same parts in each (two buttons, field, switch, slider, tabs, card, dial, number, queued switch), light and dark, from a seed. Pedro picks; nothing in `ui/` is changed.
 - A seed deals the whole board: the same seed gives the same pixels, no poster comes two times, and what a person keeps stays. `check.mjs` beside it holds the page to the lists of the review (step DS-0).
 - The letters of the posters are outlines from six free fonts (`glyphs.py`). One font is new, only in that folder: Unbounded, OFL.
-=======
+
 ## 2026-12-24 — Step DS-2: a guide for each part (no version)
 - 16 more guides: each of the 18 contracts has one. The list of known gaps is empty and stays empty, so rule 7 of `ui/guide-check.mjs` (another guide names the part) is a fault now. A guide with no contract is no longer counted by rule 7 too.
 - 35 new example files beside the guides. The first one of each works when it is copied, and that of an instrument sounds.
@@ -40,7 +39,6 @@
 - Interface file: `apps` names ram, groovebox and rstr, each with the place of its code today. It takes the place of an app that has no public code yet.
 - The interface test has two cases more, from the tests of ram: a tab that lets go for a later version, and stores of key and value.
 - The template offers it: `copier.yml` names `storage`, and an app that takes it keeps its level in the database. Its tests take 256 sets of engines.
->>>>>>> origin/main
 
 ## 2026-12-24 — Step TPL-2: the template makes a site of many pages, and an engine with no screen (no version)
 - `copier.yml`: two more kinds, `site` and `engine`. How to start one: `template/README.md`, "A new site" and "A new engine".

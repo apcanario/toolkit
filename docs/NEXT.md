@@ -6,6 +6,7 @@
 - Change the page in `docs/plans/look-rstr/src/`, then `python3 docs/plans/look-rstr/build.py`, then `node docs/plans/look-rstr/check.mjs` (30 s; `shots` writes the three pictures).
 - After the two reviewers the drawings were repaired. No reviewer saw that.
 - Not seen: a real phone, Safari, Firefox, a screen reader.
+
 **The guides (2026-12-24, steps DS-1 and DS-2):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-2/guides.html`, the table `docs/plans/ds-2/which.md`.
 - DS-3 (the site, in the portfolio) can start: it reads the guides, `which.md` and the first examples.
 - The list of known gaps is empty. A new part (I7, I8, I9) brings its guide, and another guide names it, or rule 7 is red. It also wants a line in `which.md` and a hand in `prove.mjs`. The branch of I7 has the guides of sphere and thread: the one that merges second does this.
