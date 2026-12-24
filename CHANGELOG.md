@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-24 — Step EN4: haptics for a phone app, small calls and whole pixels in `stage`, an old WebView (no version)
+- **`haptics-native.js`**: a plugin of the phone app vibrates, `buzz(pattern, gap?, plugin?)`. The app gives the plugin or its name. At most one call in 40 ms. With no bridge or no plugin it does what the web file does.
+- **`stage`**: `poke()` says if it asked for a frame; `drop()` takes one back and ends the loop; `draw()` draws at once, before the browser shows a canvas that a new size has cleared; `asked` is true while a frame is on its way.
+- **`pixelStage`**, a second function of `stage`: a small picture in whole steps of the true pixels of the screen, the rest at the sides, a place of the finger in its pixels, the safe edges. From rlx.
+- **Chrome 80**: `stage` and `clock` had syntax of Chrome 85. `engines/README.md` promises ES2020 now, and `engines/check.mjs` holds it for each engine, for the syntax and for the library of the language.
+- `docs/plans/en4/rlx.patch`: rlx on these versions, as a proof. How to use it: its first lines.
+- **When an app takes the new version:** no call has changed, `interface` stays 1.
+  - `take.py` brings one file more, `haptics-native.js`. An app that does not use it still has it in its folder. In esc, two tests of `test/engines.test.mjs` want each file of `engines/` on the page, and are red until they leave this one out. rdr needs nothing.
+  - A fake of `requestAnimationFrame` in a test needs `cancelAnimationFrame` only when the app calls `drop()`.
+  - rlx loses `shared/frames.js` and most of `createScreen`: the patch.
+
 ## 2026-12-24 — Step EN3: the storage engine of ram (no version)
 - `engines/storage/`, from `docs/plans/ram-1/engines/storage/` of ram at `95a79eb`: `openDb(name, version, upgrade, idb?)` and `done(req)`. The module keeps its bytes.
 - Interface file: `apps` names ram, groovebox and rstr, each with the place of its code today. It takes the place of an app that has no public code yet.

@@ -7,8 +7,8 @@ Small modules that more than one app needs: behaviour with no look and no data o
 | `random` | the same numbers from the same seed | `rng(seed)` gives `{ next, clone }`; `pick(r, items)`; `shuffle(r, items)` |
 | `clock` | windows of audio time, ahead of the ear | `clock(ctx, { ahead, every }, tick)` gives `{ start, fill, stop }` |
 | `sound-start` | opens the audio of the page, wakes it, lets it sleep | `openSound(hint)` gives `{ ctx, wake, sleep }`, or null |
-| `stage` | a canvas with the size of its box, and its frames | `stage(canvas, { draw, scale?, fps?, box? })` gives `{ start, stop, poke, size }`, or null |
-| `haptics` | one short vibration, where the phone can | `buzz(pattern, gap?)` |
+| `stage` | a canvas with the size of its box, and its frames | `stage(canvas, { draw, scale?, fps?, box? })` gives `{ start, stop, poke, drop, draw, asked, size }`, or null; `pixelStage(canvas, { draw, width, rows?, edges? })`, a small picture in whole pixels, gives `{ render, at, size }`, or null |
+| `haptics` | one short vibration, where the phone can; with a native file | `buzz(pattern, gap?, plugin?)` |
 | `pitch` | the frequency of a note | `hz(midi)` |
 | `wake-lock` | keeps the screen on; with a native file | `awake(on, plugin?)` |
 | `storage` | one database in IndexedDB, with its versions, and whole transactions | `openDb(name, version, upgrade, idb?)` gives `{ db, run, exportAll, importAll, close }`; `done(req)` |
@@ -16,7 +16,7 @@ Small modules that more than one app needs: behaviour with no look and no data o
 ## The rules
 1. **What it is.** One folder, `engines/<name>/`. A plain module: no build, no package, no look.
 2. **When it may enter.** Two apps have built it, or one app has it and a second needs it now. It worked in an app first. What one app needs stays in that app.
-3. **One form.** JavaScript with JSDoc types. An app with no build and an app with Vite take the same file.
+3. **One form.** JavaScript with JSDoc types. An app with no build and an app with Vite take the same file. The language is ES2020 at the newest, so Chrome 80 (an old WebView) loads each engine: no `||=`, no `.at()`. The check finds a newer word of the language. It does not know the parts of the browser (`structuredClone`, `ResizeObserver`): ask if one is there, and a reader looks for it.
 4. **Version.** No number for an engine. The lock of the app names one commit of the toolkit and the hash of each file.
 5. **Into an app** only with `ui/take.py`. A copy is never edited in the app.
 6. **An outside package** is never in an engine. An app that must have one keeps it behind one file of its own. What an engine needs from outside, the app gives it as an argument.
