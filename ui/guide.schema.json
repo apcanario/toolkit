@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The guide of a part: <part>.guide.json beside its contract. How to write one: ui/guide.md. ui/guide-check.mjs reads this file, and knows only the words of JSON Schema that are in it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["part", "is", "use_when", "not_when", "app_gives", "words", "examples", "access", "limits", "related", "status"],
+  "properties": {
+    "part": { "description": "the name of the contract and of the file", "$ref": "#/$defs/line" },
+    "is": { "description": "one sentence: what it is for", "type": "string", "minLength": 1, "maxLength": 140 },
+    "forms": {
+      "description": "optional: each layout of the contract, so that instead can name part:form",
+      "type": "array", "minItems": 1,
+      "items": { "type": "object", "additionalProperties": false, "required": ["name", "is"], "properties": { "name": { "type": "string", "pattern": "^[a-z][a-z-]*$" }, "is": { "type": "string", "minLength": 1, "maxLength": 140 } } }
+    },
+    "use_when": {
+      "description": "a case, and where it is so", "type": "array", "minItems": 1,
+      "items": { "type": "object", "additionalProperties": false, "required": ["say", "seen"], "properties": { "say": { "$ref": "#/$defs/line" }, "seen": { "$ref": "#/$defs/line" } } }
+    },
+    "not_when": {
+      "description": "a case, what to take then, and why. instead: a part, part:form, native:<element>, or none", "type": "array", "minItems": 1,
+      "items": { "type": "object", "additionalProperties": false, "required": ["say", "instead", "why"], "properties": { "say": { "$ref": "#/$defs/line" }, "instead": { "$ref": "#/$defs/line" }, "why": { "$ref": "#/$defs/line" } } }
+    },
+    "app_gives": { "description": "what the app must bring", "$ref": "#/$defs/lines" },
+    "words": { "description": "rules for the text of the part", "$ref": "#/$defs/lines" },
+    "examples": {
+      "description": "the first one is good, and works when it is copied. markup: a file beside the guide", "type": "array", "minItems": 1,
+      "items": { "type": "object", "additionalProperties": false, "required": ["name", "good", "markup", "why"], "properties": { "name": { "$ref": "#/$defs/line" }, "good": { "type": "boolean" }, "markup": { "type": "string", "pattern": "^[a-z][a-z-]*\\.[a-z][a-z-]*\\.html$" }, "why": { "$ref": "#/$defs/line" } } }
+    },
+    "access": { "description": "what a person with a screen reader or less motion gets, and what the app must do for it", "$ref": "#/$defs/lines" },
+    "limits": { "description": "the known holes of the part", "$ref": "#/$defs/lines" },
+    "related": { "description": "names of other parts", "type": "array", "items": { "$ref": "#/$defs/line" } },
+    "status": {
+      "description": "since: the commit it came in. reviewed: the date when a person tested it with a screen reader, or null",
+      "type": "object", "additionalProperties": false, "required": ["state", "since", "reviewed"],
+      "properties": { "state": { "enum": ["trial", "stable", "leaving"] }, "since": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" }, "reviewed": { "type": ["string", "null"], "pattern": "^20\\d\\d-\\d\\d-\\d\\d$" } }
+    }
+  },
+  "$defs": {
+    "line": { "type": "string", "minLength": 1 },
+    "lines": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/line" } }
+  }
+}
