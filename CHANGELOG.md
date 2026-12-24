@@ -44,7 +44,7 @@
 - `ui/docs/access.mjs`: a line for each of the five, with the tests that hold it. `ui/docs/data/browsers.json` is built again: the least versions stay, and a thing that a part works without is named.
 - `ui/docs/check.py`: two braces in a line of JSX on the page how to install are no place that nobody filled.
 - The test of the files of a part uses `take.py` as DS-5a made it, and compares scripts and styles.
-- The switchboard has 13 instruments, and its tests count them.
+- The switchboard has 13 instruments, and its tests count them. Sphere and thread stand last: they cost the most in a change of look, and beside radar, bloom and strip a change took 218 ms on GitHub, with a limit of 200. No limit is raised.
 - The examples of bloom and strip start their voices when a finger or a key has let the page sound: before that a browser wrote a warning. The site gives a strip a low tile, and each code on a page a name of its own for a screen reader.
 
 ## 2026-12-24 — Step LIB-R: radar, bloom and strip, from rdr, in all 14 looks (no version)

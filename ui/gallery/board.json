@@ -3,5 +3,5 @@
   "concepts": ["minimal", "fantasy", "scifi", "eightbit"],
   "starters": ["starter"],
   "parts": ["button", "choice", "switch", "slider", "tabs", "sheet", "disclosure", "pager", "field", "card", "row", "toast"],
-  "instruments": ["handpan", "touch-pad", "harmony-pad", "dial", "number-drag", "fader", "step-grid", "queued-switch", "sphere", "thread", "radar", "bloom", "strip", "task-cards", "role-rows", "facets", "ladder"]
+  "instruments": ["handpan", "touch-pad", "harmony-pad", "dial", "number-drag", "fader", "step-grid", "queued-switch", "radar", "bloom", "strip", "sphere", "thread", "task-cards", "role-rows", "facets", "ladder"]
 }
