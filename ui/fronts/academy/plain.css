@@ -86,3 +86,4 @@
 .p-grid [aria-sort] button { color: var(--say); }
 .p-grid button:active { color: var(--say); } .p-grid button:focus-visible { outline: 2px solid var(--fg); outline-offset: -5px; }
 @media (hover: hover) { .p-grid button:hover:not(:active) { text-decoration: underline; text-underline-offset: 4px; } }
+/* what one can press has the heavy letter, as the main button of a course */ .p-link { font-weight: 600; } .p-alone { gap: 6px; }
