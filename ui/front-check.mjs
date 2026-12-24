@@ -262,7 +262,7 @@ async function otherReaders(tab, part, layer, say, snap) {
   for (const [screen, w, h] of layer ? [[390, 173, 184]] : [[360, 158, 184], [1000, 174, 222]]) {
     await tab.page.setViewportSize({ width: screen, height: 600 });
     await tab.do('size', w, screen < 700 && ['button', 'choice'].includes(part) ? TILE_HIGH : h);
-    const found = await tab.do('longer', true);
+    const found = (await tab.do('longer', true)).map(f => ({ ...f, reason: layer ? f.reason : `${f.reason}, in a tile of ${w} by ${h} px` }));
     if (found.length && !told) { told = say('long words', '', { box: found[0].box }); await snap(); }
     long.push(...found.map(f => f.reason));
     await tab.do('longer', false);
@@ -370,7 +370,7 @@ async function look(tab, job) {
       await states();
     }
   }
-  const styles = first ? { ...await stylesOf(tab), face: await tab.do('face') } : {};
+  const styles = first ? { ...await stylesOf(tab), face: await tab.do('face'), dropped: (await tab.do('dropped', front.css)).map(d => ({ file: 'components.css', ...d })) } : {};
 
   // the boxes do not know a mode
   if (first) {
@@ -510,6 +510,8 @@ export async function check(folders, { parts: only, jobs = Math.min(8, Math.max(
       if (same.length && same.length === ready.length) faults.push({ look: front.look, rule: 'mode', reason: 'light and dark are the same: one mode is missing' });
       else for (const part of same) faults.push({ look: front.look, part, rule: 'mode', state: 'mode', reason: 'light and dark are the same picture: one mode is not drawn' });
     }
+    // a rule that the browser does not know is dropped without a word
+    for (const front of fronts.filter(f => f.full)) for (const { file, line, bad } of parts.map(p => results.get(`${front.folder} ${p} ${modes[0]}`)?.dropped).find(Boolean) ?? []) faults.push({ look: front.look, rule: 'dropped', reason: `${file}:${line} the browser does not know the selector "${bad}", and leaves the whole rule out` });
     if (all) for (const front of fronts.filter(f => f.tokens)) {
       const { asked, found } = parts.map(p => results.get(`${front.folder} ${p} ${modes[0]}`)?.face).find(Boolean) ?? { asked: [] };
       if (asked.length && found !== asked[0]) notes.push(`${front.look}: the typeface "${asked[0]}" is not on this machine. The words were measured in ${found ? `"${found}"` : 'a general one of the browser'}: on another machine they can be wider`);
@@ -536,7 +538,7 @@ export async function check(folders, { parts: only, jobs = Math.min(8, Math.max(
   const order = f => [fronts.findIndex(x => x.look === f.look), f.part ? known.indexOf(f.part) : -1];
   const out = merge(kept).sort((a, b) => order(a)[0] - order(b)[0] || order(a)[1] - order(b)[1]);
   const portraits = page ? fronts.flatMap(front => [...parts, ...played].flatMap(part => modes.map(mode => ({ look: front.look, part, mode, png: results.get(`${front.folder} ${part} ${mode}`)?.portrait })))).filter(p => p.png) : undefined;
-  const states = page ? fronts.flatMap(front => parts.map(part => ({ look: front.look, part, seen: results.get(`${front.folder} ${part} ${modes[0]}`)?.seen ?? [] }))) : undefined;
+  const states = page ? fronts.flatMap(front => [...parts, ...played].map(part => ({ look: front.look, part, seen: results.get(`${front.folder} ${part} ${modes[0]}`)?.seen ?? [] }))) : undefined;
   return { looks: fronts.map(f => f.look), parts: [...parts, ...played.filter(p => fronts.some(f => f.played[p]))], faults: out, alike: shares, notes, ...page && { portraits, states, folders: Object.fromEntries(fronts.map(f => [f.look, f.folder])) }, seconds: (Date.now() - began) / 1000 };
 }
 

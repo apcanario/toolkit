@@ -20,7 +20,7 @@ A line is: look, part, mode, state, rule, element, reason. Your look is also com
 | | a look of this repo | a folder from outside | any folder with `--all` |
 |---|---|---|---|
 | the 12 parts, the files, `alike` with the looks beside it | yes | yes | yes |
-| `right to left`, `long words`, `licence`, `token` | yes | no: `design/` calls it so | yes |
+| `right to left`, `long words`, `licence`, `token`, `dropped` | yes | no: `design/` calls it so | yes |
 | the instruments | no: `tests/lib-*.spec.ts` hold them | no | yes |
 | the looks of this repo beside it, `tint` | they are beside it | no | yes |
 | WebKit, the page of pictures | no | no | yes |
@@ -45,6 +45,8 @@ A line is: look, part, mode, state, rule, element, reason. Your look is also com
 | `right to left` | with `dir="rtl"` a word or a control stays at its side, words are cut that were not, "page before" points the wrong way, or a slider fills from the other end than the finger | boxes, and pixels of the arrow and of the fill. A picture beside the words may stay |
 | `long words` | words that are 40 % longer are cut or lie on each other | as `fit`, at 360 and 1000 px |
 | `licence` | a face has no licence beside it; a reserved name has no note where the file is from (a file in `fonts/` with the name and a line `From <address>`); a font file that nothing uses | the files |
+| `dropped` | the browser does not know a selector, so it leaves the whole rule out | each selector of `components.css` |
+| `json` | the token file cannot be read | |
 | `token` | `hex` and the three numbers of a colour differ: only the numbers count | the file |
 | `contract`, `library style` | the check does not know a state of `lib/parts/*.json`; `lib.css` has a look | |
 

@@ -59,6 +59,7 @@ const PLANTED: [string, string, Change[], string[], RegExp][] = [
   // the folder
   ['a typeface with no licence', 'card', [], ['licence'], /"Inter" .*no licence beside it/],
   ['a reserved name with no note', 'card', [css('font-family: "starter/Inter"; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2)', 'font-family: "starter/Marcellus"; font-weight: 600; src: url(fonts/marcellus-latin-400-normal.woff2)')], ['licence'], /keeps the name "Marcellus"/],
+  ['a rule that the browser drops', 'card', [css(null, '.card:is(:hover, ::after) { color: red; }')], ['dropped'], /does not know the selector "\.card:is/],
   ['a token file with a comma too many', 'card', [['design/tokens.json', '"dark": {', '"dark": {,']], ['json'], /cannot be read: .*line \d+/],
   ['a colour whose spelling was changed and not its numbers', 'card', [['design/tokens.json', '"hex": "#1d57c4"', '"hex": "#aa3300"']], ['token'], /accent says "#aa3300".*#1d57c4/],
 ];

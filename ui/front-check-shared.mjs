@@ -32,7 +32,7 @@ export async function weak(tab, texts, clip) {
   const bare = await tab.view('bare', clip), bars = await tab.view('bars', clip), cut = live.some(t => t.cut) && [await tab.view('look', clip), await tab.view('uncut', clip)];
   for (const t of live) {
     const r = t.cut ? cutInk(...cut, inClip(t.ink, clip), t.size) : ink(bars, bare, inClip(t.ink, clip)), need = t.large ? LARGE : TEXT;
-    if (r !== null && r < need - ROUND) out.push({ t, r, reason: `"${t.text}" has ${said(r)}:1, not ${need}:1` });
+    if (r !== null && r < need - ROUND) out.push({ t, r, reason: `"${t.text}"${t.on ? ` (${t.on})` : ''} has ${said(r)}:1, not ${need}:1` });
   }
   return out;
 }

@@ -99,7 +99,7 @@ function words(from = cell) {
       for (const c of clip) { l = Math.max(l, c.x); t = Math.max(t, c.y); right = Math.min(right, c.x + c.w); b = Math.min(b, c.y + c.h); }
       const ink = letters(el, s, r, text), cut = /text/.test(s.backgroundClip);
       if (cut) put(el, 'data-cut-words', '');
-      out.push({ text, name: nameOf(el), ink: { ...ink, x: l, w: right - l }, size, large: size >= 24 || (size >= 18.66 && +s.fontWeight >= 700), full: r, rect: { x: l, y: t, w: right - l, h: b - t }, off: !!el.closest(':disabled, [aria-disabled="true"]') || !!el.closest('label')?.control?.disabled, el, cut });
+      out.push({ text, name: nameOf(el), ink: { ...ink, x: l, w: right - l }, size, large: size >= 24 || (size >= 18.66 && +s.fontWeight >= 700), full: r, on: ['[data-now]', '[aria-pressed="true"], [aria-checked="true"], [aria-selected="true"], [aria-current="true"]'].map((s, i) => el.closest(s) && ['now', 'on'][i]).filter(Boolean).join(', '), rect: { x: l, y: t, w: right - l, h: b - t }, off: !!el.closest(':disabled, [aria-disabled="true"]') || !!el.closest('label')?.control?.disabled, el, cut });
     }
   };
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {
@@ -273,6 +273,18 @@ async function around(on) {
   const now = sides(), stays = now.filter((s, i) => { const was = before.sides[i]; return was && Math.abs(was.off) > 8 && Math.sign(s.off) === Math.sign(was.off) && Math.abs(s.off - was.off) < Math.abs(s.off + was.off); });
   return { stays: stays.map(s => ({ name: s.name, box: s.box, side: s.off < 0 ? 'left' : 'right' })), fits: fit().filter(f => !before.fits.has(f.reason.replace(/\d+/g, '#'))) };
 }
+/** Selectors that this browser does not know: it drops the whole rule and says nothing. A prefix of another browser is no mistake. */
+function dropped(css) {
+  const out = [], text = css.replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' ')).replace(/@(?:font-face|property)[^{]*\{[^{}]*\}/g, m => m.replace(/[^\n]/g, ' ')).replace(/@(?:-webkit-)?keyframes[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, m => m.replace(/[^\n]/g, ' '));
+  for (const m of text.matchAll(/([^{};]+)\{/g)) {
+    const list = m[1].trim(), parts = []; let deep = 0, from = 0;
+    if (!list || list.startsWith('@') || list.startsWith('&')) continue;
+    for (let i = 0; i <= list.length; i++) { if ('([' .includes(list[i] ?? ' ')) deep++; else if (')]'.includes(list[i] ?? ' ')) deep--; else if ((list[i] === ',' || i === list.length) && !deep) { parts.push(list.slice(from, i).trim()); from = i + 1; } }
+    const bad = parts.find(s => !/::?-[a-z]+-/.test(s) && !CSS.supports(`selector(${s})`));
+    if (bad !== undefined) out.push({ line: text.slice(0, m.index + m[0].length - m[0].trimStart().length).split('\n').length, bad });
+  }
+  return out;
+}
 /** The typeface that is really there: the first name of the stack that the page brings or this machine has. Null: none of them, only a general one. */
 function face() {
   const el = [...cell.querySelectorAll('*')].find(e => words(e).length) ?? cell, names = getComputedStyle(el).fontFamily.split(',').map(n => n.trim().replace(/^["']|["']$/g, '')), wide = font => { pen.font = `40px ${font}`; return pen.measureText('Slow water, 24 mm @ Ilg').width; };
@@ -332,7 +344,7 @@ const check = window.check = {
   range: () => { const el = cell.querySelector('[type="range"]'); value(el, el.max); return fits(cell, cell); },
   // back to how the part comes
   plain: () => { for (const el of all('[type="range"]')) value(el, el.defaultValue); const error = cell.querySelector('[data-el="error"]'); if (error) error.hidden = true; },
-  face, turn: around, longer, wrongFill, steps: () => all('[data-el="step"]').map(box),
+  face, dropped, turn: around, longer, wrongFill, steps: () => all('[data-el="step"]').map(box),
   // dressed(): an instrument with the layout of the library, and no look
   library, live, box, nameOf, all, dressed: () => { root.adoptedStyleSheets = [...LOOK.slice(0, 3), STILL, check.under]; }, root, holder: cell, host, asked: () => asked,
 };

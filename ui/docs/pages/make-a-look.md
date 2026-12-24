@@ -37,7 +37,7 @@ You can begin with another look of this repo in place of the starter. Then its n
 
 **First one sentence:** what is it made of, and what does that thing do when you press it? "The departures board of a harbour: a flap turns." Write it as `line` in `app.toml`. If two of your answers below do not follow from it, the sentence is wrong.
 
-**Then twelve decisions, in this order.** 1 to 9 are values in `design/tokens.json`; take tokens out and add your own as you like. 10 to 12 are drawings. The examples are folders in `<toolkit>/ui/fronts/` and `<toolkit>/ui/concepts/`.
+**Then twelve decisions, in this order.** 1 to 9 are values in `design/tokens.json`. Take tokens out and add your own: a token `glow` is `var(--glow)` in the CSS, a value that is no colour and no length has the type `string`, and `dark` holds only what is another one there. Names that the library uses are taken (`--size`, `--at`, `--to`, `--x`, `--y`, `--down`, `--turn`): the check says so. `roles.json` names your four. 10 to 12 are drawings. The examples are folders in `<toolkit>/ui/fronts/` and `<toolkit>/ui/concepts/`.
 
 | | Decision | One look | Another look | The check |
 |---|---|---|---|---|
@@ -45,10 +45,10 @@ You can begin with another look of this repo in place of the starter. Then its n
 | 2 | text | minimal: black ink | scifi: dark blue on air | `contrast` 4.5:1; 3:1 from 24 px |
 | 3 | accent: name the one thing that it is for | minimal: only your hand has it | rcl: only the thing that is picked | `contrast` |
 | 4 | line | ram: the ink itself | esc: white, a third of it | `contrast` 3:1 at a field |
-| 5 | the faces, and the sizes: three, and a smaller title for the smallest tile | minimal: one face, two sizes, a jump between them | portfolio: tight capitals, and small typewriter labels | `licence`, `fit` |
+| 5 | the faces, and the sizes: three, and a smaller title for the smallest tile (`@container (max-width: 200px)`) | minimal: one face, two sizes, a jump between them | portfolio: tight capitals, and small typewriter labels | `licence`, `fit` |
 | 6 | the unit of space | eightbit: a dot of 2 px, all stands on it | minimal: a bar of 6 px, and an edge of two of them | `fit`, `hit size` |
 | 7 | the corner | ram: square | rstr: 10 px, and 18 px at a sheet | |
-| 8 | the line: how thick, and where it stands | portfolio: 3 px over and under a band, none at its side | rcl: 1 px | `alike` |
+| 8 | the line: how thick, and where it stands | portfolio: 3 px over and under a band, none at its side | rcl: 1 px | `alike`: a part has more than 80 % of the styles of another look, colours not counted |
 | 9 | depth | rcl: none; what is near is large | esc: raised and sunk, with two shadows | |
 | 10 | how "chosen" shows beside its colour | minimal: it is large | fantasy: a flame stands behind it | `state` |
 | 11 | how a press shows, and what moves | eightbit: down or up, in whole dots | esc: it sinks and springs back | `state`, `motion` |
@@ -62,7 +62,7 @@ You can begin with another look of this repo in place of the starter. Then its n
 - A tile is from 158 by 174 px to 595 by 280 px. The tile grows, a control does not. The check also reads from right to left (write `start` and `end`, not left and right), and puts in words that are 40 % longer: let rows wrap. No `:root`, `html` or `body`: tokens stand on `:host`.
 - A state is there already, and you draw it and never write it: `:hover`, `:active`, `:focus-visible`, `:disabled`, `aria-busy`, `aria-pressed` (a button, any of many), `aria-checked` (one of many, a switch), `aria-selected` (a tab), `aria-current` (a row), `aria-disabled` (a pager at its end), `aria-invalid`, `[open]`, `:popover-open`; `--at`, 0 to 1, on a slider. What an instrument has stands at the top of its CSS file. A state that you want to leave as it is: `[same_on_purpose]` in `app.toml`, with your reason.
 
-**The rule of the instruments.** The places, the sizes and the gestures belong to the part, so a hand that knows one look knows all. Give a field, a surface or a step itself no width, no margin, no border and no transform. Draw in it: `::before` and `::after` (they may turn and move), a background, an inner shadow. A drawing that leaves its box needs `pointer-events: none`, or it takes the finger from its neighbour. A hit is quiet: at its field, thin, and gone in half a second. On, off and waiting must differ with no colour. An app has no use for one? Take its files out: that is no fault.
+**The rule of the instruments.** The places, the sizes and the gestures belong to the part, so a hand that knows one look knows all. Give a field, a surface or a step itself no width, no margin, no border and no transform; a corner is free, and so is a button of the parts. Draw in it: `::before` and `::after` (they may turn and move), a background, an inner shadow. A drawing that leaves its box needs `pointer-events: none`, or it takes the finger from its neighbour. A hit is quiet: at its field, thin, and gone in half a second. On, off and waiting must differ with no colour. An app has no use for one? Take its files out: that is no fault (`dial.css` is of three: dial, number-drag, fader).
 
 **The rule of the signature.** Your strongest trait is loud on a few parts (three or four, the large ones: card, sheet, tabs, an instrument) and speaks by small means on the others: an edge, a corner, a texture, a letter, the way it moves. The same motif on each part is wallpaper. A small control is never made large to show it: a switch is as large as a switch needs, in a target of 44 px.
 

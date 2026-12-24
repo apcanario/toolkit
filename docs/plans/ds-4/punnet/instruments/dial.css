@@ -1,0 +1,15 @@
+/* The dial is the scale: a white face with a mark at each tenth, the cobalt as far as the value, and a tomato pointer from the middle.
+   You read: --at, 0 to 1; data-down and data-focus on the part. data-turn turns with the value. .knob is there for the mark of the keys. */
+.name { font-size: var(--small); } .value { font-size: var(--less); line-height: 1.1; font-weight: var(--strong); font-variant-numeric: tabular-nums; }
+.arc { position: absolute; inset: 0; border-radius: 50%; background: var(--plate); box-shadow: inset 0 0 0 var(--weight) var(--line), var(--depth); }
+.arc::before, .arc::after { content: ""; position: absolute; border-radius: 50%; }
+.arc::before { inset: 5px; background: conic-gradient(from 225deg, var(--accent) calc(var(--at) * 270deg), color-mix(in srgb, var(--line) 35%, var(--plate)) 0 270deg, transparent 0); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 6px)); mask: radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 6px)); }
+.arc::after { inset: 15px; --cut: radial-gradient(closest-side, transparent calc(100% - 8px), #000 calc(100% - 7px)), conic-gradient(from 222deg, #000 276deg, transparent 0); background: repeating-conic-gradient(from 223.5deg, var(--text) 0 3deg, transparent 0 27deg); -webkit-mask: var(--cut); -webkit-mask-composite: source-in; mask: var(--cut); mask-composite: intersect; }
+.knob { position: absolute; inset: 0; border-radius: 50%; }
+.hand::before { content: ""; position: absolute; left: calc(50% - 5px); top: 15px; bottom: calc(50% - 14px); width: 10px; background: var(--pointer); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.hand::after { content: ""; position: absolute; inset: calc(50% - 8px); border: 4px solid var(--text); border-radius: 50%; background: var(--plate); transition: scale var(--quick); }
+[data-down] .hand::before { background: var(--text); } [data-down] .hand::after { scale: 1.35; }
+[data-focus] > .dial > .knob { outline: 3px solid var(--text); outline-offset: 2px; }
+.one:is([aria-disabled="true"], :has(:disabled)) > * { opacity: .5; }
+/* the value beside a finger that covers it: a small sign */
+.one::after { font-weight: var(--strong); color: var(--text); background: var(--plate); border: var(--weight) solid var(--line); border-radius: var(--corner); }

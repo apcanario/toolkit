@@ -68,7 +68,7 @@ i { font-style: normal; pointer-events: none; }
 
 /* ---- Slider: the native range, 44 px high, with a line of 4 px up to the value, one of 2 px after it, and a thumb of 20 px. --at, 0 to 1, comes from the library. ---- */
 .level { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 calc(2 * var(--unit)); } .level > output { color: var(--soft); font-variant-numeric: tabular-nums; }
-.range { --way: to right; width: 100%; height: 44px; margin: 0; border-radius: var(--corner); -webkit-appearance: none; appearance: none; cursor: pointer; background: linear-gradient(var(--way), var(--accent) calc(var(--at) * 100%), transparent 0) 50% 50% / 100% 4px no-repeat, linear-gradient(var(--line), var(--line)) 50% 50% / 100% 2px no-repeat; }
+.range { --way: to right; width: 100%; height: 44px; margin: 0; border-radius: var(--corner); -webkit-appearance: none; appearance: none; cursor: pointer; background: linear-gradient(var(--way), var(--accent) calc(10px + var(--at) * (100% - 20px)), transparent 0) 50% 50% / 100% 4px no-repeat, linear-gradient(var(--line), var(--line)) 50% 50% / 100% 2px no-repeat; }
 .range:dir(rtl) { --way: to left; }
 .range::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border: 2px solid var(--ground); border-radius: 50%; background: var(--accent); }
 .range::-moz-range-thumb { width: 16px; height: 16px; border: 2px solid var(--ground); border-radius: 50%; background: var(--accent); }

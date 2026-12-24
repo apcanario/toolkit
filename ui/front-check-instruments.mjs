@@ -68,6 +68,7 @@ export async function instrument(tab, job) {
   const { front, part, mode, first } = job, faults = [];
   const say = (rule, reason, more = {}) => faults.push({ look: front.look, part, mode, rule, reason, ...more });
   await tab.load(front, part, mode);
+  const seen = [], keep = async (state, box) => { if (!job.page) return; const c = box ? grow(box, 6) : clip; seen.push({ name: part, state, png: (await tab.png(c, box ? 2 : 1)).toString('base64'), wide: box ? c.width : 180 }); };
   const page = tab.page, snap = snapper(tab, job, faults), play = (name, ...args) => tab.do(`play${name}`, ...args), wait = ms => page.waitForTimeout(ms);
   const size = async (screen, w, h) => { await page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, h); await wait(60); };
 
@@ -100,10 +101,11 @@ export async function instrument(tab, job) {
     await wait(40);
     if (changed(was, await tab.shot(clip), whole(clip)) < SEEN) say('state', 'the paint is the same as at rest', { state, element: at.name, box: at.box });
     await snap();
+    await keep(state);
     await play('Put', selector, 0, name, null);
   }
   for (const [a, b, what] of await play('Pairs')) {
-    const one = async state => { const r = await play('Show', state); await wait(40); const c = grow(r, 0); return [await tab.shot(c), r]; }, [p, r] = await one(a), [q] = await one(b);
+    const one = async state => { const r = await play('Show', state); await wait(40); const c = grow(r, 0); if (!seen.some(s => s.state === state)) await keep(state, r); return [await tab.shot(c), r]; }, [p, r] = await one(a), [q] = await one(b);
     if (greyed(p, q) < Math.max(DRAWN, p.w * p.h * .005)) { say('state', `${what}: with no colour the two are the same drawing`, { state: `${a} and ${b}`, element: r.name, box: r }); await snap(); }
     await play('Show', null);
   }
@@ -123,6 +125,7 @@ export async function instrument(tab, job) {
     const now = await tab.shot(clip), r = change(now, plain, whole(clip), FOCUS_AREA);
     if (r < SHAPE - ROUND) say('focus', changed(now, plain, whole(clip)) < DRAWN ? 'no focus mark' : `the focus mark has ${said(r)}:1, not ${SHAPE}:1, or is smaller than 8 by 8 px`, { state: 'focus', element: at.name, box: at.box });
     await snap();
+    await keep(axis === 'one' ? 'keys' : `keys, ${axis}`);
     await play('Focus', null);
   }
 
@@ -148,6 +151,7 @@ export async function instrument(tab, job) {
   const all = await hit(true), most = MOST[part] ?? MUCH;
   if (all.share > most) say('quiet', `a hand with all its fingers changes ${said(all.share * 100)} % of the tile, not less than ${most * 100} %`, { state: 'five fingers', element: all.at[0].name, box: all.at[0] });
   await snap();
+  await keep('fingers');
   await play('Up');
   if (first) {
     const moved = await play('Moves');
@@ -169,7 +173,7 @@ export async function instrument(tab, job) {
     await play('Up');
   }
   for (const n of tab.noise) say(n.rule, n.reason);
-  return { faults, pictures: [rest], portrait };
+  return { faults, pictures: [rest], portrait, seen };
 }
 
 /** The changed pixels that are farther from each field that was struck than the field is wide. */

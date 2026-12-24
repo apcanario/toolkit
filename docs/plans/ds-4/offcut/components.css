@@ -1,0 +1,169 @@
+/* offcut: a sheet of paper over a lamp, at night. A blade cuts three sides of a flap; the fourth is the fold.
+   Three things make all parts:
+   - a flap: lighter paper, a solid line where it is cut, a broken line at the fold, and a flat shadow that is a wedge: nothing at the fold, most at the free side;
+   - a hole: the light (the accent) or the sheet below, with the shadow of the edge inside, up and at the side of the fold;
+   - a facet: two flat tones that meet at a fold.
+   A blade cuts straight, so there is no curve: what is round elsewhere has twelve sides here. */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; min-width: 0; -webkit-tap-highlight-color: transparent; }
+button, summary, input { font: inherit; color: inherit; }
+button, summary { padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; user-select: none; }
+h2, h3 { font-size: var(--large); font-weight: var(--strong); line-height: 1.08; letter-spacing: -.015em; }
+i { font-style: normal; pointer-events: none; }
+
+/* ---- The tones, from the roles ---- */
+.tile, .sheet, .note {
+  --leaf: var(--paper);                                            /* the paper of a flap */
+  --soft: color-mix(in srgb, var(--text) 78%, var(--ground));      /* a word that is second */
+  --thin: color-mix(in srgb, var(--line) 60%, var(--ground));      /* a fold */
+  --deep: color-mix(in srgb, var(--accent) 66%, #000);             /* the shadow inside a hole with light */
+  --lit: inset 3px 3px 0 var(--deep), inset -2px -2px 0 var(--glow);  /* the edges of a hole: near the fold in shadow, far from it in the light */
+  --well: color-mix(in srgb, var(--shade) 30%, var(--ground));     /* a hole with no light */
+  --back: color-mix(in srgb, var(--leaf) 62%, var(--shade));       /* the side of the paper that is turned from the lamp */
+  --twelve: polygon(37.1% 1.7%, 62.9% 1.7%, 85.4% 14.6%, 98.3% 37.1%, 98.3% 62.9%, 85.4% 85.4%, 62.9% 98.3%, 37.1% 98.3%, 14.6% 85.4%, 1.7% 62.9%, 1.7% 37.1%, 14.6% 14.6%);
+  font: 400 var(--normal)/1.35 var(--face); color: var(--text); background: var(--ground);
+}
+.tile { display: flex; flex-direction: column; justify-content: center; gap: var(--unit); padding: calc(2 * var(--unit)) calc(4 * var(--unit)); overflow: hidden; }
+
+/* ---- The flap. The element is the target, 44 px. .cut is the hole with its light, .key::before is the flap over it. ---- */
+.key { position: relative; z-index: 0; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 calc(4 * var(--unit)); transition: color var(--quick); }
+.cut { position: absolute; z-index: -2; inset: 4px 0 5px; border: var(--weight) solid transparent; background: var(--accent) padding-box; box-shadow: var(--lit); }
+.cut::after { content: ""; position: absolute; inset: -1px calc(-1 * var(--unit) - 1px) -6px -1px; background: var(--shade); clip-path: polygon(0 calc(100% - 5px), calc(100% - 4px) calc(100% - 5px), calc(100% - 4px) 0, 100% 5px, 100% 100%); transition: opacity var(--quick); }
+.key::before { content: ""; position: absolute; z-index: -1; pointer-events: none; inset: 4px 0 5px; background: var(--leaf); border: var(--weight) solid var(--line); border-left-style: dashed; transform-origin: 0 50%; transition: transform var(--quick) cubic-bezier(.3, .7, .3, 1), background-color var(--quick); }
+.icon { padding: 0; } .icon > .cut, .icon::before { inset-inline: 3px; }
+/* a flap that opens the other way: where one reads from right to left, and the step back of a pager */
+.key:dir(rtl)::before, .back::before { border-left-style: solid; border-right-style: dashed; transform-origin: 100% 50%; }
+.key:dir(rtl) > .cut, .back > .cut { transform: scaleX(-1); }
+.back:dir(rtl)::before { border-left-style: dashed; border-right-style: solid; transform-origin: 0 50%; } .back:dir(rtl) > .cut { transform: none; }
+.key { --lean: -1; } .key:dir(rtl), .back { --lean: 1; } .back:dir(rtl) { --lean: -1; }
+/* 11. Near: the free side comes up, and a slit of light is there. Down: the flap lies flat, with no shadow, and the hand darkens it. */
+@media (hover: hover) { .key:hover::before { transform: perspective(900px) rotateY(calc(var(--lean) * 26deg)); } }
+.key:active::before { transform: none; background: var(--back); } .key:active > .cut::after { opacity: 0; }
+/* What acts first is a flap of dark paper: it is no choice, so no light. */
+.first { color: var(--ground); font-weight: var(--strong); } .first::before { background: var(--text); border-color: var(--text); border-left-color: var(--ground); }
+.first:active::before { background: color-mix(in srgb, var(--text) 76%, var(--ground)); }
+/* 10. What is chosen is open: the flap stands on its fold, seen from its edge, and the word is in the light. */
+.key:is([aria-pressed="true"], [aria-checked="true"]) { color: var(--ground); font-weight: var(--strong); }
+.key:is([aria-pressed="true"], [aria-checked="true"])::before { transform: perspective(900px) rotateY(calc(var(--lean) * 97deg)); background: var(--back); }
+.key:is([aria-pressed="true"], [aria-checked="true"]) > .cut::after { opacity: 0; }
+@media (hover: hover) { .key:is([aria-pressed="true"], [aria-checked="true"]):hover::before { transform: perspective(900px) rotateY(calc(var(--lean) * 84deg)); } }
+.key:is([aria-pressed="true"], [aria-checked="true"]):active > .cut { box-shadow: inset 7px 6px 0 var(--deep); }
+/* The focus is one mark in all parts: a line of 2 px, 3 px away. */
+:is(button, summary, input):focus-visible { outline: none; }
+.text:focus-visible, .range:focus-visible, .head:focus-visible, .turn:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.key:focus-visible { z-index: 1; outline: 2px solid var(--text); outline-offset: 2px; } /* on the target itself, so that no flap and no shadow lies over it */
+/* Off: the pencil line is there, the blade was not. */
+:is(button, input):disabled, .key[aria-disabled="true"] { color: color-mix(in srgb, var(--text) 50%, var(--ground)); cursor: default; }
+:is(.key:disabled, .key[aria-disabled="true"])::before { background: none; border: var(--weight) dashed var(--thin); transform: none; }
+:is(.key:disabled, .key[aria-disabled="true"]) > .cut { display: none; }
+/* Busy: the blade goes along the foot, there and back. */
+.key[aria-busy="true"] { cursor: progress; }
+.key[aria-busy="true"]::after { content: ""; position: absolute; inset-inline: 8px; bottom: 10px; height: 2px; background: currentColor; transform-origin: 0 50%; animation: slit .9s ease-in-out infinite alternate; }
+@keyframes slit { from { transform: scaleX(.12); } to { transform: scaleX(1); } }
+
+/* ---- Button, choice ---- */
+.wrap { display: flex; flex-wrap: wrap; gap: 0 calc(4 * var(--unit)); }
+.tight { gap: 0 calc(2.5 * var(--unit)); } .tight > .key { flex: 1 1 auto; padding: 0 calc(1.5 * var(--unit)); }
+.play { width: 13px; height: 16px; background: linear-gradient(currentColor 50%, color-mix(in srgb, currentColor 62%, var(--leaf)) 0); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+
+/* ---- Switch: the row is the target. The flap covers the first half of a window of 40 by 20 px, and turns over to the second. ---- */
+.turn { display: flex; align-items: center; justify-content: space-between; gap: calc(3 * var(--unit)); min-height: 44px; text-align: start; }
+.rail { position: relative; flex: none; width: 42px; height: 22px; background: var(--well); border: var(--weight) solid var(--line); } .rail:dir(rtl) { transform: scaleX(-1); }
+.rail::before { content: ""; position: absolute; inset: 0 50% 0 0; background: var(--accent); box-shadow: inset 2px 3px 0 var(--deep); }
+.rail::after { content: ""; position: absolute; inset: -1px 50% -1px -1px; background: var(--leaf); border: var(--weight) solid var(--line); border-right-style: dashed; box-shadow: 2px 2px 0 var(--shade); transform-origin: 100% 50%; transition: transform calc(1.4 * var(--quick)) cubic-bezier(.4, .1, .3, 1); }
+.turn[aria-checked="true"] { font-weight: var(--strong); }
+.turn[aria-checked="true"] > .rail::after { transform: perspective(300px) rotateY(180deg); box-shadow: -2px 2px 0 var(--shade); }
+@media (hover: hover) { .turn:hover > .rail::after { transform: perspective(300px) rotateY(28deg); } .turn[aria-checked="true"]:hover > .rail::after { transform: perspective(300px) rotateY(152deg); } }
+.turn:active > .rail::after, .turn[aria-checked="true"]:active > .rail::after { transform: perspective(300px) rotateY(90deg); }
+.turn:disabled > .rail { background: none; border: var(--weight) dashed var(--thin); } .turn:disabled > .rail::before { display: none; }
+.turn:disabled > .rail::after { background: none; border-color: transparent; border-right: var(--weight) dashed var(--thin); box-shadow: none; transform: none; }
+
+/* ---- Slider: the blade has cut up to here. A slot of 8 px with light in it, then the pencil line. The thumb is a small folded paper. ---- */
+.level { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 calc(2 * var(--unit)); } .level > output { font-weight: var(--strong); font-variant-numeric: tabular-nums; }
+.range { --way: to right; --from: 0%; width: 100%; height: 44px; margin: 0; -webkit-appearance: none; appearance: none; cursor: pointer;
+  background: linear-gradient(var(--deep), var(--deep)) var(--from) calc(50% - 3px) / calc(var(--at) * 100%) 2px no-repeat, linear-gradient(var(--accent), var(--accent)) var(--from) 50% / calc(var(--at) * 100%) 8px no-repeat, linear-gradient(var(--line), var(--line)) 50% 50% / 100% 2px no-repeat; }
+.range:dir(rtl) { --from: 100%; }
+.range::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 28px; border: var(--weight) solid var(--line); background: linear-gradient(90deg, var(--leaf) 50%, var(--back) 0); box-shadow: 3px 4px 0 var(--shade); }
+.range::-moz-range-thumb { width: 20px; height: 28px; border: var(--weight) solid var(--line); border-radius: 0; background: linear-gradient(90deg, var(--leaf) 50%, var(--back) 0); box-shadow: 3px 4px 0 var(--shade); }
+@media (hover: hover) { .range:hover::-webkit-slider-thumb { box-shadow: 5px 6px 0 var(--shade); } }
+.range:active::-webkit-slider-thumb { box-shadow: none; border-color: var(--text); background: linear-gradient(90deg, var(--back) 50%, var(--leaf) 0); }
+.range:disabled { cursor: default; background: repeating-linear-gradient(90deg, var(--thin) 0 4px, transparent 0 8px) 50% 50% / 100% 1px no-repeat; }
+.range:disabled::-webkit-slider-thumb { background: var(--ground); border: var(--weight) dashed var(--thin); box-shadow: none; }
+
+/* ---- Tabs: one strip, a flap for each tab, and one fold along its foot. The open one falls to you, and its light lies on the panel. ---- */
+.tabs { display: flex; flex-wrap: wrap; }
+.tab { flex: 1 1 auto; padding: 0 var(--unit); }
+.tab > .cut, .tab::before { inset: 4px 0 0; }
+.tab > .cut, .tab:dir(rtl) > .cut { transform: none; box-shadow: var(--lit); } .tab > .cut::after { display: none; }
+.tab::before, .tab:dir(rtl)::before { border-style: solid solid dashed; transform-origin: 50% 100%; box-shadow: inset 0 -5px 0 var(--back); }
+.tab + .tab::before { border-inline-start-width: 0; }
+@media (hover: hover) { .tab:hover::before { transform: perspective(500px) rotateX(-34deg); } }
+.tab:active::before { box-shadow: none; transform: none; }
+.tab[aria-selected="true"] { color: var(--ground); font-weight: var(--strong); z-index: 1; }
+.tab[aria-selected="true"]::before { transform: perspective(500px) rotateX(-104deg); background: var(--back); border-inline-start-width: var(--weight); box-shadow: none; }
+.tab[aria-selected="true"]::after { content: ""; position: absolute; z-index: -3; inset: 100% -18px -120px 0; background: linear-gradient(color-mix(in srgb, var(--glow) 34%, transparent), transparent 88%); clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 100%, 18px 100%); }
+.panel { position: relative; z-index: 2; flex: 0 1 auto; min-height: 88px; padding-top: calc(5 * var(--unit)); } .panel > h3 { margin-bottom: var(--unit); }
+@container (max-width: 180px) { .panel { padding-top: calc(4 * var(--unit)); } .panel > h3 { margin-bottom: 0; font-size: calc(.8 * var(--large)); } }
+
+/* ---- Sheet: a large paper that unfolds from its foot. Its head is one slanting cut; two more papers lie under it. ---- */
+.sheet { position: fixed; inset: auto 0 0; width: min(100%, 480px); max-width: none; max-height: calc(100% - 24px); margin: 0 auto; padding: calc(11 * var(--unit)) calc(5 * var(--unit)) calc(6 * var(--unit)); border: 0; overflow-y: auto; transform-origin: 50% 100%;
+  background: linear-gradient(176deg, transparent 32px, var(--line) 32.5px 33.5px, var(--paper) 34px); filter: drop-shadow(-5px -6px 0 var(--back)) drop-shadow(5px -5px 0 var(--shade)); }
+.sheet[open] { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: calc(3 * var(--unit)); animation: unfold calc(1.6 * var(--quick)) cubic-bezier(.2, .8, .3, 1); }
+.sheet::backdrop { background: rgb(6 9 26 / .62); }
+.sheet > .inside { grid-column: 1 / -1; display: grid; gap: calc(4 * var(--unit)); padding-top: calc(4 * var(--unit)); border-top: var(--weight) dashed var(--thin); }
+@media (min-width: 640px) { .sheet { inset: 0; height: fit-content; margin: auto; } }
+@keyframes unfold { from { transform: perspective(900px) rotateX(-78deg); } }
+
+/* ---- Disclosure: a strip that is folded behind its head. The mark is a folded point. ---- */
+.fold { border-bottom: var(--weight) dashed var(--thin); } .fold:last-child { border-bottom: 0; }
+.head { display: flex; align-items: center; justify-content: space-between; min-height: 44px; list-style: none; } .head::-webkit-details-marker { display: none; }
+.head::after { content: ""; flex: none; width: 16px; height: 11px; margin-inline: 8px 4px; background: linear-gradient(90deg, var(--text) 50%, var(--line) 0); clip-path: polygon(0 0, 100% 0, 50% 100%); transition: transform var(--quick); }
+.fold[open] > .head { font-weight: var(--strong); } .fold[open] > .head::after { transform: scaleY(-1); }
+@media (hover: hover) { .head:hover { background: linear-gradient(var(--leaf), var(--leaf)) 50% 50% / 100% 34px no-repeat; } }
+.head:active { background: linear-gradient(var(--back), var(--back)) 50% 50% / 100% 34px no-repeat; }
+.inside-fold { position: relative; margin-bottom: calc(2 * var(--unit)); padding: calc(3 * var(--unit)) calc(3 * var(--unit)) calc(1.5 * var(--unit)); color: var(--text); background: linear-gradient(181.5deg, var(--shade) 6px, transparent 6.5px), var(--paper); border: solid var(--line); border-width: 0 0 var(--weight); }
+
+/* ---- Pager: a leaf to each side. The free side of a flap is the way that it goes. ---- */
+.pager { display: flex; align-items: center; justify-content: space-between; } .pager > output { font-variant-numeric: tabular-nums; }
+.arrow { width: 11px; height: 16px; background: linear-gradient(currentColor 50%, color-mix(in srgb, currentColor 62%, var(--leaf)) 0); clip-path: polygon(100% 0, 0 50%, 100% 100%); } .next { transform: scaleX(-1); }
+.arrow:dir(rtl) { transform: scaleX(-1); } .next:dir(rtl) { transform: none; }
+
+/* ---- Field: a window in the sheet; one writes on the paper below. The hint and the error have one place, so nothing jumps. ---- */
+.field { display: grid; gap: var(--unit); } .field > label, .field p { font-size: var(--small); } .field > label { font-weight: var(--strong); }
+.text { width: 100%; min-height: 44px; padding: 3px calc(3 * var(--unit)) 0; font-size: 16px; border-radius: 0; background: var(--well); border: var(--weight) solid var(--line); box-shadow: inset 4px 4px 0 var(--shade); }
+@media (hover: hover) { .text:hover { background: var(--ground); box-shadow: inset 6px 6px 0 var(--shade); } }
+.text::placeholder { color: var(--soft); font-style: italic; opacity: 1; }
+.text[aria-invalid="true"] { border: 2px solid var(--text); box-shadow: inset 4px 4px 0 var(--shade), inset 0 -4px 0 var(--text); } .text:disabled { background: none; border: var(--weight) dashed var(--thin); box-shadow: none; }
+.below { display: grid; min-height: 36px; } .below > * { grid-area: 1 / 1; } .hint { color: var(--soft); } .wrong { font-weight: var(--strong); } .hint:has(+ .wrong:not([hidden])) { visibility: hidden; }
+
+/* ---- Card: the largest flap, on its fold. Over the words, layers of paper, cut straight. They go when there is no room. ---- */
+.narrows { container-type: inline-size; }
+.holds-card { padding: calc(3 * var(--unit)) calc(5 * var(--unit)) calc(4 * var(--unit)) calc(3 * var(--unit)); }
+.card { position: relative; z-index: 0; flex: 0 1 auto; display: flex; flex-direction: column; gap: var(--unit); padding: calc(3 * var(--unit)); min-height: 0; }
+.card > .cast { position: absolute; z-index: -2; inset: 0 -9px -10px 0; background: var(--shade); clip-path: polygon(0 0, calc(100% - 9px) 14px, 100% 28px, 100% 100%, 0 calc(100% - 10px)); }
+.card > .plate { position: absolute; z-index: -1; inset: 0; background: var(--line); clip-path: polygon(0 0, 100% 14px, 100% 100%, 0 100%); }
+.card > .plate::before { content: ""; position: absolute; inset: 1px 1px 1px 0; background: linear-gradient(90deg, var(--back) 7px, var(--paper) 0); clip-path: polygon(0 0, 100% 14px, 100% 100%, 0 100%); }
+.relief { flex: 0 1 84px; display: flex; flex-flow: column wrap; min-height: 0; margin: 6px 0 calc(2 * var(--unit)) 6px; overflow: hidden; } .relief::before { content: ""; width: 100%; height: 1px; }
+.relief > svg { flex: 1 1 44px; width: 100%; min-height: 44px; } /* less than 45 px of room: it goes to a second column, out of sight */
+@container (max-width: 180px) { .card { padding: 14px 8px 8px; gap: 2px; } .card > h3 { font-size: calc(.8 * var(--large)); } .relief { margin-block: 0; } }
+.card > :is(h3, p) { flex: none; padding-left: 6px; } .card > :last-child { font-size: var(--small); color: var(--soft); }
+.l0 { fill: var(--shade); } .l1 { fill: color-mix(in srgb, var(--line) 74%, var(--shade)); } .l2 { fill: color-mix(in srgb, var(--line) 46%, var(--paper)); } .l3 { fill: color-mix(in srgb, var(--line) 20%, var(--paper)); } .ls { fill: var(--text); opacity: .3; }
+
+/* ---- Row: a fold between two rows. The current one is a paper that is laid on, with a slit of light at its fold. ---- */
+.rows { padding: 0; list-style: none; }
+.row { position: relative; z-index: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 calc(2 * var(--unit)); min-height: 44px; padding-inline: calc(4 * var(--unit)) calc(2 * var(--unit)); } .row + .row { border-top: var(--weight) dashed var(--thin); }
+.row > :last-child { color: var(--soft); font-size: var(--small); font-variant-numeric: tabular-nums; }
+.row[aria-current="true"] { font-weight: var(--strong); background: var(--paper); box-shadow: 4px 5px 0 var(--shade); border-top-color: transparent; z-index: 1; } .row[aria-current="true"] + .row { border-top-color: transparent; }
+.row[aria-current="true"]::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 8px; background: var(--accent); box-shadow: inset 2px 3px 0 var(--deep); }
+
+/* ---- Toast: the offcut. A slip with two slanting ends, over what the page keeps free at its foot (--foot). While it is there, the flap that it came from stands open a little. ---- */
+.note { position: fixed; inset: auto 0 calc(var(--foot, 0px) + 14px); width: fit-content; max-width: min(100% - 24px, 440px); margin: 0 auto; padding: var(--unit) calc(4 * var(--unit)) var(--unit) calc(7 * var(--unit)); border: 0; background: none; overflow: visible; filter: drop-shadow(4px 5px 0 var(--shade)); }
+.note::before { content: ""; position: absolute; z-index: -2; inset: 0; background: var(--line); clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 14px 100%); }
+.note::after { content: ""; position: absolute; z-index: -1; inset: 1px 2px; background: var(--paper); clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 14px 100%); }
+.note:dir(rtl) { padding: var(--unit) calc(7 * var(--unit)) var(--unit) calc(4 * var(--unit)); }
+.note:popover-open { display: flex; align-items: center; gap: calc(3 * var(--unit)); animation: slip calc(1.3 * var(--quick)) cubic-bezier(.2, .8, .3, 1); }
+@keyframes slip { from { transform: translateY(40px) rotate(-3deg); } }
+.cross { width: 14px; height: 14px; background: currentColor; clip-path: polygon(0 12%, 12% 0, 50% 38%, 88% 0, 100% 12%, 62% 50%, 100% 88%, 88% 100%, 50% 62%, 12% 100%, 0 88%, 38% 50%); }
+[data-el="toast"]:has(:popover-open) ~ .tile .key::before { transform: perspective(900px) rotateY(calc(var(--lean) * 40deg)); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

@@ -1,0 +1,14 @@
+/* The harmony pad is the awning from above: a lane that fits the chord is a stripe of tomato cloth, one between is the light stripe. At the end of each the cloth hangs over, with a seam. A hit is a thin line inside the edge, as at a sign that is chosen.
+   You read, beside what the touch pad has: data-wide (the lane fits the chord), data-hit (a finger is in it), data-chosen (the keys are on it). */
+.plate { border-radius: calc(2 * var(--corner)); background: color-mix(in srgb, #2a0b28 62%, var(--ground)); } .plate::after { content: ""; position: absolute; inset: 0; border: var(--weight) solid var(--line); border-radius: inherit; }
+.chord { display: flex; align-items: baseline; justify-content: space-between; } .now { font-size: var(--large); line-height: 1; font-weight: var(--strong); } .then { font-weight: var(--strong); }
+.then:not(:empty)::before { content: ""; display: inline-block; width: 10px; height: 8px; margin-inline-end: 7px; background: var(--pointer); clip-path: var(--tip); rotate: -90deg; } .then:dir(rtl)::before { rotate: 90deg; }
+.lane { z-index: 0; display: flex; align-items: center; padding-inline: calc(3 * var(--unit)); font-size: var(--small); line-height: 1; }
+.lane::before { --cut: calc(100% - 26px); content: ""; position: absolute; z-index: -1; inset: 0; inset-inline-end: 8px; border-radius: 0 16px 16px 0; background: linear-gradient(90deg, transparent var(--cut), rgb(0 0 0 / .25) 0 calc(var(--cut) + 1px), rgb(0 0 0 / .07) 0) var(--stripe); } .lane:dir(rtl)::before { border-radius: 16px 0 0 16px; background-image: linear-gradient(-90deg, transparent var(--cut), rgb(0 0 0 / .25) 0 calc(var(--cut) + 1px), rgb(0 0 0 / .07) 0); }
+.lane[data-wide] { color: var(--on-cloth); font-size: var(--normal); font-weight: var(--strong); } .lane[data-wide]::before { background-color: var(--cloth); }
+.lane[data-hit]::before { box-shadow: inset 0 0 0 3px var(--stripe), inset 0 0 0 5px var(--text); } .lane[data-wide][data-hit]::before { box-shadow: inset 0 0 0 4px var(--cloth), inset 0 0 0 6px var(--on-cloth); }
+.lane[data-chosen]::before { box-shadow: inset 0 0 0 4px var(--text); }
+.finger { position: absolute; display: none; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 68px; height: 68px; translate: -50% 50%; border: 3px solid var(--text); outline: 2px solid var(--plate); border-radius: 50%; } .finger[data-down] { display: block; }
+[data-focus] > .plate { outline: 3px solid var(--text); outline-offset: 2px; }
+[data-focus="x"] > .plate::before { content: ""; position: absolute; z-index: 1; left: calc(var(--x) * 100%); bottom: 0; width: 18px; height: 22px; margin-left: -9px; background: var(--text); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+[aria-disabled="true"] > .plate { opacity: .5; }
