@@ -44,9 +44,12 @@ class WorkflowsTemplateTests(unittest.TestCase):
         spec.loader.exec_module(drift)
         with open(os.path.join(HERE, "paths-ignore.md"), encoding="utf-8") as fh:
             blocks = re.findall(r"```yaml\n(on:\n.*?)```", fh.read(), re.S)
-        with open(os.path.join(root, "template", "files", ".github", "workflows", "pages.yml"), encoding="utf-8") as fh:
-            blocks.append(fh.read())
-        self.assertEqual(len(blocks), 3)
+        files = os.path.join(root, "template", "files")
+        for flow in (os.path.join(files, ".github", "workflows", "pages.yml"),
+                     os.path.join(files, "{% if kind == 'site' %}.{% endif %}", ".github", "workflows", "site.yml")):
+            with open(flow, encoding="utf-8") as fh:
+                blocks.append(fh.read())
+        self.assertEqual(len(blocks), 4)
         for block in blocks:
             filters = drift.push_filter(block)
             for key in ("guard", "answers", "dependabot", "backlog", "release", "docs", ".agent", ".claude"):
