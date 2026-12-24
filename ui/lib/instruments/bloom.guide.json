@@ -37,5 +37,5 @@
     "lines nearer than 14 px to each other: the nearest one is picked, and a thumb cannot always say which; the keyboard can"
   ],
   "related": ["radar", "strip", "touch-pad", "step-grid"],
-  "status": {"state": "trial", "since": "74218b8", "reviewed": null}
+  "status": {"state": "trial", "since": "76e91f4", "reviewed": null}
 }

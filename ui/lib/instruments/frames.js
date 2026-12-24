@@ -26,3 +26,16 @@ export function drawings(draw) {
   }
   return { paint, wear, lookOf: part => worn.get(part)?.look };
 }
+
+/** The frames of a part that draws only when it is told to (radar, bloom, strip), on a page with no clock of its own. draw(now) draws one picture, and gives back true when the next one is wanted too.
+    go() asks for a picture: at the start, after a change of the app, and to let it run. A new size and the way back into view ask for one too. Out of view and at rest nothing runs. An app with a frame of its own does not need it. */
+export function loop(part, draw) {
+  let raf = 0, seen = false, more = false;
+  const run = now => { raf = 0; if (part.isConnected) more = draw(now) === true; if (more && seen) go(); };
+  const go = () => { raf ||= requestAnimationFrame(run); };
+  const size = new ResizeObserver(go), view = new IntersectionObserver(list => { const was = seen; seen = list.at(-1).isIntersecting; if (seen && !was) go(); });
+  size.observe(part);
+  view.observe(part);
+  go();
+  return { go, stop() { size.disconnect(); view.disconnect(); cancelAnimationFrame(raf); raf = 0; more = false; } };
+}

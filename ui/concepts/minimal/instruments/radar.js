@@ -1,0 +1,29 @@
+// minimal: a hit goes in steps, as all that moves in this look: the circle is three wide, two, and thin again.
+const TAU = Math.PI * 2, INKS = ['ink', 'paper', 'thin'];
+/** The canvas in the size of the view, empty, and the inks of the look. Nothing while the tile is out of the page. */
+function pen(part, { w, h }) {
+  const canvas = part.querySelector('canvas'), k = Math.min(2, devicePixelRatio || 1), W = Math.round(w * k), H = Math.round(h * k), style = getComputedStyle(part), c = Object.fromEntries(INKS.map(n => [n, style.getPropertyValue(`--${n}`).trim()]));
+  if (W < 9 || H < 9 || !c[INKS[0]]) return [];
+  if (canvas.width !== W) canvas.width = W;
+  if (canvas.height !== H) canvas.height = H;
+  const g = canvas.getContext('2d');
+  g.setTransform(k, 0, 0, k, 0, 0);
+  g.clearRect(0, 0, w, h);
+  Object.assign(g, { globalAlpha: 1, lineWidth: 1, lineCap: 'butt', lineJoin: 'round' });
+  return [g, c];
+}
+export const look = {
+  frame(part, view) {
+    const [g, c] = pen(part, view);
+    if (!g) return;
+    const { rings } = view, x0 = view.left + view.centre, y0 = view.top + view.centre, A = t => t * TAU - TAU / 4;
+    for (const { radius: r, level, dots } of rings) {
+      const wide = level > 0.6 ? 4 : level > 0.3 ? 2.5 : 1;
+      g.strokeStyle = wide > 1 ? c.ink : c.thin; g.lineWidth = wide; g.beginPath(); g.arc(x0, y0, r, 0, TAU); g.stroke();
+      for (const { at } of dots) {
+        g.strokeStyle = c.ink; g.lineWidth = 6; g.beginPath(); g.arc(x0, y0, r, A(at - Math.min(0.3, 58 / (TAU * r))), A(at)); g.stroke();
+        g.fillStyle = c.ink; g.beginPath(); g.arc(x0 + Math.cos(A(at)) * r, y0 + Math.sin(A(at)) * r, 10, 0, TAU); g.fill();
+      }
+    }
+  },
+};

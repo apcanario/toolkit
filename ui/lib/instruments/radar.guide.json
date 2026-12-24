@@ -37,5 +37,5 @@
     "where the browser has no container units (Chromium under 105) or no sin() in CSS (under 111) the focus mark is not at its place; a tap still is"
   ],
   "related": ["bloom", "strip", "step-grid", "handpan"],
-  "status": {"state": "trial", "since": "74218b8", "reviewed": null}
+  "status": {"state": "trial", "since": "76e91f4", "reviewed": null}
 }

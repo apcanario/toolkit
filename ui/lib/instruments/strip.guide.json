@@ -33,5 +33,5 @@
     "the ruler gets longer when a value goes outside, so the ticks can move"
   ],
   "related": ["radar", "bloom", "meter"],
-  "status": {"state": "trial", "since": "74218b8", "reviewed": null}
+  "status": {"state": "trial", "since": "76e91f4", "reviewed": null}
 }

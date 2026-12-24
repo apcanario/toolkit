@@ -1,0 +1,6 @@
+/* wado, the bloom: belts. What was played is a tied belt with its seams, what is to come is the thin line of its way; the knot is on the red line of now. The stage that is picked stands in red light.
+   From github.com/apcanario/wado-ryu at 9ac063a. The belts: index.html:4196, :272 (.beltbar); the grades and their colours: :1584-1742. The thin line: index.html:300. The knot of this look: ../components.css, "Slider". Colours: ../design/tokens.css. */
+.dojo-of > .waves { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dojo-of:focus-within { outline: 2.5px solid var(--accent-ink); outline-offset: -5px; }
+.tile[aria-disabled="true"] { opacity: .5; }
