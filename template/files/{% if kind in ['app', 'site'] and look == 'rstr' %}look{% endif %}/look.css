@@ -78,7 +78,7 @@ button, summary { font: inherit; color: inherit; border: 0; background: none; cu
 .key { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: var(--target); padding: 0 8px; border-radius: var(--radius-seg); background: var(--inner); white-space: nowrap; }
 .key .ic, .main .ic, .hold .ic, .layer .sheet { order: -1; }
 .main { flex: none; display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; max-width: 328px; margin-inline: auto; min-height: var(--target-main); padding: 0 12px; border-radius: var(--radius-plate); background: var(--main); color: var(--on-main); font-weight: 700; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
-.pair { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); } .pair .key { gap: 4px; padding: 0 4px; font-size: 13px; } .pair .ic { width: 15px; height: 15px; }
+.pair { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); } .pair .key { gap: 4px; padding: 0 4px; font-size: 13px; line-height: 15px; white-space: normal; overflow-wrap: anywhere; } .pair .ic { width: 15px; height: 15px; }
 .key[aria-pressed="true"], .seg-key[aria-checked="true"], .hold[aria-pressed="true"], .tab[aria-selected="true"] { background: var(--main); color: var(--on-main); font-weight: 700; }
 button:is(.key, .main, .seg-key, .hold, .layer, .tab):active:not(:disabled, [aria-disabled="true"]), .lid:active { border-radius: 24px; background: var(--on); color: var(--ink); box-shadow: inset 0 0 0 3px var(--ink); }
 button:is(.key, .seg-key, .hold, .tab):is(:disabled, [aria-disabled="true"]) { color: var(--off); background: var(--inner); cursor: default; } button:is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]):is(:disabled, [aria-disabled="true"]) { box-shadow: inset 0 0 0 3px var(--off); }
@@ -112,14 +112,14 @@ button:is(.key, .seg-key, .hold, .tab):is(:disabled, [aria-disabled="true"]) { c
 .tile:has(.hold:nth-child(1)[aria-pressed="true"]) .c1, .tile:has(.hold:nth-child(2)[aria-pressed="true"]) .c2, .tile:has(.hold:nth-child(3)[aria-pressed="true"]) .c3 { opacity: 1; }
 
 /* ---- Switch: on, the sheet has ink ---- */
-.layer { flex: 1; min-height: var(--target); display: flex; align-items: center; gap: 7px; padding: 0 8px 0 0; overflow: hidden; border-radius: var(--radius-seg); background: var(--inner); color: var(--ink-2); font-size: 14px; }
-.layer .sheet { flex: none; align-self: stretch; width: clamp(42px, 27cqw, 120px); margin: 4px 0 4px 4px; }
-.track { position: relative; flex: none; width: 40px; height: 24px; margin-left: auto; border-radius: 12px; box-shadow: inset 0 0 0 var(--edge-width) var(--edge); }
-.track::after { content: ""; position: absolute; top: 4px; left: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--edge); transition: left var(--time), width var(--time); }
-.layer[aria-checked="true"] { color: var(--ink); font-weight: 700; } .layer[aria-checked="true"] .track { background: var(--main); box-shadow: none; } .layer[aria-checked="true"] .track::after { left: 20px; background: var(--on-main); }
+.layer { flex: 1; min-height: var(--target); display: flex; align-items: center; gap: 7px; padding: 0; padding-inline-end: 8px; overflow: hidden; border-radius: var(--radius-seg); background: var(--inner); color: var(--ink-2); font-size: 14px; }
+.layer .sheet { flex: none; align-self: stretch; width: clamp(42px, 27cqw, 120px); margin-block: 4px; margin-inline-start: 4px; }
+.track { position: relative; flex: none; width: 40px; height: 24px; margin-inline-start: auto; border-radius: 12px; box-shadow: inset 0 0 0 var(--edge-width) var(--edge); }
+.track::after { content: ""; position: absolute; top: 4px; inset-inline-start: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--edge); transition: inset-inline-start var(--time), width var(--time); }
+.layer[aria-checked="true"] { color: var(--ink); font-weight: 700; } .layer[aria-checked="true"] .track { background: var(--main); box-shadow: none; } .layer[aria-checked="true"] .track::after { inset-inline-start: 20px; background: var(--on-main); }
 .layer:not([aria-checked="true"]) .wet { transform: translateY(-101px); } .layer:not([aria-checked="true"]) .dry { transform: none; }
-.layer:active:not(:disabled) .track::after { width: 22px; } .layer[aria-checked="true"]:active:not(:disabled) .track::after { left: 14px; }
-.layer:disabled { color: var(--off); cursor: default; } .layer:disabled .sheet { opacity: .55; } .layer:disabled .track { box-shadow: none; border: 2px dotted var(--off); } .layer:disabled .track::after { top: 2px; left: 2px; background: var(--off); }
+.layer:active:not(:disabled) .track::after { width: 22px; } .layer[aria-checked="true"]:active:not(:disabled) .track::after { inset-inline-start: 14px; }
+.layer:disabled { color: var(--off); cursor: default; } .layer:disabled .sheet { opacity: .55; } .layer:disabled .track { box-shadow: none; border: 2px dotted var(--off); } .layer:disabled .track::after { top: 2px; inset-inline-start: 2px; background: var(--off); }
 
 /* ---- Slider: the one halftone. The ink is closed up to the value, and each strip runs out in its own way ---- */
 .press { flex: 1; display: flex; flex-direction: column; min-height: 0; gap: var(--gap); }
@@ -130,6 +130,7 @@ button:is(.key, .seg-key, .hold, .tab):is(:disabled, [aria-disabled="true"]) { c
   --p: calc(var(--at) * (100% - 22px) + 11px);
   -webkit-appearance: none; appearance: none; flex: none; display: block; width: 100%; height: 44px; margin: -4px 0; background: none; border-radius: 8px; cursor: pointer;
 }
+.press:dir(rtl) { --way: -90deg; } .press:dir(rtl) .tone { scale: -1 1; }
 .range::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(var(--way, 90deg), var(--main) var(--p), var(--ink-3) var(--p)); }
 .range::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(var(--way, 90deg), var(--main) var(--p), var(--ink-3) var(--p)); }
 .range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: var(--main); box-shadow: 0 0 0 3px var(--plate); transition: border-radius var(--time); }
@@ -176,8 +177,8 @@ button:is(.key, .seg-key, .hold, .tab):is(:disabled, [aria-disabled="true"]) { c
 /* ---- Pager: a page is a poster. The edges of the two beside it look in; where there is none the drum is empty ---- */
 .pager { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) var(--target) / var(--target) 1fr var(--target); gap: var(--gap); align-items: center; }
 .film { grid-column: 1 / -1; align-self: stretch; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / 15px minmax(0, 1fr) 15px; gap: 5px; } .side { position: relative; overflow: hidden; background: var(--inner); box-shadow: inset 0 0 0 1px var(--hair); }
-.side .sheet { position: absolute; inset: 0; opacity: .75; } .side .sheet > svg { width: 180px; } .side:first-child .sheet > svg { left: auto; right: 0; } .side .sheet:empty { display: none; }
-.step { padding: 0; } .step[aria-disabled="true"] { background: none; } .step .ic { width: 24px; height: 24px; stroke-width: 2.4; } .pager .hint { text-align: center; font-size: 16px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.side .sheet { position: absolute; inset: 0; opacity: .75; } .side .sheet > svg { width: 180px; } .side:first-child:not(:dir(rtl)) .sheet > svg, .side:last-child:dir(rtl) .sheet > svg { left: auto; right: 0; } .side .sheet:empty { display: none; }
+.step { padding: 0; } .step[aria-disabled="true"] { background: none; } .step .ic { width: 24px; height: 24px; stroke-width: 2.4; } .step .ic:dir(rtl) { scale: -1 1; } .pager .hint { text-align: center; font-size: 16px; font-weight: 700; color: var(--ink); white-space: nowrap; }
 
 /* ---- Field: the number that is typed is printed. A wrong one has no colour, and its middle strip is out of line ---- */
 .entry { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) 17px var(--target) 16px; gap: 4px; }
@@ -195,9 +196,9 @@ button:is(.key, .seg-key, .hold, .tab):is(:disabled, [aria-disabled="true"]) { c
 
 /* ---- Row: a day of tickets. What is done and what is now is printed, what comes is not: three rows are one poster ---- */
 .layers { flex: 1; display: grid; grid-auto-rows: 1fr; gap: 5px; list-style: none; }
-.layers li { --hole: 5px; --tear: 86px; position: relative; display: grid; grid-template: 1fr 1fr / 74px minmax(0, 1fr); column-gap: 14px; align-items: center; min-height: var(--target); padding: 5px 8px 5px 5px; background: var(--inner); border-radius: var(--radius); -webkit-mask: radial-gradient(circle at var(--tear) 0, #0000 var(--hole), #000 calc(var(--hole) + .5px)) 0 0 / 100% 51% no-repeat, radial-gradient(circle at var(--tear) 100%, #0000 var(--hole), #000 calc(var(--hole) + .5px)) 0 100% / 100% 51% no-repeat; mask: radial-gradient(circle at var(--tear) 0, #0000 var(--hole), #000 calc(var(--hole) + .5px)) 0 0 / 100% 51% no-repeat, radial-gradient(circle at var(--tear) 100%, #0000 var(--hole), #000 calc(var(--hole) + .5px)) 0 100% / 100% 51% no-repeat; }
-.layers li::before { content: ""; position: absolute; left: calc(var(--tear) - 1px); top: 9px; bottom: 9px; width: 2px; background: repeating-linear-gradient(var(--edge) 0 3px, transparent 3px 6px); }
-.layers .sheet { grid-row: 1 / 3; height: 37px; --of: 1; } .layers span { white-space: nowrap; align-self: end; line-height: 18px; } .layers span ~ span { align-self: start; font: 400 13px/17px var(--caption); color: var(--ink-2); }
+.layers li { --hole: 5px; --tear: 86px; --hole-x: var(--tear); position: relative; display: grid; grid-template: auto auto / 74px minmax(0, 1fr); column-gap: 14px; align-content: center; align-items: center; min-height: var(--target); padding: 2px 3px 2px 5px; background: var(--inner); border-radius: var(--radius); -webkit-mask: radial-gradient(circle at var(--hole-x) 0, #0000 var(--hole), #000 calc(var(--hole) + .5px)) 0 0 / 100% 51% no-repeat, radial-gradient(circle at var(--hole-x) 100%, #0000 var(--hole), #000 calc(var(--hole) + .5px)) 0 100% / 100% 51% no-repeat; mask: radial-gradient(circle at var(--hole-x) 0, #0000 var(--hole), #000 calc(var(--hole) + .5px)) 0 0 / 100% 51% no-repeat, radial-gradient(circle at var(--hole-x) 100%, #0000 var(--hole), #000 calc(var(--hole) + .5px)) 0 100% / 100% 51% no-repeat; }
+.layers li:dir(rtl) { --hole-x: calc(100% - var(--tear)); padding: 2px 5px 2px 3px; } .layers li::before { content: ""; position: absolute; inset-inline-start: calc(var(--tear) - 1px); top: 9px; bottom: 9px; width: 2px; background: repeating-linear-gradient(var(--edge) 0 3px, transparent 3px 6px); }
+.layers .sheet { grid-row: 1 / 3; height: 37px; --of: 1; } .layers span { overflow-wrap: anywhere; line-height: 15px; } .layers span ~ span { white-space: nowrap; font: 400 13px/16px var(--caption); color: var(--ink-2); }
 .layers li[aria-current="true"] { background: var(--main); color: var(--on-main); --edge: var(--on-main); } .layers li[aria-current="true"] span { font-weight: 700; } .layers li[aria-current="true"] span ~ span { color: inherit; font-weight: 400; }
 .layers li[aria-current="true"] ~ li .wet { transform: translateY(-101px); } .layers li[aria-current="true"] ~ li .dry { transform: none; }
 
@@ -220,7 +221,7 @@ button:is(.key, .seg-key, .hold, .tab):is(:disabled, [aria-disabled="true"]) { c
   .card { display: grid; grid-template: 1fr auto auto auto 1fr / minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 18px; } .trim { grid-row: 1 / -1; margin: 0; } .card > :not(.trim) { grid-column: 2; } .card .head { grid-row: 2; font-size: 22px; line-height: 28px; } .card .small { grid-row: 3; font-size: 15px; line-height: 20px; } .card .ticket { grid-row: 4; }
   .layers li { max-width: 420px; }
 }
-@media (max-width: 379px) { .lid, .words { padding-left: 6px; gap: 7px; } .words { padding-right: 0; font-size: 13px; line-height: 16px; } .lid .sheet, .words .sheet { width: 38px; } .main { letter-spacing: .08em; } .layer { gap: 5px; padding-right: 5px; } .layer .sheet { width: 36px; } .track { width: 36px; } .layer[aria-checked="true"] .track::after { left: 16px; } .layers li { grid-template-columns: 62px minmax(0, 1fr); --tear: 74px; } .layers .sheet { height: 31px; } .pair .ic { display: none; } .tab { font-size: 13px; } }
+@media (max-width: 379px) { .lid, .words { padding-left: 6px; gap: 7px; } .words { padding-right: 0; font-size: 13px; line-height: 16px; } .lid .sheet, .words .sheet { width: 38px; } .main { letter-spacing: .08em; } .layer { gap: 5px; padding-inline-end: 5px; } .layer .sheet { width: 36px; } .track { width: 36px; } .layer[aria-checked="true"] .track::after { inset-inline-start: 16px; } .layers li { grid-template-columns: 62px minmax(0, 1fr); --tear: 74px; } .layers .sheet { height: 31px; } .pair .ic { display: none; } .tab { font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) {
   *:not(.drawer, .note), *::before, *::after { transition: none !important; }
   .drawer, .note { transform: none; transition: opacity var(--time), display var(--time) allow-discrete, overlay var(--time) allow-discrete; }

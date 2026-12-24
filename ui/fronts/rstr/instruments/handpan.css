@@ -9,4 +9,4 @@
 .disk[data-centre] { font-size: max(15px, var(--pan) * .05); }
 .disk[data-hit] { box-shadow: 0 0 0 3px var(--plate), 0 0 0 5.5px var(--ink); } .disk[data-hit="app"] { box-shadow: 0 0 0 3px var(--plate), 0 0 0 4.5px var(--ink); } .disk[data-down] .nm { background: var(--main); color: var(--on-main); }
 .disk:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 7px; }
-.disk:disabled { opacity: .5; cursor: default; }
+.disk:disabled { opacity: .5; cursor: default; } .bed[aria-disabled="true"] { opacity: .45; }

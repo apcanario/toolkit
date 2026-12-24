@@ -265,6 +265,11 @@ test('the library: a state that the check does not know, and a look in lib.css',
   expect(contract(lib).faults.filter(f => f.part === 'pager').map(f => f.reason)).toEqual([expect.stringContaining('begins with none of these'), expect.stringContaining('no element of the part')]);
 });
 
+test('parts that stand together in an app have one sheet in a look: none of them is missing, and a style of the markup is no word', async ({ browser }) => {
+  const { faults } = await check([fileURLToPath(new URL('../fronts/rstr', import.meta.url))], { parts: ['ladder', 'language', 'work-steps', 'picked-card'], all: true, jobs: 2, browser, webkit: false, siblings: false, modes: ['light'] });
+  expect(faults.map(short)).toEqual([]);
+});
+
 test('the list of known faults: a new fault fails, a repaired one must leave the list', () => {
   const fault = { look: 'esc', part: 'button', element: 'button', state: 'hover', rule: 'state', reason: 'x' }, line = (state: string) => ({ look: 'esc', fault: `esc | button | button | ${state} | state`, reason: 'y' });
   expect(sift([fault], [line('hover')], ['esc'])).toEqual({ fresh: [], known: 1 });

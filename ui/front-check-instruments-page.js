@@ -87,7 +87,8 @@ check.playPairs = () => kind === 'step-grid' ? [['off', 'on', 'on and off'], ['o
 check.playShow = async state => { for (const [el, name, value] of KEEP.splice(0).reverse()) if (value === null) el.removeAttribute(name); else el.setAttribute(name, value); if (!state) return null; const el = await SHOW[state](); await next(); return { ...box(el), name: nameOf(el) }; };
 /** A value, as the library writes it for the drawing. */
 check.playValue = at => {
-  if (kind === 'dial') { if (at === null) part.style.setProperty('--at', check.was ?? ''); else { check.was ??= part.style.getPropertyValue('--at'); part.style.setProperty('--at', at); } return true; }
+  // the input too: a part that a look draws on with a script writes --at again from it
+  if (kind === 'dial') { const to = at ?? check.was ?? 0, input = part.querySelector('[data-el="input"]'), low = +(input?.min || 0), high = +(input?.max || 100); if (at !== null) check.was ??= part.style.getPropertyValue('--at'); if (input) input.value = low + to * (high - low); part.style.setProperty('--at', to); return true; }
   if (kind !== 'touch-pad' || form === 'harmony-pad') return false;
   check.was ??= ['--x', '--y'].map(n => +part.style.getPropertyValue(n));
   lib.place(part, at ?? check.was[0], at ?? check.was[1]);
