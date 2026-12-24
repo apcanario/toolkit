@@ -158,6 +158,24 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** two sources of the plan were not true when the apps were opened. groovebox has no tabs for a screen reader: its row is a `nav`. In esc only the low note of the pan has a name, not each field. Both lines are corrected. A fresh reader chose the right part in 5 of 5 cases from the two guides, and named six lines that it did not understand; those are written again. The first run of the CI was red: a tool of `design/` counted a guide as a part.
 - **Picture:** `docs/plans/ds-1/guides.jpg`
 
+### LOOK-fantasy: three directions for a look that did not convince
+- **Changed:** nothing in `ui/`. Three directions as working HTML and CSS, `docs/plans/look-fantasy/page.html`: worn iron, leaded glass, cut paper. The review of the showcase (step DS-0) had called the look "a settings panel with carved trim".
+- **Decision:** one material has one job in each direction (iron to press, parchment to read), and light from behind still means on. The proposal is paper, for there "on" is a hole and not a colour. Lost: glass as the first proposal; the art director, who saw only pictures without names, found that glass and iron shared their brass knobs and their switch.
+- **Numbers:** 15 parts in 3 directions and 2 modes; controls 44 to 56 px high; no word has less contrast than 4.5 in the middle of its ground (`docs/plans/look-fantasy/check.mjs`). In grey by day the three surfaces are 12 steps of lightness apart or more (the same file).
+- **Went wrong:** the first dent of the iron looked like a stain. At 0 % the slider still threw light. The costs on the page were guessed and wrong: now the build counts the pictures. The zero of the first paper typeface was too round, so the typeface was changed.
+- **Second round:** Pedro took paper, "but less cartoonish. Too fun and whimsical". Three versions with no wavy edge, no banner, no soft glow, muted colours, a low lamp at one side and old quiet letters: `docs/plans/look-fantasy/paper.html`. The proposal is A, ink and bone: the only one that two art directors both called grave.
+- **Went wrong in it:** the first C had grass, a slice of a trunk and an orange evening, and the art director called it playful, so it was drawn again as windows cut in steps. In the first A by day the dark cuts were stronger than the lit ones, so off looked like on. The two directors did not agree on B: grave, and "a role-playing game's menu".
+- **Picture:** `docs/plans/look-fantasy/overview.jpg`, `docs/plans/look-fantasy/overview-paper.jpg`
+
+### LOOK-fantasy, the build: ink and bone
+- **Changed:** Pedro picked A of the second round ("Fantasy option A"). All 12 parts and 13 instruments of `ui/concepts/fantasy/` are drawn again. In the library the dial and the number got a larger step for a large tile, for all looks.
+- **Decision:** the weak side of A was its night: a relief that one did not see. So each form has one line with pigment, and a state changes the form (a line of 1 px, or a cut of 5 px with light in it). Lost: a stronger relief, which came near to plastic, and a glow round what is on. Groups on the globe differ by a sign, not by a colour.
+- **Numbers:** with the relief taken away, the edge of 17 kinds of controls has 4.71:1 or more by night and 3.24:1 by day (`docs/plans/look-fantasy/edges.mjs`). 0 faults in the front check, 14 looks. A change of look with the instruments in view, CPU 6 times slower: 116 ms to this look, limit 200 (`ui/tests/swap.spec.ts`).
+- **Went wrong:** the serpent had no line, so by day the fields of the handpan had 2:1 only. An art director who saw only pictures said that a serpent that bites its tail recalls the emblem of a known story: its tail now goes under its body. On a phone the arches of the steps looked like loaves, and they are plain windows there. A waiting switch had the same drawing for "goes on" and "goes off". The art director gave 6.5 of 10 before these repairs; nobody but the maker has seen it after them.
+- **Lost at the end:** a wider track for the fader in a large tile. It was tried in all 14 looks, and in eightbit, esc, rdr and rstr the drawing broke, for it is made for 56 px.
+- **Said by a person with a view of the size of a phone:** "Old book, astronomer's instrument, candlelight; calm and serious"; nothing like a cartoon.
+- **Picture:** `docs/plans/look-fantasy/ink-and-bone.jpg`
+
 ### EN3: the storage engine of ram
 - **Changed:** `engines/storage/`: one database in IndexedDB, with its versions and whole transactions. No change in `ui/`.
 - **Decision:** the module comes as ram wrote it. Lost: a change of it for the toolkit, which was not necessary.

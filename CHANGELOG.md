@@ -103,6 +103,24 @@ Row F of the review (`docs/plans/ds-0/review.html`): what a stranger looks for f
 - `take.py --look` knows a part that holds another one: its markup and its CSS come with it. The least browsers of the instruments go up, for the filter rail is a native popover: Firefox 125 and Safari 17 (`ui/docs/data/browsers.json`).
 - The guides of the three are in `docs/plans/ds-2/which.md` and on the page of all guides. Its builder can show a part that holds another part.
 
+## 2026-12-24 — Step LOOK-fantasy, the build: `fantasy` is ink and bone (no version)
+**An app that took `fantasy` gets another look with the next `take.py`: other tokens, other classes, other fonts.** The parts, their words and their places are the same.
+- `ui/concepts/fantasy/`: all 12 parts and 13 instruments are drawn again, after Pedro's pick ("Fantasy option A"). One heavy sheet of paper and a press. Each form has one line with pigment in it, ink by day and bone by night. What is on is a cut of 5 px with light in it, what is off is a line of 1 px. The alabaster, its carvings and the font Marcellus are gone; EB Garamond came, with its licence.
+- The night: the edge of each control holds 3:1 and more with the relief taken away. `docs/plans/look-fantasy/edges.mjs` measures it: 4.71 or more by night and 3.24 by day, all round 17 kinds of controls; a field of the handpan, half under the serpent, 3.2 in the middle.
+- `docs/plans/look-fantasy/ink.py` writes the tokens and what a hand cannot draw: the fibres, the moon, the serpent and its line. The old generators are gone: `docs/plans/i2/forms.py`, `docs/plans/s16/fantasy.py`, `docs/plans/s16/fantasy_forms.py`.
+- The serpent does not bite its tail any more: that is the mark of others. Its tail goes in under its body, its head lies free.
+- **In the library, for all looks:** in a tile of 320 x 340 px or more the dial is 240 px (it was 192) and the number is 144 px high (it was 96): `ui/lib/instruments/dial.css`. The fader keeps its 56 px: four looks are drawn for that width.
+- **Repaired in the library, all looks:** a day of the thread took the rule of the board for its own tiles, for both are `data-item`. It had two rows, its words stood at the top, and what a look draws outside it was cut (`ui/lib/instruments/thread.css`).
+- Three new tests, each red with its fault planted: a day of the thread is one row of 44 px and a choice moves nothing, in each look; the dial and the number in a large tile, in each look; the serpent lies over no word of a field.
+- Tests: the one of the slider in `board-tiles.spec.ts` and four planted faults (`i2` 9 and 14, `i4` 3 and 20) fit the new drawing, and each fault is found.
+
+## 2026-12-24 — Step LOOK-fantasy: three directions for the look `fantasy` (no version)
+- `docs/plans/look-fantasy/page.html`: one file, no request, for a phone. Three directions drawn in HTML and CSS: 1 worn iron, 2 leaded glass, 3 cut paper. Each has the eight parts, a handpan with one serpent of eight loops, number, queued switch, rows, touch pad, the moon and the arches, by day and by night, and all parts work by touch. Pedro picks one. Nothing in `ui/` is changed.
+- The surfaces are worked out by scripts from height fields (`light.py`, `forged.py`, `window.py`, `paper.py`), 82 pictures in `img/`. `build.py` makes the page, `build.py --check` says if it is old.
+- `check.mjs` measures the page: sizes of the controls, the contrast of each word on the pixels behind it, three surfaces in grey, each part by touch, no request, 360 to 1280 px.
+- Fonts from files, all with the Open Font License: Grenze, Amarante, Alegreya.
+- **Second round:** Pedro took 3, cut paper, "but less cartoonish". `docs/plans/look-fantasy/paper.html` has three grave versions of it: A ink and bone (blind embossing, a slit of light), B boards and vellum (narrow windows, a lamp behind the skin), C bark and moss (windows cut in steps). `grave.py` draws the surfaces, 97 pictures; `check.mjs paper` and `shots.mjs <folder> paper` are for this page. Fonts, same licence: EB Garamond, Ibarra Real Nova, Libre Caslon Text.
+
 ## 2026-12-24 — The browser tests on more machines (no version)
 - `ci.yml`, job `board`: the tests of Chromium run in two parts and those of WebKit in four, each on a machine of its own. WebKit was stopped at its limit of 20 minutes with 480 tests, none of them red. No test is dropped: the parts together are all of them, and the time of a swap is still measured with no other test beside it.
 
