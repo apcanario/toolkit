@@ -940,6 +940,46 @@
    }
   },
   {
+   "part": "film",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/lib-book.spec.ts",
+     "test": "looks: each word has 4.5 to 1 against what is behind it, 3 to 1 when it is large, also a word that is marked, a group with nothing in it and the words in the empty field",
+     "say": "the words are measured in each look; the 3:1 of a mark is not"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/tests/lib-book.spec.ts",
+     "test": "looks: with no colour one still sees where one reads, a group with nothing in it, a mark, the language that is on, an end of the way, the focus and a finger",
+     "say": "a mark is seen in each look; its 3:1 is not measured"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-book.spec.ts",
+     "test": "looks: each target is 44 px or more and takes the finger, no control of a normal kind is higher than 56 px, no word is cut or out of its place, and all looks have the same targets in the same places"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "none",
+     "say": "no test presses a key: the still, Stop and the link are native"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "filter-rail",
    "kind": "instrument",
    "cells": {
@@ -970,6 +1010,48 @@
       "a tap outside, Escape and the rail itself close it; after Escape the focus is on the rail"
      ],
      "say": "not pressed by a test: ArrowUp, Home, End"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "glossary",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/lib-book.spec.ts",
+     "test": "looks: each word has 4.5 to 1 against what is behind it, 3 to 1 when it is large, also a word that is marked, a group with nothing in it and the words in the empty field",
+     "say": "the words are measured in each look; the 3:1 of a mark is not"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/tests/lib-book.spec.ts",
+     "test": "looks: with no colour one still sees where one reads, a group with nothing in it, a mark, the language that is on, an end of the way, the focus and a finger",
+     "say": "a mark is seen in each look; its 3:1 is not measured"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-book.spec.ts",
+     "test": "looks: each target is 44 px or more and takes the finger, no control of a normal kind is higher than 56 px, no word is cut or out of its place, and all looks have the same targets in the same places"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-glossary.spec.ts",
+     "test": "with keys: the strip is one stop, arrows go over what is off, Enter goes there; the first Escape empties the field, the second one is for what is round the part",
+     "say": "not pressed by a test: Tab to the button of the field; ArrowDown, ArrowUp and Home; Enter in the field"
     },
     "wcag": {
      "state": "held",
@@ -1065,6 +1147,48 @@
    }
   },
   {
+   "part": "language",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/lib-book.spec.ts",
+     "test": "looks: each word has 4.5 to 1 against what is behind it, 3 to 1 when it is large, also a word that is marked, a group with nothing in it and the words in the empty field",
+     "say": "the words are measured in each look; the 3:1 of a mark is not"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/tests/lib-book.spec.ts",
+     "test": "looks: with no colour one still sees where one reads, a group with nothing in it, a mark, the language that is on, an end of the way, the focus and a finger",
+     "say": "a mark is seen in each look; its 3:1 is not measured"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-book.spec.ts",
+     "test": "looks: each target is 44 px or more and takes the finger, no control of a normal kind is higher than 56 px, no word is cut or out of its place, and all looks have the same targets in the same places"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-language.spec.ts",
+     "test": "with keys: one stop, the arrows choose; the app can refuse; a language that is not there is an error",
+     "say": "not pressed by a test: ArrowLeft, ArrowDown, ArrowUp and End"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "meter",
    "kind": "instrument",
    "cells": {
@@ -1130,6 +1254,48 @@
      "by": "ui/tests/lib-picked-card.spec.ts",
      "test": "a choice gives the focus to the card, with its name and its words, and the page does not move; the way back closes it and gives the focus to where it came from",
      "say": "not pressed by a test: Tab from tag to tag"
+    },
+    "wcag": {
+     "state": "held",
+     "by": "ui/tests/board-instruments.spec.ts",
+     "test": "axe finds no fault in the group, in any look and mode"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "picture-dictionary",
+   "kind": "instrument",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/tests/lib-book.spec.ts",
+     "test": "looks: each word has 4.5 to 1 against what is behind it, 3 to 1 when it is large, also a word that is marked, a group with nothing in it and the words in the empty field",
+     "say": "the words are measured in each look; the 3:1 of a mark is not"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/tests/lib-book.spec.ts",
+     "test": "looks: with no colour one still sees where one reads, a group with nothing in it, a mark, the language that is on, an end of the way, the focus and a finger",
+     "say": "a mark is seen in each look; its 3:1 is not measured"
+    },
+    "size": {
+     "state": "held",
+     "by": "ui/tests/lib-book.spec.ts",
+     "test": "looks: each target is 44 px or more and takes the finger, no control of a normal kind is higher than 56 px, no word is cut or out of its place, and all looks have the same targets in the same places"
+    },
+    "motion": {
+     "state": "none",
+     "say": "not tested"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-pictures.spec.ts",
+     "test": "with keys: arrows go over the pictures as one sees them, Enter opens, arrows go on in the large view, Escape closes",
+     "say": "not pressed by a test: Tab from the field to the pictures; an arrow in the strip; Enter in the field; Escape in the field"
     },
     "wcag": {
      "state": "held",

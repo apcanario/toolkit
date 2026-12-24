@@ -25,6 +25,8 @@ export const EXTRA = {
   'css.selectors.details-content': 'a disclosure opens with no motion',
   'css.properties.text-wrap': 'lines break at another word',
   'css.properties.overscroll-behavior': 'at the end of a long sheet the page behind it can scroll',
+  'css.properties.overscroll-behavior-x': 'at the end of the strip of groups the page can bounce or go back',
+  'css.selectors.marker': 'the number of a step has the colour of the words beside it',
   'css.properties.cursor': 'a phone has no pointer to draw',
   'css.properties.overflow-clip-margin': 'the edge of a sheet is cut 12 px earlier',
   'css.types.easing-function.linear-function': 'a move stops with no spring',

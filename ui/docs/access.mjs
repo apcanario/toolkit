@@ -32,6 +32,10 @@ const AXE_ONLY = partly(T('board-instruments'), 'axe finds no fault in the group
 const beside = { contrast: FRONT('contrast'), focus: FRONT('focus'), size: FRONT('hit size'), motion: FRONT('motion'), wcag: none('axe does not look at the page of these parts') };
 const HANDBOOK_WORDS = partly(T('lib-handbook'), 'each word has 4.5 to 1 against what is behind it, 3 to 1 when it is large, also on a choice that is on and on one that leads to nothing', 'the words are measured in each look; the marks and the edges differ with no colour, and their 3:1 is not measured');
 const HANDBOOK_SIZE = held(T('lib-handbook'), 'each target is 44 px or more and takes the finger, no word is cut or out of its place, and all looks have the same targets in the same columns');
+const BOOK_WORDS = partly(T('lib-book'), 'looks: each word has 4.5 to 1 against what is behind it, 3 to 1 when it is large, also a word that is marked, a group with nothing in it and the words in the empty field', 'the words are measured in each look; the 3:1 of a mark is not');
+const BOOK_FOCUS = partly(T('lib-book'), 'looks: with no colour one still sees where one reads, a group with nothing in it, a mark, the language that is on, an end of the way, the focus and a finger', 'a mark is seen in each look; its 3:1 is not measured');
+const BOOK_SIZE = held(T('lib-book'), 'looks: each target is 44 px or more and takes the finger, no control of a normal kind is higher than 56 px, no word is cut or out of its place, and all looks have the same targets in the same places');
+const book = { ...group, contrast: BOOK_WORDS, focus: BOOK_FOCUS, size: BOOK_SIZE, motion: none() }, GLOSSARY_KEYS = 'with keys: the strip is one stop, arrows go over what is off, Enter goes there; the first Escape empties the field, the second one is for what is round the part', SIGN_KEYS = 'with keys: arrows go over the pictures as one sees them, Enter opens, arrows go on in the large view, Escape closes', TONGUE_KEYS = 'with keys: one stop, the arrows choose; the app can refuse; a language that is not there is an error';
 const SEEN = (f, test) => partly(T(f), test, 'a mark is seen in each look; its 3:1 is not measured');
 
 const SWAP_KEYS = 'keys: Tab goes from the ball to its groups and the button, never into the small ball; Enter swaps, and the focus stays on the button', RAIL_KEYS = 'keys: Enter opens, Tab goes into the list, the arrows go from button to button, Space turns one';
@@ -78,6 +82,12 @@ export const HELD = {
     keys: { ...Object.fromEntries(['Tab', 'ArrowRight, ArrowLeft, ArrowDown, ArrowUp'].map(k => [k, 'with keys: the arrows choose in a group that takes one and step over what leads to nothing; in a group of many each choice is a stop'])), 'Enter, Space': 'a search is a group: it waits for the end of a word, needs all words, and knows no accents and no capitals; Enter shows the list', Escape: ['', 'Escape in the sheet of the filter'] }, file: 'lib-facets' },
   ladder: { ...group, contrast: HANDBOOK_WORDS, focus: none('the mark on a stage is not looked at'), size: HANDBOOK_SIZE, motion: none(),
     keys: { ...Object.fromEntries(['ArrowDown, ArrowUp', 'Home, End'].map(k => [k, 'keys: the arrows, Home and End go from stage to stage, Enter opens; the app can refuse'])), Tab: ['', 'Tab from stage to stage'], 'Enter, Space': ['keys: the arrows, Home and End go from stage to stage, Enter opens; the app can refuse', 'Space'] }, file: 'lib-ladder' },
+
+  // the parts of a book (step I10): the page of docs/plans/i10/ has them in each look
+  glossary: { ...book, keys: { Tab: [GLOSSARY_KEYS, 'Tab to the button of the field'], 'ArrowRight, ArrowLeft, ArrowDown, ArrowUp, Home, End': [GLOSSARY_KEYS, 'ArrowDown, ArrowUp and Home'], Enter: [GLOSSARY_KEYS, 'Enter in the field'], Escape: GLOSSARY_KEYS }, file: 'lib-glossary' },
+  'picture-dictionary': { ...book, keys: { Tab: ['', 'Tab from the field to the pictures'], 'ArrowRight, ArrowLeft, ArrowDown, ArrowUp, Home, End': [SIGN_KEYS, 'an arrow in the strip'], Enter: [SIGN_KEYS, 'Enter in the field'], Escape: [SIGN_KEYS, 'Escape in the field'] }, file: 'lib-pictures' },
+  film: { ...book, keys: none('no test presses a key: the still, Stop and the link are native') },
+  language: { ...book, keys: { Tab: TONGUE_KEYS, 'ArrowRight, ArrowLeft, ArrowDown, ArrowUp, Home, End': [TONGUE_KEYS, 'ArrowLeft, ArrowDown, ArrowUp and End'] }, file: 'lib-language' },
 
   // the parts beside the switchboard (step LIB-EM): the front check opens them in each look too, and axe has not seen them
   'tick-row': { ...beside, keys: away('a native button: Enter and Space are a tap') },

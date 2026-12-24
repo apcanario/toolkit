@@ -13936,15 +13936,16 @@ const write = (el, text) => {
   if (node && node.data !== text) node.data = text;
 };
 /** A finger that leaves the glass while it still moves is a throw for the browser, also where nothing scrolls. The next tap, on any button of the page, then only ends the throw: it gives no click, up to
- *  a second later and more. So a part that a finger draws on says that it uses the way of the finger itself. what: where a stroke begins, the elements with touch-action: none. */
-function noThrow(part, what) {
+ *  a second later and more. So a part that a finger draws on says that it uses the way of the finger itself. what: where a stroke begins, the elements with touch-action: none.
+ *  side: only the way of one finger to the side counts, for elements with touch-action: pan-y; up and down, and two fingers, stay with the browser. */
+function noThrow(part, what, side = false) {
   if (drawnOn.has(part)) return;
   drawnOn.add(part);
   const from = new Map(); // finger -> where it came down: one that only trembles still taps
   part.addEventListener('touchstart', e => { for (const t of e.changedTouches) from.set(t.identifier, t); }, { passive: true });
   for (const end of ['touchend', 'touchcancel']) part.addEventListener(end, e => { for (const t of e.changedTouches) from.delete(t.identifier); }, { passive: true });
   part.addEventListener('touchmove', e => {
-    const goes = [...e.changedTouches].some(t => { const at = from.get(t.identifier); return !at || Math.hypot(t.clientX - at.clientX, t.clientY - at.clientY) > 5; });
+    const goes = !(side && e.touches.length > 1) && [...e.changedTouches].some(t => { const at = from.get(t.identifier), x = t.clientX - at?.clientX, y = t.clientY - at?.clientY; return !at || Math.hypot(x, y) > 5 && (!side || Math.abs(x) > Math.abs(y)); });
     if (goes && e.cancelable && e.target.closest(what)) e.preventDefault();
   }, { passive: false });
 }

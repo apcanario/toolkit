@@ -105,6 +105,19 @@
 - The portfolio takes the board again: all files of the board together, `board_data.js` is new.
 - Not seen: a real phone, above all the frames of the ball with 3,000 points (here the browser paints with no graphics card); a screen reader, a pen, Firefox.
 
+**The parts of a book (2026-12-24, step I10):** `ui/lib/instruments/{glossary,picture-dictionary,film,language}`, page `docs/plans/i10/book.html`. 
+- Pedro opens the page on a phone: does he find a word, a sign and his place after a change of language, in each look?
+- **The handbook takes the four parts of a book** (`wado-ryu`, from the React source of its branch `restructure/W2`). `python3 <toolkit>/ui/take.py glossary picture-dictionary film language --into <its lib>`; each part is a `div` with the bare markup, made one time (`useRef`, `useEffect`), and `fill()` again when the language changes. React writes nothing in it.
+  - Glossary: `GLOSSARY` and `GLOSSARY_PT` become groups with an id and terms `{ id, term, meaning, group }` (`jp` is the term, `en` the meaning). The kanji can come later as `term`, then `jp` is the reading.
+  - Signs: `WKF_GESTURES` by sign and not by picture: `YAME (1/2)` and `(2/2)` are one sign with `pictures` in order. Write `looks` for each, in both languages. The pictures become files; they show a referee, so look at the rights of each.
+  - Film: `KATA_VIDEOS` and `KUMITE_VIDEOS` with `src` at youtube-nocookie.com, `page` at youtube.com, and a still as a file of the handbook, or none.
+  - Language: `setLang()` goes. In the listener of `change`: set `LANG` and draw with `flushSync`, so that the page is new before the listener ends; `changed` stores it. A group that is chosen is kept by its id.
+- `scroller()` of `finder.js` and `place.js` of I9 do the same thing: make them one when both are in `main`.
+- Weak: the faces of eightbit have no accents (á, ç, ü), so those letters come from another face. Repair it in `docs/plans/s16/eightbit_letters.py`.
+- Open, from the agent that tried to break them: at 400 % in a place with a height the head still takes two thirds of the view; two groups with the same id are not refused; a search by the sound of a word.
+- A test that is not stable: `lib-pads.spec.ts`, "drags over each pad and out of it". One move of the hand can come late when the machine has much work (1 of 5 runs; alone 4 of 4, as on `main`).
+- Not seen: Safari and WebKit (not on the machine of this step), a real phone, a screen reader, a real player of a video host, right to left in the looks.
+
 **The guides (2026-12-24, steps DS-1 and DS-2):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-2/guides.html`, the table `docs/plans/ds-2/which.md`.
 - DS-3 (the site, in the portfolio) can start: it reads the guides, `which.md` and the first examples.
 - The list of known gaps is empty. A new part brings its guide, and another guide names it, or rule 7 is red. It also wants a line in `which.md` and a hand in `prove.mjs`.

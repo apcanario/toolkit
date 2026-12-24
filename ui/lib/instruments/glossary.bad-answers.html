@@ -1,0 +1,34 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/finder.css">
+<link rel="stylesheet" href="./lib/instruments/glossary.css">
+<style>
+/* a look draws all of it. With no look these lines do: an edge for what one taps, black for what is on, dashes for what is off */
+body { margin: 0; font: 16px/1.45 system-ui, sans-serif; --finder-ground: white; }
+[data-finder] [data-el="search"], [data-finder] :is([data-to], [data-by], [data-all]) { border: 1px solid; font: inherit; }
+[data-finder] :is([aria-current="true"], [aria-checked="true"]) { background: black; color: white; }
+[data-finder] [data-to][aria-disabled="true"] { border-style: dashed; color: #595959; }
+[data-finder] mark { background: #ffe28a; }
+</style>
+
+<div data-part="glossary" data-finder data-el="glossary" aria-label="Questions">
+<div data-el="box">
+<div data-el="head">
+<div data-el="find"><i data-lens></i><input data-el="search" type="search"><button data-el="empty" type="button" hidden><i data-cross></i></button></div>
+<p data-el="left" role="status"></p>
+<div data-el="order"></div>
+<div data-el="strip"></div>
+</div>
+<div data-el="list"></div>
+</div>
+</div>
+
+<script type="module">
+import { fill } from './lib/instruments/glossary.js';
+import { mount } from './lib/core.js';
+
+fill(document.querySelector('[data-part="glossary"]'), { lang: 'en', terms: [
+  { term: 'How do I send something back?', meaning: 'You have thirty days from the day on which it came. Put it in the box in which it came, or in another one. Write the number of the order on a paper and lay it on top. Take the box to a post office, and keep the paper that you get there until the money is back. That takes ten days, and in December it takes longer. When a part is broken, write to us first: then we send a new one, and you keep the old one.' },
+  { term: 'Where is my order?', meaning: 'Look at the mail that we sent when the box went out. There is a number in it, and a link. When there is no mail, look in the folder for spam. When it is not there, the box is still with us: that is so for two days after the order, and over a weekend for four.' },
+] });
+mount(document);
+</script>

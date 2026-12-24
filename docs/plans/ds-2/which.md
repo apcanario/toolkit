@@ -51,6 +51,10 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | goes between two balls of linked things, with both in sight | sphere-swap |
 | reads what the chosen thing is, while the rest stays in view | picked-card |
 | puts some of five to twelve groups away, and sees all the time which are on | filter-rail |
+| looks for what a word means | glossary |
+| saw a sign and looks for its name | picture-dictionary |
+| sees in a film what the text beside it says | film |
+| reads the page in another language | language |
 
 ## Two that look alike
 
@@ -86,6 +90,7 @@ Ask the question. The first answer is the part at the left.
 | hidden-controls, sheet | Do the controls go away while nobody touches them? | hidden-controls: a touch anywhere brings them back | sheet: it waits until it is closed |
 | bands, handpan | Does the finger slide over the notes? | bands: wide fields, low at the foot | handpan: single hits, in the places of the real one |
 | breath-ring, meter | Does a person follow it? | breath-ring: it says "in" and "out" | meter: it shows how loud it is |
+| glossary, picture-dictionary | Does the person have the word? | glossary: it says what the word means | picture-dictionary: the person has only what they saw |
 | handpan, touch-pad | Is each place one note with a name? | handpan | touch-pad: the pitch goes smoothly, or a finger holds two values |
 | task-cards, disclosure | Does each one have steps, a length or a level? | task-cards: it says them while it is closed | disclosure: one text that folds |
 | task-cards, ladder | Is any order right? | task-cards | ladder: one comes after the other, and a person stands on one of them |

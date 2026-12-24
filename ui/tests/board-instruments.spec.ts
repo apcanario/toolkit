@@ -37,7 +37,7 @@ const see = async (page: Page, part: string) => {
   await expect.poll(() => page.locator(`#played [data-cell="${part}"]`).evaluate(cell => { const r = cell.getBoundingClientRect(); return r.height > 60 && r.top >= 0 && r.bottom <= innerHeight; }), { message: `${part}: the tile is in view` }).toBe(true);
 };
 const fields = (page: Page) => page.locator('#played [data-el="field"]');
-const ALL = ['handpan', 'touch-pad', 'harmony-pad', 'dial', 'fader', 'number-drag', 'step-grid', 'queued-switch', 'radar', 'bloom', 'strip', 'sphere', 'picked-card', 'thread', 'filter-rail', 'sphere-swap', 'task-cards', 'role-rows', 'facets', 'ladder'], PADS = ALL.slice(1, 3), DIALS = ALL.slice(3, 6);
+const ALL = ['handpan', 'touch-pad', 'harmony-pad', 'dial', 'fader', 'number-drag', 'step-grid', 'queued-switch', 'radar', 'bloom', 'strip', 'sphere', 'picked-card', 'thread', 'filter-rail', 'sphere-swap', 'task-cards', 'role-rows', 'facets', 'ladder', 'glossary', 'picture-dictionary', 'film', 'language'], PADS = ALL.slice(1, 3), DIALS = ALL.slice(3, 6);
 /** What is dressed: the class of each instrument, in the order of the board. */
 const dress = (page: Page) => page.locator('#played [data-cell] > :first-child').evaluateAll(all => all.map(p => p.className).join(' | '));
 const classIn = (look: string, name: string) => JSON.parse(readFileSync(new URL(`site/${look}/look.json`, OUT), 'utf8')).instruments[name].html.match(/^<div (?:data-el="[\w-]+" )?class="([^"]*)"/)![1] as string;
@@ -72,7 +72,7 @@ for (const width of [390, 1440]) test(`a group after the standard parts; each lo
     // each has its own root, and in it the styles of the look and of itself alone: a class of one pad is no rule for the other
     // (what is out of sight is dressed a moment later, and two looks can have one class for a tile: so it is asked again)
     const own = () => page.locator('#played [data-cell]').evaluateAll(all => { const own = all.map(c => (c.getRootNode() as ShadowRoot).adoptedStyleSheets.map(s => [...s.cssRules].map(r => r.cssText).join(''))); return [own.length, new Set(own.map(s => s.length)).size, new Set(own.flat()).size - own[0].length]; });
-    await expect.poll(own, `${look}: one sheet of each is its own, the three layouts of the dial have one, and so do the four parts of the handbook`).toEqual([20, 1, 14]);
+    await expect.poll(own, `${look}: one sheet of each is its own, the three layouts of the dial have one, and so do the four parts of the handbook and the four of a book`).toEqual([24, 1, 15]);
     for (const pad of PADS) {
       const found = await surface(page, pad).evaluate((s: HTMLElement) => {
         s.scrollIntoView({ block: 'center' }); // the bar of a phone lies over the foot of the page
@@ -420,6 +420,43 @@ for (const safari of [false, true]) test(`${safari ? 'with no moveBefore, as in 
   await page.evaluate(() => { document.querySelector<HTMLElement>('#themes [value="wado"]')!.click(); [...document.querySelectorAll<HTMLElement>('button')].find(b => /^Dial in all looks/.test(b.getAttribute('aria-label') ?? b.textContent!))!.click(); });
   await expect(page.locator('#compare-list > li > .one [data-part="dial"]')).toHaveCount(LOOKS.length);
   expect(await page.locator('#compare-list > li > .one').evaluateAll(all => all.filter(e => getComputedStyle(e.shadowRoot!.querySelector('[data-cell]')!).contentVisibility === 'hidden').length)).toBe(0);
+});
+
+const DOES: Record<string, { tap: (at: ReturnType<Page['locator']>) => Promise<void>; says: string }> = {
+  glossary: { tap: at => at.locator('[data-el="search"]').fill('kick'), says: '[data-el="left"]' }, 'picture-dictionary': { tap: at => at.locator('[data-el="search"]').fill('lamp'), says: '[data-el="left"]' },
+  film: { tap: at => at.locator('[data-play]').click(), says: '[data-el="said"]' }, language: { tap: at => at.locator('[data-to="pt"]').click(), says: '[data-el="page"] h2' },
+};
+for (const [part, name] of [['glossary', 'Glossary'], ['picture-dictionary', 'Picture dictionary'], ['film', 'Film'], ['language', 'Language']]) test(`the ${name.toLowerCase()} on the board and in all looks: it has its words, each tile is its look and works alone, nothing is asked for, and the way back`, async ({ page }) => {
+  const asked: string[] = [];
+  page.on('request', r => { if (!/^(data|file|blob):/.test(r.url())) asked.push(r.url()); });
+  await page.goto(`${FILE}?theme=wado&mode=light`);
+  await near(page);
+  const own = page.locator(`#played [data-cell="${part}"]`), { tap, says } = DOES[part];
+  await own.scrollIntoViewIfNeeded();
+  await expect(own.locator(says)).toHaveText(/.{6}/);
+  const was = await own.locator(says).textContent();
+  await tap(own); await expect(own.locator(says)).not.toHaveText(was!);
+  const now = await own.locator(says).textContent();
+  await theme(page, 'ram').click(); await expect.poll(() => dress(page)).toBe(dressOf('ram')); await expect(own.locator(says), 'what a person did stays in another look').toHaveText(now!);
+  await page.getByRole('button', { name: `${name} in all looks` }).click();
+  const tiles = page.locator('#compare-list > li > .one');
+  await expect(page.locator(`#compare-list > li > .one [data-part="${part}"]`)).toHaveCount(LOOKS.length);
+  expect(await tiles.evaluateAll(all => all.map(e => e.shadowRoot!.querySelector('[data-part]')!.className))).toEqual(LOOKS.map(look => classIn(look, part)));
+  const states = () => tiles.evaluateAll((all, says) => all.map(e => e.shadowRoot!.querySelector(says)!.textContent), says), first = await states();
+  expect(new Set(first)).toEqual(new Set([was]));
+  await tap(tiles.nth(3)); await expect(tiles.nth(3).locator(says)).not.toHaveText(was!);
+  expect((await states()).flatMap((v, i) => v === first[i] ? [] : [i])).toEqual([3]);
+  expect(asked).toEqual([]);
+  await page.locator('#compare-close').click(); await expect(page.getByRole('button', { name: `${name} in all looks` })).toBeFocused();
+});
+test('the large view of the signs lies over the whole board, the page stays where it is behind it, and Escape goes back to the sign and not out of the view of all looks', async ({ page }) => {
+  await page.goto(`${FILE}?part=picture-dictionary&theme=esc&mode=light`);
+  const tile = page.locator('#compare-list > li > .one').nth(1);
+  await tile.locator('[data-sign="left"]').click();
+  const large = (await tile.locator('dialog').boundingBox())!; expect([large.x, large.y, large.width, large.height]).toEqual([0, 0, 390, 844]);
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflowY)).toBe('hidden');
+  await page.keyboard.press('Escape'); await expect(tile.locator('dialog')).toBeHidden(); await expect(page.locator('#compare')).toBeVisible();
+  await expect.poll(() => tile.evaluate(e => (e.shadowRoot!.activeElement as HTMLElement)?.dataset.sign)).toBe('left');
 });
 
 test('the clock of the page: it stands until a hand is on the grid or on a switch, gives the bar to what waits, plays the steps when the sound is on, and stands again after two bars', async ({ page }) => {
