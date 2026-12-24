@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 — Step I6: the step grid and the queued switch (no version)
+- `ui/lib/instruments/step-grid.js` and `queued-switch.js`, with layout, contract and bare markup, drawn in all 14 looks, light and dark. How to use them: `ui/lib/README.md`. The model of each look: part 9 of `docs/plans/2026-12-23-components.md`.
+- On the switchboard: two more instruments, and a clock that goes for two bars after a hand was there. A site that copies the board needs `board.js`, `board_instruments.js`, `board_compare.js`, `board.json` and `page.css` together.
+- `docs/plans/i6/steps.html`: the page to play on a phone. `docs/plans/i6/faults.mjs`: planted faults, each found.
+- Six faults of the public page, repaired: the way back from `?part=…` stops at the tile of that part; the names on the handpan of esc by night have 4.5:1 (on its harmony pad too); the ring of the focus round the name of a tile is whole; the tiles of a look have the same corners (esc, and rstr); the small names of eightbit, wado and rdr have more contrast; esc has its colours in the first frame.
+
 ## 2026-12-24 — Step S15: rcl, the tenth real look (no version)
 - `ui/fronts/rcl/`: rcl, the app of the second brain. Flat dots, hairlines, thin Archivo beside Space Mono, one red point, and a sphere with a tilted ring. All 12 parts and all six instruments, light and dark. Which part comes from where, and each value that is not the one of the app: `docs/plans/s15/pairs.md`.
 - `docs/plans/s15/rcl.py` writes its tokens and markup, `docs/plans/s15/build.py` writes `rcl.html`, the page with this look alone, to play on a phone.
