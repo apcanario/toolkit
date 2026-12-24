@@ -3,7 +3,7 @@
 //   fill(part, { groups: [{ id, name }], terms: [{ id, term, reading, meaning, group, also: ['kick'] }], lang: 'en', termLang: 'ja', readingLang: 'ja-Latn', words });
 //   part.addEventListener('partchange', e => { const { phase } = e.detail; … });      find: { text, left, ids }, go: { to }, by: { by }
 import { define, give, isOff, named, send, set } from '../core.js';
-import { arrows, bring, button, escapes, fits, hay, jump, line, make, mark, reads, said, say, strip, typed, typing, wordsOf } from './finder.js';
+import { arrows, awake, bring, button, escapes, fits, hay, jump, line, make, mark, reads, said, say, strip, typed, typing, wordsOf } from './finder.js';
 
 const PART = 'glossary', TYPING = 90, FIRST = 60; // ms after the last letter; terms that get their marks at once
 /** The English words. {n}, {all}, {text} and {name} are filled in; left has the plural of the language. */
@@ -13,16 +13,20 @@ export const WORDS = {
 };
 const books = new WeakMap(); // part -> { rows, groups, words, by, text, … }
 const bookOf = part => { const w = books.get(part); if (!w) throw new Error('glossary: fill() comes first'); return w; };
-const letterOf = text => { const c = [...text.normalize('NFKD').replace(/[\u0300-\u036f]/g, '')].find(x => /[\p{L}\p{N}]/u.test(x)) ?? '#'; return /\p{N}/u.test(c) ? '#' : c.toUpperCase(); };
+/** The letter that a word stands under. An accent makes a letter of its own only in a language that has it so: Å in Swedish, and É under E in French. */
+function letterOf(text, lang, base) {
+  const c = [...text.normalize('NFC')].find(x => /[\p{L}\p{N}]/u.test(x)) ?? '#', plain = [...c.normalize('NFKD')].find(x => /[\p{L}\p{N}]/u.test(x)) ?? c;
+  return /\p{N}/u.test(c) || c === '#' ? '#' : (lang && base.compare(c, plain) ? c : plain).toLocaleUpperCase(lang || undefined);
+}
 
 /** The terms. The same call again with other data, or with another language, keeps the order, the search and the place. */
 export function fill(part, { groups = [], terms, lang, termLang, readingLang, by, text, level = 3, words = {} }) {
-  const was = books.get(part), kept = was && topRow(part, was);
-  typed(part);
-  const w = { part, words: { ...WORDS, ...words }, lang: lang ?? '', level, rule: new Intl.PluralRules(lang || undefined), number: new Intl.NumberFormat(lang || undefined), by: 'letter', text: text ?? was?.text ?? '' };
+  // what a person did comes before the data: the order, the search, also one that still waits for its last letter, the place and the focus
+  const was = books.get(part), kept = was && topRow(part, was), held = was && focusOf(part);
+  const w = { part, words: { ...WORDS, ...words }, lang: lang ?? '', level, rule: new Intl.PluralRules(lang || undefined), number: new Intl.NumberFormat(lang || undefined), by: 'letter', text: was ? was.text : text ?? '' };
   w.groups = groups.map(g => ({ id: String(g.id), name: g.name, lang: g.lang }));
   const known = new Set(w.groups.map(g => g.id));
-  if (known.size) w.by = [by ?? was?.by].includes('letter') ? 'letter' : 'group';
+  if (known.size) w.by = (was?.groups.length ? was.by : by) === 'letter' ? 'letter' : 'group';
   const twice = new Set();
   w.rows = terms.map((t, i) => {
     const id = String(t.id ?? t.term), group = String(t.group ?? '');
@@ -34,28 +38,33 @@ export function fill(part, { groups = [], terms, lang, termLang, readingLang, by
     if (reading && readingLang) reading.lang = readingLang;
     return { id, group, el, term: String(t.term), reading: t.reading && String(t.reading), meaning: String(t.meaning ?? ''), dt, dr: reading, dm: el.querySelector('[data-meaning]'), key: String(t.reading ?? t.term), at: i, own: hay([t.term, t.reading, ...t.also ?? []].filter(Boolean).map(String), [t.meaning ?? '']) };
   });
-  for (const r of w.rows) r.letter = letterOf(r.key);
+  const base = new Intl.Collator(w.lang || undefined, { sensitivity: 'base' });
+  for (const r of w.rows) r.letter = letterOf(r.key, w.lang, base);
   books.set(part, w);
   if (w.lang) part.lang = w.lang;
-  head(w);
+  head(w, !was);
   list(w);
   look(w, w.text);
   const at = kept && w.rows.find(r => r.id === kept.id && !r.el.hidden);
   if (at) bring(part, at.el, kept.gap);
-  else if (was) bring(part, named(part, 'list').firstElementChild);
+  else if (kept) toStart(part);
+  if (held) (held.term ? focusable(w.rows.find(r => r.id === held.term && !r.el.hidden)?.el) : w.sections.find(s => s.id === held.section && s.n)?.el.firstElementChild ?? named(part, 'search'))?.focus({ preventScroll: true });
 }
 const plural = (w, forms, n, by = {}) => said(forms[w.rule.select(n)] ?? forms.other, { n: w.number.format(n), all: w.number.format(w.rows.length), ...by });
 const topRow = (part, w) => reads(part, w.rows);
+const focusable = el => { if (el) el.tabIndex = -1; return el; };
+/** What has the focus in the list, by its id: the list is made again. */
+function focusOf(part) { const at = part.getRootNode().activeElement; return at && named(part, 'list').contains(at) ? { term: at.dataset.term, section: at.closest('[data-section]')?.dataset.section } : null; }
 
 // ---- what is in the page ----
-function head({ part, words, groups, by, text }) {
+function head({ part, words, groups, by, text }, first = false) {
   const input = named(part, 'search'), order = named(part, 'order');
   input.type = 'search';
   input.autocomplete = 'off'; input.enterKeyHint = 'search'; input.spellcheck = false;
   input.placeholder = words.search;
   escapes(input, () => find(part, ''));
   set(input, 'aria-label', words.search);
-  if (input.value !== text) input.value = text;
+  if (first && input.value !== text) input.value = text;
   set(named(part, 'empty'), 'aria-label', words.empty);
   order.hidden = !groups.length;
   give(order, 'role', 'radiogroup');
@@ -106,13 +115,13 @@ function look(w, text) {
     if (s.el.hidden !== !s.n) s.el.hidden = !s.n;
   }
   marks(w, fresh, own);
-  const none = !left, box = named(part, 'list').lastElementChild;
+  const none = !left && own.length > 0, box = named(part, 'list').lastElementChild;
   box.hidden = !none;
   say(box.querySelector('[data-all]'), plural(w, words.all, w.rows.length));
   part.toggleAttribute('data-none', none);
   part.toggleAttribute('data-typed', !!text);
   named(part, 'empty').hidden = !text;
-  say(named(part, 'left'), none && own.length ? said(words.none, { text: text.trim() }) : own.length ? plural(w, words.found, left) : plural(w, words.left, left));
+  say(named(part, 'left'), none ? said(words.none, { text: text.trim() }) : own.length ? plural(w, words.found, left) : plural(w, words.left, left));
   strip(part, w.sections.map(s => ({ id: s.id, name: s.name, lang: s.lang, n: s.n })), words);
 }
 
@@ -124,7 +133,8 @@ function find(part, text) {
   if (wordsOf(text).join() === w.found.join()) { w.text = text; named(part, 'empty').hidden = !text; part.toggleAttribute('data-typed', !!text); return true; }
   const ids = idsOf(w, wordsOf(text)), kept = wordsOf(text).length ? null : topRow(part, w);
   if (!send(part, { phase: 'find', text: text.trim(), left: ids.length, ids })) { if (books.get(part) === w) input.value = w.text; return false; }
-  if (books.get(part) !== w) return true;
+  // the app brought other terms in its listener: the search is of those
+  if (books.get(part) !== w) { look(bookOf(part), text); return true; }
   look(w, text);
   // a search shows its first term; an empty field gives back the whole list, with what was found still there
   const at = kept && w.rows.find(r => r.id === kept.id);
@@ -145,7 +155,8 @@ function order(part, by) {
 export function show(part, id) {
   const w = bookOf(part), row = w.rows.find(r => r.id === String(id));
   if (!row) return false;
-  if (row.el.hidden) { named(part, 'search').value = ''; look(w, ''); }
+  typed(part);
+  if (row.el.hidden || named(part, 'search').value !== w.text) { named(part, 'search').value = ''; look(w, ''); }
   row.el.tabIndex = -1;
   row.el.focus({ preventScroll: true });
   bring(part, row.el, 40);
@@ -156,8 +167,9 @@ export function choose(part, { text, by }) {
   const w = bookOf(part);
   typed(part);
   if (by && w.groups.length && by !== w.by) { w.by = by; head(w); list(w); }
-  if (text !== undefined) named(part, 'search').value = text;
-  look(w, text ?? w.text);
+  const input = named(part, 'search');
+  if (text !== undefined) input.value = text;
+  look(w, input.value);
 }
 
 const partOf = e => { const part = e.target.closest?.(`[data-part="${PART}"]`); return part && books.has(part) ? part : null; };
@@ -166,6 +178,7 @@ define(PART, {
     give(part, 'role', 'group');
     const data = named(part, 'data');
     if (data && !books.has(part) && named(part, 'list')) fill(part, JSON.parse(data.textContent));
+    if (books.has(part)) awake(part);
   },
   on: {
     click(e) {
@@ -175,9 +188,8 @@ define(PART, {
       else if (b.dataset.by) order(part, b.dataset.by);
       else if (b.dataset.all !== undefined || b === named(part, 'empty')) { const input = named(part, 'search'); input.value = ''; if (find(part, '')) input.focus({ preventScroll: true }); }
     },
-    input(e) { const part = partOf(e); if (part && e.target === named(part, 'search') && !e.isComposing) typing(part, e.target, text => find(part, text), TYPING); },
-    // a word that is put together (Japanese) is a word when it is done
-    compositionend(e) { const part = partOf(e); if (part && e.target === named(part, 'search')) typing(part, e.target, text => find(part, text), TYPING); },
+    // also while a keyboard puts a word together: many phones do that with each word
+    input(e) { const part = partOf(e); if (part && e.target === named(part, 'search')) typing(part, e.target, text => find(part, text), TYPING); },
     keydown(e) {
       const part = partOf(e);
       if (!part || e.isComposing) return;

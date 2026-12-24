@@ -136,6 +136,7 @@ article { min-width: 0; scroll-margin-top: 66px; }
 [data-finder] [data-to] { justify-content: space-between; text-align: start; white-space: normal; }
 [data-finder] [data-el="list"] { padding: 6px 18px calc(18px + var(--finder-room, 0px)); }
 }
+@media (max-height: 420px) { [data-finder] [data-el="head"] { position: static; } }
 @media print {
 [data-finder][data-part], [data-finder] > [data-el="box"], [data-finder] [data-el="list"] { display: block; height: auto; overflow: visible; }
 [data-finder] [data-el="head"] { display: none; }
@@ -161,7 +162,7 @@ article { min-width: 0; scroll-margin-top: 66px; }
 [data-part="picture-dictionary"] [data-plate] { position: relative; box-sizing: border-box; display: grid; place-items: center; min-width: 0; min-height: 0; overflow: hidden; }
 [data-part="picture-dictionary"] [data-sign] > [data-plate] { width: 100%; aspect-ratio: 1; padding: 8px; }
 [data-part="picture-dictionary"] [data-plate] > img { grid-area: 1 / 1; display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; -webkit-user-drag: none; }
-[data-part="picture-dictionary"] [data-plate] > img[data-gone] { visibility: hidden; }
+[data-part="picture-dictionary"] [data-plate] > img[data-gone] { opacity: 0; }
 [data-part="picture-dictionary"] [data-sign]:has([data-steps]) > [data-plate] { padding-block-start: 18px; }
 [data-part="picture-dictionary"] [data-steps] { position: absolute; inset-block-start: 6px; inset-inline-end: 6px; display: flex; gap: 3px; pointer-events: none; }
 [data-part="picture-dictionary"] [data-steps] > i { width: 6px; height: 6px; background: #111; }
@@ -182,6 +183,7 @@ article { min-width: 0; scroll-margin-top: 66px; }
 [data-part="picture-dictionary"] [aria-disabled="true"] { cursor: default; }
 [data-part="picture-dictionary"] [data-way] { flex: none; width: 12px; height: 12px; background: currentColor; clip-path: polygon(70% 0, 84% 14%, 48% 50%, 84% 86%, 70% 100%, 20% 50%); pointer-events: none; } [data-part="picture-dictionary"] [data-el="after"] > [data-way] { rotate: 180deg; } [data-part="picture-dictionary"]:dir(rtl) [data-way] { rotate: 180deg; } [data-part="picture-dictionary"]:dir(rtl) [data-el="after"] > [data-way] { rotate: 0deg; }
 @media (min-width: 700px) and (min-height: 560px) { [data-part="picture-dictionary"] > [data-el="large"] { width: min(760px, 92vw); height: min(720px, 90dvh); margin: auto; } }
+@media (max-height: 480px) { [data-part="picture-dictionary"] > [data-el="large"][open] { grid-template-rows: auto minmax(132px, 1fr) auto auto; overflow: hidden auto; } [data-part="picture-dictionary"] [data-el="about"] { min-height: 0; max-height: none; } }
 @media (max-height: 480px) and (min-width: 560px) { [data-part="picture-dictionary"] > [data-el="large"][open] { grid-template: "stage top" auto "stage about" minmax(0, 1fr) "stage foot" auto / minmax(0, 1fr) minmax(0, 1fr); } [data-part="picture-dictionary"] [data-el="stage"] { grid-area: stage; padding-top: 12px; } [data-part="picture-dictionary"] [data-el="top"] { grid-area: top; } [data-part="picture-dictionary"] [data-el="about"] { grid-area: about; min-height: 0; max-height: none; } [data-part="picture-dictionary"] [data-el="foot"] { grid-area: foot; } }
 @media print { [data-part="picture-dictionary"] [data-sign] { break-inside: avoid; } }
 [data-part="film"][data-el="film"] { position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: block; height: 100%; min-width: 0; padding: 0 !important; white-space: normal; overflow-wrap: anywhere; text-align: start; }
@@ -4189,12 +4191,14 @@ const say = (el, text) => { if (el && el.textContent !== text) el.textContent = 
 
 // ---- the search ----
 const GAP = /[\s\-\u2010-\u2015'\u2019\u00b7.,;:/()]/u;
+// letters that are no letter with an accent for Unicode, and are one for a person who types; the vowel signs of Arabic go
+const ALIKE = { ß: 'ss', ø: 'o', ł: 'l', đ: 'd', ı: 'i', ς: 'σ', æ: 'ae', œ: 'oe' }, SIGNS = /[\u0300-\u036f\u064b-\u065f\u0670]/g;
 /** A text in small letters with no accents, and for each letter of it the place in the text that it comes from. `tight`: with no space and no hyphen, so "maegeri" finds "Mae geri". */
 function fold(text, tight = false) {
   let out = ''; const from = [];
   let at = 0;
   for (const letter of String(text)) {
-    if (!tight || !GAP.test(letter)) for (const x of letter.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()) { out += x; for (let i = 0; i < x.length; i++) from.push(at); }
+    if (!tight || !GAP.test(letter)) for (const x of letter.normalize('NFKD').replace(SIGNS, '').toLowerCase().replace(/[ßøłđıςæœ]/g, x => ALIKE[x])) { out += x; for (let i = 0; i < x.length; i++) from.push(at); }
     at += letter.length;
   }
   return { out, from };
@@ -4212,7 +4216,7 @@ function found(text, words, name = false) {
   for (const w of words) look(wide, w);
   if (!all.length && name && words.length) look(fold(text, true), words.join(''));
   // a mark takes with it the accent that stands behind its letter
-  for (const one of all) while (/[\u0300-\u036f]/.test(text[one[1]] ?? '')) one[1]++;
+  for (const one of all) while (text[one[1]]?.match(SIGNS)) one[1]++;
   all.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
   return all.reduce((sum, one) => { const last = sum.at(-1); if (last && one[0] <= last[1]) last[1] = Math.max(last[1], one[1]); else sum.push([...one]); return sum; }, []);
 }
@@ -4229,26 +4233,32 @@ function mark(el, text, words, name) {
 // ---- what scrolls ----
 const up = el => el.assignedSlot ?? el.parentElement ?? el.getRootNode().host ?? null;
 const page = () => document.scrollingElement, isPage = el => el === document.body || el === document.documentElement;
-function scroller(el, self = false) {
-  for (let at = self ? el : up(el); at && !isPage(at); at = up(at)) if (at.scrollHeight > at.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(at).overflowY)) return at;
+function scroller(el) {
+  for (let at = el; at && !isPage(at); at = up(at)) if (at.scrollHeight > at.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(at).overflowY)) return at;
   return page();
 }
 const topOf = el => el.getBoundingClientRect().top;
+/** What scrolls the list: the list itself, in a place that has a height, also when all of it can be seen there; else a box round the part, or the page. */
+function boxOf(part) {
+  const list = named(part, 'list'), last = [...list.children].findLast(x => !x.hidden);
+  if (/auto|scroll/.test(getComputedStyle(list).overflowY) && list.clientHeight && (list.scrollHeight > list.clientHeight + 1 || last && list.getBoundingClientRect().bottom - last.getBoundingClientRect().bottom > parseFloat(getComputedStyle(list).paddingBottom) + 1)) return list;
+  return scroller(up(list));
+}
 /** The line on the screen from which a person reads the list: under the head, when the head stands over the list. */
 function line(part) {
-  const list = named(part, 'list'), head = named(part, 'head'), box = scroller(list, true);
+  const list = named(part, 'list'), head = named(part, 'head'), box = boxOf(part);
   if (box === list) return topOf(list) + list.clientTop;
   const from = isPage(box) ? 0 : topOf(box) + box.clientTop, h = head.getBoundingClientRect(), l = list.getBoundingClientRect(), stuck = parseFloat(getComputedStyle(head).top) || 0;
-  return from + stuck + (h.right > l.left + 1 ? h.height : 0);
+  return from + (getComputedStyle(head).position === 'static' ? 0 : stuck) + (getComputedStyle(head).position !== 'static' && h.right > l.left + 1 && h.left < l.right - 1 ? h.height : 0);
 }
 /** An element comes to the line, at once: 200 terms that run past help nobody. */
-function bring(part, el, gap = 0) { const box = scroller(named(part, 'list'), true), by = topOf(el) - line(part) - gap; if (Math.abs(by) > 0.5) box.scrollTo({ top: box.scrollTop + by, behavior: 'instant' }); }
+function bring(part, el, gap = 0) { const box = boxOf(part), by = topOf(el) - line(part) - gap; if (Math.abs(by) > 0.5) box.scrollTo({ top: box.scrollTop + by, behavior: 'instant' }); }
 
 /** What a person reads now: the first of the elements that begins under the line; when none begins in view, the one that fills it. At the start of the list it is nothing: one is at its start, whatever comes there. */
 function reads(part, all) {
   const from = line(part), first = named(part, 'list').querySelector('[data-section]:not([hidden])');
   if (!first || topOf(first) >= from - 1) return null;
-  const box = scroller(named(part, 'list'), true), end = box === page() ? innerHeight : box.getBoundingClientRect().bottom, seen = all.filter(x => !x.el.hidden && x.el.isConnected).map(x => ({ id: x.id, ...(({ top, bottom }) => ({ top, bottom }))(x.el.getBoundingClientRect()) })).filter(r => r.bottom > from + 1 && r.top < end).sort((a, b) => a.top - b.top);
+  const box = boxOf(part), end = box === page() ? innerHeight : box.getBoundingClientRect().bottom, seen = all.filter(x => !x.el.hidden && x.el.isConnected).map(x => ({ id: x.id, ...(({ top, bottom }) => ({ top, bottom }))(x.el.getBoundingClientRect()) })).filter(r => r.bottom > from + 1 && r.top < end).sort((a, b) => a.top - b.top);
   const one = seen.find(r => r.top >= from - 4) ?? seen[0];
   return one ? { id: one.id, gap: one.top - from } : null;
 }
@@ -4274,13 +4284,15 @@ function strip(part, sections, words) {
   box.hidden = want.length < 2;
   // the button that had the focus can be gone now
   watch(part); spy(part);
-  if (had && !box.contains(part.getRootNode().activeElement)) box.querySelector('[tabindex="0"]')?.focus({ preventScroll: true });
+  if (had && (box.hidden || !box.contains(part.getRootNode().activeElement))) (box.hidden ? named(part, 'search') : box.querySelector('[tabindex="0"]') ?? named(part, 'search')).focus({ preventScroll: true });
 }
 /** The section that a person reads is on in the strip, and in view there. */
 function spy(part) {
   const list = named(part, 'list'), items = itemsOf(part), s = strips.get(part);
-  if (!items.length || !part.isConnected) return;
-  const box = scroller(list, true), at = line(part) + 2, shown = [...list.children].filter(x => x.dataset.section && !x.hidden);
+  // one stop for the Tab key also when nobody can say yet where one reads: the part is not in the page, or in a panel that is closed
+  if (!items.length) return;
+  if (!s || !part.isConnected || !list.clientHeight) { if (!items.some(b => b.tabIndex === 0) || items.filter(b => b.tabIndex === 0).length > 1) rove(items, null); return; }
+  const box = boxOf(part), at = line(part) + 2, shown = [...list.children].filter(x => x.dataset.section && !x.hidden);
   less(part, box);
   if (s.pinned && (Math.abs(box.scrollTop - s.pinned.top) > 2 || !shown.some(x => x.dataset.section === s.pinned.id))) s.pinned = null;
   let on = shown[0];
@@ -4311,25 +4323,32 @@ function jump(part, id, focus = true) {
   bring(part, to);
   const off = topOf(to) - line(part);
   if (off > 1) { room(part, Math.ceil(off)); bring(part, to); }
-  strips.get(part).pinned = { id, top: scroller(named(part, 'list'), true).scrollTop };
+  strips.get(part).pinned = { id, top: boxOf(part).scrollTop };
   if (focus) to.querySelector('[data-heading]')?.focus({ preventScroll: true });
   spy(part);
   return true;
 }
+const soon = part => { const s = strips.get(part); if (s) s.raf ||= requestAnimationFrame(() => { s.raf = 0; spy(part); }); };
+// a panel that opens, a list that gets another size
+const eyes = new ResizeObserver(all => { for (const { target } of all) { const part = target.closest('[data-finder]'); if (part) soon(part); } });
 /** The strip follows the hand that scrolls, one time in a frame. */
 function watch(part) {
-  if (strips.has(part)) return;
-  const s = { pinned: null, raf: 0 };
-  strips.set(part, s);
-  // a scroll does not go up, but it is heard on its way down: the list, a box round it and the page
-  const heard = e => {
-    if (!part.isConnected) return document.removeEventListener('scroll', heard, true);
-    if (e.target !== document && !e.composedPath().includes(named(part, 'list')) && !(e.target.contains?.(part) || e.target.contains?.(part.getRootNode().host))) return;
-    s.raf ||= requestAnimationFrame(() => { s.raf = 0; spy(part); });
-  };
-  document.addEventListener('scroll', heard, { capture: true, passive: true });
-  part.addEventListener('scroll', e => { if (e.target === named(part, 'list')) s.raf ||= requestAnimationFrame(() => { s.raf = 0; spy(part); }); }, { capture: true, passive: true });
+  if (strips.has(part) || !part.isConnected) return;
+  strips.set(part, { pinned: null, raf: 0 });
+  // a scroll does not go up, but it is heard on its way down: the list, a box round it, the page, also outside a shadow root
+  const list = named(part, 'list'), roots = [];
+  for (let at = part.getRootNode(); at; at = at.host?.getRootNode()) roots.push(at);
+  const stop = () => { for (const root of roots) root.removeEventListener('scroll', heard, true); eyes.unobserve(list); strips.delete(part); };
+  function heard(e) {
+    if (!part.isConnected) return stop();
+    for (let at = list; at; at = up(at)) if (at === e.target) return soon(part);
+    if (e.target === document) soon(part);
+  }
+  for (const root of roots) root.addEventListener('scroll', heard, { capture: true, passive: true });
+  eyes.observe(list);
 }
+/** A part that is in the page again, or for the first time. */
+function awake(part) { watch(part); soon(part); }
 /** Arrows go from name to name in the strip; the strip is one stop for the Tab key. */
 function arrows(e, part) {
   const at = e.target.closest?.('[data-to]');
@@ -4355,7 +4374,7 @@ function escapes(input, empty) {
   heardOn.add(input);
   input.addEventListener('keydown', e => { if (e.key !== 'Escape' || e.isComposing || !input.value) return; e.preventDefault(); e.stopPropagation(); input.value = ''; empty(); });
 }
-return { make, button, said, say, fold, wordsOf, hay, fits, found, mark, scroller, line, bring, reads, strip, spy, jump, arrows, typing, typed, escapes };
+return { make, button, said, say, fold, wordsOf, hay, fits, found, mark, scroller, line, bring, reads, strip, spy, jump, awake, arrows, typing, typed, escapes };
 })();
 const $glossary = (() => {
 // Glossary: a term, its reading and its meaning, in sections: the groups of the app, or the letters from A to Z. A tap on a group or a letter goes there and hides nothing; the search hides what does not fit, marks what does, and says it when nothing does.
@@ -4363,7 +4382,7 @@ const $glossary = (() => {
 //   fill(part, { groups: [{ id, name }], terms: [{ id, term, reading, meaning, group, also: ['kick'] }], lang: 'en', termLang: 'ja', readingLang: 'ja-Latn', words });
 //   part.addEventListener('partchange', e => { const { phase } = e.detail; … });      find: { text, left, ids }, go: { to }, by: { by }
 const { define, give, isOff, named, send, set } = $core;
-const { arrows, bring, button, escapes, fits, hay, jump, line, make, mark, reads, said, say, strip, typed, typing, wordsOf } = $finder;
+const { arrows, awake, bring, button, escapes, fits, hay, jump, line, make, mark, reads, said, say, strip, typed, typing, wordsOf } = $finder;
 
 const PART = 'glossary', TYPING = 90, FIRST = 60; // ms after the last letter; terms that get their marks at once
 /** The English words. {n}, {all}, {text} and {name} are filled in; left has the plural of the language. */
@@ -4373,16 +4392,20 @@ const WORDS = {
 };
 const books = new WeakMap(); // part -> { rows, groups, words, by, text, … }
 const bookOf = part => { const w = books.get(part); if (!w) throw new Error('glossary: fill() comes first'); return w; };
-const letterOf = text => { const c = [...text.normalize('NFKD').replace(/[\u0300-\u036f]/g, '')].find(x => /[\p{L}\p{N}]/u.test(x)) ?? '#'; return /\p{N}/u.test(c) ? '#' : c.toUpperCase(); };
+/** The letter that a word stands under. An accent makes a letter of its own only in a language that has it so: Å in Swedish, and É under E in French. */
+function letterOf(text, lang, base) {
+  const c = [...text.normalize('NFC')].find(x => /[\p{L}\p{N}]/u.test(x)) ?? '#', plain = [...c.normalize('NFKD')].find(x => /[\p{L}\p{N}]/u.test(x)) ?? c;
+  return /\p{N}/u.test(c) || c === '#' ? '#' : (lang && base.compare(c, plain) ? c : plain).toLocaleUpperCase(lang || undefined);
+}
 
 /** The terms. The same call again with other data, or with another language, keeps the order, the search and the place. */
 function fill(part, { groups = [], terms, lang, termLang, readingLang, by, text, level = 3, words = {} }) {
-  const was = books.get(part), kept = was && topRow(part, was);
-  typed(part);
-  const w = { part, words: { ...WORDS, ...words }, lang: lang ?? '', level, rule: new Intl.PluralRules(lang || undefined), number: new Intl.NumberFormat(lang || undefined), by: 'letter', text: text ?? was?.text ?? '' };
+  // what a person did comes before the data: the order, the search, also one that still waits for its last letter, the place and the focus
+  const was = books.get(part), kept = was && topRow(part, was), held = was && focusOf(part);
+  const w = { part, words: { ...WORDS, ...words }, lang: lang ?? '', level, rule: new Intl.PluralRules(lang || undefined), number: new Intl.NumberFormat(lang || undefined), by: 'letter', text: was ? was.text : text ?? '' };
   w.groups = groups.map(g => ({ id: String(g.id), name: g.name, lang: g.lang }));
   const known = new Set(w.groups.map(g => g.id));
-  if (known.size) w.by = [by ?? was?.by].includes('letter') ? 'letter' : 'group';
+  if (known.size) w.by = (was?.groups.length ? was.by : by) === 'letter' ? 'letter' : 'group';
   const twice = new Set();
   w.rows = terms.map((t, i) => {
     const id = String(t.id ?? t.term), group = String(t.group ?? '');
@@ -4394,28 +4417,33 @@ function fill(part, { groups = [], terms, lang, termLang, readingLang, by, text,
     if (reading && readingLang) reading.lang = readingLang;
     return { id, group, el, term: String(t.term), reading: t.reading && String(t.reading), meaning: String(t.meaning ?? ''), dt, dr: reading, dm: el.querySelector('[data-meaning]'), key: String(t.reading ?? t.term), at: i, own: hay([t.term, t.reading, ...t.also ?? []].filter(Boolean).map(String), [t.meaning ?? '']) };
   });
-  for (const r of w.rows) r.letter = letterOf(r.key);
+  const base = new Intl.Collator(w.lang || undefined, { sensitivity: 'base' });
+  for (const r of w.rows) r.letter = letterOf(r.key, w.lang, base);
   books.set(part, w);
   if (w.lang) part.lang = w.lang;
-  head(w);
+  head(w, !was);
   list(w);
   look(w, w.text);
   const at = kept && w.rows.find(r => r.id === kept.id && !r.el.hidden);
   if (at) bring(part, at.el, kept.gap);
-  else if (was) bring(part, named(part, 'list').firstElementChild);
+  else if (kept) toStart(part);
+  if (held) (held.term ? focusable(w.rows.find(r => r.id === held.term && !r.el.hidden)?.el) : w.sections.find(s => s.id === held.section && s.n)?.el.firstElementChild ?? named(part, 'search'))?.focus({ preventScroll: true });
 }
 const plural = (w, forms, n, by = {}) => said(forms[w.rule.select(n)] ?? forms.other, { n: w.number.format(n), all: w.number.format(w.rows.length), ...by });
 const topRow = (part, w) => reads(part, w.rows);
+const focusable = el => { if (el) el.tabIndex = -1; return el; };
+/** What has the focus in the list, by its id: the list is made again. */
+function focusOf(part) { const at = part.getRootNode().activeElement; return at && named(part, 'list').contains(at) ? { term: at.dataset.term, section: at.closest('[data-section]')?.dataset.section } : null; }
 
 // ---- what is in the page ----
-function head({ part, words, groups, by, text }) {
+function head({ part, words, groups, by, text }, first = false) {
   const input = named(part, 'search'), order = named(part, 'order');
   input.type = 'search';
   input.autocomplete = 'off'; input.enterKeyHint = 'search'; input.spellcheck = false;
   input.placeholder = words.search;
   escapes(input, () => find(part, ''));
   set(input, 'aria-label', words.search);
-  if (input.value !== text) input.value = text;
+  if (first && input.value !== text) input.value = text;
   set(named(part, 'empty'), 'aria-label', words.empty);
   order.hidden = !groups.length;
   give(order, 'role', 'radiogroup');
@@ -4466,13 +4494,13 @@ function look(w, text) {
     if (s.el.hidden !== !s.n) s.el.hidden = !s.n;
   }
   marks(w, fresh, own);
-  const none = !left, box = named(part, 'list').lastElementChild;
+  const none = !left && own.length > 0, box = named(part, 'list').lastElementChild;
   box.hidden = !none;
   say(box.querySelector('[data-all]'), plural(w, words.all, w.rows.length));
   part.toggleAttribute('data-none', none);
   part.toggleAttribute('data-typed', !!text);
   named(part, 'empty').hidden = !text;
-  say(named(part, 'left'), none && own.length ? said(words.none, { text: text.trim() }) : own.length ? plural(w, words.found, left) : plural(w, words.left, left));
+  say(named(part, 'left'), none ? said(words.none, { text: text.trim() }) : own.length ? plural(w, words.found, left) : plural(w, words.left, left));
   strip(part, w.sections.map(s => ({ id: s.id, name: s.name, lang: s.lang, n: s.n })), words);
 }
 
@@ -4484,7 +4512,8 @@ function find(part, text) {
   if (wordsOf(text).join() === w.found.join()) { w.text = text; named(part, 'empty').hidden = !text; part.toggleAttribute('data-typed', !!text); return true; }
   const ids = idsOf(w, wordsOf(text)), kept = wordsOf(text).length ? null : topRow(part, w);
   if (!send(part, { phase: 'find', text: text.trim(), left: ids.length, ids })) { if (books.get(part) === w) input.value = w.text; return false; }
-  if (books.get(part) !== w) return true;
+  // the app brought other terms in its listener: the search is of those
+  if (books.get(part) !== w) { look(bookOf(part), text); return true; }
   look(w, text);
   // a search shows its first term; an empty field gives back the whole list, with what was found still there
   const at = kept && w.rows.find(r => r.id === kept.id);
@@ -4505,7 +4534,8 @@ function order(part, by) {
 function show(part, id) {
   const w = bookOf(part), row = w.rows.find(r => r.id === String(id));
   if (!row) return false;
-  if (row.el.hidden) { named(part, 'search').value = ''; look(w, ''); }
+  typed(part);
+  if (row.el.hidden || named(part, 'search').value !== w.text) { named(part, 'search').value = ''; look(w, ''); }
   row.el.tabIndex = -1;
   row.el.focus({ preventScroll: true });
   bring(part, row.el, 40);
@@ -4516,8 +4546,9 @@ function choose(part, { text, by }) {
   const w = bookOf(part);
   typed(part);
   if (by && w.groups.length && by !== w.by) { w.by = by; head(w); list(w); }
-  if (text !== undefined) named(part, 'search').value = text;
-  look(w, text ?? w.text);
+  const input = named(part, 'search');
+  if (text !== undefined) input.value = text;
+  look(w, input.value);
 }
 
 const partOf = e => { const part = e.target.closest?.(`[data-part="${PART}"]`); return part && books.has(part) ? part : null; };
@@ -4526,6 +4557,7 @@ define(PART, {
     give(part, 'role', 'group');
     const data = named(part, 'data');
     if (data && !books.has(part) && named(part, 'list')) fill(part, JSON.parse(data.textContent));
+    if (books.has(part)) awake(part);
   },
   on: {
     click(e) {
@@ -4535,9 +4567,8 @@ define(PART, {
       else if (b.dataset.by) order(part, b.dataset.by);
       else if (b.dataset.all !== undefined || b === named(part, 'empty')) { const input = named(part, 'search'); input.value = ''; if (find(part, '')) input.focus({ preventScroll: true }); }
     },
-    input(e) { const part = partOf(e); if (part && e.target === named(part, 'search') && !e.isComposing) typing(part, e.target, text => find(part, text), TYPING); },
-    // a word that is put together (Japanese) is a word when it is done
-    compositionend(e) { const part = partOf(e); if (part && e.target === named(part, 'search')) typing(part, e.target, text => find(part, text), TYPING); },
+    // also while a keyboard puts a word together: many phones do that with each word
+    input(e) { const part = partOf(e); if (part && e.target === named(part, 'search')) typing(part, e.target, text => find(part, text), TYPING); },
     keydown(e) {
       const part = partOf(e);
       if (!part || e.isComposing) return;
@@ -4556,7 +4587,7 @@ const $picture_dictionary = (() => {
 //   fill(part, { groups: [{ id, name }], signs: [{ id, name, group, pictures: ['signs/turn-1.svg', 'signs/turn-2.svg'], looks: 'An arm that goes round', meaning: 'Turn back' }], words });
 //   part.addEventListener('partchange', e => { const { phase } = e.detail; … });      find: { text, left, ids }, go: { to }, open: { id, at, of, by }, close: { id }
 const { define, give, isOff, named, send, set } = $core;
-const { arrows, bring, button, escapes, fits, hay, jump, line, make, mark, reads, said, say, scroller, strip, typed, typing, wordsOf } = $finder;
+const { arrows, awake, bring, button, escapes, fits, hay, jump, line, make, mark, reads, said, say, scroller, strip, typed, typing, wordsOf } = $finder;
 
 const PART = 'picture-dictionary', TYPING = 90, SWIPE = 48; // ms after the last letter; px that a finger goes to the side for the next one
 /** The English words. {n}, {all}, {text}, {name}, {at} and {of} are filled in; left, found and steps have the plural of the language. */
@@ -4569,9 +4600,9 @@ const bookOf = part => { const w = books.get(part); if (!w) throw new Error('pic
 
 /** The signs. The same call again with other data, or with another language, keeps the search, the place and the sign that is open. */
 function fill(part, { groups = [], signs, lang, text, level = 3, words = {} }) {
-  const was = books.get(part), kept = was && topSign(part, was), held = was?.open;
-  typed(part);
-  const w = { part, words: { ...WORDS, ...words }, lang: lang ?? '', rule: new Intl.PluralRules(lang || undefined), number: new Intl.NumberFormat(lang || undefined), text: text ?? was?.text ?? '', open: null };
+  // what a person did comes before the data: the search, the place, the focus and the sign that is open
+  const was = books.get(part), kept = was && topSign(part, was), held = was?.open ?? null, at0 = part.getRootNode().activeElement, had = was && named(part, 'list').contains(at0) ? { sign: at0.dataset.sign, section: at0.closest('[data-section]')?.dataset.section } : null;
+  const w = { part, words: { ...WORDS, ...words }, lang: lang ?? '', rule: new Intl.PluralRules(lang || undefined), number: new Intl.NumberFormat(lang || undefined), text: was ? was.text : text ?? '', open: held };
   const all = groups.length ? groups.map(g => ({ id: String(g.id), name: g.name, lang: g.lang })) : [{ id: '', name: '' }], known = new Set(all.map(g => g.id)), twice = new Set();
   w.signs = signs.map(s => {
     const id = String(s.id ?? s.name), group = groups.length ? String(s.group) : '', pictures = [s.pictures ?? s.picture ?? []].flat();
@@ -4587,11 +4618,12 @@ function fill(part, { groups = [], signs, lang, text, level = 3, words = {} }) {
   w.signs = w.sections.flatMap(g => g.rows); // the order of the page is the order of "next"
   books.set(part, w);
   if (w.lang) part.lang = w.lang;
-  head(w); list(w, level); look(w, w.text);
+  head(w, !was); list(w, level); look(w, w.text);
   const at = kept && w.signs.find(s => s.id === kept.id && !s.el.hidden);
   if (at) bring(part, at.el, kept.gap);
-  const again = held && w.signs.find(s => s.id === held);
-  if (again) view(w, again); else if (held) named(part, 'large').close();
+  if (had) (w.signs.find(s => s.id === had.sign && !s.el.hidden)?.button ?? (had.sign === undefined ? w.sections.find(s => s.id === had.section && s.n)?.el.querySelector('[data-heading]') : null) ?? named(part, 'search')).focus({ preventScroll: true });
+  const again = held !== null && w.signs.find(s => s.id === held);
+  if (again) view(w, again); else if (held !== null) named(part, 'large').close(); // its sign is gone
 }
 const plural = (w, forms, n, by = {}) => said(forms[w.rule.select(n)] ?? forms.other, { n: w.number.format(n), all: w.number.format(w.signs?.length ?? 0), ...by });
 /** A picture that does not come leaves its plate, and its name is under it. */
@@ -4605,14 +4637,14 @@ function picture(src, alt = '', now = false) {
 }
 const topSign = (part, w) => reads(part, w.signs);
 
-function head({ part, words, text }) {
+function head({ part, words, text }, first) {
   const input = named(part, 'search');
   input.type = 'search';
   input.autocomplete = 'off'; input.enterKeyHint = 'search'; input.spellcheck = false;
   input.placeholder = words.search;
   escapes(input, () => find(part, ''));
   set(input, 'aria-label', words.search);
-  if (input.value !== text) input.value = text;
+  if (first && input.value !== text) input.value = text;
   set(named(part, 'empty'), 'aria-label', words.empty);
   for (const name of ['before', 'after']) say(named(part, name).querySelector('[data-word]') ?? named(part, name).appendChild(make('span', { word: '' })), words[name]);
   set(named(part, 'close'), 'aria-label', words.close);
@@ -4643,12 +4675,13 @@ function look(w, text) {
     if (s.el.hidden !== !s.n) s.el.hidden = !s.n;
   }
   const box = named(part, 'list').lastElementChild;
-  box.hidden = !!left;
+  const none = !left && own.length > 0;
+  box.hidden = !none;
   say(box.querySelector('[data-all]'), plural(w, words.all, w.signs.length));
-  part.toggleAttribute('data-none', !left);
+  part.toggleAttribute('data-none', none);
   part.toggleAttribute('data-typed', !!text);
   named(part, 'empty').hidden = !text;
-  say(named(part, 'left'), !left && own.length ? said(words.none, { text: text.trim() }) : plural(w, own.length ? words.found : words.left, left));
+  say(named(part, 'left'), none ? said(words.none, { text: text.trim() }) : plural(w, own.length ? words.found : words.left, left));
   strip(part, w.sections.map(s => ({ id: s.id, name: s.name, lang: s.lang, n: s.n })), words);
 }
 function find(part, text) {
@@ -4657,7 +4690,7 @@ function find(part, text) {
   if (own.join() === w.found.join()) { w.text = text; named(part, 'empty').hidden = !text; part.toggleAttribute('data-typed', !!text); return true; }
   const ids = w.signs.filter(s => fits(s.own, own)).map(s => s.id), kept = own.length ? null : topSign(part, w);
   if (!send(part, { phase: 'find', text: text.trim(), left: ids.length, ids })) { if (books.get(part) === w) input.value = w.text; return false; }
-  if (books.get(part) !== w) return true;
+  if (books.get(part) !== w) { look(bookOf(part), text); return true; }
   look(w, text);
   const at = kept && w.signs.find(s => s.id === kept.id), box = named(part, 'list');
   if (at) bring(part, at.el, kept.gap); else if (box.scrollTop) box.scrollTop = 0; else if (box.getBoundingClientRect().top < line(part)) bring(part, box);
@@ -4678,7 +4711,9 @@ function view(w, sign) {
   stage.replaceChildren(...sign.pictures.map((src, i) => make('span', { plate: '' }, picture(src, of > 1 ? said(words.step, { at: i + 1, of }) + (i || !sign.looks ? '' : `. ${sign.looks}`) : sign.looks, true), of > 1 ? make('b', { number: '' }, w.number.format(i + 1)) : '')));
   for (const b of stage.querySelectorAll('[data-number]')) b.setAttribute('aria-hidden', 'true');
   // one live region: after "Next" a screen reader hears the name, what it means and where one is
-  named(part, 'about').replaceChildren(make('p', { name: '' }, sign.name), make('p', { meaning: '' }, sign.meaning), make('p', { place: '' }, said(words.place, { at: w.number.format(at + 1), of: w.number.format(list.length) }), w.sections.length > 1 ? make('span', { group: '' }, w.sections.find(s => s.id === sign.group).name) : ''));
+  // it is written only when it says something else, or it would be said again
+  const about = make('div', {}, make('p', { name: '' }, sign.name), make('p', { meaning: '' }, sign.meaning), make('p', { place: '' }, said(words.place, { at: w.number.format(at + 1), of: w.number.format(list.length) }), w.sections.length > 1 ? make('span', { group: '' }, w.sections.find(s => s.id === sign.group).name) : ''));
+  if (about.innerHTML !== named(part, 'about').innerHTML) named(part, 'about').replaceChildren(...about.childNodes);
   set(named(part, 'large'), 'aria-label', sign.name);
   set(named(part, 'before'), 'aria-disabled', at <= 0); set(named(part, 'after'), 'aria-disabled', at >= list.length - 1);
   // the two beside it are there before the tap
@@ -4687,8 +4722,11 @@ function view(w, sign) {
 function open(w, sign, by) {
   const all = shown(w), list = all.includes(sign) ? all : w.signs, large = named(w.part, 'large');
   if (by && !send(w.part, { phase: 'open', id: sign.id, at: list.indexOf(sign) + 1, of: list.length, by })) return false;
-  if (books.get(w.part) !== w) return false;
+  // a modal window that nobody sees would hold the whole page
+  if (books.get(w.part) !== w || !w.part.checkVisibility()) return false;
+  typed(w.part); // a search that waits comes when the window is closed
   view(w, sign);
+  if (large.open && !large.matches(':modal')) large.removeAttribute('open');
   if (!large.open) { large.showModal(); named(w.part, 'close').focus({ preventScroll: true }); }
   return true;
 }
@@ -4696,7 +4734,7 @@ function step(w, by, how) {
   const now = w.signs.find(s => s.id === w.open), all = shown(w), list = all.includes(now) ? all : w.signs, to = list[list.indexOf(now) + by];
   return !!to && open(w, to, how);
 }
-/** A sign in the large view, by the app: an address that names it. No event. */
+/** A sign in the large view, by the app: an address that names it. No event. false: it is not there, or the part cannot be seen. */
 function show(part, id) { const w = bookOf(part), sign = w.signs.find(s => s.id === String(id)); return !!sign && open(w, sign); }
 /** A search by the app, with no event. */
 function choose(part, text) { const w = bookOf(part); typed(part); named(part, 'search').value = text; look(w, text); }
@@ -4722,21 +4760,27 @@ function walk(e, part) {
 }
 /** A small picture comes into view with its name, under the head. */
 function into(part, el) {
-  const box = scroller(named(part, 'list'), true), r = el.getBoundingClientRect(), top = line(part), end = box === document.scrollingElement ? innerHeight : box.getBoundingClientRect().bottom;
+  const list = named(part, 'list'), box = list.scrollHeight > list.clientHeight + 1 ? list : scroller(part), r = el.getBoundingClientRect(), top = line(part), end = box === document.scrollingElement ? innerHeight : box.getBoundingClientRect().bottom;
   if (r.top < top + 8) bring(part, el, 8); else if (r.bottom > end - 8) bring(part, el, end - 8 - r.height - top);
 }
-let hold = null; // the finger on the large picture: { part, id, x, y, dx }
+let hold = null, down = null; // the finger on the large picture: { part, id, x, y, dx }; where a press began
 define(PART, {
   sync(part) {
     give(part, 'role', 'group');
     const data = named(part, 'data');
     if (data && !books.has(part) && named(part, 'list')) fill(part, JSON.parse(data.textContent));
+    if (!books.has(part)) return;
+    awake(part);
+    // a part that was moved in the page: its window is open, and no more over the page
+    const large = named(part, 'large');
+    if (large.open && !large.matches(':modal')) large.close();
   },
   on: {
     click(e) {
       const part = partOf(e), w = books.get(part), large = part && named(part, 'large');
       if (!part) return;
-      if (e.target === large) { const r = large.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) large.close(); return; }
+      // a press that began in the window and ended beside it is no tap beside it: a person marks a text, or draws the picture to the side
+      if (e.target === large) { if (down !== large) return; const r = large.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) large.close(); return; }
       const b = e.target.closest('button'), by = e.detail ? 'hand' : 'key';
       if (!b || isOff(b)) return;
       if (b.dataset.sign !== undefined) open(w, w.signs.find(s => s.button === b), by);
@@ -4751,12 +4795,15 @@ define(PART, {
       const part = partOf(e), w = books.get(part);
       if (!w || e.target !== named(part, 'large') || w.open === null) return;
       const sign = w.signs.find(s => s.id === w.open);
-      w.open = null; hold = null;
-      if (sign && !sign.el.hidden) { sign.button.focus({ preventScroll: true }); into(part, sign.button); }
-      send(part, { phase: 'close', id: sign?.id ?? null });
+      w.last = w.open; w.open = null; hold = null;
+      const id = sign?.id ?? w.last;
+      if (named(part, 'search').value !== w.text) find(part, named(part, 'search').value);
+      if (sign && !sign.el.hidden) { sign.button.focus({ preventScroll: true }); into(part, sign.button); } else named(part, 'search').focus({ preventScroll: true });
+      send(part, { phase: 'close', id });
     },
-    input(e) { const part = partOf(e); if (part && e.target === named(part, 'search') && !e.isComposing) typing(part, e.target, text => find(part, text), TYPING); },
-    compositionend(e) { const part = partOf(e); if (part && e.target === named(part, 'search')) typing(part, e.target, text => find(part, text), TYPING); },
+    // a sign that has the focus is in view, and not under the head
+    focusin(e) { const part = partOf(e), at = part && e.target.closest('[data-sign]'); if (at?.matches(':focus-visible')) into(part, at); },
+    input(e) { const part = partOf(e); if (part && e.target === named(part, 'search')) typing(part, e.target, text => find(part, text), TYPING); },
     keydown(e) {
       const part = partOf(e);
       if (!part || e.isComposing) return;
@@ -4770,8 +4817,10 @@ define(PART, {
     },
     pointerdown(e) {
       const part = partOf(e), stage = part && named(part, 'stage');
+      down = e.target;
       if (hold && e.pointerId !== hold.id) { hold.stage.style.removeProperty('--drag'); hold = null; return; } // two fingers make it larger
-      if (!stage?.contains(e.target) || !e.isPrimary || e.button) return;
+      // on a page that is made larger a finger looks round the picture
+      if (!stage?.contains(e.target) || !e.isPrimary || e.button || visualViewport?.scale > 1.01) return;
       hold = { part, stage, id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0 };
     },
     pointermove(e) {
@@ -4805,7 +4854,7 @@ const OWN = /\.(mp4|m4v|webm|mov|ogv)$/i;
 /** The English words. {name}, {host} and {length} are filled in. */
 const WORDS = {
   play: 'Play', label: 'Play the film: {name}', stop: 'Stop', page: 'Open it at {host}',
-  rest: 'Plays from {host}. Nothing loads from there before you tap.', own: 'The film loads when you tap.', waits: 'The film is on its way.', plays: 'The film plays from {host}.', playsOwn: 'The film plays.',
+  rest: 'Plays from {host}. Nothing loads from there before you tap.', own: 'The film loads when you tap.', waits: 'The film is on its way.', plays: 'It plays from {host}. If nothing shows, open it there.', playsOwn: 'The film plays.',
   offline: 'There is no network. The film plays when it is back. The text is here.', back: 'The network is back. Tap Play.', late: 'The film does not come. Try it again, or open it at {host}.', lateOwn: 'The film does not come. Try it again.',
 };
 const films = new WeakMap(), playing = new Set(); // part -> { data, words, state, late }
@@ -4813,7 +4862,7 @@ const make = (tag, data = {}, ...inside) => { const el = document.createElement(
 const said = (text, by) => text.replace(/\{(\w+)\}/g, (_, k) => by[k] ?? '');
 const here = () => document.baseURI, addressOf = text => new URL(text, here());
 /** Does it come from the page itself? A picture inside the page (data:, blob:) does. */
-const isOwn = url => ['data:', 'blob:'].includes(url.protocol) || (url.protocol === 'file:' ? new URL(here()).protocol === 'file:' : url.origin === new URL(here()).origin);
+const isOwn = url => ['data:', 'blob:'].includes(url.protocol) || (url.protocol === 'file:' ? location.protocol === 'file:' : url.origin === location.origin);
 
 /** The film and its text. The same call again with other words, in another language, does not stop a film that plays. */
 function fill(part, data) {
@@ -4824,6 +4873,8 @@ function fill(part, data) {
   const page = data.page && addressOf(data.page);
   if (page && !/^https?:|^file:/.test(page.protocol)) throw new Error(`film: "${data.page}" is no address of a page`);
   const same = was && was.data.src === data.src, host = data.host ?? url.hostname.replace(/^www\./, '');
+  // the film that goes takes the focus with it, when that was on Stop or in the film
+  const had = was && !same && (was.holds || was.state === 'rest') && part.contains(part.getRootNode().activeElement) && !named(part, 'text').contains(part.getRootNode().activeElement);
   if (was && !same) out(part);
   const w = { data, url, page: page?.href, own: isOwn(url) && !data.host, host, words: { ...WORDS, ...data.words }, state: same ? was.state : 'rest', late: 0, holds: same ? was.holds : null };
   if (same) { clearTimeout(was.late); if (was.state === 'waits') wait(part, w); }
@@ -4837,6 +4888,8 @@ function fill(part, data) {
     button.type = 'button';
     frame.replaceChildren(...still ? [picture(still.href)] : [], button);
   }
+  else if (still?.href !== was.still) { frame.querySelector('[data-still]')?.remove(); if (still) frame.prepend(picture(still.href)); }
+  w.still = still?.href;
   const button = frame.querySelector('[data-play]');
   write(button.querySelector('[data-word]'), w.words.play); write(button.querySelector('[data-length]'), data.length ?? '');
   set(button, 'aria-label', [said(w.words.label, { name: data.name }), data.length].filter(Boolean).join(', '));
@@ -4847,8 +4900,10 @@ function fill(part, data) {
   write(stop, w.words.stop);
   link.hidden = !page;
   if (page) { link.href = page.href; write(link, said(w.words.page, { host })); }
-  if (data.text !== undefined || data.steps) named(part, 'text').replaceChildren(...[data.text ?? []].flat().map(t => make('p', {}, t)), ...data.steps ? [make('ol', { steps: '' }, ...data.steps.map(t => make('li', {}, t)))] : []);
+  w.wrote = data.text !== undefined || !!data.steps;
+  if (w.wrote || was?.wrote && !same) named(part, 'text').replaceChildren(...[data.text ?? []].flat().map(t => make('p', {}, t)), ...data.steps ? [make('ol', { steps: '' }, ...data.steps.map(t => make('li', {}, t)))] : []);
   show(part, w);
+  if (had) button.focus({ preventScroll: true });
 }
 const ratioOf = text => { const [w, h = 1] = String(text).split('/').map(Number); if (!(w > 0 && h > 0)) throw new Error(`film: "${text}" is no ratio: write 16 / 9`); return w / h; };
 const write = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
@@ -4878,8 +4933,10 @@ function start(part, by) {
   if (!w || w.holds) return false;
   if (!send(part, { phase: 'play', by }) || films.get(part) !== w) return false;
   if (!navigator.onLine && !['data:', 'blob:', 'file:'].includes(w.url.protocol)) { asked.add(part); to(part, w, 'offline'); send(part, { phase: 'fail', why: 'offline' }); return false; }
-  for (const other of playing) if (!other.isConnected) playing.delete(other); else if (other !== part) { out(other); show(other, films.get(other)); send(other, { phase: 'stop', by: 'other' }); }
-  const file = OWN.test(w.url.pathname) || w.data.file, film = document.createElement(file ? 'video' : 'iframe'), had = part.getRootNode().activeElement?.closest?.('[data-play]');
+  const at = part.getRootNode().activeElement, had = part.contains(at) && !!at.closest('[data-play]');
+  for (const other of [...playing]) if (other !== part) { back(other); if (other.isConnected) send(other, { phase: 'stop', by: 'other' }); }
+  if (films.get(part) !== w || w.holds) return false;
+  const file = OWN.test(w.url.pathname) || w.data.file, film = document.createElement(file ? 'video' : 'iframe');
   film.dataset.film = '';
   if (file) {
     Object.assign(film, { controls: true, autoplay: true, playsInline: true, src: w.url.href });
@@ -4889,7 +4946,7 @@ function start(part, by) {
   } else {
     const url = new URL(w.url);
     // the tap was for the film, so the player begins at once
-    if (url.protocol.startsWith('http') && !url.searchParams.has('autoplay')) url.searchParams.set('autoplay', '1');
+    if (url.protocol.startsWith('http') && !url.searchParams.has('autoplay')) url.search += `${url.search ? '&' : '?'}autoplay=1`;
     Object.assign(film, { title: w.data.name, allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture', referrerPolicy: 'strict-origin-when-cross-origin', src: url.href });
     film.addEventListener('load', () => came(part, film), { once: true });
   }
@@ -4897,6 +4954,8 @@ function start(part, by) {
   playing.add(part);
   wait(part, w);
   named(part, 'frame').append(film);
+  w.win = film.contentWindow;
+  leaves(part);
   to(part, w, 'waits');
   if (had) film.focus({ preventScroll: true });
   return true;
@@ -4906,7 +4965,7 @@ function came(part, film) { const w = films.get(part); if (w?.holds !== film) re
 function fail(part, film, why) {
   const w = films.get(part);
   if (w?.holds !== film) return;
-  const had = part.getRootNode().activeElement === film;
+  const had = part.contains(part.getRootNode().activeElement);
   out(part);
   to(part, w, why);
   if (had) named(part, 'frame').querySelector('[data-play]').focus({ preventScroll: true });
@@ -4914,20 +4973,26 @@ function fail(part, film, why) {
 }
 /** The film goes, and with it all that it holds of the other host; the still is there again. */
 function out(part) { const w = films.get(part); clearTimeout(w.late); w.holds?.remove(); w.holds = null; w.state = 'rest'; playing.delete(part); }
+/** The still again, with the focus on its button when it was on Stop or in the film. */
+function back(part) {
+  const had = part.contains(part.getRootNode().activeElement);
+  out(part); show(part, films.get(part));
+  if (had && part.isConnected) named(part, 'frame').querySelector('[data-play]').focus({ preventScroll: true });
+}
+// A part that leaves the page while its film plays: the browser would load the film again when it comes back, with no tap
+const watched = new WeakSet(), away = new MutationObserver(() => { for (const part of [...playing]) { const w = films.get(part); if (!part.isConnected || w.win && w.holds.contentWindow !== w.win) back(part); } });
+function leaves(part) { for (let at = part.getRootNode(); at; at = at.host?.getRootNode()) if (!watched.has(at)) { watched.add(at); away.observe(at, { childList: true, subtree: true }); } }
 function stop(part, by = 'app') {
   const w = films.get(part);
   if (!w?.holds || !send(part, { phase: 'stop', by }) || films.get(part) !== w) return false;
-  const had = part.contains(part.getRootNode().activeElement);
-  out(part);
-  show(part, w);
-  if (had) named(part, 'frame').querySelector('[data-play]').focus({ preventScroll: true });
+  back(part);
   return true;
 }
 const state = part => films.get(part)?.state;
 
 // the network that comes back says so on each film that asked for it; it plays nothing by itself
 const asked = new Set();
-addEventListener('online', () => { for (const part of asked) { const w = films.get(part); if (part.isConnected && w?.state === 'offline') to(part, w, 'back'); } asked.clear(); });
+addEventListener('online', () => { for (const part of asked) { const w = films.get(part); if (w?.state === 'offline') to(part, w, 'back'); } asked.clear(); });
 
 define(PART, {
   sync(part) {
@@ -4958,7 +5023,7 @@ const { define, give, isOff, named, send, set } = $core;
 
 const PART = 'language';
 const switches = new WeakMap(); // part -> { languages, words, at, turn }
-const RTL = /^(ar|arc|ckb|dv|fa|he|ku-arab|nqo|pa-arab|ps|sd|syr|ug|ur|yi)(-|$)/i;
+const RTL = /^(?!.*-latn\b)(?:.*-(arab|hebr|thaa|syrc|nkoo)\b|(ar|arc|ckb|dv|fa|he|ku-arab|nqo|pa-arab|ps|sd|syr|ug|ur|yi)(-|$))/i;
 /** What changes: `page` in the part; or the whole page; or, for a switch in a shadow root, all that is in it. el: what has the lang; all: where the words are. */
 function scopeOf(part) {
   const page = named(part, 'page'), { host } = part.getRootNode();
@@ -4975,10 +5040,13 @@ function best(ids, asked = [], kept = null) {
 
 /** The languages, the one that is on, and the words when the part writes them. The same call again keeps the one that is on. */
 function fill(part, { languages, at, words = null }) {
-  const was = switches.get(part), known = languages.map(l => l.id), on = at ?? (known.includes(was?.at) ? was.at : null) ?? best(known, [scopeOf(part).el.lang]);
+  const was = switches.get(part), known = languages.map(l => l.id), on = (known.includes(was?.at) ? was.at : null) ?? at ?? best(known, [scopeOf(part).el.lang]);
   if (languages.length < 2) throw new Error('language: a switch has two languages or more');
   if (!known.includes(on)) throw new Error(`language: "${on}" is not one of ${known.join(', ')}`);
-  const w = { languages, words, at: on, turn: 0 }, box = named(part, 'choices');
+  // a change that waits for its words goes on; the words that came later stay
+  const w = was ?? { turn: 0, waits: null }, box = named(part, 'choices'), had = box.contains(part.getRootNode().activeElement);
+  if (w.waits && !known.includes(w.waits)) { w.turn++; w.waits = null; }
+  Object.assign(w, { languages, words: words && { ...w.words, ...words }, at: on });
   switches.set(part, w);
   give(box, 'role', 'radiogroup');
   box.replaceChildren(...languages.map(l => {
@@ -4989,16 +5057,17 @@ function fill(part, { languages, at, words = null }) {
     return b;
   }));
   paint(part, w);
+  if (had) box.querySelector('[aria-checked="true"]').focus({ preventScroll: true });
   put(part, w, on);
 }
 const at = part => switches.get(part)?.at;
-function paint(part, w, waits = null) {
+function paint(part, w) {
   const own = w.languages.find(l => l.id === w.at);
   set(named(part, 'choices'), 'aria-label', own.group ?? 'Language');
   for (const b of named(part, 'choices').children) {
     const on = b.dataset.to === w.at;
     set(b, 'aria-checked', on); set(b, 'tabindex', on ? 0 : -1);
-    if (b.dataset.to === waits) set(b, 'aria-busy', true); else b.removeAttribute('aria-busy');
+    if (b.dataset.to === w.waits) set(b, 'aria-busy', true); else b.removeAttribute('aria-busy');
   }
 }
 
@@ -5014,7 +5083,8 @@ function put(part, w, lang) {
       // an element with others in it keeps them: only its own first text changes
       const node = el.childElementCount ? [...el.childNodes].find(n => n.nodeType === 3 && n.data.trim()) ?? el.insertBefore(new Text(), el.firstChild) : null;
       if (node) { if (node.data !== text) node.data = text; } else if (el.textContent !== text) el.textContent = text;
-      if (other) { el.lang = other; el.dataset.tOther = ''; } else if (el.dataset.tOther !== undefined) { el.removeAttribute('lang'); delete el.dataset.tOther; }
+      // the lang that the page itself gave to the element comes back
+      if (other) { el.dataset.tOther ??= el.lang; el.lang = other; } else if (el.dataset.tOther !== undefined) { if (el.dataset.tOther) el.lang = el.dataset.tOther; else el.removeAttribute('lang'); delete el.dataset.tOther; }
     }
     for (const el of scope.querySelectorAll('[data-t-attr]')) for (const pair of el.dataset.tAttr.split(/\s+/).filter(Boolean)) {
       const cut = pair.indexOf(':'), name = pair.slice(0, cut), [text] = wordOf(pair.slice(cut + 1));
@@ -5035,22 +5105,36 @@ const BLOCKS = 'h1, h2, h3, h4, h5, h6, p, li, dt, dd, figure, img, pre, blockqu
 /** The way from a box to an element in it: an app that draws the page again gives other nodes in the same places. */
 const pathOf = (el, box) => { const path = []; for (let e = el; e && e !== box; e = e.parentNode) path.unshift([...e.parentNode.children].indexOf(e)); return path; };
 const follow = (path, box) => path.reduce((e, i) => e?.children[i] ?? null, box);
+/** What is on the screen at a place, also in a shadow root. */
+function deepest(x, y) { let at = document.elementFromPoint(x, y); while (at?.shadowRoot) { const in_ = at.shadowRoot.elementFromPoint(x, y); if (!in_ || in_ === at) break; at = in_; } return at; }
+/** The outermost element round this one, in the box, that is sticky or fixed. */
+function standing(el, box) { let bar = null; for (let e = el; e && e !== box && !isPage(e); e = up(e)) if (/sticky|fixed/.test(getComputedStyle(e).position)) bar = e; return bar; }
+/** Does it stand still now? A sticky bar goes with the text until it comes to its edge. */
+function stands(bar, from, to) {
+  if (!bar) return false;
+  const s = getComputedStyle(bar), r = bar.getBoundingClientRect();
+  return s.position === 'fixed' || s.top !== 'auto' && r.top <= from + parseFloat(s.top) + 1 || s.bottom !== 'auto' && r.bottom >= to - parseFloat(s.bottom) - 1;
+}
 /** Where a person reads in one box, as a function that brings the page back to it. */
 function place(part, box, scope, root) {
   const page = isPage(box), from = page ? 0 : box.getBoundingClientRect().top + box.clientTop, to = page ? innerHeight : from + box.clientHeight;
   if (box.scrollTop < 1) return () => { box.scrollTop = 0; };
-  // a bar that stands over the text hides what is under it
-  let bar = null;
-  for (let e = part; e && e !== box && !isPage(e); e = up(e)) if (/sticky|fixed/.test(getComputedStyle(e).position)) bar = e;
-  const cover = bar?.getBoundingClientRect(), top = cover && cover.top <= from + 1 && cover.bottom > from && cover.bottom < to && cover.width > cover.height ? cover.bottom : from;
-  const own = named(part, 'choices').getBoundingClientRect(), inside = box.contains(part) || page, fixed = !!bar;
+  // bars that stand over the text hide what is under them, and what stands still is no place to hold: it never moves
+  const mid = page ? innerWidth / 2 : box.getBoundingClientRect().left + box.clientWidth / 2;
+  let top = from;
+  for (let n = 0; n < 5; n++) {
+    const bar = standing(deepest(mid, top + 1), box), r = bar?.getBoundingClientRect();
+    if (!r || r.bottom <= top + 1 || r.bottom - from > (to - from) * 0.6) break;
+    top = r.bottom;
+  }
+  const own = named(part, 'choices').getBoundingClientRect(), inside = box.contains(part) || page, fixed = stands(standing(part, box), from, to);
   let el = null, r;
   // the switch itself, when it goes with the text: it stays under the finger
   if (inside && !fixed && own.bottom > top && own.top < to && own.height) { el = named(part, 'choices'); r = own; }
   else for (const one of scope.querySelectorAll(BLOCKS)) {
     if (part !== scope && part.contains(one) && !one.closest('[data-el="page"]')) continue;
     const o = one.getBoundingClientRect();
-    if (!o.height || o.bottom <= top + 1 || o.top >= to) continue;
+    if (!o.height || o.bottom <= top + 1 || o.top >= to || standing(one, box)) continue;
     // the first one that begins high in the view; or, in a long text, the one that fills it
     if (o.top >= top - 1) { if (o.top < top + (to - top) / 3 || !el) { el = one; r = o; } break; }
     el = one; r = o;
@@ -5070,14 +5154,17 @@ function places(part) {
   const root = part.getRootNode(), boxes = new Set([document.scrollingElement]);
   for (let e = el; e; e = up(e)) if (!isPage(e) && scrolls(e)) boxes.add(e);
   for (const e of scope.querySelectorAll('*')) if (e.scrollTop > 0 && scrolls(e)) boxes.add(e);
-  const all = [...boxes].map(box => [box, place(part, box, box === scope || !scope.contains(box) ? scope : box, root), box.style.overflowAnchor]);
+  // the inner boxes first: what is in them can change how high the outer one is
+  const deep = el => { let n = 0; for (let e = el; e; e = up(e)) n++; return n; };
+  const all = [...boxes].sort((a, b) => deep(b) - deep(a)).map(box => [box, place(part, box, box === scope || !scope.contains(box) ? scope : box, root)]);
   // some browsers hold a place too, and choose another one: only one hand moves the page
-  for (const [box] of all) box.style.overflowAnchor = 'none';
+  for (const [box] of all) { const one = anchors.get(box) ?? { was: box.style.overflowAnchor, n: 0 }; one.n++; anchors.set(box, one); box.style.overflowAnchor = 'none'; }
   return () => {
     for (const [box, back] of all) if (box.isConnected) back();
-    requestAnimationFrame(() => requestAnimationFrame(() => { for (const [box, , was] of all) box.style.overflowAnchor = was; }));
+    requestAnimationFrame(() => requestAnimationFrame(() => { for (const [box] of all) { const one = anchors.get(box); if (!one || --one.n) continue; box.style.overflowAnchor = one.was; anchors.delete(box); } }));
   };
 }
+const anchors = new Map(); // a box -> what it had before the first of the changes that hold it, and how many do
 
 // ---- the change ----
 /** Another language, as a tap does. A promise: true when the page is in it. */
@@ -5085,6 +5172,7 @@ async function change(part, lang, by = 'app') {
   const w = switches.get(part);
   if (!w.languages.some(l => l.id === lang)) throw new Error(`language: "${lang}" is not one of ${w.languages.map(l => l.id).join(', ')}`);
   const turn = ++w.turn;
+  w.waits = null;
   if (lang === w.at) { paint(part, w); return true; }
   const detail = { phase: 'change', lang, from: w.at, by }, from = w.at, live = () => switches.get(part) === w && turn === w.turn, back = places(part);
   let late = null;
@@ -5093,12 +5181,20 @@ async function change(part, lang, by = 'app') {
   if (!send(part, detail) || !live()) { back(); return false; }
   if (late) {
     back();
-    paint(part, w, lang);
-    let words;
-    try { words = await late; } catch { if (live()) { paint(part, w); tell(part, w, w.at); send(part, { phase: 'fail', lang, from, by }); } return false; }
-    if (!live()) return false;
-    const again = places(part);
-    if (typeof words === 'function') words(); else if (words && typeof words === 'object') w.words = { ...w.words, [lang]: words };
+    w.waits = lang;
+    paint(part, w);
+    let again = null;
+    try {
+      const words = await late;
+      if (!live()) return false;
+      again = places(part);
+      if (typeof words === 'function') words(); else if (words && typeof words === 'object') w.words = { ...w.words, [lang]: words };
+    } catch {
+      again?.();
+      if (live()) { w.waits = null; paint(part, w); tell(part, w, w.at); send(part, { phase: 'fail', lang, from, by }); }
+      return false;
+    }
+    w.waits = null;
     turnTo(part, w, lang, again);
   } else turnTo(part, w, lang, back);
   send(part, { phase: 'changed', lang, from, by });
@@ -5109,6 +5205,8 @@ function turnTo(part, w, lang, back) {
   w.at = lang;
   put(part, w, lang);
   paint(part, w);
+  // another switch for the same text, at the foot of the page, says the same
+  for (const other of root.querySelectorAll(`[data-part="${PART}"]`)) { const x = switches.get(other); if (x && x !== w && scopeOf(other).el === scopeOf(part).el && x.languages.some(l => l.id === lang)) { x.at = lang; x.waits = null; x.turn++; paint(other, x); } }
   if (had) named(part, 'choices').querySelector('[aria-checked="true"]').focus({ preventScroll: true });
   back();
   tell(part, w, lang);

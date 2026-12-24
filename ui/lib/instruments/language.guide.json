@@ -18,7 +18,7 @@
     {"name": "a switch for a title", "good": false, "markup": "language.bad-title.html", "why": "only the title is there in the second language, so after the tap a person reads the first one, and the page says it is the second"}
   ],
   "access": ["each language is said in its own voice, and which one is on", "after the change one short sentence in the new language, with its voice", "lang of the page is the language of the page, and a word that stayed in another one has its own", "the focus stays on the switch", "not tested: a person who uses it with a screen reader"],
-  "limits": ["little use yet: one public app has the case, with code of its own. So it is a trial", "the place is held by the line that begins highest in the view: with nodes that are drawn again it needs an id, or the same structure in both languages", "text in the shadow root of another part does not change: that part gets its words again from the app", "a page that is found by a search engine needs an address for each language: this part does not make one"],
+  "limits": ["little use yet: one public app has the case, with code of its own. So it is a trial", "the place is held by the line that begins highest in the view, under the bars that stand there: with nodes that are drawn again it needs an id, or the same structure in both languages", "text in the shadow root of another part does not change: that part gets its words again from the app", "a page that is found by a search engine needs an address for each language: this part does not make one"],
   "related": ["choice", "glossary"],
   "status": {"state": "trial", "since": "0e99c2b", "reviewed": null}
 }

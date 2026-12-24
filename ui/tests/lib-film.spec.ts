@@ -25,7 +25,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     const was = await frame(page), text = await page.locator('[data-el="text"]').boundingBox();
     expect(Math.abs(was.width / was.height - 16 / 9)).toBeLessThan(0.02);
     await play(page).click();
-    await expect(said(page)).toHaveText('The film plays from Films.');
+    await expect(said(page)).toHaveText("It plays from Films. If nothing shows, open it there.");
     expect(asked).toEqual(['http://films.test/embed/42?autoplay=1']);
     expect(await frame(page)).toEqual(was); expect(await film(page).boundingBox()).toEqual(was); expect(await page.locator('[data-el="text"]').boundingBox(), 'the text did not move').toEqual(text);
     await expect(film(page)).toHaveAttribute('title', 'How to tie it'); expect(await run(page, 'root.activeElement.tagName')).toBe('IFRAME');
@@ -44,7 +44,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     expect((await told(page)).at(-1)).toEqual({ phase: 'fail', why: 'offline' });
     await context.setOffline(false);
     await expect(said(page)).toHaveText('The network is back. Tap Play.'); await expect(film(page)).toHaveCount(0);
-    await play(page).click(); await expect(film(page)).toHaveCount(1); await expect(said(page)).toHaveText('The film plays from Films.');
+    await play(page).click(); await expect(film(page)).toHaveCount(1); await expect(said(page)).toHaveText("It plays from Films. If nothing shows, open it there.");
   });
 });
 test('a player that does not answer: after some seconds the words say so, and the still is there again', async ({ page }) => {

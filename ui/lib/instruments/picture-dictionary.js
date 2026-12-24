@@ -3,7 +3,7 @@
 //   fill(part, { groups: [{ id, name }], signs: [{ id, name, group, pictures: ['signs/turn-1.svg', 'signs/turn-2.svg'], looks: 'An arm that goes round', meaning: 'Turn back' }], words });
 //   part.addEventListener('partchange', e => { const { phase } = e.detail; … });      find: { text, left, ids }, go: { to }, open: { id, at, of, by }, close: { id }
 import { define, give, isOff, named, send, set } from '../core.js';
-import { arrows, bring, button, escapes, fits, hay, jump, line, make, mark, reads, said, say, scroller, strip, typed, typing, wordsOf } from './finder.js';
+import { arrows, awake, bring, button, escapes, fits, hay, jump, line, make, mark, reads, said, say, scroller, strip, typed, typing, wordsOf } from './finder.js';
 
 const PART = 'picture-dictionary', TYPING = 90, SWIPE = 48; // ms after the last letter; px that a finger goes to the side for the next one
 /** The English words. {n}, {all}, {text}, {name}, {at} and {of} are filled in; left, found and steps have the plural of the language. */
@@ -16,9 +16,9 @@ const bookOf = part => { const w = books.get(part); if (!w) throw new Error('pic
 
 /** The signs. The same call again with other data, or with another language, keeps the search, the place and the sign that is open. */
 export function fill(part, { groups = [], signs, lang, text, level = 3, words = {} }) {
-  const was = books.get(part), kept = was && topSign(part, was), held = was?.open;
-  typed(part);
-  const w = { part, words: { ...WORDS, ...words }, lang: lang ?? '', rule: new Intl.PluralRules(lang || undefined), number: new Intl.NumberFormat(lang || undefined), text: text ?? was?.text ?? '', open: null };
+  // what a person did comes before the data: the search, the place, the focus and the sign that is open
+  const was = books.get(part), kept = was && topSign(part, was), held = was?.open ?? null, at0 = part.getRootNode().activeElement, had = was && named(part, 'list').contains(at0) ? { sign: at0.dataset.sign, section: at0.closest('[data-section]')?.dataset.section } : null;
+  const w = { part, words: { ...WORDS, ...words }, lang: lang ?? '', rule: new Intl.PluralRules(lang || undefined), number: new Intl.NumberFormat(lang || undefined), text: was ? was.text : text ?? '', open: held };
   const all = groups.length ? groups.map(g => ({ id: String(g.id), name: g.name, lang: g.lang })) : [{ id: '', name: '' }], known = new Set(all.map(g => g.id)), twice = new Set();
   w.signs = signs.map(s => {
     const id = String(s.id ?? s.name), group = groups.length ? String(s.group) : '', pictures = [s.pictures ?? s.picture ?? []].flat();
@@ -34,11 +34,12 @@ export function fill(part, { groups = [], signs, lang, text, level = 3, words = 
   w.signs = w.sections.flatMap(g => g.rows); // the order of the page is the order of "next"
   books.set(part, w);
   if (w.lang) part.lang = w.lang;
-  head(w); list(w, level); look(w, w.text);
+  head(w, !was); list(w, level); look(w, w.text);
   const at = kept && w.signs.find(s => s.id === kept.id && !s.el.hidden);
   if (at) bring(part, at.el, kept.gap);
-  const again = held && w.signs.find(s => s.id === held);
-  if (again) view(w, again); else if (held) named(part, 'large').close();
+  if (had) (w.signs.find(s => s.id === had.sign && !s.el.hidden)?.button ?? (had.sign === undefined ? w.sections.find(s => s.id === had.section && s.n)?.el.querySelector('[data-heading]') : null) ?? named(part, 'search')).focus({ preventScroll: true });
+  const again = held !== null && w.signs.find(s => s.id === held);
+  if (again) view(w, again); else if (held !== null) named(part, 'large').close(); // its sign is gone
 }
 const plural = (w, forms, n, by = {}) => said(forms[w.rule.select(n)] ?? forms.other, { n: w.number.format(n), all: w.number.format(w.signs?.length ?? 0), ...by });
 /** A picture that does not come leaves its plate, and its name is under it. */
@@ -52,14 +53,14 @@ function picture(src, alt = '', now = false) {
 }
 const topSign = (part, w) => reads(part, w.signs);
 
-function head({ part, words, text }) {
+function head({ part, words, text }, first) {
   const input = named(part, 'search');
   input.type = 'search';
   input.autocomplete = 'off'; input.enterKeyHint = 'search'; input.spellcheck = false;
   input.placeholder = words.search;
   escapes(input, () => find(part, ''));
   set(input, 'aria-label', words.search);
-  if (input.value !== text) input.value = text;
+  if (first && input.value !== text) input.value = text;
   set(named(part, 'empty'), 'aria-label', words.empty);
   for (const name of ['before', 'after']) say(named(part, name).querySelector('[data-word]') ?? named(part, name).appendChild(make('span', { word: '' })), words[name]);
   set(named(part, 'close'), 'aria-label', words.close);
@@ -90,12 +91,13 @@ function look(w, text) {
     if (s.el.hidden !== !s.n) s.el.hidden = !s.n;
   }
   const box = named(part, 'list').lastElementChild;
-  box.hidden = !!left;
+  const none = !left && own.length > 0;
+  box.hidden = !none;
   say(box.querySelector('[data-all]'), plural(w, words.all, w.signs.length));
-  part.toggleAttribute('data-none', !left);
+  part.toggleAttribute('data-none', none);
   part.toggleAttribute('data-typed', !!text);
   named(part, 'empty').hidden = !text;
-  say(named(part, 'left'), !left && own.length ? said(words.none, { text: text.trim() }) : plural(w, own.length ? words.found : words.left, left));
+  say(named(part, 'left'), none ? said(words.none, { text: text.trim() }) : plural(w, own.length ? words.found : words.left, left));
   strip(part, w.sections.map(s => ({ id: s.id, name: s.name, lang: s.lang, n: s.n })), words);
 }
 function find(part, text) {
@@ -104,7 +106,7 @@ function find(part, text) {
   if (own.join() === w.found.join()) { w.text = text; named(part, 'empty').hidden = !text; part.toggleAttribute('data-typed', !!text); return true; }
   const ids = w.signs.filter(s => fits(s.own, own)).map(s => s.id), kept = own.length ? null : topSign(part, w);
   if (!send(part, { phase: 'find', text: text.trim(), left: ids.length, ids })) { if (books.get(part) === w) input.value = w.text; return false; }
-  if (books.get(part) !== w) return true;
+  if (books.get(part) !== w) { look(bookOf(part), text); return true; }
   look(w, text);
   const at = kept && w.signs.find(s => s.id === kept.id), box = named(part, 'list');
   if (at) bring(part, at.el, kept.gap); else if (box.scrollTop) box.scrollTop = 0; else if (box.getBoundingClientRect().top < line(part)) bring(part, box);
@@ -125,7 +127,9 @@ function view(w, sign) {
   stage.replaceChildren(...sign.pictures.map((src, i) => make('span', { plate: '' }, picture(src, of > 1 ? said(words.step, { at: i + 1, of }) + (i || !sign.looks ? '' : `. ${sign.looks}`) : sign.looks, true), of > 1 ? make('b', { number: '' }, w.number.format(i + 1)) : '')));
   for (const b of stage.querySelectorAll('[data-number]')) b.setAttribute('aria-hidden', 'true');
   // one live region: after "Next" a screen reader hears the name, what it means and where one is
-  named(part, 'about').replaceChildren(make('p', { name: '' }, sign.name), make('p', { meaning: '' }, sign.meaning), make('p', { place: '' }, said(words.place, { at: w.number.format(at + 1), of: w.number.format(list.length) }), w.sections.length > 1 ? make('span', { group: '' }, w.sections.find(s => s.id === sign.group).name) : ''));
+  // it is written only when it says something else, or it would be said again
+  const about = make('div', {}, make('p', { name: '' }, sign.name), make('p', { meaning: '' }, sign.meaning), make('p', { place: '' }, said(words.place, { at: w.number.format(at + 1), of: w.number.format(list.length) }), w.sections.length > 1 ? make('span', { group: '' }, w.sections.find(s => s.id === sign.group).name) : ''));
+  if (about.innerHTML !== named(part, 'about').innerHTML) named(part, 'about').replaceChildren(...about.childNodes);
   set(named(part, 'large'), 'aria-label', sign.name);
   set(named(part, 'before'), 'aria-disabled', at <= 0); set(named(part, 'after'), 'aria-disabled', at >= list.length - 1);
   // the two beside it are there before the tap
@@ -134,8 +138,11 @@ function view(w, sign) {
 function open(w, sign, by) {
   const all = shown(w), list = all.includes(sign) ? all : w.signs, large = named(w.part, 'large');
   if (by && !send(w.part, { phase: 'open', id: sign.id, at: list.indexOf(sign) + 1, of: list.length, by })) return false;
-  if (books.get(w.part) !== w) return false;
+  // a modal window that nobody sees would hold the whole page
+  if (books.get(w.part) !== w || !w.part.checkVisibility()) return false;
+  typed(w.part); // a search that waits comes when the window is closed
   view(w, sign);
+  if (large.open && !large.matches(':modal')) large.removeAttribute('open');
   if (!large.open) { large.showModal(); named(w.part, 'close').focus({ preventScroll: true }); }
   return true;
 }
@@ -143,7 +150,7 @@ function step(w, by, how) {
   const now = w.signs.find(s => s.id === w.open), all = shown(w), list = all.includes(now) ? all : w.signs, to = list[list.indexOf(now) + by];
   return !!to && open(w, to, how);
 }
-/** A sign in the large view, by the app: an address that names it. No event. */
+/** A sign in the large view, by the app: an address that names it. No event. false: it is not there, or the part cannot be seen. */
 export function show(part, id) { const w = bookOf(part), sign = w.signs.find(s => s.id === String(id)); return !!sign && open(w, sign); }
 /** A search by the app, with no event. */
 export function choose(part, text) { const w = bookOf(part); typed(part); named(part, 'search').value = text; look(w, text); }
@@ -169,21 +176,27 @@ function walk(e, part) {
 }
 /** A small picture comes into view with its name, under the head. */
 function into(part, el) {
-  const box = scroller(named(part, 'list'), true), r = el.getBoundingClientRect(), top = line(part), end = box === document.scrollingElement ? innerHeight : box.getBoundingClientRect().bottom;
+  const list = named(part, 'list'), box = list.scrollHeight > list.clientHeight + 1 ? list : scroller(part), r = el.getBoundingClientRect(), top = line(part), end = box === document.scrollingElement ? innerHeight : box.getBoundingClientRect().bottom;
   if (r.top < top + 8) bring(part, el, 8); else if (r.bottom > end - 8) bring(part, el, end - 8 - r.height - top);
 }
-let hold = null; // the finger on the large picture: { part, id, x, y, dx }
+let hold = null, down = null; // the finger on the large picture: { part, id, x, y, dx }; where a press began
 define(PART, {
   sync(part) {
     give(part, 'role', 'group');
     const data = named(part, 'data');
     if (data && !books.has(part) && named(part, 'list')) fill(part, JSON.parse(data.textContent));
+    if (!books.has(part)) return;
+    awake(part);
+    // a part that was moved in the page: its window is open, and no more over the page
+    const large = named(part, 'large');
+    if (large.open && !large.matches(':modal')) large.close();
   },
   on: {
     click(e) {
       const part = partOf(e), w = books.get(part), large = part && named(part, 'large');
       if (!part) return;
-      if (e.target === large) { const r = large.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) large.close(); return; }
+      // a press that began in the window and ended beside it is no tap beside it: a person marks a text, or draws the picture to the side
+      if (e.target === large) { if (down !== large) return; const r = large.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) large.close(); return; }
       const b = e.target.closest('button'), by = e.detail ? 'hand' : 'key';
       if (!b || isOff(b)) return;
       if (b.dataset.sign !== undefined) open(w, w.signs.find(s => s.button === b), by);
@@ -198,12 +211,15 @@ define(PART, {
       const part = partOf(e), w = books.get(part);
       if (!w || e.target !== named(part, 'large') || w.open === null) return;
       const sign = w.signs.find(s => s.id === w.open);
-      w.open = null; hold = null;
-      if (sign && !sign.el.hidden) { sign.button.focus({ preventScroll: true }); into(part, sign.button); }
-      send(part, { phase: 'close', id: sign?.id ?? null });
+      w.last = w.open; w.open = null; hold = null;
+      const id = sign?.id ?? w.last;
+      if (named(part, 'search').value !== w.text) find(part, named(part, 'search').value);
+      if (sign && !sign.el.hidden) { sign.button.focus({ preventScroll: true }); into(part, sign.button); } else named(part, 'search').focus({ preventScroll: true });
+      send(part, { phase: 'close', id });
     },
-    input(e) { const part = partOf(e); if (part && e.target === named(part, 'search') && !e.isComposing) typing(part, e.target, text => find(part, text), TYPING); },
-    compositionend(e) { const part = partOf(e); if (part && e.target === named(part, 'search')) typing(part, e.target, text => find(part, text), TYPING); },
+    // a sign that has the focus is in view, and not under the head
+    focusin(e) { const part = partOf(e), at = part && e.target.closest('[data-sign]'); if (at?.matches(':focus-visible')) into(part, at); },
+    input(e) { const part = partOf(e); if (part && e.target === named(part, 'search')) typing(part, e.target, text => find(part, text), TYPING); },
     keydown(e) {
       const part = partOf(e);
       if (!part || e.isComposing) return;
@@ -217,8 +233,10 @@ define(PART, {
     },
     pointerdown(e) {
       const part = partOf(e), stage = part && named(part, 'stage');
+      down = e.target;
       if (hold && e.pointerId !== hold.id) { hold.stage.style.removeProperty('--drag'); hold = null; return; } // two fingers make it larger
-      if (!stage?.contains(e.target) || !e.isPrimary || e.button) return;
+      // on a page that is made larger a finger looks round the picture
+      if (!stage?.contains(e.target) || !e.isPrimary || e.button || visualViewport?.scale > 1.01) return;
       hold = { part, stage, id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0 };
     },
     pointermove(e) {

@@ -19,7 +19,7 @@
     {"name": "a film that has to say it all", "good": false, "markup": "film.bad-alone.html", "why": "with no text a person with no network, or with no sound, has nothing"}
   ],
   "access": ["the button says the name and the length", "the focus goes into the film, and back to the button after Stop", "that the film is on its way, plays, or does not come is said", "the text is there with and without the film", "words under the film for one who does not hear are of the film: the library cannot add them", "not tested: a person who uses it with a screen reader"],
-  "limits": ["little use yet: one public app has the case, with code of its own. So it is a trial", "a player that shows a fault of its own in its frame cannot be read from here: the link to the page of the host is always there for that", "after the tap the other host knows that the film is seen", "before the script runs there is no film and no link: write the address in the text when that counts"],
+  "limits": ["little use yet: one public app has the case, with code of its own. So it is a trial", "a player that is refused, or shows a fault in its own frame, cannot be told from one that plays: so the words say what to do when nothing shows, and the link is always there", "after the tap the other host knows that the film is seen", "before the script runs there is no film and no link: write the address in the text when that counts"],
   "related": ["card", "disclosure", "picture-dictionary"],
   "status": {"state": "trial", "since": "0e99c2b", "reviewed": null}
 }

@@ -9,12 +9,14 @@ export const say = (el, text) => { if (el && el.textContent !== text) el.textCon
 
 // ---- the search ----
 const GAP = /[\s\-\u2010-\u2015'\u2019\u00b7.,;:/()]/u;
+// letters that are no letter with an accent for Unicode, and are one for a person who types; the vowel signs of Arabic go
+const ALIKE = { ß: 'ss', ø: 'o', ł: 'l', đ: 'd', ı: 'i', ς: 'σ', æ: 'ae', œ: 'oe' }, SIGNS = /[\u0300-\u036f\u064b-\u065f\u0670]/g;
 /** A text in small letters with no accents, and for each letter of it the place in the text that it comes from. `tight`: with no space and no hyphen, so "maegeri" finds "Mae geri". */
 export function fold(text, tight = false) {
   let out = ''; const from = [];
   let at = 0;
   for (const letter of String(text)) {
-    if (!tight || !GAP.test(letter)) for (const x of letter.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()) { out += x; for (let i = 0; i < x.length; i++) from.push(at); }
+    if (!tight || !GAP.test(letter)) for (const x of letter.normalize('NFKD').replace(SIGNS, '').toLowerCase().replace(/[ßøłđıςæœ]/g, x => ALIKE[x])) { out += x; for (let i = 0; i < x.length; i++) from.push(at); }
     at += letter.length;
   }
   return { out, from };
@@ -32,7 +34,7 @@ export function found(text, words, name = false) {
   for (const w of words) look(wide, w);
   if (!all.length && name && words.length) look(fold(text, true), words.join(''));
   // a mark takes with it the accent that stands behind its letter
-  for (const one of all) while (/[\u0300-\u036f]/.test(text[one[1]] ?? '')) one[1]++;
+  for (const one of all) while (text[one[1]]?.match(SIGNS)) one[1]++;
   all.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
   return all.reduce((sum, one) => { const last = sum.at(-1); if (last && one[0] <= last[1]) last[1] = Math.max(last[1], one[1]); else sum.push([...one]); return sum; }, []);
 }
@@ -49,26 +51,32 @@ export function mark(el, text, words, name) {
 // ---- what scrolls ----
 const up = el => el.assignedSlot ?? el.parentElement ?? el.getRootNode().host ?? null;
 const page = () => document.scrollingElement, isPage = el => el === document.body || el === document.documentElement;
-export function scroller(el, self = false) {
-  for (let at = self ? el : up(el); at && !isPage(at); at = up(at)) if (at.scrollHeight > at.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(at).overflowY)) return at;
+export function scroller(el) {
+  for (let at = el; at && !isPage(at); at = up(at)) if (at.scrollHeight > at.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(at).overflowY)) return at;
   return page();
 }
 const topOf = el => el.getBoundingClientRect().top;
+/** What scrolls the list: the list itself, in a place that has a height, also when all of it can be seen there; else a box round the part, or the page. */
+function boxOf(part) {
+  const list = named(part, 'list'), last = [...list.children].findLast(x => !x.hidden);
+  if (/auto|scroll/.test(getComputedStyle(list).overflowY) && list.clientHeight && (list.scrollHeight > list.clientHeight + 1 || last && list.getBoundingClientRect().bottom - last.getBoundingClientRect().bottom > parseFloat(getComputedStyle(list).paddingBottom) + 1)) return list;
+  return scroller(up(list));
+}
 /** The line on the screen from which a person reads the list: under the head, when the head stands over the list. */
 export function line(part) {
-  const list = named(part, 'list'), head = named(part, 'head'), box = scroller(list, true);
+  const list = named(part, 'list'), head = named(part, 'head'), box = boxOf(part);
   if (box === list) return topOf(list) + list.clientTop;
   const from = isPage(box) ? 0 : topOf(box) + box.clientTop, h = head.getBoundingClientRect(), l = list.getBoundingClientRect(), stuck = parseFloat(getComputedStyle(head).top) || 0;
-  return from + stuck + (h.right > l.left + 1 ? h.height : 0);
+  return from + (getComputedStyle(head).position === 'static' ? 0 : stuck) + (getComputedStyle(head).position !== 'static' && h.right > l.left + 1 && h.left < l.right - 1 ? h.height : 0);
 }
 /** An element comes to the line, at once: 200 terms that run past help nobody. */
-export function bring(part, el, gap = 0) { const box = scroller(named(part, 'list'), true), by = topOf(el) - line(part) - gap; if (Math.abs(by) > 0.5) box.scrollTo({ top: box.scrollTop + by, behavior: 'instant' }); }
+export function bring(part, el, gap = 0) { const box = boxOf(part), by = topOf(el) - line(part) - gap; if (Math.abs(by) > 0.5) box.scrollTo({ top: box.scrollTop + by, behavior: 'instant' }); }
 
 /** What a person reads now: the first of the elements that begins under the line; when none begins in view, the one that fills it. At the start of the list it is nothing: one is at its start, whatever comes there. */
 export function reads(part, all) {
   const from = line(part), first = named(part, 'list').querySelector('[data-section]:not([hidden])');
   if (!first || topOf(first) >= from - 1) return null;
-  const box = scroller(named(part, 'list'), true), end = box === page() ? innerHeight : box.getBoundingClientRect().bottom, seen = all.filter(x => !x.el.hidden && x.el.isConnected).map(x => ({ id: x.id, ...(({ top, bottom }) => ({ top, bottom }))(x.el.getBoundingClientRect()) })).filter(r => r.bottom > from + 1 && r.top < end).sort((a, b) => a.top - b.top);
+  const box = boxOf(part), end = box === page() ? innerHeight : box.getBoundingClientRect().bottom, seen = all.filter(x => !x.el.hidden && x.el.isConnected).map(x => ({ id: x.id, ...(({ top, bottom }) => ({ top, bottom }))(x.el.getBoundingClientRect()) })).filter(r => r.bottom > from + 1 && r.top < end).sort((a, b) => a.top - b.top);
   const one = seen.find(r => r.top >= from - 4) ?? seen[0];
   return one ? { id: one.id, gap: one.top - from } : null;
 }
@@ -94,13 +102,15 @@ export function strip(part, sections, words) {
   box.hidden = want.length < 2;
   // the button that had the focus can be gone now
   watch(part); spy(part);
-  if (had && !box.contains(part.getRootNode().activeElement)) box.querySelector('[tabindex="0"]')?.focus({ preventScroll: true });
+  if (had && (box.hidden || !box.contains(part.getRootNode().activeElement))) (box.hidden ? named(part, 'search') : box.querySelector('[tabindex="0"]') ?? named(part, 'search')).focus({ preventScroll: true });
 }
 /** The section that a person reads is on in the strip, and in view there. */
 export function spy(part) {
   const list = named(part, 'list'), items = itemsOf(part), s = strips.get(part);
-  if (!items.length || !part.isConnected) return;
-  const box = scroller(list, true), at = line(part) + 2, shown = [...list.children].filter(x => x.dataset.section && !x.hidden);
+  // one stop for the Tab key also when nobody can say yet where one reads: the part is not in the page, or in a panel that is closed
+  if (!items.length) return;
+  if (!s || !part.isConnected || !list.clientHeight) { if (!items.some(b => b.tabIndex === 0) || items.filter(b => b.tabIndex === 0).length > 1) rove(items, null); return; }
+  const box = boxOf(part), at = line(part) + 2, shown = [...list.children].filter(x => x.dataset.section && !x.hidden);
   less(part, box);
   if (s.pinned && (Math.abs(box.scrollTop - s.pinned.top) > 2 || !shown.some(x => x.dataset.section === s.pinned.id))) s.pinned = null;
   let on = shown[0];
@@ -131,25 +141,32 @@ export function jump(part, id, focus = true) {
   bring(part, to);
   const off = topOf(to) - line(part);
   if (off > 1) { room(part, Math.ceil(off)); bring(part, to); }
-  strips.get(part).pinned = { id, top: scroller(named(part, 'list'), true).scrollTop };
+  strips.get(part).pinned = { id, top: boxOf(part).scrollTop };
   if (focus) to.querySelector('[data-heading]')?.focus({ preventScroll: true });
   spy(part);
   return true;
 }
+const soon = part => { const s = strips.get(part); if (s) s.raf ||= requestAnimationFrame(() => { s.raf = 0; spy(part); }); };
+// a panel that opens, a list that gets another size
+const eyes = new ResizeObserver(all => { for (const { target } of all) { const part = target.closest('[data-finder]'); if (part) soon(part); } });
 /** The strip follows the hand that scrolls, one time in a frame. */
 function watch(part) {
-  if (strips.has(part)) return;
-  const s = { pinned: null, raf: 0 };
-  strips.set(part, s);
-  // a scroll does not go up, but it is heard on its way down: the list, a box round it and the page
-  const heard = e => {
-    if (!part.isConnected) return document.removeEventListener('scroll', heard, true);
-    if (e.target !== document && !e.composedPath().includes(named(part, 'list')) && !(e.target.contains?.(part) || e.target.contains?.(part.getRootNode().host))) return;
-    s.raf ||= requestAnimationFrame(() => { s.raf = 0; spy(part); });
-  };
-  document.addEventListener('scroll', heard, { capture: true, passive: true });
-  part.addEventListener('scroll', e => { if (e.target === named(part, 'list')) s.raf ||= requestAnimationFrame(() => { s.raf = 0; spy(part); }); }, { capture: true, passive: true });
+  if (strips.has(part) || !part.isConnected) return;
+  strips.set(part, { pinned: null, raf: 0 });
+  // a scroll does not go up, but it is heard on its way down: the list, a box round it, the page, also outside a shadow root
+  const list = named(part, 'list'), roots = [];
+  for (let at = part.getRootNode(); at; at = at.host?.getRootNode()) roots.push(at);
+  const stop = () => { for (const root of roots) root.removeEventListener('scroll', heard, true); eyes.unobserve(list); strips.delete(part); };
+  function heard(e) {
+    if (!part.isConnected) return stop();
+    for (let at = list; at; at = up(at)) if (at === e.target) return soon(part);
+    if (e.target === document) soon(part);
+  }
+  for (const root of roots) root.addEventListener('scroll', heard, { capture: true, passive: true });
+  eyes.observe(list);
 }
+/** A part that is in the page again, or for the first time. */
+export function awake(part) { watch(part); soon(part); }
 /** Arrows go from name to name in the strip; the strip is one stop for the Tab key. */
 export function arrows(e, part) {
   const at = e.target.closest?.('[data-to]');

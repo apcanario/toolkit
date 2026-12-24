@@ -7,7 +7,7 @@ import { define, give, isOff, named, send, set } from '../core.js';
 
 const PART = 'language';
 const switches = new WeakMap(); // part -> { languages, words, at, turn }
-const RTL = /^(ar|arc|ckb|dv|fa|he|ku-arab|nqo|pa-arab|ps|sd|syr|ug|ur|yi)(-|$)/i;
+const RTL = /^(?!.*-latn\b)(?:.*-(arab|hebr|thaa|syrc|nkoo)\b|(ar|arc|ckb|dv|fa|he|ku-arab|nqo|pa-arab|ps|sd|syr|ug|ur|yi)(-|$))/i;
 /** What changes: `page` in the part; or the whole page; or, for a switch in a shadow root, all that is in it. el: what has the lang; all: where the words are. */
 function scopeOf(part) {
   const page = named(part, 'page'), { host } = part.getRootNode();
@@ -24,10 +24,13 @@ export function best(ids, asked = [], kept = null) {
 
 /** The languages, the one that is on, and the words when the part writes them. The same call again keeps the one that is on. */
 export function fill(part, { languages, at, words = null }) {
-  const was = switches.get(part), known = languages.map(l => l.id), on = at ?? (known.includes(was?.at) ? was.at : null) ?? best(known, [scopeOf(part).el.lang]);
+  const was = switches.get(part), known = languages.map(l => l.id), on = (known.includes(was?.at) ? was.at : null) ?? at ?? best(known, [scopeOf(part).el.lang]);
   if (languages.length < 2) throw new Error('language: a switch has two languages or more');
   if (!known.includes(on)) throw new Error(`language: "${on}" is not one of ${known.join(', ')}`);
-  const w = { languages, words, at: on, turn: 0 }, box = named(part, 'choices');
+  // a change that waits for its words goes on; the words that came later stay
+  const w = was ?? { turn: 0, waits: null }, box = named(part, 'choices'), had = box.contains(part.getRootNode().activeElement);
+  if (w.waits && !known.includes(w.waits)) { w.turn++; w.waits = null; }
+  Object.assign(w, { languages, words: words && { ...w.words, ...words }, at: on });
   switches.set(part, w);
   give(box, 'role', 'radiogroup');
   box.replaceChildren(...languages.map(l => {
@@ -38,16 +41,17 @@ export function fill(part, { languages, at, words = null }) {
     return b;
   }));
   paint(part, w);
+  if (had) box.querySelector('[aria-checked="true"]').focus({ preventScroll: true });
   put(part, w, on);
 }
 export const at = part => switches.get(part)?.at;
-function paint(part, w, waits = null) {
+function paint(part, w) {
   const own = w.languages.find(l => l.id === w.at);
   set(named(part, 'choices'), 'aria-label', own.group ?? 'Language');
   for (const b of named(part, 'choices').children) {
     const on = b.dataset.to === w.at;
     set(b, 'aria-checked', on); set(b, 'tabindex', on ? 0 : -1);
-    if (b.dataset.to === waits) set(b, 'aria-busy', true); else b.removeAttribute('aria-busy');
+    if (b.dataset.to === w.waits) set(b, 'aria-busy', true); else b.removeAttribute('aria-busy');
   }
 }
 
@@ -63,7 +67,8 @@ function put(part, w, lang) {
       // an element with others in it keeps them: only its own first text changes
       const node = el.childElementCount ? [...el.childNodes].find(n => n.nodeType === 3 && n.data.trim()) ?? el.insertBefore(new Text(), el.firstChild) : null;
       if (node) { if (node.data !== text) node.data = text; } else if (el.textContent !== text) el.textContent = text;
-      if (other) { el.lang = other; el.dataset.tOther = ''; } else if (el.dataset.tOther !== undefined) { el.removeAttribute('lang'); delete el.dataset.tOther; }
+      // the lang that the page itself gave to the element comes back
+      if (other) { el.dataset.tOther ??= el.lang; el.lang = other; } else if (el.dataset.tOther !== undefined) { if (el.dataset.tOther) el.lang = el.dataset.tOther; else el.removeAttribute('lang'); delete el.dataset.tOther; }
     }
     for (const el of scope.querySelectorAll('[data-t-attr]')) for (const pair of el.dataset.tAttr.split(/\s+/).filter(Boolean)) {
       const cut = pair.indexOf(':'), name = pair.slice(0, cut), [text] = wordOf(pair.slice(cut + 1));
@@ -84,22 +89,36 @@ const BLOCKS = 'h1, h2, h3, h4, h5, h6, p, li, dt, dd, figure, img, pre, blockqu
 /** The way from a box to an element in it: an app that draws the page again gives other nodes in the same places. */
 const pathOf = (el, box) => { const path = []; for (let e = el; e && e !== box; e = e.parentNode) path.unshift([...e.parentNode.children].indexOf(e)); return path; };
 const follow = (path, box) => path.reduce((e, i) => e?.children[i] ?? null, box);
+/** What is on the screen at a place, also in a shadow root. */
+function deepest(x, y) { let at = document.elementFromPoint(x, y); while (at?.shadowRoot) { const in_ = at.shadowRoot.elementFromPoint(x, y); if (!in_ || in_ === at) break; at = in_; } return at; }
+/** The outermost element round this one, in the box, that is sticky or fixed. */
+function standing(el, box) { let bar = null; for (let e = el; e && e !== box && !isPage(e); e = up(e)) if (/sticky|fixed/.test(getComputedStyle(e).position)) bar = e; return bar; }
+/** Does it stand still now? A sticky bar goes with the text until it comes to its edge. */
+function stands(bar, from, to) {
+  if (!bar) return false;
+  const s = getComputedStyle(bar), r = bar.getBoundingClientRect();
+  return s.position === 'fixed' || s.top !== 'auto' && r.top <= from + parseFloat(s.top) + 1 || s.bottom !== 'auto' && r.bottom >= to - parseFloat(s.bottom) - 1;
+}
 /** Where a person reads in one box, as a function that brings the page back to it. */
 function place(part, box, scope, root) {
   const page = isPage(box), from = page ? 0 : box.getBoundingClientRect().top + box.clientTop, to = page ? innerHeight : from + box.clientHeight;
   if (box.scrollTop < 1) return () => { box.scrollTop = 0; };
-  // a bar that stands over the text hides what is under it
-  let bar = null;
-  for (let e = part; e && e !== box && !isPage(e); e = up(e)) if (/sticky|fixed/.test(getComputedStyle(e).position)) bar = e;
-  const cover = bar?.getBoundingClientRect(), top = cover && cover.top <= from + 1 && cover.bottom > from && cover.bottom < to && cover.width > cover.height ? cover.bottom : from;
-  const own = named(part, 'choices').getBoundingClientRect(), inside = box.contains(part) || page, fixed = !!bar;
+  // bars that stand over the text hide what is under them, and what stands still is no place to hold: it never moves
+  const mid = page ? innerWidth / 2 : box.getBoundingClientRect().left + box.clientWidth / 2;
+  let top = from;
+  for (let n = 0; n < 5; n++) {
+    const bar = standing(deepest(mid, top + 1), box), r = bar?.getBoundingClientRect();
+    if (!r || r.bottom <= top + 1 || r.bottom - from > (to - from) * 0.6) break;
+    top = r.bottom;
+  }
+  const own = named(part, 'choices').getBoundingClientRect(), inside = box.contains(part) || page, fixed = stands(standing(part, box), from, to);
   let el = null, r;
   // the switch itself, when it goes with the text: it stays under the finger
   if (inside && !fixed && own.bottom > top && own.top < to && own.height) { el = named(part, 'choices'); r = own; }
   else for (const one of scope.querySelectorAll(BLOCKS)) {
     if (part !== scope && part.contains(one) && !one.closest('[data-el="page"]')) continue;
     const o = one.getBoundingClientRect();
-    if (!o.height || o.bottom <= top + 1 || o.top >= to) continue;
+    if (!o.height || o.bottom <= top + 1 || o.top >= to || standing(one, box)) continue;
     // the first one that begins high in the view; or, in a long text, the one that fills it
     if (o.top >= top - 1) { if (o.top < top + (to - top) / 3 || !el) { el = one; r = o; } break; }
     el = one; r = o;
@@ -119,14 +138,17 @@ function places(part) {
   const root = part.getRootNode(), boxes = new Set([document.scrollingElement]);
   for (let e = el; e; e = up(e)) if (!isPage(e) && scrolls(e)) boxes.add(e);
   for (const e of scope.querySelectorAll('*')) if (e.scrollTop > 0 && scrolls(e)) boxes.add(e);
-  const all = [...boxes].map(box => [box, place(part, box, box === scope || !scope.contains(box) ? scope : box, root), box.style.overflowAnchor]);
+  // the inner boxes first: what is in them can change how high the outer one is
+  const deep = el => { let n = 0; for (let e = el; e; e = up(e)) n++; return n; };
+  const all = [...boxes].sort((a, b) => deep(b) - deep(a)).map(box => [box, place(part, box, box === scope || !scope.contains(box) ? scope : box, root)]);
   // some browsers hold a place too, and choose another one: only one hand moves the page
-  for (const [box] of all) box.style.overflowAnchor = 'none';
+  for (const [box] of all) { const one = anchors.get(box) ?? { was: box.style.overflowAnchor, n: 0 }; one.n++; anchors.set(box, one); box.style.overflowAnchor = 'none'; }
   return () => {
     for (const [box, back] of all) if (box.isConnected) back();
-    requestAnimationFrame(() => requestAnimationFrame(() => { for (const [box, , was] of all) box.style.overflowAnchor = was; }));
+    requestAnimationFrame(() => requestAnimationFrame(() => { for (const [box] of all) { const one = anchors.get(box); if (!one || --one.n) continue; box.style.overflowAnchor = one.was; anchors.delete(box); } }));
   };
 }
+const anchors = new Map(); // a box -> what it had before the first of the changes that hold it, and how many do
 
 // ---- the change ----
 /** Another language, as a tap does. A promise: true when the page is in it. */
@@ -134,6 +156,7 @@ export async function change(part, lang, by = 'app') {
   const w = switches.get(part);
   if (!w.languages.some(l => l.id === lang)) throw new Error(`language: "${lang}" is not one of ${w.languages.map(l => l.id).join(', ')}`);
   const turn = ++w.turn;
+  w.waits = null;
   if (lang === w.at) { paint(part, w); return true; }
   const detail = { phase: 'change', lang, from: w.at, by }, from = w.at, live = () => switches.get(part) === w && turn === w.turn, back = places(part);
   let late = null;
@@ -142,12 +165,20 @@ export async function change(part, lang, by = 'app') {
   if (!send(part, detail) || !live()) { back(); return false; }
   if (late) {
     back();
-    paint(part, w, lang);
-    let words;
-    try { words = await late; } catch { if (live()) { paint(part, w); tell(part, w, w.at); send(part, { phase: 'fail', lang, from, by }); } return false; }
-    if (!live()) return false;
-    const again = places(part);
-    if (typeof words === 'function') words(); else if (words && typeof words === 'object') w.words = { ...w.words, [lang]: words };
+    w.waits = lang;
+    paint(part, w);
+    let again = null;
+    try {
+      const words = await late;
+      if (!live()) return false;
+      again = places(part);
+      if (typeof words === 'function') words(); else if (words && typeof words === 'object') w.words = { ...w.words, [lang]: words };
+    } catch {
+      again?.();
+      if (live()) { w.waits = null; paint(part, w); tell(part, w, w.at); send(part, { phase: 'fail', lang, from, by }); }
+      return false;
+    }
+    w.waits = null;
     turnTo(part, w, lang, again);
   } else turnTo(part, w, lang, back);
   send(part, { phase: 'changed', lang, from, by });
@@ -158,6 +189,8 @@ function turnTo(part, w, lang, back) {
   w.at = lang;
   put(part, w, lang);
   paint(part, w);
+  // another switch for the same text, at the foot of the page, says the same
+  for (const other of root.querySelectorAll(`[data-part="${PART}"]`)) { const x = switches.get(other); if (x && x !== w && scopeOf(other).el === scopeOf(part).el && x.languages.some(l => l.id === lang)) { x.at = lang; x.waits = null; x.turn++; paint(other, x); } }
   if (had) named(part, 'choices').querySelector('[aria-checked="true"]').focus({ preventScroll: true });
   back();
   tell(part, w, lang);

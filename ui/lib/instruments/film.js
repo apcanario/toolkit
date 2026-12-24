@@ -10,7 +10,7 @@ const OWN = /\.(mp4|m4v|webm|mov|ogv)$/i;
 /** The English words. {name}, {host} and {length} are filled in. */
 export const WORDS = {
   play: 'Play', label: 'Play the film: {name}', stop: 'Stop', page: 'Open it at {host}',
-  rest: 'Plays from {host}. Nothing loads from there before you tap.', own: 'The film loads when you tap.', waits: 'The film is on its way.', plays: 'The film plays from {host}.', playsOwn: 'The film plays.',
+  rest: 'Plays from {host}. Nothing loads from there before you tap.', own: 'The film loads when you tap.', waits: 'The film is on its way.', plays: 'It plays from {host}. If nothing shows, open it there.', playsOwn: 'The film plays.',
   offline: 'There is no network. The film plays when it is back. The text is here.', back: 'The network is back. Tap Play.', late: 'The film does not come. Try it again, or open it at {host}.', lateOwn: 'The film does not come. Try it again.',
 };
 const films = new WeakMap(), playing = new Set(); // part -> { data, words, state, late }
@@ -18,7 +18,7 @@ const make = (tag, data = {}, ...inside) => { const el = document.createElement(
 const said = (text, by) => text.replace(/\{(\w+)\}/g, (_, k) => by[k] ?? '');
 const here = () => document.baseURI, addressOf = text => new URL(text, here());
 /** Does it come from the page itself? A picture inside the page (data:, blob:) does. */
-const isOwn = url => ['data:', 'blob:'].includes(url.protocol) || (url.protocol === 'file:' ? new URL(here()).protocol === 'file:' : url.origin === new URL(here()).origin);
+const isOwn = url => ['data:', 'blob:'].includes(url.protocol) || (url.protocol === 'file:' ? location.protocol === 'file:' : url.origin === location.origin);
 
 /** The film and its text. The same call again with other words, in another language, does not stop a film that plays. */
 export function fill(part, data) {
@@ -29,6 +29,8 @@ export function fill(part, data) {
   const page = data.page && addressOf(data.page);
   if (page && !/^https?:|^file:/.test(page.protocol)) throw new Error(`film: "${data.page}" is no address of a page`);
   const same = was && was.data.src === data.src, host = data.host ?? url.hostname.replace(/^www\./, '');
+  // the film that goes takes the focus with it, when that was on Stop or in the film
+  const had = was && !same && (was.holds || was.state === 'rest') && part.contains(part.getRootNode().activeElement) && !named(part, 'text').contains(part.getRootNode().activeElement);
   if (was && !same) out(part);
   const w = { data, url, page: page?.href, own: isOwn(url) && !data.host, host, words: { ...WORDS, ...data.words }, state: same ? was.state : 'rest', late: 0, holds: same ? was.holds : null };
   if (same) { clearTimeout(was.late); if (was.state === 'waits') wait(part, w); }
@@ -42,6 +44,8 @@ export function fill(part, data) {
     button.type = 'button';
     frame.replaceChildren(...still ? [picture(still.href)] : [], button);
   }
+  else if (still?.href !== was.still) { frame.querySelector('[data-still]')?.remove(); if (still) frame.prepend(picture(still.href)); }
+  w.still = still?.href;
   const button = frame.querySelector('[data-play]');
   write(button.querySelector('[data-word]'), w.words.play); write(button.querySelector('[data-length]'), data.length ?? '');
   set(button, 'aria-label', [said(w.words.label, { name: data.name }), data.length].filter(Boolean).join(', '));
@@ -52,8 +56,10 @@ export function fill(part, data) {
   write(stop, w.words.stop);
   link.hidden = !page;
   if (page) { link.href = page.href; write(link, said(w.words.page, { host })); }
-  if (data.text !== undefined || data.steps) named(part, 'text').replaceChildren(...[data.text ?? []].flat().map(t => make('p', {}, t)), ...data.steps ? [make('ol', { steps: '' }, ...data.steps.map(t => make('li', {}, t)))] : []);
+  w.wrote = data.text !== undefined || !!data.steps;
+  if (w.wrote || was?.wrote && !same) named(part, 'text').replaceChildren(...[data.text ?? []].flat().map(t => make('p', {}, t)), ...data.steps ? [make('ol', { steps: '' }, ...data.steps.map(t => make('li', {}, t)))] : []);
   show(part, w);
+  if (had) button.focus({ preventScroll: true });
 }
 const ratioOf = text => { const [w, h = 1] = String(text).split('/').map(Number); if (!(w > 0 && h > 0)) throw new Error(`film: "${text}" is no ratio: write 16 / 9`); return w / h; };
 const write = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
@@ -83,8 +89,10 @@ function start(part, by) {
   if (!w || w.holds) return false;
   if (!send(part, { phase: 'play', by }) || films.get(part) !== w) return false;
   if (!navigator.onLine && !['data:', 'blob:', 'file:'].includes(w.url.protocol)) { asked.add(part); to(part, w, 'offline'); send(part, { phase: 'fail', why: 'offline' }); return false; }
-  for (const other of playing) if (!other.isConnected) playing.delete(other); else if (other !== part) { out(other); show(other, films.get(other)); send(other, { phase: 'stop', by: 'other' }); }
-  const file = OWN.test(w.url.pathname) || w.data.file, film = document.createElement(file ? 'video' : 'iframe'), had = part.getRootNode().activeElement?.closest?.('[data-play]');
+  const at = part.getRootNode().activeElement, had = part.contains(at) && !!at.closest('[data-play]');
+  for (const other of [...playing]) if (other !== part) { back(other); if (other.isConnected) send(other, { phase: 'stop', by: 'other' }); }
+  if (films.get(part) !== w || w.holds) return false;
+  const file = OWN.test(w.url.pathname) || w.data.file, film = document.createElement(file ? 'video' : 'iframe');
   film.dataset.film = '';
   if (file) {
     Object.assign(film, { controls: true, autoplay: true, playsInline: true, src: w.url.href });
@@ -94,7 +102,7 @@ function start(part, by) {
   } else {
     const url = new URL(w.url);
     // the tap was for the film, so the player begins at once
-    if (url.protocol.startsWith('http') && !url.searchParams.has('autoplay')) url.searchParams.set('autoplay', '1');
+    if (url.protocol.startsWith('http') && !url.searchParams.has('autoplay')) url.search += `${url.search ? '&' : '?'}autoplay=1`;
     Object.assign(film, { title: w.data.name, allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture', referrerPolicy: 'strict-origin-when-cross-origin', src: url.href });
     film.addEventListener('load', () => came(part, film), { once: true });
   }
@@ -102,6 +110,8 @@ function start(part, by) {
   playing.add(part);
   wait(part, w);
   named(part, 'frame').append(film);
+  w.win = film.contentWindow;
+  leaves(part);
   to(part, w, 'waits');
   if (had) film.focus({ preventScroll: true });
   return true;
@@ -111,7 +121,7 @@ function came(part, film) { const w = films.get(part); if (w?.holds !== film) re
 function fail(part, film, why) {
   const w = films.get(part);
   if (w?.holds !== film) return;
-  const had = part.getRootNode().activeElement === film;
+  const had = part.contains(part.getRootNode().activeElement);
   out(part);
   to(part, w, why);
   if (had) named(part, 'frame').querySelector('[data-play]').focus({ preventScroll: true });
@@ -119,20 +129,26 @@ function fail(part, film, why) {
 }
 /** The film goes, and with it all that it holds of the other host; the still is there again. */
 function out(part) { const w = films.get(part); clearTimeout(w.late); w.holds?.remove(); w.holds = null; w.state = 'rest'; playing.delete(part); }
+/** The still again, with the focus on its button when it was on Stop or in the film. */
+function back(part) {
+  const had = part.contains(part.getRootNode().activeElement);
+  out(part); show(part, films.get(part));
+  if (had && part.isConnected) named(part, 'frame').querySelector('[data-play]').focus({ preventScroll: true });
+}
+// A part that leaves the page while its film plays: the browser would load the film again when it comes back, with no tap
+const watched = new WeakSet(), away = new MutationObserver(() => { for (const part of [...playing]) { const w = films.get(part); if (!part.isConnected || w.win && w.holds.contentWindow !== w.win) back(part); } });
+function leaves(part) { for (let at = part.getRootNode(); at; at = at.host?.getRootNode()) if (!watched.has(at)) { watched.add(at); away.observe(at, { childList: true, subtree: true }); } }
 export function stop(part, by = 'app') {
   const w = films.get(part);
   if (!w?.holds || !send(part, { phase: 'stop', by }) || films.get(part) !== w) return false;
-  const had = part.contains(part.getRootNode().activeElement);
-  out(part);
-  show(part, w);
-  if (had) named(part, 'frame').querySelector('[data-play]').focus({ preventScroll: true });
+  back(part);
   return true;
 }
 export const state = part => films.get(part)?.state;
 
 // the network that comes back says so on each film that asked for it; it plays nothing by itself
 const asked = new Set();
-addEventListener('online', () => { for (const part of asked) { const w = films.get(part); if (part.isConnected && w?.state === 'offline') to(part, w, 'back'); } asked.clear(); });
+addEventListener('online', () => { for (const part of asked) { const w = films.get(part); if (w?.state === 'offline') to(part, w, 'back'); } asked.clear(); });
 
 define(PART, {
   sync(part) {

@@ -29,7 +29,7 @@ test('all looks are there, and the page asks for nothing, also when each film pl
   page.on('request', r => { if (!/^(data|file|blob):/.test(r.url())) asked.push(r.url()); });
   await open(page);
   for (const kind of KINDS) expect(await page.locator(`.host[data-kind="${kind}"]:not([data-wide])`).evaluateAll(all => all.map(h => (h as HTMLElement).dataset.look))).toEqual(LOOKS);
-  for (const look of [LOOKS[0], LOOKS[13]]) { await STATES['film plays'](host(page, look, 'film')); await expect(host(page, look, 'film').locator('[data-el="said"]')).toContainText('The film plays'); }
+  for (const look of [LOOKS[0], LOOKS[13]]) { await STATES['film plays'](host(page, look, 'film')); await expect(host(page, look, 'film').locator('[data-el="said"]')).toContainText('It plays from'); }
   expect(asked).toEqual([]);
 });
 

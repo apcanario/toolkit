@@ -31,6 +31,8 @@
   [data-finder] [data-to] { justify-content: space-between; text-align: start; white-space: normal; }
   [data-finder] [data-el="list"] { padding: 6px 18px calc(18px + var(--finder-room, 0px)); }
 }
+/* a page at 400 %, or a phone on its side: the head goes with the page and leaves the view to the list */
+@media (max-height: 420px) { [data-finder] [data-el="head"] { position: static; } }
 @media print {
   [data-finder][data-part], [data-finder] > [data-el="box"], [data-finder] [data-el="list"] { display: block; height: auto; overflow: visible; }
   [data-finder] [data-el="head"] { display: none; }
