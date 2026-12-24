@@ -5,7 +5,7 @@
 - `ui/guide-check.mjs`: seven rules, each with a planted fault; a message names the file, the key and the repair. `ui/guide-known.json` holds the 16 parts with no guide yet, and can only get shorter. Rule 5, each example mounts, is `ui/tests/lib-guides.spec.ts`.
 - The guides of tabs and handpan. Their examples start themselves; the first one of the handpan makes a sound when it is copied.
 - `docs/plans/ds-1/guides.html`: the two guides beside their live part in two looks. It is a test page, not the site.
-- `ui/front-check.mjs` does not take a guide for a contract.
+- `ui/front-check.mjs` and `design/front.py` do not take a guide for a contract.
 - `portfolio/notes.md`: the record of the library since 22 December. A step that changes `ui/` adds its block.
 
 ## 2026-12-24 — Step I6: the step grid and the queued switch (no version)
