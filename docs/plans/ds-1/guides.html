@@ -413,7 +413,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 .form-line .field[aria-invalid="true"] { padding: 0 15.5px; }
 .form-area { height: 96px; padding-block: 11px; line-height: 1.4; resize: none; }
 .form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block: auto; } .form-keys > .pill { padding: 0 6px; }
-.form-quiet:not(:active) { background: none; border-color: transparent; } .form-quiet:not(:active)::before { opacity: 0; } .form-quiet { text-decoration: underline 1px; text-underline-offset: 5px; } .form-quiet[aria-busy="true"] { text-decoration: underline 2px dashed; }
+.form-quiet:not(:active) { background: none; border-color: transparent; } .form-quiet:not(:active)::before { opacity: 0; } .form-quiet { text-decoration: underline 1px; text-underline-offset: 5px; } .form-keys > [aria-busy="true"] { text-decoration: underline 2px dashed; text-underline-offset: 5px; }
 @media (hover: hover) { .form-quiet:hover:not(:active, :disabled) { text-decoration-thickness: 2.5px; } }</style>
 
 
@@ -659,7 +659,7 @@ background: var(--ground);
 @media (forced-colors: active) { .name, .huge { color: CanvasText; } }
 @media (prefers-reduced-motion: reduce) { .sheet[open], .toast:popover-open, .box::after, .tick[aria-checked="true"] .box::after, .t { transition: none; } }
 .form { gap: 13px; }
-.form-line .label { margin: 0 0 var(--space-line); }
+.form-line .label { margin: 0 0 var(--space-line); } .form-line .field[aria-invalid="true"] { padding-left: 18px; box-shadow: inset 10px 0 0 var(--shomen); }
 .form-area { height: 96px; padding-block: 11px; line-height: 1.4; resize: none; }
 .form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-gap); margin-block: auto; } .form-keys > .btn { min-height: 48px; padding: 0 6px; }
 .form-quiet:not(:active) { background: none; border-color: transparent; } .form-quiet { text-decoration: underline var(--line-width); text-underline-offset: 4px; }
@@ -1070,7 +1070,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 .form-line .field[aria-invalid="true"] { padding: 0 15.5px; }
 .form-area { height: 96px; padding-block: 11px; line-height: 1.4; resize: none; }
 .form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block: auto; } .form-keys > .pill { padding: 0 6px; }
-.form-quiet:not(:active) { background: none; border-color: transparent; } .form-quiet:not(:active)::before { opacity: 0; } .form-quiet { text-decoration: underline 1px; text-underline-offset: 5px; } .form-quiet[aria-busy="true"] { text-decoration: underline 2px dashed; }
+.form-quiet:not(:active) { background: none; border-color: transparent; } .form-quiet:not(:active)::before { opacity: 0; } .form-quiet { text-decoration: underline 1px; text-underline-offset: 5px; } .form-keys > [aria-busy="true"] { text-decoration: underline 2px dashed; text-underline-offset: 5px; }
 @media (hover: hover) { .form-quiet:hover:not(:active, :disabled) { text-decoration-thickness: 2.5px; } }
 .lagoon {
 --glass-of: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .34), rgba(255, 255, 255, .08) 55%, rgba(3, 40, 55, .14));
@@ -1342,7 +1342,7 @@ background: var(--ground);
 @media (forced-colors: active) { .name, .huge { color: CanvasText; } }
 @media (prefers-reduced-motion: reduce) { .sheet[open], .toast:popover-open, .box::after, .tick[aria-checked="true"] .box::after, .t { transition: none; } }
 .form { gap: 13px; }
-.form-line .label { margin: 0 0 var(--space-line); }
+.form-line .label { margin: 0 0 var(--space-line); } .form-line .field[aria-invalid="true"] { padding-left: 18px; box-shadow: inset 10px 0 0 var(--shomen); }
 .form-area { height: 96px; padding-block: 11px; line-height: 1.4; resize: none; }
 .form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-gap); margin-block: auto; } .form-keys > .btn { min-height: 48px; padding: 0 6px; }
 .form-quiet:not(:active) { background: none; border-color: transparent; } .form-quiet { text-decoration: underline var(--line-width); text-underline-offset: 4px; }
@@ -1472,6 +1472,7 @@ function noThrow(part, what) {
   drawnOn.add(part);
   const from = new Map(); // finger -> where it came down: one that only trembles still taps
   part.addEventListener('touchstart', e => { for (const t of e.changedTouches) from.set(t.identifier, t); }, { passive: true });
+  for (const end of ['touchend', 'touchcancel']) part.addEventListener(end, e => { for (const t of e.changedTouches) from.delete(t.identifier); }, { passive: true });
   part.addEventListener('touchmove', e => {
     const goes = [...e.changedTouches].some(t => { const at = from.get(t.identifier); return !at || Math.hypot(t.clientX - at.clientX, t.clientY - at.clientY) > 5; });
     if (goes && e.cancelable && e.target.closest(what)) e.preventDefault();

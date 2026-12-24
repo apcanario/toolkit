@@ -44,7 +44,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 :is(.fill, .line, .leaf, .cell, .state, .stepbar, .object):disabled, :is(.fill, .line, .stepbar, .object, .state)[aria-disabled="true"] { color: var(--off); background: transparent; border: 1px dashed var(--dim); cursor: default; }
 .tile [aria-busy="true"], .toast [aria-busy="true"], .drawer [aria-busy="true"] { cursor: progress; border: 1.5px dashed var(--fg); }
 :disabled .relief, [aria-disabled="true"] .relief { --c: var(--dim); }
-:is(button, summary, input):focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+:is(button, summary, input, textarea):focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (hover: hover) {
   .line:hover:not(:disabled, :active, [aria-pressed="true"], [aria-disabled="true"]) { background: var(--hover); border-color: var(--muted); }
   .fill:hover:not(:disabled, :active, [aria-disabled="true"]) { background: color-mix(in srgb, var(--c) 88%, var(--fg)); } .fill:hover .arrow { translate: 3px 0; }
@@ -284,5 +284,5 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 .form-line .box:read-only:not(:disabled) { border-color: var(--muted); }
 .box:not(.big)[aria-invalid="true"] { padding: 0 10px; border: 3px double var(--red); }
 .form-area { height: 96px; padding-block: 11px; line-height: 1.4; resize: none; }
-.form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block: auto; } .form-keys > button { min-height: 48px; } .form-keys > .fill { justify-content: center; }
+.form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block: auto; } .form-keys > button { min-height: 48px; } .form-keys > .fill { justify-content: center; } .form-keys > .fill[aria-busy="true"] { text-decoration: underline 2px dashed; text-underline-offset: 5px; } .form-line .box:disabled { border-style: solid; }
 .form-quiet:not(:active, :disabled, [aria-busy="true"]) { border-color: transparent; } .form-quiet { text-decoration: underline 1px; text-underline-offset: 5px; }

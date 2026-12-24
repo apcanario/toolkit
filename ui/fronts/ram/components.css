@@ -226,7 +226,7 @@ button { font: inherit; color: inherit; border-radius: var(--radius); cursor: po
 
 /* ---- Form: the input of the sheet at its normal size, in each state, and the other buttons. The quiet one has no box: its line under the word says that one can press it ---- */
 .form { gap: 13px; }
-.form-line .label { margin: 0 0 var(--space-line); }
+.form-line .label { margin: 0 0 var(--space-line); } .form-line .field[aria-invalid="true"] { padding-left: 18px; box-shadow: inset 10px 0 0 var(--shomen); }
 .form-area { height: 96px; padding-block: 11px; line-height: 1.4; resize: none; }
 .form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-gap); margin-block: auto; } .form-keys > .btn { min-height: 48px; padding: 0 6px; }
 .form-quiet:not(:active) { background: none; border-color: transparent; } .form-quiet { text-decoration: underline var(--line-width); text-underline-offset: 4px; }

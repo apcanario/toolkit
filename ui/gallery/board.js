@@ -94,6 +94,8 @@ export function dress(one, name) {
 export const sheets = name => [...ALWAYS, fronts[name].sheet];
 /** The sheets of an instrument in a look, or nothing when the look does not draw it. */
 export const worn = (name, part) => fronts[name].worn?.[part] && [PLAYED, ...sheets(name), fronts[name].worn[part]];
+/** Does a look draw this part, or this tile of the group "Form"? A look that is not here yet: nobody knows, so yes. */
+export const draws = (name, part) => !fronts[name].markup || !!fronts[name].markup[part];
 export const invented = name => !!fronts[name].invented;
 /** A root in another look. The live elements move to their new places; the focus and the caret stay. Nothing moves in the frame of the change: settled() ends that. */
 export function wear(root, cells, name) {

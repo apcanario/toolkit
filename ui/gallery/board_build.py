@@ -131,10 +131,12 @@ def read_played(front: Path, names: list) -> dict:
             for n in names if sheets[n]}
 
 
-def read_look(front: Path, parts: list, check: bool = True, played: list = ()) -> Look:
+def read_look(front: Path, parts: list, check: bool = True, played: list = (), form: list = ()) -> Look:
     tokens, app = tokens_css(front, check), tomllib.loads((front / "app.toml").read_text("utf-8"))
     faces, css = for_document((front / "components.css").read_text("utf-8"))
-    markup = {p: re.sub(r"\s*\n\s*", "", (front / "markup" / f"{p}.html").read_text("utf-8")) for p in parts}
+    # a look that draws no tile of the group "Form" has no group; one that draws a tile draws all
+    tiles = form if any((front / "markup" / f"{n}.html").exists() for n in form) else []
+    markup = {p: re.sub(r"\s*\n\s*", "", (front / "markup" / f"{p}.html").read_text("utf-8")) for p in [*parts, *tiles]}
     return Look(front.name, app["name"], front, app, small(tokens + css), small(faces), markup, three(tokens, json.loads((front / "roles.json").read_text("utf-8"))), front.parent.name == "concepts", read_played(front, played))
 
 
@@ -147,7 +149,7 @@ def read(ui: Path = UI, check: bool = True) -> Board:
         if twice := set(folders) & set(looks):
             raise SystemExit(f"a look has one folder: {', '.join(sorted(twice))} is in ui/fronts/ and in ui/concepts/")
         for n in [n for n in places if n in folders] + sorted(set(folders) - set(places)):
-            looks[n] = read_look(folders[n], [*order["parts"], *order.get("form", {})], check, order.get("instruments", []))
+            looks[n] = read_look(folders[n], order["parts"], check, order.get("instruments", []), order.get("form", {}))
     registered = re.findall(r"@property (--[\w-]+)", "".join(k.faces for k in looks.values()))
     if twice := {n for n in registered if registered.count(n) > 1}:
         raise SystemExit(f"@property is for the whole page: two front ends register {', '.join(sorted(twice))}")
@@ -201,12 +203,14 @@ def grid(board: Board, look: Look, styles: str, tag: str = "main") -> str:
 
 
 def form(board: Board, look: Look, styles: str) -> str:
-    """The group "Form", after the parts: a normal field in each state, and the other buttons. Nothing in it is a new part. Complete with no script, as the grid. `styles` as in grid()."""
-    if not board.form:
+    """The group "Form", after the parts: a normal field in each state, and the other buttons. Nothing in it is a new part. Complete with no script, as the grid. `styles` as in grid().
+    With no look that draws it there is no group; in one that does not it is hidden."""
+    if not any(set(board.form) & set(k.markup) for k in board.looks.values()):
         return ""
-    cells = "".join(f'<div data-item="{n}"><div data-cell="{n}">{board_still.dress(f["bare"], look.markup[n])}</div><slot name="{n}"></slot></div>' for n, f in board.form.items())
+    away = "" if set(board.form) <= set(look.markup) else " hidden"
+    cells = "".join(f'<div data-item="{n}"><div data-cell="{n}">{board_still.dress(f["bare"], look.markup.get(n, ""))}</div><slot name="{n}"></slot></div>' for n, f in board.form.items())
     names = "".join(f'<h3 class="cap" slot="{n}">{escape(f["word"])}</h3>' for n, f in board.form.items())
-    return (f'<section id="forms" aria-labelledby="forms-name"><header><h2 id="forms-name">Form</h2></header><div id="form" data-mode="{look.mode}">'
+    return (f'<section id="forms" aria-labelledby="forms-name"{away}><header><h2 id="forms-name">Form</h2></header><div id="form" data-mode="{look.mode}">'
             f'<template shadowrootmode="open">{styles}<div data-form>{cells}</div></template>{names}</div></section>')
 
 

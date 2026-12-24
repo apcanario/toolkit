@@ -1,5 +1,5 @@
 // The group "Form": the plain fields and buttons of the library, dressed as the grid is (board.js). Out of view a change of look costs nothing here: the group is dressed when it comes near.
-import { after, cellsOf, now, settled, wear } from './board.js';
+import { after, cellsOf, draws, now, settled, wear } from './board.js';
 import { mount } from './core.js';
 
 const host = document.getElementById('form'), root = host?.shadowRoot;
@@ -10,8 +10,11 @@ export const formTile = name => root?.querySelector(`[data-item="${name}"]`);
 if (root) {
   const cells = cellsOf(root);
   let on = root.querySelector('[data-look]').dataset.look, near = false;
+  const section = document.getElementById('forms');
   const show = () => {
-    if (!near) return;
+    section.hidden = !draws(now.theme, cells[0].part);
+    // behind the view of one part it follows too, so it is right when that view closes
+    if (!near && !now.part || section.hidden) return;
     host.dataset.mode = now.mode;
     if (on === now.theme) return;
     const theme = on = now.theme;

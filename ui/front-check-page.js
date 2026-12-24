@@ -70,8 +70,8 @@ const firstLine = (el, text, room) => { if (el.localName !== 'textarea') return 
 /** The rectangles of the words of `from`, each cut by what clips it. */
 function words(from = cell) {
   const out = [], walk = document.createTreeWalker(from, NodeFilter.SHOW_TEXT);
-  const add = (el, rects, text) => {
-    const s = getComputedStyle(el), size = parseFloat(s.fontSize);
+  const add = (el, rects, text, s = getComputedStyle(el)) => {
+    const size = parseFloat(s.fontSize);
     const clip = [...up(el)].filter(e => !el.matches('input') || e !== el).filter(e => getComputedStyle(e).overflowX !== 'visible' || getComputedStyle(e).overflowY !== 'visible').map(box);
     for (const r of rects) {
       let [l, t, right, b] = [r.x, r.y, r.x + r.w, r.y + r.h];
@@ -91,13 +91,14 @@ function words(from = cell) {
   for (const el of [...from.matches(ENTRY) ? [from] : [], ...from.querySelectorAll(ENTRY)]) {
     const text = el.type === 'password' && el.value ? '•'.repeat(el.value.length) : el.value || el.placeholder;
     if (!text || !seen(el)) continue;
-    const s = getComputedStyle(el), r = box(el), pad = side => parseFloat(s[`padding${side}`]) + parseFloat(s[`border${side}Width`]);
+    // a placeholder can have a face of its own
+    const s = getComputedStyle(el, el.value ? null : '::placeholder'), r = box(el), inner = getComputedStyle(el), pad = side => parseFloat(inner[`padding${side}`]) + parseFloat(inner[`border${side}Width`]);
     pen.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
   pen.fontStretch = STRETCH.reduce((a, b) => Math.abs(b[0] - parseFloat(s.fontStretch)) < Math.abs(a[0] - parseFloat(s.fontStretch)) ? b : a)[1];
   pen.letterSpacing = s.letterSpacing === 'normal' ? '0px' : s.letterSpacing;
     const room = r.w - pad('Left') - pad('Right'), wide = Math.min(room, el.type === 'date' ? pen.measureText(text).width * .8 : pen.measureText(firstLine(el, text, room)).width), free = room - wide;
     const at = { center: free / 2, right: free, end: free }[s.textAlign] ?? 0, high = parseFloat(s.fontSize) * 1.2, mid = r.y + pad('Top') + (el.localName === 'textarea' ? parseFloat(s.lineHeight) : r.h - pad('Top') - pad('Bottom')) / 2; // a text area begins at its top
-    add(el, [{ x: r.x + pad('Left') + at, y: mid - high / 2, w: wide, h: high }], text);
+    add(el, [{ x: r.x + pad('Left') + at, y: mid - high / 2, w: wide, h: high }], text, s);
   }
   return out;
 }
@@ -244,7 +245,7 @@ window.check = {
   about: id => about(targets[id].el),
   clear: id => clear(targets[id].el),
   // the places of all other targets, for a press that moves them
-  others: id => { const own = targets[id].el; return [...over().querySelectorAll(CONTROL)].filter(el => el !== own && !own.contains(el) && el.getClientRects().length && seen(el)).map(el => ({ name: nameOf(el), text: el.textContent.trim(), box: box(el) })); },
+  others: id => { const own = targets[id].el; return [...over().querySelectorAll(CONTROL)].filter(el => el !== own && !own.contains(el)).map(el => ({ shown: !!el.getClientRects().length && seen(el), name: nameOf(el), text: el.textContent.trim(), box: box(el) })); },
   view: name => { view = name; dressed(); },
   still: on => { still = on; dressed(); },
   words: () => words(over()).map(plain),

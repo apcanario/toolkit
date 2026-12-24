@@ -244,12 +244,21 @@ async function look(tab, job) {
   };
 
   // the frame of the focus and the words round it: both pictures have no words, so what is new in them is the frame
-  const cuts = async (clip, state, was, element) => {
-    const bare = await tab.view('bare', clip);
+  let area = tileClip; // the words of the whole tile, or of what lies open over it: a frame can be drawn far from its control
+  const cuts = async (state, was, element) => {
+    const bare = await tab.view('bare', area);
     for (const t of await tab.do('words')) {
       if (t.date) continue; // the browser puts a ground of its own behind the day, the month or the year that has the focus
-      const r = inClip({ ...t.ink, y: Math.max(t.ink.y, t.rect.y), h: Math.min(t.ink.y + t.ink.h, t.rect.y + t.rect.h) - Math.max(t.ink.y, t.rect.y) }, clip);
+      const r = inClip({ ...t.ink, y: Math.max(t.ink.y, t.rect.y), h: Math.min(t.ink.y + t.ink.h, t.rect.y + t.rect.h) - Math.max(t.ink.y, t.rect.y) }, area);
       if (r.w > 2 && r.h > 2 && crossed(bare, was, r) >= CUT) say('focus', `the focus frame cuts through "${t.text}"`, { state, element });
+    }
+  };
+  // what a press does to the other targets: `was` is where they were before it
+  const moved = async (id, was, state, element) => {
+    for (const [i, o] of (await tab.do('others', id)).entries()) {
+      const px = Math.max(...['x', 'y', 'w', 'h'].map(k => Math.abs(o.box[k] - was[i].box[k]))), what = `${o.name}${o.text ? ` "${o.text}"` : ''}`;
+      if (o.shown !== was[i].shown) say('press', `it ${o.shown ? 'shows' : 'hides'} ${what}: a press moves no other target`, { state, element });
+      else if (o.shown && px > MOVED) say('press', `it moves ${what} by ${Math.round(px)} px: a press moves no other target`, { state, element });
     }
   };
   // each control and row, in each state
@@ -257,7 +266,7 @@ async function look(tab, job) {
     for (const target of await tab.do('find')) {
       const { id, name } = target;
       await tab.do('clear', id);
-      const rest = await tab.do('about', id), clip = grow(rest.box, 12), still = await tab.shot(clip), empty = target.states.includes('focus') && await tab.view('bare', clip), places = await tab.do('others', id);
+      const rest = await tab.do('about', id), clip = grow(rest.box, 12), still = await tab.shot(clip), empty = target.states.includes('focus') && await tab.view('bare', area), places = await tab.do('others', id);
       await contrast(rest.text, clip, 'rest');
       await shapes(rest, still, clip, target, 'rest');
       for (const state of target.states) {
@@ -267,25 +276,23 @@ async function look(tab, job) {
         if (state === 'focus') {
           const r = change(img, still, whole(clip), FOCUS_AREA);
           if (r < SHAPE - ROUND) say('focus', changed(img, still, whole(clip)) < DRAWN ? 'no focus mark' : `the focus mark has ${said(r)}:1, not ${SHAPE}:1, or is smaller than 8 by 8 px`, { state, element: name });
-          await cuts(clip, state, empty, name);
+          await cuts(state, empty, name);
         } else if (changed(img, still, near(rest.box, clip, state === 'open' ? 0 : 3)) < DRAWN) say('state', state === 'empty' ? 'the words of a placeholder look like words that a person typed' : 'the paint is the same as at rest', { state, element: name });
-        if (['pressed', 'dragging'].includes(state)) for (const [i, o] of (await tab.do('others', id)).entries()) {
-          const px = Math.max(...['x', 'y', 'w', 'h'].map(k => Math.abs(o.box[k] - places[i].box[k])));
-          if (px > MOVED) say('press', `it moves ${o.name}${o.text ? ` "${o.text}"` : ''} by ${Math.round(px)} px: a press moves no other target`, { state, element: name });
-        }
+        if (['pressed', 'dragging'].includes(state)) await moved(id, places, state, name);
         if (!['disabled', 'at an end'].includes(state)) { await contrast(at.text, own, state); await shapes(at, img, own, target, state); }
         await tab.free();
         // the chosen one takes the focus and the pointer too
         if (['chosen', 'on', 'current'].includes(state) && target.states.includes('focus')) {
-          const bare = await tab.view('bare', clip);
+          const bare = await tab.view('bare', area);
           await tab.do('apply', id, 'focus');
-          await cuts(clip, `${state}, focus`, bare, name);
+          await cuts(`${state}, focus`, bare, name);
           const r = change(await tab.shot(clip), img, whole(clip), FOCUS_AREA);
           if (r < SHAPE - ROUND) say('focus', `no focus mark of ${SHAPE}:1 on the one that is ${state}`, { state: `${state}, focus`, element: name });
           await tab.do('clear', id); await tab.do('apply', id, state);
           await tab.force(id, 'hover');
           await contrast((await tab.do('about', id)).text, clip, `${state}, hover`);
           await tab.free();
+          if (target.states.includes('pressed')) { const at = await tab.do('others', id); await tab.force(id, 'pressed'); await moved(id, at, `${state}, pressed`, name); await tab.free(); }
         }
         await tab.do('clear', id);
       }
@@ -319,6 +326,7 @@ async function look(tab, job) {
     if (shown) {
       await contrast(await tab.do('words'), grow(box, 0), 'open');
       for (const f of await tab.do('hits')) say('hit size', f.reason, { state: 'open', element: f.name });
+      area = all;
       await states();
     }
   }

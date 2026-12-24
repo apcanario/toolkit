@@ -231,7 +231,7 @@ flex: 1; display: grid; grid-template: auto minmax(0, 1fr) 44px / 1fr auto; alig
 .range:active:not(:disabled)::-moz-range-thumb { outline: 1px solid var(--tx); outline-offset: 4px; }
 .range:disabled { opacity: var(--dim); cursor: default; }
 .tab { padding: 0 2px; font-size: clamp(11px, 5cqw, 14px); letter-spacing: .06em; }
-.tab:active:not(:disabled, [aria-selected="true"]) { color: var(--tx); border-color: var(--tx); background: color-mix(in srgb, var(--tx) 14%, var(--bg)); box-shadow: none; }
+:is(.tab, .mini):active:not(:disabled, [aria-selected="true"], [aria-pressed="true"]) { color: var(--tx); border-color: var(--tx); background: color-mix(in srgb, var(--tx) 14%, var(--bg)); box-shadow: none; }
 .view { position: relative; flex: 1; min-height: 0; margin: -8px -8px 0; padding: 8px 10px; overflow: hidden; border-bottom: 1px solid var(--rule); background: radial-gradient(80% 90% at 90% 90%, color-mix(in srgb, var(--c) var(--cloud), transparent), transparent); }
 .view .radar { position: absolute; left: 50%; bottom: 0; width: 150px; translate: -50% 50%; }
 .view > :is(.name, .say) { position: relative; }
@@ -925,7 +925,7 @@ background: var(--ground);
 @media (forced-colors: active) { .name, .huge { color: CanvasText; } }
 @media (prefers-reduced-motion: reduce) { .sheet[open], .toast:popover-open, .box::after, .tick[aria-checked="true"] .box::after, .t { transition: none; } }
 .form { gap: 13px; }
-.form-line .label { margin: 0 0 var(--space-line); }
+.form-line .label { margin: 0 0 var(--space-line); } .form-line .field[aria-invalid="true"] { padding-left: 18px; box-shadow: inset 10px 0 0 var(--shomen); }
 .form-area { height: 96px; padding-block: 11px; line-height: 1.4; resize: none; }
 .form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-gap); margin-block: auto; } .form-keys > .btn { min-height: 48px; padding: 0 6px; }
 .form-quiet:not(:active) { background: none; border-color: transparent; } .form-quiet { text-decoration: underline var(--line-width); text-underline-offset: 4px; }
@@ -1385,7 +1385,7 @@ flex: 1; display: grid; grid-template: auto minmax(0, 1fr) 44px / 1fr auto; alig
 .range:active:not(:disabled)::-moz-range-thumb { outline: 1px solid var(--tx); outline-offset: 4px; }
 .range:disabled { opacity: var(--dim); cursor: default; }
 .tab { padding: 0 2px; font-size: clamp(11px, 5cqw, 14px); letter-spacing: .06em; }
-.tab:active:not(:disabled, [aria-selected="true"]) { color: var(--tx); border-color: var(--tx); background: color-mix(in srgb, var(--tx) 14%, var(--bg)); box-shadow: none; }
+:is(.tab, .mini):active:not(:disabled, [aria-selected="true"], [aria-pressed="true"]) { color: var(--tx); border-color: var(--tx); background: color-mix(in srgb, var(--tx) 14%, var(--bg)); box-shadow: none; }
 .view { position: relative; flex: 1; min-height: 0; margin: -8px -8px 0; padding: 8px 10px; overflow: hidden; border-bottom: 1px solid var(--rule); background: radial-gradient(80% 90% at 90% 90%, color-mix(in srgb, var(--c) var(--cloud), transparent), transparent); }
 .view .radar { position: absolute; left: 50%; bottom: 0; width: 150px; translate: -50% 50%; }
 .view > :is(.name, .say) { position: relative; }
@@ -2079,7 +2079,7 @@ background: var(--ground);
 @media (forced-colors: active) { .name, .huge { color: CanvasText; } }
 @media (prefers-reduced-motion: reduce) { .sheet[open], .toast:popover-open, .box::after, .tick[aria-checked="true"] .box::after, .t { transition: none; } }
 .form { gap: 13px; }
-.form-line .label { margin: 0 0 var(--space-line); }
+.form-line .label { margin: 0 0 var(--space-line); } .form-line .field[aria-invalid="true"] { padding-left: 18px; box-shadow: inset 10px 0 0 var(--shomen); }
 .form-area { height: 96px; padding-block: 11px; line-height: 1.4; resize: none; }
 .form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-gap); margin-block: auto; } .form-keys > .btn { min-height: 48px; padding: 0 6px; }
 .form-quiet:not(:active) { background: none; border-color: transparent; } .form-quiet { text-decoration: underline var(--line-width); text-underline-offset: 4px; }
@@ -2401,6 +2401,7 @@ function noThrow(part, what) {
   drawnOn.add(part);
   const from = new Map(); // finger -> where it came down: one that only trembles still taps
   part.addEventListener('touchstart', e => { for (const t of e.changedTouches) from.set(t.identifier, t); }, { passive: true });
+  for (const end of ['touchend', 'touchcancel']) part.addEventListener(end, e => { for (const t of e.changedTouches) from.delete(t.identifier); }, { passive: true });
   part.addEventListener('touchmove', e => {
     const goes = [...e.changedTouches].some(t => { const at = from.get(t.identifier); return !at || Math.hypot(t.clientX - at.clientX, t.clientY - at.clientY) > 5; });
     if (goes && e.cancelable && e.target.closest(what)) e.preventDefault();

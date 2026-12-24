@@ -59,8 +59,11 @@ const PLANTED: [string, string, Change[], string[], RegExp][] = [
   ['no focus mark', 'choice', [css('.b:focus-visible, ', '.b:focus-visible { outline: 0; } ')], ['focus / choice / focus', 'focus / choice / chosen, focus'], /no focus mark/],
   ['a weak focus mark', 'slider', [css('.range:focus-visible, ', ''), css(null, '.range:focus-visible { outline: 3px solid var(--soft); }')], ['focus / slider / focus'], /1\.\d:1, not 3:1/],
   ['a focus frame through the name of the field', 'field', [css(null, '.in:focus-visible { outline-offset: 7px; }')], ['focus / field / focus'], /cuts through "Day"/],
-  ['a press that pushes the next buttons down', 'button', [css(null, '.b:active ~ .b { translate: 0 6px; }')], ['press / button / pressed'], /moves button\.b "Repeat" by 6 px/],
-  ['a press that makes its own button higher and so moves the others', 'button', [css(null, '.b:active { min-height: 60px; }')], ['press / button / pressed'], /a press moves no other target/],
+  ['a press that pushes the next buttons down', 'button', [css(null, '.b:active ~ .b { translate: 0 6px; }')], ['press / button / pressed', 'press / button / on, pressed'], /moves button\.b "Repeat" by 6 px/],
+  ['a press that makes its own button higher and so moves the others', 'button', [css(null, '.b:active { min-height: 60px; }')], ['press / button / pressed', 'press / button / on, pressed'], /a press moves no other target/],
+  ['a press that hides the next button', 'button', [css(null, '.b:active + .line + .b, .b:active + .b { visibility: hidden; }')], ['press / button / pressed', 'press / button / on, pressed'], /it hides button\.b/],
+  ['a press on the chosen one that moves its neighbours', 'tabs', [css(null, '.b[aria-selected="true"]:active ~ .b { translate: 9px 0; }')], ['press / tabs / chosen, pressed'], /by 9 px/],
+  ['a focus frame far from its control, through a word', 'slider', [css(null, '.sheet-of:has(.range:focus-visible) label { box-shadow: 0 0 0 0; background: linear-gradient(var(--mark), var(--mark)) 0 50% / 100% 3px no-repeat; }')], ['focus / slider / focus'], /cuts through "Background"/],
   ['one mode for all', 'card,row', [['design/tokens.json', '"set": "dark"', '"set": "light"']], ['mode'], /one mode is missing/],
   ['one part with fixed colours', 'card,row', [css('.c { display: grid;', '.sheet-of:has(.c) { background: #fff; } .c { --soft: #eee; color: #111; display: grid;')], ['mode / card / mode'], /one mode is not drawn/],
   // motion

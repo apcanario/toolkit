@@ -3,8 +3,8 @@
  "parts": 12,
  "libraries": 1,
  "library": {
-  "lines": 425,
-  "kB": 25.7
+  "lines": 426,
+  "kB": 25.9
  },
  "fronts": {
   "esc": {
@@ -12,7 +12,7 @@
    "fonts_kB": 91.1
   },
   "ram": {
-   "kB": 30.8,
+   "kB": 30.9,
    "fonts_kB": 41.1
   },
   "wado": {
@@ -24,11 +24,11 @@
    "fonts_kB": 33.2
   },
   "academy": {
-   "kB": 77.1,
+   "kB": 77.3,
    "fonts_kB": 61.6
   },
   "rstr": {
-   "kB": 50.6,
+   "kB": 50.7,
    "fonts_kB": 84.8
   },
   "rlx": {
@@ -52,7 +52,7 @@
    "fonts_kB": 22.6
   },
   "fantasy": {
-   "kB": 251.9,
+   "kB": 252.0,
    "fonts_kB": 14.6
   },
   "scifi": {
@@ -60,7 +60,7 @@
    "fonts_kB": 46.7
   },
   "eightbit": {
-   "kB": 76.1,
+   "kB": 76.3,
    "fonts_kB": 5.5
   }
  },

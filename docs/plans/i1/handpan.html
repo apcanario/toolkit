@@ -428,7 +428,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 .form-line .field[aria-invalid="true"] { padding: 0 15.5px; }
 .form-area { height: 96px; padding-block: 11px; line-height: 1.4; resize: none; }
 .form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block: auto; } .form-keys > .pill { padding: 0 6px; }
-.form-quiet:not(:active) { background: none; border-color: transparent; } .form-quiet:not(:active)::before { opacity: 0; } .form-quiet { text-decoration: underline 1px; text-underline-offset: 5px; } .form-quiet[aria-busy="true"] { text-decoration: underline 2px dashed; }
+.form-quiet:not(:active) { background: none; border-color: transparent; } .form-quiet:not(:active)::before { opacity: 0; } .form-quiet { text-decoration: underline 1px; text-underline-offset: 5px; } .form-keys > [aria-busy="true"] { text-decoration: underline 2px dashed; text-underline-offset: 5px; }
 @media (hover: hover) { .form-quiet:hover:not(:active, :disabled) { text-decoration-thickness: 2.5px; } }
 .lagoon {
 --glass-of: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .34), rgba(255, 255, 255, .08) 55%, rgba(3, 40, 55, .14));
@@ -1059,7 +1059,7 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 .form { gap: 13px; padding: 16px; }
 .form-line { display: grid; gap: 5px; } .form-line > .hint { padding-left: 4px; }
 .form-area { height: 96px; padding-block: 11px; line-height: 1.4; resize: none; }
-.form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-block: auto; } .form-keys > button { min-height: 48px; } .form-keys > .main { padding: 0 6px; letter-spacing: .08em; }
+.form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-block: auto; } .form-keys > button { min-height: 48px; } .form-keys > .main { padding: 0 6px; letter-spacing: .08em; } .form-line .field:disabled { border-style: solid; border-color: var(--off); }
 .form-quiet { text-decoration: underline 1.5px; text-underline-offset: 4px; } .form-quiet:not(:active, :hover, [aria-busy="true"]) { background: none; }
 .bed { background: var(--plate); --sheet: var(--swiss-paper); --type: var(--swiss-ink); --disk: var(--swiss-blue); --second: var(--swiss-red); --middle: var(--swiss-ink); --on-disk: var(--swiss-paper); --on-middle: var(--swiss-paper); }
 :host([data-mode="dark"]) .bed { --sheet: var(--klein); --type: var(--klein-ink); --disk: var(--klein-ink); --second: var(--klein-acid); --middle: var(--klein-acid); --on-disk: var(--klein); --on-middle: var(--klein); }
@@ -1228,9 +1228,9 @@ h2, h3 { font: inherit; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } .cover, .strip, .cover::backdrop { translate: none; transition: opacity var(--quick), display var(--quick) allow-discrete, overlay var(--quick) allow-discrete !important; } .cover:not([open]), .strip:not(:popover-open) { opacity: 0; } }
 .page > .form { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px var(--edge); font-size: 16px; }
 .form-line { display: grid; gap: 2px; }
-.form .write { height: 48px; padding: 0; border-bottom: var(--bar) solid var(--ink); font-size: 17px; letter-spacing: inherit; } .form .write:is(:focus-visible, :read-only:focus-visible) { border-bottom-width: 10px; outline: 1px solid transparent; outline-offset: -1px; }
+.form .write { height: 48px; padding: 0; border-bottom: var(--bar) solid var(--ink); font-size: 17px; letter-spacing: inherit; } .form .write:focus-visible { box-shadow: inset 0 -5px 0 var(--ink); outline: 1px solid transparent; outline-offset: -1px; }
 .write::placeholder { color: color-mix(in srgb, currentColor 62%, var(--paper)); opacity: 1; }
-.write[aria-invalid="true"] { text-decoration: line-through 3px; } .write:read-only:not(:disabled) { border-bottom-width: 2px; } .write:disabled { color: var(--thin); border-color: var(--thin); }
+.form .write[aria-invalid="true"] { border-bottom: 10px double; } .write:read-only:not(:disabled) { border-bottom-width: 2px; } .write:disabled { color: var(--thin); border-color: var(--thin); }
 @media (hover: hover) { .form .write:hover:not(:focus, :disabled) { border-bottom-color: var(--hand); } }
 .form-wrong { justify-self: start; margin-top: 6px; padding: 5px 10px 6px; background: var(--ink); color: var(--paper); }
 .form .form-area { height: 88px; padding: 10px 0; line-height: 1.35; resize: none; }
@@ -1289,6 +1289,7 @@ function noThrow(part, what) {
   drawnOn.add(part);
   const from = new Map(); // finger -> where it came down: one that only trembles still taps
   part.addEventListener('touchstart', e => { for (const t of e.changedTouches) from.set(t.identifier, t); }, { passive: true });
+  for (const end of ['touchend', 'touchcancel']) part.addEventListener(end, e => { for (const t of e.changedTouches) from.delete(t.identifier); }, { passive: true });
   part.addEventListener('touchmove', e => {
     const goes = [...e.changedTouches].some(t => { const at = from.get(t.identifier); return !at || Math.hypot(t.clientX - at.clientX, t.clientY - at.clientY) > 5; });
     if (goes && e.cancelable && e.target.closest(what)) e.preventDefault();

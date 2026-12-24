@@ -1,7 +1,7 @@
 // One part in all looks beside each other: a tap on the name of a part. The tiles are copies of the live part, each in a shadow root of its
 // own with the sheets of its look and the library on it, all in one mode. A tap on the name of a look opens the board in that look.
 import { mount } from './core.js';
-import { after, asked, cellsOf, dress, invented, load, lock, now, sheets, stay, want, worn } from './board.js';
+import { after, asked, cellsOf, draws, dress, invented, load, lock, now, sheets, stay, want, worn } from './board.js';
 import { formOf, formTile } from './board_form.js';
 import { cellOf, cut, draw, isPlayed, listen, tileOf } from './board_instruments.js';
 
@@ -34,7 +34,7 @@ if (view) {
       box.replaceChildren();
       root.replaceChildren();
       const played = isPlayed(part), copy = (played ? cellOf(part) : formOf(part) ?? host.shadowRoot.querySelector(`[data-cell="${part}"]`)).cloneNode(true);
-      if (played && !worn(look, part)) return one.item.remove();
+      if (played ? !worn(look, part) : !draws(look, part)) return one.item.remove();
       for (const sheet of copy.querySelectorAll('dialog')) sheet.removeAttribute('open');
       root.append(copy);
       cut(root, [...played ? worn(look, part) : sheets(look), ONE]);

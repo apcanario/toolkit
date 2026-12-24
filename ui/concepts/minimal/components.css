@@ -167,9 +167,9 @@ h2, h3 { font: inherit; }
 /* ---- Form: the input of the sheet at its normal size, in each state, and the other buttons. The quiet one has no box: its line under the word says that one can press it ---- */
 .page > .form { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px var(--edge); font-size: 16px; }
 .form-line { display: grid; gap: 2px; }
-.form .write { height: 48px; padding: 0; border-bottom: var(--bar) solid var(--ink); font-size: 17px; letter-spacing: inherit; } .form .write:is(:focus-visible, :read-only:focus-visible) { border-bottom-width: 10px; outline: 1px solid transparent; outline-offset: -1px; }
+.form .write { height: 48px; padding: 0; border-bottom: var(--bar) solid var(--ink); font-size: 17px; letter-spacing: inherit; } .form .write:focus-visible { box-shadow: inset 0 -5px 0 var(--ink); outline: 1px solid transparent; outline-offset: -1px; }
 .write::placeholder { color: color-mix(in srgb, currentColor 62%, var(--paper)); opacity: 1; }
-.write[aria-invalid="true"] { text-decoration: line-through 3px; } .write:read-only:not(:disabled) { border-bottom-width: 2px; } .write:disabled { color: var(--thin); border-color: var(--thin); }
+.form .write[aria-invalid="true"] { border-bottom: 10px double; } .write:read-only:not(:disabled) { border-bottom-width: 2px; } .write:disabled { color: var(--thin); border-color: var(--thin); }
 @media (hover: hover) { .form .write:hover:not(:focus, :disabled) { border-bottom-color: var(--hand); } }
 .form-wrong { justify-self: start; margin-top: 6px; padding: 5px 10px 6px; background: var(--ink); color: var(--paper); }
 .form .form-area { height: 88px; padding: 10px 0; line-height: 1.35; resize: none; }
