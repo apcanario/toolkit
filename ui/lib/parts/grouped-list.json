@@ -1,0 +1,12 @@
+{
+  "part": "grouped-list",
+  "source": "https://github.com/apcanario/ram at 95a79eb: www/js/app.js:672 (parkedGroup), :535 (lookInParked: one list with no groups). Of the library: the focus on the first row that comes",
+  "elements": { "grouped-list": "any element; it is the part. data-show: how many rows of a group are in view, 5 when it says nothing", "group": "optional, 0 or more: any element with data-value for the app. With none, the part is the one group", "heading": "optional: the name of the group", "rows": "ul or ol", "row": "li, in the order of the app", "more": "a button in the group. data-text=\"+{n} older\": its words" },
+  "states": { "short": "more[hidden]", "closed": ":not([data-open]) on the group", "open": "[data-open] on the group: all rows, no button", "row out of view": "row[hidden]", "focus": "more:focus-visible", "pressed": "more:active" },
+  "events": { "partchange": "{ open: true, value, item (the group), until } before the rows come; preventDefault() keeps them away. until: only with data-controlled, the promise that ends when the app has drawn the rows" },
+  "keys": { "Enter, Space": "on more: the rows come, and the focus is on the first one that can take it (native)" },
+  "sets": ["hidden on the rows and on more", "data-open on the group", "the words of more"],
+  "controlled": "the app draws the rows that are in view, more and its words: a long list is not in the page before a person asks for it. The library sends partchange, and gives the focus to the first new row when `until` ends",
+  "front_draws": ["the heading of a group", "the line between rows, or the space", "more", "a focus mark with 3:1 against the ground", "a hit area of 44 by 44 px or more", "text at 4.5:1"],
+  "library_never": ["sorts or groups", "loads rows", "closes a group again: an app that wants that takes data-open away and calls sync()", "counts what is in view"]
+}

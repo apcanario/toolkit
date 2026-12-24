@@ -1,0 +1,16 @@
+---
+id: 05-android-release
+type: code
+size: M
+state: inbox
+blocked_by: {{ '[03-design]' if own_slices else '[04-slice-1]' }}
+touches: android/, fastlane/, .agent/profile.toml
+needs_pedro:
+place: C-cloud
+model:
+done_when: a release pull request passes release-smoke, and its merge gives a signed AAB
+claim:
+---
+
+# Android: build, signing and the store listing
+`android/` was made by `npx cap add android`. The release path is in the repo (`scripts/release/`, `.github/workflows/release.yml`; toolkit `release/README.md`). Left: the upload key in the four repository secrets, and the listing text and pictures in `fastlane/metadata/android/`.

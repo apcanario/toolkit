@@ -1,0 +1,13 @@
+/* The step grid: a sheet of small windows. On is an open flap, as the button in ../components.css. The first step of a beat has a cut corner on its flap, and a strong number. The step that plays now has a bar at its foot. */
+.word { font-size: var(--small); font-weight: var(--strong); }
+.step { z-index: 0; font-size: var(--small); color: var(--soft); }
+.step > .hole { position: absolute; z-index: -2; inset: 4px 3px 5px 5px; background: var(--accent); box-shadow: inset 3px 3px 0 var(--deep), 3px 4px 0 var(--shade); }
+.step::before { content: ""; position: absolute; pointer-events: none; z-index: -1; inset: 4px 3px 5px 5px; background: var(--leaf); border: var(--weight) solid var(--line); border-left-style: dashed; transform-origin: 0 50%; transition: transform var(--quick) cubic-bezier(.3, .7, .3, 1); }
+.step[data-first] { font-weight: var(--strong); color: var(--text); } .step[data-first]::before { background: linear-gradient(225deg, var(--text) 8px, var(--leaf) 8.5px); }
+@media (hover: hover) { .step:hover::before { transform: perspective(700px) rotateY(-24deg); } }
+.step[aria-pressed="true"] { color: var(--ground); font-weight: var(--strong); } .step[aria-pressed="true"] > .hole { box-shadow: var(--lit); }
+.step[aria-pressed="true"]::before, .step[aria-pressed="true"][data-first]::before { background: var(--back); transform: perspective(700px) rotateY(-97deg); }
+.step[data-now]::after { content: ""; position: absolute; inset: auto 9px 10px 11px; height: 4px; background: var(--text); } .step[aria-pressed="true"][data-now]::after { background: var(--ground); }
+.step[data-down] > .hole { box-shadow: inset 6px 6px 0 var(--deep); } .step[data-down]::before { background: var(--back); }
+.step:focus-visible { z-index: 1; } .step:focus-visible > .hole { outline: 2px solid var(--text); outline-offset: 2px; }
+.step:disabled, [aria-disabled="true"] .step { opacity: .5; cursor: default; } :is(.step:disabled, [aria-disabled="true"] .step)::before { border-style: dashed; }

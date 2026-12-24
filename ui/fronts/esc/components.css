@@ -69,7 +69,7 @@ svg { display: block; pointer-events: none; }
 .raise.light:not(:disabled) { background: var(--lit); color: var(--on-lit); }
 .chips { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); width: 100%; max-width: 320px; }
 .two { grid-template-columns: 1fr 1fr; }
-.chip { min-width: 0; min-height: 44px; border-radius: var(--radius); font-size: var(--text-m); }
+.chip { overflow-wrap: anywhere; min-width: 0; min-height: 44px; border-radius: var(--radius); font-size: var(--text-m); }
 .chip:is([aria-pressed="true"], [aria-checked="true"]) { background: var(--chip-on-bg); border: var(--chip-on-border); color: var(--accent); text-shadow: var(--chip-glow); }
 .chip:is([aria-pressed="true"], [aria-checked="true"])::before { opacity: 0; }
 .chip:is([aria-pressed="true"], [aria-checked="true"])::after { opacity: 1; }
@@ -239,6 +239,7 @@ svg { display: block; pointer-events: none; }
 /* ---- Row, drawn for the gallery: the pad of Slide, with its sunk bands. The band of now is the one that sounds ---- */
 .bands { align-self: stretch; flex: 1; display: grid; grid-auto-rows: 1fr; gap: var(--gap); padding: 0; list-style: none; }
 .bands li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 14px; font-size: var(--text-l); font-variant-numeric: tabular-nums; background: var(--slider-track); box-shadow: var(--slider-track-shadow); }
+.bands li { overflow-wrap: anywhere; } .bands li > :last-child { flex: none; } /* a word that has no room breaks: a longer language */
 .bands li[aria-current="true"] { background: var(--lit); box-shadow: var(--lit-glow); color: var(--on-lit); font-weight: 500; }
 
 /* ---- Toast, drawn for the gallery: a small sheet that floats up from the foot, and one light goes over it. Its button is the middle of the pan ---- */

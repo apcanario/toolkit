@@ -1,0 +1,12 @@
+<link rel="stylesheet" href="./lib/lib.css">
+
+<div data-part="grouped-list" data-el="grouped-list" data-show="2">
+<ol data-el="rows"><li data-el="row">Heat the oven</li><li data-el="row">Mix the flour</li><li data-el="row">Bake for an hour</li></ol><button type="button" data-el="more" data-text="{n} more steps">1 more steps</button>
+</div>
+
+<script type="module">
+import './lib/grouped-list.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

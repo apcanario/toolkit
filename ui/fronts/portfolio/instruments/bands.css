@@ -1,0 +1,9 @@
+/* A table of nine lines between the rules of components.css. The one under a finger is the orange band; one that still sounds has an orange rule under it, and a broken one when the app played it. */
+.x-strip { --bands-pad: 0px; --bands-gap: 0px; position: relative; width: 100%; height: 100%; }
+.x-band { isolation: isolate; display: flex; align-items: center; gap: 3px; width: 100%; text-align: start; }
+.x-band::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .9s; }
+.x-band[data-hit]::after { opacity: 1; transition: none; }
+.x-band:disabled { cursor: default; }
+.x-g:has(.x-strip) { padding: 0; } .x-band { padding: 0 12px; border: 0; border-radius: 0; background: var(--ground); color: var(--ink); font-family: var(--sans); font-weight: 900; font-stretch: 70%; font-size: 28px; line-height: 1; cursor: pointer; } .x-band + .x-band { border-top: var(--row-rule) solid var(--ink); } .x-band:last-child { font-size: 44px; border-top-width: var(--band-rule); }
+.x-oct { font: 700 13px/1 var(--mono); margin-top: .6em; } .x-band::after { top: auto; height: 10px; background: var(--orange); } .x-band[data-hit="app"]::after { background: repeating-linear-gradient(90deg, var(--orange) 0 14px, transparent 14px 24px); }
+.x-band[data-down] { background: var(--orange); color: var(--on-orange); } .x-band:focus-visible { outline: var(--band-rule) solid var(--ink); outline-offset: -6px; } .x-band:disabled { color: var(--quiet); background-image: var(--hatch); }

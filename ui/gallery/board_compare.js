@@ -34,6 +34,7 @@ if (view) {
       box.replaceChildren();
       root.replaceChildren();
       const played = isPlayed(part), copy = (played ? cellOf(part) : formOf(part) ?? host.shadowRoot.querySelector(`[data-cell="${part}"]`)).cloneNode(true);
+      copy.style.contentVisibility = ''; // a tile that waits for its look is left out by the browser (board_instruments.js): its copy is seen
       if (played ? !worn(look, part) : !draws(look, part)) return one.item.remove();
       for (const sheet of copy.querySelectorAll('dialog')) sheet.removeAttribute('open');
       copy.dataset.copy = '';

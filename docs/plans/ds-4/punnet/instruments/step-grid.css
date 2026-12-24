@@ -1,0 +1,12 @@
+/* The step grid is a crate: a step that is on has an orange in its place. The step that plays now has the pointer at its foot, and a dark edge.
+   You read: aria-pressed (on), data-now (it plays), data-first (the first of a beat), data-down (a finger), :focus-visible, :disabled. */
+.word { font-weight: var(--strong); font-size: var(--small); }
+.step { z-index: 0; font-size: var(--small); }
+.step::before { content: ""; position: absolute; z-index: -1; inset: 2px; border: 1px solid var(--line); border-radius: var(--corner); background: color-mix(in srgb, var(--line) 24%, var(--ground)); box-shadow: inset 0 3px 4px rgb(0 0 0 / .2); }
+@media (hover: hover) { .step:hover::before { background-color: color-mix(in srgb, var(--line) 40%, var(--ground)); } }
+.step[aria-pressed="true"] { color: var(--on-fruit); font-weight: var(--strong); }
+.step[aria-pressed="true"]::before { background: radial-gradient(circle at calc(50% - 6px) calc(50% - 7px), rgb(255 255 255 / .7) 2px, transparent 3px), radial-gradient(circle at 50% 50%, var(--fruit) 15px, var(--text) 15.5px 17px, transparent 17.5px), var(--plate); }
+.step[data-now]::before { border: 3px solid var(--text); } .step[data-now]::after { content: ""; position: absolute; left: calc(50% - 7px); bottom: 2px; width: 14px; height: 9px; background: var(--text); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.step[data-down]::before { border: 3px solid var(--accent); }
+.step:focus-visible { z-index: 1; } .step:focus-visible::before { outline: 3px solid var(--text); outline-offset: 1px; }
+.step:disabled, [aria-disabled="true"] .step { opacity: .5; cursor: default; }

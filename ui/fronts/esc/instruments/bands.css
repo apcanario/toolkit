@@ -1,0 +1,12 @@
+/* The strip of esc, as in its slide view (style.css:55-70 at 070c8f4): pills of glass, high notes in the light of the water, low ones deep. A finger puts the field in light; what still sounds keeps a rim. */
+.x-strip { --bands-pad: 0px; --bands-gap: 6px; position: relative; width: 100%; height: 100%; }
+.x-band { isolation: isolate; display: flex; align-items: center; gap: 3px; width: 100%; text-align: start; }
+.x-band::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .9s; }
+.x-band[data-hit]::after { opacity: 1; transition: none; }
+.x-band:disabled { cursor: default; }
+.x-band { padding: 0 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface-calm); box-shadow: var(--seg-on-shadow); font: 400 22px/1 var(--font-display); color: var(--fg); cursor: pointer; }
+.x-oct { font: 500 12px/1 var(--font); margin-top: .6em;}
+.x-band:last-child { font-size: 28px; }
+.x-band::after { box-shadow: inset 0 0 0 2px var(--lit), inset 0 0 18px var(--ring); } .x-band[data-hit="app"]::after { border: 2px dashed var(--lit); box-shadow: none; }
+.x-band[data-down] { background: var(--lit); color: var(--on-lit); } 
+.x-band:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; } .x-band:disabled { opacity: var(--disabled-opacity); }

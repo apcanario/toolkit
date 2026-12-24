@@ -1,8 +1,10 @@
 # Next
 
-NEXT: plan the slices (02-plan)
-Where: phone, Claude app, Code tab, new session on {{ name }} | Model: Opus | Other place: laptop, Claude desktop app
+{% if own_slices %}NEXT: put your slices in backlog/ (one file each: python3 .agent/board.py add), then board.py view and board.py check. Then write the first slice here
+Where: this session, or a new one on {{ name }}
+{% else %}NEXT: plan the slices (02-plan)
+Where: phone, Claude app, Code tab, new session on {{ name }} | Other place: laptop, Claude desktop app
 Paste:
-  Attach the repo apcanario/personal-assistant-vault. Read system/pipeline/stages/plan.md in it and run it for this repo. You may merge your own pull request where the merge deploys nothing.
+  Attach the vault (the private repo with the process). Read system/pipeline/stages/plan.md in it and run it for this repo. You may merge your own pull request where the merge deploys nothing.
 You are done when you see a list of slices and one question.
-Notes:
+{% endif %}Notes:

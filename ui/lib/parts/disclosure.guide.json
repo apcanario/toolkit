@@ -12,7 +12,10 @@
     { "say": "each person needs what is in it: a price, an error, the next step", "instead": "none", "why": "what is folded is not read. Write it on the page" },
     { "say": "it turns a thing on", "instead": "switch", "why": "to open a place is not to turn a thing on" },
     { "say": "a tap goes to a page with the details", "instead": "native:a", "why": "a page has an address and room for a long text" },
-    { "say": "it opens a menu of commands that closes after a tap", "instead": "none", "why": "a details stays open after a tap in it, and has no role of a menu. A sheet with buttons does it on a phone" }
+    { "say": "it opens a menu of commands that closes after a tap", "instead": "none", "why": "a details stays open after a tap in it, and has no role of a menu. A sheet with buttons does it on a phone" },
+    { "say": "what opens has steps, a length and a level, and there are many of them", "instead": "task-cards", "why": "a card says how long and how hard while it is closed" },
+    { "say": "a list is long, and the first lines are always in sight", "instead": "grouped-list", "why": "a closed disclosure shows nothing of the list" },
+    { "say": "all controls go away so that a person sees what is under them", "instead": "hidden-controls", "why": "here the button stays, and one block opens at it" }
   ],
   "app_gives": [
     "a native details with a summary as its first child, and one element for the body",

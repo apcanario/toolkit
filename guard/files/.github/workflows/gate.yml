@@ -3,6 +3,10 @@
 # Three jobs. `plan` asks gate.py if the tests of this change are long enough for more than one machine. `part`: one
 # machine for each share of the steps, all at the same time; skipped when one machine is enough. `gate`: the guard's own
 # checks, and the tests (one machine) or the verdict on every machine. How it works: guard/README.md of the toolkit.
+# A repo whose tests are never long enough for that has a file with one job in this place (guard/gate-one.yml there).
+#
+# A new push stops the machines of the old one: each of them has a group of its own. No group for the whole run: `gate`
+# runs also after a stop, so it would wait for a machine and hold the next run until it had one.
 name: gate
 
 on:
@@ -11,13 +15,12 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: gate-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
-
 jobs:
   plan:
     name: gate plan
+    concurrency:
+      group: gate-plan-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     outputs:
@@ -51,6 +54,9 @@ jobs:
     name: gate part ${{ matrix.n }} (${{ matrix.name }})
     needs: plan
     if: needs.plan.outputs.split == 'true'
+    concurrency:
+      group: gate-part-${{ github.event.pull_request.number }}-${{ matrix.n }}
+      cancel-in-progress: true
     runs-on: ubuntu-26.04 # the same as gate
     timeout-minutes: 45
     strategy:
@@ -97,7 +103,7 @@ jobs:
 
   gate:
     needs: [plan, part]
-    if: always() # never skipped: GitHub counts a skipped required check as passed
+    if: always() # never skipped: GitHub counts a skipped required check as passed. No group: an old verdict must not stop a new one
     runs-on: ubuntu-26.04 # the same as design-baselines.yml, which makes the pictures
     timeout-minutes: 45
     steps:

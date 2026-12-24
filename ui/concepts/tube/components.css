@@ -31,7 +31,7 @@ path { fill: none; stroke: var(--far); stroke-width: 1; stroke-linejoin: round; 
 :is(button, summary):focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; z-index: 2; }
 [aria-busy="true"] { cursor: progress; } .face[aria-busy="true"]::before { background: repeating-linear-gradient(90deg, var(--lit) 0 3px, transparent 3px 9px), var(--back); }
 /* the place of a control in its tile, in hundredths */
-.at { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); height: calc(var(--h) * 1%); }
+.at { position: absolute; inset-inline-start: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); height: calc(var(--h) * 1%); }
 
 /* ---- Button ---- */
 .start { --x: 8; --y: 8; --w: 84; --h: 28; } .repeat { --x: 8; --y: 42; --w: 40.5; --h: 26; } .later { --x: 51.5; --y: 42; --w: 40.5; --h: 26; }
@@ -71,7 +71,7 @@ button.mid { opacity: 1; } .tall { align-items: flex-end; padding-bottom: 14px; 
 
 /* ---- Tabs: the chosen one throws its light on a floor of time ---- */
 .times { --bar: 46px; } .view { position: absolute; inset: 11px 14px calc(var(--bar) + 16px); } .view > .title { font-size: clamp(22px, 14cqmin, 38px); line-height: 1.150; white-space: nowrap; }
-.view > .plan { inset: auto 0 0; height: min(52%, 100cqh - 142px); } .view > p { white-space: nowrap; } .view { transition: opacity var(--fold); } @starting-style { .view { opacity: 0; } }
+.view > .plan { inset: auto 0 0; height: min(52%, 100cqh - 142px); } .view > p { overflow-wrap: anywhere; } .view { transition: opacity var(--fold); } @starting-style { .view { opacity: 0; } }
 @container (max-height: 176px) { .view > .plan { display: none; } }
 .bar { position: absolute; left: 8px; right: 8px; bottom: 9px; height: var(--bar); display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; font-size: clamp(12.500px, 7.600cqw, 17px); } .throw { display: none; }
 @container (min-width: 420px) { .view > .plan { inset: 0 0 auto 42%; height: 100%; width: 58%; } }
@@ -148,7 +148,7 @@ i.leaf { --go: calc(var(--n) - var(--now, 1)); --deep-by: max(var(--go), -1 * va
 
 /* ---- Long words, and right to left ---- */
 .at, .face, .opener, .title, .hint, .wrong, .text, .story > p, .told { overflow-wrap: anywhere; } .at, .face { line-height: 1.100; text-align: center; }
-.name, .what, .view > :is(.title, p) { overflow: hidden; text-overflow: ellipsis; } .what { max-width: calc(100% - 28px); white-space: nowrap; } .name { min-width: 0; padding-block: 2px; } .hour { flex: none; }
+.what, .view > .title { overflow: hidden; text-overflow: ellipsis; } .name { white-space: normal; overflow-wrap: anywhere; line-height: 1.100; } .what { max-width: calc(100% - 28px); white-space: nowrap; } .name { min-width: 0; padding-block: 2px; } .hour { flex: none; }
 .step:dir(rtl) { left: auto; right: 5px; } .step.next:dir(rtl) { right: auto; left: 5px; } .arrow:dir(rtl) { rotate: 225deg; translate: -3px 0; } .next > .arrow:dir(rtl) { rotate: 45deg; translate: 3px 0; }
 .plan:dir(rtl), .floors:dir(rtl) { scale: -1 1; } .line[aria-current="true"]:dir(rtl)::before { box-shadow: inset 0 0 0 2.250px var(--beam), inset -7px 0 0 var(--signal), 0 0 14px var(--glow); } .line[aria-current="true"]:dir(rtl) { padding: 0 16px 0 10px; } .told:dir(rtl) { box-shadow: inset 0 2px 0 var(--beam), inset -2px 0 0 var(--far); } .brim:dir(rtl)::before { transform-origin: 100% 50%; }
 

@@ -1,0 +1,28 @@
+/* The dial, the number and the fader, in one file. The slider of ../components.css in three other forms: a slot with light as far as the value, the pencil line after it, and a folded paper to take. */
+.name { font-size: var(--small); color: var(--soft); } .value { font-weight: var(--strong); font-variant-numeric: tabular-nums; }
+/* the dial: twelve straight cuts, a slot round it, and a knob folded as a rosette. The light falls from up and left, so the folds stay and the hand turns. */
+.dial { --ring: polygon(evenodd, 37.1% 1.7%, 62.9% 1.7%, 85.4% 14.6%, 98.3% 37.1%, 98.3% 62.9%, 85.4% 85.4%, 62.9% 98.3%, 37.1% 98.3%, 14.6% 85.4%, 1.7% 62.9%, 1.7% 37.1%, 14.6% 14.6%, 37.1% 1.7%, 38.8% 8.2%, 19.4% 19.4%, 8.2% 38.8%, 8.2% 61.2%, 19.4% 80.6%, 38.8% 91.8%, 61.2% 91.8%, 80.6% 80.6%, 91.8% 61.2%, 91.8% 38.8%, 80.6% 19.4%, 61.2% 8.2%, 38.8% 8.2%, 37.1% 1.7%); }
+.arc { position: absolute; inset: 0; background: conic-gradient(from 225deg, var(--line) 270deg, transparent 0); clip-path: var(--ring); }
+.arc::before { content: ""; position: absolute; inset: 1.5px; background: conic-gradient(from 225deg, var(--accent) calc(var(--at) * 270deg), var(--well) 0 270deg, transparent 0); clip-path: var(--ring); }
+.under { position: absolute; inset: 14%; translate: 7px 9px; background: var(--shade); clip-path: var(--twelve); }
+.knob { position: absolute; inset: 14%; background: var(--line); clip-path: var(--twelve); }
+.knob::before { content: ""; position: absolute; inset: 1px; clip-path: var(--twelve); --a: var(--paper); --b: var(--back); --m: color-mix(in srgb, var(--paper) 50%, var(--back));
+  background: conic-gradient(from -15deg, var(--a) 30deg, var(--m) 0 60deg, var(--a) 0 90deg, var(--b) 0 120deg, var(--m) 0 150deg, var(--b) 0 180deg, var(--m) 0 210deg, var(--b) 0 240deg, var(--a) 0 270deg, var(--m) 0 300deg, var(--a) 0 330deg, var(--m) 0); }
+.hand::before { content: ""; position: absolute; left: calc(50% - 7px); top: 17%; width: 14px; height: 21%; background: linear-gradient(90deg, var(--text) 50%, var(--soft) 0); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+/* the fader: the slot stands up; the thumb is folded across */
+.track { position: absolute; left: calc(50% - 5px); width: 10px; top: 0; bottom: 0; background: linear-gradient(90deg, var(--deep) 2px, transparent 0) 0 100% / 100% var(--to) no-repeat, linear-gradient(0deg, var(--accent) var(--to), transparent 0), linear-gradient(var(--line), var(--line)) 50% 0 / 2px 100% no-repeat; }
+.thumb::before { content: ""; position: absolute; inset: 3px 4px; border: var(--weight) solid var(--line); background: linear-gradient(var(--leaf) 50%, var(--back) 0); box-shadow: 4px 5px 0 var(--shade); }
+.meter { background: repeating-linear-gradient(0deg, var(--shade) 0 4px, transparent 0 6px); }
+.full { background: repeating-linear-gradient(0deg, var(--accent) 0 4px, var(--ground) 0 6px); } .peak { background: var(--text); }
+/* the number: large digits on the paper below, in a window; at its side a scale of cuts */
+.digits { font-size: 48px; font-weight: var(--strong); letter-spacing: -.03em; }
+.box { background: var(--well); box-shadow: inset 0 0 0 var(--weight) var(--line), inset 6px 6px 0 var(--shade); }
+.scale { background: repeating-linear-gradient(var(--line) 0 1px, transparent 0 8px) 100% 0 / 9px 100% no-repeat; }
+.at::before { content: ""; position: absolute; right: 0; top: -7px; width: 24px; height: 14px; background: var(--accent); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+/* a finger is on it; the keys are on it; off */
+[data-down] .under { translate: 2px 3px; } [data-down] .hand::before { top: 10%; height: 28%; background: var(--accent); } [data-down] .at::before { width: 34px; }
+[data-down] .thumb::before { box-shadow: none; border-color: var(--text); background: linear-gradient(var(--back) 50%, var(--leaf) 0); }
+[data-focus] > .dial, [data-focus] > .fader, [data-typing] > .box { outline: 2px solid var(--text); outline-offset: 3px; }
+.one:is([aria-disabled="true"], :has(:disabled)) > * { opacity: .5; } .one:is([aria-disabled="true"], :has(:disabled)) :is(.under, .arc::before) { display: none; }
+/* the value beside a finger that covers it */
+.one::after { font-weight: var(--strong); color: var(--text); background: var(--paper); border: var(--weight) solid var(--line); box-shadow: 4px 5px 0 var(--shade); }
