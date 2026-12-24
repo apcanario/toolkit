@@ -299,6 +299,41 @@ test('less motion: a hit and a finger on the board move nothing from place to pl
   }
 });
 
+/** The contrast of each word in the group: its colour against what is behind it, in the middle of all its points. The words are taken away for the picture: they can lie on glass, on a flame or on a drawing. */
+const words = async (page: Page) => {
+  const list = await page.locator('#played').evaluate(host => [...host.shadowRoot!.querySelectorAll('div')].flatMap(d => d.shadowRoot ? [...d.shadowRoot.querySelectorAll('[data-el]')] : []).flatMap(e => {
+    if (![...e.childNodes].some(n => n.nodeType === 3 && (n as Text).data.trim())) return [];
+    const range = document.createRange(), s = getComputedStyle(e); range.selectNodeContents(e); const r = range.getBoundingClientRect(), size = parseFloat(s.fontSize);
+    // letters that are cut out of a gradient have no colour of their own
+    return r.width < 2 || /, 0\)$/.test(s.color) ? [] : [{ name: `${e.closest('[data-cell]')!.getAttribute('data-cell')} "${e.textContent!.trim()}" ${size.toFixed(1)}px`, size, large: size >= 24 || (size >= 18.66 && +s.fontWeight >= 700), color: s.color, x: r.x, y: r.y + scrollY, w: r.width, h: r.height }];
+  }));
+  await page.locator('#played').evaluate(host => { for (const d of host.shadowRoot!.querySelectorAll('div')) if (d.shadowRoot) { const s = new CSSStyleSheet(); s.replaceSync('* { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; transition: none !important; }'); d.shadowRoot.adoptedStyleSheets = [...d.shadowRoot.adoptedStyleSheets, s]; } });
+  await page.locator('#bar').evaluate(bar => { bar.style.visibility = 'hidden'; }); // it stands over the page, also in a picture of all of it
+  const shot = (await page.screenshot({ fullPage: true, scale: 'css' })).toString('base64');
+  return page.evaluate(async ([shot, list]) => {
+    const i = new Image(); i.src = `data:image/png;base64,${shot}`; await i.decode();
+    const c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height }).getContext('2d', { willReadFrequently: true })!; c.drawImage(i, 0, 0);
+    const light = (...rgb: number[]) => rgb.map(v => v / 255).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((a, v, k) => a + v * [0.2126, 0.7152, 0.0722][k], 0);
+    return list.map(({ name, size, large, color, x, y, w, h }) => {
+      const dot = new OffscreenCanvas(1, 1).getContext('2d')!; dot.fillStyle = color; dot.fillRect(0, 0, 1, 1); const k = dot.getImageData(0, 0, 1, 1).data, a = k[3] / 255, d = c.getImageData(Math.floor(x), Math.floor(y), Math.ceil(w), Math.ceil(h)).data, all: number[] = [];
+      for (let j = 0; j < d.length; j += 4) { const back = light(d[j], d[j + 1], d[j + 2]), word = light(...[0, 1, 2].map(n => k[n] * a + d[j + n] * (1 - a))); all.push((Math.max(back, word) + 0.05) / (Math.min(back, word) + 0.05)); }
+      return { name, size, large, contrast: all.sort((a, b) => a - b)[all.length >> 1] };
+    });
+  }, [shot, list] as const);
+};
+for (const mode of ['light', 'dark']) test(`${mode}: the small names of eightbit, wado and rdr are clear of the limit of contrast on a phone, those under 12 px by more`, async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  for (const look of ['eightbit', 'wado', 'rdr']) {
+    await page.goto(`${FILE}?theme=${look}&mode=${mode}`);
+    await near(page);
+    await expect.poll(() => dress(page)).toBe(dressOf(look));
+    await page.waitForTimeout(400);
+    const all = await words(page);
+    expect(all.length).toBeGreaterThan(30);
+    expect.soft(all.filter(w => !w.large && w.contrast < (w.size < 12 ? 6 : 5)).map(w => `${look} ${w.name}: ${w.contrast.toFixed(2)}`)).toEqual([]);
+  }
+});
+
 test('axe finds no fault in the group, in any look and mode', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(FILE);

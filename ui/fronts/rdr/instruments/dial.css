@@ -3,7 +3,7 @@
    pixel with a square: index.html:51-55. */
 /* a hue for each voice, as the rings have */
 .v[data-hue="1"] { --c: var(--red); } .v[data-hue="2"] { --c: var(--orange); } .v[data-hue="3"] { --c: var(--yellow); } .v[data-hue="4"] { --c: var(--green); } .v[data-hue="5"] { --c: var(--blue); } .v[data-hue="6"] { --c: var(--purple); }
-.v-name { font: 400 11px/16px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mut); } .v-val { font: 400 16px/24px var(--mono); color: var(--tx); }
+.v-name { font: 400 11px/16px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: color-mix(in srgb, var(--mut) 60%, var(--tx)); } .v-val { font: 400 16px/24px var(--mono); color: var(--tx); }
 .v-radar { position: absolute; inset: 0; width: 100%; height: 100%; } .v-radar * { vector-effect: non-scaling-stroke; } .v-spokes { stroke: var(--lattice); } .v-far { stroke: var(--range); stroke-dasharray: 2 5; } .v-orbit { stroke: var(--c); opacity: .35; } .v-rim { stroke: var(--tick); }
 .v-tail { position: absolute; inset: 8.8cqw; border-radius: 50%; background: conic-gradient(from 225deg, color-mix(in srgb, var(--c) 18%, transparent), var(--c) calc(var(--at) * 270deg), transparent 0); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px)); mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px)); }
 .v-hand::before { content: ""; position: absolute; left: calc(50% - .5px); top: 0; width: 1px; height: 50%; background: var(--sweep); }

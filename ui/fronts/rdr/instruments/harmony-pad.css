@@ -15,7 +15,7 @@
 :is(.voice[data-wide], .voice[data-hit], .voice[data-chosen]) > .called { padding: 2px 4px; margin: -2px -4px; background: var(--bg); }
 .voice:is([data-wide], :not([data-wide]))[data-chosen] { color: var(--tx); } .voice[data-chosen] > .called { box-shadow: 0 0 0 1px var(--tx); }
 /* a note between two of the chord: a hairline and a small name. The lattice has no lines across: the notes are these */
-.voice:not([data-wide]) { align-items: center; font-size: 10px; color: var(--mut); } .voice:not([data-wide])::before { content: ""; position: absolute; left: 34px; right: 0; top: 50%; height: 1px; background: var(--rule); } .voice:not([data-wide])[data-hit] { color: var(--tx); } .voice[data-hit]::before { display: none; }
+.voice:not([data-wide]) { align-items: center; font-size: 10px; color: color-mix(in srgb, var(--mut) 60%, var(--tx)); } .voice:not([data-wide])::before { content: ""; position: absolute; left: 34px; right: 0; top: 50%; height: 1px; background: var(--rule); } .voice:not([data-wide])[data-hit] { color: var(--tx); } .voice[data-hit]::before { display: none; }
 [data-focus] .stage { outline: 1px solid var(--tx); outline-offset: 2px; }
 [data-focus] .stage::after { content: ""; position: absolute; background: var(--tx); }
 [data-focus="y"] .stage::after { right: 0; bottom: calc(var(--y) * 100%); width: 14px; height: 1px; } [data-focus="x"] .stage::after { left: calc(var(--x) * 100%); bottom: 0; width: 1px; height: 14px; }

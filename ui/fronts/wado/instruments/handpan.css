@@ -7,7 +7,7 @@
 /* the lines go under the places */
 .dojo > .yard { z-index: 0; fill: none; overflow: visible; } .yard > * { stroke: var(--text-dim); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
 .place { display: grid; place-items: center; border: 1.5px solid var(--text-dim); background: var(--surface-bg); color: var(--text-primary); overflow: hidden; }
-.place[data-centre] { border: 0; background: var(--accent); color: var(--on-accent); }
+.place[data-centre] { border: 0; background: var(--accent); color: var(--on-accent); } /* by night the red is a little deeper: the small number on it is read */ :host([data-mode="dark"]) .place[data-centre] { background: color-mix(in srgb, var(--accent) 74%, var(--belt-black)); }
 .call { position: relative; font: 800 calc(var(--size) * .33)/1 var(--sans); letter-spacing: -.02em; } .place[data-centre] .call { font-size: calc(var(--size) * .3); } .oct-of { font: 700 .66em/1 var(--mono); }
 .tread { position: absolute; left: 28%; top: 8%; width: 44%; height: 84%; rotate: 12deg; opacity: 0; color: var(--accent); --step-of: .36; } :host([data-mode="dark"]) .tread { --step-of: .5; } .place[data-centre] .tread { --step-of: .36 !important; } .place:nth-of-type(2n) .tread { scale: -1 1; rotate: -12deg; } .place[data-centre] .tread { color: var(--on-accent); }
 .sole { display: block; width: 100%; height: 100%; overflow: visible; fill: currentColor; }
