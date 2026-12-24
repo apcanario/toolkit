@@ -32,16 +32,13 @@
 {%- if 'stage' in engines %}
     <canvas id="stage" aria-hidden="true"></canvas>
 {%- endif %}
-{%- if look == 'none' %}
-    <button type="button" id="go" data-part="button" data-el="button" aria-pressed="false">Start</button>
-{%- else %}
-    <!-- Each part below is drawn as look/markup/ has it. The other parts: look/markup/<part>.html, and node_modules/toolkit/ui/lib/parts/ -->
-{% include 'template/html/' ~ look ~ '/button.html' %}
-{%- endif %}
-{%- if 'clock' in engines or 'pitch' in engines %}
-    <p id="say" role="status"></p>
-{%- endif %}
+{% if look == 'none' %}    <button type="button" id="go" data-part="button" data-el="button" aria-pressed="false">Start</button>
+{% else %}    <!-- Each part below is drawn as look/markup/ has it. The other parts: look/markup/<part>.html, and node_modules/toolkit/ui/lib/parts/ -->
+{% include 'template/html/' ~ look ~ '/button.html' %}{% endif %}
+{%- if 'clock' in engines or 'pitch' in engines %}    <p id="say" role="status"></p>
+{% endif %}
 {%- set drawn = 'bare' if look == 'none' else look %}
-{% include 'template/html/' ~ drawn ~ '/slider.html' %}{% include 'template/html/' ~ drawn ~ '/disclosure.html' %}  </main>
+{%- include 'template/html/' ~ drawn ~ '/slider.html' %}
+{%- include 'template/html/' ~ drawn ~ '/disclosure.html' %}  </main>
 </body>
 </html>
