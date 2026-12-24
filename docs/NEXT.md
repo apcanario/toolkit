@@ -1,15 +1,15 @@
 # Next
 
 **The look rstr, "Three strips" (2026-12-24, step LOOK-rstr):** Pedro picked 1 of `docs/plans/look-rstr/page.html`, and it is built in `ui/fronts/rstr/`. No release, no tag.
-- After a change of `front.js`: `node ui/gallery/front_still.mjs`, then the build of the board and of the pages `docs/plans/i1` to `i6` and `s15`, for the tests of the instruments read those pages.
+- After a change of `front.js`: `node ui/gallery/front_still.mjs`, then the build of the board and of the pages `docs/plans/i1` to `i7`, `lib-r` and `s15`, for the tests of the instruments read those pages.
 - A new part needs its drawing in rstr. A new kind of print gets its own block of numbers in `BLOCK` of `front.js` (after 1300), and a line in `BOARD` of `ui/rstr.test.mjs`. In `main` on that day and drawn: radar, bloom, strip, sphere, thread. Not in `main`: glossary, select and others.
 - The portfolio shows a pinned copy. To take this look it needs `ui/lib`, `ui/fronts` and `ui/gallery/board*` of one commit, `board_build.seed(board)` in its frame, and the CSS of `#seed` from `ui/gallery/page.css` (a place 44 px high that is kept free, so no look moves the page). With files, the three scripts of the look lie beside its CSS. A page of one look starts them itself (`board_parts.js`).
-- Open: what a lock keeps is not in the address. One strip alone (a step of the grid and a row) can be the same in some seeds: 8 cases in 200. Two reviewers saw the look before its last repairs, none after them.
+- Open: what a lock keeps is not in the address. One strip alone (a step of the grid and a row) can be the same in some seeds: 8 cases in 200. Two art directors and a tester saw the look before its last repairs, none after them.
 - Not seen: a real phone, Safari, Firefox, a screen reader. Two living artists draw with arches, stripes and hot colours too; the cut and the outline are what is our own.
 
 **Radar, bloom and strip (2026-12-24, step LIB-R):** `ui/lib/instruments/{radar,bloom,strip}.js`, page `docs/plans/lib-r/parts.html`.
 - Pedro plays the page on a phone: is a hit quiet enough with all marks on, and which look is the weakest. The last director said eightbit, minimal and esc; they were drawn again after that, and no director saw it. scifi and fantasy have the same motif in all three parts: they wait for their new drawing.
-- rstr: `data-seed` on a part deals another poster. An app gives its own seed.
+- rstr: `data-seed` on a part deals another pattern, and its colours when the app runs `front.js` of the look. After a change of the seed the app draws a canvas again.
 - rdr: `python3 ui/take.py tabs touch-pad radar bloom strip --into <rdr>/lib` from `main`, `git rm -r parts tests/parts.test.mjs`, `git apply docs/plans/lib-r/rdr.patch`. Its `npm test` was green on a copy, its pictures the same; its record of the style addresses needs the new names.
 - The portfolio takes the board again: all files of the board together, `board_turns.js` is new.
 - No key lets a strip go in "Strip in all looks": there is no radar beside it. It shows only, so nobody loses a function.
