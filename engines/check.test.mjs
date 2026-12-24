@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { checkAll, checkCode, checkEngine, checkTypes, runTests } from './check.mjs';
+import { checkAll, checkCode, checkEngine, checkTypes, runTests, SYNTAX } from './check.mjs';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
 test('the engines of the toolkit pass: rules, types, interface tests', async () => assert.deepEqual(await checkAll(), []));
@@ -99,12 +99,13 @@ for (const [code, want] of [
   [`const s = localStorage; s.setItem('esc', x);`, /a storage key/], [`localStorage.clear();`, /clears the whole storage/], [`indexedDB.open('esc', 1);`, /a storage key/], [`caches.open('v1');`, /a storage key/], [`document.cookie = x;`, /a cookie/],
   [`const nav = navigator.wakeLock;`, /touches navigator while the file loads/], [`const s = globalThis.localStorage;`, /touches localStorage/], [`export const x = { a: document };`, /touches document/],
   [`export const = 1;`, /does not parse/],
+  ['a ||= b;', /newer than ES2020/], ['a ??= b;', /newer than ES2020/], ['a &&= b;', /newer than ES2020/], ['const n = 1_000;', /newer than ES2020/], ['class A { #x = 1; }', /newer than ES2020/], ['const r = /a/d;', /newer than ES2020/], ['await x;', /newer than ES2020/],
 ]) test(`found: ${code}`, () => assert.match(checkCode(code).join('\n'), want));
 
 test('no false alarm', () => {
   for (const code of [`const g = c.getContext('2d');`, `throw new TypeError('hum: ms is not a number');`, `console.warn('no sound here');`, `'use strict';`, `const still = () => matchMedia('(prefers-reduced-motion: reduce)');`, `addEventListener('pointerdown', f);`,
     `export const read = key => localStorage.getItem(key);`, `export const openDb = (name, version) => indexedDB.open(name, version);`, `export const keep = (key, x) => localStorage.setItem(key, JSON.stringify(x));`, `x.open('GET', y);`,
-    `// a comment: color: red, font: Inter, 'The sound is off'\n`, 'const w = `${n}px`;', `el.textContent = words;`, `phone.isPluginAvailable('Haptics');`, `const type = 'text/plain';`, `const id = '#stage';`, `const has = typeof navigator !== 'undefined';`, `const o = { screen: 1 }; o.location;`, `export const f = () => navigator.wakeLock;`])
+    `// a comment: color: red, font: Inter, 'The sound is off'\n`, 'const w = `${n}px`;', `el.textContent = words;`, `phone.isPluginAvailable('Haptics');`, `const type = 'text/plain';`, `const id = '#stage';`, `const has = typeof navigator !== 'undefined';`, `const x = a?.b?.[0] ?? 1n;`, `const o = { screen: 1 }; o.location;`, `export const f = () => navigator.wakeLock;`])
     assert.deepEqual(checkCode(code), [], code);
   assert.deepEqual(checkCode(`import { hum } from './hum.js';`, 'hum.js'), []);
   assert.match(checkCode(`import { hum } from '@capacitor/haptics';`, 'hum.js').join(), /imports @capacitor/);
@@ -123,4 +124,11 @@ for (const [what, files, want] of [
   ['a function that no test calls', { 'hum.test.mjs': `import { each } from '../each.mjs';\neach(import.meta.url, ({ test, load }) => { test('loads', async t => { await load(t); }); });` }, /each function of the interface was called/],
 ]) test(`found by the interface test: ${what}`, t => assert.match(runTests([join(make(t, files), 'hum', 'hum.test.mjs')]).join('\n'), want));
 
+test('found: a part of the library that is newer than the syntax', t => {
+  const at = body => [join(make(t, { 'hum.js': body }), 'hum', 'hum.js')], typed = '/** @param {string[]} list */\n';
+  assert.match(checkTypes(at(`${typed}export const hum = list => list.at(-1);`)).join(), /strict.*[\s\S]*'at'/);
+  assert.deepEqual(checkTypes(at(`${typed}export const hum = list => list[list.length - 1];`)), []);
+});
+
 test('the guide is short and names the rules', () => assert.ok(readFileSync(join(HERE, 'README.md'), 'utf8').split('\n').length <= 121));
+test('the guide promises the syntax that the check holds', () => assert.match(readFileSync(join(HERE, 'README.md'), 'utf8'), new RegExp(`ES${SYNTAX} at the newest, so Chrome 80`)));

@@ -1,0 +1,30 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<style>
+/* a look draws the state. With no look this line does */
+:is([aria-checked="true"], [aria-pressed="true"]) { font-weight: bold; box-shadow: inset 0 0 0 2px; }
+</style>
+
+<div data-part="choice" data-el="choice" aria-label="Length">
+<button type="button" data-el="item" value="short">Short</button>
+<button type="button" data-el="item" value="middle" aria-checked="true">Middle</button>
+<button type="button" data-el="item" value="long">Long</button>
+</div>
+<div data-part="choice" data-el="choice" data-many aria-label="On the way">
+<button type="button" data-el="item" value="hills">Hills</button>
+<button type="button" data-el="item" value="water" aria-pressed="true">Water</button>
+<button type="button" data-el="item" value="shade">Shade</button>
+</div>
+<p>A middle walk with water.</p>
+
+<script type="module">
+import './lib/choice.js';
+import { mount } from './lib/core.js';
+
+const [length, way] = document.querySelectorAll('[data-part="choice"]');
+let long = 'middle';
+const has = new Set(['water']), say = () => { document.querySelector('p').textContent = `A ${long} walk${has.size ? ` with ${[...has].join(' and ')}` : ''}.`; };
+length.addEventListener('partchange', e => { long = e.detail.value; say(); });
+// with data-many each item says on or off
+way.addEventListener('partchange', e => { if (e.detail.on) has.add(e.detail.value); else has.delete(e.detail.value); say(); });
+mount(document);
+</script>

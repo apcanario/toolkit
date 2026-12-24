@@ -1,0 +1,15 @@
+<link rel="stylesheet" href="./lib/lib.css">
+
+<div data-part="pager" data-el="pager" data-at="1" data-count="3" aria-label="Plan">
+<button type="button" data-el="step" data-step="-1" aria-label="View before">←</button>
+<output data-el="output">Day</output>
+<button type="button" data-el="step" data-step="1" aria-label="View after">→</button>
+</div>
+
+<script type="module">
+import './lib/pager.js';
+import { mount } from './lib/core.js';
+
+document.querySelector('[data-part="pager"]').addEventListener('partchange', e => { document.querySelector('output').textContent = ['Day', 'Week', 'Year'][e.detail.at - 1]; });
+mount(document);
+</script>
