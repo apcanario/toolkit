@@ -10,7 +10,8 @@
     { "say": "a person sets the value", "instead": "slider", "why": "a meter takes no finger and no key" },
     { "say": "it shows how far the work is", "instead": "native:progress", "why": "work goes one way, to its end; a meter goes up and falls many times in a second" },
     { "say": "it is a fact that seldom changes: how full a disk is", "instead": "native:meter", "why": "the element of the browser needs no script, and it is said when a person comes there" },
-    { "say": "a person reads the exact number", "instead": "none", "why": "write the number in words: nobody reads a number from a column that moves" }
+    { "say": "a person reads the exact number", "instead": "none", "why": "write the number in words: nobody reads a number from a column that moves" },
+    { "say": "it is some notes on one scale", "instead": "strip", "why": "a meter has one level, and a strip has a place for each note" }
   ],
   "app_gives": [
     "the number: level(part, value, words), 0 to 1, as often as the sound is measured. The part listens to no sound",
