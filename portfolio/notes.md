@@ -322,7 +322,7 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### TRAIN-4: twenty new parts, four new looks and two apps meet
 - **Changed:** 29 instruments, 12 tiles of "Form" and 15 looks on the switchboard; a form of `noThrow()` for a way to the side; a plain drag for the dial, from groovebox.
 - **Decision:** when parts and checks were made beside each other, the check wins and the parts are repaired. Lost: a list of known faults for the new parts.
-- **Numbers:** 49 faults of right to left and of longer words in the plain set, in 14 looks, all repaired (`CHANGELOG.md`, the fourth train).
+- **Numbers:** 49 faults of right to left and of longer words in the plain set, in 14 looks, all repaired (`CHANGELOG.md`, the fourth train). Known faults of the front check: 123 in TRAIN-3, 92 now (`ui/front-known.json`).
 - **Went wrong:** a test was red by chance for a day and was called "known". It never touched the ball: the page went back in the history of the browser, and with it the test. The picture dictionary lost the tap after a swipe in 3 of 3 runs, and 75 planted faults of its own row had not shown it.
 - **Picture:** `docs/plans/train-4/fantasy.jpg`, `docs/plans/train-4/rstr.jpg`
 

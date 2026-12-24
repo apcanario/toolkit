@@ -12,12 +12,15 @@
 **The fourth train (2026-12-24, step TRAIN-4):** I8, I10, I11, FIX-F, the looks fantasy, rstr, scifi (rings) and tube, and two patches of groovebox and rdr, on TRAIN-3.
 - Read `board (webkit)` of its run first: no WebKit saw I10, I11, FIX-F or tube before. And "CPU 6x" for rstr and rings.
 - groovebox: `take.py choice sheet touch-pad step-grid dial`, then `docs/plans/grv-2/` in its own repo says what the app must still do. rdr: its touch pad comes from `main` with no patch now.
+- **The new parts of rstr and fantasy** (`docs/plans/train-4/`): Pedro has not seen them, and no reviewer has. Weak by eye: the arcs of the sphere of rstr are dense at its edge, and its plates are faint by night.
+- **`node ui/front-check.mjs <look> --all` is red for each look of this repo, and no job runs it:** the tool does not know the sphere swap (it asks for the places of the two spheres inside), measures the thread and the film without their scripts in a tile that is too low, and takes the inks of a picture for colours with no token. The same lines come in each look. The starter has none.
+- `ui/take.py` does not look at a class in brackets, as in `:is(.a, .b)`: the rule comes along with each part. Write it without brackets in `extra.css`.
 - `scroller()` of `finder.js` and of `place.js` do the same thing: one of them can go.
 - In Safari before 26.2 a line under a word with a thickness in the short form (`text-decoration: underline 2px`) is not drawn, by the data of MDN: most looks have it. The long names repair it. Not tested in an old Safari.
 
 **The plain set of a form (2026-12-24, step FIX-F):** eight parts, `ui/lib/parts/{select,checkbox,radio,link,danger,search,alert,table}.*`, drawn in `<look>/plain.css`. To play: `docs/plans/fix-f/form.html`. No release, no tag.
 - Pedro plays the form on a phone: is the wheel of the select right, does one hit the marks with a thumb, and does he know the danger in each look?
-- rstr, scifi and fantasy have the simplest drawing. When a new direction is chosen, their `plain.css` and the eight files in `markup/` are drawn again with it. Until then a direction needs none of the eight.
+- A direction of a new look needs none of the eight; a look that has one has all.
 - The class names of `plain.css` are the same in all looks (`p-row`, `p-mark` …), so one look is a good start for the next one. The markup of the eight differs only in the ground, the signs and the class of the input and of the second button.
 - Still missing from the 17 of the review: a link-like button is the quiet button; menu, spinner, progress, list of errors, breadcrumb, tooltip, empty state, file input, avatar.
 - The main button is red or coral in wado, rdr, rlx and minimal under a finger: a fresh reader took "Book the room" of rdr for the dangerous one. It is the look of the app, so it stays; Pedro can turn that round.
@@ -38,8 +41,8 @@
 **The look scifi is rings (2026-12-24, step LOOK-SCIFI-2):** `ui/concepts/scifi/`, picture `docs/plans/look-scifi-2/all.jpg`. How Pedro came to it: `page.html` (three directions, he took 1 and 2) and `colours.html` (three balances, he took B, blue with live red) in the same folder.
 - Pedro approved the picture and took strength 2 of `glow.png`: a little light, only on red that is on, by night. It is one token, `halo` (clear by day), in shadows, gradients and wide strokes that stand still. No blur filter. The columns of `glow.png` were made at `d002e0a`.
 - Direction 2, Tube, becomes a look of its own with the id `tube`. Another session builds it from this branch: `docs/plans/look-scifi-2/src/core.js` and `src/tube.js`.
-- To change a drawing: the CSS and the scripts by hand; a colour, a ring or a tick in `docs/plans/look-scifi-2/rings.py`. `rings.py A` or `C` gives the other two balances: only the tokens change. Then build the board and the pages of i2, i3, i4, i5, i6, i7, i8, i9, i10, i11, fix-f, ds-4, ds-5a, lib-r and lib-em, and run `ui/front-check.mjs`. At `c75cf798` i11 and fix-f cannot be built: `tube` has no `reading.css`, and no line in `MAIN` of the `build.py` of fix-f.
-- **The parts of FIX-F, I8, I10 and I11 are in rings too:** picture `docs/plans/look-scifi-2/new-parts.jpg`. Danger is an edge cut in teeth, yellow, with its sign, for red says "on". Pedro has not seen that button yet.
+- To change a drawing: the CSS and the scripts by hand; a colour, a ring or a tick in `docs/plans/look-scifi-2/rings.py`. `rings.py A` or `C` gives the other two balances: only the tokens change. Then build the board and the pages of i2, i3, i4, i5, i6, i7, i8, i9, i10, i11, fix-f, ds-4, ds-5a, lib-r and lib-em, and run `ui/front-check.mjs`.
+- **The parts of FIX-F, I8, I10 and I11 are in rings too:** picture `docs/plans/look-scifi-2/new-parts.jpg`. Danger is an edge cut in teeth, yellow, with its sign, for red says "on". Pedro saw the picture on 24 December 2026 and said yes.
 - The scale of the choice and the arcs of the tabs are drawn for three items, as in `minimal`. A fourth one breaks the row.
 - Said by the two reviewers and left: the numbers on the scales and "On" and "Off" of the first drawing are not here, for a look has no words of its own; the ring of the pager is drawn for five pages, with another count it is only a ring; at the least and the most of both axes the ring of the touch pad stands 42 px inside its edge, and the cross is right; a very long name on a round button breaks in two lines.
 - Drawn once in the WebKit of the system packages (2.52), the same as in Chromium; its tests were not run here.
@@ -53,7 +56,7 @@
 - The board has six switches in a row on a phone now. The portfolio takes `board_build.py` and `page.css` with `board.json`.
 - In a branch with another set of playground looks `ui/gallery/board.json` and `records.json` meet: keep both names, build again.
 - Not seen: a real phone, Safari, Firefox, a screen reader.
-- The parts of the fourth train are drawn: `docs/plans/look-tube/new-parts.jpg`. No reviewer has seen them, and Pedro has not either. In the joined state `ui/test_world2.py` (fantasy) and `ui/test_beside.py` (rstr) are red, and so are 20 specs of the book, the handbook, reading and the second world, for drawings of fantasy, scifi and rstr. With `minimal` and `tube` alone they pass.
+- The parts of the fourth train are drawn: `docs/plans/look-tube/new-parts.jpg`. Pedro saw the picture on 24 December 2026 and said yes. No reviewer has seen them.
 
 **The sci-fi look from zero (2026-12-24, step LOOK-SCIFI-2):** `docs/plans/look-scifi-2/page.html`, three directions that move. Number 2 is `ui/concepts/tube/`, number 1 is built by a step of its own, number 3 is not built.
 
@@ -181,7 +184,6 @@
 - Pedro opens the page on a phone: does he find a word, a sign and his place after a change of language, in each look?
 - **The handbook takes the four parts of a book** (`wado-ryu`, from the React source of its branch `restructure/W2`). `python3 <toolkit>/ui/take.py glossary picture-dictionary film language --into <its lib>`; each part is a `div` with the bare markup, made one time (`useRef`, `useEffect`), and `fill()` again when the language changes. React writes nothing in it.
   - Glossary: `GLOSSARY` and `GLOSSARY_PT` become groups with an id and terms `{ id, term, meaning, group }` (`jp` is the term, `en` the meaning). The kanji can come later as `term`, then `jp` is the reading.
-  - Signs: `WKF_GESTURES` by sign and not by picture: `YAME (1/2)` and `(2/2)` are one sign with `pictures` in order. Write `looks` for each, in both languages. The pictures become files; they show a referee, so look at the rights of each.
   - Film: `KATA_VIDEOS` and `KUMITE_VIDEOS` with `src` at youtube-nocookie.com, `page` at youtube.com, and a still as a file of the handbook, or none.
   - Language: `setLang()` goes. In the listener of `change`: set `LANG` and draw with `flushSync`, so that the page is new before the listener ends; `changed` stores it. A group that is chosen is kept by its id.
 - `scroller()` of `finder.js` and `place.js` of I9 do the same thing: make them one when both are in `main`.
