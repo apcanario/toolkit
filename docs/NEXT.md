@@ -7,6 +7,12 @@
 - Left, not repaired: `wake-lock` in a browser whose lock does not say `released` keeps one lock too many after two calls of `awake(true)`. The repair is one line, and the record of the front of esc changes with it: its fake browser is such a one.
 - Not seen: a real phone (whole pixels, the edges after a half turn, the plugin), a real Chrome 80, Safari.
 
+**The template makes a site and an engine (2026-12-24, step TPL-2):** `copier copy ... -d kind=site` or `-d kind=engine`, `template/README.md`, "A new site" and "A new engine". The facts: `docs/plans/tpl-2/notes.md`. No release, no tag.
+- Next: the conductor rolls the template out to all repos, one time (`copier update --trust --defaults --vcs-ref main`). Tried on copies of five: only `.copier-answers.yml` changes. One repo after the other: runs at the same time share one cached clone of the toolkit, and stop. Until then `drift/` calls each repo behind.
+- learning and portfolio keep their own generators; the update writes `kind: page` in their answers, and nothing reads it there.
+- After a change of `copier.yml` or `template/files/`: `sh docs/plans/tpl-2/same.sh` says if a kind that you did not mean has changed.
+- Not seen: a site on a real phone or on GitHub Pages; a look that is right for long texts (the rule pack passes in all ten, nobody chose one).
+
 **The guides (2026-12-24, step DS-1):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-1/guides.html`.
 - DS-2 (16 guides) and DS-3 (the site, in the portfolio) start when the first app runs completely on the library. DS-2 takes each name out of `ui/guide-known.json`; when the list is empty rule 7 is a fault.
 - The guide of the sphere (step I7) has another form: on a branch with both steps `guide-check` is red until it is written in this one.
@@ -22,7 +28,7 @@
 - The change of look with the instruments in view is near its limit of 200 ms in rlx and eightbit, on `main` too (up to 176 ms for rlx): look at that line of the CI before the next instrument. A tile out of view costs nothing now.
 - Not seen: a real phone, a screen reader, a pen, Firefox.
 
-**The template makes an app (2026-12-24, step TPL-1):** `copier copy ... -d kind=app`, `template/README.md`, "A new app". No release, no tag. Not started: the kinds "site of many pages" and "engine with no screen" (the second session: a value of `kind` in `copier.yml`, and a folder beside the one of the app in `template/files/`).
+**The template makes an app (2026-12-24, step TPL-1):** `copier copy ... -d kind=app`, `template/README.md`, "A new app". No release, no tag.
 - After the merge each repo with the template reads as behind in `drift/`: `copier.yml` changed. The update changes only its answers file.
 - A new engine in `engines/` needs its name in `copier.yml` and its line in `src/main.ts.jinja`; `template/test_template.py` is red until then.
 - Not seen: an app on a real phone, the Android build of an app.
