@@ -240,7 +240,7 @@ function hits() {
 const GONE = sheetOf('[data-gone="all"], [data-gone="all"] *, [data-gone="all"]::before, [data-gone="all"]::after, [data-gone="all"] *::before, [data-gone="all"] *::after { visibility: hidden !important; }\n[data-gone="ground"], [data-gone="::before"]::before, [data-gone="::after"]::after { background-image: none !important; }');
 const ROUND = el => /^(?:circle|ellipse)$/.test(el.localName) || parseFloat(getComputedStyle(el).borderTopLeftRadius) >= (getComputedStyle(el).borderTopLeftRadius.endsWith('%') ? 50 : el.getBoundingClientRect().width / 2);
 const PAINTED = el => { const s = getComputedStyle(el); return el instanceof SVGElement ? s.fill !== 'none' && +s.fillOpacity > 0 : s.backgroundColor !== 'rgba(0, 0, 0, 0)' || s.backgroundImage !== 'none'; };
-const EDGED = el => { const s = getComputedStyle(el); return !(el instanceof SVGElement) && (s.boxShadow !== 'none' || s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0 || ['Top', 'Right', 'Bottom', 'Left'].every(k => s[`border${k}Style`] !== 'none' && parseFloat(s[`border${k}Width`]) > 0)); };
+const EDGED = el => { const s = getComputedStyle(el); return !(el instanceof SVGElement) && (s.boxShadow !== 'none' || PAINTED(el) && (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0 || ['Top', 'Right', 'Bottom', 'Left'].every(k => s[`border${k}Style`] !== 'none' && parseFloat(s[`border${k}Width`]) > 0))); };
 let drawn = [];
 function drawings() {
   drawn = [];

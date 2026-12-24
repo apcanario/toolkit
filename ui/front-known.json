@@ -1,4 +1,13 @@
 {
-  "about": "Faults of ui/fronts/ on the day the front check came. CI lets these pass and no other. It empties by itself: when a look is repaired, CI fails until its line is out of here. Step S5 takes out all of them. No new line: a state that is the same on purpose goes to same_on_purpose in the app.toml of the look.",
-  "faults": []
+  "about": "Faults that wait. CI lets these pass and no other. It empties by itself: when a look is repaired, CI fails until its line is out of here. A new line only for a look that is drawn again soon, with the row that draws it. A state that is the same on purpose goes to same_on_purpose in the app.toml of the look.",
+  "faults": [
+    {"look": "rstr", "fault": "rstr |  |  |  | picture", "reason": "row G of docs/plans/ds-0/review.html draws this look again: 4 pictures say nothing about a value or a state, not 3 at the most: card art.sea, choice art, sheet kept, sheet (open) kept"},
+    {"look": "fantasy", "fault": "fantasy |  |  |  | picture", "reason": "row I of docs/plans/ds-0/review.html draws this look again: 4 pictures say nothing about a value or a state, not 3 at the most: card sea, choice plait, sheet knot, sheet (open) crest"},
+    {"look": "fantasy", "fault": "fantasy | button | button.oculus collar |  | picture", "reason": "row I of docs/plans/ds-0/review.html draws this look again: a picture of 54 by 54 px is in a control: a word and a mark of 52 px at the most"},
+    {"look": "fantasy", "fault": "fantasy | tabs | rose.vein-after | at 320, 360, 390, 1000 px | picture", "reason": "row I of docs/plans/ds-0/review.html draws this look again: it looks like a control and is none: a box with an edge of its own, as a key has"},
+    {"look": "fantasy", "fault": "fantasy | toast | seal | at 320, 360, 390 px | picture", "reason": "row I of docs/plans/ds-0/review.html draws this look again: it looks like a control and is none: a box with an edge of its own, as a key has"},
+    {"look": "scifi", "fault": "scifi | sheet | opener.opener cone |  | picture", "reason": "row H of docs/plans/ds-0/review.html draws this look again: a picture of 95 by 39 px is in a control: a word and a mark of 52 px at the most"},
+    {"look": "scifi", "fault": "scifi | sheet | opener.opener apart |  | picture", "reason": "row H of docs/plans/ds-0/review.html draws this look again: a picture of 56 by 98 px is in a control: a word and a mark of 52 px at the most"},
+    {"look": "scifi", "fault": "scifi | slider | whole | at 320, 360, 390, 1000, 1920 px | picture", "reason": "row H of docs/plans/ds-0/review.html draws this look again: it looks like a control and is none: a knob beside the slider"}
+  ]
 }

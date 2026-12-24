@@ -19,6 +19,8 @@ A line is: look, part, mode, state, rule, element, reason. Your look is also com
 | `contrast` | words under 4.5:1, or 3:1 from 24 px (18.7 px bold); a drawing in a button with no words, the mark of a switch or a summary, a slider, or the edge of a field under 3:1 | pixels: the ink of the words against what is behind them, at the worst tenth of the line, so a gradient, a picture and an opacity count |
 | `focus` | no mark, or less than 64 pixels of it at 3:1; **the frame cuts through a word**: a line of 8 pixels or more stands in the letters, of the control itself or beside it | pixels, also on the chosen one. For the cut: the page with no words, with the focus and without it. A ground behind the whole word is no cut. The day, month or year of a date that has the focus gets a ground of the browser: it is not judged |
 | `press` | a press moves another target, changes its size by more than 1 px, hides it or shows it. Its own button may move | the boxes of all other controls of the tile, before and while it is held, also on the chosen one |
+| `picture` | more than three pictures of a look say nothing; a picture is in a control; a drawing looks like a control and is none | below, "Pictures" |
+| `order` | High stands left of Low, back is right of next, a button stands over the main one, a slider rises to the left | the boxes of the controls at five widths, against the line `order` of the contract; for a slider two taps |
 | `hit size` | a control under 44 by 44 px | its box, or a larger place to tap that a pseudo element or a label gives |
 | `mode` | light and dark are the same picture | pixels of the tile, and of the open sheet or note |
 | `motion` | with reduced motion something moves: all but opacity, colours and shadows | the transitions and animations that the browser starts in each state |
@@ -38,6 +40,13 @@ A line is: look, part, mode, state, rule, element, reason. Your look is also com
 "card.mode" = "the hues of the slots are the same in both modes"
 ```
 
+**Pictures.** Each drawing of a look is taken away one time, and what is gone from the screen is the drawing. A drawing is an `<i>` or an `<svg>` that holds nothing of the library, or a file in a background. What is larger than 52 px one way and higher than 8 px is a picture; what is smaller is a mark. What stands 6 px apart or less is one picture. What a person hardly sees (under 1.25:1) is the ground.
+
+- **It says something** when a value or a state changes 3 % of it or more: each tab, item and switch, the ends of a slider, a step of a pager, an open row, a wrong value, the note of a toast. The hover, the focus and the press do not count. **Three pictures of a look can say nothing.** Those in an open sheet and in a note count too.
+- **In a control** stand a word and a mark. A switch, a tab and a summary can be a picture when it shows their state. In the items of a choice a picture can say low, mid and high: that place is one of the three. A solid drawing as large as its control is the control itself.
+- **It looks like a control** when it stands free and is a box of 24 to 96 px with a shadow, or with an edge and a ground; a disc of 40 px or more beside a slider; or three equal discs of 18 px or more.
+- It does not see: a picture that a look paints with gradients on an element of the library; if what the picture says is true; the pictures of the instruments, whose own tests ask that each hit shows. A person looks at those.
+
 **Rulings.**
 - What is off (disabled, a pager at its end) has no contrast rule, as in WCAG. What is busy is not off: its words stay at 4.5:1.
 - The edge of a button with words has no rule, as in WCAG 1.4.11: the words say what it is. A field, a switch, a slider and a button with no words have one.
@@ -45,6 +54,6 @@ A line is: look, part, mode, state, rule, element, reason. Your look is also com
 
 **The group "Form"** of the switchboard (a normal field in each state, and the second, quiet, busy and disabled button) is judged as four tiles more: `text-field`, `typed-fields`, `fixed-fields`, `form-buttons`. It is no part and has no contract; its bare markup is `ui/gallery/board_form.html`. A look that has one of the four has all; a look that is not on the board can be without them.
 
-**Known faults.** `ui/front-known.json` holds the faults of the day that the check came, so CI stops new ones. A line that is repaired fails until it is out of the list.
+**Known faults.** `ui/front-known.json` holds the faults of the day that the check came, so CI stops new ones. A line that is repaired fails until it is out of the list. Now it holds the pictures of rstr, fantasy and scifi, which get a new drawing (rows G, H and I of `docs/plans/ds-0/review.html`).
 
-**It does not see:** WebKit; the instruments; a pressed control that looks like the chosen one, and a wrong value that looks like "on"; if opening is smooth; if "chosen" differs in more than its colour; a card or a row that holds a control; what `front.js` writes later through words that it builds.
+**It does not see:** WebKit; the instruments (their places are held by `ui/tests/lib-*.spec.ts`); a pressed control that looks like the chosen one, and a wrong value that looks like "on"; if opening is smooth; if "chosen" differs in more than its colour; a card or a row that holds a control; what `front.js` writes later through words that it builds.

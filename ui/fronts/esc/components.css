@@ -129,7 +129,7 @@ svg { display: block; pointer-events: none; }
 .pan { aspect-ratio: 1; border-radius: 50%; background: var(--disc); box-shadow: var(--disc-shadow); overflow: visible; }
 .pan circle { fill: var(--slider-track); stroke: var(--line); stroke-opacity: .7; }
 .pan .dome { fill: color-mix(in srgb, var(--fg) 16%, transparent); stroke: var(--line); }
-.pan .on { fill: var(--lit); stroke: var(--ring); stroke-width: 14; stroke-opacity: .3; paint-order: stroke; }
+.pan .on { fill: var(--lit); stroke: var(--ring); stroke-width: 10; stroke-opacity: .3; paint-order: stroke; }
 
 /* ---- Tabs: the mode bar. A sunk pill, and one raised thumb that slides under the words; over it the title of the view ---- */
 .seg { position: relative; flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; max-width: 400px; padding: 4px; border-radius: var(--radius-pill); }
@@ -155,23 +155,11 @@ svg { display: block; pointer-events: none; }
   .page > .seg { align-self: flex-start; width: calc(62cqw - 48px); }
 }
 
-/* ---- Sheet: it comes from the foot over a scrim; in its cell a piece of it shows, with the swatches of the palettes ---- */
+/* ---- Sheet: it comes from the foot over a scrim; in its cell a piece of it shows, with its grip ---- */
 .peek { padding: 0; justify-content: flex-end; gap: 0; }
-.peek .pan { display: none; position: absolute; left: 50%; top: -12px; width: min(86cqw, 60cqh); translate: -50% 0; }
 .scrim { position: absolute; inset: 0; background: var(--scrim); }
 .glass { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: var(--gap-wide); width: 100%; min-height: 62%; padding: 16px 14px; border-top: var(--border) solid var(--line); border-radius: var(--sheet-radius); box-shadow: var(--shadow); }
-.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; width: 100%; max-width: 240px; padding: 0 6px; }
-.swatches i { height: 28px; border-radius: 11px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); background: linear-gradient(135deg, var(--c1), var(--c2), var(--c3)); }
-.swatches i:first-child { outline: 2px solid var(--fg); outline-offset: 2px; }
-/* the app's own palettes: Sunset, Reef, Aurora */
-.swatches i:nth-child(2) { background: linear-gradient(135deg, #6a2c91, #e8457a, #ff9a4a, #ffd27a); }
-.swatches i:nth-child(3) { background: linear-gradient(135deg, #2f6fe0, #27c4c9, #f07fb0, #ff9e80); }
-.swatches i:nth-child(4) { background: linear-gradient(135deg, #1f9c8f, #5ad17a, #8a5fd6); }
-/* where the tile is high, more of the sheet shows: its two sliders */
-.mini { display: none; position: relative; width: 100%; height: var(--slider-track-size); border-radius: var(--slider-track-radius); --p: 72%; background: linear-gradient(90deg, var(--slider-fill) var(--p), var(--slider-track) var(--p)); box-shadow: var(--slider-track-shadow); }
-.mini + .mini { --p: 34%; }
-.mini::after { content: ""; position: absolute; left: calc(var(--p) - 15px); top: -9px; width: 30px; height: 30px; border-radius: 50%; border: var(--slider-thumb-border); background: var(--slider-thumb); box-shadow: var(--slider-thumb-shadow); }
-@container (min-height: 340px) { .peek .pan { display: block; } .mini { display: block; } .swatches i { height: 40px; } .glass { padding-top: 24px; } }
+.grip { width: 40px; height: 4px; border-radius: 2px; background: var(--slider-track); }
 .sheet {
   position: fixed; inset: auto 0 0; width: 100%; max-width: var(--page-width); max-height: var(--sheet-height); margin: 0 auto; padding: 16px 18px max(22px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain;
   border: var(--border) solid var(--line); border-bottom: 0; border-radius: var(--sheet-radius); box-shadow: var(--shadow);
@@ -210,7 +198,7 @@ svg { display: block; pointer-events: none; }
 .breath, .breath i { position: absolute; left: 50%; top: 0; width: var(--size); aspect-ratio: 1; border-radius: 50%; }
 .breath { translate: -50% 0; } .breath i { left: 0; }
 .breath i:first-child { border: var(--border) solid var(--line-sunk); }
-.breath i:last-child { border: 2px solid var(--ring); background: var(--disc); box-shadow: var(--disc-shadow); transform: scale(var(--at)); transition: transform var(--motion-sheet); }
+.breath i:last-child { border: 2px solid var(--ring); transform: scale(var(--at)); transition: transform var(--motion-sheet); }
 .pager output { position: absolute; inset: 0 0 42px; display: grid; place-items: center; font: italic 400 clamp(25px, 15cqh, 38px)/1 var(--font-display); white-space: nowrap; pointer-events: none; }
 .lights { display: flex; justify-content: center; align-items: center; gap: 4px; height: 46px; }
 .lights i { width: 5px; height: 5px; border-radius: 50%; background: var(--slider-track); box-shadow: 0 0 0 1px var(--line-sunk); transition: background-color var(--time-release) ease; }
@@ -246,7 +234,7 @@ svg { display: block; pointer-events: none; }
 .stage .pan { position: absolute; inset: 0; width: 100%; }
 .stage circle { transition: fill var(--time-release) ease; }
 /* the pan answers: a field sounds while the toast is there */
-[data-el="toast"]:has(:popover-open) ~ .page .pan circle:nth-child(1) { fill: var(--lit); stroke: var(--ring); stroke-width: 14; stroke-opacity: .3; paint-order: stroke; }
+[data-el="toast"]:has(:popover-open) ~ .page .pan circle:nth-child(1) { fill: var(--lit); stroke: var(--ring); stroke-width: 10; stroke-opacity: .3; paint-order: stroke; }
 .ding { width: 46%; min-width: 66px; aspect-ratio: 1; border-radius: 50%; font: italic 400 clamp(24px, 13cqh, 32px)/1 var(--font-display); }
 .toast {
   position: fixed; inset: auto 0 calc(var(--foot, 0px) + 16px); width: fit-content; min-width: min(340px, 100% - 24px); max-width: calc(100% - 24px); margin: 0 auto; padding: 10px 10px 10px 22px; align-items: center; gap: 8px;

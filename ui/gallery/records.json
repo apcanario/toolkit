@@ -8,11 +8,11 @@
  },
  "fronts": {
   "esc": {
-   "kB": 48.5,
+   "kB": 46.5,
    "fonts_kB": 91.1
   },
   "ram": {
-   "kB": 30.9,
+   "kB": 30.6,
    "fonts_kB": 41.1
   },
   "wado": {
@@ -20,7 +20,7 @@
    "fonts_kB": 79.5
   },
   "rdr": {
-   "kB": 75.3,
+   "kB": 72.2,
    "fonts_kB": 33.2
   },
   "academy": {
@@ -36,19 +36,19 @@
    "fonts_kB": 13.3
   },
   "grv": {
-   "kB": 58.2,
+   "kB": 56.8,
    "fonts_kB": 36.9
   },
   "portfolio": {
-   "kB": 61.3,
+   "kB": 61.0,
    "fonts_kB": 123.3
   },
   "rcl": {
-   "kB": 46.6,
+   "kB": 45.9,
    "fonts_kB": 60.1
   },
   "minimal": {
-   "kB": 32.9,
+   "kB": 32.6,
    "fonts_kB": 22.6
   },
   "fantasy": {

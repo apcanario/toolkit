@@ -32,7 +32,7 @@ h2, h3 { font: inherit; }
 /* near: one unit of colour at the left, and the word gives way by one. Down: all of it, and the word gives way by two */
 @media (hover: hover) { :is(.say, .item, .turn, .head, .step, .tab, .act):hover:not(:active, :disabled, [aria-disabled="true"]) { background-position: 0 0; background-size: var(--bar) 100%; text-indent: var(--bar); } }
 :is(.say, .item, .turn, .head, .step, .tab, .act):active:not(:disabled, [aria-disabled="true"]) { background-position: 0 0; background-size: 100% 100%; color: var(--on-hand); text-indent: calc(2 * var(--bar)); transition-duration: var(--quick), var(--move), var(--move), var(--move), var(--move), var(--quick), var(--quick), var(--quick), 0s; transition-delay: 0s, 0s, 0s, 0s, 0s, 0s, 0s, 0s, calc(var(--quick) / 4); }
-.set > .item:active:not(:disabled) { text-indent: var(--bar); } .tab:active:not(:disabled) { text-indent: 0; padding-top: calc(4px + var(--bar)); transition-duration: var(--quick), var(--quick), 0s; transition-delay: 0s, 0s, calc(var(--quick) / 4); }
+:is(.set, .rank) > .item:active:not(:disabled) { text-indent: var(--bar); } .tab:active:not(:disabled) { text-indent: 0; padding-top: calc(4px + var(--bar)); transition-duration: var(--quick), var(--quick), 0s; transition-delay: 0s, 0s, calc(var(--quick) / 4); }
 :is(button, summary):disabled, [aria-disabled="true"] { color: var(--thin); cursor: default; }
 :is(button, summary):focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
 .act { position: relative; padding: 0 var(--edge) var(--foot-of, 15px); display: flex; align-items: flex-end; background-color: var(--ink); color: var(--paper); }
@@ -56,11 +56,11 @@ h2, h3 { font: inherit; }
 
 /* ---- Choice: high is high. One of three is large, and the others are pushed to the sides. Of many, a block falls into its square, and the square gives way one unit ---- */
 .picks { display: grid; grid-template-rows: minmax(0, 75fr) minmax(0, 25fr); }
-.rank { display: flex; flex-direction: column-reverse; } .rank > .item { flex: 1 0 44px; display: flex; align-items: center; padding: 0 var(--edge); }
+/* left to right, and up: Low stands low, High stands high */
+.rank { --large: min(15.500cqw, 25cqh, 64px); display: flex; } .rank > .item { flex: 1 0 44px; display: flex; align-items: center; padding: 12px 0 12px 8px; } .rank > .item:first-child { align-items: flex-end; padding-left: var(--edge); } .rank > .item:last-child { align-items: flex-start; }
 .set { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .set > .item { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 4px; padding: 0 0 10px var(--edge); } .set > .item > .mark { order: -1; translate: 0 calc(var(--past) * -1); } .set .mark::after { clip-path: inset(0 0 calc((1 - var(--go)) * 100%)); }
 
-.rank > .item[aria-checked="true"] { flex-grow: 2.500; padding-bottom: .12em; } .rank > .item[aria-checked="true"]:last-of-type { padding-bottom: .16em; } .rank > .item:last-of-type:not([aria-checked="true"]) { align-items: flex-start; padding-top: 10px; }
-@container (max-height: 215px) { .picks > .rank { --large: min(22.500cqw, 18.500cqh); } }
+.rank > .item[aria-checked="true"] { flex-grow: 2.500; }
 
 /* ---- Switch: a block comes in from the edge and strikes its slot, and the slot gives way one unit. Off: the block is out at the same edge ---- */
 .turn > .mark { translate: calc(var(--past) * -1) 0; } .turn .mark::after { translate: calc((1 - var(--go)) * var(--edge)) 0; clip-path: inset(0 calc((1 - var(--go)) * 100%) 0 0); }

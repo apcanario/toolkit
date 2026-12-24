@@ -111,6 +111,25 @@ PLANTED.push(
   ['a frame through the name of a normal field', 'text-field', [...tiles(), css(null, '.f-of .in:focus-visible { outline-offset: 9px; }')], ['focus / text-field / focus'], /cuts through "Name"/],
   ['a quiet button that does not say it is busy', 'form-buttons', [...tiles(), css('.low[aria-busy="true"] { border-color: var(--ink); }', '')], ['state / form-buttons / busy'], /b\.low/],
 );
+// pictures: a drawing of 90 by 24 px is larger than a mark
+const PIC = '<i class="pic"></i>', pic = css(null, '.pic { display: block; width: 90px; height: 24px; background: #7a4b9c; }'), hang = (part: string, before: string | RegExp, what = PIC): Change => [`markup/${part}.html`, before, `${what}${typeof before === 'string' ? before : '$&'}`];
+const FOUR: Change[] = [pic, hang('card', '<h3'), hang('row', '<ul'), hang('sheet', '<button data-el="opener"'), hang('toast', '<button data-el="opener"')], EACH = 'at 320, 360, 390, 1000, 1920 px';
+PLANTED.push(
+  ['four pictures that say nothing', 'card,row,sheet,toast', FOUR, ['picture'], /4 pictures say nothing about a value or a state, not 3 at the most: card pic, row pic, sheet pic, toast pic/],
+  ['a picture in a button', 'button', [pic, css(null, '.strong .pic { background: currentColor; }'), ['markup/button.html', 'class="b strong">', `class="b strong">${PIC}`]], ['picture / button'], /a picture of 90 by 24 px is in a control/],
+  ['a picture in a switch that is the same when it is on', 'switch', [pic, ['markup/switch.html', '<i class="rail">', `${PIC}<i class="rail">`]], ['picture / switch'], /says nothing about it/],
+  ['a knob over the slider that no finger can turn', 'slider', [css('.sl { display: grid;', '.knob { width: 56px; height: 56px; } .knob path { stroke: #fff; stroke-width: 4; transform-origin: 28px 28px; transform: rotate(calc(var(--at) * 270deg)); } .sl { display: grid;'), hang('slider', '<label', '<svg class="knob" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26"/><path d="M28 28V6"/></svg>')], [`picture / slider / ${EACH}`], /a knob beside the slider/],
+  ['a drawn box that looks like a key', 'card', [css(null, '.key { width: 40px; height: 30px; background: var(--ground); border: 1px solid var(--edge); border-radius: 8px; }'), hang('card', '<h3', '<i class="key"></i>')], [`picture / card / ${EACH}`], /as a key has/],
+  ['drawn discs that look like fields', 'card', [hang('card', '<h3', '<svg class="dots" width="120" height="30">' + [15, 60, 105].map(x => `<circle cx="${x}" cy="15" r="12"/>`).join('') + '</svg>')], [`picture / card / ${EACH}`], /3 equal discs/],
+  // the order of the contract
+  ['high before low', 'choice', [css(null, '.line { direction: rtl; }')], [`order / choice / ${EACH}`], /"Mid" stands left of "Low": the contract says left to right/],
+  ['low over mid over high', 'choice', [css('.line { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }', '.line { display: grid; gap: 1px; } .b { min-width: 100%; min-height: 26px !important; } .b::after { content: ""; position: absolute; }')], [`order / choice / ${EACH}`, 'hit size / choice'], /"Mid" stands under "Low"/],
+  ['back at the right', 'pager', [css('.pg { display: flex;', '.pg { flex-direction: row-reverse; display: flex;')], [`order / pager / ${EACH}`], /"Page after" stands left of "Page before"/],
+  ['the main button at the end', 'button', [css(null, '.strong { order: 9; }')], [`order / button / ${EACH}`], /stands over "Start"/],
+  ['a slider that rises to the left', 'slider', [css(null, '.range { direction: rtl; background: linear-gradient(270deg, var(--mark) calc(var(--at) * 100%), var(--edge) 0) center / 100% 6px no-repeat; }')], [`order / slider / ${EACH}`], /no higher value/],
+  ['the name of a field under it', 'field', [css(null, '.f { display: flex; flex-direction: column; } .f label { order: 3; }')], [`order / field / ${EACH}`], /as one reads/],
+  ['a note that closes before it acts', 'toast', [css(null, '.n .sign { order: -1; }')], ['order / toast / open, at 320, 390 px'], /"Close" stands left of "Undo"/],
+);
 for (const [name, parts, changes, faults, line] of PLANTED) {
   test(`planted: ${name}`, async ({ browser }, info) => {
     const dir = copy(info.outputDir, changes);
@@ -125,6 +144,10 @@ for (const [name, parts, changes, faults, line] of PLANTED) {
 
 const FINE: [string, string, Change[]][] = [
   ['the group "Form" in all four tiles', FORMED, tiles()],
+  ['three pictures that say nothing', 'card,row,sheet,toast', FOUR.slice(0, 4)],
+  ['a picture that says the value, and one that says the state', 'slider,disclosure', [pic, css(null, '.sl .pic { width: calc(var(--at) * 120px); } .d[open] ~ .pic { background: var(--mark); }'), hang('slider', '<label'), ['markup/disclosure.html', /<\/div>\s*$/, `${PIC}</div>`]]],
+  ['a mark of 40 px in a button', 'button', [css(null, '.mark-of { display: inline-block; width: 40px; height: 20px; background: currentColor; }'), ['markup/button.html', 'class="b strong">', 'class="b strong"><i class="mark-of"></i>']]],
+  ['tabs under their panel', 'tabs', [css(null, '.line { order: 9; }')]],
   ['a small button with a large place to tap', 'pager', [css('.sign { display: grid;', '.pg .sign { position: relative; min-width: 30px; width: 30px; } .pg .sign::after { content: ""; position: absolute; inset: -9px; } .sign { display: grid;')]],
   ['a field with one line at its foot', 'field', [css('background: var(--ground); border: 1px solid var(--edge); border-radius: 8px; }\n.in:hover', 'background: var(--ground); border: solid var(--edge); border-width: 0 0 2px; border-radius: 0; }\n.in:hover')]],
   ['a colour that fades with less motion', 'button', [css('.b, .dlg { transition: none; }', '.b { transition: background-color .15s, box-shadow .1s, opacity .1s; } .dlg { transition: none; }')]],
@@ -158,6 +181,9 @@ test('the library: a state that the check does not know, and a look in lib.css',
   writeFileSync(row, readFileSync(row, 'utf8').replace('"rest": ""', '"rest": "", "folded": "[data-folded]"'));
   writeFileSync(join(lib, 'lib.css'), 'button { color: red; }');
   expect(contract(lib).faults.map(short)).toEqual(['contract / row / folded', 'library style']);
+  const pager = join(lib, 'parts/pager.json');
+  writeFileSync(pager, readFileSync(pager, 'utf8').replace('"step": "left to right:', '"steps": "somewhere:'));
+  expect(contract(lib).faults.filter(f => f.part === 'pager').map(f => f.reason)).toEqual([expect.stringContaining('begins with none of these'), expect.stringContaining('no element of the part')]);
 });
 
 test('the list of known faults: a new fault fails, a repaired one must leave the list', () => {
