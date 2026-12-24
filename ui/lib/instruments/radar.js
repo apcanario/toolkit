@@ -67,9 +67,9 @@ const onSurface = (part, e) => !!part && !e.button && !!named(part, 'surface')?.
 const isTap = (part, e) => { const from = came.get(part); came.delete(part); return isPage(part) && onSurface(part, e) && !!from && Math.hypot(e.clientX - from.x, e.clientY - from.y) <= SLOP; };
 
 define(PART, {
+  // a finger that scrolls the page is not held. An app can write data-swipe later, so the selector asks for it too
+  strokes(part) { if (!isPage(part)) noThrow(part, '[data-part="radar"]:not([data-swipe="page"]) [data-el="surface"]'); },
   sync(part) {
-    // a finger that scrolls the page is not held. An app can write data-swipe later, so the selector asks for it too
-    if (!isPage(part)) noThrow(part, '[data-part="radar"]:not([data-swipe="page"]) [data-el="surface"]');
     const marks = marksOf(part);
     give(part, 'role', 'group');
     rove(marks, marks.find(m => m.getAttribute('tabindex') === '0'));

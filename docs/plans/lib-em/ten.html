@@ -120,10 +120,10 @@ const $core = (() => {
 const PARTS = new Map(), KEY = Symbol.for('toolkit.lib.roots');
 const EACH = '[data-part]';
 const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls', 'disabled', 'hidden', 'min', 'max', 'data-text', 'data-at', 'data-count', 'data-controlled'];
-const drawnOn = new WeakSet();
+const drawnOn = new WeakMap(); // part -> where a stroke begins on it: [{ what, side }]
 let ids = 0;
 
-/** A part file calls this one time. sync(el, root): bring one part in line with its markup. on: {event: handler(e, root)}; opens(el, root): more to sync in el. */
+/** A part file calls this one time. sync(el, root): bring one part in line with its markup. strokes(el): a finger draws on it, so it calls noThrow(); this runs with data-controlled too. on: {event: handler(e, root)}; opens(el, root): more to sync in el. */
 function define(name, part) { PARTS.set(name, part); }
 
 const all = (el, selector) => [...el.querySelectorAll(selector)];
@@ -147,18 +147,25 @@ const write = (el, text) => {
 };
 /** A finger that leaves the glass while it still moves is a throw for the browser, also where nothing scrolls. The next tap, on any button of the page, then only ends the throw: it gives no click, up to
  *  a second later and more. So a part that a finger draws on says that it uses the way of the finger itself. what: where a stroke begins, the elements with touch-action: none.
- *  side: only the way of one finger to the side counts, for elements with touch-action: pan-y; up and down, and two fingers, stay with the browser. */
+ *  side: only the way of one finger to the side counts, for elements with touch-action: pan-y; up and down, and two fingers, stay with the browser.
+ *  An app can call it too, for a place of its own in the part: a second call adds that place, and the same call again adds nothing. Where the app has touch-action: none round it, the whole part counts. */
 function noThrow(part, what, side = false) {
-  if (drawnOn.has(part)) return;
-  drawnOn.add(part);
+  const own = drawnOn.get(part);
+  if (own?.some(o => o.what === what && o.side === side)) return;
+  if (own) { own.push({ what, side }); return; }
+  const places = [{ what, side }];
+  drawnOn.set(part, places);
   const from = new Map(); // finger -> where it came down: one that only trembles still taps
   part.addEventListener('touchstart', e => { for (const t of e.changedTouches) from.set(t.identifier, t); }, { passive: true });
   for (const end of ['touchend', 'touchcancel']) part.addEventListener(end, e => { for (const t of e.changedTouches) from.delete(t.identifier); }, { passive: true });
   part.addEventListener('touchmove', e => {
-    const goes = !(side && e.touches.length > 1) && [...e.changedTouches].some(t => { const at = from.get(t.identifier), x = t.clientX - at?.clientX, y = t.clientY - at?.clientY; return !at || Math.hypot(x, y) > 5 && (!side || Math.abs(x) > Math.abs(y)); });
-    if (goes && e.cancelable && e.target.closest(what)) e.preventDefault();
+    if (!e.cancelable) return;
+    const goes = side => !(side && e.touches.length > 1) && [...e.changedTouches].some(t => { const at = from.get(t.identifier), x = t.clientX - at?.clientX, y = t.clientY - at?.clientY; return !at || Math.hypot(x, y) > 5 && (!side || Math.abs(x) > Math.abs(y)); });
+    if (places.some(o => goes(o.side) && e.target.closest(o.what)) || goes(false) && isStuck(e.target)) e.preventDefault();
   }, { passive: false });
 }
+// the browser scrolls nothing from here: this element, or one round it, has touch-action: none
+const isStuck = el => { for (let up = el; up?.nodeType === 1; up = up.parentElement ?? up.getRootNode().host) if (getComputedStyle(up).touchAction === 'none') return true; return false; };
 /** A tap on a button that is on or off. */
 function turn(el, state) {
   if (!el || isOff(el)) return;
@@ -207,7 +214,7 @@ function arrows(e, group, root, kind) {
   if (!kind.many) pick(group, goal, root, kind);
 }
 
-const look = (el, root) => { if (!isControlled(el)) PARTS.get(el.dataset.part)?.sync?.(el, root); };
+const look = (el, root) => { const part = PARTS.get(el.dataset.part); part?.strokes?.(el); if (!isControlled(el)) part?.sync?.(el, root); };
 /** Bring `el`, and every part in it, in line with its markup. An app calls it after it sets the value of a range in code. */
 function sync(el) {
   const root = el.getRootNode();
@@ -756,8 +763,8 @@ function lift(e, root) {
 function letGo(code) { const field = keys.get(code); keys.delete(code); if (field && !isDown(field)) press(field, false); }
 
 define(PART, {
+  strokes(part) { noThrow(part, `[data-part="${PART}"]`); },
   sync(part) {
-    noThrow(part, `[data-part="${PART}"]`);
     const fields = fieldsOf(part);
     give(part, 'role', 'group');
     rove(fields, fields.find(f => f.getAttribute('tabindex') === '0'));

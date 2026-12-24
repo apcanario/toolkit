@@ -58,8 +58,8 @@ function lift(e, root) {
 function letGo(code) { const field = keys.get(code); keys.delete(code); if (field && !isDown(field)) press(field, false); }
 
 define(PART, {
+  strokes(part) { noThrow(part, `[data-part="${PART}"]`); },
   sync(part) {
-    noThrow(part, `[data-part="${PART}"]`);
     const fields = fieldsOf(part);
     give(part, 'role', 'group');
     rove(fields, fields.find(f => f.getAttribute('tabindex') === '0'));

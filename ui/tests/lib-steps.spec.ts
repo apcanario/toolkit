@@ -398,3 +398,33 @@ test.describe('a throw', () => {
     }
   });
 });
+// The same with the time of the finger in the events, 12 ms from one to the next: then the old code loses each tap. For each part that a finger draws on: as it is, drawn by the app (data-controlled: the library
+// brings no state in line there, and noThrow() came with it before), and the shell of a handpan in an app that has touch-action: none on the whole pan.
+test.describe('a throw, with the time of the finger', () => {
+  test.use({ hasTouch: true });
+  const PLACES = { 'step-grid': '[data-el="step"]', 'touch-pad': '[data-el="surface"]', dial: '[data-el="surface"]', handpan: '[data-el="field"]', radar: '[data-el="surface"]', bloom: '[data-el="surface"]', sphere: '[data-el="grip"]', bands: '[data-el="field"]' };
+  const CASES = [...Object.entries(PLACES).flatMap(([part, spot]) => [[part, spot, '', part], [`${part}, drawn by the app`, spot, 'data-controlled', part]]), ['the shell of a handpan', '[data-part]', 'style="touch-action: none"', 'handpan'], ['the shell of a handpan, drawn by the app', '[data-part]', 'data-controlled style="touch-action: none"', 'handpan']];
+  for (const [name, spot, attrs, part] of CASES) test(`${name}: eight taps after eight throws are eight clicks`, async ({ page }) => {
+    test.skip(page.context().browser()!.browserType().name() !== 'chromium', 'only Chromium takes real touches from a test');
+    const css = ['instruments.css', `${part}.css`].map(f => read(`lib/instruments/${f}`)).join('');
+    await page.route('http://throw.test/**', r => {
+      const file = new URL(r.request().url()).pathname.slice(1);
+      return file === 'page.html' ? r.fulfill({ contentType: 'text/html', body: `<!doctype html><meta name="viewport" content="width=device-width"><title>throw</title><style>${css} body { margin: 0; height: 3000px } #box { position: absolute; top: 0; left: 0; width: 360px; height: 480px } #tap { position: absolute; z-index: 9; top: 600px; left: 20px; width: 300px; height: 60px }</style><div id="box">${read(`lib/instruments/${part}.html`).replace('data-part=', `${attrs} data-part=`)}</div><button id="tap">Play</button>
+        <script type="module">import * as own from './lib/instruments/${part}.js'; import { mount } from './lib/core.js'; const part = document.querySelector('[data-part]'); mount(document); own.fill?.(part, { points: Array.from({ length: 40 }, (_, i) => ({ id: 'p' + i, name: 'Plant ' + i, group: 'one' })), links: [['p0', 'p1']], groups: [{ id: 'one', name: 'Herbs' }] }); own.wear?.(part, { frame() {} });
+        window.clicks = 0; document.getElementById('tap').onclick = () => clicks++; setTimeout(() => { window.ready = true; }, 200);</script>` }) : r.fulfill({ contentType: TYPES[file.split('.').pop()!] ?? 'text/plain', body: read(file) });
+    });
+    await page.goto('http://throw.test/page.html');
+    await page.waitForFunction(() => (window as any).ready);
+    const cdp = await page.context().newCDPSession(page);
+    // a place of the part: the middle of the element, or for the shell the first place that is of the part itself
+    const from = await page.locator(spot).first().evaluate((e, shell) => { const r = e.getBoundingClientRect(); if (shell) for (let y = r.top + 4; y < r.bottom; y += 6) for (let x = 8; x < 180; x += 6) if (document.elementFromPoint(x, y) === e) return { x, y }; return { x: Math.min(170, r.x + r.width / 2), y: r.y + r.height / 2 }; }, spot === '[data-part]');
+    let time = Date.now() / 1000;
+    const send = (type: string, x?: number, y?: number) => cdp.send('Input.dispatchTouchEvent', { type: type as any, timestamp: time += 0.012, touchPoints: x === undefined ? [] : [{ x, y: y! }] });
+    for (let i = 1; i <= 8; i++) {
+      await send('touchStart', from.x, from.y); for (const k of [1, 2, 3]) await send('touchMove', from.x + 50 * k, from.y - 5 * k); await send('touchEnd');
+      await send('touchStart', 150, 630); await send('touchEnd');
+      await page.waitForTimeout(60);
+    }
+    expect(await page.evaluate(() => (window as any).clicks)).toBe(8);
+  });
+});

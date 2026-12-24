@@ -291,6 +291,16 @@ for (const shadow of [false, true]) test.describe(`in a page that scrolls, ${sha
     const tap = await touch(page, [await spot(page, 'radar', 0.44, 0.25)]); await tap.up();
     await expect.poll(() => marks(page)).toBe('x-x-----');
   });
+  test('a finger that starts across and then goes up scrolls the page', async ({ page }) => {
+    test.skip(!isChromium(page), 'WebKit has no door for a stroke');
+    await open(page, { shadow, swipe: true });
+    const p = await spot(page, 'radar', 0.3, 0.75), hand = await touch(page, [p]);
+    for (let i = 1; i <= 4; i++) { await hand.move([{ x: p.x + 15 * i, y: p.y }]); await page.waitForTimeout(16); }
+    for (let i = 1; i <= 8; i++) { await hand.move([{ x: p.x + 60, y: p.y - 18 * i }]); await page.waitForTimeout(16); }
+    await page.waitForTimeout(120); await hand.up();
+    await expect.poll(() => top(page)).toBeGreaterThan(80);
+    expect([await marks(page), await told(page)]).toEqual(['x-------', []]);
+  });
   test('the app can write it later and take it away; off and refused are as without it', async ({ page }) => {
     await open(page, { shadow });
     const say = (on: boolean) => page.evaluate(on => { for (const p of ['radar', 'bloom']) if (on) (window as any).part(p).dataset.swipe = 'page'; else delete (window as any).part(p).dataset.swipe; }, on);

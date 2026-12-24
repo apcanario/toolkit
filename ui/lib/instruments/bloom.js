@@ -105,9 +105,9 @@ function touch(part, e) {
   tell(part, hit(part, e.clientX - r.left, e.clientY - r.top), 'hand', surface);
 }
 define(PART, {
+  // a finger that scrolls the page is not held. An app can write data-swipe later, so the selector asks for it too
+  strokes(part) { if (!isPage(part)) noThrow(part, '[data-part="bloom"]:not([data-swipe="page"]) [data-el="surface"]'); },
   sync(part) {
-    // a finger that scrolls the page is not held. An app can write data-swipe later, so the selector asks for it too
-    if (!isPage(part)) noThrow(part, '[data-part="bloom"]:not([data-swipe="page"]) [data-el="surface"]');
     give(part, 'role', 'group');
     if (!picked.has(part)) picked.set(part, chosenOf(part));
     show(part);

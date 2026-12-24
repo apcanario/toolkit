@@ -649,10 +649,10 @@ function wheel(e) {
 }
 
 define(PART, {
+  strokes(part) { noThrow(part, '[data-el="grip"]'); },
   sync(part) {
     const stage = named(part, 'stage'), list = named(part, 'list');
     if (!stage || !list) return;
-    noThrow(part, '[data-el="grip"]');
     give(part, 'role', 'group');
     for (const n of ['title', 'note']) if (named(part, n)) give(named(part, n), 'aria-live', 'polite');
     if (heard.has(part)) return;
