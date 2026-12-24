@@ -22,3 +22,4 @@ section { margin-top: 36px; }
 .tube .txt { padding: 0 8px; font-size: 24px; color: transparent; caret-color: transparent; }
 .rain { background: #000; padding: 8px 8px 12px; } [data-mode=day] .rain { background: #e9efe6; }
 .rain .txt { padding: 0 0 0 12px; font: 400 26px/54px "Look Plus", ui-monospace, monospace; letter-spacing: 6px; color: #effff1; caret-color: #effff1; } [data-mode=day] .rain .txt { color: #04240c; caret-color: #04240c; }
+@media (max-width: 389px) { .look.tube, .look.rain { padding-inline: 4px; } }

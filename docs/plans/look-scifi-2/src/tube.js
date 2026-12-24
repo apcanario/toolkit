@@ -74,12 +74,12 @@ LOOKS.tube = (() => {
       // the open tab throws its light on the plan below
       const a = 16 + t.tab * w3 + 5, b = a + w3 - 10; beam([[[a, 60], [14, py]], [[b, 60], [W - 14, py]]], P.on, 1.4, .8, false); solid([[a, 60], [b, 60], [W - 14, py], [14, py]], P.on, P.fill * .6); beam([box(14, py, W - 28, ph)], P.on, 2);
       // a globe that turns until now is in front
-      const X = 98, Y = py + ph / 2 - 10, R = 56, tl = -.42, spin = -pl.at * TAU + (1 - w) * 2, pt = (lo, la) => { const x = R * Math.cos(la) * Math.sin(lo), y = -R * Math.sin(la), z = R * Math.cos(la) * Math.cos(lo); return [X + x, Y + y * Math.cos(tl) - z * Math.sin(tl), y * Math.sin(tl) + z * Math.cos(tl)]; }; const near = [], back = []; const add = q => { let l = null, s = 0; for (const p of q) { const f = p[2] >= -1; if (!l || f !== s) { if (l) l.push(p); l = [p]; s = f; (f ? near : back).push(l); } else l.push(p); } };
+      const nw = W < 356, X = nw ? 82 : 98, Y = py + ph / 2 - 10, R = nw ? 52 : 56, rx = nw ? 156 : 184, tl = -.42, spin = -pl.at * TAU + (1 - w) * 2, pt = (lo, la) => { const x = R * Math.cos(la) * Math.sin(lo), y = -R * Math.sin(la), z = R * Math.cos(la) * Math.cos(lo); return [X + x, Y + y * Math.cos(tl) - z * Math.sin(tl), y * Math.sin(tl) + z * Math.cos(tl)]; }; const near = [], back = []; const add = q => { let l = null, s = 0; for (const p of q) { const f = p[2] >= -1; if (!l || f !== s) { if (l) l.push(p); l = [p]; s = f; (f ? near : back).push(l); } else l.push(p); } };
       for (let i = 0; i < Math.min(12, pl.parts); i++) { const lo = TAU * i / Math.min(12, pl.parts) + spin; add(Array.from({ length: 11 }, (_, j) => pt(lo, -Math.PI / 2 + Math.PI * j / 10))); } for (const la of [-.9, -.45, 0, .45, .9]) add(Array.from({ length: 25 }, (_, j) => pt(TAU * j / 24, la))); beam(back, P.on, 1, .22, false); beam(near, P.on, 1.4, .75, false); beam([poly(X, Y, R, 28)], P.on, 2.2, 1, false);
       const now = Array.from({ length: 11 }, (_, j) => pt(pl.at * TAU + spin, -Math.PI / 2 + Math.PI * j / 10)); beam([now], P.hi, 3.4, 1, false);
       pl.marks.forEach((m, i) => { const q = pt(m * TAU + spin, .1), nx = i === pl.next; if (q[2] < 0 && !nx) return; const s = nx ? 6 : 4; solid(box(q[0] - s, q[1] - s, s * 2, s * 2), nx ? P.red : P.hi, q[2] < 0 ? .5 : 1); });
       text(pl.now, X, py + ph - 10, 11, { al: 'center', w: 1.9, col: P.hi });
-      pl.rows.forEach((r, i) => { const y = py + 44 + i * 40, nx = i === pl.next, col = nx ? P.red : P.on; if (w * 3 < i) return; text(r[0], 184, y, 12, { w: 1.9, col }); text(r[1], W - 28, y, 12, { al: 'right', w: 1.9, col: nx ? P.red : P.hi }); beam([[[184, y + 10], [W - 28, y + 10]]], col, 1.2, nx ? 1 : P.soft, false); if (nx && blink(1)) beam([[[170, y - 11], [177, y - 5], [170, y + 1]]], P.red, 2.4, 1, false); });
+      pl.rows.forEach((r, i) => { const y = py + 44 + i * 40, nx = i === pl.next, col = nx ? P.red : P.on; if (w * 3 < i) return; text(r[0], rx, y, 12, { w: 1.9, col }); text(r[1], W - 28, y, 12, { al: 'right', w: 1.9, col: nx ? P.red : P.hi }); beam([[[rx, y + 10], [W - 28, y + 10]]], col, 1.2, nx ? 1 : P.soft, false); if (nx && blink(1)) beam([[[rx - 14, y - 11], [rx - 7, y - 5], [rx - 14, y + 1]]], P.red, 2.4, 1, false); });
       if (t.focus >= 0) aim(16 + t.focus * w3 + 1, 12, w3 - 2, 50, 11); end(c);
     },
     input(c, t) {
@@ -122,7 +122,7 @@ LOOKS.tube = (() => {
       const X = g.x + g.w * (S.beat * 2 % 8); beam([[[X, 22], [X, g.y(2) + g.h + 10]]], P.red, 2, .9, false); beam([[[X - 7, 14], [X + 7, 14], [X, 23], [X - 7, 14]]], P.red, 2.6, 1, false); for (let i = 0; i < 4; i++) text(String(i + 1), g.x + g.w * (i * 2) + g.w / 2, t.h - 24, 11, { al: 'center', w: 1.8, col: Math.floor(S.beat % 4) === i ? P.hi : P.on }); end(c);
     },
   };
-  const GRID = W => { const w = Math.min(46, (W - 12) / 8); return { x: (W - w * 8) / 2, w, h: 54, y: r => 54 + r * 100 }; };
+  const GRID = W => { const w = Math.min(46, (W - (W > 360 ? 12 : 0)) / 8); return { x: (W - w * 8) / 2, w, h: 54, y: r => 54 + r * 100 }; };
   const place = {
     dial: W => ({ ctl: [[W / 2 - 150, 34, 300, 300]], zone: [W / 2 - 150, 34, 300, 300] }), buttons: W => ({ ctl: [[12, 14, W - 136, 168], [W - 114, 58, 102, 80]] }), switches: W => ({ ctl: [[6, 20, W / 2 - 10, 92], [W / 2 + 4, 20, W / 2 - 10, 92]] }), slider: W => ({ ctl: [[22 - 13, 66, W - 18, 60]] }),
     tabs: W => { const w = (W - 32) / 3; return { ctl: [0, 1, 2].map(i => [16 + i * w, 12, w, 50]) }; }, input: W => ({ ctl: [[14, 48, W - 28, 56]] }), card: () => ({}),

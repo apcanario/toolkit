@@ -92,7 +92,7 @@ LOOKS.rain = (() => {
     },
   };
   const PANAT = (W, h) => { const s = W / 374, cx = W / 2, cy = h / 2 + 12; return NOTES.map((n, i) => { if (!i) return { x: cx, y: cy, r: 46 * s }; const g = Math.PI / 2 - [-1, 1, -3, 3, -5, 5, -7, 7][i - 1] * Math.PI / 8; return { x: cx + 122 * s * Math.cos(g), y: cy + 122 * s * Math.sin(g), r: 38 * s }; }); };
-  const GRID = W => { const w = Math.min(45, (W - 8) / 8); return { x: (W - w * 8) / 2, w, h: 66, y: r => 44 + r * 104 }; };
+  const GRID = W => { const w = Math.min(45, (W - (W > 360 ? 8 : 0)) / 8); return { x: (W - w * 8) / 2, w, h: 66, y: r => 44 + r * 104 }; };
   const place = {
     dial: W => ({ ctl: [[W / 2 - 160, 30, 320, 310]], zone: [W / 2 - 155, 33, 310, 310] }), buttons: W => ({ ctl: [[9, 48, 225, 99], [252, 59, W - 261, 77]] }), switches: W => ({ ctl: [[4, 28, W / 2 - 8, 100], [W / 2 + 4, 28, W / 2 - 8, 100]] }), slider: W => ({ ctl: [[18 - 11, 44, W - 14, 82]] }),
     tabs: W => { const w = (W - 16) / 3; return { ctl: [0, 1, 2].map(i => [8 + i * w, 4, w, 56]) }; }, input: W => ({ ctl: [[8, 40, W - 16, 50]] }), card: () => ({}), pan: (W, h) => ({ ctl: PANAT(W, h).map(a => [a.x - a.r, a.y - a.r, a.r * 2, a.r * 2]) }),
