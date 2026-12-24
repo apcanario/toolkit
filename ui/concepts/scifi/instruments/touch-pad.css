@@ -1,6 +1,7 @@
 /* scifi, the touch pad: a cross that goes to two rulers, and two rings round the finger. The outer ring is as long as the value of x, the inner one as that of y. At rest it is small and white; under a finger it is large and red.
    From the parts of this look: ../components.css, "Slider" (the grip, the ruler), the scale of ./dial.css. */
 .tp { box-shadow: inset 0 0 0 1px var(--faint); }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
 .tp-far, .tp-h, .tp-v, .tp-foot, .tp-edge { position: absolute; }
 /* rings of distance round the value, and they are only ground */
 .tp-far { left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 900px; height: 900px; margin: 0 0 -450px -450px; border-radius: 50%; background: repeating-radial-gradient(circle closest-side, transparent 0 58px, var(--faint) 58.5px 59.5px, transparent 60px); mask: radial-gradient(closest-side, #000, transparent 78%); opacity: .7; }

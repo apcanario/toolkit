@@ -115,7 +115,7 @@ def markup():
     big = svg("ring back", circle(99, "faint"), path(ticks(88, 94, 6), "faint"), path(arc(74, 150, 330), "faint"))
     out = {
         "button": f'''<div class="air keys">
-  {big}
+  <i class="cut">{big}</i>
   <button data-el="button" class="hold start">{HOLD}<i class="charge"></i></button>
   <button data-el="button" class="hold left">{HOLD}</button><button data-el="button" class="hold right">{HOLD}</button>
   <button data-el="button" class="play">{play}</button>
@@ -217,7 +217,7 @@ def instruments():
   <div data-el="surface" class="v-number"><i class="lock"></i><i class="v-scale" data-scale><i class="v-ruler"></i><i class="v-run"></i><i class="v-mark" data-mark></i></i><input data-el="input" class="v-digits"></div>
 </div>''',
         "touch-pad": f'''<div data-el="touch-pad" class="air">
-  <div data-el="surface" class="tp"><i class="tp-far"></i><i class="tp-h"></i><i class="tp-v"></i>{aim("tp-rest")}<i data-el="finger" class="tp-aim">{aim("tp-held")}</i><i class="tp-foot"></i><i class="tp-edge"></i><span data-el="y-label" class="what tp-name"></span><span data-el="x-label" class="what tp-name"></span><span class="numbers tp-figure"><output data-el="x-value"></output><output data-el="y-value"></output></span><input data-el="x"><input data-el="y"></div>
+  <div data-el="surface" class="tp"><canvas class="ink" aria-hidden="true"></canvas><i class="tp-far"></i><i class="tp-h"></i><i class="tp-v"></i>{aim("tp-rest")}<i data-el="finger" class="tp-aim">{aim("tp-held")}</i><i class="tp-foot"></i><i class="tp-edge"></i><span data-el="y-label" class="what tp-name"></span><span data-el="x-label" class="what tp-name"></span><span class="numbers tp-figure"><output data-el="x-value"></output><output data-el="y-value"></output></span><input data-el="x"><input data-el="y"></div>
 </div>''',
         "harmony-pad": '''<div data-el="touch-pad" class="air">
   <p data-el="chord" class="hp-chord"><span data-el="now" class="hp-now"></span><span data-el="next" class="hp-next"></span></p>

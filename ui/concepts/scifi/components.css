@@ -12,6 +12,9 @@ h2, h3 { font: inherit; }
 .title, .figure, .place, .entry { font-weight: 300; color: var(--hi); letter-spacing: -.01em; }
 .what { font: var(--caps); text-transform: uppercase; letter-spacing: .05em; color: var(--hi); }
 
+/* a drawing that is wider than its tile ends at the tile */
+.cut { position: absolute; inset: 0; overflow: hidden; }
+
 /* ---- the lines ---- */
 svg { display: block; position: absolute; overflow: visible; pointer-events: none; }
 path, circle { fill: none; stroke: var(--soft); vector-effect: non-scaling-stroke; }
@@ -25,16 +28,16 @@ path, circle { fill: none; stroke: var(--soft); vector-effect: non-scaling-strok
 .lead { position: absolute; height: 1px; background: var(--soft); } .lead::before { content: ""; position: absolute; inset-inline-start: -2px; top: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--rest); }
 
 /* ---- a held word: two arcs at rest, one ring when it is on ---- */
-.hold { --gap: 13px; position: relative; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 99px; font-weight: 550; font-size: 13px; line-height: 1.15; text-transform: uppercase; letter-spacing: .05em; color: var(--hi); transition: color var(--near); }
-.hold::before, .hold::after { content: ""; position: absolute; inset: 0; border: 1.8px solid var(--rest); border-radius: inherit; transition: clip-path var(--near) var(--glide), border-color var(--near); }
+.hold { --gap: 13px; position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 20px; border-radius: 99px; font-weight: 550; font-size: 13px; line-height: 1.15; text-transform: uppercase; letter-spacing: .05em; color: var(--hi); transition: color var(--near); }
+.hold::before, .hold::after { content: ""; position: absolute; z-index: -1; inset: 4px; border: 1.8px solid var(--rest); border-radius: inherit; transition: clip-path var(--near) var(--glide), border-color var(--near); }
 .hold::before { clip-path: inset(0 calc(50% + var(--gap)) 0 0); } .hold::after { clip-path: inset(0 0 0 calc(50% + var(--gap))); }
-.echo { position: absolute; inset: -4px; border: 1px solid var(--faint); border-radius: 99px; mask: linear-gradient(90deg, #000 20px, transparent 0 calc(100% - 20px), #000 0); transition: inset var(--near) var(--glide); }
+.echo { position: absolute; inset: 0; border: 1px solid var(--faint); border-radius: 99px; mask: linear-gradient(90deg, #000 20px, transparent 0 calc(100% - 20px), #000 0); transition: inset var(--near) var(--glide); }
 @media (hover: hover) { .hold:hover:not(:disabled, [aria-disabled="true"]) { --gap: 5px; } .hold:hover > .echo { border-color: var(--rest); } }
-.hold:is([aria-pressed="true"], [aria-checked="true"]) { --gap: -1px; background: var(--ember); } .hold:is([aria-pressed="true"], [aria-checked="true"])::before, .hold:is([aria-pressed="true"], [aria-checked="true"])::after { border: 4px solid var(--live); } .hold:is([aria-pressed="true"], [aria-checked="true"]) > .echo { border-color: transparent; }
-.hold:active:not(:disabled, [aria-disabled="true"]) { --gap: 0px; } .hold:active:not(:disabled, [aria-disabled="true"])::before, .hold:active:not(:disabled, [aria-disabled="true"])::after { border-color: var(--live); border-width: 2.5px; } .hold:active:not(:disabled, [aria-disabled="true"]) > .echo { inset: 4px; border-color: var(--live); }
+.hold:is([aria-pressed="true"], [aria-checked="true"]) { --gap: -.5px; } .hold:is([aria-pressed="true"], [aria-checked="true"])::before, .hold:is([aria-pressed="true"], [aria-checked="true"])::after { border: 4px solid var(--live); } .hold:is([aria-pressed="true"], [aria-checked="true"]) > .echo { z-index: -2; inset: 5px; border-color: transparent; background: var(--ember); mask: none; }
+.hold:active:not(:disabled, [aria-disabled="true"]) { --gap: 0px; } .hold:active:not(:disabled, [aria-disabled="true"])::before, .hold:active:not(:disabled, [aria-disabled="true"])::after { border-color: var(--live); border-width: 2.5px; } .hold:active:not(:disabled, [aria-disabled="true"]) > .echo { inset: 9px; border-color: var(--live); }
 .hold[aria-busy="true"] { cursor: progress; } .hold[aria-busy="true"]::before, .hold[aria-busy="true"]::after { border-style: dashed; clip-path: none; }
 /* the main one: its two ends are charged */
-.charge { position: absolute; inset: 6px; border-radius: 99px; background: repeating-linear-gradient(90deg, var(--val) 0 4px, transparent 4px 6px); mask: linear-gradient(90deg, #000, rgba(0, 0, 0, .35) 13%, transparent 13% 87%, rgba(0, 0, 0, .35) 87%, #000); }
+.charge { position: absolute; z-index: -1; inset: 10px; border-radius: 99px; background: repeating-linear-gradient(90deg, var(--val) 0 4px, transparent 4px 6px); mask: linear-gradient(90deg, #000, rgba(0, 0, 0, .35) 13%, transparent 13% 87%, rgba(0, 0, 0, .35) 87%, #000); }
 .hold:active:not(:disabled) > .charge { background-image: repeating-linear-gradient(90deg, var(--live) 0 4px, transparent 4px 6px); } .hold[aria-busy="true"] > .charge { opacity: .4; }
 :is(button, summary):disabled, [aria-disabled="true"] { cursor: default; } .hold:is(:disabled, [aria-disabled="true"]) { color: var(--words); opacity: .5; } .hold:is(:disabled, [aria-disabled="true"])::before, .hold:is(:disabled, [aria-disabled="true"])::after { border-style: dotted; }
 :is(button, summary):focus-visible { outline: 2px solid var(--hi); outline-offset: 3px; }
@@ -45,10 +48,10 @@ path, circle { fill: none; stroke: var(--soft); vector-effect: non-scaling-strok
 [aria-checked="true"] > .lamp :is(.shut, .core, .glow), .said :is(.shut, .core) { opacity: 1; scale: 1; rotate: 0deg; } [aria-checked="true"] > .lamp .apart { opacity: 0; rotate: 70deg; } [aria-checked="true"] > .lamp .eye { stroke: none; }
 
 /* ---- Button ---- */
-.keys { display: grid; grid-template: 48px 44px minmax(0, 1fr) / 1fr 1fr; gap: 9px 14px; padding: 14px var(--side) 8px; }
-.start { grid-column: 1 / 3; font-size: clamp(20px, 13cqw, 26px); font-weight: 400; } .keys > :is(.left, .right) { padding: 0 6px; }
-.keys > .back { width: max(126cqw, 118cqh); aspect-ratio: 1; left: 50%; top: calc(50cqh + 72px); translate: -50% -50%; }
-.play { grid-column: 1 / 3; justify-self: center; position: relative; height: 100%; aspect-ratio: 1; max-height: 104px; border-radius: 50%; place-self: center; } .disc { inset: 0; width: 100%; height: 100%; }
+.keys { display: grid; grid-template: 56px 52px minmax(0, 1fr) / 1fr 1fr; gap: 1px 6px; padding: 10px 10px 8px; }
+.start { grid-column: 1 / 3; font-size: clamp(20px, 13cqw, 26px); font-weight: 400; } .keys > :is(.left, .right) { padding: 0 8px; }
+.keys .back { width: max(126cqw, 118cqh); aspect-ratio: 1; left: 50%; top: calc(50cqh + 68px); translate: -50% -50%; }
+.play { margin-top: 7px; grid-column: 1 / 3; justify-self: center; position: relative; height: calc(100% - 7px); aspect-ratio: 1; max-height: 104px; border-radius: 50%; place-self: center; } .disc { inset: 0; width: 100%; height: 100%; }
 .disc .tri { fill: var(--on-lens); } .disc .on { stroke: var(--live); opacity: 0; } .disc .lens { transition: scale var(--near) var(--seat); }
 @media (hover: hover) { .play:hover:not(:disabled) :is(path:first-child, .heavy:not(.on)) { stroke: var(--hi); } }
 .play:active:not(:disabled) .on { opacity: 1; stroke-dasharray: none; } .play:active:not(:disabled) .heavy:not(.on) { opacity: 0; } .play:active:not(:disabled) .lens { scale: .88; } .play:active:not(:disabled) .tri { fill: var(--lens-live); }
@@ -56,20 +59,20 @@ path, circle { fill: none; stroke: var(--soft); vector-effect: non-scaling-strok
 .play[aria-pressed="true"] .on { opacity: 1; }
 
 /* ---- Choice ---- */
-.picks { display: grid; grid-template-rows: minmax(0, 1fr) 46px; gap: 14px; padding: 10px 8px 14px; }
-.one { --d: min(100cqw - 18px, (100cqh - 88px) * 1.7); position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: var(--d); height: calc(var(--d) * .58); place-self: center; }
+.picks { display: grid; grid-template-rows: minmax(0, 1fr) 54px; gap: 10px; padding: 10px 6px 10px; }
+.one { --d: min(100cqw - 18px, (100cqh - 88px) * 1.7); position: relative; display: grid; grid-template-columns: 1fr minmax(44px, .84fr) 1fr; width: var(--d); height: calc(var(--d) * .58); place-self: center; }
 .fan { inset: 0; width: 100%; height: calc(var(--d) * .52); } .picks:dir(rtl) .fan { scale: -1 1; }
 .fan > g, .edge > g { opacity: 0; transition: opacity var(--near); } :is(.fan, .edge) .heavy { stroke: var(--live); } :is(.fan, .edge) .glow { stroke: var(--halo-live); } .fan .glow { stroke-width: 26; } .fan .near { stroke-width: 16; }
 .fan > .hand { opacity: 1; transform: rotate(-51.5deg); transition: transform var(--fold) var(--glide); }
 :is(.one, .tabs):has(> .w1:is([aria-checked="true"], [aria-selected="true"])) .s1, :is(.one, .tabs):has(> .w2:is([aria-checked="true"], [aria-selected="true"])) .s2, :is(.one, .tabs):has(> .w3:is([aria-checked="true"], [aria-selected="true"])) .s3 { opacity: 1; }
 .one:has(> .w2[aria-checked="true"]) .hand { transform: rotate(0deg); } .one:has(> .w3[aria-checked="true"]) .hand { transform: rotate(51.5deg); }
 .way { position: relative; font-weight: 500; font-size: clamp(12px, 7.5cqw, 15px); line-height: 1.1; text-transform: uppercase; letter-spacing: .04em; border-radius: 12px; }
-.one > .way { padding-top: calc(var(--d) * .42); } .one > .w2 { padding: 0 0 calc(var(--d) * .035); }
+.one > .way { font-size: clamp(12px, 7.2cqw, 15px); letter-spacing: .02em; padding-top: calc(var(--d) * .42); } .one > .w2 { padding: 0 0 calc(var(--d) * .035); }
 .way:is([aria-checked="true"], [aria-selected="true"]) { color: var(--hi); font-weight: 600; }
 @media (hover: hover) { .way:hover:not(:disabled) { color: var(--hi); text-decoration: underline 1px; text-underline-offset: 4px; } }
 .way:active:not(:disabled) { color: var(--live); text-decoration: underline 3px; text-underline-offset: 4px; }
 .way:disabled, .way[aria-disabled="true"] { opacity: .45; text-decoration: line-through 1px; } .way:focus-visible { outline-offset: -2px; }
-.set { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; padding: 0 4px; } .set > .hold { padding: 0 5px; font-size: clamp(11px, 6.9cqw, 13px); letter-spacing: .02em; --gap: 9px; } .set > .hold[aria-pressed="true"] { --gap: -1px; }
+.set { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding: 0 1px; } .set > .hold { padding: 0 6px; font-size: clamp(11px, 6.9cqw, 13px); letter-spacing: .02em; --gap: 9px; } .set > .hold[aria-pressed="true"] { --gap: -.5px; }
 
 /* ---- Switch ---- */
 .arms { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); padding: 6px 0; }
@@ -107,14 +110,14 @@ path, circle { fill: none; stroke: var(--soft); vector-effect: non-scaling-strok
 
 /* ---- Sheet ---- */
 .store { --d: min(80cqw, 74cqh); --step: min((100cqh - 74px - var(--d) * .36) / 3.15, var(--d) * .56); }
-.store > .opener { position: absolute; left: var(--side); right: var(--side); bottom: 14px; min-height: 46px; } .stack { position: absolute; left: 50%; top: calc((100cqh - 66px) / 2); }
+.store > .opener { position: absolute; left: 10px; right: 10px; bottom: 10px; min-height: 54px; } .stack { position: absolute; left: 50%; top: calc((100cqh - 66px) / 2); }
 .plate .tri { fill: var(--on-lens); } .plate { width: var(--d); height: var(--d); left: calc(var(--d) / -2); top: calc(var(--d) / -2); transform: translateY(calc(var(--k) * var(--step) * var(--far, 1))) matrix(1, -.1, 0, .34, 0, 0); transition: transform var(--fold) var(--glide); }
 .p1 { --k: 1.5; } .p2 { --k: .5; } .p3 { --k: -.5; } .p4 { --k: -1.5; } .axis { position: absolute; width: 1px; left: -.5px; top: calc(var(--step) * -1.5 + var(--d) * .11); height: calc(var(--step) * 3 - var(--d) * .11); background: repeating-linear-gradient(var(--rest) 0 4px, transparent 4px 7px); transition: scale var(--fold) var(--glide); scale: 1 var(--far, 1); }
 @media (hover: hover) { .store:has(.opener:hover) { --far: 1.07; } } .store:has(.opener:active) { --far: .45; } .store:has(.opener:active) .p2 .heavy { stroke: var(--live); }
 .panel { position: fixed; inset: auto 12px max(16px, env(safe-area-inset-bottom)); margin: 0 auto; width: auto; max-width: 520px; max-height: calc(100% - 40px); border: 0; padding: 26px 22px 22px; background: var(--solid); overflow: hidden; border-radius: 0; flex-direction: column; } .panel[open] { display: flex; }
 .panel > .lock { --tone: var(--rest); --arm: 22px; inset: 7px; } .crest { width: 176px; height: 176px; inset-inline-end: -58px; top: -88px; }
 .panel > .title { position: relative; font-size: 34px; line-height: 1.1; padding-inline-end: 64px; } .panel > .text { position: relative; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 8px; margin: 0 -6px; padding: 10px 6px 8px; } .text > label { margin-top: 8px; font: var(--caps); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--hi); }
-.panel .hold { min-height: 48px; margin: 8px 2px 4px; } .panel .done { flex: none; font-size: 19px; font-weight: 450; }
+.panel .hold { min-height: 58px; margin: 4px -4px 0; } .panel .done { flex: none; font-size: 19px; font-weight: 450; }
 .write { width: 100%; height: 50px; border: 1px solid var(--rest); border-radius: 0; padding: 0 14px; background: var(--air); color: var(--hi); font: 400 18px/1.2 var(--face); outline: 0; appearance: none; -webkit-appearance: none; } .write:focus-visible { outline: 2px solid var(--hi); outline-offset: 2px; border-color: var(--live); } .write::placeholder { color: var(--words); opacity: 1; }
 /* it opens as an iris does */
 .panel { clip-path: circle(0 at 50% 100%); opacity: 0; transition: clip-path var(--fold) var(--glide), opacity var(--near), display var(--fold) allow-discrete, overlay var(--fold) allow-discrete; } .panel[open] { clip-path: circle(150% at 50% 100%); opacity: 1; }
@@ -160,7 +163,7 @@ path, circle { fill: none; stroke: var(--soft); vector-effect: non-scaling-strok
 .ask:has([aria-invalid="true"]) > .lock { --tone: var(--warn); border-width: 4px; } .entry[aria-invalid="true"] { background: repeating-linear-gradient(135deg, var(--warn) 0 5px, transparent 5px 10px) 50% 100% / 100% 5px no-repeat; }
 
 /* ---- Card ---- */
-.story { position: absolute; inset: 0; padding: 13px var(--side); } .story > .title { font-size: clamp(25px, 15.5cqw, 32px); line-height: 1.1; margin-bottom: 4px; } .story > p { text-wrap: pretty; max-width: 23em; position: relative; }
+.story { position: absolute; inset: 0; overflow: hidden; padding: 13px var(--side); } .story > .title { font-size: clamp(25px, 15.5cqw, 32px); line-height: 1.1; margin-bottom: 4px; } .story > p { text-wrap: pretty; max-width: 23em; position: relative; }
 .min { --d: min(76cqw, 70cqh); width: var(--d); height: var(--d); inset-inline-end: calc(var(--d) * -.33); bottom: calc(var(--d) * -.22); } .scene:dir(rtl) .min { scale: -1 1; }
 .story > .time-of { position: absolute; inset-inline-start: var(--side); bottom: 12px; font-size: 19px; line-height: 1; font-weight: 450; color: var(--hi); white-space: nowrap; } .story > .lead { inset-inline-start: var(--side); bottom: 37px; width: calc(100cqw - var(--side) - var(--d2, min(76cqw, 70cqh)) * .64); } .story > .lead::before { inset-inline: auto -2px; }
 
