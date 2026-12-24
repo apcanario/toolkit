@@ -8,7 +8,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const S = {
   tempo: 96, level: -12, x: .62, y: .55, name: 'Slow water', tab: 0, motion: !calm.matches, sound: false,
   steps: [[1, 0, 0, 0, 1, 0, 1, 0], [0, 0, 1, 0, 0, 0, 1, 0], [1, 0, 1, 1, 1, 0, 1, 1]], undo: null, run: -1,
-  beat: 0, hit: NOTES.map(() => -99), last: 0, note: 0, cut: -99, start: Date.now() - 724e3,
+  beat: 0, hit: NOTES.map(() => -99), last: 4, cut: -99, start: Date.now() - 724e3,
 };
 // what is derived from the values: every small text on a tile comes from here
 const D = {
@@ -104,7 +104,7 @@ function beatSound(i) { if (!S.sound || !audio) return; if (S.steps[0][i]) ping(
 class Tile {
   constructor(look, kind, host) { Object.assign(this, { look, kind, ctl: [], down: [], press: [], time: [], focus: -1, seen: false, born: null, next: 0, dirty: true, a: { tempo: 40, level: -48, x: .5, y: .5 }, sway: [0, 0], locked: -99, turned: -99, typed: -99 });
     this.el = el('div', { class: 't t-' + kind, 'data-kind': kind }, host); this.cv = el('canvas', { 'aria-hidden': 'true' }, this.el); this.c = this.cv.getContext('2d'); BUILD[kind](this); }
-  size() { const w = this.el.clientWidth; if (!w) return; const d = Math.min(devicePixelRatio || 1, LOOKS[this.look].dpr || 3); this.w = w; this.h = H[this.kind]; this.el.style.height = this.h + 'px'; this.cv.width = w * d; this.cv.height = this.h * d; this.d = d;
+  size() { const w = this.el.clientWidth; if (!w) return; const d = Math.min(devicePixelRatio || 1, LOOKS[this.look].dpr || 3); this.w = w; this.h = H[this.kind]; this.el.style.height = this.h + this.el.offsetHeight - this.el.clientHeight + 'px'; this.cv.width = w * d; this.cv.height = this.h * d; this.d = d;
     const p = LOOKS[this.look].place[this.kind](w, this.h); this.p = p; (p.ctl || []).forEach((r, i) => put(this.ctl[i], r)); if (p.zone) put(this.zone, p.zone); this.mem = null; this.dirty = true; }
   // progress of the wake, from a to b milliseconds after the tile came into view
   up(a, b) { return S.motion || this.dirtyWake ? ease(clamp(((clock - this.born) * 1000 - a) / (b - a))) : 1; }

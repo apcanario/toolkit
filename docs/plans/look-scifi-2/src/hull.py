@@ -19,7 +19,7 @@ im-=np.clip(n(30),0,3)[...,None]*np.array([7,9,11])
 Image.fromarray(np.clip(im,0,255).astype('uint8')).save('hull.webp',quality=62)
 # dust and fine scratches on the glass, light on nothing
 A=np.zeros((N,N))
-for _ in range(26):
+for _ in range(3):
     x,y=R.integers(0,N,2);L=R.integers(20,140);a=R.normal(-.6,.6);t=np.arange(L);c=R.normal(0,.003)
     A[(y+np.sin(a+c*t)*t).astype(int)%N,(x+np.cos(a+c*t)*t).astype(int)%N]=R.uniform(.15,.5)
 A=G(A,.5,mode='wrap')+ (R.random((N,N))>.9993)*.55; A=G(A,.4,mode='wrap')+np.clip(n(26)-.6,0,3)*.022*(1+.3*n(.7))

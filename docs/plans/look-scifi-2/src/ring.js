@@ -1,8 +1,9 @@
 // Direction 1: one centre, thin rings at different depths. A ring is a value, a tick is a step, a bracket is the focus.
 'use strict';
 LOOKS.ring = (() => {
+  const TX = .3, TY = -.27; // every ring lies in one plane
   const NIGHT = { ground: ['#02060b', '#061320'], hi: '#f2fdff', on: '#74dcff', text: '#a9def2', warm: '#ffb13d', soft: .42, faint: .17, glow: .2, blend: 'lighter', ink: '#02060b' };
-  const DAY = { ground: ['#0f4f86', '#2a6a92'], hi: '#ffffff', on: '#ffffff', text: '#ffffff', warm: '#ffe08a', soft: .62, faint: .3, glow: 0, blend: 'source-over', ink: '#0d3a63' };
+  const DAY = { ground: ['#1f4358', '#447283'], hi: '#f1fff4', on: '#93ffb9', text: '#d6ffe2', warm: '#ffd84d', soft: .6, faint: .3, glow: 0, blend: 'source-over', ink: '#10303f' };
   let P = NIGHT;
   const FACE = '"Look Saira", "Saira", "DIN Alternate", sans-serif', A0 = Math.PI * .75, SW = Math.PI * 1.5;
   // ---- drawing ----
@@ -15,6 +16,8 @@ LOOKS.ring = (() => {
   const spoke = (c, p, g, r0, r1, z = 0) => { const a = p(r0 * Math.cos(g), r0 * Math.sin(g), z), b = p(r1 * Math.cos(g), r1 * Math.sin(g), z); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); };
   function word(c, s, x, y, size, o = {}) { c.font = `${o.w || 500} ${size}px ${FACE}`; c.letterSpacing = (o.sp ?? (size < 16 ? 1.1 : 0)) + 'px'; c.textAlign = o.al || 'left'; c.textBaseline = 'alphabetic'; c.fillStyle = o.col || P.text; c.globalAlpha = o.a ?? 1;
     if (o.al === 'center') x += (o.sp ?? (size < 16 ? 1.1 : 0)) / 2; c.fillText(o.keep ? s : s.toUpperCase(), x, y); const w = c.measureText(o.keep ? s : s.toUpperCase()).width; c.letterSpacing = '0px'; return w; }
+  // what stands in a ring lies in its plane
+  const lie = (c, o, [a, b], fn) => { c.save(); c.translate(o[0], o[1]); c.transform(Math.cos(b), Math.sin(b) * Math.sin(a), 0, Math.cos(a), 0, 0); fn(); c.restore(); };
   // a line from a point on a ring to its words: a dot, an elbow, a level line
   function lead(c, from, bend, to, u, col = P.on) { if (u <= 0) return; pen(c, col, P.soft + .25, 1); const d1 = Math.hypot(bend[0] - from[0], bend[1] - from[1]), d2 = Math.abs(to - bend[0]), g = u * (d1 + d2); c.beginPath(); c.moveTo(...from);
     const f = clamp(g / d1); c.lineTo(mix(from[0], bend[0], f), mix(from[1], bend[1], f)); if (g > d1) c.lineTo(mix(bend[0], to, (g - d1) / d2), bend[1]); c.stroke(); c.fillStyle = col; c.globalAlpha = 1; c.beginPath(); c.arc(...from, 2.2, 0, TAU); c.fill(); }
@@ -24,9 +27,9 @@ LOOKS.ring = (() => {
   // the set of rings leans, and leans a little more to the finger
   function lean(t, tx, ty, dt) { const s = S.motion ? 1 : 0, wx = tx + s * .035 * Math.sin(clock * .5 + 1), wy = ty + s * .06 * Math.sin(clock * .37) + (t.nudge || 0); return [wx, wy]; }
   const beatUp = (n, at) => { const d = (S.beat * n - at) % 1; return S.motion ? Math.max(0, 1 - d * 1.6) : 0; };
-  const spark = (c, x, y, r, a, col) => { if (!P.glow) return; const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'transparent'); c.globalAlpha = a; c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); };
-  const halo = (c, col, w, k, path) => { if (P.glow) for (const [m, a] of [[4, .16], [10, .085], [18, .05], [28, .03]]) { pen(c, col, a * k, w + m); path(); } };
-  function heavy(c, p, r, w, a, b, z, col = P.on) { halo(c, col, w, 1, () => arc(c, p, r, a, b, z)); pen(c, col, 1, w); arc(c, p, r, a, b, z); }
+  const spark = (c, x, y, r, a, col) => { if (!P.glow) { c.fillStyle = P.ink; c.globalAlpha = Math.min(.42, a + .12); c.beginPath(); c.arc(x, y, r > 100 ? r : r * .62, 0, TAU); c.fill(); return; } const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'transparent'); c.globalAlpha = a; c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); };
+  const halo = (c, col, w, k, path) => { if (P.glow) for (const [m, a] of [[3, .15], [8, .08], [15, .04]]) { pen(c, col, a * k, w + m); path(); } };
+  function heavy(c, p, r, w, a, b, z, col = P.glow ? P.on : P.hi) { halo(c, col, w, 1, () => arc(c, p, r, a, b, z)); pen(c, col, 1, w); arc(c, p, r, a, b, z); }
   // words that run along a ring
   function curve(c, p, s, r, mid, size, col, a) { c.font = `600 ${size}px ${FACE}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.globalAlpha = a; const up = Math.sin(mid) < .3, sp = 1.6, ws = [...s].map(k => c.measureText(k).width + sp), all = ws.reduce((x, y) => x + y, 0); let g = mid - (up ? 1 : -1) * all / 2 / r; [...s].forEach((k, i) => { const h = (up ? 1 : -1) * ws[i] / r, q = p(r * Math.cos(g + h / 2), r * Math.sin(g + h / 2), 0); c.save(); c.translate(q[0], q[1]); c.rotate(g + h / 2 + (up ? Math.PI / 2 : -Math.PI / 2)); c.fillText(k, 0, 0); c.restore(); g += h; }); return all / r; }
   const PACE = [[40, 60, 'LARGO'], [60, 76, 'ADAGIO'], [76, 108, 'ANDANTE'], [108, 120, 'MOD.'], [120, 168, 'ALLEGRO'], [168, 200, 'PRESTO']];
@@ -35,17 +38,17 @@ LOOKS.ring = (() => {
     dial(c, t, dt) {
       begin(c, t); const W = t.w, cx = W / 2, cy = 188, f = (t.a.tempo - 40) / 160, u = t.up(0, 900), v = A0 + SW * f * t.up(300, 1000), pr = t.press[0], now = t.a.tempo;
       t.nudge = mix(t.nudge || 0, t.drag ? clamp((t.dir || 0) * 6, -.35, .35) : 0, .12); if (t.drag) t.dir *= .9;
-      const [tx, ty] = lean(t, .3, -.24, dt), sp = t.up(100, 1100) * (.5 + pr * .4), p = eye(cx, cy, tx, ty), z = k => k * sp, up = -Math.PI / 2;
+      const [tx, ty] = lean(t, TX, TY, dt), sp = t.up(100, 1100) * (.5 + pr * .4), p = eye(cx, cy, tx, ty), z = k => k * sp, up = -Math.PI / 2;
       spark(c, cx, cy, 130, .3 + pr * .2, P.glow ? '#0f6f9c' : '#fff');
       // the names of the tempo: six pieces of one ring, each as long as its range
       for (const [a, b, name] of PACE) { const g0 = A0 + SW * (a - 40) / 160 + .018, g1 = A0 + SW * (b - 40) / 160 - .018, on = now >= a && now < b + (b === 200), m = (g0 + g1) / 2; if (g0 > A0 + SW * u) continue; if (on) { const h = (name.length * 9.6 + 12) / 172 / 2; pen(c, P.on, .9, 1.4); arc(c, p, 172, g0, m - h); arc(c, p, 172, m + h, g1); curve(c, p, name, 172, m, 12, P.hi, u); } else { pen(c, P.on, P.soft, 1); arc(c, p, 172, g0, g1); } }
       // the scale: one tick is two beats per minute
       const n = Math.round(80 * u); pen(c, P.on, .6, 1); c.beginPath(); for (let i = 0; i <= n; i++) if (i % 10) spoke(c, p, A0 + SW * i / 80, 136, i % 5 ? 141 : 144); c.stroke();
       pen(c, P.hi, .95, 1.6); c.beginPath(); for (let i = 0; i <= n; i += 10) spoke(c, p, A0 + SW * i / 80, 136, 147); c.stroke();
-      for (let i = 0; i <= n; i += 10) { const g = A0 + SW * i / 80, q = p(157 * Math.cos(g), 157 * Math.sin(g)), near = Math.abs(i / 80 - f) < .045; word(c, String(40 + i * 2), q[0], q[1] + 4, 11, { al: 'center', sp: 0, col: P.text, a: near ? 0 : 1 }); }
+      for (let i = 0; i <= n; i += 10) { const g = A0 + SW * i / 80, q = p(157 * Math.cos(g), 157 * Math.sin(g)), near = Math.abs(i / 80 - f) < .045; lie(c, q, [tx, ty], () => word(c, String(40 + i * 2), 0, 4, 11.5, { al: 'center', sp: 0, a: near ? 0 : 1 })); }
       // the value: the only heavy line, one bar for each tick that it has passed
-      pen(c, P.on, .55, 1); arc(c, p, 116, A0, A0 + SW * u, z(20)); arc(c, p, 132, A0, A0 + SW * u, z(20));
-      halo(c, P.on, 10, 1.1, () => arc(c, p, 124, A0, v, z(20))); c.fillStyle = P.on; for (let i = 0; i < 80 * f; i++) { const g = A0 + SW * i / 80, e = Math.min(v, g + SW / 80 - .014); if (e > g && g < v) { c.globalAlpha = .55 + .45 * i / (80 * f); band(c, p, 119, 129, g, e, z(20)); } }
+      pen(c, P.on, .55, 1); arc(c, p, 116, A0, A0 + SW * u, z(20));
+      halo(c, P.on, 10, 1.1, () => arc(c, p, 124, A0, v, z(20))); c.fillStyle = P.glow ? P.on : P.hi; for (let i = 0; i < 80 * f; i++) { const g = A0 + SW * i / 80, e = Math.min(v, g + SW / 80 - .014); if (e > g && g < v) { c.globalAlpha = .55 + .45 * i / (80 * f); band(c, p, 119, 129, g, e, z(20)); } }
       // one turn is one bar, and the four beats of it
       const bar = (S.beat / 4) % 1; for (let i = 0; i < 4; i++) { const g = up + TAU * i / 4, b = Math.floor(S.beat % 4) === i ? beatUp(1, 0) : 0; pen(c, b > .02 ? P.hi : P.on, .5 + b * .5, 1 + b * 2.4); arc(c, p, 104, g + .05, g + (TAU / 4 - .05) * u, z(50)); } pen(c, P.hi, 1, 2.6); arc(c, p, 98, up, up + TAU * bar * u, z(50));
       // sixteen steps, the bright one walks
@@ -53,16 +56,16 @@ LOOKS.ring = (() => {
       // the pointer
       const m = [[131, 0], [146, -.045], [146, .045]].map(([r, d]) => p(r * Math.cos(v + d), r * Math.sin(v + d), z(20))); c.globalCompositeOperation = 'source-over'; c.fillStyle = pr ? P.warm : P.hi; c.globalAlpha = u; c.beginPath(); m.forEach(q => c.lineTo(q[0], q[1])); c.fill(); c.globalCompositeOperation = P.blend;
       pen(c, pr ? P.warm : P.hi, u, 1.6); c.beginPath(); spoke(c, p, v, 110, 132, z(20)); c.stroke();
-      const o = p(0, 0, z(100)), big = Math.round(mix(40, now, t.up(300, 1000))); word(c, String(big), o[0], o[1] + 24, 76, { al: 'center', w: 250, col: P.hi, sp: -1.5, a: t.up(250, 500) }); word(c, 'bpm', o[0], o[1] + 45, 13, { al: 'center' });
+      const o = p(0, 0, z(100)), big = Math.round(mix(40, now, t.up(300, 1000))); lie(c, o, [tx, ty], () => { word(c, String(big), 0, 24, 78, { al: 'center', w: 250, col: P.hi, sp: -1.5, a: t.up(250, 500) }); word(c, 'bpm', 0, 45, 13, { al: 'center' }); });
       // each line goes from its ring to its number
       const k = t.up(700, 1150), at = (r, g, zz) => p(r * Math.cos(g), r * Math.sin(g), z(zz)).slice(0, 2);
       word(c, 'Tempo', 14, 30, 19, { col: P.hi, sp: .6 });
       const tag = (from, x, al, y, a, b) => { const e = x + (al === 'right' ? -44 : 44); lead(c, from, [e, y], x, k); word(c, a, x, y - 6, 11, { a: k, al }); word(c, b, x, y + 18, 17, { a: k, col: P.hi, keep: 1, al, sp: .2 }); };
-      tag(at(98, 2.2, 50), 14, 'left', 342, 'Beat', Math.round(D.beatMs) + ' ms'); tag(at(104, .94, 50), W - 14, 'right', 342, 'Bar', D.bar.toFixed(2) + ' s');
+      tag(at(98, 1.92, 50), 14, 'left', 342, 'Beat', Math.round(D.beatMs) + ' ms'); tag(at(104, 1.22, 50), W - 14, 'right', 342, 'Bar', D.bar.toFixed(2) + ' s');
       if (t.focus === 0) hold(c, cx - 180, 4, 360, t.h - 8, 18);
     },
     buttons(c, t, dt) {
-      begin(c, t); const pr = t.press, u = t.up(0, 700), run = S.run >= 0, g = run ? clamp((S.beat - S.run) / 16) : 0, X = 88, Y = 98, [tx, ty] = lean(t, .42, .3, dt), p = eye(X, Y, tx, ty);
+      begin(c, t); const pr = t.press, u = t.up(0, 700), run = S.run >= 0, g = run ? clamp((S.beat - S.run) / 16) : 0, X = 88, Y = 98, [tx, ty] = lean(t, TX, TY, dt), p = eye(X, Y, tx, ty);
       const push = 1 - pr[0], z = 14 * push * u, col = run ? P.warm : P.on;
       pen(c, P.on, P.faint, 1); arc(c, p, 78, 0, TAU * u, -12 * push);
       for (let i = 0; i < 16; i++) { const a = -Math.PI / 2 + TAU * i / 16, gap = i % 4 === 0 ? .06 : .025, on = i < g * 16; pen(c, on ? P.warm : P.on, on ? 1 : run ? .35 : .9, on || !run ? 6 : 2); arc(c, p, 62, a + gap, a + TAU / 16 * u - .025, 0); }
@@ -70,23 +73,23 @@ LOOKS.ring = (() => {
       pen(c, P.on, .7, 1); c.beginPath(); for (let i = 0; i < 64 * u; i++) spoke(c, p, -Math.PI / 2 + TAU * i / 64, 70, i % 16 ? 73 : 77, 0); c.stroke(); // one tick is one sixteenth
       pen(c, col, .8, 1.2); arc(c, p, 48, 0, TAU * u, z); 
       const o = p(0, 0, z); spark(c, o[0], o[1], 60, .3 + pr[0] * .6, P.glow ? '#1384b8' : '#fff');
-      c.fillStyle = pr[0] ? P.warm : P.hi; c.globalAlpha = u; c.beginPath(); if (run) c.rect(o[0] - 10, o[1] - 10, 20, 20); else { c.moveTo(o[0] - 10, o[1] - 15); c.lineTo(o[0] + 17, o[1]); c.lineTo(o[0] - 10, o[1] + 15); } c.fill();
+      c.fillStyle = pr[0] ? P.warm : P.hi; lie(c, o, [tx, ty], () => { c.globalAlpha = u; c.beginPath(); if (run) c.rect(-11, -11, 22, 22); else { c.moveTo(-11, -17); c.lineTo(19, 0); c.lineTo(-11, 17); } c.fill(); });
       if (pr[0]) { pen(c, P.hi, pr[0] * .7, 1.5); arc(c, p, 62 + (1 - pr[0]) * 40, 0, TAU, 0); }
       const k = t.up(350, 800), W = t.w, s = p(78 * Math.cos(-.7), 78 * Math.sin(-.7), -12 * push); lead(c, s.slice(0, 2), [s[0] + 22, 54], W - 14, k, run ? P.warm : P.on);
       word(c, run ? 'Stop' : 'Start', s[0] + 30, 44, 32, { w: 400, col: P.hi, a: k, sp: 1 }); word(c, run ? `Bar ${Math.min(4, Math.floor(g * 4) + 1)} of 4` : `4 bars   ${(D.bar * 4).toFixed(1)} s`, s[0] + 30, 74, 13, { a: k, col: run ? P.warm : P.text });
       // the second button: one hair ring
-      const x = s[0] + 52, y = 138, off = !D.lit && !S.undo, q = eye(x, y, tx, ty), d = clamp(D.lit / 24); pen(c, P.on, off ? .3 : .85, 1.3); arc(c, q, 22 - pr[1] * 4, 0, TAU * u, 0); pen(c, P.hi, off ? .3 : 1, 1.8); const e = 6; c.beginPath(); if (S.undo) { c.arc(x, y, 7, -2.6, 1.8); c.moveTo(x - 10.5, y - 8); c.lineTo(x - 5.5, y - 3.5); c.lineTo(x - 11, y + .5); } else { c.moveTo(x - e, y - e); c.lineTo(x + e, y + e); c.moveTo(x + e, y - e); c.lineTo(x - e, y + e); } c.stroke();
+      const x = s[0] + 52, y = 138, off = !D.lit && !S.undo, q = eye(x, y, tx, ty), d = clamp(D.lit / 24); pen(c, P.on, off ? .3 : .85, 1.3); arc(c, q, 22 - pr[1] * 4, 0, TAU * u, 0); pen(c, P.hi, off ? .3 : 1, 1.8); const e = 6; lie(c, [x, y], [tx, ty], () => { c.beginPath(); if (S.undo) { c.arc(0, 0, 7, -2.6, 1.8); c.moveTo(-10.5, -8); c.lineTo(-5.5, -3.5); c.lineTo(-11, .5); } else { c.moveTo(-e, -e); c.lineTo(e, e); c.moveTo(e, -e); c.lineTo(-e, e); } c.stroke(); });
       if (pr[1]) { pen(c, P.hi, pr[1], 1.2); arc(c, q, 22 + (1 - pr[1]) * 18, 0, TAU, 0); }
       lead(c, [x + 22, y], [x + 28, y], W - 14, k); word(c, S.undo ? 'Undo' : 'Clear', x + 36, y - 8, 17, { w: 400, col: P.hi, a: k, sp: .8 }); word(c, S.undo ? 'the steps' : D.lit + ' steps', x + 36, y + 18, 11.5, { a: k });
       if (t.focus === 0) hold(c, 4, 12, 168, 172, 14); if (t.focus === 1) hold(c, x - 32, y - 32, W - x + 22, 64, 10);
     },
     switches(c, t, dt) {
-      begin(c, t); ['motion', 'sound'].forEach((k, i) => { const W = t.w / 2, x = 50 + i * W, y = 66, f = 'sw' + i; t[f] = !S.motion ? +S[k] : mix(t[f] ?? 0, +S[k], 1 - Math.exp(-dt * 16)); const o = t[f], u = t.up(i * 120, 600 + i * 120), pr = t.press[i], [tx, ty] = lean(t, .4, i ? -.3 : .3, dt), p = eye(x, y, tx, ty);
+      begin(c, t); ['motion', 'sound'].forEach((k, i) => { const W = t.w / 2, x = 50 + i * W, y = 66, f = 'sw' + i; t[f] = !S.motion ? +S[k] : mix(t[f] ?? 0, +S[k], 1 - Math.exp(-dt * 16)); const o = t[f], u = t.up(i * 120, 600 + i * 120), pr = t.press[i], [tx, ty] = lean(t, TX, TY, dt), p = eye(x, y, tx, ty);
         // two halves: apart is off, closed round a core is on
         const gap = mix(13, 0, o) + pr * 2, turn = mix(Math.PI / 2, 0, o) + .5; pen(c, P.on, P.faint, 1); arc(c, p, 40, 0, TAU * u, -8);
         for (const s of [0, 1]) { const a = turn + s * Math.PI, dx = Math.cos(a + Math.PI / 2) * gap, dy = Math.sin(a + Math.PI / 2) * gap, q = (X, Y, Z) => p(X + dx, Y + dy, Z); if (o > .1) halo(c, P.on, 5, o, () => arc(c, q, 28, a + .1, a + (Math.PI - .1) * u, 0)); pen(c, P.on, mix(.75, 1, o), mix(1.4, 5, o)); arc(c, q, 28, a + .1, a + (Math.PI - .1) * u, 0); }
-        const m = p(0, 0, 8); if (o > .02) { spark(c, m[0], m[1], 34, o * .6, P.glow ? '#1c9ad2' : '#fff'); c.fillStyle = P.hi; c.globalAlpha = 1; c.beginPath(); c.arc(m[0], m[1], 10 * o, 0, TAU); c.fill(); }
-        pen(c, P.on, .8, 1.2); c.beginPath(); c.arc(m[0], m[1], 14, 0, TAU); c.stroke();
+        const m = p(0, 0, 8); if (o > .02) { spark(c, m[0], m[1], 34, o * .6, P.glow ? '#1c9ad2' : '#fff'); c.fillStyle = P.hi; c.globalAlpha = 1; lie(c, m, [tx, ty], () => { c.beginPath(); c.arc(0, 0, 10 * o, 0, TAU); c.fill(); }); }
+        pen(c, P.on, .8, 1.2); arc(c, p, 14, 0, TAU, 8);
         const a = t.up(300, 700); lead(c, [x + 40, y], [x + 46, y], (i + 1) * W - 14, a); word(c, k, x + 50, y - 9, 17, { w: 400, col: P.hi, a, sp: .8 }); word(c, S[k] ? 'On' : 'Off', x + 50, y + 21, 13, { a, col: S[k] ? P.hi : P.text });
         if (t.focus === i) hold(c, i * W + 4, 10, W - 8, 112, 12); });
     },
@@ -97,7 +100,7 @@ LOOKS.ring = (() => {
       const rad = (x, r0, r1) => { const k = (x - cx) / R; c.moveTo(x + k * r0, Y(x, 0) - r0 * Math.sqrt(1 - k * k)); c.lineTo(x + k * r1, Y(x, 0) - r1 * Math.sqrt(1 - k * k)); };
       pen(c, P.on, P.soft, 1); c.beginPath(); for (let i = 0; i <= 54 * u; i++) if (i % 6) rad(X(i / 54), -16, -21); c.stroke(); pen(c, P.hi, .95, 1.5); c.beginPath(); for (let i = 0; i <= 54 * u; i += 6) rad(X(i / 54), -15, -26); c.stroke();
       for (let i = 0; i <= 54 * u; i += 12) { const x = X(i / 54), k = (x - cx) / R; word(c, String(i - 48).replace('-', '−'), x - k * 40, Y(x) + 42, 11, { al: 'center', sp: 0 }); }
-      const a = mix(x0, x1, f * t.up(200, 900)), warm = S.level > 0; line(x0, mix(x0, x1, u), 6, 1, P.on, P.soft); line(x0, mix(x0, x1, u), -6, 1, P.on, P.soft); if (P.glow) for (const [m, k] of [[4, .16], [10, .085], [18, .05], [28, .03]]) line(x0, a, 0, 6 + m, P.on, k); for (let i = 0; i < f * 54; i++) line(X(i / 54) + .7, Math.min(a, X((i + 1) / 54) - .7), 0, 7, P.on, .5 + .5 * i / (f * 54)); const z0 = X(48 / 54); if (a > z0) line(z0, a, 0, 7, P.warm, 1);
+      const a = mix(x0, x1, f * t.up(200, 900)), warm = S.level > 0; line(x0, mix(x0, x1, u), 6, 1, P.on, P.soft); line(x0, mix(x0, x1, u), -6, 1, P.on, P.soft); if (P.glow) for (const [m, k] of [[3, .15], [8, .08], [15, .04]]) line(x0, a, 0, 6 + m, P.on, k); for (let i = 0; i < f * 54; i++) line(X(i / 54) + .7, Math.min(a, X((i + 1) / 54) - .7), 0, 7, P.on, .5 + .5 * i / (f * 54)); const z0 = X(48 / 54); if (a > z0) line(z0, a, 0, 7, P.warm, 1);
       line(z0, x1, 11, 2, P.warm, .9 * u); // the last 6 dB are too loud
       const y = Y(a), r = 17 + pr * 5; c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.fillStyle = P.ink; c.beginPath(); c.arc(a, y, r - 1, 0, TAU); c.fill(); c.globalCompositeOperation = P.blend; pen(c, pr ? P.warm : P.hi, 1, 2); for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(a, y, r, i * TAU / 4 + .25 + pr * .8, (i + 1) * TAU / 4 - .25 + pr * .8); c.stroke(); } c.fillStyle = pr ? P.warm : P.hi; c.beginPath(); c.arc(a, y, 4, 0, TAU); c.fill();
       const right = a > W * .56, k = t.up(500, 1000), tx = right ? -1 : 1, by = 44, bx = a + tx * (y - r - by) * .7; pen(c, warm ? P.warm : P.on, .8, 1.1); c.beginPath(); c.moveTo(a, y - r); c.lineTo(bx, by); c.lineTo(mix(bx, bx + tx * 116, k), by); c.stroke();
@@ -108,70 +111,74 @@ LOOKS.ring = (() => {
       begin(c, t); const W = t.w, u = t.up(0, 700), s = clamp(t.since(t.turned) / .45), w = S.motion ? ease(s) : 1, R = 560, cx = W / 2, Y = (x, r) => 46 - R + Math.sqrt((R + r) ** 2 - (x - cx) ** 2);
       t.tab = S.motion ? mix(t.tab ?? S.tab, S.tab, 1 - Math.exp(-dt * 18)) : S.tab; const w3 = (W - 28) / 3;
       ['Day', 'Week', 'Year'].forEach((n, i) => { const a = 14 + i * w3 + 4, b = a + w3 - 8, on = clamp(1 - Math.abs(t.tab - i)); const run = (r, wd, al, col) => { pen(c, col, al, wd); c.beginPath(); for (let k = 0; k <= 14; k++) { const x = mix(a, mix(a, b, u), k / 14); k ? c.lineTo(x, Y(x, r)) : c.moveTo(x, Y(x, r)); } c.stroke(); };
-        run(-28, 1, P.soft, P.on); if (on > .02) { if (P.glow) for (const [m, k] of [[4, .16], [10, .085], [18, .05], [28, .03]]) run(12, 6 + m, k * on, P.on); run(12, 2 + on * 4, on, P.on); } run(12, 1.2, .8, P.on); word(c, n, (a + b) / 2, Y((a + b) / 2, 0) - 1, 19, { al: 'center', w: on > .5 ? 550 : 350, col: on > .5 ? P.hi : P.text, sp: 1 });
+        run(-28, 1, P.soft, P.on); if (on > .02) { if (P.glow) for (const [m, k] of [[3, .15], [8, .08], [15, .04]]) run(12, 6 + m, k * on, P.on); run(12, 2 + on * 4, on, P.on); } run(12, 1.2, .8, P.on); word(c, n, (a + b) / 2, Y((a + b) / 2, 0) - 1, 19, { al: 'center', w: on > .5 ? 550 : 350, col: on > .5 ? P.hi : P.text, sp: 1 });
         if (t.press[i]) { run(12, 9, t.press[i] * .6, P.hi); } });
       // one ring is one day, one week or one year; the hand is now
-      const pl = D.plan(), X = 98, V = 172, [tx, ty] = lean(t, .36, .3, dt), p = eye(X, V, tx, ty), z = 14 * w, A = -Math.PI / 2, from = [14 + (t.tab + .5) * w3, Y(14 + (t.tab + .5) * w3, 12)], turn = (1 - w) * 1.2;
+      const pl = D.plan(), X = 98, V = 172, [tx, ty] = lean(t, TX, TY, dt), p = eye(X, V, tx, ty), z = 14 * w, A = -Math.PI / 2, from = [14 + (t.tab + .5) * w3, Y(14 + (t.tab + .5) * w3, 12)], turn = (1 - w) * 1.2;
       pen(c, P.on, .75, 1.1); c.beginPath(); c.moveTo(...from); const el = p(0, -78, 0); c.lineTo(from[0], 78); c.lineTo(el[0] + (from[0] > el[0] ? 12 : from[0] < el[0] ? -12 : 0), 78); c.lineTo(el[0], el[1]); c.stroke();
       pen(c, P.on, P.soft, 1); c.beginPath(); for (let i = 0; i < pl.parts; i++) spoke(c, p, A + TAU * i / pl.parts + turn, i % pl.big ? 72 : 66, 78, 0); c.stroke(); pen(c, P.on, P.soft, 1); arc(c, p, 78, A, A + TAU * w, 0); heavy(c, p, 60, 6, A, A + TAU * pl.at * w, z);
       pl.marks.forEach((m, i) => { const q = p(78 * Math.cos(A + TAU * m), 78 * Math.sin(A + TAU * m), 0), nx = i === pl.next; c.globalAlpha = w; c.fillStyle = nx ? P.warm : P.hi; c.beginPath(); c.arc(q[0], q[1], nx ? 5 : 3.4, 0, TAU); c.fill(); if (nx) { pen(c, P.warm, w, 1.4); c.beginPath(); c.arc(q[0], q[1], 9, 0, TAU); c.stroke(); } });
-      pen(c, P.hi, 1, 1.6); c.beginPath(); spoke(c, p, A + TAU * pl.at * w, 52, 84, z); c.stroke(); const o = p(0, 0, z * 1.6); word(c, pl.now, o[0], o[1] + 6, S.tab === 2 ? 30 : 25, { al: 'center', w: 300, col: P.hi, sp: 0 }); word(c, pl.unit, o[0], o[1] + 22, 11, { al: 'center' });
+      pen(c, P.hi, 1, 1.6); c.beginPath(); spoke(c, p, A + TAU * pl.at * w, 52, 84, z); c.stroke(); const o = p(0, 0, z * 1.6); lie(c, o, [tx, ty], () => { word(c, pl.now, 0, 6, S.tab === 2 ? 30 : 26, { al: 'center', w: 300, col: P.hi, sp: 0 }); word(c, pl.unit, 0, 22, 11, { al: 'center' }); });
       pl.rows.forEach((r, i) => { const y = 128 + i * 42, k = clamp(w * 1.6 - i * .2) * t.up(500, 900), nx = i === pl.next, x = 204, col = nx ? P.warm : P.on; pen(c, col, nx ? 1 : P.soft, 1); c.beginPath(); c.moveTo(x, y + 10); c.lineTo(mix(x, W - 14, k), y + 10); c.stroke(); word(c, r[0], x, y + 2, 15, { col: nx ? P.warm : P.text, a: k, sp: .4 }); word(c, r[1], W - 14, y + 2, 17, { al: 'right', w: 400, col: nx ? P.warm : P.hi, a: k, keep: 1, sp: .2 }); });
       if (t.focus >= 0) hold(c, 14 + t.focus * w3 + 2, 12, w3 - 4, 50, 10);
     },
     input(c, t, dt) {
-      begin(c, t); const W = t.w, u = t.up(0, 700), f = document.activeElement === t.ctl[0], n = S.name.length; t.foc = S.motion ? mix(t.foc ?? 0, +f, 1 - Math.exp(-dt * 18)) : +f; const x1 = W - 92, k = t.foc;
-      word(c, 'Name', 14, 30, 13); pen(c, P.on, P.soft, 1); c.beginPath(); for (let i = 0; i <= 14 * u; i++) { const x = 20 + (x1 - 28) * i / 14; c.moveTo(x, 96); c.lineTo(x, i % 7 ? 101 : 105); } c.stroke(); pen(c, P.on, .85, 1.2); c.beginPath(); c.moveTo(20, 96); c.lineTo(20 + (x1 - 28) * u, 96); c.stroke(); pen(c, P.on, 1, 5); c.beginPath(); c.moveTo(20, 96); c.lineTo(20 + (x1 - 28) * u * n / 14, 96); c.stroke();
-      const g = 1 - k; hold(c, 12 - g * 0, 42 - g * 2, x1 - 10, 64 + g * 4, mix(9, 16, k), 1, f ? P.warm : P.on);
-      const q = eye(W - 44, 74, ...lean(t, .4, -.3, dt)), full = n >= 14, col = full ? P.warm : P.on; for (let i = 0; i < 14; i++) { const a = -Math.PI / 2 + TAU * i / 14, on = i < n, h = on && i === n - 1 ? clamp(1 - t.since(t.typed) * 3) : 0; pen(c, h > 0 ? P.hi : col, on ? 1 : P.soft, on ? 5 + h * 5 : 1.2); arc(c, q, 28, a + .06, a + (TAU / 14 - .06) * u, 0); } const o = q(0, 0, 8); word(c, String(n), o[0], o[1] + 6, 19, { al: 'center', w: 350, col: full ? P.warm : P.hi, sp: 0 }); word(c, 'of 14', W - 44, 30, 11, { al: 'center' });
+      begin(c, t); const W = t.w, u = t.up(0, 700), f = document.activeElement === t.ctl[0], n = S.name.length, X = 52, Y = 62, le = lean(t, TX, TY, dt), q = eye(X, Y, ...le), full = n >= 14, col = full ? P.warm : P.on, x0 = 112, x1 = W - 14; t.foc = S.motion ? mix(t.foc ?? 0, +f, 1 - Math.exp(-dt * 18)) : +f;
+      for (let i = 0; i < 14; i++) { const a = -Math.PI / 2 + TAU * i / 14, on = i < n, h = on && i === n - 1 ? clamp(1 - t.since(t.typed) * 3) : 0; pen(c, h > 0 ? P.hi : col, on ? 1 : P.soft, on ? 6 + h * 6 : 1.2); arc(c, q, 36, a + .05, a + (TAU / 14 - .05) * u, 0); }
+      const o = q(0, 0, 8); lie(c, o, le, () => word(c, String(n), 0, 9, 27, { al: 'center', w: 300, col: full ? P.warm : P.hi, sp: 0 }));
+      const s = q(41 * Math.cos(.62), 41 * Math.sin(.62), 0), k = t.up(250, 750), c1 = f ? P.warm : P.on; lead(c, s.slice(0, 2), [s[0] + 11, 95], x1, k, c1); word(c, 'Name', x0, 34, 13, { a: k }); word(c, 'of 14', x1, 34, 13, { al: 'right', a: k }); if (t.foc > .02) { pen(c, P.warm, t.foc, 2.4); c.beginPath(); c.moveTo(x0, 95); c.lineTo(mix(x0, x1, t.foc), 95); c.stroke(); hold(c, x0 - 8, 43, x1 - x0 + 10, 46, 10, t.foc); }
     },
     card(c, t, dt) {
-      begin(c, t); const W = t.w, pl = D.played(), u = t.up(0, 800), X = W - 92, Y = 100, p = eye(X, Y, ...lean(t, .4, -.36, dt)), A = -Math.PI / 2; pen(c, P.on, P.faint, 1); arc(c, p, 84, A, A + TAU * u, -12);
+      begin(c, t); const W = t.w, pl = D.played(), u = t.up(0, 800), X = W - 92, Y = 100, le = lean(t, TX, TY, dt), p = eye(X, Y, ...le), A = -Math.PI / 2; pen(c, P.on, P.faint, 1); arc(c, p, 84, A, A + TAU * u, -12);
       for (let i = 0; i < 40 * u; i++) { const a = A + TAU * i / 40, on = i < Math.floor(pl.min), now = i === Math.floor(pl.min); pen(c, now ? P.warm : P.on, on || now ? 1 : P.soft, on || now ? 4.5 : 1.2); c.beginPath(); spoke(c, p, a + .04, on || now ? 58 : 64, 72, 0); c.stroke(); }
-      const b = pl.s % 60 / 60; pen(c, P.hi, .9, 1.6); arc(c, p, 48, A, A + TAU * b * u, 12); pen(c, P.on, P.soft, 1); arc(c, p, 48, A, A + TAU * u, 12); halo(c, P.on, 12, .8, () => arc(c, p, 65, A, A + TAU * pl.min / 40 * u, 0)); const o = p(0, 0, 18); word(c, pl.text, o[0], o[1] + 8, 25, { al: 'center', w: 300, col: P.hi, sp: 0 });
+      const b = pl.s % 60 / 60; pen(c, P.hi, .9, 1.6); arc(c, p, 48, A, A + TAU * b * u, 12); pen(c, P.on, P.soft, 1); arc(c, p, 48, A, A + TAU * u, 12); halo(c, P.on, 12, .8, () => arc(c, p, 65, A, A + TAU * pl.min / 40 * u, 0)); const o = p(0, 0, 18); lie(c, o, le, () => word(c, pl.text, 0, 9, 26, { al: 'center', w: 300, col: P.hi, sp: 0 }));
       const k = t.up(400, 900), s = p(84 * Math.cos(-2.5), 84 * Math.sin(-2.5), -12); word(c, S.name || 'No name', 14, 48, 27, { w: 350, col: P.hi, a: k, keep: 1 }); lead(c, s.slice(0, 2), [s[0] - 8, 60], 14, k); word(c, 'Handpan and rain', 14, 84, 15, { keep: 1, sp: .2, a: k }); 
       const e = p(72 * Math.cos(2.5), 72 * Math.sin(2.5), 0); lead(c, e.slice(0, 2), [e[0] - 14, 148], 14, k); word(c, pl.left + ' min', 14, 138, 21, { w: 350, col: P.hi, a: k, keep: 1 }); word(c, 'to the end, of 40', 14, 168, 13, { a: k, keep: 1, sp: .3 });
     },
     pan(c, t, dt) {
-      begin(c, t); const W = t.w, cx = W / 2, cy = t.h / 2 + 8, [tx, ty] = lean(t, .3, 0, dt), p = eye(cx, cy, tx, ty), u = t.up(0, 900), dome = r => 56 * (1 - (r / 178) ** 2) * u;
-      spark(c, cx, cy - 10, 130, .22, P.glow ? '#0f6f9c' : '#fff');
-      pen(c, P.on, .8, 1.4); arc(c, p, 176, 0, TAU * u, 0); pen(c, P.on, P.faint, 1); for (const r of [58, 84, 168]) arc(c, p, r, 0, TAU * u, dome(r)); 
-      const at = PANAT(cx, cy, W); pen(c, P.on, .5, 1); c.beginPath(); for (let i = 1; i < 9; i++) { const g = Math.atan2(at[i].q[1], at[i].q[0]); spoke(c, p, g, 60, 84, dome(72)); } c.stroke(); // one rib to each note
-      pen(c, P.on, .6, 1); c.beginPath(); for (let i = 0; i < 72 * u; i++) spoke(c, p, TAU * i / 72, 170, 173, dome(172)); c.stroke();
-      NOTES.forEach((n, i) => { const m = at[i], h = clock - S.hit[i], e = S.motion ? Math.exp(-h * 1.9) : h < .3 ? 1 : 0, o = p(...m.q), q = (x, y, z) => p(m.q[0] + x, m.q[1] + y, m.q[2] + z), k = t.up(200 + i * 60, 600 + i * 60);
+      begin(c, t); const W = t.w, cx = W / 2, cy = t.h / 2 + 10, [tx, ty] = lean(t, TX, TY, dt), p = eye(cx, cy, tx, ty), u = t.up(0, 900), dome = r => 56 * (1 - (r / 178) ** 2) * u;
+      if (P.glow) spark(c, cx, cy - 10, 130, .22, '#0f6f9c'); else spark(c, ...p(0, 0, 0).slice(0, 2), 168, 0, '#fff');
+      pen(c, P.on, .7, 1); arc(c, p, 169, 0, TAU * u, 0); pen(c, P.on, P.faint, 1); for (const r of [60, 84, 150]) arc(c, p, r, 0, TAU * u, dome(r) * .5);
+      const at = PANAT(cx, cy, W); pen(c, P.on, .5, 1); c.beginPath(); for (let i = 1; i < 9; i++) { const g = Math.atan2(at[i].q[1], at[i].q[0]); spoke(c, p, g, 60, 76, dome(72)); } c.stroke(); // one rib to each note
+      // the edge is a ruler of pitch: one long tick for each half tone of two octaves, the mark is the last note
+      const semi = f => 12 * Math.log2(f / 146.83), sg = k => -Math.PI / 2 + TAU * k / 24; for (let k = 0; k < 24 * u; k++) { const on = NOTES.some(n => Math.round(semi(n[2])) === k); pen(c, on ? P.hi : P.on, on ? 1 : P.soft, on ? 2.4 : 1); c.beginPath(); spoke(c, p, sg(k), on ? 158 : 163, 168); c.stroke(); } t.pt = S.motion ? mix(t.pt ?? 0, semi(NOTES[S.last][2]), 1 - Math.exp(-dt * 14)) : semi(NOTES[S.last][2]); heavy(c, p, 173.5, 4, sg(0), sg(t.pt) + .03, 0);
+      NOTES.forEach((n, i) => { const m = at[i], h = clock - S.hit[i], e = S.motion ? Math.exp(-h * 1.9) : h < .3 ? 1 : 0, o = p(...m.q), q = (x, y, z) => p(m.q[0] + x, m.q[1] + y, m.q[2] + z), k = t.up(200 + i * 60, 600 + i * 60), mine = i === S.last;
         for (let w = 0; w < 3; w++) { const r = m.r + (h * 95 - w * 13); if (e > .03 && r > m.r) { pen(c, P.on, e * (.8 - w * .2), 1.6); arc(c, q, r, 0, TAU, 0); } }
-        if (e > .02) { spark(c, o[0], o[1], m.r * 1.5, e, P.glow ? '#1c9ad2' : '#fff'); } if (e > .02) halo(c, P.on, 5, e * 1.6, () => arc(c, q, m.r, 0, TAU, 0)); pen(c, e > .3 ? P.hi : P.on, mix(.85, 1, e), 1.4 + e * 5); arc(c, q, m.r, 0, TAU * k, 0);
-        // the three partials of the note: 1, 2 and 3 times the pitch
-        for (let j = 0; j < 3; j++) { pen(c, P.on, mix(P.soft, 1, e), 1 + e * 1.6); const a = -Math.PI / 2 + j * TAU / 3; arc(c, q, m.r - 7, a + .12, a + (TAU / 3 - .12) * Math.max(.24, Math.exp(-h * (1 + j)) * (S.motion ? 1 : 0)), 8); }
-        note(c, n, o[0], o[1] - (i ? 4 : 5), i ? 21 : 29, k); word(c, n[2].toFixed(0), o[0], o[1] + (i ? 17 : 23), 11, { al: 'center', sp: 0, a: k }); if (t.focus === i) hold(c, o[0] - m.r - 3, o[1] - m.r - 3, m.r * 2 + 6, m.r * 2 + 6, 10); });
+        if (e > .02) { spark(c, o[0], o[1], m.r * 1.5, e, P.glow ? '#1c9ad2' : '#fff'); } if (e > .02) halo(c, P.on, 5, e * 1.6, () => arc(c, q, m.r, 0, TAU, 0)); pen(c, e > .3 ? P.hi : P.on, mix(.85, 1, e), 1.2 + e * 5); arc(c, q, m.r, 0, TAU * k, 0); if (mine) for (const g of [0, 1, 2, 3]) { const a = g * TAU / 4 + .25; heavy(c, q, m.r, 4, a, a + (TAU / 4 - .5) * k, 0); }
+        // the three partials of the note, 1, 2 and 3 times the pitch, as long as they sound
+        if (e > .03) for (let j = 0; j < 3; j++) { pen(c, P.on, mix(P.soft, 1, e), 1 + e * 1.6); const a = -Math.PI / 2 + j * TAU / 3; arc(c, q, m.r - 7, a + .12, a + (TAU / 3 - .12) * Math.exp(-h * (1 + j) * .8) * (S.motion ? 1 : .8), 8); }
+        lie(c, o, [tx, ty], () => { note(c, n, 0, i ? -4 : -5, i ? 21 : 29, k); word(c, n[2].toFixed(0), 0, i ? 17 : 23, 11.5, { al: 'center', sp: 0, a: k }); }); if (t.focus === i) hold(c, o[0] - m.r - 3, o[1] - m.r - 3, m.r * 2 + 6, m.r * 2 + 6, 10); });
       const l = S.last, h = clock - S.hit[l]; word(c, 'D Kurd', 14, 30, 19, { col: P.hi, sp: .6 }); const o = at[l], k = t.up(700, 1100); word(c, NOTES[l][2].toFixed(1) + ' Hz', W - 14, 30, 19, { al: 'right', w: 350, col: P.hi, a: k, keep: 1, sp: .2 });
     },
     pad(c, t, dt) {
       begin(c, t); const W = t.w, [x, y, w, h] = t.p.zone, u = t.up(0, 700), px = x + w * t.a.x, py = y + h * (1 - t.a.y), pr = t.drag ? 1 : 0, lk = clamp(1 - t.since(t.locked) * 2.2);
-      const F = f => x + w * Math.log2(f / 80) / 7.32; pen(c, P.on, P.soft, 1); c.beginPath(); for (let i = 0; i <= 44; i++) { const X = x + w * i / 44; c.moveTo(X, y + h + 6); c.lineTo(X, y + h + (i % 6 ? 10 : 10)); } for (let i = 0; i <= 24; i++) { const Y = y + h * i / 24; c.moveTo(x + w + 6, Y); c.lineTo(x + w + (i % 6 ? 10 : 15), Y); } c.stroke();
+      const F = f => x + w * Math.log2(f / 80) / 7.32; pen(c, P.on, P.soft, 1); c.beginPath(); for (let i = 0; i <= 44; i++) { const X = x + w * i / 44; c.moveTo(X, y + h + 6); c.lineTo(X, y + h + (i % 6 ? 10 : 10)); } c.stroke();
       for (const [f, s] of [[100, '100'], [1000, '1 k'], [10000, '10 k']]) { pen(c, P.hi, .95, 1.5); c.beginPath(); c.moveTo(F(f), y + h + 5); c.lineTo(F(f), y + h + 16); c.stroke(); word(c, s, F(f), y + h + 30, 11.5, { al: 'center', keep: 1, sp: .2 }); }
       // the true curve of the filter
-      const G = f => { const r = f / (80 * 2 ** (t.a.x * 7.32)), q = .5 * 2 ** (t.a.y * 4); return -10 * Math.log10((1 - r * r) ** 2 + (r / q) ** 2); }, gy = d => y + h * .5 - d * h / 54; c.beginPath(); for (let i = 0; i <= 90 * u; i++) { const X = x + w * i / 90, Y = clamp(gy(G(80 * 2 ** (i / 90 * 7.32))), y - 4, y + h); i ? c.lineTo(X, Y) : c.moveTo(X, Y); } halo(c, P.on, 3, .9, () => c.stroke()); pen(c, P.on, 1, 3); c.stroke();
+      const G = f => { const r = f / (80 * 2 ** (t.a.x * 7.32)), q = .5 * 2 ** (t.a.y * 4); return -10 * Math.log10((1 - r * r) ** 2 + (r / q) ** 2); }, gy = d => y + h * .5 - d * h / 54; c.beginPath(); for (let i = 0; i <= 90 * u; i++) { const X = x + w * i / 90, Y = Math.max(gy(G(80 * 2 ** (i / 90 * 7.32))), y - 4); if (Y > y + h) break; i ? c.lineTo(X, Y) : c.moveTo(X, Y); } halo(c, P.on, 3, .9, () => c.stroke()); pen(c, P.on, 1, 3); c.stroke();
       pen(c, P.on, .34, 1); c.beginPath(); for (let i = 0; i <= 44 * u; i++) { const Y = clamp(gy(G(80 * 2 ** (i / 44 * 7.32))), y - 4, y + h); c.moveTo(x + w * i / 44, Y + 5); c.lineTo(x + w * i / 44, y + h); } c.stroke(); // what gets through, six lines for each octave
-      pen(c, P.on, P.soft, 1); c.setLineDash([2, 5]); c.beginPath(); c.moveTo(x, gy(0)); c.lineTo(x + w * u, gy(0)); c.stroke(); c.setLineDash([]); word(c, '0 dB', x + 2, gy(0) + 16, 11, { keep: 1, sp: .3 });
-      // the cross goes to both rulers
-      const col = pr || lk > 0 ? P.warm : P.hi, r = 24 - pr * 3, q = eye(px, py, ...lean(t, .3, -.3, dt)); pen(c, P.hi, .8, 1); c.beginPath(); c.moveTo(x, py); c.lineTo(px - r, py); c.moveTo(px + r, py); c.lineTo(x + w + 16, py); c.moveTo(px, y - 4); c.lineTo(px, py - r); c.moveTo(px, py + r); c.lineTo(px, y + h + 16); c.stroke();
-      const open = mix(.5, .1, t.a.y); for (let i = 0; i < 4; i++) { pen(c, col, 1, 2.6); arc(c, q, r, i * TAU / 4 + open, (i + 1) * TAU / 4 - open, 0); } pen(c, P.on, .6, 1); arc(c, q, r + 9, 0, TAU, -24); c.fillStyle = col; c.globalAlpha = 1; c.beginPath(); c.arc(px, py, 3, 0, TAU); c.fill(); if (lk > 0) { pen(c, P.warm, lk, 1.4); arc(c, q, r + (1 - lk) * 34, 0, TAU, 0); }
+      pen(c, P.on, P.soft, 1); c.setLineDash([2, 5]); c.beginPath(); c.moveTo(x, gy(0)); c.lineTo(x + w * u, gy(0)); c.stroke(); c.setLineDash([]); word(c, '0 dB', x + w + 6, gy(0) + 4, 11, { keep: 1, sp: 0 });
+      // the cross goes to both rulers; round the finger one ring is the pitch and one ring is the Q
+      const col = pr || lk > 0 ? P.warm : P.hi, r = 22 - pr * 2, q = eye(px, py, ...lean(t, TX, TY, dt)), B = 58 + pr * 5; c.save(); c.beginPath(); c.rect(0, y - 14, W, h + 22); c.clip(); c.globalCompositeOperation = 'source-over'; c.fillStyle = P.ink; c.globalAlpha = P.glow ? .55 : .35; band(c, q, 0.1, B - 8, 0, TAU, 0); c.globalCompositeOperation = P.blend;
+      pen(c, P.hi, .85, 1); c.beginPath(); c.moveTo(x, py); c.lineTo(px - B, py); c.moveTo(px + B, py); c.lineTo(x + w, py); c.moveTo(px, y - 4); c.lineTo(px, py - B); c.moveTo(px, py + B); c.lineTo(px, y + h + 16); c.stroke();
+      pen(c, P.on, P.soft, 1); c.beginPath(); for (let i = 0; i <= 44; i++) spoke(c, q, A0 + SW * i / 44, B + 5, B + (i % 6 ? 8 : 12)); c.stroke(); pen(c, P.on, .7, 1); arc(c, q, B, A0, A0 + SW, 0); heavy(c, q, B, 5, A0, A0 + SW * t.a.x, 0, pr ? P.warm : P.on);
+      pen(c, P.on, .7, 1); arc(c, q, B - 14, 0, TAU, 14); const wide = mix(1.35, .12, t.a.y); for (const g of [-Math.PI / 2, Math.PI / 2]) { pen(c, col, 1, 4); arc(c, q, B - 14, g - wide, g + wide, 14); } // a narrow piece is a sharp filter
+      pen(c, col, 1, 1.6); c.beginPath(); for (let i = 0; i < 4; i++) spoke(c, q, i * TAU / 4, 9, 22, 0); c.stroke(); c.fillStyle = col; c.globalAlpha = 1; c.beginPath(); c.arc(px, py, 3, 0, TAU); c.fill(); if (lk > 0) { pen(c, P.warm, lk, 1.6); arc(c, q, B + (1 - lk) * 34, 0, TAU, 0); } c.restore(); hold(c, x - 6, y - 10, w + 12, h + 16, 12, 1, P.on);
       const z = D.hzText(), k = t.up(500, 900); word(c, 'Filter', 14, 30, 19, { col: P.hi, sp: .6 }); word(c, z.join(' '), W - 14, 30, 24, { al: 'right', w: 300, col: P.hi, a: k, keep: 1 }); word(c, 'Q ' + D.q.toFixed(1), W - 128, 30, 17, { al: 'right', w: 400, a: k, keep: 1 });
       if (t.focus === 0) hold(c, x - 6, y - 8, w + 26, h + 14, 16);
     },
     // the step grid is a clock: one turn is one bar, one ring is one voice
     steps(c, t, dt) {
-      begin(c, t); const W = t.w, cx = W / 2, cy = t.h / 2, u = t.up(0, 900), p = eye(cx, cy, 0, 0), st = D.step, fr = S.beat * 2 % 1;
+      begin(c, t); const W = t.w, cx = W / 2, cy = t.h / 2, u = t.up(0, 900), le = [TX * .8, TY * .8], p = eye(cx, cy, ...le), st = D.step, fr = S.beat * 2 % 1;
       const G = STEPGEO(W); G.r.forEach((r, v) => { const m = 1; for (let i = 0; i < 8; i++) { const a = G.a(i) + 2.5 / r, b = G.a(i + 1) - 2.5 / r, on = S.steps[v][i], h = i === st && S.motion ? 1 - fr : 0, tp = clamp(1 - t.since(t.at[v * 8 + i] ?? -99) * 3), r0 = r - 17, r1 = r + 17, k = clamp(u * 9 - i);
-          if (k <= 0) continue; if (on) { c.fillStyle = h > 0 ? P.hi : P.on; c.globalAlpha = .16 + h * .3; band(c, p, r0, r1, a, b); c.globalAlpha = .92; band(c, p, r1 - 11 - h * 6, r1, a, b); halo(c, P.on, 9, .6 + h * 1.6, () => arc(c, p, r1 - 5, a, b)); } pen(c, P.on, on ? .9 : P.soft, 1); arc(c, p, r1, a, b); arc(c, p, r0, a, b); if (h > 0) { pen(c, P.hi, h * .8, 1.6); arc(c, p, r1, a, b); arc(c, p, r0, a, b); }
+          if (k <= 0) continue; if (on) { c.fillStyle = h > 0 ? P.hi : P.on; c.globalAlpha = .16 + h * .3; band(c, p, r0, r1, a, b); c.globalAlpha = .92; band(c, p, r1 - 11 - h * 6, r1, a, b); if (h > 0) halo(c, P.on, 9, h * 1.8, () => arc(c, p, r1 - 5, a, b)); } pen(c, P.on, on ? .9 : P.soft, 1); arc(c, p, r1, a, b); arc(c, p, r0, a, b); if (h > 0) { pen(c, P.hi, h * .8, 1.6); arc(c, p, r1, a, b); arc(c, p, r0, a, b); }
           if (tp > 0) { pen(c, P.warm, tp, 2.4); arc(c, p, r1 + (1 - tp) * 6, a, b); arc(c, p, r0 - (1 - tp) * 6, a, b); } if (t.focus === v * 8 + i) { pen(c, P.warm, 1, 2.6); arc(c, p, r1 + 2, a, b); arc(c, p, r0 - 2, a, b); c.beginPath(); spoke(c, p, a, r0 - 2, r1 + 2); spoke(c, p, b, r0 - 2, r1 + 2); c.stroke(); } }
-        word(c, VOICES[v], cx, cy - r + 5, v ? 13 : 11.5, { al: 'center', col: P.hi, sp: .5 }); });
+        lie(c, p(0, -r), le, () => word(c, VOICES[v], 0, 5, v ? 13 : 11.5, { al: 'center', col: P.hi, sp: .5 })); });
       const o = G.a(0) + (G.a(8) - G.a(0)) * ((S.beat * 2 % 8) / 8); pen(c, P.hi, .95, 1.8); c.beginPath(); spoke(c, p, o, 36, G.r[2] + 22); c.stroke(); halo(c, P.on, 2, 1, () => { c.beginPath(); spoke(c, p, o, 36, G.r[2] + 22); c.stroke(); });
-      const b = Math.floor(S.beat % 4) + 1; pen(c, P.on, P.soft, 1); arc(c, p, 30, 0, TAU * u); word(c, String(b), cx, cy + 11, 32, { al: 'center', w: 300, col: P.hi, sp: 0 });
+      const b = Math.floor(S.beat % 4) + 1; pen(c, P.on, P.soft, 1); arc(c, p, 30, 0, TAU * u); lie(c, [cx, cy], le, () => word(c, String(b), 0, 11, 32, { al: 'center', w: 300, col: P.hi, sp: 0 }));
     },
   };
-  const PANAT = (cx, cy, W) => { const s = W / 374; return NOTES.map((n, i) => { if (!i) return { q: [0, 0, 62], r: 42 * s }; const g = Math.PI / 2 - [-1, 1, -3, 3, -5, 5, -7, 7][i - 1] * Math.PI / 8, r = 127 * s; return { q: [r * Math.cos(g) , r * Math.sin(g), 28], r: mix(36, 30, (i - 1) / 7) * s }; }); };
+  const PANAT = (cx, cy, W) => { const s = W / 374; return NOTES.map((n, i) => { if (!i) return { q: [0, 0, 40], r: 43 * s }; const g = Math.PI / 2 - [-1, 1, -3, 3, -5, 5, -7, 7][i - 1] * Math.PI / 8, r = 127 * s; return { q: [r * .95 * Math.cos(g), r * .95 * Math.sin(g), 16], r: mix(35, 29, (i - 1) / 7) * s }; }); };
   const STEPGEO = W => { const s = Math.min(1, W / 374), g = .72; return { r: [70 * s, 114 * s, 158 * s], a: i => -Math.PI / 2 + g / 2 + (TAU - g) * i / 8 }; };
   function note(c, n, x, y, size, a) { const s = n[0][0], fl = n[0].length > 1; c.font = `400 ${size}px ${FACE}`; const w = c.measureText(s).width, x0 = x - w / 2 - 3 - (fl ? 2 : 0); word(c, s, x0, y + size * .36, size, { w: 400, col: P.hi, sp: 0, a }); word(c, String(n[1]), x0 + w + (fl ? 6 : 1.5), y + size * .36 + 4, size * .56, { w: 500, col: P.text, sp: 0, a }); if (fl) { pen(c, P.hi, a, 1.5); const X = x0 + w + 2.5, Y = y - size * .62; c.beginPath(); c.moveTo(X, Y); c.lineTo(X, Y + 11); c.quadraticCurveTo(X + 7, Y + 6, X + 4, Y + 4.5); c.quadraticCurveTo(X + 1.5, Y + 4, X, Y + 6.5); c.stroke(); } }
   const place = {
@@ -180,10 +187,10 @@ LOOKS.ring = (() => {
     switches: W => ({ ctl: [[2, 8, W / 2 - 4, 116], [W / 2 + 2, 8, W / 2 - 4, 116]] }),
     slider: W => ({ ctl: [[28 - 14, 74, W - 28, 52]] }),
     tabs: W => { const w = (W - 28) / 3; return { ctl: [0, 1, 2].map(i => [14 + i * w, 12, w, 50]) }; },
-    input: W => ({ ctl: [[12, 42, W - 102, 54]] }), card: () => ({}),
-    pan: (W, h) => { const p = eye(W / 2, h / 2 + 8, .3, 0); return { ctl: PANAT(0, 0, W).map(m => { const o = p(...m.q), r = m.r + 4; return [o[0] - r, o[1] - r, r * 2, r * 2]; }) }; },
+    input: W => ({ ctl: [[104, 40, W - 112, 52]] }), card: () => ({}),
+    pan: (W, h) => { const p = eye(W / 2, h / 2 + 10, TX, TY); return { ctl: PANAT(0, 0, W).map(m => { const o = p(...m.q), r = m.r + 4; return [o[0] - r, o[1] - r, r * 2, r * 2]; }) }; },
     pad: W => ({ zone: [16, 52, W - 52, 218], ctl: [[16, 52, W - 52, 218]] }),
-    steps: (W, h) => { const G = STEPGEO(W), o = []; G.r.forEach(r => { for (let i = 0; i < 8; i++) { const g = (G.a(i) + G.a(i + 1)) / 2; o.push([W / 2 + r * Math.cos(g) - 22, h / 2 + r * Math.sin(g) - 22, 44, 44]); } }); return { ctl: o }; },
+    steps: (W, h) => { const G = STEPGEO(W), o = []; const p = eye(W / 2, h / 2, TX * .8, TY * .8); G.r.forEach(r => { for (let i = 0; i < 8; i++) { const g = (G.a(i) + G.a(i + 1)) / 2, m = p(r * Math.cos(g), r * Math.sin(g)); o.push([m[0] - 22, m[1] - 22, 44, 44]); } }); return { ctl: o }; },
   };
   return { name: 'Rings', rest: 30, dpr: 3, draw, place, mode: m => { P = m === 'day' ? DAY : NIGHT; } };
 })();
