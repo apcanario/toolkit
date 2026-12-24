@@ -34,6 +34,23 @@ Lean test gate: from the files changed since a base ref, run only what they can 
    `node --test` and pytest are refused when one of the two lists is not empty.
 8. Tests: `python3 -m unittest` in `gate/`.
 
+## The loose type check (an app of plain modules)
+TypeScript reads the JavaScript of the app and finds a wrong name, a wrong argument and a wrong use of the browser. No build, no `.ts` file, no JSDoc needed. It is off until an app takes it:
+1. `npm install -D -E typescript@7.1.2`
+2. Copy `adopt/tsconfig.check.json` to the root of the app. In `include`, name the folders of its own code.
+3. In `.agent/gate.toml`, under `[unit]`:
+```toml
+typecheck = "npx --no-install tsc -p tsconfig.check.json"
+```
+It runs when a file of `gate.force` or `gate.source` changes, and in the full run. Take it when it is green: first repair what it finds (esc has 25 errors).
+- **Why version 7:** it reads the four plain apps. Errors on 2026-12-24 with 7.1.2 and, in brackets, 6.0.3: esc 25 (25), rdr 11 (11), ram 63 (61), 4rk4d3 52 (56). 0.1 seconds for each app, and 0.7 to 1.0 with 6.
+- It does not see a script that is inside an HTML file: put that code in a file first.
+- The library had two errors that an app could not repair in its copy; they are gone since step EN. Take `lib/` again first.
+- An error that you cannot repair: `// @ts-expect-error <reason>` on the line before it. An element from the page: `/** @type {HTMLElement} */ (e.target)`.
+
+## Files from the toolkit in an app
+`adopt/taken.mjs` finds a file of `ui/lib/` or `engines/` that was edited in the app. Copy it to the tests and put `node tests/taken.mjs lib engines` in `npm test`. No clone, no network.
+
 ## More than one machine (only the check `gate` on GitHub)
 `gate.py split` shares the steps of a plan out; `gate.yml` starts a machine for each share. `gate.py run` on a person's machine never splits.
 ```toml
