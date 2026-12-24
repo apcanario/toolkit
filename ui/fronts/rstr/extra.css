@@ -11,6 +11,8 @@
 .x-list, .x-lines { gap: 3px; } .x-tick { min-height: 48px; } .x-hold { min-height: 48px; }
 .x-line { display: grid; grid-template-columns: minmax(0, 1fr) 44px 44px 44px; gap: 3px; } .x-new { grid-template-columns: minmax(0, 1fr) auto; padding-top: 6px; } .x-line > .x-sq { padding: 0; }
 .x-line > .x-add { width: auto; min-height: 48px; padding: 0 20px; letter-spacing: .08em; border-radius: var(--radius-seg); }
+/* two keys stand 3 px apart: the frame of the focus is in its own key */
+.x-sq:focus-visible, .x-hold:not([aria-pressed="true"]):focus-visible, .x-fit:focus-visible { outline-offset: -4px; }
 /* groups: a caption, its plates, and the quiet button for the rest */
 .x-fill { align-content: stretch; } .x-groups { align-content: start; gap: 10px; } .x-head { padding-bottom: 5px; font-weight: 500; } .x-rows { display: grid; gap: 3px; list-style: none; }
 .x-row > button { display: block; width: 100%; min-height: 44px; padding: 4px 14px; font-size: 15px; line-height: 19px; text-align: start; background: var(--inner); border-radius: var(--radius-seg); transition: border-radius var(--time), background-color var(--time); }
@@ -18,7 +20,7 @@
 .x-more { min-height: 44px; padding: 0 14px; font-size: 14px; }
 /* held: the three pieces at the foot get their ink one after the other, for as long as the hold lasts: half a second, or what data-hold says */
 .x-hold { position: relative; font-weight: 700; font-size: 15px; -webkit-touch-callout: none; }
-.x-hold::after { --cut: #000 0 calc((100% - 6px) / 3), #0000 0 calc((100% - 6px) / 3 + 3px); content: ""; position: absolute; inset: auto 26px 5px; height: 3px; background: linear-gradient(currentColor 0 0) 0 0 / 0 100% no-repeat, color-mix(in srgb, currentColor 34%, transparent); -webkit-mask: repeating-linear-gradient(90deg, var(--cut)); mask: repeating-linear-gradient(90deg, var(--cut)); }
+.x-hold::after { --cut: #000 0 calc((100% - 6px) / 3), transparent 0 calc((100% - 6px) / 3 + 3px); content: ""; position: absolute; inset: auto 26px 5px; height: 3px; background: linear-gradient(currentColor 0 0) 0 0 / 0 100% no-repeat, color-mix(in srgb, currentColor 34%, transparent); -webkit-mask: repeating-linear-gradient(90deg, var(--cut)); mask: repeating-linear-gradient(90deg, var(--cut)); }
 .x-hold:dir(rtl)::after { background-position: 100% 0; } .x-hold:active::after { background-size: 100% 100%; transition: background-size .5s linear; } .x-hold[data-hold="700"]:active::after { transition-duration: .7s; }
 /* fitted words: the size here is the largest one */
 .x-fits { grid-template-columns: 1.5fr 1fr; } .x-fit { display: block; padding: 0 12px; overflow: hidden; text-overflow: ellipsis; font: 700 25px/1.2 var(--sans); letter-spacing: -.02em; }

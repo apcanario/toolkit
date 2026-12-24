@@ -19,14 +19,14 @@
 /* ---- Link: a line under the word, as under the quiet button ---- */
 .p-links > p { margin-bottom: 4px; line-height: 1.75; }
 .p-link { color: var(--ink); text-decoration: underline 1.5px; text-underline-offset: 4px; border-radius: 4px; } .p-link:is(:visited, [data-visited]) { color: var(--ink-2); } .p-link[data-visited] { text-decoration-style: dotted; text-decoration-thickness: 2px; }
-.p-alone { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.p-alone { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-inline: -8px; padding-inline: 8px; }
 .p-link[rel~="external"]::after { content: ""; flex: none; width: 12px; height: 12px; background: currentColor; clip-path: polygon(16% 0, 100% 0, 100% 84%, 82% 84%, 82% 31%, 13% 100%, 0 87%, 69% 18%, 16% 18%); } .p-link[rel~="external"]:dir(rtl)::after { scale: -1 1; }
-.p-link:active { background: var(--main); color: var(--on-main); box-shadow: 0 0 0 4px var(--main); } .p-link:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 2px; } .p-alone:is(:active, :focus-visible) { box-shadow: none; outline-offset: 0; }
+.p-link:active { background: var(--main); color: var(--on-main); box-shadow: 0 0 0 4px var(--main); } .p-link:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 2px; } .p-alone:is(:active, :focus-visible) { box-shadow: none; outline-offset: -2px; }
 @media (hover: hover) { .p-link:hover:not(:active) { text-decoration-thickness: 3px; } }
 
 /* ---- Danger: what goes away, the way back, and the act at the other end. With no room for that they stand one under the other ---- */
 .p-danger { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; } .p-danger > p { flex: 1 0 100%; text-wrap: pretty; }
-.p-danger > button { flex: 1 1 auto; max-width: 250px; min-height: 48px; padding: 4px 14px; font: 500 15px/18px var(--sans); text-align: center; white-space: normal; overflow-wrap: anywhere; } .p-danger > .p-act { font-weight: 700; }
+.p-danger > button { flex: 1 1 auto; max-width: 264px; min-height: 48px; padding: 4px 14px; font: 500 15px/18px var(--sans); text-align: center; white-space: normal; overflow-wrap: anywhere; } .p-danger > .p-act { font-weight: 700; }
 .p-act { border: 3px solid var(--ink); } .p-act:active:not(:disabled) { background: var(--ink); color: var(--plate); } .p-act:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 3px; }
 .p-act:disabled { cursor: default; color: var(--off); border-color: var(--off); border-style: dotted; } .p-act[aria-busy="true"] { cursor: progress; border-style: dashed; }
 @media (hover: hover) { .p-act:hover:not(:active, :disabled) { background: var(--on); } }

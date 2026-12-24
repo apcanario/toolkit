@@ -133,7 +133,7 @@ button:is(.key, .seg-key, .hold, .tab):is(:disabled, [aria-disabled="true"]) { c
 .entry { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) 17px var(--target) 16px; gap: 4px; }
 .lvl { padding-left: 3px; font-size: 14px; line-height: 17px; } .hint { font-size: 13px; line-height: 16px; color: var(--ink-2); } .entry .hint { padding-left: 3px; }
 .entry .field { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.hint:has(+ .warn:not([hidden])) { display: none; } .warn { color: var(--ink); font-weight: 700; } .warn::before { content: "!"; display: inline-block; width: 15px; height: 15px; margin-right: 6px; border-radius: 50%; background: var(--main); color: var(--on-main); font-size: 11px; line-height: 15px; text-align: center; }
+.hint:has(+ .warn:not([hidden])) { display: none; } .warn { color: var(--ink); font-weight: 700; } .warn::before { content: "!"; display: inline-block; width: 15px; height: 15px; margin-inline-end: 6px; border-radius: 50%; background: var(--main); color: var(--on-main); font-size: 11px; line-height: 15px; text-align: center; }
 .entry .sheet > svg { overflow: visible; clip-path: inset(0 -30%); transition: translate var(--time-roll) var(--roll); } .entry:has([aria-invalid="true"]) .sheet > svg { filter: grayscale(1); } .entry:has([aria-invalid="true"]) .sheet > svg:nth-child(2) { translate: 5% 0; }
 .field[aria-invalid="true"] { border: 3px solid var(--ink); padding: 0 10.5px; border-style: dashed solid; } .field:disabled { color: var(--off); border-style: dashed; } .field:read-only { background: var(--plate); border-style: dotted; } .field::placeholder { color: var(--ink-3); opacity: 1; font-weight: 500; }
 
