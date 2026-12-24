@@ -2,12 +2,13 @@
 [gate]
 # design/ is not docs as a whole folder: a change of design/tokens.json must run the checks.
 docs = ["**/*.md", "docs/**", "portfolio/**", "backlog/**", "marketing/**", "fastlane/**", "design/look.toml", "design/directions/**", ".agent/**", ".agents/**", ".claude/**", "scripts/guard/**", ".copier-answers.yml", ".gitignore", "media.toml", "LICENSE"]
-force = ["www/**", "tests/**", "tools/**", "package.json", "package-lock.json", "playwright.config.mjs", "scripts/release/**", "capacitor.config.json", "android/**", ".github/**", "design/tokens.json"]
+force = [{% if kind == 'app' %}"src/**", "public/**", "index.html", "lib/**", "engines/**", "look/**", "vite.config.ts", "tsconfig.json", ".gitattributes"{% else %}"www/**"{% endif %}, "tests/**", "tools/**", "package.json", "package-lock.json", "playwright.config.mjs", "scripts/release/**", "capacitor.config.json", "android/**", ".github/**", "design/tokens.json"]
 source = []
 shared = []
 
 [unit]
-full = "npm test"
+{% if kind == 'app' %}typecheck = "npx --no-install tsc"
+{% endif %}full = "npm test"
 slow = []
 
 [smoke]

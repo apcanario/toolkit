@@ -15,6 +15,9 @@ _skip_if_exists:
   - /media.toml
   - /capacitor.config.json
   - www/**
+  - /index.html
+  - src/**
+  - public/**
   - tests/**
   - fastlane/**
 
@@ -31,7 +34,10 @@ _exclude:
   - "{% if _copier_operation == 'update' %}/design/look.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/media.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/capacitor.config.json{% endif %}"
-  - "{% if _copier_operation == 'update' %}/www{% endif %}"
+  - "{% if _copier_operation == 'update' or kind == 'app' %}/www{% endif %}"
+  - "{% if _copier_operation == 'update' %}/index.html{% endif %}"
+  - "{% if _copier_operation == 'update' %}/src{% endif %}"
+  - "{% if _copier_operation == 'update' %}/public{% endif %}"
   - "{% if _copier_operation == 'update' %}/tests{% endif %}"
   - "{% if _copier_operation == 'update' %}/fastlane{% endif %}"
   - "{% if adopt %}/AGENTS.md{% endif %}"
@@ -70,6 +76,14 @@ description:
   help: "One line: what it is"
   default: ""
 
+kind:
+  type: str
+  help: "What it is"
+  choices:
+    "One page, plain HTML": page
+    "App: TypeScript and Vite, with controls, engines and a look": app
+  default: page
+
 targets:
   type: str
   help: "Where it runs"
@@ -85,10 +99,28 @@ app_id:
   default: "com.apcanario.{{ name | replace('-', '') }}"
   when: "{{ 'android' in targets }}"
 
+# The folders of engines/. A new one: also its line in src/main.ts (test_template.py asks for both).
+engines:
+  type: str
+  help: "Which engines does it take?"
+  multiselect: true
+  choices: [clock, haptics, pitch, random, sound-start, stage, wake-lock]
+  default: []
+  when: "{{ kind == 'app' }}"
+
+# The folders of ui/fronts/.
+look:
+  type: str
+  help: "Which look does it start with?"
+  choices: [none, academy, esc, grv, portfolio, ram, rcl, rdr, rlx, rstr, wado]
+  default: none
+  when: "{{ kind == 'app' }}"
+
 adopt:
   type: bool
   help: "Is this an old repo that takes the template?"
   default: false
+  when: "{{ kind == 'page' }}"
 
 # Not asked. The commit of the toolkit that copier renders (`--vcs-ref main`): `copier update` carries a new one into the product.
 toolkit_dep:
@@ -112,3 +144,6 @@ _tasks:
       - "{{ _copier_operation }}"
       - "--adopt={{ adopt }}"
       - "--android={{ 'android' in targets }}"
+      - "--kind={{ kind }}"
+      - "--engines={{ engines | join(',') }}"
+      - "--look={{ look }}"

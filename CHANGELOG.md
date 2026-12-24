@@ -6,6 +6,13 @@
 - `docs/plans/i6/steps.html`: the page to play on a phone. `docs/plans/i6/faults.mjs`: planted faults, each found.
 - Six faults of the public page, repaired: the way back from `?part=…` stops at the tile of that part; the names on the handpan of esc by night have 4.5:1 (on its harmony pad too); the ring of the focus round the name of a tile is whole; the tiles of a look have the same corners (esc, and rstr); the small names of eightbit, wado and rdr have more contrast; esc has its colours in the first frame.
 
+## 2026-12-24 — Step TPL-1: the template makes an app (no version)
+- `copier.yml` asks for the kind: `page` (what the template gave before, and the default) or `app`. An app also says its engines (`engines/`) and its look (`ui/fronts/`, or none).
+- An app: TypeScript 7.1.2 (types only), Vite 8.4.5, Vitest 5.1.2, no framework. `index.html`, `src/`, `public/`; all parts of `ui/lib/` and the chosen engines by `ui/take.py`, each with its lock; each engine in one working line of `src/main.ts`; the offline shell with the list of the built files; the page test at 360 px and on a desk, in both themes, with a reload with no network; a gate with type check, unit tests, build and page test.
+- `template/tasks.py look <name>`: a look of `ui/fronts/` as the CSS of a page, with its fonts, licences, markup and a lock. The first page of an app stands in that drawing.
+- A repo that has the template: `copier update` changes only `.copier-answers.yml` (`kind: page`). A page is the same, byte for byte.
+- An update never writes in `src/`, `public/`, `tests/` or `index.html` of an app. How to start one: `template/README.md`, "A new app".
+
 ## 2026-12-24 — Step EN2: the six engines of esc (no version)
 - `engines/{clock,sound-start,stage,haptics,pitch,wake-lock}/`, from `docs/plans/esc-1/engines/` of esc at `070c8f4`. `wake-lock` has a native file. Each module keeps its bytes.
 - In each interface file the place in esc is now `engines/<name>.js`: the old places were of the code before the engines.

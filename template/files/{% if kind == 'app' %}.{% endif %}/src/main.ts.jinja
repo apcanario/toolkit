@@ -1,0 +1,112 @@
+// The app starts here. Yours: the first slice of the plan replaces this page.
+import '../lib/button.js';
+import '../lib/disclosure.js';
+import '../lib/slider.js';
+import { mount{% if 'random' in engines %}, sync{% endif %} } from '../lib/core.js';
+{%- if 'clock' in engines %}
+import { clock } from '../engines/clock.js';
+{%- endif %}
+{%- if 'haptics' in engines %}
+import { buzz } from '../engines/haptics.js';
+{%- endif %}
+{%- if 'pitch' in engines %}
+import { hz } from '../engines/pitch.js';
+{%- endif %}
+{%- if 'random' in engines %}
+import { rng } from '../engines/random.js';
+{%- endif %}
+{%- if 'sound-start' in engines %}
+import { openSound } from '../engines/sound-start.js';
+{%- endif %}
+{%- if 'stage' in engines %}
+import { stage } from '../engines/stage.js';
+{%- endif %}
+{%- if 'wake-lock' in engines %}
+import { awake } from '../engines/wake-lock{% if 'android' in targets %}-native{% endif %}.js';
+{%- endif %}
+import { parse } from './settings.ts';
+
+const KEEP = '{{ name }}';
+const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+const level = el<HTMLInputElement>('level');
+
+level.value = String(parse(localStorage.getItem(KEEP)).level);
+level.addEventListener('change', () => localStorage.setItem(KEEP, JSON.stringify({ level: level.valueAsNumber })));
+{%- if engines %}
+
+// The engines, each in one working line. Keep what the app needs.
+{%- endif %}
+{%- if 'clock' in engines or 'pitch' in engines %}
+const say = (words: string) => { el('say').textContent = words; };
+{%- endif %}
+{%- if 'random' in engines %}
+const dice = rng(Date.now());
+{%- endif %}
+{%- if 'pitch' in engines %}
+const tone = () => hz(45 + Math.round(level.valueAsNumber / 3));
+{%- endif %}
+{%- if 'sound-start' in engines %}
+let sound: ReturnType<typeof openSound> = null;
+/** One short tone, at this second of the audio time. */
+function beep(at: number) {
+  if (!sound) return;
+  const { ctx } = sound, tube = ctx.createOscillator(), loud = ctx.createGain();
+  tube.frequency.value = {% if 'pitch' in engines %}tone(){% else %}440{% endif %};
+  loud.gain.setValueAtTime(0.2, at);
+  loud.gain.exponentialRampToValueAtTime(0.001, at + 0.15);
+  tube.connect(loud).connect(ctx.destination);
+  tube.start(at);
+  tube.stop(at + 0.15);
+}
+{%- endif %}
+{%- if 'clock' in engines %}
+let beats = 0;
+const time = { get currentTime() { return {% if 'sound-start' in engines %}sound?.ctx.currentTime ?? 0{% else %}performance.now() / 1000{% endif %}; } };
+const pulse = clock(time, { ahead: 0.1, every: 0.025 }, (from, to) => { for (let n = Math.ceil(from * 2); n < to * 2; n++) { {% if 'sound-start' in engines %}beep(n / 2); {% endif %}say(`${++beats} beats`); } });
+{%- endif %}
+{%- if 'stage' in engines %}
+const canvas = el<HTMLCanvasElement>('stage'), calm = matchMedia('(prefers-reduced-motion: reduce)'), dark = matchMedia('(prefers-color-scheme: dark)');
+const picture: ReturnType<typeof stage> = stage(canvas, { draw(g, t, still) {
+  if (!picture) return;
+  const { w, h, k } = picture.size(), beat = still ? 0 : Math.sin(t / 400) * 6;
+  g.setTransform(k, 0, 0, k, 0, 0);
+  g.clearRect(0, 0, w, h);
+  g.fillStyle = getComputedStyle(canvas).color;
+  g.beginPath();
+  g.arc(w / 2, h / 2, 20 + level.valueAsNumber * 0.7 + beat, 0, 7);
+  g.fill();
+} });
+for (const [target, type] of [[level, 'input'], [window, 'resize'], [dark, 'change']] as const) target.addEventListener(type, () => picture?.poke());
+picture?.poke();
+{%- endif %}
+{%- if engines %}
+
+el('go').addEventListener('partchange', e => {
+  const { on } = (e as CustomEvent<{ on: boolean }>).detail;
+{%- if 'random' in engines %}
+  if (on) { level.value = String(Math.floor(dice.next() * 101)); sync(level.closest('[data-part]')); }
+{%- endif %}
+{%- if 'haptics' in engines %}
+  buzz(on ? 12 : [6, 40, 6]);
+{%- endif %}
+{%- if 'pitch' in engines %}
+  say(on ? `${Math.round(tone())} Hz` : '');
+{%- endif %}
+{%- if 'wake-lock' in engines %}
+  void awake(on);
+{%- endif %}
+{%- if 'sound-start' in engines %}
+  if (on) { sound ??= openSound('interactive'); void sound?.wake();{% if 'clock' not in engines %} beep(sound?.ctx.currentTime ?? 0);{% endif %} } else void sound?.sleep();
+{%- endif %}
+{%- if 'clock' in engines %}
+  if (on) pulse.start(); else pulse.stop();
+{%- endif %}
+{%- if 'stage' in engines %}
+  if (on && !calm.matches) picture?.start(); else { picture?.stop(); picture?.poke(); }
+{%- endif %}
+});
+{%- endif %}
+
+mount(document);
+if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+console.log('release: page ready'); // the emulator smoke waits for this line: keep it where the first screen is drawn

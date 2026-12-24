@@ -17,12 +17,18 @@ The process is defined in `apcanario/personal-assistant-vault`, `system/pipeline
 The text above this heading belongs to the shared process (toolkit `template/`). Write this product's own rules below; an update keeps them.
 
 ## Stack
-Plain HTML, CSS and ES modules in `www/`. No framework. The controls are the kit of `apcanario/toolkit` (`ui/README.md`), a pinned dependency: never copy it into `www/`.
-
+{% if kind == 'app' %}TypeScript, Vite, no framework: native elements in `index.html`, code and CSS in `src/`. Types only (`erasableSyntaxOnly`): no `enum`, no `namespace`.
+- `lib/` (what a control does){% if engines %}, `engines/`{% endif %}{% if look != 'none' %}, `look/` (how it looks){% endif %}: copies from `apcanario/toolkit` with a lock. Never edit them: `npm test` finds it. How to take one more or a newer one: `template/README.md` there, "A new app".
+- A file that the page loads by its address goes in `public/`. All else is imported. What is in neither way is not in the build.
+- Logic goes in files with no page in them, with a test beside it: `src/<name>.test.ts`.
+{% else %}Plain HTML, CSS and ES modules in `www/`. No framework. The controls are the kit of `apcanario/toolkit` (`ui/README.md`), a pinned dependency: never copy it into `www/`.
+{% endif %}
 ## Commands
-- `npm test`: the unit tests.
+{% if kind == 'app' %}- `npm run dev`: the page while you work, with no build.
+- `npm run types`: the type check.
+{% endif %}- `npm test`: the unit tests{% if kind == 'app' %}, and the locks of the copies{% endif %}.
 - `npm run build`: writes `dist/`.
-- `npm run check`: tests, build, and the rule pack on the built page (both themes, five widths).
+- `npm run check`: {% if kind == 'app' %}types, {% endif %}tests, build, and the rule pack on the built page (both themes, five widths){% if kind == 'app' %}, then a reload with no network{% endif %}.
 - `sh scripts/guard/verify.sh`: what the check `gate` runs on a pull request.
 
 ## Product rules
