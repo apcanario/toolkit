@@ -1,5 +1,12 @@
 # Next
 
+**The showcase, reviewed (2026-12-24, step DS-0):** `docs/plans/ds-0/review.html`. Nothing is repaired.
+- Pedro reads the page on a phone and says which rows go. The proposed order: A the states that lie, B the plain set that is there already, C the rule for pictures, D one order and one axis, E the right sizes, F select, checkbox, radio, link and danger button, G to I directions for rstr, scifi and fantasy (G may run beside B). He picks the directions; no look is drawn before.
+- Two things for him to say: may a look put the tabs at the top or let the sheet come from the side (row D says yes), and does row F come before batch 4 of `docs/plans/2026-12-23-components.md` (the review says yes).
+- After a repair: `node docs/plans/ds-0/shots.mjs <folder> measure` and compare with `measure.csv`.
+- The front check finds none of the eight states of finding 10. Row A has the two rules that it needs.
+- Not seen: a real phone, motion, Safari, a screen reader. rcl was not beside its app.
+
 **The guides (2026-12-24, step DS-1):** `ui/guide.md`, `ui/guide-check.mjs`, page `docs/plans/ds-1/guides.html`.
 - DS-2 (16 guides) and DS-3 (the site, in the portfolio) start when the first app runs completely on the library. DS-2 takes each name out of `ui/guide-known.json`; when the list is empty rule 7 is a fault.
 - The guide of the sphere (step I7) has another form: on a branch with both steps `guide-check` is red until it is written in this one.

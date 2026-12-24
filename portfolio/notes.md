@@ -157,3 +157,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 2 guides, 16 known gaps (`ui/guide-known.json`). A planted fault for each rule, all found (`ui/guide-check.test.mjs`, `ui/tests/lib-guides.spec.ts`).
 - **Went wrong:** two sources of the plan were not true when the apps were opened. groovebox has no tabs for a screen reader: its row is a `nav`. In esc only the low note of the pan has a name, not each field. Both lines are corrected. A fresh reader chose the right part in 5 of 5 cases from the two guides, and named six lines that it did not understand; those are written again. The first run of the CI was red: a tool of `design/` counted a guide as a part.
 - **Picture:** `docs/plans/ds-1/guides.jpg`
+
+### DS-0: a review of the showcase, before the next part
+- **Changed:** nothing in the library. Four reviewers with one lens each (across the looks, scale, coverage, identity) read 1,568 pictures and 518 measured controls: `docs/plans/ds-0/review.html`.
+- **Decision:** the limit is on pictures that say nothing about a value or a state, three for a look. Lost: a limit on how strong the signature is, for ram has it at full strength on 14 of 20 parts and is one of the best three looks.
+- **Numbers:** 217 of 280 cells good on both marks; 60 of 168 standard tiles with a control too large for its job; of 37 plain parts 5 shown plain and 17 missing. The instruments keep each target in its place to 3 px in all looks, the standard parts do not (`docs/plans/ds-0/measure.csv` and the page).
+- **Went wrong:** the reviewers disagreed on seven points, and one claim fell when it was measured again. The front check has 0 faults on five looks whose states the review calls wrong. rstr, a look of an app built on chance, gives the same pictures at each load.
+- **Picture:** `docs/plans/ds-0/review.jpg`
