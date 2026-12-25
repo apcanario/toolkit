@@ -17,7 +17,7 @@ export async function openParts(page, file, { look, mode = 'light', width = 390,
   await page.goto(`${pathToFileURL(file)}?${new URLSearchParams({ ...look && { theme: look }, mode })}`);
   if (picture) await page.evaluate(p => { document.documentElement.dataset.picture = p; }, picture);
   await page.evaluate(async () => {
-    // two frames, or a quarter of a second: a page behind others gets no frame now and then, and evaluate() has no time limit
+    // two frames, or a quarter of a second: evaluate() has no time limit
     const two = () => new Promise(r => { requestAnimationFrame(() => requestAnimationFrame(r)); setTimeout(r, 250); }), root = document.getElementById('grid').shadowRoot;
     // a tile out of sight has no layout, and what is measured here is all of them
     const all = new CSSStyleSheet();

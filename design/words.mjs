@@ -55,10 +55,9 @@ function near(need) {
 
 if (!file || !looks.length) { console.error('usage: node design/words.mjs <page.html> <look>...'); process.exit(2); }
 const found = new Map();
-// Each look has a browser of its own. With three pages in one, Chromium gave one of them no answer to a change of size, or never ended a load: 2 of 42 runs on a full machine, and jobs on GitHub that stood
-// still until they were cut. A change of size has no time limit in Playwright, so it gets one in parts.mjs
-await Promise.all(looks.map(async look => {
-  const browser = await chromium.launch({ executablePath: process.env.VERIFY_CHROMIUM || undefined }), page = await browser.newPage({ reducedMotion: 'reduce' });
+/** One look, in a browser of its own. */
+async function words(browser, look) {
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
   const measure = async width => {
     for (const f of await page.evaluate(near, EDGE)) {
       const key = [look, f.part, f.control, f.word, f.side].join('|'), old = found.get(key);
@@ -77,7 +76,7 @@ await Promise.all(looks.map(async look => {
     window.turns = [...root.querySelectorAll('[data-cell] :is([data-el="tab"], [data-el="item"], [data-el="switch"], [data-el="summary"], [data-el="step"], [aria-pressed])')].filter(el => !el.disabled);
     return window.turns.length;
   });
-  // two frames, or a quarter of a second: a page behind others gets no frame now and then, and evaluate() has no time limit: on GitHub it waited until the job was cut
+  // two frames, or a quarter of a second: evaluate() has no time limit
   for (let i = 0; i < turns; i++) {
     await page.evaluate(async n => { window.turns[n].click(); document.getElementById('grid').shadowRoot.activeElement?.blur(); await new Promise(r => { requestAnimationFrame(() => requestAnimationFrame(r)); setTimeout(r, 250); }); }, i);
     for (const width of [from, 360, 390, 1000]) { await resize(page, { width, height: 844 }); await measure(width); }
@@ -87,6 +86,19 @@ await Promise.all(looks.map(async look => {
     await openLayer(page, part);
     for (const width of SOME) { await resize(page, { width, height: 844 }); await measure(width); }
   }
-  await browser.close();
+}
+// Chromium loses the answer to a change of size now and then, or never ends a load, on a full machine: 3 of 102 runs here, and jobs on GitHub that stood still until they were cut (Playwright waits for a
+// change of size with no limit; parts.mjs gives it one). Then the look is measured again in a new browser. What it measures is the same each time, so a second run hides no fault
+const LOST = /gave no answer|Timeout \d+ms exceeded|has been closed|Target crashed/;
+await Promise.all(looks.map(async look => {
+  for (let run = 1; ; run++) {
+    const browser = await chromium.launch({ executablePath: process.env.VERIFY_CHROMIUM || undefined });
+    let late;
+    try { return await Promise.race([words(browser, look), new Promise((_, no) => { late = setTimeout(no, 300_000, new Error('the browser gave no answer in 5 minutes')); })]); } catch (e) {
+      if (run === 3 || !LOST.test(e.message)) throw e;
+      console.error(`words: ${look}, run ${run}: ${e.message.split('\n')[0]}. Again, in a new browser`);
+    } finally { clearTimeout(late); await Promise.race([browser.close().catch(() => {}), new Promise(done => setTimeout(done, 5000))]); }
+  }
 }));
 console.log(JSON.stringify([...found.values()]));
+process.exit(0); // a browser that does not close holds nothing up

@@ -13,14 +13,17 @@ for (const mode of ['light', 'dark']) for (const part of ['board', 'instruments,
   await open(page, '&seed=1', mode);
   if (part !== 'board') { await page.locator('#instruments').evaluate(e => e.scrollIntoView()); await expect(page.locator('#played [data-cell="queued-switch"] .qs-key').first()).toBeVisible(); await page.waitForTimeout(600);
     // a tile with no print and no canvas is the same for each seed: without them the others are in one picture, a sixth of them in each test, for 200 pictures of all of them are too slow for one
-    const high = await page.locator('#played').evaluate((p, sixth) => { let n = 0; const own = [...p.shadowRoot!.querySelectorAll('div')].filter(d => d.shadowRoot); for (const d of own) if (!d.shadowRoot!.querySelector('[data-print], canvas') || n++ % 6 !== sixth) (d.parentElement as HTMLElement).style.display = 'none'; return p.getBoundingClientRect().height; }, +part[13] - 1);
+    // hidden by a rule and not by `display` on the tile: the board writes that itself in each change of look, and a tile that comes back moves all that is under it
+    const high = await page.locator('#played').evaluate((p, sixth) => { let n = 0; const gone = new CSSStyleSheet(); gone.replaceSync('[data-gone] { display: none !important; }'); p.shadowRoot!.adoptedStyleSheets = [...p.shadowRoot!.adoptedStyleSheets, gone]; const own = [...p.shadowRoot!.querySelectorAll('div')].filter(d => d.shadowRoot); for (const d of own) if (!d.shadowRoot!.querySelector('[data-print], canvas') || n++ % 6 !== sixth) d.parentElement!.toggleAttribute('data-gone', true); return p.getBoundingClientRect().height; }, +part[13] - 1);
     await page.setViewportSize({ width: 390, height: Math.ceil(high) + 200 }); await page.locator('#instruments').evaluate(e => e.scrollIntoView()); await page.waitForTimeout(600); }
   await page.locator('#bar').evaluate(e => { e.style.visibility = 'hidden'; });
-  const words = await page.evaluate(where => {
+  const read = () => page.evaluate(where => {
     const hosts = where === 'board' ? [document.getElementById('grid')!] : [...document.getElementById('played')!.shadowRoot!.querySelectorAll('div')].filter(d => d.shadowRoot), out: { name: string; x: number; y: number; w: number; h: number }[] = [];
     for (const host of hosts) for (const e of host.shadowRoot!.querySelectorAll('[data-el]')) { if (e.closest('dialog, [popover]') || ![...e.childNodes].some(n => n.nodeType === 3 && (n as Text).data.trim()) || !e.checkVisibility({ opacityProperty: true }) || e.getBoundingClientRect().width < 2) continue; /* one for the ear only */ const g = document.createRange(); for (const n of e.childNodes) if (n.nodeType === 3 && (n as Text).data.trim()) { g.selectNodeContents(n); const r = g.getBoundingClientRect(); out.push({ name: `${e.closest('[data-cell]')!.getAttribute('data-cell')} "${(n as Text).data.trim()}"`, x: Math.ceil(r.x), y: Math.ceil(r.y + r.height * .15), w: Math.floor(r.width) - 1, h: Math.floor(r.height * .7) }); } }
     return out;
   }, part);
+  // where the words are, when they stand still
+  let words = await read(); await expect.poll(async () => { const was = JSON.stringify(words); words = await read(); return JSON.stringify(words) === was; }, { intervals: [300] }).toBe(true);
   // the six together have more than 25 too; a sixth with the ball and the lines of light has two
   expect(words.length).toBeGreaterThan(part === 'board' ? 25 : 1);
   expect(words.filter(w => w.y < 0 || w.y + w.h > page.viewportSize()!.height), 'all are in the picture').toEqual([]);
@@ -43,6 +46,7 @@ for (const mode of ['light', 'dark']) for (const part of ['board', 'instruments,
     }, [shot, words, first === null] as const)) found.set(name, (found.get(name) ?? 0) + 1);
     first = 'kept';
   }
+  expect(await read(), 'a word stands at another place than at the beginning: a tile moved, and the pixels say nothing').toEqual(words);
   // with the count: one that differs in nearly each seed says that the first picture was the wrong one
   expect([...found].map(([name, n]) => `${name}: ${n} of 199`)).toEqual([]);
 });
