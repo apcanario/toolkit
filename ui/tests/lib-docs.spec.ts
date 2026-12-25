@@ -61,8 +61,9 @@ test.describe('a phone', () => {
     await page.goto(`${SITE}parts/${part}.html`);
     const at = () => page.evaluate(part => { const item = [...document.querySelector('#played')!.shadowRoot!.children][0], own = item.firstElementChild!.shadowRoot!.querySelector(`[data-part="${part}"]`)!, r = own.getBoundingClientRect(), s = own.querySelector('[data-el="surface"]')!; return { x: r.x + r.width / 2, y: r.y, wide: r.width, high: r.height, touch: getComputedStyle(s).touchAction, scroll: scrollY, state: [...own.querySelectorAll('button, input')].map((e: any) => e.ariaPressed ?? e.value).join() }; }, part);
     await expect.poll(async () => (await at()).wide).toBeGreaterThan(200);
+    // the part has its size before its sheet has come
+    await expect.poll(async () => (await at()).touch).toBe('manipulation');
     const from = await at();
-    expect(from.touch).toBe('manipulation');
     if (page.context().browser()!.browserType().name() === 'chromium') {
       const cdp = await page.context().newCDPSession(page), y = from.y + from.high * 0.93, send = (type: string, y?: number) => cdp.send('Input.dispatchTouchEvent', { type: type as any, touchPoints: y === undefined ? [] : [{ x: from.x, y }] });
       await send('touchStart', y); for (let i = 1; i <= 8; i++) { await send('touchMove', y - 20 * i); await page.waitForTimeout(16); } await page.waitForTimeout(120); await send('touchEnd');

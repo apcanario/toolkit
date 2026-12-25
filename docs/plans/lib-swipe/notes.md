@@ -26,7 +26,7 @@ A change of look at CPU 6x with the sphere, the thread and the radar in view, in
 
 ## Not verified
 - A real phone, Safari on a phone, a screen reader. Safari sends a click for a place that is no button only under conditions; `cursor: pointer` is there for that.
-- **The WebKit of Playwright has not run**: this machine does not have it. The new tests take the taps there and skip the strokes, for it has no door for them. Read `board (webkit)` first.
+- **The WebKit of Playwright has not run**: this machine does not have it. The new tests take the taps there and skip the strokes, for it has no door for them. Read the first run of `webkit-nightly.yml` with it.
 - No reviewer saw the repairs that came after the review.
 
 ## What the review left
@@ -43,3 +43,5 @@ It plays when the finger comes down, so it holds a finger on its fields and betw
 - 15 looks have a sphere (the starter has none): in each of them, light and dark, no mark under a name and no jump, 7.8 to 8 names at rest. Pictures were looked at for tube, rstr and fantasy.
 - What Pedro saw: a line through "Beet" and the ring through "Plum" in tube, "Holly" over a mark in rstr and fantasy. Tube gives its names no ground, so the library keeps such a name off the ring and the links. Beside a chosen point about 4 names have room there, and 9 in most of the other looks. The thin lines of the globe still go under the words.
 - The four tests that were red at 8eddeac are green now: `main` had repaired them.
+- `touch-webkit.mjs` was run again after the last change of the names: 24 of 25 good. "Names are there" asks for 4 names and finds 2. Its page has no look, so its names have no ground, and they keep off the ring and the links now, as in tube. At 381013e, one commit before, all 25 are good.
+- `lib-docs`, "a swipe that begins on the live part", was red one time in a full run: the part has its size before its sheet has come. The test waits for the sheet now, and asks for the same value.

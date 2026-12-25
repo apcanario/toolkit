@@ -1,6 +1,6 @@
 # Next
 
-**The fifth train (2026-12-25, step TRAIN-5):** LIB-SWIPE on TRAIN-4, the entry below. Read `board (webkit)` of its run first: no WebKit of Playwright saw it before.
+**The fifth train (2026-12-25, step TRAIN-5):** LIB-SWIPE on TRAIN-4, the entry below. No WebKit of Playwright has seen it, and a pull request does not run one now: start `webkit-nightly.yml` by hand on the branch, or read the first night after it.
 
 **A swipe scrolls the page, names that can be read (2026-12-24, step LIB-SWIPE):** picture `docs/plans/lib-swipe/names.jpg`, before and after.
 - Pedro tries it on a phone: a swipe that begins on the radar, the bloom and the thread of the documentation, and a tap on each. No real phone has seen it, and Safari on a phone sends a click for a place that is no button only under conditions; `cursor: pointer` is there for that.
