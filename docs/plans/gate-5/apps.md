@@ -18,6 +18,19 @@ For the session that repairs one app. The limit counts the plan, the longest mac
 
 Not more parts than needed: each machine costs 40 s of set-up, 10 is the most for one check, and GitHub gives 20 at a time for all repos.
 
+## Where three apps lose their minutes
+From the numbers in the toolkit and those of the night of 25 December. **No app was read for this**: the seconds are old or raw, so read the last `measured` line first, and trust it more than this table. 225 s is the most for one machine, 160 the aim.
+
+| App | Over 225 s | What to cut | After, if the halves are equal |
+|---|---|---|---|
+| wado-ryu, 7 to 9 min | `cases`, 355 to 455 s | `cases` in two | 178 to 228 s: at the edge. Three gives 118 to 152 |
+| rstr, 9 to 10 min | `app`, 350 to 400 s | `app` in two | 175 to 200 s: under 5 minutes, but near. Three gives 117 to 133 |
+| groovebox, 7 to 8 min | `pages` 291 s **and** `play` 249 s (23 December) | both in two | 200 s, and then `unit` is the longest |
+
+- **wado-ryu:** one part is the whole loss, so nothing else is worth a look before it. Its `[split.seconds]` first: without them `guard/install.py` gives it one machine, and a cut brings nothing.
+- **rstr:** the unit tests are not the problem: 311 s in three shards, the longest 141 (one test file has 94). `app` was red by chance on 21 December (`gate/adopt/rstr-measure.md`). So first the fixed waits and the cases that need to be alone, then the cut: a part that is red by chance is red two times as often in two halves.
+- **groovebox:** a cut of `pages` alone leaves `play` at 249 s, still over. `pages` has two lanes that run at the same time, `desk` 225 s and `dock` 293 s, so a cut between the lanes leaves `dock` almost as long as before. Cut inside each lane. `unit` is ten programs one after the other, so shards do not work there; when it has to get shorter, two parts of five programs.
+
 ## 3. Cut a part so that no case can fall between
 - One list of cases, in one place. Each case names its half, or a rule gives it one. A case with no half is an error, not a silence.
 - A test in the repo, which stays: every case is in exactly one half. So a case that somebody adds next month is safe too.
