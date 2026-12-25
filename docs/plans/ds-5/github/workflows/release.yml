@@ -1,4 +1,4 @@
-# A tag ui-v* becomes a release, when the folder is whole. For the public repo of the library, not for this one.
+# A tag ui-v* becomes a release, when VERSION, the changelog and each file that take.py brings agree with it. For the public repo of the library, not for this one.
 name: Release
 
 on:
@@ -25,6 +25,8 @@ jobs:
           assert told["tag"] == tag == "ui-v" + pathlib.Path("VERSION").read_text().strip(), "the tag is not the one of the folder"
           bad = [n for n, h in told["files"].items() if hashlib.sha256(pathlib.Path(n).read_bytes()).hexdigest() != h]
           assert not bad, bad
+          for page in ("CHANGELOG.md", "docs/changes.md"):
+              assert "not published yet" not in pathlib.Path(page).read_text(encoding="utf-8"), f"{page} still says: not published yet"
           PY
 
       - name: The release, with its part of the changelog

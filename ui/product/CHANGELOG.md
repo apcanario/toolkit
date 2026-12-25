@@ -22,7 +22,7 @@ The first version with a number.
 
 ### Known limits
 
-- No person has tested a part with a screen reader. The names, roles and states are tested by a machine.
+- No person has tested a part with a screen reader. For most parts a machine tests the names, roles and states: [ACCESS.md](ACCESS.md) says for which.
 - Not tested: Firefox, a real phone, Safari itself. The tests run in Chromium, and for the parts and looks also in WebKit, on which Safari is built.
 - `choice` and `switch` send nothing with a form. In a form take `radio` or `checkbox`.
 - A look is drawn for the number of things in its demo. A fourth tab breaks the row of three.

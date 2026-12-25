@@ -3,7 +3,7 @@
 ## 2026-12-25 — Step DS-5: the library as a thing of its own, named armory (no version)
 - **`python3 ui/product/build.py <folder>`** writes the library as a clean folder for strangers: parts, five looks, starter, engines, documentation, the check of a look, licence and public texts. The same commit gives the same bytes. It stops at a repo that is not public, a session id, a mail address, a key, or a typeface with no licence.
 - **The library has its own version, 0.1.0** (`ui/product/VERSION`), its own changelog and a public backlog. The number of the toolkit is another one. Nothing is published by this step: no tag, no release, no package.
-- **`ui/take.py` takes from an unpacked folder too,** with no network and no git. The old ways and the old locks are as they were; an app has nothing to do.
+- **`ui/take.py` takes from an unpacked folder too,** with no network and no git. The old ways and the old locks are as they were. An app of ours goes on taking from here, not from armory: the guard knows only locks of this repo.
 - How a version is published, and what was looked for before: `docs/plans/ds-5/README.md`.
 
 ## 2026-12-25 — Step DESIGN-MD: each look as one file for an agent (no version)

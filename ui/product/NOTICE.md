@@ -19,7 +19,7 @@ The files of the first four hold the Latin letters only.
 
 ## Code and data
 
-- `engines/random/random.js` uses the method mulberry32 by Tommy Ettinger, which its author gave to the public domain.
+- `engines/random/random.js` uses the known method mulberry32, which its author gave to the public domain.
 - `ui/docs/data/browsers.json` is made from [browser-compat-data](https://github.com/mdn/browser-compat-data) of MDN, CC0 1.0.
 
 ## Pictures

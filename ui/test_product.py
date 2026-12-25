@@ -14,7 +14,8 @@ UI = Path(__file__).resolve().parent
 sys.path.insert(0, str(UI / "product"))
 import build  # noqa: E402
 
-NAME, VERSION = json.loads((UI / "product/name.json").read_text("utf-8"))["name"], (UI / "product/VERSION").read_text("utf-8").strip()
+# the build and its texts are those of the commit, so what is asked here is too: a change counts when it is committed
+NAME, VERSION = json.loads(build.git("show", "HEAD:ui/product/name.json"))["name"], build.git("show", "HEAD:ui/product/VERSION").decode().strip()
 
 
 def run(*args, **more):
@@ -32,9 +33,12 @@ class Product(unittest.TestCase):
         cls.addClassCleanup(tmp.cleanup)
         cls.tmp = Path(tmp.name)
         cls.tree = cls.tmp / NAME
-        # two at one time, each with its own order of a set; the second one goes into a clone with an old file
+        cls.git("init", "-q")
+        cls.git("add", "-A")
+        cls.git("commit", "-qm", "old")
+        # the second build goes into a clone with an old file
         cls.second = cls.tmp / "clone"
-        for file in (".git/HEAD", ".github/own.yml", "gone.txt", "ui/files.json", "VERSIONS.md"):
+        for file in (".github/own.yml", "gone.txt", "VERSIONS.md"):
             (cls.second / file).parent.mkdir(parents=True, exist_ok=True)
             (cls.second / file).write_text("old", "utf-8")
         two = [subprocess.Popen([sys.executable, str(UI / "product/build.py"), str(out)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env={**os.environ, "PYTHONHASHSEED": seed}) for out, seed in ((cls.tree, "1"), (cls.second, "2"))]
@@ -43,12 +47,16 @@ class Product(unittest.TestCase):
             raise AssertionError("\n".join(said))
         cls.files = bytes_of(cls.tree)
 
+    @classmethod
+    def git(cls, *args):
+        subprocess.run(["git", "-C", cls.second, "-c", "user.name=t", "-c", "user.email=t", "-c", "commit.gpgsign=false", *args], check=True, capture_output=True)
+
     def take(self, *args, tree=None):
         return run((tree or self.tree) / "ui/take.py", *args, cwd=self.tmp, env={**os.environ, "HTTPS_PROXY": "http://127.0.0.1:9", "PYTHONDONTWRITEBYTECODE": "1"})
 
     def test_the_same_bytes(self):
         self.assertEqual({n: b for n, b in bytes_of(self.second).items() if not n.startswith((".git/", ".github/"))}, self.files)
-        self.assertEqual((self.second / ".git/HEAD").read_text(), "old")
+        self.assertTrue((self.second / ".git/HEAD").is_file())
         self.assertEqual((self.second / ".github/own.yml").read_text(), "old")
 
     def test_only_the_library(self):
@@ -94,6 +102,16 @@ class Product(unittest.TestCase):
                 for kind, path in re.findall(rf"github\.com/apcanario/{NAME}/(blob|tree)/main/([\w./-]*\w)", body.decode()):
                     self.assertTrue((self.tree / path).is_file() if kind == "blob" else (self.tree / path).is_dir(), f"{name}: {kind} {path}")
 
+    def test_the_lines_to_copy(self):
+        install, page = self.files["docs/install.md"].decode(), self.files["docs/parts/tabs.md"].decode()
+        for line in (f"curl -fsSO https://raw.githubusercontent.com/apcanario/{NAME}/ui-v{VERSION}/ui/take.py", f"git clone https://github.com/apcanario/{NAME}\n", f"python3 {NAME}/ui/take.py tabs"):
+            self.assertIn(line, install)
+        self.assertNotIn("taken.mjs", install)
+        self.assertIn(f"python3 ../{NAME}/ui/take.py tabs", page)
+        for name in ("docs/changes.md", "docs/changes.html"):                       # a link that means the source goes there
+            self.assertIn(f"https://github.com/{build.SOURCE}", self.files[name].decode(), name)
+            self.assertNotRegex(self.files[name].decode(), rf"\[{build.SOURCE}\]\(https://github.com/apcanario/{NAME}|apcanario/{NAME}\">{build.SOURCE}<")
+
     def test_take_from_the_folder(self):
         lib = self.tmp / "page" / "lib"
         for look in ("minimal", "tube"):
@@ -126,16 +144,19 @@ class Product(unittest.TestCase):
         (tree / "ui/concepts/x/fonts/a.woff2").write_bytes(b"")
         (tree / "photo.jpg").write_bytes(b"")
         # put together here, so that no search finds one in this file
-        (tree / "a.md").write_text("\n".join(["me" + "@example.com", "session" + "_0123456789abc", "/home" + "/me/x", "apcanario/" + "not-public", "ghp_" + "a" * 36]))
+        (tree / "a.md").write_text("\n".join(["me" + "@example.com", "session" + "_0123456789abc", "/home" + "/me/x", "C:" + "\\Users\\me", "you" + "@example.co.uk", "Apcanario/" + "other-one", "npm_" + "a" * 36, "apcanario/" + "not-public", "ghp_" + "a" * 36]))
         found = "\n".join(build.faults(tree, {"toolkit"}))
-        for want in ("a mail", "a session", "a machine", "not in the list of public repos", "a key", "no licence", "does not know", "no gone.md"):
+        for want in ("a mail", "a session", "a machine", "Users\\me", "example.co.uk", "npm_", "apcanario/other-one", "not in the list of public repos", "a key", "no licence", "does not know", "no gone.md"):
             self.assertIn(want, found)
 
     def test_a_folder_of_somebody_else_stays(self):
         (own := self.tmp / "own").mkdir()
         (own / "letter.txt").write_text("mine")
-        got = run(UI / "product/build.py", own)
-        self.assertEqual((got.returncode, (own / "letter.txt").read_text()), (1, "mine"))
+        for target in (own, own / "letter.txt", self.second):                 # the clone has now what is not committed
+            before = bytes_of(target) if target.is_dir() else target.read_bytes()
+            got = run(UI / "product/build.py", target)
+            self.assertEqual((got.returncode, "Nothing was changed" in got.stderr), (1, True), got.stderr)
+            self.assertEqual(bytes_of(target) if target.is_dir() else target.read_bytes(), before)
 
     def test_the_words_for_the_page_of_changes(self):
         text = "# C\n\n## [Unreleased]\n\n- no\n\n## [0.2.0] - 2027-01-02\n\n### Added\n\n- One.\n\n### Breaks\n\nFor all:\n\n- Two.\n\n## [0.1.0] - not published yet\n\n### Added\n\n- Old.\n"

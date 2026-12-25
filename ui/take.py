@@ -100,7 +100,7 @@ class Folder:
         try:
             told = json.loads((folder / LIST).read_text("utf-8"))
             self.folder, self.files, self.commit, self.tag = folder, told["files"], told["commit"], told["tag"]
-            whole = told["form"] == 1 and re.fullmatch(TAG, self.tag) and re.fullmatch(r"[0-9a-f]{40}", self.commit) and all(SAFE.fullmatch(n) for n in self.files)
+            whole = told["form"] == 1 and isinstance(self.files, dict) and re.fullmatch(TAG, self.tag) and re.fullmatch(r"[0-9a-f]{40}", self.commit) and all(SAFE.fullmatch(n) for n in self.files)
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             whole = False
         if not whole:

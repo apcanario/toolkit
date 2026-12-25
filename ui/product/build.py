@@ -4,7 +4,7 @@
     python3 ui/product/build.py <folder>                  from HEAD (or --at COMMIT). What is not committed does not come
     python3 ui/product/build.py <folder> --name <name>    with another name than the one of name.json, to look at it
 
-The same commit gives the same bytes. The folder may be a clone of the public repo: its .git and .github stay, and all else in it is written again.
+The same commit gives the same bytes. The folder is a new one, or a clone of the public repo with nothing in it that is not committed: its .git and .github stay, and all else in it is written again.
 The name of the library is in name.json and nowhere else; the number of the version is in VERSION. How a version is made: docs/plans/ds-5/README.md. Python 3.11 and Git, no Node.
 """
 from __future__ import annotations
@@ -30,13 +30,13 @@ TEXTS = (  # ACCESS.md is made below
 STAYS = (".git", ".github")                      # of the public repo: not written here
 # what a stranger needs. Tests, the looks of the apps, the plans and the tools of the repo stay here
 WANTED = re.compile(r"""LICENSE
-    |ui/(take\.py|lib/(?!README).+|concepts/.+|docs/data/[\w-]+\.json|front-check[\w-]*\.(mjs|js|py|md)|gallery/(board[\w-]*\.(js|json|py|html|template)|(frame|page)\.css|front_tokens\.py))
+    |ui/(take\.py|lib/(?!README).+|concepts/.+|docs/data/[\w-]+\.json|front-check[\w-]*\.(mjs|js|py|md)|front-known\.json|gallery/(board[\w-]*\.(js|json|py|html|template)|(frame|page)\.css|front_tokens\.py))
     |engines/(?P<engine>[^/]+)/(?P=engine)(-native)?\.(js|json)
     |tokens/(build\.mjs|check\.mjs|(showcase|contrast|extract)\.py)""", re.X)
 TEXT = {".css", ".html", ".js", ".json", ".md", ".mjs", ".py", ".svg", ".template", ".toml", ".txt", ""}
 # what must be in no file that goes out: (what it is, how it looks)
-NEVER = (("an address of a mail", re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.(?:com|net|org|io|dev|pt|eu)\b")), ("the id of a session", re.compile(r"\bsession_\w{8,}|claude\.ai/code")),
-         ("a key", re.compile(r"\b(?:gh[pousr]_\w{20,}|github_pat_\w{20,}|sk-[\w-]{20,}|AKIA[0-9A-Z]{16})\b|-----BEGIN [A-Z ]*PRIVATE KEY")), ("a folder of a machine", re.compile(r"(?<![\w.])/(?:home|Users|root)/\w+")))
+NEVER = (("an address of a mail", re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}\b")), ("the id of a session", re.compile(r"\bsession_\w{8,}|claude\.ai/code")),
+         ("a key", re.compile(r"\b(?:gh[pousr]_\w{20,}|github_pat_\w{20,}|sk-[\w-]{20,}|AKIA[0-9A-Z]{16}|npm_\w{30,}|xox[a-z]-[\w-]{10,}|AIza[\w-]{30,}|eyJ[\w-]{10,}\.eyJ[\w-]{10,}\.[\w-]+)\b|-----BEGIN [A-Z ]*PRIVATE KEY")), ("a folder of a machine", re.compile(r"(?<![\w.])/(?:home|Users|root)/\w+|\b[A-Z]:\\+Users\\+\w+")), ("a repo that is not public", re.compile(r"personal-assistant-vault")))
 
 
 def stop(why: str):
@@ -114,7 +114,7 @@ def readdressed(text: str, file: str, there: set[str], name: str, repo: str, ver
         return f"https://github.com/{repo}/{m[1]}/main/{path}"
     text = re.sub(rf"https://github\.com/{SOURCE}/(blob|tree)/(main|[0-9a-f]{{7,40}})/([\w./-]*[\w/-])", link, text)
     text = text.replace(f"https://raw.githubusercontent.com/{SOURCE}/", f"https://raw.githubusercontent.com/{repo}/")
-    text = re.sub(rf"https://github\.com/{SOURCE}(?=/issues|\.git\b|[^\w/.-]|\.?$)", f"https://github.com/{repo}", text, flags=re.M)
+    text = re.sub(rf"(?<!\[{SOURCE}\]\()https://github\.com/{SOURCE}(?!\">{SOURCE}<)(?=/issues|\.git\b|[^\w/.-]|\.?$)", f"https://github.com/{repo}", text, flags=re.M)
     text = text.replace("Version 0, in work.", f"Version {version}.")
     text = text.replace("with Git and Python 3.11.", "with Git and Python 3.9 or newer.")            # what take.py needs
     # the looks of the apps are not in this folder
@@ -128,7 +128,7 @@ def readdressed(text: str, file: str, there: set[str], name: str, repo: str, ver
 def export(at: str, into: Path) -> tuple[str, str]:
     """The files of the commit. Gives back its id and its day."""
     commit = git("rev-parse", "--verify", f"{at}^{{commit}}").decode().strip()
-    with tarfile.open(fileobj=io.BytesIO(git("archive", "--format=tar", commit, "ui", "engines", "tokens", "design/md", "LICENSE", "package.json", "package-lock.json"))) as tar:
+    with tarfile.open(fileobj=io.BytesIO(git("-c", "core.autocrlf=false", "-c", "core.eol=lf", "archive", "--format=tar", commit, "ui", "engines", "tokens", "design/md", "LICENSE", "package.json", "package-lock.json"))) as tar:
         tar.extractall(into, filter="data")
     return commit, git("show", "-s", "--format=%cs", commit).decode().strip()
 
@@ -139,8 +139,11 @@ def docs(src: Path, out: Path, words: dict[str, str], commit: str, date: str) ->
     (src / "ui/fronts").mkdir()
     (src / "ui/CHANGELOG.md").write_text(for_docs(filled((src / "ui/product/CHANGELOG.md").read_text("utf-8"), words, "CHANGELOG.md"), date), "utf-8")
     install = src / "ui/docs/pages/install.md"
+    page = install.read_text("utf-8")
+    # what is true of the source only: its check in Node knows the locks of the source, and a clone of the public repo has only what is in a version
+    page = re.sub(r" With no Python in your tests, \[taken\.mjs\][^\n]*", "", page).replace(" This is the way for a change that is not in a version yet.", "")
     note = f"> **You have the folder already?** Then you need no tag and no network: `python3 <{words['name']}>/ui/take.py tabs --look minimal --into lib` takes the files of the folder. The commands below take them from the tag `{words['tag']}`. They work when that version is published."
-    install.write_text(re.sub(r"ui-v0\.1\.0", words["tag"], re.sub(r"^> \*\*There is no version yet\.\*\*.*$", lambda _: note, install.read_text("utf-8"), flags=re.M)), "utf-8")
+    install.write_text(re.sub(r"ui-v0\.1\.0", words["tag"], re.sub(r"^> \*\*There is no version yet\.\*\*.*$", lambda _: note, page, flags=re.M)), "utf-8")
     site = module(src / "ui/docs/build.py", "product_docs_build")
     if not hasattr(site, "TITLE"):
         stop("ui/docs/build.py has no TITLE: the pages would have another name than the library")
@@ -152,7 +155,7 @@ def access(data: dict) -> str:
     """ui/docs/data/access.json as a page: the parts with what a test holds."""
     mark, keys = {"held": "yes", "none": "**no**"}, list(data["columns"])
     say = lambda cell: mark.get(cell["state"], cell["state"])
-    head = f"# What was tested\n\n\"yes\": a test holds it, in all looks. \"no\": no test holds it, or nobody looked. The tests are in `ui/tests/` and `ui/` of [the source](https://github.com/{SOURCE}/tree/main/ui), and the name of each one is in `ui/docs/data/access.json`.\n\n"
+    head = f"# What was tested\n\n\"yes\": a test holds it, in all looks. \"no\": no test holds it, or nobody looked. \"partly\": a test holds some of it, or in some looks. \"not needed\": the part has nothing of this kind. The tests are in `ui/tests/` and `ui/` of [the source](https://github.com/{SOURCE}/tree/main/ui), and the name of each one is in `ui/docs/data/access.json`.\n\n"
     head += "\n".join(f"- **{k}**: {data['columns'][k]}" for k in keys) + "\n\nNot tested in any part: " + ", ".join(data["not_seen"]) + ".\n\n"
     return head + "| Part | " + " | ".join(keys) + " |\n|---" + "|---" * len(keys) + "|\n" + "".join(f"| {p['part']} | " + " | ".join(say(p["cells"][k]) for k in keys) + " |\n" for p in data["parts"])
 
@@ -186,7 +189,7 @@ def faults(tree: Path, public: set[str]) -> list[str]:
             continue
         text = file.read_text("utf-8")
         bad += [f"{name}: {what}: {m[0][:60]}" for what, look in NEVER for m in look.finditer(text)]
-        bad += [f"{name}: apcanario/{r} is not in the list of public repos (ui/guide-known.json)" for r in sorted(set(re.findall(r"\bapcanario/([\w-]+)", text)) - public)]
+        bad += [f"{name}: apcanario/{r} is not in the list of public repos (ui/guide-known.json)" for r in sorted(set(re.findall(r"\bapcanario/([\w-]+)", text, flags=re.I)) - public)]
     for folder in sorted({p.parent for p in (tree / "ui/concepts").rglob("*.woff2")}):
         if not [*folder.glob("OFL-*.txt"), *folder.glob("LICENSE*.txt")]:
             bad.append(f"{folder.relative_to(tree).as_posix()}: a typeface with no licence beside it")
@@ -198,10 +201,15 @@ def faults(tree: Path, public: set[str]) -> list[str]:
 
 
 def build(out: Path, at: str = "HEAD", name: str | None = None) -> dict:
-    if out.exists() and any(p.name not in STAYS for p in out.iterdir()):
-        listed = out / "ui/files.json"
-        if not listed.is_file() or not (out / "VERSIONS.md").is_file():
-            stop(f"{out} has files, and is not a folder that this build wrote. Nothing was changed")
+    if out.exists() and (not out.is_dir() or any(out.iterdir())):
+        # what is written over must be in a commit: then nothing is lost, also when the disk is full in the middle
+        state = subprocess.run(["git", "-C", str(out), "status", "--porcelain"], capture_output=True, text=True) if (out / ".git").exists() else None
+        if state is None or state.returncode:
+            stop(f"{out} is there, and is no empty folder and no clone. Nothing was changed. Name a new folder")
+        if state.stdout.strip():
+            stop(f"{out} has changes that are not committed. Nothing was changed:\n{state.stdout}")
+        if any(p.name not in STAYS for p in out.iterdir()) and not (out / "VERSIONS.md").is_file() and {p.name for p in out.iterdir()} - {*STAYS, "README.md", "LICENSE", ".gitignore"}:
+            stop(f"{out} is a clone of something else. Nothing was changed")
     with tempfile.TemporaryDirectory() as tmp:
         src, tree = Path(tmp) / "source", Path(tmp) / "tree"
         src.mkdir()
@@ -237,7 +245,7 @@ def build(out: Path, at: str = "HEAD", name: str | None = None) -> dict:
         code = once(take.read_text("utf-8"), f'REPO, PATH, ENGINES, LIST = "{SOURCE}"', f'REPO, PATH, ENGINES, LIST = "{repo}"', "ui/take.py")
         take.write_text(code.replace("<toolkit>", f"<{name}>").replace("of the toolkit", f"of {name}"), "utf-8")
         for file in (tree / "ui").glob("front-check*.md"):
-            file.write_text(file.read_text("utf-8").replace("`docs/pages/make-a-look.md`", "`docs/make-a-look.md`"), "utf-8")
+            file.write_text(file.read_text("utf-8").replace("`docs/pages/make-a-look.md`", "`docs/make-a-look.md`").replace("`ui/lib/README.md`", f"[ui/lib/README.md](https://github.com/{SOURCE}/blob/main/ui/lib/README.md)"), "utf-8")
 
         docs(src, tree / "docs", words, commit, date)
         there = {p.relative_to(tree).as_posix() for p in tree.rglob("*") if p.is_file()}

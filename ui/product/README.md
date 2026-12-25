@@ -23,7 +23,7 @@ my-page/          yours, empty
 python3 ../{{name}}/ui/take.py tabs switch slider --look minimal --into lib
 ```
 
-The parts and the look are now in `my-page/lib/`, with a file `lock.json` that knows the version and each file. No network is needed.
+The parts and the look are now in `my-page/lib/`, with a file `lock.json` that knows the version (or the commit, when you cloned) and each file. No network is needed.
 
 **2. Write `index.html`** in `my-page`:
 

@@ -14,6 +14,8 @@ This repo stays the source. `python3 ui/product/build.py <folder>` writes a clea
 
 **The paths in the folder are those of the source** (`ui/lib/...`). So the files of the parts are the same byte for byte, `take.py` needs no second map, and each line of the documentation about a file is right in both places. It costs one folder more to look at.
 
+**An app of ours stays with this repo.** The guard and `gate/adopt/taken.mjs` know only locks that name `apcanario/toolkit`. An app that takes from armory is not checked by the one, and is red in the other.
+
 **What `take.py` learned:** a third source, the unpacked folder. It needs no network and no git, and compares each file with `ui/files.json`. The old ways and the old locks are as they were.
 
 ## The name
@@ -30,17 +32,18 @@ To see the folder with another name: `python3 ui/product/build.py <folder> --nam
 
 1. **One time:** the public repo with the name of `name.json`. Copy `github/` of this folder into it as `.github/`: three forms for an issue, and a workflow that makes the release from a tag. They are proposals and nobody ran the workflow.
 2. In this repo: the number in `ui/product/VERSION`; in `ui/product/CHANGELOG.md` the date in the place of "not published yet", and the lines of "Unreleased" under the new number. Merge.
-3. `python3 ui/product/build.py ../<name>` over a clone of the public repo. `.git` and `.github` stay, all else is written again. `git diff` there shows what goes out.
+3. `python3 ui/product/build.py ../<name>` over a clone of the public repo. `.git` and `.github` stay, all else is written again. It stops when something there is not committed. `git diff` there shows what goes out.
 4. Commit, tag `ui-v<number>` on that commit, push both. `take.py --tag` works from then on.
 
-Before step 1, look at `node ui/breaking.mjs --since <commit of the last version>`: it names what breaks in the contracts, for the changelog. A look, a file or a function that goes away it does not see.
+Before step 2, look at `node ui/breaking.mjs --since <commit of the last version>`: it names what breaks in the contracts, for the changelog. A look, a file or a function that goes away it does not see.
 
 ## What must not go out: what was looked for, and found
 
 | Looked for | Found | Done |
 |---|---|---|
 | repos that are not public | none. Ten repos are named, and all answer without a login | the build stops at a name that is not in `ui/guide-known.json` |
-| life, health, employer, other projects | none in the folder. One hit for "health": the guide of the breath ring says "no health claim in a word" | |
+| life, health, employer | none. One hit for "health": the guide of the breath ring says "no health claim in a word" | |
+| other projects | no name. Ten contracts begin with "An app of the same person that is not public" and say what a part does there. The same lines are public in this repo already | left, for the files are those of the source; Pedro can say that they go |
 | ids of sessions, addresses of mail, keys, paths of a machine | none | the build stops at each |
 | names of people | Pedro Canário, in the licence, Install and Support. In one guide a founder of karate, as an example of two spellings | |
 | typefaces | four open ones (EB Garamond, Inter Tight, Saira, Inter: OFL 1.1, no reserved name in the texts of the licences) and our own Eightbit and Beam (MIT) | `NOTICE.md` lists them; the build stops at a face with no licence beside it |
