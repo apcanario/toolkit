@@ -3,8 +3,8 @@
  "parts": 20,
  "libraries": 1,
  "library": {
-  "lines": 505,
-  "kB": 32.1
+  "lines": 501,
+  "kB": 31.6
  },
  "fronts": {
   "esc": {
