@@ -15,6 +15,10 @@
 - wado by night has a light line in what is on, in the four parts of a book. The starter draws the twelve tiles of "Form".
 - `ui/docs/`: the table of access has a line for each of the 20 new parts, the table of browsers is built again.
 
+## 2026-12-25 — Step GATE-5: WebKit at night, and the longest jobs of the check are cut (no version)
+- **WebKit runs each night on `main` (02:17 UTC) and by hand, no longer on each change:** `.github/workflows/webkit-nightly.yml`. No test is changed or taken out: 1,437 at night, 1,435 before. The two more, "300 cards and 8 groups" and "500 terms on a phone, CPU 6x", ran in no job. A fault that only Safari has is seen the next morning; a red night stands in the list of runs and nowhere else.
+- **`ci.yml`:** Chromium on four machines, not two; the front check of all looks in a job of its own (`front`); `design` and `template` each on a machine of their own; the times at CPU 6x in the job `ui`. The same 1,435 tests in Chromium, none two times. 12 jobs in place of 13. Expected about 9 minutes, before 16.
+
 ## 2026-12-24 — Step FIX-F: the plain set of a form, in all looks (no version)
 Row F of the review (`docs/plans/ds-0/review.html`): what a stranger looks for first and did not find.
 - **Eight parts on native elements**, each with its contract, guide, examples and a drawing in 14 looks, light and dark: `select`, `checkbox` (one that leads the others: "some of them"), `radio`, `link` (in a text, alone, visited, one that leaves the site), `danger`, `search` (a button that empties it), `alert` (information, success, warning, fault), `table` (a head and names that stay, numbers at the right, sorted by a head; at 360 px it scrolls to the side in its own box).

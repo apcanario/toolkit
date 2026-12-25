@@ -10,7 +10,8 @@
 - Not seen: a real phone, Safari, a screen reader.
 
 **The fourth train (2026-12-24, step TRAIN-4):** I8, I10, I11, FIX-F, the looks fantasy, rstr, scifi (rings) and tube, and two patches of groovebox and rdr, on TRAIN-3.
-- WebKit has six jobs now (Pedro's yes, 24 December 2026): 1,400 tests in four took up to 19 of 20 minutes.
+- **WebKit runs at night, not on each change (2026-12-25, step GATE-5):** `.github/workflows/webkit-nightly.yml`, six jobs, on `main` and by hand. Look at it in the morning (`gh run list --workflow webkit-nightly.yml`): a red night says it nowhere else. An issue for each red night needs `issues: write`: not decided. After a change that Safari can feel, start it by hand on the branch.
+- **Two tests run in Chromium in no job:** the ones with "CPU 6x" in `ui/tests/lib-facets.spec.ts` and `lib-glossary.spec.ts`. Both were red on a slow machine (216 ms for the second one, limit 200), with no correction for it. A row in `ui/`; then `swap.spec` in the last command of the job `ui` becomes `swap board lib`.
 - **The speed test of WebKit has no correction for a slow machine** (`by` is 1 in `ui/tests/swap.spec.ts`): the runners of GitHub differ by 1.9 times. When it is red, read "fixed work" first: 31 ms is a quick one, 58 a slow one.
 - `design/directions.py` stood still for 27 minutes in one run on GitHub and took 3 in the next one. The cause is not known.
 - groovebox: `take.py choice sheet touch-pad step-grid dial`, then `docs/plans/grv-2/` in its own repo says what the app must still do. rdr: its touch pad comes from `main` with no patch now.
