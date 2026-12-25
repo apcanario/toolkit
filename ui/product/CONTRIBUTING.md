@@ -4,7 +4,7 @@ Thank you for reading this first. One person maintains the library, so this page
 
 ## What helps most
 
-1. **A fault that somebody else can see too.** Write the version (it is in `lib/lock.json`), the part, the look, the browser and its version, what you did, what came, and what you expected. A page of ten lines that shows it is the best report.
+1. **A fault that somebody else can see too.** Write the version (the tag or the commit in `lib/lock.json`), the part, the look, the browser and its version, what you did, what came, and what you expected. A page of ten lines that shows it is the best report.
 2. **A test that nobody could do here:** a part with a screen reader, a real phone, Firefox. A report that says "it worked" is useful too. Say which device and which version.
 3. **A case that no part has.** Say what a person does, not which control you want.
 

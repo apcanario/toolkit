@@ -15,8 +15,8 @@ body:
     validations: { required: true }
   - type: textarea
     id: what
-    attributes: { label: What you did, what came, and what you expected }
+    attributes: { label: "What you did, what came, and what you expected" }
     validations: { required: true }
   - type: textarea
     id: page
-    attributes: { label: A short page that shows it, render: html }
+    attributes: { label: "A short page that shows it", render: html }
