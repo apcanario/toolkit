@@ -21,6 +21,12 @@ test.beforeAll(async () => {
 });
 test.afterAll(() => { server.close(); });
 test.use({ viewport: { width: 390, height: 844 } });
+// a browser that says "ResizeObserver loop" does not say who: these are the parts that were told of a new size just before
+test.beforeEach(({ page }) => page.addInitScript(() => {
+  const Real = window.ResizeObserver, last: string[] = [];
+  window.ResizeObserver = class extends Real { constructor(call: ResizeObserverCallback) { super((list, me) => { for (const { target, contentRect: r } of list) last.push(`${target.closest('[data-part]')?.getAttribute('data-part')} ${target.getAttribute('data-el')} ${Math.round(r.width)}x${Math.round(r.height)} at ${Math.round(performance.now())}`); last.splice(0, last.length - 16); call(list, me); }); } };
+  addEventListener('error', e => { if (e.message.includes('ResizeObserver loop')) console.error(`sizes before it: ${last.join('; ')}`); });
+}));
 test.beforeEach(({ page }) => { noise = []; page.on('console', m => { if (['error', 'warning'].includes(m.type())) noise.push(m.text()); }); page.on('pageerror', e => noise.push(String(e))); });
 test.afterEach(() => { expect(noise).toEqual([]); });
 /** The sound is counted, not heard: each tone starts six oscillators. */

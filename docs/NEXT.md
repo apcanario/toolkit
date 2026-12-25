@@ -17,7 +17,8 @@
 - Pedro looks at `before-after.jpg`: are the names of the groups the right ones, and may the first screen of the board have fewer parts?
 - An app that takes a part again gets a contract with `group`. An app that reads `"group": "form"` reads `"tile"` now; none is known.
 - 19 of the 66 parts are not on the board; as before, the documentation has them.
-- Not seen: a real Safari, and Firefox. In WebKit the board can say "ResizeObserver loop" in the console when many played parts get their size at once: a test found it three times at 360 px, and which part says it is not known.
+- Not seen: a real Safari, and Firefox. When WebKit says "ResizeObserver loop", `board-instruments.spec.ts` names the parts that got a new size just before.
+- An app with `sphere-swap` takes it again: with a new size its balls get their places one frame later.
 - Older than this step: "an example that brings something into view itself" (`lib-docs.spec.ts`) was red in 1 of 3 runs on the commit before it.
 
 **The library as a product, armory (2026-12-25, step DS-5):** `ui/product/`; how to publish and what was checked: `docs/plans/ds-5/README.md`. `ui-v0.1.0` is out, 0.2.0 with all 15 looks has its date and text (`docs/plans/ds-5/release-0.2.0.md`); its tag comes after the merge.

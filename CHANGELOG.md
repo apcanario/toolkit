@@ -8,7 +8,7 @@
 - No part, look, token or picture is different. Not in the public folder yet, and no page links to it.
 
 ## 2026-12-25 — Step DS-GROUPS: the parts by what a person does with them (no version)
-From two groups by folder, "Instruments" and "Standard parts", to eight by purpose. Why these: `docs/plans/ds-groups/README.md`. No look and no behaviour of a part is different.
+From two groups by folder, "Instruments" and "Standard parts", to eight by purpose. Why these: `docs/plans/ds-groups/README.md`. No look of a part is different, and the behaviour of one: the sphere swap gives its balls their places one frame after a new size, for WebKit called it an error of the page ("ResizeObserver loop").
 - **Eight groups:** Actions, Inputs and selection, Navigation, Layout and overlays, Lists and data, Feedback and status, Reading and media, Music. The dial with its fader and its number stands beside the slider, the meter with the status, and Music has only what one plays.
 - **The group is a field of the contract** (`"group"`), and `ui/lib/groups.json` has the names and the order. No file moved. `ui/test_groups.py` holds that each part has exactly one group that is known. The old `"group": "form"` of eight contracts said which tile the front check takes: it is `"tile": "form"` now.
 - **Documentation:** the menu, the first page, "Which part?", the search, the twins, `llms.txt`, `SKILL.md`, the list of Install and `parts.json` (`groups`) have the groups, and the alphabet in each. The name of a group stays at the head of the menu while its parts go by; the first page has a way to each group, and a part says its group over its name.
