@@ -9,6 +9,8 @@ From `docs/plans/learn-2/README.md` of learning and `docs/plans/sport-3/README.m
 - **Contents:** new: `data-line="40%"`, the height at which a place counts as read.
 - **Copy:** a clipboard that never answers takes a new tap after 8 seconds.
 - **Drawer, reader and sheet** ask `isSeen()` of `core.js`: in Safari before 17.4, which has no `checkVisibility()`, the first two stopped with an error.
+- **Contents and reader:** a box with `overflow-x: hidden` that has nothing to scroll is no pane, so the mark follows the page and the first step goes to its top.
+- **Two tests of the board** paint the page whole before each picture. They were red by chance.
 - **Disclosure:** a second form, with a button at any place, also under its text. No look here draws it: the app writes how the closed text folds.
 
 With LIB-KEYS, second part (`docs/plans/lib-keys/README.md`):

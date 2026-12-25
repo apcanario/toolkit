@@ -10,6 +10,7 @@
 - The parts of a form and the other parts beside the board have no live part in the documentation yet: a line in `SHEETS` (`ui/docs/build.py`) for each, when its styles are in one file of the look.
 - A phone with Safari: do two fingers that go up slowly on a place with `touch-action: pan-y` still scroll the page?
 - Open: `find-all.js`, `finder.js`, `picture-dictionary.js` and `facets.js` call `checkVisibility()` too, so in Safari before 17.4 they stop with an error. `isSeen()` is there for them; finder asks for more than it says.
+- Open: a drawer in a shadow root over tiles in the document: the tiles do not see it, and one Escape closes both.
 - Open: an open drawer with `data-behind` that is taken out of the page leaves that page `inert`. The app calls `shut()` first; the guide says it.
 - Not known: if a touch screen reader (VoiceOver, TalkBack) counts as a finger for "Whole text". Then its focus is lost there as it was in learning.
 
@@ -96,12 +97,11 @@
 - Then the slow apps, with `apps.md`: wado-ryu `cases`, groovebox `pages` and `play`, rstr `app`.
 - Not seen: a real app with this gate, a private repo (two cores), Windows, the drift page with real runs of the apps.
 
-**A test of the board that is red by chance, on `main` too (2026-12-25, found in GATE-5):** `ui/tests/board-tiles.spec.ts`, "while the board draws the other looks on a copy, the page does not change".
-- 2 red in about 200 runs on a clean clone of `main` (748f7b59) with the setting of the test, 1 on GitHub. A busy processor is not the cause: 64 runs under load, none red.
-- **The cause:** the page with the copy over it and the page without it are painted differently. Hide the copy, show it and hide it again, and the two pictures differ in all of 40 green runs too: about 12,000 of 1.3 million pixels, up to 176 of them by more than 2 of 255 steps, at most 29. It is the grain of the page's own gradients and some edges. The test is green when Chromium has not painted the page again before its second picture, and red when it has.
-- Tried: another moment to hold the page. At its first to sixth frame request it is red more often; at the eighth, as now, it is rare and not gone. A tolerance would ask for less, so the test is as it was.
-- **Measured in TRAIN-8, not repaired:** esc, dark, 1440 px, Chromium 159. The cause above is half of it. (1) After loading, the slider, the pager and the toast have a part that was painted anew, with another grain; the first box that comes over the page, also an empty one of 20 px, makes Chromium paint them whole: 65,642 pixels, at most 29 steps, one time and never again. The test is red when that falls between its two pictures. (2) After it a painted box over the page still changes 10,720 pixels in the pager and the toast for as long as it is there. A plain box with `will-change: transform` changes none; the copy of the board does, with that, with `contain: strict`, with `isolation` and with no `will-change` in it.
-- A row in `ui/`: the page is painted whole before the copy comes, and the copy changes nothing under it. Then measure the change of look at CPU 6x on GitHub.
+**The two tests of the board that were red by chance (found in GATE-5 and LIB-SHOP, repaired in TRAIN-9):** `board-tiles.spec.ts`, "on a copy", and `board-rstr.spec.ts`, "the same seed".
+- **The cause:** Chromium keeps a part of the page from an earlier paint, with another grain of a gradient or another edge of a round corner. Two pictures of one state then differ: 10,000 to 65,000 pixels by up to 29 of 255 in esc, some pixels by 1 in rstr.
+- **The repair:** the whole page is painted anew before each picture, and the pictures must still be the same to the last pixel. `docs/plans/train-9/grain.mjs`: 0 differences in six pairs; a copy that is seen (`opacity: .01`, over or under the page) gives 1,052,116 and 252,295 in each pair where it comes or goes, so the test finds it.
+- What stays, and nobody can see: while the copy is there or goes, the grain of three tiles in esc is another. The test does not ask for that, and never did but by chance.
+- The red of rstr could not be made again on this machine (0 of 11). What was seen: 105 pixels by 1 of 255 between a page as it was painted and the same page painted whole.
 
 **The sixth train (2026-12-25, step TRAIN-6):** EN6, CPU-6X and DOCS-FIX on TRAIN-5; the entries are below. No release, no tag.
 - A pull request runs no WebKit: read the run of `webkit-nightly.yml` on the last commit of the branch, first of all the times of `lib-glossary` and `lib-facets`.

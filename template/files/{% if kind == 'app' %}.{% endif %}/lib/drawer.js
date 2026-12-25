@@ -7,22 +7,33 @@ import { all, define, give, isControlled, isSeen, named, partOf, send, set, with
 const PART = 'drawer', OPEN = `[data-part="${PART}"][data-open]`;
 const heard = new WeakMap(); // root -> the media queries that it hears
 const used = new WeakMap(); // drawer -> the opener that a person used
-const held = new WeakMap(); // drawer -> what it made inert: another drawer, or the app, can have its own word on it
+const held = new WeakMap(); // drawer -> the page behind it that it holds inert
+const holders = new WeakMap(); // that page -> the open drawers that hold it. One that the app made inert has none, and stays so
 const isSide = el => !!el.dataset.side && matchMedia(el.dataset.side).matches;
 const headOf = group => named(group, 'head'), isUnfolded = group => headOf(group)?.getAttribute('aria-expanded') === 'true';
 const of = (root, name, el) => all(root, `[data-${name}="${CSS.escape(el.id)}"]`);
 // iOS sends a click only to an element that listens for one: the one on the root does the work
 const listens = () => {};
 
+function hold(el, page) {
+  const was = held.get(el);
+  if (was === page) return;
+  if (was) {
+    held.delete(el);
+    holders.get(was).delete(el);
+    if (![...holders.get(was)].some(other => other.isConnected)) { holders.delete(was); was.inert = false; }
+  }
+  if (!page || page.inert && !holders.has(page)) return;
+  holders.set(page, (holders.get(page) ?? new Set()).add(el));
+  held.set(el, page);
+  page.inert = true;
+}
 function draw(el, root, open) {
   el.toggleAttribute('data-open', open);
   for (const scrim of of(root, 'scrim', el)) { scrim.toggleAttribute('data-open', open); scrim.addEventListener('click', listens); }
   for (const opener of of(root, 'drawer', el)) set(opener, 'aria-expanded', open);
   set(el, 'aria-hidden', !open && !isSide(el));
-  const behind = open && !isSide(el) ? root.getElementById(el.dataset.behind ?? '') : null, was = held.get(el);
-  if (was === (behind ?? undefined)) return;
-  if (was) was.inert = false;
-  if (behind) { behind.inert = true; held.set(el, behind); } else held.delete(el);
+  hold(el, open && !isSide(el) ? root.getElementById(el.dataset.behind ?? '') : null);
 }
 function open(el, root) {
   if (!send(el, { open: true, group: null })) return;
@@ -75,7 +86,8 @@ define(PART, {
       const el = partOf(e, PART), head = el && e.target.closest('[data-el="head"]'), group = head?.closest('[data-el="group"]');
       if (!el) return;
       if (e.target.closest('[data-el="close"]')) return back(el, root);
-      if (group) {
+      // a disclosure in the group has a head too
+      if (group && headOf(group) === head) {
         const on = !isUnfolded(group), closes = on ? others(group) : [];
         if (send(el, { open: on, group, closes })) on ? unfold(group) : set(head, 'aria-expanded', false);
       // a link goes to another place: the drawer is out of its way

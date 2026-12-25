@@ -14,12 +14,15 @@ The ninth train, on `main` with TRAIN-8 (`3e1c3c2e`). Merge it with a merge comm
 **Not as the apps wrote it**
 - `isSeen()` without `checkVisibility()` also asks if the element stands in a closed `details`: the line of learning called a hidden button seen there.
 - The time of a clipboard that was answered is stopped, or it would end the wait of the next tap.
-- `data-behind` gives back only what this drawer took: a second drawer that is closed, and the app itself, keep their word.
+- `data-behind` gives back only what the drawers took: what the app made inert stays, and of two open drawers the last one gives the page back.
 - In a pane `data-line` is a part of the pane, not of the window.
 - `sheet.js` had an `isSeen()` of its own, and takes the one of `core.js`.
 
+**Two tests that were red by chance are repaired**, `board-tiles.spec.ts` ("on a copy") and `board-rstr.spec.ts` ("the same seed"): the page is painted whole before each picture, and the pictures must still be the same to the last pixel. The numbers: `docs/NEXT.md`, `docs/plans/train-9/grain.mjs`.
+
 **Proof**
-- Each new test was red before its repair. Planted faults: 16 new ones in `docs/plans/lib-learn/faults.mjs`.
+- A fresh reviewer read the whole diff and found five faults; each got a red test and a repair. No second reviewer saw the repairs.
+- Each new test was red before its repair. Planted faults: 23 new ones in `docs/plans/lib-learn/faults.mjs`.
 - `noThrow()` is the same text in its new file; `docs/plans/note-tap/equal.mjs`: no difference that is not meant.
 - Tried with `take.py` on copies of the two apps: learning, `npm run parts`, 50 of 50; the shop, `parts-test.py` 39 and `motion-test.py` 70 checks, all green, and its page has 156.9 kB of gzip, before 158.6. `core.js`: 8.3 kB, before 13.4.
 

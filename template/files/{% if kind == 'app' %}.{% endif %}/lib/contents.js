@@ -17,9 +17,9 @@ function mark(el) {
     if (i + 1 === +el.dataset.at) set(link, 'aria-current', el.dataset.current ?? 'true'); else if (link.hasAttribute('aria-current')) link.removeAttribute('aria-current');
   });
 }
-/** The box round a place that scrolls by itself, if there is one: the page is none. */
+/** The box round a place that scrolls by itself, if there is one: the page is none, and a box with overflow-x: hidden says "auto" and has nothing to scroll. */
 function paneOf(place) {
-  for (let at = place?.parentElement; at && at !== document.body; at = at.parentElement) if (/auto|scroll/.test(getComputedStyle(at).overflowY)) return at;
+  for (let at = place?.parentElement; at && at !== document.body; at = at.parentElement) if (at.scrollHeight > at.clientHeight && /auto|scroll/.test(getComputedStyle(at).overflowY)) return at;
   return null;
 }
 /** The number of the last place above the line, 1 before all of them. 0: none of them is on the page now. The line is under the head of the pane that the places are in, and under what covers the head of the page: data-under, or the bar that the list is in. With data-line it is at that part of the height of the pane, or of the window. */
