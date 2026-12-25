@@ -341,3 +341,12 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** the first run found the four things that the review names (the knob of grv, the ring of scifi, the holes of esc, the plus of ram) and more: the swatches of esc, and the number of the pager in esc, which stood in a raised disc like the buttons under it. rdr had six pictures that say nothing on a phone, now three. The faults of the three looks that wait for a new drawing stand in a list, each with its row.
 - **Went wrong:** the first rule for the order wanted all items on one line. The telegraph of an example look in `design/` has Low, Mid and High on an arc, and it was right: now the middles count. Four corners of a frame were a picture at first. A fresh reviewer found that the check looked at the phone and at the day only: on a wide screen rdr, grv, rcl and academy had four or five. It also found a word that was cut on a press and a wave through a word that is off, both new from the repairs. The last run found one false alarm: an example look has a small clock in each of three rows, and three equal discs were three fields to hit. A disc in a row of a list is the mark of its row now.
 - **Picture:** `docs/plans/fix-cd/looks.jpg`
+
+## 2026-12-25
+
+### EN6: the storage engine learns from the app that it came from
+- **Changed:** `engines/storage/` has the four changes that ram made in its own copy: a connection that nobody has is closed, a third tab gets its message, and an error has the reason of the browser. No change in `ui/`.
+- **Decision:** the code of ram comes in as it is, but for one line that the strict type check refused. Lost: a longer time before the message for a third tab; a person would look at an empty page for that long.
+- **Numbers:** eight planted faults, each found for its reason (`docs/plans/en6/faults.mjs`). In a real Chromium five of ten questions have another answer than on the old file (`docs/plans/en6/browser.mjs`). ram on the new file: 31 scenes of its data equal, 25 planted faults found (`docs/plans/en6/ram.patch`).
+- **Went wrong:** the real browser showed a price that the list of ram did not name: a tab behind an upgrade that is only slow, more than 4 seconds, now gets the message of a blocked one. The browser says the same in both cases. It is named in the interface file and not repaired.
+- **Picture:** none: an engine has no look.

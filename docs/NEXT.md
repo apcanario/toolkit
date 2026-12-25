@@ -1,5 +1,10 @@
 # Next
 
+**The storage engine has the changes of ram (2026-12-25, step EN6):** `engines/storage/`, from item 33 of the backlog of ram. No release, no tag.
+- ram, after the merge, from `main`: `docs/plans/en6/ram.patch`, its first lines say how. Its old copy must be deleted first: `take.py` does not write over a file with no lock.
+- Open: a tab behind an upgrade of another tab that takes more than 4 seconds gets the message of a blocked open, also when nothing is blocked. How long the upgrade of ram takes on an old phone is not measured. An app that has a slow one opens again after the message, or the engine gets a longer time (`WAIT`).
+- Not seen: a real phone, a phone with no room left, Safari, Firefox.
+
 **The rule for pictures, and one order for each part (2026-12-24, step FIX-CD):** rows C and D of `docs/plans/ds-0/review.html`; the rules: `ui/front-check.md`, "Pictures"; before and after: `docs/plans/fix-cd/looks.jpg`.
 - Pedro looks at `looks.jpg`: is the choice of minimal right as a slope, does esc miss the colours in its sheet tile, and do the drawn pads in the sheet tile of grv look like its buttons (they have the same flat colour, and the check does not see that).
 - A new part gets a line `order` in its contract when its controls have one. The check reads the first words: "left to right", "as one reads" or "low at the left".
@@ -230,7 +235,7 @@
 
 **The storage engine (2026-12-24, step EN3):** `engines/storage/`, from ram at `95a79eb`. No release, no tag.
 - The template offers it (`copier.yml`, a line in `src/main.ts.jinja`).
-- ram, after the merge, from `main`: `python3 ui/take.py --engines storage --into <ram>/www/engines`. The module is the same byte for byte; only `lock.json` is new. Its test that compares the copy with `docs/plans/ram-1/engines/` can then go.
+- ram takes it after step EN6, at the top of this file.
 - groovebox and rstr keep their own storage (`docs/plans/2026-12-23-stacks.md`, part 3).
 - Not seen: a real phone, a phone with no room left.
 

@@ -1,0 +1,417 @@
+ram (apcanario/ram, backlog item 33) on the engine storage of step EN6: a proof, made on 2caa401. In a clone of ram, after the merge of EN6 into main of the toolkit:
+    rm www/engines/storage.js                                                 the copy has no lock yet, and take.py does not write over a file that it did not bring
+    python3 <toolkit>/ui/take.py --engines storage --into www/engines         from main of the toolkit: storage.js, LICENSE, lock.json
+    git apply --index <toolkit>/docs/plans/en6/ram.patch                      the rest: the test reads the lock, one comment, and docs/plans/ram-1/engines/ goes
+    npm run check && npm run data && npm run data -- plant                    164 tests; 31 scenes equal, 17 of them with the two codes on one database; 25 faults found
+The engine differs from the copy of ram in one line, for the strict type check of the toolkit: `there?.version ?? version`. Its interface test has one case more than the one of ram.
+Not in this patch: docs/PROCESS.md, "The engine (same row)", still names the old source. In .agent/gate.toml the line of docs/plans/ram-1/engines/ starts nothing any more; that file is guarded, so it goes only with Pedro's yes.
+The session writes the changelog, item 33 and the version of ram; they are not in this patch.
+
+diff --git a/docs/plans/ram-1/engines/each.mjs b/docs/plans/ram-1/engines/each.mjs
+deleted file mode 100644
+index 0b83d34..0000000
+--- a/docs/plans/ram-1/engines/each.mjs
++++ /dev/null
+@@ -1,46 +0,0 @@
+-// The interface test of an engine runs against each of its files: <name>.js, and <name>-native.js when there is one.
+-//     each(import.meta.url, ({ test, load, native }) => { test('what it does', async t => { const { rng } = await load(t, { navigator: fake }); … }); });
+-// load(t, browser) reads the file new, as a page does, with the fake parts of the browser as globals until the test ends. Each call also looks if a result has
+-// the names that `gives` of the interface file has, and at the end if each function of the interface was called.
+-import assert from 'node:assert/strict';
+-import { existsSync, readFileSync } from 'node:fs';
+-import { registerHooks } from 'node:module';
+-import { basename, dirname, join } from 'node:path';
+-import { describe, test } from 'node:test';
+-import { fileURLToPath, pathToFileURL } from 'node:url';
+-
+-// what a file imports is read new with it: a native file that uses the web file gets one of its own
+-registerHooks({ resolve(asked, from, next) {
+-  const found = next(asked, from), fresh = from.parentURL?.match(/\?fresh=\d+$/);
+-  return fresh && asked.startsWith('.') ? { ...found, url: found.url + fresh[0] } : found;
+-} });
+-
+-let reads = 0;
+-
+-export function each(testUrl, body) {
+-  const dir = dirname(fileURLToPath(testUrl)), name = basename(dir), face = JSON.parse(readFileSync(join(dir, `${name}.json`), 'utf8'));
+-  for (const file of [`${name}.js`, `${name}-native.js`].filter(f => existsSync(join(dir, f)))) describe(file, () => {
+-    const called = new Set();
+-    const agrees = (fn, out) => {
+-      const { gives } = face.exports[fn] ?? {};
+-      if (gives && typeof gives === 'object' && out != null) assert.deepEqual(Object.keys(out).sort(), Object.keys(gives).sort(), `${file}: ${fn}() gives other names than ${name}.json says`);
+-      return out;
+-    };
+-    const watch = (fn, real) => typeof real !== 'function' ? real : new Proxy(real, { apply(target, self, args) {
+-      called.add(fn);
+-      const out = Reflect.apply(target, self, args);
+-      return typeof out?.then === 'function' ? out.then(o => agrees(fn, o)) : agrees(fn, out);
+-    } });
+-    const load = async (t, browser = {}) => {
+-      for (const [part, fake] of Object.entries({ window: globalThis, ...browser })) {
+-        const had = Object.getOwnPropertyDescriptor(globalThis, part);
+-        Object.defineProperty(globalThis, part, { value: fake, configurable: true, writable: true });
+-        t.after(() => { if (had) Object.defineProperty(globalThis, part, had); else delete globalThis[part]; });
+-      }
+-      const module = await import(`${pathToFileURL(join(dir, file))}?fresh=${++reads}`);
+-      return Object.fromEntries(Object.entries(module).map(([fn, real]) => [fn, watch(fn, real)]));
+-    };
+-    body({ test, load, native: file.endsWith('-native.js') });
+-    test('each function of the interface was called', () => assert.deepEqual(Object.keys(face.exports).filter(fn => face.exports[fn].params && !called.has(fn)), []));
+-  });
+-}
+diff --git a/docs/plans/ram-1/engines/storage/storage.js b/docs/plans/ram-1/engines/storage/storage.js
+deleted file mode 100644
+index a92ac7b..0000000
+--- a/docs/plans/ram-1/engines/storage/storage.js
++++ /dev/null
+@@ -1,95 +0,0 @@
+-// Storage: one database of the app in IndexedDB, with its versions, and work in whole transactions: all of it is written, or nothing.
+-// The app owns the names, the versions, the stores and the steps from one version to the next.
+-
+-/**
+- * @template T
+- * @param {IDBRequest<T>} req
+- * @returns {Promise<T>}
+- */
+-export const done = (req) => new Promise((resolve, reject) => {
+-  req.onsuccess = () => resolve(req.result);
+-  req.onerror = () => reject(req.error);
+-});
+-
+-/** @param {IDBTransaction} tx @returns {Promise<void>} */
+-const finished = (tx) => new Promise((resolve, reject) => {
+-  tx.oncomplete = () => resolve();
+-  tx.onabort = () => reject(tx.error ?? new Error('transaction aborted')); // not at `error`: the transaction has its reason only when it is over
+-});
+-
+-const WAIT = 2000; // ms between two looks at an open that hears nothing; the second one decides
+-
+-/** @typedef {{ version: number, stores: Record<string, [IDBValidKey, any][]> }} Copy */
+-
+-/**
+- * @param {string} name
+- * @param {number} version
+- * @param {(db: IDBDatabase, from: number, tx: IDBTransaction) => void} upgrade
+- * @param {IDBFactory} [idb]
+- * @returns {Promise<{ db: IDBDatabase, run: <T>(stores: string | string[], mode: IDBTransactionMode, fn: (tx: IDBTransaction) => T | Promise<T>) => Promise<T>, exportAll: () => Promise<Copy>, importAll: (copy: Copy) => Promise<void>, close: () => void }>}
+- */
+-export function openDb(name, version, upgrade, idb = globalThis.indexedDB) {
+-  return new Promise((resolve, reject) => {
+-    const req = idb.open(name, version);
+-    let over = false, waits = 0;
+-    /** @type {any} */
+-    let watch = null;
+-    const calm = () => { clearInterval(watch); watch = null; }, blocked = () => { over = true; calm(); reject(new Error('database blocked by another tab')); };
+-    req.onupgradeneeded = (e) => { calm(); upgrade(req.result, e.oldVersion, /** @type {IDBTransaction} */ (req.transaction)); };
+-    req.onsuccess = () => { calm(); if (over) req.result.close(); else resolve(work(req.result)); }; // given up: nobody has this connection, and it would block the next version
+-    req.onerror = () => { calm(); reject(req.error); };
+-    req.onblocked = blocked;
+-    // An open that stands behind the blocked upgrade of another tab hears nothing. The version that is stored tells it from a slow phone.
+-    if (idb.databases) watch = setInterval(async () => {
+-      const there = (await idb.databases().catch(() => [])).find((d) => d.name === name);
+-      if (watch && there && there.version < version && ++waits > 1) blocked();
+-    }, WAIT);
+-  });
+-}
+-
+-/** @param {IDBDatabase} db */
+-function work(db) {
+-  /** @type {<T>(stores: string | string[], mode: IDBTransactionMode, fn: (tx: IDBTransaction) => T | Promise<T>) => Promise<T>} */
+-  const run = async (stores, mode, fn) => {
+-    const tx = db.transaction(stores, mode), end = finished(tx);
+-    let out;
+-    try {
+-      out = await fn(tx);
+-    } catch (err) {
+-      try { tx.abort(); } catch { /* it is over already */ }
+-      await end.catch(() => {});
+-      throw err instanceof DOMException && tx.error ? tx.error : err; // the reason of the browser, not what came of it
+-    }
+-    await end;                                                             // the answer comes when it is written, not before
+-    return out;
+-  };
+-  const names = () => [...db.objectStoreNames];
+-
+-  return {
+-    db,
+-    run,
+-    exportAll: () => run(names(), 'readonly', async (tx) => {
+-      /** @type {[string, [IDBValidKey, any][]][]} */
+-      const stores = [];
+-      for (const name of names()) {
+-        const store = tx.objectStore(name), keys = await done(store.getAllKeys()), values = await done(store.getAll());
+-        stores.push([name, keys.map((key, i) => [key, values[i]])]);
+-      }
+-      return { version: db.version, stores: Object.fromEntries(stores) };
+-    }),
+-    /** @param {Copy} copy */
+-    importAll: async (copy) => {
+-      if (copy?.version !== db.version) throw new Error(`a copy of version ${copy?.version}, and the database has ${db.version}`);
+-      const [there, here] = [Object.keys(copy.stores ?? {}), names()].map((list) => JSON.stringify(list.sort()));
+-      if (there !== here) throw new Error(`a copy with the stores ${there}, and the database has ${here}`);
+-      await run(names(), 'readwrite', (tx) => {
+-        for (const name of names()) {
+-          const store = tx.objectStore(name);
+-          store.clear();
+-          for (const [key, value] of copy.stores[name]) if (store.keyPath === null) store.put(value, key); else store.put(value);
+-        }
+-      });
+-    },
+-    close: () => db.close(),
+-  };
+-}
+diff --git a/docs/plans/ram-1/engines/storage/storage.json b/docs/plans/ram-1/engines/storage/storage.json
+deleted file mode 100644
+index 4b9055d..0000000
+--- a/docs/plans/ram-1/engines/storage/storage.json
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{
+-  "name": "storage",
+-  "what": "One database of the app in IndexedDB, with its versions, and work in whole transactions.",
+-  "interface": 1,
+-  "apps": {
+-    "ram": "www/js/store.js:59",
+-    "typeface-generator": "needs it now"
+-  },
+-  "exports": {
+-    "openDb": {
+-      "params": ["name", "version", "upgrade", "idb?"],
+-      "does": "Opens the database, and makes it or brings it to `version`. For a new or an older one it calls upgrade(db, from, tx) one time: `from` is the old version (0: new), tx is the transaction of the upgrade, in which the app makes its stores and changes its rows. When upgrade throws, nothing of it stays. idb is the factory; a test gives its own. Gives a promise. It fails when the browser refuses, when the database is of a later version, and at once when an older tab does not let go; that upgrade still goes on when the tab closes, and its connection is closed. An open that stands behind such an upgrade of another tab hears nothing from the browser: it fails after some seconds, where the factory has databases().",
+-      "gives": {
+-        "db": "the open IDBDatabase: for onversionchange (the app lets go there, or a later version of it is blocked), and for what is not here",
+-        "run": "run(stores, mode, fn) calls fn(tx) in one transaction and gives what fn gives, when all is written. When fn throws, or a request fails, nothing is written and the promise fails, with the reason of the browser when it has one. In fn wait only for requests of this tx. With another wait (a timer, the network, another run) the browser ends the transaction there: what was written until then stays, also when fn throws after it",
+-        "exportAll": "exportAll() gives { version, stores: { name: [[key, value], ...] } }, read in one transaction, from a database with one store or more. The values are as they are stored, also a Blob or a Date: it is no JSON, and through JSON a Blob is lost",
+-        "importAll": "importAll(copy) puts such a copy in the place of everything, in one transaction. It refuses a copy of another version or with other stores, before it clears one. The counter of a store with autoIncrement does not come with it: it goes on after the highest key of the copy",
+-        "close": "close() lets go, after the work that is under way"
+-      }
+-    },
+-    "done": {
+-      "params": ["req"],
+-      "does": "Waits for one request of a transaction, inside fn of run.",
+-      "gives": "a promise of its result; it fails with the error of the request"
+-    }
+-  },
+-  "never": [
+-    "It does not know what a row means: the app checks what goes in, and brings an old copy to the version of today.",
+-    "It does not know what is secret: exportAll gives all, also a key. The app takes it out before a copy leaves the phone.",
+-    "It has no name, no version and no store of its own.",
+-    "It does not try again, and tells the person nothing: the app says it."
+-  ],
+-  "phone": [
+-    "Is all still there after the phone was off, and after an update of the app?",
+-    "What does the app say when the phone has no room left?"
+-  ]
+-}
+diff --git a/docs/plans/ram-1/engines/storage/storage.test.mjs b/docs/plans/ram-1/engines/storage/storage.test.mjs
+deleted file mode 100644
+index 4a8cb01..0000000
+--- a/docs/plans/ram-1/engines/storage/storage.test.mjs
++++ /dev/null
+@@ -1,154 +0,0 @@
+-import assert from 'node:assert/strict';
+-import { each } from '../each.mjs';
+-
+-// A small IndexedDB: enough for what the engine asks of it. Each transaction works on a copy, and the copy takes the place of the stores when it is complete.
+-function fake() {
+-  const bases = new Map(), soon = fn => setTimeout(fn, 0), stopped = () => new DOMException('stopped', 'AbortError');
+-  const order = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+-  function transaction(base, names, mode, after = () => {}) {
+-    const mine = new Map([...base.stores].map(([n, s]) => [n, { ...s, rows: new Map(s.rows) }]));
+-    let open = 0, state = 'on';
+-    const tx = { error: null, objectStore: n => { if (state !== 'on') throw new DOMException('it has finished', 'InvalidStateError'); if (names && !names.includes(n)) throw new DOMException(n, 'NotFoundError'); return store(mine.get(n)); }, abort: () => end(false) };
+-    const end = good => { if (state !== 'on') throw new DOMException('it has finished', 'InvalidStateError'); state = good ? 'complete' : 'aborted'; if (good && mode !== 'readonly') base.stores = mine; after(good); soon(() => (good ? tx.oncomplete : tx.onabort)?.()); };
+-    const idle = () => soon(() => { if (!open && state === 'on') end(true); });
+-    const ask = work => {
+-      const q = { result: undefined, error: null }; open++;
+-      soon(() => { open--;
+-        if (state !== 'on') { q.error = stopped(); q.onerror?.(); return; }
+-        try { q.result = work(); } catch (e) { q.error = e; q.onerror?.(); tx.onerror?.(); if (state === 'on') { tx.error = e; end(false); } return; }
+-        q.onsuccess?.(); idle(); });
+-      return q;
+-    };
+-    const store = s => {
+-      const put = (value, key, add) => { if (mode === 'readonly') throw new DOMException('read only', 'ReadOnlyError'); if ((s.keyPath === null) !== (key !== undefined)) throw new DOMException('the key', 'DataError'); const kept = structuredClone(value), k = key ?? kept[s.keyPath]; return ask(() => { if (add && s.rows.has(k)) throw new DOMException('twice', 'ConstraintError'); s.rows.set(k, kept); return k; }); };
+-      const keys = () => [...s.rows.keys()].sort(order);
+-      return { keyPath: s.keyPath, get: k => ask(() => structuredClone(s.rows.get(k))), put: (v, k) => put(v, k), add: (v, k) => put(v, k, true), delete: k => ask(() => { s.rows.delete(k); }), clear: () => ask(() => s.rows.clear()), getAllKeys: () => ask(keys), getAll: () => ask(() => keys().map(k => structuredClone(s.rows.get(k)))) };
+-    };
+-    idle();
+-    return { tx, mine };
+-  }
+-  const connect = base => {
+-    const db = { get version() { return base.version; }, get objectStoreNames() { return [...base.stores.keys()].sort(order); }, close: () => { base.open.delete(db); base.waits?.(); },
+-      transaction: (n, mode = 'readonly') => { if (!base.open.has(db)) throw new DOMException('closed', 'InvalidStateError'); return transaction(base, [n].flat(), mode).tx; } };
+-    base.open.add(db);
+-    return db;
+-  };
+-  return { open(name, version) {
+-    const q = { result: null, error: null, transaction: null }, base = bases.get(name) ?? { version: 0, stores: new Map(), open: new Set() }; bases.set(name, base);
+-    const go = () => {
+-      if (version < base.version) { q.error = new DOMException('a later version is there', 'VersionError'); q.onerror?.(); return; }
+-      const ready = () => { q.result = connect(base); q.onsuccess?.(); };
+-      if (version === base.version) return ready();
+-      const from = base.version, { tx, mine } = transaction(base, null, 'versionchange', good => { base.version = good ? version : from; soon(() => { if (good) ready(); else { q.error = stopped(); q.onerror?.(); } }); });
+-      q.transaction = tx; q.result = { createObjectStore: (n, { keyPath = null } = {}) => { mine.set(n, { keyPath, rows: new Map() }); return tx.objectStore(n); }, objectStoreNames: { contains: n => mine.has(n) } };
+-      try { q.onupgradeneeded?.({ oldVersion: from, newVersion: version }); } catch { tx.abort(); }
+-    };
+-    soon(() => { if (version > base.version && base.open.size) { q.onblocked?.(); base.waits = () => { if (!base.open.size) { base.waits = null; soon(go); } }; } else go(); });
+-    return q;
+-  } };
+-}
+-
+-// three shapes of data: rows with their own key and rows with a given one (ram), key and value (groovebox), blobs (rstr)
+-const notes = (db, from, tx) => {
+-  if (from < 1) { db.createObjectStore('meta'); db.createObjectStore('notes', { keyPath: 'id' }).put({ id: 'a', text: 'one' }); }
+-  if (from < 2) tx.objectStore('meta').put({ version: 2 }, 'meta');
+-};
+-const all = async s => JSON.parse(JSON.stringify(await s.exportAll()));
+-const START = { version: 2, stores: { meta: [['meta', { version: 2 }]], notes: [['a', { id: 'a', text: 'one' }]] } };
+-
+-each(import.meta.url, ({ test, load }) => {
+-  const open = async (t, idb = fake()) => { const e = await load(t, { indexedDB: idb }); return { ...e, idb, s: await e.openDb('mine', 2, notes) }; };
+-
+-  test('a new database: one call of upgrade, from 0', async t => {
+-    const { openDb } = await load(t, { indexedDB: fake() }), calls = [];
+-    const s = await openDb('mine', 3, (db, from, tx) => { calls.push([from, typeof tx.objectStore]); db.createObjectStore('x'); });
+-    assert.deepEqual(calls, [[0, 'function']]); assert.equal(s.db.version, 3); s.close();
+-  });
+-  test('an older one: the rows stay, upgrade changes them in the same transaction', async t => {
+-    const { openDb, done } = await load(t, { indexedDB: fake() });
+-    const one = await openDb('mine', 1, db => { db.createObjectStore('notes', { keyPath: 'id' }).put({ id: 'a', n: 1 }); }); one.close();
+-    const two = await openDb('mine', 2, (db, from, tx) => { assert.equal(from, 1); const os = tx.objectStore('notes'); done(os.get('a')).then(v => os.put({ ...v, n: v.n + 1 })); });
+-    assert.deepEqual((await all(two)).stores, { notes: [['a', { id: 'a', n: 2 }]] }); two.close();
+-    const again = await openDb('mine', 2, () => assert.fail('no upgrade for the same version')); again.close();
+-  });
+-  test('an upgrade that throws leaves the old version whole', async t => {
+-    const { openDb, idb, s } = await open(t); s.close();
+-    await assert.rejects(openDb('mine', 3, (db, from, tx) => { tx.objectStore('notes').clear(); throw new Error('a fault'); }), { name: 'AbortError' });
+-    const back = await openDb('mine', 2, notes, idb); assert.deepEqual(await all(back), START); back.close();
+-  });
+-  test('a later version, a refusal, no database: the promise fails', async t => {
+-    const { openDb, s } = await open(t); s.close();
+-    await assert.rejects(openDb('mine', 1, notes), { name: 'VersionError' });
+-    await assert.rejects(openDb('mine', 2, notes, /** @type {any} */ ({ open() { throw new DOMException('no', 'SecurityError'); } })), { name: 'SecurityError' });
+-    await assert.rejects(openDb('mine', 2, notes, /** @type {any} */ (null)), TypeError);
+-  });
+-  test('an older tab does not let go: it fails at once, and that upgrade goes on when the tab closes', async t => {
+-    const { openDb, s } = await open(t);
+-    let ran = 0; await assert.rejects(openDb('mine', 3, () => { ran++; }), /blocked/); assert.equal(ran, 0);
+-    s.close(); await new Promise(go => setTimeout(go, 20)); assert.equal(ran, 1);
+-    const later = await openDb('mine', 4, () => {}); assert.equal(later.db.version, 4, 'nobody has the connection of the open that failed, so it is closed'); later.close();
+-  });
+-  test('an open behind the blocked upgrade of another tab fails too; one that is only slow does not', async t => {
+-    t.mock.timers.enable({ apis: ['setInterval'] });
+-    const never = version => new Proxy({}, { get: (_, what) => (what === 'databases' ? async () => [{ name: 'mine', version }] : () => ({ readyState: 'pending' })) });
+-    const { openDb } = await load(t, {}), look = async () => { for (let i = 0; i < 5; i++) { t.mock.timers.tick(2000); await new Promise(go => setImmediate(go)); } };
+-    let said = ''; openDb('mine', 3, notes, /** @type {any} */ (never(2))).catch(e => { said = e.message; }); await look(); assert.match(said, /blocked/);
+-    said = ''; openDb('mine', 3, notes, /** @type {any} */ (never(3))).catch(e => { said = e.message; }); await look(); assert.equal(said, '');
+-  });
+-  test('run gives what fn gives, when it is written', async t => {
+-    const { s, done } = await open(t);
+-    assert.equal(await s.run('notes', 'readwrite', async tx => { const os = tx.objectStore('notes'), had = await done(os.get('a')); os.put({ id: 'b', text: `${had.text} more` }); return 'yes'; }), 'yes');
+-    assert.equal(await s.run(['notes', 'meta'], 'readonly', async tx => (await done(tx.objectStore('notes').get('b'))).text + (await done(tx.objectStore('meta').get('meta'))).version), 'one more2');
+-  });
+-  test('all or nothing: fn throws, a request fails, the browser ends it, a value cannot be kept', async t => {
+-    const { s, done } = await open(t), put = tx => tx.objectStore('notes').put({ id: 'z' });
+-    await assert.rejects(s.run(['notes'], 'readwrite', async tx => { await done(put(tx)); throw new Error('a fault'); }), /a fault/);
+-    await assert.rejects(s.run(['notes'], 'readwrite', async tx => { put(tx); await done(tx.objectStore('notes').add({ id: 'a' })); }), { name: 'ConstraintError' });
+-    await assert.rejects(s.run(['notes'], 'readwrite', tx => { put(tx); tx.objectStore('notes').add({ id: 'a' }); }), { name: 'ConstraintError' }, 'the reason of the browser, also when nobody waits for the request');
+-    await assert.rejects(s.run(['notes'], 'readwrite', async tx => { tx.objectStore('notes').add({ id: 'a' }); const next = done(tx.objectStore('notes').get('a')); await next; }), { name: 'ConstraintError' }, 'and when fn waits for a later one, which is only stopped');
+-    await assert.rejects(s.run(['notes'], 'readwrite', tx => { put(tx); tx.abort(); }), /aborted/);
+-    await assert.rejects(s.run(['notes'], 'readwrite', tx => { put(tx); tx.objectStore('notes').put({ id: 'y', f: () => 1 }); }), { name: 'DataCloneError' });
+-    assert.deepEqual(await all(s), START);
+-  });
+-  test('writes at the same time come one after the other; after close there is no work', async t => {
+-    const { s } = await open(t), add = id => s.run('notes', 'readwrite', tx => { tx.objectStore('notes').put({ id }); });
+-    await add('b'); await Promise.all(['c'].map(add));
+-    assert.deepEqual((await all(s)).stores.notes.map(r => r[0]), ['a', 'b', 'c']);
+-    s.close(); await assert.rejects(add('d'), { name: 'InvalidStateError' });
+-  });
+-  test('a copy goes out and comes in, also blobs and dates, with keys of the rows and keys that are given', async t => {
+-    const { s, openDb } = await open(t), blob = new Blob(['ink']), when = new Date(5);
+-    await s.run(['notes', 'meta'], 'readwrite', tx => { tx.objectStore('notes').put({ id: 'p', blob, when }); tx.objectStore('meta').put('plain', 'k'); });
+-    const copy = await s.exportAll();
+-    const other = await openDb('other', 2, notes); await other.run('notes', 'readwrite', tx => { tx.objectStore('notes').put({ id: 'gone' }); });
+-    await other.importAll(copy);
+-    const back = await other.exportAll(), row = back.stores.notes.find(r => r[0] === 'p')[1];
+-    assert.deepEqual(back.stores.notes.map(r => r[0]), ['a', 'p']); assert.deepEqual(back.stores.meta, copy.stores.meta);
+-    assert.equal(await row.blob.text(), 'ink'); assert.equal(row.when.getTime(), 5);
+-  });
+-  test('each row comes in, many and empty ones, and an empty store empties the one that is there', async t => {
+-    const { s } = await open(t), many = Array.from({ length: 1500 }, (_, i) => [`k${String(i).padStart(4, '0')}`, { id: `k${String(i).padStart(4, '0')}`, i }]);
+-    const plain = [['a', 0], ['b', null], ['c', ''], ['d', false], ['e', undefined]];
+-    await s.importAll({ version: 2, stores: { meta: plain, notes: many } });
+-    assert.deepEqual(await s.exportAll(), { version: 2, stores: { meta: plain, notes: many } });
+-    await s.importAll({ version: 2, stores: { meta: [], notes: [] } });
+-    assert.deepEqual(await s.exportAll(), { version: 2, stores: { meta: [], notes: [] } });
+-  });
+-  test('the browser ends the work while fn waits: the promise fails', async t => {
+-    const { s, done } = await open(t);
+-    await assert.rejects(s.run('notes', 'readwrite', async tx => { tx.objectStore('notes').put({ id: 'z' }); const q = done(tx.objectStore('notes').get('a')); tx.abort(); await q; }), { name: 'AbortError' });
+-    assert.deepEqual(await all(s), START);
+-  });
+-  test('an open that fails touches nothing: open is the one call that the factory gets', async t => {
+-    const { openDb } = await load(t, {}), calls = [];
+-    const idb = new Proxy({}, { get: (_, what) => () => { calls.push(what); const q = { error: new DOMException('?', 'UnknownError') }; setTimeout(() => q.onerror(), 0); return q; } });
+-    await assert.rejects(openDb('mine', 1, notes, /** @type {any} */ (idb)), { name: 'UnknownError' });
+-    await new Promise(go => setTimeout(go, 10)); assert.deepEqual(calls, ['open']);
+-  });
+-  test('a copy that does not fit changes nothing', async t => {
+-    const { s } = await open(t);
+-    for (const bad of [null, {}, { ...START, version: 1 }, { version: 2 }, { version: 2, stores: { notes: [] } }, { version: 2, stores: { ...START.stores, more: [] } }, { version: 2, stores: { 'meta,notes': [] } }]) await assert.rejects(s.importAll(/** @type {any} */ (bad)), /a copy/);
+-    await assert.rejects(s.importAll({ version: 2, stores: { ...START.stores, notes: [['q', { id: 'q', f: () => 1 }]] } }), { name: 'DataCloneError' });
+-    assert.deepEqual(await all(s), START);
+-  });
+-});
+diff --git a/test/storage.test.js b/test/storage.test.js
+index 43434e4..e198f94 100644
+--- a/test/storage.test.js
++++ b/test/storage.test.js
+@@ -1,25 +1,26 @@
+-// npm run check: the engine `storage` (docs/plans/ram-1/engines/storage/, for apcanario/toolkit): its own tests, its copy in the app, each file
++// npm run check: the engine `storage` of apcanario/toolkit (its own tests are there): its copy in the app against the lock, each file
+ // of the app in its page, and the shapes of data that ram and two other apps keep, over a fake IndexedDB.
+ import { test } from "node:test";
+ import assert from "node:assert/strict";
++import { createHash } from "node:crypto";
+ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+ import { dirname, join, relative, resolve } from "node:path";
+ import { fileURLToPath } from "node:url";
+ import { IDBFactory } from "fake-indexeddb";
+ import { done, openDb } from "../www/engines/storage.js";
+ import { openStore } from "../www/js/store.js";
+-import "../docs/plans/ram-1/engines/storage/storage.test.mjs";
+ 
+ const ROOT = fileURLToPath(new URL("..", import.meta.url)), WWW = join(ROOT, "www");
+ const read = (f) => readFileSync(join(ROOT, f), "utf8");
+ const all = (dir) => readdirSync(dir).flatMap((n) => { const p = join(dir, n); return statSync(p).isDirectory() ? all(p) : [p]; });
+ 
+-test("the copy of the engine in the app is its source, byte for byte", () => {
+-  for (const f of readdirSync(join(WWW, "engines"))) {
+-    const source = `docs/plans/ram-1/engines/${f.replace(/\.js$/, "")}/${f}`;
+-    assert.ok(existsSync(join(ROOT, source)), `www/engines/${f} has no source: ${source}`);
+-    assert.ok(readFileSync(join(ROOT, source)).equals(readFileSync(join(WWW, "engines", f))), `www/engines/${f} is not its source: change ${source}, then copy it`);
+-  }
++test("www/engines/ is as it came: change an engine in the toolkit, and take it again", () => {
++  const ENGINES = join(WWW, "engines"), lock = JSON.parse(readFileSync(join(ENGINES, "lock.json"), "utf8"));
++  assert.equal(lock.repo, "apcanario/toolkit");
++  assert.equal(lock.path, "engines");
++  assert.match(lock.commit, /^[0-9a-f]{40}$/);
++  assert.deepEqual(readdirSync(ENGINES).sort(), [...Object.keys(lock.files), "lock.json"].sort());
++  for (const [f, sha] of Object.entries(lock.files)) assert.equal(createHash("sha256").update(readFileSync(join(ENGINES, f))).digest("hex"), sha, f);
+ });
+ 
+ test("each script and style of www/ is reached from a page, and each one that a page reaches is there", () => {
+diff --git a/www/js/store.js b/www/js/store.js
+index 43eddfe..23445ce 100644
+--- a/www/js/store.js
++++ b/www/js/store.js
+@@ -9,7 +9,7 @@ import {
+   upgradeSlotType, upgradeTask, liveIds, liveCategories, hasChips, makeCategory, editCategory, moveCategory, canDeleteCategory,
+   dropCategory, editItem, deleteItem, itemBack, labelsBack, taskItemOn, retitle, inUndoWindow, sameRecord, orphanToUnfiltered,
+ } from "./rules.js";
+-import { openDb, done } from "../engines/storage.js"; // a copy: change docs/plans/ram-1/engines/storage/
++import { openDb, done } from "../engines/storage.js"; // a copy with a lock: change it in apcanario/toolkit, and take it again
+ 
+ const META = "meta";
+ const SHOWN = "shown"; // a second row of the meta store: {date}, the latest date shown as today (7.4's snapshot; SPEC 5)
