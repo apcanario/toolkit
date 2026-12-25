@@ -4627,14 +4627,14 @@ function noThrow(part, what, side = false) {
   const placesAt = el => places.filter(o => el.closest(o.what)), isMany = e => e.touches.length > 1;
   const move = e => {
     const two = isMany(e);
-    // far: it went anywhere; side: to the side, alone; both stay until it lifts. pair: it is to the side now, one of two that may not zoom (shut)
+    // far: it went anywhere; side: to the side, alone; both stay until it lifts. pair: one of two that may not zoom (shut), to the side or not yet up or down
     // One finger alone may tremble by 5 px in a tap. With a second one the first px counts: when that is let through, the browser asks no more
     for (const t of e.changedTouches) {
       const at = from.get(t.identifier), x = t.clientX - at?.x, y = t.clientY - at?.y;
       if (!at || Math.hypot(x, y) <= (at.many || two ? 0 : 5)) continue;
       at.far = true;
       const lead = Math.abs(x) - Math.abs(y);
-      if (two) at.pair = at.shut && (lead > 0 || at.pair && lead > -5); else if (lead > 0) at.side = true;
+      if (two) at.pair = at.shut && (lead > 0 || at.pair !== false && lead > -5); else if (lead > 0) at.side = true;
     }
     if (!e.cancelable || e.defaultPrevented) return;
     const goes = side => [...e.changedTouches].some(t => { const at = from.get(t.identifier) ?? { far: true, side: true }; return side ? two ? at.pair : at.side : at.far; });

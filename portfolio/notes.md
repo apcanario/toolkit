@@ -431,6 +431,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the two copies of `scroller()` did not agree, and nobody had seen it: in a page that scrolls its body a jump in the glossary moved nothing. A reviewer who did not build it found that the first repair of the touch pad kept its frames going after `stop()`, and that a meter could come back with an old level.
 - **Picture:** none, nothing on the screen is different (`docs/plans/lib-keys/equal.mjs`).
 
+### LIB-PAIR: the first px of two fingers
+- **Changed:** `noThrow()` in `ui/lib/core.js`: two fingers with no zoom are held until their way is clear, and not only when their first px goes to the side.
+- **Decision:** 5 px more up or down than to the side gives them to the browser. Lost: to hold every stroke of two fingers, for that takes a scroll away.
+- **Numbers:** 20 taps for each of eight directions: 0 of 20 for six of them before, 20 of 20 for all now (`docs/plans/lib-keys/first-px.mjs`).
+- **Went wrong:** the tests of NOTE-TAP began each stroke to the side with a clean first px. A hand does not.
+- **Picture:** none, nothing on the screen is different.
+
 ### TRAIN-8: tests that asked before anything was drawn
 - **Changed:** 35 test files wait for a drawn picture after a change; a way to make frames late on purpose; two branches, LIB-KEYS and TOOLS-1; three guides say what the library does itself.
 - **Decision:** the same time as before and two frames on top, in one place. Lost: longer times, which only make the chance smaller, and a tolerance, which asks for less.

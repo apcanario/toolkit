@@ -494,6 +494,31 @@ test.describe('a throw, with the time of the finger', () => {
     const late = await seen(k => [[k ? 101 : 100, 260 - 160 * Math.max(0, k - 1 / 8)], [k ? 221 : 220, 260 - 160 * Math.max(0, k - 1 / 8)]]);
     expect(late[1].held, 'one px to the side, then up').toBeLessThanOrEqual(1); expect(late[1].scrolled).toBe(late[0].scrolled);
   });
+  // Chromium asks for the first px only: let through, it hears nothing more, and the stroke takes the next tap
+  for (const act of ['pan-y', 'pan-y pinch-zoom']) test(`the form for a way to the side, two fingers, touch-action ${act}: the first px goes in any direction, then to the side, and no tap is lost; one finger, and two that go up, are held as before`, async ({ page }) => {
+    test.skip(page.context().browser()!.browserType().name() !== 'chromium', 'only Chromium takes real touches from a test');
+    await page.route('http://throw.test/**', r => { const file = new URL(r.request().url()).pathname.slice(1); return file === 'page.html' ? r.fulfill({ contentType: 'text/html', body: `<!doctype html><meta name="viewport" content="width=device-width"><title>first</title><style>body { margin: 0; height: 3000px } #box { height: 400px; touch-action: ${act} } #tap { position: fixed; top: 500px; left: 0; width: 360px; height: 200px }</style><div id="box"></div><button id="tap">Play</button><script type="module">import { noThrow } from './lib/core.js'; noThrow(document.getElementById('box'), '#box', true); window.clicks = 0; window.held = []; document.getElementById('tap').onclick = () => clicks++; addEventListener('touchmove', e => held.push(e.defaultPrevented)); window.ready = true;</script>` }) : r.fulfill({ contentType: 'text/javascript', body: read(file) }); });
+    await page.goto('http://throw.test/page.html'); await page.waitForFunction(() => (window as any).ready);
+    const cdp = await page.context().newCDPSession(page); let time = Date.now() / 1000, taps = 0;
+    const send = (type: string, ...at: number[][]) => cdp.send('Input.dispatchTouchEvent', { type: type as any, timestamp: time += 0.012, touchPoints: at.map(([x, y], id) => ({ id, x, y })) });
+    /** The moves of one finger or two, from their start, and which of them were held. */
+    const stroke = async (fingers: number, moves: number[][]) => {
+      const at = ([x, y]: number[]) => [[120 + x, 150 + y], [120 + x, 270 + y]].slice(0, fingers);
+      await page.evaluate(() => { (window as any).held.length = 0; scrollTo(0, 0); });
+      for (let n = 1; n <= fingers; n++) await send('touchStart', ...at([0, 0]).slice(0, n));
+      for (const move of moves) await send('touchMove', ...at(move));
+      await send('touchEnd'); await drawnAfter(page, 80);
+      return page.evaluate(() => (window as any).held as boolean[]);
+    };
+    for (const [x, y] of [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]]) {
+      await stroke(2, [[x, y], ...[2, 4, 9, 20, 40, 70, 110].map(d => [x + d, y])]);
+      await send('touchStart', [150, 600]); await send('touchEnd'); await drawnAfter(page, 80);
+      expect(await page.evaluate(() => (window as any).clicks), `first px ${x}, ${y}`).toBe(++taps);
+    }
+    // the way is clear: up. The browser has it from then on
+    expect((await stroke(2, [[0, -2], [0, -12], [0, -40], [0, -80]])).slice(1)).not.toContain(true);
+    expect(await stroke(1, [[0, -2], [0, -12], [0, -40], [0, -80]]), 'one finger up').not.toContain(true);
+  });
   test('the form for a way to the side: across, and across and back, take no tap away; up and down still scroll', async ({ page }) => {
     test.skip(page.context().browser()!.browserType().name() !== 'chromium', 'only Chromium takes real touches from a test');
     await page.route('http://throw.test/**', r => { const file = new URL(r.request().url()).pathname.slice(1); return file === 'page.html' ? r.fulfill({ contentType: 'text/html', body: `<!doctype html><meta name="viewport" content="width=device-width"><title>side</title><style>body { margin: 0; height: 3000px } #box { height: 400px; touch-action: pan-y } #tap { position: fixed; top: 500px; left: 20px; width: 300px; height: 60px }</style><div id="box"></div><button id="tap">Play</button><script type="module">import { noThrow } from './lib/core.js'; noThrow(document.getElementById('box'), '#box', true); window.clicks = 0; document.getElementById('tap').onclick = () => clicks++; window.ready = true;</script>` }) : r.fulfill({ contentType: 'text/javascript', body: read(file) }); });

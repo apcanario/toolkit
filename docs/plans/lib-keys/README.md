@@ -24,6 +24,16 @@ Each test was red before its repair. Tests for keys that nothing pressed: Space 
 - A fresh reviewer read the diff. Repaired after it: frames after `stop()`, an old level of a meter that was taken out, Cmd with Enter on a Mac, the import with no window, a test that was red by chance.
 - Not seen: Safari, Firefox, a Mac, a real phone, a screen reader.
 
+## LIB-PAIR: the first px of two fingers
+
+Found by ram. On a place with `touch-action: pan-y` and no zoom two fingers that went to the side took the next tap, when their very first px was not to the side. Chromium asks the page for that px only: let through, it asks no more.
+- **Repair, `noThrow()` in `ui/lib/core.js`:** the two are held until their way is clear. At 5 px more up or down than to the side the browser has them.
+- **Measured, 20 taps each (`first-px.mjs`):** before, 20 of 20 for a first px to the right or the left, 0 of 20 for the six others. Now 20 of 20 for all eight.
+- **As before:** 13 ways of one or two fingers, with and without `pinch-zoom`: the same zoom, the same scroll, but for some px of chance (`note-tap/ways.mjs`). 2,000 rounds of random touches: the new file holds more only for two fingers with no zoom, and one finger is the same (`note-tap/equal.mjs`).
+- **Left so:** a stroke of two fingers that goes up or down takes the next tap, as one with no library does. To hold it would take a scroll with two fingers away from a browser that has one there.
+- **Not seen:** Safari on a phone. The first px of a slow stroke up, under 5 px, are held now; whether Safari still scrolls with two fingers after that is not known.
+- Test: `lib-steps.spec.ts`, "the first px goes in any direction"; planted faults `i6` 40, 41.
+
 ## For CHANGELOG.md
 
 ## Step LIB-KEYS: five quiet faults of the library (no version)
@@ -33,6 +43,7 @@ Each test was red before its repair. Tests for keys that nothing pressed: Space 
 - **Meter:** a screen reader finds the highest level since the last note, with its words, and not the silence after it.
 - **Glossary and picture dictionary** work in a page that keeps `html` still and scrolls its body. `finder.js` takes `scroller()` from `place.js`.
 - Tests for keys that nothing pressed: the pager, the queued switch, the touch pad.
+- **Two fingers on a place with `touch-action: pan-y`:** a stroke to the side takes no tap away, wherever its first px goes. An app takes `core.js` again (ram found it).
 
 ## For docs/NEXT.md
 
@@ -40,4 +51,5 @@ Each test was red before its repair. Tests for keys that nothing pressed: Space 
 - An app that has `edit-list`, `slider`, `checkbox`, `search`, `dial`, `touch-pad`, `meter`, `glossary` or `picture-dictionary` takes them again, with `core.js`.
 - Pedro decides the words: the guides of slider, dial and meter say things that the library does itself now.
 - The page of a standard part: 89.12 kB of 89.5.
+- A phone with Safari: do two fingers that go up slowly on a place of an app with `touch-action: pan-y` still scroll the page? (`noThrow(part, what, true)`, LIB-PAIR)
 - Not seen: Safari, Firefox, a Mac, a real phone, a screen reader. Read the run of `webkit-nightly.yml`.

@@ -44,6 +44,8 @@ export const FAULTS = [
   { name: 'the first of a beat has no mark', file: PAGE, in: LOOKS, from: '.sg-step[data-first]::before { box-shadow: inset 0 0 0 1px var(--thin), inset 3px 0 0 var(--ink); }', to: '.sg-step{color:transparent!important}' },
   { name: 'Tab goes only to the first switch', file: 'lib/instruments/queued-switch.js', from: "give(button, 'role', 'switch');", to: "give(button, 'role', 'switch'); give(button, 'tabindex', item === items[0] ? 0 : -1);" },
   { name: 'Enter does nothing on a switch', file: 'lib/instruments/queued-switch.js', from: '    click(e) {', to: "    keydown(e) { if (e.key === 'Enter' && partOf(e, PART)) e.preventDefault(); },\n    click(e) {" },
+  { name: 'two fingers whose first px goes up take the next tap', file: 'lib/core.js', from: 'at.pair !== false && lead', to: 'at.pair && lead' },
+  { name: 'two fingers that go up are held to the end', file: 'lib/core.js', from: 'at.pair !== false && lead > -5', to: 'true' },
 ];
 
 const run = n => new Promise(done => {
