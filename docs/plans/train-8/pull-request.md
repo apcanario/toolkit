@@ -19,4 +19,11 @@ The eighth train, on `main` with TRAIN-7 (`82ddcaf7`). Merge it with a merge com
 
 **An app must take:** `edit-list`, `slider`, `checkbox`, `search`, `dial`, `touch-pad`, `meter`, `glossary`, `picture-dictionary` where it has them, always with `core.js`; `wake-lock`; `scripts/release/release.py`.
 
-The results of the checks come here.
+**Run**
+- On GitHub at `a8dd4fae`: all checks green. After it only this text, `docs/NEXT.md` and one planted fault are different.
+- Here, Chromium 159: `swap board lib` without "CPU 6x": 1,623 passed, 30 skipped, 2 red, both red on `main` too: `board-rstr`, "the same seed" (this machine: 4 pixels by 1 of 255), and BOARD-GRAIN itself.
+- Planted faults of the tests whose logic changed: scenes, breath ring, `loop()`, pads, meter, world, the two balls: 20 of 20 found. One of the pads had lost its place in the code when rstr was drawn anew, and has a new one in rcl. Three more of that list have none, since then: `docs/NEXT.md`.
+
+**Not verified**
+- The WebKit of Playwright: read the run of `webkit-nightly.yml` on the last commit. The new tests of LIB-KEYS have never run there.
+- A real phone, Safari itself, a screen reader, a Mac.

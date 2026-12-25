@@ -4,6 +4,7 @@
 - **A test that looks or touches after a change waits with `drawnAfter()`**, not with `waitForTimeout()`. In the middle of a motion, in a stroke and in a hold the time itself is right.
 - After new tests: `cd ui && npx playwright test -c late.config.ts <file> --project chromium`. Red with late frames and right all the same, for they ask for a speed or a time: the ball that turns, runs on and stands, the swap of 1.8 s, how often the meter is written.
 - **Which app takes what, after the merge:** the two entries below.
+- Planted faults that have lost their place in the code, on `main` since the looks were drawn anew: 9, 14 and 17 of `docs/plans/i4/faults.mjs`. 10 has a new place. The script says it, and nobody had run it.
 
 **Five quiet faults of the library (step LIB-KEYS):** `docs/plans/lib-keys/README.md`. No release, no tag.
 - An app that has `edit-list`, `slider`, `checkbox`, `search`, `dial`, `touch-pad`, `meter`, `glossary` or `picture-dictionary` takes them again, with `core.js`.
