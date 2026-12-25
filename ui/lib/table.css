@@ -1,0 +1,10 @@
+/* The layout of the table, one for all looks: the box scrolls and not the page, the head stays on top, the names stay at their side, numbers stand at the right.
+   No colour: a look gives the head and the names a ground, or the rows show through them. :where() has no weight, so one class of a look wins. */
+:where([data-part="table"]) { overflow: auto; max-width: 100%; }
+:where([data-part="table"] table) { width: 100%; border-collapse: separate; border-spacing: 0; }
+:where([data-part="table"]) :where(th, td) { text-align: start; white-space: nowrap; }
+:where([data-part="table"]) :where(th, td)[data-number] { text-align: end; font-variant-numeric: tabular-nums; }
+:where([data-part="table"] caption) { position: sticky; inset-inline-start: 0; width: max-content; text-align: start; }
+:where([data-part="table"] thead th) { position: sticky; top: 0; z-index: 1; }
+:where([data-part="table"] tr > :first-child) { position: sticky; inset-inline-start: 0; }
+:where([data-part="table"] thead tr > :first-child) { z-index: 2; }

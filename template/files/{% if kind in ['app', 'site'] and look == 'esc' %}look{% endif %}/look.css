@@ -188,37 +188,50 @@ svg { display: block; pointer-events: none; }
 .wide { width: 100%; max-width: 320px; }
 /* the main one is a band of light: the app has no main button, and there play has the place of it */
 .raise.light:not(:disabled) { background: var(--lit); color: var(--on-lit); }
+/* a layer of its own: without it the browser paints its edge a little differently when a chip under it moves */
+.raise.light { will-change: transform; }
 .chips { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); width: 100%; max-width: 320px; }
 .two { grid-template-columns: 1fr 1fr; }
-.chip { overflow-wrap: anywhere; min-width: 0; min-height: 44px; border-radius: var(--radius); font-size: var(--text-m); }
+.chip { overflow-wrap: anywhere; min-width: 0; min-height: 44px; padding: 0 4px; border-radius: var(--radius); font-size: var(--text-m); }
 .chip:is([aria-pressed="true"], [aria-checked="true"]) { background: var(--chip-on-bg); border: var(--chip-on-border); color: var(--accent); text-shadow: var(--chip-glow); }
+/* the ring says that it is chosen: a chip that is only pressed sinks too, and has none */
+.chip:not(.cell):is([aria-pressed="true"], [aria-checked="true"])::after { border: 2px solid var(--accent); }
 .chip:is([aria-pressed="true"], [aria-checked="true"])::before { opacity: 0; }
 .chip:is([aria-pressed="true"], [aria-checked="true"])::after { opacity: 1; }
 
 /* ---- Button. Play: the triangle and the bars change into each other ---- */
-.go { flex: none; width: clamp(66px, 38cqh, 92px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; }
+.go { flex: none; width: 56px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; }
 .go > .tri, .go > .bars { grid-area: 1 / 1; transition: opacity var(--time-morph) ease, transform var(--time-morph) ease; }
-.tri { margin-left: 5px; border-left: 20px solid currentColor; border-block: 12px solid transparent; }
-.bars { width: 20px; height: 22px; border-inline: 6px solid var(--accent); opacity: 0; transform: scaleY(.3) rotate(-90deg); }
+.tri { margin-left: 4px; border-left: 17px solid currentColor; border-block: 10px solid transparent; }
+.bars { width: 17px; height: 19px; border-inline: 5px solid var(--accent); opacity: 0; transform: scaleY(.3) rotate(-90deg); }
 .go[aria-pressed="true"] .tri { opacity: 0; transform: scaleX(.3) rotate(90deg); }
 .go[aria-pressed="true"] .bars { opacity: 1; transform: none; }
 .page > .go { margin-block: auto; }
+/* while it plays the glass breathes: the ring of the pager, small */
+.go[aria-pressed="true"]:not(:active) > .ring { animation: breathe 4s ease-in-out infinite alternate; }
+@keyframes breathe { from { opacity: .9; outline-offset: 0; } to { opacity: .35; outline-offset: 7px; } }
 
-/* ---- Choice. One of many: the swatches of Colour, here with water at three heights; the chosen one sinks and gets a ring.
+/* ---- Choice. One of many: three small glasses, with water at a sixth, a half and four fifths; the chosen one sinks and gets a ring. The words
+   stand on one line, between the surface of Low and that of Mid, so no surface cuts a word: Low is over the water, the others are dark ink in it.
    Many: the chips of Sounds ---- */
-.cell { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 9px; height: clamp(76px, 100cqh - 60px, 156px); padding: 7px 7px 9px; text-align: center; line-height: 1.2; }
-.sw { order: -1; flex: 1; border-radius: 11px; box-shadow: inset 0 0 0 1px var(--line); background: linear-gradient(0deg, var(--c3), var(--c2) var(--h), color-mix(in srgb, var(--fg) 70%, var(--c2)) var(--h), var(--b1) calc(var(--h) + 2px), color-mix(in srgb, var(--c1) 50%, var(--b1))); }
-.low { --h: 24%; } .mid { --h: 52%; } .high { --h: 80%; }
-[aria-checked="true"] > .sw { outline: 2px solid var(--fg); outline-offset: 2px; }
+.page:has(> .cells) { gap: 26%; }
+.cell { display: flex; align-items: flex-end; justify-content: center; height: auto; min-height: 56px; padding: 6px 6px 16px; text-align: center; line-height: 1.1; --ink: var(--on-lit); }
+:root[data-mode="light"] .cell { --ink: var(--fg); }
+/* a longer word has two lines: a soft edge in the colour behind it keeps it clear where it goes through the surface */
+.cell.cell { color: var(--ink); --halo: var(--c2); text-shadow: 0 0 2px var(--halo), 0 0 2px var(--halo), 0 0 3px var(--halo), 0 0 3px var(--halo); } .cell.cell:has(> .low) { color: var(--fg); --halo: var(--b1); }
+.sw { position: absolute; inset: 4px; z-index: -1; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); background: linear-gradient(0deg, var(--c3), var(--c2) var(--h), color-mix(in srgb, var(--fg) 70%, var(--c2)) var(--h), var(--b1) calc(var(--h) + 2px), color-mix(in srgb, var(--c1) 50%, var(--b1))); }
+.cell::after { z-index: -2; } /* under the water: the ring stays clear */
+.low { --h: 15%; } .mid { --h: 58%; } .high { --h: 84%; }
+[aria-checked="true"] > .sw { outline: 2px solid var(--fg); outline-offset: 1px; }
 
 /* ---- Switch, drawn for the gallery: the slider's track, short, and its pearl. On, the track is full of light ---- */
 .even { justify-content: space-evenly; }
-.switch { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; max-width: 340px; min-height: 46px; padding: 0 2px 0 4px; border-radius: var(--radius); font-size: var(--text-l); font-weight: var(--control-weight); }
-.rail { position: relative; flex: none; width: 64px; height: 34px; border: var(--border) solid var(--line-sunk); border-radius: var(--radius-pill); background: var(--slider-track); box-shadow: var(--slider-track-shadow); }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; max-width: 340px; min-height: 46px; padding: 0 2px 0 4px; text-align: start; overflow-wrap: anywhere; border-radius: var(--radius); font-size: var(--text-l); font-weight: var(--control-weight); }
+.rail { position: relative; flex: none; width: 52px; height: 30px; border: var(--border) solid var(--line-sunk); border-radius: var(--radius-pill); background: var(--slider-track); box-shadow: var(--slider-track-shadow); }
 .rail::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--switch-on); box-shadow: var(--slider-glow); opacity: 0; transition: opacity var(--time-release) ease; }
-.rail::after { content: ""; position: absolute; inset: 1px auto 1px 1px; width: var(--slider-thumb-size); border-radius: 50%; border: var(--slider-thumb-border); background: var(--slider-thumb); box-shadow: var(--slider-thumb-shadow); transition: transform var(--motion-release), scale var(--motion-release); }
+.rail::after { content: ""; position: absolute; inset: 1px auto 1px 1px; width: 26px; border-radius: 50%; border: var(--slider-thumb-border); background: var(--slider-thumb); box-shadow: var(--slider-thumb-shadow); transition: transform var(--motion-release), scale var(--motion-release); }
 .switch[aria-checked="true"] .rail::before { opacity: 1; }
-.switch[aria-checked="true"] .rail::after { transform: translateX(30px); }
+.switch[aria-checked="true"] .rail::after { transform: translateX(22px); }
 .switch:active:not(:disabled) .rail::after { scale: 1.15; transition-duration: var(--time-press); }
 .switch:disabled { opacity: var(--disabled-opacity); cursor: default; }
 @media (hover: hover) { .switch:hover:not(:disabled) .rail { border-color: var(--fg); } .seg button:hover:not(:disabled, [aria-selected="true"]) { background: var(--line-sunk); } .field:hover:not(:disabled, [aria-invalid="true"]) { border-color: var(--fg); } }
@@ -250,12 +263,12 @@ svg { display: block; pointer-events: none; }
 .pan { aspect-ratio: 1; border-radius: 50%; background: var(--disc); box-shadow: var(--disc-shadow); overflow: visible; }
 .pan circle { fill: var(--slider-track); stroke: var(--line); stroke-opacity: .7; }
 .pan .dome { fill: color-mix(in srgb, var(--fg) 16%, transparent); stroke: var(--line); }
-.pan .on { fill: var(--lit); stroke: var(--ring); stroke-width: 14; stroke-opacity: .3; paint-order: stroke; }
+.pan .on { fill: var(--lit); stroke: var(--ring); stroke-width: 10; stroke-opacity: .3; paint-order: stroke; }
 
 /* ---- Tabs: the mode bar. A sunk pill, and one raised thumb that slides under the words; over it the title of the view ---- */
 .seg { position: relative; flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; max-width: 400px; padding: 4px; border-radius: var(--radius-pill); }
 .seg button { position: relative; min-height: 44px; border-radius: var(--radius-pill); font-size: var(--text-m); font-weight: var(--control-weight); }
-.seg button:active { scale: var(--press-scale); }
+.seg button:active:not(:disabled) { scale: var(--press-scale); box-shadow: var(--shadow-pressed); }
 .seg button:disabled { opacity: var(--disabled-opacity); cursor: default; }
 .thumb { position: absolute; inset: 4px auto 4px 4px; width: calc((100% - 8px) / 3); border: var(--border) solid var(--line); border-radius: var(--radius-pill); background: var(--seg-on-bg); box-shadow: var(--seg-on-shadow); transition: transform var(--time-slide) var(--ease-slide); }
 .seg:has(button:nth-of-type(2)[aria-selected="true"]) .thumb { transform: translateX(100%); }
@@ -276,23 +289,12 @@ svg { display: block; pointer-events: none; }
   .page > .seg { align-self: flex-start; width: calc(62cqw - 48px); }
 }
 
-/* ---- Sheet: it comes from the foot over a scrim; in its cell a piece of it shows, with the swatches of the palettes ---- */
+/* ---- Sheet: it comes from the foot over a scrim; in its cell a piece of it shows, with its grip ---- */
 .peek { padding: 0; justify-content: flex-end; gap: 0; }
-.peek .pan { display: none; position: absolute; left: 50%; top: -12px; width: min(86cqw, 60cqh); translate: -50% 0; }
 .scrim { position: absolute; inset: 0; background: var(--scrim); }
 .glass { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: var(--gap-wide); width: 100%; min-height: 62%; padding: 16px 14px; border-top: var(--border) solid var(--line); border-radius: var(--sheet-radius); box-shadow: var(--shadow); }
-.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; width: 100%; max-width: 240px; padding: 0 6px; }
-.swatches i { height: 28px; border-radius: 11px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); background: linear-gradient(135deg, var(--c1), var(--c2), var(--c3)); }
-.swatches i:first-child { outline: 2px solid var(--fg); outline-offset: 2px; }
-/* the app's own palettes: Sunset, Reef, Aurora */
-.swatches i:nth-child(2) { background: linear-gradient(135deg, #6a2c91, #e8457a, #ff9a4a, #ffd27a); }
-.swatches i:nth-child(3) { background: linear-gradient(135deg, #2f6fe0, #27c4c9, #f07fb0, #ff9e80); }
-.swatches i:nth-child(4) { background: linear-gradient(135deg, #1f9c8f, #5ad17a, #8a5fd6); }
-/* where the tile is high, more of the sheet shows: its two sliders */
-.mini { display: none; position: relative; width: 100%; height: var(--slider-track-size); border-radius: var(--slider-track-radius); --p: 72%; background: linear-gradient(90deg, var(--slider-fill) var(--p), var(--slider-track) var(--p)); box-shadow: var(--slider-track-shadow); }
-.mini + .mini { --p: 34%; }
-.mini::after { content: ""; position: absolute; left: calc(var(--p) - 15px); top: -9px; width: 30px; height: 30px; border-radius: 50%; border: var(--slider-thumb-border); background: var(--slider-thumb); box-shadow: var(--slider-thumb-shadow); }
-@container (min-height: 340px) { .peek .pan { display: block; } .mini { display: block; } .swatches i { height: 40px; } .glass { padding-top: 24px; } }
+@container (min-height: 340px) { .glass { min-height: 40%; } }
+.grip { width: 40px; height: 4px; border-radius: 2px; background: var(--slider-track); }
 .sheet {
   position: fixed; inset: auto 0 0; width: 100%; max-width: var(--page-width); max-height: var(--sheet-height); margin: 0 auto; padding: 16px 18px max(22px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain;
   border: var(--border) solid var(--line); border-bottom: 0; border-radius: var(--sheet-radius); box-shadow: var(--shadow);
@@ -331,7 +333,7 @@ svg { display: block; pointer-events: none; }
 .breath, .breath i { position: absolute; left: 50%; top: 0; width: var(--size); aspect-ratio: 1; border-radius: 50%; }
 .breath { translate: -50% 0; } .breath i { left: 0; }
 .breath i:first-child { border: var(--border) solid var(--line-sunk); }
-.breath i:last-child { border: 2px solid var(--ring); background: var(--disc); box-shadow: var(--disc-shadow); transform: scale(var(--at)); transition: transform var(--motion-sheet); }
+.breath i:last-child { border: 2px solid var(--ring); transform: scale(var(--at)); transition: transform var(--motion-sheet); }
 .pager output { position: absolute; inset: 0 0 42px; display: grid; place-items: center; font: italic 400 clamp(25px, 15cqh, 38px)/1 var(--font-display); white-space: nowrap; pointer-events: none; }
 .lights { display: flex; justify-content: center; align-items: center; gap: 4px; height: 46px; }
 .lights i { width: 5px; height: 5px; border-radius: 50%; background: var(--slider-track); box-shadow: 0 0 0 1px var(--line-sunk); transition: background-color var(--time-release) ease; }
@@ -340,16 +342,16 @@ svg { display: block; pointer-events: none; }
 .round .chev { translate: -2px 0; }
 .round .back { transform: rotate(135deg); translate: 2px 0; }
 
-/* ---- Field, drawn for the gallery: the sunk glass, and the number as the title of a screen ---- */
-.entry { align-self: stretch; flex: 1; display: flex; flex-direction: column; max-width: 360px; width: 100%; margin: 0 auto; }
-.entry .caption { margin: 0 0 6px 8px; }
-/* a layer of its own: when the text caret comes or goes the browser paints the glass again, and without this only a part of it, 3 steps of colour beside the rest */
-.entry .field { will-change: transform; flex: 1; min-height: 60px; padding: 0 18px; border-radius: var(--card-radius); font: 400 clamp(56px, 46cqh, 104px)/1 var(--font-display); text-align: center; }
-.hint { flex: none; margin: 8px 0 0 8px; font-size: var(--text-m); line-height: 18px; }
+/* ---- Field, drawn for the gallery: the sunk glass, as high as a finger, and in it the number as the title of a screen ---- */
+.entry { align-self: stretch; display: flex; flex-direction: column; max-width: 360px; width: 100%; margin: auto; }
+.entry .caption { margin-bottom: 6px; padding-inline-start: 6px; }
+/* a layer of its own: when the text caret comes or goes the browser paints the glass again, and without this only a part of it, 3 steps of colour beside the rest. For the same reason the text begins 18 px in, clear of the round corner */
+.entry .field { will-change: transform; flex: none; height: 48px; padding: 0 18px; font: 400 38px/1 var(--font-display); }
+.hint { flex: none; margin: 8px 0 0; padding-inline-start: 6px; font-size: var(--text-m); line-height: 18px; }
 .hint:has(+ .wrong:not([hidden])) { display: none; }
 .wrong { font-weight: 500; color: var(--alert); }
 .wrong::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: currentColor; }
-.field[aria-invalid="true"] { border: 2px solid var(--alert); padding: 0 17px; }
+.field[aria-invalid="true"] { border: 2px solid var(--alert); padding: 0 17.5px; }
 
 /* ---- Card: a need of Breathe: raised glass, the name in the title face, a line, and the time in a sunk pill ---- */
 .need { align-self: stretch; flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 12px 14px; border-radius: 18px; background: var(--surface-calm); border: var(--border) solid var(--line); box-shadow: var(--shadow); }
@@ -368,7 +370,7 @@ svg { display: block; pointer-events: none; }
 .stage .pan { position: absolute; inset: 0; width: 100%; }
 .stage circle { transition: fill var(--time-release) ease; }
 /* the pan answers: a field sounds while the toast is there */
-[data-el="toast"]:has(:popover-open) ~ .page .pan circle:nth-child(1) { fill: var(--lit); stroke: var(--ring); stroke-width: 14; stroke-opacity: .3; paint-order: stroke; }
+[data-el="toast"]:has(:popover-open) ~ .page .pan circle:nth-child(1) { fill: var(--lit); stroke: var(--ring); stroke-width: 10; stroke-opacity: .3; paint-order: stroke; }
 .ding { width: 46%; min-width: 66px; aspect-ratio: 1; border-radius: 50%; font: italic 400 clamp(24px, 13cqh, 32px)/1 var(--font-display); }
 .toast {
   position: fixed; inset: auto 0 calc(var(--foot, 0px) + 16px); width: fit-content; min-width: min(340px, 100% - 24px); max-width: calc(100% - 24px); margin: 0 auto; padding: 10px 10px 10px 22px; align-items: center; gap: 8px;
@@ -381,20 +383,16 @@ svg { display: block; pointer-events: none; }
 .said { flex: 1; font-size: var(--text-l); }
 .cross { width: 16px; height: 16px; background: linear-gradient(currentColor, currentColor) center / 100% 1.6px no-repeat, linear-gradient(currentColor, currentColor) center / 1.6px 100% no-repeat; rotate: 45deg; }
 
-/* ---- A tile of two tracks: the words are larger, and a field has its caption beside it ---- */
+/* ---- A tile of two tracks: the words are larger ---- */
 @container (min-width: 440px) {
   .more { max-width: none; }
   .more .note { font: italic 400 clamp(26px, 14cqh, 32px)/1.15 var(--font-display); }
   .need .title { font-size: clamp(56px, 36cqh, 88px); }
   .need p:not(.badge) { font-size: 20px; }
   .badge { font-size: var(--text-l); }
-  .entry { display: grid; grid-template: 1fr auto / 1fr 1.4fr; column-gap: 20px; max-width: none; }
-  .entry .caption { font-size: 44px; }
-  .entry .field { grid-area: 1 / 2 / 3 / 3; height: 100%; font-size: min(70cqh, 150px); }
-  .hint { margin-bottom: 8px; font-size: var(--text-l); }
 }
 
-@media (max-width: 379px) { .page:not(.peek) { padding-inline: 8px; } .chips { gap: 4px; } .cell { padding-inline: 5px; } }
+@media (max-width: 379px) { .page:not(.peek) { padding-inline: 8px; } .chips { gap: 4px; } }
 
 /* no spring, no slide, no sweep: fades only, as in the app */
 @media (prefers-reduced-motion: reduce) {
@@ -420,6 +418,96 @@ svg { display: block; pointer-events: none; }
 .form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block: auto; } .form-keys > .pill { padding: 0 6px; }
 .form-quiet:not(:active) { background: none; border-color: transparent; } .form-quiet:not(:active)::before { opacity: 0; } .form-quiet { text-decoration: underline 1px; text-underline-offset: 5px; } .form-keys > [aria-busy="true"] { text-decoration: underline 2px dashed; text-underline-offset: 5px; }
 @media (hover: hover) { .form-quiet:hover:not(:active, :disabled) { text-decoration-thickness: 2.5px; } }
+/* The plain set of esc: select, checkbox, radio, link, danger, search, alert, table. Glass: what one writes in is sunk, what one presses is raised, what is on is lit.
+   Danger: flat, with two lines round it. All else that one presses here is raised glass; the red is the one of a wrong value, so the two lines say it, not the red. */
+.p-ground { position: relative; }
+.p-ground > .plain { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px; font: 400 15px/1.45 var(--font); letter-spacing: 0; color: var(--fg); }
+.plain :where(p, fieldset) { margin: 0; padding: 0; border: 0; min-width: 0; font: inherit; } :where(.plain legend) { margin: 0; padding: 0; font: inherit; }
+
+.p-hint { font-size: 14px; line-height: 1.35; color: var(--fg); }
+
+/* ---- Select and search: the line of the group "Form" in components.css (label, input, error), with a sign in it ---- */
+.p-hold { isolation: isolate; position: relative; display: grid; align-items: center; }
+.p-hold > * { grid-area: 1 / 1; } .p-hold > :not(.p-in) { z-index: 3; } /* some looks lift an input that has the focus */
+.form-line > .p-hold > .p-in {  width: 100%; margin: 0; padding-inline: 16px 48px; text-align: start; text-overflow: ellipsis; -webkit-appearance: none; appearance: none; }
+.p-find { padding-inline-start: calc(16px + 26px) !important; }
+.p-lens { justify-self: start; width: 16px; height: 16px; margin: 0; margin-inline-start: 16px; pointer-events: none; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='auto'%3E%3Cpath d='M6.5 0a6.5 6.5 0 1 0 3.9 11.7l4 4 1.4-1.4-4-4A6.5 6.5 0 0 0 6.5 0zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z'/%3E%3C/svg%3E") 50% / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='auto'%3E%3Cpath d='M6.5 0a6.5 6.5 0 1 0 3.9 11.7l4 4 1.4-1.4-4-4A6.5 6.5 0 0 0 6.5 0zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z'/%3E%3C/svg%3E") 50% / contain no-repeat; }
+.p-pick { cursor: pointer; } .p-pick:disabled { cursor: default; }
+/* for the browser a select is always read only: it is not drawn so */
+.form-line > .p-hold > .p-pick:not(:disabled) { border-style: solid; } .form-line > .p-hold > .p-pick:not(:disabled, [aria-invalid="true"]) { background: var(--surface-sunk); box-shadow: var(--shadow-sunk); }
+.p-pick option { background: var(--b1); color: var(--fg); }
+.p-pick:has(option[value=""]:checked) { font-style: italic; }
+.p-open { justify-self: end; width: 14px; height: 14px; margin: 0; margin-inline-end: 17px; pointer-events: none; background: currentColor; clip-path: polygon(0 26%, 12% 14%, 50% 54%, 88% 14%, 100% 26%, 50% 80%);  } .p-pick:disabled + .p-open { opacity: .4; }
+
+.p-clear { justify-self: end; display: grid; place-items: center; width: 44px; height: 44px; margin: 0; margin-inline-end: 2px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.p-cross { width: 14px; height: 14px; background: currentColor; clip-path: polygon(12% 0, 50% 38%, 88% 0, 100% 12%, 62% 50%, 100% 88%, 88% 100%, 50% 62%, 12% 100%, 0 88%, 38% 50%, 0 12%); }
+.p-clear:active { background: var(--line-sunk); border-radius: 50%; } .p-clear:focus-visible { outline: 2px solid var(--focus); outline-offset: -5px; }
+@media (hover: hover) { .p-clear:hover:not(:active) .p-cross { scale: 1.3; } }
+
+/* ---- Checkbox and radio: the mark, and the words that can be tapped with it ---- */
+.p-set > legend { margin-bottom: 4px; }
+.p-row { position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+
+.p-row:has([data-all]) ~ .p-row { margin-inline-start: 38px; }
+.p-mark { -webkit-appearance: none; appearance: none; flex: none; display: grid; place-items: center; width: 26px; height: 26px; margin: 0; cursor: inherit; border: 1.5px solid color-mix(in srgb, var(--fg) 72%, transparent); border-radius: 9px; background: var(--surface-sunk); box-shadow: var(--slider-track-shadow); }
+.p-mark::before { content: ""; width: 16px; height: 16px; background: currentColor; clip-path: polygon(6% 54%, 20% 40%, 40% 60%, 80% 16%, 94% 30%, 40% 88%); opacity: 0; }
+.p-mark:checked { background: var(--lit); border-color: var(--lit); color: var(--on-lit); box-shadow: none; } .p-mark:checked::before { opacity: 1; }
+.p-mark[type="checkbox"]:indeterminate { background: var(--lit); border-color: var(--lit); color: var(--on-lit); box-shadow: none; } .p-mark[type="checkbox"]:indeterminate::before { opacity: 1; clip-path: inset(6px 1px); }
+.p-mark[type="radio"] { border-radius: 50%; } .p-mark[type="radio"]::before { width: 10px; height: 10px; border-radius: 50%; clip-path: none; }
+
+.p-row:active:not(:has(:disabled)) .p-mark { box-shadow: inset 0 0 0 6px color-mix(in srgb, var(--fg) 45%, transparent); }
+.p-mark:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.p-row:has(:disabled) { cursor: default; opacity: .45; } .p-mark:disabled { border-style: dashed; }
+@media (hover: hover) { .p-row:hover:not(:active, :has(:disabled)) .p-mark { border-color: var(--fg); box-shadow: 0 0 0 1.5px var(--fg); } .p-row:hover:not(:has(:disabled)) .p-words { text-decoration: underline; text-underline-offset: 4px; } }
+
+/* ---- Link ---- */
+.p-link { color: var(--accent); text-decoration: underline 1.5px; text-underline-offset: 4px; }
+.p-link:is(:visited, [data-visited]) { color: color-mix(in srgb, var(--fg) 88%, var(--b1)); } .p-link[data-visited] { text-decoration-style: dotted; text-decoration-thickness: 2px; }
+.p-alone { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.p-links { gap: 0 !important; } .p-links > p { margin-bottom: 4px !important; line-height: 1.75 !important; }
+.p-link[rel~="external"]::after { content: ""; flex: none; width: 12px; height: 12px; background: currentColor; clip-path: polygon(16% 0, 100% 0, 100% 84%, 82% 84%, 82% 31%, 13% 100%, 0 87%, 69% 18%, 16% 18%); }
+.p-link:active { text-decoration-thickness: 5px; } .p-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; } .p-link:not(.p-alone):focus-visible { outline-offset: 0; }
+@media (hover: hover) { .p-link:hover:not(:active) { text-decoration-thickness: 3px; } }
+
+/* ---- Danger: what goes away, the way back, and the act at the other side ---- */
+.p-danger { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.p-danger > p { flex: 1 0 100%; text-wrap: pretty; }
+/* side by side they stand at the two ends; with no room for that they are under each other, equally wide */
+.p-danger > button { flex: 1 1 auto; justify-content: center; width: auto; max-width: 250px; overflow-wrap: anywhere; min-height: 48px; margin: 0; padding: 0 14px; text-align: center; }
+
+.p-act { position: relative; font: 500 15px/1.2 var(--font); letter-spacing: 0; text-transform: none; cursor: pointer; color: inherit; background: none; border: 5px double var(--alert); border-radius: var(--radius-pill); }
+.p-act:active:not(:disabled) { background: var(--alert); color: var(--b1); } .p-act:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.p-act:disabled { cursor: default; opacity: .45; border-style: dotted; } .p-act[aria-busy="true"] { cursor: progress; border-style: dashed; border-width: 2px; }
+@media (hover: hover) { .p-act:hover:not(:active, :disabled) { border-style: solid; } }
+
+/* ---- Alert: each kind has a sign with a form of its own; the title says it too ---- */
+.p-alerts { gap: 8px !important; }
+.p-alert { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; align-items: start; padding: 10px 12px; border-radius: 18px; background: var(--surface-calm); border: 1px solid var(--line); }
+.p-alert > p { grid-column: 2; } .p-alert > .p-title { font: 500 15px/1.35 var(--font); letter-spacing: 0; text-transform: none; }
+.p-sign { grid-area: 1 / 1 / 3 / 2; display: block; width: 24px; height: 24px; margin: 0; fill: currentColor; stroke: none; overflow: visible;  } .p-sign path { fill: currentColor; stroke: none; }
+.p-success > .p-sign { color: var(--accent); } .p-fault { border: 2px solid var(--alert); padding: 9px 11px; } .p-fault > .p-sign { color: var(--alert); }
+
+/* ---- Table: the box is the tile. The head and the names have a ground, and the rows go under them ---- */
+.p-ground > .p-table { position: absolute; inset: 0; font: 400 15px/1.45 var(--font); letter-spacing: 0; color: var(--fg); overflow: auto; }
+/* the head and the names lie over the edge of the box, so its focus mark is drawn over all of it */
+.p-table:focus-visible { outline: 0; }
+.p-ground:has(> .p-table:focus-visible)::after { content: ""; position: absolute; z-index: 5; inset: 2px; border: calc(2px + 1px) solid var(--focus); border-radius: inherit; pointer-events: none; }
+.p-grid caption { padding: 14px 16px 8px; font: 500 15px/1.35 var(--font); letter-spacing: 0; text-transform: none; }
+.p-grid :is(th, td) { height: 44px; padding: 0 14px; font-weight: inherit; background: none; border-bottom: 1px solid color-mix(in srgb, var(--fg) 22%, transparent); }
+.p-grid :is(tbody, tfoot) tr > :first-child { padding-inline-start: 16px; background: color-mix(in srgb, var(--c2) 30%, var(--b1)); }
+.p-grid thead tr { background: color-mix(in srgb, var(--c2) 30%, var(--b1)); }
+.p-grid thead th { padding: 0; background: color-mix(in srgb, var(--c2) 30%, var(--b1)); border-bottom: 1.5px solid var(--fg); }
+.p-grid button { display: flex; align-items: center; gap: 7px; width: 100%; min-height: 44px; margin: 0; padding: 0 14px; border: 0; border-radius: 0; background: none; color: inherit; font: 500 14px/1.2 var(--font); letter-spacing: 0; text-transform: none; text-align: start; cursor: pointer; }
+.p-grid tr > :first-child button { padding-inline-start: 16px; } .p-grid [data-number] button { flex-direction: row-reverse; }
+/* two small signs: it can be sorted. One large sign: it is, and it points to where the numbers get larger */
+.p-grid button::after { content: ""; flex: none; width: 9px; height: 13px; background: currentColor; clip-path: polygon(50% 0, 100% 38%, 0 38%, 0 62%, 100% 62%, 50% 100%, 0 62%, 0 38%); opacity: .75; }
+.p-grid [aria-sort] button::after { width: 12px; height: 11px; clip-path: polygon(50% 0, 100% 100%, 0 100%); opacity: 1; } .p-grid [aria-sort="descending"] button::after { rotate: 180deg; }
+.p-grid [aria-sort] button { color: var(--accent); }
+.p-grid button:active { background: var(--line-sunk); } .p-grid button:focus-visible { outline: 2px solid var(--focus); outline-offset: -5px; }
+@media (hover: hover) { .p-grid button:hover:not(:active) { text-decoration: underline; text-underline-offset: 4px; } }
+.p-grid caption { font: italic 400 22px/1.15 var(--font-display); }
+/* on a small phone longer words of another language still have their place */
+@container (max-width: 340px) { .p-ground > .plain { padding-block: 10px; } } @container (max-width: 300px) { .p-alert { padding-block: 5px; } }
 
 /* The page itself, from roles.json. */
 body { margin: 0; background: var(--b1); color: var(--fg); font: 400 var(--text-m)/1.4 var(--font); }

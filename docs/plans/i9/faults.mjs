@@ -3,7 +3,7 @@
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const at = name => `lib/instruments/${name}`, PLACE = at('place.js'), ROWS = at('role-rows.js'), CARDS = at('task-cards.js'), FACETS = at('facets.js'), LADDER = at('ladder.js'), PAGE = 'page';
+const at = name => `lib/instruments/${name}`, PLACE = at('place.js'), ROWS = at('role-rows.js'), MAKE = at('make.js'), CARDS = at('task-cards.js'), FACETS = at('facets.js'), LADDER = at('ladder.js'), PAGE = 'page';
 export const FAULTS = [
   { name: 'a card moves away from the finger when the page gets shorter', file: PLACE, from: 'if (low > 0.5) {', to: 'if (low > 1e9) {' },
   { name: 'what closes over the finger moves it', file: PLACE, from: 'const off = topOf(el) - goal, to', to: 'const off = 0, to' },
@@ -20,8 +20,8 @@ export const FAULTS = [
   { name: 'a step of the scale is one too high', file: ROWS, from: 'on: i < at', to: 'on: i <= at' },
   { name: 'a screen reader hears no step', file: ROWS, from: "  el.setAttribute('aria-label', said(words.step", to: "  void ('aria-label', said(words.step" },
   { name: 'a step that the scale does not have is taken', file: ROWS, from: '!Number.isInteger(at) || at < 1 || at > of', to: 'false' },
-  { name: 'the event of the disclosure goes on to the app', file: ROWS, from: 'e.stopPropagation(); e.preventDefault(); //', to: 'e.preventDefault(); //' },
-  { name: 'a key is told as a hand', file: ROWS, from: 'hand = e.detail > 0', to: 'hand = true' },
+  { name: 'the event of the disclosure goes on to the app', file: MAKE, from: 'e.stopPropagation(); e.preventDefault(); //', to: 'e.preventDefault(); //' },
+  { name: 'a key is told as a hand', file: MAKE, from: 'hand = e.detail > 0', to: 'hand = true' },
   { name: 'a card that opens closes the others', file: CARDS, from: '  fold.open = on;', to: '  for (const li of fold.parentElement.parentElement.children) li.firstElementChild.open = false;\n  fold.open = on;' },
   { name: 'the app cannot refuse a card', file: CARDS, from: "if (!send(part, { phase: 'open', id, on, by })) return;", to: "send(part, { phase: 'open', id, on, by });" },
   { name: 'the warning is not a note for a screen reader', file: CARDS, from: "p.setAttribute('role', 'note'); ", to: '' },
@@ -58,7 +58,7 @@ export const FAULTS = [
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [from = 1, to = FAULTS.length] = process.argv.slice(2).map(Number), all = FAULTS.map((f, i) => [i + 1, f]).slice(from - 1, to), out = [];
-  const specOf = f => f.file === PAGE ? ['lib-handbook'] : { [CARDS]: ['lib-tasks'], [ROWS]: ['lib-tasks'], [FACETS]: ['lib-facets'], [LADDER]: ['lib-ladder'], [PLACE]: ['lib-tasks', 'lib-ladder'] }[f.file];
+  const specOf = f => f.file === PAGE ? ['lib-handbook'] : { [CARDS]: ['lib-tasks'], [ROWS]: ['lib-tasks'], [MAKE]: ['lib-tasks'], [FACETS]: ['lib-facets'], [LADDER]: ['lib-ladder'], [PLACE]: ['lib-tasks', 'lib-ladder'] }[f.file];
   const run = async () => { for (let job; (job = all.shift());) { const [n, f] = job, text = await new Promise(done => {
     const child = spawn('npx', ['playwright', 'test', ...specOf(f), '--project', 'chromium', '--workers', '1', '--max-failures', '1', '--grep-invert', '300 cards', '--output', `test-results/fault-${n}`], { cwd: fileURLToPath(new URL('../../../ui', import.meta.url)), env: { ...process.env, FAULT: String(n) } });
     let said = ''; child.stdout.on('data', d => { said += d; }); child.on('close', () => done(said));

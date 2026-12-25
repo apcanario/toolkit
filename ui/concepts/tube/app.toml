@@ -1,0 +1,7 @@
+name = "tube"
+line = "A small tube with one beam: all is wire in space, what counts is near and bright, and the rest is far."
+
+# An invented look: no app has it, so nothing in it is new beside an app.
+[new]
+modes = []
+parts = []

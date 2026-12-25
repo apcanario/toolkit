@@ -1,0 +1,14 @@
+<link rel="stylesheet" href="./lib/lib.css">
+
+<div data-part="danger" data-el="danger">
+<p data-el="text">Are you sure?</p>
+<button type="button" data-part="button" data-el="act">Yes</button>
+<button type="button" data-part="button" data-el="keep">No</button>
+</div>
+
+<script type="module">
+import './lib/button.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

@@ -1,0 +1,15 @@
+{
+  "part": "sphere-swap",
+  "source": "An app of the same person that is not public: two worlds in one place, the small ball in the corner, the 1.8 s in which they pass each other, the names at the end. New here: the way back from the middle, the two ways that do not touch, the name of the other world, the button for keys and a screen reader",
+  "elements": { "sphere-swap": "any element; it is the part, and holds two spheres. data-at: the data-value of the one that is large at the start. data-text=\"Go to {name}\": what the button says", "sphere": "two of them, each with an aria-label, and data-value for the events. Each has all that the part sphere has", "swap": "the button over the small ball", "to": "in the button: the name of the other world, seen under the small ball", "said": "an element with role=\"status\": it says which one is large, when it is there" },
+  "layout": "sphere-swap.css, the same in each look. Both spheres lie over the whole part. The small ball is at the foot on the right: a radius of 26 px, and 46 px in a part of 600 px or wider; its target is 60 and 100 px. Its name is under it, 24 px high. No name of the large ball goes there. On their way the balls take two sides, and in the middle they stand beside each other; the last names of the one that goes fade out in the first 40 % of the way, and the other ball can pass over them. A look draws the ground of the part, the name, and the focus of the button; the balls are those of its sphere",
+  "states": { "rest": "data-at: the one that is large", "on the way": "data-moving on the part; both spheres are inert; --sphere-in on each", "small": "inert on that sphere", "in front": "data-front on that sphere" },
+  "events": { "partchange": "before the change; preventDefault() keeps it from the screen. { phase: \"swap\", to, by }: to is the data-value of the one that gets large. by: hand, key. The events of the two spheres go through the part: look at phase" },
+  "calls": { "to(part, value)": "this one gets large, with no event. In the middle of a way the two turn round where they are", "large(part)": "the data-value of the one that is large, or on its way to be" },
+  "gestures": { "tap": "on the small ball: the two change. On the way: they turn back. aria-disabled=\"true\" on the button: nothing" },
+  "keys": { "Tab": "the large ball, its groups, the button", "Enter, Space": "on the button: the two change" },
+  "sets": ["aria-label on the button", "the words of to and said", "inert and data-front on the spheres", "--swap-x, --swap-y, --swap-size on the part", "the event sphereplace to each sphere"],
+  "controlled": "data-controlled: a tap and a key only send partchange; the app calls to()",
+  "front_draws": ["the ground of the part", "the name of the other world, with 4.5:1", "the focus of the button"],
+  "library_never": ["takes the data of a sphere: the app fills each of the two", "changes the turn, the nearness or the choice of a sphere", "draws the small ball in each frame when it stands"]
+}

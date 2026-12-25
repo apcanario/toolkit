@@ -125,3 +125,9 @@ el('go').addEventListener('partchange', e => {
 mount(document);
 if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 console.log('release: page ready'); // the emulator smoke waits for this line: keep it where the first screen is drawn
+{%- if look == 'rstr' %}
+
+// This look draws with a script, and by chance: data-seed="0C4F-2A19" on <html> holds one throw.
+import { start } from '../look/front.js';
+start(document);
+{%- endif %}

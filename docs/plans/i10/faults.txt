@@ -1,0 +1,151 @@
+ 1 found  an accent hides a word
+     by: a word is found without its accents, with a hyphen, with a space too few, in any order, and by one more word of the app
+ 2 found  a space too few hides a name
+     by: a word is found without its accents, with a hyphen, with a space too few, in any order, and by one more word of the app
+ 3 found  a mark leaves the accent behind its letter out
+     by: an accent that is a letter of its own is in the mark, and the words of a person are never markup
+ 4 found  one word of the search is enough
+     by: a term, its reading and its meaning, in the groups of the app; each has its own language
+ 5 found  only the first word is marked
+     by: a search hides what does not fit, marks what does, says how many, and turns off the groups with nothing; the cross gives all back
+ 6 found  a jump goes to its section with the head over it
+     by: in a page that scrolls: a tap on a group goes to its name and hides nothing; the strip says where one reads, also after a scroll by hand; the last group, which is short, comes to the top too, and its empty room goes when one scrolls away
+ 7 found  the last section does not come to the line
+     by: in a box that scrolls: a tap on a group goes to its name and hides nothing; the strip says where one reads, also after a scroll by hand; the last group, which is short, comes to the top too, and its empty room goes when one scrolls away
+ 8 found  the empty room under the list stays
+     by: in a box that scrolls: a tap on a group goes to its name and hides nothing; the strip says where one reads, also after a scroll by hand; the last group, which is short, comes to the top too, and its empty room goes when one scrolls away
+ 9 found  in a wide page from right to left a jump lands too low
+     by: glossary rtl wide page: jump
+10 found  a part that comes back is dead
+     by: glossary removed and put back: strip follows page
+11 found  the strip does not follow a scroll by hand
+     by: in a box that scrolls: a tap on a group goes to its name and hides nothing; the strip says where one reads, also after a scroll by hand; the last group, which is short, comes to the top too, and its empty room goes when one scrolls away
+12 found  a section with nothing in it is not off
+     by: a search hides what does not fit, marks what does, says how many, and turns off the groups with nothing; the cross gives all back
+13 found  the arrows stop at a name that is off
+     by: with keys: the strip is one stop, arrows go over what is off, Enter goes there; the first Escape empties the field, the second one is for what is round the part
+14 found  a jump leaves the focus on the strip
+     by: in a box that scrolls: a tap on a group goes to its name and hides nothing; the strip says where one reads, also after a scroll by hand; the last group, which is short, comes to the top too, and its empty room goes when one scrolls away
+15 found  Escape in the field goes on to what is round the part
+     by: with keys: the strip is one stop, arrows go over what is off, Enter goes there; the first Escape empties the field, the second one is for what is round the part
+16 found  what one reads is the term above it
+     by: from A to Z: the same terms under their letters, those with a reading under the letter of the reading; what a person reads stays where it is
+17 found  nothing found is not said
+     by: nothing found is said, with a way back to all
+18 found  a term with a reading stands under its own first sign
+     by: from A to Z: the same terms under their letters, those with a reading under the letter of the reading; what a person reads stays where it is
+19 found  the other order goes to the start of the list
+     by: from A to Z: the same terms under their letters, those with a reading under the letter of the reading; what a person reads stays where it is
+20 found  new data forget the search
+     by: the app: it can refuse, it shows a term that a search hides, and new data in another language keep the search, the order and the place
+21 found  the listener that brings new data loses the search
+     by: glossary listener fills on find
+22 found  the focus goes with the old list
+     by: glossary refill keeps focus in list
+23 found  the letters of Swedish are lost
+     by: swedish letters
+24 found  new data forget the place
+     by: the app: it can refuse, it shows a term that a search hides, and new data in another language keep the search, the order and the place
+25 found  a refused word stays in the field
+     by: the app: it can refuse, it shows a term that a search hides, and new data in another language keep the search, the order and the place
+26 found  a term has no language of its own
+     by: a term, its reading and its meaning, in the groups of the app; each has its own language
+27 found  a term that a search hides cannot be shown
+     by: the app: it can refuse, it shows a term that a search hides, and new data in another language keep the search, the order and the place
+28 found  two terms can have one id
+     by: no groups: the letters are the strip and there is no choice of order; a sign that is no letter comes last; data that do not fit are named
+29 found  the large view goes through all signs, not through what was found
+     by: a search looks in names, meanings and in what one sees; the large view goes through what is left; nothing found is said
+30 found  closed, the focus is on the sign that was opened first
+     by: a tap opens the large view: next goes on over the groups, back at the left of it; at an end the button is off and keeps the focus; closed, the focus is on the sign that one saw last, and that one is in view
+31 found  the last sign goes on to nothing
+     by: a tap opens the large view: next goes on over the groups, back at the left of it; at an end the button is off and keeps the focus; closed, the focus is on the sign that one saw last, and that one is in view
+32 found  what one sees is not looked for
+     by: a search looks in names, meanings and in what one sees; the large view goes through what is left; nothing found is said
+33 found  a finger brings the wrong one
+     by: a finger to the left brings the next one, to the right the one before; a short way, a way down and a second finger bring nothing
+34 found  a finger that goes down brings the next one
+     by: a finger to the left brings the next one, to the right the one before; a short way, a way down and a second finger bring nothing
+35 found  two fingers bring the next one
+     by: a finger to the left brings the next one, to the right the one before; a short way, a way down and a second finger bring nothing
+36 found  all pictures are loaded at once
+     by: no picture is loaded before it comes near, and the next one is there before the tap
+37 found  the next picture is not there before the tap
+     by: no picture is loaded before it comes near, and the next one is there before the tap
+38 found  the pictures of a sign have no order for a screen reader
+     by: a tap opens the large view: next goes on over the groups, back at the left of it; at an end the button is off and keeps the focus; closed, the focus is on the sign that one saw last, and that one is in view
+39 found  in another language the large view closes
+     by: the app: it refuses, it opens a sign that an address names, and new data in another language keep the sign that is open; data that do not fit are named
+40 found  a press that began in the window closes it
+     by: drag stage at the first sign, to the right, released outside
+41 found  a window opens where nobody sees it
+     by: listener removes the part at open
+42 found  a sign that has the focus is under the head
+     by: picture-dictionary no obscured focus on shift tab
+43 found  on a page at 400 % there is no picture
+     by: 320x256 picture in the large view
+44 found  down goes to the first of the next line
+     by: with keys: arrows go over the pictures as one sees them, Enter opens, arrows go on in the large view, Escape closes
+45 found  a long meaning moves the buttons
+     by: at 320 px and with long words nothing is wider than the page, each target has 44 px or more; on a phone on its side the picture keeps half of the screen
+46 found  the player is there before the tap
+     by: first a still picture of the page itself, and the words that say so; nothing is asked of another host, also not by a hand that is near or by the focus; the tap brings the film into the same place
+47 found  the host is asked for a connection when the page opens
+     by: first a still picture of the page itself, and the words that say so; nothing is asked of another host, also not by a hand that is near or by the focus; the tap brings the film into the same place
+48 found  a still of another host loads
+     by: a still of another host is refused, for it would load before a tap; so is an address that is no film
+49 found  with no network the place goes
+     by: first a still picture of the page itself, and the words that say so; nothing is asked of another host, also not by a hand that is near or by the focus; the tap brings the film into the same place
+50 found  no network is not said
+     by: with no network the place keeps its size, the words say so and the text is there; when the network is back the words say that, and nothing plays by itself
+51 found  the film plays by itself when the network is back
+     by: with no network the place keeps its size, the words say so and the text is there; when the network is back the words say that, and nothing plays by itself
+52 found  a player that does not answer is waited for for ever
+     by: a player that does not answer: after some seconds the words say so, and the still is there again
+53 found  two films play at the same time
+     by: one film at a time: the second one stops the first; new words in another language stop nothing
+54 found  a film that comes back into the page plays by itself
+     by: put back plays by itself
+55 found  the text of the film before stays
+     by: text of the former film
+56 found  words in another language stop the film
+     by: one film at a time: the second one stops the first; new words in another language stop nothing
+57 found  after Stop the focus is nowhere
+     by: first a still picture of the page itself, and the words that say so; nothing is asked of another host, also not by a hand that is near or by the focus; the tap brings the film into the same place
+58 found  the text moves when the words change
+     by: first a still picture of the page itself, and the words that say so; nothing is asked of another host, also not by a hand that is near or by the focus; the tap brings the film into the same place
+59 found  lang of the page stays
+     by: a tap changes all words at once, those in attributes too, and `lang`; each button has its own name in its own language; a screen reader hears it in the new one
+60 found  nothing holds the place
+     by: in a box that scrolls the line that a person reads stays where it is, there and back; at the start of the page one stays at the start
+61 found  the line that is half gone is held
+     by: in a box that scrolls the line that a person reads stays where it is, there and back; at the start of the page one stays at the start
+62 found  what is under the bar is taken for the line
+     by: sticky site header with h1, switch in a fixed bar at the foot
+63 found  a bar that stands still is taken for the line
+     by: sticky nav at the side, switch in sticky bar
+64 found  the outer box is brought back before the inner one
+     by: nested scroll boxes
+65 found  the second switch says the old language
+     by: two switches on one page
+66 found  the browser is kept from holding a place for ever
+     by: overflow-anchor after two quick changes
+67 found  nodes that are drawn again are not found
+     by: nodes with no id, drawn again: the same place in the structure is held
+68 found  a switch in the text goes away from the finger
+     by: a switch that goes with the text stays under the finger
+69 found  a word that is missing has the wrong language
+     by: a word that a language does not have stays in the one that has it, and says in which; it goes when the language has it
+70 found  a screen reader hears the new words with the old voice
+     by: a tap changes all words at once, those in attributes too, and `lang`; each button has its own name in its own language; a screen reader hears it in the new one
+71 found  words that come late change the page although another language was tapped
+     by: words that come later: the page stays whole in the old language until they are here; when they do not come it stays there and says so; the last tap wins
+72 found  the switch says the new language before the words are here
+     by: words that come later: the page stays whole in the old language until they are here; when they do not come it stays there and says so; the last tap wins
+73 found  a word is markup
+     by: words go into words: markup in a word is text, a link keeps its place in a sentence, an address is no attribute for words
+74 found  an address goes in as a word
+     by: words go into words: markup in a word is text, a link keeps its place in a sentence, an address is no attribute for words
+75 found  the languages have no voice of their own
+     by: a tap changes all words at once, those in attributes too, and `lang`; each button has its own name in its own language; a screen reader hears it in the new one
+75 of 75 found

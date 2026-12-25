@@ -1,0 +1,4 @@
+/* fantasy, the two balls: the small one is the same globe, far off on the sheet. Its name stands under it on a slip of paper with the line of the press.
+   From the parts of this look: ../components.css, "A plate", the focus of a plate; the ball: sphere.css (the names). */
+.swp-to { padding: 0 6px; background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); font: 500 15.500px/20px var(--face); }
+.swp-go:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; } .swp-go:active > .swp-to { background: var(--sunk); box-shadow: inset 0 0 0 2px var(--line); }

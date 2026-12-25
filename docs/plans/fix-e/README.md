@@ -80,6 +80,19 @@ In px, on the board at 390 px: the first of the controls in question in each til
 - **More than 48 px:** the bars of minimal (56) and the number of rcl (64), because the large word and the thin number are what these looks are; the field of minimal (54), so that its number does not touch the frame of the focus; Save in portfolio and ram (56), as the review says.
 - **rcl:** the globe is 39 px and not 48, because a disc of 40 to 96 px beside a slider looks like its handle (`ui/front-check.md`, "Pictures").
 
+## The four looks that came with TRAIN-4
+
+Measured in the same way after the merge, not changed: they were no part of this row, and Pedro approved their pictures. No target is under 44 px.
+
+| Look | Right | Larger than the size of this row (target, px) |
+|---|---|---|
+| rstr | all | none |
+| fantasy | all others | choice, the three arches: 52 x 114 |
+| scifi (rings) | all others | Save: 152 x 152, the whole ring; choice, the dial: 50 x 83; number field: 102 x 62; slider: 63 high |
+| tube | all others | choice, the three plates: 53 x 106; slider: 93 high; number field: 131 x 85; Save: 128 x 66 |
+
+The choices of fantasy and tube are what the review called too large in the other looks. In scifi and tube the large slider, field and Save are the drawing itself, so a smaller one needs a new idea and not only a size.
+
 ## The checks
 
 On commit `2bd112e`; after it only this section came.
@@ -89,4 +102,4 @@ On commit `2bd112e`; after it only this section came.
 - All browser tests in Chromium but the speed: 1076 passed, 12 skipped, none red.
 - **Not proven here: the speed at CPU 6x.** The cloud machine was too slow to judge (1.55 to 2.2 times; the most is 1.5). In turns with `main` on that machine, three rounds of 98 changes of look: median 104, 106 and 107 ms on `main`, 109, 98 and 96 ms here, corrected for the machine. The worst single change was over 200 ms on both sides.
 - **Not proven here: WebKit.** CI must say it.
-- The row ends with the commit that adds this section.
+- After the merge of TRAIN-4 (`18bdd584`): front check 0 faults in 16 looks, 65 known; nothing goes out of its tile in 15 looks, two modes and 8 sizes from 320 to 1920 px. The copies of the looks in `template/` are written again (`template/carry.py`).

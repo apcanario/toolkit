@@ -1,7 +1,7 @@
-/* scifi, the radar: rings of light in the air, with a scale at the rim. A diamond runs in each ring with its beam behind it, and the brackets in the colour of the signal lock on one that sounds. A mark is an open diamond, and one that is on is full, with its beam to the middle.
-   From the parts of this look: ../components.css, "Slider" (the ring, its ticks, the grip with its diamond), "Three panes" (the lock), "Switch" (the diamond on the key). */
+/* scifi, the radar: one turn is one bar, one ring is one voice. A dot is white and draws a heavy arc behind it; when it sounds, a red ring closes on it. The hand of the clock is red. A mark is a small ring: open is off, heavy with a core and a white line to the middle is on.
+   From the parts of this look: ../components.css, "a lamp" (open and closed), "Tabs" (the ring of a day with its ticks). */
 .ink { position: absolute; inset: 0; width: 100%; height: 100%; }
-.mk { border: 0; background: none; } .mk::before { content: ""; position: absolute; inset: 7px; rotate: 45deg; border: 1.5px solid var(--faint); background: var(--air); }
-.mk[aria-pressed="true"]::before { inset: 5px; border-color: var(--words); background: var(--words); }
-.mk:focus-visible { outline: 2px solid var(--words); outline-offset: 0; }
+.mk { border: 0; background: none; } .mk::before { content: ""; position: absolute; inset: 3px; border-radius: 50%; border: 2px solid var(--rest); background: var(--air); mask: conic-gradient(from 12deg, #000 156deg, transparent 0 180deg, #000 0 336deg, transparent 0); }
+.mk[aria-pressed="true"]::before { inset: 3px; border: 4px solid var(--live); background: radial-gradient(circle, var(--hi) 3px, var(--air) 3.500px); mask: none; box-shadow: 0 0 9px 1px var(--halo); }
+.mk:focus-visible { outline: 2px solid var(--hi); outline-offset: -3px; border-radius: 50%; }
 .air[aria-disabled="true"] { opacity: .45; }

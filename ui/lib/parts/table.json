@@ -1,0 +1,15 @@
+{
+  "part": "table",
+  "group": "form",
+  "elements": {"table": "the box that scrolls; it is the part", "grid": "a native table in it"},
+  "inside": {"caption": "the name of the table", "thead th[scope=\"col\"]": "a head. With a button in it the column can be sorted", "tbody th[scope=\"row\"]": "the first cell of a row: its name", "[data-number]": "on the head and the cells of a column of numbers: they stand at the right", "[data-value]": "optional: what a cell is sorted by, when its words are no number or have another order", "tfoot": "optional: a sum. It is not sorted"},
+  "states": {"rest": "", "sorted up": "th[aria-sort=\"ascending\"]", "sorted down": "th[aria-sort=\"descending\"]", "hover": "th button:hover", "focus": "th button:focus-visible", "pressed": "th button:active", "focus of the box": ":focus-visible"},
+  "events": {"click": "native", "partchange": "{column, order}, before the rows move. preventDefault() leaves the order to the app: for rows that are not all in the page"},
+  "keys": {"the arrows": "scroll the box when it has the focus (native)", "Enter, Space": "sort by this column; a second time turns the order (native)"},
+  "layout": "table.css, one for all looks: the box scrolls and not the page, the head stays on top, the first column stays at its side, numbers stand at the right. The box needs a height, or the page scrolls and the head goes with it",
+  "at_360": "nothing is left out and nothing is folded: the names stay, and the other columns go under them",
+  "sets": ["tabindex 0, role region and the name on the box", "aria-sort on the heads", "the order of the rows"],
+  "controlled": "the app writes aria-sort and the rows",
+  "front_draws": ["a ground for the head and for the first column: the rows go under them", "which column is sorted, and which way, without colour", "a line between the rows, or air", "a head with a button: 44 px high", "a focus mark with 3:1 against the ground", "text at 4.5:1"],
+  "library_never": ["reads a date or a unit out of the words: write data-value", "hides a column", "sorts a table with cells over two rows or columns"]
+}

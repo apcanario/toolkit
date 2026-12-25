@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three directions for fantasy</title>
+<link rel="icon" href="data:,">
+<style>
+@@CSS@@
+</style>
+</head>
+<body>
+<header>
+  <h1>Pick 1, 2 or 3</h1>
+  <p>Three new directions for the look fantasy. Nothing is built before you pick.</p>
+  <nav class="picks" aria-label="The three directions">
+    <a href="#d1"><img src="@@SHOT1@@" alt="" width="173" height="224"><b>1</b> Worn iron</a>
+    <a href="#d2"><img src="@@SHOT2@@" alt="" width="173" height="224"><b>2</b> Leaded glass</a>
+    <a href="#d3"><img src="@@SHOT3@@" alt="" width="173" height="224"><b>3</b> Cut paper</a>
+  </nav>
+  <p class="mine"><b>I would take @@PICK@@</p>
+  <p>All parts work. Press, turn, slide and type.</p>
+</header>
+<div id="bar" role="toolbar" aria-label="View">
+  <a href="#d1" aria-label="Direction 1">1</a><a href="#d2" aria-label="Direction 2">2</a><a href="#d3" aria-label="Direction 3">3</a>
+  <button id="mode" aria-pressed="false">Day</button><button id="grey" aria-pressed="false">Grey</button><button id="nopic" aria-pressed="false">No figures</button>
+</div>
+<main>
+@@DIRECTIONS@@
+<section class="card">
+  <h2>Side by side</h2>
+  <div class="wrap" tabindex="0" role="region" aria-label="Table"><table>
+    <thead><tr><td></td><th scope="col">1 Iron</th><th scope="col">2 Glass</th><th scope="col">3 Paper</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Three surfaces in grey, by day</th><td>leather, iron, parchment</td><td>plaster, lead, glass</td><td>sheet, card, tissue</td></tr>
+      <tr><th scope="row">Pressed</th><td>a dent under the finger</td><td>the pane goes in and gets dark</td><td>the card lies flat, no shadow</td></tr>
+      <tr><th scope="row">Focus</th><td>a gilded edge</td><td>a strip of white glass</td><td>a red sheet behind it</td></tr>
+      <tr><th scope="row">On</th><td>fire behind the iron</td><td>sun or candle behind the pane</td><td>a lamp behind the tissue</td></tr>
+      <tr><th scope="row">Cost of all parts</th><td>large</td><td>medium</td><td>medium</td></tr>
+    </tbody></table></div>
+</section>
+</main>
+<footer><p>@@FOOT@@</p></footer>
+<script>
+@@JS@@
+const root = document.documentElement, flip = (id, name) => { const b = document.getElementById(id); b.addEventListener('click', () => b.setAttribute('aria-pressed', root.classList.toggle(name))); };
+flip('mode', 'day'); flip('grey', 'grey'); flip('nopic', 'nopic');
+</script>
+</body>
+</html>

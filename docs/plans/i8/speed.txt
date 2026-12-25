@@ -1,0 +1,27 @@
+node docs/plans/i8/speed.mjs, 24 December 2026, alone on a machine with 4 cores and no graphics card; 360 by 560 px, three dots for a pixel, the processor six times slower.
+I7 is the commit 846fadc. The looks are dark. The numbers of one look differ from run to run: esc three times gave 44, 30, 26 for I7 and 34, 29, 30 for now.
+The aim of 60 is not reached with no graphics card. The brake draws less before a frame is dropped; on the way of the swap it starts at step 2.
+
+frames in a second   3,000 points: I7, now   60 points and 200 arcs   the swap of two of them
+esc            44   34     45     24
+ram            41   41     32     21
+wado           47   41     24     21
+rdr            38   46     48     28
+academy        46   46     46     22
+rstr           42   46     31     15
+rlx            53   54     35     33
+grv            51   47     28     17
+portfolio      46   49     31     14
+rcl            57   52     35     22
+minimal        51   49     26     17
+fantasy        30   39     23     14
+scifi          33   35     48     18
+eightbit       39   42     43     24
+
+After the print of rstr, the windows of eightbit and the size that a ball remembers (four looks again, eightbit three times):
+rstr           50   47     25     14
+eightbit       46   26     45     22
+eightbit       39   32     36     22
+eightbit       35   45     34     24
+portfolio      45   43     25     18
+esc            50   40     37     28

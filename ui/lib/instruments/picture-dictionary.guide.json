@@ -1,0 +1,26 @@
+{
+  "part": "picture-dictionary",
+  "is": "Finds a sign by how it looks: small pictures in groups, a search, and a large view with back and next.",
+  "use_when": [
+    {"say": "a person saw a sign and wants to know its name and what it means", "seen": "wado-ryu site/index.html: WkfGesturesView, 64 pictures of the gestures of a referee with their names, at 5b5b03a"},
+    {"say": "a person learns a set of signs one after the other", "seen": "docs/plans/i10/cases.md, Picture dictionary: a tap on a picture does nothing, and there is no way from one to the next"},
+    {"say": "a sign is a movement, and two or three pictures show it", "seen": "wado-ryu site/index.html: WKF_GESTURES, names with (1/2) and (2/2), at 5b5b03a"}
+  ],
+  "not_when": [
+    {"say": "a person has the word and wants its meaning", "instead": "glossary", "why": "a word is found by letters, and a list of words is quicker to read than pictures"},
+    {"say": "the pictures are photos that one looks at for pleasure", "instead": "none", "why": "a gallery has no names, no groups and no search. The library does not have one"},
+    {"say": "one picks one of the pictures, and it stays chosen", "instead": "choice", "why": "here a tap shows a sign and chooses nothing"},
+    {"say": "it is one set of three to seven pictures in their order", "instead": "pager", "why": "a search and groups are too much for what one sees with some taps"},
+    {"say": "the sign is a movement that three pictures do not show", "instead": "film", "why": "a person cannot see from still pictures how quick it is, and where it stops"}
+  ],
+  "app_gives": ["the pictures as files of its own, square or higher than wide, drawn for a light ground", "for each sign its name, what it means, and what one sees in some plain words", "the groups in an order that a person expects", "a name for the dictionary (aria-label), and the words in the language of the page", "an address for a sign, when a person must be able to send it: the app reads it and shows the sign"],
+  "words": ["what one sees is for a person who does not know the sign: two bars, the upper one to the left", "a name is one to three words", "the hint says how to search: say what you see"],
+  "examples": [
+    {"name": "marks on a trail", "good": true, "markup": "picture-dictionary.trail.html", "why": "six marks that one meets outside with no word beside them, and one of them has two pictures. It works when it is copied"},
+    {"name": "pictures that are the same", "good": false, "markup": "picture-dictionary.bad-letters.html", "why": "a picture of a letter is a letter: one types it and does not look for it"}
+  ],
+  "access": ["each picture is a button with its name, and how many pictures it has is said", "in the large view a screen reader hears the name, what it means and which one of how many, each time that it changes", "what one sees is the text of the large picture", "the focus goes into the large view and comes back to the sign that one saw last", "not tested: a person who uses it with a screen reader"],
+  "limits": ["little use yet: one public app has the case, with code of its own. So it is a trial", "it finds by words, not by a drawing or a photo of the sign", "one to four pictures for a sign: they stand side by side", "up to 300 signs", "the looks are not tested from right to left"],
+  "related": ["glossary", "pager", "card"],
+  "status": {"state": "trial", "since": "0e99c2b", "reviewed": null}
+}

@@ -1,0 +1,6 @@
+/* scifi, the two balls: round the small one stand two thin arcs, and they close under a finger. Its name is under it.
+   From the parts of this look: ../components.css, "a held word" (two arcs that stand apart); the ball: sphere.css. */
+.swp-to { padding: 0 5px; background: color-mix(in srgb, var(--air) 86%, transparent); color: var(--hi); font: 500 12.500px/20px var(--face); }
+.swp-go { border-radius: 0; } .swp-go::before { content: ""; position: absolute; inset: 0; border: 1.8px solid; border-color: transparent var(--rest); border-radius: 50%; pointer-events: none; transition: border-color var(--near); }
+@media (hover: hover) { .swp-go:hover::before { border-color: var(--rest); } } .swp-go:active::before { border-color: var(--live); } .swp-go:focus-visible { outline: 2px solid var(--hi); outline-offset: 2px; }
+.swp[data-moving] > .swp-go::before { opacity: 0; } @media (prefers-reduced-motion: reduce) { .swp-go::before { transition: none; } }

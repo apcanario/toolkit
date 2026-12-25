@@ -51,7 +51,7 @@ def page() -> str:
             groups.append(f'<div role="group" aria-label="{title}, {group}"><h3>{group}</h3><div class="row">{"".join(cells)}</div></div>')
         sections.append(f'<section class="{part}" id="{part}"><h2>{title}</h2>{"".join(groups)}</section>')
     data = json.dumps(sheets, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    script.append(f"const LOOKS = {{ {', '.join(names)} }};\n" + (HERE / "page.js").read_text("utf-8"))
+    script.append(f"const LOOKS = {{ {', '.join(names)} }};\n" + (HERE / "page.js").read_text("utf-8") + board.page_fronts(UI))
     fill = {"css": (HERE / "page.css").read_text("utf-8").strip(), "faces": "\n".join(head), "body": "\n".join(sections), "sheets": data, "script": "'use strict';\n{\n" + "\n".join(script) + "\n}"}
     return re.sub(r"\{\{(\w+)\}\}", lambda m: fill[m[1]], (HERE / "page.template").read_text("utf-8"))
 

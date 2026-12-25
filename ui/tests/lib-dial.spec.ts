@@ -199,6 +199,28 @@ test('the wheel turns the one that has the focus, a fiftieth or a step; over ano
   expect([await page.evaluate(() => scrollY), await value(page, 1), (await told(page)).every(t => t.by === 'wheel')]).toEqual([0, 40, true]);
 });
 
+test('data-plain: the first px counts, there is no fine drag, and a tap or two change nothing; data-way="surface": the way is the height of the surface', async ({ page }) => {
+  const plain = (html: string, more = '') => html.replace('data-part="dial"', `data-part="dial" data-plain ${more}`);
+  await open(page, [plain(DIAL), plain(DIAL, 'data-way="surface"'), plain(NUMBER)]);
+  /** dragValue() of groovebox, src/ui/logic.ts, with a step of 1 */
+  const drag = (start: number, up: number, min: number, max: number, span: number) => Math.max(min, Math.min(max, min + Math.round(start - min + up / span * (max - min))));
+  for (const i of [0, 1]) {
+    const s = await surface(page, i), start = await value(page, i), way = i ? s.h : 220;
+    await page.mouse.move(s.x, s.y); await page.mouse.down();
+    for (const [aside, up] of [[0, 1], [0, 3], [100, 40], [100, 120], [0, 400], [200, -30]]) { await page.mouse.move(s.x + aside, s.y - up); expect(await value(page, i), `part ${i}, ${up} px`).toBe(drag(start, up, 0, 100, way)); }
+    await page.mouse.up();
+    expect((await told(page)).every(t => !t.fine)).toBe(true);
+    const was = await value(page, i);
+    await clear(page);
+    for (let n = 0; n < 2; n++) { await page.mouse.move(s.x, s.y); await page.mouse.down(); await page.mouse.up(); }
+    expect(await told(page), 'two taps').toEqual([]);
+    expect(await value(page, i)).toBe(was);
+  }
+  const n = await surface(page, 2);
+  await page.mouse.move(n.x, n.y); await page.mouse.down(); await page.mouse.up();
+  expect(await page.evaluate(() => (window as any).root.activeElement.matches('[data-el="input"][type="number"]')), 'a tap types nothing').toBe(false);
+});
+
 test('names: a slider, a number with its unit, a meter; their words; the change of a screen reader', async ({ page }) => {
   await open(page, [DIAL, NUMBER, FADER]);
   await expect(page.getByRole('slider', { name: 'Tone' })).toHaveAttribute('aria-valuetext', '40 %');
@@ -262,6 +284,23 @@ test.describe('touch', () => {
     await f.move(2, { x: b.x, y: b.y - 20 });
     await expect.poll(() => value(page, 1)).toBeGreaterThan(was);
     await f.up(2); await f.up(3);
+  });
+  test('data-last: a second finger on the same one takes it from the value that it has; the first one does nothing more, and its lift ends nothing', async ({ page }) => {
+    await open(page, [DIAL.replace('data-part="dial"', 'data-part="dial" data-plain data-last')]);
+    const h = await hand(page), s = await surface(page), start = await value(page);
+    await h.down(1, s); await h.move(1, { x: s.x, y: s.y - 22 });
+    await expect.poll(() => value(page)).toBe(start + 10);
+    await h.down(2, { x: s.x + 20, y: s.y });
+    expect(await ends(page), 'the drag of the first is done').toEqual([start + 10]);
+    await h.move(1, { x: s.x, y: s.y - 110 });
+    await page.waitForTimeout(100);
+    expect(await value(page), 'the first').toBe(start + 10);
+    await h.move(2, { x: s.x + 20, y: s.y - 44 });
+    await expect.poll(() => value(page), 'the second').toBe(start + 30);
+    await h.up(1); await h.move(2, { x: s.x + 20, y: s.y - 22 });
+    await expect.poll(() => value(page), 'after the lift of the first').toBe(start + 20);
+    await h.up(2);
+    expect(await ends(page)).toEqual([start + 10, start + 20]);
   });
   test('a drag does not scroll the page, also out of the control; beside it the page scrolls; two taps of a finger give the standard value', async ({ page }) => {
     await open(page, [DIAL]);

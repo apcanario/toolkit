@@ -8,6 +8,7 @@ python3 ui/front-check-live.py <folder>                # <name>-live.html: all p
 node ui/front-check.mjs ui/fronts/<name>...            # exit 0: no fault, 1: faults, 2: it could not run
 node ui/front-check.mjs ui/fronts/rdr --part tabs,row  # while you draw: two parts, some seconds; the tiles of the form too: --part text-field
 node ui/front-check.mjs ui/fronts/* --json
+node ui/front-check.mjs ui/fronts/rstr --seed 51       # a look that throws by chance: another throw than the usual 0C4F-2A19
 cd ui && npx playwright test front-check               # the check itself: a planted fault for each rule
 ```
 
@@ -31,7 +32,7 @@ A line is: look, part, mode, state, rule, element, reason. Your look is also com
 |---|---|---|
 | `state` | a state of the contract looks as at rest; a hidden thing shows; an open sheet has no backdrop | under 12 pixels of the control change |
 | `contrast` | words under 4.5:1, or 3:1 from 24 px (18.7 px bold); a drawing in a button with no words, the mark of a switch or a summary, a slider, or the edge of a field under 3:1 | pixels: the ink of the words against what is behind them, at the worst tenth of the line, so a gradient, a picture and an opacity count |
-| `focus` | no mark, or less than 64 pixels of it at 3:1; **the frame cuts through a word**: a line of 8 pixels or more stands in the letters, of the control itself or beside it | pixels, also on the chosen one. For the cut: the page with no words, with the focus and without it. A ground behind the whole word is no cut. The day, month or year of a date that has the focus gets a ground of the browser: it is not judged |
+| `focus` | no mark, or less than 64 pixels of it at 3:1; **the frame cuts through a word**: a line of 8 pixels or more stands in the letters, of the control itself or beside it | pixels, also on the chosen one. For the cut: the page with no words, with the focus and without it. A ground behind the whole word is no cut. The day, month or year of a date that has the focus gets a ground of the browser: it is not judged. Also not judged: a word that the edge of a scrolled box cuts, and the space beside a word |
 | `press` | a press moves another target, changes its size by more than 1 px, hides it or shows it. Its own button may move | the boxes of all other controls of the tile, before and while it is held, also on the chosen one |
 | `picture` | more than three pictures of a look say nothing; a picture is in a control; a drawing looks like a control and is none | below, "Pictures" |
 | `order` | High stands left of Low, back is right of next, a button stands over the main one, a slider rises to the left | the middles of the controls at five widths (a sheet and a note at two), against the line `order` of the contract; for a slider two taps |
@@ -39,6 +40,7 @@ A line is: look, part, mode, state, rule, element, reason. Your look is also com
 | `mode` | light and dark are the same picture | pixels of the tile, and of the open sheet or note |
 | `motion` | with reduced motion something moves: all but opacity, colours and shadows | the transitions and animations that the browser starts in each state |
 | `fit` | words are cut or lie on each other, a control leaves its tile, a long sheet does not scroll, a note covers `--foot`, the field moves when its error shows | boxes at screens of 320, 360, 390, 1000 and 1920 px, in the tiles of the board |
+| `mark size` | the mark of a checkbox or a radio is not 24 to 28 px | its box |
 | `missing` | a file, a part, or an element of a part is not there, `components.css` is empty, or nobody sees the words of the part | the markup against `lib/parts/<part>.html`; the last one not for a folder from outside without `--all` |
 | `markup words` | the markup has words of its own | |
 | `root selector`, `import`, `k- name`, `network` | `:root`, `html`, `body`; `@import` or a file outside the folder; a name of the old kit; a request | the files, and each request of the page |
@@ -72,6 +74,12 @@ An instrument that a look does not draw is a note and no fault.
 **WebKit.** One run by day. A fault that Chromium has too is told one time; the others begin with "in WebKit". Not looked at there: hover and pressed, less motion, and the exact contrast of words (only words that nobody can read). What it found first, in WebKitGTK 2.52: a rule like `.box:has(.error:not([hidden])) .hint` does not follow the change there, so the hint and the error lie on each other. `.box:has(> .error:not([hidden])) .hint` and `.hint:has(+ .error:not([hidden]))` do. With no WebKit on the machine the check says so and goes on. `docs/plans/ds-4/webkitgtk.mjs` runs it in the WebKit of Ubuntu.
 
 **The parts beside the board** (`ui/lib/README.md`): tick-row, edit-list and so on, the forms `slider-ticks` and `halo`, and the instruments bands and breath-ring. A look can leave one out, and then it is not looked at. Their tiles are 288 to 595 px wide. The list and the heights: `BESIDE` in `front-check.mjs`. scenes is a canvas and is not here.
+
+**The parts of a form** (select, checkbox, radio, link, danger, search, alert, table) stand in a tile over the whole width of a phone, and are drawn in `components.css` or in `plain.css` beside it. What the rules above ask of them more:
+- `state`: on, off and some of them are three pictures in grey. The four signs of an alert have four forms. The act of a danger has another edge, corner or shadow than the way back. A link in a text has a line under it, one that leaves the site has a sign, and there is a rule for `:visited`: a browser does not say if it is drawn, so the check looks at `[data-visited]`.
+- `fit`: the act of a danger stands 12 px or more after the way back. In a table the head and the first column stay when the box scrolls, no row shows through them, and numbers stand at the right.
+- `hit size`: the words of a checkbox count as its place, and a link in a text has the height of its line.
+- It does not see the open list of a select: that is the browser's.
 
 **Same on purpose.** A state that a look does not draw has a line in `app.toml`. The key is part and state, or part and `mode`. A focus mark cannot be left out. A line that nothing needs is a fault.
 

@@ -23,7 +23,7 @@ export async function settle(page) {
   await page.setViewportSize({ width: PHONE.viewport.width, height: PHONE.viewport.height });
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
   await page.setViewportSize({ width: PHONE.viewport.width, height });
-  await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+  await page.evaluate(() => new Promise(r => { requestAnimationFrame(() => requestAnimationFrame(r)); setTimeout(r, 250); }));
 }
 
 /** The Playwright config. Its folder is design/; the pictures are in approved/ beside it. */

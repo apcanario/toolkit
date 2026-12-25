@@ -1,0 +1,23 @@
+{
+  "part": "line-in-place",
+  "is": "One found line of a long record with its lines round it, and a button that brings more while it stays in view.",
+  "use_when": [
+    { "say": "a search finds one line of a log, minutes or a talk, and the line alone says too little", "seen": "docs/plans/i11/cases.md, line in place 1: one line that says too little" },
+    { "say": "more must come over the line and under it, and the eye must not lose it", "seen": "docs/plans/i11/cases.md, line in place 2: the line that is pushed down" }
+  ],
+  "not_when": [
+    { "say": "the whole text is short", "instead": "none", "why": "show all of it, and scroll to the line" },
+    { "say": "a person goes on page by page", "instead": "pager", "why": "here there is one line that counts, and no place in an order" },
+    { "say": "the line is one thing of a list, and opens to show more of itself", "instead": "disclosure", "why": "what comes here is what stands round it" }
+  ],
+  "app_gives": ["the line and those round it, as many on each side as it is asked for", "if the first and the last line of the record are among them", "who and when, for each line", "the words of the button, with the name of the record: More of the log"],
+  "words": ["a line is as it was written, with its own breaks", "who and when are short: 1931-02-11, Rui", "the button says of what there is more"],
+  "examples": [
+    { "name": "the log of a lighthouse", "good": true, "markup": "line-in-place.log.html", "why": "sixty lines and a box with a height; the found line begins in the middle" },
+    { "name": "a note of three lines", "good": false, "markup": "line-in-place.bad-note.html", "why": "all of it is there from the start: a list of three lines says the same" }
+  ],
+  "access": ["the found line is marked for a screen reader as the one of now", "new lines are not read out: one sentence says how many came on each side", "when all of it is there the button goes, and the focus goes to the found line", "not tested: a person who uses it with a screen reader"],
+  "limits": ["the lines are kept in the page: after some hundred of them a browser gets slow", "a line that changes in the record is not drawn again until the part is filled again", "the height is kept to one dot of the screen", "in Safari on a phone it was not tried while the page still rolls"],
+  "related": ["find-all", "pager", "disclosure"],
+  "status": { "state": "trial", "since": "68a2c9f", "reviewed": null }
+}

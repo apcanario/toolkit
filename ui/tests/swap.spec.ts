@@ -77,17 +77,17 @@ test(`a swap of the 12 parts at CPU 6x is under ${LIMIT} ms in ${RUNS} of ${RUNS
   expect(tooMany, `${again.length} swaps needed a second look, the most is ${MOST}. ${said}`).toBe(false);
 });
 
-for (const seen of ['instrument', 'sphere', 'thread', 'radar', 'facets']) test(`with the ${seen} in view a change of look at CPU 6x stays under ${LIMIT} ms too`, async ({ page, browserName }) => {
+for (const seen of ['instrument', 'sphere', 'thread', 'radar', 'facets', 'sphere-swap', 'picked-card', 'filter-rail']) test(`with the ${seen} in view a change of look at CPU 6x stays under ${LIMIT} ms too`, async ({ page, browserName }) => {
   test.setTimeout(120_000);
   await page.goto(`${FILE}?theme=esc&mode=dark`);
   await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
   // the runner is measured at the top of the page: a ball that turns draws in each frame, and its cost would count as a slow runner
   const cpu = browserName === 'chromium' ? await page.context().newCDPSession(page) : null, slow = (rate: number) => cpu?.send('Emulation.setCPUThrottlingRate', { rate });
-  const runner = async () => { await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(500); expect(await page.locator('#played [data-part="sphere"]').evaluate(e => e.getBoundingClientRect().top > innerHeight), 'no ball in view').toBe(true); return fixedWork(page); };
+  const runner = async () => { await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(500); expect(await page.locator('#played [data-part="sphere"]').evaluateAll(all => all.every(e => e.getBoundingClientRect().top > innerHeight)), 'no ball in view').toBe(true); return fixedWork(page); };
   await page.waitForTimeout(1500); // the looks are drawn one time out of sight
   await slow(6); const before = await runner(); await slow(1);
   if (seen === 'instrument') { await page.locator('#instruments').evaluate(e => e.scrollIntoView()); await expect(page.locator('#played [data-part="handpan"]')).toHaveClass(/lagoon/); }
-  else { await page.locator(`#played [data-cell="${seen}"]`).evaluate(e => e.scrollIntoView({ block: 'center' })); await expect(page.locator(`#played [data-part="${seen}"]`)).toHaveClass(seen === 'radar' ? /pool-b/ : /pool-c/); await page.waitForTimeout(3500); } // the points of the ball come out first
+  else { await page.locator(`#played [data-cell="${seen}"]`).evaluate(e => e.scrollIntoView({ block: 'center' })); await expect(page.locator(`#played [data-cell="${seen}"] > [data-part]`)).toHaveClass(/pool-/); await page.waitForTimeout(3500); } // the points of the ball come out first
   await slow(6);
   const times = await page.evaluate(async names => {
     // the canvas of a look is drawn in the frame after the tap: two frames
@@ -193,6 +193,8 @@ for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
     await page.locator('summary').nth(1).click();
     await page.getByRole('button', { name: 'Page after' }).click();
     await page.getByRole('textbox', { name: 'Day' }).fill('99');
+    // the note has no end here: on a slow machine 28 looks take longer than its time
+    await page.locator('#grid [data-part="toast"]').evaluate(e => { (e as HTMLElement).dataset.time = '0'; });
     await page.getByRole('button', { name: 'Save' }).click();
     await page.locator('#grid').evaluate(host => { (window as any).was = [...host.shadowRoot!.querySelectorAll('[data-el]')]; });
     for (const look of [...LOOKS.slice(1), ...LOOKS]) {
