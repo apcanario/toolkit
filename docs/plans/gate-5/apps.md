@@ -28,7 +28,7 @@ From the numbers in the toolkit and those of the night of 25 December. **No app 
 | groovebox, 7 to 8 min | `pages` 291 s **and** `play` 249 s (23 December) | both in two | 200 s, and then `unit` is the longest |
 
 - **wado-ryu:** one part is the whole loss, so nothing else is worth a look before it. Its `[split.seconds]` first: without them `guard/install.py` gives it one machine, and a cut brings nothing.
-- **rstr:** the unit tests are not the problem: 311 s in three shards, the longest 141 (one test file has 94). `app` was red by chance on 21 December (`gate/adopt/rstr-measure.md`). So first the fixed waits and the cases that need to be alone, then the cut: a part that is red by chance is red two times as often in two halves.
+- **rstr:** the unit tests are not the problem: 311 s in three shards, the longest 141 (one test file has 94). `app` was red by chance on 21 December (`gate/adopt/rstr-measure.md`). So first the fixed waits and the cases that need to be alone, then the cut: a cut repairs no case that is red by chance, and it makes the proof of point 4 unclear.
 - **groovebox:** a cut of `pages` alone leaves `play` at 249 s, still over. `pages` has two lanes that run at the same time, `desk` 225 s and `dock` 293 s, so a cut between the lanes leaves `dock` almost as long as before. Cut inside each lane. `unit` is ten programs one after the other, so shards do not work there; when it has to get shorter, two parts of five programs.
 
 ## 3. Cut a part so that no case can fall between
