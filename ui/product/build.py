@@ -99,7 +99,7 @@ def for_docs(changelog: str, date: str) -> str:
 
 
 def readdressed(text: str, file: str, there: set[str], name: str, repo: str, version: str) -> str:
-    """The addresses of the source become those of this folder, when the file is in it. In a page they are relative, so they work with no network; in data they are whole. A commit and a file that stays in the source keep their address."""
+    """The addresses of the source become those of this folder, when the file is in it. In a page they are relative, so they work with no network; in data, and in a file that a person copies alone, they are whole. A commit and a file that stays in the source keep their address."""
     if "toolkit" not in text and "Version 0" not in text:
         return text
     up = "../" * file.count("/")
@@ -108,7 +108,7 @@ def readdressed(text: str, file: str, there: set[str], name: str, repo: str, ver
         path = m[3].rstrip("/")
         if path not in there:
             return m[0]
-        return f"{up}{path}" if file.endswith((".html", ".md")) and not file.endswith("SKILL.md") else f"https://github.com/{repo}/{m[1]}/{m[2]}/{path}"
+        return f"{up}{path}" if file.endswith((".html", ".md")) and not file.endswith(("SKILL.md", "DESIGN.md")) else f"https://github.com/{repo}/{m[1]}/{m[2]}/{path}"
     text = re.sub(rf"https://github\.com/{SOURCE}/(blob|tree)/(main|[0-9a-f]{{7,40}})/([\w./-]*[\w/-])", link, text)
     text = text.replace(f"https://raw.githubusercontent.com/{SOURCE}/", f"https://raw.githubusercontent.com/{repo}/")
     text = re.sub(rf"https://github\.com/{SOURCE}(?=/issues|\.git\b|[^\w/.-]|\.?$)", f"https://github.com/{repo}", text, flags=re.M)
