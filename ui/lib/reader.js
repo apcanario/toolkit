@@ -4,7 +4,7 @@
 //   el.addEventListener('partchange', e => { if (e.target === el && e.detail.at) localStorage.setItem('page', e.detail.at); });   data-at="3" is where it begins
 import './button.js';
 import { placeOf } from './contents.js';
-import { all, define, named, partOf, send, set, sync, write } from './core.js';
+import { all, define, isSeen, named, partOf, send, set, sync, write } from './core.js';
 
 const PART = 'reader', STEP = '[data-el="step"]';
 const drawn = new WeakMap(); // reader -> the place, the whole and the count that it shows: what a link opened after the last step stays open until one of them changes
@@ -27,7 +27,7 @@ function head(el) {
 /** Was the focus on something that is not shown now? */
 function lost(el) {
   const at = /** @type {any} */ (el.getRootNode()).activeElement;
-  return !!at && at !== document.body && !at.checkVisibility({ visibilityProperty: true });
+  return !!at && at !== document.body && !isSeen(at);
 }
 /** The link that was used went away with its step or with the list. A heading that can take the focus (tabindex="-1") gets it: a screen reader reads on there. */
 function follow(el, step) {

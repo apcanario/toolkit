@@ -20,6 +20,8 @@ export const give = (el, name, value) => { if (!el.hasAttribute(name)) el.setAtt
 // the part of this kind that holds the target of an event
 export const partOf = (e, name) => e.target.closest?.(`[data-part="${name}"]`);
 export const idOf = (el, root) => { while (!el.id) { const id = `part-${++ids}`; if (!root.getElementById(id)) el.id = id; } return el.id; };
+/** Can a person see it? Safari before 17.4 has no checkVisibility(). */
+export const isSeen = el => el.checkVisibility ? el.checkVisibility({ visibilityProperty: true }) : el.getClientRects().length > 0 && getComputedStyle(el).visibility === 'visible' && !el.closest('details:not([open]) > :not(summary)');
 const is = (el, name) => el.getAttribute(name) === 'true';
 export const isOff = el => el.disabled || is(el, 'aria-disabled');
 export const isControlled = el => el.hasAttribute('data-controlled');

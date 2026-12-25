@@ -2,7 +2,7 @@
 // Why it is not the sheet: a native dialog cannot be a part of the page on a wide screen and a sheet on a small one with one markup.
 // It comes from the menu of github.com/apcanario/learning at 9daef92: kit/shell.js:42 to :73.
 //   import './drawer.js'; import { mount } from './core.js'; mount(document);
-import { all, define, give, isControlled, named, partOf, send, set, within } from './core.js';
+import { all, define, give, isControlled, isSeen, named, partOf, send, set, within } from './core.js';
 
 const PART = 'drawer', OPEN = `[data-part="${PART}"][data-open]`;
 const heard = new WeakMap(); // root -> the media queries that it hears
@@ -32,7 +32,7 @@ export function shut(el) {
   draw(el, el.getRootNode(), false);
   return true;
 }
-const back = (el, root) => { if (shut(el)) [used.get(el), ...of(root, 'drawer', el)].find(opener => opener?.isConnected && opener.checkVisibility({ visibilityProperty: true }))?.focus(); };
+const back = (el, root) => { if (shut(el)) [used.get(el), ...of(root, 'drawer', el)].find(opener => opener?.isConnected && isSeen(opener))?.focus(); };
 // the other groups that must close when this one opens
 const others = group => { const set_ = group.closest('[data-accordion]'); return set_ ? all(set_, '[data-el="group"]').filter(other => !other.contains(group) && isUnfolded(other)) : []; };
 /** Open the group of the page that one is on: no event, for no person asked for it. */

@@ -159,6 +159,14 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await page.emulateMedia({ media: 'print' }); expect(await seen(page, 'h3')).toEqual(['The land', 'The river', 'The city']); await expect(page.locator('footer')).toBeVisible(); await expect(page.locator('[data-el="bar"]')).toBeHidden();
   });
 
+  test('drawer and reader: in a browser with no checkVisibility() (Safari before 17.4) the focus goes back, and to an opener that is seen', async ({ page }) => {
+    await page.addInitScript(() => { delete (Element.prototype as any).checkVisibility; });
+    await open(page, `<button data-drawer="drawer" hidden>Hidden</button><button data-drawer="drawer" style="visibility: hidden">Not seen</button>${bare('drawer')}${bare('reader')}`, shadow);
+    await page.evaluate(() => { const w = window as any; w.one('[data-drawer]').click(); }); await expect(page.locator('aside')).toHaveAttribute('data-open'); await page.keyboard.press('Escape'); expect(await at(page)).toBe('Contents');
+    await press(page, 'summary'); await press(page, '[data-el="whole"]'); expect(await at(page)).toContain('Step 1');
+    await press(page, 'summary'); await press(page, 'nav a >> nth=2'); expect(await at(page)).toBe('The city');
+  });
+
   test('contents: the mark goes along with the scroll of a pane, and says so before; the app can refuse, and can write the place', async ({ page }) => {
     await open(page, bare('contents'), shadow, '[data-el="pane"] { height: 80px; overflow: auto; position: absolute; top: 0 } h3 { margin: 0 } p { height: 200px; margin: 0 }');
     const now = () => page.locator('nav a').evaluateAll(l => l.map(a => a.getAttribute('aria-current'))), to = (y: number) => page.locator('[data-el="pane"]').evaluate((e, y) => { e.scrollTop = y; }, y);
