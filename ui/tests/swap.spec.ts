@@ -277,7 +277,7 @@ test('the keys 1 to n are the looks, but not while a person types', async ({ pag
   expect(now(page)).toBe('esc');
 });
 
-test('the switches: one tab stop, arrow keys, then the mode, then the grid', async ({ page, browserName }) => {
+test('the switches: one tab stop, arrow keys, then the mode, the ways to the groups, then the grid', async ({ page, browserName }) => {
   test.skip(browserName === 'webkit', 'Tab reaches buttons in Safari only with a system setting');
   await page.goto(`${FILE}?theme=esc&mode=light`);
   await page.keyboard.press('Tab');
@@ -287,6 +287,7 @@ test('the switches: one tab stop, arrow keys, then the mode, then the grid', asy
   await page.keyboard.press('Tab');
   await page.keyboard.press('Space');
   await expect(page.locator('#grid')).toHaveAttribute('data-mode', 'dark');
+  for (const way of await page.locator('#jumps a').all()) { await page.keyboard.press('Tab'); await expect(way).toBeFocused(); }
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Start' })).toBeFocused();
 });

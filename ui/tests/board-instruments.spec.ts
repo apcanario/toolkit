@@ -339,7 +339,7 @@ test('a day of the thread is one row of 44 px and its words are in the middle of
     const thread = page.locator('.played [data-cell="thread"]');
     await thread.evaluate(e => e.scrollIntoView({ block: 'center' }));
     await thread.locator('[data-open]').nth(1).click();
-    const day = thread.locator('[data-item]').first(), of = () => day.evaluate(e => { const r = e.getBoundingClientRect(), w = e.querySelector('[data-board-name]')!.getBoundingClientRect(), s = getComputedStyle(e); return { high: r.height, off: Math.abs(w.y + w.height / 2 - r.y - r.height / 2), contain: s.contain, rows: s.gridTemplateRows.split(' ').length }; });
+    const day = thread.locator('[data-item]').first(), of = () => day.evaluate(e => { const r = e.getBoundingClientRect(), w = e.querySelector('[data-name]')!.getBoundingClientRect(), s = getComputedStyle(e); return { high: r.height, off: Math.abs(w.y + w.height / 2 - r.y - r.height / 2), contain: s.contain, rows: s.gridTemplateRows.split(' ').length }; });
     await expect(day, look).toBeAttached();
     const was = await of();
     expect(was, look).toMatchObject({ contain: 'none', rows: 1 });

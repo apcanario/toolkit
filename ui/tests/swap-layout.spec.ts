@@ -48,8 +48,9 @@ for (const [width, height, first, full] of SIZES) for (const [half, looks] of HA
     expect(m.small, `${at}: a small target`).toEqual([]);
     expect(m.cells, `${at}: a tile that moved`).toEqual(cells ??= m.cells);
     for (const [top, bottom, size] of m.bar) { expect(top).toBeGreaterThanOrEqual(0); expect(bottom).toBeLessThanOrEqual(height); expect(size).toBeGreaterThanOrEqual(44); }
-    // it goes on under the first screen, and a tile that is cut shows it
-    expect(Object.values(m.cells).some(([, y, , h]) => y < height && y + h > height - 77), at).toBe(true);
+    // it goes on under the first screen, and a tile that is cut shows it: at the edge of the window, or at that of the bar at its foot
+    const bar = Math.min(...m.bar.map(b => b[0])), edge = width < 720 ? bar : height;
+    expect(Object.values(m.cells).some(([, y, , h]) => y < edge && y + h > edge - (width < 720 ? 0 : 77)), at).toBe(true);
     const rows = Object.values(m.cells), top = rows.filter(r => r[1] === rows[0][1]);
     expect(top.length, 'tiles in the first row').toBe(first);
     expect(Math.max(...rows.map(r => rows.filter(o => o[1] === r[1]).length)), 'tiles in a full row').toBe(full);
