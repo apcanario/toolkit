@@ -2,7 +2,7 @@
 
 Parts for web pages, each in many looks. A part is what a control does: the keys, the finger, the states, the names for a screen reader. A look is how it is drawn. You change the look, and the part goes on doing the same.
 
-There are {{parts}} standard parts, such as tabs, slider, switch and sheet, and {{instruments}} parts that few kits have, such as a handpan, a dial, a step grid and a sphere of linked things. There are {{looks}} looks to take, each in light and dark: {{looknames}}.
+There are {{parts}} standard parts, such as tabs, slider, switch and sheet, and {{instruments}} parts that few kits have, such as a handpan, a dial, a step grid and a sphere of linked things. There are {{looks}} looks to take, each in light and dark. Five are drawn for the library: `minimal`, `eightbit`, `fantasy`, `scifi` and `tube`. Ten are the looks of real apps: `academy`, `esc`, `grv`, `portfolio`, `ram`, `rcl`, `rdr`, `rlx`, `rstr` and `wado`.
 
 Plain JavaScript and CSS. No package, no build step, no account, no request to a server. MIT licence.
 
@@ -97,7 +97,16 @@ python3 ../{{name}}/ui/take.py --look tube --into lib
 
 The script and the head of your page stay as they are. The markup is another one, because another look is another drawing. So copy the three files from `lib/look/markup/` into the page again, in the place of the old markup. Until then the page looks broken.
 
+`rstr` prints its posters by chance. The markup has one print of each. To print a new one when a value changes, add this to the script of your page:
+
+```js
+import { start } from './lib/look/front.js';
+start(document);
+```
+
 To see it dark while your system is light, write `data-mode="dark"` on `<html>` and take out the lines under "light and dark".
+
+<!-- the place for a look generator, when there is one -->
 
 ## The documentation
 
@@ -115,7 +124,7 @@ Open `http://localhost:8001`. Each part has a page: it is live in each look, and
 | know more about how to install: Vite, TypeScript, React, Preact, an update, a check | [Install](docs/install.md) |
 | draw a look of your own | [Make a look](docs/make-a-look.md). It begins with `ui/concepts/starter/` |
 | give the library to a coding agent | [SKILL.md](docs/SKILL.md), [llms.txt](docs/llms.txt) |
-| give an agent the colours, sizes and rules of one look | `design/md/<look>/DESIGN.md`: copy it to the first folder of your project |
+| give an agent the colours, sizes and rules of one look | `design/md/`, one `DESIGN.md` for each look: copy it to the first folder of your project |
 
 ## What is in this folder
 
@@ -123,7 +132,8 @@ Open `http://localhost:8001`. Each part has a page: it is live in each look, and
 |---|---|
 | `ui/take.py` | copies parts and a look into your project, and checks the copy |
 | `ui/lib/` | the parts: what they do, their contract and their guide |
-| `ui/concepts/` | the looks, and `starter`, the plain one from which you begin your own |
+| `ui/concepts/` | the looks that are drawn for the library, and `starter`, the plain one from which you begin your own |
+| `ui/fronts/` | the looks of real apps |
 | `engines/` | small modules with no drawing, such as a clock for music and random numbers from a seed. `take.py --engines` copies them |
 | `docs/` | the documentation |
 | `ui/front-check.mjs`, `ui/front-check-live.py`, `ui/gallery/`, `tokens/` | the check of a look, for a person who draws one |

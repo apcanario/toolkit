@@ -20,6 +20,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import tomllib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -28,14 +29,21 @@ SOURCE = "apcanario/toolkit"
 TEXTS = (  # ACCESS.md is made below
     "README.md", "CHANGELOG.md", "BACKLOG.md", "VERSIONS.md", "CONTRIBUTING.md", "SUPPORT.md", "NOTICE.md")
 STAYS = (".git", ".github")                      # of the public repo: not written here
-# what a stranger needs. Tests, the looks of the apps, the plans and the tools of the repo stay here
+# what a stranger needs. Tests, the plans and the tools of the repo stay here
 WANTED = re.compile(r"""LICENSE
-    |ui/(take\.py|lib/(?!README).+|concepts/.+|docs/data/[\w-]+\.json|front-check[\w-]*\.(mjs|js|py|md)|front-known\.json|gallery/(board[\w-]*\.(js|json|py|html|template)|(frame|page)\.css|front_tokens\.py))
+    |ui/(take\.py|lib/(?!README).+|concepts/.+|fronts/[^/]+/((components|extra|plain|reader)\.css|(front|random|letters)\.js|app\.toml|roles\.json|LICENSE.*|design/tokens\.(css|json)|(markup|instruments|fonts)/.+)|docs/data/[\w-]+\.json|front-check[\w-]*\.(mjs|js|py|md)|front-known\.json|gallery/(board[\w-]*\.(js|json|py|html|template)|(frame|page)\.css|front_tokens\.py))
     |engines/(?P<engine>[^/]+)/(?P=engine)(-native)?\.(js|json)
     |tokens/(build\.mjs|check\.mjs|(showcase|contrast|extract)\.py)""", re.X)
+# what take.py brings of the look of an app. In the source these looks are not in the list of a version (ui/files.py)
+OF_APPS = re.compile(r"ui/fronts/[^/]+/((components|extra|plain|reader)\.css|(front|random|letters)\.js|design/tokens\.css|LICENSE.*|(markup|instruments|fonts)/.+)")
+ALL_LOOKS = (
+    ("ui/docs/build.py", "The look of an app is an example.", "The look of an app is yours to take too."),
+    ("ui/docs/build.py", "sorted(k.name for k in lib.board.looks.values() if k.invented)", "sorted(k.name for k in lib.board.looks.values())"),
+    ("ui/docs/live.js", "The look of an app, an example", "The look of an app, yours to take"),
+)
 TEXT = {".css", ".html", ".js", ".json", ".md", ".mjs", ".py", ".svg", ".template", ".toml", ".txt", ""}
 # what must be in no file that goes out: (what it is, how it looks)
-NEVER = (("an address of a mail", re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}\b")), ("the id of a session", re.compile(r"\bsession_\w{8,}|claude\.ai/code")),
+NEVER = (("an address of a mail", re.compile(r"(?<=[\w+-])@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}\b")), ("the id of a session", re.compile(r"\bsession_\w{8,}|claude\.ai/code")),
          ("a key", re.compile(r"\b(?:gh[pousr]_\w{20,}|github_pat_\w{20,}|sk-[\w-]{20,}|AKIA[0-9A-Z]{16}|npm_\w{30,}|xox[a-z]-[\w-]{10,}|AIza[\w-]{30,}|eyJ[\w-]{10,}\.eyJ[\w-]{10,}\.[\w-]+)\b|-----BEGIN [A-Z ]*PRIVATE KEY")), ("a folder of a machine", re.compile(r"(?<![\w.])/(?:home|Users|root)/\w+|\b[A-Z]:\\+Users\\+\w+")), ("a repo that is not public", re.compile(r"personal-assistant-vault")))
 
 
@@ -77,10 +85,31 @@ def module(path: Path, name: str):
 
 def facts(src: Path, name: str, repo: str, version: str) -> dict[str, str]:
     code = lambda names: ", ".join(f"`{n}`" for n in names)
-    looks = json.loads((src / "ui/gallery/board.json").read_text("utf-8"))["concepts"]
+    looks = json.loads((src / "ui/gallery/board.json").read_text("utf-8"))
+    looks = [*looks["concepts"], *looks["looks"]]
     engines = sorted(p.stem for p in (src / "engines").glob("*/*.json"))
     count = lambda folder: len(list((src / "ui/lib" / folder).glob("*.guide.json")))
     return {"name": name, "repo": repo, "version": version, "tag": f"ui-v{version}", "parts": str(count("parts")), "instruments": str(count("instruments")), "looks": str(len(looks)), "looknames": code(looks), "engines": str(len(engines)), "enginenames": code(engines)}
+
+
+def own_words(src: Path) -> None:
+    """What a look has here that it does not have in the source: a sign and a name of others are drawn anew, and a licence comes whole. One place in the file for each, or the build stops."""
+    changes = json.loads((src / "ui/product/looks.json").read_text("utf-8"))
+    for change in changes["changes"]:
+        for name in change["files"]:
+            file = src / name
+            text = file.read_text("utf-8")
+            for old, new in change["words"]:
+                text = once(text, old, new, name)
+            file.write_text(text, "utf-8")
+    icons = src / "ui/fronts/grv/LICENSE-icons.txt"
+    icons.write_text(icons.read_text("utf-8").rstrip() + "\n\n" + (src / "ui/product/Apache-2.0.txt").read_text("utf-8"), "utf-8")
+    # the emblem of a style of karate: a ring, a sun and water are in its place
+    sheet = src / "ui/fronts/wado/markup/sheet.html"
+    text, there = re.subn(r'(<path class="dove" fill-rule="evenodd" d=")[^"]+', lambda m: m[1] + changes["emblem"], sheet.read_text("utf-8"))
+    if there != 1:
+        stop(f"{sheet.name} of wado has {there} emblems")
+    sheet.write_text(text, "utf-8")
 
 
 def filled(text: str, words: dict[str, str], where: str) -> str:
@@ -117,8 +146,6 @@ def readdressed(text: str, file: str, there: set[str], name: str, repo: str, ver
     text = re.sub(rf"(?<!\[{SOURCE}\]\()https://github\.com/{SOURCE}(?!\">{SOURCE}<)(?=/issues|\.git\b|[^\w/.-]|\.?$)", f"https://github.com/{repo}", text, flags=re.M)
     text = text.replace("Version 0, in work.", f"Version {version}.")
     text = text.replace("with Git and Python 3.11.", "with Git and Python 3.9 or newer.")            # what take.py needs
-    # the looks of the apps are not in this folder
-    text = re.sub(r"(<|&lt;)toolkit(>|&gt;)/ui/fronts/", f"https://github.com/{SOURCE}/tree/main/ui/fronts/", text)
     text = re.sub(r"(<|&lt;)toolkit(>|&gt;)", rf"\1{name}\2", text)
     return re.sub(r"(?<![\w/-])((?:\.\./)?)toolkit(?=/ui/| -b|\n|$)", rf"\1{name}", text, flags=re.M)
 
@@ -134,16 +161,18 @@ def export(at: str, into: Path) -> tuple[str, str]:
 
 
 def docs(src: Path, out: Path, words: dict[str, str], commit: str, date: str) -> None:
-    """The documentation, with the looks that are here to take. The page Install knows only the source, so its first note is another one."""
-    shutil.rmtree(src / "ui/fronts")
-    (src / "ui/fronts").mkdir()
+    """The documentation. In the source the looks of the apps are examples; here each look is there to take. The page Install knows only the source, so its first note is another one."""
+    for file, old, new in ALL_LOOKS:
+        (src / file).write_text((src / file).read_text("utf-8").replace(old, new), "utf-8")
     told = for_docs(filled((src / "ui/product/CHANGELOG.md").read_text("utf-8"), words, "CHANGELOG.md"), date)
     (src / "ui/CHANGELOG.md").write_text(re.sub(r"\]\((?!\w+:)", f"](https://github.com/{words['repo']}/blob/main/", told), "utf-8")
     install = src / "ui/docs/pages/install.md"
     page = install.read_text("utf-8")
     # what is true of the source only: its check in Node knows the locks of the source, and a clone of the public repo has only what is in a version
     page = re.sub(r" With no Python in your tests, \[taken\.mjs\][^\n]*", "", page).replace(" This is the way for a change that is not in a version yet.", "")
-    note = f"> **You have the folder already?** Then you need no tag and no network: `python3 <{words['name']}>/ui/take.py tabs --look minimal --into lib` takes the files of the folder. The commands below take them from the tag `{words['tag']}`."
+    note = f"> **You have the folder already?** Then you need no tag and no network: `python3 <{words['name']}>/ui/take.py tabs --look minimal --into lib` takes the files of the folder. The commands below take them from the tag `{words['tag']}`{'' if words['date'] else ', which comes when this version is published'}."
+    apps = "".join(f"- `{p.parent.name}`: {tomllib.loads(p.read_text('utf-8'))['line']}\n" for p in sorted((src / "ui/fronts").glob("*/app.toml")))
+    page = re.sub(r"^(- `tube`: .*\n)(?!- `)", lambda m: f"{m[1]}\nThe look of a real app each:\n\n{apps}", page, flags=re.M)
     install.write_text(re.sub(r"ui-v0\.1\.0", words["tag"], re.sub(r"^> \*\*There is no version yet\.\*\*.*$", lambda _: note, page, flags=re.M)), "utf-8")
     site = module(src / "ui/docs/build.py", "product_docs_build")
     if not hasattr(site, "TITLE"):
@@ -191,11 +220,11 @@ def faults(tree: Path, public: set[str]) -> list[str]:
         text = file.read_text("utf-8")
         bad += [f"{name}: {what}: {m[0][:60]}" for what, look in NEVER for m in look.finditer(text)]
         bad += [f"{name}: apcanario/{r} is not in the list of public repos (ui/guide-known.json)" for r in sorted(set(re.findall(r"\bapcanario/([\w-]+)", text, flags=re.I)) - public)]
-    for folder in sorted({p.parent for p in (tree / "ui/concepts").rglob("*.woff2")}):
+    for folder in sorted({p.parent for p in (tree / "ui").rglob("*.woff2")}):
         if not [*folder.glob("OFL-*.txt"), *folder.glob("LICENSE*.txt")]:
             bad.append(f"{folder.relative_to(tree).as_posix()}: a typeface with no licence beside it")
     notice = (tree / "NOTICE.md").read_text("utf-8")
-    bad += [f"NOTICE.md does not name {p.name}" for p in sorted((tree / "ui/concepts").glob("*/fonts/*.txt")) if p.name not in notice]
+    bad += [f"NOTICE.md does not name {p.name}" for p in sorted([*(tree / "ui").glob("*/*/fonts/*.txt"), *(tree / "ui").glob("*/*/LICENSE*")]) if p.name not in notice]
     for file in sorted(tree.glob("*.md")):
         bad += [f"{file.name}: no {to}" for to in re.findall(r"\]\((?!\w+:|#)([^)#]+)", file.read_text("utf-8")) if not (tree / to).exists()]
     return bad
@@ -218,21 +247,23 @@ def build(out: Path, at: str = "HEAD", name: str | None = None) -> dict:
         own = src / "ui/product"
         if not own.is_dir():
             stop(f"{commit[:7]} has no ui/product/")
+        own_words(src)
         named = json.loads((own / "name.json").read_text("utf-8"))
         name = name or named["name"]
         repo, version = f"{named['owner']}/{name}", (own / "VERSION").read_text("utf-8").strip()
         if not re.fullmatch(r"[a-z][a-z0-9-]*", name) or not re.fullmatch(r"\d+\.\d+\.\d+", version):
             stop(f"{name} {version}: a name is small letters, digits and -, a version is three numbers")
         words = facts(src, name, repo, version)
-        if (top := re.search(r"^## \[(\d[^\]]*)\]", (own / "CHANGELOG.md").read_text("utf-8"), flags=re.M)) is None or top[1] != version:
+        if (top := re.search(r"^## \[(\d[^\]]*)\](?: - (\d{4}-\d\d-\d\d))?", (own / "CHANGELOG.md").read_text("utf-8"), flags=re.M)) is None or top[1] != version:
             stop(f"VERSION says {version} and the first version in CHANGELOG.md is {top and top[1]}")
+        words["date"] = top[2] or ""
 
         for file in sorted(p for p in src.rglob("*") if p.is_file()):
             if WANTED.fullmatch(rel := file.relative_to(src).as_posix()):
                 (tree / rel).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(file, tree / rel)
         # a look as one file for an agent: only of the looks that are here
-        for look in sorted(p.name for p in (tree / "ui/concepts").iterdir()):
+        for look in sorted(p.name for p in [*(tree / "ui/concepts").iterdir(), *(tree / "ui/fronts").iterdir()]):
             if (one := src / "design/md" / look / "DESIGN.md").is_file():
                 (tree / "design/md" / look).mkdir(parents=True)
                 shutil.copyfile(one, tree / "design/md" / look / "DESIGN.md")
@@ -257,7 +288,7 @@ def build(out: Path, at: str = "HEAD", name: str | None = None) -> dict:
 
         # the list for take.py, in the form of ui/files.py, over the files as they are here
         files = module(src / "ui/files.py", "product_files")
-        listed = {n: hashlib.sha256((tree / n).read_bytes()).hexdigest() for n in sorted(there) if files.WANTED.fullmatch(n)}
+        listed = {n: hashlib.sha256((tree / n).read_bytes()).hexdigest() for n in sorted(there) if files.WANTED.fullmatch(n) or OF_APPS.fullmatch(n)}
         (tree / "ui/files.json").write_text(json.dumps({"form": 1, "repo": repo, "tag": words["tag"], "commit": commit, "files": listed}, indent=1) + "\n", "utf-8")
 
         public = set(json.loads((src / "ui/guide-known.json").read_text("utf-8"))["repos"]) | {SOURCE.split("/")[1], name}
