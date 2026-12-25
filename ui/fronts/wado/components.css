@@ -16,14 +16,14 @@ button { font: inherit; color: inherit; padding: 0; border: 0; background: none;
 
 /* A tile of the home: a faint colour at the top left, another at the foot */
 .tile, .drawer, .note { font: 400 16px/1.5 var(--sans); color: var(--text-primary); --c: var(--accent); --d: transparent; --gold-ink: color-mix(in srgb, var(--accent-gold) 72%, var(--text-primary)); --fade: linear-gradient(90deg, transparent, var(--border-active) 20% 80%, transparent); }
-.tile { container-type: size; position: relative; display: flex; flex-direction: column; gap: 8px; padding: 12px; overflow: hidden; border: 1px solid var(--border-active); border-radius: var(--tile-radius);
+.tile { --side: 12px; container-type: size; position: relative; display: flex; flex-direction: column; gap: 8px; padding: 12px; overflow: hidden; border: 1px solid var(--border-active); border-radius: var(--tile-radius);
   background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent) 0%, transparent 46%), linear-gradient(340deg, color-mix(in srgb, var(--d) 9%, transparent) 0%, transparent 50%), var(--surface-bg); }
 .red { --c: var(--accent-red); } .gold { --c: var(--accent-gold); } .blue { --c: color-mix(in srgb, var(--accent-blue) 72%, var(--text-primary)); } .aqua { --c: var(--accent-teal); }
 .gold.aqua { --c: var(--accent-gold); --d: var(--accent-teal); } .aqua2 { --d: var(--accent-aqua); } .red2 { --d: var(--accent-red); }
 .bare { padding: 0; border: 0; border-radius: 0; background: none; }
 .waves { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--text-primary); stroke-width: 1.6; opacity: .13; pointer-events: none; }
 /* a kanji as the app's ghost: large, set in Mincho, behind the words */
-.hajime::after, .level::before, .page::after, .expand-head::after, .technique::before { font-family: var(--kanji); font-weight: 700; line-height: 1; letter-spacing: 0; pointer-events: none; }
+.hajime::after, .levels::before, .page::after, .expand-head::after, .technique::before { font-family: var(--kanji); font-weight: 700; line-height: 1; letter-spacing: 0; pointer-events: none; }
 
 /* ---- Type ---- */
 .title, .huge, .count { font-weight: 800; letter-spacing: -.02em; line-height: 1.1; white-space: nowrap; }
@@ -34,25 +34,29 @@ button { font: inherit; color: inherit; padding: 0; border: 0; background: none;
 .small { font-size: 12px; line-height: 1.5; font-weight: 400; color: var(--text-secondary); }
 
 /* ---- Button. Start is the word that begins a bout, with its kanji; the pills are the filters of the library; Play is the sun of the dove over its line ---- */
-.hajime { position: relative; flex: 1.25; min-height: var(--hit); padding: 0 16px; overflow: hidden; border-radius: var(--tile-radius); font-size: clamp(20px, 13cqw, 30px); font-weight: 800; letter-spacing: -.01em; text-align: left; color: var(--on-accent); background: var(--accent); transition: scale var(--spring-time) var(--spring); }
+.hajime { position: relative; flex: none; height: clamp(56px, 34cqh, 88px); padding: 0 16px; overflow: hidden; border-radius: var(--tile-radius); font-size: clamp(20px, 13cqw, 30px); font-weight: 800; letter-spacing: -.01em; text-align: left; color: var(--on-accent); background: var(--accent); transition: scale var(--spring-time) var(--spring); }
 .hajime::after { content: "\59CB" / ""; position: absolute; right: 10px; top: 50%; translate: 0 -52%; font-size: min(30cqw, 22cqh, 76px); opacity: .42; }
 /* the sheen of the app's tiles */
 .hajime::before { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .3) 50%, transparent 60%); translate: -120% 0; }
 .two, .pills { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
 .pill { min-height: var(--hit); padding: 0 4px; font-size: 13px; white-space: nowrap; color: var(--text-secondary); background: color-mix(in srgb, var(--surface-bg) 60%, transparent); border: 1px solid var(--border-active); border-radius: 14px; transition: scale var(--spring-time) var(--spring); }
 .pill[aria-pressed="true"] { color: var(--text-primary); border: 2px solid var(--accent-ink); background: color-mix(in srgb, var(--accent) 24%, transparent); }
-.rise { flex: 1; min-height: 56px; display: grid; place-items: center; border: 1px solid var(--border-active); border-radius: var(--tile-radius); background: color-mix(in srgb, var(--surface-bg) 60%, transparent); transition: scale var(--spring-time) var(--spring), background-color .3s ease; }
-.disc { display: grid; place-items: center; width: min(46px, 24cqh); height: min(46px, 24cqh); border-radius: 50%; border: 2px solid var(--accent-ink); color: var(--accent-ink); transition: scale var(--spring-time) var(--spring); }
-.tri, .bars { grid-area: 1 / 1; width: 18px; height: 20px; background: currentColor; }
-.tri { margin-left: 4px; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.rise { position: relative; width: 48px; height: 48px; display: grid; place-items: center; }
+/* the horizon is a drawing, not a place to tap: the line that fades at both ends. It keeps clear of the ring, so nobody takes the two for a slider. It is red while it plays */
+.horizon { --hole: linear-gradient(90deg, #000 calc(50% - 28px), transparent 0 calc(50% + 28px), #000 0); position: relative; flex: 1; display: grid; place-items: center; }
+.horizon::before { content: ""; position: absolute; inset: 50% calc(-1 * var(--side)) auto; height: 1px; translate: 0 -50%; background: var(--fade); -webkit-mask: var(--hole); mask: var(--hole); pointer-events: none; }
+.horizon:has(> [aria-pressed="true"])::before { height: 2px; background: linear-gradient(90deg, transparent, var(--accent-ink) 20% 80%, transparent); }
+.disc { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--accent-ink); color: var(--accent-ink); background: var(--surface-bg); transition: scale var(--spring-time) var(--spring); }
+.tri, .bars { grid-area: 1 / 1; width: 15px; height: 16px; background: currentColor; }
+.tri { margin-left: 3px; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .bars { clip-path: polygon(0 0, 34% 0, 34% 100%, 66% 100%, 66% 0, 100% 0, 100% 100%, 0 100%); }
 .rise:not([aria-pressed="true"]) .bars, .rise[aria-pressed="true"] .tri { visibility: hidden; }
-.rise[aria-pressed="true"] { border: 2px solid var(--accent-ink); background: color-mix(in srgb, var(--accent) 24%, transparent); }
 .rise[aria-pressed="true"] .disc { color: var(--on-accent); background: var(--accent); }
 /* a press gives way and springs back */
 :is(.hajime, .pill, .level, .menu, .tie):active:not(:disabled) { scale: .94; transition-duration: 80ms; filter: brightness(1.25); }
 .pill:active:not(:disabled) { border-color: var(--text-primary); color: var(--text-primary); }
-.rise:active:not(:disabled) .disc { scale: .84; background: var(--accent); color: var(--on-accent); transition-duration: 80ms; }
+.rise:active:not(:disabled) .disc { scale: .84; border-color: var(--text-primary); transition-duration: 80ms; }
+.rise:active:not(:disabled, [aria-pressed="true"]) .disc { color: var(--text-primary); }
 :is(.hajime, .pill, .level, .tab, .menu, .tie, .search):disabled { cursor: default; opacity: .6; }
 :is(.hajime, .pill, .menu, .tie)[aria-disabled="true"], .rise:disabled { cursor: default; opacity: .6; }
 :is(.hajime, .pill, .menu, .tie)[aria-busy="true"] { cursor: progress; text-decoration: underline dotted 2px; text-underline-offset: 4px; }
@@ -62,36 +66,38 @@ button { font: inherit; color: inherit; padding: 0; border: 0; background: none;
   :is(.hajime, .level, .menu, .tie):hover:not(:disabled) { filter: brightness(1.12); }
   :is(.pill, .level, .search):hover:not(:disabled) { border-color: var(--text-secondary); }
   .rise:hover:not(:disabled) .disc { scale: 1.12; }
-  :is(.back, .tab):hover:not(:disabled, [aria-disabled="true"]) { background-size: 100% 2px; }
+  .back:hover:not([aria-disabled="true"]) { background-size: 100% 2px; } .tab:hover:not(:disabled) { color: var(--text-primary); }
   .back:hover:not([aria-disabled="true"]) .arrow { translate: 4px 0; } .back:hover:not([aria-disabled="true"]) .left { translate: -4px 0; }
   .line:hover:not(:disabled) .sky { border-color: var(--text-primary); }
   .expand-head:hover .chev { translate: 0 3px; }
 }
 :is(button, .search, .expand-head):focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.rise:focus-visible { outline-offset: 0; border-radius: 50%; }
 .hajime:focus-visible { outline: 3px solid var(--on-accent); outline-offset: -5px; }
-:is(.tab, .expand-head, .back, .rise):focus-visible { outline-offset: -4px; border-radius: 8px; }
-.line:focus-visible { outline: 1px solid transparent; outline-offset: -1px; position: relative; } .line:focus-visible::before { content: ""; position: absolute; inset: 3px -6px; border: 2px solid var(--accent-ink); border-radius: 8px; } /* beside the word, not through it */
+:is(.tab, .expand-head, .back):focus-visible { outline-offset: -4px; border-radius: 8px; }
+.line:focus-visible { outline: 1px solid transparent; outline-offset: -1px; } .line:focus-visible::before { content: ""; position: absolute; inset: 3px -6px; border: 2px solid var(--accent-ink); border-radius: 8px; } /* beside the word, not through it */
 
-/* ---- Choice: the three heights of a technique, gedan, chudan and jodan. The chosen one ties on its belt, as the card of a grade ---- */
-.levels { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.level { --c: var(--accent-gold); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; padding: 0 0 8px; overflow: hidden; font-size: 14px; font-weight: 700; line-height: 1.2; color: var(--text-secondary); border: 1px solid var(--border-active); border-radius: 10px; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 10%, transparent), transparent 60%), var(--surface-bg); transition: scale var(--spring-time) var(--spring); }
+/* ---- Choice: the three heights of a technique, gedan, chudan and jodan. The chosen one ties on its belt, as the card of a grade, and
+   its kanji stands over it, as the kanji of a page does ---- */
+.levels { position: relative; flex: 1; display: grid; grid-template: minmax(0, 1fr) 48px / repeat(3, 1fr); gap: 6px; }
+.levels::before { grid-column: 1 / -1; place-self: center; font: 700 min(48cqw, 100cqh - 110px, 150px)/1 var(--kanji); color: var(--c); opacity: .5; pointer-events: none; }
+.levels:has(> :nth-child(1)[aria-checked="true"])::before { --c: var(--accent-gold); content: "\4E0B" / ""; justify-self: start; } .levels:has(> :nth-child(2)[aria-checked="true"])::before { --c: var(--accent-teal); content: "\4E2D" / ""; } .levels:has(> :nth-child(3)[aria-checked="true"])::before { --c: var(--accent-ink); content: "\4E0A" / ""; justify-self: end; }
+.level { --c: var(--accent-gold); position: relative; display: grid; place-items: center; min-height: 48px; padding: 7px 0 0; overflow: hidden; overflow-wrap: anywhere; font-size: 14px; font-weight: 700; line-height: 1.2; color: var(--text-secondary); border: 1px solid var(--border-active); border-radius: 10px; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 10%, transparent), transparent 60%), var(--surface-bg); transition: scale var(--spring-time) var(--spring); }
 .level:nth-child(2) { --c: var(--accent-teal); } .level:nth-child(3) { --c: var(--accent-ink); }
-.level::before { content: "\4E0B" / ""; margin: auto 0; padding-top: 6px; font-size: min(20cqw, 60px); color: var(--text-dim); }
-.level:nth-child(2)::before { content: "\4E2D" / ""; } .level:nth-child(3)::before { content: "\4E0A" / ""; }
 .level::after { content: ""; position: absolute; inset: 0 0 auto; height: 7px; background: var(--c); scale: 0 1; transition: scale var(--spring-time) var(--spring); }
 .level[aria-checked="true"] { color: var(--text-primary); border-color: var(--c); background: linear-gradient(170deg, color-mix(in srgb, var(--c) 38%, transparent), transparent 90%), var(--surface-bg); }
-.level[aria-checked="true"]::before { color: var(--c); }
 .level[aria-checked="true"]::after { scale: 1 1; }
 
 /* ---- Switch, drawn for the gallery: the sun and the moon of the theme button. A ring that is empty; it goes over and is the sun ---- */
-.lines { gap: 0; padding-block: 0; }
-.line { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: var(--hit); padding: 0 2px; font-size: clamp(16px, 9.5cqw, 21px); font-weight: 700; text-align: left; }
-.line + .line { background: var(--fade) top / 100% 1px no-repeat; }
-.sky { flex: none; position: relative; width: 62px; height: 36px; border: 1px solid var(--text-dim); border-radius: 8px; background: var(--bg); overflow: hidden; transition: background-color .3s ease; }
-.moon { position: absolute; left: 8px; top: 8px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--text-secondary); transition: translate var(--spring-time) var(--spring), scale var(--spring-time) var(--spring); }
+/* three rows of one height, with the lines at the thirds of the tile */
+.lines { gap: 0; padding-block: 0; justify-content: space-around; }
+.line { position: relative; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding: 0 2px; font-size: clamp(16px, 9.5cqw, 21px); font-weight: 700; text-align: start; overflow-wrap: anywhere; }
+.line + .line::after { content: ""; position: absolute; inset: calc((100cqh - 144px) / -6) 0 auto; height: 1px; background: var(--fade); pointer-events: none; }
+.sky { flex: none; position: relative; width: 48px; height: 28px; border: 1px solid var(--text-dim); border-radius: 8px; background: var(--bg); overflow: hidden; transition: background-color .3s ease; }
+.moon { position: absolute; left: 5px; top: 5px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--text-secondary); transition: translate var(--spring-time) var(--spring), scale var(--spring-time) var(--spring); }
 .line[aria-checked="true"] .sky { border-color: var(--accent-ink); background-color: color-mix(in srgb, var(--accent) 22%, var(--bg)); }
-.line[aria-checked="true"] .moon { translate: 26px 0; scale: 1.25; border-color: var(--accent-ink); background: var(--accent-ink); }
-.line:active:not(:disabled) .moon { scale: 1.5 .8; transition-duration: 80ms; }
+.line[aria-checked="true"] .moon { translate: 20px 0; border-color: var(--accent-ink); background: var(--accent-ink); }
+.line:active:not(:disabled) .moon { scale: 1.4 .75; transition-duration: 80ms; }
 .line:disabled { color: var(--text-dim); cursor: default; } .line:disabled .sky { opacity: .5; }
 
 /* ---- Slider, drawn for the gallery: the way from the white belt to the black one, the bar over the grades. The thumb is the knot, and the light takes the colour of the belt ---- */
@@ -124,7 +130,8 @@ button { font: inherit; color: inherit; padding: 0; border: 0; background: none;
 .tab { min-height: var(--hit); font-size: 13px; color: var(--text-secondary); }
 .tab, .back { background: linear-gradient(var(--accent), var(--accent)) center bottom / 0 3px no-repeat; transition: background-size .3s ease; }
 .tab[aria-selected="true"] { color: var(--accent-ink); background-size: 100% 3px; }
-.tab:active:not(:disabled) { color: var(--text-primary); background-size: 60% 3px; }
+/* a press is grey, and the line comes when it is chosen */
+.tab:active:not(:disabled) { color: var(--text-primary); background-color: color-mix(in srgb, var(--text-primary) 13%, transparent); }
 
 /* ---- Sheet: the drawer of the app. It comes from the left, of glass, over a dark that blurs. In its cell, the first screen: the dove, its sun, the two lights ---- */
 .hero { align-items: center; background: radial-gradient(80% 70% at 30% 28%, color-mix(in srgb, var(--accent-red) 34%, transparent), transparent), radial-gradient(80% 60% at 86% 88%, color-mix(in srgb, var(--accent-teal) 34%, transparent), transparent), var(--bg-card); }
@@ -178,11 +185,12 @@ button { font: inherit; color: inherit; padding: 0; border: 0; background: none;
 .back:is([aria-disabled="true"], :disabled) { opacity: .35; cursor: default; }
 .back[aria-busy="true"] { cursor: progress; background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 11px) 0 100% / 100% 3px no-repeat; }
 
-/* ---- Field: the search of the drawer, on the card of a grade ---- */
+/* ---- Field: the search of the drawer, under the belt of a grade: the belt is as wide as cloth, and the box as high as a finger ---- */
 .belt { padding-top: 19px; } .belt::before { content: ""; position: absolute; inset: 0 0 auto; height: 8px; background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(0, 0, 0, .18) 2px 3px), var(--c); }
-.grade { flex: 1; display: grid; grid-template-rows: auto 1fr auto; gap: 7px; }
-.grade > .eyebrow { color: var(--gold-ink); }
-.number { height: 100%; min-height: 0; padding: 0 16px; font-size: min(48cqw, 46cqh, 130px); font-weight: 800; letter-spacing: -.03em; text-align: center; }
+.belt:has(> .grade) { padding-top: 12px; } .belt:has(> .grade)::before { position: static; flex: none; margin: -12px calc(-1 * var(--side)) 0; height: 24px; background: repeating-linear-gradient(0deg, transparent 0 7px, rgba(0, 0, 0, .18) 7px 8px), var(--c); }
+.grade { margin-block: auto; display: grid; gap: 7px; }
+.grade > .eyebrow { font-size: 14px; color: var(--gold-ink); }
+.number { height: 48px; min-height: 0; padding: 0 14px; font-size: 34px; font-weight: 800; letter-spacing: -.03em; }
 .small:has(+ .wrong:not([hidden])) { display: none; }
 .wrong { color: var(--accent-ink); font-weight: 700; }
 /* not valid is the full red; chosen is only a tint of it */
@@ -233,12 +241,11 @@ button { font: inherit; color: inherit; padding: 0; border: 0; background: none;
   .expand-head { font-size: 26px; }
   .journey .eyebrow { font-size: 14px; } .belts { height: 30px; }
   .exam { padding: 10px 14px; } .exam .title { font-size: min(12cqw, 56px); } .exam .body, .exam .title { width: 60%; } .rank { font-size: 16px; } .embusen { position: absolute; right: 24px; top: 28px; width: 44%; height: calc(100% - 50px); }
-  .grade { grid-template: auto 1fr auto / 130px 1fr; column-gap: 16px; } .number { grid-area: 1 / 2 / 4 / 3; font-size: 62cqh; } .grade > .small { grid-column: 1; font-size: 16px; } .grade > .eyebrow { font-size: min(18cqh, 44px); line-height: 1.1; }
   .expand > .body { font-size: min(14.5cqh, 34px); line-height: 1.12; max-width: 15em; letter-spacing: -.01em; padding: 10px 16px; text-wrap: balance; }
   .technique { padding: 0 20px; gap: 18px; font-size: 24px; } .time { font-size: 17px; }
 }
 @container (min-height: 340px) { .emblem { max-width: none; } .menu { min-height: 60px; font-size: 19px; } }
-@media (max-width: 379px) { .technique { padding: 0 8px; gap: 7px; } .time { font-size: 12px; } .tile:not(.bare) { padding-inline: 8px; } .tabs { margin-inline: -8px; } .levels, .pills { gap: 3px; } .pill { font-size: 12px; } }
+@media (max-width: 379px) { .technique { padding: 0 8px; gap: 7px; } .time { font-size: 12px; } .tile:not(.bare) { --side: 8px; padding-inline: 8px; } .tabs { margin-inline: -8px; } .levels, .pills { gap: 3px; } .pill { font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after, .knot::-webkit-slider-thumb { transition: none !important; } :is(button, i, svg, g, circle, .chev):not(#x) { scale: none; } }
 
 /* ---- Form: the input of the sheet at its normal size, in each state, and the other buttons. The quiet one has no box: its line under the word says that one can press it ---- */
@@ -247,6 +254,6 @@ button { font: inherit; color: inherit; padding: 0; border: 0; background: none;
 .form-line .search::placeholder { color: var(--text-secondary); opacity: 1; font-style: italic; }
 .form-line .search[aria-invalid="true"] { padding: 0 11px; border: 4px solid var(--accent-ink); }
 .form-area { height: 96px; padding-block: 11px; line-height: 1.4; resize: none; }
-.form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block: auto; } .form-keys > button { min-height: 48px; } .form-keys > .hajime { flex: none; padding: 0 12px; font-size: 19px; } .form-keys > .hajime::after { font-size: 34px; }
+.form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block: auto; } .form-keys > button { min-height: 48px; } .form-keys > .hajime { flex: none; height: auto; padding: 0 12px; font-size: 19px; } .form-keys > .hajime::after { font-size: 34px; }
 @container (max-width: 260px) { .form-keys > .hajime { padding: 0 6px; font-size: 15px; } } /* room for a longer word */
 .form-quiet { text-decoration: underline 1px; text-underline-offset: 5px; }

@@ -12,12 +12,22 @@
 - The handpan holds a finger on its fields and between them, for it plays when the finger comes down. A page leaves a margin beside it.
 - In a WebKitGTK window a radar with no option hears a tap two times, for that browser sends the events of a mouse after a touch. It was so before.
 
+**The right size of the controls (2026-12-24, step FIX-E):** row E of `docs/plans/ds-0/review.html`; one picture for each look, the numbers and the two reviews: `docs/plans/fix-e/README.md`.
+- Pedro looks at `minimal.jpg` and `rcl.jpg` first: these two looks gave up most.
+- **The rows of a switch** are a third of the tile high in portfolio, rdr, academy and rlx, not 48 px: the mark is small, and the row is even. If Pedro wants 48 px, the tile needs something for the rest.
+- An app does not get the new sizes by itself: portfolio, rcl, rdr, grv, ram, esc, wado, rlx and academy keep their own page. The board of the portfolio is taken again.
+- The markup of grv and academy is the source now, not their old scripts (`docs/plans/s7b/grv.py`, `docs/plans/s8/academy.py`); the ones of rlx, rcl and eightbit are in step.
+- In wado a pill whose word is two times as long still runs over the next one (`ui/front-known.json`).
+- **The speed with the sphere in view** is at its limit of 200 ms at CPU 6x: on one quiet cloud machine 224 ms (rdr), and `main` is over it in some runs too. No limit is raised. A row for it: less work with the sphere in view.
+- **Pedro decides:** the three arches of fantasy (52 x 114) and the three plates of tube (53 x 106) are as large as the choices that this row made smaller; Save of scifi is its whole ring (152 x 152). They are not changed, for he approved their pictures. The list: "The four looks that came with TRAIN-4" in the page of the row.
+- After a change of a look: `python3 template/carry.py`, or the test of `template/` is red.
+- Not seen: a real phone, Safari, a screen reader.
+
 **The rule for pictures, and one order for each part (2026-12-24, step FIX-CD):** rows C and D of `docs/plans/ds-0/review.html`; the rules: `ui/front-check.md`, "Pictures"; before and after: `docs/plans/fix-cd/looks.jpg`.
 - Pedro looks at `looks.jpg`: is the choice of minimal right as a slope, does esc miss the colours in its sheet tile, and do the drawn pads in the sheet tile of grv look like its buttons (they have the same flat colour, and the check does not see that).
 - A new part gets a line `order` in its contract when its controls have one. The check reads the first words: "left to right", "as one reads" or "low at the left".
 - **The instruments are not in the rule for pictures.** By hand: each of their drawings answers a hit or a value, but the maps in the nine fields of the handpan of portfolio and the globe behind the bands of the harmony pad of rcl hide what one must read. A row for these two.
 - **Not found:** in WebKit on GitHub the third of three quick taps in the view of all looks did nothing in three runs (`ui/tests/board.spec.ts`, "one note at a time"). About 1,900 runs there in five settings did not show it, nor 200 rounds in WebKitGTK. The test taps now when the note before is open, and says which events came. If it is red again, start with that message.
-- Row E (the right sizes) is next: some buttons are emptier now, above all Save in portfolio and Play in portfolio and rdr, and they are as large as before.
 - An app does not get a new drawing by itself: portfolio, rcl, rdr, grv, ram and esc keep their own page. The board of the portfolio is taken again.
 - Not seen: a real phone, Safari, a screen reader.
 
@@ -380,7 +390,7 @@ The design tools treat a direction as a whole front folder (step S11): `design/R
 - The tokens come from groovebox `design/tokens.json` (`bdc7257`, step S7c). `front_tokens.py --app grv <clone>` says if the app has moved on.
 - `ui/tests/board-text.spec.ts` measures the room for the words in all looks, with no exception. rlx "Repeat" has 6.7 px to the edge of its button at 360 px, but the white line inside it takes 3 of them.
 - The swap: the heavy looks are rlx, rdr and esc; grv is in the middle. On the slowest CI runners a single swap came near 200 ms before the repair in `board.js`.
-- `docs/plans/s7b/grv.py <clone of groovebox>` writes the markup. Change a drawing there, not in the markup.
+- `docs/plans/s7b/grv.py <clone of groovebox>` wrote the markup. Since FIX-CD and FIX-E the markup in `ui/fronts/grv/` is the source: do not run the script on it (choice, field, sheet and slider are changed).
 - The case of grv in the portfolio has the id `groovebox`, not `grv`.
 - The field of grv has a scale with no needle: a look does not see the value of a field, and a needle on 24 would be wrong after one key.
 
@@ -393,7 +403,7 @@ The design tools treat a direction as a whole front folder (step S11): `design/R
 ## Open from S8 (academy, rlx)
 - Pictures: `docs/plans/s8/`, each part beside the app. Pedro looks at them and at `docs/plans/s1-switchboard.html`, now with all eight looks.
 - The objects of academy are icons under CC BY 3.0 (`ui/fronts/academy/LICENSE-outlines.txt`). The credit is in the markup (`data-credit`) and in no visible words yet: the page needs one line for it, near the look.
-- `docs/plans/s8/academy.py <clone of learning>` and `docs/plans/s8/rlx.py` write the markup of the two looks. Change a drawing there, not in the markup.
+- `docs/plans/s8/rlx.py` writes the markup of rlx: change a drawing there, not in the markup. `docs/plans/s8/academy.py <clone of learning>` wrote the one of academy; since FIX-CD and FIX-E the markup is the source (button, field and sheet are changed).
 - rlx: the app has no word, so its face (Jersey 10) is a choice of the gallery. The crescent is whole here; in the app it stands half in the sea.
 - A cloud machine measures a swap two to five times slower than a CI runner, also on `main`: read the time from the job.
 

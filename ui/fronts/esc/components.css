@@ -67,37 +67,50 @@ svg { display: block; pointer-events: none; }
 .wide { width: 100%; max-width: 320px; }
 /* the main one is a band of light: the app has no main button, and there play has the place of it */
 .raise.light:not(:disabled) { background: var(--lit); color: var(--on-lit); }
+/* a layer of its own: without it the browser paints its edge a little differently when a chip under it moves */
+.raise.light { will-change: transform; }
 .chips { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); width: 100%; max-width: 320px; }
 .two { grid-template-columns: 1fr 1fr; }
-.chip { overflow-wrap: anywhere; min-width: 0; min-height: 44px; border-radius: var(--radius); font-size: var(--text-m); }
+.chip { overflow-wrap: anywhere; min-width: 0; min-height: 44px; padding: 0 4px; border-radius: var(--radius); font-size: var(--text-m); }
 .chip:is([aria-pressed="true"], [aria-checked="true"]) { background: var(--chip-on-bg); border: var(--chip-on-border); color: var(--accent); text-shadow: var(--chip-glow); }
+/* the ring says that it is chosen: a chip that is only pressed sinks too, and has none */
+.chip:not(.cell):is([aria-pressed="true"], [aria-checked="true"])::after { border: 2px solid var(--accent); }
 .chip:is([aria-pressed="true"], [aria-checked="true"])::before { opacity: 0; }
 .chip:is([aria-pressed="true"], [aria-checked="true"])::after { opacity: 1; }
 
 /* ---- Button. Play: the triangle and the bars change into each other ---- */
-.go { flex: none; width: clamp(66px, 38cqh, 92px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; }
+.go { flex: none; width: 56px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; }
 .go > .tri, .go > .bars { grid-area: 1 / 1; transition: opacity var(--time-morph) ease, transform var(--time-morph) ease; }
-.tri { margin-left: 5px; border-left: 20px solid currentColor; border-block: 12px solid transparent; }
-.bars { width: 20px; height: 22px; border-inline: 6px solid var(--accent); opacity: 0; transform: scaleY(.3) rotate(-90deg); }
+.tri { margin-left: 4px; border-left: 17px solid currentColor; border-block: 10px solid transparent; }
+.bars { width: 17px; height: 19px; border-inline: 5px solid var(--accent); opacity: 0; transform: scaleY(.3) rotate(-90deg); }
 .go[aria-pressed="true"] .tri { opacity: 0; transform: scaleX(.3) rotate(90deg); }
 .go[aria-pressed="true"] .bars { opacity: 1; transform: none; }
 .page > .go { margin-block: auto; }
+/* while it plays the glass breathes: the ring of the pager, small */
+.go[aria-pressed="true"]:not(:active) > .ring { animation: breathe 4s ease-in-out infinite alternate; }
+@keyframes breathe { from { opacity: .9; outline-offset: 0; } to { opacity: .35; outline-offset: 7px; } }
 
-/* ---- Choice. One of many: the swatches of Colour, here with water at three heights; the chosen one sinks and gets a ring.
+/* ---- Choice. One of many: three small glasses, with water at a sixth, a half and four fifths; the chosen one sinks and gets a ring. The words
+   stand on one line, between the surface of Low and that of Mid, so no surface cuts a word: Low is over the water, the others are dark ink in it.
    Many: the chips of Sounds ---- */
-.cell { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 9px; height: clamp(76px, 100cqh - 60px, 156px); padding: 7px 7px 9px; text-align: center; line-height: 1.2; }
-.sw { order: -1; flex: 1; border-radius: 11px; box-shadow: inset 0 0 0 1px var(--line); background: linear-gradient(0deg, var(--c3), var(--c2) var(--h), color-mix(in srgb, var(--fg) 70%, var(--c2)) var(--h), var(--b1) calc(var(--h) + 2px), color-mix(in srgb, var(--c1) 50%, var(--b1))); }
-.low { --h: 24%; } .mid { --h: 52%; } .high { --h: 80%; }
-[aria-checked="true"] > .sw { outline: 2px solid var(--fg); outline-offset: 2px; }
+.page:has(> .cells) { gap: 26%; }
+.cell { display: flex; align-items: flex-end; justify-content: center; height: auto; min-height: 56px; padding: 6px 6px 16px; text-align: center; line-height: 1.1; --ink: var(--on-lit); }
+:host([data-mode="light"]) .cell { --ink: var(--fg); }
+/* a longer word has two lines: a soft edge in the colour behind it keeps it clear where it goes through the surface */
+.cell.cell { color: var(--ink); --halo: var(--c2); text-shadow: 0 0 2px var(--halo), 0 0 2px var(--halo), 0 0 3px var(--halo), 0 0 3px var(--halo); } .cell.cell:has(> .low) { color: var(--fg); --halo: var(--b1); }
+.sw { position: absolute; inset: 4px; z-index: -1; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); background: linear-gradient(0deg, var(--c3), var(--c2) var(--h), color-mix(in srgb, var(--fg) 70%, var(--c2)) var(--h), var(--b1) calc(var(--h) + 2px), color-mix(in srgb, var(--c1) 50%, var(--b1))); }
+.cell::after { z-index: -2; } /* under the water: the ring stays clear */
+.low { --h: 15%; } .mid { --h: 58%; } .high { --h: 84%; }
+[aria-checked="true"] > .sw { outline: 2px solid var(--fg); outline-offset: 1px; }
 
 /* ---- Switch, drawn for the gallery: the slider's track, short, and its pearl. On, the track is full of light ---- */
 .even { justify-content: space-evenly; }
-.switch { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; max-width: 340px; min-height: 46px; padding: 0 2px 0 4px; border-radius: var(--radius); font-size: var(--text-l); font-weight: var(--control-weight); }
-.rail { position: relative; flex: none; width: 64px; height: 34px; border: var(--border) solid var(--line-sunk); border-radius: var(--radius-pill); background: var(--slider-track); box-shadow: var(--slider-track-shadow); }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; max-width: 340px; min-height: 46px; padding: 0 2px 0 4px; text-align: start; overflow-wrap: anywhere; border-radius: var(--radius); font-size: var(--text-l); font-weight: var(--control-weight); }
+.rail { position: relative; flex: none; width: 52px; height: 30px; border: var(--border) solid var(--line-sunk); border-radius: var(--radius-pill); background: var(--slider-track); box-shadow: var(--slider-track-shadow); }
 .rail::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--switch-on); box-shadow: var(--slider-glow); opacity: 0; transition: opacity var(--time-release) ease; }
-.rail::after { content: ""; position: absolute; inset: 1px auto 1px 1px; width: var(--slider-thumb-size); border-radius: 50%; border: var(--slider-thumb-border); background: var(--slider-thumb); box-shadow: var(--slider-thumb-shadow); transition: transform var(--motion-release), scale var(--motion-release); }
+.rail::after { content: ""; position: absolute; inset: 1px auto 1px 1px; width: 26px; border-radius: 50%; border: var(--slider-thumb-border); background: var(--slider-thumb); box-shadow: var(--slider-thumb-shadow); transition: transform var(--motion-release), scale var(--motion-release); }
 .switch[aria-checked="true"] .rail::before { opacity: 1; }
-.switch[aria-checked="true"] .rail::after { transform: translateX(30px); }
+.switch[aria-checked="true"] .rail::after { transform: translateX(22px); }
 .switch:active:not(:disabled) .rail::after { scale: 1.15; transition-duration: var(--time-press); }
 .switch:disabled { opacity: var(--disabled-opacity); cursor: default; }
 @media (hover: hover) { .switch:hover:not(:disabled) .rail { border-color: var(--fg); } .seg button:hover:not(:disabled, [aria-selected="true"]) { background: var(--line-sunk); } .field:hover:not(:disabled, [aria-invalid="true"]) { border-color: var(--fg); } }
@@ -134,7 +147,7 @@ svg { display: block; pointer-events: none; }
 /* ---- Tabs: the mode bar. A sunk pill, and one raised thumb that slides under the words; over it the title of the view ---- */
 .seg { position: relative; flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; max-width: 400px; padding: 4px; border-radius: var(--radius-pill); }
 .seg button { position: relative; min-height: 44px; border-radius: var(--radius-pill); font-size: var(--text-m); font-weight: var(--control-weight); }
-.seg button:active { scale: var(--press-scale); }
+.seg button:active:not(:disabled) { scale: var(--press-scale); box-shadow: var(--shadow-pressed); }
 .seg button:disabled { opacity: var(--disabled-opacity); cursor: default; }
 .thumb { position: absolute; inset: 4px auto 4px 4px; width: calc((100% - 8px) / 3); border: var(--border) solid var(--line); border-radius: var(--radius-pill); background: var(--seg-on-bg); box-shadow: var(--seg-on-shadow); transition: transform var(--time-slide) var(--ease-slide); }
 .seg:has(button:nth-of-type(2)[aria-selected="true"]) .thumb { transform: translateX(100%); }
@@ -208,16 +221,16 @@ svg { display: block; pointer-events: none; }
 .round .chev { translate: -2px 0; }
 .round .back { transform: rotate(135deg); translate: 2px 0; }
 
-/* ---- Field, drawn for the gallery: the sunk glass, and the number as the title of a screen ---- */
-.entry { align-self: stretch; flex: 1; display: flex; flex-direction: column; max-width: 360px; width: 100%; margin: 0 auto; }
-.entry .caption { margin: 0 0 6px 8px; }
-/* a layer of its own: when the text caret comes or goes the browser paints the glass again, and without this only a part of it, 3 steps of colour beside the rest */
-.entry .field { will-change: transform; flex: 1; min-height: 60px; padding: 0 18px; border-radius: var(--card-radius); font: 400 clamp(56px, 46cqh, 104px)/1 var(--font-display); text-align: center; }
-.hint { flex: none; margin: 8px 0 0 8px; font-size: var(--text-m); line-height: 18px; }
+/* ---- Field, drawn for the gallery: the sunk glass, as high as a finger, and in it the number as the title of a screen ---- */
+.entry { align-self: stretch; display: flex; flex-direction: column; max-width: 360px; width: 100%; margin: auto; }
+.entry .caption { margin-bottom: 6px; padding-inline-start: 6px; }
+/* a layer of its own: when the text caret comes or goes the browser paints the glass again, and without this only a part of it, 3 steps of colour beside the rest. For the same reason the text begins 18 px in, clear of the round corner */
+.entry .field { will-change: transform; flex: none; height: 48px; padding: 0 18px; font: 400 38px/1 var(--font-display); }
+.hint { flex: none; margin: 8px 0 0; padding-inline-start: 6px; font-size: var(--text-m); line-height: 18px; }
 .hint:has(+ .wrong:not([hidden])) { display: none; }
 .wrong { font-weight: 500; color: var(--alert); }
 .wrong::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: currentColor; }
-.field[aria-invalid="true"] { border: 2px solid var(--alert); padding: 0 17px; }
+.field[aria-invalid="true"] { border: 2px solid var(--alert); padding: 0 17.5px; }
 
 /* ---- Card: a need of Breathe: raised glass, the name in the title face, a line, and the time in a sunk pill ---- */
 .need { align-self: stretch; flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 12px 14px; border-radius: 18px; background: var(--surface-calm); border: var(--border) solid var(--line); box-shadow: var(--shadow); }
@@ -249,20 +262,16 @@ svg { display: block; pointer-events: none; }
 .said { flex: 1; font-size: var(--text-l); }
 .cross { width: 16px; height: 16px; background: linear-gradient(currentColor, currentColor) center / 100% 1.6px no-repeat, linear-gradient(currentColor, currentColor) center / 1.6px 100% no-repeat; rotate: 45deg; }
 
-/* ---- A tile of two tracks: the words are larger, and a field has its caption beside it ---- */
+/* ---- A tile of two tracks: the words are larger ---- */
 @container (min-width: 440px) {
   .more { max-width: none; }
   .more .note { font: italic 400 clamp(26px, 14cqh, 32px)/1.15 var(--font-display); }
   .need .title { font-size: clamp(56px, 36cqh, 88px); }
   .need p:not(.badge) { font-size: 20px; }
   .badge { font-size: var(--text-l); }
-  .entry { display: grid; grid-template: 1fr auto / 1fr 1.4fr; column-gap: 20px; max-width: none; }
-  .entry .caption { font-size: 44px; }
-  .entry .field { grid-area: 1 / 2 / 3 / 3; height: 100%; font-size: min(70cqh, 150px); }
-  .hint { margin-bottom: 8px; font-size: var(--text-l); }
 }
 
-@media (max-width: 379px) { .page:not(.peek) { padding-inline: 8px; } .chips { gap: 4px; } .cell { padding-inline: 5px; } }
+@media (max-width: 379px) { .page:not(.peek) { padding-inline: 8px; } .chips { gap: 4px; } }
 
 /* no spring, no slide, no sweep: fades only, as in the app */
 @media (prefers-reduced-motion: reduce) {
