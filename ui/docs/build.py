@@ -169,13 +169,16 @@ class Library:
         line = lambda f: re.sub(r"\s*\n\s*", "", f.read_text("utf-8"))
         # what has no data-el there is of the app (a text, a picture): board.js leaves it when the look changes
         own = lambda html: re.sub(r"<(?!/)(?![^>]* data-el=)([a-z][a-z0-9]*)", r"<\1 data-own", html)
-        self.beside = {n: own(line(self.lib / "parts" / f"{n}.html")) for parts in SHEETS.values() for n in parts if (self.lib / "parts" / f"{n}.html").exists()}
+        self.beside = {n: own(line(self.lib / "parts" / f"{n}.html")) for parts in SHEETS.values() for n in parts if (self.lib / "parts" / f"{n}.html").exists() and all((k.folder / "markup" / f"{n}.html").exists() for k in self.board.looks.values())}
         for k in self.board.looks.values():
             k.markup.update({n: line(k.folder / "markup" / f"{n}.html") for n in self.beside})
         order = [*dict.fromkeys(self.kit.parts_of(ui, n)[0] for n in self.board.played), *self.board.bare]
         self.parts = sorted((Part(f.stem, self.lib / g, self.kit, self.board, order) for g in FOLDERS for f in sorted((self.lib / g).glob("*.json")) if not f.name.endswith(".guide.json")),
                             key=lambda p: (list(FOLDERS).index(p.group), p.place, p.name))
         self.by = {p.name: p for p in self.parts}
+        for p in self.parts:
+            if p.beside and p.name not in self.beside:  # a look does not draw it yet
+                p.beside = p.in_grid = False
         engines = next((f for f in (ui / "engines", ui.parent / "engines") if f.is_dir()), None)
         self.engines = [json.loads(f.read_text("utf-8")) for f in sorted(engines.glob("*/*.json")) if f.stem == f.parent.name] if engines else []
         self.changes = changelog(ui)
@@ -293,8 +296,10 @@ EMPTY = """<!doctype html>
 def take_line(lib: Library, part: Part | None = None) -> list:
     """How an app takes a part. The one place of these words: the pages and the skill have them from here."""
     names = taken(lib.lib, part) if part else ["<part>", "<part>"]
+    copied = [" “Copy a whole page”, under the live part, has this page round the example already."] if part and (part.in_grid or part.played) and any(e["good"] for e in part.examples) else []
     if not names:
-        return [P(["This part has no script: it is markup, and a look draws it. It needs one file, ", Link("lib.css", "../try/lib/lib.css"), "."])]
+        return [P(["This part has no script: it is markup, and a look draws it. It needs one file, ", Link("lib.css", "../try/lib/lib.css"), "."]),
+                *([P(["Then put an example into an empty page beside ", Code("lib/"), ".", *copied]), Pre(EMPTY, "index.html", "html")] if copied else [])]
     also = [lib.by[n].word if n in lib.by else pretty(n) for n in names if part and n != part.name]
     out = [P(["In the folder of your app, with Git and Python 3.11. The files come into ", Code("lib/"), " with a lock that names their commit."]
              + ([f" {' and '.join(also)} {'comes' if len(also) == 1 else 'come'} too: the examples have {'it' if len(also) == 1 else 'them'}."] if also else []) + [" Name all parts of your app in one call."]),
@@ -302,7 +307,7 @@ def take_line(lib: Library, part: Part | None = None) -> list:
     if part is None:
         return [*out, P(["Or copy the files by hand from ", Code("try/lib/"), " beside this file. The page of the part names them, under “Take it”."])]
     return [*out, P(["Or copy these files by hand into ", Code("lib/"), ", those of instruments/ into ", Code("lib/instruments/"), ". Then you have no lock."]), List([[Link(Code(f), f"../try/lib/{f}")] for f in files_of(lib.lib, names)], kind="files"),
-            P(["Then put an example into an empty page beside ", Code("lib/"), ", and serve the folder: ", Code("python3 -m http.server"), ". A browser loads no module from a file that is opened by itself. “Copy a whole page”, under the live part, has this page round the example already."]), Pre(EMPTY, "index.html", "html")]
+            P(["Then put an example into an empty page beside ", Code("lib/"), ", and serve the folder: ", Code("python3 -m http.server"), ". A browser loads no module from a file that is opened by itself.", *copied]), Pre(EMPTY, "index.html", "html")]
 
 
 def shape(markup: str, name: str) -> tuple:
@@ -511,14 +516,20 @@ def links(value, fix) -> None:
 
 
 def filled(lib: Library, text: str) -> str:
-    """What a page by hand takes from the data: {{engines}}, {{choose}}, {{take}}."""
+    """What a page by hand takes from the data: {{names}}, {{engines}}, {{choose}}, {{take}}."""
     def choose():
         rows = []
         for p in lib.parts:
             no = [[*said(begin(n["say"])), ": ", Strong([*instead(lib, n["instead"], "")])] for n in (p.guide or {}).get("not_when", [])]
             rows.append([P([Strong(tag(p)), ": ", *(said(p.one) if p.guide else ["its guide is in work"])]), *([P("Not when:"), List(no)] if no else [])])
         return [List(rows)]
-    fill = {"engines": lambda: [List([[Link(e["name"], f"{REPO}/tree/main/engines/{e['name']}"), ": ", *said(e["what"])] for e in lib.engines])] if lib.engines else [P("None yet.")],
+    def names():
+        code = lambda list_: [x for n in list_ for x in (Code(n), ", ")][:-1]
+        of = {g: sorted(p.name for p in lib.of(g)) for g in FOLDERS}
+        still = code(n for n in of["parts"] if not script_of(lib.lib, n))
+        return [P(["Standard parts: ", *code(of["parts"]), ". ", *still[:-2], " and ", still[-1], " have no script."]), P(["Instruments: ", *code(of["instruments"]), "."]),
+                P(["Looks to take: ", *code(sorted(k.name for k in lib.board.looks.values() if k.invented)), "."])]
+    fill = {"names": names, "engines": lambda: [List([[Link(e["name"], f"{REPO}/tree/main/engines/{e['name']}"), ": ", *said(e["what"])] for e in lib.engines])] if lib.engines else [P("None yet.")],
             "choose": choose, "take": lambda: take_line(lib)}
     return re.sub(r"\{\{(\w+)\}\}", lambda m: markdown(fill[m[1]]()).strip() if m[1] in fill else m[0], text)
 

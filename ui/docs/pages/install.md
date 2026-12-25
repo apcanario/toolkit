@@ -119,11 +119,7 @@ A part sends `partchange` before it changes. Read `e.detail`, not the element: t
 
 ## Which parts there are
 
-Standard parts: `button`, `card`, `choice`, `disclosure`, `edit-list`, `field`, `fit`, `grouped-list`, `hidden-controls`, `long-press`, `pager`, `row`, `sheet`, `slider`, `switch`, `tabs`, `tick-row`, `toast`. For a form: `alert`, `checkbox`, `danger`, `link`, `radio`, `search`, `select`, `table`. `card`, `row`, `alert`, `danger`, `link` and `radio` have no script.
-
-Instruments: `bands`, `bloom`, `breath-ring`, `cited-answer`, `dial`, `facets`, `film`, `filter-rail`, `find-all`, `glossary`, `handpan`, `ladder`, `language`, `line-in-place`, `meter`, `picked-card`, `picture-dictionary`, `queued-switch`, `radar`, `role-rows`, `scenes`, `sphere`, `sphere-swap`, `step-grid`, `strip`, `task-cards`, `thread`, `touch-pad`, `trail-reader`, `work-steps`.
-
-Looks to take: `eightbit`, `fantasy`, `minimal`, `scifi`, `tube`.
+{{names}}
 
 - `minimal`: black, white and one red, two sizes of type.
 - `eightbit`: drawings on a grid of large pixels.

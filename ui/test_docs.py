@@ -97,6 +97,30 @@ class Site(unittest.TestCase):
         self.assertIn(f'href="{build.REPO}/blob/main/ui/guide.md"', read("install.html"))
         self.assertIn("(parts/tabs.md#examples)", read("install.md"))
 
+    def test_a_look_that_does_not_draw_a_part_of_the_reading_takes_it_from_no_page(self):
+        ui = copy_of(self.top / "new" / "ui")
+        (ui / "concepts" / "minimal" / "markup" / "reader.html").unlink()
+        out = self.top / "undrawn"
+        build.write_site(ui, out)
+        self.assertEqual(check.faults(out, ui), [])
+        self.assertNotIn('id="live"', (out / "parts" / "reader.html").read_text("utf-8"))
+        self.assertIn('id="live"', (out / "parts" / "drawer.html").read_text("utf-8"))
+
+    def test_take_it_names_the_button_only_where_it_is(self):
+        for page in (self.out / "parts").glob("*.html"):
+            text = page.read_text("utf-8")
+            self.assertEqual("“Copy a whole page”" in text, 'class="copy first"' in text, page.name)
+            self.assertLessEqual('class="copy first"' in text, "&lt;!-- the example --&gt;" in text, f"{page.name}: the button has the empty page that it copies")
+
+    def test_install_names_each_part_and_each_look_to_take(self):
+        text = (self.out / "install.md").read_text("utf-8").split("## Which parts there are")[1].split("\n## ")[0]
+        named = set(re.findall(r"`([\w-]+)`", text))
+        lib = build.Library(UI)
+        self.assertEqual({p.name for p in lib.parts} - named, set())
+        self.assertEqual({k.name for k in lib.board.looks.values() if k.invented} - named, set())
+        alone = re.search(r"([^.]*) have no script", text)[1]
+        self.assertEqual(set(re.findall(r"`([\w-]+)`", alone)), {p.name for p in lib.parts if not build.script_of(lib.lib, p.name)})
+
     def test_the_line_at_the_foot_and_the_switch_for_search_engines(self):
         ui = copy_of(self.top / "line" / "ui")
         (ui / "PIN.toml").write_text('repo = "x/y"\ncommit = "0123456789abcdef0123456789abcdef01234567"\n', "utf-8")

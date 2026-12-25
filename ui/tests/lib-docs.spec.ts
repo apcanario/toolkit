@@ -259,6 +259,14 @@ test('the search finds each part by its name and by each need of its guide', asy
   await expect(page).toHaveURL(/parts\/handpan\.html/);
 });
 
+test('a part with no script of its own: the button copies a whole page there too', async ({ page }) => {
+  for (const part of ['row', 'questions']) {
+    await page.goto(`${SITE}parts/${part}.html`);
+    await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (t: string) => { (window as any).copied = t; } } }); });
+    await page.locator('.copy.first').click();
+    await expect.poll(() => page.evaluate(() => (window as any).copied ?? ''), part).toMatch(new RegExp(`^<!doctype html>[^]*data-part="${part}"[^]*</html>`));
+  }
+});
 test('the list of needs gets shorter with the words of a person', async ({ page }) => {
   await page.goto(`${SITE}which.html`);
   const seen = () => page.locator('.needs:visible h3').allTextContents(), all = await seen();
