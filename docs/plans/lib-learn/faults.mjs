@@ -2,12 +2,15 @@
 // Planted faults in the reading parts: each must make a test of ui/tests/lib-learn.spec.ts red.
 //   node docs/plans/lib-learn/faults.mjs [n...]     exit 1 when a fault is not found     VERIFY_CHROMIUM: another Chromium
 import { spawn } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /** Each: a text in a file of ui/lib/, and what stands there instead. `test`: the tests that can see it. */
 export const FAULTS = [
   { name: 'a closed drawer stays in the way of the keyboard', file: 'drawer.css', from: 'visibility: hidden; translate: -100% 0;', to: 'translate: -100% 0;', test: 'opens with the focus' },
-  { name: 'the focus does not go back to the opener', file: 'drawer.js', from: "if (shut(el)) of(root, 'drawer', el)[0]?.focus();", to: 'shut(el);', test: 'opens with the focus' },
+  { name: 'the focus does not go back to the opener', file: 'drawer.js', from: 'opener.checkVisibility({ visibilityProperty: true }))?.focus();', to: 'opener.checkVisibility({ visibilityProperty: true }));', test: 'opens with the focus' },
   { name: 'the drawer does not take the focus', file: 'drawer.js', from: "named(el, 'close')?.focus();", to: '', test: 'opens with the focus' },
   { name: 'the opener does not say that it is open', file: 'drawer.js', from: "set(opener, 'aria-expanded', open);", to: '', test: 'opens with the focus' },
   { name: 'a link leaves the drawer open', file: 'drawer.js', from: "e.target.closest('a[href]')) shut(el);", to: 'false) shut(el);', test: 'opens with the focus' },
@@ -56,8 +59,10 @@ export const FAULTS = [
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const ask = process.argv.slice(2).map(Number), list = ask.length ? ask : FAULTS.map((_, i) => i + 1), lost = [];
+  // a folder of its own for each run: Playwright empties the one it gets, also when another run stands in it
+  const runs = mkdtempSync(join(tmpdir(), 'faults-'));
   const run = n => new Promise(done => {
-    const out = [], child = spawn('npx', ['playwright', 'test', 'lib-learn', '--project', 'chromium', '--workers', '1', '--reporter', 'line', '--grep', FAULTS[n - 1].test], { cwd: fileURLToPath(new URL('../../../ui', import.meta.url)), env: { ...process.env, FAULT: String(n) } });
+    const out = [], child = spawn('npx', ['playwright', 'test', 'lib-learn', '--project', 'chromium', '--workers', '1', '--reporter', 'line', '--output', join(runs, String(n)), '--grep', FAULTS[n - 1].test], { cwd: fileURLToPath(new URL('../../../ui', import.meta.url)), env: { ...process.env, FAULT: String(n) } });
     child.stdout.on('data', d => out.push(d)); child.stderr.on('data', d => out.push(d));
     child.on('close', code => done({ code, out: Buffer.concat(out.map(Buffer.from)).toString() }));
   });
@@ -67,6 +72,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.log(`${String(n).padStart(2)}  ${found ? 'found    ' : 'NOT FOUND'}  ${FAULTS[n - 1].name}`);
   } };
   await Promise.all([next(), next(), next(), next()]);
+  rmSync(runs, { recursive: true, force: true });
   console.log(lost.length ? `not found: ${lost.sort((a, b) => a - b).join(', ')}` : 'each fault is found');
   process.exitCode = lost.length ? 1 : 0;
 }
