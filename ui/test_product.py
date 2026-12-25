@@ -33,14 +33,14 @@ class Product(unittest.TestCase):
         cls.addClassCleanup(tmp.cleanup)
         cls.tmp = Path(tmp.name)
         cls.tree = cls.tmp / NAME
-        cls.git("init", "-q")
-        cls.git("add", "-A")
-        cls.git("commit", "-qm", "old")
         # the second build goes into a clone with an old file
         cls.second = cls.tmp / "clone"
         for file in (".github/own.yml", "gone.txt", "VERSIONS.md"):
             (cls.second / file).parent.mkdir(parents=True, exist_ok=True)
             (cls.second / file).write_text("old", "utf-8")
+        cls.git("init", "-q")
+        cls.git("add", "-A")
+        cls.git("commit", "-qm", "old")
         two = [subprocess.Popen([sys.executable, str(UI / "product/build.py"), str(out)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env={**os.environ, "PYTHONHASHSEED": seed}) for out, seed in ((cls.tree, "1"), (cls.second, "2"))]
         said = [p.communicate()[0] for p in two]
         if any(p.returncode for p in two):

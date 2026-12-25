@@ -137,7 +137,8 @@ def docs(src: Path, out: Path, words: dict[str, str], commit: str, date: str) ->
     """The documentation, with the looks that are here to take. The page Install knows only the source, so its first note is another one."""
     shutil.rmtree(src / "ui/fronts")
     (src / "ui/fronts").mkdir()
-    (src / "ui/CHANGELOG.md").write_text(for_docs(filled((src / "ui/product/CHANGELOG.md").read_text("utf-8"), words, "CHANGELOG.md"), date), "utf-8")
+    told = for_docs(filled((src / "ui/product/CHANGELOG.md").read_text("utf-8"), words, "CHANGELOG.md"), date)
+    (src / "ui/CHANGELOG.md").write_text(re.sub(r"\]\((?!\w+:)", f"](https://github.com/{words['repo']}/blob/main/", told), "utf-8")
     install = src / "ui/docs/pages/install.md"
     page = install.read_text("utf-8")
     # what is true of the source only: its check in Node knows the locks of the source, and a clone of the public repo has only what is in a version
