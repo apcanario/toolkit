@@ -37,6 +37,17 @@ test('fantasy: the number and the name of the slider are over the cut, and the g
   }
 });
 
+test('scifi: the number of the slider does not lie over its name, at each size of the window', async ({ page }) => {
+  await page.goto(`${FILE}?theme=scifi&mode=light`);
+  for (const [width, height] of [...WINDOWS, [1280, 900], [1600, 900]]) {
+    await page.setViewportSize({ width, height });
+    const found = await page.locator('#grid [data-cell="slider"]').evaluate(cell => { const of = (s: string) => cell.querySelector(s)!.getBoundingClientRect(), number = of('.figure'), name = of('.what'); return { apart: number.top - name.bottom, line: of('.level').top - number.bottom, high: number.height }; });
+    expect(found.apart, `${width} x ${height}: under the name`).toBeGreaterThanOrEqual(0);
+    expect(found.line, `${width} x ${height}: on its line`).toBeGreaterThanOrEqual(0);
+    expect(found.high, `${width} x ${height}: a large number`).toBeGreaterThan(38);
+  }
+});
+
 for (const mode of ['dark', 'light'] as const) for (const [width, height] of [[360, 780], [390, 844], [1440, 900]]) test(`fantasy: the serpent of the handpan lies over no word of a field, ${mode}, ${width} px`, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width, height });

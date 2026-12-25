@@ -1,5 +1,4 @@
-// Search: a native input of the type search. The library adds the button that empties it, the same in each browser: it is there while there are words,
-// and the focus goes back to the input. What is found is the app's: it listens to `input`.
+// Search: a native input of the type search, and the button that empties it. What is found is the app's: it listens to `input`.
 import { define, give, isControlled, named, partOf, send } from './core.js';
 
 const show = el => { const input = named(el, 'input'), clear = named(el, 'clear'); if (input && clear && clear.hidden !== !input.value) clear.hidden = !input.value; };

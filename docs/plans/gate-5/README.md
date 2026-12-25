@@ -91,6 +91,6 @@ It is no app: 1,437 tests of the library alone, in two browsers. Done in pull re
 **Found, and there before this step: two tests ran in no job, in no browser.** "300 cards and 8 groups on a phone, CPU 6x" (`lib-facets.spec.ts`) and "500 terms on a phone, CPU 6x" (`lib-glossary.spec.ts`). The night has them for WebKit. In Chromium both were red on a slow machine (216 ms for the second one, limit 200), so no job starts them there yet: `docs/NEXT.md`.
 
 ## What needs Pedro
-1. Over 5 minutes: green with a fault and a backlog item (recommended), or red?
+1. Done: over 5 minutes the check stays green with a fault and a backlog item. His yes came by way of the conductor.
 2. May a red night of WebKit open an issue (`issues: write` for one job)?
 3. For the roll-out: a yes for each repo to its row of the table in C, and the label `guard-change`.

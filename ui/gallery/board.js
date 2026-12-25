@@ -159,6 +159,12 @@ export function wear(root, cells, name, form) {
   if (focus && root.activeElement !== focus) { focus.focus({ preventScroll: true }); if (caret) focus.setSelectionRange(...caret); }
 }
 export const settled = (root, name, form) => { if (root.adoptedStyleSheets.includes(CUT)) root.adoptedStyleSheets = sheets(name, form); };
+/** The same for the mode alone. */
+export function atOnce(root) {
+  const put = (...cut) => { root.adoptedStyleSheets = [...root.adoptedStyleSheets.filter(s => s !== CUT), ...cut]; };
+  put(CUT);
+  requestAnimationFrame(() => setTimeout(put));
+}
 /** The page does not scroll behind an open sheet of this root. */
 export const lock = root => { for (const sheet of root.querySelectorAll('dialog')) new MutationObserver(() => page.toggleAttribute('data-sheet-open', sheet.open)).observe(sheet, { attributeFilter: ['open'] }); };
 
@@ -173,9 +179,12 @@ const modeOf = name => { const has = ['light', 'dark'].filter(m => !fronts[name]
 export const address = () => `?${new URLSearchParams({ theme: now.theme, mode: now.mode, ...now.part && { part: now.part }, ...(throws(now.theme) || now.part && Object.keys(fronts).some(throws)) && { seed } })}${location.hash}`;
 export const stay = () => { try { history.replaceState(history.state, '', address()); } catch { /* a frame with no address of its own */ } };
 
-let turn = 0, rest, below = dressed;
+let turn = 0, rest, below = dressed, fresh = true;
 function show(theme, mode = now.part ? now.mode : modeOf(theme)) {
   const front = fronts[theme], other = theme !== now.theme, swap = other || (still.isConnected && !!front.sheet);
+  // the first mode does not fade in
+  if (fresh && !swap && mode !== host.dataset.mode) atOnce(grid);
+  fresh = false;
   host.dataset.mode = page.dataset.mode = mode;
   if (swap) wear(grid, cells, theme);
   Object.assign(now, { theme, mode });

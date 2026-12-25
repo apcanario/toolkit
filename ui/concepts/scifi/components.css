@@ -90,12 +90,12 @@ path, circle { fill: none; stroke: var(--soft); vector-effect: non-scaling-strok
 .arm:is(:disabled, [aria-disabled="true"]) > * { opacity: .45; } .arm:is(:disabled, [aria-disabled="true"]) { color: color-mix(in srgb, var(--words) 60%, transparent); } .arm:disabled .apart { stroke-dasharray: 3 3; }
 .arm:focus-visible { outline-offset: -4px; border-radius: 14px; }
 
-/* ---- Slider: a piece of a very large ring ---- */
+/* ---- Slider: a piece of a very large ring. The number has the room between its name, which ends at 32 px, and its line ---- */
 .gauge { --w: min(100cqw - 48px, (100cqh - 140px) * 5, 460px); --o: calc(100cqw - 24px - var(--w)); --y: calc(100cqh - var(--w) * .2 - 18px); --x: calc(var(--o) + var(--w) * var(--at)); --sag: calc(var(--w) * (1.15 - sqrt(1.3225 - (var(--at) - .5) * (var(--at) - .5)))); --l: calc(var(--y) - 42px); position: absolute; inset: 0; }
 .bench .what { font-size: clamp(12px, 7.8cqw, 15px); max-width: calc(100% - 2 * var(--brink)); overflow-wrap: anywhere; position: absolute; inset-inline-start: var(--brink); top: 14px; }
 .rule, .run { inset-inline-start: var(--o); top: var(--y); width: var(--w); height: calc(var(--w) * .2); } .fill { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--x)) 0 0); } .bench:dir(rtl) .fill { clip-path: inset(0 0 0 calc(100% - var(--x))); }
 .rule .mark { stroke-width: 1.4; }
-.figure { position: absolute; inset-inline-start: var(--brink); bottom: calc(100% - var(--l) + 1px); font-size: clamp(38px, 26cqh, 64px); line-height: 1.05; font-weight: 250; letter-spacing: -.02em; white-space: nowrap; }
+.figure { position: absolute; inset-inline-start: var(--brink); bottom: calc(100% - var(--l) + 1px); font-size: clamp(38px, min(26cqh, (var(--l) - 34px) / 1.05), 64px); line-height: 1.05; font-weight: 250; letter-spacing: -.02em; white-space: nowrap; }
 .level { position: absolute; inset-inline-start: var(--brink); top: var(--l); width: max(0px, var(--x) - 26px); height: 1px; background: var(--soft); }
 .drop { position: absolute; inset-inline-start: calc(var(--x) - 12px); top: var(--l); width: 12px; height: calc(var(--y) + var(--sag) - var(--l) - 18px); background: linear-gradient(to top right, transparent calc(50% - .8px), var(--rest) calc(50% - .4px) calc(50% + .4px), transparent calc(50% + .8px)) 0 0 / 12px 12px no-repeat, linear-gradient(var(--rest), var(--rest)) 100% 12px / 1px 100% no-repeat; } .bench:dir(rtl) .drop { scale: -1 1; }
 .grip { width: 38px; height: 38px; inset-inline-start: calc(var(--x) - 19px); top: calc(var(--y) + var(--sag) - 19px); transition: rotate var(--fold) var(--seat), scale var(--near) var(--seat); } .rim { stroke: var(--hi); stroke-width: 2.4; }

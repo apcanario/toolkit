@@ -131,3 +131,37 @@ test('the button that empties the search is over the input, also while the input
     await expect(input, look).toHaveValue('');
   }
 });
+
+test('the sign of a date follows the look and not the device: it is dark by day and light by night', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  for (const mode of ['light', 'dark']) {
+    await page.goto(`${FILE}?theme=portfolio&mode=${mode}`);
+    // a page round it that takes both from the device, as an app or a site can
+    await page.evaluate(() => { document.head.append(Object.assign(document.createElement('meta'), { name: 'color-scheme', content: 'light dark' })); });
+    await page.locator('#forms').evaluate(e => e.scrollIntoView());
+    await expect(page.locator('#form')).toHaveAttribute('data-mode', mode);
+    expect(await page.locator('#form [type="date"]').evaluate(e => getComputedStyle(e).colorScheme), mode).toBe(mode);
+  }
+});
+
+test('esc by day on a dark device: the group comes in its light and does not fade to it', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.addInitScript(() => { const seen: string[] = (window as any).seen = []; const look = () => { const h = document.getElementById('form'); if (h?.dataset.mode === 'light') { const c = getComputedStyle(h).getPropertyValue('--b1'); if (seen.at(-1) !== c) seen.push(c); } requestAnimationFrame(look); }; look(); });
+  await page.goto(`${FILE}?theme=esc&mode=light`);
+  await page.locator('#forms').evaluate(e => e.scrollIntoView());
+  await expect(page.locator('#form')).toHaveAttribute('data-mode', 'light');
+  await page.waitForTimeout(400);
+  expect(await page.evaluate(() => (window as any).seen), 'one colour from the first frame').toHaveLength(1);
+  // a hand on the switch, with the group in view, still gets the fade of the look
+  await page.locator('#mode').evaluate((e: HTMLElement) => e.click());
+  expect(await page.locator('#form').evaluate(async h => { await new Promise(requestAnimationFrame); return h.getAnimations().length; })).toBeGreaterThan(0);
+});
+
+test('the search of the group counts what it finds', async ({ page }) => {
+  await page.goto(FILE);
+  const search = page.locator('#form [data-part="search"]'), input = search.locator('[data-el="input"]'), found = search.locator('[data-el="found"]');
+  await expect(found).toHaveText('2 of 14 recordings');
+  for (const [words, said] of [['Choir', '2 of 14 recordings'], ['take', '2 of 14 recordings'], ['the', '5 of 14 recordings'], ['zz', '0 of 14 recordings'], ['', '14 recordings'], ['rain', '2 of 14 recordings']]) { await input.fill(words); await expect(found, words).toHaveText(said); }
+  await search.locator('[data-el="clear"]').click();
+  await expect(found).toHaveText('14 recordings');
+});

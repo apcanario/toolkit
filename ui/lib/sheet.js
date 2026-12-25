@@ -3,14 +3,18 @@
 import { all, define, give, idOf, isControlled, named, partOf, send, set, within } from './core.js';
 
 const LIGHT = 'closedBy' in (globalThis.HTMLDialogElement?.prototype ?? {});
+// Chrome before 105, Safari before 15.6 and Firefox before 103 know the dialog and not `:modal`: matches() throws
+const MODAL = CSS.supports('selector(:modal)') ? ':modal' : '[open]';
 const FOCUS = 'a[href], button, input, select, textarea, summary, iframe, audio[controls], video[controls], [contenteditable], [tabindex]';
+// Safari before 17.4 has no checkVisibility()
+const seen = x => x.checkVisibility ? x.checkVisibility({ visibilityProperty: true }) : x.getClientRects().length > 0 && getComputedStyle(x).visibility === 'visible';
 // what the Tab key can reach: of the radios of one name, the browser stops at the checked one only
 const stopsIn = sheet => {
-  const list = all(sheet, FOCUS).filter(x => x.tabIndex >= 0 && !x.matches(':disabled') && !x.closest('[inert]') && x.checkVisibility({ visibilityProperty: true }));
+  const list = all(sheet, FOCUS).filter(x => x.tabIndex >= 0 && !x.matches(':disabled') && !x.closest('[inert]') && seen(x));
   return list.filter(x => x.type !== 'radio' || x.checked || !list.some(y => y.type === 'radio' && y.checked && y.name === x.name && y.form === x.form));
 };
 const onScrim = e => {
-  if (!e.target.matches?.('[data-part="sheet"]:modal')) return false;
+  if (!e.target.matches?.(`[data-part="sheet"]${MODAL}`)) return false;
   const r = e.target.getBoundingClientRect();
   return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
 };
@@ -44,7 +48,7 @@ define('sheet', {
     cancel(e) { if (e.target.dataset?.part === 'sheet' && isControlled(e.target)) { e.preventDefault(); send(e.target, { open: false }); } },
     keydown(e, root) {
       const sheet = partOf(e, 'sheet');
-      if (e.key !== 'Tab' || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || !sheet?.matches(':modal')) return;
+      if (e.key !== 'Tab' || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || !sheet?.matches(MODAL)) return;
       const stops = stopsIn(sheet), at = root.activeElement;
       if (stops.length && at !== (e.shiftKey ? stops[0] : stops.at(-1)) && !(e.shiftKey && at === sheet)) return;
       e.preventDefault();

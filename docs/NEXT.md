@@ -1,13 +1,38 @@
 # Next
 
 **The check of a pull request has 5 minutes (`v0.31.0`, 2026-12-25, step GATE-5):** `docs/plans/gate-5/README.md` (the plan, the roll-out, what waits for Pedro), `apps.md` (for the session that repairs an app), `guard/README.md`, "Times".
-- **Waits for Pedro:** green with a fault above 5 minutes (as built) or red; the roll-out, repo by repo.
+- Above 5 minutes the check stays green and names the fault: Pedro's yes to it came by way of the conductor. **Waits for Pedro:** the roll-out, repo by repo.
 - **The toolkit's own check takes 10 to 11 minutes now, 10 is the target:** one part of Chromium has the long tests (646 and 588 s in two runs, the others 280 to 460). Plan, part D.
-- **The first night of WebKit was red by one test** (run 51709414171): "500 terms on a phone, CPU 6x", `ui/tests/lib-glossary.spec.ts`, worst search 443 ms, limit 400. No job ran it before. Until a row in `ui/` looks at it, a red night says nothing new.
 - **The roll-out:** one, for v0.30.0 was never rolled out. In each repo `copier update`, then `[split.seconds]`, then `guard/install.py`: it chooses the `gate.yml` by these numbers. wado-ryu without them gets one job.
 - After it: `check = { flow = "ci.yml", job = "check", limit = 10 }` for the toolkit in the config of the drift page, and the page new. Until a repo has v0.31.0 its line says "not corrected".
 - Then the slow apps, with `apps.md`: wado-ryu `cases`, groovebox `pages` and `play`, rstr `app`.
 - Not seen: a real app with this gate, a private repo (two cores), Windows, the drift page with real runs of the apps.
+
+**The sixth train (2026-12-25, step TRAIN-6):** EN6, CPU-6X and DOCS-FIX on TRAIN-5; the entries are below. No release, no tag.
+- A pull request runs no WebKit: read the run of `webkit-nightly.yml` on the last commit of the branch, first of all the times of `lib-glossary` and `lib-facets`.
+- After new CSS build `ui/docs/data/browsers.json` again (the head of `ui/docs/browsers.mjs` says how): the units of `ui` only note an old table and stay green, so it was old on the branch of DOCS-FIX.
+- **A note took the tap of a finger that was down on a button under it, repaired in `ui/lib/toast.js`.** It was the red test of the first Safari run (51729444048, "one note at a time"). An app with `toast` takes the file again. With `data-controlled` it is as before: the app shows the note itself.
+- **Not found:** how a note came over that button in a window of 1280 by 720, where all notes stand at the top or the foot. 66 runs in WebKitGTK did not show it. If the test is red again, its message says where the button, the finger and each note were.
+- **"ResizeObserver loop" in the documentation, repaired in `ui/docs/try.js`** (second Safari run, 51734493959, the page of the link): older than this train, by chance only when a sheet came late. In WebKitGTK with a late sheet 55 of 55 loads were red, now 0 of 103. A `ResizeObserver` measures nothing in its callback that makes the browser lay the page out while a sheet is on its way.
+- The slowest search in 500 terms took 194 ms at CPU 6x here, corrected, limit 200: think of that before this test goes into a job in Chromium.
+- rlx, by day on a dark device: the border that the browser itself draws round the queued switches is grey now and was light. The look does not say a border there; the rows need one of their own, or none.
+
+**What the documentation and the showcase found (2026-12-25, step DOCS-FIX):** `docs/plans/docs-fix/notes.md`, point by point; pictures `390.jpg` and `1280.jpg` there, old beside new. No version, no tag.
+- The portfolio takes the board and the documentation again; an app that has `edit-list` (ram, its item 40), `picked-card`, `trail-reader`, `filter-rail`, `find-all` or `sheet` takes those files again.
+- **Live tiles for 17 parts of the documentation** (select, search, danger, checkbox, radio, link, alert, table, bands, breath ring, scenes, edit list, fit, grouped list, hidden controls, long press, tick row). Large: the first eight stand in the group "Form", and `stage()` of `ui/docs/build.py` knows only the grid and the instruments; they also need `plain.css` of each look in `looks/`, and the test of all looks grows by eight pages. The other nine stand on no board at all: they need a tile first.
+- **A finger at the edge of an instrument's tile** (13 of them): the first stroke stays in the list of the tile, and at its end the page goes on. A free margin for the thumb is a change of the layout in 15 looks, so Pedro decides it.
+- **The page of a standard part is at its limit** (`lib-docs.spec.ts`, "the weight of a page"): 89.46 kB of 89.5 with this step, before it 89.16, and 89.47 since TRAIN-6. The next line in `board.js` or `core.js` makes it red: do the row below first, and do not move the limit.
+- **The scripts go out with their comments** (170 kB, 135 without) and in one piece (115 kB with gzip). To take comments out of JavaScript safely needs a real parser, and the build is Python with no Node: a plain search breaks on a text or a pattern with `//` in it. The cut in two belongs to the same row.
+- In a dark tile only the date has the dark signs of the browser. The list of a select and the scroll bars follow the page; by day all follow the tile now.
+- Danger and the picked card answer a tap with nothing on the board: left so, as the list says.
+- The places `seen` of the handbook in the guides still name the old files. Each names its commit, so it is true there. The new places were not checked: this session read no other repository.
+- Not seen: a real phone, Safari, Firefox, a screen reader. The old browsers for `sheet` are only acted: a test takes `:modal` and `checkVisibility` away.
+
+**The storage engine has the changes of ram (2026-12-25, step EN6):** `engines/storage/`, from item 33 of the backlog of ram. No release, no tag.
+- ram, after the merge, from `main`: `docs/plans/en6/ram.patch`, its first lines say how. Its old copy must be deleted first: `take.py` does not write over a file with no lock.
+- Open: an open that needs an upgrade gets the message of a blocked one when the upgrade has not begun after about 4 seconds, also when nothing is blocked (a long upgrade or a long write in another tab, a slow phone). How long that takes on an old phone is not measured. When it happens: the app opens again after the message, or the engine gets a longer time (`WAIT`).
+- Open: an open of the stored version behind a blocked upgrade still waits with no message, for example old code out of a cache. ram's own copy does the same.
+- Not seen: a real phone, a phone with no room left, Safari, Firefox.
 
 **The fifth train (2026-12-25, step TRAIN-5):** LIB-SWIPE on TRAIN-4, the entry below. The first run in WebKit (51714190762) was red, and four commits repair it: the end of `docs/plans/lib-swipe/notes.md`. A pull request runs no WebKit now: read the run of `webkit-nightly.yml` on the last commit of the branch.
 
@@ -26,14 +51,14 @@
 - Pedro looks at `looks.jpg`: is the choice of minimal right as a slope, does esc miss the colours in its sheet tile, and do the drawn pads in the sheet tile of grv look like its buttons (they have the same flat colour, and the check does not see that).
 - A new part gets a line `order` in its contract when its controls have one. The check reads the first words: "left to right", "as one reads" or "low at the left".
 - **The instruments are not in the rule for pictures.** By hand: each of their drawings answers a hit or a value, but the maps in the nine fields of the handpan of portfolio and the globe behind the bands of the harmony pad of rcl hide what one must read. A row for these two.
-- **Not found:** in WebKit on GitHub the third of three quick taps in the view of all looks did nothing in three runs (`ui/tests/board.spec.ts`, "one note at a time"). About 1,900 runs there in five settings did not show it, nor 200 rounds in WebKitGTK. The test taps now when the note before is open, and says which events came. If it is red again, start with that message.
+- **Not found:** in WebKit on GitHub the third of three quick taps in the view of all looks did nothing in three runs (`ui/tests/board.spec.ts`, "one note at a time"). About 1,900 runs there in five settings did not show it, nor 200 rounds in WebKitGTK. It came again on 25 December 2026 and is partly found: see the sixth train, above.
 - Row E (the right sizes) is next: some buttons are emptier now, above all Save in portfolio and Play in portfolio and rdr, and they are as large as before.
 - An app does not get a new drawing by itself: portfolio, rcl, rdr, grv, ram and esc keep their own page. The board of the portfolio is taken again.
 - Not seen: a real phone, Safari, a screen reader.
 
 **The fourth train (2026-12-24, step TRAIN-4):** I8, I10, I11, FIX-F, the looks fantasy, rstr, scifi (rings) and tube, and two patches of groovebox and rdr, on TRAIN-3.
 - **WebKit runs at night, not on each change (2026-12-25, step GATE-5):** `.github/workflows/webkit-nightly.yml`, six jobs, on `main` and by hand. Look at it in the morning (`gh run list --workflow webkit-nightly.yml`): a red night says it nowhere else. An issue for each red night needs `issues: write`: not decided. After a change that Safari can feel, start it by hand on the branch.
-- **Two tests run in Chromium in no job:** the ones with "CPU 6x" in `ui/tests/lib-facets.spec.ts` and `lib-glossary.spec.ts`. Both were red on a slow machine (216 ms for the second one, limit 200), with no correction for it. A row in `ui/`; then `swap.spec` in the last command of the job `ui` becomes `swap board lib`.
+- **The two searches with "CPU 6x" (2026-12-25, step CPU-6X):** repaired, see the changelog. In Chromium they still run in no job until the last command of the job `ui` in `.github/workflows/ci.yml` says `swap board lib` in place of `swap.spec`. WebKit was measured in WebKitGTK here: look at the next night for the time on a runner of GitHub. Not seen: a real iPhone.
 - **The speed test of WebKit has no correction for a slow machine** (`by` is 1 in `ui/tests/swap.spec.ts`): the runners of GitHub differ by 1.9 times. When it is red, read "fixed work" first: 31 ms is a quick one, 58 a slow one.
 - Chromium loses the answer to a change of the window size now and then on a full machine, and Playwright waits for it with no limit: that is why jobs of `design/` stood still on 24 and 25 December 2026. `design/words.mjs` measures the look again in a new browser and says so. `setViewportSize` in `design/screens.mjs`, `ui/front-check.mjs` and the specs has no such guard; the job `design` has no `timeout-minutes`.
 - `ui/tests/lib-front-seeds.spec.ts` was red two times in WebKit on GitHub: all words under the first tile had changed, so a tile had moved. Who moved it is not proven. If it is red again, its message says which of the two it is.
@@ -253,7 +278,7 @@
 
 **The storage engine (2026-12-24, step EN3):** `engines/storage/`, from ram at `95a79eb`. No release, no tag.
 - The template offers it (`copier.yml`, a line in `src/main.ts.jinja`).
-- ram, after the merge, from `main`: `python3 ui/take.py --engines storage --into <ram>/www/engines`. The module is the same byte for byte; only `lock.json` is new. Its test that compares the copy with `docs/plans/ram-1/engines/` can then go.
+- ram takes it after step EN6, at the top of this file.
 - groovebox and rstr keep their own storage (`docs/plans/2026-12-23-stacks.md`, part 3).
 - Not seen: a real phone, a phone with no room left.
 

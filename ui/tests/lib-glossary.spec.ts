@@ -1,6 +1,7 @@
 // The glossary of ui/lib/instruments/: the behaviour on the bare markup, in the document and in a shadow root, and its time with 500 terms.
 import { expect, test, type Page } from '@playwright/test';
 import { focused, open, run, TERMS, told } from './book-page';
+import { CAP, NORMAL, fixedWork } from './swap-judge';
 
 const PHONE = { width: 390, height: 844 }, WIDE = { width: 1000, height: 700 }, BOX = 'height: 420px';
 const search = (page: Page) => page.locator('[data-el="search"]'), left = (page: Page) => page.locator('[data-el="left"]');
@@ -145,20 +146,36 @@ test('at 320 px and with long words nothing is wider than the part, each target 
   expect(Math.abs(await under(page, '[data-section="plane"]'))).toBeLessThanOrEqual(2);
 });
 
+test('300 terms: each has its words as soon as the data are there, and a term that the app shows stays at its place', async ({ page }) => {
+  await open(page, 'glossary', { box: BOX });
+  const [empty, at] = await run(page, `(() => { lib.fill(part, { terms: Array.from({ length: 300 }, (_, i) => ({ id: i, term: 'Term ' + i, reading: 'Reading ' + i, meaning: 'What it means, in more words than one line of a phone can hold' })) }); const empty = [...part.querySelectorAll('[data-word], [data-reading], [data-meaning]')].filter(e => !e.textContent).length; lib.show(part, 250); return [empty, part.querySelector('[data-term="250"]').getBoundingClientRect().top]; })()`);
+  expect(empty).toBe(0);
+  await page.waitForTimeout(400);
+  expect(Math.abs(await page.locator('[data-term="250"]').evaluate(e => e.getBoundingClientRect().top) - at)).toBeLessThanOrEqual(1);
+});
+
 const LIMIT = 200; // ms from the last letter to the new list, on a processor six times slower, without the time that it waits for the next letter
+// Each search is made in three rounds and the middle one counts: one stall of the machine is no search. The first round, with a cold page, has a limit of its own for its middle. In Chromium the runner is measured too, as for a swap (swap-judge.ts), and corrected by CAP at the most.
+// WebKit has no brake: there it is the plain time of the machine. It finds work that grows with the list (443 ms on a runner, before the fix), and says nothing about a slow phone.
 test(`500 terms on a phone, CPU 6x: a search shows its terms in under ${LIMIT} ms`, async ({ page, browserName }) => {
   const terms = Array.from({ length: 500 }, (_, i) => ({ id: i, term: `Term ${i} ${TERMS.terms[i % 18].term}`, reading: `Reading ${i * 7 % 500}`, meaning: 'What it means, in some words that a person reads', group: `g${i % 8}` }));
   await open(page, 'glossary', { box: 'height: 700px', data: { lang: 'en', groups: Array.from({ length: 8 }, (_, i) => ({ id: `g${i}`, name: `Group ${i}` })), terms } });
-  if (browserName === 'chromium') await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 6 });
-  const times: number[] = await page.evaluate(async () => {
-    const input = part.querySelector<HTMLInputElement>('[data-el="search"]')!, out: number[] = [];
+  const brake = browserName === 'chromium';
+  if (brake) await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 6 });
+  const rest = () => page.waitForTimeout(600); // the marks that come later are not in the measure of the runner
+  await rest();
+  const before = brake ? await fixedWork(page) : 0;
+  const rounds: number[][] = await page.evaluate(async () => {
+    const input = part.querySelector<HTMLInputElement>('[data-el="search"]')!, all: number[][] = [];
     // Enter asks at once
-    for (const text of ['term', 'reading 7', 'kerf', 'e', '', 'some words', 'saw', 'xyz', '']) { input.value = text; const from = performance.now(); input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); part.getBoundingClientRect(); await new Promise<void>(done => requestAnimationFrame(() => { const c = new MessageChannel(); c.port1.onmessage = () => done(); c.port2.postMessage(0); })); out.push(performance.now() - from); }
-    return out;
+    for (let round = 0; round < 3; round++) { const out: number[] = []; for (const text of ['term', 'reading 7', 'kerf', 'e', '', 'some words', 'saw', 'xyz', '']) { input.value = text; const from = performance.now(); input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); part.getBoundingClientRect(); await new Promise<void>(done => requestAnimationFrame(() => { const c = new MessageChannel(); c.port1.onmessage = () => done(); c.port2.postMessage(0); })); out.push(performance.now() - from); } all.push(out); }
+    return all;
   });
-  const sorted = [...times].sort((a, b) => a - b);
-  console.log(`500 terms, CPU 6x, ms to the new list: ${times.map(t => Math.round(t)).join(', ')}`);
+  await rest();
+  const by = brake ? Math.min(CAP, Math.max(1, (before + await fixedWork(page)) / 2 / NORMAL)) : 1, times = rounds[0].map((_, i) => rounds.map(r => r[i]).sort((a, b) => a - b)[1] / by), sorted = [...times].sort((a, b) => a - b);
+  console.log(`500 terms, ${brake ? `CPU 6x, the runner ${by.toFixed(2)}x slower than normal` : 'no brake on the processor'}, ms to the new list, corrected, the middle of three: ${times.map(t => Math.round(t)).join(', ')}; as measured: ${rounds.map(r => r.map(t => Math.round(t)).join(' ')).join(' | ')}`);
   expect(sorted[4]).toBeLessThan(LIMIT);
   expect(sorted[8]).toBeLessThan(2 * LIMIT);
+  expect([...rounds[0]].sort((a, b) => a - b)[4] / by, 'the first round').toBeLessThan(2 * LIMIT);
 });
 declare const part: HTMLElement;

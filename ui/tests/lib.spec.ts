@@ -98,3 +98,19 @@ test('lib.css: the page does not scroll behind a sheet, and a field has 16 px', 
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe('hidden');
   expect(await page.locator('input').evaluate(el => getComputedStyle(el).fontSize)).toBe('16px');
 });
+
+test('sheet: a browser that knows the dialog and not `:modal` gets no error from a tap, and the sheet opens, holds the focus and closes', async ({ page }) => {
+  const errors: string[] = []; page.on('pageerror', e => errors.push(String(e)));
+  await page.addInitScript(() => {
+    const supports = CSS.supports.bind(CSS), matches = Element.prototype.matches;
+    delete (Element.prototype as any).checkVisibility; // it came with `:modal`, or later
+    CSS.supports = ((...a: [string, string]) => a[0].includes(':modal') ? false : supports(...a)) as typeof CSS.supports;
+    Element.prototype.matches = function (s: string) { if (s.includes(':modal')) throw new DOMException(`'${s}' is not a valid selector.`, 'SyntaxError'); return matches.call(this, s); };
+  });
+  await open(page, 'sheet', false);
+  const sheet = page.getByRole('dialog', { name: 'Settings' });
+  await page.getByRole('button', { name: 'Open sheet' }).click(); await expect(sheet).toBeVisible();
+  for (let i = 0; i < 5; i++) { await page.keyboard.press('Tab'); expect(await page.evaluate(() => !!document.activeElement!.closest('dialog'))).toBe(true); }
+  await page.mouse.click(3, 3); await expect(sheet).toBeHidden();
+  expect(errors).toEqual([]);
+});

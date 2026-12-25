@@ -1,5 +1,6 @@
 // The full filter of ui/lib/instruments/: the behaviour on the bare markup, in the document and in a shadow root, and its time with 300 cards and 8 groups.
 import { expect, test, type Page } from '@playwright/test';
+import { CAP, NORMAL, fixedWork } from './swap-judge';
 import { focused, GROUPS, ITEMS, open, run, told } from './tasks-page';
 
 const WIDE = { width: 1000, height: 800 }, PHONE = { width: 390, height: 844 };
@@ -171,6 +172,7 @@ test('at 320 px and with long words nothing is wider than the sheet, and each ta
 });
 
 const LIMIT = 200; // ms from the finger to the new list, on a processor six times slower
+// Three rounds, the middle one of each tap counts, and in Chromium the runner is measured too: as in lib-glossary.spec.ts. WebKit has no brake: there it is the plain time of the machine.
 test(`300 cards and 8 groups on a phone, CPU 6x: from a tap to the new list under ${LIMIT} ms`, async ({ page, browserName }) => {
   await page.setViewportSize(PHONE);
   const names = ['Kind', 'Level', 'Time', 'Place', 'People', 'Season', 'Tools', 'Tags'], groups = names.map((name, g) => ({ id: name.toLowerCase(), name, choices: Array.from({ length: 4 + g }, (_, i) => ({ id: `${i}`, name: `${name} ${i + 1}` })) }));
@@ -180,16 +182,23 @@ test(`300 cards and 8 groups on a phone, CPU 6x: from a tap to the new list unde
     cards.fill(list, { tasks: ${JSON.stringify(tasks)}, levels: ['a', 'b', 'c'], scale: ['1', '2', '3', '4', '5'] }); window.times = [];
     part.addEventListener('partchange', e => { if (e.detail.phase !== 'change') return; const from = window.event?.timeStamp || performance.now(); cards.show(list, e.detail.ids); requestAnimationFrame(() => { const c = new MessageChannel(); c.port1.onmessage = () => times.push(performance.now() - from); c.port2.postMessage(0); }); });` });
   await expect(page.locator('[data-card]')).toHaveCount(300);
-  if (browserName === 'chromium') await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 6 });
+  const brake = browserName === 'chromium';
+  if (brake) await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 6 });
+  const before = brake ? await fixedWork(page) : 0;
   await page.locator('[data-el="opener"]').click();
-  for (const [group, value] of [['kind', '0'], ['kind', '1'], ['level', '2'], ['level', '1'], ['time', '3'], ['time', '3'], ['level', '1'], ['level', '2']]) { const n = (await run(page, 'times.length')); await item(page, group, value).click(); await expect.poll(() => run(page, 'times.length')).toBe(n + 1); }
-  await page.locator('dialog').getByRole('button', { name: 'Clear all' }).click();
-  await expect.poll(() => run(page, 'times.length')).toBe(9);
-  const times: number[] = await run(page, 'times'), sorted = [...times].sort((a, b) => a - b);
-  console.log(`300 cards, 8 groups, CPU 6x, ms from the tap to the new list: ${times.map(t => Math.round(t)).join(', ')}; the middle ${Math.round(sorted[4])}`);
+  for (let round = 1; round <= 3; round++) {
+    for (const [group, value] of [['kind', '0'], ['kind', '1'], ['level', '2'], ['level', '1'], ['time', '3'], ['time', '3'], ['level', '1'], ['level', '2']]) { const n = (await run(page, 'times.length')); await item(page, group, value).click(); await expect.poll(() => run(page, 'times.length')).toBe(n + 1); }
+    await page.locator('dialog').getByRole('button', { name: 'Clear all' }).click();
+    await expect.poll(() => run(page, 'times.length')).toBe(9 * round);
+  }
+  const all: number[] = await run(page, 'times');
   expect(await page.locator('[data-card]:not([hidden])').count()).toBe(300);
+  await page.locator('[data-el="close"]').click();
+  const by = brake ? Math.min(CAP, Math.max(1, (before + await fixedWork(page)) / 2 / NORMAL)) : 1, times = Array.from({ length: 9 }, (_, i) => [all[i], all[i + 9], all[i + 18]].sort((a, b) => a - b)[1] / by), sorted = [...times].sort((a, b) => a - b);
+  console.log(`300 cards, 8 groups, ${brake ? `CPU 6x, the runner ${by.toFixed(2)}x slower than normal` : 'no brake on the processor'}, ms from the tap to the new list, corrected, the middle of three: ${times.map(t => Math.round(t)).join(', ')}; the middle ${Math.round(sorted[4])}; as measured: ${all.map(t => Math.round(t)).join(' ')}`);
   expect(sorted[4]).toBeLessThan(LIMIT);
   expect(sorted[8]).toBeLessThan(2 * LIMIT);
+  expect(all.slice(0, 9).sort((a, b) => a - b)[4] / by, 'the first round').toBeLessThan(2 * LIMIT);
 });
 
 test('the change from sheet to side comes in the frame after the size is told, so no browser says "ResizeObserver loop"; at the start it is there at once', async ({ page }) => {

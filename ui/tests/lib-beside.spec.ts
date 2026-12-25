@@ -348,3 +348,49 @@ test('the page is an app: a refused tick goes back, a new name comes, a hold is 
   for (const canvas of await page.locator('.host canvas').all()) await canvas.scrollIntoViewIfNeeded();
   await expect.poll(async () => (await inks()).filter(n => n >= 2).length, 'two colours or more on each').toBe(LOOKS.length);
 });
+
+for (const shadow of [false, true]) test(`edit-list${shadow ? ' in a shadow root' : ''}: the app draws the list again under a press on Add, and the cross of a row lies there then: nothing goes, with a finger, a slow finger, a mouse and the keys; the next tap counts`, async ({ page, browserName }) => {
+  const list = page.locator('[data-part="edit-list"]'), names = ['Stretch', 'Write', 'Long run'];
+  /** All of it anew, as an app draws it, and moved so that the last cross lies where Add was. anew: false: the same nodes only move. */
+  const redraw = (anew: boolean) => list.evaluate((part, anew) => {
+    const middle = (e: Element) => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, [x, y] = middle(part.querySelector('[data-el="add"]')!), words = (part.querySelector('[data-el="field"]') as HTMLInputElement).value;
+    if (anew) { part.innerHTML = part.innerHTML; (part.querySelector('[data-el="field"]') as HTMLInputElement).value = words; }
+    const cross = [...part.querySelectorAll<HTMLElement>('[data-el="remove"]')].at(-1)!, [a, b] = middle(cross);
+    Object.assign((part as HTMLElement).style, { position: 'relative', left: `${x - a}px`, top: `${y - b}px` });
+    return cross.contains((part.getRootNode() as Document).elementFromPoint(x, y));
+  }, anew);
+  const fresh = async () => { await open(page, bare('edit-list').replace('data-part=', 'style="padding: 100px 0 0 100px" data-part='), shadow); await page.locator('[data-el="field"]').fill('Swim'); await told(page); return middle(page, '[data-el="add"]'); };
+  for (const anew of [true, false]) {
+    for (const slow of browserName === 'chromium' ? [40, 400] : []) {
+      const p = await fresh(), cdp = await page.context().newCDPSession(page);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [p] }); expect(await redraw(anew)).toBe(true); await page.waitForTimeout(slow); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await page.waitForTimeout(100);
+      expect((await told(page)).filter(t => t.what === 'remove'), `finger, ${slow} ms, ${anew ? 'drawn anew' : 'moved'}`).toEqual([]); expect(await values(page)).toEqual(names);
+    }
+    const p = await fresh();
+    await page.mouse.move(p.x, p.y); await page.mouse.down(); expect(await redraw(anew)).toBe(true); await page.mouse.up();
+    expect((await told(page)).filter(t => t.what === 'remove'), 'mouse').toEqual([]); expect(await values(page)).toEqual(names);
+    // the events as a finger gives them where the click goes to what lies there at the end
+    await page.locator('[data-el="add"]').dispatchEvent('pointerdown'); await page.locator('[data-el="remove"]').last().dispatchEvent('click', { detail: 1 });
+    expect(await told(page)).toEqual([]); expect(await values(page)).toEqual(names);
+    // and where a press of a mouse comes right after the finger, as in WebKitGTK
+    await page.evaluate(() => { const one = (window as any).one, all = [...(window as any).root.querySelectorAll('[data-el="remove"]')], go = (on: Element, type: string, pointerType: string) => on.dispatchEvent(type === 'click' ? new MouseEvent(type, { bubbles: true, composed: true, detail: 1 }) : new PointerEvent(type, { bubbles: true, composed: true, pointerType })); go(one('[data-el="add"]'), 'pointerdown', 'touch'); go(all.at(-1), 'pointerup', 'touch'); go(all.at(-1), 'pointerdown', 'mouse'); go(all.at(-1), 'click', ''); });
+    expect(await told(page)).toEqual([]); expect(await values(page)).toEqual(names);
+    await page.waitForTimeout(80);
+    await page.locator('[data-el="remove"]').last().click();
+    expect((await told(page)).map(t => t.what), 'the next tap counts').toEqual(['remove']); expect(await values(page)).toEqual(names.slice(0, 2));
+  }
+  // the keys: the press began on Add, and the app gives the focus to a cross
+  for (const down of ['Space', 'Enter']) {
+    await fresh(); await page.locator('[data-el="add"]').focus();
+    await page.keyboard.down(down); await redraw(true); await page.locator('[data-el="remove"]').last().focus(); if (down === 'Enter') await page.keyboard.down(down); // held: it comes again
+    await page.keyboard.up(down);
+    expect((await told(page)).filter(t => t.what === 'remove'), down).toEqual([]); expect(await values(page)).toEqual(names);
+    await page.waitForTimeout(20); await page.keyboard.press(down);
+    expect((await told(page)).map(t => t.what), `${down}, a new press`).toEqual(['remove']);
+  }
+  // the same control, drawn anew at its place under the press, still counts; and so does a click with no press before it, as a screen reader sends it
+  await fresh(); const same = page.locator('[data-el="add"]');
+  await same.dispatchEvent('pointerdown'); await list.evaluate(part => { const words = (part.querySelector('[data-el="field"]') as HTMLInputElement).value; part.innerHTML = part.innerHTML; (part.querySelector('[data-el="field"]') as HTMLInputElement).value = words; }); await same.dispatchEvent('click', { detail: 1 });
+  expect((await told(page)).map(t => t.what)).toEqual(['add']);
+  await page.locator('[data-el="remove"]').first().evaluate((e: HTMLElement) => e.click()); expect((await told(page)).map(t => t.what)).toEqual(['remove']);
+});

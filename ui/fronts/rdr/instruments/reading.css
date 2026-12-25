@@ -11,6 +11,7 @@
 .rd :is([data-el="body"], [data-el="page"], [data-el="text"], [data-el="answer"]) :is(h1, h2, h3) { margin: 6px 0 10px; font: 700 21px/27px var(--mono); text-transform: uppercase; } .rd :is([data-el="body"], [data-el="page"]) > p { margin: 0 0 12px; } .rd a { color: var(--c); text-underline-offset: 4px; }
 /* Find all */
 .rd [data-el="input"] { border: 1px solid var(--mut); border-radius: 0; background: var(--bg); color: inherit; padding: 0 12px; font: 400 16px/1 var(--mono); } .rd [data-el="input"]::placeholder { color: var(--soft); opacity: 1; } .rd [data-el="name"] { font: 700 13px/20px var(--mono); text-transform: uppercase; letter-spacing: .08em; } .rd [data-count] { color: var(--c); font: 700 13px/20px var(--mono); } .rd [data-count]::before { content: "["; } .rd [data-count]::after { content: "]"; } .rd [data-filters] > summary, .rd [data-filters] > [data-group] > [data-name] { font: 700 12.5px/18px var(--mono); text-transform: uppercase; letter-spacing: .08em; } .rd [data-filters] summary > [data-on]:not(:empty) { color: var(--c); } [data-el="list"] { background: color-mix(in srgb, var(--bg) 74%, transparent); }
+.rd [data-el="input"] { --find-cross: var(--c); }
 .rd progress { appearance: none; height: 12px; border: 0; background: transparent; } .rd progress::-webkit-progress-bar { background: transparent; } .rd progress::-webkit-progress-value { background: var(--c); } .rd progress::-moz-progress-bar { background: var(--c); }
 .rd progress { border: 1px solid var(--mut); }
 /* The cited answer */

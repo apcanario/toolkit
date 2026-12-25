@@ -198,3 +198,17 @@ test('in a wide stage the reader covers no words of the list', async ({ page }) 
   await run(page, "lib.open(part, 'bread')");
   expect(await run(page, "root.querySelector('[data-el=beside] span').getBoundingClientRect().right <= part.offsetLeft + 0.5")).toBe(true);
 });
+test('a finger on the text: the text scrolls, and at its end the page goes on', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'only Chromium takes the events of a finger from a test');
+  await open(page, 'trail-reader', { box: BOX, before: LIST });
+  await start(page);
+  await page.evaluate(() => { document.body.style.paddingBottom = '2000px'; });
+  await page.waitForTimeout(400); // it comes in
+  const cdp = await page.context().newCDPSession(page), r = (await body(page).boundingBox())!, x = r.x + r.width / 2, y = Math.min(r.y + r.height - 20, 560), send = (type: string, y?: number) => cdp.send('Input.dispatchTouchEvent', { type: type as any, touchPoints: y === undefined ? [] : [{ x, y }] });
+  const swipe = async () => { await send('touchStart', y); for (let i = 1; i <= 8; i++) { await send('touchMove', y - 16 * i); await page.waitForTimeout(16); } await send('touchEnd'); };
+  await swipe();
+  await expect.poll(() => top(page)).toBeGreaterThan(60); expect(await page.evaluate(() => scrollY)).toBe(0);
+  await body(page).evaluate(b => { b.scrollTop = b.scrollHeight; }); await page.waitForTimeout(400);
+  await swipe();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(60);
+});

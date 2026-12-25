@@ -1,5 +1,4 @@
-// Toast: a live region that is always in the page, and in it one note, a native popover (popover="manual"), so it lies over the page.
-// One at a time: a new note takes the place of the old one. The time stops while the focus or a pointer is in the note, and begins again after.
+// Toast: a live region that is always in the page, and in it one note, a native popover, so it lies over the page. The rule: parts/toast.json.
 import { define, give, isControlled, isOff, named, partOf, send, write } from './core.js';
 
 const TIME = 6000, timers = new WeakMap(), from = new WeakMap();
@@ -21,12 +20,20 @@ function start(el) {
   if (!time || !note || note.contains(root.activeElement) || note.matches(':hover')) return;
   timers.set(el, setTimeout(() => { if (el.isConnected) document.hidden ? start(el) : hide(el, 'time', root); }, time));
 }
+// A finger that is down beside an open note goes through it until its click: a note that slides in under it would take the end of the tap, and then the tap does nothing
+const shown = new Set();
+let later;
+const through = (value, e) => { clearTimeout(later); for (const note of shown) if (!e?.composedPath().includes(note)) note.style.pointerEvents = note.isConnected ? value : (shown.delete(note), ''); };
+const down = e => { through(''); through('none', e); }, click = () => through('');
+const up = () => { later = setTimeout(click, 400); }; // the click of a touch comes after this, and a swipe has none
 /** Show the app's words. opener: the element that gets the focus back when the person closes the note. */
 export function toast(el, text, opener) {
   if (opener) from.set(el, opener);
   if (!send(el, { open: true, text })) return;
   const note = noteOf(el);
   if (!isOpen(el)) note.showPopover();
+  shown.add(note);
+  for (const [type, on] of Object.entries({ pointerdown: down, click, pointerup: up, pointercancel: up })) document.addEventListener(type, on, true); // the same one is added one time only
   // the words come into a region that is there already: this is what a screen reader hears
   if (text) write(named(el, 'text'), text);
   start(el);

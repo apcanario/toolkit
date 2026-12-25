@@ -1,7 +1,6 @@
-// Slider: a native range. The library writes --at (0 to 1) on the part, the app's words into the output, and the words into aria-valuetext.
+// Slider: a native range. The library writes --at (0 to 1), the app's words into the output, and aria-valuetext.
 // The output is in the part, or anywhere in the page with for="<the id of the range>", and that id alone.
-// With ticks: a slider that says data-ticks="10" sends partchange with { tick, from, value } each time its value comes into another of that many equal steps, and has data-held
-// while a finger is on its range. What a tick is, a vibration or a sound, the app says in its listener. With no data-ticks nothing is sent and nothing is written.
+// data-ticks="10": partchange with { tick, from, value } at each new step, and data-held while a finger is on the range.
 import { all, define, give, named, partOf, send, set, sync, within, write } from './core.js';
 
 const last = new WeakMap(), held = new Set(); // range -> the step that its value was in; the sliders with a finger on them
