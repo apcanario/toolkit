@@ -170,6 +170,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
   test('reader: after a finger or a mouse on the button of the whole, Space scrolls the page and does not open the list again; after a key it opens it', async ({ page }) => {
     await open(page, `${bare('reader')}<p style="height: 3000px">After</p>`, shadow); const list = page.locator('[data-el="menu"]');
     await page.locator('summary').click(); await page.locator('[data-el="whole"]').click(); await expect(list).not.toHaveAttribute('open'); expect(await at(page)).not.toMatch(/^Step \d/);
+    await drawnAfter(page, 50); // the browser takes the focus from a hidden button with its next picture
     await page.keyboard.press('Space'); await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100); await expect(list).not.toHaveAttribute('open');
     await press(page, 'summary'); await press(page, '[data-el="whole"]'); expect(await at(page), 'the scroll of before can still run, so any step').toMatch(/^Step \d/); await page.keyboard.press('Space'); await expect(list).toHaveAttribute('open');
   });
