@@ -8,7 +8,8 @@
 // src/ui/harmony.tsx:53, harmonyPad.ts (lanes; a finger that is held keeps its height when the chord changes; a finger on a pad that goes away is up).
 //   import './instruments/touch-pad.js'; import { mount } from './core.js'; mount(document);
 //   part.addEventListener('partchange', e => { const { phase, x, y, finger, lane } = e.detail; … });   place(part, x, y): a value of the app itself
-import { all, define, give, idOf, isControlled, isOff, named, noThrow, partOf, send, set, write } from '../core.js';
+import { all, define, give, idOf, isControlled, isOff, named, partOf, send, set, write } from '../core.js';
+import { noThrow } from '../strokes.js';
 import { drawings, still } from './frames.js';
 
 const PART = 'touch-pad', AXES = ['x', 'y'], SPOKEN = 400; // ms that a change of a screen reader holds the pad

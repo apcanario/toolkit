@@ -114,7 +114,9 @@ def module(path: Path, name: str) -> str:
     code = re.sub(r"^import (\{[^}]*\}) from '[./]+([\w-]+)\.js';", lambda m: f"const {m[1].replace(' as ', ': ')} = ${m[2]};", code, flags=re.M)
     names = re.findall(r"^export (?:const|let|function) (\w+)", code, flags=re.M)
     code = re.sub(r"^export ", "", code, flags=re.M)
-    return f"const ${name} = (() => {{\n{code}return {{ {', '.join(names)} }};\n}})();"
+    # what a finger draws on takes strokes.js beside core.js
+    more = "\n" + module(path.with_name("strokes.js"), "strokes") if name == "core" else ""
+    return f"const ${name} = (() => {{\n{code}return {{ {', '.join(names)} }};\n}})();{more}"
 
 
 def page() -> str:

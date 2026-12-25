@@ -2,7 +2,7 @@
 :where([data-part="bloom"]) { position: relative; box-sizing: border-box; height: 100%; margin: 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 /* the surface has each touch, over what a look draws. It does not scroll */
 [data-part="bloom"] > [data-el="surface"] { position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; touch-action: none; }
-/* in a page that scrolls the browser has each swipe and two fingers. Not pan-y: then a quick stroke to the side is a throw, and the next tap is lost (noThrow() in core.js).
+/* in a page that scrolls the browser has each swipe and two fingers. Not pan-y: then a quick stroke to the side is a throw, and the next tap is lost (noThrow() in strokes.js).
    The hand says that it can be tapped, and Safari on a phone sends a click only where there is one */
 [data-part="bloom"][data-swipe="page"] > [data-el="surface"] { touch-action: manipulation; cursor: pointer; }
 /* the ranges are there for the keys and for a screen reader; a look draws what is picked, and the mark of the focus on the part (:focus-within: a tap never gives the focus) */
