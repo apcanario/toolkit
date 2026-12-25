@@ -452,7 +452,7 @@ def home(lib: Library, first) -> list:
     ways = [*make, [P([Link("Which part do I need?", "which.html")], "name"), P("Say what the person does, and get the part.")], [P([Link("Install", "install.html")], "name"), P("Take a part into your app.")],
             [P([Link("Make a look", "make-a-look.html")], "name"), P("Draw all parts your way.")], [P([Link("Foundations", "foundations.html")], "name"), P("How the library, a look and an app fit together.")]]
     looks, described = len(board.looks), lib.ui.parent / "design" / "md"  # a pinned copy does not have them: there each look has its link
-    return [H(1, TITLE), P(CLAIM, "is"), Live(live, []), P(f"Version 0: {len(lib.parts)} parts in {len(lib.groups)} groups, {looks} looks, light and dark. Behaviour on native HTML, for a finger, a key and a screen reader.", "about"),
+    return [H(1, TITLE), P(CLAIM, "is"), Live(live, []), P(f"Version {lib.version}: {len(lib.parts)} parts in {len(lib.groups)} groups, {looks} looks, light and dark. Behaviour on native HTML, for a finger, a key and a screen reader.", "about"),
             Box("lists", listed(lib), "div", ' id="parts"'), H(2, "Begin"), List(ways, kind="ways"),
             H(2, "Looks"), P("A playground look is drawn for the library, and yours to take. The look of an app is an example. DESIGN.md says a look in one file, for an agent."),
             List([[P([k.word, " ", Quiet("playground" if k.invented else "an app")], "name"), P([k.app.get("line", ""), *([" ", Link("DESIGN.md", f"{REPO}/blob/main/design/md/{k.name}/DESIGN.md")] if not described.is_dir() or (described / k.name / "DESIGN.md").exists() else [])])] for k in sorted(board.looks.values(), key=lambda k: not k.invented)], kind="parts looks-list"),
@@ -726,6 +726,7 @@ def write_site(ui: Path, out: Path, found: bool = False, commit: str | None = No
     """The whole site in one folder. Gives back { path: blocks } of its pages. found: a search engine may list it; else each page says noindex.
     commit: for the line at the foot, when neither PIN.toml nor git can say it. taken: {repo, tag} of a version, for the lock of a kit that a person makes on the page."""
     lib = Library(Path(ui).resolve(), found, commit)
+    lib.version = taken["tag"].removeprefix("ui-v") if taken else "0"
     if out.exists():
         shutil.rmtree(out)
     (out / "parts").mkdir(parents=True)

@@ -87,8 +87,10 @@ def sources(ui: Path) -> dict:
     return out
 
 
-def faults(out: Path, ui: Path = HERE.parent, found: bool = False) -> list:
-    """found: the site was built for search engines too."""
+def faults(out: Path, ui: Path = HERE.parent, found: bool = False, taken: dict | None = None) -> list:
+    """found: the site was built for search engines too. taken: {repo, tag} of a version, when it is docs/ of ui/product/build.py: there each page says that version, and a folder in an example has the name of the product."""
+    far = f"Version {taken['tag'].removeprefix('ui-v')}." if taken else "Version 0, in work"
+    named = (lambda code: re.sub(r"(?<![\w/-])toolkit(?=/ui/)", taken["repo"].split("/")[-1], code)) if taken else (lambda code: code)
     bad, parts = [], sources(ui)
     say = lambda file, what: bad.append(f"{file}: {what}")
     text = {p.relative_to(out).as_posix(): p.read_text("utf-8") for p in out.rglob("*") if p.suffix in (".html", ".md", ".txt", ".json", ".css", ".js") and "/fonts/" not in p.as_posix()}
@@ -127,7 +129,7 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False) -> list:
         if (out / name).exists():
             say(name, "names the address of a site that nothing links to")
     for name in [*ours, *(n[:-5] + ".md" for n in ours)]:
-        if "Version 0, in work" not in text.get(name, "Version 0, in work"):
+        if far not in text.get(name, far):
             say(name, "does not say how far the site is")
     for name, page in ours.items():
         for what in page.controls:
@@ -189,7 +191,7 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False) -> list:
                 say(name, f"its list of parts has no {part}")
         have = {"./lib/" + f for f in listed.get(part, {}).get("files", [])}
         for e in (guide or {}).get("examples", []):
-            code, alone = (folder / e["markup"]).read_text("utf-8").strip(), text.get(f"try/{e['markup']}", "")
+            code, alone = named((folder / e["markup"]).read_text("utf-8").strip()), text.get(f"try/{e['markup']}", "")
             if code not in alone:
                 say(f"try/{e['markup']}", "is not the example, byte for byte")
             if code not in [c.rstrip("\n") for c in ours[page].codes] or code not in text[twin] or code not in [x["code"] for x in listed.get(part, {}).get("examples", [])]:

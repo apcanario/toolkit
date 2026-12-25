@@ -119,6 +119,17 @@ class Product(unittest.TestCase):
                 self.assertNotIn(sign, body, name)
         self.assertIn(b"TERMS AND CONDITIONS", self.files["ui/fronts/grv/LICENSE-icons.txt"])
 
+    def test_the_check_of_the_documentation_passes_over_it(self):
+        """The site that hosts docs/ asks ui/docs/check.py before it goes out: with the version, no fault; without it, the check says that the version is another one."""
+        spec = importlib.util.spec_from_file_location("docs_check", UI / "docs/check.py")
+        check = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(check)
+        with tempfile.TemporaryDirectory() as tmp:
+            build.export("HEAD", Path(tmp))
+            self.assertEqual(check.faults(self.tree / "docs", Path(tmp) / "ui", found=True, taken={"repo": f"apcanario/{NAME}", "tag": f"ui-v{VERSION}"}), [])
+            self.assertTrue(check.faults(self.tree / "docs", Path(tmp) / "ui", found=True))
+        self.assertIn(f"Version {VERSION}: ".encode(), self.files["docs/index.html"])
+
     def test_each_look_can_be_taken(self):
         self.assertEqual(len(self.looks), 15)
         with ThreadPoolExecutor(4) as pool:
