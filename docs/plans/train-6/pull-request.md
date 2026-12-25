@@ -13,6 +13,8 @@ The sixth train: three finished branches on `main` at `da3b95ae`, each with a me
 - The table of browsers was old after DOCS-FIX. It is built again with the same data; no least version changes. `ui/docs/browsers.mjs` needed one word more, `targetTouches`.
 - A planted fault of the radar (`docs/plans/lib-r/faults.mjs`, 41) had lost its place in the code with TRAIN-5. It has it again and is found.
 
+- **After the first Safari run** (51729444048, one red of six jobs: `board.spec`, "one note at a time"): the third tap went down on the button and up on a note that was on its way, so its click belonged to neither. The test taps now when each note stands still, and asks for the same as before; its message says where all were. Chromium does the same in a low window. Not found: how a note comes over that button in a window of 720 px. None of the three branches changes the note or this view.
+
 **An app must take:** `storage` (ram: `docs/plans/en6/ram.patch`; read "When an app takes the new version" in the changelog), and `edit-list`, `picked-card`, `trail-reader`, `filter-rail`, `find-all`, `sheet`, `glossary`, `finder`, `facets` where it has them.
 
 **The looks, `main` beside this branch:** 15 looks, 390 and 1200 px, by day, by night and by day on a dark device; and four search fields with a text and the focus. All differences are of DOCS-FIX:
@@ -34,7 +36,7 @@ The smaller number of the slider in scifi shows only in a low tile, so not at th
 - EN6: eleven planted faults found; its twelve questions to a real browser answered as they should be.
 
 **Not verified**
-- WebKit: not on this machine, and a pull request does not run it. Read the run of `webkit-nightly.yml` on the last commit.
+- The repair of that test in the WebKit of Playwright: not on this machine, and a pull request does not run it. Read the run of `webkit-nightly.yml` on the last commit. The red one came by chance, so one green run is no proof.
 - The rule pack of `verify/`, and the units of `gate`, `guard`, `media`, `workflows`: not run here, nothing in them is changed.
 - A real phone, Safari itself, a screen reader.
 

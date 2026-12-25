@@ -3,6 +3,8 @@
 **The sixth train (2026-12-25, step TRAIN-6):** EN6, CPU-6X and DOCS-FIX on TRAIN-5; the entries are below. No release, no tag.
 - A pull request runs no WebKit: read the run of `webkit-nightly.yml` on the last commit of the branch, first of all the times of `lib-glossary` and `lib-facets`.
 - After new CSS build `ui/docs/data/browsers.json` again (the head of `ui/docs/browsers.mjs` says how): the units of `ui` only note an old table and stay green, so it was old on the branch of DOCS-FIX.
+- **A note that arrives takes the tap of a finger that is down on a button under it.** The red test of the first Safari run (51729444048, "one note at a time") is this: down on the button, up on a note, the click on nothing. In Chromium it is so each time in a window of 340 px, with a mouse and with a touch. The test waits now until a note stands still; the library is not changed, so a person can still lose such a tap. A row: a note takes no finger that came down before it (`ui/lib/toast.js`; hidden controls have that rule already).
+- **Not found:** how a note comes over that button in a window of 1280 by 720, where all notes stand at the top or the foot. 66 runs in WebKitGTK did not show it. If the test is red again, its message says where the button, the finger and each note were.
 - The slowest search in 500 terms took 194 ms at CPU 6x here, corrected, limit 200: think of that before this test goes into a job in Chromium.
 - rlx, by day on a dark device: the border that the browser itself draws round the queued switches is grey now and was light. The look does not say a border there; the rows need one of their own, or none.
 
@@ -40,7 +42,7 @@
 - Pedro looks at `looks.jpg`: is the choice of minimal right as a slope, does esc miss the colours in its sheet tile, and do the drawn pads in the sheet tile of grv look like its buttons (they have the same flat colour, and the check does not see that).
 - A new part gets a line `order` in its contract when its controls have one. The check reads the first words: "left to right", "as one reads" or "low at the left".
 - **The instruments are not in the rule for pictures.** By hand: each of their drawings answers a hit or a value, but the maps in the nine fields of the handpan of portfolio and the globe behind the bands of the harmony pad of rcl hide what one must read. A row for these two.
-- **Not found:** in WebKit on GitHub the third of three quick taps in the view of all looks did nothing in three runs (`ui/tests/board.spec.ts`, "one note at a time"). About 1,900 runs there in five settings did not show it, nor 200 rounds in WebKitGTK. The test taps now when the note before is open, and says which events came. If it is red again, start with that message.
+- **Not found:** in WebKit on GitHub the third of three quick taps in the view of all looks did nothing in three runs (`ui/tests/board.spec.ts`, "one note at a time"). About 1,900 runs there in five settings did not show it, nor 200 rounds in WebKitGTK. It came again on 25 December 2026 and is partly found: see the sixth train, above.
 - Row E (the right sizes) is next: some buttons are emptier now, above all Save in portfolio and Play in portfolio and rdr, and they are as large as before.
 - An app does not get a new drawing by itself: portfolio, rcl, rdr, grv, ram and esc keep their own page. The board of the portfolio is taken again.
 - Not seen: a real phone, Safari, a screen reader.
