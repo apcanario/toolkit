@@ -87,6 +87,13 @@ class Product(unittest.TestCase):
             for path in re.findall(rf"github\.com/{build.SOURCE}/(?:blob|tree)/main/([\w./-]*\w)", text):
                 self.assertNotIn(path, self.files, name)
 
+    def test_each_address_of_the_public_repo_is_in_the_folder(self):
+        """As GitHub has it: a file under blob, a folder under tree."""
+        for name, body in self.files.items():
+            if name.endswith((".md", ".html", ".json", ".txt")):
+                for kind, path in re.findall(rf"github\.com/apcanario/{NAME}/(blob|tree)/main/([\w./-]*\w)", body.decode()):
+                    self.assertTrue((self.tree / path).is_file() if kind == "blob" else (self.tree / path).is_dir(), f"{name}: {kind} {path}")
+
     def test_take_from_the_folder(self):
         lib = self.tmp / "page" / "lib"
         for look in ("minimal", "tube"):
