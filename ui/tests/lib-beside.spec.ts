@@ -413,6 +413,12 @@ for (const shadow of [false, true]) test(`edit-list ${shadow ? 'in a shadow root
     await page.evaluate(() => { const w = window as any; w.lib.undo(w.one('[data-part]')); });
     await page.keyboard.up('Enter'); await page.waitForTimeout(20);
   }
+  // a Mac says no way up of a key while Cmd is held: only that of Cmd comes
+  await field.fill('Swim'); await field.evaluate(f => { f.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', metaKey: true, bubbles: true, composed: true, cancelable: true })); f.dispatchEvent(new KeyboardEvent('keyup', { key: 'Meta', bubbles: true, composed: true })); });
+  await page.waitForTimeout(20); await what();
+  await button('remove').first().evaluate((e: HTMLElement) => e.click());
+  expect(await what(), 'after Cmd and Enter').toEqual(['remove']);
+  await page.evaluate(() => { const w = window as any; w.lib.undo(w.one('[data-part]')); });
   // held on the cross: the browser sends it again and again, and the focus is on the next cross. One row goes, also when the window was away in between
   await button('remove').first().focus();
   for (let i = 0; i < 4; i++) await page.keyboard.down('Enter');

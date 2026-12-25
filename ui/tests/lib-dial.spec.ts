@@ -414,8 +414,12 @@ test('the meter: a pulse between two notes is told with its peak and the words o
   for (const [i, n] of all.slice(1).entries()) expect(n.at - all[i].at, 'a second from note to note').toBeGreaterThan(950);
   // a last pulse so low that its mark is gone before the next note: silence is told all the same
   await page.evaluate(() => { (window as any).notes.length = 0; });
-  await pulse(0.5, '-6 dB'); await page.waitForTimeout(850); await pulse(0.02, '-34 dB');
+  await page.evaluate(() => { const w = window as any; w.pulse(0.5, '-6 dB'); setTimeout(() => w.pulse(0.02, '-34 dB'), 800); });
   await expect.poll(async () => (await notes()).map(n => n.now), { timeout: 5000 }).toEqual(['50', '2', '0']);
+  // one that is taken out before the note of its silence, and comes back
+  await page.evaluate(() => { const w = window as any, m = document.querySelector('[data-part="meter"]')!, box = m.parentNode!; w.level(m, 0.9, '-1 dB'); setTimeout(() => { w.level(m, 0, 'silence'); m.remove(); setTimeout(() => { box.append(m); w.back = true; }, 100); }, 100); });
+  await page.waitForFunction(() => (window as any).back);
+  expect(await meter(page), 'it does not come back with an old level').toMatchObject({ now: '0', text: 'silence' });
 });
 test('the meter: 60 numbers in a second through level() cost no layout', async ({ page, browserName }) => {
   await open(page, [FADER, METER]);

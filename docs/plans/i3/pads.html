@@ -2610,7 +2610,7 @@ const { drawings, still } = $frames;
 
 const PART = 'touch-pad', AXES = ['x', 'y'], SPOKEN = 400; // ms that a change of a screen reader holds the pad
 const fingers = new Map(), codes = new Set(), lanes = new WeakMap(); // pointerId, or KEYS -> finger; keys that are down; part -> its lanes as last seen
-const KEYS = 'keys';
+const KEYS = 'keys', ROOTS = Symbol.for('toolkit.lib.roots');
 let spoken = 0, turns = 0, tapped = false, watch = 0;
 
 /** The system asks for less motion, or the app does (data-still). */
@@ -2743,10 +2743,10 @@ function up(id) {
   show(part);
   lookOf(part)?.move?.(part, finger, detail, isStill(part));
 }
-/** A pad that is taken out under a finger: the browser says nothing of it before the next move. So it is looked for in each frame, while a finger is down. */
+/** A pad that is taken out under a finger: the browser says nothing of it before the next move. So it is looked for in each frame, while a finger is down. After stop() of mount() nobody hears the finger: then it is up too. */
 function gone() {
   watch = 0;
-  for (const [id, { part }] of fingers) if (!part.isConnected) id === KEYS ? letGo() : up(id);
+  for (const [id, { part }] of fingers) if (!globalThis[ROOTS].has(part.getRootNode()) || !part.isConnected) id === KEYS ? letGo() : up(id);
   if (fingers.size) watch = requestAnimationFrame(gone);
 }
 /** A value of the app itself: it is drawn, and no event is sent. While a hand is on the pad the hand has it. place(part): the app is done. */

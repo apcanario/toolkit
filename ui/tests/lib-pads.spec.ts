@@ -27,7 +27,7 @@ async function open(page: Page, html = read(PAD), shadow = false) {
       const host = document.getElementById('host'), root = host.shadowRoot ?? document; Object.assign(window, { pads, root, box: host.shadowRoot ?? host, told: [], times: [], own: [] });
       let task = null; for (const type of ['pointerdown', 'pointermove', 'pointerup', 'keydown', 'keyup']) addEventListener(type, e => { task = e; e.heard = performance.now(); const c = new MessageChannel(); c.port1.onmessage = () => { if (task === e) task = null; }; c.port2.postMessage(0); }, true);
       root.addEventListener('partchange', e => { const { item, ...rest } = e.detail; told.push({ ...rest, same: !!task }); if (task) { const now = performance.now(); times.push(now - task.timeStamp); own.push(now - task.heard); } });
-      mount(root); window.ready = true;</script></html>` });
+      window.stop = mount(root); window.ready = true;</script></html>` });
   });
   await page.goto('http://pad.test/page.html');
   await page.waitForFunction(() => (window as any).ready);
@@ -331,6 +331,18 @@ for (const how of ['the pad', 'a box round it', 'the host of its shadow root'] a
     expect(await last(), 'the touch itself takes the pad away').toEqual(['down 0 hand', 'up 0 hand']);
     expect(await rest()).toEqual([0, false]);
   });
+});
+
+test('stop() of mount under a finger: the finger is up, and no frame runs after it', async ({ page }) => {
+  await page.addInitScript(() => { const raf = requestAnimationFrame.bind(window), w = window as any; w.frames = 0; w.requestAnimationFrame = (f: FrameRequestCallback) => { w.frames++; return raf(f); }; });
+  await open(page);
+  await page.mouse.move(at(0.3, 0.4).x, at(0.3, 0.4).y); await page.mouse.down();
+  await page.evaluate(() => (window as any).stop());
+  await expect.poll(() => lines(page)).toEqual(['down 0: 30 40', 'up 0: 30 40']);
+  await page.mouse.up(); await page.waitForTimeout(80);
+  const frames = () => page.evaluate(() => (window as any).frames), rest = await frames();
+  await page.waitForTimeout(150);
+  expect(await frames()).toBe(rest);
 });
 
 test('off, refused, and drawn by the app', async ({ page }) => {

@@ -28,7 +28,7 @@ function say(part, m, now) {
 function frame(now) {
   raf = 0;
   for (const [part, m] of seen) {
-    if (!part.isConnected) { seen.delete(part); continue; }
+    if (!part.isConnected) { m.top = m.last.value ? NONE : m.last; say(part, m, now); seen.delete(part); continue; } // it does not come back with an old level
     const calm = still(part), passed = Math.max(0, now - m.at) / 1000;
     if (calm && now - m.at < STILL && m.now.value) continue;
     m.at = now;

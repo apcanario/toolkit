@@ -94,8 +94,8 @@ let lifted = -Infinity; // ms: when a finger went up. Some browsers send the pre
 /** A control by what it is and by its row, so the same one that was drawn anew is the same. */
 const controlOf = target => { const button = target.closest?.(BUTTON); return button ? `${button.dataset.el} ${rowOf(button)?.dataset.value ?? ''}` : ''; };
 // A key can go up outside the root of the part, or in another window, which says nothing here: so the window is heard, and its loss of the focus ends the press too.
-addEventListener('keyup', e => { if (e.key === 'Enter' || e.key === ' ') setTimeout(() => { key = null; }); }, true); // the click of the space bar comes after this
-addEventListener('blur', () => { key = null; });
+globalThis.addEventListener?.('keyup', e => { if (['Enter', ' ', 'Meta'].includes(e.key)) setTimeout(() => { key = null; }); }, true); // the click of the space bar comes after this. A Mac says only the way up of Cmd, not that of a key with it
+globalThis.addEventListener?.('blur', () => { key = null; });
 
 define(PART, {
   sync(part) {

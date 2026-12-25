@@ -32,9 +32,9 @@ export const FAULTS = [
   { name: 'a finger covers the value and nobody says it', file: JS, from: "if (!over) return;", to: 'return;' },
   { name: 'the words go when the finger is past the value', file: JS, from: "if (part.hasAttribute('data-said')) return;", to: "part.removeAttribute('data-said');" },
   { name: 'the peak is not held', file: METER, from: 'else if (now - m.held > HOLD)', to: 'else' },
-  { name: 'the frames go on at rest', file: METER, from: 'if (!m.now && !m.high && !m.peak) seen.delete(part);', to: '' },
-  { name: 'a high number between two frames is lost', file: METER, from: 'm.high = Math.max(m.high, v);', to: 'm.high = v;' },
-  { name: 'a screen reader is told of each change', file: METER, from: 'if (now - m.said > SAID || !m.now) say(part, m, now);', to: 'say(part, m, now);' },
+  { name: 'the frames go on at rest', file: METER, from: 'if (!value && !m.high.value && !m.peak && !m.told) seen.delete(part);', to: '' },
+  { name: 'a high number between two frames is lost', file: METER, from: 'm.high = louder(m.high, m.last);', to: 'm.high = m.last;' },
+  { name: 'a screen reader is told of each change', file: METER, from: 'if (now - m.said > SAID) say(part, m, now);', to: 'say(part, m, now);' },
   { name: 'less motion changes nothing in the meter', file: METER, from: 'const calm = still(part)', to: 'const calm = false' },
   { name: 'the level of a meter has a height', file: PAGE, in: LOOKS, from: 'clip-path: inset(calc(100% - var(--level, 0) * 100%) 0 0 0);', to: 'top: auto; height: calc(var(--level, 0) * 100%);' },
   { name: 'one look has a smaller dial', file: PAGE, in: LOOKS, from: '.v-tail {', to: '[data-part="dial"][data-part]:not([data-form])>[data-el="surface"]{--size:90px!important}.v-tail {' },
@@ -51,6 +51,7 @@ export const FAULTS = [
   { name: 'a note has what sounds now, not the peak since the last one', file: METER, from: 'const { value, words } = m.top;', to: 'const { value, words } = m.now;' },
   { name: 'a note comes at once when it is silent', file: METER, from: 'if (now - m.said > SAID) say', to: 'if (now - m.said > SAID || !value) say' },
   { name: 'the last note is not the silence', file: METER, from: ' && !m.told)', to: ')' },
+  { name: 'a meter that was taken out comes back with an old level', file: METER, from: 'm.top = m.last.value ? NONE : m.last; say(part, m, now); ', to: '' },
 ];
 
 const run = n => new Promise(done => {
