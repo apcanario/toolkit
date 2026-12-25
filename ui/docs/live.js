@@ -18,7 +18,7 @@
   const line = document.getElementById('look-line'), bar = document.getElementById('themes');
   globalThis.switchboard = {
     async load(name) {
-      const [css, look] = await Promise.all([get(`${name}/look.css`, 'text'), get(`${name}/${live.dataset.page}.json`, 'json'), faces(name)]);
+      const [css, look] = await Promise.all([get(`${name}/${live.dataset.css ?? 'look'}.css`, 'text'), get(`${name}/${live.dataset.page}.json`, 'json'), faces(name)]);
       if (names.length && !globalThis.switchboardLooks?.[name]) await came('script', { src: new URL(`${name}/instruments.js`, base).href });
       return { css, ...look };
     },
