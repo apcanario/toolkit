@@ -48,6 +48,9 @@ export const FAULTS = [
   { name: 'data-last: the second finger is not heard', file: JS, from: " && !part.hasAttribute('data-last')", to: '' },
   { name: 'data-last: the first finger goes on too', file: JS, from: 'for (const [id, f] of others) { fingers.delete(id);', to: 'for (const [, f] of others) {' },
   { name: 'after the way back nobody looks at the values', file: 'lib/core.js', from: "addEventListener('pageshow'", to: "addEventListener('pagehide'" },
+  { name: 'a note has what sounds now, not the peak since the last one', file: METER, from: 'const { value, words } = m.top;', to: 'const { value, words } = m.now;' },
+  { name: 'a note comes at once when it is silent', file: METER, from: 'if (now - m.said > SAID) say', to: 'if (now - m.said > SAID || !value) say' },
+  { name: 'the last note is not the silence', file: METER, from: ' && !m.told)', to: ')' },
 ];
 
 const run = n => new Promise(done => {

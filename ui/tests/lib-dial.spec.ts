@@ -397,6 +397,26 @@ test('the meter: a screen reader finds the level when it looks; it is written on
   expect((await meter(page)).text).toMatch(/^\d+ dB$/);
   expect(await page.locator('[aria-live]:not([aria-live="off"]), [role="status"], [role="alert"]').count()).toBe(0);
 });
+test('the meter: a pulse between two notes is told with its peak and the words of its peak, and silence comes with the note after it', async ({ page }) => {
+  await open(page, [METER]);
+  await page.evaluate(() => {
+    const w = window as any, m = document.querySelector('[data-part="meter"]')!; w.notes = [];
+    new MutationObserver(() => { w.notes.push({ now: m.getAttribute('aria-valuenow'), text: m.getAttribute('aria-valuetext'), at: performance.now() }); }).observe(m, { attributes: true, attributeFilter: ['aria-valuenow', 'aria-valuetext'] });
+    w.pulse = (v: number, words: string) => { w.level(m, v, words); requestAnimationFrame(() => requestAnimationFrame(() => w.level(m, 0, 'silence'))); };
+  });
+  const pulse = (v: number, words: string) => page.evaluate(([v, words]) => (window as any).pulse(v, words), [v, words] as const), notes = () => page.evaluate(() => (window as any).notes as { now: string; text: string; at: number }[]);
+  await pulse(0.4, '-8 dB'); await page.waitForTimeout(300);
+  await pulse(0.9, '-1 dB'); await page.waitForTimeout(100);
+  await pulse(0.2, '-14 dB');
+  await expect.poll(async () => (await notes()).at(-1), { timeout: 5000 }).toMatchObject({ now: '0' });
+  const all = await notes();
+  expect(all.map(n => [n.now, n.text])).toEqual([['40', '-8 dB'], ['90', '-1 dB'], ['0', 'silence']]);
+  for (const [i, n] of all.slice(1).entries()) expect(n.at - all[i].at, 'a second from note to note').toBeGreaterThan(950);
+  // a last pulse so low that its mark is gone before the next note: silence is told all the same
+  await page.evaluate(() => { (window as any).notes.length = 0; });
+  await pulse(0.5, '-6 dB'); await page.waitForTimeout(850); await pulse(0.02, '-34 dB');
+  await expect.poll(async () => (await notes()).map(n => n.now), { timeout: 5000 }).toEqual(['50', '2', '0']);
+});
 test('the meter: 60 numbers in a second through level() cost no layout', async ({ page, browserName }) => {
   await open(page, [FADER, METER]);
   const cdp = browserName === 'chromium' ? await page.context().newCDPSession(page) : null, layouts = async () => cdp ? (await cdp.send('Performance.getMetrics')).metrics.find(m => m.name === 'LayoutCount')!.value : 0;
