@@ -1,0 +1,110 @@
+{
+ "about": "What a look has in the folder for strangers and not in the source, with the reason. ui/product/build.py reads it. `words`: [what stands there, one time in the file, what comes in its place].",
+ "emblem": "M400 100a300 300 0 1 0 0 600a300 300 0 1 0 0-600zM400 112a288 288 0 1 1 0 576a288 288 0 1 1 0-576zM130 470q67-44 135 0t135 0t135 0t135 0v22q-67 44-135 0t-135 0t-135 0t-135 0zM160 540q60-40 120 0t120 0t120 0t120 0v22q-60 40-120 0t-120 0t-120 0t-120 0zM220 610q45-32 90 0t90 0t90 0t90 0v22q-45 32-90 0t-90 0t-90 0t-90 0z",
+ "changes": [
+  {
+   "why": "the look is that of one handbook, and speaks for no style and no club",
+   "files": [
+    "ui/fronts/wado/app.toml"
+   ],
+   "words": [
+    [
+     "A handbook of Wado-Ryu karate: grades, kata, terms and drills.",
+     "The handbook of a karate student: grades, kata, terms and drills."
+    ]
+   ]
+  },
+  {
+   "why": "the name of the style in its own signs, large behind the menu: now the three signs for high, middle and low, which the look has already",
+   "files": [
+    "ui/fronts/wado/components.css"
+   ],
+   "words": [
+    [
+     "\\548C\\9053\\6D41",
+     "\\4E0A\\4E2D\\4E0B"
+    ],
+    [
+     "wado: the Wado-Ryu handbook.",
+     "wado: the handbook of a karate student."
+    ],
+    [
+     "the sun of the dove, the feet",
+     "a red sun, the feet"
+    ],
+    [
+     "Play is the sun of the dove over its line",
+     "Play is the red sun over its line"
+    ],
+    [
+     "the first screen: the dove, its sun",
+     "the first screen: a sun over water in a ring"
+    ]
+   ]
+  },
+  {
+   "why": "the same",
+   "files": [
+    "ui/fronts/wado/instruments/touch-pad.css"
+   ],
+   "words": [
+    [
+     "The sun: the sign of the dove, index.html:2700.",
+     "The sun: index.html:2700."
+    ]
+   ]
+  },
+  {
+   "why": "the same words, in the file for an agent",
+   "files": [
+    "design/md/wado/DESIGN.md"
+   ],
+   "words": [
+    [
+     "description: \"A handbook of Wado-Ryu karate: grades, kata, terms and drills.\"",
+     "description: \"The handbook of a karate student: grades, kata, terms and drills.\""
+    ],
+    [
+     "\nA handbook of Wado-Ryu karate: grades, kata, terms and drills.\n",
+     "\nThe handbook of a karate student: grades, kata, terms and drills.\n"
+    ],
+    [
+     "The Wado-Ryu handbook.",
+     "The handbook of a karate student."
+    ],
+    [
+     "the sun of the dove, the feet",
+     "a red sun, the feet"
+    ]
+   ]
+  },
+  {
+   "why": "the app of this look is not public, so the line says what one sees",
+   "files": [
+    "ui/fronts/rcl/app.toml"
+   ],
+   "words": [
+    [
+     "The app of the second brain: flat dots",
+     "A map of linked notes: flat dots"
+    ]
+   ]
+  },
+  {
+   "why": "the same words, in the file for an agent",
+   "files": [
+    "design/md/rcl/DESIGN.md"
+   ],
+   "words": [
+    [
+     "description: \"The app of the second brain: flat dots",
+     "description: \"A map of linked notes: flat dots"
+    ],
+    [
+     "\nThe app of the second brain: flat dots",
+     "\nA map of linked notes: flat dots"
+    ]
+   ]
+  }
+ ]
+}

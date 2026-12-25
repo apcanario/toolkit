@@ -49,9 +49,28 @@ Before step 2, look at `node ui/breaking.mjs --since <commit of the last version
 | typefaces | four open ones (EB Garamond, Inter Tight, Saira, Inter: OFL 1.1, no reserved name in the texts of the licences) and our own Eightbit and Beam (MIT) | `NOTICE.md` lists them; the build stops at a face with no licence beside it |
 | pictures | the paper, the moon and the serpent of fantasy, drawn by code (`docs/plans/look-fantasy/ink.py`) | none needed |
 | code of others | `mulberry32` in `engines/random`, public domain; the browser table, from data of MDN, CC0 | named in `NOTICE.md` |
-| the looks of the apps | ten, with icons of others in two (Apache 2.0, CC BY 3.0) | not in the folder: Pedro said on 24 December that they are examples. The documentation shows the five looks to take |
+| the looks of the apps | ten, with icons of others in two (Apache 2.0, CC BY 3.0) | not in 0.1.0; in 0.2.0, see below |
 
 **Not repaired:** the files of Eightbit and Beam carry `fsType 4` ("preview and print"), which says less than their licence. The repair changes files of a look, so it is in the public backlog.
+
+## 0.2.0: the looks of the apps
+
+Pedro on 25 December 2026: "publish all the looks. The app looks and the showcase looks". Before, the app looks were examples only. Each of the ten was looked at: its typefaces, its drawings in all 70 pieces, its words, its two modes.
+
+| Look | Found | Done in armory |
+|---|---|---|
+| wado | the emblem of a style of karate on the sheet; the name of the style in its signs behind the menu | a ring with a sun over water, drawn here; the signs for high, middle and low, which the look has already |
+| rcl | the line names an app that is not public | the line says what one sees |
+| academy | twelve drawings after icons of game-icons.net, CC BY 3.0 | the credit is in the markup and in `LICENSE-outlines.txt`; NOTICE says that it must stay |
+| grv | Material Symbols, Apache 2.0, with a link and no licence text | the whole text goes with the look |
+| rstr | the letters of the posters are outlines of six open typefaces; the posters need a script | the licences were there already; `take.py` brings the script |
+| esc, portfolio, ram, rdr, rlx | open typefaces, own drawings | nothing |
+
+The demo words are the same in each look, and none is private. The colour names of ram (`--family`, `--coaching`, `--shomen`) are the names of its app, which is public.
+
+`ui/product/looks.json` has each change and its reason; the build makes them, and stops when the place in the file is another one. **The looks in this repo are as they were.** Picture of two of them, installed from the README: `stranger-2.jpg`.
+
+The name `wado` stays: Pedro said so on 25 December 2026.
 
 ## The texts: all are first proposals
 

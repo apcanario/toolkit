@@ -471,7 +471,9 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Decision:** this repo stays the source, and a public repo is filled from it. Lost: tags on this repo, for a stranger would get all the other tools; and an npm package, for it hides the files. The folder has the paths of the source, so each part is the same byte for byte. Lost: shorter paths. Pedro picked the name armory.
 - **Numbers:** 36 standard parts, 30 instruments, 5 looks to take; 1,906 files, 12.5 MB, built in 3 seconds (`ui/product/build.py` at 8279f4d).
 - **Went wrong:** a fresh helper installed three parts from the README with no question, and found 15 faults all the same. In dark mode the parts were black on a white page. The page let one wait for an event that a slider never sends. VERSIONS said that new markup is no break, and a line above it said that it is one. Then a reviewer who did not build it found that the first build emptied its folder when the disk was full, deleted a note that lay in it, and sent the link to the source to armory. Now it writes only into a new folder or into a clone with nothing open.
-- **Picture:** `docs/plans/ds-5/stranger.jpg`.
+- **Then 0.2.0:** the ten looks of the apps too, 15 in all, 3,679 files, 22.0 MB. Decision: a sign that is not ours is replaced while the folder is built, and the look here stays. Lost: a change of the look itself, for the app has the sign. One look had the emblem of a karate style, one named an app that is not public, and one had an Apache licence as a link only.
+- **Went wrong too:** alone the new test was green, and in one process with the others it was red: two files are called `build.py`.
+- **Picture:** `docs/plans/ds-5/stranger.jpg`, `docs/plans/ds-5/stranger-2.jpg`.
 
 ### DS-GROUPS: groups by purpose, not by origin
 - **Changed:** 66 parts in eight groups in place of two, in the documentation and on the board. The group is one field of each contract; no file moved.
