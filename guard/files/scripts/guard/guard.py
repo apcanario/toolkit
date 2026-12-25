@@ -503,8 +503,9 @@ def slower(times):
     """How many times slower than a normal machine. A quick one is 1: it makes no check slow."""
     got = round(min(MOST, max(1, sum(times) / len(times) / NORMAL)), 2) if times else 1
     if times:
-        print(f"guard: yardstick {sum(times) / len(times):.3f} s ({min(times):.3f} to {max(times):.3f}), normal {NORMAL}: "
-              f"this machine counts as {got} times slower", flush=True)
+        name = re.search(r"(?m)^model name\s*:\s*(.+)$", read("/proc/cpuinfo"))
+        print(f"guard: yardstick {sum(times) / len(times):.3f} s ({min(times):.3f} to {max(times):.3f}), normal {NORMAL}: this machine "
+              f"counts as {got} times slower ({os.cpu_count()} cores, {name.group(1) if name else 'unknown'}, Python {sys.version.split()[0]})", flush=True)
     return got
 
 
