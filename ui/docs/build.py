@@ -30,6 +30,10 @@ BY_HAND = {"foundations": "Foundations", "install": "Install", "make-a-look": "M
 # the keys of a contract, and what the page calls them. One that is not here comes with its own name, under Elements
 NAMES = {"elements": "Elements", "opener": "What opens it", "layout": "Layout", "order": "Order", "states": "States", "events": "Events", "calls": "Calls", "gestures": "Gestures", "release": "When a finger goes up", "rule": "The rule", "browser": "What the browser does",
          "sets": "The library writes", "controlled": "When your app draws the state (data-controlled)", "front_draws": "A look draws", "library_never": "The library never", "also": "It is also"}
+# what other kits and people call a part, for the search alone: no page shows it
+ALSO = {"alert": "banner callout notice", "button": "cta", "checkbox": "tick box", "choice": "segmented control chips button group", "contents": "toc table of contents scrollspy", "continue": "resume bookmark", "copy": "clipboard", "danger": "destructive confirm", "dial": "knob rotary",
+        "disclosure": "accordion collapse expander", "drawer": "burger hamburger menu sidebar offcanvas", "field": "text input", "gallery": "lightbox carousel slideshow", "pager": "pagination stepper", "questions": "faq quiz", "search": "combobox searchbox", "select": "dropdown listbox",
+        "sheet": "modal dialog popup bottom sheet", "slider": "range", "switch": "toggle", "table": "data grid", "theme": "dark mode light mode", "toast": "snackbar notification", "wide": "horizontal scroll"}
 TABS = [("Elements", None), ("States", ["states"]), ("Events", ["events", "calls"]), ("Rules", ["library_never", "sets", "controlled", "front_draws"])]
 ELSEWHERE = {"part", "source", "keys", "gestures"}  # shown in another place of the page
 # the parts beside the board that a page shows live, by the file of a look that draws them, and the height of each tile. In the order in which their scripts need each other
@@ -621,7 +625,7 @@ def index_of(lib: Library, pages: dict) -> list:
     for p in lib.parts:
         g, c = p.guide or {}, p.contract
         needs = [plain(said(u["say"])) for u in g.get("use_when", [])] + [plain(said(n["say"])) for _, n in lib.sent.get(p.name, [])]
-        out.append({"name": p.word, "to": p.page, "is": p.one, "names": [f["name"] for f in g.get("forms", [])] + [pretty(n) for n in p.played if n != p.name] + [c.get("also", "")], "needs": needs,
+        out.append({"name": p.word, "to": p.page, "is": p.one, "names": [f["name"] for f in g.get("forms", [])] + [pretty(n) for n in p.played if n != p.name] + [c.get("also", ""), ALSO.get(p.name, "")], "needs": needs,
                     # each word of the guide and the contract one time: they count little
                     "words": " ".join(sorted(set(re.findall(r"[^\W\d_]{3,}", json.dumps([g, {k: v for k, v in c.items() if k != "source"}], ensure_ascii=False).lower()))))})
     for path, (title, blocks) in pages.items():

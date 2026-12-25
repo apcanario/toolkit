@@ -259,6 +259,15 @@ test('the search finds each part by its name and by each need of its guide', asy
   await expect(page).toHaveURL(/parts\/handpan\.html/);
 });
 
+test('the search knows the names that other kits and people have for a part', async ({ page }) => {
+  await page.goto(SITE); await page.locator('.thumb').getByText('Search').click();
+  const missed: string[] = [];
+  for (const [word, part] of [['toc', 'contents'], ['lightbox', 'gallery'], ['carousel', 'gallery'], ['burger', 'drawer'], ['hamburger menu', 'drawer'], ['sidebar', 'drawer'], ['accordion', 'disclosure'], ['collapse', 'disclosure'], ['modal', 'sheet'], ['dialog', 'sheet'], ['snackbar', 'toast'], ['toggle', 'switch'], ['dropdown', 'select'], ['pagination', 'pager'], ['dark mode', 'theme'], ['clipboard', 'copy'], ['faq', 'questions'], ['combobox', 'search'], ['segmented control', 'choice'], ['knob', 'dial']]) {
+    await page.locator('#query').fill(word); await expect(page.locator('#count')).not.toHaveText('');
+    if (!(await page.locator('#results a').evaluateAll(all => all.slice(0, 3).map(a => a.getAttribute('href')))).some(to => to?.endsWith(`parts/${part}.html`))) missed.push(`${word}: ${part}`);
+  }
+  expect(missed).toEqual([]);
+});
 test('a part with no script of its own: the button copies a whole page there too', async ({ page }) => {
   for (const part of ['row', 'questions']) {
     await page.goto(`${SITE}parts/${part}.html`);
