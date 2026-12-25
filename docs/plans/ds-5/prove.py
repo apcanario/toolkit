@@ -12,12 +12,12 @@ readme = (tree / "README.md").read_text("utf-8")
 html = re.search(r"```html\n(.*?)```", readme, re.S)[1]
 LOOK = """
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
-const [root, look] = process.argv.slice(2), types = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.woff2': 'font/woff2' };
+const [root, look] = process.argv.slice(1), types = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.woff2': 'font/woff2' };
 (async () => {
   const server = http.createServer((q, a) => { const f = path.join(root, q.url === '/' ? 'index.html' : q.url.split('?')[0]); if (!fs.existsSync(f)) { a.writeHead(404); return a.end(); } a.writeHead(200, { 'content-type': types[path.extname(f)] || 'text/plain' }); a.end(fs.readFileSync(f)); }).listen(0);
   const browser = await chromium.launch(), bad = [];
   for (const mode of ['light', 'dark']) {
-    const p = await browser.newPage({ viewport: { width: 480, height: 800 }, colorScheme: mode }), said = [];
+    const p = await browser.newPage({ viewport: { width: 480, height: 800 }, colorScheme: mode }), said = []; p.setDefaultTimeout(5000);
     p.on('console', m => (m.type() === 'error' && !/404/.test(m.text()) ? bad : said).push(m.text())); p.on('pageerror', e => bad.push(String(e)));
     p.on('response', r => { if (r.status() >= 400 && !r.url().endsWith('favicon.ico')) bad.push(r.url()); });
     await p.goto(`http://localhost:${server.address().port}/`);
