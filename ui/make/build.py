@@ -193,12 +193,14 @@ def data(at: str = "HEAD", only: list[str] | None = None) -> dict:
     for name, (of, licence, files) in FACES.items():
         folder = f"ui/concepts/{of}/fonts"
         faces[name] = {"licence": [licence, text(f"{folder}/{licence}")], "files": [[weight, file, base64.b64encode(source.read(f"{folder}/{file}")).decode()] for weight, file in files]}
-    return {
+    told = {
         "repo": take.REPO, "path": take.PATH, "commit": source.commit, "shown": SHOWN, "looks": looks, "faces": faces, "cell": take.CELL, "lib": lib,
         "parts": {p: {"made": made[p], "files": sorted(where[p]), "played": p in played, "what": guide(p).get("is", "")} for p in names},
         "tilt": (HERE / "tilt.js").read_text("utf-8"),
         "more": sheet((HERE / "more.css").read_text("utf-8"), "div:where([data-cell])"),
     }
+    source.tmp.cleanup()
+    return told
 
 
 def squeezed(told: dict) -> dict:

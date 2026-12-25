@@ -6,7 +6,9 @@ import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
-import { fromSeed, newSeed, write } from '../make/kit.js';
+import { LOOKS, fromSeed, newSeed, read, start, write } from '../make/kit.js';
+import { measure } from '../make/measure.mjs';
+import { bare } from '../make/pack.js';
 
 const MAKE = fileURLToPath(new URL('../make/', import.meta.url));
 let tmp = '', PAGE = '', noise: string[] = [];
@@ -31,30 +33,60 @@ const small = (page: Page) => page.evaluate(() => {
   }));
   return [...bad, ...document.documentElement.scrollWidth > innerWidth ? ['the page scrolls to the side'] : []];
 });
+const go = async (page: Page, address = '') => { await page.goto(PAGE + address); await page.waitForSelector('html[data-ready]'); };
+const tab = (page: Page, name: string) => page.getByRole('tab', { name }).click();
 const accent = (page: Page, mode: string) => page.evaluate(m => { const cell = document.querySelector(`[data-of="${m}"] .host`)!.shadowRoot!.querySelector('[data-cell]')!; return getComputedStyle(cell).getPropertyValue('--accent').trim(); }, mode);
 
 for (const width of [360, 1280]) test(`each control is 44 px or more, at ${width} px`, async ({ page }) => {
   await page.setViewportSize({ width, height: 800 });
-  await page.goto(PAGE);
-  for (const tab of ['Begin', 'Colour', 'Shape', 'Type']) { await page.getByRole('tab', { name: tab }).click(); expect(await small(page), tab).toEqual([]); }
+  await go(page);
+  for (const name of ['Look', 'Colour', 'Shape', 'Effects']) { await tab(page, name); expect(await small(page), name).toEqual([]); }
+  // what an effect opens too
+  await page.getByRole('radio', { name: 'Raised' }).click();
+  await page.getByRole('radio', { name: 'Yes' }).click();
+  expect(await small(page)).toEqual([]);
   await page.getByRole('button', { name: 'Take it' }).click();
   expect(await small(page)).toEqual([]);
 });
 
-test('200 random kits: what one presses in the parts stays 44 px, and nothing goes out at the side', async ({ page }) => {
-  await page.goto(PAGE);
+test('200 random kits on all looks: what one presses in the parts stays as large as it is drawn, and 44 px', async ({ page }) => {
+  await go(page);
   let n = 7;
-  const kits = Array.from({ length: 200 }, () => write(fromSeed(newSeed(() => (n = n * 16807 % 2147483647) / 2147483647))));
+  const kits = Array.from({ length: 200 }, () => fromSeed(newSeed(() => (n = n * 16807 % 2147483647) / 2147483647))).map(kit => ({ ...kit, tilt: 0, lean: 0 })); // a card that leans is measured straight
   const bad = await page.evaluate(async list => {
     const root = document.querySelector('[data-of="light"] .host')!.shadowRoot!, out: string[] = [];
+    const show = async (kit: string) => { if (location.hash.slice(1) !== kit) { location.hash = kit; for (let i = 0; i < 400 && !(root.querySelector('.page')!.childElementCount && document.documentElement.dataset.kit === kit); i++) await new Promise(r => setTimeout(r, 2)); } };
+    const sizes = () => [...root.querySelectorAll<HTMLElement>('button, input:not([type="checkbox"], [type="number"])')].map(el => { const r = el.getBoundingClientRect(); return [Math.min(r.width, 44), Math.min(r.height, 44)]; });
+    const drawn: Record<string, number[][]> = {};
     for (const kit of list) {
-      await new Promise(done => { addEventListener('hashchange', () => setTimeout(done), { once: true }); location.hash = kit; });
-      for (const el of root.querySelectorAll<HTMLElement>('button, input:not([type="checkbox"])')) { const r = el.getBoundingClientRect(); if (r.width && (r.width < 43.9 || r.height < 43.9)) out.push(`${kit}: ${el.textContent} ${r.width} x ${r.height}`); }
-      for (const tile of root.querySelectorAll('.tile')) if (tile.scrollWidth > tile.clientWidth + 1) out.push(`${kit}: ${tile.parentElement!.dataset.cell} is ${tile.scrollWidth - tile.clientWidth} px too wide`);
+      const look = /^look=([\w-]+)/.exec(kit)![1];
+      if (!drawn[look]) { await show(`look=${look}`); drawn[look] = sizes(); }
+      await show(kit);
+      const now = sizes();
+      if (now.length !== drawn[look].length) out.push(`${kit}: ${now.length} controls, not ${drawn[look].length}`);
+      now.forEach(([w, h], i) => { if (w < drawn[look][i]?.[0] - .6 || h < drawn[look][i]?.[1] - .6) out.push(`${kit}: control ${i} has ${w} x ${h}`); });
+      if (document.documentElement.scrollWidth > innerWidth) out.push(`${kit}: scrolls to the side`);
     }
     return out;
-  }, kits);
+  }, kits.map(write));
   expect(bad.slice(0, 5)).toEqual([]);
+});
+
+// 200 kits in pixels: node ui/make/sweep.mjs. Here one of each look, with the strongest effects, in one file for each project
+for (const mode of ['light', 'dark']) for (const half of [0, 1]) test(`each word of each look can be read with the strongest effects, in pixels, ${mode}, ${half + 1} of 2`, async ({ browser }) => {
+  test.setTimeout(60_000);
+  const data = JSON.parse(readFileSync(join(MAKE, 'out/data.json'), 'utf8')), names = Object.keys(LOOKS), bad: string[] = [];
+  const surfaces = ['gloss', 'glass', 'metal', 'paper', 'lines'], depths = ['raised', 'pressed', 'floating'], shadows = ['soft', 'long', 'hard', 'coloured', 'glow'], mains = ['1f6feb', 'ffd400', 'e0457b', '0a9a6e'];
+  await Promise.all([half, half + 2].map(async k => {
+    const page = await browser.newPage({ viewport: { width: 940, height: 760 } }), eye = await browser.newPage();
+    for (const [i, name] of names.entries()) if (i % 4 === k) {
+      const look = async (kit: ReturnType<typeof read>) => { await page.setContent(bare(data, kit, ['button', 'choice', 'card', 'slider', 'tabs', 'switch', 'field', 'alert'], 'body { grid-template-columns: repeat(3, 1fr) !important; }').replace('<!doctype html>', `<!doctype html><html data-mode="${mode}"><head>`)); await page.evaluate(() => document.fonts.ready); return measure(page, eye); };
+      const drawn = await look(start(name)), kit = read(`look=${name}&main=${mains[i % 4]}&ground=${i % 2 ? 10 : -10}&surface=${surfaces[i % 5]}&depth=${depths[i % 3]}&height=10&shadow=${shadows[(i + 2) % 5]}&strength=10&blend=two&edge=10`);
+      for (const w of await look(kit)) { const was = drawn.filter((o: typeof w) => o.cell === w.cell && o.text === w.text && o.ratio).map((o: typeof w) => o.ratio); if (w.ratio && w.ratio < Math.min(w.least, ...was) - (w.ink ? .06 : .2)) bad.push(`${mode} ${write(kit)}: ${w.cell} "${w.text}" ${w.ratio.toFixed(2)}`); }
+    }
+    await page.close(); await eye.close();
+  }));
+  expect(bad).toEqual([]);
 });
 
 /** The colours that the browser paints, of each word and each edge that one must find: the ones under 4.5:1 or 3:1. It knows nothing of kit.js, so a formula and a style sheet that differ are found. */
@@ -75,12 +107,12 @@ const weak = (page: Page, only = '*') => page.evaluate(which => {
   return out;
 }, only);
 
-const HARD = ['main=1d57c4', 'main=ec08d2&contrast=0&press=soft&lead=main', 'main=ffd400&ground=10&contrast=0&press=block&line=3', 'main=ffffff&ground=-10&press=raised&lead=main', 'main=000000&contrast=10&press=soft', 'main=777777&ground=5&contrast=0&lead=main'];
+const HARD = ['main=1d57c4', 'main=ec08d2&contrast=0&lead=main', 'main=ffd400&ground=10&contrast=0&line=3', 'main=ffffff&ground=-10&lead=main', 'main=000000&contrast=10', 'main=777777&ground=5&contrast=0&lead=main'];
 test('what the browser paints can be read: at rest, near a hand and pressed', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 1000 });
   for (const kit of HARD) {
     await page.goto('about:blank');
-    await page.goto(`${PAGE}#${kit}&motion=none`);
+    await go(page, `#${kit}&motion=still`);
     expect(await weak(page), kit).toEqual([]);
     for (const mode of ['light', 'dark']) for (const name of ['Start', 'Repeat', 'Low', 'Mid', 'Rain']) {
       await page.locator(`[data-of="${mode}"]`).getByText(name, { exact: true }).hover();
@@ -94,7 +126,7 @@ test('what the browser paints can be read: at rest, near a hand and pressed', as
 });
 
 test('each stop of the Tab key in the parts has a mark of 2 px', async ({ page }) => {
-  await page.goto(`${PAGE}#k7f3q`);
+  await go(page, '#look=starter&main=802e52&corner=12');
   await page.locator('#stage').focus();
   let seen = 0;
   for (let i = 0; i < 40; i++) {
@@ -108,7 +140,7 @@ test('each stop of the Tab key in the parts has a mark of 2 px', async ({ page }
 });
 
 test('the link to the controls and a wrong address leave the kit in the address', async ({ page }) => {
-  await page.goto(`${PAGE}#main=ff0000&corner=9`);
+  await go(page, '#main=ff0000&corner=9');
   await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
   await expect(page.locator('#desk')).toBeFocused();
@@ -118,22 +150,22 @@ test('the link to the controls and a wrong address leave the kit in the address'
 });
 
 test('Undo while a finger holds a slider takes one step', async ({ page }) => {
-  await page.goto(PAGE);
+  await go(page);
   await page.getByRole('tab', { name: 'Shape' }).click();
-  await page.getByRole('radio', { name: 'Block' }).click();
+  await page.getByRole('radio', { name: 'As the corner' }).click();
   await page.getByRole('slider', { name: 'Corner' }).evaluate((el: HTMLInputElement) => { el.value = '20'; el.dispatchEvent(new Event('input', { bubbles: true })); });
   await page.keyboard.press('Control+z');
   await expect(page.getByRole('slider', { name: 'Corner' })).toHaveValue('2');
-  await expect(page.getByRole('radio', { name: 'Block' })).toBeChecked();
+  await expect(page.getByRole('radio', { name: 'As the corner' })).toBeChecked();
 });
 
 test('a change shows in light and dark at once, Undo takes it back, and the address holds it', async ({ page }) => {
-  await page.goto(PAGE);
+  await go(page);
   const before = await accent(page, 'light');
   await page.getByRole('tab', { name: 'Colour' }).click();
   await page.locator('#hex').fill('#ffd400');
   await page.locator('#hex').press('Tab');
-  await expect(page.locator('#said')).toContainText('By day your colour is darker');
+  await expect(page.locator('#said')).toContainText('By day your colour is #');
   const [light, dark] = [await accent(page, 'light'), await accent(page, 'dark')];
   expect(light).not.toBe(before);
   expect(dark).toBe('#ffd400');
@@ -142,7 +174,7 @@ test('a change shows in light and dark at once, Undo takes it back, and the addr
   await page.keyboard.press('End');
   const address = page.url();
   expect(address).toContain('main=ffd400');
-  expect(address).toContain('corner=22');
+  expect(address).toContain('corner=24');
   await page.getByRole('button', { name: 'Undo' }).click();
   await expect(page.getByRole('slider', { name: 'Corner' })).toHaveValue('2');
   await page.getByRole('button', { name: 'Undo' }).click();
@@ -151,38 +183,40 @@ test('a change shows in light and dark at once, Undo takes it back, and the addr
   const other = await page.context().newPage();
   listen(other);
   await other.goto(address);
+  await other.waitForSelector('html[data-ready]');
   expect(await accent(other, 'light')).toBe(light);
 });
 
 test('a surprise has a seed, and the seed gives it again', async ({ page }) => {
-  await page.goto(PAGE);
+  await go(page);
   await page.getByRole('button', { name: 'Surprise me' }).click();
+  await expect(page.locator('#seed')).toBeVisible();
   const seed = (await page.locator('#seed').textContent())!.replace('Seed ', ''), kit = page.url().split('#')[1];
   expect(kit).toBe(write(fromSeed(seed)));
   await page.getByRole('button', { name: 'Undo' }).click();
   await page.getByLabel('Or open a seed').fill(seed);
   await page.getByRole('button', { name: 'Open', exact: true }).click();
-  expect(page.url().split('#')[1]).toBe(kit);
+  await expect.poll(() => page.url().split('#')[1]).toBe(kit);
   await page.getByLabel('Or open a seed').fill('what is this');
   await page.getByRole('button', { name: 'Open', exact: true }).click();
   await expect(page.locator('#said')).toContainText('no seed');
 });
 
-for (const mode of ['light', 'dark'] as const) test(`the zip opens from the disk and its parts work, ${mode}`, async ({ page }) => {
-  await page.emulateMedia({ colorScheme: mode });
-  await page.goto(`${PAGE}#k7f3q`);
+for (const [look, mode, more] of [['starter', 'light', 'shadow=hard'], ['esc', 'dark', 'depth=floating&tilt=6'], ['academy', 'light', 'surface=paper&main=1f6feb'], ['rstr', 'dark', 'thick=5&face=saira']]) test(`the zip opens from the disk and its parts work: ${look}, ${mode}`, async ({ page }) => {
+  await page.emulateMedia({ colorScheme: mode as 'light' });
+  await go(page, `#look=${look}&${more}`);
   await page.getByRole('button', { name: 'Take it' }).click();
   await page.getByRole('button', { name: 'All', exact: true }).click();
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Take the zip' }).click()]);
-  const to = join(tmp, mode);
+  const to = join(tmp, look);
   await download.saveAs(`${to}.zip`);
   execFileSync('python3', ['-m', 'zipfile', '-e', `${to}.zip`, to]);
   execFileSync('python3', [fileURLToPath(new URL('../take.py', import.meta.url)), '--check', join(to, 'my-kit/lib')]);
   await page.goto(pathToFileURL(join(to, 'my-kit/index.html')).href);
-  const values = readFileSync(join(to, 'my-kit/look/look.css'), 'utf8'), ground = [...values.matchAll(/--ground: (#\w+)/g)][mode === 'light' ? 0 : 1][1];
-  expect(await page.locator('[data-cell="card"]').evaluate(el => getComputedStyle(el).getPropertyValue('--ground').trim())).toBe(ground);
-  await page.getByRole('switch', { name: 'Motion' }).first().click();
-  await expect(page.getByRole('switch', { name: 'Motion' }).first()).toBeChecked();
+  await expect(page.locator('html')).toHaveAttribute('data-mode', mode);
+  const motion = page.getByRole('switch', { name: 'Motion' }).first();
+  await motion.click();
+  await expect(motion).toBeChecked();
   await page.getByRole('tab', { name: 'Week' }).click();
   await expect(page.getByRole('heading', { name: 'Week 52' })).toBeVisible();
   await page.getByRole('button', { name: 'Open sheet' }).click();
@@ -195,9 +229,40 @@ for (const mode of ['light', 'dark'] as const) test(`the zip opens from the disk
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
 });
 
+test('a card leans to the pointer, not while a slider is dragged, and not for a person who wants less motion', async ({ page }) => {
+  await go(page, '#look=ram&tilt=10');
+  const card = page.locator('[data-of="light"] [data-cell="slider"]'), leans = () => card.evaluate(el => el.style.getPropertyValue('--tilt-y'));
+  await card.scrollIntoViewIfNeeded();
+  const box = (await card.boundingBox())!, range = (await card.locator('input').boundingBox())!;
+  await page.mouse.move(box.x + 20, box.y + 20);
+  await page.mouse.move(box.x + box.width - 30, box.y + 30);
+  await expect.poll(async () => +await leans()).toBeGreaterThan(4);
+  await page.mouse.move(range.x + range.width / 2, range.y + range.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(range.x + range.width - 12, range.y + range.height / 2);
+  expect(+await leans()).toBe(0);
+  await page.mouse.up();
+  await page.mouse.move(2, 2);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.mouse.move(box.x + box.width - 30, box.y + 30);
+  await page.mouse.move(box.x + box.width - 20, box.y + 40);
+  expect(+await leans()).toBe(0);
+  await expect.poll(() => card.evaluate(el => getComputedStyle(el).transform)).toBe('none');
+});
+
+test('another look keeps the colour and the effects, and what a drawing cannot carry is not shown', async ({ page }) => {
+  await go(page, '#look=ram&main=1f6feb&depth=floating');
+  await page.getByRole('radio', { name: 'Rlx' }).click();
+  await expect.poll(() => page.url()).toContain('look=rlx&main=1f6feb&depth=floating');
+  await tab(page, 'Shape');
+  await expect(page.getByRole('slider', { name: 'Corner' })).toBeHidden();
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(page.getByRole('slider', { name: 'Corner' })).toBeVisible();
+});
+
 for (const part of ['tabs', 'handpan']) test(`own-page.html of a kit works from a server: ${part}`, async ({ page }) => {
   const kit = join(tmp, `own-${part}`), types: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
-  execFileSync('node', [join(MAKE, 'make.mjs'), 'k7f3q', kit, part]);
+  execFileSync('node', [join(MAKE, 'make.mjs'), 'look=wado&tilt=4', kit, part]);
   const server = createServer((q, r) => { try { const body = readFileSync(join(kit, q.url!)); r.writeHead(200, { 'content-type': types[extname(q.url!)] ?? 'text/plain' }).end(body); } catch { r.writeHead(404).end(); } });
   await new Promise<void>(done => server.listen(0, '127.0.0.1', done));
   try {

@@ -25,6 +25,11 @@ const wordsOf = () => {
       range.selectNodeContents(n);
       for (const r of range.getClientRects()) add(el, r, n.data);
     }
+    // a control with no word of its own: what is drawn in its box stands out from what is round it, 3:1
+    for (const el of cell.querySelectorAll('input:not(:disabled), [role="switch"]:not(:disabled)')) {
+      const r = el.getBoundingClientRect();
+      if (r.width > 12 && r.bottom < innerHeight - 4 && r.top > 4 && el.checkVisibility() && !el.closest('dialog:not([open])')) out.push({ cell: cell.dataset.cell, text: `(${el.type === 'button' ? 'switch' : el.type} ${el.getAttribute('aria-checked') ?? el.checked ?? ''})`, box: [r.left, r.top, r.width, r.height], ink: null, least: 3, cut: 0 });
+    }
     for (const el of cell.querySelectorAll('input:not([type="range"], [type="checkbox"], [type="radio"], :disabled)')) if (el.value && el.checkVisibility() && !el.closest('dialog:not([open])')) add(el, el.getBoundingClientRect(), el.value);
   }
   return out;
@@ -35,6 +40,14 @@ const compare = async ([a, b, words, scale]) => {
   const light = (r, g, b) => .2126 * lin[r] + .7152 * lin[g] + .0722 * lin[b];
   return words.map(w => {
     const [x, y, wide, high] = w.box.map(v => Math.round(v * scale)), found = [];
+    if (!w.ink) {
+      const at = (i, j) => { const k = (Math.min(B.height - 1, Math.max(0, j)) * B.width + Math.min(B.width - 1, Math.max(0, i))) * 4; return light(B.data[k], B.data[k + 1], B.data[k + 2]); }, round = [];
+      for (let i = x; i < x + wide; i += 2) round.push(at(i, y - 3), at(i, y + high + 3));
+      const back = round.sort((m, n) => m - n)[round.length >> 1];
+      for (let j = y; j < y + high; j++) for (let i = x; i < x + wide; i++) { const v = at(i, j); found.push((Math.max(v, back) + .05) / (Math.min(v, back) + .05)); }
+      found.sort((m, n) => m - n);
+      return { ...w, ratio: found[Math.max(0, found.length - 24)] };       // as large as a mark of 24 pixels
+    }
     for (let j = Math.max(0, y); j < Math.min(B.height, y + high); j++) for (let i = Math.max(0, x); i < Math.min(B.width, x + wide); i++) {
       const at = (j * B.width + i) * 4;
       if (Math.abs(A.data[at] - B.data[at]) + Math.abs(A.data[at + 1] - B.data[at + 1]) + Math.abs(A.data[at + 2] - B.data[at + 2]) < 60) continue;
@@ -48,6 +61,8 @@ const compare = async ([a, b, words, scale]) => {
 };
 /** Each word of the page with its contrast: { cell, text, ratio, least, cut }. `eye` is another page, that compares the pictures. */
 export async function measure(page, eye) {
+  // what comes in with a fade is in: a loop goes on
+  await page.evaluate(() => { for (const a of document.getAnimations()) { const { endTime } = a.effect.getComputedTiming(); if (Number.isFinite(endTime)) try { a.finish(); } catch { /* it stands still */ } } });
   const words = await page.evaluate(wordsOf), hide = 'html.no-letters * { -webkit-text-fill-color: transparent !important; text-decoration-color: transparent !important; text-shadow: none !important; caret-color: transparent !important; }';
   const shot = () => page.screenshot({ animations: 'disabled', scale: 'css' }).then(b => b.toString('base64'));
   const a = await shot();

@@ -38,7 +38,7 @@ function show(made) {
     host.page.style.background = pageOf(made.four[mode], kit);
     if (shown !== kit.look) { host.stop?.(); host.page.innerHTML = forms.map(f => look.forms[f].html).join(''); host.stop = mount(host.root); }
   }
-  drawnFor = key; shown = kit.look;
+  drawnFor = key; shown = kit.look; document.documentElement.dataset.kit = write(kit);
 }
 
 // ---- the kit, and the way back ----

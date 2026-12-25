@@ -37,24 +37,43 @@ class Kit(unittest.TestCase):
         (cls.tmp / "data.json").write_text(json.dumps(cls.told), "utf-8")
 
     def test_the_drawing_and_the_files_are_those_of_take(self):
-        r, names = random.Random(4), sorted(self.told["parts"])
-        some = [names, ["tabs"], ["meter"], ["handpan", "sheet"], *(r.sample(names, r.randint(1, 8)) for _ in range(12))]
-        code = """import { readFileSync } from 'node:fs'; import { drawing, files, formsOf, madeOf } from './make/pack.js'; import { start } from './make/kit.js';
+        """With no effect a kit is the look as take.py gives it, rule for rule, in each look."""
+        r, names, looks = random.Random(4), sorted(self.told["parts"]), sorted(self.told["looks"])
+        some = [[look, parts] for look in looks for parts in (names, r.sample(names, r.randint(1, 8)))] + [["starter", ["meter"]], ["ram", ["tabs"]], ["esc", ["handpan", "sheet"]]]
+        code = """import { readFileSync } from 'node:fs'; import { drawing, files, madeOf } from './make/pack.js'; import { unmark } from './make/effects.js'; import { start } from './make/kit.js';
             const [data, some] = process.argv.slice(1).map(f => JSON.parse(readFileSync(f, 'utf8'))); data.more.rules = [];
-            console.log(JSON.stringify(some.map(s => { const parts = madeOf(data, s), all = files(data, start('starter'), s); return { css: drawing(data, parts), look: Object.fromEntries([...all].filter(([n]) => /^look\\/(markup\\/|[\\w-]+\\.js)/.test(n)).map(([n, b]) => [n, Buffer.from(b).toString()])), imports: Buffer.from(all.get('look/look.css')).toString().match(/^@import .*$/gm), lib: Object.keys(JSON.parse(Buffer.from(all.get('lib/lock.json'))).files) }; })));"""
+            console.log(JSON.stringify(some.map(([look, s]) => { const parts = madeOf(data, s), all = files(data, start(look), s); return { css: unmark(drawing(data, data.looks[look], parts), false), names: [...all.keys()], look: Object.fromEntries([...all].filter(([n]) => /^look\\/(markup\\/|[\\w-]+\\.js)/.test(n)).map(([n, b]) => [n, Buffer.from(b).toString()])), imports: Buffer.from(all.get('look/look.css')).toString().match(/^@import .*$/gm), lib: Object.keys(JSON.parse(Buffer.from(all.get('lib/lock.json'))).files) }; })));"""
         (self.tmp / "some.json").write_text(json.dumps(some), "utf-8")
         got = json.loads(node(code, str(self.tmp / "data.json"), str(self.tmp / "some.json")))
-        source = maker.Drawn(take.Clone(UI.parent, "HEAD"))
-        for parts, ours in zip(some, got):
-            with self.subTest(parts=parts):
-                parts = take.made_of([*parts, *(['dial'] if 'meter' in parts else [])], source)
-                look = take.look_of("starter", parts, source)
+        source = maker.Drawn("HEAD")
+        self.addCleanup(source.tmp.cleanup)
+        for (name, parts), ours in zip(some, got):
+            with self.subTest(look=name, parts=parts):
+                parts = take.made_of([*parts, *(["dial"] if "meter" in parts else [])], source)
+                look = take.look_of(name, parts, source)
                 css = look.pop("look/look.css").decode()
                 self.assertEqual(ours["imports"], [n.replace('"../', '"../lib/') for n in re.findall(r"^@import .*$", css, re.M)])
-                css = re.sub(r"@font-face \{[^}]*\}\s*", "", css.split(take.CELL)[1])
-                self.assertEqual(ours["css"].replace(maker.PLAIN, "div:where([data-cell])").split(), css.split())
-                self.assertEqual(ours["look"], {n: b.decode() for n, b in look.items() if "/fonts/" not in n})
+                # the values stand before the first sheet: a kit writes its own
+                css = re.sub(r"@(?:font-face|property)[^{]*\{[^}]*\}\s*", "", css.split(take.CELL)[1])
+                css = re.sub(r"\A(?:\s*:where\(\[data-[^{]*\{[^}]*\})*", "", css)
+                same = lambda text: re.sub(r"\s+|;(?=\s*\})", "", text)
+                self.assertEqual(same(re.sub(r"@property[^{]*\{[^}]*\}\s*", "", ours["css"]).replace(maker.PLAIN, "div:where([data-cell])")), same(css))
+                self.assertEqual(ours["look"], {n: b.decode() for n, b in look.items() if n.endswith((".html", ".js"))})
                 self.assertEqual(sorted(ours["lib"]), sorted(take.files_of(parts, source)))
+                if name != "starter":
+                    self.assertEqual([n for n in look if n.endswith((".txt", ".woff2")) and n not in ours["names"]], [])
+
+    def test_what_may_not_go_out_does_not(self):
+        """The emblem of a style and the names that ui/product/looks.json changes: a kit has what the public folder has."""
+        text = json.dumps(self.told, ensure_ascii=False)
+        for change in json.loads((UI / "product/looks.json").read_text("utf-8"))["changes"]:
+            for old, _ in change["words"]:
+                self.assertNotIn(json.dumps(old, ensure_ascii=False)[1:-1], text)
+        emblem = re.search(r'class="dove"[^>]* d="([^"]+)"', (UI / "fronts/wado/markup/sheet.html").read_text("utf-8"))[1]
+        self.assertNotIn(emblem[:60], text)
+        for name in ("academy", "grv"):
+            self.assertTrue([f for f in self.told["looks"][name]["files"] if f.startswith("LICENSE-")], name)
+        self.assertIn("data-credit", self.told["looks"]["academy"]["forms"]["card"]["html"])
 
     def test_take_accepts_the_kit_and_finds_an_edit(self):
         lib = self.tmp / "kit" / "lib"

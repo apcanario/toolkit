@@ -12,10 +12,10 @@ const NO_SHADOW = '0 0 transparent', NO_LAYER = 'linear-gradient(transparent, tr
 /** Where the light comes from, 0 to 7: over, then with the clock. What it throws goes the other way. */
 const away = light => { const a = light * Math.PI / 4; return [-Math.sin(a), Math.cos(a)].map(v => Math.round(v * 100) / 100); };
 const px = v => `${Math.round(v * 10) / 10}px`;
-// White where the ink is dark, black where the ink is light, and nothing in the other case. A button has its ink at hand (currentColor, in each state). A tile holds words of more than one colour, so it asks the ink of the look.
+// White where the ink is dark, black where the ink is light, and nothing in the other case. A button has its ink at hand (currentColor, in each state). A tile holds words of more than one colour, so it asks its own ink and that of the look, and where the two differ nothing is laid on it.
 const lift = a => `oklch(from currentColor 1 0 0 / calc(${a} * clamp(0, (.62 - l) * 99, 1)))`, sink = a => `oklch(from currentColor 0 0 0 / calc(${a} * clamp(0, (l - .62) * 99, 1)))`;
-const day = a => `oklch(from var(--fx-ink) 1 0 0 / calc(${a} * clamp(0, (.62 - l) * 99, 1)))`, night = a => `oklch(from var(--fx-ink) 0 0 0 / calc(${a} * clamp(0, (l - .62) * 99, 1)))`;
-const GRAIN = encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 -.17"/></filter><rect width="160" height="160" filter="url(#g)"/></svg>');
+const day = a => `oklch(from color-mix(in oklab, currentColor, var(--fx-ink)) 1 0 0 / calc(${a} * clamp(0, (.44 - l) * 99, 1)))`, night = a => `oklch(from color-mix(in oklab, currentColor, var(--fx-ink)) 0 0 0 / calc(${a} * clamp(0, (l - .74) * 99, 1)))`;
+const grain = v => encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 ${v} 0 0 0 0 ${v} 0 0 0 0 ${v} 0 0 0 .3 -.09"/></filter><rect width="160" height="160" filter="url(#g)"/></svg>`);
 
 /** What lies on a plate, under its words: [for a button, for a tile]. */
 const SURFACES = {
@@ -23,7 +23,7 @@ const SURFACES = {
   gloss: [`linear-gradient(${lift(.6)}, ${lift(.22)} 48%, transparent 50%), linear-gradient(transparent 50%, ${sink(.26)} 52%, ${sink(.1)})`, `linear-gradient(165deg, ${day(.5)}, transparent 42%), linear-gradient(345deg, ${night(.35)}, transparent 55%)`],
   glass: [`linear-gradient(120deg, ${lift(.55)}, transparent 32% 62%, ${lift(.35)}), linear-gradient(120deg, transparent, ${sink(.22)} 40%, transparent 70%)`, `linear-gradient(120deg, ${day(.6)}, transparent 26% 52%, ${day(.32)} 53%, transparent 70%), linear-gradient(120deg, transparent 10%, ${night(.3)} 45%, transparent 75%)`],
   metal: [`linear-gradient(100deg, ${lift(.1)}, ${lift(.55)} 18%, ${lift(.08)} 34%, ${lift(.6)} 52%, ${lift(.12)} 74%, ${lift(.45)}), linear-gradient(100deg, transparent, ${sink(.28)} 18%, transparent 34%, ${sink(.32)} 52%, transparent 74%, ${sink(.22)})`, `repeating-linear-gradient(90deg, ${day(.1)} 0 1px, transparent 1px 3px), linear-gradient(100deg, transparent, ${day(.45)} 22%, transparent 40%, ${day(.4)} 66%, transparent), linear-gradient(100deg, transparent, ${night(.35)} 22%, transparent 40%, ${night(.3)} 66%, transparent)`],
-  paper: ['', `url("data:image/svg+xml,${GRAIN}")`],
+  paper: ['', `url("data:image/svg+xml,${grain(.5)}")`],
   lines: [`repeating-linear-gradient(${lift(.3)} 0 1px, transparent 1px 3px), repeating-linear-gradient(${sink(.22)} 0 1px, transparent 1px 3px)`, `repeating-linear-gradient(${day(.35)} 0 1px, transparent 1px 4px), repeating-linear-gradient(${night(.4)} 0 1px, transparent 1px 4px)`],
 };
 
@@ -77,8 +77,11 @@ export function effects(kit, look) {
   const [button, page] = SURFACES[kit.surface], angle = kit.angle * 45;
   // two colours: only the hue of what lies under it changes (color), and the luminance stays where the look has it
   const two = kit.blend === 'two' ? a => `linear-gradient(${angle}deg, color-mix(in srgb, ${main} ${a}%, transparent), color-mix(in srgb, #${kit.second} ${a}%, transparent))` : null;
+  // the mixing of the browser holds a brightness that is not quite the luminance: a little of the ground goes over it
+  const even = `linear-gradient(${lift(.16)}, ${lift(.16)}), linear-gradient(${sink(.16)}, ${sink(.16)})`, evenPage = `linear-gradient(${day(.16)}, ${day(.16)}), linear-gradient(${night(.16)}, ${night(.16)})`;
   const layers = (surface, blend) => [surface, blend].filter(Boolean).join(', ') || NO_LAYER;
   const list = (...of) => of.flat().join(', ') || NO_SHADOW;
+  const levelled = (surface, level) => two ? [surface, level].filter(Boolean).join(', ') : surface;
   const count = text => { let depth = 0, n = 1; for (const c of text) { if (c === '(') depth++; else if (c === ')') depth--; else if (c === ',' && !depth) n++; } return n; };
   const mode = surface => two ? `${[...Array(surface ? count(surface) : 0).fill('normal'), 'color', ...Array(6).fill('normal')].join(', ')}` : null;
 
@@ -88,13 +91,17 @@ export function effects(kit, look) {
   --fx-bs: ${list(inner, cast)};
   --fx-down: ${list(down)};
   --fx-ts: ${list(tileInner)};
-  --fx-bi: ${layers('', two?.(38))}; --fx-ti: ${layers('', two?.(46))};
+  --fx-bi: ${layers('', two?.(32))}; --fx-ti: ${layers('', two?.(34))};${two ? ` --fx-bm: ${mode('')}; --fx-tm: ${mode('')};` : ''}
   box-shadow: ${list(tileCast)};
 }`);
   // a browser that does not know how to make a colour from another one has no surface, and all the rest
-  if (kit.surface !== 'matt') out.push(`@supports (color: oklch(from red l c h)) { [data-cell] { --fx-bi: ${layers(button, two?.(38))}; --fx-ti: ${layers(page, two?.(46))}; } }`);
-  if (two) out.push(`${all('button').map(s => `${cell} ${s}`).join(', ') || '.none'} { background-blend-mode: ${mode(button)}; }\n${all('tile').map(s => `${cell} > ${s}`).join(', ') || '.none'} { background-blend-mode: ${mode(page)}; }`);
-  out.push(`[data-cell] button:active { --fx-bs: var(--fx-down); }
+  if (kit.surface !== 'matt' || two) out.push(`@supports (color: oklch(from red l c h)) { [data-cell] { --fx-bi: ${layers(levelled(button, even), two?.(32))}; --fx-ti: ${layers(levelled(page, evenPage), two?.(34))};${two ? ` --fx-bm: ${mode(levelled(button, even))}; --fx-tm: ${mode(levelled(page, evenPage))};` : ''} } }`);
+  if (two) out.push(`${all('button').map(s => `${cell} ${s}`).join(', ') || '.none'} { background-blend-mode: var(--fx-bm); }\n${all('tile').map(s => `${cell} > ${s}`).join(', ') || '.none'} { background-blend-mode: var(--fx-tm); }`);
+  // at night the grain is black and the two colours are weaker, so that the ground does not come nearer to the words
+  if (kit.surface === 'paper' || two) out.push(`@supports (color: oklch(from red l c h)) { [data-mode="dark"] [data-cell] { --fx-ti: ${layers(levelled(kit.surface === 'paper' ? `url("data:image/svg+xml,${grain(0)}")` : page, evenPage), two?.(20))}; } }`);
+  // a switch is known by its edge, and a glow round it would take that away
+  out.push(`[data-cell] [role="switch"] { --fx-bs: ${list(inner)}; }
+[data-cell] button:active { --fx-bs: var(--fx-down); }
 [data-cell] :is(button:disabled, [aria-disabled="true"]) { --fx-bs: ${NO_SHADOW}; --fx-bi: ${NO_LAYER}; }`);
   // a plate goes down as far as it stands up
   if (kit.thick || kit.depth === 'floating' || kit.depth === 'raised') out.push(`[data-cell]:not([data-played]) button:active:not(:disabled) { translate: 0 ${px(kit.thick ? kit.thick - 1 : kit.depth === 'floating' ? 2 : 1)}; }`);
@@ -105,7 +112,7 @@ export function effects(kit, look) {
     if (kit.tilt) out.push(`[data-cell]:not([data-played]) { --tilt: ${kit.tilt}; transition: transform ${kit.motion === 'springy' ? '.5s cubic-bezier(.3, 1.8, .5, 1)' : kit.motion === 'still' ? '0s' : '.18s ease-out'}; }\n[data-cell][data-tilting] { transition: none; }\n[data-cell]:not([data-played]) button { rotate: var(--tilt-bx, 0) var(--tilt-by, 1) 0 calc(var(--tilt-b, 0) * 1deg); }`);
   }
   out.push(roundTiles(tile));
-  out.push('@media (prefers-reduced-motion: reduce) { [data-cell]:not([data-played]) { transform: none; } [data-cell]:not([data-played]) button { translate: none !important; rotate: none; transition: none; } }');
+  out.push('@media (prefers-reduced-motion: reduce) { [data-cell]:not([data-played]) { transform: none; transition: none; } [data-cell]:not([data-played]) button { translate: none !important; rotate: none; transition: none; } }');
   return out.join('\n');
 }
 const roundTiles = r => `[data-cell] { border-radius: ${r}px; }\n[data-cell] > :not(dialog, [data-part="toast"]) { border-radius: ${r}px; }`;

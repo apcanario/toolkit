@@ -48,7 +48,7 @@ export const drawn = (data, look, parts, kit) => effective(kit) ? ground(look) +
 /** The box of a part. The starter is as high as its words. A real look is drawn for 230 px; some of its parts need more on a phone, and more again with other lines or letters. */
 export function cellOf(data, look, kit) {
   const real = look.name !== 'starter', other = real && ['corner', 'line', 'space', 'face', 'size'].some(f => kit[f] !== start(look.name)[f]);
-  const tall = real ? Object.entries(look.plates.tall ?? {}).map(([form, h]) => `:where([data-cell="${form}"]) { height: ${Math.round(h * (other ? 1.2 : 1))}px; }\n`).join('') : ':where([data-cell="table"]) { height: 280px; }\n';
+  const tall = real ? (other ? ':where([data-cell]:not([data-played])) { height: 252px; }\n' : '') + Object.entries(look.plates.tall ?? {}).map(([form, h]) => `:where([data-cell="${form}"]) { height: ${Math.round(h * (other ? 1.35 : 1))}px; }\n`).join('') : ':where([data-cell="table"]) { height: 280px; }\n';
   return (real ? data.cell : data.cell.replace('height: 230px', 'min-height: 120px')).replace('/* The box of a part. Your own CSS says another height, and', '/* The box of a part.') + tall;
 }
 /** The lines that name the faces: those of the look, and the one that a person chose. `from` gives the address of a file. */
@@ -83,8 +83,8 @@ export function oneScript(data, parts, look) {
 
 /** A page of one kit with all in it, for the tools (plates.mjs, sweep.mjs) and the tests. */
 export function bare(data, kit, shown = Object.keys(data.parts), css = '') {
-  const look = data.looks[kit.look], parts = madeOf(data, shown), forms = formsOf(look, parts);
-  return `<!doctype html><style>${faceRules(data, look, kit, (_, body) => `data:font/woff2;base64,${body}`)}${underCss(data, parts)}${cellOf(data, look, kit)}${values(tokens(kit, look))}${drawn(data, look, parts, kit)}${effects(kit, look)}
+  const look = data.looks[kit.look], parts = madeOf(data, shown), forms = formsOf(look, parts).sort((a, b) => look.forms[a].played - look.forms[b].played);
+  return `<!doctype html><meta name="viewport" content="width=device-width"><style>${faceRules(data, look, kit, (_, body) => `data:font/woff2;base64,${body}`)}${underCss(data, parts)}${cellOf(data, look, kit)}${values(tokens(kit, look))}${drawn(data, look, parts, kit)}${effects(kit, look)}
 body { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; padding: 16px; align-items: start; }${css}</style>${forms.map(f => look.forms[f].html).join('')}<script>${oneScript(data, parts, look)}</script>`;
 }
 

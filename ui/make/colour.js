@@ -107,7 +107,7 @@ export function repaint(kit, look) {
       const share = kit.contrast / 10;
       let [to, up] = [low + (BLACK - low) * share, high + (WHITE - high) * share];
       // a tint needs a ground that is not white and not black. All the others go along, as far as there is place; what is missing makes each ratio smaller, and `spare` says how much this look has
-      const far = Math.abs(kit.ground) / 10, want = Math.max(.1 * far, kit.blend === 'two' ? .13 : 0), spare = Math.max(0, 1 - Math.log(4.5) / Math.log(Math.max(4.5, look.plates.least?.[mode] ?? 4.5)));
+      const far = Math.abs(kit.ground) / 10, want = Math.max(.1 * far, kit.blend === 'two' ? night ? .05 : .13 : 0), spare = Math.max(0, 1 - Math.log(4.7) / Math.log(Math.max(4.7, look.plates.least?.[mode] ?? 4.7)));
       const room = spare * (high - low);
       if (want) {
         if (night) { const floor = Math.min(Math.max(to, height(.075 * want)), to + (WHITE - up) + room); up = Math.min(WHITE, up + floor - to); four.held ||= floor < height(.075 * want) - .02; to = floor; }
