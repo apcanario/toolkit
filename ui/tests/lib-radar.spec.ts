@@ -24,8 +24,8 @@ const serve = (page: Page, html: () => string) => page.route('http://radar.test/
 
 // ---- the bare markup ----
 /** The three parts, one under the other, on a page that is longer than the window. window.data: what an app gives; nothing is drawn until the test says draw(). */
-async function open(page: Page, { shadow = false, controlled = false } = {}) {
-  const bare = PARTS.map(p => `<div class="box ${p}">${read(`lib/instruments/${p}.html`).replace('data-part=', controlled ? 'data-controlled data-part=' : 'data-part=')}</div>`).join('');
+async function open(page: Page, { shadow = false, controlled = false, swipe = false } = {}) {
+  const bare = PARTS.map(p => `<div class="box ${p}">${read(`lib/instruments/${p}.html`).replace('data-part=', `${controlled ? 'data-controlled ' : ''}${swipe && p !== 'strip' ? 'data-swipe="page" ' : ''}data-part=`)}</div>`).join('');
   const css = `${read('lib/lib.css')}${PARTS.map(p => read(`lib/instruments/${p}.css`)).join('')} .box { width: 320px; margin: 8px } .radar, .bloom { height: 320px }`;
   await serve(page, () => `<!doctype html><html lang="en"><meta charset="utf-8"><title>bare</title><style>body { margin: 0; min-height: 3000px }</style><main id="host">${shadow ? `<template shadowrootmode="open"><style>${css}</style>${bare}</template>` : `<style>${css}</style>${bare}`}</main>
     <script type="module">
@@ -205,6 +205,124 @@ test.describe('touch', () => {
     const own = await page.evaluate(() => { const w = window as any, s = w.part('radar').querySelector('[data-el="surface"]'), r = s.getBoundingClientRect(), all: number[] = []; for (let i = 0; i < 60; i++) { const a = i / 8 * 2 * Math.PI, t = performance.now(); s.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, composed: true, clientX: r.x + 160 + 140 * Math.sin(a), clientY: r.y + 160 - 140 * Math.cos(a) })); all.push(performance.now() - t); } return all.sort((a, b) => a - b)[30]; });
     expect((await told(page)).length).toBe(60);
     expect(own).toBeLessThan(2);
+  });
+});
+// ---- data-swipe="page": the part stands in a page that scrolls ----
+const isChromium = (page: Page) => page.context().browser()!.browserType().name() === 'chromium', top = (page: Page) => page.evaluate(() => scrollY);
+/** A stroke of one finger or more, all the same way. It goes in steps of a frame, and rests at its end when it is to throw nothing. */
+async function stroke(page: Page, from: { x: number; y: number }[], dx: number, dy: number, rest = 120) {
+  const hand = await touch(page, from);
+  for (let i = 1; i <= 10; i++) { await hand.move(from.map(p => ({ x: p.x + dx * i / 10, y: p.y + dy * i / 10 }))); await page.waitForTimeout(16); }
+  if (rest) await page.waitForTimeout(rest);
+  await hand.up();
+}
+/** Does the page get a finger that moves on the surface: is its touchmove let through? Asked with an event of the test, for a WebKit that has no door for a stroke. */
+const letThrough = (page: Page, name: Part) => page.evaluate(name => {
+  const s = (window as any).part(name).querySelector('[data-el="surface"]'), r = s.getBoundingClientRect();
+  const send = (type: string, y: number) => { const e: any = new Event(type, { bubbles: true, composed: true, cancelable: true }); e.changedTouches = e.touches = [{ identifier: 1, clientX: r.x + 40, clientY: y }]; e.targetTouches = type === 'touchend' ? [] : e.touches; s.dispatchEvent(e); return !e.defaultPrevented; };
+  send('touchstart', r.y + 200); const free = send('touchmove', r.y + 120); send('touchend', r.y + 120); return free;
+}, name);
+for (const shadow of [false, true]) test.describe(`in a page that scrolls, ${shadow ? 'in a shadow root' : 'in the document'}`, () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 700 } });
+  test('a tap counts when the finger goes up, one time, in its task: the nearest mark, the stage and the line; the middle does nothing', async ({ page }) => {
+    await open(page, { shadow, swipe: true });
+    const mark = await spot(page, 'radar', 0.44, 0.25), line = await spot(page, 'bloom', 0.5, 0.416), middle = await spot(page, 'radar', 0.2, 0.1);
+    if (isChromium(page)) {
+      const hand = await touch(page, [mark]); await page.waitForTimeout(60);
+      expect([await marks(page), await told(page)], 'the finger is down').toEqual(['x-------', []]);
+      await hand.up();
+    } else await page.touchscreen.tap(mark.x, mark.y);
+    await expect.poll(() => marks(page)).toBe('x-x-----');
+    expect(await told(page)).toEqual([{ on: true, index: 2, value: '2', by: 'hand', same: true, was: 'false' }]);
+    await page.touchscreen.tap(line.x, line.y);
+    await expect.poll(() => picked(page)).toEqual({ stage: 2, line: 2 });
+    expect(await told(page)).toMatchObject([{ stage: 2, line: 2, by: 'hand', same: true }]);
+    await page.touchscreen.tap(middle.x, middle.y); await page.waitForTimeout(80);
+    expect([await marks(page), await told(page), await focused(page)]).toEqual(['x-x-----', [], null]);
+  });
+  test('the surface itself listens for a click, also when the option comes later: WebKit gives none for a tap where only the document does', async ({ page }) => {
+    await page.addInitScript(() => { const add = Element.prototype.addEventListener; (window as any).listen = new Set(); Element.prototype.addEventListener = function (this: Element, type: string, ...more: any[]) { if (type === 'click') (window as any).listen.add(this); return (add as any).call(this, type, ...more); }; });
+    const has = () => page.evaluate(() => ['radar', 'bloom'].map(p => (window as any).listen.has((window as any).part(p).querySelector('[data-el="surface"]'))));
+    await open(page, { shadow, swipe: true }); expect(await has()).toEqual([true, true]);
+    await page.unrouteAll(); await open(page, { shadow }); expect(await has(), 'without the option nothing is new').toEqual([false, false]);
+  });
+  test('a mouse: a click counts, a drag does nothing; the keys are as they were', async ({ page }) => {
+    await open(page, { shadow, swipe: true });
+    const p = await spot(page, 'radar', 0.44, 0.25);
+    await page.mouse.move(p.x, p.y); await page.mouse.down();
+    expect(await told(page), 'down').toEqual([]);
+    await page.mouse.move(p.x - 60, p.y + 60); await page.mouse.up();
+    expect([await marks(page), await told(page)], 'a drag').toEqual(['x-------', []]);
+    await page.mouse.click(p.x, p.y);
+    expect([await marks(page), (await told(page)).map(t => t.by)]).toEqual(['x-x-----', ['hand']]);
+    await page.keyboard.press('Tab'); await page.keyboard.press('Space');
+    expect([await marks(page), (await told(page)).map(t => t.by)]).toEqual(['--x-----', ['click']]);
+  });
+  test('a swipe that begins on a radar or on a bloom scrolls the page, down and up, and turns and picks nothing', async ({ page }) => {
+    await open(page, { shadow, swipe: true });
+    for (const name of ['radar', 'bloom'] as const) {
+      expect(await letThrough(page, name), name).toBe(true);
+      if (!isChromium(page)) continue;
+      await page.evaluate(name => { (window as any).part(name).scrollIntoView(); scrollBy(0, -120); }, name);
+      const from = await top(page), at = await spot(page, name, name === 'radar' ? 0.44 : 0.5, 0.25);
+      await stroke(page, [at], 0, -100); await expect.poll(() => top(page), name).toBeGreaterThan(from + 60);
+      const low = await top(page), back = await spot(page, name, name === 'radar' ? 0.44 : 0.5, 0.25);
+      await stroke(page, [back], 0, 100); await expect.poll(() => top(page), name).toBeLessThan(low - 60);
+    }
+    expect([await told(page), await marks(page), await picked(page)]).toEqual([[], 'x-------', { stage: -1, line: -1 }]);
+  });
+  test('two fingers: a tap of both turns nothing, and a stroke of both scrolls', async ({ page }) => {
+    test.skip(!isChromium(page), 'WebKit has no door for two fingers');
+    await open(page, { shadow, swipe: true });
+    const two = await Promise.all([spot(page, 'radar', 0.44, 0.25), spot(page, 'radar', 0.44, 0.75)]), hand = await touch(page, two);
+    await hand.up(); await page.waitForTimeout(400);
+    expect([await marks(page), await told(page)]).toEqual(['x-------', []]);
+    await stroke(page, two, 0, -170);
+    await expect.poll(() => top(page)).toBeGreaterThan(40);
+    expect([await marks(page), await told(page)]).toEqual(['x-------', []]);
+    await page.waitForTimeout(400); await page.evaluate(() => scrollTo(0, 0));
+    const p = await spot(page, 'radar', 0.44, 0.25); await page.touchscreen.tap(p.x, p.y);
+    await expect.poll(() => marks(page), 'one finger is heard after that').toBe('x-x-----');
+  });
+  test('a finger that stops a page that still runs turns nothing; after a quick stroke to the side the next tap is not lost', async ({ page }) => {
+    test.skip(!isChromium(page), 'WebKit has no door for a stroke');
+    await open(page, { shadow, swipe: true });
+    const p = await spot(page, 'radar', 0.44, 0.5);
+    await stroke(page, [p], 0, -180, 0);
+    const q = await spot(page, 'radar', 0.44, 0.5), stop = await touch(page, [q]); await stop.up(); await page.waitForTimeout(100);
+    expect([await marks(page), await told(page)], 'it only stops the page').toEqual(['x-------', []]);
+    await page.waitForTimeout(400); await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(100);
+    const side = await spot(page, 'radar', 0.44, 0.75);
+    await stroke(page, [side], 190, 0, 0); await page.waitForTimeout(250);
+    const tap = await touch(page, [await spot(page, 'radar', 0.44, 0.25)]); await tap.up();
+    await expect.poll(() => marks(page)).toBe('x-x-----');
+  });
+  test('a finger that starts across and then goes up scrolls the page', async ({ page }) => {
+    test.skip(!isChromium(page), 'WebKit has no door for a stroke');
+    await open(page, { shadow, swipe: true });
+    const p = await spot(page, 'radar', 0.3, 0.75), hand = await touch(page, [p]);
+    for (let i = 1; i <= 4; i++) { await hand.move([{ x: p.x + 15 * i, y: p.y }]); await page.waitForTimeout(16); }
+    for (let i = 1; i <= 8; i++) { await hand.move([{ x: p.x + 60, y: p.y - 18 * i }]); await page.waitForTimeout(16); }
+    await page.waitForTimeout(120); await hand.up();
+    await expect.poll(() => top(page)).toBeGreaterThan(80);
+    expect([await marks(page), await told(page)]).toEqual(['x-------', []]);
+  });
+  test('the app can write it later and take it away; off and refused are as without it', async ({ page }) => {
+    await open(page, { shadow });
+    const say = (on: boolean) => page.evaluate(on => { for (const p of ['radar', 'bloom']) if (on) (window as any).part(p).dataset.swipe = 'page'; else delete (window as any).part(p).dataset.swipe; }, on);
+    expect([await letThrough(page, 'radar'), await letThrough(page, 'bloom')], 'without it the finger is held').toEqual([false, false]);
+    await say(true);
+    expect([await letThrough(page, 'radar'), await letThrough(page, 'bloom')]).toEqual([true, true]);
+    const a = await spot(page, 'radar', 0.45, 0.25), b = await spot(page, 'bloom', 0.5, 0.416), both = async () => { await page.mouse.click(a.x, a.y); await page.mouse.click(b.x, b.y); return [(await told(page)).length, await marks(page), await picked(page)]; };
+    await page.evaluate(() => { for (const p of ['radar', 'bloom']) (window as any).part(p).setAttribute('aria-disabled', 'true'); });
+    expect(await both(), 'off').toEqual([0, 'x-------', { stage: -1, line: -1 }]);
+    await page.evaluate(() => { for (const p of ['radar', 'bloom']) (window as any).part(p).removeAttribute('aria-disabled'); (window as any).refuse = true; });
+    expect(await both(), 'refused').toEqual([2, 'x-------', { stage: -1, line: -1 }]);
+    await say(false); await page.evaluate(() => { (window as any).refuse = false; });
+    await page.mouse.move(a.x, a.y); await page.mouse.down();
+    expect((await told(page)).length, 'when the finger comes down, as before').toBe(1);
+    await page.mouse.up(); expect(await told(page)).toEqual([]);
+    expect(await letThrough(page, 'radar')).toBe(false);
   });
 });
 test('loop(): one picture at the start, one for each go(), more as long as the drawing asks for them, and none out of view or at rest', async ({ page }) => {

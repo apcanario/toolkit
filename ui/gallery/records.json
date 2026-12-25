@@ -3,8 +3,8 @@
  "parts": 20,
  "libraries": 1,
  "library": {
-  "lines": 462,
-  "kB": 28.8
+  "lines": 496,
+  "kB": 31.6
  },
  "fronts": {
   "esc": {
@@ -74,8 +74,8 @@
   "width": 390,
   "runs": 98,
   "looks": 14,
-  "median": 190,
-  "worst": 572,
+  "median": 157,
+  "worst": 309,
   "limit": 200
  }
 }

@@ -2,11 +2,25 @@
 
 **The check of a pull request has 5 minutes (`v0.31.0`, 2026-12-25, step GATE-5):** `docs/plans/gate-5/README.md` (the plan, the roll-out, what waits for Pedro), `apps.md` (for the session that repairs an app), `guard/README.md`, "Times".
 - **Waits for Pedro:** green with a fault above 5 minutes (as built) or red; the roll-out, repo by repo.
-- **The toolkit's own check takes 11 minutes now, 10 is the target:** one part of Chromium has the long tests (646 s, the others 390 to 460). Plan, part D.
+- **The toolkit's own check takes 10 to 11 minutes now, 10 is the target:** one part of Chromium has the long tests (646 and 588 s in two runs, the others 280 to 460). Plan, part D.
+- **The first night of WebKit was red by one test** (run 51709414171): "500 terms on a phone, CPU 6x", `ui/tests/lib-glossary.spec.ts`, worst search 443 ms, limit 400. No job ran it before. Until a row in `ui/` looks at it, a red night says nothing new.
 - **The roll-out:** one, for v0.30.0 was never rolled out. In each repo `copier update`, then `[split.seconds]`, then `guard/install.py`: it chooses the `gate.yml` by these numbers. wado-ryu without them gets one job.
 - After it: `check = { flow = "ci.yml", job = "check", limit = 10 }` for the toolkit in the config of the drift page, and the page new. Until a repo has v0.31.0 its line says "not corrected".
 - Then the slow apps, with `apps.md`: wado-ryu `cases`, groovebox `pages` and `play`, rstr `app`.
 - Not seen: a real app with this gate, a private repo (two cores), Windows, the drift page with real runs of the apps.
+
+**The fifth train (2026-12-25, step TRAIN-5):** LIB-SWIPE on TRAIN-4, the entry below. The first run in WebKit (51714190762) was red, and four commits repair it: the end of `docs/plans/lib-swipe/notes.md`. A pull request runs no WebKit now: read the run of `webkit-nightly.yml` on the last commit of the branch.
+
+**A swipe scrolls the page, names that can be read (2026-12-24, step LIB-SWIPE):** picture `docs/plans/lib-swipe/names.jpg`, before and after.
+- Pedro tries it on a phone: a swipe that begins on the radar, the bloom and the thread of the documentation, and a tap on each. No real phone has seen it, and Safari on a phone sends a click for a place that is no button only under conditions; `cursor: pointer` and a listener on the surface are there for that.
+- The switchboard does not use the option yet, only the documentation: `ui/gallery/board_instruments.js` belongs to another row. One line there puts `data-swipe="page"` on radar and bloom, as `ui/docs/live.js` does.
+- The portfolio takes the board and the documentation again. rdr takes `radar.*` and `bloom.*` again, with no change of its own; esc takes `hidden-controls.js`, which has one line more than its own.
+- An app that calls `noThrow()` itself for a controlled part can take that call away; it does no harm.
+- In the middle of the thread a swipe still scrolls the years, 3,700 px in the diary of the documentation. Only at its two ends the page goes on.
+- Hidden controls: a swipe that begins on a free place scrolls the page and also sends the controls away. For an app of one screen, as esc, that is right; a page that scrolls wants the browser's click there, as radar and bloom have it now.
+- Tube: its names have no ground, so beside a chosen point about 4 of them have room, and 9 in the other looks. A ground in `ui/concepts/tube/instruments/sphere.css` (`.sp-names > *`) gives them back; Pedro approved the look, so ask him first. The thin lines of the globe still go under the words.
+- The handpan holds a finger on its fields and between them, for it plays when the finger comes down. A page leaves a margin beside it.
+- In a WebKitGTK window a radar with no option hears a tap two times, for that browser sends the events of a mouse after a touch. It was so before.
 
 **The rule for pictures, and one order for each part (2026-12-24, step FIX-CD):** rows C and D of `docs/plans/ds-0/review.html`; the rules: `ui/front-check.md`, "Pictures"; before and after: `docs/plans/fix-cd/looks.jpg`.
 - Pedro looks at `looks.jpg`: is the choice of minimal right as a slope, does esc miss the colours in its sheet tile, and do the drawn pads in the sheet tile of grv look like its buttons (they have the same flat colour, and the check does not see that).
@@ -21,7 +35,8 @@
 - **WebKit runs at night, not on each change (2026-12-25, step GATE-5):** `.github/workflows/webkit-nightly.yml`, six jobs, on `main` and by hand. Look at it in the morning (`gh run list --workflow webkit-nightly.yml`): a red night says it nowhere else. An issue for each red night needs `issues: write`: not decided. After a change that Safari can feel, start it by hand on the branch.
 - **Two tests run in Chromium in no job:** the ones with "CPU 6x" in `ui/tests/lib-facets.spec.ts` and `lib-glossary.spec.ts`. Both were red on a slow machine (216 ms for the second one, limit 200), with no correction for it. A row in `ui/`; then `swap.spec` in the last command of the job `ui` becomes `swap board lib`.
 - **The speed test of WebKit has no correction for a slow machine** (`by` is 1 in `ui/tests/swap.spec.ts`): the runners of GitHub differ by 1.9 times. When it is red, read "fixed work" first: 31 ms is a quick one, 58 a slow one.
-- `design/directions.py` stood still for 27 minutes in one run on GitHub and took 3 in the next one. The cause is not known.
+- Chromium loses the answer to a change of the window size now and then on a full machine, and Playwright waits for it with no limit: that is why jobs of `design/` stood still on 24 and 25 December 2026. `design/words.mjs` measures the look again in a new browser and says so. `setViewportSize` in `design/screens.mjs`, `ui/front-check.mjs` and the specs has no such guard; the job `design` has no `timeout-minutes`.
+- `ui/tests/lib-front-seeds.spec.ts` was red two times in WebKit on GitHub: all words under the first tile had changed, so a tile had moved. Who moved it is not proven. If it is red again, its message says which of the two it is.
 - groovebox: `take.py choice sheet touch-pad step-grid dial`, then `docs/plans/grv-2/` in its own repo says what the app must still do. rdr: its touch pad comes from `main` with no patch now.
 - **The new parts of rstr and fantasy** (`docs/plans/train-4/`): Pedro saw the pictures on 24 December 2026 and said yes; no reviewer has seen them. Later: the filter rail of fantasy shows only a closed button in an empty frame. Weak by eye: the arcs of the sphere of rstr are dense at its edge, and its plates are faint by night.
 - **`node ui/front-check.mjs <look> --all` is red for each look of this repo, and no job runs it:** the tool does not know the sphere swap (it asks for the places of the two spheres inside), measures the thread and the film without their scripts in a tile that is too low, and takes the inks of a picture for colours with no token. The same lines come in each look. The starter has none.
@@ -75,7 +90,7 @@
 - Pedro looks at "Form" on a phone: which look has the weakest field, and is the quiet button (a line under the word, no box) right.
 - esc, groovebox and each app with an instrument of the library: take the parts again (`python3 ui/take.py --into lib`), then a quick stroke does not take the next tap away. `core.js` changed.
 - Radar and bloom have one line more than the files of rdr, `noThrow()`: rdr takes them from `main` (its `rdr.patch` stays right), and its own touch pad needs the new `core.js` too.
-- A new part that a finger drags calls `noThrow(part, what)` in its `sync`, or it takes the next tap away; the test "a throw" at the end of `ui/tests/lib-steps.spec.ts` gets its line. The picked card and the filter rail do not call it: nobody draws on them, a stroke there scrolls the page as on any words, and `noThrow()` would stop that scroll.
+- A new part that a finger drags calls `noThrow(part, what)` in `strokes(part)` of its `define()`, or it takes the next tap away; the test "a throw" at the end of `ui/tests/lib-steps.spec.ts` gets its line. The picked card and the filter rail do not call it: nobody draws on them, a stroke there scrolls the page as on any words, and `noThrow()` would stop that scroll.
 - The native range has the same throw, and the library cannot stop it there: a tap that comes within a second of a quick drag on a slider can be lost in Chromium, on any page.
 - The portfolio takes the board again: all `board*` files (`board_form.js` and `board_form.html` are new), `frame.css`, `page.css`, `board.json`, and the looks.
 - Next row of the review: E (the right sizes).
@@ -87,7 +102,6 @@
 **The third train (2026-12-24, step TRAIN-3):** EN5, DS-4, I9, LIB-EM and TPL-3 together, on TRAIN-2.
 - Read `board (webkit)` of its run first: no WebKit saw the repairs of I9, `ui/tests/lib-outside.spec.ts` or the parts of LIB-EM before.
 - The Chromium of GitHub measures a word up to 3 px wider than an older one: a drawing that holds longer words by less than that is red there and green here. Break the word (`overflow-wrap: anywhere`) or leave 4 px.
-- A swipe that begins on radar or bloom does not scroll the page on a phone, and one on thread scrolls its years first. No edge on the board repairs it: radar and bloom act when the finger comes down, so with `touch-action: pan-y` a swipe would turn a mark. They must act when the finger goes up without a move, and rdr runs on these files byte for byte: a row of its own.
 - `ui/front-check-instruments.mjs` does not know the states of the nine newer instruments of the switchboard and says so as a note. The starter does not draw them.
 - The time of a change of look did not grow with the four merges (no brake, the container): 43, 41, 40 ms with the thread in view.
 

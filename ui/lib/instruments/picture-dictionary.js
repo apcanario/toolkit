@@ -183,9 +183,9 @@ function into(part, el) {
 }
 let hold = null, down = null; // the finger on the large picture: { part, id, x, y, dx }; where a press began
 define(PART, {
+  strokes(part) { noThrow(part, '[data-el="stage"]', true); },
   sync(part) {
     give(part, 'role', 'group');
-    noThrow(part, '[data-el="stage"]', true);
     const data = named(part, 'data');
     if (data && !books.has(part) && named(part, 'list')) fill(part, JSON.parse(data.textContent));
     if (!books.has(part)) return;

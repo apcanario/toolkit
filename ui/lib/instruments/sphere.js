@@ -83,7 +83,7 @@ export function fill(part, { points, links = [], groups: list = [], words = {}, 
   const F = k => new Float32Array(n * k), w = {
     part, points, n, index, groups, words: { ...WORDS, ...words }, at: F(3), size: F(1), state: new Uint8Array(n), late: F(1), degree: F(1), wide: F(1), high: 16, near: new Uint8Array(n), group: Uint8Array.from(points, p => groups.findIndex(g => g.id === p.group)),
     ties: points.map(() => []), off: new Set(groups.flatMap((g, i) => was?.groups[[...was.off].find(o => was.groups[o].id === g.id)] ? [i] : [])),
-    q: was?.q ?? norm([0.12, -0.3, 0, 1]), v: [0, 0], zoom: was?.zoom ?? 1, goal: was?.goal ?? 1, back: 1, flight: null, chosen: -1, active: -1, since: 0, dim: 0, opened: was?.opened ?? null, last: 0, W: 0, H: 0, rest: was?.rest ?? false, inView: seen.get(part) ?? false, most: was?.most ?? true, slow: 0, cost: 0, frames: 0, tied: [], tags: new Map(), sides: new Map(), shown: [], arcs: [], over: -1, tip: null, plates: new Map(), wides: new Map(), spot: spots.get(part) ?? null,
+    q: was?.q ?? norm([0.12, -0.3, 0, 1]), v: [0, 0], zoom: was?.zoom ?? 1, goal: was?.goal ?? 1, back: 1, flight: null, chosen: -1, active: -1, since: 0, dim: 0, opened: was?.opened ?? null, last: 0, W: 0, H: 0, rest: was?.rest ?? false, inView: seen.get(part) ?? false, most: was?.most ?? true, slow: 0, cost: 0, frames: 0, tied: [], tags: new Map(), gone: new Map(), ends: new Map(), leapt: false, open: null, sides: new Map(), shown: [], arcs: [], over: -1, tip: null, plates: new Map(), wides: new Map(), spot: spots.get(part) ?? null,
   };
   // two points have one link, as strong as the strongest that they were given, with the words of all: one place in the list, one arc, one plate
   const pairs = new Map();
@@ -354,13 +354,14 @@ function* wrap(size, value, List) {
 }
 
 // ---- one frame: the ball goes on, each point gets its place, the look draws, the names stand beside their points ----
-function step(w, now, dt, calm) {
+function step(w, now, gap, calm) {
+  const { q } = w, dt = Math.min(gap, 50) / 1000; // after a pause it goes on from where it was
   const held = [...hands.values()].filter(h => h.part === w.part).length;
   if (w.flight) {
     w.flight.at ??= now;
     const t = calm ? 1 : clamp((now - w.flight.at) / w.flight.long, 0, 1);
-    w.q = slerp(w.flight.from, w.flight.to, ease(t));
-    if (t === 1) w.flight = null;
+    w.q = slerp(w.flight.from, w.flight.to, ease(t)); w.flight.part = t;
+    if (t === 1) { w.flight = null; w.leapt = calm; }
   } else if (!held && Math.hypot(...w.v) > 2e-5 && !calm) {
     w.q = norm(times(times(axis(0, 1, 0, w.v[0] * dt * 60), axis(1, 0, 0, w.v[1] * dt * 60)), w.q));
     w.v = w.v.map(v => v * 0.955 ** (dt * 60));
@@ -368,6 +369,8 @@ function step(w, now, dt, calm) {
   // it turns by itself: not under a hand, not while the arrows are on it, not after a tap that said so
   w.turns = !calm && !w.rest && !held && w.over < 0 && !w.part.hasAttribute('data-focus') && w.part.dataset.turn !== 'off';
   if (w.turns && !w.flight) w.q = norm(times(axis(0, 1, 0, (w.chosen < 0 ? 0.05 : 0.012) * dt), w.q));
+  // how fast it goes, in radians in a second of the clock, for a flight and a hand go by the clock also when frames come late: in a fast ball no new name comes
+  w.pace = gap ? 2 * Math.acos(Math.min(1, Math.abs(q.reduce((n, v, i) => n + v * w.q[i], 0)))) / gap * 1000 : 0;
   w.zoom = calm || Math.abs(w.goal - w.zoom) < 0.002 ? w.goal : w.zoom + (w.goal - w.zoom) * (1 - Math.exp(-dt * 3.2));
   const dim = +(w.chosen >= 0);
   w.dim = calm || Math.abs(dim - w.dim) < 0.01 ? dim : w.dim + (dim - w.dim) * (1 - Math.exp(-dt * 5));
@@ -423,51 +426,121 @@ function measure(w, list) {
   const tags = fresh.map(i => Object.assign(document.createElement('span'), { textContent: w.points[i].name }));
   box.append(...tags);
   tags.forEach((t, j) => { w.wide[fresh[j]] = t.offsetWidth || 1; w.high = t.offsetHeight || w.high; });
+  // a look can give a name no ground: then each line under it goes through its letters
+  if (w.open === null) { const { backgroundColor, backgroundImage } = getComputedStyle(tags[0]); w.open = backgroundImage === 'none' && /^(transparent$|rgba\(.*, 0(\.[0-4]\d*)?\)$)/.test(backgroundColor); }
   for (const t of tags) t.remove();
 }
-function name(w) {
-  const { ball: b, part, spot } = w, box = named(part, 'names'), { W, H } = w, midX = W / 2 + b.cx, midY = H / 2 + b.cy, tip = w.tip?.i ?? -1, must = new Set([w.chosen, part.hasAttribute('data-focus') ? w.active : -1, tip]);
-  if (!box) return;
+/** A place on the way of a link, from the middle of the ball in px, as bow() draws it, or on its arc; t: 0 to 1 of what has grown. And how far in front. */
+function wayOf(b, { line, from, to, grown }, t) {
+  if (line) { const k = 3 * Math.min(line.length / 3 - 1, Math.round(t * grown * (line.length / 3 - 1))), [x, y, z] = b.turn(line[k], line[k + 1], line[k + 2]); return [x * b.R, -y * b.R, z]; }
+  const d = clamp(from[0] * to[0] + from[1] * to[1] + from[2] * to[2], -1, 1), a = Math.acos(d), s = Math.sin(a) || 1, at = t * grown, p = Math.sin((1 - at) * a) / s, q = Math.sin(at * a) / s, z = from[2] * p + to[2] * q, l = 1 + (0.05 + 0.17 * a / Math.PI) * Math.sin(Math.PI * at) * Math.min(1, Math.max(0, z * 2.5)), X = (from[0] * p + to[0] * q) * l, Y = (from[1] * p + to[1] * q) * l, o = Math.max(1, Math.hypot(X, Y));
+  return [X / o * b.R, -Y / o * b.R, z];
+}
+/** Does the piece of a line from x y to X Y go through the box l t r d. */
+function cuts(x, y, X, Y, l, t, r, d) {
+  if (Math.max(x, X) < l || Math.min(x, X) > r || Math.max(y, Y) < t || Math.min(y, Y) > d) return false;
+  const side = (p, q) => Math.sign((X - x) * (q - y) - (Y - y) * (p - x)), a = side(l, t);
+  return a !== side(r, t) || a !== side(l, d) || a !== side(r, d);
+}
+// where a name can stand, seen from its point: to the right, to the left, over it, under it, and at the four corners
+const SIDES = [[1, 0], [-1, 0], [0, -1], [0, 1], [0.8, -0.8], [0.8, 0.8], [-0.8, -0.8], [-0.8, 0.8]], RINGS = 2, FURTHER = 13; // what must have a name can have it a little further away too: that many times round, px more each time
+const FAST = 0.6, ARRIVED = 0.8; // radians in a second: from there on no new name comes, for one that comes and goes in a moment is only unrest; the part of a flight after which the name of its point comes
+const REST = 500, SOON = 200; // ms that a name stays away before it comes back at another side, and the name of what is chosen: so it goes and comes, and never jumps
+/** The names beside their points. A name covers no other name and no mark: a point with a name, and while one is chosen the ends of its links. It keeps its side as long as there is room. When there is none it goes,
+    and the names come in the order of their importance, so it is the less important one that goes. Gives back true while a name waits to come back. */
+function name(w, held) {
+  const { ball: b, part, spot, last: now } = w, box = named(part, 'names'), { W, H } = w, midX = W / 2 + b.cx, midY = H / 2 + b.cy, tip = w.tip?.i ?? -1, must = new Set([w.chosen, part.hasAttribute('data-focus') ? w.active : -1, tip]);
+  if (!box) return false;
   // on its way to the corner the ball has no names
-  if (spot && spot.q >= SEEN) { if (box.firstChild) { box.replaceChildren(); w.tags.clear(); w.plates.clear(); } return; }
+  if (spot && spot.q >= SEEN) { if (box.firstChild) { box.replaceChildren(); w.tags.clear(); w.plates.clear(); } return false; }
+  // a still picture has no way from one place to the next
+  const rest = b.still && !held ? 0 : REST;
+  if (w.leapt) { w.sides.clear(); w.gone.clear(); w.leapt = false; }
   for (const i of must) if (i < 0 || b.z[i] < -0.05) must.delete(i);
   const list = [...must], most = w.chosen < 0 ? NAMES : (w.arched ? BESIDE : NEAR) + 1;
-  if (b.born === 1) for (const i of tip >= 0 ? new Set([...w.ties[tip].filter(t => t.word).map(t => t.to), ...w.chosen < 0 ? w.named : w.firsts]) : w.chosen < 0 ? w.named : w.firsts) { if (list.length >= most + 14) break; if (isIn(w, i) && b.z[i] > (w.chosen < 0 ? 0.3 : 0.05) && !must.has(i)) list.push(i); }
+  // one that is there goes a little later than another one comes
+  if (b.born === 1) for (const i of tip >= 0 ? new Set([...w.ties[tip].filter(t => t.word).map(t => t.to), ...w.chosen < 0 ? w.named : w.firsts]) : w.chosen < 0 ? w.named : w.firsts) { if (list.length >= most + 14) break; if (isIn(w, i) && b.z[i] > (w.chosen < 0 ? 0.3 : 0.05) - (w.tags.has(i) ? 0.03 : 0) && !must.has(i)) list.push(i); }
   measure(w, list);
+  // the marks that a name leaves free: X, Y and the room of each, as large as the largest look draws it. A name is nearer to its own mark than to any other, or one reads it there: `own` is how far it is from its own
+  const marks = [];
+  for (let i = 0; i < b.n; i++) if (b.z[i] > -0.03 && isIn(w, i) && (b.named[i] || b.near[i]) && b.r[i] > 0.05) marks.push(i, midX + b.x[i], midY + b.y[i], b.r[i] * 1.6 + 2);
+  // the ends of the links stand close together, so a little less is enough there; and nobody reads a name at a mark that the choice made dim
+  // how far a place is from the box of a name; as a square, for this is asked a few thousand times in a frame
+  const far2 = (X, Y, x, y, wide, tall) => { const u = X < x ? x - X : X > x + wide ? X - x - wide : 0, v = Y < y ? y - Y : Y > y + tall ? Y - y - tall : 0; return u * u + v * v; };
+  const clear = w.chosen < 0 ? 5 : 2, covers = (i, x, y, wide, tall, more, level = 0) => {
+    const far = (X, Y) => far2(X, Y, x, y, wide, tall), own = b.z[i] > 0 ? Math.sqrt(far(midX + b.x[i], midY + b.y[i])) : 0;
+    for (let k = 0; k < marks.length; k += 4) if (marks[k] !== i && (level === 0 || b.bright(marks[k])) && far(marks[k + 1], marks[k + 2]) < (level < 2 && b.bright(marks[k]) ? Math.max(marks[k + 3], own + clear) + more : marks[k + 3] + more / 2) ** 2) return true;
+    return false;
+  };
+  // the lines that go through a name with no ground: the ring of the ball, and the links that are drawn
+  const lines = [];
+  if (w.open) for (const l of b.links) for (let k = 0, [u, v, z] = wayOf(b, l, 0); k < 6; k++) { const [p, q, n] = wayOf(b, l, (k + 1) / 6); if (z >= 0 || n >= 0) lines.push(midX + u, midY + v, midX + p, midY + q); [u, v, z] = [p, q, n]; }
+  const crossed = (x, y, wide, tall, more) => {
+    if (!w.open) return false;
+    const [l, t, r, d] = [x - more, y - more, x + wide + more, y + tall + more], edge = b.R + 3, near2 = far2(midX, midY, l, t, r - l, d - t), farX = Math.max(midX - l, r - midX), farY = Math.max(midY - t, d - midY);
+    if (near2 < edge * edge && farX * farX + farY * farY > (b.R - 3) ** 2) return true;
+    for (let k = 0; k < lines.length; k += 4) if (cuts(lines[k], lines[k + 1], lines[k + 2], lines[k + 3], l, t, r, d)) return true;
+    return false;
+  };
+  /** How much nearer a name stands to its own mark than to any other one, in px. */
+  const plain = (i, x, y, wide, tall) => { let other = Infinity; for (let k = 0; k < marks.length; k += 4) if (marks[k] !== i) other = Math.min(other, far2(marks[k + 1], marks[k + 2], x, y, wide, tall)); return Math.sqrt(other) - Math.sqrt(far2(midX + b.x[i], midY + b.y[i], x, y, wide, tall)); };
   // the name of what is chosen stands on the side to which fewer of its arcs go: the arcs have words too
   const from = w.chosen >= 0 ? w.chosen : tip, sum = b.links.reduce((n, l) => l.of === from && l.line ? n + Math.sign(b.x[l.i] - b.x[from]) : n, 0), lean = Math.abs(sum) > 0 ? sum : 0;
   // what the app keeps free: no name goes there
-  const placed = [], high = w.high, meets = (x, y, wide, tall) => placed.some(p => x < p.x + p.wide + 6 && x + wide + 6 > p.x && y < p.y + Math.max(15, p.tall) && p.y < y + Math.max(15, tall));
+  const placed = [], high = w.high, meets = (x, y, wide, tall, all = placed) => all.some(p => x < p.x + p.wide + 6 && x + wide + 6 > p.x && y < p.y + Math.max(15, p.tall) && p.y < y + Math.max(15, tall));
   if (spot?.keep) placed.push({ i: -1, ...spot.keep });
   const words = new Set(), strong = b.links.filter(l => l.line), has = i => placed.some(p => p.i === i);
-  let count = 0;
-  /** A name beside its point: on the one side, or on the other, or not at all. */
+  let count = 0, waits = false;
+  const size = i => i === w.chosen && w.large ? [w.large.wide, w.large.high] : [w.wide[i], high];
+  // the point that the arrows are at has a ring of 44 px round it
+  const ringed = part.hasAttribute('data-focus') ? w.active : -1, fast = rest ? w.pace : 0;
+  const at = (i, side) => { const [wide, tall] = size(i), [a, c] = SIDES[side % 8], r = Math.max(b.r[i] + (i === w.chosen ? 11 : 6), i === ringed ? 25 : 0) + (side >> 3) * FURTHER; return [midX + b.x[i] + a * r - (a ? a < 0 && wide : wide / 2), midY + b.y[i] + c * r - (c ? c < 0 && tall : tall / 2)]; };
+  const inside = (x, y, wide, tall) => x >= 4 && x + wide <= W - 4 && y >= 2 && y + tall <= H - 2;
+  const resting = (key, long = rest) => { const gone = w.gone.get(key); if (gone === undefined) return false; if (now - gone < long) return waits = true; w.gone.delete(key); return false; };
+  // where the names of the last picture are now: a new one takes a side beside them when it can
+  const old = [...w.tags.keys()].filter(i => w.sides.has(i)).map(i => { const [wide, tall] = size(i), [x, y] = at(i, w.sides.get(i)); return { i, x, y, wide, tall }; });
+  /** A name beside its point, on the side where it was, or on one that is free, or not at all. */
   const beside = i => {
-    const X = midX + b.x[i], Y = midY + b.y[i], r = b.r[i] + (i === w.chosen ? 15 : 6), own = i === w.chosen && w.large, wide = own ? own.wide : w.wide[i], tall = own ? own.high : high, sides = [X + r, X - r - wide];
-    if (w.arched && i === from) { if (lean) w.sides.set(i, +(lean > 0)); }
-    if (w.sides.get(i) === 1) sides.reverse();
-    let to = sides.find(x => x >= 4 && x + wide <= W - 4), y = Y - tall / 2;
-    if (must.has(i)) { to ??= clamp(sides[0], 4, W - 4 - wide); y = clamp(y, 2, H - tall - 2); } else if (y < 2 || y > H - tall - 2) to = undefined;
-    if (to === undefined || meets(to, y, wide, tall)) return;
-    w.sides.set(i, +(to < X));
-    placed.push({ i, x: to, y, wide, tall });
-    count++;
+    const [wide, tall] = size(i), last = w.sides.get(i), was = last > 7 && !must.has(i) ? undefined : last, there = w.tags.has(i), put = (side, x, y) => { w.sides.set(i, side); placed.push({ i, x, y, wide, tall }); count++; };
+    const free = (side, more, level) => { const [x, y] = at(i, side); return inside(x, y, wide, tall) && !meets(x, y, wide, tall) && !covers(i, x, y, wide, tall, more, level) && (i === w.chosen || !crossed(x, y, wide, tall, more / 2)); };
+    if (there && last !== undefined) { if (was !== undefined && free(was, 0, rest && must.has(i) ? 2 : 0)) return put(was, ...at(i, was)); if (rest && !must.has(i)) return; }
+    if (!there && (rest && w.flight && must.has(i) ? w.flight.part < ARRIVED : fast > FAST * (must.has(i) ? 2 : 1))) { waits = true; return; }
+    if (resting(i, must.has(i) ? Math.min(rest, SOON) : rest)) return;
+    const first = w.arched && i === from && lean ? +(lean > 0) : was ?? 0, sides = [first, ...Array(must.has(i) ? 8 * RINGS : 8).keys()], others = old.filter(p => p.i !== i);
+    // what must be there stays as long as it covers no bright mark (above). When it comes it has more than one try: over a mark that the choice made dim, then nearer to another bright mark than to its own, but never over a bright one
+    let open = [];
+    for (let level = 0; level < (must.has(i) ? 3 : 1) && !open.length; level++) {
+      open = sides.filter(side => free(side, 4, level));
+    }
+    if (!open.length && (!must.has(i) || w.flight)) return;
+    // of more sides it takes the one that can be read best, but the one that the arcs leave free comes first
+    if (must.has(i) && !(w.arched && open[0] === first)) { const good = new Map(open.map(side => [side, plain(i, ...at(i, side), wide, tall)])); open.sort((a, c) => good.get(c) - good.get(a)); }
+    let side = open.find(side => !meets(...at(i, side), wide, tall, others)) ?? open[0];
+    if (side !== undefined) { if (!rest || !there) put(side, ...at(i, side)); return; }
+    // it has no room: it stays in the stage, and over no other name
+    side = there && was !== undefined ? was : first;
+    const [x, y] = at(i, side), X = clamp(x, 4, W - 4 - wide), Y = clamp(y, 2, H - tall - 2);
+    if (!meets(X, Y, wide, tall)) put(side, X, Y);
   };
   /** An arc that goes over the edge has the name of its far end there, or it would go to nowhere. */
   const beyond = l => {
     if (l.grown < 1 || has(l.i)) return;
     let k = 0; while (k < PIECES && b.turn(l.line[3 * k + 3], l.line[3 * k + 4], l.line[3 * k + 5])[2] > 0) k++;
-    const [x, y] = b.turn(l.line[3 * k], l.line[3 * k + 1], l.line[3 * k + 2]), wide = w.wide[l.i], X = midX + x * b.R, Y = midY - y * b.R, to = [X - wide / 2, X + 8, X - 8 - wide].map(v => clamp(v, 4, W - 4 - wide)), at = [Y - high / 2 - y * (high / 2 + 7), Y - high / 2].map(v => clamp(v, 2, H - high - 2)), free = to.flatMap(u => at.map(v => [u, v])).find(([u, v]) => !meets(u, v, wide, high));
-    if (free) { placed.push({ i: l.i, x: free[0], y: free[1], wide, tall: high }); count++; }
+    const [x, y] = b.turn(l.line[3 * k], l.line[3 * k + 1], l.line[3 * k + 2]), wide = w.wide[l.i], X = midX + x * b.R, Y = midY - y * b.R, to = [X - wide / 2, X + 8, X - 8 - wide].map(v => clamp(v, 4, W - 4 - wide)), at = [Y - high / 2 - y * (high / 2 + 7), Y - high / 2].map(v => clamp(v, 2, H - high - 2)), all = to.flatMap(u => at.map(v => [u, v])), open = ([u, v], more) => !meets(u, v, wide, high) && !covers(l.i, u, v, wide, high, more), was = w.ends.get(l.i), there = was !== undefined && w.tags.has(l.i);
+    if (rest && there ? !open(all[was], 0) : resting(l.i)) return;
+    const clean = all.findIndex(p => open(p, 4) && !crossed(p[0], p[1], wide, high, 2)), k2 = rest && there ? was : clean >= 0 ? clean : all.findIndex(p => open(p, 4));
+    if (k2 < 0) return;
+    w.ends.set(l.i, k2); w.sides.delete(l.i);
+    placed.push({ i: l.i, x: all[k2][0], y: all[k2][1], wide, tall: high }); count++;
   };
   measure(w, strong.map(l => l.i));
   // what must be there; then where the strongest arcs go, and their words; then the other names, the other far ends, the other words
   for (const i of must) beside(i);
   for (const l of strong.slice(0, FIRST)) if (b.z[l.i] > 0.05) { if (!has(l.i)) beside(l.i); } else beyond(l);
-  if (w.arched) say(w, box, placed, meets, midX, midY, words, FIRST);
+  if (w.arched) say(w, box, placed, meets, { covers, resting, rest }, midX, midY, words, FIRST);
   for (const i of list) { if (count >= most) break; if (!has(i)) beside(i); }
   for (const l of strong) if (b.z[l.i] <= 0.05 && count < most + 3) beyond(l);
-  for (const [i, tag] of w.tags) if (!placed.some(p => p.i === i)) { tag.remove(); w.tags.delete(i); }
+  for (const [i, tag] of w.tags) if (!placed.some(p => p.i === i)) { tag.remove(); w.tags.delete(i); w.ends.delete(i); w.gone.set(i, now); }
   for (const { i, x, y } of placed) {
     if (i < 0) continue;
     let tag = w.tags.get(i);
@@ -475,14 +548,15 @@ function name(w) {
     tag.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
     tag.toggleAttribute('data-chosen', i === w.chosen);
   }
-  if (w.arched) { say(w, box, placed, meets, midX, midY, words, w.W < 600 ? 6 : 10); for (const [key, { el }] of w.plates) if (!words.has(key)) { el.remove(); w.plates.delete(key); } }
+  if (w.arched) { say(w, box, placed, meets, { covers, resting, rest }, midX, midY, words, w.W < 600 ? 6 : 10); for (const [key, { el }] of w.plates) if (!words.has(key)) { el.remove(); w.plates.delete(key); w.gone.set(key, now); } }
   const mark = named(part, 'mark'), on = part.hasAttribute('data-focus') && w.active >= 0;
   if (mark) { mark.toggleAttribute('data-on', on); if (on) mark.style.transform = `translate(${(midX + b.x[w.active]).toFixed(1)}px,${(midY + b.y[w.active]).toFixed(1)}px)`; }
+  return waits;
 }
 // the pieces of an arc from its middle out: near the edge of the ball the middle is seen beside the end, so what is seen as the middle is a few pieces further in
 const NEARLY = [8, 7, 9, 6, 10, 5, 11];
-/** The word of each strong arc on a small plate at its middle, when the arc has come so far. Where a name or another plate is, there is none. */
-function say(w, box, placed, meets, midX, midY, now, most) {
+/** The word of each strong arc on a small plate at its middle, when the arc has come so far. Where a name, another plate or a mark is, there is none; it goes and comes back as a name does. */
+function say(w, box, placed, meets, { covers, resting, rest }, midX, midY, now, most) {
   const { ball: b } = w, some = b.links.filter(l => l.line && l.grown > 0.5), fresh = [...new Set(some.map(l => l.word))].filter(t => !w.wides.has(t));
   if (fresh.length) {
     const all = fresh.map(t => { const el = Object.assign(document.createElement('span'), { textContent: t }); el.dataset.word = ''; return el; });
@@ -497,9 +571,10 @@ function say(w, box, placed, meets, midX, midY, now, most) {
     const key = `${l.of} ${l.i}`;
     if (now.has(key)) continue;
     const was = w.plates.get(key), [wide, tall] = w.wides.get(l.word);
-    for (const k of was ? [was.at, ...NEARLY] : NEARLY) {
+    if (!was && resting(key)) continue;
+    for (const k of was ? rest ? [was.at] : [was.at, ...NEARLY] : NEARLY) {
       const [X, Y, Z] = b.turn(l.line[3 * k], l.line[3 * k + 1], l.line[3 * k + 2]), x = midX + X * b.R - wide / 2, y = midY - Y * b.R - tall / 2;
-      if (Z < 0.05 || x < 4 || y < 2 || x + wide > w.W - 4 || y + tall > w.H - 2 || meets(x, y, wide, tall) || !free(l.of, x, y, wide, tall) || !free(l.i, x, y, wide, tall) || w.chosen >= 0 && !free(w.chosen, x, y, wide, tall)) continue;
+      if (Z < 0.05 || x < 4 || y < 2 || x + wide > w.W - 4 || y + tall > w.H - 2 || meets(x, y, wide, tall) || covers(-1, x, y, wide, tall, was ? 0 : 3) || !free(l.of, x, y, wide, tall) || !free(l.i, x, y, wide, tall) || w.chosen >= 0 && !free(w.chosen, x, y, wide, tall)) continue;
       let el = was?.el;
       if (!el) { el = Object.assign(document.createElement('span'), { textContent: l.word }); el.dataset.word = ''; el.dataset.role = b.role(l.group); box.append(el); }
       el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
@@ -537,7 +612,7 @@ const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   const slow = spot?.moving ? Math.max(w.slow, 2) : w.slow;
   const begun = performance.now(), gap = w.last ? now - w.last : 0, b = w.ball;
   w.opened ??= calm ? now - SHOW : now;
-  const { moves, held } = step(w, now, Math.min(gap, 50) / 1000, calm);
+  const { moves, held } = step(w, now, gap, calm);
   w.last = now; w.W = W; w.H = H;
   const R1 = Math.min(W * 0.4, H * 0.43, 330), R0 = spot ? R1 + (spot.r - R1) * spot.q : R1, [cx, cy] = spot ? wayTo(spot, W, H, R1) : [0, 0], beat = w.turns ? 1 + 0.012 * Math.sin(now * 0.0007) : 1;
   // how near a hand has brought it is gone before the ball is half on its way: there the two pass each other
@@ -559,15 +634,15 @@ const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   // the first frame of a look is a quick one, for a change of look waits for it: less is drawn, and the names come in the next one
   const quick = w.fresh; b.slow = quick ? 3 : slow; w.fresh = w.building = false;
   const more = on.look.frame?.(part, b, calm, now);
-  if (!quick) name(w);
+  const waits = !quick && name(w, held > 0);
   pace(w, gap, performance.now() - begun);
-  const goes = moves || spot?.moving || opening || (w.tip && !calm && now - w.tip.at < ARC + 50) || more || w.building || quick || (!calm && w.chosen >= 0);
+  const goes = moves || spot?.moving || opening || (w.tip && !calm && now - w.tip.at < ARC + 50) || more || w.building || quick || waits || (!calm && w.chosen >= 0);
   if (!goes) { w.last = 0; if (w.slow && !held) { w.slow = 0; w.frames = 0; return true; } }
   return goes;
 });
 /** Put the drawing of a look on a part: { frame(part, ball, still, now) }. Gives back off(). */
 export function wear(part, look) {
-  const w = worlds.get(part), fresh = () => { if (w) { w.wide.fill(0); w.large = null; w.fresh = true; w.tags.clear(); w.plates.clear(); w.wides.clear(); named(part, 'names')?.replaceChildren(); paint(part); } };
+  const w = worlds.get(part), fresh = () => { if (w) { w.wide.fill(0); w.large = null; w.open = null; w.fresh = true; w.tags.clear(); w.plates.clear(); w.wides.clear(); named(part, 'names')?.replaceChildren(); paint(part); } };
   fresh();
   // a face can still be on its way: then the names are measured again. The question alone makes the browser work out the page, so it waits until the change is over
   setTimeout(() => { const { fonts } = part.ownerDocument; if (part.isConnected && fonts?.status === 'loading') fonts.ready.then(fresh); }, 200);
@@ -649,15 +724,16 @@ function wheel(e) {
 }
 
 define(PART, {
+  strokes(part) { noThrow(part, '[data-el="grip"]'); },
   sync(part) {
     const stage = named(part, 'stage'), list = named(part, 'list');
     if (!stage || !list) return;
-    noThrow(part, '[data-el="grip"]');
     give(part, 'role', 'group');
     for (const n of ['title', 'note']) if (named(part, n)) give(named(part, n), 'aria-live', 'polite');
     if (heard.has(part)) return;
     heard.add(part);
     stage.addEventListener('wheel', wheel, { passive: false });
+    stage.addEventListener('click', () => {}); // WebKit gives a click for a tap beside the round only where an element itself listens for one
     // small data can stand in the markup
     const data = named(part, 'data');
     if (data && !worlds.has(part)) fill(part, JSON.parse(data.textContent));

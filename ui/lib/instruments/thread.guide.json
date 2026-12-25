@@ -18,7 +18,7 @@
     { "name": "the plan of one day", "good": false, "markup": "thread.bad-day.html", "why": "all things have one date: the line has one disc, and what matters is the hour, which the thread does not know" }
   ],
   "access": ["a year says how many things it has, the most important one, and if it is open", "a date that is not exact is said as such: about 1987, some time in 2019", "the keyboard stops one time at the years and one time at the days of each open year", "with less motion the years stand still and open at once", "not tested: a person who uses it with a screen reader"],
-  "limits": ["5 to 100 years, 20 to 5,000 things", "1 to 150 things in a year are best: all of them come into the page when it opens", "in a low place on a phone it scrolls in itself, and not the page", "no hours, no spans of time"],
+  "limits": ["5 to 100 years, 20 to 5,000 things", "1 to 150 things in a year are best: all of them come into the page when it opens", "in a box with a height a swipe scrolls the years, and the page only from the first or the last year on. Where a person must get past it fast, give it no height: then the page scrolls and nothing holds a finger", "no hours, no spans of time"],
   "related": ["sphere", "disclosure", "row"],
   "status": { "state": "trial", "since": "cc1dbce", "reviewed": null }
 }

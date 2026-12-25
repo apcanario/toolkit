@@ -613,7 +613,7 @@ def index_of(lib: Library, pages: dict) -> list:
 
 # ---- writing -------------------------------------------------------------------------------------------------------------------------------
 
-ONE_CELL = "[data-grid]{display:block!important}[data-item]{display:block!important;height:100%;contain:none!important;content-visibility:visible!important}[data-cell]{height:100%}"
+ONE_CELL = "[data-grid]{display:block!important}[data-grid]>[data-item]{display:block!important;height:100%;contain:none!important;content-visibility:visible!important}[data-cell]{height:100%}"
 
 
 def scripts(lib: Library, out: Path) -> None:

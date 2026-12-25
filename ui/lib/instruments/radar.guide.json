@@ -15,7 +15,8 @@
     "the clock and the frame: call draw(part) in it, for the part never draws by itself",
     "where each dot is now, and which dot was struck when",
     "a name for the radar and one for each mark",
-    "what a mark does, in the listener of partchange"
+    "what a mark does, in the listener of partchange",
+    "data-swipe=\"page\" where the page scrolls under it: a swipe then scrolls, and a tap counts when the finger goes up. An app that is one screen, and where the moment of the tap counts, leaves it out"
   ],
   "words": [
     "a mark has a number or a time in its name: it is all that a screen reader has to tell one from the other",
@@ -33,6 +34,7 @@
   ],
   "limits": [
     "no sound and no clock of its own",
+    "without data-swipe=\"page\" a finger on it does not scroll the page; with it a tap is heard only when the finger goes up, and two fingers at once turn nothing",
     "the marks are at equal distances",
     "where the browser has no container units (Chromium under 105) or no sin() in CSS (under 111) the focus mark is not at its place; a tap still is"
   ],

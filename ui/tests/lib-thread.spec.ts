@@ -172,6 +172,36 @@ test('the examples of the guide work when they are copied: the data stands in th
     await expect(page.locator('[data-open]'), file).toHaveCount(count);
   }
 });
+test.describe('in a box with a height, in a page that scrolls', () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 700 } });
+  test('at the first and at the last year a swipe that goes on scrolls the page; between them it scrolls the years, and no swipe opens one', async ({ page }) => {
+    const many = "const DATA = { groups: [{ id: 'g', name: 'Work' }], items: Array.from({ length: 20 }, (_, i) => ({ id: 'n' + i, date: String(1990 + i), name: 'Thing ' + i, group: 'g' })) };";
+    await open(page, { data: many, high: 'height: 400px; margin: 500px 0 1500px;' });
+    // nothing on the way from the years to the page keeps a swipe for itself
+    expect(await page.evaluate(() => { const box = (window as any).part.querySelector('[data-el="years"]'), s = getComputedStyle(box), held = []; for (let el = box.querySelector('[data-open]'); el; el = el.parentElement) if (!['auto', 'manipulation'].includes(getComputedStyle(el).touchAction)) held.push(el.outerHTML.slice(0, 60)); return [s.overscrollBehaviorY, s.overflowY, held]; })).toEqual(['auto', 'auto', []]);
+    test.skip(page.context().browser()!.browserType().name() !== 'chromium', 'WebKit has no door for a stroke');
+    const cdp = await page.context().newCDPSession(page), send = (type: string, y?: number) => cdp.send('Input.dispatchTouchEvent', { type: type as any, touchPoints: y === undefined ? [] : [{ x: 200, y }] });
+    const at = () => page.evaluate(() => { const box = (window as any).part.querySelector('[data-el="years"]'); return { page: scrollY, years: box.scrollTop, last: box.scrollHeight - box.clientHeight }; });
+    /** One swipe from a year of the thread, that begins with the page and the years at a place. */
+    const swipe = async (years: number, by: number) => {
+      await page.evaluate(y => { scrollTo(0, 350); (window as any).part.querySelector('[data-el="years"]').scrollTop = y; }, years);
+      await pause(page, 250); // the rows that come into view get their heights
+      if (years > 1e5) await w(page, `part.querySelector('[data-el="years"]').scrollTop = 1e6`);
+      const from = await at(), y = by < 0 ? 480 : 280;
+      await send('touchStart', y);
+      for (let i = 1; i <= 8; i++) { await send('touchMove', y + by * i / 8); await pause(page, 16); }
+      await pause(page, 120); await send('touchEnd'); await pause(page, 150);
+      const to = await at();
+      return { page: Math.sign(Math.round((to.page - from.page) / 20)), years: Math.sign(Math.round((to.years - from.years) / 20)) };
+    };
+    expect(await swipe(0, 150), 'the first year, back to the top of the page').toEqual({ page: -1, years: 0 });
+    expect(await swipe(0, -150), 'the first year, on through the years').toEqual({ page: 0, years: 1 });
+    expect(await swipe(600, 150), 'between').toEqual({ page: 0, years: -1 });
+    expect(await swipe(1e6, -150), 'the last year, on down the page').toEqual({ page: 1, years: 0 });
+    expect(await swipe(1e6, 150), 'the last year, back through the years').toEqual({ page: 0, years: -1 });
+    expect(await told(page)).toEqual([]);
+  });
+});
 test('data-controlled: a tap only says it', async ({ page }) => {
   await open(page, { attrs: 'data-controlled' });
   await year(page, 2019).click();

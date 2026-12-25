@@ -163,8 +163,8 @@ const lift = e => up(e.pointerId);
 const axisOf = (e, part) => part && AXES.find(a => e.target === named(part, a));
 
 define(PART, {
+  strokes(part) { noThrow(part, '[data-el="surface"]'); },
   sync(part) {
-    noThrow(part, '[data-el="surface"]');
     const ranges = AXES.map(a => named(part, a)), root = part.getRootNode();
     if (!named(part, 'surface') || ranges.includes(null)) return;
     give(part, 'role', 'group');

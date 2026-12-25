@@ -4,7 +4,7 @@
 // The edge is the box of the control, painted or not: there the pointer, the press and the mark of the focus have their end.
 import { readFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
-import { openLayer, openParts } from './parts.mjs';
+import { openLayer, openParts, resize } from './parts.mjs';
 
 const { edge: EDGE, from, phone, to, step, also } = JSON.parse(readFileSync(new URL('contract.json', import.meta.url), 'utf8')).words;
 const WIDTHS = [...new Set([...Array.from({ length: phone - from + 1 }, (_, i) => from + i), ...Array.from({ length: Math.ceil((to - phone) / step) }, (_, i) => phone + i * step), ...also, to])].sort((a, b) => a - b);
@@ -54,9 +54,9 @@ function near(need) {
 }
 
 if (!file || !looks.length) { console.error('usage: node design/words.mjs <page.html> <look>...'); process.exit(2); }
-const browser = await chromium.launch({ executablePath: process.env.VERIFY_CHROMIUM || undefined });
 const found = new Map();
-await Promise.all(looks.map(async look => {
+/** One look, in a browser of its own. */
+async function words(browser, look) {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   const measure = async width => {
     for (const f of await page.evaluate(near, EDGE)) {
@@ -68,25 +68,37 @@ await Promise.all(looks.map(async look => {
   };
   await openParts(page, file, { look, width: from });
   // a low window makes low tiles on a wide screen
-  for (const width of WIDTHS) for (const height of width < 720 ? [844] : [700, 1000]) { await page.setViewportSize({ width, height }); await measure(width); }
+  for (const width of WIDTHS) for (const height of width < 720 ? [844] : [700, 1000]) { await resize(page, { width, height }); await measure(width); }
   // each tab, item and switch when it is chosen, each summary when it is open, a button that is on
-  await page.setViewportSize({ width: from, height: 844 });
+  await resize(page, { width: from, height: 844 });
   const turns = await page.evaluate(() => {
     const root = document.getElementById('grid').shadowRoot;
     window.turns = [...root.querySelectorAll('[data-cell] :is([data-el="tab"], [data-el="item"], [data-el="switch"], [data-el="summary"], [data-el="step"], [aria-pressed])')].filter(el => !el.disabled);
     return window.turns.length;
   });
-  // two frames, or a quarter of a second: a page behind others gets no frame now and then, and evaluate() has no time limit: on GitHub it waited until the job was cut
+  // two frames, or a quarter of a second: evaluate() has no time limit
   for (let i = 0; i < turns; i++) {
     await page.evaluate(async n => { window.turns[n].click(); document.getElementById('grid').shadowRoot.activeElement?.blur(); await new Promise(r => { requestAnimationFrame(() => requestAnimationFrame(r)); setTimeout(r, 250); }); }, i);
-    for (const width of [from, 360, 390, 1000]) { await page.setViewportSize({ width, height: 844 }); await measure(width); }
+    for (const width of [from, 360, 390, 1000]) { await resize(page, { width, height: 844 }); await measure(width); }
   }
   for (const part of ['sheet', 'toast']) {
     await openParts(page, file, { look, width: from });
     await openLayer(page, part);
-    for (const width of SOME) { await page.setViewportSize({ width, height: 844 }); await measure(width); }
+    for (const width of SOME) { await resize(page, { width, height: 844 }); await measure(width); }
   }
-  await page.close();
+}
+// Chromium loses the answer to a change of size now and then, or never ends a load, on a full machine: 3 of 102 runs here, and jobs on GitHub that stood still until they were cut (Playwright waits for a
+// change of size with no limit; parts.mjs gives it one). Then the look is measured again in a new browser. What it measures is the same each time, so a second run hides no fault
+const LOST = /gave no answer|Timeout \d+ms exceeded|has been closed|Target crashed/;
+await Promise.all(looks.map(async look => {
+  for (let run = 1; ; run++) {
+    const browser = await chromium.launch({ executablePath: process.env.VERIFY_CHROMIUM || undefined });
+    let late;
+    try { return await Promise.race([words(browser, look), new Promise((_, no) => { late = setTimeout(no, 300_000, new Error('the browser gave no answer in 5 minutes')); })]); } catch (e) {
+      if (run === 3 || !LOST.test(e.message)) throw e;
+      console.error(`words: ${look}, run ${run}: ${e.message.split('\n')[0]}. Again, in a new browser`);
+    } finally { clearTimeout(late); await Promise.race([browser.close().catch(() => {}), new Promise(done => setTimeout(done, 5000))]); }
+  }
 }));
-await browser.close();
 console.log(JSON.stringify([...found.values()]));
+process.exit(0); // a browser that does not close holds nothing up

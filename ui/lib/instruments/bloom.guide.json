@@ -15,7 +15,8 @@
     "the clock and the frame: call draw(part) in it, for the part never draws by itself",
     "the value of each line at any time, as a function",
     "a name for the part, for a stage and for a line, and the word for none",
-    "what can be done with the stage that is picked: the part changes nothing"
+    "what can be done with the stage that is picked: the part changes nothing",
+    "data-swipe=\"page\" where the page scrolls under it: a swipe then scrolls, and a tap counts when the finger goes up. An app that is one screen, and where the moment of the tap counts, leaves it out"
   ],
   "words": [
     "the name of the first range is what a stage is (\"Stage\", \"Chord\", \"Day\"), one word",
@@ -33,6 +34,7 @@
   ],
   "limits": [
     "six stages are in view, no more and no fewer",
+    "without data-swipe=\"page\" a finger on it does not scroll the page",
     "all stages have one length",
     "lines nearer than 14 px to each other: the nearest one is picked, and a thumb cannot always say which; the keyboard can"
   ],

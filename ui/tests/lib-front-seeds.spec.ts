@@ -13,20 +13,27 @@ for (const mode of ['light', 'dark']) for (const part of ['board', 'instruments,
   await open(page, '&seed=1', mode);
   if (part !== 'board') { await page.locator('#instruments').evaluate(e => e.scrollIntoView()); await expect(page.locator('#played [data-cell="queued-switch"] .qs-key').first()).toBeVisible(); await page.waitForTimeout(600);
     // a tile with no print and no canvas is the same for each seed: without them the others are in one picture, a sixth of them in each test, for 200 pictures of all of them are too slow for one
-    const high = await page.locator('#played').evaluate((p, sixth) => { let n = 0; const own = [...p.shadowRoot!.querySelectorAll('div')].filter(d => d.shadowRoot); for (const d of own) if (!d.shadowRoot!.querySelector('[data-print], canvas') || n++ % 6 !== sixth) (d.parentElement as HTMLElement).style.display = 'none'; return p.getBoundingClientRect().height; }, +part[13] - 1);
+    // hidden by a rule and not by `display` on the tile: the board writes that itself in each change of look, and a tile that comes back moves all that is under it
+    const high = await page.locator('#played').evaluate((p, sixth) => { let n = 0; const gone = new CSSStyleSheet(); gone.replaceSync('[data-gone] { display: none !important; }'); p.shadowRoot!.adoptedStyleSheets = [...p.shadowRoot!.adoptedStyleSheets, gone]; const own = [...p.shadowRoot!.querySelectorAll('div')].filter(d => d.shadowRoot); for (const d of own) if (!d.shadowRoot!.querySelector('[data-print], canvas') || n++ % 6 !== sixth) d.parentElement!.toggleAttribute('data-gone', true); return p.getBoundingClientRect().height; }, +part[13] - 1);
     await page.setViewportSize({ width: 390, height: Math.ceil(high) + 200 }); await page.locator('#instruments').evaluate(e => e.scrollIntoView()); await page.waitForTimeout(600); }
   await page.locator('#bar').evaluate(e => { e.style.visibility = 'hidden'; });
-  const words = await page.evaluate(where => {
+  const read = () => page.evaluate(where => {
     const hosts = where === 'board' ? [document.getElementById('grid')!] : [...document.getElementById('played')!.shadowRoot!.querySelectorAll('div')].filter(d => d.shadowRoot), out: { name: string; x: number; y: number; w: number; h: number }[] = [];
-    for (const host of hosts) for (const e of host.shadowRoot!.querySelectorAll('[data-el]')) { if (e.closest('dialog, [popover]') || ![...e.childNodes].some(n => n.nodeType === 3 && (n as Text).data.trim()) || !e.checkVisibility({ opacityProperty: true })) continue; const g = document.createRange(); for (const n of e.childNodes) if (n.nodeType === 3 && (n as Text).data.trim()) { g.selectNodeContents(n); const r = g.getBoundingClientRect(); out.push({ name: `${e.closest('[data-cell]')!.getAttribute('data-cell')} "${(n as Text).data.trim()}"`, x: Math.ceil(r.x), y: Math.ceil(r.y + r.height * .15), w: Math.floor(r.width) - 1, h: Math.floor(r.height * .7) }); } }
+    for (const host of hosts) for (const e of host.shadowRoot!.querySelectorAll('[data-el]')) { if (e.closest('dialog, [popover]') || ![...e.childNodes].some(n => n.nodeType === 3 && (n as Text).data.trim()) || !e.checkVisibility({ opacityProperty: true }) || e.getBoundingClientRect().width < 2) continue; /* one for the ear only */ const g = document.createRange(); for (const n of e.childNodes) if (n.nodeType === 3 && (n as Text).data.trim()) { g.selectNodeContents(n); const r = g.getBoundingClientRect(); out.push({ name: `${e.closest('[data-cell]')!.getAttribute('data-cell')} "${(n as Text).data.trim()}"`, x: Math.ceil(r.x), y: Math.ceil(r.y + r.height * .15), w: Math.floor(r.width) - 1, h: Math.floor(r.height * .7) }); } }
     return out;
   }, part);
+  // where the words are, when they stand still
+  let words = await read(); await expect.poll(async () => { const was = JSON.stringify(words); words = await read(); return JSON.stringify(words) === was; }, { intervals: [300] }).toBe(true);
   // the six together have more than 25 too; a sixth with the ball and the lines of light has two
   expect(words.length).toBeGreaterThan(part === 'board' ? 25 : 1);
   expect(words.filter(w => w.y < 0 || w.y + w.h > page.viewportSize()!.height), 'all are in the picture').toEqual([]);
-  // each tile is dressed when it comes into view, in its own time: the first picture is one that stands still
-  let was = Buffer.alloc(0); await expect.poll(async () => { const now = await page.screenshot(), same = now.equals(was); was = now; return same; }, { intervals: [400], timeout: 15_000 }).toBe(true);
-  let first: string | null = null; const found = new Set<string>();
+  // The first picture must have each word in it: a cold WebKit gives pictures in which a tile is not painted yet, and two of those are the same too. A box with no ink has one colour
+  const empty = async () => page.evaluate(async ([shot, words]) => {
+    const i = await createImageBitmap(await (await fetch(`data:image/png;base64,${shot}`)).blob()), c = new OffscreenCanvas(i.width, i.height).getContext('2d', { willReadFrequently: true })!; c.drawImage(i, 0, 0);
+    return words.filter(w => { const { data } = c.getImageData(w.x, w.y, Math.max(1, w.w), Math.max(1, w.h)); let low = 765, high = 0; for (let k = 0; k < data.length; k += 4) { const v = data[k] + data[k + 1] + data[k + 2]; low = Math.min(low, v); high = Math.max(high, v); } return high - low < 90; }).map(w => w.name);
+  }, [(await page.screenshot()).toString('base64'), words] as const);
+  await expect.poll(empty, { message: 'words that are not in the picture', timeout: 20_000 }).toEqual([]);
+  let first: string | null = null; const found = new Map<string, number>();
   for (let i = 1; i <= 200; i++) {
     // only what is in the picture gets the seed: the others would be drawn 200 times for nobody
     await page.evaluate(([seed, where]) => { for (const e of where === 'board' ? [document.getElementById('grid')!] : [...document.getElementById('played')!.shadowRoot!.querySelectorAll('div')].filter(d => d.shadowRoot && d.checkVisibility())) (e as HTMLElement).dataset.seed = seed; }, [(Math.imul(i, 0x9E3779B1) >>> 0).toString(16), part] as const);
@@ -36,8 +43,10 @@ for (const mode of ['light', 'dark']) for (const part of ['board', 'instruments,
       const all = words.map(w => c.getImageData(w.x, w.y, Math.max(1, w.w), Math.max(1, w.h)).data), old = (window as any).firstWords;
       if (keep) { (window as any).firstWords = all; return []; }
       return words.filter((_, k) => all[k].some((v, j) => Math.abs(v - old[k][j]) > 2)).map(w => w.name);
-    }, [shot, words, first === null] as const)) found.add(name);
+    }, [shot, words, first === null] as const)) found.set(name, (found.get(name) ?? 0) + 1);
     first = 'kept';
   }
-  expect([...found]).toEqual([]);
+  expect(await read(), 'a word stands at another place than at the beginning: a tile moved, and the pixels say nothing').toEqual(words);
+  // with the count: one that differs in nearly each seed says that the first picture was the wrong one
+  expect([...found].map(([name, n]) => `${name}: ${n} of 199`)).toEqual([]);
 });

@@ -57,9 +57,9 @@ function lift(e) {
 }
 
 define(PART, {
+  strokes(part) { noThrow(part, STEP); },
   sync(part) {
     const rows = rowsOf(part), lists = rows.map(stepsOf), steps = lists.flat(), beat = +part.dataset.beat || 4, words = part.dataset.text ?? '{row} {step}';
-    noThrow(part, STEP);
     give(part, 'role', 'group');
     property(part, '--steps', Math.max(1, ...lists.map(l => l.length)));
     property(part, '--rows', rows.length || 1);
