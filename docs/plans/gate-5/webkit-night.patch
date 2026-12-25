@@ -34,12 +34,11 @@ index 29edd56..fd9d950 100644
  
 diff --git a/.github/workflows/webkit-nightly.yml b/.github/workflows/webkit-nightly.yml
 new file mode 100644
-index 0000000..b8cd677
+index 0000000..65e9442
 --- /dev/null
 +++ b/.github/workflows/webkit-nightly.yml
-@@ -0,0 +1,74 @@
+@@ -0,0 +1,55 @@
 +# The library and the switchboard in WebKit, the browser of an iPhone: each night on main, and by hand. Not on a pull request.
-+# A red night opens the issue "WebKit night failed", or writes the next line in it: GitHub sends a mail to the owner.
 +name: WebKit nightly
 +
 +on:
@@ -94,21 +93,3 @@ index 0000000..b8cd677
 +          # a time is measured with no other test beside it
 +          case "$SHARD" in 1/*) ;; *) exit 0 ;; esac
 +          npx playwright test swap board lib --project webkit --grep "CPU 6x" --workers 1
-+
-+  report:
-+    needs: board
-+    if: always() && needs.board.result != 'success'
-+    runs-on: ubuntu-latest
-+    permissions:
-+      issues: write # the issue "WebKit night failed"
-+    steps:
-+      - name: Open or update the issue
-+        env:
-+          GH_TOKEN: ${{ github.token }}
-+          GH_REPO: ${{ github.repository }}
-+          TITLE: WebKit night failed
-+          LINE: "${{ needs.board.result }} at ${{ github.sha }}: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-+        run: |
-+          set -euo pipefail
-+          old=$(gh issue list --state open --limit 200 --json number,title --jq "[.[] | select(.title == env.TITLE)][0].number // empty")
-+          if [ -n "$old" ]; then gh issue comment "$old" --body "$LINE"; else gh issue create --title "$TITLE" --body "$LINE"; fi

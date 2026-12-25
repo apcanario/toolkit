@@ -74,7 +74,7 @@ Order: fnt, rdr, ram, then groovebox, wado-ryu, rstr, then the others. In each, 
 ## D. The toolkit itself: 10 minutes, today 16
 It is no app: 1,437 tests of the library alone, in two browsers. Two patches, one after the other. **Neither is applied: each waits for a yes to its lines.** Seconds of run 51701636665, a slow night; a browser job has 35 s of set-up, a unit job 75, and shards are uneven by a third.
 
-**1. `webkit-night.patch`: WebKit at night, not on each change.** The six WebKit jobs leave `ci.yml` (pull request and `main`); `webkit-nightly.yml` runs them at 02:17 UTC on `main`, and by hand. No test is changed or taken out. A red night opens the issue "WebKit night failed" or writes in it, and GitHub sends a mail; that job alone gets `issues: write`, which is a new permission.
+**1. `webkit-night.patch`: WebKit at night, not on each change.** The six WebKit jobs leave `ci.yml` (pull request and `main`); `webkit-nightly.yml` runs them at 02:17 UTC on `main`, and by hand. No test is changed or taken out. No new permission. **A red night is only seen in the list of runs**, or in the mail that GitHub may send to the one who wrote the schedule. An issue for each red night would need `issues: write`: a question of its own, not in the patch.
 - A change has 7 jobs in place of 13 and 53 machine minutes less. **The wait stays about 16 minutes**, for Chromium is the longest job; it is shorter only when machines are missing.
 - The price: a fault that only Safari has is seen the next morning, on `main`. On 24 December the first run in WebKit had about 26 red tests, three of them real.
 
@@ -94,5 +94,6 @@ After both: about 9 minutes on a slow night, with 12 jobs in place of 13. Expect
 
 ## What needs Pedro
 1. Over 5 minutes: green with a fault and a backlog item (recommended), or red?
-2. The lines of `webkit-night.patch`, with its permission `issues: write`, and those of `ci.patch`, for `.github/workflows/` of the toolkit.
-3. For the roll-out: a yes for each repo to its row of the table in C, and the label `guard-change`.
+2. The lines of `webkit-night.patch` and of `ci.patch`, for `.github/workflows/` of the toolkit. He said yes to WebKit at night as an idea, by way of the conductor; he has not seen the lines.
+3. May a red night open an issue (`issues: write` for one job)?
+4. For the roll-out: a yes for each repo to its row of the table in C, and the label `guard-change`.
