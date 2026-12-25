@@ -3,8 +3,8 @@
  "parts": 20,
  "libraries": 1,
  "library": {
-  "lines": 496,
-  "kB": 31.6
+  "lines": 498,
+  "kB": 31.8
  },
  "fronts": {
   "esc": {
@@ -44,7 +44,7 @@
    "fonts_kB": 123.3
   },
   "rcl": {
-   "kB": 62.9,
+   "kB": 63.0,
    "fonts_kB": 60.1
   },
   "minimal": {

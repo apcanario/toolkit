@@ -173,3 +173,15 @@ test('taken out of the page while it is open, and put back: it is closed, says s
   await rail(page).click(); await expect(list(page)).toBeVisible();
   expect(await run(page, "part.hasAttribute('data-open')")).toBe(true);
 });
+test('the page scrolls while the list is open: it goes with its rail, and is closed when the rail has left the window, at both ends', async ({ page }) => {
+  await open(page, { at: 'margin: 900px 0 1500px 30px' });
+  for (const [to, off] of [[850, 1200], [500, 60]]) {
+    await run(page, `scrollTo(0, ${to})`);
+    await rail(page).click(); await expect(list(page)).toBeVisible();
+    await run(page, `scrollBy(0, 20)`); await pause(page, 60); await expect(list(page), 'still in the window').toBeVisible();
+    await run(page, `scrollTo(0, ${off})`);
+    await expect(list(page), `at ${off}`).toBeHidden();
+    expect(await run(page, "part.hasAttribute('data-open')")).toBe(false);
+    expect(await run(page, 'scrollY'), 'the page stays where the person took it').toBe(off);
+  }
+});

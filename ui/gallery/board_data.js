@@ -56,7 +56,7 @@ export function cardOf({ points, links, groups, words }, id, { order = { id: 'ne
   const near = links.filter(l => l[0] === id || l[1] === id).map(([a, b, weight, word]) => ({ point: by.get(a === id ? b : a), weight, word })).filter(n => n.point);
   near.sort((a, b) => order.id === 'name' ? a.point.name.localeCompare(b.point.name) : b.weight - a.weight);
   if (order.way) near.reverse();
-  return { id, kind: group.name, role: group.role, name: p.name, line: `${words.states[p.state][0].toUpperCase()}${words.states[p.state].slice(1)}. ${p.size} this year, ${near.length} things near it.`, near: near.map(n => ({ id: n.point.id, name: n.point.name, role: roleOf(n.point) })), actions: [{ id: 'keep', name: 'Keep' }, { id: 'note', name: 'Note' }, { id: 'next', name: 'Next' }] };
+  return { id, kind: group.name, role: group.role, name: p.name, line: `${words.states[p.state][0].toUpperCase()}${words.states[p.state].slice(1)}. ${p.size} this year, ${near.length} ${near.length === 1 ? 'thing' : 'things'} near it.`, near: near.map(n => ({ id: n.point.id, name: n.point.name, role: roleOf(n.point) })), actions: [{ id: 'keep', name: 'Keep' }, { id: 'note', name: 'Note' }, { id: 'next', name: 'Next' }] };
 }
 /** The sections of the rail for such a world. */
 export const sectionsOf = ({ points, groups, words }) => [

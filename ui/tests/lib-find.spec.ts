@@ -219,3 +219,15 @@ test('while the data loads a screen reader hears it one time, and then what was 
   await run(page, 'lib.ready(part, 1)'); await expect(said(page)).toHaveText('2 plants, 1 Letters, 1 Days');
   expect(await run(page, 'heard')).toHaveLength(2);
 });
+test('the cross that empties the field is 44 px wide and has the ink of the words', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'the browser has its own place for it elsewhere');
+  await open(page, 'find-all');
+  await field(page).evaluate(e => { e.style.cssText = 'border: 1px solid; padding: 0 12px; color: rgb(200, 0, 0)'; });
+  await field(page).fill('iris');
+  const box = (await field(page).boundingBox())!, clip = { x: box.x + box.width - 34, y: box.y + box.height / 2 - 10, width: 20, height: 20 };
+  const png = (await page.screenshot({ clip })).toString('base64');
+  const red = await page.evaluate(async s => { const i = new Image(); i.src = `data:image/png;base64,${s}`; await i.decode(); const g = new OffscreenCanvas(i.width, i.height).getContext('2d')!; g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, i.width, i.height).data; let red = 0, blue = 0; for (let k = 0; k < d.length; k += 4) { if (d[k] > 150 && d[k + 1] < 60 && d[k + 2] < 60) red++; if (d[k + 2] > d[k] + 60) blue++; } return { red, blue }; }, png);
+  expect(red.red).toBeGreaterThan(25); expect(red.blue).toBe(0);
+  await page.mouse.click(box.x + box.width - 41, box.y + box.height / 2);
+  await expect(field(page)).toHaveValue('');
+});

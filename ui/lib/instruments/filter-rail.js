@@ -101,7 +101,8 @@ function stand(part, first) {
   const list = named(part, 'list'), r = named(part, 'rail').getBoundingClientRect(), high = innerHeight, wide = document.documentElement.clientWidth, low = high - r.bottom, under = first ? low >= Math.min(320, r.top) : list.style.bottom === 'auto', own = Math.min(320, wide - 2 * EDGE);
   Object.assign(list.style, { left: `${Math.max(EDGE, Math.min(r.left + r.width / 2 - own / 2, wide - EDGE - own))}px`, width: `${own}px`, maxHeight: `${Math.max(120, (under ? low : r.top) - GAP - EDGE)}px`, top: under ? `${r.bottom + GAP}px` : 'auto', bottom: under ? 'auto' : `${high - r.top + GAP}px` });
 }
-const open = new Set(), follow = () => { for (const part of open) stand(part); };
+// a rail that has gone out of the window takes its list with it: a list with no rail covers what a person scrolled to
+const open = new Set(), follow = () => { for (const part of [...open]) { const r = named(part, 'rail').getBoundingClientRect(); if (r.bottom <= 0 || r.top >= innerHeight) close(part); else stand(part); } };
 const hear = () => { for (const type of ['scroll', 'resize']) open.size ? addEventListener(type, follow, { passive: true, capture: true }) : removeEventListener(type, follow, { capture: true }); };
 // a list that goes out of the page with its part is closed by the browser with no event
 const gone = new ResizeObserver(seen => { for (const { target } of seen) if (!target.matches(':popover-open')) shut(target.closest(`[data-part="${PART}"]`), target); });

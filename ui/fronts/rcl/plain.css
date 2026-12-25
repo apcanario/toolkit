@@ -10,7 +10,7 @@
 .p-hold { isolation: isolate; position: relative; display: grid; align-items: center; }
 .p-hold > * { grid-area: 1 / 1; } .p-hold > :not(.p-in) { z-index: 3; } /* some looks lift an input that has the focus */
 .form-line > .p-hold > .p-in {  width: 100%; margin: 0; padding-inline: 0px 48px; text-align: start; text-overflow: ellipsis; -webkit-appearance: none; appearance: none; }
-.p-find { padding-inline-start: calc(0px + 26px) !important; }
+.p-find { padding-inline-start: calc(0px + 26px) !important; } .p-hold > .p-find:focus-visible { outline-offset: 4px; } /* clear of the lens, which stands at the edge */
 .p-lens { justify-self: start; width: 16px; height: 16px; margin: 0; pointer-events: none; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='auto'%3E%3Cpath d='M6.5 0a6.5 6.5 0 1 0 3.9 11.7l4 4 1.4-1.4-4-4A6.5 6.5 0 0 0 6.5 0zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z'/%3E%3C/svg%3E") 50% / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='auto'%3E%3Cpath d='M6.5 0a6.5 6.5 0 1 0 3.9 11.7l4 4 1.4-1.4-4-4A6.5 6.5 0 0 0 6.5 0zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z'/%3E%3C/svg%3E") 50% / contain no-repeat; }
 .p-pick { cursor: pointer; } .p-pick:disabled { cursor: default; }
 /* for the browser a select is always read only: it is not drawn so */

@@ -4558,6 +4558,8 @@ const $sheet = (() => {
 const { all, define, give, idOf, isControlled, named, partOf, send, set, within } = $core;
 
 const LIGHT = 'closedBy' in (globalThis.HTMLDialogElement?.prototype ?? {});
+// a browser can know the dialog and not `:modal` (Chrome 37 to 104, Safari 15.4 and 15.5): there matches() would throw at each tap. The library opens each sheet as a modal one
+const MODAL = globalThis.CSS?.supports?.('selector(:modal)') ? ':modal' : '[open]';
 const FOCUS = 'a[href], button, input, select, textarea, summary, iframe, audio[controls], video[controls], [contenteditable], [tabindex]';
 // what the Tab key can reach: of the radios of one name, the browser stops at the checked one only
 const stopsIn = sheet => {
@@ -4565,7 +4567,7 @@ const stopsIn = sheet => {
   return list.filter(x => x.type !== 'radio' || x.checked || !list.some(y => y.type === 'radio' && y.checked && y.name === x.name && y.form === x.form));
 };
 const onScrim = e => {
-  if (!e.target.matches?.('[data-part="sheet"]:modal')) return false;
+  if (!e.target.matches?.(`[data-part="sheet"]${MODAL}`)) return false;
   const r = e.target.getBoundingClientRect();
   return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
 };
@@ -4599,7 +4601,7 @@ define('sheet', {
     cancel(e) { if (e.target.dataset?.part === 'sheet' && isControlled(e.target)) { e.preventDefault(); send(e.target, { open: false }); } },
     keydown(e, root) {
       const sheet = partOf(e, 'sheet');
-      if (e.key !== 'Tab' || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || !sheet?.matches(':modal')) return;
+      if (e.key !== 'Tab' || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || !sheet?.matches(MODAL)) return;
       const stops = stopsIn(sheet), at = root.activeElement;
       if (stops.length && at !== (e.shiftKey ? stops[0] : stops.at(-1)) && !(e.shiftKey && at === sheet)) return;
       e.preventDefault();
