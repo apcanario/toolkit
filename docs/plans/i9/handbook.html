@@ -4676,7 +4676,7 @@ return { make, said, link, dataOf, keepFocus, folds, tell };
 })();
 const $place = (() => {
 // The place under a finger. Something opens or closes, and what the finger is on stays where it is: hold(). An address that names a thing opens it: address(). A page that is printed shows all that folds: printed().
-// It has no colour, no word and no node. The parts that fold use it: task-cards, role-rows, ladder.
+// It has no colour, no word and no node. The parts that fold use it: task-cards, role-rows, ladder; and what scrolls round a list, for finder.js.
 const up = el => el.assignedSlot ?? el.parentElement ?? el.getRootNode().host ?? null;
 const isPage = box => box === document.scrollingElement;
 /** What scrolls round an element, also outside its shadow root; the page when nothing else does. */
@@ -4778,7 +4778,7 @@ addEventListener('afterprint', () => { for (const again of back.splice(0)) again
 const printed = (part, all) => folds.set(part, all);
 /** What printed() needs for native details: they open, and after the print the ones that were closed close again. */
 const unfold = list => { const shut = list.filter(d => !d.open); for (const d of shut) d.open = true; return () => { for (const d of shut) d.open = false; }; };
-return { scroller, hold, bring, inView, address, printed, unfold };
+return { up, isPage, scroller, topOf, hold, bring, inView, address, printed, unfold };
 })();
 const $role_rows = (() => {
 // Role rows: who does what, and how hard, on a scale with a fixed number of steps. The step is a row of marks, full or empty, and its word: never a colour alone. A screen reader hears "3 of 5, hard".

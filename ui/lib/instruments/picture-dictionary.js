@@ -3,7 +3,8 @@
 //   fill(part, { groups: [{ id, name }], signs: [{ id, name, group, pictures: ['signs/turn-1.svg', 'signs/turn-2.svg'], looks: 'An arm that goes round', meaning: 'Turn back' }], words });
 //   part.addEventListener('partchange', e => { const { phase } = e.detail; … });      find: { text, left, ids }, go: { to }, open: { id, at, of, by }, close: { id }
 import { define, give, isOff, named, noThrow, send, set } from '../core.js';
-import { arrows, awake, bring, button, escapes, fits, hay, jump, line, make, mark, reads, said, say, scroller, strip, typed, typing, wordsOf } from './finder.js';
+import { arrows, awake, bring, button, escapes, fits, hay, jump, line, make, mark, reads, said, say, strip, typed, typing, wordsOf } from './finder.js';
+import { scroller } from './place.js';
 
 const PART = 'picture-dictionary', TYPING = 90, SWIPE = 48; // ms after the last letter; px that a finger goes to the side for the next one
 /** The English words. {n}, {all}, {text}, {name}, {at} and {of} are filled in; left, found and steps have the plural of the language. */
@@ -178,7 +179,7 @@ function walk(e, part) {
 }
 /** A small picture comes into view with its name, under the head. */
 function into(part, el) {
-  const list = named(part, 'list'), box = list.scrollHeight > list.clientHeight + 1 ? list : scroller(part), r = el.getBoundingClientRect(), top = line(part), end = box === document.scrollingElement ? innerHeight : box.getBoundingClientRect().bottom;
+  const list = named(part, 'list'), box = list.scrollHeight > list.clientHeight + 1 ? list : scroller(list), r = el.getBoundingClientRect(), top = line(part), end = box === document.scrollingElement ? innerHeight : box.getBoundingClientRect().bottom;
   if (r.top < top + 8) bring(part, el, 8); else if (r.bottom > end - 8) bring(part, el, end - 8 - r.height - top);
 }
 let hold = null, down = null; // the finger on the large picture: { part, id, x, y, dx }; where a press began

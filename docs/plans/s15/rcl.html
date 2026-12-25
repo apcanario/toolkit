@@ -3969,7 +3969,7 @@ return { to, large };
 })();
 const $place = (() => {
 // The place under a finger. Something opens or closes, and what the finger is on stays where it is: hold(). An address that names a thing opens it: address(). A page that is printed shows all that folds: printed().
-// It has no colour, no word and no node. The parts that fold use it: task-cards, role-rows, ladder.
+// It has no colour, no word and no node. The parts that fold use it: task-cards, role-rows, ladder; and what scrolls round a list, for finder.js.
 const up = el => el.assignedSlot ?? el.parentElement ?? el.getRootNode().host ?? null;
 const isPage = box => box === document.scrollingElement;
 /** What scrolls round an element, also outside its shadow root; the page when nothing else does. */
@@ -4071,7 +4071,7 @@ addEventListener('afterprint', () => { for (const again of back.splice(0)) again
 const printed = (part, all) => folds.set(part, all);
 /** What printed() needs for native details: they open, and after the print the ones that were closed close again. */
 const unfold = list => { const shut = list.filter(d => !d.open); for (const d of shut) d.open = true; return () => { for (const d of shut) d.open = false; }; };
-return { scroller, hold, bring, inView, address, printed, unfold };
+return { up, isPage, scroller, topOf, hold, bring, inView, address, printed, unfold };
 })();
 const $make = (() => {
 // What the parts share that write their own elements from data: make an element, fill words into a sentence, a safe link, the data in the markup, the focus over a new drawing, one kind of event for what folds.
@@ -4672,6 +4672,7 @@ const $finder = (() => {
 // What the glossary and the picture dictionary share: a list in sections, a search that knows no accents and no hyphens, a mark on what fits, and a strip with the name of each section, to jump there.
 // It has no colour and no word. The parts that use it: glossary, picture-dictionary.
 const { give, isOff, named, rove, set } = $core;
+const { isPage, scroller, topOf, up } = $place;
 
 const make = (tag, data = {}, ...inside) => { const el = document.createElement(tag); for (const [k, v] of Object.entries(data)) if (v !== undefined && v !== null && v !== false) el.dataset[k] = v === true ? '' : v; el.append(...inside.filter(x => x || x === 0)); return el; };
 const button = (data, ...inside) => { const b = make('button', data, ...inside); b.type = 'button'; return b; };
@@ -4722,18 +4723,11 @@ function mark(el, text, words, name) {
 }
 
 // ---- what scrolls ----
-const up = el => el.assignedSlot ?? el.parentElement ?? el.getRootNode().host ?? null;
-const page = () => document.scrollingElement, isPage = el => el === document.body || el === document.documentElement;
-function scroller(el) {
-  for (let at = el; at && !isPage(at); at = up(at)) if (at.scrollHeight > at.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(at).overflowY)) return at;
-  return page();
-}
-const topOf = el => el.getBoundingClientRect().top;
 /** What scrolls the list: the list itself, in a place that has a height, also when all of it can be seen there; else a box round the part, or the page. */
 function boxOf(part) {
   const list = named(part, 'list'), last = [...list.children].findLast(x => !x.hidden);
   if (/auto|scroll/.test(getComputedStyle(list).overflowY) && list.clientHeight && (list.scrollHeight > list.clientHeight + 1 || last && list.getBoundingClientRect().bottom - last.getBoundingClientRect().bottom > parseFloat(getComputedStyle(list).paddingBottom) + 1)) return list;
-  return scroller(up(list));
+  return scroller(list);
 }
 /** The line on the screen from which a person reads the list: under the head, when the head stands over the list. */
 function line(part) {
@@ -4749,7 +4743,7 @@ function bring(part, el, gap = 0) { const box = boxOf(part), by = topOf(el) - li
 function reads(part, all) {
   const from = line(part), first = named(part, 'list').querySelector('[data-section]:not([hidden])');
   if (!first || topOf(first) >= from - 1) return null;
-  const box = boxOf(part), end = box === page() ? innerHeight : box.getBoundingClientRect().bottom, seen = all.filter(x => !x.el.hidden && x.el.isConnected).map(x => ({ id: x.id, ...(({ top, bottom }) => ({ top, bottom }))(x.el.getBoundingClientRect()) })).filter(r => r.bottom > from + 1 && r.top < end).sort((a, b) => a.top - b.top);
+  const box = boxOf(part), end = isPage(box) ? innerHeight : box.getBoundingClientRect().bottom, seen = all.filter(x => !x.el.hidden && x.el.isConnected).map(x => ({ id: x.id, ...(({ top, bottom }) => ({ top, bottom }))(x.el.getBoundingClientRect()) })).filter(r => r.bottom > from + 1 && r.top < end).sort((a, b) => a.top - b.top);
   const one = seen.find(r => r.top >= from - 4) ?? seen[0];
   return one ? { id: one.id, gap: one.top - from } : null;
 }
@@ -4866,7 +4860,7 @@ function escapes(input, empty) {
   heardOn.add(input);
   input.addEventListener('keydown', e => { if (e.key !== 'Escape' || e.isComposing || !input.value) return; e.preventDefault(); e.stopPropagation(); input.value = ''; empty(); });
 }
-return { make, button, said, say, fold, wordsOf, hay, fits, found, mark, scroller, line, bring, reads, strip, spy, jump, awake, arrows, typing, typed, escapes };
+return { make, button, said, say, fold, wordsOf, hay, fits, found, mark, line, bring, reads, strip, spy, jump, awake, arrows, typing, typed, escapes };
 })();
 const $glossary = (() => {
 // Glossary: a term, its reading and its meaning, in sections: the groups of the app, or the letters from A to Z. A tap on a group or a letter goes there and hides nothing; the search hides what does not fit, marks what does, and says it when nothing does.
@@ -5083,7 +5077,8 @@ const $picture_dictionary = (() => {
 //   fill(part, { groups: [{ id, name }], signs: [{ id, name, group, pictures: ['signs/turn-1.svg', 'signs/turn-2.svg'], looks: 'An arm that goes round', meaning: 'Turn back' }], words });
 //   part.addEventListener('partchange', e => { const { phase } = e.detail; … });      find: { text, left, ids }, go: { to }, open: { id, at, of, by }, close: { id }
 const { define, give, isOff, named, noThrow, send, set } = $core;
-const { arrows, awake, bring, button, escapes, fits, hay, jump, line, make, mark, reads, said, say, scroller, strip, typed, typing, wordsOf } = $finder;
+const { arrows, awake, bring, button, escapes, fits, hay, jump, line, make, mark, reads, said, say, strip, typed, typing, wordsOf } = $finder;
+const { scroller } = $place;
 
 const PART = 'picture-dictionary', TYPING = 90, SWIPE = 48; // ms after the last letter; px that a finger goes to the side for the next one
 /** The English words. {n}, {all}, {text}, {name}, {at} and {of} are filled in; left, found and steps have the plural of the language. */
@@ -5258,7 +5253,7 @@ function walk(e, part) {
 }
 /** A small picture comes into view with its name, under the head. */
 function into(part, el) {
-  const list = named(part, 'list'), box = list.scrollHeight > list.clientHeight + 1 ? list : scroller(part), r = el.getBoundingClientRect(), top = line(part), end = box === document.scrollingElement ? innerHeight : box.getBoundingClientRect().bottom;
+  const list = named(part, 'list'), box = list.scrollHeight > list.clientHeight + 1 ? list : scroller(list), r = el.getBoundingClientRect(), top = line(part), end = box === document.scrollingElement ? innerHeight : box.getBoundingClientRect().bottom;
   if (r.top < top + 8) bring(part, el, 8); else if (r.bottom > end - 8) bring(part, el, end - 8 - r.height - top);
 }
 let hold = null, down = null; // the finger on the large picture: { part, id, x, y, dx }; where a press began

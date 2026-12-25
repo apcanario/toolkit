@@ -131,6 +131,15 @@ test('no groups: the letters are the strip and there is no choice of order; a si
   expect(await page.locator('[data-heading]').allTextContents()).toEqual(['A', 'E', 'Z', '#']);
   for (const [data, say] of [["{ terms: [{ term: 'a' }, { term: 'a' }] }", 'two terms have the id "a"'], ["{ groups: [{ id: 'g', name: 'G' }], terms: [{ term: 'a', group: 'x' }] }", 'is in the group "x"']]) expect(await run(page, `(() => { try { lib.fill(part, ${data}); } catch (e) { return e.message; } })()`)).toContain(say);
 });
+test('in a page that keeps html still and scrolls its body: a tap on a group goes to its name, and the strip follows a scroll by hand', async ({ page }) => {
+  await open(page, 'glossary', { css: 'html { height: 100%; overflow: hidden } body { height: 100%; overflow: auto }' });
+  await to(page, 'joint').click();
+  expect(Math.abs(await under(page, '[data-section="joint"]'))).toBeLessThanOrEqual(2);
+  expect(await page.evaluate(() => [document.body.scrollTop > 100, document.documentElement.scrollTop])).toEqual([true, 0]);
+  await page.evaluate(() => { document.body.scrollTop = 0; });
+  await expect.poll(() => current(page)).toBe('saw');
+});
+
 test('at 320 px and with long words nothing is wider than the part, each target has 44 px or more; from 680 px the head stands beside the list and stays there', async ({ page }) => {
   const long = 'Donaudampfschifffahrtsgesellschaftskapitänsmütze';
   await page.setViewportSize({ width: 320, height: 640 });

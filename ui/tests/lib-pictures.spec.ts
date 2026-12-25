@@ -141,3 +141,15 @@ test.describe('a throw', () => {
     }
   });
 });
+
+test('in a page that keeps html still and scrolls its body: with the arrows a small picture comes into view, down and up again', async ({ page }) => {
+  await open(page, 'picture-dictionary', { css: 'html { height: 100%; overflow: hidden } body { height: 100%; overflow: auto }' });
+  await page.setViewportSize({ width: 390, height: 420 });
+  const inView = () => page.evaluate(() => { const { root, part } = window as any, r = root.activeElement.getBoundingClientRect(), head = part.querySelector('[data-el="head"]').getBoundingClientRect(); return [r.top >= head.bottom - 1, r.bottom <= innerHeight + 1]; });
+  await page.locator('[data-el="list"] button').first().focus();
+  await page.keyboard.press('End');
+  expect(await inView(), 'the last one').toEqual([true, true]);
+  expect(await page.evaluate(() => document.body.scrollTop)).toBeGreaterThan(100);
+  await page.keyboard.press('Home');
+  expect(await inView(), 'the first one').toEqual([true, true]);
+});
