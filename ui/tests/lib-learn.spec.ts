@@ -159,6 +159,14 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await page.emulateMedia({ media: 'print' }); expect(await seen(page, 'h3')).toEqual(['The land', 'The river', 'The city']); await expect(page.locator('footer')).toBeVisible(); await expect(page.locator('[data-el="bar"]')).toBeHidden();
   });
 
+  test('contents: a pane far down in the page has a line of its own; the scroll of the page round it moves no mark', async ({ page }) => {
+    await open(page, `<div style="height: 500px"></div>${bare('contents')}<div style="height: 2000px"></div>`, shadow, '[data-el="pane"] { height: 80px; overflow: auto } h3 { margin: 0 } p { height: 200px; margin: 0 }');
+    const now = () => page.locator('nav a').evaluateAll(l => l.map(a => a.getAttribute('aria-current'))), to = (y: number) => page.locator('[data-el="pane"]').evaluate((e, y) => { e.scrollTop = y; }, y);
+    await to(230); await expect.poll(now).toEqual([null, 'true', null]);
+    await page.evaluate(() => scrollTo(0, 560)); await drawnAfter(page, 60); expect(await now()).toEqual([null, 'true', null]);
+    await to(0); await expect.poll(now).toEqual(['true', null, null]);
+  });
+
   test('contents: the mark goes along with the scroll of a pane, and says so before; the app can refuse, and can write the place', async ({ page }) => {
     await open(page, bare('contents'), shadow, '[data-el="pane"] { height: 80px; overflow: auto; position: absolute; top: 0 } h3 { margin: 0 } p { height: 200px; margin: 0 }');
     const now = () => page.locator('nav a').evaluateAll(l => l.map(a => a.getAttribute('aria-current'))), to = (y: number) => page.locator('[data-el="pane"]').evaluate((e, y) => { e.scrollTop = y; }, y);

@@ -57,6 +57,7 @@ export const FAULTS = [
   { name: 'an answer opens in silence', file: 'parts/questions.html', from: 'data-part="disclosure" ', to: '', test: 'questions: a key' },
   { name: 'who leaves at once loses the last page', file: 'parts/continue.course.html', from: "['hashchange', 'pagehide']", to: "['hashchange']", test: 'the examples of the guides' },
   { name: 'who comes in by a link to a unit is not kept', file: 'parts/continue.course.html', from: 'mount(document);\nkeep();', to: 'mount(document);\nshow();', test: 'the examples of the guides' },
+  { name: 'a pane has the line of the page', file: 'contents.js', from: ', pane?.getBoundingClientRect().top ?? 0)', to: ')', test: 'far down in the page' },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

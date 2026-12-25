@@ -6662,7 +6662,7 @@ const near = name =&gt; { if (fronts[name]) load(name).then(() =&gt; warm([name]
 // ---- the cells
 // the live elements of each cell, by name, in the order of the bare markup; and what a look put there
 // what a look put there and that stands in nothing else that it put there: with it goes all that is in it
-const outer = (root, places) =&gt; [root, ...places].flatMap(at =&gt; [...at.children]).filter(el =&gt; !el.dataset.el &amp;&amp; !el.parentElement?.matches(&#x27;select, table&#x27;)); // the options and the rows are the app&#x27;s: no look stamps them
+const outer = (root, places) =&gt; [root, ...places].flatMap(at =&gt; [...at.children]).filter(el =&gt; !el.dataset.el &amp;&amp; !el.parentElement?.matches(&#x27;select, table&#x27;) &amp;&amp; !(&#x27;own&#x27; in el.dataset)); // the options and the rows are the app&#x27;s, and what says so (data-own): no look stamps them
 const cellsOf = root =&gt; [...root.querySelectorAll(&#x27;[data-cell]&#x27;)].map(cell =&gt; {
   const live = {};
   for (const el of cell.querySelectorAll(&#x27;[data-el]&#x27;)) (live[el.dataset.el] ??= []).push(el);
