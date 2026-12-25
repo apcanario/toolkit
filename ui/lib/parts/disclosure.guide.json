@@ -26,7 +26,7 @@
     "the same name on all of a group, when one closes the other",
     "in an app that draws its own state (React, Preact): a native details with open and onToggle, or a button with aria-expanded, and no data-part. With data-controlled a tap opens nothing until the listener of partchange sets open",
     "when the body must load: do it in the listener of partchange, which comes before it opens",
-    "when the button stands under the text or has other words when it is open: the form with a button (the element head of the contract), and in your own CSS how the closed body folds, for no look here draws this form",
+    "when the button stands under the text or has other words when it is open: the form with a button (in the contract), and in your own CSS how the closed body folds, for no look here draws this form",
     "when the look folds the body with a script: e.detail.until, a promise that ends with the motion"
   ],
   "words": [
