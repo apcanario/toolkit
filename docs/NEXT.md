@@ -1,5 +1,17 @@
 # Next
 
+**The reading parts of learning (2026-12-25, step LIB-LEARN):** drawer, reader, contents, continue, wide, copy, theme, questions: `ui/lib/README.md`, "The reading parts". No release, no tag.
+- **Pedro looks at `docs/plans/lib-learn/sheet.jpg` before the row goes into `main`:** eight new parts in 15 looks, light and dark. To play on a phone: `docs/plans/lib-learn/reading.html`. Which look is the weakest, and is the mark of the place clear in each?
+- Then learning takes them with the lock: `docs/plans/lib-learn/site.md` has the commands and what was tried on a copy.
+- `status.since` of the eight guides is the commit of the branch in which they came. After a squash it names no commit of `main`: write the new one.
+- A new look needs `reader.css` and eight markups, or none of them. The layout of the parts is in `ui/lib/*.css`; the first lines of each `reader.css` are the same in all looks (the signs, the rows, the place of a word), 16 times.
+- They are not on the switchboard and not live on the documentation site: each has its page there with its guide and examples.
+- `ui/test_docs.py` and `ui/front-check.mjs` take a little longer with eight parts more. If the CI job `ui` gets near its 20 minutes, look at the parts beside the board in one mode.
+- **Not run: the tests in the WebKit of Playwright** (its host is closed on the worker machines). A pull request runs no WebKit since GATE-5: start `WebKit nightly` by hand on the branch before the merge, or read it the morning after.
+- Open, from WebKitGTK 2.52 (`docs/plans/ds-4/webkitgtk.mjs`), rstr by day: `contents` said "front.js moves with prefers-reduced-motion" in two of three runs over all eight parts and in none of three runs alone (perhaps the scroll bar of the pane, which fades; not proven). Older than this row and not touched: words of `row` that nobody sees, and `table` from right to left.
+- `ui/front-check.mjs` over all looks took 13 minutes on 4 cores with these parts.
+- Not seen: a real phone, Safari, Firefox, a screen reader in use.
+
 **Tiles and gallery, the two parts of a shop (2026-12-25, step LIB-SHOP):** `ui/lib/README.md`, "The parts beside the switchboard"; page `docs/plans/lib-shop/shop.html`. No release, no tag.
 - **Pedro has not seen the two parts yet:** `docs/plans/lib-shop/contact.jpg` (both parts, all looks, day and night) and `sheets.jpg` (all pictures of a thing). He looks before they go into `main`.
 - To change a drawing: the block "tiles: equal squares" in `extra.css` of the look, then `python3 docs/plans/lib-shop/build.py`, the builds of lib-em, ds-2 and s15, the board, `python3 template/carry.py`, and the front check with `--part tiles,gallery`.

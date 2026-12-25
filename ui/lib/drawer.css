@@ -1,0 +1,15 @@
+/* The layout of the drawer, one for all looks: over the page at the side where a line begins, and a list in the page where it stands always (closed for nobody: no data-open, and aria-hidden="false").
+   No colour and no motion: a look gives it a ground, and may let it slide. :where() has no weight, so one class of a look wins; what is closed or folded stays away, so those rules have their weight. */
+:where([data-part="drawer"]) { position: fixed; z-index: 3; inset-block: 0; inset-inline-start: 0; box-sizing: border-box; width: min(86%, 360px); overflow: auto; overscroll-behavior: contain; }
+/* closed: out of sight, and out of the way of the keyboard and of a screen reader */
+[data-part="drawer"]:not([data-open])[aria-hidden="true"] { visibility: hidden; translate: -100% 0; }
+/* not :dir(), which is younger than the rest of the library (Chrome 120): without this rule it only slides from the other side */
+[dir="rtl"] [data-part="drawer"]:not([data-open])[aria-hidden="true"] { translate: 100% 0; }
+[data-part="drawer"]:not([data-open])[aria-hidden="false"] { position: static; width: auto; }
+[data-part="drawer"]:not([data-open])[aria-hidden="false"] [data-el="close"] { display: none; }
+/* a head can stand in a heading. Only siblings and children: in a shadow root WebKit does not see a :has() change that looks deeper */
+[data-part="drawer"] :is([data-el="head"][aria-expanded="false"], :has(> [data-el="head"][aria-expanded="false"])) ~ [data-el="body"] { display: none; }
+:where([data-scrim]) { position: fixed; z-index: 2; inset: 0; }
+[data-scrim]:not([data-open]) { visibility: hidden; }
+/* the page behind the open drawer stays where it is. As short as it can be: a :has() that looks at the whole page costs time at each change */
+:where(html:has(> body > [data-part="drawer"][data-open])) { overflow: hidden; }

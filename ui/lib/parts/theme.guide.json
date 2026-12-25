@@ -1,0 +1,28 @@
+{
+  "part": "theme",
+  "is": "A button that turns a page from dark to light and back, and begins at what the system asks for.",
+  "use_when": [
+    {"say": "a person reads for a long time, and the light of the room is not the one of the system", "seen": "learning kit/shell.js: themeB, effTheme(), at 9daef92"},
+    {"say": "each page of a site has the same button in its top bar", "seen": "docs/plans/2026-12-23-components.md, The page: top bar, theme switch: goes home, changes page and mode; each site"}
+  ],
+  "not_when": [
+    {"say": "a person can also choose \"as the system\"", "instead": "choice", "why": "three answers do not fit in a button that turns"},
+    {"say": "it stands in a list of settings", "instead": "switch", "why": "a switch says on and off beside its name"},
+    {"say": "there is one mode only", "instead": "none", "why": "the page then says color-scheme and needs no button"}
+  ],
+  "app_gives": [
+    "both modes in its colours",
+    "a line in the head of the page that writes the stored data-theme before the first picture, or the page flashes",
+    "where the choice is kept: listen to partchange",
+    "with a look of this library: data-attribute=\"data-mode\", for its looks read that one, and data-mode in that line of the head too"
+  ],
+  "words": ["the name says what it does: \"Switch theme\"", "no word for the mode that is on, unless the app changes it with each turn"],
+  "examples": [
+    {"name": "a button that remembers", "good": true, "markup": "theme.kept.html", "why": "it turns the page, and a reload keeps it"},
+    {"name": "a mode that goes away", "good": false, "markup": "theme.bad-lost.html", "why": "nothing is kept, so each page begins in the other light again"}
+  ],
+  "access": ["it is a native button with a name", "it does not say which mode is on"],
+  "limits": ["trial: one app has it", "a choice that is made cannot be taken back to \"as the system\" with this button", "another tab of the site changes at its next load"],
+  "related": ["button", "switch", "choice"],
+  "status": {"state": "trial", "since": "12b62dc", "reviewed": null}
+}

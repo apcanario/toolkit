@@ -17,7 +17,8 @@
     { "say": "a list is long, and the first lines are always in sight", "instead": "grouped-list", "why": "a closed disclosure shows nothing of the list" },
     { "say": "some things stand side by side, and what opens needs the whole width under all of them", "instead": "tiles", "why": "a disclosure opens under its own heading, and pushes its neighbours out of their row" },
     { "say": "all controls go away so that a person sees what is under them", "instead": "hidden-controls", "why": "here the button stays, and one block opens at it" },
-    { "say": "it is what a machine did for an answer, and it says what it does now", "instead": "work-steps", "why": "the line of now stands where the fold comes after it, and nothing moves" }
+    { "say": "it is what a machine did for an answer, and it says what it does now", "instead": "work-steps", "why": "the line of now stands where the fold comes after it, and nothing moves" },
+    { "say": "a person tries to answer before they look", "instead": "questions", "why": "the question stays in view and is not the thing that one taps" }
   ],
   "app_gives": [
     "a native details with a summary as its first child, and one element for the body",

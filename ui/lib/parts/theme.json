@@ -1,0 +1,13 @@
+{
+  "part": "theme",
+  "source": "https://github.com/apcanario/learning at 9daef92: kit/shell.js:343 to :345 (themeB, effTheme). Of the library: another attribute than data-theme",
+  "elements": {"theme": "a button; it is the part", "sun, moon": "optional: a sign for each mode, of which the look shows one: that of the mode that a tap brings"},
+  "takes": {"data-for": "optional: the id of the element that has the mode; else the page (html)", "data-attribute": "optional: the attribute that has the mode, else data-theme. The looks of this library read data-mode, and know no system: so with this word the mode of the system is written at mount(), when the page has none"},
+  "states": {"dark": "data-theme=\"dark\" on the page; with none of the two the system says it", "light": "data-theme=\"light\" on the page", "hover": ":hover", "focus": ":focus-visible", "pressed": ":active"},
+  "events": {"partchange": "{value}, \"dark\" or \"light\", before the change"},
+  "keys": {"Enter, Space": "native"},
+  "sets": ["data-theme on the page, or the attribute that data-attribute names"],
+  "controlled": "the app writes the mode; the library sends partchange",
+  "front_draws": ["both modes, and the one of the system when the page says none", "the sign of the mode that comes", "a focus mark with 3:1 against the ground", "a hit area of 44 by 44 px or more"],
+  "library_never": ["stores the choice", "changes the words of the button"]
+}

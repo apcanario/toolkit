@@ -1,0 +1,14 @@
+{
+  "part": "contents",
+  "source": "https://github.com/apcanario/learning at 9daef92: kit/shell.js:121 (barState), :145 (inView) and :147",
+  "elements": {"contents": "any element round the links, best a nav or an ol with a name; it is the part", "link": "an a with href=\"#<id of the place>\", in the order of the page, 2 or more", "pane": "optional: what scrolls, when it is not the page: any element round the places"},
+  "order": {"link": "as one reads: the order of the places"},
+  "takes": {"data-at": "which one is read, from 1. The app or a reader writes it", "data-follow": "the scroll says which one. After a change of it: sync(part)", "data-under": "optional: the id of what covers the head of the page, a bar that stays. Not needed when the list is in an element data-el=\"bar\"", "data-current": "optional: the word for aria-current, \"step\" or \"location\"; else \"true\""},
+  "states": {"rest": "", "current": "link[aria-current]", "hover": ":hover", "focus": ":focus-visible", "pressed": ":active"},
+  "events": {"partchange": "{at, link, by: \"scroll\"}, before the change. Not when the app writes data-at"},
+  "keys": {"Enter": "native, on a link"},
+  "sets": ["aria-current on the links", "data-at"],
+  "controlled": "the app writes aria-current; the library sends nothing",
+  "front_draws": ["current in more than its colour", "a place that is not under the bar when one goes to it: scroll-margin-top on the headings", "a focus mark with 3:1 against the ground", "a hit area of 44 by 44 px or more", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
+  "library_never": ["makes the list from the headings: the app writes it, so it is there with no script", "scrolls the page", "changes the address"]
+}

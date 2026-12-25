@@ -123,6 +123,17 @@ Object.assign(DOES, {
   'breath-ring': async p => { const at = () => p.locator(el('ring')).evaluate(e => +e.style.getPropertyValue('--at')), a = await at(); await p.waitForTimeout(400); return await at() !== a && await text(p, el('word')) === 'in'; },
   scenes: async p => p.locator('canvas').evaluate(c => new Promise(done => setTimeout(() => done(c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some(v => v)), 200))),
 });
+// ---- those that came from the course site learning: a reload is a part of what three of them promise ----
+Object.assign(DOES, {
+  drawer: async p => { await p.click(el('opener')); await p.click(`${el('head')} >> nth=1`); const one = await p.locator('aside a:visible').allTextContents(); await p.keyboard.press('Escape'); return one.join() === 'Looks,Keys' && !await p.isVisible('aside'); },
+  reader: async p => { await p.click('section[data-on] a'); return await text(p, el('number')) === '2' && await p.isVisible('text=It floods') && !await p.isVisible('text=Two hills'); },
+  contents: async p => { await p.click('a[href="#draw"]'); await p.waitForFunction(() => document.querySelector('nav a:last-child').hasAttribute('aria-current'), null, { timeout: 1000 }); return await p.locator('[aria-current]').count() === 1; },
+  continue: async p => { const first = await p.isVisible(el('start')); await p.click('#u2 a'); await p.waitForFunction(() => !document.querySelector('[data-el="link"]').hidden, null, { timeout: 1000 }); return first && await text(p, el('link')) === 'Continue: 2 The river'; },
+  wide: async p => { const more = () => p.getAttribute('[data-part]', 'data-more'), was = await more(); await p.locator('[data-part]').evaluate(e => { e.scrollLeft = 9999; }); await p.waitForFunction(() => document.querySelector('[data-part]').dataset.more === 'l', null, { timeout: 1000 }); return was === 'r' && await p.isVisible(el('cue')); },
+  copy: async p => { await p.click('button'); await p.waitForFunction(() => document.querySelector('button').dataset.state, null, { timeout: 1000 }); return /^(Copied|Selected: copy it by hand)$/.test(await text(p, 'button')); }, // a page that is not from https may not write to the clipboard
+  theme: async p => { await p.click('button'); const first = await p.evaluate(() => document.documentElement.dataset.theme); await p.click('button'); return first !== await p.evaluate(() => document.documentElement.dataset.theme) && ['dark', 'light'].includes(first); },
+  questions: async p => { await p.click('summary >> nth=1'); return await p.isVisible('text=The look. The library') && !await p.isVisible('text=In ARIA'); },
+});
 const SOUND = new Set(['dial', 'touch-pad', 'handpan', 'step-grid', 'queued-switch', 'meter', 'bands']), sound = engine === chromium; // a WebKit with no sound card does not run its clock
 for (const { part, folder, guide } of ALL) {
   if (!DOES[part]) { faults.push(`prove.mjs knows no hand for ${part}`); continue; }

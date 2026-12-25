@@ -52,6 +52,26 @@ cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a
 - In a strip of bands a hit of a hand and a note of the app are two forms (a full line and a broken one), not two strengths of one.
 - The handpan with `data-room="none"`: as large as its box, for an app with a stage of its own.
 
+**The reading parts.** They came from learning, a site with courses, and each look draws all of them in one file, `<look>/reader.css`, with `markup/<part>.html`. To play: `docs/plans/lib-learn/reading.html`.
+
+| Part | The library does | State is in |
+|---|---|---|
+| drawer | opens and closes; stands in the page from a given width (`data-side`); folds its groups; Escape, a tap beside it, the focus back | `data-open`, `aria-hidden`, `aria-expanded` |
+| reader | one step or the whole; the number, the title, the progress; the focus on the heading of the new step; `reveal()` finds the step of a place | `data-at`, `data-whole`, `data-end` |
+| contents | marks the link of the place that is read, by the app or by the scroll | `data-at`, `aria-current` |
+| continue | `resume(part, place or null)`: the link back, or the way to begin | `hidden` |
+| wide | on which side there is more, the words under it only then, a stop for the keyboard | `data-more` |
+| copy | copies, says so to the eye and to the ear; selects the text when the browser refuses | `data-state` |
+| theme | turns the light of the page; begins at what the system asks for | `data-theme`, or what `data-attribute` names |
+| questions | no code: a contract file, made of the part disclosure | native `details` |
+
+- The layout is of the library, one for all looks: `drawer.css`, `reader.css`, `wide.css`, `copy.css`. `take.py reader` brings contents and button too.
+- The library stores nothing: the app keeps the step, the last page and the light, and writes them before `mount()`. How, in a few lines: the first example of each guide.
+- **With a look of this library** the theme button says `data-attribute="data-mode"`: that is what its looks read.
+- The reader hides steps as soon as it has `data-count`, and the library writes that: with no script all of the text is there.
+- A drawer is no sheet: from its width on the same element is a list in the page, and a native `dialog` cannot be both. Its groups are no disclosures: one closes for another, and the app opens one with no event. A wide frame is no table: a table keeps its head and its names in view.
+- A look says a mode with `:host([data-mode="light"])` and never with `:host(:not(…))`: in a page of an app each box round the look would fit that.
+
 **What may come in.** A standard part: two apps need it, or one app and a WAI-ARIA pattern. An instrument (`instruments/`, a part that no form has: the first is `handpan`): one app is enough, and it worked in that app first. Its contract and the list: `docs/plans/2026-12-23-components.md`.
 
 **The parts of a form** are native elements, and the library has code only for what the browser does not do. `lib/` of an app gets `select.js`, `checkbox.js`, `search.js` and `table.js` with `table.css`; for a radio, a link, a danger or an alert there is no code, so only the contract and the guide come, and with `--look` the drawing and its markup.

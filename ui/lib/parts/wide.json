@@ -1,0 +1,14 @@
+{
+  "part": "wide",
+  "source": "https://github.com/apcanario/learning at 9daef92: kit/shell.js:75 to :106 (vizFrames, vizEdge). Of the library: the stop for the keyboard",
+  "elements": {"wide": "any element; it is the part. Give it a name (aria-label): then it is a stop for the keyboard when there is more", "cue": "optional: the element right after it, with words that say that it scrolls", "drawing": "optional: what is wider, when it has an empty margin"},
+  "takes": {"data-from": "optional: where the drawing begins, a share of the width of the element drawing, 0 to 1. The frame opens there", "data-to": "optional: what must be in view when it opens, a share too"},
+  "states": {"more at the right": "[data-more=\"r\"]", "more at the left": "[data-more=\"l\"]", "more on both sides": "[data-more=\"lr\"]", "all in view": ":not([data-more]), and the cue is hidden", "focus": ":focus-visible"},
+  "events": {},
+  "keys": {"the arrows": "scroll the frame when it has the focus (native)"},
+  "layout": "wide.css, one for all looks: the frame scrolls to the side and the page does not; on paper it does not scroll and the cue is not there",
+  "sets": ["data-more", "hidden on the cue", "data-begin: the px at which it opened", "tabindex 0 and role region, when it has a name and there is more; the tabindex goes when all is in view"],
+  "controlled": "the app writes data-more and hidden",
+  "front_draws": ["the edge with more: a line at that side, or a fade that no word stands in", "the cue", "a focus mark with 3:1 against the ground", "text at 4.5:1"],
+  "library_never": ["makes the content smaller", "adds buttons", "makes the cue: the app writes its words"]
+}

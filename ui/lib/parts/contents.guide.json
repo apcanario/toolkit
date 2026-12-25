@@ -1,0 +1,27 @@
+{
+  "part": "contents",
+  "is": "A list of links to the places of one page, that marks the place where a person reads.",
+  "use_when": [
+    {"say": "a long page has headings, and a person jumps between them", "seen": "docs/plans/2026-12-23-components.md, The page: breadcrumbs, contents: sees the place; jumps to a part"},
+    {"say": "the list stands beside the text and goes with it", "seen": "learning kit/shell.js: inView() and barState(), the outline of a unit while the whole unit scrolls, at 9daef92"}
+  ],
+  "not_when": [
+    {"say": "the links go to other pages", "instead": "drawer", "why": "this part measures places of the page that is shown"},
+    {"say": "one place is shown at a time", "instead": "tabs", "why": "a scroll has nothing to follow then; for a text with an order take a reader"},
+    {"say": "it is a way back up through the pages", "instead": "native:nav", "why": "breadcrumbs are links and need no code"}
+  ],
+  "app_gives": ["the links with the words of the headings, in the order of the page", "an id on each heading", "what covers the head of the page, when something does"],
+  "words": ["the words of the link are the words of the heading, or the first part of them", "a name for the list: \"On this page\""],
+  "examples": [
+    {"name": "on this page", "good": true, "markup": "contents.on-this-page.html", "why": "scroll, and the mark goes along; the links work with no script"},
+    {"name": "a list of other pages", "good": false, "markup": "contents.bad-pages.html", "why": "no place of this page has these ids, so nothing is ever marked"}
+  ],
+  "access": ["a screen reader hears which link is the place, and is not told while the page scrolls", "the links are native, so each way to go to a place works"],
+  "limits": [
+    "trial: one app has it",
+    "in a shadow root it follows a pane that scrolls, and not the page itself",
+    "a last place that is too short never gets to the head of the page, so the one before it stays marked"
+  ],
+  "related": ["reader", "drawer", "tabs"],
+  "status": {"state": "trial", "since": "12b62dc", "reviewed": null}
+}

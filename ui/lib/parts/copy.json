@@ -1,0 +1,14 @@
+{
+  "part": "copy",
+  "source": "https://github.com/apcanario/learning at 9daef92: kit/shell.js:347 to :353. Of the library: the live region",
+  "elements": {"copy": "any element round the two; it is the part", "text": "what is copied: its text, or the value of a field", "button": "a button with words, a sign beside them if you like", "said": "optional: an empty element with role=\"status\". A screen reader hears from it what the button says"},
+  "takes": {"data-words": "optional: \"Copied|Selected: copy it by hand\", what the button says after it did, and when the browser refuses"},
+  "states": {"rest": "", "copied": "button[data-state=\"copied\"], for 1.6 s. No second copy until then", "refused": "button[data-state=\"refused\"]: the text is selected, and the button says so for 8 s", "hover": ":hover", "focus": ":focus-visible", "pressed": ":active"},
+  "events": {"partchange": "{text}, before it is copied"},
+  "keys": {"Enter, Space": "native, on the button"},
+  "layout": "copy.css: the element said is for the ear alone. Nothing else",
+  "sets": ["the words of the button, and its own again: those that it had, or new ones that the app wrote meanwhile", "data-state on the button", "the text of said", "the selection, when the browser refuses"],
+  "controlled": "the app copies and says it; the library sends partchange",
+  "front_draws": ["copied in more than its colour: the words do that", "a button that keeps its size when its words change", "a focus mark with 3:1 against the ground", "a hit area of 44 by 44 px or more", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
+  "library_never": ["reads the clipboard", "adds a line to the text"]
+}

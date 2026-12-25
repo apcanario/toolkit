@@ -12,7 +12,8 @@
     { "say": "it is a tool in a row of tools, and a person puts it away after the work", "instead": "button", "why": "a button with aria-pressed is a tool in the hand; a switch is a setting that is still there tomorrow" },
     { "say": "it counts only after a tap on Save, or a form sends it", "instead": "checkbox", "why": "a switch acts at once and sends nothing with a form" },
     { "say": "it only opens more settings under it", "instead": "disclosure", "why": "to open a place is not to turn a thing on. When it does both, take a switch and a disclosure" },
-    { "say": "it is a thing to do, and then it is over", "instead": "tick-row", "why": "\"on\" says that something works from now; a tick says that it is done" }
+    { "say": "it is a thing to do, and then it is over", "instead": "tick-row", "why": "\"on\" says that something works from now; a tick says that it is done" },
+    { "say": "it is one button in a top bar that turns the page from dark to light", "instead": "theme", "why": "there is no room for a name and a state there, and it begins at what the system asks for" }
   ],
   "app_gives": [
     "a button with the name of the setting in it, or in aria-label",

@@ -53,7 +53,7 @@ class Page(HTMLParser):
     def handle_data(self, data):
         if self.open and self.open[-1] in ("script", "style"):
             return
-        if "pre" in self.open:
+        if "pre" in self.open and "code" in self.open:  # a pre alone is a text of an example, as the one that the copy part copies
             self.codes[-1] += data
         self.words.append(data)
 

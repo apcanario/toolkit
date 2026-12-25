@@ -1,0 +1,27 @@
+{
+  "part": "copy",
+  "is": "A text with a button that puts all of it on the clipboard.",
+  "use_when": [
+    {"say": "a person takes a prompt or a command to another program", "seen": "learning kit/mdcourse.py: brief_box(), a brief with \"Copy brief\", at 9daef92"},
+    {"say": "a code is typed somewhere else, and a mistake costs time", "seen": "docs/plans/2026-12-23-components.md, The page: copy box: copies a text with one tap; code and coupon pages"}
+  ],
+  "not_when": [
+    {"say": "a person shares the page", "instead": "none", "why": "the share sheet of the phone does that, and the library has no part for it"},
+    {"say": "the text is one word in a sentence", "instead": "none", "why": "a button for each word is more to read than the word"},
+    {"say": "a person changes the text first", "instead": "field", "why": "then it is a field; the copy part can stand round it"}
+  ],
+  "app_gives": [
+    "the text, in the page: with no script a person can still select it",
+    "a page from https or localhost: elsewhere the browser refuses, and the text is selected instead",
+    "the empty element that a screen reader hears it from"
+  ],
+  "words": ["a verb and what is copied: \"Copy prompt\"", "the words after it are short, or the button jumps"],
+  "examples": [
+    {"name": "a command", "good": true, "markup": "copy.command.html", "why": "the text is seen before it is copied"},
+    {"name": "a button that says nothing", "good": false, "markup": "copy.bad-icon.html", "why": "a sign with no name: a screen reader says \"button\", and nobody sees what is copied"}
+  ],
+  "access": ["the button keeps the focus, and its words change under it", "\"Copied\" is told when the element said is there; without it not each screen reader says it"],
+  "limits": ["trial: one app has it", "an old browser with no clipboard only selects the text", "in a shadow root the browser does not say what is selected"],
+  "related": ["button", "field", "toast"],
+  "status": {"state": "trial", "since": "12b62dc", "reviewed": null}
+}

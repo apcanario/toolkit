@@ -1,0 +1,19 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/wide.css">
+<style>
+[data-part="wide"] { max-width: 320px; border: solid transparent; border-width: 0 4px; }
+[data-more*="l"] { border-left-color: currentColor; } [data-more*="r"] { border-right-color: currentColor; }
+ol { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; } li { width: 120px; padding: 12px 0; border-top: 2px solid; }
+</style>
+
+<div data-part="wide" data-el="wide" aria-label="The way of the river">
+<ol data-el="drawing"><li><b>Spring</b> 0 km</li><li><b>Gorge</b> 14 km</li><li><b>Mill</b> 31 km</li><li><b>Town</b> 52 km</li><li><b>Marsh</b> 70 km</li><li><b>Sea</b> 88 km</li></ol>
+</div>
+<p data-el="cue" hidden>Scroll sideways for the whole river</p>
+
+<script type="module">
+import './lib/wide.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
