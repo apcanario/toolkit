@@ -5409,7 +5409,7 @@ function noThrow(part, what, side = false) {
     const { target } = e, held = placesAt(target);
     for (const t of e.changedTouches) from.set(t.identifier, { x: t.clientX, y: t.clientY, held, many: e.touches.length > 1 });
     part.ownerDocument.addEventListener('touchstart', second, { capture: true, passive: true });
-    // an app can draw the part anew under a finger: the way of the finger still goes to the element that it came down on, and that one is out of the page. So this one element listens too, as long as the finger is down
+    // an app can draw the part anew under a finger, but the finger still belongs to the element it came down on, now out of the page: so that one listens too
     if (target === part) return;
     target.addEventListener('touchmove', move, OWN);
     for (const end of ENDS) target.addEventListener(end, leave, { passive: true });
@@ -5593,8 +5593,7 @@ define('button', {
 return {  };
 })();
 const $checkbox = (() => {
-// Checkbox: native inputs in native labels. The library adds the one that leads the others (data-all): it is on when all are on, and `indeterminate`,
-// which has no attribute, when some are. A tap on it turns each one that is not off. A set with no leader needs no code.
+// Checkbox: native inputs in native labels. The library adds the one that leads the others (data-all). A set with no leader needs no code.
 const { all, define, isControlled, partOf, send } = $core;
 
 const LEADER = '[data-el="box"][data-all]';
@@ -5798,8 +5797,7 @@ define(PART, {
 return { read, unsent, undo, commit, wrote };
 })();
 const $field = (() => {
-// Field: a native text input or textarea. What it does is in core.js, for the select does the same: it ties the label, the hint and the error to the
-// input, and shows the error when the browser says that the value is not valid. The rule is a native one (required, pattern, type) or the app's own, given with setCustomValidity().
+// Field: a native text input or textarea. What it does is in core.js, for the select does the same: label, hint, error.
 const { define, entry } = $core;
 
 define('field', entry('field'));
@@ -6027,8 +6025,7 @@ define('pager', {
 return {  };
 })();
 const $search = (() => {
-// Search: a native input of the type search. The library adds the button that empties it, the same in each browser: it is there while there are words,
-// and the focus goes back to the input. What is found is the app's: it listens to `input`.
+// Search: a native input of the type search, and the button that empties it. What is found is the app's: it listens to `input`.
 const { define, give, isControlled, named, partOf, send } = $core;
 
 const show = el => { const input = named(el, 'input'), clear = named(el, 'clear'); if (input && clear && clear.hidden !== !input.value) clear.hidden = !input.value; };
@@ -6125,10 +6122,9 @@ define('sheet', {
 return {  };
 })();
 const $slider = (() => {
-// Slider: a native range. The library writes --at (0 to 1) on the part, the app's words into the output, and the words into aria-valuetext.
+// Slider: a native range. The library writes --at (0 to 1), the app's words into the output, and aria-valuetext.
 // The output is in the part, or anywhere in the page with for="<the id of the range>", and that id alone.
-// With ticks: a slider that says data-ticks="10" sends partchange with { tick, from, value } each time its value comes into another of that many equal steps, and has data-held
-// while a finger is on its range. What a tick is, a vibration or a sound, the app says in its listener. With no data-ticks nothing is sent and nothing is written.
+// data-ticks="10": partchange with { tick, from, value } at each new step, and data-held while a finger is on the range.
 const { all, define, give, named, partOf, send, set, sync, within, write } = $core;
 
 const last = new WeakMap(), held = new Set(); // range -> the step that its value was in; the sliders with a finger on them
@@ -6191,8 +6187,7 @@ define('switch', {
 return {  };
 })();
 const $table = (() => {
-// Table: a native table in a box that scrolls. The library names the box, so that a person can scroll it with the keys, and sorts the rows when a head
-// has a button. The order that the table comes in is the app's: it says it with aria-sort.
+// Table: a native table in a box that scrolls. The library names the box and sorts the rows. The first order is the app's: it says it with aria-sort.
 const { all, define, give, idOf, named, partOf, send } = $core;
 
 const word = (row, at) => { const cell = row.cells[at]; return cell?.dataset.value ?? cell?.textContent.trim() ?? ''; };
@@ -6295,8 +6290,7 @@ define(PART, {
 return {  };
 })();
 const $toast = (() => {
-// Toast: a live region that is always in the page, and in it one note, a native popover (popover="manual"), so it lies over the page.
-// One at a time: a new note takes the place of the old one. The time stops while the focus or a pointer is in the note, and begins again after.
+// Toast: a live region that is always in the page, and in it one note, a native popover, so it lies over the page. The rule: parts/toast.json.
 const { define, give, isControlled, isOff, named, partOf, send, write } = $core;
 
 const TIME = 6000, timers = new WeakMap(), from = new WeakMap();
@@ -6318,12 +6312,20 @@ function start(el) {
   if (!time || !note || note.contains(root.activeElement) || note.matches(':hover')) return;
   timers.set(el, setTimeout(() => { if (el.isConnected) document.hidden ? start(el) : hide(el, 'time', root); }, time));
 }
+// A finger that is down beside an open note goes through it until its click: a note that slides in under it would take the end of the tap, and then the tap does nothing
+const shown = new Set();
+let later;
+const through = (value, e) => { clearTimeout(later); for (const note of shown) if (!e?.composedPath().includes(note)) note.style.pointerEvents = note.isConnected ? value : (shown.delete(note), ''); };
+const down = e => { through(''); through('none', e); }, click = () => through('');
+const up = () => { later = setTimeout(click, 400); }; // the click of a touch comes after this, and a swipe has none
 /** Show the app's words. opener: the element that gets the focus back when the person closes the note. */
 function toast(el, text, opener) {
   if (opener) from.set(el, opener);
   if (!send(el, { open: true, text })) return;
   const note = noteOf(el);
   if (!isOpen(el)) note.showPopover();
+  shown.add(note);
+  for (const [type, on] of Object.entries({ pointerdown: down, click, pointerup: up, pointercancel: up })) document.addEventListener(type, on, true); // the same one is added one time only
   // the words come into a region that is there already: this is what a screen reader hears
   if (text) write(named(el, 'text'), text);
   start(el);

@@ -372,3 +372,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 18 new tests; 16 are red on f5986194. The one for the row of the filter rail guards a repair of LIB-SWIPE and is red with the rule from before it; the one for high contrast guards the new cross. esc by day faded for 2.2 s on a dark device, now 0. The first form of the test for the frames found 1 of 9 places, for the tiles still had an earlier look; now it opens a page for each look and finds all 9.
 - **Went wrong:** the first cross was not there in high contrast, was 14 px to tap in rstr and tube, and the first repair of the sheet left `checkVisibility()`, which the same old browsers do not know. A reviewer who did not build it found all three.
 - **Picture:** `docs/plans/docs-fix/1280.jpg`, `docs/plans/docs-fix/390.jpg`
+
+### TRAIN-6: a note that took a tap
+- **Changed:** `ui/lib/toast.js`: a finger that is down beside an open note goes through it until its click.
+- **Decision:** the note is left out for that one tap. Lost: a test that waits until the note stands still, for a person does not wait; and a note that takes no finger while it slides, for a finger can go down in the slide and up after it.
+- **Numbers:** in a window 340 px high the tap was lost each time, with a mouse and with a touch; now it is heard. The page of a standard part: 89.39 kB, limit 89.5.
+- **Went wrong:** a test in WebKit was red now and then for days and was taken for chance. Only when its message named the events did it say what happened. How the note came over that button in a high window is still not known.
+- **Picture:** none, nothing on the screen is different.

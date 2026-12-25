@@ -115,7 +115,7 @@ function noThrow(part, what, side = false) {
     const { target } = e, held = placesAt(target);
     for (const t of e.changedTouches) from.set(t.identifier, { x: t.clientX, y: t.clientY, held, many: e.touches.length > 1 });
     part.ownerDocument.addEventListener('touchstart', second, { capture: true, passive: true });
-    // an app can draw the part anew under a finger: the way of the finger still goes to the element that it came down on, and that one is out of the page. So this one element listens too, as long as the finger is down
+    // an app can draw the part anew under a finger, but the finger still belongs to the element it came down on, now out of the page: so that one listens too
     if (target === part) return;
     target.addEventListener('touchmove', move, OWN);
     for (const end of ENDS) target.addEventListener(end, leave, { passive: true });
@@ -263,8 +263,7 @@ define('select', entry('select'));
 return {  };
 })();
 const $checkbox = (() => {
-// Checkbox: native inputs in native labels. The library adds the one that leads the others (data-all): it is on when all are on, and `indeterminate`,
-// which has no attribute, when some are. A tap on it turns each one that is not off. A set with no leader needs no code.
+// Checkbox: native inputs in native labels. The library adds the one that leads the others (data-all). A set with no leader needs no code.
 const { all, define, isControlled, partOf, send } = $core;
 
 const LEADER = '[data-el="box"][data-all]';
@@ -291,8 +290,7 @@ define('checkbox', {
 return {  };
 })();
 const $search = (() => {
-// Search: a native input of the type search. The library adds the button that empties it, the same in each browser: it is there while there are words,
-// and the focus goes back to the input. What is found is the app's: it listens to `input`.
+// Search: a native input of the type search, and the button that empties it. What is found is the app's: it listens to `input`.
 const { define, give, isControlled, named, partOf, send } = $core;
 
 const show = el => { const input = named(el, 'input'), clear = named(el, 'clear'); if (input && clear && clear.hidden !== !input.value) clear.hidden = !input.value; };
@@ -316,8 +314,7 @@ define('search', {
 return {  };
 })();
 const $table = (() => {
-// Table: a native table in a box that scrolls. The library names the box, so that a person can scroll it with the keys, and sorts the rows when a head
-// has a button. The order that the table comes in is the app's: it says it with aria-sort.
+// Table: a native table in a box that scrolls. The library names the box and sorts the rows. The first order is the app's: it says it with aria-sort.
 const { all, define, give, idOf, named, partOf, send } = $core;
 
 const word = (row, at) => { const cell = row.cells[at]; return cell?.dataset.value ?? cell?.textContent.trim() ?? ''; };

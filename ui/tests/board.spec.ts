@@ -489,8 +489,8 @@ test('one part in all looks: a sheet opens in its look and holds the page; one n
   await page.keyboard.press('Escape');
   await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);
   await page.goto(`${FILE}?part=toast`);
-  // The next tap comes when the note of the one before is there and stands still. In WebKit on GitHub the third tap did nothing now and then: the finger went down on the button and up on a
-  // note that was on its way (run 51729444048), so the click belonged to neither. A low window in Chromium does the same. Which way a note takes over this button in a window of 720 px is not known: the message says where all were
+  // In WebKit on GitHub the third tap did nothing now and then: down on the button, up on a note that was on its way (run 51729444048). The note lets such a finger through now (toast.js, and its
+  // test in lib-parts.spec.ts). How a note comes over this button in a window of 720 px is not known: if it is red again, the message says where all were
   await page.evaluate(() => {
     const came: string[] = (window as any).came = [], at = (e: Element) => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round).join(' '); };
     for (const type of ['pointerdown', 'pointerup', 'click']) addEventListener(type, e => {
@@ -498,12 +498,10 @@ test('one part in all looks: a sheet opens in its look and holds the page; one n
       came.push(`${type} on ${(e.composedPath()[0] as Element).getAttribute?.('data-el')} at ${clientX} ${clientY}, scrolled ${scrollY}, ${notes.join(', ') || 'no note'}`);
     }, true);
   });
-  const still = () => page.evaluate(async () => { for (const one of document.querySelectorAll('.one')) for (const move of one.shadowRoot!.querySelector('[data-el="note"]')!.getAnimations()) await move.finished.catch(() => {}); });
   const open = () => page.evaluate(() => [...document.querySelectorAll('.one')].map(e => e.shadowRoot!.querySelectorAll(':popover-open').length));
   for (const i of [0, 1, 2]) {
     await page.locator('#compare-list [data-toasts]').nth(i).click();
     await expect.poll(open, `the note of look ${i + 1} is open, and no other`).toEqual(LOOKS.map((_, n) => +(n === i))).catch(async e => { throw new Error(`${e.message}\nwhat came:\n${(await page.evaluate(() => (window as any).came)).join('\n')}`); });
-    await still();
   }
 });
 

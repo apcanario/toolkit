@@ -1,5 +1,4 @@
-// Table: a native table in a box that scrolls. The library names the box, so that a person can scroll it with the keys, and sorts the rows when a head
-// has a button. The order that the table comes in is the app's: it says it with aria-sort.
+// Table: a native table in a box that scrolls. The library names the box and sorts the rows. The first order is the app's: it says it with aria-sort.
 import { all, define, give, idOf, named, partOf, send } from './core.js';
 
 const word = (row, at) => { const cell = row.cells[at]; return cell?.dataset.value ?? cell?.textContent.trim() ?? ''; };

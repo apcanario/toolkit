@@ -184,7 +184,7 @@ function noThrow(part, what, side = false) {
     const { target } = e, held = placesAt(target);
     for (const t of e.changedTouches) from.set(t.identifier, { x: t.clientX, y: t.clientY, held, many: e.touches.length > 1 });
     part.ownerDocument.addEventListener('touchstart', second, { capture: true, passive: true });
-    // an app can draw the part anew under a finger: the way of the finger still goes to the element that it came down on, and that one is out of the page. So this one element listens too, as long as the finger is down
+    // an app can draw the part anew under a finger, but the finger still belongs to the element it came down on, now out of the page: so that one listens too
     if (target === part) return;
     target.addEventListener('touchmove', move, OWN);
     for (const end of ENDS) target.addEventListener(end, leave, { passive: true });
@@ -316,10 +316,9 @@ function mount(root = document) {
 return { define, all, within, named, set, give, partOf, idOf, isOff, isControlled, send, write, noThrow, turn, redrawn, chosen, rove, pick, arrows, entry, sync, mount };
 })();
 const $slider = (() => {
-// Slider: a native range. The library writes --at (0 to 1) on the part, the app's words into the output, and the words into aria-valuetext.
+// Slider: a native range. The library writes --at (0 to 1), the app's words into the output, and aria-valuetext.
 // The output is in the part, or anywhere in the page with for="<the id of the range>", and that id alone.
-// With ticks: a slider that says data-ticks="10" sends partchange with { tick, from, value } each time its value comes into another of that many equal steps, and has data-held
-// while a finger is on its range. What a tick is, a vibration or a sound, the app says in its listener. With no data-ticks nothing is sent and nothing is written.
+// data-ticks="10": partchange with { tick, from, value } at each new step, and data-held while a finger is on the range.
 const { all, define, give, named, partOf, send, set, sync, within, write } = $core;
 
 const last = new WeakMap(), held = new Set(); // range -> the step that its value was in; the sliders with a finger on them
