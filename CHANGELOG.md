@@ -8,6 +8,7 @@
 - **`noThrow()` in `ui/lib/core.js` reaches five cases more:** a part that the app draws (`data-controlled`), the shell of a handpan in an app with `touch-action: none` round it, a part that is drawn anew under the finger, a stroke that comes back to where it began, or goes in a circle, and two fingers that begin slowly (found by groovebox). In each of them no tap after a quick stroke gave a click; now each one does. A part says it in `strokes(part)` of its `define()`. A second call for the same part adds a place.
 - **Hidden controls**, two repairs of esc: the touch that brings the controls back presses nothing, and nothing goes away under a finger that is down. One line more than esc: the other button of a mouse is no such finger, for a menu of the browser keeps its end.
 - The test "a throw, sphere" was red by chance on `main` too. It stroked a ball that no look had drawn; such a ball has no place for a finger, so the stroke was on the page, and there one to the right is the way back of the browser. It strokes the ball now: 24 of 24.
+- **WebKit gives a click for a tap only where an element listens for one,** and the listeners of the library are on the document: a tap on a radar or a bloom in a page that scrolls was lost there. The surface listens itself now, and so does the stage of the sphere.
 - `docs/plans/lib-swipe/touch-webkit.mjs`: real touches for a WebKit (WebKitGTK), for the one of Playwright has no door for a stroke.
 
 ## 2026-12-24 — Step FIX-E: the right size of the controls (no version)

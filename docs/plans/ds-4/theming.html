@@ -2436,12 +2436,14 @@ function markAt(part, e) {
 const SLOP = 15; // px that a mouse may move in a tap: it gets its click after a drag too
 const came = new WeakMap(); // part -&gt; where the finger came down
 const isPage = part =&gt; part.dataset.swipe === &#x27;page&#x27;;
+// WebKit gives a click for a tap only where an element listens for one, and the listeners of the library are on the document: so the surface listens too, and does nothing
+const listens = part =&gt; named(part, &#x27;surface&#x27;)?.addEventListener(&#x27;click&#x27;, nothing), nothing = () =&gt; {};
 const onSurface = (part, e) =&gt; !!part &amp;&amp; !e.button &amp;&amp; !!named(part, &#x27;surface&#x27;)?.contains(e.target);
 const isTap = (part, e) =&gt; { const from = came.get(part); came.delete(part); return isPage(part) &amp;&amp; onSurface(part, e) &amp;&amp; !!from &amp;&amp; Math.hypot(e.clientX - from.x, e.clientY - from.y) &lt;= SLOP; };
 
 define(PART, {
   // a finger that scrolls the page is not held. An app can write data-swipe later, so the selector asks for it too
-  strokes(part) { if (!isPage(part)) noThrow(part, &#x27;[data-part=&quot;radar&quot;]:not([data-swipe=&quot;page&quot;]) [data-el=&quot;surface&quot;]&#x27;); },
+  strokes(part) { if (isPage(part)) listens(part); else noThrow(part, &#x27;[data-part=&quot;radar&quot;]:not([data-swipe=&quot;page&quot;]) [data-el=&quot;surface&quot;]&#x27;); },
   sync(part) {
     const marks = marksOf(part);
     give(part, &#x27;role&#x27;, &#x27;group&#x27;);
@@ -2452,7 +2454,7 @@ define(PART, {
     pointerdown(e) {
       const part = partOf(e, PART);
       if (!onSurface(part, e)) return;
-      if (isPage(part)) came.set(part, { x: e.clientX, y: e.clientY }); else turn(part, markAt(part, e), &#x27;hand&#x27;);
+      if (isPage(part)) { came.set(part, { x: e.clientX, y: e.clientY }); listens(part); } else turn(part, markAt(part, e), &#x27;hand&#x27;);
     },
     // keys, a screen reader and a script: a finger never clicks a mark, for the surface has it (radar.css)
     click(e) { const part = partOf(e, PART); if (part) { if (isTap(part, e)) turn(part, markAt(part, e), &#x27;hand&#x27;); else turn(part, e.target.closest(MARK), &#x27;click&#x27;); } },
@@ -2568,6 +2570,8 @@ function tell(part, { stage, line }, by, item) {
 const SLOP = 15; // px that a mouse may move in a tap: it gets its click after a drag too
 const came = new WeakMap(); // part -&gt; where the finger came down
 const isPage = part =&gt; part.dataset.swipe === &#x27;page&#x27;;
+// WebKit gives a click for a tap only where an element listens for one, and the listeners of the library are on the document: so the surface listens too, and does nothing
+const listens = part =&gt; named(part, &#x27;surface&#x27;)?.addEventListener(&#x27;click&#x27;, nothing), nothing = () =&gt; {};
 const onSurface = (part, e) =&gt; !!part &amp;&amp; !e.button &amp;&amp; !!named(part, &#x27;surface&#x27;)?.contains(e.target);
 const isTap = (part, e) =&gt; { const from = came.get(part); came.delete(part); return isPage(part) &amp;&amp; onSurface(part, e) &amp;&amp; !!from &amp;&amp; Math.hypot(e.clientX - from.x, e.clientY - from.y) &lt;= SLOP; };
 
@@ -2579,7 +2583,7 @@ function touch(part, e) {
 }
 define(PART, {
   // a finger that scrolls the page is not held. An app can write data-swipe later, so the selector asks for it too
-  strokes(part) { if (!isPage(part)) noThrow(part, &#x27;[data-part=&quot;bloom&quot;]:not([data-swipe=&quot;page&quot;]) [data-el=&quot;surface&quot;]&#x27;); },
+  strokes(part) { if (isPage(part)) listens(part); else noThrow(part, &#x27;[data-part=&quot;bloom&quot;]:not([data-swipe=&quot;page&quot;]) [data-el=&quot;surface&quot;]&#x27;); },
   sync(part) {
     give(part, &#x27;role&#x27;, &#x27;group&#x27;);
     if (!picked.has(part)) picked.set(part, chosenOf(part));
@@ -2589,7 +2593,7 @@ define(PART, {
     pointerdown(e) {
       const part = partOf(e, PART);
       if (!onSurface(part, e)) return;
-      if (isPage(part)) came.set(part, { x: e.clientX, y: e.clientY }); else touch(part, e);
+      if (isPage(part)) { came.set(part, { x: e.clientX, y: e.clientY }); listens(part); } else touch(part, e);
     },
     click(e) { const part = partOf(e, PART); if (part &amp;&amp; isTap(part, e)) touch(part, e); },
     keydown(e) {
@@ -3016,8 +3020,8 @@ function* wrap(size, value, List) {
 }
 
 // ---- one frame: the ball goes on, each point gets its place, the look draws, the names stand beside their points ----
-function step(w, now, dt, calm) {
-  const { q } = w;
+function step(w, now, gap, calm) {
+  const { q } = w, dt = Math.min(gap, 50) / 1000; // after a pause it goes on from where it was
   const held = [...hands.values()].filter(h =&gt; h.part === w.part).length;
   if (w.flight) {
     w.flight.at ??= now;
@@ -3031,8 +3035,8 @@ function step(w, now, dt, calm) {
   // it turns by itself: not under a hand, not while the arrows are on it, not after a tap that said so
   w.turns = !calm &amp;&amp; !w.rest &amp;&amp; !held &amp;&amp; w.over &lt; 0 &amp;&amp; !w.part.hasAttribute(&#x27;data-focus&#x27;) &amp;&amp; w.part.dataset.turn !== &#x27;off&#x27;;
   if (w.turns &amp;&amp; !w.flight) w.q = norm(times(axis(0, 1, 0, (w.chosen &lt; 0 ? 0.05 : 0.012) * dt), w.q));
-  // how fast it goes, in radians in a second: in a fast ball no new name comes
-  w.pace = dt ? 2 * Math.acos(Math.min(1, Math.abs(q.reduce((n, v, i) =&gt; n + v * w.q[i], 0)))) / dt : 0;
+  // how fast it goes, in radians in a second of the clock, for a flight and a hand go by the clock also when frames come late: in a fast ball no new name comes
+  w.pace = gap ? 2 * Math.acos(Math.min(1, Math.abs(q.reduce((n, v, i) =&gt; n + v * w.q[i], 0)))) / gap * 1000 : 0;
   w.zoom = calm || Math.abs(w.goal - w.zoom) &lt; 0.002 ? w.goal : w.zoom + (w.goal - w.zoom) * (1 - Math.exp(-dt * 3.2));
   const dim = +(w.chosen &gt;= 0);
   w.dim = calm || Math.abs(dim - w.dim) &lt; 0.01 ? dim : w.dim + (dim - w.dim) * (1 - Math.exp(-dt * 5));
@@ -3274,7 +3278,7 @@ const { paint, wear: dress, lookOf } = drawings((part, on, now) =&gt; {
   const slow = spot?.moving ? Math.max(w.slow, 2) : w.slow;
   const begun = performance.now(), gap = w.last ? now - w.last : 0, b = w.ball;
   w.opened ??= calm ? now - SHOW : now;
-  const { moves, held } = step(w, now, Math.min(gap, 50) / 1000, calm);
+  const { moves, held } = step(w, now, gap, calm);
   w.last = now; w.W = W; w.H = H;
   const R1 = Math.min(W * 0.4, H * 0.43, 330), R0 = spot ? R1 + (spot.r - R1) * spot.q : R1, [cx, cy] = spot ? wayTo(spot, W, H, R1) : [0, 0], beat = w.turns ? 1 + 0.012 * Math.sin(now * 0.0007) : 1;
   // how near a hand has brought it is gone before the ball is half on its way: there the two pass each other
@@ -3395,6 +3399,7 @@ define(PART, {
     if (heard.has(part)) return;
     heard.add(part);
     stage.addEventListener(&#x27;wheel&#x27;, wheel, { passive: false });
+    stage.addEventListener(&#x27;click&#x27;, () =&gt; {}); // WebKit gives a click for a tap beside the round only where an element itself listens for one
     // small data can stand in the markup
     const data = named(part, &#x27;data&#x27;);
     if (data &amp;&amp; !worlds.has(part)) fill(part, JSON.parse(data.textContent));
