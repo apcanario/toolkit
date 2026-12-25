@@ -19,7 +19,7 @@ function head(el) {
   const at = +el.dataset.at, step = stepsOf(el)[at - 1];
   if (at > 1 || isWhole(el)) return (named(step, 'head') ?? step).scrollIntoView();
   let pane = step.parentElement;
-  while (pane && pane !== document.body && !/auto|scroll/.test(getComputedStyle(pane).overflowY)) pane = pane.parentElement;
+  while (pane && pane !== document.body && !(pane.scrollHeight > pane.clientHeight && /auto|scroll/.test(getComputedStyle(pane).overflowY))) pane = pane.parentElement;
   (pane && pane !== document.body ? pane : window).scrollTo(0, 0);
   // what stands over the first step is the head of this text: its top is the place
   if (el.hasAttribute('data-top')) return;

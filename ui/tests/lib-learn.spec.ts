@@ -230,6 +230,29 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await to(450); await expect.poll(now).toEqual([null, 'true']);
   });
 
+  test('contents and reader: a box that only hides what is too wide is no pane: the page scrolls', async ({ page }) => {
+    test.skip(shadow, 'in a shadow root the contents follow a pane, not the page');
+    await page.setViewportSize({ width: 800, height: 700 });
+    await open(page, `<nav data-part="contents" data-follow data-line="40%" style="position: fixed; top: 0">${[1, 2, 3].map(i => `<a data-el="link" href="#p${i}">${i}</a>`).join('')}</nav><div style="overflow-x: hidden">${[1, 2, 3].map(i => `<h3 id="p${i}" style="margin: 0; height: 900px">${i}</h3>`).join('')}${bare('reader').replace('data-at="1"', 'data-at="1" data-top')}<p style="height: 2000px">After</p></div>`, false);
+    const now = () => page.locator('nav').first().locator('a').evaluateAll(l => l.findIndex(a => a.hasAttribute('aria-current')) + 1);
+    for (const at of [1, 2, 3]) { await page.evaluate(i => document.getElementById(`p${i}`)!.scrollIntoView(), at); await expect.poll(now).toBe(at); }
+    await press(page, 'section[data-on] a'); await press(page, 'section[data-on] a'); await expect(page.locator('article')).toHaveAttribute('data-at', '1'); await expect.poll(() => page.evaluate(() => scrollY), 'the top of the page').toBe(0);
+  });
+
+  test('drawer: a disclosure with a button in a group is its own, and the group stays', async ({ page }) => {
+    await open(page, bare('drawer').replace('<a data-el="link" href="#hills">', '<div data-part="disclosure" id="inner"><button type="button" data-el="head">More</button><p data-el="body">Deep</p></div>$&'), shadow);
+    await press(page, '[data-drawer]'); await told(page); const inner = page.locator('#inner button'), group = page.locator('[data-el="group"] > [data-el="head"]').first();
+    for (const on of [true, false]) { await press(page, '#inner button'); expect(await told(page)).toEqual([{ open: on }]); await expect(inner).toHaveAttribute('aria-expanded', String(on)); expect(await page.locator('#inner p').evaluate(e => (e as HTMLElement).inert)).toBe(!on); await expect(group).toHaveAttribute('aria-expanded', 'true'); }
+  });
+
+  test('drawer: data-behind: what the app made inert stays so, and of two open drawers the last one gives the page back', async ({ page }) => {
+    const [, opener, rest] = bare('drawer').match(/^(<button[^]*?<\/button>)([^]*)$/)!, one = rest.replace('data-accordion', 'data-behind="page"');
+    await open(page, `<div id="page">Page</div>${opener}${one}${opener.replaceAll('"drawer"', '"other"').replace('Contents', 'Second')}${one.replace(/(id|data-scrim)="drawer"/g, '$1="other"').replaceAll('drawer-name', 'other-name')}`, shadow, '[data-scrim] { display: none }');
+    const inert = () => page.locator('#page').evaluate(e => (e as HTMLElement).inert), tap = (id: string) => page.evaluate(id => { (window as any).one(`[data-drawer="${id}"]`).click(); }, id);
+    for (const [first, last] of [['drawer', 'other'], ['other', 'drawer']]) { await tap(first); await tap(last); expect(await inert()).toBe(true); await tap(first); expect(await inert(), `${last} is still open`).toBe(true); await tap(last); expect(await inert()).toBe(false); }
+    await page.evaluate(() => { (window as any).one('#page').inert = true; }); await tap('drawer'); await tap('drawer'); expect(await inert(), 'the app wrote it').toBe(true);
+  });
+
   test('continue: a place, no place, and a place again', async ({ page }) => {
     await open(page, bare('continue'), shadow);
     const go = (place: any) => page.evaluate(p => { const w = window as any; w.lib.resume(w.one('[data-part]'), p); }, place), links = () => page.locator('a:visible').evaluateAll(l => l.map(a => `${a.textContent!.trim()} ${a.getAttribute('href')}`));
@@ -356,6 +379,14 @@ test('with no script all of the text is there, each question too, and the drawer
   await page.setContent(`<!doctype html><html lang="en"><title>x</title><style>${LAYOUT.map(read).join('\n')}</style>${['drawer', 'reader', 'contents', 'continue', 'wide', 'copy', 'questions'].map(bare).join('')}</html>`);
   expect(await seen(page, 'article h3')).toEqual(['The land', 'The river', 'The city']); await expect(page.locator('footer')).toBeVisible(); await expect(page.locator('aside')).not.toBeVisible(); expect(await seen(page, '[data-part="continue"] a')).toEqual(['Continue 7 The walls']);
   await page.getByText('Answer').first().click(); await expect(page.getByText('The third.')).toBeVisible();
+});
+
+test('drawer: in the document over an open tile in a shadow root, one Escape closes the drawer alone', async ({ page }) => {
+  await serve(page, `<!doctype html><html lang="en"><meta charset="utf-8"><title>x</title><style>${read('drawer.css')}</style>${bare('drawer')}<div id="host"><template shadowrootmode="open">${bare('tiles')}</template></div><script type="module">import './tiles.js'; import './drawer.js'; import { mount } from './core.js'; mount(document); mount(document.getElementById('host').shadowRoot); window.ready = true;</script></html>`);
+  await page.goto('http://learn.test/page.html'); await page.waitForFunction(() => (window as any).ready); const tile = page.locator('[data-el="tile"][aria-expanded="true"]');
+  await page.evaluate(() => { document.querySelector<HTMLElement>('[data-drawer]')!.click(); }); await tile.focus();
+  await page.keyboard.press('Escape'); await expect(page.locator('aside')).not.toHaveAttribute('data-open'); await expect(tile, 'the tile is still open').toHaveCount(1);
+  await tile.focus(); await page.keyboard.press('Escape'); await expect(tile).toHaveCount(0);
 });
 
 test('drawer: the page behind it does not scroll while it is open, and stop() takes the listeners away', async ({ page }) => {
