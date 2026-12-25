@@ -3,6 +3,8 @@
 **The sixth train (2026-12-25, step TRAIN-6):** EN6, CPU-6X and DOCS-FIX on TRAIN-5; the entries are below. No release, no tag.
 - A pull request runs no WebKit: read the run of `webkit-nightly.yml` on the last commit of the branch, first of all the times of `lib-glossary` and `lib-facets`.
 - After new CSS build `ui/docs/data/browsers.json` again (the head of `ui/docs/browsers.mjs` says how): the units of `ui` only note an old table and stay green, so it was old on the branch of DOCS-FIX.
+- The slowest search in 500 terms took 194 ms at CPU 6x here, corrected, limit 200: think of that before this test goes into a job in Chromium.
+- rlx, by day on a dark device: the border that the browser itself draws round the queued switches is grey now and was light. The look does not say a border there; the rows need one of their own, or none.
 
 **What the documentation and the showcase found (2026-12-25, step DOCS-FIX):** `docs/plans/docs-fix/notes.md`, point by point; pictures `390.jpg` and `1280.jpg` there, old beside new. No version, no tag.
 - The portfolio takes the board and the documentation again; an app that has `edit-list` (ram, its item 40), `picked-card`, `trail-reader`, `filter-rail`, `find-all` or `sheet` takes those files again.
