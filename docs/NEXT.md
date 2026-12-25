@@ -1,5 +1,17 @@
 # Next
 
+**Tiles and gallery, the two parts of a shop (2026-12-25, step LIB-SHOP):** `ui/lib/README.md`, "The parts beside the switchboard"; page `docs/plans/lib-shop/shop.html`. No release, no tag.
+- **Pedro has not seen the two parts yet:** `docs/plans/lib-shop/contact.jpg` (both parts, all looks, day and night) and `sheets.jpg` (all pictures of a thing). He looks before they go into `main`.
+- To change a drawing: the block "tiles: equal squares" in `extra.css` of the look, then `python3 docs/plans/lib-shop/build.py`, the builds of lib-em, ds-2 and s15, the board, `python3 template/carry.py`, and the front check with `--part tiles,gallery`.
+- After the merge shomen-sports takes them: `python3 <toolkit>/ui/take.py choice sheet tiles gallery --into lib`, then its folder `docs/plans/sport-1/lib/` and `OWN` in `tools/inline-assets.py` can go. `take.py` was tried in an empty folder, not on a copy of the site. What is another there: `data-changing` of the gallery stays until the file is there (before: 0.6 s at most), and Escape says `preventDefault()`.
+- `core.js` does not look at a part again when `aria-expanded` changes: an app that writes the open tile calls `sync(el)`. One word in `STATE` would end it; `core.js` was in the hands of another step.
+- The front check does not open the sheet of a gallery: its squares and targets are held by `ui/tests/lib-shop.spec.ts`, and the contrast in it by axe.
+- They are not on the switchboard, as the other parts beside it.
+- On a phone, three tiles in a row leave about 80 px for a name: a word of more than ten letters breaks in the looks with a wide face.
+- The repairs after the review (15 findings) were tested, and no second reviewer saw them. It named fantasy, rlx and rcl as the weakest looks; they were drawn again.
+- WebKit: the page ran in WebKitGTK 2.52 with real taps and keys, in 15 looks (`docs/plans/lib-shop/webkitgtk.mjs`). The WebKit of Playwright has not seen `lib-shop.spec.ts`: read `board (webkit)` first.
+- Not seen: a real phone, Safari, Firefox, a screen reader in use (the names, roles and states are tested).
+
 **The rule for pictures, and one order for each part (2026-12-24, step FIX-CD):** rows C and D of `docs/plans/ds-0/review.html`; the rules: `ui/front-check.md`, "Pictures"; before and after: `docs/plans/fix-cd/looks.jpg`.
 - Pedro looks at `looks.jpg`: is the choice of minimal right as a slope, does esc miss the colours in its sheet tile, and do the drawn pads in the sheet tile of grv look like its buttons (they have the same flat colour, and the check does not see that).
 - A new part gets a line `order` in its contract when its controls have one. The check reads the first words: "left to right", "as one reads" or "low at the left".

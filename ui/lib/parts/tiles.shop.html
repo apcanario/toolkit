@@ -1,7 +1,7 @@
 <link rel="stylesheet" href="./lib/lib.css">
 <style>
 .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.row [data-el="tile"] { padding: 6px; font: inherit; }
+.row [data-el="tile"] { display: flex; flex-direction: column; gap: 6px; padding: 6px; font: inherit; }
 .row [data-el="tile"] img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; } /* equal squares, whatever the files are */
 .row [aria-expanded="true"] { outline: 3px solid; }
 .place { grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s; }
@@ -29,6 +29,7 @@ import { mount } from './lib/core.js';
 // on a phone the panel can open under the screen: the app goes to it. In the listener it is not there yet, in the next moment it is
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelector('[data-part="tiles"]').addEventListener('partchange', e => {
+  if (e.target !== e.currentTarget) return; // a part in a panel tells its own change
   const { open, item } = e.detail;
   if (open) queueMicrotask(() => document.getElementById(item.getAttribute('aria-controls')).scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' }));
 });

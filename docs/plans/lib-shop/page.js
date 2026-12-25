@@ -27,7 +27,7 @@ function tile(look, part, alone) {
   host.className = 'host'; Object.assign(host.dataset, { look, of: part, mode: document.documentElement.dataset.mode }); host.style.minHeight = `${high}px`;
   const root = host.attachShadow({ mode: 'open' });
   root.adoptedStyleSheets = [LIB, worn[look] ??= sheet(DATA.looks[look].css)];
-  const cell = document.createElement('div'); cell.style.cssText = `min-height:${high}px;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)`; cell.innerHTML = drawn(DATA.looks[look].html[part]); root.append(cell);
+  const cell = document.createElement('div'); cell.style.cssText = `min-height:${high}px;display:grid;grid-template:auto/minmax(0,1fr)`; cell.innerHTML = drawn(DATA.looks[look].html[part]); root.append(cell);
   figure.append(title, host); list.append(figure);
   APP[part](root, text => { said.textContent = text; });
   live.push(mount(root));

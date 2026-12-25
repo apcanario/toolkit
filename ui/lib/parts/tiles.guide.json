@@ -14,7 +14,7 @@
     {"say": "there are many things, or people send a link to one of them", "instead": "native:a", "why": "a page for each has an address, a title and a way back; here the app must build that"}
   ],
   "app_gives": ["for each tile the id of its panel (aria-controls), and hidden on each panel that is closed at the start", "a name in each panel: a heading, and aria-labelledby when the panel is an article or a section", "the way to the panel: when the tiles are more than one screen high the panel opens out of sight, so the app scrolls to it", "what a link to one panel does: the library never reads or writes the address", "a menu of the app that lies over the tiles closes first: its listener keeps the key for itself"],
-  "words": ["the tile has the name that the heading of its panel has", "a sign that says open and close is drawn, and is not the only sign"],
+  "words": ["the tile has the name that the heading of its panel has", "a sign that says open and close is drawn, and is not the only sign", "one or two short words for a tile: with three in a row on a phone a word of more than ten letters breaks"],
   "examples": [
     {"name": "three things of a shop", "good": true, "markup": "tiles.shop.html", "why": "the row stays whole, the pictures are equal squares, and the panel comes under it at its full width"},
     {"name": "tiles as a setting", "good": false, "markup": "tiles.bad-settings.html", "why": "a second tap leaves no level on: this is a choice"}

@@ -84,7 +84,19 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     const key = (how: string) => page.evaluate(how => { const w = window as any, no = (e: Event) => e.preventDefault(); if (how === 'menu') w.one('[data-el="tile"]').addEventListener('keydown', no, { once: true }); w.one('[data-el="tile"]').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, composed: true, cancelable: true, isComposing: how === 'word' })); }, how);
     await key('menu'); expect(await both(), 'a menu of the app took it').toEqual(['tile-stove', 'two-stove']);
     await key('word'); expect(await both(), 'a word that is being written took it').toEqual(['tile-stove', 'two-stove']);
+    await page.evaluate(() => { const w = window as any; w.one('[data-el="tile"]').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, composed: true, cancelable: true, repeat: true })); });
+    expect(await both(), 'a key that is held down closes one thing').toEqual(['tile-stove', 'two-stove']);
+    await page.evaluate(() => { const w = window as any; w.one('[data-part]').insertAdjacentHTML('beforeend', '<div popover id="menu"><button>Sort</button></div>'); w.one('#menu').showPopover(); w.one('#menu button').focus(); });
+    await page.keyboard.press('Escape'); await expect(page.locator('#menu')).toBeHidden();
+    expect(await both(), 'a menu of the browser took it').toEqual(['tile-stove', 'two-stove']);
+    if (!shadow) {
+      await page.evaluate(() => { const x = document.createElement('div'); x.id = 'far'; document.body.append(x); x.attachShadow({ mode: 'open' }).innerHTML = '<dialog><button>In a shadow root</button></dialog>'; x.shadowRoot!.querySelector('dialog')!.showModal(); });
+      await page.keyboard.press('Escape'); await expect(page.locator('#far dialog')).toBeHidden();
+      expect(await both(), 'a sheet in a shadow root took it').toEqual(['tile-stove', 'two-stove']);
+    }
+    await page.evaluate(() => { (window as any).taken = []; window.addEventListener('keydown', e => (window as any).taken.push(e.defaultPrevented)); });
     await tile(page, 'Tent').nth(1).focus(); await page.keyboard.press('Escape');
+    expect(await page.evaluate(() => (window as any).taken), 'it says that it took the key').toEqual([true]);
     expect(await both(), 'the one with the focus').toEqual(['tile-stove']);
     if (!shadow) await page.evaluate(() => (document.activeElement as HTMLElement).blur()); // the keys of a page reach a shadow root only from inside it
     await told(page); await page.keyboard.press('Escape');
@@ -92,7 +104,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await page.keyboard.press('Escape'); expect(await told(page), 'nothing is open: nothing is told').toEqual([]);
   });
 
-  test('tiles: a place that folds keeps its panel until the end, and nobody can use it then; a motion that never ends does not hold it', async ({ page }) => {
+  test('tiles: a place that folds keeps its panel until the end, and nobody can use it then; a motion that is over, stands or never ends does not hold it', async ({ page }) => {
     // the test ends the fold itself, so no clock decides
     await open(page, bare('tiles'), shadow, '[data-el="place"] { opacity: 1; transition: opacity 1000s; } [data-el="place"]:not([data-open]) { opacity: .5; }');
     const there = () => page.evaluate(() => { const p = (window as any).one('#tile-stove'); return `${p.checkVisibility()} ${p.inert}`; }), end = () => page.evaluate(() => { for (const a of (window as any).one('[data-el="place"]').getAnimations()) a.finish(); });
@@ -105,6 +117,28 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await tile(page, 'Stove').click(); await tile(page, 'Tent').click(); expect(await there(), 'another one takes its place at once').toBe('false false');
     await page.evaluate(() => { const w = window as any, place = w.one('[data-el="place"]'); place.style.transition = 'none'; place.animate({ rotate: ['0deg', '1deg'] }, { duration: 900, iterations: Infinity }); });
     await tile(page, 'Tent').click(); expect(await state(page)).toBe(' |  | false | tent');
+    // one that keeps its last picture, as an entrance with fill: both; and one that is paused
+    for (const how of ['finish', 'pause'] as const) {
+      await page.evaluate(how => { const place = (window as any).one('[data-el="place"]'); for (const a of place.getAnimations()) a.cancel(); place.animate({ opacity: [0, 1] }, { duration: 900, fill: 'both' })[how](); }, how);
+      await tile(page, 'Tent').click(); await tile(page, 'Tent').click(); expect(await state(page), how).toBe(' |  | false | tent');
+    }
+  });
+
+  test('tiles: a second open tile that the app writes; a tile that goes; tiles in a panel; a button in a panel that opens another one', async ({ page }) => {
+    await open(page, bare('tiles'), shadow);
+    await page.evaluate(() => { const w = window as any; w.one('[value="lamp"]').setAttribute('aria-expanded', 'true'); w.lib.sync(w.one('[data-part]')); });
+    expect((await state(page)).startsWith('lamp | tile-lamp | true'), 'the new one takes the place of the open one').toBe(true);
+    await page.evaluate(() => { const w = window as any, b = document.createElement('button'); b.id = 'see'; b.textContent = 'See the stove'; b.onclick = () => w.one('[value="stove"]').click(); w.one('#tile-lamp').append(b); });
+    await page.getByRole('button', { name: 'See the stove' }).focus(); await page.keyboard.press('Enter');
+    expect(await state(page), 'the panel that goes had the focus').toBe('stove | tile-stove | true | stove');
+    await page.evaluate(() => { const w = window as any; w.one('[value="stove"]').remove(); w.lib.sync(w.one('[data-part]')); });
+    expect((await state(page)).startsWith(' |  | false'), 'the panel of a tile that is gone').toBe(true);
+    await page.evaluate(html => { (window as any).one('#tile-tent').insertAdjacentHTML('beforeend', html); }, bare('tiles').replaceAll('tile-', 'in-').replaceAll('value="', 'value="in-').replace('data-el="tiles"', 'id="inner"'));
+    await tile(page, 'Tent').first().click(); await page.locator('#inner [value="in-lamp"]').click();
+    const opens = () => page.evaluate(() => (window as any).each('[data-el="panel"]').filter((p: HTMLElement) => p.checkVisibility()).map((p: HTMLElement) => p.id));
+    expect(await opens(), 'both are open').toEqual(['tile-tent', 'in-lamp']);
+    await page.locator('#inner [value="in-lamp"]').focus(); await page.keyboard.press('Escape'); expect(await opens(), 'the inner one first').toEqual(['tile-tent']);
+    await page.keyboard.press('Escape'); expect(await opens()).toEqual([]);
   });
 
   test('tiles: the app refuses, writes the state, turns a tile off, draws the part again, or draws all of it itself', async ({ page }) => {
@@ -149,7 +183,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     expect(await page.evaluate(() => [(window as any).one('[data-el="picture"]').alt, (window as any).one('[data-el="full"]').getAttribute('href')])).toEqual(['Other words', 'whole.jpg']);
   });
 
-  test('gallery: it waits for the promise, also when that fails; of two fast taps the second one counts; the app refuses; a file that does not come; show()', async ({ page }) => {
+  test('gallery: it waits for the promise, also when that fails; of two fast taps the second one counts; the app refuses; a file that is late or does not come; show()', async ({ page }) => {
     await open(page, bare('gallery'), shadow);
     const first = '0 | The tent on a field, closed | true', end = (n: number, how: 'ok' | 'no') => page.evaluate(async ([n, how]) => { (window as any).ends[n][how](); await new Promise(done => setTimeout(done)); }, [n, how] as const);
     await page.evaluate(() => { (window as any).ends = []; });
@@ -158,12 +192,29 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await small(page, 'its bag').click(); await end(0, 'ok'); expect(await shown(page), 'the first tap is over').toBe(`${first} | true`);
     await end(1, 'no'); await expect.poll(() => shown(page)).toBe('2 | The tent in its bag | true | false');
     await does(page, 'e.preventDefault()'); await small(page, 'at night').click(); expect(await shown(page)).toBe('2 | The tent in its bag | true | false');
-    await does(page, ''); await page.evaluate(() => { (window as any).each('[data-el="item"]')[0].value = 'http://shop.test/gone.jpg'; });
-    await small(page, 'on a field').click();
+    await does(page, ''); const file = (n: number, name: string) => page.evaluate(([n, name]) => { (window as any).each('[data-el="item"]')[n as number].value = `http://shop.test/${name}`; }, [n, name] as const), changes = page.locator('[data-part="gallery"]');
+    let send = () => {}; await page.route('http://shop.test/late.svg', async r => { await new Promise<void>(ok => { send = ok; }); await r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="6"/>' }); });
+    await file(1, 'late.svg'); const asked = page.waitForRequest('**/late.svg'); await small(page, 'door open').click(); await asked;
+    await page.waitForTimeout(700); await expect(changes, 'the file is on its way: the old picture does not come back under the new words').toHaveAttribute('data-changing', '');
+    send(); await expect(changes).not.toHaveAttribute('data-changing');
+    await file(0, 'gone.jpg'); await small(page, 'on a field').click();
     await expect(page.locator('[data-part="gallery"]'), 'a file that does not come: it does not wait for ever').not.toHaveAttribute('data-changing');
     expect(await page.locator('[data-el="picture"]').getAttribute('alt')).toBe('The tent on a field, closed');
     await told(page); await page.evaluate(() => { const w = window as any; w.lib.show(w.one('[data-part="gallery"]'), w.each('[data-el="item"]')[0]); });
     expect((await told(page)).length, 'show() brings also the chosen one').toBe(1);
+    await expect(changes).not.toHaveAttribute('data-changing');
+  });
+
+  test('gallery: the app fills it with another thing, or draws its picture again, while a change waits', async ({ page }) => {
+    await open(page, bare('gallery'), shadow);
+    const wait = () => does(page, 'e.detail.until = new Promise(ok => { window.end = ok; });'), end = () => page.evaluate(async () => { (window as any).end(); await new Promise(done => setTimeout(done)); }), changes = page.locator('[data-part="gallery"]');
+    await small(page, 'at night').click(); await expect(changes).not.toHaveAttribute('data-changing');
+    await wait(); await small(page, 'door open').click();
+    await page.evaluate(() => { const w = window as any, now = w.one('[data-el="picture"]').cloneNode(); w.one('[data-el="picture"]').replaceWith(now); });
+    await end(); await expect(changes).not.toHaveAttribute('data-changing'); expect(await shown(page), 'the picture that is there now').toBe('1 | The tent with its door open | true | false');
+    await small(page, 'its bag').click();
+    await page.evaluate(() => { const w = window as any, src = (s: string) => `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' id='${s}'/>`; w.one('[data-part="choice"]').innerHTML = `<button data-el="item" value="${src('b')}" aria-checked="true"><img alt="A stove"></button>`; Object.assign(w.one('[data-el="picture"]'), { src: src('b'), alt: 'A stove' }); w.one('[data-el="full"]').href = src('b'); });
+    await end(); await expect(changes).not.toHaveAttribute('data-changing'); expect(await page.locator('[data-el="picture"]').getAttribute('alt'), 'the old choice does nothing').toBe('A stove');
   });
 
   test('gallery: all pictures in the sheet: it has a name, a list of links with their words, the focus goes in and comes back', async ({ page }) => {
@@ -212,6 +263,24 @@ test('the page: no request, nothing wider than a phone, equal squares, 44 px, an
     await page.locator('dialog [data-el="close"]').click(); await expect(page.locator('dialog')).toBeHidden();
   }
   expect(asked).toEqual([]);
+});
+
+test('the page: a long name and four tiles: the pictures stay in one line, no word is cut, two by two, and the panel is whole, in each look', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.emulateMedia({ reducedMotion: 'reduce' }); await page.setViewportSize({ width: 390, height: 844 }); await shop(page, '#part=tiles&mode=light');
+  await expect(page.locator('.host')).toHaveCount(LOOKS.length); await page.evaluate(() => document.fonts.ready);
+  const judge = () => page.locator('.host').evaluateAll(all => all.flatMap(h => {
+    const root = h.shadowRoot!, look = (h as HTMLElement).dataset.look, out: string[] = [], box = (e: Element) => e.getBoundingClientRect(), tiles = [...root.querySelectorAll('[data-el="tile"]')], rows = new Map<number, number[]>();
+    for (const t of tiles) { const y = Math.round(box(t).y); rows.set(y, [...rows.get(y) ?? [], box(t.querySelector('img')!).y]); const name = t.querySelector('[data-el="name"]')!; if (name.scrollWidth > name.clientWidth + 1 || box(name).bottom > box(t).bottom + 1) out.push(`${look}: "${name.textContent}" is cut`); }
+    if ([...rows.values()].some(r => Math.max(...r) - Math.min(...r) > 1)) out.push(`${look}: the pictures are not in one line`);
+    if (box(root.querySelector('[data-el="place"]')!).bottom > box(h).bottom + 0.5) out.push(`${look}: the panel goes out at the foot`);
+    return [...out, ...tiles.length === 4 && [...rows.values()].map(r => r.length).join() !== '2,2' ? [`${look}: the rows are ${[...rows.values()].map(r => r.length)}`] : []];
+  }));
+  expect(await judge()).toEqual([]);
+  await page.locator('.host').evaluateAll(all => { for (const h of all) { h.shadowRoot!.querySelector('[data-el="name"]')!.textContent = 'Waterproof jacket'; h.shadowRoot!.querySelector('[data-el="panel"]:not([hidden]) [data-el="text"]')!.textContent = 'It boils a litre in four minutes, and it stands on a stone. '.repeat(5); } });
+  expect(await judge(), 'a long name, a long text').toEqual([]);
+  await page.locator('.host').evaluateAll(all => { for (const h of all) { const last = [...h.shadowRoot!.querySelectorAll('[data-el="tile"]')].at(-1)!; last.after(last.cloneNode(true)); } });
+  expect(await judge(), 'four').toEqual([]);
 });
 
 for (const mode of MODES) test(`axe finds no fault in a look, with a panel open, and in the sheet with all pictures: ${mode}`, async ({ page }) => {
