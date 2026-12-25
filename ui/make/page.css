@@ -1,0 +1,62 @@
+/* Make your kit, in the frame of the documentation (site.css): grey, the font of the system, and no accent, so that the kit is the one thing with a colour.
+   On a phone the parts are over the controls, and both scroll by themselves: a hand on a control never covers what it changes. From 900 px the controls stand at the left. */
+.make { --foot: 0px; height: 100dvh; padding: 0; overflow: hidden; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); }
+.make > :is(header, main, section) { min-width: 0; }
+#head { display: flex; align-items: center; gap: 12px; padding: env(safe-area-inset-top) var(--side) 0; min-height: 52px; }
+#head h1 { margin-right: auto; font-size: 19px; line-height: 1.2; letter-spacing: -.01em; }
+#seed { margin: 0; font: 14px var(--mono); color: var(--quiet); user-select: all; }
+#undo { min-height: 44px; padding: 0 0 0 12px; border: 0; background: none; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; } #undo:disabled { color: var(--quiet); text-decoration: none; font-weight: 400; cursor: default; }
+
+/* ---- the parts */
+#stage { display: grid; align-content: start; padding: 0 0 16px; overflow-y: auto; overscroll-behavior: contain; background: var(--mat); outline-offset: -2px; }
+#turn { position: sticky; z-index: 2; top: 0; justify-self: end; margin: 8px var(--side) -52px 0; display: flex; }
+.cap { display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 0 10px; min-height: 60px; margin: 0; padding: 0 150px 0 var(--side); font-size: 13px; line-height: 1.3; color: var(--quiet); } .cap strong { color: var(--text); font-size: 15px; font-weight: 600; }
+.make[data-show="light"] [data-of="dark"], .make[data-show="dark"] [data-of="light"] { display: none; }
+.host { display: block; }
+
+/* ---- the controls */
+#desk { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; height: clamp(300px, 47dvh, 420px); background: var(--ground); border-top: 1px solid var(--edge); outline: 0; }
+#desk > [data-part="tabs"] { padding: 0 calc(var(--side) - 8px); } #desk [data-el="tab"] { flex: 1 1 auto; font-size: 15px; }
+.panels { overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--side); }
+[data-el="panel"] { display: grid; gap: 14px; padding: 14px 0 16px; }
+.ask-one { display: grid; gap: 6px; } .ask-one > :is(label, span:first-child), .say { font-size: 15px; font-weight: 600; }
+.with { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; } .with input[type="text"] { flex: 1 1 120px; }
+.make :is(input[type="text"], input[type="color"], .plain) { min-height: 44px; border: 1px solid var(--quiet); border-radius: 3px; background: var(--plate); color: inherit; font: inherit; font-size: 16px; }
+.make input[type="text"] { width: 0; padding: 0 12px; } .make input[type="color"] { width: 72px; padding: 4px; cursor: pointer; } #hex { font-family: var(--mono); }
+.plain { padding: 0 14px; font-size: 15px !important; font-weight: 600 !important; }
+.make [data-part="choice"] { display: flex; flex-wrap: wrap; gap: 6px; }
+.make [data-part="choice"] > button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 13px; border: 1px solid var(--quiet); border-radius: 3px; background: var(--plate); font-size: 15px; }
+.make [data-part="choice"] > [aria-checked="true"] { background: var(--text); border-color: var(--text); color: var(--ground); }
+#turn { gap: 0 !important; } #turn > :first-child { border-radius: 3px 0 0 3px; } #turn > :last-child { border-left: 0; border-radius: 0 3px 3px 0; }
+.dots { flex: none; }
+/* a range as a line with a knob, 44 px high. Its ends say what they are */
+.make [data-part="slider"] { display: grid; grid-template-columns: 1fr auto; }
+.make [data-part="slider"] output { font-size: 15px; color: var(--quiet); font-variant-numeric: tabular-nums; }
+.make [data-part="slider"] input { grid-column: 1 / -1; width: 100%; height: 44px; margin: 0; -webkit-appearance: none; appearance: none; cursor: pointer; background: linear-gradient(90deg, var(--text) calc(var(--at) * 100%), transparent 0) 50% / 100% 4px no-repeat, linear-gradient(var(--quiet), var(--quiet)) 50% / 100% 2px no-repeat; }
+.make [data-part="slider"] input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border: 0; border-radius: 50%; background: var(--text); }
+.make [data-part="slider"] input::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: var(--text); }
+.ends { grid-column: 1 / -1; display: flex; justify-content: space-between; margin-top: -8px; font-size: 13px; color: var(--quiet); }
+#said { min-height: 42px; margin: 0; padding: 2px var(--side); display: grid; align-content: center; font-size: 14px; line-height: 1.35; max-width: none; border-top: 1px solid var(--edge); }
+.acts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: center; gap: 8px; padding: 6px var(--side) calc(8px + env(safe-area-inset-bottom)); }
+.full { min-height: 48px; border: 0; border-radius: 3px; background: var(--text); color: var(--ground); font-weight: 600; } .acts .plain { min-height: 48px; } .full:disabled { background: var(--mat); color: var(--quiet); cursor: default; }
+.make button:active:not(:disabled) { opacity: .7; }
+
+/* ---- take it */
+#take { width: 100%; max-width: 640px; max-height: 92dvh; margin: auto auto 0; padding: 0; border: 0; background: var(--ground); color: inherit; } #take[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+#take::backdrop { background: rgb(0 0 0 / .5); }
+#take header { display: flex; align-items: center; justify-content: space-between; padding: 4px var(--side); border-bottom: 1px solid var(--edge); } #take h2 { margin: 0; font-size: 20px; } #take header button { min-height: 48px; padding: 0 0 0 20px; border: 0; background: none; font-weight: 600; }
+#take [data-el="body"] { overflow-y: auto; padding: 14px var(--side); }
+#take fieldset { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); margin: 16px 0 0; padding: 0; border: 0; } #take legend { padding: 0; font-weight: 600; }
+#take label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; } #take input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--text); }
+#take footer { border-top: 1px solid var(--edge); color: inherit; } #sum { margin: 0; font-size: 14px; color: var(--quiet); }
+
+@media (min-width: 900px) {
+  .make { grid-template: auto minmax(0, 1fr) / 400px minmax(0, 1fr); }
+  #head { grid-area: 1 / 1; padding-top: 8px; border-right: 1px solid var(--edge); } #head h1 { font-size: 24px; }
+  #desk { grid-area: 2 / 1; height: auto; border: 0; border-right: 1px solid var(--edge); }
+  #stage { grid-area: 1 / 2 / 3 / 3; grid-template-columns: 1fr 1fr; gap: 0 16px; padding: 0 24px 24px; }
+  #turn { display: none; } .make [data-show] section, .make [data-of] { display: block !important; } .cap { padding: 0; }
+  [data-el="panel"] { gap: 20px; padding-top: 20px; }
+  #take { margin: auto; border-radius: 4px; }
+}
+@media (hover: hover) { .make :is(.plain, [data-part="choice"] > [aria-checked="false"]):hover { box-shadow: inset 0 0 0 1px var(--quiet); } }

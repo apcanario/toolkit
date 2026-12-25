@@ -1,0 +1,36 @@
+/* What a kit has more than the starter: rules on tokens that the starter does not have, so that one can choose how a button stands and what the knobs are. It comes after the sheets of the starter. */
+/* A plate at rest, and how it stands: --plate, --sit, --held, --sink */
+.key:where(:not(.tab, .quiet, .act))::before { background: var(--plate); box-shadow: var(--sit); }
+.first:where(:not(:active))::before { box-shadow: var(--sit-first); } /* its plate has the colour of a hard shadow */
+@media (hover: hover) { .key:where(:not(.tab, .quiet, .act)):hover::before { background: var(--near); } }
+.key:where(:not(.tab, .quiet, .act, .first, [aria-checked="true"], [aria-pressed="true"])):active::before { background: color-mix(in srgb, var(--text) 20%, var(--ground)); }
+.key:where(:not(.tab, .quiet, .act)):active::before { box-shadow: var(--held); }
+.key:where(:not(.tab, .quiet, .act)):active { translate: var(--sink); }
+.key:is(:disabled, [aria-disabled="true"])::before { background: none; box-shadow: none; }
+.key:is(:disabled, [aria-disabled="true"]):active { translate: none; }
+.card { background: var(--sheet); box-shadow: var(--lift); }
+/* A large corner stops where a thing would say something else: a square that is round is a radio */
+.mark[type="checkbox"] { border-radius: min(var(--corner), 6px); }
+.head, .turn, .range { border-radius: min(var(--corner), 8px); }
+.link { border-radius: min(var(--corner), 2px); }
+.area, .alert { border-radius: min(var(--corner), 14px); }
+.text:not(.find, .area) { padding-inline-start: max(3 * var(--unit), .7 * var(--corner)); }
+.card { padding-inline: max(3 * var(--unit), .8 * var(--corner)); }
+/* The rail of a switch keeps its measure when the line is thick, and the knobs are round or have the corner */
+.rail { padding: calc(4px - var(--weight)); border-radius: min(10px, var(--knob)); }
+.rail::before { border-radius: min(6px, .7 * var(--knob)); }
+.range::-webkit-slider-thumb { border-radius: min(10px, var(--knob)); }
+.range::-moz-range-thumb { border-radius: min(10px, var(--knob)); }
+/* What a close space or a large type must not take away: the way back stands apart from the act, the error has its two lines, a word has its place in a joined row */
+.danger { gap: max(12px, 2 * var(--unit)) max(16px, 4 * var(--unit)); }
+.below { min-height: max(36px, 2.8 * var(--small)); }
+.tight > .key { padding-inline: max(6px, 1.25 * var(--unit)); }
+/* A small key with no line round it has no shadow either */
+.edit:not(.more-room) > .key::before { box-shadow: none; }
+/* A focus mark that is inside: beside the line and not on it, for a thick line has nearly its colour */
+.edit > .text:focus-visible, .stage > button:focus-visible { outline-offset: calc(-3px - var(--weight)); }
+.fitted:focus-visible::before { outline-offset: calc(-3px - var(--weight)); }
+/* A fitted word cuts what goes over its box, so its shadow would be cut */
+.fitted::before { box-shadow: none; }
+/* The line of a busy act goes under two rows of words too */
+.act[aria-busy="true"]::after { bottom: 1px; }
