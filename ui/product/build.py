@@ -25,7 +25,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 SOURCE = "apcanario/toolkit"
-TEXTS = ("README.md", "CHANGELOG.md", "BACKLOG.md", "VERSIONS.md", "CONTRIBUTING.md", "SUPPORT.md", "NOTICE.md")
+TEXTS = (  # ACCESS.md is made below
+    "README.md", "CHANGELOG.md", "BACKLOG.md", "VERSIONS.md", "CONTRIBUTING.md", "SUPPORT.md", "NOTICE.md")
 STAYS = (".git", ".github")                      # of the public repo: not written here
 # what a stranger needs. Tests, the looks of the apps, the plans and the tools of the repo stay here
 WANTED = re.compile(r"""LICENSE
@@ -99,20 +100,23 @@ def for_docs(changelog: str, date: str) -> str:
 
 
 def readdressed(text: str, file: str, there: set[str], name: str, repo: str, version: str) -> str:
-    """The addresses of the source become those of this folder, when the file is in it. In a page they are relative, so they work with no network; in data, and in a file that a person copies alone, they are whole. A commit and a file that stays in the source keep their address."""
+    """The addresses of the source become those of this folder, when the file is in it. They are whole, for docs/ can be served alone. A commit and a file that stays in the source keep their address."""
     if "toolkit" not in text and "Version 0" not in text:
         return text
-    up = "../" * file.count("/")
+    up = "../" * (file.count("/") - 1)                          # to docs/
 
     def link(m):
         path = m[3].rstrip("/")
         if path not in there:
             return m[0]
-        return f"{up}{path}" if file.endswith((".html", ".md")) and not file.endswith(("SKILL.md", "DESIGN.md")) else f"https://github.com/{repo}/{m[1]}/{m[2]}/{path}"
+        if path == "CHANGELOG.md" and file.endswith((".html", ".md")):
+            return f"{up}changes{Path(file).suffix}"
+        return f"https://github.com/{repo}/{m[1]}/main/{path}"
     text = re.sub(rf"https://github\.com/{SOURCE}/(blob|tree)/(main|[0-9a-f]{{7,40}})/([\w./-]*[\w/-])", link, text)
     text = text.replace(f"https://raw.githubusercontent.com/{SOURCE}/", f"https://raw.githubusercontent.com/{repo}/")
     text = re.sub(rf"https://github\.com/{SOURCE}(?=/issues|\.git\b|[^\w/.-]|\.?$)", f"https://github.com/{repo}", text, flags=re.M)
     text = text.replace("Version 0, in work.", f"Version {version}.")
+    text = text.replace("with Git and Python 3.11.", "with Git and Python 3.9 or newer.")            # what take.py needs
     # the looks of the apps are not in this folder
     text = re.sub(r"(<|&lt;)toolkit(>|&gt;)/ui/fronts/", f"https://github.com/{SOURCE}/tree/main/ui/fronts/", text)
     text = re.sub(r"(<|&lt;)toolkit(>|&gt;)", rf"\1{name}\2", text)
@@ -142,6 +146,15 @@ def docs(src: Path, out: Path, words: dict[str, str], commit: str, date: str) ->
         stop("ui/docs/build.py has no TITLE: the pages would have another name than the library")
     site.TITLE = words["name"]
     site.write_site(src / "ui", out, found=True, commit=commit)
+
+
+def access(data: dict) -> str:
+    """ui/docs/data/access.json as a page: the parts with what a test holds."""
+    mark, keys = {"held": "yes", "none": "**no**"}, list(data["columns"])
+    say = lambda cell: mark.get(cell["state"], cell["state"])
+    head = f"# What was tested\n\n\"yes\": a test holds it, in all looks. \"no\": no test holds it, or nobody looked. The tests are in `ui/tests/` and `ui/` of [the source](https://github.com/{SOURCE}/tree/main/ui), and the name of each one is in `ui/docs/data/access.json`.\n\n"
+    head += "\n".join(f"- **{k}**: {data['columns'][k]}" for k in keys) + "\n\nNot tested in any part: " + ", ".join(data["not_seen"]) + ".\n\n"
+    return head + "| Part | " + " | ".join(keys) + " |\n|---" + "|---" * len(keys) + "|\n" + "".join(f"| {p['part']} | " + " | ".join(say(p["cells"][k]) for k in keys) + " |\n" for p in data["parts"])
 
 
 def package(src: Path, version: str) -> dict[str, str]:
@@ -216,6 +229,7 @@ def build(out: Path, at: str = "HEAD", name: str | None = None) -> dict:
                 shutil.copyfile(one, tree / "design/md" / look / "DESIGN.md")
         for text in TEXTS:
             (tree / text).write_text(filled((own / text).read_text("utf-8"), words, text), "utf-8")
+        (tree / "ACCESS.md").write_text(access(json.loads((src / "ui/docs/data/access.json").read_text("utf-8"))), "utf-8")
         for file, text in {"VERSION": f"{version}\n", ".gitignore": "node_modules/\n__pycache__/\n*-check.html\n*-check-part.html\n*-live.html\n", ".gitattributes": "* -text\n", **package(src, version)}.items():
             (tree / file).write_text(text, "utf-8")
 

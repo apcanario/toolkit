@@ -30,8 +30,4 @@ The first version with a number.
 
 ### Breaks
 
-For a person who copied parts from [apcanario/toolkit](https://github.com/apcanario/toolkit) before there was a version:
-
-- `noThrow` is not in `core.js` any more. Write `import { noThrow } from './strokes.js'`, and take `strokes`.
-- `entry` is not in `core.js` any more. It is in `entry.js`, which comes with `field` and `select`.
-- Take all your parts again in one call, so that they are of one version: `python3 take.py --into lib`.
+- Only if you copied parts from [apcanario/toolkit](https://github.com/apcanario/toolkit) before there was a version: `noThrow` is in `strokes.js` and not in `core.js`. Write `import { noThrow } from './strokes.js'`, and take `strokes`. `entry` is in `entry.js`, which comes with `field` and `select`. Take all your parts again in one call, so that they are of one version.

@@ -34,7 +34,8 @@ The parts and the look are now in `my-page/lib/`, with a file `lock.json` that k
 <meta name="viewport" content="width=device-width">
 <title>My page</title>
 <style>
-  body { max-width: 480px; margin: 0 auto; padding: 16px }
+  body { max-width: 480px; margin: 0 auto; padding: 16px; background: #fff }
+  [data-mode="dark"] body { background: #000 }
   [data-cell] { margin-bottom: 16px }
 </style>
 <link rel="stylesheet" href="lib/look/look.css">
@@ -49,8 +50,9 @@ import { mount } from './lib/core.js';
 
 mount(document);
 
-// a part says what a person did
+// tabs and switch say what a person did with "partchange"; a slider is a native range and says "input"
 document.addEventListener('partchange', e => console.log(e.target.dataset.part, e.detail));
+document.querySelector('[data-part="slider"] input').addEventListener('input', e => console.log('slider', e.target.value));
 
 // light and dark, as the system says
 const dark = matchMedia('(prefers-color-scheme: dark)');
@@ -67,7 +69,9 @@ follow();
 - `lib/look/markup/switch.html`
 - `lib/look/markup/slider.html`
 
-The words in them are a demo. Change them: they are yours now.
+The words in them are a demo. Change them: they are yours now. The fourth file, `slider-ticks.html`, is another form of the slider, for a few fixed values. Leave it out here.
+
+The parts paint their own ground, and the page round them is yours: that is why the page above has two colours for `body`.
 
 **4. Look at it.** A browser loads no module from a file that is opened by itself, so start a server in `my-page`:
 
@@ -76,6 +80,14 @@ python3 -m http.server 8000
 ```
 
 Open `http://localhost:8000`. Tap the parts, or use Tab, the arrow keys and Space.
+
+## Is the copy as it was?
+
+```sh
+python3 ../{{name}}/ui/take.py --check lib
+```
+
+It names each file in `lib/` that somebody edited. Do not edit files there: an update does not write over them, and stops.
 
 ## Change the look
 
@@ -121,5 +133,6 @@ Open `http://localhost:8001`. Each part has a page: it is live in each look, and
 - [CHANGELOG.md](CHANGELOG.md): what is new, and what you must do
 - [BACKLOG.md](BACKLOG.md): what is missing, and what may come
 - [VERSIONS.md](VERSIONS.md): what a version number says
+- [ACCESS.md](ACCESS.md): what was tested for each part, and what was not
 - [CONTRIBUTING.md](CONTRIBUTING.md) and [SUPPORT.md](SUPPORT.md)
 - [LICENSE](LICENSE) (MIT) and [NOTICE.md](NOTICE.md): the typefaces have a licence of their own

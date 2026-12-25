@@ -53,7 +53,7 @@ class Product(unittest.TestCase):
 
     def test_only_the_library(self):
         tops = {n.split("/")[0] for n in self.files}
-        self.assertEqual(tops, {*build.TEXTS, "LICENSE", "VERSION", ".gitignore", ".gitattributes", "package.json", "package-lock.json", "design", "docs", "engines", "tokens", "ui"})
+        self.assertEqual(tops, {*build.TEXTS, "ACCESS.md", "LICENSE", "VERSION", ".gitignore", ".gitattributes", "package.json", "package-lock.json", "design", "docs", "engines", "tokens", "ui"})
         self.assertEqual({n.split("/")[2] for n in self.files if n.startswith("design/")}, set(json.loads(self.files["ui/gallery/board.json"])["concepts"]))
         self.assertFalse([n for n in self.files if re.search(r"(^|/)(fronts|tests|product)/|\.test\.|(^|/)test_", n)])
 

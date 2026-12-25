@@ -12,4 +12,4 @@
 
 **If the library stops,** your copy goes on working. It loads nothing from here, and the MIT licence lets you change it and give it on.
 
-**Before you use it for something important,** read the limits: each part has its own on its page, and the whole list of what was tested is in [Install](docs/install.md), under "Browsers" and "Access".
+**Before you use it for something important,** read the limits: each part has its own on its page, and [ACCESS.md](ACCESS.md) says for all parts what was tested. The browsers are in [Install](docs/install.md).

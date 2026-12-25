@@ -1,6 +1,6 @@
 # Versions
 
-There is one number for the whole library: parts, looks, engines and `take.py`. This is version {{version}}. Its tag is `{{tag}}`. A tag never moves.
+There is one number for the whole library: parts, looks, engines and `take.py`. This is version {{version}}. Its tag is `{{tag}}`. A tag never moves. The library is built from the folder `ui/` of [apcanario/toolkit](https://github.com/apcanario/toolkit): the commit in `ui/files.json`, and in your `lock.json` when you took a download or a tag, is a commit there.
 
 The form is [Semantic Versioning](https://semver.org/). While the first number is 0:
 
@@ -18,11 +18,12 @@ A change is a break when a page that worked must be changed after an update:
 - an option of `take.py` goes away or does another thing;
 - a colour name at the top of a `look.css` goes away or has another name;
 - a look or a part goes away;
-- a browser that worked does not work any more.
+- a browser that worked does not work any more;
+- the markup of a look is another one, so that you must copy it into your page again. `take.py` names the files.
 
-Not a break, but the changelog says it: a look is drawn in another way, or its markup is another one. Your page keeps the old markup until you copy the new one, and `take.py` names the files.
+Not a break, but the changelog says it: a look is drawn in another way and your markup stays.
 
-Not promised at all: how a part works inside, a class name in the markup of a look, a pixel, and all that is under `ui/gallery/` and `tokens/`.
+Not promised at all: how a part works inside, a class name in the markup of a look when you write CSS for it, a pixel, and all that is under `ui/gallery/` and `tokens/`.
 
 ## What you can rely on in version 0
 
