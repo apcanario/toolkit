@@ -265,7 +265,7 @@ return {  };
 const $sheet = (() => {
 // Sheet: a native modal dialog. The library opens it, names it, keeps the focus inside and gives it back.
 // Escape and a tap on the scrim take one path: requestClose(), so `cancel` comes first and the app can refuse.
-const { all, define, give, idOf, isControlled, named, partOf, send, set, within } = $core;
+const { all, define, give, idOf, isControlled, isSeen, named, partOf, send, set, within } = $core;
 
 const LIGHT = 'closedBy' in (globalThis.HTMLDialogElement?.prototype ?? {});
 // Chrome before 105, Safari before 15.6 and Firefox before 103 know the dialog and not `:modal`: matches() throws
