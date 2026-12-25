@@ -1,5 +1,6 @@
 {
   "part": "cited-answer",
+  "group": "reading",
   "source": "An app of the same person that is not public; docs/plans/i11/cases.md. New here: the name of a source for a screen reader, a target of 44 px that moves no line, the nearest mark for a finger, a mark that stays with its word",
   "drawn_in": "reading",
   "elements": { "cited-answer": "an article with an aria-label; it is the part", "text": "the text; the library writes it, or the app has it there", "mark": "optional: a number in the text, a button that the library writes; its value is the id of the source", "source": "optional: a dialog, the part sheet, in which a source opens; with none the app opens it in a way of its own", "top": "optional: its head", "heading": "optional: the name of the source", "close": "optional: closes it", "told": "optional: role=status in the sheet: that a late source is here, or did not load", "page": "optional, empty: the source" },

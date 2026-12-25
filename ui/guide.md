@@ -1,6 +1,6 @@
 # How to write the guide of a part
 
-The contract (`<part>.json`) says what a part does. The guide (`<part>.guide.json`, beside it) says when to take it, when not, and what the app must bring. A person reads it, and an agent that chooses a part. Models: `lib/parts/tabs.guide.json`, `lib/instruments/handpan.guide.json`.
+The contract (`<part>.json`) says what a part does, and in `group` where it stands: one of the groups of `lib/groups.json`, by what a person does with it and not by the folder of its files (why these: `docs/plans/ds-groups/README.md`). The guide (`<part>.guide.json`, beside it) says when to take it, when not, and what the app must bring. A person reads it, and an agent that chooses a part. Models: `lib/parts/tabs.guide.json`, `lib/instruments/handpan.guide.json`.
 
 ```
 node ui/guide-check.mjs                      # exit 0: no fault, 1: faults, 2: it could not run

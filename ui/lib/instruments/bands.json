@@ -1,5 +1,6 @@
 {
   "part": "bands",
+  "group": "music",
   "source": "https://github.com/apcanario/esc at 070c8f4, engine/main.js: buildPan() (the nine bands of the slide view and their listeners), flash(); style.css:55-57, :70",
   "elements": { "bands": "any element with an aria-label; it is the part. data-still: less motion. data-ring: how long a hit is seen, in seconds", "field": "button, one for each note, high to low: the last one is the lowest and stands at the foot. value: what the app hears (data-value on an element that is no button). aria-keyshortcuts: a key that hits it while the focus is in the part", "note, octave": "optional: the words of a field: they are its name" },
   "layout": "bands.css, the same in each look: the fields one over the other, as wide as the part, all of one height but the last, which is one and a half times as high. --bands-pad and --bands-gap: the edge and the gap, 10 px and 6 px. A field never moves, grows or shrinks",

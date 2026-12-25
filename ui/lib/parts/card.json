@@ -1,5 +1,6 @@
 {
   "part": "card",
+  "group": "layout",
   "elements": {"card": "any element; it is the part. One that acts is an a or a button (then data-part=\"button\" on it, or in it)", "title": "optional: a heading", "text": "optional", "meta": "optional: a small fact"},
   "states": {"rest": "", "when it is an a or a button": "hover, focus, pressed and disabled as button; chosen: [aria-pressed=\"true\"], [aria-current]"},
   "events": {},

@@ -50,8 +50,8 @@ function label(part) {
   set(button, 'aria-label', (part.dataset.text ?? 'Go to {name}').replace('{name}', nameOf(other)));
   write(named(part, 'to'), nameOf(other));
 }
-// the stage too: a row of groups that comes later makes it lower
-const sizes = new ResizeObserver(list => { for (const part of new Set(list.map(({ target }) => target.closest(`[data-part="${PART}"]`)))) { const way = ways.get(part); if (!way) continue; way.room = measure(part) ?? way.room; if (way.room) draw(part, way); } });
+// the stage too: a row of groups that comes later makes it lower. The balls get their places in the next frame: in the call itself WebKit says "ResizeObserver loop" as an error of the page (as in facets.js)
+const sizes = new ResizeObserver(list => requestAnimationFrame(() => { for (const part of new Set(list.map(({ target }) => target.closest(`[data-part="${PART}"]`)))) { const way = ways.get(part); if (!way) continue; way.room = measure(part) ?? way.room; if (way.room) draw(part, way); } }));
 /** The first time that a part is seen: which one is large. */
 function begin(part) {
   const two = balls(part);

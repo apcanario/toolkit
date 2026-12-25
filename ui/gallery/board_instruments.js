@@ -31,11 +31,13 @@ import { glide, sound, struck, tone, turned, wake } from './board_sound.js';
 
 const PAUSE = 300; // ms: how long what is out of view waits, as what is under the grid (board.js)
 const LOW = { strip: 100 }; // px: a part that is low has a low tile, as wide as the page
-const section = document.getElementById('instruments'), host = document.getElementById('played'), KINDS = { handpan, 'touch-pad': pad, 'harmony-pad': pad, dial, 'number-drag': dial, fader: dial, 'step-grid': grid, 'queued-switch': queue, sphere, thread, 'sphere-swap': swap, 'picked-card': card, 'filter-rail': rail, radar: turns, bloom: turns, strip: turns, 'task-cards': cards, 'role-rows': roles, facets, ladder, 'trail-reader': trail, 'find-all': finds, 'cited-answer': cited, 'line-in-place': lines, 'work-steps': steps }, FIRST = 'rose', DATA = new Map([[sphere, garden], [thread, diary], [swap, () => [beds(), kitchen()]], [card, () => cardOf(beds(), FIRST)], [rail, () => ({ sections: sectionsOf(beds()) })], [cards, week], [roles, piano], [facets, finder], [ladder, pottery], ...[trail, finds, cited, lines, steps].map(kind => [kind, null])]), filled = new WeakSet();
+// one place for all of them (#played, in the section #instruments), or one in each group that has some (.played: groups() of board_build.py)
+const places = [...document.querySelectorAll('#played, .played')], section = document.getElementById('instruments'), KINDS = { handpan, 'touch-pad': pad, 'harmony-pad': pad, dial, 'number-drag': dial, fader: dial, 'step-grid': grid, 'queued-switch': queue, sphere, thread, 'sphere-swap': swap, 'picked-card': card, 'filter-rail': rail, radar: turns, bloom: turns, strip: turns, 'task-cards': cards, 'role-rows': roles, facets, ladder, 'trail-reader': trail, 'find-all': finds, 'cited-answer': cited, 'line-in-place': lines, 'work-steps': steps }, FIRST = 'rose', DATA = new Map([[sphere, garden], [thread, diary], [swap, () => [beds(), kitchen()]], [card, () => cardOf(beds(), FIRST)], [rail, () => ({ sections: sectionsOf(beds()) })], [cards, week], [roles, piano], [facets, finder], [ladder, pottery], ...[trail, finds, cited, lines, steps].map(kind => [kind, null])]), filled = new WeakSet();
 // the parts of a book show data and make no sound: the page gives each its words one time
 Object.assign(KINDS, book.KINDS);
 const reads = name => name in book.KINDS;
-const names = Object.keys(instruments.bare).filter(name => KINDS[name]), root = host?.attachShadow({ mode: 'open' }), boxes = {};
+const placeOf = name => places.find(place => place.querySelector(`:scope > [slot="${name}"]`)), names = places.flatMap(place => [...place.querySelectorAll(':scope > .played-cap')].map(cap => cap.slot)).filter(name => KINDS[name] && instruments.bare[name]), boxes = {};
+for (const place of places) place.attachShadow({ mode: 'open' });
 // the board stands in a page that scrolls: a swipe that begins on these two is of the page
 for (const name of ['radar', 'bloom']) if (instruments.bare[name]) instruments.bare[name] = instruments.bare[name].replace('data-part=', 'data-swipe="page" data-part=');
 /** What the look draws on the instrument of a cell, by the name of the cell: two instruments can be one part. It is asked again after a change of the mode: a canvas has the old colours. */
@@ -85,7 +87,7 @@ export const isPlayed = name => names.includes(name);
 /** The tile of an instrument, with its name under it. */
 export const tileOf = name => boxes[name]?.parentElement;
 
-if (root && names.length) {
+if (names.length) {
   // each has a shadow root of its own: a look has one style sheet for each, and a class of one must not change another
   const FULL = new CSSStyleSheet();
   FULL.replaceSync('[data-cell] { height: 100%; }');
@@ -93,7 +95,7 @@ if (root && names.length) {
   const OWN = new CSSStyleSheet();
   OWN.replaceSync(':host { --ground: initial; --plate: initial; --bar: initial; --text: initial; --quiet: initial; --edge: initial; }');
   // three small ones share the place of a large one, when the page says --trio: 1 (page.css): two beside each other, and the number over the whole width. Another page (ui/docs/) has a tile for each
-  const SMALL = ['dial', 'fader', 'number-drag'], share = SMALL.every(name => names.includes(name)) && getComputedStyle(host).getPropertyValue('--trio').trim() === '1', trio = document.createElement('div');
+  const SMALL = ['dial', 'fader', 'number-drag'], share = SMALL.every(name => names.includes(name)) && getComputedStyle(placeOf('dial')).getPropertyValue('--trio').trim() === '1', trio = document.createElement('div');
   trio.style.cssText = 'display:grid;grid-template:minmax(0,1fr) 174px/repeat(2,minmax(0,1fr));gap:16px 10px;height:470px;min-width:0';
   for (const name of names) {
     const small = share && SMALL.includes(name), item = document.createElement('div'), box = document.createElement('div'), cell = document.createElement('div'), slot = document.createElement('slot');
@@ -104,6 +106,7 @@ if (root && names.length) {
     cell.innerHTML = instruments.bare[name];
     box.attachShadow({ mode: 'open' }).append(cell);
     item.append(box, slot);
+    const root = placeOf(name).shadowRoot;
     if (small && !trio.isConnected) root.append(trio);
     (small ? trio : root).append(item);
     boxes[name] = box;
@@ -130,11 +133,16 @@ if (root && names.length) {
     if (!near) { stale = true; return; }
     stale = false;
     const drawn = cells.filter(one => worn(now.theme, one.part));
-    host.dataset.mode = now.mode; // a tile gets its mode with its look: one that waits keeps both
+    for (const place of places) place.dataset.mode = now.mode; // a tile gets its mode with its look: one that waits keeps both
     // the hits of the look before end here. The question alone makes the browser work out all styles, in the middle of a change: it is asked only when somebody played
     if (drawn.some(one => one.on !== now.theme) && performance.now() - struckAt < 5000) for (const box of all) for (const a of box.shadowRoot.getAnimations()) a.cancel();
     for (const one of cells) one.box.parentElement.style.display = drawn.includes(one) ? 'grid' : 'none';
-    section.hidden = !drawn.length;
+    if (section) section.hidden = !drawn.length;
+    else for (const place of places) {
+      const none = !drawn.some(one => placeOf(one.part) === place), name = document.getElementById(place.slot.replace('played-', 'group-'));
+      place.hidden = none;
+      if ('boardPlay' in name.dataset) name.hidden = none; // the group has nothing else
+    }
     // those that a person sees change in the frame of the page. The others cost as much again, so they wait until no other change comes, or until they come into view
     // while they wait the browser leaves out what is in them: a new mode changes the greys of the page, and it would work out each node that inherits them, two screens far. Not the one that has the focus: it would lose it
     for (const one of drawn) if (inView.has(one.box)) put(one); else if (!one.box.shadowRoot.activeElement) one.cell.style.contentVisibility = 'hidden';
@@ -150,12 +158,15 @@ if (root && names.length) {
   addEventListener('resize', watch);
   after.push(show);
   // one screen before it is seen
-  new IntersectionObserver(list => { near = list.at(-1).isIntersecting || section.hidden; if (near && stale) show(); }, { rootMargin: '60% 0px' }).observe(section);
+  const close = new Set(), coming = new IntersectionObserver(list => { for (const { target, isIntersecting } of list) if (isIntersecting || target.hidden) close.add(target); else close.delete(target); near = close.size > 0; if (near && stale) show(); }, { rootMargin: '60% 0px' });
+  for (const place of section ? [section] : places) coming.observe(place);
   // a canvas that had no colours while it was out of view is drawn when it comes in
-  new IntersectionObserver(list => { if (list.at(-1).isIntersecting && !stale) for (const one of cells) if (one.on === now.theme) draw(one.cell, now.theme); }).observe(host);
+  const coloured = new IntersectionObserver(list => { for (const { target, isIntersecting } of list) if (isIntersecting && !stale) for (const one of cells) if (one.on === now.theme && placeOf(one.part) === target) draw(one.cell, now.theme); });
+  for (const place of places) coloured.observe(place);
   for (const box of all) { mount(box.shadowRoot); listen(box.shadowRoot); lock(box.shadowRoot); }
-  root.addEventListener('partchange', () => { struckAt = performance.now(); });
-  const button = document.getElementById('sound');
-  button.addEventListener('click', () => button.setAttribute('aria-pressed', sound(!sound())));
+  for (const place of places) place.shadowRoot.addEventListener('partchange', () => { struckAt = performance.now(); });
+  // one sound for the page, with a switch at each place that has parts that sound
+  const buttons = document.querySelectorAll('#sound, .sound');
+  for (const button of buttons) button.addEventListener('click', () => { const on = sound(!sound()); for (const one of buttons) one.setAttribute('aria-pressed', on); });
   for (const type of ['pointerup', 'keydown']) addEventListener(type, wake, true);
 }

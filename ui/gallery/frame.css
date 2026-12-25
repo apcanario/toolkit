@@ -21,13 +21,34 @@
 :host([data-mode="light"]) [data-cell] { color-scheme: light; }
 @media (min-width: 720px) { [data-form] { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 394px 220px 180px 266px 266px 366px; } }
 @media (min-width: 1000px) { [data-form] { grid-template: "a b c" 220px "a b d" 158px / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); } [data-form] > [data-item] { grid-area: auto; } [data-form] > :nth-child(-n+2) { grid-row: 1 / 3; } [data-form] { grid-auto-rows: 236px 266px 366px; } [data-form] > [data-item="table"] { grid-column: span 2; } }
+/* the names begin with data-board: this sheet is in the root of each part that a script puts in too, and a part or a look can use any other name (a test holds it).
+   The board by groups (board_build.py, groups()): a section for each, and in it tiles of one width. The rows are as high as their highest tile needs, and the others fill them; no size comes from what a look draws.
+   On a phone two small tiles share a row, and one that is alone has all of it */
+[data-board] { display: block; }
+[data-board-group] { display: block; }
+/* the place of the name is there before the name: the page comes in from top to bottom, and the names stand after the tiles in it */
+[data-board-name] { min-height: 82px; } [data-board-group="actions"] > [data-board-name] { min-height: 44px; }
+[data-board-tiles] { display: grid; gap: 8px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-board-tiles] > [data-item] { grid-area: auto; min-height: 230px; }
+[data-board-tiles] > :is([data-board-plain], [data-board-wide]) { grid-column: 1 / -1; }
+[data-board-tiles] > :is([data-item="text-field"], [data-item="typed-fields"], [data-item="alert"]) { min-height: 366px; } [data-board-tiles] > [data-item="fixed-fields"] { min-height: 232px; } [data-board-tiles] > [data-item="form-buttons"] { min-height: 172px; } [data-board-tiles] > [data-item="card"] { min-height: 244px; }
+[data-board-tiles] > :is([data-item="select"], [data-item="search"]) { min-height: 180px; } [data-board-tiles] > [data-item="danger"] { min-height: 236px; } [data-board-tiles] > :is([data-item="checkbox"], [data-item="link"]) { min-height: 266px; } [data-board-tiles] > [data-item="radio"] { min-height: 222px; } [data-board-tiles] > [data-item="table"] { min-height: 320px; }
+/* a layer of its own for each: when one comes to rest or gets the caret, Chromium paints a part of the tile again, one step of colour beside the rest of a gradient (esc does it for its own field). Only where nothing may move: it can set the words of a field one pixel lower */
+@media (prefers-reduced-motion: reduce) { [data-board-tiles] > :is([data-item="text-field"], [data-item="typed-fields"], [data-item="fixed-fields"], [data-item="checkbox"], [data-item="radio"]) :is(input, textarea) { will-change: transform; } }
+@media (max-width: 359px) { [data-board-tiles] { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 720px) {
+  [data-board-tiles] { gap: 12px 16px; } [data-board-tiles] > :is([data-board-plain], [data-board-wide]) { grid-column: auto; }
+  [data-board-tiles] > :is([data-item="text-field"], [data-item="typed-fields"]) { min-height: 394px; } [data-board-tiles] > [data-item="table"] { min-height: 366px; }
+}
+/* no tile is narrower than on the smallest phone, and none is a hall: a wider window has more of them in a row */
+@media (min-width: 1000px) { [data-board-tiles] { grid-template-columns: repeat(auto-fill, minmax(288px, 1fr)); } }
 @media (max-width: 359px) { [data-grid] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 230px; grid-auto-rows: 214px; } }
 @media (min-width: 720px) {
   [data-grid] { gap: 8px 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 226px repeat(3, minmax(210px, 1fr)); }
 }
 @media (min-width: 1000px) {
   [data-grid] { grid-template-areas: "button choice switch slider slider" "tabs tabs sheet disclosure pager" "field card sheet row toast"; grid-template-rows: minmax(226px, 1.1fr) minmax(204px, 1fr) minmax(204px, 1fr); grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  [data-item]:where(:not(button)) { grid-area: var(--item); }
+  [data-grid] > [data-item] { grid-area: var(--item); }
 }
 @media (min-width: 1700px) {
   [data-grid] { gap: 12px 20px; grid-template-areas: "button choice switch slider slider tabs" "sheet disclosure disclosure pager field field" "sheet card card row row toast"; grid-template-rows: minmax(226px, 1fr) minmax(214px, 1fr) minmax(214px, 1fr); grid-template-columns: repeat(6, minmax(0, 1fr)); }

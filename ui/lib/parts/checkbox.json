@@ -1,6 +1,7 @@
 {
   "part": "checkbox",
-  "group": "form",
+  "group": "inputs",
+  "tile": "form",
   "elements": {"set": "a fieldset; it is the part. For one box alone any element", "label": "optional: the legend, for two boxes or more", "item": "a label: it holds the box and its words, and all of it can be tapped", "box": "an input of the type checkbox. One with data-all leads the others", "words": "the name of the box"},
   "states": {"rest": "", "on": "input:checked", "some of them": "input:indeterminate", "hover": "item:hover", "focus": "input:focus-visible", "pressed": "item:active", "disabled": "input:disabled"},
   "events": {"change": "native", "partchange": "{on}, after a tap on the leader and before the others turn. preventDefault() leaves them as they are"},

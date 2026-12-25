@@ -1,5 +1,6 @@
 {
   "part": "strip",
+  "group": "music",
   "source": "https://github.com/apcanario/rdr at db0bd61: screen.js:141-147 (the ruler, the taller marks of the chord, a mark for each voice). Of the library: the words, and the data",
   "elements": { "strip": "any element with an aria-label; it is the part", "notes": "a list, one item for each note, with a name of the app in it (\"Voice 1\")", "note": "in an item: the library writes the name of the note that it has now", "entry": "optional: the li of a note, for a page that dresses the part. data-other on it: a note of another kind, as the bass; a look draws it in another form" },
   "layout": "strip.css, the same in each look: 28 px high, low is left, high is right, 10 px stay free at both ends, and the ruler goes 3 steps past the lowest and the highest. Nobody can touch it: a finger on it scrolls the page",

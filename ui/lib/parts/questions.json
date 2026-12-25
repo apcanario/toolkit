@@ -1,5 +1,6 @@
 {
   "part": "questions",
+  "group": "reading",
   "source": "https://github.com/apcanario/learning at 9daef92: kit/mdcourse.py, ol.quiz with a details for each answer",
   "elements": {"questions": "an ol; it is the part", "question": "li: the words of the question, then its answer", "answer": "a native details. With data-part=\"disclosure\" on it the app hears each one that opens", "summary": "says what opens: \"Answer\" or \"Model answer\"", "body": "the answer"},
   "with": ["disclosure: the answer, when the app counts or refuses"],

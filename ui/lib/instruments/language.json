@@ -1,5 +1,6 @@
 {
   "part": "language",
+  "group": "inputs",
   "source": "wado-ryu site/index.html, LanguageToggle and setLang at 5b5b03a: one tap, and the page is in the other language with no new load. New here: each language by its own name, lang and dir of the page, the line that stays, the words for a screen reader, words that come later, keys",
   "drawn_in": "book",
   "elements": {"language": "any element; it is the part", "bar": "what holds the switch", "choices": "empty: a button for each language", "said": "role=status: heard and not seen", "page": "optional: only this changes, and it scrolls under the switch. Without it the whole page changes; for a switch in a shadow root, all that is in that root, and its host has the lang", "data": "optional: script type=application/json with what fill() takes"},

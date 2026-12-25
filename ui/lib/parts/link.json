@@ -1,6 +1,7 @@
 {
   "part": "link",
-  "group": "form",
+  "group": "navigation",
+  "tile": "form",
   "elements": {"link": "an a with an href; it is the part", "text": "optional: a line of text with a link in it", "group": "optional: what holds them"},
   "states": {"rest": "", "hover": ":hover", "focus": ":focus-visible", "pressed": ":active", "visited": ":visited, [data-visited]", "leaves the site": "[rel~=\"external\"]"},
   "events": {"click": "native"},

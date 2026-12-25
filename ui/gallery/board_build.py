@@ -9,7 +9,7 @@ and of ui/concepts/ (invented: no app has it).
 Needs Python 3.11 and Node (tokens/build.mjs prints the tokens). A new folder in one of the two appears with no change here;
 board.json says the order of the looks, of the concepts and of the parts. Both forms write records.json: the sizes of the files, and the last swap test (out/swap.json).
 
-A site with a frame of its own calls the functions: `read()`, then `write_files()`, `grid()`, `form()`, `switches()`, `captions()`, `dots()`, `data()`.
+A site with a frame of its own calls the functions: `read()`, then `write_files()`, `groups()` (all parts, by their groups) or, as before there were groups, `grid()`, `form()` and `instruments()`; `switches()`, `captions()`, `dots()`, `data()`.
 """
 import argparse
 import base64
@@ -36,6 +36,7 @@ SHEETS = ("components.css", "plain.css")  # what a look draws: its parts, and th
 FORM_FROM = "/*form*/"  # in the CSS of a look: from here on only the group "Form" needs it, and board.js gives it to no other root
 FINGER, HANDS = '<i data-el="finger"></i>', 4  # how many fingers a pad of the board takes: the part leaves it to the app
 BOOK = "book"  # the file in which a look draws the glossary, the picture dictionary, the film and the language switch: it can have a typeface of its own
+SOUNDS = {"handpan", "touch-pad", "dial", "step-grid", "radar", "bloom", "strip"}  # the parts that the board gives a sound (board_instruments.js): their groups have the switch
 PLAYGROUND = "Playground"  # the name of the second group of switches is this and " systems"; a phone shows this alone
 PUSHED = "A playground system: the same library, pushed further."  # under the grid of a concept
 
@@ -201,11 +202,11 @@ def read(ui: Path = UI, check: bool = True) -> Board:
         own = {n: ui / "lib" / "parts" / f"{n}.html" for n in words if n not in tiles}
         board.form = {n: {"bare": tiles.get(n) or own[n].read_text("utf-8").strip(), "word": word, "part": n in own} for n, word in words.items()}
         board.lib = small("\n".join([board.lib, *(f.read_text("utf-8") for n in own if (f := ui / "lib" / f"{n}.css").exists())]))
-    board.records = records(board)
     if names := order.get("instruments"):
         lib = ui / "lib" / "instruments"
         board.played = {n: re.sub(r"\s*\n\s*", "", (lib / f"{n}.html").read_text("utf-8")).replace(FINGER, FINGER * HANDS) for n in names}
         board.played_css = small("\n".join(p.read_text("utf-8") for p in [lib / "instruments.css", lib / "finder.css", *(lib / f"{n}.css" for n in dict.fromkeys(m for name in names for m in (name, *parts_of(ui, name))))] if p.exists()))
+    board.records = records(board)
     return board
 
 
@@ -216,7 +217,7 @@ def records(board: Board) -> dict:
     kept, fresh = board.ui / "gallery" / "records.json", board.ui / "gallery" / "out" / "swap.json"
     swap = json.loads(fresh.read_text("utf-8")) if fresh.exists() else json.loads(kept.read_text("utf-8")).get("swap") if kept.exists() else None
     return {
-        "looks": len(board.looks), "parts": len(board.bare) + sum(f["part"] for f in board.form.values()), "libraries": 1,
+        "looks": len(board.looks), "shown": len({*board.bare, *(p for n in board.played for p in parts_of(board.ui, n)), *(n for n, f in board.form.items() if f["part"])}), "parts": len(board.bare) + sum(f["part"] for f in board.form.values()), "libraries": 1,
         "library": {"lines": sum(len(p.read_text("utf-8").splitlines()) for p in lib), "kB": size(lib)},
         "fronts": {n: {"kB": size([*(f for n in SHEETS if (f := k.folder / n).exists()), k.folder / "design" / "tokens.css", *(k.folder / "markup").glob("*.html")]),
                        "fonts_kB": size((k.folder / "fonts").glob("*.woff2"))} for n, k in board.looks.items() if (k.folder / "design" / "tokens.css").exists()},
@@ -267,6 +268,56 @@ def instruments(board: Board) -> str:
             f'<div id="played">{"".join(f"""<h3 class="played-cap" slot="{n}">{n.replace("-", " ").capitalize()}</h3>""" for n in board.played)}</div></section>')
 
 
+def standing(board: Board) -> list:
+    """[(group, its name, its tiles, its instruments)] in the order of lib/groups.json. In a group: the parts from A to Z, and the tiles of one part in the order of board.json."""
+    names = json.loads((board.ui / "lib" / "groups.json").read_text("utf-8"))
+    first = lambda html: re.search(r'data-part="([\w-]+)"', html)[1]
+    group = lambda part: next(json.loads(f.read_text("utf-8"))["group"] for d in ("parts", "instruments") if (f := board.ui / "lib" / d / f"{part}.json").exists())
+    of = {n: n if n in board.bare else first(board.form[n]["bare"]) for n in (*board.bare, *board.form)} | {n: parts_of(board.ui, n)[0] for n in board.played}
+    at = {n: group(part) for n, part in of.items()}
+    some = lambda g, all_: sorted((n for n in all_ if at[n] == g), key=lambda n: of[n])  # sorted() keeps the order of equals
+    return [(g, name, tiles, played) for g, name in names.items() if (tiles := some(g, [*board.bare, *board.form])) or some(g, board.played) for played in [some(g, board.played)]]
+
+
+def jumps(board: Board, play: bool = True) -> str:
+    """A way to each group of the page. play as in groups()."""
+    return '<nav id="jumps" aria-label="Groups">' + "".join(f'<a href="#group-{g}"{"" if tiles else " data-board-play"}>{escape(name)}</a>' for g, name, tiles, _ in standing(board) if tiles or play) + "</nav>"
+
+
+def sound() -> str:
+    """The one sound of the page, in each place that has a switch for it."""
+    return f'<button class="sound" type="button" aria-pressed="false">Sound</button>'
+
+
+def groups(board: Board, look: Look, styles: str, tag: str = "main", play: bool = True) -> str:
+    """All parts of the board, a section for each group: its tiles, dressed as in grid(), and then the parts that board_instruments.js puts in (.played). One shadow root holds the sections; the names stand in the page.
+    play=False: a page with no script for those parts. A group with nothing else is not there then."""
+    out, names = "", ""
+    for g, name, tiles, played in standing(board):
+        played = played if play else []
+        if not tiles and not played:
+            continue
+        # on a phone a small tile is half of a row: the last one of an odd number in a row has the whole of it
+        wide, run = set(), []
+        for n in [*tiles, None]:
+            if n in board.bare:
+                run.append(n)
+            else:
+                wide |= {run[-1]} if len(run) % 2 else set()
+                run = []
+        cells = "".join(f'<div data-item="{n}"{" data-board-plain" if n in board.form else " data-board-wide" if n in wide else ""}{"" if n in look.markup else " style=" + chr(34) + "display:none" + chr(34)}><div data-cell="{n}">'
+                        f'{board_still.dress(board.bare[n] if n in board.bare else board.form[n]["bare"], look.markup.get(n, ""))}</div><slot name="{n}"></slot></div>' for n in tiles)
+        out += f'<section data-board-group="{g}"{"" if tiles else " data-board-play"} ><div data-board-name><slot name="name-{g}"></slot></div>{f"<div data-board-tiles>{cells}</div>" if tiles else ""}{f"""<slot name="played-{g}"></slot>""" if played else ""}</section>'
+        loud = any(SOUNDS & set(parts_of(board.ui, n)[:1]) for n in played)
+        names += f'<div class="group" id="group-{g}" slot="name-{g}"{"" if tiles else " data-board-play"}><h2>{escape(name)}</h2>{sound() if loud else ""}</div>'
+        for n in tiles:
+            word = board.form[n]["word"] if n in board.form else n.capitalize()
+            names += f'<h3 class="cap" slot="{n}">{escape(word)}' + (f"<noscript><b>{NEEDS}</b></noscript>" if n in ("sheet", "toast") else "") + "</h3>"
+        if played:
+            names += f'<div class="played" slot="played-{g}">' + "".join(f'<h3 class="played-cap" slot="{n}">{n.replace("-", " ").capitalize()}</h3>' for n in played) + "</div>"
+    return f'<{tag} id="grid" data-groups data-mode="{look.mode}"><template shadowrootmode="open">{styles}<div data-board>{out}</div></template>{names}</{tag}>'
+
+
 def drawings(look: Look) -> str:
     """The scripts of a look, one for each instrument, as one classic script. board_instruments.js finds them at globalThis.switchboardLooks[look][instrument]."""
     own = ", ".join(f"{json.dumps(n)}: (() => {{\n{re.sub(r'^export ', '', p['js'], flags=re.M)}return look;\n}})()" for n, p in look.played.items() if p["js"])
@@ -305,7 +356,8 @@ def switches(board: Board, current: str = "", href=None) -> str:
             return f'<a class="switch" href="{href(k.name)}" data-value="{k.name}"{" aria-current=" + chr(34) + "page" + chr(34) if k.name == current else ""}>{inner}</a>'
         return f'<button class="switch" type="button" data-el="item" value="{k.name}">{inner}</button>'
     each = [(k.invented, one(i, k)) for i, k in enumerate(board.looks.values(), 1)]
-    groups = f'<div class="looks" role="group" aria-label="Apps">{"".join(s for invented, s in each if not invented)}</div>'
+    apps = "".join(s for invented, s in each if not invented)
+    groups = f'<div class="looks" role="group" aria-label="Apps">{apps}</div>' if apps else ""  # a copy can have the looks to take alone
     if any(k.invented for k in board.looks.values()):
         groups += f'<div class="looks" role="group" aria-label="{PLAYGROUND} systems"><span id="playground">{PLAYGROUND}<span> systems</span></span>{"".join(s for invented, s in each if invented)}</div>'
     return (f'<div id="themes"{"" if href else " data-part=" + chr(34) + "choice" + chr(34)} aria-label="Look">{groups}</div>'
@@ -370,7 +422,7 @@ def foundations(look: Look) -> dict:
 def under(board: Board, look: Look) -> str:
     """What the toolkit's own page has under the grid: the foundations of the look, and the records."""
     r = board.records
-    rows = [("Library", f"{r['parts']} parts, {r['library']['lines']} lines, {r['library']['kB']} kB")]
+    rows = [("Library", f"{r['parts']} native parts, {r['library']['lines']} lines, {r['library']['kB']} kB")]
     if own := r["fronts"].get(look.name):
         rows.append((look.word, f"{own['kB']} kB of styles and markup, {own['fonts_kB']} kB of fonts"))
     if swap := r.get("swap"):
@@ -383,7 +435,7 @@ def under(board: Board, look: Look) -> str:
 # ---- the forms -------------------------------------------------------------------------------------------------------------------------------
 
 def filled(board: Board, fill: dict) -> str:
-    fill = {"looks": str(board.records["looks"]), "parts": str(board.records["parts"]), "libraries": str(board.records["libraries"]), **fill}
+    fill = {"looks": str(board.records["looks"]), "parts": str(board.records["shown"]), "libraries": str(board.records["libraries"]), **fill}
     return re.sub(r"\{(%s)\}" % "|".join(fill), lambda m: fill[m[1]], (board.ui / "gallery" / "board.template").read_text("utf-8"))
 
 
@@ -398,8 +450,7 @@ def one_file(board: Board) -> str:
         "mode": first.mode, "title": "Systems switchboard", "back": "",
         "head": "<style>\n" + page_css(board) + "\n" + "\n".join(inside(k) for k in board.looks.values()) + "\n</style>",
         "bar": switches(board) + "<noscript>The switches need JavaScript.</noscript>",
-        "grid": grid(board, first, styles + BEGIN), "form": form(board, first, styles + BEGIN),
-        "under": below[first.name], "instruments": instruments(board), "seed": seed(board),
+        "jumps": jumps(board), "groups": groups(board, first, styles + BEGIN), "sound": sound(), "under": below[first.name], "seed": seed(board),
         "script": "".join(f"<script>\n{front_script(k)}\n</script>\n" for k in board.looks.values() if k.front) + "".join(f"<script>\n{drawings(k)}\n</script>\n" for k in board.looks.values() if k.played) + f'<script type="application/json" id="fronts">{data(board, True, below)}</script>\n<script>\n{script(board)}\n</script>',
     })
 
@@ -453,8 +504,7 @@ def write_site(board: Board, out: Path) -> None:
             "back": f'<a href="{up}?theme={name}">All looks</a>' if name else "",
             "head": link(f"{up}page.css") + link(f"{own}page.css"),
             "bar": switches(board, k.name if name else "", lambda n, up=up: f"{up}{n}/"),
-            "grid": grid(board, k, styles + BEGIN), "form": form(board, k, styles + BEGIN),
-            "under": below[k.name], "instruments": "" if name else instruments(board), "seed": "" if name else seed(board),
+            "jumps": jumps(board, not name), "groups": groups(board, k, styles + BEGIN, play=not name), "sound": "" if name else sound(), "under": below[k.name], "seed": "" if name else seed(board),
             "script": (f'<script src="front.js" defer></script>' if k.front else "") + f'<script src="{up}parts.js" defer></script>' if name else f'<script type="application/json" id="fronts">{data(board)}</script>\n<script src="files.js" defer></script>\n<script src="board.js" defer></script>',
         }), "utf-8")
 

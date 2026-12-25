@@ -1,5 +1,6 @@
 {
   "part": "switch",
+  "group": "inputs",
   "elements": {"switch": "a button; it is the part, named by its words or aria-label"},
   "states": {"off": "[aria-checked=\"false\"]", "on": "[aria-checked=\"true\"]", "hover": ":hover", "focus": ":focus-visible", "pressed": ":active", "disabled": ":disabled, [aria-disabled=\"true\"]"},
   "events": {"click": "native", "partchange": "{on}, before the change. preventDefault() leaves the state to the app"},

@@ -84,7 +84,7 @@ export function contract(lib = LIB) {
   parts.push(...Object.keys(BESIDE).filter(p => !parts.includes(p) && existsSync(join(lib, placeOf(p), `${p}.html`))));
   for (const part of parts) {
     const own = JSON.parse(readFileSync(join(lib, placeOf(part), `${partOf(part)}.json`), 'utf8')), states = Object.keys(own.states);
-    if ((own.group === 'form') !== (part in PLAIN)) faults.push({ look: 'lib', part, rule: 'contract', reason: 'a part of a form has "group": "form" in its contract, and the height of its tile in PLAIN of front-check.mjs: one of the two is missing' });
+    if ((own.tile === 'form') !== (part in PLAIN)) faults.push({ look: 'lib', part, rule: 'contract', reason: 'a part of a form has "tile": "form" in its contract, and the height of its tile in PLAIN of front-check.mjs: one of the two is missing' });
     for (const s of states) if (!statesOf(part).includes(s)) faults.push({ look: 'lib', part, state: s, rule: 'contract', reason: 'front-check.mjs does not know this state: add it to HANDLED and to TAKES in front-check-page.js' });
   }
   for (const part of parts) {

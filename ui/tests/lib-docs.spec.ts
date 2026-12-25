@@ -259,10 +259,34 @@ test('the search finds each part by its name and by each need of its guide', asy
   await expect(page).toHaveURL(/parts\/handpan\.html/);
 });
 
+test('each part stands one time in the menu, under the group of its contract, and in the same order on the first page, in the needs and in the search', async ({ page }) => {
+  const names = json(fileURLToPath(new URL('../lib/groups.json', import.meta.url))) as Record<string, string>, word = (n: string) => n[0].toUpperCase() + n.slice(1).replaceAll('-', ' ');
+  const want = Object.entries(names).map(([g, name]) => [name, ...PARTS.filter(p => json(join(LIB, p.folder, `${p.part}.json`)).group === g).map(p => word(p.part)).sort()]);
+  const under = (of: string, head: string, item: string) => page.locator(of).evaluate((root, [head, item]) => { const out: string[][] = []; for (const e of root.querySelectorAll(`${head}, ${item}`)) if (e.matches(head)) out.push([e.textContent!]); else out.at(-1)?.push(e.textContent!); return out; }, [head, item]);
+  await page.setViewportSize({ width: 1280, height: 900 }); await page.goto(SITE);
+  expect(await under('.side', 'h2', ':scope > ul > li > a')).toEqual(want);
+  expect(await under('.lists', 'h2', '.name a')).toEqual(want);
+  // the name of a group stays at the head of the menu while its parts go by
+  expect(await page.locator('.side').evaluate(async side => { side.scrollTop = 700; await new Promise(requestAnimationFrame); const at = side.getBoundingClientRect(), e = document.elementFromPoint(at.left + 40, at.top + 20); return e?.localName; })).toBe('h2');
+  await page.locator('.top .find').click();
+  await expect(page.locator('#results .of')).toHaveCount(want.length);
+  expect(await under('#results', '.of', 'a')).toEqual(want);
+  await page.locator('#query').fill('dial');
+  await expect(page.locator('#results li').first()).toContainText('Inputs and selection');
+  await page.goto(`${SITE}which.html`);
+  expect((await under('main', 'h2', '.needs > h3')).slice(0, want.length)).toEqual(want);
+  // the way to a group, on a phone too
+  await page.setViewportSize({ width: 390, height: 844 }); await page.goto(`${SITE}parts/dial.html`);
+  await page.locator('.in a').click();
+  await expect(page.getByRole('heading', { name: 'Inputs and selection' })).toBeInViewport();
+  await page.locator('.jumps').getByText('Music').click();
+  await expect(page.getByRole('heading', { name: 'Music' })).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
 test('the search knows the names that other kits and people have for a part', async ({ page }) => {
   await page.goto(SITE); await page.locator('.thumb').getByText('Search').click();
   const missed: string[] = [];
-  for (const [word, part] of [['toc', 'contents'], ['lightbox', 'gallery'], ['carousel', 'gallery'], ['burger', 'drawer'], ['hamburger menu', 'drawer'], ['sidebar', 'drawer'], ['accordion', 'disclosure'], ['collapse', 'disclosure'], ['modal', 'sheet'], ['dialog', 'sheet'], ['snackbar', 'toast'], ['toggle', 'switch'], ['dropdown', 'select'], ['pagination', 'pager'], ['dark mode', 'theme'], ['clipboard', 'copy'], ['faq', 'questions'], ['combobox', 'search'], ['segmented control', 'choice'], ['knob', 'dial']]) {
+  for (const [word, part] of [['toc', 'contents'], ['lightbox', 'gallery'], ['carousel', 'gallery'], ['burger', 'drawer'], ['hamburger menu', 'drawer'], ['sidebar', 'drawer'], ['accordion', 'disclosure'], ['collapse', 'disclosure'], ['modal', 'sheet'], ['dialog', 'sheet'], ['snackbar', 'toast'], ['toggle', 'switch'], ['dropdown', 'select'], ['pagination', 'pager'], ['dark mode', 'theme'], ['clipboard', 'copy'], ['faq', 'questions'], ['combobox', 'search'], ['segmented control', 'choice'], ['knob', 'dial'], ['steps of a process', 'ladder'], ['stepper', 'ladder'], ['wizard', 'ladder'], ['terms', 'glossary'], ['fader', 'dial'], ['volume', 'slider']]) {
     await page.locator('#query').fill(word); await expect(page.locator('#count')).not.toHaveText('');
     if (!(await page.locator('#results a').evaluateAll(all => all.slice(0, 3).map(a => a.getAttribute('href')))).some(to => to?.endsWith(`parts/${part}.html`))) missed.push(`${word}: ${part}`);
   }

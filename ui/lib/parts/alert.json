@@ -1,6 +1,7 @@
 {
   "part": "alert",
-  "group": "form",
+  "group": "feedback",
+  "tile": "form",
   "elements": {"alert": "any element; it is the part, with data-kind", "title": "what happened, in two to four words: it says the kind with no colour and no sign", "text": "optional: what a person can do now", "group": "optional: what holds them"},
   "states": {"information": "[data-kind=\"info\"]", "success": "[data-kind=\"success\"]", "warning": "[data-kind=\"warning\"]", "fault": "[data-kind=\"fault\"]"},
   "events": {},

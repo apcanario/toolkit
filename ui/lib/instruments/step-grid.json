@@ -1,5 +1,6 @@
 {
   "part": "step-grid",
+  "group": "music",
   "source": "https://github.com/apcanario/groovebox at 762b969: src/ui/tabs/InstrumentTab.tsx:193 (DrumBeat: a tap turns a step, the mark of the step that plays), src/ui/tabs/DeskPads.tsx:70 (DeskGrid: rows with their names). Of the library: the stroke that draws over many, the arrows, one tab stop, the names",
   "elements": { "step-grid": "any element; it is the part. aria-label: its name. data-beat: how many steps are one beat, 4 when it is not there; a week is 5, so the weekend stands apart. data-text: the name of a step for a screen reader, \"{row}, step {step}\". data-names=\"over\": the name of a row stands over it and not at its left", "row": "one row; data-value, for the app", "name": "in the row: its name", "step": "in the row: a native button. aria-pressed is its state. Its words are of the app: the number of the beat, a day, or none. data-name: its name for {step}, when it is not its number (\"Monday\")" },
   "layout": "step-grid.css, the same in each look: a step is 44 px or more each way, and no hole is between two of them. When not all fit in one line, a row has two lines of one length, or four, each of whole beats. A look draws in a step: --step-wide and --step-high are its size",

@@ -1,5 +1,6 @@
 {
   "part": "long-press",
+  "group": "actions",
   "source": "https://github.com/apcanario/ram at 95a79eb: www/js/app.js:97 (longPress). Of the library: the key, and one press at a time",
   "elements": { "held": "any element that can take the focus, with data-part=\"long-press\", or with data-hold when it is another part already, as a tick row. The number in data-hold is the time in ms; with none it is 500" },
   "states": { "rest": "", "pressed": ":active", "focus": ":focus-visible", "disabled": ":disabled, [aria-disabled=\"true\"]: no hold" },

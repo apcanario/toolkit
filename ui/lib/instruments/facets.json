@@ -1,5 +1,6 @@
 {
   "part": "facets",
+  "group": "inputs",
   "source": "wado-ryu site/index.html, KumiteDrillsLibrary, FilterPill and FilterSummaryPill at 5b5b03a: the groups with a count at each choice, what is on as chips, clear all, how many are left. New here: several choices in a group, a search, the sheet, the place beside the list, a choice that leads to nothing says so, the state for an address, keys",
   "drawn_in": "tasks",
   "elements": { "facets": "any element with an aria-label; it is the part. data-wide-from: from how many px the groups stand beside the list, 680 when it is not there", "bar": "the line over the list", "opener": "the button of the sheet; the library names it and opens the sheet", "left": "role=status: how many are left", "told": "role=status in the sheet: the same words, for a screen reader alone", "chips": "empty: what is on, and clear all", "side": "optional, empty: here the groups stand in a wide place", "results": "the app's own list", "sheet": "a dialog, the part sheet: the groups in a narrow place", "top": "its head", "heading": "the name of the sheet", "clear": "clear all, in the sheet", "groups": "empty: the library writes the groups in it", "foot": "its foot", "close": "closes the sheet, and says how many it will show", "data": "optional: script type=application/json with what fill() takes" },

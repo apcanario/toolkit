@@ -128,10 +128,10 @@ test('install.md, the instrument: a hit is heard and drawn', async ({ page }) =>
 test('install.md: each name on the page is there, and the versions of the browsers are those of the table', () => {
   // the lists of names come from the data: the page as build.py fills it
   const PAGE = execFileSync('python3', ['-c', 'import sys\nfrom pathlib import Path\nsys.path.insert(0, sys.argv[1] + "docs")\nimport build\nlib = build.Library(Path(sys.argv[1]))\nprint(build.filled(lib, lib.pages["install"]))', UI], { encoding: 'utf8' });
-  const has = (folder: string, end: string) => readdirSync(`${UI}lib/${folder}`).filter(n => n.endsWith(end)).map(n => n.slice(0, -end.length)), names = (line: string) => [...PAGE.match(new RegExp(`^${line}: (.*)$`, 'm'))![1].matchAll(/`([\w-]+)`/g)].map(m => m[1]);
-  expect(names('Standard parts').length).toBeGreaterThan(30);
-  expect(names('Standard parts').filter(n => !has('parts', '.json').includes(n))).toEqual([]);
-  expect(names('Instruments').filter(n => !has('instruments', '.json').includes(n))).toEqual([]);
+  const has = (folder: string, end: string) => readdirSync(`${UI}lib/${folder}`).filter(n => n.endsWith(end)).map(n => n.slice(0, -end.length)), names = (line: string) => [...PAGE.match(new RegExp(`^(?:- \\*\\*)?${line}(?:\\*\\*)?: (.*)$`, 'm'))![1].matchAll(/`([\w-]+)`/g)].map(m => m[1]);
+  const parts = Object.values(JSON.parse(readFileSync(`${UI}lib/groups.json`, 'utf8')) as Record<string, string>).flatMap(names);
+  expect(parts.length).toBeGreaterThan(60);
+  expect(parts.filter(n => ![...has('parts', '.json'), ...has('instruments', '.json')].includes(n))).toEqual([]);
   expect(names('Looks to take').sort()).toEqual(LOOKS.filter(l => PAGE.includes(`\`${l}\``)).sort());
   const { groups } = JSON.parse(readFileSync(`${UI}docs/data/browsers.json`, 'utf8')), most = (rows: any[]) => ['chrome', 'firefox', 'safari'].map(b => String(Math.max(...rows.map(g => +g.least[b].version))));
   const row = (start: string) => PAGE.split('\n').find(l => l.startsWith(`| ${start}`))!.split('|').slice(2, 5).map(c => c.trim()), of = (...n: string[]) => groups.filter((g: any) => n.some(x => g.name.startsWith(x)));

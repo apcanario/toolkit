@@ -1,5 +1,6 @@
 {
   "part": "sheet",
+  "group": "layout",
   "elements": { "sheet": "a native dialog with an id; it is the part", "heading": "h1 to h3: it names the sheet", "close": "a button, 1 or more", "body": "scrolls" },
   "opener": "any element with data-opens=\"<id>\"",
   "states": { "closed": ":not([open])", "open": ":modal", "opening": "@starting-style", "closing": "transition-behavior: allow-discrete" },

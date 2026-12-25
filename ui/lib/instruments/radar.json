@@ -1,5 +1,6 @@
 {
   "part": "radar",
+  "group": "music",
   "source": "https://github.com/apcanario/rdr at db0bd61: main.js:153 (a tap takes the nearest mark, the middle does nothing), screen.js:91-140 (the places; a hit that dies with its note). Of the library: the keys, the names, one tab stop, and the data",
   "elements": { "radar": "any element with an aria-label; it is the part. data-swipe=\"page\": it stands in a page that scrolls, so a swipe is of the page (gestures)", "surface": "where a finger taps. It is the whole part and lies over what a look draws. A finger on it does not scroll the page; with data-swipe=\"page\" it does", "mark": "a native button for each place on the rim, from the top round to the right, as many as the app wants. aria-pressed is its state, and its name is of the app. value: what the app hears; its number when there is none" },
   "layout": "radar.css, the same in each look: a square in the middle of the part, with the smaller side of it. The outer ring is at .4 of the side, ring i of n at (i + 1) / n of that, the marks at .465. A target never moves. A look draws beside the marks, for example on a canvas with aria-hidden=\"true\" under the surface, or on the marks themselves",

@@ -1,5 +1,6 @@
 {
   "part": "glossary",
+  "group": "reading",
   "source": "wado-ryu site/index.html, GlossaryView at 5b5b03a: the groups, the search in a term and its meaning, how many there are, the words when nothing is found. New here: the search in view, a jump that hides nothing, A to Z, the reading, marks, a word with a hyphen or with a space too few, the place that stays, keys",
   "drawn_in": "book",
   "elements": {"glossary": "any element with data-finder and an aria-label; it is the part", "box": "what holds head and list", "head": "what stays when the list scrolls. In a page that scrolls it stays at --finder-top, for a bar of the site", "find": "the field with its sign and its button", "search": "an input: the search", "empty": "the button in the field that makes it empty", "left": "role=status: how many there are, how many a search found, or that it found nothing", "order": "empty: groups or letters. Away when there are no groups", "strip": "empty: the name of each section, to go there", "list": "empty: the sections with their terms", "data": "optional: script type=application/json with what fill() takes"},

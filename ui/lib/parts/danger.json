@@ -1,6 +1,7 @@
 {
   "part": "danger",
-  "group": "form",
+  "group": "actions",
+  "tile": "form",
   "elements": {"danger": "any element; it is the part", "text": "optional: what goes away, and if it can come back. Without it the button stands alone", "keep": "optional: a button, the way back. It comes first", "act": "a button with a verb and the thing: \"Delete 3 recordings\""},
   "order": {"keep, act": "as one reads: the way back first, the act last"},
   "states": {"rest": "", "of keep and act": "hover, focus, pressed, disabled and busy as button"},

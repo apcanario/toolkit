@@ -1,5 +1,6 @@
 {
   "part": "ladder",
+  "group": "feedback",
   "source": "wado-ryu site/index.html, ExamListView and ExamDetailView at 5b5b03a: the grades in their order with the bar of the belts, and a page with what one grade asks. New here: where one stands, what the next one asks is seen at once, a stage opens in its place, the way to the one before and after, the state in form and word",
   "drawn_in": "tasks",
   "elements": { "ladder": "any element with an aria-label; it is the part. data-address: the first word of the address of a stage; the head of the stage has it as its id", "scroll": "what scrolls when the part stands in a box with a height", "here": "optional, empty: where one stands and what the next one asks", "stages": "empty: the library writes the stages in it", "data": "optional: script type=application/json with what fill() takes" },

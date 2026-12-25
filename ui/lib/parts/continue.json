@@ -1,5 +1,6 @@
 {
   "part": "continue",
+  "group": "navigation",
   "source": "https://github.com/apcanario/learning at 9daef92: kit/shell.js:247 to :260 (updateContinue)",
   "elements": {"continue": "any element round the links; it is the part", "link": "an a: back to the last page", "say": "optional: in a link, \"Continue\" or \"Begin\"", "words": "optional: in the link, the name of that page", "start": "optional: an a to begin, seen only when there is no last page", "first": "optional: in the way to begin, the name of the first page"},
   "states": {"a place": "start[hidden]", "no place yet": "link[hidden]", "hover": ":hover", "focus": ":focus-visible", "pressed": ":active"},

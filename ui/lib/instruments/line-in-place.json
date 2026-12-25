@@ -1,5 +1,6 @@
 {
   "part": "line-in-place",
+  "group": "lists",
   "source": "An app of the same person that is not public; docs/plans/i11/cases.md. New here: the found line stays under the eye, a line at its side and not a colour alone, what a screen reader hears",
   "drawn_in": "reading",
   "elements": { "line-in-place": "a section with an aria-label; it is the part", "scroll": "what scrolls when the part stands in a box with a height", "lines": "empty: the library writes the lines in it", "told": "role=status: how many came", "trouble": "empty: more did not come, for the eye", "more": "the button for more, with the words of the app", "line": "optional: a line, written by the library" },

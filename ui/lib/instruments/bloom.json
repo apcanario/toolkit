@@ -1,5 +1,6 @@
 {
   "part": "bloom",
+  "group": "music",
   "source": "https://github.com/apcanario/rdr at db0bd61: main.js:156 (the tap), screen.js:37-78 (six stages across, the playhead in the middle, a line within 14 px, played and to come). Of the library: the two ranges, the keys, the words, and the data",
   "elements": { "bloom": "any element with an aria-label; it is the part. data-swipe=\"page\": it stands in a page that scrolls, so a swipe is of the page (gestures)", "surface": "where a finger taps. It is the whole part and lies over what a look draws. A finger on it does not scroll the page; with data-swipe=\"page\" it does", "stage, line": "input type=range with an aria-label: the stage and the line that are picked. They count from 1, and 0 is none. The library writes min, max and value. data-text: the words, with {value} and {max} in them; data-none: the word for 0" },
   "layout": "bloom.css, the same in each look: time goes from left to right and height from the foot up. The playhead is in the middle, six stages are across, and .08 of the height stays free over and under the lines. What moves is the drawing: the target is the surface, and it never moves",
