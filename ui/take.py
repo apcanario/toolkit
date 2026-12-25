@@ -277,7 +277,8 @@ def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
         pages, rest = apart(in_page(sheet))
         css += pages + begun(rest, f'div:where([data-cell="{form}"])').strip() + "\n"
     out["look/look.css"] = css.encode()
-    out.update({f"look/{n[len(home) + 1:]}": source.read(n) for n in sorted(source.there) if n.startswith((f"{home}/fonts/", f"{home}/LICENSE"))})
+    # front.js draws what CSS cannot (the posters of rstr), and imports the other two. The markup has one drawing already, so a page works without it
+    out.update({f"look/{n[len(home) + 1:]}": source.read(n) for n in sorted(source.there) if n.startswith((f"{home}/fonts/", f"{home}/LICENSE")) or n in {f"{home}/{f}.js" for f in ("front", "random", "letters")}})
     return out
 
 

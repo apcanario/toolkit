@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 UI = Path(__file__).resolve().parent
@@ -49,6 +50,8 @@ class Product(unittest.TestCase):
         if any(p.returncode for p in two):
             raise AssertionError("\n".join(said))
         cls.files = bytes_of(cls.tree)
+        board = json.loads(cls.files["ui/gallery/board.json"])
+        cls.looks = {*board["concepts"], *board["looks"]}
 
     @classmethod
     def git(cls, *args):
@@ -65,14 +68,16 @@ class Product(unittest.TestCase):
     def test_only_the_library(self):
         tops = {n.split("/")[0] for n in self.files}
         self.assertEqual(tops, {*build.TEXTS, "ACCESS.md", "LICENSE", "VERSION", ".gitignore", ".gitattributes", "package.json", "package-lock.json", "design", "docs", "engines", "tokens", "ui"})
-        self.assertEqual({n.split("/")[2] for n in self.files if n.startswith("design/")}, set(json.loads(self.files["ui/gallery/board.json"])["concepts"]))
-        self.assertFalse([n for n in self.files if re.search(r"(^|/)(fronts|tests|product)/|\.test\.|(^|/)test_", n)])
+        self.assertEqual({n.split("/")[2] for n in self.files if n.startswith("design/")}, self.looks)
+        self.assertFalse([n for n in self.files if re.search(r"(^|/)(tests|product)/|design/(gallery|app\.tokens)\.json|\.test\.|(^|/)test_", n)])
 
     def test_the_parts_are_those_of_the_source(self):
         """Byte for byte: an app that takes from there has the same files as one that takes from here."""
-        rows = (line.split(maxsplit=3) for line in build.git("ls-tree", "-r", "HEAD", "ui/lib", "ui/concepts").decode().splitlines())
-        here = {name: blob for _, _, blob, name in rows if name != "ui/lib/README.md"}
-        self.assertEqual({n: hashlib.sha1(b"blob %d\0" % len(b) + b).hexdigest() for n, b in self.files.items() if n.startswith(("ui/lib/", "ui/concepts/"))}, here)
+        rows = (line.split(maxsplit=3) for line in build.git("ls-tree", "-r", "HEAD", "ui/lib", "ui/concepts", "ui/fronts").decode().splitlines())
+        here = {name: blob for _, _, blob, name in rows if name != "ui/lib/README.md" and not name.endswith(("design/gallery.json", "design/app.tokens.json"))}
+        own = {n for change in json.loads(build.git("show", "HEAD:ui/product/looks.json"))["changes"] for n in change["files"]} | {"ui/fronts/wado/markup/sheet.html", "ui/fronts/grv/LICENSE-icons.txt"}
+        now = {n: hashlib.sha1(b"blob %d\0" % len(b) + b).hexdigest() for n, b in self.files.items() if n.startswith(("ui/lib/", "ui/concepts/", "ui/fronts/"))}
+        self.assertEqual({n for n in {*now, *here} if now.get(n) != here.get(n)}, {n for n in own if n.startswith("ui/")})
 
     def test_the_words(self):
         for name in build.TEXTS:
@@ -104,6 +109,27 @@ class Product(unittest.TestCase):
             if name.endswith((".md", ".html", ".json", ".txt")):
                 for kind, path in re.findall(rf"github\.com/apcanario/{NAME}/(blob|tree)/main/([\w./-]*\w)", body.decode()):
                     self.assertTrue((self.tree / path).is_file() if kind == "blob" else (self.tree / path).is_dir(), f"{name}: {kind} {path}")
+
+    def test_no_sign_of_others(self):
+        """The emblem and the written name of a style of karate stand in no file, the pages of the documentation too; the licence of the icons is whole."""
+        emblem = re.search(r'class="dove"[^>]* d="([^"]{60})', build.git("show", "HEAD:ui/fronts/wado/markup/sheet.html").decode())[1].encode()
+        for name, body in self.files.items():
+            for sign in (emblem, b"548C", "\u548c\u9053\u6d41".encode(), b"Wado-Ryu handbook", b"second brain"):
+                self.assertNotIn(sign, body, name)
+        self.assertIn(b"TERMS AND CONDITIONS", self.files["ui/fronts/grv/LICENSE-icons.txt"])
+
+    def test_each_look_can_be_taken(self):
+        self.assertEqual(len(self.looks), 15)
+        with ThreadPoolExecutor(4) as pool:
+            done = dict(zip(sorted(self.looks), pool.map(lambda look: self.take("tabs", "sheet", "dial", "--look", look, "--into", self.tmp / "each" / look), sorted(self.looks))))
+        for look, got in done.items():
+            self.assertIn(f"`{look}`", self.files["README.md"].decode())
+            self.assertIn(look, self.files["NOTICE.md"].decode())
+            lib = self.tmp / "each" / look
+            self.assertEqual(got.returncode, 0, got.stdout + got.stderr)
+            home = next(p for p in (self.tree / "ui").glob(f"*/{look}") if p.is_dir())
+            for file in [*home.glob("fonts/*"), *home.glob("LICENSE*"), *home.glob("front.js")]:
+                self.assertTrue((lib / "look" / file.relative_to(home)).is_file(), f"{look}: {file.name}")
 
     def test_the_lines_to_copy(self):
         install, page = self.files["docs/install.md"].decode(), self.files["docs/parts/tabs.md"].decode()
