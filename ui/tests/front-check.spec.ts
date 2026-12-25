@@ -203,7 +203,7 @@ for (const [name, part, file, from, to, want] of [
   ['"copied" is a word alone, and it is not to be read', 'copy', 'reader.css', '.r-put[data-state="copied"] { background: var(--work); color: var(--press); }', '.r-put[data-state="copied"] { background: var(--work); color: var(--stock); }', ['contrast / copy / copied']],
   ['a drawer with no scrim', 'drawer', 'reader.css', /\.r-scrim \{ background: [^}]*\}/, '', ['state / drawer / backdrop']],
   ['a drawer that is not there at the side', 'drawer', 'reader.css', '.r-top { border-bottom: var(--rule); }', '.r-top { border-bottom: var(--rule); } .r-drawer:not([data-open]) { visibility: hidden; }', ['state / drawer / side']],
-  ['the bar of the reader has an arrow that is 30 px high', 'reader', 'reader.css', '.r-sum { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px;', '.r-sum { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-height: 30px;', ['hit size / reader']],
+  ['the bar of the reader has an arrow that is 30 px high', 'reader', 'reader.css', '.r-bar .r-sum { min-height: 58px; }', '.r-bar .r-sum { min-height: 0; height: 30px; }', ['hit size / reader']],
 ] as const) test(`planted in the reading parts: ${name}`, async ({ browser }, info) => {
   const dir = join(info.outputDir, 'planted'), path = join(dir, file);
   cpSync(RAM, dir, { recursive: true });

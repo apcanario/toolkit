@@ -116,9 +116,9 @@ for (const [name, parts, changes] of FINE) test(`no false alarm: ${name}`, async
   expect(faults.map(lineFor)).toEqual([]);
 });
 
-const OF_FORM = ['select', 'checkbox', 'radio', 'link', 'danger', 'search', 'alert', 'table', 'text-field', 'typed-fields', 'fixed-fields', 'form-buttons'];
-/** The instruments have their own rules, and a look can be without the parts of a form too: without both a run over all parts is short. */
-const slim = (dir: string) => { for (const f of ['instruments', 'plain.css', ...OF_FORM.map(n => `markup/${n}.html`)]) rmSync(join(dir, f), { recursive: true }); return dir; };
+const OF_FORM = ['select', 'checkbox', 'radio', 'link', 'danger', 'search', 'alert', 'table', 'text-field', 'typed-fields', 'fixed-fields', 'form-buttons'], OF_READING = ['drawer', 'reader', 'contents', 'continue', 'wide', 'copy', 'theme', 'questions'];
+/** The instruments have their own rules, and a look can be without the parts of a form and the reading parts too: without them a run over all parts is short. */
+const slim = (dir: string) => { for (const f of ['instruments', 'plain.css', 'reader.css', ...[...OF_FORM, ...OF_READING].map(n => `markup/${n}.html`)]) rmSync(join(dir, f), { recursive: true }); return dir; };
 const TINT: Change[] = [['design/tokens.json', /"\$value": \{[^}]*"hex": "#ffffff" \}/, '"$value": "#fdf3e3"'], ['design/tokens.json', /"\$value": \{[^}]*"hex": "#1d57c4" \}/, '"$value": "#8a3b12"'], ['design/tokens.json', '\\"starter/Inter\\", system-ui, sans-serif', 'Georgia, serif'], css(/@font-face.*\n@font-face.*\n/, '')];
 // one run of the check in each test: two or three of them came near the limit on a slow machine
 const autumn = (dir: string) => slim(copy(dir, TINT, 'autumn')), beside = (folder: string, browser: Browser) => check([folder], { browser, jobs: 4, modes: ['light'], all: true, webkit: false, siblings: ['starter', 'minimal', 'esc'] });
@@ -128,7 +128,7 @@ test('a tint is named a tint, in words, against the looks of this repo', async (
   rmSync(join(dir, 'fonts'), { recursive: true });
   const found = await beside(dir, browser), lines = found.faults.map(lineFor).join('\n');
   expect(found.faults.map(short), lines).toEqual(['tint']);
-  expect(lines).toMatch(/this is a tint of starter, not a look of its own: 2[567] of 27 parts/);
+  expect(lines).toMatch(/this is a tint of starter, not a look of its own: 1[789] of 19 parts/);
   expect(found.notes.join()).toMatch(/does not draw handpan/);
 });
 test('a tint that says so is no fault', async ({ browser }, info) => {
@@ -138,7 +138,7 @@ test('a tint that says so is no fault', async ({ browser }, info) => {
   writeFileSync(join(dir, 'app.toml'), `tint_of = "starter"\n${readFileSync(join(dir, 'app.toml'), 'utf8')}`);
   const said = await beside(dir, browser);
   expect(said.faults.map(lineFor)).toEqual([]);
-  expect(said.notes.join()).toMatch(/autumn is a tint of starter: 2[567] of 27 parts/);
+  expect(said.notes.join()).toMatch(/autumn is a tint of starter: 1[789] of 19 parts/);
 });
 
 const SAYS: Change = ['app.toml', /^/, 'tint_of = "starter"\n'], alone = (folders: string[], browser: Browser, more = {}) => check(folders, { browser, jobs: 4, modes: ['light'], all: true, webkit: false, siblings: ['starter'], ...more });
