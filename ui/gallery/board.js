@@ -159,10 +159,11 @@ export function wear(root, cells, name, form) {
   if (focus && root.activeElement !== focus) { focus.focus({ preventScroll: true }); if (caret) focus.setSelectionRange(...caret); }
 }
 export const settled = (root, name, form) => { if (root.adoptedStyleSheets.includes(CUT)) root.adoptedStyleSheets = sheets(name, form); };
-/** The same for a change of the mode alone, in a root that nobody saw meanwhile: it comes in as it is, and does not fade to it. */
+/** The same for the mode alone. */
 export function atOnce(root) {
-  root.adoptedStyleSheets = [...root.adoptedStyleSheets.filter(s => s !== CUT), CUT];
-  requestAnimationFrame(() => setTimeout(() => { root.adoptedStyleSheets = root.adoptedStyleSheets.filter(s => s !== CUT); }));
+  const put = (...cut) => { root.adoptedStyleSheets = [...root.adoptedStyleSheets.filter(s => s !== CUT), ...cut]; };
+  put(CUT);
+  requestAnimationFrame(() => setTimeout(put));
 }
 /** The page does not scroll behind an open sheet of this root. */
 export const lock = root => { for (const sheet of root.querySelectorAll('dialog')) new MutationObserver(() => page.toggleAttribute('data-sheet-open', sheet.open)).observe(sheet, { attributeFilter: ['open'] }); };
@@ -181,7 +182,7 @@ export const stay = () => { try { history.replaceState(history.state, '', addres
 let turn = 0, rest, below = dressed, fresh = true;
 function show(theme, mode = now.part ? now.mode : modeOf(theme)) {
   const front = fronts[theme], other = theme !== now.theme, swap = other || (still.isConnected && !!front.sheet);
-  // the page comes in the first mode of its look: another one that was asked for is there at once
+  // the first mode does not fade in
   if (fresh && !swap && mode !== host.dataset.mode) atOnce(grid);
   fresh = false;
   host.dataset.mode = page.dataset.mode = mode;

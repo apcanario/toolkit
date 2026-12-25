@@ -351,8 +351,8 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Picture:** `docs/plans/lib-swipe/names.jpg`
 
 ### DOCS-FIX: faults that only a second site finds
-- **Changed:** 11 repairs in parts, looks and the board, and the words of Install and three guides. The list came from the workers who put the library into the portfolio and into a handbook.
+- **Changed:** 12 repairs in parts, looks and the board, and the words of Install and three guides. The list came from the workers who put the library into the portfolio and into a handbook.
 - **Decision:** the card lets the page go on when it has nothing to scroll. Lost: to hold the page only when the card has more than its room, for that needs a script. The list of the filter rail closes when its rail is gone, and the browser says when that is (`IntersectionObserver`). Lost: a comparison with the window, which does not see a box that scrolls.
-- **Numbers:** 16 new tests; 14 are red on f5986194. The one for the row of the filter rail guards a repair of LIB-SWIPE and is red with the rule from before it; the one for high contrast guards the new cross. esc by day faded for 2.2 s on a dark device, now 0. The first form of the test for the frames found 1 of 9 places, for the tiles still had an earlier look; now it opens a page for each look and finds all 9.
+- **Numbers:** 18 new tests; 16 are red on f5986194. The one for the row of the filter rail guards a repair of LIB-SWIPE and is red with the rule from before it; the one for high contrast guards the new cross. esc by day faded for 2.2 s on a dark device, now 0. The first form of the test for the frames found 1 of 9 places, for the tiles still had an earlier look; now it opens a page for each look and finds all 9.
 - **Went wrong:** the first cross was not there in high contrast, was 14 px to tap in rstr and tube, and the first repair of the sheet left `checkVisibility()`, which the same old browsers do not know. A reviewer who did not build it found all three.
 - **Picture:** `docs/plans/docs-fix/1280.jpg`, `docs/plans/docs-fix/390.jpg`

@@ -19,8 +19,9 @@ Found at 18bdd58; checked on f5986194 (LIB-SWIPE without FIX-E, and main at 5acf
 | 13 "1 things" | repaired |
 | 14 Danger, picked card: a tap does nothing | left, as asked |
 | 15, 16 Size of the scripts | open: `docs/NEXT.md` |
+| Edit list, item 40 of ram: a press on Add removes a row | repaired: a press counts for the control and the row on which it began, or for none |
 | Handbook a, b, c, d, e | done. a: `data-controlled` does work with a disclosure, when the listener of `partchange` sets `open`; the guide says so |
 | Handbook f, new places of `seen` | open: not checked here |
 
-Proof in a WebKit: `touch-webkit.mjs`, WebKitGTK with real touches, 10 cases green; with the files from before, the end of the card, and the rail that leaves, are red. The WebKit of Playwright is not on this machine.
+Proof in a WebKit: `touch-webkit.mjs`, WebKitGTK with real touches, 12 cases green; with the files from before, the end of the card, the rail that leaves and the press in the edit list are red. The WebKit of Playwright is not on this machine.
 Pictures: `pictures.mjs`, `390.jpg`, `1280.jpg`.

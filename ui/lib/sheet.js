@@ -3,10 +3,10 @@
 import { all, define, give, idOf, isControlled, named, partOf, send, set, within } from './core.js';
 
 const LIGHT = 'closedBy' in (globalThis.HTMLDialogElement?.prototype ?? {});
-// a browser can know the dialog and not `:modal` (Chrome 37 to 104, Safari 15.4 and 15.5, Firefox 98 to 102): there matches() would throw at each tap. The library opens each sheet as a modal one
-const MODAL = globalThis.CSS?.supports?.('selector(:modal)') ? ':modal' : '[open]';
+// Chrome before 105, Safari before 15.6 and Firefox before 103 know the dialog and not `:modal`: matches() throws
+const MODAL = CSS.supports('selector(:modal)') ? ':modal' : '[open]';
 const FOCUS = 'a[href], button, input, select, textarea, summary, iframe, audio[controls], video[controls], [contenteditable], [tabindex]';
-// the same browsers, and Safari before 17.4, do not know checkVisibility()
+// Safari before 17.4 has no checkVisibility()
 const seen = x => x.checkVisibility ? x.checkVisibility({ visibilityProperty: true }) : x.getClientRects().length > 0 && getComputedStyle(x).visibility === 'visible';
 // what the Tab key can reach: of the radios of one name, the browser stops at the checked one only
 const stopsIn = sheet => {
