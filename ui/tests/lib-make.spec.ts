@@ -254,7 +254,12 @@ test('the download looks as the preview did: each part, pixel by pixel', async (
     await cell.scrollIntoViewIfNeeded(); await quiet(page);
     const now = (await cell.screenshot({ animations: 'disabled' })).toString('base64');
     const other = await eye.evaluate(async two => {
-      const [a, b] = await Promise.all(two.map(async d => { const i = await createImageBitmap(await (await fetch(`data:image/png;base64,${d}`)).blob()), g = new OffscreenCanvas(i.width, i.height).getContext('2d')!; g.drawImage(i, 0, 0); return g.getImageData(0, 0, i.width, i.height); }));
+      const [a, b] = await Promise.all(two.map(async d => { const i = await createImageBitmap(await (await fetch(`data:image/png;base64,${d}`)).blob()), g = new OffscreenCanvas(i.width, i.height).getContext('2d')!; g.drawImage(i, 0, 0);
+        // the browser smooths the same letter with coloured edges in one place and with grey ones in another: the mean of 3 by 3 pixels is the same in both
+        const from = g.getImageData(0, 0, i.width, i.height), to = new Uint8ClampedArray(from.data);
+        for (let y = 1; y < i.height - 1; y++) for (let x = 1; x < i.width - 1; x++) for (let c = 0; c < 3; c++) { let sum = 0; for (let v = -1; v < 2; v++) for (let u = -1; u < 2; u++) sum += from.data[((y + v) * i.width + x + u) * 4 + c]; to[(y * i.width + x) * 4 + c] = sum / 9; }
+        return new ImageData(to, i.width, i.height);
+      }));
       if (Math.abs(a.width - b.width) > 1 || Math.abs(a.height - b.height) > 1) return `${a.width} x ${a.height}, not ${b.width} x ${b.height}`;
       // a part can stand between two pixels, so the one picture may be a pixel beside the other
       let least = Infinity, where = '';
