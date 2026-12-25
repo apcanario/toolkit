@@ -181,6 +181,17 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await page.evaluate(() => (window as any).one('article').setAttribute('data-top', '')); expect(await back()).toBe(0);
   });
 
+  test('drawer: data-behind: the page behind it takes no key and no tap while it is open over it, and not when it stands at the side', async ({ page }) => {
+    const [, opener, rest] = bare('drawer').match(/^(<button[^]*?<\/button>)([^]*)$/)!, two = rest.replace(/<div data-el="scrim"[^>]*><\/div>/, '').replaceAll('drawer-name', 'other-name').replace('id="drawer"', 'id="other" data-behind="page"');
+    await open(page, `<div id="page">${opener}<a href="#x">Under</a></div>${rest.replace('data-accordion', 'data-accordion data-behind="page" data-side="(min-width: 900px)"')}${two}`, shadow);
+    const inert = () => page.locator('#page').evaluate(e => (e as HTMLElement).inert), sync = () => page.evaluate(() => { const w = window as any; w.lib.sync(w.one('#other')); });
+    await page.setViewportSize({ width: 500, height: 700 }); expect(await inert()).toBe(false); await page.evaluate(() => { (window as any).one('#page').inert = true; }); await sync(); expect(await inert(), 'what the app wrote stays').toBe(true); await page.evaluate(() => { (window as any).one('#page').inert = false; });
+    await press(page, '[data-drawer]'); expect(await inert()).toBe(true); expect(await at(page)).toBe('Close'); await sync(); expect(await inert(), 'another drawer that is closed').toBe(true);
+    await page.keyboard.press('Escape'); expect(await inert()).toBe(false); expect(await at(page)).toBe('Contents');
+    await press(page, '[data-drawer]'); await page.evaluate(() => { (window as any).answer.no = () => true; }); await page.keyboard.press('Escape'); expect(await inert(), 'the app keeps it open').toBe(true);
+    await page.setViewportSize({ width: 1000, height: 700 }); await expect.poll(inert, 'at the side').toBe(false);
+  });
+
   test('contents: the mark goes along with the scroll of a pane, and says so before; the app can refuse, and can write the place', async ({ page }) => {
     await open(page, bare('contents'), shadow, '[data-el="pane"] { height: 80px; overflow: auto; position: absolute; top: 0 } h3 { margin: 0 } p { height: 200px; margin: 0 }');
     const now = () => page.locator('nav a').evaluateAll(l => l.map(a => a.getAttribute('aria-current'))), to = (y: number) => page.locator('[data-el="pane"]').evaluate((e, y) => { e.scrollTop = y; }, y);

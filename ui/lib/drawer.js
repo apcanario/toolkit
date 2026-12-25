@@ -7,6 +7,7 @@ import { all, define, give, isControlled, isSeen, named, partOf, send, set, with
 const PART = 'drawer', OPEN = `[data-part="${PART}"][data-open]`;
 const heard = new WeakMap(); // root -> the media queries that it hears
 const used = new WeakMap(); // drawer -> the opener that a person used
+const held = new WeakMap(); // drawer -> what it made inert: another drawer, or the app, can have its own word on it
 const isSide = el => !!el.dataset.side && matchMedia(el.dataset.side).matches;
 const headOf = group => named(group, 'head'), isUnfolded = group => headOf(group)?.getAttribute('aria-expanded') === 'true';
 const of = (root, name, el) => all(root, `[data-${name}="${CSS.escape(el.id)}"]`);
@@ -18,6 +19,10 @@ function draw(el, root, open) {
   for (const scrim of of(root, 'scrim', el)) { scrim.toggleAttribute('data-open', open); scrim.addEventListener('click', listens); }
   for (const opener of of(root, 'drawer', el)) set(opener, 'aria-expanded', open);
   set(el, 'aria-hidden', !open && !isSide(el));
+  const behind = open && !isSide(el) ? root.getElementById(el.dataset.behind ?? '') : null, was = held.get(el);
+  if (was === (behind ?? undefined)) return;
+  if (was) was.inert = false;
+  if (behind) { behind.inert = true; held.set(el, behind); } else held.delete(el);
 }
 function open(el, root) {
   if (!send(el, { open: true, group: null })) return;
@@ -44,7 +49,7 @@ export function unfold(group) {
 define(PART, {
   sync(el, root = el.getRootNode()) {
     const media = el.dataset.side, known = heard.get(root) ?? heard.set(root, new Set()).get(root);
-    if (media && !known.has(media)) { known.add(media); matchMedia(media).addEventListener('change', () => { for (const one of all(root, `[data-part="${PART}"]`)) if (one.dataset.side === media && !shut(one) && !isControlled(one) && !one.hasAttribute('data-open')) draw(one, root, false); }); }
+    if (media && !known.has(media)) { known.add(media); matchMedia(media).addEventListener('change', () => { for (const one of all(root, `[data-part="${PART}"]`)) if (one.dataset.side === media && !shut(one) && !isControlled(one)) draw(one, root, one.hasAttribute('data-open')); }); }
     if (isSide(el) && el.hasAttribute('data-open')) shut(el);
     draw(el, root, el.hasAttribute('data-open'));
     for (const group of all(el, '[data-el="group"]')) if (headOf(group)) give(headOf(group), 'aria-expanded', false);
