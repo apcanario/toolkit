@@ -1,13 +1,14 @@
 # Next
 
-**The library as a product, armory (2026-12-25, step DS-5):** `ui/product/`; how to publish and what was checked: `docs/plans/ds-5/README.md`. No tag, no release.
-- Works: the build (3 s), its test, the install from the README in two looks, light and dark (`python3 docs/plans/ds-5/prove.py <new folder>`).
+**The library as a product, armory (2026-12-25, step DS-5):** `ui/product/`; how to publish and what was checked: `docs/plans/ds-5/README.md`. `ui-v0.1.0` is out, 0.2.0 with all 15 looks is ready and not published.
+- **After a change of wado, rcl or grv:** the build of armory stops when a place that `ui/product/looks.json` names is another one.
+- Works: the build (4 s), its test, the install from the README in two looks, light and dark (`python3 docs/plans/ds-5/prove.py <new folder>`).
 - **A new part, look or typeface:** name it in `ui/product/CHANGELOG.md` under "Unreleased", and a typeface in `ui/product/NOTICE.md`, or `ui/test_product.py` or the build is red.
 - **A new page or address in `ui/docs`:** the build changes addresses of this repo into those of armory (`readdressed()`), and the test finds one that goes nowhere.
-- Open, for Pedro: all texts in `ui/product/` are proposals. The first tag, `ui-v0.1.0` in the repo armory, needs his word. So do the issue forms and the release workflow (`docs/plans/ds-5/github/`).
+- Open, for Pedro: all texts in `ui/product/` are proposals. May the look keep the name `wado` in armory? Each tag needs his word. So do the issue forms and the release workflow (`docs/plans/ds-5/github/`).
 - Open: `ui/lib/core.js` says "toolkit parts" in an error that a stranger can see.
 - Open: the files of Eightbit and Beam carry `fsType 4`, which says less than their licence.
-- Not seen: `take.py --tag` against GitHub, the release workflow, Windows, Firefox, WebKit, a real phone.
+- Not seen: the release workflow, Windows, Firefox, WebKit, a real phone.
 
 **Each look as a DESIGN.md (2026-12-25, step DESIGN-MD):** `design/md/`; how it was made and measured: `docs/plans/design-md/README.md`. No release, no tag.
 - **After a change of a token, of the first comment of a `components.css`, of a guide or of `design/contract.json`:** `python3 design/md/make.py`, and commit what it writes.
