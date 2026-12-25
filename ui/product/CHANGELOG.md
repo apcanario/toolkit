@@ -4,7 +4,7 @@ What is new for a person who uses the library, the newest version first. The for
 
 ## [Unreleased]
 
-## [0.2.0] - not published yet
+## [0.2.0] - 2026-12-25
 
 ### Added
 

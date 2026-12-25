@@ -70,7 +70,7 @@ The demo words are the same in each look, and none is private. The colour names 
 
 `ui/product/looks.json` has each change and its reason; the build makes them, and stops when the place in the file is another one. **The looks in this repo are as they were.** Picture of two of them, installed from the README: `stranger-2.jpg`.
 
-The name `wado` stays until Pedro says another one. A new name after 0.2.0 is a break.
+The name `wado` stays: Pedro said so on 25 December 2026.
 
 ## The texts: all are first proposals
 
