@@ -379,3 +379,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** in a window 340 px high the tap was lost each time, with a mouse and with a touch; now it is heard. The page of a standard part: 89.39 kB, limit 89.5.
 - **Went wrong:** a test in WebKit was red now and then for days and was taken for chance. Only when its message named the events did it say what happened. How the note came over that button in a high window is still not known.
 - **Picture:** none, nothing on the screen is different.
+
+### NOTE-TAP: two fingers that the browser had no use for
+- **Changed:** `noThrow()` in `ui/lib/core.js`: two fingers to the side take no tap away on a place with `touch-action: pan-y`.
+- **Decision:** the part asks if the place allows `pinch-zoom`, when the finger comes down. Lost: to hold two fingers each time, for that takes the zoom away; and to hold them up and down too, for Safari may scroll there.
+- **Numbers:** Chromium 159, 13 ways of one or two fingers: on `pan-y` the tap after a stroke of two to the side was lost each time, now none. On `pan-y pinch-zoom` the zoom of each way is the same number before and after. 2,000 rounds of random touches to both files differ only in the case that was meant (`docs/plans/note-tap/equal.mjs`). The page of a standard part: 89.45 kB, limit 89.5.
+- **Went wrong:** the old test left this case out with the words "there two fingers are of the browser". That was true with `pinch-zoom` only, and the test had none.
+- **Picture:** none, nothing on the screen is different.

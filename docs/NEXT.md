@@ -1,5 +1,12 @@
 # Next
 
+**Two fingers to the side (2026-12-25, step NOTE-TAP):** `noThrow(..., true)` in `ui/lib/core.js`, on TRAIN-6. No release, no tag.
+- ram, or any app with a place of its own with `touch-action: pan-y`, takes `core.js` again. When people should zoom there, write `pan-y pinch-zoom`: then two fingers are of the browser, and to the side they take no tap.
+- **Left as it is:** two fingers up or down on a place with `pan-y` alone, and a scroll of the page that ends while it moves, take the next tap. The first scrolls nothing in Chromium; if Safari scrolls there is not known, so the library does not hold it.
+- `node docs/plans/note-tap/equal.mjs` plays the same random touches to the old and the new file: after a change of `noThrow()` run it again with the commit from before it.
+- The page of a standard part has 89.45 kB of 89.5. `core.js` counts three times there, so one line in it costs three.
+- Not seen: a real phone, Safari, Firefox.
+
 **The sixth train (2026-12-25, step TRAIN-6):** EN6, CPU-6X and DOCS-FIX on TRAIN-5; the entries are below. No release, no tag.
 - A pull request runs no WebKit: read the run of `webkit-nightly.yml` on the last commit of the branch, first of all the times of `lib-glossary` and `lib-facets`.
 - After new CSS build `ui/docs/data/browsers.json` again (the head of `ui/docs/browsers.mjs` says how): the units of `ui` only note an old table and stay green, so it was old on the branch of DOCS-FIX.

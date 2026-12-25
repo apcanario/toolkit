@@ -438,7 +438,6 @@ test.describe('a throw, with the time of the finger', () => {
   // with two fingers down Chromium sends the page each px, and when the first ones are let through it asks no more
   for (const how of ['two fingers that begin slowly', 'one finger that rests while another one taps beside the part, and then goes slowly', 'one finger that trembles: it is a tap']) for (const side of [false, true]) test(`${how}${side ? ', in the form for a way to the side' : ''}`, async ({ page }) => {
     test.skip(page.context().browser()!.browserType().name() !== 'chromium', 'only Chromium takes real touches from a test');
-    test.skip(side && how.startsWith('two'), 'there two fingers are of the browser');
     await page.route('http://throw.test/**', r => { const file = new URL(r.request().url()).pathname.slice(1); return file === 'page.html' ? r.fulfill({ contentType: 'text/html', body: `<!doctype html><meta name="viewport" content="width=device-width"><title>slow</title><style>body { margin: 0; height: 3000px } #box { display: block; width: 360px; height: 300px; touch-action: ${side ? 'pan-y' : 'none'} } #tap { position: fixed; top: 500px; left: 20px; width: 300px; height: 60px }</style><button id="box">Draw</button><button id="tap">Play</button><script type="module">import { noThrow } from './lib/core.js'; noThrow(document.getElementById('box'), '#box', ${side}); window.clicks = window.own = 0; document.getElementById('tap').onclick = () => clicks++; document.getElementById('box').onclick = () => own++; window.ready = true;</script>` }) : r.fulfill({ contentType: 'text/javascript', body: read(file) }); });
     await page.goto('http://throw.test/page.html'); await page.waitForFunction(() => (window as any).ready);
     const cdp = await page.context().newCDPSession(page); let time = Date.now() / 1000;
@@ -452,6 +451,29 @@ test.describe('a throw, with the time of the finger', () => {
       await send('touchEnd'); await send('touchStart', { id: 0, x: 150, y: 530 }); await send('touchEnd'); await page.waitForTimeout(80);
       expect(await page.evaluate(() => (window as any).clicks), `tap ${i}`).toBe(i);
     }
+  });
+  // touch-action: pan-y gives two fingers nothing, and yet the browser took their stroke for a throw. With pinch-zoom they are its own: the page grows and scrolls as with no library, and a stroke to the side took no tap there before
+  for (const act of ['pan-y', 'pan-y pinch-zoom', 'pan-y, pinch-zoom round it']) test(`the form for a way to the side, two fingers, touch-action ${act}: a stroke takes no tap away; zoom and scroll are as with no library`, async ({ page }) => {
+    test.skip(page.context().browser()!.browserType().name() !== 'chromium', 'only Chromium takes real touches from a test');
+    const [own, round = 'auto'] = act.replace(' round it', '').split(', ');
+    await page.route('http://throw.test/**', r => { const file = new URL(r.request().url()).pathname.slice(1); return file === 'page.html' ? r.fulfill({ contentType: 'text/html', body: `<!doctype html><meta name="viewport" content="width=device-width"><title>two</title><style>body { margin: 0; height: 3000px } main { touch-action: ${round} } #box { height: 340px; touch-action: ${own} } #tap { position: fixed; top: 500px; left: 0; width: 360px; height: 200px }</style><main><div id="box"></div></main><button id="tap">Play</button><script type="module">import { noThrow } from './lib/core.js'; const box = document.getElementById('box'); if (!location.search) noThrow(box, '#box', true); window.clicks = 0; document.getElementById('tap').onclick = () => clicks++; window.held = 0; addEventListener('touchmove', e => { if (e.defaultPrevented) held++; }); window.ready = true;</script>` }) : r.fulfill({ contentType: 'text/javascript', body: read(file) }); });
+    const cdp = await page.context().newCDPSession(page); let time = Date.now() / 1000;
+    const send = (type: string, ...at: number[][]) => cdp.send('Input.dispatchTouchEvent', { type: type as any, timestamp: time += 0.012, touchPoints: at.map(([x, y], id) => ({ id, x, y })) });
+    const stroke = async (way: (k: number) => number[][]) => { await send('touchStart', way(0)[0]); await send('touchStart', ...way(0)); for (let i = 1; i <= 8; i++) await send('touchMove', ...way(i / 8)); await send('touchEnd'); };
+    const open = async (search = '') => { await page.goto(`http://throw.test/page.html${search}`); await page.waitForFunction(() => (window as any).ready); };
+    await open();
+    for (const [i, way] of [(k: number) => [[60 + 120 * k, 120], [60 + 120 * k, 240]], (k: number) => [[200 - 120 * k, 120], [200 - 90 * k, 240]], (k: number) => [[60 + 60 * Math.sin(Math.PI * k), 120], [60 + 60 * Math.sin(Math.PI * k), 240]]].entries()) {
+      await stroke(way); await send('touchStart', [150, 600]); await send('touchEnd'); await page.waitForTimeout(80);
+      expect(await page.evaluate(() => (window as any).clicks), `tap ${i + 1}`).toBe(i + 1);
+    }
+    const seen = async (way: (k: number) => number[][]) => { const all: any[] = []; for (const search of ['?bare', '']) { await open(search); await stroke(way); await page.waitForTimeout(500); all.push(await page.evaluate(() => ({ scale: visualViewport!.scale, scrolled: scrollY > 50, held: (window as any).held }))); } return all; };
+    const [bare, ours] = await seen(k => [[180, 170 - 90 * k], [180, 190 + 90 * k]]);
+    expect(ours, 'a pinch').toEqual(bare); expect(bare.scale > 1.5).toBe(own.includes('zoom'));
+    const across = await seen(k => [[170 - 100 * k, 180], [190 + 100 * k, 180]]);
+    expect(across[1].scale, 'a pinch across').toBe(across[0].scale); expect(across[0].scale > 1.5).toBe(own.includes('zoom'));
+    // up and down is never held: a browser that scrolls with two fingers there keeps it
+    const up = await seen(k => [[100, 260 - 160 * k], [220, 260 - 160 * k]]);
+    expect(up[1], 'two fingers up').toEqual(up[0]); expect(up[0].scrolled).toBe(own.includes('zoom'));
   });
   test('the form for a way to the side: across, and across and back, take no tap away; up and down still scroll', async ({ page }) => {
     test.skip(page.context().browser()!.browserType().name() !== 'chromium', 'only Chromium takes real touches from a test');
