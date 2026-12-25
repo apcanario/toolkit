@@ -14,7 +14,9 @@ const show = () => {
   const id = localStorage.getItem('last'), unit = id && document.getElementById(id);
   resume(document.getElementById('go'), unit ? { href: `#${id}`, words: unit.textContent } : null);
 };
-addEventListener('hashchange', () => { localStorage.setItem('last', location.hash.slice(1)); show(); });
+// the browser tells of a new address a moment later: who leaves before that, or comes in by a link to a unit, is kept too
+const keep = () => { if (location.hash) localStorage.setItem('last', location.hash.slice(1)); show(); };
+for (const type of ['hashchange', 'pagehide']) addEventListener(type, keep);
 mount(document);
-show();
+keep();
 </script>

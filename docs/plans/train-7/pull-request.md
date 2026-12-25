@@ -13,6 +13,8 @@ The seventh train: four finished branches on `main` at `748f7b59`, each with a m
 
 **Made here: the weight of a page.** After the merges the page of a standard part had 89.56 kB, limit 89.5: ten more names in the list of parts. Each page script had the sentences of all 15 looks in its data since DS-3, and no code read them; they stand on the page Foundations. They are out (`ui/docs/build.py`): 88.95 kB, `main` 89.47. The limit is as it was.
 
+**Made here: the example of `continue`.** `lib-learn`, "the examples of the guides", was red one time in CI, and the test was right. After a tap the address is new at once, and `hashchange` comes later: who left in between lost the last page (10 of 80 runs), and who came in by a link to a unit was never kept. The example writes at `pagehide` and when it opens too: 0 of 200. Two checks more in the test, two planted faults.
+
 **An app must take:** ram `core.js`; shomen-sports `choice sheet tiles gallery`; learning the reading parts (`docs/plans/lib-learn/site.md`); the portfolio the board and the documentation. An app gets the sizes of FIX-E only when it takes its look again.
 
 **The looks, `main` beside this branch:** 15 looks, 47 tiles, 390 and 1200 px, by day and by night, with reduced motion; `main` was taken two times, so that chance is not counted.

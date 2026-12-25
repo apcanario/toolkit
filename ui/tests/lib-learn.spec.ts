@@ -287,6 +287,9 @@ test('the examples of the guides: a reload keeps the step, the light and the las
   await example('reader.three-steps'); await press(page, 'section[data-on] a'); await page.reload(); await expect(page.locator('article')).toHaveAttribute('data-at', '2'); expect(await seen(page, 'h3')).toEqual(['The river']);
   await example('theme.kept'); await press(page, 'button'); await page.reload(); await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await example('continue.course'); expect(await seen(page, '#go a')).toEqual(['Begin: 1 The land']); await page.locator('#u2 a').click(); await page.reload(); await expect.poll(() => seen(page, '#go a')).toEqual(['Continue: 2 The river']);
+  // who leaves before the browser tells of the new address keeps the place too, and so does who comes in by a link to a unit
+  await example('continue.course'); await page.evaluate(() => { localStorage.clear(); addEventListener('hashchange', e => e.stopImmediatePropagation(), true); }); await page.locator('#u2 a').click(); await page.goto('about:blank'); await page.goto('http://learn.test/page.html'); await expect.poll(() => seen(page, '#go a')).toEqual(['Continue: 2 The river']);
+  await page.evaluate(() => localStorage.clear()); await page.goto('about:blank'); await page.goto('http://learn.test/page.html#u1'); await expect.poll(() => seen(page, '#go a')).toEqual(['Continue: 1 The land']);
   await example('contents.on-this-page'); const now = () => page.locator('nav a').evaluateAll(l => l.map(a => a.hasAttribute('aria-current')));
   await expect.poll(now).toEqual([true, false, false]); await page.evaluate(() => document.getElementById('draw')!.scrollIntoView()); await expect.poll(now).toEqual([false, false, true]);
 });

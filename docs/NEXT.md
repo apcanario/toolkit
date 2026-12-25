@@ -8,6 +8,7 @@
 - **Which app takes what, after the merge:** ram `core.js`; shomen-sports `choice sheet tiles gallery`; learning the reading parts (`docs/plans/lib-learn/site.md`); the portfolio the board and the documentation. An app gets the sizes of FIX-E only when it takes its look again.
 - A pull request runs no WebKit: read the run of `webkit-nightly.yml` on the last commit of the branch, first of all `lib-shop` and `lib-learn`, which the WebKit of Playwright has not seen.
 - The page of a standard part has 88.95 kB of 89.5. Each new part costs about 30 bytes there, for its name is in the list of parts on each page.
+- learning, when it takes `continue`: does its own code write the last page only at `hashchange`? Then who leaves at once loses it. The new lines are in `ui/lib/parts/continue.course.html`.
 - **The change of look at CPU 6x could not be judged on the worker machine:** "a swap of the 12 parts" was red in 6 of 6 runs here and in 4 of 5 on `main`, with random stalls; the middle times are the same (94 to 118 ms, and 100 to 117). Read the job `ui` of the pull request.
 - **Red on one machine, on `main` too:** `ui/tests/board-rstr.spec.ts`, "the same seed gives the same pixels", 4 of 4 runs alone on `main` at `748f7b59` and 4 of 4 here, with Chromium 159.0.8154.112. Measured: 4 pixels at a round corner of the buttons of the form differ by 1 of 255. The prints are the same. The test is as it was. LIB-SHOP saw it too.
 

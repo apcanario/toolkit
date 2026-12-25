@@ -55,6 +55,8 @@ export const FAULTS = [
   { name: '"refused" stays for ever', file: 'copy.js', from: "=== 'copied' ? SAID : HELD", to: "=== 'copied' ? SAID : 1e9", test: 'the browser refuses' },
   { name: 'the first tap on the light does nothing in a look of the library', file: 'theme.js', from: 'set(page, name, bySystem());', to: '{ }', test: 'for a look of the library' },
   { name: 'an answer opens in silence', file: 'parts/questions.html', from: 'data-part="disclosure" ', to: '', test: 'questions: a key' },
+  { name: 'who leaves at once loses the last page', file: 'parts/continue.course.html', from: "['hashchange', 'pagehide']", to: "['hashchange']", test: 'the examples of the guides' },
+  { name: 'who comes in by a link to a unit is not kept', file: 'parts/continue.course.html', from: 'mount(document);\nkeep();', to: 'mount(document);\nshow();', test: 'the examples of the guides' },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

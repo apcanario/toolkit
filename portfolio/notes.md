@@ -413,4 +413,5 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Decision:** the limit of a page stays, and what nobody reads goes. Lost: shorter comments in `core.js` once more, for that gives a few bytes and each app would have to take the file again.
 - **Numbers:** the page of a standard part: 89.47 kB on `main`, 89.56 after the merges, 88.95 now, limit 89.5 (`lib-docs.spec.ts`).
 - **Went wrong:** the 15 sentences were in each page script since the site was made, and two steps before this one cut comments to stay under the limit.
+- **Went wrong:** one test was red on GitHub by chance, and it was right: the example of `continue` lost the last page of a person who left before `hashchange`. In Chromium 10 of 80 such runs lost it, after the repair 0 of 200.
 - **Picture:** none of its own: `docs/plans/lib-shop/contact.jpg`, `docs/plans/lib-learn/sheet.jpg`, `docs/plans/fix-e/minimal.jpg`.

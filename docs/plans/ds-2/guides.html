@@ -1288,9 +1288,11 @@ const show = () =&gt; {
   const id = localStorage.getItem(&#x27;last&#x27;), unit = id &amp;&amp; document.getElementById(id);
   resume(document.getElementById(&#x27;go&#x27;), unit ? { href: `#${id}`, words: unit.textContent } : null);
 };
-addEventListener(&#x27;hashchange&#x27;, () =&gt; { localStorage.setItem(&#x27;last&#x27;, location.hash.slice(1)); show(); });
+// the browser tells of a new address a moment later: who leaves before that, or comes in by a link to a unit, is kept too
+const keep = () =&gt; { if (location.hash) localStorage.setItem(&#x27;last&#x27;, location.hash.slice(1)); show(); };
+for (const type of [&#x27;hashchange&#x27;, &#x27;pagehide&#x27;]) addEventListener(type, keep);
 mount(document);
-show();
+keep();
 &lt;/script&gt;</pre></details><details><summary>Not so: continue with no name</summary><p>a person does not know where it goes.</p><pre tabindex="0" aria-label="continue.bad-blind.html">&lt;link rel=&quot;stylesheet&quot; href=&quot;./lib/lib.css&quot;&gt;
 
 &lt;div data-part=&quot;continue&quot; data-el=&quot;continue&quot;&gt;&lt;a data-el=&quot;link&quot; href=&quot;#somewhere&quot;&gt;Continue&lt;/a&gt;&lt;/div&gt;
@@ -13202,9 +13204,11 @@ const show = () => {
   const id = localStorage.getItem('last'), unit = id && document.getElementById(id);
   resume(document.getElementById('go'), unit ? { href: `#${id}`, words: unit.textContent } : null);
 };
-addEventListener('hashchange', () => { localStorage.setItem('last', location.hash.slice(1)); show(); });
+// the browser tells of a new address a moment later: who leaves before that, or comes in by a link to a unit, is kept too
+const keep = () => { if (location.hash) localStorage.setItem('last', location.hash.slice(1)); show(); };
+for (const type of ['hashchange', 'pagehide']) addEventListener(type, keep);
 mount(document);
-show();
+keep();
 };
 EXAMPLES['wide'] = (document, mount) => {
 mount(document);
