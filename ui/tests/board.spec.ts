@@ -542,3 +542,20 @@ test('the card of a point with one near thing says "1 thing", in the garden and 
   expect(lines.filter(l => / 1 thing near/.test(l)).length).toBeGreaterThan(0);
   expect(lines.filter(l => / 1 things| [^1]\d* thing /.test(l))).toEqual([]);
 });
+
+for (const [name, wide] of [['a phone', 390], ['a wide screen', 1280]] as const) test(`the page of each look and the board come as they stand, on ${name}: nothing goes to its place at the load, and a change moves again after it`, async ({ page }) => {
+  await page.setViewportSize({ width: wide, height: 844 });
+  // each motion that has an end, from the first frame on. What turns for ever is of the look
+  await page.addInitScript(() => { const seen = (window as any).seen = new Set<string>(); const look = () => { for (const a of ['grid', 'form'].flatMap(id => document.getElementById(id)?.shadowRoot?.getAnimations() ?? []) as any[]) if (a.effect.getTiming().iterations !== Infinity) seen.add(`${a.effect.target.closest('[data-cell]')?.dataset.cell}: ${a.transitionProperty ?? a.animationName}`); requestAnimationFrame(look); }; look(); });
+  const moved: string[] = [];
+  for (const at of [...LOOKS.map(look => `${look}/`), `?theme=${second}`]) {
+    await page.goto(`${SITE}${at}`); await drawnAfter(page, 500);
+    moved.push(...await page.evaluate(() => [...(window as any).seen]).then(all => all.map((one: string) => `${at} ${one}`)));
+    expect(await page.locator('#grid').evaluate(host => host.shadowRoot!.querySelectorAll('[data-begin]').length), at).toBe(0);
+  }
+  expect(moved).toEqual([]);
+  // and the look moves when a hand is there
+  await page.emulateMedia({ reducedMotion: 'no-preference' }); await page.goto(`${SITE}rcl/`); await drawnAfter(page, 500);
+  await page.locator('#grid [role="tab"]').nth(1).click();
+  await expect.poll(() => page.evaluate(() => (window as any).seen.size)).toBeGreaterThan(0);
+});

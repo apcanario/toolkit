@@ -159,6 +159,48 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await page.emulateMedia({ media: 'print' }); expect(await seen(page, 'h3')).toEqual(['The land', 'The river', 'The city']); await expect(page.locator('footer')).toBeVisible(); await expect(page.locator('[data-el="bar"]')).toBeHidden();
   });
 
+  test('drawer and reader: in a browser with no checkVisibility() (Safari before 17.4) the focus goes back, and to an opener that is seen', async ({ page }) => {
+    await page.addInitScript(() => { delete (Element.prototype as any).checkVisibility; });
+    await open(page, `<button data-drawer="drawer" hidden>Hidden</button><button data-drawer="drawer" style="visibility: hidden">Not seen</button>${bare('drawer')}${bare('reader')}`, shadow);
+    await page.evaluate(() => { const w = window as any; w.one('[data-drawer]').click(); }); await expect(page.locator('aside')).toHaveAttribute('data-open'); await page.keyboard.press('Escape'); expect(await at(page)).toBe('Contents');
+    await press(page, 'summary'); await press(page, '[data-el="whole"]'); expect(await at(page)).toContain('Step 1');
+    await press(page, 'summary'); await press(page, 'nav a >> nth=2'); expect(await at(page)).toBe('The city');
+  });
+
+  test('reader: after a finger or a mouse on the button of the whole, Space scrolls the page and does not open the list again; after a key it opens it', async ({ page }) => {
+    await open(page, `${bare('reader')}<p style="height: 3000px">After</p>`, shadow); const list = page.locator('[data-el="menu"]');
+    await page.locator('summary').click(); await page.locator('[data-el="whole"]').click(); await expect(list).not.toHaveAttribute('open'); expect(await at(page)).not.toMatch(/^Step \d/);
+    await drawnAfter(page, 50); // the browser takes the focus from a hidden button with its next picture
+    await page.keyboard.press('Space'); await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100); await expect(list).not.toHaveAttribute('open');
+    await press(page, 'summary'); await press(page, '[data-el="whole"]'); expect(await at(page), 'the scroll of before can still run, so any step').toMatch(/^Step \d/); await page.keyboard.press('Space'); await expect(list).toHaveAttribute('open');
+  });
+
+  test('reader: with data-top the first step begins at the top of the page, also when its heading is under the fold; without it at its heading', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 }); await open(page, `${bare('reader').replace('<section', '<p style="height: 900px; margin: 0">The title of the text</p><section')}<p style="height: 2000px">After</p>`, shadow);
+    const back = async () => { await press(page, 'section[data-on] a'); await expect(page.locator('article')).toHaveAttribute('data-at', '2'); expect(await page.evaluate(() => scrollY)).toBeGreaterThan(300); await press(page, 'section[data-on] a'); await expect(page.locator('article')).toHaveAttribute('data-at', '1'); await drawnAfter(page, 50); return page.evaluate(() => scrollY); };
+    expect(await back(), 'at its heading').toBeGreaterThan(300);
+    await page.evaluate(() => (window as any).one('article').setAttribute('data-top', '')); expect(await back()).toBe(0);
+  });
+
+  test('drawer: data-behind: the page behind it takes no key and no tap while it is open over it, and not when it stands at the side', async ({ page }) => {
+    const [, opener, rest] = bare('drawer').match(/^(<button[^]*?<\/button>)([^]*)$/)!, two = rest.replace(/<div data-el="scrim"[^>]*><\/div>/, '').replaceAll('drawer-name', 'other-name').replace('id="drawer"', 'id="other" data-behind="page"');
+    await open(page, `<div id="page">${opener}<a href="#x">Under</a></div>${rest.replace('data-accordion', 'data-accordion data-behind="page" data-side="(min-width: 900px)"')}${two}`, shadow);
+    const inert = () => page.locator('#page').evaluate(e => (e as HTMLElement).inert), sync = () => page.evaluate(() => { const w = window as any; w.lib.sync(w.one('#other')); });
+    await page.setViewportSize({ width: 500, height: 700 }); expect(await inert()).toBe(false); await page.evaluate(() => { (window as any).one('#page').inert = true; }); await sync(); expect(await inert(), 'what the app wrote stays').toBe(true); await page.evaluate(() => { (window as any).one('#page').inert = false; });
+    await press(page, '[data-drawer]'); expect(await inert()).toBe(true); expect(await at(page)).toBe('Close'); await sync(); expect(await inert(), 'another drawer that is closed').toBe(true);
+    await page.keyboard.press('Escape'); expect(await inert()).toBe(false); expect(await at(page)).toBe('Contents');
+    await press(page, '[data-drawer]'); await page.evaluate(() => { (window as any).answer.no = () => true; }); await page.keyboard.press('Escape'); expect(await inert(), 'the app keeps it open').toBe(true);
+    await page.setViewportSize({ width: 1000, height: 700 }); await expect.poll(inert, 'at the side').toBe(false);
+  });
+
+  test('contents: a pane far down in the page has a line of its own; the scroll of the page round it moves no mark', async ({ page }) => {
+    await open(page, `<div style="height: 500px"></div>${bare('contents')}<div style="height: 2000px"></div>`, shadow, '[data-el="pane"] { height: 80px; overflow: auto } h3 { margin: 0 } p { height: 200px; margin: 0 }');
+    const now = () => page.locator('nav a').evaluateAll(l => l.map(a => a.getAttribute('aria-current'))), to = (y: number) => page.locator('[data-el="pane"]').evaluate((e, y) => { e.scrollTop = y; }, y);
+    await to(230); await expect.poll(now).toEqual([null, 'true', null]);
+    await page.evaluate(() => scrollTo(0, 560)); await drawnAfter(page, 60); expect(await now()).toEqual([null, 'true', null]);
+    await to(0); await expect.poll(now).toEqual(['true', null, null]);
+  });
+
   test('contents: the mark goes along with the scroll of a pane, and says so before; the app can refuse, and can write the place', async ({ page }) => {
     await open(page, bare('contents'), shadow, '[data-el="pane"] { height: 80px; overflow: auto; position: absolute; top: 0 } h3 { margin: 0 } p { height: 200px; margin: 0 }');
     const now = () => page.locator('nav a').evaluateAll(l => l.map(a => a.getAttribute('aria-current'))), to = (y: number) => page.locator('[data-el="pane"]').evaluate((e, y) => { e.scrollTop = y; }, y);
@@ -176,6 +218,39 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await to(190); await drawnAfter(page, 50); expect(await now(), '110 px from the top: under the bar and 40 px more').toEqual(['location', null]);
     await to(210); await expect.poll(now).toEqual([null, 'location']);
     await page.evaluate(() => { (window as any).one('nav').dataset.controlled = ''; }); await to(0); await drawnAfter(page, 50); expect(await now()).toEqual([null, 'location']);
+  });
+
+  test('contents: data-line puts the line at a part of the height, for a mark that goes along when a place is near the middle', async ({ page }) => {
+    await page.setViewportSize({ width: 800, height: 700 }); await open(page, `<nav data-part="contents" data-follow data-line="40%"><a data-el="link" href="#one">One</a><a data-el="link" href="#two">Two</a></nav><div id="pane" style="position: fixed; inset: 0; overflow: auto"><h3 id="one" style="margin: 0; height: 600px">One</h3><h3 id="two" style="margin: 0; height: 1500px">Two</h3></div>`, shadow);
+    const now = () => page.locator('nav a').evaluateAll(l => l.map(a => a.getAttribute('aria-current'))), to = (y: number) => page.locator('#pane').evaluate((e, y) => { e.scrollTop = y; }, y);
+    await to(310); await drawnAfter(page, 50); expect(await now(), '290 px from the top, and the line is at 280').toEqual(['true', null]);
+    await to(330); await expect.poll(now).toEqual([null, 'true']); await to(0); await expect.poll(now).toEqual(['true', null]);
+    await page.locator('#pane').evaluate(e => { e.style.inset = '300px 0 auto'; e.style.height = '400px'; });
+    await to(430); await drawnAfter(page, 50); expect(await now(), 'in a pane the line is at a part of the pane: 460, and the place at 470').toEqual(['true', null]);
+    await to(450); await expect.poll(now).toEqual([null, 'true']);
+  });
+
+  test('contents and reader: a box that only hides what is too wide is no pane: the page scrolls', async ({ page }) => {
+    test.skip(shadow, 'in a shadow root the contents follow a pane, not the page');
+    await page.setViewportSize({ width: 800, height: 700 });
+    await open(page, `<nav data-part="contents" data-follow data-line="40%" style="position: fixed; top: 0">${[1, 2, 3].map(i => `<a data-el="link" href="#p${i}">${i}</a>`).join('')}</nav><div style="overflow-x: hidden">${[1, 2, 3].map(i => `<h3 id="p${i}" style="margin: 0; height: 900px">${i}</h3>`).join('')}${bare('reader').replace('data-at="1"', 'data-at="1" data-top')}<p style="height: 2000px">After</p></div>`, false);
+    const now = () => page.locator('nav').first().locator('a').evaluateAll(l => l.findIndex(a => a.hasAttribute('aria-current')) + 1);
+    for (const at of [1, 2, 3]) { await page.evaluate(i => document.getElementById(`p${i}`)!.scrollIntoView(), at); await expect.poll(now).toBe(at); }
+    await press(page, 'section[data-on] a'); await press(page, 'section[data-on] a'); await expect(page.locator('article')).toHaveAttribute('data-at', '1'); await expect.poll(() => page.evaluate(() => scrollY), 'the top of the page').toBe(0);
+  });
+
+  test('drawer: a disclosure with a button in a group is its own, and the group stays', async ({ page }) => {
+    await open(page, bare('drawer').replace('<a data-el="link" href="#hills">', '<div data-part="disclosure" id="inner"><button type="button" data-el="head">More</button><p data-el="body">Deep</p></div>$&'), shadow);
+    await press(page, '[data-drawer]'); await told(page); const inner = page.locator('#inner button'), group = page.locator('[data-el="group"] > [data-el="head"]').first();
+    for (const on of [true, false]) { await press(page, '#inner button'); expect(await told(page)).toEqual([{ open: on }]); await expect(inner).toHaveAttribute('aria-expanded', String(on)); expect(await page.locator('#inner p').evaluate(e => (e as HTMLElement).inert)).toBe(!on); await expect(group).toHaveAttribute('aria-expanded', 'true'); }
+  });
+
+  test('drawer: data-behind: what the app made inert stays so, and of two open drawers the last one gives the page back', async ({ page }) => {
+    const [, opener, rest] = bare('drawer').match(/^(<button[^]*?<\/button>)([^]*)$/)!, one = rest.replace('data-accordion', 'data-behind="page"');
+    await open(page, `<div id="page">Page</div>${opener}${one}${opener.replaceAll('"drawer"', '"other"').replace('Contents', 'Second')}${one.replace(/(id|data-scrim)="drawer"/g, '$1="other"').replaceAll('drawer-name', 'other-name')}`, shadow, '[data-scrim] { display: none }');
+    const inert = () => page.locator('#page').evaluate(e => (e as HTMLElement).inert), tap = (id: string) => page.evaluate(id => { (window as any).one(`[data-drawer="${id}"]`).click(); }, id);
+    for (const [first, last] of [['drawer', 'other'], ['other', 'drawer']]) { await tap(first); await tap(last); expect(await inert()).toBe(true); await tap(first); expect(await inert(), `${last} is still open`).toBe(true); await tap(last); expect(await inert()).toBe(false); }
+    await page.evaluate(() => { (window as any).one('#page').inert = true; }); await tap('drawer'); await tap('drawer'); expect(await inert(), 'the app wrote it').toBe(true);
   });
 
   test('continue: a place, no place, and a place again', async ({ page }) => {
@@ -232,6 +307,16 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await press(page, 'button'); await end(); await expect(button).toHaveText('Copied'); await page.evaluate(() => { const b = (window as any).one('button'); b.replaceWith(Object.assign(document.createElement('button'), { textContent: 'New' })); (window as any).one('button').dataset.el = 'button'; }); await page.clock.runFor(1700); await expect(button).toHaveText('New');
   });
 
+  test('copy: a clipboard that never answers takes a new tap after eight seconds', async ({ page }) => {
+    await page.addInitScript(() => { const w = window as any; w.copied = []; w.ends = []; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: (t: string) => new Promise<void>(ok => { w.copied.push(t); w.ends.push(ok); }) } }); });
+    await page.clock.install(); await open(page, bare('copy'), shadow); const tries = () => page.evaluate(() => (window as any).copied.length), end = (i: number) => page.evaluate(i => (window as any).ends[i](), i);
+    await press(page, 'button'); await page.clock.runFor(7000); await press(page, 'button'); expect(await tries(), 'a question of the browser can be open').toBe(1);
+    await page.clock.runFor(1100); await press(page, 'button'); expect(await tries()).toBe(2);
+    await end(1); await expect(page.locator('button')).toHaveText('Copied'); await page.clock.runFor(1700); await expect(page.locator('button')).toHaveText('Copy prompt');
+    // the time of a try that was answered ends nothing of the next one
+    await press(page, 'button'); await page.clock.runFor(5600); await end(2); await expect(page.locator('button')).toHaveText('Copied'); await page.clock.runFor(1700); await press(page, 'button'); await page.clock.runFor(1500); await press(page, 'button'); expect(await tries()).toBe(4);
+  });
+
   test('copy: when the browser refuses, the text is selected and the button says so for eight seconds', async ({ page }) => {
     await clipboard(page, true); await page.clock.install(); await open(page, bare('copy'), shadow); await press(page, 'button');
     await expect(page.locator('button')).toHaveText('Selected: copy it by hand'); await expect(page.locator('button')).toHaveAttribute('data-state', 'refused');
@@ -261,6 +346,17 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await press(page, 'summary', 'Space'); await expect(answer).toBeHidden(); expect(await page.locator('li').count()).toBe(2);
   });
 
+  test('disclosure with a button at any place: the button says open, the closed text takes no key, the app can refuse; a fold in it is its own', async ({ page }) => {
+    await open(page, `<div data-part="disclosure" id="more"><div data-el="body">The rest of the text. <a href="#x">A link</a><div data-part="disclosure" id="inner"><button type="button" data-el="head" aria-expanded="true">Inner</button><p data-el="body">Deep</p></div></div><button type="button" data-el="head">Read more</button></div>`, shadow);
+    const button = page.locator('#more > button'), body = page.locator('#more > div'), inner = page.locator('#inner'), inert = (s = '#more > div') => page.locator(s).evaluate(e => (e as HTMLElement).inert);
+    await expect(button).toHaveAttribute('aria-expanded', 'false'); expect(await inert()).toBe(true); expect(await inert('#inner p')).toBe(false); await expect(inner).toHaveAttribute('data-open'); expect(await body.getAttribute('id')).toBe(await button.getAttribute('aria-controls'));
+    await press(page, '#more > button'); await expect(button).toHaveAttribute('aria-expanded', 'true'); await expect(page.locator('#more')).toHaveAttribute('data-open'); expect(await inert()).toBe(false); expect(await told(page)).toEqual([{ open: true }]); expect(await at(page)).toBe('Read more');
+    await press(page, '#inner button', 'Space'); await expect(inner).not.toHaveAttribute('data-open'); expect(await inert('#inner p')).toBe(true); await expect(button).toHaveAttribute('aria-expanded', 'true'); await told(page);
+    await page.evaluate(() => { (window as any).answer.no = () => true; }); await press(page, '#more > button'); await expect(button).toHaveAttribute('aria-expanded', 'true'); expect(await told(page)).toEqual([{ open: false }]);
+    await page.evaluate(() => { const w = window as any, part = w.one('#more'); w.answer.no = null; part.lastElementChild.setAttribute('aria-expanded', 'false'); w.lib.sync(part); }); expect(await inert(), 'the app wrote it').toBe(true);
+    await page.evaluate(() => { const w = window as any; w.one('#more').dataset.controlled = ''; w.told.length = 0; }); await press(page, '#more > button'); expect(await told(page)).toEqual([{ open: true }]); await expect(button).toHaveAttribute('aria-expanded', 'false'); expect(await inert()).toBe(true);
+  });
+
   test('a part that the app draws (data-controlled): the library sends what a person asks for and writes nothing', async ({ page }) => {
     await clipboard(page); await open(page, ['drawer', 'copy', 'theme'].map(bare).join('').replace(/data-part="(drawer|copy|theme)"/g, 'data-part="$1" data-controlled'), shadow);
     const all = () => page.evaluate(() => (window as any).root.querySelector('aside').outerHTML + (window as any).root.querySelector('[data-part="copy"]').outerHTML), was = await all();
@@ -269,10 +365,28 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
   });
 });
 
+for (const order of [['drawer', 'tiles'], ['tiles', 'drawer']]) test(`drawer: over an open tile (${order.join(', then ')}) one Escape closes the drawer alone, and the page stays where it is`, async ({ page }) => {
+  await serve(page, `<!doctype html><html lang="en"><meta charset="utf-8"><title>x</title><style>${read('lib.css')}${read('drawer.css')}</style>${bare('drawer')}${bare('tiles')}<p style="height: 4000px">x</p><script type="module">${order.map(f => `import './${f}.js';`).join(' ')} import { mount } from './core.js'; mount(document); window.root = document; window.ready = true;</script></html>`);
+  await page.goto('http://learn.test/page.html'); await page.waitForFunction(() => (window as any).ready);
+  const open = page.locator('[data-el="tile"][aria-expanded="true"]'); await expect(open).toHaveCount(1);
+  await page.evaluate(() => { scrollTo(0, 1500); document.querySelector<HTMLElement>('[data-drawer]')!.click(); }); await expect(page.locator('aside')).toHaveAttribute('data-open');
+  await page.keyboard.press('Escape'); await expect(page.locator('aside')).not.toHaveAttribute('data-open'); await expect(open, 'the tile is still open').toHaveCount(1);
+  expect(await at(page)).toBe('Contents'); expect(await page.evaluate(() => scrollY)).toBe(1500);
+  await page.keyboard.press('Escape'); await expect(open).toHaveCount(0);
+});
+
 test('with no script all of the text is there, each question too, and the drawer is not in the way', async ({ page }) => {
   await page.setContent(`<!doctype html><html lang="en"><title>x</title><style>${LAYOUT.map(read).join('\n')}</style>${['drawer', 'reader', 'contents', 'continue', 'wide', 'copy', 'questions'].map(bare).join('')}</html>`);
   expect(await seen(page, 'article h3')).toEqual(['The land', 'The river', 'The city']); await expect(page.locator('footer')).toBeVisible(); await expect(page.locator('aside')).not.toBeVisible(); expect(await seen(page, '[data-part="continue"] a')).toEqual(['Continue 7 The walls']);
   await page.getByText('Answer').first().click(); await expect(page.getByText('The third.')).toBeVisible();
+});
+
+test('drawer: in the document over an open tile in a shadow root, one Escape closes the drawer alone', async ({ page }) => {
+  await serve(page, `<!doctype html><html lang="en"><meta charset="utf-8"><title>x</title><style>${read('drawer.css')}</style>${bare('drawer')}<div id="host"><template shadowrootmode="open">${bare('tiles')}</template></div><script type="module">import './tiles.js'; import './drawer.js'; import { mount } from './core.js'; mount(document); mount(document.getElementById('host').shadowRoot); window.ready = true;</script></html>`);
+  await page.goto('http://learn.test/page.html'); await page.waitForFunction(() => (window as any).ready); const tile = page.locator('[data-el="tile"][aria-expanded="true"]');
+  await page.evaluate(() => { document.querySelector<HTMLElement>('[data-drawer]')!.click(); }); await tile.focus();
+  await page.keyboard.press('Escape'); await expect(page.locator('aside')).not.toHaveAttribute('data-open'); await expect(tile, 'the tile is still open').toHaveCount(1);
+  await tile.focus(); await page.keyboard.press('Escape'); await expect(tile).toHaveCount(0);
 });
 
 test('drawer: the page behind it does not scroll while it is open, and stop() takes the listeners away', async ({ page }) => {

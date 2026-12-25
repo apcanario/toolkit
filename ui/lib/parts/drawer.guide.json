@@ -33,7 +33,7 @@
   "limits": [
     "trial: one app has it",
     "in a shadow root the keyboard closes it only while the focus is in that root, and the page itself keeps what is behind it still",
-    "stop() does not end the listener of the media query", "an open drawer that is taken out of the page leaves its scrim until the next tap: call shut() first",
+    "stop() does not end the listener of the media query", "an open drawer that is taken out of the page leaves its scrim until the next tap, and with data-behind the page dead: call shut() first", "an element of data-behind that the app draws anew while the drawer is open is inert after sync(drawer)",
     "no person has tested it with a screen reader"
   ],
   "related": ["sheet", "disclosure", "contents"],

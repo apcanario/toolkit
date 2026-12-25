@@ -4,10 +4,11 @@
 //   el.addEventListener('partchange', e => { if (e.target === el && e.detail.at) localStorage.setItem('page', e.detail.at); });   data-at="3" is where it begins
 import './button.js';
 import { placeOf } from './contents.js';
-import { all, define, named, partOf, send, set, sync, write } from './core.js';
+import { all, define, isSeen, named, partOf, send, set, sync, write } from './core.js';
 
 const PART = 'reader', STEP = '[data-el="step"]';
 const drawn = new WeakMap(); // reader -> the place, the whole and the count that it shows: what a link opened after the last step stays open until one of them changes
+let hand = false; // the last press was of a finger or a mouse: Space scrolls the page then, and does not open the list
 // a pager in the text has steps too: those of this reader stand in no other part
 const stepsOf = el => all(el, STEP).filter(step => step.parentElement.closest('[data-part]') === el), isWhole = el => el.hasAttribute('data-whole');
 const stepOf = (el, target) => stepsOf(el).find(step => step.contains(target));
@@ -18,8 +19,10 @@ function head(el) {
   const at = +el.dataset.at, step = stepsOf(el)[at - 1];
   if (at > 1 || isWhole(el)) return (named(step, 'head') ?? step).scrollIntoView();
   let pane = step.parentElement;
-  while (pane && pane !== document.body && !/auto|scroll/.test(getComputedStyle(pane).overflowY)) pane = pane.parentElement;
+  while (pane && pane !== document.body && !(pane.scrollHeight > pane.clientHeight && /auto|scroll/.test(getComputedStyle(pane).overflowY))) pane = pane.parentElement;
   (pane && pane !== document.body ? pane : window).scrollTo(0, 0);
+  // what stands over the first step is the head of this text: its top is the place
+  if (el.hasAttribute('data-top')) return;
   // something stands over the reader, and its first step is not there yet
   const top = (named(step, 'head') ?? step).getBoundingClientRect().top;
   if (top > (pane && pane !== document.body ? pane.getBoundingClientRect().bottom : innerHeight)) (named(step, 'head') ?? step).scrollIntoView();
@@ -27,7 +30,7 @@ function head(el) {
 /** Was the focus on something that is not shown now? */
 function lost(el) {
   const at = /** @type {any} */ (el.getRootNode()).activeElement;
-  return !!at && at !== document.body && !at.checkVisibility({ visibilityProperty: true });
+  return !!at && at !== document.body && !isSeen(at);
 }
 /** The link that was used went away with its step or with the list. A heading that can take the focus (tabindex="-1") gets it: a screen reader reads on there. */
 function follow(el, step) {
@@ -50,7 +53,7 @@ function turnWhole(el, on) {
   shut(el);
   sync(el);
   // the button can stand in the list that is closed now: then the way into the list has the focus
-  if (lost(el)) named(el, 'menu')?.querySelector('summary')?.focus({ preventScroll: true });
+  if (!hand && lost(el)) named(el, 'menu')?.querySelector('summary')?.focus({ preventScroll: true });
   if (!on || +el.dataset.at > 1) head(el);
   return true;
 }
@@ -83,6 +86,8 @@ define(PART, {
     if (drawn.get(el) !== now) { drawn.set(el, now); el.toggleAttribute('data-end', whole || at === count); }
   },
   on: {
+    pointerdown() { hand = true; },
+    keydown() { hand = false; },
     click(e, root) {
       // a tap beside the open list closes it
       for (const menu of all(root, `[data-part="${PART}"] [data-el="menu"][open]`)) if (!menu.contains(e.target) && !menu.closest('[hidden]')) menu.open = false;

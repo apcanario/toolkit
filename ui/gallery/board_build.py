@@ -234,6 +234,11 @@ def captions(board: Board) -> str:
     return out
 
 
+# a panel that is open from the start would play its entrance at the load (@starting-style): until the scripts have run and the page is there, nothing goes to its place. With no script it is a picture.
+# It goes with the styles of a page that has board.js or board_parts.js, which end it: a page with a script of its own must do that itself
+BEGIN = "<style data-begin>:host, *, *::before, *::after { transition: none !important; }</style>"
+
+
 def grid(board: Board, look: Look, styles: str, tag: str = "main") -> str:
     """The grid dressed in one look, as a declarative shadow root: complete with no script. `styles`: the elements that hold or link
     the CSS; the one with the look has data-look="<name>"."""
@@ -328,9 +333,10 @@ def data(board: Board, inline: bool = False, under: dict | None = None) -> str:
 
 
 def joined(paths: list) -> str:
-    """Modules as one classic script: each file in a function of its own."""
-    out = []
-    for path in paths:
+    """Modules as one classic script: each file in a function of its own. After core.js comes what some of them share beside it (strokes.js, entry.js): no part, so no list names it."""
+    out, texts = [], {p: p.read_text("utf-8") for p in paths}
+    shared = [f for core in paths if core.name == "core.js" for n in ("strokes", "entry") if (f := core.with_name(f"{n}.js")) not in texts and any(re.search(rf"^import .*/{n}\.js';", t, flags=re.M) for t in texts.values())]
+    for path in [q for p in paths for q in ([p, *shared] if p.name == "core.js" else [p])]:
         code = path.read_text("utf-8")
         code = re.sub(r"^import '[./]+(?:[\w-]+/)*[\w-]+\.js';\n", "", code, flags=re.M)
         code = re.sub(r"^import (\{[^}]*\}) from '[./]+(?:[\w-]+/)*([\w-]+)\.js';", lambda m: f"const {m[1].replace(' as ', ': ')} = ${m[2].replace('-', '_')};", code, flags=re.M)
@@ -392,7 +398,7 @@ def one_file(board: Board) -> str:
         "mode": first.mode, "title": "Systems switchboard", "back": "",
         "head": "<style>\n" + page_css(board) + "\n" + "\n".join(inside(k) for k in board.looks.values()) + "\n</style>",
         "bar": switches(board) + "<noscript>The switches need JavaScript.</noscript>",
-        "grid": grid(board, first, styles), "form": form(board, first, styles),
+        "grid": grid(board, first, styles + BEGIN), "form": form(board, first, styles + BEGIN),
         "under": below[first.name], "instruments": instruments(board), "seed": seed(board),
         "script": "".join(f"<script>\n{front_script(k)}\n</script>\n" for k in board.looks.values() if k.front) + "".join(f"<script>\n{drawings(k)}\n</script>\n" for k in board.looks.values() if k.played) + f'<script type="application/json" id="fronts">{data(board, True, below)}</script>\n<script>\n{script(board)}\n</script>',
     })
@@ -447,7 +453,7 @@ def write_site(board: Board, out: Path) -> None:
             "back": f'<a href="{up}?theme={name}">All looks</a>' if name else "",
             "head": link(f"{up}page.css") + link(f"{own}page.css"),
             "bar": switches(board, k.name if name else "", lambda n, up=up: f"{up}{n}/"),
-            "grid": grid(board, k, styles), "form": form(board, k, styles),
+            "grid": grid(board, k, styles + BEGIN), "form": form(board, k, styles + BEGIN),
             "under": below[k.name], "instruments": "" if name else instruments(board), "seed": "" if name else seed(board),
             "script": (f'<script src="front.js" defer></script>' if k.front else "") + f'<script src="{up}parts.js" defer></script>' if name else f'<script type="application/json" id="fronts">{data(board)}</script>\n<script src="files.js" defer></script>\n<script src="board.js" defer></script>',
         }), "utf-8")

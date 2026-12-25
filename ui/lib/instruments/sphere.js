@@ -6,7 +6,8 @@
 //   fill(part, { points: [{ id, name, group, size, named }], links: [[a, b, weight, word]], groups: [{ id, name, role }], words });
 //   data-arcs on the part: each link with a word is an arc over the ball, quiet until its point is chosen or pointed at. scale: 'log' and a state: 'ring' of a point: fill() below.
 //   part.addEventListener('partchange', e => { const { phase, id, point } = e.detail; … });   select(part, id), focus(part, id), groups(part, ids): the app itself
-import { all, define, give, idOf, isControlled, isOff, named, noThrow, partOf, send, set, write } from '../core.js';
+import { all, define, give, idOf, isControlled, isOff, named, partOf, send, set, write } from '../core.js';
+import { noThrow } from '../strokes.js';
 import { drawings, still } from './frames.js';
 
 const PART = 'sphere', TAU = Math.PI * 2, GOLD = 2.39996;

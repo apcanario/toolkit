@@ -17,12 +17,17 @@ function mark(el) {
     if (i + 1 === +el.dataset.at) set(link, 'aria-current', el.dataset.current ?? 'true'); else if (link.hasAttribute('aria-current')) link.removeAttribute('aria-current');
   });
 }
-/** The number of the last place above the line, 1 before all of them. 0: none of them is on the page now. The line is under what covers the head of the page: data-under, or the bar that the list is in. */
+/** The box round a place that scrolls by itself, if there is one: the page is none, and a box with overflow-x: hidden says "auto" and has nothing to scroll. */
+function paneOf(place) {
+  for (let at = place?.parentElement; at && at !== document.body; at = at.parentElement) if (at.scrollHeight > at.clientHeight && /auto|scroll/.test(getComputedStyle(at).overflowY)) return at;
+  return null;
+}
+/** The number of the last place above the line, 1 before all of them. 0: none of them is on the page now. The line is under the head of the pane that the places are in, and under what covers the head of the page: data-under, or the bar that the list is in. With data-line it is at that part of the height of the pane, or of the window. */
 function read(el, root) {
-  const over = root.getElementById(el.dataset.under ?? '') ?? el.closest('[data-el="bar"]'), line = Math.max(0, over?.getBoundingClientRect().bottom ?? 0) + SLACK;
+  const over = root.getElementById(el.dataset.under ?? '') ?? el.closest('[data-el="bar"]'), places = linksOf(el).map(link => placeOf(link, root)), pane = paneOf(places.find(Boolean));
+  const box = pane?.getBoundingClientRect(), line = el.dataset.line ? (box?.top ?? 0) + (box?.height ?? innerHeight) * parseFloat(el.dataset.line) / 100 : Math.max(0, over?.getBoundingClientRect().bottom ?? 0, box?.top ?? 0) + SLACK;
   let at = 0;
-  linksOf(el).forEach((link, i) => {
-    const place = placeOf(link, root);
+  places.forEach((place, i) => {
     if (place?.getClientRects().length) at = place.getBoundingClientRect().top <= line ? i + 1 : at || 1;
   });
   return at;

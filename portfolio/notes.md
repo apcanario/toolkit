@@ -431,9 +431,30 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the two copies of `scroller()` did not agree, and nobody had seen it: in a page that scrolls its body a jump in the glossary moved nothing. A reviewer who did not build it found that the first repair of the touch pad kept its frames going after `stop()`, and that a meter could come back with an old level.
 - **Picture:** none, nothing on the screen is different (`docs/plans/lib-keys/equal.mjs`).
 
+### LIB-PAIR: the first px of two fingers
+- **Changed:** `noThrow()` in `ui/lib/core.js`: two fingers with no zoom are held until their way is clear, and not only when their first px goes to the side.
+- **Decision:** 5 px more up or down than to the side gives them to the browser. Lost: to hold every stroke of two fingers, for that takes a scroll away.
+- **Numbers:** 20 taps for each of eight directions: 0 of 20 for six of them before, 20 of 20 for all now (`docs/plans/lib-keys/first-px.mjs`).
+- **Went wrong:** the tests of NOTE-TAP began each stroke to the side with a clean first px. A hand does not.
+- **Picture:** none, nothing on the screen is different.
+
+### DOCS-FAULTS: the documentation as a visitor sees it
+- **Changed:** ten parts are live in all looks on their pages; the scripts go out without comments; an example is a guest that stores under its own names and does not move the page; the search knows the names of other kits.
+- **Decision:** the switchboard's own code dresses the ten, and a page gets only the second style file that it needs. Lost: one file with all styles, 5 kB more on each of these pages.
+- **Numbers:** the page of a standard part 83.2 kB, before 89.2, limit 89.5 (`lib-docs.spec.ts`). 12 of 20 common names found no part before, 0 now.
+- **Went wrong:** the first live tiles had no styles in 14 of 15 looks, and the test said they were dressed: one shared class was enough for it. Then a change of look threw the text and the pictures of the app away. A picture showed both.
+- **Picture:** none of its own; each page of the ten, in each look.
+
 ### TRAIN-8: tests that asked before anything was drawn
 - **Changed:** 35 test files wait for a drawn picture after a change; a way to make frames late on purpose; two branches, LIB-KEYS and TOOLS-1; three guides say what the library does itself.
 - **Decision:** the same time as before and two frames on top, in one place. Lost: longer times, which only make the chance smaller, and a tolerance, which asks for less.
 - **Numbers:** with whole frames late 24 tests were red. In WebKitGTK a tap on a tile that was not drawn yet was lost in 4 of 415 loads, with the wait in 0 of 300.
 - **Went wrong:** three Safari runs in a row found one such test each, and each looked like chance. The first shim made single callbacks late, which no browser does, and had 45 red. In two places the new wait was wrong itself, for they look in the middle of a motion.
+- **Picture:** none, nothing on the screen is different.
+
+### TRAIN-9: what two apps wrote down when they took the parts
+- **Changed:** the second part of LIB-KEYS (its own block above); `core.js` in three files; `drawer.js`, `reader.js`, `contents.js`, `copy.js`, `tiles.js`, `sheet.js`; a second form of the disclosure, with a button at any place.
+- **Decision:** what few parts use goes out of `core.js`, and an app that calls `noThrow()` itself changes one line. Lost: a line in `core.js` that gives it on, for then each app carries the file again. The drawer makes the page behind it dead only when the app names it (`data-behind`). Lost: always, for the opener can stand in that page and the drawer too.
+- **Numbers:** `core.js` 13.4 kB before, 8.3 after. The page of the shop: 158.6 kB of gzip before, 156.9 after, on a copy.
+- **Went wrong:** a fresh reviewer broke the first draft in five places: the drawer gave back a page that the app itself had made inert, or that a second drawer still held; it took the button of a disclosure for the head of its group; a box that only hides what is too wide counted as a pane; a tile in a shadow root did not see the drawer. The sheet called `isSeen()` and did not import it: neither the reviewer nor the 109 checks of the shop saw it, the test of the sheet on GitHub did. The stand-in for `checkVisibility()` from the site called a button in a closed list seen, in a browser of today.
 - **Picture:** none, nothing on the screen is different.

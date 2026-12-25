@@ -25,7 +25,7 @@ class Clone(unittest.TestCase):
         self.clone, self.into = Path(tmp.name) / "toolkit", Path(tmp.name) / "app" / "lib"
         (self.clone / "ui" / "lib" / "instruments").mkdir(parents=True)
         self.git("init", "-q")
-        self.commit = self.save({n: (LIB / n).read_bytes() for n in ("core.js", "choice.js", "sheet.js", "slider.js", "tabs.js", "lib.css", "instruments/handpan.js", "instruments/handpan.css", "instruments/frames.js", "instruments/instruments.css")})
+        self.commit = self.save({n: (LIB / n).read_bytes() for n in ("core.js", "choice.js", "sheet.js", "slider.js", "tabs.js", "lib.css", "strokes.js", "instruments/handpan.js", "instruments/handpan.css", "instruments/frames.js", "instruments/instruments.css")})
 
     def git(self, *args):
         return subprocess.run(["git", "-C", str(self.clone), "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false", *args], check=True, capture_output=True, text=True).stdout.strip()
@@ -66,10 +66,10 @@ class Take(Clone):
 
     def test_a_part_brings_its_layout_and_one_with_no_code_its_contract(self):
         (self.clone / "ui" / "lib" / "parts").mkdir()
-        self.save({n: (LIB / n).read_bytes() for n in ("select.js", "table.js", "table.css", "parts/link.json")})
-        self.assertEqual(set(self.take("select", "table")["files"]), {"core.js", "select.js", "table.js", "lib.css", "table.css"})
-        self.assertEqual(set(self.take()["files"]), {"core.js", "select.js", "table.js", "lib.css", "table.css"}, "the same again")
-        self.assertEqual(set(self.take("select", "link")["files"]), {"core.js", "select.js", "table.js", "lib.css", "table.css", "link.json"})
+        self.save({n: (LIB / n).read_bytes() for n in ("select.js", "entry.js", "table.js", "table.css", "parts/link.json")})
+        self.assertEqual(set(self.take("select", "table")["files"]), {"core.js", "entry.js", "select.js", "table.js", "lib.css", "table.css"})
+        self.assertEqual(set(self.take()["files"]), {"core.js", "entry.js", "select.js", "table.js", "lib.css", "table.css"}, "the same again")
+        self.assertEqual(set(self.take("select", "link")["files"]), {"core.js", "entry.js", "select.js", "table.js", "lib.css", "table.css", "link.json"})
 
     def test_the_check_names_a_file_edited_missing_or_not_in_the_lock(self):
         self.take("choice", "sheet")
@@ -107,7 +107,7 @@ class Take(Clone):
 
     def test_an_instrument_comes_in_its_folder_with_its_style_and_what_it_imports_is_there(self):
         self.take("tabs", "handpan")
-        names = ["core.js", "tabs.js", "lib.css", "instruments/handpan.js", "instruments/handpan.css", "instruments/frames.js", "instruments/instruments.css"]
+        names = ["core.js", "strokes.js", "tabs.js", "lib.css", "instruments/handpan.js", "instruments/handpan.css", "instruments/frames.js", "instruments/instruments.css"]
         self.assertEqual(list(json.loads((self.into / "lock.json").read_text("utf-8"))["files"]), names)
         for n in names:
             self.assertEqual((self.into / n).read_bytes(), (LIB / n).read_bytes())
@@ -139,10 +139,10 @@ class Take(Clone):
     def test_a_part_needs_no_other_part(self):
         for part in LIB.glob("*.js"):
             if part.stem not in self.MADE:
-                self.assertLessEqual(set(re.findall(r"^import (?:.* from )?'(.+?)'", part.read_text("utf-8"), re.M)), {"./core.js"}, part.name)
+                self.assertLessEqual(set(re.findall(r"^import (?:.* from )?'(.+?)'", part.read_text("utf-8"), re.M)), {"./core.js", *(["./entry.js"] if part.stem in ("field", "select") else [])}, part.name)
         for part in LIB.glob("instruments/*.js"):
             if part.stem not in self.MADE:
-                self.assertLessEqual(set(re.findall(r"^import .* from '(.+?)'", part.read_text("utf-8"), re.M)), {"../core.js", "./frames.js"}, part.name)  # the loop is no part: it comes with each instrument
+                self.assertLessEqual(set(re.findall(r"^import .* from '(.+?)'", part.read_text("utf-8"), re.M)), {"../core.js", "./frames.js", *(["../strokes.js"] if "noThrow(part" in part.read_text("utf-8") else [])}, part.name)  # the loop is no part: it comes with each instrument
 
     # the parts that are made of others: each brings all that it imports, and what those import
     MADE = ("task-cards", "role-rows", "facets", "ladder", "place", "make", "trail-reader", "find-all", "cited-answer", "line-in-place", "work-steps", "finder", "glossary", "picture-dictionary", "reader")
@@ -160,6 +160,29 @@ class Take(Clone):
                 for name in files:
                     for path in re.findall(r"""^import (?:[^'"]* from )?['"](.+?)['"];""", (into / name).read_text("utf-8"), re.M):
                         self.assertTrue(((into / name).parent / path).resolve().is_file(), f"{part}: {name} wants {path}")
+
+    def test_what_few_parts_share_comes_with_those_alone_and_by_its_name(self):
+        self.save({str(f.relative_to(LIB)): f.read_bytes() for f in LIB.glob("**/*") if f.suffix in (".js", ".css")})
+        shared = lambda files: {"strokes.js", "entry.js"} & set(files)
+        for parts, want in ((["tiles", "gallery"], set()), (["field"], {"entry.js"}), (["radar"], {"strokes.js"}), (["slider", "strokes"], {"strokes.js"})):       # the last: an app with a canvas of its own
+            with self.subTest(parts):
+                into = self.into.parent / parts[-1]
+                self.assertEqual(shared(take.take(parts, into, self.clone)["files"]), want)
+                self.assertEqual(shared(take.take([], into, self.clone)["files"]), want, "again, from the lock")
+        self.assertNotRegex((LIB / "core.js").read_text("utf-8"), r"export (?:const|function) (?:noThrow|entry)\b")
+
+    def test_an_app_from_before_strokes_js_gets_it_at_the_next_take(self):
+        now = {n: (LIB / n).read_bytes() for n in ("core.js", "select.js", "entry.js", "instruments/handpan.js")}
+        for n in ("strokes.js",):
+            (self.clone / "ui/lib" / n).unlink()
+        old = self.save({"core.js": b"export const all = 1, noThrow = 1, entry = 1;\n", "select.js": b"import { entry } from './core.js';\n", "instruments/handpan.js": b"import { all, noThrow } from '../core.js';\n"})
+        self.assertEqual(set(self.take("handpan", "select")["files"]) & {"strokes.js", "entry.js"}, set())
+        self.assertEqual(take.check(self.into), [])
+        self.save({**now, "strokes.js": (LIB / "strokes.js").read_bytes()})
+        self.assertLessEqual({"strokes.js", "entry.js"}, set(self.take()["files"]))
+        self.assertEqual(take.check(self.into), [])
+        self.assertNotIn("strokes.js", self.take(at=old, drop=["strokes", "entry"])["files"], "and back")
+        self.assertEqual(take.check(self.into), [])
 
     def app(self, parts):
         """An app that took parts before there were engines: its lock is written here, in the form of that day, and not by take.py."""

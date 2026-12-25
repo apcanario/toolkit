@@ -4,7 +4,8 @@
 // data-swipe="page" on the part, where it stands in a page that scrolls: a swipe that begins on it scrolls the page, and a tap counts when the finger goes up. Without it each touch is the part's, when the finger comes down.
 //   import { wear, feed, draw } from './instruments/radar.js'; import { mount } from './core.js'; mount(document);
 //   part.addEventListener('partchange', e => { hits[e.detail.index] = e.detail.on; });   feed(part, () => data);   wear(part, look);   in each frame: draw(part)
-import { all, define, give, isControlled, isOff, named, noThrow, partOf, rove, send, set } from '../core.js';
+import { all, define, give, isControlled, isOff, named, partOf, rove, send, set } from '../core.js';
+import { noThrow } from '../strokes.js';
 import { still } from './frames.js';
 
 const PART = 'radar', MARK = '[data-el="mark"]';

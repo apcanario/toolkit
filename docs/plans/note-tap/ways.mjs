@@ -1,11 +1,11 @@
 // Thirteen ways of one finger or two over a place that calls noThrow(place, what, true), then a tap on a button: how many taps are heard, how large the page is, how far it scrolled. Real touches, in Chromium.
-//   VERIFY_CHROMIUM=... node docs/plans/note-tap/ways.mjs ["pan-y"] [commit]     the touch-action of the place; a commit: core.js of that one, and not the file of now. About a minute
+//   VERIFY_CHROMIUM=... node docs/plans/note-tap/ways.mjs ["pan-y"] [commit]     the touch-action of the place; a commit from before strokes.js: core.js of that one, and not the file of now. About a minute
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 
 const root = new URL('../../../', import.meta.url), [act = 'pan-y', commit] = process.argv.slice(2), ROUNDS = 4, STEPS = 8;
-const core = commit ? execFileSync('git', ['show', `${commit}:ui/lib/core.js`], { cwd: root, encoding: 'utf8' }) : readFileSync(new URL('ui/lib/core.js', root), 'utf8');
+const core = commit ? execFileSync('git', ['show', `${commit}:ui/lib/core.js`], { cwd: root, encoding: 'utf8' }) : readFileSync(new URL('ui/lib/strokes.js', root), 'utf8');
 // where the fingers are, k from 0 to 1
 const WAYS = {
   'two to the side': k => [[60+120*k,120],[60+120*k,240]],

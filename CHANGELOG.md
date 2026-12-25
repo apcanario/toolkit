@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-25 — Step TRAIN-9: what learning and the shop asked of the library (no version)
+From `docs/plans/learn-2/README.md` of learning and `docs/plans/sport-3/README.md` of shomen-sports. No look is different.
+- **`core.js` has only what each app uses.** `noThrow()` is in `ui/lib/strokes.js` and what field and select share in `ui/lib/entry.js`; `core.js` has 8.3 kB and had 13.4. `ui/take.py` brings them with the parts that import them, also into a folder that was taken before.
+- **An app that imports `noThrow` or `entry` from `core.js` itself must change that line:** `import { noThrow } from './strokes.js';`, and `take.py strokes` brings the file. An app whose own build reads one import line in each part finds two in field, select and the instruments that a finger draws on.
+- **Drawer:** one Escape closes the drawer alone, and not the tile that is open behind it; the page does not jump to the button. New: `data-behind="<id>"` makes the page behind the open drawer `inert`.
+- **Reader:** after a finger or a mouse on "Whole text" Space scrolls the page and does not open the list again; after a key the focus is on the list as before. New: `data-top`, for a text whose own title stands over its first step.
+- **Contents:** new: `data-line="40%"`, the height at which a place counts as read.
+- **Copy:** a clipboard that never answers takes a new tap after 8 seconds.
+- **Drawer, reader and sheet** ask `isSeen()` of `core.js`: in Safari before 17.4, which has no `checkVisibility()`, the first two stopped with an error.
+- **Contents and reader:** a box with `overflow-x: hidden` that has nothing to scroll is no pane, so the mark follows the page and the first step goes to its top.
+- **Two tests of the board** paint the page whole before each picture. They were red by chance.
+- **The test of the starter's standard parts** is in two halves, with the same parts and the same questions: on a slow machine of GitHub it took more than its 2 minutes.
+- **Disclosure:** a second form, with a button at any place, also under its text. No look here draws it: the app writes how the closed text folds.
+
+With LIB-KEYS, second part (`docs/plans/lib-keys/README.md`):
+- **Two fingers on a place with `touch-action: pan-y`:** a stroke to the side takes no tap away when its first px, up to 4, go up, down or slanting (ram found it). It is in `ui/lib/strokes.js`.
+- **`contents`:** a pane that scrolls has a line of its own, under its head. With `data-line` it is a part of the pane.
+- **Documentation:** the ten parts of the shop and of the reading are live in each look; Install names each part; the search knows `toc`, `lightbox`, `burger`, `accordion` and more; an example stores under names of its own and does not move the page round it; "Copy a whole page" works on the pages of parts with no script. Its scripts go out without their comments.
+- **Board:** a swipe that begins on the radar or the bloom scrolls the page, and no panel plays its entrance at the load. The portfolio takes the board and the documentation again.
+
 ## 2026-12-25 — Step TRAIN-8: tests that wait for the picture, LIB-KEYS and TOOLS-1 (no version)
 - **About 160 waits in 35 test files end with a picture and not with a time alone:** `drawnAfter()` in `ui/tests/drawn.ts` waits as long as before, and then for two frames that were drawn. WebKit on GitHub was red by chance where a frame came late. No test asks for less.
 - **`ui/late.config.ts`** makes whole frames late on purpose and so finds such a test: 24 were red with it.

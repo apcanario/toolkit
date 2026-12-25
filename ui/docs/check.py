@@ -33,7 +33,8 @@ class Page(HTMLParser):
         if "id" in a and "template" not in self.open:
             self.ids.append(a["id"])
         if tag == "a" and "href" in a:
-            self.links.append(a["href"])
+            if not ("template" in self.open and a["href"].startswith("#")):  # in a tile a link goes to a place of the tile
+                self.links.append(a["href"])
         elif "href" in a or "src" in a:
             self.loads.append(a.get("href") or a.get("src"))
         if tag == "a" and self.open[:-1].count("a"):

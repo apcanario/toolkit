@@ -121,10 +121,9 @@ const $core = (() => {
 const PARTS = new Map(), KEY = Symbol.for('toolkit.lib.roots');
 const EACH = '[data-part]';
 const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls', 'disabled', 'hidden', 'min', 'max', 'data-text', 'data-at', 'data-count', 'data-controlled'];
-const drawnOn = new WeakMap(); // part -> where a stroke begins on it: [{ what, side }]
 let ids = 0;
 
-/** A part file calls this one time. sync(el, root): bring one part in line with its markup. strokes(el): a finger draws on it, so it calls noThrow(); this runs with data-controlled too. on: {event: handler(e, root)}; opens(el, root): more to sync in el. */
+/** A part file calls this one time. sync(el, root): bring one part in line with its markup. strokes(el): a finger draws on it, so it calls noThrow() of strokes.js; this runs with data-controlled too. on: {event: handler(e, root)}; opens(el, root): more to sync in el. */
 function define(name, part) { PARTS.set(name, part); }
 
 const all = (el, selector) => [...el.querySelectorAll(selector)];
@@ -136,6 +135,8 @@ const give = (el, name, value) => { if (!el.hasAttribute(name)) el.setAttribute(
 // the part of this kind that holds the target of an event
 const partOf = (e, name) => e.target.closest?.(`[data-part="${name}"]`);
 const idOf = (el, root) => { while (!el.id) { const id = `part-${++ids}`; if (!root.getElementById(id)) el.id = id; } return el.id; };
+/** Can a person see it? Safari before 17.4 has no checkVisibility(). */
+const isSeen = el => el.checkVisibility ? el.checkVisibility({ visibilityProperty: true }) : el.getClientRects().length > 0 && getComputedStyle(el).visibility === 'visible' && !el.closest('details:not([open]) > :not(summary)');
 const is = (el, name) => el.getAttribute(name) === 'true';
 const isOff = el => el.disabled || is(el, 'aria-disabled');
 const isControlled = el => el.hasAttribute('data-controlled');
@@ -146,51 +147,6 @@ const write = (el, text) => {
   const node = [...el?.childNodes ?? []].find(n => n.nodeType === 3);
   if (node && node.data !== text) node.data = text;
 };
-/** A finger that leaves the glass while it still moves is a throw for the browser, also where nothing scrolls, and the next tap on the page only ends it, with no click.
- *  So a part that a finger draws on uses that way itself. what: where a stroke begins, the elements with touch-action: none.
- *  side: only the way to the side counts, for elements with touch-action: pan-y; with pinch-zoom, two fingers stay with the browser.
- *  A second call, from an app too, adds a place; the same call again adds nothing. Where the app has touch-action: none round the part, all of it counts. */
-function noThrow(part, what, side = false) {
-  const places = drawnOn.get(part) ?? [], heard = places.length;
-  if (!places.some(o => o.what === what && o.side === side)) places.push({ what, side });
-  if (heard) return;
-  drawnOn.set(part, places);
-  const from = new Map(); // finger -> where it came down, and in which places
-  const placesAt = el => places.filter(o => el.closest(o.what)), isMany = e => e.touches.length > 1;
-  const move = e => {
-    const two = isMany(e);
-    // far: it went anywhere; side: to the side, alone; both stay until it lifts. pair: it is to the side now, one of two that may not zoom (shut)
-    // One finger alone may tremble by 5 px in a tap. With a second one the first px counts: when that is let through, the browser asks no more
-    for (const t of e.changedTouches) {
-      const at = from.get(t.identifier), x = t.clientX - at?.x, y = t.clientY - at?.y;
-      if (!at || Math.hypot(x, y) <= (at.many || two ? 0 : 5)) continue;
-      at.far = true;
-      const lead = Math.abs(x) - Math.abs(y);
-      if (two) at.pair = at.shut && (lead > 0 || at.pair && lead > -5); else if (lead > 0) at.side = true;
-    }
-    if (!e.cancelable || e.defaultPrevented) return;
-    const goes = side => [...e.changedTouches].some(t => { const at = from.get(t.identifier) ?? { far: true, side: true }; return side ? two ? at.pair : at.side : at.far; });
-    if ((from.get(e.changedTouches[0].identifier)?.held ?? placesAt(e.target)).some(o => goes(o.side)) || goes(false) && isStuck(e.target.isConnected ? e.target : part)) e.preventDefault();
-  };
-  const second = e => { if (isMany(e)) for (const at of from.values()) at.many = true; }; // anywhere on the page
-  const leave = e => {
-    for (const t of e.changedTouches) from.delete(t.identifier);
-    if (!from.size) part.ownerDocument.removeEventListener('touchstart', second, true);
-    if (e.target === part || e.targetTouches.length) return;
-    hears(e.target, 'removeEventListener');
-  };
-  const hears = (el, how = 'addEventListener') => { el[how]('touchmove', move, { passive: false }); for (const end of ['touchend', 'touchcancel']) el[how](end, leave, { passive: true }); };
-  part.addEventListener('touchstart', e => {
-    const { target } = e, held = placesAt(target), shut = held.some(o => o.side) && isStuck(target, /^(none|pan[^z]*)$/);
-    for (const t of e.changedTouches) from.set(t.identifier, { x: t.clientX, y: t.clientY, held, many: isMany(e), shut });
-    part.ownerDocument.addEventListener('touchstart', second, { capture: true, passive: true });
-    // an app can draw the part anew under a finger, which still belongs to the old element
-    if (target !== part) hears(target);
-  }, { passive: true });
-  hears(part);
-}
-// this element, or one round it, has touch-action: none (or what `no` says)
-const isStuck = (el, no = /none/) => el?.nodeType === 1 && (no.test(getComputedStyle(el).touchAction) || isStuck(el.parentElement ?? el.getRootNode().host, no));
 /** A tap on a button that is on or off. */
 function turn(el, state) {
   if (!el || isOff(el)) return;
@@ -238,37 +194,6 @@ function arrows(e, group, root, kind) {
   if (!kind.many) pick(group, goal, root, kind);
 }
 
-// One input with a label, a hint and an error: field and select
-const judge = (el, late) => {
-  const input = el && named(el, 'input'), error = el && named(el, 'error');
-  if (!input || !error) return;
-  const valid = input.validity.valid;
-  // a person who still types is not told of an error; one that is there goes when it is repaired
-  if (valid !== error.hidden && (valid || late) && send(el, { valid })) error.hidden = valid;
-};
-
-/** `name`: the data-part. */
-const entry = name => ({
-  sync(el, root) {
-    const input = named(el, 'input'), label = named(el, 'label'), error = named(el, 'error');
-    if (!input) return;
-    if (label?.localName === 'label' && !label.contains(input)) give(label, 'for', idOf(input, root));
-    const wrong = !!error && !error.hidden && error.textContent.trim() !== '';
-    if (error) give(error, 'role', 'alert');
-    // words that the app tied to the input itself stay
-    const own = [named(el, 'hint'), error].filter(Boolean).map(x => idOf(x, root)), others = (input.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(id => id && !own.includes(id));
-    const ids = [...others, ...own.filter(id => { const x = root.getElementById(id); return x && !x.hidden && x.textContent.trim(); })].join(' ');
-    if (ids) set(input, 'aria-describedby', ids); else input.removeAttribute('aria-describedby');
-    if (error) set(input, 'aria-invalid', wrong);
-  },
-  on: {
-    input(e) { judge(partOf(e, name), false); },
-    change(e) { judge(partOf(e, name), true); },
-    invalid(e) { judge(partOf(e, name), true); },
-    reset({ target }) { setTimeout(() => { for (const el of all(target, `[data-part="${name}"]`)) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
-  },
-});
-
 const look = (el, root) => { const part = PARTS.get(el.dataset.part); part?.strokes?.(el); if (!isControlled(el)) part?.sync?.(el, root); };
 /** Bring `el`, and every part in it, in line with its markup. An app calls it after it sets the value of a range in code. */
 function sync(el) {
@@ -312,7 +237,7 @@ function mount(root = document) {
   seen.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: STATE });
   return () => { off.abort(); seen.disconnect(); roots.delete(root); };
 }
-return { define, all, within, named, set, give, partOf, idOf, isOff, isControlled, send, write, noThrow, turn, redrawn, chosen, rove, pick, arrows, entry, sync, mount };
+return { define, all, within, named, set, give, partOf, idOf, isSeen, isOff, isControlled, send, write, turn, redrawn, chosen, rove, pick, arrows, sync, mount };
 })();
 const $button = (() => {
 // Button: native. The library adds one thing: a button with aria-pressed turns on and off.
@@ -324,16 +249,35 @@ define('button', {
 return {  };
 })();
 const $disclosure = (() => {
-// Disclosure: a native details. The browser opens it and says its state; the library sends partchange before that, and the app can refuse.
+// Disclosure: a native details, or a button that stands at any place beside its text. The browser opens it and says its state; the library sends partchange before that, and the app can refuse.
 // A close can wait for a fold: the listener sets e.detail.until to a promise. `open` goes when it ends, well or not; a tap before that opens it again.
-const { define, partOf, send } = $core;
+const { all, define, give, idOf, isOff, partOf, send, set } = $core;
 
 const folds = new WeakMap(); // the fold that a details waits for
 
+// the form with a button: what is in the text can fold too, so only its own elements count
+const elementOf = (el, name) => all(el, `[data-el="${name}"]`).find(x => x.parentElement.closest('[data-part]') === el);
+const isOpen = button => button.getAttribute('aria-expanded') === 'true';
+function sync(el, root) {
+  const button = el.localName !== 'details' && elementOf(el, 'head'), body = button && elementOf(el, 'body');
+  if (!body) return;
+  give(button, 'aria-expanded', false);
+  give(button, 'aria-controls', idOf(body, root));
+  body.inert = !isOpen(button);
+  el.toggleAttribute('data-open', isOpen(button));
+}
+
 define('disclosure', {
+  sync,
   on: {
     // Enter and Space on a summary arrive as a click too
-    click(e) {
+    click(e, root) {
+      const head = e.defaultPrevented ? null : e.target.closest?.('[data-el="head"]'), part = head && partOf(e, 'disclosure');
+      if (part && part.localName !== 'details' && elementOf(part, 'head') === head) {
+        const open = !isOpen(head);
+        if (!isOff(head) && send(part, { open })) { set(head, 'aria-expanded', open); sync(part, root); }
+        return;
+      }
       const summary = e.target.closest?.('summary'), el = summary?.parentElement;
       if (!el || el !== partOf(e, 'disclosure') || e.defaultPrevented) return;
       // a link or a control in the summary has its own tap
@@ -373,12 +317,17 @@ function mark(el) {
     if (i + 1 === +el.dataset.at) set(link, 'aria-current', el.dataset.current ?? 'true'); else if (link.hasAttribute('aria-current')) link.removeAttribute('aria-current');
   });
 }
-/** The number of the last place above the line, 1 before all of them. 0: none of them is on the page now. The line is under what covers the head of the page: data-under, or the bar that the list is in. */
+/** The box round a place that scrolls by itself, if there is one: the page is none, and a box with overflow-x: hidden says "auto" and has nothing to scroll. */
+function paneOf(place) {
+  for (let at = place?.parentElement; at && at !== document.body; at = at.parentElement) if (at.scrollHeight > at.clientHeight && /auto|scroll/.test(getComputedStyle(at).overflowY)) return at;
+  return null;
+}
+/** The number of the last place above the line, 1 before all of them. 0: none of them is on the page now. The line is under the head of the pane that the places are in, and under what covers the head of the page: data-under, or the bar that the list is in. With data-line it is at that part of the height of the pane, or of the window. */
 function read(el, root) {
-  const over = root.getElementById(el.dataset.under ?? '') ?? el.closest('[data-el="bar"]'), line = Math.max(0, over?.getBoundingClientRect().bottom ?? 0) + SLACK;
+  const over = root.getElementById(el.dataset.under ?? '') ?? el.closest('[data-el="bar"]'), places = linksOf(el).map(link => placeOf(link, root)), pane = paneOf(places.find(Boolean));
+  const box = pane?.getBoundingClientRect(), line = el.dataset.line ? (box?.top ?? 0) + (box?.height ?? innerHeight) * parseFloat(el.dataset.line) / 100 : Math.max(0, over?.getBoundingClientRect().bottom ?? 0, box?.top ?? 0) + SLACK;
   let at = 0;
-  linksOf(el).forEach((link, i) => {
-    const place = placeOf(link, root);
+  places.forEach((place, i) => {
     if (place?.getClientRects().length) at = place.getBoundingClientRect().top <= line ? i + 1 : at || 1;
   });
   return at;
@@ -416,10 +365,11 @@ const $reader = (() => {
 //   import './reader.js'; import { mount } from './core.js'; mount(document);   the list of the steps (contents) and the button of the whole come with it
 //   el.addEventListener('partchange', e => { if (e.target === el && e.detail.at) localStorage.setItem('page', e.detail.at); });   data-at="3" is where it begins
 const { placeOf } = $contents;
-const { all, define, named, partOf, send, set, sync, write } = $core;
+const { all, define, isSeen, named, partOf, send, set, sync, write } = $core;
 
 const PART = 'reader', STEP = '[data-el="step"]';
 const drawn = new WeakMap(); // reader -> the place, the whole and the count that it shows: what a link opened after the last step stays open until one of them changes
+let hand = false; // the last press was of a finger or a mouse: Space scrolls the page then, and does not open the list
 // a pager in the text has steps too: those of this reader stand in no other part
 const stepsOf = el => all(el, STEP).filter(step => step.parentElement.closest('[data-part]') === el), isWhole = el => el.hasAttribute('data-whole');
 const stepOf = (el, target) => stepsOf(el).find(step => step.contains(target));
@@ -430,8 +380,10 @@ function head(el) {
   const at = +el.dataset.at, step = stepsOf(el)[at - 1];
   if (at > 1 || isWhole(el)) return (named(step, 'head') ?? step).scrollIntoView();
   let pane = step.parentElement;
-  while (pane && pane !== document.body && !/auto|scroll/.test(getComputedStyle(pane).overflowY)) pane = pane.parentElement;
+  while (pane && pane !== document.body && !(pane.scrollHeight > pane.clientHeight && /auto|scroll/.test(getComputedStyle(pane).overflowY))) pane = pane.parentElement;
   (pane && pane !== document.body ? pane : window).scrollTo(0, 0);
+  // what stands over the first step is the head of this text: its top is the place
+  if (el.hasAttribute('data-top')) return;
   // something stands over the reader, and its first step is not there yet
   const top = (named(step, 'head') ?? step).getBoundingClientRect().top;
   if (top > (pane && pane !== document.body ? pane.getBoundingClientRect().bottom : innerHeight)) (named(step, 'head') ?? step).scrollIntoView();
@@ -439,7 +391,7 @@ function head(el) {
 /** Was the focus on something that is not shown now? */
 function lost(el) {
   const at = /** @type {any} */ (el.getRootNode()).activeElement;
-  return !!at && at !== document.body && !at.checkVisibility({ visibilityProperty: true });
+  return !!at && at !== document.body && !isSeen(at);
 }
 /** The link that was used went away with its step or with the list. A heading that can take the focus (tabindex="-1") gets it: a screen reader reads on there. */
 function follow(el, step) {
@@ -462,7 +414,7 @@ function turnWhole(el, on) {
   shut(el);
   sync(el);
   // the button can stand in the list that is closed now: then the way into the list has the focus
-  if (lost(el)) named(el, 'menu')?.querySelector('summary')?.focus({ preventScroll: true });
+  if (!hand && lost(el)) named(el, 'menu')?.querySelector('summary')?.focus({ preventScroll: true });
   if (!on || +el.dataset.at > 1) head(el);
   return true;
 }
@@ -495,6 +447,8 @@ define(PART, {
     if (drawn.get(el) !== now) { drawn.set(el, now); el.toggleAttribute('data-end', whole || at === count); }
   },
   on: {
+    pointerdown() { hand = true; },
+    keydown() { hand = false; },
     click(e, root) {
       // a tap beside the open list closes it
       for (const menu of all(root, `[data-part="${PART}"] [data-el="menu"][open]`)) if (!menu.contains(e.target) && !menu.closest('[hidden]')) menu.open = false;
@@ -523,22 +477,38 @@ const $drawer = (() => {
 // Why it is not the sheet: a native dialog cannot be a part of the page on a wide screen and a sheet on a small one with one markup.
 // It comes from the menu of github.com/apcanario/learning at 9daef92: kit/shell.js:42 to :73.
 //   import './drawer.js'; import { mount } from './core.js'; mount(document);
-const { all, define, give, isControlled, named, partOf, send, set, within } = $core;
+const { all, define, give, isControlled, isSeen, named, partOf, send, set, within } = $core;
 
 const PART = 'drawer', OPEN = `[data-part="${PART}"][data-open]`;
 const heard = new WeakMap(); // root -> the media queries that it hears
 const used = new WeakMap(); // drawer -> the opener that a person used
+const held = new WeakMap(); // drawer -> the page behind it that it holds inert
+const holders = new WeakMap(); // that page -> the open drawers that hold it. One that the app made inert has none, and stays so
 const isSide = el => !!el.dataset.side && matchMedia(el.dataset.side).matches;
 const headOf = group => named(group, 'head'), isUnfolded = group => headOf(group)?.getAttribute('aria-expanded') === 'true';
 const of = (root, name, el) => all(root, `[data-${name}="${CSS.escape(el.id)}"]`);
 // iOS sends a click only to an element that listens for one: the one on the root does the work
 const listens = () => {};
 
+function hold(el, page) {
+  const was = held.get(el);
+  if (was === page) return;
+  if (was) {
+    held.delete(el);
+    holders.get(was).delete(el);
+    if (![...holders.get(was)].some(other => other.isConnected)) { holders.delete(was); was.inert = false; }
+  }
+  if (!page || page.inert && !holders.has(page)) return;
+  holders.set(page, (holders.get(page) ?? new Set()).add(el));
+  held.set(el, page);
+  page.inert = true;
+}
 function draw(el, root, open) {
   el.toggleAttribute('data-open', open);
   for (const scrim of of(root, 'scrim', el)) { scrim.toggleAttribute('data-open', open); scrim.addEventListener('click', listens); }
   for (const opener of of(root, 'drawer', el)) set(opener, 'aria-expanded', open);
   set(el, 'aria-hidden', !open && !isSide(el));
+  hold(el, open && !isSide(el) ? root.getElementById(el.dataset.behind ?? '') : null);
 }
 function open(el, root) {
   if (!send(el, { open: true, group: null })) return;
@@ -553,7 +523,7 @@ function shut(el) {
   draw(el, el.getRootNode(), false);
   return true;
 }
-const back = (el, root) => { if (shut(el)) [used.get(el), ...of(root, 'drawer', el)].find(opener => opener?.isConnected && opener.checkVisibility({ visibilityProperty: true }))?.focus(); };
+const back = (el, root) => { if (shut(el)) [used.get(el), ...of(root, 'drawer', el)].find(opener => opener?.isConnected && isSeen(opener))?.focus({ preventScroll: true }); };
 // the other groups that must close when this one opens
 const others = group => { const set_ = group.closest('[data-accordion]'); return set_ ? all(set_, '[data-el="group"]').filter(other => !other.contains(group) && isUnfolded(other)) : []; };
 /** Open the group of the page that one is on: no event, for no person asked for it. */
@@ -565,7 +535,7 @@ function unfold(group) {
 define(PART, {
   sync(el, root = el.getRootNode()) {
     const media = el.dataset.side, known = heard.get(root) ?? heard.set(root, new Set()).get(root);
-    if (media && !known.has(media)) { known.add(media); matchMedia(media).addEventListener('change', () => { for (const one of all(root, `[data-part="${PART}"]`)) if (one.dataset.side === media && !shut(one) && !isControlled(one) && !one.hasAttribute('data-open')) draw(one, root, false); }); }
+    if (media && !known.has(media)) { known.add(media); matchMedia(media).addEventListener('change', () => { for (const one of all(root, `[data-part="${PART}"]`)) if (one.dataset.side === media && !shut(one) && !isControlled(one)) draw(one, root, one.hasAttribute('data-open')); }); }
     if (isSide(el) && el.hasAttribute('data-open')) shut(el);
     draw(el, root, el.hasAttribute('data-open'));
     for (const group of all(el, '[data-el="group"]')) if (headOf(group)) give(headOf(group), 'aria-expanded', false);
@@ -591,7 +561,8 @@ define(PART, {
       const el = partOf(e, PART), head = el && e.target.closest('[data-el="head"]'), group = head?.closest('[data-el="group"]');
       if (!el) return;
       if (e.target.closest('[data-el="close"]')) return back(el, root);
-      if (group) {
+      // a disclosure in the group has a head too
+      if (group && headOf(group) === head) {
         const on = !isUnfolded(group), closes = on ? others(group) : [];
         if (send(el, { open: on, group, closes })) on ? unfold(group) : set(head, 'aria-expanded', false);
       // a link goes to another place: the drawer is out of its way
@@ -599,7 +570,7 @@ define(PART, {
     },
     keydown(e, root) {
       // a dialog over it takes Escape for itself
-      if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('dialog:modal') && !root.querySelector('dialog:modal')) for (const el of all(root, OPEN)) back(el, root);
+      if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('dialog:modal') && !root.querySelector('dialog:modal')) for (const el of all(root, OPEN)) { e.preventDefault(); back(el, root); }
     },
   },
 });
@@ -711,9 +682,11 @@ define(PART, {
       if (!from || isOff(button) || button.dataset.state === 'copied' || waits.has(button)) return;
       const text = from.value ?? from.textContent, [done, refused] = (el.dataset.words ?? 'Copied|Selected: copy it by hand').split('|');
       if (!send(el, { text })) return;
-      const ok = () => { waits.delete(button); say(el, button, 'copied', done); };
+      // no answer: a question of the browser that a person left open. After that time a tap tries again
+      const late = setTimeout(() => waits.delete(button), HELD), answered = () => { clearTimeout(late); waits.delete(button); };
+      const ok = () => { answered(); say(el, button, 'copied', done); };
       const no = () => {
-        waits.delete(button);
+        answered();
         if (from.select) from.select(); else getSelection().selectAllChildren(from);
         say(el, button, 'refused', refused);
       };

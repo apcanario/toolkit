@@ -116,7 +116,7 @@ const near = name => { if (fronts[name]) load(name).then(() => warm([name]), () 
 // ---- the cells
 // the live elements of each cell, by name, in the order of the bare markup; and what a look put there
 // what a look put there and that stands in nothing else that it put there: with it goes all that is in it
-const outer = (root, places) => [root, ...places].flatMap(at => [...at.children]).filter(el => !el.dataset.el && !el.parentElement?.matches('select, table')); // the options and the rows are the app's: no look stamps them
+const outer = (root, places) => [root, ...places].flatMap(at => [...at.children]).filter(el => !el.dataset.el && !el.parentElement?.matches('select, table') && !('own' in el.dataset)); // the options and the rows are the app's, and what says so (data-own): no look stamps them
 export const cellsOf = root => [...root.querySelectorAll('[data-cell]')].map(cell => {
   const live = {};
   for (const el of cell.querySelectorAll('[data-el]')) (live[el.dataset.el] ??= []).push(el);
@@ -303,3 +303,6 @@ const here = names.filter(name => fronts[name].sheet);
 Promise.all(here.map(faces)).then(() => warm(here));
 // the look that the page came with, as data: a swap back to it needs no network
 load(dressed).then(() => { if (now.theme === dressed && still.isConnected && fronts[dressed].own) { scripts.get(grid)?.(); scripts.set(grid, starts(grid, dressed)); seedShown(); stay(); } if (now.theme === dressed) for (const follow of after) follow(false); }, () => {});
+// the page stands: from here on the look moves (BEGIN in board_build.py). The size is asked for first: with it the browser has worked out the styles that the scripts changed
+function begun() { requestAnimationFrame(() => requestAnimationFrame(() => { for (const id of ['grid', 'form']) { const root = document.getElementById(id)?.shadowRoot; if (root?.host.getBoundingClientRect()) root.querySelector('[data-begin]')?.remove(); } })); }
+if (document.readyState === 'complete') begun(); else addEventListener('load', begun, { once: true });

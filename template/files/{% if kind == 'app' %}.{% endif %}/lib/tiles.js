@@ -8,6 +8,8 @@ const valueOf = tile => tile.getAttribute('value') || tile.getAttribute('aria-co
 const panelOf = (tile, root) => root.getElementById(tile?.getAttribute('aria-controls'));
 // a panel can hold tiles of its own: those are another part
 const own = (el, selector) => all(el, selector).filter(x => x.closest(PART) === el);
+// what lies over the page and takes Escape first
+const OVER = 'dialog:modal, [data-part="drawer"][data-open]';
 // a popover that the browser closes with Escape
 const MENU = globalThis.CSS?.supports?.('selector(:popover-open)') ? '[popover]:not([popover="manual"]):popover-open' : null;
 
@@ -57,8 +59,8 @@ define('tiles', {
     },
     // Escape closes from anywhere on the page: the panel can be long, and the focus can be on none of it. First the one that has the focus, the inner one before the outer one
     keydown(e, root) {
-      // one press closes one thing: a sheet over the page, also one in a shadow root, a menu of the browser or of the app (it says preventDefault()), and a word that is being written take the key first
-      if (e.key !== 'Escape' || e.repeat || e.defaultPrevented || e.isComposing || root.querySelector('dialog:modal') || (MENU && root.querySelector(MENU)) || e.composedPath().some(n => n.matches?.('dialog:modal'))) return;
+      // one press closes one thing: a sheet over the page, also one in a shadow root, an open drawer, a menu of the browser or of the app (it says preventDefault()), and a word that is being written take the key first
+      if (e.key !== 'Escape' || e.repeat || e.defaultPrevented || e.isComposing || root.querySelector(OVER) || document.querySelector(OVER) || (MENU && root.querySelector(MENU)) || e.composedPath().some(n => n.matches?.('dialog:modal'))) return;
       const parts = all(root, PART).filter(el => own(el, TILE).some(isOpen)), el = parts.findLast(p => p.contains(root.activeElement)) ?? parts[0];
       if (!el) return;
       e.preventDefault();

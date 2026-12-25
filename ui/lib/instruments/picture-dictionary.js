@@ -2,7 +2,8 @@
 //   import { fill } from './instruments/picture-dictionary.js'; import { mount } from './core.js'; mount(document);
 //   fill(part, { groups: [{ id, name }], signs: [{ id, name, group, pictures: ['signs/turn-1.svg', 'signs/turn-2.svg'], looks: 'An arm that goes round', meaning: 'Turn back' }], words });
 //   part.addEventListener('partchange', e => { const { phase } = e.detail; … });      find: { text, left, ids }, go: { to }, open: { id, at, of, by }, close: { id }
-import { define, give, isOff, named, noThrow, send, set } from '../core.js';
+import { define, give, isOff, named, send, set } from '../core.js';
+import { noThrow } from '../strokes.js';
 import { arrows, awake, bring, button, escapes, fits, hay, jump, line, make, mark, reads, said, say, strip, typed, typing, wordsOf } from './finder.js';
 import { scroller } from './place.js';
 

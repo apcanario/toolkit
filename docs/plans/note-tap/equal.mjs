@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 
 const root = new URL('../../../', import.meta.url), BEFORE = '7f066370', rounds = +(process.argv[2] ?? 2000);
-const files = { old: execFileSync('git', ['show', `${BEFORE}:ui/lib/core.js`], { cwd: root, encoding: 'utf8' }), now: readFileSync(new URL('ui/lib/core.js', root), 'utf8') };
+const files = { old: execFileSync('git', ['show', `${BEFORE}:ui/lib/core.js`], { cwd: root, encoding: 'utf8' }), now: readFileSync(new URL('ui/lib/strokes.js', root), 'utf8') };
 const browser = await chromium.launch(process.env.VERIFY_CHROMIUM ? { executablePath: process.env.VERIFY_CHROMIUM } : {}), page = await browser.newPage({ hasTouch: true });
 await page.route('http://equal.test/**', r => { const name = new URL(r.request().url()).pathname.slice(1, -3); return files[name] ? r.fulfill({ contentType: 'text/javascript', body: files[name] }) : r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>equal</title>' }); });
 await page.goto('http://equal.test/');

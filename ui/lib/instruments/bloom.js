@@ -6,7 +6,8 @@
 //   import { wear, feed, draw, choose } from './instruments/bloom.js'; import { mount } from './core.js'; mount(document);
 //   part.addEventListener('partchange', e => { const { stage, line } = e.detail; … });   feed(part, () => data);   wear(part, look);   in each frame: draw(part)
 //   choose(part, 2, -1): the app itself picks the third stage, and no line
-import { define, give, isControlled, isOff, named, noThrow, partOf, send, set } from '../core.js';
+import { define, give, isControlled, isOff, named, partOf, send, set } from '../core.js';
+import { noThrow } from '../strokes.js';
 import { still } from './frames.js';
 
 const PART = 'bloom', AXES = ['stage', 'line'];

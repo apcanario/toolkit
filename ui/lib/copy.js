@@ -38,9 +38,11 @@ define(PART, {
       if (!from || isOff(button) || button.dataset.state === 'copied' || waits.has(button)) return;
       const text = from.value ?? from.textContent, [done, refused] = (el.dataset.words ?? 'Copied|Selected: copy it by hand').split('|');
       if (!send(el, { text })) return;
-      const ok = () => { waits.delete(button); say(el, button, 'copied', done); };
+      // no answer: a question of the browser that a person left open. After that time a tap tries again
+      const late = setTimeout(() => waits.delete(button), HELD), answered = () => { clearTimeout(late); waits.delete(button); };
+      const ok = () => { answered(); say(el, button, 'copied', done); };
       const no = () => {
-        waits.delete(button);
+        answered();
         if (from.select) from.select(); else getSelection().selectAllChildren(from);
         say(el, button, 'refused', refused);
       };

@@ -168,9 +168,10 @@ test('the starter has a drawing for each standard part', () => {
   const bare = readdirSync(new URL('../lib/parts', import.meta.url)).filter(f => /^[\w-]+\.html$/.test(f));
   expect(bare.filter(f => !existsSync(join(STARTER, 'markup', f)))).toEqual([]);
 });
-// three tests, for all of it in one was near its time
+// four tests, for all of it in one was near its time, and the standard parts in one were too: 1.7 of 2 minutes on GitHub
 const PLAYED = JSON.parse(readFileSync(new URL('../gallery/board.json', import.meta.url), 'utf8')).instruments as string[], DRAWN = readdirSync(join(STARTER, 'markup')).map(f => f.replace(/\.html$/, ''));
-for (const [what, parts] of [['part', DRAWN.filter(p => !OF_FORM.includes(p))], ['part of a form', OF_FORM], ['instrument that the board has', PLAYED]] as const) test(`the starter: each ${what}, with no fault`, async () => {
+const PARTS = DRAWN.filter(p => !OF_FORM.includes(p)), HALF = Math.ceil(PARTS.length / 2);
+for (const [what, parts] of [['part, the first half', PARTS.slice(0, HALF)], ['part, the second half', PARTS.slice(HALF)], ['part of a form', OF_FORM], ['instrument that the board has', PLAYED]] as const) test(`the starter: each ${what}, with no fault`, async () => {
   test.setTimeout(120_000);
   const { faults, notes } = await check([STARTER], { all: true, parts: [...parts], webkit: false });
   expect(faults.map(lineFor)).toEqual([]);

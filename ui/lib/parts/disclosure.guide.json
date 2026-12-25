@@ -26,6 +26,7 @@
     "the same name on all of a group, when one closes the other",
     "in an app that draws its own state (React, Preact): a native details with open and onToggle, or a button with aria-expanded, and no data-part. With data-controlled a tap opens nothing until the listener of partchange sets open",
     "when the body must load: do it in the listener of partchange, which comes before it opens",
+    "when the button stands under the text or has other words when it is open: the form with a button (in the contract), and in your own CSS how the closed body folds, for no look here draws this form",
     "when the look folds the body with a script: e.detail.until, a promise that ends with the motion"
   ],
   "words": [
@@ -44,6 +45,7 @@
   ],
   "limits": [
     "one that the browser closes for its name sends no partchange: listen to the native toggle for that",
+    "in the form with a button the closed text is inert: a screen reader does not read it, also when a part of it is in sight, and some browsers do not find words of it",
     "while a body folds with a script, a screen reader still hears that it is open",
     "a heading (h2, h3) in the summary is not heard as a heading by each screen reader",
     "the looks are not tested from right to left",
