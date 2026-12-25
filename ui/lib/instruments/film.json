@@ -1,5 +1,6 @@
 {
   "part": "film",
+  "group": "reading",
   "source": "wado-ryu site/index.html, KataDetailView and KumiteFormDetailView at 5b5b03a: a frame of a video host under the text, in a place of 16 by 9. New here: the still, nothing from another host before a tap, the words, no network, one film at a time, the text beside it",
   "drawn_in": "book",
   "elements": {"film": "any element; it is the part, and has the name of the film", "box": "what holds the place and the text", "frame": "empty: the place of the film", "beside": "what stands beside it", "name": "a heading: the name", "said": "role=status: where the film comes from, that it is on its way, that it plays, that it does not come", "ways": "empty: Stop, and the link to the page of the host", "text": "the text; the library writes text and steps in it, or the app has its own markup there", "data": "optional: script type=application/json with what fill() takes"},

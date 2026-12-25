@@ -1,6 +1,7 @@
 {
   "part": "select",
-  "group": "form",
+  "group": "inputs",
+  "tile": "form",
   "elements": {"select": "any element; it is the part", "input": "a native select, with its options in it", "label": "a label", "hint": "optional: words that are always there", "error": "optional: the app's words, hidden while the value is valid"},
   "order": {"label, input": "as one reads: the name is over the input or at its left"},
   "states": {"rest": "", "hover": "input:hover", "focus": "input:focus-visible", "nothing chosen": "input:has(option[value=\"\"]:checked)", "not valid": "input[aria-invalid=\"true\"]", "disabled": "input:disabled"},

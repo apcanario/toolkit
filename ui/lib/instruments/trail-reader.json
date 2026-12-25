@@ -1,5 +1,6 @@
 {
   "part": "trail-reader",
+  "group": "navigation",
   "source": "An app of the same person that is not public; docs/plans/i11/cases.md. New here: Back leads to the place where a page was left, a page that comes late, the keys, a name for a screen reader, the reader from the side in a wide place",
   "drawn_in": "reading",
   "elements": { "stage": "the box round the list and the reader; the library gives it its place, the app its height", "beside": "what stays: the list or the map of the app", "trail-reader": "an aside with an aria-label, and hidden; it is the part", "top": "its head", "back": "one page back", "kind": "optional, empty: the kind of the page", "close": "closes the reader", "told": "role=status: the name of a page, when the focus stays on back", "body": "empty: the page of now; it scrolls", "link": "optional: a link in a page that the app drew, <a href=\"#leaven\" data-el=\"link\">, or data-to=\"leaven\"" },

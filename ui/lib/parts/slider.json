@@ -1,5 +1,6 @@
 {
   "part": "slider",
+  "group": "inputs",
   "also": "ticks: the same part with data-ticks. slider-ticks.html is its bare markup",
   "source": "ticks and held: https://github.com/apcanario/esc at 070c8f4, engine/main.js: bind() (a vibration for each tenth that is crossed; the class `held` from the touch to the end of any touch)",
   "elements": { "slider": "any element; it is the part. data-ticks: into how many equal steps its values are cut, as \"10\"; with none it sends no tick and is never held", "input": "input type=range, named by a label or by aria-label", "label": "optional when the input has aria-label", "output": "optional: the value in words. In the part, or anywhere in the page as <output for=\"the id of the input\">, with no other id in `for`. The one in the part comes first" },

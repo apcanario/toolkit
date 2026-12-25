@@ -1,5 +1,6 @@
 {
   "part": "tabs",
+  "group": "navigation",
   "elements": {"tabs": "any element; it is the part, named by aria-label", "tab": "a button, 2 or more, with aria-controls=\"<id of a panel>\"", "panel": "any element with that id, in the same root, not in the part. Tabs can share one"},
   "states": {"rest": "", "hover": "tab:hover", "focus": "tab:focus-visible", "pressed": "tab:active", "chosen": "tab[aria-selected=\"true\"]", "disabled": "tab:disabled", "panel off": "panel[hidden]"},
   "order": {"tab": "left to right. Over the panel or under it: that is the look's own"},

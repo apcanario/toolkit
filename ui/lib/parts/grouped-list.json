@@ -1,5 +1,6 @@
 {
   "part": "grouped-list",
+  "group": "lists",
   "source": "https://github.com/apcanario/ram at 95a79eb: www/js/app.js:672 (parkedGroup), :535 (lookInParked: one list with no groups). Of the library: the focus on the first row that comes",
   "elements": { "grouped-list": "any element; it is the part. data-show: how many rows of a group are in view, 5 when it says nothing", "group": "optional, 0 or more: any element with data-value for the app. With none, the part is the one group", "heading": "optional: the name of the group", "rows": "ul or ol", "row": "li, in the order of the app", "more": "a button in the group. data-text=\"+{n} older\": its words" },
   "states": { "short": "more[hidden]", "closed": ":not([data-open]) on the group", "open": "[data-open] on the group: all rows, no button", "row out of view": "row[hidden]", "focus": "more:focus-visible", "pressed": "more:active" },

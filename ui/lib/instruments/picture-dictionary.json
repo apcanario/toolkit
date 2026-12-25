@@ -1,5 +1,6 @@
 {
   "part": "picture-dictionary",
+  "group": "reading",
   "source": "wado-ryu site/index.html, WkfGesturesView at 5b5b03a: small pictures in groups, each with its name. New here: the large view with the way back and on, the search, also in what one sees, the strip, one sign with some pictures, keys, a finger to the side",
   "drawn_in": "book",
   "elements": {"picture-dictionary": "any element with data-finder and an aria-label; it is the part", "box": "what holds head and list", "head": "what stays when the list scrolls. In a page that scrolls it stays at --finder-top, for a bar of the site", "find": "the field with its sign and its button", "search": "an input: the search", "empty": "the button in the field that makes it empty", "left": "role=status: how many there are, how many a search found, or that it found nothing", "strip": "empty: the name of each group, to go there", "list": "empty: the groups with their pictures", "large": "a dialog: the large view", "top": "its head", "close": "closes it", "stage": "empty: the picture, or the pictures side by side with their numbers", "about": "role=status, empty: the name, what it means, and where one is", "foot": "its foot", "before": "the way back, at the left; it holds data-way", "after": "the way on, at the right; it holds data-way", "data": "optional: script type=application/json with what fill() takes"},

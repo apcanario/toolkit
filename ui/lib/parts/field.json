@@ -1,5 +1,6 @@
 {
   "part": "field",
+  "group": "inputs",
   "elements": {"field": "any element; it is the part", "input": "input or textarea", "label": "a label", "hint": "optional: words that are always there", "error": "optional: the app's words, hidden while the value is valid"},
   "states": {"rest": "", "hover": "input:hover", "focus": "input:focus-visible", "empty": "input:placeholder-shown", "not valid": "input[aria-invalid=\"true\"]", "disabled": "input:disabled", "read only": "input:read-only"},
   "order": {"label, input": "as one reads: the name is over the input or at its left"},

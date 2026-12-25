@@ -1,5 +1,6 @@
 {
   "part": "toast",
+  "group": "feedback",
   "elements": {"toast": "any element with an id, always in the page, one per page; it is the part and the live region. data-time in ms (6000); 0: it stays", "note": "popover=\"manual\", one; it holds the rest", "text": "the words: the app's text node is there from the start", "action": "optional: a button", "close": "a button; needed with data-time=\"0\""},
   "opener": "any element with data-toasts=\"<id>\" and data-text=\"<words>\", or toast(el, words, opener) in code",
   "states": {"closed": "note:not(:popover-open)", "open": "note:popover-open", "opening": "@starting-style", "closing": "transition-behavior: allow-discrete"},

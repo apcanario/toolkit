@@ -1,6 +1,6 @@
 ---
 name: component-library
-description: "Choose, take, draw and check a part of the component library. It has standard parts (buttons, tabs, sheets) and instruments (pads, dials, step grids). Use it when a page needs a control, or when a look for the parts is drawn."
+description: "Choose, take, draw and check a part of the component library. It has buttons, inputs, navigation, sheets, lists, status, parts to read with, and parts to make music with. Use it when a page needs a control, or when a look for the parts is drawn."
 ---
 
 # How to use the library

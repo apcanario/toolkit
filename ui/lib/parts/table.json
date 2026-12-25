@@ -1,6 +1,7 @@
 {
   "part": "table",
-  "group": "form",
+  "group": "lists",
+  "tile": "form",
   "elements": {"table": "the box that scrolls; it is the part", "grid": "a native table in it"},
   "inside": {"caption": "the name of the table", "thead th[scope=\"col\"]": "a head. With a button in it the column can be sorted", "tbody th[scope=\"row\"]": "the first cell of a row: its name", "[data-number]": "on the head and the cells of a column of numbers: they stand at the right", "[data-value]": "optional: what a cell is sorted by, when its words are no number or have another order", "tfoot": "optional: a sum. It is not sorted"},
   "states": {"rest": "", "sorted up": "th[aria-sort=\"ascending\"]", "sorted down": "th[aria-sort=\"descending\"]", "hover": "th button:hover", "focus": "th button:focus-visible", "pressed": "th button:active", "focus of the box": ":focus-visible"},

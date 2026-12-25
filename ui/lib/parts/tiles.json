@@ -1,5 +1,6 @@
 {
   "part": "tiles",
+  "group": "layout",
   "source": "https://github.com/apcanario/shomen-sports at ff30b81: docs/plans/sport-1/lib/tiles.js, and index.html:570 (#produtos: four tiles, one place for four products). Of the library: only a motion that runs and ends is a fold; one press of Escape closes one thing; a panel whose tile is gone closes; the focus stays when a panel opens another one",
   "elements": {
     "tiles": "any element round the tiles; it is the part",

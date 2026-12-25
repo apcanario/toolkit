@@ -1,6 +1,7 @@
 {
   "part": "search",
-  "group": "form",
+  "group": "inputs",
+  "tile": "form",
   "elements": {"search": "a form with the role search, or a search element; it is the part", "input": "an input of the type search", "label": "a label", "clear": "a button with a name of its own: it empties the input", "found": "optional: how many there are, in words"},
   "order": {"label, input": "as one reads: the name is over the input or at its left"},
   "states": {"rest": "", "hover": "input:hover", "focus": "input:focus-visible", "empty": "input:placeholder-shown", "disabled": "input:disabled", "with nothing to clear": "clear[hidden]"},

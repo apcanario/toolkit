@@ -1,5 +1,6 @@
 {
   "part": "picked-card",
+  "group": "layout",
   "source": "An app of the same person that is not public: the kind, the name, one line, the near things as tags, the actions. New here: where the focus goes and comes back to, and that a screen reader hears it one time",
   "elements": { "picked-card": "any element; it is the part, and the place in which the card stands", "card": "the card itself, hidden at the start", "kind": "what kind of thing it is", "name": "its name: a heading of the level that the page needs", "line": "one line about it", "near": "the place of the tags, with an aria-label", "tag": "up to six buttons with a text in each: a near thing", "actions": "the place of the actions", "action": "up to three buttons with a text in each", "back": "the button that closes the card, with an aria-label", "empty": "optional: what is there while nothing is chosen", "said": "an element with role=\"status\"" },
   "data": { "thing": "{ id, kind, role, name, line, near, actions }: role 1 to 6 is the number of a colour of the look, and of a sign (--sign); what is left out is not there", "near": "[{ id, name, role }]: the first six are shown", "actions": "[{ id, name }]: the first three are shown. A look draws the first one as the main one" },

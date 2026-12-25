@@ -1,5 +1,6 @@
 {
   "part": "role-rows",
+  "group": "lists",
   "source": "wado-ryu site/index.html, SKRoleRow, SK_RI and RIScaleLegend at 5b5b03a: a role, a word for how hard, what to do, and the key of the scale. New here: the marks, so that it is no colour alone; the words for a screen reader; a layout that holds long names at 320 px; the key that folds",
   "drawn_in": "tasks",
   "elements": { "role-rows": "any element with an aria-label; it is the part. data-inside: it stands in another part and has no edge of its own", "scroll": "what scrolls when the part stands in a box with a height; in another part it is not there", "rows": "empty: the library writes the rows in it", "key": "optional, empty: the library writes the key of the scale in it", "data": "optional: script type=application/json with { roles, scale, words }" },

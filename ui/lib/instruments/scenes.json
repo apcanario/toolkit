@@ -1,5 +1,6 @@
 {
   "part": "scenes",
+  "group": "reading",
   "source": "https://github.com/apcanario/esc at 070c8f4, engine/visual.js: Visual (run, colours, draw). The six scenes and the bokeh there are drawings of esc, and stay in the app",
   "elements": { "scenes": "a canvas with a size from CSS, or with a box that the app gives; it is the part" },
   "layout": "none of the library: the place and the size of the canvas are the app's. Mostly it fills the screen behind the page",
