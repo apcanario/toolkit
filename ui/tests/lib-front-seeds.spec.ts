@@ -26,6 +26,8 @@ for (const mode of ['light', 'dark']) for (const part of ['board', 'instruments,
     for (const host of hosts) for (const e of host.shadowRoot!.querySelectorAll('[data-el]')) { if (e.closest('dialog, [popover]') || ![...e.childNodes].some(n => n.nodeType === 3 && (n as Text).data.trim()) || !e.checkVisibility({ opacityProperty: true }) || e.getBoundingClientRect().width < 2) continue; /* one for the ear only */ const g = document.createRange(); for (const n of e.childNodes) if (n.nodeType === 3 && (n as Text).data.trim()) { g.selectNodeContents(n); const r = g.getBoundingClientRect(); out.push({ name: `${e.closest('[data-cell]')!.getAttribute('data-cell')} "${(n as Text).data.trim()}"`, x: Math.ceil(r.x), y: Math.ceil(r.y + r.height * .15), w: Math.floor(r.width) - 1, h: Math.floor(r.height * .7) }); } }
     return out;
   }, part);
+  // two balls that have no place yet both show their words: the part says when they have it
+  if (part !== 'board') await expect.poll(() => page.locator('.played [data-part="sphere-swap"]').evaluateAll(all => all.every(e => !e.checkVisibility() || e.hasAttribute('data-laid')))).toBe(true);
   // where the words are, when they stand still
   let words = await read(); await expect.poll(async () => { const was = JSON.stringify(words); words = await read(); return JSON.stringify(words) === was; }, { intervals: [300] }).toBe(true);
   // the six together have more than 25 too; a sixth with the ball and the lines of light has two

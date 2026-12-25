@@ -28,7 +28,7 @@ test.beforeEach(({ page }) => page.addInitScript(() => {
   addEventListener('error', e => { if (e.message.includes('ResizeObserver loop')) console.error(`sizes before it: ${last.join('; ')}`); });
 }));
 test.beforeEach(({ page }) => { noise = []; page.on('console', m => { if (['error', 'warning'].includes(m.type())) noise.push(m.text()); }); page.on('pageerror', e => noise.push(String(e))); });
-test.afterEach(() => { expect(noise).toEqual([]); });
+test.afterEach(async ({ page }) => { if (noise.some(n => n.includes('ResizeObserver loop'))) await page.waitForTimeout(500); /* who it was comes a moment later */ expect(noise).toEqual([]); });
 /** The sound is counted, not heard: each tone starts six oscillators. */
 const ear = (page: Page) => page.addInitScript(() => {
   const w = window as any; w.tones = 0; w.contexts = 0;
