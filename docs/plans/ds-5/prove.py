@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The README of the product, done to the letter in an empty folder: its commands, its page, both looks, light and dark, with keys. python3 docs/plans/ds-5/prove.py <new empty folder>. Needs Node with Playwright."""
+"""The README of the product, done to the letter in an empty folder: its commands, its page, both looks, light and dark, with keys. python3 docs/plans/ds-5/prove.py <new empty folder> [first look, second look]. Needs Node with Playwright."""
 import json, re, subprocess, sys
 from pathlib import Path
 
@@ -33,10 +33,12 @@ const [root, look] = process.argv.slice(1), types = { '.js': 'text/javascript', 
   }
   await browser.close(); server.close(); console.log(look, bad.length ? bad : 'works, light and dark'); process.exit(bad.length ? 1 : 0);
 })();"""
-for look, line in (("minimal", 0), ("tube", 2)):
-    command = re.findall(r"```sh\n(python3 \.\./.*?)\n```", readme)[line]
+looks = sys.argv[2:4] or ["minimal", "tube"]
+for look, line, said in ((looks[0], 0, "minimal"), (looks[1], 2, "tube")):
+    command = re.findall(r"```sh\n(python3 \.\./.*?)\n```", readme)[line].replace(f"--look {said}", f"--look {look}")
+    script = re.search(r"```js\n(import \{ start \}.*?)```", readme, re.S)[1] if look == "rstr" else ""
     subprocess.run(command, shell=True, cwd=page, check=True, stdout=subprocess.DEVNULL)
     markup = "\n".join((page / f"lib/look/markup/{p}.html").read_text("utf-8") for p in ("tabs", "switch", "slider"))
-    (page / "index.html").write_text(html.replace("<!-- the markup of the parts comes here -->", markup), "utf-8")
+    (page / "index.html").write_text(html.replace("<!-- the markup of the parts comes here -->", markup).replace("mount(document);", script + "\nmount(document);"), "utf-8")
     subprocess.run(["node", "-e", LOOK, str(page), look], check=True)
 subprocess.run(f"python3 ../{name}/ui/take.py --check lib", shell=True, cwd=page, check=True)
