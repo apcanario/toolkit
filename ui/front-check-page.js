@@ -1,6 +1,6 @@
 // The browser half of front-check.mjs: it dresses one part in one look, puts it in a state, and says where the words, the controls and the boxes are.
 // It judges geometry and styles here; paint is judged from pixels in front-check.mjs.
-import { mount } from '/lib/core.js';
+import { mount, sync } from '/lib/core.js';
 
 const { part, bare, markup, front, lib, frame, modules, start, played, seed } = JSON.parse(document.getElementById('data').textContent);
 // each frame that a drawing asks for is counted: at rest there are none
@@ -70,7 +70,7 @@ const nameOf = el => { const e = el.closest?.('[data-el]') ?? el, inner = e === 
 const CONTROL = 'button, a[href], input, select, textarea, summary';
 const all = selector => [...cell.querySelectorAll(selector)];
 // a sheet or a note that is open lies over the rest: what is under it is looked at while it is closed
-const over = () => cell.querySelector('dialog[open], :popover-open') ?? cell;
+const over = () => cell.querySelector('dialog[open], :popover-open, [data-part="drawer"][data-open], [data-part="reader"] [data-el="menu"][open]') ?? cell;
 const up = el => { const list = []; for (let e = el; e && e !== cell; e = e.parentElement) list.push(e); return list; };
 
 const pen = document.createElement('canvas').getContext('2d');
@@ -94,6 +94,8 @@ function widthOf(s, text) {
 }
 /** What stands in the first line of a text area. */
 const firstLine = (el, text, room, s) => { if (el.localName !== 'textarea') return text; let line = ''; for (const word of text.split(' ')) { if (line && widthOf(s, `${line} ${word}`) > room) break; line += `${line && ' '}${word}`; } return line; };
+// what scrolls in its own box: a table, a drawing, the text beside its list, the page of a reader
+const SCROLLS = ['table', 'wide', 'contents', 'reader'];
 /** The rectangles of the words of `from`, each cut by what clips it. */
 function words(from = cell) {
   const out = [], walk = document.createTreeWalker(from, NodeFilter.SHOW_TEXT);
@@ -104,7 +106,8 @@ function words(from = cell) {
       let [l, t, right, b] = [r.x, r.y, r.x + r.w, r.y + r.h];
       for (const c of clip) { l = Math.max(l, c.x); t = Math.max(t, c.y); right = Math.min(right, c.x + c.w); b = Math.min(b, c.y + c.h); }
       const ink = letters(el, s, r, text), cut = /text/.test(s.backgroundClip);
-      if (part === 'table' && (b - t < r.h * .8 || right - l < r.w * .8)) continue; // it is half under the edge of the box, which scrolls
+      const deep = part === 'reader' ? [Math.min(b, ink.y + ink.h) - Math.max(t, ink.y), ink.h] : [b - t, r.h]; // the box of a line that is cut on purpose is lower than its face, and its letters are whole
+      if (SCROLLS.includes(part) && (deep[0] < deep[1] * .8 || right - l < r.w * .8)) continue; // it is half under the edge of the box, which scrolls
       if (cut) put(el, 'data-cut-words', '');
       const inner = !!el.parentElement?.closest('[data-words]') && cell.contains(el.parentElement.closest('[data-words]'));
       put(el, 'data-words', inner ? 'inner' : 'outer');
@@ -143,6 +146,7 @@ const TAKES = {
   'slider-ticks': { input: ['focus', 'held', 'disabled', 'minimum', 'maximum'] }, 'tick-row': { 'tick-row': [...PRESS, 'done', 'disabled'] },
   'edit-list': { name: ['focus'], up: [...PRESS, 'first'], down: [...PRESS, 'last'], remove: [...PRESS, 'disabled'], field: ['focus'], add: [...PRESS, 'disabled'] },
   'grouped-list': { more: PRESS, [PLAIN_BUTTON]: PRESS }, 'long-press': { held: [...PRESS, 'disabled'] }, fit: { words: PRESS }, 'hidden-controls': { 'hidden-controls': ['hidden'], [PLAIN_BUTTON]: PRESS },
+  drawer: { close: PRESS, head: [...PRESS, 'folded'], link: [...PRESS, 'current'], opener: PRESS }, reader: { summary: PRESS, link: [...PRESS, 'current'], head: ['focus'], whole: [...PRESS, 'on'] }, contents: { link: [...PRESS, 'current'], pane: ['focus'] }, continue: { link: PRESS, start: PRESS }, wide: { wide: ['focus'] }, copy: { button: [...PRESS, 'copied', 'refused'] }, theme: { theme: PRESS }, questions: { summary: [...PRESS, 'open'] },
   bands: { field: ['focus', 'hit', 'down', 'off'] }, 'breath-ring': { ring: ['runs', 'focus', 'pressed'] }, halo: { 'breath-ring': ['phase'] }, sheet: {}, toast: {},
   select: { input: ['hover', 'focus', 'nothing chosen', 'not valid', 'nothing chosen, not valid', 'disabled'] }, checkbox: { box: [...PRESS, 'on', 'some of them', 'disabled'] }, radio: { box: [...PRESS, 'chosen', 'disabled'] },
   link: { link: [...PRESS, 'visited'] }, danger: {}, search: { input: ['hover', 'focus', 'empty', 'disabled'], clear: PRESS }, alert: {}, table: { table: ['focus'], head: [...PRESS, 'sorted up', 'sorted down'] },
@@ -155,6 +159,7 @@ const stateOf = el => el.dataset.el === 'tab' ? 'aria-selected' : el.dataset.el 
 // one of many: the others go off
 const turn = (el, on) => {
   if (el.matches(TICK)) { for (const o of el.type === 'radio' ? all('[type="radio"]') : [el]) { o.checked = o === el ? on : false; o.indeterminate = false; } return; }
+  if (el.dataset.el === 'whole') put(el.closest('[data-part="reader"]'), 'data-whole', on ? '' : null); // the reader writes the state of the button
   const state = stateOf(el), group = el.closest('[data-part="choice"]:not([data-many]), [data-part="tabs"]');
   if (group) { const items = [...group.querySelectorAll(`[${state}]`)], other = items.find(i => i !== el && !i.disabled); for (const i of items) put(i, state, i === (on ? el : other)); } else if (has(el, state)) put(el, state, on);
 };
@@ -169,12 +174,15 @@ const APPLY = {
   minimum: el => value(el, el.min), maximum: el => value(el, el.max),
   empty: el => { el.placeholder = el.value; el.value = ''; }, 'read only': el => { el.readOnly = true; },
   held: el => put(el.closest('[data-part]'), 'data-held', ''), done: el => turn(el, true), first: el => put(el, 'aria-disabled', true), last: el => put(el, 'aria-disabled', true), hidden: el => put(el, 'data-hidden', ''),
+  folded: el => put(el, 'aria-expanded', false), copied: el => told(el, 'copied', 'Copied'), refused: el => told(el, 'refused', 'Selected: copy it by hand'),
   hit: el => put(el, 'data-hit', 'hand'), down: el => put(el, 'data-down', ''), off: el => { el.disabled = true; }, runs: el => el.style.setProperty('--at', 1), phase: el => put(el, 'data-phase', 'in'),
   // the library writes aria-invalid from the error; an input of the form tile that has none is marked here
   'not valid': el => { const error = errorOf(el); if (error) error.hidden = false; else put(el, 'aria-invalid', true); },
 };
+// the button of the copy part: its state and its words
+const own = new Map(), told = (el, state, words) => { own.set(el, own.get(el) ?? el.lastChild.data); put(el, 'data-state', state); const text = [...el.childNodes].find(n => n.nodeType === 3); if (text) text.data = words ?? own.get(el); };
 const errorOf = el => el.closest('[data-part="field"]')?.querySelector('[data-el="error"]');
-const FORM = /-(?:field|fields)$/.test(part), was = new Map(); // in the group "Form" a field is shown in its state, and goes back to it
+const LISTS = ['drawer', 'reader'].includes(part), FORM = /-(?:field|fields)$/.test(part), was = new Map(); // in the group "Form" a field is shown in its state, and goes back to it
 const clear = el => {
   if (root.activeElement) root.activeElement.blur();
   if (FORM) { el.value = el.defaultValue; for (const [name, value] of was.get(el) ?? []) put(el, name, value); return; }
@@ -185,12 +193,14 @@ const clear = el => {
   if (el.dataset.el === 'link') put(el, 'data-visited', null);
   if (el.matches('th button')) put(el.closest('th'), 'aria-sort', null);
   put(el, 'aria-busy', null);
-  if (el.dataset.el === 'row') for (const o of all('[aria-current]')) put(o, 'aria-current', null);
+  if (part === 'copy') told(el, null);
+  if (part === 'drawer' && el.dataset.el === 'head') put(el, 'aria-expanded', true);
+  if (el.dataset.el === 'row' || part === 'contents' || LISTS && el.closest('[data-part="contents"], [data-part="drawer"]') && el.dataset.el === 'link') for (const o of all('[aria-current]')) put(o, 'aria-current', null);
   if (['step', 'up', 'down'].includes(el.dataset.el)) put(el, 'aria-disabled', false);
   for (const name of ['data-hidden', 'data-hit', 'data-down', 'data-phase']) put(el, name, null);
-  put(el.closest('[data-part]'), 'data-held', null);
+  if (el.closest('[data-part]')) put(el.closest('[data-part]'), 'data-held', null);
   if (el.dataset.el === 'ring') el.style.removeProperty('--at');
-  if (el.dataset.el === 'summary') { for (const d of all('details')) d.open = false; }
+  if (el.dataset.el === 'summary' && part !== 'reader') { for (const d of all('details')) d.open = false; }
   if (el.dataset.el === 'item' || el.dataset.el === 'tab' || el.dataset.el === 'switch' || has(el, 'aria-pressed')) turn(el, false);
   if (el.type === 'range') value(el, el.defaultValue);
   if (el.type === 'text') { el.value = el.defaultValue; el.placeholder = ''; el.readOnly = false; const error = errorOf(el); if (error) error.hidden = true; }
@@ -203,7 +213,8 @@ function find() {
   for (const el of over().querySelectorAll('[data-el], button:not([data-el])')) {
     const own = TAKES[part]?.[el.dataset.el ?? (el.matches('th button') ? 'head' : PLAIN_BUTTON)], button = part !== 'button' && el.dataset.part === 'button', text = part === 'sheet' && el.localName === 'input';
     let states = own ?? (button ? BUTTON : text ? ['focus'] : null);
-    if (!states || !el.getClientRects().length) continue;
+    if (!states || !el.getClientRects().length || LISTS && !seen(el)) continue; // a closed drawer and a closed list have a place, and nobody sees them
+    if (LISTS && !el.closest('[data-part="contents"], [data-part="drawer"]')) states = states.filter(s => s !== 'current');
     if (FORM && el.ariaInvalid === 'true') states = ['focus'];
     // only an app that sets aria-pressed has a button that is on
     if (!own || part === 'button') states = states.filter(s => s !== 'on' || has(el, 'aria-pressed'));
@@ -248,13 +259,14 @@ const styles = () => Object.fromEntries(all('[data-el]').map((el, i) => { const 
 const EDGE = 1.5; // half a pixel of layout and the round of a glyph
 function fits(limit, where) {
   const out = [], bad = (el, reason) => out.push({ name: nameOf(el), reason, box: box(el) });
+  const inPane = el => ['wide', 'contents', 'reader'].includes(part) && el.closest('[data-el="wide"], [data-el="pane"], [data-part="reader"]');
   const past = (a, b) => Math.max(b.x - a.x, b.y - a.y, a.x + a.w - b.x - b.w, a.y + a.h - b.y - b.h);
   const list = words(where);
   for (const w of list) {
     if (w.el.matches('select')) { if (w.full.w > w.el.clientWidth - 40) bad(w.el, `"${w.text}" is wider than its place`); continue; }
     if (part === 'table' && w.el.closest('table')) { if (w.rect.w > 2 && !w.el.closest('caption') && w.el.scrollWidth > w.el.clientWidth + 1) bad(w.el, `"${w.text}" is wider than its column`); continue; } // the box of a table scrolls
     if (w.el.matches('input')) { if (w.el.scrollWidth > w.el.clientWidth + 1) bad(w.el, `"${w.text}" is wider than its field`); continue; }
-    const scrolls = up(w.el).find(e => /auto|scroll/.test(getComputedStyle(e).overflowY)), home = w.el.closest(CONTROL);
+    const scrolls = !inPane(w.el) && up(w.el).find(e => /auto|scroll/.test(getComputedStyle(e).overflowY)), home = w.el.closest(CONTROL);
     const cut = up(w.el).filter(e => !/visible|auto|scroll/.test(getComputedStyle(e).overflowX)).map(box);
     const over = Math.max(...cut.map(c => past({ ...w.full, ...w.ink, x: w.full.x, w: w.full.w }, c)), !scrolls || limit !== cell ? 0 : past(w.full, box(scrolls)), home ? Math.max(box(home).x - w.full.x, w.full.x + w.full.w - box(home).x - box(home).w) : 0);
     if (over > EDGE) bad(w.el, `"${w.text}" is cut or goes ${Math.round(over)} px out of its box`);
@@ -267,7 +279,7 @@ function fits(limit, where) {
   }
   const gone = [];
   for (const el of where.querySelectorAll('[data-el]')) {
-    if (gone.some(g => g.contains(el)) || !el.getClientRects().length || !seen(el) || el.matches('dialog, [popover], [data-part="toast"]') || el.closest('dialog, [popover]') !== (where === cell ? null : where) || (part === 'table' && el.localName === 'table')) continue;
+    if (gone.some(g => g.contains(el)) || !el.getClientRects().length || !seen(el) || el.matches('dialog, [popover], [data-part="toast"]') || el.closest('dialog, [popover]') !== (where === cell ? null : where) || (part === 'table' && el.localName === 'table') || (inPane(el) && el !== inPane(el))) continue;
     const scrolls = up(el).find(e => /auto|scroll/.test(getComputedStyle(e).overflowY)), room = box(limit), a = box(el);
     if (scrolls && limit !== cell) { a.y = room.y; a.h = 0; }
     if (past(a, room) > EDGE) gone.push(el), bad(el, `goes ${Math.round(past(a, room))} px out of ${limit === cell ? 'its tile' : 'the sheet'}`);
@@ -387,11 +399,11 @@ function order(names, way, flat) {
 function sides() {
   const top = over(), at = [];
   const from = top === cell ? box(cell) : box(top), say = (name, r, frame = from) => at.push({ name, off: r.x + r.w / 2 - frame.x - frame.w / 2, box: r });
-  if (top !== cell) say(nameOf(top), box(top), { x: 0, w: innerWidth });
+  if (top !== cell && part !== 'reader') say(nameOf(top), box(top), { x: 0, w: innerWidth }); // the list of a reader stands in its bar, over the whole width
   // the digits of a native date stand where the browser puts them in the language of the person.
   // one box for the first line of each text: in the other direction a full stop gets a box of its own
   const lines = new Map(), inline = el => getComputedStyle(el).display === 'inline' && !!el.textContent.trim(), inText = el => [...el.children].some(inline) || inline(el) && [...el.parentElement.childNodes].some(n => n.nodeType === 3 && n.data.trim()); // a sentence with a link in it: each stands where the sentence puts it
-  for (const { el, text, full: r } of words(top).filter(w => !w.date && w.rect.w > 2 && w.rect.h > 2 && !inText(w.el))) { // not what a closed box cuts away
+  for (const { el, text, full: r } of words(top).filter(w => !w.date && w.rect.w > 2 && w.rect.h > 2 && !inText(w.el) && !w.el.closest('[data-el="drawing"]'))) { // not what a closed box cuts away
     const k = lines.get(el)?.find(l => l.text === text); if (!k) lines.set(el, [...lines.get(el) ?? [], { text, r: { ...r } }]); else if (Math.abs(k.r.y - r.y) < 3) { const right = Math.max(k.r.x + k.r.w, r.x + r.w); k.r.x = Math.min(k.r.x, r.x); k.r.w = right - k.r.x; } }
   for (const list of lines.values()) for (const { text, r } of list) say(`"${text}"`, r);
   // a drawing in a control says what the control does. One beside it is a picture, and a picture may stay where it is
@@ -410,7 +422,7 @@ async function around(on) {
   return { stays: stays.map(s => ({ name: s.name, box: s.box, side: s.off < 0 ? 'left' : 'right' })), fits: fit().filter(f => !before.fits.has(f.reason.replace(/\d+/g, '#'))) };
 }
 /** Words of the part that nobody sees while the part is there: a look moves words, and takes none away. */
-const gone = () => all('[data-el]').filter(el => [...el.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && !el.closest('[hidden], dialog:not([open]), [popover]:not(:popover-open), details:not([open]) > :not(summary)') && !words(el).some(w => w.el === el && w.rect.w > 2 && w.rect.h > 2)).map(el => ({ name: nameOf(el), text: el.textContent.trim().slice(0, 40), box: box(el) }));
+const gone = () => all('[data-el]').filter(el => [...el.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && !el.closest('[hidden], dialog:not([open]), [popover]:not(:popover-open), details:not([open]) > :not(summary), [data-part="drawer"]:not([data-open]), [data-part="reader"][data-at] [data-el="step"]:not([data-on]), [data-part="reader"]:not([data-end]) [data-el="end"]') && !words(el).some(w => w.el === el && w.rect.w > 2 && w.rect.h > 2)).map(el => ({ name: nameOf(el), text: el.textContent.trim().slice(0, 40), box: box(el) }));
 /** Selectors that this browser does not know: it drops the whole rule and says nothing. A prefix of another browser is no mistake. */
 function dropped(css) {
   const out = [], text = css.replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' ')).replace(/@(?:font-face|property)[^{]*\{[^{}]*\}/g, m => m.replace(/[^\n]/g, ' ')).replace(/@(?:-webkit-)?keyframes[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, m => m.replace(/[^\n]/g, ' '));
@@ -444,7 +456,9 @@ function longer(on) {
 /** A slider at its least, or a quarter up: the pictures say from which side it fills. */
 const wrongFill = part => { const el = cell.querySelector('[type="range"]'); value(el, +el.min + (el.max - el.min) * part); return box(cell); };
 
+const layerOf = () => cell.querySelector({ sheet: 'dialog', toast: '[data-el="note"]', drawer: '[data-part="drawer"]', reader: '[data-el="menu"]' }[part]);
 const check = window.check = {
+  signs: () => ['sun', 'moon'].map(n => { const el = cell.querySelector(`[data-el="${n}"]`); return !!el.getClientRects().length && seen(el); }), more: sides => { const el = cell.querySelector('[data-el="wide"]'); put(el, 'data-more', sides); },
   order, drawings, touches,
   without: id => { if (!LOOK.includes(GONE)) { LOOK.push(GONE); dressed(); } for (const { el } of drawn) if (el.dataset?.gone || el.hasAttribute('data-gone')) el.removeAttribute('data-gone'); if (id !== null) drawn[id].el.setAttribute('data-gone', drawn[id].how); },
   readings: () => { said = readings(); return said.length; },
@@ -468,9 +482,9 @@ const check = window.check = {
   cell: () => box(cell),
   hiddenShown: () => all(`[hidden], ${part === 'toast' ? '[data-el="note"]:not(:popover-open), ' : ''}dialog:not([open])`).filter(el => el.getClientRects().length).map(el => ({ name: nameOf(el), box: box(el) })),
   // the opened thing of a sheet or a toast
-  open: () => { all('[data-opens], [data-toasts]')[0].click(); root.activeElement?.blur(); },
-  layer: () => { const el = cell.querySelector(part === 'sheet' ? 'dialog' : '[data-el="note"]'); return { name: nameOf(el), box: box(el), shown: !!el.getClientRects().length && seen(el) }; },
-  layerFits: () => { const el = cell.querySelector(part === 'sheet' ? 'dialog' : '[data-el="note"]'); return fits(el, el); },
+  open: () => { all('[data-opens], [data-toasts], [data-drawer], [data-el="menu"] > summary')[0].click(); root.activeElement?.blur(); },
+  layer: () => { const el = layerOf(); return { name: nameOf(el), box: box(el), shown: !!el.getClientRects().length && seen(el) }; },
+  layerFits: () => { const el = layerOf(); return fits(el, el); },
   marks: () => all(TICK).map(el => ({ ...box(el), name: nameOf(el) })),
   leader: state => { const el = cell.querySelector('[data-all]'); el.checked = state === 'on'; el.indeterminate = state === 'some'; return box(el); },
   kinds: () => all('[data-kind]').map(el => { const sign = [...el.children].find(c => !has(c, 'data-el') && c.getClientRects().length); return { kind: el.dataset.kind, sign: sign ? box(sign) : null }; }),
@@ -497,7 +511,7 @@ const check = window.check = {
   foot: px => host.style.setProperty('--foot', `${px}px`),
   // more content than the screen holds: something in the sheet scrolls, the end can be reached and so can the close control
   scrolls: () => {
-    const sheet = cell.querySelector('dialog'), body = sheet.querySelector('[data-el="body"]'), last = [...body.querySelectorAll('[data-el]')].at(-1), close = sheet.querySelector('[data-el="close"]'), long = document.createElement('p');
+    const sheet = layerOf(), body = sheet.querySelector('[data-el="body"]'), last = [...body.querySelectorAll('[data-el]')].at(-1), close = sheet.querySelector('[data-el="close"]'), long = document.createElement('p');
     long.style.cssText = 'height: 1200px; flex: none; margin: 0;';
     body.prepend(long);
     const r = box(sheet), inside = el => { const b = box(el); return b.y >= -1 && b.y + b.h <= innerHeight + 1 && b.y >= r.y - 1 && b.y + b.h <= r.y + r.h + 1; }, faults = [];
@@ -509,6 +523,8 @@ const check = window.check = {
     long.remove();
     return faults;
   },
+  // a drawer that stands in the page: a media query that is always true, in the tile
+  aside: async () => { const el = layerOf(); put(el, 'data-open', null); el.dataset.side = 'all'; sync(el); el.previousElementSibling?.previousElementSibling?.setAttribute('hidden', ''); await new Promise(done => setTimeout(done)); return el.ariaHidden === 'false' && seen(el); },
   errorMoves: () => { const input = cell.querySelector('[data-el="input"]'), error = cell.querySelector('[data-el="error"]'), was = box(input); error.hidden = false; const now = box(input), f = fits(cell, cell); return { px: Math.max(Math.abs(was.y - now.y), Math.abs(was.x - now.x)), fits: f }; },
   openEach: () => all('details').flatMap(d => { d.open = true; return fits(cell, cell); }),
   thumb: end => { const el = cell.querySelector('[type="range"]'); if (end) { value(el, el.defaultValue); el.blur(); } return { ...box(el), at: el.valueAsNumber }; },

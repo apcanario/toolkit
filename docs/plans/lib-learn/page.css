@@ -1,0 +1,18 @@
+/* the neutral frame of the switchboard: system font, one grey scale, no accent */
+:root { color-scheme: light; --ground: #ececec; --plate: #fff; --text: #171717; --quiet: #575757; --edge: #8a8a8a; }
+:root[data-mode="dark"] { color-scheme: dark; --ground: #191919; --plate: #3d3d3d; --text: #f2f2f2; --quiet: #ababab; }
+* { box-sizing: border-box; margin: 0; }
+body { padding: 0 16px calc(48px + env(safe-area-inset-bottom)); background: var(--ground); color: var(--text); font: 400 14px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+header { position: sticky; z-index: 2; top: 0; padding: 8px 0 10px; background: var(--ground); }
+h1 { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding-top: 6px; }
+label { display: grid; color: var(--quiet); font-size: 12px; }
+select, header button { width: 100%; height: 44px; padding: 0 8px; border: 1px solid var(--edge); border-radius: 2px; background: var(--ground); color: var(--text); font: 400 16px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; cursor: pointer; }
+header button[aria-pressed="true"] { background: var(--plate); font-weight: 600; }
+:is(select, button):focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+main { display: grid; gap: 22px 20px; grid-template-columns: minmax(0, 1fr); padding-top: 8px; }
+figure { min-width: 0; }
+figcaption { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 6px; } figcaption b { font-weight: 600; } figcaption span { color: var(--quiet); text-align: right; }
+/* the drawer is fixed on its page: here its page is the tile */
+.host { display: block; overflow: hidden; contain: layout paint; }
+@media (min-width: 720px) { .tools { grid-template-columns: 220px 220px 90px; align-items: end; } main { grid-template-columns: repeat(auto-fill, minmax(328px, 1fr)); align-items: start; } }

@@ -43,7 +43,11 @@ const PLAIN = { select: 150, checkbox: 236, radio: 192, link: 236, danger: 206, 
 const FORM = { 'text-field': 336, 'typed-fields': 336, 'fixed-fields': 190, 'form-buttons': 128 };
 const GROUP = { ...FORM, ...PLAIN }, FORM_TILES = [[320, 288], [360, 328], [390, 358], [1000, 230], [1920, 595]]; // 230: in the view of one part; there a part of a form has 288 (page.css)
 // ---- the parts beside the board: they are not on the switchboard (ui/gallery/board.json), so each has a tile as wide as a phone, of this height. A look can leave one out.
-const BESIDE = { 'slider-ticks': 116, 'tick-row': 176, 'grouped-list': 344, 'edit-list': 244, 'long-press': 120, fit: 72, 'hidden-controls': 200, bands: 520, 'breath-ring': 320, halo: 220 };
+const BESIDE = { 'slider-ticks': 116, 'tick-row': 176, 'grouped-list': 344, 'edit-list': 244, 'long-press': 120, fit: 72, 'hidden-controls': 200, bands: 520, 'breath-ring': 320, halo: 220,
+  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300 };
+// what opens over the rest, by a tap: it is looked at closed and open. The list of a reader is one too, for it opens over the text or before it
+const LAYERS = ['sheet', 'toast', 'drawer', 'reader'];
+const OPEN_HIGH = { reader: 460, drawer: 440 }; // the list of the steps stands in the bar: the tile grows with it
 const BESIDE_TILES = [[320, 288], [360, 328], [390, 358], [1000, 360], [1920, 595]], WIDTH = 342;
 // a layout of a part, with markup of its own; and what is an instrument: its drawing is in <look>/instruments/, with a style sheet of its own
 const FORMS = { 'slider-ticks': 'slider', halo: 'breath-ring' }, PLAYED = ['bands', 'breath-ring', 'halo'];
@@ -63,6 +67,8 @@ const HANDLED = {
   select: 'rest hover focus disabled|nothing chosen|not valid|nothing chosen, not valid', checkbox: 'rest on hover focus pressed disabled|some of them', radio: 'rest chosen hover focus pressed disabled',
   link: 'rest hover focus pressed visited|leaves the site', danger: 'rest|of keep and act', search: 'rest hover focus empty disabled|with nothing to clear', alert: 'information success warning fault',
   table: 'rest hover focus pressed|sorted up|sorted down|focus of the box',
+  drawer: 'closed open hover focus pressed folded|side|unfolded|current', reader: 'hover focus pressed on|one step|whole|at the end|list open', contents: 'rest current hover focus pressed', continue: 'hover focus pressed|a place|no place yet',
+  wide: 'focus|more at the right|more at the left|more on both sides|all in view', copy: 'rest hover focus pressed copied refused', theme: 'dark light hover focus pressed', questions: 'hover focus pressed|to be answered|answered',
   'text-field': 'rest hover focus empty disabled|not valid|read only', 'typed-fields': 'rest hover focus', 'fixed-fields': 'rest focus', 'form-buttons': 'rest hover focus pressed disabled busy',
 };
 /** The first words of each line of `order` in a contract: how the check reads it. */
@@ -137,7 +143,7 @@ function roles(folder, say) {
 
 function readFront(folder, parts, full = false) {
   const look = basename(folder), faults = [], say = (rule, reason, more = {}) => faults.push({ look, rule, reason, ...more });
-  const raw = read(join(folder, 'components.css')), css = raw && noComments(raw), script = read(join(folder, 'front.js')), markup = {}, broken = new Set(), sheets = [['components.css', css], ...['extra.css', 'plain.css'].map(f => [f, noComments(read(join(folder, f)) ?? '')])];
+  const raw = read(join(folder, 'components.css')), css = raw && noComments(raw), script = read(join(folder, 'front.js')), markup = {}, broken = new Set(), sheets = [['components.css', css], ...['extra.css', 'plain.css', 'reader.css'].map(f => [f, noComments(read(join(folder, f)) ?? '')])];
   for (const file of ['components.css', 'design/tokens.json', 'roles.json', 'app.toml']) if (!existsSync(join(folder, file))) say('missing', `${file} is not there`);
   if (raw !== null && !css.trim()) say('missing', 'components.css is empty: nothing is drawn');
   if (full) roles(folder, say);
@@ -212,7 +218,7 @@ const SITE = 'http://front.test';
 function pageOf(front, part) {
   const own = front.played?.[part];
   // an instrument of the board stands on components.css alone, as on the board; what is beside it has the files of its own look too, and a layout of the library
-  const css = (own ? [front.css] : [front.css, front.sheets['extra.css'], front.sheets['plain.css'], front.sheets[`instruments/${partOf(part)}.css`]]).filter(Boolean).join('\n'), layout = PLAYED.includes(part) ? ['instruments.css', `${partOf(part)}.css`].map(f => readFileSync(join(LIB, 'instruments', f), 'utf8')).join('\n') : '', data = {
+  const css = (own ? [front.css] : [front.css, front.sheets['extra.css'], front.sheets['plain.css'], front.sheets['reader.css'], front.sheets[`instruments/${partOf(part)}.css`]]).filter(Boolean).join('\n'), layout = PLAYED.includes(part) ? ['instruments.css', `${partOf(part)}.css`].map(f => readFileSync(join(LIB, 'instruments', f), 'utf8')).join('\n') : '', data = {
     part, bare: (own ? readFileSync(join(LIB, 'instruments', `${part}.html`), 'utf8') : bareOf(part)).trim(), markup: own ? own.html : front.markup[part], front: front.tokens + css.replace(FACES, ''),
     lib: ['lib.css', `${part}.css`].filter(f => existsSync(join(LIB, f))).map(f => readFileSync(join(LIB, f), 'utf8')).join('\n') + layout, frame: readFileSync(join(UI, 'gallery', 'frame.css'), 'utf8'), start: front.script ? '/front/front.js' : null, seed: SEED.now,
   };
@@ -286,7 +292,7 @@ async function otherReaders(tab, part, layer, say, snap) {
   const list = found => `${[...new Set(found)].slice(0, 3).join('; ')}${new Set(found).size > 3 ? `; and ${new Set(found).size - 3} more` : ''}`;
   const cut = [], stays = [], places = [];
   let told = null;
-  for (const [screen, w, h] of layer ? [[390, 173, 184]] : tilesOf(part).filter(([screen]) => [360, 1920].includes(screen))) {
+  for (const [screen, w, h] of layer && !(part in BESIDE) ? [[390, 173, 184]] : tilesOf(part).filter(([screen]) => [360, 1920].includes(screen))) {
     await tab.page.setViewportSize({ width: screen, height: 600 });
     await tab.do('size', w, h);
     const steps = part === 'pager' ? await tab.do('steps') : [], at = r => ({ x: Math.round(r.x), y: Math.round(r.y), width: Math.round(r.w), height: Math.round(r.h) }), was = steps.length && await tab.shot(at(steps[0]));
@@ -308,7 +314,7 @@ async function otherReaders(tab, part, layer, say, snap) {
   if (told) told.reason = list([...stays, ...cut]);
   const long = [];
   told = null;
-  for (const [screen, w, h] of layer ? [[390, 173, 184]] : tilesOf(part).filter(([screen]) => [360, 1000].includes(screen))) {
+  for (const [screen, w, h] of layer && !(part in BESIDE) ? [[390, 173, 184]] : tilesOf(part).filter(([screen]) => [360, 1000].includes(screen))) {
     await tab.page.setViewportSize({ width: screen, height: 600 });
     await tab.do('size', w, h);
     const found = (await tab.do('longer', true)).map(f => ({ ...f, reason: layer ? f.reason : `${f.reason}, in a tile of ${w} by ${h} px` }));
@@ -324,8 +330,8 @@ async function look(tab, job) {
   const { front, part, mode, first } = job, faults = [];
   const say = (rule, reason, more = {}) => { const fault = { look: front.look, part, mode, rule, reason, ...more }; faults.push(fault); return fault; };
   await tab.load(front, part, mode);
-  const snap = snapper(tab, job, faults, ['sheet', 'toast'].includes(part));
-  if (job.stylesOnly) { const layer = ['sheet', 'toast'].includes(part); if (layer) await tab.do('open'); return { faults: [], ...await stylesOf(tab) }; }
+  const snap = snapper(tab, job, faults, LAYERS.includes(part));
+  if (job.stylesOnly) { const layer = LAYERS.includes(part); if (layer) await tab.do('open'); return { faults: [], ...await stylesOf(tab) }; }
   const [wide, high] = sizeOf(part), tile = { x: AT.x, y: AT.y, w: wide, h: high }, tileClip = grow(tile, 0), portrait = job.page ? (await tab.png(tileClip, 2)).toString('base64') : null;
   for (const w of new Set(await tab.page.evaluate(() => window.front.wrote))) say('state write', `front.js wrote ${w} when it started`);
   if (front.script) {
@@ -421,22 +427,31 @@ async function look(tab, job) {
   await snap();
   await states();
 
+  if (part === 'wide') await edges(tab, tileClip, say);
+  if (part === 'theme') { const [a, b] = await tab.do('signs'); if (a === b) say('state', `it shows ${a} of its two signs in this mode: one says which light a tap brings`, { state: mode, element: 'theme' }); }
   if (PLAIN[part]) for (const f of await plain(tab, part, tileClip)) say(f.rule, f.reason, { state: f.state, element: f.name });
-  const layer = ['sheet', 'toast'].includes(part), pictures = [picture];
+  const layer = LAYERS.includes(part), pictures = [picture];
+  // beside the board the closed tile stands in each width too, before it opens
+  if (layer && first && part in BESIDE) {
+    for (const [screen, w, h] of tilesOf(part)) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, h); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `at ${screen} px`, element: f.name, box: f.box }); await snap(); }
+    if (front.full) await otherReaders(tab, part, false, say, snap);
+    await tab.page.setViewportSize(SCREEN); await tab.do('size', ...sizeOf(part));
+  }
   if (layer) {
     const all = { x: 0, y: 0, ...SCREEN }, before = await tab.shot(all);
     await tab.do('foot', 100);
+    if (part === 'reader') await tab.do('size', WIDTH, OPEN_HIGH.reader);
     await tab.do('open');
     const { name, box, shown } = await tab.do('layer'), after = await tab.shot(all);
     pictures.push(after);
     if (!shown || changed(after, before, box) < DRAWN) say('state', 'it is open, and nothing is seen', { state: 'open', element: name });
-    if (part === 'sheet') {
+    if (part === 'sheet' || part === 'drawer') {
       const covers = box.x <= 0 && box.y <= 0 && box.w >= SCREEN.width && box.h >= SCREEN.height;
       const beside = [{ x: 0, y: 0, w: SCREEN.width, h: Math.max(box.y, 0) }, { x: 0, y: box.y + box.h, w: SCREEN.width, h: Math.max(0, SCREEN.height - box.y - box.h) }, // over it, under it, and for a drawer at a side: left and right
         { x: 0, y: 0, w: Math.max(box.x, 0), h: SCREEN.height }, { x: box.x + box.w, y: 0, w: Math.max(0, SCREEN.width - box.x - box.w), h: SCREEN.height }];
-      if (!covers && beside.every(r => changed(after, before, r) < DRAWN)) say('state', 'no backdrop: the page beside the sheet looks as before', { state: 'backdrop', element: name });
+      if (!covers && beside.every(r => changed(after, before, r) < DRAWN)) say('state', `no backdrop: the page beside the ${part} looks as before`, { state: 'backdrop', element: name });
       for (const reason of await tab.do('scrolls')) say('fit', reason, { state: 'open', element: name });
-    } else if (box.y + box.h > SCREEN.height - 100 + 1) say('fit', 'the note covers what the page keeps free at its foot (--foot)', { state: 'open', element: name });
+    } else if (part === 'toast' && box.y + box.h > SCREEN.height - 100 + 1) say('fit', 'the note covers what the page keeps free at its foot (--foot)', { state: 'open', element: name });
     if (box.x < -1 || box.y < -1 || box.x + box.w > SCREEN.width + 1 || box.y + box.h > SCREEN.height + 1) say('fit', 'it goes out of the screen', { state: 'open', element: name });
     if (shown) {
       await contrast(await tab.do('words'), grow(box, 0), 'open');
@@ -446,13 +461,22 @@ async function look(tab, job) {
       await states();
     }
   }
+  if (part === 'drawer') { // and where it stands in the page
+    await tab.do('size', WIDTH, OPEN_HIGH.drawer);
+    if (!await tab.do('aside')) say('state', 'it is not there where it stands at the side', { state: 'side', element: 'drawer' });
+    const at = { ...tileClip, height: OPEN_HIGH.drawer };
+    await contrast(await tab.do('words'), at, 'side');
+    for (const f of await tab.do('hits')) say('hit size', f.reason, { state: 'side', element: f.name, box: f.box });
+    for (const [screen, w] of BESIDE_TILES) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, OPEN_HIGH.drawer); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `side, at ${screen} px`, element: f.name, box: f.box }); }
+    await snap(); await tab.load(front, part, mode); await tab.do('open');
+  }
   const touches = async state => { { const list = await tab.do('touches'); for (const [element, why, box] of list) say('picture', `it looks like a control and is none: ${why}`, { state, element, box }); if (list.length) await snap(); } };
   const styles = first ? { ...await stylesOf(tab), face: await tab.do('face'), dropped: (await Promise.all(Object.entries(front.sheets).filter(([, css]) => css).map(async ([file, css]) => (await tab.do('dropped', css)).map(d => ({ file, ...d }))))).flat() } : {};
 
   // the boxes do not know a mode
   if (first) {
     const fit = (list, state) => { for (const f of list) say('fit', f.reason, { state, element: f.name, box: f.box }); };
-    for (const [screen, w, h] of layer ? [[320, 288, 184], [390, 173, 184]] : tilesOf(part)) {
+    for (const [screen, w, h] of layer && !(part in BESIDE) ? [[320, 288, 184], [390, 173, 184]] : tilesOf(part)) {
       await tab.page.setViewportSize({ width: screen, height: 600 });
       await tab.do('size', w, h);
       const at = `at ${screen} px`;
@@ -465,7 +489,7 @@ async function look(tab, job) {
       if (layer) { fit(await tab.do('layerFits'), `open, ${at}`); await snap(); continue; }
       fit(await tab.do('fits'), at);
       await snap();
-      if (part === 'disclosure') fit(await tab.do('openEach'), `open, ${at}`);
+      if (part === 'disclosure' || part === 'questions') fit(await tab.do('openEach'), `open, ${at}`);
       if (part === 'grouped-list') fit(await tab.do('openGroups'), `open, ${at}`);
       if (part === 'slider' || part === 'slider-ticks') fit(await tab.do('range'), `maximum, ${at}`);
       if (part === 'field') { const m = await tab.do('errorMoves'); fit(m.fits, `not valid, ${at}`); if (m.px > 1) say('fit', `the field moves ${Math.round(m.px)} px when the error shows: keep a place for it`, { state: `not valid, ${at}`, element: 'input' }); }
@@ -483,7 +507,7 @@ async function look(tab, job) {
 
   // motion, for a person who asked for less of it: time nearly stands, so the shortest transition is still there when it is read
   if (layer || front.script) await tab.load(front, part, mode);
-  if (layer && first) { // the closed tile of a sheet or a note, before it opens again
+  if (layer && first && !(part in BESIDE)) { // the closed tile of a sheet or a note, before it opens again
     for (const [screen, w, h] of part === 'sheet' ? [...TILES.slice(0, 3), ...TALL] : TILES) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, h); await touches(`at ${screen} px`); }
     await tab.page.setViewportSize(SCREEN); await tab.do('size', ...sizeOf(part));
   }
@@ -564,6 +588,16 @@ async function drawings(tab, { front, part, mode, first }, say, snap) {
     await snap();
   }
   return silent;
+}
+
+/** The frame of a wide drawing: at the side with more there is a mark, and none when all is in view. With no words, and without the drawing that moves. */
+async function edges(tab, clip, say) {
+  const bare = async more => { await tab.do('more', more); return tab.view('bare', clip); }, none = await bare(null), half = (img, side) => changed(none, img, { x: side * clip.width / 2, y: 0, w: clip.width / 2, h: clip.height });
+  for (const [more, left, right] of [['r', false, true], ['l', true, false], ['lr', true, true]]) {
+    const img = await bare(more), has = [half(img, 0) >= DRAWN, half(img, 1) >= DRAWN];
+    if (has[0] !== left || has[1] !== right) say('state', `the edge says that there is more ${has[0] ? has[1] ? 'on both sides' : 'at the left' : has[1] ? 'at the right' : 'nowhere'}`, { state: { r: 'more at the right', l: 'more at the left', lr: 'more on both sides' }[more], element: 'wide' });
+  }
+  await tab.do('more', 'r');
 }
 
 /** What only the parts of a form have: a mark of its size, a sign for each kind, a danger that has a form of its own, a table that keeps its head and its names. */
@@ -680,7 +714,7 @@ export async function check(folders, { parts: only, jobs = Math.min(8, Math.max(
       if (safari) second.push({ front, part, mode: MODES[0], first: true, page, engine: 'WebKit', does: instrument });
     }
     // the long ones first, so that no worker ends alone
-    const weight = p => INSTRUMENTS.includes(p) ? 0 : ['button', 'edit-list', 'choice', 'toast', 'sheet', 'field', 'tabs', 'slider', 'disclosure'].indexOf(p) + 1 || 20;
+    const weight = p => INSTRUMENTS.includes(p) ? 0 : ['button', 'edit-list', 'reader', 'drawer', 'choice', 'toast', 'sheet', 'field', 'tabs', 'slider', 'disclosure'].indexOf(p) + 1 || 20;
     list.sort((a, b) => weight(a.part) - weight(b.part));
     const inOrder = [...list, ...second];
     const work = async (list, browser, close) => {

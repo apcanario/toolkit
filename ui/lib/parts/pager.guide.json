@@ -14,7 +14,8 @@
     { "say": "after the last one the first one comes again", "instead": "none", "why": "the pager stops at both ends. Two buttons and a line of words do it" },
     { "say": "the pages are stages of a long way, and a person stands on one of them", "instead": "ladder", "why": "a ladder shows all stages, and what the next one asks" },
     { "say": "the pages point to each other, in no order", "instead": "trail-reader", "why": "it goes on by the links in a page, and back through what was read" },
-    { "say": "one line of a long text was found, and a person wants what stands round it", "instead": "line-in-place", "why": "the line stays in view and more comes on both sides; there are no pages" }
+    { "say": "one line of a long text was found, and a person wants what stands round it", "instead": "line-in-place", "why": "the line stays in view and more comes on both sides; there are no pages" },
+    { "say": "each step is a part of one long text", "instead": "reader", "why": "a pager counts; a reader has the list of the steps, the whole text and the place of a link" }
   ],
   "app_gives": [
     "a name for the group: what the pages are (aria-label)",

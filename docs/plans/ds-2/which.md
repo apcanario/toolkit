@@ -66,6 +66,14 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | wants to see where a fact in a text comes from | cited-answer |
 | wants to read what stands round one line that was found | line-in-place |
 | waits for the answer of a machine, and wants to know what it does | work-steps |
+| finds the way through a site with many pages | drawer |
+| reads a long text in steps, and comes back to it | reader |
+| jumps between the headings of a long page, and sees where they are | contents |
+| comes back after days, and goes on where they were | continue |
+| looks at a drawing that is wider than the phone | wide |
+| takes a text to another program | copy |
+| turns the page from dark to light | theme |
+| tries to answer, and then looks | questions |
 
 ## Two that look alike
 
@@ -124,6 +132,11 @@ Ask the question. The first answer is the part at the left.
 | find-all, field | Does something that was found stand under it, of more than one kind? | find-all | field: it only takes the words |
 | line-in-place, pager | Was one line found, and does it count more than the others? | line-in-place | pager: the pages come in an order |
 | work-steps, disclosure | Does a machine work for it now, or did it a moment ago? | work-steps | disclosure: one text that folds |
+| drawer, sheet | Is it the way through the site, and a list in the page on a wide screen? | drawer | sheet: one task, and the page waits for it |
+| contents, tabs | Is all of the text on the page at once? | contents: a list that goes along | tabs: one view at a time |
+| reader, pager | Is it one text, with a list of its steps? | reader | pager: it counts, and knows no text |
+| questions, disclosure | Must the question stay in view? | questions | disclosure: the line that one taps opens |
+| wide, table | Is it a drawing, with no rows and columns? | wide | table: the head and the names stay in view |
 
 ## Nothing here for it
 

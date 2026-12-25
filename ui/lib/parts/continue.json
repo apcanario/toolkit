@@ -1,0 +1,13 @@
+{
+  "part": "continue",
+  "source": "https://github.com/apcanario/learning at 9daef92: kit/shell.js:247 to :260 (updateContinue)",
+  "elements": {"continue": "any element round the links; it is the part", "link": "an a: back to the last page", "say": "optional: in a link, \"Continue\" or \"Begin\"", "words": "optional: in the link, the name of that page", "start": "optional: an a to begin, seen only when there is no last page", "first": "optional: in the way to begin, the name of the first page"},
+  "states": {"a place": "start[hidden]", "no place yet": "link[hidden]", "hover": ":hover", "focus": ":focus-visible", "pressed": ":active"},
+  "events": {},
+  "keys": {"Enter": "native, on a link"},
+  "calls": {"resume(part, {href, words})": "there is a place to go back to; null: there is none"},
+  "sets": ["href and hidden on the link", "hidden on start", "the text of words"],
+  "controlled": "the app writes them itself, and does not call resume()",
+  "front_draws": ["the link as the first thing that one does on the page", "the name of the page, larger than the word before it", "a focus mark with 3:1 against the ground", "a hit area of 44 by 44 px or more", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
+  "library_never": ["stores a page", "asks where a person was"]
+}

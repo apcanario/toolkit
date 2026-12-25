@@ -8,7 +8,8 @@
   "not_when": [
     { "say": "it does something and the address stays", "instead": "button", "why": "a person opens a link in a new window, copies it and sends it: nothing of that works with \"Save\"" },
     { "say": "it opens more in the place where it is", "instead": "disclosure", "why": "a link goes away from here" },
-    { "say": "it goes between views of one thing in one place", "instead": "tabs", "why": "the views have no address" }
+    { "say": "it goes between views of one thing in one place", "instead": "tabs", "why": "the views have no address" },
+    { "say": "it goes back to the page that a person left days ago", "instead": "continue", "why": "the address changes with each page that is read, and before the first one there is another way" }
   ],
   "app_gives": [
     "a native a with an href that is right with no script",

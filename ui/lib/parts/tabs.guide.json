@@ -11,7 +11,8 @@
     { "say": "it sets a value and shows no panel", "instead": "choice", "why": "one of many with no panel is a radio group" },
     { "say": "the views are steps that come in an order", "instead": "pager", "why": "tabs say that any order is right" },
     { "say": "one block opens and closes", "instead": "disclosure", "why": "tabs always show one panel" },
-    { "say": "the names do not fit in one row at 320 px", "instead": "select", "why": "the part has no way to scroll or fold a row, so words are cut" }
+    { "say": "the names do not fit in one row at 320 px", "instead": "select", "why": "the part has no way to scroll or fold a row, so words are cut" },
+    { "say": "the names are headings of one long page", "instead": "contents", "why": "all of the text stays there, and the list goes along with the scroll" }
   ],
   "app_gives": [
     "a name for the group (aria-label)",

@@ -1,0 +1,15 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/copy.css">
+
+<div data-part="copy" data-el="copy" data-words="Copied|Selected: copy it by hand">
+<pre data-el="text">python3 toolkit/ui/take.py copy --into lib</pre>
+<button type="button" data-el="button">Copy command</button>
+<span data-el="said" role="status"></span>
+</div>
+
+<script type="module">
+import './lib/copy.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
