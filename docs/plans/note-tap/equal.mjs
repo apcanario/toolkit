@@ -1,5 +1,5 @@
 // The same random touches to core.js from before the step NOTE-TAP and to the file of now: which touchmove does noThrow() hold? One finger or two, on, in and beside the place, in each form.
-// They must agree in all but one case: the form for a way to the side, a touch-action that has no pinch-zoom, and two fingers down, or one that is left of two.
+// They must agree in all but one case: the form for a way to the side, a touch-action that has no pinch-zoom, and two fingers down of which one is to the side of where it began.
 // There the new file may hold more, never less.
 //   VERIFY_CHROMIUM=... node docs/plans/note-tap/equal.mjs [rounds, when not 2000]
 import { execFileSync } from 'node:child_process';
@@ -35,10 +35,10 @@ const out = await page.evaluate(async rounds => {
     };
     for (let s = 0; s < steps; s++) {
       const id = chance() < .6 ? 1 : 2, f = fingers.get(id);
-      if (!f) { for (const g of fingers.values()) g.two = true; const spot = one(['.what', 'b', 'i', 'u', 'section']); fingers.set(id, { id, spot, two: fingers.size > 0, x: 100, y: 100, at: both.map(b => b.querySelector(spot)) }); tell('touchstart', id, true); was += ` down${id}:${spot}`; if (anew) for (const b of both) { const w = b.querySelector('.what'); w.innerHTML = w.innerHTML; } continue; }
+      if (!f) { const spot = one(['.what', 'b', 'i', 'u', 'section']); fingers.set(id, { id, spot, x: 100, y: 100, at: both.map(b => b.querySelector(spot)) }); tell('touchstart', id, true); was += ` down${id}:${spot}`; if (anew) for (const b of both) { const w = b.querySelector('.what'); w.innerHTML = w.innerHTML; } continue; }
       if (chance() < .12) { tell('touchend', id, true); fingers.delete(id); was += ` up${id}`; continue; }
       f.x += one([0, 1, -1, 4, 30, -30]); f.y += one([0, 0, 1, -1, 4, 30, -30]); was += ` ${id}:${f.x},${f.y}`;
-      const [a, b] = tell('touchmove', id, chance() < .95), free = (side || extra) && f.two && [own, round].some(v => /^(none|pan[^z]*)$/.test(v));
+      const [a, b] = tell('touchmove', id, chance() < .95), free = (side || extra) && fingers.size > 1 && [own, round].some(v => /^(none|pan[^z]*)$/.test(v)) && [...fingers.values()].some(g => g.at[0] === f.at[0] && Math.abs(g.x - 100) - Math.abs(g.y - 100) > -5);
       count.moves++; count.held += a;
       if (a !== b) if (free && b) count.more++; else count.differ.push(`own ${own}, round ${round}, side ${side}, extra ${extra}: old ${a}, now ${b}:${was}`);
     }
@@ -47,6 +47,6 @@ const out = await page.evaluate(async rounds => {
   return count;
 }, rounds);
 await browser.close();
-console.log(`${rounds} rounds, ${out.moves} moves, held by both or the old one: ${out.held}; held only now, two fingers or one left of two, with no zoom: ${out.more}; other differences: ${out.differ.length}`);
+console.log(`${rounds} rounds, ${out.moves} moves, held by both or the old one: ${out.held}; held only now, two fingers to the side with no zoom: ${out.more}; other differences: ${out.differ.length}`);
 for (const d of out.differ.slice(0, 5)) console.log(d);
 process.exitCode = out.differ.length ? 1 : 0;

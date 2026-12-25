@@ -471,9 +471,12 @@ test.describe('a throw, with the time of the finger', () => {
     expect(ours, 'a pinch').toEqual(bare); expect(bare.scale > 1.5).toBe(own.includes('zoom'));
     const across = await seen(k => [[170 - 100 * k, 180], [190 + 100 * k, 180]]);
     expect(across[1].scale, 'a pinch across').toBe(across[0].scale); expect(across[0].scale > 1.5).toBe(own.includes('zoom'));
-    // up and down is never held: a browser that scrolls with two fingers there keeps it
+    // up and down is not held: a browser that scrolls with two fingers there keeps it
     const up = await seen(k => [[100, 260 - 160 * k], [220, 260 - 160 * k]]);
     expect(up[1], 'two fingers up').toEqual(up[0]); expect(up[0].scrolled).toBe(own.includes('zoom'));
+    // the first px of a hand that trembles goes to the side
+    const late = await seen(k => [[k ? 101 : 100, 260 - 160 * Math.max(0, k - 1 / 8)], [k ? 221 : 220, 260 - 160 * Math.max(0, k - 1 / 8)]]);
+    expect(late[1].held, 'one px to the side, then up').toBeLessThanOrEqual(1); expect(late[1].scrolled).toBe(late[0].scrolled);
   });
   test('the form for a way to the side: across, and across and back, take no tap away; up and down still scroll', async ({ page }) => {
     test.skip(page.context().browser()!.browserType().name() !== 'chromium', 'only Chromium takes real touches from a test');

@@ -2,9 +2,10 @@
 
 **Two fingers to the side (2026-12-25, step NOTE-TAP):** `noThrow(..., true)` in `ui/lib/core.js`, on TRAIN-6. No release, no tag.
 - ram, or any app with a place of its own with `touch-action: pan-y`, takes `core.js` again. When people should zoom there, write `pan-y pinch-zoom`: then two fingers are of the browser, and to the side they take no tap.
-- **Left as it is:** two fingers up or down on a place with `pan-y` alone, and a scroll of the page that ends while it moves, take the next tap. The first scrolls nothing in Chromium; if Safari scrolls there is not known, so the library does not hold it.
+- **Left as it is:** two fingers up or down on a place with `pan-y` alone, and a scroll of the page that ends while it moves, take the next tap. The first scrolls nothing in Chromium; if Safari scrolls there is not known, so the library holds at the most its first px, when that goes to the side.
+- **Still open, rare:** one finger on a place with `pinch-zoom` and the other on one without still take a tap. And an app that writes `touch-action: pan-y` on an inline element or a table row, where the browser does not read it, loses the zoom there.
 - `node docs/plans/note-tap/equal.mjs` plays the same random touches to the old and the new file: after a change of `noThrow()` run it again with the commit from before it.
-- The page of a standard part has 89.45 kB of 89.5. `core.js` counts three times there, so one line in it costs three.
+- The page of a standard part has 89.41 kB of 89.5. `core.js` counts three times there, so one line in it costs three.
 - Not seen: a real phone, Safari, Firefox.
 
 **The sixth train (2026-12-25, step TRAIN-6):** EN6, CPU-6X and DOCS-FIX on TRAIN-5; the entries are below. No release, no tag.

@@ -2,8 +2,8 @@
 
 ## 2026-12-25 — Step NOTE-TAP: a stroke of two fingers to the side takes no tap away (no version)
 - **`noThrow(part, what, true)` in `ui/lib/core.js`:** where a place has `touch-action: pan-y` and nothing more, two fingers that went to the side took the next tap on any button. The browser gives two fingers nothing there, no zoom and no scroll, and still called it a throw. Now the part holds that way as it does with one finger. Found by ram.
-- Where the place allows `pinch-zoom` (the large view of the picture dictionary) two fingers stay with the browser as before: zoom and scroll are the same, and a stroke of two fingers to the side took no tap there. Two fingers up or down are never held.
-- `noThrow()` writes its listeners one time and not two, and its comments are shorter: the page of a standard part weighs 89.45 kB, limit 89.5. An app takes `core.js` again.
+- Where the place allows `pinch-zoom` (the large view of the picture dictionary) two fingers stay with the browser as before: zoom and scroll are the same, and a stroke of two fingers to the side took no tap there. Two fingers up or down are not held, but for the first px when it goes to the side.
+- `noThrow()` writes its listeners one time and not two, and its comments are shorter: the page of a standard part weighs 89.41 kB, limit 89.5. An app takes `core.js` again.
 
 ## 2026-12-25 — Step TRAIN-6: a note does not take the tap of a finger that is down beside it (no version)
 - **Toast:** a note that slides in under a finger, or under a mouse button, took the end of its tap, so the button under it heard nothing. Now the note lets such a finger through until its click (`pointer-events` on the note, at the most 0.4 s after the finger goes up). A look needs no change. An app takes `toast.js` again. With `data-controlled` the app shows the note itself, and nothing is different.
