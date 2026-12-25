@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 UI = Path(__file__).resolve().parent
@@ -119,11 +120,12 @@ class Product(unittest.TestCase):
 
     def test_each_look_can_be_taken(self):
         self.assertEqual(len(self.looks), 15)
-        for look in sorted(self.looks):
+        with ThreadPoolExecutor(4) as pool:
+            done = dict(zip(sorted(self.looks), pool.map(lambda look: self.take("tabs", "sheet", "dial", "--look", look, "--into", self.tmp / "each" / look), sorted(self.looks))))
+        for look, got in done.items():
             self.assertIn(f"`{look}`", self.files["README.md"].decode())
             self.assertIn(look, self.files["NOTICE.md"].decode())
             lib = self.tmp / "each" / look
-            got = self.take("tabs", "sheet", "dial", "--look", look, "--into", lib)
             self.assertEqual(got.returncode, 0, got.stdout + got.stderr)
             home = next(p for p in (self.tree / "ui").glob(f"*/{look}") if p.is_dir())
             for file in [*home.glob("fonts/*"), *home.glob("LICENSE*"), *home.glob("front.js")]:
