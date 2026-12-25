@@ -25,6 +25,8 @@ sys.path.insert(1, str(UI / "gallery"))
 import take  # noqa: E402
 
 HOME = "ui/concepts/starter"
+WORDS = {  # the demo of the sheet speaks of the switchboard, and a kit has none
+    "This sheet stays open when the look changes. So do the words and the focus.": "Escape, a tap beside the sheet or Done closes it.", ">Next look<": ">Keep it<"}
 PLAIN = "div:where([data-cell]:not([data-played]))"
 SHOWN = ["button", "choice", "card", "slider", "tabs", "switch", "field", "checkbox", "sheet", "dial"]            # live on the page, in this order
 FACES = {  # id -> (word, folder, licence, [(weight in the CSS, file)]): the typefaces that are in the library. The page knows how each is used (kit.js)
@@ -74,6 +76,12 @@ def classes(css: str) -> list[str]:
     return sorted(set(re.findall(r"\.(-?[A-Za-z_][\w-]*)", re.sub(r"/\*.*?\*/|url\([^)]*\)", "", css, flags=re.S))))
 
 
+def demo(html: str) -> str:
+    for old, new in WORDS.items():
+        html = html.replace(old, new)
+    return html
+
+
 def data(at: str = "HEAD") -> dict:
     source = Drawn(take.Clone(ROOT, at))
     text = lambda name: source.read(name).decode("utf-8")
@@ -90,12 +98,14 @@ def data(at: str = "HEAD") -> dict:
         if m := re.fullmatch(r"look/markup/([\w-]+)\.html", name):
             form, is_played = m[1], f"{take.PATH}/instruments/{m[1]}.html" in source.there
             own = list(dict.fromkeys(re.findall(r'data-part="([\w-]+)"', text(f"{take.PATH}/{'instruments' if is_played else 'parts'}/{form}.html"))))
-            forms[form] = {"html": body.decode(), "played": is_played, "of": sorted(own) if is_played else form if form in plain else own[0]}
+            forms[form] = {"html": demo(body.decode()), "played": is_played, "of": sorted(own) if is_played else form if form in plain else own[0]}
             if is_played:
                 sheets = [n for n in (form, own[0]) if f"{HOME}/instruments/{n}.css" in source.there]
                 own_css[form] = sheet(text(f"{HOME}/instruments/{sheets[0]}.css"), f'div:where([data-cell="{form}"])') if sheets else None
         elif m := re.fullmatch(r"look/([\w-]+)\.js", name):
             scripts[m[1]] = body.decode()
+    if lost := [old for old in WORDS if old not in everything["look/markup/sheet.html"].decode()]:
+        raise SystemExit(f"build.py: the demo of the sheet has no {lost[0]!r} now: look at WORDS")
     guide = lambda p: json.loads(lib.get(f"{p}.guide.json") or lib.get(f"instruments/{p}.guide.json") or "{}")
     shared = {n: text(f"{HOME}/{n}.css") for n in ("components", "extra", "plain", "reader")}
     faces = {}

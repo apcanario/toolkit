@@ -80,7 +80,7 @@ $('start').addEventListener('partchange', e => change(start(e.detail.value)));
 $('main').addEventListener('input', e => change({ main: e.target.value }, false));
 $('main').addEventListener('change', settle);
 $('hex').addEventListener('input', e => { if (/^#?[0-9a-f]{6}$/i.test(e.target.value.trim())) change({ main: e.target.value.trim() }, false); });
-$('hex').addEventListener('change', () => { settle(); draw(); });
+$('hex').addEventListener('change', () => { const text = $('hex').value.trim(); settle(); draw(); $('hex').value = `#${kit.main}`; if (!/^#?[0-9a-f]{6}$/i.test(text)) tell('Write the colour as six digits, such as #1d3b2a, or use the picker.'); });
 $('turn').addEventListener('partchange', e => { document.body.dataset.show = e.detail.value; });
 $('undo').addEventListener('click', undo);
 document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !e.composedPath()[0].matches?.('input[type="text"], textarea')) { e.preventDefault(); undo(); } });
@@ -91,9 +91,9 @@ $('open').addEventListener('submit', e => {
   if (!next) return tell('This is no seed and no address of a kit. A seed has five letters or digits, as k7f3q.');
   change(next, true, write(next) === write(read(text.toLowerCase()) ?? next) && text.length === 5 ? text.toLowerCase() : '');
 });
-$('link').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(link()); tell('The address is copied. It holds the whole kit.'); }
-  catch { $('text').value = link(); $('text').focus(); $('text').select(); tell('Copy it from the field: the browser did not let the page do it.'); }
+for (const button of document.querySelectorAll('[data-link]')) button.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(link()); tell('The address is copied. It holds the whole kit.'); $('sum').textContent = 'The address is copied.'; }
+  catch { $('take').close(); document.querySelector('[value="begin"]').click(); $('text').value = link(); $('text').focus(); $('text').select(); tell('Copy it from the field: the browser did not let the page do it.'); }
 });
 addEventListener('hashchange', () => { const next = read(location.hash); if (next && write(next) !== write(kit)) change(next); });
 
@@ -106,7 +106,7 @@ function draw() {
     look.textContent = css;
     page.style.background = made[mode].ground;
     const least = measured(made[mode]);
-    page.getRootNode().host.previousElementSibling.lastElementChild.textContent = `least contrast: words ${floor(least.words)}, controls ${floor(least.controls)}`;
+    page.getRootNode().host.previousElementSibling.lastElementChild.textContent = `contrast ${floor(least.words)}:1 or more for words, ${floor(least.controls)}:1 for controls`;
   }
   for (const box of document.querySelectorAll('[data-range]')) {
     const field = box.dataset.range, input = box.querySelector('input'), value = field === 'size' ? parseInt(light.normal) : kit[field];
@@ -119,7 +119,7 @@ function draw() {
   choose($('start'), Object.keys(STARTS).find(name => write(start(name)) === write(kit)));
   $('main').value = `#${kit.main}`;
   if (document.activeElement !== $('hex')) $('hex').value = `#${kit.main}`;
-  $('seed').hidden = !seed; $('seed').textContent = seed;
+  $('seed').hidden = !seed; $('seed').textContent = `Seed ${seed}`;
   told = said(kit, made).map(s => s.say).join(' ');
   if ($('said').textContent !== told) tell(told, false);
 }
@@ -128,14 +128,14 @@ function choose(box, value) { for (const item of box.children) item.setAttribute
 
 // ---- take it ----
 const boxes = () => [...$('take').querySelectorAll('input')], wanted = () => boxes().filter(b => b.checked).map(b => b.value);
-for (const [name, part] of Object.entries(data.parts)) $(part.played ? 'played' : 'plain').append(make('label', { title: part.what }, make('input', { type: 'checkbox', value: name, checked: data.shown.includes(name) }), upper(name.replaceAll('-', ' '))));
+for (const [name, part] of Object.entries(data.parts)) $(part.played ? 'instruments-list' : 'standard').append(make('label', { title: part.what }, make('input', { type: 'checkbox', value: name, checked: data.shown.includes(name) }), upper(name.replaceAll('-', ' '))));
 function count() {
   const list = wanted(), all = madeOf(data, list).filter(p => p in data.parts), more = all.length - list.length;
   $('zip').disabled = !list.length;
   $('sum').textContent = list.length ? `${list.length} parts${more ? `, and ${more} that they need` : ''}` : 'Choose a part.';
 }
 $('take').addEventListener('change', count);
-$('take').addEventListener('click', e => { const which = e.target.closest('.plain')?.value; if (which) { for (const b of boxes()) b.checked = which === 'all' || which === 'shown' && data.shown.includes(b.value); count(); } });
+$('take').addEventListener('click', e => { const which = e.target.closest('.plain[value]')?.getAttribute('value'); if (which) { for (const b of boxes()) b.checked = which === 'all' || which === 'shown' && data.shown.includes(b.value); count(); } });
 $('zip').addEventListener('click', () => {
   const body = zip(files(data, kit, wanted()), 'my-kit'), url = URL.createObjectURL(new Blob([body], { type: 'application/zip' }));
   const a = make('a', { href: url, download: 'my-kit.zip' });

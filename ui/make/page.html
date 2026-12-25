@@ -33,10 +33,11 @@
 <div data-el="panel" id="p-begin">
 <div class="ask-one"><span id="n-start">Start from the colours and the typeface of</span><div data-part="choice" id="start" aria-labelledby="n-start"></div></div>
 <form id="open" class="ask-one"><label for="text">Or open a seed or the address of a kit</label><div class="with"><input id="text" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="k7f3q"><button type="submit" class="plain">Open</button></div></form>
-<button type="button" class="plain" id="link">Copy the address of this kit</button>
+<button type="button" class="plain" data-link>Copy the address of this kit</button>
 </div>
 <div data-el="panel" id="p-colour" hidden>
-<div class="ask-one"><label for="main">Main colour: what is chosen</label><div class="with"><input id="main" data-field="main" type="color"><input id="hex" type="text" aria-label="Main colour as a number" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="7"></div></div>
+<div class="ask-one"><label for="main">Main colour, for what is chosen</label><div class="with"><input id="main" data-field="main" type="color"><input id="hex" type="text" aria-label="Main colour as a number" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>
+<div data-pick="lead" data-name="First button" data-words="As the words|Main colour"></div>
 <div data-range="ground" data-name="Ground" data-ends="Cool|Warm"></div>
 <div data-range="contrast" data-name="Contrast" data-ends="Soft|Strong"></div>
 </div>
@@ -63,8 +64,9 @@
 <div data-el="body">
 <p>One zip: the parts, your look, the typeface with its licence, a page that opens, and a DESIGN.md. No account, and nothing leaves this page.</p>
 <p class="with"><button type="button" class="plain" value="shown">Those on the page</button><button type="button" class="plain" value="all">All</button><button type="button" class="plain" value="none">None</button></p>
-<fieldset id="plain"><legend>Standard parts</legend></fieldset>
-<fieldset id="played"><legend>Instruments</legend></fieldset>
+<p><button type="button" class="plain" data-link>Copy the address, to send this kit</button></p>
+<fieldset id="standard"><legend>Standard parts</legend></fieldset>
+<fieldset id="instruments-list"><legend>Instruments</legend></fieldset>
 </div>
 <footer class="acts"><p id="sum" role="status"></p><button type="button" class="full" id="zip">Take the zip</button></footer>
 </dialog>

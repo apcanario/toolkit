@@ -2,14 +2,14 @@
 // A kit is a small object of plain values. colours(kit) makes light and dark from it and holds the contrast; tokens(kit) gives the custom properties of the look.
 import { pick, rng } from '../../engines/random/random.js';
 
-/** The faces. `file`: it is in the library, with its licence; else it is one of the system. `only`: the one size that it is drawn for. */
+/** The faces. `file`: it is in the library, with its licence; else it is one of the system. `only`: the one size that it is drawn for. `single`: the library has one weight of it. */
 export const FACES = {
   inter: { word: 'Inter', file: true, css: '"kit/Inter", system-ui, sans-serif' },
-  tight: { word: 'Inter Tight', file: true, css: '"kit/Inter Tight", system-ui, sans-serif' },
+  tight: { word: 'Inter Tight', file: true, single: true, css: '"kit/Inter Tight", system-ui, sans-serif' },
   saira: { word: 'Saira', file: true, css: '"kit/Saira", system-ui, sans-serif' },
-  garamond: { word: 'EB Garamond', file: true, css: '"kit/EB Garamond", Georgia, serif' },
+  garamond: { word: 'EB Garamond', file: true, single: true, css: '"kit/EB Garamond", Georgia, serif' },
   beam: { word: 'Beam', file: true, css: '"kit/Beam", system-ui, sans-serif' },
-  eightbit: { word: 'Eightbit', file: true, only: 16, css: '"kit/Eightbit", ui-monospace, monospace' },
+  eightbit: { word: 'Eightbit', file: true, single: true, only: 16, css: '"kit/Eightbit", ui-monospace, monospace' },
   system: { word: 'System', css: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' },
   serif: { word: 'System serif', css: 'ui-serif, "New York", Georgia, "Times New Roman", serif' },
   mono: { word: 'System mono', css: 'ui-monospace, "SF Mono", Menlo, Consolas, monospace' },
@@ -17,12 +17,12 @@ export const FACES = {
 
 /** What one can choose, in the order of the address. A number has [least, most]; a word has its list. */
 export const FIELDS = {
-  main: 'colour', ground: [-10, 10], contrast: [0, 10],
+  main: 'colour', lead: ['words', 'main'], ground: [-10, 10], contrast: [0, 10],
   press: ['flat', 'soft', 'raised', 'block'], corner: [0, 22], knob: ['round', 'corner'], line: [1, 3], space: [3, 6],
   face: Object.keys(FACES), size: [14, 18], title: ['quiet', 'normal', 'loud'], motion: ['none', 'quick', 'slow'],
 };
 
-export const STARTER = { main: '1d57c4', ground: 0, contrast: 6, press: 'flat', corner: 2, knob: 'round', line: 1, space: 4, face: 'inter', size: 15, title: 'normal', motion: 'quick' };
+export const STARTER = { main: '1d57c4', lead: 'words', ground: 0, contrast: 6, press: 'flat', corner: 2, knob: 'round', line: 1, space: 4, face: 'inter', size: 15, title: 'normal', motion: 'quick' };
 /** Where one can begin. The drawing is that of the starter each time; the others bring the colour, the ground and the typeface of a look of the library. */
 export const STARTS = {
   starter: {},
@@ -69,7 +69,7 @@ export function fromSeed(seed) {
   const press = pick(r, FIELDS.press), corner = pick(r, press === 'block' ? [0, 0, 4, 12] : [0, 2, 4, 8, 12, 16, 22]);
   const knob = pick(r, corner < 5 ? ['corner', 'corner', 'round'] : ['round']), line = pick(r, press === 'block' ? [2, 2, 3] : [1, 1, 1, 2]);
   const space = pick(r, [3, 4, 4, 5, 5, 6]), face = pick(r, FIELDS.face), size = pick(r, [14, 15, 15, 16, 17]);
-  return whole({ main, ground, contrast, press, corner, knob, line, space, face, size, title: pick(r, FIELDS.title), motion: pick(r, ['quick', 'quick', 'slow', 'none']) });
+  return whole({ main, ground, contrast, press, corner, knob, line, space, face, size, title: pick(r, FIELDS.title), motion: pick(r, ['quick', 'quick', 'slow', 'none']), lead: pick(r, FIELDS.lead) });
 }
 
 // ---- colour: OKLCH for what a person means, sRGB for what a screen shows and WCAG measures ----
@@ -168,12 +168,13 @@ export function tokens(kit, made = colours(kit)) {
     raised: { plate: 'var(--ground)', near: 'color-mix(in srgb, var(--text) 9%, var(--ground))', sit: '0 3px 0 var(--line)', held: '0 1px 0 var(--line)', sink: '0 2px', sheet: 'var(--ground)', lift: '0 1px 2px rgb(0 0 0 / .2), 0 3px 5px rgb(0 0 0 / .16)', depth: '0 12px 40px rgb(0 0 0 / .35)' },
     block: { plate: 'var(--ground)', near: 'color-mix(in srgb, var(--text) 9%, var(--ground))', sit: '3px 3px 0 var(--text)', held: '0 0 0 var(--text)', sink: '2px 2px', 'sit-first': '3px 3px 0 var(--line)', sheet: 'var(--ground)', lift: '4px 4px 0 var(--text)', depth: '6px 6px 0 var(--text)' },
   }[kit.press];
+  if (kit.lead === 'main') delete stand['sit-first'];
   stand['sit-first'] ??= stand.sit;
   return {
     light: {
       ...made.light, face: FACES[kit.face].css, strong: '600', small: `${only ?? Math.max(12, Math.round(size * .87))}px`, normal: `${size}px`, large: `${large}px`,
       unit: `${kit.space}px`, corner: `${corner}px`, weight: `${kit.line}px`, knob: kit.knob === 'round' ? '10px' : `${corner}px`,
-      quick: { none: '0ms', quick: '120ms', slow: '280ms' }[kit.motion], ...stand,
+      quick: { none: '0ms', quick: '120ms', slow: '280ms' }[kit.motion], ...stand, lead: `var(--${kit.lead === 'main' ? 'accent' : 'text'})`,
     },
     dark: { ...made.dark },
   };

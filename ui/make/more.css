@@ -9,6 +9,8 @@
 .key:is(:disabled, [aria-disabled="true"])::before { background: none; box-shadow: none; }
 .key:is(:disabled, [aria-disabled="true"]):active { translate: none; }
 .card { background: var(--sheet); box-shadow: var(--lift); }
+/* The first button: in the colour of the words, or in the main colour */
+.first { --full: var(--lead); }
 /* A large corner stops where a thing would say something else: a square that is round is a radio */
 .mark[type="checkbox"] { border-radius: min(var(--corner), 6px); }
 .head, .turn, .range { border-radius: min(var(--corner), 8px); }

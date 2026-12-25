@@ -82,6 +82,7 @@ const page = (kit, made, cells) => `<!doctype html>
 body { margin: 0; background: ${made.light.ground}; }
 [data-mode="dark"] body { background: ${made.dark.ground}; }
 main { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; max-width: 1120px; margin: 0 auto; padding: 16px; align-items: start; }
+h2 { margin: 0; padding: 8px 12px 0; font: 13px/1.4 ${tokens(kit, made).light.face.replaceAll('"', "'")}; color: ${made.light.text}; } [data-mode="dark"] h2 { color: ${made.dark.text}; }
 </style>
 <script>
 // light and dark, as the system says. For one of them always: write data-mode="dark" on <html>, and take these lines out
@@ -97,15 +98,41 @@ ${cells}</main>
 </html>
 `;
 
+// the smallest page of one's own: one part, its modules, light and dark
+const own = (kit, made, cell, form, imports) => `<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My page</title>
+<link rel="stylesheet" href="look/look.css">
+<style>
+body { max-width: 480px; margin: 0 auto; padding: 16px; background: ${made.light.ground}; }
+[data-mode="dark"] body { background: ${made.dark.ground}; }
+</style>
+
+<!-- from look/markup/${form}.html. The box with data-cell stays: the look begins there -->
+${cell}
+<script type="module">
+${imports}import { mount } from './lib/core.js';
+mount(document);
+document.addEventListener('partchange', e => console.log(e.target.dataset.part, e.detail));
+
+// light and dark, as the system says
+const dark = matchMedia('(prefers-color-scheme: dark)'), follow = () => { document.documentElement.dataset.mode = dark.matches ? 'dark' : 'light'; };
+dark.addEventListener('change', follow); follow();
+</script>
+</html>
+`;
+
 const readme = (data, kit, parts) => `# My kit
 
-1. Open \`index.html\`: ${parts.length} parts in your look, light and dark as your system says. Copy what you need from it.
-2. The words in it are a demo. Change them; keep each \`data-part\` and \`data-el\`.
-3. \`look/\` is yours: \`look.css\` begins with your values, \`markup/\` has each part by itself${data.faces[kit.face] ? ', `fonts/` has the typeface with its licence' : ''}.
-4. \`lib/\` is the library. Do not edit it. \`lib/lock.json\` says which version it is and the sha256 of each file.
-5. Is it as it was? In a clone of https://github.com/${data.repo}: \`python3 ui/take.py --check <this folder>/lib\`
-6. \`parts.js\` is \`lib/\` in one file, so that the page opens from your disk.
-7. In your own app take the modules: \`import './lib/tabs.js'; import { mount } from './lib/core.js'; mount(document);\`
+1. Open \`index.html\`: ${parts.length} parts in your look, light and dark as your system says. It opens from your disk, with \`parts.js\`: that is \`lib/\` in one file.
+2. A page of your own begins with \`own-page.html\`: one part, the style sheet, the modules, light and dark. Modules need a server: \`python3 -m http.server\` here, then open http://localhost:8000/own-page.html
+3. One more part: copy its file from \`look/markup/\` whole, with the box \`data-cell\`, and import its module from \`lib/\`, or from \`lib/instruments/\`.
+4. The words are a demo. Change them, and keep each \`data-part\` and \`data-el\`: the script finds the elements by them.
+5. \`look/\` is yours: \`look.css\` begins with your values.${data.faces[kit.face] ? ' `fonts/` has the typeface with its licence.' : ''}
+6. \`lib/\` is the library. Do not edit it. In a clone of https://github.com/${data.repo} this names each file that is not as it was: \`python3 ui/take.py --check <this folder>/lib\`
+7. A part makes no sound and stores nothing: your page listens to \`partchange\`.
 8. \`DESIGN.md\` tells a coding agent your colours, sizes and rules.
 9. To change the kit, open "Make your kit" with this after the address: \`#${write(kit)}\`
 10. MIT licence, in \`lib/LICENSE\`.${data.faces[kit.face] ? ` The typeface has its own: \`look/fonts/${data.faces[kit.face].licence[0]}\`.` : ''}
@@ -142,7 +169,7 @@ rounded:
   corner: "${light.corner}"
 components:
   button-first:
-    backgroundColor: "{colors.light.text}"
+    backgroundColor: "{colors.light.${kit.lead === 'main' ? 'accent' : 'text'}}"
     textColor: "{colors.light.ground}"
     rounded: "{rounded.corner}"
   choice-chosen:
@@ -158,7 +185,7 @@ One drawing, that of the starter of the library, with the values above. The valu
 
 ## Colors
 
-- **primary** is \`accent\`: what is chosen, and nothing else.
+- **primary** is \`accent\`: what is chosen${kit.lead === 'main' ? ', and the first button' : ', and nothing else'}.
 - **surface** is \`ground\`: the paper, and the words on a full button.
 - **on-surface** is \`text\`: the words. The soft words are 74 % of it on the ground.
 - **outline** is \`line\`: the edge of what one can use.
@@ -167,7 +194,7 @@ ${measure}
 
 ## Typography
 
-${FACES[kit.face].word}, in three sizes: ${light.small}, ${light.normal}, ${light.large}. The second weight is for names and for what is chosen. A field for words is 16 px.
+${FACES[kit.face].word}, in three sizes: ${light.small}, ${light.normal}, ${light.large}. ${FACES[kit.face].single ? 'There is one weight: a name is larger, and what is chosen has a plate or a line.' : 'The second weight is for names and for what is chosen.'} A field for words is 16 px.
 
 ## Layout
 
@@ -203,7 +230,10 @@ export function files(data, kit, chosen) {
   const parts = madeOf(data, chosen), named = parts.filter(p => p in data.parts), made = colours(kit), out = new Map(), put = (name, body) => out.set(name, typeof body === 'string' ? utf8.encode(body) : body);
   const forms = formsOf(data, parts), hashes = {};
   put('README.md', readme(data, kit, named));
-  put('index.html', page(kit, made, forms.map(f => data.forms[f].html).join('')));
+  const shown = [...forms.filter(f => !data.forms[f].played), ...forms.filter(f => data.forms[f].played)], title = f => f[0].toUpperCase() + f.slice(1).replaceAll('-', ' ');
+  put('index.html', page(kit, made, shown.map(f => `<section>\n<h2>${title(f)}</h2>\n${data.forms[f].html}</section>\n`).join('')));
+  const one = shown[0], worn = data.scripts[one] ? data.forms[one].of[0] : '', needs = [data.forms[one].of].flat();
+  put('own-page.html', own(kit, made, data.forms[one].html, one, needs.filter(p => isPlayed(data, p) || `${p}.js` in data.lib).map(p => `import './lib/${isPlayed(data, p) ? 'instruments/' : ''}${p}.js';\n`).join('')).replace("mount(document);", worn ? `mount(document);\nimport { wear } from './lib/instruments/${worn}.js';\nimport { look } from './look/${one}.js';\nwear(document.querySelector('[data-part="${worn}"]'), look);` : 'mount(document);'));
   put('parts.js', oneScript(data, parts));
   put('DESIGN.md', design(data, kit, made, named));
   put('look/look.css', `${under(data, parts).map(n => `@import "../lib/${n}";\n`).join('')}/* My kit: ${write(kit)} */\n${faceRules(data, kit.face, file => `fonts/${file}`)}${data.cell.replace('height: 230px', 'min-height: 120px').replace('/* The box of a part. Your own CSS says another height, and', '/* The box of a part, as high as it needs.')}${values(kit, made)}:where([data-cell="table"]) { height: 280px; }\n${drawing(data, parts)}`);
