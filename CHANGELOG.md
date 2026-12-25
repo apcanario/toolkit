@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25 — Step DESIGN-MD: each look as one file for an agent (no version)
+- **`design/md/<look>/DESIGN.md`** for the 15 looks, in the open format of Google for a design system (github.com/google-labs-code/design.md, version alpha). A program makes them from the tokens, the CSS, the look's own words and the guides of the parts: `python3 design/md/make.py`. No look is different.
+- **How to use one with an agent:** `design/md/README.md`.
+- **A change of a token, of a look's first comment or of a guide** needs `make.py` after it, or `design/test_design_md.py` is red and says so.
+- **New development tool:** `@google/design.md` 0.5.0 (Apache-2.0), pinned. An app that takes a part gets nothing of it.
+
 ## 2026-12-25 — Step TRAIN-9: what learning and the shop asked of the library (no version)
 From `docs/plans/learn-2/README.md` of learning and `docs/plans/sport-3/README.md` of shomen-sports. No look is different.
 - **`core.js` has only what each app uses.** `noThrow()` is in `ui/lib/strokes.js` and what field and select share in `ui/lib/entry.js`; `core.js` has 8.3 kB and had 13.4. `ui/take.py` brings them with the parts that import them, also into a folder that was taken before.
