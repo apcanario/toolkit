@@ -527,13 +527,14 @@ test.describe('all looks', () => {
   });
   for (const [mode, still] of [['light', false], ['dark', true]] as const) for (const look of LOOKS) test(`${look}, ${mode}${still ? ', less motion' : ''}: a finger is seen, its move too, it comes to rest, and each axis has its mark of the focus`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: still ? 'reduce' : 'no-preference', colorScheme: mode });
-    // each frame that a drawing asks for is counted: at rest there are none
-    await page.addInitScript(() => { const raf = requestAnimationFrame.bind(window), w = window as any; w.asked = 0; w.requestAnimationFrame = (f: FrameRequestCallback) => { w.asked++; return raf(f); }; });
+    // each frame that a drawing asks for is known until it has run: at rest there are none. A busy machine gives a frame late, so a while with no new one says nothing
+    await page.addInitScript(() => { const raf = requestAnimationFrame.bind(window), no = cancelAnimationFrame.bind(window), w = window as any, open = new Set<number>(); w.asked = 0; w.open = open; w.painted = () => new Promise<void>(done => raf(() => raf(() => done())));
+      w.requestAnimationFrame = (f: FrameRequestCallback) => { w.asked++; const id = raf(now => { open.delete(id); f(now); }); open.add(id); return id; }; w.cancelAnimationFrame = (id: number) => { open.delete(id); no(id); }; });
     await page.goto(PAGE);
     for (const cell of CELLS.filter(c => c.includes(`"${look}"`))) {
       const surface = page.locator(cell).locator('[data-el="surface"]'), rests = () => page.locator(cell).evaluate(async (h: HTMLElement) => {
         const w = window as any, from = performance.now();
-        for (;;) { const n = w.asked; await new Promise(r => setTimeout(r, 80)); if (w.asked === n && !h.shadowRoot!.getAnimations().length && !h.getAnimations().length) return true; if (performance.now() - from > 6000) return false; }
+        for (;;) { const n = w.asked; await new Promise(r => setTimeout(r, 80)); await w.painted(); if (w.asked === n && !w.open.size && !h.shadowRoot!.getAnimations().length && !h.getAnimations().length) return true; if (performance.now() - from > 6000) return false; }
       });
       await page.locator(cell).scrollIntoViewIfNeeded();
       expect(await rests()).toBe(true);

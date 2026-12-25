@@ -78,7 +78,10 @@ test.describe('a phone', () => {
       expect((await at()).state, 'the swipe did nothing else').toBe(from.state);
       await page.waitForTimeout(300);
     }
-    const now = await at(); await page.touchscreen.tap(now.x, now.y + now.high * 0.93);
+    // a tile has its size before its first picture (content-visibility), and until then no finger reaches what is in it: a person sees nothing there to tap
+    const now = await at(), to = { x: now.x, y: now.y + now.high * 0.93 };
+    await expect.poll(() => page.evaluate(({ x, y }) => { let e = document.elementFromPoint(x, y); for (let next; (next = e?.shadowRoot?.elementFromPoint(x, y)) && next !== e;) e = next; return !!e?.closest('[data-el="surface"]'); }, to), 'the surface lies under the finger').toBe(true);
+    await page.touchscreen.tap(to.x, to.y);
     await expect.poll(async () => (await at()).state).not.toBe(from.state);
   });
 });

@@ -17,6 +17,8 @@ The seventh train: four finished branches on `main` at `748f7b59`, each with a m
 
 **After the first Safari run** (51775193945 on `a04d86ee`, three red tests in two of six jobs, one fault): the page of the field in minimal was 2 px higher than its tile at 1440 px and 11 px at 1920. FIX-E made the field lower, a letter of 64 px has a line higher than that, and WebKit counts the empty part. The box of the field clips it now. Measured in WebKitGTK: 13 and 23 px before, 0 now, and all 15 looks fit at 320, 1440 and 1920 px. In Chromium no pixel of minimal is different.
 
+**After the second Safari run** (51778038567 on `906d0066`, two red tests): both are older than this train and red by chance, in code that is the same on `main`. The tap on bloom came before the first picture of its tile (`content-visibility`), where no finger can reach the part: seen in WebKitGTK on `main` too. The test of esc looked for a colour before a frame was drawn. Both tests wait for the picture now and ask for the same as before; each is still red with its fault planted.
+
 **An app must take:** ram `core.js`; shomen-sports `choice sheet tiles gallery`; learning the reading parts (`docs/plans/lib-learn/site.md`); the portfolio the board and the documentation. An app gets the sizes of FIX-E only when it takes its look again.
 
 **The looks, `main` beside this branch:** 15 looks, 47 tiles, 390 and 1200 px, by day and by night, with reduced motion; `main` was taken two times, so that chance is not counted.

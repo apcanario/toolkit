@@ -146,11 +146,12 @@ test('the sign of a date follows the look and not the device: it is dark by day 
 
 test('esc by day on a dark device: the group comes in its light and does not fade to it', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
-  await page.addInitScript(() => { const seen: string[] = (window as any).seen = []; const look = () => { const h = document.getElementById('form'); if (h?.dataset.mode === 'light') { const c = getComputedStyle(h).getPropertyValue('--b1'); if (seen.at(-1) !== c) seen.push(c); } requestAnimationFrame(look); }; look(); });
+  await page.addInitScript(() => { const seen: string[] = (window as any).seen = []; (window as any).drawn = 0; const look = () => { const h = document.getElementById('form'); if (h?.dataset.mode === 'light') { (window as any).drawn++; const c = getComputedStyle(h).getPropertyValue('--b1'); if (seen.at(-1) !== c) seen.push(c); } requestAnimationFrame(look); }; look(); });
   await page.goto(`${FILE}?theme=esc&mode=light`);
   await page.locator('#forms').evaluate(e => e.scrollIntoView());
   await expect(page.locator('#form')).toHaveAttribute('data-mode', 'light');
-  await page.waitForTimeout(400);
+  // 400 ms, and 24 frames in them or after them: on a busy machine WebKit draws none for a while, and then there is no colour to ask for
+  await page.waitForTimeout(400); await page.waitForFunction(() => (window as any).drawn >= 24);
   expect(await page.evaluate(() => (window as any).seen), 'one colour from the first frame').toHaveLength(1);
   // a hand on the switch, with the group in view, still gets the fade of the look
   await page.locator('#mode').evaluate((e: HTMLElement) => e.click());
