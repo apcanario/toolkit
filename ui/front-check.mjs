@@ -393,7 +393,11 @@ async function look(tab, job) {
           await cuts(state, empty, name);
         } else if (changed(img, still, near(rest.box, clip, state === 'open' ? 0 : part === 'link' ? 8 : 3)) < DRAWN) say('state', state === 'empty' ? 'the words of a placeholder look like words that a person typed' : 'the paint is the same as at rest', { state, element: name, box: now.box });
         if (['pressed', 'dragging'].includes(state)) await moved(id, places, state, name);
-        if (!['disabled', 'at an end', 'first', 'last', 'off'].includes(state)) { await contrast(at.text, own, state); await shapes(at, img, own, target, state); }
+        if (!['disabled', 'at an end', 'first', 'last', 'off'].includes(state)) {
+          // a button that says other words gets wider: they are read in all of its new size
+          await contrast(at.text, ['copied', 'refused'].includes(state) ? grow(now.box, 12) : own, state);
+          await shapes(at, img, own, target, state);
+        }
         await snap();
         await keep(name, state, own);
         await tab.free();

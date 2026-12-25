@@ -61,6 +61,14 @@ class Learn(unittest.TestCase):
                 self.assertNotIn(word, code, part)
         self.assertFalse((UI / "lib" / "questions.js").exists(), "a contract with no code, as card and row")
 
+    def test_no_has_that_looks_deep(self):
+        """In a shadow root WebKit does not see a change of something deep in :has(): there a group stayed folded. Children only, or the whole page (html:has(...), which is no shadow root)."""
+        files = [UI / "lib" / f"{p}.css" for p in ("drawer", "reader", "wide", "copy")] + [look / "reader.css" for look in LOOKS]
+        deep = lambda css: [m for m in re.findall(r"(?<!html):has\((?!>)[^)]*", bare(css))]
+        self.assertTrue(deep('.group:has([aria-expanded="false"]) .body {}'), "the test finds one")
+        for file in files:
+            self.assertEqual(deep(file.read_text("utf-8")), [], file)
+
 
 if __name__ == "__main__":
     unittest.main()

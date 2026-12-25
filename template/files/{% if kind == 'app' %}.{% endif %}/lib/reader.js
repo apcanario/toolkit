@@ -70,6 +70,8 @@ define(PART, {
     if (!count) return;
     const at = Math.min(Math.max(Math.trunc(el.dataset.at) || 1, 1), count), whole = isWhole(el), contents = el.querySelector('[data-part="contents"]');
     set(el, 'data-at', at);
+    // from here on only the step that is on is shown
+    set(el, 'data-count', count);
     steps.forEach((step, i) => step.toggleAttribute('data-on', whole || i + 1 === at));
     if (contents) { set(contents, 'data-at', at); contents.toggleAttribute('data-follow', whole); sync(contents); }
     const link = contents && all(contents, '[data-el="link"]')[at - 1];

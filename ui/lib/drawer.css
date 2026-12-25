@@ -6,8 +6,8 @@
 [data-part="drawer"]:not([data-open])[aria-hidden="true"]:dir(rtl) { translate: 100% 0; }
 [data-part="drawer"]:not([data-open])[aria-hidden="false"] { position: static; width: auto; }
 [data-part="drawer"]:not([data-open])[aria-hidden="false"] [data-el="close"] { display: none; }
-/* a head can stand in a heading: the group knows if it is folded */
-[data-part="drawer"] [data-el="group"]:has([data-el="head"][aria-expanded="false"]) [data-el="body"] { display: none; }
+/* a head can stand in a heading. Only siblings and children: in a shadow root WebKit does not see a :has() change that looks deeper */
+[data-part="drawer"] :is([data-el="head"][aria-expanded="false"], :has(> [data-el="head"][aria-expanded="false"])) ~ [data-el="body"] { display: none; }
 :where([data-scrim]) { position: fixed; z-index: 2; inset: 0; }
 [data-scrim]:not([data-open]) { visibility: hidden; }
 /* the page behind the open drawer stays where it is. As short as it can be: a :has() that looks at the whole page costs time at each change */

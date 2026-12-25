@@ -10,6 +10,7 @@ Eight parts that came out of the course site learning (its `docs/plans/learn-1/l
 - **`<look>/reader.css`** has the drawing, beside `components.css`. The front check opens the drawer and the list of a reader as it opens a sheet, looks at the drawer at the side too, and asks three things more: a mark at the side of a wide frame with more, one of the two signs of the theme button, a scrim.
 - Guides that lead to the new parts: sheet, tabs, pager, table, disclosure, button, switch, link. `docs/plans/ds-2/which.md`: eight needs and five pairs more.
 - `ui/docs/`: the tables of access and of browsers know them. The check of the site takes a `pre` with no `code` for text.
+- **For WebKit:** no `:has()` that looks deeper than a child (in a shadow root WebKit does not see such a change; `ui/test_learn.py` asks for it), and no round frame with one coloured side. The front check reads the words "copied" and "refused" in the new size of the button.
 - To play: `docs/plans/lib-learn/reading.html`. All in one picture: `docs/plans/lib-learn/sheet.jpg`.
 
 ## 2026-12-24 — Steps I8, I10, I11, FIX-F, four looks, GRV-2 and RDR-4 together: what one had to know of the other (no version)
